@@ -459,6 +459,16 @@ def build_freeway_ramps(floor, wall, grid, canvas, traces, rail_rows):
         bpy.context.collection.objects.link(bpy.data.objects.new(name, mesh))
 
 
+def texture_box_top(part, roof, gw, gh):
+    mesh = part.data
+    mesh.materials.append(roof)
+    top = max(mesh.polygons, key=lambda face: face.normal.z)
+    top.material_index = len(mesh.materials) - 1
+    for index in top.loop_indices:
+        point = mesh.vertices[mesh.loops[index].vertex_index].co + part.location
+        mesh.uv_layers.active.data[index].uv = (point.x/gw+.5, point.y/gh+.5)
+
+
 def texture_coping_top(mesh, roof, gw, gh):
     mesh.materials.append(roof)
     uv = mesh.uv_layers.new(name="UVMap")
@@ -1238,8 +1248,10 @@ def build(name):
                 bay_x = x+w*((index+.5)/bays-.5)
                 box("Flood barrier concrete section", (bay_x,y,.17),
                     (w*.48/bays,d*.47,.17),wall,.035).parent = group
-                box("Flood barrier weathered steel cap", (bay_x,y,.337),
-                    (w*.43/bays,d*.34,.026),frame,.012).parent = group
+                cap = box("Flood barrier weathered steel cap", (bay_x,y,.337),
+                          (w*.43/bays,d*.34,.026),frame,.012)
+                cap.parent = group
+                texture_box_top(cap, roof, gw, gh)
                 for side in (-1,1):
                     box("Flood barrier amber reflector", (bay_x,y+side*d*.454,.255),
                         (w*.085/bays,.010,.022),signs[2],.004).parent = group
@@ -1247,8 +1259,10 @@ def build(name):
         if name == "city_exterior_downtown_intersection" and identifier in {"west_barrier", "east_barrier"}:
             box("Downtown barrier concrete base", (x,y,.13),
                 (w*.49,d*.46,.13),wall,.023).parent = group
-            box("Downtown barrier steel cap", (x,y,.38),
-                (w*.48,d*.31,.047),frame,.012).parent = group
+            cap = box("Downtown barrier steel cap", (x,y,.38),
+                      (w*.48,d*.31,.047),frame,.012)
+            cap.parent = group
+            texture_box_top(cap, roof, gw, gh)
             bays = 5 if identifier == "west_barrier" else 3
             for index in range(bays):
                 bay_x = x+w*((index+.5)/bays-.5)*.93
@@ -1267,13 +1281,7 @@ def build(name):
             lower.parent = group
             for part in (footing, upper):
                 part.parent = group
-                mesh = part.data
-                mesh.materials.append(roof)
-                top = max(mesh.polygons, key=lambda face: face.normal.z)
-                top.material_index = 1
-                for index in top.loop_indices:
-                    point = mesh.vertices[mesh.loops[index].vertex_index].co + part.location
-                    mesh.uv_layers.active.data[index].uv = (point.x/gw+.5, point.y/gh+.5)
+                texture_box_top(part, roof, gw, gh)
             for offset in (-.44,-.22,0,.22,.44):
                 box("Riot barricade upright", (x,y+d*offset,.40),
                     (w*.12,.055,.28),frame,.010).parent = group

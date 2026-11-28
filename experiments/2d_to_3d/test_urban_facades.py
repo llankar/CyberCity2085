@@ -53,6 +53,25 @@ def test_urban_parapets_have_source_textured_caps(map_name):
         assert "TEXCOORD_0" in top["attributes"]
 
 
+@pytest.mark.parametrize(("map_name", "prefix"), [
+    ("city_exterior_downtown_intersection", "Downtown barrier steel cap"),
+    ("cybercity_street_13_flood_prone_avenue", "Flood barrier weathered steel cap"),
+])
+def test_barrier_caps_project_source_artwork(map_name, prefix):
+    path = catalogue_environment(map_name)
+    if not path.is_file():
+        pytest.skip("Build the experimental map on E: first")
+    with path.open("rb") as model:
+        size = struct.unpack("<4sIII4s", model.read(20))[3]
+        data = json.loads(model.read(size))
+    caps = [node for node in data["nodes"] if node["name"].startswith(prefix)]
+    assert len(caps) >= 2
+    for cap in caps:
+        top, = [part for part in data["meshes"][cap["mesh"]]["primitives"]
+                if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+        assert "TEXCOORD_0" in top["attributes"]
+
+
 def test_parking_garage_retains_angled_vehicle_placements():
     path = catalogue_environment("city_exterior_parking_garage")
     if not path.is_file():
