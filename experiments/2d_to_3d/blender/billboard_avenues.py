@@ -946,7 +946,9 @@ def build(name):
                     (w*.47,d/14,rise/2), frame).parent = group
             continue
         if identifier.endswith("_rail"):
-            box(identifier, (x,y,.23), (w*.49,d*.49,.23), frame).parent = group
+            rail = box(identifier, (x,y,.23), (w*.49,d*.49,.23), frame)
+            rail.parent = group
+            texture_box_top(rail, roof, gw, gh)
             continue
         if "crate" in identifier:
             place(library / "cargo_crate274/model.glb", group, (x,y,0), (w,d,.74))
@@ -1205,8 +1207,7 @@ def build(name):
             box(identifier, (x,y,height/2), (w*.49,d*.49,height/2), wall).parent = group
             trim = box(identifier + " trim", (x,y,height), (w*.49,d*.49,.035), frame)
             trim.parent = group
-            if transit_interchange or (freeway and identifier.startswith("pillar_")):
-                texture_box_top(trim, roof, gw, gh)
+            texture_box_top(trim, roof, gw, gh)
             if transit_interchange and identifier.startswith("platform_"):
                 for side in (-1,1):
                     for offset in (-.30,0,.30):

@@ -11,6 +11,9 @@ from catalogue_test_assets import catalogue_environment
 @pytest.mark.parametrize(("map_name", "identifiers"), [
     ("city_exterior_parking_garage", ("ramp_guard", "west_guard", "east_guard")),
     ("city_district_civic_center", ("southwest_barrier", "southeast_barrier", "north_bollards")),
+    ("city_exterior_parking_garage", ("north_rail", "west_rail", "east_rail")),
+    ("city_exterior_elevated_freeway", ("upper_bridge_west_rail", "lower_bridge_east_rail")),
+    ("cybercity_street_03_elevated_freeway", ("bridge_rail_n trim", "bridge_rail_s trim")),
 ])
 def test_exterior_barriers_have_source_textured_tops(map_name, identifiers):
     path = catalogue_environment(map_name)
