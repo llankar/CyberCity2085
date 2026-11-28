@@ -546,6 +546,9 @@ def build(name):
                                    convoy_crossing=name.endswith("_convoy_crossing"))
                  if name.startswith(("wasteland_outdoor_", "wasteland_city_")) else None)
     wall = make_material("Dark ceramic cladding", (.055, .079, .104, 1), .33, .68)
+    if transit_interchange:
+        bus_enamel = make_material("Transit bus enamel", (.096,.126,.146,1), .48,.44)
+        bus_glass = make_material("Transit bus smoked glazing", (.019,.050,.063,1), .37,.24)
     weathered_facades = civic or industrial or waterfront
     facade_surface = textured_material(
         "Civic weathered concrete" if civic else "Industrial weathered concrete",
@@ -1114,6 +1117,7 @@ def build(name):
                 continue
         if identifier.startswith(("bus_", "truck_", "station_")):
             shelter = identifier.startswith("station_")
+            transit_bus = transit_interchange and identifier.startswith("bus_")
             height = 1.68 if shelter else 1.27
             cover = box(identifier + " roof", (x,y,height), (w*.48,d*.47,.065), frame)
             cover.parent = group
@@ -1135,11 +1139,13 @@ def build(name):
                         box(identifier+" shelter eave light", (x,y+side*d*.468,height-.015),
                             (w*.36,.019,.017),signs[0],.006).parent = group
             else:
-                box(identifier + " chassis", (x,y,.49), (w*.46,d*.44,.31), wall).parent = group
-                box(identifier + " glazing", (x,y,.95), (w*.45,d*.43,.19), seat).parent = group
+                box(identifier + " chassis", (x,y,.49), (w*.46,d*.44,.31),
+                    bus_enamel if transit_bus else wall).parent = group
+                box(identifier + " glazing", (x,y,.95), (w*.45,d*.43,.19),
+                    bus_glass if transit_bus else seat).parent = group
                 for sx in (-1,1):
                     for sy in (-1,1):
-                        if transit_interchange and identifier.startswith("bus_"):
+                        if transit_bus:
                             vertical = d > w
                             radius = .17
                             bpy.ops.mesh.primitive_cylinder_add(
@@ -1154,10 +1160,14 @@ def build(name):
                             continue
                         box(identifier + " wheel", (x+sx*w*.32,y+sy*d*.31,.18),
                             (w*.10,d*.16,.18), wall).parent = group
-                if transit_interchange and identifier.startswith("bus_"):
+                if transit_bus:
                     vertical = d > w
                     length, breadth = max(w,d), min(w,d)
                     for side in (-1,1):
+                        across = side*(w*.46 if vertical else d*.44)
+                        position = (x+across,y,.72) if vertical else (x,y+across,.72)
+                        size = (.022,length*.43,.036) if vertical else (length*.43,.022,.036)
+                        box(identifier+" bus belt trim", position, size, frame,.009).parent = group
                         for offset in (-.29,-.12,.06,.24):
                             along, across = offset*length, side*breadth*.435
                             position = (x+across,y+along,1.00) if vertical else (x+along,y+across,1.00)

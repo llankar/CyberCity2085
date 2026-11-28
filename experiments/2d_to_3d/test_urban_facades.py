@@ -86,6 +86,14 @@ def test_transit_platform_trim_uses_source_artwork(street):
     station_roofs = [node for node in data["nodes"] if node["name"].startswith("station_")
                      and node["name"].endswith(" roof")]
     assert station_roofs
+    bus_parts = [node for node in data["nodes"] if node["name"].startswith("bus_")]
+    for suffix, material in ((" chassis", "Transit bus enamel"),
+                             (" glazing", "Transit bus smoked glazing")):
+        pieces = [node for node in bus_parts if node["name"].endswith(suffix)]
+        assert pieces
+        for piece in pieces:
+            primitive, = data["meshes"][piece["mesh"]]["primitives"]
+            assert data["materials"][primitive["material"]]["name"] == material
     for trim in trims + station_roofs:
         top, = [part for part in data["meshes"][trim["mesh"]]["primitives"]
                 if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
