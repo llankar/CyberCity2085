@@ -8,7 +8,7 @@ from library_placement import place
 
 
 def build_bed(group, x, y, w, d, steel, linen, pad, *, stretcher=False, floor_bedding=False,
-              privacy_side=0, intensive_care=False, blanket_surface=None, project_stretcher_pad=None):
+              privacy_side=0, intensive_care=False, blanket_surface=None, project_bedding_surface=None):
     long_y = d > w
     length, width = (d,w) if long_y else (w,d)
     parts = []
@@ -29,9 +29,9 @@ def build_bed(group, x, y, w, d, steel, linen, pad, *, stretcher=False, floor_be
     piece("Bed frame",0,0,.48,length*.46,width*.43,.065,steel)
     if stretcher:
         piece("Stretcher body pad",-length*.08,0,.566,length*.32,width*.34,.046,pad)
-        if project_stretcher_pad is not None:
+        if project_bedding_surface is not None:
             mattress = parts[-1]
-            project_stretcher_pad(mattress, mattress.location.x, mattress.location.y)
+            project_bedding_surface(mattress, mattress.location.x, mattress.location.y)
         piece("Stretcher headrest",length*.335,0,.58,length*.08,width*.32,.056,pad)
         if intensive_care:
             piece("Treatment sheet",-length*.10,0,.626,length*.29,width*.32,.025,linen)
@@ -58,7 +58,10 @@ def build_bed(group, x, y, w, d, steel, linen, pad, *, stretcher=False, floor_be
         piece("Bed mattress",0,0,.57,length*.44,width*.4,.075,linen)
         piece("Bed pillow",length*.30,0,.66,length*.105,width*.31,.045,linen)
         piece("Bed cover",-length*.13,0,.644,length*.29,width*.405,.021,pad)
-        if blanket_surface is not None:
+        if project_bedding_surface is not None:
+            cover = parts[-1]
+            project_bedding_surface(cover, cover.location.x, cover.location.y)
+        elif blanket_surface is not None:
             cover = parts[-1].data
             cover.materials.append(blanket_surface)
             uv = cover.uv_layers.active.data
