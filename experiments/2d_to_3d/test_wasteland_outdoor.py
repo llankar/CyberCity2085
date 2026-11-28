@@ -420,6 +420,14 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
             rails = [node for node in nodes if node["name"].startswith("South transit running rail")]
             assert len(rails) == 2
             assert all("mesh" in node for node in rails)
+            masonry = [node for node in nodes if node["name"].startswith((
+                "Station perimeter coping", "Station ruin fractured pier", "Station ruin rear wall",
+            ))]
+            assert masonry
+            for node in masonry:
+                crest, = [part for part in data["meshes"][node["mesh"]]["primitives"]
+                          if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                assert "TEXCOORD_0" in crest["attributes"]
             for identifier in ("top_ruin", "west_top_ruin"):
                 ruin = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
                 assert sum(nodes[i]["name"].startswith("Station ruin fractured pier")

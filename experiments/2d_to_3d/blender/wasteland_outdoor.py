@@ -941,6 +941,10 @@ class WastelandOutdoors:
                                   (w*.105,d*.37,height/2),.052).parent = group
             self.concrete_box("Station ruin rear wall", (x,y+d*.365,.37),
                               (w*.34,d*.079,.37),.048).parent = group
+            for masonry in group.children:
+                if masonry.name.startswith(("Station ruin fractured pier", "Station ruin rear wall")):
+                    crest = max(masonry.data.polygons, key=lambda face: face.normal.z)
+                    self.project_source_top(masonry.data, crest, masonry.location.x, masonry.location.y, 0)
             slab = self.concrete_box("Station ruin slipped slab", (x+w*.065,y-d*.125,.30),
                                      (w*.21,d*.218,.095),.036)
             slab.rotation_euler.y = -.23
@@ -1257,6 +1261,8 @@ class WastelandOutdoors:
                                         (length*.49,width*.38,.072))
                 cap.rotation_euler.z = yaw
                 cap.parent = group
+                crest = max(cap.data.polygons, key=lambda face: face.normal.z)
+                self.project_source_top(cap.data, crest, x, y, yaw)
         if stairs:
             for x,y in points:
                 box("Station stair guard post", (x,y,.33),
