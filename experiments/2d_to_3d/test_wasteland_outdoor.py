@@ -788,6 +788,11 @@ def test_wrecked_highway_heavy_wrecks_have_exposed_flatbeds(variant):
     groups = {node["name"]: node["children"] for node in nodes if node.get("children")}
     reconstructed = Path("E:/CyberCity2085-3d-lab/environment-library/assets/"
                          "convoy_reconstructed_wreck/model.glb")
+    for name in ("north_collapsed_span", "south_collapsed_ramp"):
+        roadbed = next(node for node in nodes if node["name"] == f"{name} retained roadbed")
+        top, = [part for part in data["meshes"][roadbed["mesh"]]["primitives"]
+                if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+        assert "TEXCOORD_0" in top["attributes"]
     for identifier in ("wreck_mid_w", "wreck_mid_e", "wreck_e", "wreck_far_e", "wreck_middle5"):
         parts = [nodes[index] for index in groups[f"Occludable_{identifier}"]]
         if reconstructed.is_file():
