@@ -409,11 +409,12 @@ def build(name):
             mesh.from_pydata([(x,y,0) for x,y in outline]+top, [], faces)
             concrete_rubble = concrete_partitions and kind == "rubble"
             projected_top = collapsed_tunnel or (
-                kind == "partition" and (concrete_partitions or project_steel_partitions)
+                kind == "partition" and (concrete_partitions or project_steel_partitions or penthouse)
             )
             mesh.materials.append(aged_concrete if concrete_partitions else steel)
             if projected_top or not concrete_partitions:
-                mesh.materials.append((slab_top if collapsed_tunnel else wall_top)
+                mesh.materials.append((slab_top if collapsed_tunnel else
+                                       illustrated_worktop if penthouse else wall_top)
                                       if projected_top else partition_cap)
                 for face in mesh.polygons[1:top_face_count]:
                     face.material_index = 1

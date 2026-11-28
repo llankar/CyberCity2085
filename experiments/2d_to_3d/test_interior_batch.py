@@ -1393,6 +1393,8 @@ def test_steel_partition_tops_export_with_textures():
             name == "city_transit_metro_interchange"
         )
         finish = "Original industrial wall top artwork" if projected else "Worn steel partition top"
+        if name.endswith("_penthouse_atrium"):
+            finish = "Original penthouse worktop artwork"
         for identifier in partitions:
             mesh = data["meshes"][nodes[identifier]["mesh"]]
             top, = (
