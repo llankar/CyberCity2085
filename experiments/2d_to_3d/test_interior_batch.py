@@ -358,6 +358,15 @@ def test_showcase_clinic_and_blacksite_cover_all_surveyed_fixtures():
             required_parts = {"Containment footprint deck", "Containment specimen tray"}
         else:
             identifier = "northeast_scanner"
+            for furniture_id, model_name in (
+                ("north_lab_table", "Medbay triage supply table"),
+                ("central_north_desk", "Medbay care desk"),
+                ("sw_desk", "Medbay care desk"),
+                ("se_desk", "Medbay care desk"),
+            ):
+                group = next(node for node in nodes if node["name"] == f"Occludable_{furniture_id}")
+                assert len(group["children"]) == 1
+                assert nodes[group["children"][0]]["name"].startswith(model_name)
             for seat_id in ("central_sofa_n", "central_sofa_s"):
                 seat_group = next(node for node in nodes if node["name"] == f"Occludable_{seat_id}")
                 assert len(seat_group["children"]) == 1

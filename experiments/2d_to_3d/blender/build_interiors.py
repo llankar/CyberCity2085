@@ -452,6 +452,13 @@ def build(name):
         elif emergency_medbay and kind == "table":
             build_facility_fixture(group, "medbay_supply_table", x, y, w, d,
                                    stretcher_frame, partition_cap, linen)
+        elif name == "city_interior_medical_clinic" and kind == "table":
+            if identifier == "north_lab_table":
+                build_facility_fixture(group, "medbay_supply_table", x, y, w, d,
+                                       steel, partition_cap, linen)
+            else:
+                build_facility_fixture(group, "medbay_care_desk", x, y, w, d,
+                                       steel, partition_cap, console_glass)
         elif emergency_medbay and kind == "machine":
             build_diagnostic_bench(group, x, y, w, d, partition_cap, stretcher_frame, diagnostic_display or console_glass,
                                    telemetry=identifier == "central_machine")
