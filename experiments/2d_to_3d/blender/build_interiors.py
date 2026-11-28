@@ -1142,17 +1142,18 @@ def build(name):
                            (.030,min(w,d)*.065,.022), screen,.009)
                 glow.rotation_euler.z = angle
                 glow.parent = group
-        elif command_deck and kind == "crate":
-            box("Command equipment case shell", (x,y,.33),
+        elif (command_deck or data_vault) and kind == "crate":
+            case_name = "Command equipment case" if command_deck else "Vault service case"
+            box(f"{case_name} shell", (x,y,.33),
                 (w*.46,d*.44,.31), server_housing,.029).parent = group
-            lid = box("Command equipment case lid", (x,y,.658),
+            lid = box(f"{case_name} lid", (x,y,.658),
                       (w*.47,d*.45,.037), partition_cap,.018)
             lid.parent = group
             project_work_surface(lid, x, y)
             for side in (-1, 1):
-                box("Command equipment case latch", (x+side*w*.27,y-d*.449,.59),
+                box(f"{case_name} latch", (x+side*w*.27,y-d*.449,.59),
                     (w*.051,d*.021,.054), steel,.013).parent = group
-            merge_fixture_meshes(group, "Command equipment case")
+            merge_fixture_meshes(group, case_name)
         else:
             placed = place(labs[kind], group, (x,y,0), (length*.97,breadth*.97,1.7), yaw=yaw)
             if blacksite and kind == "pod" and identifier in {"east_pods", "se_pods"}:

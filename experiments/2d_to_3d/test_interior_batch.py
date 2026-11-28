@@ -577,7 +577,11 @@ def test_interior_maps_export_remaining_fixture_groups():
             "nw_bench": "nw_bench worktop", "nw_sink": "Washbasin bowl",
         },
     })
-    additions["city_industrial_data_vault"] = {"vault_core": "Industrial data core"}
+    additions["city_industrial_data_vault"] = {
+        "vault_core": "Industrial data core",
+        **{f"{side}_crate_{position}": "Vault service case"
+           for side in ("west", "east") for position in ("north", "mid")},
+    }
     additions["cybercity_inner_08_police_records"] = {}
     additions["city_interior_corporate_lobby"] = {
         "west_meeting": "Meeting table top", "east_meeting": "Meeting table top",
