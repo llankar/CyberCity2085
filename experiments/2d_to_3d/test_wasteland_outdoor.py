@@ -388,6 +388,12 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
             crates = next(node for node in nodes if node["name"] == "Occludable_cargo_e")
             parts = [nodes[i]["name"] for i in crates["children"]]
             assert sum(part.startswith("Quay crate fitted lid") for part in parts) == 3
+            for index in crates["children"]:
+                lid = nodes[index]
+                if lid["name"].startswith("Quay crate fitted lid"):
+                    top, = [part for part in data["meshes"][lid["mesh"]]["primitives"]
+                            if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                    assert "TEXCOORD_0" in top["attributes"]
             assert sum(part.startswith("Quay crate lid batten") for part in parts) == 6
             cargo = next(node for node in nodes if node["name"] == "Occludable_cargo_e2")
             parts = [nodes[i]["name"] for i in cargo["children"]]
