@@ -190,7 +190,8 @@ def test_metro_column_and_stair_details_keep_independent_visibility():
         pytest.skip("Build the experimental Metro Interchange on E: first")
     with path.open("rb") as model:
         _, _, _, size, _ = struct.unpack("<4sIII4s", model.read(20))
-        nodes = json.loads(model.read(size))["nodes"]
+        data = json.loads(model.read(size))
+    nodes = data["nodes"]
     columns = [node for node in nodes if node["name"].startswith("Occludable_column_")]
     assert len(columns) == 10
     for column in columns:
@@ -202,6 +203,13 @@ def test_metro_column_and_stair_details_keep_independent_visibility():
     for stair in stairs:
         parts = [nodes[index]["name"] for index in stair["children"]]
         assert sum(" tread nosing" in name for name in parts) == 8
+        treads = [nodes[index] for index in stair["children"]
+                  if nodes[index]["name"].split(".")[0].endswith(" tread")]
+        assert len(treads) == 8
+        for tread in treads:
+            top, = [part for part in data["meshes"][tread["mesh"]]["primitives"]
+                    if data["materials"][part["material"]]["name"] == "Original industrial wall top artwork"]
+            assert "TEXCOORD_0" in top["attributes"]
         assert sum(" handrail" in name and " post" not in name for name in parts) == 2
     tracks = [node for node in nodes if node["name"].startswith("Occludable_")
               and node["name"].endswith("_tracks")]

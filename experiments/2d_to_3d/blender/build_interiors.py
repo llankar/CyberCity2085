@@ -891,8 +891,11 @@ def build(name):
             for i in range(8):
                 offset = ((i+.5)/8-.5)*d*direction
                 height = (i+1)*.13
-                box(identifier+" tread", (x,y+offset,height/2),
-                    (w*.47,d/16,height/2), partition_cap if warehouse else steel).parent = group
+                tread = box(identifier+" tread", (x,y+offset,height/2),
+                            (w*.47,d/16,height/2), partition_cap if warehouse else steel)
+                tread.parent = group
+                if metro:
+                    project_work_surface(tread, x, y+offset, material=wall_top)
                 if stair_nosing is not None:
                     edge = y+offset-direction*d*.048
                     box(identifier+" tread nosing", (x,edge,height+.009),
