@@ -423,6 +423,9 @@ def test_freeway_rails_follow_survey_segments(variant):
         assert len(beams) == len(points)-1
         assert sum(" post" in node["name"] for node in parts) >= len(points)
         for beam, ((ax,ay),(bx,by)) in zip(beams, zip(points,points[1:])):
+            top, = [part for part in data["meshes"][beam["mesh"]]["primitives"]
+                    if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+            assert "TEXCOORD_0" in top["attributes"]
             assert beam["translation"] == pytest.approx((
                 (ax+bx)*gw/(2*cw)-gw/2, .54, (ay+by)*gh/(2*ch)-gh/2,
             ), abs=.0001)

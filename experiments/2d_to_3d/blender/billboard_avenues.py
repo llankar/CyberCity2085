@@ -464,8 +464,9 @@ def texture_box_top(part, roof, gw, gh, placement=None):
     mesh.materials.append(roof)
     top = max(mesh.polygons, key=lambda face: face.normal.z)
     top.material_index = len(mesh.materials) - 1
+    rotation = part.rotation_euler.to_matrix()
     for index in top.loop_indices:
-        point = mesh.vertices[mesh.loops[index].vertex_index].co + part.location
+        point = rotation @ mesh.vertices[mesh.loops[index].vertex_index].co + part.location
         if placement is not None:
             point = placement @ point
         mesh.uv_layers.active.data[index].uv = (point.x/gw+.5, point.y/gh+.5)
@@ -647,6 +648,7 @@ def build(name):
                                (length/2,width*.37,.067), guardrail_steel,.015)
                     beam.rotation_euler.z = yaw
                     beam.parent = group
+                    texture_box_top(beam, roof, gw, gh)
                     spans = max(1,math.ceil(length/1.6))
                     start = 0 if segment == 0 else 1
                     for index in range(start,spans+1):
@@ -668,6 +670,8 @@ def build(name):
                                     (length/2,half_width,depth), material,.016)
                         piece.rotation_euler.z = yaw
                         piece.parent = group
+                        if label == "coping":
+                            texture_box_top(piece, roof, gw, gh)
                 else:
                     rail = box(identifier, ((ax+bx)/2,(ay+by)/2,.24),
                                (length/2,width/2,.24), frame)
