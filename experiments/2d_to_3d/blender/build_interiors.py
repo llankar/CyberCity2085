@@ -142,7 +142,8 @@ def build(name):
     depot = name.endswith("_maintenance_depot")
     relay_room = name.endswith("_data_relay_room")
     detention = name.endswith("_detention_block")
-    if cafe or blacksite or apartment_shelter or ruined_clinic or looted_vault or bunker or depot or relay_room or detention:
+    underground_market = name.endswith("_underground_market")
+    if cafe or blacksite or apartment_shelter or ruined_clinic or looted_vault or bunker or depot or relay_room or detention or underground_market:
         worktop_family = "Blacksite" if blacksite else "shelter" if apartment_shelter else "cafe"
         if ruined_clinic:
             worktop_family = "ruined clinic"
@@ -156,6 +157,8 @@ def build(name):
             worktop_family = "relay room"
         if detention:
             worktop_family = "detention block"
+        if underground_market:
+            worktop_family = "underground market"
         artwork_surface = "surface" if apartment_shelter or ruined_clinic or detention else "worktop"
         illustrated_worktop = make_material(f"Original {worktop_family} {artwork_surface} artwork", (.2,.2,.2,1), 0,.83)
         nodes = illustrated_worktop.node_tree.nodes
@@ -198,7 +201,6 @@ def build(name):
         bunker_crate = make_material("Bunker olive crate enamel", (.063,.071,.036,1), .32,.83)
         bunker_furniture = make_material("Bunker dark furniture steel", (.035,.038,.027,1), .38,.82)
         bunker_display = make_material("Bunker dim terminal glass", (.018,.095,.075,1), .12,.49,.035)
-    underground_market = name.endswith("_underground_market")
     if apartment_shelter:
         shelter_wood = make_material("Shelter worn plank wood", (.14,.086,.045,1), 0,.86)
         shelter_iron = make_material("Shelter oxidized angle iron", (.055,.042,.031,1), .40,.81)
@@ -786,11 +788,15 @@ def build(name):
                     handrail.parent = group
         elif kind == "stall":
             if underground_market:
-                box("Salvage market counter", (x,y,.39), (w*.45,d*.44,.39), partition_cap).parent = group
+                open_stall = identifier in {"stall_center_e", "stall_sc", "south_stall_mid", "south_stall_far"}
+                counter = box("Salvage market counter", (x,y,.39), (w*.45,d*.44,.39), partition_cap)
+                counter.parent = group
+                if open_stall:
+                    project_work_surface(counter, x, y)
                 for index, (dx,dy) in enumerate(((-.27,.20),(.03,-.18),(.29,.14))):
                     box("Salvage display bin", (x+w*dx,y+d*dy,.84),
                         (w*.115,d*.115,.064), steel if index == 1 else trim,.016).parent = group
-                if identifier not in {"stall_center_e", "stall_sc", "south_stall_mid", "south_stall_far"}:
+                if not open_stall:
                     for dx in (-.42,.42):
                         for dy in (-.41,.41):
                             box("Salvage canopy upright", (x+w*dx,y+d*dy,.89),

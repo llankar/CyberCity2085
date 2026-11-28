@@ -54,7 +54,8 @@ def test_underground_market_stalls_export_as_independent_meshes():
     with model.open("rb") as stream:
         magic, _, _, length, chunk = struct.unpack("<4sIII4s", stream.read(20))
         assert (magic, chunk) == (b"glTF", b"JSON")
-        nodes = json.loads(stream.read(length))["nodes"]
+        data = json.loads(stream.read(length))
+    nodes = data["nodes"]
     groups = {node["name"]: node for node in nodes}
     _, selected = fixtures(name)
     stalls = [identifier for identifier, kind in selected.items() if kind == "stall"]
@@ -63,6 +64,11 @@ def test_underground_market_stalls_export_as_independent_meshes():
         child, = groups[f"Occludable_{identifier}"]["children"]
         assert nodes[child]["name"].startswith("Salvage market stall")
         assert "mesh" in nodes[child]
+        materials = {data["materials"][part["material"]]["name"]
+                     for part in data["meshes"][nodes[child]["mesh"]]["primitives"]}
+        assert ("Original underground market worktop artwork" in materials) == (
+            identifier in {"stall_center_e", "stall_sc", "south_stall_mid", "south_stall_far"}
+        ), identifier
 
 
 def test_interior_batch_limits_replacements_to_modelled_footprints():
