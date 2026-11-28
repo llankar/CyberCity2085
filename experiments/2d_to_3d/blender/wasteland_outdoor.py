@@ -1217,6 +1217,8 @@ class WastelandOutdoors:
                                          (length*.125,width*.38,.12))
                 slab.rotation_euler = (0,tilt,yaw)
                 slab.parent = group
+                crest = max(slab.data.polygons, key=lambda face: face.normal.z)
+                self.project_source_top(slab.data, crest, slab.location.x, slab.location.y, yaw)
         else:
             count = max(1, round(length/1.25))
             for index in range(count):
@@ -1231,6 +1233,8 @@ class WastelandOutdoors:
                                         (length*.485/count,width*.48,.09))
                 cap.rotation_euler.z = yaw
                 cap.parent = group
+                crest = max(cap.data.polygons, key=lambda face: face.normal.z)
+                self.project_source_top(cap.data, crest, cap.location.x, cap.location.y, yaw)
             if length >= .85:
                 radius = min(.069,width*.22)
                 for label, size, elevation, height in (

@@ -330,6 +330,14 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 assert all(nodes[i]["name"].startswith("Basin drain socket collar")
                            for i in drain["children"])
         if name.endswith("_cratered_waterfront"):
+            coping = [node for node in nodes if node["name"].startswith((
+                "Intact quay coping", "Slumped crater quay block",
+            ))]
+            assert coping
+            for block in coping:
+                crest, = [part for part in data["meshes"][block["mesh"]]["primitives"]
+                          if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                assert "TEXCOORD_0" in crest["attributes"]
             steel = next(material for material in data["materials"] if material["name"] == "Waterfront worn steel")
             assert "normalTexture" in steel
             skiffs = [node for node in nodes if node["name"].startswith("East landing skiff ")]
