@@ -583,7 +583,7 @@ def test_interior_maps_export_remaining_fixture_groups():
            for side in ("west", "east") for position in ("north", "mid")},
     }
     additions["cybercity_inner_08_police_records"] = {}
-    additions["city_interior_server_room"] = {}
+    additions["city_interior_server_room"] = {"center_core": "Central server assembly plinth"}
     additions["city_interior_corporate_lobby"] = {
         "west_meeting": "Meeting table top", "east_meeting": "Meeting table top",
         "west_south_utility": None, "east_south_utility": None,
@@ -669,6 +669,9 @@ def test_interior_maps_export_remaining_fixture_groups():
                     top = max(data["accessors"][part["attributes"]["POSITION"]]["max"][1]
                               for part in primitives)
                     assert top + fixture.get("translation", [0, 0, 0])[1] > .90, identifier
+        if name == "city_interior_server_room":
+            core = [nodes[index]["name"] for index in groups["Occludable_center_core"]]
+            assert sum(part.startswith("Server cabinet bank") for part in core) == 2
         if name.endswith("_server_room"):
             _, selected = fixtures(name)
             for identifier, kind in selected.items():
@@ -686,7 +689,8 @@ def test_interior_maps_export_remaining_fixture_groups():
             for bank in banks:
                 materials = {data["materials"][part["material"]]["name"]
                              for part in data["meshes"][bank["mesh"]]["primitives"]}
-                assert {"Partition cap", "Server bank graphite", "Terminal display"} <= materials
+                assert {"Partition cap", "Server bank graphite"} <= materials
+                assert materials & {"Terminal display", "Console low-light display"}
         if name == "city_industrial_data_vault":
             index, = groups["Occludable_vault_core"]
             assert any(
@@ -947,7 +951,7 @@ def test_server_banks_export_as_grouped_cabinets_with_power_indicators():
     for map_name, expected in (
         ("cybercity_inner_05_server_room", 10),
         ("cybercity_inner_15_data_vault", 8),
-        ("city_interior_server_room", 13),
+        ("city_interior_server_room", 15),
         ("wasteland_inner_08_data_relay_room", 7),
     ):
         path = OUTPUT / map_name / "environment.glb"
@@ -998,7 +1002,8 @@ def test_server_banks_export_as_grouped_cabinets_with_power_indicators():
         for index in banks:
             parts = data["meshes"][nodes[index]["mesh"]]["primitives"]
             materials = {data["materials"][part["material"]]["name"] for part in parts}
-            assert {"Server bank graphite", "Terminal display"} <= materials
+            assert "Server bank graphite" in materials
+            assert materials & {"Terminal display", "Console low-light display"}
             if map_name.endswith("_data_relay_room"):
                 assert "Relay oxidized cabinet frame" in materials
                 assert "Interior service steel" not in materials

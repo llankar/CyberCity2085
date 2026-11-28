@@ -1114,6 +1114,13 @@ def build(name):
                     box("Bunker crate latch", (cx+edge*case_w*.24,cy-case_d*.452,.573),
                         (case_w*.052,.027,.045), partition_cap,.009).parent = group
             merge_fixture_meshes(group, "Bunker olive crate pair")
+        elif server_room and kind == "pod" and identifier == "center_core":
+            box("Central server assembly plinth", (x,y,.10),
+                (w*.48,d*.47,.10), partition_cap,.035).parent = group
+            for lane in (-1, 1):
+                build_server_bank(group, x+lane*w*.205, y, w*.36, d*.83,
+                                  server_housing, partition_cap, console_glass,
+                                  vented_lids=True, height_scale=.81)
         elif data_vault and kind == "pod" and identifier == "core":
             for label, height, thickness, radius, material in (
                 ("Vault octagonal base", .11, .22, .49, partition_cap),
