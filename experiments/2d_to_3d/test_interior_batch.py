@@ -358,6 +358,10 @@ def test_showcase_clinic_and_blacksite_cover_all_surveyed_fixtures():
             required_parts = {"Containment footprint deck", "Containment specimen tray"}
         else:
             identifier = "northeast_scanner"
+            for seat_id in ("central_sofa_n", "central_sofa_s"):
+                seat_group = next(node for node in nodes if node["name"] == f"Occludable_{seat_id}")
+                assert len(seat_group["children"]) == 1
+                assert nodes[seat_group["children"][0]]["name"].startswith("Clinic waiting island")
             required_parts = {"Scanner gantry shell", "Scanner patient table", "Scanner table lift",
                               "Scanner table foot", "Scanner table end cap", "Scanner diagnostic lens"}
             beds = [node for node in nodes if node["name"].startswith("Clinic treatment bed")]

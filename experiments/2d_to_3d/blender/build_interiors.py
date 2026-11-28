@@ -128,6 +128,8 @@ def build(name):
     stair_nosing = make_material("Amber stair nosing", (.58,.29,.042,1), .29,.62) if (
         name in {"city_transit_metro_interchange", "cybercity_inner_13_warehouse_floor"}) else None
     upholstery = make_material("Lobby upholstery", (.16,.085,.045,1) if ruined else (.08,.20,.23,1), 0,.86)
+    if name == "city_interior_medical_clinic":
+        upholstery = make_material("Clinic blue vinyl", (.021,.085,.105,1), 0,.68)
     leaves = make_material("Indoor foliage", (.07,.19,.09,1), 0,.86)
     worktop = make_material("Brushed equipment worktop", (.055,.078,.090,1), .58,.63)
     cafe = name.endswith("_cyber_cafe")
@@ -725,6 +727,22 @@ def build(name):
         elif kind == "sofa" and apartment_shelter:
             build_facility_fixture(group, "shelter_sofa", x, y, w, d,
                                    shelter_iron, bedding_canvas, bedding_blankets[0])
+        elif kind == "sofa" and name == "city_interior_medical_clinic":
+            # The original waiting islands show two outward-facing rows of three seats.
+            box("Waiting island beam", (x,y,.25), (w*.35,d*.44,.055), steel,.025).parent = group
+            for end in (-1, 1):
+                box("Waiting island leg", (x,y+end*d*.32,.12),
+                    (w*.22,d*.04,.12),steel,.02).parent = group
+            for row in (-1, 1):
+                for offset in (-.30, 0, .30):
+                    seat_y = y+offset*d
+                    box("Waiting seat cushion", (x+row*w*.265,seat_y,.36),
+                        (w*.18,d*.133,.052),upholstery,.025).parent = group
+                    back = box("Waiting seat backrest", (x+row*w*.112,seat_y,.57),
+                               (w*.044,d*.124,.19),upholstery,.027)
+                    back.rotation_euler.y = -row*math.radians(9)
+                    back.parent = group
+            merge_fixture_meshes(group, "Clinic waiting island")
         elif kind == "sofa":
             box(identifier+" frame", (x,y,.18), (w*.47,d*.46,.16), steel).parent = group
             box(identifier+" cushions", (x,y,.37), (w*.43,d*.39,.088), upholstery).parent = group
