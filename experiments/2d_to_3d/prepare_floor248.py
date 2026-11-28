@@ -287,6 +287,14 @@ def main():
         top, bottom = (round(y*sy) for y in road_rows)
         road_repairs = np.zeros_like(mask)
         road_repairs[top:bottom] = vehicle_repairs[top:bottom]
+        if suffix == "_wrecked_highway":
+            # The northbound lane crosses above the shared asphalt band.
+            # All five heavy wreck footprints sit on the paved lanes.
+            heavy_wrecks = {"wreck_mid_w", "wreck_mid_e", "wreck_e", "wreck_far_e", "wreck_middle5"}
+            for row in survey["walls"]:
+                if row["id"] in heavy_wrecks and "rect" in row:
+                    x1,y1,x2,y2 = row["rect"]
+                    road_repairs[round(y1*sy):round(y2*sy), round(x1*sx):round(x2*sx)] = 255
         x1,y1,x2,y2 = sample_rect
         road_sample = original.crop((round(x1*sx),round(y1*sy),round(x2*sx),round(y2*sy)))
         result = restore_surface_detail(result, road_repairs & mask, road_sample, round(32*sx))
