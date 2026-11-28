@@ -648,7 +648,13 @@ class WastelandOutdoors:
             angle = -wreck_yaws[name]
             c,s = abs(math.cos(angle)),abs(math.sin(angle))
             scale = min(w/(length*c+breadth*s), d/(length*s+breadth*c))
-            self.convoy_vehicle(group, name, x, y, length*scale, breadth*scale, angle)
+            wreck = self.library / "convoy_reconstructed_wreck/model.glb"
+            if wreck.is_file():
+                for mesh in place(wreck, group, (x,y,0),
+                                  (length*scale,breadth*scale,2.25), yaw=angle, merge=True):
+                    mesh.name = "Highway reconstructed stripped truck"
+            else:
+                self.convoy_vehicle(group, name, x, y, length*scale, breadth*scale, angle)
         elif self.scavenger_plaza and name == "wreck_se":
             angle = math.atan2(-48*self.gh/self.ch, 38*self.gw/self.cw)
             breadth = min(breadth, length*.48)

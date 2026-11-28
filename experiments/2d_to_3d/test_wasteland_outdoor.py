@@ -652,10 +652,19 @@ def test_wrecked_highway_heavy_wrecks_have_exposed_flatbeds(variant):
         data = json.loads(model.read(size))
         nodes = data["nodes"]
     groups = {node["name"]: node["children"] for node in nodes if node.get("children")}
+    reconstructed = Path("E:/CyberCity2085-3d-lab/environment-library/assets/"
+                         "convoy_reconstructed_wreck/model.glb")
     for identifier in ("wreck_mid_w", "wreck_mid_e", "wreck_e", "wreck_far_e", "wreck_middle5"):
-        parts = [nodes[index]["name"] for index in groups[f"Occludable_{identifier}"]]
-        assert sum(part.startswith("Wreck flatbed crossmember") for part in parts) == 7
-        assert sum(part.startswith("Convoy wheel") for part in parts) == 6
+        parts = [nodes[index] for index in groups[f"Occludable_{identifier}"]]
+        if reconstructed.is_file():
+            truck, = parts
+            assert truck["name"].startswith("Highway reconstructed stripped truck")
+            primitives = data["meshes"][truck["mesh"]]["primitives"]
+            assert any("baseColorTexture" in data["materials"][part["material"]]["pbrMetallicRoughness"]
+                       for part in primitives)
+        else:
+            assert sum(part["name"].startswith("Wreck flatbed crossmember") for part in parts) == 7
+            assert sum(part["name"].startswith("Convoy wheel") for part in parts) == 6
     assert not any(nodes[index]["name"].startswith("Wreck flatbed")
                    for index in groups["Occludable_wreck_sw"])
     for identifier in ("north_collapsed_span", "south_collapsed_ramp"):
