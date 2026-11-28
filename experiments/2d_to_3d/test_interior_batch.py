@@ -807,6 +807,12 @@ def test_server_banks_export_as_grouped_cabinets_with_power_indicators():
                 assert "mesh" in threshold
                 assert threshold["translation"][1] < .02
             core = next(node for node in nodes if node["name"] == "Occludable_relay_core")
+            array, = [nodes[index] for index in core["children"]
+                      if nodes[index]["name"] == "Wasteland relay processor array"]
+            assert any(
+                data["materials"][part["material"]]["name"] == "Original relay room worktop artwork"
+                for part in data["meshes"][array["mesh"]]["primitives"]
+            )
             cooling, = [nodes[index] for index in core["children"]
                         if nodes[index]["name"] == "Relay processor heatsinks"]
             assert len(data["meshes"][cooling["mesh"]]["primitives"]) == 2

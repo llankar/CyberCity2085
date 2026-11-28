@@ -584,7 +584,8 @@ def build(name):
             tray = next(part for part in group.children if part.name.startswith("Vault display tray"))
             project_work_surface(tray, x, y, rotation)
         elif relay_room and kind == "data_core":
-            build_facility_fixture(group, "relay_core", x, y, w, d, server_housing, partition_cap, console_glass)
+            build_facility_fixture(group, "relay_core", x, y, w, d, server_housing, partition_cap, console_glass,
+                                   project_relay_plates=project_work_surface)
         elif kind in {"meeting_table", "inspection_pit", "spare_tires", "command_console", "command_wall", "command_table", "vault_core", "clinic_reception", "shelter_kitchen", "records_desk", "data_core"}:
             fixture_steel = stretcher_frame if kind == "clinic_reception" and ruined_clinic else steel
             if bunker:

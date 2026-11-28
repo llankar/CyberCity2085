@@ -535,7 +535,7 @@ def merge_fixture_meshes(group, label, *, pieces=None):
     bpy.context.object.name = label
 
 
-def build_facility_fixture(group, kind, x, y, w, d, steel, trim, screen):
+def build_facility_fixture(group, kind, x, y, w, d, steel, trim, screen, *, project_relay_plates=None):
     vertical = d > w
     length, width = (d,w) if vertical else (w,d)
 
@@ -712,6 +712,10 @@ def build_facility_fixture(group, kind, x, y, w, d, steel, trim, screen):
                 along = bay*length*.24
                 part("Relay processor access plate", along,across,.893,length*.102,width*.096,.017,trim)
                 part("Relay processor status strip", along,across,.913,length*.062,width*.018,.009,screen)
+        if project_relay_plates is not None:
+            for plate in group.children:
+                if plate.name.startswith("Relay processor access plate"):
+                    project_relay_plates(plate, plate.location.x, plate.location.y)
         merge_fixture_meshes(group, "Wasteland relay processor array")
         for lane in (-1, 0, 1):
             across = lane*width*.265
