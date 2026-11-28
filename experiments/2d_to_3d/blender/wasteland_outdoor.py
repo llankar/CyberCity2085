@@ -1019,6 +1019,8 @@ class WastelandOutdoors:
             slab.parent = group
         elif (self.ruined_downtown and name.startswith(("wall_", "barrier_", "rubble_"))) or (
             self.scavenger_plaza and name == "wall_e"
+        ) or (
+            (self.burned_market or self.flooded_square) and name.startswith("rubble_")
         ):
             self.downtown_road_cover(group, name, x, y, length, breadth, yaw)
         elif any(part in name for part in ("ruin","rubble","wall","barrier")):

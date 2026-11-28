@@ -198,6 +198,18 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
         surveyed = json.loads(survey_path.read_text())["walls"]
         assert {f"Occludable_{row['id']}" for row in surveyed if row.get("kind") != "water"} <= names, name
         assert not {f"Occludable_{row['id']}" for row in surveyed if row.get("kind") == "water"} & names, name
+        if name.endswith(("_burned_market_block", "_flooded_civic_square")):
+            for row in surveyed:
+                if not row["id"].startswith("rubble_"):
+                    continue
+                root = next(node for node in nodes if node["name"] == f"Occludable_{row['id']}")
+                caps = [nodes[i] for i in root["children"]
+                        if nodes[i]["name"].startswith("Downtown fallen masonry")]
+                assert len(caps) == 3
+                for cap in caps:
+                    top, = [part for part in data["meshes"][cap["mesh"]]["primitives"]
+                            if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                    assert "TEXCOORD_0" in top["attributes"]
         open_buses = {
             "ruined_downtown": ("bus_sw", "wreck_mid_e"),
             "flooded_civic_square": ("bus_west",),
