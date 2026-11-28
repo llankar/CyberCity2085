@@ -887,6 +887,8 @@ def test_server_banks_export_as_grouped_cabinets_with_power_indicators():
             materials = {data["materials"][part["material"]]["name"] for part in parts}
             assert {"Server bank graphite", "Terminal display"} <= materials
             if map_name.endswith("_data_relay_room"):
+                assert "Relay oxidized cabinet frame" in materials
+                assert "Interior service steel" not in materials
                 assert len(parts) == 3
                 roof = max(data["accessors"][part["attributes"]["POSITION"]]["max"][1]
                            for part in parts)

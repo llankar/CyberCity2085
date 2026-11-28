@@ -255,6 +255,8 @@ def build(name):
             texture.image = bpy.data.images.load(str(out / f"stall_canvas_{color}.png"))
             material.node_tree.links.new(texture.outputs["Color"], nodes["Principled BSDF"].inputs["Base Color"])
             stall_canvas.append(material)
+    if relay_room:
+        relay_server_frame = make_material("Relay oxidized cabinet frame", (.028,.035,.032,1), .46,.84)
     server_housing = make_material("Server bank graphite", (.025,.041,.053,1), .59,.64) if server_map or bunker or relay_room else None
     checkpoint = name == "city_industrial_security_checkpoint"
     warning = make_material("Checkpoint amber hardware", (.48,.24,.045,1), .55,.51) if checkpoint else None
@@ -712,7 +714,8 @@ def build(name):
         elif (relay_room and kind in {"relay_server", "rack"}) or (bunker and identifier in {"north_servers_w", "north_servers_e"}) or (server_map and (
             identifier.startswith(("rack_", "server_", "north_server_")) or identifier.endswith(("_rack", "_server"))
         )):
-            build_server_bank(group, x, y, w, d, server_housing, steel, screen,
+            build_server_bank(group, x, y, w, d, server_housing,
+                              relay_server_frame if relay_room else steel, screen,
                               vented_lids=relay_room)
         elif apartment_shelter and kind == "rack":
             build_rack(group, x, y, w, d, shelter_iron, shelter_wood)

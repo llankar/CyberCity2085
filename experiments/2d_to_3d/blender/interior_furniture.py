@@ -503,6 +503,13 @@ def build_server_bank(group, x, y, w, d, housing, frame, indicator, *, vented_li
         part("Server cabinet frame", offset,0,.86,span*.48,depth*.45,.86,frame)
         part("Server cabinet lid", offset,0,1.747,span*.46,depth*.465,.038,housing)
         if vented_lids:
+            for end in (-1, 1):
+                face = offset+end*span*.481
+                part("Relay inset cabinet end panel", face,0,.91,
+                     span*.013,depth*.343,.66,housing)
+                for height in (.45,.60,.75):
+                    part("Relay pressed end panel rib", face+end*span*.015,0,height,
+                         span*.009,depth*.245,.024,frame)
             part("Relay exhaust housing", offset,0,1.805,span*.31,depth*.30,.026,frame)
             for slot in (-2,-1,0,1,2):
                 part("Relay exhaust fin", offset+slot*span*.102,0,1.846,
