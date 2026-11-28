@@ -107,8 +107,14 @@ def test_downtown_garden_kiosk_exports_roof_planting():
         pytest.skip("Build Downtown Intersection on E: first")
     with path.open("rb") as model:
         size = struct.unpack("<4sIII4s", model.read(20))[3]
-        nodes = json.loads(model.read(size))["nodes"]
+        data = json.loads(model.read(size))
+    nodes = data["nodes"]
     kiosk = next(node for node in nodes if node["name"] == "Occludable_southeast_kiosk")
+    slab, = [nodes[index] for index in kiosk["children"]
+             if nodes[index]["name"] == "Garden kiosk roof slab"]
+    top, = [part for part in data["meshes"][slab["mesh"]]["primitives"]
+            if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+    assert "TEXCOORD_0" in top["attributes"]
     parts = [nodes[index]["name"] for index in kiosk["children"]]
     assert sum(part.startswith("Garden kiosk raised planter") for part in parts) == 2
     assert sum(part.startswith("Garden kiosk roof planting") for part in parts) == 10

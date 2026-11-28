@@ -1188,7 +1188,10 @@ def build(name):
             continue
         if name == "city_exterior_downtown_intersection" and identifier == "southeast_kiosk":
             box("Garden kiosk shell", (x,y,.68), (w*.46,d*.46,.68),wall,.055).parent = group
-            box("Garden kiosk roof slab", (x,y,1.39), (w*.49,d*.49,.07),frame,.03).parent = group
+            slab = box("Garden kiosk roof slab", (x,y,1.39),
+                       (w*.49,d*.49,.07),frame,.03)
+            slab.parent = group
+            texture_box_top(slab, roof, gw, gh)
             green = make_material("Garden kiosk green canopy light", (.07,.55,.13,1), .15,.44, .88)
             for side in (-1,1):
                 box("Garden kiosk luminous eave", (x,y+side*d*.467,1.28),
