@@ -791,7 +791,22 @@ def build(name):
         elif apartment_shelter and kind == "rack":
             build_rack(group, x, y, w, d, shelter_iron, shelter_wood)
         elif kind == "rack":
-            build_rack(group, x, y, w, d, steel, trim, records=name.endswith("_police_records"))
+            if warehouse:
+                build_rack(group, x, y, w, d, partition_cap, rail)
+                count = max(2, round(length / .85))
+                span = length / count
+                for index in range(count):
+                    offset = (index+.5)*span-length/2
+                    cx, cy = (x,y+offset) if vertical else (x+offset,y)
+                    half_w, half_d = (w*.36,span*.44) if vertical else (span*.44,d*.36)
+                    for height in (.592, 1.372, 2.152):
+                        carton = box("Warehouse rack cargo case", (cx,cy,height),
+                                     (half_w,half_d,.174), partition_cap,.026)
+                        carton.parent = group
+                        if height > 2:
+                            project_work_surface(carton, cx, cy)
+            else:
+                build_rack(group, x, y, w, d, steel, trim, records=police_records)
         elif kind == "track":
             box(identifier+" ballast", (x,y,.012), (w/2,d/2,.012), ballast).parent = group
             count = max(1, round(w/.40))

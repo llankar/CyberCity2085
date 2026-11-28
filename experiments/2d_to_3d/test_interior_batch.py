@@ -815,6 +815,15 @@ def test_interior_maps_export_remaining_fixture_groups():
                     for part in data["meshes"][nodes[index]["mesh"]]["primitives"]
                 ), identifier
         if name == "cybercity_inner_13_warehouse_floor":
+            for shelf in ("shelf_n1", "shelf_n2", "shelf_n3", "shelf_n4", "shelf_mid",
+                          "shelf_w", "west_shelf", "south_shelf"):
+                cargo = [nodes[index] for index in groups[f"Occludable_{shelf}"]
+                         if nodes[index]["name"].startswith("Warehouse rack cargo case")]
+                assert len(cargo) >= 6, shelf
+                assert any(
+                    data["materials"][part["material"]]["name"] == "Original warehouse worktop artwork"
+                    for case in cargo for part in data["meshes"][case["mesh"]]["primitives"]
+                ), shelf
             for bench in ("bench_mid", "bench_e", "bench_w", "bench_sw"):
                 top = next(nodes[index] for index in groups[f"Occludable_{bench}"]
                            if nodes[index]["name"].startswith("Workbench steel top"))
