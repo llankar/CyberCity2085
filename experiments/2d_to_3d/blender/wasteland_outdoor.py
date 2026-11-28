@@ -14,7 +14,7 @@ from waterfront_skiffs import SKIFFS
 
 
 class WastelandOutdoors:
-    def project_waterfront_deck(self, mesh, face, center_x, center_y, yaw):
+    def project_source_top(self, mesh, face, center_x, center_y, yaw):
         if self.surveyed_surface is None:
             return
         mesh.materials.append(self.surveyed_surface)
@@ -56,7 +56,7 @@ class WastelandOutdoors:
                 face.material_index = 1
             yaw = math.atan2(by-ay,bx-ax)
             center_x, center_y = (ax+bx)/2, (ay+by)/2
-            self.project_waterfront_deck(mesh, mesh.polygons[0], center_x, center_y, yaw)
+            self.project_source_top(mesh, mesh.polygons[0], center_x, center_y, yaw)
             hull = bpy.data.objects.new(name, mesh)
             bpy.context.collection.objects.link(hull)
             for offset in (-.28,-.02,.23):
@@ -101,7 +101,7 @@ class WastelandOutdoors:
             mesh.materials.append(self.steel)
             center_x, center_y = (ax+bx)/2, (ay+by)/2
             yaw = math.atan2(by-ay,bx-ax)
-            self.project_waterfront_deck(mesh, mesh.polygons[0], center_x, center_y, yaw)
+            self.project_source_top(mesh, mesh.polygons[0], center_x, center_y, yaw)
             hull = bpy.data.objects.new(f"East landing skiff {name}", mesh)
             bpy.context.collection.objects.link(hull)
             for offset in (-.24,.06):
@@ -910,8 +910,11 @@ class WastelandOutdoors:
             elif self.cratered_waterfront:
                 self.waterfront_warehouse_ruin(group, name, x, y, w, d)
         elif self.irradiated_basin and name in {"west_ruin", "east_ruin"}:
-            self.concrete_box("Basin ruined foundation", (x,y,.062),
-                              (w*.46,d*.46,.062)).parent = group
+            foundation = self.concrete_box("Basin ruined foundation", (x,y,.062),
+                                           (w*.46,d*.46,.062))
+            foundation.parent = group
+            top = max(foundation.data.polygons, key=lambda face: face.normal.z)
+            self.project_source_top(foundation.data, top, x, y, 0)
             bank = -1 if name == "west_ruin" else 1
             self.concrete_box("Basin surviving bank wall", (x+bank*w*.39,y,.38),
                               (w*.075,d*.46,.38)).parent = group
@@ -1074,7 +1077,7 @@ class WastelandOutdoors:
                        (length*.43,width*.40,.27), self.facade_blue,.085)
             tarp.parent = group
             top = max(tarp.data.polygons, key=lambda face: face.normal.z)
-            self.project_waterfront_deck(tarp.data, top, x, y, yaw)
+            self.project_source_top(tarp.data, top, x, y, yaw)
             for offset in (-.23,.18):
                 box("Quay tarp lashing", (length*offset,0,.714),
                     (.022,width*.37,.016), self.dark,.006).parent = group

@@ -259,6 +259,11 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
         if name.endswith("_irradiated_basin"):
             for identifier in ("west_ruin", "east_ruin"):
                 bank = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
+                base = next(nodes[i] for i in bank["children"]
+                            if nodes[i]["name"].startswith("Basin ruined foundation"))
+                top, = [part for part in data["meshes"][base["mesh"]]["primitives"]
+                        if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                assert "TEXCOORD_0" in top["attributes"]
                 assert sum(nodes[i]["name"].startswith("Basin displaced bank coping")
                            for i in bank["children"]) == 3
             pools = [node for node in nodes if node["name"].startswith("Irradiated basin pool ")]
