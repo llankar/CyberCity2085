@@ -119,12 +119,20 @@ def test_lateral_facade_bands_keep_building_occlusion(name):
         outward = 1 if screen["translation"][2] > housing["translation"][2] else -1
 
         def front(node):
-            part, = data["meshes"][node["mesh"]]["primitives"]
-            bounds = data["accessors"][part["attributes"]["POSITION"]]
-            edge = bounds["max" if outward > 0 else "min"][2]
-            return outward*(node["translation"][2]+edge)
+            key = "max" if outward > 0 else "min"
+            return max(
+                outward*(node["translation"][2]+data["accessors"][part["attributes"]["POSITION"]][key][2])
+                for part in data["meshes"][node["mesh"]]["primitives"]
+            )
 
         assert front(screen) > front(housing)+.005
+    if name == "city_exterior_billboard_avenue":
+        for identifier in ("north_billboard_block", "north_east_block", "south_east_block"):
+            screen = by_name[identifier+" billboard screen"]
+            part, = [part for part in data["meshes"][screen["mesh"]]["primitives"]
+                     if data["materials"][part["material"]]["name"] == "Original facade billboard artwork"]
+            assert "TEXCOORD_0" in part["attributes"]
+            assert "emissiveTexture" in data["materials"][part["material"]]
 
 def test_billboard_benches_export_as_grouped_panels():
     path = Path("E:/CyberCity2085-3d-lab/generated/phase2/billboard_avenues/"

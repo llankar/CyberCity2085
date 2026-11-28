@@ -25,6 +25,12 @@ BILLBOARD_ROOF_FANS = {
     "north_east_block": ((550, 14, 591, 40),),
     "south_west_block": ((274, 416, 301, 463), (372, 445, 421, 498)),
 }
+# Artwork rectangles measured on a 640×360 review of the original avenue.
+BILLBOARD_FACE_ART = {
+    "north_billboard_block": (229,38,277,54),
+    "north_east_block": (357,43,450,58),
+    "south_east_block": (363,264,442,286),
+}
 
 # Both street variants share the same art and surveyed building footprints.
 ALTERNATE_BILLBOARD_ROOF_FANS = {
@@ -498,6 +504,14 @@ def build(name):
         (.07,.17,.19,1), (.27,.081,.05,1), (.17,.21,.095,1)
     )]
     roof = textured_material("Original rooftop artwork", MAPS / f"{name}.png", .8)
+    billboard_art = None
+    if name == "city_exterior_billboard_avenue":
+        billboard_art = textured_material("Original facade billboard artwork", MAPS / f"{name}.png", .62)
+        tree = billboard_art.node_tree
+        shader = tree.nodes["Principled BSDF"]
+        image = next(node for node in tree.nodes if node.type == "TEX_IMAGE")
+        tree.links.new(image.outputs["Color"], shader.inputs["Emission Color"])
+        shader.inputs["Emission Strength"].default_value = .38
     if wasteland and (wasteland.trainyard or wasteland.wrecked_highway or wasteland.overpass
                      or wasteland.convoy_crossing):
         wasteland.surveyed_surface = roof
@@ -1473,14 +1487,33 @@ def build(name):
         if "billboard" not in name and i % 3 != 0:
             continue
         sign_width = min(w*.75, 4.2)
+        artwork = BILLBOARD_FACE_ART.get(identifier) if billboard_art else None
         for label, offset, thickness, depth, material in (
             ("housing", .10, .115, .42, frame),
             ("screen", .19, .035, .35, signs[i % len(signs)]),
             ("divider", .22, .019, .025, frame),
         ):
+            if artwork and label == "divider":
+                continue
             panel = box(f"{identifier} billboard {label}", (x, front+direction*offset, height-.65),
                         (sign_width/2, thickness, depth), material)
             panel.parent = group
+            if artwork and label == "screen":
+                panel.data.materials.append(billboard_art)
+                uv = panel.data.uv_layers.active
+                left, upper, right, lower = artwork
+                for face in panel.data.polygons:
+                    if direction*face.normal.y < .9:
+                        continue
+                    face.material_index = 1
+                    for index in face.loop_indices:
+                        point = panel.data.vertices[panel.data.loops[index].vertex_index].co
+                        u = .5-direction*point.x/sign_width
+                        v = .5+point.z/(2*depth)
+                        uv.data[index].uv = (
+                            (left+(right-left)*u)/640,
+                            1-(lower-(lower-upper)*v)/360,
+                        )
 
     floor = textured_material("Original avenue pavement", out / "floor.png", .84)
     if name.endswith("_irradiated_basin"):
