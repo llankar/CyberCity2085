@@ -978,10 +978,14 @@ def build(name):
             if penthouse:
                 project_work_surface(surface, x, y, material=illustrated_water)
             for side in (-1,1):
-                box(identifier+" long coping", (x+side*w*.455,y,.327),
-                    (w*.042,d*.49,.054), rail,.014).parent = group
-                box(identifier+" short coping", (x,y+side*d*.455,.327),
-                    (w*.414,d*.042,.054), rail,.014).parent = group
+                for label, center, size in (
+                    ("long", (x+side*w*.455,y,.327), (w*.042,d*.49,.054)),
+                    ("short", (x,y+side*d*.455,.327), (w*.414,d*.042,.054)),
+                ):
+                    coping = box(f"{identifier} {label} coping", center, size, rail, .014)
+                    coping.parent = group
+                    if penthouse:
+                        project_work_surface(coping, center[0], center[1])
                 box(identifier+" submerged light", (x+side*w*.344,y,.305),
                     (.015,d*.35,.009), console_glass,.004).parent = group
             box(identifier+" central jet housing", (x,y,.38), (w*.115,d*.115,.10), steel).parent = group

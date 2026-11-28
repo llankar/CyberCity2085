@@ -866,12 +866,18 @@ def test_interior_maps_export_remaining_fixture_groups():
                 primitive, = data["meshes"][planter["mesh"]]["primitives"]
                 assert data["materials"][primitive["material"]]["name"] == "Atrium graphite planter"
             if name == "city_interior_penthouse_atrium":
-                surface = next(nodes[index] for index in groups["Occludable_center_fountain"]
-                               if nodes[index]["name"] == "center_fountain inset water")
+                fountain = [nodes[index] for index in groups["Occludable_center_fountain"]]
+                surface = next(node for node in fountain if node["name"] == "center_fountain inset water")
                 assert any(
                     data["materials"][part["material"]]["name"] == "Original penthouse fountain water"
                     for part in data["meshes"][surface["mesh"]]["primitives"]
                 )
+                coping = [node for node in fountain if " coping" in node["name"]]
+                assert len(coping) == 4
+                for cap in coping:
+                    top, = [part for part in data["meshes"][cap["mesh"]]["primitives"]
+                            if data["materials"][part["material"]]["name"] == "Original penthouse worktop artwork"]
+                    assert "TEXCOORD_0" in top["attributes"]
             _, selected = fixtures(name)
             for identifier, kind in selected.items():
                 if kind == "bed":
