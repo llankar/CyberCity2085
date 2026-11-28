@@ -328,7 +328,9 @@ def test_civic_facades_export_textured_walls_and_roofs(name, identifier):
     concrete = next(material for material in data["materials"]
                     if material["name"] == "Civic weathered concrete")
     assert "normalTexture" in concrete
-    assert any(" civic roof coping" in part["name"] for part in parts)
+    coping, = [part for part in parts if " civic roof coping" in part["name"]]
+    primitive, = data["meshes"][coping["mesh"]]["primitives"]
+    assert data["accessors"][primitive["indices"]]["count"] >= 96
     if name == "city_district_riot_square":
         assert any(" civic facade band" in part["name"] for part in parts)
         assert any(" plaza-facing facade light" in part["name"] for part in parts)

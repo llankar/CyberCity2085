@@ -365,6 +365,30 @@ def build_freeway_ramps(floor, wall, grid, canvas, traces, rail_rows):
         bpy.context.collection.objects.link(bpy.data.objects.new(name, mesh))
 
 
+def build_civic_roof_coping(identifier, group, points, height, material):
+    corners = [Vector(point) for point in points]
+    normals = []
+    for start, end in zip(corners, corners[1:]+corners[:1]):
+        edge = (end-start).normalized()
+        normals.append(Vector((edge.y,-edge.x)))
+    vertices, faces = [], []
+    for index, corner in enumerate(corners):
+        before, after = normals[index-1], normals[index]
+        miter = (before+after)/max(.35,1+before.dot(after))
+        outer, inner = corner, corner-miter*.10
+        vertices.extend(((*outer,height), (*inner,height),
+                         (*outer,height+.098), (*inner,height+.098)))
+        a, b = index*4, ((index+1)%len(corners))*4
+        faces.extend(((a,b,b+2,a+2), (a+1,a+3,b+3,b+1),
+                      (a+2,b+2,b+3,a+3), (a,a+1,b+1,b)))
+    mesh = bpy.data.meshes.new(identifier+" civic roof coping")
+    mesh.from_pydata(vertices, [], faces)
+    mesh.materials.append(material)
+    coping = bpy.data.objects.new(mesh.name, mesh)
+    bpy.context.collection.objects.link(coping)
+    coping.parent = group
+
+
 def build(name):
     reset_library_cache()
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -606,6 +630,7 @@ def build(name):
                     vx,vy,_ = mesh.vertices[mesh.loops[loop].vertex_index].co
                     uv.data[loop].uv = (vx/gw+.5, vy/gh+.5)
                 if civic:
+                    build_civic_roof_coping(identifier, group, points, height, frame)
                     edges = zip(points,points[1:]+points[:1])
                     for ((ax,ay),(bx,by)), face in zip(edges,mesh.polygons[2:]):
                         dx,dy = bx-ax,by-ay
@@ -617,11 +642,6 @@ def build(name):
                             continue
                         yaw = math.atan2(dy,dx)
                         nx,ny = dy/length,-dx/length
-                        parapet = box(identifier+" civic roof coping",
-                                     ((ax+bx)/2-nx*.045,(ay+by)/2-ny*.045,height+.046),
-                                     (length*.496,.055,.052),frame,.012)
-                        parapet.rotation_euler.z = yaw
-                        parapet.parent = group
                         for z in (.28,height-.25):
                             band = box(identifier+" civic facade band",
                                        ((ax+bx)/2+nx*.038,(ay+by)/2+ny*.038,z),
