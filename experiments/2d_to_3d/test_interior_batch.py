@@ -742,6 +742,12 @@ def test_interior_maps_export_remaining_fixture_groups():
         if name.endswith("_penthouse_atrium"):
             _, selected = fixtures(name)
             for identifier, kind in selected.items():
+                if kind == "bed":
+                    index, = groups[f"Occludable_{identifier}"]
+                    assert any(
+                        data["materials"][part["material"]]["name"] == "Original penthouse worktop artwork"
+                        for part in data["meshes"][nodes[index]["mesh"]]["primitives"]
+                    ), identifier
                 if kind not in {"table", "sofa"}:
                     continue
                 label = f"{identifier} worktop" if kind == "table" else f"{identifier} cushions"

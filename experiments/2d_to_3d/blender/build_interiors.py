@@ -768,7 +768,7 @@ def build(name):
                           privacy_side=privacy_side,
                           blanket_surface=blanket_surface,
                           project_bedding_surface=(project_work_surface
-                                                   if ruined_clinic or detention or abandoned_shelter else None),
+                                                   if ruined_clinic or detention or abandoned_shelter or penthouse else None),
                           intensive_care=emergency_medbay and identifier == "bed_center")
         elif (relay_room and kind in {"relay_server", "rack"}) or (bunker and identifier in {"north_servers_w", "north_servers_e"}) or (server_map and (
             identifier.startswith(("rack_", "server_", "north_server_")) or identifier.endswith(("_rack", "_server"))
