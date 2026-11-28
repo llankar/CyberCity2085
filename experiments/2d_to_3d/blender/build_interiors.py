@@ -789,7 +789,16 @@ def build(name):
         elif kind == "stall":
             if underground_market:
                 open_stall = identifier in {"stall_center_e", "stall_sc", "south_stall_mid", "south_stall_far"}
-                counter = box("Salvage market counter", (x,y,.39), (w*.45,d*.44,.39), partition_cap)
+                for offset in (-.33, .33):
+                    box("Salvage counter trestle", (x+w*offset,y,.34),
+                        (w*.064,d*.39,.34), partition_cap,.023).parent = group
+                box("Salvage counter lower shelf", (x,y,.22),
+                    (w*.42,d*.39,.044), steel,.017).parent = group
+                box("Salvage counter rear apron", (x,y+d*.35,.48),
+                    (w*.39,d*.057,.18), trim,.016).parent = group
+                box("Salvage stock case", (x-w*.12,y,.37),
+                    (w*.14,d*.20,.102), partition_cap,.025).parent = group
+                counter = box("Salvage market counter", (x,y,.724), (w*.45,d*.44,.056), partition_cap)
                 counter.parent = group
                 if open_stall:
                     project_work_surface(counter, x, y)

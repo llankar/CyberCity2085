@@ -66,6 +66,7 @@ def test_underground_market_stalls_export_as_independent_meshes():
         assert "mesh" in nodes[child]
         materials = {data["materials"][part["material"]]["name"]
                      for part in data["meshes"][nodes[child]["mesh"]]["primitives"]}
+        assert {"Interior service steel", "Partition cap"} <= materials, identifier
         assert ("Original underground market worktop artwork" in materials) == (
             identifier in {"stall_center_e", "stall_sc", "south_stall_mid", "south_stall_far"}
         ), identifier
