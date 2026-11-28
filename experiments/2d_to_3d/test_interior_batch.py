@@ -970,9 +970,13 @@ def test_interior_maps_export_remaining_fixture_groups():
                 parts = [nodes[index]["name"] for index in groups[f"Occludable_vault_wall_{side}"]]
                 assert sum(part.startswith("Vault ring armor cap") for part in parts) == 4
         if name.endswith("_collapsed_tunnel"):
-            for identifier in ("collapsed_span_n", "collapsed_span_s"):
+            _, selected = fixtures(name)
+            for identifier, kind in selected.items():
+                if kind not in {"partition", "rubble"}:
+                    continue
                 parts = [nodes[index] for index in groups[f"Occludable_{identifier}"]]
-                assert sum(part["name"].startswith("Tunnel exposed slab reinforcement") for part in parts) == 3
+                if kind == "rubble":
+                    assert sum(part["name"].startswith("Tunnel exposed slab reinforcement") for part in parts) == 3
                 slab = next(part for part in parts if part["name"] == identifier)
                 materials = {data["materials"][primitive["material"]]["name"]
                              for primitive in data["meshes"][slab["mesh"]]["primitives"]}

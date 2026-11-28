@@ -393,7 +393,7 @@ def build(name):
                    for i,(x,y) in enumerate(outline)]
             mesh.from_pydata([(x,y,0) for x,y in outline]+top, [], faces)
             concrete_rubble = concrete_partitions and kind == "rubble"
-            projected_slab = collapsed_tunnel and kind == "rubble"
+            projected_slab = collapsed_tunnel
             mesh.materials.append(aged_concrete if concrete_partitions else steel)
             if projected_slab or not concrete_partitions:
                 mesh.materials.append(slab_top if projected_slab else partition_cap)
