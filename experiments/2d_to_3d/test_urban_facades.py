@@ -255,6 +255,10 @@ def test_lateral_facade_bands_keep_building_occlusion(name):
     assert bands <= grouped
     rear_doors = {index for index, node in enumerate(nodes) if " rear service door" in node["name"]}
     assert rear_doors and rear_doors <= grouped
+    if name.endswith("_neon_market_alley"):
+        pilasters = {index for index, node in enumerate(nodes) if " rear facade pilaster" in node["name"]}
+        assert len(pilasters) == 2 * len(rear_doors)
+        assert pilasters <= grouped
     parapets = {index for index, node in enumerate(nodes) if " roof parapet" in node["name"]}
     assert parapets and parapets <= grouped
     for index in parapets:

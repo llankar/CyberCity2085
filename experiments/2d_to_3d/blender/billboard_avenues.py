@@ -1574,7 +1574,7 @@ def build(name):
                         (.035,d*.48,.06), frame).parent = group
             if w >= 2.4:
                 back = y - direction*d/2
-                if name.endswith("_downtown_intersection"):
+                if market_alley or name.endswith("_downtown_intersection"):
                     for offset in (-.43,.43):
                         box(identifier+" rear facade pilaster",
                             (x+w*offset,back-direction*.045,height*.49),
