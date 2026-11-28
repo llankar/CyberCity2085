@@ -154,6 +154,7 @@ def build(name):
     command_deck = name == "city_interior_command_deck"
     command_interior = name.endswith("_control_center") or command_deck
     data_vault = name.endswith("_data_vault")
+    server_room = name.endswith("_server_room")
     illustrated_family = next((family for applies, family in (
         (cafe, "cafe"), (blacksite, "Blacksite"), (apartment_shelter, "shelter"),
         (ruined_clinic, "ruined clinic"), (looted_vault, "vault"), (bunker, "bunker"),
@@ -161,6 +162,7 @@ def build(name):
         (underground_market, "underground market"), (abandoned_shelter, "abandoned safehouse"),
         (police_records, "police records"), (corporate_lobby, "corporate lobby"),
         (command_interior, "command interior"), (data_vault, "data vault"),
+        (server_room, "server room"),
     ) if applies), None)
     if illustrated_family is not None:
         artwork_surface = "surface" if apartment_shelter or ruined_clinic or detention or abandoned_shelter else "worktop"
@@ -755,9 +757,9 @@ def build(name):
         elif (relay_room and kind in {"relay_server", "rack"}) or (bunker and identifier in {"north_servers_w", "north_servers_e"}) or (server_map and (
             identifier.startswith(("rack_", "server_", "north_server_")) or identifier.endswith(("_rack", "_server"))
         )):
-            cabinet_frame = relay_server_frame if relay_room else partition_cap if data_vault else steel
+            cabinet_frame = relay_server_frame if relay_room else partition_cap if server_map else steel
             build_server_bank(group, x, y, w, d, server_housing, cabinet_frame, screen,
-                              vented_lids=relay_room or data_vault)
+                              vented_lids=relay_room or server_map)
         elif command_deck and kind == "rack":
             build_server_bank(group, x, y, w, d, server_housing, partition_cap, console_glass,
                               vented_lids=True, height_scale=.73)
@@ -1039,7 +1041,7 @@ def build(name):
             desktop = box(identifier+" worktop", (x,y,.72), (w*.48,d*.46,.065), desk_finish)
             desktop.parent = group
             if (cafe or blacksite or bunker or detention or abandoned_shelter or police_records
-                    or corporate_lobby or command_interior or data_vault):
+                    or corporate_lobby or command_interior or data_vault or server_room):
                 project_work_surface(desktop, x, y)
             if blacksite:
                 for side in (-1, 1):

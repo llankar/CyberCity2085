@@ -583,6 +583,7 @@ def test_interior_maps_export_remaining_fixture_groups():
            for side in ("west", "east") for position in ("north", "mid")},
     }
     additions["cybercity_inner_08_police_records"] = {}
+    additions["city_interior_server_room"] = {}
     additions["city_interior_corporate_lobby"] = {
         "west_meeting": "Meeting table top", "east_meeting": "Meeting table top",
         "west_south_utility": None, "east_south_utility": None,
@@ -668,7 +669,18 @@ def test_interior_maps_export_remaining_fixture_groups():
                     top = max(data["accessors"][part["attributes"]["POSITION"]]["max"][1]
                               for part in primitives)
                     assert top + fixture.get("translation", [0, 0, 0])[1] > .90, identifier
-        if name.endswith("_data_vault"):
+        if name.endswith("_server_room"):
+            _, selected = fixtures(name)
+            for identifier, kind in selected.items():
+                if kind not in {"console", "table"}:
+                    continue
+                top = next(nodes[index] for index in groups[f"Occludable_{identifier}"]
+                           if nodes[index]["name"] == f"{identifier} worktop")
+                assert any(
+                    data["materials"][part["material"]]["name"] == "Original server room worktop artwork"
+                    for part in data["meshes"][top["mesh"]]["primitives"]
+                ), identifier
+        if name.endswith(("_data_vault", "_server_room")):
             banks = [node for node in nodes if node["name"].startswith("Server cabinet bank")]
             assert banks, name
             for bank in banks:
