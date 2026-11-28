@@ -61,7 +61,10 @@ def test_industrial_cargo_roof_details_share_the_container_mesh(name):
     assert containers
     for container in containers:
         primitives = gltf["meshes"][container["mesh"]]["primitives"]
-        assert len(primitives) == 3
+        materials = gltf["materials"]
+        roof, = [part for part in primitives
+                 if materials[part["material"]]["name"] == "Original rooftop artwork"]
+        assert "TEXCOORD_0" in roof["attributes"]
         roof_height = max(gltf["accessors"][part["attributes"]["POSITION"]]["max"][1]
                           for part in primitives)
         assert roof_height > .90

@@ -1019,7 +1019,7 @@ def build(name):
                                 max(w,d), breadth, shipping_skins[(i+index) % len(shipping_skins)],
                                 frame, wall, yaw=math.pi/2 if vertical else 0,
                                 ribbed_roof=industrial or waterfront,
-                                roof_projection=(roof,gw,gh) if waterfront or name == "city_transit_freight_yard" else None)
+                                roof_projection=(roof,gw,gh) if industrial or waterfront else None)
             continue
         if identifier.startswith(("bus_", "truck_", "station_")):
             shelter = identifier.startswith("station_")
