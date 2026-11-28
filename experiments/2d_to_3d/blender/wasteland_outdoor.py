@@ -1435,6 +1435,11 @@ class WastelandOutdoors:
                       (width*.13,.038,.42),self.blue_sheet,.018)
         shutter.rotation_euler.x = street*.24
         shutter.parent = group
+        for index in range(5):
+            z = -.29+index*.135
+            rib = box("Buckled shutter slat", (0,street*.042,z),
+                      (width*.121,.013,.014),self.steel,.005)
+            rib.parent = shutter
         box("Charred market storefront jamb", (x-width*.31,y+street*depth*.25,.67),
             (.055,.055,.67),self.dark,.012).parent = group
         brace = box("Fallen market roof brace",
@@ -1573,8 +1578,9 @@ class WastelandOutdoors:
             return
         vertices = [(-length*.39,-width*.35,1.08), (length*.39,-width*.35,1.08),
                     (length*.39,width*.35,1.08), (-length*.39,width*.35,1.08),
-                    (length*.09,0,1.22)]
-        faces = [(0,1,4), (2,3,4), (3,0,4)]
+                    (length*.09,0,1.22), (length*.34,-width*.16,1.07),
+                    (length*.22,-width*.08,1.15), (length*.33,width*.18,1.10)]
+        faces = [(0,1,4), (2,3,4), (3,0,4), (1,5,6), (1,6,4), (2,4,7)]
         mesh = bpy.data.meshes.new("Torn canvas")
         mesh.from_pydata(vertices, [], faces)
         mesh.materials.append(self.red_canvas if name in {"stall_n", "stall_e"} else self.scorched_canvas)

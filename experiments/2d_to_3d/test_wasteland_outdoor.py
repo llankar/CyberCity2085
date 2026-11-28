@@ -516,6 +516,10 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                     assert data["accessors"][surface["indices"]]["count"] == 72
                     assert sum(part.startswith("Exposed market roof joist") for part in parts) == 2
                     assert sum(part.startswith("Fallen market floor fragment") for part in parts) == 3
+                    shutter = next(nodes[i] for i in ruin["children"]
+                                   if nodes[i]["name"].startswith("Buckled market storefront shutter"))
+                    assert sum(nodes[i]["name"].startswith("Buckled shutter slat")
+                               for i in shutter["children"]) == 5
             for identifier, has_canvas in (("stall_w", False), ("stall_middle", True)):
                 stall = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
                 parts = [nodes[index]["name"] for index in stall["children"]]
