@@ -509,6 +509,8 @@ class WastelandOutdoors:
                 rim.from_pydata(rim_vertices, [], rim_faces)
                 self.project_concrete_uv(rim)
                 rim.materials.append(self.aggregate)
+                for face_index in range(2, len(rim_faces), 4):
+                    self.project_source_top(rim, rim.polygons[face_index], 0, 0, 0)
                 coping = bpy.data.objects.new(rim.name, rim)
                 bpy.context.collection.objects.link(coping)
                 coping.parent = group

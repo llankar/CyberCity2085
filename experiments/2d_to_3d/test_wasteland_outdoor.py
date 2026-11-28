@@ -743,8 +743,11 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                     assert "TEXCOORD_0" in soil["attributes"]
                     coping, = [nodes[i] for i in planter["children"]
                                if nodes[i]["name"].startswith("Flooded planter continuous coping")]
-                    primitive, = data["meshes"][coping["mesh"]]["primitives"]
-                    assert data["accessors"][primitive["indices"]]["count"] == 24*len(row["polygon"])
+                    primitives = data["meshes"][coping["mesh"]]["primitives"]
+                    assert sum(data["accessors"][part["indices"]]["count"] for part in primitives) == 24*len(row["polygon"])
+                    rim_top, = [part for part in primitives
+                                if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                    assert "TEXCOORD_0" in rim_top["attributes"]
                     assert any(nodes[i]["name"].startswith("Flooded planter broken masonry")
                                for i in planter["children"])
         if name.endswith("_burned_market_block"):
