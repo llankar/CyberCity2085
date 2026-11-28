@@ -1112,6 +1112,36 @@ def build(name):
                     box("Bunker crate latch", (cx+edge*case_w*.24,cy-case_d*.452,.573),
                         (case_w*.052,.027,.045), partition_cap,.009).parent = group
             merge_fixture_meshes(group, "Bunker olive crate pair")
+        elif data_vault and kind == "pod" and identifier == "core":
+            for label, height, thickness, radius, material in (
+                ("Vault octagonal base", .11, .22, .49, partition_cap),
+                ("Vault octagonal service rim", .28, .15, .455, server_housing),
+                ("Vault octagonal processor deck", .41, .14, .40, steel),
+            ):
+                bpy.ops.mesh.primitive_cylinder_add(
+                    vertices=8, radius=1, depth=thickness, location=(x,y,height),
+                    rotation=(0,0,math.pi/8),
+                )
+                layer = bpy.context.object
+                layer.name = label
+                layer.scale = (w*radius,d*radius,1)
+                layer.data.materials.append(material)
+                layer.parent = group
+            housing = box("Vault central processor housing", (x,y,.7),
+                          (min(w,d)*.17,min(w,d)*.17,.24), server_housing,.055)
+            housing.rotation_euler.z = math.pi/4
+            housing.parent = group
+            lens = box("Vault central processor cap", (x,y,.97),
+                       (min(w,d)*.125,min(w,d)*.125,.035), console_glass,.018)
+            lens.rotation_euler.z = math.pi/4
+            lens.parent = group
+            for index in range(8):
+                angle = index*math.pi/4
+                glow = box("Vault processor rim indicator",
+                           (x+w*.405*math.cos(angle), y+d*.405*math.sin(angle), .423),
+                           (.030,min(w,d)*.065,.022), screen,.009)
+                glow.rotation_euler.z = angle
+                glow.parent = group
         elif command_deck and kind == "crate":
             box("Command equipment case shell", (x,y,.33),
                 (w*.46,d*.44,.31), server_housing,.029).parent = group

@@ -678,6 +678,10 @@ def test_interior_maps_export_remaining_fixture_groups():
                 for part in data["meshes"][nodes[index]["mesh"]]["primitives"]
             )
         if name == "cybercity_inner_15_data_vault":
+            core = [nodes[index]["name"] for index in groups["Occludable_core"]]
+            assert {"Vault octagonal base", "Vault central processor housing",
+                    "Vault central processor cap"} <= set(core)
+            assert sum(part.startswith("Vault processor rim indicator") for part in core) == 8
             for identifier in ("east_control", "west_console", "north_console_w", "north_console_e"):
                 top = next(nodes[index] for index in groups[f"Occludable_{identifier}"]
                            if nodes[index]["name"] == f"{identifier} worktop")
