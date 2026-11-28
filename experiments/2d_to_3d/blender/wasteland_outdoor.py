@@ -17,8 +17,11 @@ class WastelandOutdoors:
     def project_source_top(self, mesh, face, center_x, center_y, yaw):
         if self.surveyed_surface is None:
             return
-        mesh.materials.append(self.surveyed_surface)
-        face.material_index = len(mesh.materials)-1
+        slot = mesh.materials.find(self.surveyed_surface.name)
+        if slot < 0:
+            slot = len(mesh.materials)
+            mesh.materials.append(self.surveyed_surface)
+        face.material_index = slot
         cosine, sine = math.cos(yaw), math.sin(yaw)
         for loop in face.loop_indices:
             x,y,_ = mesh.vertices[mesh.loops[loop].vertex_index].co
@@ -1584,6 +1587,9 @@ class WastelandOutdoors:
         mesh = bpy.data.meshes.new("Torn canvas")
         mesh.from_pydata(vertices, [], faces)
         mesh.materials.append(self.red_canvas if name in {"stall_n", "stall_e"} else self.scorched_canvas)
+        mesh.uv_layers.new()
+        for face in mesh.polygons:
+            self.project_source_top(mesh, face, x, y, yaw)
         canopy = bpy.data.objects.new("Torn market canvas", mesh)
         bpy.context.collection.objects.link(canopy)
         canopy.parent = group

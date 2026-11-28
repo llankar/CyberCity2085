@@ -525,6 +525,12 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 parts = [nodes[index]["name"] for index in stall["children"]]
                 assert sum(part.startswith("Charred stall upright") for part in parts) == 4
                 assert any(part.startswith("Torn market canvas") for part in parts) == has_canvas
+                if has_canvas:
+                    canopy = next(nodes[i] for i in stall["children"]
+                                  if nodes[i]["name"].startswith("Torn market canvas"))
+                    surface, = data["meshes"][canopy["mesh"]]["primitives"]
+                    assert "TEXCOORD_0" in surface["attributes"]
+                    assert data["materials"][surface["material"]]["name"] == "Original rooftop artwork"
                 if identifier == "stall_w":
                     tray, = [nodes[i] for i in stall["children"]
                              if nodes[i]["name"].startswith("Burned stall fallen stock tray")]
