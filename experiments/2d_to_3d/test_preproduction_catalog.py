@@ -7,6 +7,30 @@ import struct
 
 import pytest
 
+
+def test_shared_catalogue_models_match_original_art_and_wall_traces():
+    from collections import defaultdict
+    import hashlib
+
+    from catalogue_test_assets import GODOT, catalogue_environment
+
+    maps = GODOT.parents[2] / "assets/maps"
+    by_model = defaultdict(list)
+    for entry in json.loads((GODOT / "preproduction_catalog.json").read_text()):
+        name = entry["map"]
+        by_model[catalogue_environment(name)].append(name)
+    shared = [names for names in by_model.values() if len(names) > 1]
+    assert shared
+    for names in shared:
+        signatures = set()
+        for name in names:
+            trace = json.loads((maps / f"{name}.wall-traces.json").read_text(encoding="utf-8"))
+            walls = json.loads((maps / f"{name}.walls.json").read_text(encoding="utf-8"))
+            artwork = hashlib.sha256((maps / f"{name}.png").read_bytes()).hexdigest()
+            signatures.add((artwork, tuple(walls["grid"]), tuple(trace["canvas_size"]),
+                            json.dumps(trace["walls"], sort_keys=True)))
+        assert len(signatures) == 1, names
+
 from catalogue_test_assets import catalogue_environment, has_mesh
 from interior_batch import INTERIORS, MAPS
 
