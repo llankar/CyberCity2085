@@ -40,6 +40,12 @@ def test_exterior_barriers_have_source_textured_tops(map_name, identifiers):
     "city_exterior_downtown_intersection",
     "city_district_civic_center",
     "city_district_riot_square",
+    "city_exterior_waterfront_docks",
+    "cybercity_street_02_neon_market_alley",
+    "cybercity_street_04_waterfront_docks",
+    "cybercity_street_06_downtown_intersection",
+    "cybercity_street_07_neon_market_alley",
+    "cybercity_street_09_waterfront_docks",
 ])
 def test_urban_parapets_have_source_textured_caps(map_name):
     path = catalogue_environment(map_name)
