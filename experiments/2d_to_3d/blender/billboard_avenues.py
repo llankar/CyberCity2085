@@ -1474,7 +1474,7 @@ def build(name):
             continue
         sign_width = min(w*.75, 4.2)
         for label, offset, thickness, depth, material in (
-            ("housing", .10, .16, .42, frame),
+            ("housing", .10, .115, .42, frame),
             ("screen", .19, .035, .35, signs[i % len(signs)]),
             ("divider", .22, .019, .025, frame),
         ):

@@ -113,6 +113,18 @@ def test_lateral_facade_bands_keep_building_occlusion(name):
     expected = 2 if name == "cybercity_street_02_neon_market_alley" else 3
     assert len(fans) == len(curbs) == expected
     assert (fans | curbs) <= grouped
+    by_name = {node["name"]: node for node in nodes}
+    for screen in (node for node in nodes if node["name"].endswith(" billboard screen")):
+        housing = by_name[screen["name"].removesuffix("screen")+"housing"]
+        outward = 1 if screen["translation"][2] > housing["translation"][2] else -1
+
+        def front(node):
+            part, = data["meshes"][node["mesh"]]["primitives"]
+            bounds = data["accessors"][part["attributes"]["POSITION"]]
+            edge = bounds["max" if outward > 0 else "min"][2]
+            return outward*(node["translation"][2]+edge)
+
+        assert front(screen) > front(housing)+.005
 
 def test_billboard_benches_export_as_grouped_panels():
     path = Path("E:/CyberCity2085-3d-lab/generated/phase2/billboard_avenues/"
