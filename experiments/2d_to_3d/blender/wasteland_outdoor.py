@@ -1996,8 +1996,22 @@ class WastelandOutdoors:
             tank.name = "Rail tanker cylinder"
             tank.data.materials.append(self.steel)
             tank.parent = group
+            if self.surveyed_surface is not None:
+                tank.data.materials.append(self.surveyed_surface)
+            cosine, sine = math.cos(yaw), math.sin(yaw)
             for face in tank.data.polygons:
                 face.use_smooth = len(face.vertices) == 4
+                # Local -X is up after the cylinder's quarter turn.
+                if self.surveyed_surface is None or face.normal.x > -.55:
+                    continue
+                face.material_index = 1
+                for index in face.loop_indices:
+                    vertex = tank.data.vertices[tank.data.loops[index].vertex_index].co
+                    along, across = vertex.z, vertex.y
+                    tank.data.uv_layers.active.data[index].uv = (
+                        .5 + (x + along*cosine - across*sine)/self.gw,
+                        .5 + (y + along*sine + across*cosine)/self.gh,
+                    )
             for along in (-length*.17, length*.17):
                 for label, height, size, radius_factor, material in (
                     ("Tanker hatch collar", .005, .09, .29, self.dark),
