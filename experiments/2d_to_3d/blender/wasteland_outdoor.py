@@ -1213,10 +1213,23 @@ class WastelandOutdoors:
                                      (width*.125,depth*.096,.11))
             slab.rotation_euler = (.16,0,angle)
             slab.parent = group
-        for offset, height in ((-.31,1.42), (.02,2.04), (.32,1.67)):
-            self.concrete_box("Scavenger broken perimeter pier",
-                              (x+outside*width*.39,y+depth*offset,height/2),
-                              (width*.07,depth*.09,height/2)).parent = group
+        for offset, height, crest in ((-.31,1.42,(.06,.22,.12,0)),
+                                      (.02,2.04,(.19,0,.14,.11)),
+                                      (.32,1.67,(0,.15,.21,.08))):
+            center_x = x+outside*width*.39
+            center_y = y+depth*offset
+            base = [(center_x+width*dx, center_y+depth*dy)
+                    for dx,dy in ((-.07,-.09),(.07,-.09),(.07,.09),(-.07,.09))]
+            vertices = [(px,py,0) for px,py in base]
+            vertices.extend((px,py,height-drop) for (px,py),drop in zip(base,crest))
+            mesh = bpy.data.meshes.new("Scavenger broken perimeter pier")
+            mesh.from_pydata(vertices, [], [(0,3,2,1),(0,1,5,4),(1,2,6,5),
+                                           (2,3,7,6),(3,0,4,7),(4,5,6),(4,6,7)])
+            self.project_concrete_uv(mesh)
+            mesh.materials.append(self.aggregate)
+            pier = bpy.data.objects.new(mesh.name, mesh)
+            bpy.context.collection.objects.link(pier)
+            pier.parent = group
         # Keep the fracture within the surveyed perimeter and leave the
         # inner side of the footprint open toward the stalls.
         profile = [(-.42,0), (.41,0), (.41,.92), (.26,1.12), (.12,.76),

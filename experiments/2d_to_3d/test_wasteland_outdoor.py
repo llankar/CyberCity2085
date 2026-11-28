@@ -386,7 +386,14 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 if row["id"].endswith("_ruin"):
                     ruin = next(node for node in nodes if node["name"] == f"Occludable_{row['id']}")
                     parts = [nodes[i]["name"] for i in ruin["children"]]
-                    assert sum(part.startswith("Scavenger broken perimeter pier") for part in parts) == 3
+                    piers = [nodes[i] for i in ruin["children"]
+                             if nodes[i]["name"].startswith("Scavenger broken perimeter pier")]
+                    assert len(piers) == 3
+                    for pier in piers:
+                        primitive, = data["meshes"][pier["mesh"]]["primitives"]
+                        assert "TEXCOORD_0" in primitive["attributes"]
+                        assert data["accessors"][primitive["indices"]]["count"] == 36
+                    assert any(part.startswith("Scavenger fractured perimeter wall") for part in parts)
                     assert sum(part.startswith("Scavenger fallen floor panel") for part in parts) == 2
             wreck = next(node for node in nodes if node["name"] == "Occludable_wreck_se")
             assert "rotation" in wreck
