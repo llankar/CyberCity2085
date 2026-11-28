@@ -260,8 +260,10 @@ def build(name):
         steel = make_material("Vault oxidized steel", (.051,.045,.037,1), .46,.78)
         vault_marker = make_material("Vault red marker lens", (.48,.025,.012,1), .14,.48,.35)
     concrete_partitions = name.endswith(AGED_CONCRETE_INTERIORS)
-    if concrete_partitions and not collapsed_tunnel:
-        wall_top = make_material("Original Wasteland wall top artwork", (.15,.14,.12,1), 0,.93)
+    project_steel_partitions = service_tunnel or data_vault or metro
+    if (concrete_partitions and not collapsed_tunnel) or project_steel_partitions:
+        finish = "Wasteland" if concrete_partitions else "industrial"
+        wall_top = make_material(f"Original {finish} wall top artwork", (.15,.14,.12,1), 0,.93)
         artwork = wall_top.node_tree.nodes.new("ShaderNodeTexImage")
         artwork.image = bpy.data.images.load(str(MAPS / f"{name}.png"))
         wall_top.node_tree.links.new(artwork.outputs["Color"],
@@ -403,7 +405,9 @@ def build(name):
                    for i,(x,y) in enumerate(outline)]
             mesh.from_pydata([(x,y,0) for x,y in outline]+top, [], faces)
             concrete_rubble = concrete_partitions and kind == "rubble"
-            projected_top = collapsed_tunnel or (concrete_partitions and kind == "partition")
+            projected_top = collapsed_tunnel or (
+                kind == "partition" and (concrete_partitions or project_steel_partitions)
+            )
             mesh.materials.append(aged_concrete if concrete_partitions else steel)
             if projected_top or not concrete_partitions:
                 mesh.materials.append((slab_top if collapsed_tunnel else wall_top)
@@ -431,7 +435,7 @@ def build(name):
                         u_start += repeats
                 if textured_partitions and not concrete_partitions:
                     partition_meshes.append(mesh)
-                if not concrete_partitions:
+                if not concrete_partitions and not projected_top:
                     steel_wall_tops.append(mesh)
             partition = bpy.data.objects.new(identifier, mesh)
             bpy.context.collection.objects.link(partition)
@@ -1261,7 +1265,7 @@ def build(name):
                             slot.link = "OBJECT"
                             slot.material = replacement
 
-    if steel_wall_tops:
+    if steel_wall_tops or partition_meshes:
         finish_name = "Wall269 worn steel PBR"
         if finish_name not in bpy.data.materials:
             # Some interiors use traced partitions throughout and have no
@@ -1271,10 +1275,11 @@ def build(name):
             for obj in set(bpy.data.objects) - retained:
                 bpy.data.objects.remove(obj, do_unlink=True)
         wall_finish = bpy.data.materials[finish_name]
-        top_finish = wall_finish.copy()
-        top_finish.name = "Worn steel partition top"
-        for mesh in steel_wall_tops:
-            mesh.materials[1] = top_finish
+        if steel_wall_tops:
+            top_finish = wall_finish.copy()
+            top_finish.name = "Worn steel partition top"
+            for mesh in steel_wall_tops:
+                mesh.materials[1] = top_finish
         for mesh in partition_meshes:
             mesh.materials[0] = wall_finish
 

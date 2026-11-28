@@ -1329,11 +1329,15 @@ def test_steel_partition_tops_export_with_textures():
             length = struct.unpack("<4sIII4s", stream.read(20))[3]
             data = json.loads(stream.read(length))
         nodes = {node["name"]: node for node in data["nodes"]}
+        projected = name.endswith(("_service_tunnel", "_maintenance_tunnel", "_data_vault")) or (
+            name == "city_transit_metro_interchange"
+        )
+        finish = "Original industrial wall top artwork" if projected else "Worn steel partition top"
         for identifier in partitions:
             mesh = data["meshes"][nodes[identifier]["mesh"]]
             top, = (
                 part for part in mesh["primitives"]
-                if data["materials"][part["material"]]["name"] == "Worn steel partition top"
+                if data["materials"][part["material"]]["name"] == finish
             )
             assert "TEXCOORD_0" in top["attributes"]
             assert "baseColorTexture" in data["materials"][top["material"]]["pbrMetallicRoughness"]
