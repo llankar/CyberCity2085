@@ -58,6 +58,10 @@ def test_industrial_cargo_roof_details_share_the_container_mesh(name):
         gltf = json.loads(model.read(size))
     nodes = gltf["nodes"]
     containers = [node for node in nodes if node["name"].startswith("Warehouse shipping container")]
+    machine = next(node for node in nodes if node["name"] == "Occludable_central_w_machine")
+    parts = [nodes[index]["name"] for index in machine["children"]]
+    assert sum(name.startswith("West conduit trunk cover rib") for name in parts) == 5
+    assert sum(name.startswith("West conduit trunk service grille") for name in parts) == 3
     assert containers
     for container in containers:
         primitives = gltf["meshes"][container["mesh"]]["primitives"]

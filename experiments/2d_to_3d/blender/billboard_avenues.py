@@ -959,6 +959,12 @@ def build(name):
                           (x-w*.08,y+side*d*.22,.23), (w*.62,d*.39,1.03), merge=True)
                 box("West machinery conduit trunk", (x+w*.35,y,.48),
                     (w*.09,d*.44,.25),frame,.022).parent = group
+                for offset in (-.29, -.15, 0, .15, .29):
+                    box("West conduit trunk cover rib", (x+w*.35,y+d*offset,.737),
+                        (w*.083,d*.013,.016),wall,.008).parent = group
+                for offset in (-.24, 0, .24):
+                    box("West conduit trunk service grille", (x+w*.443,y+d*offset,.51),
+                        (w*.006,d*.069,.072),wall,.009).parent = group
             for side in (-1, 1):
                 box(identifier+" skid edge", (x+side*w*.465,y,.205),
                     (w*.025,d*.46,.055),wall,.012).parent = group
