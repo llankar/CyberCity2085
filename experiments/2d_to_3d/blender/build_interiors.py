@@ -157,6 +157,9 @@ def build(name):
     server_room = name.endswith("_server_room")
     penthouse = name.endswith("_penthouse_atrium")
     warehouse = name == "cybercity_inner_13_warehouse_floor"
+    if warehouse:
+        warehouse_drum = make_material("Warehouse dark drum enamel", (.027,.050,.059,1), .39,.83)
+        stair_nosing = make_material("Warehouse worn stair marking", (.28,.13,.027,1), .18,.88)
     illustrated_family = next((family for applies, family in (
         (cafe, "cafe"), (blacksite, "Blacksite"), (apartment_shelter, "shelter"),
         (ruined_clinic, "ruined clinic"), (looted_vault, "vault"), (bunker, "bunker"),
@@ -604,7 +607,8 @@ def build(name):
         elif kind in {"gym_weights", "bath_sink", "bath_shower", "bath_tub", "bath_toilet", "toilet_stalls", "stove"}:
             build_safehouse_fixture(group, kind, x, y, w, d, steel, linen, rail)
         elif kind in {"workbench", "drums", "service_valve"}:
-            build_industrial_fixture(group, kind, x, y, w, d, steel, partition_cap, rail,
+            fixture_steel = warehouse_drum if warehouse and kind == "drums" else steel
+            build_industrial_fixture(group, kind, x, y, w, d, fixture_steel, partition_cap, rail,
                                      depot=depot)
             if (depot or detention or warehouse) and kind == "workbench":
                 top = next(part for part in group.children if part.name.startswith("Workbench steel top"))
@@ -857,7 +861,7 @@ def build(name):
                 offset = ((i+.5)/8-.5)*d*direction
                 height = (i+1)*.13
                 box(identifier+" tread", (x,y+offset,height/2),
-                    (w*.47,d/16,height/2), steel).parent = group
+                    (w*.47,d/16,height/2), partition_cap if warehouse else steel).parent = group
                 if stair_nosing is not None:
                     edge = y+offset-direction*d*.048
                     box(identifier+" tread nosing", (x,edge,height+.009),

@@ -815,6 +815,14 @@ def test_interior_maps_export_remaining_fixture_groups():
                     for part in data["meshes"][nodes[index]["mesh"]]["primitives"]
                 ), identifier
         if name == "cybercity_inner_13_warehouse_floor":
+            for identifier, label, expected in (
+                ("barrel_s", "Warehouse service drum", "Warehouse dark drum enamel"),
+                ("stair_e", "stair_e tread nosing", "Warehouse worn stair marking"),
+            ):
+                fixture = next(nodes[index] for index in groups[f"Occludable_{identifier}"]
+                               if nodes[index]["name"] == label)
+                primitive, = data["meshes"][fixture["mesh"]]["primitives"]
+                assert data["materials"][primitive["material"]]["name"] == expected
             _, selected = fixtures(name)
             cargo_cases = [identifier for identifier, kind in selected.items() if kind == "crate"]
             assert cargo_cases
