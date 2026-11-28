@@ -323,6 +323,16 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                     )
                 assert sum(nodes[i]["name"].startswith(part) for i in quay["children"]) == expected
                 if identifier != "quay_crater_w":
+                    def local_depth(node):
+                        primitive = data["meshes"][node["mesh"]]["primitives"][0]
+                        bounds = data["accessors"][primitive["attributes"]["POSITION"]]
+                        return bounds["max"][2] - bounds["min"][2]
+
+                    pieces = [nodes[i] for i in quay["children"]]
+                    caps = [local_depth(node) for node in pieces if node["name"].startswith(part)]
+                    footings = [local_depth(node) for node in pieces
+                                if node["name"].startswith("Quay masonry footing")]
+                    assert footings and max(footings) < min(caps)
                     bollards = sum(
                         math.hypot((bx-ax)*gw/cw, (by-ay)*gh/ch) >= .85
                         for (ax, ay), (bx, by) in zip(row["points"], row["points"][1:])
@@ -451,11 +461,12 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                     materials = {data["materials"][part["material"]]["name"]
                                  for part in data["meshes"][bed["mesh"]]["primitives"]}
                     assert "Flooded planter wet silt" in materials
-                    edges = [nodes[i] for i in planter["children"]
-                             if nodes[i]["name"].startswith("Flooded planter coping")]
+                    coping, = [nodes[i] for i in planter["children"]
+                               if nodes[i]["name"].startswith("Flooded planter continuous coping")]
+                    primitive, = data["meshes"][coping["mesh"]]["primitives"]
+                    assert data["accessors"][primitive["indices"]]["count"] == 24*len(row["polygon"])
                     assert any(nodes[i]["name"].startswith("Flooded planter broken masonry")
                                for i in planter["children"])
-                    assert len(edges) == len(row["polygon"])
         if name.endswith("_burned_market_block"):
             for row in surveyed:
                 if row["id"].endswith("_ruin") or row["id"] == "ne_corner":

@@ -431,12 +431,26 @@ class WastelandOutdoors:
                 crest = [.44 + .13*(i%4) for i in range(n)]
             if self.flooded_square and name.startswith("planter_"):
                 crest = [.14] * n
-                for index, ((ax,ay), (bx,by)) in enumerate(zip(points, points[1:]+points[:1])):
+                corners = [Vector(point) for point in points]
+                edges = [(b-a).normalized() for a,b in zip(corners, corners[1:]+corners[:1])]
+                normals = [Vector((edge.y,-edge.x)) for edge in edges]
+                rim_vertices, rim_faces = [], []
+                for index, corner in enumerate(corners):
+                    before, after = normals[index-1], normals[index]
+                    miter = (before+after)*(.055/max(.35,1+before.dot(after)))
+                    outer, inner = corner+miter, corner-miter
                     top = (.31,.38,.35,.27)[index%4]
-                    edge = self.concrete_box("Flooded planter coping", ((ax+bx)/2,(ay+by)/2,top/2),
-                                             (math.hypot(bx-ax,by-ay)*.48,.055,top/2))
-                    edge.rotation_euler.z = math.atan2(by-ay,bx-ax)
-                    edge.parent = group
+                    rim_vertices.extend(((*outer,.07), (*inner,.07), (*outer,top), (*inner,top)))
+                    a, b = index*4, ((index+1)%n)*4
+                    rim_faces.extend(((a,b,b+2,a+2), (a+1,a+3,b+3,b+1),
+                                      (a+2,b+2,b+3,a+3), (a,a+1,b+1,b)))
+                rim = bpy.data.meshes.new("Flooded planter continuous coping")
+                rim.from_pydata(rim_vertices, [], rim_faces)
+                self.project_concrete_uv(rim)
+                rim.materials.append(self.aggregate)
+                coping = bpy.data.objects.new(rim.name, rim)
+                bpy.context.collection.objects.link(coping)
+                coping.parent = group
                 triangles = tessellate_polygon([[Vector(point) for point in points]])
                 for index, triangle in enumerate(triangles):
                     a, b, c = (Vector(points[corner]) for corner in triangle)
@@ -1034,8 +1048,11 @@ class WastelandOutdoors:
         yaw = math.atan2(by-ay,bx-ax)
         x, y = (ax+bx)/2, (ay+by)/2
         broken = name == "quay_crater_w"
+        # Recess the footing under the cap so their vertical faces cannot
+        # overlap at the same depth. Keep the surveyed outer edge at the cap.
+        footing_width = width*(.48 if broken else .43)
         wall = self.concrete_box("Quay masonry footing", (x,y,.13),
-                                 (length/2,width*.48,.15))
+                                 (length/2,footing_width,.15))
         wall.rotation_euler.z = yaw
         wall.parent = group
         if broken:
