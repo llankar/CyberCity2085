@@ -723,6 +723,13 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                        for i in bus["children"]) == 8
             monument = by_name["Occludable_monument"]
             assert sum(nodes[i]["name"].startswith("Flooded monument") for i in monument["children"]) == 4
+            steps = [nodes[i] for i in monument["children"]
+                     if nodes[i]["name"].startswith("Flooded monument") and nodes[i]["name"].endswith(" step")]
+            assert len(steps) == 2
+            for step in steps:
+                cap, = [part for part in data["meshes"][step["mesh"]]["primitives"]
+                        if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                assert "TEXCOORD_0" in cap["attributes"]
             for row in surveyed:
                 if "ruin" in row["id"] or row["id"] == "ne_corner":
                     ruin = by_name[f"Occludable_{row['id']}"]

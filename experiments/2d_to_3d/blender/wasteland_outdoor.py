@@ -890,6 +890,8 @@ class WastelandOutdoors:
                 tier.data.materials.append(material)
                 if material == self.aggregate:
                     self.project_concrete_uv(tier.data)
+                    cap = max(tier.data.polygons, key=lambda face: face.normal.z)
+                    self.project_source_top(tier.data, cap, x, y, math.pi/8)
                 tier.parent = group
         elif self.ruined_transit and name.startswith("column_"):
             self.transit_column(group, x, y, w, d)
@@ -1533,6 +1535,9 @@ class WastelandOutdoors:
             fragment.rotation_euler.y = tilt
             fragment.rotation_euler.z = street*tilt
             fragment.parent = group
+            cap = max(fragment.data.polygons, key=lambda face: face.normal.z)
+            self.project_source_top(fragment.data, cap, fragment.location.x, fragment.location.y,
+                                    fragment.rotation_euler.z)
         # Anchor exposed reinforcement to the tilted slab so it follows the
         # fracture rather than floating above the flooded ground.
         for offset, reach, bend in ((-.13,.16,-.17), (.02,.23,.09), (.14,.12,.22)):
