@@ -535,6 +535,8 @@ def test_interior_maps_export_remaining_fixture_groups():
         },
         "city_interior_command_deck": {
             "north_display": "Command vertical display",
+            "south_crate_w": "Command equipment case",
+            "south_crate_e": "Command equipment case",
             **{f"rack_{side}": "Server cabinet bank" for side in ("nw", "ne", "sw", "se")},
         },
         "city_interior_police_records": {"south_control": "Command map display"},

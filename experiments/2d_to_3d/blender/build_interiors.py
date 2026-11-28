@@ -1106,6 +1106,17 @@ def build(name):
                     box("Bunker crate latch", (cx+edge*case_w*.24,cy-case_d*.452,.573),
                         (case_w*.052,.027,.045), partition_cap,.009).parent = group
             merge_fixture_meshes(group, "Bunker olive crate pair")
+        elif command_deck and kind == "crate":
+            box("Command equipment case shell", (x,y,.33),
+                (w*.46,d*.44,.31), server_housing,.029).parent = group
+            lid = box("Command equipment case lid", (x,y,.658),
+                      (w*.47,d*.45,.037), partition_cap,.018)
+            lid.parent = group
+            project_work_surface(lid, x, y)
+            for side in (-1, 1):
+                box("Command equipment case latch", (x+side*w*.27,y-d*.449,.59),
+                    (w*.051,d*.021,.054), steel,.013).parent = group
+            merge_fixture_meshes(group, "Command equipment case")
         else:
             placed = place(labs[kind], group, (x,y,0), (length*.97,breadth*.97,1.7), yaw=yaw)
             if blacksite and kind == "pod" and identifier in {"east_pods", "se_pods"}:
