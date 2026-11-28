@@ -273,11 +273,16 @@ class WastelandOutdoors:
             self.deck_backing.name = "Road fracture backing"
         self.steel = make_material("Corroded steel", (.13,.073,.042,1), .62,.69)
         if convoy_crossing:
-            self.convoy_steel = self.steel.copy()
-            self.convoy_steel.name = "Convoy worn body steel"
             self.convoy_rubber = make_material("Convoy dusty tire rubber", (.016,.014,.012,1), 0,.91)
             self.convoy_glass = make_material("Convoy smoked cab glass", (.012,.025,.030,1), .14,.42)
-            tree = self.convoy_steel.node_tree
+        if convoy_crossing or trainyard:
+            worn_steel = self.steel.copy()
+            worn_steel.name = "Convoy worn body steel" if convoy_crossing else "Trainyard worn steel"
+            if convoy_crossing:
+                self.convoy_steel = worn_steel
+            else:
+                self.steel = worn_steel
+            tree = worn_steel.node_tree
             shader = tree.nodes["Principled BSDF"]
             texture_root = library.parents[1] / "sources/environment169/blue_metal_plate"
             normal = tree.nodes.new("ShaderNodeNormalMap")
@@ -1790,6 +1795,21 @@ class WastelandOutdoors:
             tank.name = "Rail tanker cylinder"
             tank.data.materials.append(self.steel)
             tank.parent = group
+            for face in tank.data.polygons:
+                face.use_smooth = len(face.vertices) == 4
+            for along in (-length*.17, length*.17):
+                for label, height, size, radius_factor, material in (
+                    ("Tanker hatch collar", .005, .09, .29, self.dark),
+                    ("Tanker hatch lid", .055, .025, .23, self.steel),
+                ):
+                    bpy.ops.mesh.primitive_cylinder_add(
+                        vertices=12, radius=radius*radius_factor, depth=size,
+                        location=(along,0,.46+2*radius+height),
+                    )
+                    hatch = bpy.context.object
+                    hatch.name = label
+                    hatch.data.materials.append(material)
+                    hatch.parent = group
             for offset in (-.31,0,.31):
                 bpy.ops.mesh.primitive_torus_add(major_segments=24, minor_segments=6,
                     major_radius=radius, minor_radius=.019,
