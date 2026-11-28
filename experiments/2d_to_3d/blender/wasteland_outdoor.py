@@ -2020,7 +2020,10 @@ class WastelandOutdoors:
                 brace.data.materials.append(self.dark)
                 brace.parent = group
         elif name in {"wagon_n3", "wagon_mid"}:
-            part("Open wagon recessed floor", 0,0,.465, (length*.44,width*.39,.055), self.dark)
+            floor = part("Open wagon recessed floor", 0,0,.465,
+                         (length*.44,width*.39,.055), self.dark)
+            top = max(floor.data.polygons, key=lambda face: face.normal.z)
+            self.project_source_top(floor.data, top, x, y, yaw)
             for side in (-1,1):
                 part("Open wagon side", 0,side*width*.398,.69, (length*.45,width*.048,.24), self.steel)
                 part("Open wagon end", side*length*.431,0,.69, (length*.036,width*.40,.24), self.steel)

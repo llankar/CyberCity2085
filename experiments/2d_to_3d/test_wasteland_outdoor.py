@@ -869,6 +869,12 @@ def test_trainyard_wagon_geometry_varies_by_reference_type(variant):
         parts = [nodes[index]["name"] for index in groups[f"Occludable_{identifier}"]]
         assert any(part.startswith(component) for part in parts), identifier
         assert sum(part.startswith("Wagon bogie") for part in parts) == 2
+        if component == "Open wagon recessed floor":
+            floor, = [nodes[index] for index in groups[f"Occludable_{identifier}"]
+                      if nodes[index]["name"].startswith(component)]
+            top, = [part for part in data["meshes"][floor["mesh"]]["primitives"]
+                    if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+            assert "TEXCOORD_0" in top["attributes"]
         if component == "Rail tanker cylinder":
             assert sum(part.startswith("Tanker hatch lid") for part in parts) == 2
         if identifier == "wagon_n1":
