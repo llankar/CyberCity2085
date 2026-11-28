@@ -500,7 +500,7 @@ def build_safehouse_fixture(group, kind, x, y, w, d, steel, enamel, rail):
 
 
 
-def build_server_bank(group, x, y, w, d, housing, frame, indicator, *, vented_lids=False):
+def build_server_bank(group, x, y, w, d, housing, frame, indicator, *, vented_lids=False, height_scale=1.0):
     vertical = d > w
     length, depth = (d,w) if vertical else (w,d)
     bay_count = max(1, round(length/1.3))
@@ -510,7 +510,8 @@ def build_server_bank(group, x, y, w, d, housing, frame, indicator, *, vented_li
     def part(label, along, across, z, half_length, half_depth, half_height, material):
         dx,dy = (across,along) if vertical else (along,across)
         sx,sy = (half_depth,half_length) if vertical else (half_length,half_depth)
-        pieces.append(box(label, (x+dx,y+dy,z), (sx,sy,half_height), material, .008))
+        pieces.append(box(label, (x+dx,y+dy,z*height_scale),
+                          (sx,sy,half_height*height_scale), material, .008))
 
     for index in range(bay_count):
         offset = ((index+.5)-bay_count/2)*span

@@ -151,7 +151,8 @@ def build(name):
     corporate_lobby = name == "city_interior_corporate_lobby"
     if corporate_lobby:
         lobby_seat_fabric = make_material("Corporate lobby blue upholstery", (.027,.068,.093,1), 0,.78)
-    command_interior = name.endswith(("_control_center", "_command_deck"))
+    command_deck = name == "city_interior_command_deck"
+    command_interior = name.endswith("_control_center") or command_deck
     illustrated_family = next((family for applies, family in (
         (cafe, "cafe"), (blacksite, "Blacksite"), (apartment_shelter, "shelter"),
         (ruined_clinic, "ruined clinic"), (looted_vault, "vault"), (bunker, "bunker"),
@@ -262,7 +263,7 @@ def build(name):
             stall_canvas.append(material)
     if relay_room:
         relay_server_frame = make_material("Relay oxidized cabinet frame", (.028,.035,.032,1), .46,.84)
-    server_housing = make_material("Server bank graphite", (.025,.041,.053,1), .59,.64) if server_map or bunker or relay_room else None
+    server_housing = make_material("Server bank graphite", (.025,.041,.053,1), .59,.64) if server_map or bunker or relay_room or command_deck else None
     checkpoint = name == "city_industrial_security_checkpoint"
     warning = make_material("Checkpoint amber hardware", (.48,.24,.045,1), .55,.51) if checkpoint else None
     if depot:
@@ -751,6 +752,9 @@ def build(name):
             build_server_bank(group, x, y, w, d, server_housing,
                               relay_server_frame if relay_room else steel, screen,
                               vented_lids=relay_room)
+        elif command_deck and kind == "rack":
+            build_server_bank(group, x, y, w, d, server_housing, partition_cap, console_glass,
+                              vented_lids=True, height_scale=.73)
         elif apartment_shelter and kind == "rack":
             build_rack(group, x, y, w, d, shelter_iron, shelter_wood)
         elif kind == "rack":
