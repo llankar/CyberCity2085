@@ -1054,8 +1054,12 @@ class WastelandOutdoors:
             self.downtown_road_cover(group, "rubble_nw", x, y, length, breadth, yaw)
         elif any(part in name for part in ("ruin","rubble","wall","barrier")):
             for i in range(3):
-                self.concrete_box(name,(x+w*(i-1)/3,y,.18+.11*i),
-                    (w*.162,d*.48,.18+.11*i),.08).parent = group
+                height = .18+.11*i
+                fragment = self.concrete_box(name, (x+w*(i-1)/3,y,height),
+                                             (w*.162,d*.48,height), .08)
+                fragment.parent = group
+                if self.surveyed_surface is not None:
+                    texture_box_top(fragment, self.surveyed_surface, self.gw, self.gh)
         else:
             raise ValueError(f"No wasteland object model for {name}")
 

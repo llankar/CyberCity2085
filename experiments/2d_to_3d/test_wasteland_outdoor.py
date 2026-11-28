@@ -562,7 +562,11 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
             trims = [node for node in nodes if node["name"].startswith("Station platform trim")]
             assert len(edges) == 2
             assert len(trims) == 10
-            for node in masonry + edges + trims:
+            rubble = [nodes[index] for root in nodes
+                      if root["name"] in {"Occludable_rubble_w", "Occludable_rubble_e"}
+                      for index in root["children"]]
+            assert len(rubble) == 6
+            for node in masonry + edges + trims + rubble:
                 crest, = [part for part in data["meshes"][node["mesh"]]["primitives"]
                           if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
                 assert "TEXCOORD_0" in crest["attributes"]
