@@ -72,6 +72,23 @@ def test_barrier_caps_project_source_artwork(map_name, prefix):
         assert "TEXCOORD_0" in top["attributes"]
 
 
+@pytest.mark.parametrize("street", ("11", "12"))
+def test_transit_platform_trim_uses_source_artwork(street):
+    path = catalogue_environment(f"cybercity_street_{street}_transit_interchange")
+    if not path.is_file():
+        pytest.skip("Build the transit interchange on E: first")
+    with path.open("rb") as model:
+        size = struct.unpack("<4sIII4s", model.read(20))[3]
+        data = json.loads(model.read(size))
+    trims = [node for node in data["nodes"] if node["name"].startswith("platform_")
+             and node["name"].endswith(" trim")]
+    assert trims
+    for trim in trims:
+        top, = [part for part in data["meshes"][trim["mesh"]]["primitives"]
+                if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+        assert "TEXCOORD_0" in top["attributes"]
+
+
 def test_parking_garage_retains_angled_vehicle_placements():
     path = catalogue_environment("city_exterior_parking_garage")
     if not path.is_file():

@@ -1168,7 +1168,10 @@ def build(name):
         if identifier.startswith(("pillar_", "platform_", "ramp_outer_")) or "_rail" in identifier:
             height = 1.8 if identifier.startswith("pillar_") else .22 if identifier.startswith("platform_") else .48
             box(identifier, (x,y,height/2), (w*.49,d*.49,height/2), wall).parent = group
-            box(identifier + " trim", (x,y,height), (w*.49,d*.49,.035), frame).parent = group
+            trim = box(identifier + " trim", (x,y,height), (w*.49,d*.49,.035), frame)
+            trim.parent = group
+            if transit_interchange:
+                texture_box_top(trim, roof, gw, gh)
             if transit_interchange and identifier.startswith("platform_"):
                 for side in (-1,1):
                     for offset in (-.30,0,.30):
@@ -1249,7 +1252,7 @@ def build(name):
             for label, position, half_size, material in parts:
                 part = box(f"{identifier} {label}", position, half_size, material)
                 part.parent = group
-                if label == "hood" and is_kiosk and (civic or name in {
+                if label == "hood" and is_kiosk and (civic or transit_interchange or name in {
                     "city_exterior_downtown_intersection", "city_exterior_corporate_plaza",
                 }):
                     texture_box_top(part, roof, gw, gh, placement)
