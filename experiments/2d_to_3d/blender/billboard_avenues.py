@@ -1552,9 +1552,11 @@ def build(name):
                 box(identifier + " rear service door", (door_x,back-direction*.111,.77),
                     (service_width*.82,.022,.73), frame if transit_interchange else wall).parent = group
                 if transit_interchange:
-                    box(identifier+" transit rear service hood",
+                    hood = box(identifier+" transit rear service hood",
                         (door_x,back-direction*.15,1.72),
-                        (service_width*1.12,.18,.046),frame,.012).parent = group
+                        (service_width*1.12,.18,.046),frame,.012)
+                    hood.parent = group
+                    texture_box_top(hood, roof, gw, gh)
                     box(identifier+" transit rear service marker",
                         (door_x,back-direction*.332,1.72),
                         (service_width*.48,.012,.018),signs[1],.005).parent = group
