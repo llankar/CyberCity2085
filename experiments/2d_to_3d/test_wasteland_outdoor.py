@@ -27,7 +27,14 @@ def test_ashfield_exposed_wall_uprights_have_grounded_plates():
         pytest.skip("Build Ashfield Ruins on E: first")
     with model.open("rb") as stream:
         size = struct.unpack("<4sIII4s", stream.read(20))[3]
-        nodes = json.loads(stream.read(size))["nodes"]
+        data = json.loads(stream.read(size))
+    nodes = data["nodes"]
+    walls = [node for node in nodes if " broken wall" in node["name"] and "mesh" in node]
+    assert walls
+    for wall in walls:
+        crest, = [part for part in data["meshes"][wall["mesh"]]["primitives"]
+                  if data["materials"][part["material"]]["name"] == "Original ashfield slab surface"]
+        assert "TEXCOORD_0" in crest["attributes"]
     supports = 0
     for group in nodes:
         parts = [nodes[index] for index in group.get("children", [])]

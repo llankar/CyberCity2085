@@ -1,6 +1,7 @@
 """Improve lighting of Ashfield fractures while preserving their footprints and top artwork."""
 from pathlib import Path
 
+import json
 import sys
 
 import bmesh
@@ -17,6 +18,9 @@ bpy.ops.wm.open_mainfile(filepath=str(phase / "wasteland297/environment.blend"))
 bpy.context.preferences.filepaths.save_version = 0
 
 concrete = bpy.data.materials["Ruin weathered concrete"]
+source = bpy.data.materials["Original ashfield slab surface"]
+survey = Path(__file__).resolve().parents[3] / "assets/maps/wasteland_outdoor_02_ashfield_ruins.walls.json"
+grid_width, grid_depth = json.loads(survey.read_text(encoding="utf-8"))["grid"]
 count = 0
 mapped_faces = 0
 widened_walls = 0
@@ -50,10 +54,23 @@ for obj in bpy.context.scene.objects:
         obj.data.materials.append(concrete)
     slot = obj.data.materials.find(concrete.name)
     uv = obj.data.uv_layers.active
+    crest_index = -1
+    if " broken wall" in obj.name:
+        crest = max((face for face in obj.data.polygons if face.normal.z > .25),
+                    key=lambda face: face.area, default=None)
+        if crest is not None:
+            crest_index = crest.index
+            if source.name not in obj.data.materials:
+                obj.data.materials.append(source)
+            crest.material_index = obj.data.materials.find(source.name)
+            for loop in crest.loop_indices:
+                vertex = obj.data.vertices[obj.data.loops[loop].vertex_index]
+                point = obj.matrix_world @ vertex.co
+                uv.data[loop].uv = (.5+point.x/grid_width, .5+point.y/grid_depth)
     for face in obj.data.polygons:
         # Keep the map projection on the broad upward surface. Assign
         # local concrete coordinates to cut sides and the narrow bevels.
-        if face.normal.z > .88 and face.material_index != slot:
+        if face.index == crest_index or (face.normal.z > .88 and face.material_index != slot):
             continue
         face.material_index = slot
         axis = Vector((0, 0, 1)).cross(face.normal)
