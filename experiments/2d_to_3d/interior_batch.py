@@ -20,7 +20,8 @@ CONCRETE_FLOOR_REPAIR_MAPS = {
 }
 AGED_CONCRETE_INTERIORS = ("_bunker_command_post", "_underground_market", "_ruined_clinic",
                           "_collapsed_tunnel", "_looted_vault", "_maintenance_depot",
-                          "_abandoned_safehouse", "_apartment_shelter")
+                          "_abandoned_safehouse", "_apartment_shelter", "_data_relay_room",
+                          "wasteland_inner_10_detention_block", "wasteland_inner_15_detention_block")
 INTERIORS = (
     "city_interior_blacksite_lab",
     "city_interior_medical_clinic",
@@ -332,7 +333,7 @@ def main():
             concrete = OUTPUT.parents[2] / "sources/environment169/concrete_wall_001/diff.jpg"
             with Image.open(concrete) as source:
                 dark_interiors = ("_maintenance_depot", "_looted_vault", "_bunker_command_post",
-                                  "_apartment_shelter")
+                                  "_apartment_shelter", "_data_relay_room", "_detention_block")
                 brightness = .43 if name.endswith(dark_interiors) else .62
                 toned = ImageEnhance.Brightness(source.convert("RGB")).enhance(brightness)
                 toned.save(OUTPUT / name / "aged_concrete_diffuse.jpg", quality=94)
