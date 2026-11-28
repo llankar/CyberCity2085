@@ -15,4 +15,15 @@ class WallFamily(unittest.TestCase):
    self.assertGreater(extents[0],2);self.assertGreater(extents[1],1.6);self.assertGreater(extents[2],.4)
    self.assertTrue(any('baseColorTexture' in m.get('pbrMetallicRoughness',{}) for m in model['materials']))
 
+ def test_structural_backing_stops_below_coping(self):
+  for variant in ('factory', 'metro'):
+   model = glb(LAB/'environment-library/assets'/f'service_wall269_{variant}'/'model.glb')
+   heights = {}
+   for mesh in model['meshes']:
+    for part in mesh['primitives']:
+     material = model['materials'][part['material']]['name']
+     bounds = model['accessors'][part['attributes']['POSITION']]
+     heights[material] = max(heights.get(material, 0), bounds['max'][1])
+   self.assertGreater(heights['Wall269 worn steel PBR'] - heights['Wall269 recessed backing'], .05)
+
 if __name__=='__main__':unittest.main()

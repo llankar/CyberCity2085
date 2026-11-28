@@ -296,6 +296,7 @@ def build(name):
         "cybercity_inner_13_warehouse_floor",
     }
     partition_meshes = []
+    steel_wall_tops = []
     for row in survey["walls"] + manifest.get("decorative", []):
         identifier = row["id"]
         kind = selected.get(identifier, row.get("model"))
@@ -392,14 +393,13 @@ def build(name):
                 mesh.materials.append(slab_top if projected_slab else partition_cap)
                 for face in mesh.polygons[1:top_face_count]:
                     face.material_index = 1
-            if concrete_partitions or (textured_partitions and kind == "partition"):
+            if concrete_partitions or kind == "partition":
                 uv = mesh.uv_layers.new(name="Panel UV")
-                if concrete_partitions:
-                    for face in mesh.polygons[:top_face_count]:
-                        for loop in face.loop_indices:
-                            x,y,_ = mesh.vertices[mesh.loops[loop].vertex_index].co
-                            uv.data[loop].uv = ((x/gw+.5,y/gh+.5) if projected_slab and face.index > 0
-                                                 else (x/1.7,y/1.7))
+                for face in mesh.polygons[:top_face_count]:
+                    for loop in face.loop_indices:
+                        x,y,_ = mesh.vertices[mesh.loops[loop].vertex_index].co
+                        uv.data[loop].uv = ((x/gw+.5,y/gh+.5) if projected_slab and face.index > 0
+                                             else (x/1.7,y/1.7))
                 u_start = 0
                 for edge, face in enumerate(mesh.polygons[top_face_count:]):
                     start, end = outline[edge], outline[(edge+1) % count]
@@ -412,8 +412,10 @@ def build(name):
                         uv.data[loop].uv = coord
                     if concrete_partitions:
                         u_start += repeats
-                if not concrete_partitions:
+                if textured_partitions and not concrete_partitions:
                     partition_meshes.append(mesh)
+                if not concrete_partitions:
+                    steel_wall_tops.append(mesh)
             partition = bpy.data.objects.new(identifier, mesh)
             bpy.context.collection.objects.link(partition)
             partition.parent = group
@@ -1241,7 +1243,7 @@ def build(name):
                             slot.link = "OBJECT"
                             slot.material = replacement
 
-    if partition_meshes:
+    if steel_wall_tops:
         finish_name = "Wall269 worn steel PBR"
         if finish_name not in bpy.data.materials:
             # Some interiors use traced partitions throughout and have no
@@ -1251,6 +1253,10 @@ def build(name):
             for obj in set(bpy.data.objects) - retained:
                 bpy.data.objects.remove(obj, do_unlink=True)
         wall_finish = bpy.data.materials[finish_name]
+        top_finish = wall_finish.copy()
+        top_finish.name = "Worn steel partition top"
+        for mesh in steel_wall_tops:
+            mesh.materials[1] = top_finish
         for mesh in partition_meshes:
             mesh.materials[0] = wall_finish
 

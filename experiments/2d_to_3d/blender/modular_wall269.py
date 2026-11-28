@@ -28,7 +28,10 @@ def build_wall(root,center,length,depth,height,angle,materials):
   faces.extend([tuple(reversed(range(12))),tuple(range(12,24))])
   data=bpy.data.meshes.new('Wall269 round conduit');data.from_pydata(vertices,[],faces);data.materials.append(trim)
   o=bpy.data.objects.new('Wall269 round conduit',data);bpy.context.collection.objects.link(o);o.parent=root;objects.append(o)
- part('Wall269 structural backing',(0,0,height/2),(length/2,depth/2,height/2),dark)
+ # The coping owns the top face. A backing that reaches the same height
+ # makes both surfaces compete for depth in the tactical camera.
+ backing_height=height-.055
+ part('Wall269 structural backing',(0,0,backing_height/2),(length/2,depth/2,backing_height/2),dark)
  count=max(1,math.ceil(length/2));bay=length/count
  for i in range(count):
   x=-length/2+(i+.5)*bay

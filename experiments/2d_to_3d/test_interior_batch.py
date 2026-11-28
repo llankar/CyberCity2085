@@ -1251,6 +1251,35 @@ def test_extended_interior_partitions_use_worn_steel():
             ), (name, identifier)
 
 
+def test_steel_partition_tops_export_with_textures():
+    import json
+    import struct
+
+    import pytest
+    for name in INTERIORS:
+        if name.endswith(AGED_CONCRETE_INTERIORS):
+            continue
+        _, selected = fixtures(name)
+        partitions = [identifier for identifier, kind in selected.items() if kind == "partition"]
+        if not partitions:
+            continue
+        path = catalogue_environment(name)
+        if not path.is_file():
+            pytest.skip(f"Build {name} on E: first")
+        with path.open("rb") as stream:
+            length = struct.unpack("<4sIII4s", stream.read(20))[3]
+            data = json.loads(stream.read(length))
+        nodes = {node["name"]: node for node in data["nodes"]}
+        for identifier in partitions:
+            mesh = data["meshes"][nodes[identifier]["mesh"]]
+            top, = (
+                part for part in mesh["primitives"]
+                if data["materials"][part["material"]]["name"] == "Worn steel partition top"
+            )
+            assert "TEXCOORD_0" in top["attributes"]
+            assert "baseColorTexture" in data["materials"][top["material"]]["pbrMetallicRoughness"]
+
+
 def test_console_uses_separate_metal_worktop_and_recessed_display():
     import json
     import struct
