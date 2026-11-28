@@ -697,6 +697,7 @@ def build(name):
                                (length/2,width/2,.24), frame)
                     rail.rotation_euler.z = yaw
                     rail.parent = group
+                    texture_box_top(rail, roof, gw, gh)
             continue
         if name == "city_district_holo_square" and identifier.startswith("bench_"):
             xs, ys = zip(*row["polygon"])
