@@ -181,6 +181,12 @@ def build(name):
         artwork = nodes.new("ShaderNodeTexImage")
         artwork.image = bpy.data.images.load(str(MAPS / f"{name}.png"))
         illustrated_worktop.node_tree.links.new(artwork.outputs["Color"], nodes["Principled BSDF"].inputs["Base Color"])
+    floor = make_material("Original interior floor", (.13,.15,.17,1), .05,.84)
+    nodes = floor.node_tree.nodes
+    texture = nodes.new("ShaderNodeTexImage")
+    texture.image = bpy.data.images.load(str(out / "floor.png"))
+    floor.node_tree.links.new(texture.outputs["Color"], nodes["Principled BSDF"].inputs["Base Color"])
+
     def project_work_surface(surface, x, y, transform=None, *, material=None):
         mesh = surface.data
         mesh.materials.append(illustrated_worktop if material is None else material)
@@ -739,7 +745,7 @@ def build(name):
                             (min(.09,hx*.15),min(.065,hy*.15),.022),partition_cap,.010).parent = group
         elif kind == "security_bay":
             build_security_bay(group, identifier, x, y, w, d, wall, labs["crate"],
-                               steel, partition_cap, screen)
+                               steel, partition_cap, screen, floor, project_work_surface)
         elif kind == "rail_service_room":
             inward = -1 if identifier.startswith("north") else 1
             box("Rail service room rear wall", (x,y-inward*d*.45,.56),
@@ -1321,11 +1327,6 @@ def build(name):
                 box(label+" raised grip", (x,crossing_y+offset,.129),
                     (width*.38,.022,.01), steel, .006)
 
-    floor = make_material("Original interior floor", (.13,.15,.17,1), .05,.84)
-    nodes = floor.node_tree.nodes
-    texture = nodes.new("ShaderNodeTexImage")
-    texture.image = bpy.data.images.load(str(out / "floor.png"))
-    floor.node_tree.links.new(texture.outputs["Color"], nodes["Principled BSDF"].inputs["Base Color"])
     if manifest.get("floor_geometry"):
         build_atrium_floor(manifest["floor_geometry"], floor, partition_cap, (gw,gh), (cw,ch))
     else:

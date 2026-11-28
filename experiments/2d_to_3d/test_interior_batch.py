@@ -484,6 +484,13 @@ def test_checkpoint_bays_export_open_rooms_under_individual_cutaways():
         for component in ("floor pan", "doorway threshold", "worktop", "monitor"):
             assert any(part.startswith(f"Security bay {component}") for part in parts)
         assert all("roof" not in part.lower() for part in parts)
+        for label, material in (("floor pan", "Original interior floor"),
+                                ("worktop", "Original checkpoint worktop artwork")):
+            surface, = [nodes[index] for index in roots[f"Occludable_{identifier}"]
+                        if nodes[index]["name"].startswith(f"Security bay {label}")]
+            top, = [part for part in data["meshes"][surface["mesh"]]["primitives"]
+                    if data["materials"][part["material"]]["name"] == material]
+            assert "TEXCOORD_0" in top["attributes"]
 
     for identifier in expected:
         parts = [nodes[index]["name"] for index in roots[f"Occludable_{identifier}"]]

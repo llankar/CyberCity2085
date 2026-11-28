@@ -299,7 +299,8 @@ def build_operating_table(group, x, y, w, d, housing, steel, screen):
     merge_fixture_meshes(group, "Surgery operating table")
 
 
-def build_security_bay(group, identifier, x, y, w, d, wall, crate, steel, trim, screen):
+def build_security_bay(group, identifier, x, y, w, d, wall, crate, steel, trim, screen,
+                       floor, project_top):
     # Side bays face the main aisle. The northern bays and guardrooms face south.
     yaw = 0
     if identifier.startswith(("southwest_", "west_middle_")):
@@ -316,8 +317,9 @@ def build_security_bay(group, identifier, x, y, w, d, wall, crate, steel, trim, 
         piece = box(label, center(u,v,z), dimensions, material, .015)
         piece.rotation_euler.z = yaw
         piece.parent = group
+        return piece
 
-    part("Security bay floor pan", 0,0,.038, (front_width*.495,depth*.495,.038), trim)
+    pan = part("Security bay floor pan", 0,0,.038, (front_width*.495,depth*.495,.038), trim)
     part("Security bay doorway threshold", 0,-depth*.453,.094,
          (front_width*.16,.065,.024), steel)
     spans = [
@@ -334,8 +336,12 @@ def build_security_bay(group, identifier, x, y, w, d, wall, crate, steel, trim, 
             offset = ((i+.5)/count-.5)*length
             place(wall, group, center(u+offset*math.cos(turn),v+offset*math.sin(turn),.076),
                   (span,.36,1.37), yaw=yaw+turn, merge=True)
-    part("Security bay worktop", -front_width*.13,depth*.20,.70,
-         (front_width*.235,.32,.065), steel)
+    worktop = part("Security bay worktop", -front_width*.13,depth*.20,.70,
+                   (front_width*.235,.32,.065), steel)
+    for surface, material in ((pan, floor), (worktop, None)):
+        placement = surface.rotation_euler.to_matrix().to_4x4()
+        placement.translation = surface.location
+        project_top(surface, 0, 0, placement, material=material)
     part("Security bay console cabinet", -front_width*.13,depth*.20,.38,
          (front_width*.21,.28,.30), trim)
     part("Security bay monitor enclosure", -front_width*.15,depth*.24,.90,
