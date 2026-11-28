@@ -584,8 +584,9 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                         assert "TEXCOORD_0" in crest["attributes"]
                         assert data["accessors"][crest["indices"]]["count"] == vertices
                     panels = [nodes[i] for i in ruin["children"]
-                              if nodes[i]["name"].startswith("Scavenger fallen floor panel")]
-                    assert len(panels) == 2
+                              if nodes[i]["name"].startswith(("Scavenger fallen floor panel",
+                                                             "Scavenger fallen perimeter masonry"))]
+                    assert len(panels) == 4
                     for panel in panels:
                         top, = [part for part in data["meshes"][panel["mesh"]]["primitives"]
                                 if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
