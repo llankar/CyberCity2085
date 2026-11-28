@@ -126,8 +126,11 @@ def test_lateral_facade_bands_keep_building_occlusion(name):
             )
 
         assert front(screen) > front(housing)+.005
-    if name == "city_exterior_billboard_avenue":
-        for identifier in ("north_billboard_block", "north_east_block", "south_east_block"):
+    if name.endswith("_billboard_avenue"):
+        expected_screens = ("north_billboard_block", "north_east_block", "south_east_block")
+        if name != "city_exterior_billboard_avenue":
+            expected_screens = ("nw_block", "north_block", "ne_block")
+        for identifier in expected_screens:
             screen = by_name[identifier+" billboard screen"]
             part, = [part for part in data["meshes"][screen["mesh"]]["primitives"]
                      if data["materials"][part["material"]]["name"] == "Original facade billboard artwork"]

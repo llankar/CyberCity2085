@@ -31,6 +31,11 @@ BILLBOARD_FACE_ART = {
     "north_east_block": (357,43,450,58),
     "south_east_block": (363,264,442,286),
 }
+ALTERNATE_BILLBOARD_FACE_ART = {
+    "nw_block": (25,94,46,103),
+    "north_block": (211,94,231,106),
+    "ne_block": (430,97,461,105),
+}
 
 # Both street variants share the same art and surveyed building footprints.
 ALTERNATE_BILLBOARD_ROOF_FANS = {
@@ -505,7 +510,12 @@ def build(name):
     )]
     roof = textured_material("Original rooftop artwork", MAPS / f"{name}.png", .8)
     billboard_art = None
+    artwork_by_building = {}
     if name == "city_exterior_billboard_avenue":
+        artwork_by_building = BILLBOARD_FACE_ART
+    elif name in {"cybercity_street_15_billboard_avenue", "cybercity_street_16_billboard_avenue"}:
+        artwork_by_building = ALTERNATE_BILLBOARD_FACE_ART
+    if artwork_by_building:
         billboard_art = textured_material("Original facade billboard artwork", MAPS / f"{name}.png", .62)
         tree = billboard_art.node_tree
         shader = tree.nodes["Principled BSDF"]
@@ -1487,7 +1497,7 @@ def build(name):
         if "billboard" not in name and i % 3 != 0:
             continue
         sign_width = min(w*.75, 4.2)
-        artwork = BILLBOARD_FACE_ART.get(identifier) if billboard_art else None
+        artwork = artwork_by_building.get(identifier)
         for label, offset, thickness, depth, material in (
             ("housing", .10, .115, .42, frame),
             ("screen", .19, .035, .35, signs[i % len(signs)]),
