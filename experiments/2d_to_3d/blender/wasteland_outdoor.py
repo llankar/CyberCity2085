@@ -1794,8 +1794,12 @@ class WastelandOutdoors:
         floor.parent = group
         top = max(floor.data.polygons, key=lambda face: face.normal.z)
         self.project_source_top(floor.data, top, x, y, yaw)
-        box("Surviving bus roof", (-length*.31,0,1.18),
-            (length*.155,width*.44,.052), self.steel).parent = group
+        roof = box("Surviving bus roof", (-length*.31,0,1.18),
+                   (length*.155,width*.44,.052), self.steel)
+        roof.parent = group
+        top = max(roof.data.polygons, key=lambda face: face.normal.z)
+        self.project_source_top(roof.data, top, x+roof.location.x*math.cos(yaw),
+                                y+roof.location.x*math.sin(yaw), yaw)
         for side in (-1,1):
             box("Bus wreck side sill", (0,side*width*.43,.64),
                 (length*.47,width*.055,.17), self.steel).parent = group

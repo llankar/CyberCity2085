@@ -719,6 +719,11 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
             assert "mesh" in by_name["Flooded civic square water surface"]
             bus = by_name["Occludable_bus_west"]
             assert "rotation" in bus
+            bus_roof, = [nodes[i] for i in bus["children"]
+                         if nodes[i]["name"] == "Surviving bus roof"]
+            top, = [part for part in data["meshes"][bus_roof["mesh"]]["primitives"]
+                    if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+            assert "TEXCOORD_0" in top["attributes"]
             assert sum(nodes[i]["name"].startswith("Exposed bus window pillar")
                        for i in bus["children"]) == 8
             monument = by_name["Occludable_monument"]
