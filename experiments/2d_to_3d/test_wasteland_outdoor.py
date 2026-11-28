@@ -469,6 +469,13 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 assert sum(nodes[i]["name"].startswith("Station tactile strip rib")
                            for i in platform["children"]) == 15
         if name.endswith("_scavenger_plaza"):
+            wall = next(node for node in nodes if node["name"] == "Occludable_wall_e")
+            assert len(wall["children"]) == 3
+            for index in wall["children"]:
+                block = nodes[index]
+                crest, = [part for part in data["meshes"][block["mesh"]]["primitives"]
+                          if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                assert "TEXCOORD_0" in crest["attributes"]
             for row in surveyed:
                 if row["id"].endswith("_ruin"):
                     ruin = next(node for node in nodes if node["name"] == f"Occludable_{row['id']}")

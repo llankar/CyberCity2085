@@ -999,7 +999,9 @@ class WastelandOutdoors:
                                      (w*.15,d*.19,.084))
             slab.rotation_euler = (.24,0,bank*.18)
             slab.parent = group
-        elif self.ruined_downtown and name.startswith(("wall_", "barrier_", "rubble_")):
+        elif (self.ruined_downtown and name.startswith(("wall_", "barrier_", "rubble_"))) or (
+            self.scavenger_plaza and name == "wall_e"
+        ):
             self.downtown_road_cover(group, name, x, y, length, breadth, yaw)
         elif any(part in name for part in ("ruin","rubble","wall","barrier")):
             for i in range(3):
