@@ -299,6 +299,11 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
             for identifier in ("West basin wreck", "East basin wreck", "West edge cargo wreck"):
                 wreck = next(node for node in nodes if node["name"] == identifier)
                 assert "mesh" in wreck
+                hull = data["meshes"][wreck["mesh"]]["primitives"]
+                assert all("TEXCOORD_0" in part["attributes"] for part in hull)
+                assert {data["materials"][part["material"]]["name"] for part in hull} == {
+                    "Waterfront worn steel", "Original rooftop artwork",
+                }
                 parts = [nodes[index]["name"] for index in wreck["children"]]
                 assert sum(part.startswith("Exposed shipwreck deck frame") for part in parts) == 3
                 if identifier == "West edge cargo wreck":

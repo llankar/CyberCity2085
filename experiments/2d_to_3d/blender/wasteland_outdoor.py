@@ -36,10 +36,24 @@ class WastelandOutdoors:
                 faces.append((i,j,j+size,i+size))
             mesh = bpy.data.meshes.new(name+" hull")
             mesh.from_pydata(vertices, [], faces)
+            self.project_concrete_uv(mesh)
             mesh.materials.append(self.dark)
             mesh.materials.append(self.steel)
             for face in list(mesh.polygons)[1:]:
                 face.material_index = 1
+            yaw = math.atan2(by-ay,bx-ax)
+            center_x, center_y = (ax+bx)/2, (ay+by)/2
+            if self.surveyed_surface is not None:
+                mesh.materials.append(self.surveyed_surface)
+                deck = mesh.polygons[0]
+                deck.material_index = 2
+                cosine, sine = math.cos(yaw), math.sin(yaw)
+                for loop in deck.loop_indices:
+                    x,y,_ = mesh.vertices[mesh.loops[loop].vertex_index].co
+                    mesh.uv_layers.active.data[loop].uv = (
+                        (center_x+cosine*x-sine*y)/self.gw+.5,
+                        (center_y+sine*x+cosine*y)/self.gh+.5,
+                    )
             hull = bpy.data.objects.new(name, mesh)
             bpy.context.collection.objects.link(hull)
             for offset in (-.28,-.02,.23):
@@ -66,8 +80,8 @@ class WastelandOutdoors:
                                 (length*.075,width*.14,.022),self.steel,.012)
                     plate.rotation_euler = (.16,0,angle)
                     plate.parent = hull
-            hull.location = ((ax+bx)/2,(ay+by)/2,0)
-            hull.rotation_euler.z = math.atan2(by-ay,bx-ax)
+            hull.location = (center_x,center_y,0)
+            hull.rotation_euler.z = yaw
 
         for name, stern, bow, beam in SKIFFS:
             ax, ay = self.coordinates(*stern)
