@@ -134,12 +134,14 @@ def build(name):
     leaves = make_material("Indoor foliage", (.07,.19,.09,1), 0,.86)
     worktop = make_material("Brushed equipment worktop", (.055,.078,.090,1), .58,.63)
     cafe = name.endswith("_cyber_cafe")
-    if cafe:
-        cafe_worktop = make_material("Original cafe worktop artwork", (.2,.2,.2,1), 0,.83)
-        nodes = cafe_worktop.node_tree.nodes
+    blacksite = name == "city_interior_blacksite_lab"
+    if cafe or blacksite:
+        worktop_family = "Blacksite" if blacksite else "cafe"
+        illustrated_worktop = make_material(f"Original {worktop_family} worktop artwork", (.2,.2,.2,1), 0,.83)
+        nodes = illustrated_worktop.node_tree.nodes
         artwork = nodes.new("ShaderNodeTexImage")
         artwork.image = bpy.data.images.load(str(MAPS / f"{name}.png"))
-        cafe_worktop.node_tree.links.new(artwork.outputs["Color"], nodes["Principled BSDF"].inputs["Base Color"])
+        illustrated_worktop.node_tree.links.new(artwork.outputs["Color"], nodes["Principled BSDF"].inputs["Base Color"])
     console_glass = make_material("Console low-light display", (.018,.17,.22,1), .12,.40, .18)
     screen = make_material("Terminal display", (.035,.52,.67,1), .08,.32)
     shader = screen.node_tree.nodes["Principled BSDF"]
@@ -843,15 +845,15 @@ def build(name):
         elif relay_room and kind in {"table", "console"}:
             build_facility_fixture(group, "relay_console", x, y, w, d,
                                    server_housing, partition_cap, console_glass)
-        elif name == "city_interior_blacksite_lab" and kind == "console":
+        elif blacksite and kind == "console":
             build_diagnostic_bench(group, x, y, w, d, partition_cap, steel,
                                    diagnostic_display or console_glass)
         elif kind in {"table","console"}:
             desktop = box(identifier+" worktop", (x,y,.72), (w*.48,d*.46,.065), worktop)
             desktop.parent = group
-            if cafe:
+            if cafe or blacksite:
                 mesh = desktop.data
-                mesh.materials.append(cafe_worktop)
+                mesh.materials.append(illustrated_worktop)
                 uv = mesh.uv_layers.active
                 for face in mesh.polygons:
                     if face.normal.z < .9:
@@ -860,6 +862,12 @@ def build(name):
                     for index in face.loop_indices:
                         vertex = mesh.vertices[mesh.loops[index].vertex_index].co
                         uv.data[index].uv = ((x+vertex.x)/gw+.5, (y+vertex.y)/gh+.5)
+            if blacksite:
+                for side in (-1, 1):
+                    box(identifier+" steel edge",
+                        (x+w*.463*side, y, .792), (w*.017,d*.442,.011), steel).parent = group
+                box(identifier+" equipment shelf", (x,y,.28),
+                    (w*.395,d*.36,.038), partition_cap).parent = group
             for sx in (-1,1):
                 for sy in (-1,1):
                     box(identifier+" leg", (x+w*sx*.34,y+d*sy*.32,.34),

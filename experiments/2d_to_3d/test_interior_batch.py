@@ -362,6 +362,17 @@ def test_showcase_clinic_and_blacksite_cover_all_surveyed_fixtures():
                     and "emissiveTexture" in data["materials"][part["material"]]
                     for mesh in group_meshes for part in mesh["primitives"]
                 ), console
+            for table in ("west_lab_table", "nw_desk", "nw_bench", "ne_table", "se_table", "sw_table"):
+                group = next(node for node in nodes if node["name"] == f"Occludable_{table}")
+                worktop = next(nodes[child] for child in group["children"]
+                               if nodes[child]["name"] == f"{table} worktop")
+                materials = [data["materials"][part["material"]]
+                             for part in data["meshes"][worktop["mesh"]]["primitives"]]
+                assert any(
+                    material["name"] == "Original Blacksite worktop artwork"
+                    and "baseColorTexture" in material["pbrMetallicRoughness"]
+                    for material in materials
+                ), table
             identifier = "central_chamber"
             required_parts = {"Containment footprint deck", "Containment specimen tray"}
         else:
