@@ -540,6 +540,7 @@ class WastelandOutdoors:
             if self.flooded_square and name.startswith("planter_"):
                 mesh.materials.append(self.planter_silt)
                 mesh.polygons[1].material_index = 3
+                self.project_source_top(mesh, mesh.polygons[1], 0, 0, 0)
             if broken_deck:
                 textured_top = self.surveyed_surface is not None
                 if textured_top:
