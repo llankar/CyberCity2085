@@ -186,6 +186,15 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
             data = json.loads(model.read(size))
             nodes = data["nodes"]
         names = {node["name"] for node in nodes if node.get("children")}
+        if name.endswith(("_cratered_waterfront", "_flooded_civic_square",
+                          "_burned_market_block", "_ruined_downtown")):
+            walls = [node for node in nodes
+                     if " fractured facade" in node["name"] or " end wall" in node["name"]]
+            assert walls
+            for wall in walls:
+                crest, = [part for part in data["meshes"][wall["mesh"]]["primitives"]
+                          if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                assert "TEXCOORD_0" in crest["attributes"]
         surveyed = json.loads(survey_path.read_text())["walls"]
         assert {f"Occludable_{row['id']}" for row in surveyed if row.get("kind") != "water"} <= names, name
         assert not {f"Occludable_{row['id']}" for row in surveyed if row.get("kind") == "water"} & names, name
