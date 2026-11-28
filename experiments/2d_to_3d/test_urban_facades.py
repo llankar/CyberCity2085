@@ -416,8 +416,14 @@ def test_civic_facades_export_textured_walls_and_roofs(name, identifier):
         assert any(" plaza-facing facade light" in part["name"] for part in parts)
         for side in ("west", "east"):
             barrier = next(node for node in nodes if node["name"] == f"Occludable_barricade_{side}")
-            parts = [nodes[index]["name"] for index in barrier["children"]]
-            assert sum(part.startswith("Riot barricade upright") for part in parts) == 5
+            parts = [nodes[index] for index in barrier["children"]]
+            assert sum(part["name"].startswith("Riot barricade upright") for part in parts) == 5
+            for label in ("Riot barricade footing", "Riot barricade upper rail"):
+                part, = [part for part in parts if part["name"].startswith(label)]
+                primitives = data["meshes"][part["mesh"]]["primitives"]
+                top, = [primitive for primitive in primitives
+                        if data["materials"][primitive["material"]]["name"] == "Original rooftop artwork"]
+                assert "TEXCOORD_0" in top["attributes"]
         southeast = next(node for node in nodes if node["name"] == "Occludable_east_south_building")
         assert any(nodes[index]["name"] == "east_south_building surveyed roof HVAC"
                    for index in southeast["children"])

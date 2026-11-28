@@ -1258,11 +1258,22 @@ def build(name):
                     (w*.022,d*.035,.020),signs[0],.006).parent = group
             continue
         if name == "city_district_riot_square" and identifier.startswith("barricade_"):
-            box("Riot barricade footing", (x,y,.105),
-                (w*.46,d*.49,.105),wall,.025).parent = group
-            for elevation in (.31,.64):
-                box("Riot barricade rail", (x,y,elevation),
-                    (w*.15,d*.49,.038),frame,.009).parent = group
+            footing = box("Riot barricade footing", (x,y,.105),
+                          (w*.46,d*.49,.105),wall,.025)
+            lower = box("Riot barricade lower rail", (x,y,.31),
+                        (w*.15,d*.49,.038),frame,.009)
+            upper = box("Riot barricade upper rail", (x,y,.64),
+                        (w*.15,d*.49,.038),frame,.009)
+            lower.parent = group
+            for part in (footing, upper):
+                part.parent = group
+                mesh = part.data
+                mesh.materials.append(roof)
+                top = max(mesh.polygons, key=lambda face: face.normal.z)
+                top.material_index = 1
+                for index in top.loop_indices:
+                    point = mesh.vertices[mesh.loops[index].vertex_index].co + part.location
+                    mesh.uv_layers.active.data[index].uv = (point.x/gw+.5, point.y/gh+.5)
             for offset in (-.44,-.22,0,.22,.44):
                 box("Riot barricade upright", (x,y+d*offset,.40),
                     (w*.12,.055,.28),frame,.010).parent = group
