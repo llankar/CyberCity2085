@@ -1531,6 +1531,9 @@ class WastelandOutdoors:
             repair_fabric = "sand" if fabric in {"blue", "rust"} else "olive" if fabric == "sand" else "rust"
             mesh.materials.append(self.stall_fabric[repair_fabric])
             mesh.polygons[-1].material_index = 1
+            mesh.uv_layers.new()
+            for face in mesh.polygons[:-1]:
+                self.project_source_top(mesh, face, x, y, yaw)
             cloth = bpy.data.objects.new("Salvaged canopy "+fabric, mesh)
             bpy.context.collection.objects.link(cloth)
             cloth.parent = group

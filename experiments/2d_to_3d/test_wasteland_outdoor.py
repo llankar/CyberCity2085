@@ -460,9 +460,14 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 for index in stall["children"]:
                     cloth = nodes[index]
                     if cloth["name"].split()[:2] == ["Salvaged", "canopy"] and not cloth["name"].startswith("Salvaged canopy post"):
-                        shell, patch = data["meshes"][cloth["mesh"]]["primitives"]
+                        shell, patch = sorted(
+                            data["meshes"][cloth["mesh"]]["primitives"],
+                            key=lambda part: data["accessors"][part["indices"]]["count"], reverse=True,
+                        )
                         assert data["accessors"][shell["indices"]]["count"] == 39
                         assert data["accessors"][patch["indices"]]["count"] == 3
+                        assert data["materials"][shell["material"]]["name"] == "Original rooftop artwork"
+                        assert "TEXCOORD_0" in shell["attributes"]
             for row in surveyed:
                 if row["id"] not in {"northeast_barricade", "southwest_barricade"}:
                     continue
