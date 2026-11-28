@@ -638,6 +638,13 @@ def test_interior_maps_export_remaining_fixture_groups():
                               for part in primitives)
                     assert top + fixture.get("translation", [0, 0, 0])[1] > .90, identifier
         if name.endswith("_bunker_command_post"):
+            for identifier in ("west_crates", "east_crates", "south_crates_w", "south_crates_e"):
+                index, = groups[f"Occludable_{identifier}"]
+                crate = nodes[index]
+                assert crate["name"].startswith("Bunker olive crate pair")
+                materials = {data["materials"][part["material"]]["name"]
+                             for part in data["meshes"][crate["mesh"]]["primitives"]}
+                assert {"Bunker olive crate enamel", "Original bunker worktop artwork"} <= materials
             tops = [nodes[index] for index in groups["Occludable_command_console"]
                     if nodes[index]["name"].startswith(("Command workstation desk", "Command map display",
                                                          "Command input bank"))]

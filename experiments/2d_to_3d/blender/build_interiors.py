@@ -185,6 +185,7 @@ def build(name):
     }
     if bunker:
         bunker_canvas = make_material("Bunker worn sandbag canvas", (.15,.105,.060,1), 0,.93)
+        bunker_crate = make_material("Bunker olive crate enamel", (.063,.071,.036,1), .32,.83)
         bunker_display = make_material("Bunker dim terminal glass", (.018,.095,.075,1), .12,.49,.035)
     underground_market = name.endswith("_underground_market")
     if apartment_shelter:
@@ -981,6 +982,23 @@ def build(name):
                                     (1.01,.035,.064), timber,.016)
                         board.rotation_euler.y = slope
                         board.parent = group
+        elif bunker and kind == "crate":
+            vertical_stack = d > w
+            stack_span = d if vertical_stack else w
+            case_w, case_d = (w,d/2) if vertical_stack else (w/2,d)
+            for side in (-1, 1):
+                offset = side*stack_span*.24
+                cx, cy = (x,y+offset) if vertical_stack else (x+offset,y)
+                box("Bunker military crate body", (cx,cy,.31),
+                    (case_w*.44,case_d*.44,.29), bunker_crate,.034).parent = group
+                lid = box("Bunker military crate lid", (cx,cy,.632),
+                          (case_w*.46,case_d*.46,.042), bunker_crate,.021)
+                lid.parent = group
+                project_work_surface(lid, cx, cy)
+                for edge in (-1, 1):
+                    box("Bunker crate latch", (cx+edge*case_w*.24,cy-case_d*.452,.573),
+                        (case_w*.052,.027,.045), partition_cap,.009).parent = group
+            merge_fixture_meshes(group, "Bunker olive crate pair")
         else:
             placed = place(labs[kind], group, (x,y,0), (length*.97,breadth*.97,1.7), yaw=yaw)
             if blacksite and kind == "pod" and identifier in {"east_pods", "se_pods"}:
