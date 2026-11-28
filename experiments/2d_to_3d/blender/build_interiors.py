@@ -289,9 +289,9 @@ def build(name):
     if depot:
         depot_warning = make_material("Depot worn yellow paint", (.27,.145,.026,1), .12,.88)
         depot_pit_steel = make_material("Depot dark inspection steel", (.032,.036,.034,1), .41,.82)
-    textured_partitions = metro or emergency_medbay or relay_room or server_map or name in {
+    textured_partitions = metro or emergency_medbay or relay_room or server_map or service_tunnel or name in {
         "city_interior_blacksite_lab", "city_interior_medical_clinic",
-        "city_interior_safehouse", "city_interior_cyber_cafe", "city_industrial_service_tunnel",
+        "city_interior_safehouse", "city_interior_cyber_cafe",
         "cybercity_inner_10_penthouse_atrium",
         "cybercity_inner_13_warehouse_floor",
     }
