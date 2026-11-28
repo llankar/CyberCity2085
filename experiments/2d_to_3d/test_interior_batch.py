@@ -364,6 +364,10 @@ def test_showcase_clinic_and_blacksite_cover_all_surveyed_fixtures():
             assert beds
             for bed in beds:
                 primitives = data["meshes"][bed["mesh"]]["primitives"]
+                if (OUTPUT / "clinic_blanket_source.png").is_file():
+                    blanket = next(data["materials"][part["material"]] for part in primitives
+                                   if data["materials"][part["material"]]["name"] == "Original clinic blanket")
+                    assert "baseColorTexture" in blanket["pbrMetallicRoughness"]
                 top = max(data["accessors"][part["attributes"]["POSITION"]]["max"][1]
                           for part in primitives)
                 assert top + bed["translation"][1] > .76

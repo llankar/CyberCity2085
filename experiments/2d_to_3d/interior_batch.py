@@ -274,12 +274,27 @@ def decorative_fixtures(name):
     ]
 
 
+def prepare_clinic_bedding():
+    """Crop a clean blanket swatch from the clinic artwork, excluding its rails."""
+    from PIL import Image, ImageEnhance
+
+    target = OUTPUT / "clinic_blanket_source.png"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with Image.open(MAPS / "city_interior_medical_clinic.png") as image:
+        sx, sy = image.width / 1440, image.height / 810
+        swatch = image.crop((round(143 * sx), round(124 * sy), round(178 * sx), round(176 * sy)))
+        swatch = swatch.convert("RGB").resize((128, 192), Image.Resampling.LANCZOS)
+        ImageEnhance.Brightness(swatch).enhance(.75).save(target)
+
+
 def main():
     sys.path.insert(0, str(MAPS.parents[1]))
     from game.map_geometry import stroke_outline
     from rooftop_terrain import terrain
 
     names = sys.argv[1:] or INTERIORS
+    if any(name.endswith("_medical_clinic") for name in names):
+        prepare_clinic_bedding()
     for name in names:
         if name not in INTERIORS:
             raise ValueError(f"Unconfigured interior: {name}")

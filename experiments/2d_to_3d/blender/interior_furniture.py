@@ -8,7 +8,7 @@ from library_placement import place
 
 
 def build_bed(group, x, y, w, d, steel, linen, pad, *, stretcher=False, floor_bedding=False,
-              privacy_side=0, intensive_care=False):
+              privacy_side=0, intensive_care=False, blanket_surface=None):
     long_y = d > w
     length, width = (d,w) if long_y else (w,d)
     parts = []
@@ -55,6 +55,18 @@ def build_bed(group, x, y, w, d, steel, linen, pad, *, stretcher=False, floor_be
         piece("Bed mattress",0,0,.57,length*.44,width*.4,.075,linen)
         piece("Bed pillow",length*.30,0,.66,length*.105,width*.31,.045,linen)
         piece("Bed cover",-length*.13,0,.644,length*.29,width*.405,.021,pad)
+        if blanket_surface is not None:
+            cover = parts[-1].data
+            cover.materials.append(blanket_surface)
+            uv = cover.uv_layers.active.data
+            for face in cover.polygons:
+                if face.normal.z < .9:
+                    continue
+                face.material_index = 1
+                for index in face.loop_indices:
+                    vx, vy, _ = cover.vertices[cover.loops[index].vertex_index].co
+                    across, along = (vx, vy) if long_y else (vy, vx)
+                    uv[index].uv = (across / (width*.81) + .5, along / (length*.58) + .5)
         piece("Bed folded cover edge",length*.145,0,.673,length*.021,width*.39,.016,linen)
         for side in (-1, 1):
             across = side*width*.441

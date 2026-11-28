@@ -75,6 +75,14 @@ def build(name):
     metro = name == "city_transit_metro_interchange"
     steel = make_material("Interior service steel", (.038,.063,.075,1) if metro else (.13,.19,.22,1), .5,.68 if metro else .58)
     linen = make_material("Treatment linen", (.25,.22,.17,1) if ruined else (.48,.58,.60,1), 0,.85)
+    blanket_surface = None
+    blanket_source = OUTPUT / "clinic_blanket_source.png"
+    if name.endswith("_medical_clinic") and blanket_source.is_file():
+        blanket_surface = make_material("Original clinic blanket", (.06,.17,.21,1), 0,.87)
+        nodes = blanket_surface.node_tree.nodes
+        swatch = nodes.new("ShaderNodeTexImage")
+        swatch.image = bpy.data.images.load(str(blanket_source), check_existing=True)
+        blanket_surface.node_tree.links.new(swatch.outputs["Color"], nodes["Principled BSDF"].inputs["Base Color"])
     trim = make_material("Equipment enamel", (.24,.15,.075,1) if ruined else (.05,.21,.28,1), .18,.65)
     ruined_clinic = name.endswith("_ruined_clinic")
     emergency_medbay = name.endswith("_emergency_medbay")
@@ -571,6 +579,7 @@ def build(name):
                 build_bed(group, x, y, w, d, stretcher_frame if salvaged_medical else steel, linen,
                           stretcher_pad if salvaged_medical else trim, stretcher=salvaged_medical,
                           privacy_side=privacy_side,
+                          blanket_surface=blanket_surface,
                           intensive_care=emergency_medbay and identifier == "bed_center")
         elif (relay_room and kind in {"relay_server", "rack"}) or (bunker and identifier in {"north_servers_w", "north_servers_e"}) or (server_map and (
             identifier.startswith(("rack_", "server_", "north_server_")) or identifier.endswith(("_rack", "_server"))
