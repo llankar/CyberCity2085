@@ -1641,14 +1641,31 @@ class WastelandOutdoors:
                 for index in face.loop_indices:
                     point = mesh.vertices[mesh.loops[index].vertex_index].co
                     uv.data[index].uv = (.5+(x+point.x)/self.gw, .5+(y+point.y)/self.gh)
-        self.concrete_box("Workshop rear wall", (x-width*.06, y+depth*.42, .38),
-                          (width*.41, depth*.055, .38)).parent = group
         high_side = -1 if name == "northwest_ruin" else 1
-        coping = self.concrete_box("Workshop broken rear wall crest",
-                                   (x+high_side*width*.23,y+depth*.42,.845),
-                                   (width*.16,depth*.048,.105),.040)
-        coping.rotation_euler.y = high_side*.08
-        coping.parent = group
+        # Build both faces and the fractured crest as one closed wall.
+        profile = [(-.41,.73), (-.29,.91), (-.15,.82), (-.08,.62),
+                   (.06,.72), (.24,.66), (.41,.76)]
+        if high_side > 0:
+            profile = [(-offset, height) for offset, height in reversed(profile)]
+        vertices = []
+        for offset, height in profile:
+            px = x+width*(offset-.06)
+            front, rear = y+depth*.365, y+depth*.475
+            vertices.extend(((px,front,0), (px,rear,0), (px,rear,height), (px,front,height)))
+        faces = [(0,3,2,1)]
+        for start in range(0,len(vertices)-4,4):
+            for corner in range(4):
+                following = (corner+1)%4
+                faces.append((start+corner,start+following,start+4+following,start+4+corner))
+        last = len(vertices)-4
+        faces.append(tuple(range(last,last+4)))
+        mesh = bpy.data.meshes.new("Workshop rear wall with fractured crest")
+        mesh.from_pydata(vertices, [], faces)
+        self.project_concrete_uv(mesh)
+        mesh.materials.append(self.aggregate)
+        wall = bpy.data.objects.new(mesh.name, mesh)
+        bpy.context.collection.objects.link(wall)
+        wall.parent = group
         for side in (-1, 1):
             self.concrete_box("Workshop return wall",
                               (x+side*width*.44, y+depth*.14, .28),
