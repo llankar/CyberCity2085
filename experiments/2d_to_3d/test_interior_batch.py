@@ -335,7 +335,13 @@ def test_showcase_clinic_and_blacksite_cover_all_surveyed_fixtures():
             cabinet = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
             assert len(cabinet["children"]) == 1
             mesh = nodes[cabinet["children"][0]]["mesh"]
-            assert len({part["material"] for part in data["meshes"][mesh]["primitives"]}) == 3
+            materials = [data["materials"][part["material"]] for part in data["meshes"][mesh]["primitives"]]
+            assert len({material["name"] for material in materials}) == 3
+            texture_dir = OUTPUT.parents[2] / "sources/environment169/blue_metal_plate"
+            if all((texture_dir / filename).is_file() for filename in ("nor_gl.jpg", "rough.jpg")):
+                finish = next(material for material in materials if material["name"] == "Cabinet worn enamel")
+                assert "normalTexture" in finish
+                assert "metallicRoughnessTexture" in finish["pbrMetallicRoughness"]
 
         for node in nodes:
             if selected.get(node["name"]) != "partition":

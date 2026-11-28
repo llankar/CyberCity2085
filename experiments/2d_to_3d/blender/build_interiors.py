@@ -83,6 +83,27 @@ def build(name):
         stretcher_frame = make_material("Oxidized stretcher steel", (.048,.061,.056,1), .46,.76)
         stretcher_pad = make_material("Worn stretcher vinyl", (.032,.063,.057,1), 0,.89)
     partition_cap = make_material("Partition cap", (.047,.030,.018,1) if ruined else (.017,.032,.044,1), .28,.79)
+    cabinet_finish = partition_cap
+    cabinet_maps = OUTPUT.parents[2] / "sources/environment169/blue_metal_plate"
+    if "cabinet" in selected.values() and all(
+        (cabinet_maps / filename).is_file() for filename in ("nor_gl.jpg", "rough.jpg")
+    ):
+        cabinet_finish = make_material(
+            "Cabinet worn enamel", (.072,.049,.031,1) if ruined else (.035,.065,.088,1), .25,.69
+        )
+        nodes, links = cabinet_finish.node_tree.nodes, cabinet_finish.node_tree.links
+        surface = nodes["Principled BSDF"]
+        roughness = nodes.new("ShaderNodeTexImage")
+        roughness.image = bpy.data.images.load(str(cabinet_maps / "rough.jpg"), check_existing=True)
+        roughness.image.colorspace_settings.name = "Non-Color"
+        links.new(roughness.outputs["Color"], surface.inputs["Roughness"])
+        normal_texture = nodes.new("ShaderNodeTexImage")
+        normal_texture.image = bpy.data.images.load(str(cabinet_maps / "nor_gl.jpg"), check_existing=True)
+        normal_texture.image.colorspace_settings.name = "Non-Color"
+        normal = nodes.new("ShaderNodeNormalMap")
+        normal.inputs["Strength"].default_value = .25
+        links.new(normal_texture.outputs["Color"], normal.inputs["Color"])
+        links.new(normal.outputs["Normal"], surface.inputs["Normal"])
     ballast = make_material("Track bed", (.014,.018,.020,1) if metro else (.047,.052,.053,1), .07,.93)
     sleeper_material = make_material("Carbon-stained sleepers", (.009,.014,.018,1), .02,.92) if metro else partition_cap
     rail = make_material("Rail steel", (.18,.22,.25,1), .82,.42)
@@ -736,17 +757,17 @@ def build(name):
                 scale = (half_depth,half_width,half_height) if long_y else (half_width,half_depth,half_height)
                 box(label, location, scale, material, bevel).parent = group
 
-            box(identifier, (x,y,.81), (w*.45,d*.40,.72), steel,.035).parent = group
+            box(identifier, (x,y,.81), (w*.45,d*.40,.72), cabinet_finish,.035).parent = group
             box("Cabinet recessed plinth", (x,y,.067),
                 (w*.39,d*.34,.067),steel,.018).parent = group
             box("Cabinet top cap", (x,y,1.54),
-                (w*.47,d*.435,.045),partition_cap,.025).parent = group
+                (w*.47,d*.435,.045),cabinet_finish,.025).parent = group
             face = depth*(.456 if long_y else .406)
             for bay in (-.22, .22):
                 along = frontage*bay
                 for level in (.33,.64,.95,1.26):
                     front_piece("Cabinet drawer", along, face, level,
-                                frontage*.195,depth*.021,.124,partition_cap,.02)
+                                frontage*.195,depth*.021,.124,cabinet_finish,.02)
                     front_piece("Cabinet pull", along, face+depth*.021, level+.035,
                                 frontage*.067,depth*.011,.021,steel,.009)
             front_piece("Cabinet reader", frontage*.38, face+depth*.025, 1.295,
