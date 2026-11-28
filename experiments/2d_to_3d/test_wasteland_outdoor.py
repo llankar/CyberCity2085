@@ -846,6 +846,15 @@ def test_trainyard_wagon_geometry_varies_by_reference_type(variant):
     for identifier, fragments in (("northwest_ruin", 3), ("northeast_ruin", 2)):
         parts = [nodes[index]["name"] for index in groups[f"Occludable_{identifier}"]]
         assert sum(part.startswith("Workshop rear wall with fractured crest") for part in parts) == 1
+        wall_names = ("Workshop rear wall with fractured crest", "Workshop return wall",
+                      "Broken workshop frontage")
+        walls = [nodes[index] for index in groups[f"Occludable_{identifier}"]
+                 if nodes[index]["name"].startswith(wall_names)]
+        assert len(walls) == fragments + 3
+        for wall in walls:
+            crest, = [part for part in data["meshes"][wall["mesh"]]["primitives"]
+                      if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+            assert "TEXCOORD_0" in crest["attributes"]
         assert not any(part.startswith("Workshop broken rear wall crest") for part in parts)
         assert sum(part.startswith("Broken workshop frontage") for part in parts) == fragments
         assert any(part.startswith("Workshop rear wall") for part in parts)

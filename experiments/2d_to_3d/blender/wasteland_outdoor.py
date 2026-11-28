@@ -1843,6 +1843,9 @@ class WastelandOutdoors:
         mesh.from_pydata(vertices, [], faces)
         self.project_concrete_uv(mesh)
         mesh.materials.append(self.aggregate)
+        for face in mesh.polygons:
+            if face.normal.z > .5:
+                self.project_source_top(mesh, face, 0, 0, 0)
         wall = bpy.data.objects.new(mesh.name, mesh)
         bpy.context.collection.objects.link(wall)
         wall.parent = group
@@ -1854,6 +1857,10 @@ class WastelandOutdoors:
             self.concrete_box("Broken workshop frontage",
                               (x+width*offset, y-depth*.43, .15),
                               (width*.10, depth*.05, .15)).parent = group
+        for masonry in group.children:
+            if masonry.name.startswith(("Workshop return wall", "Broken workshop frontage")):
+                top = max(masonry.data.polygons, key=lambda face: face.normal.z)
+                self.project_source_top(masonry.data, top, masonry.location.x, masonry.location.y, 0)
         for offset, angle in ((-.32,.24),(.30,-.19)):
             fragment = self.concrete_box("Fallen workshop masonry",
                                          (x+width*offset,y-depth*.30,.16),
