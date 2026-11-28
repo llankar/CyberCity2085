@@ -149,6 +149,8 @@ def build(name):
     underground_market = name.endswith("_underground_market")
     police_records = name.endswith("_police_records")
     corporate_lobby = name == "city_interior_corporate_lobby"
+    if corporate_lobby:
+        lobby_seat_fabric = make_material("Corporate lobby blue upholstery", (.027,.068,.093,1), 0,.78)
     illustrated_family = next((family for applies, family in (
         (cafe, "cafe"), (blacksite, "Blacksite"), (apartment_shelter, "shelter"),
         (ruined_clinic, "ruined clinic"), (looted_vault, "vault"), (bunker, "bunker"),
@@ -882,6 +884,8 @@ def build(name):
         elif kind == "sofa":
             frame_finish = salvaged_seat_frame if abandoned_shelter else steel
             fabric = salvaged_seat_fabric if abandoned_shelter else upholstery
+            if corporate_lobby:
+                fabric = lobby_seat_fabric
             box(identifier+" frame", (x,y,.18), (w*.47,d*.46,.16), frame_finish).parent = group
             seat = box(identifier+" cushions", (x,y,.37), (w*.43,d*.39,.088), fabric)
             seat.parent = group
@@ -889,7 +893,7 @@ def build(name):
             size = (w*.085,d*.43,.23) if vertical else (w*.43,d*.085,.23)
             backrest = box(identifier+" back", back, size, fabric)
             backrest.parent = group
-            if abandoned_shelter:
+            if abandoned_shelter or corporate_lobby:
                 project_work_surface(seat, x, y)
                 project_work_surface(backrest, *back[:2])
         elif kind == "planter":
@@ -992,7 +996,7 @@ def build(name):
             desk_finish = bunker_furniture if bunker else worktop
             desktop = box(identifier+" worktop", (x,y,.72), (w*.48,d*.46,.065), desk_finish)
             desktop.parent = group
-            if cafe or blacksite or bunker or detention or abandoned_shelter or police_records:
+            if cafe or blacksite or bunker or detention or abandoned_shelter or police_records or corporate_lobby:
                 project_work_surface(desktop, x, y)
             if blacksite:
                 for side in (-1, 1):

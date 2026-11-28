@@ -659,6 +659,19 @@ def test_interior_maps_export_remaining_fixture_groups():
                               for part in primitives)
                     assert top + fixture.get("translation", [0, 0, 0])[1] > .90, identifier
         if name == "city_interior_corporate_lobby":
+            _, selected = fixtures(name)
+            for identifier, kind in selected.items():
+                if kind not in {"table", "sofa"}:
+                    continue
+                pieces = [nodes[index] for index in groups[f"Occludable_{identifier}"]]
+                surface = next(piece for piece in pieces if piece["name"] == (
+                    f"{identifier} worktop" if kind == "table" else f"{identifier} cushions"
+                ))
+                materials = {data["materials"][part["material"]]["name"]
+                             for part in data["meshes"][surface["mesh"]]["primitives"]}
+                assert "Original corporate lobby worktop artwork" in materials, identifier
+                if kind == "sofa":
+                    assert "Corporate lobby blue upholstery" in materials, identifier
             for identifier in ("west_meeting", "east_meeting"):
                 parts = [nodes[index] for index in groups[f"Occludable_{identifier}"]]
                 for label in ("Meeting seat cushion", "Meeting back cushion"):
