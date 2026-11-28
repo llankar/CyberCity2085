@@ -1287,8 +1287,11 @@ class WastelandOutdoors:
 
     def transit_platform(self, group, name, x, y, width, depth):
         rail_side = -1 if name == "west_platform" else 1
-        self.concrete_box("Station platform deck", (x,y,.19),
-                          (width*.48,depth*.49,.19)).parent = group
+        deck = self.concrete_box("Station platform deck", (x,y,.19),
+                                 (width*.48,depth*.49,.19))
+        deck.parent = group
+        top = max(deck.data.polygons, key=lambda face: face.normal.z)
+        self.project_source_top(deck.data, top, x, y, 0)
         self.concrete_box("Station platform track edge", (x+rail_side*width*.42,y,.37),
                           (width*.058,depth*.49,.08)).parent = group
         for bay in (-.39,-.25,-.11,.17,.31):
