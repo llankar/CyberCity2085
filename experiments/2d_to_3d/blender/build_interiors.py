@@ -260,6 +260,12 @@ def build(name):
         steel = make_material("Vault oxidized steel", (.051,.045,.037,1), .46,.78)
         vault_marker = make_material("Vault red marker lens", (.48,.025,.012,1), .14,.48,.35)
     concrete_partitions = name.endswith(AGED_CONCRETE_INTERIORS)
+    if concrete_partitions and not collapsed_tunnel:
+        wall_top = make_material("Original Wasteland wall top artwork", (.15,.14,.12,1), 0,.93)
+        artwork = wall_top.node_tree.nodes.new("ShaderNodeTexImage")
+        artwork.image = bpy.data.images.load(str(MAPS / f"{name}.png"))
+        wall_top.node_tree.links.new(artwork.outputs["Color"],
+                                     wall_top.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
     if concrete_partitions:
         aged_concrete = make_material("Wasteland aged concrete", (.28,.25,.21,1), 0,.88)
         nodes = aged_concrete.node_tree.nodes
@@ -393,10 +399,11 @@ def build(name):
                    for i,(x,y) in enumerate(outline)]
             mesh.from_pydata([(x,y,0) for x,y in outline]+top, [], faces)
             concrete_rubble = concrete_partitions and kind == "rubble"
-            projected_slab = collapsed_tunnel
+            projected_top = collapsed_tunnel or (concrete_partitions and kind == "partition")
             mesh.materials.append(aged_concrete if concrete_partitions else steel)
-            if projected_slab or not concrete_partitions:
-                mesh.materials.append(slab_top if projected_slab else partition_cap)
+            if projected_top or not concrete_partitions:
+                mesh.materials.append((slab_top if collapsed_tunnel else wall_top)
+                                      if projected_top else partition_cap)
                 for face in mesh.polygons[1:top_face_count]:
                     face.material_index = 1
             if concrete_partitions or kind == "partition":
@@ -404,7 +411,7 @@ def build(name):
                 for face in mesh.polygons[:top_face_count]:
                     for loop in face.loop_indices:
                         x,y,_ = mesh.vertices[mesh.loops[loop].vertex_index].co
-                        uv.data[loop].uv = ((x/gw+.5,y/gh+.5) if projected_slab and face.index > 0
+                        uv.data[loop].uv = ((x/gw+.5,y/gh+.5) if projected_top and face.index > 0
                                              else (x/1.7,y/1.7))
                 u_start = 0
                 for edge, face in enumerate(mesh.polygons[top_face_count:]):
