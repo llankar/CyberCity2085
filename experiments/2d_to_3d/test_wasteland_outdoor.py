@@ -273,6 +273,15 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                     if model.is_file():
                         part = f"Salt flat reconstructed {asset}"
                 assert any(nodes[i]["name"].startswith(part) for i in wreck["children"])
+                if part == "Stripped car exposed floor":
+                    children = [nodes[i] for i in wreck["children"]]
+                    assert sum(child["name"].startswith("Stripped car wheel remnant")
+                               for child in children) == 4
+                    for panel in children:
+                        if panel["name"].startswith(("Stripped car exposed floor", "Stripped car crushed deck")):
+                            top, = [item for item in data["meshes"][panel["mesh"]]["primitives"]
+                                    if data["materials"][item["material"]]["name"] == "Original rooftop artwork"]
+                            assert "TEXCOORD_0" in top["attributes"]
         if name.endswith("_irradiated_basin"):
             wall_names = ("Basin retaining masonry", "Basin surviving bank wall",
                           "Basin broken return wall", "Basin displaced bank coping")

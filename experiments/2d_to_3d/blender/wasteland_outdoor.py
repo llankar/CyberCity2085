@@ -1677,6 +1677,25 @@ class WastelandOutdoors:
                              (length*.035,width*.042,.19), self.steel)
                 pillar.rotation_euler.y = -offset
                 pillar.parent = group
+        if self.salt_flat:
+            for panel in group.children:
+                if panel.name.startswith(("Stripped car exposed floor", "Stripped car crushed deck")):
+                    dx, dy, _ = panel.location
+                    top = max(panel.data.polygons, key=lambda face: face.normal.z)
+                    self.project_source_top(panel.data, top, x+dx*math.cos(yaw)-dy*math.sin(yaw),
+                                            y+dx*math.sin(yaw)+dy*math.cos(yaw), yaw)
+            radius = min(.19, length*.11)
+            for side in (-1, 1):
+                for axle in (-.32, .32):
+                    bpy.ops.mesh.primitive_cylinder_add(
+                        vertices=16, radius=radius, depth=width*.16,
+                        location=(length*axle, side*width*.38, radius),
+                        rotation=(math.pi/2, 0, 0),
+                    )
+                    wheel = bpy.context.object
+                    wheel.name = "Stripped car wheel remnant"
+                    wheel.data.materials.append(self.dark)
+                    wheel.parent = group
 
     def open_bus_wreck(self, group, x, y, length, width, yaw):
         group.location = (x, y, 0)

@@ -522,7 +522,8 @@ def build(name):
         image = next(node for node in tree.nodes if node.type == "TEX_IMAGE")
         tree.links.new(image.outputs["Color"], shader.inputs["Emission Color"])
         shader.inputs["Emission Strength"].default_value = .38
-    if wasteland and (wasteland.dust_road or wasteland.trainyard or wasteland.wrecked_highway or wasteland.overpass
+    if wasteland and (wasteland.salt_flat or wasteland.dust_road or wasteland.trainyard
+                     or wasteland.wrecked_highway or wasteland.overpass
                      or wasteland.convoy_crossing or wasteland.cratered_waterfront
                      or wasteland.irradiated_basin or wasteland.burned_market or wasteland.flooded_square
                      or wasteland.scavenger_plaza or wasteland.ruined_downtown):
