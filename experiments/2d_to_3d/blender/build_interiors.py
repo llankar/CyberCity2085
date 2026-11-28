@@ -786,6 +786,10 @@ def build(name):
                     (w*.012,d*.046,.006),partition_cap,.004).parent = group
             box("Rail service threshold", (x,y+inward*d*.43,.021),
                 (w*.33,d*.035,.022),rail,.008).parent = group
+            for part in group.children:
+                if part.name.startswith(("Rail service room rear wall", "Rail service room side wall",
+                                         "Rail service desk")):
+                    project_work_surface(part, part.location.x, part.location.y, material=wall_top)
             merge_fixture_meshes(group, "Open rail service room")
         elif kind == "rail_signal":
             panel_y = y+(.13 if identifier.startswith("south") else -.13)*d

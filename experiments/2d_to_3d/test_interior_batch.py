@@ -163,8 +163,11 @@ def test_train_tunnel_exports_edge_to_edge_rails_and_two_sleeper_beds():
     nodes = data["nodes"]
     for identifier in ("north_utility_w", "south_utility_e"):
         group = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
-        assert any(nodes[index]["name"].startswith("Open rail service room")
-                   for index in group["children"])
+        room, = [nodes[index] for index in group["children"]
+                 if nodes[index]["name"].startswith("Open rail service room")]
+        top, = [part for part in data["meshes"][room["mesh"]]["primitives"]
+                if data["materials"][part["material"]]["name"] == "Original industrial wall top artwork"]
+        assert "TEXCOORD_0" in top["attributes"]
     decks = [node for node in data["nodes"] if node["name"].startswith("Maintenance crossing ")
              and node["name"].endswith(" deck")]
     assert len(decks) == 2
