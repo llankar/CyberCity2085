@@ -154,6 +154,13 @@ def build(name):
                 vertex = mesh.vertices[mesh.loops[index].vertex_index].co
                 uv.data[index].uv = ((x+vertex.x)/gw+.5, (y+vertex.y)/gh+.5)
 
+    if blacksite:
+        specimen_pod_materials = {
+            "Lab containment blue glass": make_material(
+                "Blacksite teal specimen shell", (.012,.21,.17,1), .3,.15),
+            "Lab cyan instrumentation": make_material(
+                "Blacksite teal specimen instrumentation", (.015,.62,.38,1), .3,.24, 1.4),
+        }
     console_glass = make_material("Console low-light display", (.018,.17,.22,1), .12,.40, .18)
     screen = make_material("Terminal display", (.035,.52,.67,1), .08,.32)
     shader = screen.node_tree.nodes["Principled BSDF"]
@@ -940,7 +947,15 @@ def build(name):
                         board.rotation_euler.y = slope
                         board.parent = group
         else:
-            place(labs[kind], group, (x,y,0), (length*.97,breadth*.97,1.7), yaw=yaw)
+            placed = place(labs[kind], group, (x,y,0), (length*.97,breadth*.97,1.7), yaw=yaw)
+            if blacksite and kind == "pod" and identifier in {"east_pods", "se_pods"}:
+                # Material overrides retain the shared pod geometry and blue variants.
+                for obj in placed:
+                    for slot in obj.material_slots:
+                        replacement = specimen_pod_materials.get(slot.material.name)
+                        if replacement is not None:
+                            slot.link = "OBJECT"
+                            slot.material = replacement
 
     if partition_meshes:
         finish_name = "Wall269 worn steel PBR"

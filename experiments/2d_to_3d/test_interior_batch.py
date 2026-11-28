@@ -381,6 +381,17 @@ def test_showcase_clinic_and_blacksite_cover_all_surveyed_fixtures():
                     data["materials"][part["material"]]["name"] == "Original Blacksite worktop artwork"
                     for part in data["meshes"][deck["mesh"]]["primitives"]
                 ), machine
+            for pod, expected_material in (
+                ("central_ne_pods", "Lab cyan instrumentation"),
+                ("east_pods", "Blacksite teal specimen instrumentation"),
+                ("se_pods", "Blacksite teal specimen instrumentation"),
+            ):
+                group = next(node for node in nodes if node["name"] == f"Occludable_{pod}")
+                assert expected_material in {
+                    data["materials"][part["material"]]["name"]
+                    for child in group["children"]
+                    for part in data["meshes"][nodes[child]["mesh"]]["primitives"]
+                }, pod
             identifier = "central_chamber"
             required_parts = {"Containment footprint deck", "Containment specimen tray"}
         else:
