@@ -226,9 +226,6 @@ def build(name):
     if looted_vault:
         steel = make_material("Vault oxidized steel", (.051,.045,.037,1), .46,.78)
         vault_marker = make_material("Vault red marker lens", (.48,.025,.012,1), .14,.48,.35)
-    exposed_concrete_walls = bunker or apartment_shelter or looted_vault or name.endswith(
-        ("_collapsed_tunnel", "_ruined_clinic", "_maintenance_depot")
-    )
     concrete_partitions = name.endswith(AGED_CONCRETE_INTERIORS)
     if concrete_partitions:
         aged_concrete = make_material("Wasteland aged concrete", (.28,.25,.21,1), 0,.88)
@@ -360,16 +357,15 @@ def build(name):
                    for i,(x,y) in enumerate(outline)]
             mesh.from_pydata([(x,y,0) for x,y in outline]+top, [], faces)
             concrete_rubble = concrete_partitions and kind == "rubble"
-            concrete_top = concrete_rubble or (concrete_partitions and exposed_concrete_walls)
             projected_slab = collapsed_tunnel and kind == "rubble"
             mesh.materials.append(aged_concrete if concrete_partitions else steel)
-            if projected_slab or not concrete_top:
+            if projected_slab or not concrete_partitions:
                 mesh.materials.append(slab_top if projected_slab else partition_cap)
                 for face in mesh.polygons[1:top_face_count]:
                     face.material_index = 1
             if concrete_partitions or (textured_partitions and kind == "partition"):
                 uv = mesh.uv_layers.new(name="Panel UV")
-                if concrete_top:
+                if concrete_partitions:
                     for face in mesh.polygons[:top_face_count]:
                         for loop in face.loop_indices:
                             x,y,_ = mesh.vertices[mesh.loops[loop].vertex_index].co
@@ -385,7 +381,7 @@ def build(name):
                         (u_start, 0), (u_start+repeats, 0), (u_start+repeats, upper_right), (u_start, upper_left)
                     )):
                         uv.data[loop].uv = coord
-                    if exposed_concrete_walls:
+                    if concrete_partitions:
                         u_start += repeats
                 if not concrete_partitions:
                     partition_meshes.append(mesh)

@@ -39,6 +39,18 @@ def test_wasteland_concrete_exports_with_a_normal_texture():
             document = json.loads(stream.read(length))
         material = next(item for item in document["materials"] if item["name"] == "Wasteland aged concrete")
         assert "normalTexture" in material, model
+        if model.parent.name.endswith(("_abandoned_safehouse", "_underground_market")):
+            _, selected = fixtures(model.parent.name)
+            groups = {node["name"]: node for node in document["nodes"]}
+            for identifier, kind in selected.items():
+                if kind != "partition":
+                    continue
+                group = groups[f"Occludable_{identifier}"]
+                partition = next(document["nodes"][index] for index in group["children"]
+                                 if document["nodes"][index]["name"] == identifier)
+                finish = {document["materials"][part["material"]]["name"]
+                          for part in document["meshes"][partition["mesh"]]["primitives"]}
+                assert finish == {"Wasteland aged concrete"}, identifier
 
 
 def test_underground_market_stalls_export_as_independent_meshes():
