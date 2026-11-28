@@ -875,8 +875,11 @@ class WastelandOutdoors:
             box(name+" footing", (x,y,.16), (w*.47,d*.47,.16), self.stone).parent = group
             box(name, (x,y,1.15), (w*.25,d*.25,1.0), self.stone).parent = group
         elif self.ruined_transit and name == "center_planter":
-            box("Station planter bed", (x,y,.075),
-                (w*.46,d*.46,.075), self.dark).parent = group
+            bed = box("Station planter bed", (x,y,.075),
+                      (w*.46,d*.46,.075), self.dark)
+            bed.parent = group
+            top = max(bed.data.polygons, key=lambda face: face.normal.z)
+            self.project_source_top(bed.data, top, x, y, 0)
             for side in (-1,1):
                 for offset, height in ((-.23,.39), (.22,.29)):
                     self.concrete_box("Station planter rim",
