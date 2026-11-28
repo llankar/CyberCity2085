@@ -815,6 +815,15 @@ def test_interior_maps_export_remaining_fixture_groups():
                     for part in data["meshes"][nodes[index]["mesh"]]["primitives"]
                 ), identifier
         if name == "cybercity_inner_13_warehouse_floor":
+            _, selected = fixtures(name)
+            cargo_cases = [identifier for identifier, kind in selected.items() if kind == "crate"]
+            assert cargo_cases
+            for identifier in cargo_cases:
+                index, = groups[f"Occludable_{identifier}"]
+                assert nodes[index]["name"].startswith("Warehouse freight case")
+                materials = {data["materials"][part["material"]]["name"]
+                             for part in data["meshes"][nodes[index]["mesh"]]["primitives"]}
+                assert "Original warehouse worktop artwork" in materials, identifier
             for shelf in ("shelf_n1", "shelf_n2", "shelf_n3", "shelf_n4", "shelf_mid",
                           "shelf_w", "west_shelf", "south_shelf"):
                 cargo = [nodes[index] for index in groups[f"Occludable_{shelf}"]

@@ -1201,10 +1201,13 @@ def build(name):
                            (.030,min(w,d)*.065,.022), screen,.009)
                 glow.rotation_euler.z = angle
                 glow.parent = group
-        elif (command_deck or data_vault) and kind == "crate":
+        elif (command_deck or data_vault or warehouse) and kind == "crate":
             case_name = "Command equipment case" if command_deck else "Vault service case"
+            if warehouse:
+                case_name = "Warehouse freight case"
+            case_finish = partition_cap if warehouse else server_housing
             box(f"{case_name} shell", (x,y,.33),
-                (w*.46,d*.44,.31), server_housing,.029).parent = group
+                (w*.46,d*.44,.31), case_finish,.029).parent = group
             lid = box(f"{case_name} lid", (x,y,.658),
                       (w*.47,d*.45,.037), partition_cap,.018)
             lid.parent = group
