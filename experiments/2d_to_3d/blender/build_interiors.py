@@ -985,21 +985,24 @@ def build(name):
                 scale = (half_depth,half_width,half_height) if long_y else (half_width,half_depth,half_height)
                 box(label, location, scale, material, bevel).parent = group
 
-            box(identifier, (x,y,.81), (w*.45,d*.40,.72), cabinet_finish,.035).parent = group
+            finish = server_housing if server_room else cabinet_finish
+            box(identifier, (x,y,.81), (w*.45,d*.40,.72), finish,.035).parent = group
             box("Cabinet recessed plinth", (x,y,.067),
                 (w*.39,d*.34,.067),steel,.018).parent = group
-            box("Cabinet top cap", (x,y,1.54),
-                (w*.47,d*.435,.045),cabinet_finish,.025).parent = group
+            cap = box("Cabinet top cap", (x,y,1.54), (w*.47,d*.435,.045),finish,.025)
+            cap.parent = group
+            if server_room:
+                project_work_surface(cap, x, y)
             face = depth*(.456 if long_y else .406)
             for bay in (-.22, .22):
                 along = frontage*bay
                 for level in (.33,.64,.95,1.26):
                     front_piece("Cabinet drawer", along, face, level,
-                                frontage*.195,depth*.021,.124,cabinet_finish,.02)
+                                frontage*.195,depth*.021,.124,finish,.02)
                     front_piece("Cabinet pull", along, face+depth*.021, level+.035,
                                 frontage*.067,depth*.011,.021,steel,.009)
             front_piece("Cabinet reader", frontage*.38, face+depth*.025, 1.295,
-                        frontage*.022,depth*.008,.025,screen,.008)
+                        frontage*.022,depth*.008,.025,console_glass if server_room else screen,.008)
             merge_fixture_meshes(group, identifier)
         elif metro and identifier == "center_kiosk":
             corner_bevel = min(w,d)*.12

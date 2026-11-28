@@ -675,6 +675,16 @@ def test_interior_maps_export_remaining_fixture_groups():
         if name.endswith("_server_room"):
             _, selected = fixtures(name)
             for identifier, kind in selected.items():
+                if kind != "cabinet":
+                    continue
+                index, = groups[f"Occludable_{identifier}"]
+                if nodes[index]["name"].startswith("Server cabinet bank"):
+                    continue
+                materials = {data["materials"][part["material"]]["name"]
+                             for part in data["meshes"][nodes[index]["mesh"]]["primitives"]}
+                assert {"Original server room worktop artwork", "Server bank graphite"} <= materials
+
+            for identifier, kind in selected.items():
                 if kind not in {"console", "table"}:
                     continue
                 top = next(nodes[index] for index in groups[f"Occludable_{identifier}"]
