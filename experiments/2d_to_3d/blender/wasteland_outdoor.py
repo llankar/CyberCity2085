@@ -1732,6 +1732,7 @@ class WastelandOutdoors:
         group.location = (x,y,0)
         group.rotation_euler.z = yaw
         rubble = name.startswith("rubble_")
+        cosine, sine = math.cos(yaw), math.sin(yaw)
         for index, height in enumerate((.21,.33,.26) if rubble else (.44,.63,.51)):
             along = length*(index-1)*.31
             cross = width*(.08 if index == 1 else -.06)
@@ -1744,6 +1745,9 @@ class WastelandOutdoors:
                                                length*.29,width*.80,height)
                 slab.location = (along,cross,0)
             slab.parent = group
+            crest = max(slab.data.polygons, key=lambda face: face.normal.z)
+            self.project_source_top(slab.data, crest, x+along*cosine-cross*sine,
+                                    y+along*sine+cross*cosine, yaw+slab.rotation_euler.z)
         if rubble:
             for along, cross, angle in ((-.38,.30,.44), (-.12,-.32,-.28),
                                          (.18,.31,.60), (.37,-.28,-.47)):
