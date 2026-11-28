@@ -1003,6 +1003,9 @@ def test_trainyard_wagon_geometry_varies_by_reference_type(variant):
               if nodes[index]["name"].startswith("Dockside loading crane")]
     surfaces = data["meshes"][crane["mesh"]]["primitives"]
     assert sum(data["accessors"][part["indices"]]["count"] for part in surfaces) >= 540
+    footing_tops, = [part for part in surfaces
+                     if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+    assert "TEXCOORD_0" in footing_tops["attributes"]
     for identifier in ("south_crane_w", "south_crane_e"):
         remnant, = [nodes[index] for index in groups[f"Occludable_{identifier}"]]
         crest, = [part for part in data["meshes"][remnant["mesh"]]["primitives"]
