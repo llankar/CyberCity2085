@@ -719,6 +719,17 @@ def test_interior_maps_export_remaining_fixture_groups():
                     data["materials"][part["material"]]["name"] == "Original data vault worktop artwork"
                     for part in data["meshes"][top["mesh"]]["primitives"]
                 ), identifier
+        if name.endswith(("_service_tunnel", "_maintenance_tunnel")):
+            _, selected = fixtures(name)
+            for identifier, kind in selected.items():
+                if kind != "console":
+                    continue
+                top = next(nodes[index] for index in groups[f"Occludable_{identifier}"]
+                           if nodes[index]["name"] == f"{identifier} worktop")
+                assert any(
+                    data["materials"][part["material"]]["name"] == "Original service tunnel worktop artwork"
+                    for part in data["meshes"][top["mesh"]]["primitives"]
+                ), identifier
         if name.endswith(("_control_center", "_command_deck")):
             wall = groups["Occludable_north_display"]
             screens = [nodes[index] for index in wall

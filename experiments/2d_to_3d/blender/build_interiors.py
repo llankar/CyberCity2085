@@ -160,6 +160,7 @@ def build(name):
     if warehouse:
         warehouse_drum = make_material("Warehouse dark drum enamel", (.027,.050,.059,1), .39,.83)
         stair_nosing = make_material("Warehouse worn stair marking", (.28,.13,.027,1), .18,.88)
+    service_tunnel = name.endswith(("_service_tunnel", "_maintenance_tunnel"))
     illustrated_family = next((family for applies, family in (
         (cafe, "cafe"), (blacksite, "Blacksite"), (apartment_shelter, "shelter"),
         (ruined_clinic, "ruined clinic"), (looted_vault, "vault"), (bunker, "bunker"),
@@ -168,6 +169,7 @@ def build(name):
         (police_records, "police records"), (corporate_lobby, "corporate lobby"),
         (command_interior, "command interior"), (data_vault, "data vault"),
         (server_room, "server room"), (penthouse, "penthouse"), (warehouse, "warehouse"),
+        (service_tunnel, "service tunnel"),
     ) if applies), None)
     if illustrated_family is not None:
         artwork_surface = "surface" if apartment_shelter or ruined_clinic or detention or abandoned_shelter else "worktop"
@@ -1095,7 +1097,8 @@ def build(name):
             desktop = box(identifier+" worktop", (x,y,.72), (w*.48,d*.46,.065), desk_finish)
             desktop.parent = group
             if (cafe or blacksite or bunker or detention or abandoned_shelter or police_records
-                    or corporate_lobby or command_interior or data_vault or server_room or penthouse):
+                    or corporate_lobby or command_interior or data_vault or server_room or penthouse
+                    or service_tunnel):
                 project_work_surface(desktop, x, y)
             if blacksite:
                 for side in (-1, 1):
