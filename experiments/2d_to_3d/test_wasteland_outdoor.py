@@ -272,6 +272,8 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
             tank = next(node for node in nodes if node["name"] == "Occludable_sw_tank")
             shell = nodes[tank["children"][0]]
             assert shell["name"] == "Open corroded basin tank"
+            steel = next(material for material in data["materials"] if material["name"] == "Basin worn steel")
+            assert "normalTexture" in steel
             tank_parts = [nodes[i]["name"] for i in shell["children"]]
             assert sum(part.startswith("Corroded tank reinforcing band") for part in tank_parts) == 3
             assert sum(part.startswith("Torn tank mounting flange") for part in tank_parts) == 2
@@ -279,6 +281,11 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 group = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
                 drain = next(nodes[i] for i in group["children"]
                              if nodes[i]["name"].startswith("Hollow basin drain"))
+                primitives = data["meshes"][drain["mesh"]]["primitives"]
+                assert all("TEXCOORD_0" in part["attributes"] for part in primitives)
+                assert {data["materials"][part["material"]]["name"] for part in primitives} == {
+                    "Exposed concrete aggregate", "Dark fractured concrete edge",
+                }
                 assert len(drain["children"]) == 2
                 assert all(nodes[i]["name"].startswith("Basin drain socket collar")
                            for i in drain["children"])

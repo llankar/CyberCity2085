@@ -280,7 +280,7 @@ class WastelandOutdoors:
         roughness.image = bpy.data.images.load(str(concrete_path / "rough.jpg"), check_existing=True)
         roughness.image.colorspace_settings.name = "Non-Color"
         links.new(roughness.outputs["Color"], shader.inputs["Roughness"])
-        if overpass or wrecked_highway or flooded_square or ruined_downtown or cratered_waterfront:
+        if overpass or wrecked_highway or flooded_square or ruined_downtown or cratered_waterfront or irradiated_basin:
             detail = nodes.new("ShaderNodeTexImage")
             detail.image = bpy.data.images.load(str(concrete_path / "nor_gl.jpg"), check_existing=True)
             detail.image.colorspace_settings.name = "Non-Color"
@@ -296,10 +296,11 @@ class WastelandOutdoors:
         if convoy_crossing:
             self.convoy_rubber = make_material("Convoy dusty tire rubber", (.016,.014,.012,1), 0,.91)
             self.convoy_glass = make_material("Convoy smoked cab glass", (.012,.025,.030,1), .14,.42)
-        if convoy_crossing or trainyard or cratered_waterfront:
+        if convoy_crossing or trainyard or cratered_waterfront or irradiated_basin:
             worn_steel = self.steel.copy()
             worn_steel.name = ("Convoy worn body steel" if convoy_crossing else
-                               "Trainyard worn steel" if trainyard else "Waterfront worn steel")
+                               "Trainyard worn steel" if trainyard else
+                               "Waterfront worn steel" if cratered_waterfront else "Basin worn steel")
             if convoy_crossing:
                 self.convoy_steel = worn_steel
             else:
@@ -1006,7 +1007,21 @@ class WastelandOutdoors:
         mesh = bpy.data.meshes.new("Hollow basin drain shell")
         mesh.from_pydata(vertices, [], faces)
         mesh.materials.append(self.steel if tank else self.aggregate)
+        mesh.materials.append(self.dark if tank else self.seam)
         self.project_concrete_uv(mesh)
+        uv = mesh.uv_layers.active
+        # Wrap the two cylindrical walls independently and keep crisp lips.
+        for ring in (0, 2):
+            circumference = math.tau*rings[ring][0]
+            for index in range(segments):
+                face = mesh.polygons[ring*segments+index]
+                face.use_smooth = True
+                face.material_index = int(ring == 2)
+                start = index*circumference/(2*segments)
+                end = (index+1)*circumference/(2*segments)
+                for loop, u in zip(face.loop_indices, (start,end,end,start)):
+                    z = mesh.vertices[mesh.loops[loop].vertex_index].co.z
+                    uv.data[loop].uv = (u,z/2)
         drain = bpy.data.objects.new("Open corroded basin tank" if tank else "Hollow basin drain", mesh)
         bpy.context.collection.objects.link(drain)
         drain.parent = group
