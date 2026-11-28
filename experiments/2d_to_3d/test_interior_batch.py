@@ -739,6 +739,18 @@ def test_interior_maps_export_remaining_fixture_groups():
                     data["materials"][part["material"]]["name"] == "Original command interior worktop artwork"
                     for part in data["meshes"][top["mesh"]]["primitives"]
                 ), identifier
+        if name.endswith("_penthouse_atrium"):
+            _, selected = fixtures(name)
+            for identifier, kind in selected.items():
+                if kind not in {"table", "sofa"}:
+                    continue
+                label = f"{identifier} worktop" if kind == "table" else f"{identifier} cushions"
+                surface = next(nodes[index] for index in groups[f"Occludable_{identifier}"]
+                               if nodes[index]["name"] == label)
+                assert any(
+                    data["materials"][part["material"]]["name"] == "Original penthouse worktop artwork"
+                    for part in data["meshes"][surface["mesh"]]["primitives"]
+                ), identifier
         if name == "city_interior_corporate_lobby":
             _, selected = fixtures(name)
             for identifier, kind in selected.items():

@@ -155,6 +155,7 @@ def build(name):
     command_interior = name.endswith("_control_center") or command_deck
     data_vault = name.endswith("_data_vault")
     server_room = name.endswith("_server_room")
+    penthouse = name.endswith("_penthouse_atrium")
     illustrated_family = next((family for applies, family in (
         (cafe, "cafe"), (blacksite, "Blacksite"), (apartment_shelter, "shelter"),
         (ruined_clinic, "ruined clinic"), (looted_vault, "vault"), (bunker, "bunker"),
@@ -162,7 +163,7 @@ def build(name):
         (underground_market, "underground market"), (abandoned_shelter, "abandoned safehouse"),
         (police_records, "police records"), (corporate_lobby, "corporate lobby"),
         (command_interior, "command interior"), (data_vault, "data vault"),
-        (server_room, "server room"),
+        (server_room, "server room"), (penthouse, "penthouse"),
     ) if applies), None)
     if illustrated_family is not None:
         artwork_surface = "surface" if apartment_shelter or ruined_clinic or detention or abandoned_shelter else "worktop"
@@ -952,7 +953,7 @@ def build(name):
             size = (w*.085,d*.43,.23) if vertical else (w*.43,d*.085,.23)
             backrest = box(identifier+" back", back, size, fabric)
             backrest.parent = group
-            if abandoned_shelter or corporate_lobby:
+            if abandoned_shelter or corporate_lobby or penthouse:
                 project_work_surface(seat, x, y)
                 project_work_surface(backrest, *back[:2])
         elif kind == "planter":
@@ -1059,7 +1060,7 @@ def build(name):
             desktop = box(identifier+" worktop", (x,y,.72), (w*.48,d*.46,.065), desk_finish)
             desktop.parent = group
             if (cafe or blacksite or bunker or detention or abandoned_shelter or police_records
-                    or corporate_lobby or command_interior or data_vault or server_room):
+                    or corporate_lobby or command_interior or data_vault or server_room or penthouse):
                 project_work_surface(desktop, x, y)
             if blacksite:
                 for side in (-1, 1):
