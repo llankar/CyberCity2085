@@ -718,7 +718,10 @@ def build(name):
             base, top = (.34,.43) if polygon_bench else (0,height)
             mesh.from_pydata([(x,y,z) for z in (base,top) for x,y in points], [], faces)
             mesh.materials.append(seat if polygon_bench else facade_surface if is_building else wall)
-            if is_planter:
+            holo_top = name == "city_district_holo_square" and (
+                is_planter or identifier.startswith(("wall_", "sign_")) or identifier == "holo_platform"
+            )
+            if is_planter and not holo_top:
                 mesh.materials.append(gravel if civic else foliage)
                 mesh.polygons[1].material_index = 1
             island = bpy.data.objects.new(identifier, mesh)
@@ -790,14 +793,15 @@ def build(name):
                         shrub.scale = (radius,radius*(.82+index*.09),radius*.76)
                         shrub.data.materials.append(leaf_tips if index == 1 else foliage)
                         shrub.parent = group
-            if is_building:
-                add_roof_fans(identifier, group, height)
+            if is_building or holo_top:
                 mesh.materials.append(roof)
                 mesh.polygons[1].material_index = 1
                 uv = mesh.uv_layers.new()
                 for loop in mesh.polygons[1].loop_indices:
                     vx,vy,_ = mesh.vertices[mesh.loops[loop].vertex_index].co
                     uv.data[loop].uv = (vx/gw+.5, vy/gh+.5)
+            if is_building:
+                add_roof_fans(identifier, group, height)
                 if civic:
                     build_civic_roof_coping(identifier, group, points, height, frame, roof, gw, gh)
                     edges = zip(points,points[1:]+points[:1])

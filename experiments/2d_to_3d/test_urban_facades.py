@@ -116,6 +116,22 @@ def test_transit_rear_service_hoods_use_source_artwork(street):
         assert "TEXCOORD_0" in top["attributes"]
 
 
+def test_holo_square_perimeter_and_planters_use_original_tops():
+    path = catalogue_environment("city_district_holo_square")
+    if not path.is_file():
+        pytest.skip("Build Holo Square on E: first")
+    with path.open("rb") as model:
+        size = struct.unpack("<4sIII4s", model.read(20))[3]
+        data = json.loads(model.read(size))
+    nodes = [node for node in data["nodes"] if "mesh" in node
+             and node["name"].startswith(("wall_", "planter_"))]
+    assert len(nodes) == 14
+    for node in nodes:
+        top, = [part for part in data["meshes"][node["mesh"]]["primitives"]
+                if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+        assert "TEXCOORD_0" in top["attributes"]
+
+
 def test_parking_garage_retains_angled_vehicle_placements():
     path = catalogue_environment("city_exterior_parking_garage")
     if not path.is_file():
