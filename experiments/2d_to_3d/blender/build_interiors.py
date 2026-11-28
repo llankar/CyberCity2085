@@ -573,6 +573,21 @@ def build(name):
                 marker_center = (*stop_center[:2], .29)
                 marker_size = (stop_size[0]*.72,stop_size[1]*.64,.014)
                 box("Depot machine stop marker", marker_center, marker_size, depot_warning,.006).parent = group
+        elif server_room and kind == "floor_generator":
+            box("Server backup power plinth", (x,y,.085),
+                (w*.47,d*.46,.085), partition_cap,.027).parent = group
+            box("Server backup power housing", (x,y,.47),
+                (w*.41,d*.38,.33), server_housing,.039).parent = group
+            lid = box("Server backup power access lid", (x,y,.82),
+                      (w*.43,d*.41,.045), steel,.018)
+            lid.parent = group
+            project_work_surface(lid, x, y)
+            for level in (.33,.41,.49,.57):
+                box("Server backup power vent", (x,y-d*.39,level),
+                    (w*.27,d*.016,.019), partition_cap,.008).parent = group
+            box("Server backup power status strip", (x,y-d*.411,.70),
+                (w*.14,d*.012,.026), console_glass,.008).parent = group
+            merge_fixture_meshes(group, "Server backup power unit")
         elif kind in {"floor_generator", "safehouse_generator"}:
             place(library / "industrial_generator265/model.glb", group, (x,y,0),
                   (length*.94,breadth*.94,1.12), yaw=yaw)

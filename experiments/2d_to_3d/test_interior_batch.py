@@ -510,7 +510,7 @@ def test_interior_maps_export_remaining_fixture_groups():
         },
         "cybercity_inner_05_server_room": {
             "nw_fans": "Vent fan deck", "ne_fans": "Vent fan deck",
-            "south_fans": "Vent fan deck", "nw_generator": None,
+            "south_fans": "Vent fan deck", "nw_generator": "Server backup power unit",
             "west_storage": "Server cabinet bank",
         },
         "cybercity_inner_13_warehouse_floor": {
