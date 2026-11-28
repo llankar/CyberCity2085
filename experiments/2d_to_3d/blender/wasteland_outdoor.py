@@ -441,6 +441,8 @@ class WastelandOutdoors:
                         block.location = (ax+(bx-ax)*offset, ay+(by-ay)*offset, 0)
                         block.rotation_euler.z = yaw
                         block.parent = group
+                        crest = max(block.data.polygons, key=lambda face: face.normal.z)
+                        self.project_source_top(block.data, crest, block.location.x, block.location.y, yaw)
                     continue
                 elif self.overpass:
                     segment = self.concrete_guardrail(name,length,width,height)

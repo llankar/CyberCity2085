@@ -696,6 +696,12 @@ def test_convoy_crossing_has_distinct_cargo_trucks():
         size = struct.unpack("<4sIII4s", model.read(20))[3]
         data = json.loads(model.read(size))
     nodes = data["nodes"]
+    barriers = [node for node in nodes if node["name"].startswith("Convoy chipped roadside barrier")]
+    assert barriers
+    for barrier in barriers:
+        crest, = [part for part in data["meshes"][barrier["mesh"]]["primitives"]
+                  if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+        assert "TEXCOORD_0" in crest["attributes"]
     groups = {node["name"]: node["children"] for node in nodes if node.get("children")}
     reconstructed_wreck = Path("E:/CyberCity2085-3d-lab/environment-library/assets/"
                                "convoy_reconstructed_wreck/model.glb")
