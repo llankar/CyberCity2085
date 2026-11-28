@@ -390,6 +390,8 @@ class WastelandOutdoors:
                                (length*.44,width*.27,.12), self.steel,.024)
                     rail.rotation_euler.z = yaw
                     rail.parent = group
+                    crest = max(rail.data.polygons, key=lambda face: face.normal.z)
+                    self.project_source_top(rail.data, crest, *center, yaw)
                     for offset in (-.38,.32):
                         post = box("Dust road wall brace",
                                    (center[0]+offset*(bx-ax),center[1]+offset*(by-ay),.26),
@@ -456,7 +458,9 @@ class WastelandOutdoors:
                                                 (length/2,width/2,height/2), .055)
                 segment.rotation_euler.z = math.atan2(by-ay,bx-ax)
                 segment.parent = group
-                if self.trainyard or (self.flooded_square and name.startswith("broken_wall_")):
+                if self.dust_road or self.trainyard or (
+                    self.flooded_square and name.startswith("broken_wall_")
+                ):
                     cap = max(segment.data.polygons, key=lambda face: face.normal.z)
                     self.project_source_top(segment.data, cap, segment.location.x,
                                             segment.location.y, segment.rotation_euler.z)

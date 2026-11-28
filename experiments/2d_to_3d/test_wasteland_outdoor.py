@@ -226,6 +226,14 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                     label, count = (("Dust road wall brace", 2*(len(row["points"])-1))
                                     if "points" in row else ("Dust road staggered sandbag", 7))
                     assert sum(part.startswith(label) for part in parts) == count
+                    if "points" in row:
+                        wall_parts = [nodes[i] for i in cover["children"] if nodes[i]["name"].startswith(
+                            ("Dust road masonry base", "Dust road salvaged wall panel"))]
+                        assert len(wall_parts) == count
+                        for wall in wall_parts:
+                            crest, = [part for part in data["meshes"][wall["mesh"]]["primitives"]
+                                      if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                            assert "TEXCOORD_0" in crest["attributes"]
             for identifier, component in (("wreck_se", "Convoy tanker vessel"),
                                           ("wreck_south", "Wreck flatbed side rail"),
                                           ("truck_e", "Wreck flatbed side rail")):
