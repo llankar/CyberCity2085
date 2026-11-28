@@ -66,6 +66,11 @@ def test_native_export_preserves_terrain_levels(map_name):
     else:
         deck, lower, boundary = "Rooftop deck", "Rooftop street", "Rooftop canyon retaining walls"
         depth = -3.6
+        coping = nodes["Rooftop retaining wall coping"]
+        part, = data["meshes"][coping["mesh"]]["primitives"]
+        bounds = data["accessors"][part["attributes"]["POSITION"]]
+        assert bounds["min"][1] == pytest.approx(-.037)
+        assert bounds["max"][1] == pytest.approx(.041)
     for name, low, high in ((deck,-.025,-.025), (lower,depth,depth), (boundary,depth,-.025)):
         primitives = data["meshes"][nodes[name]["mesh"]]["primitives"]
         positions = [data["accessors"][part["attributes"]["POSITION"]] for part in primitives]

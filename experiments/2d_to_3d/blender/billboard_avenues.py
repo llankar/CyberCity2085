@@ -204,6 +204,32 @@ def build_rooftop_ground(out, floor, grid, canvas, library, water=None, shallow=
     facade = bpy.data.objects.new("Canyon facade details", None)
     bpy.context.collection.objects.link(facade)
     rail = make_material("Facade floor divisions", (.027,.039,.050,1), .51,.57)
+    # Finish the exposed deck edge with a joined cap inside the deck line.
+    edge_normals = {}
+    for a,b in terrain["edges"]:
+        edge = Vector(vertex(b,0))-Vector(vertex(a,0))
+        normal = Vector((edge.y,-edge.x,0)).normalized()
+        for point in (a,b):
+            edge_normals.setdefault(tuple(point), []).append(normal)
+    cap_vertices, cap_faces, starts = [], [], {}
+    for point, normals in edge_normals.items():
+        outward = sum(normals, Vector((0,0,0))).normalized()
+        offset = outward*(.15/max(.45,outward.dot(normals[0])))
+        outer = Vector(vertex(point,deck_z-.012))
+        inner = outer-offset
+        starts[point] = len(cap_vertices)
+        cap_vertices.extend((outer, inner, outer+Vector((0,0,.078)), inner+Vector((0,0,.078))))
+    for start,end in terrain["edges"]:
+        a,b = starts[tuple(start)], starts[tuple(end)]
+        cap_faces.extend(((a,b,b+2,a+2), (a+1,a+3,b+3,b+1), (a+2,b+2,b+3,a+3)))
+        if len(edge_normals[tuple(start)]) == 1:
+            cap_faces.append((a,a+2,a+3,a+1))
+        if len(edge_normals[tuple(end)]) == 1:
+            cap_faces.append((b,b+1,b+3,b+2))
+    cap = bpy.data.meshes.new("Rooftop retaining wall coping")
+    cap.from_pydata(cap_vertices, [], cap_faces)
+    cap.materials.append(rail)
+    bpy.context.collection.objects.link(bpy.data.objects.new(cap.name, cap))
     window_asset = library / "urban_facade280/window.glb"
     for a,b in terrain["edges"]:
         ax,ay,_ = vertex(a,0)
