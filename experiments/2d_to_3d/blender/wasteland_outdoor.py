@@ -984,7 +984,7 @@ class WastelandOutdoors:
         elif self.city and ("ruin" in name or name == "ne_corner"):
             base = self.concrete_box(name+" rubble base", (x,y,.16), (w*.47,d*.46,.16))
             base.parent = group
-            if self.burned_market or self.ruined_downtown or self.cratered_waterfront:
+            if self.burned_market or self.ruined_downtown or self.cratered_waterfront or self.flooded_square:
                 top = max(base.data.polygons, key=lambda face: face.normal.z)
                 self.project_source_top(base.data, top, x, y, 0)
             for side in (-1,1):
