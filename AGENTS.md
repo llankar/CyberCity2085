@@ -63,3 +63,7 @@ If any mandatory criterion is open, report exactly `CHANTIER GLOBAL INCOMPLET`. 
 - Preserve the selected active source assets, AI weights, working environment, current work and current delivery; prune superseded experiments when the owner requests only necessary files. Before cache cleanup, inspect environment symlinks into that cache and materialize required dependencies. Use hardlinks/copies for active environments, never links into disposable caches.
 - Retain completed MP4 references; obsolete native AVI intermediates may be removed once their retained video is complete. The gallery packager can reuse the MP4 without re-encoding it.
 - Before recursive removal, resolve explicit paths within the intended root, reject reparse points, and check that no active job needs the target. Report reclaimed space, not long validation summaries.
+
+## Git pushes
+
+- For authorized pushes, publish five existing commits per push in chronological order. Leave a partial batch local until five commits are ready.
