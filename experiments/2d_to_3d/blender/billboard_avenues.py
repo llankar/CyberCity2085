@@ -9,7 +9,7 @@ from mathutils import Vector
 from mathutils.geometry import intersect_point_tri_2d, tessellate_polygon
 
 sys.path.insert(0, str(Path(__file__).parent))
-from create_hardsurface_crate import box, make_material
+from create_hardsurface_crate import box, make_material, texture_box_top
 from library_placement import place, reset_library_cache
 from loading_crane import build_crane
 from shipping_container import build_container
@@ -477,19 +477,6 @@ def build_freeway_ramps(floor, wall, grid, canvas, traces, rail_rows):
                 uv.data[loop].uv = (x/gw+.5,y/gh+.5)
         name = "West feeder ramp deck" if identifier.endswith("_w") else "East feeder ramp deck"
         bpy.context.collection.objects.link(bpy.data.objects.new(name, mesh))
-
-
-def texture_box_top(part, roof, gw, gh, placement=None):
-    mesh = part.data
-    mesh.materials.append(roof)
-    top = max(mesh.polygons, key=lambda face: face.normal.z)
-    top.material_index = len(mesh.materials) - 1
-    rotation = part.rotation_euler.to_matrix()
-    for index in top.loop_indices:
-        point = rotation @ mesh.vertices[mesh.loops[index].vertex_index].co + part.location
-        if placement is not None:
-            point = placement @ point
-        mesh.uv_layers.active.data[index].uv = (point.x/gw+.5, point.y/gh+.5)
 
 
 def texture_coping_top(mesh, roof, gw, gh):

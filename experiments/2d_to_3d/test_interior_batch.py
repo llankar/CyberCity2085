@@ -360,12 +360,19 @@ def test_dockside_exports_all_surveyed_obstacle_groups():
                 or (row.get("kind") != "water" and row.get("collision") is not False)}
     exported = {node["name"] for node in nodes if node["name"].startswith("Occludable_") and node.get("children")}
     assert exported == expected
+    def assert_source_top(node):
+        surface, = [part for part in gltf["meshes"][node["mesh"]]["primitives"]
+                    if gltf["materials"][part["material"]]["name"] == "Dockside source upper surfaces"]
+        assert "TEXCOORD_0" in surface["attributes"]
+        assert "baseColorTexture" in gltf["materials"][surface["material"]]["pbrMetallicRoughness"]
+
     for label in ("North moored cargo vessel", "South moored cargo vessel"):
         vessel = next(node for node in nodes if node["name"] == label)
-        deck, = [part for part in gltf["meshes"][vessel["mesh"]]["primitives"]
-                 if gltf["materials"][part["material"]]["name"] == "Cargo vessel source deck"]
-        assert "TEXCOORD_0" in deck["attributes"]
-        assert "baseColorTexture" in gltf["materials"][deck["material"]]["pbrMetallicRoughness"]
+        assert_source_top(vessel)
+        for label_prefix in ("Wheelhouse roof", "Forward hatch"):
+            detail = next(nodes[index] for index in vessel["children"]
+                          if nodes[index]["name"].startswith(label_prefix))
+            assert_source_top(detail)
         parts = [nodes[index]["name"] for index in vessel["children"]]
         assert sum(part.startswith("Warehouse shipping container") for part in parts) == 3
         assert sum(part.startswith("Vessel perimeter handrail") for part in parts) == 10
@@ -379,6 +386,9 @@ def test_dockside_exports_all_surveyed_obstacle_groups():
         parts = [nodes[index]["name"] for index in cabin["children"]]
         assert sum(f"{identifier} front window" in part for part in parts) == 2
         assert f"{identifier} roof vent" in parts
+        panel = next(nodes[index] for index in cabin["children"]
+                     if nodes[index]["name"] == f"{identifier} recessed roof panel")
+        assert_source_top(panel)
     grate = next(node for node in nodes if node["name"] == "Occludable_east_center_grate")
     bars = [nodes[index] for index in grate["children"]
             if nodes[index]["name"].startswith("Drain grate bar")]

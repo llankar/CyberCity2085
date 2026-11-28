@@ -43,6 +43,19 @@ def box(name: str, location, scale, mat, bevel=0.025):
     return obj
 
 
+def texture_box_top(part, roof, gw, gh, placement=None):
+    mesh = part.data
+    mesh.materials.append(roof)
+    top = max(mesh.polygons, key=lambda face: face.normal.z)
+    top.material_index = len(mesh.materials) - 1
+    rotation = part.rotation_euler.to_matrix()
+    for index in top.loop_indices:
+        point = rotation @ mesh.vertices[mesh.loops[index].vertex_index].co + part.location
+        if placement is not None:
+            point = placement @ point
+        mesh.uv_layers.active.data[index].uv = (point.x/gw+.5, point.y/gh+.5)
+
+
 def main() -> None:
     args = arguments()
     output = Path(args.output_dir).resolve()

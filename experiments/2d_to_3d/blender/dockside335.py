@@ -8,7 +8,7 @@ import time
 import bpy
 
 sys.path.insert(0, str(Path(__file__).parent))
-from create_hardsurface_crate import box, make_material
+from create_hardsurface_crate import box, make_material, texture_box_top
 from library_placement import place
 from shipping_container import build_container
 from loading_crane import build_crane
@@ -38,6 +38,12 @@ steel = make_material("Dockside door hardware", (.075,.11,.15,1), .65,.48)
 beam = make_material("Dockside locking rods", (.52,.17,.028,1), .45,.48)
 grate_inset = make_material("Dockside drain inset", (.022,.030,.035,1), .19,.84)
 display = make_material("Dockside control display", (.014,.11,.17,1), .12,.48,.25)
+source_tops = make_material("Dockside source upper surfaces", (.095,.105,.10,1), .18,.78)
+deck_nodes = source_tops.node_tree.nodes
+deck_texture = deck_nodes.new("ShaderNodeTexImage")
+deck_texture.image = bpy.data.images.load(str(source.with_suffix(".png")))
+source_tops.node_tree.links.new(deck_texture.outputs["Color"],
+                               deck_nodes.get("Principled BSDF").inputs["Base Color"])
 instances = containers = barriers = cranes = forklifts = 0
 converted = set()
 for row in survey["walls"]:
@@ -128,8 +134,10 @@ for row in survey["walls"]:
                     (width*.158,depth*.018,.20), display).parent = group
             box(identifier+" west access door", (x-width*.478,y,height*.42),
                 (width*.018,depth*.19,height*.33), beam).parent = group
-            box(identifier+" recessed roof panel", (x,y,height+.026),
-                (width*.39,depth*.38,.021), steel).parent = group
+            panel = box(identifier+" recessed roof panel", (x,y,height+.026),
+                        (width*.39,depth*.38,.021), steel)
+            panel.parent = group
+            texture_box_top(panel, source_tops, gw, gh)
             box(identifier+" roof vent", (x+width*.23,y+depth*.18,height+.065),
                 (width*.09,depth*.12,.024), beam).parent = group
         else:
@@ -146,12 +154,6 @@ for row in survey["walls"]:
 assert containers == 14 and barriers == 3 and cranes == 2 and forklifts == 8
 
 # Trace the two vessels in source-image space so they stay outside the playable quay.
-floor_deck = make_material("Cargo vessel source deck", (.095,.105,.10,1), .18,.78)
-deck_nodes = floor_deck.node_tree.nodes
-deck_texture = deck_nodes.new("ShaderNodeTexImage")
-deck_texture.image = bpy.data.images.load(str(source.with_suffix(".png")))
-floor_deck.node_tree.links.new(deck_texture.outputs["Color"],
-                               deck_nodes.get("Principled BSDF").inputs["Base Color"])
 deckhouse = make_material("Weathered cargo deckhouse", (.15,.14,.11,1), .54,.69)
 hold_panel = make_material("Cargo hold anti-slip steel", (.045,.055,.058,1), .40,.86)
 for label, outline in VESSEL_OUTLINES.items():
@@ -166,7 +168,7 @@ for label, outline in VESSEL_OUTLINES.items():
     mesh = bpy.data.meshes.new(label+" hull")
     mesh.from_pydata(vertices, [], faces)
     mesh.materials.append(steel)
-    mesh.materials.append(floor_deck)
+    mesh.materials.append(source_tops)
     mesh.polygons[0].material_index = 1
     uv = mesh.uv_layers.new()
     for index in mesh.polygons[0].loop_indices:
@@ -229,6 +231,8 @@ for label, outline in VESSEL_OUTLINES.items():
         detail = box(part, (px*gw/960-gw/2,gh/2-py*gh/540,z), sizes, material, .026)
         detail.rotation_euler.z = math.radians(74)
         detail.parent = hull
+        if part in {"Wheelhouse roof", "Forward hatch"}:
+            texture_box_top(detail, source_tops, gw, gh)
 
 floor = make_material("Dockside source ground", (.13,.15,.17,1), .05,.84)
 nodes = floor.node_tree.nodes
