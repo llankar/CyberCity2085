@@ -577,6 +577,15 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
             concrete = next(material for material in data["materials"]
                             if material["name"] == "Exposed concrete aggregate")
             assert "normalTexture" in concrete
+            asset = Path("E:/CyberCity2085-3d-lab/environment-library/assets/"
+                         "convoy_reconstructed_wreck/model.glb")
+            if asset.is_file():
+                group = next(node for node in nodes if node["name"] == "Occludable_truck_mid")
+                truck, = [nodes[i] for i in group["children"]]
+                assert truck["name"].startswith("Downtown reconstructed stripped truck")
+                surfaces = data["meshes"][truck["mesh"]]["primitives"]
+                assert any("baseColorTexture" in data["materials"][part["material"]]["pbrMetallicRoughness"]
+                           for part in surfaces)
             for identifier in ("bus_sw", "wreck_mid_e"):
                 bus = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
                 parts = [nodes[index]["name"] for index in bus["children"]]

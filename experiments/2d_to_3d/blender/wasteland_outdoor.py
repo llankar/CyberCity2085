@@ -713,7 +713,12 @@ class WastelandOutdoors:
             fit = min(w/(length*c+breadth*s), d/(length*s+breadth*c))
             length, breadth = length*fit, breadth*fit
             if name == "truck_mid":
-                self.convoy_vehicle(group, name, x, y, length, breadth, angle)
+                wreck = self.library / "convoy_reconstructed_wreck/model.glb"
+                if wreck.is_file():
+                    for mesh in place(wreck, group, (x,y,0), (length,breadth,2.25), yaw=angle, merge=True):
+                        mesh.name = "Downtown reconstructed stripped truck"
+                else:
+                    self.convoy_vehicle(group, name, x, y, length, breadth, angle)
             else:
                 self.open_bus_wreck(group, x, y, length, breadth, angle)
         elif name.startswith("convoy_"):
