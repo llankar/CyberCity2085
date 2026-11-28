@@ -866,7 +866,10 @@ def build(name):
         elif kind == "column":
             box(identifier+" base", (x,y,.10), (w*.49,d*.49,.10), ballast).parent = group
             box(identifier+" upright", (x,y,.88), (w*.39,d*.39,.80), steel).parent = group
-            box(identifier+" cap", (x,y,1.67), (w*.45,d*.45,.09), partition_cap).parent = group
+            cap = box(identifier+" cap", (x,y,1.67), (w*.45,d*.45,.09), partition_cap)
+            cap.parent = group
+            if metro:
+                project_work_surface(cap, x, y, material=wall_top)
             if name == "city_transit_train_tunnel":
                 for side in (-1, 1):
                     box("Tunnel column steel edge", (x+side*w*.387,y,.90),
@@ -1093,8 +1096,10 @@ def build(name):
             corner_bevel = min(w,d)*.12
             box("Metro kiosk raised plinth", (x,y,.10), (w*.48,d*.46,.10),
                 partition_cap,corner_bevel).parent = group
-            box("Metro kiosk information counter", (x,y-d*.29,.51), (w*.42,d*.135,.31),
-                steel,.06).parent = group
+            counter = box("Metro kiosk information counter", (x,y-d*.29,.51), (w*.42,d*.135,.31),
+                          steel,.06)
+            counter.parent = group
+            project_work_surface(counter, x, y-d*.29, material=wall_top)
             for side in (-1, 1):
                 box("Metro kiosk armored side", (x+side*w*.363,y,.65), (w*.072,d*.34,.49),
                     steel,.065).parent = group

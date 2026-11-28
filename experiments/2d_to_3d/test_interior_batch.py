@@ -196,6 +196,10 @@ def test_metro_column_and_stair_details_keep_independent_visibility():
     assert len(columns) == 10
     for column in columns:
         parts = [nodes[index]["name"] for index in column["children"]]
+        cap, = [nodes[index] for index in column["children"] if nodes[index]["name"].endswith(" cap")]
+        top, = [part for part in data["meshes"][cap["mesh"]]["primitives"]
+                if data["materials"][part["material"]]["name"] == "Original industrial wall top artwork"]
+        assert "TEXCOORD_0" in top["attributes"]
         assert sum(" station marker" in name for name in parts) == 1
         assert sum(" cooling louver" in name for name in parts) == 3
     stairs = [node for node in nodes if node["name"].startswith(("Occludable_north_stairs_", "Occludable_south_stairs_"))]
