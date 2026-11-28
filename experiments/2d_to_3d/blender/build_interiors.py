@@ -148,28 +148,17 @@ def build(name):
     detention = name.endswith("_detention_block")
     underground_market = name.endswith("_underground_market")
     police_records = name.endswith("_police_records")
-    if cafe or blacksite or apartment_shelter or ruined_clinic or looted_vault or bunker or depot or relay_room or detention or underground_market or abandoned_shelter or police_records:
-        worktop_family = "Blacksite" if blacksite else "shelter" if apartment_shelter else "cafe"
-        if ruined_clinic:
-            worktop_family = "ruined clinic"
-        if looted_vault:
-            worktop_family = "vault"
-        if bunker:
-            worktop_family = "bunker"
-        if depot:
-            worktop_family = "maintenance depot"
-        if relay_room:
-            worktop_family = "relay room"
-        if detention:
-            worktop_family = "detention block"
-        if underground_market:
-            worktop_family = "underground market"
-        if abandoned_shelter:
-            worktop_family = "abandoned safehouse"
-        if police_records:
-            worktop_family = "police records"
+    corporate_lobby = name == "city_interior_corporate_lobby"
+    illustrated_family = next((family for applies, family in (
+        (cafe, "cafe"), (blacksite, "Blacksite"), (apartment_shelter, "shelter"),
+        (ruined_clinic, "ruined clinic"), (looted_vault, "vault"), (bunker, "bunker"),
+        (depot, "maintenance depot"), (relay_room, "relay room"), (detention, "detention block"),
+        (underground_market, "underground market"), (abandoned_shelter, "abandoned safehouse"),
+        (police_records, "police records"), (corporate_lobby, "corporate lobby"),
+    ) if applies), None)
+    if illustrated_family is not None:
         artwork_surface = "surface" if apartment_shelter or ruined_clinic or detention or abandoned_shelter else "worktop"
-        illustrated_worktop = make_material(f"Original {worktop_family} {artwork_surface} artwork", (.2,.2,.2,1), 0,.83)
+        illustrated_worktop = make_material(f"Original {illustrated_family} {artwork_surface} artwork", (.2,.2,.2,1), 0,.83)
         nodes = illustrated_worktop.node_tree.nodes
         artwork = nodes.new("ShaderNodeTexImage")
         artwork.image = bpy.data.images.load(str(MAPS / f"{name}.png"))
@@ -615,6 +604,9 @@ def build(name):
                     if part.name.startswith(("Shelter kitchen worktop", "Clinic reception worktop",
                                              "Clinic reception return worktop")):
                         project_work_surface(part, part.location.x, part.location.y)
+            if corporate_lobby and kind == "meeting_table":
+                table = next(part for part in group.children if part.name.startswith("Meeting table top"))
+                project_work_surface(table, x, y)
             if kind == "records_desk":
                 for part in group.children:
                     if part.name.startswith(("Records desk work surface", "Records workstation keyboard")):

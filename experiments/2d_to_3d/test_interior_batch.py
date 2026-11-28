@@ -658,6 +658,14 @@ def test_interior_maps_export_remaining_fixture_groups():
                     top = max(data["accessors"][part["attributes"]["POSITION"]]["max"][1]
                               for part in primitives)
                     assert top + fixture.get("translation", [0, 0, 0])[1] > .90, identifier
+        if name == "city_interior_corporate_lobby":
+            for identifier in ("west_meeting", "east_meeting"):
+                top = next(nodes[index] for index in groups[f"Occludable_{identifier}"]
+                           if nodes[index]["name"].startswith("Meeting table top"))
+                assert any(
+                    data["materials"][part["material"]]["name"] == "Original corporate lobby worktop artwork"
+                    for part in data["meshes"][top["mesh"]]["primitives"]
+                ), identifier
         if name.endswith("_police_records"):
             _, selected = fixtures(name)
             for identifier, kind in selected.items():
