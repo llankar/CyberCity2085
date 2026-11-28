@@ -920,7 +920,7 @@ def test_clinic_and_shelter_plumbing_is_exported_as_geometry():
         _, selected = fixtures(name)
         if name.endswith("_abandoned_safehouse"):
             for identifier, kind in selected.items():
-                if kind not in {"bed", "table"}:
+                if kind not in {"bed", "table", "sofa"}:
                     continue
                 assert any(
                     data["materials"][part["material"]]["name"] == "Original abandoned safehouse surface artwork"

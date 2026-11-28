@@ -132,6 +132,10 @@ def build(name):
     upholstery = make_material("Lobby upholstery", (.16,.085,.045,1) if ruined else (.08,.20,.23,1), 0,.86)
     if name == "city_interior_medical_clinic":
         upholstery = make_material("Clinic blue vinyl", (.021,.085,.105,1), 0,.68)
+    abandoned_shelter = name.endswith("_abandoned_safehouse")
+    if abandoned_shelter:
+        salvaged_seat_frame = make_material("Safehouse oxidized seat frame", (.046,.034,.022,1), .28,.86)
+        salvaged_seat_fabric = make_material("Safehouse worn upholstery", (.068,.050,.035,1), 0,.94)
     leaves = make_material("Indoor foliage", (.07,.19,.09,1), 0,.86)
     worktop = make_material("Brushed equipment worktop", (.055,.078,.090,1), .58,.63)
     cafe = name.endswith("_cyber_cafe")
@@ -143,7 +147,6 @@ def build(name):
     relay_room = name.endswith("_data_relay_room")
     detention = name.endswith("_detention_block")
     underground_market = name.endswith("_underground_market")
-    abandoned_shelter = name.endswith("_abandoned_safehouse")
     if cafe or blacksite or apartment_shelter or ruined_clinic or looted_vault or bunker or depot or relay_room or detention or underground_market or abandoned_shelter:
         worktop_family = "Blacksite" if blacksite else "shelter" if apartment_shelter else "cafe"
         if ruined_clinic:
@@ -878,11 +881,18 @@ def build(name):
                     back.parent = group
             merge_fixture_meshes(group, "Clinic waiting island")
         elif kind == "sofa":
-            box(identifier+" frame", (x,y,.18), (w*.47,d*.46,.16), steel).parent = group
-            box(identifier+" cushions", (x,y,.37), (w*.43,d*.39,.088), upholstery).parent = group
+            frame_finish = salvaged_seat_frame if abandoned_shelter else steel
+            fabric = salvaged_seat_fabric if abandoned_shelter else upholstery
+            box(identifier+" frame", (x,y,.18), (w*.47,d*.46,.16), frame_finish).parent = group
+            seat = box(identifier+" cushions", (x,y,.37), (w*.43,d*.39,.088), fabric)
+            seat.parent = group
             back = (x+w*.37,y,.55) if vertical else (x,y+d*.37,.55)
             size = (w*.085,d*.43,.23) if vertical else (w*.43,d*.085,.23)
-            box(identifier+" back", back, size, upholstery).parent = group
+            backrest = box(identifier+" back", back, size, fabric)
+            backrest.parent = group
+            if abandoned_shelter:
+                project_work_surface(seat, x, y)
+                project_work_surface(backrest, *back[:2])
         elif kind == "planter":
             box(identifier+" vessel", (x,y,.20), (w*.46,d*.46,.20), steel).parent = group
             for offset in (-.28,0,.28):
