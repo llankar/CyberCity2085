@@ -637,6 +637,16 @@ def test_interior_maps_export_remaining_fixture_groups():
                     top = max(data["accessors"][part["attributes"]["POSITION"]]["max"][1]
                               for part in primitives)
                     assert top + fixture.get("translation", [0, 0, 0])[1] > .90, identifier
+        if name.endswith("_bunker_command_post"):
+            tops = [nodes[index] for index in groups["Occludable_command_console"]
+                    if nodes[index]["name"].startswith(("Command workstation desk", "Command map display",
+                                                         "Command input bank"))]
+            assert len(tops) == 4
+            for top in tops:
+                assert any(
+                    data["materials"][part["material"]]["name"] == "Original bunker worktop artwork"
+                    for part in data["meshes"][top["mesh"]]["primitives"]
+                ), top["name"]
         if name.endswith("_looted_vault"):
             core = [nodes[index]["name"] for index in groups["Occludable_core"]]
             assert sum(part.startswith("Vault lid hinge barrel") for part in core) == 4

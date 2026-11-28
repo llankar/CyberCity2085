@@ -137,12 +137,15 @@ def build(name):
     blacksite = name == "city_interior_blacksite_lab"
     apartment_shelter = name.endswith("_apartment_shelter")
     looted_vault = name.endswith("_looted_vault")
-    if cafe or blacksite or apartment_shelter or ruined_clinic or looted_vault:
+    bunker = name.endswith("_bunker_command_post")
+    if cafe or blacksite or apartment_shelter or ruined_clinic or looted_vault or bunker:
         worktop_family = "Blacksite" if blacksite else "shelter" if apartment_shelter else "cafe"
         if ruined_clinic:
             worktop_family = "ruined clinic"
         if looted_vault:
             worktop_family = "vault"
+        if bunker:
+            worktop_family = "bunker"
         artwork_surface = "surface" if apartment_shelter or ruined_clinic else "worktop"
         illustrated_worktop = make_material(f"Original {worktop_family} {artwork_surface} artwork", (.2,.2,.2,1), 0,.83)
         nodes = illustrated_worktop.node_tree.nodes
@@ -180,7 +183,6 @@ def build(name):
         "cybercity_inner_05_server_room", "cybercity_inner_15_data_vault", "city_interior_server_room",
         "city_industrial_data_vault",
     }
-    bunker = name.endswith("_bunker_command_post")
     if bunker:
         bunker_canvas = make_material("Bunker worn sandbag canvas", (.15,.105,.060,1), 0,.93)
         bunker_display = make_material("Bunker dim terminal glass", (.018,.095,.075,1), .12,.49,.035)
@@ -577,6 +579,10 @@ def build(name):
             if kind == "clinic_reception":
                 merge_fixture_meshes(group, "Ruined clinic reception")
             if bunker and identifier == "command_console":
+                for part in group.children:
+                    if part.name.startswith(("Command workstation desk", "Command map display",
+                                             "Command input bank")):
+                        project_work_surface(part, part.location.x, part.location.y)
                 box("Bunker terminal bridge", (x,y+d*.29,1.06),
                     (w*.43,d*.12,.17),partition_cap,.023).parent = group
                 for bay in range(5):
