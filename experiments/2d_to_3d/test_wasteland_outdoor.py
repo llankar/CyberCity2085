@@ -294,6 +294,13 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
             assert sum(part.startswith("Quay crate lid batten") for part in parts) == 6
             cargo = next(node for node in nodes if node["name"] == "Occludable_cargo_e2")
             parts = [nodes[i]["name"] for i in cargo["children"]]
+            for identifier, label in (("cargo_e2", "Quay tarped load"),
+                                      ("cargo_w", "Warehouse shipping container")):
+                group = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
+                load = next(nodes[i] for i in group["children"] if nodes[i]["name"].startswith(label))
+                surface, = [part for part in data["meshes"][load["mesh"]]["primitives"]
+                            if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                assert "TEXCOORD_0" in surface["attributes"]
             assert sum(part.startswith("Quay tarp lashing drop") for part in parts) == 4
             assert sum(part.startswith("Quay tarp lashing buckle") for part in parts) == 4
             for identifier in ("nw_ruin", "north_ruin", "ne_ruin"):

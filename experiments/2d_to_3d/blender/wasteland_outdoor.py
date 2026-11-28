@@ -732,7 +732,11 @@ class WastelandOutdoors:
         elif self.cratered_waterfront and name in {"cargo_e", "cargo_e2"}:
             self.waterfront_cargo(group, name, x, y, length, breadth, yaw)
         elif self.cratered_waterfront and name == "cargo_w":
-            container = build_container(group,x,y,length,breadth,self.steel,self.dark,self.steel,yaw=yaw)
+            projection = (self.surveyed_surface,self.gw,self.gh) if self.surveyed_surface else None
+            container = build_container(
+                group,x,y,length,breadth,self.steel,self.dark,self.steel,yaw=yaw,
+                roof_projection=projection, side_rails=True,
+            )
             container.scale.z = .48
             container.location.z *= container.scale.z
         elif any(part in name for part in ("wagon","container","cargo","_train")):
@@ -1066,8 +1070,11 @@ class WastelandOutdoors:
         box("Quay cargo skid", (0,0,.10),
             (length*.46,width*.43,.10), self.dark).parent = group
         if name == "cargo_e2":
-            box("Quay tarped load", (0,0,.44),
-                (length*.43,width*.40,.27), self.facade_blue,.085).parent = group
+            tarp = box("Quay tarped load", (0,0,.44),
+                       (length*.43,width*.40,.27), self.facade_blue,.085)
+            tarp.parent = group
+            top = max(tarp.data.polygons, key=lambda face: face.normal.z)
+            self.project_waterfront_deck(tarp.data, top, x, y, yaw)
             for offset in (-.23,.18):
                 box("Quay tarp lashing", (length*offset,0,.714),
                     (.022,width*.37,.016), self.dark,.006).parent = group
