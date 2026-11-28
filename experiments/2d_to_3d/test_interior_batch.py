@@ -661,6 +661,11 @@ def test_interior_maps_export_remaining_fixture_groups():
         if name.endswith("_police_records"):
             _, selected = fixtures(name)
             for identifier, kind in selected.items():
+                if kind == "rack":
+                    index, = groups[f"Occludable_{identifier}"]
+                    materials = {data["materials"][part["material"]]["name"]
+                                 for part in data["meshes"][nodes[index]["mesh"]]["primitives"]}
+                    assert "Archive paper spine label" in materials, identifier
                 if kind not in {"records_desk", "table"}:
                     continue
                 assert any(

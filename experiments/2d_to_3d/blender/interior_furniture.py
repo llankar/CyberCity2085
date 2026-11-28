@@ -3,7 +3,7 @@ import math
 
 import bpy
 
-from create_hardsurface_crate import box
+from create_hardsurface_crate import box, make_material
 from library_placement import place
 
 
@@ -97,6 +97,10 @@ def build_rack(group, x, y, w, d, steel, beam, *, records=False):
         for side_y in (-1, 0, 1):
             rack_part("Rack upright", (x+side_x*w*.43,y+side_y*d*.44,1.12),
                       (.046,.05,1.12), steel)
+    if records:
+        paper = bpy.data.materials.get("Archive paper spine label")
+        if paper is None:
+            paper = make_material("Archive paper spine label", (.34,.28,.17,1), 0,.86)
     for height in (.38,1.16,1.94):
         rack_part("Slotted shelf deck", (x,y,height), (w*.43,d*.45,.038), steel)
         for side in (-1,1):
@@ -110,6 +114,16 @@ def build_rack(group, x, y, w, d, steel, beam, *, records=False):
                 half_height = .13*height_factor
                 rack_part("Records shelf binders", (*location,height+.038+half_height),
                           (*footprint,half_height), beam if offset < 0 else steel)
+                for side in (-1, 1):
+                    spine_x, spine_y = location
+                    if vertical:
+                        spine_x += side*(footprint[0]+.004)
+                        label_size = (.006, footprint[1]*.70)
+                    else:
+                        spine_y += side*(footprint[1]+.004)
+                        label_size = (footprint[0]*.70, .006)
+                    rack_part("Records binder spine label", (spine_x,spine_y,height+.09+half_height),
+                              (*label_size,.022), paper)
     bpy.ops.object.select_all(action="DESELECT")
     for part in parts:
         part.select_set(True)
