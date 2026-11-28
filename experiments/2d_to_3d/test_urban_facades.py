@@ -92,7 +92,8 @@ def test_lateral_facade_bands_keep_building_occlusion(name):
         pytest.skip("Run the urban Blender batch on E: first")
     with path.open("rb") as glb:
         _, _, _, size, _ = struct.unpack("<4sIII4s", glb.read(20))
-        nodes = json.loads(glb.read(size))["nodes"]
+        data = json.loads(glb.read(size))
+    nodes = data["nodes"]
     bands = {index for index, node in enumerate(nodes) if " side facade band" in node["name"]}
     assert bands
     grouped = {index for node in nodes if node["name"].startswith("Occludable_")
@@ -102,7 +103,11 @@ def test_lateral_facade_bands_keep_building_occlusion(name):
     assert rear_doors and rear_doors <= grouped
     parapets = {index for index, node in enumerate(nodes) if " roof parapet" in node["name"]}
     assert parapets and parapets <= grouped
-    assert len(parapets) % 4 == 0
+    for index in parapets:
+        primitive, = data["meshes"][nodes[index]["mesh"]]["primitives"]
+        assert data["accessors"][primitive["indices"]]["count"] == 96
+    for root in (node for node in nodes if node["name"].startswith("Occludable_")):
+        assert len(parapets.intersection(root.get("children", []))) <= 1
     fans = {index for index, node in enumerate(nodes) if " surveyed roof HVAC" in node["name"]}
     curbs = {index for index, node in enumerate(nodes) if " roof HVAC mounting curb" in node["name"]}
     expected = 2 if name == "cybercity_street_02_neon_market_alley" else 3
@@ -323,7 +328,7 @@ def test_civic_facades_export_textured_walls_and_roofs(name, identifier):
     concrete = next(material for material in data["materials"]
                     if material["name"] == "Civic weathered concrete")
     assert "normalTexture" in concrete
-    assert sum(" civic roof coping" in part["name"] for part in parts) >= 3
+    assert any(" civic roof coping" in part["name"] for part in parts)
     if name == "city_district_riot_square":
         assert any(" civic facade band" in part["name"] for part in parts)
         assert any(" plaza-facing facade light" in part["name"] for part in parts)

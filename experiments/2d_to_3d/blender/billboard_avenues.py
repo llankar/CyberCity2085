@@ -524,7 +524,7 @@ def build(name):
             polygon_bench = riot_square and identifier.startswith("bench_")
             base, top = (.34,.43) if polygon_bench else (0,height)
             mesh.from_pydata([(x,y,z) for z in (base,top) for x,y in points], [], faces)
-            mesh.materials.append(seat if polygon_bench else civic_surface if is_building else wall)
+            mesh.materials.append(seat if polygon_bench else facade_surface if is_building else wall)
             if is_planter:
                 mesh.materials.append(gravel if civic else foliage)
                 mesh.polygons[1].material_index = 1
@@ -1174,16 +1174,25 @@ def build(name):
             for loop_index in face.loop_indices:
                 p = shell.data.vertices[shell.data.loops[loop_index].vertex_index].co
                 uv.data[loop_index].uv = ((x+p.x)/gw+.5, (y+p.y)/gh+.5)
-        if not industrial and min(w, d) >= 2.4:
-            thickness = .08
-            parapet_height = .12
-            for side in (-1, 1):
-                box(identifier + " roof parapet long",
-                    (x, y+side*(d/2-thickness), height+parapet_height),
-                    (w/2, thickness, parapet_height), frame).parent = group
-                box(identifier + " roof parapet short",
-                    (x+side*(w/2-thickness), y, height+parapet_height),
-                    (thickness, d/2-2*thickness, parapet_height), frame).parent = group
+        full_parapet = not industrial and min(w,d) >= 2.4
+        if full_parapet or civic:
+            width = min(.16 if full_parapet else .11, min(w,d)*.24)
+            top = height+(.24 if full_parapet else .098)
+            vertices, faces = [], []
+            for sx,sy in ((-1,-1),(1,-1),(1,1),(-1,1)):
+                outer = (x+sx*w/2, y+sy*d/2)
+                inner = (x+sx*(w/2-width), y+sy*(d/2-width))
+                vertices.extend(((*outer,height), (*inner,height), (*outer,top), (*inner,top)))
+            for a,b in ((0,4),(4,8),(8,12),(12,0)):
+                faces.extend(((a,b,b+2,a+2), (a+1,a+3,b+3,b+1),
+                              (a+2,b+2,b+3,a+3), (a,a+1,b+1,b)))
+            label = " civic roof coping" if civic else " roof parapet"
+            mesh = bpy.data.meshes.new(identifier+label)
+            mesh.from_pydata(vertices, [], faces)
+            mesh.materials.append(frame)
+            parapet = bpy.data.objects.new(mesh.name, mesh)
+            bpy.context.collection.objects.link(parapet)
+            parapet.parent = group
         add_roof_fans(identifier, group, height)
         direction = -1 if y > 0 else 1
         front = y + direction*d/2
@@ -1210,12 +1219,6 @@ def build(name):
                 (.22,entry_width*1.16,.075),frame,.016).parent = group
             box(identifier+" plaza entrance light", (entrance_x+inward*.40,y,2.015),
                 (.024,entry_width*.99,.029),signs[1 if inward > 0 else 0],.007).parent = group
-        if civic:
-            for side in (-1,1):
-                box(identifier+" civic roof coping", (x,y+side*(d/2-.055),height+.046),
-                    (w*.496,.055,.052),frame,.012).parent = group
-                box(identifier+" civic roof coping", (x+side*(w/2-.055),y,height+.046),
-                    (.055,max(.05,d/2-.11),.052),frame,.012).parent = group
         for offset in (-.3, .3):
             place(library / "urban_facade280/window.glb", group,
                   (x+w*offset, front+direction*.04, .9), (min(1.65,w*.33), .28, 1.7), yaw=angle)
