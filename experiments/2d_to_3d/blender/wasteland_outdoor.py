@@ -448,6 +448,10 @@ class WastelandOutdoors:
                                                 (length/2,width/2,height/2), .055)
                 segment.rotation_euler.z = math.atan2(by-ay,bx-ax)
                 segment.parent = group
+                if self.flooded_square and name.startswith("broken_wall_"):
+                    cap = max(segment.data.polygons, key=lambda face: face.normal.z)
+                    self.project_source_top(segment.data, cap, segment.location.x,
+                                            segment.location.y, segment.rotation_euler.z)
             return
         if "polygon" in row:
             points = [self.coordinates(*point) for point in row["polygon"]]

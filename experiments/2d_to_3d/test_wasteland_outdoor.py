@@ -473,6 +473,12 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 assert sum(part.startswith("Scavenger barricade brace") for part in parts) == segments*3
                 assert sum(part.startswith("Scavenger overlapping scrap plate") for part in parts) == segments*3
         if name.endswith("_flooded_civic_square"):
+            for identifier in ("broken_wall_w", "broken_wall_s"):
+                root = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
+                segment, = [nodes[i] for i in root["children"] if "mesh" in nodes[i]]
+                cap, = [part for part in data["meshes"][segment["mesh"]]["primitives"]
+                        if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                assert "TEXCOORD_0" in cap["attributes"]
             concrete = next(material for material in data["materials"]
                             if material["name"] == "Exposed concrete aggregate")
             assert "normalTexture" in concrete
