@@ -552,7 +552,11 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 "Station planter rim", "Station planter bed",
             ))]
             assert masonry
-            for node in masonry:
+            edges = [node for node in nodes if node["name"].startswith("Station platform track edge")]
+            trims = [node for node in nodes if node["name"].startswith("Station platform trim")]
+            assert len(edges) == 2
+            assert len(trims) == 10
+            for node in masonry + edges + trims:
                 crest, = [part for part in data["meshes"][node["mesh"]]["primitives"]
                           if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
                 assert "TEXCOORD_0" in crest["attributes"]

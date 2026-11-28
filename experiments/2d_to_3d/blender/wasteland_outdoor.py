@@ -1340,14 +1340,22 @@ class WastelandOutdoors:
         deck.parent = group
         top = max(deck.data.polygons, key=lambda face: face.normal.z)
         self.project_source_top(deck.data, top, x, y, 0)
-        self.concrete_box("Station platform track edge", (x+rail_side*width*.42,y,.37),
-                          (width*.058,depth*.49,.08)).parent = group
+        edge_x = x+rail_side*width*.42
+        edge = self.concrete_box("Station platform track edge", (edge_x,y,.37),
+                                 (width*.058,depth*.49,.08))
+        edge.parent = group
+        crest = max(edge.data.polygons, key=lambda face: face.normal.z)
+        self.project_source_top(edge.data, crest, edge_x, y, 0)
         for bay in (-.39,-.25,-.11,.17,.31):
             box("Blue station cladding panel", (x-rail_side*width*.26,y+bay*depth,.418),
                 (width*.18,depth*.062,.047), self.facade_blue,.018).parent = group
         for bay in (-.43,-.22,.02,.24,.43):
-            box("Station platform trim", (x+rail_side*width*.42,y+bay*depth,.455),
-                (width*.057,depth*.027,.018), self.steel,.008).parent = group
+            trim_y = y+bay*depth
+            trim = box("Station platform trim", (edge_x,trim_y,.455),
+                       (width*.057,depth*.027,.018), self.steel,.008)
+            trim.parent = group
+            crest = max(trim.data.polygons, key=lambda face: face.normal.z)
+            self.project_source_top(trim.data, crest, edge_x, trim_y, 0)
         for bay in (-.38,-.24,-.10,.04,.32):
             box("Surviving platform warning strip", (x+rail_side*width*.32,y+bay*depth,.393),
                 (width*.026,depth*.064,.015),self.platform_warning,.006).parent = group
