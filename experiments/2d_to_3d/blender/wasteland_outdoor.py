@@ -708,7 +708,15 @@ class WastelandOutdoors:
             container.scale.z = .48
             container.location.z *= container.scale.z
         elif any(part in name for part in ("wagon","container","cargo","_train")):
-            base = build_container(group,x,y,length,breadth,self.steel,self.dark,self.steel,yaw=yaw)
+            trainyard_container = self.trainyard and name.startswith("container_")
+            projection = None
+            if trainyard_container and self.surveyed_surface is not None:
+                projection = (self.surveyed_surface,self.gw,self.gh)
+            base = build_container(
+                group,x,y,length,breadth,self.steel,self.dark,self.steel,yaw=yaw,
+                ribbed_roof=trainyard_container, roof_projection=projection,
+                side_rails=trainyard_container,
+            )
             if "wagon" in name or "_train" in name:
                 base.location.z += .19
                 for side in (-1,1):

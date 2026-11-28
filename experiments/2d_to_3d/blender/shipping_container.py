@@ -7,7 +7,7 @@ from create_hardsurface_crate import box
 
 
 def build_container(group, x, y, w, d, container_skin, steel, beam, yaw=0.0, *,
-                    ribbed_roof=False, roof_projection=None):
+                    ribbed_roof=False, roof_projection=None, side_rails=False):
     body = box("Container body", (0,0,.88), (w*.46,d*.44,.88), container_skin)
     if roof_projection is not None:
         material, grid_width, grid_height = roof_projection
@@ -34,6 +34,13 @@ def build_container(group, x, y, w, d, container_skin, steel, beam, yaw=0.0, *,
                 parts.append(box("Container upper corner casting", (end*w*.433,side*d*.40,1.745),
                                  (min(.075,w*.028),min(.065,d*.06),.052),steel,.012))
     for side in (-1, 1):
+        if side_rails:
+            for z in (.105,1.665):
+                parts.append(box("Container side sill", (0,side*d*.443,z),
+                                 (w*.457,.035,.045),steel,.01))
+            for end in (-1,1):
+                parts.append(box("Container corner post", (end*w*.442,side*d*.433,.88),
+                                 (min(.06,w*.02),.038,.82),steel,.012))
         for rib in range(11):
             parts.append(box("Container corrugation", ((rib-5)*w*.078,side*d*.45,.88),
                              (.026,.024,.76), container_skin, .008))

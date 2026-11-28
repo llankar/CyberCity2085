@@ -681,6 +681,12 @@ def test_trainyard_wagon_geometry_varies_by_reference_type(variant):
     steel = next(material for material in data["materials"] if material["name"] == "Trainyard worn steel")
     assert "normalTexture" in steel
     groups = {node["name"]: node["children"] for node in nodes if node.get("children")}
+    for identifier in ("container_s1", "container_s2", "container_sw"):
+        container, = [nodes[index] for index in groups[f"Occludable_{identifier}"]
+                      if nodes[index]["name"].startswith("Warehouse shipping container")]
+        materials = {data["materials"][part["material"]]["name"]
+                     for part in data["meshes"][container["mesh"]]["primitives"]}
+        assert {"Trainyard worn steel", "Original rooftop artwork", "Weathered undercarriage"} <= materials
     for identifier, component in {
         "wagon_n1": "Covered wagon roof", "wagon_n3": "Open wagon recessed floor",
         "wagon_mid": "Open wagon recessed floor", "wagon_s": "Rail tanker cylinder",
