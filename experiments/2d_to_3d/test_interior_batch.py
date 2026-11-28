@@ -918,6 +918,15 @@ def test_clinic_and_shelter_plumbing_is_exported_as_geometry():
                 for part in reception["primitives"]
             ), name
         _, selected = fixtures(name)
+        if name.endswith("_abandoned_safehouse"):
+            for identifier, kind in selected.items():
+                if kind not in {"bed", "table"}:
+                    continue
+                assert any(
+                    data["materials"][part["material"]]["name"] == "Original abandoned safehouse surface artwork"
+                    for index in groups[f"Occludable_{identifier}"]
+                    for part in data["meshes"][nodes[index]["mesh"]]["primitives"]
+                ), identifier
         modeled = {identifier: parts[kind] for identifier, kind in selected.items() if kind in parts}
         if name.endswith("_ruined_clinic"):
             beds = [identifier for identifier, kind in selected.items() if kind == "bed"]

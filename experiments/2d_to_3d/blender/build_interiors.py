@@ -143,7 +143,8 @@ def build(name):
     relay_room = name.endswith("_data_relay_room")
     detention = name.endswith("_detention_block")
     underground_market = name.endswith("_underground_market")
-    if cafe or blacksite or apartment_shelter or ruined_clinic or looted_vault or bunker or depot or relay_room or detention or underground_market:
+    abandoned_shelter = name.endswith("_abandoned_safehouse")
+    if cafe or blacksite or apartment_shelter or ruined_clinic or looted_vault or bunker or depot or relay_room or detention or underground_market or abandoned_shelter:
         worktop_family = "Blacksite" if blacksite else "shelter" if apartment_shelter else "cafe"
         if ruined_clinic:
             worktop_family = "ruined clinic"
@@ -159,7 +160,9 @@ def build(name):
             worktop_family = "detention block"
         if underground_market:
             worktop_family = "underground market"
-        artwork_surface = "surface" if apartment_shelter or ruined_clinic or detention else "worktop"
+        if abandoned_shelter:
+            worktop_family = "abandoned safehouse"
+        artwork_surface = "surface" if apartment_shelter or ruined_clinic or detention or abandoned_shelter else "worktop"
         illustrated_worktop = make_material(f"Original {worktop_family} {artwork_surface} artwork", (.2,.2,.2,1), 0,.83)
         nodes = illustrated_worktop.node_tree.nodes
         artwork = nodes.new("ShaderNodeTexImage")
@@ -704,7 +707,8 @@ def build(name):
                           stretcher_pad if salvaged_medical else trim, stretcher=salvaged_medical,
                           privacy_side=privacy_side,
                           blanket_surface=blanket_surface,
-                          project_bedding_surface=project_work_surface if ruined_clinic or detention else None,
+                          project_bedding_surface=(project_work_surface
+                                                   if ruined_clinic or detention or abandoned_shelter else None),
                           intensive_care=emergency_medbay and identifier == "bed_center")
         elif (relay_room and kind in {"relay_server", "rack"}) or (bunker and identifier in {"north_servers_w", "north_servers_e"}) or (server_map and (
             identifier.startswith(("rack_", "server_", "north_server_")) or identifier.endswith(("_rack", "_server"))
@@ -979,7 +983,7 @@ def build(name):
             desk_finish = bunker_furniture if bunker else worktop
             desktop = box(identifier+" worktop", (x,y,.72), (w*.48,d*.46,.065), desk_finish)
             desktop.parent = group
-            if cafe or blacksite or bunker or detention:
+            if cafe or blacksite or bunker or detention or abandoned_shelter:
                 project_work_surface(desktop, x, y)
             if blacksite:
                 for side in (-1, 1):
