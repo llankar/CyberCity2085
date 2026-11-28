@@ -1164,6 +1164,8 @@ class WastelandOutdoors:
                                      (width*.23,depth*.21,.105))
         fragment.rotation_euler.y = -.24
         fragment.parent = group
+        top = max(fragment.data.polygons, key=lambda face: face.normal.z)
+        self.project_source_top(fragment.data, top, fragment.location.x, fragment.location.y, 0)
         # Steel exposed at the broken edge remains attached to the slab.
         for offset in (-.52,-.12,.28,.60):
             bar = box("Waterfront warehouse exposed reinforcement",

@@ -352,7 +352,7 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                            for i in drain["children"])
         if name.endswith("_cratered_waterfront"):
             coping = [node for node in nodes if node["name"].startswith((
-                "Intact quay coping", "Slumped crater quay block",
+                "Intact quay coping", "Slumped crater quay block", "Waterfront warehouse fallen deck",
             ))]
             assert coping
             for block in coping:
