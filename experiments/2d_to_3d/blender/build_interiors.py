@@ -755,9 +755,9 @@ def build(name):
         elif (relay_room and kind in {"relay_server", "rack"}) or (bunker and identifier in {"north_servers_w", "north_servers_e"}) or (server_map and (
             identifier.startswith(("rack_", "server_", "north_server_")) or identifier.endswith(("_rack", "_server"))
         )):
-            build_server_bank(group, x, y, w, d, server_housing,
-                              relay_server_frame if relay_room else steel, screen,
-                              vented_lids=relay_room)
+            cabinet_frame = relay_server_frame if relay_room else partition_cap if data_vault else steel
+            build_server_bank(group, x, y, w, d, server_housing, cabinet_frame, screen,
+                              vented_lids=relay_room or data_vault)
         elif command_deck and kind == "rack":
             build_server_bank(group, x, y, w, d, server_housing, partition_cap, console_glass,
                               vented_lids=True, height_scale=.73)

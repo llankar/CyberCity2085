@@ -664,6 +664,13 @@ def test_interior_maps_export_remaining_fixture_groups():
                     top = max(data["accessors"][part["attributes"]["POSITION"]]["max"][1]
                               for part in primitives)
                     assert top + fixture.get("translation", [0, 0, 0])[1] > .90, identifier
+        if name.endswith("_data_vault"):
+            banks = [node for node in nodes if node["name"].startswith("Server cabinet bank")]
+            assert banks, name
+            for bank in banks:
+                materials = {data["materials"][part["material"]]["name"]
+                             for part in data["meshes"][bank["mesh"]]["primitives"]}
+                assert {"Partition cap", "Server bank graphite", "Terminal display"} <= materials
         if name == "city_industrial_data_vault":
             index, = groups["Occludable_vault_core"]
             assert any(
