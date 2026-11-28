@@ -475,6 +475,25 @@ def build(name):
             else:
                 build_facility_fixture(group, "medbay_care_desk", x, y, w, d,
                                        steel, partition_cap, console_glass)
+        elif blacksite and kind == "machine":
+            box("Blacksite processor plinth", (x,y,.09),
+                (w*.47,d*.45,.09), partition_cap).parent = group
+            box("Blacksite processor case", (x,y,.33),
+                (w*.43,d*.40,.24), steel).parent = group
+            instrument_deck = box("Blacksite instrument deck", (x,y,.596),
+                                  (w*.44,d*.42,.037), worktop)
+            instrument_deck.parent = group
+            project_work_surface(instrument_deck, x, y)
+            for side in (-1, 1):
+                edge = x+side*w*.39
+                box("Blacksite processor handle", (edge,y,.664),
+                    (w*.048,d*.265,.031), rail, .018).parent = group
+                for vent in (-.21, -.07, .07, .21):
+                    box("Blacksite cooling slot", (x+side*w*.432,y+d*vent,.34),
+                        (w*.012,d*.042,.042), partition_cap, .008).parent = group
+            for indicator in (-1, 0, 1):
+                box("Blacksite front indicator", (x+w*.14*indicator,y-d*.405,.41),
+                    (w*.044,d*.015,.026), screen, .010).parent = group
         elif emergency_medbay and kind == "machine":
             build_diagnostic_bench(group, x, y, w, d, partition_cap, stretcher_frame, diagnostic_display or console_glass,
                                    telemetry=identifier == "central_machine")

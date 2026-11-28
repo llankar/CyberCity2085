@@ -373,6 +373,14 @@ def test_showcase_clinic_and_blacksite_cover_all_surveyed_fixtures():
                     and "baseColorTexture" in material["pbrMetallicRoughness"]
                     for material in materials
                 ), table
+            for machine in ("central_nw_machine", "central_se_machine", "east_machine"):
+                group = next(node for node in nodes if node["name"] == f"Occludable_{machine}")
+                parts = [nodes[child] for child in group["children"]]
+                deck = next(part for part in parts if part["name"].startswith("Blacksite instrument deck"))
+                assert any(
+                    data["materials"][part["material"]]["name"] == "Original Blacksite worktop artwork"
+                    for part in data["meshes"][deck["mesh"]]["primitives"]
+                ), machine
             identifier = "central_chamber"
             required_parts = {"Containment footprint deck", "Containment specimen tray"}
         else:
