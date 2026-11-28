@@ -1323,8 +1323,11 @@ class WastelandOutdoors:
     def transit_column(self, group, x, y, width, depth):
         self.concrete_box("Station column stepped footing", (x,y,.13),
                           (width*.46,depth*.46,.13)).parent = group
-        self.concrete_box("Station column concrete core", (x,y,.91),
-                          (width*.28,depth*.36,.68)).parent = group
+        core = self.concrete_box("Station column concrete core", (x,y,.91),
+                                 (width*.28,depth*.36,.68))
+        core.parent = group
+        crest = max(core.data.polygons, key=lambda face: face.normal.z)
+        self.project_source_top(core.data, crest, x, y, 0)
         plaza_side = -1 if x > 0 else 1
         for offset, height in ((-.23,.32), (.02,.37), (.25,.26)):
             box("Station column blue panel", (x+plaza_side*width*.29,y+depth*offset,1.04),
