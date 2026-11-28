@@ -695,6 +695,13 @@ def test_interior_maps_export_remaining_fixture_groups():
                              for primitive in data["meshes"][slab["mesh"]]["primitives"]}
                 assert materials == {"Wasteland aged concrete", "Original tunnel slab artwork"}
         if name.endswith("_maintenance_depot"):
+            for bench in ("nw_workbench", "ne_workbench", "middle_workbench", "east_s_workbench"):
+                top = next(nodes[index] for index in groups[f"Occludable_{bench}"]
+                           if nodes[index]["name"].startswith("Workbench steel top"))
+                assert any(
+                    data["materials"][part["material"]]["name"] == "Original maintenance depot worktop artwork"
+                    for part in data["meshes"][top["mesh"]]["primitives"]
+                ), bench
             for identifier in ("west_pit_n", "west_pit_s"):
                 pit = [nodes[index]["name"] for index in groups[f"Occludable_{identifier}"]]
                 assert sum(part.startswith("Inspection pit drain grate bar") for part in pit) == 9

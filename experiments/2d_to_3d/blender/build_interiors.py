@@ -138,7 +138,8 @@ def build(name):
     apartment_shelter = name.endswith("_apartment_shelter")
     looted_vault = name.endswith("_looted_vault")
     bunker = name.endswith("_bunker_command_post")
-    if cafe or blacksite or apartment_shelter or ruined_clinic or looted_vault or bunker:
+    depot = name.endswith("_maintenance_depot")
+    if cafe or blacksite or apartment_shelter or ruined_clinic or looted_vault or bunker or depot:
         worktop_family = "Blacksite" if blacksite else "shelter" if apartment_shelter else "cafe"
         if ruined_clinic:
             worktop_family = "ruined clinic"
@@ -146,6 +147,8 @@ def build(name):
             worktop_family = "vault"
         if bunker:
             worktop_family = "bunker"
+        if depot:
+            worktop_family = "maintenance depot"
         artwork_surface = "surface" if apartment_shelter or ruined_clinic else "worktop"
         illustrated_worktop = make_material(f"Original {worktop_family} {artwork_surface} artwork", (.2,.2,.2,1), 0,.83)
         nodes = illustrated_worktop.node_tree.nodes
@@ -244,7 +247,6 @@ def build(name):
     server_housing = make_material("Server bank graphite", (.025,.041,.053,1), .59,.64) if server_map or bunker or relay_room else None
     checkpoint = name == "city_industrial_security_checkpoint"
     warning = make_material("Checkpoint amber hardware", (.48,.24,.045,1), .55,.51) if checkpoint else None
-    depot = name.endswith("_maintenance_depot")
     depot_warning = make_material("Depot worn yellow paint", (.65,.34,.035,1), .16,.71) if depot else None
     textured_partitions = metro or emergency_medbay or relay_room or server_map or name in {
         "city_interior_blacksite_lab", "city_interior_medical_clinic",
@@ -544,6 +546,9 @@ def build(name):
         elif kind in {"workbench", "drums", "service_valve"}:
             build_industrial_fixture(group, kind, x, y, w, d, steel, partition_cap, rail,
                                      depot=depot)
+            if depot and kind == "workbench":
+                top = next(part for part in group.children if part.name.startswith("Workbench steel top"))
+                project_work_surface(top, top.location.x, top.location.y)
         elif kind == "floor_grate":
             build_floor_grate(group, x, y, w, d, partition_cap, rail, steel)
         elif kind == "low_vent":
