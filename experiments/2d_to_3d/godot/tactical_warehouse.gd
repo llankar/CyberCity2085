@@ -778,7 +778,7 @@ func refresh_selection() -> void:
 
 func select_next_ally() -> void:
  var living: Array[String] = []
- for unit: Dictionary in mailbox.state.units:
+ for unit: Dictionary in mailbox.state.get("units", []):
   if unit.id.begins_with("ally:") and int(unit.hp) > 0:
    living.append(unit.id)
  if not living.is_empty():
@@ -800,7 +800,7 @@ func use_action(action: String, target := "") -> void:
 
 
 func unit_state(id: String) -> Dictionary:
- for unit: Dictionary in mailbox.state.units:
+ for unit: Dictionary in mailbox.state.get("units", []):
   if unit.id == id:
    return unit
  return {}
