@@ -259,7 +259,7 @@ class WastelandOutdoors:
         roughness.image = bpy.data.images.load(str(concrete_path / "rough.jpg"), check_existing=True)
         roughness.image.colorspace_settings.name = "Non-Color"
         links.new(roughness.outputs["Color"], shader.inputs["Roughness"])
-        if overpass or wrecked_highway or flooded_square or ruined_downtown:
+        if overpass or wrecked_highway or flooded_square or ruined_downtown or cratered_waterfront:
             detail = nodes.new("ShaderNodeTexImage")
             detail.image = bpy.data.images.load(str(concrete_path / "nor_gl.jpg"), check_existing=True)
             detail.image.colorspace_settings.name = "Non-Color"
@@ -275,9 +275,10 @@ class WastelandOutdoors:
         if convoy_crossing:
             self.convoy_rubber = make_material("Convoy dusty tire rubber", (.016,.014,.012,1), 0,.91)
             self.convoy_glass = make_material("Convoy smoked cab glass", (.012,.025,.030,1), .14,.42)
-        if convoy_crossing or trainyard:
+        if convoy_crossing or trainyard or cratered_waterfront:
             worn_steel = self.steel.copy()
-            worn_steel.name = "Convoy worn body steel" if convoy_crossing else "Trainyard worn steel"
+            worn_steel.name = ("Convoy worn body steel" if convoy_crossing else
+                               "Trainyard worn steel" if trainyard else "Waterfront worn steel")
             if convoy_crossing:
                 self.convoy_steel = worn_steel
             else:
@@ -1031,6 +1032,12 @@ class WastelandOutdoors:
                                      (width*.23,depth*.21,.105))
         fragment.rotation_euler.y = -.24
         fragment.parent = group
+        # Steel exposed at the broken edge remains attached to the slab.
+        for offset in (-.52,-.12,.28,.60):
+            bar = box("Waterfront warehouse exposed reinforcement",
+                      (width*.23*offset,-depth*.234,-.043),
+                      (.018,depth*.053,.019), self.steel,.008)
+            bar.parent = fragment
 
     def waterfront_cargo(self, group, name, x, y, length, width, yaw):
         group.location = (x,y,0)

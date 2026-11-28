@@ -278,6 +278,8 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 assert all(nodes[i]["name"].startswith("Basin drain socket collar")
                            for i in drain["children"])
         if name.endswith("_cratered_waterfront"):
+            steel = next(material for material in data["materials"] if material["name"] == "Waterfront worn steel")
+            assert "normalTexture" in steel
             crates = next(node for node in nodes if node["name"] == "Occludable_cargo_e")
             parts = [nodes[i]["name"] for i in crates["children"]]
             assert sum(part.startswith("Quay crate fitted lid") for part in parts) == 3
@@ -290,7 +292,10 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 ruin = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
                 parts = [nodes[i]["name"] for i in ruin["children"]]
                 assert sum(part.startswith("Waterfront warehouse exposed joist") for part in parts) == 3
-                assert any(part.startswith("Waterfront warehouse fallen deck") for part in parts)
+                slab, = [nodes[i] for i in ruin["children"]
+                         if nodes[i]["name"].startswith("Waterfront warehouse fallen deck")]
+                assert sum(nodes[i]["name"].startswith("Waterfront warehouse exposed reinforcement")
+                           for i in slab["children"]) == 4
             for identifier in ("West basin wreck", "East basin wreck", "West edge cargo wreck"):
                 wreck = next(node for node in nodes if node["name"] == identifier)
                 assert "mesh" in wreck
