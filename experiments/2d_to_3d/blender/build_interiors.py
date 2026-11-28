@@ -153,13 +153,14 @@ def build(name):
         lobby_seat_fabric = make_material("Corporate lobby blue upholstery", (.027,.068,.093,1), 0,.78)
     command_deck = name == "city_interior_command_deck"
     command_interior = name.endswith("_control_center") or command_deck
+    data_vault = name.endswith("_data_vault")
     illustrated_family = next((family for applies, family in (
         (cafe, "cafe"), (blacksite, "Blacksite"), (apartment_shelter, "shelter"),
         (ruined_clinic, "ruined clinic"), (looted_vault, "vault"), (bunker, "bunker"),
         (depot, "maintenance depot"), (relay_room, "relay room"), (detention, "detention block"),
         (underground_market, "underground market"), (abandoned_shelter, "abandoned safehouse"),
         (police_records, "police records"), (corporate_lobby, "corporate lobby"),
-        (command_interior, "command interior"),
+        (command_interior, "command interior"), (data_vault, "data vault"),
     ) if applies), None)
     if illustrated_family is not None:
         artwork_surface = "surface" if apartment_shelter or ruined_clinic or detention or abandoned_shelter else "worktop"
@@ -639,6 +640,11 @@ def build(name):
                     if part.name.startswith(("Shelter kitchen worktop", "Clinic reception worktop",
                                              "Clinic reception return worktop")):
                         project_work_surface(part, part.location.x, part.location.y)
+            if kind == "data_core":
+                if data_vault:
+                    panel = next(part for part in group.children if part.name == "Data core inset blue panel")
+                    project_work_surface(panel, x, y)
+                merge_fixture_meshes(group, "Industrial data core")
             if corporate_lobby and kind == "meeting_table":
                 table = next(part for part in group.children if part.name.startswith("Meeting table top"))
                 project_work_surface(table, x, y)
@@ -1033,7 +1039,7 @@ def build(name):
             desktop = box(identifier+" worktop", (x,y,.72), (w*.48,d*.46,.065), desk_finish)
             desktop.parent = group
             if (cafe or blacksite or bunker or detention or abandoned_shelter or police_records
-                    or corporate_lobby or command_interior):
+                    or corporate_lobby or command_interior or data_vault):
                 project_work_surface(desktop, x, y)
             if blacksite:
                 for side in (-1, 1):

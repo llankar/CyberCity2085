@@ -788,7 +788,6 @@ def build_facility_fixture(group, kind, x, y, w, d, steel, trim, screen, *, proj
         for side in (-1,1):
             part("Data core upper frame", 0,side*width*.28,.975,length*.31,width*.054,.04,trim)
             part("Data core light channel", side*length*.35,0,.62,.022,width*.18,.18,screen)
-        merge_fixture_meshes(group, "Industrial data core")
     elif kind == "vault_core":
         part("Vault foundation", 0,0,.14,length*.48,width*.47,.14,trim)
         part("Vault armored housing", 0,0,.49,length*.41,width*.40,.34,steel)

@@ -577,6 +577,7 @@ def test_interior_maps_export_remaining_fixture_groups():
             "nw_bench": "nw_bench worktop", "nw_sink": "Washbasin bowl",
         },
     })
+    additions["city_industrial_data_vault"] = {"vault_core": "Industrial data core"}
     additions["cybercity_inner_08_police_records"] = {}
     additions["city_interior_corporate_lobby"] = {
         "west_meeting": "Meeting table top", "east_meeting": "Meeting table top",
@@ -663,6 +664,20 @@ def test_interior_maps_export_remaining_fixture_groups():
                     top = max(data["accessors"][part["attributes"]["POSITION"]]["max"][1]
                               for part in primitives)
                     assert top + fixture.get("translation", [0, 0, 0])[1] > .90, identifier
+        if name == "city_industrial_data_vault":
+            index, = groups["Occludable_vault_core"]
+            assert any(
+                data["materials"][part["material"]]["name"] == "Original data vault worktop artwork"
+                for part in data["meshes"][nodes[index]["mesh"]]["primitives"]
+            )
+        if name == "cybercity_inner_15_data_vault":
+            for identifier in ("east_control", "west_console", "north_console_w", "north_console_e"):
+                top = next(nodes[index] for index in groups[f"Occludable_{identifier}"]
+                           if nodes[index]["name"] == f"{identifier} worktop")
+                assert any(
+                    data["materials"][part["material"]]["name"] == "Original data vault worktop artwork"
+                    for part in data["meshes"][top["mesh"]]["primitives"]
+                ), identifier
         if name.endswith(("_control_center", "_command_deck")):
             wall = groups["Occludable_north_display"]
             screens = [nodes[index] for index in wall
