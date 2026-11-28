@@ -380,6 +380,12 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
             skiffs = [node for node in nodes if node["name"].startswith("East landing skiff ")]
             assert len(skiffs) == 4
             for skiff in skiffs:
+                deck, = [nodes[i] for i in skiff["children"]
+                         if nodes[i]["name"].startswith("Landing skiff raised foredeck")]
+                top, = [part for part in data["meshes"][deck["mesh"]]["primitives"]
+                        if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                assert "TEXCOORD_0" in top["attributes"]
+            for skiff in skiffs:
                 parts = data["meshes"][skiff["mesh"]]["primitives"]
                 assert all("TEXCOORD_0" in part["attributes"] for part in parts)
                 assert {data["materials"][part["material"]]["name"] for part in parts} == {

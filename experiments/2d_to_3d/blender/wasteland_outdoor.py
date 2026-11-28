@@ -110,8 +110,13 @@ class WastelandOutdoors:
             for offset in (-.24,.06):
                 box("Landing skiff bench", (length*offset,0,.19),
                     (length*.07,width*.34,.026), self.dark,.008).parent = hull
-            box("Landing skiff raised foredeck", (length*.235,0,.265),
-                (length*.105,width*.32,.065), self.steel,.026).parent = hull
+            reach = length*.235
+            deck = box("Landing skiff raised foredeck", (reach,0,.265),
+                       (length*.105,width*.32,.065), self.steel,.026)
+            deck.parent = hull
+            top = max(deck.data.polygons, key=lambda face: face.normal.z)
+            self.project_source_top(deck.data, top, center_x+reach*math.cos(yaw),
+                                    center_y+reach*math.sin(yaw), yaw)
             for side in (-1,1):
                 rail = box("Landing skiff worn gunwale", (-length*.16,side*width*.426,.225),
                            (length*.34,.024,.022), self.dark,.008)
