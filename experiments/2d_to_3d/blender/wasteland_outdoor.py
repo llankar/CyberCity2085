@@ -667,9 +667,18 @@ class WastelandOutdoors:
             breadth = min(breadth, length*.34)
             c, s = abs(math.cos(angle)), abs(math.sin(angle))
             fit = min(w/(length*c+breadth*s), d/(length*s+breadth*c))
-            # Counter the convoy placement half-turn so the cab follows the reference axis.
-            self.convoy_vehicle(group, "convoy_mw" if tanker else name,
-                                x, y, length*fit, breadth*fit, angle+math.pi)
+            asset = "tanker" if tanker else "wreck"
+            model = self.library / f"convoy_reconstructed_{asset}/model.glb"
+            if model.is_file():
+                group.location = (x,y,0)
+                group.rotation_euler.z = angle
+                for mesh in place(model, group, (x,y,0),
+                                  (length*fit,breadth*fit,2.25), yaw=angle, merge=True):
+                    mesh.name = f"Salt flat reconstructed {asset}"
+            else:
+                # Counter the procedural placement half-turn.
+                self.convoy_vehicle(group, "convoy_mw" if tanker else name,
+                                    x, y, length*fit, breadth*fit, angle+math.pi)
         elif self.salt_flat and name in salt_stripped:
             angle = salt_stripped[name]
             breadth = min(breadth, length*.42)

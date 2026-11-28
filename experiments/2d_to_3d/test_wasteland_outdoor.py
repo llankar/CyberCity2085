@@ -267,6 +267,11 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                                      ("wreck_southwest", "Stripped car exposed floor")):
                 wreck = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
                 assert "rotation" in wreck
+                if identifier in {"wreck_mid_e", "wreck_south"}:
+                    asset = "tanker" if identifier == "wreck_south" else "wreck"
+                    model = Path(f"E:/CyberCity2085-3d-lab/environment-library/assets/convoy_reconstructed_{asset}/model.glb")
+                    if model.is_file():
+                        part = f"Salt flat reconstructed {asset}"
                 assert any(nodes[i]["name"].startswith(part) for i in wreck["children"])
         if name.endswith("_irradiated_basin"):
             wall_names = ("Basin retaining masonry", "Basin surviving bank wall",
