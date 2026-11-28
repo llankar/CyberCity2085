@@ -62,6 +62,16 @@ def test_industrial_cargo_roof_details_share_the_container_mesh(name):
     parts = [nodes[index]["name"] for index in machine["children"]]
     assert sum(name.startswith("West conduit trunk cover rib") for name in parts) == 5
     assert sum(name.startswith("West conduit trunk service grille") for name in parts) == 3
+    for identifier, asset in (("truck_sw", "convoy_canvas_truck"),
+                              ("truck_mid", "convoy_reconstructed_cargo")):
+        model = Path("E:/CyberCity2085-3d-lab/environment-library/assets") / asset / "model.glb"
+        if model.is_file():
+            group = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
+            truck, = [nodes[index] for index in group["children"]]
+            assert truck["name"].startswith(f"{identifier} textured cargo vehicle")
+            surfaces = gltf["meshes"][truck["mesh"]]["primitives"]
+            assert any("baseColorTexture" in gltf["materials"][part["material"]]["pbrMetallicRoughness"]
+                       for part in surfaces)
     assert containers
     for container in containers:
         primitives = gltf["meshes"][container["mesh"]]["primitives"]

@@ -1027,6 +1027,13 @@ def build(name):
                                 ribbed_roof=industrial or waterfront,
                                 roof_projection=(roof,gw,gh) if industrial or waterfront else None)
             continue
+        if name.endswith("_industrial_district") and identifier in {"truck_sw", "truck_mid"}:
+            asset = "convoy_canvas_truck" if identifier == "truck_sw" else "convoy_reconstructed_cargo"
+            model = library / asset / "model.glb"
+            if model.is_file():
+                for mesh in place(model, group, (x,y,0), (w*.97,d*.97,2.25), merge=True):
+                    mesh.name = f"{identifier} textured cargo vehicle"
+                continue
         if identifier.startswith(("bus_", "truck_", "station_")):
             shelter = identifier.startswith("station_")
             height = 1.68 if shelter else 1.27
