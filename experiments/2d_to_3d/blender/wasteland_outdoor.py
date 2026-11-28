@@ -1645,7 +1645,10 @@ class WastelandOutdoors:
     def open_bus_wreck(self, group, x, y, length, width, yaw):
         group.location = (x, y, 0)
         group.rotation_euler.z = yaw
-        box("Bus wreck floor", (0,0,.38), (length*.48,width*.46,.13), self.dark).parent = group
+        floor = box("Bus wreck floor", (0,0,.38), (length*.48,width*.46,.13), self.dark)
+        floor.parent = group
+        top = max(floor.data.polygons, key=lambda face: face.normal.z)
+        self.project_source_top(floor.data, top, x, y, yaw)
         box("Surviving bus roof", (-length*.31,0,1.18),
             (length*.155,width*.44,.052), self.steel).parent = group
         for side in (-1,1):

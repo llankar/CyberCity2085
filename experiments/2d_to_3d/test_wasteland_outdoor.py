@@ -589,6 +589,11 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
             for identifier in ("bus_sw", "wreck_mid_e"):
                 bus = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
                 parts = [nodes[index]["name"] for index in bus["children"]]
+                floor = next(nodes[i] for i in bus["children"]
+                             if nodes[i]["name"].startswith("Bus wreck floor"))
+                top, = [part for part in data["meshes"][floor["mesh"]]["primitives"]
+                        if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                assert "TEXCOORD_0" in top["attributes"]
                 assert sum(part.startswith("Exposed bus window pillar") for part in parts) == 8
                 assert "rotation" in bus
             for node in nodes:

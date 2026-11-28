@@ -525,7 +525,7 @@ def build(name):
     if wasteland and (wasteland.trainyard or wasteland.wrecked_highway or wasteland.overpass
                      or wasteland.convoy_crossing or wasteland.cratered_waterfront
                      or wasteland.irradiated_basin or wasteland.burned_market or wasteland.flooded_square
-                     or wasteland.scavenger_plaza):
+                     or wasteland.scavenger_plaza or wasteland.ruined_downtown):
         wasteland.surveyed_surface = roof
     bridge_access = name.endswith("_bridge_access")
     guardrail_steel = make_material("Galvanized guardrail steel", (.25,.30,.34,1), .73,.53) if freeway or bridge_access else None
