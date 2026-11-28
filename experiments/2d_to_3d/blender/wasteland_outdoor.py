@@ -691,7 +691,15 @@ class WastelandOutdoors:
             breadth = min(breadth, length*.48)
             c, s = abs(math.cos(angle)), abs(math.sin(angle))
             fit = min(w/(length*c+breadth*s), d/(length*s+breadth*c))
-            self.convoy_vehicle(group, name, x, y, length*fit, breadth*fit, angle)
+            wreck = self.library / "convoy_reconstructed_wreck/model.glb"
+            if wreck.is_file():
+                group.location = (x,y,0)
+                group.rotation_euler.z = angle
+                for mesh in place(wreck, group, (x,y,0),
+                                  (length*fit,breadth*fit,2.25), yaw=angle, merge=True):
+                    mesh.name = "Scavenger reconstructed stripped truck"
+            else:
+                self.convoy_vehicle(group, name, x, y, length*fit, breadth*fit, angle)
         elif self.ruined_downtown and name in {"wreck_nw", "wreck_mid_w"}:
             angle = {"wreck_nw": -1.04, "wreck_mid_w": -.26}[name]
             breadth = min(breadth, length*.45)

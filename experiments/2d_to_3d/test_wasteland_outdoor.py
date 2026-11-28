@@ -444,8 +444,17 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                     assert sum(part.startswith("Scavenger fallen floor panel") for part in parts) == 2
             wreck = next(node for node in nodes if node["name"] == "Occludable_wreck_se")
             assert "rotation" in wreck
-            assert sum(nodes[i]["name"].startswith("Wreck flatbed crossmember")
-                       for i in wreck["children"]) == 7
+            wreck_parts = [nodes[i] for i in wreck["children"]]
+            asset = Path("E:/CyberCity2085-3d-lab/environment-library/assets/"
+                         "convoy_reconstructed_wreck/model.glb")
+            if asset.is_file():
+                truck, = wreck_parts
+                assert truck["name"].startswith("Scavenger reconstructed stripped truck")
+                primitives = data["meshes"][truck["mesh"]]["primitives"]
+                assert any("baseColorTexture" in data["materials"][part["material"]]["pbrMetallicRoughness"]
+                           for part in primitives)
+            else:
+                assert sum(node["name"].startswith("Wreck flatbed crossmember") for node in wreck_parts) == 7
             for identifier, fabrics in (("market_n", {"sand", "olive"}),
                                         ("market_center", set()), ("table_w", set())):
                 stall = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
