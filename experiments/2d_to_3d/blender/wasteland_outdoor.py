@@ -1479,8 +1479,13 @@ class WastelandOutdoors:
             "market_south": ("sand","blue"), "market_sw2": ("rust","sand"),
             "market_se2": ("blue",),
         }
-        box("Salvaged market counter", (0,0,.525), (length*.43,width*.27,.055),
-            self.steel).parent = group
+        fabrics = covers.get(name, ())
+        counter = box("Salvaged market counter", (0,0,.525),
+                      (length*.43,width*.27,.055), self.steel)
+        counter.parent = group
+        if not fabrics:
+            top = max(counter.data.polygons, key=lambda face: face.normal.z)
+            self.project_source_top(counter.data, top, x, y, yaw)
         for end in (-1,1):
             box("Scavenger counter trestle", (length*end*.33,0,.24),
                 (min(.075,length*.04),width*.23,.24), self.dark).parent = group
@@ -1506,7 +1511,6 @@ class WastelandOutdoors:
                        (length*.032,width*.050,.051),self.steel,.018)
             coil.rotation_euler.z = .31
             coil.parent = group
-        fabrics = covers.get(name, ())
         for index, fabric in enumerate(fabrics):
             half = length*(.20 if len(fabrics) == 2 else .26)
             center = length*((index-.5)*.45 if len(fabrics) == 2 else .14)

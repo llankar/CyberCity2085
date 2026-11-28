@@ -451,6 +451,12 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 stall = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
                 parts = [nodes[i]["name"] for i in stall["children"]]
                 assert sum(part.startswith("Scavenger parts bin") for part in parts) == 3
+                counter = next(nodes[i] for i in stall["children"]
+                               if nodes[i]["name"].startswith("Salvaged market counter"))
+                surfaces = data["meshes"][counter["mesh"]]["primitives"]
+                has_source_top = any(data["materials"][part["material"]]["name"] == "Original rooftop artwork"
+                                     for part in surfaces)
+                assert has_source_top == (not fabrics)
                 stock = ("Scavenger reclaimed bearing" if identifier == "market_n"
                          else "Scavenger used motor housing")
                 assert sum(part.startswith(stock) for part in parts) == 1
