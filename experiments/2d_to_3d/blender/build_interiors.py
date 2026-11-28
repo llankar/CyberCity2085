@@ -163,6 +163,7 @@ def build(name):
     service_tunnel = name.endswith(("_service_tunnel", "_maintenance_tunnel"))
     if service_tunnel:
         pipe_steel = make_material("Tunnel aged conduit steel", (.039,.048,.052,1), .56,.76)
+    checkpoint = name == "city_industrial_security_checkpoint"
     illustrated_family = next((family for applies, family in (
         (cafe, "cafe"), (blacksite, "Blacksite"), (apartment_shelter, "shelter"),
         (ruined_clinic, "ruined clinic"), (looted_vault, "vault"), (bunker, "bunker"),
@@ -171,7 +172,7 @@ def build(name):
         (police_records, "police records"), (corporate_lobby, "corporate lobby"),
         (command_interior, "command interior"), (data_vault, "data vault"),
         (server_room, "server room"), (penthouse, "penthouse"), (warehouse, "warehouse"),
-        (service_tunnel, "service tunnel"),
+        (service_tunnel, "service tunnel"), (checkpoint, "checkpoint"),
     ) if applies), None)
     if illustrated_family is not None:
         artwork_surface = "surface" if apartment_shelter or ruined_clinic or detention or abandoned_shelter else "worktop"
@@ -284,7 +285,6 @@ def build(name):
     if relay_room:
         relay_server_frame = make_material("Relay oxidized cabinet frame", (.028,.035,.032,1), .46,.84)
     server_housing = make_material("Server bank graphite", (.025,.041,.053,1), .59,.64) if server_map or bunker or relay_room or command_deck else None
-    checkpoint = name == "city_industrial_security_checkpoint"
     warning = make_material("Checkpoint amber hardware", (.48,.24,.045,1), .55,.51) if checkpoint else None
     if depot:
         depot_warning = make_material("Depot worn yellow paint", (.27,.145,.026,1), .12,.88)
@@ -526,7 +526,8 @@ def build(name):
             scanner_glass = make_material("Scanner cyan glass", (.014,.24,.33,1), .12,.33)
             build_medical_scanner(group, x, y, w, d, scanner_enamel, partition_cap, scanner_glass)
         elif checkpoint and identifier.startswith(("barrier_", "scanner_", "security_booth_")):
-            build_checkpoint_fixture(group, identifier, x, y, w, d, steel, partition_cap, screen, warning)
+            build_checkpoint_fixture(group, identifier, x, y, w, d, steel, partition_cap,
+                                     screen, warning, project_work_surface)
         elif emergency_medbay and (identifier.endswith("_desk") or kind == "console"):
             build_facility_fixture(group, "medbay_care_desk", x, y, w, d,
                                    stretcher_frame, partition_cap, console_glass)

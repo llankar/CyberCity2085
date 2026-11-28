@@ -475,7 +475,8 @@ def test_checkpoint_bays_export_open_rooms_under_individual_cutaways():
         pytest.skip("Build Security Checkpoint on E: first")
     with model.open("rb") as glb:
         size = struct.unpack("<4sIII4s", glb.read(20))[3]
-        nodes = json.loads(glb.read(size))["nodes"]
+        data = json.loads(glb.read(size))
+    nodes = data["nodes"]
     roots = {node["name"]: node["children"] for node in nodes if node.get("children")}
     assert {f"Occludable_{identifier}" for identifier in expected} <= roots.keys()
     for identifier in bays:
@@ -488,6 +489,14 @@ def test_checkpoint_bays_export_open_rooms_under_individual_cutaways():
         parts = [nodes[index]["name"] for index in roots[f"Occludable_{identifier}"]]
         if identifier.startswith("barrier_"):
             assert sum(part.startswith("Barrier anchor post") for part in parts) >= 3
+            rails = [nodes[index] for index in roots[f"Occludable_{identifier}"]
+                     if nodes[index]["name"].startswith("Barrier top rail")]
+            assert rails
+            for rail in rails:
+                primitives = data["meshes"][rail["mesh"]]["primitives"]
+                top, = [part for part in primitives if data["materials"][part["material"]]["name"]
+                        == "Original checkpoint worktop artwork"]
+                assert "TEXCOORD_0" in top["attributes"]
         elif identifier.startswith("scanner_"):
             assert sum(part.startswith("Scanner conveyor slat") for part in parts) == 8
             assert sum(part.startswith("Scanner arch upright") for part in parts) == 2

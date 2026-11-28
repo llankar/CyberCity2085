@@ -347,14 +347,17 @@ def build_security_bay(group, identifier, x, y, w, d, wall, crate, steel, trim, 
 
 
 
-def build_checkpoint_fixture(group, identifier, x, y, w, d, steel, trim, screen, warning):
+def build_checkpoint_fixture(group, identifier, x, y, w, d, steel, trim, screen, warning,
+                             project_top):
     vertical = d > w
     length, width = (d,w) if vertical else (w,d)
 
     def part(label, along, across, z, half_length, half_width, half_height, material):
         dx,dy = (across,along) if vertical else (along,across)
         a,b = (half_width,half_length) if vertical else (half_length,half_width)
-        box(label, (x+dx,y+dy,z), (a,b,half_height), material, .018).parent = group
+        piece = box(label, (x+dx,y+dy,z), (a,b,half_height), material, .018)
+        piece.parent = group
+        return piece
 
     if identifier.startswith("barrier_"):
         segments = max(2, round(length/1.6))
@@ -362,7 +365,8 @@ def build_checkpoint_fixture(group, identifier, x, y, w, d, steel, trim, screen,
         for index in range(segments):
             offset = ((index+.5)-segments/2)*span
             part("Barrier inset panel", offset,0,.41,span*.45,min(width*.25,.24),.23,trim)
-            part("Barrier top rail", offset,0,.66,span*.46,min(width*.31,.28),.033,steel)
+            cap = part("Barrier top rail", offset,0,.66,span*.46,min(width*.31,.28),.033,steel)
+            project_top(cap, cap.location.x, cap.location.y)
         for index in range(segments+1):
             offset = (index-segments/2)*span
             part("Barrier anchor post", offset,0,.43,.062,min(width*.36,.32),.43,warning)
