@@ -793,7 +793,7 @@ class WastelandOutdoors:
             container.scale.z = .48
             container.location.z *= container.scale.z
         elif any(part in name for part in ("wagon","container","cargo","_train")):
-            trainyard_container = self.trainyard and name.startswith("container_")
+            trainyard_container = self.trainyard and name.startswith(("container_", "cargo_", "east_cargo"))
             projection = None
             if trainyard_container and self.surveyed_surface is not None:
                 projection = (self.surveyed_surface,self.gw,self.gh)
@@ -811,7 +811,7 @@ class WastelandOutdoors:
                     bogie.parent = group
         elif "crane" in name:
             build_crane(group,x,y,w,d,self.dark,self.steel,height=3.4,outreach=min(length,2.5),
-                        lattice_jib=self.cratered_waterfront)
+                        lattice_jib=self.cratered_waterfront or self.trainyard)
         elif name in {"west_pipe", "east_pipe", "east_pipe2", "south_pipe", "sw_tank"}:
             self.basin_drain(group, name, x, y, w, d)
         elif any(part in name for part in ("pipe","tank","shelf")):
