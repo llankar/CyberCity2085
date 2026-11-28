@@ -170,6 +170,9 @@ def test_train_tunnel_exports_edge_to_edge_rails_and_two_sleeper_beds():
     assert len(decks) == 2
     for deck in decks:
         mesh = data["meshes"][deck["mesh"]]
+        top, = [part for part in mesh["primitives"] if data["materials"][part["material"]]["name"]
+                == "Original industrial wall top artwork"]
+        assert "TEXCOORD_0" in top["attributes"]
         assert min(data["accessors"][p["attributes"]["POSITION"]]["max"][1]
                    + deck["translation"][1] for p in mesh["primitives"]) > .107
     for rail in rails:

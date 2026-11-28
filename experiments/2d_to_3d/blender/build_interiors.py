@@ -262,8 +262,9 @@ def build(name):
         steel = make_material("Vault oxidized steel", (.051,.045,.037,1), .46,.78)
         vault_marker = make_material("Vault red marker lens", (.48,.025,.012,1), .14,.48,.35)
     concrete_partitions = name.endswith(AGED_CONCRETE_INTERIORS)
+    train_tunnel = name == "city_transit_train_tunnel"
     project_steel_partitions = service_tunnel or data_vault or metro
-    if (concrete_partitions and not collapsed_tunnel) or project_steel_partitions:
+    if (concrete_partitions and not collapsed_tunnel) or project_steel_partitions or train_tunnel:
         finish = "Wasteland" if concrete_partitions else "industrial"
         wall_top = make_material(f"Original {finish} wall top artwork", (.15,.14,.12,1), 0,.93)
         artwork = wall_top.node_tree.nodes.new("ShaderNodeTexImage")
@@ -872,7 +873,7 @@ def build(name):
             box(identifier+" upright", (x,y,.88), (w*.39,d*.39,.80), steel).parent = group
             cap = box(identifier+" cap", (x,y,1.67), (w*.45,d*.45,.09), partition_cap)
             cap.parent = group
-            if metro:
+            if metro or train_tunnel:
                 project_work_surface(cap, x, y, material=wall_top)
             if name == "city_transit_train_tunnel":
                 for side in (-1, 1):
@@ -1349,8 +1350,9 @@ def build(name):
             width = gw*(right-left)
             x = gw*((left+right)/2-.5)
             label = f"Maintenance crossing {index}"
-            box(label+" deck", (x,crossing_y,.085),
-                (width*.48,crossing_depth*.49,.042), partition_cap)
+            deck = box(label+" deck", (x,crossing_y,.085),
+                       (width*.48,crossing_depth*.49,.042), partition_cap)
+            project_work_surface(deck, x, crossing_y, material=wall_top)
             for side in (-1,1):
                 box(label+" curb", (x+side*width*.438,crossing_y,.16),
                     (width*.035,crossing_depth*.49,.035), rail)
