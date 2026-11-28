@@ -660,6 +660,15 @@ def test_interior_maps_export_remaining_fixture_groups():
                     assert top + fixture.get("translation", [0, 0, 0])[1] > .90, identifier
         if name == "city_interior_corporate_lobby":
             for identifier in ("west_meeting", "east_meeting"):
+                parts = [nodes[index] for index in groups[f"Occludable_{identifier}"]]
+                for label in ("Meeting seat cushion", "Meeting back cushion"):
+                    cushions = [part for part in parts if part["name"].startswith(label)]
+                    assert len(cushions) == 4, identifier
+                    assert all(
+                        data["materials"][primitive["material"]]["name"] == "Lobby meeting vinyl"
+                        for cushion in cushions
+                        for primitive in data["meshes"][cushion["mesh"]]["primitives"]
+                    ), identifier
                 top = next(nodes[index] for index in groups[f"Occludable_{identifier}"]
                            if nodes[index]["name"].startswith("Meeting table top"))
                 assert any(

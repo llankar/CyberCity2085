@@ -571,9 +571,17 @@ def build_facility_fixture(group, kind, x, y, w, d, steel, trim, screen, *, proj
     if kind == "meeting_table":
         part("Meeting table top", 0,0,.73,length*.44,width*.23,.046,steel)
         part("Meeting table pedestal", 0,0,.34,length*.15,width*.13,.34,trim)
+        upholstery = bpy.data.materials.get("Lobby meeting vinyl")
+        if upholstery is None:
+            upholstery = make_material("Lobby meeting vinyl", (.027,.089,.103,1), .08,.68)
         for side in (-1,1):
-            part("Meeting seat", 0,side*width*.36,.42,length*.21,width*.105,.058,trim)
-            part("Meeting seat back", 0,side*width*.45,.62,length*.23,width*.034,.19,steel)
+            part("Meeting seat", 0,side*width*.36,.37,length*.21,width*.105,.048,trim)
+            part("Meeting seat back", 0,side*width*.45,.59,length*.23,width*.034,.19,steel)
+            for offset in (-.112,.112):
+                part("Meeting seat cushion", offset*length,side*width*.35,.435,
+                     length*.105,width*.095,.028,upholstery)
+                part("Meeting back cushion", offset*length,side*width*.415,.60,
+                     length*.105,width*.022,.145,upholstery)
     elif kind == "command_table":
         part("Operations table pedestal", 0,0,.36,length*.28,width*.23,.36,trim)
         part("Operations table armor rim", 0,0,.76,length*.46,width*.44,.064,steel)
