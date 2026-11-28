@@ -1340,8 +1340,12 @@ class WastelandOutdoors:
         for end in (-1,1):
             box("Transit bogie", (end*length*.30,0,.19),
                 (length*.085,width*.39,.16), self.dark).parent = group
-            box("Transit carriage cab", (end*length*.401,0,.81),
-                (length*.077,width*.42,.35), self.steel,.065).parent = group
+            along = end*length*.401
+            cab = box("Transit carriage cab", (along,0,.81),
+                      (length*.077,width*.42,.35), self.steel,.065)
+            cab.parent = group
+            top = max(cab.data.polygons, key=lambda face: face.normal.z)
+            self.project_source_top(cab.data, top, x+along*math.cos(yaw), y+along*math.sin(yaw), yaw)
             box("Transit cab broken glazing", (end*length*.476,0,.96),
                 (.018,width*.32,.095), self.dark,.014).parent = group
             box("Transit carriage recessed coupler", (end*length*.479,0,.35),

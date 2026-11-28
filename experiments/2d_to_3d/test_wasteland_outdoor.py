@@ -491,6 +491,13 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 top, = [part for part in data["meshes"][surface["mesh"]]["primitives"]
                         if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
                 assert "TEXCOORD_0" in top["attributes"]
+                cabs = [nodes[i] for i in carriage["children"]
+                        if nodes[i]["name"].startswith("Transit carriage cab")]
+                assert len(cabs) == 2
+                for cab in cabs:
+                    top, = [part for part in data["meshes"][cab["mesh"]]["primitives"]
+                            if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                    assert "TEXCOORD_0" in top["attributes"]
             parts = [nodes[i]["name"] for i in train["children"]]
             assert sum(part.startswith("Transit carriage window mullion") for part in parts) == 14
             assert sum(part.startswith("Transit roof vent") for part in parts) == 3
