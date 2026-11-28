@@ -233,6 +233,14 @@ def test_metro_column_and_stair_details_keep_independent_visibility():
         assert len(parts) == 4
         assert sum(" sleeper bed" in name for name in parts) == 1
         assert sum(" rail" in name for name in parts) == 2
+        for index in track["children"]:
+            node = nodes[index]
+            materials = {data["materials"][part["material"]]["name"]
+                         for part in data["meshes"][node["mesh"]]["primitives"]}
+            if " sleeper bed" in node["name"]:
+                assert "Original industrial wall top artwork" in materials
+            elif " rail" in node["name"]:
+                assert materials == {"Metro polished railhead"}
 
 def test_warehouse_racks_export_stock_under_each_rack_occluder():
     import json

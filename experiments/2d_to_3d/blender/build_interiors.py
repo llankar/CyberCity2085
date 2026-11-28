@@ -127,6 +127,8 @@ def build(name):
     ballast = make_material("Track bed", (.014,.018,.020,1) if metro else (.047,.052,.053,1), .07,.93)
     sleeper_material = make_material("Carbon-stained sleepers", (.009,.014,.018,1), .02,.92) if metro else partition_cap
     rail = make_material("Rail steel", (.18,.22,.25,1), .82,.42)
+    if metro:
+        metro_rail = make_material("Metro polished railhead", (.34,.39,.43,1), .62,.32)
     stair_nosing = make_material("Amber stair nosing", (.58,.29,.042,1), .29,.62) if (
         name in {"city_transit_metro_interchange", "cybercity_inner_13_warehouse_floor"}) else None
     upholstery = make_material("Lobby upholstery", (.16,.085,.045,1) if ruined else (.08,.20,.23,1), 0,.86)
@@ -851,6 +853,8 @@ def build(name):
                 sleeper = box(identifier+" sleeper", (x+offset,y,.046),
                               (.077,d*.34,.025), sleeper_material)
                 sleeper.parent = group
+                if metro:
+                    project_work_surface(sleeper, x+offset, y, material=wall_top)
                 sleepers.append(sleeper)
             bpy.ops.object.select_all(action="DESELECT")
             for sleeper in sleepers:
@@ -862,7 +866,7 @@ def build(name):
             bpy.context.object.name = identifier + " sleeper bed"
             for side in (-1,1):
                 box(identifier+" rail", (x,y+side*d*.23,.104),
-                    (w/2,.044,.032), rail).parent = group
+                    (w/2,.044,.032), metro_rail if metro else rail).parent = group
         elif kind == "column":
             box(identifier+" base", (x,y,.10), (w*.49,d*.49,.10), ballast).parent = group
             box(identifier+" upright", (x,y,.88), (w*.39,d*.39,.80), steel).parent = group
