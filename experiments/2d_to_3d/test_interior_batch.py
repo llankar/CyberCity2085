@@ -2,6 +2,34 @@ from catalogue_test_assets import catalogue_environment, has_mesh
 from interior_batch import AGED_CONCRETE_INTERIORS, INTERIORS, fixtures
 
 
+def test_modular_perimeter_wall_coping_has_a_textured_clearance():
+    import json
+    import struct
+
+    import pytest
+    from interior_batch import OUTPUT
+
+    library = OUTPUT.parents[2] / "environment-library/assets"
+    for variant in ("factory", "metro"):
+        path = library / f"service_wall269_{variant}/model.glb"
+        if not path.is_file():
+            pytest.skip(f"Build the {variant} wall module on E: first")
+        with path.open("rb") as model:
+            size = struct.unpack("<4sIII4s", model.read(20))[3]
+            data = json.loads(model.read(size))
+        surfaces = [
+            (data["accessors"][part["attributes"]["POSITION"]]["max"][1], part)
+            for node in data["nodes"] if "mesh" in node
+            for part in data["meshes"][node["mesh"]]["primitives"]
+        ]
+        surfaces.sort(key=lambda surface: surface[0], reverse=True)
+        height, coping = surfaces[0]
+        assert height > surfaces[1][0] + .01
+        assert "TEXCOORD_0" in coping["attributes"]
+        material = data["materials"][coping["material"]]
+        assert "baseColorTexture" in material["pbrMetallicRoughness"]
+
+
 def test_all_selected_interior_obstacles_have_exported_geometry():
     import json
     import struct
