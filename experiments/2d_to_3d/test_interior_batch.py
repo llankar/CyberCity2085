@@ -722,6 +722,11 @@ def test_interior_maps_export_remaining_fixture_groups():
         if name.endswith(("_service_tunnel", "_maintenance_tunnel")):
             _, selected = fixtures(name)
             for identifier, kind in selected.items():
+                if kind == "pipe":
+                    pieces = [nodes[index] for index in groups[f"Occludable_{identifier}"]]
+                    materials = {data["materials"][part["material"]]["name"]
+                                 for piece in pieces for part in data["meshes"][piece["mesh"]]["primitives"]}
+                    assert "Tunnel aged conduit steel" in materials, identifier
                 if kind != "console":
                     continue
                 top = next(nodes[index] for index in groups[f"Occludable_{identifier}"]

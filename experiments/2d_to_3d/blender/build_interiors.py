@@ -161,6 +161,8 @@ def build(name):
         warehouse_drum = make_material("Warehouse dark drum enamel", (.027,.050,.059,1), .39,.83)
         stair_nosing = make_material("Warehouse worn stair marking", (.28,.13,.027,1), .18,.88)
     service_tunnel = name.endswith(("_service_tunnel", "_maintenance_tunnel"))
+    if service_tunnel:
+        pipe_steel = make_material("Tunnel aged conduit steel", (.039,.048,.052,1), .56,.76)
     illustrated_family = next((family for applies, family in (
         (cafe, "cafe"), (blacksite, "Blacksite"), (apartment_shelter, "shelter"),
         (ruined_clinic, "ruined clinic"), (looted_vault, "vault"), (bunker, "bunker"),
@@ -335,6 +337,7 @@ def build(name):
             merge_fixture_meshes(group, "Detention cell frontage")
             continue
         if kind == "pipe":
+            pipe_material = pipe_steel if service_tunnel else steel
             radius = row["width"] * gw/cw/2
             points = [Vector((px*gw/cw-gw/2, gh/2-py*gh/ch, radius+.07))
                       for px,py in row["points"]]
@@ -345,9 +348,9 @@ def build(name):
                 segment = bpy.context.object
                 segment.name = identifier
                 segment.rotation_euler = axis.to_track_quat("Z","Y").to_euler()
-                segment.data.materials.append(steel)
+                segment.data.materials.append(pipe_material)
                 segment.parent = group
-                if name.endswith("_collapsed_tunnel") and axis.length > radius*4:
+                if (service_tunnel or collapsed_tunnel) and axis.length > radius*4:
                     for fraction in (.18,.82):
                         bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=radius*1.23,
                                                             depth=radius*.45, location=start.lerp(end,fraction))
@@ -360,7 +363,7 @@ def build(name):
                 bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=radius, location=point)
                 joint = bpy.context.object
                 joint.name = identifier + " elbow"
-                joint.data.materials.append(steel)
+                joint.data.materials.append(pipe_material)
                 joint.parent = group
             continue
         if kind in {"partition", "rubble"}:
