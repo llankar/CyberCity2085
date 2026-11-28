@@ -226,6 +226,11 @@ def main():
     result,mask=prepare(original,survey,include_side_walls=args.include_side_walls)
     if args.map == "city_district_tech_market":
         result = restore_donor_pavement(result, original, survey, TECH_MARKET_DONORS)
+    if args.map == "city_industrial_security_checkpoint":
+        # Use the clear tiled aisle between the two central drains.
+        bay_donors = {row["id"]: (434, 135, 520, 218) for row in survey["walls"]
+                      if row["id"].endswith("_bay") or row["id"].startswith("guardroom_")}
+        result = restore_donor_pavement(result, original, survey, bay_donors)
     if (args.map in {"city_district_tech_market", "city_district_civic_center", "city_district_riot_square"}
             or args.map.endswith(("_civic_plaza", "_industrial_district", "_freight_yard",
                                   "_waterfront_docks", "_bridge_access"))):
