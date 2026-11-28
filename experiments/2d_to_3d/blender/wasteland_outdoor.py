@@ -1334,8 +1334,9 @@ class WastelandOutdoors:
         group.location = (x,y,0)
         group.rotation_euler.z = yaw
         wheel_offset = width*.33 if half_gauge is None else half_gauge
-        box("Transit carriage underframe", (0,0,.37),
-            (length*.48,width*.43,.14), self.dark).parent = group
+        underframe = box("Transit carriage underframe", (0,0,.37),
+                         (length*.48,width*.43,.14), self.dark)
+        underframe.parent = group
         for end in (-1,1):
             box("Transit bogie", (end*length*.30,0,.19),
                 (length*.085,width*.39,.16), self.dark).parent = group
@@ -1369,8 +1370,12 @@ class WastelandOutdoors:
                     box("Exposed transit seat back", (offset*length,side*width*.368,.817),
                         (length*.083,width*.024,.14),self.steel,.018).parent = group
         else:
-            box("Transit carriage roof", (0,0,1.18),
-                (length*.38,width*.425,.085), self.steel,.054).parent = group
+            roof = box("Transit carriage roof", (0,0,1.18),
+                       (length*.38,width*.425,.085), self.steel,.054)
+            roof.parent = group
+        surface = underframe if roofless else roof
+        top = max(surface.data.polygons, key=lambda face: face.normal.z)
+        self.project_source_top(surface.data, top, x, y, yaw)
         for side in (-1,1):
             box("Transit carriage side sill", (0,side*width*.413,.58),
                 (length*.38,.055,.17), self.steel).parent = group
