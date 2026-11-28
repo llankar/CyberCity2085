@@ -214,7 +214,7 @@ def build_survey_barrier(identifier, points, width, frame, artwork, grid):
     return barrier
 
 
-def build_rooftop_ground(out, floor, grid, canvas, library, water=None, shallow=False):
+def build_rooftop_ground(out, floor, roof, grid, canvas, library, water=None, shallow=False):
     terrain = json.loads((out / "rooftop_terrain.json").read_text())
     gw,gh = grid
     cw,ch = canvas
@@ -302,7 +302,7 @@ def build_rooftop_ground(out, floor, grid, canvas, library, water=None, shallow=
     bpy.context.collection.objects.link(facade)
     rail = make_material("Facade floor divisions", (.027,.039,.050,1), .51,.57)
     edges = [(vertex(a,deck_z), vertex(b,deck_z)) for a,b in terrain["edges"]]
-    build_retaining_coping("Rooftop retaining wall coping", edges, rail)
+    build_retaining_coping("Rooftop retaining wall coping", edges, rail, (roof, gw, gh))
     window_asset = library / "urban_facade280/window.glb"
     for a,b in terrain["edges"]:
         ax,ay,_ = vertex(a,0)
@@ -388,7 +388,7 @@ def build_bridge_surfaces(floor, water, retaining, fascia, roof, grid, canvas, n
             rib.rotation_euler.z = math.atan2(edge.y,edge.x)
 
 
-def build_freeway_deck(floor, wall, frame, grid, canvas, rail_rows):
+def build_freeway_deck(floor, wall, frame, roof, grid, canvas, rail_rows):
     gw, gh = grid
     _, ch = canvas
     north, south = (gh/2-row*gh/ch for row in rail_rows)
@@ -429,7 +429,7 @@ def build_freeway_deck(floor, wall, frame, grid, canvas, rail_rows):
             (gw/2,.035,.88), wall,.02)
         build_retaining_coping("Freeway lower retaining coping",
                                [((-side*gw/2,edge+side*(recess-.035),road_level),
-                                 (side*gw/2,edge+side*(recess-.035),road_level))], frame)
+                                 (side*gw/2,edge+side*(recess-.035),road_level))], frame, (roof, gw, gh))
         for i in range(8):
             x = ((i+.5)/8-.5)*gw
             box("Freeway pier footing", (x,edge+side*.12,-1.66),
@@ -1719,13 +1719,13 @@ def build(name):
     if wasteland and wasteland.overpass:
         wasteland.add_overpass_ramps(floor)
     if name in ROOFTOPS:
-        build_rooftop_ground(out, floor, (gw,gh), (cw,ch), library)
+        build_rooftop_ground(out, floor, roof, (gw,gh), (cw,ch), library)
     elif waterfront:
         water = textured_material("Waterfront basin water", out / "floor.png", .32)
-        build_rooftop_ground(out, floor, (gw,gh), (cw,ch), library, water=water)
+        build_rooftop_ground(out, floor, roof, (gw,gh), (cw,ch), library, water=water)
     elif flood_avenue:
         water = textured_material("Shallow avenue floodwater", out / "floor.png", .26)
-        build_rooftop_ground(out, floor, (gw,gh), (cw,ch), library, water=water, shallow=True)
+        build_rooftop_ground(out, floor, roof, (gw,gh), (cw,ch), library, water=water, shallow=True)
     elif bridge_access:
         rivers = {row["id"]: row["polygon"] for row in survey["walls"] if row.get("kind") == "water"}
         water = textured_material("Bridge river water", out / "floor.png", .32)
@@ -1734,7 +1734,7 @@ def build(name):
                               rivers["north_river"], rivers["south_river"])
     elif freeway and len(deck_rails) == 2:
         rail_rows = deck_rails["highway_north_rail"], deck_rails["highway_south_rail"]
-        build_freeway_deck(floor, wall, frame, (gw,gh), (cw,ch), rail_rows)
+        build_freeway_deck(floor, wall, frame, roof, (gw,gh), (cw,ch), rail_rows)
         ramp_traces = {row["id"]: row["points"] for row in survey["walls"]
                        if row["id"] in {"ramp_outer_w", "ramp_outer_e"}}
         if len(ramp_traces) == 2:
