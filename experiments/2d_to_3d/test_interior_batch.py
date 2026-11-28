@@ -362,7 +362,10 @@ def test_dockside_exports_all_surveyed_obstacle_groups():
     assert exported == expected
     for label in ("North moored cargo vessel", "South moored cargo vessel"):
         vessel = next(node for node in nodes if node["name"] == label)
-        assert "mesh" in vessel
+        deck, = [part for part in gltf["meshes"][vessel["mesh"]]["primitives"]
+                 if gltf["materials"][part["material"]]["name"] == "Cargo vessel source deck"]
+        assert "TEXCOORD_0" in deck["attributes"]
+        assert "baseColorTexture" in gltf["materials"][deck["material"]]["pbrMetallicRoughness"]
         parts = [nodes[index]["name"] for index in vessel["children"]]
         assert sum(part.startswith("Warehouse shipping container") for part in parts) == 3
         assert sum(part.startswith("Vessel perimeter handrail") for part in parts) == 10

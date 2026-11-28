@@ -146,7 +146,12 @@ for row in survey["walls"]:
 assert containers == 14 and barriers == 3 and cranes == 2 and forklifts == 8
 
 # Trace the two vessels in source-image space so they stay outside the playable quay.
-floor_deck = make_material("Cargo vessel deck", (.095,.105,.10,1), .48,.78)
+floor_deck = make_material("Cargo vessel source deck", (.095,.105,.10,1), .18,.78)
+deck_nodes = floor_deck.node_tree.nodes
+deck_texture = deck_nodes.new("ShaderNodeTexImage")
+deck_texture.image = bpy.data.images.load(str(source.with_suffix(".png")))
+floor_deck.node_tree.links.new(deck_texture.outputs["Color"],
+                               deck_nodes.get("Principled BSDF").inputs["Base Color"])
 deckhouse = make_material("Weathered cargo deckhouse", (.15,.14,.11,1), .54,.69)
 hold_panel = make_material("Cargo hold anti-slip steel", (.045,.055,.058,1), .40,.86)
 for label, outline in VESSEL_OUTLINES.items():
@@ -163,6 +168,10 @@ for label, outline in VESSEL_OUTLINES.items():
     mesh.materials.append(steel)
     mesh.materials.append(floor_deck)
     mesh.polygons[0].material_index = 1
+    uv = mesh.uv_layers.new()
+    for index in mesh.polygons[0].loop_indices:
+        x, y, _ = vertices[mesh.loops[index].vertex_index]
+        uv.data[index].uv = (x/gw+.5, y/gh+.5)
     hull = bpy.data.objects.new(label, mesh)
     bpy.context.collection.objects.link(hull)
     # Follow the actual traced deck edge, inset enough to sit on the deck.
