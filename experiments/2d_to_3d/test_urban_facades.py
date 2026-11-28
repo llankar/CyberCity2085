@@ -8,6 +8,27 @@ import pytest
 from catalogue_test_assets import catalogue_environment
 
 
+@pytest.mark.parametrize(("map_name", "identifiers"), [
+    ("city_exterior_parking_garage", ("ramp_guard", "west_guard", "east_guard")),
+    ("city_district_civic_center", ("southwest_barrier", "southeast_barrier")),
+])
+def test_exterior_barriers_have_source_textured_tops(map_name, identifiers):
+    path = catalogue_environment(map_name)
+    if not path.is_file():
+        pytest.skip("Build the experimental map on E: first")
+    with path.open("rb") as model:
+        size = struct.unpack("<4sIII4s", model.read(20))[3]
+        data = json.loads(model.read(size))
+    for identifier in identifiers:
+        segments = [node for node in data["nodes"] if "mesh" in node
+                    and node["name"].split(".")[0] == identifier]
+        assert segments
+        for segment in segments:
+            top, = [part for part in data["meshes"][segment["mesh"]]["primitives"]
+                    if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+            assert "TEXCOORD_0" in top["attributes"]
+
+
 def test_parking_garage_retains_angled_vehicle_placements():
     path = catalogue_environment("city_exterior_parking_garage")
     if not path.is_file():

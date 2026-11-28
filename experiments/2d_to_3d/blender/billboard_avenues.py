@@ -603,6 +603,17 @@ def build(name):
                                (length/2,width/2,.24), frame)
                     rail.rotation_euler.z = yaw
                     rail.parent = group
+                    if "barrier" in identifier or name == "city_exterior_parking_garage":
+                        mesh = rail.data
+                        mesh.materials.append(roof)
+                        top = max(mesh.polygons, key=lambda face: face.normal.z)
+                        top.material_index = 1
+                        cosine, sine = math.cos(yaw), math.sin(yaw)
+                        for index in top.loop_indices:
+                            local = mesh.vertices[mesh.loops[index].vertex_index].co
+                            x = rail.location.x + cosine*local.x - sine*local.y
+                            y = rail.location.y + sine*local.x + cosine*local.y
+                            mesh.uv_layers.active.data[index].uv = (x/gw+.5, y/gh+.5)
             continue
         if name == "city_district_holo_square" and identifier.startswith("bench_"):
             xs, ys = zip(*row["polygon"])
