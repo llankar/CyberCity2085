@@ -8,7 +8,7 @@ from library_placement import place
 
 
 def build_bed(group, x, y, w, d, steel, linen, pad, *, stretcher=False, floor_bedding=False,
-              privacy_side=0, intensive_care=False, blanket_surface=None):
+              privacy_side=0, intensive_care=False, blanket_surface=None, project_stretcher_pad=None):
     long_y = d > w
     length, width = (d,w) if long_y else (w,d)
     parts = []
@@ -29,6 +29,9 @@ def build_bed(group, x, y, w, d, steel, linen, pad, *, stretcher=False, floor_be
     piece("Bed frame",0,0,.48,length*.46,width*.43,.065,steel)
     if stretcher:
         piece("Stretcher body pad",-length*.08,0,.566,length*.32,width*.34,.046,pad)
+        if project_stretcher_pad is not None:
+            mattress = parts[-1]
+            project_stretcher_pad(mattress, mattress.location.x, mattress.location.y)
         piece("Stretcher headrest",length*.335,0,.58,length*.08,width*.32,.056,pad)
         if intensive_care:
             piece("Treatment sheet",-length*.10,0,.626,length*.29,width*.32,.025,linen)

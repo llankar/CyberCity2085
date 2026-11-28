@@ -802,11 +802,20 @@ def test_clinic_and_shelter_plumbing_is_exported_as_geometry():
             reception_index, = groups["Occludable_reception"]
             reception = data["meshes"][nodes[reception_index]["mesh"]]
             assert any(
-                data["materials"][part["material"]]["name"] == "Original ruined clinic worktop artwork"
+                data["materials"][part["material"]]["name"] == "Original ruined clinic surface artwork"
                 for part in reception["primitives"]
             ), name
         _, selected = fixtures(name)
         modeled = {identifier: parts[kind] for identifier, kind in selected.items() if kind in parts}
+        if name.endswith("_ruined_clinic"):
+            beds = [identifier for identifier, kind in selected.items() if kind == "bed"]
+            assert len(beds) == 8
+            for identifier in beds:
+                index, = groups[f"Occludable_{identifier}"]
+                assert any(
+                    data["materials"][part["material"]]["name"] == "Original ruined clinic surface artwork"
+                    for part in data["meshes"][nodes[index]["mesh"]]["primitives"]
+                ), identifier
         assert len(modeled) == expected, name
         for identifier, part in modeled.items():
             assert any(nodes[index]["name"].startswith(part)
