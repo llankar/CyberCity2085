@@ -896,7 +896,11 @@ class WastelandOutdoors:
             slab.rotation_euler.y = -.23
             slab.parent = group
         elif self.city and ("ruin" in name or name == "ne_corner"):
-            self.concrete_box(name+" rubble base", (x,y,.16), (w*.47,d*.46,.16)).parent = group
+            base = self.concrete_box(name+" rubble base", (x,y,.16), (w*.47,d*.46,.16))
+            base.parent = group
+            if self.burned_market:
+                top = max(base.data.polygons, key=lambda face: face.normal.z)
+                self.project_source_top(base.data, top, x, y, 0)
             for side in (-1,1):
                 for index in range(3):
                     if self.ruined_downtown and index == 1:

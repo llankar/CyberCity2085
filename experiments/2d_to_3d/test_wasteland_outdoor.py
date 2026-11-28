@@ -526,6 +526,10 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                     parts = [nodes[index]["name"] for index in ruin["children"]]
                     canopy, = [nodes[index] for index in ruin["children"]
                                if nodes[index]["name"].startswith("Charred market roof remnant")]
+                    base = next(nodes[index] for index in ruin["children"]
+                                if " rubble base" in nodes[index]["name"])
+                    assert any(data["materials"][part["material"]]["name"] == "Original rooftop artwork"
+                               for part in data["meshes"][base["mesh"]]["primitives"])
                     assert len(canopy["children"]) == 4
                     surface, = data["meshes"][canopy["mesh"]]["primitives"]
                     assert data["accessors"][surface["indices"]]["count"] == 72
