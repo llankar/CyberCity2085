@@ -877,8 +877,17 @@ def build(name):
                     box("Garage stair nosing", (0,along-length*.064,rise+.01),
                         (width*.36,length*.013,.016),signs[2],.006).parent = group
                 for side in (-1,1):
-                    box("Garage stair cheek wall", (side*width*.437,0,.58),
-                        (width*.039,length*.49,.58),wall,.02).parent = group
+                    cheek = box("Garage stair cheek wall", (side*width*.437,0,.58),
+                                (width*.039,length*.49,.58),wall,.02)
+                    cheek.parent = group
+                    mesh = cheek.data
+                    mesh.materials.append(roof)
+                    top = max(mesh.polygons, key=lambda face: face.normal.z)
+                    top.material_index = 1
+                    for index in top.loop_indices:
+                        local = mesh.vertices[mesh.loops[index].vertex_index].co + cheek.location
+                        dx, dy = (local.y, -local.x) if across_x else (local.x, local.y)
+                        mesh.uv_layers.active.data[index].uv = ((x+dx)/gw+.5, (y+dy)/gh+.5)
                 continue
             for step in range(7):
                 rise = (step+1)*.15

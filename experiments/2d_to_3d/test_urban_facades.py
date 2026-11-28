@@ -35,12 +35,19 @@ def test_parking_garage_retains_angled_vehicle_placements():
         pytest.skip("Build Parking Garage on E: first")
     with path.open("rb") as model:
         size = struct.unpack("<4sIII4s", model.read(20))[3]
-        nodes = json.loads(model.read(size))["nodes"]
+        data = json.loads(model.read(size))
+    nodes = data["nodes"]
     for identifier in ("west_stair", "center_stair", "east_stair"):
         stair = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
         parts = [nodes[index]["name"] for index in stair["children"]]
         assert sum(part.startswith("Garage stair nosing") for part in parts) == 7
         assert sum(part.startswith("Garage stair cheek wall") for part in parts) == 2
+        for index in stair["children"]:
+            wall = nodes[index]
+            if wall["name"].startswith("Garage stair cheek wall"):
+                top, = [part for part in data["meshes"][wall["mesh"]]["primitives"]
+                        if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                assert "TEXCOORD_0" in top["attributes"]
     roof = next(node for node in nodes if node["name"] == "Occludable_north_roof_w")
     assert any(nodes[index]["name"] == "north_roof_w surveyed roof HVAC" for index in roof["children"])
     for identifier, angle in (("car_n4", -57), ("car_w", 19), ("car_mideast", -22)):
