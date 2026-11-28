@@ -247,7 +247,9 @@ def build(name):
     server_housing = make_material("Server bank graphite", (.025,.041,.053,1), .59,.64) if server_map or bunker or relay_room else None
     checkpoint = name == "city_industrial_security_checkpoint"
     warning = make_material("Checkpoint amber hardware", (.48,.24,.045,1), .55,.51) if checkpoint else None
-    depot_warning = make_material("Depot worn yellow paint", (.65,.34,.035,1), .16,.71) if depot else None
+    if depot:
+        depot_warning = make_material("Depot worn yellow paint", (.27,.145,.026,1), .12,.88)
+        depot_pit_steel = make_material("Depot dark inspection steel", (.032,.036,.034,1), .41,.82)
     textured_partitions = metro or emergency_medbay or relay_room or server_map or name in {
         "city_interior_blacksite_lab", "city_interior_medical_clinic",
         "city_interior_safehouse", "city_interior_cyber_cafe", "city_industrial_service_tunnel",
@@ -585,7 +587,10 @@ def build(name):
             fixture_steel = stretcher_frame if kind == "clinic_reception" and ruined_clinic else steel
             if bunker:
                 fixture_steel = bunker_furniture
-            fixture_display = depot_warning if kind == "inspection_pit" else bunker_display if bunker else screen
+            fixture_display = bunker_display if bunker else screen
+            if depot and kind == "inspection_pit":
+                fixture_steel = depot_pit_steel
+                fixture_display = depot_warning
             build_facility_fixture(group, kind, x, y, w, d, fixture_steel, partition_cap, fixture_display)
             if ((apartment_shelter and kind == "shelter_kitchen")
                     or (ruined_clinic and kind == "clinic_reception")):

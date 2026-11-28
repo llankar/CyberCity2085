@@ -706,6 +706,16 @@ def test_interior_maps_export_remaining_fixture_groups():
                 pit = [nodes[index]["name"] for index in groups[f"Occludable_{identifier}"]]
                 assert sum(part.startswith("Inspection pit drain grate bar") for part in pit) == 9
                 assert sum(part.startswith("Inspection pit curb joint") for part in pit) == 6
+                for label, material_name in (
+                    ("Inspection pit curb warning strip", "Depot worn yellow paint"),
+                    ("Inspection pit drain grate bar", "Depot dark inspection steel"),
+                ):
+                    mesh = next(nodes[index]["mesh"] for index in groups[f"Occludable_{identifier}"]
+                                if nodes[index]["name"].startswith(label))
+                    material = data["materials"][data["meshes"][mesh]["primitives"][0]["material"]]
+                    assert material["name"] == material_name
+                    assert max(material["pbrMetallicRoughness"]["baseColorFactor"][:3]) < .3
+                    assert not any(material.get("emissiveFactor", ()))
             for identifier in ("east_machine_n", "east_machine_s"):
                 machine = [nodes[index]["name"] for index in groups[f"Occludable_{identifier}"]]
                 assert sum(part.startswith("Depot machine bed crossmember") for part in machine) == 3

@@ -788,7 +788,7 @@ def build_facility_fixture(group, kind, x, y, w, d, steel, trim, screen):
         for side in (-1,1):
             part("Inspection pit curb", 0,side*width*.44,.097,length*.48,width*.052,.097,steel)
             part("Inspection pit curb warning strip", 0,side*width*.44,.200,
-                 length*.45,width*.025,.009,screen)
+                 length*.45,width*.015,.009,screen)
             for seam in (-.3, 0, .3):
                 part("Inspection pit curb joint", seam*length,side*width*.44,.212,
                      length*.006,width*.049,.006,trim)
