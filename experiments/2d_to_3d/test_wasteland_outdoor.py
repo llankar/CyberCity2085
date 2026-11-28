@@ -351,6 +351,14 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 assert all(nodes[i]["name"].startswith("Basin drain socket collar")
                            for i in drain["children"])
         if name.endswith("_cratered_waterfront"):
+            cargo_model = Path("E:/CyberCity2085-3d-lab/environment-library/assets/"
+                               "convoy_reconstructed_cargo/model.glb")
+            if cargo_model.is_file():
+                truck = next(node for node in nodes if node["name"] == "Occludable_truck_se")
+                cargo, = [nodes[i] for i in truck["children"]]
+                assert cargo["name"].startswith("Waterfront reconstructed cargo truck")
+                assert any("baseColorTexture" in data["materials"][part["material"]]["pbrMetallicRoughness"]
+                           for part in data["meshes"][cargo["mesh"]]["primitives"])
             rubble = next(node for node in nodes if node["name"] == "Occludable_nw_rubble")
             slabs = [nodes[i] for i in rubble["children"]
                      if nodes[i]["name"].startswith("Downtown fallen masonry")]

@@ -781,6 +781,14 @@ class WastelandOutdoors:
             c, s = math.cos(angle), math.sin(angle)
             fit = min(w/(length*c+breadth*s), d/(length*s+breadth*c))
             self.open_bus_wreck(group, x, y, length*fit, breadth*fit, angle)
+        elif self.cratered_waterfront and name == "truck_se":
+            model = self.library / "convoy_reconstructed_cargo/model.glb"
+            if model.is_file():
+                for mesh in place(model, group, (x,y,0),
+                                  (length*.97,breadth*.97,2.25), yaw=yaw, merge=True):
+                    mesh.name = "Waterfront reconstructed cargo truck"
+            else:
+                self.vehicle(group, name, x,y,w,d)
         elif self.city and name.startswith(("bus_", "truck_")):
             self.vehicle(group, name, x,y,w,d)
         elif name.startswith(("wreck_", "truck_", "convoy_", "car_")):
