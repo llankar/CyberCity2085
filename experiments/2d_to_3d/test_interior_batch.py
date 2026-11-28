@@ -572,6 +572,7 @@ def test_interior_maps_export_remaining_fixture_groups():
             "nw_bench": "nw_bench worktop", "nw_sink": "Washbasin bowl",
         },
     })
+    additions["cybercity_inner_08_police_records"] = {}
     additions["city_interior_corporate_lobby"] = {
         "west_meeting": "Meeting table top", "east_meeting": "Meeting table top",
         "west_south_utility": None, "east_south_utility": None,
@@ -657,6 +658,16 @@ def test_interior_maps_export_remaining_fixture_groups():
                     top = max(data["accessors"][part["attributes"]["POSITION"]]["max"][1]
                               for part in primitives)
                     assert top + fixture.get("translation", [0, 0, 0])[1] > .90, identifier
+        if name.endswith("_police_records"):
+            _, selected = fixtures(name)
+            for identifier, kind in selected.items():
+                if kind not in {"records_desk", "table"}:
+                    continue
+                assert any(
+                    data["materials"][part["material"]]["name"] == "Original police records worktop artwork"
+                    for index in groups[f"Occludable_{identifier}"]
+                    for part in data["meshes"][nodes[index]["mesh"]]["primitives"]
+                ), identifier
         if name.endswith("_detention_block"):
             is_wasteland = name.startswith("wasteland_")
             fronts = ("cells_n_front", "cells_s_front") if is_wasteland else (

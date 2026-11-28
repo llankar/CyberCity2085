@@ -147,7 +147,8 @@ def build(name):
     relay_room = name.endswith("_data_relay_room")
     detention = name.endswith("_detention_block")
     underground_market = name.endswith("_underground_market")
-    if cafe or blacksite or apartment_shelter or ruined_clinic or looted_vault or bunker or depot or relay_room or detention or underground_market or abandoned_shelter:
+    police_records = name.endswith("_police_records")
+    if cafe or blacksite or apartment_shelter or ruined_clinic or looted_vault or bunker or depot or relay_room or detention or underground_market or abandoned_shelter or police_records:
         worktop_family = "Blacksite" if blacksite else "shelter" if apartment_shelter else "cafe"
         if ruined_clinic:
             worktop_family = "ruined clinic"
@@ -165,6 +166,8 @@ def build(name):
             worktop_family = "underground market"
         if abandoned_shelter:
             worktop_family = "abandoned safehouse"
+        if police_records:
+            worktop_family = "police records"
         artwork_surface = "surface" if apartment_shelter or ruined_clinic or detention or abandoned_shelter else "worktop"
         illustrated_worktop = make_material(f"Original {worktop_family} {artwork_surface} artwork", (.2,.2,.2,1), 0,.83)
         nodes = illustrated_worktop.node_tree.nodes
@@ -612,6 +615,11 @@ def build(name):
                     if part.name.startswith(("Shelter kitchen worktop", "Clinic reception worktop",
                                              "Clinic reception return worktop")):
                         project_work_surface(part, part.location.x, part.location.y)
+            if kind == "records_desk":
+                for part in group.children:
+                    if part.name.startswith(("Records desk work surface", "Records workstation keyboard")):
+                        project_work_surface(part, part.location.x, part.location.y)
+                merge_fixture_meshes(group, "Records consultation workstation")
             if looted_vault and kind == "vault_core":
                 plate = next(part for part in group.children if part.name == "Vault locking plate")
                 project_work_surface(plate, x, y)
@@ -992,7 +1000,7 @@ def build(name):
             desk_finish = bunker_furniture if bunker else worktop
             desktop = box(identifier+" worktop", (x,y,.72), (w*.48,d*.46,.065), desk_finish)
             desktop.parent = group
-            if cafe or blacksite or bunker or detention or abandoned_shelter:
+            if cafe or blacksite or bunker or detention or abandoned_shelter or police_records:
                 project_work_surface(desktop, x, y)
             if blacksite:
                 for side in (-1, 1):

@@ -575,7 +575,6 @@ def build_facility_fixture(group, kind, x, y, w, d, steel, trim, screen, *, proj
         part("Records terminal display", 0,width*.22-.067,1.046,length*.136,.009,.128,screen)
         part("Records workstation keyboard", 0,-width*.16,.82,length*.142,width*.12,.018,trim)
         part("Records desk file stack", length*.31,0,.836,length*.09,width*.20,.033,steel)
-        merge_fixture_meshes(group, "Records consultation workstation")
     elif kind == "metro_bench":
         for end in (-1, 1):
             part("Platform bench pedestal", end*length*.29,0,.23,length*.075,width*.29,.23,trim)
