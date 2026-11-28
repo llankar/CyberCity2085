@@ -638,6 +638,16 @@ def test_interior_maps_export_remaining_fixture_groups():
                               for part in primitives)
                     assert top + fixture.get("translation", [0, 0, 0])[1] > .90, identifier
         if name.endswith("_detention_block"):
+            is_wasteland = name.startswith("wasteland_")
+            fronts = ("cells_n_front", "cells_s_front") if is_wasteland else (
+                "north_cells_front", "south_cells_front",
+            )
+            for identifier in fronts:
+                index, = groups[f"Occludable_{identifier}"]
+                materials = {data["materials"][part["material"]]["name"]
+                             for part in data["meshes"][nodes[index]["mesh"]]["primitives"]}
+                expected = "Wasteland cell oxidized steel" if is_wasteland else "Interior service steel"
+                assert expected in materials, identifier
             _, selected = fixtures(name)
             for identifier, kind in selected.items():
                 if kind == "bed":

@@ -71,6 +71,7 @@ def build(name):
     wall = library / "service_wall269_factory/model.glb"
     ruined = name.startswith("wasteland_")
     if ruined and name.endswith("_detention_block"):
+        aged_cell_steel = make_material("Wasteland cell oxidized steel", (.041,.035,.025,1), .42,.84)
         interlock = make_material("Wasteland cell red indicator", (.42,.055,.018,1), .15,.61,.36)
     metro = name == "city_transit_metro_interchange"
     steel = make_material("Interior service steel", (.038,.063,.075,1) if metro else (.13,.19,.22,1), .5,.68 if metro else .58)
@@ -285,17 +286,18 @@ def build(name):
             boundaries = [left, *dividers, right]
             depth = row["width"]*gh/ch
             y = gh/2-row_y*gh/ch
+            frame_finish = aged_cell_steel if ruined else steel
             for bay, (start, end) in enumerate(zip(boundaries, boundaries[1:])):
                 span = (end-start)*gw/cw
                 x = (start+end)*gw/cw/2-gw/2
                 for z in (.09,1.43):
-                    box("Cell front steel frame", (x,y,z), (span/2,depth*.44,.09),steel,.018).parent = group
+                    box("Cell front steel frame", (x,y,z), (span/2,depth*.44,.09),frame_finish,.018).parent = group
                 for offset in (-.36,.36):
                     box("Cell front armor panel", (x+offset*span,y,.76),
                         (span*.13,depth*.39,.65),partition_cap,.02).parent = group
                 for bar in (-2,-1,0,1,2):
                     box("Cell front vertical bar", (x+bar*span*.083,y,.76),
-                        (.035,depth*.12,.64),steel,.008).parent = group
+                        (.035,depth*.12,.64),frame_finish,.008).parent = group
                 if not ruined or bay in (1,3):
                     box("Cell interlock indicator", (x,y,1.43), (span*.13,depth*.47,.026),
                         interlock if ruined else screen,.008).parent = group
