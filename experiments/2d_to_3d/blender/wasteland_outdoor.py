@@ -427,6 +427,8 @@ class WastelandOutdoors:
                                                   (length*.485/count,width*.47,block_height/2),.035)
                         block.rotation_euler.z = yaw
                         block.parent = group
+                        crest = max(block.data.polygons, key=lambda face: face.normal.z)
+                        self.project_source_top(block.data, crest, block.location.x, block.location.y, yaw)
                     continue
                 elif self.convoy_crossing:
                     count = max(1, round(length / .85))
@@ -959,6 +961,11 @@ class WastelandOutdoors:
             for side, height in ((-1,.57),(1,.29)):
                 self.concrete_box("Basin broken return wall", (x+bank*w*.14,y+side*d*.39,height*.5),
                                   (w*.29,d*.076,height*.5)).parent = group
+            for wall in group.children:
+                if wall.name.startswith(("Basin surviving bank wall", "Basin broken return wall",
+                                         "Basin displaced bank coping")):
+                    crest = max(wall.data.polygons, key=lambda face: face.normal.z)
+                    self.project_source_top(wall.data, crest, wall.location.x, wall.location.y, 0)
             slab = self.concrete_box("Basin dislodged slab", (x-bank*w*.14,y,.22),
                                      (w*.15,d*.19,.084))
             slab.rotation_euler = (.24,0,bank*.18)

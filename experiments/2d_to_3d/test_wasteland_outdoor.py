@@ -257,6 +257,14 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 assert "rotation" in wreck
                 assert any(nodes[i]["name"].startswith(part) for i in wreck["children"])
         if name.endswith("_irradiated_basin"):
+            wall_names = ("Basin retaining masonry", "Basin surviving bank wall",
+                          "Basin broken return wall", "Basin displaced bank coping")
+            walls = [node for node in nodes if node["name"].startswith(wall_names)]
+            assert all(any(node["name"].startswith(prefix) for node in walls) for prefix in wall_names)
+            for wall in walls:
+                crest, = [part for part in data["meshes"][wall["mesh"]]["primitives"]
+                          if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                assert "TEXCOORD_0" in crest["attributes"]
             for identifier in ("west_ruin", "east_ruin"):
                 bank = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
                 base = next(nodes[i] for i in bank["children"]
