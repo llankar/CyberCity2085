@@ -519,7 +519,18 @@ def build(name):
             build_diagnostic_bench(group, x, y, w, d, partition_cap, stretcher_frame, diagnostic_display or console_glass,
                                    telemetry=identifier == "central_machine")
         elif kind == "machine" and depot:
-            place(labs[kind], group, (x,y,.11), (length*.82,breadth*.62,.82), yaw=yaw)
+            for side in (-1, 1):
+                offset = side*breadth*.19
+                center = (x+offset,y,.29) if vertical else (x,y+offset,.29)
+                size = (breadth*.043,length*.36,.103) if vertical else (length*.36,breadth*.043,.103)
+                box("Depot carriage spine", center, size, partition_cap,.020).parent = group
+            for offset, span in ((-.23,.096), (.02,.103), (.25,.072)):
+                along = length*offset
+                center = (x,y+along,.434) if vertical else (x+along,y,.434)
+                size = (breadth*.249,length*span,.042) if vertical else (length*span,breadth*.249,.042)
+                plate = box("Depot carriage inspection plate", center, size, steel,.022)
+                plate.parent = group
+                project_work_surface(plate, *center[:2])
             for offset in (-.31, 0, .31):
                 along = length*offset
                 center = (x,y+along,.067) if vertical else (x+along,y,.067)

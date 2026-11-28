@@ -709,6 +709,14 @@ def test_interior_maps_export_remaining_fixture_groups():
             for identifier in ("east_machine_n", "east_machine_s"):
                 machine = [nodes[index]["name"] for index in groups[f"Occludable_{identifier}"]]
                 assert sum(part.startswith("Depot machine bed crossmember") for part in machine) == 3
+                plates = [nodes[index] for index in groups[f"Occludable_{identifier}"]
+                          if nodes[index]["name"].startswith("Depot carriage inspection plate")]
+                assert len(plates) == 3
+                for plate in plates:
+                    assert any(
+                        data["materials"][part["material"]]["name"] == "Original maintenance depot worktop artwork"
+                        for part in data["meshes"][plate["mesh"]]["primitives"]
+                    ), identifier
         if name.endswith("_bunker_command_post"):
             for side in ("w", "e"):
                 wall_parts = [nodes[index]["name"]
