@@ -869,23 +869,25 @@ def build(name):
                 length, width = (w,d) if across_x else (d,w)
                 group.location = (x,y,0)
                 group.rotation_euler.z = -math.pi/2 if across_x else 0
+                stair_surfaces = []
                 for step in range(7):
                     rise = (step+1)*.15
                     along = ((step+.5)/7-.5)*length
-                    box("Garage stair tread", (0,along,rise/2),
-                        (width*.38,length/14,rise/2),frame).parent = group
+                    stair_surfaces.append(box("Garage stair tread", (0,along,rise/2),
+                                              (width*.38,length/14,rise/2),frame))
                     box("Garage stair nosing", (0,along-length*.064,rise+.01),
                         (width*.36,length*.013,.016),signs[2],.006).parent = group
                 for side in (-1,1):
-                    cheek = box("Garage stair cheek wall", (side*width*.437,0,.58),
-                                (width*.039,length*.49,.58),wall,.02)
-                    cheek.parent = group
-                    mesh = cheek.data
+                    stair_surfaces.append(box("Garage stair cheek wall", (side*width*.437,0,.58),
+                                              (width*.039,length*.49,.58),wall,.02))
+                for surface in stair_surfaces:
+                    surface.parent = group
+                    mesh = surface.data
                     mesh.materials.append(roof)
                     top = max(mesh.polygons, key=lambda face: face.normal.z)
                     top.material_index = 1
                     for index in top.loop_indices:
-                        local = mesh.vertices[mesh.loops[index].vertex_index].co + cheek.location
+                        local = mesh.vertices[mesh.loops[index].vertex_index].co + surface.location
                         dx, dy = (local.y, -local.x) if across_x else (local.x, local.y)
                         mesh.uv_layers.active.data[index].uv = ((x+dx)/gw+.5, (y+dy)/gh+.5)
                 continue
@@ -1357,6 +1359,15 @@ def build(name):
             mesh = bpy.data.meshes.new(identifier+label)
             mesh.from_pydata(vertices, [], faces)
             mesh.materials.append(frame)
+            if name == "city_exterior_parking_garage":
+                mesh.materials.append(roof)
+                uv = mesh.uv_layers.new(name="UVMap")
+                for face_index in range(2, len(faces), 4):
+                    face = mesh.polygons[face_index]
+                    face.material_index = 1
+                    for index in face.loop_indices:
+                        point = mesh.vertices[mesh.loops[index].vertex_index].co
+                        uv.data[index].uv = (point.x/gw+.5, point.y/gh+.5)
             parapet = bpy.data.objects.new(mesh.name, mesh)
             bpy.context.collection.objects.link(parapet)
             parapet.parent = group

@@ -44,10 +44,17 @@ def test_parking_garage_retains_angled_vehicle_placements():
         assert sum(part.startswith("Garage stair cheek wall") for part in parts) == 2
         for index in stair["children"]:
             wall = nodes[index]
-            if wall["name"].startswith("Garage stair cheek wall"):
+            if wall["name"].startswith(("Garage stair cheek wall", "Garage stair tread")):
                 top, = [part for part in data["meshes"][wall["mesh"]]["primitives"]
                         if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
                 assert "TEXCOORD_0" in top["attributes"]
+    parapets = [node for node in nodes if node["name"].endswith(" roof parapet")]
+    assert parapets
+    for parapet in parapets:
+        primitives = data["meshes"][parapet["mesh"]]["primitives"]
+        top, = [part for part in primitives
+                if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+        assert "TEXCOORD_0" in top["attributes"]
     roof = next(node for node in nodes if node["name"] == "Occludable_north_roof_w")
     assert any(nodes[index]["name"] == "north_roof_w surveyed roof HVAC" for index in roof["children"])
     for identifier, angle in (("car_n4", -57), ("car_w", 19), ("car_mideast", -22)):
