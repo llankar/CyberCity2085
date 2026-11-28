@@ -459,13 +459,15 @@ def build_freeway_ramps(floor, wall, grid, canvas, traces, rail_rows):
         bpy.context.collection.objects.link(bpy.data.objects.new(name, mesh))
 
 
-def texture_box_top(part, roof, gw, gh):
+def texture_box_top(part, roof, gw, gh, placement=None):
     mesh = part.data
     mesh.materials.append(roof)
     top = max(mesh.polygons, key=lambda face: face.normal.z)
     top.material_index = len(mesh.materials) - 1
     for index in top.loop_indices:
         point = mesh.vertices[mesh.loops[index].vertex_index].co + part.location
+        if placement is not None:
+            point = placement @ point
         mesh.uv_layers.active.data[index].uv = (point.x/gw+.5, point.y/gh+.5)
 
 
@@ -1239,11 +1241,18 @@ def build(name):
                     ("ticket tray opening", (0,-depth*.326,height*.34),
                      (width*.15,depth*.011,.021), wall),
                 ])
-            for label, position, half_size, material in parts:
-                box(f"{identifier} {label}", position, half_size, material).parent = group
             group.location = (x,y,0)
             outward_back = x < 0 if vertical else y > 0
             group.rotation_euler.z = (math.pi/2 if vertical else 0) + (0 if outward_back else math.pi)
+            placement = group.rotation_euler.to_matrix().to_4x4()
+            placement.translation = group.location
+            for label, position, half_size, material in parts:
+                part = box(f"{identifier} {label}", position, half_size, material)
+                part.parent = group
+                if label == "hood" and is_kiosk and (civic or name in {
+                    "city_exterior_downtown_intersection", "city_exterior_corporate_plaza",
+                }):
+                    texture_box_top(part, roof, gw, gh, placement)
             continue
         if flood_avenue and identifier.startswith("barrier_"):
             bays = 3 if w >= 2 else 2

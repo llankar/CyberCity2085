@@ -115,6 +115,12 @@ def test_downtown_garden_kiosk_exports_roof_planting():
     top, = [part for part in data["meshes"][slab["mesh"]]["primitives"]
             if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
     assert "TEXCOORD_0" in top["attributes"]
+    hoods = [node for node in nodes if node["name"].endswith("_kiosk hood")]
+    assert hoods
+    for hood in hoods:
+        top, = [part for part in data["meshes"][hood["mesh"]]["primitives"]
+                if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+        assert "TEXCOORD_0" in top["attributes"]
     parts = [nodes[index]["name"] for index in kiosk["children"]]
     assert sum(part.startswith("Garden kiosk raised planter") for part in parts) == 2
     assert sum(part.startswith("Garden kiosk roof planting") for part in parts) == 10
