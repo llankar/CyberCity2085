@@ -139,7 +139,8 @@ def build(name):
     looted_vault = name.endswith("_looted_vault")
     bunker = name.endswith("_bunker_command_post")
     depot = name.endswith("_maintenance_depot")
-    if cafe or blacksite or apartment_shelter or ruined_clinic or looted_vault or bunker or depot:
+    relay_room = name.endswith("_data_relay_room")
+    if cafe or blacksite or apartment_shelter or ruined_clinic or looted_vault or bunker or depot or relay_room:
         worktop_family = "Blacksite" if blacksite else "shelter" if apartment_shelter else "cafe"
         if ruined_clinic:
             worktop_family = "ruined clinic"
@@ -149,6 +150,8 @@ def build(name):
             worktop_family = "bunker"
         if depot:
             worktop_family = "maintenance depot"
+        if relay_room:
+            worktop_family = "relay room"
         artwork_surface = "surface" if apartment_shelter or ruined_clinic else "worktop"
         illustrated_worktop = make_material(f"Original {worktop_family} {artwork_surface} artwork", (.2,.2,.2,1), 0,.83)
         nodes = illustrated_worktop.node_tree.nodes
@@ -243,7 +246,6 @@ def build(name):
             texture.image = bpy.data.images.load(str(out / f"stall_canvas_{color}.png"))
             material.node_tree.links.new(texture.outputs["Color"], nodes["Principled BSDF"].inputs["Base Color"])
             stall_canvas.append(material)
-    relay_room = name.endswith("_data_relay_room")
     server_housing = make_material("Server bank graphite", (.025,.041,.053,1), .59,.64) if server_map or bunker or relay_room else None
     checkpoint = name == "city_industrial_security_checkpoint"
     warning = make_material("Checkpoint amber hardware", (.48,.24,.045,1), .55,.51) if checkpoint else None
@@ -945,6 +947,10 @@ def build(name):
         elif relay_room and kind in {"table", "console"}:
             build_facility_fixture(group, "relay_console", x, y, w, d,
                                    server_housing, partition_cap, console_glass)
+            for part in group.children:
+                if part.name.startswith(("Relay console worktop", "Relay terminal controls")):
+                    project_work_surface(part, part.location.x, part.location.y)
+            merge_fixture_meshes(group, "Relay service workstation")
         elif blacksite and kind == "console":
             build_diagnostic_bench(group, x, y, w, d, partition_cap, steel,
                                    diagnostic_display or console_glass)

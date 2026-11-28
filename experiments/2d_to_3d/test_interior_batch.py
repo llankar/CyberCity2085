@@ -821,6 +821,13 @@ def test_server_banks_export_as_grouped_cabinets_with_power_indicators():
             assert workstations == {f"Occludable_{identifier}" for identifier in (
                 "west_desk", "east_desk", "south_e_desk", "south_w_desk", "south_console",
             )}
+            for workstation in (node for node in nodes if node["name"] in workstations):
+                index, = workstation["children"]
+                primitives = data["meshes"][nodes[index]["mesh"]]["primitives"]
+                assert any(
+                    data["materials"][part["material"]]["name"] == "Original relay room worktop artwork"
+                    for part in primitives
+                ), workstation["name"]
         for index in banks:
             parts = data["meshes"][nodes[index]["mesh"]]["primitives"]
             materials = {data["materials"][part["material"]]["name"] for part in parts}

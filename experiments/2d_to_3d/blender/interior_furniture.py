@@ -703,7 +703,6 @@ def build_facility_fixture(group, kind, x, y, w, d, steel, trim, screen):
             part("Relay terminal housing", offset,width*.25,1.07,length*.176,width*.105,.185,trim)
             part("Relay terminal screen", offset,width*.138,1.09,length*.151,width*.016,.135,screen)
             part("Relay terminal controls", offset,-width*.21,.907,length*.144,width*.13,.025,trim)
-        merge_fixture_meshes(group, "Relay service workstation")
     elif kind == "relay_core":
         part("Relay recessed base", 0,0,.13,length*.46,width*.44,.13,trim)
         for lane in (-1, 0, 1):
