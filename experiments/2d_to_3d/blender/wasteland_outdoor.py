@@ -1023,6 +1023,8 @@ class WastelandOutdoors:
             (self.burned_market or self.flooded_square) and name.startswith("rubble_")
         ):
             self.downtown_road_cover(group, name, x, y, length, breadth, yaw)
+        elif self.cratered_waterfront and name == "nw_rubble":
+            self.downtown_road_cover(group, "rubble_nw", x, y, length, breadth, yaw)
         elif any(part in name for part in ("ruin","rubble","wall","barrier")):
             for i in range(3):
                 self.concrete_box(name,(x+w*(i-1)/3,y,.18+.11*i),

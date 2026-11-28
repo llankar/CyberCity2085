@@ -351,6 +351,14 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 assert all(nodes[i]["name"].startswith("Basin drain socket collar")
                            for i in drain["children"])
         if name.endswith("_cratered_waterfront"):
+            rubble = next(node for node in nodes if node["name"] == "Occludable_nw_rubble")
+            slabs = [nodes[i] for i in rubble["children"]
+                     if nodes[i]["name"].startswith("Downtown fallen masonry")]
+            assert len(slabs) == 3
+            for slab in slabs:
+                top, = [part for part in data["meshes"][slab["mesh"]]["primitives"]
+                        if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                assert "TEXCOORD_0" in top["attributes"]
             coping = [node for node in nodes if node["name"].startswith((
                 "Intact quay coping", "Slumped crater quay block", "Waterfront warehouse fallen deck",
             ))]
