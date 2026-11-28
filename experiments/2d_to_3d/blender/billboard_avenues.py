@@ -1405,7 +1405,10 @@ def build(name):
                 else:
                     parts.append(("reflector", (x, y, .38), (w*.38, .04, .02), signs[2]))
             for label, position, half_size, material in parts:
-                box(f"{identifier} {label}", position, half_size, material).parent = group
+                part = box(f"{identifier} {label}", position, half_size, material)
+                part.parent = group
+                if label == "rim":
+                    texture_box_top(part, roof, gw, gh)
             continue
         if not any(part in identifier for part in ("block", "building", "_roof", "warehouse", "_factory", "_tower")) and identifier not in BUILDING_EXCEPTIONS:
             raise ValueError(f"No avenue model for {identifier}")

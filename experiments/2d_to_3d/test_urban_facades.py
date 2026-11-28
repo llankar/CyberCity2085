@@ -14,6 +14,8 @@ from catalogue_test_assets import catalogue_environment
     ("city_exterior_parking_garage", ("north_rail", "west_rail", "east_rail")),
     ("city_exterior_elevated_freeway", ("upper_bridge_west_rail", "lower_bridge_east_rail")),
     ("cybercity_street_03_elevated_freeway", ("bridge_rail_n trim", "bridge_rail_s trim")),
+    ("cybercity_street_15_billboard_avenue", ("north_barrier_w rim", "south_barrier_e rim")),
+    ("city_exterior_corporate_plaza", ("planter_nw rim", "planter_se rim")),
 ])
 def test_exterior_barriers_have_source_textured_tops(map_name, identifiers):
     path = catalogue_environment(map_name)
