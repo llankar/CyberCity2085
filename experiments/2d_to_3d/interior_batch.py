@@ -299,6 +299,17 @@ def main():
     names = sys.argv[1:] or INTERIORS
     if any(name.endswith(("_medical_clinic", "_emergency_medbay")) for name in names):
         prepare_clinic_surfaces()
+    if "city_interior_blacksite_lab" in names:
+        from PIL import Image
+
+        OUTPUT.mkdir(parents=True, exist_ok=True)
+        with Image.open(MAPS / "city_interior_blacksite_lab.png") as image:
+            # Twin instrument panels on the east side of the containment chamber.
+            bounds = tuple(round(value * extent / reference) for value, extent, reference in
+                           zip((613, 176, 628, 185), (image.width, image.height)*2, (960, 540)*2))
+            image.crop(bounds).convert("RGB").resize(
+                (192, 112), Image.Resampling.LANCZOS
+            ).save(OUTPUT / "blacksite_display_source.png")
     for name in names:
         if name not in INTERIORS:
             raise ValueError(f"Unconfigured interior: {name}")

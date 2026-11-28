@@ -354,6 +354,14 @@ def test_showcase_clinic_and_blacksite_cover_all_surveyed_fixtures():
             ), node["name"]
 
         if name == "city_interior_blacksite_lab":
+            for console in ("central_ne_console", "central_w_console", "south_console"):
+                group = next(node for node in nodes if node["name"] == f"Occludable_{console}")
+                group_meshes = (data["meshes"][nodes[child]["mesh"]] for child in group["children"])
+                assert any(
+                    data["materials"][part["material"]]["name"] == "Original blacksite display"
+                    and "emissiveTexture" in data["materials"][part["material"]]
+                    for mesh in group_meshes for part in mesh["primitives"]
+                ), console
             identifier = "central_chamber"
             required_parts = {"Containment footprint deck", "Containment specimen tray"}
         else:

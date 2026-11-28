@@ -224,7 +224,7 @@ def build_diagnostic_bench(group, x, y, w, d, housing, steel, screen, *, telemet
                       (w*.201,d*.29/panel_count,.009), screen, .010)
         display.rotation_euler.y = display_angle
         display.parent = group
-        if screen.name == "Original clinic display":
+        if screen.name in {"Original clinic display", "Original blacksite display"}:
             uv = display.data.uv_layers.active.data
             for polygon in display.data.polygons:
                 for loop in polygon.loop_indices:
@@ -247,7 +247,7 @@ def build_diagnostic_bench(group, x, y, w, d, housing, steel, screen, *, telemet
         monitor = box("Telemetry monitor face", (x,y+d*.239,1.33),
                       (w*.29,d*.016,.112),screen,.009)
         monitor.parent = group
-        if screen.name == "Original clinic display":
+        if screen.name in {"Original clinic display", "Original blacksite display"}:
             uv = monitor.data.uv_layers.active.data
             for index, loop in enumerate(monitor.data.loops):
                 vx, _, vz = monitor.data.vertices[loop.vertex_index].co

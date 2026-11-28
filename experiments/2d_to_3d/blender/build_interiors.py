@@ -84,9 +84,10 @@ def build(name):
         swatch.image = bpy.data.images.load(str(blanket_source), check_existing=True)
         blanket_surface.node_tree.links.new(swatch.outputs["Color"], nodes["Principled BSDF"].inputs["Base Color"])
     diagnostic_display = None
-    display_source = OUTPUT / "clinic_display_source.png"
-    if name.endswith(("_medical_clinic", "_emergency_medbay")) and display_source.is_file():
-        diagnostic_display = make_material("Original clinic display", (.035,.18,.26,1), 0,.60,.5)
+    display_family = "blacksite" if name == "city_interior_blacksite_lab" else "clinic"
+    display_source = OUTPUT / f"{display_family}_display_source.png"
+    if name.endswith(("_medical_clinic", "_emergency_medbay", "_blacksite_lab")) and display_source.is_file():
+        diagnostic_display = make_material(f"Original {display_family} display", (.035,.18,.26,1), 0,.60,.5)
         nodes, links = diagnostic_display.node_tree.nodes, diagnostic_display.node_tree.links
         image = nodes.new("ShaderNodeTexImage")
         image.image = bpy.data.images.load(str(display_source), check_existing=True)
@@ -842,6 +843,9 @@ def build(name):
         elif relay_room and kind in {"table", "console"}:
             build_facility_fixture(group, "relay_console", x, y, w, d,
                                    server_housing, partition_cap, console_glass)
+        elif name == "city_interior_blacksite_lab" and kind == "console":
+            build_diagnostic_bench(group, x, y, w, d, partition_cap, steel,
+                                   diagnostic_display or console_glass)
         elif kind in {"table","console"}:
             desktop = box(identifier+" worktop", (x,y,.72), (w*.48,d*.46,.065), worktop)
             desktop.parent = group
