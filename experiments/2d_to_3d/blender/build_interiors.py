@@ -136,10 +136,13 @@ def build(name):
     cafe = name.endswith("_cyber_cafe")
     blacksite = name == "city_interior_blacksite_lab"
     apartment_shelter = name.endswith("_apartment_shelter")
-    if cafe or blacksite or apartment_shelter or ruined_clinic:
+    looted_vault = name.endswith("_looted_vault")
+    if cafe or blacksite or apartment_shelter or ruined_clinic or looted_vault:
         worktop_family = "Blacksite" if blacksite else "shelter" if apartment_shelter else "cafe"
         if ruined_clinic:
             worktop_family = "ruined clinic"
+        if looted_vault:
+            worktop_family = "vault"
         artwork_surface = "surface" if apartment_shelter or ruined_clinic else "worktop"
         illustrated_worktop = make_material(f"Original {worktop_family} {artwork_surface} artwork", (.2,.2,.2,1), 0,.83)
         nodes = illustrated_worktop.node_tree.nodes
@@ -188,7 +191,6 @@ def build(name):
             make_material("Shelter faded teal blanket", (.034,.063,.065,1), 0,.94),
             make_material("Shelter patched brown blanket", (.079,.055,.041,1), 0,.96),
         )
-    looted_vault = name.endswith("_looted_vault")
     collapsed_tunnel = name.endswith("_collapsed_tunnel")
     if collapsed_tunnel:
         slab_top = make_material("Original tunnel slab artwork", (.15,.14,.12,1), 0,.93)
@@ -565,6 +567,9 @@ def build(name):
                     if part.name.startswith(("Shelter kitchen worktop", "Clinic reception worktop",
                                              "Clinic reception return worktop")):
                         project_work_surface(part, part.location.x, part.location.y)
+            if looted_vault and kind == "vault_core":
+                plate = next(part for part in group.children if part.name == "Vault locking plate")
+                project_work_surface(plate, x, y)
             if kind == "clinic_reception":
                 merge_fixture_meshes(group, "Ruined clinic reception")
             if bunker and identifier == "command_console":
@@ -898,6 +903,9 @@ def build(name):
         elif looted_vault and kind == "table":
             build_facility_fixture(group, "vault_looters_table", x, y, w, d,
                                    steel, partition_cap, rail)
+            top = next(part for part in group.children if part.name.startswith("Salvage table worktop"))
+            project_work_surface(top, x, y)
+            merge_fixture_meshes(group, "Vault salvage sorting table")
         elif relay_room and kind in {"table", "console"}:
             build_facility_fixture(group, "relay_console", x, y, w, d,
                                    server_housing, partition_cap, console_glass)

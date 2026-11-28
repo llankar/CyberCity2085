@@ -641,6 +641,12 @@ def test_interior_maps_export_remaining_fixture_groups():
             core = [nodes[index]["name"] for index in groups["Occludable_core"]]
             assert sum(part.startswith("Vault lid hinge barrel") for part in core) == 4
             assert "Vault handwheel raised collar" in core
+            plate = next(nodes[index] for index in groups["Occludable_core"]
+                         if nodes[index]["name"] == "Vault locking plate")
+            assert any(
+                data["materials"][part["material"]]["name"] == "Original vault worktop artwork"
+                for part in data["meshes"][plate["mesh"]]["primitives"]
+            )
             for identifier in ("table_nw", "table_ne", "table_sw", "table_se"):
                 parts = [nodes[index]["name"] for index in groups[f"Occludable_{identifier}"]]
                 assert sum(part.startswith("Vault display cabinet corner guard") for part in parts) == 4

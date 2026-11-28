@@ -642,7 +642,6 @@ def build_facility_fixture(group, kind, x, y, w, d, steel, trim, screen):
         for offset, inset in ((-.29,.15),(-.12,.03),(.24,-.08)):
             part("Discarded vault fitting", offset*length,inset*width,.829,
                  length*.059,width*.076,.036,screen)
-        merge_fixture_meshes(group, "Vault salvage sorting table")
     elif kind == "vault_display":
         part("Vault display cabinet", 0,0,.32,length*.41,width*.39,.32,trim)
         part("Vault display tray", 0,0,.66,length*.44,width*.43,.046,steel)
