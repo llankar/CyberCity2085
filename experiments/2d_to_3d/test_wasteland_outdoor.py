@@ -368,6 +368,11 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 assert "TEXCOORD_0" in top["attributes"]
                 assert sum(nodes[i]["name"].startswith("Basin displaced bank coping")
                            for i in bank["children"]) == 3
+                slab, = [nodes[i] for i in bank["children"]
+                         if nodes[i]["name"].startswith("Basin dislodged slab")]
+                top, = [part for part in data["meshes"][slab["mesh"]]["primitives"]
+                        if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                assert "TEXCOORD_0" in top["attributes"]
             pools = [node for node in nodes if node["name"].startswith("Irradiated basin pool ")]
             assert len(pools) == 4
             assert all("mesh" in pool for pool in pools)

@@ -1036,15 +1036,14 @@ class WastelandOutdoors:
             for side, height in ((-1,.57),(1,.29)):
                 self.concrete_box("Basin broken return wall", (x+bank*w*.14,y+side*d*.39,height*.5),
                                   (w*.29,d*.076,height*.5)).parent = group
-            for wall in group.children:
-                if wall.name.startswith(("Basin surviving bank wall", "Basin broken return wall",
-                                         "Basin displaced bank coping")):
-                    crest = max(wall.data.polygons, key=lambda face: face.normal.z)
-                    self.project_source_top(wall.data, crest, wall.location.x, wall.location.y, 0)
             slab = self.concrete_box("Basin dislodged slab", (x-bank*w*.14,y,.22),
                                      (w*.15,d*.19,.084))
             slab.rotation_euler = (.24,0,bank*.18)
             slab.parent = group
+            if self.surveyed_surface is not None:
+                for stone in group.children:
+                    if stone != foundation:
+                        texture_box_top(stone, self.surveyed_surface, self.gw, self.gh)
         elif (self.ruined_downtown and name.startswith(("wall_", "barrier_", "rubble_"))) or (
             self.scavenger_plaza and name == "wall_e"
         ) or (
