@@ -143,3 +143,9 @@ def test_bridge_deck_and_river_are_separated_in_height(street):
             top, = [part for part in primitives if data["materials"][part["material"]]["name"]
                     == "Original rooftop artwork"]
             assert "TEXCOORD_0" in top["attributes"]
+        if label.endswith(" fascia"):
+            face, = primitives
+            material = data["materials"][face["material"]]
+            assert material["name"] == "Bridge weathered concrete"
+            assert "baseColorTexture" in material["pbrMetallicRoughness"]
+            assert "TEXCOORD_0" in face["attributes"]

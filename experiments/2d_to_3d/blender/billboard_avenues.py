@@ -330,7 +330,7 @@ def build_rooftop_ground(out, floor, grid, canvas, library, water=None, shallow=
 
 
 
-def build_bridge_surfaces(floor, water, retaining, roof, grid, canvas, north, south):
+def build_bridge_surfaces(floor, water, retaining, fascia, roof, grid, canvas, north, south):
     gw, gh = grid
     cw, ch = canvas
     deck_z, river_z = -.025, -1.35
@@ -364,7 +364,15 @@ def build_bridge_surfaces(floor, water, retaining, roof, grid, canvas, north, so
         count = len(bank)
         mesh = bpy.data.meshes.new(label)
         mesh.from_pydata(vertices, [], [(i,i+1,i+1+count,i+count) for i in range(count-1)])
-        mesh.materials.append(retaining)
+        mesh.materials.append(fascia)
+        uv = mesh.uv_layers.new()
+        distances = [0.0]
+        for a, b in zip(vertices[:count-1], vertices[1:count]):
+            distances.append(distances[-1] + (b-a).length)
+        for loop in mesh.loops:
+            index = loop.vertex_index
+            uv.data[loop.index].uv = (distances[index % count]/2.7,
+                                      (vertices[index].z-river_z)/2.7)
         bpy.context.collection.objects.link(bpy.data.objects.new(label,mesh))
         edges = [(point(b,deck_z), point(a,deck_z)) for a,b in zip(bank,bank[1:])]
         build_retaining_coping(label+" coping", edges, retaining, (roof, gw, gh))
@@ -1121,8 +1129,8 @@ def build(name):
                 build_container(group, x+offset if vertical else x, y if vertical else y+offset,
                                 max(w,d), breadth, shipping_skins[(i+index) % len(shipping_skins)],
                                 frame, wall, yaw=math.pi/2 if vertical else 0,
-                                ribbed_roof=industrial or waterfront,
-                                roof_projection=(roof,gw,gh) if industrial or waterfront else None)
+                                ribbed_roof=industrial or waterfront or bridge_access,
+                                roof_projection=(roof,gw,gh) if industrial or waterfront or bridge_access else None)
             continue
         if name.endswith("_industrial_district") and identifier in {"truck_sw", "truck_mid"}:
             asset = "convoy_canvas_truck" if identifier == "truck_sw" else "convoy_reconstructed_cargo"
@@ -1721,7 +1729,8 @@ def build(name):
     elif bridge_access:
         rivers = {row["id"]: row["polygon"] for row in survey["walls"] if row.get("kind") == "water"}
         water = textured_material("Bridge river water", out / "floor.png", .32)
-        build_bridge_surfaces(floor, water, wall, roof, (gw,gh), (cw,ch),
+        fascia = textured_material("Bridge weathered concrete", out / "facade_concrete.png", .83)
+        build_bridge_surfaces(floor, water, wall, fascia, roof, (gw,gh), (cw,ch),
                               rivers["north_river"], rivers["south_river"])
     elif freeway and len(deck_rails) == 2:
         rail_rows = deck_rails["highway_north_rail"], deck_rails["highway_south_rail"]
