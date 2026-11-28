@@ -149,7 +149,7 @@ def build(name):
         artwork = nodes.new("ShaderNodeTexImage")
         artwork.image = bpy.data.images.load(str(MAPS / f"{name}.png"))
         illustrated_worktop.node_tree.links.new(artwork.outputs["Color"], nodes["Principled BSDF"].inputs["Base Color"])
-    def project_work_surface(surface, x, y):
+    def project_work_surface(surface, x, y, transform=None):
         mesh = surface.data
         mesh.materials.append(illustrated_worktop)
         uv = mesh.uv_layers.active
@@ -159,7 +159,10 @@ def build(name):
             face.material_index = 1
             for index in face.loop_indices:
                 vertex = mesh.vertices[mesh.loops[index].vertex_index].co
-                uv.data[index].uv = ((x+vertex.x)/gw+.5, (y+vertex.y)/gh+.5)
+                point = Vector((x+vertex.x, y+vertex.y, vertex.z))
+                if transform is not None:
+                    point = transform @ point
+                uv.data[index].uv = (point.x/gw+.5, point.y/gh+.5)
 
     if blacksite:
         specimen_pod_materials = {
@@ -549,12 +552,13 @@ def build(name):
                   (length*.92,breadth*.92,.38), yaw=yaw, merge=True)
         elif kind == "vault_display":
             angle = {"table_nw": .36, "table_ne": -.36, "table_sw": -.36, "table_se": .36}.get(identifier, 0)
-            if angle:
-                build_facility_fixture(group, kind, x, y, w*.86, d*.67, steel, partition_cap, screen)
-                pivot = Vector((x,y,0))
-                group.matrix_world = Matrix.Translation(pivot) @ Matrix.Rotation(angle,4,"Z") @ Matrix.Translation(-pivot)
-            else:
-                build_facility_fixture(group, kind, x, y, w, d, steel, partition_cap, screen)
+            width, depth = (w*.86, d*.67) if angle else (w, d)
+            build_facility_fixture(group, kind, x, y, width, depth, steel, partition_cap, screen)
+            pivot = Vector((x,y,0))
+            rotation = Matrix.Translation(pivot) @ Matrix.Rotation(angle,4,"Z") @ Matrix.Translation(-pivot)
+            group.matrix_world = rotation
+            tray = next(part for part in group.children if part.name.startswith("Vault display tray"))
+            project_work_surface(tray, x, y, rotation)
         elif relay_room and kind == "data_core":
             build_facility_fixture(group, "relay_core", x, y, w, d, server_housing, partition_cap, console_glass)
         elif kind in {"meeting_table", "inspection_pit", "spare_tires", "command_console", "command_wall", "command_table", "vault_core", "clinic_reception", "shelter_kitchen", "records_desk", "data_core"}:
