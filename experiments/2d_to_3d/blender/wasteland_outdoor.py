@@ -75,8 +75,13 @@ class WastelandOutdoors:
                         box("Cargo hatch end coaming",
                             (length*(offset+side*.066),0,.43),
                             (length*.012,width*.224,.09),self.steel,.016).parent = hull
-                    box("Exposed cargo hold floor", (length*offset,0,.347),
-                        (length*.055,width*.220,.012),self.dark,.008).parent = hull
+                    along = length*offset
+                    floor = box("Exposed cargo hold floor", (along,0,.347),
+                                (length*.055,width*.220,.012),self.dark,.008)
+                    floor.parent = hull
+                    top = max(floor.data.polygons, key=lambda face: face.normal.z)
+                    self.project_source_top(floor.data, top, center_x+along*math.cos(yaw),
+                                            center_y+along*math.sin(yaw), yaw)
             else:
                 for side in (-1, 1):
                     box("Basin wreck inner deck stringer", (-length*.06,side*width*.22,.389),

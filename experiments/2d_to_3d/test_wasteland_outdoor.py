@@ -434,6 +434,12 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                     assert sum(part.startswith("Cargo hatch longitudinal coaming") for part in parts) == 6
                     assert sum(part.startswith("Cargo hatch end coaming") for part in parts) == 6
                     assert sum(part.startswith("Exposed cargo hold floor") for part in parts) == 3
+                    for index in wreck["children"]:
+                        floor = nodes[index]
+                        if floor["name"].startswith("Exposed cargo hold floor"):
+                            top, = [part for part in data["meshes"][floor["mesh"]]["primitives"]
+                                    if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                            assert "TEXCOORD_0" in top["attributes"]
                 else:
                     assert sum(part.startswith("Basin wreck inner deck stringer") for part in parts) == 2
                     assert sum(part.startswith("Basin wreck buckled deck plate") for part in parts) == 2
