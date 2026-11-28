@@ -336,8 +336,10 @@ def build_freeway_deck(floor, wall, frame, grid, canvas, rail_rows):
     pavement("South avenue pavement", south-recess, -gh/2, road_level)
     pavement("North under-deck strip", north+recess, north, street_level)
     pavement("South under-deck strip", south, south-recess, street_level)
-    box("Freeway structural slab", (0,(north+south)/2,-.295),
-        (gw/2,(north-south)/2,.27), wall,.035)
+    # Keep the structural slab below the textured roadway while retaining
+    # the bottom elevation at the transverse pier caps.
+    box("Freeway structural slab", (0,(north+south)/2,-.3075),
+        (gw/2,(north-south)/2,.2575), wall,.035)
     # Carry the deck load across the paired bearings at each pier station.
     for index in range(8):
         x = ((index+.5)/8-.5)*gw
