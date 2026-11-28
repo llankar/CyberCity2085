@@ -138,7 +138,7 @@ def textured_material(name, image, roughness):
     return material
 
 
-def build_retaining_coping(label, edges, material):
+def build_retaining_coping(label, edges, material, projection=None):
     edge_normals = {}
     for a,b in edges:
         edge = Vector(b)-Vector(a)
@@ -153,8 +153,10 @@ def build_retaining_coping(label, edges, material):
         inner = outer-offset
         starts[point] = len(cap_vertices)
         cap_vertices.extend((outer, inner, outer+Vector((0,0,.078)), inner+Vector((0,0,.078))))
+    cap_tops = []
     for start,end in edges:
         a,b = starts[tuple(start)], starts[tuple(end)]
+        cap_tops.append(len(cap_faces)+2)
         cap_faces.extend(((a,b,b+2,a+2), (a+1,a+3,b+3,b+1), (a+2,b+2,b+3,a+3)))
         if len(edge_normals[tuple(start)]) == 1:
             cap_faces.append((a,a+2,a+3,a+1))
@@ -163,6 +165,16 @@ def build_retaining_coping(label, edges, material):
     cap = bpy.data.meshes.new(label)
     cap.from_pydata(cap_vertices, [], cap_faces)
     cap.materials.append(material)
+    if projection is not None:
+        artwork, gw, gh = projection
+        cap.materials.append(artwork)
+        uv = cap.uv_layers.new()
+        for face_index in cap_tops:
+            face = cap.polygons[face_index]
+            face.material_index = 1
+            for index in face.loop_indices:
+                point = cap.vertices[cap.loops[index].vertex_index].co
+                uv.data[index].uv = (point.x/gw+.5, point.y/gh+.5)
     bpy.context.collection.objects.link(bpy.data.objects.new(cap.name, cap))
 
 
@@ -318,7 +330,7 @@ def build_rooftop_ground(out, floor, grid, canvas, library, water=None, shallow=
 
 
 
-def build_bridge_surfaces(floor, water, retaining, grid, canvas, north, south):
+def build_bridge_surfaces(floor, water, retaining, roof, grid, canvas, north, south):
     gw, gh = grid
     cw, ch = canvas
     deck_z, river_z = -.025, -1.35
@@ -355,7 +367,7 @@ def build_bridge_surfaces(floor, water, retaining, grid, canvas, north, south):
         mesh.materials.append(retaining)
         bpy.context.collection.objects.link(bpy.data.objects.new(label,mesh))
         edges = [(point(b,deck_z), point(a,deck_z)) for a,b in zip(bank,bank[1:])]
-        build_retaining_coping(label+" coping", edges, retaining)
+        build_retaining_coping(label+" coping", edges, retaining, (roof, gw, gh))
         # The longest bank stretch along the water is the bridge edge.
         start, end = max(zip(bank, bank[1:]), key=lambda edge: math.dist(*edge))
         a, b = point(start, deck_z), point(end, deck_z)
@@ -1125,7 +1137,7 @@ def build(name):
             height = 1.68 if shelter else 1.27
             cover = box(identifier + " roof", (x,y,height), (w*.48,d*.47,.065), frame)
             cover.parent = group
-            if transit_interchange:
+            if transit_interchange or bridge_access:
                 texture_box_top(cover, roof, gw, gh)
             if shelter:
                 for sx in (-1,1):
@@ -1269,7 +1281,7 @@ def build(name):
             for label, position, half_size, material in parts:
                 part = box(f"{identifier} {label}", position, half_size, material)
                 part.parent = group
-                if label == "hood" and is_kiosk and (civic or transit_interchange or name in {
+                if label == "hood" and is_kiosk and (civic or transit_interchange or bridge_access or name in {
                     "city_exterior_downtown_intersection", "city_exterior_corporate_plaza",
                 }):
                     texture_box_top(part, roof, gw, gh, placement)
@@ -1709,7 +1721,8 @@ def build(name):
     elif bridge_access:
         rivers = {row["id"]: row["polygon"] for row in survey["walls"] if row.get("kind") == "water"}
         water = textured_material("Bridge river water", out / "floor.png", .32)
-        build_bridge_surfaces(floor, water, wall, (gw,gh), (cw,ch), rivers["north_river"], rivers["south_river"])
+        build_bridge_surfaces(floor, water, wall, roof, (gw,gh), (cw,ch),
+                              rivers["north_river"], rivers["south_river"])
     elif freeway and len(deck_rails) == 2:
         rail_rows = deck_rails["highway_north_rail"], deck_rails["highway_south_rail"]
         build_freeway_deck(floor, wall, frame, (gw,gh), (cw,ch), rail_rows)

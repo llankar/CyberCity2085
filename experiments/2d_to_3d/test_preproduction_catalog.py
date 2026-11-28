@@ -116,8 +116,9 @@ def test_freeway_feeder_ramps_have_closed_decks():
         assert shell_indices == 3*top_triangles + 6*(top_triangles+2), label
 
 
-def test_bridge_deck_and_river_are_separated_in_height():
-    model = catalogue_environment("cybercity_street_14_bridge_access")
+@pytest.mark.parametrize("street", ("14", "15"))
+def test_bridge_deck_and_river_are_separated_in_height(street):
+    model = catalogue_environment(f"cybercity_street_{street}_bridge_access")
     if not model.is_file():
         pytest.skip("Local bridge export is unavailable")
     with model.open("rb") as stream:
@@ -134,6 +135,11 @@ def test_bridge_deck_and_river_are_separated_in_height():
         ("South bridge fascia coping", -.037, .041),
     ):
         node = next(node for node in data["nodes"] if node["name"] == label)
-        primitive, = data["meshes"][node["mesh"]]["primitives"]
-        bounds = data["accessors"][primitive["attributes"]["POSITION"]]
-        assert (bounds["min"][1], bounds["max"][1]) == pytest.approx((low, high))
+        primitives = data["meshes"][node["mesh"]]["primitives"]
+        bounds = [data["accessors"][part["attributes"]["POSITION"]] for part in primitives]
+        assert (min(bound["min"][1] for bound in bounds),
+                max(bound["max"][1] for bound in bounds)) == pytest.approx((low, high))
+        if label.endswith(" coping"):
+            top, = [part for part in primitives if data["materials"][part["material"]]["name"]
+                    == "Original rooftop artwork"]
+            assert "TEXCOORD_0" in top["attributes"]
