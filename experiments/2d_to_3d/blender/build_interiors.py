@@ -140,7 +140,8 @@ def build(name):
     bunker = name.endswith("_bunker_command_post")
     depot = name.endswith("_maintenance_depot")
     relay_room = name.endswith("_data_relay_room")
-    if cafe or blacksite or apartment_shelter or ruined_clinic or looted_vault or bunker or depot or relay_room:
+    detention = name.endswith("_detention_block")
+    if cafe or blacksite or apartment_shelter or ruined_clinic or looted_vault or bunker or depot or relay_room or detention:
         worktop_family = "Blacksite" if blacksite else "shelter" if apartment_shelter else "cafe"
         if ruined_clinic:
             worktop_family = "ruined clinic"
@@ -152,6 +153,8 @@ def build(name):
             worktop_family = "maintenance depot"
         if relay_room:
             worktop_family = "relay room"
+        if detention:
+            worktop_family = "detention block"
         artwork_surface = "surface" if apartment_shelter or ruined_clinic else "worktop"
         illustrated_worktop = make_material(f"Original {worktop_family} {artwork_surface} artwork", (.2,.2,.2,1), 0,.83)
         nodes = illustrated_worktop.node_tree.nodes
@@ -561,7 +564,7 @@ def build(name):
         elif kind in {"workbench", "drums", "service_valve"}:
             build_industrial_fixture(group, kind, x, y, w, d, steel, partition_cap, rail,
                                      depot=depot)
-            if depot and kind == "workbench":
+            if (depot or detention) and kind == "workbench":
                 top = next(part for part in group.children if part.name.startswith("Workbench steel top"))
                 project_work_surface(top, top.location.x, top.location.y)
         elif kind == "floor_grate":
@@ -959,7 +962,7 @@ def build(name):
             desk_finish = bunker_furniture if bunker else worktop
             desktop = box(identifier+" worktop", (x,y,.72), (w*.48,d*.46,.065), desk_finish)
             desktop.parent = group
-            if cafe or blacksite or bunker:
+            if cafe or blacksite or bunker or detention:
                 project_work_surface(desktop, x, y)
             if blacksite:
                 for side in (-1, 1):

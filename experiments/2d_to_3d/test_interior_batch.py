@@ -637,6 +637,18 @@ def test_interior_maps_export_remaining_fixture_groups():
                     top = max(data["accessors"][part["attributes"]["POSITION"]]["max"][1]
                               for part in primitives)
                     assert top + fixture.get("translation", [0, 0, 0])[1] > .90, identifier
+        if name.endswith("_detention_block"):
+            _, selected = fixtures(name)
+            for identifier, kind in selected.items():
+                if kind not in {"table", "workbench"}:
+                    continue
+                label = "Workbench steel top" if kind == "workbench" else f"{identifier} worktop"
+                top = next(nodes[index] for index in groups[f"Occludable_{identifier}"]
+                           if nodes[index]["name"].startswith(label))
+                assert any(
+                    data["materials"][part["material"]]["name"] == "Original detention block worktop artwork"
+                    for part in data["meshes"][top["mesh"]]["primitives"]
+                ), identifier
         if name.endswith("_bunker_command_post"):
             for identifier in ("west_crates", "east_crates", "south_crates_w", "south_crates_e"):
                 index, = groups[f"Occludable_{identifier}"]
