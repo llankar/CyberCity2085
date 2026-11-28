@@ -405,6 +405,15 @@ def test_showcase_clinic_and_blacksite_cover_all_surveyed_fixtures():
                 assert top + bed["translation"][1] > .76
         fixture = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
         assert required_parts <= {nodes[index]["name"] for index in fixture["children"]}
+        if identifier == "central_chamber":
+            chamber_parts = [nodes[index] for index in fixture["children"]]
+            assert sum(part["name"].startswith("Containment status strip")
+                       for part in chamber_parts) == 10
+            tray = next(part for part in chamber_parts if part["name"] == "Containment specimen tray")
+            assert any(
+                data["materials"][part["material"]]["name"] == "Original Blacksite worktop artwork"
+                for part in data["meshes"][tray["mesh"]]["primitives"]
+            )
         if identifier == "northeast_scanner":
             assert all(nodes[index]["name"] != "Scanner chassis" for index in fixture["children"])
 

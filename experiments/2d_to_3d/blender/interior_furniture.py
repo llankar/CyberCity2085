@@ -115,17 +115,22 @@ def build_rack(group, x, y, w, d, steel, beam, *, records=False):
 
 def build_containment_chamber(group, x, y, w, d, steel, trim, screen):
     box("Containment footprint deck", (x, y, .075), (w*.50, d*.50, .075), steel).parent = group
-    box("Containment specimen tray", (x, y, .27), (w*.28, d*.37, .12), trim).parent = group
+    tray = box("Containment specimen tray", (x, y, .453), (w*.225, d*.355, .10), trim)
+    tray.parent = group
     for side in (-1, 1):
         edge = x + side*w*.34
         box("Containment drive housing", (edge, y, .38), (w*.14, d*.44, .26), steel).parent = group
-        box("Containment light rail", (x+side*w*.215, y, .49),
+        box("Containment light rail", (x+side*w*.239, y, .575),
             (.025, d*.35, .028), screen).parent = group
+        for offset in (-.31, -.155, 0, .155, .31):
+            box("Containment status strip", (edge, y+offset*d, .65),
+                (w*.033, d*.025, .012), screen, .006).parent = group
         for offset in (-.31, 0, .31):
             box("Containment clamp", (edge, y+offset*d, .67),
                 (w*.11, d*.077, .043), trim).parent = group
         box("Containment end bulkhead", (x, y+side*d*.396, .40),
             (w*.20, d*.055, .17), steel).parent = group
+    return tray
 
 
 def build_medical_scanner(group, x, y, w, d, enamel, trim, screen):

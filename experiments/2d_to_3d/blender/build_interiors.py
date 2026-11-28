@@ -142,6 +142,18 @@ def build(name):
         artwork = nodes.new("ShaderNodeTexImage")
         artwork.image = bpy.data.images.load(str(MAPS / f"{name}.png"))
         illustrated_worktop.node_tree.links.new(artwork.outputs["Color"], nodes["Principled BSDF"].inputs["Base Color"])
+    def project_work_surface(surface, x, y):
+        mesh = surface.data
+        mesh.materials.append(illustrated_worktop)
+        uv = mesh.uv_layers.active
+        for face in mesh.polygons:
+            if face.normal.z < .9:
+                continue
+            face.material_index = 1
+            for index in face.loop_indices:
+                vertex = mesh.vertices[mesh.loops[index].vertex_index].co
+                uv.data[index].uv = ((x+vertex.x)/gw+.5, (y+vertex.y)/gh+.5)
+
     console_glass = make_material("Console low-light display", (.018,.17,.22,1), .12,.40, .18)
     screen = make_material("Terminal display", (.035,.52,.67,1), .08,.32)
     shader = screen.node_tree.nodes["Principled BSDF"]
@@ -442,7 +454,8 @@ def build(name):
         yaw = math.pi/2 if vertical else 0
         if name == "city_interior_blacksite_lab" and identifier == "central_chamber":
             wall_finish = bpy.data.materials["Wall269 worn steel PBR"]
-            build_containment_chamber(group, x, y, w, d, wall_finish, partition_cap, screen)
+            tray = build_containment_chamber(group, x, y, w, d, wall_finish, partition_cap, screen)
+            project_work_surface(tray, x, y)
         elif name == "city_interior_medical_clinic" and identifier == "northeast_scanner":
             scanner_enamel = make_material("Scanner blue steel enamel", (.16,.22,.29,1), .48,.46)
             scanner_glass = make_material("Scanner cyan glass", (.014,.24,.33,1), .12,.33)
@@ -852,16 +865,7 @@ def build(name):
             desktop = box(identifier+" worktop", (x,y,.72), (w*.48,d*.46,.065), worktop)
             desktop.parent = group
             if cafe or blacksite:
-                mesh = desktop.data
-                mesh.materials.append(illustrated_worktop)
-                uv = mesh.uv_layers.active
-                for face in mesh.polygons:
-                    if face.normal.z < .9:
-                        continue
-                    face.material_index = 1
-                    for index in face.loop_indices:
-                        vertex = mesh.vertices[mesh.loops[index].vertex_index].co
-                        uv.data[index].uv = ((x+vertex.x)/gw+.5, (y+vertex.y)/gh+.5)
+                project_work_surface(desktop, x, y)
             if blacksite:
                 for side in (-1, 1):
                     box(identifier+" steel edge",
