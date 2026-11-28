@@ -652,6 +652,12 @@ def test_collapsed_span_export_includes_textured_fracture_faces(variant):
     assert len(guardrail_groups) == 4
     for group in guardrail_groups:
         assert all(" sloped guardrail" in nodes[index]["name"] for index in group["children"])
+        for index in group["children"]:
+            rail = nodes[index]
+            assert rail["translation"][1] == pytest.approx(-.025)
+            cap, = [part for part in data["meshes"][rail["mesh"]]["primitives"]
+                    if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+            assert "TEXCOORD_0" in cap["attributes"]
     for quadrant in ("nw", "ne", "sw", "se"):
         for suffix, part in (("inner_ruin", "Fallen retaining slab"),
                              ("ruin", "Surviving corner pier")):
