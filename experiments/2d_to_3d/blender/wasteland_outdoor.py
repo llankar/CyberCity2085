@@ -881,6 +881,10 @@ class WastelandOutdoors:
                                       (w*.065,d*.20,height/2)).parent = group
                 self.concrete_box("Station planter rim", (x,y+side*d*.40,.27),
                                   (w*.36,d*.065,.17)).parent = group
+            for rim in group.children:
+                if rim.name.startswith("Station planter rim"):
+                    top = max(rim.data.polygons, key=lambda face: face.normal.z)
+                    self.project_source_top(rim.data, top, rim.location.x, rim.location.y, 0)
             for dx,dy in ((-.20,.12), (.06,-.22), (.24,.19)):
                 fragment = self.concrete_box("Station planter rubble", (x+w*dx,y+d*dy,.19),
                                              (w*.095,d*.085,.07))
