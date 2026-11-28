@@ -553,6 +553,8 @@ class WastelandOutdoors:
             for material in (self.stone, self.aggregate, self.seam):
                 mesh.materials.append(material)
             mesh.polygons[1].material_index = 2 if broken_deck else 1
+            if self.trainyard and name in {"south_crane_w", "south_crane_e"}:
+                self.project_source_top(mesh, mesh.polygons[1], 0, 0, 0)
             if self.flooded_square and name.startswith("planter_"):
                 mesh.materials.append(self.planter_silt)
                 mesh.polygons[1].material_index = 3
