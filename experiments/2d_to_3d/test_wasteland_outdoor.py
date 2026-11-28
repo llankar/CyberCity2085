@@ -583,7 +583,13 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                                   if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
                         assert "TEXCOORD_0" in crest["attributes"]
                         assert data["accessors"][crest["indices"]]["count"] == vertices
-                    assert sum(part.startswith("Scavenger fallen floor panel") for part in parts) == 2
+                    panels = [nodes[i] for i in ruin["children"]
+                              if nodes[i]["name"].startswith("Scavenger fallen floor panel")]
+                    assert len(panels) == 2
+                    for panel in panels:
+                        top, = [part for part in data["meshes"][panel["mesh"]]["primitives"]
+                                if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                        assert "TEXCOORD_0" in top["attributes"]
             wreck = next(node for node in nodes if node["name"] == "Occludable_wreck_se")
             assert "rotation" in wreck
             wreck_parts = [nodes[i] for i in wreck["children"]]

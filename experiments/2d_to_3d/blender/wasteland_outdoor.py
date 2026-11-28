@@ -1473,6 +1473,8 @@ class WastelandOutdoors:
                                      (width*.26,depth*.13,.085))
             slab.rotation_euler.y = outside*tilt
             slab.parent = group
+            top = max(slab.data.polygons, key=lambda face: face.normal.z)
+            self.project_source_top(slab.data, top, slab.location.x, slab.location.y, 0)
         box("Scavenger exposed floor beam", (x+outside*width*.32,y,1.36),
             (.055,depth*.38,.073), self.steel,.02).parent = group
 
