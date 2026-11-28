@@ -127,6 +127,8 @@ def test_bridge_deck_and_river_are_separated_in_height():
         ("South river surface", -1.35, -1.35),
         ("North bridge fascia", -1.35, -.025),
         ("South bridge fascia", -1.35, -.025),
+        ("North bridge fascia coping", -.037, .041),
+        ("South bridge fascia coping", -.037, .041),
     ):
         node = next(node for node in data["nodes"] if node["name"] == label)
         primitive, = data["meshes"][node["mesh"]]["primitives"]

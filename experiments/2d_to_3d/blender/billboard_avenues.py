@@ -127,6 +127,34 @@ def textured_material(name, image, roughness):
     return material
 
 
+def build_retaining_coping(label, edges, material):
+    edge_normals = {}
+    for a,b in edges:
+        edge = Vector(b)-Vector(a)
+        normal = Vector((edge.y,-edge.x,0)).normalized()
+        for point in (a,b):
+            edge_normals.setdefault(tuple(point), []).append(normal)
+    cap_vertices, cap_faces, starts = [], [], {}
+    for point, normals in edge_normals.items():
+        outward = sum(normals, Vector((0,0,0))).normalized()
+        offset = outward*(.15/max(.45,outward.dot(normals[0])))
+        outer = Vector(point) + Vector((0,0,-.012))
+        inner = outer-offset
+        starts[point] = len(cap_vertices)
+        cap_vertices.extend((outer, inner, outer+Vector((0,0,.078)), inner+Vector((0,0,.078))))
+    for start,end in edges:
+        a,b = starts[tuple(start)], starts[tuple(end)]
+        cap_faces.extend(((a,b,b+2,a+2), (a+1,a+3,b+3,b+1), (a+2,b+2,b+3,a+3)))
+        if len(edge_normals[tuple(start)]) == 1:
+            cap_faces.append((a,a+2,a+3,a+1))
+        if len(edge_normals[tuple(end)]) == 1:
+            cap_faces.append((b,b+1,b+3,b+2))
+    cap = bpy.data.meshes.new(label)
+    cap.from_pydata(cap_vertices, [], cap_faces)
+    cap.materials.append(material)
+    bpy.context.collection.objects.link(bpy.data.objects.new(cap.name, cap))
+
+
 def build_rooftop_ground(out, floor, grid, canvas, library, water=None, shallow=False):
     terrain = json.loads((out / "rooftop_terrain.json").read_text())
     gw,gh = grid
@@ -204,32 +232,8 @@ def build_rooftop_ground(out, floor, grid, canvas, library, water=None, shallow=
     facade = bpy.data.objects.new("Canyon facade details", None)
     bpy.context.collection.objects.link(facade)
     rail = make_material("Facade floor divisions", (.027,.039,.050,1), .51,.57)
-    # Finish the exposed deck edge with a joined cap inside the deck line.
-    edge_normals = {}
-    for a,b in terrain["edges"]:
-        edge = Vector(vertex(b,0))-Vector(vertex(a,0))
-        normal = Vector((edge.y,-edge.x,0)).normalized()
-        for point in (a,b):
-            edge_normals.setdefault(tuple(point), []).append(normal)
-    cap_vertices, cap_faces, starts = [], [], {}
-    for point, normals in edge_normals.items():
-        outward = sum(normals, Vector((0,0,0))).normalized()
-        offset = outward*(.15/max(.45,outward.dot(normals[0])))
-        outer = Vector(vertex(point,deck_z-.012))
-        inner = outer-offset
-        starts[point] = len(cap_vertices)
-        cap_vertices.extend((outer, inner, outer+Vector((0,0,.078)), inner+Vector((0,0,.078))))
-    for start,end in terrain["edges"]:
-        a,b = starts[tuple(start)], starts[tuple(end)]
-        cap_faces.extend(((a,b,b+2,a+2), (a+1,a+3,b+3,b+1), (a+2,b+2,b+3,a+3)))
-        if len(edge_normals[tuple(start)]) == 1:
-            cap_faces.append((a,a+2,a+3,a+1))
-        if len(edge_normals[tuple(end)]) == 1:
-            cap_faces.append((b,b+1,b+3,b+2))
-    cap = bpy.data.meshes.new("Rooftop retaining wall coping")
-    cap.from_pydata(cap_vertices, [], cap_faces)
-    cap.materials.append(rail)
-    bpy.context.collection.objects.link(bpy.data.objects.new(cap.name, cap))
+    edges = [(vertex(a,deck_z), vertex(b,deck_z)) for a,b in terrain["edges"]]
+    build_retaining_coping("Rooftop retaining wall coping", edges, rail)
     window_asset = library / "urban_facade280/window.glb"
     for a,b in terrain["edges"]:
         ax,ay,_ = vertex(a,0)
@@ -293,6 +297,8 @@ def build_bridge_surfaces(floor, water, retaining, grid, canvas, north, south):
         mesh.from_pydata(vertices, [], [(i,i+1,i+1+count,i+count) for i in range(count-1)])
         mesh.materials.append(retaining)
         bpy.context.collection.objects.link(bpy.data.objects.new(label,mesh))
+        edges = [(point(b,deck_z), point(a,deck_z)) for a,b in zip(bank,bank[1:])]
+        build_retaining_coping(label+" coping", edges, retaining)
         # The longest bank stretch along the water is the bridge edge.
         start, end = max(zip(bank, bank[1:]), key=lambda edge: math.dist(*edge))
         a, b = point(start, deck_z), point(end, deck_z)
@@ -342,6 +348,9 @@ def build_freeway_deck(floor, wall, frame, grid, canvas, rail_rows):
             (gw/2,.10,.16), frame,.02)
         box("Freeway lower retaining wall", (0,edge+side*recess,-.90),
             (gw/2,.035,.88), wall,.02)
+        build_retaining_coping("Freeway lower retaining coping",
+                               [((-side*gw/2,edge+side*(recess-.035),road_level),
+                                 (side*gw/2,edge+side*(recess-.035),road_level))], frame)
         for i in range(8):
             x = ((i+.5)/8-.5)*gw
             box("Freeway pier footing", (x,edge+side*.12,-1.66),

@@ -253,6 +253,7 @@ def test_freeway_rails_follow_survey_segments(variant):
         size = struct.unpack("<4sIII4s", glb.read(20))[3]
         data = json.loads(glb.read(size))
     nodes = data["nodes"]
+    assert sum(node["name"].startswith("Freeway lower retaining coping") for node in nodes) == 2
     roots = {node["name"]: node["children"] for node in nodes if node.get("children")}
     maps = Path(__file__).resolve().parents[2] / "assets/maps"
     survey = json.loads((maps / f"{name}.wall-traces.json").read_text())
