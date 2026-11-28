@@ -234,7 +234,7 @@ def main():
     if (args.map in {"city_district_tech_market", "city_district_civic_center", "city_district_riot_square",
                      "city_district_holo_square"}
             or args.map.endswith(("_civic_plaza", "_industrial_district", "_freight_yard",
-                                  "_waterfront_docks", "_bridge_access"))):
+                                  "_waterfront_docks", "_bridge_access", "_neon_market_alley"))):
         with Image.open(LAB / "sources/environment169/concrete_wall_001/diff.jpg") as concrete:
             ImageOps.colorize(concrete.convert("L"), "#151f27", "#667685").save(out / "facade_concrete.png")
     if args.surface_detail:

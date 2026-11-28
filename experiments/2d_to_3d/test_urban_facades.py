@@ -258,8 +258,8 @@ def test_lateral_facade_bands_keep_building_occlusion(name):
     parapets = {index for index, node in enumerate(nodes) if " roof parapet" in node["name"]}
     assert parapets and parapets <= grouped
     for index in parapets:
-        primitive, = data["meshes"][nodes[index]["mesh"]]["primitives"]
-        assert data["accessors"][primitive["indices"]]["count"] == 96
+        primitives = data["meshes"][nodes[index]["mesh"]]["primitives"]
+        assert sum(data["accessors"][part["indices"]]["count"] for part in primitives) == 96
     for root in (node for node in nodes if node["name"].startswith("Occludable_")):
         assert len(parapets.intersection(root.get("children", []))) <= 1
     fans = {index for index, node in enumerate(nodes) if " surveyed roof HVAC" in node["name"]}
