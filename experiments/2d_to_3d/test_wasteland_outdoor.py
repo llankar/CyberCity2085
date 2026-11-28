@@ -489,7 +489,11 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                     ruin = by_name[f"Occludable_{row['id']}"]
                     parts = [nodes[i]["name"] for i in ruin["children"]]
                     assert sum(part.startswith("Flooded ruin blue plinth panel") for part in parts) == 3
-                    assert any(part.startswith("Flooded ruin fallen upper floor") for part in parts)
+                    slab = next(nodes[i] for i in ruin["children"]
+                                if nodes[i]["name"].startswith("Flooded ruin fallen upper floor"))
+                    cap, = [part for part in data["meshes"][slab["mesh"]]["primitives"]
+                            if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                    assert "TEXCOORD_0" in cap["attributes"]
                     assert sum(part.startswith("Flooded ruin fallen column") for part in parts) == 1
                     assert sum(part.startswith("Flooded ruin interior rubble") for part in parts) == 3
                 if row["id"].startswith("planter_"):

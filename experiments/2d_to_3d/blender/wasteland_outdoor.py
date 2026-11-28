@@ -1377,6 +1377,8 @@ class WastelandOutdoors:
                                   (width*.23,depth*.20,.09))
         floor.rotation_euler.y = street*.28
         floor.parent = group
+        cap = max(floor.data.polygons, key=lambda face: face.normal.z)
+        self.project_source_top(floor.data, cap, floor.location.x, floor.location.y, 0)
         for offset_x, offset_y, size, tilt in (
             (.18,.08,.11,.31), (.34,-.15,.075,-.24), (.06,.24,.065,-.42),
         ):
