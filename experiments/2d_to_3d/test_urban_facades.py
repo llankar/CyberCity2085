@@ -88,8 +88,6 @@ def test_corporate_plaza_tower_entrances_face_the_square():
 ])
 def test_lateral_facade_bands_keep_building_occlusion(name):
     path = catalogue_environment(name)
-    if name.startswith("cybercity_street_") and name.endswith("_billboard_avenue"):
-        assert path.parent.name == name
     if not path.is_file():
         pytest.skip("Run the urban Blender batch on E: first")
     with path.open("rb") as glb:

@@ -55,6 +55,9 @@ def test_identical_map_variants_share_visual_assets():
         base_survey = json.loads((maps / f"{original}.wall-traces.json").read_text())
         assert survey["walls"] == base_survey["walls"], variant
         assert survey["canvas_size"] == base_survey["canvas_size"], variant
+        variant_grid = json.loads((maps / f"{variant}.walls.json").read_text())["grid"]
+        original_grid = json.loads((maps / f"{original}.walls.json").read_text())["grid"]
+        assert variant_grid == original_grid, variant
         assert (maps / f"{variant}.png").read_bytes() == (maps / f"{original}.png").read_bytes(), variant
         assert catalogue[variant] != catalogue[original], variant
         folders = [re.search(r'^review_folder = "([^"]+)"$', (godot / catalogue[name]).read_text(),
