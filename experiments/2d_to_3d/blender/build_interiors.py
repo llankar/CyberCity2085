@@ -172,9 +172,9 @@ def build(name):
         artwork = nodes.new("ShaderNodeTexImage")
         artwork.image = bpy.data.images.load(str(MAPS / f"{name}.png"))
         illustrated_worktop.node_tree.links.new(artwork.outputs["Color"], nodes["Principled BSDF"].inputs["Base Color"])
-    def project_work_surface(surface, x, y, transform=None):
+    def project_work_surface(surface, x, y, transform=None, *, material=None):
         mesh = surface.data
-        mesh.materials.append(illustrated_worktop)
+        mesh.materials.append(illustrated_worktop if material is None else material)
         uv = mesh.uv_layers.active
         for face in mesh.polygons:
             if face.normal.z < .9:
@@ -194,6 +194,12 @@ def build(name):
             "Lab cyan instrumentation": make_material(
                 "Blacksite teal specimen instrumentation", (.015,.62,.38,1), .3,.24, 1.4),
         }
+    if penthouse:
+        illustrated_water = illustrated_worktop.copy()
+        illustrated_water.name = "Original penthouse fountain water"
+        water_shader = illustrated_water.node_tree.nodes["Principled BSDF"]
+        water_shader.inputs["Roughness"].default_value = .32
+
     if command_interior:
         command_wall_display = make_material("Original command wall display", (.02,.08,.12,1), 0,.55,.32)
         nodes = command_wall_display.node_tree.nodes
@@ -899,7 +905,10 @@ def build(name):
         elif kind == "fountain":
             water = make_material("Atrium blue water", (.013,.12,.19,1), .20,.25,.10)
             box(identifier+" stone plinth", (x,y,.135), (w*.49,d*.49,.135), partition_cap).parent = group
-            box(identifier+" inset water", (x,y,.282), (w*.406,d*.406,.015), water,.01).parent = group
+            surface = box(identifier+" inset water", (x,y,.282), (w*.406,d*.406,.015), water,.01)
+            surface.parent = group
+            if penthouse:
+                project_work_surface(surface, x, y, material=illustrated_water)
             for side in (-1,1):
                 box(identifier+" long coping", (x+side*w*.455,y,.327),
                     (w*.042,d*.49,.054), rail,.014).parent = group
