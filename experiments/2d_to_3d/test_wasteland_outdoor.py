@@ -129,6 +129,11 @@ def test_freight_yard_has_four_complete_rail_profiles():
     assert "baseColorTexture" in concrete["pbrMetallicRoughness"]
     assert "normalTexture" in concrete
     nodes = gltf["nodes"]
+    for name in ("west_wall", "east_wall", "south_wall"):
+        cap = next(node for node in nodes if node["name"] == f"{name} coping")
+        top, = [part for part in gltf["meshes"][cap["mesh"]]["primitives"]
+                if gltf["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+        assert "TEXCOORD_0" in top["attributes"]
     cladding = [node for node in nodes if " freight cladding inset" in node["name"]]
     trays = [node for node in nodes if " freight cable tray" in node["name"]
              and " clamp" not in node["name"]]

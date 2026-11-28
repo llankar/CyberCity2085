@@ -925,7 +925,15 @@ def build(name):
                     box("Freight perimeter buttress", center, size, frame,.019).parent = group
             else:
                 box(identifier, (x,y,.7), (w/2,d/2,.7), wall).parent = group
-            box(identifier + " coping", (x,y,1.4), (w/2,d/2,.055), frame).parent = group
+            cap = box(identifier + " coping", (x,y,1.4), (w/2,d/2,.055), frame)
+            cap.parent = group
+            mesh = cap.data
+            mesh.materials.append(roof)
+            top = max(mesh.polygons, key=lambda face: face.normal.z)
+            top.material_index = 1
+            for index in top.loop_indices:
+                point = mesh.vertices[mesh.loops[index].vertex_index].co
+                mesh.uv_layers.active.data[index].uv = ((x+point.x)/gw+.5, (y+point.y)/gh+.5)
             continue
         if name.endswith("_industrial_district") and identifier in {"central_w_machine", "central_e_machine"}:
             box(identifier+" skid", (x,y,.115), (w*.48,d*.48,.115), frame,.022).parent = group
