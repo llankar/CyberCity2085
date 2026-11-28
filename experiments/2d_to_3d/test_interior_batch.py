@@ -567,6 +567,12 @@ def test_interior_maps_export_remaining_fixture_groups():
                                if nodes[index]["name"].startswith(component))
                 primitives = data["meshes"][fixture["mesh"]]["primitives"]
                 assert len({primitive["material"] for primitive in primitives}) == 3
+                if (OUTPUT / "clinic_display_source.png").is_file():
+                    materials = [data["materials"][part["material"]] for part in primitives]
+                    display = next(material for material in materials
+                                   if material["name"] == "Original clinic display")
+                    assert "baseColorTexture" in display["pbrMetallicRoughness"]
+                    assert "emissiveTexture" in display
                 if component == "Clinic diagnostic bench":
                     top = max(data["accessors"][part["attributes"]["POSITION"]]["max"][1]
                               for part in primitives)

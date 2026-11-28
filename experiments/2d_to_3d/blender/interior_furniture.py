@@ -224,6 +224,12 @@ def build_diagnostic_bench(group, x, y, w, d, housing, steel, screen, *, telemet
                       (w*.201,d*.29/panel_count,.009), screen, .010)
         display.rotation_euler.y = display_angle
         display.parent = group
+        if screen.name == "Original clinic display":
+            uv = display.data.uv_layers.active.data
+            for polygon in display.data.polygons:
+                for loop in polygon.loop_indices:
+                    vx, vy, _ = display.data.vertices[display.data.loops[loop].vertex_index].co
+                    uv[loop].uv = (vy / (d*.58/panel_count) + .5, vx / (w*.402) + .5)
         box("Diagnostic display mount", (x-w*.08,panel_y,(display_height+.80)*.5),
             (w*.11,d*.19/panel_count,(display_height-.80)*.5),steel,.016).parent = group
         box("Diagnostic button bank", (x+w*.30,panel_y,.81),
@@ -238,8 +244,14 @@ def build_diagnostic_bench(group, x, y, w, d, housing, steel, screen, *, telemet
                 (.046,.045,.25),steel,.009).parent = group
         box("Telemetry monitor housing", (x,y+d*.32,1.32),
             (w*.34,d*.072,.17),housing,.022).parent = group
-        box("Telemetry monitor face", (x,y+d*.239,1.33),
-            (w*.29,d*.016,.112),screen,.009).parent = group
+        monitor = box("Telemetry monitor face", (x,y+d*.239,1.33),
+                      (w*.29,d*.016,.112),screen,.009)
+        monitor.parent = group
+        if screen.name == "Original clinic display":
+            uv = monitor.data.uv_layers.active.data
+            for index, loop in enumerate(monitor.data.loops):
+                vx, _, vz = monitor.data.vertices[loop.vertex_index].co
+                uv[index].uv = (vx / (w*.58) + .5, vz / .224 + .5)
     merge_fixture_meshes(group, "Medbay telemetry station" if telemetry else "Clinic diagnostic bench")
 
 

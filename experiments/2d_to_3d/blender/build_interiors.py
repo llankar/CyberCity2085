@@ -83,6 +83,16 @@ def build(name):
         swatch = nodes.new("ShaderNodeTexImage")
         swatch.image = bpy.data.images.load(str(blanket_source), check_existing=True)
         blanket_surface.node_tree.links.new(swatch.outputs["Color"], nodes["Principled BSDF"].inputs["Base Color"])
+    diagnostic_display = None
+    display_source = OUTPUT / "clinic_display_source.png"
+    if name.endswith(("_medical_clinic", "_emergency_medbay")) and display_source.is_file():
+        diagnostic_display = make_material("Original clinic display", (.035,.18,.26,1), 0,.60,.5)
+        nodes, links = diagnostic_display.node_tree.nodes, diagnostic_display.node_tree.links
+        image = nodes.new("ShaderNodeTexImage")
+        image.image = bpy.data.images.load(str(display_source), check_existing=True)
+        shader = nodes["Principled BSDF"]
+        links.new(image.outputs["Color"], shader.inputs["Base Color"])
+        links.new(image.outputs["Color"], shader.inputs["Emission Color"])
     trim = make_material("Equipment enamel", (.24,.15,.075,1) if ruined else (.05,.21,.28,1), .18,.65)
     ruined_clinic = name.endswith("_ruined_clinic")
     emergency_medbay = name.endswith("_emergency_medbay")
@@ -441,7 +451,7 @@ def build(name):
             build_facility_fixture(group, "medbay_supply_table", x, y, w, d,
                                    stretcher_frame, partition_cap, linen)
         elif emergency_medbay and kind == "machine":
-            build_diagnostic_bench(group, x, y, w, d, partition_cap, stretcher_frame, console_glass,
+            build_diagnostic_bench(group, x, y, w, d, partition_cap, stretcher_frame, diagnostic_display or console_glass,
                                    telemetry=identifier == "central_machine")
         elif kind == "machine" and depot:
             place(labs[kind], group, (x,y,.11), (length*.82,breadth*.62,.82), yaw=yaw)
@@ -566,7 +576,7 @@ def build(name):
                     .006).parent = group
             merge_fixture_meshes(group, "Trackside signal cabinet")
         elif kind == "diagnostic_bench":
-            build_diagnostic_bench(group, x, y, w, d, partition_cap, steel, screen)
+            build_diagnostic_bench(group, x, y, w, d, partition_cap, steel, diagnostic_display or screen)
         elif kind == "operating_table":
             build_operating_table(group, x, y, w, d, partition_cap, steel, screen)
         elif kind == "bed":

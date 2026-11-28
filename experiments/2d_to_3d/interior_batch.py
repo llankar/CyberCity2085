@@ -274,17 +274,21 @@ def decorative_fixtures(name):
     ]
 
 
-def prepare_clinic_bedding():
-    """Crop a clean blanket swatch from the clinic artwork, excluding its rails."""
+def prepare_clinic_surfaces():
+    """Extract shared fabric and instrument graphics from the clinic artwork."""
     from PIL import Image, ImageEnhance
 
-    target = OUTPUT / "clinic_blanket_source.png"
-    target.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.mkdir(parents=True, exist_ok=True)
     with Image.open(MAPS / "city_interior_medical_clinic.png") as image:
         sx, sy = image.width / 1440, image.height / 810
-        swatch = image.crop((round(143 * sx), round(124 * sy), round(178 * sx), round(176 * sy)))
-        swatch = swatch.convert("RGB").resize((128, 192), Image.Resampling.LANCZOS)
-        ImageEnhance.Brightness(swatch).enhance(.75).save(target)
+        for filename, bounds, size, brightness in (
+            ("clinic_blanket_source.png", (143, 124, 178, 176), (128, 192), .75),
+            ("clinic_display_source.png", (1265, 50, 1320, 71), (256, 96), .86),
+        ):
+            x1, y1, x2, y2 = bounds
+            swatch = image.crop((round(x1*sx), round(y1*sy), round(x2*sx), round(y2*sy)))
+            swatch = swatch.convert("RGB").resize(size, Image.Resampling.LANCZOS)
+            ImageEnhance.Brightness(swatch).enhance(brightness).save(OUTPUT / filename)
 
 
 def main():
@@ -293,8 +297,8 @@ def main():
     from rooftop_terrain import terrain
 
     names = sys.argv[1:] or INTERIORS
-    if any(name.endswith("_medical_clinic") for name in names):
-        prepare_clinic_bedding()
+    if any(name.endswith(("_medical_clinic", "_emergency_medbay")) for name in names):
+        prepare_clinic_surfaces()
     for name in names:
         if name not in INTERIORS:
             raise ValueError(f"Unconfigured interior: {name}")
