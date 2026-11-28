@@ -511,7 +511,7 @@ def test_interior_maps_export_remaining_fixture_groups():
         "cybercity_inner_05_server_room": {
             "nw_fans": "Vent fan deck", "ne_fans": "Vent fan deck",
             "south_fans": "Vent fan deck", "nw_generator": None,
-            "west_storage": "Warehouse pallet rack",
+            "west_storage": "Server cabinet bank",
         },
         "cybercity_inner_13_warehouse_floor": {
             "bench_mid": "Workbench steel top", "bench_e": "Workbench steel top",
@@ -949,7 +949,7 @@ def test_server_banks_export_as_grouped_cabinets_with_power_indicators():
     from interior_batch import OUTPUT
 
     for map_name, expected in (
-        ("cybercity_inner_05_server_room", 10),
+        ("cybercity_inner_05_server_room", 11),
         ("cybercity_inner_15_data_vault", 8),
         ("city_interior_server_room", 15),
         ("wasteland_inner_08_data_relay_room", 7),

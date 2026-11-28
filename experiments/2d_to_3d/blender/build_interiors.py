@@ -760,7 +760,7 @@ def build(name):
             cabinet_frame = relay_server_frame if relay_room else partition_cap if server_map else steel
             build_server_bank(group, x, y, w, d, server_housing, cabinet_frame, screen,
                               vented_lids=relay_room or server_map)
-        elif command_deck and kind == "rack":
+        elif kind == "rack" and (command_deck or (server_room and identifier == "west_storage")):
             build_server_bank(group, x, y, w, d, server_housing, partition_cap, console_glass,
                               vented_lids=True, height_scale=.73)
         elif apartment_shelter and kind == "rack":
