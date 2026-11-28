@@ -135,9 +135,11 @@ def build(name):
     worktop = make_material("Brushed equipment worktop", (.055,.078,.090,1), .58,.63)
     cafe = name.endswith("_cyber_cafe")
     blacksite = name == "city_interior_blacksite_lab"
-    if cafe or blacksite:
-        worktop_family = "Blacksite" if blacksite else "cafe"
-        illustrated_worktop = make_material(f"Original {worktop_family} worktop artwork", (.2,.2,.2,1), 0,.83)
+    apartment_shelter = name.endswith("_apartment_shelter")
+    if cafe or blacksite or apartment_shelter:
+        worktop_family = "Blacksite" if blacksite else "shelter" if apartment_shelter else "cafe"
+        artwork_surface = "bedding" if apartment_shelter else "worktop"
+        illustrated_worktop = make_material(f"Original {worktop_family} {artwork_surface} artwork", (.2,.2,.2,1), 0,.83)
         nodes = illustrated_worktop.node_tree.nodes
         artwork = nodes.new("ShaderNodeTexImage")
         artwork.image = bpy.data.images.load(str(MAPS / f"{name}.png"))
@@ -175,7 +177,6 @@ def build(name):
         bunker_canvas = make_material("Bunker worn sandbag canvas", (.15,.105,.060,1), 0,.93)
         bunker_display = make_material("Bunker dim terminal glass", (.018,.095,.075,1), .12,.49,.035)
     underground_market = name.endswith("_underground_market")
-    apartment_shelter = name.endswith("_apartment_shelter")
     if apartment_shelter:
         shelter_wood = make_material("Shelter worn plank wood", (.14,.086,.045,1), 0,.86)
         shelter_iron = make_material("Shelter oxidized angle iron", (.055,.042,.031,1), .40,.81)
@@ -634,7 +635,8 @@ def build(name):
             shelter_beds = ("bed_ne1", "bed_ne2", "bed_ne3")
             if apartment_shelter and identifier in shelter_beds:
                 blanket = bedding_blankets[shelter_beds.index(identifier)]
-                build_bed(group, x, y, w, d, steel, bedding_canvas, blanket, floor_bedding=True)
+                folded_blanket = build_bed(group, x, y, w, d, steel, bedding_canvas, blanket, floor_bedding=True)
+                project_work_surface(folded_blanket, folded_blanket.location.x, folded_blanket.location.y)
             else:
                 privacy_side = {"bed_ww": -1, "bed_e": 1}.get(identifier, 0) if emergency_medbay else 0
                 build_bed(group, x, y, w, d, stretcher_frame if salvaged_medical else steel, linen,

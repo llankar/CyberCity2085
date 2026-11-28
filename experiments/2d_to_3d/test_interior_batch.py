@@ -677,6 +677,13 @@ def test_interior_maps_export_remaining_fixture_groups():
             primitive, = data["meshes"][terminal["mesh"]]["primitives"]
             assert data["materials"][primitive["material"]]["name"] == "Bunker dim terminal glass"
         if name.endswith("_apartment_shelter"):
+            for identifier in ("bed_ne1", "bed_ne2", "bed_ne3"):
+                blanket = next(nodes[index] for index in groups[f"Occludable_{identifier}"]
+                               if nodes[index]["name"].startswith("Shelter folded blanket"))
+                assert any(
+                    data["materials"][part["material"]]["name"] == "Original shelter bedding artwork"
+                    for part in data["meshes"][blanket["mesh"]]["primitives"]
+                ), identifier
             table_index, = groups["Occludable_table_center"]
             table = nodes[table_index]
             roof = max(data["accessors"][item["attributes"]["POSITION"]]["max"][1]

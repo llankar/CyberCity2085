@@ -22,7 +22,7 @@ def build_bed(group, x, y, w, d, steel, linen, pad, *, stretcher=False, floor_be
         piece("Shelter improvised pillow",length*.33,0,.195,length*.095,width*.29,.041,linen)
         for part in parts:
             part.parent = group
-        return
+        return parts[1]
     for end in (-1,1):
         for side in (-1,1):
             piece("Bed leg",end*length*.32,side*width*.31,.24,.05,.05,.24,steel)
