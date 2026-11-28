@@ -649,7 +649,15 @@ class WastelandOutdoors:
             breadth = min(breadth, length*.32)
             c, s = math.cos(angle), math.sin(angle)
             fit = min(w/(length*c+breadth*s), d/(length*s+breadth*c))
-            self.convoy_vehicle(group, kind, x, y, length*fit, breadth*fit, angle)
+            asset, vehicle = (("convoy_reconstructed_tanker", "tanker") if kind == "convoy_mw"
+                              else ("convoy_reconstructed_wreck", "stripped truck"))
+            model = self.library / asset / "model.glb"
+            if model.is_file():
+                for mesh in place(model, group, (x,y,0),
+                                  (length*fit,breadth*fit,2.25), yaw=angle, merge=True):
+                    mesh.name = f"Dust road reconstructed {vehicle}"
+            else:
+                self.convoy_vehicle(group, kind, x, y, length*fit, breadth*fit, angle)
         elif self.salt_flat and name in {"wreck_mid_e", "wreck_south"}:
             if name == "wreck_mid_e":
                 axis, tanker = (30, -32), False

@@ -234,10 +234,14 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                             crest, = [part for part in data["meshes"][wall["mesh"]]["primitives"]
                                       if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
                             assert "TEXCOORD_0" in crest["attributes"]
-            for identifier, component in (("wreck_se", "Convoy tanker vessel"),
-                                          ("wreck_south", "Wreck flatbed side rail"),
-                                          ("truck_e", "Wreck flatbed side rail")):
+            for identifier, asset, vehicle, fallback in (
+                ("wreck_se", "tanker", "tanker", "Convoy tanker vessel"),
+                ("wreck_south", "wreck", "stripped truck", "Wreck flatbed side rail"),
+                ("truck_e", "wreck", "stripped truck", "Wreck flatbed side rail"),
+            ):
                 wreck = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
+                model = Path(f"E:/CyberCity2085-3d-lab/environment-library/assets/convoy_reconstructed_{asset}/model.glb")
+                component = f"Dust road reconstructed {vehicle}" if model.is_file() else fallback
                 assert any(nodes[i]["name"].startswith(component) for i in wreck["children"])
         if name.endswith("_salt_flat_ambush"):
             poles = [node for node in nodes if node["name"].startswith("Salt flat abandoned utility pole")]
