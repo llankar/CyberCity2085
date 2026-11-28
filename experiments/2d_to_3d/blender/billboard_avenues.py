@@ -1115,7 +1115,10 @@ def build(name):
         if identifier.startswith(("bus_", "truck_", "station_")):
             shelter = identifier.startswith("station_")
             height = 1.68 if shelter else 1.27
-            box(identifier + " roof", (x,y,height), (w*.48,d*.47,.065), frame).parent = group
+            cover = box(identifier + " roof", (x,y,height), (w*.48,d*.47,.065), frame)
+            cover.parent = group
+            if transit_interchange:
+                texture_box_top(cover, roof, gw, gh)
             if shelter:
                 for sx in (-1,1):
                     for sy in (-1,1):

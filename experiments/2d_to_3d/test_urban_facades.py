@@ -83,7 +83,10 @@ def test_transit_platform_trim_uses_source_artwork(street):
     trims = [node for node in data["nodes"] if node["name"].startswith("platform_")
              and node["name"].endswith(" trim")]
     assert trims
-    for trim in trims:
+    station_roofs = [node for node in data["nodes"] if node["name"].startswith("station_")
+                     and node["name"].endswith(" roof")]
+    assert station_roofs
+    for trim in trims + station_roofs:
         top, = [part for part in data["meshes"][trim["mesh"]]["primitives"]
                 if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
         assert "TEXCOORD_0" in top["attributes"]
