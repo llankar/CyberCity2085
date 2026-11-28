@@ -280,6 +280,14 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
         if name.endswith("_cratered_waterfront"):
             steel = next(material for material in data["materials"] if material["name"] == "Waterfront worn steel")
             assert "normalTexture" in steel
+            skiffs = [node for node in nodes if node["name"].startswith("East landing skiff ")]
+            assert len(skiffs) == 4
+            for skiff in skiffs:
+                parts = data["meshes"][skiff["mesh"]]["primitives"]
+                assert all("TEXCOORD_0" in part["attributes"] for part in parts)
+                assert {data["materials"][part["material"]]["name"] for part in parts} == {
+                    "Waterfront worn steel", "Original rooftop artwork",
+                }
             crates = next(node for node in nodes if node["name"] == "Occludable_cargo_e")
             parts = [nodes[i]["name"] for i in crates["children"]]
             assert sum(part.startswith("Quay crate fitted lid") for part in parts) == 3

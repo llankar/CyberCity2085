@@ -14,6 +14,19 @@ from waterfront_skiffs import SKIFFS
 
 
 class WastelandOutdoors:
+    def project_waterfront_deck(self, mesh, face, center_x, center_y, yaw):
+        if self.surveyed_surface is None:
+            return
+        mesh.materials.append(self.surveyed_surface)
+        face.material_index = len(mesh.materials)-1
+        cosine, sine = math.cos(yaw), math.sin(yaw)
+        for loop in face.loop_indices:
+            x,y,_ = mesh.vertices[mesh.loops[loop].vertex_index].co
+            mesh.uv_layers.active.data[loop].uv = (
+                (center_x+cosine*x-sine*y)/self.gw+.5,
+                (center_y+sine*x+cosine*y)/self.gh+.5,
+            )
+
     def add_waterfront_wrecks(self):
         for name, stern, bow, beam in (
             ("West edge cargo wreck", (13,445), (204,345), 59),
@@ -43,17 +56,7 @@ class WastelandOutdoors:
                 face.material_index = 1
             yaw = math.atan2(by-ay,bx-ax)
             center_x, center_y = (ax+bx)/2, (ay+by)/2
-            if self.surveyed_surface is not None:
-                mesh.materials.append(self.surveyed_surface)
-                deck = mesh.polygons[0]
-                deck.material_index = 2
-                cosine, sine = math.cos(yaw), math.sin(yaw)
-                for loop in deck.loop_indices:
-                    x,y,_ = mesh.vertices[mesh.loops[loop].vertex_index].co
-                    mesh.uv_layers.active.data[loop].uv = (
-                        (center_x+cosine*x-sine*y)/self.gw+.5,
-                        (center_y+sine*x+cosine*y)/self.gh+.5,
-                    )
+            self.project_waterfront_deck(mesh, mesh.polygons[0], center_x, center_y, yaw)
             hull = bpy.data.objects.new(name, mesh)
             bpy.context.collection.objects.link(hull)
             for offset in (-.28,-.02,.23):
@@ -94,7 +97,11 @@ class WastelandOutdoors:
             mesh = bpy.data.meshes.new("Landing skiff shell")
             mesh.from_pydata(vertices, [], [(0,1,2,3,4)] +
                              [(i,(i+1)%5,(i+1)%5+5,i+5) for i in range(5)])
+            self.project_concrete_uv(mesh)
             mesh.materials.append(self.steel)
+            center_x, center_y = (ax+bx)/2, (ay+by)/2
+            yaw = math.atan2(by-ay,bx-ax)
+            self.project_waterfront_deck(mesh, mesh.polygons[0], center_x, center_y, yaw)
             hull = bpy.data.objects.new(f"East landing skiff {name}", mesh)
             bpy.context.collection.objects.link(hull)
             for offset in (-.24,.06):
@@ -107,8 +114,8 @@ class WastelandOutdoors:
                            (length*.34,.024,.022), self.dark,.008)
                 rail.rotation_euler.z = side*math.atan2(width*.14,length*.68)
                 rail.parent = hull
-            hull.location = ((ax+bx)/2,(ay+by)/2,0)
-            hull.rotation_euler.z = math.atan2(by-ay,bx-ax)
+            hull.location = (center_x,center_y,0)
+            hull.rotation_euler.z = yaw
 
     def add_flooded_square_surface(self, material):
         # The water follows the central plaza between the raised sidewalks.
