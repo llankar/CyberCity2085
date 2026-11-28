@@ -968,6 +968,18 @@ def test_interior_maps_export_remaining_fixture_groups():
             for side in ("nw", "ne", "sw", "se"):
                 parts = [nodes[index]["name"] for index in groups[f"Occludable_vault_wall_{side}"]]
                 assert sum(part.startswith("Vault ring armor cap") for part in parts) == 4
+        if name.endswith("_detention_block"):
+            _, selected = fixtures(name)
+            fronts = [identifier for identifier, kind in selected.items() if kind == "cell_front"]
+            assert len(fronts) == 2
+            for identifier in fronts:
+                front, = [nodes[index] for index in groups[f"Occludable_{identifier}"]
+                          if nodes[index]["name"] == "Detention cell frontage"
+                          or nodes[index]["name"].startswith("Detention cell frontage.")]
+                primitives = data["meshes"][front["mesh"]]["primitives"]
+                cap, = [part for part in primitives if data["materials"][part["material"]]["name"]
+                        == "Original detention block surface artwork"]
+                assert "TEXCOORD_0" in cap["attributes"]
         if name.endswith("_collapsed_tunnel"):
             _, selected = fixtures(name)
             for identifier, kind in selected.items():
