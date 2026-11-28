@@ -404,6 +404,13 @@ def test_freeway_rails_follow_survey_segments(variant):
         data = json.loads(glb.read(size))
     nodes = data["nodes"]
     assert sum(node["name"].startswith("Freeway lower retaining coping") for node in nodes) == 2
+    pier_caps = [node for node in nodes if node["name"].startswith("pillar_")
+                 and node["name"].endswith(" trim")]
+    assert pier_caps
+    for cap in pier_caps:
+        top, = [part for part in data["meshes"][cap["mesh"]]["primitives"]
+                if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+        assert "TEXCOORD_0" in top["attributes"]
     slab = next(node for node in nodes if node["name"] == "Freeway structural slab")
     primitive, = data["meshes"][slab["mesh"]]["primitives"]
     bounds = data["accessors"][primitive["attributes"]["POSITION"]]

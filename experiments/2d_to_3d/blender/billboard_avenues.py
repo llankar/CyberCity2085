@@ -1187,7 +1187,7 @@ def build(name):
             box(identifier, (x,y,height/2), (w*.49,d*.49,height/2), wall).parent = group
             trim = box(identifier + " trim", (x,y,height), (w*.49,d*.49,.035), frame)
             trim.parent = group
-            if transit_interchange:
+            if transit_interchange or (freeway and identifier.startswith("pillar_")):
                 texture_box_top(trim, roof, gw, gh)
             if transit_interchange and identifier.startswith("platform_"):
                 for side in (-1,1):
