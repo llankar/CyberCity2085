@@ -29,6 +29,30 @@ def test_exterior_barriers_have_source_textured_tops(map_name, identifiers):
             assert "TEXCOORD_0" in top["attributes"]
 
 
+@pytest.mark.parametrize("map_name", [
+    "city_exterior_parking_garage",
+    "city_exterior_corporate_plaza",
+    "city_exterior_downtown_intersection",
+    "city_district_civic_center",
+    "city_district_riot_square",
+])
+def test_urban_parapets_have_source_textured_caps(map_name):
+    path = catalogue_environment(map_name)
+    if not path.is_file():
+        pytest.skip("Build the experimental map on E: first")
+    with path.open("rb") as model:
+        size = struct.unpack("<4sIII4s", model.read(20))[3]
+        data = json.loads(model.read(size))
+    parapets = [node for node in data["nodes"]
+                if node["name"].endswith((" roof parapet", " civic roof coping"))]
+    assert parapets
+    for parapet in parapets:
+        primitives = data["meshes"][parapet["mesh"]]["primitives"]
+        top, = [part for part in primitives
+                if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+        assert "TEXCOORD_0" in top["attributes"]
+
+
 def test_parking_garage_retains_angled_vehicle_placements():
     path = catalogue_environment("city_exterior_parking_garage")
     if not path.is_file():
@@ -48,13 +72,6 @@ def test_parking_garage_retains_angled_vehicle_placements():
                 top, = [part for part in data["meshes"][wall["mesh"]]["primitives"]
                         if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
                 assert "TEXCOORD_0" in top["attributes"]
-    parapets = [node for node in nodes if node["name"].endswith(" roof parapet")]
-    assert parapets
-    for parapet in parapets:
-        primitives = data["meshes"][parapet["mesh"]]["primitives"]
-        top, = [part for part in primitives
-                if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
-        assert "TEXCOORD_0" in top["attributes"]
     roof = next(node for node in nodes if node["name"] == "Occludable_north_roof_w")
     assert any(nodes[index]["name"] == "north_roof_w surveyed roof HVAC" for index in roof["children"])
     for identifier, angle in (("car_n4", -57), ("car_w", 19), ("car_mideast", -22)):
@@ -392,8 +409,8 @@ def test_civic_facades_export_textured_walls_and_roofs(name, identifier):
                     if material["name"] == "Civic weathered concrete")
     assert "normalTexture" in concrete
     coping, = [part for part in parts if " civic roof coping" in part["name"]]
-    primitive, = data["meshes"][coping["mesh"]]["primitives"]
-    assert data["accessors"][primitive["indices"]]["count"] >= 96
+    primitives = data["meshes"][coping["mesh"]]["primitives"]
+    assert sum(data["accessors"][part["indices"]]["count"] for part in primitives) >= 96
     if name == "city_district_riot_square":
         assert any(" civic facade band" in part["name"] for part in parts)
         assert any(" plaza-facing facade light" in part["name"] for part in parts)

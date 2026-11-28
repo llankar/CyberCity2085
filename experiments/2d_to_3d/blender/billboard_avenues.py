@@ -459,7 +459,18 @@ def build_freeway_ramps(floor, wall, grid, canvas, traces, rail_rows):
         bpy.context.collection.objects.link(bpy.data.objects.new(name, mesh))
 
 
-def build_civic_roof_coping(identifier, group, points, height, material):
+def texture_coping_top(mesh, roof, gw, gh):
+    mesh.materials.append(roof)
+    uv = mesh.uv_layers.new(name="UVMap")
+    for face_index in range(2, len(mesh.polygons), 4):
+        face = mesh.polygons[face_index]
+        face.material_index = 1
+        for index in face.loop_indices:
+            point = mesh.vertices[mesh.loops[index].vertex_index].co
+            uv.data[index].uv = (point.x/gw+.5, point.y/gh+.5)
+
+
+def build_civic_roof_coping(identifier, group, points, height, material, roof, gw, gh):
     corners = [Vector(point) for point in points]
     normals = []
     for start, end in zip(corners, corners[1:]+corners[:1]):
@@ -478,6 +489,7 @@ def build_civic_roof_coping(identifier, group, points, height, material):
     mesh = bpy.data.meshes.new(identifier+" civic roof coping")
     mesh.from_pydata(vertices, [], faces)
     mesh.materials.append(material)
+    texture_coping_top(mesh, roof, gw, gh)
     coping = bpy.data.objects.new(mesh.name, mesh)
     bpy.context.collection.objects.link(coping)
     coping.parent = group
@@ -747,7 +759,7 @@ def build(name):
                     vx,vy,_ = mesh.vertices[mesh.loops[loop].vertex_index].co
                     uv.data[loop].uv = (vx/gw+.5, vy/gh+.5)
                 if civic:
-                    build_civic_roof_coping(identifier, group, points, height, frame)
+                    build_civic_roof_coping(identifier, group, points, height, frame, roof, gw, gh)
                     edges = zip(points,points[1:]+points[:1])
                     for ((ax,ay),(bx,by)), face in zip(edges,mesh.polygons[2:]):
                         dx,dy = bx-ax,by-ay
@@ -1359,15 +1371,7 @@ def build(name):
             mesh = bpy.data.meshes.new(identifier+label)
             mesh.from_pydata(vertices, [], faces)
             mesh.materials.append(frame)
-            if name == "city_exterior_parking_garage":
-                mesh.materials.append(roof)
-                uv = mesh.uv_layers.new(name="UVMap")
-                for face_index in range(2, len(faces), 4):
-                    face = mesh.polygons[face_index]
-                    face.material_index = 1
-                    for index in face.loop_indices:
-                        point = mesh.vertices[mesh.loops[index].vertex_index].co
-                        uv.data[index].uv = (point.x/gw+.5, point.y/gh+.5)
+            texture_coping_top(mesh, roof, gw, gh)
             parapet = bpy.data.objects.new(mesh.name, mesh)
             bpy.context.collection.objects.link(parapet)
             parapet.parent = group
