@@ -1439,6 +1439,8 @@ class WastelandOutdoors:
                                            (2,3,7,6),(3,0,4,7),(4,5,6),(4,6,7)])
             self.project_concrete_uv(mesh)
             mesh.materials.append(self.aggregate)
+            for face in list(mesh.polygons)[-2:]:
+                self.project_source_top(mesh, face, 0, 0, 0)
             pier = bpy.data.objects.new(mesh.name, mesh)
             bpy.context.collection.objects.link(pier)
             pier.parent = group
@@ -1459,6 +1461,9 @@ class WastelandOutdoors:
         mesh.from_pydata(vertices, [], faces)
         self.project_concrete_uv(mesh)
         mesh.materials.append(self.aggregate)
+        # The five upper profile edges follow the surveyed ruins.
+        for face in list(mesh.polygons)[4:9]:
+            self.project_source_top(mesh, face, 0, 0, 0)
         wall = bpy.data.objects.new(mesh.name, mesh)
         bpy.context.collection.objects.link(wall)
         wall.parent = group
