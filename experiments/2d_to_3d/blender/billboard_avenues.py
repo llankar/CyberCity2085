@@ -803,14 +803,9 @@ def build(name):
                     uv.data[loop].uv = (vx/gw+.5, vy/gh+.5)
             if is_building:
                 add_roof_fans(identifier, group, height)
-                if holo_square:
-                    for (start, end), face in zip(zip(points, points[1:]+points[:1]), mesh.polygons[2:]):
-                        repeat = math.dist(start, end)/2.7
-                        for loop, coord in zip(face.loop_indices,
-                                               ((0,0),(repeat,0),(repeat,height/2.7),(0,height/2.7))):
-                            uv.data[loop].uv = coord
                 if civic:
                     build_civic_roof_coping(identifier, group, points, height, frame, roof, gw, gh)
+                if civic or holo_square:
                     edges = zip(points,points[1:]+points[:1])
                     for ((ax,ay),(bx,by)), face in zip(edges,mesh.polygons[2:]):
                         dx,dy = bx-ax,by-ay
@@ -828,7 +823,7 @@ def build(name):
                                        (length/2,.037,.052),frame,.01)
                             band.rotation_euler.z = yaw
                             band.parent = group
-                        if name == "city_district_riot_square" and nx*(ax+bx) < -1 and abs(nx) > .65:
+                        if (holo_square or name == "city_district_riot_square") and nx*(ax+bx) < -1 and abs(nx) > .65:
                             accent = signs[1] if ax+bx < 0 else signs[0]
                             light = box(identifier+" plaza-facing facade light",
                                         ((ax+bx)/2+nx*.071,(ay+by)/2+ny*.071,height-.31),
@@ -838,9 +833,13 @@ def build(name):
                         bays = max(1,int(length/2.15))
                         for index in range(bays):
                             portion = (index+.5)/bays
-                            place(library / "urban_facade280/window.glb", group,
-                                  (ax+portion*dx+nx*.054,ay+portion*dy+ny*.054,height*.51),
-                                  (min(1.35,length/bays*.75),.28,.70), yaw=yaw, merge=True)
+                            windows = place(library / "urban_facade280/window.glb", group,
+                                            (ax+portion*dx+nx*.054,ay+portion*dy+ny*.054,height*.51),
+                                            (min(1.35,length/bays*.75),.28,.70), yaw=yaw, merge=True)
+                            if holo_square:
+                                for window in windows:
+                                    # Only the building root is an occludable obstacle.
+                                    window.name = identifier + " facade window"
 
             if identifier.startswith("sign_") or identifier == "holo_platform":
                 sx = sum(px for px,_ in points)/count
