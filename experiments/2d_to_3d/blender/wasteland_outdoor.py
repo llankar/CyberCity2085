@@ -1405,15 +1405,30 @@ class WastelandOutdoors:
                 (.080, .080, level/2), self.dark).parent = group
         box("Surviving market crossbeam", (x, y-street*depth*.31, level),
             (width*.37, .060, .080), self.steel).parent = group
-        canopy = box("Charred market roof remnant",
-                     (x-width*.215,y-street*depth*.245,level+.09),
-                     (width*.15,depth*.133,.026),self.dark,.012)
+        outline = ((-.15,-.133),(.15,-.133),(.15,.035),(.105,.094),
+                   (.035,.066),(-.026,.133),(-.15,.118))
+        points = [Vector((width*u,depth*v,0)) for u,v in outline]
+        count = len(points)
+        triangles = tessellate_polygon([points])
+        faces = [tuple(reversed(triangle)) for triangle in triangles]
+        faces.extend(tuple(index+count for index in triangle) for triangle in triangles)
+        for a in range(count):
+            b = (a+1)%count
+            faces.append((a,b,b+count,a+count))
+        mesh = bpy.data.meshes.new("Charred market roof remnant")
+        mesh.from_pydata([(p.x,p.y,z) for z in (-.022,.022) for p in points], [], faces)
+        self.project_concrete_uv(mesh)
+        mesh.materials.append(self.dark)
+        canopy = bpy.data.objects.new(mesh.name, mesh)
+        bpy.context.collection.objects.link(canopy)
+        canopy.location = (x-width*.215,y-street*depth*.245,level+.09)
         canopy.rotation_euler.x = street*.19
         canopy.parent = group
-        for index in range(4):
+        for index, endpoint in enumerate((.108,.102,.057,.081)):
+            start = -.121
             rib = box("Charred market roof seam",
-                      (width*(index-1.5)*.068,0,.037),
-                      (.016,depth*.124,.014),self.steel,.005)
+                      (width*(index-1.5)*.068,depth*(start+endpoint)/2,.031),
+                      (.016,depth*(endpoint-start)/2,.014),self.steel,.005)
             rib.parent = canopy
         shutter = box("Buckled market storefront shutter",
                       (x-width*.16,y+street*depth*.25,.52),

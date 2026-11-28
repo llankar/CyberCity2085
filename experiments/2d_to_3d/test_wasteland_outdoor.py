@@ -512,6 +512,8 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                     canopy, = [nodes[index] for index in ruin["children"]
                                if nodes[index]["name"].startswith("Charred market roof remnant")]
                     assert len(canopy["children"]) == 4
+                    surface, = data["meshes"][canopy["mesh"]]["primitives"]
+                    assert data["accessors"][surface["indices"]]["count"] == 72
                     assert sum(part.startswith("Exposed market roof joist") for part in parts) == 2
                     assert sum(part.startswith("Fallen market floor fragment") for part in parts) == 3
             for identifier, has_canvas in (("stall_w", False), ("stall_middle", True)):
