@@ -186,6 +186,7 @@ def build(name):
     if bunker:
         bunker_canvas = make_material("Bunker worn sandbag canvas", (.15,.105,.060,1), 0,.93)
         bunker_crate = make_material("Bunker olive crate enamel", (.063,.071,.036,1), .32,.83)
+        bunker_furniture = make_material("Bunker dark furniture steel", (.035,.038,.027,1), .38,.82)
         bunker_display = make_material("Bunker dim terminal glass", (.018,.095,.075,1), .12,.49,.035)
     underground_market = name.endswith("_underground_market")
     if apartment_shelter:
@@ -566,6 +567,8 @@ def build(name):
             build_facility_fixture(group, "relay_core", x, y, w, d, server_housing, partition_cap, console_glass)
         elif kind in {"meeting_table", "inspection_pit", "spare_tires", "command_console", "command_wall", "command_table", "vault_core", "clinic_reception", "shelter_kitchen", "records_desk", "data_core"}:
             fixture_steel = stretcher_frame if kind == "clinic_reception" and ruined_clinic else steel
+            if bunker:
+                fixture_steel = bunker_furniture
             fixture_display = depot_warning if kind == "inspection_pit" else bunker_display if bunker else screen
             build_facility_fixture(group, kind, x, y, w, d, fixture_steel, partition_cap, fixture_display)
             if ((apartment_shelter and kind == "shelter_kitchen")
@@ -579,11 +582,12 @@ def build(name):
                 project_work_surface(plate, x, y)
             if kind == "clinic_reception":
                 merge_fixture_meshes(group, "Ruined clinic reception")
-            if bunker and identifier == "command_console":
+            if bunker and kind == "command_console":
                 for part in group.children:
                     if part.name.startswith(("Command workstation desk", "Command map display",
                                              "Command input bank")):
                         project_work_surface(part, part.location.x, part.location.y)
+            if bunker and identifier == "command_console":
                 box("Bunker terminal bridge", (x,y+d*.29,1.06),
                     (w*.43,d*.12,.17),partition_cap,.023).parent = group
                 for bay in range(5):
@@ -612,7 +616,7 @@ def build(name):
                     for key in (-1, 0, 1):
                         box("Operations map command key",
                             (station_x+key*w*.023,y-d*.070,.965),
-                            (w*.008,d*.026,.011),steel,.005).parent = group
+                            (w*.008,d*.026,.011),fixture_steel,.005).parent = group
                     for sy in (-1, 1):
                         box("Operations map corner clamp", (x+sx*hx*.94,y+sy*hy*.93,.858),
                             (min(.09,hx*.15),min(.065,hy*.15),.022),partition_cap,.010).parent = group
@@ -924,9 +928,10 @@ def build(name):
             build_diagnostic_bench(group, x, y, w, d, partition_cap, steel,
                                    diagnostic_display or console_glass)
         elif kind in {"table","console"}:
-            desktop = box(identifier+" worktop", (x,y,.72), (w*.48,d*.46,.065), worktop)
+            desk_finish = bunker_furniture if bunker else worktop
+            desktop = box(identifier+" worktop", (x,y,.72), (w*.48,d*.46,.065), desk_finish)
             desktop.parent = group
-            if cafe or blacksite:
+            if cafe or blacksite or bunker:
                 project_work_surface(desktop, x, y)
             if blacksite:
                 for side in (-1, 1):

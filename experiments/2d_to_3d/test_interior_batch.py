@@ -645,6 +645,16 @@ def test_interior_maps_export_remaining_fixture_groups():
                 materials = {data["materials"][part["material"]]["name"]
                              for part in data["meshes"][crate["mesh"]]["primitives"]}
                 assert {"Bunker olive crate enamel", "Original bunker worktop artwork"} <= materials
+            for identifier, label in (
+                ("central_table", "Operations table armor rim"), ("west_desk", "Command workstation desk"),
+                ("east_desk", "Command workstation desk"), ("sw_table", "sw_table worktop"),
+            ):
+                top = next(nodes[index] for index in groups[f"Occludable_{identifier}"]
+                           if nodes[index]["name"].startswith(label))
+                assert any(
+                    data["materials"][part["material"]]["name"] == "Bunker dark furniture steel"
+                    for part in data["meshes"][top["mesh"]]["primitives"]
+                ), identifier
             tops = [nodes[index] for index in groups["Occludable_command_console"]
                     if nodes[index]["name"].startswith(("Command workstation desk", "Command map display",
                                                          "Command input bank"))]
