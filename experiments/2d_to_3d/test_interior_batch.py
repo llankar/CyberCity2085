@@ -1393,7 +1393,7 @@ def test_steel_partition_tops_export_with_textures():
         projected = name.endswith(("_service_tunnel", "_maintenance_tunnel", "_data_vault")) or (
             name == "city_transit_metro_interchange"
         )
-        finish = "Original industrial wall top artwork" if projected else "Worn steel partition top"
+        finish = "Original industrial wall top artwork" if projected else "Original interior wall top artwork"
         if name.endswith("_penthouse_atrium"):
             finish = "Original penthouse worktop artwork"
         for identifier in partitions:
