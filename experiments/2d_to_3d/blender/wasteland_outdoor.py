@@ -1764,9 +1764,10 @@ class WastelandOutdoors:
             fragment.parent = group
         if "_inner_" in name:
             for offset, height in ((-.27, .72), (.17, .43)):
-                self.concrete_box("Broken ramp-side retaining wall",
-                                  (x+offset*width, y+front*depth*.28, height/2),
-                                  (width*.17, depth*.095, height/2)).parent = group
+                wall = self.concrete_box("Broken ramp-side retaining wall",
+                                         (x+offset*width, y+front*depth*.28, height/2),
+                                         (width*.17, depth*.095, height/2))
+                wall.parent = group
             debris = self.concrete_box("Fallen retaining slab", (x, y-front*depth*.14, .31),
                                        (width*.29, depth*.13, .08))
             debris.rotation_euler.x = front*.25
@@ -1778,12 +1779,14 @@ class WastelandOutdoors:
             beam.parent = group
         else:
             for offset, height in ((-.32, 1.48), (0, 1.08), (.30, .59)):
-                self.concrete_box("Fractured exterior wall",
-                                  (x+side*offset*width, y+front*depth*.39, height/2),
-                                  (width*.13, depth*.07, height/2)).parent = group
-            self.concrete_box("Surviving corner pier",
-                              (x+side*width*.40, y-front*depth*.09, .66),
-                              (width*.08, depth*.28, .66)).parent = group
+                wall = self.concrete_box("Fractured exterior wall",
+                                         (x+side*offset*width, y+front*depth*.39, height/2),
+                                         (width*.13, depth*.07, height/2))
+                wall.parent = group
+            pier = self.concrete_box("Surviving corner pier",
+                                     (x+side*width*.40, y-front*depth*.09, .66),
+                                     (width*.08, depth*.28, .66))
+            pier.parent = group
             frame_y = y+front*depth*.25
             span = width*.48
             for end, height in ((-1,1.72),(1,1.32)):
@@ -1795,6 +1798,11 @@ class WastelandOutdoors:
                         (math.hypot(span,.92)*.5,.038,.036),self.steel,.008)
             brace.rotation_euler.y = side*math.atan2(.92,span)
             brace.parent = group
+        for masonry in group.children:
+            if masonry.name.startswith(("Broken ramp-side retaining wall",
+                                        "Fractured exterior wall", "Surviving corner pier")):
+                top = max(masonry.data.polygons, key=lambda face: face.normal.z)
+                self.project_source_top(masonry.data, top, masonry.location.x, masonry.location.y, 0)
 
     def trainyard_workshop_ruin(self, group, name, x, y, width, depth):
         # The survey covers roofless workshops, with the surviving walls at
