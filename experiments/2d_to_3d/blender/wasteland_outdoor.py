@@ -606,6 +606,8 @@ class WastelandOutdoors:
                 roadbed_mesh.materials.append(self.aggregate)
                 for face in list(roadbed_mesh.polygons)[1:]:
                     face.material_index = 1
+                    if self.overpass and face.index % 2:
+                        self.project_source_top(roadbed_mesh, face, 0, 0, 0)
                 roadbed = bpy.data.objects.new(name + " retained roadbed", roadbed_mesh)
                 bpy.context.collection.objects.link(roadbed)
             return

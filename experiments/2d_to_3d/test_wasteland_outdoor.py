@@ -644,9 +644,12 @@ def test_collapsed_span_export_includes_textured_fracture_faces(variant):
                         if nodes[index]["name"] == obstacle)
         assert_road_cap_above_backing(data, fragment)
         roadbed = root_nodes[f"{obstacle} retained roadbed"]
-        materials = {primitive["material"] for primitive in data["meshes"][roadbed["mesh"]]["primitives"]}
+        roadbed_parts = data["meshes"][roadbed["mesh"]]["primitives"]
+        materials = {primitive["material"] for primitive in roadbed_parts}
         assert aggregate in materials
-        assert len(materials) == 2
+        assert len(materials) == 3
+        assert sum("baseColorTexture" in data["materials"][part["material"]]["pbrMetallicRoughness"]
+                   and "TEXCOORD_0" in part["attributes"] for part in roadbed_parts) >= 2
     guardrail_groups = [node for node in nodes if node["name"].startswith("Occludable_overpass_")
                         and "_rail" in node["name"]]
     assert len(guardrail_groups) == 4
