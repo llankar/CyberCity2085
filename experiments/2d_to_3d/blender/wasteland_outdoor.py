@@ -6,7 +6,7 @@ import numpy as np
 from mathutils import Vector
 from mathutils.geometry import tessellate_polygon
 
-from create_hardsurface_crate import box, make_material
+from create_hardsurface_crate import box, make_material, texture_box_top
 from library_placement import place
 from loading_crane import build_crane
 from shipping_container import build_container
@@ -967,8 +967,9 @@ class WastelandOutdoors:
         elif self.scavenger_plaza and ("ruin" in name or name == "ne_corner"):
             self.scavenger_perimeter_ruin(group, x, y, w, d)
         elif self.ruined_transit and name in {"top_ruin", "west_top_ruin"}:
-            self.concrete_box("Station ruin foundation", (x,y,.08),
-                              (w*.465,d*.46,.08)).parent = group
+            foundation = self.concrete_box("Station ruin foundation", (x,y,.08),
+                                           (w*.465,d*.46,.08))
+            foundation.parent = group
             for side in (-1, 1):
                 height = .97 if side < 0 else .65
                 self.concrete_box("Station ruin fractured pier", (x+side*w*.355,y,height/2),
@@ -983,6 +984,9 @@ class WastelandOutdoors:
                                      (w*.21,d*.218,.095),.036)
             slab.rotation_euler.y = -.23
             slab.parent = group
+            if self.surveyed_surface is not None:
+                for surface in (foundation, slab):
+                    texture_box_top(surface, self.surveyed_surface, self.gw, self.gh)
         elif self.city and ("ruin" in name or name == "ne_corner"):
             base = self.concrete_box(name+" rubble base", (x,y,.16), (w*.47,d*.46,.16))
             base.parent = group
