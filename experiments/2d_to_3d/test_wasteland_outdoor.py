@@ -88,6 +88,12 @@ def test_waterfront_quays_export_lattice_cranes(map_name, expected_cranes):
     assert "normalTexture" in concrete
     cranes = [node for node in gltf["nodes"] if node["name"].startswith("Dockside loading crane")]
     assert len(cranes) == expected_cranes
+    coping = [node for node in gltf["nodes"] if node["name"].startswith("Quay steel coping")]
+    assert coping
+    for cap in coping:
+        top, = [part for part in gltf["meshes"][cap["mesh"]]["primitives"]
+                if gltf["materials"][part["material"]]["name"] == "Original avenue pavement"]
+        assert "TEXCOORD_0" in top["attributes"]
     shutters = [node for node in gltf["nodes"] if " quay service shutter" in node["name"]]
     lamps = [node for node in gltf["nodes"] if " quay service lamp" in node["name"]]
     assert shutters and len(shutters) == len(lamps)
