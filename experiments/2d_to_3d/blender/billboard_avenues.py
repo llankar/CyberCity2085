@@ -166,6 +166,42 @@ def build_retaining_coping(label, edges, material):
     bpy.context.collection.objects.link(bpy.data.objects.new(cap.name, cap))
 
 
+def build_survey_barrier(identifier, points, width, frame, artwork, grid):
+    centers = [Vector(point) for point in points]
+    directions = [(end-start).normalized() for start, end in zip(centers, centers[1:])]
+    normals = [Vector((-edge.y, edge.x)) for edge in directions]
+    vertices, faces, tops = [], [], []
+    for index, center in enumerate(centers):
+        before = normals[max(0, index-1)]
+        after = normals[min(index, len(normals)-1)]
+        miter = (before+after).normalized()
+        offset = miter*(width/2/max(.45, miter.dot(after)))
+        left, right = center+offset, center-offset
+        vertices.extend(((*left, 0), (*right, 0), (*left, .48), (*right, .48)))
+    for a in range(0, len(vertices)-4, 4):
+        b = a+4
+        faces.extend(((a,b,b+2,a+2), (a+1,a+3,b+3,b+1), (a,a+1,b+1,b)))
+        tops.append(len(faces))
+        faces.append((a+2,b+2,b+3,a+3))
+    end = len(vertices)-4
+    faces.extend(((0,2,3,1), (end,end+1,end+3,end+2)))
+    mesh = bpy.data.meshes.new(identifier)
+    mesh.from_pydata(vertices, [], [face[::-1] for face in faces])
+    mesh.materials.append(frame)
+    mesh.materials.append(artwork)
+    uv = mesh.uv_layers.new()
+    gw, gh = grid
+    for index in tops:
+        face = mesh.polygons[index]
+        face.material_index = 1
+        for loop in face.loop_indices:
+            x, y, _ = vertices[mesh.loops[loop].vertex_index]
+            uv.data[loop].uv = (x/gw+.5, y/gh+.5)
+    barrier = bpy.data.objects.new(identifier, mesh)
+    bpy.context.collection.objects.link(barrier)
+    return barrier
+
+
 def build_rooftop_ground(out, floor, grid, canvas, library, water=None, shallow=False):
     terrain = json.loads((out / "rooftop_terrain.json").read_text())
     gw,gh = grid
@@ -568,6 +604,13 @@ def build(name):
             if steel_guardrail or name in ROOFTOPS or name == "city_district_civic_center":
                 group = bpy.data.objects.new("Occludable_" + identifier, None)
                 bpy.context.collection.objects.link(group)
+            if name == "city_exterior_parking_garage" or (
+                name == "city_district_civic_center" and identifier.endswith("_barrier")
+            ):
+                barrier = build_survey_barrier(identifier, points, row["width"]*gw/cw,
+                                               frame, roof, (gw, gh))
+                barrier.parent = group
+                continue
             for segment, ((ax,ay),(bx,by)) in enumerate(zip(points, points[1:])):
                 width = row["width"] * gw/cw
                 length = math.hypot(bx-ax, by-ay)
@@ -603,17 +646,6 @@ def build(name):
                                (length/2,width/2,.24), frame)
                     rail.rotation_euler.z = yaw
                     rail.parent = group
-                    if "barrier" in identifier or name == "city_exterior_parking_garage":
-                        mesh = rail.data
-                        mesh.materials.append(roof)
-                        top = max(mesh.polygons, key=lambda face: face.normal.z)
-                        top.material_index = 1
-                        cosine, sine = math.cos(yaw), math.sin(yaw)
-                        for index in top.loop_indices:
-                            local = mesh.vertices[mesh.loops[index].vertex_index].co
-                            x = rail.location.x + cosine*local.x - sine*local.y
-                            y = rail.location.y + sine*local.x + cosine*local.y
-                            mesh.uv_layers.active.data[index].uv = (x/gw+.5, y/gh+.5)
             continue
         if name == "city_district_holo_square" and identifier.startswith("bench_"):
             xs, ys = zip(*row["polygon"])

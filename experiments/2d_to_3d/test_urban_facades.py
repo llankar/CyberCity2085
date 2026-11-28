@@ -22,7 +22,7 @@ def test_exterior_barriers_have_source_textured_tops(map_name, identifiers):
     for identifier in identifiers:
         segments = [node for node in data["nodes"] if "mesh" in node
                     and node["name"].split(".")[0] == identifier]
-        assert segments
+        assert len(segments) == 1
         for segment in segments:
             top, = [part for part in data["meshes"][segment["mesh"]]["primitives"]
                     if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
