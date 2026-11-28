@@ -603,7 +603,6 @@ def build_facility_fixture(group, kind, x, y, w, d, steel, trim, screen):
                  length*.13,width*.29,.094,material)
         for end in (-1, 1):
             part("Shelter sofa arm", end*length*.43,0,.50,length*.044,width*.39,.12,trim)
-        merge_fixture_meshes(group, "Shelter patched sofa")
     elif kind == "shelter_pantry":
         part("Pantry backing", 0,width*.40,.70,length*.46,width*.04,.70,steel)
         for end in (-1, 1):

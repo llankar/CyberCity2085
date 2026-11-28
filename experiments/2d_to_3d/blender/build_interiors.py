@@ -138,7 +138,7 @@ def build(name):
     apartment_shelter = name.endswith("_apartment_shelter")
     if cafe or blacksite or apartment_shelter:
         worktop_family = "Blacksite" if blacksite else "shelter" if apartment_shelter else "cafe"
-        artwork_surface = "bedding" if apartment_shelter else "worktop"
+        artwork_surface = "fabric" if apartment_shelter else "worktop"
         illustrated_worktop = make_material(f"Original {worktop_family} {artwork_surface} artwork", (.2,.2,.2,1), 0,.83)
         nodes = illustrated_worktop.node_tree.nodes
         artwork = nodes.new("ShaderNodeTexImage")
@@ -778,6 +778,10 @@ def build(name):
         elif kind == "sofa" and apartment_shelter:
             build_facility_fixture(group, "shelter_sofa", x, y, w, d,
                                    shelter_iron, bedding_canvas, bedding_blankets[0])
+            for part in group.children:
+                if part.name.startswith(("Mismatched sofa cushion", "Shelter sofa back")):
+                    project_work_surface(part, part.location.x, part.location.y)
+            merge_fixture_meshes(group, "Shelter patched sofa")
         elif kind == "sofa" and name == "city_interior_medical_clinic":
             # The original waiting islands show two outward-facing rows of three seats.
             box("Waiting island beam", (x,y,.25), (w*.35,d*.44,.055), steel,.025).parent = group
