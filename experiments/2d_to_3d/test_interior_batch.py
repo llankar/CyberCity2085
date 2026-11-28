@@ -722,6 +722,12 @@ def test_interior_maps_export_remaining_fixture_groups():
         if name.endswith(("_service_tunnel", "_maintenance_tunnel")):
             _, selected = fixtures(name)
             for identifier, kind in selected.items():
+                if kind == "machine":
+                    deck = next(nodes[index] for index in groups[f"Occludable_{identifier}"]
+                                if nodes[index]["name"].startswith("Tunnel instrument deck"))
+                    materials = {data["materials"][part["material"]]["name"]
+                                 for part in data["meshes"][deck["mesh"]]["primitives"]}
+                    assert "Original service tunnel worktop artwork" in materials, identifier
                 if kind == "crate":
                     index, = groups[f"Occludable_{identifier}"]
                     assert nodes[index]["name"].startswith("Tunnel maintenance case"), identifier
