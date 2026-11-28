@@ -156,6 +156,7 @@ def build(name):
     data_vault = name.endswith("_data_vault")
     server_room = name.endswith("_server_room")
     penthouse = name.endswith("_penthouse_atrium")
+    warehouse = name == "cybercity_inner_13_warehouse_floor"
     illustrated_family = next((family for applies, family in (
         (cafe, "cafe"), (blacksite, "Blacksite"), (apartment_shelter, "shelter"),
         (ruined_clinic, "ruined clinic"), (looted_vault, "vault"), (bunker, "bunker"),
@@ -163,7 +164,7 @@ def build(name):
         (underground_market, "underground market"), (abandoned_shelter, "abandoned safehouse"),
         (police_records, "police records"), (corporate_lobby, "corporate lobby"),
         (command_interior, "command interior"), (data_vault, "data vault"),
-        (server_room, "server room"), (penthouse, "penthouse"),
+        (server_room, "server room"), (penthouse, "penthouse"), (warehouse, "warehouse"),
     ) if applies), None)
     if illustrated_family is not None:
         artwork_surface = "surface" if apartment_shelter or ruined_clinic or detention or abandoned_shelter else "worktop"
@@ -605,7 +606,7 @@ def build(name):
         elif kind in {"workbench", "drums", "service_valve"}:
             build_industrial_fixture(group, kind, x, y, w, d, steel, partition_cap, rail,
                                      depot=depot)
-            if (depot or detention) and kind == "workbench":
+            if (depot or detention or warehouse) and kind == "workbench":
                 top = next(part for part in group.children if part.name.startswith("Workbench steel top"))
                 project_work_surface(top, top.location.x, top.location.y)
         elif kind == "floor_grate":

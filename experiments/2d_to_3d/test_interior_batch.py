@@ -814,6 +814,14 @@ def test_interior_maps_export_remaining_fixture_groups():
                     for index in groups[f"Occludable_{identifier}"]
                     for part in data["meshes"][nodes[index]["mesh"]]["primitives"]
                 ), identifier
+        if name == "cybercity_inner_13_warehouse_floor":
+            for bench in ("bench_mid", "bench_e", "bench_w", "bench_sw"):
+                top = next(nodes[index] for index in groups[f"Occludable_{bench}"]
+                           if nodes[index]["name"].startswith("Workbench steel top"))
+                assert any(
+                    data["materials"][part["material"]]["name"] == "Original warehouse worktop artwork"
+                    for part in data["meshes"][top["mesh"]]["primitives"]
+                ), bench
         if name.endswith("_detention_block"):
             is_wasteland = name.startswith("wasteland_")
             fronts = ("cells_n_front", "cells_s_front") if is_wasteland else (
