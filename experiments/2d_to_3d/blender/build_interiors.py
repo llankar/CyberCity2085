@@ -189,6 +189,15 @@ def build(name):
             "Lab cyan instrumentation": make_material(
                 "Blacksite teal specimen instrumentation", (.015,.62,.38,1), .3,.24, 1.4),
         }
+    if command_interior:
+        command_wall_display = make_material("Original command wall display", (.02,.08,.12,1), 0,.55,.32)
+        nodes = command_wall_display.node_tree.nodes
+        image = nodes.new("ShaderNodeTexImage")
+        image.image = artwork.image
+        shader = nodes["Principled BSDF"]
+        command_wall_display.node_tree.links.new(image.outputs["Color"], shader.inputs["Base Color"])
+        command_wall_display.node_tree.links.new(image.outputs["Color"], shader.inputs["Emission Color"])
+
     console_glass = make_material("Console low-light display", (.018,.17,.22,1), .12,.40, .18)
     screen = make_material("Terminal display", (.035,.52,.67,1), .08,.32)
     shader = screen.node_tree.nodes["Principled BSDF"]
@@ -601,7 +610,28 @@ def build(name):
             if depot and kind == "inspection_pit":
                 fixture_steel = depot_pit_steel
                 fixture_display = depot_warning
+            if command_interior and kind == "command_wall":
+                fixture_display = command_wall_display
             build_facility_fixture(group, kind, x, y, w, d, fixture_steel, partition_cap, fixture_display)
+            if command_interior and kind == "command_wall":
+                panels = sorted((part for part in group.children
+                                 if part.name.startswith("Command vertical display")),
+                                key=lambda part: part.location.x)
+                if name.endswith("_command_deck"):
+                    columns, top, bottom = (360, 411, 446, 516, 549, 598), 2, 34
+                else:
+                    columns, top, bottom = (289, 343, 430, 529, 614, 666), 39, 71
+                for panel, left, right in zip(panels, columns, columns[1:]):
+                    mesh = panel.data
+                    uv = mesh.uv_layers.active.data
+                    half_width = max(vertex.co.x for vertex in mesh.vertices)
+                    half_height = max(vertex.co.z for vertex in mesh.vertices)
+                    for loop in mesh.loops:
+                        px, _, pz = mesh.vertices[loop.vertex_index].co
+                        u = (px/half_width+1)/2
+                        v = (pz/half_height+1)/2
+                        uv[loop.index].uv = ((left+u*(right-left))/960, 1-(bottom-v*(bottom-top))/540)
+
             if ((apartment_shelter and kind == "shelter_kitchen")
                     or (ruined_clinic and kind == "clinic_reception")):
                 for part in group.children:

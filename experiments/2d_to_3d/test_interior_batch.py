@@ -659,6 +659,15 @@ def test_interior_maps_export_remaining_fixture_groups():
                               for part in primitives)
                     assert top + fixture.get("translation", [0, 0, 0])[1] > .90, identifier
         if name.endswith(("_control_center", "_command_deck")):
+            wall = groups["Occludable_north_display"]
+            screens = [nodes[index] for index in wall
+                       if nodes[index]["name"].startswith("Command vertical display")]
+            assert len(screens) == 5
+            for monitor in screens:
+                primitive, = data["meshes"][monitor["mesh"]]["primitives"]
+                material = data["materials"][primitive["material"]]
+                assert material["name"] == "Original command wall display"
+                assert "emissiveTexture" in material
             _, selected = fixtures(name)
             for identifier, kind in selected.items():
                 if kind not in {"table", "console"}:
