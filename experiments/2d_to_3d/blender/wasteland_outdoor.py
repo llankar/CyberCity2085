@@ -1738,8 +1738,11 @@ class WastelandOutdoors:
             fragment.parent = group
 
     def overpass_ruin(self, group, name, x, y, width, depth):
-        self.concrete_box("Ruined foundation", (x, y, .065),
-                          (width*.47, depth*.45, .065)).parent = group
+        foundation = self.concrete_box("Ruined foundation", (x, y, .065),
+                                       (width*.47, depth*.45, .065))
+        foundation.parent = group
+        top = max(foundation.data.polygons, key=lambda face: face.normal.z)
+        self.project_source_top(foundation.data, top, x, y, 0)
         front = 1 if name.startswith(("nw", "ne")) else -1
         side = -1 if name.startswith(("nw", "sw")) else 1
         # Keep fragment geometry inside the surveyed ruin footprint.

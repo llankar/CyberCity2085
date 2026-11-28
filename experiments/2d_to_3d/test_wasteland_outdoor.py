@@ -659,6 +659,11 @@ def test_collapsed_span_export_includes_textured_fracture_faces(variant):
             names = [nodes[index]["name"] for index in ruin["children"]]
             assert any(name.startswith(part) for name in names)
             assert sum(name.startswith("Scattered concrete fragment") for name in names) == 4
+            foundation = next(nodes[index] for index in ruin["children"]
+                              if nodes[index]["name"].startswith("Ruined foundation"))
+            cap, = [part for part in data["meshes"][foundation["mesh"]]["primitives"]
+                    if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+            assert "TEXCOORD_0" in cap["attributes"]
 
 
 def test_convoy_crossing_has_distinct_cargo_trucks():
