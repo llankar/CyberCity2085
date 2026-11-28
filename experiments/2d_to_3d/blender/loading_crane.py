@@ -8,7 +8,7 @@ from create_hardsurface_crate import box
 
 def build_crane(group, x, y, width, depth, steel, beam, *, height, outreach=2.65,
                 basin_depth=0, submerged_feet=(), compact_footings=False, lattice_jib=False,
-                jib_yaw=0.0):
+                jib_yaw=0.0, project_footing_top=None):
     parts = []
     def member(label, position, dimensions, material):
         parts.append(box(label, position, dimensions, material, .018))
@@ -26,6 +26,10 @@ def build_crane(group, x, y, width, depth, steel, beam, *, height, outreach=2.65
         member("Crane footing", (x,y+side*depth*.32,.12),
                (min(width*.41,.36),min(depth*.14,.44),.12) if compact_footings
                else (width*.41,depth*.14,.12), steel)
+        if project_footing_top is not None:
+            footing = parts[-1]
+            top = max(footing.data.polygons, key=lambda face: face.normal.z)
+            project_footing_top(footing.data, top, x, foot_y, 0)
         member("Crane portal leg", (x,y+side*depth*.32,height*.5),
                (.13,.15,height*.5), beam)
     member("Crane portal beam", (x,y,height), (.16,depth*.44,.14), beam)
