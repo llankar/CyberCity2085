@@ -570,9 +570,10 @@ def build(name):
     if transit_interchange:
         bus_enamel = make_material("Transit bus enamel", (.096,.126,.146,1), .48,.44)
         bus_glass = make_material("Transit bus smoked glazing", (.019,.050,.063,1), .37,.24)
-    weathered_facades = civic or industrial or waterfront
+    holo_square = name == "city_district_holo_square"
+    weathered_facades = civic or industrial or waterfront or holo_square
     facade_surface = textured_material(
-        "Civic weathered concrete" if civic else "Industrial weathered concrete",
+        "Civic weathered concrete" if civic or holo_square else "Industrial weathered concrete",
         out / "facade_concrete.png", .83
     ) if weathered_facades else wall
     if weathered_facades:
@@ -802,6 +803,12 @@ def build(name):
                     uv.data[loop].uv = (vx/gw+.5, vy/gh+.5)
             if is_building:
                 add_roof_fans(identifier, group, height)
+                if holo_square:
+                    for (start, end), face in zip(zip(points, points[1:]+points[:1]), mesh.polygons[2:]):
+                        repeat = math.dist(start, end)/2.7
+                        for loop, coord in zip(face.loop_indices,
+                                               ((0,0),(repeat,0),(repeat,height/2.7),(0,height/2.7))):
+                            uv.data[loop].uv = coord
                 if civic:
                     build_civic_roof_coping(identifier, group, points, height, frame, roof, gw, gh)
                     edges = zip(points,points[1:]+points[:1])

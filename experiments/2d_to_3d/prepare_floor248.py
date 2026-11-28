@@ -231,7 +231,8 @@ def main():
         bay_donors = {row["id"]: (434, 135, 520, 218) for row in survey["walls"]
                       if row["id"].endswith("_bay") or row["id"].startswith("guardroom_")}
         result = restore_donor_pavement(result, original, survey, bay_donors)
-    if (args.map in {"city_district_tech_market", "city_district_civic_center", "city_district_riot_square"}
+    if (args.map in {"city_district_tech_market", "city_district_civic_center", "city_district_riot_square",
+                     "city_district_holo_square"}
             or args.map.endswith(("_civic_plaza", "_industrial_district", "_freight_yard",
                                   "_waterfront_docks", "_bridge_access"))):
         with Image.open(LAB / "sources/environment169/concrete_wall_001/diff.jpg") as concrete:
