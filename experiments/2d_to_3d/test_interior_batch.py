@@ -194,6 +194,16 @@ def test_metro_column_and_stair_details_keep_independent_visibility():
     nodes = data["nodes"]
     columns = [node for node in nodes if node["name"].startswith("Occludable_column_")]
     assert len(columns) == 10
+    fixtures_top = [node for node in nodes if node["name"].split(".")[0] in {
+        "Metro platform bench", "Metro ticket machine", "Metro information kiosk",
+    }]
+    assert {node["name"].split(".")[0] for node in fixtures_top} == {
+        "Metro platform bench", "Metro ticket machine", "Metro information kiosk",
+    }
+    for fixture in fixtures_top:
+        top, = [part for part in data["meshes"][fixture["mesh"]]["primitives"]
+                if data["materials"][part["material"]]["name"] == "Original industrial wall top artwork"]
+        assert "TEXCOORD_0" in top["attributes"]
     for column in columns:
         parts = [nodes[index]["name"] for index in column["children"]]
         cap, = [nodes[index] for index in column["children"] if nodes[index]["name"].endswith(" cap")]

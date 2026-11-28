@@ -1111,6 +1111,10 @@ def build(name):
         elif metro and (kind == "table" or identifier.startswith("ticket_")):
             fixture = "metro_bench" if kind == "table" else "metro_ticket_machine"
             build_facility_fixture(group, fixture, x, y, w, d, steel, partition_cap, console_glass)
+            surface_label = "Platform bench seat" if kind == "table" else "Ticket machine enclosure"
+            surface = next(part for part in group.children if part.name.startswith(surface_label))
+            project_work_surface(surface, surface.location.x, surface.location.y, material=wall_top)
+            merge_fixture_meshes(group, "Metro platform bench" if kind == "table" else "Metro ticket machine")
         elif apartment_shelter and kind == "table":
             build_facility_fixture(group, "shelter_table", x, y, w, d, shelter_wood, shelter_iron, screen)
         elif looted_vault and kind == "table":
