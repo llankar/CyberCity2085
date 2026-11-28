@@ -681,13 +681,21 @@ def test_interior_maps_export_remaining_fixture_groups():
                 blanket = next(nodes[index] for index in groups[f"Occludable_{identifier}"]
                                if nodes[index]["name"].startswith("Shelter folded blanket"))
                 assert any(
-                    data["materials"][part["material"]]["name"] == "Original shelter fabric artwork"
+                    data["materials"][part["material"]]["name"] == "Original shelter surface artwork"
                     for part in data["meshes"][blanket["mesh"]]["primitives"]
                 ), identifier
+            worktops = [nodes[index] for index in groups["Occludable_north_kitchen"]
+                        if nodes[index]["name"].startswith("Shelter kitchen worktop")]
+            assert len(worktops) == 2
+            for worktop in worktops:
+                assert any(
+                    data["materials"][part["material"]]["name"] == "Original shelter surface artwork"
+                    for part in data["meshes"][worktop["mesh"]]["primitives"]
+                )
             sofa_index, = groups["Occludable_sofa_center"]
             sofa = data["meshes"][nodes[sofa_index]["mesh"]]
             assert any(
-                data["materials"][part["material"]]["name"] == "Original shelter fabric artwork"
+                data["materials"][part["material"]]["name"] == "Original shelter surface artwork"
                 for part in sofa["primitives"]
             )
             table_index, = groups["Occludable_table_center"]

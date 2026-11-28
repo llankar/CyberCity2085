@@ -138,7 +138,7 @@ def build(name):
     apartment_shelter = name.endswith("_apartment_shelter")
     if cafe or blacksite or apartment_shelter:
         worktop_family = "Blacksite" if blacksite else "shelter" if apartment_shelter else "cafe"
-        artwork_surface = "fabric" if apartment_shelter else "worktop"
+        artwork_surface = "surface" if apartment_shelter else "worktop"
         illustrated_worktop = make_material(f"Original {worktop_family} {artwork_surface} artwork", (.2,.2,.2,1), 0,.83)
         nodes = illustrated_worktop.node_tree.nodes
         artwork = nodes.new("ShaderNodeTexImage")
@@ -557,6 +557,10 @@ def build(name):
             fixture_steel = stretcher_frame if kind == "clinic_reception" and ruined_clinic else steel
             fixture_display = depot_warning if kind == "inspection_pit" else bunker_display if bunker else screen
             build_facility_fixture(group, kind, x, y, w, d, fixture_steel, partition_cap, fixture_display)
+            if apartment_shelter and kind == "shelter_kitchen":
+                for part in group.children:
+                    if part.name.startswith("Shelter kitchen worktop"):
+                        project_work_surface(part, part.location.x, part.location.y)
             if bunker and identifier == "command_console":
                 box("Bunker terminal bridge", (x,y+d*.29,1.06),
                     (w*.43,d*.12,.17),partition_cap,.023).parent = group
