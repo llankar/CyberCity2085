@@ -195,6 +195,8 @@ def build(name):
                 "Blacksite teal specimen instrumentation", (.015,.62,.38,1), .3,.24, 1.4),
         }
     if penthouse:
+        atrium_leaf = make_material("Atrium deep foliage", (.033,.079,.026,1), 0,.88)
+        atrium_vessel = make_material("Atrium graphite planter", (.038,.043,.049,1), .34,.74)
         illustrated_water = illustrated_worktop.copy()
         illustrated_water.name = "Original penthouse fountain water"
         water_shader = illustrated_water.node_tree.nodes["Principled BSDF"]
@@ -966,7 +968,9 @@ def build(name):
                 project_work_surface(seat, x, y)
                 project_work_surface(backrest, *back[:2])
         elif kind == "planter":
-            box(identifier+" vessel", (x,y,.20), (w*.46,d*.46,.20), steel).parent = group
+            vessel = atrium_vessel if penthouse else steel
+            foliage = atrium_leaf if penthouse else leaves
+            box(identifier+" vessel", (x,y,.20), (w*.46,d*.46,.20), vessel).parent = group
             for offset in (-.28,0,.28):
                 bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1, location=(
                     x+(0 if vertical else offset*w), y+(offset*d if vertical else 0), .52
@@ -974,7 +978,9 @@ def build(name):
                 shrub = bpy.context.object
                 shrub.name = identifier+" foliage"
                 shrub.scale = (min(w*.23,.38),min(d*.23,.38),.25)
-                shrub.data.materials.append(leaves)
+                if penthouse:
+                    shrub.scale.z *= 1.26 if offset == 0 else .83
+                shrub.data.materials.append(foliage)
                 shrub.parent = group
         elif kind == "gate":
             for side in (-1,1):
