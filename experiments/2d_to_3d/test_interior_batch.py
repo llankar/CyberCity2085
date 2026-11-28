@@ -658,6 +658,17 @@ def test_interior_maps_export_remaining_fixture_groups():
                     top = max(data["accessors"][part["attributes"]["POSITION"]]["max"][1]
                               for part in primitives)
                     assert top + fixture.get("translation", [0, 0, 0])[1] > .90, identifier
+        if name.endswith(("_control_center", "_command_deck")):
+            _, selected = fixtures(name)
+            for identifier, kind in selected.items():
+                if kind not in {"table", "console"}:
+                    continue
+                top = next(nodes[index] for index in groups[f"Occludable_{identifier}"]
+                           if nodes[index]["name"] == f"{identifier} worktop")
+                assert any(
+                    data["materials"][part["material"]]["name"] == "Original command interior worktop artwork"
+                    for part in data["meshes"][top["mesh"]]["primitives"]
+                ), identifier
         if name == "city_interior_corporate_lobby":
             _, selected = fixtures(name)
             for identifier, kind in selected.items():

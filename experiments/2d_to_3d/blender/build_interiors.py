@@ -151,12 +151,14 @@ def build(name):
     corporate_lobby = name == "city_interior_corporate_lobby"
     if corporate_lobby:
         lobby_seat_fabric = make_material("Corporate lobby blue upholstery", (.027,.068,.093,1), 0,.78)
+    command_interior = name.endswith(("_control_center", "_command_deck"))
     illustrated_family = next((family for applies, family in (
         (cafe, "cafe"), (blacksite, "Blacksite"), (apartment_shelter, "shelter"),
         (ruined_clinic, "ruined clinic"), (looted_vault, "vault"), (bunker, "bunker"),
         (depot, "maintenance depot"), (relay_room, "relay room"), (detention, "detention block"),
         (underground_market, "underground market"), (abandoned_shelter, "abandoned safehouse"),
         (police_records, "police records"), (corporate_lobby, "corporate lobby"),
+        (command_interior, "command interior"),
     ) if applies), None)
     if illustrated_family is not None:
         artwork_surface = "surface" if apartment_shelter or ruined_clinic or detention or abandoned_shelter else "worktop"
@@ -996,7 +998,8 @@ def build(name):
             desk_finish = bunker_furniture if bunker else worktop
             desktop = box(identifier+" worktop", (x,y,.72), (w*.48,d*.46,.065), desk_finish)
             desktop.parent = group
-            if cafe or blacksite or bunker or detention or abandoned_shelter or police_records or corporate_lobby:
+            if (cafe or blacksite or bunker or detention or abandoned_shelter or police_records
+                    or corporate_lobby or command_interior):
                 project_work_surface(desktop, x, y)
             if blacksite:
                 for side in (-1, 1):
