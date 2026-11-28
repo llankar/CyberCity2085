@@ -841,8 +841,11 @@ class WastelandOutdoors:
                 height = (step+1)*.12
                 tread_y = y+direction*d*((step+.5)/6-.5)
                 if self.ruined_transit:
-                    self.concrete_box(name, (x,tread_y,height/2),
-                                      (w*.48,d/12,height/2), .012).parent = group
+                    tread = self.concrete_box(name, (x,tread_y,height/2),
+                                              (w*.48,d/12,height/2), .012)
+                    tread.parent = group
+                    top = max(tread.data.polygons, key=lambda face: face.normal.z)
+                    self.project_source_top(tread.data, top, x, tread_y, 0)
                     box("Station stair worn nosing",
                         (x,tread_y-direction*d*.071,height),
                         (w*.45,d*.012,.013), self.steel,.006).parent = group

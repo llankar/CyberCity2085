@@ -417,6 +417,17 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                     assert sum(nodes[i]["name"].startswith("Quay bollard crown")
                                for i in quay["children"]) == bollards
         if name.endswith("_ruined_transit_plaza"):
+            for row in surveyed:
+                identifier = row["id"]
+                if not identifier.startswith("stairs_") or "rect" not in row:
+                    continue
+                stairs = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
+                treads = [nodes[i] for i in stairs["children"] if nodes[i]["name"].startswith(identifier)]
+                assert len(treads) == 6
+                for tread in treads:
+                    top, = [part for part in data["meshes"][tread["mesh"]]["primitives"]
+                            if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                    assert "TEXCOORD_0" in top["attributes"]
             for identifier in ("west_platform", "east_platform"):
                 platform = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
                 deck, = [nodes[i] for i in platform["children"]
