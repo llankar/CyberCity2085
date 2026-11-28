@@ -1774,7 +1774,9 @@ class WastelandOutdoors:
         group.rotation_euler.z = yaw
 
         def part(label, along, across, z, dimensions, material):
-            box(label, (along,across,z), dimensions, material,.019).parent = group
+            obj = box(label, (along,across,z), dimensions, material,.019)
+            obj.parent = group
+            return obj
 
         part("Wagon underframe", 0,0,.30, (length*.47,width*.43,.13), self.dark)
         part("Wagon coupling", 0,0,.36, (length*.49,width*.105,.049), self.dark)
@@ -1813,7 +1815,20 @@ class WastelandOutdoors:
                  (length*.18,width*.028,.025), self.dark)
         else:
             part("Covered wagon body", 0,0,.81, (length*.443,width*.416,.405), self.steel)
-            part("Covered wagon roof", 0,0,1.245, (length*.461,width*.439,.066), self.steel)
+            roof = part("Covered wagon roof", 0,0,1.245, (length*.461,width*.439,.066), self.steel)
+            if self.surveyed_surface is not None:
+                roof.data.materials.append(self.surveyed_surface)
+                uv = roof.data.uv_layers.active
+                cosine, sine = math.cos(yaw), math.sin(yaw)
+                for face in roof.data.polygons:
+                    if face.normal.z < .9:
+                        continue
+                    face.material_index = 1
+                    for loop in face.loop_indices:
+                        point = roof.data.vertices[roof.data.loops[loop].vertex_index].co
+                        world_x = x+cosine*point.x-sine*point.y
+                        world_y = y+sine*point.x+cosine*point.y
+                        uv.data[loop].uv = (world_x/self.gw+.5,world_y/self.gh+.5)
             for seam in (-.34, -.17, 0, .17, .34):
                 part("Covered wagon roof seam", seam*length,0,1.315,
                      (.018,width*.425,.013), self.dark)
