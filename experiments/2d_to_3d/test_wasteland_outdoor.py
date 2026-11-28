@@ -600,6 +600,11 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 label = node["name"]
                 if label.startswith("Occludable_") and ("ruin" in label or label.endswith("ne_corner")):
                     parts = [nodes[index]["name"] for index in node["children"]]
+                    base = next(nodes[index] for index in node["children"]
+                                if " rubble base" in nodes[index]["name"])
+                    cap, = [part for part in data["meshes"][base["mesh"]]["primitives"]
+                            if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                    assert "TEXCOORD_0" in cap["attributes"]
                     assert sum(part.startswith("Exposed corner column") for part in parts) == 2
                     assert any(part.startswith("Broken upper floor remnant") for part in parts)
                     assert sum(part.startswith("Surviving blue facade panel") for part in parts) == 4
