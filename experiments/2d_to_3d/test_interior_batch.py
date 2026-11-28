@@ -1049,8 +1049,13 @@ def test_interior_maps_export_remaining_fixture_groups():
                     for part in data["meshes"][tray["mesh"]]["primitives"]
                 ), identifier
             for side in ("nw", "ne", "sw", "se"):
-                parts = [nodes[index]["name"] for index in groups[f"Occludable_vault_wall_{side}"]]
-                assert sum(part.startswith("Vault ring armor cap") for part in parts) == 4
+                caps = [nodes[index] for index in groups[f"Occludable_vault_wall_{side}"]
+                        if nodes[index]["name"].startswith("Vault ring armor cap")]
+                assert len(caps) == 4
+                for cap in caps:
+                    top, = [part for part in data["meshes"][cap["mesh"]]["primitives"]
+                            if data["materials"][part["material"]]["name"] == "Original Wasteland wall top artwork"]
+                    assert "TEXCOORD_0" in top["attributes"]
         if name.endswith("_detention_block"):
             _, selected = fixtures(name)
             fronts = [identifier for identifier, kind in selected.items() if kind == "cell_front"]

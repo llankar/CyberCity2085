@@ -11,7 +11,7 @@ from mathutils.geometry import tessellate_polygon
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 from interior_batch import AGED_CONCRETE_INTERIORS, INTERIORS, MAPS, OUTPUT
-from create_hardsurface_crate import box, make_material
+from create_hardsurface_crate import box, make_material, texture_box_top
 from interior_furniture import (
     build_bed, build_containment_chamber, build_medical_scanner, build_rack, build_security_bay,
     build_checkpoint_fixture, build_industrial_fixture, build_safehouse_fixture, build_server_bank,
@@ -496,6 +496,7 @@ def build(name):
                               partition_cap,.011)
                     cap.rotation_euler.z = math.atan2(segment.y,segment.x)
                     cap.parent = group
+                    texture_box_top(cap, wall_top, gw, gh)
                 edges = [(a,b) for a,b in zip(outline, outline[1:]+outline[:1])
                          if math.dist(a,b) > .65]
                 start, end = min(edges, key=lambda edge: math.hypot(
