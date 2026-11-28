@@ -795,8 +795,16 @@ def test_clinic_and_shelter_plumbing_is_exported_as_geometry():
             pytest.skip(f"Build {name} on E: first")
         with path.open("rb") as glb:
             size = struct.unpack("<4sIII4s", glb.read(20))[3]
-            nodes = json.loads(glb.read(size))["nodes"]
+            data = json.loads(glb.read(size))
+        nodes = data["nodes"]
         groups = {node["name"]: node["children"] for node in nodes if node.get("children")}
+        if name.endswith("_ruined_clinic"):
+            reception_index, = groups["Occludable_reception"]
+            reception = data["meshes"][nodes[reception_index]["mesh"]]
+            assert any(
+                data["materials"][part["material"]]["name"] == "Original ruined clinic worktop artwork"
+                for part in reception["primitives"]
+            ), name
         _, selected = fixtures(name)
         modeled = {identifier: parts[kind] for identifier, kind in selected.items() if kind in parts}
         assert len(modeled) == expected, name

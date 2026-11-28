@@ -631,7 +631,6 @@ def build_facility_fixture(group, kind, x, y, w, d, steel, trim, screen):
             part("Clinic terminal stand", length*offset,width*.14,.893,.09,.085,.04,trim)
             part("Clinic idle terminal", length*offset,width*.13,1.045,.17,.045,.15,steel)
         part("Clinic records tray", length*.04,width*.14,.877,.16,.11,.022,trim)
-        merge_fixture_meshes(group, "Ruined clinic reception")
     elif kind == "vault_looters_table":
         for end in (-1, 1):
             part("Salvage table trestle", end*length*.33,0,.34,.047,width*.38,.34,trim)
