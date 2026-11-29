@@ -1169,7 +1169,11 @@ def test_trainyard_wagon_geometry_varies_by_reference_type(variant):
     parts = [nodes[index]["name"] for index in bridge["children"]]
     assert any(part.startswith("Turntable circular rim") for part in parts)
     assert sum(part.startswith("Turntable bridge rail") for part in parts) == 2
-    assert sum(part.startswith("Turntable bridge deck") for part in parts) == 1
+    deck, = [nodes[index] for index in bridge["children"]
+             if nodes[index]["name"].startswith("Turntable bridge deck")]
+    top, = [part for part in data["meshes"][deck["mesh"]]["primitives"]
+            if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+    assert "TEXCOORD_0" in top["attributes"]
     assert sum(part.startswith("Turntable bridge edge beam") for part in parts) == 2
     assert sum(part.startswith("Turntable sleeper") for part in parts) == 15
     for identifier, fragments in (("northwest_ruin", 3), ("northeast_ruin", 2)):

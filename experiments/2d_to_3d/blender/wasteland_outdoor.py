@@ -2127,8 +2127,11 @@ class WastelandOutdoors:
         rim.parent = bridge
 
         gauge = wagon_width * .63
-        box("Turntable bridge deck", (0,0,.023),
-            (length*.486,gauge*.79,.023),self.dark,.009).parent = bridge
+        deck = box("Turntable bridge deck", (0,0,.023),
+                   (length*.486,gauge*.79,.023),self.dark,.009)
+        deck.parent = bridge
+        if self.surveyed_surface is not None:
+            texture_box_top(deck, self.surveyed_surface, self.gw, self.gh, bridge.matrix_basis)
         for index in range(-7, 8):
             sleeper = box("Turntable sleeper", (index*length/16, 0, .052),
                           (length/48, gauge*.75, .030), self.dark, .008)
