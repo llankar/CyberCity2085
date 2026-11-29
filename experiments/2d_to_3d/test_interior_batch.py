@@ -471,6 +471,8 @@ def test_modular_perimeters_have_level_textured_crowns():
     atypical_walls = {
         "city_interior_penthouse_atrium": {"west_edge", "east_edge", "north_edge_w", "north_edge_e", "south_edge"},
         "city_interior_command_deck": {"west_wall", "east_wall", "south_wall_w", "south_wall_e"},
+        "city_industrial_security_checkpoint": {"west_wall", "east_wall"},
+        "city_interior_police_records": {"west_wall", "east_wall"},
     }
     checked = 0
     for manifest in directory.glob("*/fixtures.json"):
@@ -495,7 +497,7 @@ def test_modular_perimeters_have_level_textured_crowns():
                         or item["name"] == "Original penthouse worktop artwork")
         assert_level_service_wall_caps(data, sorted(walls), material)
         checked += 1
-    assert checked >= 37
+    assert checked >= 39
 
 
 def test_split_perimeters_have_level_textured_crowns_and_open_entrances():

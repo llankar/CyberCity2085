@@ -354,6 +354,9 @@ def build(name):
     elif name == "city_interior_command_deck":
         command_ids = {"west_wall", "east_wall", "south_wall_w", "south_wall_e"}
         perimeter = {row["id"]: row["rect"] for row in survey["walls"] if row["id"] in command_ids}
+    elif name in {"city_industrial_security_checkpoint", "city_interior_police_records"}:
+        perimeter = {row["id"]: row["rect"] for row in survey["walls"]
+                     if row["id"] in {"west_wall", "east_wall"}}
     for row in survey["walls"] + manifest.get("decorative", []):
         identifier = row["id"]
         kind = selected.get(identifier, row.get("model"))
@@ -604,7 +607,9 @@ def build(name):
                 north = perimeter.get("north_wall") or perimeter.get(f"north_wall_{flank}")
                 if north is not None:
                     y1 = north[3]
-                y2 = (perimeter.get("south_wall") or perimeter[f"south_wall_{flank}"])[1]
+                south = perimeter.get("south_wall") or perimeter.get(f"south_wall_{flank}")
+                if south is not None:
+                    y2 = south[1]
             if identifier in {"west_edge", "east_edge"}:
                 flank = "w" if identifier == "west_edge" else "e"
                 y1 = perimeter[f"north_edge_{flank}"][3]
