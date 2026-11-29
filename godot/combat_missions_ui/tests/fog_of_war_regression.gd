@@ -131,6 +131,13 @@ func run() -> void:
 	assert(mission.enemy_units[0].position == Vector2i(20, 11), "Starver pursuit stops adjacent at its extra stride")
 	assert(mission.enemy_units[0].ap == 0, "the extra stride preserves precisely the AP needed for one attack")
 	mission.player_units[0].hp = 20
+	seed(2085)
+	for attempt in range(20):
+		mission._enemy_attack(0, 0, "grunt")
+		if mission.player_units[0].hp < 20:
+			break
+	assert(mission.player_units[0].hp == 14, "a Starver grunt bite gains two damage over the ordinary grunt attack")
+	mission.player_units[0].hp = 20
 	mission.player_units[0].position = Vector2i(20, 7)
 	mission.enemy_units.assign([{"hp": 20, "ap": 3, "position": center, "vision_range": 5, "enemy_subtype": "psi"}])
 	mission._unit_tokens["e0"] = routed_token

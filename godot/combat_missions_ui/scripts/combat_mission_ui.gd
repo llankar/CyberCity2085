@@ -2144,6 +2144,9 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String) -> void
 		"psi":       damage = 2; base_hit = 65.0
 		_:           damage = 2; base_hit = 60.0
 
+	if melee:
+		damage += maxi(2, ceili(float(damage) / 4.0))
+
 	var defense: int = int(target.get("defense", 4))
 	var chance: float = clampf(base_hit - float(defense) * 3.0, 10.0, 90.0)
 	if target_index in defend_indices:
@@ -2178,7 +2181,8 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String) -> void
 				str(enemy.get("name","?")), str(target.get("name","?")), damage, stress_gain])
 	else:
 		target["stress"] = mini(100, int(target.get("stress", 0)) + 5)
-		_log_event("%s hits %s for %d." % [
+		var attack_message := "%s bites %s for %d." if melee else "%s hits %s for %d."
+		_log_event(attack_message % [
 				str(enemy.get("name","?")), str(target.get("name","?")), damage])
 	player_units[target_index] = target
 
