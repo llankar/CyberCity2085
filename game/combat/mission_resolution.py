@@ -97,6 +97,8 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
         if combat_state is not None
         else {}
     )
+    returned_participants = surviving_participants + evacuated_patients
+    returned_ids = {id(character) for character in returned_participants}
     for unit in all_player_units:
         if not unit.character:
             continue
@@ -104,7 +106,7 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
             "kills": getattr(unit, "_kills", 0),
             "damage_dealt": getattr(unit, "_damage_dealt", 0),
             "damage_taken": getattr(unit, "_damage_taken", 0),
-            "kia": unit.health <= 0,
+            "kia": id(unit.character) not in returned_ids,
             "xp_gained": getattr(unit.character, "_mission_xp_gained", 0),
             "objective_type": getattr(self.mission, "objective_type", ""),
             "civilian_rescue_reported": civilian_report is not None,
@@ -166,7 +168,7 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
         tactical_moments,
     )
     debrief_report = build_mission_debrief_report(
-        surviving_participants,
+        returned_participants,
         self.mission,
         victory,
         self.triggered_complication,
@@ -177,7 +179,7 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
     from game.narrative.agent_reputation import apply_agent_reputation_awards
 
     reputation_lines = apply_agent_reputation_awards(
-        surviving_participants,
+        returned_participants,
         debrief_report.reputation_awards,
     )
     self.game_state.latest_mission_debrief = debrief_report.to_dict()
