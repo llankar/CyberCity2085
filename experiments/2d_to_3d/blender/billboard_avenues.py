@@ -388,7 +388,7 @@ def build_bridge_surfaces(floor, water, retaining, fascia, roof, grid, canvas, n
             rib.rotation_euler.z = math.atan2(edge.y,edge.x)
 
 
-def build_freeway_deck(floor, wall, frame, roof, grid, canvas, rail_rows):
+def build_freeway_deck(floor, wall, frame, roof, grid, canvas, rail_rows, *, concrete):
     gw, gh = grid
     _, ch = canvas
     north, south = (gh/2-row*gh/ch for row in rail_rows)
@@ -437,7 +437,7 @@ def build_freeway_deck(floor, wall, frame, roof, grid, canvas, rail_rows):
             box("Freeway pier footing", (x,edge+side*.12,-1.66),
                 (.32,.21,.12), frame,.025)
             box("Freeway pier shaft", (x,edge+side*.11,-1.075),
-                (.19,.16,.50), wall,.018)
+                (.19,.16,.50), concrete,.018)
             box("Freeway pier bearing", (x,edge,-.60),
                 (.33,.24,.083), frame,.02)
 
@@ -1215,7 +1215,8 @@ def build(name):
             continue
         if identifier.startswith(("pillar_", "platform_", "ramp_outer_")) or "_rail" in identifier:
             height = 1.8 if identifier.startswith("pillar_") else .22 if identifier.startswith("platform_") else .48
-            box(identifier, (x,y,height/2), (w*.49,d*.49,height/2), wall).parent = group
+            finish = facade_surface if freeway and identifier.startswith("pillar_") else wall
+            box(identifier, (x,y,height/2), (w*.49,d*.49,height/2), finish).parent = group
             trim = box(identifier + " trim", (x,y,height), (w*.49,d*.49,.035), frame)
             trim.parent = group
             texture_box_top(trim, roof, gw, gh)
@@ -1753,7 +1754,8 @@ def build(name):
                               rivers["north_river"], rivers["south_river"])
     elif freeway and len(deck_rails) == 2:
         rail_rows = deck_rails["highway_north_rail"], deck_rails["highway_south_rail"]
-        build_freeway_deck(floor, wall, frame, roof, (gw,gh), (cw,ch), rail_rows)
+        build_freeway_deck(floor, wall, frame, roof, (gw,gh), (cw,ch), rail_rows,
+                           concrete=facade_surface)
         ramp_traces = {row["id"]: row["points"] for row in survey["walls"]
                        if row["id"] in {"ramp_outer_w", "ramp_outer_e"}}
         if len(ramp_traces) == 2:

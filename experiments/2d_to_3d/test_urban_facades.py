@@ -445,6 +445,11 @@ def test_freeway_rails_follow_survey_segments(variant):
                     if material["name"] == "Industrial weathered concrete")
     assert "baseColorTexture" in concrete["pbrMetallicRoughness"]
     assert "normalTexture" in concrete
+    shafts = [node for node in nodes if node["name"].startswith("Freeway pier shaft")]
+    assert len(shafts) == 16
+    for shaft in shafts:
+        assert all(data["materials"][part["material"]] == concrete
+                   for part in data["meshes"][shaft["mesh"]]["primitives"])
     coping_centers = []
     for coping in copings:
         top, = [part for part in data["meshes"][coping["mesh"]]["primitives"]
