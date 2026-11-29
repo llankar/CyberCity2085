@@ -594,6 +594,11 @@ def test_checkpoint_bays_export_open_rooms_under_individual_cutaways():
         elif identifier.startswith("scanner_"):
             assert sum(part.startswith("Scanner conveyor slat") for part in parts) == 8
             assert sum(part.startswith("Scanner arch upright") for part in parts) == 2
+            cap, = [nodes[index] for index in roots[f"Occludable_{identifier}"]
+                    if nodes[index]["name"].startswith("Scanner arch cap")]
+            top, = [part for part in data["meshes"][cap["mesh"]]["primitives"]
+                    if data["materials"][part["material"]]["name"] == "Original checkpoint worktop artwork"]
+            assert "TEXCOORD_0" in top["attributes"]
         elif identifier.startswith("security_booth_"):
             assert any(part.startswith("Checkpoint reader display") for part in parts)
 

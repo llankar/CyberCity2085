@@ -386,7 +386,8 @@ def build_checkpoint_fixture(group, identifier, x, y, w, d, steel, trim, screen,
         for side in (-1,1):
             part("Scanner arch upright", length*.05,side*width*.37,.64,length*.13,width*.095,.57,steel)
             part("Scanner status strip", length*.05,side*width*.469,.79,length*.074,.017,.16,screen)
-        part("Scanner arch cap", length*.05,0,1.22,length*.132,width*.465,.06,steel)
+        cap = part("Scanner arch cap", length*.05,0,1.22,length*.132,width*.465,.06,steel)
+        project_top(cap, cap.location.x, cap.location.y)
     else:
         part("Checkpoint terminal plinth", 0,0,.09,length*.47,width*.47,.09,trim)
         part("Checkpoint terminal housing", 0,0,.51,length*.34,width*.38,.40,steel)
