@@ -876,7 +876,8 @@ def build(name):
             if name in ROOFTOPS and identifier.endswith(("_lift", "_plant")):
                 lift = identifier.endswith("_lift")
                 module = "urban_facade280/entrance.glb" if lift else "wall_fixtures282/vent.glb"
-                for fixture in place(library / module, group, (x,y-d*.46,.06 if lift else .22),
+                # Seat the back of the module against the south wall.
+                for fixture in place(library / module, group, (x,y-d*.46-.074,.06 if lift else .22),
                                      (w*.62,.16,1.54 if lift else .43), merge=True):
                     fixture.name = identifier + (" rooftop lift entrance" if lift else " plant ventilation grille")
             else:
