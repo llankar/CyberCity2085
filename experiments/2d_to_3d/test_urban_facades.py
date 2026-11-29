@@ -514,7 +514,8 @@ def test_holo_square_exports_occludable_obstacles_and_landmark():
                for part in data["meshes"][platform["mesh"]]["primitives"])
     parts = {nodes[index]["name"] for index in platform["children"]}
     assert {"Holo Square emitter", "Holo Square projection core",
-            "Holo Square lower plinth", "Holo Square upper plinth"} <= parts
+            "Holo Square lower plinth", "Holo Square upper plinth",
+            "Holo Square rear inset trim", "Holo Square rear inset light"} <= parts
     assert sum(part.startswith("Holo Square projection ring ") for part in parts) == 4
     core, = [nodes[index] for index in platform["children"]
              if nodes[index]["name"] == "Holo Square projection core"]

@@ -846,6 +846,13 @@ def build(name):
                 depth = [py for _,py in points]
                 if identifier == "holo_platform":
                     radius = min(max(widths)-min(widths), max(depth)-min(depth))*.27
+                    # Bridge the section of inset trim hidden by the painted projection.
+                    trim_x = (955/cw-.5)*gw
+                    trim_y = (.5-424/ch)*gh
+                    box("Holo Square rear inset trim", (trim_x,trim_y,.248),
+                        (51*gw/cw,7*gh/ch,.030),frame,.012).parent = island
+                    box("Holo Square rear inset light", (trim_x,trim_y,.281),
+                        (49*gw/cw,1.3*gh/ch,.006),signs[0],.003).parent = island
                     for tier, scale, elevation, material in (
                         ("lower plinth", 1.36, .28, wall),
                         ("upper plinth", 1.12, .39, frame),
