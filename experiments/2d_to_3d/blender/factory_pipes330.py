@@ -42,7 +42,7 @@ for side in ("west", "east"):
     for panel in panels:
         panel.matrix_world = fit @ panel.matrix_world
 project_service_wall_caps(bpy.context.scene.objects, map_path.with_suffix(".png"), grid,
-                          "Original factory wall top artwork")
+                          "Original factory wall top artwork", stagger=False)
 cargo = phase.parents[1] / "environment-library/assets/cargo_crate274/model.glb"
 ids = {"north_crates_far", "west_crates", "east_crates"}
 placed = 0

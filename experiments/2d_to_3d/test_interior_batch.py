@@ -480,6 +480,7 @@ def test_factory_console_and_shelf_groups_are_native_geometry():
     roots = [nodes[index] for index in data["scenes"][data["scene"]]["nodes"]]
     assert sum(" retained pipe shoe" in node["name"] for node in roots) == 8
     wall_bounds = {}
+    crown_heights = []
     for side in ("west", "east", "north", "south_west", "south_east"):
         wall = groups[f"Occludable_{side}_wall"]
         crowns = [
@@ -490,6 +491,7 @@ def test_factory_console_and_shelf_groups_are_native_geometry():
             if data["materials"][part["material"]]["name"] == "Original factory wall top artwork"
         ]
         assert crowns and all("TEXCOORD_0" in part["attributes"] for part in crowns)
+        crown_heights.extend(data["accessors"][part["attributes"]["POSITION"]]["max"][1] for part in crowns)
         bounds = []
         for index in wall["children"]:
             panel = nodes[index]
@@ -501,6 +503,7 @@ def test_factory_console_and_shelf_groups_are_native_geometry():
                 position = data["accessors"][part["attributes"]["POSITION"]]
                 bounds.extend((position["min"][2] * scale + offset, position["max"][2] * scale + offset))
         wall_bounds[side] = min(bounds), max(bounds)
+    assert max(crown_heights) == pytest.approx(min(crown_heights), abs=1e-4)
     for side in ("west", "east"):
         assert wall_bounds[side] == pytest.approx(
             (wall_bounds["north"][1], wall_bounds[f"south_{side}"][0]), abs=1e-4

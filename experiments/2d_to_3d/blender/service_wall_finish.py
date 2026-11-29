@@ -24,7 +24,7 @@ def wall_cap_material(artwork_path, material_name):
     return coping
 
 
-def project_service_wall_caps(objects, artwork_path, grid, material_name):
+def project_service_wall_caps(objects, artwork_path, grid, material_name, *, stagger=True):
     coping = wall_cap_material(artwork_path, material_name)
     for wall in objects:
         if not wall.name.startswith("Wall269 framed panel") or wall.parent is None:
@@ -32,7 +32,8 @@ def project_service_wall_caps(objects, artwork_path, grid, material_name):
         if not wall.parent.name.startswith("Occludable_") or "wall" not in wall.parent.name.lower():
             continue
         # Separate coincident surfaces and resolve corners between wall runs.
-        rise = .018 if any(side in wall.parent.name for side in ("north", "south")) else .009
+        transverse = any(side in wall.parent.name for side in ("north", "south"))
+        rise = .018 if stagger and transverse else .009
         project_wall_cap(wall, coping, grid, rise=rise)
 
 
