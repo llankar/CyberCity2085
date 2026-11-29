@@ -102,7 +102,7 @@ func play_action(action: String, toward: Vector2 = Vector2.ZERO) -> bool:
 func _process(delta: float) -> void:
 	_elapsed += delta
 	_pulse = sin(_elapsed * 3.0) * 0.5 + 0.5
-	if not manifest.is_empty() and atlas != null:
+	if model_body_visible and not manifest.is_empty() and atlas != null:
 		var anim: Dictionary = (manifest.get("animations", {}) as Dictionary).get(clip, {})
 		if not anim.is_empty():
 			var rows: Array = anim.get("rows", [])

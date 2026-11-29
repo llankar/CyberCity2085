@@ -407,9 +407,16 @@ func _instantiate_actor_model(kind: String) -> Node3D:
 	actor.add_child(body)
 	var players := body.find_children("*", "AnimationPlayer", true, false)
 	if not players.is_empty():
-		actor.set_meta("animation_player", players[0])
+		var player := players[0] as AnimationPlayer
+		actor.set_meta("animation_player", player)
+		player.animation_finished.connect(_on_actor_clip_finished.bind(actor))
 		_update_actor_clip(actor, "idle")
 	return actor
+
+
+func _on_actor_clip_finished(_clip: StringName, actor: Node3D) -> void:
+	if actor.get_meta("last_action", "") not in ["death", "cover"]:
+		_update_actor_clip(actor, "idle")
 
 
 func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void:

@@ -15,7 +15,9 @@ func run() -> void:
 	var clips := AnimationLibrary.new()
 	clips.add_animation("Hard stand", Animation.new())
 	clips.add_animation("MedicalAidPrototype", Animation.new())
+	clips.add_animation("DeathStudy", Animation.new())
 	player.add_animation_library("", clips)
+	player.animation_finished.connect(field._on_actor_clip_finished.bind(actor))
 
 	token.model_body_visible = false
 	token.play_action("heal")
@@ -23,6 +25,15 @@ func run() -> void:
 	var passed := player.current_animation == "MedicalAidPrototype"
 	if not passed:
 		push_error("Native heal fell back to idle")
+	player.advance(2.0)
+	if player.current_animation != "Hard stand":
+		push_error("Native actor did not return to idle after healing")
+		passed = false
+	field._update_actor_clip(actor, "death", true)
+	player.advance(2.0)
+	if player.assigned_animation != "DeathStudy":
+		push_error("Native actor lost its terminal death pose")
+		passed = false
 	field.free()
 	token.free()
 	actor.free()
