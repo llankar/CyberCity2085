@@ -134,14 +134,19 @@ def generate_mission_board(game_state: "GameState", board_size: int | None = Non
         mission.id = f"{mission.id}_d{game_state.calendar.current_day}_s{slot}"
         mission.title = f"{mission.title} {t('mission.board.day_suffix', game_state.ui_language, day=game_state.calendar.current_day)}"
         mission_tag_names = [tag.name for tag in mission.tags]
-        mission.possible_complications.extend(
-            select_complications(
-                district_pressure=pressure_score,
-                mission_tags=mission_tag_names,
-                seed=_mission_seed(game_state) + slot,
-            )
+        authored = mission.possible_complications
+        situational = select_complications(
+            district_pressure=pressure_score,
+            mission_tags=mission_tag_names,
+            seed=_mission_seed(game_state) + slot,
         )
-        mission.possible_complications = mission.possible_complications[:2]
+        # Reserve the first slot for the contract's signature complication.
+        # Give the district a chance to affect the second slot even when the
+        # template already supplies two authored fallbacks.
+        complications = {}
+        for complication in [*authored[:1], *situational, *authored[1:]]:
+            complications.setdefault(complication.key, complication)
+        mission.possible_complications = list(complications.values())[:2]
         mission.emotional_impact_hint = _build_emotional_impact_hint(mission, game_state.ui_language)
         mission.emotional_impact_hint["normalized_tags"] = normalize_mission_tags(mission.tags)
         mission.enemy_theme = mission_enemy_theme(mission)

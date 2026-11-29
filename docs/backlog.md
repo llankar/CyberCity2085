@@ -937,3 +937,4 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] FINALE-RESOLVED-EPILOGUES — Include the final mission's earned reputation and relationship consequences in the agent epilogues.
 - [x] ARMORY-PARTIAL-LEDGER-RECOVERY - Preserve equipped gear when loading a partial inventory ledger.
 - [x] ARMORY-ASSIGNMENT-RESERVATIONS - Reserve copies consistently in Squad Ops and the dossier.
+- [x] MISSION-DISTRICT-COMPLICATION - Surface one district-driven complication alongside the procedural contract signature.

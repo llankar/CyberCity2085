@@ -1,14 +1,33 @@
 """Mission board generation keeps daily flavor while staying deterministic."""
 
 import unittest
+from unittest.mock import patch
 
 from game.gamestate import GameState
 from game.combat.godot_bridge import build_godot_combat_payload
-from game.mission_generation import _regional_missions
+from game.mission_generation import _regional_missions, generate_mission_board
+from game.mission_templates import MissionComplication, create_mission_templates
 from game.mission_system import ensure_mission_templates, resolve_mission_outcome
 
 
 class MissionGenerationTest(unittest.TestCase):
+    def test_district_complication_reaches_board_with_two_authored_entries(self):
+        state = GameState()
+        template = create_mission_templates(state.district.name)[0]
+        signature = template.possible_complications[0]
+        situational = MissionComplication("district_test", "District complication", "District event", 1)
+        with (
+            patch("game.mission_generation.create_mission_templates", return_value=[template]),
+            patch("game.mission_generation._regional_missions", return_value=[]),
+            patch("game.mission_generation._inject_story_mission"),
+            patch("game.mission_generation.select_complications", return_value=[signature, situational]),
+        ):
+            mission = next(m for m in generate_mission_board(state, 2) if m.id.startswith(template.id + "_d"))
+        self.assertEqual(
+            [complication.key for complication in mission.possible_complications],
+            [signature.key, situational.key],
+        )
+
     def test_archive_command_applies_and_preserves_samurai_faction_pressure(self):
         mission = next(m for m in _regional_missions("Chrome Warrens") if m.id == "samurai_intercept")
         state = GameState()
