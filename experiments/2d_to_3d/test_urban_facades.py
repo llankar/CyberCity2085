@@ -35,6 +35,26 @@ def test_exterior_barriers_have_source_textured_tops(map_name, identifiers):
 
 
 @pytest.mark.parametrize("map_name", [
+    "city_exterior_waterfront_docks",
+    "cybercity_street_04_waterfront_docks",
+    "cybercity_street_09_waterfront_docks",
+])
+def test_quay_caps_retain_original_artwork(map_name):
+    path = catalogue_environment(map_name)
+    if not path.is_file():
+        pytest.skip("Build the experimental map on E: first")
+    with path.open("rb") as model:
+        size = struct.unpack("<4sIII4s", model.read(20))[3]
+        data = json.loads(model.read(size))
+    caps = [node for node in data["nodes"] if node["name"].startswith("Quay steel coping")]
+    assert caps
+    for cap in caps:
+        top, = [part for part in data["meshes"][cap["mesh"]]["primitives"]
+                if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+        assert "TEXCOORD_0" in top["attributes"]
+
+
+@pytest.mark.parametrize("map_name", [
     "city_exterior_parking_garage",
     "city_exterior_corporate_plaza",
     "city_exterior_downtown_intersection",

@@ -272,16 +272,7 @@ def build_rooftop_ground(out, floor, roof, grid, canvas, library, water=None, sh
                 cap = box("Quay steel coping", a.lerp(b,.5),
                           (edge.length*.497,.073,.038),coping,.012)
                 cap.rotation_euler.z = yaw
-                mesh = cap.data
-                mesh.materials.append(floor)
-                top = max(mesh.polygons, key=lambda face: face.normal.z)
-                top.material_index = 1
-                tangent = edge.normalized()
-                for index in top.loop_indices:
-                    local = mesh.vertices[mesh.loops[index].vertex_index].co
-                    x = cap.location.x + local.x*tangent.x - local.y*tangent.y
-                    y = cap.location.y + local.x*tangent.y + local.y*tangent.x
-                    mesh.uv_layers.active.data[index].uv = (x/gw+.5, y/gh+.5)
+                texture_box_top(cap, roof, gw, gh)
             if edge.length < 2.5:
                 continue
             normal = Vector((edge.y,-edge.x,0)).normalized()
