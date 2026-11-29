@@ -1627,3 +1627,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] NATIVE-VTOL-STRIKE-RESULT-ENTITLEMENT - Validate reported strike use against the saved deployment loadout.
 - [x] NATIVE-VTOL-MEDEVAC-DEPLOYMENT - Resolve the emergency rescue against the equipment carried at insertion.
 - [x] NATIVE-3D-RESUME-ZOOM-CAP - Enforce the reference zoom limit when restoring older tactical snapshots.
+- [x] NATIVE-3D-CHECKPOINT-ORIENTATION - Restore camera rotation with the tactical checkpoint.

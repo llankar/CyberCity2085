@@ -201,6 +201,7 @@ func _iso_corners(cell: Vector2i) -> PackedVector2Array:
 
 var _environment_view: SubViewport
 var _environment_uvs := PackedVector2Array()
+var environment_quarter_turns := 0
 var _actor_models: Dictionary = {}
 var _actor_root := ""
 var _actor_scenes: Dictionary = {}
@@ -280,6 +281,7 @@ func load_environment_model(path: String) -> bool:
 
 
 func rotate_environment(steps: int) -> void:
+	environment_quarter_turns = posmod(environment_quarter_turns + steps, 4)
 	var camera := _environment_view.get_camera_3d()
 	camera.position = camera.position.rotated(Vector3.UP, steps * PI * .5)
 	camera.look_at(Vector3.ZERO)

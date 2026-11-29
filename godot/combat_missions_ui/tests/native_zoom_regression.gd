@@ -43,6 +43,10 @@ func run() -> void:
 			passed = false
 		field.rotate_environment(1)
 	var checkpoint = load("res://scripts/tactical_checkpoint.gd")
+	checkpoint.restore_orientation({"camera": {"quarter_turns": 3}}, combat)
+	if field.environment_quarter_turns != 3 or field.world_to_cell(field.cell_to_world(Vector2i(8, 10))) != Vector2i(8, 10):
+		push_error("Restored rotation displaced the tactical grid")
+		passed = false
 	checkpoint.restore_camera({"camera": {"position": [250.0, 300.0], "zoom": 3.0}}, combat)
 	if not is_equal_approx(combat._camera.zoom.x, combat._close_zoom()):
 		push_error("Restored checkpoint exceeded native 3D zoom cap")

@@ -32,6 +32,7 @@ def test_resume_preparation_is_read_only_and_new_session_preserves_runtime_state
     gs, mission, session, result = scenario(tmp_path)
     record = gs.combat_sessions[session['session_id']]
     snapshot = snapshot_for(record)
+    snapshot["camera"]["quarter_turns"] = 3
     atomic_json(session['snapshot_path'],snapshot)
     before = copy.deepcopy(gs.__dict__)
     funds = gs.available_funds
@@ -42,6 +43,7 @@ def test_resume_preparation_is_read_only_and_new_session_preserves_runtime_state
     resumed = json.loads(path.read_text())
     assert new_session['session_id'] != session['session_id']
     assert resumed['resume_snapshot']['state'] == snapshot['state']
+    assert resumed["resume_snapshot"]["camera"]["quarter_turns"] == 3
     assert resumed['resume_snapshot']['session_id'] == new_session['session_id']
     assert resumed['resume_snapshot']['source_session_id'] == session['session_id']
     assert Path(new_session['snapshot_path']).is_file()
@@ -68,6 +70,7 @@ def test_resume_preparation_is_read_only_and_new_session_preserves_runtime_state
  lambda s:s['state'].update(heavy_strike_used=1),
  lambda s:s['state'].update(pending_retreat_confirmation=True,pending_end_turn_confirmation=True),
  lambda s:s['camera'].update(zoom=float('nan')),lambda s:s['camera'].update(zoom=8),
+ lambda s:s['camera'].update(quarter_turns=4),
 ])
 def test_invalid_snapshot_never_mutates_campaign(tmp_path,mutate):
     gs, _, session, _ = scenario(tmp_path); before=copy.deepcopy(gs.__dict__)

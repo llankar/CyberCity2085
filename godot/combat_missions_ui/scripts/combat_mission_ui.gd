@@ -1303,6 +1303,8 @@ func _start_combat(source: String) -> void:
 	_battlefield.configure(size * 4.0, map_texture, cover_nodes, obj_cell, objective)
 	if resume.is_empty():
 		preload("res://scripts/map_wall_layout.gd").place_encounter(player_units, enemy_units, objective, _battlefield)
+	else:
+		preload("res://scripts/tactical_checkpoint.gd").restore_orientation(resume, self)
 
 	_hud_layer.visible = true
 	# Force HUD to fill the viewport — Controls inside a CanvasLayer don't

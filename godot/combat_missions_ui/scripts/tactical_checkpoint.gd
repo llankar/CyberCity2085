@@ -31,7 +31,8 @@ static func capture(scene: Node) -> Dictionary:
 		"session_id": session.get("session_id", ""), "mission_id": session.get("mission_id", ""),
 		"handoff_fingerprint": session.get("handoff_fingerprint", ""), "state": state,
 		"music_playback": scene._audio.playback_bookmark(), "token_facings": facings,
-		"camera": {"viewport": [scene.size.x, scene.size.y], "visual_mode": scene.visual_mode, "top_down": scene._battlefield.top_down if scene.visual_mode else false, "position": [scene._camera.position.x, scene._camera.position.y], "zoom": scene._camera.zoom.x}}
+		"camera": {"viewport": [scene.size.x, scene.size.y], "visual_mode": scene.visual_mode, "top_down": scene._battlefield.top_down if scene.visual_mode else false, "position": [scene._camera.position.x, scene._camera.position.y], "zoom": scene._camera.zoom.x,
+			"quarter_turns": scene._battlefield.environment_quarter_turns if scene.visual_mode else 0}}
 
 static func _integer(value: Variant, minimum: int, maximum: int) -> bool:
 	return (value is int or value is float) and is_finite(float(value)) and float(value) == floor(float(value)) and value >= minimum and value <= maximum
@@ -110,6 +111,7 @@ static func validate(snapshot: Dictionary, scene: Node) -> String:
 	for value in camera.position + [camera.get("zoom")]:
 		if not (value is int or value is float) or not is_finite(float(value)): return "Invalid camera coordinate"
 	if camera.zoom < scene._ZOOM_MIN or camera.zoom > scene._ZOOM_MAX: return "Invalid camera zoom"
+	if not _integer(camera.get("quarter_turns", 0), 0, 3): return "Invalid camera rotation"
 	return ""
 
 static func restore(snapshot: Dictionary, scene: Node) -> void:
@@ -152,6 +154,14 @@ static func restore(snapshot: Dictionary, scene: Node) -> void:
 		scene.set(group, units)
 	scene.objective = state.objective.duplicate(true)
 	scene.objective.cell = Vector2i(int(scene.objective.cell[0]), int(scene.objective.cell[1]))
+
+static func restore_orientation(snapshot: Dictionary, scene: Node) -> void:
+	if not scene.visual_mode or not scene._battlefield.has_environment_model():
+		return
+	var steps := int(snapshot.camera.get("quarter_turns", 0)) - int(scene._battlefield.environment_quarter_turns)
+	if steps != 0:
+		scene._battlefield.rotate_environment(steps)
+
 
 static func restore_camera(snapshot: Dictionary, scene: Node) -> void:
 	for key in snapshot.get("token_facings", {}):
