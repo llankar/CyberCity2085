@@ -450,6 +450,28 @@ def assert_level_service_wall_caps(
     assert max(heights) - min(heights) < 1e-4
 
 
+def test_overlapping_partition_caps_have_distinct_heights():
+    import json
+    import struct
+
+    for map_name, first, second in (
+        ("city_interior_blacksite_lab", "west_partition", "nw_door_return"),
+        ("city_interior_safehouse", "nw_room", "north_lounge_w"),
+        ("city_industrial_service_tunnel", "nw_room_southeast_wall", "west_mid_north_wall"),
+    ):
+        with catalogue_environment(map_name).open("rb") as model:
+            _, _, _, size, _ = struct.unpack("<4sIII4s", model.read(20))
+            data = json.loads(model.read(size))
+        heights = []
+        for name in (first, second):
+            node = next(node for node in data["nodes"] if node["name"] == name)
+            cap, = [part for part in data["meshes"][node["mesh"]]["primitives"]
+                    if data["materials"][part["material"]]["name"].endswith("wall top artwork")]
+            assert "TEXCOORD_0" in cap["attributes"]
+            heights.append(data["accessors"][cap["attributes"]["POSITION"]]["max"][1])
+        assert .0039 <= abs(heights[0] - heights[1]) < .03
+
+
 def test_modular_perimeters_have_level_textured_crowns():
     import json
     from pathlib import Path

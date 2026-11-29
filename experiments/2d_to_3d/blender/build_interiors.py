@@ -325,6 +325,10 @@ def build(name):
         "city_interior_corporate_lobby", "cybercity_inner_07_corporate_lobby",
     }
     partition_meshes = []
+    partition_caps = []
+    separate_partition_caps = name in {
+        "city_interior_blacksite_lab", "city_interior_safehouse", "city_industrial_service_tunnel",
+    }
     closed_wall_ids = {"west_wall", "east_wall", "north_wall", "south_wall"}
     split_wall_ids = (closed_wall_ids - {"south_wall"}) | {"south_wall_w", "south_wall_e"}
     north_split_ids = (closed_wall_ids - {"north_wall"}) | {"north_wall_w", "north_wall_e"}
@@ -446,6 +450,17 @@ def build(name):
             faces.extend((i,(i+1)%count,(i+1)%count+count,i+count) for i in range(count))
             mesh = bpy.data.meshes.new(identifier)
             partition_height = .92 if identifier == "reception_counter" else 1.50
+            if separate_partition_caps and partition_height == 1.50 and kind == "partition":
+                xs, ys = zip(*outline)
+                left, right, bottom, upper = min(xs), max(xs), min(ys), max(ys)
+                layers = {layer for x1, x2, y1, y2, layer in partition_caps
+                          if min(right, x2) > max(left, x1) and min(upper, y2) > max(bottom, y1)}
+                layer = 0
+                while layer in layers:
+                    layer += 1
+                partition_caps.append((left, right, bottom, upper, layer))
+                # Keep the surveyed footprints while separating coincident faces.
+                partition_height += .004 * layer
             top = [(x,y,partition_height if kind == "partition" else .42+(i%4)*.15)
                    for i,(x,y) in enumerate(outline)]
             mesh.from_pydata([(x,y,0) for x,y in outline]+top, [], faces)
