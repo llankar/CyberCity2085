@@ -953,8 +953,12 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                     assert any(data["materials"][part["material"]]["name"] == "Original rooftop artwork"
                                for part in data["meshes"][base["mesh"]]["primitives"])
                     assert len(canopy["children"]) == 4
-                    surface, = data["meshes"][canopy["mesh"]]["primitives"]
-                    assert data["accessors"][surface["indices"]]["count"] == 72
+                    surfaces = data["meshes"][canopy["mesh"]]["primitives"]
+                    assert sum(data["accessors"][part["indices"]]["count"] for part in surfaces) == 72
+                    top, = [part for part in surfaces
+                            if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                    assert data["accessors"][top["indices"]]["count"] == 15
+                    assert "TEXCOORD_0" in top["attributes"]
                     assert sum(part.startswith("Exposed market roof joist") for part in parts) == 2
                     fragments = [nodes[index] for index in ruin["children"]
                                  if nodes[index]["name"].startswith("Fallen market floor fragment")]

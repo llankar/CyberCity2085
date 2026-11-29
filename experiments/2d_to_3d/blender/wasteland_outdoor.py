@@ -1835,6 +1835,15 @@ class WastelandOutdoors:
         canopy.location = (x-width*.215,y-street*depth*.245,level+.09)
         canopy.rotation_euler.x = street*.19
         canopy.parent = group
+        if self.surveyed_surface is not None:
+            mesh.materials.append(self.surveyed_surface)
+            rotation = canopy.rotation_euler.to_matrix()
+            uv = mesh.uv_layers.active
+            for face in list(mesh.polygons)[len(triangles):2*len(triangles)]:
+                face.material_index = 1
+                for loop in face.loop_indices:
+                    point = rotation @ mesh.vertices[mesh.loops[loop].vertex_index].co + canopy.location
+                    uv.data[loop].uv = (.5+point.x/self.gw, .5+point.y/self.gh)
         for index, endpoint in enumerate((.108,.102,.057,.081)):
             start = -.121
             rib = box("Charred market roof seam",
