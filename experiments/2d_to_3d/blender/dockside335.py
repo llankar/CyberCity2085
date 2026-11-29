@@ -9,7 +9,7 @@ import bpy
 
 sys.path.insert(0, str(Path(__file__).parent))
 from create_hardsurface_crate import box, make_material, texture_box_top
-from service_wall_finish import project_wall_cap
+from service_wall_finish import build_survey_barrier, project_wall_cap
 from library_placement import place
 from shipping_container import build_container
 from loading_crane import build_crane
@@ -187,21 +187,22 @@ for label, outline in VESSEL_OUTLINES.items():
     bpy.context.collection.objects.link(hull)
     # Follow the actual traced deck edge, inset enough to sit on the deck.
     rail_path = [(mx+(x-mx)*.96,my+(y-my)*.96) for x,y in deck]
-    for index, (x, y) in enumerate(rail_path):
-        nx, ny = rail_path[(index+1)%count]
-        if abs(y-ny) < .001 and abs(y-my) > 3:
-            continue  # Open end at the artwork boundary.
+    opening, = [index for index, (_, y) in enumerate(rail_path)
+                if abs(y-rail_path[(index+1)%count][1]) < .001 and abs(y-my) > 3]
+    rail_path = rail_path[opening+1:] + rail_path[:opening+1]
+    handrail = build_survey_barrier("Vessel perimeter handrail", rail_path, .046, steel,
+                                    source_tops, (gw, gh), bottom=.687, top=.733)
+    handrail.parent = hull
+    for (x,y), (nx,ny) in zip(rail_path, rail_path[1:]):
         length = math.hypot(nx-x,ny-y)
-        handrail = box("Vessel perimeter handrail", ((x+nx)/2,(y+ny)/2,.71),
-                       (length/2,.023,.023),steel,.01)
-        handrail.rotation_euler.z = math.atan2(ny-y,nx-x)
-        handrail.parent = hull
         posts = max(1,math.ceil(length/.85))
         for post_index in range(posts):
             fraction = post_index/posts
             post = box("Vessel deck stanchion", (x+(nx-x)*fraction,y+(ny-y)*fraction,.59),
                        (.029,.029,.12),steel,.01)
             post.parent = hull
+    x, y = rail_path[-1]
+    box("Vessel deck stanchion", (x,y,.59), (.029,.029,.12),steel,.01).parent = hull
     north = label.startswith("North")
     cargo_x = (83 if north else 73)*gw/960-gw/2
     center_y = gh/2-(199 if north else 444)*gh/540

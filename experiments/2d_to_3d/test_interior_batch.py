@@ -529,7 +529,12 @@ def test_dockside_exports_all_surveyed_obstacle_groups():
             assert_source_top(detail)
         parts = [nodes[index]["name"] for index in vessel["children"]]
         assert sum(part.startswith("Warehouse shipping container") for part in parts) == 3
-        assert sum(part.startswith("Vessel perimeter handrail") for part in parts) == 10
+        rail, = [nodes[index] for index in vessel["children"]
+                 if nodes[index]["name"].startswith("Vessel perimeter handrail")]
+        assert_source_top(rail)
+        top, = [part for part in gltf["meshes"][rail["mesh"]]["primitives"]
+                if gltf["materials"][part["material"]]["name"] == "Dockside source upper surfaces"]
+        assert gltf["accessors"][top["indices"]]["count"] == 60
         assert sum(part.startswith("Vessel deck stanchion") for part in parts) > 10
         assert sum(part.startswith("Vessel cargo hold cover") for part in parts) == 3
         assert sum(part.startswith("Vessel cargo guide rail") for part in parts) == 6
