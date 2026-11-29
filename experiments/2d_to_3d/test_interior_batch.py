@@ -468,10 +468,14 @@ def test_modular_perimeters_have_level_textured_crowns():
     }
     double_split = {"west_wall", "east_wall", "north_wall_w", "north_wall_e",
                     "south_wall_w", "south_wall_e"}
+    atypical_walls = {
+        "city_interior_penthouse_atrium": {"west_edge", "east_edge", "north_edge_w", "north_edge_e", "south_edge"},
+        "city_interior_command_deck": {"west_wall", "east_wall", "south_wall_w", "south_wall_e"},
+    }
     checked = 0
     for manifest in directory.glob("*/fixtures.json"):
         selected = json.loads(manifest.read_text())["selected"]
-        walls = base_walls | {"north_wall"}
+        walls = atypical_walls.get(manifest.parent.name, base_walls | {"north_wall"})
         if manifest.parent.name in north_split_maps:
             walls = base_walls | {name for name, kind in selected.items()
                                   if name.startswith("north_wall_") and kind == "wall"}
@@ -491,7 +495,7 @@ def test_modular_perimeters_have_level_textured_crowns():
                         or item["name"] == "Original penthouse worktop artwork")
         assert_level_service_wall_caps(data, sorted(walls), material)
         checked += 1
-    assert checked >= 35
+    assert checked >= 37
 
 
 def test_split_perimeters_have_level_textured_crowns_and_open_entrances():

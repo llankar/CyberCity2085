@@ -347,6 +347,13 @@ def build(name):
     }
     if perimeter.keys() not in layouts:
         perimeter.clear()
+    # These two layouts use different boundary names or omit the north run.
+    if name == "city_interior_penthouse_atrium":
+        edge_ids = {"west_edge", "east_edge", "north_edge_w", "north_edge_e", "south_edge"}
+        perimeter = {row["id"]: row["rect"] for row in survey["walls"] if row["id"] in edge_ids}
+    elif name == "city_interior_command_deck":
+        command_ids = {"west_wall", "east_wall", "south_wall_w", "south_wall_e"}
+        perimeter = {row["id"]: row["rect"] for row in survey["walls"] if row["id"] in command_ids}
     for row in survey["walls"] + manifest.get("decorative", []):
         identifier = row["id"]
         kind = selected.get(identifier, row.get("model"))
@@ -594,8 +601,18 @@ def build(name):
         if identifier in perimeter:
             if identifier in {"west_wall", "east_wall"}:
                 flank = "w" if identifier == "west_wall" else "e"
-                y1 = (perimeter.get("north_wall") or perimeter[f"north_wall_{flank}"])[3]
+                north = perimeter.get("north_wall") or perimeter.get(f"north_wall_{flank}")
+                if north is not None:
+                    y1 = north[3]
                 y2 = (perimeter.get("south_wall") or perimeter[f"south_wall_{flank}"])[1]
+            if identifier in {"west_edge", "east_edge"}:
+                flank = "w" if identifier == "west_edge" else "e"
+                y1 = perimeter[f"north_edge_{flank}"][3]
+                y2 = perimeter["south_edge"][1]
+            if identifier in {"north_edge_w", "south_edge"}:
+                x1 = perimeter["west_edge"][0]
+            if identifier in {"north_edge_e", "south_edge"}:
+                x2 = perimeter["east_edge"][2]
             if identifier in rail_end_walls:
                 if identifier.endswith("_n_wall"):
                     y1 = perimeter["north_wall"][3]
