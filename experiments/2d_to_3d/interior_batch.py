@@ -342,7 +342,8 @@ def main():
                                   "_apartment_shelter", "_data_relay_room", "_detention_block")
                 brightness = .43 if name.endswith(dark_interiors) else .62
                 diffuse = source.convert("RGB")
-                if name.endswith(("_looted_vault", "_collapsed_tunnel")):
+                if name.endswith(("_looted_vault", "_collapsed_tunnel", "_bunker_command_post",
+                                  "_underground_market")):
                     # Keep the concrete grain visible at tactical zoom.
                     diffuse = ImageEnhance.Contrast(diffuse).enhance(3.0)
                 toned = ImageEnhance.Brightness(diffuse).enhance(brightness)
