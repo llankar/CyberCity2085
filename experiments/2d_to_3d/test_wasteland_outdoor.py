@@ -781,14 +781,16 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                                   if data["materials"][item["material"]]["name"] == "Original rooftop artwork"]
                         assert "TEXCOORD_0" in crest["attributes"]
         if name.endswith("_flooded_civic_square"):
+            concrete = next(material for material in data["materials"]
+                            if material["name"] == "Exposed concrete aggregate")
+            color = concrete["pbrMetallicRoughness"]["baseColorTexture"]["index"]
+            assert data["images"][data["textures"][color]["source"]]["name"] == "Weathered flooded square concrete"
             for identifier in ("broken_wall_w", "broken_wall_s"):
                 root = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
                 segment, = [nodes[i] for i in root["children"] if "mesh" in nodes[i]]
                 cap, = [part for part in data["meshes"][segment["mesh"]]["primitives"]
                         if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
                 assert "TEXCOORD_0" in cap["attributes"]
-            concrete = next(material for material in data["materials"]
-                            if material["name"] == "Exposed concrete aggregate")
             assert "normalTexture" in concrete
             by_name = {node["name"]: node for node in nodes}
             assert "mesh" in by_name["Flooded civic square water surface"]
