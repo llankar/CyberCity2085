@@ -35,6 +35,7 @@ def test_ashfield_exposed_wall_uprights_have_grounded_plates():
         crest, = [part for part in data["meshes"][wall["mesh"]]["primitives"]
                   if data["materials"][part["material"]]["name"] == "Original ashfield slab surface"]
         assert "TEXCOORD_0" in crest["attributes"]
+        assert data["accessors"][crest["indices"]]["count"] >= 24
     supports = 0
     for group in nodes:
         parts = [nodes[index] for index in group.get("children", [])]

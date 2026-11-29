@@ -54,23 +54,28 @@ for obj in bpy.context.scene.objects:
         obj.data.materials.append(concrete)
     slot = obj.data.materials.find(concrete.name)
     uv = obj.data.uv_layers.active
-    crest_index = -1
+    crest_faces = set()
     if " broken wall" in obj.name:
         crest = max((face for face in obj.data.polygons if face.normal.z > .25),
                     key=lambda face: face.area, default=None)
         if crest is not None:
-            crest_index = crest.index
+            crest_edges = set(crest.edge_keys)
+            crest_faces = {face.index for face in obj.data.polygons
+                           if face.normal.z > .25 and crest_edges.intersection(face.edge_keys)}
             if source.name not in obj.data.materials:
                 obj.data.materials.append(source)
-            crest.material_index = obj.data.materials.find(source.name)
-            for loop in crest.loop_indices:
-                vertex = obj.data.vertices[obj.data.loops[loop].vertex_index]
-                point = obj.matrix_world @ vertex.co
-                uv.data[loop].uv = (.5+point.x/grid_width, .5+point.y/grid_depth)
+            source_slot = obj.data.materials.find(source.name)
     for face in obj.data.polygons:
         # Keep the map projection on the broad upward surface. Assign
         # local concrete coordinates to cut sides and the narrow bevels.
-        if face.index == crest_index or (face.normal.z > .88 and face.material_index != slot):
+        if face.index in crest_faces:
+            face.material_index = source_slot
+            for loop in face.loop_indices:
+                vertex = obj.data.vertices[obj.data.loops[loop].vertex_index]
+                point = obj.matrix_world @ vertex.co
+                uv.data[loop].uv = (.5+point.x/grid_width, .5+point.y/grid_depth)
+            continue
+        if face.normal.z > .88 and face.material_index != slot:
             continue
         face.material_index = slot
         axis = Vector((0, 0, 1)).cross(face.normal)
