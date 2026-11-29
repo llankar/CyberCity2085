@@ -1172,6 +1172,15 @@ def test_trainyard_wagon_geometry_varies_by_reference_type(variant):
     bridge = next(node for node in nodes if node["name"] == "Trainyard turntable bridge")
     wagon = next(node for node in nodes if node["name"] == "Occludable_wagon_turntable")
     assert bridge["rotation"] == wagon["rotation"]
+    rails = [nodes[index] for index in bridge["children"]
+             if nodes[index]["name"].startswith("Turntable bridge rail")]
+    wheels = [nodes[index] for index in wagon["children"]
+              if nodes[index]["name"].startswith("Wagon bogie wheel")]
+    assert len(wheels) == 8
+    assert len(rails) == 2
+    for wheel in wheels:
+        assert min(abs(wheel["translation"][2] - rail["translation"][2]) for rail in rails) < 1e-5
+    assert wagon["translation"][1] == pytest.approx(rails[0]["translation"][1] + .024)
     parts = [nodes[index]["name"] for index in bridge["children"]]
     rim, = [nodes[index] for index in bridge["children"]
             if nodes[index]["name"].startswith("Turntable circular rim")]

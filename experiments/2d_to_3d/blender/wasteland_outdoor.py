@@ -12,6 +12,10 @@ from loading_crane import build_crane
 from shipping_container import build_container
 from waterfront_skiffs import SKIFFS
 
+TURNTABLE_GAUGE_RATIO = .63
+TURNTABLE_RAIL_CENTER_HEIGHT = .095
+TURNTABLE_RAIL_HALF_HEIGHT = .024
+
 
 class WastelandOutdoors:
     def project_source_top(self, mesh, face, center_x, center_y, yaw):
@@ -2138,7 +2142,7 @@ class WastelandOutdoors:
         bpy.context.collection.objects.link(rim)
         rim.parent = bridge
 
-        gauge = wagon_width * .63
+        gauge = wagon_width * TURNTABLE_GAUGE_RATIO
         deck = box("Turntable bridge deck", (0,0,.023),
                    (length*.486,gauge*.79,.023),self.dark,.009)
         deck.parent = bridge
@@ -2151,12 +2155,15 @@ class WastelandOutdoors:
         for side in (-1, 1):
             box("Turntable bridge edge beam", (0,side*gauge*.78,.041),
                 (length*.482,.024,.024),self.steel,.007).parent = bridge
-            rail = box("Turntable bridge rail", (0, side*gauge/2, .095),
-                       (length/2, .026, .024), self.steel, .008)
+            rail = box("Turntable bridge rail", (0, side*gauge/2, TURNTABLE_RAIL_CENTER_HEIGHT),
+                       (length/2, .026, TURNTABLE_RAIL_HALF_HEIGHT), self.steel, .008)
             rail.parent = bridge
 
     def trainyard_wagon(self, group, name, x, y, length, width, yaw):
-        group.location = (x,y,0)
+        on_turntable = name == "wagon_turntable"
+        rail_height = TURNTABLE_RAIL_CENTER_HEIGHT + TURNTABLE_RAIL_HALF_HEIGHT if on_turntable else 0
+        wheel_offset = width * (TURNTABLE_GAUGE_RATIO/2 if on_turntable else .37)
+        group.location = (x,y,rail_height)
         group.rotation_euler.z = yaw
 
         def part(label, along, across, z, dimensions, material):
@@ -2174,7 +2181,7 @@ class WastelandOutdoors:
                 for side in (-1, 1):
                     bpy.ops.mesh.primitive_cylinder_add(
                         vertices=12, radius=radius, depth=width*.10,
-                        location=(bogie_x+axle*length*.051, side*width*.37, radius),
+                        location=(bogie_x+axle*length*.051, side*wheel_offset, radius),
                         rotation=(math.pi/2, 0, 0),
                     )
                     wheel = bpy.context.object
