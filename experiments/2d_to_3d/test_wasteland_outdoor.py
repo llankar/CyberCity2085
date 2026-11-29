@@ -109,6 +109,11 @@ def test_waterfront_quays_export_lattice_cranes(map_name, expected_cranes):
     assert "TEXCOORD_0" in face["attributes"]
     cranes = [node for node in gltf["nodes"] if node["name"].startswith("Dockside loading crane")]
     assert len(cranes) == expected_cranes
+    if map_name == "cybercity_street_04_waterfront_docks":
+        roots = {node["name"]: node["children"] for node in gltf["nodes"] if node.get("children")}
+        for name, expected_height in (("north_cargo_w", -1.45), ("north_cargo_e", -1.45), ("car_w", 0)):
+            vehicle, = [gltf["nodes"][index] for index in roots[f"Occludable_{name}"]]
+            assert vehicle["translation"][1] == pytest.approx(expected_height)
     containers = [node for node in gltf["nodes"] if node["name"].startswith("Warehouse shipping container")]
     assert containers
     for container in containers:

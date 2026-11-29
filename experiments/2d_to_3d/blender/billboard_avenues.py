@@ -1098,7 +1098,12 @@ def build(name):
                 c, s = abs(math.cos(yaw)), abs(math.sin(yaw))
                 fit = min(w/(length*c+breadth*s),d/(length*s+breadth*c))
                 length, breadth = length*fit, breadth*fit
-            place(library / "derelict_suv275/model.glb", group, (x, y, 0),
+            elevation = 0
+            if waterfront:
+                center = Vector(((x/gw+.5)*cw, (.5-y/gh)*ch))
+                if any(intersect_point_tri_2d(center, *triangle) for triangle in basin_triangles):
+                    elevation = -DOCK_BASIN_DEPTH-.10
+            place(library / "derelict_suv275/model.glb", group, (x, y, elevation),
                   (length*.95,breadth*.95,.92), yaw=yaw)
             continue
         if "crane" in identifier:
