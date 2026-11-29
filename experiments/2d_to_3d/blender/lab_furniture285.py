@@ -5,6 +5,7 @@ import math
 import sys
 
 import bpy
+from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).parent))
 from create_hardsurface_crate import box, make_material
@@ -162,7 +163,17 @@ for wall in bpy.context.scene.objects:
     identifier = wall.parent.name.removeprefix("Occludable_")
     if wall.name != identifier and not wall.name.startswith(identifier + "partition"):
         continue
-    rise = .009 if wall.dimensions.y > wall.dimensions.x else .018
+    # Partition dimensions are local to the rotated mesh. Separate the caps
+    # at intersecting straight and diagonal runs without moving the walls.
+    direction = wall.matrix_world.to_3x3() @ Vector((1, 0, 0))
+    if not wall.name.startswith(identifier + "partition"):
+        rise = .009
+    elif abs(direction.x) < .01:
+        rise = .009
+    elif abs(direction.y) < .01:
+        rise = .018
+    else:
+        rise = .0135
     project_wall_cap(wall, coping, (grid_w, grid_h), rise=rise)
 canvas_w, canvas_h = survey["canvas_size"]
 for fixture in survey["fixtures"]:

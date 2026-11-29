@@ -250,6 +250,35 @@ def test_train_tunnel_exports_edge_to_edge_rails_and_two_sleeper_beds():
         assert min(p["min"][0] for p in positions) <= -19.99
         assert max(p["max"][0] for p in positions) >= 19.99
 
+def test_research_lab_partition_crowns_separate_at_intersections():
+    import json
+    from pathlib import Path
+    import struct
+
+    import pytest
+
+    path = Path("E:/CyberCity2085-3d-lab/generated/phase2/lab291/environment.glb")
+    if not path.is_file():
+        pytest.skip("Build the experimental Research Lab on E: first")
+    with path.open("rb") as model:
+        _, _, _, size, _ = struct.unpack("<4sIII4s", model.read(20))
+        data = json.loads(model.read(size))
+    nodes = {node["name"]: node for node in data["nodes"]}
+    for name, expected in (
+        ("west_room_midpartition0", 2.109),
+        ("west_room_midpartition1", 2.118),
+        ("west_room_midpartition2", 2.1135),
+        ("north_partitionpartition0", 2.118),
+        ("north_partitionpartition1", 2.109),
+    ):
+        node = nodes[name]
+        crown, = [part for part in data["meshes"][node["mesh"]]["primitives"]
+                  if data["materials"][part["material"]]["name"] == "Original research lab wall top artwork"]
+        assert "TEXCOORD_0" in crown["attributes"]
+        height = data["accessors"][crown["attributes"]["POSITION"]]["max"][1] + node["translation"][1]
+        assert height == pytest.approx(expected, abs=1e-4)
+
+
 def test_subway_platform_wall_crowns_stop_at_both_track_exits():
     import json
     from pathlib import Path
