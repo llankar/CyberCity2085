@@ -470,10 +470,15 @@ def main():
         foundations = [row for row in survey["walls"] if row["id"].endswith("_block")]
         if foundations:
             _, foundation_mask = prepare(original, {**survey, "walls": foundations})
+            foundation_mask &= mask
             concrete = LAB / "sources/environment169/concrete_wall_001/diff.jpg"
-            result = restore_surface_detail(
-                result, foundation_mask & mask, Image.open(concrete), max(16, result.width//32),
+            neutral = restore_surface_detail(
+                Image.new("RGB", result.size, (78, 83, 88)), foundation_mask,
+                Image.open(concrete), max(16, result.width//32),
             )
+            edge = Image.fromarray(foundation_mask)
+            covered = ImageChops.multiply(edge, edge.filter(ImageFilter.GaussianBlur(4)))
+            result = Image.composite(neutral, result, covered)
     result.save(out/'floor.png')
     Image.fromarray(mask).save(out/'replacement_mask.png')
     assert source.read_bytes()==raw

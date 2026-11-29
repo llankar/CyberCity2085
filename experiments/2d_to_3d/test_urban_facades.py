@@ -133,7 +133,11 @@ def test_downtown_cutaway_floor_has_detail_inside_a_building_footprint():
         pytest.skip("Build the experimental Downtown Intersection on E: first")
     with Image.open(path) as floor:
         w, h = floor.size
-        center = floor.crop((round(w*.25), round(h*.12), round(w*.30), round(h*.18))).convert("L")
+        concrete = floor.crop((round(w*.25), round(h*.12), round(w*.30), round(h*.18))).convert("RGB")
+    red, green, blue = concrete.split()
+    assert ImageStat.Stat(ImageChops.difference(red, green)).extrema[0][1] <= 5
+    assert ImageStat.Stat(ImageChops.difference(green, blue)).extrema[0][1] <= 5
+    center = concrete.convert("L")
     detail = ImageChops.difference(center, center.filter(ImageFilter.GaussianBlur(2)))
     assert ImageStat.Stat(detail).mean[0] > .3
 
