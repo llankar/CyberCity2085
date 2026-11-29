@@ -45,10 +45,11 @@ func _ready() -> void:
   push_error("Imported Parking Garage guard did not hide and restore")
   get_tree().quit(3)
   return
- if "--downtown-floor" in OS.get_cmdline_user_args() and not downtown_floor_cutaway(camera, unit):
-  push_error("Downtown cutaway did not preserve the textured floor")
-  get_tree().quit(4)
-  return
+ if "--downtown-floor" in OS.get_cmdline_user_args():
+  if not await downtown_floor_cutaway(camera, unit):
+   push_error("Downtown cutaway did not preserve the textured floor")
+   get_tree().quit(4)
+   return
  print("TACTICAL_CUTAWAY_OK")
  get_tree().quit()
 
@@ -120,6 +121,19 @@ func downtown_floor_cutaway(camera: Camera3D, unit: Node3D) -> bool:
  cutaway.update(0.0)
  if walls[0].visible or not floor_mesh.visible:
   return false
+ if "--capture-downtown-floor" in OS.get_cmdline_user_args():
+  var key := DirectionalLight3D.new()
+  add_child(key)
+  key.rotation_degrees = Vector3(-65, -25, 0)
+  key.light_energy = 1.4
+  var target := Vector3(center.x, 0, center.z)
+  camera.size = 18
+  camera.position = target + Vector3(9, 15, 9)
+  camera.look_at(target)
+  await RenderingServer.frame_post_draw
+  var capture := get_viewport().get_texture().get_image()
+  if capture.save_png("E:/CyberCity2085-3d-lab/tmp/downtown-floor-exposed.png") != OK:
+   return false
  cutaway.actors = []
  cutaway.update(.13)
  return walls[0].visible and floor_mesh.visible
