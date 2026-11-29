@@ -874,6 +874,24 @@ class WastelandOutdoors:
                 for mesh in place(wreck, group, (x,y,0),
                                   (length*scale,breadth*scale,2.25), yaw=angle, merge=True):
                     mesh.name = "Highway reconstructed stripped truck"
+                if name == "wreck_mid_e":
+                    # The source shows a tall, open cage over this cargo bed.
+                    bed_length, bed_width = length*scale, breadth*scale
+                    forward = Vector((math.cos(angle), math.sin(angle), 0))
+                    across = Vector((-forward.y, forward.x, 0))
+                    origin = Vector((x, y, 0))
+                    for side in (-1, 1):
+                        rail_center = origin - forward*bed_length*.14 + across*side*bed_width*.34
+                        rail = box("Highway cargo cage upper rail", (*rail_center.xy, 1.43),
+                                   (bed_length*.25,.028,.029), self.steel, .006)
+                        rail.rotation_euler.z = angle
+                        rail.parent = group
+                        for offset in (-.22, -.075, .075, .22):
+                            post = rail_center + forward*bed_length*offset
+                            upright = box("Highway cargo cage upright", (*post.xy, 1.17),
+                                          (.028,.026,.27), self.steel, .006)
+                            upright.rotation_euler.z = angle
+                            upright.parent = group
             else:
                 self.convoy_vehicle(group, name, x, y, length*scale, breadth*scale, angle)
         elif self.scavenger_plaza and name == "wreck_se":

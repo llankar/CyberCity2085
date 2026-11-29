@@ -1191,8 +1191,11 @@ def test_wrecked_highway_heavy_wrecks_have_exposed_flatbeds(variant):
     for identifier in ("wreck_mid_w", "wreck_mid_e", "wreck_e", "wreck_far_e", "wreck_middle5"):
         parts = [nodes[index] for index in groups[f"Occludable_{identifier}"]]
         if reconstructed.is_file():
-            truck, = parts
+            truck, = [part for part in parts if part["name"].startswith("Highway reconstructed stripped truck")]
             assert truck["name"].startswith("Highway reconstructed stripped truck")
+            assert sum(part["name"].startswith("Highway cargo cage upright") for part in parts) == (
+                8 if identifier == "wreck_mid_e" else 0
+            )
             primitives = data["meshes"][truck["mesh"]]["primitives"]
             assert any("baseColorTexture" in data["materials"][part["material"]]["pbrMetallicRoughness"]
                        for part in primitives)
