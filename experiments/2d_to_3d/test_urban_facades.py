@@ -496,7 +496,8 @@ def test_holo_square_exports_occludable_obstacles_and_landmark():
         pytest.skip("Run the Holo Square Blender batch on E: first")
     with path.open("rb") as glb:
         _, _, _, size, _ = struct.unpack("<4sIII4s", glb.read(20))
-        nodes = json.loads(glb.read(size))["nodes"]
+        data = json.loads(glb.read(size))
+    nodes = data["nodes"]
     roots = {node["name"]: node["children"] for node in nodes
              if node["name"].startswith("Occludable_")}
     assert len(roots) == 39
@@ -513,6 +514,10 @@ def test_holo_square_exports_occludable_obstacles_and_landmark():
     assert {"Holo Square emitter", "Holo Square projection core",
             "Holo Square lower plinth", "Holo Square upper plinth"} <= parts
     assert sum(part.startswith("Holo Square projection ring ") for part in parts) == 4
+    core, = [nodes[index] for index in platform["children"]
+             if nodes[index]["name"] == "Holo Square projection core"]
+    lattice, = data["meshes"][core["mesh"]]["primitives"]
+    assert data["accessors"][lattice["indices"]]["count"] > 84
     for corner in ("nw", "ne", "sw", "se"):
         label = f"sign_{corner}_base"
         island = nodes[roots[f"Occludable_{label}"][0]]

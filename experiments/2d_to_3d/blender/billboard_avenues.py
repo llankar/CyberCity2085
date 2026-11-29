@@ -872,6 +872,9 @@ def build(name):
                     core = bpy.context.object
                     core.name = "Holo Square projection core"
                     core.data.materials.append(signs[0])
+                    lattice = core.modifiers.new("Projection lattice", "WIREFRAME")
+                    lattice.thickness = .025
+                    bpy.ops.object.modifier_apply(modifier=lattice.name)
                     core.parent = island
                 else:
                     half_width = (max(widths)-min(widths))*.26
