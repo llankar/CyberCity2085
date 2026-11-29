@@ -344,8 +344,7 @@ def build(name):
                     frame = box("Cell front steel frame", (x,y,z),
                                 (span/2,depth*.44,.09),frame_finish,.018)
                     frame.parent = group
-                    if z > 1:
-                        project_work_surface(frame, x, y)
+                    project_work_surface(frame, x, y)
                 for offset in (-.36,.36):
                     box("Cell front armor panel", (x+offset*span,y,.76),
                         (span*.13,depth*.39,.65),partition_cap,.02).parent = group

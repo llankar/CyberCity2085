@@ -1092,6 +1092,10 @@ def test_interior_maps_export_remaining_fixture_groups():
                 cap, = [part for part in primitives if data["materials"][part["material"]]["name"]
                         == "Original detention block surface artwork"]
                 assert "TEXCOORD_0" in cap["attributes"]
+                bounds = data["accessors"][cap["attributes"]["POSITION"]]
+                floor_height = front.get("translation", (0, 0, 0))[1]
+                assert bounds["min"][1] + floor_height < .25
+                assert bounds["max"][1] + floor_height > 1.45
         if name.endswith("_collapsed_tunnel"):
             _, selected = fixtures(name)
             for identifier, kind in selected.items():
