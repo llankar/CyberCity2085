@@ -496,14 +496,20 @@ class WastelandOutdoors:
                         post.parent = group
                         texture_box_top(post, self.surveyed_surface, self.gw, self.gh)
                 elif self.irradiated_basin:
-                    count = max(1, round(length/.62))
+                    # Leave a joint at interior corners so adjacent masonry
+                    # blocks do not interpenetrate across the change in angle.
+                    clearance = min(width*.47, length*.18)
+                    start = clearance if i else 0
+                    end = length-clearance if i < len(points)-2 else length
+                    span = end-start
+                    count = max(1, round(span/.62))
                     yaw = math.atan2(by-ay,bx-ax)
                     for block_index in range(count):
-                        offset = (block_index+.5)/count
+                        offset = (start+(block_index+.5)*span/count)/length
                         block_height = height*(.74,.90,1.0)[block_index%3]
                         block = self.concrete_box("Basin retaining masonry",
                                                   (ax+(bx-ax)*offset,ay+(by-ay)*offset,block_height/2),
-                                                  (length*.485/count,width*.47,block_height/2),.035)
+                                                  (span*.485/count,width*.47,block_height/2),.035)
                         block.rotation_euler.z = yaw
                         block.parent = group
                         crest = max(block.data.polygons, key=lambda face: face.normal.z)
