@@ -138,6 +138,14 @@ def test_barrier_caps_project_source_artwork(map_name, prefix):
         marker_nodes = [node for node in caps if " reflector" in node["name"]]
         assert len(marker_nodes) == 18
         assert all(node["translation"][1] == pytest.approx(.33) for node in marker_nodes)
+        bases = [node for node in caps if node["name"].endswith(" base")]
+        assert len(bases) == 3
+        for base in bases:
+            surface, = data["meshes"][base["mesh"]]["primitives"]
+            material = data["materials"][surface["material"]]
+            assert material["name"] == "Industrial weathered concrete"
+            assert "baseColorTexture" in material["pbrMetallicRoughness"]
+            assert "TEXCOORD_0" in surface["attributes"]
         caps = [node for node in caps if node["name"].endswith(" rim")]
     assert len(caps) >= 2
     for cap in caps:

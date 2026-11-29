@@ -21,6 +21,19 @@ from industrial_forklift import build_forklift
 LAB = Path("E:/CyberCity2085-3d-lab")
 DOCK_BASIN_DEPTH = 1.35
 MAPS = Path(__file__).resolve().parents[3] / "assets/maps"
+
+
+def map_concrete_box_uv(obj):
+    mesh = obj.data
+    uv = mesh.uv_layers.active
+    for face in mesh.polygons:
+        for index in face.loop_indices:
+            point = mesh.vertices[mesh.loops[index].vertex_index].co
+            u = point.y if abs(face.normal.x) > .5 else point.x
+            v = point.y if abs(face.normal.z) > .5 else point.z
+            uv.data[index].uv = (u/2.7+.5, v/2.7+.5)
+
+
 # Equipment footprints measured on the 960 x 540 original avenue art.
 BILLBOARD_ROOF_FANS = {
     "north_east_block": ((550, 14, 591, 40),),
@@ -1392,8 +1405,10 @@ def build(name):
                 group.rotation_euler.z = (math.pi/2 if vertical else 0) + (math.pi if direction < 0 else 0)
                 continue
             else:
+                concrete_base = "barrier" in identifier and name.endswith("_billboard_avenue")
                 parts = [
-                    ("base", (x, y, .16), (w*.49, d*.48, .16), wall),
+                    ("base", (x, y, .16), (w*.49, d*.48, .16),
+                     facade_surface if concrete_base else wall),
                     ("rim", (x, y, .33), (w*.50, d*.49, .045), frame),
                 ]
                 if "planter" in identifier:
@@ -1437,6 +1452,8 @@ def build(name):
             for label, position, half_size, material in parts:
                 part = box(f"{identifier} {label}", position, half_size, material)
                 part.parent = group
+                if label == "base" and concrete_base:
+                    map_concrete_box_uv(part)
                 if label == "rim" or (label == "gravel" and (
                     civic or name == "city_exterior_corporate_plaza"
                 )):
@@ -1545,13 +1562,7 @@ def build(name):
                 canopy = box(identifier+" transit entry canopy", (x,front+direction*.15,1.78),
                     (entry_width*1.17,.17,.052),facade_surface,.016)
                 canopy.parent = group
-                uv = canopy.data.uv_layers.active
-                for face in canopy.data.polygons:
-                    for index in face.loop_indices:
-                        point = canopy.data.vertices[canopy.data.loops[index].vertex_index].co
-                        u = point.y if abs(face.normal.x) > .5 else point.x
-                        v = point.y if abs(face.normal.z) > .5 else point.z
-                        uv.data[index].uv = (u/2.7+.5, v/2.7+.5)
+                map_concrete_box_uv(canopy)
                 box(identifier+" transit entry canopy light", (x,front+direction*.29,1.728),
                     (entry_width*.81,.022,.012),signs[0],.005).parent = group
                 for side in (-1,1):
