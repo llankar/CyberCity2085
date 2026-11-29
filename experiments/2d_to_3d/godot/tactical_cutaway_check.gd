@@ -58,6 +58,18 @@ func _ready() -> void:
    push_error("Tech Market cutaway did not preserve the textured floor")
    get_tree().quit(5)
    return
+ if "--urban-floors" in OS.get_cmdline_user_args():
+  for entry in [
+   ["city_exterior_corporate_plaza", "west_tower_north", "corporate-plaza"],
+   ["city_exterior_parking_garage", "north_roof_w", "parking-garage"],
+   ["city_exterior_billboard_avenue", "north_billboard_block", "billboard-avenue"],
+   ["cybercity_street_15_billboard_avenue", "nw_block", "billboard-street-15"],
+  ]:
+   if not await building_floor_cutaway(camera, unit, "billboard_avenues/" + entry[0],
+     entry[1], "Original avenue pavement", entry[2]):
+    push_error("Cutaway did not preserve the textured floor in " + entry[0])
+    get_tree().quit(6)
+    return
  print("TACTICAL_CUTAWAY_OK")
  get_tree().quit()
 
@@ -132,7 +144,7 @@ func building_floor_cutaway(camera: Camera3D, unit: Node3D, folder: String,
  cutaway.update(0.0)
  if walls[0].visible or not floor_mesh.visible:
   return false
- if ("--capture-%s-floor" % capture_name) in OS.get_cmdline_user_args():
+ if ("--capture-%s-floor" % capture_name) in OS.get_cmdline_user_args() or "--capture-urban-floors" in OS.get_cmdline_user_args():
   var key := DirectionalLight3D.new()
   environment.add_child(key)
   key.rotation_degrees = Vector3(-65, -25, 0)
@@ -149,4 +161,5 @@ func building_floor_cutaway(camera: Camera3D, unit: Node3D, folder: String,
  cutaway.update(.13)
  var restored: bool = walls[0].visible and floor_mesh.visible
  environment.queue_free()
+ await get_tree().process_frame
  return restored
