@@ -1,6 +1,6 @@
 """Prepare an experimental ashfield floor copy and weathered material variant."""
 import json
-from PIL import Image,ImageChops
+from PIL import Image,ImageChops,ImageEnhance,ImageOps
 from prepare_floor248 import ROOT,LAB,prepare
 
 def main():
@@ -11,6 +11,8 @@ def main():
  image,mask=prepare(Image.open(source),survey);image.save(out/'floor.png')
  albedo=Image.open(LAB/'sources/environment169/concrete_wall_001/diff.jpg').convert('RGB')
  ImageChops.multiply(albedo,Image.new('RGB',albedo.size,(110,95,80))).save(out/'concrete_diff.jpg',quality=95)
+ grain = ImageEnhance.Contrast(ImageOps.grayscale(albedo)).enhance(2.4)
+ ImageOps.colorize(grain, "#362e25", "#a99a86").save(out / "fracture_concrete.jpg", quality=95)
  print('WASTELAND254_SOURCE_PREPARED')
 
 if __name__=='__main__':main()

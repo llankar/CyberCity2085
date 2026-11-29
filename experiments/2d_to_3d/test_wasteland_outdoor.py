@@ -29,6 +29,11 @@ def test_ashfield_exposed_wall_uprights_have_grounded_plates():
         size = struct.unpack("<4sIII4s", stream.read(20))[3]
         data = json.loads(stream.read(size))
     nodes = data["nodes"]
+    concrete = next(material for material in data["materials"]
+                    if material["name"] == "Ruin weathered concrete")
+    color = concrete["pbrMetallicRoughness"]["baseColorTexture"]["index"]
+    assert data["images"][data["textures"][color]["source"]]["name"] == "fracture_concrete"
+    assert "normalTexture" in concrete
     walls = [node for node in nodes if " broken wall" in node["name"] and "mesh" in node]
     assert walls
     for wall in walls:

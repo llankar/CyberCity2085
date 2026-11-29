@@ -18,6 +18,9 @@ bpy.ops.wm.open_mainfile(filepath=str(phase / "wasteland297/environment.blend"))
 bpy.context.preferences.filepaths.save_version = 0
 
 concrete = bpy.data.materials["Ruin weathered concrete"]
+shader = concrete.node_tree.nodes.get("Principled BSDF")
+albedo = shader.inputs["Base Color"].links[0].from_node
+albedo.image = bpy.data.images.load(str(phase / "wasteland254/fracture_concrete.jpg"))
 source = bpy.data.materials["Original ashfield slab surface"]
 survey = Path(__file__).resolve().parents[3] / "assets/maps/wasteland_outdoor_02_ashfield_ruins.walls.json"
 grid_width, grid_depth = json.loads(survey.read_text(encoding="utf-8"))["grid"]
