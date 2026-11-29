@@ -69,6 +69,10 @@ def test_native_export_preserves_terrain_levels(map_name):
                     top, = [primitive for primitive in data["meshes"][part["mesh"]]["primitives"]
                             if data["materials"][primitive["material"]]["name"] == "Original rooftop artwork"]
                     assert "TEXCOORD_0" in top["attributes"]
+                    if part["name"].startswith("Flood barrier concrete section"):
+                        sides, = [primitive for primitive in data["meshes"][part["mesh"]]["primitives"]
+                                  if data["materials"][primitive["material"]] == concrete]
+                        assert "TEXCOORD_0" in sides["attributes"]
         for building in ("nw_block", "se_block"):
             root = nodes[f"Occludable_{building}"]
             assert any(data["nodes"][index]["name"] == f"{building} surveyed roof HVAC"

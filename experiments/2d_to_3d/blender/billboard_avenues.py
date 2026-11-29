@@ -1333,8 +1333,9 @@ def build(name):
             for index in range(bays):
                 bay_x = x+w*((index+.5)/bays-.5)
                 section = box("Flood barrier concrete section", (bay_x,y,.17),
-                              (w*.48/bays,d*.47,.17),wall,.035)
+                              (w*.48/bays,d*.47,.17),facade_surface,.035)
                 section.parent = group
+                map_concrete_box_uv(section)
                 texture_box_top(section, roof, gw, gh)
                 cap = box("Flood barrier weathered steel cap", (bay_x,y,.337),
                           (w*.43/bays,d*.34,.026),frame,.012)
@@ -1346,8 +1347,9 @@ def build(name):
             continue
         if name == "city_exterior_downtown_intersection" and identifier in {"west_barrier", "east_barrier"}:
             base = box("Downtown barrier concrete base", (x,y,.13),
-                       (w*.49,d*.46,.13),wall,.023)
+                       (w*.49,d*.46,.13),facade_surface,.023)
             base.parent = group
+            map_concrete_box_uv(base)
             texture_box_top(base, roof, gw, gh)
             cap = box("Downtown barrier steel cap", (x,y,.38),
                       (w*.48,d*.31,.047),frame,.012)
