@@ -1922,20 +1922,10 @@ class WastelandOutdoors:
             ridge = (center+half*.14,width*.06,1.30+index*.035)
             vertices = corners+edge_midpoints+[ridge]
             faces = [(i,4+i,8) for i in range(4)] + [(4+i,(i+1)%4,8) for i in range(4)]
-            patch = faces.pop((len(name)+index)%len(faces))
-            center_point = sum((Vector(vertices[i]) for i in patch), Vector((0,0,0)))/3
-            vertices.extend(center_point.lerp(Vector(vertices[i]), .67) for i in patch)
-            for edge in range(3):
-                following = (edge+1)%3
-                faces.append((patch[edge],patch[following],9+following,9+edge))
-            faces.append((9,10,11))
             mesh.from_pydata(vertices, [], faces)
             mesh.materials.append(self.stall_fabric[fabric])
-            repair_fabric = "sand" if fabric in {"blue", "rust"} else "olive" if fabric == "sand" else "rust"
-            mesh.materials.append(self.stall_fabric[repair_fabric])
-            mesh.polygons[-1].material_index = 1
             mesh.uv_layers.new()
-            for face in mesh.polygons[:-1]:
+            for face in mesh.polygons:
                 self.project_source_top(mesh, face, x, y, yaw)
             cloth = bpy.data.objects.new("Salvaged canopy "+fabric, mesh)
             bpy.context.collection.objects.link(cloth)
