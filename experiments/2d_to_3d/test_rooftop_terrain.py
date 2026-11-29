@@ -43,7 +43,10 @@ def test_native_export_preserves_terrain_levels(map_name):
         deck, lower, boundary = "Waterfront quay deck", "Waterfront basin surface", "Waterfront quay retaining walls"
         depth = -1.35
         assert any(name.startswith("Quay rubber fender") for name in nodes)
-        assert any(name.startswith("Quay steel coping") for name in nodes)
+        coping, = [node for name, node in nodes.items() if name.startswith("Quay steel coping")]
+        top, = [part for part in data["meshes"][coping["mesh"]]["primitives"]
+                if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+        assert "TEXCOORD_0" in top["attributes"]
         assert sum(name.startswith("Quay steel mooring bollard") for name in nodes) == sum(
             name.startswith("Quay rubber fender") for name in nodes
         )

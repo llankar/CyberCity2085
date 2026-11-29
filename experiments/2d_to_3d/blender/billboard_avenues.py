@@ -276,15 +276,12 @@ def build_rooftop_ground(out, floor, roof, grid, canvas, library, water=None, sh
             return
         rubber = make_material("Weathered quay fender rubber", (.033,.041,.045,1), 0,.91)
         coping = make_material("Worn quay edge steel", (.082,.10,.11,1), .47,.75)
+        quay_edges = [(vertex(a, deck_z), vertex(b, deck_z)) for a, b in terrain["edges"]]
+        build_retaining_coping("Quay steel coping", quay_edges, coping, (roof, gw, gh))
         for start, end in terrain["edges"]:
             a, b = Vector(vertex(start,deck_z)), Vector(vertex(end,deck_z))
             edge = b-a
             yaw = math.atan2(edge.y,edge.x)
-            if edge.length > .20:
-                cap = box("Quay steel coping", a.lerp(b,.5),
-                          (edge.length*.497,.073,.038),coping,.012)
-                cap.rotation_euler.z = yaw
-                texture_box_top(cap, roof, gw, gh)
             if edge.length < 2.5:
                 continue
             normal = Vector((edge.y,-edge.x,0)).normalized()
