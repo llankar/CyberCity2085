@@ -44,6 +44,18 @@ for filename, socket in (("diff.jpg", "Base Color"), ("rough.jpg", "Roughness"))
         tile.image.colorspace_settings.name = "Non-Color"
     office_tile.node_tree.links.new(tile.outputs["Color"], tile_shader.inputs[socket])
 service_rooms = {"east_office", "east_stair", "east_bay"}
+
+
+def finish_rack_top(shelf, _x, _y):
+    mesh = shelf.data
+    mesh.materials.append(office_tile)
+    face = max(mesh.polygons, key=lambda face: face.normal.z)
+    face.material_index = len(mesh.materials) - 1
+    for index in face.loop_indices:
+        point = mesh.vertices[mesh.loops[index].vertex_index].co
+        mesh.uv_layers.active.data[index].uv = (point.x/.85, point.y/.85)
+
+
 cargo_count = wall_count = rack_count = container_count = rack_cargo_count = forklift_count = 0
 for row in survey["walls"]:
     identifier = row["id"]
@@ -80,7 +92,7 @@ for row in survey["walls"]:
         container_count += 1
     elif is_rack:
         rack_count += 1
-        build_rack(group, x, y, w, d, steel, beam)
+        build_rack(group, x, y, w, d, steel, beam, project_top=finish_rack_top)
         vertical = d > w
         length, depth = max(w,d), min(w,d)
         for level, offsets in enumerate(((-.27,.19), (-.14,.27), (-.25,.15))):

@@ -336,6 +336,11 @@ def test_warehouse_racks_export_stock_under_each_rack_occluder():
         assert "TEXCOORD_0" in roof["attributes"]
     assert len(racks) == 10
     for rack in racks:
+        shelves, = [nodes[index] for index in rack["children"]
+                    if nodes[index]["name"].startswith("Warehouse pallet rack")]
+        top, = [part for part in data["meshes"][shelves["mesh"]]["primitives"]
+                if data["materials"][part["material"]]["name"] == "Office raised service floor"]
+        assert "TEXCOORD_0" in top["attributes"]
         cargo = [nodes[index] for index in rack["children"] if " shelf cargo" in nodes[index]["name"]]
         assert len(cargo) == 6
         assert len({round(item["translation"][1], 2) for item in cargo}) == 3
