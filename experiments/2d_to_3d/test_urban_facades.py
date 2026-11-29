@@ -412,7 +412,8 @@ def test_civic_plaza_polygon_planters_export_foliage(variant, count):
         pytest.skip("Run the Civic Plaza Blender batch on E: first")
     with path.open("rb") as glb:
         size = struct.unpack("<4sIII4s", glb.read(20))[3]
-        nodes = json.loads(glb.read(size))["nodes"]
+        data = json.loads(glb.read(size))
+    nodes = data["nodes"]
     roots = {node["name"]: node for node in nodes if node.get("children")}
     trace_path = Path(__file__).resolve().parents[2] / "assets/maps" / f"{name}.wall-traces.json"
     traces = json.loads(trace_path.read_text())["walls"]
@@ -424,6 +425,13 @@ def test_civic_plaza_polygon_planters_export_foliage(variant, count):
             assert f"{identifier} {label}" in parts
     polygons = [trace["id"] for trace in traces if "polygon" in trace]
     assert len(polygons) == count
+    planters = [node for node in nodes if node["name"] in polygons
+                or node["name"].endswith(" gravel")]
+    assert len(planters) > count
+    for planter in planters:
+        cap, = [part for part in data["meshes"][planter["mesh"]]["primitives"]
+                if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+        assert "TEXCOORD_0" in cap["attributes"]
     for identifier in polygons:
         parts = [nodes[index]["name"] for index in roots[f"Occludable_{identifier}"]["children"]]
         assert any(" foliage" in part for part in parts), identifier
