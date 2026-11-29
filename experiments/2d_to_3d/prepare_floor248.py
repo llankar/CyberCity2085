@@ -121,7 +121,7 @@ FLOODED_CIVIC_WRECK_ART = (
 )
 
 
-def restore_donor_pavement(floor, original, survey, donors):
+def restore_donor_pavement(floor, original, survey, donors, *, water_only=False):
     floor = floor.copy()
     original = original.convert("RGB")
     cw, ch = survey["canvas_size"]
@@ -154,11 +154,18 @@ def restore_donor_pavement(floor, original, survey, donors):
         mask = Image.new("L", patch.size, 255 if points is None else 0)
         if points is not None:
             ImageDraw.Draw(mask).polygon([(x-left,y-top) for x,y in points], fill=255)
+        if water_only:
+            water = Image.new("L", patch.size)
+            draw = ImageDraw.Draw(water)
+            for area in survey["walls"]:
+                if area.get("kind") == "water":
+                    draw.polygon([(x-left,y-top) for x,y in map(pixel, area["polygon"])], fill=255)
+            mask = Image.fromarray(np.minimum(np.asarray(mask), np.asarray(water)))
         # Fade inward from the outline so the donor cannot create a sharp
         # brightness step where its paving meets the original floor.
         padded = np.pad(np.asarray(mask), 1)
         distance = cv2.distanceTransform(padded, cv2.DIST_L2, 5)[1:-1, 1:-1]
-        feather = max(2, min(8*min(sx, sy), min(patch.size)/4))
+        feather = max(2, min((16 if water_only else 8)*min(sx, sy), min(patch.size)/4))
         weight = np.clip((distance-1)/feather, 0, 1)
         weight = weight*weight*(3-2*weight)
         alpha = Image.fromarray(np.rint(weight*(255*.82)).astype(np.uint8))
@@ -412,7 +419,7 @@ def main():
         result = restore_donor_pavement(result, original, survey, {
             "north_cargo_w": (350, 20, 412, 82),
             "north_cargo_e": (550, 20, 612, 82),
-        })
+        }, water_only=True)
     if args.map == "city_industrial_dockside_terminal":
         result = restore_donor_pavement(result, original, survey, {
             "North moored cargo vessel": (264, 444, 322, 604),

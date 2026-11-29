@@ -1,7 +1,19 @@
 import unittest
 import numpy as np
 from PIL import Image
-from prepare_floor248 import prepare
+from prepare_floor248 import prepare, restore_donor_pavement
+
+
+def test_water_repair_preserves_the_quay():
+    floor = Image.new("RGB", (100, 100), (100, 100, 100))
+    original = Image.new("RGB", floor.size, (20, 90, 180))
+    survey = {"canvas_size": [100, 100], "walls": [
+        {"id": "wreck", "rect": [15, 10, 85, 80]},
+        {"kind": "water", "id": "basin", "polygon": [[0, 0], [99, 0], [99, 49], [0, 49]]},
+    ]}
+    result = restore_donor_pavement(floor, original, survey, {"wreck": (0, 0, 10, 10)}, water_only=True)
+    assert result.getpixel((50, 25)) != floor.getpixel((50, 25))
+    assert np.array_equal(np.asarray(result)[50:], np.asarray(floor)[50:])
 
 class SourcePreservation(unittest.TestCase):
  def test_only_replacement_rectangles_change(self):
