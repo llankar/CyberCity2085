@@ -328,6 +328,12 @@ def test_warehouse_racks_export_stock_under_each_rack_occluder():
         data = json.loads(model.read(size))
         nodes = data["nodes"]
     racks = [node for node in nodes if node["name"].startswith("Occludable_row")]
+    containers = [node for node in nodes if node["name"].startswith("Warehouse shipping container")]
+    assert containers
+    for container in containers:
+        roof, = [part for part in data["meshes"][container["mesh"]]["primitives"]
+                 if data["materials"][part["material"]]["name"] == "Original interior service wall artwork"]
+        assert "TEXCOORD_0" in roof["attributes"]
     assert len(racks) == 10
     for rack in racks:
         cargo = [nodes[index] for index in rack["children"] if " shelf cargo" in nodes[index]["name"]]

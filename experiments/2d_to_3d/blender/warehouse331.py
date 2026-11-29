@@ -75,7 +75,8 @@ for row in survey["walls"]:
         build_forklift(group, identifier, x, y, w, d, beam, steel)
         forklift_count += 1
     elif is_container:
-        build_container(group, x, y, w, d, container_skin, steel, beam)
+        build_container(group, x, y, w, d, container_skin, steel, beam,
+                        roof_projection=(coping, gw, gh))
         container_count += 1
     elif is_rack:
         rack_count += 1
