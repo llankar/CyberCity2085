@@ -1324,8 +1324,10 @@ def build(name):
                         (w*.085/bays,.010,.022),signs[2],.004).parent = group
             continue
         if name == "city_exterior_downtown_intersection" and identifier in {"west_barrier", "east_barrier"}:
-            box("Downtown barrier concrete base", (x,y,.13),
-                (w*.49,d*.46,.13),wall,.023).parent = group
+            base = box("Downtown barrier concrete base", (x,y,.13),
+                       (w*.49,d*.46,.13),wall,.023)
+            base.parent = group
+            texture_box_top(base, roof, gw, gh)
             cap = box("Downtown barrier steel cap", (x,y,.38),
                       (w*.48,d*.31,.047),frame,.012)
             cap.parent = group
@@ -1345,8 +1347,7 @@ def build(name):
                         (w*.15,d*.49,.038),frame,.009)
             upper = box("Riot barricade upper rail", (x,y,.64),
                         (w*.15,d*.49,.038),frame,.009)
-            lower.parent = group
-            for part in (footing, upper):
+            for part in (footing, lower, upper):
                 part.parent = group
                 texture_box_top(part, roof, gw, gh)
             for offset in (-.44,-.22,0,.22,.44):

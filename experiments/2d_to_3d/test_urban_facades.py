@@ -66,6 +66,8 @@ def test_urban_parapets_have_source_textured_caps(map_name):
 
 @pytest.mark.parametrize(("map_name", "prefix"), [
     ("city_exterior_downtown_intersection", "Downtown barrier steel cap"),
+    ("city_exterior_downtown_intersection", "Downtown barrier concrete base"),
+    ("city_district_riot_square", "Riot barricade lower rail"),
     ("cybercity_street_13_flood_prone_avenue", "Flood barrier weathered steel cap"),
 ])
 def test_barrier_caps_project_source_artwork(map_name, prefix):
