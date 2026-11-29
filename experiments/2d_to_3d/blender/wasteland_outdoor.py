@@ -1938,6 +1938,8 @@ class WastelandOutdoors:
                                        (width*.29, depth*.13, .08))
             debris.rotation_euler.x = front*.25
             debris.parent = group
+            if self.surveyed_surface is not None:
+                texture_box_top(debris, self.surveyed_surface, self.gw, self.gh)
             beam = box("Buckled ramp-side steel support",
                        (x-side*width*.09, y-front*depth*.10, .49),
                        (width*.24,.056,.072), self.steel,.013)
