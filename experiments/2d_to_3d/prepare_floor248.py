@@ -241,10 +241,10 @@ def main():
     if (args.map in {"city_district_tech_market", "city_district_civic_center", "city_district_riot_square",
                      "city_district_holo_square"}
             or args.map.endswith(("_civic_plaza", "_industrial_district", "_freight_yard",
-                                  "_waterfront_docks", "_bridge_access", "_neon_market_alley", "_elevated_freeway", "_flood_prone_avenue", "_billboard_avenue", "_downtown_intersection"))):
+                                  "_waterfront_docks", "_bridge_access", "_neon_market_alley", "_elevated_freeway", "_flood_prone_avenue", "_billboard_avenue", "_downtown_intersection", "_transit_interchange"))):
         with Image.open(LAB / "sources/environment169/concrete_wall_001/diff.jpg") as concrete:
             facade_grain = concrete.convert("L")
-            if args.map.endswith(("_waterfront_docks", "_elevated_freeway", "_flood_prone_avenue", "_bridge_access", "_billboard_avenue", "_downtown_intersection")):
+            if args.map.endswith(("_waterfront_docks", "_elevated_freeway", "_flood_prone_avenue", "_bridge_access", "_billboard_avenue", "_downtown_intersection", "_transit_interchange")):
                 facade_grain = ImageOps.autocontrast(facade_grain, cutoff=2)
             ImageOps.colorize(facade_grain, "#151f27", "#667685").save(out / "facade_concrete.png")
     if args.surface_detail:
