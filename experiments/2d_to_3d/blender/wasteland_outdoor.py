@@ -1461,8 +1461,8 @@ class WastelandOutdoors:
                                      (width*.125,depth*.096,.11))
             slab.rotation_euler = (.16,0,angle)
             slab.parent = group
-            top = max(slab.data.polygons, key=lambda face: face.normal.z)
-            self.project_source_top(slab.data, top, slab.location.x, slab.location.y, angle)
+            if self.surveyed_surface is not None:
+                texture_box_top(slab, self.surveyed_surface, self.gw, self.gh)
         for offset, height, crest in ((-.31,1.42,(.06,.22,.12,0)),
                                       (.02,2.04,(.19,0,.14,.11)),
                                       (.32,1.67,(0,.15,.21,.08))):
