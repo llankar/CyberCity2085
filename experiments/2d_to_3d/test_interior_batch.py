@@ -1389,6 +1389,8 @@ def test_extended_interior_partitions_use_worn_steel():
         "city_interior_police_records", "cybercity_inner_08_police_records",
         "city_interior_control_center", "cybercity_inner_01_control_center",
         "cybercity_inner_03_research_lab", "cybercity_inner_06_blacksite_lab",
+        "cybercity_inner_02_safehouse", "cybercity_inner_04_medical_clinic",
+        "cybercity_inner_11_cyber_cafe", "city_interior_command_deck",
         "city_interior_server_room", "city_industrial_data_vault", "cybercity_inner_15_data_vault",
     ):
         path = OUTPUT / name / "environment.glb"
