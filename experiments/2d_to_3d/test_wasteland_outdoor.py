@@ -791,6 +791,8 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 cap, = [part for part in data["meshes"][segment["mesh"]]["primitives"]
                         if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
                 assert "TEXCOORD_0" in cap["attributes"]
+                height = data["accessors"][cap["attributes"]["POSITION"]]
+                assert height["max"][1] - height["min"][1] > .08
             assert "normalTexture" in concrete
             by_name = {node["name"]: node for node in nodes}
             assert "mesh" in by_name["Flooded civic square water surface"]

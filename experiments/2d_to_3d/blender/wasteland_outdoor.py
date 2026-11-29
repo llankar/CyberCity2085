@@ -496,6 +496,13 @@ class WastelandOutdoors:
                 else:
                     segment = self.concrete_box(name, ((ax+bx)/2,(ay+by)/2,height/2),
                                                 (length/2,width/2,height/2), .055)
+                    if self.flooded_square and name.startswith("broken_wall_"):
+                        # Preserve the surveyed footprint while breaking the
+                        # silhouette at the exposed end of the surviving wall.
+                        for vertex in segment.data.vertices:
+                            if vertex.co.x < 0 and vertex.co.z > 0:
+                                vertex.co.z -= height * .22
+                        segment.data.update()
                 segment.rotation_euler.z = math.atan2(by-ay,bx-ax)
                 segment.parent = group
                 if self.dust_road or self.trainyard or (
