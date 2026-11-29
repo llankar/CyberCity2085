@@ -123,6 +123,22 @@ class GodotCombatBridgeTest(unittest.TestCase):
         corporate = build_godot_combat_payload(state, mission)
         self.assertEqual(corporate["mission"]["tactical_profile"]["command_radius_cells"], 4)
 
+    def test_godot_receives_canonical_enemy_theme_for_old_aliases(self) -> None:
+        state = GameState(characters=[Character("Vera")], selected_agent_names=["Vera"])
+        for alias, canonical in [
+            ("Three Sevens", "corp_37"),
+            ("Cyber Ninja", "corp_samurai"),
+            ("Starvers", "starver"),
+            ("Cyborg Starver", "novatek_hybrid"),
+            ("Corp-37-Robot", "corp_37_robot"),
+        ]:
+            with self.subTest(alias=alias):
+                mission = _mission()
+                mission.enemy_theme = alias
+                payload = build_godot_combat_payload(state, mission)["mission"]
+                self.assertEqual(payload["enemy_theme"], canonical)
+                self.assertEqual("starver_bite_chance" in payload, canonical == "starver")
+
     def test_containment_payload_carries_shared_breach_geometry(self) -> None:
         game_state = GameState(
             characters=[Character("Vera")], selected_agent_names=["Vera"]

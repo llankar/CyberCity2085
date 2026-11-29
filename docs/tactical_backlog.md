@@ -1650,3 +1650,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - GODOT-RAIDER-REACTION-AIM - DONE. Reaction projectile aims at the intercepted cell. Rendered timing remains to review.
 - GODOT-RAIDER-OVERWATCH-MARKER - DONE. Armed Raiders show the standard OW marker when visible.
 - GODOT-RAIDER-FIRE-AUDIO-TIMING - DONE. Weapon sounds follow their shot animation.
+- GODOT-ENEMY-THEME-ALIAS - DONE. Godot receives normalized faction identities, including corporate variants.

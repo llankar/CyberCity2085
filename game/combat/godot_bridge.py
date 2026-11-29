@@ -21,6 +21,7 @@ from typing import Any
 from game.agents.sheet_calculations import compute_derived_stats
 from game.battle_maps import select_battle_map_entry
 from game.deployment import selected_deployable_agents, selected_deployable_assets
+from game.enemy_themes import normalize_enemy_theme
 from game.gamestate import GameState
 from game.mission_templates import MissionTemplate
 from game.ui.portraits import portrait_path_for_character, portrait_path_for_power_armor, portrait_path_for_robot
@@ -64,7 +65,8 @@ def _mission_payload(mission: MissionTemplate) -> dict[str, Any]:
     from .command_network import COMMAND_RADIUS, CORPORATE_DOCTRINES
     from .tactical_identity import profile_for_theme
 
-    profile = profile_for_theme(getattr(mission, "enemy_theme", ""))
+    enemy_theme = normalize_enemy_theme(getattr(mission, "enemy_theme", ""))
+    profile = profile_for_theme(enemy_theme)
     payload = {
         "id": mission.id,
         "title": mission.title,
@@ -76,7 +78,7 @@ def _mission_payload(mission: MissionTemplate) -> dict[str, Any]:
         "starting_enemy_count": mission.starting_enemy_count,
         "duration_days": mission.duration_days,
         "fund_reward": mission.fund_reward,
-        "enemy_theme": getattr(mission, "enemy_theme", ""),
+        "enemy_theme": enemy_theme,
     }
     if profile.key == "starver":
         from game.starver_infection import TRANSMISSION_CHANCE
