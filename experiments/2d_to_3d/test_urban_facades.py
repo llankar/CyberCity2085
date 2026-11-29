@@ -8,6 +8,25 @@ import pytest
 from catalogue_test_assets import catalogue_environment
 
 
+def test_rooftop_trace_copings_are_continuous():
+    name = "city_exterior_rooftop_access"
+    path = catalogue_environment(name)
+    with path.open("rb") as model:
+        size = struct.unpack("<4sIII4s", model.read(20))[3]
+        data = json.loads(model.read(size))
+    maps = Path(__file__).resolve().parents[2] / "assets/maps"
+    traces = json.loads((maps / f"{name}.wall-traces.json").read_text())["walls"]
+    for row in traces:
+        if "points" not in row:
+            continue
+        root, = [node for node in data["nodes"] if node["name"] == f"Occludable_{row['id']}"]
+        coping, = [data["nodes"][index] for index in root["children"]
+                   if " coping" in data["nodes"][index]["name"]]
+        top, = [part for part in data["meshes"][coping["mesh"]]["primitives"]
+                if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+        assert data["accessors"][top["indices"]]["count"] == 6 * (len(row["points"]) - 1)
+
+
 @pytest.mark.parametrize(("map_name", "identifiers"), [
     ("city_exterior_parking_garage", ("ramp_guard", "west_guard", "east_guard")),
     ("city_district_civic_center", ("southwest_barrier", "southeast_barrier", "north_bollards")),

@@ -178,7 +178,7 @@ def build_retaining_coping(label, edges, material, projection=None):
     bpy.context.collection.objects.link(bpy.data.objects.new(cap.name, cap))
 
 
-def build_survey_barrier(identifier, points, width, frame, artwork, grid):
+def build_survey_barrier(identifier, points, width, frame, artwork, grid, *, bottom=0, top=.48):
     centers = [Vector(point) for point in points]
     directions = [(end-start).normalized() for start, end in zip(centers, centers[1:])]
     normals = [Vector((-edge.y, edge.x)) for edge in directions]
@@ -189,7 +189,7 @@ def build_survey_barrier(identifier, points, width, frame, artwork, grid):
         miter = (before+after).normalized()
         offset = miter*(width/2/max(.45, miter.dot(after)))
         left, right = center+offset, center-offset
-        vertices.extend(((*left, 0), (*right, 0), (*left, .48), (*right, .48)))
+        vertices.extend(((*left, bottom), (*right, bottom), (*left, top), (*right, top)))
     for a in range(0, len(vertices)-4, 4):
         b = a+4
         faces.extend(((a,b,b+2,a+2), (a+1,a+3,b+3,b+1), (a,a+1,b+1,b)))
@@ -650,6 +650,14 @@ def build(name):
                                                frame, roof, (gw, gh))
                 barrier.parent = group
                 continue
+            if name in ROOFTOPS:
+                width = row["width"] * gw/cw
+                body = build_survey_barrier(identifier+" parapet body", points, width*.86,
+                                            wall, roof, (gw, gh), top=.46)
+                coping = build_survey_barrier(identifier+" coping", points, width*.96,
+                                              frame, roof, (gw, gh), bottom=.43, top=.504)
+                body.parent = coping.parent = group
+                continue
             for segment, ((ax,ay),(bx,by)) in enumerate(zip(points, points[1:])):
                 width = row["width"] * gw/cw
                 length = math.hypot(bx-ax, by-ay)
@@ -673,17 +681,6 @@ def build(name):
                         if index % 3 == 1:
                             box(identifier+" reflector", (x,y,.627), (.035,.045,.018),
                                 signs[2],.007).parent = group
-                elif name in ROOFTOPS:
-                    for label, z, half_width, depth, material in (
-                        ("parapet body", .23, width*.43, .23, wall),
-                        ("coping", .467, width*.48, .037, frame),
-                    ):
-                        piece = box(identifier+" "+label, ((ax+bx)/2,(ay+by)/2,z),
-                                    (length/2,half_width,depth), material,.016)
-                        piece.rotation_euler.z = yaw
-                        piece.parent = group
-                        if label == "coping":
-                            texture_box_top(piece, roof, gw, gh)
                 else:
                     rail = box(identifier, ((ax+bx)/2,(ay+by)/2,.24),
                                (length/2,width/2,.24), frame)
