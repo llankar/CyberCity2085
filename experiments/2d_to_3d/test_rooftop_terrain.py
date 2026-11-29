@@ -61,6 +61,13 @@ def test_native_export_preserves_terrain_levels(map_name):
                        for index in root["children"])
         deck, lower, boundary = "Flooded avenue sidewalk", "Flooded avenue water surface", "Flooded avenue curb edges"
         depth = -.075
+
+        coping = nodes["Flooded avenue curb coping"]
+        top, = [part for part in data["meshes"][coping["mesh"]]["primitives"]
+                if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+        assert "TEXCOORD_0" in top["attributes"]
+        bounds = data["accessors"][top["attributes"]["POSITION"]]
+        assert bounds["max"][1] == pytest.approx(-.014)
         assert not any(name.startswith("Quay rubber fender") for name in nodes)
         assert not any(name.startswith("Quay steel coping") for name in nodes)
     else:

@@ -270,6 +270,9 @@ def build_rooftop_ground(out, floor, roof, grid, canvas, library, water=None, sh
     bpy.context.collection.objects.link(bpy.data.objects.new(label,mesh))
     if water:
         if shallow:
+            edges = [(vertex(a, deck_z-.055), vertex(b, deck_z-.055))
+                     for a, b in terrain["edges"]]
+            build_retaining_coping("Flooded avenue curb coping", edges, retaining, (roof, gw, gh))
             return
         rubber = make_material("Weathered quay fender rubber", (.033,.041,.045,1), 0,.91)
         coping = make_material("Worn quay edge steel", (.082,.10,.11,1), .47,.75)
