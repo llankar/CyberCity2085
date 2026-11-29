@@ -335,11 +335,12 @@ class WastelandOutdoors:
         if convoy_crossing:
             self.convoy_rubber = make_material("Convoy dusty tire rubber", (.016,.014,.012,1), 0,.91)
             self.convoy_glass = make_material("Convoy smoked cab glass", (.012,.025,.030,1), .14,.42)
-        if convoy_crossing or trainyard or cratered_waterfront or irradiated_basin:
+        if convoy_crossing or trainyard or cratered_waterfront or irradiated_basin or scavenger_plaza:
             worn_steel = self.steel.copy()
             worn_steel.name = ("Convoy worn body steel" if convoy_crossing else
                                "Trainyard worn steel" if trainyard else
-                               "Waterfront worn steel" if cratered_waterfront else "Basin worn steel")
+                               "Waterfront worn steel" if cratered_waterfront else
+                               "Scavenger worn steel" if scavenger_plaza else "Basin worn steel")
             if convoy_crossing:
                 self.convoy_steel = worn_steel
             else:
@@ -347,7 +348,7 @@ class WastelandOutdoors:
             tree = worn_steel.node_tree
             shader = tree.nodes["Principled BSDF"]
             texture_root = library.parents[1] / "sources/environment169/blue_metal_plate"
-            if trainyard:
+            if trainyard or scavenger_plaza:
                 plate = bpy.data.images.load(str(texture_root / "diff.jpg"), check_existing=True)
                 pixels = np.empty(len(plate.pixels), dtype=np.float32)
                 plate.pixels.foreach_get(pixels)
@@ -356,7 +357,8 @@ class WastelandOutdoors:
                 grain = np.clip((grain-grain.mean())*1.8+grain.mean(), 0, 1)
                 colors[:] = np.clip(grain[:, None] * (1.35, .88, .55), 0, 1)
                 diffuse = tree.nodes.new("ShaderNodeTexImage")
-                diffuse.image = bpy.data.images.new("Trainyard oxidized plate color", *plate.size)
+                image_name = "Trainyard oxidized plate color" if trainyard else "Scavenger oxidized plate color"
+                diffuse.image = bpy.data.images.new(image_name, *plate.size)
                 diffuse.image.pixels.foreach_set(pixels)
                 diffuse.image.pack()
                 tree.links.new(diffuse.outputs["Color"], shader.inputs["Base Color"])

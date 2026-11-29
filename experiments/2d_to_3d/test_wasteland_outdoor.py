@@ -832,6 +832,13 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 stock = ("Scavenger reclaimed bearing" if identifier == "market_n"
                          else "Scavenger used motor housing")
                 assert sum(part.startswith(stock) for part in parts) == 1
+                counter, = [nodes[i] for i in stall["children"]
+                            if nodes[i]["name"].startswith("Salvaged market counter")]
+                steel, = [data["materials"][part["material"]]
+                          for part in data["meshes"][counter["mesh"]]["primitives"]
+                          if data["materials"][part["material"]]["name"] == "Scavenger worn steel"]
+                assert "baseColorTexture" in steel["pbrMetallicRoughness"]
+                assert "normalTexture" in steel
                 assert {part.split()[2].split(".")[0] for part in parts
                         if part.startswith("Salvaged canopy ")
                         and not part.startswith(("Salvaged canopy post", "Salvaged canopy bound hem"))} == fabrics
