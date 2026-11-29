@@ -70,6 +70,14 @@ func _ready() -> void:
     push_error("Cutaway did not preserve the textured floor in " + entry[0])
     get_tree().quit(6)
     return
+ if "--highway-roadbed" in OS.get_cmdline_user_args():
+  if not await building_floor_cutaway(camera, unit,
+    "billboard_avenues/wasteland_outdoor_03_wrecked_highway",
+    "north_collapsed_span", "Original rooftop artwork", "highway",
+    "north_collapsed_span retained roadbed"):
+   push_error("Wrecked Highway cutaway did not preserve the textured roadbed")
+   get_tree().quit(7)
+   return
  print("TACTICAL_CUTAWAY_OK")
  get_tree().quit()
 
@@ -108,7 +116,7 @@ func parking_guard_cutaway(camera: Camera3D, unit: Node3D) -> bool:
 
 
 func building_floor_cutaway(camera: Camera3D, unit: Node3D, folder: String,
-  building: String, material_name: String, capture_name: String) -> bool:
+  building: String, material_name: String, capture_name: String, floor_name := "") -> bool:
  var path := "E:/CyberCity2085-3d-lab/generated/phase2/%s/environment.glb" % folder
  var document := GLTFDocument.new()
  var state := GLTFState.new()
@@ -124,9 +132,15 @@ func building_floor_cutaway(camera: Camera3D, unit: Node3D, folder: String,
   return false
  var floor_mesh: MeshInstance3D
  for node in environment.find_children("*", "MeshInstance3D", true, false):
-  var material := (node as MeshInstance3D).get_active_material(0) as StandardMaterial3D
-  if material != null and material.resource_name == material_name and material.albedo_texture != null:
-   floor_mesh = node
+  if not floor_name.is_empty() and node.name != floor_name:
+   continue
+  var candidate := node as MeshInstance3D
+  for surface in range(candidate.mesh.get_surface_count()):
+   var material := candidate.get_active_material(surface) as StandardMaterial3D
+   if material != null and material.resource_name == material_name and material.albedo_texture != null:
+    floor_mesh = candidate
+    break
+  if floor_mesh != null:
    break
  if floor_mesh == null:
   return false
@@ -136,6 +150,10 @@ func building_floor_cutaway(camera: Camera3D, unit: Node3D, folder: String,
  var extent := bounds.size.z + 2.0
  camera.position = center + Vector3(0, 1, extent)
  unit.position = center - Vector3(0, 0, extent)
+ if not floor_name.is_empty():
+  # Keep the test ray at the height of the low broken span.
+  camera.position.y = center.y
+  unit.position.y = center.y - 1.0
  camera.look_at(unit.position + Vector3.UP)
  camera.force_update_transform()
  unit.force_update_transform()
