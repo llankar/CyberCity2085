@@ -1276,6 +1276,7 @@ class WastelandOutdoors:
                                  (length/2,footing_width,.15))
         wall.rotation_euler.z = yaw
         wall.parent = group
+        texture_box_top(wall, self.surveyed_surface, self.gw, self.gh)
         if broken:
             for offset, tilt, elevation in ((-.30,.34,.32), (.03,-.26,.29), (.31,.49,.35)):
                 slab = self.concrete_box("Slumped crater quay block",
