@@ -946,6 +946,16 @@ def test_interior_maps_export_remaining_fixture_groups():
                     data["materials"][part["material"]]["name"] == "Original corporate lobby worktop artwork"
                     for part in data["meshes"][top["mesh"]]["primitives"]
                 ), identifier
+        if name.endswith("_apartment_block"):
+            _, selected = fixtures(name)
+            for identifier, kind in selected.items():
+                if kind not in {"bed", "table", "console"}:
+                    continue
+                assert any(
+                    data["materials"][part["material"]]["name"] == "Original apartment block worktop artwork"
+                    for index in groups[f"Occludable_{identifier}"]
+                    for part in data["meshes"][nodes[index]["mesh"]]["primitives"]
+                ), identifier
         if name.endswith("_police_records"):
             _, selected = fixtures(name)
             for identifier, kind in selected.items():

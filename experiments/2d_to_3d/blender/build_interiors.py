@@ -166,6 +166,7 @@ def build(name):
     if service_tunnel:
         pipe_steel = make_material("Tunnel aged conduit steel", (.039,.048,.052,1), .56,.76)
     checkpoint = name == "city_industrial_security_checkpoint"
+    residential_partitions = name.endswith("_apartment_block")
     illustrated_family = next((family for applies, family in (
         (cafe, "cafe"), (blacksite, "Blacksite"), (apartment_shelter, "shelter"),
         (ruined_clinic, "ruined clinic"), (looted_vault, "vault"), (bunker, "bunker"),
@@ -175,6 +176,7 @@ def build(name):
         (command_interior, "command interior"), (data_vault, "data vault"),
         (server_room, "server room"), (penthouse, "penthouse"), (warehouse, "warehouse"),
         (service_tunnel, "service tunnel"), (checkpoint, "checkpoint"),
+        (residential_partitions, "apartment block"),
     ) if applies), None)
     if illustrated_family is not None:
         artwork_surface = "surface" if apartment_shelter or ruined_clinic or detention or abandoned_shelter else "worktop"
@@ -261,7 +263,6 @@ def build(name):
     if looted_vault:
         steel = make_material("Vault oxidized steel", (.051,.045,.037,1), .46,.78)
         vault_marker = make_material("Vault red marker lens", (.48,.025,.012,1), .14,.48,.35)
-    residential_partitions = name.endswith("_apartment_block")
     concrete_partitions = residential_partitions or name.endswith(AGED_CONCRETE_INTERIORS)
     train_tunnel = name == "city_transit_train_tunnel"
     industrial_partitions = service_tunnel or data_vault or metro or train_tunnel
@@ -848,7 +849,8 @@ def build(name):
                           privacy_side=privacy_side,
                           blanket_surface=blanket_surface,
                           project_bedding_surface=(project_work_surface
-                                                   if ruined_clinic or detention or abandoned_shelter or penthouse else None),
+                                                   if ruined_clinic or detention or abandoned_shelter or penthouse
+                                                   or residential_partitions else None),
                           intensive_care=emergency_medbay and identifier == "bed_center")
         elif (relay_room and kind in {"relay_server", "rack"}) or (bunker and identifier in {"north_servers_w", "north_servers_e"}) or (server_map and (
             identifier.startswith(("rack_", "server_", "north_server_")) or identifier.endswith(("_rack", "_server"))
@@ -1184,7 +1186,7 @@ def build(name):
             desktop.parent = group
             if (cafe or blacksite or bunker or detention or abandoned_shelter or police_records
                     or corporate_lobby or command_interior or data_vault or server_room or penthouse
-                    or service_tunnel):
+                    or service_tunnel or residential_partitions):
                 project_work_surface(desktop, x, y)
             if blacksite:
                 for side in (-1, 1):
