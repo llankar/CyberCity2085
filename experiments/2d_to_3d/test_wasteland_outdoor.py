@@ -612,6 +612,7 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
             assert all("mesh" in node for node in rails)
             masonry = [node for node in nodes if node["name"].startswith((
                 "Station boundary curb", "Station perimeter coping",
+                "Station stair guard rail", "Station stair guard post",
                 "Station ruin fractured pier", "Station ruin rear wall",
                 "Station planter rim", "Station planter bed", "Station column concrete core",
                 "Station ruin foundation", "Station ruin slipped slab",

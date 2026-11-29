@@ -1350,6 +1350,7 @@ class WastelandOutdoors:
                            (length*.48,.034,.034), self.steel,.009)
                 rail.rotation_euler.z = yaw
                 rail.parent = group
+                texture_box_top(rail, self.surveyed_surface, self.gw, self.gh)
                 if length >= .85:
                     lower = box("Station stair lower rail", (x,y,.32),
                                 (length*.44,.024,.024),self.steel,.007)
@@ -1366,8 +1367,10 @@ class WastelandOutdoors:
                 self.project_source_top(cap.data, crest, x, y, yaw)
         if stairs:
             for x,y in points:
-                box("Station stair guard post", (x,y,.33),
-                    (.041,.041,.21), self.steel,.012).parent = group
+                post = box("Station stair guard post", (x,y,.33),
+                           (.041,.041,.21), self.steel,.012)
+                post.parent = group
+                texture_box_top(post, self.surveyed_surface, self.gw, self.gh)
 
     def transit_column(self, group, x, y, width, depth):
         self.concrete_box("Station column stepped footing", (x,y,.13),
