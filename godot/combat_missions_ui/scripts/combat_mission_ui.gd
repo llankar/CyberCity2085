@@ -1999,7 +1999,8 @@ func _enemy_act(enemy_index: int) -> void:
 
 	# Reserve one AP to shoot. Trained enemies may reposition to low cover.
 	var profile := _mission_data().get("tactical_profile", {}) as Dictionary
-	var prefers_cover := subtype in ["elite", "commander"] and float(profile.get("cover_bias", 1.0)) >= 1.0
+	var raider := theme.begins_with("raider")
+	var prefers_cover := not raider and subtype in ["elite", "commander"] and float(profile.get("cover_bias", 1.0)) >= 1.0
 	var has_shot := dist <= rng
 	var covered: bool = prefers_cover and _battlefield.has_low_cover_toward(ep, tp)
 	var move_budget := ap - int(ap > 1) + free_stride if not has_shot else 0
@@ -2051,9 +2052,40 @@ func _enemy_act(enemy_index: int) -> void:
 	if dist <= rng and ap > 0 and _unit_can_see(enemy, player_units[ti] as Dictionary):
 		_enemy_attack(enemy_index, ti, subtype)
 		ap -= 1
+		if raider and ap > 0:
+			ap -= _raider_withdraw(enemy_index, tp, ap, movement_route)
 
 	enemy["ap"] = ap
 	enemy_units[enemy_index] = enemy
+
+func _raider_withdraw(enemy_index: int, threat: Vector2i, budget: int, movement_route: Array[Vector2i]) -> int:
+	var enemy := enemy_units[enemy_index] as Dictionary
+	var origin := _cell_position(enemy)
+	var occupied := _enemy_known_occupied_cells(enemy_index)
+	var best: Array[Vector2i] = []
+	var best_safety := int(_battlefield.has_low_cover_toward(origin, threat))
+	for cell: Vector2i in _battlefield.reachable_cells(origin, budget, occupied):
+		var safety := 2 if not _battlefield.has_los(cell, threat, []) else int(_battlefield.has_low_cover_toward(cell, threat))
+		if safety <= best_safety:
+			continue
+		var route: Array[Vector2i] = _battlefield.find_path(origin, cell, occupied)
+		var clear_route := route.size() > 1
+		for step in route.slice(1):
+			if _is_cell_occupied(step, -1, enemy_index):
+				clear_route = false
+				break
+		if clear_route:
+			best = route
+			best_safety = safety
+	if best.is_empty():
+		return 0
+	enemy["position"] = best[-1]
+	movement_route.append_array(best.slice(1))
+	var token_key := "e%d" % enemy_index
+	if _unit_tokens.has(token_key):
+		_visual_move_token(token_key, movement_route, enemy)
+	_trigger_overwatch(enemy_index)
+	return best.size() - 1
 
 func _enemy_known_occupied_cells(enemy_index: int) -> Array[Vector2i]:
 	var occupied: Array[Vector2i] = []

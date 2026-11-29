@@ -184,6 +184,11 @@ func run() -> void:
 	mission.enemy_units.assign([{"hp": 20, "ap": 2, "position": Vector2i(5, 5), "enemy_subtype": "grunt"}])
 	mission._enemy_act(0)
 	assert(mission.enemy_units[0]["position"] == Vector2i(5, 5), "grunt holds an available firing position")
+	mission.enemy_units.assign([{"hp": 20, "ap": 2, "position": Vector2i(5, 5), "enemy_theme": "raider"}])
+	mission._enemy_act(0)
+	assert(mission.enemy_units[0].position == Vector2i(5, 6), "Raider spends remaining AP reaching cover")
+	assert(mission.enemy_units[0].ap == 0)
+	assert("hits" in mission.combat_log[-1] or "misses" in mission.combat_log[-1], "Raider fired before withdrawing")
 	mission.player_units.assign([
 		{"hp": 20, "max_hp": 20, "position": Vector2i(6, 5)},
 		{"hp": 6, "max_hp": 20, "position": Vector2i(9, 5)},
