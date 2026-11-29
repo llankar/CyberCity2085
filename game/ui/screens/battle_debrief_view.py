@@ -50,10 +50,11 @@ def _effect_summary(consequence: "Consequence") -> str:
         return f"severity {getattr(consequence, 'severity', 1)}"
     parts = []
     for key, value in effects.items():
+        label = "Media attention" if key == "media_heat" else key.replace("_", " ").capitalize()
         if isinstance(value, (int, float)):
-            parts.append(f"{key} {value:+}")
+            parts.append(f"{label} {value:+}")
         else:
-            parts.append(f"{key} {value}")
+            parts.append(f"{label} {value}")
     return ", ".join(parts)
 
 

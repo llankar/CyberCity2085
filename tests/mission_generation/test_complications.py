@@ -26,7 +26,7 @@ class MissionComplicationsTest(unittest.TestCase):
         self.assertEqual(state.district.media_heat, 33)
         self.assertIsNone(complication.consequence.affected_faction)
         report = build_battle_debrief_summary(state, True, mission, [], complication)
-        self.assertEqual(report["district_changes"], [f"{state.district.name}: media_heat +3"])
+        self.assertEqual(report["district_changes"], [f"{state.district.name}: Media attention +3"])
         self.assertEqual(report["faction_changes"], [])
 
     def test_selection_varies_by_pressure_bucket(self):
