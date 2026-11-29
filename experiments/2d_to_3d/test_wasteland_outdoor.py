@@ -790,6 +790,13 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                                   if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
                         assert "TEXCOORD_0" in crest["attributes"]
                         assert data["accessors"][crest["indices"]]["count"] == vertices
+                        concrete, = [data["materials"][part["material"]]
+                                     for part in data["meshes"][masonry["mesh"]]["primitives"]
+                                     if part != crest]
+                        albedo = concrete["pbrMetallicRoughness"]["baseColorTexture"]["index"]
+                        assert data["images"][data["textures"][albedo]["source"]]["name"] == (
+                            "Weathered scavenger plaza concrete"
+                        )
                     panels = [nodes[i] for i in ruin["children"]
                               if nodes[i]["name"].startswith(("Scavenger fallen floor panel",
                                                              "Scavenger fallen perimeter masonry"))]
