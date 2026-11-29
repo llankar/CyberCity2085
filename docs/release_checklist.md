@@ -2,12 +2,20 @@
 
 Date: November 13, 2026
 
-## Current verified installation · 690d73a8
+## Current verified installation · 44254555
+
+- [x] Inno compiled from the collected package after a successful startup smoke retry. Isolated installation and installed startup passed, including save roundtrip and 122 map entries.
+- [x] Installed Godot passed the matching fog and movement fixture, including occupied routes and Psi Focus availability.
+- [x] Injected controller input passed in the collected package.
+- [ ] The later enemy animation route changes and enhanced startup diagnostics still need packaging.
+
+Keep Setup and its BIN files together in `E:/CyberCity2085-builds/cybercity-build-c3e6c50393cf4bf39e4f96557ae1eb59/dist/installer`. Logs and SHA-256 manifest are in `E:/CyberCity2085-builds/verify-44254555`.
+
+## Previous verified installation · 690d73a8
 
 - [x] Isolated installation, installed startup and save roundtrip passed with 122 map records.
 - [x] Installed Godot replayed Trauma Patch in Grid 7: +12 HP, -1 AP, native medical clip and return to idle.
 - [x] The collected asset manifest excludes the 12 identified authoring files while preserving other asset paths.
-- [ ] The later briefing and debrief label updates still need to be packaged.
 
 Keep Setup and its seven BIN files together in `E:/CyberCity2085-builds/cybercity-build-6b8de073162643d38203372993157876/dist/installer`. Evidence and the SHA-256 manifest are in `E:/CyberCity2085-builds/verify-690d73a8`.
 
