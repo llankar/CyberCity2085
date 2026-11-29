@@ -712,7 +712,8 @@ def build(name):
             holo_top = name == "city_district_holo_square" and (
                 is_planter or identifier.startswith(("wall_", "sign_")) or identifier == "holo_platform"
             )
-            if is_planter and not holo_top:
+            projected_planter = is_planter and (civic or riot_square)
+            if is_planter and not (holo_top or projected_planter):
                 mesh.materials.append(gravel if civic else foliage)
                 mesh.polygons[1].material_index = 1
             island = bpy.data.objects.new(identifier, mesh)
@@ -784,7 +785,7 @@ def build(name):
                         shrub.scale = (radius,radius*(.82+index*.09),radius*.76)
                         shrub.data.materials.append(leaf_tips if index == 1 else foliage)
                         shrub.parent = group
-            if is_building or holo_top:
+            if is_building or holo_top or projected_planter:
                 mesh.materials.append(roof)
                 mesh.polygons[1].material_index = 1
                 uv = mesh.uv_layers.new()

@@ -352,6 +352,23 @@ def test_civic_kiosk_exports_controls_under_the_occlusion_group():
     assert any(" foliage" in part for part in landmark)
 
 
+@pytest.mark.parametrize(("name", "identifier"), [
+    ("city_district_civic_center", "monument_planter"),
+    ("city_district_riot_square", "statue_planter"),
+])
+def test_civic_planter_caps_use_source_artwork(name, identifier):
+    path = catalogue_environment(name)
+    if not path.is_file():
+        pytest.skip("Build the experimental square on E: first")
+    with path.open("rb") as model:
+        size = struct.unpack("<4sIII4s", model.read(20))[3]
+        data = json.loads(model.read(size))
+    planter = next(node for node in data["nodes"] if node["name"] == identifier)
+    cap, = [part for part in data["meshes"][planter["mesh"]]["primitives"]
+            if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+    assert "TEXCOORD_0" in cap["attributes"]
+
+
 def test_holo_square_exports_occludable_obstacles_and_landmark():
     path = Path("E:/CyberCity2085-3d-lab/generated/phase2/billboard_avenues/"
                 "city_district_holo_square/environment.glb")
