@@ -33,6 +33,9 @@ def test_resume_preparation_is_read_only_and_new_session_preserves_runtime_state
     record = gs.combat_sessions[session['session_id']]
     snapshot = snapshot_for(record)
     snapshot["camera"]["quarter_turns"] = 3
+    snapshot["state"]["enemy_units"] = [
+        dict(position=[20, 12], hp=20, max_hp=20, ap=1, patrol_sector=0)
+    ]
     atomic_json(session['snapshot_path'],snapshot)
     before = copy.deepcopy(gs.__dict__)
     funds = gs.available_funds
@@ -71,6 +74,7 @@ def test_resume_preparation_is_read_only_and_new_session_preserves_runtime_state
  lambda s:s['state'].update(pending_retreat_confirmation=True,pending_end_turn_confirmation=True),
  lambda s:s['camera'].update(zoom=float('nan')),lambda s:s['camera'].update(zoom=8),
  lambda s:s['camera'].update(quarter_turns=4),
+ lambda s:s['state'].update(enemy_units=[dict(position=[20, 12], hp=20, max_hp=20, ap=1, patrol_sector=4)]),
 ])
 def test_invalid_snapshot_never_mutates_campaign(tmp_path,mutate):
     gs, _, session, _ = scenario(tmp_path); before=copy.deepcopy(gs.__dict__)

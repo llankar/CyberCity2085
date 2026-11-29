@@ -1630,3 +1630,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] NATIVE-3D-CHECKPOINT-ORIENTATION - Restore camera rotation with the tactical checkpoint.
 - [x] NATIVE-3D-START-ZOOM - Match the Grid 7 screenshot default framing.
 - [x] GODOT-FOG-PATROL-CONTINUITY - Continue searching sectors after reaching an unseen patrol waypoint.
+- [x] GODOT-FOG-PATROL-CHECKPOINT - Preserve and validate the optional patrol waypoint across combat recovery.

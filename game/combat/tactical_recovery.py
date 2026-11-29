@@ -65,6 +65,8 @@ def validate_tactical_snapshot(snapshot, record):
             for key in ('stress', 'defense', 'initiative', 'aim', 'melee_power', 'damage_dealt', 'damage_taken', 'kills', 'actions_used'):
                 if key in row and not whole(row[key], 0, 1000000):
                     raise ValueError('Invalid tactical unit statistic')
+            if 'patrol_sector' in row and not whole(row['patrol_sector'], 0, 3):
+                raise ValueError('Invalid tactical patrol sector')
             if 'size_scale' in row and (type(row['size_scale']) not in (int, float) or not .1 <= row['size_scale'] <= 50):
                 raise ValueError('Invalid tactical unit scale')
             for key in ('name', 'role', 'kind'):
