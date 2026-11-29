@@ -260,6 +260,17 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
         names = {node["name"] for node in nodes if node.get("children")}
         if name.endswith(("_cratered_waterfront", "_flooded_civic_square",
                           "_burned_market_block", "_ruined_downtown")):
+            expected_concrete = {
+                "_cratered_waterfront": "Weathered waterfront concrete",
+                "_flooded_civic_square": "Weathered flooded square concrete",
+                "_burned_market_block": "Weathered burned market concrete",
+                "_ruined_downtown": "Weathered downtown ruin concrete",
+            }
+            concrete = next(mat for mat in data["materials"] if mat["name"] == "Exposed concrete aggregate")
+            albedo = concrete["pbrMetallicRoughness"]["baseColorTexture"]["index"]
+            assert data["images"][data["textures"][albedo]["source"]]["name"] == next(
+                texture for suffix, texture in expected_concrete.items() if name.endswith(suffix)
+            )
             walls = [node for node in nodes
                      if " fractured facade" in node["name"] or " end wall" in node["name"]]
             assert walls
