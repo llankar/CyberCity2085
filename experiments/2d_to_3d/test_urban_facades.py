@@ -8,6 +8,31 @@ import pytest
 from catalogue_test_assets import catalogue_environment
 
 
+@pytest.mark.parametrize("name", [
+    "city_exterior_waterfront_docks", "cybercity_street_02_neon_market_alley",
+    "cybercity_street_08_elevated_freeway", "cybercity_street_12_industrial_district",
+    "cybercity_street_14_bridge_access",
+])
+def test_urban_trucks_export_textured_cargo_models(name):
+    path = catalogue_environment(name)
+    library = Path("E:/CyberCity2085-3d-lab/environment-library/assets")
+    if not path.is_file() or not all((library / model / "model.glb").is_file()
+                                    for model in ("convoy_reconstructed_cargo", "convoy_canvas_truck")):
+        pytest.skip("Build the map and cargo models on E: first")
+    with path.open("rb") as model:
+        size = struct.unpack("<4sIII4s", model.read(20))[3]
+        data = json.loads(model.read(size))
+    maps = Path(__file__).resolve().parents[2] / "assets/maps"
+    rows = json.loads((maps / f"{name}.wall-traces.json").read_text())["walls"]
+    for row in rows:
+        identifier = row["id"]
+        if not identifier.startswith("truck_"):
+            continue
+        node, = [node for node in data["nodes"] if node["name"] == f"{identifier} textured cargo vehicle"]
+        assert any("baseColorTexture" in data["materials"][part["material"]]["pbrMetallicRoughness"]
+                   for part in data["meshes"][node["mesh"]]["primitives"])
+
+
 def test_rooftop_trace_copings_are_continuous():
     name = "city_exterior_rooftop_access"
     path = catalogue_environment(name)
