@@ -613,3 +613,25 @@ def test_industrial_surveyed_hvac_stays_with_its_building(factory, count):
     parts = [nodes[index]["name"] for index in building["children"]]
     assert sum(part.startswith(f"{factory} surveyed roof HVAC") for part in parts) == count
     assert sum(part.startswith(f"{factory} roof HVAC mounting curb") for part in parts) == count
+
+@pytest.mark.parametrize(("map_name", "prefix", "count"), [
+    ("city_exterior_rooftop_access", "Rooftop retaining wall coping", 1),
+    ("cybercity_street_14_bridge_access", "bridge fascia coping", 2),
+    ("cybercity_street_15_bridge_access", "bridge fascia coping", 2),
+])
+def test_retaining_coping_exports_complete_cross_section(map_name, prefix, count):
+    path = catalogue_environment(map_name)
+    if not path.is_file():
+        pytest.skip("Build the map on E: first")
+    with path.open("rb") as glb:
+        size = struct.unpack("<4sIII4s", glb.read(20))[3]
+        data = json.loads(glb.read(size))
+    copings = [node for node in data["nodes"] if prefix in node["name"]]
+    assert len(copings) == count
+    for coping in copings:
+        primitives = data["meshes"][coping["mesh"]]["primitives"]
+        top, = [part for part in primitives
+                if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+        sides, = [part for part in primitives if part is not top]
+        # Every top segment has an inner side, outer side and underside.
+        assert data["accessors"][sides["indices"]]["count"] >= 3 * data["accessors"][top["indices"]]["count"]

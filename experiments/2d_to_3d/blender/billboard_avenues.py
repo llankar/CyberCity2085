@@ -157,7 +157,7 @@ def build_retaining_coping(label, edges, material, projection=None):
     for start,end in edges:
         a,b = starts[tuple(start)], starts[tuple(end)]
         cap_tops.append(len(cap_faces)+2)
-        cap_faces.extend(((a,b,b+2,a+2), (a+1,a+3,b+3,b+1), (a+2,b+2,b+3,a+3)))
+        cap_faces.extend(((a,b,b+2,a+2), (a+1,a+3,b+3,b+1), (a+2,b+2,b+3,a+3), (a,a+1,b+1,b)))
         if len(edge_normals[tuple(start)]) == 1:
             cap_faces.append((a,a+2,a+3,a+1))
         if len(edge_normals[tuple(end)]) == 1:
