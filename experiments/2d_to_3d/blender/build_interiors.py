@@ -1068,7 +1068,7 @@ def build(name):
             size = (w*.085,d*.43,.23) if vertical else (w*.43,d*.085,.23)
             backrest = box(identifier+" back", back, size, fabric)
             backrest.parent = group
-            if abandoned_shelter or corporate_lobby or penthouse:
+            if abandoned_shelter or corporate_lobby or penthouse or residential_partitions:
                 project_work_surface(seat, x, y)
                 project_work_surface(backrest, *back[:2])
         elif kind == "planter":

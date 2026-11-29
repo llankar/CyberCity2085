@@ -949,7 +949,7 @@ def test_interior_maps_export_remaining_fixture_groups():
         if name.endswith("_apartment_block"):
             _, selected = fixtures(name)
             for identifier, kind in selected.items():
-                if kind not in {"bed", "table", "console"}:
+                if kind not in {"bed", "table", "console", "sofa"}:
                     continue
                 assert any(
                     data["materials"][part["material"]]["name"] == "Original apartment block worktop artwork"
