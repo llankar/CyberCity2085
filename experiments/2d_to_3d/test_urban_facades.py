@@ -404,6 +404,19 @@ def test_holo_square_exports_occludable_obstacles_and_landmark():
         assert sum(part.startswith(f"{label} display") and "bezel" not in part for part in parts) == 2
 
 
+def test_billboard_build_reuses_the_active_catalogue_exports():
+    from catalogue_test_assets import billboard_build_maps
+
+    assert billboard_build_maps([
+        "cybercity_street_11_civic_plaza", "cybercity_street_10_civic_plaza",
+        "wasteland_city_10_scavenger_plaza", "cybercity_street_16_billboard_avenue",
+        "city_exterior_billboard_avenue",
+    ]) == [
+        "cybercity_street_10_civic_plaza", "wasteland_city_05_scavenger_plaza",
+        "cybercity_street_15_billboard_avenue", "city_exterior_billboard_avenue",
+    ]
+
+
 @pytest.mark.parametrize(("variant", "count"), [("05", 10), ("10", 8), ("11", 8)])
 def test_civic_plaza_polygon_planters_export_foliage(variant, count):
     name = f"cybercity_street_{variant}_civic_plaza"
