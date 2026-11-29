@@ -85,12 +85,20 @@ def test_package_includes_atlases_and_map_art_without_authoring_sheets(tmp_path)
         (assets / name).mkdir(parents=True)
     (assets / "combat_visual/catalog.json").touch()
     (assets / "README.md").touch()
+    (assets / "maps/verify_batch.ps1").touch()
+    (assets / "maps/example.walls.json").touch()
+    for name in ("missions/backgrounds", "missions/tests", "missions/tools", "missions/docs", "missions/pytest-cache-files-test"):
+        (assets / name).mkdir(parents=True)
+    (assets / "missions/background_manifest.json").touch()
 
     assert dict(runtime_asset_data(assets)) == {
         str(assets / "README.md"): "assets",
         str(assets / "combat_visual/animations"): "assets/combat_visual/animations",
         str(assets / "combat_visual/catalog.json"): "assets/combat_visual",
-        str(assets / "maps"): "assets/maps",
+        str(assets / "maps/presentation"): "assets/maps/presentation",
+        str(assets / "maps/example.walls.json"): "assets/maps",
+        str(assets / "missions/backgrounds"): "assets/missions/backgrounds",
+        str(assets / "missions/background_manifest.json"): "assets/missions",
         str(assets / "units"): "assets/units",
     }
 

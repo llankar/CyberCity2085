@@ -16,13 +16,20 @@ def godot_executable_data():
 
 
 def runtime_asset_data(directory: Path):
+    excluded_children = {
+        "combat_visual": {"source_sheets"},
+        "missions": {"docs", "tests", "tools"},
+    }
     entries = []
     for path in sorted(directory.iterdir()):
-        if path.is_dir() and path.name == "combat_visual":
+        if path.is_dir() and path.name in {"combat_visual", "maps", "missions"}:
+            destination = f"assets/{path.name}"
             entries.extend(
-                (str(child), f"assets/combat_visual/{child.name}" if child.is_dir() else "assets/combat_visual")
+                (str(child), f"{destination}/{child.name}" if child.is_dir() else destination)
                 for child in sorted(path.iterdir())
-                if child.name != "source_sheets"
+                if child.name not in excluded_children.get(path.name, ())
+                and not child.name.startswith("pytest-cache-files-")
+                and child.suffix.lower() not in {".md", ".ps1", ".py", ".gitkeep"}
             )
         else:
             entries.append((str(path), f"assets/{path.name}" if path.is_dir() else "assets"))
