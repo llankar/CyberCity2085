@@ -310,7 +310,7 @@ def build(name):
         "city_interior_blacksite_lab", "city_interior_medical_clinic",
         "city_interior_safehouse", "city_interior_cyber_cafe",
         "cybercity_inner_10_penthouse_atrium",
-        "cybercity_inner_13_warehouse_floor",
+        "cybercity_inner_13_warehouse_floor", "cybercity_inner_14_detention_block",
     }
     partition_meshes = []
     for row in survey["walls"] + manifest.get("decorative", []):
