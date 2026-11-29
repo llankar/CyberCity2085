@@ -147,6 +147,20 @@ def test_field_medevac_prevents_exactly_one_fatality_per_mission(tmp_path):
     )
 
 
+def test_medevac_purchased_after_deployment_cannot_rescue_this_squad(tmp_path):
+    state, mission, session, result = scenario(tmp_path)
+    state.vehicle_upgrade_ids.append("field_medevac")
+    result["outcome"] = "defeat"
+    result["agents"][0]["hp"] = 0
+    with patch("game.battle_outcomes.random.choice", return_value="killed"):
+        resolve_godot_result(state, mission, result, session["session_id"])
+
+    assert state.characters == []
+    vehicle = state.latest_mission_debrief["deployment_vehicle"]
+    assert not vehicle["field_medevac_available"]
+    assert not vehicle["field_medevac_used"]
+
+
 def test_heavy_strike_is_exposed_only_while_vehicle_charge_is_available():
     agent = Character("Rook", role="samurai")
     unit = create_player_units([agent])[0]

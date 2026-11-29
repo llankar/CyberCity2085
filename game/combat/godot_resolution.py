@@ -52,6 +52,7 @@ def resolve_godot_result(game_state,mission,result,session_id):
         defeated_player_units=[],enemy_units=[],initial_enemy_count=result['initial_enemy_count'],
         triggered_complication=None,window=None,
         equipment_snapshot=deepcopy(record.get('equipment_snapshot')),
+        deployment_upgrades=record.get('deployment_upgrades', shadow.vehicle_upgrade_ids),
         combat_state=SimpleNamespace(mission=mission, logs=[], tactical_flags={
             'agent_moments': moments,
             'objective_contributions': objective_contributions,
@@ -80,8 +81,6 @@ def resolve_godot_result(game_state,mission,result,session_id):
         retreated=result['outcome']=='retreat',
     )
     vehicle = shadow.latest_mission_debrief['deployment_vehicle']
-    if 'deployment_upgrades' in record:
-        vehicle['heavy_strike_available'] = 'heavy_strike' in record['deployment_upgrades']
     vehicle['heavy_strike_used'] = bool(result.get('heavy_strike_used', False))
     shadow.latest_mission_debrief['external_combat']={k:deepcopy(result[k]) for k in
         ['outcome','turn_reached','enemies_killed','objective_completed','objective_progress'] if k in result}
