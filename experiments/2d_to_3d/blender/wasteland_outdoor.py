@@ -1102,8 +1102,10 @@ class WastelandOutdoors:
     def salt_flat_fence(self, group, points, width):
         for index, (x, y) in enumerate(points):
             height = (.77, .57, .66)[index % 3]
-            box("Salt flat fence post", (x,y,height/2), (width*.12,width*.12,height/2),
-                self.dark,.012).parent = group
+            post = box("Salt flat fence post", (x,y,height/2), (width*.12,width*.12,height/2),
+                       self.dark,.012)
+            post.parent = group
+            texture_box_top(post, self.surveyed_surface, self.gw, self.gh)
         for index, ((ax,ay),(bx,by)) in enumerate(zip(points,points[1:])):
             length = math.hypot(bx-ax,by-ay)
             yaw = math.atan2(by-ay,bx-ax)
@@ -1131,6 +1133,7 @@ class WastelandOutdoors:
                             (.023,.024,.44), self.steel,.007)
                 brace.rotation_euler = (0,.18,yaw)
                 brace.parent = group
+                texture_box_top(brace, self.surveyed_surface, self.gw, self.gh)
 
     def basin_drain(self, group, name, x, y, width, depth):
         segments = 20

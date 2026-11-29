@@ -357,7 +357,13 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                     continue
                 fence = next(node for node in nodes if node["name"] == f"Occludable_{row['id']}")
                 parts = [nodes[i]["name"] for i in fence["children"]]
-                assert sum(part.startswith("Salt flat fence post") for part in parts) == len(row["points"])
+                solid_tops = [nodes[i] for i in fence["children"] if nodes[i]["name"].startswith(
+                    ("Salt flat fence post", "Salt flat leaning fence brace"))]
+                assert len(solid_tops) == len(row["points"]) + 1
+                for solid in solid_tops:
+                    top, = [part for part in data["meshes"][solid["mesh"]]["primitives"]
+                            if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                    assert "TEXCOORD_0" in top["attributes"]
                 wires = [nodes[i] for i in fence["children"]
                          if nodes[i]["name"].startswith("Salt flat fence rail")]
                 assert len(wires) == 2*(len(row["points"])-1)
