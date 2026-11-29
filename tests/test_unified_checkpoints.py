@@ -45,6 +45,26 @@ def test_after_checkpoint_replays_debrief_without_reapplying_result(tmp_path, ou
     assert again.available_funds == state.available_funds
 
 
+def test_reopened_debrief_keeps_starver_alert_without_restarting_countdown(tmp_path):
+    from game.ui.screens.battle_debrief_view import AgentDebriefStat, build_consequence_summary_lines
+
+    state, mission, session, result = scenario(tmp_path, enemy_theme="starver")
+    result["outcome"] = "retreat"
+    result["agents"][0].update(starver_infected=True, damage_taken=6)
+    resolve_godot_result(state, mission, result, session["session_id"])
+    path = state.combat_sessions[session["session_id"]]["checkpoints"]["after"]
+
+    restored, sid = load_combat_checkpoint(path)
+    context, _, units = resume_return(restored, mission, sid)
+    agent = units[0].character
+    assert agent.starver_infection_days == state.characters[0].starver_infection_days == 2
+    stats = [AgentDebriefStat(name=agent.name, role=agent.role, portrait_path="")]
+    lines = build_consequence_summary_lines(restored, context._victory, mission, stats)
+    assert lines[:2] == ["MEDICAL ALERTS", "Vera: INCURABLE INFECTION — 2d"]
+    assert resolve_godot_result(restored, mission, result, sid) is None
+    assert sum(entry.startswith("Starver bite:") for entry in agent.history) == 1
+
+
 def test_disk_failure_before_commit_preserves_live_campaign(tmp_path):
     state, mission, session, result = scenario(tmp_path)
     before = copy.deepcopy(state.__dict__)
