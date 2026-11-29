@@ -178,8 +178,60 @@ func _iso_corners(cell: Vector2i) -> PackedVector2Array:
 	var center:=cell_to_world(cell)
 	return PackedVector2Array([center+Vector2(0,-iso_th),center+Vector2(iso_tw,0),center+Vector2(0,iso_th),center+Vector2(-iso_tw,0)])
 
+var _environment_view: SubViewport
+
+
+func has_environment_model() -> bool:
+	return _environment_view != null
+
+
+func load_environment_model(path: String) -> bool:
+	if path.is_empty() or not FileAccess.file_exists(path):
+		return false
+	var document := GLTFDocument.new()
+	var state := GLTFState.new()
+	if document.append_from_file(path, state) != OK:
+		return false
+	var scene := document.generate_scene(state) as Node3D
+	if scene == null:
+		return false
+	if scene.find_children("*", "MeshInstance3D", true, false).is_empty():
+		scene.free()
+		return false
+
+	_environment_view = SubViewport.new()
+	_environment_view.own_world_3d = true
+	_environment_view.size = Vector2i(GRID_COLS, GRID_ROWS) * 40
+	_environment_view.render_target_update_mode = SubViewport.UPDATE_ONCE
+	add_child(_environment_view)
+	_environment_view.add_child(scene)
+	var camera := Camera3D.new()
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.size = GRID_ROWS
+	_environment_view.add_child(camera)
+	camera.position.y = 50.0
+	camera.look_at(Vector3.ZERO, Vector3.FORWARD)
+	camera.make_current()
+	var sky_light := WorldEnvironment.new()
+	sky_light.environment = Environment.new()
+	sky_light.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	sky_light.environment.ambient_light_color = Color.WHITE
+	sky_light.environment.ambient_light_energy = 0.65
+	_environment_view.add_child(sky_light)
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-55, -35, 0)
+	sun.shadow_enabled = true
+	_environment_view.add_child(sun)
+	return true
+
+
 func _draw_map() -> void:
 	var quad:=PackedVector2Array([uv_to_world(Vector2.ZERO),uv_to_world(Vector2(1,0)),uv_to_world(Vector2.ONE),uv_to_world(Vector2(0,1))])
+	if _environment_view != null:
+		draw_polygon(quad, PackedColorArray([Color.WHITE]),
+			PackedVector2Array([Vector2.ZERO, Vector2.RIGHT, Vector2.ONE, Vector2.DOWN]),
+			_environment_view.get_texture())
+		return
 	if map_texture!=null:draw_polygon(quad,PackedColorArray([Color.WHITE]),PackedVector2Array([Vector2.ZERO,Vector2(1,0),Vector2.ONE,Vector2(0,1)]),map_texture)
 	else:draw_colored_polygon(quad,Color(.025,.055,.065))
 	if surface_texture != null and surface_feather > 0.0:

@@ -306,6 +306,9 @@ func _build_children() -> void:
 			_battlefield.surface_feather = float(surface.get("feather", 0.0))
 	_battlefield.name = "Battlefield"
 	_map_root.add_child(_battlefield)
+	var model_path := str(_map_data().get("model_3d", ""))
+	if visual_mode and not model_path.is_empty():
+		_battlefield.load_environment_model(_asset_path(model_path))
 
 	# Units layer: parent for all UnitToken nodes
 	_units_layer = Node2D.new()
@@ -2706,6 +2709,7 @@ func _build_visual_obstacles() -> void:
 	for prop: Node2D in _visual_obstacles: prop.queue_free()
 	_visual_obstacles.clear()
 	if not visual_mode: return
+	if _battlefield.has_environment_model(): return
 	var path := str(_map_data().get("path", "")).to_lower()
 	var depth = preload("res://scripts/environment_depth.gd").new() if environment_depth_enabled and visual_quality>0 else null
 	if "--legacy-environment" in OS.get_cmdline_user_args() and environment_depth_enabled and visual_quality>0:
