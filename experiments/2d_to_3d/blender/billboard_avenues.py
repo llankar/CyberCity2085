@@ -1504,6 +1504,8 @@ def build(name):
                 flank = x+side*(w/2+.03)
                 box(identifier+" quay flank sill", (flank,y,.36),
                     (.042,d*.46,.075),frame,.013).parent = group
+                box(identifier+" quay upper cladding seam", (flank,y,height*.82),
+                    (.035,d*.46,.046),frame,.009).parent = group
                 for bay in (-.30, .30):
                     box(identifier+" quay flank rib", (flank,y+bay*d,height*.45),
                         (.055,.050,height*.35),frame,.013).parent = group

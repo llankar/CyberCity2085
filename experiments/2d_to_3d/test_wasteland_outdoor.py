@@ -129,6 +129,8 @@ def test_waterfront_quays_export_lattice_cranes(map_name, expected_cranes):
     shutters = [node for node in gltf["nodes"] if " quay service shutter" in node["name"]]
     lamps = [node for node in gltf["nodes"] if " quay service lamp" in node["name"]]
     assert shutters and len(shutters) == len(lamps)
+    seams = [node for node in gltf["nodes"] if " quay upper cladding seam" in node["name"]]
+    assert len(seams) == 2 * len(shutters)
     assert all("mesh" in node for node in shutters + lamps)
     for crane in cranes:
         primitives = gltf["meshes"][crane["mesh"]]["primitives"]
