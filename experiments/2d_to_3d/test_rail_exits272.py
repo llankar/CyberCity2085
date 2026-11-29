@@ -33,17 +33,14 @@ class RailwayExits(unittest.TestCase):
  def check_wall_coping(self):
   for side in ("north", "south", "east", "west"):
    root=next(n for n in self.data["nodes"] if n["name"]==f"Occludable_{side}_wall")
-   crowns=[]
-   for index in root["children"]:
-    node=self.data["nodes"][index]
-    if not node["name"].startswith("Wall269 framed panel"):
-     continue
-    for part in self.data["meshes"][node["mesh"]]["primitives"]:
-     if self.data["materials"][part["material"]]["name"]=="Original subway wall top artwork":
-      crowns.append(part)
-   self.assertTrue(crowns,side)
-   for crown in crowns:
-    self.assertIn("TEXCOORD_0",crown["attributes"])
+   modules=[self.data["nodes"][index] for index in root["children"]
+            if self.data["nodes"][index]["name"].startswith("Wall269 framed panel")]
+   self.assertTrue(modules,side)
+   for node in modules:
+    crowns=[part for part in self.data["meshes"][node["mesh"]]["primitives"]
+            if self.data["materials"][part["material"]]["name"]=="Original subway wall top artwork"]
+    self.assertEqual(len(crowns),1,node["name"])
+    self.assertIn("TEXCOORD_0",crowns[0]["attributes"])
 
  def check_opening(self):
   for name in ['Occludable_west_wall','Occludable_east_wall']:
