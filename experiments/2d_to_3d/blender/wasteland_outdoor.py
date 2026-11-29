@@ -1825,7 +1825,17 @@ class WastelandOutdoors:
         top = max(roof.data.polygons, key=lambda face: face.normal.z)
         self.project_source_top(roof.data, top, x+roof.location.x*math.cos(yaw),
                                 y+roof.location.x*math.sin(yaw), yaw)
+        box("Bus wreck front fascia", (-length*.454,0,.64),
+            (length*.025,width*.43,.16), self.steel,.023).parent = group
+        box("Bus wreck front bumper", (-length*.477,0,.43),
+            (length*.019,width*.45,.058), self.dark,.02).parent = group
+        box("Bus wreck windshield header", (-length*.45,0,1.14),
+            (length*.025,width*.44,.038), self.steel,.012).parent = group
         for side in (-1,1):
+            box("Bus wreck windshield pillar", (-length*.45,side*width*.40,.96),
+                (length*.016,.029,.19), self.steel,.012).parent = group
+            box("Bus wreck headlamp recess", (-length*.48,side*width*.31,.66),
+                (length*.01,width*.085,.045), self.dark,.008).parent = group
             box("Bus wreck side sill", (0,side*width*.43,.64),
                 (length*.47,width*.055,.17), self.steel).parent = group
             for offset in (-.15,.02,.20,.39):
