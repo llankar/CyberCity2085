@@ -561,7 +561,8 @@ def build(name):
         bus_glass = make_material("Transit bus smoked glazing", (.019,.050,.063,1), .37,.24)
     holo_square = name == "city_district_holo_square"
     market_alley = name.endswith("_neon_market_alley")
-    weathered_facades = civic or industrial or waterfront or holo_square or market_alley or freeway or flood_avenue
+    bridge_access = name.endswith("_bridge_access")
+    weathered_facades = civic or industrial or waterfront or holo_square or market_alley or freeway or flood_avenue or bridge_access
     facade_surface = textured_material(
         "Civic weathered concrete" if civic or holo_square or market_alley else "Industrial weathered concrete",
         out / "facade_concrete.png", .83
@@ -613,7 +614,6 @@ def build(name):
                      or wasteland.irradiated_basin or wasteland.burned_market or wasteland.flooded_square
                      or wasteland.scavenger_plaza or wasteland.ruined_downtown or wasteland.ruined_transit):
         wasteland.surveyed_surface = roof
-    bridge_access = name.endswith("_bridge_access")
     guardrail_steel = make_material("Galvanized guardrail steel", (.25,.30,.34,1), .73,.53) if freeway or bridge_access else None
     def add_roof_fans(identifier, group, height):
         roof_fans = ROOF_FANS_BY_MAP.get(name, {}).get(identifier, ())

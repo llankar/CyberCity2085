@@ -645,6 +645,11 @@ def test_retaining_coping_exports_complete_cross_section(map_name, prefix, count
     with path.open("rb") as glb:
         size = struct.unpack("<4sIII4s", glb.read(20))[3]
         data = json.loads(glb.read(size))
+    if map_name.endswith("_bridge_access"):
+        concrete = next(material for material in data["materials"]
+                        if material["name"] == "Industrial weathered concrete")
+        assert "baseColorTexture" in concrete["pbrMetallicRoughness"]
+        assert "normalTexture" in concrete
     copings = [node for node in data["nodes"] if prefix in node["name"]]
     assert len(copings) == count
     for coping in copings:
