@@ -1626,3 +1626,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] MEDEVAC-DEBRIEF - Include evacuated patients in post-mission survivor reporting and reputation.
 - [x] NATIVE-VTOL-STRIKE-RESULT-ENTITLEMENT - Validate reported strike use against the saved deployment loadout.
 - [x] NATIVE-VTOL-MEDEVAC-DEPLOYMENT - Resolve the emergency rescue against the equipment carried at insertion.
+- [x] NATIVE-3D-RESUME-ZOOM-CAP - Enforce the reference zoom limit when restoring older tactical snapshots.

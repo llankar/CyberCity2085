@@ -162,4 +162,7 @@ static func restore_camera(snapshot: Dictionary, scene: Node) -> void:
 	if camera.has("viewport") and (float(camera.viewport[0]) != scene.size.x or float(camera.viewport[1]) != scene.size.y):
 		return  # _frame_squad already framed the restored units for this new viewport.
 	scene._camera.position = Vector2(float(camera.position[0]), float(camera.position[1]))
-	scene._camera.zoom = Vector2.ONE * float(camera.zoom)
+	var zoom := float(camera.zoom)
+	if scene.visual_mode and scene._battlefield.has_environment_model():
+		zoom = minf(zoom, scene._close_zoom())
+	scene._camera.zoom = Vector2.ONE * zoom

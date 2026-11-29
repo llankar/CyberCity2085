@@ -42,6 +42,11 @@ func run() -> void:
 			push_error("Unexpected move marker width at rotation %d: %f" % [turn, width])
 			passed = false
 		field.rotate_environment(1)
+	var checkpoint = load("res://scripts/tactical_checkpoint.gd")
+	checkpoint.restore_camera({"camera": {"position": [250.0, 300.0], "zoom": 3.0}}, combat)
+	if not is_equal_approx(combat._camera.zoom.x, combat._close_zoom()):
+		push_error("Restored checkpoint exceeded native 3D zoom cap")
+		passed = false
 	combat._camera.queue_free()
 	combat.free()
 	if passed:
