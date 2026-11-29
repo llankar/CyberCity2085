@@ -6,12 +6,11 @@ import sys
 import time
 
 import bpy
-from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).parent))
 from create_hardsurface_crate import box, make_material, texture_box_top
 from library_placement import place
-from service_wall_finish import project_wall_cap, wall_cap_material
+from service_wall_finish import fit_wall_footprint, project_wall_cap, wall_cap_material
 from interior_furniture import build_rack
 from industrial_forklift import build_forklift
 from shipping_container import build_container
@@ -87,18 +86,11 @@ for row in survey["walls"]:
         span = length/count
         for index in range(count):
             offset = (index+.5)*span-length/2
-            center = Vector((x if vertical else x+offset, y+offset if vertical else y, 0))
+            center = (x if vertical else x+offset, y+offset if vertical else y, 0)
             modules = place(wall, group, center,
                             (span, thickness, 1.7), yaw=math.pi/2 if vertical else 0, merge=True)
             for module in modules:
-                # These planar panels follow the traced width and span exactly.
-                # Uniform asset fitting otherwise leaves a gap at the butt joint.
-                corners = [module.matrix_world @ Vector(point) for point in module.bound_box]
-                extents = [max(point[axis] for point in corners) - min(point[axis] for point in corners)
-                           for axis in (0, 1)]
-                target = (thickness, span) if vertical else (span, thickness)
-                stretch = Matrix.Diagonal((target[0]/extents[0], target[1]/extents[1], 1, 1))
-                module.matrix_world = Matrix.Translation(center) @ stretch @ Matrix.Translation(-center) @ module.matrix_world
+                fit_wall_footprint(module, center, (thickness, span) if vertical else (span, thickness))
                 project_wall_cap(module, coping, (gw, gh), rise=.009 if vertical else .018)
             wall_count += 1
     elif is_forklift:

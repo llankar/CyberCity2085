@@ -542,6 +542,19 @@ def test_dockside_exports_all_surveyed_obstacle_groups():
             crown, = [part for part in parts if gltf["materials"][part["material"]]["name"]
                       == "Dockside source upper surfaces"]
             assert "TEXCOORD_0" in crown["attributes"]
+    for identifier in office_walls:
+        intervals = []
+        for index in by_name[f"Occludable_{identifier}"]["children"]:
+            node = nodes[index]
+            vertical = "rotation" in node
+            axis, direction = (2, -1) if vertical else (0, 1)
+            bounds = [gltf["accessors"][part["attributes"]["POSITION"]]
+                      for part in gltf["meshes"][node["mesh"]]["primitives"]]
+            positions = [node["translation"][axis] + direction * node["scale"][0] * bound[edge][0]
+                         for bound in bounds for edge in ("min", "max")]
+            intervals.append((min(positions), max(positions)))
+        intervals.sort()
+        assert all(abs(end - start) < 1e-4 for (_, end), (start, _) in zip(intervals, intervals[1:]))
     def assert_source_top(node):
         surface, = [part for part in gltf["meshes"][node["mesh"]]["primitives"]
                     if gltf["materials"][part["material"]]["name"] == "Dockside source upper surfaces"]

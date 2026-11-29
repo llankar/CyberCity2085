@@ -1,8 +1,18 @@
 """Project original map artwork onto the exposed modular wall caps."""
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 from create_hardsurface_crate import make_material
+
+
+def fit_wall_footprint(module, center, size):
+    """Fit a modular wall in plan while keeping its existing height."""
+    center = Vector(center)
+    corners = [module.matrix_world @ Vector(point) for point in module.bound_box]
+    extents = [max(point[axis] for point in corners) - min(point[axis] for point in corners)
+               for axis in (0, 1)]
+    stretch = Matrix.Diagonal((size[0]/extents[0], size[1]/extents[1], 1, 1))
+    module.matrix_world = Matrix.Translation(center) @ stretch @ Matrix.Translation(-center) @ module.matrix_world
 
 
 def wall_cap_material(artwork_path, material_name):
