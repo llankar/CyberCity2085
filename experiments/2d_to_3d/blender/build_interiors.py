@@ -327,12 +327,18 @@ def build(name):
     partition_meshes = []
     closed_wall_ids = {"west_wall", "east_wall", "north_wall", "south_wall"}
     split_wall_ids = (closed_wall_ids - {"south_wall"}) | {"south_wall_w", "south_wall_e"}
+    north_split_ids = (closed_wall_ids - {"north_wall"}) | {"north_wall_w", "north_wall_e"}
+    north_split_layouts = (north_split_ids, north_split_ids | {"north_wall_c"},
+                           north_split_ids | {"north_wall_mid"})
+    layouts = (closed_wall_ids, split_wall_ids)
+    if not collapsed_tunnel and not concrete_partitions:
+        layouts += north_split_layouts
     perimeter = {
         row["id"]: row["rect"] for row in survey["walls"]
-        if row["id"] in closed_wall_ids | split_wall_ids
+        if any(row["id"] in layout for layout in layouts)
         and "rect" in row and selected.get(row["id"]) == "wall"
     }
-    if perimeter.keys() not in (closed_wall_ids, split_wall_ids):
+    if perimeter.keys() not in layouts:
         perimeter.clear()
     for row in survey["walls"] + manifest.get("decorative", []):
         identifier = row["id"]
@@ -580,12 +586,12 @@ def build(name):
             x1,y1,x2,y2 = min(xs),min(ys),max(xs),max(ys)
         if identifier in perimeter:
             if identifier in {"west_wall", "east_wall"}:
-                y1 = perimeter["north_wall"][3]
-                south = "south_wall_w" if identifier == "west_wall" else "south_wall_e"
-                y2 = (perimeter.get("south_wall") or perimeter[south])[1]
-            if identifier in {"north_wall", "south_wall", "south_wall_w"}:
+                flank = "w" if identifier == "west_wall" else "e"
+                y1 = (perimeter.get("north_wall") or perimeter[f"north_wall_{flank}"])[3]
+                y2 = (perimeter.get("south_wall") or perimeter[f"south_wall_{flank}"])[1]
+            if identifier in {"north_wall", "north_wall_w", "south_wall", "south_wall_w"}:
                 x1 = perimeter["west_wall"][0]
-            if identifier in {"north_wall", "south_wall", "south_wall_e"}:
+            if identifier in {"north_wall", "north_wall_e", "south_wall", "south_wall_e"}:
                 x2 = perimeter["east_wall"][2]
         w,d = (x2-x1)*gw/cw, (y2-y1)*gh/ch
         x,y = (x1+x2)*gw/(2*cw)-gw/2, gh/2-(y1+y2)*gh/(2*ch)

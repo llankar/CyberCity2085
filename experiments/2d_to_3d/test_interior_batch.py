@@ -424,7 +424,7 @@ def assert_level_service_wall_caps(
     assert max(heights) - min(heights) < 1e-4
 
 
-def test_closed_modular_perimeters_have_level_textured_crowns():
+def test_closed_and_north_split_modular_perimeters_have_level_textured_crowns():
     import json
     from pathlib import Path
     import struct
@@ -434,10 +434,19 @@ def test_closed_modular_perimeters_have_level_textured_crowns():
     directory = Path("E:/CyberCity2085-3d-lab/generated/phase2/interiors")
     if not directory.is_dir():
         pytest.skip("Build the experimental interiors on E: first")
-    walls = {"west_wall", "east_wall", "north_wall", "south_wall"}
+    base_walls = {"west_wall", "east_wall", "south_wall"}
+    north_split_maps = {
+        "city_interior_corporate_lobby", "cybercity_inner_03_research_lab",
+        "cybercity_inner_04_medical_clinic", "cybercity_inner_07_corporate_lobby",
+        "cybercity_inner_12_maintenance_tunnel",
+    }
     checked = 0
     for manifest in directory.glob("*/fixtures.json"):
         selected = json.loads(manifest.read_text())["selected"]
+        walls = base_walls | {"north_wall"}
+        if manifest.parent.name in north_split_maps:
+            walls = base_walls | {name for name, kind in selected.items()
+                                  if name.startswith("north_wall_") and kind == "wall"}
         if not all(selected.get(wall) == "wall" for wall in walls):
             continue
         survey, _ = fixtures(manifest.parent.name)
@@ -450,7 +459,7 @@ def test_closed_modular_perimeters_have_level_textured_crowns():
                         if item["name"].endswith("wall top artwork"))
         assert_level_service_wall_caps(data, sorted(walls), material)
         checked += 1
-    assert checked >= 18
+    assert checked >= 23
 
 
 def test_split_perimeters_have_level_textured_crowns_and_open_entrances():
