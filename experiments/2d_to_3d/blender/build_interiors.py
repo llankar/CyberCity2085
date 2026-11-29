@@ -495,6 +495,14 @@ def build(name):
                     texture_box_top(cap, wall_top, gw, gh)
                 edges = [(a,b) for a,b in zip(outline, outline[1:]+outline[:1])
                          if math.dist(a,b) > .65]
+                for a, b in edges:
+                    edge = Vector(b) - Vector(a)
+                    outward = Vector((edge.y, -edge.x)).normalized()
+                    center = (Vector(a) + Vector(b))/2 + outward*.018
+                    skirting = box("Vault ring steel skirting", (*center,.23),
+                                   (edge.length*.48,.038,.14),steel,.012)
+                    skirting.rotation_euler.z = math.atan2(edge.y, edge.x)
+                    skirting.parent = group
                 start, end = min(edges, key=lambda edge: math.hypot(
                     (edge[0][0]+edge[1][0])/2, (edge[0][1]+edge[1][1])/2))
                 dx, dy = end[0]-start[0], end[1]-start[1]

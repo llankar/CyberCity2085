@@ -1072,6 +1072,9 @@ def test_interior_maps_export_remaining_fixture_groups():
             for side in ("nw", "ne", "sw", "se"):
                 caps = [nodes[index] for index in groups[f"Occludable_vault_wall_{side}"]
                         if nodes[index]["name"].startswith("Vault ring armor cap")]
+                skirting = [nodes[index] for index in groups[f"Occludable_vault_wall_{side}"]
+                            if nodes[index]["name"].startswith("Vault ring steel skirting")]
+                assert len(skirting) >= 4
                 assert len(caps) == 4
                 for cap in caps:
                     top, = [part for part in data["meshes"][cap["mesh"]]["primitives"]
