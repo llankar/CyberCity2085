@@ -149,6 +149,18 @@ def test_bridge_deck_and_river_are_separated_in_height(street):
         magic, _, _, size, chunk = struct.unpack("<4sIII4s", stream.read(20))
         assert (magic, chunk) == (b"glTF", b"JSON")
         data = json.loads(stream.read(size))
+    nodes = {node["name"]: node for node in data["nodes"]}
+    river = nodes["North river surface"]
+    suv = nodes["truck_ne textured SUV"]
+    river_bounds = [data["accessors"][part["attributes"]["POSITION"]]
+                    for part in data["meshes"][river["mesh"]]["primitives"]]
+    suv_bounds = [data["accessors"][part["attributes"]["POSITION"]]
+                  for part in data["meshes"][suv["mesh"]]["primitives"]]
+    # The quarter turn maps the SUV's local +Z to world +X.
+    assert suv["rotation"] == pytest.approx((0, 2**-.5, 0, 2**-.5), abs=1e-5)
+    assert suv["translation"][0] + suv["scale"][2] * max(
+        bound["max"][2] for bound in suv_bounds
+    ) < min(bound["min"][0] for bound in river_bounds)
     for label, low, high in (
         ("Bridge pavement and approach", -.025, -.025),
         ("North river surface", -1.35, -1.35),

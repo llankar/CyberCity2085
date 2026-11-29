@@ -1130,6 +1130,11 @@ def build(name):
                                 roof_projection=(roof,gw,gh) if industrial or waterfront or bridge_access else None)
             continue
         if identifier.startswith("truck_"):
+            if bridge_access and identifier == "truck_ne":
+                # The surveyed vehicle rectangle overlaps the lowered river.
+                # Keep the display mesh on the approach, clear of truck_n.
+                x = (465 / cw - .5) * gw
+                y = (.5 - 110 / ch) * gh
             # The survey IDs also cover passenger vehicles. Match the source silhouette.
             cargo = (name, identifier) in {
                 ("city_exterior_waterfront_docks", "truck_north"),
