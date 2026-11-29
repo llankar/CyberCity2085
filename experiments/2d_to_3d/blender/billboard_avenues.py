@@ -562,7 +562,7 @@ def build(name):
     holo_square = name == "city_district_holo_square"
     market_alley = name.endswith("_neon_market_alley")
     bridge_access = name.endswith("_bridge_access")
-    weathered_facades = civic or industrial or waterfront or holo_square or market_alley or freeway or flood_avenue or bridge_access or name.endswith("_billboard_avenue")
+    weathered_facades = civic or industrial or waterfront or holo_square or market_alley or freeway or flood_avenue or bridge_access or name.endswith(("_billboard_avenue", "_downtown_intersection"))
     facade_surface = textured_material(
         "Civic weathered concrete" if civic or holo_square or market_alley else "Industrial weathered concrete",
         out / "facade_concrete.png", .83
