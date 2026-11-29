@@ -309,8 +309,13 @@ def test_substation_exports_all_surveyed_equipment_groups():
         assert "mesh" in bundle
     for identifier in ("west_substation", "east_substation"):
         group = by_name[f"Occludable_{identifier}"]
-        assert sum(nodes[index]["name"].startswith(f"{identifier} breaker module")
-                   for index in group["children"]) == 3
+        breakers = [nodes[index] for index in group["children"]
+                    if nodes[index]["name"].startswith(f"{identifier} breaker module")]
+        assert len(breakers) == 3
+        for breaker in breakers:
+            top, = [part for part in data["meshes"][breaker["mesh"]]["primitives"]
+                    if data["materials"][part["material"]]["name"] == "Substation source equipment tops"]
+            assert "TEXCOORD_0" in top["attributes"]
         duct, = [nodes[index] for index in group["children"]
                  if nodes[index]["name"] == f"{identifier} bus duct"]
         top, = [part for part in data["meshes"][duct["mesh"]]["primitives"]

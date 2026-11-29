@@ -138,8 +138,10 @@ for row in survey["walls"]:
             texture_box_top(duct, equipment_top, gw, gh)
             for offset in (-.28, 0, .28):
                 bay_y = y+offset*d
-                box(identifier+" breaker module", (x+inward*w*.12,bay_y,.46),
-                    (w*.16,d*.105,.30), steel, .025).parent = group
+                breaker = box(identifier+" breaker module", (x+inward*w*.12,bay_y,.46),
+                              (w*.16,d*.105,.30), steel, .025)
+                breaker.parent = group
+                texture_box_top(breaker, equipment_top, gw, gh)
                 box(identifier+" breaker indicator", (x+inward*w*.22,bay_y,.77),
                     (w*.05,d*.035,.012), display, .005).parent = group
         else:
