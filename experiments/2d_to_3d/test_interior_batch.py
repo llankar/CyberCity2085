@@ -33,6 +33,8 @@ def test_standalone_interiors_export_service_wall_caps():
                       if data["materials"][part["material"]]["name"]
                       == "Original interior service wall artwork"]
             assert "TEXCOORD_0" in crown["attributes"]
+            material = data["materials"][crown["material"]]
+            assert "baseColorTexture" in material["pbrMetallicRoughness"], (map_name, module["name"])
 
 
 def test_shared_interior_service_wall_caps():
@@ -63,6 +65,9 @@ def test_shared_interior_service_wall_caps():
                 caps = [part for part in parts if data["materials"][part["material"]]["name"]
                         .startswith("Original ")]
                 assert caps and all("TEXCOORD_0" in cap["attributes"] for cap in caps), (map_name, name)
+                for cap in caps:
+                    material = data["materials"][cap["material"]]
+                    assert "baseColorTexture" in material["pbrMetallicRoughness"], (map_name, module["name"])
         checked += 1
     assert checked
 
