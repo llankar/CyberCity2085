@@ -351,7 +351,7 @@ class WastelandOutdoors:
             tree = worn_steel.node_tree
             shader = tree.nodes["Principled BSDF"]
             texture_root = library.parents[1] / "sources/environment169/blue_metal_plate"
-            if trainyard or scavenger_plaza:
+            if trainyard or scavenger_plaza or irradiated_basin:
                 plate = bpy.data.images.load(str(texture_root / "diff.jpg"), check_existing=True)
                 pixels = np.empty(len(plate.pixels), dtype=np.float32)
                 plate.pixels.foreach_get(pixels)
@@ -360,7 +360,7 @@ class WastelandOutdoors:
                 grain = np.clip((grain-grain.mean())*1.8+grain.mean(), 0, 1)
                 colors[:] = np.clip(grain[:, None] * (1.35, .88, .55), 0, 1)
                 diffuse = tree.nodes.new("ShaderNodeTexImage")
-                image_name = "Trainyard oxidized plate color" if trainyard else "Scavenger oxidized plate color"
+                image_name = worn_steel.name.replace("worn steel", "oxidized plate color")
                 diffuse.image = bpy.data.images.new(image_name, *plate.size)
                 diffuse.image.pixels.foreach_set(pixels)
                 diffuse.image.pack()
@@ -1438,6 +1438,8 @@ class WastelandOutdoors:
                     location=(0,0,length*offset))
                 collar = bpy.context.object
                 collar.name = "Basin drain socket collar"
+                for face in collar.data.polygons:
+                    face.use_smooth = True
                 collar.data.materials.append(self.steel)
                 collar.parent = drain
 

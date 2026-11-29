@@ -494,6 +494,7 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
             shell = nodes[tank["children"][0]]
             assert shell["name"] == "Open corroded basin tank"
             steel = next(material for material in data["materials"] if material["name"] == "Basin worn steel")
+            assert "baseColorTexture" in steel["pbrMetallicRoughness"]
             assert "normalTexture" in steel
             tank_parts = [nodes[i]["name"] for i in shell["children"]]
             assert sum(part.startswith("Corroded tank reinforcing band") for part in tank_parts) == 3
