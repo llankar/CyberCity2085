@@ -78,6 +78,10 @@ def _mission_payload(mission: MissionTemplate) -> dict[str, Any]:
         "fund_reward": mission.fund_reward,
         "enemy_theme": getattr(mission, "enemy_theme", ""),
     }
+    if profile.key == "starver":
+        from game.starver_infection import TRANSMISSION_CHANCE
+
+        payload["starver_bite_chance"] = TRANSMISSION_CHANCE
     if profile.key != "generic":
         payload["tactical_profile"] = {
             "wounded_weight": profile.wounded_weight,

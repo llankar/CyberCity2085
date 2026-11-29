@@ -2166,6 +2166,11 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String) -> void
 		return
 
 	_apply_hp_damage(target, damage)
+	if melee and damage > 0 and int(target.hp) > 0 and str(target.get("asset_id", "")).is_empty() \
+			and not target.get("starver_infected", false) \
+			and randf() < float(_mission_data().get("starver_bite_chance", 0.0)):
+		target["starver_infected"] = true
+		_log_event("%s contracted Starver infection." % str(target.name))
 	if is_psi:
 		var stress_gain := 22
 		target["stress"] = mini(100, int(target.get("stress", 0)) + stress_gain)
@@ -2258,6 +2263,8 @@ func _end_combat(outcome: String, failure_message: String = "") -> void:
 			snapshot["name"] = unit.get("campaign_name", unit.name)
 			if unit.has("last_stand_hp"):
 				snapshot["last_stand_hp"] = int(unit.last_stand_hp)
+			if unit.get("starver_infected", false):
+				snapshot["starver_infected"] = true
 			agents.append(snapshot)
 	var result := {
 		"session":handoff.get("session",{}),

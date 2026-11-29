@@ -132,6 +132,11 @@ def validate_result(result, record, session_id):
             if type(row.get('max_hp')) is not int or row.get('max_hp')!=expected_hp:raise ValueError('Unit maximum HP changed')
             integer(row.get('hp'),'hp',0,expected_hp)
             if 'stress' in row:integer(row['stress'],'stress',0,100)
+            if 'starver_infected' in row and (
+                group != 'agents' or row['starver_infected'] is not True
+                or type(row.get('damage_taken')) is not int or row['damage_taken'] <= 0
+            ):
+                raise ValueError('Starver infection requires a damaged deployed agent')
             if 'last_stand_hp' in row:
                 if group != 'agents' or result['enemies_killed'] == 0:
                     raise ValueError('Last stand requires a deployed agent and a casualty')

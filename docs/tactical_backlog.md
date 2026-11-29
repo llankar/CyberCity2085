@@ -1638,3 +1638,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-ENEMY-VALIDATED-ROUTE-ANIMATION - Animate accepted enemy routes around occupied cells.
 - [x] GODOT-ENEMY-CONTINUOUS-ACQUISITION-ROUTE - Preserve movement continuity when patrol turns into pursuit.
 - TODO: Carry Starver bite infection through native combat and campaign resolution. Godot now fields melee packs with one-cell attacks and one extra movement cell per activation.
+- GODOT-STARVER-BITE-PERSISTENCE - IN_PROGRESS for native end-to-end verification. The runtime and campaign resolver are connected, with targeted protocol and replay checks. Next: force a bite through the native result mailbox.

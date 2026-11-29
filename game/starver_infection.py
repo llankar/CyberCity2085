@@ -22,6 +22,13 @@ def transmit_bite(attacker, defender, rng):
         return False
     if rng() >= TRANSMISSION_CHANCE:
         return False
+    return record_infection(character)
+
+
+def record_infection(character):
+    """Apply a confirmed bite once, preserving an existing incubation timer."""
+    if character.starver_transformed or character.starver_infection_days is not None:
+        return False
     character.starver_infection_days = INCUBATION_DAYS
     character.history.append("Starver bite: infection confirmed. No cure; conversion in 3 strategic days.")
     return True

@@ -83,14 +83,14 @@ def test_godot_retreat_is_visible_confirmed_and_uses_normal_result_path():
     assert '_end_combat("retreat")' in scene
 
 
-def scenario(tmp_path, fund_reward=0, objective_type="extract", mission_id="unified_test", *, armed=False):
+def scenario(tmp_path, fund_reward=0, objective_type="extract", mission_id="unified_test", *, armed=False, enemy_theme="generic"):
     agent=Character('Vera',role='sniper')
     if armed:
         from game.management.equipment import equip_starter_loadout
 
         equip_starter_loadout(agent.loadout, agent.role)
     state=GameState(characters=[agent],selected_agent_names=['Vera'])
-    mission=MissionTemplate(id=mission_id,title='Unified test',objective_text='Extract',target_faction='Corp 37',district='Chrome',district_pressure={},starting_enemy_count=3,risk_level=2,objective_type=objective_type,fund_reward=fund_reward)
+    mission=MissionTemplate(id=mission_id,title='Unified test',objective_text='Extract',target_faction='Corp 37',district='Chrome',district_pressure={},starting_enemy_count=3,risk_level=2,objective_type=objective_type,fund_reward=fund_reward,enemy_theme=enemy_theme)
     state.active_mission=mission
     path=write_godot_combat_handoff(state,mission,handoff_path=tmp_path/'handoff.json')
     path,session=create_session(state,mission,path)
@@ -447,3 +447,21 @@ def test_recover_retreat_with_original_or_legacy_display_name(tmp_path, label):
     assert saved.characters[0].name == 'Vera'
     assert saved.characters[0].stats.hp == 7
     assert resolve_godot_result(saved, mission, result, sid) is None
+
+
+def test_godot_starver_bite_uses_persistent_campaign_infection(tmp_path):
+    from game.starver_infection import INCUBATION_DAYS, TRANSMISSION_CHANCE
+
+    state, mission, session, result = scenario(tmp_path, enemy_theme="starver")
+    payload = json.loads((tmp_path / "handoff.json").read_text(encoding="utf-8"))
+    assert payload["mission"]["starver_bite_chance"] == TRANSMISSION_CHANCE
+    row = result["agents"][0]
+    row["starver_infected"] = True
+    with pytest.raises(ValueError, match="damaged deployed agent"):
+        resolve_godot_result(state, mission, result, session["session_id"])
+    row["damage_taken"] = 3
+    resolve_godot_result(state, mission, result, session["session_id"])
+    agent = state.characters[0]
+    assert agent.starver_infection_days == INCUBATION_DAYS - mission.duration_days
+    assert resolve_godot_result(state, mission, result, session["session_id"]) is None
+    assert sum(entry.startswith("Starver bite:") for entry in agent.history) == 1

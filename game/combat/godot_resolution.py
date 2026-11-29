@@ -22,6 +22,11 @@ def resolve_godot_result(game_state,mission,result,session_id):
     shadow=deepcopy(game_state)
     characters={c.name:c for c in shadow.characters}
     assets={a.id:a for a in shadow.spec_ops_assets}
+    if any(row.get('starver_infected') for row in result['agents']):
+        from .tactical_identity import profile_for_theme
+
+        if profile_for_theme(mission.enemy_theme).key != 'starver':
+            raise ValueError('Starver infection outside a Starver encounter')
     units=[]
     moments=[]
     identities = agent_result_identities(record['expected_agents'])
@@ -31,6 +36,10 @@ def resolve_godot_result(game_state,mission,result,session_id):
         if name not in characters:
             raise ValueError('Deployed agent no longer exists')
         character = characters[name]
+        if row.get('starver_infected') and row['hp'] > 0:
+            from game.starver_infection import record_infection
+
+            record_infection(character)
         if 'last_stand_hp' in row:
             moments.append(remember_last_stand(character, mission, row['last_stand_hp']))
         unit=Unit((0,0),stats=character.stats,character=character,health=row['hp'])
