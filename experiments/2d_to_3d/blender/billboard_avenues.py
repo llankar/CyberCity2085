@@ -1252,7 +1252,16 @@ def build(name):
                     (w*.44,.038,.042),green,.013).parent = group
                 terrace_y = y+side*d*.19
                 box("Garden kiosk raised planter", (x,terrace_y,1.49),
-                    (w*.31,d*.11,.067),wall,.024).parent = group
+                    (w*.31,d*.11,.067),gravel,.024).parent = group
+                for edge in (-1,1):
+                    for center, span in (
+                        ((x,terrace_y+edge*d*.10), (w*.31,d*.012)),
+                        ((x+edge*w*.30,terrace_y), (w*.012,d*.088)),
+                    ):
+                        rim = box("Garden kiosk planter coping", (*center,1.56),
+                                  (*span,.027),frame,.007)
+                        rim.parent = group
+                        texture_box_top(rim, roof, gw, gh)
                 for offset in (-.22,-.11,0,.11,.22):
                     bpy.ops.mesh.primitive_ico_sphere_add(
                         subdivisions=1, radius=min(w*.059,d*.091),

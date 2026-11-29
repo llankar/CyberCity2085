@@ -259,6 +259,13 @@ def test_downtown_garden_kiosk_exports_roof_planting():
         assert "TEXCOORD_0" in top["attributes"]
     parts = [nodes[index]["name"] for index in kiosk["children"]]
     assert sum(part.startswith("Garden kiosk raised planter") for part in parts) == 2
+    rims = [nodes[index] for index in kiosk["children"]
+            if nodes[index]["name"].startswith("Garden kiosk planter coping")]
+    assert len(rims) == 8
+    for rim in rims:
+        top, = [part for part in data["meshes"][rim["mesh"]]["primitives"]
+                if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+        assert "TEXCOORD_0" in top["attributes"]
     assert sum(part.startswith("Garden kiosk roof planting") for part in parts) == 10
     for identifier in ("northwest_roof", "northeast_roof", "southwest_annex"):
         roof = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
