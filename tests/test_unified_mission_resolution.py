@@ -12,6 +12,19 @@ from game.combat.godot_resolution import resolve_godot_result
 from game.management.funds import calculate_mission_fund_reward
 
 
+def test_debrief_distinguishes_traumatized_extraction_from_capture(tmp_path):
+    for outcome in ("traumatized but extracted", "captured"):
+        state, mission, session, result = scenario(tmp_path / outcome)
+        result["outcome"] = "defeat"
+        result["agents"][0]["hp"] = 0
+        with patch("game.battle_outcomes.random.choice", return_value=outcome):
+            resolve_godot_result(state, mission, result, session["session_id"])
+        links = state.latest_mission_debrief["rpg_links"]
+        assert any(line.startswith("Stress: Vera") for line in links) == (
+            outcome == "traumatized but extracted"
+        )
+
+
 def test_result_published_during_exit_poll_is_read_next_tick(tmp_path):
     from types import SimpleNamespace
     from unittest.mock import Mock

@@ -24,6 +24,7 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
     processed_character_ids = set()
     surviving_participants = []
     evacuated_patients = []
+    extracted_after_downed = []
     all_player_units = list(self.player_units) + list(self.defeated_player_units)
     from .equipment_recovery import resolve_equipment_custody, snapshot_unit_equipment
     equipment_snapshot = getattr(self, "equipment_snapshot", None)
@@ -48,6 +49,8 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
             outcome = self.resolve_defeated_player_unit(unit)
             if outcome in {"critically injured", "field medevac"}:
                 evacuated_patients.append(unit.character)
+            elif outcome == "traumatized but extracted":
+                extracted_after_downed.append(unit.character)
             continue
         if unit.spec_ops_asset is None:
             unit.character.stats.hp = unit.health
@@ -97,8 +100,8 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
         if combat_state is not None
         else {}
     )
-    returned_participants = surviving_participants + evacuated_patients
-    returned_ids = {id(character) for character in returned_participants}
+    returned_participants = surviving_participants + evacuated_patients + extracted_after_downed
+    roster_ids = {id(character) for character in self.game_state.characters}
     for unit in all_player_units:
         if not unit.character:
             continue
@@ -106,7 +109,7 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
             "kills": getattr(unit, "_kills", 0),
             "damage_dealt": getattr(unit, "_damage_dealt", 0),
             "damage_taken": getattr(unit, "_damage_taken", 0),
-            "kia": id(unit.character) not in returned_ids,
+            "kia": id(unit.character) not in roster_ids,
             "xp_gained": getattr(unit.character, "_mission_xp_gained", 0),
             "objective_type": getattr(self.mission, "objective_type", ""),
             "civilian_rescue_reported": civilian_report is not None,
