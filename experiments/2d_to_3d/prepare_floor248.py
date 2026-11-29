@@ -252,6 +252,18 @@ def main():
             ImageOps.colorize(facade_grain, "#151f27", "#667685").save(out / "facade_concrete.png")
     if args.surface_detail:
         result = restore_surface_detail(result, mask, Image.open(args.surface_detail), max(16, result.width//40))
+    if args.map.endswith("_neon_market_alley"):
+        cw, ch = survey["canvas_size"]
+        sx, sy = result.width/cw, result.height/ch
+        stall_repairs = np.zeros_like(mask)
+        for row in survey["walls"]:
+            identifier = row["id"]
+            if "rect" in row and (identifier.startswith("market_") or "stall" in identifier
+                                  or "awning" in identifier):
+                x1, y1, x2, y2 = row["rect"]
+                stall_repairs[round(y1*sy):round(y2*sy), round(x1*sx):round(x2*sx)] = 255
+        with Image.open(LAB / "sources/environment169/concrete_wall_001/diff.jpg") as paving:
+            result = restore_surface_detail(result, stall_repairs & mask, paving, round(26*sx))
     if args.map.endswith("_transit_interchange"):
         cw, ch = survey["canvas_size"]
         sx, sy = result.width/cw, result.height/ch
