@@ -892,6 +892,12 @@ class WastelandOutdoors:
                                           (.028,.026,.27), self.steel, .006)
                             upright.rotation_euler.z = angle
                             upright.parent = group
+                    for offset in (-.34, -.19, -.04, .08):
+                        crossbar = origin + forward * bed_length * offset
+                        tie = box("Highway cargo cage crossbar", (*crossbar.xy, 1.43),
+                                  (.029, bed_width*.34, .027), self.steel, .006)
+                        tie.rotation_euler.z = angle
+                        tie.parent = group
             else:
                 self.convoy_vehicle(group, name, x, y, length*scale, breadth*scale, angle)
         elif self.scavenger_plaza and name == "wreck_se":

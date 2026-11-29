@@ -1196,6 +1196,9 @@ def test_wrecked_highway_heavy_wrecks_have_exposed_flatbeds(variant):
             assert sum(part["name"].startswith("Highway cargo cage upright") for part in parts) == (
                 8 if identifier == "wreck_mid_e" else 0
             )
+            assert sum(part["name"].startswith("Highway cargo cage crossbar") for part in parts) == (
+                4 if identifier == "wreck_mid_e" else 0
+            )
             primitives = data["meshes"][truck["mesh"]]["primitives"]
             assert any("baseColorTexture" in data["materials"][part["material"]]["pbrMetallicRoughness"]
                        for part in primitives)
