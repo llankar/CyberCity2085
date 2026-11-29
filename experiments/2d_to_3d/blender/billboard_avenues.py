@@ -1116,14 +1116,22 @@ def build(name):
                                 roof_projection=(roof,gw,gh) if industrial or waterfront or bridge_access else None)
             continue
         if identifier.startswith("truck_"):
-            asset = "convoy_canvas_truck" if identifier == "truck_sw" else "convoy_reconstructed_cargo"
+            # The survey IDs also cover passenger vehicles. Match the source silhouette.
+            cargo = (name, identifier) in {
+                ("city_exterior_waterfront_docks", "truck_north"),
+                ("cybercity_street_02_neon_market_alley", "truck_nw"),
+            }
+            if cargo:
+                asset = "convoy_canvas_truck" if identifier == "truck_nw" else "convoy_reconstructed_cargo"
+            else:
+                asset = "derelict_suv275"
             model = library / asset / "model.glb"
             if model.is_file():
                 vertical = d > w
                 length, breadth = (d, w) if vertical else (w, d)
-                for mesh in place(model, group, (x,y,0), (length*.97,breadth*.97,2.25),
+                for mesh in place(model, group, (x,y,0), (length*.97,breadth*.97,2.25 if cargo else 1.55),
                                   yaw=math.pi/2 if vertical else 0, merge=True):
-                    mesh.name = f"{identifier} textured cargo vehicle"
+                    mesh.name = f"{identifier} textured {'cargo vehicle' if cargo else 'SUV'}"
                 continue
         if identifier.startswith(("bus_", "truck_", "station_")):
             shelter = identifier.startswith("station_")

@@ -13,11 +13,11 @@ from catalogue_test_assets import catalogue_environment
     "cybercity_street_08_elevated_freeway", "cybercity_street_12_industrial_district",
     "cybercity_street_14_bridge_access",
 ])
-def test_urban_trucks_export_textured_cargo_models(name):
+def test_urban_trucks_export_textured_source_silhouettes(name):
     path = catalogue_environment(name)
     library = Path("E:/CyberCity2085-3d-lab/environment-library/assets")
     if not path.is_file() or not all((library / model / "model.glb").is_file()
-                                    for model in ("convoy_reconstructed_cargo", "convoy_canvas_truck")):
+                                    for model in ("convoy_reconstructed_cargo", "convoy_canvas_truck", "derelict_suv275")):
         pytest.skip("Build the map and cargo models on E: first")
     with path.open("rb") as model:
         size = struct.unpack("<4sIII4s", model.read(20))[3]
@@ -28,7 +28,11 @@ def test_urban_trucks_export_textured_cargo_models(name):
         identifier = row["id"]
         if not identifier.startswith("truck_"):
             continue
-        node, = [node for node in data["nodes"] if node["name"] == f"{identifier} textured cargo vehicle"]
+        silhouette = "cargo vehicle" if (name, identifier) in {
+            ("city_exterior_waterfront_docks", "truck_north"),
+            ("cybercity_street_02_neon_market_alley", "truck_nw"),
+        } else "SUV"
+        node, = [node for node in data["nodes"] if node["name"] == f"{identifier} textured {silhouette}"]
         assert any("baseColorTexture" in data["materials"][part["material"]]["pbrMetallicRoughness"]
                    for part in data["meshes"][node["mesh"]]["primitives"])
 
