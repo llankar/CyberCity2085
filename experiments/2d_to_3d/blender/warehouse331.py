@@ -6,6 +6,7 @@ import sys
 import time
 
 import bpy
+from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).parent))
 from create_hardsurface_crate import box, make_material
@@ -56,6 +57,7 @@ def finish_rack_top(shelf, _x, _y):
         mesh.uv_layers.active.data[index].uv = (point.x/.85, point.y/.85)
 
 
+perimeter = {row["id"]: row["rect"] for row in survey["walls"] if row["id"].endswith("_wall")}
 cargo_count = wall_count = rack_count = container_count = rack_cargo_count = forklift_count = 0
 for row in survey["walls"]:
     identifier = row["id"]
@@ -67,6 +69,13 @@ for row in survey["walls"]:
             or "crate" in identifier):
         continue
     x1, y1, x2, y2 = row["rect"]
+    if identifier in {"west_wall", "east_wall"}:
+        # The transverse walls own the corners; butt the side runs against them.
+        y1 = max(y1, perimeter["north_wall"][3])
+        y2 = min(y2, perimeter["south_wall"][1])
+    elif identifier in {"north_wall", "south_wall"}:
+        x1 = min(x1, perimeter["west_wall"][0])
+        x2 = max(x2, perimeter["east_wall"][2])
     w, d = (x2-x1)*gw/cw, (y2-y1)*gh/ch
     x, y = (x1+x2)*gw/(2*cw)-gw/2, gh/2-(y1+y2)*gh/(2*ch)
     group = bpy.data.objects.new("Occludable_" + identifier, None)
@@ -78,9 +87,18 @@ for row in survey["walls"]:
         span = length/count
         for index in range(count):
             offset = (index+.5)*span-length/2
-            modules = place(wall, group, (x if vertical else x+offset, y+offset if vertical else y, 0),
+            center = Vector((x if vertical else x+offset, y+offset if vertical else y, 0))
+            modules = place(wall, group, center,
                             (span, thickness, 1.7), yaw=math.pi/2 if vertical else 0, merge=True)
             for module in modules:
+                # These planar panels follow the traced width and span exactly.
+                # Uniform asset fitting otherwise leaves a gap at the butt joint.
+                corners = [module.matrix_world @ Vector(point) for point in module.bound_box]
+                extents = [max(point[axis] for point in corners) - min(point[axis] for point in corners)
+                           for axis in (0, 1)]
+                target = (thickness, span) if vertical else (span, thickness)
+                stretch = Matrix.Diagonal((target[0]/extents[0], target[1]/extents[1], 1, 1))
+                module.matrix_world = Matrix.Translation(center) @ stretch @ Matrix.Translation(-center) @ module.matrix_world
                 project_wall_cap(module, coping, (gw, gh), rise=.009 if vertical else .018)
             wall_count += 1
     elif is_forklift:

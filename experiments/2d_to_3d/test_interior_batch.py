@@ -336,6 +336,24 @@ def test_warehouse_racks_export_stock_under_each_rack_occluder():
         _, _, _, size, _ = struct.unpack("<4sIII4s", model.read(20))
         data = json.loads(model.read(size))
         nodes = data["nodes"]
+    import pytest
+
+    def wall_depth_bounds(name, vertical):
+        group = next(node for node in nodes if node["name"] == f"Occludable_{name}_wall")
+        depths = []
+        for index in group["children"]:
+            module = nodes[index]
+            axis, direction = (0, -1) if vertical else (2, 1)
+            for part in data["meshes"][module["mesh"]]["primitives"]:
+                bounds = data["accessors"][part["attributes"]["POSITION"]]
+                depths.extend(module["translation"][2] + direction * module["scale"][axis] * bounds[side][axis]
+                              for side in ("min", "max"))
+        return min(depths), max(depths)
+
+    north = wall_depth_bounds("north", False)
+    south = wall_depth_bounds("south", False)
+    for side in ("west", "east"):
+        assert wall_depth_bounds(side, True) == pytest.approx((north[1], south[0]), abs=1e-4)
     racks = [node for node in nodes if node["name"].startswith("Occludable_row")]
     containers = [node for node in nodes if node["name"].startswith("Warehouse shipping container")]
     assert containers
