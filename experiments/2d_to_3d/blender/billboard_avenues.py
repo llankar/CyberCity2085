@@ -214,7 +214,8 @@ def build_survey_barrier(identifier, points, width, frame, artwork, grid):
     return barrier
 
 
-def build_rooftop_ground(out, floor, roof, grid, canvas, library, water=None, shallow=False):
+def build_rooftop_ground(out, floor, roof, grid, canvas, library, water=None, shallow=False,
+                         quay_finish=None):
     terrain = json.loads((out / "rooftop_terrain.json").read_text())
     gw,gh = grid
     cw,ch = canvas
@@ -253,8 +254,16 @@ def build_rooftop_ground(out, floor, roof, grid, canvas, library, water=None, sh
         faces.append(tuple(range(first,first+4)))
     mesh = bpy.data.meshes.new("Canyon retaining walls")
     mesh.from_pydata(vertices, [], faces)
-    retaining = make_material("Canyon retaining concrete", (.046,.062,.078,1), .15,.86)
+    retaining = quay_finish or make_material("Canyon retaining concrete", (.046,.062,.078,1), .15,.86)
     mesh.materials.append(retaining)
+    if quay_finish is not None:
+        uv = mesh.uv_layers.new()
+        for face in mesh.polygons:
+            first, second, *_ = (vertices[index] for index in face.vertices)
+            span = math.dist(first, second)/2.7
+            rise = (deck_z-street_z)/2.7
+            for index, coordinate in zip(face.loop_indices, ((0,0),(span,0),(span,rise),(0,rise))):
+                uv.data[index].uv = coordinate
     label = "Waterfront quay retaining walls" if water else "Rooftop canyon retaining walls"
     if shallow:
         label = "Flooded avenue curb edges"
@@ -1716,7 +1725,8 @@ def build(name):
         build_rooftop_ground(out, floor, roof, (gw,gh), (cw,ch), library)
     elif waterfront:
         water = textured_material("Waterfront basin water", out / "floor.png", .32)
-        build_rooftop_ground(out, floor, roof, (gw,gh), (cw,ch), library, water=water)
+        build_rooftop_ground(out, floor, roof, (gw,gh), (cw,ch), library,
+                             water=water, quay_finish=facade_surface)
     elif flood_avenue:
         water = textured_material("Shallow avenue floodwater", out / "floor.png", .26)
         build_rooftop_ground(out, floor, roof, (gw,gh), (cw,ch), library, water=water, shallow=True)

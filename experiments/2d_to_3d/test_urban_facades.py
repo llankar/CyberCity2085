@@ -48,6 +48,10 @@ def test_quay_caps_retain_original_artwork(map_name):
         data = json.loads(model.read(size))
     caps = [node for node in data["nodes"] if node["name"].startswith("Quay steel coping")]
     assert caps
+    wall = next(node for node in data["nodes"] if node["name"] == "Waterfront quay retaining walls")
+    face, = data["meshes"][wall["mesh"]]["primitives"]
+    assert "TEXCOORD_0" in face["attributes"]
+    assert "baseColorTexture" in data["materials"][face["material"]]["pbrMetallicRoughness"]
     for cap in caps:
         top, = [part for part in data["meshes"][cap["mesh"]]["primitives"]
                 if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
