@@ -732,6 +732,20 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 trim_top, = [part for part in data["meshes"][trim_mesh["mesh"]]["primitives"]
                              if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
                 assert data["accessors"][trim_top["indices"]]["count"] == 6*(len(row["points"])-1)
+                if row["id"].endswith("_stairs_guard"):
+                    cw, ch = json.loads(survey_path.read_text())["canvas_size"]
+                    gw, gh = json.loads(survey_path.with_name(f"{name}.walls.json").read_text())["grid"]
+                    spans = [math.hypot((bx-ax)*gw/cw, (by-ay)*gh/ch)
+                             for (ax, ay), (bx, by) in zip(row["points"], row["points"][1:])]
+                    lower_rails = [nodes[i] for i in boundary["children"]
+                                   if nodes[i]["name"].startswith("Station stair lower rail")]
+                    widths = []
+                    for rail in lower_rails:
+                        bounds = [data["accessors"][part["attributes"]["POSITION"]]
+                                  for part in data["meshes"][rail["mesh"]]["primitives"]]
+                        widths.append(max(item["max"][0] for item in bounds)
+                                      - min(item["min"][0] for item in bounds))
+                    assert sorted(widths) == pytest.approx(sorted(span-.036 for span in spans if span >= .85))
                 curb, = [nodes[i] for i in boundary["children"]
                          if nodes[i]["name"].startswith("Station boundary curb")]
                 top, = [part for part in data["meshes"][curb["mesh"]]["primitives"]

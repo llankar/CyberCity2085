@@ -1549,7 +1549,7 @@ class WastelandOutdoors:
             x, y = (ax+bx)/2, (ay+by)/2
             if length >= .85:
                 lower = box("Station stair lower rail", (x,y,.32),
-                            (length*.44,.024,.024),self.steel,.007)
+                            (length/2-.018,.024,.024),self.steel,.007)
                 lower.rotation_euler.z = yaw
                 lower.parent = group
                 texture_box_top(lower, self.surveyed_surface, self.gw, self.gh)
