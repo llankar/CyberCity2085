@@ -512,7 +512,7 @@ def build_safehouse_fixture(group, kind, x, y, w, d, steel, enamel, rail):
 
 
 
-def build_server_bank(group, x, y, w, d, housing, frame, indicator, *, vented_lids=False, height_scale=1.0):
+def build_server_bank(group, x, y, w, d, housing, frame, indicator, *, vented_lids=False, height_scale=1.0, project_lid=None):
     vertical = d > w
     length, depth = (d,w) if vertical else (w,d)
     bay_count = max(1, round(length/1.3))
@@ -529,6 +529,8 @@ def build_server_bank(group, x, y, w, d, housing, frame, indicator, *, vented_li
         offset = ((index+.5)-bay_count/2)*span
         part("Server cabinet frame", offset,0,.86,span*.48,depth*.45,.86,frame)
         part("Server cabinet lid", offset,0,1.747,span*.46,depth*.465,.038,housing)
+        if project_lid is not None:
+            project_lid(pieces[-1])
         if vented_lids:
             for end in (-1, 1):
                 face = offset+end*span*.481

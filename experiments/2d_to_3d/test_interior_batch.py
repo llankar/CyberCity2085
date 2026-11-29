@@ -1428,6 +1428,13 @@ def test_steel_partition_tops_export_with_textures():
         finish = "Original industrial wall top artwork" if projected else "Original interior wall top artwork"
         if name.endswith("_penthouse_atrium"):
             finish = "Original penthouse worktop artwork"
+        if name == "city_industrial_data_vault":
+            banks = [node for node in nodes.values() if node["name"].startswith("Server cabinet bank")]
+            assert banks
+            for bank in banks:
+                lid, = [part for part in data["meshes"][bank["mesh"]]["primitives"]
+                        if data["materials"][part["material"]]["name"] == finish]
+                assert "TEXCOORD_0" in lid["attributes"]
         for identifier in partitions:
             mesh = data["meshes"][nodes[identifier]["mesh"]]
             top, = (

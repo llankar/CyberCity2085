@@ -837,7 +837,9 @@ def build(name):
         )):
             cabinet_frame = relay_server_frame if relay_room else partition_cap if server_map else steel
             build_server_bank(group, x, y, w, d, server_housing, cabinet_frame, screen,
-                              vented_lids=relay_room or server_map)
+                              vented_lids=relay_room or server_map,
+                              project_lid=(lambda lid: texture_box_top(lid, wall_top, gw, gh))
+                              if name == "city_industrial_data_vault" else None)
         elif kind == "rack" and (command_deck or (server_room and identifier == "west_storage")):
             build_server_bank(group, x, y, w, d, server_housing, partition_cap, console_glass,
                               vented_lids=True, height_scale=.73)
