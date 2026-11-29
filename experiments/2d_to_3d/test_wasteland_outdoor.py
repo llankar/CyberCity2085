@@ -956,7 +956,13 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                     surface, = data["meshes"][canopy["mesh"]]["primitives"]
                     assert data["accessors"][surface["indices"]]["count"] == 72
                     assert sum(part.startswith("Exposed market roof joist") for part in parts) == 2
-                    assert sum(part.startswith("Fallen market floor fragment") for part in parts) == 3
+                    fragments = [nodes[index] for index in ruin["children"]
+                                 if nodes[index]["name"].startswith("Fallen market floor fragment")]
+                    assert len(fragments) == 3
+                    for fragment in fragments:
+                        top, = [part for part in data["meshes"][fragment["mesh"]]["primitives"]
+                                if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                        assert "TEXCOORD_0" in top["attributes"]
                     shutter = next(nodes[i] for i in ruin["children"]
                                    if nodes[i]["name"].startswith("Buckled market storefront shutter"))
                     assert sum(nodes[i]["name"].startswith("Buckled shutter slat")

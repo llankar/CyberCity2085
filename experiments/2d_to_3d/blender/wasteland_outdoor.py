@@ -1865,6 +1865,8 @@ class WastelandOutdoors:
                                       (width*.11, depth*.16, .065))
             piece.rotation_euler.y = offset
             piece.parent = group
+            if self.surveyed_surface is not None:
+                texture_box_top(piece, self.surveyed_surface, self.gw, self.gh)
 
     def scavenger_stall(self, group, name, x, y, length, width, yaw):
         group.location = (x,y,0)
