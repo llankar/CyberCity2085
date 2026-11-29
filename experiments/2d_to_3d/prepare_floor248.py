@@ -484,8 +484,13 @@ def main():
                 Image.new("RGB", result.size, (78, 83, 88)), foundation_mask,
                 Image.open(concrete), max(16, result.width//32),
             )
-            edge = Image.fromarray(foundation_mask)
-            covered = ImageChops.multiply(edge, edge.filter(ImageFilter.GaussianBlur(4)))
+            # Keep a narrow weathered transition inside each footprint.
+            # Padding treats a footprint cut by the map edge like any other edge.
+            padded = np.pad(foundation_mask, 1)
+            distance = cv2.distanceTransform(padded, cv2.DIST_L2, 5)[1:-1, 1:-1]
+            blend_width = max(4, result.width / 180)
+            blend = np.clip(distance / blend_width, 0, 1)
+            covered = Image.fromarray(np.round(255 * blend**.75).astype(np.uint8))
             result = Image.composite(neutral, result, covered)
     result.save(out/'floor.png')
     Image.fromarray(mask).save(out/'replacement_mask.png')
