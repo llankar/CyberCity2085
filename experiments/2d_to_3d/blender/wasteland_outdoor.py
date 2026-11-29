@@ -2266,8 +2266,13 @@ class WastelandOutdoors:
                 self.project_concrete_uv(obj.data)
             return obj
 
-        part("Wagon underframe", 0,0,.30, (length*.47,width*.43,.13), self.dark)
-        part("Wagon coupling", 0,0,.36, (length*.49,width*.105,.049), self.dark)
+        part("Wagon underframe", 0,0,.378, (length*.47,width*.43,.052), self.dark)
+        part("Wagon center sill", 0,0,.282, (length*.44,width*.104,.064), self.steel)
+        for side in (-1, 1):
+            part("Wagon side sill", 0,side*width*.39,.342,
+                 (length*.455,width*.032,.054), self.steel)
+            part("Wagon coupling", side*length*.47,0,.316,
+                 (length*.024,width*.105,.049), self.wagon_wheel)
         radius = min(.18, length*.045, width*.17)
         bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=radius, depth=width*.10)
         prototype = bpy.context.object
@@ -2276,6 +2281,9 @@ class WastelandOutdoors:
         for end in (-1,1):
             bogie_x = end*length*.29
             part("Wagon bogie", bogie_x,0,.19, (length*.098,width*.29,.10), self.dark)
+            for side in (-1, 1):
+                part("Wagon bogie side frame", bogie_x,side*wheel_offset,.229,
+                     (length*.086,width*.041,.042), self.steel)
             for axle in (-1, 1):
                 for side in (-1, 1):
                     wheel = bpy.data.objects.new("Wagon bogie wheel", wheel_mesh)
