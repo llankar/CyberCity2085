@@ -244,7 +244,10 @@ def main():
                                   "_waterfront_docks", "_bridge_access", "_neon_market_alley", "_elevated_freeway", "_flood_prone_avenue", "_billboard_avenue", "_downtown_intersection", "_transit_interchange", "_rooftop_access", "_skybridge_spine"))):
         with Image.open(LAB / "sources/environment169/concrete_wall_001/diff.jpg") as concrete:
             facade_grain = concrete.convert("L")
-            if args.map.endswith(("_waterfront_docks", "_elevated_freeway", "_flood_prone_avenue", "_bridge_access", "_billboard_avenue", "_downtown_intersection", "_transit_interchange", "_rooftop_access", "_skybridge_spine")):
+            if args.map.endswith(("_waterfront_docks", "_elevated_freeway", "_flood_prone_avenue",
+                                  "_bridge_access", "_billboard_avenue", "_downtown_intersection",
+                                  "_transit_interchange", "_rooftop_access", "_skybridge_spine",
+                                  "_industrial_district")):
                 facade_grain = ImageOps.autocontrast(facade_grain, cutoff=2)
             ImageOps.colorize(facade_grain, "#151f27", "#667685").save(out / "facade_concrete.png")
     if args.surface_detail:

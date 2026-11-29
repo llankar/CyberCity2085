@@ -63,6 +63,10 @@ def test_industrial_cargo_roof_details_share_the_container_mesh(name):
         _, _, _, size, _ = struct.unpack("<4sIII4s", model.read(20))
         gltf = json.loads(model.read(size))
     nodes = gltf["nodes"]
+    concrete = next(material for material in gltf["materials"]
+                    if material["name"] == "Industrial weathered concrete")
+    assert "baseColorTexture" in concrete["pbrMetallicRoughness"]
+    assert "normalTexture" in concrete
     containers = [node for node in nodes if node["name"].startswith("Warehouse shipping container")]
     machine = next(node for node in nodes if node["name"] == "Occludable_central_w_machine")
     parts = [nodes[index]["name"] for index in machine["children"]]
