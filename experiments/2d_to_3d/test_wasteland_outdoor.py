@@ -823,6 +823,13 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 stall = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
                 parts = [nodes[i]["name"] for i in stall["children"]]
                 assert sum(part.startswith("Scavenger parts bin") for part in parts) == 3
+                for tray in (nodes[i] for i in stall["children"]
+                             if nodes[i]["name"].startswith("Scavenger parts bin")):
+                    tray_surfaces = data["meshes"][tray["mesh"]]["primitives"]
+                    assert {data["materials"][part["material"]]["name"] for part in tray_surfaces} == {
+                        "Weathered undercarriage", "Scavenger worn steel",
+                    }
+                    assert sum(data["accessors"][part["indices"]]["count"] for part in tray_surfaces) == 84
                 counter = next(nodes[i] for i in stall["children"]
                                if nodes[i]["name"].startswith("Salvaged market counter"))
                 surfaces = data["meshes"][counter["mesh"]]["primitives"]

@@ -1887,8 +1887,27 @@ class WastelandOutdoors:
             box("Scavenger counter trestle", (length*end*.33,0,.24),
                 (min(.075,length*.04),width*.23,.24), self.dark).parent = group
         for offset in (-.32, 0, .30):
-            box("Scavenger parts bin", (length*offset,0,.64),
-                (length*.085,width*.15,.075), self.dark).parent = group
+            tray_x, tray_y = length*.085, width*.15
+            vertices = [
+                (length*offset + side_x*tray_x*scale, side_y*tray_y*scale, height)
+                for scale, height in ((.86,.58), (1,.715), (.84,.715), (.70,.605))
+                for side_x, side_y in ((-1,-1), (1,-1), (1,1), (-1,1))
+            ]
+            faces = [(3,2,1,0), (12,13,14,15)]
+            for ring in (0, 4, 8):
+                for side in range(4):
+                    a, b = ring+side, ring+(side+1)%4
+                    faces.append((a,b,b+4,a+4))
+            mesh = bpy.data.meshes.new("Scavenger recessed parts tray")
+            mesh.from_pydata(vertices, [], faces)
+            self.project_concrete_uv(mesh)
+            mesh.materials.append(self.dark)
+            mesh.materials.append(self.steel)
+            for rim in list(mesh.polygons)[6:10]:
+                rim.material_index = 1
+            tray = bpy.data.objects.new("Scavenger parts bin", mesh)
+            bpy.context.collection.objects.link(tray)
+            tray.parent = group
         for offset, cross, height in ((-.34,-.05,.05),(-.29,.065,.031),(.02,.045,.064),(.31,-.052,.045)):
             box("Scavenger recovered machine part", (length*offset,width*cross,.715+height),
                 (length*.024,width*.041,height), self.steel,.011).parent = group
