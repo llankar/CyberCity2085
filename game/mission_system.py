@@ -193,7 +193,11 @@ def resolve_mission_outcome(
     complication = pick_complication(mission, triggered_complication)
     if complication:
         consequence = complication.consequence
-        if not consequence.affected_faction:
+        if not consequence.affected_faction and (
+            not consequence.affected_district
+            or consequence.tags
+            or any(key.startswith("faction_") for key in consequence.mechanical_effects)
+        ):
             consequence.affected_faction = mission.target_faction
         game_state.apply_consequence(consequence)
         base_text = f"Complication triggered: {complication.trigger_text}"

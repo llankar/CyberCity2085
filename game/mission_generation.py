@@ -140,6 +140,9 @@ def generate_mission_board(game_state: "GameState", board_size: int | None = Non
             mission_tags=mission_tag_names,
             seed=_mission_seed(game_state) + slot,
         )
+        for complication in situational:
+            if complication.consequence.mechanical_effects:
+                complication.consequence.affected_district = mission.district
         # Reserve the first slot for the contract's signature complication.
         # Give the district a chance to affect the second slot even when the
         # template already supplies two authored fallbacks.

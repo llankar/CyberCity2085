@@ -277,6 +277,7 @@ def build_consequence_summary_lines(
         section("DISTRICT STATUS", [
             f"Stability {district.stability}  ·  Unrest {district.unrest}",
             f"Media attention {district.media_heat}",
+            *summary["district_changes"],
         ])
     faction = game_state.get_faction(mission.target_faction) if mission is not None else None
     if faction is not None:
