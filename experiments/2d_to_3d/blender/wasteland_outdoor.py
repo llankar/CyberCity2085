@@ -637,8 +637,19 @@ class WastelandOutdoors:
                 # A dark intact substrate separates the lifted fragments.
                 # Each inset face stays inside the original surveyed outline.
                 substrate = min(crest)-.06
-                for index, triangle in enumerate(tessellate_polygon([[Vector(point) for point in points]])):
-                    corners = [vertices[2*n+corner] for corner in triangle]
+                fragments = []
+                for triangle in tessellate_polygon([[Vector(point) for point in points]]):
+                    corners = [Vector(vertices[2*n+corner]) for corner in triangle]
+                    edge = max(range(3), key=lambda i: (corners[i]-corners[(i+1)%3]).length)
+                    a, b, c = (corners[(edge+offset)%3] for offset in range(3))
+                    area = abs((b.xy-a.xy).cross(c.xy-a.xy)) / 2
+                    if self.overpass and area > .55:
+                        middle = a.lerp(b, .43)
+                        fragments.extend(((a, middle, c), (middle, b, c)))
+                    else:
+                        fragments.append(corners)
+                for index, triangle in enumerate(fragments):
+                    corners = list(triangle)
                     # The cap must face up for Godot's back-face culling.
                     a, b, c = (Vector(corner[:2]) for corner in corners)
                     if (b-a).cross(c-a) < 0:
