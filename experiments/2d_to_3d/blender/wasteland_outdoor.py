@@ -1324,6 +1324,7 @@ class WastelandOutdoors:
                                      (length/2,width*.46,.09))
             curb.rotation_euler.z = yaw
             curb.parent = group
+            texture_box_top(curb, self.surveyed_surface, self.gw, self.gh)
             if stairs:
                 rail = box("Station stair guard rail", (x,y,.52),
                            (length*.48,.034,.034), self.steel,.009)
