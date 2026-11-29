@@ -470,7 +470,7 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                         if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
                 assert "TEXCOORD_0" in top["attributes"]
             coping = [node for node in nodes if node["name"].startswith((
-                "Quay masonry footing", "Intact quay coping", "Slumped crater quay block",
+                "Quay masonry footing", "Quay retaining pier", "Intact quay coping", "Slumped crater quay block",
                 "Waterfront warehouse fallen deck",
             ))]
             assert coping

@@ -1287,8 +1287,7 @@ class WastelandOutdoors:
                                          (length*.125,width*.38,.12))
                 slab.rotation_euler = (0,tilt,yaw)
                 slab.parent = group
-                crest = max(slab.data.polygons, key=lambda face: face.normal.z)
-                self.project_source_top(slab.data, crest, slab.location.x, slab.location.y, yaw)
+                texture_box_top(slab, self.surveyed_surface, self.gw, self.gh)
         else:
             count = max(1, round(length/1.25))
             for index in range(count):
@@ -1298,6 +1297,7 @@ class WastelandOutdoors:
                     (min(.065,length*.11/count),width*.49,.205), .018)
                 pier.rotation_euler.z = yaw
                 pier.parent = group
+                texture_box_top(pier, self.surveyed_surface, self.gw, self.gh)
                 cap = self.concrete_box("Intact quay coping",
                                         (x+(bx-ax)*offset,y+(by-ay)*offset,.35),
                                         (length*.485/count,width*.48,.09))
