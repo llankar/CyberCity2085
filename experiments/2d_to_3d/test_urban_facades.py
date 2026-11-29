@@ -356,6 +356,7 @@ def test_civic_kiosk_exports_controls_under_the_occlusion_group():
     ("city_district_civic_center", "monument_planter"),
     ("city_district_riot_square", "statue_planter"),
     ("city_exterior_corporate_plaza", "Corporate monument inset deck"),
+    ("city_exterior_corporate_plaza", "Corporate monument stone basin"),
 ])
 def test_square_raised_surfaces_use_source_artwork(name, identifier):
     path = catalogue_environment(name)

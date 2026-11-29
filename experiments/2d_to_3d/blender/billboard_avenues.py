@@ -1001,8 +1001,10 @@ def build(name):
                     (radius*.035,radius*.057,(height-.51)/2),frame,.01).parent = group
             continue
         if name == "city_exterior_corporate_plaza" and identifier == "monument":
-            box("Corporate monument stone basin", (x,y,.14),
-                (w*.48,d*.48,.14),wall,.065).parent = group
+            basin = box("Corporate monument stone basin", (x,y,.14),
+                        (w*.48,d*.48,.14),wall,.065)
+            basin.parent = group
+            texture_box_top(basin, roof, gw, gh)
             deck = box("Corporate monument inset deck", (x,y,.29),
                        (w*.41,d*.41,.025),frame,.026)
             deck.parent = group
