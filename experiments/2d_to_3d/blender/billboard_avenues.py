@@ -1334,8 +1334,10 @@ def build(name):
             bays = 5 if identifier == "west_barrier" else 3
             for index in range(bays):
                 bay_x = x+w*((index+.5)/bays-.5)*.93
-                box("Downtown barrier steel brace", (bay_x,y,.24),
-                    (w*.045,d*.43,.17),frame,.013).parent = group
+                brace = box("Downtown barrier steel brace", (bay_x,y,.24),
+                            (w*.045,d*.43,.17),frame,.013)
+                brace.parent = group
+                texture_box_top(brace, roof, gw, gh)
                 box("Downtown barrier marker", (bay_x,y-d*.32,.345),
                     (w*.022,d*.035,.020),signs[0],.006).parent = group
             continue

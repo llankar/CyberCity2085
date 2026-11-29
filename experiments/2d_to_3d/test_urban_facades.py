@@ -270,8 +270,13 @@ def test_downtown_garden_kiosk_exports_roof_planting():
         assert any(.05 < abs(part.get("rotation", [0, 0])[1]) < .69 for part in components)
     for side, count in (("west", 5), ("east", 3)):
         barrier = next(node for node in nodes if node["name"] == f"Occludable_{side}_barrier")
-        parts = [nodes[index]["name"] for index in barrier["children"]]
-        assert sum(part.startswith("Downtown barrier steel brace") for part in parts) == count
+        parts = [nodes[index] for index in barrier["children"]]
+        braces = [part for part in parts if part["name"].startswith("Downtown barrier steel brace")]
+        assert len(braces) == count
+        for brace in braces:
+            top, = [part for part in data["meshes"][brace["mesh"]]["primitives"]
+                    if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+            assert "TEXCOORD_0" in top["attributes"]
 
 
 def test_corporate_plaza_tower_entrances_face_the_square():
