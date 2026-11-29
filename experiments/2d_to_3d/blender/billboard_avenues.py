@@ -427,9 +427,11 @@ def build_freeway_deck(floor, wall, frame, roof, grid, canvas, rail_rows):
             (gw/2,.10,.16), frame,.02)
         box("Freeway lower retaining wall", (0,edge+side*recess,-.90),
             (gw/2,.035,.88), wall,.02)
+        # Center the .15-wide coping over the .07-wide retaining wall.
+        coping_edge = edge+side*(recess-.075)
         build_retaining_coping("Freeway lower retaining coping",
-                               [((-side*gw/2,edge+side*(recess-.035),road_level),
-                                 (side*gw/2,edge+side*(recess-.035),road_level))], frame, (roof, gw, gh))
+                               [((-side*gw/2,coping_edge,road_level),
+                                 (side*gw/2,coping_edge,road_level))], frame, (roof, gw, gh))
         for i in range(8):
             x = ((i+.5)/8-.5)*gw
             box("Freeway pier footing", (x,edge+side*.12,-1.66),

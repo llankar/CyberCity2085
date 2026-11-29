@@ -436,7 +436,16 @@ def test_freeway_rails_follow_survey_segments(variant):
         size = struct.unpack("<4sIII4s", glb.read(20))[3]
         data = json.loads(glb.read(size))
     nodes = data["nodes"]
-    assert sum(node["name"].startswith("Freeway lower retaining coping") for node in nodes) == 2
+    copings = [node for node in nodes if node["name"].startswith("Freeway lower retaining coping")]
+    walls = [node for node in nodes if node["name"].startswith("Freeway lower retaining wall")]
+    assert len(copings) == len(walls) == 2
+    coping_centers = []
+    for coping in copings:
+        top, = [part for part in data["meshes"][coping["mesh"]]["primitives"]
+                if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+        bounds = data["accessors"][top["attributes"]["POSITION"]]
+        coping_centers.append((bounds["min"][2] + bounds["max"][2]) / 2)
+    assert sorted(coping_centers) == pytest.approx(sorted(wall["translation"][2] for wall in walls))
     pier_caps = [node for node in nodes if node["name"].startswith("pillar_")
                  and node["name"].endswith(" trim")]
     assert pier_caps
