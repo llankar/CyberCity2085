@@ -2091,7 +2091,7 @@ func _trigger_raider_overwatch(player_index: int) -> void:
 		if absi(gap.x) + absi(gap.y) > _subtype_attack_range(subtype) or not _unit_can_see(enemy, target):
 			continue
 		enemy.erase("raider_overwatch")
-		_enemy_attack(index, player_index, subtype)
+		_enemy_attack(index, player_index, subtype, _battlefield.cell_to_world(_cell_position(target)))
 		if int(target.get("hp", 0)) <= 0:
 			break
 
@@ -2219,7 +2219,7 @@ func _advance_defense_breacher(enemy_index: int) -> bool:
 		_visual_move_token(key, best_route.slice(0, 2), enemy)
 	return true
 
-func _enemy_attack(enemy_index: int, target_index: int, subtype: String) -> void:
+func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_point: Vector2 = Vector2.INF) -> void:
 	var enemy  := enemy_units[enemy_index] as Dictionary
 	var target := player_units[target_index] as Dictionary
 	var melee := str(enemy.get("enemy_theme", "")).begins_with("starver")
@@ -2251,9 +2251,9 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String) -> void
 	if _unit_tokens.has(ekey) and _unit_tokens.has(pkey):
 		var token = _unit_tokens[ekey]
 		if str(enemy.get("enemy_theme", "")).begins_with("raider") and token.has_method("after_move"):
-			token.after_move(_visual_attack.bind(ekey, pkey, "FIRE"))
+			token.after_move(_visual_attack.bind(ekey, pkey, "FIRE", "", aim_point))
 		else:
-			_visual_attack(ekey, pkey, "MELEE" if melee else ("PSI" if is_psi else "FIRE"))
+			_visual_attack(ekey, pkey, "MELEE" if melee else ("PSI" if is_psi else "FIRE"), "", aim_point)
 	var enemy_audio := "psi" if is_psi else ("fire_sniper" if subtype == "sniper" else ("fire_pistol" if subtype == "grunt" else "fire"))
 	CombatSignals.audio_event.emit("melee" if melee else enemy_audio)
 
@@ -2998,19 +2998,20 @@ func _visual_move_token(key: String, route: Array[Vector2i], data: Dictionary) -
 		points.append(_battlefield.cell_to_world(cell))
 	tok.move_route(points,data)
 
-func _visual_attack(attacker_key: String, target_key: String, action_type: String, action_name: String = "") -> void:
+func _visual_attack(attacker_key: String, target_key: String, action_type: String, action_name: String = "", aim_point: Vector2 = Vector2.INF) -> void:
 	if not _unit_tokens.has(attacker_key) or not _unit_tokens.has(target_key):
 		return
 	var attacker = _unit_tokens[attacker_key]
 	var target = _unit_tokens[target_key]
+	var toward: Vector2 = target.position if aim_point == Vector2.INF else aim_point
 	if not attacker.has_method("play_action"):
-		attacker.attack_lunge(target.position)
+		attacker.attack_lunge(toward)
 		return
 	var kind := "melee" if action_type == "MELEE" else ("psi" if action_type.begins_with("PSI") else "fire")
 	if "Plasma" in action_name: kind = "plasma"
-	attacker.play_action("fire" if kind == "plasma" else kind,target.position)
+	attacker.play_action("fire" if kind == "plasma" else kind,toward)
 	var a: Vector2 = attacker.position-Vector2(0,attacker._sh*0.55)
-	var b: Vector2 = target.position-Vector2(0,target._sh*0.5)
+	var b: Vector2 = toward-Vector2(0,target._sh*0.5)
 	var shots := 3 if "Burst" in action_name else 1
 	for shot in range(shots): _visual_fx.burst(kind,a,b,float(shot)*0.12)
 

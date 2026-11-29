@@ -15,6 +15,17 @@ class RouteSink extends RefCounted:
 	func move_route(route: Array[Vector2], _data: Dictionary) -> void:
 		points = route
 
+class ReactionToken extends RefCounted:
+	var position := Vector2.ZERO
+	var aimed_at := Vector2.INF
+
+	func attack_lunge(target: Vector2) -> void:
+		aimed_at = target
+
+	func play_hit(_damage: int, _hit: bool) -> void:
+		pass
+
+
 func _initialize() -> void:
 	call_deferred("run")
 
@@ -218,7 +229,13 @@ func run() -> void:
 	mission._trigger_raider_overwatch(0)
 	assert(mission.enemy_units[0].raider_overwatch, "Overwatch ignores hidden or out-of-range agents")
 	mission.player_units[0].position = Vector2i(6, 5)
+	var reaction_token := ReactionToken.new()
+	mission._unit_tokens["e0"] = reaction_token
+	mission._unit_tokens["p0"] = ReactionToken.new()
 	mission._trigger_raider_overwatch(0)
+	assert(reaction_token.aimed_at == board.cell_to_world(Vector2i(6, 5)), "Reaction aims at the traversed cell even while the target sprite is behind")
+	mission._unit_tokens.erase("e0")
+	mission._unit_tokens.erase("p0")
 	assert(not mission.enemy_units[0].has("raider_overwatch"), "Entering range spends the guard shot once")
 	mission.player_units.assign([
 		{"hp": 20, "max_hp": 20, "position": Vector2i(6, 5)},
