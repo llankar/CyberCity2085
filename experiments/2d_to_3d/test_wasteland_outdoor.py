@@ -34,6 +34,13 @@ def test_ashfield_exposed_wall_uprights_have_grounded_plates():
     color = concrete["pbrMetallicRoughness"]["baseColorTexture"]["index"]
     assert data["images"][data["textures"][color]["source"]]["name"] == "fracture_concrete"
     assert "normalTexture" in concrete
+    roofs = [node for node in nodes if node["name"].startswith("Collapsed corrugated roofing")]
+    assert roofs
+    for roof in roofs:
+        surface, = data["meshes"][roof["mesh"]]["primitives"]
+        material = data["materials"][surface["material"]]
+        assert "TEXCOORD_0" in surface["attributes"]
+        assert "normalTexture" in material
     walls = [node for node in nodes if " broken wall" in node["name"] and "mesh" in node]
     assert walls
     for wall in walls:

@@ -99,6 +99,17 @@ shader = roof_material.node_tree.nodes.get("Principled BSDF")
 shader.inputs["Base Color"].default_value = (.115, .056, .028, 1)
 shader.inputs["Metallic"].default_value = .55
 shader.inputs["Roughness"].default_value = .77
+tree = roof_material.node_tree
+normal = tree.nodes.new("ShaderNodeNormalMap")
+normal.inputs["Strength"].default_value = .55
+plate_textures = phase.parents[1] / "sources/environment169/blue_metal_plate"
+for filename, target in (("rough.jpg", shader.inputs["Roughness"]),
+                         ("nor_gl.jpg", normal.inputs["Color"])):
+    texture = tree.nodes.new("ShaderNodeTexImage")
+    texture.image = bpy.data.images.load(str(plate_textures / filename), check_existing=True)
+    texture.image.colorspace_settings.name = "Non-Color"
+    tree.links.new(texture.outputs["Color"], target)
+tree.links.new(normal.outputs["Normal"], shader.inputs["Normal"])
 for group in [obj for obj in bpy.data.objects if obj.name.startswith("Occludable_")]:
     if "ruin" not in group.name:
         continue
@@ -129,6 +140,10 @@ for group in [obj for obj in bpy.data.objects if obj.name.startswith("Occludable
     mesh = bpy.data.meshes.new("Corrugated roof fragment")
     mesh.from_pydata(vertices, [], faces)
     mesh.update()
+    uv = mesh.uv_layers.new()
+    for loop in mesh.loops:
+        rib, edge = divmod(loop.vertex_index, 2)
+        uv.data[loop.index].uv = (rib/11, float(edge))
     mesh.materials.append(roof_material)
     panel = bpy.data.objects.new("Collapsed corrugated roofing", mesh)
     bpy.context.collection.objects.link(panel)
