@@ -418,7 +418,7 @@ func _sync_display() -> void:
 				_battlefield.clear_highlights()
 			elif atype == "MOVE":
 				var budget := available_ap
-				_battlefield.show_move_range(_battlefield.reachable_cells(origin, budget), origin)
+				_battlefield.show_move_range(_battlefield.reachable_cells(origin, budget, _player_known_occupied_cells()), origin)
 			elif atype in ["FIRE", "MELEE", "PSI", "FIRE_AOE"]:
 				var rng := _action_range(selected_action)
 				if rng == 0:
@@ -1608,7 +1608,7 @@ func _move_active_unit_to(cell: Vector2i) -> void:
 	var ap: int   = int(u.get("ap", 0))
 	var dist: int = absi(cell.x - origin.x) + absi(cell.y - origin.y)
 	if dist == 0: return
-	var route: Array[Vector2i] = _battlefield.find_path(origin, cell)
+	var route: Array[Vector2i] = _battlefield.find_path(origin, cell, _player_known_occupied_cells())
 	if route.is_empty(): return
 	dist = route.size() - 1
 	if dist > ap: return
@@ -1616,6 +1616,11 @@ func _move_active_unit_to(cell: Vector2i) -> void:
 		status_line = "Out of move range."
 		_sync_display()
 		return
+	for step in route.slice(1):
+		if _is_cell_occupied(step, active_player_index, -1):
+			status_line = "Movement route obstructed."
+			_sync_display()
+			return
 
 	overwatch_indices.erase(active_player_index)
 	if active_player_index in defend_indices:
@@ -1623,10 +1628,9 @@ func _move_active_unit_to(cell: Vector2i) -> void:
 		u["defense"] = maxi(0, int(u.get("defense", 4)) - 3)
 
 	# Animate token BEFORE updating data (token is still at old world pos)
-	var new_world : Vector2 = _battlefield.cell_to_world(cell)
 	var pkey := "p%d" % active_player_index
 	if _unit_tokens.has(pkey):
-		_visual_move_token(pkey, _cell_position(u), cell, u)
+		_visual_move_token(pkey, origin, cell, u, route)
 
 	u["position"] = cell
 	_spend_player_ap(u, dist)
@@ -2185,6 +2189,17 @@ func _nearest_player_to(enemy: Dictionary) -> int:
 			best_d = d
 			best   = i
 	return best
+
+func _player_known_occupied_cells() -> Array[Vector2i]:
+	var occupied: Array[Vector2i] = []
+	for i in range(player_units.size()):
+		if i != active_player_index and int(player_units[i].get("hp", 0)) > 0:
+			occupied.append(_cell_position(player_units[i]))
+	for i in range(enemy_units.size()):
+		if int(enemy_units[i].get("hp", 0)) > 0 and _is_enemy_visible_to_player(i):
+			occupied.append(_cell_position(enemy_units[i]))
+	return occupied
+
 
 func _is_cell_occupied(cell: Vector2i, exclude_player: int, exclude_enemy: int) -> bool:
 	for i in range(player_units.size()):
@@ -2862,8 +2877,8 @@ func _visual_cell_hovered(cell: Vector2i) -> void:
 			_battlefield.show_blast_preview(Vector2i(-1, -1), 0)
 		return
 	if action_type != "MOVE": return
-	var route: Array[Vector2i] = _battlefield.find_path(_cell_position(active),cell)
-	if route.size()-1 > int(active.get("ap",0)) or _is_cell_occupied(cell,active_player_index,-1): route.clear()
+	var route: Array[Vector2i] = _battlefield.find_path(_cell_position(active), cell, _player_known_occupied_cells())
+	if route.size()-1 > int(active.get("ap",0)): route.clear()
 	_battlefield.show_path(route)
 	_update_prop_occlusion()
 
@@ -2876,13 +2891,13 @@ func _visual_unit_hovered(id: int, enemy: bool) -> void:
 		_update_visual_context()
 		_hud.queue_redraw()
 
-func _visual_move_token(key: String, origin: Vector2i, destination: Vector2i, data: Dictionary) -> void:
+func _visual_move_token(key: String, origin: Vector2i, destination: Vector2i, data: Dictionary, route: Array[Vector2i] = []) -> void:
 	var tok = _unit_tokens[key]
 	if not tok.has_method("move_route"):
 		tok.move_to(_battlefield.cell_to_world(destination),data)
 		return
 	var points: Array[Vector2] = []
-	var path: Array[Vector2i] = _battlefield.find_path(origin,destination)
+	var path: Array[Vector2i] = route if not route.is_empty() else _battlefield.find_path(origin,destination)
 	for i in range(1,path.size()): points.append(_battlefield.cell_to_world(path[i]))
 	if points.is_empty(): points.append(_battlefield.cell_to_world(destination))
 	tok.move_route(points,data)

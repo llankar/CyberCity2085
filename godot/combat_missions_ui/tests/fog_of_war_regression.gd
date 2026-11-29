@@ -463,6 +463,22 @@ func run() -> void:
 	assert(mission._hud.status_line.begins_with("Confirm retreat") and "Esc: cancel" in mission._hud.status_line)
 	mission._confirm_tactical_action("ENTER")
 	assert(sink.outcome == "retreat" and mission.battle_ended)
+	mission.battle_ended = false
+	mission.turn_side = "player"
+	mission.selected_action = "Move"
+	mission.objective = {}
+	mission.player_units.assign([
+		{"name": "Rook", "position": Vector2i(2, 2), "hp": 20, "ap": 5},
+		{"name": "Vera", "position": Vector2i(3, 2), "hp": 20, "ap": 5},
+	])
+	mission.enemy_units.clear()
+	mission.active_player_index = 0
+	board.configure(Vector2(1280, 720), null, no_walls, center)
+	mission._sync_display()
+	assert(Vector2i(3, 2) not in board.move_range_cells)
+	mission._move_active_unit_to(Vector2i(4, 2))
+	assert(mission.player_units[0].position == Vector2i(4, 2))
+	assert(mission.player_units[0].ap == 1, "the detour around Vera costs four AP")
 	sink.free()
 	mission._hud.free()
 	mission.free()
