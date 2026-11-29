@@ -1356,8 +1356,11 @@ class WastelandOutdoors:
                                 (length*.44,.024,.024),self.steel,.007)
                     lower.rotation_euler.z = yaw
                     lower.parent = group
-                    box("Station stair intermediate support", (x,y,.33),
-                        (.041,.041,.21),self.steel,.012).parent = group
+                    texture_box_top(lower, self.surveyed_surface, self.gw, self.gh)
+                    support = box("Station stair intermediate support", (x,y,.33),
+                                  (.041,.041,.21),self.steel,.012)
+                    support.parent = group
+                    texture_box_top(support, self.surveyed_surface, self.gw, self.gh)
             else:
                 cap = self.concrete_box("Station perimeter coping", (x,y,.25),
                                         (length*.49,width*.38,.072))
@@ -1373,8 +1376,10 @@ class WastelandOutdoors:
                 texture_box_top(post, self.surveyed_surface, self.gw, self.gh)
 
     def transit_column(self, group, x, y, width, depth):
-        self.concrete_box("Station column stepped footing", (x,y,.13),
-                          (width*.46,depth*.46,.13)).parent = group
+        footing = self.concrete_box("Station column stepped footing", (x,y,.13),
+                                    (width*.46,depth*.46,.13))
+        footing.parent = group
+        texture_box_top(footing, self.surveyed_surface, self.gw, self.gh)
         core = self.concrete_box("Station column concrete core", (x,y,.91),
                                  (width*.28,depth*.36,.68))
         core.parent = group
