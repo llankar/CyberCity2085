@@ -2280,7 +2280,7 @@ class ManagementView(GameView):
                 self.message = f"Buy {item.name} before equipping it."
             elif item is not None and self.expanded_agent_sheet_index is not None:
                 char = self.game_state.characters[self.expanded_agent_sheet_index]
-                if self.game_state.can_assign_equipment(item.id, char):
+                if self.game_state.can_assign_equipment(item.id, char, str(slot)):
                     char.loadout.equip(str(slot), item)
                     self.message = f"{char.name} equipped {item.name}."
                     self.game_state.add_event(self.message)
@@ -2882,7 +2882,7 @@ class ManagementView(GameView):
         # Build pool: None (empty) + catalog items that fit the slot
         pool = [None] + [
             it for it in catalog_options
-            if it.can_equip_to(slot) and gs.owns_equipment(it.id)
+            if it.can_equip_to(slot) and gs.can_assign_equipment(it.id, char, slot)
         ]
         if len(pool) <= 1:
             return

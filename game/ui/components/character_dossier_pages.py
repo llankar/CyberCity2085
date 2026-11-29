@@ -211,7 +211,7 @@ def draw_inventory(p, r: Rect):
         p.label(kind, detail.left+16*u, detail.top-299*u, 11, VIOLET, bold=True)
         price = p.gs.equipment_price(chosen)
         owned = p.gs.owns_equipment(chosen.id)
-        available = p.gs.can_assign_equipment(chosen.id, c)
+        available = p.gs.can_assign_equipment(chosen.id, c, selected_slot)
         p.label(f"{equipment_power_band(chosen)}  //  ₦{price:,}  //  {'OWNED' if owned else 'AVAILABLE'}", detail.left+16*u, detail.top-318*u, 10, MINT if owned else GOLD, bold=True)
         p.paragraph(chosen.description, Rect(detail.left+16*u, detail.top-397*u, detail.right-16*u, detail.top-330*u), 11, TEXT)
         y = detail.top-410*u

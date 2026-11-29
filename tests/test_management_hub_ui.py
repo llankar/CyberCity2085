@@ -164,6 +164,24 @@ class _StubPainter:
 
 
 class ManagementHubUITest(unittest.TestCase):
+    def test_squad_equipment_cycle_skips_copies_assigned_to_other_agents(self):
+        from game.management.equipment import default_equipment_catalog
+
+        view = ManagementView(GameState())
+        self._seed_interactive_state(view)
+        view.equipment_catalog = default_equipment_catalog()
+        rifle = view.equipment_catalog["primary_weapon"][0]
+        rook, longshot = view.game_state.characters[:2]
+        rook.loadout.equip("primary_weapon", rifle)
+        longshot.loadout.equip("primary_weapon", None)
+        view.game_state.owned_equipment = {rifle.id: 1}
+        view._do_cycle_equipment(1, "primary_weapon", 1)
+        self.assertIsNone(longshot.loadout.item_for_slot("primary_weapon"))
+
+        rook.loadout.equip("primary_weapon", None)
+        view._do_cycle_equipment(1, "primary_weapon", 1)
+        self.assertEqual(longshot.loadout.item_for_slot("primary_weapon").id, rifle.id)
+
     def setUp(self):
         from unittest.mock import patch
 

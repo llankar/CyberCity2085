@@ -1,5 +1,6 @@
 from game.gamestate import GameState
 from game.character import Character
+from dataclasses import replace
 from game.management.equipment import (
     AVAILABILITY_COMMERCIAL,
     AVAILABILITY_RESEARCH,
@@ -104,6 +105,22 @@ def test_partial_legacy_stock_keeps_equipped_copies_and_existing_reserve(tmp_pat
     assert restored.equipment_available_count(rifle.id) == 0
     restored.characters[0].loadout.equip("primary_weapon", None)
     assert restored.equipment_available_count(rifle.id) == 1
+
+
+def test_equipped_copy_cannot_fill_a_second_slot_or_another_agent():
+    rook, vera = Character("Rook"), Character("Vera")
+    item = replace(
+        default_equipment_catalog()["primary_weapon"][0],
+        allowed_slots=("primary_weapon", "sidearm"),
+    )
+    rook.loadout.equip("primary_weapon", item)
+    state = GameState(characters=[rook, vera], owned_equipment={item.id: 1})
+
+    assert state.can_assign_equipment(item.id, rook, "primary_weapon")
+    assert not state.can_assign_equipment(item.id, rook, "sidearm")
+    assert not state.can_assign_equipment(item.id, vera, "primary_weapon")
+    rook.loadout.equip("primary_weapon", None)
+    assert state.can_assign_equipment(item.id, vera, "primary_weapon")
 
 
 def test_research_items_require_their_real_family_project():

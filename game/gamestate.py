@@ -301,18 +301,19 @@ class GameState:
             for item in character.loadout.equipped_items()
         )
 
-    def equipment_available_count(self, item_id: str, for_character=None) -> int:
+    def equipment_available_count(self, item_id: str) -> int:
         key = str(item_id)
         owned = self.owned_equipment.get(key, 0)
         equipped = sum(
             1 for character in self.characters
             for item in character.loadout.equipped_items()
-            if item.id == key and character is not for_character
+            if item.id == key
         )
         return max(0, owned - equipped)
 
-    def can_assign_equipment(self, item_id: str, character) -> bool:
-        return self.equipment_available_count(item_id, character) > 0
+    def can_assign_equipment(self, item_id: str, character, slot: str) -> bool:
+        current = character.loadout.item_for_slot(slot)
+        return (current is not None and current.id == item_id) or self.equipment_available_count(item_id) > 0
 
     def purchase_equipment(self, item) -> tuple[bool, str]:
         """Atomically purchase one catalogue item into the campaign inventory."""
