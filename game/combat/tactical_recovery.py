@@ -71,6 +71,11 @@ def validate_tactical_snapshot(snapshot, record):
                 or not whole(row.get('damage_taken'), 1, 1000000)
             ):
                 raise ValueError('Invalid tactical infection state')
+            if 'raider_overwatch' in row and (
+                group != 'enemy_units' or row['raider_overwatch'] is not True
+                or not str(row.get('enemy_theme', '')).startswith('raider')
+            ):
+                raise ValueError('Invalid tactical Raider overwatch')
             if 'patrol_sector' in row and not whole(row['patrol_sector'], 0, 3):
                 raise ValueError('Invalid tactical patrol sector')
             if 'size_scale' in row and (type(row['size_scale']) not in (int, float) or not .1 <= row['size_scale'] <= 50):

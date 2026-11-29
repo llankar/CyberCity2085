@@ -211,6 +211,15 @@ func run() -> void:
 	mission._enemy_act(0)
 	assert(mission.enemy_units[0].position == Vector2i(4, 5), "Raider regroups when no better cover is available")
 	assert(mission._raider_withdraw(0, Vector2i(9, 5), 1) == 0, "Raiders already at group distance hold position")
+	mission.enemy_units[0].ap = 2
+	mission._enemy_act(0)
+	assert(mission.enemy_units[0].raider_overwatch and mission.enemy_units[0].ap == 0)
+	mission.player_units[0].position = Vector2i(30, 5)
+	mission._trigger_raider_overwatch(0)
+	assert(mission.enemy_units[0].raider_overwatch, "Overwatch ignores hidden or out-of-range agents")
+	mission.player_units[0].position = Vector2i(6, 5)
+	mission._trigger_raider_overwatch(0)
+	assert(not mission.enemy_units[0].has("raider_overwatch"), "Entering range spends the guard shot once")
 	mission.player_units.assign([
 		{"hp": 20, "max_hp": 20, "position": Vector2i(6, 5)},
 		{"hp": 6, "max_hp": 20, "position": Vector2i(9, 5)},

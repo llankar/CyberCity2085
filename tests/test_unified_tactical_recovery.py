@@ -34,7 +34,7 @@ def test_resume_preparation_is_read_only_and_new_session_preserves_runtime_state
     snapshot = snapshot_for(record)
     snapshot["camera"]["quarter_turns"] = 3
     snapshot["state"]["enemy_units"] = [
-        dict(position=[20, 12], hp=20, max_hp=20, ap=1, patrol_sector=0)
+        dict(position=[20, 12], hp=20, max_hp=20, ap=1, patrol_sector=0, enemy_theme="raider", raider_overwatch=True)
     ]
     snapshot["state"]["player_units"][0].update(starver_infected=True, damage_taken=2)
     atomic_json(session['snapshot_path'],snapshot)

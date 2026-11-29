@@ -1627,20 +1627,28 @@ func _move_active_unit_to(cell: Vector2i) -> void:
 		defend_indices.erase(active_player_index)
 		u["defense"] = maxi(0, int(u.get("defense", 4)) - 3)
 
-	# Animate token BEFORE updating data (token is still at old world pos)
-	var pkey := "p%d" % active_player_index
-	if _unit_tokens.has(pkey):
-		_visual_move_token(pkey, route, u)
-
-	u["position"] = cell
-	_spend_player_ap(u, dist)
+	var traveled: Array[Vector2i] = [origin]
+	for step in route.slice(1):
+		u["position"] = step
+		traveled.append(step)
+		_trigger_raider_overwatch(active_player_index)
+		if int(u.get("hp", 0)) <= 0:
+			break
+	cell = traveled[-1]
+	_spend_player_ap(u, traveled.size() - 1)
 	player_units[active_player_index] = u
+	var pkey := "p%d" % active_player_index
+	if _unit_tokens.has(pkey) and int(u.get("hp", 0)) > 0:
+		_visual_move_token(pkey, traveled, u)
+	if _player_alive_count() == 0:
+		_end_combat("defeat")
+		return
 
 	status_line = "%s → %d,%d  (AP: %d)" % [
 			str(u.get("name", "Agent")), cell.x, cell.y, int(u.get("ap", 0))]
 	_log_event("%s moved to %d,%d" % [str(u.get("name", "Agent")), cell.x, cell.y])
 	_sync_display()
-	if int(u.get("ap", 0)) == 0:
+	if int(u.get("ap", 0)) == 0 or int(u.get("hp", 0)) <= 0:
 		_auto_advance_unit()
 
 func _log_last_stand(attacker: Dictionary) -> void:
@@ -1808,6 +1816,7 @@ func _end_player_turn() -> void:
 func _resolve_enemy_turn() -> void:
 	if turn_side != "enemy": return
 	for i in range(enemy_units.size()):
+		enemy_units[i].erase("raider_overwatch")
 		if int(enemy_units[i].get("hp", 0)) > 0:
 			enemy_units[i]["ap"] = 2
 	var containment: bool = objective.get("type", "") == "containment"
@@ -2054,9 +2063,30 @@ func _enemy_act(enemy_index: int) -> void:
 		ap -= 1
 		if raider and ap > 0:
 			ap -= _raider_withdraw(enemy_index, tp, ap)
+			if ap > 0 and int(enemy.get("hp", 0)) > 0:
+				enemy["raider_overwatch"] = true
+				ap -= 1
+				if _is_enemy_visible_to_player(enemy_index):
+					_log_event("%s is on overwatch." % str(enemy.get("name", "Raider")))
 
 	enemy["ap"] = ap
 	enemy_units[enemy_index] = enemy
+
+func _trigger_raider_overwatch(player_index: int) -> void:
+	var target := player_units[player_index]
+	for index in range(enemy_units.size()):
+		var enemy := enemy_units[index]
+		if not enemy.get("raider_overwatch", false) or int(enemy.get("hp", 0)) <= 0:
+			continue
+		var subtype := str(enemy.get("enemy_subtype", "grunt"))
+		var gap := _cell_position(enemy) - _cell_position(target)
+		if absi(gap.x) + absi(gap.y) > _subtype_attack_range(subtype) or not _unit_can_see(enemy, target):
+			continue
+		enemy.erase("raider_overwatch")
+		_enemy_attack(index, player_index, subtype)
+		if int(target.get("hp", 0)) <= 0:
+			break
+
 
 func _raider_withdraw(enemy_index: int, threat: Vector2i, budget: int) -> int:
 	var enemy := enemy_units[enemy_index] as Dictionary
