@@ -1276,8 +1276,14 @@ class WastelandOutdoors:
                 block.rotation_euler.x = offset*.42
                 block.parent = group
             for side, height in ((-1,.57),(1,.29)):
-                self.concrete_box("Basin broken return wall", (x+bank*w*.14,y+side*d*.39,height*.5),
-                                  (w*.29,d*.076,height*.5)).parent = group
+                wall = self.concrete_box("Basin broken return wall", (x+bank*w*.14,y+side*d*.39,height*.5),
+                                         (w*.29,d*.076,height*.5))
+                # Keep the bank connection high and taper the exposed broken end.
+                for vertex in wall.data.vertices:
+                    if vertex.co.z > 0 and vertex.co.x*bank < 0:
+                        vertex.co.z *= .60
+                self.project_concrete_uv(wall.data)
+                wall.parent = group
             slab = self.concrete_box("Basin dislodged slab", (x-bank*w*.14,y,.22),
                                      (w*.15,d*.19,.084))
             slab.rotation_euler = (.24,0,bank*.18)

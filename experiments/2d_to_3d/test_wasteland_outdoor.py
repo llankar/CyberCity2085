@@ -278,6 +278,9 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 crest, = [part for part in data["meshes"][wall["mesh"]]["primitives"]
                           if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
                 assert "TEXCOORD_0" in crest["attributes"]
+                if wall["name"].startswith("Basin broken return wall"):
+                    positions = data["accessors"][crest["attributes"]["POSITION"]]
+                    assert positions["max"][1] - positions["min"][1] > .04
         surveyed = json.loads(survey_path.read_text())["walls"]
         assert {f"Occludable_{row['id']}" for row in surveyed if row.get("kind") != "water"} <= names, name
         assert not {f"Occludable_{row['id']}" for row in surveyed if row.get("kind") == "water"} & names, name
