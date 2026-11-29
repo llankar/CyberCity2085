@@ -102,3 +102,18 @@ def test_apartment_block_exports_street_fixtures_in_cutaway_groups():
         if any(" window" in nodes[index]["name"] and index not in sills
                and "mesh" in nodes[index] for index in children):
             assert len(sills.intersection(children)) == 1
+
+
+def test_residential_cutaway_subfloor_contains_panel_joints():
+    from PIL import Image
+
+    phase = Path("E:/CyberCity2085-3d-lab/generated/phase2")
+    path = phase / "residential317/street_floor.png"
+    if not path.is_file():
+        pytest.skip("Build the residential floor on E: first")
+    previous = Image.open(phase / "residential284/floor.png").convert("RGB")
+    current = Image.open(path).convert("RGB")
+    # This point is inside the central-west building, away from street fixtures.
+    x, y = round(550 * current.width / 1920), round(500 * current.height / 1080)
+    region = (x, y, x + 35, y + 35)
+    assert len(set(current.crop(region).getdata())) > len(set(previous.crop(region).getdata()))
