@@ -584,6 +584,30 @@ def test_holo_square_exports_occludable_obstacles_and_landmark():
         assert sum(part.startswith(f"{label} display") and "bezel" not in part for part in parts) == 2
 
 
+def test_shared_catalogue_exports_match_the_source_art_and_geometry():
+    from catalogue_test_assets import GODOT
+
+    maps = Path(__file__).resolve().parents[2] / "assets/maps"
+    entries = json.loads((GODOT / "preproduction_catalog.json").read_text())
+    sources = {}
+    aliases = 0
+    for entry in entries:
+        name = entry["map"]
+        model = catalogue_environment(name)
+        canonical = sources.setdefault(model, name)
+        if canonical == name:
+            continue
+        aliases += 1
+        reference = maps / canonical
+        variant = maps / name
+        assert reference.with_suffix(".png").read_bytes() == variant.with_suffix(".png").read_bytes(), name
+        for suffix, keys in ((".wall-traces.json", ("canvas_size", "walls")), (".walls.json", ("grid",))):
+            left, right = (json.loads(path.with_suffix(suffix).read_text(encoding="utf-8-sig"))
+                           for path in (reference, variant))
+            assert all(left[key] == right[key] for key in keys), (name, suffix)
+    assert aliases > 0
+
+
 def test_billboard_build_reuses_the_active_catalogue_exports():
     from catalogue_test_assets import catalogue_build_maps
 
