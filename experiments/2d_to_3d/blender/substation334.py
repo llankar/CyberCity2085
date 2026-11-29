@@ -128,8 +128,10 @@ for row in survey["walls"]:
             texture_box_top(cabinet, equipment_top, gw, gh)
             box(identifier+" telemetry bezel", (x,y-d*.10,height+.028),
                 (w*.36,d*.18,.028), copper).parent = group
-            box(identifier+" telemetry screen", (x,y-d*.10,height+.061),
-                (w*.31,d*.135,.009), display).parent = group
+            screen = box(identifier+" telemetry screen", (x,y-d*.10,height+.061),
+                         (w*.31,d*.135,.009), display)
+            screen.parent = group
+            texture_box_top(screen, equipment_top, gw, gh)
             for index in (-1,0,1):
                 box(identifier+" control button", (x+index*w*.17,y+d*.18,height+.014),
                     (w*.034,d*.034,.014), copper, .006).parent = group

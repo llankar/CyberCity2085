@@ -413,6 +413,7 @@ def test_substation_exports_all_surveyed_equipment_groups():
     assert len(pads) == 8
     for node, finish in [(node, "Substation bolted service pad") for node in pads] + [
         (by_name["central_control operator cabinet"], "Substation source equipment tops"),
+        (by_name["central_control telemetry screen"], "Substation source equipment tops"),
     ]:
         top, = [part for part in data["meshes"][node["mesh"]]["primitives"]
                 if data["materials"][part["material"]]["name"] == finish]
