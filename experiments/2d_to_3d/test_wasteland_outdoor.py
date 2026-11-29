@@ -1329,6 +1329,8 @@ def test_trainyard_wagon_geometry_varies_by_reference_type(variant):
             crest, = [part for part in data["meshes"][wall["mesh"]]["primitives"]
                       if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
             assert "TEXCOORD_0" in crest["attributes"]
+            if wall["name"].startswith("Workshop rear wall"):
+                assert data["accessors"][crest["indices"]]["count"] == 6 * 6
         assert not any(part.startswith("Workshop broken rear wall crest") for part in parts)
         assert sum(part.startswith("Broken workshop frontage") for part in parts) == fragments
         assert any(part.startswith("Workshop rear wall") for part in parts)

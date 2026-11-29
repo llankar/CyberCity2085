@@ -2216,9 +2216,12 @@ class WastelandOutdoors:
             front, rear = y+depth*.365, y+depth*.475
             vertices.extend(((px,front,0), (px,rear,0), (px,rear,height), (px,front,height)))
         faces = [(0,3,2,1)]
+        crest_faces = []
         for start in range(0,len(vertices)-4,4):
             for corner in range(4):
                 following = (corner+1)%4
+                if corner == 2:
+                    crest_faces.append(len(faces))
                 faces.append((start+corner,start+following,start+4+following,start+4+corner))
         last = len(vertices)-4
         faces.append(tuple(range(last,last+4)))
@@ -2226,9 +2229,8 @@ class WastelandOutdoors:
         mesh.from_pydata(vertices, [], faces)
         self.project_concrete_uv(mesh)
         mesh.materials.append(self.aggregate)
-        for face in mesh.polygons:
-            if face.normal.z > .5:
-                self.project_source_top(mesh, face, 0, 0, 0)
+        for index in crest_faces:
+            self.project_source_top(mesh, mesh.polygons[index], 0, 0, 0)
         wall = bpy.data.objects.new(mesh.name, mesh)
         bpy.context.collection.objects.link(wall)
         wall.parent = group
