@@ -65,6 +65,7 @@ if (-not $Skip3DMaps) {
     python (Join-Path $ProjectRoot "experiments/2d_to_3d/portable_catalogue.py") --stage $MapStage
     if ($LASTEXITCODE -ne 0) { throw "3D catalogue staging failed." }
     Move-Item -LiteralPath (Join-Path $MapStage "maps_3d") -Destination $Distribution
+    Move-Item -LiteralPath (Join-Path $MapStage "actors_3d") -Destination $Distribution
     Move-Item -LiteralPath (Join-Path $MapStage "maps_3d.json") -Destination $Distribution
     Remove-Item -LiteralPath $MapStage
 }

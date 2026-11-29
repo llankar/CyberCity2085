@@ -7,6 +7,13 @@ from tempfile import TemporaryDirectory
 
 from catalogue_test_assets import GODOT, catalogue_environment
 
+ACTOR_EXPORTS = {
+    "agent": "support167/human.glb",
+    "enemy": "armored203/armored_actions.glb",
+    "robot": "robot210/robot_actions.glb",
+    "vehicle": "vtol222/vtol_actions.glb",
+}
+
 
 def portable_catalogue():
     entries = json.loads((GODOT / "preproduction_catalog.json").read_text())
@@ -37,6 +44,11 @@ def stage_portable_catalogue(output, maps, assets):
         (stage / "maps_3d").mkdir(parents=True)
         for destination, source in assets.items():
             shutil.copyfile(source, stage / destination)
+        actor_dir = stage / "actors_3d"
+        actor_dir.mkdir()
+        exports = Path("E:/CyberCity2085-3d-lab/generated/phase2")
+        for kind, source in ACTOR_EXPORTS.items():
+            shutil.copyfile(exports / source, actor_dir / f"{kind}.glb")
         (stage / "maps_3d.json").write_text(json.dumps(maps, indent=2) + "\n", encoding="utf-8")
         stage.rename(output)
 

@@ -12,6 +12,7 @@ var _shadow_material: ShaderMaterial
 
 var terrain_scale := 1.0
 var visual_quality := 2
+var model_body_visible := true
 var visual_key := ""
 var animation_root := ""
 var atlas: Texture2D
@@ -206,7 +207,7 @@ func _draw() -> void:
 	_art_sprite.position = _art_rect.position
 	_art_sprite.scale = _art_rect.size / source.size
 	_art_sprite.modulate = Color(0.36,0.4,0.44) if dead else Color.WHITE
-	_art_sprite.show()
+	_art_sprite.visible = model_body_visible
 	# The same source/frame casts a flattened silhouette for every entity family.
 	# A foot at (0,0) stays fixed; tall art projects to the lower right on the floor.
 	_cast_shadow.texture=tex
@@ -215,7 +216,7 @@ func _draw() -> void:
 	var projection: Vector2=PRESENTATION.shadow_projection(unit_data,visual_key)
 	_cast_shadow.transform=Transform2D(Vector2(art_scale.x,0),projection*art_scale.y,Vector2(_art_rect.position.x+projection.x*_art_rect.position.y,projection.y*_art_rect.position.y))
 	_shadow_material.set_shader_parameter("shadow_opacity",PRESENTATION.shadow_opacity(unit_data,visual_key))
-	_cast_shadow.visible=visual_quality>0 and not dead
+	_cast_shadow.visible=model_body_visible and visual_quality>0 and not dead
 	_shadow_material.set_shader_parameter("frame_uv",Vector4(source.position.x/tex.get_width(),source.position.y/tex.get_height(),source.end.x/tex.get_width(),source.end.y/tex.get_height()))
 	var pixel := _screen_pixel()
 	var texture_size := tex.get_size()

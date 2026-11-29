@@ -180,6 +180,9 @@ func _iso_corners(cell: Vector2i) -> PackedVector2Array:
 
 var _environment_view: SubViewport
 var _environment_uvs := PackedVector2Array()
+var _actor_models: Dictionary = {}
+var _actor_root := ""
+var _actor_scenes: Dictionary = {}
 
 
 func has_environment_model() -> bool:
@@ -206,11 +209,13 @@ func load_environment_model(path: String) -> bool:
 	_environment_view.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(_environment_view)
 	_environment_view.add_child(scene)
+	_actor_root = path.get_base_dir().get_base_dir().path_join("actors_3d")
+	top_down = false
 	var camera := Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
-	camera.size = GRID_ROWS + 4.0
 	_environment_view.add_child(camera)
-	camera.position = Vector3(0, 50, 34)
+	camera.position = Vector3(34, 50, 34)
+	camera.size = 52.0
 	camera.look_at(Vector3.ZERO)
 	camera.make_current()
 	# Sample the projected ground rectangle so elevated objects gain depth
@@ -233,6 +238,95 @@ func load_environment_model(path: String) -> bool:
 	sun.shadow_enabled = true
 	_environment_view.add_child(sun)
 	return true
+
+
+func sync_environment_actors(tokens: Dictionary) -> void:
+	if not has_environment_model():
+		return
+	for key in _actor_models.keys():
+		if not tokens.has(key) or _actor_models[key].token != tokens[key]:
+			_actor_models[key].model.queue_free()
+			_actor_models.erase(key)
+	for key: String in tokens:
+		var token = tokens[key]
+		if not is_instance_valid(token):
+			continue
+		if not _actor_models.has(key):
+			var role := str(token.unit_data.get("role", "")).to_lower()
+			var asset_type := str(token.unit_data.get("asset_type", "")).to_lower()
+			var kind := "vehicle" if key.begins_with("v") else (
+				"robot" if role == "robot" or asset_type.ends_with("_robot") else
+				"enemy" if key.begins_with("e") else "agent")
+			var model := _instantiate_actor_model(kind)
+			if model == null:
+				continue
+			token.model_body_visible = false
+			token.queue_redraw()
+			_actor_models[key] = {"token": token, "model": model}
+		var actor: Node3D = _actor_models[key].model
+		# The isometric axes are not orthogonal, so use the full affine inverse.
+		var uv := Transform2D(_u_axis, _v_axis, iso_origin).affine_inverse() * Vector2(token.position)
+		var target := Vector3(uv.x * GRID_COLS - GRID_COLS * .5, 0,
+			uv.y * GRID_ROWS - GRID_ROWS * .5)
+		var motion := target - actor.position
+		if motion.length_squared() > .0001 and actor.has_meta("placed"):
+			actor.rotation.y = atan2(motion.x, motion.z)
+		actor.position = target
+		actor.set_meta("placed", true)
+		actor.visible = token.visible and int(token.unit_data.get("hp", 1)) > 0
+		var action := "move" if motion.length_squared() > .0001 else str(token.clip)
+		_update_actor_clip(actor, action)
+	if not _actor_models.is_empty():
+		_environment_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+
+
+func _instantiate_actor_model(kind: String) -> Node3D:
+	if not _actor_scenes.has(kind):
+		var packed: PackedScene
+		var path := _actor_root.path_join(kind + ".glb")
+		if FileAccess.file_exists(path):
+			var document := GLTFDocument.new()
+			var state := GLTFState.new()
+			if document.append_from_file(path, state) == OK:
+				var model := document.generate_scene(state) as Node3D
+				if model != null:
+					packed = PackedScene.new()
+					if packed.pack(model) != OK:
+						packed = null
+					model.free()
+		_actor_scenes[kind] = packed
+	var scene: PackedScene = _actor_scenes[kind]
+	if scene == null:
+		return null
+	var actor := Node3D.new()
+	var body := scene.instantiate() as Node3D
+	_environment_view.add_child(actor)
+	actor.add_child(body)
+	var players := body.find_children("*", "AnimationPlayer", true, false)
+	if not players.is_empty():
+		actor.set_meta("animation_player", players[0])
+		_update_actor_clip(actor, "idle")
+	return actor
+
+
+func _update_actor_clip(actor: Node3D, action: String) -> void:
+	var player := actor.get_meta("animation_player", null) as AnimationPlayer
+	if player == null or actor.get_meta("last_action", "") == action:
+		return
+	actor.set_meta("last_action", action)
+	var patterns: Array = {
+		"idle": ["idle", "hard stand", "rotor_spin"],
+		"move": ["walk"], "fire": ["shootstudy", "pistol_attack"],
+		"melee": ["melee", "attack"], "psi": ["psicast"], "aid": ["medicalaid"],
+		"cover": ["coverstudy", "crouch"], "hit": ["hit"],
+	}.get(action, [])
+	for pattern: String in patterns + ["idle", "hard stand", "rotor_spin"]:
+		for clip_name in player.get_animation_list():
+			if pattern in clip_name.to_lower():
+				var looped := pattern in ["idle", "hard stand", "rotor_spin", "walk"]
+				player.get_animation(clip_name).loop_mode = Animation.LOOP_LINEAR if looped else Animation.LOOP_NONE
+				player.play(clip_name)
+				return
 
 
 func _draw_map() -> void:
