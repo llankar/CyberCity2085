@@ -125,6 +125,33 @@ def test_urban_parapets_have_source_textured_caps(map_name):
         assert "TEXCOORD_0" in top["attributes"]
 
 
+@pytest.mark.parametrize("map_name", [
+    "cybercity_street_06_downtown_intersection", "cybercity_street_09_waterfront_docks",
+])
+def test_urban_parapet_sides_have_non_degenerate_uvs(map_name):
+    path = catalogue_environment(map_name)
+    if not path.is_file():
+        pytest.skip("Build the experimental map on E: first")
+    with path.open("rb") as model:
+        size = struct.unpack("<4sIII4s", model.read(20))[3]
+        data = json.loads(model.read(size))
+        size, _ = struct.unpack("<I4s", model.read(8))
+        binary = model.read(size)
+    parapets = [node for node in data["nodes"] if node["name"].endswith(" roof parapet")]
+    assert parapets
+    for node in parapets:
+        primitives = data["meshes"][node["mesh"]]["primitives"]
+        sides, = [part for part in primitives
+                  if data["materials"][part["material"]]["name"] != "Original rooftop artwork"]
+        uv = data["accessors"][sides["attributes"]["TEXCOORD_0"]]
+        view = data["bufferViews"][uv["bufferView"]]
+        offset = view.get("byteOffset", 0) + uv.get("byteOffset", 0)
+        coords = [struct.unpack_from("<2f", binary, offset + i * view.get("byteStride", 8))
+                  for i in range(uv["count"])]
+        assert len(set(coords)) > 4
+        assert any(0 < abs(v - 1) < .30 for _, v in coords)
+
+
 @pytest.mark.parametrize(("map_name", "prefix"), [
     ("city_exterior_downtown_intersection", "Downtown barrier steel cap"),
     ("city_exterior_downtown_intersection", "Downtown barrier concrete base"),

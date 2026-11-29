@@ -476,12 +476,20 @@ def build_freeway_ramps(floor, wall, grid, canvas, traces, rail_rows):
 def texture_coping_top(mesh, roof, gw, gh):
     mesh.materials.append(roof)
     uv = mesh.uv_layers.new(name="UVMap")
-    for face_index in range(2, len(mesh.polygons), 4):
-        face = mesh.polygons[face_index]
-        face.material_index = 1
+    for face in mesh.polygons:
+        surface = face.index % 4
+        if surface == 2:
+            face.material_index = 1
+        if surface in (0, 1):
+            origin = mesh.vertices[face.vertices[0]].co
+            end = mesh.vertices[face.vertices[1 if surface == 0 else 3]].co
+            tangent = (end - origin).normalized()
         for index in face.loop_indices:
             point = mesh.vertices[mesh.loops[index].vertex_index].co
-            uv.data[index].uv = (point.x/gw+.5, point.y/gh+.5)
+            if surface in (0, 1):
+                uv.data[index].uv = ((point-origin).dot(tangent), point.z-origin.z)
+            else:
+                uv.data[index].uv = (point.x/gw+.5, point.y/gh+.5)
 
 
 def build_civic_roof_coping(identifier, group, points, height, material, roof, gw, gh):
