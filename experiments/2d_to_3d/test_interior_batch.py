@@ -384,6 +384,13 @@ def test_warehouse_racks_export_stock_under_each_rack_occluder():
         assert any(feature in nodes[index]["name"] for index in group["children"])
     root_names = {nodes[index]["name"] for index in data["scenes"][data["scene"]]["nodes"]}
     assert "east_office service floor" in root_names
+    office = by_name["Occludable_east_office"]
+    partitions = [nodes[index] for index in office["children"] if " partition" in nodes[index]["name"]]
+    assert len(partitions) == 3
+    for partition in partitions:
+        top, = [part for part in data["meshes"][partition["mesh"]]["primitives"]
+                if data["materials"][part["material"]]["name"] == "Original interior service wall artwork"]
+        assert "TEXCOORD_0" in top["attributes"]
 
 def test_substation_exports_all_surveyed_equipment_groups():
     import json

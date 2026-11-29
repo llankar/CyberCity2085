@@ -9,7 +9,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).parent))
-from create_hardsurface_crate import box, make_material
+from create_hardsurface_crate import box, make_material, texture_box_top
 from library_placement import place
 from service_wall_finish import project_wall_cap, wall_cap_material
 from interior_furniture import build_rack
@@ -127,11 +127,13 @@ for row in survey["walls"]:
     elif identifier == "east_office":
         box(identifier+" service floor", (x,y,.005),
             (w*.499,d*.499,.018), office_tile, .003)
-        for side in (-1,1):
-            box(identifier+" partition", (x,y+side*d*.47,.56),
-                (w*.47,.06,.56), steel).parent = group
-        box(identifier+" inner partition", (x-w*.46,y+d*.18,.56),
-            (.055,d*.28,.56), steel).parent = group
+        partitions = [box(identifier+" partition", (x,y+side*d*.47,.56),
+                          (w*.47,.06,.56), steel) for side in (-1,1)]
+        partitions.append(box(identifier+" inner partition", (x-w*.46,y+d*.18,.56),
+                              (.055,d*.28,.56), steel))
+        for partition in partitions:
+            partition.parent = group
+            texture_box_top(partition, coping, gw, gh)
         box(identifier+" worktop", (x+w*.10,y+d*.28,.59),
             (w*.31,d*.09,.055), beam).parent = group
         for side in (-1,1):
