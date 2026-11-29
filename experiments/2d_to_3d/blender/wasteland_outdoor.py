@@ -1,4 +1,4 @@
-﻿"""Build the surveyed props shared by the original outdoor wasteland maps."""
+"""Build the surveyed props shared by the original outdoor wasteland maps."""
 import math
 
 import bpy
@@ -426,6 +426,7 @@ class WastelandOutdoors:
                                    (.045,width*.48,.26), self.dark,.013)
                         post.rotation_euler.z = yaw
                         post.parent = group
+                        texture_box_top(post, self.surveyed_surface, self.gw, self.gh)
                 elif name in {"northeast_barricade", "southwest_barricade"}:
                     midpoint = ((ax+bx)/2, (ay+by)/2)
                     yaw = math.atan2(by-ay,bx-ax)

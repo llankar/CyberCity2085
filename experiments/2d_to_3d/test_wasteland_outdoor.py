@@ -333,8 +333,8 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                     assert sum(part.startswith(label) for part in parts) == count
                     if "points" in row:
                         wall_parts = [nodes[i] for i in cover["children"] if nodes[i]["name"].startswith(
-                            ("Dust road masonry base", "Dust road salvaged wall panel"))]
-                        assert len(wall_parts) == count
+                            ("Dust road masonry base", "Dust road salvaged wall panel", "Dust road wall brace"))]
+                        assert len(wall_parts) == count * 2
                         for wall in wall_parts:
                             crest, = [part for part in data["meshes"][wall["mesh"]]["primitives"]
                                       if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
