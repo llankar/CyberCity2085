@@ -942,3 +942,4 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] MISSION-DISTRICT-FALLOUT-DEBRIEF - Show named district changes in the mission return.
 - [x] WINDOWS-RUNTIME-AUTHOR-ASSET-EXCLUSION - Keep map verification and mission authoring materials out of the standalone runtime.
 - [x] MISSION-DEBRIEF-EFFECT-LABELS - Render readable English labels for mission consequence deltas.
+- [x] MISSION-BRIEFING-DISTRICT-PREVIEW - Expose possible district deltas in the predeployment complications card.

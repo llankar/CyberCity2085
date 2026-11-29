@@ -46,6 +46,18 @@ def _mission() -> MissionTemplate:
     )
 
 
+def test_briefing_previews_potential_district_fallout():
+    mission = _mission()
+    mission.possible_complications[0].consequence.mechanical_effects = {
+        "media_heat": 3,
+        "stability": -1,
+    }
+    facts = build_mission_briefing_facts(GameState(), mission)
+    assert facts["complications"] == [
+        "A countertrace exposes the squad route. (Stability -1, Media attention +3)"
+    ]
+
+
 class _FakeWindow:
     def __init__(self) -> None:
         self.shown_view = None

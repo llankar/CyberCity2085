@@ -27,11 +27,20 @@ if TYPE_CHECKING:
 def _complication_label(complication: object) -> str:
     if isinstance(complication, str):
         return complication
-    return (
+    description = (
         getattr(complication, "trigger_text", None)
         or getattr(complication, "name", None)
         or str(complication)
     )
+    consequence = getattr(complication, "consequence", None)
+    effects = getattr(consequence, "mechanical_effects", {})
+    district_labels = {"stability": "Stability", "unrest": "Unrest", "media_heat": "Media attention"}
+    deltas = [
+        f"{label} {effects[key]:+}"
+        for key, label in district_labels.items()
+        if isinstance(effects.get(key), (int, float)) and effects[key]
+    ]
+    return f"{description} ({', '.join(deltas)})" if deltas else description
 
 
 def mission_tag_label(tag: object) -> str:
