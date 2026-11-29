@@ -350,6 +350,12 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                     assert sum(part.startswith(label) for part in parts) == count
                     if "sandbag" in row["id"]:
                         bags = [nodes[i] for i in cover["children"] if nodes[i]["name"].startswith(label)]
+                        hems = [nodes[i] for i in cover["children"]
+                                if nodes[i]["name"].startswith("Dust road sandbag hem")]
+                        assert len(hems) == len(bags)
+                        for hem in hems:
+                            seam, = data["meshes"][hem["mesh"]]["primitives"]
+                            assert data["materials"][seam["material"]]["name"] == "Dust Road sandbag stitched hem"
                         for bag in bags:
                             part, = data["meshes"][bag["mesh"]]["primitives"]
                             assert data["accessors"][part["indices"]]["count"] > 36

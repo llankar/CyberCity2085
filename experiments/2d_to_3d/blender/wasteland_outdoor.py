@@ -379,6 +379,7 @@ class WastelandOutdoors:
         if dust_road:
             self.canvas = make_material("Dust Road stained canvas", (.105,.083,.054,1), 0,.96)
             self.canvas_faded = make_material("Dust Road faded canvas", (.154,.125,.082,1), 0,.95)
+            self.bag_seam = make_material("Dust Road sandbag stitched hem", (.065,.044,.023,1), 0,.96)
 
     @staticmethod
     def project_concrete_uv(mesh):
@@ -1095,6 +1096,12 @@ class WastelandOutdoors:
                         face.use_smooth = True
                     bag.rotation_euler.z = .07*(-1)**(index+layer)
                     bag.parent = group
+                    seam = box("Dust road sandbag hem",
+                               (bag.location.x,bag.location.y,bag.location.z-half_height*.27),
+                               (half_length*.97,half_breadth*.99,.012),
+                               self.bag_seam,.010)
+                    seam.rotation_euler.z = bag.rotation_euler.z
+                    seam.parent = group
         elif "sandbag" in name:
             for layer in range(2):
                 for offset in (-.31,0,.31):
