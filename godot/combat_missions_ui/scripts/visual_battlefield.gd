@@ -203,6 +203,9 @@ var _environment_uvs := PackedVector2Array()
 var _actor_models: Dictionary = {}
 var _actor_root := ""
 var _actor_scenes: Dictionary = {}
+var _occluders: Array[Dictionary] = []
+var _cutaway_camera := Vector3.INF
+var _cutaway_target := Vector3.INF
 
 
 func has_environment_model() -> bool:
@@ -229,6 +232,7 @@ func load_environment_model(path: String) -> bool:
 	_environment_view.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(_environment_view)
 	_environment_view.add_child(scene)
+	_register_environment_occluders(scene)
 	_actor_root = path.get_base_dir().get_base_dir().path_join("actors_3d")
 	top_down = false
 	var camera := Camera3D.new()
@@ -276,7 +280,7 @@ func _update_environment_uvs(camera: Camera3D) -> void:
 		_environment_uvs.append(camera.unproject_position(corner) / Vector2(_environment_view.size))
 
 
-func sync_environment_actors(tokens: Dictionary) -> void:
+func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 	if not has_environment_model():
 		return
 	for key in _actor_models.keys():
@@ -314,6 +318,39 @@ func sync_environment_actors(tokens: Dictionary) -> void:
 		_update_actor_clip(actor, action)
 	if not _actor_models.is_empty():
 		_environment_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	var active: Node3D = _actor_models.get(active_key, {}).get("model")
+	_update_environment_cutaway(active.position + Vector3.UP * .65 if active != null and active.visible else Vector3.INF)
+
+
+func _register_environment_occluders(scene: Node3D) -> void:
+	for node in scene.find_children("Occludable_*", "Node3D", true, false):
+		var group := node as Node3D
+		var bounds: Array[AABB] = []
+		for child in group.find_children("*", "MeshInstance3D", true, false):
+			var mesh := child as MeshInstance3D
+			if mesh.visible and mesh.mesh != null:
+				bounds.append(mesh.global_transform * mesh.get_aabb())
+		if group.visible and not bounds.is_empty():
+			_occluders.append({"group": group, "bounds": bounds})
+
+
+func _update_environment_cutaway(target: Vector3) -> void:
+	var camera := _environment_view.get_camera_3d()
+	if target == _cutaway_target and camera.position == _cutaway_camera:
+		return
+	_cutaway_target = target
+	_cutaway_camera = camera.position
+	var origin := Vector3.ZERO
+	if target != Vector3.INF:
+		origin = camera.project_ray_origin(camera.unproject_position(target))
+	for entry in _occluders:
+		var blocked := false
+		if target != Vector3.INF:
+			for bounds: AABB in entry.bounds:
+				if bounds.intersects_segment(origin, target) != null:
+					blocked = true
+					break
+		entry.group.visible = not blocked
 
 
 func _instantiate_actor_model(kind: String) -> Node3D:

@@ -250,7 +250,7 @@ func _process(delta: float) -> void:
 		return
 	elapsed_time += delta
 	if visual_mode and _battlefield.has_environment_model():
-		_battlefield.sync_environment_actors(_unit_tokens)
+		_battlefield.sync_environment_actors(_unit_tokens, "p%d" % active_player_index if turn_side == "player" else "")
 	if visual_mode and environment_depth_enabled and visual_quality>0 and not battle_ended:
 		_depth_occlusion_clock+=delta
 		if _depth_occlusion_clock>=.05:
