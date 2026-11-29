@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from library_placement import place
 from create_hardsurface_crate import box, make_material
 from interior_furniture import merge_fixture_meshes
+from service_wall_finish import build_survey_barrier
 
 phase = Path("E:/CyberCity2085-3d-lab/generated/phase2")
 output = phase / "residential317"
@@ -132,6 +133,23 @@ for identifier, (x1,y1,x2,y2), _, *variant in survey["fans"]:
 roof_material = bpy.data.materials["Original residential roof artwork"]
 texture = next(node for node in roof_material.node_tree.nodes if node.type == "TEX_IMAGE")
 texture.image = bpy.data.images.load(str(output / "roof.png"))
+for shell in list(bpy.context.scene.objects):
+    if shell.type != "MESH" or not shell.name.endswith(" shell") or not shell.parent:
+        continue
+    if shell.parent.name == "Occludable_tower_south_crates":
+        continue
+    roof_face = max(shell.data.polygons, key=lambda face: face.normal.z)
+    corners = [shell.matrix_world @ shell.data.vertices[index].co for index in roof_face.vertices]
+    outline = [(point.x, point.y) for point in corners]
+    if sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(outline, outline[1:]+outline[:1])) < 0:
+        outline.reverse()
+    height = max(point.z for point in corners)
+    coping = build_survey_barrier(
+        shell.parent.name.removeprefix("Occludable_") + " roof coping", outline, .12,
+        concrete, roof_material, (gw, gh), bottom=height-.01, top=height+.12, closed=True,
+    )
+    coping.parent = shell.parent
+    coping.matrix_parent_inverse = shell.parent.matrix_world.inverted()
 print("RESIDENTIAL317_ROOF_FANS", len(survey["fans"]))
 housing = make_material("Entry lamp housing", (.04,.05,.055,1), .6, .48)
 diffuser = make_material("Entry lamp warm diffuser", (.75,.39,.16,1), .1, .38, 1.4)

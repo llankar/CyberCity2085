@@ -64,7 +64,8 @@ def test_apartment_block_exports_street_fixtures_in_cutaway_groups():
     traces = json.loads((folder / "street_fixtures.json").read_text())["walls"]
     with (folder / "environment.glb").open("rb") as glb:
         size = struct.unpack("<4sIII4s", glb.read(20))[3]
-        nodes = json.loads(glb.read(size))["nodes"]
+        data = json.loads(glb.read(size))
+        nodes = data["nodes"]
     roots = {node["name"] for node in nodes if node.get("children")}
     assert len(traces) == 20
     assert {f"Occludable_{row['id']}" for row in traces} <= roots
@@ -83,6 +84,14 @@ def test_apartment_block_exports_street_fixtures_in_cutaway_groups():
                        for parent in nodes for index in parent.get("children", [])
                        if nodes[index]["name"].split(".")[0] in labels.values())
     assert exported == expected
+    coping = [node for node in nodes if node["name"].endswith(" roof coping")]
+    assert len(coping) == 12
+    assert all("crates" not in node["name"] for node in coping)
+    for node in coping:
+        top, = [part for part in data["meshes"][node["mesh"]]["primitives"]
+                if data["materials"][part["material"]]["name"] == "Original residential roof artwork"]
+        assert "TEXCOORD_0" in top["attributes"]
+        assert data["accessors"][top["indices"]]["count"] >= 24
     sills = {index for index, node in enumerate(nodes)
              if node["name"].startswith("Residential projected window sill")}
     building_children = {index for node in nodes if node["name"].startswith("Occludable_")
