@@ -372,6 +372,10 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                             if wall["name"].startswith("Dust road salvaged wall panel"):
                                 bounds = data["accessors"][crest["attributes"]["POSITION"]]
                                 assert bounds["max"][1] - bounds["min"][1] > .04
+                                sides, = [part for part in data["meshes"][wall["mesh"]]["primitives"]
+                                          if part != crest]
+                                sides_bounds = data["accessors"][sides["attributes"]["POSITION"]]
+                                assert sides_bounds["min"][1] < bounds["max"][1] - .28
             for identifier, asset, vehicle, fallback in (
                 ("wreck_se", "tanker", "tanker", "Convoy tanker vessel"),
                 ("wreck_south", "wreck", "stripped truck", "Wreck flatbed side rail"),

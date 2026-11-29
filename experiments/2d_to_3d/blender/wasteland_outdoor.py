@@ -472,9 +472,9 @@ class WastelandOutdoors:
                     crest = max(rail.data.polygons, key=lambda face: face.normal.z)
                     # Alternate which end has slumped into the masonry base.
                     end = -1 if i % 2 else 1
-                    for index in crest.vertices:
-                        vertex = rail.data.vertices[index]
+                    for vertex in rail.data.vertices:
                         if vertex.co.x * end > 0:
+                            # Lower the whole end while keeping the original plate thickness.
                             vertex.co.z -= .075
                     rail.rotation_euler.z = yaw
                     rail.parent = group
