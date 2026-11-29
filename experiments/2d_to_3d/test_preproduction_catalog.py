@@ -35,6 +35,24 @@ from catalogue_test_assets import catalogue_environment, has_mesh
 from interior_batch import INTERIORS, MAPS
 
 
+def test_exported_catalogue_models_are_self_contained():
+    from catalogue_test_assets import GODOT
+
+    entries = json.loads((GODOT / "preproduction_catalog.json").read_text())
+    models = {catalogue_environment(entry["map"]) for entry in entries}
+    if not any(model.is_file() for model in models):
+        pytest.skip("Build the experimental catalogue on E: first")
+    for model in sorted(models):
+        assert model.is_file(), model
+        with model.open("rb") as stream:
+            magic, version, length, size, kind = struct.unpack("<4sIII4s", stream.read(20))
+            assert (magic, version, length, kind) == (b"glTF", 2, model.stat().st_size, b"JSON"), model
+            data = json.loads(stream.read(size))
+        assert data.get("meshes"), model
+        for item in data.get("images", []) + data.get("buffers", []):
+            assert not item.get("uri") or item["uri"].startswith("data:"), (model, item["uri"])
+
+
 def test_selector_contains_a_preview_for_each_original_tactical_map():
     experiment = Path(__file__).resolve().parent
     godot = experiment / "godot"
