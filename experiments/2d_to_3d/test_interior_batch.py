@@ -358,7 +358,8 @@ def test_warehouse_racks_export_stock_under_each_rack_occluder():
     for forklift in forklifts:
         parts = [nodes[index]["name"] for index in forklift["children"]]
         assert sum(" fork" in part for part in parts) == 2
-        assert sum(" wheel" in part for part in parts) == 4
+        assert sum(part.split(".")[0].endswith(" wheel") for part in parts) == 4
+        assert sum(" wheel hub" in part for part in parts) == 4
     by_name = {node["name"]: node for node in nodes}
     for room, feature in (("east_office", " worktop"), ("east_stair", " nosing"), ("east_bay", " dock lip")):
         group = by_name[f"Occludable_{room}"]
@@ -566,7 +567,8 @@ def test_dockside_exports_all_surveyed_obstacle_groups():
         assert sum(part.endswith("guard post") or "guard post." in part for part in parts) == 4
         assert sum(" mast rail" in part for part in parts) == 2
         assert sum(" fork" in part for part in parts) == 2
-        assert sum(" wheel" in part for part in parts) == 4
+        assert sum(part.split(".")[0].endswith(" wheel") for part in parts) == 4
+        assert sum(" wheel hub" in part for part in parts) == 4
 
 
 def test_showcase_clinic_and_blacksite_cover_all_surveyed_fixtures():
