@@ -961,6 +961,24 @@ class WastelandOutdoors:
                 for mesh in place(textured_truck, group, (x,y,0),
                                   (length*.98,breadth*.97,2.25), yaw=heading, merge=True):
                     mesh.name = f"Convoy reconstructed {kind}"
+                    if name == "convoy_e":
+                        # Retain the lighter canvas visible on this truck in the map art.
+                        mesh.data = mesh.data.copy()
+                        data = mesh.data
+                        data.materials.append(self.surveyed_surface)
+                        uv = data.uv_layers.active
+                        forward = Vector((math.cos(heading), math.sin(heading), 0))
+                        origin = Vector((x, y, 0))
+                        normal_matrix = mesh.matrix_world.to_3x3()
+                        for face in data.polygons:
+                            center = mesh.matrix_world @ face.center
+                            normal = (normal_matrix @ face.normal).normalized()
+                            if (center-origin).dot(forward) <= length*.015 or center.z < mesh.dimensions.z*.64 or normal.z < .45:
+                                continue
+                            face.material_index = len(data.materials)-1
+                            for loop in face.loop_indices:
+                                point = mesh.matrix_world @ data.vertices[data.loops[loop].vertex_index].co
+                                uv.data[loop].uv = (point.x/self.gw+.5, point.y/self.gh+.5)
             else:
                 self.convoy_vehicle(group, name, x, y, length, breadth, yaw)
         elif self.flooded_square and name == "bus_west":

@@ -1129,6 +1129,10 @@ def test_convoy_crossing_has_distinct_cargo_trucks():
             kind = {"convoy_mw": "tanker", "convoy_me": "cargo truck"}.get(identifier, "canvas truck")
             assert truck["name"].startswith(f"Convoy reconstructed {kind}")
             surfaces = data["meshes"][truck["mesh"]]["primitives"]
+            source_canvas = [part for part in surfaces
+                             if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+            assert len(source_canvas) == (1 if identifier == "convoy_e" else 0)
+            assert all("TEXCOORD_0" in part["attributes"] for part in source_canvas)
             assert any("baseColorTexture" in data["materials"][part["material"]]["pbrMetallicRoughness"]
                        for part in surfaces)
             continue
