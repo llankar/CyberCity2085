@@ -323,6 +323,22 @@ def test_metro_column_and_stair_details_keep_independent_visibility():
             elif " rail" in node["name"]:
                 assert materials == {"Metro polished railhead"}
 
+def assert_level_service_wall_caps(data):
+    nodes = data["nodes"]
+    heights = []
+    for side in ("north", "south", "west", "east"):
+        group = next(node for node in nodes if node["name"] == f"Occludable_{side}_wall")
+        for index in group["children"]:
+            node = nodes[index]
+            cap, = [part for part in data["meshes"][node["mesh"]]["primitives"]
+                    if data["materials"][part["material"]]["name"] == "Original interior service wall artwork"]
+            assert "TEXCOORD_0" in cap["attributes"]
+            positions = data["accessors"][cap["attributes"]["POSITION"]]
+            heights.append(positions["max"][1] * node.get("scale", [1, 1, 1])[1]
+                           + node.get("translation", [0, 0, 0])[1])
+    assert max(heights) - min(heights) < 1e-4
+
+
 def test_warehouse_racks_export_stock_under_each_rack_occluder():
     import json
     from pathlib import Path
@@ -350,6 +366,7 @@ def test_warehouse_racks_export_stock_under_each_rack_occluder():
                               for side in ("min", "max"))
         return min(depths), max(depths)
 
+    assert_level_service_wall_caps(data)
     north = wall_depth_bounds("north", False)
     south = wall_depth_bounds("south", False)
     for side in ("west", "east"):
@@ -413,6 +430,7 @@ def test_substation_exports_all_surveyed_equipment_groups():
         data = json.loads(model.read(size))
         nodes = data["nodes"]
     survey_path = Path(__file__).resolve().parents[2] / "assets/maps/city_industrial_power_substation.wall-traces.json"
+    assert_level_service_wall_caps(data)
     surveyed = {f"Occludable_{row['id']}" for row in json.loads(survey_path.read_text())["walls"]}
     exported = {node["name"] for node in nodes if node["name"].startswith("Occludable_") and node.get("children")}
     assert surveyed == exported

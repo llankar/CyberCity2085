@@ -91,7 +91,8 @@ for row in survey["walls"]:
                             (span, thickness, 1.7), yaw=math.pi/2 if vertical else 0, merge=True)
             for module in modules:
                 fit_wall_footprint(module, center, (thickness, span) if vertical else (span, thickness))
-                project_wall_cap(module, coping, (gw, gh), rise=.009 if vertical else .018)
+                crown_height = max((module.matrix_world @ vertex.co).z for vertex in module.data.vertices)
+                project_wall_cap(module, coping, (gw, gh), rise=1.7-crown_height)
             wall_count += 1
     elif is_forklift:
         build_forklift(group, identifier, x, y, w, d, beam, steel)
