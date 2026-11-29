@@ -953,6 +953,10 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                     assert any(nodes[i]["name"].startswith("Flooded planter broken masonry")
                                for i in planter["children"])
         if name.endswith("_burned_market_block"):
+            cover = next(node for node in nodes if node["name"].startswith("Blue corrugated market cover"))
+            top, = [part for part in data["meshes"][cover["mesh"]]["primitives"]
+                    if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+            assert "TEXCOORD_0" in top["attributes"]
             for row in surveyed:
                 if row["id"].endswith("_ruin") or row["id"] == "ne_corner":
                     ruin = next(node for node in nodes if node["name"] == f"Occludable_{row['id']}")

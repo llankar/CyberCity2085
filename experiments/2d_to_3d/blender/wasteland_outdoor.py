@@ -2011,8 +2011,11 @@ class WastelandOutdoors:
                 runner.parent = tray
             return
         if name == "stall_se":
-            box("Blue corrugated market cover", (0,0,1.105),
-                (length*.31,width*.32,.031), self.blue_sheet).parent = group
+            cover = box("Blue corrugated market cover", (0,0,1.105),
+                        (length*.31,width*.32,.031), self.blue_sheet)
+            cover.parent = group
+            top = max(cover.data.polygons, key=lambda face: face.normal.z)
+            self.project_source_top(cover.data, top, x, y, yaw)
             for rib in range(-4, 5):
                 box("Corrugated cover rib", (rib*length*.065,0,1.144),
                     (.020,width*.32,.017), self.blue_sheet,.008).parent = group
