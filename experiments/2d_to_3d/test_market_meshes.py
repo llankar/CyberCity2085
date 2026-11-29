@@ -22,6 +22,15 @@ def test_exported_stalls_retain_independent_groups_and_materials(folder, map_nam
         assert chunk_type == b"JSON"
         document = json.loads(model.read(chunk_size))
     nodes = document["nodes"]
+    if map_name == "market325":
+        rims = [node for node in nodes if node["name"].split(".")[0].endswith(
+            ("roof rim", "roof perimeter"))]
+        assert rims
+        for rim in rims:
+            cap, = [part for part in document["meshes"][rim["mesh"]]["primitives"]
+                    if document["materials"][part["material"]]["name"]
+                    == "Original neon market wall top artwork"]
+            assert "TEXCOORD_0" in cap["attributes"]
     stalls = [node for node in nodes if node["name"].startswith(prefix) and "children" in node]
     assert stalls
     for stall in stalls:

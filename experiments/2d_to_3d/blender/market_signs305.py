@@ -8,6 +8,7 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).parent))
 from create_hardsurface_crate import box, make_material
+from service_wall_finish import project_wall_cap, wall_cap_material
 
 phase = Path("E:/CyberCity2085-3d-lab/generated/phase2")
 output = phase / "market325"
@@ -184,6 +185,11 @@ maps = Path(__file__).resolve().parents[3] / "assets/maps"
 map_name = "city_exterior_neon_market_alley"
 survey = json.loads((maps / f"{map_name}.wall-traces.json").read_text())
 gw, gh = json.loads((maps / f"{map_name}.walls.json").read_text())["grid"]
+coping = wall_cap_material(maps / f"{map_name}.png", "Original neon market wall top artwork")
+for rim in bpy.context.scene.objects:
+    if rim.type == "MESH" and rim.name.split(".")[0].endswith(("roof rim", "roof perimeter")):
+        rise = .009 if rim.dimensions.y > rim.dimensions.x else .018
+        project_wall_cap(rim, coping, (gw, gh), rise=rise)
 cw, ch = survey["canvas_size"]
 x1,y1,x2,y2 = next(row["rect"] for row in survey["walls"] if row["id"] == "west_awning")
 x,y = (x1+x2)*gw/(2*cw)-gw/2,gh/2-(y1+y2)*gh/(2*ch)
