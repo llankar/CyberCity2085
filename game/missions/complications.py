@@ -31,6 +31,15 @@ _TAG_HINTS: dict[str, str] = {
     "assault": "rapid_response",
 }
 
+_DISTRICT_FALLOUT = {
+    "signal_noise": {"media_heat": 1},
+    "street_detour": {"unrest": 1},
+    "watcher_drone": {"media_heat": 2},
+    "crowd_choke": {"unrest": 2},
+    "counterintel_ping": {"media_heat": 3},
+    "rapid_response": {"unrest": 2, "stability": -1},
+}
+
 
 def _pressure_bucket(district_pressure: int) -> str:
     if district_pressure >= 70:
@@ -48,7 +57,7 @@ def _to_complication(entry: dict[str, str], pressure_level: str) -> MissionCompl
         risk_threshold=1 if pressure_level == "low" else 2 if pressure_level == "medium" else 3,
         relation_impact="low",
         tags=[],
-        consequence=Consequence(),
+        consequence=Consequence(mechanical_effects=dict(_DISTRICT_FALLOUT[entry["key"]])),
     )
 
 
@@ -59,8 +68,7 @@ def select_complications(
 ) -> list[MissionComplication]:
     """Pure selector: pressure + mission tags -> 1..2 compact complications.
 
-    The output is intentionally lightweight (narrative flavor only) and never exceeds
-    two entries to preserve scope control and avoid hidden difficulty spikes.
+    Each entry has small district fallout. The result never exceeds two entries.
     """
     tags = [str(tag).strip().lower() for tag in (mission_tags or []) if str(tag).strip()]
     level = _pressure_bucket(max(0, int(district_pressure)))

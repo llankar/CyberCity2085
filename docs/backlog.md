@@ -938,3 +938,4 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] ARMORY-PARTIAL-LEDGER-RECOVERY - Preserve equipped gear when loading a partial inventory ledger.
 - [x] ARMORY-ASSIGNMENT-RESERVATIONS - Reserve copies consistently in Squad Ops and the dossier.
 - [x] MISSION-DISTRICT-COMPLICATION - Surface one district-driven complication alongside the procedural contract signature.
+- [x] MISSION-DISTRICT-FALLOUT - Give generated district complications persistent district consequences.

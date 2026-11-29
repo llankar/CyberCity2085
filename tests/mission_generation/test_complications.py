@@ -1,9 +1,28 @@
 import unittest
 
+from game.gamestate import GameState
+from game.mission_system import resolve_mission_outcome
+from game.mission_templates import MissionTemplate
 from game.missions.complications import select_complications
 
 
 class MissionComplicationsTest(unittest.TestCase):
+    def test_counterintel_complication_applies_heat_on_mission_return(self):
+        state = GameState()
+        state.district.media_heat = 30
+        complication = next(
+            item for item in select_complications(80, ["data"], seed=1)
+            if item.key == "mod_counterintel_ping"
+        )
+        mission = MissionTemplate(
+            id="district_fallout", title="Counterintel test", objective_text="Extract",
+            target_faction="Corp 37", district=state.district.name, district_pressure={},
+            starting_enemy_count=1, risk_level=3, possible_complications=[complication],
+        )
+
+        self.assertEqual(resolve_mission_outcome(state, mission, True), complication)
+        self.assertEqual(state.district.media_heat, 33)
+
     def test_selection_varies_by_pressure_bucket(self):
         low = select_complications(district_pressure=10, mission_tags=["stealth"], seed=1)
         high = select_complications(district_pressure=80, mission_tags=["stealth"], seed=1)
