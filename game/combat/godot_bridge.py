@@ -121,18 +121,37 @@ def _mission_payload(mission: MissionTemplate) -> dict[str, Any]:
     return payload
 
 
+def _installed_3d_map(root: Path, map_path: str) -> str | None:
+    try:
+        catalogue = json.loads((root / "maps_3d.json").read_text(encoding="utf-8"))
+        if not isinstance(catalogue, dict):
+            return None
+        model = catalogue.get(Path(map_path).stem)
+        if not isinstance(model, str) or not re.fullmatch(r"maps_3d/[a-z0-9_]+\.glb", model):
+            return None
+        if (root / model).is_file():
+            return model
+    except (OSError, ValueError):
+        pass
+    return None
+
+
 def _map_payload(mission: MissionTemplate) -> dict[str, Any]:
     map_entry = select_battle_map_entry(mission)
     if map_entry is None:
         return {}
     from game.map_geometry import load_map_geometry
-    return {
+    payload = {
         "key": map_entry.key,
         "label": map_entry.label,
         "path": map_entry.path,
         "environment": map_entry.environment,
         "geometry": load_map_geometry(map_entry.path),
     }
+    model = _installed_3d_map(Path.cwd(), map_entry.path)
+    if model is not None:
+        payload["model_3d"] = model
+    return payload
 
 
 def _agent_payload(character, deployment_bonuses: dict[str, int] | None = None) -> dict[str, Any]:

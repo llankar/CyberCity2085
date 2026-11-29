@@ -13,6 +13,7 @@ from unittest.mock import patch
 from game.character import Character
 from game.combat.godot_bridge import (
     GODOT_COMBAT_PROJECT_DIR,
+    _installed_3d_map,
     build_godot_combat_command,
     build_godot_combat_payload,
     find_godot_executable,
@@ -24,6 +25,20 @@ from game.gamestate import GameState
 from game.management.spec_ops_assets import ArmorRating, CombatRobot, WeaponHardpoint
 from game.mission_templates import MissionTemplate
 from game.ui.screens import settings_screen
+
+
+def test_installed_map_resolution_preserves_the_2d_fallback(tmp_path):
+    original = "assets/maps/warehouse_variant.png"
+    index = tmp_path / "maps_3d.json"
+    assert _installed_3d_map(tmp_path, original) is None
+    index.write_text("malformed", encoding="utf-8")
+    assert _installed_3d_map(tmp_path, original) is None
+    for model in ("maps_3d/../warehouse.glb", "maps_3d/warehouse.glb"):
+        index.write_text(json.dumps({"warehouse_variant": model}), encoding="utf-8")
+        assert _installed_3d_map(tmp_path, original) is None
+    (tmp_path / "maps_3d").mkdir()
+    (tmp_path / "maps_3d/warehouse.glb").touch()
+    assert _installed_3d_map(tmp_path, original) == "maps_3d/warehouse.glb"
 
 
 def _mission() -> MissionTemplate:
