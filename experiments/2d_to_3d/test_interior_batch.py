@@ -407,15 +407,50 @@ def assert_level_service_wall_caps(
     heights = []
     for wall in walls:
         group = next(node for node in nodes if node["name"] == f"Occludable_{wall}")
+        group_heights = []
         for index in group["children"]:
             node = nodes[index]
-            cap, = [part for part in data["meshes"][node["mesh"]]["primitives"]
-                    if data["materials"][part["material"]]["name"] == material]
-            assert "TEXCOORD_0" in cap["attributes"]
-            positions = data["accessors"][cap["attributes"]["POSITION"]]
-            heights.append(positions["max"][1] * node.get("scale", [1, 1, 1])[1]
-                           + node.get("translation", [0, 0, 0])[1])
+            if node["name"].startswith("Boarded opening recess"):
+                continue
+            for part in data["meshes"][node["mesh"]]["primitives"]:
+                if data["materials"][part["material"]]["name"] != material:
+                    continue
+                assert "TEXCOORD_0" in part["attributes"]
+                positions = data["accessors"][part["attributes"]["POSITION"]]
+                group_heights.append(positions["max"][1] * node.get("scale", [1, 1, 1])[1]
+                                     + node.get("translation", [0, 0, 0])[1])
+        assert group_heights, wall
+        heights.extend(group_heights)
     assert max(heights) - min(heights) < 1e-4
+
+
+def test_closed_modular_perimeters_have_level_textured_crowns():
+    import json
+    from pathlib import Path
+    import struct
+
+    import pytest
+
+    directory = Path("E:/CyberCity2085-3d-lab/generated/phase2/interiors")
+    if not directory.is_dir():
+        pytest.skip("Build the experimental interiors on E: first")
+    walls = {"west_wall", "east_wall", "north_wall", "south_wall"}
+    checked = 0
+    for manifest in directory.glob("*/fixtures.json"):
+        selected = json.loads(manifest.read_text())["selected"]
+        if not all(selected.get(wall) == "wall" for wall in walls):
+            continue
+        survey, _ = fixtures(manifest.parent.name)
+        if not walls <= {row["id"] for row in survey["walls"] if "rect" in row}:
+            continue
+        with manifest.with_name("environment.glb").open("rb") as model:
+            _, _, _, size, _ = struct.unpack("<4sIII4s", model.read(20))
+            data = json.loads(model.read(size))
+        material = next(item["name"] for item in data["materials"]
+                        if item["name"].endswith("wall top artwork"))
+        assert_level_service_wall_caps(data, sorted(walls), material)
+        checked += 1
+    assert checked >= 18
 
 
 def test_split_perimeters_have_level_textured_crowns_and_open_entrances():

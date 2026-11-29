@@ -325,13 +325,15 @@ def build(name):
         "city_interior_corporate_lobby", "cybercity_inner_07_corporate_lobby",
     }
     partition_meshes = []
-    split_wall_ids = {"west_wall", "east_wall", "north_wall", "south_wall_w", "south_wall_e"}
-    split_perimeter = {
+    closed_wall_ids = {"west_wall", "east_wall", "north_wall", "south_wall"}
+    split_wall_ids = (closed_wall_ids - {"south_wall"}) | {"south_wall_w", "south_wall_e"}
+    perimeter = {
         row["id"]: row["rect"] for row in survey["walls"]
-        if row["id"] in split_wall_ids and "rect" in row and selected.get(row["id"]) == "wall"
+        if row["id"] in closed_wall_ids | split_wall_ids
+        and "rect" in row and selected.get(row["id"]) == "wall"
     }
-    if split_perimeter.keys() != split_wall_ids:
-        split_perimeter.clear()
+    if perimeter.keys() not in (closed_wall_ids, split_wall_ids):
+        perimeter.clear()
     for row in survey["walls"] + manifest.get("decorative", []):
         identifier = row["id"]
         kind = selected.get(identifier, row.get("model"))
@@ -576,15 +578,15 @@ def build(name):
         else:
             xs,ys = zip(*row["polygon"])
             x1,y1,x2,y2 = min(xs),min(ys),max(xs),max(ys)
-        if identifier in split_perimeter:
+        if identifier in perimeter:
             if identifier in {"west_wall", "east_wall"}:
-                y1 = split_perimeter["north_wall"][3]
+                y1 = perimeter["north_wall"][3]
                 south = "south_wall_w" if identifier == "west_wall" else "south_wall_e"
-                y2 = split_perimeter[south][1]
-            if identifier in {"north_wall", "south_wall_w"}:
-                x1 = split_perimeter["west_wall"][0]
-            if identifier in {"north_wall", "south_wall_e"}:
-                x2 = split_perimeter["east_wall"][2]
+                y2 = (perimeter.get("south_wall") or perimeter[south])[1]
+            if identifier in {"north_wall", "south_wall", "south_wall_w"}:
+                x1 = perimeter["west_wall"][0]
+            if identifier in {"north_wall", "south_wall", "south_wall_e"}:
+                x2 = perimeter["east_wall"][2]
         w,d = (x2-x1)*gw/cw, (y2-y1)*gh/ch
         x,y = (x1+x2)*gw/(2*cw)-gw/2, gh/2-(y1+y2)*gh/(2*ch)
         vertical = d > w
@@ -1252,7 +1254,7 @@ def build(name):
                                 (span,breadth,1.7), yaw=yaw, merge=True)
                 for module in modules:
                     rise = .009 if vertical else .018
-                    if identifier in split_perimeter:
+                    if identifier in perimeter:
                         fit_wall_footprint(module, center, (breadth, span) if vertical else (span, breadth))
                         crown_height = max((module.matrix_world @ vertex.co).z for vertex in module.data.vertices)
                         rise = 1.7-crown_height
