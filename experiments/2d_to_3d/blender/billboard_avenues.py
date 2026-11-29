@@ -546,7 +546,8 @@ def build(name):
     holo_square = name == "city_district_holo_square"
     market_alley = name.endswith("_neon_market_alley")
     bridge_access = name.endswith("_bridge_access")
-    weathered_facades = civic or industrial or waterfront or holo_square or market_alley or freeway or flood_avenue or bridge_access or transit_interchange or name in ROOFTOPS or name.endswith(("_billboard_avenue", "_downtown_intersection"))
+    parking_garage = name == "city_exterior_parking_garage"
+    weathered_facades = civic or industrial or waterfront or holo_square or market_alley or freeway or flood_avenue or bridge_access or transit_interchange or parking_garage or name in ROOFTOPS or name.endswith(("_billboard_avenue", "_downtown_intersection"))
     facade_surface = textured_material(
         "Civic weathered concrete" if civic or holo_square or market_alley else "Industrial weathered concrete",
         out / "facade_concrete.png", .83
@@ -623,16 +624,15 @@ def build(name):
         if "points" in row:
             points = [(px*gw/cw-gw/2, gh/2-py*gh/ch) for px, py in row["points"]]
             steel_guardrail = freeway or (bridge_access and identifier.startswith("bridge_") and identifier.endswith("_rail"))
-            parking_guard = name == "city_exterior_parking_garage"
             group = None
-            if steel_guardrail or parking_guard or name in ROOFTOPS or name == "city_district_civic_center":
+            if steel_guardrail or parking_garage or name in ROOFTOPS or name == "city_district_civic_center":
                 group = bpy.data.objects.new("Occludable_" + identifier, None)
                 bpy.context.collection.objects.link(group)
-            if parking_guard or (
+            if parking_garage or (
                 name == "city_district_civic_center" and identifier.endswith("_barrier")
             ):
                 barrier = build_survey_barrier(identifier, points, row["width"]*gw/cw,
-                                               frame, roof, (gw, gh))
+                                               facade_surface if parking_garage else frame, roof, (gw, gh))
                 barrier.parent = group
                 continue
             if name in ROOFTOPS:

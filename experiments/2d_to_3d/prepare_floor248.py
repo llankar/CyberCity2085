@@ -243,7 +243,7 @@ def main():
     if (args.map in {"city_district_tech_market", "city_district_civic_center", "city_district_riot_square",
                      "city_district_holo_square"}
             or args.map.endswith(("_civic_plaza", "_industrial_district", "_freight_yard",
-                                  "_waterfront_docks", "_bridge_access", "_neon_market_alley", "_elevated_freeway", "_flood_prone_avenue", "_billboard_avenue", "_downtown_intersection", "_transit_interchange", "_rooftop_access", "_skybridge_spine"))):
+                                  "_waterfront_docks", "_bridge_access", "_neon_market_alley", "_elevated_freeway", "_flood_prone_avenue", "_billboard_avenue", "_downtown_intersection", "_transit_interchange", "_rooftop_access", "_skybridge_spine", "_parking_garage"))):
         with Image.open(LAB / "sources/environment169/concrete_wall_001/diff.jpg") as concrete:
             facade_grain = concrete.convert("L")
             if args.map.endswith(("_waterfront_docks", "_elevated_freeway", "_flood_prone_avenue",
