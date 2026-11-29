@@ -453,6 +453,7 @@ func _sync_display() -> void:
 		var currently_visible := _is_enemy_visible_to_player(j)
 		tok.update_data(u)
 		tok.set_active(false)
+		tok.has_overwatch = currently_visible and int(u.get("hp", 0)) > 0 and u.get("raider_overwatch", false)
 		tok.set_targeted(currently_visible and j == selected_target_index \
 						  and _action_type(selected_action) in ["FIRE", "MELEE", "PSI", "FIRE_AOE"] \
 						  and turn_side == "player")

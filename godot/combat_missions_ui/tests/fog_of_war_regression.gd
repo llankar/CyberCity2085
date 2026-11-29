@@ -225,6 +225,15 @@ func run() -> void:
 	mission.enemy_units[0].ap = 2
 	mission._enemy_act(0)
 	assert(mission.enemy_units[0].raider_overwatch and mission.enemy_units[0].ap == 0)
+	var guard_token = load("res://scripts/unit_visual.gd").new()
+	mission._unit_tokens["e0"] = guard_token
+	mission._sync_display()
+	assert(guard_token.has_overwatch and guard_token.visible, "A visible Raider advertises its armed reaction")
+	mission.player_units[0].position = Vector2i(30, 5)
+	mission._sync_display()
+	assert(not guard_token.has_overwatch and not guard_token.visible, "Fog hides the stance marker")
+	mission._unit_tokens.erase("e0")
+	guard_token.free()
 	mission.player_units[0].position = Vector2i(30, 5)
 	mission._trigger_raider_overwatch(0)
 	assert(mission.enemy_units[0].raider_overwatch, "Overwatch ignores hidden or out-of-range agents")
