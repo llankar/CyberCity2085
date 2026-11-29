@@ -2064,9 +2064,17 @@ func _raider_withdraw(enemy_index: int, threat: Vector2i, budget: int) -> int:
 	var occupied := _enemy_known_occupied_cells(enemy_index)
 	var best: Array[Vector2i] = []
 	var best_safety := int(_battlefield.has_low_cover_toward(origin, threat))
+	var allies: Array[Vector2i] = []
+	for index in range(enemy_units.size()):
+		var ally: Dictionary = enemy_units[index]
+		if index != enemy_index and str(ally.get("enemy_theme", "")).begins_with("raider") \
+				and int(ally.get("hp", 0)) > 0:
+			allies.append(_cell_position(ally))
+	var best_group_gap := _raider_group_gap(origin, allies)
 	for cell: Vector2i in _battlefield.reachable_cells(origin, budget, occupied):
 		var safety := 2 if not _battlefield.has_los(cell, threat, []) else int(_battlefield.has_low_cover_toward(cell, threat))
-		if safety <= best_safety:
+		var group_gap := _raider_group_gap(cell, allies)
+		if safety < best_safety or (safety == best_safety and group_gap >= best_group_gap):
 			continue
 		var route: Array[Vector2i] = _battlefield.find_path(origin, cell, occupied)
 		var clear_route := route.size() > 1
@@ -2077,6 +2085,7 @@ func _raider_withdraw(enemy_index: int, threat: Vector2i, budget: int) -> int:
 		if clear_route:
 			best = route
 			best_safety = safety
+			best_group_gap = group_gap
 	if best.is_empty():
 		return 0
 	enemy["position"] = best[-1]
@@ -2092,6 +2101,13 @@ func _raider_withdraw(enemy_index: int, threat: Vector2i, budget: int) -> int:
 			_visual_move_token(token_key, best, enemy)
 	_trigger_overwatch(enemy_index)
 	return best.size() - 1
+
+func _raider_group_gap(cell: Vector2i, allies: Array[Vector2i]) -> int:
+	var nearest := GRID_ROWS + GRID_COLS
+	for ally in allies:
+		var delta := ally - cell
+		nearest = mini(nearest, absi(delta.x) + absi(delta.y))
+	return maxi(0, nearest - 3)
 
 func _enemy_known_occupied_cells(enemy_index: int) -> Array[Vector2i]:
 	var occupied: Array[Vector2i] = []

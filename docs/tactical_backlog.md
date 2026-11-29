@@ -1644,3 +1644,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - GODOT-RAIDER-ISOLATION - DONE. Raiders favor isolated visible targets within attack range. Post-shot repositioning remains TODO.
 - GODOT-RAIDER-WITHDRAW - DONE for post-shot cover movement. Raider regrouping and setting overwatch remain TODO.
 - GODOT-RAIDER-WITHDRAW-SEQUENCE - DONE for native animation order. Rendered review remains pending.
+- GODOT-RAIDER-REGROUP - DONE for regrouping after a shot. Enemy overwatch remains TODO.
