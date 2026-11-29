@@ -390,6 +390,18 @@ def test_dockside_exports_all_surveyed_obstacle_groups():
                 or (row.get("kind") != "water" and row.get("collision") is not False)}
     exported = {node["name"] for node in nodes if node["name"].startswith("Occludable_") and node.get("children")}
     assert exported == expected
+    office_walls = [row["id"] for row in survey["walls"]
+                    if row["id"].startswith("office_")
+                    and (row["id"].endswith("_wall") or "_outer_" in row["id"])]
+    assert office_walls
+    by_name = {node["name"]: node for node in nodes}
+    for identifier in office_walls:
+        sections = by_name[f"Occludable_{identifier}"]["children"]
+        for index in sections:
+            parts = gltf["meshes"][nodes[index]["mesh"]]["primitives"]
+            crown, = [part for part in parts if gltf["materials"][part["material"]]["name"]
+                      == "Dockside source upper surfaces"]
+            assert "TEXCOORD_0" in crown["attributes"]
     def assert_source_top(node):
         surface, = [part for part in gltf["meshes"][node["mesh"]]["primitives"]
                     if gltf["materials"][part["material"]]["name"] == "Dockside source upper surfaces"]

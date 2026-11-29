@@ -9,6 +9,7 @@ import bpy
 
 sys.path.insert(0, str(Path(__file__).parent))
 from create_hardsurface_crate import box, make_material, texture_box_top
+from service_wall_finish import project_wall_cap
 from library_placement import place
 from shipping_container import build_container
 from loading_crane import build_crane
@@ -117,8 +118,11 @@ for row in survey["walls"]:
         sections = max(1, math.ceil(length/1.7))
         for index in range(sections):
             shift = ((index+.5)/sections-.5)*length
-            place(wall, group, (x if vertical else x+shift, y+shift if vertical else y, 0),
-                  (length/sections,thickness,1.5), yaw=math.pi/2 if vertical else 0, merge=True)
+            sections_placed = place(wall, group, (x if vertical else x+shift, y+shift if vertical else y, 0),
+                                    (length/sections,thickness,1.5),
+                                    yaw=math.pi/2 if vertical else 0, merge=True)
+            for section in sections_placed:
+                project_wall_cap(section, source_tops, (gw, gh), rise=.009 if vertical else .018)
     elif "_rack" in identifier:
         build_rack(group,x,y,width,depth,steel,beam)
         for z in (.42,1.20,1.98):
