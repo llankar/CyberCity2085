@@ -881,7 +881,7 @@ class WastelandOutdoors:
                     across = Vector((-forward.y, forward.x, 0))
                     origin = Vector((x, y, 0))
                     for side in (-1, 1):
-                        rail_center = origin - forward*bed_length*.14 + across*side*bed_width*.34
+                        rail_center = origin + forward*bed_length*.14 + across*side*bed_width*.34
                         rail = box("Highway cargo cage upper rail", (*rail_center.xy, 1.43),
                                    (bed_length*.25,.028,.029), self.steel, .006)
                         rail.rotation_euler.z = angle
@@ -892,7 +892,7 @@ class WastelandOutdoors:
                                           (.028,.026,.27), self.steel, .006)
                             upright.rotation_euler.z = angle
                             upright.parent = group
-                    for offset in (-.34, -.19, -.04, .08):
+                    for offset in (-.08, .04, .19, .34):
                         crossbar = origin + forward * bed_length * offset
                         tie = box("Highway cargo cage crossbar", (*crossbar.xy, 1.43),
                                   (.029, bed_width*.34, .027), self.steel, .006)
