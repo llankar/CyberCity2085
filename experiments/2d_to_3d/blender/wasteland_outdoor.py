@@ -986,9 +986,17 @@ class WastelandOutdoors:
             for layer, offsets in enumerate(((-.36,-.12,.12,.36), (-.25,0,.25))):
                 for index, offset in enumerate(offsets):
                     fabric = self.canvas_faded if (index+layer)%3 == 0 else self.canvas
+                    half_height = (.100, .110, .104)[(index+layer)%3]
+                    half_length = length * (.117, .112, .116)[(index+2*layer)%3]
+                    half_breadth = breadth * (.38-layer*.055)
                     bag = box("Dust road staggered sandbag",
-                              (length*offset,breadth*.035*(-1)**index,.108+layer*.165),
-                              (length*.117,breadth*(.38-layer*.055),.105), fabric,.078)
+                              (length*offset,breadth*.035*(-1)**index,half_height+layer*.165),
+                              (half_length,half_breadth,half_height), fabric,
+                              min(half_length,half_breadth,half_height)*.95)
+                    bag.modifiers["EdgeBevel"].segments = 5
+                    bpy.ops.object.modifier_apply(modifier="EdgeBevel")
+                    for face in bag.data.polygons:
+                        face.use_smooth = True
                     bag.rotation_euler.z = .07*(-1)**(index+layer)
                     bag.parent = group
         elif "sandbag" in name:
