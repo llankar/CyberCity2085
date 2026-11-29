@@ -1773,9 +1773,15 @@ def build(name):
             x = (left+right)*gw/(2*cw)-gw/2
             y = gh/2-(top+bottom)*gh/(2*ch)
             length, width = (right-left)*gw/cw, (bottom-top)*gh/ch
-            box("Freight wagon underframe", (x,y,.20),
-                (length*.48,width*.44,.09),rail_web,.018).parent = wagon
+            box("Freight wagon underframe", (x,y,.251),
+                (length*.48,width*.44,.039),rail_web,.018).parent = wagon
+            box("Freight wagon center sill", (x,y,.176),
+                (length*.44,width*.105,.044),rail_web,.012).parent = wagon
             for side in (-1,1):
+                box("Freight wagon side sill", (x,y+side*width*.40,.219),
+                    (length*.46,width*.034,.041),railhead,.012).parent = wagon
+                box("Freight wagon coupler", (x+side*length*.473,y,.192),
+                    (length*.027,width*.075,.032),rail_web,.009).parent = wagon
                 bogie_x = x+side*length*.29
                 box("Freight wagon bogie", (bogie_x,y,.134),
                     (length*.105,width*.29,.055),rail_web,.028).parent = wagon
