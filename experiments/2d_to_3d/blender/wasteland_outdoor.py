@@ -333,6 +333,8 @@ class WastelandOutdoors:
         if self.ruined_downtown or self.flooded_square or self.ruined_transit or self.cratered_waterfront:
             self.facade_blue = make_material("Faded blue enamel", (.035,.115,.147,1), .54,.78)
         self.dark = make_material("Weathered undercarriage", (.046,.039,.032,1), .4,.82)
+        if trainyard:
+            self.wagon_wheel = make_material("Trainyard worn wheel steel", (.16,.12,.085,1), .68,.63)
         if ruined_downtown or flooded_square:
             self.bus_tire = make_material("Bus worn tire rubber", (.012,.014,.015,1), 0,.94)
             self.bus_hub = make_material("Bus scuffed wheel hub", (.22,.19,.15,1), .63,.68)
@@ -2177,7 +2179,7 @@ class WastelandOutdoors:
                     )
                     wheel = bpy.context.object
                     wheel.name = "Wagon bogie wheel"
-                    wheel.data.materials.append(self.steel)
+                    wheel.data.materials.append(self.wagon_wheel)
                     wheel.parent = group
         if name in {"wagon_sw", "wagon_s", "north_tank"}:
             radius = min(width*.37,.54)
