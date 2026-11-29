@@ -1643,3 +1643,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - GODOT-STARVER-BITE-DAMAGE - DONE. Native bites apply the existing tactical damage multiplier.
 - GODOT-RAIDER-ISOLATION - DONE. Raiders favor isolated visible targets within attack range. Post-shot repositioning remains TODO.
 - GODOT-RAIDER-WITHDRAW - DONE for post-shot cover movement. Raider regrouping and setting overwatch remain TODO.
+- GODOT-RAIDER-WITHDRAW-SEQUENCE - DONE for native animation order. Rendered review remains pending.

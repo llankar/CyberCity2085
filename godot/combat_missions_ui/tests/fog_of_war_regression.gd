@@ -19,6 +19,20 @@ func _initialize() -> void:
 	call_deferred("run")
 
 func run() -> void:
+	var token = load("res://scripts/unit_visual.gd").new()
+	root.add_child(token)
+	var shot_positions: Array[Vector2] = []
+	var approach: Array[Vector2] = [Vector2(10, 0)]
+	var retreat: Array[Vector2] = [Vector2(20, 0)]
+	token.move_route(approach, {})
+	token.after_move(func(): shot_positions.append(token.position))
+	token.withdraw_route(retreat, {})
+	token._moving.custom_step(0.14)
+	assert(shot_positions == [Vector2(10, 0)], "Raider shoots once at the approach destination")
+	assert(token.position == Vector2(10, 0), "withdrawal waits for the shot")
+	token._moving.custom_step(1.0)
+	assert(token.position == Vector2(20, 0))
+	token.free()
 	var fog = preload("res://scripts/fog_of_war.gd")
 	var clear_los := func(_origin: Vector2i, _destination: Vector2i): return true
 	var blocked_los := func(origin: Vector2i, destination: Vector2i):

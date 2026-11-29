@@ -125,6 +125,25 @@ func move_route(points: Array[Vector2], updated_data: Dictionary) -> void:
 	unit_data = updated_data.duplicate()
 	if _moving: _moving.kill()
 	_moving = create_tween()
+	_append_route(points)
+
+
+func after_move(action: Callable) -> void:
+	if _moving and _moving.is_running():
+		_moving.tween_callback(action)
+	else:
+		action.call()
+
+
+func withdraw_route(points: Array[Vector2], updated_data: Dictionary) -> void:
+	unit_data = updated_data.duplicate()
+	if not _moving or not _moving.is_running():
+		_moving = create_tween()
+	_moving.tween_interval(0.25)
+	_append_route(points)
+
+
+func _append_route(points: Array[Vector2]) -> void:
 	for p: Vector2 in points:
 		_moving.tween_callback(_play_route_step.bind(p))
 		_moving.tween_property(self, "position", p, 0.13)

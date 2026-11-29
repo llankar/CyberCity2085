@@ -2053,12 +2053,12 @@ func _enemy_act(enemy_index: int) -> void:
 		_enemy_attack(enemy_index, ti, subtype)
 		ap -= 1
 		if raider and ap > 0:
-			ap -= _raider_withdraw(enemy_index, tp, ap, movement_route)
+			ap -= _raider_withdraw(enemy_index, tp, ap)
 
 	enemy["ap"] = ap
 	enemy_units[enemy_index] = enemy
 
-func _raider_withdraw(enemy_index: int, threat: Vector2i, budget: int, movement_route: Array[Vector2i]) -> int:
+func _raider_withdraw(enemy_index: int, threat: Vector2i, budget: int) -> int:
 	var enemy := enemy_units[enemy_index] as Dictionary
 	var origin := _cell_position(enemy)
 	var occupied := _enemy_known_occupied_cells(enemy_index)
@@ -2080,10 +2080,16 @@ func _raider_withdraw(enemy_index: int, threat: Vector2i, budget: int, movement_
 	if best.is_empty():
 		return 0
 	enemy["position"] = best[-1]
-	movement_route.append_array(best.slice(1))
 	var token_key := "e%d" % enemy_index
 	if _unit_tokens.has(token_key):
-		_visual_move_token(token_key, movement_route, enemy)
+		var token = _unit_tokens[token_key]
+		if token.has_method("withdraw_route"):
+			var points: Array[Vector2] = []
+			for step in best.slice(1):
+				points.append(_battlefield.cell_to_world(step))
+			token.withdraw_route(points, enemy)
+		else:
+			_visual_move_token(token_key, best, enemy)
 	_trigger_overwatch(enemy_index)
 	return best.size() - 1
 
@@ -2189,7 +2195,11 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String) -> void
 	var ekey := "e%d" % enemy_index
 	var pkey := "p%d" % target_index
 	if _unit_tokens.has(ekey) and _unit_tokens.has(pkey):
-		_visual_attack(ekey, pkey, "MELEE" if melee else ("PSI" if is_psi else "FIRE"))
+		var token = _unit_tokens[ekey]
+		if str(enemy.get("enemy_theme", "")).begins_with("raider") and token.has_method("after_move"):
+			token.after_move(_visual_attack.bind(ekey, pkey, "FIRE"))
+		else:
+			_visual_attack(ekey, pkey, "MELEE" if melee else ("PSI" if is_psi else "FIRE"))
 	var enemy_audio := "psi" if is_psi else ("fire_sniper" if subtype == "sniper" else ("fire_pistol" if subtype == "grunt" else "fire"))
 	CombatSignals.audio_event.emit("melee" if melee else enemy_audio)
 
@@ -2935,6 +2945,8 @@ func _visual_move_token(key: String, route: Array[Vector2i], data: Dictionary) -
 	tok.move_route(points,data)
 
 func _visual_attack(attacker_key: String, target_key: String, action_type: String, action_name: String = "") -> void:
+	if not _unit_tokens.has(attacker_key) or not _unit_tokens.has(target_key):
+		return
 	var attacker = _unit_tokens[attacker_key]
 	var target = _unit_tokens[target_key]
 	if not attacker.has_method("play_action"):
