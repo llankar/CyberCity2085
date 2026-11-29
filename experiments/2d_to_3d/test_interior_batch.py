@@ -1468,6 +1468,10 @@ def test_steel_partition_tops_export_with_textures():
             )
             assert "TEXCOORD_0" in top["attributes"]
             assert "baseColorTexture" in data["materials"][top["material"]]["pbrMetallicRoughness"]
+            if name.endswith("_apartment_block"):
+                plaster, = [data["materials"][part["material"]] for part in mesh["primitives"]
+                            if data["materials"][part["material"]]["name"] == "Residential worn plaster"]
+                assert "normalTexture" in plaster
 
             if name == "city_industrial_data_vault" and identifier.startswith("north_barrier_"):
                 group = nodes[f"Occludable_{identifier}"]

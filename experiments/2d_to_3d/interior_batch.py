@@ -332,7 +332,7 @@ def main():
                 [{"id": row["id"], "rect": row["rect"]} for row in decorative], separators=(",", ":")
             )]
         subprocess.run(floor_command, check=True)
-        if name.endswith(AGED_CONCRETE_INTERIORS):
+        if name.endswith((*AGED_CONCRETE_INTERIORS, "_apartment_block")):
             from PIL import Image, ImageEnhance
 
             with Image.open(wall_surface_source(name) / "diff.jpg") as source:

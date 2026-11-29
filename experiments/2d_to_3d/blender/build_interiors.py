@@ -261,18 +261,20 @@ def build(name):
     if looted_vault:
         steel = make_material("Vault oxidized steel", (.051,.045,.037,1), .46,.78)
         vault_marker = make_material("Vault red marker lens", (.48,.025,.012,1), .14,.48,.35)
-    concrete_partitions = name.endswith(AGED_CONCRETE_INTERIORS)
+    residential_partitions = name.endswith("_apartment_block")
+    concrete_partitions = residential_partitions or name.endswith(AGED_CONCRETE_INTERIORS)
     train_tunnel = name == "city_transit_train_tunnel"
     industrial_partitions = service_tunnel or data_vault or metro or train_tunnel
     if not collapsed_tunnel and not penthouse:
-        finish = "Wasteland" if concrete_partitions else "industrial" if industrial_partitions else "interior"
+        finish = "Wasteland" if concrete_partitions and not residential_partitions else "industrial" if industrial_partitions else "interior"
         wall_top = make_material(f"Original {finish} wall top artwork", (.15,.14,.12,1), 0,.93)
         artwork = wall_top.node_tree.nodes.new("ShaderNodeTexImage")
         artwork.image = bpy.data.images.load(str(MAPS / f"{name}.png"))
         wall_top.node_tree.links.new(artwork.outputs["Color"],
                                      wall_top.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
     if concrete_partitions:
-        aged_concrete = make_material("Wasteland aged concrete", (.28,.25,.21,1), 0,.88)
+        finish = "Residential worn plaster" if residential_partitions else "Wasteland aged concrete"
+        aged_concrete = make_material(finish, (.28,.25,.21,1), 0,.88)
         nodes = aged_concrete.node_tree.nodes
         links = aged_concrete.node_tree.links
         concrete = wall_surface_source(name)
