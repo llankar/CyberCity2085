@@ -488,13 +488,18 @@ class WastelandOutdoors:
                                   (length*.48,width*.42,height*.45), self.steel,.035)
                     crest = max(segment.data.polygons, key=lambda face: face.normal.z)
                     self.project_source_top(segment.data, crest, *midpoint, yaw)
-                    for offset, lift, material in ((-.28,.78,self.dark),(.04,.91,self.steel),(.33,.73,self.dark)):
+                    for offset, lift, drop, material in (
+                        (-.28,.85,.16,self.dark), (.04,1.02,-.17,self.steel), (.33,.85,.13,self.dark),
+                    ):
                         plate = box("Scavenger overlapping scrap plate",
                                     (midpoint[0]+offset*(bx-ax),midpoint[1]+offset*(by-ay),height*lift),
                                     (length*.145,width*.44,height*.13),material,.014)
                         plate.rotation_euler.z = yaw
                         plate.parent = group
                         top = max(plate.data.polygons, key=lambda face: face.normal.z)
+                        # Bent ends leave the underlying barricade and braces visible.
+                        for vertex in plate.data.vertices:
+                            vertex.co.z -= drop * height * vertex.co.x / (length*.145)
                         self.project_source_top(plate.data, top, plate.location.x, plate.location.y, yaw)
                     for offset in (-.36,.0,.36):
                         post = box("Scavenger barricade brace",

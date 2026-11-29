@@ -821,6 +821,9 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                         crest, = [item for item in data["meshes"][part["mesh"]]["primitives"]
                                   if data["materials"][item["material"]]["name"] == "Original rooftop artwork"]
                         assert "TEXCOORD_0" in crest["attributes"]
+                        if part["name"].startswith("Scavenger overlapping scrap plate"):
+                            bounds = data["accessors"][crest["attributes"]["POSITION"]]
+                            assert bounds["max"][1] - bounds["min"][1] > .08
         if name.endswith("_flooded_civic_square"):
             concrete = next(material for material in data["materials"]
                             if material["name"] == "Exposed concrete aggregate")
