@@ -438,6 +438,16 @@ class WastelandOutdoors:
             if self.ruined_transit:
                 self.transit_boundary(group, name, points, width)
                 return
+            if name in {"quay_west", "quay_east", "quay_crater_w"}:
+                # Recess intact footings under the coping and join the corners.
+                footing = build_survey_barrier(
+                    "Quay masonry footing", points, width*(.96 if name == "quay_crater_w" else .86),
+                    self.aggregate, self.surveyed_surface, (self.gw, self.gh), bottom=-.02, top=.28,
+                )
+                footing.parent = group
+                for (ax,ay),(bx,by) in zip(points, points[1:]):
+                    self.waterfront_quay_segment(group, name, ax, ay, bx, by, width)
+                return
             if self.dust_road:
                 base = build_survey_barrier("Dust road masonry base", points, width*.92,
                                             self.aggregate, self.surveyed_surface,
@@ -485,9 +495,6 @@ class WastelandOutdoors:
                         post.rotation_euler.z = yaw
                         post.parent = group
                         texture_box_top(post, self.surveyed_surface, self.gw, self.gh)
-                elif name in {"quay_west", "quay_east", "quay_crater_w"}:
-                    self.waterfront_quay_segment(group, name, ax, ay, bx, by, width)
-                    continue
                 elif self.irradiated_basin:
                     count = max(1, round(length/.62))
                     yaw = math.atan2(by-ay,bx-ax)
@@ -1331,14 +1338,6 @@ class WastelandOutdoors:
         yaw = math.atan2(by-ay,bx-ax)
         x, y = (ax+bx)/2, (ay+by)/2
         broken = name == "quay_crater_w"
-        # Recess the footing under the cap so their vertical faces cannot
-        # overlap at the same depth. Keep the surveyed outer edge at the cap.
-        footing_width = width*(.48 if broken else .43)
-        wall = self.concrete_box("Quay masonry footing", (x,y,.13),
-                                 (length/2,footing_width,.15))
-        wall.rotation_euler.z = yaw
-        wall.parent = group
-        texture_box_top(wall, self.surveyed_surface, self.gw, self.gh)
         if broken:
             for offset, tilt, elevation in ((-.30,.34,.32), (.03,-.26,.29), (.31,.49,.35)):
                 slab = self.concrete_box("Slumped crater quay block",

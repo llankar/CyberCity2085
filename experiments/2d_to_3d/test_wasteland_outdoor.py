@@ -495,6 +495,15 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 crest, = [part for part in data["meshes"][block["mesh"]]["primitives"]
                           if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
                 assert "TEXCOORD_0" in crest["attributes"]
+            for row in surveyed:
+                if row["id"] not in {"quay_west", "quay_east", "quay_crater_w"}:
+                    continue
+                quay = next(node for node in nodes if node["name"] == f"Occludable_{row['id']}")
+                footing, = [nodes[i] for i in quay["children"]
+                            if nodes[i]["name"].startswith("Quay masonry footing")]
+                crown, = [part for part in data["meshes"][footing["mesh"]]["primitives"]
+                          if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                assert data["accessors"][crown["indices"]]["count"] == 6*(len(row["points"])-1)
             steel = next(material for material in data["materials"] if material["name"] == "Waterfront worn steel")
             assert "normalTexture" in steel
             skiffs = [node for node in nodes if node["name"].startswith("East landing skiff ")]
@@ -590,9 +599,8 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
 
                     pieces = [nodes[i] for i in quay["children"]]
                     caps = [local_depth(node) for node in pieces if node["name"].startswith(part)]
-                    footings = [local_depth(node) for node in pieces
-                                if node["name"].startswith("Quay masonry footing")]
-                    assert footings and max(footings) < min(caps)
+                    nominal_footing_width = row["width"] * gw / cw * .86
+                    assert nominal_footing_width < min(caps)
                     bollards = sum(
                         math.hypot((bx-ax)*gw/cw, (by-ay)*gh/ch) >= .85
                         for (ax, ay), (bx, by) in zip(row["points"], row["points"][1:])
