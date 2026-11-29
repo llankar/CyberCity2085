@@ -264,6 +264,15 @@ def test_metro_column_and_stair_details_keep_independent_visibility():
         _, _, _, size, _ = struct.unpack("<4sIII4s", model.read(20))
         data = json.loads(model.read(size))
     nodes = data["nodes"]
+    # Each perimeter crown must keep the artwork across every turn in its trace.
+    for boundary in ("northwest", "northeast", "southwest", "southeast"):
+        wall, = [node for node in nodes if node["name"] == f"{boundary}_boundary"]
+        crown, = [part for part in data["meshes"][wall["mesh"]]["primitives"]
+                  if data["materials"][part["material"]]["name"] == "Original industrial wall top artwork"]
+        assert "TEXCOORD_0" in crown["attributes"]
+        positions = data["accessors"][crown["attributes"]["POSITION"]]
+        assert positions["min"][1] == positions["max"][1] == 1.5
+        assert data["accessors"][crown["indices"]]["count"] > 6
     columns = [node for node in nodes if node["name"].startswith("Occludable_column_")]
     assert len(columns) == 10
     fixtures_top = [node for node in nodes if node["name"].split(".")[0] in {
