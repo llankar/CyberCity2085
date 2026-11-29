@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from library_placement import place
 from create_hardsurface_crate import box, make_material
 from interior_furniture import build_rack
+from service_wall_finish import project_service_wall_caps
 
 phase = Path("E:/CyberCity2085-3d-lab/generated/phase2")
 output = phase / "factory330"
@@ -18,6 +19,10 @@ bpy.ops.wm.open_mainfile(filepath=str(phase / "factory278/environment.blend"))
 bpy.context.preferences.filepaths.save_version = 0
 repo = Path(__file__).resolve().parents[3]
 survey = json.loads((repo / "assets/maps/city_industrial_factory_floor.wall-traces.json").read_text())
+map_path = repo / "assets/maps/city_industrial_factory_floor"
+grid = json.loads(map_path.with_suffix(".walls.json").read_text())["grid"]
+project_service_wall_caps(bpy.context.scene.objects, map_path.with_suffix(".png"), grid,
+                          "Original factory wall top artwork")
 cw, ch = survey["canvas_size"]
 cargo = phase.parents[1] / "environment-library/assets/cargo_crate274/model.glb"
 ids = {"north_crates_far", "west_crates", "east_crates"}

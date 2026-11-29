@@ -348,6 +348,16 @@ def test_factory_console_and_shelf_groups_are_native_geometry():
     groups = {node["name"]: node for node in nodes if node.get("children")}
     roots = [nodes[index] for index in data["scenes"][data["scene"]]["nodes"]]
     assert sum(" retained pipe shoe" in node["name"] for node in roots) == 8
+    for side in ("west", "east", "north", "south_west", "south_east"):
+        wall = groups[f"Occludable_{side}_wall"]
+        crowns = [
+            part
+            for index in wall["children"]
+            if nodes[index]["name"].startswith("Wall269 framed panel")
+            for part in data["meshes"][nodes[index]["mesh"]]["primitives"]
+            if data["materials"][part["material"]]["name"] == "Original factory wall top artwork"
+        ]
+        assert crowns and all("TEXCOORD_0" in part["attributes"] for part in crowns)
     for identifier in ("west_console", "east_console", "mid_console", "north_left_shelf", "north_right_shelf"):
         group = groups[f"Occludable_{identifier}"]
         assert any("mesh" in nodes[index] for index in group["children"])
