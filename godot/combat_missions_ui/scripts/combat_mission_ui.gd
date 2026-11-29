@@ -880,8 +880,15 @@ func _gui_input(event: InputEvent) -> void:
 			KEY_HOME:
 				_frame_squad()
 				accept_event()
+			KEY_Q, KEY_E:
+				if visual_mode and _battlefield.has_environment_model():
+					_battlefield.rotate_environment(-1 if ke.keycode == KEY_Q else 1)
+					_resize_tokens()
+					_sync_display()
+					_frame_squad()
+					accept_event()
 			KEY_F11:
-				if visual_mode:
+				if visual_mode and not _battlefield.has_environment_model():
 					_battlefield.top_down = not _battlefield.top_down
 					_battlefield.resize(size*4.0)
 					_resize_tokens()

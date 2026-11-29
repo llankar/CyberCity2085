@@ -131,6 +131,22 @@ var _u_axis := Vector2.ZERO
 var _v_axis := Vector2.ZERO
 
 func _compute_rect() -> void:
+	if has_environment_model():
+		var width := maxf(300.0, viewport_size.x - LEFT_MARGIN * 2.0)
+		var bounds := Rect2(_environment_uvs[0], Vector2.ZERO)
+		for corner in _environment_uvs:
+			bounds = bounds.expand(corner)
+		var pixels := Vector2(_environment_view.size)
+		var scale_to_width := width / (bounds.size.x * pixels.x)
+		_u_axis = (_environment_uvs[1] - _environment_uvs[0]) * pixels * scale_to_width
+		_v_axis = (_environment_uvs[3] - _environment_uvs[0]) * pixels * scale_to_width
+		var origin := Vector2(LEFT_MARGIN, TOP_BAR_H + 8.0)
+		iso_origin = origin + (_environment_uvs[0] - bounds.position) * pixels * scale_to_width
+		source_rect = Rect2(origin, bounds.size * pixels * scale_to_width)
+		battlefield_rect = source_rect
+		iso_tw = _u_axis.length() / GRID_COLS * .5
+		iso_th = iso_tw * .5
+		return
 	if top_down:
 		var width := maxf(300.0,viewport_size.x-LEFT_MARGIN*2.0)
 		var ratio := float(map_texture.get_height())/float(map_texture.get_width()) if map_texture!=null else 9.0/16.0
@@ -163,6 +179,10 @@ func cell_to_world(cell: Vector2i) -> Vector2:
 	return uv_to_world((Vector2(cell)+Vector2(.5,.5))/Vector2(GRID_COLS,GRID_ROWS))
 
 func world_to_cell(point: Vector2) -> Vector2i:
+	if has_environment_model():
+		var uv := Transform2D(_u_axis, _v_axis, iso_origin).affine_inverse() * point
+		return Vector2i(clampi(floori(uv.x * GRID_COLS), 0, GRID_COLS - 1),
+			clampi(floori(uv.y * GRID_ROWS), 0, GRID_ROWS - 1))
 	var local:=point-iso_origin
 	if top_down:
 		return Vector2i(clampi(floori(local.x/_u_axis.x*GRID_COLS),0,GRID_COLS-1),clampi(floori(local.y/_v_axis.y*GRID_ROWS),0,GRID_ROWS-1))
@@ -171,7 +191,7 @@ func world_to_cell(point: Vector2) -> Vector2i:
 	return Vector2i(clampi(floori(column),0,GRID_COLS-1),clampi(floori(row),0,GRID_ROWS-1))
 
 func _iso_corners(cell: Vector2i) -> PackedVector2Array:
-	if top_down:
+	if top_down or has_environment_model():
 		var uv := Vector2(cell)/Vector2(GRID_COLS,GRID_ROWS)
 		var step := Vector2.ONE/Vector2(GRID_COLS,GRID_ROWS)
 		return PackedVector2Array([uv_to_world(uv),uv_to_world(uv+Vector2(step.x,0)),uv_to_world(uv+step),uv_to_world(uv+Vector2(0,step.y))])
@@ -218,15 +238,7 @@ func load_environment_model(path: String) -> bool:
 	camera.size = 52.0
 	camera.look_at(Vector3.ZERO)
 	camera.make_current()
-	# Sample the projected ground rectangle so elevated objects gain depth
-	# while ground positions still match the existing tactical grid.
-	var half_width := GRID_COLS * .5
-	var half_depth := GRID_ROWS * .5
-	for corner in [
-		Vector3(-half_width, 0, -half_depth), Vector3(half_width, 0, -half_depth),
-		Vector3(half_width, 0, half_depth), Vector3(-half_width, 0, half_depth),
-	]:
-		_environment_uvs.append(camera.unproject_position(corner) / Vector2(_environment_view.size))
+	_update_environment_uvs(camera)
 	var sky_light := WorldEnvironment.new()
 	sky_light.environment = Environment.new()
 	sky_light.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
@@ -238,6 +250,30 @@ func load_environment_model(path: String) -> bool:
 	sun.shadow_enabled = true
 	_environment_view.add_child(sun)
 	return true
+
+
+func rotate_environment(steps: int) -> void:
+	var camera := _environment_view.get_camera_3d()
+	camera.position = camera.position.rotated(Vector3.UP, steps * PI * .5)
+	camera.look_at(Vector3.ZERO)
+	_update_environment_uvs(camera)
+	_compute_rect()
+	if _actor_models.is_empty():
+		_environment_view.render_target_update_mode = SubViewport.UPDATE_ONCE
+	queue_redraw()
+
+
+func _update_environment_uvs(camera: Camera3D) -> void:
+	_environment_uvs.clear()
+	# Sample the projected ground rectangle so elevated objects gain depth
+	# while ground positions still match the existing tactical grid.
+	var half_width := GRID_COLS * .5
+	var half_depth := GRID_ROWS * .5
+	for corner in [
+		Vector3(-half_width, 0, -half_depth), Vector3(half_width, 0, -half_depth),
+		Vector3(half_width, 0, half_depth), Vector3(-half_width, 0, half_depth),
+	]:
+		_environment_uvs.append(camera.unproject_position(corner) / Vector2(_environment_view.size))
 
 
 func sync_environment_actors(tokens: Dictionary) -> void:
