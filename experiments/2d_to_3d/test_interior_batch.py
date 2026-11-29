@@ -424,7 +424,7 @@ def assert_level_service_wall_caps(
     assert max(heights) - min(heights) < 1e-4
 
 
-def test_closed_and_north_split_modular_perimeters_have_level_textured_crowns():
+def test_modular_perimeters_have_level_textured_crowns():
     import json
     from pathlib import Path
     import struct
@@ -440,6 +440,8 @@ def test_closed_and_north_split_modular_perimeters_have_level_textured_crowns():
         "cybercity_inner_04_medical_clinic", "cybercity_inner_07_corporate_lobby",
         "cybercity_inner_12_maintenance_tunnel",
     }
+    double_split = {"west_wall", "east_wall", "north_wall_w", "north_wall_e",
+                    "south_wall_w", "south_wall_e"}
     checked = 0
     for manifest in directory.glob("*/fixtures.json"):
         selected = json.loads(manifest.read_text())["selected"]
@@ -447,6 +449,9 @@ def test_closed_and_north_split_modular_perimeters_have_level_textured_crowns():
         if manifest.parent.name in north_split_maps:
             walls = base_walls | {name for name, kind in selected.items()
                                   if name.startswith("north_wall_") and kind == "wall"}
+        if all(selected.get(wall) == "wall" for wall in double_split):
+            walls = double_split | {wall for wall in ("north_wall_c", "south_wall_c")
+                                    if selected.get(wall) == "wall"}
         if not all(selected.get(wall) == "wall" for wall in walls):
             continue
         survey, _ = fixtures(manifest.parent.name)
@@ -456,10 +461,11 @@ def test_closed_and_north_split_modular_perimeters_have_level_textured_crowns():
             _, _, _, size, _ = struct.unpack("<4sIII4s", model.read(20))
             data = json.loads(model.read(size))
         material = next(item["name"] for item in data["materials"]
-                        if item["name"].endswith("wall top artwork"))
+                        if item["name"].endswith("wall top artwork")
+                        or item["name"] == "Original penthouse worktop artwork")
         assert_level_service_wall_caps(data, sorted(walls), material)
         checked += 1
-    assert checked >= 23
+    assert checked >= 35
 
 
 def test_split_perimeters_have_level_textured_crowns_and_open_entrances():

@@ -330,7 +330,11 @@ def build(name):
     north_split_ids = (closed_wall_ids - {"north_wall"}) | {"north_wall_w", "north_wall_e"}
     north_split_layouts = (north_split_ids, north_split_ids | {"north_wall_c"},
                            north_split_ids | {"north_wall_mid"})
-    layouts = (closed_wall_ids, split_wall_ids)
+    double_split_ids = {"west_wall", "east_wall", "north_wall_w", "north_wall_e",
+                        "south_wall_w", "south_wall_e"}
+    layouts = (closed_wall_ids, split_wall_ids, double_split_ids,
+               double_split_ids | {"north_wall_c"},
+               double_split_ids | {"north_wall_c", "south_wall_c"})
     if not collapsed_tunnel and not concrete_partitions:
         layouts += north_split_layouts
     perimeter = {
