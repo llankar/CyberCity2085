@@ -931,6 +931,8 @@ class WastelandOutdoors:
                                              (w*.095,d*.085,.07))
                 fragment.rotation_euler.z = dx
                 fragment.parent = group
+                if self.surveyed_surface is not None:
+                    texture_box_top(fragment, self.surveyed_surface, self.gw, self.gh)
         elif self.ruined_transit and name in {"bench_n", "bench_s"}:
             rear = 1 if name == "bench_n" else -1
             for side in (-1,1):
@@ -2077,6 +2079,8 @@ class WastelandOutdoors:
                                          (width*.082,depth*.074,.10))
             fragment.rotation_euler.z = angle
             fragment.parent = group
+            if self.surveyed_surface is not None:
+                texture_box_top(fragment, self.surveyed_surface, self.gw, self.gh)
         equipment = (
             ("Workshop service cabinet", "industrial_service267/model.glb", 130, 28, 43, 35, .65),
             ("Workshop parts crate", "cargo_crate274/model.glb", 201, 28, 29, 24, .43),

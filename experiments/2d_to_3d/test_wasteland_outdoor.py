@@ -593,6 +593,7 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 "Station perimeter coping", "Station ruin fractured pier", "Station ruin rear wall",
                 "Station planter rim", "Station planter bed", "Station column concrete core",
                 "Station ruin foundation", "Station ruin slipped slab",
+                "Station planter rubble",
             ))]
             assert masonry
             edges = [node for node in nodes if node["name"].startswith("Station platform track edge")]
@@ -1174,11 +1175,11 @@ def test_trainyard_wagon_geometry_varies_by_reference_type(variant):
     for identifier, fragments in (("northwest_ruin", 3), ("northeast_ruin", 2)):
         parts = [nodes[index]["name"] for index in groups[f"Occludable_{identifier}"]]
         assert sum(part.startswith("Workshop rear wall with fractured crest") for part in parts) == 1
-        wall_names = ("Workshop rear wall with fractured crest", "Workshop return wall",
+        wall_names = ("Workshop rear wall with fractured crest", "Workshop return wall", "Fallen workshop masonry",
                       "Broken workshop frontage")
         walls = [nodes[index] for index in groups[f"Occludable_{identifier}"]
                  if nodes[index]["name"].startswith(wall_names)]
-        assert len(walls) == fragments + 3
+        assert len(walls) == fragments + 5
         for wall in walls:
             crest, = [part for part in data["meshes"][wall["mesh"]]["primitives"]
                       if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
