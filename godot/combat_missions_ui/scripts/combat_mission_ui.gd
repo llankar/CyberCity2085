@@ -150,6 +150,7 @@ var ipc_pipe_path  : String = ""   # Unix pipe path for IPC signal to Python
 # ─── Camera / zoom / pan ──────────────────────────────────────────────────────
 const _ZOOM_MIN        := 0.10
 const _ZOOM_MAX        := 3.0
+const _NATIVE_3D_CLOSE_TILE_WIDTH := 152.0
 const _REFERENCE_TILE_WIDTH := 280.0
 const BASE_VISION_RANGE := 15
 const _DRAG_THRESHOLD  := 8.0   # pixels moved before a click becomes a pan
@@ -1248,6 +1249,13 @@ func _overview_zoom() -> float:
 	return clampf(target/tile_width,_ZOOM_MIN,_ZOOM_MAX)
 
 func _close_zoom() -> float:
+	if visual_mode and _battlefield.has_environment_model():
+		# Match the reference framing by projected tile width, including after rotation.
+		var corners := _battlefield._iso_corners(Vector2i.ZERO) as PackedVector2Array
+		var bounds := Rect2(corners[0], Vector2.ZERO)
+		for corner in corners:
+			bounds = bounds.expand(corner)
+		return clampf(_NATIVE_3D_CLOSE_TILE_WIDTH / maxf(1.0, bounds.size.x), _ZOOM_MIN, _ZOOM_MAX)
 	return minf(_ZOOM_MAX,_overview_zoom()*(3.0 if _battlefield.top_down else 1.65)) if visual_mode else _overview_zoom()
 
 func _frame_squad() -> void:
