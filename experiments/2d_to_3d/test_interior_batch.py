@@ -250,6 +250,53 @@ def test_train_tunnel_exports_edge_to_edge_rails_and_two_sleeper_beds():
         assert min(p["min"][0] for p in positions) <= -19.99
         assert max(p["max"][0] for p in positions) >= 19.99
 
+def test_subway_platform_wall_crowns_stop_at_both_track_exits():
+    import json
+    from pathlib import Path
+    import struct
+
+    import pytest
+
+    path = Path("E:/CyberCity2085-3d-lab/generated/phase2/metro293/environment.glb")
+    if not path.is_file():
+        pytest.skip("Build the experimental Subway Platform on E: first")
+    with path.open("rb") as model:
+        _, _, _, size, _ = struct.unpack("<4sIII4s", model.read(20))
+        data = json.loads(model.read(size))
+        binary_size, _ = struct.unpack("<I4s", model.read(8))
+        binary = model.read(binary_size)
+    nodes = data["nodes"]
+    # The track bed spans source rows 236–304 on the 540 px, 28-cell map.
+    track_min, track_max = [(row / 540 - .5) * 28 for row in (236, 304)]
+    for side in ("west", "east"):
+        group, = [node for node in nodes if node["name"] == f"Occludable_{side}_wall"]
+        flanks = set()
+        for index in group["children"]:
+            node = nodes[index]
+            if "mesh" not in node:
+                continue
+            for part in data["meshes"][node["mesh"]]["primitives"]:
+                positions = data["accessors"][part["attributes"]["POSITION"]]
+                view = data["bufferViews"][positions["bufferView"]]
+                offset = view.get("byteOffset", 0) + positions.get("byteOffset", 0)
+                stride = view.get("byteStride", 12)
+                depths = [struct.unpack_from("<f", binary, offset + vertex * stride + 8)[0]
+                          for vertex in range(positions["count"])]
+                assert all(depth <= track_min or depth >= track_max for depth in depths)
+                indices = data["accessors"][part["indices"]]
+                view = data["bufferViews"][indices["bufferView"]]
+                offset = view.get("byteOffset", 0) + indices.get("byteOffset", 0)
+                code = {5121: "B", 5123: "H", 5125: "I"}[indices["componentType"]]
+                corners = struct.unpack_from(f"<{indices['count']}{code}", binary, offset)
+                for start in range(0, len(corners), 3):
+                    triangle = [depths[corner] for corner in corners[start:start+3]]
+                    assert max(triangle) <= track_min or min(triangle) >= track_max
+                if data["materials"][part["material"]]["name"] == "Original subway wall top artwork":
+                    assert "TEXCOORD_0" in part["attributes"]
+                    flanks.update(depth <= track_min for depth in depths)
+        assert flanks == {True, False}
+
+
 def test_metro_column_and_stair_details_keep_independent_visibility():
     import json
     from pathlib import Path
