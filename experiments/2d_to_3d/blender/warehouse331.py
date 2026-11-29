@@ -10,6 +10,7 @@ import bpy
 sys.path.insert(0, str(Path(__file__).parent))
 from create_hardsurface_crate import box, make_material
 from library_placement import place
+from service_wall_finish import project_wall_cap, wall_cap_material
 from interior_furniture import build_rack
 from industrial_forklift import build_forklift
 from shipping_container import build_container
@@ -27,6 +28,7 @@ library = lab / "environment-library/assets"
 cargo = library / "cargo_crate274/model.glb"
 wall = library / "service_wall269_factory/model.glb"
 bpy.ops.wm.read_factory_settings(use_empty=True)
+coping = wall_cap_material(source.with_suffix(".png"), "Original interior service wall artwork")
 bpy.context.preferences.filepaths.save_version = 0
 steel = make_material("Warehouse rack steel", (.075,.11,.15,1), .65,.48)
 beam = make_material("Warehouse rack safety beam", (.52,.17,.028,1), .45,.48)
@@ -64,8 +66,10 @@ for row in survey["walls"]:
         span = length/count
         for index in range(count):
             offset = (index+.5)*span-length/2
-            place(wall, group, (x if vertical else x+offset, y+offset if vertical else y, 0),
-                  (span, thickness, 1.7), yaw=math.pi/2 if vertical else 0)
+            modules = place(wall, group, (x if vertical else x+offset, y+offset if vertical else y, 0),
+                            (span, thickness, 1.7), yaw=math.pi/2 if vertical else 0, merge=True)
+            for module in modules:
+                project_wall_cap(module, coping, (gw, gh), rise=.009 if vertical else .018)
             wall_count += 1
     elif is_forklift:
         build_forklift(group, identifier, x, y, w, d, beam, steel)

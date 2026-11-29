@@ -2,6 +2,24 @@ from catalogue_test_assets import catalogue_environment, has_mesh
 from interior_batch import AGED_CONCRETE_INTERIORS, INTERIORS, fixtures
 
 
+def test_standalone_interiors_export_service_wall_caps():
+    import json
+    import struct
+
+    for map_name in ("city_industrial_warehouse_floor", "city_industrial_power_substation"):
+        with catalogue_environment(map_name).open("rb") as model:
+            size = struct.unpack("<4sIII4s", model.read(20))[3]
+            data = json.loads(model.read(size))
+        modules = [node for node in data["nodes"]
+                   if " model" in node["name"] and "wall" in node["name"] and "mesh" in node]
+        assert modules, map_name
+        for module in modules:
+            crown, = [part for part in data["meshes"][module["mesh"]]["primitives"]
+                      if data["materials"][part["material"]]["name"]
+                      == "Original interior service wall artwork"]
+            assert "TEXCOORD_0" in crown["attributes"]
+
+
 def test_modular_perimeter_wall_coping_has_a_textured_clearance():
     import json
     import struct

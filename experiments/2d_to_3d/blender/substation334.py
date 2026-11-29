@@ -11,6 +11,7 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).parent))
 from create_hardsurface_crate import box, make_material, texture_box_top
 from library_placement import place
+from service_wall_finish import project_wall_cap, wall_cap_material
 
 started = time.perf_counter()
 root = Path(__file__).resolve().parents[3]
@@ -25,6 +26,7 @@ library = lab / "environment-library/assets"
 transformer = library / "industrial_generator265/model.glb"
 wall = library / "service_wall269_factory/model.glb"
 bpy.ops.wm.read_factory_settings(use_empty=True)
+coping = wall_cap_material(source.with_suffix(".png"), "Original interior service wall artwork")
 bpy.context.preferences.filepaths.save_version = 0
 service = library / "industrial_service267/model.glb"
 steel = make_material("Substation switchgear casing", (.055,.09,.11,1), .65,.56)
@@ -85,8 +87,10 @@ for row in survey["walls"]:
         span = length/count
         for index in range(count):
             offset = (index+.5)*span-length/2
-            place(wall, group, (x if vertical else x+offset, y+offset if vertical else y, 0),
-                  (span, thickness, 1.7), yaw=math.pi/2 if vertical else 0)
+            modules = place(wall, group, (x if vertical else x+offset, y+offset if vertical else y, 0),
+                            (span, thickness, 1.7), yaw=math.pi/2 if vertical else 0, merge=True)
+            for module in modules:
+                project_wall_cap(module, coping, (gw, gh), rise=.009 if vertical else .018)
             wall_count += 1
     elif identifier.endswith("_transformer"):
         # This low deck stays visible through cutaways of the equipment above it.

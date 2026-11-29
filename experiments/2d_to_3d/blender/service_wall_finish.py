@@ -5,14 +5,17 @@ from mathutils import Vector
 from create_hardsurface_crate import make_material
 
 
-def project_service_wall_caps(objects, artwork_path, grid, material_name):
-    gw, gh = grid
+def wall_cap_material(artwork_path, material_name):
     coping = make_material(material_name, (.08, .10, .12, 1), .35, .75)
     texture = coping.node_tree.nodes.new("ShaderNodeTexImage")
     texture.image = bpy.data.images.load(str(artwork_path))
     shader = coping.node_tree.nodes.get("Principled BSDF")
     coping.node_tree.links.new(texture.outputs["Color"], shader.inputs["Base Color"])
+    return coping
 
+
+def project_service_wall_caps(objects, artwork_path, grid, material_name):
+    coping = wall_cap_material(artwork_path, material_name)
     for wall in objects:
         if not wall.name.startswith("Wall269 framed panel") or wall.parent is None:
             continue
@@ -20,7 +23,7 @@ def project_service_wall_caps(objects, artwork_path, grid, material_name):
             continue
         # Separate coincident surfaces and resolve corners between wall runs.
         rise = .018 if any(side in wall.parent.name for side in ("north", "south")) else .009
-        project_wall_cap(wall, coping, (gw, gh), rise=rise)
+        project_wall_cap(wall, coping, grid, rise=rise)
 
 
 def project_wall_cap(wall, coping, grid, *, rise):
