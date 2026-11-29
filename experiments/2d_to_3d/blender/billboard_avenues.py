@@ -630,7 +630,14 @@ def build(name):
             wasteland.add(row)
             continue
         if "points" in row:
-            points = [(px*gw/cw-gw/2, gh/2-py*gh/ch) for px, py in row["points"]]
+            trace_points = list(row["points"])
+            if freeway and len(deck_rails) == 2 and identifier in {"ramp_outer_w", "ramp_outer_e"}:
+                # Match the end of the guard to the adjusted feeder deck outline.
+                west = identifier.endswith("_w")
+                end = -1 if west else 0
+                rail = "highway_south_rail" if west else "highway_north_rail"
+                trace_points[end] = (trace_points[end][0], deck_rails[rail])
+            points = [(px*gw/cw-gw/2, gh/2-py*gh/ch) for px, py in trace_points]
             steel_guardrail = freeway or (bridge_access and identifier.startswith("bridge_") and identifier.endswith("_rail"))
             group = None
             if steel_guardrail or parking_garage or name in ROOFTOPS or name == "city_district_civic_center":

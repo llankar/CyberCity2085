@@ -633,9 +633,19 @@ def test_freeway_rails_follow_survey_segments(variant):
         identifier = trace["id"]
         parts = [nodes[index] for index in roots[f"Occludable_{identifier}"]]
         beam, = [node for node in parts if " steel beam" in node["name"]]
-        points = trace["points"]
+        points = list(trace["points"])
+        if identifier in {"ramp_outer_w", "ramp_outer_e"}:
+            west = identifier.endswith("_w")
+            end = -1 if west else 0
+            boundary = "highway_south_rail" if west else "highway_north_rail"
+            row = next(row for row in survey["walls"] if row["id"] == boundary)
+            points[end] = (points[end][0], row["points"][0][1])
         posts = [node for node in parts if " post" in node["name"]]
         assert len(posts) >= len(points)
+        if identifier in {"ramp_outer_w", "ramp_outer_e"}:
+            x, y = points[end]
+            expected = (x*gw/cw-gw/2, .276, y*gh/ch-gh/2)
+            assert any(post["translation"] == pytest.approx(expected) for post in posts)
         for post in posts:
             top, = [part for part in data["meshes"][post["mesh"]]["primitives"]
                     if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
