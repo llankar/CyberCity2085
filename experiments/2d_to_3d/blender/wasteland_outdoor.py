@@ -720,6 +720,10 @@ class WastelandOutdoors:
                 mesh.polygons[1].material_index = 3
                 self.project_source_top(mesh, mesh.polygons[1], 0, 0, 0)
             if broken_deck:
+                if self.overpass:
+                    # The pitched camera can expose the soffit and lower fracture faces.
+                    for face in list(mesh.polygons)[:2+n]:
+                        face.material_index = 1
                 textured_top = self.surveyed_surface is not None
                 if textured_top:
                     mesh.materials.append(self.surveyed_surface)
