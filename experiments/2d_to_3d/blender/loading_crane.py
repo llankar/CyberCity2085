@@ -8,7 +8,7 @@ from create_hardsurface_crate import box
 
 def build_crane(group, x, y, width, depth, steel, beam, *, height, outreach=2.65,
                 basin_depth=0, submerged_feet=(), compact_footings=False, lattice_jib=False,
-                jib_yaw=0.0, project_footing_top=None):
+                jib_yaw=0.0, project_footing_top=None, footing_finish=None):
     parts = []
     def member(label, position, dimensions, material):
         parts.append(box(label, position, dimensions, material, .018))
@@ -22,12 +22,15 @@ def build_crane(group, x, y, width, depth, steel, beam, *, height, outreach=2.65
         foot_y = y+side*depth*.32
         if side in submerged_feet:
             member("Crane basin foundation", (x,foot_y,-basin_depth/2),
-                   (width*.32,depth*.11,basin_depth/2), steel)
+                   (width*.32,depth*.11,basin_depth/2), footing_finish or steel)
         member("Crane footing", (x,y+side*depth*.32,.12),
                (min(width*.41,.36),min(depth*.14,.44),.12) if compact_footings
-               else (width*.41,depth*.14,.12), steel)
+               else (width*.41,depth*.14,.12), footing_finish or steel)
         if project_footing_top is not None:
             project_footing_top(parts[-1])
+        if footing_finish is not None:
+            member("Crane steel anchor plate", (x,foot_y,.246),
+                   (min(width*.35,.24),min(depth*.12,.26),.016), steel)
         member("Crane portal leg", (x,y+side*depth*.32,height*.5),
                (.13,.15,height*.5), beam)
     member("Crane portal beam", (x,y,height), (.16,depth*.44,.14), beam)

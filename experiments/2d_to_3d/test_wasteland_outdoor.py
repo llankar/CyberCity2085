@@ -128,6 +128,7 @@ def test_waterfront_quays_export_lattice_cranes(map_name, expected_cranes):
     for crane in cranes:
         primitives = gltf["meshes"][crane["mesh"]]["primitives"]
         assert sum(gltf["accessors"][part["indices"]]["count"] for part in primitives) >= 540
+        assert any(gltf["materials"][part["material"]] == concrete for part in primitives)
         tops, = [part for part in primitives
                  if gltf["materials"][part["material"]]["name"] == "Original rooftop artwork"]
         assert gltf["accessors"][tops["indices"]]["count"] == 12

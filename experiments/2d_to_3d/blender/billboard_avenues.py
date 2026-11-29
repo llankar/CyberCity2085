@@ -1117,7 +1117,8 @@ def build(name):
                         lattice_jib=waterfront or name == "city_transit_freight_yard",
                         jib_yaw=jib_yaw if waterfront else 0.0,
                         project_footing_top=(lambda footing: texture_box_top(footing, roof, gw, gh))
-                        if waterfront else None)
+                        if waterfront else None,
+                        footing_finish=facade_surface if waterfront else None)
             continue
         if "container" in identifier or "cargo" in identifier:
             vertical = d > w
