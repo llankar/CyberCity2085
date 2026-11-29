@@ -4,11 +4,16 @@ param(
     [string]$InnoCompiler,
     [string]$ScratchRoot,
     [switch]$SkipTests,
-    [switch]$SkipInstaller
+    [switch]$SkipInstaller,
+    [switch]$Skip3DMaps
 )
 
 $ErrorActionPreference = "Stop"
 $ProjectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+if (-not $Skip3DMaps -and -not $ScratchRoot) {
+    $ScratchRoot = "E:\CyberCity2085-builds"
+    New-Item -Path $ScratchRoot -ItemType Directory -Force | Out-Null
+}
 $BuildOutput = [System.IO.Path]::GetFullPath((Join-Path $ProjectRoot $OutputDirectory))
 $WorkPath = Join-Path $ProjectRoot "build/windows-candidate"
 if ($ScratchRoot) {
@@ -53,6 +58,16 @@ try {
     $ErrorActionPreference = $PreviousErrorActionPreference
 }
 if ($PyInstallerExitCode -ne 0) { throw "Windows packaging failed." }
+
+$Distribution = Join-Path $BuildOutput "CyberCity2085"
+if (-not $Skip3DMaps) {
+    $MapStage = Join-Path $RunRoot "portable-3d-maps"
+    python (Join-Path $ProjectRoot "experiments/2d_to_3d/portable_catalogue.py") --stage $MapStage
+    if ($LASTEXITCODE -ne 0) { throw "3D catalogue staging failed." }
+    Move-Item -LiteralPath (Join-Path $MapStage "maps_3d") -Destination $Distribution
+    Move-Item -LiteralPath (Join-Path $MapStage "maps_3d.json") -Destination $Distribution
+    Remove-Item -LiteralPath $MapStage
+}
 
 $Executable = Join-Path $BuildOutput "CyberCity2085\CyberCity2085.exe"
 $SmokeReport = Join-Path $BuildOutput "packaged-smoke.json"

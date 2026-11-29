@@ -64,6 +64,9 @@ def test_release_spec_bundles_required_runtime_directories():
 def test_windows_build_creates_a_single_autonomous_installer_by_default():
     script = (ROOT / "tools/build_windows.ps1").read_text(encoding="utf-8")
     installer = (ROOT / "installer/CyberCity2085.iss").read_text(encoding="utf-8")
+    assert "[switch]$Skip3DMaps" in script
+    assert script.index('portable_catalogue.py') < script.index('$SmokeProcess =')
+    assert 'Join-Path $MapStage "maps_3d.json") -Destination $Distribution' in script
     assert "CyberCity2085-Setup.exe" in script
     assert "Inno Setup 6 is required" in script
     assert "recursesubdirs createallsubdirs" in installer
