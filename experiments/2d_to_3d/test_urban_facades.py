@@ -128,6 +128,10 @@ def test_urban_parapets_have_source_textured_caps(map_name):
 @pytest.mark.parametrize(("map_name", "crop"), [
     ("cybercity_street_06_downtown_intersection", (.25, .12, .30, .18)),
     ("city_district_tech_market", (.05, .10, .11, .17)),
+    ("city_exterior_corporate_plaza", (.04, .08, .10, .18)),
+    ("city_exterior_parking_garage", (.20, .11, .24, .15)),
+    ("city_exterior_billboard_avenue", (.29, .07, .38, .14)),
+    ("cybercity_street_15_billboard_avenue", (.04, .07, .09, .15)),
 ])
 def test_cutaway_floor_has_neutral_detail_inside_a_building_footprint(map_name, crop):
     from PIL import Image, ImageChops, ImageFilter, ImageStat

@@ -466,9 +466,16 @@ def main():
             "North moored cargo vessel": (264, 444, 322, 604),
             "South moored cargo vessel": (270, 860, 330, 1030),
         })
-    if args.map.endswith("_downtown_intersection") or args.map == "city_district_tech_market":
+    foundation_prefixes = {
+        "city_district_tech_market": ("building_",),
+        "city_exterior_corporate_plaza": ("west_tower_", "east_tower_"),
+        "city_exterior_parking_garage": ("north_roof_", "south_roof_"),
+    }.get(args.map, ())
+    block_foundations = args.map.endswith(("_downtown_intersection", "_billboard_avenue"))
+    if foundation_prefixes or block_foundations:
         foundations = [row for row in survey["walls"]
-                       if row["id"].endswith("_block") or row["id"].startswith("building_")]
+                       if row["id"].startswith(foundation_prefixes)
+                       or (block_foundations and row["id"].endswith("_block"))]
         if foundations:
             _, foundation_mask = prepare(original, {**survey, "walls": foundations})
             foundation_mask &= mask
