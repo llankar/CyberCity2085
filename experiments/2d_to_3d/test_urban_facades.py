@@ -84,6 +84,9 @@ def test_exterior_barriers_have_source_textured_tops(map_name, identifiers):
                     and node["name"].split(".")[0] == identifier]
         assert len(segments) == 1
         for segment in segments:
+            if map_name == "city_exterior_parking_garage" and identifier.endswith("_guard"):
+                group, = [node for node in data["nodes"] if node["name"] == f"Occludable_{identifier}"]
+                assert [data["nodes"][index] for index in group["children"]] == [segment]
             top, = [part for part in data["meshes"][segment["mesh"]]["primitives"]
                     if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
             assert "TEXCOORD_0" in top["attributes"]

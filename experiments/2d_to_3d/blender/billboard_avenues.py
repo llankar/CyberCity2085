@@ -623,11 +623,12 @@ def build(name):
         if "points" in row:
             points = [(px*gw/cw-gw/2, gh/2-py*gh/ch) for px, py in row["points"]]
             steel_guardrail = freeway or (bridge_access and identifier.startswith("bridge_") and identifier.endswith("_rail"))
+            parking_guard = name == "city_exterior_parking_garage"
             group = None
-            if steel_guardrail or name in ROOFTOPS or name == "city_district_civic_center":
+            if steel_guardrail or parking_guard or name in ROOFTOPS or name == "city_district_civic_center":
                 group = bpy.data.objects.new("Occludable_" + identifier, None)
                 bpy.context.collection.objects.link(group)
-            if name == "city_exterior_parking_garage" or (
+            if parking_guard or (
                 name == "city_district_civic_center" and identifier.endswith("_barrier")
             ):
                 barrier = build_survey_barrier(identifier, points, row["width"]*gw/cw,
