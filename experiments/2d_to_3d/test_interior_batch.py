@@ -418,23 +418,42 @@ def assert_level_service_wall_caps(
     assert max(heights) - min(heights) < 1e-4
 
 
-def test_blacksite_perimeter_has_level_textured_crowns():
+def test_split_perimeters_have_level_textured_crowns_and_open_entrances():
     import json
     from pathlib import Path
     import struct
 
     import pytest
 
-    path = Path("E:/CyberCity2085-3d-lab/generated/phase2/interiors/city_interior_blacksite_lab/environment.glb")
-    if not path.is_file():
-        pytest.skip("Build the experimental Blacksite Lab on E: first")
-    with path.open("rb") as model:
-        _, _, _, size, _ = struct.unpack("<4sIII4s", model.read(20))
-        data = json.loads(model.read(size))
-    assert_level_service_wall_caps(
-        data, ("north_wall", "south_wall_w", "south_wall_e", "west_wall", "east_wall"),
-        "Original interior wall top artwork",
-    )
+    for name in ("city_interior_blacksite_lab", "city_interior_control_center",
+                 "cybercity_inner_06_blacksite_lab", "cybercity_inner_14_detention_block"):
+        path = Path("E:/CyberCity2085-3d-lab/generated/phase2/interiors") / name / "environment.glb"
+        if not path.is_file():
+            pytest.skip(f"Build {name} on E: first")
+        with path.open("rb") as model:
+            _, _, _, size, _ = struct.unpack("<4sIII4s", model.read(20))
+            data = json.loads(model.read(size))
+        assert_level_service_wall_caps(
+            data, ("north_wall", "south_wall_w", "south_wall_e", "west_wall", "east_wall"),
+            "Original interior wall top artwork",
+        )
+        survey, _ = fixtures(name)
+        canvas_width = survey["canvas_size"][0]
+        grid_path = Path(__file__).resolve().parents[2] / "assets/maps" / f"{name}.walls.json"
+        grid_width = json.loads(grid_path.read_text())["grid"][0]
+        nodes = data["nodes"]
+        for side, bound, rect_index, extreme in (("w", "max", 2, max), ("e", "min", 0, min)):
+            wall_id = f"south_wall_{side}"
+            rect = next(row["rect"] for row in survey["walls"] if row["id"] == wall_id)
+            group = next(node for node in nodes if node["name"] == f"Occludable_{wall_id}")
+            edges = []
+            for index in group["children"]:
+                node = nodes[index]
+                for part in data["meshes"][node["mesh"]]["primitives"]:
+                    position = data["accessors"][part["attributes"]["POSITION"]]
+                    edges.append(position[bound][0] * node.get("scale", [1, 1, 1])[0]
+                                 + node.get("translation", [0, 0, 0])[0])
+            assert extreme(edges) == pytest.approx((rect[rect_index] / canvas_width - .5) * grid_width, abs=1e-4)
 
 
 def test_warehouse_racks_export_stock_under_each_rack_occluder():
