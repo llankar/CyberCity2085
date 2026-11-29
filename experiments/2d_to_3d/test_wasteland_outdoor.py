@@ -457,6 +457,14 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                                     if data["materials"][item["material"]]["name"] == "Original rooftop artwork"]
                             assert "TEXCOORD_0" in top["attributes"]
         if name.endswith("_irradiated_basin"):
+            drums = [node for node in nodes if node["name"].startswith("Basin waste drum shell")]
+            assert len(drums) == 3*sum("barrel" in row["id"] for row in surveyed)
+            assert sum(node["name"].startswith("Basin waste drum reinforcing hoop")
+                       for node in nodes) == 2*len(drums)
+            for drum in drums:
+                lid, = [part for part in data["meshes"][drum["mesh"]]["primitives"]
+                        if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                assert "TEXCOORD_0" in lid["attributes"]
             wall_names = ("Basin retaining masonry", "Basin surviving bank wall",
                           "Basin broken return wall", "Basin displaced bank coping")
             walls = [node for node in nodes if node["name"].startswith(wall_names)]

@@ -1153,22 +1153,24 @@ class WastelandOutdoors:
         elif "barrel" in name:
             for offset in (-.31,0,.31):
                 radius = min(breadth*.37,length*.145,.30)
-                bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=radius, depth=.56,
-                    location=(x+(0 if vertical else offset*w),y+(offset*d if vertical else 0),.28))
+                height = .56 + offset*.25 if self.irradiated_basin else .56
+                bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=radius, depth=height,
+                    location=(x+(0 if vertical else offset*w),y+(offset*d if vertical else 0),height/2))
                 barrel = bpy.context.object
                 barrel.data.materials.append(self.steel)
                 barrel.parent = group
-                if self.salt_flat:
-                    barrel.name = "Salt flat drum shell"
+                if self.salt_flat or self.irradiated_basin:
+                    drum_label = "Salt flat drum" if self.salt_flat else "Basin waste drum"
+                    barrel.name = drum_label + " shell"
                     texture_box_top(barrel, self.surveyed_surface, self.gw, self.gh)
-                    for elevation in (.16,.40):
+                    for elevation in (height*2/7,height*5/7):
                         bpy.ops.mesh.primitive_torus_add(
                             major_segments=12, minor_segments=6, major_radius=radius,
                             minor_radius=radius*.08,
                             location=(barrel.location.x,barrel.location.y,elevation),
                         )
                         hoop = bpy.context.object
-                        hoop.name = "Salt flat drum reinforcing hoop"
+                        hoop.name = drum_label + " reinforcing hoop"
                         hoop.data.materials.append(self.dark)
                         hoop.parent = group
         elif self.dust_road and "sandbag" in name:
