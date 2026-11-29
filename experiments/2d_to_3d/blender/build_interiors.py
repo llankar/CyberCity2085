@@ -167,6 +167,8 @@ def build(name):
         pipe_steel = make_material("Tunnel aged conduit steel", (.039,.048,.052,1), .56,.76)
     checkpoint = name == "city_industrial_security_checkpoint"
     residential_partitions = name.endswith("_apartment_block")
+    if residential_partitions:
+        apartment_fabric = make_material("Apartment worn brown upholstery", (.18,.083,.046,1), 0,.91)
     illustrated_family = next((family for applies, family in (
         (cafe, "cafe"), (blacksite, "Blacksite"), (apartment_shelter, "shelter"),
         (ruined_clinic, "ruined clinic"), (looted_vault, "vault"), (bunker, "bunker"),
@@ -1061,6 +1063,8 @@ def build(name):
             fabric = salvaged_seat_fabric if abandoned_shelter else upholstery
             if corporate_lobby:
                 fabric = lobby_seat_fabric
+            elif residential_partitions:
+                fabric = apartment_fabric
             box(identifier+" frame", (x,y,.18), (w*.47,d*.46,.16), frame_finish).parent = group
             seat = box(identifier+" cushions", (x,y,.37), (w*.43,d*.39,.088), fabric)
             seat.parent = group
