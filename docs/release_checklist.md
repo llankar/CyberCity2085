@@ -2,7 +2,16 @@
 
 Date: November 13, 2026
 
-## Current Windows candidate · ec1e3ebd
+## Current verified installation · bf8bae18
+
+- [x] Inno Setup installed the candidate into the isolated QA directory on E:.
+- [x] The installed executable passed its startup smoke, including save roundtrip and the packaged catalogue check for 122 map records.
+- [x] The frozen distribution ran Grid 7 with native 3D combat and the reference maximum zoom. Its 3D checks used the frozen distribution before installation.
+- [ ] The next candidate, `1b3bc1ca`, includes the reference starting zoom, checkpoint camera restoration and deployment loadout fixes. Frozen Grid 7 starting zoom passed. Installation verification is pending.
+
+Keep Setup and all seven BIN files together in `E:/CyberCity2085-builds/cybercity-build-9547606bd0644fecaefea174daf3b2aa/dist/installer`. The installation log and smoke report are in `E:/CyberCity2085-builds/verify-bf8bae18`.
+
+## Previous verified installation · ec1e3ebd
 
 - [x] 88 targeted source tests passed. Campaign progression was excluded.
 - [x] Standalone build, silent installation, installed startup, save roundtrip and bundled Godot startup passed.
