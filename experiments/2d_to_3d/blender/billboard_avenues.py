@@ -904,7 +904,11 @@ def build(name):
             continue
         if identifier.endswith(("_lift", "_plant", "_box", "_boxes", "_dish", "_antenna")):
             height = 1.8 if identifier.endswith(("_lift","_antenna")) else .87
-            box(identifier+" housing", (x,y,height/2), (w*.46,d*.46,height/2), wall).parent = group
+            housing = box(identifier+" housing", (x,y,height/2), (w*.46,d*.46,height/2),
+                          facade_surface if name in ROOFTOPS else wall)
+            housing.parent = group
+            if name in ROOFTOPS:
+                texture_box_top(housing, roof, gw, gh)
             box(identifier+" access panel", (x,y-d*.47,height*.57),
                 (w*.31,.03,height*.17), frame).parent = group
             if identifier.endswith(("_dish", "_antenna")):

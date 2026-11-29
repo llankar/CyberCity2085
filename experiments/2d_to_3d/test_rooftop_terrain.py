@@ -93,6 +93,15 @@ def test_native_export_preserves_terrain_levels(map_name):
         assert "baseColorTexture" in concrete["pbrMetallicRoughness"]
         assert "normalTexture" in concrete
         coping = nodes["Rooftop retaining wall coping"]
+        housings = [nodes[f"{name.removeprefix('Occludable_')} housing"] for name in nodes
+                    if name.startswith("Occludable_") and name.endswith(
+                        ("_lift", "_plant", "_box", "_boxes", "_dish", "_antenna"))]
+        assert housings
+        for housing in housings:
+            finishes = {data["materials"][part["material"]]["name"]: part["attributes"]
+                        for part in data["meshes"][housing["mesh"]]["primitives"]}
+            assert "TEXCOORD_0" in finishes["Original rooftop artwork"]
+            assert "TEXCOORD_0" in finishes["Industrial weathered concrete"]
         parts = data["meshes"][coping["mesh"]]["primitives"]
         bounds = [data["accessors"][part["attributes"]["POSITION"]] for part in parts]
         assert min(bound["min"][1] for bound in bounds) == pytest.approx(-.037)
