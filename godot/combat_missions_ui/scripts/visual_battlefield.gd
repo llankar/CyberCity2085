@@ -305,7 +305,8 @@ func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 			_actor_models[key] = {"token": token, "model": model}
 		var actor: Node3D = _actor_models[key].model
 		# The isometric axes are not orthogonal, so use the full affine inverse.
-		var uv := Transform2D(_u_axis, _v_axis, iso_origin).affine_inverse() * Vector2(token.position)
+		var inverse := Transform2D(_u_axis, _v_axis, iso_origin).affine_inverse()
+		var uv := inverse * Vector2(token.position)
 		var target := Vector3(uv.x * GRID_COLS - GRID_COLS * .5, 0,
 			uv.y * GRID_ROWS - GRID_ROWS * .5)
 		var motion := target - actor.position
@@ -313,9 +314,13 @@ func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 			actor.rotation.y = atan2(motion.x, motion.z)
 		actor.position = target
 		actor.set_meta("placed", true)
-		actor.visible = token.visible and int(token.unit_data.get("hp", 1)) > 0
-		var action := "move" if motion.length_squared() > .0001 else str(token.clip)
-		_update_actor_clip(actor, action)
+		actor.visible = token.visible and (int(token.unit_data.get("hp", 1)) > 0 or token.model_action == "death")
+		if actor.get_meta("action_sequence", -1) != token.model_action_sequence:
+			actor.set_meta("action_sequence", token.model_action_sequence)
+			var direction := inverse.basis_xform(Vector2(token.model_action_direction))
+			if direction.length_squared() > .000001:
+				actor.rotation.y = atan2(direction.x * GRID_COLS, direction.y * GRID_ROWS)
+			_update_actor_clip(actor, token.model_action, true)
 	if not _actor_models.is_empty():
 		_environment_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	var active: Node3D = _actor_models.get(active_key, {}).get("model")
@@ -382,22 +387,24 @@ func _instantiate_actor_model(kind: String) -> Node3D:
 	return actor
 
 
-func _update_actor_clip(actor: Node3D, action: String) -> void:
+func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void:
 	var player := actor.get_meta("animation_player", null) as AnimationPlayer
-	if player == null or actor.get_meta("last_action", "") == action:
+	if player == null or (not restart and actor.get_meta("last_action", "") == action):
 		return
 	actor.set_meta("last_action", action)
 	var patterns: Array = {
 		"idle": ["idle", "hard stand", "rotor_spin"],
 		"move": ["walk"], "fire": ["shootstudy", "pistol_attack"],
 		"melee": ["melee", "attack"], "psi": ["psicast"], "aid": ["medicalaid"],
-		"cover": ["coverstudy", "crouch"], "hit": ["hit"],
+		"cover": ["coverstudy", "crouch"], "hit": ["hit"], "death": ["death"],
 	}.get(action, [])
 	for pattern: String in patterns + ["idle", "hard stand", "rotor_spin"]:
 		for clip_name in player.get_animation_list():
 			if pattern in clip_name.to_lower():
 				var looped := pattern in ["idle", "hard stand", "rotor_spin", "walk"]
 				player.get_animation(clip_name).loop_mode = Animation.LOOP_LINEAR if looped else Animation.LOOP_NONE
+				if restart and not looped:
+					player.stop()
 				player.play(clip_name)
 				return
 

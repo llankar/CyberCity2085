@@ -13,6 +13,9 @@ var _shadow_material: ShaderMaterial
 var terrain_scale := 1.0
 var visual_quality := 2
 var model_body_visible := true
+var model_action := "idle"
+var model_action_direction := Vector2.ZERO
+var model_action_sequence := 0
 var visual_key := ""
 var animation_root := ""
 var atlas: Texture2D
@@ -81,6 +84,10 @@ func configure_animation(key: String, root: String) -> void:
 	_atlas_cache[path] = {"manifest": manifest, "atlas": atlas, "frame_bounds": _frame_bounds}
 
 func play_action(action: String, toward: Vector2 = Vector2.ZERO) -> bool:
+	if not model_body_visible and (action != model_action or action not in ["idle", "move"]):
+		model_action = action
+		model_action_direction = toward - position if toward != Vector2.ZERO else Vector2.ZERO
+		model_action_sequence += 1
 	if toward != Vector2.ZERO:
 		var delta := toward - position
 		facing = posmod(int(round(atan2(delta.y * facing_y_scale, delta.x) / (TAU / 8.0))), 8)
