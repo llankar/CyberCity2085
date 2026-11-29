@@ -83,8 +83,10 @@ for row in survey["walls"]:
         count = max(1, math.ceil(depth / 2))
         span = depth/count
         for index in range(count):
-            place(wall, group, (x, y + (index+.5)*span-depth/2, 0),
-                  (span,width,.95), yaw=math.pi/2)
+            modules = place(wall, group, (x, y + (index+.5)*span-depth/2, 0),
+                            (span,width,.95), yaw=math.pi/2, merge=True)
+            for module in modules:
+                project_wall_cap(module, source_tops, (gw, gh), rise=.009)
         barriers += 1
     elif is_container:
         color = next((key for key in skins if identifier.endswith(key)), "green")

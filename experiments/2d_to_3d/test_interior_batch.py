@@ -395,7 +395,10 @@ def test_dockside_exports_all_surveyed_obstacle_groups():
                     and (row["id"].endswith("_wall") or "_outer_" in row["id"])]
     assert office_walls
     by_name = {node["name"]: node for node in nodes}
-    for identifier in office_walls:
+    quay_barriers = [row["id"] for row in survey["walls"]
+                     if row["id"].startswith("quay_barrier_")]
+    assert len(quay_barriers) == 3
+    for identifier in office_walls + quay_barriers:
         sections = by_name[f"Occludable_{identifier}"]["children"]
         for index in sections:
             parts = gltf["meshes"][nodes[index]["mesh"]]["primitives"]
