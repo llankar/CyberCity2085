@@ -1883,7 +1883,9 @@ func _player_turn_ap(unit: Dictionary) -> int:
 	var budget := int(unit.get("base_ap", 4))
 	return mini(2, budget) if int(unit.get("stress", 0)) >= 80 else budget
 
-func _subtype_attack_range(subtype: String) -> int:
+func _subtype_attack_range(subtype: String, theme: String = "") -> int:
+	if theme.begins_with("starver"):
+		return 1
 	match subtype:
 		"grunt":     return 10    # pistol — short
 		"heavy":     return 8    # shotgun — very short
@@ -1941,7 +1943,7 @@ func _enemy_act(enemy_index: int) -> void:
 	var token_key := "e%d" % enemy_index
 	var subtype := str(enemy.get("enemy_subtype", "grunt")).to_lower()
 	var ap: int = int(enemy.get("ap", 2))
-	var rng: int = _subtype_attack_range(subtype)
+	var rng: int = _subtype_attack_range(subtype, str(enemy.get("enemy_theme", "")))
 	var ti: int = _enemy_engagement_target(enemy_index, subtype, rng)
 	var occupied := _enemy_known_occupied_cells(enemy_index)
 	# Keep an AP for newly discovered targets when the enemy can afford both actions.
@@ -2124,7 +2126,8 @@ func _advance_defense_breacher(enemy_index: int) -> bool:
 func _enemy_attack(enemy_index: int, target_index: int, subtype: String) -> void:
 	var enemy  := enemy_units[enemy_index] as Dictionary
 	var target := player_units[target_index] as Dictionary
-	var is_psi := subtype == "psi"
+	var melee := str(enemy.get("enemy_theme", "")).begins_with("starver")
+	var is_psi := subtype == "psi" and not melee
 
 	var damage: int
 	var base_hit: float
@@ -2147,9 +2150,9 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String) -> void
 	var ekey := "e%d" % enemy_index
 	var pkey := "p%d" % target_index
 	if _unit_tokens.has(ekey) and _unit_tokens.has(pkey):
-		_visual_attack(ekey, pkey, "PSI" if is_psi else "FIRE")
+		_visual_attack(ekey, pkey, "MELEE" if melee else ("PSI" if is_psi else "FIRE"))
 	var enemy_audio := "psi" if is_psi else ("fire_sniper" if subtype == "sniper" else ("fire_pistol" if subtype == "grunt" else "fire"))
-	CombatSignals.audio_event.emit(enemy_audio)
+	CombatSignals.audio_event.emit("melee" if melee else enemy_audio)
 
 	if randf() * 100.0 >= chance:
 		_log_event("%s misses %s." % [str(enemy.get("name","?")), str(target.get("name","?"))])

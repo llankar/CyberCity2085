@@ -351,6 +351,14 @@ func run() -> void:
 	mission.handoff = {"mission": {"starting_enemy_count": 8}}
 	var encounter := preload("res://scripts/encounter_generator.gd").new()
 	var authored_units: Array[Dictionary] = encounter.generate(mission.handoff, mission.GRID_COLS, mission.GRID_ROWS)["enemy_units"]
+	var starver_units: Array[Dictionary] = encounter.generate({"mission": {
+		"title": "STORY", "starting_enemy_count": 8, "risk_level": 10, "enemy_theme": "starver_tide",
+	}}, mission.GRID_COLS, mission.GRID_ROWS)["enemy_units"]
+	assert(starver_units.size() == 8)
+	for enemy in starver_units:
+		assert(enemy.enemy_subtype in ["grunt", "heavy"], "Starver packs contain no ranged specialists")
+		assert(mission._subtype_attack_range(enemy.enemy_subtype, enemy.enemy_theme) == 1)
+	assert(mission._subtype_attack_range("sniper", "corp_samurai") > 1)
 	var spawn_cells := {}
 	for enemy in authored_units:
 		spawn_cells[enemy.position] = true

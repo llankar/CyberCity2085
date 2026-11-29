@@ -96,7 +96,7 @@ func enemy_count(risk: int, is_story: bool) -> int:
 # Story missions override with a fully varied roster.
 # ──────────────────────────────────────────────────────────────────────────────
 
-func select_subtypes(count: int, risk: int, is_story: bool) -> Array[String]:
+func select_subtypes(count: int, risk: int, is_story: bool, category: String) -> Array[String]:
 	var pool: Array[String]
 	if   risk <= 3: pool = ["grunt", "grunt",  "heavy",    "grunt",   "grunt",    "heavy"  ]
 	elif risk <= 6: pool = ["grunt", "heavy",  "grunt",    "sniper",  "elite",    "grunt"  ]
@@ -104,6 +104,8 @@ func select_subtypes(count: int, risk: int, is_story: bool) -> Array[String]:
 	else:           pool = ["sniper","elite",  "psi",      "commander","heavy",   "elite",     "grunt", "sniper","commander","psi"]
 	# Story missions always field the full mixed roster for narrative weight.
 	if is_story:    pool = ["grunt", "heavy",  "sniper",   "elite",   "psi",      "commander", "sniper","elite", "heavy",    "grunt"]
+	if category == "starver":
+		pool = ["grunt", "grunt", "heavy"]
 	var result: Array[String] = []
 	for i in range(count):
 		result.append(pool[i % pool.size()])
@@ -451,7 +453,7 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 	var count := enemy_count(risk, is_story)
 	if mission.has("starting_enemy_count"):
 		count = clampi(int(mission["starting_enemy_count"]), 1, grid_cols * grid_rows)
-	var subtypes := select_subtypes(count, risk, is_story)
+	var subtypes := select_subtypes(count, risk, is_story, category)
 
 	var units:      Array[Dictionary] = []
 	var giant_used := false

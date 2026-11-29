@@ -946,3 +946,4 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] WINDOWS-GODOT-SMOKE-DIAGNOSTICS - Report process exit code and output even when Godot creates no log.
 - [x] GODOT-AUTHORED-ENCOUNTER-COUNTS - Preserve authored enemy headcount in tactical deployment.
 - [x] GODOT-AUTHORED-ENCOUNTER-LIVE - Verify authored headcount through normal native mission deployment.
+- [x] GODOT-STARVER-MELEE - Give Starver packs close-range combat and melee feedback in Godot.
