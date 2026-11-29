@@ -93,6 +93,20 @@ def test_production_map_paths_resolve_to_catalogue_stems(monkeypatch):
     assert {Path(entry.path).stem for entry in build_battle_map_catalog()} == maps
 
 
+def test_production_maps_have_reviewed_geometry_for_the_3d_grid(monkeypatch):
+    from catalogue_test_assets import GODOT
+    from game.battle_maps import build_battle_map_catalog
+    from game.map_geometry import load_map_geometry
+
+    monkeypatch.chdir(GODOT.parents[2])
+    for entry in build_battle_map_catalog():
+        geometry = load_map_geometry(entry.path)
+        assert geometry["reviewed"], entry.path
+        assert geometry["method"] == "manual_wall_traces_v1", entry.path
+        assert geometry["grid"] == [40, 28], entry.path
+        assert geometry["coordinates"] == "texture_top_left", entry.path
+
+
 def test_identical_map_variants_share_visual_assets():
     experiment = Path(__file__).resolve().parent
     godot = experiment / "godot"
