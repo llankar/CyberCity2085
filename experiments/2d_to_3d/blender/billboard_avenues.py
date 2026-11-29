@@ -561,7 +561,7 @@ def build(name):
         bus_glass = make_material("Transit bus smoked glazing", (.019,.050,.063,1), .37,.24)
     holo_square = name == "city_district_holo_square"
     market_alley = name.endswith("_neon_market_alley")
-    weathered_facades = civic or industrial or waterfront or holo_square or market_alley
+    weathered_facades = civic or industrial or waterfront or holo_square or market_alley or freeway
     facade_surface = textured_material(
         "Civic weathered concrete" if civic or holo_square or market_alley else "Industrial weathered concrete",
         out / "facade_concrete.png", .83

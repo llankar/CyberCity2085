@@ -441,6 +441,10 @@ def test_freeway_rails_follow_survey_segments(variant):
     copings = [node for node in nodes if node["name"].startswith("Freeway lower retaining coping")]
     walls = [node for node in nodes if node["name"].startswith("Freeway lower retaining wall")]
     assert len(copings) == len(walls) == 2
+    concrete = next(material for material in data["materials"]
+                    if material["name"] == "Industrial weathered concrete")
+    assert "baseColorTexture" in concrete["pbrMetallicRoughness"]
+    assert "normalTexture" in concrete
     coping_centers = []
     for coping in copings:
         top, = [part for part in data["meshes"][coping["mesh"]]["primitives"]
