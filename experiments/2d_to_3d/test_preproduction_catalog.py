@@ -82,6 +82,17 @@ def test_selector_contains_a_preview_for_each_original_tactical_map():
         assert (godot / entry["scene"].removeprefix("res://")).is_file(), entry["map"]
 
 
+def test_production_map_paths_resolve_to_catalogue_stems(monkeypatch):
+    from catalogue_test_assets import GODOT
+    from game.battle_maps import build_battle_map_catalog
+
+    monkeypatch.chdir(GODOT.parents[2])
+    catalogue = json.loads((GODOT / "preproduction_catalog.json").read_text())
+    maps = {entry["map"] for entry in catalogue}
+    # The handoff sends the original asset path as well as a separate mission selection key.
+    assert {Path(entry.path).stem for entry in build_battle_map_catalog()} == maps
+
+
 def test_identical_map_variants_share_visual_assets():
     experiment = Path(__file__).resolve().parent
     godot = experiment / "godot"
