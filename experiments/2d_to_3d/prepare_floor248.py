@@ -249,7 +249,7 @@ def main():
             if args.map.endswith(("_waterfront_docks", "_elevated_freeway", "_flood_prone_avenue",
                                   "_bridge_access", "_billboard_avenue", "_downtown_intersection",
                                   "_transit_interchange", "_rooftop_access", "_skybridge_spine",
-                                  "_industrial_district")):
+                                  "_industrial_district", "_neon_market_alley")):
                 facade_grain = ImageOps.autocontrast(facade_grain, cutoff=2)
             ImageOps.colorize(facade_grain, "#151f27", "#667685").save(out / "facade_concrete.png")
     if args.surface_detail:
