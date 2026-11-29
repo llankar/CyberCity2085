@@ -132,6 +132,7 @@ def test_wasteland_concrete_exports_with_a_normal_texture():
             document = json.loads(stream.read(length))
         material = next(item for item in document["materials"] if item["name"] == "Wasteland aged concrete")
         assert "normalTexture" in material, model
+        assert "baseColorTexture" in material["pbrMetallicRoughness"], model
         if not model.parent.name.endswith("_collapsed_tunnel"):
             _, selected = fixtures(model.parent.name)
             groups = {node["name"]: node for node in document["nodes"]}
