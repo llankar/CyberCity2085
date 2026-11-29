@@ -1427,7 +1427,7 @@ def build(name):
             for label, position, half_size, material in parts:
                 part = box(f"{identifier} {label}", position, half_size, material)
                 part.parent = group
-                if label == "rim":
+                if label == "rim" or (civic and label == "gravel"):
                     texture_box_top(part, roof, gw, gh)
             continue
         if not any(part in identifier for part in ("block", "building", "_roof", "warehouse", "_factory", "_tower")) and identifier not in BUILDING_EXCEPTIONS:

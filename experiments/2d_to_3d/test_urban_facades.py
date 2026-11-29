@@ -363,10 +363,13 @@ def test_civic_planter_caps_use_source_artwork(name, identifier):
     with path.open("rb") as model:
         size = struct.unpack("<4sIII4s", model.read(20))[3]
         data = json.loads(model.read(size))
-    planter = next(node for node in data["nodes"] if node["name"] == identifier)
-    cap, = [part for part in data["meshes"][planter["mesh"]]["primitives"]
-            if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
-    assert "TEXCOORD_0" in cap["attributes"]
+    planters = [node for node in data["nodes"]
+                if node["name"] == identifier or node["name"].endswith(" gravel")]
+    assert len(planters) > 1
+    for planter in planters:
+        cap, = [part for part in data["meshes"][planter["mesh"]]["primitives"]
+                if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+        assert "TEXCOORD_0" in cap["attributes"]
 
 
 def test_holo_square_exports_occludable_obstacles_and_landmark():
