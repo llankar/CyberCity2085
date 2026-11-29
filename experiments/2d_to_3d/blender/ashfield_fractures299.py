@@ -59,12 +59,11 @@ for obj in bpy.context.scene.objects:
     uv = obj.data.uv_layers.active
     crest_faces = set()
     if " broken wall" in obj.name:
-        crest = max((face for face in obj.data.polygons if face.normal.z > .25),
-                    key=lambda face: face.area, default=None)
-        if crest is not None:
-            crest_edges = set(crest.edge_keys)
-            crest_faces = {face.index for face in obj.data.polygons
-                           if face.normal.z > .25 and crest_edges.intersection(face.edge_keys)}
+        upward = [face for face in obj.data.polygons if face.normal.z > .25]
+        if upward:
+            largest = max(face.area for face in upward)
+            crest_edges = {edge for face in upward if face.area >= largest*.08 for edge in face.edge_keys}
+            crest_faces = {face.index for face in upward if crest_edges.intersection(face.edge_keys)}
             if source.name not in obj.data.materials:
                 obj.data.materials.append(source)
             source_slot = obj.data.materials.find(source.name)
