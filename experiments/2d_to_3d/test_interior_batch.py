@@ -311,6 +311,11 @@ def test_substation_exports_all_surveyed_equipment_groups():
         group = by_name[f"Occludable_{identifier}"]
         assert sum(nodes[index]["name"].startswith(f"{identifier} breaker module")
                    for index in group["children"]) == 3
+        duct, = [nodes[index] for index in group["children"]
+                 if nodes[index]["name"] == f"{identifier} bus duct"]
+        top, = [part for part in data["meshes"][duct["mesh"]]["primitives"]
+                if data["materials"][part["material"]]["name"] == "Substation source equipment tops"]
+        assert "TEXCOORD_0" in top["attributes"]
 
 def test_factory_console_and_shelf_groups_are_native_geometry():
     import json

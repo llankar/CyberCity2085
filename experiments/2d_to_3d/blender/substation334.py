@@ -9,7 +9,7 @@ import bpy
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).parent))
-from create_hardsurface_crate import box, make_material
+from create_hardsurface_crate import box, make_material, texture_box_top
 from library_placement import place
 
 started = time.perf_counter()
@@ -36,6 +36,11 @@ pad_shader = pad_nodes.get("Principled BSDF")
 pad_texture = pad_nodes.new("ShaderNodeTexImage")
 pad_texture.image = bpy.data.images.load(str(lab / "sources/environment169/blue_metal_plate/diff.jpg"))
 pad.node_tree.links.new(pad_texture.outputs["Color"], pad_shader.inputs["Base Color"])
+equipment_top = make_material("Substation source equipment tops", (.06,.10,.12,1), .18,.8)
+nodes = equipment_top.node_tree.nodes
+artwork = nodes.new("ShaderNodeTexImage")
+artwork.image = bpy.data.images.load(str(source.with_suffix(".png")))
+equipment_top.node_tree.links.new(artwork.outputs["Color"], nodes["Principled BSDF"].inputs["Base Color"])
 equipment_count = wall_count = accessory_count = 0
 for row in survey["walls"]:
     identifier = row["id"]
@@ -125,8 +130,10 @@ for row in survey["walls"]:
                 (w*.499,d*.499,.026), pad, .008)
             box(identifier+" switchgear base", (x,y,.18),
                 (w*.46,d*.45,.13), steel).parent = group
-            box(identifier+" bus duct", (x-inward*w*.18,y,.55),
-                (w*.12,d*.40,.27), steel).parent = group
+            duct = box(identifier+" bus duct", (x-inward*w*.18,y,.55),
+                       (w*.12,d*.40,.27), steel)
+            duct.parent = group
+            texture_box_top(duct, equipment_top, gw, gh)
             for offset in (-.28, 0, .28):
                 bay_y = y+offset*d
                 box(identifier+" breaker module", (x+inward*w*.12,bay_y,.46),
