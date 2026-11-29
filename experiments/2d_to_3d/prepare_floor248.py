@@ -121,7 +121,7 @@ FLOODED_CIVIC_WRECK_ART = (
 )
 
 
-def restore_donor_pavement(floor, original, survey, donors, *, water_only=False, repair_mask=None):
+def restore_donor_pavement(floor, original, survey, donors, *, water_only=False, repair_mask=None, opacity=.82):
     floor = floor.copy()
     original = original.convert("RGB")
     cw, ch = survey["canvas_size"]
@@ -168,7 +168,7 @@ def restore_donor_pavement(floor, original, survey, donors, *, water_only=False,
         feather = max(2, min((16 if water_only else 8)*min(sx, sy), min(patch.size)/4))
         weight = np.clip((distance-1)/feather, 0, 1)
         weight = weight*weight*(3-2*weight)
-        alpha = Image.fromarray(np.rint(weight*(255*.82)).astype(np.uint8))
+        alpha = Image.fromarray(np.rint(weight*(255*opacity)).astype(np.uint8))
         if repair_mask is not None:
             alpha = ImageChops.multiply(alpha, repair_mask.crop((left, top, right, bottom)))
         floor.paste(patch,(left,top),alpha)
@@ -232,6 +232,17 @@ def main():
     if not out.is_relative_to((LAB/'generated').resolve()):raise ValueError('Output must remain in E: generated experiments')
     out.mkdir(parents=True,exist_ok=True)
     original = Image.open(source)
+    if args.map == "city_district_holo_square":
+        # Rebuild the flat background under the hologram; the Blender scene supplies its volume.
+        projection = {"id": "painted_projection", "polygon": [
+            (931,347),(964,347),(992,365),(1005,396),(1006,500),
+            (994,525),(956,554),(918,526),(905,502),(904,390),(916,363),
+        ]}
+        original = restore_donor_pavement(
+            original, original, {**survey, "walls": [projection]},
+            {"painted_projection": (822,350,895,397)}, opacity=1,
+        )
+        original.save(out / "holo_platform_artwork.png")
     result,mask=prepare(original,survey,include_side_walls=args.include_side_walls)
     if args.map == "city_district_tech_market":
         result = restore_donor_pavement(result, original, survey, TECH_MARKET_DONORS)

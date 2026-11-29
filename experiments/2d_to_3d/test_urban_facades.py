@@ -510,6 +510,8 @@ def test_holo_square_exports_occludable_obstacles_and_landmark():
     assert len(benches) == 14
     assert all(any(" seat panel" in nodes[index]["name"] for index in children) for children in benches)
     platform = nodes[roots["Occludable_holo_platform"][0]]
+    assert any(data["materials"][part["material"]]["name"] == "Holo Square cleaned platform artwork"
+               for part in data["meshes"][platform["mesh"]]["primitives"])
     parts = {nodes[index]["name"] for index in platform["children"]}
     assert {"Holo Square emitter", "Holo Square projection core",
             "Holo Square lower plinth", "Holo Square upper plinth"} <= parts

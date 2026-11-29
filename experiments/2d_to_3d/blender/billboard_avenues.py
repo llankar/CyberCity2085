@@ -588,6 +588,9 @@ def build(name):
         (.07,.17,.19,1), (.27,.081,.05,1), (.17,.21,.095,1)
     )]
     roof = textured_material("Original rooftop artwork", MAPS / f"{name}.png", .8)
+    if holo_square:
+        platform_artwork = textured_material("Holo Square cleaned platform artwork",
+                                             out / "holo_platform_artwork.png", .8)
     billboard_art = None
     artwork_by_building = {}
     if name == "city_exterior_billboard_avenue":
@@ -784,7 +787,7 @@ def build(name):
                         shrub.data.materials.append(leaf_tips if index == 1 else foliage)
                         shrub.parent = group
             if is_building or holo_top or projected_planter:
-                mesh.materials.append(roof)
+                mesh.materials.append(platform_artwork if identifier == "holo_platform" else roof)
                 mesh.polygons[1].material_index = 1
                 uv = mesh.uv_layers.new()
                 for loop in mesh.polygons[1].loop_indices:
