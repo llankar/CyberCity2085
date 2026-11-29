@@ -19,7 +19,7 @@ from interior_furniture import (
     merge_fixture_meshes,
 )
 from library_placement import place, reset_library_cache
-from service_wall_finish import project_wall_cap
+from service_wall_finish import fit_wall_footprint, project_wall_cap
 
 
 
@@ -325,6 +325,9 @@ def build(name):
         "city_interior_corporate_lobby", "cybercity_inner_07_corporate_lobby",
     }
     partition_meshes = []
+    blacksite_perimeter = {
+        row["id"]: row["rect"] for row in survey["walls"] if "rect" in row and "_wall" in row["id"]
+    } if blacksite else {}
     for row in survey["walls"] + manifest.get("decorative", []):
         identifier = row["id"]
         kind = selected.get(identifier, row.get("model"))
@@ -569,6 +572,15 @@ def build(name):
         else:
             xs,ys = zip(*row["polygon"])
             x1,y1,x2,y2 = min(xs),min(ys),max(xs),max(ys)
+        if blacksite and kind == "wall":
+            if identifier in {"west_wall", "east_wall"}:
+                y1 = blacksite_perimeter["north_wall"][3]
+                south = "south_wall_w" if identifier == "west_wall" else "south_wall_e"
+                y2 = blacksite_perimeter[south][1]
+            if identifier in {"north_wall", "south_wall_w"}:
+                x1 = blacksite_perimeter["west_wall"][0]
+            if identifier in {"north_wall", "south_wall_e"}:
+                x2 = blacksite_perimeter["east_wall"][2]
         w,d = (x2-x1)*gw/cw, (y2-y1)*gh/ch
         x,y = (x1+x2)*gw/(2*cw)-gw/2, gh/2-(y1+y2)*gh/(2*ch)
         vertical = d > w
@@ -1231,10 +1243,16 @@ def build(name):
             coping = slab_top if collapsed_tunnel else illustrated_worktop if penthouse else wall_top
             for i in range(count):
                 offset = (i+.5)*span-length/2
-                modules = place(wall, group, (x if vertical else x+offset, y+offset if vertical else y, 0),
+                center = (x if vertical else x+offset, y+offset if vertical else y, 0)
+                modules = place(wall, group, center,
                                 (span,breadth,1.7), yaw=yaw, merge=True)
                 for module in modules:
-                    project_wall_cap(module, coping, (gw, gh), rise=.009 if vertical else .018)
+                    rise = .009 if vertical else .018
+                    if blacksite and identifier in blacksite_perimeter:
+                        fit_wall_footprint(module, center, (breadth, span) if vertical else (span, breadth))
+                        crown_height = max((module.matrix_world @ vertex.co).z for vertex in module.data.vertices)
+                        rise = 1.7-crown_height
+                    project_wall_cap(module, coping, (gw, gh), rise=rise)
             if name.endswith("_abandoned_safehouse") and identifier in {"north_wall", "south_wall"}:
                 north = identifier == "north_wall"
                 opening_centers = (168,369,591,842) if north else (122,487,822)

@@ -399,20 +399,42 @@ def test_metro_column_and_stair_details_keep_independent_visibility():
             elif " rail" in node["name"]:
                 assert materials == {"Metro polished railhead"}
 
-def assert_level_service_wall_caps(data):
+def assert_level_service_wall_caps(
+    data, walls=("north_wall", "south_wall", "west_wall", "east_wall"),
+    material="Original interior service wall artwork",
+):
     nodes = data["nodes"]
     heights = []
-    for side in ("north", "south", "west", "east"):
-        group = next(node for node in nodes if node["name"] == f"Occludable_{side}_wall")
+    for wall in walls:
+        group = next(node for node in nodes if node["name"] == f"Occludable_{wall}")
         for index in group["children"]:
             node = nodes[index]
             cap, = [part for part in data["meshes"][node["mesh"]]["primitives"]
-                    if data["materials"][part["material"]]["name"] == "Original interior service wall artwork"]
+                    if data["materials"][part["material"]]["name"] == material]
             assert "TEXCOORD_0" in cap["attributes"]
             positions = data["accessors"][cap["attributes"]["POSITION"]]
             heights.append(positions["max"][1] * node.get("scale", [1, 1, 1])[1]
                            + node.get("translation", [0, 0, 0])[1])
     assert max(heights) - min(heights) < 1e-4
+
+
+def test_blacksite_perimeter_has_level_textured_crowns():
+    import json
+    from pathlib import Path
+    import struct
+
+    import pytest
+
+    path = Path("E:/CyberCity2085-3d-lab/generated/phase2/interiors/city_interior_blacksite_lab/environment.glb")
+    if not path.is_file():
+        pytest.skip("Build the experimental Blacksite Lab on E: first")
+    with path.open("rb") as model:
+        _, _, _, size, _ = struct.unpack("<4sIII4s", model.read(20))
+        data = json.loads(model.read(size))
+    assert_level_service_wall_caps(
+        data, ("north_wall", "south_wall_w", "south_wall_e", "west_wall", "east_wall"),
+        "Original interior wall top artwork",
+    )
 
 
 def test_warehouse_racks_export_stock_under_each_rack_occluder():
