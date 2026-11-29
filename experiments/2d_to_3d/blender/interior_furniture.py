@@ -88,7 +88,7 @@ def build_bed(group, x, y, w, d, steel, linen, pad, *, stretcher=False, floor_be
     bpy.context.object.parent=group
 
 
-def build_rack(group, x, y, w, d, steel, beam, *, records=False):
+def build_rack(group, x, y, w, d, steel, beam, *, records=False, project_top=None):
     parts = []
     def rack_part(label, location, dimensions, material):
         parts.append(box(label, location, dimensions, material, .012))
@@ -103,6 +103,8 @@ def build_rack(group, x, y, w, d, steel, beam, *, records=False):
             paper = make_material("Archive paper spine label", (.34,.28,.17,1), 0,.86)
     for height in (.38,1.16,1.94):
         rack_part("Slotted shelf deck", (x,y,height), (w*.43,d*.45,.038), steel)
+        if project_top is not None and height == 1.94:
+            project_top(parts[-1], x, y)
         for side in (-1,1):
             rack_part("Safety shelf rail", (x+side*w*.42,y,height+.01),
                       (.048,d*.46,.065), beam)

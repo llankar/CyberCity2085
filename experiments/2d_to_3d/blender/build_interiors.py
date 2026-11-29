@@ -872,7 +872,8 @@ def build(name):
                         if height > 2:
                             project_work_surface(carton, cx, cy)
             else:
-                build_rack(group, x, y, w, d, steel, trim, records=police_records)
+                build_rack(group, x, y, w, d, steel, trim, records=police_records,
+                           project_top=project_work_surface if police_records else None)
         elif kind == "track":
             box(identifier+" ballast", (x,y,.012), (w/2,d/2,.012), ballast).parent = group
             count = max(1, round(w/.40))
