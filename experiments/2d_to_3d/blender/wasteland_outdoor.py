@@ -351,6 +351,7 @@ class WastelandOutdoors:
                 plate.pixels.foreach_get(pixels)
                 colors = pixels.reshape(-1, 4)[:, :3]
                 grain = colors @ np.array((.2126, .7152, .0722), dtype=np.float32)
+                grain = np.clip((grain-grain.mean())*1.8+grain.mean(), 0, 1)
                 colors[:] = np.clip(grain[:, None] * (1.35, .88, .55), 0, 1)
                 diffuse = tree.nodes.new("ShaderNodeTexImage")
                 diffuse.image = bpy.data.images.new("Trainyard oxidized plate color", *plate.size)
@@ -2336,6 +2337,9 @@ class WastelandOutdoors:
             for side in (-1,1):
                 part("Open wagon side", 0,side*width*.398,.69, (length*.45,width*.048,.24), self.steel)
                 part("Open wagon end", side*length*.431,0,.69, (length*.036,width*.40,.24), self.steel)
+                for bay in (-.36,-.24,-.12,0,.12,.24,.36):
+                    part("Open wagon side stiffener", bay*length,side*width*.448,.69,
+                         (.027,.022,.225), self.wagon_wheel)
             for section in (-.29,0,.29):
                 part("Open wagon cargo rib", section*length,0,.536,
                      (length*.022,width*.34,.03), self.steel)
@@ -2375,6 +2379,9 @@ class WastelandOutdoors:
                          (length*.238,.018,.026),self.wagon_wheel)
                 part("Wagon sliding door pull", -length*.115,side*width*.457,.79,
                      (.027,.024,.072),self.wagon_wheel)
+                for elevation in (.68,.77,.86,.95):
+                    part("Wagon sliding door pressed rib", length*.018,side*width*.452,elevation,
+                         (length*.112,.016,.018),self.steel)
                 for bay in (-.35,-.22,.22,.35):
                     part("Wagon cladding rib", bay*length,side*width*.434,.82,
                          (.024,.018,.357), self.steel)

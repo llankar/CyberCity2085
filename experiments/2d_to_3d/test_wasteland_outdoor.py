@@ -1212,11 +1212,14 @@ def test_trainyard_wagon_geometry_varies_by_reference_type(variant):
                 surface, = data["meshes"][wheel["mesh"]]["primitives"]
                 assert data["materials"][surface["material"]]["name"] == "Trainyard worn wheel steel"
         if component == "Open wagon recessed floor":
+            assert sum(part.startswith("Open wagon side stiffener") for part in parts) == 14
             floor, = [nodes[index] for index in groups[f"Occludable_{identifier}"]
                       if nodes[index]["name"].startswith(component)]
             top, = [part for part in data["meshes"][floor["mesh"]]["primitives"]
                     if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
             assert "TEXCOORD_0" in top["attributes"]
+        if component == "Covered wagon roof":
+            assert sum(part.startswith("Wagon sliding door pressed rib") for part in parts) == 8
         if component == "Rail tanker cylinder":
             assert sum(part.startswith("Tanker hatch lid") for part in parts) == 2
             tank, = [nodes[index] for index in groups[f"Occludable_{identifier}"]
