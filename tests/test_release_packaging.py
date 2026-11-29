@@ -42,6 +42,24 @@ def test_frozen_game_resolves_its_bundled_godot(tmp_path, monkeypatch):
     assert godot_bridge.find_godot_executable() == str(executable)
 
 
+@pytest.mark.parametrize("stderr, expected", [
+    ("Graphics driver initialization failed", "Graphics driver initialization failed"),
+    ("", "No log or process output captured."),
+])
+def test_startup_smoke_preserves_exit_details_without_godot_log(tmp_path, monkeypatch, stderr, expected):
+    from game import release_smoke
+
+    def launch(command, **options):
+        assert options["capture_output"]
+        return subprocess.CompletedProcess(command, 7, "", stderr)
+
+    monkeypatch.setattr(release_smoke.subprocess, "run", launch)
+    project = tmp_path / "godot" / "combat"
+    with pytest.raises(RuntimeError, match="exit code 7") as exc:
+        release_smoke.check_bundled_tactical_startup("Godot.exe", project)
+    assert expected in str(exc.value)
+
+
 def test_frozen_windows_smoke_rejects_missing_bundled_godot(tmp_path, monkeypatch):
     from game import release_smoke
 

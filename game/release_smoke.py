@@ -29,10 +29,17 @@ def check_bundled_tactical_startup(executable: str, project: Path) -> None:
              str(project.resolve()), "--quit-after", "30", "--log-file",
              str(log), "--", "--handoff", str(handoff)],
             timeout=30,
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
         )
         output = log.read_text(encoding="utf-8", errors="replace") if log.is_file() else ""
+        output = "\n".join(part for part in (output, process.stdout, process.stderr) if part)
         if process.returncode or "SCRIPT ERROR" in output or "TACTICAL COMBAT UI READY" not in output:
-            raise RuntimeError(f"Bundled Godot tactical startup failed: {output[-1500:]}")
+            details = output.strip()[-1500:] or "No log or process output captured."
+            raise RuntimeError(
+                f"Bundled Godot tactical startup failed (exit code {process.returncode}): {details}"
+            )
 
 
 def run_smoke():
