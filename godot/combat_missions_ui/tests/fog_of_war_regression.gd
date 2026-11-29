@@ -9,6 +9,12 @@ class ResultSink extends Control:
 	func show_results(result: String, _data: Dictionary, _root: String, _pipe: String, _audio) -> void:
 		outcome = result
 
+class RouteSink extends RefCounted:
+	var points: Array[Vector2] = []
+
+	func move_route(route: Array[Vector2], _data: Dictionary) -> void:
+		points = route
+
 func _initialize() -> void:
 	call_deferred("run")
 
@@ -79,9 +85,13 @@ func run() -> void:
 		{"hp": 20, "ap": 4, "position": Vector2i(5, 1)},
 		{"hp": 20, "position": Vector2i(4, 1)},
 	])
+	var routed_token := RouteSink.new()
+	mission._unit_tokens["e0"] = routed_token
 	mission._enemy_containment_act(0)
 	var detour: Vector2i = mission.enemy_units[0]["position"]
 	assert(detour.x == 5 and absi(detour.y - 1) == 1, "breacher detours around an ally")
+	assert(routed_token.points == [board.cell_to_world(detour)], "containment animates the validated detour")
+	mission._unit_tokens.erase("e0")
 	mission.objective["breach_steps_per_phase"] = 3
 	mission.enemy_units.assign([{"hp": 20, "ap": 2, "position": Vector2i(7, 1)}])
 	mission._enemy_containment_act(0)

@@ -1630,7 +1630,7 @@ func _move_active_unit_to(cell: Vector2i) -> void:
 	# Animate token BEFORE updating data (token is still at old world pos)
 	var pkey := "p%d" % active_player_index
 	if _unit_tokens.has(pkey):
-		_visual_move_token(pkey, origin, cell, u, route)
+		_visual_move_token(pkey, route, u)
 
 	u["position"] = cell
 	_spend_player_ap(u, dist)
@@ -1976,7 +1976,7 @@ func _enemy_act(enemy_index: int) -> void:
 			ap -= search_steps
 			var search_key := "e%d" % enemy_index
 			if _unit_tokens.has(search_key):
-				_visual_move_token(search_key, start, destination, enemy)
+				_visual_move_token(search_key, route.slice(0, search_steps + 1), enemy)
 		ti = _enemy_engagement_target(enemy_index, subtype, rng)
 		if ti < 0:
 			if _cell_position(enemy) != initial_cell:
@@ -2033,7 +2033,7 @@ func _enemy_act(enemy_index: int) -> void:
 			dist = absi(destination.x - tp.x) + absi(destination.y - tp.y)
 			var ekey := "e%d" % enemy_index
 			if destination != ep and _unit_tokens.has(ekey):
-				_visual_move_token(ekey, ep, destination, enemy)
+				_visual_move_token(ekey, route.slice(0, route.find(destination) + 1), enemy)
 
 	# ── Attack phase ──────────────────────────────────────────────────────────
 	if _cell_position(enemy) != initial_cell:
@@ -2084,7 +2084,7 @@ func _enemy_containment_act(enemy_index: int) -> void:
 		enemy["position"] = destination
 		var ekey := "e%d" % enemy_index
 		if _unit_tokens.has(ekey):
-			_visual_move_token(ekey, start, destination, enemy)
+			_visual_move_token(ekey, route.slice(0, route.find(destination) + 1), enemy)
 	enemy["ap"] = 0
 	enemy_units[enemy_index] = enemy
 
@@ -2116,7 +2116,7 @@ func _advance_defense_breacher(enemy_index: int) -> bool:
 	enemy["ap"] = 0
 	var key := "e%d" % enemy_index
 	if _unit_tokens.has(key):
-		_visual_move_token(key, start, destination, enemy)
+		_visual_move_token(key, best_route.slice(0, 2), enemy)
 	return true
 
 func _enemy_attack(enemy_index: int, target_index: int, subtype: String) -> void:
@@ -2891,15 +2891,14 @@ func _visual_unit_hovered(id: int, enemy: bool) -> void:
 		_update_visual_context()
 		_hud.queue_redraw()
 
-func _visual_move_token(key: String, origin: Vector2i, destination: Vector2i, data: Dictionary, route: Array[Vector2i] = []) -> void:
+func _visual_move_token(key: String, route: Array[Vector2i], data: Dictionary) -> void:
 	var tok = _unit_tokens[key]
 	if not tok.has_method("move_route"):
-		tok.move_to(_battlefield.cell_to_world(destination),data)
+		tok.move_to(_battlefield.cell_to_world(route[-1]), data)
 		return
 	var points: Array[Vector2] = []
-	var path: Array[Vector2i] = route if not route.is_empty() else _battlefield.find_path(origin,destination)
-	for i in range(1,path.size()): points.append(_battlefield.cell_to_world(path[i]))
-	if points.is_empty(): points.append(_battlefield.cell_to_world(destination))
+	for cell in route.slice(1):
+		points.append(_battlefield.cell_to_world(cell))
 	tok.move_route(points,data)
 
 func _visual_attack(attacker_key: String, target_key: String, action_type: String, action_name: String = "") -> void:
