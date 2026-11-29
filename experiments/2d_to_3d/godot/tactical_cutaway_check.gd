@@ -41,5 +41,42 @@ func _ready() -> void:
   push_error("Cutaway did not restore the obstruction after the delay")
   get_tree().quit(2)
   return
+ if "--parking-guard" in OS.get_cmdline_user_args() and not parking_guard_cutaway(camera, unit):
+  push_error("Imported Parking Garage guard did not hide and restore")
+  get_tree().quit(3)
+  return
  print("TACTICAL_CUTAWAY_OK")
  get_tree().quit()
+
+
+func parking_guard_cutaway(camera: Camera3D, unit: Node3D) -> bool:
+ var path := "E:/CyberCity2085-3d-lab/generated/phase2/billboard_avenues/city_exterior_parking_garage/environment.glb"
+ var document := GLTFDocument.new()
+ var state := GLTFState.new()
+ if document.append_from_file(path, state) != OK:
+  return false
+ var garage := document.generate_scene(state) as Node3D
+ add_child(garage)
+ var guards := garage.find_children("Occludable_west_guard", "Node3D", true, false)
+ if guards.size() != 1:
+  return false
+ var meshes := guards[0].find_children("*", "MeshInstance3D", true, false)
+ if meshes.size() != 1:
+  return false
+ var guard := meshes[0] as MeshInstance3D
+ var bounds := guard.global_transform * guard.get_aabb()
+ var point := bounds.get_center()
+ var depth := bounds.size.z / 2.0 + 1.0
+ camera.position = Vector3(point.x, .08, point.z + depth)
+ unit.position = Vector3(point.x, 0, point.z - 3 * depth)
+ camera.look_at(unit.position + Vector3.UP)
+ camera.force_update_transform()
+ unit.force_update_transform()
+ var cutaway := Cutaway.new()
+ cutaway.configure(garage, [unit], camera, true)
+ cutaway.update(0.0)
+ if guard.visible:
+  return false
+ cutaway.actors = []
+ cutaway.update(.13)
+ return guard.visible
