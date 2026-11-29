@@ -555,6 +555,17 @@ def test_checkpoint_bays_export_open_rooms_under_individual_cutaways():
     nodes = data["nodes"]
     roots = {node["name"]: node["children"] for node in nodes if node.get("children")}
     assert {f"Occludable_{identifier}" for identifier in expected} <= roots.keys()
+
+    for identifier, kind in selected.items():
+        if kind != "barrier":
+            continue
+        pieces = [nodes[index] for index in roots[f"Occludable_{identifier}"]
+                  if nodes[index]["name"].startswith(("Barrier anchor post", "Barrier top rail"))]
+        assert any(piece["name"].startswith("Barrier anchor post") for piece in pieces)
+        for piece in pieces:
+            top, = [part for part in data["meshes"][piece["mesh"]]["primitives"]
+                    if data["materials"][part["material"]]["name"] == "Original checkpoint worktop artwork"]
+            assert "TEXCOORD_0" in top["attributes"]
     for identifier in bays:
         parts = [nodes[index]["name"] for index in roots[f"Occludable_{identifier}"]]
         for component in ("floor pan", "doorway threshold", "worktop", "monitor"):

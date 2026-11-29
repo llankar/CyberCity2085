@@ -375,7 +375,8 @@ def build_checkpoint_fixture(group, identifier, x, y, w, d, steel, trim, screen,
             project_top(cap, cap.location.x, cap.location.y)
         for index in range(segments+1):
             offset = (index-segments/2)*span
-            part("Barrier anchor post", offset,0,.43,.062,min(width*.36,.32),.43,warning)
+            post = part("Barrier anchor post", offset,0,.43,.062,min(width*.36,.32),.43,warning)
+            project_top(post, post.location.x, post.location.y)
             part("Barrier mounting foot", offset,0,.058,.11,min(width*.46,.38),.058,steel)
     elif identifier.startswith("scanner_"):
         part("Scanner conveyor bed", 0,0,.26,length*.44,width*.31,.24,trim)
