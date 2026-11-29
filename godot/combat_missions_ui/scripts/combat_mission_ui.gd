@@ -151,6 +151,7 @@ var ipc_pipe_path  : String = ""   # Unix pipe path for IPC signal to Python
 const _ZOOM_MIN        := 0.10
 const _ZOOM_MAX        := 3.0
 const _NATIVE_3D_CLOSE_TILE_WIDTH := 152.0
+const _NATIVE_3D_START_TILE_WIDTH := 76.0
 const _REFERENCE_TILE_WIDTH := 280.0
 const BASE_VISION_RANGE := 15
 const _DRAG_THRESHOLD  := 8.0   # pixels moved before a click becomes a pan
@@ -1248,14 +1249,17 @@ func _overview_zoom() -> float:
 	var target := 200.0*clampf(size.y/941.0,.75,1.7) if visual_mode else _REFERENCE_TILE_WIDTH
 	return clampf(target/tile_width,_ZOOM_MIN,_ZOOM_MAX)
 
+func _native_zoom_for_tile_width(width: float) -> float:
+	var corners := _battlefield._iso_corners(Vector2i.ZERO) as PackedVector2Array
+	var bounds := Rect2(corners[0], Vector2.ZERO)
+	for corner in corners:
+		bounds = bounds.expand(corner)
+	return clampf(width / maxf(1.0, bounds.size.x), _ZOOM_MIN, _ZOOM_MAX)
+
+
 func _close_zoom() -> float:
 	if visual_mode and _battlefield.has_environment_model():
-		# Match the reference framing by projected tile width, including after rotation.
-		var corners := _battlefield._iso_corners(Vector2i.ZERO) as PackedVector2Array
-		var bounds := Rect2(corners[0], Vector2.ZERO)
-		for corner in corners:
-			bounds = bounds.expand(corner)
-		return clampf(_NATIVE_3D_CLOSE_TILE_WIDTH / maxf(1.0, bounds.size.x), _ZOOM_MIN, _ZOOM_MAX)
+		return _native_zoom_for_tile_width(_NATIVE_3D_CLOSE_TILE_WIDTH)
 	return minf(_ZOOM_MAX,_overview_zoom()*(3.0 if _battlefield.top_down else 1.65)) if visual_mode else _overview_zoom()
 
 func _frame_squad() -> void:
@@ -1263,6 +1267,10 @@ func _frame_squad() -> void:
 	var bounds:=Rect2(_battlefield.cell_to_world(_cell_position(player_units[0])),Vector2.ZERO)
 	for unit: Dictionary in player_units:
 		if int(unit.get("hp",0))>0:bounds=bounds.expand(_battlefield.cell_to_world(_cell_position(unit)))
+	if visual_mode and _battlefield.has_environment_model():
+		_camera.zoom = Vector2.ONE * _native_zoom_for_tile_width(_NATIVE_3D_START_TILE_WIDTH)
+		_camera.position = bounds.get_center() + Vector2(0, size.y * .07 / _camera.zoom.y)
+		return
 	var reading:=_overview_zoom()
 	if visual_mode and _battlefield.top_down:
 		var body: float=_battlefield.source_rect.size.x*_battlefield.human_height_ratio

@@ -30,6 +30,11 @@ func run() -> void:
 	combat._camera = Camera2D.new()
 	root.add_child(combat._camera)
 	var passed := true
+	combat.player_units.append({"position": Vector2i(8, 10), "hp": 1})
+	combat._frame_squad()
+	if not is_equal_approx(combat._camera.zoom.x * 2.0, combat._close_zoom()):
+		push_error("Default native 3D zoom must frame 32 px movement markers")
+		passed = false
 	for turn in range(4):
 		for step in range(25):
 			combat._zoom_at(Vector2(900, 500), 1.12)
