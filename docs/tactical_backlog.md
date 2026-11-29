@@ -1646,3 +1646,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - GODOT-RAIDER-WITHDRAW-SEQUENCE - DONE for native animation order. Rendered review remains pending.
 - GODOT-RAIDER-REGROUP - DONE for regrouping after a shot. Enemy overwatch remains TODO.
 - GODOT-RAIDER-OVERWATCH - DONE for reaction and checkpoint rules. Visual sequencing review is pending.
+- GODOT-RAIDER-LETHAL-REACTION - DONE. Tactical route stops at the lethal reaction cell and the native token stays there.

@@ -170,6 +170,12 @@ func play_hit(damage: int, hit: bool) -> void:
 		CombatSignals.fx_at.emit("impact",position-Vector2(0,_sh*0.5))
 	_spawn_float_text("-%d" % damage if hit else "MISS", ENEMY_COL if hit else TEXT)
 
+func stop_at(cell_position: Vector2) -> void:
+	if _moving:
+		_moving.kill()
+	position = cell_position
+
+
 func play_death() -> void:
 	_death = true
 	play_action("death")

@@ -590,6 +590,23 @@ func run() -> void:
 	mission._move_active_unit_to(Vector2i(4, 2))
 	assert(mission.player_units[0].position == Vector2i(2, 2) and mission.player_units[0].ap == 5,
 		"a blocked route cannot pass through a hidden enemy or charge AP")
+	mission.player_units[0].hp = 1
+	mission.player_units[0].defense = 0
+	mission.enemy_units.assign([
+		{"name": "Raider", "position": Vector2i(5, 3), "hp": 20, "enemy_theme": "raider", "raider_overwatch": true},
+	])
+	board.move_range_cells.assign([Vector2i(5, 2)])
+	var hit_seed := 0
+	seed(hit_seed)
+	while randf() >= 0.6:
+		hit_seed += 1
+		seed(hit_seed)
+	seed(hit_seed)
+	mission._move_active_unit_to(Vector2i(5, 2))
+	assert(mission.player_units[0].hp == 0)
+	assert(mission.player_units[0].position == Vector2i(3, 2), "Lethal reaction stops the route on the first exposed step")
+	assert(mission.player_units[0].ap == 4, "Only the traversed step is charged")
+	assert(mission.active_player_index == 1, "Control passes to the surviving agent")
 	sink.free()
 	mission._hud.free()
 	mission.free()

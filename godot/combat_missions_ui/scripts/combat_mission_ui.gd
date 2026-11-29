@@ -1638,8 +1638,16 @@ func _move_active_unit_to(cell: Vector2i) -> void:
 	_spend_player_ap(u, traveled.size() - 1)
 	player_units[active_player_index] = u
 	var pkey := "p%d" % active_player_index
-	if _unit_tokens.has(pkey) and int(u.get("hp", 0)) > 0:
-		_visual_move_token(pkey, traveled, u)
+	if _unit_tokens.has(pkey):
+		if int(u.get("hp", 0)) > 0:
+			_visual_move_token(pkey, traveled, u)
+		else:
+			var token = _unit_tokens[pkey]
+			var stopped_at: Vector2 = _battlefield.cell_to_world(cell)
+			if token.has_method("stop_at"):
+				token.stop_at(stopped_at)
+			else:
+				token.position = stopped_at
 	if _player_alive_count() == 0:
 		_end_combat("defeat")
 		return
