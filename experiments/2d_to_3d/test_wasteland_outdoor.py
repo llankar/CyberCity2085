@@ -1178,8 +1178,11 @@ def test_trainyard_wagon_geometry_varies_by_reference_type(variant):
               if nodes[index]["name"].startswith("Wagon bogie wheel")]
     assert len(wheels) == 8
     assert len(rails) == 2
-    for wheel in wheels:
-        assert min(abs(wheel["translation"][2] - rail["translation"][2]) for rail in rails) < 1e-5
+    assert wagon["translation"][0] == pytest.approx(bridge["translation"][0])
+    assert wagon["translation"][2] == pytest.approx(bridge["translation"][2])
+    wheel_offsets = sorted(wheel["translation"][2] for wheel in wheels)
+    rail_offsets = sorted(rail["translation"][2] for rail in rails)
+    assert wheel_offsets == pytest.approx([offset for offset in rail_offsets for _ in range(4)], abs=1e-5)
     assert wagon["translation"][1] == pytest.approx(rails[0]["translation"][1] + .024)
     parts = [nodes[index]["name"] for index in bridge["children"]]
     rim, = [nodes[index] for index in bridge["children"]
