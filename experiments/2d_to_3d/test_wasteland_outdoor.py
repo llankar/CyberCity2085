@@ -753,7 +753,8 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 assert sum(part.startswith("Scavenger overlapping scrap plate") for part in parts) == segments*3
                 for index in barricade["children"]:
                     part = nodes[index]
-                    if part["name"].startswith(("Scavenger scrap barricade", "Scavenger overlapping scrap plate")):
+                    if part["name"].startswith(("Scavenger scrap barricade", "Scavenger overlapping scrap plate",
+                                                "Scavenger barricade brace")):
                         crest, = [item for item in data["meshes"][part["mesh"]]["primitives"]
                                   if data["materials"][item["material"]]["name"] == "Original rooftop artwork"]
                         assert "TEXCOORD_0" in crest["attributes"]

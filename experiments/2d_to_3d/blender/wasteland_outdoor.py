@@ -448,6 +448,7 @@ class WastelandOutdoors:
                                    (min(.055,length*.06),width*.48,height*.49), self.dark,.012)
                         post.rotation_euler.z = yaw
                         post.parent = group
+                        texture_box_top(post, self.surveyed_surface, self.gw, self.gh)
                 elif name in {"quay_west", "quay_east", "quay_crater_w"}:
                     self.waterfront_quay_segment(group, name, ax, ay, bx, by, width)
                     continue
