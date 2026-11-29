@@ -1876,6 +1876,10 @@ class WastelandOutdoors:
                                          (length*.052,width*.095,.068),.028)
                 chip.rotation_euler.z = angle
                 chip.parent = group
+                top = max(chip.data.polygons, key=lambda face: face.normal.z)
+                local_x, local_y = chip.location[:2]
+                self.project_source_top(chip.data, top, x+local_x*cosine-local_y*sine,
+                                        y+local_x*sine+local_y*cosine, yaw+angle)
 
     def downtown_exposed_frame(self, group, name, x, y, width, depth):
         street_side = -1 if name.startswith("n") else 1

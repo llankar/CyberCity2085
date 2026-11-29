@@ -300,8 +300,13 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                             if prefix == "Downtown fractured road barrier":
                                 assert data["accessors"][crest["indices"]]["count"] == 18
                     if identifier.startswith("rubble_"):
-                        assert sum(part.startswith("Downtown loose masonry fragment")
-                                   for part in parts) == 4, identifier
+                        fragments = [nodes[index] for index in groups[f"Occludable_{identifier}"]
+                                     if nodes[index]["name"].startswith("Downtown loose masonry fragment")]
+                        assert len(fragments) == 4, identifier
+                        for fragment in fragments:
+                            top, = [part for part in data["meshes"][fragment["mesh"]]["primitives"]
+                                    if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                            assert "TEXCOORD_0" in top["attributes"]
         if name.endswith("_dust_road_ambush"):
             for row in surveyed:
                 if "points" in row or "sandbag" in row["id"]:
