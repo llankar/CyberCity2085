@@ -1573,6 +1573,15 @@ def build(name):
                               (min(1.65,d*.34), .28, 1.65), yaw=side*math.pi/2, merge=True)
                     box(identifier + " side facade band", (flank,y,height-.20),
                         (.035,d*.48,.06), frame).parent = group
+                    if market_alley:
+                        module = "entrance" if (i+int(side > 0)) % 2 else "window"
+                        width = min(1.65,d*.18)
+                        for fixture in place(
+                            library / f"urban_facade280/{module}.glb", group,
+                            (flank+side*.075,y,0.06), (width,.24,1.55),
+                            yaw=side*math.pi/2, merge=True,
+                        ):
+                            fixture.name = f"{identifier} market flank {module}"
             if w >= 2.4:
                 back = y - direction*d/2
                 if market_alley or name.endswith("_downtown_intersection"):
