@@ -641,7 +641,7 @@ class WastelandOutdoors:
                 mesh.materials.append(self.deck_backing)
                 mesh.polygons[1].material_index = len(mesh.materials)-1
                 for index, face in enumerate(mesh.polygons[2+2*n:]):
-                    face.material_index = 1 if index%4 == 0 else 0
+                    face.material_index = 1 if index%4 == 0 else 2 if self.overpass else 0
                     if textured_top and index%4 == 0:
                         face.material_index = 3
                         for loop in face.loop_indices:
@@ -652,7 +652,7 @@ class WastelandOutdoors:
             fragment = bpy.data.objects.new(name, mesh)
             bpy.context.collection.objects.link(fragment)
             fragment.parent = group
-            if self.wrecked_highway and broken_deck:
+            if broken_deck:
                 for edge in range(0,n,3):
                     following = (edge+1)%n
                     start, end = Vector(points[edge]), Vector(points[following])
@@ -660,7 +660,11 @@ class WastelandOutdoors:
                     if run.length < .26:
                         continue
                     center = (start+end)/2
-                    rod = box("Highway exposed edge reinforcement", (*center,(crest[edge]+crest[following])*.46),
+                    label = "Highway exposed edge reinforcement"
+                    if self.overpass:
+                        center += Vector((-run.y, run.x)).normalized() * .024
+                        label = "Overpass exposed edge reinforcement"
+                    rod = box(label, (*center,(crest[edge]+crest[following])*.46),
                               (min(.29,run.length*.31),.017,.018),self.steel,.006)
                     rod.rotation_euler.z = math.atan2(run.y,run.x)
                     rod.parent = group

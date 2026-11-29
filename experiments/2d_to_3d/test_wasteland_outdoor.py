@@ -976,6 +976,9 @@ def test_collapsed_span_export_includes_textured_fracture_faces(variant):
         fragment = next(nodes[index] for index in root_nodes[f"Occludable_{obstacle}"]["children"]
                         if nodes[index]["name"] == obstacle)
         assert_road_cap_above_backing(data, fragment)
+        parts = [nodes[index] for index in root_nodes[f"Occludable_{obstacle}"]["children"]]
+        assert sum(node["name"].startswith("Overpass exposed edge reinforcement")
+                   for node in parts) >= 2
         roadbed = root_nodes[f"{obstacle} retained roadbed"]
         roadbed_parts = data["meshes"][roadbed["mesh"]]["primitives"]
         materials = {primitive["material"] for primitive in roadbed_parts}
