@@ -382,6 +382,14 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 component = f"Dust road reconstructed {vehicle}" if model.is_file() else fallback
                 assert any(nodes[i]["name"].startswith(component) for i in wreck["children"])
         if name.endswith("_salt_flat_ambush"):
+            drums = [node for node in nodes if node["name"].startswith("Salt flat drum shell")]
+            hoops = [node for node in nodes if node["name"].startswith("Salt flat drum reinforcing hoop")]
+            assert len(drums) == 9
+            assert len(hoops) == 2 * len(drums)
+            for drum in drums:
+                lid, = [part for part in data["meshes"][drum["mesh"]]["primitives"]
+                        if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                assert "TEXCOORD_0" in lid["attributes"]
             cw, ch = json.loads(survey_path.read_text())["canvas_size"]
             gw, gh = json.loads((maps / f"{name}.walls.json").read_text())["grid"]
             poles = [node for node in nodes if node["name"].startswith("Salt flat abandoned utility pole")]

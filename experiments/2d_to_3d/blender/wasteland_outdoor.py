@@ -1086,6 +1086,19 @@ class WastelandOutdoors:
                 barrel = bpy.context.object
                 barrel.data.materials.append(self.steel)
                 barrel.parent = group
+                if self.salt_flat:
+                    barrel.name = "Salt flat drum shell"
+                    texture_box_top(barrel, self.surveyed_surface, self.gw, self.gh)
+                    for elevation in (.16,.40):
+                        bpy.ops.mesh.primitive_torus_add(
+                            major_segments=12, minor_segments=6, major_radius=radius,
+                            minor_radius=radius*.08,
+                            location=(barrel.location.x,barrel.location.y,elevation),
+                        )
+                        hoop = bpy.context.object
+                        hoop.name = "Salt flat drum reinforcing hoop"
+                        hoop.data.materials.append(self.dark)
+                        hoop.parent = group
         elif self.dust_road and "sandbag" in name:
             group.location = (x,y,0)
             group.rotation_euler.z = yaw
