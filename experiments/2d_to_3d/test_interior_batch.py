@@ -319,7 +319,7 @@ def test_substation_exports_all_surveyed_equipment_groups():
 
     pads = [node for node in nodes if " retained service pad" in node["name"]]
     assert len(pads) == 8
-    for node, finish in [(node, "Substation source ground") for node in pads] + [
+    for node, finish in [(node, "Substation bolted service pad") for node in pads] + [
         (by_name["central_control operator cabinet"], "Substation source equipment tops"),
     ]:
         top, = [part for part in data["meshes"][node["mesh"]]["primitives"]
