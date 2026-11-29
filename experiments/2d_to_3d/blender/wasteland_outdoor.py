@@ -2165,7 +2165,20 @@ class WastelandOutdoors:
         part("Wagon underframe", 0,0,.30, (length*.47,width*.43,.13), self.dark)
         part("Wagon coupling", 0,0,.36, (length*.49,width*.105,.049), self.dark)
         for end in (-1,1):
-            part("Wagon bogie", end*length*.29,0,.18, (length*.098,width*.43,.15), self.dark)
+            bogie_x = end*length*.29
+            part("Wagon bogie", bogie_x,0,.19, (length*.098,width*.29,.10), self.dark)
+            radius = min(.18, length*.045, width*.17)
+            for axle in (-1, 1):
+                for side in (-1, 1):
+                    bpy.ops.mesh.primitive_cylinder_add(
+                        vertices=12, radius=radius, depth=width*.10,
+                        location=(bogie_x+axle*length*.051, side*width*.37, radius),
+                        rotation=(math.pi/2, 0, 0),
+                    )
+                    wheel = bpy.context.object
+                    wheel.name = "Wagon bogie wheel"
+                    wheel.data.materials.append(self.steel)
+                    wheel.parent = group
         if name in {"wagon_sw", "wagon_s", "north_tank"}:
             radius = min(width*.37,.54)
             bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=radius, depth=length*.84,
