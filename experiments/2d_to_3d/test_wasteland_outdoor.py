@@ -382,6 +382,8 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 component = f"Dust road reconstructed {vehicle}" if model.is_file() else fallback
                 assert any(nodes[i]["name"].startswith(component) for i in wreck["children"])
         if name.endswith("_salt_flat_ambush"):
+            cw, ch = json.loads(survey_path.read_text())["canvas_size"]
+            gw, gh = json.loads((maps / f"{name}.walls.json").read_text())["grid"]
             poles = [node for node in nodes if node["name"].startswith("Salt flat abandoned utility pole")]
             assert len(poles) == 4
             assert all("mesh" in pole and len(pole["children"]) == 1 for pole in poles)
@@ -392,14 +394,16 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 parts = [nodes[i]["name"] for i in fence["children"]]
                 solid_tops = [nodes[i] for i in fence["children"] if nodes[i]["name"].startswith(
                     ("Salt flat fence post", "Salt flat leaning fence brace"))]
-                assert len(solid_tops) == len(row["points"]) + 1
+                bays = sum(max(1, math.ceil(math.hypot((bx-ax)*gw/cw, (by-ay)*gh/ch) / 1.6))
+                           for (ax, ay), (bx, by) in zip(row["points"], row["points"][1:]))
+                assert len(solid_tops) == bays + 2
                 for solid in solid_tops:
                     top, = [part for part in data["meshes"][solid["mesh"]]["primitives"]
                             if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
                     assert "TEXCOORD_0" in top["attributes"]
                 wires = [nodes[i] for i in fence["children"]
                          if nodes[i]["name"].startswith("Salt flat fence rail")]
-                assert len(wires) == 2*(len(row["points"])-1)
+                assert len(wires) == 2*bays
                 for wire in wires:
                     primitive, = data["meshes"][wire["mesh"]]["primitives"]
                     bounds = data["accessors"][primitive["attributes"]["POSITION"]]

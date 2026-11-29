@@ -1236,6 +1236,12 @@ class WastelandOutdoors:
             arm.parent = pole
 
     def salt_flat_fence(self, group, points, width):
+        supported_points = [points[0]]
+        for (ax, ay), (bx, by) in zip(points, points[1:]):
+            bays = max(1, math.ceil(math.hypot(bx-ax, by-ay) / 1.6))
+            supported_points.extend((ax+(bx-ax)*step/bays, ay+(by-ay)*step/bays)
+                                    for step in range(1, bays+1))
+        points = supported_points
         for index, (x, y) in enumerate(points):
             height = (.77, .57, .66)[index % 3]
             post = box("Salt flat fence post", (x,y,height/2), (width*.12,width*.12,height/2),
