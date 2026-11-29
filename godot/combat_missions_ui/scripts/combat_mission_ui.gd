@@ -1446,7 +1446,8 @@ func _apply_psi_pulse() -> void:
 
 func _apply_psi_focus() -> void:
 	var active := _current_active_player()
-	if active.is_empty(): return
+	if int(active.get("hp", 0)) <= 0 or "Psi Focus" not in active.get("available_actions", []):
+		return
 	var ap := int(active.get("ap", 0))
 	if ap <= 0:
 		status_line = "No AP remaining."

@@ -280,11 +280,16 @@ func run() -> void:
 	layout.place_encounter(mission.player_units, mission.enemy_units, mission.objective, board)
 	assert(not mission._defense_zone_breached(), "deployment cannot place a guard inside the marked defense zone")
 	mission.player_units.assign([
-		{"name": "Oracle", "hp": 20, "ap": 3, "stress": 0},
+		{"name": "Oracle", "hp": 20, "ap": 3, "stress": 0, "available_actions": []},
 		{"name": "Rook", "hp": 0, "stress": 35},
 		{"name": "Vera", "hp": 10, "stress": 0},
 	])
 	mission.active_player_index = 0
+	mission.player_units[2].stress = 8
+	mission._apply_psi_focus()
+	assert(mission.player_units[0].ap == 3 and mission.player_units[2].stress == 8, "focus requires the operative's available action")
+	mission.player_units[0]["available_actions"] = ["Psi Focus"]
+	mission.player_units[2].stress = 0
 	mission._apply_psi_focus()
 	assert(mission.player_units[0].ap == 3 and mission.player_units[1].stress == 35)
 	mission.player_units[2].stress = 8

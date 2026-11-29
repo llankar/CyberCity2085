@@ -1633,3 +1633,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-FOG-PATROL-CHECKPOINT - Preserve and validate the optional patrol waypoint across combat recovery.
 - [x] NATIVE-3D-MEDICAL-ACTION-CLIP - Play the existing aid animation on medical utility use.
 - [x] NATIVE-3D-CLIP-LIFECYCLE - Let native animations complete independently from the sprite atlas.
+- [x] GODOT-PSI-FOCUS-LOADOUT-CHECK - Require the active operative to provide the squad stress-relief action.
