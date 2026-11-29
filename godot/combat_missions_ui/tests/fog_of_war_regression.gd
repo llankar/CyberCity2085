@@ -349,7 +349,8 @@ func run() -> void:
 	assert("12 HP to this agent" in mission._hud._action_btns["Trauma Patch"].tooltip_text)
 	var previous_handoff: Dictionary = mission.handoff
 	mission.handoff = {"mission": {"starting_enemy_count": 8}}
-	var authored_units: Array[Dictionary] = mission._build_enemy_units()
+	var encounter := preload("res://scripts/encounter_generator.gd").new()
+	var authored_units: Array[Dictionary] = encounter.generate(mission.handoff, mission.GRID_COLS, mission.GRID_ROWS)["enemy_units"]
 	var spawn_cells := {}
 	for enemy in authored_units:
 		spawn_cells[enemy.position] = true

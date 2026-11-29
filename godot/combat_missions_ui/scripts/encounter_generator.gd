@@ -448,7 +448,9 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 	var tags:     Array   = analysis["tags"]     as Array
 	var obj_type: String  = analysis["obj_type"] as String
 
-	var count    := enemy_count(risk, is_story)
+	var count := enemy_count(risk, is_story)
+	if mission.has("starting_enemy_count"):
+		count = clampi(int(mission["starting_enemy_count"]), 1, grid_cols * grid_rows)
 	var subtypes := select_subtypes(count, risk, is_story)
 
 	var units:      Array[Dictionary] = []

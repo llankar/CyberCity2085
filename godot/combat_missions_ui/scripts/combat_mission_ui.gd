@@ -2405,38 +2405,6 @@ func _build_player_units() -> Array[Dictionary]:
 		unit["actions_used"] = 0
 	return units
 
-func _build_enemy_units() -> Array[Dictionary]:
-	var mission    := _mission_data()
-	var count := clampi(int(mission.get("starting_enemy_count", 3)), 1, GRID_ROWS * 2)
-	var theme      := str(mission.get("enemy_theme", "generic")).to_lower()
-	var subtypes: Array[String] = ["grunt", "psi", "sniper", "elite", "commander", "grunt"]
-	var units: Array[Dictionary] = []
-	for i in range(count):
-		var sub: String = subtypes[mini(i, subtypes.size() - 1)]
-		var hp: int   = 10 + i * 2
-		var defen: int = 6
-		var init: int  = 16 - i * 2
-		match sub:
-			"elite":     hp += 4;  defen += 2; init += 2
-			"commander": hp += 8;  defen += 4; init += 4
-			"heavy":     hp += 5;  defen += 3
-			"sniper":    init += 3; defen -= 1
-			"psi":       hp -= 2;  defen -= 2; init += 2
-		units.append({
-			"name":          "%s %02d" % [theme.replace("_", " ").to_upper(), i + 1],
-			"role":          "enemy",
-			"hp":            hp, "max_hp": hp,
-			"stress":        0,  "ap": 2,
-			"initiative":    init,
-			"position":      Vector2i(GRID_COLS - 2 - (i % 2), (1 + (i >> 1)) % GRID_ROWS),
-			"kind":          "enemy",
-			"enemy_subtype": sub,
-			"enemy_theme":   theme,
-			"status_effects": [],
-			"defense":       defen,
-		})
-	return units
-
 func _build_cover_nodes() -> Array[Dictionary]:
 	var layout = preload("res://scripts/map_wall_layout.gd")
 	var map_data := handoff.get("map", {}) as Dictionary
