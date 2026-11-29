@@ -530,6 +530,15 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 crown, = [part for part in data["meshes"][footing["mesh"]]["primitives"]
                           if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
                 assert data["accessors"][crown["indices"]]["count"] == 6*(len(row["points"])-1)
+                intact_coping = [nodes[i] for i in quay["children"]
+                                 if nodes[i]["name"].startswith("Intact quay coping")]
+                if row["id"] == "quay_crater_w":
+                    assert not intact_coping
+                else:
+                    cap, = intact_coping
+                    top, = [part for part in data["meshes"][cap["mesh"]]["primitives"]
+                            if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                    assert data["accessors"][top["indices"]]["count"] == 6*(len(row["points"])-1)
             steel = next(material for material in data["materials"] if material["name"] == "Waterfront worn steel")
             assert "normalTexture" in steel
             skiffs = [node for node in nodes if node["name"].startswith("East landing skiff ")]
@@ -602,8 +611,8 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
             assert surfaces.keys() == {"Water surface "+row["id"] for row in surveyed if row.get("kind") == "water"}
             assert all("mesh" in node for node in surfaces.values())
             for identifier, part, multiplier in (
-                ("quay_west", "Intact quay coping", 1),
-                ("quay_east", "Intact quay coping", 1),
+                ("quay_west", "Quay retaining pier", 1),
+                ("quay_east", "Quay retaining pier", 1),
                 ("quay_crater_w", "Slumped crater quay block", 3),
             ):
                 row = next(row for row in surveyed if row["id"] == identifier)
@@ -618,15 +627,6 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                     )
                 assert sum(nodes[i]["name"].startswith(part) for i in quay["children"]) == expected
                 if identifier != "quay_crater_w":
-                    def local_depth(node):
-                        primitive = data["meshes"][node["mesh"]]["primitives"][0]
-                        bounds = data["accessors"][primitive["attributes"]["POSITION"]]
-                        return bounds["max"][2] - bounds["min"][2]
-
-                    pieces = [nodes[i] for i in quay["children"]]
-                    caps = [local_depth(node) for node in pieces if node["name"].startswith(part)]
-                    nominal_footing_width = row["width"] * gw / cw * .86
-                    assert nominal_footing_width < min(caps)
                     bollards = sum(
                         math.hypot((bx-ax)*gw/cw, (by-ay)*gh/ch) >= .85
                         for (ax, ay), (bx, by) in zip(row["points"], row["points"][1:])

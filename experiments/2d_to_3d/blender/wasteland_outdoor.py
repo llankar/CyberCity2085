@@ -447,6 +447,12 @@ class WastelandOutdoors:
                     self.aggregate, self.surveyed_surface, (self.gw, self.gh), bottom=-.02, top=.28,
                 )
                 footing.parent = group
+                if name != "quay_crater_w":
+                    coping = build_survey_barrier(
+                        "Intact quay coping", points, width*.96, self.aggregate,
+                        self.surveyed_surface, (self.gw, self.gh), bottom=.26, top=.44,
+                    )
+                    coping.parent = group
                 for (ax,ay),(bx,by) in zip(points, points[1:]):
                     self.waterfront_quay_segment(group, name, ax, ay, bx, by, width)
                 return
@@ -1445,13 +1451,6 @@ class WastelandOutdoors:
                 pier.rotation_euler.z = yaw
                 pier.parent = group
                 texture_box_top(pier, self.surveyed_surface, self.gw, self.gh)
-                cap = self.concrete_box("Intact quay coping",
-                                        (x+(bx-ax)*offset,y+(by-ay)*offset,.35),
-                                        (length*.485/count,width*.48,.09))
-                cap.rotation_euler.z = yaw
-                cap.parent = group
-                crest = max(cap.data.polygons, key=lambda face: face.normal.z)
-                self.project_source_top(cap.data, crest, cap.location.x, cap.location.y, yaw)
             if length >= .85:
                 radius = min(.069,width*.22)
                 for label, size, elevation, height in (
