@@ -872,6 +872,12 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                     assert any(part.startswith("Broken upper floor remnant") for part in parts)
                     assert sum(part.startswith("Surviving blue facade panel") for part in parts) == 4
                     assert sum(part.startswith("Downtown collapsed floor fragment") for part in parts) == 3
+                    for index in node["children"]:
+                        panel = nodes[index]
+                        if panel["name"].startswith(("Broken upper floor remnant", "Downtown collapsed floor fragment")):
+                            top, = [part for part in data["meshes"][panel["mesh"]]["primitives"]
+                                    if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                            assert "TEXCOORD_0" in top["attributes"]
 
 @pytest.mark.parametrize("variant", ("03", "08"))
 def test_collapsed_span_export_includes_textured_fracture_faces(variant):

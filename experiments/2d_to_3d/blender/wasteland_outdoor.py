@@ -1904,9 +1904,12 @@ class WastelandOutdoors:
         for offset in (-.34, .08):
             box("Exposed transverse beam", (x, y+street_side*offset*depth, height),
                 (width*.355, .055, .066), self.steel).parent = group
-        self.concrete_box("Broken upper floor remnant",
+        remnant = self.concrete_box("Broken upper floor remnant",
                           (x-width*.22, y-street_side*depth*.18, height-.11),
-                          (width*.125, depth*.20, .10)).parent = group
+                          (width*.125, depth*.20, .10))
+        remnant.parent = group
+        if self.surveyed_surface is not None:
+            texture_box_top(remnant, self.surveyed_surface, self.gw, self.gh)
         # Leave the missing bays open while showing the collapse below them.
         for offset, distance, angle in ((-.17,.12,-.28),(.06,.25,.36),(.24,-.12,-.19)):
             fragment = self.concrete_box(
@@ -1917,6 +1920,8 @@ class WastelandOutdoors:
             fragment.rotation_euler.x = angle
             fragment.rotation_euler.z = street_side*angle
             fragment.parent = group
+            if self.surveyed_surface is not None:
+                texture_box_top(fragment, self.surveyed_surface, self.gw, self.gh)
 
     def overpass_ruin(self, group, name, x, y, width, depth):
         foundation = self.concrete_box("Ruined foundation", (x, y, .065),
