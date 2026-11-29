@@ -1274,7 +1274,8 @@ class WastelandOutdoors:
                 wire = bpy.data.curves.new("Salt flat sagging fence wire", "CURVE")
                 wire.dimensions = "3D"
                 wire.resolution_u = 6
-                wire.bevel_depth = min(.016,width*.062)
+                # Keep both strands legible against the pale salt at tactical zoom.
+                wire.bevel_depth = min(.026,width*.085)
                 wire.bevel_resolution = 1
                 wire.materials.append(self.steel)
                 spline = wire.splines.new("BEZIER")
