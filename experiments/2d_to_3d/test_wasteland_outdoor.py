@@ -1139,6 +1139,9 @@ def test_collapsed_span_export_includes_textured_fracture_faces(variant):
                 cap, = [part for part in data["meshes"][masonry["mesh"]]["primitives"]
                         if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
                 assert "TEXCOORD_0" in cap["attributes"]
+                if masonry["name"].startswith(("Broken ramp-side retaining wall", "Fractured exterior wall")):
+                    height = data["accessors"][cap["attributes"]["POSITION"]]
+                    assert height["max"][1] - height["min"][1] > .04
 
 
 def test_convoy_crossing_has_distinct_cargo_trucks():

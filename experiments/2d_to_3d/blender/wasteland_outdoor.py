@@ -2269,8 +2269,17 @@ class WastelandOutdoors:
         for masonry in group.children:
             if masonry.name.startswith(("Broken ramp-side retaining wall",
                                         "Fractured exterior wall", "Surviving corner pier")):
-                top = max(masonry.data.polygons, key=lambda face: face.normal.z)
-                self.project_source_top(masonry.data, top, masonry.location.x, masonry.location.y, 0)
+                mesh = masonry.data
+                top = max(mesh.polygons, key=lambda face: face.normal.z)
+                if not masonry.name.startswith("Surviving corner pier"):
+                    # Give the fracture a slope while leaving its base and plan outline intact.
+                    broken_end = side if masonry.location.x >= x else -side
+                    for index in top.vertices:
+                        vertex = mesh.vertices[index]
+                        if vertex.co.x*broken_end > 0:
+                            vertex.co.z *= .68
+                    self.project_concrete_uv(mesh)
+                self.project_source_top(mesh, top, masonry.location.x, masonry.location.y, 0)
 
     def trainyard_workshop_ruin(self, group, name, x, y, width, depth):
         # The survey covers roofless workshops, with the surviving walls at
