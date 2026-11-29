@@ -463,5 +463,12 @@ def test_godot_starver_bite_uses_persistent_campaign_infection(tmp_path):
     resolve_godot_result(state, mission, result, session["session_id"])
     agent = state.characters[0]
     assert agent.starver_infection_days == INCUBATION_DAYS - mission.duration_days
+    from game.ui.screens.battle_debrief_view import AgentDebriefStat, build_consequence_summary_lines
+
+    lines = build_consequence_summary_lines(state, True, mission, [AgentDebriefStat(name=agent.name, role=agent.role, portrait_path="")])
+    assert lines[0] == "MEDICAL ALERTS"
+    assert lines[1].startswith("Vera: INCURABLE INFECTION")
+    assert lines[1].endswith(f"{agent.starver_infection_days}d")
+    assert "MEDICAL ALERTS" not in build_consequence_summary_lines(state, True, mission, [])
     assert resolve_godot_result(state, mission, result, session["session_id"]) is None
     assert sum(entry.startswith("Starver bite:") for entry in agent.history) == 1

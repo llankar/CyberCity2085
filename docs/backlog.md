@@ -947,3 +947,4 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] GODOT-AUTHORED-ENCOUNTER-COUNTS - Preserve authored enemy headcount in tactical deployment.
 - [x] GODOT-AUTHORED-ENCOUNTER-LIVE - Verify authored headcount through normal native mission deployment.
 - [x] GODOT-STARVER-MELEE - Give Starver packs close-range combat and melee feedback in Godot.
+- [x] DEBRIEF-STARVER-MEDICAL-ALERT - Surface the persistent infection countdown in the mission debrief.

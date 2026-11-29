@@ -247,6 +247,7 @@ def build_consequence_summary_lines(
     """Build compact post-resolution state changes for the debrief panel."""
     import re
     from game.campaign.intel_fragments import get_fragment
+    from game.starver_infection import infection_label
 
     def display_name(identifier):
         return re.sub(r"_d\d+_s\d+$", "", str(identifier)).replace("_", " ").title()
@@ -259,6 +260,12 @@ def build_consequence_summary_lines(
 
     lines = []
     summary = build_battle_debrief_summary(game_state, victory, mission, agent_stats, triggered_complication)
+    deployed = {stat.name for stat in agent_stats}
+    infection_alerts = []
+    for character in game_state.characters:
+        if character.name in deployed and (label := infection_label(character)):
+            infection_alerts.append(f"{character.name}: {label}")
+    section("MEDICAL ALERTS", infection_alerts)
     section("RESOURCES / FUNDS", summary["rewards"])
     section("ASSET BAY RECOVERY", summary["equipment_recovery"])
     report = getattr(game_state, "latest_mission_debrief", {}) or {}
@@ -293,7 +300,6 @@ def build_consequence_summary_lines(
     section("NEW DEVELOPMENTS", list(effects))
     section("COMPLICATIONS", summary["triggered_complications"])
     section("RELATIONSHIPS", summary["relationship_changes"])
-    deployed = {stat.name for stat in agent_stats}
     scars = []
     for character in game_state.characters:
         if character.name in deployed:
