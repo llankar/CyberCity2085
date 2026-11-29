@@ -215,7 +215,7 @@ def build_survey_barrier(identifier, points, width, frame, artwork, grid):
 
 
 def build_rooftop_ground(out, floor, roof, grid, canvas, library, water=None, shallow=False,
-                         quay_finish=None):
+                         retaining_finish=None):
     terrain = json.loads((out / "rooftop_terrain.json").read_text())
     gw,gh = grid
     cw,ch = canvas
@@ -254,9 +254,9 @@ def build_rooftop_ground(out, floor, roof, grid, canvas, library, water=None, sh
         faces.append(tuple(range(first,first+4)))
     mesh = bpy.data.meshes.new("Canyon retaining walls")
     mesh.from_pydata(vertices, [], faces)
-    retaining = quay_finish or make_material("Canyon retaining concrete", (.046,.062,.078,1), .15,.86)
+    retaining = retaining_finish or make_material("Canyon retaining concrete", (.046,.062,.078,1), .15,.86)
     mesh.materials.append(retaining)
-    if quay_finish is not None:
+    if retaining_finish is not None:
         uv = mesh.uv_layers.new()
         for face in mesh.polygons:
             first, second, *_ = (vertices[index] for index in face.vertices)
@@ -562,7 +562,7 @@ def build(name):
     holo_square = name == "city_district_holo_square"
     market_alley = name.endswith("_neon_market_alley")
     bridge_access = name.endswith("_bridge_access")
-    weathered_facades = civic or industrial or waterfront or holo_square or market_alley or freeway or flood_avenue or bridge_access or transit_interchange or name.endswith(("_billboard_avenue", "_downtown_intersection"))
+    weathered_facades = civic or industrial or waterfront or holo_square or market_alley or freeway or flood_avenue or bridge_access or transit_interchange or name in ROOFTOPS or name.endswith(("_billboard_avenue", "_downtown_intersection"))
     facade_surface = textured_material(
         "Civic weathered concrete" if civic or holo_square or market_alley else "Industrial weathered concrete",
         out / "facade_concrete.png", .83
@@ -1738,11 +1738,12 @@ def build(name):
     if wasteland and wasteland.overpass:
         wasteland.add_overpass_ramps(floor)
     if name in ROOFTOPS:
-        build_rooftop_ground(out, floor, roof, (gw,gh), (cw,ch), library)
+        build_rooftop_ground(out, floor, roof, (gw,gh), (cw,ch), library,
+                             retaining_finish=facade_surface)
     elif waterfront:
         water = textured_material("Waterfront basin water", out / "floor.png", .32)
         build_rooftop_ground(out, floor, roof, (gw,gh), (cw,ch), library,
-                             water=water, quay_finish=facade_surface)
+                             water=water, retaining_finish=facade_surface)
     elif flood_avenue:
         water = textured_material("Shallow avenue floodwater", out / "floor.png", .26)
         build_rooftop_ground(out, floor, roof, (gw,gh), (cw,ch), library, water=water, shallow=True)

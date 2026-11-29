@@ -87,6 +87,11 @@ def test_native_export_preserves_terrain_levels(map_name):
     else:
         deck, lower, boundary = "Rooftop deck", "Rooftop street", "Rooftop canyon retaining walls"
         depth = -3.6
+        wall, = data["meshes"][nodes[boundary]["mesh"]]["primitives"]
+        concrete = data["materials"][wall["material"]]
+        assert concrete["name"] == "Industrial weathered concrete"
+        assert "baseColorTexture" in concrete["pbrMetallicRoughness"]
+        assert "normalTexture" in concrete
         coping = nodes["Rooftop retaining wall coping"]
         parts = data["meshes"][coping["mesh"]]["primitives"]
         bounds = [data["accessors"][part["attributes"]["POSITION"]] for part in parts]
