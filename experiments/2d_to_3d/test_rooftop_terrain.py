@@ -51,6 +51,10 @@ def test_native_export_preserves_terrain_levels(map_name):
             name.startswith("Quay rubber fender") for name in nodes
         )
     elif map_name in FLOODED_AVENUES:
+        concrete = next(material for material in data["materials"]
+                        if material["name"] == "Industrial weathered concrete")
+        assert "baseColorTexture" in concrete["pbrMetallicRoughness"]
+        assert "normalTexture" in concrete
         for car in ("car_mid", "car_e", "car_s", "car_nw"):
             parts = [data["nodes"][index] for index in nodes[f"Occludable_{car}"]["children"]]
             assert any(.10 < abs(part.get("rotation", [0, 0])[1]) < .65 for part in parts)
