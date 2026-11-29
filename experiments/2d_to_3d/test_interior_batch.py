@@ -387,6 +387,13 @@ def test_warehouse_racks_export_stock_under_each_rack_occluder():
     office = by_name["Occludable_east_office"]
     partitions = [nodes[index] for index in office["children"] if " partition" in nodes[index]["name"]]
     assert len(partitions) == 3
+    inner, = [node for node in partitions if "inner partition" in node["name"]]
+    north = min((node for node in partitions if node is not inner),
+                key=lambda node: node["translation"][2])
+    assert inner["translation"][2] + min(
+        data["accessors"][part["attributes"]["POSITION"]]["min"][2]
+        for part in data["meshes"][inner["mesh"]]["primitives"]
+    ) == pytest.approx(north["translation"][2] + .06, abs=1e-4)
     for partition in partitions:
         top, = [part for part in data["meshes"][partition["mesh"]]["primitives"]
                 if data["materials"][part["material"]]["name"] == "Original interior service wall artwork"]

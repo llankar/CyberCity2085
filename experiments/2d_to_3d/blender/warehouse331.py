@@ -127,10 +127,12 @@ for row in survey["walls"]:
     elif identifier == "east_office":
         box(identifier+" service floor", (x,y,.005),
             (w*.499,d*.499,.018), office_tile, .003)
-        partitions = [box(identifier+" partition", (x,y+side*d*.47,.56),
-                          (w*.47,.06,.56), steel) for side in (-1,1)]
-        partitions.append(box(identifier+" inner partition", (x-w*.46,y+d*.18,.56),
-                              (.055,d*.28,.56), steel))
+        partitions = [box(identifier+" partition", (x+w*.015,y+side*d*.47,.56),
+                          (w*.485,.06,.56), steel) for side in (-1,1)]
+        inner_start, inner_end = y-d*.10, y+d*.47-.06
+        partitions.append(box(identifier+" inner partition",
+                              (x-w*.46,(inner_start+inner_end)/2,.56),
+                              (.055,(inner_end-inner_start)/2,.56), steel))
         for partition in partitions:
             partition.parent = group
             texture_box_top(partition, coping, gw, gh)
