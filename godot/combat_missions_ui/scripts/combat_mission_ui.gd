@@ -1944,15 +1944,21 @@ func _enemy_act(enemy_index: int) -> void:
 		var route: Array[Vector2i] = []
 		# After the initial sweep to the center, keep searching fixed sectors.
 		var patrol_phase := floori(float(maxi(1, turn_number) - 1) / 8.0)
-		if patrol_phase > 0:
+		var previous_sector := int(enemy.get("patrol_sector", -1))
+		if patrol_phase == 0 and previous_sector < 0:
+			route = _battlefield.find_path(start, search_goal, occupied, true)
+		if route.size() <= 1:
 			var offsets := [Vector2i(0, -7), Vector2i(-10, 0), Vector2i(0, 7), Vector2i(10, 0)]
+			var first_sector := previous_sector if previous_sector >= 0 else maxi(0, patrol_phase - 1) + enemy_index
 			for alternate in offsets.size():
-				var sector := posmod(patrol_phase - 1 + enemy_index + alternate, offsets.size())
+				var sector := posmod(first_sector + alternate, offsets.size())
 				var waypoint: Vector2i = search_goal + offsets[sector]
-				route = _battlefield.find_path(start, waypoint, occupied)
-				if not route.is_empty():
+				var candidate: Array[Vector2i] = _battlefield.find_path(start, waypoint, occupied)
+				if candidate.size() > 1:
+					route = candidate
+					enemy["patrol_sector"] = sector
 					break
-		if route.is_empty():
+		if route.size() <= 1 and patrol_phase > 0:
 			route = _battlefield.find_path(start, search_goal, occupied, true)
 		var search_steps := mini(ap - int(ap > 1), maxi(0, route.size() - 1))
 		for step in range(1, search_steps + 1):

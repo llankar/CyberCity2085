@@ -96,6 +96,13 @@ func run() -> void:
 	assert(mission.player_units[0]["hp"] == 20, "search cannot attack a hidden target")
 	assert(board.find_path(Vector2i(19, 14), center).is_empty(), "exact paths still reject blocked destinations")
 	board.configure(Vector2(1280, 720), null, no_walls, center)
+	mission.turn_number = 2
+	mission.enemy_units.assign([{"hp": 20, "ap": 3, "position": center}])
+	mission._enemy_act(0)
+	assert(mission.enemy_units[0].position == Vector2i(20, 12), "an enemy already at the center starts patrolling immediately")
+	mission.enemy_units[0]["ap"] = 3
+	mission._enemy_act(0)
+	assert(mission.enemy_units[0].position == Vector2i(20, 10), "patrol continues toward its sector across turns")
 	mission.turn_number = 9
 	mission.enemy_units.assign([{"hp": 20, "ap": 3, "position": center}])
 	mission._enemy_act(0)
@@ -105,6 +112,9 @@ func run() -> void:
 	mission._enemy_act(0)
 	assert(mission.enemy_units[0].position == Vector2i(20, 13), "one remaining AP still permits a patrol step")
 	assert(mission.player_units[0].hp == 20, "the lone AP was spent on movement")
+	mission.enemy_units.assign([{"hp": 20, "ap": 3, "position": Vector2i(20, 7)}])
+	mission._enemy_act(0)
+	assert(mission.enemy_units[0].position != Vector2i(20, 7), "a reached waypoint advances to another sector")
 	var sector_wall: Array[Dictionary] = [{"cell": Vector2i(20, 7), "solid": true}]
 	board.configure(Vector2(1280, 720), null, sector_wall, center)
 	mission.enemy_units.assign([{"hp": 20, "ap": 3, "position": center}])
