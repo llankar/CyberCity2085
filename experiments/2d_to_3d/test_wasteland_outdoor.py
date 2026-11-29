@@ -1151,6 +1151,8 @@ def test_trainyard_wagon_geometry_varies_by_reference_type(variant):
     nodes = data["nodes"]
     steel = next(material for material in data["materials"] if material["name"] == "Trainyard worn steel")
     assert "normalTexture" in steel
+    color = steel["pbrMetallicRoughness"]["baseColorTexture"]["index"]
+    assert data["images"][data["textures"][color]["source"]]["name"] == "Trainyard oxidized plate color"
     groups = {node["name"]: node["children"] for node in nodes if node.get("children")}
     for identifier in ("container_s1", "container_s2", "container_sw", "east_cargo"):
         container, = [nodes[index] for index in groups[f"Occludable_{identifier}"]

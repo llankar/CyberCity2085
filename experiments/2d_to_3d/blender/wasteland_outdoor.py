@@ -334,6 +334,18 @@ class WastelandOutdoors:
             tree = worn_steel.node_tree
             shader = tree.nodes["Principled BSDF"]
             texture_root = library.parents[1] / "sources/environment169/blue_metal_plate"
+            if trainyard:
+                plate = bpy.data.images.load(str(texture_root / "diff.jpg"), check_existing=True)
+                pixels = np.empty(len(plate.pixels), dtype=np.float32)
+                plate.pixels.foreach_get(pixels)
+                colors = pixels.reshape(-1, 4)[:, :3]
+                grain = colors @ np.array((.2126, .7152, .0722), dtype=np.float32)
+                colors[:] = np.clip(grain[:, None] * (1.35, .88, .55), 0, 1)
+                diffuse = tree.nodes.new("ShaderNodeTexImage")
+                diffuse.image = bpy.data.images.new("Trainyard oxidized plate color", *plate.size)
+                diffuse.image.pixels.foreach_set(pixels)
+                diffuse.image.pack()
+                tree.links.new(diffuse.outputs["Color"], shader.inputs["Base Color"])
             normal = tree.nodes.new("ShaderNodeNormalMap")
             normal.inputs["Strength"].default_value = .34
             for filename, target in (("rough.jpg", shader.inputs["Roughness"]),
@@ -2208,6 +2220,8 @@ class WastelandOutdoors:
         def part(label, along, across, z, dimensions, material):
             obj = box(label, (along,across,z), dimensions, material,.019)
             obj.parent = group
+            if material == self.steel:
+                self.project_concrete_uv(obj.data)
             return obj
 
         part("Wagon underframe", 0,0,.30, (length*.47,width*.43,.13), self.dark)
