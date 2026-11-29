@@ -10,7 +10,7 @@ from mathutils.geometry import tessellate_polygon
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
-from interior_batch import AGED_CONCRETE_INTERIORS, INTERIORS, MAPS, OUTPUT
+from interior_batch import AGED_CONCRETE_INTERIORS, INTERIORS, MAPS, OUTPUT, wall_surface_source
 from create_hardsurface_crate import box, make_material, texture_box_top
 from interior_furniture import (
     build_bed, build_containment_chamber, build_medical_scanner, build_rack, build_security_bay,
@@ -275,7 +275,7 @@ def build(name):
         aged_concrete = make_material("Wasteland aged concrete", (.28,.25,.21,1), 0,.88)
         nodes = aged_concrete.node_tree.nodes
         links = aged_concrete.node_tree.links
-        concrete = OUTPUT.parents[2] / "sources/environment169/concrete_wall_001"
+        concrete = wall_surface_source(name)
         for filename, socket in (("diff.jpg", "Base Color"), ("rough.jpg", "Roughness")):
             layer = nodes.new("ShaderNodeTexImage")
             image_path = out / "aged_concrete_diffuse.jpg" if socket == "Base Color" else concrete / filename

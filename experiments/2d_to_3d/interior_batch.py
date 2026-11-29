@@ -292,6 +292,11 @@ def prepare_clinic_surfaces():
             ImageEnhance.Brightness(swatch).enhance(brightness).save(OUTPUT / filename)
 
 
+def wall_surface_source(name):
+    folder = "brick_wall_001" if name.endswith("_abandoned_safehouse") else "concrete_wall_001"
+    return OUTPUT.parents[2] / "sources/environment169" / folder
+
+
 def main():
     sys.path.insert(0, str(MAPS.parents[1]))
     from game.map_geometry import stroke_outline
@@ -330,8 +335,7 @@ def main():
         if name.endswith(AGED_CONCRETE_INTERIORS):
             from PIL import Image, ImageEnhance
 
-            concrete = OUTPUT.parents[2] / "sources/environment169/concrete_wall_001/diff.jpg"
-            with Image.open(concrete) as source:
+            with Image.open(wall_surface_source(name) / "diff.jpg") as source:
                 dark_interiors = ("_maintenance_depot", "_looted_vault", "_bunker_command_post",
                                   "_apartment_shelter", "_data_relay_room", "_detention_block")
                 brightness = .43 if name.endswith(dark_interiors) else .62
