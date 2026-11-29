@@ -458,6 +458,10 @@ def test_overlapping_partition_caps_have_distinct_heights():
         ("city_interior_blacksite_lab", "west_partition", "nw_door_return"),
         ("city_interior_safehouse", "nw_room", "north_lounge_w"),
         ("city_industrial_service_tunnel", "nw_room_southeast_wall", "west_mid_north_wall"),
+        ("city_industrial_data_vault", "outer_west", "west_outer_bay_north"),
+        ("cybercity_inner_04_medical_clinic", "west_room_n", "west_room_s"),
+        ("wasteland_inner_06_maintenance_depot", "north_partition1", "nw_cross2"),
+        ("wasteland_inner_10_detention_block", "west_partition", "west_cross_n"),
     ):
         with catalogue_environment(map_name).open("rb") as model:
             _, _, _, size, _ = struct.unpack("<4sIII4s", model.read(20))
