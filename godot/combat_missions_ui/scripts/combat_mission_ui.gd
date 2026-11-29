@@ -2249,14 +2249,18 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 	# Lunge animation toward target
 	var ekey := "e%d" % enemy_index
 	var pkey := "p%d" % target_index
-	if _unit_tokens.has(ekey) and _unit_tokens.has(pkey):
-		var token = _unit_tokens[ekey]
-		if str(enemy.get("enemy_theme", "")).begins_with("raider") and token.has_method("after_move"):
-			token.after_move(_visual_attack.bind(ekey, pkey, "FIRE", "", aim_point))
-		else:
-			_visual_attack(ekey, pkey, "MELEE" if melee else ("PSI" if is_psi else "FIRE"), "", aim_point)
 	var enemy_audio := "psi" if is_psi else ("fire_sniper" if subtype == "sniper" else ("fire_pistol" if subtype == "grunt" else "fire"))
-	CombatSignals.audio_event.emit("melee" if melee else enemy_audio)
+	if melee:
+		enemy_audio = "melee"
+	var attack_type := "MELEE" if melee else ("PSI" if is_psi else "FIRE")
+	var present_attack := func():
+		_visual_attack(ekey, pkey, attack_type, "", aim_point)
+		CombatSignals.audio_event.emit(enemy_audio)
+	var token = _unit_tokens.get(ekey)
+	if is_instance_valid(token) and str(enemy.get("enemy_theme", "")).begins_with("raider") and token.has_method("after_move"):
+		token.after_move(present_attack)
+	else:
+		present_attack.call()
 
 	if randf() * 100.0 >= chance:
 		_log_event("%s misses %s." % [str(enemy.get("name","?")), str(target.get("name","?"))])
