@@ -546,7 +546,15 @@ def test_civic_facades_export_textured_walls_and_roofs(name, identifier):
         for side in ("west", "east"):
             barrier = next(node for node in nodes if node["name"] == f"Occludable_barricade_{side}")
             parts = [nodes[index] for index in barrier["children"]]
-            assert sum(part["name"].startswith("Riot barricade upright") for part in parts) == 5
+            uprights = [part for part in parts if part["name"].startswith("Riot barricade upright")]
+            assert len(uprights) == 5
+            rail, = [part for part in parts if part["name"].startswith("Riot barricade upper rail")]
+            def max_height(node):
+                return node["translation"][1] + max(
+                    data["accessors"][part["attributes"]["POSITION"]]["max"][1]
+                    for part in data["meshes"][node["mesh"]]["primitives"]
+                )
+            assert all(max_height(post) < max_height(rail) - .02 for post in uprights)
             for label in ("Riot barricade footing", "Riot barricade upper rail"):
                 part, = [part for part in parts if part["name"].startswith(label)]
                 primitives = data["meshes"][part["mesh"]]["primitives"]

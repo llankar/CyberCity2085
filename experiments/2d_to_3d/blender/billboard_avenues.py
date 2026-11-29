@@ -1351,8 +1351,8 @@ def build(name):
                 part.parent = group
                 texture_box_top(part, roof, gw, gh)
             for offset in (-.44,-.22,0,.22,.44):
-                box("Riot barricade upright", (x,y+d*offset,.40),
-                    (w*.12,.055,.28),frame,.010).parent = group
+                box("Riot barricade upright", (x,y+d*offset,.385),
+                    (w*.12,.055,.265),frame,.010).parent = group
             continue
         if any(kind in identifier for kind in ("bench", "planter", "barrier", "barricade", "_seat")):
             if "bench" in identifier or identifier.endswith("_seat"):
