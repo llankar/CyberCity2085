@@ -86,6 +86,12 @@ def test_tech_market_buildings_export_textured_roofs_and_facade_bays():
         parts = [nodes[index] for index in roots[f"Occludable_{name}"]["children"]]
         assert len(parts) > 2
         roof = next(part for part in parts if part["name"] == name)
+        coping, = [part for part in parts if part["name"] == name + " roof coping"]
+        top, = [part for part in data["meshes"][coping["mesh"]]["primitives"]
+                if data["materials"][part["material"]]["name"] == "Tech market original rooftops"]
+        edge_count = len(next(trace["polygon"] for trace in traces if trace["id"] == name))
+        assert data["accessors"][top["indices"]]["count"] == 6 * edge_count
+        assert "TEXCOORD_0" in top["attributes"]
         materials = [data["materials"][part["material"]]
                      for part in data["meshes"][roof["mesh"]]["primitives"]]
         assert len([material for material in materials

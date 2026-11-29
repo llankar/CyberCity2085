@@ -10,6 +10,7 @@ import bpy
 sys.path.insert(0, str(Path(__file__).parent))
 from create_hardsurface_crate import box, make_material
 from library_placement import place
+from service_wall_finish import build_survey_barrier
 
 started = time.perf_counter()
 root = Path(__file__).resolve().parents[3]
@@ -121,6 +122,11 @@ for row in survey["walls"]:
                                 piece.name = label
             placed.append(identifier)
             continue
+        coping = build_survey_barrier(
+            identifier + " roof coping", outline, .12, facade, roof, (gw, gh),
+            bottom=height, top=height+.13, closed=True,
+        )
+        coping.parent = group
         front = min(edges, key=lambda edge: math.hypot(
             (edge[0][0]+edge[1][0])/2, (edge[0][1]+edge[1][1])/2))
         for edge in edges:

@@ -60,25 +60,30 @@ def project_wall_cap(wall, coping, grid, *, rise):
         mesh.vertices[index].co += lift
 
 
-def build_survey_barrier(identifier, points, width, frame, artwork, grid, *, bottom=0, top=.48):
+def build_survey_barrier(identifier, points, width, frame, artwork, grid, *, bottom=0, top=.48, closed=False):
     centers = [Vector(point) for point in points]
-    directions = [(end-start).normalized() for start, end in zip(centers, centers[1:])]
+    ends = centers[1:] + centers[:1] if closed else centers[1:]
+    directions = [(end-start).normalized() for start, end in zip(centers, ends)]
     normals = [Vector((-edge.y, edge.x)) for edge in directions]
     vertices, faces, tops = [], [], []
     for index, center in enumerate(centers):
-        before = normals[max(0, index-1)]
+        before = normals[index-1] if closed else normals[max(0, index-1)]
         after = normals[min(index, len(normals)-1)]
         miter = (before+after).normalized()
         offset = miter*(width/2/max(.45, miter.dot(after)))
         left, right = center+offset, center-offset
+        if closed:
+            # A counterclockwise roof outline supplies the outside edge.
+            left, right = center+2*offset, center
         vertices.extend(((*left, bottom), (*right, bottom), (*left, top), (*right, top)))
-    for a in range(0, len(vertices)-4, 4):
-        b = a+4
+    for a in range(0, len(vertices) if closed else len(vertices)-4, 4):
+        b = (a+4) % len(vertices)
         faces.extend(((a,b,b+2,a+2), (a+1,a+3,b+3,b+1), (a,a+1,b+1,b)))
         tops.append(len(faces))
         faces.append((a+2,b+2,b+3,a+3))
-    end = len(vertices)-4
-    faces.extend(((0,2,3,1), (end,end+1,end+3,end+2)))
+    if not closed:
+        end = len(vertices)-4
+        faces.extend(((0,2,3,1), (end,end+1,end+3,end+2)))
     mesh = bpy.data.meshes.new(identifier)
     mesh.from_pydata(vertices, [], [face[::-1] for face in faces])
     mesh.materials.append(frame)
