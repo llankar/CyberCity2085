@@ -19,6 +19,7 @@ from interior_furniture import (
     merge_fixture_meshes,
 )
 from library_placement import place, reset_library_cache
+from service_wall_finish import project_wall_cap
 
 
 
@@ -1227,10 +1228,14 @@ def build(name):
         elif kind == "wall":
             count = max(1, round(length/2))
             span = length/count
+            project_caps = blacksite or name == "city_interior_medical_clinic"
             for i in range(count):
                 offset = (i+.5)*span-length/2
-                place(wall, group, (x if vertical else x+offset, y+offset if vertical else y, 0),
-                      (span,breadth,1.7), yaw=yaw)
+                modules = place(wall, group, (x if vertical else x+offset, y+offset if vertical else y, 0),
+                                (span,breadth,1.7), yaw=yaw, merge=project_caps)
+                if project_caps:
+                    for module in modules:
+                        project_wall_cap(module, wall_top, (gw, gh), rise=.009 if vertical else .018)
             if name.endswith("_abandoned_safehouse") and identifier in {"north_wall", "south_wall"}:
                 north = identifier == "north_wall"
                 opening_centers = (168,369,591,842) if north else (122,487,822)

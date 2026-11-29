@@ -6,7 +6,8 @@ def test_standalone_interiors_export_service_wall_caps():
     import json
     import struct
 
-    for map_name in ("city_industrial_warehouse_floor", "city_industrial_power_substation"):
+    for map_name in ("city_industrial_warehouse_floor", "city_industrial_power_substation",
+                     "city_interior_blacksite_lab", "city_interior_medical_clinic"):
         with catalogue_environment(map_name).open("rb") as model:
             size = struct.unpack("<4sIII4s", model.read(20))[3]
             data = json.loads(model.read(size))
@@ -15,8 +16,8 @@ def test_standalone_interiors_export_service_wall_caps():
         assert modules, map_name
         for module in modules:
             crown, = [part for part in data["meshes"][module["mesh"]]["primitives"]
-                      if data["materials"][part["material"]]["name"]
-                      == "Original interior service wall artwork"]
+                      if data["materials"][part["material"]]["name"] in (
+                          "Original interior service wall artwork", "Original interior wall top artwork")]
             assert "TEXCOORD_0" in crown["attributes"]
 
 
