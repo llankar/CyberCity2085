@@ -2,12 +2,19 @@
 
 Date: November 13, 2026
 
-## Current verified installation · 1b3bc1ca
+## Current verified installation · 60c9df9c
+
+- [x] Isolated installation and installed startup smoke passed, including save roundtrip and the 122 map records.
+- [x] The source gate for the armory, vehicle, management and tactical recovery changes passed 164 tests and five subtests with native Godot.
+- [ ] The later patrol and district complication changes still need to be packaged.
+
+Keep Setup and its seven BIN files together in `E:/CyberCity2085-builds/cybercity-build-1343ba97a6e446b798262bf7e4e6c88e/dist/installer`. The setup log, smoke report and SHA-256 manifest are in `E:/CyberCity2085-builds/verify-60c9df9c`.
+
+## Previous verified installation · 1b3bc1ca
 
 - [x] Inno Setup installed the candidate under `E:/CyberCity2085-builds/verify-1b3bc1ca/game` with isolated app-data folders.
 - [x] The installed executable passed startup, save roundtrip and the packaged catalogue check for 122 map records.
 - [x] Installed Godot rendered the Grid 7 replay with 14 native models and 31.92 px movement markers at the starting zoom.
-- [ ] The later partial stock ledger migration still needs to be packaged.
 
 Keep Setup and its seven BIN files together in `E:/CyberCity2085-builds/cybercity-build-fa992cf47bb54779bd788054effbbd55/dist/installer`. The QA directory contains the setup log, smoke report, Grid 7 log and SHA-256 manifest.
 
