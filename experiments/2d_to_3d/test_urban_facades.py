@@ -126,6 +126,8 @@ def test_urban_parapets_have_source_textured_caps(map_name):
 
 
 @pytest.mark.parametrize("map_name", [
+    "city_district_civic_center", "city_exterior_corporate_plaza",
+    "city_exterior_parking_garage", "cybercity_street_05_civic_plaza",
     "cybercity_street_06_downtown_intersection", "cybercity_street_09_waterfront_docks",
 ])
 def test_urban_parapet_sides_have_non_degenerate_uvs(map_name):
@@ -137,7 +139,8 @@ def test_urban_parapet_sides_have_non_degenerate_uvs(map_name):
         data = json.loads(model.read(size))
         size, _ = struct.unpack("<I4s", model.read(8))
         binary = model.read(size)
-    parapets = [node for node in data["nodes"] if node["name"].endswith(" roof parapet")]
+    parapets = [node for node in data["nodes"]
+                if node["name"].endswith((" roof parapet", " civic roof coping"))]
     assert parapets
     for node in parapets:
         primitives = data["meshes"][node["mesh"]]["primitives"]
