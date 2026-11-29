@@ -1843,7 +1843,10 @@ class WastelandOutdoors:
             box("Bus wreck headlamp recess", (-length*.48,side*width*.31,.66),
                 (length*.01,width*.085,.045), self.dark,.008).parent = group
             box("Bus wreck side sill", (0,side*width*.43,.64),
-                (length*.47,width*.055,.17), self.steel).parent = group
+                (length*.47,width*.055,.11), self.steel).parent = group
+            for offset, span in ((-.432,.034),(0,.227),(.432,.034)):
+                box("Bus wreck lower skirt", (length*offset,side*width*.43,.43),
+                    (length*span,width*.047,.10), self.steel,.015).parent = group
             for offset in (-.15,.02,.20,.39):
                 box("Exposed bus window pillar", (length*offset,side*width*.43,.96),
                     (.042,.039,.20), self.dark).parent = group
@@ -1851,15 +1854,15 @@ class WastelandOutdoors:
                 radius = min(.23,length*.078)
                 bpy.ops.mesh.primitive_cylinder_add(
                     vertices=16, radius=radius, depth=width*.19,
-                    location=(length*offset,side*width*.38,radius),
+                    location=(length*offset,side*width*.405,radius),
                     rotation=(math.pi/2,0,0),
                 )
                 wheel = bpy.context.object
                 wheel.name = "Bus wreck grounded tire"
                 wheel.data.materials.append(self.dark)
                 wheel.parent = group
-                box("Bus wreck hub", (length*offset,side*width*.48,radius),
-                    (radius*.36,width*.016,radius*.36), self.steel,.023).parent = group
+                box("Bus wreck hub", (length*offset,side*width*.493,radius),
+                    (radius*.36,width*.007,radius*.36), self.steel,.023).parent = group
 
     def downtown_road_cover(self, group, name, x, y, length, width, yaw):
         group.location = (x,y,0)
