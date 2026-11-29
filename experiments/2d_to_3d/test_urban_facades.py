@@ -587,22 +587,23 @@ def test_freeway_rails_follow_survey_segments(variant):
             continue
         identifier = trace["id"]
         parts = [nodes[index] for index in roots[f"Occludable_{identifier}"]]
-        beams = [node for node in parts if " steel beam" in node["name"]]
+        beam, = [node for node in parts if " steel beam" in node["name"]]
         points = trace["points"]
-        assert len(beams) == len(points)-1
         posts = [node for node in parts if " post" in node["name"]]
         assert len(posts) >= len(points)
         for post in posts:
             top, = [part for part in data["meshes"][post["mesh"]]["primitives"]
                     if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
             assert "TEXCOORD_0" in top["attributes"]
-        for beam, ((ax,ay),(bx,by)) in zip(beams, zip(points,points[1:])):
-            top, = [part for part in data["meshes"][beam["mesh"]]["primitives"]
-                    if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
-            assert "TEXCOORD_0" in top["attributes"]
-            assert beam["translation"] == pytest.approx((
-                (ax+bx)*gw/(2*cw)-gw/2, .54, (ay+by)*gh/(2*ch)-gh/2,
-            ), abs=.0001)
+        top, = [part for part in data["meshes"][beam["mesh"]]["primitives"]
+                if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+        assert "TEXCOORD_0" in top["attributes"]
+        assert data["accessors"][top["indices"]]["count"] == 6*(len(points)-1)
+        crown = data["accessors"][top["attributes"]["POSITION"]]
+        assert crown["min"][1] == crown["max"][1] == pytest.approx(.607)
+        for x, y in points:
+            assert crown["min"][0]-.0001 <= x*gw/cw-gw/2 <= crown["max"][0]+.0001
+            assert crown["min"][2]-.0001 <= y*gh/ch-gh/2 <= crown["max"][2]+.0001
 
 
     for label, elevation in (("Freeway main deck", -.025),

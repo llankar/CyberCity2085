@@ -629,16 +629,15 @@ def build(name):
                                               frame, roof, (gw, gh), bottom=.43, top=.504)
                 body.parent = coping.parent = group
                 continue
+            width = row["width"] * gw/cw
+            if steel_guardrail:
+                beam = build_survey_barrier(identifier+" steel beam", points, width*.74,
+                                            guardrail_steel, roof, (gw, gh), bottom=.473, top=.607)
+                beam.parent = group
             for segment, ((ax,ay),(bx,by)) in enumerate(zip(points, points[1:])):
-                width = row["width"] * gw/cw
                 length = math.hypot(bx-ax, by-ay)
                 yaw = math.atan2(by-ay,bx-ax)
                 if steel_guardrail:
-                    beam = box(identifier+" steel beam", ((ax+bx)/2,(ay+by)/2,.54),
-                               (length/2,width*.37,.067), guardrail_steel,.015)
-                    beam.rotation_euler.z = yaw
-                    beam.parent = group
-                    texture_box_top(beam, roof, gw, gh)
                     spans = max(1,math.ceil(length/1.6))
                     start = 0 if segment == 0 else 1
                     for index in range(start,spans+1):
