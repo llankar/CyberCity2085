@@ -297,6 +297,8 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                             crest, = [item for item in data["meshes"][block["mesh"]]["primitives"]
                                       if data["materials"][item["material"]]["name"] == "Original rooftop artwork"]
                             assert "TEXCOORD_0" in crest["attributes"]
+                            if prefix == "Downtown fractured road barrier":
+                                assert data["accessors"][crest["indices"]]["count"] == 18
                     if identifier.startswith("rubble_"):
                         assert sum(part.startswith("Downtown loose masonry fragment")
                                    for part in parts) == 4, identifier

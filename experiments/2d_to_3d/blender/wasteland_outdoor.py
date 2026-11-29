@@ -375,13 +375,14 @@ class WastelandOutdoors:
     def coordinates(self, px, py):
         return px*self.gw/self.cw-self.gw/2, self.gh/2-py*self.gh/self.ch
 
-    def project_guardrail_top(self, rail, height, yaw):
+    def project_guardrail_top(self, rail, height, yaw, center=None):
         mesh = rail.data
+        x, y = rail.location[:2] if center is None else center
         for face in mesh.polygons:
             if face.normal.z > 0 and any(
                 mesh.vertices[index].co.z >= height-1e-5 for index in face.vertices
             ):
-                self.project_source_top(mesh, face, rail.location.x, rail.location.y, yaw)
+                self.project_source_top(mesh, face, x, y, yaw)
 
     def add(self, row):
         name = row["id"]
@@ -1861,9 +1862,12 @@ class WastelandOutdoors:
                                                length*.29,width*.80,height)
                 slab.location = (along,cross,0)
             slab.parent = group
-            crest = max(slab.data.polygons, key=lambda face: face.normal.z)
-            self.project_source_top(slab.data, crest, x+along*cosine-cross*sine,
-                                    y+along*sine+cross*cosine, yaw+slab.rotation_euler.z)
+            center = (x+along*cosine-cross*sine, y+along*sine+cross*cosine)
+            if rubble:
+                crest = max(slab.data.polygons, key=lambda face: face.normal.z)
+                self.project_source_top(slab.data, crest, *center, yaw+slab.rotation_euler.z)
+            else:
+                self.project_guardrail_top(slab, height, yaw, center)
         if rubble:
             for along, cross, angle in ((-.38,.30,.44), (-.12,-.32,-.28),
                                          (.18,.31,.60), (.37,-.28,-.47)):
