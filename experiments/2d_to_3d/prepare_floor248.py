@@ -466,6 +466,14 @@ def main():
             "North moored cargo vessel": (264, 444, 322, 604),
             "South moored cargo vessel": (270, 860, 330, 1030),
         })
+    if args.map.endswith("_downtown_intersection"):
+        foundations = [row for row in survey["walls"] if row["id"].endswith("_block")]
+        if foundations:
+            _, foundation_mask = prepare(original, {**survey, "walls": foundations})
+            concrete = LAB / "sources/environment169/concrete_wall_001/diff.jpg"
+            result = restore_surface_detail(
+                result, foundation_mask & mask, Image.open(concrete), max(16, result.width//32),
+            )
     result.save(out/'floor.png')
     Image.fromarray(mask).save(out/'replacement_mask.png')
     assert source.read_bytes()==raw

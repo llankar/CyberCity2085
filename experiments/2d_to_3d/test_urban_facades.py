@@ -125,6 +125,19 @@ def test_urban_parapets_have_source_textured_caps(map_name):
         assert "TEXCOORD_0" in top["attributes"]
 
 
+def test_downtown_cutaway_floor_has_detail_inside_a_building_footprint():
+    from PIL import Image, ImageChops, ImageFilter, ImageStat
+
+    path = catalogue_environment("cybercity_street_06_downtown_intersection").with_name("floor.png")
+    if not path.is_file():
+        pytest.skip("Build the experimental Downtown Intersection on E: first")
+    with Image.open(path) as floor:
+        w, h = floor.size
+        center = floor.crop((round(w*.25), round(h*.12), round(w*.30), round(h*.18))).convert("L")
+    detail = ImageChops.difference(center, center.filter(ImageFilter.GaussianBlur(2)))
+    assert ImageStat.Stat(detail).mean[0] > .3
+
+
 @pytest.mark.parametrize("map_name", [
     "city_district_civic_center", "city_exterior_corporate_plaza",
     "city_exterior_parking_garage", "cybercity_street_05_civic_plaza",
