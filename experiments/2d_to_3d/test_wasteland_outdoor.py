@@ -711,11 +711,12 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 if "points" not in row:
                     continue
                 boundary = next(node for node in nodes if node["name"] == f"Occludable_{row['id']}")
-                parts = [nodes[i]["name"] for i in boundary["children"]]
                 trim = ("Station stair guard rail" if row["id"].endswith("_stairs_guard")
                         else "Station perimeter coping")
-                count = len(row["points"])-1 if row["id"].endswith("_stairs_guard") else 1
-                assert sum(part.startswith(trim) for part in parts) == count
+                trim_mesh, = [nodes[i] for i in boundary["children"] if nodes[i]["name"].startswith(trim)]
+                trim_top, = [part for part in data["meshes"][trim_mesh["mesh"]]["primitives"]
+                             if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                assert data["accessors"][trim_top["indices"]]["count"] == 6*(len(row["points"])-1)
                 curb, = [nodes[i] for i in boundary["children"]
                          if nodes[i]["name"].startswith("Station boundary curb")]
                 top, = [part for part in data["meshes"][curb["mesh"]]["primitives"]

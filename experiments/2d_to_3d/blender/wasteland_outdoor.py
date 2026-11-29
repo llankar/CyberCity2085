@@ -1477,15 +1477,14 @@ class WastelandOutdoors:
                                           bottom=.178, top=.322)
             coping.parent = group
             return
+        rail = build_survey_barrier("Station stair guard rail", points, .068,
+                                    self.steel, self.surveyed_surface, grid,
+                                    bottom=.486, top=.554)
+        rail.parent = group
         for (ax,ay),(bx,by) in zip(points, points[1:]):
             length = math.hypot(bx-ax,by-ay)
             yaw = math.atan2(by-ay,bx-ax)
             x, y = (ax+bx)/2, (ay+by)/2
-            rail = box("Station stair guard rail", (x,y,.52),
-                       (length*.48,.034,.034), self.steel,.009)
-            rail.rotation_euler.z = yaw
-            rail.parent = group
-            texture_box_top(rail, self.surveyed_surface, self.gw, self.gh)
             if length >= .85:
                 lower = box("Station stair lower rail", (x,y,.32),
                             (length*.44,.024,.024),self.steel,.007)
