@@ -23,14 +23,14 @@ def catalogue_environment(map_name):
     return Path(folder[1]) / (model[1] if model else "environment.glb")
 
 
-def billboard_build_maps(map_names):
-    """Build each requested billboard model once, using the scene's actual folder."""
+def catalogue_build_maps(map_names, exporter_folder):
+    """Resolve shared exports for one exporter, preserving request order."""
     registered = {entry["map"] for entry in json.loads((GODOT / "preproduction_catalog.json").read_text())}
     models = []
     for map_name in map_names:
         if map_name in registered:
             folder = catalogue_environment(map_name).parent
-            if folder.parent.name == "billboard_avenues":
+            if folder.parent.name == exporter_folder:
                 map_name = folder.name
         models.append(map_name)
     return list(dict.fromkeys(models))

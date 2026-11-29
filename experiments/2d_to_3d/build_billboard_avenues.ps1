@@ -13,9 +13,9 @@ $env:PYTHONPYCACHEPREFIX = Join-Path $labRoot 'cache/python'
 $resolveMaps = @'
 import sys
 sys.path.insert(0, sys.argv[1])
-from catalogue_test_assets import billboard_build_maps
+from catalogue_test_assets import catalogue_build_maps
 
-for map_name in billboard_build_maps(sys.argv[2:]):
+for map_name in catalogue_build_maps(sys.argv[2:], 'billboard_avenues'):
     print(map_name)
 '@
 $Maps = @(python -c $resolveMaps $PSScriptRoot @Maps)

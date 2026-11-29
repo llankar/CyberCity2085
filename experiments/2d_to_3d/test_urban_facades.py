@@ -405,13 +405,13 @@ def test_holo_square_exports_occludable_obstacles_and_landmark():
 
 
 def test_billboard_build_reuses_the_active_catalogue_exports():
-    from catalogue_test_assets import billboard_build_maps
+    from catalogue_test_assets import catalogue_build_maps
 
-    assert billboard_build_maps([
+    assert catalogue_build_maps([
         "cybercity_street_11_civic_plaza", "cybercity_street_10_civic_plaza",
         "wasteland_city_10_scavenger_plaza", "cybercity_street_16_billboard_avenue",
         "city_exterior_billboard_avenue",
-    ]) == [
+    ], "billboard_avenues") == [
         "cybercity_street_10_civic_plaza", "wasteland_city_05_scavenger_plaza",
         "cybercity_street_15_billboard_avenue", "city_exterior_billboard_avenue",
     ]

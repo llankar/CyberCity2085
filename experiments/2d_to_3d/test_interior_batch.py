@@ -2,6 +2,21 @@ from catalogue_test_assets import catalogue_environment, has_mesh
 from interior_batch import AGED_CONCRETE_INTERIORS, INTERIORS, fixtures
 
 
+def test_interior_build_resolves_shared_catalogue_exports():
+    from catalogue_test_assets import catalogue_build_maps
+
+    assert catalogue_build_maps([
+        "wasteland_inner_07_collapsed_tunnel",
+        "wasteland_inner_02_collapsed_tunnel",
+        "wasteland_inner_08_ruined_clinic",
+        "city_interior_blacksite_lab",
+    ], "interiors") == [
+        "wasteland_inner_02_collapsed_tunnel",
+        "wasteland_inner_03_ruined_clinic",
+        "city_interior_blacksite_lab",
+    ]
+
+
 def test_standalone_interiors_export_service_wall_caps():
     import json
     import struct

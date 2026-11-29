@@ -302,7 +302,9 @@ def main():
     from game.map_geometry import stroke_outline
     from rooftop_terrain import terrain
 
-    names = sys.argv[1:] or INTERIORS
+    from catalogue_test_assets import catalogue_build_maps
+
+    names = catalogue_build_maps(sys.argv[1:] or INTERIORS, "interiors")
     if any(name.endswith(("_medical_clinic", "_emergency_medbay")) for name in names):
         prepare_clinic_surfaces()
     if "city_interior_blacksite_lab" in names:
