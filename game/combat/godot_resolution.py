@@ -79,9 +79,10 @@ def resolve_godot_result(game_state,mission,result,session_id):
         objective_progress=result.get('objective_progress'),
         retreated=result['outcome']=='retreat',
     )
-    shadow.latest_mission_debrief.setdefault('deployment_vehicle', {})['heavy_strike_used'] = bool(
-        result.get('heavy_strike_used', False)
-    )
+    vehicle = shadow.latest_mission_debrief['deployment_vehicle']
+    if 'deployment_upgrades' in record:
+        vehicle['heavy_strike_available'] = 'heavy_strike' in record['deployment_upgrades']
+    vehicle['heavy_strike_used'] = bool(result.get('heavy_strike_used', False))
     shadow.latest_mission_debrief['external_combat']={k:deepcopy(result[k]) for k in
         ['outcome','turn_reached','enemies_killed','objective_completed','objective_progress'] if k in result}
     shadow.latest_mission_debrief['mission_outcome']=result['outcome']

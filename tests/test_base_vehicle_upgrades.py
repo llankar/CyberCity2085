@@ -160,14 +160,30 @@ def test_heavy_strike_is_exposed_only_while_vehicle_charge_is_available():
 
 
 def test_godot_heavy_strike_usage_reaches_mission_debrief(tmp_path):
-    state, mission, session, result = scenario(tmp_path)
+    state, mission, _, result = scenario(tmp_path)
     state.vehicle_upgrade_ids.append("heavy_strike")
+    path = write_godot_combat_handoff(
+        state, mission, handoff_path=tmp_path / "heavy-strike-handoff.json"
+    )
+    _, session = create_session(state, mission, path)
+    result["session_id"] = session["session_id"]
     result["heavy_strike_used"] = True
     resolve_godot_result(state, mission, result, session["session_id"])
     vehicle = state.latest_mission_debrief["deployment_vehicle"]
     assert vehicle["heavy_strike_available"]
     assert vehicle["heavy_strike_used"]
     assert "Nighthawk support strike used." in build_consequence_summary_lines(state, True, mission, [])
+
+
+def test_godot_rejects_heavy_strike_unavailable_at_deployment(tmp_path):
+    state, mission, session, result = scenario(tmp_path)
+    state.vehicle_upgrade_ids.append("heavy_strike")
+    result["heavy_strike_used"] = True
+
+    with pytest.raises(ValueError, match="unavailable at deployment"):
+        resolve_godot_result(state, mission, result, session["session_id"])
+
+    assert state.combat_sessions[session["session_id"]]["status"] == "pending"
 
 
 def test_nighthawk_uses_existing_local_vtol_art():

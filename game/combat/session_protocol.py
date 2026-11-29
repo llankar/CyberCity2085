@@ -51,6 +51,7 @@ def create_session(game_state, mission, handoff_path):
     )
     game_state.combat_sessions[session_id]=dict(mission_id=mission.id,status='pending',
         session=session,superseded_sessions=superseded,expected_agents=payload['squad'],expected_support=payload['support_assets'],
+        deployment_upgrades=list(payload.get('combat_ui', {}).get('deployment_upgrades', [])),
         mission=mission.to_dict(),equipment_snapshot=equipment_snapshot,
         checkpoints={phase:str((directory/('campaign_'+phase+'.json')).resolve()) for phase in ['before','after']})
     if resume is not None:
@@ -109,6 +110,9 @@ def validate_result(result, record, session_id):
         raise ValueError('objective_completed must be a boolean')
     if 'heavy_strike_used' in result and type(result['heavy_strike_used']) is not bool:
         raise ValueError('heavy_strike_used must be a boolean')
+    if result.get('heavy_strike_used') and 'deployment_upgrades' in record:
+        if 'heavy_strike' not in record['deployment_upgrades']:
+            raise ValueError('Heavy strike was unavailable at deployment')
     for group,expected,identity in [('agents',record['expected_agents'],'name'),('support',record['expected_support'],'id')]:
         rows=result.get(group)
         if not isinstance(rows,list):raise ValueError(f'Missing {group} state')
