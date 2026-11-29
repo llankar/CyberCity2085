@@ -6,7 +6,8 @@ import pytest
 from shapely import union_all
 from shapely.geometry import LineString, Point, Polygon
 
-from rooftop_terrain import FLOODED_AVENUE, MAPS, OUTPUT, ROOFTOPS, WATERFRONTS, terrain
+from catalogue_test_assets import catalogue_environment
+from rooftop_terrain import FLOODED_AVENUES, MAPS, ROOFTOPS, WATERFRONTS, terrain
 
 
 @pytest.mark.parametrize("map_name", sorted(ROOFTOPS | WATERFRONTS))
@@ -29,9 +30,9 @@ def test_rooftop_deck_has_no_faces_across_surveyed_voids(map_name):
         assert street.contains(Point((ax+bx)/2-.001*dy/length, (ay+by)/2+.001*dx/length))
 
 
-@pytest.mark.parametrize("map_name", sorted(ROOFTOPS | WATERFRONTS | {FLOODED_AVENUE}))
+@pytest.mark.parametrize("map_name", sorted(ROOFTOPS | WATERFRONTS | FLOODED_AVENUES))
 def test_native_export_preserves_terrain_levels(map_name):
-    path = OUTPUT / map_name / "environment.glb"
+    path = catalogue_environment(map_name)
     if not path.is_file():
         pytest.skip("Build the rooftop environments on E: first")
     with path.open("rb") as glb:
@@ -46,7 +47,7 @@ def test_native_export_preserves_terrain_levels(map_name):
         assert sum(name.startswith("Quay steel mooring bollard") for name in nodes) == sum(
             name.startswith("Quay rubber fender") for name in nodes
         )
-    elif map_name == FLOODED_AVENUE:
+    elif map_name in FLOODED_AVENUES:
         for car in ("car_mid", "car_e", "car_s", "car_nw"):
             parts = [data["nodes"][index] for index in nodes[f"Occludable_{car}"]["children"]]
             assert any(.10 < abs(part.get("rotation", [0, 0])[1]) < .65 for part in parts)
