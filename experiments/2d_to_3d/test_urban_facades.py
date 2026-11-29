@@ -186,6 +186,15 @@ def test_transit_platform_trim_uses_source_artwork(street):
         top, = [part for part in data["meshes"][trim["mesh"]]["primitives"]
                 if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
         assert "TEXCOORD_0" in top["attributes"]
+        if trim in trims:
+            identifier = trim["name"].removesuffix(" trim")
+            body = next(node for node in data["nodes"] if node["name"] == identifier)
+            bottom, = data["meshes"][body["mesh"]]["primitives"]
+            bounds = data["accessors"][bottom["attributes"]["POSITION"]]
+            crown = data["accessors"][top["attributes"]["POSITION"]]
+            for axis in (0, 2):
+                assert crown["min"][axis] < bounds["min"][axis]
+                assert crown["max"][axis] > bounds["max"][axis]
 
 
 @pytest.mark.parametrize("street", ("06", "11", "12"))

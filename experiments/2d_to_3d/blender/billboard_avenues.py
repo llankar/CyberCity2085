@@ -1230,7 +1230,8 @@ def build(name):
         if identifier.startswith(("pillar_", "platform_", "ramp_outer_")) or "_rail" in identifier:
             height = 1.8 if identifier.startswith("pillar_") else .22 if identifier.startswith("platform_") else .48
             finish = facade_surface if freeway and identifier.startswith("pillar_") else wall
-            box(identifier, (x,y,height/2), (w*.49,d*.49,height/2), finish).parent = group
+            # Recess the body slightly so its sides do not overlap the coping faces.
+            box(identifier, (x,y,height/2), (w*.48,d*.48,height/2), finish).parent = group
             trim = box(identifier + " trim", (x,y,height), (w*.49,d*.49,.035), frame)
             trim.parent = group
             texture_box_top(trim, roof, gw, gh)
