@@ -9,6 +9,7 @@ import bpy
 sys.path.insert(0, str(Path(__file__).parent))
 from create_hardsurface_crate import box, make_material
 from library_placement import place
+from service_wall_finish import project_wall_cap, wall_cap_material
 
 phase = Path("E:/CyberCity2085-3d-lab/generated/phase2")
 output = phase / "lab291"
@@ -151,6 +152,18 @@ assert count == 18 and len(families) == 4, (count, families)
 repo = Path(__file__).resolve().parents[3]
 survey = json.loads((repo / "experiments/2d_to_3d/lab_fixtures290.json").read_text())
 grid_w, grid_h = json.loads((repo / "assets/maps/city_interior_research_lab.walls.json").read_text())["grid"]
+wall_artwork = repo / "assets/maps/city_interior_research_lab.png"
+coping = wall_cap_material(wall_artwork, "Original research lab wall top artwork")
+for wall in bpy.context.scene.objects:
+    if wall.type != "MESH" or wall.parent is None:
+        continue
+    if bpy.data.objects.get("Lab261ServiceSkin_" + wall.parent.name) is None:
+        continue
+    identifier = wall.parent.name.removeprefix("Occludable_")
+    if wall.name != identifier and not wall.name.startswith(identifier + "partition"):
+        continue
+    rise = .009 if wall.dimensions.y > wall.dimensions.x else .018
+    project_wall_cap(wall, coping, (grid_w, grid_h), rise=rise)
 canvas_w, canvas_h = survey["canvas_size"]
 for fixture in survey["fixtures"]:
     for identifier in fixture["existing_overlaps"]:
