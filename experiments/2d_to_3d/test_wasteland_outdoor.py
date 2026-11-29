@@ -1253,7 +1253,11 @@ def test_wrecked_highway_heavy_wrecks_have_exposed_flatbeds(variant):
                          "convoy_reconstructed_wreck/model.glb")
     for name in ("north_collapsed_span", "south_collapsed_ramp"):
         roadbed = next(node for node in nodes if node["name"] == f"{name} retained roadbed")
-        top, = [part for part in data["meshes"][roadbed["mesh"]]["primitives"]
+        roadbed_parts = data["meshes"][roadbed["mesh"]]["primitives"]
+        assert {data["materials"][part["material"]]["name"] for part in roadbed_parts} == {
+            "Dark fractured concrete edge", "Original rooftop artwork",
+        }
+        top, = [part for part in roadbed_parts
                 if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
         assert "TEXCOORD_0" in top["attributes"]
     for identifier in ("wreck_mid_w", "wreck_mid_e", "wreck_e", "wreck_far_e", "wreck_middle5"):
