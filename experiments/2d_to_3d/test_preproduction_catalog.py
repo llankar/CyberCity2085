@@ -53,6 +53,19 @@ def test_exported_catalogue_models_are_self_contained():
             assert not item.get("uri") or item["uri"].startswith("data:"), (model, item["uri"])
 
 
+def test_portable_index_deduplicates_exports_without_lab_paths():
+    from portable_catalogue import portable_catalogue
+
+    if not catalogue_environment("wasteland_city_01_ruined_downtown").is_file():
+        pytest.skip("Build the experimental catalogue on E: first")
+    maps, assets = portable_catalogue()
+    assert len(maps) == 122
+    assert len(assets) == len(set(assets.values())) == 92
+    for name, relative_path in maps.items():
+        assert re.fullmatch(r"maps_3d/[a-z0-9_]+\.glb", relative_path)
+        assert assets[relative_path] == catalogue_environment(name).resolve()
+
+
 def test_selector_contains_a_preview_for_each_original_tactical_map():
     experiment = Path(__file__).resolve().parent
     godot = experiment / "godot"
