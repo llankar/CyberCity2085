@@ -531,6 +531,23 @@ class WastelandOutdoors:
                 elif self.overpass:
                     segment = self.concrete_guardrail(name,length,width,height)
                     segment.location = ((ax+bx)/2,(ay+by)/2,-.025)
+                    direction = Vector((bx-ax, by-ay)).normalized()
+                    normal = Vector((-direction.y, direction.x))
+                    # Adjacent profiles share a miter in plan, while retaining
+                    # their separate heights and the gaps between surveyed runs.
+                    for vertex in segment.data.vertices:
+                        at_start = vertex.co.x < 0
+                        if at_start and i:
+                            neighbor = Vector((ax, ay))-Vector(points[i-1])
+                        elif not at_start and i < len(points)-2:
+                            neighbor = Vector(points[i+2])-Vector((bx, by))
+                        else:
+                            continue
+                        neighbor.normalize()
+                        other_normal = Vector((-neighbor.y, neighbor.x))
+                        miter = (normal+other_normal)/(1+normal.dot(other_normal))
+                        vertex.co.x += vertex.co.y*miter.dot(direction)
+                    segment.data.update()
                     if "_rail" in name:
                         # Project only onto the horizontal crown. The near-
                         # vertical shoulders need intact concrete UVs.
