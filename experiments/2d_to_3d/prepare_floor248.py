@@ -408,6 +408,11 @@ def main():
         ]}
         result = restore_donor_pavement(result, original, {**survey, "walls": [dock]},
                                         {"crane_dock_paving": (861,145,902,176)})
+    if args.map == "cybercity_street_04_waterfront_docks":
+        result = restore_donor_pavement(result, original, survey, {
+            "north_cargo_w": (350, 20, 412, 82),
+            "north_cargo_e": (550, 20, 612, 82),
+        })
     if args.map == "city_industrial_dockside_terminal":
         result = restore_donor_pavement(result, original, survey, {
             "North moored cargo vessel": (264, 444, 322, 604),
