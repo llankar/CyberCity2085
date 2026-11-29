@@ -1511,8 +1511,8 @@ class WastelandOutdoors:
                                      (width*.26,depth*.13,.085))
             slab.rotation_euler.y = outside*tilt
             slab.parent = group
-            top = max(slab.data.polygons, key=lambda face: face.normal.z)
-            self.project_source_top(slab.data, top, slab.location.x, slab.location.y, 0)
+            if self.surveyed_surface is not None:
+                texture_box_top(slab, self.surveyed_surface, self.gw, self.gh)
         box("Scavenger exposed floor beam", (x+outside*width*.32,y,1.36),
             (.055,depth*.38,.073), self.steel,.02).parent = group
 
@@ -1555,9 +1555,8 @@ class WastelandOutdoors:
             fragment.rotation_euler.y = tilt
             fragment.rotation_euler.z = street*tilt
             fragment.parent = group
-            cap = max(fragment.data.polygons, key=lambda face: face.normal.z)
-            self.project_source_top(fragment.data, cap, fragment.location.x, fragment.location.y,
-                                    fragment.rotation_euler.z)
+            if self.surveyed_surface is not None:
+                texture_box_top(fragment, self.surveyed_surface, self.gw, self.gh)
         # Anchor exposed reinforcement to the tilted slab so it follows the
         # fracture rather than floating above the flooded ground.
         for offset, reach, bend in ((-.13,.16,-.17), (.02,.23,.09), (.14,.12,.22)):
