@@ -2,11 +2,19 @@
 
 Date: November 13, 2026
 
-## Current verified installation · 60c9df9c
+## Current verified installation · 993cc8c4
+
+- [x] Inno Setup, isolated installation, installed startup and save roundtrip passed.
+- [x] Installed Godot passed the hostile patrol and fog regression.
+- [x] Three isolated source mission returns passed on Windows for victory, defeat and retreat.
+- [ ] Native aid animation and authoring resource exclusion changes still need to be packaged.
+
+Keep Setup and its seven BIN files together in `E:/CyberCity2085-builds/cybercity-build-6f43b71e48b14246ba29df2c6343313a/dist/installer`. Logs and the SHA-256 manifest are in `E:/CyberCity2085-builds/verify-993cc8c4`.
+
+## Previous verified installation · 60c9df9c
 
 - [x] Isolated installation and installed startup smoke passed, including save roundtrip and the 122 map records.
 - [x] The source gate for the armory, vehicle, management and tactical recovery changes passed 164 tests and five subtests with native Godot.
-- [ ] The later patrol and district complication changes still need to be packaged.
 
 Keep Setup and its seven BIN files together in `E:/CyberCity2085-builds/cybercity-build-1343ba97a6e446b798262bf7e4e6c88e/dist/installer`. The setup log, smoke report and SHA-256 manifest are in `E:/CyberCity2085-builds/verify-60c9df9c`.
 
