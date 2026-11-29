@@ -1937,6 +1937,8 @@ func _action_ap_cost(action: String) -> int:
 func _enemy_act(enemy_index: int) -> void:
 	var enemy   := enemy_units[enemy_index] as Dictionary
 	var initial_cell := _cell_position(enemy)
+	var movement_route: Array[Vector2i] = [initial_cell]
+	var token_key := "e%d" % enemy_index
 	var subtype := str(enemy.get("enemy_subtype", "grunt")).to_lower()
 	var ap: int = int(enemy.get("ap", 2))
 	var rng: int = _subtype_attack_range(subtype)
@@ -1974,12 +1976,12 @@ func _enemy_act(enemy_index: int) -> void:
 			var destination := route[search_steps]
 			enemy["position"] = destination
 			ap -= search_steps
-			var search_key := "e%d" % enemy_index
-			if _unit_tokens.has(search_key):
-				_visual_move_token(search_key, route.slice(0, search_steps + 1), enemy)
+			movement_route.append_array(route.slice(1, search_steps + 1))
 		ti = _enemy_engagement_target(enemy_index, subtype, rng)
 		if ti < 0:
 			if _cell_position(enemy) != initial_cell:
+				if _unit_tokens.has(token_key):
+					_visual_move_token(token_key, movement_route, enemy)
 				_trigger_overwatch(enemy_index)
 			enemy["ap"] = 0
 			enemy_units[enemy_index] = enemy
@@ -2028,15 +2030,15 @@ func _enemy_act(enemy_index: int) -> void:
 				if _is_cell_occupied(route[step], -1, enemy_index):
 					break
 				enemy["position"] = route[step]
+				movement_route.append(route[step])
 				ap -= 1
 			var destination := _cell_position(enemy)
 			dist = absi(destination.x - tp.x) + absi(destination.y - tp.y)
-			var ekey := "e%d" % enemy_index
-			if destination != ep and _unit_tokens.has(ekey):
-				_visual_move_token(ekey, route.slice(0, route.find(destination) + 1), enemy)
 
 	# ── Attack phase ──────────────────────────────────────────────────────────
 	if _cell_position(enemy) != initial_cell:
+		if _unit_tokens.has(token_key):
+			_visual_move_token(token_key, movement_route, enemy)
 		_trigger_overwatch(enemy_index)
 		if int(enemy.get("hp", 0)) <= 0 or battle_ended:
 			return

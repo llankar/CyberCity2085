@@ -1636,3 +1636,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-PSI-FOCUS-LOADOUT-CHECK - Require the active operative to provide the squad stress-relief action.
 - [x] GODOT-PLAYER-OCCUPIED-ROUTES - Price and animate the same movement path around occupied cells.
 - [x] GODOT-ENEMY-VALIDATED-ROUTE-ANIMATION - Animate accepted enemy routes around occupied cells.
+- [x] GODOT-ENEMY-CONTINUOUS-ACQUISITION-ROUTE - Preserve movement continuity when patrol turns into pursuit.
