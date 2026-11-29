@@ -622,6 +622,13 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                     assert sum(nodes[i]["name"].startswith("Quay bollard crown")
                                for i in quay["children"]) == bollards
         if name.endswith("_ruined_transit_plaza"):
+            seats = [node for node in nodes if node["name"].startswith(
+                ("Station bench slat", "Station bench backrest"))]
+            assert len(seats) == 8
+            for seat in seats:
+                top, = [part for part in data["meshes"][seat["mesh"]]["primitives"]
+                        if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                assert "TEXCOORD_0" in top["attributes"]
             for row in surveyed:
                 identifier = row["id"]
                 if not identifier.startswith("stairs_") or "rect" not in row:
