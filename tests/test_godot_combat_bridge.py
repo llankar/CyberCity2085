@@ -14,6 +14,7 @@ from game.character import Character
 from game.combat.godot_bridge import (
     GODOT_COMBAT_PROJECT_DIR,
     _installed_3d_map,
+    _map_payload,
     build_godot_combat_command,
     build_godot_combat_payload,
     find_godot_executable,
@@ -39,6 +40,27 @@ def test_installed_map_resolution_preserves_the_2d_fallback(tmp_path):
     (tmp_path / "maps_3d").mkdir()
     (tmp_path / "maps_3d/warehouse.glb").touch()
     assert _installed_3d_map(tmp_path, original) == "maps_3d/warehouse.glb"
+
+
+def test_source_launch_resolves_the_development_catalogue(tmp_path, monkeypatch):
+    installed = tmp_path / "game"
+    installed.mkdir()
+    monkeypatch.chdir(installed)
+    monkeypatch.setenv("CYBERCITY_DEV_3D_CATALOGUE", str(tmp_path))
+    (tmp_path / "maps_3d").mkdir()
+    model = tmp_path / "maps_3d/warehouse.glb"
+    model.touch()
+    (tmp_path / "maps_3d.json").write_text(
+        json.dumps({"warehouse": "maps_3d/warehouse.glb"}), encoding="utf-8"
+    )
+    from game.battle_maps import BattleMapEntry
+
+    with patch("game.combat.godot_bridge.select_battle_map_entry",
+               return_value=BattleMapEntry("warehouse", "warehouse.png", "Warehouse", "city", "industrial")), \
+         patch("game.map_geometry.load_map_geometry", return_value={}):
+        assert _map_payload(_mission())["model_3d"] == model.as_posix()
+        monkeypatch.setattr("game.combat.godot_bridge.sys.frozen", True, raising=False)
+        assert "model_3d" not in _map_payload(_mission())
 
 
 def _mission() -> MissionTemplate:

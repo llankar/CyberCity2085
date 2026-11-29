@@ -149,6 +149,13 @@ def _map_payload(mission: MissionTemplate) -> dict[str, Any]:
         "geometry": load_map_geometry(map_entry.path),
     }
     model = _installed_3d_map(Path.cwd(), map_entry.path)
+    if model is None and not getattr(sys, "frozen", False):
+        development_catalogue = os.environ.get("CYBERCITY_DEV_3D_CATALOGUE")
+        if development_catalogue:
+            root = Path(development_catalogue).resolve()
+            development_model = _installed_3d_map(root, map_entry.path)
+            if development_model is not None:
+                model = (root / development_model).as_posix()
     if model is not None:
         payload["model_3d"] = model
     return payload

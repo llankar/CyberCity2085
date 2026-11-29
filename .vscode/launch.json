@@ -3,10 +3,14 @@
     "configurations": [
         {
             "name": "RunCyberCity2085",
-            "type": "python",
+            "type": "debugpy",
             "request": "launch",
             "program": "${workspaceFolder}/main.py",
-            "console": "integratedTerminal"
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "CYBERCITY_DEV_3D_CATALOGUE": "E:/CyberCity2085-3d-lab/current-catalogue"
+            }
         }
     ]
 }
