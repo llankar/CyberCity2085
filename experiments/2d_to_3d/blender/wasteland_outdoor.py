@@ -2270,9 +2270,9 @@ class WastelandOutdoors:
                      (length*.164,width*.025,.307), self.dark)
                 for elevation in (.49, 1.13):
                     part("Wagon sliding door runner", length*.065,side*width*.455,elevation,
-                         (length*.238,.018,.026),self.steel)
+                         (length*.238,.018,.026),self.wagon_wheel)
                 part("Wagon sliding door pull", -length*.115,side*width*.457,.79,
-                     (.027,.024,.072),self.steel)
+                     (.027,.024,.072),self.wagon_wheel)
                 for bay in (-.35,-.22,.22,.35):
                     part("Wagon cladding rib", bay*length,side*width*.434,.82,
                          (.024,.018,.357), self.steel)
