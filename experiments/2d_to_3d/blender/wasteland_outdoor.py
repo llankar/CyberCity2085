@@ -634,6 +634,19 @@ class WastelandOutdoors:
                     faces.append((layer+i,layer+j,layer+j+n,layer+i+n))
             broken_deck = (self.overpass or self.wrecked_highway) and ("span" in name or "ramp" in name)
             if broken_deck:
+                if self.overpass:
+                    for index, point in enumerate(points):
+                        current = Vector(point)
+                        incoming = current - Vector(points[index-1])
+                        outgoing = Vector(points[(index+1)%n]) - current
+                        # Recess convex corners of the intermediate ring only.
+                        # Keep the crest, ground silhouette and concave gaps intact.
+                        if incoming.cross(outgoing) > 0:
+                            a, b = incoming.normalized(), outgoing.normalized()
+                            inward = Vector((-a.y-b.y, a.x+b.x)).normalized()
+                            depth = min(.10, incoming.length*.12, outgoing.length*.12)
+                            x, y = current + inward*depth
+                            vertices[n+index] = (x, y, vertices[n+index][2])
                 # A dark intact substrate separates the lifted fragments.
                 # Each inset face stays inside the original surveyed outline.
                 substrate = min(crest)-.06
