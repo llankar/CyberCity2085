@@ -1245,6 +1245,15 @@ def test_server_banks_export_as_grouped_cabinets_with_power_indicators():
                     data["materials"][part["material"]]["name"] == "Original relay room worktop artwork"
                     for part in primitives
                 ), workstation["name"]
+        if map_name.endswith("_data_relay_room"):
+            _, selected = fixtures(map_name)
+            roots = {node["name"]: node for node in nodes}
+            for identifier, kind in selected.items():
+                if kind != "partition":
+                    continue
+                group = roots[f"Occludable_{identifier}"]
+                assert any(nodes[index]["name"].startswith("Relay partition kickplate")
+                           for index in group["children"])
         for index in banks:
             parts = data["meshes"][nodes[index]["mesh"]]["primitives"]
             materials = {data["materials"][part["material"]]["name"] for part in parts}

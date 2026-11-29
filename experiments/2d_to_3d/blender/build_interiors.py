@@ -439,6 +439,17 @@ def build(name):
             partition = bpy.data.objects.new(identifier, mesh)
             bpy.context.collection.objects.link(partition)
             partition.parent = group
+            if relay_room and kind == "partition":
+                for a, b in zip(outline, outline[1:]+outline[:1]):
+                    edge = Vector(b) - Vector(a)
+                    if edge.length < .65:
+                        continue
+                    outward = Vector((edge.y, -edge.x)).normalized()
+                    center = (Vector(a) + Vector(b))/2 + outward*.016
+                    kickplate = box("Relay partition kickplate", (*center,.20),
+                                    (edge.length*.48,.031,.11),relay_server_frame,.009)
+                    kickplate.rotation_euler.z = math.atan2(edge.y, edge.x)
+                    kickplate.parent = group
             if kind == "rubble" and collapsed_tunnel:
                 # Seat exposed reinforcement along the longest break in each slab.
                 edge = max(range(count), key=lambda i: math.dist(outline[i],outline[(i+1)%count]))
