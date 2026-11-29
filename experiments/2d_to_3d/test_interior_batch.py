@@ -317,6 +317,16 @@ def test_substation_exports_all_surveyed_equipment_groups():
                 if data["materials"][part["material"]]["name"] == "Substation source equipment tops"]
         assert "TEXCOORD_0" in top["attributes"]
 
+    pads = [node for node in nodes if " retained service pad" in node["name"]]
+    assert len(pads) == 8
+    for node, finish in [(node, "Substation source ground") for node in pads] + [
+        (by_name["central_control operator cabinet"], "Substation source equipment tops"),
+    ]:
+        top, = [part for part in data["meshes"][node["mesh"]]["primitives"]
+                if data["materials"][part["material"]]["name"] == finish]
+        assert "TEXCOORD_0" in top["attributes"]
+
+
 def test_factory_console_and_shelf_groups_are_native_geometry():
     import json
     from pathlib import Path

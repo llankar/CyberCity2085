@@ -41,6 +41,7 @@ nodes = equipment_top.node_tree.nodes
 artwork = nodes.new("ShaderNodeTexImage")
 artwork.image = bpy.data.images.load(str(source.with_suffix(".png")))
 equipment_top.node_tree.links.new(artwork.outputs["Color"], nodes["Principled BSDF"].inputs["Base Color"])
+retained_pads = []
 equipment_count = wall_count = accessory_count = 0
 for row in survey["walls"]:
     identifier = row["id"]
@@ -90,8 +91,8 @@ for row in survey["walls"]:
             wall_count += 1
     elif identifier.endswith("_transformer"):
         # This low deck stays visible through cutaways of the equipment above it.
-        box(identifier+" retained service pad", (x,y,.021),
-            (w*.499,d*.499,.026), pad, .008)
+        retained_pads.append(box(identifier+" retained service pad", (x,y,.021),
+                                 (w*.499,d*.499,.026), pad, .008))
         vertical = d > w
         length, width = (d,w) if vertical else (w,d)
         for side in (-1, 1):
@@ -105,8 +106,10 @@ for row in survey["walls"]:
         length, depth = max(w,d),min(w,d)
         if "console" in identifier or identifier == "central_control":
             height = .98 if identifier == "central_control" else .82
-            box(identifier+" operator cabinet", (x,y,height/2),
-                (w*.45,d*.42,height/2), steel).parent = group
+            cabinet = box(identifier+" operator cabinet", (x,y,height/2),
+                          (w*.45,d*.42,height/2), steel)
+            cabinet.parent = group
+            texture_box_top(cabinet, equipment_top, gw, gh)
             box(identifier+" telemetry bezel", (x,y-d*.10,height+.028),
                 (w*.36,d*.18,.028), copper).parent = group
             box(identifier+" telemetry screen", (x,y-d*.10,height+.061),
@@ -126,8 +129,8 @@ for row in survey["walls"]:
         elif identifier in {"west_substation", "east_substation"}:
             # The source banks flank the central aisle, with service panels facing it.
             inward = 1 if identifier == "west_substation" else -1
-            box(identifier+" retained service pad", (x,y,.021),
-                (w*.499,d*.499,.026), pad, .008)
+            retained_pads.append(box(identifier+" retained service pad", (x,y,.021),
+                                     (w*.499,d*.499,.026), pad, .008))
             box(identifier+" switchgear base", (x,y,.18),
                 (w*.46,d*.45,.13), steel).parent = group
             duct = box(identifier+" bus duct", (x-inward*w*.18,y,.55),
@@ -150,6 +153,8 @@ nodes = floor.node_tree.nodes
 texture = nodes.new("ShaderNodeTexImage")
 texture.image = bpy.data.images.load(str(output / "floor.png"))
 floor.node_tree.links.new(texture.outputs["Color"], nodes.get("Principled BSDF").inputs["Base Color"])
+for service_pad in retained_pads:
+    texture_box_top(service_pad, floor, gw, gh)
 bpy.ops.mesh.primitive_plane_add(size=2, location=(0,0,-.025))
 bpy.context.object.scale = (gw/2,gh/2,1)
 bpy.context.object.data.materials.append(floor)
