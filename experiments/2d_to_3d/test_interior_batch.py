@@ -381,6 +381,13 @@ def test_substation_exports_all_surveyed_equipment_groups():
                         if material["name"] == "Substation bolted service pad")
     assert "normalTexture" in pad_material
     by_name = {node["name"]: node for node in nodes}
+    tank_groups = [node for node in roots if node["name"].endswith("_tanks")]
+    assert tank_groups
+    for group in tank_groups:
+        parts = [nodes[index]["name"] for index in group["children"]]
+        assert sum(" flanged lid" in part for part in parts) == 2
+        assert sum(" retaining band" in part for part in parts) == 2
+        assert sum(" crossover manifold" in part for part in parts) == 1
     for identifier in ("north_pipes", "central_trunk_n", "central_trunk_s", "south_pipes"):
         group = by_name[f"Occludable_{identifier}"]
         (bundle_index,) = group["children"]

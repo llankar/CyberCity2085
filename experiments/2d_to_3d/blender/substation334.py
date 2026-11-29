@@ -136,12 +136,24 @@ for row in survey["walls"]:
         elif identifier.endswith("_tanks"):
             radius = min(w*.33,d*.16)
             for offset in (-.26,.26):
-                bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=radius, depth=1.24,
-                                                    location=(x,y+offset*d,.62))
-                tank = bpy.context.object
-                tank.name = identifier + " reservoir"
-                tank.data.materials.append(steel)
-                tank.parent = group
+                tank_y = y+offset*d
+                for label, scale, depth, elevation, material in (
+                    ("reservoir", .94, 1.12, .60, steel),
+                    ("mounting collar", 1, .10, .08, steel),
+                    ("retaining band", 1, .064, .82, copper),
+                    ("flanged lid", 1, .086, 1.16, pad),
+                    ("inspection cap", .40, .10, 1.25, copper),
+                ):
+                    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=radius*scale,
+                                                        depth=depth, location=(x,tank_y,elevation))
+                    component = bpy.context.object
+                    component.name = f"{identifier} {label}"
+                    component.data.materials.append(material)
+                    for face in component.data.polygons:
+                        face.use_smooth = abs(face.normal.z) < .1
+                    component.parent = group
+            box(identifier+" crossover manifold", (x,y,1.25),
+                (radius*.22,d*.26,.035), copper,.018).parent = group
         elif identifier in {"west_substation", "east_substation"}:
             # The source banks flank the central aisle, with service panels facing it.
             inward = 1 if identifier == "west_substation" else -1
