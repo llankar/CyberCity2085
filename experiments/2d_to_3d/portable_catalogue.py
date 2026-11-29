@@ -1,6 +1,9 @@
 """Build an install-relative map index and a separate list of staging inputs."""
+import argparse
 import json
 from pathlib import Path
+import shutil
+from tempfile import TemporaryDirectory
 
 from catalogue_test_assets import GODOT, catalogue_environment
 
@@ -23,6 +26,27 @@ def portable_catalogue():
     return maps, assets
 
 
+def stage_portable_catalogue(output, maps, assets):
+    output = output.resolve()
+    if output.drive.upper() != "E:":
+        raise ValueError("Stage the experimental catalogue on E:")
+    if output.exists():
+        raise FileExistsError(output)
+    with TemporaryDirectory(dir=output.parent, prefix="catalogue-stage-") as temp:
+        stage = Path(temp) / "payload"
+        (stage / "maps_3d").mkdir(parents=True)
+        for destination, source in assets.items():
+            shutil.copyfile(source, stage / destination)
+        (stage / "maps_3d.json").write_text(json.dumps(maps, indent=2) + "\n", encoding="utf-8")
+        stage.rename(output)
+
+
 if __name__ == "__main__":
-    maps, _ = portable_catalogue()
-    print(json.dumps(maps, indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--stage", type=Path, help="New output directory on E:")
+    args = parser.parse_args()
+    maps, assets = portable_catalogue()
+    if args.stage:
+        stage_portable_catalogue(args.stage, maps, assets)
+    else:
+        print(json.dumps(maps, indent=2))
