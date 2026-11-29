@@ -243,7 +243,10 @@ def main():
             or args.map.endswith(("_civic_plaza", "_industrial_district", "_freight_yard",
                                   "_waterfront_docks", "_bridge_access", "_neon_market_alley"))):
         with Image.open(LAB / "sources/environment169/concrete_wall_001/diff.jpg") as concrete:
-            ImageOps.colorize(concrete.convert("L"), "#151f27", "#667685").save(out / "facade_concrete.png")
+            facade_grain = concrete.convert("L")
+            if args.map.endswith("_waterfront_docks"):
+                facade_grain = ImageOps.autocontrast(facade_grain, cutoff=2)
+            ImageOps.colorize(facade_grain, "#151f27", "#667685").save(out / "facade_concrete.png")
     if args.surface_detail:
         result = restore_surface_detail(result, mask, Image.open(args.surface_detail), max(16, result.width//40))
     if args.map.endswith("_transit_interchange"):
