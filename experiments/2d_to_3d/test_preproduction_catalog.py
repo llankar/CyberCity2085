@@ -173,3 +173,8 @@ def test_bridge_deck_and_river_are_separated_in_height(street):
             assert material["name"] == "Bridge weathered concrete"
             assert "baseColorTexture" in material["pbrMetallicRoughness"]
             assert "TEXCOORD_0" in face["attributes"]
+            supports = [node for node in data["nodes"]
+                        if node["name"].startswith(label+" bearing support")]
+            assert len(supports) == 2
+            for support in supports:
+                assert low < support["translation"][1] < high

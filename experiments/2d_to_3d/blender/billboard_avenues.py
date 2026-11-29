@@ -351,6 +351,12 @@ def build_bridge_surfaces(floor, water, retaining, fascia, roof, grid, canvas, n
             center.z -= height
             rib = box(label+" structural rib", center, (edge.length/2,.075,.064), retaining,.02)
             rib.rotation_euler.z = math.atan2(edge.y,edge.x)
+        for fraction in (.14, .86):
+            center = a.lerp(b, fraction) + normal*.075
+            center.z -= .70
+            support = box(label+" bearing support", center,
+                          (min(.28,edge.length*.04),.16,.49), retaining,.023)
+            support.rotation_euler.z = math.atan2(edge.y,edge.x)
 
 
 def build_freeway_deck(floor, wall, frame, roof, grid, canvas, rail_rows, *, concrete):
