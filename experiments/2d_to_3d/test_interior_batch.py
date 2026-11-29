@@ -464,6 +464,13 @@ def test_dockside_exports_all_surveyed_obstacle_groups():
                     and (row["id"].endswith("_wall") or "_outer_" in row["id"])]
     assert office_walls
     by_name = {node["name"]: node for node in nodes}
+    for identifier in ("south_cargo_blue", "south_cargo_red"):
+        root = by_name[f"Occludable_{identifier}"]
+        container, = [nodes[i] for i in root["children"]
+                      if nodes[i]["name"].startswith("Warehouse shipping container")]
+        roof, = [part for part in gltf["meshes"][container["mesh"]]["primitives"]
+                 if gltf["materials"][part["material"]]["name"] == "Dockside source upper surfaces"]
+        assert "TEXCOORD_0" in roof["attributes"]
     quay_barriers = [row["id"] for row in survey["walls"]
                      if row["id"].startswith("quay_barrier_")]
     assert len(quay_barriers) == 3

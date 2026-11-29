@@ -93,7 +93,8 @@ for row in survey["walls"]:
         vertical = depth > width
         length, thickness = (depth,width) if vertical else (width,depth)
         build_container(group,x,y,length,thickness,skins[color],steel,beam,
-                        yaw=math.pi/2 if vertical else 0)
+                        yaw=math.pi/2 if vertical else 0,
+                        roof_projection=(source_tops,gw,gh))
         containers += 1
     elif is_forklift:
         build_forklift(group, identifier, x, y, width, depth, beam, steel)
