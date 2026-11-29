@@ -128,6 +128,10 @@ def test_waterfront_quays_export_lattice_cranes(map_name, expected_cranes):
     for crane in cranes:
         primitives = gltf["meshes"][crane["mesh"]]["primitives"]
         assert sum(gltf["accessors"][part["indices"]]["count"] for part in primitives) >= 540
+        tops, = [part for part in primitives
+                 if gltf["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+        assert gltf["accessors"][tops["indices"]]["count"] == 12
+        assert "TEXCOORD_0" in tops["attributes"]
     # glTF +Z is south on these maps. Inspect the exported envelope in world space.
     dockside_reaches = {
         "crane_nw": (2, "min", -13.0),

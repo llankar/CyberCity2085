@@ -27,9 +27,7 @@ def build_crane(group, x, y, width, depth, steel, beam, *, height, outreach=2.65
                (min(width*.41,.36),min(depth*.14,.44),.12) if compact_footings
                else (width*.41,depth*.14,.12), steel)
         if project_footing_top is not None:
-            footing = parts[-1]
-            top = max(footing.data.polygons, key=lambda face: face.normal.z)
-            project_footing_top(footing.data, top, x, foot_y, 0)
+            project_footing_top(parts[-1])
         member("Crane portal leg", (x,y+side*depth*.32,height*.5),
                (.13,.15,height*.5), beam)
     member("Crane portal beam", (x,y,height), (.16,depth*.44,.14), beam)

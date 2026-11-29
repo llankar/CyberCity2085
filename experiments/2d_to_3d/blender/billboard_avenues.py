@@ -1115,7 +1115,9 @@ def build(name):
                         basin_depth=DOCK_BASIN_DEPTH, submerged_feet=submerged_feet,
                         compact_footings=name == "city_transit_freight_yard",
                         lattice_jib=waterfront or name == "city_transit_freight_yard",
-                        jib_yaw=jib_yaw if waterfront else 0.0)
+                        jib_yaw=jib_yaw if waterfront else 0.0,
+                        project_footing_top=(lambda footing: texture_box_top(footing, roof, gw, gh))
+                        if waterfront else None)
             continue
         if "container" in identifier or "cargo" in identifier:
             vertical = d > w

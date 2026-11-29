@@ -839,7 +839,9 @@ class WastelandOutdoors:
             detailed_crane = self.cratered_waterfront or self.trainyard
             build_crane(group,x,y,w,d,self.dark,self.steel,height=3.4,outreach=min(length,2.5),
                         lattice_jib=detailed_crane,
-                        project_footing_top=self.project_source_top if detailed_crane else None)
+                        project_footing_top=(
+                            lambda footing: texture_box_top(footing, self.surveyed_surface, self.gw, self.gh)
+                        ) if detailed_crane and self.surveyed_surface is not None else None)
         elif name in {"west_pipe", "east_pipe", "east_pipe2", "south_pipe", "sw_tank"}:
             self.basin_drain(group, name, x, y, w, d)
         elif any(part in name for part in ("pipe","tank","shelf")):
