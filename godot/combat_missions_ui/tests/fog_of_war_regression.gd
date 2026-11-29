@@ -348,6 +348,12 @@ func run() -> void:
 	assert("25 stress per living" in mission._hud._action_btns["Psi Focus"].tooltip_text)
 	assert("12 HP to this agent" in mission._hud._action_btns["Trauma Patch"].tooltip_text)
 	var previous_handoff: Dictionary = mission.handoff
+	mission.handoff = {"mission": {"starting_enemy_count": 8}}
+	var authored_units: Array[Dictionary] = mission._build_enemy_units()
+	var spawn_cells := {}
+	for enemy in authored_units:
+		spawn_cells[enemy.position] = true
+	assert(authored_units.size() == 8 and spawn_cells.size() == 8, "authored encounters are not truncated or stacked")
 	mission.handoff = {"squad": [
 		{"name": "Armed", "available_actions": ["Move", "Pistol Shot"]},
 		{"name": "Unarmed", "available_actions": ["Move", "Defend", "Overwatch"]},

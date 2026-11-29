@@ -73,6 +73,7 @@ def _mission_payload(mission: MissionTemplate) -> dict[str, Any]:
         "target_faction": mission.target_faction,
         "district": str(mission.district),
         "risk_level": mission.risk_level,
+        "starting_enemy_count": mission.starting_enemy_count,
         "duration_days": mission.duration_days,
         "fund_reward": mission.fund_reward,
         "enemy_theme": getattr(mission, "enemy_theme", ""),

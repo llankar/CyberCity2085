@@ -2407,7 +2407,7 @@ func _build_player_units() -> Array[Dictionary]:
 
 func _build_enemy_units() -> Array[Dictionary]:
 	var mission    := _mission_data()
-	var count: int  = maxi(1, mini(6, int(mission.get("starting_enemy_count", 3))))
+	var count := clampi(int(mission.get("starting_enemy_count", 3)), 1, GRID_ROWS * 2)
 	var theme      := str(mission.get("enemy_theme", "generic")).to_lower()
 	var subtypes: Array[String] = ["grunt", "psi", "sniper", "elite", "commander", "grunt"]
 	var units: Array[Dictionary] = []
@@ -2428,7 +2428,7 @@ func _build_enemy_units() -> Array[Dictionary]:
 			"hp":            hp, "max_hp": hp,
 			"stress":        0,  "ap": 2,
 			"initiative":    init,
-			"position":      Vector2i(GRID_COLS - 2 - (i % 2), 1 + (i % 4) * 2),
+			"position":      Vector2i(GRID_COLS - 2 - (i % 2), (1 + (i >> 1)) % GRID_ROWS),
 			"kind":          "enemy",
 			"enemy_subtype": sub,
 			"enemy_theme":   theme,

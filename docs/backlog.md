@@ -944,3 +944,4 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] MISSION-DEBRIEF-EFFECT-LABELS - Render readable English labels for mission consequence deltas.
 - [x] MISSION-BRIEFING-DISTRICT-PREVIEW - Expose possible district deltas in the predeployment complications card.
 - [x] WINDOWS-GODOT-SMOKE-DIAGNOSTICS - Report process exit code and output even when Godot creates no log.
+- [x] GODOT-AUTHORED-ENCOUNTER-COUNTS - Preserve authored enemy headcount in tactical deployment.

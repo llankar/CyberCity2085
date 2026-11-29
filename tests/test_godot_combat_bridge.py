@@ -78,6 +78,11 @@ def _mission() -> MissionTemplate:
 
 
 class GodotCombatBridgeTest(unittest.TestCase):
+    def test_payload_preserves_authored_encounter_size(self) -> None:
+        mission = _mission()
+        mission.starting_enemy_count = 8
+        self.assertEqual(build_godot_combat_payload(GameState(), mission)["mission"]["starting_enemy_count"], 8)
+
     def test_rescue_and_recon_share_arcade_marker_offsets(self) -> None:
         state = GameState(characters=[Character("Vera")], selected_agent_names=["Vera"])
         mission = _mission()
