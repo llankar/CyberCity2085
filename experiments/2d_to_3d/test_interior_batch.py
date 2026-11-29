@@ -525,6 +525,8 @@ def test_dockside_exports_all_surveyed_obstacle_groups():
     assert len(forklifts) == 8
     for forklift in forklifts:
         parts = [nodes[index]["name"] for index in forklift["children"]]
+        assert sum(part.endswith("guard post") or "guard post." in part for part in parts) == 4
+        assert sum(" mast rail" in part for part in parts) == 2
         assert sum(" fork" in part for part in parts) == 2
         assert sum(" wheel" in part for part in parts) == 4
 

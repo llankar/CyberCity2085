@@ -13,9 +13,17 @@ def build_forklift(group, identifier, x, y, w, d, skin, frame):
     group.rotation_euler.z = math.pi/2 if vertical else 0
     parts = [
         ("counterweight", (-length*.19,0,.28), (length*.27,width*.40,.23), skin),
-        ("cab", (-length*.11,0,.66), (length*.21,width*.32,.24), frame),
-        ("mast", (length*.14,0,.58), (.055,width*.31,.57), frame),
+        ("overhead guard", (-length*.11,0,.93), (length*.21,width*.33,.039), frame),
+        ("seat cushion", (-length*.15,0,.55), (length*.09,width*.16,.048), frame),
+        ("seat back", (-length*.23,0,.64), (length*.026,width*.16,.10), frame),
+        ("lifting carriage", (length*.16,0,.26), (length*.044,width*.32,.064), frame),
     ]
+    for side in (-1, 1):
+        parts.append(("mast rail", (length*.14,side*width*.245,.58),
+                      (length*.039,width*.049,.57), frame))
+        for along in (-.29,.07):
+            parts.append(("guard post", (length*along,side*width*.294,.71),
+                          (length*.026,width*.029,.21), frame))
     parts.extend(("fork", (length*.30,width*side*.19,.09),
                   (length*.19,width*.064,.034), frame) for side in (-1,1))
     for label, position, size, material in parts:
