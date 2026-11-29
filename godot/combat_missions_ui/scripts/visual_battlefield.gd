@@ -22,6 +22,7 @@ func _process(delta: float) -> void:
 	_redraw_clock += delta
 	if _redraw_clock >= 1.0 / (30.0 if quality > 0 else 15.0):
 		_redraw_clock = 0
+		_update_environment_resolution()
 		queue_redraw()
 
 func _draw_vignette() -> void:
@@ -206,6 +207,28 @@ var _actor_scenes: Dictionary = {}
 var _occluders: Array[Dictionary] = []
 var _cutaway_camera := Vector3.INF
 var _cutaway_target := Vector3.INF
+const ENVIRONMENT_MIN_PIXELS_PER_CELL := 40
+const ENVIRONMENT_MAX_PIXELS_PER_CELL := 80
+const ENVIRONMENT_RESOLUTION_STEP := 8
+
+
+func _update_environment_resolution() -> void:
+	if not has_environment_model() or source_rect.size.x <= 0.0:
+		return
+	var projected_width := absf(_environment_uvs[2].x - _environment_uvs[0].x)
+	projected_width = maxf(projected_width, absf(_environment_uvs[3].x - _environment_uvs[1].x))
+	if is_zero_approx(projected_width):
+		return
+	var screen_width := source_rect.size.x / _screen_unit()
+	var pixels_per_cell := screen_width / (projected_width * GRID_COLS)
+	var rounded := ceili(pixels_per_cell / ENVIRONMENT_RESOLUTION_STEP) * ENVIRONMENT_RESOLUTION_STEP
+	var target := Vector2i(GRID_COLS, GRID_ROWS) * clampi(
+		rounded, ENVIRONMENT_MIN_PIXELS_PER_CELL, ENVIRONMENT_MAX_PIXELS_PER_CELL)
+	# Keep the aspect ratio fixed so tactical projection and picking stay aligned.
+	if target != _environment_view.size:
+		_environment_view.size = target
+		if _actor_models.is_empty():
+			_environment_view.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
 func has_environment_model() -> bool:
@@ -228,7 +251,7 @@ func load_environment_model(path: String) -> bool:
 
 	_environment_view = SubViewport.new()
 	_environment_view.own_world_3d = true
-	_environment_view.size = Vector2i(GRID_COLS, GRID_ROWS) * 40
+	_environment_view.size = Vector2i(GRID_COLS, GRID_ROWS) * ENVIRONMENT_MIN_PIXELS_PER_CELL
 	_environment_view.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(_environment_view)
 	_environment_view.add_child(scene)
