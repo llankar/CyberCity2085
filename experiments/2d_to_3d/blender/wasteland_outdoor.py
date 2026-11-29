@@ -438,14 +438,17 @@ class WastelandOutdoors:
             if self.ruined_transit:
                 self.transit_boundary(group, name, points, width)
                 return
+            if self.dust_road:
+                base = build_survey_barrier("Dust road masonry base", points, width*.92,
+                                            self.aggregate, self.surveyed_surface,
+                                            (self.gw, self.gh), top=.30)
+                base.parent = group
             for i, ((ax,ay),(bx,by)) in enumerate(zip(points, points[1:])):
                 height = .56 + .15*(i % 3)
                 length = math.hypot(bx-ax,by-ay)
                 if self.dust_road:
                     center = ((ax+bx)/2, (ay+by)/2)
                     yaw = math.atan2(by-ay,bx-ax)
-                    segment = self.concrete_box("Dust road masonry base", (*center,.15),
-                                                (length*.49,width*.46,.15))
                     rail = box("Dust road salvaged wall panel", (*center,.38),
                                (length*.44,width*.27,.12), self.steel,.024)
                     rail.rotation_euler.z = yaw
@@ -459,6 +462,7 @@ class WastelandOutdoors:
                         post.rotation_euler.z = yaw
                         post.parent = group
                         texture_box_top(post, self.surveyed_surface, self.gw, self.gh)
+                    continue
                 elif name in {"northeast_barricade", "southwest_barricade"}:
                     midpoint = ((ax+bx)/2, (ay+by)/2)
                     yaw = math.atan2(by-ay,bx-ax)
@@ -532,7 +536,7 @@ class WastelandOutdoors:
                         segment.data.update()
                 segment.rotation_euler.z = math.atan2(by-ay,bx-ax)
                 segment.parent = group
-                if self.dust_road or self.trainyard or (
+                if self.trainyard or (
                     self.flooded_square and name.startswith("broken_wall_")
                 ):
                     cap = max(segment.data.polygons, key=lambda face: face.normal.z)

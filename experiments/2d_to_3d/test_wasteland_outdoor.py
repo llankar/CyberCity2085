@@ -351,11 +351,13 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                     if "points" in row:
                         wall_parts = [nodes[i] for i in cover["children"] if nodes[i]["name"].startswith(
                             ("Dust road masonry base", "Dust road salvaged wall panel", "Dust road wall brace"))]
-                        assert len(wall_parts) == count * 2
+                        assert len(wall_parts) == 1 + 3*(len(row["points"])-1)
                         for wall in wall_parts:
                             crest, = [part for part in data["meshes"][wall["mesh"]]["primitives"]
                                       if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
                             assert "TEXCOORD_0" in crest["attributes"]
+                            if wall["name"].startswith("Dust road masonry base"):
+                                assert data["accessors"][crest["indices"]]["count"] == 6*(len(row["points"])-1)
             for identifier, asset, vehicle, fallback in (
                 ("wreck_se", "tanker", "tanker", "Convoy tanker vessel"),
                 ("wreck_south", "wreck", "stripped truck", "Wreck flatbed side rail"),
