@@ -1495,11 +1495,13 @@ class WastelandOutdoors:
         x, y = (ax+bx)/2, (ay+by)/2
         broken = name == "quay_crater_w"
         if broken:
-            for offset, tilt, elevation in ((-.30,.34,.32), (.03,-.26,.29), (.31,.49,.35)):
+            for offset, pitch, roll, elevation in (
+                (-.30,.34,.12,.32), (.03,-.26,-.18,.29), (.31,.49,.17,.35),
+            ):
                 slab = self.concrete_box("Slumped crater quay block",
                                          (x+(bx-ax)*offset,y+(by-ay)*offset,elevation),
                                          (length*.125,width*.38,.12))
-                slab.rotation_euler = (0,tilt,yaw)
+                slab.rotation_euler = (roll,pitch,yaw)
                 slab.parent = group
                 texture_box_top(slab, self.surveyed_surface, self.gw, self.gh)
         else:
