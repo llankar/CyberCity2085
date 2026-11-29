@@ -1430,7 +1430,10 @@ def build(name):
                     bpy.context.collection.objects.link(shrub)
                     shrub.parent = group
                 else:
-                    parts.append(("reflector", (x, y, .38), (w*.38, .04, .02), signs[2]))
+                    for side in (-1,1):
+                        for offset in (-.31,0,.31):
+                            parts.append(("reflector", (x+w*offset,y+side*d*.49,.33),
+                                          (min(.12,w*.075),.014,.017), signs[2]))
             for label, position, half_size, material in parts:
                 part = box(f"{identifier} {label}", position, half_size, material)
                 part.parent = group

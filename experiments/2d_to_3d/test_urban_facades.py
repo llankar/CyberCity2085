@@ -124,6 +124,7 @@ def test_urban_parapets_have_source_textured_caps(map_name):
     ("city_exterior_downtown_intersection", "Downtown barrier concrete base"),
     ("city_district_riot_square", "Riot barricade lower rail"),
     ("cybercity_street_13_flood_prone_avenue", "Flood barrier weathered steel cap"),
+    ("cybercity_street_15_billboard_avenue", "north_barrier_"),
 ])
 def test_barrier_caps_project_source_artwork(map_name, prefix):
     path = catalogue_environment(map_name)
@@ -133,6 +134,11 @@ def test_barrier_caps_project_source_artwork(map_name, prefix):
         size = struct.unpack("<4sIII4s", model.read(20))[3]
         data = json.loads(model.read(size))
     caps = [node for node in data["nodes"] if node["name"].startswith(prefix)]
+    if prefix == "north_barrier_":
+        marker_nodes = [node for node in caps if " reflector" in node["name"]]
+        assert len(marker_nodes) == 18
+        assert all(node["translation"][1] == pytest.approx(.33) for node in marker_nodes)
+        caps = [node for node in caps if node["name"].endswith(" rim")]
     assert len(caps) >= 2
     for cap in caps:
         top, = [part for part in data["meshes"][cap["mesh"]]["primitives"]
