@@ -333,6 +333,9 @@ class WastelandOutdoors:
         if self.ruined_downtown or self.flooded_square or self.ruined_transit or self.cratered_waterfront:
             self.facade_blue = make_material("Faded blue enamel", (.035,.115,.147,1), .54,.78)
         self.dark = make_material("Weathered undercarriage", (.046,.039,.032,1), .4,.82)
+        if ruined_downtown or flooded_square:
+            self.bus_tire = make_material("Bus worn tire rubber", (.012,.014,.015,1), 0,.94)
+            self.bus_hub = make_material("Bus scuffed wheel hub", (.22,.19,.15,1), .63,.68)
         self.canvas = make_material("Weathered sandbags", (.21,.17,.11,1), 0,.94)
         if dust_road:
             self.canvas = make_material("Dust Road stained canvas", (.105,.083,.054,1), 0,.96)
@@ -1859,10 +1862,10 @@ class WastelandOutdoors:
                 )
                 wheel = bpy.context.object
                 wheel.name = "Bus wreck grounded tire"
-                wheel.data.materials.append(self.dark)
+                wheel.data.materials.append(self.bus_tire)
                 wheel.parent = group
                 box("Bus wreck hub", (length*offset,side*width*.493,radius),
-                    (radius*.36,width*.007,radius*.36), self.steel,.023).parent = group
+                    (radius*.36,width*.007,radius*.36), self.bus_hub,.023).parent = group
 
     def downtown_road_cover(self, group, name, x, y, length, width, yaw):
         group.location = (x,y,0)

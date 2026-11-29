@@ -278,6 +278,15 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                     assert sum(part.startswith("Bus wreck windshield pillar") for part in parts) == 2
                     assert sum(part.startswith("Bus wreck headlamp recess") for part in parts) == 2
                     assert sum(part.startswith("Bus wreck lower skirt") for part in parts) == 6
+                    for index in bus["children"]:
+                        component = nodes[index]
+                        material = next((finish for label, finish in (
+                            ("Bus wreck grounded tire", "Bus worn tire rubber"),
+                            ("Bus wreck hub", "Bus scuffed wheel hub"),
+                        ) if component["name"].startswith(label)), None)
+                        if material:
+                            primitive, = data["meshes"][component["mesh"]]["primitives"]
+                            assert data["materials"][primitive["material"]]["name"] == material
                     assert sum(part.startswith("Bus wreck hub") for part in parts) == 4
         if name.endswith("_ruined_downtown"):
             for identifier in ("wreck_nw", "wreck_mid_w"):
