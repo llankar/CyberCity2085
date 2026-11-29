@@ -949,6 +949,10 @@ def test_collapsed_span_export_includes_textured_fracture_faces(variant):
         data = json.loads(model.read(size))
     aggregate = next(i for i, material in enumerate(data["materials"])
                      if material["name"] == "Exposed concrete aggregate")
+    seam = next(material for material in data["materials"]
+                if material["name"] == "Overpass exposed fracture concrete")
+    assert "baseColorTexture" in seam["pbrMetallicRoughness"]
+    assert "normalTexture" in seam
     assert "baseColorTexture" in data["materials"][aggregate]["pbrMetallicRoughness"]
     assert any(primitive.get("material") == aggregate and "TEXCOORD_0" in primitive["attributes"]
                for mesh in data["meshes"] for primitive in mesh["primitives"])

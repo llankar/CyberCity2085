@@ -290,13 +290,14 @@ class WastelandOutdoors:
             concrete_tint = (.37, .39, .40)
         colors = pixels.reshape(-1, 4)[:, :3]
         concrete_name = "Weathered Wasteland concrete"
-        if cratered_waterfront or flooded_square:
+        if cratered_waterfront or flooded_square or overpass:
             # Bring out pitting and stains at tactical zoom before applying
             # the palette of the map.
             midpoint = colors.mean(axis=0)
             colors[:] = np.clip(midpoint + (colors - midpoint) * 2.4, 0, 1)
-            concrete_name = ("Weathered waterfront concrete" if cratered_waterfront
-                             else "Weathered flooded square concrete")
+            concrete_name = ("Weathered waterfront concrete" if cratered_waterfront else
+                             "Weathered flooded square concrete" if flooded_square else
+                             "Weathered overpass concrete")
         colors *= concrete_tint
         diffuse.image = bpy.data.images.new(concrete_name, *source.size)
         diffuse.image.pixels.foreach_set(pixels)
@@ -315,6 +316,15 @@ class WastelandOutdoors:
             links.new(detail.outputs["Color"], normal.inputs["Color"])
             links.new(normal.outputs["Normal"], shader.inputs["Normal"])
         self.seam = make_material("Dark fractured concrete edge", (.095,.073,.052,1), .04,.95)
+        if overpass:
+            self.seam = self.aggregate.copy()
+            self.seam.name = "Overpass exposed fracture concrete"
+            seam_shader = self.seam.node_tree.nodes["Principled BSDF"]
+            seam_albedo = seam_shader.inputs["Base Color"].links[0].from_node
+            colors *= .62
+            seam_albedo.image = bpy.data.images.new("Overpass dark fracture aggregate", *source.size)
+            seam_albedo.image.pixels.foreach_set(pixels)
+            seam_albedo.image.pack()
         if overpass or wrecked_highway:
             self.deck_backing = self.seam.copy()
             self.deck_backing.name = "Road fracture backing"
