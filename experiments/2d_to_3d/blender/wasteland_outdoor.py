@@ -1792,7 +1792,7 @@ class WastelandOutdoors:
                              (length*.035,width*.042,.19), self.steel)
                 pillar.rotation_euler.y = -offset
                 pillar.parent = group
-        if self.salt_flat:
+        if self.salt_flat or self.ruined_downtown:
             for panel in group.children:
                 if panel.name.startswith(("Stripped car exposed floor", "Stripped car crushed deck")):
                     dx, dy, _ = panel.location
@@ -1811,6 +1811,12 @@ class WastelandOutdoors:
                     wheel.name = "Stripped car wheel remnant"
                     wheel.data.materials.append(self.dark)
                     wheel.parent = group
+        if self.ruined_downtown:
+            box("Stripped car front bumper", (-length*.474,0,.24),
+                (length*.022,width*.41,.053), self.dark,.018).parent = group
+            for side in (-1, 1):
+                box("Stripped car headlamp recess", (-length*.466,side*width*.29,.35),
+                    (length*.013,width*.09,.034), self.dark,.01).parent = group
 
     def open_bus_wreck(self, group, x, y, length, width, yaw):
         group.location = (x, y, 0)

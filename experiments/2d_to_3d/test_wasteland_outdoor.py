@@ -281,8 +281,12 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
         if name.endswith("_ruined_downtown"):
             for identifier in ("wreck_nw", "wreck_mid_w"):
                 wreck = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
-                assert any(nodes[i]["name"].startswith("Stripped car exposed floor")
-                           for i in wreck["children"]), identifier
+                parts = [nodes[index] for index in wreck["children"]]
+                floor, = [part for part in parts if part["name"].startswith("Stripped car exposed floor")]
+                assert sum(part["name"].startswith("Stripped car wheel remnant") for part in parts) == 4
+                assert sum(part["name"].startswith("Stripped car headlamp recess") for part in parts) == 2
+                assert any(data["materials"][primitive["material"]]["name"] == "Original rooftop artwork"
+                           for primitive in data["meshes"][floor["mesh"]]["primitives"])
             prefixes = {"wall": "Downtown fractured road barrier",
                         "barrier": "Downtown fractured road barrier",
                         "rubble": "Downtown fallen masonry"}
