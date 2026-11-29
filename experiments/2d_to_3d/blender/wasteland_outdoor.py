@@ -375,6 +375,14 @@ class WastelandOutdoors:
     def coordinates(self, px, py):
         return px*self.gw/self.cw-self.gw/2, self.gh/2-py*self.gh/self.ch
 
+    def project_guardrail_top(self, rail, height, yaw):
+        mesh = rail.data
+        for face in mesh.polygons:
+            if face.normal.z > 0 and any(
+                mesh.vertices[index].co.z >= height-1e-5 for index in face.vertices
+            ):
+                self.project_source_top(mesh, face, rail.location.x, rail.location.y, yaw)
+
     def add(self, row):
         name = row["id"]
         group = bpy.data.objects.new("Occludable_" + name, None)
@@ -457,21 +465,13 @@ class WastelandOutdoors:
                         block.location = (ax+(bx-ax)*offset, ay+(by-ay)*offset, 0)
                         block.rotation_euler.z = yaw
                         block.parent = group
-                        crest = max(block.data.polygons, key=lambda face: face.normal.z)
-                        self.project_source_top(block.data, crest, block.location.x, block.location.y, yaw)
+                        self.project_guardrail_top(block, block_height, yaw)
                     continue
                 elif self.overpass:
                     segment = self.concrete_guardrail(name,length,width,height)
                     segment.location = ((ax+bx)/2,(ay+by)/2,-.025)
                     if "_rail" in name:
-                        mesh = segment.data
-                        yaw = math.atan2(by-ay,bx-ax)
-                        for face in mesh.polygons:
-                            if face.normal.z > 0 and any(
-                                mesh.vertices[index].co.z >= height-1e-5 for index in face.vertices
-                            ):
-                                self.project_source_top(mesh, face, segment.location.x,
-                                                        segment.location.y, yaw)
+                        self.project_guardrail_top(segment, height, math.atan2(by-ay,bx-ax))
                 else:
                     segment = self.concrete_box(name, ((ax+bx)/2,(ay+by)/2,height/2),
                                                 (length/2,width/2,height/2), .055)

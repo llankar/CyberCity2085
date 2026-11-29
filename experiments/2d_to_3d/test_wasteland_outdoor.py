@@ -956,6 +956,7 @@ def test_convoy_crossing_has_distinct_cargo_trucks():
         crest, = [part for part in data["meshes"][barrier["mesh"]]["primitives"]
                   if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
         assert "TEXCOORD_0" in crest["attributes"]
+        assert data["accessors"][crest["indices"]]["count"] == 18
     groups = {node["name"]: node["children"] for node in nodes if node.get("children")}
     reconstructed_wreck = Path("E:/CyberCity2085-3d-lab/environment-library/assets/"
                                "convoy_reconstructed_wreck/model.glb")
