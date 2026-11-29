@@ -898,6 +898,17 @@ class WastelandOutdoors:
                                   (.029, bed_width*.34, .027), self.steel, .006)
                         tie.rotation_euler.z = angle
                         tie.parent = group
+                elif name == "wreck_mid_w":
+                    # Two buckled sheets still cover parts of this flatbed in the source.
+                    bed_length, bed_width = length*scale, breadth*scale
+                    for offset, elevation, tilt in ((.06, .99, -.10), (.29, .94, .08)):
+                        px = x + math.cos(angle)*bed_length*offset
+                        py = y + math.sin(angle)*bed_length*offset
+                        panel = box("Highway buckled bed sheet", (px,py,elevation),
+                                    (bed_length*.105,bed_width*.32,.033),self.steel,.012)
+                        panel.rotation_euler = (0,tilt,angle)
+                        panel.parent = group
+                        texture_box_top(panel, self.surveyed_surface, self.gw, self.gh)
             else:
                 self.convoy_vehicle(group, name, x, y, length*scale, breadth*scale, angle)
         elif self.scavenger_plaza and name == "wreck_se":

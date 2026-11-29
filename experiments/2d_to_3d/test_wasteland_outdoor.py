@@ -1199,6 +1199,12 @@ def test_wrecked_highway_heavy_wrecks_have_exposed_flatbeds(variant):
             assert sum(part["name"].startswith("Highway cargo cage crossbar") for part in parts) == (
                 4 if identifier == "wreck_mid_e" else 0
             )
+            sheets = [part for part in parts if part["name"].startswith("Highway buckled bed sheet")]
+            assert len(sheets) == (2 if identifier == "wreck_mid_w" else 0)
+            for sheet in sheets:
+                top, = [part for part in data["meshes"][sheet["mesh"]]["primitives"]
+                        if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                assert "TEXCOORD_0" in top["attributes"]
             primitives = data["meshes"][truck["mesh"]]["primitives"]
             assert any("baseColorTexture" in data["materials"][part["material"]]["pbrMetallicRoughness"]
                        for part in primitives)
