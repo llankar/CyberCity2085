@@ -45,6 +45,13 @@ def test_rooftop_trace_copings_are_continuous():
         data = json.loads(model.read(size))
     maps = Path(__file__).resolve().parents[2] / "assets/maps"
     traces = json.loads((maps / f"{name}.wall-traces.json").read_text())["walls"]
+    nodes = data["nodes"]
+    for row in traces:
+        identifier = row["id"]
+        if identifier.endswith(("_lift", "_plant")):
+            root, = [node for node in nodes if node["name"] == f"Occludable_{identifier}"]
+            feature = "rooftop lift entrance" if identifier.endswith("_lift") else "plant ventilation grille"
+            assert any(nodes[index]["name"] == f"{identifier} {feature}" for index in root["children"])
     for row in traces:
         if "points" not in row:
             continue

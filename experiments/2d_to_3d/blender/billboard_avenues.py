@@ -873,8 +873,15 @@ def build(name):
             housing.parent = group
             if name in ROOFTOPS:
                 texture_box_top(housing, roof, gw, gh)
-            box(identifier+" access panel", (x,y-d*.47,height*.57),
-                (w*.31,.03,height*.17), frame).parent = group
+            if name in ROOFTOPS and identifier.endswith(("_lift", "_plant")):
+                lift = identifier.endswith("_lift")
+                module = "urban_facade280/entrance.glb" if lift else "wall_fixtures282/vent.glb"
+                for fixture in place(library / module, group, (x,y-d*.46,.06 if lift else .22),
+                                     (w*.62,.16,1.54 if lift else .43), merge=True):
+                    fixture.name = identifier + (" rooftop lift entrance" if lift else " plant ventilation grille")
+            else:
+                box(identifier+" access panel", (x,y-d*.47,height*.57),
+                    (w*.31,.03,height*.17), frame).parent = group
             if identifier.endswith(("_dish", "_antenna")):
                 bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=.07, radius2=min(w,d)*.36,
                                                 depth=.31, location=(x,y,height+.15))
