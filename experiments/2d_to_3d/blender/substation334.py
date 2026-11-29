@@ -35,9 +35,16 @@ display = make_material("Substation telemetry", (.011,.095,.14,1), .12,.43,.24)
 pad = make_material("Substation bolted service pad", (.06,.10,.12,1), .41,.74)
 pad_nodes = pad.node_tree.nodes
 pad_shader = pad_nodes.get("Principled BSDF")
+pad_surfaces = lab / "sources/environment169/blue_metal_plate"
 pad_texture = pad_nodes.new("ShaderNodeTexImage")
-pad_texture.image = bpy.data.images.load(str(lab / "sources/environment169/blue_metal_plate/diff.jpg"))
+pad_texture.image = bpy.data.images.load(str(pad_surfaces / "diff.jpg"))
 pad.node_tree.links.new(pad_texture.outputs["Color"], pad_shader.inputs["Base Color"])
+normal_texture = pad_nodes.new("ShaderNodeTexImage")
+normal_texture.image = bpy.data.images.load(str(pad_surfaces / "nor_gl.jpg"))
+normal_texture.image.colorspace_settings.name = "Non-Color"
+normal_map = pad_nodes.new("ShaderNodeNormalMap")
+pad.node_tree.links.new(normal_texture.outputs["Color"], normal_map.inputs["Color"])
+pad.node_tree.links.new(normal_map.outputs["Normal"], pad_shader.inputs["Normal"])
 equipment_top = make_material("Substation source equipment tops", (.06,.10,.12,1), .18,.8)
 nodes = equipment_top.node_tree.nodes
 artwork = nodes.new("ShaderNodeTexImage")
@@ -80,6 +87,15 @@ for row in survey["walls"]:
     x1, y1, x2, y2 = row["rect"]
     w, d = (x2-x1)*gw/cw, (y2-y1)*gh/ch
     x, y = (x1+x2)*gw/(2*cw)-gw/2, gh/2-(y1+y2)*gh/(2*ch)
+    if identifier.endswith("_transformer") or identifier in {"west_substation", "east_substation"}:
+        # Keep the deck visible through cutaways and tile the plates at a fixed scale.
+        deck = box(identifier+" retained service pad", (x,y,.021),
+                   (w*.499,d*.499,.026), pad, .008)
+        mesh = deck.data
+        top = max(mesh.polygons, key=lambda face: face.normal.z)
+        for index in top.loop_indices:
+            point = mesh.vertices[mesh.loops[index].vertex_index].co
+            mesh.uv_layers.active.data[index].uv = (point.x/.85, point.y/.85)
     if is_wall:
         vertical = d > w
         length, thickness = (d,w) if vertical else (w,d)
@@ -93,9 +109,6 @@ for row in survey["walls"]:
                 project_wall_cap(module, coping, (gw, gh), rise=.009 if vertical else .018)
             wall_count += 1
     elif identifier.endswith("_transformer"):
-        # This low deck stays visible through cutaways of the equipment above it.
-        box(identifier+" retained service pad", (x,y,.021),
-            (w*.499,d*.499,.026), pad, .008)
         vertical = d > w
         length, width = (d,w) if vertical else (w,d)
         for side in (-1, 1):
@@ -132,8 +145,6 @@ for row in survey["walls"]:
         elif identifier in {"west_substation", "east_substation"}:
             # The source banks flank the central aisle, with service panels facing it.
             inward = 1 if identifier == "west_substation" else -1
-            box(identifier+" retained service pad", (x,y,.021),
-                (w*.499,d*.499,.026), pad, .008)
             box(identifier+" switchgear base", (x,y,.18),
                 (w*.46,d*.45,.13), steel).parent = group
             duct = box(identifier+" bus duct", (x-inward*w*.18,y,.55),

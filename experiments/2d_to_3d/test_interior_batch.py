@@ -366,6 +366,9 @@ def test_substation_exports_all_surveyed_equipment_groups():
     roots = [nodes[index] for index in data["scenes"][data["scene"]]["nodes"]]
     pads = [node for node in roots if node["name"].endswith(" retained service pad")]
     assert len(pads) == 8
+    pad_material = next(material for material in data["materials"]
+                        if material["name"] == "Substation bolted service pad")
+    assert "normalTexture" in pad_material
     by_name = {node["name"]: node for node in nodes}
     for identifier in ("north_pipes", "central_trunk_n", "central_trunk_s", "south_pipes"):
         group = by_name[f"Occludable_{identifier}"]
