@@ -366,6 +366,11 @@ def test_dockside_exports_all_surveyed_obstacle_groups():
         assert "TEXCOORD_0" in surface["attributes"]
         assert "baseColorTexture" in gltf["materials"][surface["material"]]["pbrMetallicRoughness"]
 
+    trim_nodes = [node for node in nodes if node["name"].endswith(" trim") and "mesh" in node]
+    assert trim_nodes
+    for trim in trim_nodes:
+        assert_source_top(trim)
+
     for label in ("North moored cargo vessel", "South moored cargo vessel"):
         vessel = next(node for node in nodes if node["name"] == label)
         assert_source_top(vessel)

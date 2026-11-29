@@ -143,8 +143,10 @@ for row in survey["walls"]:
         else:
             box(identifier+" instrument panel", (x,y,height+.03),
                 (width*.34,depth*.31,.03), display).parent = group
-        box(identifier+" trim", (x,y,height+.008),
-            (width*(.50 if cabin else .48),depth*.48,.015), beam).parent = group
+        trim = box(identifier+" trim", (x,y,height+.008),
+                   (width*(.50 if cabin else .48),depth*.48,.015), beam)
+        trim.parent = group
+        texture_box_top(trim, source_tops, gw, gh)
     else:
         vertical = depth > width
         length, thickness = (depth,width) if vertical else (width,depth)
