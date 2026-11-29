@@ -2,12 +2,20 @@
 
 Date: November 13, 2026
 
-## Current verified installation · 993cc8c4
+## Current verified installation · 690d73a8
+
+- [x] Isolated installation, installed startup and save roundtrip passed with 122 map records.
+- [x] Installed Godot replayed Trauma Patch in Grid 7: +12 HP, -1 AP, native medical clip and return to idle.
+- [x] The collected asset manifest excludes the 12 identified authoring files while preserving other asset paths.
+- [ ] The later briefing and debrief label updates still need to be packaged.
+
+Keep Setup and its seven BIN files together in `E:/CyberCity2085-builds/cybercity-build-6b8de073162643d38203372993157876/dist/installer`. Evidence and the SHA-256 manifest are in `E:/CyberCity2085-builds/verify-690d73a8`.
+
+## Previous verified installation · 993cc8c4
 
 - [x] Inno Setup, isolated installation, installed startup and save roundtrip passed.
 - [x] Installed Godot passed the hostile patrol and fog regression.
 - [x] Three isolated source mission returns passed on Windows for victory, defeat and retreat.
-- [ ] Native aid animation and authoring resource exclusion changes still need to be packaged.
 
 Keep Setup and its seven BIN files together in `E:/CyberCity2085-builds/cybercity-build-6f43b71e48b14246ba29df2c6343313a/dist/installer`. Logs and the SHA-256 manifest are in `E:/CyberCity2085-builds/verify-993cc8c4`.
 
