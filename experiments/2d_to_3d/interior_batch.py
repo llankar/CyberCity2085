@@ -339,7 +339,11 @@ def main():
                 dark_interiors = ("_maintenance_depot", "_looted_vault", "_bunker_command_post",
                                   "_apartment_shelter", "_data_relay_room", "_detention_block")
                 brightness = .43 if name.endswith(dark_interiors) else .62
-                toned = ImageEnhance.Brightness(source.convert("RGB")).enhance(brightness)
+                diffuse = source.convert("RGB")
+                if name.endswith("_looted_vault"):
+                    # Keep the concrete grain visible on the ring at tactical zoom.
+                    diffuse = ImageEnhance.Contrast(diffuse).enhance(3.0)
+                toned = ImageEnhance.Brightness(diffuse).enhance(brightness)
                 toned.save(OUTPUT / name / "aged_concrete_diffuse.jpg", quality=94)
         if name.endswith("_bunker_command_post"):
             from PIL import Image
