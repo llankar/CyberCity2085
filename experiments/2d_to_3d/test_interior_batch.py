@@ -540,6 +540,11 @@ def test_dockside_exports_all_surveyed_obstacle_groups():
         assert sum(part.startswith("Vessel cargo guide rail") for part in parts) == 6
         for component in ("Bridge glazing", "Forward hatch", "Aft mooring winch"):
             assert any(part.startswith(component) for part in parts)
+    for identifier in ("northwest_storage_rack", "north_right_crate_rack"):
+        group = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
+        rack, = [nodes[index] for index in group["children"]
+                 if nodes[index]["name"].startswith("Warehouse pallet rack")]
+        assert_source_top(rack)
     for identifier in ("east_upper_cabin", "east_lower_cabin"):
         cabin = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
         parts = [nodes[index]["name"] for index in cabin["children"]]

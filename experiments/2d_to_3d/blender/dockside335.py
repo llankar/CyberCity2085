@@ -127,7 +127,8 @@ for row in survey["walls"]:
             for section in sections_placed:
                 project_wall_cap(section, source_tops, (gw, gh), rise=.009 if vertical else .018)
     elif "_rack" in identifier:
-        build_rack(group,x,y,width,depth,steel,beam)
+        build_rack(group,x,y,width,depth,steel,beam,
+                   project_top=lambda shelf, _x, _y: texture_box_top(shelf, source_tops, gw, gh))
         for z in (.42,1.20,1.98):
             place(cargo, group, (x,y,z), (width*.68,depth*.69,.48), merge=True)
     elif any(key in identifier for key in ("terminal", "console", "workbench", "cabin")):
