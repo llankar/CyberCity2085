@@ -36,6 +36,7 @@ def test_resume_preparation_is_read_only_and_new_session_preserves_runtime_state
     snapshot["state"]["enemy_units"] = [
         dict(position=[20, 12], hp=20, max_hp=20, ap=1, patrol_sector=0)
     ]
+    snapshot["state"]["player_units"][0].update(starver_infected=True, damage_taken=2)
     atomic_json(session['snapshot_path'],snapshot)
     before = copy.deepcopy(gs.__dict__)
     funds = gs.available_funds
@@ -64,6 +65,8 @@ def test_resume_preparation_is_read_only_and_new_session_preserves_runtime_state
  lambda s:s['state']['player_units'][0].update(position=[-1,5]),
  lambda s:s['state']['player_units'][0].update(position=[40,5]),
  lambda s:s['state']['player_units'][0].update(hp=10000),
+ lambda s:s['state']['player_units'][0].update(starver_infected="true", damage_taken=2),
+ lambda s:s['state']['player_units'][0].update(starver_infected=True, damage_taken=0),
  lambda s:s['state']['player_units'][0].update(ap=-1),
  lambda s:s['state']['player_units'][0].update(name='not deployed'),
  lambda s:s['state']['player_units'][0].update(max_hp=1),

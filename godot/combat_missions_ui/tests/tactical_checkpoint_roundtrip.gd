@@ -40,6 +40,8 @@ func run() -> void:
 		scene._apply_missile_salvo(scene._cell_position(scene.player_units[0]))
 		assert(scene.heavy_strike_used and scene.player_units[0].ap == ap_before_overwatch - 1)
 	scene.player_units[0].hp = maxi(1, int(scene.player_units[0].hp)-2)
+	scene.player_units[0].starver_infected = true
+	scene.player_units[0].damage_taken = 2
 	scene.player_units[0].status_effects = ["bleed"]
 	scene.turn_number = 3
 	scene.objective_progress = 1
@@ -58,6 +60,9 @@ func run() -> void:
 	var snapshot: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(channel))
 	assert(Checkpoint.validate(snapshot, scene).is_empty())
 	var invalid := snapshot.duplicate(true)
+	invalid.state.player_units[0].starver_infected = "true"
+	assert(not Checkpoint.validate(invalid, scene).is_empty())
+	invalid.state.player_units[0].starver_infected = true
 	invalid.state.player_units[0].position = [-1, 0]
 	assert(not Checkpoint.validate(invalid, scene).is_empty())
 	assert(scene._cell_position(scene.player_units[0]) != origin)
