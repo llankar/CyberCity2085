@@ -522,7 +522,12 @@ def test_freeway_rails_follow_survey_segments(variant):
         beams = [node for node in parts if " steel beam" in node["name"]]
         points = trace["points"]
         assert len(beams) == len(points)-1
-        assert sum(" post" in node["name"] for node in parts) >= len(points)
+        posts = [node for node in parts if " post" in node["name"]]
+        assert len(posts) >= len(points)
+        for post in posts:
+            top, = [part for part in data["meshes"][post["mesh"]]["primitives"]
+                    if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+            assert "TEXCOORD_0" in top["attributes"]
         for beam, ((ax,ay),(bx,by)) in zip(beams, zip(points,points[1:])):
             top, = [part for part in data["meshes"][beam["mesh"]]["primitives"]
                     if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]

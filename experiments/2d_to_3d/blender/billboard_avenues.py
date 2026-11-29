@@ -669,6 +669,7 @@ def build(name):
                                    (min(width*.23,.065),width*.30,.276), frame,.012)
                         post.rotation_euler.z = yaw
                         post.parent = group
+                        texture_box_top(post, roof, gw, gh)
                         if index % 3 == 1:
                             box(identifier+" reflector", (x,y,.627), (.035,.045,.018),
                                 signs[2],.007).parent = group
