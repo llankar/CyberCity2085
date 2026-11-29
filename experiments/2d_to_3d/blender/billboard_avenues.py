@@ -1311,8 +1311,10 @@ def build(name):
             bays = 3 if w >= 2 else 2
             for index in range(bays):
                 bay_x = x+w*((index+.5)/bays-.5)
-                box("Flood barrier concrete section", (bay_x,y,.17),
-                    (w*.48/bays,d*.47,.17),wall,.035).parent = group
+                section = box("Flood barrier concrete section", (bay_x,y,.17),
+                              (w*.48/bays,d*.47,.17),wall,.035)
+                section.parent = group
+                texture_box_top(section, roof, gw, gh)
                 cap = box("Flood barrier weathered steel cap", (bay_x,y,.337),
                           (w*.43/bays,d*.34,.026),frame,.012)
                 cap.parent = group
