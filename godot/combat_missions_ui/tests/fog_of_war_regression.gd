@@ -479,6 +479,16 @@ func run() -> void:
 	mission._move_active_unit_to(Vector2i(4, 2))
 	assert(mission.player_units[0].position == Vector2i(4, 2))
 	assert(mission.player_units[0].ap == 1, "the detour around Vera costs four AP")
+	mission.player_units[0].position = Vector2i(2, 2)
+	mission.player_units[0].ap = 5
+	mission.player_units[1].position = Vector2i(8, 8)
+	mission.enemy_units.assign([{"position": Vector2i(3, 2), "hp": 20}])
+	mission._player_visible_cells.clear()
+	assert(Vector2i(3, 2) not in mission._player_known_occupied_cells(), "route planning respects fog")
+	board.move_range_cells.assign([Vector2i(4, 2)])
+	mission._move_active_unit_to(Vector2i(4, 2))
+	assert(mission.player_units[0].position == Vector2i(2, 2) and mission.player_units[0].ap == 5,
+		"a blocked route cannot pass through a hidden enemy or charge AP")
 	sink.free()
 	mission._hud.free()
 	mission.free()
