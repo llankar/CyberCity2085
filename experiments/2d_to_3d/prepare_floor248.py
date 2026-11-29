@@ -121,7 +121,7 @@ FLOODED_CIVIC_WRECK_ART = (
 )
 
 
-def restore_donor_pavement(floor, original, survey, donors, *, water_only=False):
+def restore_donor_pavement(floor, original, survey, donors, *, water_only=False, repair_mask=None):
     floor = floor.copy()
     original = original.convert("RGB")
     cw, ch = survey["canvas_size"]
@@ -169,6 +169,8 @@ def restore_donor_pavement(floor, original, survey, donors, *, water_only=False)
         weight = np.clip((distance-1)/feather, 0, 1)
         weight = weight*weight*(3-2*weight)
         alpha = Image.fromarray(np.rint(weight*(255*.82)).astype(np.uint8))
+        if repair_mask is not None:
+            alpha = ImageChops.multiply(alpha, repair_mask.crop((left, top, right, bottom)))
         floor.paste(patch,(left,top),alpha)
     return floor
 
@@ -264,6 +266,11 @@ def main():
                 stall_repairs[round(y1*sy):round(y2*sy), round(x1*sx):round(x2*sx)] = 255
         with Image.open(LAB / "sources/environment169/concrete_wall_001/diff.jpg") as paving:
             result = restore_surface_detail(result, stall_repairs & mask, paving, round(26*sx))
+        if args.map == "cybercity_street_02_neon_market_alley":
+            donors = {row["id"]: (303, 253, 362, 274) for row in survey["walls"]
+                      if row["id"].startswith("market_")}
+            result = restore_donor_pavement(result, original, survey, donors,
+                                            repair_mask=Image.fromarray(mask))
     if args.map.endswith("_transit_interchange"):
         cw, ch = survey["canvas_size"]
         sx, sy = result.width/cw, result.height/ch
