@@ -776,7 +776,9 @@ class WastelandOutdoors:
                         length = math.hypot(cx-x, cy-y)
                         inset = min(.12, .035 / max(length, .001))
                         vertices.append((x+(cx-x)*inset, y+(cy-y)*inset, .052+.012*(index%4)))
-                    faces.append((offset, offset+1, offset+2))
+                    a, b, c = (Vector(corner) for corner in corners)
+                    face = (offset, offset+1, offset+2)
+                    faces.append(face[::-1] if self.overpass and (b-a).cross(c-a) < 0 else face)
                 roadbed_mesh.clear_geometry()
                 roadbed_mesh.from_pydata(vertices, [], faces)
                 self.project_concrete_uv(roadbed_mesh)
@@ -784,7 +786,7 @@ class WastelandOutdoors:
                 roadbed_mesh.materials.append(self.aggregate)
                 for face in list(roadbed_mesh.polygons)[1:]:
                     face.material_index = 1
-                    if broken_deck and face.index % 2:
+                    if broken_deck and (self.overpass or face.index % 2):
                         self.project_source_top(roadbed_mesh, face, 0, 0, 0)
                 roadbed = bpy.data.objects.new(name + " retained roadbed", roadbed_mesh)
                 bpy.context.collection.objects.link(roadbed)
