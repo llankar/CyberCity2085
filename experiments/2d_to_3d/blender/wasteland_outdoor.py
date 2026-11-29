@@ -291,13 +291,14 @@ class WastelandOutdoors:
             concrete_tint = (.37, .39, .40)
         colors = pixels.reshape(-1, 4)[:, :3]
         concrete_name = "Weathered Wasteland concrete"
-        if cratered_waterfront or flooded_square or overpass:
+        if cratered_waterfront or flooded_square or overpass or trainyard:
             # Bring out pitting and stains at tactical zoom before applying
             # the palette of the map.
             midpoint = colors.mean(axis=0)
             colors[:] = np.clip(midpoint + (colors - midpoint) * 2.4, 0, 1)
             concrete_name = ("Weathered waterfront concrete" if cratered_waterfront else
                              "Weathered flooded square concrete" if flooded_square else
+                             "Weathered trainyard concrete" if trainyard else
                              "Weathered overpass concrete")
         colors *= concrete_tint
         diffuse.image = bpy.data.images.new(concrete_name, *source.size)

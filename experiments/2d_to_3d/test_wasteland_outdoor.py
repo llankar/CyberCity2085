@@ -1340,6 +1340,9 @@ def test_trainyard_wagon_geometry_varies_by_reference_type(variant):
     for identifier, fragments in (("northwest_ruin", 3), ("northeast_ruin", 2)):
         parts = [nodes[index]["name"] for index in groups[f"Occludable_{identifier}"]]
         assert sum(part.startswith("Workshop rear wall with fractured crest") for part in parts) == 1
+        aggregate = next(mat for mat in data["materials"] if mat["name"] == "Exposed concrete aggregate")
+        albedo = aggregate["pbrMetallicRoughness"]["baseColorTexture"]["index"]
+        assert data["images"][data["textures"][albedo]["source"]]["name"] == "Weathered trainyard concrete"
         wall_names = ("Workshop rear wall with fractured crest", "Workshop return wall", "Fallen workshop masonry",
                       "Broken workshop frontage")
         walls = [nodes[index] for index in groups[f"Occludable_{identifier}"]
