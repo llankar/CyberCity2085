@@ -1437,6 +1437,14 @@ def test_steel_partition_tops_export_with_textures():
             assert "TEXCOORD_0" in top["attributes"]
             assert "baseColorTexture" in data["materials"][top["material"]]["pbrMetallicRoughness"]
 
+            if name == "city_industrial_data_vault" and identifier.startswith("north_barrier_"):
+                group = nodes[f"Occludable_{identifier}"]
+                crest, = [data["nodes"][index] for index in group["children"]
+                          if data["nodes"][index]["name"].startswith("Vault barrier armored crest")]
+                top, = [part for part in data["meshes"][crest["mesh"]]["primitives"]
+                        if data["materials"][part["material"]]["name"] == finish]
+                assert "TEXCOORD_0" in top["attributes"]
+
 
 def test_console_uses_separate_metal_worktop_and_recessed_display():
     import json

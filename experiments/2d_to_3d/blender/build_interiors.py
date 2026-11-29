@@ -526,6 +526,12 @@ def build(name):
                             (min(.42,length*.22),.035,.043),screen,.01)
                 strip.rotation_euler.z = math.atan2(dy,dx)
                 strip.parent = group
+
+                cap = box("Vault barrier armored crest", (midpoint[0],midpoint[1],partition_height+.016),
+                          (length*.48,.042,.035),partition_cap,.009)
+                cap.rotation_euler.z = strip.rotation_euler.z
+                cap.parent = group
+                texture_box_top(cap, wall_top, gw, gh)
             if kind == "rubble":
                 center_x = sum(x for x,y in outline)/count
                 center_y = sum(y for x,y in outline)/count
