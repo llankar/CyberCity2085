@@ -355,8 +355,9 @@ def test_civic_kiosk_exports_controls_under_the_occlusion_group():
 @pytest.mark.parametrize(("name", "identifier"), [
     ("city_district_civic_center", "monument_planter"),
     ("city_district_riot_square", "statue_planter"),
+    ("city_exterior_corporate_plaza", "Corporate monument inset deck"),
 ])
-def test_civic_planter_caps_use_source_artwork(name, identifier):
+def test_square_raised_surfaces_use_source_artwork(name, identifier):
     path = catalogue_environment(name)
     if not path.is_file():
         pytest.skip("Build the experimental square on E: first")

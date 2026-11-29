@@ -1003,8 +1003,10 @@ def build(name):
         if name == "city_exterior_corporate_plaza" and identifier == "monument":
             box("Corporate monument stone basin", (x,y,.14),
                 (w*.48,d*.48,.14),wall,.065).parent = group
-            box("Corporate monument inset deck", (x,y,.29),
-                (w*.41,d*.41,.025),frame,.026).parent = group
+            deck = box("Corporate monument inset deck", (x,y,.29),
+                       (w*.41,d*.41,.025),frame,.026)
+            deck.parent = group
+            texture_box_top(deck, roof, gw, gh)
             radius = min(w,d)
             bronze = make_material("Corporate monument bronze", (.30,.132,.038,1), .69,.42)
             for size, elevation in ((.20,.54),(.16,.83),(.12,1.11)):
@@ -1428,7 +1430,9 @@ def build(name):
             for label, position, half_size, material in parts:
                 part = box(f"{identifier} {label}", position, half_size, material)
                 part.parent = group
-                if label == "rim" or (civic and label == "gravel"):
+                if label == "rim" or (label == "gravel" and (
+                    civic or name == "city_exterior_corporate_plaza"
+                )):
                     texture_box_top(part, roof, gw, gh)
             continue
         if not any(part in identifier for part in ("block", "building", "_roof", "warehouse", "_factory", "_tower")) and identifier not in BUILDING_EXCEPTIONS:
