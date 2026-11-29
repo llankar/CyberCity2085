@@ -8,7 +8,7 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).parent))
 from create_hardsurface_crate import box, make_material
-from service_wall_finish import project_wall_cap, wall_cap_material
+from service_wall_finish import fit_wall_footprint, project_wall_cap, wall_cap_material
 
 phase = Path("E:/CyberCity2085-3d-lab/generated/phase2")
 output = phase / "market325"
@@ -186,10 +186,33 @@ map_name = "city_exterior_neon_market_alley"
 survey = json.loads((maps / f"{map_name}.wall-traces.json").read_text())
 gw, gh = json.loads((maps / f"{map_name}.walls.json").read_text())["grid"]
 coping = wall_cap_material(maps / f"{map_name}.png", "Original neon market wall top artwork")
+roof_rims = {}
 for rim in bpy.context.scene.objects:
     if rim.type == "MESH" and rim.name.split(".")[0].endswith(("roof rim", "roof perimeter")):
-        rise = .009 if rim.dimensions.y > rim.dimensions.x else .018
-        project_wall_cap(rim, coping, (gw, gh), rise=rise)
+        roof_rims.setdefault(rim.parent, []).append(rim)
+for rims in roof_rims.values():
+    along_y = sorted((rim for rim in rims if rim.dimensions.y > rim.dimensions.x),
+                     key=lambda rim: rim.matrix_world.translation.x)
+    along_x = sorted((rim for rim in rims if rim.dimensions.x > rim.dimensions.y),
+                     key=lambda rim: rim.matrix_world.translation.y)
+    west, east = along_y
+    south, north = along_x
+    x0 = west.matrix_world.translation.x - west.dimensions.x/2
+    x1 = east.matrix_world.translation.x + east.dimensions.x/2
+    y0 = south.matrix_world.translation.y + south.dimensions.y/2
+    y1 = north.matrix_world.translation.y - north.dimensions.y/2
+    for rim in along_x:
+        center = rim.matrix_world.translation
+        center.x = (x0+x1)/2
+        rim.matrix_world.translation = center
+        fit_wall_footprint(rim, center, (x1-x0, rim.dimensions.y))
+    for rim in along_y:
+        center = rim.matrix_world.translation
+        center.y = (y0+y1)/2
+        rim.matrix_world.translation = center
+        fit_wall_footprint(rim, center, (rim.dimensions.x, y1-y0))
+    for rim in rims:
+        project_wall_cap(rim, coping, (gw, gh), rise=.009)
 for identifier in (
     "north_awning", "south_stall_w", "south_stall_m", "south_stall_e",
     "north_bins", "north_bench", "east_bins",

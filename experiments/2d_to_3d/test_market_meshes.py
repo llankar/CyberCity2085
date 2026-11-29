@@ -23,14 +23,24 @@ def test_exported_stalls_retain_independent_groups_and_materials(folder, map_nam
         document = json.loads(model.read(chunk_size))
     nodes = document["nodes"]
     if map_name == "market325":
-        rims = [node for node in nodes if node["name"].split(".")[0].endswith(
-            ("roof rim", "roof perimeter"))]
-        assert rims
-        for rim in rims:
-            cap, = [part for part in document["meshes"][rim["mesh"]]["primitives"]
-                    if document["materials"][part["material"]]["name"]
-                    == "Original neon market wall top artwork"]
-            assert "TEXCOORD_0" in cap["attributes"]
+        roofs = 0
+        for parent in nodes:
+            rims = [nodes[i] for i in parent.get("children", [])
+                    if nodes[i]["name"].split(".")[0].endswith(("roof rim", "roof perimeter"))]
+            if not rims:
+                continue
+            assert len(rims) == 4
+            heights = []
+            for rim in rims:
+                cap, = [part for part in document["meshes"][rim["mesh"]]["primitives"]
+                        if document["materials"][part["material"]]["name"]
+                        == "Original neon market wall top artwork"]
+                assert "TEXCOORD_0" in cap["attributes"]
+                positions = document["accessors"][cap["attributes"]["POSITION"]]
+                heights.append(positions["max"][1] + rim["translation"][1])
+            assert max(heights) - min(heights) < 1e-4
+            roofs += 1
+        assert roofs == 6
     stalls = [node for node in nodes if node["name"].startswith(prefix) and "children" in node]
     assert stalls
     for stall in stalls:
