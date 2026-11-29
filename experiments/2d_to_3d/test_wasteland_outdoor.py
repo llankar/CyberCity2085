@@ -661,7 +661,13 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 parts = [nodes[i]["name"] for i in boundary["children"]]
                 trim = ("Station stair guard rail" if row["id"].endswith("_stairs_guard")
                         else "Station perimeter coping")
-                assert sum(part.startswith(trim) for part in parts) == len(row["points"])-1
+                count = len(row["points"])-1 if row["id"].endswith("_stairs_guard") else 1
+                assert sum(part.startswith(trim) for part in parts) == count
+                curb, = [nodes[i] for i in boundary["children"]
+                         if nodes[i]["name"].startswith("Station boundary curb")]
+                top, = [part for part in data["meshes"][curb["mesh"]]["primitives"]
+                        if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                assert data["accessors"][top["indices"]]["count"] == 6*(len(row["points"])-1)
             for direction in ("nw", "ne", "sw", "se"):
                 column = next(node for node in nodes if node["name"] == f"Occludable_column_{direction}")
                 assert sum(nodes[i]["name"].startswith("Station column blue panel")

@@ -14,6 +14,7 @@ from library_placement import place, reset_library_cache
 from loading_crane import build_crane
 from shipping_container import build_container
 from freight_stock import FREIGHT_CONTAINER_COUNTS, SOUTH_SIDING_LOADS
+from service_wall_finish import build_survey_barrier
 from wasteland_outdoor import WastelandOutdoors
 from industrial_forklift import build_forklift
 
@@ -176,42 +177,6 @@ def build_retaining_coping(label, edges, material, projection=None):
                 point = cap.vertices[cap.loops[index].vertex_index].co
                 uv.data[index].uv = (point.x/gw+.5, point.y/gh+.5)
     bpy.context.collection.objects.link(bpy.data.objects.new(cap.name, cap))
-
-
-def build_survey_barrier(identifier, points, width, frame, artwork, grid, *, bottom=0, top=.48):
-    centers = [Vector(point) for point in points]
-    directions = [(end-start).normalized() for start, end in zip(centers, centers[1:])]
-    normals = [Vector((-edge.y, edge.x)) for edge in directions]
-    vertices, faces, tops = [], [], []
-    for index, center in enumerate(centers):
-        before = normals[max(0, index-1)]
-        after = normals[min(index, len(normals)-1)]
-        miter = (before+after).normalized()
-        offset = miter*(width/2/max(.45, miter.dot(after)))
-        left, right = center+offset, center-offset
-        vertices.extend(((*left, bottom), (*right, bottom), (*left, top), (*right, top)))
-    for a in range(0, len(vertices)-4, 4):
-        b = a+4
-        faces.extend(((a,b,b+2,a+2), (a+1,a+3,b+3,b+1), (a,a+1,b+1,b)))
-        tops.append(len(faces))
-        faces.append((a+2,b+2,b+3,a+3))
-    end = len(vertices)-4
-    faces.extend(((0,2,3,1), (end,end+1,end+3,end+2)))
-    mesh = bpy.data.meshes.new(identifier)
-    mesh.from_pydata(vertices, [], [face[::-1] for face in faces])
-    mesh.materials.append(frame)
-    mesh.materials.append(artwork)
-    uv = mesh.uv_layers.new()
-    gw, gh = grid
-    for index in tops:
-        face = mesh.polygons[index]
-        face.material_index = 1
-        for loop in face.loop_indices:
-            x, y, _ = vertices[mesh.loops[loop].vertex_index]
-            uv.data[loop].uv = (x/gw+.5, y/gh+.5)
-    barrier = bpy.data.objects.new(identifier, mesh)
-    bpy.context.collection.objects.link(barrier)
-    return barrier
 
 
 def build_rooftop_ground(out, floor, roof, grid, canvas, library, water=None, shallow=False,

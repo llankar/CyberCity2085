@@ -9,6 +9,7 @@ from mathutils.geometry import tessellate_polygon
 from create_hardsurface_crate import box, make_material, texture_box_top
 from library_placement import place
 from loading_crane import build_crane
+from service_wall_finish import build_survey_barrier
 from shipping_container import build_container
 from waterfront_skiffs import SKIFFS
 
@@ -1374,44 +1375,40 @@ class WastelandOutdoors:
 
     def transit_boundary(self, group, name, points, width):
         stairs = name.endswith("_stairs_guard")
+        grid = (self.gw, self.gh)
+        curb = build_survey_barrier("Station boundary curb", points, width*.92,
+                                    self.aggregate, self.surveyed_surface, grid, top=.18)
+        curb.parent = group
+        if not stairs:
+            coping = build_survey_barrier("Station perimeter coping", points, width*.76,
+                                          self.aggregate, self.surveyed_surface, grid,
+                                          bottom=.178, top=.322)
+            coping.parent = group
+            return
         for (ax,ay),(bx,by) in zip(points, points[1:]):
             length = math.hypot(bx-ax,by-ay)
             yaw = math.atan2(by-ay,bx-ax)
             x, y = (ax+bx)/2, (ay+by)/2
-            curb = self.concrete_box("Station boundary curb", (x,y,.09),
-                                     (length/2,width*.46,.09))
-            curb.rotation_euler.z = yaw
-            curb.parent = group
-            texture_box_top(curb, self.surveyed_surface, self.gw, self.gh)
-            if stairs:
-                rail = box("Station stair guard rail", (x,y,.52),
-                           (length*.48,.034,.034), self.steel,.009)
-                rail.rotation_euler.z = yaw
-                rail.parent = group
-                texture_box_top(rail, self.surveyed_surface, self.gw, self.gh)
-                if length >= .85:
-                    lower = box("Station stair lower rail", (x,y,.32),
-                                (length*.44,.024,.024),self.steel,.007)
-                    lower.rotation_euler.z = yaw
-                    lower.parent = group
-                    texture_box_top(lower, self.surveyed_surface, self.gw, self.gh)
-                    support = box("Station stair intermediate support", (x,y,.33),
-                                  (.041,.041,.21),self.steel,.012)
-                    support.parent = group
-                    texture_box_top(support, self.surveyed_surface, self.gw, self.gh)
-            else:
-                cap = self.concrete_box("Station perimeter coping", (x,y,.25),
-                                        (length*.49,width*.38,.072))
-                cap.rotation_euler.z = yaw
-                cap.parent = group
-                crest = max(cap.data.polygons, key=lambda face: face.normal.z)
-                self.project_source_top(cap.data, crest, x, y, yaw)
-        if stairs:
-            for x,y in points:
-                post = box("Station stair guard post", (x,y,.33),
-                           (.041,.041,.21), self.steel,.012)
-                post.parent = group
-                texture_box_top(post, self.surveyed_surface, self.gw, self.gh)
+            rail = box("Station stair guard rail", (x,y,.52),
+                       (length*.48,.034,.034), self.steel,.009)
+            rail.rotation_euler.z = yaw
+            rail.parent = group
+            texture_box_top(rail, self.surveyed_surface, self.gw, self.gh)
+            if length >= .85:
+                lower = box("Station stair lower rail", (x,y,.32),
+                            (length*.44,.024,.024),self.steel,.007)
+                lower.rotation_euler.z = yaw
+                lower.parent = group
+                texture_box_top(lower, self.surveyed_surface, self.gw, self.gh)
+                support = box("Station stair intermediate support", (x,y,.33),
+                              (.041,.041,.21),self.steel,.012)
+                support.parent = group
+                texture_box_top(support, self.surveyed_surface, self.gw, self.gh)
+        for x,y in points:
+            post = box("Station stair guard post", (x,y,.33),
+                       (.041,.041,.21), self.steel,.012)
+            post.parent = group
+            texture_box_top(post, self.surveyed_surface, self.gw, self.gh)
 
     def transit_column(self, group, x, y, width, depth):
         footing = self.concrete_box("Station column stepped footing", (x,y,.13),
