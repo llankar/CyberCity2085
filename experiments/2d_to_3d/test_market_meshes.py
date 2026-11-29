@@ -124,3 +124,9 @@ def test_donor_pavement_is_confined_to_the_traced_polygon():
     assert 20 < repaired.getpixel((10,10))[0] < 70
     assert repaired.getpixel((23,23)) == base.getpixel((23,23))
     assert repaired.getpixel((7,10)) == base.getpixel((7,10))
+    repair_mask = Image.new("L", base.size)
+    repair_mask.paste(255, (11, 11, 14, 14))
+    masked = restore_donor_pavement(base, source, survey, {"awning": (0,0,5,5)},
+                                    repair_mask=repair_mask)
+    assert masked.getpixel((12,12)) == repaired.getpixel((12,12))
+    assert masked.getpixel((10,10)) == base.getpixel((10,10))

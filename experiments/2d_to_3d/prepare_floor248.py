@@ -266,9 +266,14 @@ def main():
                 stall_repairs[round(y1*sy):round(y2*sy), round(x1*sx):round(x2*sx)] = 255
         with Image.open(LAB / "sources/environment169/concrete_wall_001/diff.jpg") as paving:
             result = restore_surface_detail(result, stall_repairs & mask, paving, round(26*sx))
-        if args.map == "cybercity_street_02_neon_market_alley":
-            donors = {row["id"]: (303, 253, 362, 274) for row in survey["walls"]
-                      if row["id"].startswith("market_")}
+        sample = {
+            "cybercity_street_02_neon_market_alley": (303, 253, 362, 274),
+            "cybercity_street_07_neon_market_alley": (255, 212, 350, 226),
+            "cybercity_street_08_neon_market_alley": (255, 212, 350, 226),
+        }.get(args.map)
+        if sample:
+            donors = {row["id"]: sample for row in survey["walls"]
+                      if row["id"].startswith("market_") or row["id"].endswith("_stall")}
             result = restore_donor_pavement(result, original, survey, donors,
                                             repair_mask=Image.fromarray(mask))
     if args.map.endswith("_transit_interchange"):
