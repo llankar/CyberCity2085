@@ -71,13 +71,14 @@ func _ready() -> void:
     get_tree().quit(6)
     return
  if "--highway-roadbed" in OS.get_cmdline_user_args():
-  if not await building_floor_cutaway(camera, unit,
-    "billboard_avenues/wasteland_outdoor_03_wrecked_highway",
-    "north_collapsed_span", "Original rooftop artwork", "highway",
-    "north_collapsed_span retained roadbed"):
-   push_error("Wrecked Highway cutaway did not preserve the textured roadbed")
-   get_tree().quit(7)
-   return
+  for span in ["north_collapsed_span", "south_collapsed_ramp"]:
+   if not await building_floor_cutaway(camera, unit,
+     "billboard_avenues/wasteland_outdoor_03_wrecked_highway",
+     span, "Original rooftop artwork", "highway-" + span,
+     span + " retained roadbed"):
+    push_error("Wrecked Highway cutaway did not preserve the textured roadbed: " + span)
+    get_tree().quit(7)
+    return
  print("TACTICAL_CUTAWAY_OK")
  get_tree().quit()
 
