@@ -27,7 +27,11 @@ func _advance_objective(scene) -> bool:
 		var previous_progress: int = scene.objective_progress
 		scene._on_cell_clicked(objective_cell)
 		return scene.objective_progress > previous_progress
-	var route: Array[Vector2i] = scene._battlefield.find_path(position, objective_cell)
+	return _move_toward(scene, position, objective_cell, ap)
+
+
+func _move_toward(scene, position: Vector2i, target: Vector2i, ap: int) -> bool:
+	var route: Array[Vector2i] = scene._battlefield.find_path(position, target)
 	if route.size() <= 1:
 		return false
 	var destination_index := mini(route.size() - 1, ap)
@@ -39,6 +43,20 @@ func _advance_objective(scene) -> bool:
 			scene._move_active_unit_to(destination)
 			return true
 		destination_index -= 1
+	return false
+
+
+func _approach_hostiles(scene) -> bool:
+	# The defeat fixture must establish contact under fog without forcing damage.
+	var active: Dictionary = scene._current_active_player()
+	if active.is_empty() or int(active.get("ap", 0)) <= 0:
+		return false
+	var position: Vector2i = scene._cell_position(active)
+	for enemy: Dictionary in scene.enemy_units:
+		if int(enemy.get("hp", 0)) > 0 and _move_toward(
+			scene, position, scene._cell_position(enemy), int(active.ap)
+		):
+			return true
 	return false
 
 
@@ -135,6 +153,8 @@ func run() -> void:
 		var progressed := false
 		if expected_outcome == "victory":
 			progressed = _advance_objective(scene)
+		elif expected_outcome == "defeat":
+			progressed = _approach_hostiles(scene)
 		if progressed:
 			actions += 1
 		else:
