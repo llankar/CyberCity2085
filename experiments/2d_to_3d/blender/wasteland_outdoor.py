@@ -504,7 +504,11 @@ class WastelandOutdoors:
                     segment = self.concrete_guardrail(name,length,width,height)
                     segment.location = ((ax+bx)/2,(ay+by)/2,-.025)
                     if "_rail" in name:
-                        self.project_guardrail_top(segment, height, math.atan2(by-ay,bx-ax))
+                        # Project only onto the horizontal crown. The near-
+                        # vertical shoulders need intact concrete UVs.
+                        crown = max(segment.data.polygons, key=lambda face: face.normal.z)
+                        self.project_source_top(segment.data, crown, *segment.location[:2],
+                                                math.atan2(by-ay,bx-ax))
                 else:
                     segment = self.concrete_box(name, ((ax+bx)/2,(ay+by)/2,height/2),
                                                 (length/2,width/2,height/2), .055)
