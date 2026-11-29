@@ -201,6 +201,13 @@ func run() -> void:
 	assert(mission._select_visible_player_target(shooter, "elite", 3) == 0, "elite prefers an available shot")
 	var low_wall: Array[Dictionary] = [{"cell": Vector2i(6, 6), "solid": true, "high": false}]
 	board.configure(Vector2(1280, 720), null, low_wall, center)
+	var covered_guard := {"position": Vector2i(5, 6), "defense": 4}
+	var exposed_guard := {"position": Vector2i(5, 5), "defense": 4}
+	var cover_shooter := {"position": Vector2i(9, 5), "aim": 5, "psi": 5}
+	assert(mission._player_hit_chance(cover_shooter, covered_guard, "FIRE") == 37.0)
+	assert(mission._player_hit_chance(cover_shooter, exposed_guard, "FIRE") == 52.0)
+	assert(mission._player_hit_chance(cover_shooter, covered_guard, "PSI") == 52.0)
+	assert(mission._cover_hit_penalty({"position": Vector2i(4, 6)}, covered_guard, "FIRE") == 0.0)
 	mission.player_units.assign([{"hp": 20, "position": Vector2i(9, 5)}])
 	mission.enemy_units.assign([{"hp": 20, "ap": 2, "position": Vector2i(5, 5), "enemy_subtype": "elite"}])
 	mission._enemy_act(0)

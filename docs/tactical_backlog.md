@@ -1651,3 +1651,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - GODOT-RAIDER-OVERWATCH-MARKER - DONE. Armed Raiders show the standard OW marker when visible.
 - GODOT-RAIDER-FIRE-AUDIO-TIMING - DONE. Weapon sounds follow their shot animation.
 - GODOT-ENEMY-THEME-ALIAS - DONE. Godot receives normalized faction identities, including corporate variants.
+- GODOT-DIRECTIONAL-LOW-COVER - DONE. Native firearm rolls and target preview account for low cover toward the shooter.

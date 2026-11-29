@@ -1687,6 +1687,18 @@ func _attack_audio_event(attacker: Dictionary, action_name: String, attack_type:
 		return "fire_laser"
 	return "fire"
 
+func _cover_hit_penalty(attacker: Dictionary, target: Dictionary, attack_type: String) -> float:
+	if attack_type == "FIRE" and _battlefield.has_low_cover_toward(_cell_position(target), _cell_position(attacker)):
+		return 15.0
+	return 0.0
+
+
+func _player_hit_chance(attacker: Dictionary, target: Dictionary, attack_type: String) -> float:
+	var aim := int(attacker.get("psi" if attack_type == "PSI" else "aim", 5))
+	var defense := int(target.get("defense", 6))
+	return clampf(50.0 + aim * 2.0 - defense * 2.0 - _cover_hit_penalty(attacker, target, attack_type), 20.0, 95.0)
+
+
 func _attack_enemy(target_index: int, action_name: String, watcher_index: int = -1) -> void:
 	if target_index < 0 or target_index >= enemy_units.size(): return
 	var reaction := watcher_index >= 0
@@ -1724,10 +1736,7 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 	player_units[attacker_index] = attacker
 
 	var atype := _action_type(action_name)
-	var aim: int      = int(attacker.get("psi", 5)) if atype == "PSI" else int(attacker.get("aim", 5))
-	var defense: int  = int(target.get("defense", 6))
-	# aim raises hit chance; enemy defense lowers it.  Base 50 keeps it balanced.
-	var chance: float = clampf(50.0 + aim * 2.0 - defense * 2.0, 20.0, 95.0)
+	var chance := _player_hit_chance(attacker, target, atype)
 	var hit := randf() * 100.0 < chance
 
 	var ekey := "e%d" % target_index
@@ -2241,7 +2250,7 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 		damage += maxi(2, ceili(float(damage) / 4.0))
 
 	var defense: int = int(target.get("defense", 4))
-	var chance: float = clampf(base_hit - float(defense) * 3.0, 10.0, 90.0)
+	var chance: float = clampf(base_hit - float(defense) * 3.0 - _cover_hit_penalty(enemy, target, "FIRE" if not melee and not is_psi else ""), 10.0, 90.0)
 	if target_index in defend_indices:
 		damage  = maxi(0, damage - 1)
 		chance -= 12.0
@@ -2940,7 +2949,7 @@ func _update_visual_context() -> void:
 	var rng := _action_range(selected_action)
 	if rng == 0: rng = _role_attack_range(str(active.get("role", "")), selected_action)
 	var los: bool = _battlefield.has_los(from,to,[])
-	var chance := clampf(50.0+float(active.get("aim",5))*2-float(target.get("defense",6))*2,20,95)
+	var chance := _player_hit_chance(active, target, atype)
 	_hud.target_info = target.duplicate()
 	_hud.target_anchor_node = _unit_tokens.get("e%d" % selected_target_index,null)
 	var portrait_key := str(target.get("name", "enemy"))
