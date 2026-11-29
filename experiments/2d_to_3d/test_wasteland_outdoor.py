@@ -448,6 +448,12 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 assert all(nodes[i]["name"].startswith("Basin drain socket collar")
                            for i in drain["children"])
         if name.endswith("_cratered_waterfront"):
+            concrete = next(material for material in data["materials"]
+                            if material["name"] == "Exposed concrete aggregate")
+            color_texture = concrete["pbrMetallicRoughness"]["baseColorTexture"]["index"]
+            image = data["images"][data["textures"][color_texture]["source"]]
+            assert image["name"] == "Weathered waterfront concrete"
+            assert "normalTexture" in concrete
             crane_group = next(node for node in nodes if node["name"] == "Occludable_crane_se")
             crane, = [nodes[i] for i in crane_group["children"]]
             footing_tops, = [part for part in data["meshes"][crane["mesh"]]["primitives"]

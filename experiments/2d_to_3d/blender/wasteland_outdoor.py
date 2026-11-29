@@ -288,8 +288,16 @@ class WastelandOutdoors:
             concrete_tint = (.34, .40, .43)
         elif ruined_downtown:
             concrete_tint = (.37, .39, .40)
-        pixels.reshape(-1, 4)[:, :3] *= concrete_tint
-        diffuse.image = bpy.data.images.new("Weathered Wasteland concrete", *source.size)
+        colors = pixels.reshape(-1, 4)[:, :3]
+        concrete_name = "Weathered Wasteland concrete"
+        if cratered_waterfront:
+            # Keep the harbor's warm palette while bringing out the pitting
+            # and stains on small vertical surfaces at tactical zoom.
+            midpoint = colors.mean(axis=0)
+            colors[:] = np.clip(midpoint + (colors - midpoint) * 2.4, 0, 1)
+            concrete_name = "Weathered waterfront concrete"
+        colors *= concrete_tint
+        diffuse.image = bpy.data.images.new(concrete_name, *source.size)
         diffuse.image.pixels.foreach_set(pixels)
         diffuse.image.pack()
         links.new(diffuse.outputs["Color"], shader.inputs["Base Color"])
