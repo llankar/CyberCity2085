@@ -45,6 +45,10 @@ func _ready() -> void:
   push_error("Imported Parking Garage guard did not hide and restore")
   get_tree().quit(3)
   return
+ if "--downtown-floor" in OS.get_cmdline_user_args() and not downtown_floor_cutaway(camera, unit):
+  push_error("Downtown cutaway did not preserve the textured floor")
+  get_tree().quit(4)
+  return
  print("TACTICAL_CUTAWAY_OK")
  get_tree().quit()
 
@@ -80,3 +84,42 @@ func parking_guard_cutaway(camera: Camera3D, unit: Node3D) -> bool:
  cutaway.actors = []
  cutaway.update(.13)
  return guard.visible
+
+
+func downtown_floor_cutaway(camera: Camera3D, unit: Node3D) -> bool:
+ var path := "E:/CyberCity2085-3d-lab/generated/phase2/billboard_avenues/cybercity_street_06_downtown_intersection/environment.glb"
+ var document := GLTFDocument.new()
+ var state := GLTFState.new()
+ if document.append_from_file(path, state) != OK:
+  return false
+ var downtown := document.generate_scene(state) as Node3D
+ add_child(downtown)
+ var block := downtown.find_child("Occludable_nw_block", true, false)
+ if block == null:
+  return false
+ var walls := block.find_children("*", "MeshInstance3D", true, false)
+ if walls.is_empty():
+  return false
+ var floor_mesh: MeshInstance3D
+ for node in downtown.find_children("*", "MeshInstance3D", true, false):
+  var material := (node as MeshInstance3D).get_active_material(0) as StandardMaterial3D
+  if material != null and material.resource_name == "Original avenue pavement" and material.albedo_texture != null:
+   floor_mesh = node
+   break
+ if floor_mesh == null:
+  return false
+ var center: Vector3 = walls[0].global_position
+ var extent := (walls[0] as MeshInstance3D).get_aabb().size.z + 2.0
+ camera.position = center + Vector3(0, 1, extent)
+ unit.position = center - Vector3(0, 0, extent)
+ camera.look_at(unit.position + Vector3.UP)
+ camera.force_update_transform()
+ unit.force_update_transform()
+ var cutaway := Cutaway.new()
+ cutaway.configure(downtown, [unit], camera, true)
+ cutaway.update(0.0)
+ if walls[0].visible or not floor_mesh.visible:
+  return false
+ cutaway.actors = []
+ cutaway.update(.13)
+ return walls[0].visible and floor_mesh.visible
