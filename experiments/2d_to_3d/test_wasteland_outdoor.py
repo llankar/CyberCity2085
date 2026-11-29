@@ -1167,7 +1167,12 @@ def test_trainyard_wagon_geometry_varies_by_reference_type(variant):
     wagon = next(node for node in nodes if node["name"] == "Occludable_wagon_turntable")
     assert bridge["rotation"] == wagon["rotation"]
     parts = [nodes[index]["name"] for index in bridge["children"]]
-    assert any(part.startswith("Turntable circular rim") for part in parts)
+    rim, = [nodes[index] for index in bridge["children"]
+            if nodes[index]["name"].startswith("Turntable circular rim")]
+    crown, = [part for part in data["meshes"][rim["mesh"]]["primitives"]
+              if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+    assert "TEXCOORD_0" in crown["attributes"]
+    assert data["accessors"][crown["indices"]]["count"] == 48 * 6
     assert sum(part.startswith("Turntable bridge rail") for part in parts) == 2
     deck, = [nodes[index] for index in bridge["children"]
              if nodes[index]["name"].startswith("Turntable bridge deck")]

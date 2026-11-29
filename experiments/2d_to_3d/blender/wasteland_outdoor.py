@@ -2122,6 +2122,16 @@ class WastelandOutdoors:
         mesh.materials.append(self.dark)
         for face in mesh.polygons:
             face.material_index = 0 if face.index % (len(profile)-1) == 1 else 1
+        if self.surveyed_surface is not None:
+            mesh.materials.append(self.surveyed_surface)
+            uv = mesh.uv_layers.new()
+            placement = bridge.matrix_basis
+            for face_index in range(1, len(mesh.polygons), len(profile)-1):
+                face = mesh.polygons[face_index]
+                face.material_index = 2
+                for index in face.loop_indices:
+                    point = placement @ mesh.vertices[mesh.loops[index].vertex_index].co
+                    uv.data[index].uv = (point.x/self.gw+.5, point.y/self.gh+.5)
         rim = bpy.data.objects.new("Turntable circular rim", mesh)
         bpy.context.collection.objects.link(rim)
         rim.parent = bridge
