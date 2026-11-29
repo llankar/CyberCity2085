@@ -1325,12 +1325,24 @@ def test_trainyard_wagon_geometry_varies_by_reference_type(variant):
         walls = [nodes[index] for index in groups[f"Occludable_{identifier}"]
                  if nodes[index]["name"].startswith(wall_names)]
         assert len(walls) == fragments + 5
+        rear_edges = []
+        return_edges = []
         for wall in walls:
             crest, = [part for part in data["meshes"][wall["mesh"]]["primitives"]
                       if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
             assert "TEXCOORD_0" in crest["attributes"]
             if wall["name"].startswith("Workshop rear wall"):
                 assert data["accessors"][crest["indices"]]["count"] == 6 * 6
+                position = data["accessors"][crest["attributes"]["POSITION"]]
+                rear_edges = [position[bound][0] for bound in ("min", "max")]
+            if wall["name"].startswith("Workshop return wall"):
+                positions = [data["accessors"][part["attributes"]["POSITION"]]
+                             for part in data["meshes"][wall["mesh"]]["primitives"]]
+                x = wall["translation"][0]
+                return_edges.append((x + min(pos["min"][0] for pos in positions),
+                                     x + max(pos["max"][0] for pos in positions)))
+        left, right = sorted(return_edges)
+        assert rear_edges == pytest.approx([left[1], right[0]], abs=1e-4)
         assert not any(part.startswith("Workshop broken rear wall crest") for part in parts)
         assert sum(part.startswith("Broken workshop frontage") for part in parts) == fragments
         assert any(part.startswith("Workshop rear wall") for part in parts)

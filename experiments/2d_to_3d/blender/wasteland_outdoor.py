@@ -2212,7 +2212,9 @@ class WastelandOutdoors:
             profile = [(-offset, height) for offset, height in reversed(profile)]
         vertices = []
         for offset, height in profile:
-            px = x+width*(offset-.06)
+            # Seat both rear ends against the inside faces of the returns.
+            return_inner = width*.44-min(.18, width*.055)
+            px = x+return_inner*offset/.41
             front, rear = y+depth*.365, y+depth*.475
             vertices.extend(((px,front,0), (px,rear,0), (px,rear,height), (px,front,height)))
         faces = [(0,3,2,1)]
