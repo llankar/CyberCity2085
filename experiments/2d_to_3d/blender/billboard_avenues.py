@@ -701,11 +701,12 @@ def build(name):
             mesh = bpy.data.meshes.new(identifier)
             is_planter = "planter" in identifier or (civic and identifier in {"nw_island", "sw_approach", "se_approach"})
             is_building = "building" in identifier
+            holo_perimeter = holo_square and identifier.startswith("wall_")
             height = 2.8+i%3*.5 if is_building else .68 if identifier.endswith("_high") else .31 if is_planter else .22
             polygon_bench = riot_square and identifier.startswith("bench_")
             base, top = (.34,.43) if polygon_bench else (0,height)
             mesh.from_pydata([(x,y,z) for z in (base,top) for x,y in points], [], faces)
-            mesh.materials.append(seat if polygon_bench else facade_surface if is_building else wall)
+            mesh.materials.append(seat if polygon_bench else facade_surface if is_building or holo_perimeter else wall)
             holo_top = name == "city_district_holo_square" and (
                 is_planter or identifier.startswith(("wall_", "sign_")) or identifier == "holo_platform"
             )
@@ -789,6 +790,12 @@ def build(name):
                 for loop in mesh.polygons[1].loop_indices:
                     vx,vy,_ = mesh.vertices[mesh.loops[loop].vertex_index].co
                     uv.data[loop].uv = (vx/gw+.5, vy/gh+.5)
+                if holo_perimeter:
+                    for (first, second), face in zip(zip(points, points[1:]+points[:1]), mesh.polygons[2:]):
+                        repeat = math.dist(first, second)/2.7
+                        for loop, coord in zip(face.loop_indices, ((0,0),(repeat,0),
+                                                                  (repeat,height/2.7),(0,height/2.7))):
+                            uv.data[loop].uv = coord
             if is_building:
                 add_roof_fans(identifier, group, height)
                 if civic:

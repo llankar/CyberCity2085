@@ -232,6 +232,10 @@ def test_holo_square_perimeter_and_planters_use_original_tops():
              and node["name"].startswith(("wall_", "planter_"))]
     assert len(nodes) == 14
     for node in nodes:
+        if node["name"].startswith("wall_"):
+            concrete, = [part for part in data["meshes"][node["mesh"]]["primitives"]
+                         if data["materials"][part["material"]]["name"] == "Civic weathered concrete"]
+            assert "TEXCOORD_0" in concrete["attributes"]
         top, = [part for part in data["meshes"][node["mesh"]]["primitives"]
                 if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
         assert "TEXCOORD_0" in top["attributes"]
