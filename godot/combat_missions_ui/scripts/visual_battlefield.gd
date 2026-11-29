@@ -179,6 +179,7 @@ func _iso_corners(cell: Vector2i) -> PackedVector2Array:
 	return PackedVector2Array([center+Vector2(0,-iso_th),center+Vector2(iso_tw,0),center+Vector2(0,iso_th),center+Vector2(-iso_tw,0)])
 
 var _environment_view: SubViewport
+var _environment_uvs := PackedVector2Array()
 
 
 func has_environment_model() -> bool:
@@ -207,11 +208,20 @@ func load_environment_model(path: String) -> bool:
 	_environment_view.add_child(scene)
 	var camera := Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
-	camera.size = GRID_ROWS
+	camera.size = GRID_ROWS + 4.0
 	_environment_view.add_child(camera)
-	camera.position.y = 50.0
-	camera.look_at(Vector3.ZERO, Vector3.FORWARD)
+	camera.position = Vector3(0, 50, 34)
+	camera.look_at(Vector3.ZERO)
 	camera.make_current()
+	# Sample the projected ground rectangle so elevated objects gain depth
+	# while ground positions still match the existing tactical grid.
+	var half_width := GRID_COLS * .5
+	var half_depth := GRID_ROWS * .5
+	for corner in [
+		Vector3(-half_width, 0, -half_depth), Vector3(half_width, 0, -half_depth),
+		Vector3(half_width, 0, half_depth), Vector3(-half_width, 0, half_depth),
+	]:
+		_environment_uvs.append(camera.unproject_position(corner) / Vector2(_environment_view.size))
 	var sky_light := WorldEnvironment.new()
 	sky_light.environment = Environment.new()
 	sky_light.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
@@ -229,7 +239,7 @@ func _draw_map() -> void:
 	var quad:=PackedVector2Array([uv_to_world(Vector2.ZERO),uv_to_world(Vector2(1,0)),uv_to_world(Vector2.ONE),uv_to_world(Vector2(0,1))])
 	if _environment_view != null:
 		draw_polygon(quad, PackedColorArray([Color.WHITE]),
-			PackedVector2Array([Vector2.ZERO, Vector2.RIGHT, Vector2.ONE, Vector2.DOWN]),
+			_environment_uvs,
 			_environment_view.get_texture())
 		return
 	if map_texture!=null:draw_polygon(quad,PackedColorArray([Color.WHITE]),PackedVector2Array([Vector2.ZERO,Vector2(1,0),Vector2.ONE,Vector2(0,1)]),map_texture)
