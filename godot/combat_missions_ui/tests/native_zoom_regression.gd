@@ -1,0 +1,49 @@
+extends SceneTree
+
+func _initialize() -> void:
+	run.call_deferred()
+
+
+func run() -> void:
+	var combat = load("res://scripts/combat_mission_ui.gd").new()
+	var field = load("res://scripts/visual_battlefield.gd").new()
+	root.add_child(field)
+	field.set_process(false)
+	field.viewport_size = Vector2(1920, 1080)
+	var viewport := SubViewport.new()
+	viewport.size = Vector2i(1600, 1120)
+	field.add_child(viewport)
+	field._environment_view = viewport
+	var camera := Camera3D.new()
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.size = 52.0
+	viewport.add_child(camera)
+	camera.position = Vector3(34, 50, 34)
+	camera.look_at(Vector3.ZERO)
+	camera.make_current()
+	field._update_environment_uvs(camera)
+	field._compute_rect()
+
+	combat.visual_mode = true
+	combat.size = Vector2(1920, 1080)
+	combat._battlefield = field
+	combat._camera = Camera2D.new()
+	root.add_child(combat._camera)
+	var passed := true
+	for turn in range(4):
+		for step in range(25):
+			combat._zoom_at(Vector2(900, 500), 1.12)
+		var corners: PackedVector2Array = field._iso_corners_inner(Vector2i.ZERO, field.MOVE_MARKER_SCALE)
+		var bounds := Rect2(corners[0], Vector2.ZERO)
+		for corner in corners:
+			bounds = bounds.expand(corner)
+		var width: float = bounds.size.x * combat._camera.zoom.x
+		if absf(width - 64.0) > 1.0:
+			push_error("Unexpected move marker width at rotation %d: %f" % [turn, width])
+			passed = false
+		field.rotate_environment(1)
+	combat._camera.queue_free()
+	combat.free()
+	if passed:
+		print("Native 3D zoom cap holds across four rotations")
+	quit(0 if passed else 1)
