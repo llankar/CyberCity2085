@@ -5,6 +5,8 @@ const TacticalActor = preload("res://tactical_actor.gd")
 const Effects = preload("res://tactical_effects.gd")
 const Cutaway = preload("res://source_cutaway271.gd")
 const ALLY := "ally:0"
+const GRID_COLS := 40
+const GRID_ROWS := 28
 @export var scenario_title := "Warehouse"
 var mailbox: Mailbox
 var status: Label
@@ -602,7 +604,8 @@ func target_center(actor: TacticalActor) -> Vector3:
 
 
 func cell_position(cell: Array) -> Vector3:
- return Vector3(float(cell[0])-19.5, 0, 13.5-float(cell[1]))
+ return Vector3(float(cell[0]) + .5 - GRID_COLS * .5, 0,
+  GRID_ROWS * .5 - float(cell[1]) - .5)
 
 
 func play_phase_events(events: Array) -> void:
@@ -679,12 +682,16 @@ func verify_move_hover(unit: Dictionary) -> bool:
  var candidates := {}
  var moves: Array = unit.get("moves", [])
  var covered: Array = unit.get("covered_moves", [])
- for row in range(28):
-  for column in range(40):
+ for row in range(GRID_ROWS):
+  for column in range(GRID_COLS):
    var cell := [column, row]
    if same_cell(cell, unit.cell):
     continue
    var point := review_camera.unproject_position(cell_position(cell))
+   var projected: Variant = ground_under_cursor(point)
+   if not projected is Vector3 or not same_cell(ground_cell(projected), cell):
+    push_error("3D cursor projection disagrees with cell placement: " + str(cell))
+    return false
    if not get_viewport().get_visible_rect().has_point(point) or not actor_at(point, "").is_empty():
     continue
    var expected := "Cannot move here"
@@ -721,7 +728,7 @@ func refresh_target_hint(screen_point: Vector2) -> void:
    var cell := ground_cell(ground)
    var selected := unit_state(selected_ally)
    if not selected.is_empty() and not same_cell(cell, selected.get("cell", [])) and (
-    cell[0] >= 0 and cell[0] < 40 and cell[1] >= 0 and cell[1] < 28
+    cell[0] >= 0 and cell[0] < GRID_COLS and cell[1] >= 0 and cell[1] < GRID_ROWS
    ):
     var moves: Array = selected.get("moves", [])
     var covered: Array = selected.get("covered_moves", [])
@@ -815,7 +822,7 @@ func focus_selected() -> void:
 
 
 func ground_cell(ground: Vector3) -> Array:
- return [floori(ground.x + 20), floori(14 - ground.z)]
+ return [floori(ground.x + GRID_COLS * .5), floori(GRID_ROWS * .5 - ground.z)]
 
 
 func ground_under_cursor(screen_point: Vector2) -> Variant:
