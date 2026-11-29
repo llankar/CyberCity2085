@@ -122,6 +122,15 @@ func run() -> void:
 	mission._enemy_act(0)
 	assert(mission.enemy_units[0].position == Vector2i(20, 13), "one remaining AP still permits a patrol step")
 	assert(mission.player_units[0].hp == 20, "the lone AP was spent on movement")
+	mission.enemy_units.assign([{"hp": 20, "ap": 1, "position": center, "enemy_theme": "starver_tide"}])
+	mission._enemy_act(0)
+	assert(mission.enemy_units[0].position == Vector2i(20, 12), "Starver patrol gains one movement-only cell")
+	mission.player_units[0].position = Vector2i(20, 10)
+	mission.enemy_units.assign([{"hp": 20, "ap": 3, "position": center, "enemy_theme": "starver_tide"}])
+	mission._enemy_act(0)
+	assert(mission.enemy_units[0].position == Vector2i(20, 11), "Starver pursuit stops adjacent at its extra stride")
+	assert(mission.enemy_units[0].ap == 0, "the extra stride preserves precisely the AP needed for one attack")
+	mission.player_units[0].hp = 20
 	mission.player_units[0].position = Vector2i(20, 7)
 	mission.enemy_units.assign([{"hp": 20, "ap": 3, "position": center, "vision_range": 5, "enemy_subtype": "psi"}])
 	mission._unit_tokens["e0"] = routed_token

@@ -1943,7 +1943,9 @@ func _enemy_act(enemy_index: int) -> void:
 	var token_key := "e%d" % enemy_index
 	var subtype := str(enemy.get("enemy_subtype", "grunt")).to_lower()
 	var ap: int = int(enemy.get("ap", 2))
-	var rng: int = _subtype_attack_range(subtype, str(enemy.get("enemy_theme", "")))
+	var theme := str(enemy.get("enemy_theme", ""))
+	var free_stride := int(ap > 0 and theme.begins_with("starver"))
+	var rng: int = _subtype_attack_range(subtype, theme)
 	var ti: int = _enemy_engagement_target(enemy_index, subtype, rng)
 	var occupied := _enemy_known_occupied_cells(enemy_index)
 	# Keep an AP for newly discovered targets when the enemy can afford both actions.
@@ -1969,7 +1971,7 @@ func _enemy_act(enemy_index: int) -> void:
 					break
 		if route.size() <= 1 and patrol_phase > 0:
 			route = _battlefield.find_path(start, search_goal, occupied, true)
-		var search_steps := mini(ap - int(ap > 1), maxi(0, route.size() - 1))
+		var search_steps := mini(ap - int(ap > 1) + free_stride, maxi(0, route.size() - 1))
 		for step in range(1, search_steps + 1):
 			if _is_cell_occupied(route[step], -1, enemy_index):
 				search_steps = step - 1
@@ -1977,7 +1979,8 @@ func _enemy_act(enemy_index: int) -> void:
 		if search_steps > 0:
 			var destination := route[search_steps]
 			enemy["position"] = destination
-			ap -= search_steps
+			ap -= maxi(0, search_steps - free_stride)
+			free_stride = maxi(0, free_stride - search_steps)
 			movement_route.append_array(route.slice(1, search_steps + 1))
 		ti = _enemy_engagement_target(enemy_index, subtype, rng)
 		if ti < 0:
@@ -1999,13 +2002,13 @@ func _enemy_act(enemy_index: int) -> void:
 	var prefers_cover := subtype in ["elite", "commander"] and float(profile.get("cover_bias", 1.0)) >= 1.0
 	var has_shot := dist <= rng
 	var covered: bool = prefers_cover and _battlefield.has_low_cover_toward(ep, tp)
-	var move_ap := ap - int(ap > 1) if not has_shot else 0
+	var move_budget := ap - int(ap > 1) + free_stride if not has_shot else 0
 	if has_shot and prefers_cover and not covered:
-		move_ap = maxi(0, ap - 1)
+		move_budget = maxi(0, ap - 1)
 
-	if move_ap > 0:
+	if move_budget > 0:
 		occupied = _enemy_known_occupied_cells(enemy_index)
-		var reachable: Array[Vector2i] = _battlefield.reachable_cells(ep, move_ap, occupied)
+		var reachable: Array[Vector2i] = _battlefield.reachable_cells(ep, move_budget, occupied)
 		var best_cell := ep
 		var best_has_shot := has_shot
 		var best_covered := covered
@@ -2033,7 +2036,8 @@ func _enemy_act(enemy_index: int) -> void:
 					break
 				enemy["position"] = route[step]
 				movement_route.append(route[step])
-				ap -= 1
+				ap -= 1 - free_stride
+				free_stride = 0
 			var destination := _cell_position(enemy)
 			dist = absi(destination.x - tp.x) + absi(destination.y - tp.y)
 
