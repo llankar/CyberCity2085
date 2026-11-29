@@ -1928,6 +1928,8 @@ class WastelandOutdoors:
             )
             fragment.rotation_euler = (angle*.5, 0, side*angle)
             fragment.parent = group
+            if self.surveyed_surface is not None:
+                texture_box_top(fragment, self.surveyed_surface, self.gw, self.gh)
         if "_inner_" in name:
             for offset, height in ((-.27, .72), (.17, .43)):
                 wall = self.concrete_box("Broken ramp-side retaining wall",

@@ -930,10 +930,10 @@ def test_collapsed_span_export_includes_textured_fracture_faces(variant):
             assert any(name.startswith(part) for name in names)
             assert sum(name.startswith("Scattered concrete fragment") for name in names) == 4
             capped_names = ("Ruined foundation", "Broken ramp-side retaining wall", "Fallen retaining slab",
-                            "Fractured exterior wall", "Surviving corner pier")
+                            "Fractured exterior wall", "Surviving corner pier", "Scattered concrete fragment")
             capped = [nodes[index] for index in ruin["children"]
                       if nodes[index]["name"].startswith(capped_names)]
-            assert len(capped) == (4 if suffix == "inner_ruin" else 5)
+            assert len(capped) == (8 if suffix == "inner_ruin" else 9)
             for masonry in capped:
                 cap, = [part for part in data["meshes"][masonry["mesh"]]["primitives"]
                         if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
