@@ -312,6 +312,8 @@ def build(name):
         "cybercity_inner_10_penthouse_atrium",
         "cybercity_inner_13_warehouse_floor", "cybercity_inner_14_detention_block",
         "city_interior_police_records", "cybercity_inner_08_police_records",
+        "city_interior_control_center", "cybercity_inner_01_control_center",
+        "cybercity_inner_03_research_lab", "cybercity_inner_06_blacksite_lab",
     }
     partition_meshes = []
     for row in survey["walls"] + manifest.get("decorative", []):
