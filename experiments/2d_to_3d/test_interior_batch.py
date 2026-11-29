@@ -1198,6 +1198,7 @@ def test_server_banks_export_as_grouped_cabinets_with_power_indicators():
         ("cybercity_inner_15_data_vault", 8),
         ("city_interior_server_room", 15),
         ("wasteland_inner_08_data_relay_room", 7),
+        ("wasteland_inner_13_data_relay_room", 7),
     ):
         path = OUTPUT / map_name / "environment.glb"
         if not path.is_file():
@@ -1252,7 +1253,10 @@ def test_server_banks_export_as_grouped_cabinets_with_power_indicators():
             if map_name.endswith("_data_relay_room"):
                 assert "Relay oxidized cabinet frame" in materials
                 assert "Interior service steel" not in materials
-                assert len(parts) == 3
+                lid, = [part for part in parts if data["materials"][part["material"]]["name"]
+                        == "Original Wasteland wall top artwork"]
+                assert "TEXCOORD_0" in lid["attributes"]
+                assert len(parts) == 4
                 roof = max(data["accessors"][part["attributes"]["POSITION"]]["max"][1]
                            for part in parts)
                 assert roof + nodes[index]["translation"][1] > 1.85
