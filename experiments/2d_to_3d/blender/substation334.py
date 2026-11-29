@@ -11,7 +11,7 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).parent))
 from create_hardsurface_crate import box, make_material, texture_box_top
 from library_placement import place
-from service_wall_finish import project_wall_cap, wall_cap_material
+from service_wall_finish import fit_wall_footprint, project_wall_cap, wall_cap_material
 
 started = time.perf_counter()
 root = Path(__file__).resolve().parents[3]
@@ -51,6 +51,7 @@ artwork = nodes.new("ShaderNodeTexImage")
 artwork.image = bpy.data.images.load(str(source.with_suffix(".png")))
 equipment_top.node_tree.links.new(artwork.outputs["Color"], nodes["Principled BSDF"].inputs["Base Color"])
 equipment_count = wall_count = accessory_count = 0
+perimeter = {row["id"]: row["rect"] for row in survey["walls"] if row["id"].endswith("_wall")}
 for row in survey["walls"]:
     identifier = row["id"]
     is_wall = identifier.endswith("_wall")
@@ -85,6 +86,12 @@ for row in survey["walls"]:
         accessory_count += 1
         continue
     x1, y1, x2, y2 = row["rect"]
+    if identifier in {"west_wall", "east_wall"}:
+        y1 = max(y1, perimeter["north_wall"][3])
+        y2 = min(y2, perimeter["south_wall"][1])
+    elif identifier in {"north_wall", "south_wall"}:
+        x1 = min(x1, perimeter["west_wall"][0])
+        x2 = max(x2, perimeter["east_wall"][2])
     w, d = (x2-x1)*gw/cw, (y2-y1)*gh/ch
     x, y = (x1+x2)*gw/(2*cw)-gw/2, gh/2-(y1+y2)*gh/(2*ch)
     if identifier.endswith("_transformer") or identifier in {"west_substation", "east_substation"}:
@@ -103,9 +110,11 @@ for row in survey["walls"]:
         span = length/count
         for index in range(count):
             offset = (index+.5)*span-length/2
-            modules = place(wall, group, (x if vertical else x+offset, y+offset if vertical else y, 0),
+            center = (x if vertical else x+offset, y+offset if vertical else y, 0)
+            modules = place(wall, group, center,
                             (span, thickness, 1.7), yaw=math.pi/2 if vertical else 0, merge=True)
             for module in modules:
+                fit_wall_footprint(module, center, (thickness, span) if vertical else (span, thickness))
                 project_wall_cap(module, coping, (gw, gh), rise=.009 if vertical else .018)
             wall_count += 1
     elif identifier.endswith("_transformer"):
