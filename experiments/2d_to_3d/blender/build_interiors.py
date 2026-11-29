@@ -1197,8 +1197,10 @@ def build(name):
                 timber = make_material("Salvaged shelter timber", (.26,.145,.071,1), 0,.91)
                 for center in opening_centers:
                     opening_x = center*gw/cw-gw/2
-                    box("Boarded opening recess", (opening_x,inner_face,1.03),
-                        (.94,.028,.43), partition_cap,.025).parent = group
+                    recess = box("Boarded opening recess", (opening_x,inner_face,1.03),
+                                 (.94,.028,.43), partition_cap,.025)
+                    recess.parent = group
+                    texture_box_top(recess, wall_top, gw, gh)
                     for z, slope in ((.81,.15),(1.03,-.22),(1.26,.12)):
                         board_y = inner_face+(-.04 if north else .04)
                         board = box("Shelter nailed timber board", (opening_x,board_y,z),

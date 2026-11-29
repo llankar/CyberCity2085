@@ -1294,6 +1294,14 @@ def test_clinic_and_shelter_plumbing_is_exported_as_geometry():
             ), name
         _, selected = fixtures(name)
         if name.endswith("_abandoned_safehouse"):
+            for wall, openings in (("north_wall", 4), ("south_wall", 3)):
+                frames = [nodes[index] for index in groups[f"Occludable_{wall}"]
+                          if nodes[index]["name"].startswith("Boarded opening recess")]
+                assert len(frames) == openings
+                for frame in frames:
+                    top, = [part for part in data["meshes"][frame["mesh"]]["primitives"]
+                            if data["materials"][part["material"]]["name"] == "Original Wasteland wall top artwork"]
+                    assert "TEXCOORD_0" in top["attributes"]
             for identifier, kind in selected.items():
                 if kind not in {"bed", "table", "sofa"}:
                     continue
