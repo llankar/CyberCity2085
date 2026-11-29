@@ -178,6 +178,14 @@ def test_transit_rear_service_hoods_use_source_artwork(street):
         data = json.loads(model.read(size))
     hoods = [node for node in data["nodes"] if node["name"].endswith(" transit rear service hood")]
     assert hoods
+    canopies = [node for node in data["nodes"] if node["name"].endswith(" transit entry canopy")]
+    assert canopies
+    for canopy in canopies:
+        surface, = data["meshes"][canopy["mesh"]]["primitives"]
+        material = data["materials"][surface["material"]]
+        assert material["name"] == "Industrial weathered concrete"
+        assert "baseColorTexture" in material["pbrMetallicRoughness"]
+        assert "TEXCOORD_0" in surface["attributes"]
     for hood in hoods:
         top, = [part for part in data["meshes"][hood["mesh"]]["primitives"]
                 if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]

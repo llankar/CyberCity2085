@@ -1529,8 +1529,16 @@ def build(name):
                     (entry_width,.057,.84),frame,.015).parent = group
                 box(identifier+" transit entry door", (x,front+direction*.112,.81),
                     (entry_width*.84,.018,.78),frame,.012).parent = group
-                box(identifier+" transit entry canopy", (x,front+direction*.15,1.78),
-                    (entry_width*1.17,.17,.052),frame,.016).parent = group
+                canopy = box(identifier+" transit entry canopy", (x,front+direction*.15,1.78),
+                    (entry_width*1.17,.17,.052),facade_surface,.016)
+                canopy.parent = group
+                uv = canopy.data.uv_layers.active
+                for face in canopy.data.polygons:
+                    for index in face.loop_indices:
+                        point = canopy.data.vertices[canopy.data.loops[index].vertex_index].co
+                        u = point.y if abs(face.normal.x) > .5 else point.x
+                        v = point.y if abs(face.normal.z) > .5 else point.z
+                        uv.data[index].uv = (u/2.7+.5, v/2.7+.5)
                 box(identifier+" transit entry canopy light", (x,front+direction*.29,1.728),
                     (entry_width*.81,.022,.012),signs[0],.005).parent = group
                 for side in (-1,1):
