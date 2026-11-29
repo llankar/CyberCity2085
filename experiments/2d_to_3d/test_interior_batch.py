@@ -467,9 +467,10 @@ def test_factory_console_and_shelf_groups_are_native_geometry():
     from pathlib import Path
     import struct
 
+    import pytest
+
     path = Path("E:/CyberCity2085-3d-lab/generated/phase2/factory330/environment.glb")
     if not path.is_file():
-        import pytest
         pytest.skip("Build the experimental Factory Floor on E: first")
     with path.open("rb") as model:
         _, _, _, size, _ = struct.unpack("<4sIII4s", model.read(20))
@@ -478,6 +479,7 @@ def test_factory_console_and_shelf_groups_are_native_geometry():
     groups = {node["name"]: node for node in nodes if node.get("children")}
     roots = [nodes[index] for index in data["scenes"][data["scene"]]["nodes"]]
     assert sum(" retained pipe shoe" in node["name"] for node in roots) == 8
+    wall_bounds = {}
     for side in ("west", "east", "north", "south_west", "south_east"):
         wall = groups[f"Occludable_{side}_wall"]
         crowns = [
@@ -488,6 +490,21 @@ def test_factory_console_and_shelf_groups_are_native_geometry():
             if data["materials"][part["material"]]["name"] == "Original factory wall top artwork"
         ]
         assert crowns and all("TEXCOORD_0" in part["attributes"] for part in crowns)
+        bounds = []
+        for index in wall["children"]:
+            panel = nodes[index]
+            if not panel["name"].startswith("Wall269 framed panel"):
+                continue
+            scale = panel.get("scale", [1, 1, 1])[2]
+            offset = panel.get("translation", [0, 0, 0])[2]
+            for part in data["meshes"][panel["mesh"]]["primitives"]:
+                position = data["accessors"][part["attributes"]["POSITION"]]
+                bounds.extend((position["min"][2] * scale + offset, position["max"][2] * scale + offset))
+        wall_bounds[side] = min(bounds), max(bounds)
+    for side in ("west", "east"):
+        assert wall_bounds[side] == pytest.approx(
+            (wall_bounds["north"][1], wall_bounds[f"south_{side}"][0]), abs=1e-4
+        )
     for identifier in ("west_console", "east_console", "mid_console", "north_left_shelf", "north_right_shelf"):
         group = groups[f"Occludable_{identifier}"]
         assert any("mesh" in nodes[index] for index in group["children"])

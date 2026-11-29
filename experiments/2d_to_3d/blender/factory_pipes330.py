@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 import bpy
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).parent))
 from library_placement import place
@@ -21,9 +21,28 @@ repo = Path(__file__).resolve().parents[3]
 survey = json.loads((repo / "assets/maps/city_industrial_factory_floor.wall-traces.json").read_text())
 map_path = repo / "assets/maps/city_industrial_factory_floor"
 grid = json.loads(map_path.with_suffix(".walls.json").read_text())["grid"]
+cw, ch = survey["canvas_size"]
+def wall_panels(name):
+    return [child for child in bpy.data.objects[f"Occludable_{name}_wall"].children
+            if child.type == "MESH"]
+
+
+def panel_depths(panels):
+    return [(panel.matrix_world @ Vector(point)).y for panel in panels for point in panel.bound_box]
+
+
+top = min(panel_depths(wall_panels("north")))
+for side in ("west", "east"):
+    panels = wall_panels(side)
+    depths = panel_depths(panels)
+    bottom = max(panel_depths(wall_panels(f"south_{side}")))
+    scale = (top-bottom)/(max(depths)-min(depths))
+    fit = Matrix.Diagonal((1, scale, 1, 1))
+    fit.translation.y = bottom-scale*min(depths)
+    for panel in panels:
+        panel.matrix_world = fit @ panel.matrix_world
 project_service_wall_caps(bpy.context.scene.objects, map_path.with_suffix(".png"), grid,
                           "Original factory wall top artwork")
-cw, ch = survey["canvas_size"]
 cargo = phase.parents[1] / "environment-library/assets/cargo_crate274/model.glb"
 ids = {"north_crates_far", "west_crates", "east_crates"}
 placed = 0
