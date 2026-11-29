@@ -1,8 +1,10 @@
 """Detail the existing platform furniture without changing its footprint."""
 from pathlib import Path
+import json
 import sys
 
 import bpy
+from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).parent))
 from create_hardsurface_crate import box, make_material
@@ -15,6 +17,41 @@ bpy.context.preferences.filepaths.save_version = 0
 trim = make_material("Platform brushed handrail", (.23, .28, .32, 1), .75, .36)
 rubber = make_material("Platform rubber", (.016, .022, .027, 1), .05, .82)
 amber = make_material("Platform amber label", (.62, .28, .028, 1), .25, .42)
+
+maps = Path(__file__).resolve().parents[3] / "assets/maps"
+station = maps / "city_transit_subway_platform"
+gw, gh = json.loads(station.with_suffix(".walls.json").read_text())["grid"]
+coping = make_material("Original subway wall top artwork", (.08, .10, .12, 1), .35, .75)
+texture = coping.node_tree.nodes.new("ShaderNodeTexImage")
+texture.image = bpy.data.images.load(str(station.with_suffix(".png")))
+shader = coping.node_tree.nodes.get("Principled BSDF")
+coping.node_tree.links.new(texture.outputs["Color"], shader.inputs["Base Color"])
+
+for wall in bpy.context.scene.objects:
+    if not wall.name.startswith("Wall269 framed panel") or wall.parent is None:
+        continue
+    if not wall.parent.name.startswith("Occludable_") or not wall.parent.name.endswith("_wall"):
+        continue
+    mesh = wall.data
+    top = max((wall.matrix_world @ vertex.co).z for vertex in mesh.vertices)
+    uv = mesh.uv_layers.active
+    mesh.materials.append(coping)
+    crown_vertices = set()
+    for face in mesh.polygons:
+        points = [wall.matrix_world @ mesh.vertices[mesh.loops[i].vertex_index].co
+                  for i in face.loop_indices]
+        if face.normal.z < .99 or any(abs(point.z - top) > .001 for point in points):
+            continue
+        face.material_index = len(mesh.materials) - 1
+        crown_vertices.update(face.vertices)
+        for index, point in zip(face.loop_indices, points):
+            uv.data[index].uv = (point.x / gw + .5, point.y / gh + .5)
+    # Keep the cap above coincident inherited surfaces and resolve the
+    # intersections between the long walls and the shorter end walls.
+    rise = .018 if wall.parent.name in {"Occludable_north_wall", "Occludable_south_wall"} else .009
+    lift = wall.matrix_world.to_3x3().inverted() @ Vector((0, 0, rise))
+    for index in crown_vertices:
+        mesh.vertices[index].co += lift
 
 counts = {"seat": 0, "bin": 0, "column": 0, "terminal": 0}
 for obj in list(bpy.data.objects):

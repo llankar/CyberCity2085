@@ -27,6 +27,23 @@ class RailwayExits(unittest.TestCase):
     self.read_export(export)
     self.check_opening()
     self.check_track_extent()
+    if export == Path(folder):
+     self.check_wall_coping()
+
+ def check_wall_coping(self):
+  for side in ("north", "south", "east", "west"):
+   root=next(n for n in self.data["nodes"] if n["name"]==f"Occludable_{side}_wall")
+   crowns=[]
+   for index in root["children"]:
+    node=self.data["nodes"][index]
+    if not node["name"].startswith("Wall269 framed panel"):
+     continue
+    for part in self.data["meshes"][node["mesh"]]["primitives"]:
+     if self.data["materials"][part["material"]]["name"]=="Original subway wall top artwork":
+      crowns.append(part)
+   self.assertTrue(crowns,side)
+   for crown in crowns:
+    self.assertIn("TEXCOORD_0",crown["attributes"])
 
  def check_opening(self):
   for name in ['Occludable_west_wall','Occludable_east_wall']:
