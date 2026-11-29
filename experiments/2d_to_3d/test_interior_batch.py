@@ -6,8 +6,7 @@ def test_standalone_interiors_export_service_wall_caps():
     import json
     import struct
 
-    for map_name in ("city_industrial_warehouse_floor", "city_industrial_power_substation",
-                     "city_interior_blacksite_lab", "city_interior_medical_clinic"):
+    for map_name in ("city_industrial_warehouse_floor", "city_industrial_power_substation"):
         with catalogue_environment(map_name).open("rb") as model:
             size = struct.unpack("<4sIII4s", model.read(20))[3]
             data = json.loads(model.read(size))
@@ -16,9 +15,41 @@ def test_standalone_interiors_export_service_wall_caps():
         assert modules, map_name
         for module in modules:
             crown, = [part for part in data["meshes"][module["mesh"]]["primitives"]
-                      if data["materials"][part["material"]]["name"] in (
-                          "Original interior service wall artwork", "Original interior wall top artwork")]
+                      if data["materials"][part["material"]]["name"]
+                      == "Original interior service wall artwork"]
             assert "TEXCOORD_0" in crown["attributes"]
+
+
+def test_shared_interior_service_wall_caps():
+    import json
+    import struct
+
+    from interior_batch import OUTPUT
+
+    checked = 0
+    for map_name in INTERIORS:
+        path = catalogue_environment(map_name)
+        if path.parent != OUTPUT / map_name:
+            continue
+        walls = [name for name, kind in fixtures(map_name)[1].items() if kind == "wall"]
+        if not walls:
+            continue
+        with path.open("rb") as model:
+            size = struct.unpack("<4sIII4s", model.read(20))[3]
+            data = json.loads(model.read(size))
+        nodes = {node["name"]: node for node in data["nodes"]}
+        for name in walls:
+            root = nodes[f"Occludable_{name}"]
+            modules = [data["nodes"][index] for index in root["children"]
+                       if data["nodes"][index]["name"].startswith(f"Occludable_{name} model")]
+            assert modules, (map_name, name)
+            for module in modules:
+                parts = data["meshes"][module["mesh"]]["primitives"]
+                caps = [part for part in parts if data["materials"][part["material"]]["name"]
+                        .startswith("Original ")]
+                assert caps and all("TEXCOORD_0" in cap["attributes"] for cap in caps), (map_name, name)
+        checked += 1
+    assert checked
 
 
 def test_modular_perimeter_wall_coping_has_a_textured_clearance():

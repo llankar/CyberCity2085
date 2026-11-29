@@ -1228,14 +1228,13 @@ def build(name):
         elif kind == "wall":
             count = max(1, round(length/2))
             span = length/count
-            project_caps = blacksite or name == "city_interior_medical_clinic"
+            coping = slab_top if collapsed_tunnel else illustrated_worktop if penthouse else wall_top
             for i in range(count):
                 offset = (i+.5)*span-length/2
                 modules = place(wall, group, (x if vertical else x+offset, y+offset if vertical else y, 0),
-                                (span,breadth,1.7), yaw=yaw, merge=project_caps)
-                if project_caps:
-                    for module in modules:
-                        project_wall_cap(module, wall_top, (gw, gh), rise=.009 if vertical else .018)
+                                (span,breadth,1.7), yaw=yaw, merge=True)
+                for module in modules:
+                    project_wall_cap(module, coping, (gw, gh), rise=.009 if vertical else .018)
             if name.endswith("_abandoned_safehouse") and identifier in {"north_wall", "south_wall"}:
                 north = identifier == "north_wall"
                 opening_centers = (168,369,591,842) if north else (122,487,822)
