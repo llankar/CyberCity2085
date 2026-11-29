@@ -916,19 +916,18 @@ def build(name):
                 length, width = (w,d) if across_x else (d,w)
                 group.location = (x,y,0)
                 group.rotation_euler.z = -math.pi/2 if across_x else 0
-                stair_surfaces = []
                 for step in range(7):
                     rise = (step+1)*.15
                     along = ((step+.5)/7-.5)*length
-                    stair_surfaces.append(box("Garage stair tread", (0,along,rise/2),
-                                              (width*.38,length/14,rise/2),frame))
-                    box("Garage stair nosing", (0,along-length*.064,rise+.01),
-                        (width*.36,length*.013,.016),signs[2],.006).parent = group
+                    box("Garage stair tread", (0,along,rise/2),
+                        (width*.38,length/14,rise/2),frame).parent = group
+                    box("Garage stair nosing", (0,along-length*.067,rise+.006),
+                        (width*.36,length*.007,.009),signs[2],.004).parent = group
                 for side in (-1,1):
-                    stair_surfaces.append(box("Garage stair cheek wall", (side*width*.437,0,.58),
-                                              (width*.039,length*.49,.58),wall,.02))
-                for surface in stair_surfaces:
+                    surface = box("Garage stair cheek wall", (side*width*.437,0,.58),
+                                  (width*.039,length*.49,.58),facade_surface,.02)
                     surface.parent = group
+                    map_concrete_box_uv(surface)
                     mesh = surface.data
                     mesh.materials.append(roof)
                     top = max(mesh.polygons, key=lambda face: face.normal.z)
