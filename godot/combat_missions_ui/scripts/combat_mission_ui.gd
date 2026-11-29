@@ -2533,6 +2533,7 @@ func _linked_enemy_commander(enemy_index: int) -> int:
 func _select_visible_player_target(enemy: Dictionary, subtype: String, attack_range: int) -> int:
 	var ep := _cell_position(enemy)
 	var profile := _mission_data().get("tactical_profile", {}) as Dictionary
+	var hunts_isolated := str(enemy.get("enemy_theme", "")).begins_with("raider")
 	var best := -1
 	var best_score := -INF
 	var best_in_range := false
@@ -2553,6 +2554,18 @@ func _select_visible_player_target(enemy: Dictionary, subtype: String, attack_ra
 				score += int(profile.get("specialist_weight", 0))
 			elif role in ["samurai", "assault", "heavy"]:
 				score += int(profile.get("specialist_weight", 0)) * 0.5
+		if hunts_isolated and in_range:
+			var supported := false
+			for ally_index in range(player_units.size()):
+				if ally_index == index:
+					continue
+				var ally := player_units[ally_index] as Dictionary
+				var gap := _cell_position(ally) - position
+				if absi(gap.x) + absi(gap.y) <= 3 and _unit_can_see(enemy, ally):
+					supported = true
+					break
+			if not supported:
+				score += 10.0
 		if in_range and subtype in ["sniper", "elite", "commander"]:
 			# Prefer an available shot at an exposed target over a slightly closer guard.
 			score -= 1.5 * int(player.get("defense", 4))

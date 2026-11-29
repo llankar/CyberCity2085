@@ -191,6 +191,19 @@ func run() -> void:
 	mission.handoff = {"mission": {"tactical_profile": {"wounded_weight": 38, "distance_weight": 3}}}
 	assert(mission._select_visible_player_target(shooter, "grunt", 10) == 1, "Novatek prioritizes wounded targets")
 	assert(mission._select_visible_player_target(shooter, "grunt", 2) == 0, "doctrine cannot override range")
+	mission.handoff = {"mission": {"tactical_profile": {"distance_weight": 2}}}
+	var raider := shooter.duplicate()
+	raider["enemy_theme"] = "raider"
+	mission.player_units.assign([
+		{"hp": 20, "position": Vector2i(6, 5)},
+		{"hp": 20, "position": Vector2i(6, 6)},
+		{"hp": 20, "position": Vector2i(9, 4)},
+	])
+	assert(mission._select_visible_player_target(raider, "grunt", 6) == 2, "Raiders prefer a separated target")
+	assert(mission._select_visible_player_target(raider, "grunt", 3) == 0, "Raiders prioritize an available shot")
+	mission.player_units[1].hp = 0
+	assert(mission._select_visible_player_target(raider, "grunt", 6) == 0, "a downed ally no longer provides support")
+
 	board.configure(Vector2(1280, 720), null, no_walls, center)
 	mission.handoff = {"mission": {"tactical_profile": {"command_radius_cells": 4}}}
 	mission.player_units.assign([

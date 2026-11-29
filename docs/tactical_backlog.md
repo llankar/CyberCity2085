@@ -1641,3 +1641,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - GODOT-STARVER-BITE-PERSISTENCE - DONE. A forced native bite passed the confirmed result mailbox and persisted through campaign resolution. Replay left the infection unchanged.
 - GODOT-STARVER-BITE-CHECKPOINT - DONE. Infection remains pending across a tactical interruption and malformed flags are rejected by both validators.
 - GODOT-STARVER-BITE-DAMAGE - DONE. Native bites apply the existing tactical damage multiplier.
+- GODOT-RAIDER-ISOLATION - DONE. Raiders favor isolated visible targets within attack range. Post-shot repositioning remains TODO.
