@@ -1,4 +1,5 @@
 from game.gamestate import GameState
+from game.character import Character
 from game.management.equipment import (
     AVAILABILITY_COMMERCIAL,
     AVAILABILITY_RESEARCH,
@@ -87,6 +88,22 @@ def test_recruitment_never_generates_free_equipment():
     roster = []
     recruit = recruit_agent(roster, "samurai", "Reserve")
     assert recruit.loadout.equipped_items() == []
+
+
+def test_partial_legacy_stock_keeps_equipped_copies_and_existing_reserve(tmp_path):
+    agents = [Character("Rook"), Character("Vera")]
+    rifle = next(item for item in default_equipment_catalog()["primary_weapon"] if item.id == "pulse_rifle")
+    for agent in agents:
+        agent.loadout.equip("primary_weapon", rifle)
+    state = GameState(characters=agents, owned_equipment={rifle.id: 1, "monoblade": 5})
+    path = tmp_path / "partial-stock.json"
+    state.save(path)
+    restored = GameState.load(path)
+
+    assert restored.owned_equipment == {rifle.id: 2, "monoblade": 5}
+    assert restored.equipment_available_count(rifle.id) == 0
+    restored.characters[0].loadout.equip("primary_weapon", None)
+    assert restored.equipment_available_count(rifle.id) == 1
 
 
 def test_research_items_require_their_real_family_project():

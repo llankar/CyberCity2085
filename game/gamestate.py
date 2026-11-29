@@ -934,10 +934,14 @@ class GameState:
         )
         gs.base_upgrade_ids = list(dict.fromkeys(data.get("base_upgrade_ids", [])))
         gs.vehicle_upgrade_ids = list(dict.fromkeys(data.get("vehicle_upgrade_ids", [])))
-        if "owned_equipment" not in data:
-            for character in gs.characters:
-                for item in character.loadout.equipped_items():
-                    gs.owned_equipment[item.id] = gs.owned_equipment.get(item.id, 0) + 1
+        # Existing loadouts prove that those copies are owned, even in saves
+        # which already have a stock ledger with missing or incomplete counts.
+        equipped_counts: dict[str, int] = {}
+        for character in gs.characters:
+            for item in character.loadout.equipped_items():
+                equipped_counts[item.id] = equipped_counts.get(item.id, 0) + 1
+        for item_id, equipped in equipped_counts.items():
+            gs.owned_equipment[item_id] = max(gs.owned_equipment.get(item_id, 0), equipped)
         from .deployment import sanitize_selected_agent_names, sanitize_selected_asset_ids
 
         if renamed:

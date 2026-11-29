@@ -935,3 +935,4 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] FINALE-FALLEN-MEMORIAL — Save the mission context of permanent agent losses and reflect surviving bonds in the epilogue.
 
 - [x] FINALE-RESOLVED-EPILOGUES — Include the final mission's earned reputation and relationship consequences in the agent epilogues.
+- [x] ARMORY-PARTIAL-LEDGER-RECOVERY - Preserve equipped gear when loading a partial inventory ledger.
