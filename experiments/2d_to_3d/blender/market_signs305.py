@@ -190,9 +190,12 @@ for rim in bpy.context.scene.objects:
     if rim.type == "MESH" and rim.name.split(".")[0].endswith(("roof rim", "roof perimeter")):
         rise = .009 if rim.dimensions.y > rim.dimensions.x else .018
         project_wall_cap(rim, coping, (gw, gh), rise=rise)
-for identifier in ("north_awning", "south_stall_w", "south_stall_m", "south_stall_e"):
-    canopy = bpy.data.objects[f"PBR_Facade_{identifier}"]
-    project_wall_cap(canopy, coping, (gw, gh), rise=0)
+for identifier in (
+    "north_awning", "south_stall_w", "south_stall_m", "south_stall_e",
+    "north_bins", "north_bench", "east_bins",
+):
+    fixture = bpy.data.objects[f"PBR_Facade_{identifier}"]
+    project_wall_cap(fixture, coping, (gw, gh), rise=0)
 cw, ch = survey["canvas_size"]
 x1,y1,x2,y2 = next(row["rect"] for row in survey["walls"] if row["id"] == "west_awning")
 x,y = (x1+x2)*gw/(2*cw)-gw/2,gh/2-(y1+y2)*gh/(2*ch)

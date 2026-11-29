@@ -95,7 +95,8 @@ def test_neon_market_awning_is_independently_occludable():
     parts = [nodes[index]["name"] for index in awning["children"]]
     assert "West awning canopy" in parts
     assert sum(name.startswith("West awning outer pole") for name in parts) == 2
-    for identifier in ("north_awning", "south_stall_w", "south_stall_m", "south_stall_e"):
+    for identifier in ("north_awning", "south_stall_w", "south_stall_m", "south_stall_e",
+                       "north_bins", "north_bench", "east_bins"):
         root = next(node for node in nodes if node["name"] == f"Occludable_{identifier}")
         canopy, = [nodes[index] for index in root["children"]
                    if nodes[index]["name"] == f"PBR_Facade_{identifier}"]
