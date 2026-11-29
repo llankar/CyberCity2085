@@ -183,6 +183,14 @@ def build_retaining_coping(label, edges, material, projection=None):
         artwork, gw, gh = projection
         cap.materials.append(artwork)
         uv = cap.uv_layers.new()
+        for face in cap.polygons:
+            axis = 0 if abs(face.normal.y) >= abs(face.normal.x) else 1
+            for index in face.loop_indices:
+                point = cap.vertices[cap.loops[index].vertex_index].co
+                if abs(face.normal.z) > .5:
+                    uv.data[index].uv = (point.x/2.7, point.y/2.7)
+                else:
+                    uv.data[index].uv = (point[axis]/2.7, point.z/2.7)
         for face_index in cap_tops:
             face = cap.polygons[face_index]
             face.material_index = 1
@@ -353,7 +361,7 @@ def build_bridge_surfaces(floor, water, retaining, fascia, roof, grid, canvas, n
                                       (vertices[index].z-river_z)/2.7)
         bpy.context.collection.objects.link(bpy.data.objects.new(label,mesh))
         edges = [(point(b,deck_z), point(a,deck_z)) for a,b in zip(bank,bank[1:])]
-        build_retaining_coping(label+" coping", edges, retaining, (roof, gw, gh))
+        build_retaining_coping(label+" coping", edges, fascia, (roof, gw, gh))
         # The longest bank stretch along the water is the bridge edge.
         start, end = max(zip(bank, bank[1:]), key=lambda edge: math.dist(*edge))
         a, b = point(start, deck_z), point(end, deck_z)

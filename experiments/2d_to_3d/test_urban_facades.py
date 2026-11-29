@@ -805,6 +805,9 @@ def test_retaining_coping_exports_complete_cross_section(map_name, prefix, count
     with path.open("rb") as glb:
         size = struct.unpack("<4sIII4s", glb.read(20))[3]
         data = json.loads(glb.read(size))
+        _, chunk = struct.unpack("<I4s", glb.read(8))
+        assert chunk == b"BIN\x00"
+        binary_start = glb.tell()
     if map_name.endswith("_bridge_access"):
         concrete = next(material for material in data["materials"]
                         if material["name"] == "Industrial weathered concrete")
@@ -817,5 +820,14 @@ def test_retaining_coping_exports_complete_cross_section(map_name, prefix, count
         top, = [part for part in primitives
                 if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
         sides, = [part for part in primitives if part is not top]
+        if map_name.endswith("_bridge_access"):
+            assert data["materials"][sides["material"]]["name"] == "Bridge weathered concrete"
+            uv = data["accessors"][sides["attributes"]["TEXCOORD_0"]]
+            view = data["bufferViews"][uv["bufferView"]]
+            with path.open("rb") as glb:
+                glb.seek(binary_start + view.get("byteOffset", 0) + uv.get("byteOffset", 0))
+                coords = list(struct.iter_unpack("<ff", glb.read(8 * uv["count"])))
+            assert len({u for u, _ in coords}) > 1
+            assert len({v for _, v in coords}) > 1
         # Every top segment has an inner side, outer side and underside.
         assert data["accessors"][sides["indices"]]["count"] >= 3 * data["accessors"][top["indices"]]["count"]
