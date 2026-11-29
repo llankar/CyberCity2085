@@ -49,6 +49,14 @@ def build_container(group, x, y, w, d, container_skin, steel, beam, yaw=0.0, *,
                          (.025,d*.20,.78), steel, .016))
         parts.append(box("Container lock rod", (w*.486,side*d*.16,.88),
                          (.012,.016,.72), beam, .006))
+        parts.append(box("Container lock handle", (w*.486+.018,side*d*.113,.72),
+                         (.012,d*.049,.025), beam, .006))
+        for elevation in (.27,.88,1.48):
+            parts.append(box("Container door hinge", (w*.469+.026,side*d*.391,elevation),
+                             (.018,d*.029,.041), beam, .008))
+    for rib in (-3,-2,-1,0,1,2,3):
+        parts.append(box("Container rear corrugation", (-w*.463,rib*d*.106,.88),
+                         (.024,.022,.75), container_skin, .008))
     bpy.ops.object.select_all(action="DESELECT")
     for part in parts:
         part.select_set(True)

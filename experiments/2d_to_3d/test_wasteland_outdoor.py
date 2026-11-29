@@ -232,6 +232,9 @@ def test_freight_yard_has_four_complete_rail_profiles():
         load = next(nodes[index] for index in wagon["children"]
                     if nodes[index]["name"].startswith("Warehouse shipping container"))
         primitives = gltf["meshes"][load["mesh"]]["primitives"]
+        hardware, = [part for part in primitives if gltf["materials"][part["material"]]["name"]
+                     == "Freight yard oxidized rail web"]
+        assert gltf["accessors"][hardware["indices"]]["count"] >= 360
         assert any(gltf["materials"][part["material"]]["name"] == "Original rooftop artwork"
                    for part in primitives)
 
