@@ -462,9 +462,15 @@ class WastelandOutdoors:
                     yaw = math.atan2(by-ay,bx-ax)
                     rail = box("Dust road salvaged wall panel", (*center,.38),
                                (length*.44,width*.27,.12), self.steel,.024)
+                    crest = max(rail.data.polygons, key=lambda face: face.normal.z)
+                    # Alternate which end has slumped into the masonry base.
+                    end = -1 if i % 2 else 1
+                    for index in crest.vertices:
+                        vertex = rail.data.vertices[index]
+                        if vertex.co.x * end > 0:
+                            vertex.co.z -= .075
                     rail.rotation_euler.z = yaw
                     rail.parent = group
-                    crest = max(rail.data.polygons, key=lambda face: face.normal.z)
                     self.project_source_top(rail.data, crest, *center, yaw)
                     for offset in (-.38,.32):
                         post = box("Dust road wall brace",

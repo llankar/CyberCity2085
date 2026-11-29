@@ -363,6 +363,9 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                             assert "TEXCOORD_0" in crest["attributes"]
                             if wall["name"].startswith("Dust road masonry base"):
                                 assert data["accessors"][crest["indices"]]["count"] == 6*(len(row["points"])-1)
+                            if wall["name"].startswith("Dust road salvaged wall panel"):
+                                bounds = data["accessors"][crest["attributes"]["POSITION"]]
+                                assert bounds["max"][1] - bounds["min"][1] > .04
             for identifier, asset, vehicle, fallback in (
                 ("wreck_se", "tanker", "tanker", "Convoy tanker vessel"),
                 ("wreck_south", "wreck", "stripped truck", "Wreck flatbed side rail"),
