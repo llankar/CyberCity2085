@@ -30,6 +30,15 @@ def main():
     gs.selected_agent_names = [a.name for a in gs.characters[:5]]
     mission = gs.mission_templates[gs.selected_mission_index]
     mission.risk_level = 8
+    mission.possible_complications = [
+        MissionComplication(
+            key="counterintel_preview",
+            name="Counterintel Ping",
+            trigger_text="Corporate counterintel flags the operation.",
+            risk_threshold=3,
+            consequence=Consequence(mechanical_effects={"media_heat": 3}),
+        )
+    ]
     mission.success_consequences = [
         Consequence(
             narrative_text="Extraction succeeds: survivors spread trust through the district shelters."
@@ -97,6 +106,10 @@ def main():
             for hit in view._hits
         ), (w, h)
         assert view._abort_rect and view._deploy_rect
+        assert any(
+            "Media attention +3" in label.text and label.visible
+            for label in view._renderer.paint._texts.values()
+        ), (w, h)
         arcade.get_image(0, 0, w, h).save(output / f"briefing-{w}x{h}.png")
         checks.append([w, h])
     # Map is the exact mission-selected texture; full inspection is a real modal.
@@ -216,6 +229,7 @@ def main():
         "overflow": True,
         "empty": True,
         "language": True,
+        "district_preview": True,
     }
     (output / "report.json").write_text(json.dumps(report, indent=2))
     print(json.dumps(report))
