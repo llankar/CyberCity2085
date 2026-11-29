@@ -46,9 +46,17 @@ func _ready() -> void:
   get_tree().quit(3)
   return
  if "--downtown-floor" in OS.get_cmdline_user_args():
-  if not await downtown_floor_cutaway(camera, unit):
+  if not await building_floor_cutaway(camera, unit,
+    "billboard_avenues/cybercity_street_06_downtown_intersection",
+    "nw_block", "Original avenue pavement", "downtown"):
    push_error("Downtown cutaway did not preserve the textured floor")
    get_tree().quit(4)
+   return
+ if "--tech-market-floor" in OS.get_cmdline_user_args():
+  if not await building_floor_cutaway(camera, unit, "techmarket341",
+    "building_nw", "Tech market source ground", "tech-market"):
+   push_error("Tech Market cutaway did not preserve the textured floor")
+   get_tree().quit(5)
    return
  print("TACTICAL_CUTAWAY_OK")
  get_tree().quit()
@@ -87,43 +95,46 @@ func parking_guard_cutaway(camera: Camera3D, unit: Node3D) -> bool:
  return guard.visible
 
 
-func downtown_floor_cutaway(camera: Camera3D, unit: Node3D) -> bool:
- var path := "E:/CyberCity2085-3d-lab/generated/phase2/billboard_avenues/cybercity_street_06_downtown_intersection/environment.glb"
+func building_floor_cutaway(camera: Camera3D, unit: Node3D, folder: String,
+  building: String, material_name: String, capture_name: String) -> bool:
+ var path := "E:/CyberCity2085-3d-lab/generated/phase2/%s/environment.glb" % folder
  var document := GLTFDocument.new()
  var state := GLTFState.new()
  if document.append_from_file(path, state) != OK:
   return false
- var downtown := document.generate_scene(state) as Node3D
- add_child(downtown)
- var block := downtown.find_child("Occludable_nw_block", true, false)
+ var environment := document.generate_scene(state) as Node3D
+ add_child(environment)
+ var block := environment.find_child("Occludable_" + building, true, false)
  if block == null:
   return false
  var walls := block.find_children("*", "MeshInstance3D", true, false)
  if walls.is_empty():
   return false
  var floor_mesh: MeshInstance3D
- for node in downtown.find_children("*", "MeshInstance3D", true, false):
+ for node in environment.find_children("*", "MeshInstance3D", true, false):
   var material := (node as MeshInstance3D).get_active_material(0) as StandardMaterial3D
-  if material != null and material.resource_name == "Original avenue pavement" and material.albedo_texture != null:
+  if material != null and material.resource_name == material_name and material.albedo_texture != null:
    floor_mesh = node
    break
  if floor_mesh == null:
   return false
- var center: Vector3 = walls[0].global_position
- var extent := (walls[0] as MeshInstance3D).get_aabb().size.z + 2.0
+ var shell := walls[0] as MeshInstance3D
+ var bounds := shell.global_transform * shell.get_aabb()
+ var center := bounds.get_center()
+ var extent := bounds.size.z + 2.0
  camera.position = center + Vector3(0, 1, extent)
  unit.position = center - Vector3(0, 0, extent)
  camera.look_at(unit.position + Vector3.UP)
  camera.force_update_transform()
  unit.force_update_transform()
  var cutaway := Cutaway.new()
- cutaway.configure(downtown, [unit], camera, true)
+ cutaway.configure(environment, [unit], camera, true)
  cutaway.update(0.0)
  if walls[0].visible or not floor_mesh.visible:
   return false
- if "--capture-downtown-floor" in OS.get_cmdline_user_args():
+ if ("--capture-%s-floor" % capture_name) in OS.get_cmdline_user_args():
   var key := DirectionalLight3D.new()
-  add_child(key)
+  environment.add_child(key)
   key.rotation_degrees = Vector3(-65, -25, 0)
   key.light_energy = 1.4
   var target := Vector3(center.x, 0, center.z)
@@ -132,8 +143,10 @@ func downtown_floor_cutaway(camera: Camera3D, unit: Node3D) -> bool:
   camera.look_at(target)
   await RenderingServer.frame_post_draw
   var capture := get_viewport().get_texture().get_image()
-  if capture.save_png("E:/CyberCity2085-3d-lab/tmp/downtown-floor-exposed.png") != OK:
+  if capture.save_png("E:/CyberCity2085-3d-lab/tmp/%s-floor-exposed.png" % capture_name) != OK:
    return false
  cutaway.actors = []
  cutaway.update(.13)
- return walls[0].visible and floor_mesh.visible
+ var restored: bool = walls[0].visible and floor_mesh.visible
+ environment.queue_free()
+ return restored
