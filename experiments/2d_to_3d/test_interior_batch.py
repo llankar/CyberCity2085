@@ -219,6 +219,32 @@ def test_train_tunnel_exports_edge_to_edge_rails_and_two_sleeper_beds():
     with path.open("rb") as model:
         _, _, _, size, _ = struct.unpack("<4sIII4s", model.read(20))
         data = json.loads(model.read(size))
+    assert_level_service_wall_caps(
+        data, ("north_wall", "south_wall", "west_n_wall", "west_s_wall", "east_n_wall", "east_s_wall"),
+        "Original industrial wall top artwork",
+    )
+    import pytest
+
+    survey, _ = fixtures("city_transit_train_tunnel")
+    grid_path = Path(__file__).resolve().parents[2] / "assets/maps/city_transit_train_tunnel.walls.json"
+    grid_depth = json.loads(grid_path.read_text())["grid"][1]
+    canvas_height = survey["canvas_size"][1]
+    nodes = data["nodes"]
+    for side in ("west", "east"):
+        for end, original_edge, extreme in (("n", 3, max), ("s", 1, min)):
+            wall_id = f"{side}_{end}_wall"
+            rect = next(row["rect"] for row in survey["walls"] if row["id"] == wall_id)
+            group = next(node for node in nodes if node["name"] == f"Occludable_{wall_id}")
+            depths = []
+            for index in group["children"]:
+                node = nodes[index]
+                for part in data["meshes"][node["mesh"]]["primitives"]:
+                    position = data["accessors"][part["attributes"]["POSITION"]]
+                    depths.extend(node["translation"][2] - node["scale"][0] * position[bound][0]
+                                  for bound in ("min", "max"))
+            assert extreme(depths) == pytest.approx(
+                (rect[original_edge] / canvas_height - .5) * grid_depth, abs=1e-4
+            )
     rails = [node for node in data["nodes"] if node["name"].startswith("Running rail ")]
     beds = [node for node in data["nodes"] if node["name"].endswith(" sleeper bed")]
     assert len(rails) == 4

@@ -337,6 +337,9 @@ def build(name):
                double_split_ids | {"north_wall_c", "south_wall_c"})
     if not collapsed_tunnel and not concrete_partitions:
         layouts += north_split_layouts
+    rail_end_walls = {"west_n_wall", "west_s_wall", "east_n_wall", "east_s_wall"}
+    if train_tunnel:
+        layouts += (rail_end_walls | {"north_wall", "south_wall"},)
     perimeter = {
         row["id"]: row["rect"] for row in survey["walls"]
         if any(row["id"] in layout for layout in layouts)
@@ -593,9 +596,18 @@ def build(name):
                 flank = "w" if identifier == "west_wall" else "e"
                 y1 = (perimeter.get("north_wall") or perimeter[f"north_wall_{flank}"])[3]
                 y2 = (perimeter.get("south_wall") or perimeter[f"south_wall_{flank}"])[1]
-            if identifier in {"north_wall", "north_wall_w", "south_wall", "south_wall_w"}:
+            if identifier in rail_end_walls:
+                if identifier.endswith("_n_wall"):
+                    y1 = perimeter["north_wall"][3]
+                else:
+                    y2 = perimeter["south_wall"][1]
+            if "west_wall" in perimeter and identifier in {
+                "north_wall", "north_wall_w", "south_wall", "south_wall_w",
+            }:
                 x1 = perimeter["west_wall"][0]
-            if identifier in {"north_wall", "north_wall_e", "south_wall", "south_wall_e"}:
+            if "east_wall" in perimeter and identifier in {
+                "north_wall", "north_wall_e", "south_wall", "south_wall_e",
+            }:
                 x2 = perimeter["east_wall"][2]
         w,d = (x2-x1)*gw/cw, (y2-y1)*gh/ch
         x,y = (x1+x2)*gw/(2*cw)-gw/2, gh/2-(y1+y2)*gh/(2*ch)
