@@ -901,7 +901,7 @@ class WastelandOutdoors:
                 elif name == "wreck_mid_w":
                     # Two buckled sheets still cover parts of this flatbed in the source.
                     bed_length, bed_width = length*scale, breadth*scale
-                    for offset, elevation, tilt in ((.06, .99, -.10), (.29, .94, .08)):
+                    for offset, elevation, tilt in ((.06, .93, -.10), (.29, .90, .08)):
                         px = x + math.cos(angle)*bed_length*offset
                         py = y + math.sin(angle)*bed_length*offset
                         panel = box("Highway buckled bed sheet", (px,py,elevation),
