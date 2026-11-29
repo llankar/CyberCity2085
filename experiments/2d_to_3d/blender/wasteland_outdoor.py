@@ -464,9 +464,14 @@ class WastelandOutdoors:
                     segment = self.concrete_guardrail(name,length,width,height)
                     segment.location = ((ax+bx)/2,(ay+by)/2,-.025)
                     if "_rail" in name:
-                        cap = max(segment.data.polygons, key=lambda face: face.normal.z)
-                        self.project_source_top(segment.data, cap, segment.location.x,
-                                                segment.location.y, math.atan2(by-ay,bx-ax))
+                        mesh = segment.data
+                        yaw = math.atan2(by-ay,bx-ax)
+                        for face in mesh.polygons:
+                            if face.normal.z > 0 and any(
+                                mesh.vertices[index].co.z >= height-1e-5 for index in face.vertices
+                            ):
+                                self.project_source_top(mesh, face, segment.location.x,
+                                                        segment.location.y, yaw)
                 else:
                     segment = self.concrete_box(name, ((ax+bx)/2,(ay+by)/2,height/2),
                                                 (length/2,width/2,height/2), .055)
