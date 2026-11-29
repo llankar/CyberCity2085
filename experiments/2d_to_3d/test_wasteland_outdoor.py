@@ -647,6 +647,16 @@ def test_generated_models_include_every_surveyed_group(family, first_map):
                 top, = [part for part in data["meshes"][deck["mesh"]]["primitives"]
                         if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
                 assert "TEXCOORD_0" in top["attributes"]
+                panels = [nodes[i] for i in platform["children"]
+                          if nodes[i]["name"].startswith("Blue station cladding panel")]
+                assert len(panels) == 5
+                lifted = 0
+                for panel in panels:
+                    top, = [part for part in data["meshes"][panel["mesh"]]["primitives"]
+                            if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
+                    bounds = data["accessors"][top["attributes"]["POSITION"]]
+                    lifted += bounds["max"][1] - bounds["min"][1] > .035
+                assert lifted == 2
             rails = [node for node in nodes if node["name"].startswith("South transit running rail")]
             assert len(rails) == 2
             assert all("mesh" in node for node in rails)

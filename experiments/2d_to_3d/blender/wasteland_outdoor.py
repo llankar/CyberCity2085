@@ -1514,9 +1514,17 @@ class WastelandOutdoors:
         edge.parent = group
         crest = max(edge.data.polygons, key=lambda face: face.normal.z)
         self.project_source_top(edge.data, crest, edge_x, y, 0)
-        for bay in (-.39,-.25,-.11,.17,.31):
-            box("Blue station cladding panel", (x-rail_side*width*.26,y+bay*depth,.418),
-                (width*.18,depth*.062,.047), self.facade_blue,.018).parent = group
+        for index, bay in enumerate((-.39,-.25,-.11,.17,.31)):
+            panel_x, panel_y = x-rail_side*width*.26, y+bay*depth
+            panel = box("Blue station cladding panel", (panel_x,panel_y,.418),
+                        (width*.18,depth*.062,.047), self.facade_blue,.018)
+            panel.parent = group
+            top = max(panel.data.polygons, key=lambda face: face.normal.z)
+            if index in (1, 3):
+                for vertex in panel.data.vertices:
+                    if vertex.co.x * rail_side < 0:
+                        vertex.co.z += .055
+            self.project_source_top(panel.data, top, panel_x, panel_y, 0)
         for bay in (-.43,-.22,.02,.24,.43):
             trim_y = y+bay*depth
             trim = box("Station platform trim", (edge_x,trim_y,.455),
