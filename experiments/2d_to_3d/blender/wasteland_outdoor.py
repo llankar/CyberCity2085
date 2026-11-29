@@ -2173,21 +2173,22 @@ class WastelandOutdoors:
 
         part("Wagon underframe", 0,0,.30, (length*.47,width*.43,.13), self.dark)
         part("Wagon coupling", 0,0,.36, (length*.49,width*.105,.049), self.dark)
+        radius = min(.18, length*.045, width*.17)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=radius, depth=width*.10)
+        prototype = bpy.context.object
+        wheel_mesh = prototype.data
+        wheel_mesh.materials.append(self.wagon_wheel)
         for end in (-1,1):
             bogie_x = end*length*.29
             part("Wagon bogie", bogie_x,0,.19, (length*.098,width*.29,.10), self.dark)
-            radius = min(.18, length*.045, width*.17)
             for axle in (-1, 1):
                 for side in (-1, 1):
-                    bpy.ops.mesh.primitive_cylinder_add(
-                        vertices=12, radius=radius, depth=width*.10,
-                        location=(bogie_x+axle*length*.051, side*wheel_offset, radius),
-                        rotation=(math.pi/2, 0, 0),
-                    )
-                    wheel = bpy.context.object
-                    wheel.name = "Wagon bogie wheel"
-                    wheel.data.materials.append(self.wagon_wheel)
+                    wheel = bpy.data.objects.new("Wagon bogie wheel", wheel_mesh)
+                    bpy.context.collection.objects.link(wheel)
                     wheel.parent = group
+                    wheel.location = (bogie_x+axle*length*.051, side*wheel_offset, radius)
+                    wheel.rotation_euler.x = math.pi/2
+        bpy.data.objects.remove(prototype, do_unlink=True)
         if name in {"wagon_sw", "wagon_s", "north_tank"}:
             radius = min(width*.37,.54)
             bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=radius, depth=length*.84,

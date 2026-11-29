@@ -1177,6 +1177,7 @@ def test_trainyard_wagon_geometry_varies_by_reference_type(variant):
     wheels = [nodes[index] for index in wagon["children"]
               if nodes[index]["name"].startswith("Wagon bogie wheel")]
     assert len(wheels) == 8
+    assert len({wheel["mesh"] for wheel in wheels}) == 1
     assert len(rails) == 2
     assert wagon["translation"][0] == pytest.approx(bridge["translation"][0])
     assert wagon["translation"][2] == pytest.approx(bridge["translation"][2])
