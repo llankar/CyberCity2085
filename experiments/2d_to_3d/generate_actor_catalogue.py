@@ -34,6 +34,7 @@ def main() -> None:
     parser.add_argument("--limit", type=int)
     parser.add_argument("--representatives", action="store_true")
     parser.add_argument("--paint", action="store_true", help="Texture existing meshes with local Paint weights")
+    parser.add_argument("--prepaint-mesh", action="store_true", help="Use the Blender-reduced prepaint/optimized.glb")
     args = parser.parse_args()
     lab = Path(os.environ["LAB"]).resolve()
     if lab != Path("/mnt/e/CyberCity2085-3d-lab"):
@@ -61,8 +62,9 @@ def main() -> None:
                 report = painted / "result.json"
                 if report.exists() and json.loads(report.read_text(encoding="utf-8")).get("status") == "PASS":
                     continue
+                mesh = target / ("prepaint/optimized.glb" if args.prepaint_mesh else "mesh.glb")
                 with patch.object(sys, "argv", [
-                    "run_hunyuan_paint168", "--local-only", "--mesh", str(target / "mesh.glb"),
+                    "run_hunyuan_paint168", "--local-only", "--mesh", str(mesh),
                     "--reference", str(reference), "--output", str(painted), "--label", metadata.stem,
                 ]):
                     paint()
