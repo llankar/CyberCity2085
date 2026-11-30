@@ -354,6 +354,8 @@ def test_native_regional_outcome_is_applied_once_after_save_reload(tmp_path, con
     output = proc.stdout + proc.stderr
     assert proc.returncode == 0 and "SCRIPT ERROR" not in output, output
     assert f"REGIONAL_NATIVE_OUTCOME_PASSED objective={mission.objective_type} outcome={outcome}" in output, output
+    if mission.objective_type == "defend":
+        assert "DEFENSE_REACTION_CHECK_PASSED" in output, output
     result = json.loads(Path(session["result_path"]).read_text(encoding="utf-8"))
     assert result["outcome"] == outcome
     assert result["objective_completed"] is (outcome == "victory")

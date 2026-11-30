@@ -51,6 +51,7 @@ func run() -> void:
 		assert(mission._containment_breached())
 	elif kind == "defend":
 		assert(not mission._defense_zone_breached())
+		_check_defense_reaction(mission)
 		mission.turn_number = int(mission.objective["defend_turns_required"])
 		mission.turn_side = "enemy"
 		mission._resolve_enemy_turn()
@@ -88,3 +89,47 @@ func run() -> void:
 	assert(FileAccess.file_exists(session.result_path))
 	print("REGIONAL_NATIVE_OUTCOME_PASSED objective=", kind, " outcome=", expected)
 	quit()
+
+
+func _check_defense_reaction(mission) -> void:
+	var enemies: Array[Dictionary] = mission.enemy_units.duplicate(true)
+	var squad: Array[Dictionary] = mission.player_units.duplicate(true)
+	var marker: Vector2i = mission.objective.cell
+	var zone: Array[Vector2i] = load("res://scripts/battlefield.gd").defense_zone_cells(marker)
+	var board = mission._battlefield
+	var origin := Vector2i(-1, -1)
+	var approach := Vector2i.ZERO
+	for direction: Vector2i in [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.UP, Vector2i.DOWN]:
+		var start := marker + direction * 3
+		var step := marker + direction * 2
+		var route: Array[Vector2i] = board.find_path(start, marker + direction)
+		if route.size() == 3 and route[1] == step and board.has_los(marker, step):
+			origin = start
+			approach = step
+			break
+	assert(origin.x >= 0, "Defense fixture needs a clear two-step breach approach.")
+	var watcher: Dictionary = mission.player_units[0]
+	watcher.merge({"position": marker, "aim": 100, "available_actions": ["Rifle Burst"]}, true)
+	var breacher: Dictionary = mission.enemy_units[0]
+	for index in range(1, mission.enemy_units.size()):
+		mission.enemy_units[index]["hp"] = 0
+	var reaction_cells: Array[Vector2i] = []
+	var record := func(_attacker: int, is_enemy: bool, _target: int, _target_enemy: bool, _damage: int, _hit: bool):
+		if not is_enemy:
+			reaction_cells.append(breacher.position)
+	var signals := root.get_node("CombatSignals")
+	signals.unit_attacked.connect(record)
+	for attempt in range(16):
+		breacher.merge({"position": origin, "hp": 1, "defense": 0, "ap": 2}, true)
+		mission.overwatch_indices.assign([0])
+		assert(mission._advance_defense_breacher(0))
+		if int(breacher.hp) == 0:
+			break
+	signals.unit_attacked.disconnect(record)
+	assert(not reaction_cells.is_empty())
+	assert(reaction_cells.all(func(cell: Vector2i): return cell == approach))
+	assert(int(breacher.hp) == 0 and breacher.position not in zone)
+	mission.player_units.assign(squad)
+	mission.enemy_units.assign(enemies)
+	mission.overwatch_indices.clear()
+	print("DEFENSE_REACTION_CHECK_PASSED")
