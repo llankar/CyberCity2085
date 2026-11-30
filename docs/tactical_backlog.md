@@ -1867,3 +1867,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Stage the Corp 37 heavy experimental armor with its corrected gauntlet and six native clips.
 
 - [x] Stage a textured courier quadcopter with four mounted animated rotors in the experimental catalogue.
+
+- [x] Stage the cargo hauler with six textured wheels animated on Move.

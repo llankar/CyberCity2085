@@ -451,14 +451,14 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 	actor.set_meta("last_action", action)
 	var patterns: Array = {
 		"idle": ["idle", "hard stand", "rotor_spin"],
-		"move": ["walk"], "fire": ["shootstudy", "pistol_attack", "shoot"],
+		"move": ["walk", "wheel_roll"], "fire": ["shootstudy", "pistol_attack", "shoot"],
 		"melee": ["melee", "attack"], "psi": ["psicast"], "heal": ["medicalaid"],
 		"cover": ["coverstudy", "crouch"], "hit": ["hit"], "death": ["death"],
 	}.get(action, [])
 	for pattern: String in patterns + ["idle", "hard stand", "rotor_spin"]:
 		for clip_name in player.get_animation_list():
 			if pattern in clip_name.to_lower():
-				var looped := pattern in ["idle", "hard stand", "rotor_spin", "walk"]
+				var looped := pattern in ["idle", "hard stand", "rotor_spin", "walk", "wheel_roll"]
 				player.get_animation(clip_name).loop_mode = Animation.LOOP_LINEAR if looped else Animation.LOOP_NONE
 				if restart and not looped:
 					player.stop()
@@ -469,6 +469,8 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 					prop.visible = not equipment_drawn
 				player.play(clip_name)
 				return
+	if action == "idle" and "wheel_roll" in player.current_animation.to_lower():
+		player.pause()
 
 
 func _draw_map() -> void:
