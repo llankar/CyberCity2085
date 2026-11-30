@@ -3717,3 +3717,5 @@ Le nombre de tâches DONE et les critères ouverts sont calculés dans [le bilan
 - ACTOR-3D-CATALOGUE - IN_PROGRESS. Staged the distinct cyan and white support robot with four independently animated propulsion meshes. Top-view capture preserves the fixed housings and Godot passed the four-rotor playback check. This is propulsion only. Next: check support-specific motions, live combat presentation, and both powered armor rigs.
 
 - ACTOR-3D-CATALOGUE - IN_PROGRESS. Staged both distinct powered armors with rigid plate weighting and the original joint geometry. Reviewed Blender walk and hit frames and verified five active clips per GLB in Godot. Next: review full combat animations and continue individual humanoid and vehicle coverage.
+
+- ACTOR-3D-CATALOGUE - IN_PROGRESS. A focused Godot combat-loader smoke selected all four staged heavy units by exact visual key. Combat Robot and both armors transitioned from Idle to Walk. Support Robot continued Rotor_Spin on move. Evidence: E:/CyberCity2085-3d-lab/tmp/heavy-actor-selection.gd. Next: check actual battle token setup, action coverage and visual placement.
