@@ -95,3 +95,25 @@ def test_corporate_models_use_individual_skinned_animations(output):
     assert {clip["name"] for clip in model["animations"]} >= {"Idle", "Walk", "Melee", "Hit", "Death", "Shoot"}
     for clip in model["animations"]:
         assert any(channel["target"]["node"] in joints for channel in clip["channels"]), clip["name"]
+
+def test_formation_paint_preserves_geometry_animations_and_textures():
+    from pathlib import Path
+    import sys
+    sys.path.insert(0, str(Path(__file__).parent))
+    from glb_document import Glb
+
+    root = Path("E:/CyberCity2085-3d-lab/outputs")
+    candidates = root / "corporate-robot-formation/individual"
+    if not candidates.is_dir():
+        pytest.skip("Corporate formation material exports are not installed")
+    for role in ("grunt", "elite", "heavy", "commander"):
+        for faction in ("corp_37", "corp_samurai"):
+            key = f"enemy_{faction}_robot_{role}"
+            source = Glb(root / f"corporate-{role}-robot-rigs" / key / "fire/robot_actions.glb")
+            result = Glb(candidates / f"{key}.glb")
+            assert source.bin == result.bin
+            assert source.doc["animations"] == result.doc["animations"]
+            assert source.doc["skins"] == result.doc["skins"]
+            for material in result.doc["materials"]:
+                paint = material["pbrMetallicRoughness"]
+                assert paint["baseColorTexture"] and paint["metallicFactor"] == 0.38

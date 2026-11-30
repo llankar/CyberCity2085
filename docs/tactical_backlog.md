@@ -1888,4 +1888,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Stage both textured corporate elite robots with six clips each.
 - [x] Use contextual UI backgrounds on the tactical deployment wait and recovery screens.
 - [x] Stage both corporate robot commanders with distinct textures and six clips.
-- [ ] Review the eight corporate robots together in a combat scene.
+- [x] Review the eight corporate robots together in a combat scene and restore legible painted materials.
