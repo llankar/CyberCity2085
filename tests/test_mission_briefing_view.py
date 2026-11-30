@@ -225,3 +225,16 @@ def test_ghost_order_cache_preserves_its_detour_objective_in_combat():
     assert mission.title == "Data Theft: Ghost Order Cache"
     assert payload["mission"]["objective_type"] == "data_with_detour"
     assert any("field proxy" in line for line in objective)
+
+def test_regional_briefings_explain_their_distinct_sequential_objectives():
+    from game.mission_generation import _regional_missions
+    from game.ui.components.briefing_content import briefing_lines
+
+    state = GameState()
+    contracts = {mission.id: mission for mission in _regional_missions("Chrome Warrens")}
+    for contract, verb in (("shelter_hostages", "Rescue the civilian groups"),
+                           ("mutant_signal", "Scan the survey points")):
+        mission = contracts[contract]
+        lines = briefing_lines(state, mission, build_mission_briefing_facts(state, mission))["objective"]
+        assert lines[0] == mission.objective_text
+        assert verb in lines[1] and "3 stages" in lines[1] and "1 AP" in lines[1]

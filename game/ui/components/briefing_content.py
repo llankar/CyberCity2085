@@ -1,6 +1,7 @@
 """Read-only, localized presentation helpers for mission intelligence."""
 
 from game.i18n import t
+from game.mission_objectives import create_battle_objective
 from game.narrative.mission_briefing_conventions import translate_legacy_briefing_text
 from game.ui.components.squad_mission import mission_art_path
 from game.ui.portraits import portrait_path_for_robot, portrait_path_for_power_armor
@@ -57,6 +58,13 @@ def briefing_lines(gs, mission, facts):
         )
     elif mission.objective_type == "sabotage_window":
         objective.append("Arm the charge for 1 AP, then survive the enemy counterpush.")
+    elif mission.objective_type in {"civilian_rescue", "recon_scan"}:
+        goal = create_battle_objective(mission)
+        task = "Rescue the civilian groups" if goal.kind == "civilian_rescue" else "Scan the survey points"
+        objective.append(
+            f"{task} in order ({goal.required_interactions} stages). "
+            "Each interaction costs 1 AP. Advance to the next marker on a later squad turn."
+        )
     return {
         "objective": objective,
         "complications": facts["complications"] or [tr("none_complications")],
