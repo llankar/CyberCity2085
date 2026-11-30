@@ -4,6 +4,8 @@ from dataclasses import dataclass, field
 
 from .savage_fate import SavageTag, tag_from_library
 
+DISTRICT_PRESSURE_FIELDS = ("stability", "unrest", "media_heat")
+
 
 @dataclass
 class District:
@@ -21,6 +23,13 @@ class District:
         self.stability = max(0, min(100, self.stability))
         self.unrest = max(0, min(100, self.unrest))
         self.media_heat = max(0, min(100, self.media_heat))
+
+    def apply_pressure(self, effects: dict) -> None:
+        """Apply a single change before enforcing the district bounds."""
+        for key in DISTRICT_PRESSURE_FIELDS:
+            if key in effects:
+                setattr(self, key, getattr(self, key) + effects[key])
+        self.clamp_pressure()
 
     def to_dict(self) -> dict:
         return {

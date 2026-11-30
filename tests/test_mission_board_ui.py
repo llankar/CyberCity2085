@@ -18,6 +18,11 @@ from game.ui.mission_board import (
 class MissionBoardUITest(unittest.TestCase):
     def test_outcome_pressure_preview_uses_authored_effects_without_story_text(self):
         mission = create_mission_templates("Chrome Warrens")[0]
+        mission.district_pressure = {"stability": 3}
+        district = GameState().district
+        district.stability = 95
+        district.unrest = 20
+        district.media_heat = 1
         mission.success_consequences = [
             Consequence(narrative_text="Hidden reveal", mechanical_effects={"stability": 4}),
             Consequence(mechanical_effects={"stability": 2, "unrest": -1}),
@@ -26,10 +31,11 @@ class MissionBoardUITest(unittest.TestCase):
             Consequence(mechanical_effects={"unrest": 3, "media_heat": -2}),
             Consequence(mechanical_effects={"media_heat": 2}),
         ]
-        self.assertEqual(mission_outcome_pressure_lines(mission), [
-            "ON VICTORY // District effects: Stability +6, Unrest -1",
-            "ON FAILURE // District effects: Unrest +3",
+        self.assertEqual(mission_outcome_pressure_lines(mission, district), [
+            "ON VICTORY // District effects: Stability +2, Unrest -1",
+            "ON FAILURE // District effects: Unrest +3, Media Heat +1",
         ])
+        self.assertEqual((district.stability, district.unrest, district.media_heat), (95, 20, 1))
 
     def test_launch_journal_records_actual_district_changes(self):
         state = GameState()

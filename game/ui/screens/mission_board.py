@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from ...mission_templates import MissionTemplate
+from ...world import DISTRICT_PRESSURE_FIELDS, District
 from ...narrative.mission_briefing_conventions import build_short_emotional_impact
 from ..components.mission.mission_card import build_mission_card_line
 from ..components.mission.mission_detail import build_mission_detail_sections
@@ -43,21 +46,23 @@ def _mission_consequence_preview(mission: MissionTemplate) -> str:
     return "Contained consequences"
 
 
-def mission_outcome_pressure_lines(mission: MissionTemplate) -> list[str]:
-    """Preview authored district effects without exposing outcome story text."""
+def mission_outcome_pressure_lines(mission: MissionTemplate, district: District) -> list[str]:
+    """Preview outcome pressure against the district projected at deployment."""
     lines = []
+    deployed = replace(district)
+    deployed.apply_pressure(mission.district_pressure)
     for label, consequences in (
         ("ON VICTORY", mission.success_consequences),
         ("ON FAILURE", mission.failure_consequences),
     ):
-        changes = []
-        for key in ("stability", "unrest", "media_heat"):
-            amounts = [item.mechanical_effects.get(key, 0) for item in consequences]
-            # Opposing effects can clamp separately during resolution.
-            if any(amount > 0 for amount in amounts) and any(amount < 0 for amount in amounts):
-                continue
-            if total := sum(amounts):
-                changes.append(f"{key.replace('_', ' ').title()} {total:+d}")
+        resolved = replace(deployed)
+        for consequence in consequences:
+            resolved.apply_pressure(consequence.mechanical_effects)
+        changes = [
+            f"{key.replace('_', ' ').title()} {delta:+d}"
+            for key in DISTRICT_PRESSURE_FIELDS
+            if (delta := getattr(resolved, key) - getattr(deployed, key))
+        ]
         if changes:
             lines.append(f"{label} // District effects: {', '.join(changes)}")
     return lines

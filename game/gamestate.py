@@ -664,10 +664,7 @@ class GameState:
     def apply_consequence(self, consequence: Consequence) -> None:
         """Apply district and faction effects from a mission consequence."""
         effects = consequence.mechanical_effects
-        for key in ("stability", "unrest", "media_heat"):
-            if key in effects and hasattr(self.district, key):
-                setattr(self.district, key, getattr(self.district, key) + effects[key])
-        self.district.clamp_pressure()
+        self.district.apply_pressure(effects)
 
         if consequence.affected_faction:
             faction = self.get_faction(consequence.affected_faction)

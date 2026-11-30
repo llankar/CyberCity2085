@@ -653,7 +653,7 @@ class MissionWorldMapView(GameView):
                     pressure = self.game_state.mission_launch_pressure_summary(mission)
                     if pressure:
                         paragraph("ON DEPLOYMENT // " + pressure, 12)
-                    for line in mission_outcome_pressure_lines(mission):
+                    for line in mission_outcome_pressure_lines(mission, self.game_state.district):
                         paragraph(line, 12)
                 selected = selected_deployable_agents(
                     self.game_state.characters, self.game_state.selected_agent_names
