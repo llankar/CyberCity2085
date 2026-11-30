@@ -3715,3 +3715,5 @@ Le nombre de tâches DONE et les critères ouverts sont calculés dans [le bilan
 - ACTOR-3D-CATALOGUE - IN_PROGRESS. Reduced the Combat Robot joint housings and inspected the walk frame. Godot verified skeleton changes in all five clips on the rigid variant. Staged the revised distinct robot GLB on E: in the experimental individual catalogue. Next: compare the full animation cycle in combat and animate the support robot.
 
 - ACTOR-3D-CATALOGUE - IN_PROGRESS. Staged the distinct cyan and white support robot with four independently animated propulsion meshes. Top-view capture preserves the fixed housings and Godot passed the four-rotor playback check. This is propulsion only. Next: check support-specific motions, live combat presentation, and both powered armor rigs.
+
+- ACTOR-3D-CATALOGUE - IN_PROGRESS. Staged both distinct powered armors with rigid plate weighting and the original joint geometry. Reviewed Blender walk and hit frames and verified five active clips per GLB in Godot. Next: review full combat animations and continue individual humanoid and vehicle coverage.
