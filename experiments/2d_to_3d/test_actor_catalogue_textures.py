@@ -58,8 +58,9 @@ def test_combat_robot_finish_preserves_rig_and_embeds_sensor_texture():
         image = model["images"][model["textures"][texture_index]["source"]]
         assert "bufferView" in image and "uri" not in image
 
-def test_playable_heavy_armor_fire_has_a_right_arm_channel():
-    path = Path("E:/CyberCity2085-3d-lab/outputs/playable-armor-fire/power_armor_heavy/robot_actions.glb")
+@pytest.mark.parametrize("model_id", ["power_armor", "power_armor_heavy"])
+def test_playable_armor_fire_has_a_right_arm_channel(model_id):
+    path = Path("E:/CyberCity2085-3d-lab/outputs/playable-armor-weapon-fit") / model_id / "robot_actions.glb"
     if not path.is_file():
         pytest.skip("Playable heavy armor export is not installed")
     with path.open("rb") as stream:

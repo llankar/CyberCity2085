@@ -1876,6 +1876,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] Stage the Combat Robot's improved painted metal and dedicated sensor texture.
 - [x] Add mounted-cannon recoil to the individual Combat Robot's existing rig.
-- [ ] Complete firing for both playable powered armors.
+- [x] Complete firing for both playable powered armors in the experimental catalogue.
 - [x] Stage the heavy playable armor with its textured weapon attached to the firing arm.
-- [ ] Bind the standard armor rifle to its firing pose and clean the heavy hip fragments.
+- [x] Bind the standard armor rifle to its firing pose and clean the heavy hip fragments.

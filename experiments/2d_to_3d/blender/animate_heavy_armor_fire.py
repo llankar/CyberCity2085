@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 
 import bpy
+from mathutils import Vector
 
 
 def mesh_islands(body):
@@ -61,21 +62,30 @@ def bind_left_gauntlet(rig):
     print(f"Bound {len(indices)} gauntlet vertices to forearm.L")
 
 
-def bind_playable_heavy_weapon(rig):
+def bind_playable_weapon(rig, profile):
     body = next(obj for obj in rig.children if obj.type == "MESH")
-    vertices = body.data.vertices
-    weapon = [
-        indices for indices in mesh_islands(body)
-        if len(indices) > 1000
-        and max(vertices[index].co.x for index in indices) < -0.55
-        and min(vertices[index].co.y for index in indices) < -0.55
-        and 0.60 < min(vertices[index].co.z for index in indices) < 0.75
-    ]
-    if len(weapon) != 1:
-        raise ValueError("Expected one playable heavy weapon island")
+    heavy = profile == "power_armor_heavy"
+    indices = []
+    for island in mesh_islands(body):
+        points = [body.data.vertices[index].co for index in island]
+        min_x, min_y, min_z = (min(point[axis] for point in points) for axis in range(3))
+        max_x, max_y, max_z = (max(point[axis] for point in points) for axis in range(3))
+        if heavy:
+            is_weapon = max_x < -0.55 and min_x > -0.80 and min_y < -0.27 and max_z < 1.32 and min_z > 0.60
+        else:
+            is_weapon = min_x > -0.36 and max_x < 0.11 and min_y < -0.27 and max_z < 1.72 and min_z > 0.65
+        if is_weapon:
+            indices.extend(island)
+    if len(indices) < 1500:
+        raise ValueError(f"Missing firing geometry for {profile}")
+    if not heavy:
+        # Bring the centrally painted rifle to the right gauntlet in rest pose.
+        offset = Vector((-0.44, -0.05, -0.32))
+        for index in indices:
+            body.data.vertices[index].co += offset
     for group in body.vertex_groups:
-        group.remove(weapon[0])
-    body.vertex_groups["forearm.R"].add(weapon[0], 1.0, "REPLACE")
+        group.remove(indices)
+    body.vertex_groups["forearm.R"].add(indices, 1.0, "REPLACE")
 
 
 # (frame, right arm, left arm, torso, helmet), with the right arm
@@ -83,8 +93,8 @@ def bind_playable_heavy_weapon(rig):
 FIRE_POSES = {
     "corp37": ((1, 0, 0, 0, 0), (7, 26, 58, -4, 4), (10, 32, 69, 7, -6),
                (13, 26, 58, -3, 3), (22, 0, 0, 0, 0)),
-    "power_armor": ((1, 0, 0, 0, 0), (6, 57, 18, -3, 3), (8, 65, 20, 4, -3),
-                    (12, 58, 18, 0, 0), (20, 0, 0, 0, 0)),
+    "power_armor": ((1, 0, 0, 0, 0), (6, 35, 18, -3, 3), (8, 43, 20, 4, -3),
+                    (12, 36, 18, 0, 0), (20, 0, 0, 0, 0)),
     "power_armor_heavy": ((1, 0, 0, 0, 0), (8, 46, 10, -3, 3), (10, 55, 12, 6, -4),
                           (15, 47, 10, 0, 0), (24, 0, 0, 0, 0)),
 }
@@ -100,8 +110,8 @@ def main():
     rig = next(obj for obj in bpy.context.scene.objects if obj.type == "ARMATURE")
     if args.profile == "corp37":
         bind_left_gauntlet(rig)
-    elif args.profile == "power_armor_heavy":
-        bind_playable_heavy_weapon(rig)
+    else:
+        bind_playable_weapon(rig, args.profile)
     animation = rig.animation_data
     for track in animation.nla_tracks:
         track.mute = True
