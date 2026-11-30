@@ -415,8 +415,11 @@ func _sync_display() -> void:
 			var needed   := int(objective.get("progress_needed", 1))
 			if dist <= int(objective.get("interact_range", 1)):
 				var label := str(objective.get("label", "interact"))
-				if not _objective_can_detour() and _objective_under_guard(active):
-					status_line = "%s is contested. Clear nearby hostiles first." % label
+				if _objective_under_guard(active):
+					if _objective_can_detour():
+						status_line = "%s is contested. Click to reroute through a field proxy (1 AP, one extra step)." % label
+					else:
+						status_line = "%s is contested. Clear nearby hostiles first." % label
 				else:
 					status_line = "[%s] click objective to %s (%d/%d)" % [
 						str(active.get("name", "Agent")), label, objective_progress, needed]
@@ -1136,7 +1139,8 @@ func _interact_with_objective() -> void:
 	objective_progress += 1
 	var branch_note := ""
 	if can_detour and guarded:
-		objective["progress_needed"] = needed + 1
+		needed += 1
+		objective["progress_needed"] = needed
 		_move_objective_marker(objective["field_proxy_cell"], "Establish Field Proxy")
 		branch_note = "Main access blocked. Reach the field proxy."
 	elif objective_progress == 2 and label == "Establish Field Proxy":

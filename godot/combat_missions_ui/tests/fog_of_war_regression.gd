@@ -515,6 +515,10 @@ func run() -> void:
 	var terminal: Vector2i = mission.objective.cell
 	mission.player_units[0].position = terminal - Vector2i(1, 0)
 	mission.enemy_units.assign([{"hp": 20, "position": terminal + Vector2i(1, 0)}])
+	mission.battle_ended = false
+	mission._sync_display()
+	assert("field proxy (1 AP, one extra step)" in mission.status_line)
+	mission.battle_ended = true
 	mission._interact_with_objective()
 	assert(mission.objective.progress_needed == 3 and mission.objective_progress == 1)
 	assert(mission.objective.cell != terminal and mission.objective.label == "Establish Field Proxy")
