@@ -46,7 +46,7 @@ def resolve_godot_result(game_state,mission,result,session_id):
         unit=Unit((0,0),stats=character.stats,character=character,health=row['hp'])
         unit.external_metrics=True
         if 'stress' in row:unit.reported_stress=row['stress']
-        for metric in ['kills','damage_dealt','damage_taken','actions_used']:
+        for metric in ['kills','damage_dealt','damage_taken','actions_used','ally_hp_restored']:
             if metric in row:setattr(unit,'_'+metric,row[metric])
         units.append(unit)
     for row in result['support']:

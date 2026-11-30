@@ -114,6 +114,7 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
             "kills": getattr(unit, "_kills", 0),
             "damage_dealt": getattr(unit, "_damage_dealt", 0),
             "damage_taken": getattr(unit, "_damage_taken", 0),
+            "ally_hp_restored": getattr(unit, "_ally_hp_restored", 0),
             "kia": id(unit.character) not in roster_ids,
             "xp_gained": getattr(unit.character, "_mission_xp_gained", 0),
             "objective_type": getattr(self.mission, "objective_type", ""),
@@ -133,6 +134,12 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
         if combat_state is not None
         else []
     )
+    for agent_name, performance in performance_by_agent.items():
+        if restored := performance["ally_hp_restored"]:
+            tactical_moments.append({
+                "kind": "medical_support", "agent_name": agent_name,
+                "text": f"{agent_name} restored {restored} HP to allies during combat.",
+            })
     from .agent_moments import remember_objective_contribution, remember_under_fire
     existing_objective_agents = {
         moment.get("agent_name") for moment in tactical_moments

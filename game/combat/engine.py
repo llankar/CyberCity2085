@@ -309,6 +309,8 @@ class CombatEngine:
             before_hp = aid_target.health
             aid_target.health = min(aid_target.stats.max_hp, aid_target.health + 2)
             aid_target.stats.hp = aid_target.health
+            if aid_target is not actor and aid_target.health > before_hp:
+                actor._ally_hp_restored = getattr(actor, "_ally_hp_restored", 0) + aid_target.health - before_hp
             cleared_bleeding = aid_target.has_status(STATUS_BLEEDING)
             aid_target.clear_status(STATUS_BLEEDING)
             actor.spend_action_points(1)

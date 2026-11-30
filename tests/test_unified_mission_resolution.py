@@ -490,3 +490,13 @@ def test_godot_starver_bite_uses_persistent_campaign_infection(tmp_path):
     assert "MEDICAL ALERTS" not in build_consequence_summary_lines(state, True, mission, [])
     assert resolve_godot_result(state, mission, result, session["session_id"]) is None
     assert sum(entry.startswith("Starver bite:") for entry in agent.history) == 1
+
+def test_medical_support_result_reaches_the_debrief(tmp_path):
+    state, mission, session, result = scenario(tmp_path)
+    result["agents"][0]["ally_hp_restored"] = 2
+    assert resolve_godot_result(state, mission, result, session["session_id"]) is not None
+    assert any(
+        moment["kind"] == "medical_support" and moment["agent_name"] == "Vera"
+        and "2 HP" in moment["text"]
+        for moment in state.latest_mission_debrief["tactical_moments"]
+    )

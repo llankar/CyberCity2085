@@ -620,6 +620,7 @@ func run() -> void:
 	wounded["position"] = Vector2i(5, 4)
 	mission._on_unit_clicked(2, false)
 	assert(wounded.hp == 10 and guard_actor.ap == 1 and wounded.status_effects.is_empty())
+	assert(guard_actor.ally_hp_restored == 2)
 	mission._on_unit_clicked(2, false)
 	assert(guard_actor.ap == 1)
 	mission.selected_action = "MOVE"

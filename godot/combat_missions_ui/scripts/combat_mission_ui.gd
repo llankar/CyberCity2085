@@ -1542,6 +1542,8 @@ func _apply_first_aid(target_index: int) -> void:
 	else:
 		_spend_player_ap(actor, cost)
 		patient["hp"] = before + restored
+		if target_index != active_player_index and restored > 0:
+			actor["ally_hp_restored"] = int(actor.get("ally_hp_restored", 0)) + restored
 		statuses.erase("bleeding")
 		status_line = "%s restores %d HP to %s%s." % [
 			_active_unit_name(), restored, str(patient.get("name", "Agent")),
@@ -2599,7 +2601,7 @@ func _end_combat(outcome: String, failure_message: String = "") -> void:
 	var support: Array=[]
 	for unit: Dictionary in player_units:
 		var snapshot: Dictionary={"name":unit.name,"hp":int(unit.hp),"max_hp":int(unit.max_hp),"stress":int(unit.get("stress",0))}
-		for metric in ["damage_dealt", "damage_taken", "kills", "actions_used", "objective_contribution"]:
+		for metric in ["damage_dealt", "damage_taken", "kills", "actions_used", "objective_contribution", "ally_hp_restored"]:
 			if unit.has(metric):
 				snapshot[metric] = int(unit[metric])
 		if not str(unit.get("asset_id","")).is_empty():
