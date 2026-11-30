@@ -12,6 +12,7 @@ from game.world import DISTRICT_PRESSURE_FIELDS
 def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, objective_progress=None, retreated=False):
     ending_before = self.game_state.campaign.ending
     act_before = self.game_state.campaign.current_act
+    intel_before = set(self.game_state.campaign.discovered_intel)
     funds_before=self.game_state.available_funds
     transaction_start = len(self.game_state.funds.transaction_history)
     remaining_enemies = len(getattr(self, "enemy_units", []))
@@ -221,6 +222,10 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
         debrief_report.reputation_awards,
     )
     self.game_state.latest_mission_debrief = debrief_report.to_dict()
+    self.game_state.latest_mission_debrief["intel_discovered"] = [
+        fragment_id for fragment_id in self.game_state.campaign.discovered_intel
+        if fragment_id not in intel_before
+    ]
     act_at_return = self.game_state.campaign.current_act
     if act_at_return > act_before:
         self.game_state.latest_mission_debrief["act_unlocked"] = act_at_return

@@ -389,8 +389,12 @@ def build_consequence_summary_lines(
     ])
     campaign = getattr(game_state, "campaign", None)
     if campaign is not None:
-        intel = [get_fragment(fid) for fid in campaign.discovered_intel[-3:]]
-        section("RECENT INTELLIGENCE", [fragment.title for fragment in intel if fragment])
+        if "intel_discovered" in report:
+            intel = [get_fragment(fid) for fid in report["intel_discovered"]]
+            section("INTELLIGENCE DISCOVERED", [fragment.title for fragment in intel if fragment])
+        else:
+            intel = [get_fragment(fid) for fid in campaign.discovered_intel[-3:]]
+            section("RECENT INTELLIGENCE", [fragment.title for fragment in intel if fragment])
         world = campaign.world
         section("CAMPAIGN PROGRESS", [
             f"Act {campaign.current_act}  ·  {campaign.act_progress}/{campaign.missions_required} missions",
