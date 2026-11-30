@@ -19,7 +19,7 @@
       "title": "Verify the Windows installer containing the finale updates",
       "status": "IN_PROGRESS",
       "files": ["tools/build_windows.ps1", "installer/CyberCity2085.iss"],
-      "tests": ["23 focused finale and English tests passed. The frozen launcher reported 122 map records, save roundtrip and bundled Godot startup."],
+      "tests": ["23 focused finale and English tests passed. The frozen launcher reported 122 map records, save roundtrip and bundled Godot startup.", "The embedded Python archive contains the new finale button label and the operative recovery epilogue text."],
       "evidence": ["E:/CyberCity2085-builds/consolidated-c97e8f8b.log", "E:/CyberCity2085-builds/cybercity-build-ffce07445f3d45178c4951984f8fba51/dist/packaged-smoke.json"],
       "remaining": ["Wait for Inno completion, then verify isolated setup, installed startup and installer hashes."]
     },
