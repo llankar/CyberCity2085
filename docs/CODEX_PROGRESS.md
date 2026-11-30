@@ -3711,3 +3711,5 @@ Le nombre de tâches DONE et les critères ouverts sont calculés dans [le bilan
 - ACTOR-3D-CATALOGUE - IN_PROGRESS. Added separate rigid pistol parts to the neutral Holo Hacker and tested a higher grip placement. The revised GLB plays five clips in Godot, but the Blender Shoot still shows the hand open above the grip. Candidate stays outside staged assets. Next: pose the fingers for grip or use a holstered weapon with the existing casting motion.
 
 - ACTOR-3D-CATALOGUE - IN_PROGRESS. Applied the existing mechanical rig and motion builder to the distinct textured catalogue Combat Robot. Exported a separate GLB and verified Idle, Walk, Hit, Melee and Death change skeleton transforms in Godot. Next: inspect plate deformation and adapt rigid armor weighting before staging.
+
+- ACTOR-3D-CATALOGUE - IN_PROGRESS. Reduced the Combat Robot joint housings and inspected the walk frame. Godot verified skeleton changes in all five clips on the rigid variant. Staged the revised distinct robot GLB on E: in the experimental individual catalogue. Next: compare the full animation cycle in combat and animate the support robot.
