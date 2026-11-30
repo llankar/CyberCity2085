@@ -42,8 +42,12 @@ def resolve_equipment_custody(state, snapshot: list[dict], victory: bool) -> dic
     the existing atomic mission-resolution transaction.
     """
     roster_names = {character.name for character in state.characters}
-    deployed_names = {row["agent_name"] for row in snapshot}
-    dead_rows = [row for row in snapshot if row["agent_name"] not in roster_names]
+    renames = getattr(state, "_loaded_agent_renames", {})
+    deployed_names = {renames.get(row["agent_name"], row["agent_name"]) for row in snapshot}
+    dead_rows = [
+        row for row in snapshot
+        if renames.get(row["agent_name"], row["agent_name"]) not in roster_names
+    ]
     total_items = Counter(
         item["id"] for row in snapshot for item in row.get("items", [])
     )

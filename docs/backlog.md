@@ -949,3 +949,4 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] GODOT-STARVER-MELEE - Give Starver packs close-range combat and melee feedback in Godot.
 - [x] DEBRIEF-STARVER-MEDICAL-ALERT - Surface the persistent infection countdown in the mission debrief.
 - [x] SIGNAL-ARRAY-WORLD-MAP - Show upgraded hostile intelligence before choosing a mission.
+- [x] EQUIPMENT-RECOVERY-LEGACY-NAMES - Preserve a renamed survivor and equipped inventory on legacy mission return.

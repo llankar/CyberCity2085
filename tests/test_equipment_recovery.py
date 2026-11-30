@@ -40,6 +40,20 @@ def test_survivor_recovers_dead_teammate_equipment_without_changing_stock():
     }
 
 
+def test_legacy_rename_does_not_turn_a_survivor_into_equipment_loss():
+    agent = equipped_agent("Psi-5", "pulse_rifle")
+    state = GameState(characters=[agent], owned_equipment={"pulse_rifle": 1})
+    snapshot = snapshot_deployed_equipment(state.characters, ["Psi-5"])
+    agent.name = "Null"
+    state._loaded_agent_renames = {"Psi-5": "Null"}
+
+    report = resolve_equipment_custody(state, snapshot, victory=False)
+
+    assert report["status"] == "retained"
+    assert report["casualties"] == 0
+    assert state.owned_equipment == {"pulse_rifle": 1}
+
+
 def test_failed_total_wipe_loses_only_deployed_gear_and_preserves_research():
     rook = equipped_agent("Rook", "pulse_rifle")
     null = equipped_agent("Null", "monoblade")
