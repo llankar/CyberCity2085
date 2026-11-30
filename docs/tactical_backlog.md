@@ -1883,3 +1883,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Stage the textured Samurai Corp heavy enemy with its own five-clip mechanical rig.
 - [x] Correct Samurai Corp heavy arm-to-thigh deformation and stage the six-clip asset.
 - [x] Stabilize Samurai heavy pauldron plates and inspect the sampled firing pose at combat scale.
+- [x] Stage both textured corporate heavy robots with individual firing and movement clips.

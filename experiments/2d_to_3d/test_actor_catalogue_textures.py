@@ -73,10 +73,15 @@ def test_playable_armor_fire_has_a_right_arm_channel(model_id):
         if (target := channel["target"])
     )
 
-def test_samurai_heavy_armor_uses_individual_skinned_animations():
-    path = Path("E:/CyberCity2085-3d-lab/outputs/samurai-heavy-shoulder-fit/robot_actions.glb")
+@pytest.mark.parametrize("output", [
+    "samurai-heavy-shoulder-fit",
+    "corporate-heavy-robot-rigs/enemy_corp_37_robot_heavy/fire",
+    "corporate-heavy-robot-rigs/enemy_corp_samurai_robot_heavy/fire",
+])
+def test_corporate_heavy_models_use_individual_skinned_animations(output):
+    path = Path("E:/CyberCity2085-3d-lab/outputs") / output / "robot_actions.glb"
     if not path.is_file():
-        pytest.skip("Samurai heavy armor export is not installed")
+        pytest.skip("Corporate heavy actor export is not installed")
     with path.open("rb") as stream:
         _, _, _, json_size, _ = struct.unpack("<4s4I", stream.read(20))
         model = json.loads(stream.read(json_size))

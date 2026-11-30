@@ -108,6 +108,23 @@ def clamp(value):
     return max(0.0, min(1.0, value))
 
 
+def bind_corp37_robot_rifle(rig):
+    body = next(obj for obj in rig.children if obj.type == "MESH")
+    barrel = []
+    for island in mesh_islands(body):
+        points = [body.data.vertices[index].co for index in island]
+        if (
+            all(-0.73 < point.x < -0.37 and 0.79 < point.z < 1.53 for point in points)
+            and min(point.y for point in points) < -0.27
+        ):
+            barrel.extend(island)
+    if len(barrel) < 1800:
+        raise ValueError("Expected Corp 37 heavy robot rifle components")
+    for group in body.vertex_groups:
+        group.remove(barrel)
+    body.vertex_groups["forearm.R"].add(barrel, 1.0, "REPLACE")
+
+
 def bind_playable_weapon(rig, profile):
     body = next(obj for obj in rig.children if obj.type == "MESH")
     heavy = profile == "power_armor_heavy"
@@ -137,6 +154,10 @@ def bind_playable_weapon(rig, profile):
 # (frame, right arm, left arm, torso, helmet), with the right arm
 # carrying the painted weapon on both playable variants.
 FIRE_POSES = {
+    "corp37_robot_heavy": ((1, 0, 0, 0, 0), (7, 29, 6, -2, 2), (9, 36, 6, 5, -3),
+                           (14, 29, 6, 0, 1), (22, 0, 0, 0, 0)),
+    "samurai_robot_heavy": ((1, 0, 0, 0, 0), (6, 12, 4, -3, 2), (8, 18, 5, 6, -3),
+                            (12, 12, 4, -1, 1), (20, 0, 0, 0, 0)),
     "samurai_heavy": ((1, 0, 0, 0, 0), (7, 68, 17, -3, 3), (9, 77, 19, 6, -4),
                       (13, 68, 17, -1, 1), (23, 0, 0, 0, 0)),
     "corp37": ((1, 0, 0, 0, 0), (7, 26, 58, -4, 4), (10, 32, 69, 7, -6),
@@ -158,9 +179,11 @@ def main():
     rig = next(obj for obj in bpy.context.scene.objects if obj.type == "ARMATURE")
     if args.profile == "corp37":
         bind_left_gauntlet(rig)
+    elif args.profile == "corp37_robot_heavy":
+        bind_corp37_robot_rifle(rig)
     elif args.profile == "samurai_heavy":
         bind_samurai_right_arm(rig)
-    else:
+    elif args.profile in ("power_armor", "power_armor_heavy"):
         bind_playable_weapon(rig, args.profile)
     animation = rig.animation_data
     for track in animation.nla_tracks:
