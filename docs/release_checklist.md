@@ -295,3 +295,4 @@ directory must already exist. Each invocation creates a fresh
 - Candidate 1133238a passed the installed native 3D zoom regression with its bundled Godot and revision-matched fixture.
 - Consolidated candidate 8bc75c35 passed isolated setup, installed launcher smoke, and the installed Godot fog and starting zoom fixtures. Setup logs, test output and all installer SHA-256 hashes are under E:/CyberCity2085-builds/verify-8bc75c35.
 - Candidate c97e8f8b contains the finale updates and passed isolated installation and installed smoke. The Setup and seven local data slices form the autonomous installer. Evidence: E:/CyberCity2085-builds/verify-c97e8f8b.
+- Candidate 796ddb8d is installed and smoke verified with the large-text, narrative skill, NeoDollar and movement tooltip fixes. Evidence and installer hashes: E:/CyberCity2085-builds/verify-796ddb8d.
