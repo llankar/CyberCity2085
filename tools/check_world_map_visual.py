@@ -155,19 +155,25 @@ def main():
                 0,
             )
 
+        from game.ui.screens.management_screen import ManagementView
+
+        click("confirm_mission")
+        assert isinstance(window.current_view, ManagementView)
+        assert window.current_view.room_ui.active_room_key == "squad"
+        window.show_view(view)
+        view.on_draw()
+        click("back")
+        assert isinstance(window.current_view, ManagementView)
+        assert not window.current_view.room_ui.is_open
+        window.show_view(view)
+        view.on_draw()
+        view.on_key_press(arcade.key.ESCAPE, 0)
+        assert isinstance(window.current_view, ManagementView)
+        assert not window.current_view.room_ui.is_open
+        window.show_view(view)
+        view.on_draw()
+
         with patch.object(window, "show_view") as show:
-            with patch(
-                "game.ui.screens.management_screen.ManagementView"
-            ) as destination:
-                click("confirm_mission")
-                destination.return_value.setup.assert_called_once()
-                destination.return_value._open_hub_room.assert_called_once_with("squad")
-                destination.return_value._open_hub_room.reset_mock()
-                click("back")
-                view.on_key_press(arcade.key.ESCAPE, 0)
-                destination.return_value._open_hub_room.assert_not_called()
-                assert show.call_count == 3
-            show.reset_mock()
             with patch(
                 "game.ui.screens.text_mission_view.TextMissionView"
             ) as destination:
