@@ -147,7 +147,9 @@ def main():
         report['error']=repr(exc)
         raise
     finally:
-        (output/'result.json').write_text(json.dumps(report,indent=2))
+        pending_evidence = output / "result.json.tmp"
+        pending_evidence.write_text(json.dumps(report, indent=2), encoding="utf-8")
+        pending_evidence.replace(output / "result.json")
         print('PAINT168_RESULT',json.dumps(report),flush=True)
 
 if __name__=='__main__': main()

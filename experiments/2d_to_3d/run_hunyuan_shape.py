@@ -98,7 +98,9 @@ def main():
         report["elapsed_seconds"] = time.perf_counter() - start
         report["torch_peak_allocated_bytes"] = torch.cuda.max_memory_allocated()
         report["torch_peak_reserved_bytes"] = torch.cuda.max_memory_reserved()
-        evidence.write_text(json.dumps(report, indent=2))
+        pending_evidence = evidence.with_suffix(".json.tmp")
+        pending_evidence.write_text(json.dumps(report, indent=2), encoding="utf-8")
+        pending_evidence.replace(evidence)
         print(json.dumps(report, indent=2), flush=True)
 
 
