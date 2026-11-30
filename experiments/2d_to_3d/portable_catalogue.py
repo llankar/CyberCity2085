@@ -24,6 +24,7 @@ RELEASE_ACTOR_IDS = (
     "vehicle_aerial_military_07_armored_recon_flyer",
     "vehicle_aerial_civil_07_courier_quadcopter",
     "vehicle_terrestrial_civil_07_cargo_hauler", "vehicle_terrestrial_civil_08_family_transport",
+    "vehicle_terrestrial_military_03_apc",
     *(f"enemy_{faction}_robot_{role}"
       for faction in ("corp_37", "corp_samurai")
       for role in ("grunt", "elite", "heavy", "commander")),
