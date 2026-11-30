@@ -2303,12 +2303,13 @@ func _enemy_containment_act(enemy_index: int) -> void:
 	var goal := preload("res://scripts/containment_objective.gd").target_cell(start, objective)
 	var occupied := _enemy_known_occupied_cells(enemy_index)
 	var route: Array[Vector2i] = _battlefield.find_path(start, goal, occupied)
-	if route.size() < 2:
-		for row in range(marker.y - half_width, marker.y + half_width + 1):
-			if row < 0 or row >= GRID_ROWS: continue
-			var alternate: Array[Vector2i] = _battlefield.find_path(start, Vector2i(marker.x, row), occupied)
-			if alternate.size() >= 2 and (route.is_empty() or alternate.size() < route.size()):
-				route = alternate
+	# Prefer the straight approach on ties, but take a shorter opening around obstacles.
+	for row in range(maxi(0, marker.y - half_width), mini(GRID_ROWS, marker.y + half_width + 1)):
+		if row == goal.y:
+			continue
+		var alternate: Array[Vector2i] = _battlefield.find_path(start, Vector2i(marker.x, row), occupied)
+		if alternate.size() >= 2 and (route.size() < 2 or alternate.size() < route.size()):
+			route = alternate
 	var step_budget := mini(int(enemy.get("ap", 0)), int(objective.get("breach_steps_per_phase", 1)))
 	var destination := start
 	for step in range(1, mini(route.size(), step_budget + 1)):

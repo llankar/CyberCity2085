@@ -1695,3 +1695,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-MOVE-BUDGET-TOOLTIP - Report the current movement budget and suppression penalty before movement.
 - [x] LARGE-TEXT-MANAGEMENT-BALANCES - Fit complete resource values in all six management headers.
 - [x] GODOT-HUD-DOWNED-LABEL - Keep incapacitated agents marked downed until campaign casualty resolution.
+
+- ENEMY-TACTICAL-COORDINATION - IN_PROGRESS. Godot containment breachers now compare reachable entries across the whole breach line and prefer the direct row on ties. The focused containment_route_regression.gd fixture breaches in six one-cell phases around a barrier; containment_objective_regression.gd also passed. Next: assess which reserved enemies can support the breacher using only visible contacts.
