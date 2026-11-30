@@ -15,6 +15,14 @@ from game.stats import PlayerStats
 
 
 class AgentEquipmentTest(unittest.TestCase):
+    def test_only_active_medical_utilities_supply_a_combat_action(self):
+        active = {"trauma_patch", "med_kit_pro", "nano_repair"}
+        for item in default_equipment_catalog()["utility_item"]:
+            with self.subTest(item=item.id):
+                loadout = AgentLoadout(utility_item=item)
+                self.assertEqual(item.name in loadout.combat_actions(), item.id in active)
+                self.assertEqual(loadout.total_stat_bonuses(), item.stat_bonuses)
+
     def test_assigning_equipment_to_valid_slots_updates_loadout(self):
         loadout = AgentLoadout()
         rifle = Weapon(

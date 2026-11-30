@@ -305,7 +305,7 @@ class AgentLoadout:
         if self.psi_focus:
             actions.append("Mind Spike")
             actions.append("Psi Focus")
-        if self.utility_item:
+        if self.utility_item and self.utility_item.id in {"trauma_patch", "med_kit_pro", "nano_repair"}:
             actions.append(self.utility_item.name)
         return actions
 
@@ -518,17 +518,17 @@ def default_equipment_catalog() -> dict[str, list[EquipmentItem]]:
             EquipmentItem(
                 "adrenaline_shot", "Adrenaline Shot", "utility_item",
                 {"str": 1, "agi": 1}, ["stimulant"],
-                "Combat stim — temporarily boosts speed and strength.",
+                "Combat stim. Grants +1 strength and +1 agility while equipped.",
             ),
             EquipmentItem(
                 "smoke_grenade", "Smoke Grenade", "utility_item",
                 {"defense": 2}, ["grenade", "explosive"],
-                "Tactical smoke — breaks line of sight.",
+                "Tactical smoke kit. Grants +2 defense while equipped.",
             ),
             EquipmentItem(
                 "tactical_scanner", "Tactical Scanner", "utility_item",
                 {"agi": 1, "defense": 1}, ["tech"],
-                "Wrist-mounted scanner — reveals enemy positions.",
+                "Wrist-mounted scanner. Grants +1 agility and +1 defense while equipped.",
             ),
             EquipmentItem(
                 "nano_repair", "Nano-Repair Kit", "utility_item",
@@ -538,12 +538,12 @@ def default_equipment_catalog() -> dict[str, list[EquipmentItem]]:
             EquipmentItem(
                 "stim_pack", "Stim Pack", "utility_item",
                 {"str": 2}, ["stimulant", "medical"],
-                "Military-grade stim — extreme combat performance.",
+                "Military-grade stim. Grants +2 strength while equipped.",
             ),
             EquipmentItem(
                 "hacking_module", "Hacking Module", "utility_item",
                 {"psi": 1, "agi": 1}, ["tech", "cyber"],
-                "Wrist console for rapid network intrusion.",
+                "Wrist console. Grants +1 PSI and +1 agility while equipped.",
             ),
         ],
 
