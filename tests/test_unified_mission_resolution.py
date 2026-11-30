@@ -589,11 +589,12 @@ def test_recon_debrief_records_completed_survey_points_once(tmp_path, scanned, o
     assert state.strategic_resources["intel"] == intel_before + award
     assert sum(line in event for event in state.event_log) == 1
 
-@pytest.mark.parametrize(("contract", "stages"), [
-    ("shelter_hostages", 3), ("mutant_signal", 3),
-    ("starver_clinic", 2), ("samurai_archive", 2), ("samurai_intercept", 1),
+@pytest.mark.parametrize(("contract", "stages", "profile"), [
+    ("shelter_hostages", 3, "mixed"), ("mutant_signal", 3, "mixed"),
+    ("starver_clinic", 2, "mixed"), ("samurai_archive", 2, "mixed"),
+    ("samurai_intercept", 1, "mixed"), ("mutant_signal", 3, "piloted_armor"),
 ])
-def test_native_mixed_squad_completes_regional_objective_from_deployment(tmp_path, contract, stages):
+def test_native_squad_completes_regional_objective_from_deployment(tmp_path, contract, stages, profile):
     import subprocess
     from game.combat.encounter_qa import create_qa_allies
     from game.combat.godot_bridge import find_godot_executable
@@ -602,8 +603,12 @@ def test_native_mixed_squad_completes_regional_objective_from_deployment(tmp_pat
     godot = find_godot_executable()
     if not godot:
         pytest.skip("Godot unavailable")
-    squad, _ = create_qa_allies("mixed", 4 if contract == "samurai_intercept" else 1)
+    squad, units = create_qa_allies(profile, 4 if contract == "samurai_intercept" or profile == "piloted_armor" else 1)
     state = GameState(characters=squad, selected_agent_names=[agent.name for agent in squad])
+    if profile == "piloted_armor":
+        state.spec_ops_assets = [unit.spec_ops_asset for unit in units if unit.spec_ops_asset is not None]
+        assert len(state.spec_ops_assets) == 1
+        state.selected_asset_ids = [state.spec_ops_assets[0].id]
     mission = next(item for item in _regional_missions("Chrome Warrens") if item.id == contract)
     state.active_mission = mission
     handoff = write_godot_combat_handoff(state, mission, handoff_path=tmp_path / "handoff.json")
