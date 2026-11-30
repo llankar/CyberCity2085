@@ -1963,3 +1963,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Correct Quadruped Siege scale after reviewing an Act IV walk pose in a narrow server-room corridor.
 
 - [x] Drive the siege quadruped stride by distance and capture a multi-cell walk at tactical zoom.
+
+- [x] Observe siege quadruped stride and visual arrival during an AI-selected move.
+- [ ] Align enemy shot and outcome feedback after movement in move-and-fire sequences.
