@@ -1819,3 +1819,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Resume the campaign epilogue after the final debrief has been acknowledged.
 
 - [x] Route HQ slot loads through combat recovery and the saved epilogue.
+
+- [x] Reflect permanent Starver conversion in finale outcomes and agent epilogues.

@@ -51,7 +51,9 @@ class CampaignEnding:
         )
 
 
-def _agent_epilogue(character: object, fallen_names: set[str], roster_names: set[str]) -> str:
+def _agent_epilogue(
+    character: object, fallen_names: set[str], roster_names: set[str], converted_names: set[str]
+) -> str:
     name = str(getattr(character, "name", "Unknown agent"))
     nickname = str(getattr(character, "nickname", "")).strip()
     display_name = f'{name} "{nickname}"' if nickname else name
@@ -64,10 +66,14 @@ def _agent_epilogue(character: object, fallen_names: set[str], roster_names: set
         if value > 0 and (other in fallen_names or other in roster_names)
     }
 
+    if name in converted_names:
+        return f"{display_name} was lost to the squad after becoming a Starver."
     if not alive:
         return f"{display_name} lives on in the squad's roll of honour."
     if relationships:
         closest = max(relationships, key=relationships.get)
+        if closest in converted_names:
+            return f"{display_name} carries the memory of who {closest} was before the conversion."
         if closest in fallen_names:
             return f"{display_name} carries {closest}'s memory into the new city."
         return f"{display_name} stays in CyberCity, watching {closest}'s back."
@@ -89,9 +95,10 @@ def build_agent_epilogues(game_state: "GameState") -> list[str]:
     """Compose the squad's final record from resolved agent state."""
     fallen_names = {name.split(' "', 1)[0] for name in game_state.fallen_agent_names}
     roster_names = {agent.name for agent in game_state.characters}
+    converted_names = {agent.name for agent in game_state.characters if agent.starver_transformed}
     fallen_missions = game_state.fallen_agent_missions
     return [
-        *(_agent_epilogue(agent, fallen_names, roster_names) for agent in game_state.characters),
+        *(_agent_epilogue(agent, fallen_names, roster_names, converted_names) for agent in game_state.characters),
         *(
             f"{name} fell during {fallen_missions[name]} and lives on in the squad's roll of honour."
             if name in fallen_missions else f"{name} lives on in the squad's roll of honour."
@@ -109,7 +116,7 @@ def evaluate_campaign_ending(game_state: "GameState") -> CampaignEnding:
     living_agents = sum(
         1
         for agent in game_state.characters
-        if getattr(getattr(agent, "stats", None), "hp", 1) > 0
+        if not agent.starver_transformed and getattr(getattr(agent, "stats", None), "hp", 1) > 0
     )
     hostile_pressure = sum(
         max(0, int(getattr(faction, "hostility_to_player", 0)))

@@ -72,6 +72,19 @@ def test_finale_evaluation_uses_world_and_agent_history() -> None:
     assert any("Iris" in line and "Warsaw witness" in line for line in ending.agent_epilogues)
 
 
+def test_isolated_finale_accounts_for_starver_conversion() -> None:
+    vera = Character("Vera", role="starver", starver_transformed=True)
+    state = GameState(characters=[vera])
+    ending = evaluate_campaign_ending(state)
+    assert ending.outcome_id == "legacy_in_ashes"
+    assert ending.agent_epilogues == ["Vera was lost to the squad after becoming a Starver."]
+
+    state.characters.append(Character("Iris", relationships={"Vera": 3}))
+    ending = evaluate_campaign_ending(state)
+    assert ending.outcome_id != "legacy_in_ashes"
+    assert "Iris carries the memory of who Vera was before the conversion." in ending.agent_epilogues
+
+
 @pytest.mark.parametrize(
     ("alive", "exposed", "siege", "expected"),
     [
