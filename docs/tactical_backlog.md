@@ -1683,3 +1683,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-OBJECTIVE-REACH - Align the default objective interaction range with Arcade.
 - [x] WINDOWS-NATIVE-EXTRACTION-RETURN - Complete a real witness extraction through Godot and verify campaign return.
 - [x] WINDOWS-EXTRACTION-PROGRESS-RELOAD - Verify objective totals and agent contributions survive campaign reload.
+- [x] GODOT-OBJECTIVE-ALIAS-CONTRACT - Share supported objective families and legacy fallback at campaign handoff.

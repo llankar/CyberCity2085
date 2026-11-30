@@ -62,16 +62,25 @@ class GodotCombatLaunchResult:
 
 
 def _mission_payload(mission: MissionTemplate) -> dict[str, Any]:
+    from game.mission_objectives import (
+        GRID_SIZE,
+        OBJECTIVE_TYPE_ALIASES,
+        create_battle_objective,
+        normalize_objective_type,
+    )
+
     from .command_network import COMMAND_RADIUS, CORPORATE_DOCTRINES
     from .tactical_identity import profile_for_theme
 
     enemy_theme = normalize_enemy_theme(getattr(mission, "enemy_theme", ""))
     profile = profile_for_theme(enemy_theme)
+    authored_objective = mission.objective_type
+    objective_kind = normalize_objective_type(authored_objective)
     payload = {
         "id": mission.id,
         "title": mission.title,
         "objective_text": mission.objective_text,
-        "objective_type": getattr(mission, "objective_type", "eliminate"),
+        "objective_type": authored_objective if authored_objective in OBJECTIVE_TYPE_ALIASES else objective_kind,
         "target_faction": mission.target_faction,
         "district": str(mission.district),
         "risk_level": mission.risk_level,
@@ -93,22 +102,17 @@ def _mission_payload(mission: MissionTemplate) -> dict[str, Any]:
         }
         if profile.key in CORPORATE_DOCTRINES:
             payload["tactical_profile"]["command_radius_cells"] = COMMAND_RADIUS / 32
-    if payload["objective_type"] == "containment":
+    if objective_kind == "containment":
         payload["objective_geometry"] = {
             "breach_half_width_cells": 3,
             "active_breachers": 1,
             "breach_steps_per_phase": 1,
         }
-    elif payload["objective_type"] == "defend":
+    elif objective_kind == "defend":
         payload["objective_geometry"] = {
             "defend_turns_required": mission.defense_turns,
         }
-    elif payload["objective_type"] in {
-        "data_theft", "data_with_detour", "extract", "safe_extraction", "sabotage", "sabotage_window",
-        "civilian_rescue", "recon_scan",
-    }:
-        from game.mission_objectives import GRID_SIZE, create_battle_objective
-
+    elif objective_kind in {"data_theft", "extract", "sabotage", "civilian_rescue", "recon_scan"}:
         objective = create_battle_objective(mission, (0, 0))
         payload["objective_geometry"] = {
             "required_interactions": objective.required_interactions,

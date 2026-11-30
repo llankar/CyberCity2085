@@ -95,6 +95,20 @@ class GodotCombatBridgeTest(unittest.TestCase):
                 self.assertEqual(geometry["phase_offsets"], offsets)
                 self.assertEqual(len(geometry["phase_labels"]), 3)
 
+    def test_payload_normalizes_unknown_objectives_and_preserves_authored_variants(self) -> None:
+        mission = _mission()
+        for original, expected in (
+            ("extract_vip", "eliminate"),
+            ("safe_extraction", "safe_extraction"),
+            ("data_with_detour", "data_with_detour"),
+            ("sabotage_window", "sabotage_window"),
+        ):
+            with self.subTest(original=original):
+                mission.objective_type = original
+                payload = build_godot_combat_payload(GameState(), mission)["mission"]
+                self.assertEqual(payload["objective_type"], expected)
+                self.assertEqual("objective_geometry" in payload, expected != "eliminate")
+
     def test_data_detour_uses_two_interaction_turns(self) -> None:
         mission = _mission()
         mission.objective_type = "data_with_detour"
