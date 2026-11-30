@@ -1863,3 +1863,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Switch experimental 3D pistol placement between fire, idle and PSI states.
 
 - [ ] Review articulation seams and native combat playback for the textured Corp 37 heavy powered armor trial.
+
+- [x] Stage the Corp 37 heavy experimental armor with its corrected gauntlet and six native clips.

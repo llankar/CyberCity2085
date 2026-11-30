@@ -1,10 +1,58 @@
 ﻿"""Add an aim, recoil and recovery clip to the experimental heavy armour rig."""
 import argparse
+from collections import defaultdict
 from math import radians
 from pathlib import Path
 import sys
 
 import bpy
+
+
+def bind_left_gauntlet(rig):
+    """Keep the left gauntlet on the forearm across split UV seams."""
+    body = next(obj for obj in rig.children if obj.type == "MESH")
+    vertices = body.data.vertices
+    keys = [tuple(round(value, 5) for value in vertex.co) for vertex in vertices]
+    parents = {key: key for key in keys}
+
+    def root(key):
+        while parents[key] != key:
+            parents[key] = parents[parents[key]]
+            key = parents[key]
+        return key
+
+    for polygon in body.data.polygons:
+        first = root(keys[polygon.vertices[0]])
+        for index in polygon.vertices[1:]:
+            parents[root(keys[index])] = first
+    components = defaultdict(list)
+    for index, key in enumerate(keys):
+        components[root(key)].append(index)
+
+    gauntlet = [
+        indices for indices in components.values()
+        if len(indices) > 1200
+        and min(vertices[index].co.x for index in indices) > 0.45
+        and 0.58 < min(vertices[index].co.z for index in indices) < 0.66
+        and 1.19 < max(vertices[index].co.z for index in indices) < 1.27
+    ]
+    if len(gauntlet) != 1:
+        raise ValueError("Expected one Corp 37 heavy left gauntlet island")
+    indices = list(gauntlet[0])
+    for component in components.values():
+        if len(component) >= 500:
+            continue
+        points = [vertices[index].co for index in component]
+        if (
+            min(point.x for point in points) > 0.46
+            and min(point.z for point in points) > 0.58
+            and max(point.z for point in points) < 1.27
+        ):
+            indices.extend(component)
+    for group in body.vertex_groups:
+        group.remove(indices)
+    body.vertex_groups["forearm.L"].add(indices, 1.0, "REPLACE")
+    print(f"Bound {len(indices)} gauntlet vertices to forearm.L")
 
 
 def main():
@@ -14,6 +62,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
 
     rig = next(obj for obj in bpy.context.scene.objects if obj.type == "ARMATURE")
+    bind_left_gauntlet(rig)
     animation = rig.animation_data
     for track in animation.nla_tracks:
         track.mute = True
