@@ -11,6 +11,8 @@ import random
 from dataclasses import dataclass, field
 from typing import Any
 
+from ..consequences import Consequence
+
 ENEMY_CORPORATION_ATTACK = "enemy corporation attack"
 MUTANT_INVASION = "mutant invasion"
 STARVERS_OUTBREAK = "Starvers outbreak"
@@ -428,7 +430,7 @@ def apply_event_choice(game_state, event_id: str, choice_key: str) -> bool:
             if cost > game_state.available_funds:
                 game_state.add_event(f"Event response unavailable: {choice.label} requires {cost:,} funds.")
                 return False
-            apply_event_effects(game_state, choice.effects)
+            affected_faction = apply_event_effects(game_state, choice.effects)
             from ..relationships.impact_tracker import record_relation_impact
 
             if choice.relation_impact == "high":
@@ -439,14 +441,17 @@ def apply_event_choice(game_state, event_id: str, choice_key: str) -> bool:
                     context=active_event.title,
                 )
             game_state.active_events.remove(active_event)
-            game_state.add_event(
-                f"Event response: {active_event.title} -> {choice.label}."
-            )
+            game_state.record_consequence(Consequence(
+                affected_district=game_state.district.name,
+                affected_faction=affected_faction,
+                severity=active_event.severity,
+                narrative_text=f"Event response: {active_event.title} -> {choice.label}.",
+            ))
             return True
     return False
 
 
-def apply_event_effects(game_state, effects: dict[str, Any]) -> None:
+def apply_event_effects(game_state, effects: dict[str, Any]) -> str | None:
     """Apply the small set of strategic levers events are allowed to touch."""
     funds = int(effects.get("funds", 0))
     if funds > 0:
@@ -468,6 +473,7 @@ def apply_event_effects(game_state, effects: dict[str, Any]) -> None:
         district.media_heat += int(effects["media_heat"])
     district.clamp_pressure()
 
+    affected_faction = None
     faction_pressure = int(effects.get("faction_pressure", 0))
     if faction_pressure and game_state.factions:
         faction_name = effects.get("faction")
@@ -479,12 +485,14 @@ def apply_event_effects(game_state, effects: dict[str, Any]) -> None:
         if faction is not None:
             faction.hostility_to_player += faction_pressure
             faction.clamp_pressure()
+            affected_faction = faction.name
 
     mission_delta = int(effects.get("mission_availability", 0))
     if mission_delta < 0:
         _lock_first_available_mission(game_state)
     elif mission_delta > 0:
         del game_state.unavailable_mission_ids[:mission_delta]
+    return affected_faction
 
 
 def crisis_route_candidate(game_state):

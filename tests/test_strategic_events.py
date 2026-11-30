@@ -176,7 +176,9 @@ class StrategicEventsTest(unittest.TestCase):
         )
 
         game_state.funds.current_funds = 11
+        previous_fallout = list(game_state.recent_consequences)
         self.assertFalse(apply_event_choice(game_state, "event-choice", "refuse"))
+        self.assertEqual(game_state.recent_consequences, previous_fallout)
         self.assertEqual(game_state.available_funds, 11)
         self.assertEqual(len(game_state.active_events), 1)
         self.assertEqual(game_state.characters[0].stress, 10)
@@ -188,6 +190,12 @@ class StrategicEventsTest(unittest.TestCase):
         applied = apply_event_choice(game_state, "event-choice", "refuse")
 
         self.assertTrue(applied)
+        recorded = game_state.recent_consequences[-1]
+        self.assertEqual(recorded.affected_district, game_state.district.name)
+        self.assertEqual(recorded.affected_faction, hostile_faction.name)
+        self.assertEqual(recorded.narrative_text, game_state.event_log[-1])
+        self.assertFalse(apply_event_choice(game_state, "event-choice", "refuse"))
+        self.assertIs(game_state.recent_consequences[-1], recorded)
         self.assertEqual(game_state.active_events, [])
         self.assertEqual(game_state.available_funds, starting_funds - 12)
         self.assertEqual(game_state.characters[0].stress, 17)
