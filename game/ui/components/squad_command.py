@@ -133,6 +133,7 @@ class SquadCommandRenderer(VisualKit):
                 22,
                 bold=True,
                 width=cell - 42 * self.u,
+                shrink=True,
             )
             if i:
                 arcade.draw_line(

@@ -66,12 +66,17 @@ class VisualKit:
         *,
         width=None,
         bold=False,
+        shrink=False,
         anchor_x="left",
         anchor_y="center",
     ):
         size = scale_font_size(max(13, size * self.u))
         if width is not None:
-            text = self.paint.fit(str(text), width, size, bold)
+            original = str(text)
+            text = self.paint.fit(original, width, size, bold)
+            while shrink and text != original and size > 13:
+                size -= 1
+                text = self.paint.fit(original, width, size, bold)
         result = self.text(
             str(text),
             x,
@@ -508,6 +513,7 @@ class VisualKit:
                 GOLD if i == 0 else CYAN,
                 bold=True,
                 width=r.width - 50 * self.u,
+                shrink=True,
             )
 
     def paragraph(self, text, rect, size=16, color=TEXT):

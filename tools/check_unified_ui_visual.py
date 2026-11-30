@@ -257,6 +257,9 @@ def main():
             if room == "assets":
                 view._department_deck.selection["asset_bay_mode"] = "armory"
             capture(room + "-large-en")
+            renderer = view._squad_command if room == "squad" else view._department_deck
+            expected_funds = f"₦ {gs.available_funds:,}"
+            assert any(label[0] == expected_funds for label in renderer.text_bounds), room
         set_text_size("medium")
         gs.ui_language = "fr"
         view._open_hub_room("assets")
