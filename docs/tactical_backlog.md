@@ -1684,3 +1684,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] WINDOWS-NATIVE-EXTRACTION-RETURN - Complete a real witness extraction through Godot and verify campaign return.
 - [x] WINDOWS-EXTRACTION-PROGRESS-RELOAD - Verify objective totals and agent contributions survive campaign reload.
 - [x] GODOT-OBJECTIVE-ALIAS-CONTRACT - Share supported objective families and legacy fallback at campaign handoff.
+- [x] WINDOWS-NATIVE-RECON-RETURN - Verify all three recon scans and their credited actions after save reload.

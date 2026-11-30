@@ -66,7 +66,7 @@ def main(argv=None):
     parser.add_argument("--crash-recovery", action="store_true")
     parser.add_argument("--resume-debrief", action="store_true")
     parser.add_argument("--real-mission", action="store_true", help="Play the authored objective to victory instead of forcing an outcome")
-    parser.add_argument("--objective", choices=["data_theft", "safe_extraction"], default="data_theft")
+    parser.add_argument("--objective", choices=["data_theft", "safe_extraction", "recon_scan"], default="data_theft")
     parser.add_argument("--window-hold-seconds", type=float, default=0.0, help="Keep the native combat window idle for manual lifecycle QA")
     parser.add_argument("--resize-check", action="store_true", help="Resize the tactical window from inside Godot")
     parser.add_argument("--overlay-check", action="store_true", help="Check the Win32 client rectangles after handoff")
@@ -100,8 +100,13 @@ def main(argv=None):
             case=output/outcome;case.mkdir(exist_ok=True)
             with tempfile.TemporaryDirectory(prefix='cybercity-unified-') as tmp:
                 sandbox=Path(tmp);_link_directory(sandbox/'assets',root/'assets');_link_directory(sandbox/'godot',root/'godot');os.chdir(sandbox)
-                objective_text = "Secure the witness and reach extraction" if args.objective == "safe_extraction" else "Retrieve the cache"
-                mission=MissionTemplate(id='unified_'+outcome,title='Unified '+outcome,objective_text=objective_text,target_faction='Corp 37',district='Chrome',district_pressure={},starting_enemy_count=3,risk_level=2,objective_type=args.objective)
+                objective_text = {
+                    "data_theft": "Retrieve the cache",
+                    "safe_extraction": "Secure the witness and reach extraction",
+                    "recon_scan": "Survey three distinct checkpoints",
+                }[args.objective]
+                enemy_count = 1 if args.objective == "recon_scan" else 3
+                mission=MissionTemplate(id='unified_'+outcome,title='Unified '+outcome,objective_text=objective_text,target_faction='Corp 37',district='Chrome',district_pressure={},starting_enemy_count=enemy_count,risk_level=2,objective_type=args.objective)
                 names = ['Vera', 'Rook', 'Oracle', 'Mantis'] if args.real_mission else ['Vera']
                 state=GameState(characters=[Character(name) for name in names],selected_agent_names=names,mission_templates=[mission])
                 state.mission_board_generated_day=state.calendar.current_day;state.mission_board_version=2
@@ -273,18 +278,20 @@ def main(argv=None):
                             while isinstance(window.current_view,AgentPromotionView):window.current_view._advance()
                         assert isinstance(window.current_view,ManagementView)
                         frame(case/'07-headquarters-return.png')
-                        assert promoted==(outcome=='victory')
+                        if args.objective != "recon_scan" or outcome != "victory":
+                            assert promoted==(outcome=='victory')
                         save=case/'campaign.json';state.save(str(save));loaded=GameState.load(str(save))
                         from game.combat.godot_resolution import resolve_godot_result
                         assert resolve_godot_result(loaded,mission,actual,bridge.launch_result.session_id) is None
                         assert loaded.available_funds==after
                         assert state.latest_mission_debrief and state.latest_agent_aftermath is not None
-                        if args.real_mission and args.objective == "safe_extraction" and outcome == "victory":
+                        if args.real_mission and outcome == "victory" and args.objective in {"safe_extraction", "recon_scan"}:
+                            required = 3 if args.objective == "recon_scan" else 2
                             external = loaded.latest_mission_debrief["external_combat"]
                             assert external["objective_completed"] is True
-                            assert external["objective_progress"] == external["objective_total"] == 2
+                            assert external["objective_progress"] == external["objective_total"] == required
                             confirmed = loaded.combat_sessions[bridge.launch_result.session_id]["confirmed_result"]
-                            assert sum(agent.get("objective_contribution", 0) for agent in confirmed["agents"]) == 2
+                            assert sum(agent.get("objective_contribution", 0) for agent in confirmed["agents"]) == required
                         results.append(dict(outcome=outcome,native_godot=True,real_mission=args.real_mission,first_frame_seconds=round(first_frame_seconds,3) if first_frame_seconds is not None else None,readiness_seconds=round(readiness_seconds,3) if readiness_seconds is not None else None,mission_play_seconds=round(mission_play_seconds,3) if mission_play_seconds is not None else None,results_waited_for_confirmation=True,debrief_before_promotions=True,promotions=promoted,reward_replay_blocked=True,save_reload_verified=True,return_ack_recovered=args.interrupt_after_resolution,tactical_resume_phase=args.interrupt_phase,source_process_superseded=args.keep_source_alive,requested_viewport=[args.width,args.height],actual_viewport=list(actual_viewport),readiness_verified=ready_at is not None,audio_ownership_verified=True,crash_recovery=args.crash_recovery,debrief_recovery=args.resume_debrief,native_windows_run=sys.platform=='win32',windows_graphics_verified=False))
                     finally:
                         if process.poll() is None:process.terminate();process.wait(timeout=5)
