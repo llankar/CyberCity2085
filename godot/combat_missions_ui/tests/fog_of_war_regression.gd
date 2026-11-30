@@ -348,8 +348,19 @@ func run() -> void:
 	mission._player_visible_cells[Vector2i(5, 5)] = true
 	mission._enemy_act(0)
 	assert(mission.enemy_units[0].precision_lock == [0, 8, 5] and mission.player_units[0].hp == 40)
+	mission._hud = load("res://scripts/visual_hud.gd").new()
+	mission._update_visual_context()
+	assert(mission._hud.precision_targets.has(0), "A valid visible lock warns the targeted agent")
+	mission._player_visible_cells.erase(Vector2i(5, 5))
+	mission._update_visual_context()
+	assert(mission._hud.precision_targets.is_empty(), "A hidden shooter does not disclose its lock")
+	mission._player_visible_cells[Vector2i(5, 5)] = true
 	assert(not mission._precision_target_valid(mission.enemy_units[0], 0, Vector2i(7, 5), 10))
 	mission.player_units[0].position = Vector2i(9, 5)
+	mission._update_visual_context()
+	assert(mission._hud.precision_targets.is_empty(), "Leaving the marked cell clears the warning")
+	mission._hud.free()
+	mission._hud = base_hud
 	mission.enemy_units[0].ap = 2
 	mission._enemy_act(0)
 	assert(not mission.enemy_units[0].has("precision_lock"), "Movement spoils the original lock")

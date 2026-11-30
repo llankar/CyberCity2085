@@ -1659,3 +1659,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - GODOT-SUPPRESSION-HUD - DONE. Suppression is indicated on the active operative card and in rejected movement feedback.
 - GODOT-COMMAND-ACCURACY - DONE. A live corporate link improves firearm precision until the link is severed.
 - GODOT-PRECISION-LOCK - DONE for the telegraphed attack and movement counterplay. Persistent HUD indicator remains TODO.
+- GODOT-PRECISION-LOCK-HUD - DONE. Visible precision locks persist on the targeted operative portrait while valid.

@@ -2986,6 +2986,17 @@ func _update_visual_context() -> void:
 	var active := _current_active_player()
 	_update_prop_occlusion()
 	if not _hud.has_signal("quality_changed"): return
+	_hud.precision_targets.clear()
+	for index in range(enemy_units.size()):
+		var enemy := enemy_units[index]
+		var lock: Array = enemy.get("precision_lock", [])
+		if lock.size() != 3 or not _is_enemy_visible_to_player(index):
+			continue
+		var target_index := int(lock[0])
+		var marked_cell := Vector2i(int(lock[1]), int(lock[2]))
+		var reach := _subtype_attack_range(str(enemy.get("enemy_subtype", "")))
+		if _precision_target_valid(enemy, target_index, marked_cell, reach):
+			_hud.precision_targets[target_index] = true
 	if objective.get("type", "") == "containment":
 		_hud.objective_text = "HOLD // %s" % str(_mission_data().get("objective_text","Hold the breach zone"))
 	elif objective.get("type", "") == "defend":

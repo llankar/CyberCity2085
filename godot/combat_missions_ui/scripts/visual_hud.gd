@@ -4,6 +4,7 @@ signal quality_changed(level: int)
 var mission_title := "TACTICAL INSERTION"
 var objective_text := ""
 var target_info: Dictionary = {}
+var precision_targets: Dictionary = {}
 var target_anchor_node: Node2D
 var _target_anchor := Vector2(-10000,-10000)
 var _target_rect := Rect2()
@@ -219,6 +220,10 @@ func _draw_roster() -> void:
 		var tex := portrait_textures.get(str(u.get("name","")),null) as Texture2D
 		if tex != null: _portrait(tex,Rect2(x+5,y+5,92 if active else w-10,116 if active else 80))
 		if active:draw_rect(rect.grow(-2),Color(.2,.95,1,.35+.15*sin(_elapsed*1.8)),false,1.2,true)
+		if precision_targets.has(i):
+			var badge_y := y + (100 if active else 64)
+			draw_rect(Rect2(x+5, badge_y, 92 if active else w-10, 20), Color(0.12, 0.03, 0.04, 0.94))
+			_ds("LOCKED", Vector2(x+10, badge_y+15), 13, ENEMY_COL)
 		var tx := x+108 if active else x+5
 		var agent_name := str(u.get("name","AGENT")).to_upper()
 		var name_width := w-116 if active else w-10
