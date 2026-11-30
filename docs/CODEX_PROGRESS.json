@@ -5,14 +5,24 @@
   "baseline": "47d593beda195d9dcdb2930a3fd7e7aa24c91fbd",
   "working_branch": "main",
   "active_batch": [
-    "ENGLISH-UI-01"
+    "ENGLISH-UI-01",
+    "WINDOWS-CANDIDATE-81B6DC7F"
   ],
   "active_scope": {
     "owner_closed_except_concrete_regressions": ["maps", "illustrations", "animations", "atlases", "calibration", "Combat Visual 2.4/2.5", "Hangar", "Operative Dossier", "general economy", "Arcade/Godot integration"],
     "historical_actions_are_archived": true,
-    "next_action": "Reconcile English UI acceptance against the installed cb91d2e3 candidate and the existing native captures."
+    "next_action": "Collect the isolated install and smoke for 81b6dc7f, then verify the remaining English UI states against the available native captures."
   },
   "tasks": [
+    {
+      "id": "WINDOWS-CANDIDATE-81B6DC7F",
+      "title": "Consolidate the corrected Hangar mission-map hint",
+      "status": "IN_PROGRESS",
+      "files": ["game/ui/components/utilities/settings.py", "tests/test_english_player_ui.py", "tools/check_unified_utilities_visual.py"],
+      "tests": ["The focused English settings test passed. The native utility run passed at three resolutions; the corrected hint was visually inspected at 1280x720 in Large mode. Frozen startup, save roundtrip and bundled Godot startup passed. The frozen Settings module contains the corrected hint."],
+      "evidence": ["E:/CyberCity2085-builds/consolidated-81b6dc7f.log", "E:/CyberCity2085-3d-lab/tmp/utility-hangar-help/settings-large-en-1280x720.png"],
+      "remaining": ["Collect the isolated installation, installed startup and SHA-256 manifest."]
+    },
     {
       "id": "WINDOWS-CANDIDATE-CB91D2E3",
       "title": "Verify the Windows installer containing the balance and downed HUD fixes",
