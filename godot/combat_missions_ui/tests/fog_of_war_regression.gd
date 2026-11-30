@@ -210,7 +210,7 @@ func run() -> void:
 	assert(mission._cover_hit_penalty({"position": Vector2i(4, 6)}, covered_guard, "FIRE") == 0.0)
 	mission._hud = load("res://scripts/visual_hud.gd").new()
 	mission.selected_action = "Rail Shot"
-	mission.player_units.assign([cover_shooter.merged({"hp": 20})])
+	mission.player_units.assign([cover_shooter.merged({"hp": 20, "ap": 2})])
 	mission.enemy_units.assign([covered_guard.merged({"hp": 20})])
 	mission._player_visible_cells[covered_guard.position] = true
 	mission._update_visual_context()
@@ -224,6 +224,9 @@ func run() -> void:
 	mission._update_visual_context()
 	assert(mission._hud.target_info.get("chance_label") == "PSI: 60 %")
 	assert("RANGE 12" in mission._hud.target_info.get("detail", ""))
+	mission.player_units[0].ap = 0
+	mission._update_visual_context()
+	assert(mission._hud.target_info.get("chance_label") == "INSUFFICIENT AP")
 	mission.player_units[0].position = Vector2i(20, 6)
 	mission._update_visual_context()
 	assert(mission._hud.target_info.get("chance_label") == "OUT OF RANGE")

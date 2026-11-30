@@ -2960,9 +2960,14 @@ func _update_visual_context() -> void:
 		if portrait == null: portrait = _load_tex("assets/ui/portraits/enemy_%s.png" % str(target.get("enemy_subtype","grunt")))
 		_visual_enemy_portraits[portrait_key] = portrait
 	_hud.target_info["portrait"] = _visual_enemy_portraits[portrait_key]
-	_hud.target_info["detail"] = "DISTANCE %d  //  RANGE %d  //  %d AP" % [distance,rng,_action_ap_cost(selected_action)]
+	var cost := _action_ap_cost(selected_action)
+	_hud.target_info["detail"] = "DISTANCE %d  //  RANGE %d  //  %d AP" % [distance, rng, cost]
 	if distance > rng:
 		_hud.target_info["chance_label"] = "OUT OF RANGE"
+	elif not los and atype != "FIRE_AOE":
+		_hud.target_info["chance_label"] = "OBSTACLE: SIGHT BLOCKED"
+	elif int(active.get("ap", 0)) < cost:
+		_hud.target_info["chance_label"] = "INSUFFICIENT AP"
 	elif atype == "FIRE_AOE":
 		var radius := int(_ACTION_DEFS[selected_action].get("aoe_radius", 2))
 		_hud.target_info["chance_label"] = "AREA IMPACT // RADIUS %d" % radius
@@ -2970,7 +2975,7 @@ func _update_visual_context() -> void:
 		var shot_label := "%s: %d %%" % ["PSI" if atype == "PSI" else "SHOT", int(chance)]
 		if _cover_hit_penalty(active, target, atype) > 0:
 			shot_label += " / LOW COVER"
-		_hud.target_info["chance_label"] = shot_label if los else "OBSTACLE: SIGHT BLOCKED"
+		_hud.target_info["chance_label"] = shot_label
 
 func _visual_cell_hovered(cell: Vector2i) -> void:
 	if cell.x < 0 or cell.y < 0 or cell.x >= GRID_COLS or cell.y >= GRID_ROWS:
