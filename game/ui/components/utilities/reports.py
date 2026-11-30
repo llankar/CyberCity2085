@@ -169,6 +169,7 @@ class ReportDeck(UtilityDeck):
         self.end()
 
     def debrief(self, v):
+        from game.ui.deployment_art import DEBRIEF_SAFEHOUSE
         from game.ui.screens.battle_debrief_view import (
             build_battle_debrief_summary,
             build_consequence_summary_lines,
@@ -187,7 +188,7 @@ class ReportDeck(UtilityDeck):
         if summary.get("outcome")=="retreat":title="TACTICAL RETREAT"
         self.start(
             v, title, getattr(v.mission, "title", ""),
-            background="assets/ui/backgrounds/debrief_safehouse.jpg",
+            background=DEBRIEF_SAFEHOUSE,
             fractions=(0.37, 0.30, 0.33),
         )
         left, center, right = self.layout.columns

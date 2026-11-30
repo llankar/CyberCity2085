@@ -44,16 +44,16 @@ def check_bundled_tactical_startup(executable: str, project: Path) -> None:
 
 def check_bundled_deployment_art(root: Path) -> None:
     from PIL import Image
-    from game.ui.deployment_art import DEPLOYMENT_ART
+    from game.ui.deployment_art import DEBRIEF_SAFEHOUSE, DEPLOYMENT_ART, TITLE_SKYLINE
 
-    for asset in DEPLOYMENT_ART.values():
+    for asset in (*DEPLOYMENT_ART.values(), TITLE_SKYLINE, DEBRIEF_SAFEHOUSE):
         try:
             with Image.open(root / asset) as image:
                 if image.format != "JPEG":
                     raise ValueError("Expected JPEG")
                 image.load()
         except (OSError, ValueError) as error:
-            raise RuntimeError(f"Missing or unreadable deployment art: {asset}") from error
+            raise RuntimeError(f"Missing or unreadable UI background: {asset}") from error
 
 
 def run_smoke():

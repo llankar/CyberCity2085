@@ -2,6 +2,9 @@
 
 from game.battle_maps import infer_battle_environment
 
+TITLE_SKYLINE = "assets/ui/backgrounds/title_skyline.jpg"
+DEBRIEF_SAFEHOUSE = "assets/ui/backgrounds/debrief_safehouse.jpg"
+
 DEPLOYMENT_ART = {
     variant: f"assets/ui/backgrounds/deployment_{variant}.jpg"
     for variant in ("badlands", "transit", "corporate", "city")

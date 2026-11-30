@@ -83,17 +83,21 @@ def test_bundled_deployment_art_smoke_detects_missing_and_invalid_images(tmp_pat
     from shutil import copy2
 
     from game.release_smoke import check_bundled_deployment_art
-    from game.ui.deployment_art import DEPLOYMENT_ART
+    from game.ui.deployment_art import DEBRIEF_SAFEHOUSE, DEPLOYMENT_ART, TITLE_SKYLINE
 
     with pytest.raises(RuntimeError, match="deployment_badlands.jpg"):
         check_bundled_deployment_art(tmp_path)
-    for asset in DEPLOYMENT_ART.values():
+    for asset in (*DEPLOYMENT_ART.values(), TITLE_SKYLINE, DEBRIEF_SAFEHOUSE):
         destination = tmp_path / asset
         destination.parent.mkdir(parents=True, exist_ok=True)
         copy2(ROOT / asset, destination)
     check_bundled_deployment_art(tmp_path)
     (tmp_path / DEPLOYMENT_ART["city"]).write_bytes(b"not a JPEG")
     with pytest.raises(RuntimeError, match="deployment_city.jpg"):
+        check_bundled_deployment_art(tmp_path)
+    copy2(ROOT / DEPLOYMENT_ART["city"], tmp_path / DEPLOYMENT_ART["city"])
+    (tmp_path / DEBRIEF_SAFEHOUSE).unlink()
+    with pytest.raises(RuntimeError, match="debrief_safehouse.jpg"):
         check_bundled_deployment_art(tmp_path)
 
 
