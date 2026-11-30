@@ -28,6 +28,8 @@ def test_retreat_debrief_shows_recorded_partial_objective_progress():
 
     summary = build_battle_debrief_summary(state, False, _mission(), [])
 
+    state.latest_mission_debrief["external_combat"]["objective_total"] = 4
+    assert build_battle_debrief_summary(state, False, _mission(), [])["objective_result"] == "Objective incomplete (2/4)"
     assert summary["outcome"] == "retreat"
     assert summary["objective_result"] == "Objective incomplete · progress 2"
     assert "Mission funds: ₦+0" in summary["rewards"]

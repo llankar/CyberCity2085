@@ -701,7 +701,7 @@ func run() -> void:
 	seed(42)
 	mission._resolve_enemy_turn()
 	assert(sink.outcome == "victory" and mission.battle_ended, "a fatal reaction resolves the mission immediately")
-	assert(sink.result_data.objective_completed and sink.result_data.objective_progress >= 1,
+	assert(sink.result_data.objective_completed and sink.result_data.objective_progress == sink.result_data.objective_total,
 		"Elimination victory reports completed objective progress in the mission result")
 	assert(mission.enemy_units[0].hp == 0 and mission.turn_side == "ended")
 	mission.battle_ended = false

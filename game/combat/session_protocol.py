@@ -113,6 +113,8 @@ def validate_result(result, record, session_id):
     integer(result.get('enemies_killed'),'enemies_killed',0,spawned)
     if 'objective_progress' in result:
         integer(result['objective_progress'], 'objective_progress', 0, 100000)
+    if 'objective_total' in result:
+        integer(result['objective_total'], 'objective_total', 1, 100000)
     if 'objective_completed' in result and type(result['objective_completed']) is not bool:
         raise ValueError('objective_completed must be a boolean')
     if 'heavy_strike_used' in result and type(result['heavy_strike_used']) is not bool:

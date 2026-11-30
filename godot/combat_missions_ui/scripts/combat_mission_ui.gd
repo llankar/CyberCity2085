@@ -2474,9 +2474,15 @@ func _is_cell_occupied(cell: Vector2i, exclude_player: int, exclude_enemy: int) 
 			return true
 	return false
 
+func _objective_total() -> int:
+	if objective.get("type") == "defend":
+		return int(objective.get("defend_turns_required", 4))
+	return int(objective.get("progress_needed", 1))
+
+
 func _complete_mission() -> void:
 	objective_completed = true
-	objective_progress = maxi(objective_progress, int(objective.get("progress_needed", 1)))
+	objective_progress = _objective_total()
 	turn_side   = "ended"
 	status_line = "Relay destroyed. Mission complete." if objective.has("hold_until_turn") else "Mission complete."
 	_log_event("── MISSION COMPLETE ──")
@@ -2521,6 +2527,7 @@ func _end_combat(outcome: String, failure_message: String = "") -> void:
 		"enemies_spawned_total":enemy_units.size(),
 		"objective_completed":objective_completed,
 		"objective_progress":objective_progress,
+		"objective_total": _objective_total(),
 		"turn_number":    turn_number,
 		"casualties":     casualties,
 		"enemies_killed": enemies_killed,
