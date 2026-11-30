@@ -11,6 +11,7 @@ def build_return_snapshot(context,survivors,units,victory):
         char=unit.character
         if char is None:continue
         rows.append(dict(character=char.to_dict(),health=unit.health,
+            kia=char not in context.game_state.characters,
             extraction_max_hp=getattr(unit,'extraction_max_hp',char.stats.max_hp),
             pre_level=getattr(char,'_pre_battle_level',char.stats.level),
             pre_stress=getattr(char,'_pre_battle_stress',char.stress),
@@ -32,6 +33,8 @@ def resume_return(state,mission,session_id):
         char._pre_battle_level=row['pre_level'];char._pre_battle_stress=row['pre_stress'];char._mission_xp_gained=row['xp']
         unit=Unit((0,0),stats=char.stats,character=char,health=row['health']);unit.extraction_max_hp=row['extraction_max_hp'];unit.external_metrics=True
         unit.debrief_stress_delta = row['character'].get('stress', char.stress) - row['pre_stress']
+        unit.debrief_injuries = list(row['character'].get('injuries', []))
+        unit.debrief_kia = row.get('kia', name not in current)
         for key,value in row['metrics'].items():
             if value is not None:setattr(unit,'_'+key,value)
         units.append(unit)

@@ -1789,3 +1789,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Individual 3D actors: improve texture readability at combat zoom and extend animation coverage across humanoids, enemy robots, powered armour and vehicles. The 233 staged GLBs already have embedded colour textures.
 
 - [x] Preserve the recorded mission stress delta when replaying a resolved debrief.
+
+- [x] Keep mission injuries and casualty status stable when reopening a resolved debrief.

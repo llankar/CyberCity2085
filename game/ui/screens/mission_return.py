@@ -40,10 +40,10 @@ def show_mission_debrief(self, victory, surviving_participants, all_player_units
             damage_taken=getattr(unit, "_damage_taken", None if getattr(unit,"external_metrics",False) else 0),
             actions_used=getattr(unit, "_actions_used", None if getattr(unit,"external_metrics",False) else 0),
             kills=getattr(unit, "_kills", None if getattr(unit,"external_metrics",False) else 0),
-            kia=(unit.character not in self.game_state.characters),
+            kia=getattr(unit, "debrief_kia", unit.character not in self.game_state.characters),
             stress_delta=getattr(unit, "debrief_stress_delta", unit.character.stress - old_stress),
             xp_gained=getattr(unit.character, "_mission_xp_gained", 0),
-            injuries=list(getattr(unit.character, "injuries", [])),
+            injuries=list(getattr(unit, "debrief_injuries", unit.character.injuries)),
             hp_remaining=unit.health,max_hp_at_extraction=getattr(unit,"extraction_max_hp",None),
             objective_contribution=getattr(unit, "_objective_contribution", 0),
         ))
