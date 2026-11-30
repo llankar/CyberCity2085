@@ -1785,3 +1785,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - STRATEGIC-NARRATIVE-INTEGRATION - IN_PROGRESS. Tactical world-map briefings now use the existing breakdown forecast to name affected assigned agents and show projected stress before launch. The confirmation prompt reuses the same forecast. World-map and briefing gate: 20 passed. Next: inspect how changes to the assigned squad affect pending risk confirmation.
 
 - STRATEGIC-NARRATIVE-INTEGRATION - IN_PROGRESS. The breakdown confirmation is bound to the mission, assigned operatives and displayed forecast. A changed squad or changed forecast prompts again; opening squad preparation or changing selection clears the pending confirmation. World-map and briefing gate: 21 passed including a direct roster swap between launch clicks. Next: audit the deployment record for narrative readiness attribution.
+
+- [ ] Individual 3D actors: improve texture readability at combat zoom and extend animation coverage across humanoids, enemy robots, powered armour and vehicles. The 233 staged GLBs already have embedded colour textures.
