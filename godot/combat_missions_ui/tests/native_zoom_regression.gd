@@ -32,8 +32,9 @@ func run() -> void:
 	var passed := true
 	combat.player_units.append({"position": Vector2i(8, 10), "hp": 1})
 	combat._frame_squad()
-	if not is_equal_approx(combat._camera.zoom.x * 2.0, combat._close_zoom()):
-		push_error("Default native 3D zoom must frame 32 px movement markers")
+	var tile_width: float = absf(field.cell_to_world(Vector2i.RIGHT).x - field.cell_to_world(Vector2i.ZERO).x) * combat._camera.zoom.x * 2.0
+	if absf(tile_width - 69.0) > 1.0:
+		push_error("Default native 3D zoom must match the 69 px reference tile width")
 		passed = false
 	for turn in range(4):
 		for step in range(25):
