@@ -75,6 +75,8 @@ def test_playable_armor_fire_has_a_right_arm_channel(model_id):
 
 @pytest.mark.parametrize("output", [
     "samurai-heavy-shoulder-fit",
+    "corporate-elite-robot-rigs/enemy_corp_37_robot_elite/fire",
+    "corporate-elite-robot-rigs/enemy_corp_samurai_robot_elite/fire",
     "corporate-grunt-robot-rigs/enemy_corp_37_robot_grunt/fire",
     "corporate-grunt-robot-rigs/enemy_corp_samurai_robot_grunt/fire",
     "corporate-heavy-robot-rigs/enemy_corp_37_robot_heavy/fire",

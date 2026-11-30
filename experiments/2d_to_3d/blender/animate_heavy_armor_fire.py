@@ -154,6 +154,8 @@ def bind_playable_weapon(rig, profile):
 # (frame, right arm, left arm, torso, helmet), with the right arm
 # carrying the painted weapon on both playable variants.
 FIRE_POSES = {
+    "samurai_robot_elite": ((1, 0, 0, 0, 0), (6, 3, 5, -6, 4), (8, 3, 5, 8, -5),
+                            (12, 2, 3, 1, -1), (20, 0, 0, 0, 0)),
     "corp37_robot_grunt": ((1, 0, 0, 0, 0), (5, 15, 3, -2, 1), (7, 21, 4, 4, -2),
                            (10, 15, 3, 0, 1), (18, 0, 0, 0, 0)),
     "samurai_robot_grunt": ((1, 0, 0, 0, 0), (5, 14, 8, -3, 1), (7, 20, 8, 4, -2),

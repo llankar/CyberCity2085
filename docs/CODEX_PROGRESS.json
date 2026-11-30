@@ -21,6 +21,7 @@
       "files": ["experiments/2d_to_3d/generate_actor_catalogue.py", "experiments/2d_to_3d/test_actor_catalogue_textures.py"],
       "tests": ["All 233 experimental GLBs have embedded colour textures. Ten staged models contain clips. Rigged Holo Hacker review renders are still in trial."],
       "evidence": ["E:/CyberCity2085-3d-lab/current-catalogue/actors_3d/individual", "E:/CyberCity2085-3d-lab/generated/actor_catalogue/agent_diverse_08_holo_hacker/neutral_rig_textured/equipment_holster_review"],
+      "corporate_elite_robots": "Both elites staged with distinct painted models and six clips. Native Convoy Crossing routing and eleven GLB checks passed.",
       "corporate_grunt_robots": "Both infantry robots staged with six clips. Nine GLB checks and native Convoy Crossing passed. Samurai aiming readability remains open.",
       "corporate_heavy_robots": "Staged distinct Corp 37 and Samurai heavy robots, each with six clips. Native action routing and seven GLB tests passed.",
       "samurai_heavy_armor": "Staged five skinned clips and preserved its embedded paint. Native Convoy Crossing movement and action routing plus five GLB checks passed. Six-clip enemy GLB staged after wrist and sleeve weighting fixes. Pauldron weights corrected and sampled firing pose visually reviewed at combat scale.",

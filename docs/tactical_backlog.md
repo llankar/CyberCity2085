@@ -1885,3 +1885,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Stabilize Samurai heavy pauldron plates and inspect the sampled firing pose at combat scale.
 - [x] Stage both textured corporate heavy robots with individual firing and movement clips.
 - [x] Stage both corporate infantry robots with their distinct paints and six native clips.
+- [x] Stage both textured corporate elite robots with six clips each.
