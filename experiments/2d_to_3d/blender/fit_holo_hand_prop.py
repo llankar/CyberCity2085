@@ -1,10 +1,46 @@
 ﻿"""Fit a separate fictional pistol prop to the Holo Hacker's right hand."""
 import argparse
+from math import radians
 from pathlib import Path
 import sys
 
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Matrix, Quaternion, Vector
+
+
+def close_shooting_hand(rig, strip, scene):
+    """Add finger flexion to the shot without editing the PSI or idle clips."""
+    bones = rig.pose.bones
+    samples = {}
+    for frame in range(round(strip.frame_start), round(strip.frame_end) + 1):
+        scene.frame_set(frame)
+        hand = bones["hand_r"]
+        across = (bones["index_01_r"].head - bones["pinky_01_r"].head).normalized()
+        forward = (bones["middle_01_r"].head - hand.head).normalized()
+        palm_normal = forward.cross(across).normalized()
+        # The right thumb establishes the flexion side of the palm.
+        if palm_normal.dot(bones["thumb_02_r"].head - hand.head) < 0:
+            palm_normal.negate()
+        axis = forward.cross(palm_normal).normalized()
+        rotations = {}
+        for finger in ("middle", "ring", "pinky"):
+            for segment, angle in enumerate((25, 35, 22), start=1):
+                bone = bones[f"{finger}_{segment:02d}_r"]
+                local_axis = bone.matrix.to_quaternion().inverted() @ axis
+                rotations[bone.name] = bone.rotation_quaternion @ Quaternion(local_axis, radians(angle))
+        samples[frame] = rotations
+
+    track = rig.animation_data.nla_tracks["Shoot"]
+    track.mute = True
+    rig.animation_data.action = strip.action
+    rig.animation_data.action_slot = strip.action_slot
+    for frame, rotations in samples.items():
+        for name, rotation in rotations.items():
+            bone = bones[name]
+            bone.rotation_quaternion = rotation
+            bone.keyframe_insert("rotation_quaternion", frame=frame)
+    rig.animation_data.action = None
+    track.mute = False
 
 
 def main():
@@ -18,6 +54,7 @@ def main():
         track.mute = track.name != "Shoot"
     strip = tracks["Shoot"].strips[0]
     scene = bpy.context.scene
+    close_shooting_hand(rig, strip, scene)
     scene.frame_set(round((strip.frame_start + strip.frame_end) / 2))
 
     hand_bone = rig.pose.bones["hand_r"]
