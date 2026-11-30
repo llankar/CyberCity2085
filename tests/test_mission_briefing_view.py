@@ -238,3 +238,15 @@ def test_regional_briefings_explain_their_distinct_sequential_objectives():
         lines = briefing_lines(state, mission, build_mission_briefing_facts(state, mission))["objective"]
         assert lines[0] == mission.objective_text
         assert verb in lines[1] and "3 stages" in lines[1] and "1 AP" in lines[1]
+
+def test_archive_command_briefing_explains_identification_and_victory_condition():
+    from game.mission_generation import _regional_missions
+    from game.ui.components.briefing_content import briefing_lines
+
+    state = GameState()
+    mission = next(item for item in _regional_missions("Chrome Warrens") if item.id == "samurai_intercept")
+    facts = build_mission_briefing_facts(state, mission)
+    lines = briefing_lines(state, mission, facts)["objective"]
+    assert facts["risk_level"] == 4
+    assert lines[0] == mission.objective_text
+    assert "identifies the priority target" in lines[1] and "escorts remain" in lines[1]

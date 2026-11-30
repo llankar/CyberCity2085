@@ -56,6 +56,11 @@ def briefing_lines(gs, mission, facts):
             "In Godot combat, a contested terminal can reroute the download through a field proxy. "
             "Starting the reroute costs 1 AP and adds one objective step."
         )
+    elif mission.objective_type == "assassination":
+        objective.append(
+            "Advance under cover until the squad identifies the priority target. "
+            "Neutralizing that target completes the mission, even while escorts remain."
+        )
     elif mission.objective_type == "sabotage_window":
         objective.append("Arm the charge for 1 AP, then survive the enemy counterpush.")
     elif mission.objective_type in {"civilian_rescue", "recon_scan"}:
