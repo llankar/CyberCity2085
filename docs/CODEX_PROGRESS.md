@@ -1,6 +1,6 @@
 # CODEX — registre persistant
 
-**CHANTIER GLOBAL INCOMPLET**
+**Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
 - ENEMY-OCCUPIED-ROUTES — DONE. Reprise du correctif Windows mis de côté pendant le lot 3D. Les ennemis contournent les alliés au cours des poursuites et des percées. La recherche avance vers le centre même si la destination est bloquée. Le brouillard de guerre continue de limiter les informations utilisées pour planifier. Sept tests ciblés réussis pour la vision, les trajets et le confinement. Suite : différencier les choix tactiques des factions.
 
@@ -4079,3 +4079,22 @@ Le nombre de tâches DONE et les critères ouverts sont calculés dans [le bilan
 - WINDOWS-CANDIDATE-1E008E1E - IN_PROGRESS. The cleaned production setup compiled and the manifest verified all eight archives (13346764279 bytes). Installer: E:/CyberCity2085-builds/cybercity-build-f8fd1da0a149414eb12b7fae1a003962/dist/installer. Manifest: E:/CyberCity2085-builds/verify-1e008e1e-isolated/production-installer-sha256.csv. The queued isolated compiler is active. Next: read ISOLATED_INSTALL_PASS and the installed smoke report.
 
 - WINDOWS-CANDIDATE-1E008E1E - DONE. ISOLATED_INSTALL_PASS confirms installer execution, the installed launcher and Godot, save round-trip, absence of the inventory source sheets and matching retained artwork and combat script hashes. The smoke lists 122 indexed maps. Evidence: E:/CyberCity2085-builds/verify-1e008e1e-isolated/installed-smoke.json and verify.stdout.log. Only documentation changed after this build.
+
+### Audit de livraison Windows 1e008e1e
+
+| Critère actif | Preuve |
+| --- | --- |
+| Asset Bay et pertes | Instantané des équipements déployés, récupération avec survivant, perte en cas d'échec total et préservation de la réserve et des recherches. Tests d'équipement, de récupération et de R&D ciblés. |
+| Véhicules et infrastructures | Tests d'achat, de persistance et d'effets réels du Medevac, de la frappe et des améliorations passives. |
+| IA | Tests des doctrines, de la couverture, de la coordination, du brouillard et des déplacements face aux objectifs. |
+| Profondeur tactique | Scénarios de classes et de soutien, coût en PA, soins, PSI et ciblage du Phantom. Six scénarios régionaux Godot, dont celui en armure pilotée. |
+| Diversité des missions | Objectifs distincts, progression partielle, renforts et conséquences vérifiés par la résolution partagée et les scénarios régionaux natifs. |
+| Stratégie | Tests des crises, directives, ressources, factions, recherche et conséquences régionales. |
+| Narration émergente | Souvenirs tactiques, sauvetages, réputation, liens, décès et épilogues vérifiés par les tests de résolution et de finale. |
+| Contenu narratif | Objectifs des 15 missions conservés dans le smoke, scénario isolé de reprise après échec et tests de finale. Parcours intégral exclu par le GOAL. |
+| Interfaces | Tests anglais et accessibilité, vérifications ciblées des briefings et captures Arcade du menu, du déploiement, du débrief et de la finale. Manette et transition acceptées par le propriétaire. |
+| Audio | Routage, transfert de musique et parité des fichiers livrés vérifiés. Son accepté par le propriétaire. |
+| Fiabilité | Sauvegarde/chargement, reprise tactique, rejet des données corrompues, résolution atomique et protection contre le rejeu couverts par les tests ciblés. |
+| Windows | Installateur de production et huit empreintes disponibles. Exécution de l'installation isolée sur contenu équivalent, lancement, sauvegarde et ressources ciblées vérifiés. Les raccourcis et la désinstallation de production n'ont pas fait l'objet d'un test indépendant. |
+
+Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de cartes 3D et 21 modèles d'acteurs sélectionnés. Les tests isolés ne revalident pas le chargement natif ou le rendu artistique de la totalité du catalogue, déjà hors périmètre actif. Aucun test de campagne complète ni nouvelle validation artistique globale. Aucune action obligatoire restante dans le périmètre actif.

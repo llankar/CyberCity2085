@@ -1,31 +1,27 @@
 {
   "schema_version": 1,
-  "global_status": "IN_PROGRESS",
+  "global_status": "DONE",
   "expected_maps": 122,
   "baseline": "47d593beda195d9dcdb2930a3fd7e7aa24c91fbd",
   "working_branch": "main",
-  "active_batch": [
-    "WINDOWS-CANDIDATE-1E008E1E"
-  ],
+  "active_batch": [],
   "active_scope": {
     "owner_closed_except_concrete_regressions": ["maps", "illustrations", "animations", "atlases", "calibration", "Combat Visual 2.4/2.5", "Hangar", "Operative Dossier", "general economy", "Arcade/Godot integration"],
     "historical_actions_are_archived": true,
-    "next_action": "Verify the isolated installation of 1e008e1e and its retained runtime artwork."
+    "next_action": "No remaining work in the active Windows release scope."
   },
   "tasks": [
     {
       "id": "WINDOWS-CANDIDATE-1E008E1E",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "tests": [
-        "23 focused packaging and artwork tests passed. Frozen launcher, Godot startup and save round-trip passed."
+        "23 focused packaging and artwork tests passed. Frozen and installed launcher smoke passed with bundled Godot and save round-trip. Installed asset exclusions and hashes passed."
       ],
       "evidence": [
         "E:/CyberCity2085-builds/windows-1e008e1e.log",
         "E:/CyberCity2085-builds/verify-1e008e1e-isolated/production-installer-sha256.csv"
       ],
-      "remaining": [
-        "Read the installed smoke report and verify exclusion of the inventory source sheets."
-      ]
+      "remaining": []
     },
     {
       "id": "TACTICAL-RELEASE-ACCEPTANCE",
