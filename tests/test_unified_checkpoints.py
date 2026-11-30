@@ -37,6 +37,11 @@ def test_after_checkpoint_replays_debrief_without_reapplying_result(tmp_path, ou
     assert context._victory == (outcome == 'victory')
     assert units[0].health == 7
     assert units[0].extraction_max_hp == result['agents'][0]['max_hp']
+    original_delta = units[0].character.stress - units[0].character._pre_battle_stress
+    units[0].character.stress += 1
+    _, _, replayed_units = resume_return(restored, mission, sid)
+    assert replayed_units[0].debrief_stress_delta == original_delta
+    assert replayed_units[0].character.stress - replayed_units[0].character._pre_battle_stress == original_delta + 1
     assert units[0].external_metrics and not hasattr(units[0], '_kills')
     assert restored.available_funds == state.available_funds
     complete_return(restored, sid)

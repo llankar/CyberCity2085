@@ -1787,3 +1787,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - STRATEGIC-NARRATIVE-INTEGRATION - IN_PROGRESS. The breakdown confirmation is bound to the mission, assigned operatives and displayed forecast. A changed squad or changed forecast prompts again; opening squad preparation or changing selection clears the pending confirmation. World-map and briefing gate: 21 passed including a direct roster swap between launch clicks. Next: audit the deployment record for narrative readiness attribution.
 
 - [ ] Individual 3D actors: improve texture readability at combat zoom and extend animation coverage across humanoids, enemy robots, powered armour and vehicles. The 233 staged GLBs already have embedded colour textures.
+
+- [x] Preserve the recorded mission stress delta when replaying a resolved debrief.

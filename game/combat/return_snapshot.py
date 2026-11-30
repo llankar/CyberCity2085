@@ -31,6 +31,7 @@ def resume_return(state,mission,session_id):
         name=row['character']['name'];char=current.get(name) or Character.from_dict(row['character'])
         char._pre_battle_level=row['pre_level'];char._pre_battle_stress=row['pre_stress'];char._mission_xp_gained=row['xp']
         unit=Unit((0,0),stats=char.stats,character=char,health=row['health']);unit.extraction_max_hp=row['extraction_max_hp'];unit.external_metrics=True
+        unit.debrief_stress_delta = row['character'].get('stress', char.stress) - row['pre_stress']
         for key,value in row['metrics'].items():
             if value is not None:setattr(unit,'_'+key,value)
         units.append(unit)
