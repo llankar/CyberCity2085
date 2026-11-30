@@ -30,9 +30,10 @@ def resolve_godot_result(game_state,mission,result,session_id):
     units=[]
     moments=[]
     identities = agent_result_identities(record['expected_agents'])
+    renames = record.get('agent_renames', getattr(shadow, '_loaded_agent_renames', {}))
     for row in result['agents']:
         name = identities[row['name']]
-        name = getattr(shadow, '_loaded_agent_renames', {}).get(name, name)
+        name = renames.get(name, name)
         if name not in characters:
             raise ValueError('Deployed agent no longer exists')
         character = characters[name]
@@ -52,15 +53,19 @@ def resolve_godot_result(game_state,mission,result,session_id):
         if row['id'] not in assets:raise ValueError('Deployed support no longer exists')
         asset=assets[row['id']]
         units.append(Unit((0,0),stats=asset.combat_stats(),spec_ops_asset=asset,health=row['hp']))
-    renames = getattr(shadow, '_loaded_agent_renames', {})
     objective_contributions = {
         renames.get(identities[row['name']], identities[row['name']]): row['objective_contribution']
         for row in result['agents'] if row.get('objective_contribution', 0) > 0
     }
+    equipment_snapshot = deepcopy(record.get('equipment_snapshot'))
+    if equipment_snapshot is not None:
+        for deployment in equipment_snapshot:
+            name = deployment['agent_name']
+            deployment['agent_name'] = renames.get(name, name)
     context=SimpleNamespace(game_state=shadow,mission=deepcopy(mission),player_units=units,
         defeated_player_units=[],enemy_units=[],initial_enemy_count=result['initial_enemy_count'],
         triggered_complication=None,window=None,
-        equipment_snapshot=deepcopy(record.get('equipment_snapshot')),
+        equipment_snapshot=equipment_snapshot,
         deployment_upgrades=record.get('deployment_upgrades', shadow.vehicle_upgrade_ids),
         combat_state=SimpleNamespace(mission=mission, logs=[], tactical_flags={
             'agent_moments': moments,

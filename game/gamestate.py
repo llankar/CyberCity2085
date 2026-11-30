@@ -947,6 +947,15 @@ class GameState:
 
         if renamed:
             gs._loaded_agent_renames = renamed
+            for record in gs.combat_sessions.values():
+                if record.get("status") != "pending":
+                    continue
+                aliases = record.setdefault("agent_renames", {})
+                for agent in record.get("expected_agents", []):
+                    name = agent["name"]
+                    current_name = aliases.get(name, name)
+                    if current_name in renamed:
+                        aliases[name] = renamed[current_name]
             gs.selected_agent_names = [
                 renamed.get(name, name)
                 for name in data.get("selected_agent_names", gs.selected_agent_names)

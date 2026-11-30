@@ -46,16 +46,23 @@ def create_session(game_state, mission, handoff_path):
     for previous in game_state.combat_sessions.values():
         if previous.get('status')=='pending':previous['status']='superseded'
     from .equipment_recovery import snapshot_deployed_equipment
-    equipment_snapshot = snapshot_deployed_equipment(
-        game_state.characters, [entry['name'] for entry in payload['squad']]
-    )
+    source_id = resume['source_session_id'] if resume is not None else None
+    source_record = previous_sessions.get(source_id, {})
+    agent_renames = dict(source_record.get('agent_renames', {}))
+    equipment_snapshot = source_record.get('equipment_snapshot')
+    if equipment_snapshot is None:
+        equipment_snapshot = snapshot_deployed_equipment(
+            game_state.characters, [agent_renames.get(entry['name'], entry['name']) for entry in payload['squad']]
+        )
     game_state.combat_sessions[session_id]=dict(mission_id=mission.id,status='pending',
         session=session,superseded_sessions=superseded,expected_agents=payload['squad'],expected_support=payload['support_assets'],
         deployment_upgrades=list(payload.get('combat_ui', {}).get('deployment_upgrades', [])),
         mission=mission.to_dict(),equipment_snapshot=equipment_snapshot,
         checkpoints={phase:str((directory/('campaign_'+phase+'.json')).resolve()) for phase in ['before','after']})
-    if resume is not None:
-        game_state.combat_sessions[session_id]['resumed_from_session']=resume['source_session_id']
+    record = game_state.combat_sessions[session_id]
+    record['agent_renames'] = agent_renames
+    if source_id is not None:
+        record['resumed_from_session'] = source_id
     try:
         from .checkpoints import write_campaign_checkpoint
         write_campaign_checkpoint(game_state,session_id,'before')

@@ -65,6 +65,26 @@ def test_reopened_debrief_keeps_starver_alert_without_restarting_countdown(tmp_p
     assert sum(entry.startswith("Starver bite:") for entry in agent.history) == 1
 
 
+def test_pending_deployment_keeps_legacy_agent_alias_after_resave(tmp_path):
+    state, mission, session, result = scenario(tmp_path, armed=True)
+    sid = session["session_id"]
+    record = state.combat_sessions[sid]
+    state.characters[0].name = " Vera "
+    record["expected_agents"][0]["name"] = " Vera "
+    record["equipment_snapshot"][0]["agent_name"] = " Vera "
+    result["agents"][0]["name"] = " Vera "
+    path = tmp_path / "legacy.json"
+    state.save(str(path))
+
+    migrated = type(state).load(str(path))
+    assert migrated.characters[0].name != " Vera "
+    migrated.save(str(path))
+    restored = type(state).load(str(path))
+    result["outcome"] = "retreat"
+    resolve_godot_result(restored, mission, result, sid)
+    assert restored.latest_mission_debrief["equipment_recovery"]["casualties"] == 0
+
+
 def test_disk_failure_before_commit_preserves_live_campaign(tmp_path):
     state, mission, session, result = scenario(tmp_path)
     before = copy.deepcopy(state.__dict__)
