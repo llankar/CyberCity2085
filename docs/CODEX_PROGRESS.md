@@ -3563,3 +3563,5 @@ Le nombre de tâches DONE et les critères ouverts sont calculés dans [le bilan
 - WINDOWS-CANDIDATE-C8EAABB4 - IN_PROGRESS. The frozen launcher passed startup, save roundtrip and bundled Godot startup. Its embedded world map module includes the Squad Ops route. Inno is compiling; isolated install, installed smoke and hashes are queued. Evidence: E:/CyberCity2085-builds/consolidated-c8eaabb4.log. Next: collect the installed checks.
 
 - ENGLISH-UI-01 - IN_PROGRESS. Reviewed the native Mission World Map capture at 1280x720. The mission briefing, risk, duration, funds and all three footer buttons are readable, with additional briefing text reachable by scrolling as exercised by the driver. Evidence: E:/CyberCity2085-3d-lab/tmp/world-map-native-navigation/world-map-1280x720.png. The broader release audit still requires the installed c8eaabb4 smoke.
+
+- WINDOWS-CANDIDATE-C8EAABB4 - DONE for isolated delivery. The installer returned success, the installed smoke passed, and the launcher matched staging by SHA-256. Evidence: E:/CyberCity2085-builds/verify-c8eaabb4. Next: reconcile English UI acceptance and the global scope against the verified build.

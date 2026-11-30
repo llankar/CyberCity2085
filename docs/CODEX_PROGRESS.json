@@ -5,8 +5,7 @@
   "baseline": "47d593beda195d9dcdb2930a3fd7e7aa24c91fbd",
   "working_branch": "main",
   "active_batch": [
-    "ENGLISH-UI-01",
-    "WINDOWS-CANDIDATE-C8EAABB4"
+    "ENGLISH-UI-01"
   ],
   "active_scope": {
     "owner_closed_except_concrete_regressions": ["maps", "illustrations", "animations", "atlases", "calibration", "Combat Visual 2.4/2.5", "Hangar", "Operative Dossier", "general economy", "Arcade/Godot integration"],
@@ -17,11 +16,12 @@
     {
       "id": "WINDOWS-CANDIDATE-C8EAABB4",
       "title": "Verify the Windows installer with the Prepare Squad navigation fix",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "files": ["game/ui/screens/world_map_view.py", "tools/check_world_map_visual.py"],
       "tests": ["Native source QA passed at three resolutions using the real Squad Ops and Headquarters destinations. Frozen startup, save roundtrip and bundled Godot startup passed. The embedded world map module contains the new room route."],
       "evidence": ["E:/CyberCity2085-builds/consolidated-c8eaabb4.log", "E:/CyberCity2085-3d-lab/tmp/world-map-native-navigation"],
-      "remaining": ["Confirm isolated installation, installed startup and installer checksums."]
+      "installed_checks": ["Isolated setup and installed smoke passed. The launcher matches staging by SHA-256. Installer checksums are recorded in E:/CyberCity2085-builds/verify-c8eaabb4/sha256.csv."],
+      "remaining": []
     },
     {
       "id": "WINDOWS-CANDIDATE-81B6DC7F",
