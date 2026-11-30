@@ -7,6 +7,23 @@ import struct
 import pytest
 
 
+def test_coverage_distinguishes_local_models_from_exact_production_exports():
+    from portable_catalogue import LAB, actor_coverage, portable_actor_exports
+
+    index = LAB / "generated/actor_catalogue/review-catalogue.json"
+    if not index.is_file():
+        pytest.skip("Experimental actor catalogue is not installed")
+    expected = json.loads(index.read_text(encoding="utf-8"))
+    exports = portable_actor_exports()
+    coverage = actor_coverage(expected, exports)
+    assert set(coverage) == set(expected)
+    assert {row["production_export"] for row in coverage.values() if row["production_export"]} == {
+        key for key in exports if key.startswith("individual/")
+    }
+    assert all(row["local_model"] and row["embedded_images"] for row in coverage.values())
+    assert any(row["local_model"] and row["production_export"] is None for row in coverage.values())
+
+
 def test_individual_actor_catalogue_has_embedded_colour_textures():
     lab = Path("E:/CyberCity2085-3d-lab")
     staged = lab / "current-catalogue/actors_3d/individual"

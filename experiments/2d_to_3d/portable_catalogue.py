@@ -3,9 +3,12 @@ import argparse
 import json
 from pathlib import Path
 import shutil
+import struct
 from tempfile import TemporaryDirectory
 
 from catalogue_test_assets import GODOT, catalogue_environment
+
+LAB = Path("E:/CyberCity2085-3d-lab")
 
 ACTOR_EXPORTS = {
     "agent": "support167/human.glb",
@@ -50,13 +53,38 @@ def portable_catalogue():
 
 
 def portable_actor_exports():
-    root = Path("E:/CyberCity2085-3d-lab/generated/phase2")
+    root = LAB / "generated/phase2"
     individual = root.parents[1] / "current-catalogue/actors_3d/individual"
     return {
         **{f"{kind}.glb": (root / source).resolve(strict=True) for kind, source in ACTOR_EXPORTS.items()},
         **{f"individual/{key}.glb": (individual / f"{key}.glb").resolve(strict=True)
            for key in RELEASE_ACTOR_IDS},
     }
+
+
+def actor_coverage(expected_ids, exports):
+    """List exact production coverage separately from local model availability."""
+    local = LAB / "current-catalogue/actors_3d/individual"
+    coverage = {}
+    for key in sorted(expected_ids):
+        destination = f"individual/{key}.glb"
+        released = destination in exports
+        path = exports.get(destination, local / f"{key}.glb")
+        model = {}
+        if path.is_file():
+            with path.open("rb") as stream:
+                magic, version, size, length, chunk = struct.unpack("<4s4I", stream.read(20))
+                if (magic, version, size, chunk) != (b"glTF", 2, path.stat().st_size, 0x4E4F534A):
+                    raise ValueError(f"Invalid actor GLB: {path}")
+                model = json.loads(stream.read(length))
+        coverage[key] = {
+            "production_export": destination if released else None,
+            "local_model": bool(model),
+            "embedded_images": sum("bufferView" in image for image in model.get("images", [])),
+            "skins": len(model.get("skins", [])),
+            "clips": sorted(clip.get("name", "") for clip in model.get("animations", [])),
+        }
+    return coverage
 
 
 def stage_portable_catalogue(output, maps, assets):
@@ -86,6 +114,7 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--stage", type=Path, help="New output directory on E:")
     mode.add_argument("--check", action="store_true", help="Check staging inputs without copying assets")
+    mode.add_argument("--coverage", action="store_true", help="Print map and exact actor coverage as JSON")
     args = parser.parse_args()
     maps, assets = portable_catalogue()
     if args.stage:
@@ -93,5 +122,9 @@ if __name__ == "__main__":
     elif args.check:
         actors = portable_actor_exports()
         print(f"Found {len(maps)} map IDs, {len(assets)} map files and {len(actors)} actor exports.")
+    elif args.coverage:
+        index = LAB / "generated/actor_catalogue/review-catalogue.json"
+        expected = json.loads(index.read_text(encoding="utf-8"))
+        print(json.dumps({"maps": maps, "actors": actor_coverage(expected, portable_actor_exports())}, indent=2))
     else:
         print(json.dumps(maps, indent=2))

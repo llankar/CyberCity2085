@@ -1929,3 +1929,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-PHASE-BANNER-PLACEMENT - Keep turn announcements outside central combat sightlines.
 
 - [x] 3D-TANK-RUNNING-GEAR - Animate twelve road wheels by ground distance while retaining independent turret recoil.
+
+- [x] 3D-EXACT-RELEASE-COVERAGE - Regenerate exact actor coverage per ID from production staging inputs and distinguish it from local assets.
