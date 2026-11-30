@@ -1,0 +1,75 @@
+﻿"""Retarget one authored spell clip to the fitted Holo Hacker rig."""
+import argparse
+import math
+from pathlib import Path
+import sys
+
+import bpy
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    args.output.mkdir(parents=True, exist_ok=True)
+    target = bpy.data.objects["HoloHackerRigTrial"]
+    source = bpy.data.objects["Armature"]
+    source_action = bpy.data.actions["Spell_Simple_Shoot"]
+    source.animation_data.action = source_action
+    if source_action.slots:
+        source.animation_data.action_slot = source_action.slots[0]
+
+    animation = target.animation_data
+    for track in animation.nla_tracks:
+        track.mute = True
+    cast = bpy.data.actions.new("PsiCast")
+    animation.action = cast
+    ordered_bones = sorted(target.pose.bones, key=lambda bone: len(bone.parent_recursive))
+    first, last = source_action.frame_range
+    steps = max(1, round(last - first))
+    previous = {}
+    for frame in range(steps + 1):
+        sample = first + (last - first) * frame / steps
+        bpy.context.scene.frame_set(math.floor(sample), subframe=sample % 1)
+        poses = {}
+        for bone in ordered_bones:
+            rest = bone.bone.matrix_local
+            authored = source.pose.bones[bone.name]
+            desired = authored.matrix.to_quaternion().to_matrix().to_4x4()
+            parent_args = {}
+            head_transform = rest
+            if bone.parent:
+                parent_rest = bone.parent.bone.matrix_local
+                parent_pose = poses[bone.parent.name]
+                head_transform = parent_pose @ parent_rest.inverted() @ rest
+                parent_args = {"parent_matrix": parent_pose, "parent_matrix_local": parent_rest}
+            desired.translation = head_transform @ authored.location
+            poses[bone.name] = desired
+            bone.rotation_mode = "QUATERNION"
+            bone.matrix_basis = bone.bone.convert_local_to_pose(desired, rest, invert=True, **parent_args)
+            if bone.name in previous:
+                bone.rotation_quaternion.make_compatible(previous[bone.name])
+            previous[bone.name] = bone.rotation_quaternion.copy()
+            bone.keyframe_insert("location", frame=frame)
+            bone.keyframe_insert("rotation_quaternion", frame=frame)
+
+    cast.use_fake_user = True
+    animation.action = None
+    track = animation.nla_tracks.new()
+    track.name = cast.name
+    track.strips.new(cast.name, 0, cast)
+    track.mute = True
+    for obj in bpy.context.scene.objects:
+        obj.select_set(obj == target or obj in target.children_recursive)
+    bpy.context.view_layer.objects.active = target
+    bpy.ops.file.pack_all()
+    bpy.ops.wm.save_as_mainfile(filepath=str(args.output / "human.blend"))
+    bpy.ops.export_scene.gltf(
+        filepath=str(args.output / "human.glb"), export_format="GLB",
+        use_selection=True, export_animations=True, export_animation_mode="NLA_TRACKS",
+        export_force_sampling=True, export_frame_range=False,
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -21,6 +21,8 @@ def main():
         and all(action in obj.animation_data.nla_tracks for action in actions)
     )
     tracks = rig.animation_data.nla_tracks
+    if "PsiCast" in tracks:
+        actions += ("PsiCast",)
     for track in tracks:
         track.mute = True
 
@@ -54,6 +56,14 @@ def main():
             scene.render.resolution_percentage = 100
             scene.render.filepath = str(args.output / f"{action}-{resolution}.png")
             bpy.ops.render.render(write_still=True)
+        if action == "PsiCast":
+            camera.location.x *= -1
+            camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
+            for percent in (25, 75):
+                frame = strip.frame_start + (strip.frame_end - strip.frame_start) * percent / 100
+                scene.frame_set(round(frame))
+                scene.render.filepath = str(args.output / f"{action}-phase{percent}-96.png")
+                bpy.ops.render.render(write_still=True)
         track.mute = True
 
 
