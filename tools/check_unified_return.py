@@ -279,6 +279,12 @@ def main(argv=None):
                         assert resolve_godot_result(loaded,mission,actual,bridge.launch_result.session_id) is None
                         assert loaded.available_funds==after
                         assert state.latest_mission_debrief and state.latest_agent_aftermath is not None
+                        if args.real_mission and args.objective == "safe_extraction" and outcome == "victory":
+                            external = loaded.latest_mission_debrief["external_combat"]
+                            assert external["objective_completed"] is True
+                            assert external["objective_progress"] == external["objective_total"] == 2
+                            confirmed = loaded.combat_sessions[bridge.launch_result.session_id]["confirmed_result"]
+                            assert sum(agent.get("objective_contribution", 0) for agent in confirmed["agents"]) == 2
                         results.append(dict(outcome=outcome,native_godot=True,real_mission=args.real_mission,first_frame_seconds=round(first_frame_seconds,3) if first_frame_seconds is not None else None,readiness_seconds=round(readiness_seconds,3) if readiness_seconds is not None else None,mission_play_seconds=round(mission_play_seconds,3) if mission_play_seconds is not None else None,results_waited_for_confirmation=True,debrief_before_promotions=True,promotions=promoted,reward_replay_blocked=True,save_reload_verified=True,return_ack_recovered=args.interrupt_after_resolution,tactical_resume_phase=args.interrupt_phase,source_process_superseded=args.keep_source_alive,requested_viewport=[args.width,args.height],actual_viewport=list(actual_viewport),readiness_verified=ready_at is not None,audio_ownership_verified=True,crash_recovery=args.crash_recovery,debrief_recovery=args.resume_debrief,native_windows_run=sys.platform=='win32',windows_graphics_verified=False))
                     finally:
                         if process.poll() is None:process.terminate();process.wait(timeout=5)
