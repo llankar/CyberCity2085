@@ -5,23 +5,23 @@
   "baseline": "47d593beda195d9dcdb2930a3fd7e7aa24c91fbd",
   "working_branch": "main",
   "active_batch": [
-    "ENGLISH-UI-01",
-    "WINDOWS-CANDIDATE-C97E8F8B"
+    "ENGLISH-UI-01"
   ],
   "active_scope": {
     "owner_closed_except_concrete_regressions": ["maps", "illustrations", "animations", "atlases", "calibration", "Combat Visual 2.4/2.5", "Hangar", "Operative Dossier", "general economy", "Arcade/Godot integration"],
     "historical_actions_are_archived": true,
-    "next_action": "Verify the isolated installation and launcher for c97e8f8b, which includes the latest finale changes, then reconcile remaining active acceptance."
+    "next_action": "Reconcile the remaining English UI and gameplay acceptance against the verified c97e8f8b Windows delivery."
   },
   "tasks": [
     {
       "id": "WINDOWS-CANDIDATE-C97E8F8B",
       "title": "Verify the Windows installer containing the finale updates",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "files": ["tools/build_windows.ps1", "installer/CyberCity2085.iss"],
       "tests": ["23 focused finale and English tests passed. The frozen launcher reported 122 map records, save roundtrip and bundled Godot startup.", "The embedded Python archive contains the new finale button label and the operative recovery epilogue text."],
       "evidence": ["E:/CyberCity2085-builds/consolidated-c97e8f8b.log", "E:/CyberCity2085-builds/cybercity-build-ffce07445f3d45178c4951984f8fba51/dist/packaged-smoke.json"],
-      "remaining": ["Wait for Inno completion, then verify isolated setup, installed startup and installer hashes."]
+      "installed_checks": ["Isolated setup and installed smoke exited successfully. The setup version identifies c97e8f8b. The installed launcher hash matches the frozen launcher, and all eight installer files have SHA-256 entries."],
+      "remaining": []
     },
     {
       "id": "WINDOWS-CANDIDATE-8BC75C35",
