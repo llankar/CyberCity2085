@@ -212,3 +212,21 @@ def test_containment_reserve_takes_one_stationary_shot_at_visible_contact():
         assert attack.call_count == int(not closed_lane)
         assert reserve.position == (320, 256)
         assert reserve.action_points == 0
+
+def test_defend_breacher_uses_open_corner_when_axial_entries_are_blocked():
+    a, _, enemy = squad()
+    a.position = (320, 192)
+    enemy.position = (384, 224)
+    enemy.enemy_theme = "corp_37"
+    enemy.attack_range = 1
+    objective = BattleObjective("defend", a.position, "Hold relay")
+    state = CombatState(None, [a], [enemy], objective=objective)
+    cover = [CoverNode(x, y, "high", False) for x, y in ((9, 6), (11, 6), (10, 5), (10, 7))]
+    engine = CombatEngine(state, cover_nodes=cover)
+
+    engine.start_player_turn()
+    assert engine.enemy_intents()[0].action == "BREACH"
+    result = engine.start_enemy_turn()
+
+    assert enemy.position == (352, 224)
+    assert result.ended

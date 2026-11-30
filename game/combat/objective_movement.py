@@ -17,7 +17,11 @@ def objective_route_step(enemy, objective, can_enter, *, width=1280, height=720)
         goals = [(x, y) for x in range(0, width, 32)
                  if center_x is None or abs(x - center_x) <= half_width]
     else:
-        goals = [objective.position, *neighbors(objective.position)]
+        if objective.kind == "defend":
+            ox, oy = objective.position
+            goals = [(ox + dx, oy + dy) for dx in (-32, 0, 32) for dy in (-32, 0, 32)]
+        else:
+            goals = [objective.position, *neighbors(objective.position)]
         if enemy.position in goals:
             return (0, 0)
     goals = sorted((cell for cell in goals if bounded(cell, width, height) and can_enter(*cell)),
