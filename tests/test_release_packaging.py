@@ -163,9 +163,10 @@ def test_release_assets_include_cyberware_atlas_directory():
 
     assets = ROOT / "assets"
     packaged = dict(runtime_asset_data(assets))
-    assert str(assets / "ui") in packaged
-    assert packaged[str(assets / "ui")] == "assets/ui"
+    assert packaged[str(assets / "ui/cyberware")] == "assets/ui/cyberware"
     assert (assets / "ui/cyberware/cyberware_atlas_v2.png").stat().st_size > 0
+    assert packaged[str(assets / "ui/inventory/armor.png")] == "assets/ui/inventory"
+    assert all("source_sheets" not in Path(source).parts for source in packaged)
 
 
 def test_arcade_version_data_is_a_file_in_the_package():

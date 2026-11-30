@@ -21,7 +21,7 @@ def test_deployment_art_matches_mission_and_is_packaged(environment, title, vari
     mission = SimpleNamespace(battle_environment=environment, title=title)
     path = Path(deployment_art_path(mission))
     assert path.name == f"deployment_{variant}.jpg"
-    assert ("assets/ui", "assets/ui") in {
+    assert ("assets/ui/backgrounds", "assets/ui/backgrounds") in {
         (Path(source).as_posix(), destination)
         for source, destination in runtime_asset_data(Path("assets"))
     }

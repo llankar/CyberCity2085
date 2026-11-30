@@ -31,6 +31,16 @@ def runtime_asset_data(directory: Path):
                 and not child.name.startswith("pytest-cache-files-")
                 and child.suffix.lower() not in {".md", ".ps1", ".py", ".gitkeep"}
             )
+        elif path.name == "ui" and (path / "inventory" / "source_sheets").is_dir():
+            for child in sorted(path.iterdir()):
+                if child.name == "inventory":
+                    entries.extend(
+                        (str(item), f"assets/ui/inventory/{item.name}" if item.is_dir() else "assets/ui/inventory")
+                        for item in sorted(child.iterdir())
+                        if item.name != "source_sheets"
+                    )
+                else:
+                    entries.append((str(child), f"assets/ui/{child.name}" if child.is_dir() else "assets/ui"))
         else:
             entries.append((str(path), f"assets/{path.name}" if path.is_dir() else "assets"))
     return entries
