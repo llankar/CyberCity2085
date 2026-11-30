@@ -1,0 +1,51 @@
+extends SceneTree
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func run() -> void:
+	var args := OS.get_cmdline_user_args()
+	if args.size() != 2:
+		push_error("Expected map GLB and actor directory")
+		quit(1)
+		return
+	OS.set_environment("CYBERCITY_3D_INDIVIDUAL_MODELS", "1")
+	var battlefield = load("res://scripts/visual_battlefield.gd").new()
+	root.add_child(battlefield)
+	if not battlefield.load_environment_model(args[0]):
+		quit(1)
+		return
+	battlefield._actor_root = args[1]
+	battlefield._u_axis = Vector2(400, 140)
+	battlefield._v_axis = Vector2(-280, 98)
+	var token = load("res://scripts/unit_visual.gd").new()
+	token.visual_key = "vehicle_terrestrial_civil_07_cargo_hauler"
+	root.add_child(token)
+	token.model_action = "move"
+	var tokens := {"v1": token}
+	battlefield.sync_environment_actors(tokens, "v1")
+	var actor: Node3D = battlefield._actor_models.v1.model
+	var player := actor.get_meta("animation_player") as AnimationPlayer
+	var radius := float(actor.get_meta("wheel_radius", 0.0))
+	var passed := radius > 0.0 and not player.is_playing()
+	var wheel := actor.find_child("CargoWheel_*", true, false) as Node3D
+	var initial_wheel := wheel.transform
+	var start := actor.position
+	token.position += Vector2(1, .35)
+	battlefield.sync_environment_actors(tokens, "v1")
+	var length := player.get_animation("Wheel_Roll").length
+	var expected := fposmod(start.distance_to(actor.position) * length / (TAU * maxf(radius, .001)), length)
+	passed = passed and expected > 0.0 and is_equal_approx(player.current_animation_position, expected)
+	passed = passed and not wheel.basis.is_equal_approx(initial_wheel.basis)
+	passed = passed and wheel.position.is_equal_approx(initial_wheel.origin)
+	passed = passed and (actor.basis.x.normalized()).dot((actor.position - start).normalized()) > .99
+	battlefield.sync_environment_actors(tokens, "v1")
+	passed = passed and is_equal_approx(player.current_animation_position, expected)
+	token.position += Vector2(1, .35)
+	token.model_action = "idle"
+	token.model_action_sequence += 1
+	battlefield.sync_environment_actors(tokens, "v1")
+	passed = passed and not player.is_playing()
+	passed = passed and is_equal_approx(player.current_animation_position, fposmod(expected * 2, length))
+	print("Cargo wheel distance: ", "PASS" if passed else "FAIL", " radius=", radius, " phase=", player.current_animation_position)
+	quit(0 if passed else 1)

@@ -1869,3 +1869,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Stage a textured courier quadcopter with four mounted animated rotors in the experimental catalogue.
 
 - [x] Stage the cargo hauler with six textured wheels animated on Move.
+- [x] Tie the cargo hauler's wheel animation to actual map distance and stop it at idle. Native regression passed.
+- [ ] Review that motion at combat scale, then extend articulation to the other ground vehicles.

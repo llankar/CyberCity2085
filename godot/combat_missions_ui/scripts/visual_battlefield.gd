@@ -348,17 +348,24 @@ func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 		var target := Vector3(uv.x * GRID_COLS - GRID_COLS * .5, 0,
 			uv.y * GRID_ROWS - GRID_ROWS * .5)
 		var motion := target - actor.position
-		if motion.length_squared() > .0001 and actor.has_meta("placed"):
-			actor.rotation.y = atan2(motion.x, motion.z)
+		var wheel_radius := float(actor.get_meta("wheel_radius", 0.0))
+		var facing_offset := -PI * 0.5 if wheel_radius > 0.0 else 0.0
+		var already_placed := bool(actor.get_meta("placed", false))
+		if motion.length_squared() > .0001 and already_placed:
+			actor.rotation.y = atan2(motion.x, motion.z) + facing_offset
 		actor.position = target
 		actor.set_meta("placed", true)
 		actor.visible = token.visible and (int(token.unit_data.get("hp", 1)) > 0 or token.model_action == "death")
+		if wheel_radius > 0.0 and token.model_action != "move" and actor.get_meta("last_action", "") == "move":
+			_sync_wheel_roll(actor, motion.length(), wheel_radius)
 		if actor.get_meta("action_sequence", -1) != token.model_action_sequence:
 			actor.set_meta("action_sequence", token.model_action_sequence)
 			var direction := inverse.basis_xform(Vector2(token.model_action_direction))
 			if direction.length_squared() > .000001:
-				actor.rotation.y = atan2(direction.x * GRID_COLS, direction.y * GRID_ROWS)
+				actor.rotation.y = atan2(direction.x * GRID_COLS, direction.y * GRID_ROWS) + facing_offset
 			_update_actor_clip(actor, token.model_action, true)
+		if wheel_radius > 0.0 and token.model_action == "move":
+			_sync_wheel_roll(actor, motion.length() if already_placed else 0.0, wheel_radius)
 	if not _actor_models.is_empty():
 		_environment_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	var active: Node3D = _actor_models.get(active_key, {}).get("model")
@@ -414,9 +421,22 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		actor.set_meta("holstered_equipment", body.find_children("EquipmentHolstered_*", "Node3D", true, false))
 		var player := players[0] as AnimationPlayer
 		actor.set_meta("animation_player", player)
+		var wheel := body.find_child("CargoWheel_*", true, false) as MeshInstance3D
+		if wheel != null and player.has_animation("Wheel_Roll"):
+			actor.set_meta("wheel_radius", wheel.get_aabb().size.y * 0.5)
 		player.animation_finished.connect(_on_actor_clip_finished.bind(actor))
 		_update_actor_clip(actor, "idle")
 	return actor
+
+
+func _sync_wheel_roll(actor: Node3D, distance: float, radius: float) -> void:
+	var player := actor.get_meta("animation_player") as AnimationPlayer
+	var length := player.get_animation("Wheel_Roll").length
+	var phase := float(actor.get_meta("wheel_phase", 0.0))
+	phase = fposmod(phase + distance / (TAU * radius) * length, length)
+	player.pause()
+	player.seek(phase, true)
+	actor.set_meta("wheel_phase", phase)
 
 
 func _load_actor_scene(asset_key: String) -> PackedScene:
