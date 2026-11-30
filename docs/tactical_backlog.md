@@ -1919,3 +1919,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-GROUND-VEHICLE-FALLBACK - Retain the correct sprite until the matching ground-vehicle GLB can load, including combat vehicles.
 
 - [ ] 3D-ARMORED-VEHICLES - Review the eight-wheel APC at tactical scale and animate the tank turret and tracked chassis.
+
+- [x] 3D-TANK-FACING - Align the native tank barrel with the combat target direction and retain the recoil and wheel regressions.

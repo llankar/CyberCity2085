@@ -358,7 +358,7 @@ func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 			uv.y * GRID_ROWS - GRID_ROWS * .5)
 		var motion := target - actor.position
 		var wheel_radius := float(actor.get_meta("wheel_radius", 0.0))
-		var facing_offset := -PI * 0.5 if wheel_radius > 0.0 else 0.0
+		var facing_offset := float(actor.get_meta("facing_offset", 0.0))
 		var already_placed := bool(actor.get_meta("placed", false))
 		if motion.length_squared() > .0001 and already_placed:
 			actor.rotation.y = atan2(motion.x, motion.z) + facing_offset
@@ -426,6 +426,8 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 	var body := scene.instantiate() as Node3D
 	_environment_view.add_child(actor)
 	actor.add_child(body)
+	if body.find_child("TankHull", true, false) != null:
+		actor.set_meta("facing_offset", -PI * 0.5)
 	var players := body.find_children("*", "AnimationPlayer", true, false)
 	if not players.is_empty():
 		actor.set_meta("drawn_equipment", body.find_children("EquipmentDrawn_*", "Node3D", true, false))
@@ -437,6 +439,7 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 			wheel = body.find_child("CargoWheel_*", true, false) as MeshInstance3D
 		if wheel != null and player.has_animation("Wheel_Roll"):
 			actor.set_meta("wheel_radius", wheel.get_aabb().size.y * 0.5)
+			actor.set_meta("facing_offset", -PI * 0.5)
 		player.animation_finished.connect(_on_actor_clip_finished.bind(actor))
 		_update_actor_clip(actor, "idle")
 	return actor

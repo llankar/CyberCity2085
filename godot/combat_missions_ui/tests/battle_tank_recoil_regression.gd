@@ -15,16 +15,27 @@ func run() -> void:
 	var field = load("res://scripts/visual_battlefield.gd").new()
 	field._actor_root = args[0]
 	field._environment_view = SubViewport.new()
+	field._environment_view.add_child(Camera3D.new())
 	field.add_child(field._environment_view)
 	root.add_child(field)
-	var actor: Node3D = field._instantiate_actor_model("", "vehicle_terrestrial_military_01_battle_tank")
+	field._u_axis = Vector2(400, 140)
+	field._v_axis = Vector2(-280, 98)
+	var token = load("res://scripts/unit_visual.gd").new()
+	token.visual_key = "vehicle_terrestrial_military_01_battle_tank"
+	token.unit_data = {"role": "vehicle", "hp": 30}
+	root.add_child(token)
+	var tokens := {"e0": token}
+	field.sync_environment_actors(tokens, "e0")
+	var actor: Node3D = field._actor_models.e0.model
 	assert(actor != null and actor.has_meta("animation_player"))
 	var player := actor.get_meta("animation_player") as AnimationPlayer
 	var hull := actor.find_child("TankHull", true, false) as Node3D
 	var turret := actor.find_child("TankTurret", true, false) as Node3D
 	assert(hull != null and turret != null)
 	var hull_transform := hull.transform
-	field._update_actor_clip(actor, "fire", true)
+	token.play_action("fire", token.position + field._v_axis)
+	field.sync_environment_actors(tokens, "e0")
+	assert(actor.basis.x.normalized().dot(Vector3.BACK) > 0.99, "Tank barrel aims along the target direction")
 	assert(player.current_animation == "Shoot")
 	player.seek(0.0, true)
 	var rest := turret.position
@@ -33,5 +44,6 @@ func run() -> void:
 	player.advance(1.0)
 	assert(turret.position.is_equal_approx(rest) and hull.transform.is_equal_approx(hull_transform))
 	field.free()
+	token.free()
 	print("BATTLE_TANK_RECOIL_PASS")
 	quit()
