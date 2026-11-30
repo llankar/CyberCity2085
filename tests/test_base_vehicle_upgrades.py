@@ -8,7 +8,7 @@ from game.combat.session_protocol import create_session
 from game.combat_system import create_player_units
 from game.combat_actions import available_combat_actions
 from game.management.equipment import default_equipment_catalog, equipment_purchase_price
-from game.mission_system import launch_selected_mission
+from game.mission_system import deployment_duration_days, launch_selected_mission
 from game.mission_templates import MissionTemplate
 from game.ui.screens.mission_briefing_view import build_mission_briefing_facts
 from game.ui.screens.battle_debrief_view import build_consequence_summary_lines
@@ -60,6 +60,11 @@ def test_vector_engines_shorten_launched_mission_and_boost_both_combat_clients()
     state.mission_board_version = 2
     launched = launch_selected_mission(state)
     assert launched.duration_days == 2
+    assert deployment_duration_days(state, mission) == launched.duration_days
+    assert mission.duration_days == 3
+    assert build_mission_briefing_facts(state, launched)["duration_days"] == 2
+    mission.duration_days = 1
+    assert deployment_duration_days(state, mission) == 1
     bonuses = state.deployment_combat_bonuses()
     unit = create_player_units([agent], deployment_bonuses=bonuses)[0]
     baseline = create_player_units([agent])[0]
@@ -101,6 +106,7 @@ def test_signal_array_reveals_real_hostile_estimate_in_briefing():
         intel_call = presenter.scroll_text.call_args
         assert intel_call.args[0] == "intel"
         assert intel_call.args[2][0] == facts["hostile_estimate"]
+        assert f"MISSION DURATION // {mission.duration_days}d" in intel_call.args[2]
 
 
 @pytest.mark.parametrize("has_center", [False, True])

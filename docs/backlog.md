@@ -951,3 +951,4 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] SIGNAL-ARRAY-WORLD-MAP - Show upgraded hostile intelligence before choosing a mission.
 - [x] EQUIPMENT-RECOVERY-LEGACY-NAMES - Preserve a renamed survivor and equipped inventory on legacy mission return.
 - [x] LEGACY-DEPLOYMENT-ALIAS-PERSISTENCE - Retain pending session identity and equipment after resaving a migrated campaign.
+- [x] VECTOR-ENGINES-DURATION-PREVIEW - Show the actual tactical mission duration before and after deployment.

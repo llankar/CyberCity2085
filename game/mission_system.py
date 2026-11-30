@@ -73,6 +73,12 @@ def clone_selected_mission(game_state: GameState) -> MissionTemplate:
     return MissionTemplate.from_dict(selected_mission(game_state).to_dict())
 
 
+def deployment_duration_days(game_state: GameState, mission: MissionTemplate) -> int:
+    """Preview the calendar duration of a mission template before launch."""
+    discount = int(game_state.has_vehicle_upgrade("vector_engines"))
+    return max(1, int(mission.duration_days) - discount)
+
+
 def launch_selected_mission(game_state: GameState) -> MissionTemplate:
     """Set the active mission and apply launch pressure."""
     selected = selected_mission(game_state)
@@ -83,8 +89,7 @@ def launch_selected_mission(game_state: GameState) -> MissionTemplate:
         raise ValueError(f"Mission unavailable: {selected.title}")
     mission = MissionTemplate.from_dict(selected.to_dict())
     mission.enemy_theme = mission_enemy_theme(mission)
-    if game_state.has_vehicle_upgrade("vector_engines"):
-        mission.duration_days = max(1, mission.duration_days - 1)
+    mission.duration_days = deployment_duration_days(game_state, selected)
     game_state.active_mission = mission
     game_state.apply_active_mission_pressure()
     return mission

@@ -15,6 +15,7 @@ from game.deployment import (
     selected_deployable_agents,
 )
 from game.management.base_upgrades import signal_array_hostile_estimate
+from game.mission_system import deployment_duration_days
 from game.missions.flow import (
     ensure_mission_templates,
     launch_selected_mission as _launch_mission,
@@ -598,8 +599,10 @@ class MissionWorldMapView(GameView):
         try:
             paragraph(mission.title.upper(), 21, (244, 246, 250), 12, True)
             paragraph("SITE // " + site, 11, color, 16, True)
+            days = mission.duration_days if narrative else deployment_duration_days(self.game_state, mission)
+            duration = f"{days} DAY" + ("S" if days != 1 else "")
             paragraph(
-                f"RISK {mission.risk_level}   /   {mission.duration_days} DAYS   /   ₦{mission.fund_reward:,}",
+                f"RISK {mission.risk_level}   /   {duration}   /   ₦{mission.fund_reward:,}",
                 12,
                 color,
                 18,

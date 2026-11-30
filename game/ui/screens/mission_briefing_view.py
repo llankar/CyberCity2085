@@ -133,6 +133,7 @@ def build_mission_briefing_facts(
         "target_faction": mission.target_faction,
         "district": mission.district,
         "risk_level": mission.risk_level,
+        "duration_days": max(1, int(mission.duration_days)),
         "expected_stress_band": expected_stress_band(agents, mission),
         "emotional_impact": _emotional_impact_text(mission),
         "complications": [

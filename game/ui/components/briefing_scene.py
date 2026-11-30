@@ -68,6 +68,7 @@ def draw_scene(p, r):
     theme = str(p.mission.enemy_theme).replace("_", " ").upper()
     intel = [
         p.facts["hostile_estimate"],
+        f"MISSION DURATION // {p.facts['duration_days']}d",
         p.tr("enemy", name=theme),
         p.tr("pressure", value=pressure_label(p.mission.district_pressure)),
         p.tr("inspect_map"),
