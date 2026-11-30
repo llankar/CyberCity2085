@@ -84,6 +84,12 @@ def test_signal_array_reveals_real_hostile_estimate_in_briefing():
     assert limited["mission_intel_level"] == 0 and "Limited" in limited["hostile_estimate"]
     assert informed["mission_intel_level"] == 1
     assert informed["hostile_estimate"] == "6 hostiles // Starvers doctrine"
+    from game.ui.screens.world_map_view import signal_array_hostile_estimate
+
+    assert signal_array_hostile_estimate(GameState(), mission) is None
+    assert signal_array_hostile_estimate(
+        GameState(base_upgrade_ids=["signal_array"]), mission
+    ) == informed["hostile_estimate"]
     assert "Enemies 6" not in build_mission_board_lines([mission], 0)[0]
     for facts in (limited, informed):
         presenter = Mock(u=1, mission=mission, facts=facts, lines={"objective": []}, regions={})

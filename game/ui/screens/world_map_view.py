@@ -14,6 +14,7 @@ from game.deployment import (
     sanitize_selected_agent_names,
     selected_deployable_agents,
 )
+from game.management.base_upgrades import signal_array_hostile_estimate
 from game.missions.flow import (
     ensure_mission_templates,
     launch_selected_mission as _launch_mission,
@@ -627,6 +628,8 @@ class MissionWorldMapView(GameView):
                 )
                 tactical = build_tactical_briefing(mission, selected)
                 paragraph("HOSTILES // " + tactical.enemy_label, 13, color, 10, True)
+                if estimate := signal_array_hostile_estimate(self.game_state, mission):
+                    paragraph("SIGNAL ARRAY // " + estimate, 12)
                 paragraph("DOCTRINE // " + tactical.doctrine, 12)
                 paragraph(
                     f"SQUAD // {tactical.squad_count} assigned · {tactical.armed_count} armed",

@@ -21,3 +21,12 @@ VEHICLE_UPGRADES = (
     BaseUpgrade("heavy_strike", "Heavy Strike Hardpoint", 22_000, "Provides one high-damage support strike per mission.", "1 HEAVY STRIKE"),
     BaseUpgrade("armored_cradle", "Armored Deployment Cradle", 14_000, "Protects the squad during a hostile insertion.", "DEPLOYMENT DEFENSE +2"),
 )
+
+
+
+def signal_array_hostile_estimate(game_state, mission) -> str | None:
+    """Return the initial hostile estimate available before tactical deployment."""
+    if not game_state.has_base_upgrade("signal_array"):
+        return None
+    count = max(0, int(getattr(mission, "starting_enemy_count", 0)))
+    return f"{count} hostiles // {mission.target_faction} doctrine"
