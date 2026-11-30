@@ -1,4 +1,5 @@
 import json
+import pytest
 
 from game.campaign.ending import evaluate_campaign_ending
 from game.campaign.service import record_story_mission_complete, tick_campaign
@@ -69,6 +70,35 @@ def test_finale_evaluation_uses_world_and_agent_history() -> None:
     assert ending.outcome_id == "human_coalition"
     assert any("P-77" in line for line in ending.world_lines)
     assert any("Iris" in line and "Warsaw witness" in line for line in ending.agent_epilogues)
+
+
+@pytest.mark.parametrize(
+    ("alive", "exposed", "siege", "expected"),
+    [
+        (False, True, True, "legacy_in_ashes"),
+        (True, False, True, "corporate_hegemony"),
+        (True, False, False, "guarded_survival"),
+        (True, True, False, "human_coalition"),
+    ],
+)
+def test_isolated_finale_outcome_is_preserved_in_the_saved_summary(
+    tmp_path, alive, exposed, siege, expected
+) -> None:
+    state = GameState(characters=[Character("Rook")] if alive else [])
+    for faction in state.factions:
+        faction.hostility_to_player = 0
+    if siege:
+        state.campaign.world.new_york_status = "siege"
+        state.campaign.world.hungry_tide_progress = 100
+    if exposed:
+        state.campaign.world.pharmacorp_secret = "exposed"
+        state.campaign.discovered_intel = [f"intel_{index}" for index in range(18)]
+    state.campaign.ending = evaluate_campaign_ending(state)
+    assert state.campaign.ending.outcome_id == expected
+
+    path = tmp_path / "ending.json"
+    state.save(path)
+    assert build_ending_summary(GameState.load(path)) == build_ending_summary(state)
 
 
 def test_finale_formats_a_stored_reputation_award() -> None:
