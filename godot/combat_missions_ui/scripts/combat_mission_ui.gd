@@ -458,7 +458,10 @@ func _sync_display() -> void:
 		tok.update_data(u)
 		tok.set_active(i == active_player_index and turn_side == "player")
 		tok.has_overwatch = i in overwatch_indices
-		tok.has_defend    = i in defend_indices
+		if visual_mode:
+			tok.sync_defend_pose(i in defend_indices)
+		else:
+			tok.has_defend = i in defend_indices
 		tok.set_targeted(false)
 		tok.visible = int(u.get("hp", 0)) > 0 or (visual_mode and tok._death)
 	for j in range(enemy_units.size()):
@@ -1462,7 +1465,6 @@ func _execute_action(action_name: String) -> void:
 			defend_indices.append(active_player_index)
 			unit["defense"] = int(unit.get("defense", 4)) + 3
 			status_line = "%s braces: DEF +3." % _active_unit_name()
-			_visual_self_effect("cover")
 			CombatSignals.audio_event.emit("shield")
 		_log_event(status_line)
 		_sync_display()

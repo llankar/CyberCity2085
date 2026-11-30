@@ -52,10 +52,25 @@ func _initialize() -> void:
 	passed = passed and mission.player_units[0].ap == 2 and mission.player_units[1].stress == 0
 	mission._apply_psi_focus()
 	passed = passed and effects.bursts.size() == 2 and mission.player_units[0].ap == 2
+	var defender = load("res://scripts/unit_visual.gd").new()
+	defender.model_body_visible = false
+	defender.unit_data = {"hp": 10}
+	defender.sync_defend_pose(true)
+	passed = passed and defender.model_action == "cover"
+	var sequence: int = defender.model_action_sequence
+	defender.sync_defend_pose(true)
+	passed = passed and defender.model_action_sequence == sequence
+	defender.sync_defend_pose(false)
+	passed = passed and defender.model_action == "idle"
+	defender.sync_defend_pose(true)
+	defender.play_action("hit")
+	defender.sync_defend_pose(false)
+	passed = passed and defender.model_action == "hit"
+	defender.free()
 	mission.free()
 	medic.free()
 	patient.free()
 	calm.free()
 	downed.free()
-	print("First Aid and Psi Focus recipient effects: ", "PASS" if passed else "FAIL")
+	print("First Aid, Psi Focus and Defend visual feedback: ", "PASS" if passed else "FAIL")
 	quit(0 if passed else 1)

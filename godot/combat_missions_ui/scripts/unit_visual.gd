@@ -99,6 +99,17 @@ func play_action(action: String, toward: Vector2 = Vector2.ZERO) -> bool:
 	frame_index = 0
 	return true
 
+func sync_defend_pose(defending: bool) -> void:
+	if has_defend == defending:
+		return
+	has_defend = defending
+	if int(unit_data.get("hp", 0)) <= 0:
+		return
+	if defending:
+		play_action("cover")
+	elif (model_body_visible and clip == "cover") or (not model_body_visible and model_action == "cover"):
+		play_action("idle")
+
 func _process(delta: float) -> void:
 	_elapsed += delta
 	_pulse = sin(_elapsed * 3.0) * 0.5 + 0.5

@@ -339,6 +339,8 @@ func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 			if model == null:
 				continue
 			token.model_body_visible = false
+			if token.has_defend and int(token.unit_data.get("hp", 0)) > 0:
+				token.play_action("cover")
 			token.queue_redraw()
 			_actor_models[key] = {"token": token, "model": model}
 		var actor: Node3D = _actor_models[key].model
