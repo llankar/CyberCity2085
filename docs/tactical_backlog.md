@@ -1856,4 +1856,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] Fail early when the Windows 3D distribution is missing catalogue inputs.
 
-- [ ] Verify the completed d31da824 Windows installer and installed runtime after the frozen smoke.
+- [x] Verify the completed d31da824 Windows installer and installed runtime after the frozen smoke.
