@@ -408,10 +408,13 @@ def expire_events(game_state) -> list[ActiveEvent]:
     for active_event in game_state.active_events:
         if game_state.calendar.current_day > active_event.expires_day:
             expired.append(active_event)
-            apply_event_effects(game_state, active_event.template.consequences)
-            game_state.add_event(
-                f"Expired event: {active_event.title} fallout hits command."
-            )
+            affected_faction = apply_event_effects(game_state, active_event.template.consequences)
+            game_state.record_consequence(Consequence(
+                affected_district=game_state.district.name,
+                affected_faction=affected_faction,
+                severity=active_event.severity,
+                narrative_text=f"Expired event: {active_event.title} fallout hits command.",
+            ))
         else:
             remaining.append(active_event)
     game_state.active_events = remaining

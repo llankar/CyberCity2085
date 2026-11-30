@@ -95,6 +95,13 @@ class StrategicEventsTest(unittest.TestCase):
         self.assertEqual(game_state.active_events, [])
         self.assertEqual(game_state.district.unrest, starting_unrest + 9)
         self.assertTrue(any("Expired event" in entry for entry in game_state.event_log))
+        fallout = game_state.recent_consequences[-1]
+        self.assertEqual(fallout.affected_district, game_state.district.name)
+        self.assertEqual(fallout.severity, 2)
+        self.assertIn("Ignored Riot", fallout.narrative_text)
+        self.assertEqual(expire_events(game_state), [])
+        self.assertIs(game_state.recent_consequences[-1], fallout)
+        self.assertEqual(game_state.district.unrest, starting_unrest + 9)
 
     def test_crisis_closes_only_an_optional_inactive_route(self):
         from game.campaign.story_missions import STORY_MISSIONS_BY_ID
