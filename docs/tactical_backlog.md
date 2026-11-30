@@ -1915,3 +1915,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-ROTORCRAFT-RELEASE - Verify portable Godot model selection and role-appropriate rotor playback for the five newly selected individual rotorcraft.
 
 - [x] 3D-NATIVE-MAP-IMPORT - Verify native mesh import for all 122 production map IDs using the installed portable index.
+
+- [x] 3D-GROUND-VEHICLE-FALLBACK - Retain the correct sprite until the matching ground-vehicle GLB can load, including combat vehicles.

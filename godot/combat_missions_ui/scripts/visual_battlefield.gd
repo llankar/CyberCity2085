@@ -332,10 +332,17 @@ func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 		if not _actor_models.has(key):
 			var role := str(token.unit_data.get("role", "")).to_lower()
 			var asset_type := str(token.unit_data.get("asset_type", "")).to_lower()
-			var kind := "vehicle" if key.begins_with("v") else (
+			var visual_key := str(token.visual_key)
+			var kind := "vehicle" if key.begins_with("v") or role == "vehicle" else (
 				"robot" if role == "robot" or asset_type.ends_with("_robot") else
 				"enemy" if key.begins_with("e") else "agent")
-			var model := _instantiate_actor_model(kind, str(token.visual_key))
+			# The generic vehicle is a VTOL. Keep the tactical sprite visible
+			# for a ground vehicle until its exact model is available.
+			if visual_key.begins_with("vehicle_terrestrial_") or token.unit_data.get("vehicle_key", "") in [
+				"vehicle_enemy_corp_37", "vehicle_enemy_corp_samurai", "vehicle_enemy_raider",
+			]:
+				kind = ""
+			var model := _instantiate_actor_model(kind, visual_key)
 			if model == null:
 				continue
 			token.model_body_visible = false
@@ -411,7 +418,7 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		or FileAccess.file_exists(_actor_root.path_join("use_individual_models"))
 	if use_individual and visual_key.is_valid_identifier():
 		scene = _load_actor_scene("individual/" + visual_key)
-	if scene == null:
+	if scene == null and not kind.is_empty():
 		scene = _load_actor_scene(kind)
 	if scene == null:
 		return null

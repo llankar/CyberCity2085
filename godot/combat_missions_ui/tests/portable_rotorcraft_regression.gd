@@ -15,6 +15,7 @@ func run() -> void:
 	var field = load("res://scripts/visual_battlefield.gd").new()
 	field._actor_root = args[0]
 	field._environment_view = SubViewport.new()
+	field._environment_view.add_child(Camera3D.new())
 	field.add_child(field._environment_view)
 	root.add_child(field)
 	var passed := true
@@ -36,6 +37,15 @@ func run() -> void:
 			push_error("Rotor loop stopped: " + key)
 			passed = false
 		actor.free()
+	var tank = load("res://scripts/unit_visual.gd").new()
+	tank.visual_key = "vehicle_terrestrial_military_01_battle_tank"
+	tank.unit_data = {"role": "vehicle", "vehicle_key": "vehicle_enemy_corp_samurai"}
+	for token_key in ["v0", "e0"]:
+		field.sync_environment_actors({token_key: tank}, token_key)
+		if field._actor_models.has(token_key) or not tank.model_body_visible:
+			push_error("Missing tank model must retain its tactical sprite: " + token_key)
+			passed = false
+	tank.free()
 	field.free()
 	print("PORTABLE_ROTORCRAFT_PASS" if passed else "PORTABLE_ROTORCRAFT_FAIL")
 	quit(0 if passed else 1)
