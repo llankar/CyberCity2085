@@ -42,6 +42,21 @@ def main():
     albedo.pack()
     texture.image = albedo
 
+    # Confine the glow to the existing blue collar and garment details.
+    emission_pixels = np.ones_like(rgba)
+    emission_pixels[:, :3] = cyan * blue_trim[:, None]
+    emission = bpy.data.images.new("Holo Hacker emissive trim", *source.size)
+    emission.pixels.foreach_set(emission_pixels.ravel())
+    emission.update()
+    emission.filepath_raw = str(args.output / "emissive-trim.png")
+    emission.file_format = "PNG"
+    emission.save()
+    emission.pack()
+    emissive_texture = material.node_tree.nodes.new("ShaderNodeTexImage")
+    emissive_texture.image = emission
+    material.node_tree.links.new(emissive_texture.outputs["Color"], principled.inputs["Emission Color"])
+    principled.inputs["Emission Strength"].default_value = 1.5
+
     rig = bpy.data.objects["HoloHackerRigTrial"]
     for obj in bpy.context.scene.objects:
         obj.select_set(obj == rig or obj in rig.children_recursive)
