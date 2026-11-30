@@ -41,6 +41,7 @@ def test_forecast_exposes_money_pressure_readiness_and_event_urgency() -> None:
 def test_only_one_directive_can_be_applied_each_week() -> None:
     state = _funded_state()
 
+    previous_count = len(state.recent_consequences)
     first_ok, _ = apply_weekly_directive(state, "crew_recovery")
     second_ok, second_message = apply_weekly_directive(state, "civil_defense")
 
@@ -49,6 +50,8 @@ def test_only_one_directive_can_be_applied_each_week() -> None:
     assert "already set" in second_message
     assert state.characters[0].stress == 45
     assert state.characters[0].recovery_turns == 1
+    assert len(state.recent_consequences) == previous_count + 1
+    assert "BRING THEM HOME" in state.recent_consequences[-1].narrative_text
 
 
 def test_new_week_unlocks_a_new_directive_and_effects_are_visible() -> None:
@@ -69,7 +72,9 @@ def test_new_week_unlocks_a_new_directive_and_effects_are_visible() -> None:
 
 def test_weekly_directive_round_trips_in_save(tmp_path) -> None:
     state = _funded_state()
-    apply_weekly_directive(state, "black_intel")
+    state.district.media_heat = 97
+    ok, message = apply_weekly_directive(state, "black_intel")
+    assert ok
     path = tmp_path / "weekly-plan.json"
     state.save(str(path))
 
@@ -78,6 +83,11 @@ def test_weekly_directive_round_trips_in_save(tmp_path) -> None:
     assert loaded.weekly_directive_week == state.calendar.current_week
     assert loaded.weekly_directive_id == "black_intel"
     assert build_management_forecast(loaded).directive_locked is True
+    fallout = loaded.recent_consequences[-1]
+    assert fallout.affected_district == loaded.district.name
+    assert fallout.mechanical_effects == {"media_heat": 3}
+    assert fallout.narrative_text == message
+    assert loaded.event_log.count(message) == 1
 
 
 def test_old_save_without_weekly_fields_loads_unlocked(tmp_path) -> None:

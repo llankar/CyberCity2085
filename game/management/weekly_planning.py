@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from ..consequences import Consequence
 from .spec_ops_assets import maintenance_cost_for_assets
 from .economy import WEEKLY_DIRECTIVE_COSTS
 
@@ -123,6 +124,7 @@ def apply_weekly_directive(game_state: "GameState", directive_id: str) -> tuple[
         return False, f"{directive.title} requires ₦{directive.cost:,}."
 
     district = game_state.district
+    before_pressure = {key: getattr(district, key) for key in ("stability", "unrest", "media_heat")}
     if directive.id == "civil_defense":
         district.stability += 8
         district.unrest -= 6
@@ -142,5 +144,17 @@ def apply_weekly_directive(game_state: "GameState", directive_id: str) -> tuple[
     game_state.weekly_directive_week = week
     game_state.weekly_directive_id = directive.id
     message = f"Week {week} directive: {directive.title}. {directive.promise}"
-    game_state.add_event(message)
+    changes = {
+        key: getattr(district, key) - before for key, before in before_pressure.items()
+        if getattr(district, key) != before
+    }
+    if changes:
+        labels = {"stability": "stability", "unrest": "unrest", "media_heat": "media attention"}
+        detail = ", ".join(f"{labels[key]} {value:+}" for key, value in changes.items())
+        message += f" District changes: {detail}."
+    game_state.record_consequence(Consequence(
+        affected_district=district.name if changes else None,
+        narrative_text=message,
+        mechanical_effects=changes,
+    ))
     return True, message
