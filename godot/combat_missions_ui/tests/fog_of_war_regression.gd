@@ -2,12 +2,14 @@ extends SceneTree
 
 class ResultSink extends Control:
 	var outcome := ""
+	var result_data: Dictionary = {}
 
 	func show_banner(_side: String, _turn: int) -> void:
 		pass
 
-	func show_results(result: String, _data: Dictionary, _root: String, _pipe: String, _audio) -> void:
+	func show_results(result: String, data: Dictionary, _root: String, _pipe: String, _audio) -> void:
 		outcome = result
+		result_data = data
 
 class RouteSink extends RefCounted:
 	var points: Array[Vector2] = []
@@ -699,6 +701,8 @@ func run() -> void:
 	seed(42)
 	mission._resolve_enemy_turn()
 	assert(sink.outcome == "victory" and mission.battle_ended, "a fatal reaction resolves the mission immediately")
+	assert(sink.result_data.objective_completed and sink.result_data.objective_progress >= 1,
+		"Elimination victory reports completed objective progress in the mission result")
 	assert(mission.enemy_units[0].hp == 0 and mission.turn_side == "ended")
 	mission.battle_ended = false
 	mission.turn_side = "player"

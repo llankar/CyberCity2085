@@ -2475,6 +2475,8 @@ func _is_cell_occupied(cell: Vector2i, exclude_player: int, exclude_enemy: int) 
 	return false
 
 func _complete_mission() -> void:
+	objective_completed = true
+	objective_progress = maxi(objective_progress, int(objective.get("progress_needed", 1)))
 	turn_side   = "ended"
 	status_line = "Relay destroyed. Mission complete." if objective.has("hold_until_turn") else "Mission complete."
 	_log_event("── MISSION COMPLETE ──")
