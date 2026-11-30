@@ -124,6 +124,12 @@ def test_windows_build_creates_a_single_autonomous_installer_by_default():
     assert "AppId=CyberCity2085InstallerFixture" in fixture
     assert "Uninstallable=no" in fixture and "CreateUninstallRegKey=no" in fixture
     assert "#ifndef FixtureInstall\n[Icons]" in installer
+    production = installer.split("#ifdef FixtureInstall", 1)[1].split("#else", 1)[1].split("#endif", 1)[0]
+    assert "AppId={{B56C89A4-8247-4E95-86E0-D6929AA2848B}" in production
+    assert "Uninstallable=no" not in production
+    assert "CreateUninstallRegKey=no" not in production
+    assert 'UninstallDisplayIcon={app}\\CyberCity2085.exe' in installer
+    assert 'Name: "{group}\\CyberCity 2085"; Filename: "{app}\\CyberCity2085.exe"; WorkingDir: "{app}"' in installer
 
 
 def test_package_includes_atlases_and_map_art_without_authoring_sheets(tmp_path):
