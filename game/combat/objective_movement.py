@@ -1,5 +1,6 @@
 """Bounded objective approaches using the same legal-cell rules as movement."""
 
+from ..mission_objectives import defense_zone_cells
 from .pack_maneuvers import bounded, neighbors, route_step_to_any
 
 
@@ -18,8 +19,7 @@ def objective_route_step(enemy, objective, can_enter, *, width=1280, height=720)
                  if center_x is None or abs(x - center_x) <= half_width]
     else:
         if objective.kind == "defend":
-            ox, oy = objective.position
-            goals = [(ox + dx, oy + dy) for dx in (-32, 0, 32) for dy in (-32, 0, 32)]
+            goals = defense_zone_cells(objective.position)
         else:
             goals = [objective.position, *neighbors(objective.position)]
         if enemy.position in goals:

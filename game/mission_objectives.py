@@ -237,6 +237,12 @@ def interact_with_objective(
     return False, f"{objective.label} progress {objective.progress}/{objective.required_interactions}. Hold position."
 
 
+def defense_zone_cells(marker: tuple[int, int], grid_size: int = GRID_SIZE) -> set[tuple[int, int]]:
+    x, y = marker
+    offsets = (-grid_size, 0, grid_size)
+    return {(x + dx, y + dy) for dx in offsets for dy in offsets}
+
+
 def objective_failed_by_enemy_positions(
     enemy_positions: list[tuple[int, int]],
     objective: BattleObjective | None,

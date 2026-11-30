@@ -3,6 +3,8 @@
 from collections import deque
 from dataclasses import dataclass
 
+from ..mission_objectives import defense_zone_cells
+
 MAX_OPENING_MOVES = 3  # Two AP plus the Starver movement-only stride.
 CONTAINMENT_HALF_WIDTH = 96
 
@@ -16,8 +18,7 @@ def containment_breach_cells(region, breach_y, center_x, half_width=CONTAINMENT_
 
 def defense_approach_distances(region, objectives):
     """Best-case movement distance to any cell that would breach the defense."""
-    goals = {cell for cell in region
-             if any(max(abs(cell[0]-x), abs(cell[1]-y)) <= 32 for x, y in objectives)}
+    goals = {cell for objective in objectives for cell in defense_zone_cells(objective)} & region
     return approach_distances(region, goals)
 
 
