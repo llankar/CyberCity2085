@@ -125,7 +125,8 @@ class StrategicEventsTest(unittest.TestCase):
         self.assertEqual(state.unavailable_mission_ids, [optional[1].id])
         state.active_mission = None
         self.assertEqual(launch_selected_mission(state).id, story.id)
-        apply_event_effects(state, {"mission_availability": 1})
+        _, route_note = apply_event_effects(state, {"mission_availability": 1})
+        self.assertIn(optional[1].title, route_note)
         self.assertEqual(state.unavailable_mission_ids, [])
 
     def test_board_vote_applies_pressure_to_aegis(self):
@@ -201,6 +202,7 @@ class StrategicEventsTest(unittest.TestCase):
         self.assertEqual(recorded.affected_district, game_state.district.name)
         self.assertEqual(recorded.affected_faction, hostile_faction.name)
         self.assertEqual(recorded.narrative_text, game_state.event_log[-1])
+        self.assertIn("Route disrupted:", recorded.narrative_text)
         self.assertFalse(apply_event_choice(game_state, "event-choice", "refuse"))
         self.assertIs(game_state.recent_consequences[-1], recorded)
         self.assertEqual(game_state.active_events, [])

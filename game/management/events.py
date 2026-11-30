@@ -408,12 +408,12 @@ def expire_events(game_state) -> list[ActiveEvent]:
     for active_event in game_state.active_events:
         if game_state.calendar.current_day > active_event.expires_day:
             expired.append(active_event)
-            affected_faction = apply_event_effects(game_state, active_event.template.consequences)
+            affected_faction, route_note = apply_event_effects(game_state, active_event.template.consequences)
             game_state.record_consequence(Consequence(
                 affected_district=game_state.district.name,
                 affected_faction=affected_faction,
                 severity=active_event.severity,
-                narrative_text=f"Expired event: {active_event.title} fallout hits command.",
+                narrative_text=f"Expired event: {active_event.title} fallout hits command." + route_note,
             ))
         else:
             remaining.append(active_event)
@@ -433,7 +433,7 @@ def apply_event_choice(game_state, event_id: str, choice_key: str) -> bool:
             if cost > game_state.available_funds:
                 game_state.add_event(f"Event response unavailable: {choice.label} requires {cost:,} funds.")
                 return False
-            affected_faction = apply_event_effects(game_state, choice.effects)
+            affected_faction, route_note = apply_event_effects(game_state, choice.effects)
             from ..relationships.impact_tracker import record_relation_impact
 
             if choice.relation_impact == "high":
@@ -448,14 +448,14 @@ def apply_event_choice(game_state, event_id: str, choice_key: str) -> bool:
                 affected_district=game_state.district.name,
                 affected_faction=affected_faction,
                 severity=active_event.severity,
-                narrative_text=f"Event response: {active_event.title} -> {choice.label}.",
+                narrative_text=f"Event response: {active_event.title} -> {choice.label}." + route_note,
             ))
             return True
     return False
 
 
-def apply_event_effects(game_state, effects: dict[str, Any]) -> str | None:
-    """Apply the small set of strategic levers events are allowed to touch."""
+def apply_event_effects(game_state, effects: dict[str, Any]) -> tuple[str | None, str]:
+    """Apply event effects and return the affected faction and actual route change."""
     funds = int(effects.get("funds", 0))
     if funds > 0:
         game_state.add_funds(funds, "event_choice", "Strategic event windfall.")
@@ -491,11 +491,18 @@ def apply_event_effects(game_state, effects: dict[str, Any]) -> str | None:
             affected_faction = faction.name
 
     mission_delta = int(effects.get("mission_availability", 0))
+    route_note = ""
     if mission_delta < 0:
-        _lock_first_available_mission(game_state)
+        title = _lock_first_available_mission(game_state)
+        if title:
+            route_note = f" Route disrupted: {title}."
     elif mission_delta > 0:
+        restored = set(game_state.unavailable_mission_ids[:mission_delta])
         del game_state.unavailable_mission_ids[:mission_delta]
-    return affected_faction
+        titles = [mission.title for mission in game_state.mission_templates if mission.id in restored]
+        if titles:
+            route_note = f" Routes restored: {', '.join(titles)}."
+    return affected_faction, route_note
 
 
 def crisis_route_candidate(game_state):
@@ -510,7 +517,7 @@ def crisis_route_candidate(game_state):
     return None
 
 
-def _lock_first_available_mission(game_state) -> None:
+def _lock_first_available_mission(game_state) -> str | None:
     """Mark one mission unavailable without removing the template from saves."""
     from ..mission_system import ensure_mission_templates
 
@@ -518,4 +525,5 @@ def _lock_first_available_mission(game_state) -> None:
     mission = crisis_route_candidate(game_state)
     if mission is not None:
         game_state.unavailable_mission_ids.append(mission.id)
-        game_state.add_event(f"Route disrupted: {mission.title}.")
+        return mission.title
+    return None
