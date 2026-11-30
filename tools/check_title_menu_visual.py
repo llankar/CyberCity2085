@@ -32,6 +32,8 @@ def main():
         side_effect=lambda i: Path(directory) / f"slot_{i}.json",
     ), patch(
         "game.audio.SoundManager.get", return_value=music
+    ), patch(
+        "game.combat.checkpoints.latest_combat_checkpoint", return_value=None
     ):
         view = TitleView()
         window.show_view(view)

@@ -10,7 +10,7 @@
   "active_scope": {
     "owner_closed_except_concrete_regressions": ["maps", "illustrations", "animations", "atlases", "calibration", "Combat Visual 2.4/2.5", "Hangar", "Operative Dossier", "general economy", "Arcade/Godot integration"],
     "historical_actions_are_archived": true,
-    "next_action": "Review the remaining English player-facing screens and reconcile their results with the verified Windows delivery."
+    "next_action": "Consolidate the management balance readability fix into the Windows delivery. Carry forward the source-native English review of the title, six rooms, briefing, tactical HUD, narrative choices, debrief and finale."
   },
   "tasks": [
     {
