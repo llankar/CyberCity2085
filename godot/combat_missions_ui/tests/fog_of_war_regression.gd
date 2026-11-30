@@ -279,6 +279,14 @@ func run() -> void:
 	mission._unit_tokens.erase("e0")
 	mission._unit_tokens.erase("p0")
 	assert(not mission.enemy_units[0].has("raider_overwatch"), "Entering range spends the guard shot once")
+	mission.enemy_units.assign([
+		{"hp": 20, "position": Vector2i(5, 5), "enemy_theme": "raider", "vision_range": 1},
+		{"hp": 20, "position": Vector2i(10, 5), "enemy_theme": "raider"},
+	])
+	mission.player_units.assign([{"hp": 20, "position": Vector2i(7, 5)}])
+	assert(Vector2i(7, 5) not in mission._enemy_known_occupied_cells(0))
+	assert(mission._raider_withdraw(0, Vector2i(5, 9), 2) == 1)
+	assert(mission.enemy_units[0].position == Vector2i(6, 5), "Retreat stops before an unseen blocker")
 	mission.player_units.assign([
 		{"hp": 20, "max_hp": 20, "position": Vector2i(6, 5)},
 		{"hp": 6, "max_hp": 20, "position": Vector2i(9, 5)},

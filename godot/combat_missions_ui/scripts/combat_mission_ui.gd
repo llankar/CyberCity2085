@@ -2250,30 +2250,30 @@ func _raider_withdraw(enemy_index: int, threat: Vector2i, budget: int) -> int:
 		if safety < best_safety or (safety == best_safety and group_gap >= best_group_gap):
 			continue
 		var route: Array[Vector2i] = _battlefield.find_path(origin, cell, occupied)
-		var clear_route := route.size() > 1
-		for step in route.slice(1):
-			if _is_cell_occupied(step, -1, enemy_index):
-				clear_route = false
-				break
-		if clear_route:
+		if route.size() > 1:
 			best = route
 			best_safety = safety
 			best_group_gap = group_gap
-	if best.is_empty():
+	var traveled: Array[Vector2i] = [origin]
+	for step in best.slice(1):
+		if _is_cell_occupied(step, -1, enemy_index):
+			break
+		traveled.append(step)
+	if traveled.size() == 1:
 		return 0
-	enemy["position"] = best[-1]
+	enemy["position"] = traveled[-1]
 	var token_key := "e%d" % enemy_index
 	if _unit_tokens.has(token_key):
 		var token = _unit_tokens[token_key]
 		if token.has_method("withdraw_route"):
 			var points: Array[Vector2] = []
-			for step in best.slice(1):
+			for step in traveled.slice(1):
 				points.append(_battlefield.cell_to_world(step))
 			token.withdraw_route(points, enemy)
 		else:
-			_visual_move_token(token_key, best, enemy)
+			_visual_move_token(token_key, traveled, enemy)
 	_trigger_overwatch(enemy_index)
-	return best.size() - 1
+	return traveled.size() - 1
 
 func _raider_group_gap(cell: Vector2i, allies: Array[Vector2i]) -> int:
 	var nearest := GRID_ROWS + GRID_COLS
