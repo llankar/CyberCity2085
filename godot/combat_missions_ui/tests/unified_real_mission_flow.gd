@@ -40,10 +40,39 @@ func _move_toward(scene, position: Vector2i, target: Vector2i, ap: int) -> bool:
 		var destination := route[destination_index]
 		if destination in scene._battlefield.move_range_cells \
 				and not scene._is_cell_occupied(destination, scene.active_player_index, -1):
+			var moving: Dictionary = scene._current_active_player()
 			scene._move_active_unit_to(destination)
-			return scene._cell_position(scene._current_active_player()) != position
+			return scene._cell_position(moving) != position
 		destination_index -= 1
 	return false
+
+
+func _fire_at_visible_hostile(scene) -> bool:
+	var actor: Dictionary = scene._current_active_player()
+	var action: String = scene._overwatch_weapon(actor)
+	if action.is_empty() or int(actor.get("ap", 0)) < scene._action_ap_cost(action):
+		return false
+	var origin: Vector2i = scene._cell_position(actor)
+	var target := -1
+	var best := 100000
+	var marker: Vector2i = scene.objective.get("cell", origin)
+	for index in scene.enemy_units.size():
+		var enemy: Dictionary = scene.enemy_units[index]
+		if not scene._unit_can_see(actor, enemy):
+			continue
+		var cell: Vector2i = scene._cell_position(enemy)
+		var gap := cell - origin
+		if absi(gap.x) + absi(gap.y) > scene._action_range(action):
+			continue
+		var score := cell.distance_squared_to(marker)
+		if score < best:
+			best = score
+			target = index
+	if target < 0:
+		return false
+	var before: int = actor.ap
+	scene._attack_enemy(target, action)
+	return int(actor.ap) < before
 
 
 func _approach_hostiles(scene) -> bool:
@@ -94,7 +123,8 @@ func run() -> void:
 	var resumed: bool = scene.handoff.has("resume_snapshot")
 	if resumed:
 		scene.set_process(false)
-	await RenderingServer.frame_post_draw
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
 	print("UNIFIED_FIRST_FRAME monotonic_ms=", Time.get_ticks_msec())
 	for attempt in range(30):
 		if scene.battle_started:
@@ -130,7 +160,7 @@ func run() -> void:
 		scene._execute_action("RETREAT")
 		assert(not scene.battle_ended, "retreat must require confirmation")
 		scene._execute_action("RETREAT")
-	while not scene.battle_ended and turns < 80:
+	while not scene.battle_ended and turns < 80 and actions < 320:
 		if not resumed and actions > 0 and scene.turn_side == interrupt_phase:
 			scene.set_process(false)
 			await process_frame
@@ -153,12 +183,14 @@ func run() -> void:
 		var progressed := false
 		if expected_outcome == "victory":
 			progressed = _advance_objective(scene)
+			if not progressed and "--qa-fight" in args:
+				progressed = _fire_at_visible_hostile(scene)
 			if not progressed:
 				for index in range(scene.player_units.size()):
 					if index == scene.active_player_index or int(scene.player_units[index].get("hp", 0)) <= 0:
 						continue
 					scene._on_unit_clicked(index, false)
-					if _advance_objective(scene):
+					if _advance_objective(scene) or ("--qa-fight" in args and _fire_at_visible_hostile(scene)):
 						progressed = true
 						break
 		elif expected_outcome == "defeat":
@@ -205,4 +237,6 @@ func run() -> void:
 			exported_contributions += int(agent.get("objective_contribution", 0))
 		assert(exported_contributions == scene.objective_progress, "confirmed result lost objective attribution")
 	print("UNIFIED_NATIVE_RESULT_CONFIRMED")
+	if DisplayServer.get_name() == "headless":
+		quit()
 

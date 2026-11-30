@@ -566,3 +566,38 @@ def test_recon_debrief_records_completed_survey_points_once(tmp_path, scanned, o
     assert build_battle_debrief_summary(state, victory, mission, [])["objective_result"] == line
     assert resolve_godot_result(state, mission, result, session["session_id"]) is None
     assert sum(line in event for event in state.event_log) == 1
+
+@pytest.mark.parametrize("contract", ["shelter_hostages", "mutant_signal"])
+def test_native_mixed_squad_completes_regional_objective_from_deployment(tmp_path, contract):
+    import subprocess
+    from game.combat.encounter_qa import create_qa_allies
+    from game.combat.godot_bridge import find_godot_executable
+    from game.mission_generation import _regional_missions
+
+    godot = find_godot_executable()
+    if not godot:
+        pytest.skip("Godot unavailable")
+    squad, _ = create_qa_allies("mixed", 1)
+    state = GameState(characters=squad, selected_agent_names=[agent.name for agent in squad])
+    mission = next(item for item in _regional_missions("Chrome Warrens") if item.id == contract)
+    state.active_mission = mission
+    handoff = write_godot_combat_handoff(state, mission, handoff_path=tmp_path / "handoff.json")
+    handoff, session = create_session(state, mission, handoff)
+    Path(session["audio_path"]).write_text(json.dumps({
+        "protocol_version": 2, "event": "audio_released", "session_id": session["session_id"],
+        "mission_id": session["mission_id"], "audio": {},
+    }), encoding="utf8")
+    confirm = tmp_path / "confirm"
+    confirm.touch()
+    project = Path(__file__).resolve().parents[1] / "godot/combat_missions_ui"
+    proc = subprocess.run([
+        godot, "--headless", "--quit-after", "1200", "--audio-driver", "Dummy", "--path", str(project),
+        "--script", "res://tests/unified_real_mission_flow.gd", "--",
+        "--handoff", str(handoff), "--qa-confirm", str(confirm), "--qa-fight",
+    ], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
+    output = proc.stdout + proc.stderr
+    assert proc.returncode == 0 and "SCRIPT ERROR" not in output, output
+    assert "UNIFIED_NATIVE_RESULT_CONFIRMED" in output, output
+    result = json.loads(Path(session["result_path"]).read_text(encoding="utf-8"))
+    assert result["outcome"] == "victory" and result["objective_progress"] == 3
+
