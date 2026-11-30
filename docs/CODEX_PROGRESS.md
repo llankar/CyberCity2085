@@ -3699,3 +3699,5 @@ Le nombre de tâches DONE et les critères ouverts sont calculés dans [le bilan
 - ACTOR-3D-CATALOGUE - IN_PROGRESS. Installed the News Drone Van with four shortened rotor supports. Top view shows the supports stop at the housings. Godot passed the four-rotor playback check and the staged GLB hash matches. Other vehicle and humanoid animations remain open.
 
 - ACTOR-3D-CATALOGUE - IN_PROGRESS. Combat recognizes the Shoot clip exported by the individual UAL rig, after the existing fire aliases. Godot smoke selected Shoot instead of Idle and the individual taxi still started Rotor_Spin. Next: improve the fitted humanoid deformation and continue rotor-vehicle articulation.
+
+- ACTOR-3D-CATALOGUE - IN_PROGRESS. Rendered front, side and back orthographic views with Holo Hacker explicitly in armature rest mode. The source has flexed elbows and staggered feet, while the first UAL fit places both hands at y≈0.065 with a symmetric straight-arm rest. Separate views are in rig_proxy_trial/*-rest.png on E:. Next: fit the shoulder, elbow and wrist positions to this pose before regenerating weights.
