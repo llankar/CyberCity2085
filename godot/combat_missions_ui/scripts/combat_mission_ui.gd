@@ -2793,11 +2793,20 @@ func _enemy_engagement_target(enemy_index: int, subtype: String, attack_range: i
 				return focus
 	return _select_visible_player_target(enemy, subtype, attack_range)
 
+func _corporate_doctrine(theme: String) -> String:
+	match theme:
+		"corp_37", "corp_37_robot", "corp_37_power_armor":
+			return "corp_37"
+		"corp_samurai", "corp_samurai_robot", "corp_samurai_power_armor":
+			return "corp_samurai"
+	return ""
+
 func _linked_enemy_commander(enemy_index: int) -> int:
 	var enemy := enemy_units[enemy_index]
 	var profile := _mission_data().get("tactical_profile", {}) as Dictionary
 	var radius := float(profile.get("command_radius_cells", 0))
-	if radius <= 0.0 or enemy.get("enemy_subtype", "") == "commander":
+	var doctrine := _corporate_doctrine(str(enemy.get("enemy_theme", "")))
+	if radius <= 0.0 or doctrine.is_empty() or enemy.get("enemy_subtype", "") == "commander":
 		return -1
 	var origin := _cell_position(enemy)
 	var best := -1
@@ -2805,7 +2814,7 @@ func _linked_enemy_commander(enemy_index: int) -> int:
 	for index in range(enemy_units.size()):
 		var candidate := enemy_units[index]
 		if index == enemy_index or candidate.get("enemy_subtype", "") != "commander" \
-				or int(candidate.get("hp", 0)) <= 0 or candidate.get("enemy_theme") != enemy.get("enemy_theme"):
+				or int(candidate.get("hp", 0)) <= 0 or _corporate_doctrine(str(candidate.get("enemy_theme", ""))) != doctrine:
 			continue
 		var statuses: Array = candidate.get("status_effects", [])
 		if "suppressed" in statuses or "stunned" in statuses or "panicked" in statuses:

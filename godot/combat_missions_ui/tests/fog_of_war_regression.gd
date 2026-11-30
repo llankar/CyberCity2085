@@ -310,6 +310,15 @@ func run() -> void:
 		{"hp": 20, "position": Vector2i(5, 8), "enemy_theme": "corp_37", "enemy_subtype": "commander"},
 	])
 	assert(mission._enemy_engagement_target(0, "grunt", 10) == 1, "linked follower shares commander target")
+	mission.enemy_units[0]["enemy_theme"] = "corp_37_power_armor"
+	assert(mission._linked_enemy_commander(0) == 1, "armored variants link to their parent faction")
+	mission.enemy_units[0]["enemy_theme"] = "corp_samurai_robot"
+	assert(mission._linked_enemy_commander(0) == -1, "rival corporate units cannot share orders")
+	for unit in mission.enemy_units:
+		unit["enemy_theme"] = "mutant"
+	assert(mission._linked_enemy_commander(0) == -1, "noncorporate leaders cannot use a corporate link")
+	for unit in mission.enemy_units:
+		unit["enemy_theme"] = "corp_37"
 	assert(mission._enemy_hit_chance(0, 0, "FIRE", 60.0) == 50.0)
 	assert(mission._enemy_hit_chance(0, 0, "PSI", 60.0) == 48.0)
 	assert(mission._enemy_engagement_target(0, "grunt", 2) == 0, "follower cannot fire beyond range")

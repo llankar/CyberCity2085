@@ -131,3 +131,14 @@ def test_commander_killed_by_overwatch_cannot_coordinate_later_activations():
     assert not a.has_status("suppressed")
     assert engine.enemy_orders.orders[id(heavy)].intent.coordinator is None
     assert any("command_lost" in line for line in engine.state.logs)
+
+def test_command_accuracy_uses_corporate_doctrine_in_mixed_rosters():
+    engine, _, _, commander, heavy, _ = encounter()
+    heavy.enemy_theme = "corp_samurai_power_armor"
+    assert linked_commander(heavy, engine.state.enemy_units) is commander
+    heavy.enemy_theme = "corp_37_robot"
+    assert linked_commander(heavy, engine.state.enemy_units) is None
+    heavy.enemy_theme = commander.enemy_theme = "mutant"
+    before = heavy.stats.agi
+    with command_accuracy(heavy, engine.state.enemy_units):
+        assert heavy.stats.agi == before

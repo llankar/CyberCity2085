@@ -11,13 +11,15 @@ CORPORATE_DOCTRINES = {"corp_37", "corp_samurai"}
 
 def command_link_active(unit, commander, enemies, cover_nodes=None):
     """A living, unimpaired same-doctrine leader must have a clear local link."""
+    doctrine = profile_for_theme(unit.enemy_theme).key
     return (
-        commander is not unit
+        doctrine in CORPORATE_DOCTRINES
+        and commander is not unit
         and any(enemy is commander for enemy in enemies)
         and commander.health > 0
         and commander.enemy_subtype == "commander"
         and not any(status in commander.status_effects for status in ("suppressed", "stunned", "panicked"))
-        and profile_for_theme(unit.enemy_theme).key == profile_for_theme(commander.enemy_theme).key
+        and doctrine == profile_for_theme(commander.enemy_theme).key
         and unit.distance_to(commander) <= COMMAND_RADIUS
         and trace_sight_line(unit.position, commander.position, cover_nodes).clear
     )
