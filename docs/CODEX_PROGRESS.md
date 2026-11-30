@@ -3691,3 +3691,5 @@ Le nombre de tâches DONE et les critères ouverts sont calculés dans [le bilan
 - ACTOR-3D-CATALOGUE - IN_PROGRESS. Shortened the Recon Flyer mounts after top-view frames showed intrusion into the rotor sweep. In the revised frames the supports end at the housings. Godot passed the two-rotor playback check with fixed centers and hull. Updated the E: review index and staged GLB. Next: apply rotary articulation to other intact vehicles and progress humanoid rig fitting.
 
 - ACTOR-3D-CATALOGUE - IN_PROGRESS. Articulated the corrected Medevac and staged it in the local review catalogue. Godot playback confirmed two moving rotors with fixed centers and hull. Top-view frames preserve both housings and the medical livery. Next: continue the remaining rotor craft and humanoid rig fitting.
+
+- ACTOR-3D-CATALOGUE - IN_PROGRESS. Staged the animated Gunship on E: after checking its top-view frames and running the Godot four-rotor playback fixture. The hull and rotor hubs stay fixed and the four rotors spin. Other rotor vehicles and humanoid fitting remain open.
