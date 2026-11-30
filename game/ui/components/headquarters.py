@@ -413,13 +413,14 @@ class HeadquartersRenderer(SquadCommandRenderer):
             text = t("hq.saved", self.gs.ui_language)
         elif "Campaign loaded from " in text:
             text = t("hq.loaded", self.gs.ui_language)
-        r = self.layout.footer
         u = self.u
+        top = self.layout.header.bottom - 4 * u
+        bottom = max(top - 36 * u, max(room.top for room in self.layout.rooms) + 4 * u)
         notice = Rect(
             self.layout.width * 0.25,
-            r.top + 8 * u,
+            bottom,
             self.layout.width * 0.75,
-            r.top + 48 * u,
+            top,
         )
         self.paint.panel(notice, CYAN)
         self.label(

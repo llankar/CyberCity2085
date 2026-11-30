@@ -183,6 +183,12 @@ def main():
     assert view.room_ui.active_room_key == "research"
     view.on_key_press(arcade.key.ESCAPE, 0)
     draw()
+    notice = next(
+        label for label in view._headquarters.paint._texts.values()
+        if label.visible and label.text == "GAME LOADED"
+    )
+    layout = view._headquarters.layout
+    assert max(room.top for room in layout.rooms) < notice.y < layout.header.bottom
     arcade.get_image().save(output / "hq-large-text.png")
     # Reduced motion keeps the live menu fully navigable and selects immediate transitions.
     view._hq_reduced_motion = True
