@@ -1923,3 +1923,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-TANK-FACING - Align the native tank barrel with the combat target direction and retain the recoil and wheel regressions.
 
 - [x] 3D-ARMORED-GROUND-CONTACT - Ground and scale the exact tank and APC meshes in native Convoy Crossing.
+
+- [x] 3D-ARMORED-PAINT - Review tank and APC paint visibility in the native Convoy Crossing camera.

@@ -133,6 +133,24 @@ def test_windows_actor_staging_allowlists_only_reviewed_models():
             assert json.loads(stream.read(json_size))["animations"], key
 
 
+@pytest.mark.parametrize(("key", "filename"), [
+    ("vehicle_terrestrial_military_01_battle_tank", "battle-tank.glb"),
+    ("vehicle_terrestrial_military_03_apc", "apc.glb"),
+])
+def test_armored_vehicle_paint_preserves_animated_geometry(key, filename):
+    from glb_document import Glb
+
+    root = Path("E:/CyberCity2085-3d-lab")
+    raw = root / "generated/actor_catalogue" / key / "runtime_reduced/articulated" / filename
+    if not raw.is_file():
+        pytest.skip("Articulated armored vehicle source is not installed")
+    source = Glb(raw)
+    staged = Glb(root / "current-catalogue/actors_3d/individual" / f"{key}.glb")
+    assert staged.bin == source.bin
+    assert staged.doc["animations"] == source.doc["animations"]
+    assert staged.doc["materials"][0]["pbrMetallicRoughness"]["metallicFactor"] == 0.38
+
+
 def test_shared_portable_map_files_preserve_source_geometry():
     from collections import defaultdict
     from hashlib import file_digest
