@@ -1968,3 +1968,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Align enemy shot and outcome feedback after movement in move-and-fire sequences.
 
 - [x] Hand off the player phase after all in-flight enemy movement and queued shot callbacks.
+
+- [x] Review the Godot handoff in a rendered scene driven by the normal End Turn action and two moving AI enemies.
