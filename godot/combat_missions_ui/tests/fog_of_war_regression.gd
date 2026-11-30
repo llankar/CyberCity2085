@@ -157,6 +157,12 @@ func run() -> void:
 	mission._enemy_act(0)
 	assert(mission.enemy_units[0].position == Vector2i(19, 14), "Objective doctrine patrols toward the installation")
 	assert(mission.player_units[0].hp == 20, "The installation does not reveal a hidden player")
+	mission.objective_progress = 1
+	mission.objective["extraction_cell"] = [10, 14]
+	mission.enemy_units.assign([{"hp": 20, "ap": 1, "position": center}])
+	mission._enemy_act(0)
+	assert(mission.enemy_units[0].position == Vector2i(20, 13), "The private extraction marker does not redirect patrols")
+	mission.objective_progress = 0
 	mission.objective = previous_objective
 	mission.handoff = patrol_handoff
 	mission.enemy_units.assign([{"hp": 20, "ap": 1, "position": center, "enemy_theme": "starver_tide"}])

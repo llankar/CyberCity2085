@@ -2073,7 +2073,7 @@ func _enemy_act(enemy_index: int) -> void:
 		var patrol_phase := floori(float(maxi(1, turn_number) - 1) / 8.0)
 		var previous_sector := int(enemy.get("patrol_sector", -1))
 		var patrol_profile := _mission_data().get("tactical_profile", {}) as Dictionary
-		if previous_sector < 0 and not objective_completed \
+		if previous_sector < 0 and objective_progress == 0 and not objective_completed \
 				and objective.get("type", "") in ["data_theft", "sabotage", "recon_scan"] \
 				and float(patrol_profile.get("objective_bias", 0.0)) >= 1.1:
 			var objective_cell: Vector2i = objective.get("cell", start)
