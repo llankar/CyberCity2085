@@ -83,6 +83,7 @@ def test_combat_robot_finish_preserves_rig_and_embeds_sensor_texture():
     "enemy_giant_robot_20_command_titan",
 ])
 def test_giant_robot_has_complete_tactical_clips(key):
+    from glb_document import Glb
     from portable_catalogue import LAB, actor_coverage, portable_actor_exports
 
     if not (LAB / "current-catalogue/actors_3d/individual").is_dir():
@@ -91,10 +92,11 @@ def test_giant_robot_has_complete_tactical_clips(key):
     assert row["production_export"] == f"individual/{key}.glb"
     assert row["skins"] and row["embedded_images"]
     assert set(row["clips"]) >= {"Idle", "Walk", "Shoot", "Hit", "Melee", "Death"}
+    model = Glb(portable_actor_exports()[row["production_export"]]).doc
+    paint = model["materials"][0]
+    assert paint["pbrMetallicRoughness"]["metallicFactor"] == 0.38
+    assert paint["doubleSided"] is True
     if key == "enemy_giant_robot_03_missile_artillery":
-        from glb_document import Glb
-
-        model = Glb(portable_actor_exports()[row["production_export"]]).doc
         fire = next(clip for clip in model["animations"] if clip["name"] == "Shoot")
         rotation_nodes = {
             model["nodes"][channel["target"]["node"]]["name"]

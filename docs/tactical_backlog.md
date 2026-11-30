@@ -1947,3 +1947,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Isolate Missile Artillery firing pose from previous walk samples and stage the six-clip GLB.
 
 - [x] Route existing procedural giant robot roles to the four staged 3D models without adding any giant encounters.
+
+- [x] Compare the four staged giant robots in the Full HD combat UI and correct their painted materials.
