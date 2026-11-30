@@ -57,3 +57,17 @@ def test_combat_robot_finish_preserves_rig_and_embeds_sensor_texture():
     for texture_index in (color, emission):
         image = model["images"][model["textures"][texture_index]["source"]]
         assert "bufferView" in image and "uri" not in image
+
+def test_playable_heavy_armor_fire_has_a_right_arm_channel():
+    path = Path("E:/CyberCity2085-3d-lab/outputs/playable-armor-fire/power_armor_heavy/robot_actions.glb")
+    if not path.is_file():
+        pytest.skip("Playable heavy armor export is not installed")
+    with path.open("rb") as stream:
+        _, _, _, json_size, _ = struct.unpack("<4s4I", stream.read(20))
+        model = json.loads(stream.read(json_size))
+    shoot = next(clip for clip in model["animations"] if clip["name"] == "Shoot")
+    assert any(
+        target["path"] == "rotation" and model["nodes"][target["node"]]["name"] == "upper_arm.R"
+        for channel in shoot["channels"]
+        if (target := channel["target"])
+    )

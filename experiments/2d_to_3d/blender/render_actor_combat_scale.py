@@ -57,9 +57,13 @@ def main():
             elif equipment.name.startswith("EquipmentHolstered_"):
                 equipment.hide_render = action == "Shoot"
         track = tracks[action]
-        track.mute = False
         strip = track.strips[0]
-        scene.frame_set(round((strip.frame_start + strip.frame_end) / 2))
+        # Evaluate the same action slot as the GLB exporter, even when the NLA
+        # tracks are saved muted or have zero influence.
+        rig.animation_data.action = strip.action
+        rig.animation_data.action_slot = strip.action_slot
+        start, end = strip.action_frame_start, strip.action_frame_end
+        scene.frame_set(round((start + end) / 2))
         for resolution in (384, 96):
             scene.render.resolution_x = scene.render.resolution_y = resolution
             scene.render.resolution_percentage = 100
@@ -69,13 +73,13 @@ def main():
             camera.location.x *= -1
             camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
             for percent in (25, 75):
-                frame = strip.frame_start + (strip.frame_end - strip.frame_start) * percent / 100
+                frame = start + (end - start) * percent / 100
                 scene.frame_set(round(frame))
                 scene.render.filepath = str(args.output / f"{action}-phase{percent}-96.png")
                 bpy.ops.render.render(write_still=True)
             camera.location.x *= -1
             camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
-        track.mute = True
+        rig.animation_data.action = None
 
 
 if __name__ == "__main__":

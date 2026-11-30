@@ -21,6 +21,7 @@
       "files": ["experiments/2d_to_3d/generate_actor_catalogue.py", "experiments/2d_to_3d/test_actor_catalogue_textures.py"],
       "tests": ["All 233 experimental GLBs have embedded colour textures. Ten staged models contain clips. Rigged Holo Hacker review renders are still in trial."],
       "evidence": ["E:/CyberCity2085-3d-lab/current-catalogue/actors_3d/individual", "E:/CyberCity2085-3d-lab/generated/actor_catalogue/agent_diverse_08_holo_hacker/neutral_rig_textured/equipment_holster_review"],
+      "playable_armor_fire": "Heavy suit staged after native Fire to Shoot to Idle and three GLB checks. Standard rifle weighting and small heavy hip fragments remain open.",
       "combat_robot_finish": "Staged painted steel and separate embedded sensor emissive texture. Two GLB checks and native Convoy Crossing playback passed. Mounted cannon firing now plays Shoot and returns to Idle in native Convoy Crossing. Playable powered armor firing remains open.",
       "latest_check": "Native Convoy Crossing regressions passed with both the painted cargo hauler and Family Transport GLBs: fixed axles, roll proportional to distance, forward heading and pause at idle.",
       "remaining": ["Review the cargo hauler in motion at combat scale, then extend articulated coverage to other vehicles, robots and power armor. Integrate accepted individual models in the final Windows build."]
