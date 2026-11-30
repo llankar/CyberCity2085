@@ -76,12 +76,16 @@ def test_combat_robot_finish_preserves_rig_and_embeds_sensor_texture():
         assert "bufferView" in image and "uri" not in image
 
 
-def test_giant_assault_mech_has_complete_tactical_clips():
+@pytest.mark.parametrize("key", [
+    "enemy_giant_robot_01_assault_mech",
+    "enemy_giant_robot_16_twin_cannon",
+    "enemy_giant_robot_20_command_titan",
+])
+def test_giant_robot_has_complete_tactical_clips(key):
     from portable_catalogue import LAB, actor_coverage, portable_actor_exports
 
     if not (LAB / "current-catalogue/actors_3d/individual").is_dir():
         pytest.skip("Experimental actor catalogue is not installed")
-    key = "enemy_giant_robot_01_assault_mech"
     row = actor_coverage([key], portable_actor_exports())[key]
     assert row["production_export"] == f"individual/{key}.glb"
     assert row["skins"] and row["embedded_images"]

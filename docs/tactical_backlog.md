@@ -1942,3 +1942,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] Stage the giant assault mech with its own textures and six native action clips.
 - [ ] Review the giant assault mech at combat zoom and rig other giant robot body types.
+
+- [x] Stage Twin Cannon and Command Titan with six tactical clips each.
+- [ ] Correct Missile Artillery lower-leg binding before release selection.

@@ -20,6 +20,7 @@ RELEASE_ACTOR_IDS = (
     "robot_combat", "robot_support", "power_armor", "power_armor_heavy",
     "enemy_corp_37_power_armor_heavy", "enemy_corp_samurai_power_armor_heavy",
     "enemy_giant_robot_01_assault_mech",
+    "enemy_giant_robot_16_twin_cannon", "enemy_giant_robot_20_command_titan",
     "vehicle_aerial_civil_01_vtol_air_taxi",
     "vehicle_aerial_civil_02_vtol_medevac",
     "vehicle_aerial_civil_03_vtol_cargo_lifter",
