@@ -1985,7 +1985,29 @@ func _enemy_act(enemy_index: int) -> void:
 	var theme := str(enemy.get("enemy_theme", ""))
 	var free_stride := int(ap > 0 and theme.begins_with("starver"))
 	var rng: int = _subtype_attack_range(subtype, theme)
+	var precision_specialist := subtype in ["elite", "commander"] \
+		and theme in ["corp_samurai_robot", "corp_37_robot", "novatek_hybrid"]
+	var previous_lock: Array = enemy.get("precision_lock", [])
+	enemy.erase("precision_lock")
+	if precision_specialist and previous_lock.size() == 3:
+		var marked_index := int(previous_lock[0])
+		var marked_cell := Vector2i(int(previous_lock[1]), int(previous_lock[2]))
+		if ap >= 2 and _precision_target_valid(enemy, marked_index, marked_cell, rng):
+			_enemy_attack(enemy_index, marked_index, subtype, Vector2.INF, false, true)
+			enemy["ap"] = ap - 2
+			return
+		ap = maxi(0, ap - 1)
+		if _is_enemy_visible_to_player(enemy_index):
+			_log_event("%s lost its precision lock." % str(enemy.get("name", "Hostile")))
 	var ti: int = _enemy_engagement_target(enemy_index, subtype, rng)
+	if precision_specialist and previous_lock.is_empty() and ap >= 2 and ti >= 0 and _is_enemy_visible_to_player(enemy_index):
+		var marked_cell := _cell_position(player_units[ti])
+		if _precision_target_valid(enemy, ti, marked_cell, rng):
+			enemy["precision_lock"] = [ti, marked_cell.x, marked_cell.y]
+			enemy["ap"] = 0
+			_log_event("PRECISION LOCK: %s on %s. Move or break sight." % [
+				str(enemy.get("name", "Hostile")), str(player_units[ti].get("name", "Agent"))])
+			return
 	var occupied := _enemy_known_occupied_cells(enemy_index)
 	# Keep an AP for newly discovered targets when the enemy can afford both actions.
 	if ti < 0:
@@ -2102,6 +2124,15 @@ func _enemy_act(enemy_index: int) -> void:
 
 	enemy["ap"] = ap
 	enemy_units[enemy_index] = enemy
+
+func _precision_target_valid(enemy: Dictionary, index: int, cell: Vector2i, reach: int) -> bool:
+	if index < 0 or index >= player_units.size():
+		return false
+	var target := player_units[index]
+	var offset := cell - _cell_position(enemy)
+	var distance := absi(offset.x) + absi(offset.y)
+	return _cell_position(target) == cell and distance > 1 and distance <= reach and _unit_can_see(enemy, target)
+
 
 func _trigger_raider_overwatch(player_index: int) -> void:
 	var target := player_units[player_index]
@@ -2253,7 +2284,7 @@ func _enemy_hit_chance(enemy_index: int, target_index: int, attack_type: String,
 	return chance - 12.0 if target_index in defend_indices else chance
 
 
-func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_point: Vector2 = Vector2.INF, suppress: bool = false) -> void:
+func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_point: Vector2 = Vector2.INF, suppress: bool = false, precision: bool = false) -> void:
 	var enemy  := enemy_units[enemy_index] as Dictionary
 	var target := player_units[target_index] as Dictionary
 	var melee := str(enemy.get("enemy_theme", "")).begins_with("starver")
@@ -2274,6 +2305,9 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 		damage += maxi(2, ceili(float(damage) / 4.0))
 
 	var attack_type := "MELEE" if melee else ("PSI" if is_psi else "FIRE")
+	if precision:
+		base_hit += 4.0
+		damage += 2
 	var chance := _enemy_hit_chance(enemy_index, target_index, attack_type, base_hit)
 	if target_index in defend_indices:
 		damage = maxi(0, damage - 1)
@@ -2300,6 +2334,9 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 		CombatSignals.audio_event.emit("miss")
 		return
 
+	if precision and randf() < 0.30:
+		damage *= 2
+		_log_event("Precision critical hit.")
 	_apply_hp_damage(target, damage)
 	if suppress and int(target.hp) > 0:
 		var statuses: Array = target.get("status_effects", [])

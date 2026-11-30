@@ -76,6 +76,12 @@ def validate_tactical_snapshot(snapshot, record):
                 or not str(row.get('enemy_theme', '')).startswith('raider')
             ):
                 raise ValueError('Invalid tactical Raider overwatch')
+            if 'precision_lock' in row:
+                lock = row['precision_lock']
+                if (group != 'enemy_units' or not isinstance(lock, list) or len(lock) != 3
+                        or not whole(lock[0], 0, len(state['player_units']) - 1)
+                        or not cell(lock[1:])):
+                    raise ValueError('Invalid tactical precision lock')
             if 'patrol_sector' in row and not whole(row['patrol_sector'], 0, 3):
                 raise ValueError('Invalid tactical patrol sector')
             if 'size_scale' in row and (type(row['size_scale']) not in (int, float) or not .1 <= row['size_scale'] <= 50):

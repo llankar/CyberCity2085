@@ -71,6 +71,11 @@ static func validate(snapshot: Dictionary, scene: Node) -> String:
 					or not _integer(row.get("damage_taken"), 1, 1000000)): return "Invalid tactical infection state"
 			if row.has("raider_overwatch") and (group != "enemy_units" or not row.raider_overwatch is bool \
 					or not row.raider_overwatch or not str(row.get("enemy_theme", "")).begins_with("raider")): return "Invalid Raider overwatch"
+			if row.has("precision_lock"):
+				var lock: Variant = row.precision_lock
+				if group != "enemy_units" or not lock is Array or lock.size() != 3 \
+						or not _integer(lock[0], 0, state.player_units.size() - 1) \
+						or not _cell(lock.slice(1), scene.GRID_COLS, scene.GRID_ROWS): return "Invalid precision lock"
 			if row.has("patrol_sector") and not _integer(row.patrol_sector, 0, 3): return "Invalid patrol sector"
 			for key in ["stress", "defense", "initiative", "aim", "melee_power", "damage_dealt", "damage_taken", "kills", "actions_used"]:
 				if row.has(key) and not _integer(row[key], 0, 1000000): return "Invalid unit statistic"

@@ -340,6 +340,28 @@ func run() -> void:
 	board.configure(Vector2(1280, 720), null, link_wall, center)
 	assert(mission._linked_enemy_commander(0) == -1, "opaque wall breaks commander link")
 	assert(mission._enemy_hit_chance(0, 0, "FIRE", 60.0) == 48.0)
+	board.configure(Vector2(1280, 720), null, no_walls, center)
+	mission.player_units.assign([{"hp": 40, "defense": 0, "position": Vector2i(8, 5)}])
+	mission.enemy_units.assign([
+		{"hp": 20, "ap": 2, "position": Vector2i(5, 5), "enemy_theme": "novatek_hybrid", "enemy_subtype": "elite"},
+	])
+	mission._player_visible_cells[Vector2i(5, 5)] = true
+	mission._enemy_act(0)
+	assert(mission.enemy_units[0].precision_lock == [0, 8, 5] and mission.player_units[0].hp == 40)
+	assert(not mission._precision_target_valid(mission.enemy_units[0], 0, Vector2i(7, 5), 10))
+	mission.player_units[0].position = Vector2i(9, 5)
+	mission.enemy_units[0].ap = 2
+	mission._enemy_act(0)
+	assert(not mission.enemy_units[0].has("precision_lock"), "Movement spoils the original lock")
+	assert(mission.enemy_units[0].ap == 0, "Spoiled aim costs one AP before an ordinary shot")
+	mission.enemy_units[0].ap = 2
+	mission._enemy_act(0)
+	assert(mission.enemy_units[0].precision_lock == [0, 9, 5])
+	mission.player_units[0].hp = 40
+	mission.enemy_units[0].ap = 2
+	seed(suppression_seed)
+	mission._enemy_act(0)
+	assert(mission.player_units[0].hp in [22, 31] and mission.enemy_units[0].ap == 0, "Holding the marked tile allows the boosted shot")
 	mission.enemy_units.clear()
 	for action in ["EXTRACT", "RESCUE", "HACK"]:
 		mission.objective = {"needs_marker": true, "action_key": action}
