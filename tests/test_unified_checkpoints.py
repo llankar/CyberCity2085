@@ -254,6 +254,7 @@ def test_reopened_debrief_preserves_complication_and_medical_support(tmp_path):
         ),
     )
     mission.possible_complications = [complication]
+    state.characters[0].recovery_turns = 3
     result["outcome"] = "retreat"
     result["agents"][0]["ally_hp_restored"] = 2
     assert resolve_godot_result(state, mission, result, session["session_id"]) is not None
@@ -261,6 +262,9 @@ def test_reopened_debrief_preserves_complication_and_medical_support(tmp_path):
     path = state.combat_sessions[session["session_id"]]["checkpoints"]["after"]
 
     restored, sid = load_combat_checkpoint(path)
+    recorded_recovery = restored.characters[0].recovery_turns
+    assert recorded_recovery > 0
+    restored.characters[0].recovery_turns = 0
     context, survivors, units = resume_return(restored, mission, sid)
     assert context.triggered_complication.key == complication.key
     assert units[0]._ally_hp_restored == 2
@@ -270,6 +274,8 @@ def test_reopened_debrief_preserves_complication_and_medical_support(tmp_path):
     agent_stats = view.call_args.args[3]
     summary = build_battle_debrief_summary(restored, False, mission, agent_stats)
     assert summary["agent_rows"][0]["ally_hp_restored"] == 2
+    assert summary["agent_rows"][0]["status"] == "RECOVERY"
+    assert summary["agent_rows"][0]["recovery_days"] == recorded_recovery
     lines = build_consequence_summary_lines(restored, False, mission, [], context.triggered_complication)
     assert "Chrome Jackals: Hostility +3" in lines
     assert complication.trigger_text in lines

@@ -35,6 +35,7 @@ def resume_return(state,mission,session_id):
         unit.debrief_stress_delta = row['character'].get('stress', char.stress) - row['pre_stress']
         unit.debrief_injuries = list(row['character'].get('injuries', []))
         unit.debrief_kia = row.get('kia', name not in current)
+        unit.debrief_recovery_days = row['character'].get('recovery_turns', 0)
         unit.debrief_level = row['character']['stats'].get('level', char.stats.level)
         if unit.debrief_level > row['pre_level']:
             unit.promotion_character = Character.from_dict(row['character'])

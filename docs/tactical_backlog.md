@@ -1799,3 +1799,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Display recorded ally healing on each agent's mission report, including after checkpoint reload.
 
 - [x] Return to Squad Ops after acknowledging mission promotions and preserve objective credit on reload.
+
+- [x] Show the recorded recovery duration in the mission agent report.

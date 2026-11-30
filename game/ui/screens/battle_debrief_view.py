@@ -37,6 +37,7 @@ class AgentDebriefStat:
     max_hp_at_extraction: int | None = None
     objective_contribution: int = 0
     ally_hp_restored: int | None = None
+    recovery_days: int | None = None
 
 
 def _consequence_text(consequence: "Consequence") -> str:
@@ -142,10 +143,13 @@ def build_battle_debrief_summary(
             ),
             None,
         )
+        recovery_days = stat.recovery_days
+        if recovery_days is None:
+            recovery_days = character.recovery_turns if character else 0
         status = "ACTIVE"
         if stat.kia:
             status = "KIA"
-        elif character and character.recovery_turns > 0:
+        elif recovery_days > 0:
             status = "RECOVERY"
         elif stat.hp_remaining == 0:
             status = "DOWNED"
@@ -166,6 +170,7 @@ def build_battle_debrief_summary(
                 "injuries": list(stat.injuries),
                 "xp_gained": stat.xp_gained,
                 "status": status,
+                "recovery_days": recovery_days,
                 "hp_remaining":stat.hp_remaining,
                 "max_hp_at_extraction":stat.max_hp_at_extraction,
             }
