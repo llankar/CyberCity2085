@@ -1893,3 +1893,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Show Psi Focus on the caster and each ally who actually receives stress relief.
 - [x] Release the held 3D cover pose when the tactical guard expires.
 - [x] Let a selected attack target a visible hostile standing on an objective marker.
+- [x] Show a persistent next-turn objective hint during phased extraction.

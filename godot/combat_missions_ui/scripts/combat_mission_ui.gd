@@ -421,7 +421,7 @@ func _sync_display() -> void:
 					else:
 						status_line = "%s is contested. Clear nearby hostiles first." % label
 				else:
-					status_line = "[%s] click objective to %s (%d/%d)" % [
+					status_line = "[%s] Click marker: %s (1 AP, %d/%d)" % [
 						str(active.get("name", "Agent")), label, objective_progress, needed]
 
 	# Battlefield range highlights
@@ -3216,6 +3216,8 @@ func _update_visual_context() -> void:
 			objective_progress > 0 and not objective_completed and objective.get("needs_marker", false)):
 		_hud.objective_text = "%d/%d // %s" % [
 			objective_progress, int(objective.get("progress_needed", 1)), str(objective.get("label", ""))]
+		if turn_side == "player" and not objective_completed and not _objective_interaction_available():
+			_hud.objective_text += " // NEXT TURN"
 	else:
 		_hud.objective_text = "%d/%d // %s" % [objective_progress, int(objective.get("progress_needed",1)), str(_mission_data().get("objective_text","Complete the objective"))]
 	_hud.target_info = {}

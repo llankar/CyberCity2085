@@ -513,7 +513,11 @@ func run() -> void:
 	assert(board.objective_cell == exit and mission.objective.label == "Reach Extraction")
 	mission._hud = load("res://scripts/visual_hud.gd").new()
 	mission._update_visual_context()
+	assert(mission._hud.objective_text == "1/2 // Reach Extraction // NEXT TURN")
+	mission.turn_number += 1
+	mission._update_visual_context()
 	assert(mission._hud.objective_text == "1/2 // Reach Extraction")
+	mission.turn_number -= 1
 	mission._hud.free()
 	mission._hud = base_hud
 	assert(not mission.objective_completed and not mission._objective_interaction_available())
