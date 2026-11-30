@@ -141,3 +141,21 @@ class WorldMapUITest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+def test_closed_routes_suggest_open_contracts_in_the_same_environment_first():
+    from types import SimpleNamespace
+    from game.ui.screens.world_map_view import _open_route_alternatives
+
+    closed, blocked, active, other, nearby = [
+        _mission(title) for title in ("Closed", "Blocked", "Active", "Other", "Nearby")
+    ]
+    for index, mission in enumerate((closed, blocked, active, other, nearby)):
+        mission.id = f"route_{index}"
+        mission.battle_environment = "city"
+    other.battle_environment = "wasteland"
+    state = SimpleNamespace(
+        active_mission=active,
+        unavailable_mission_ids=[closed.id, blocked.id],
+        mission_templates=[closed, blocked, active, other, nearby],
+    )
+    assert _open_route_alternatives(state, closed) == [nearby, other]

@@ -99,6 +99,14 @@ def _shorten(text: str, limit: int) -> str:
     return text if len(text) <= limit else f"{text[: max(0, limit - 3)]}..."
 
 
+def _open_route_alternatives(game_state, closed_mission: "MissionTemplate") -> list["MissionTemplate"]:
+    active_id = getattr(game_state.active_mission, "id", None)
+    excluded = {*game_state.unavailable_mission_ids, closed_mission.id, active_id}
+    candidates = [mission for mission in game_state.mission_templates if mission.id not in excluded]
+    candidates.sort(key=lambda mission: mission.battle_environment != closed_mission.battle_environment)
+    return candidates[:2]
+
+
 def _compact_briefing_lines(mission: "MissionTemplate") -> list[str]:
     hint = getattr(mission, "emotional_impact_hint", None)
     emotional = "neutral"
@@ -602,6 +610,11 @@ class MissionWorldMapView(GameView):
             if not narrative and mission.id in self.game_state.unavailable_mission_ids:
                 paragraph("ROUTE CLOSED // This operation cannot be launched.",
                           11, colors.accent_warning_text, 16, True)
+                alternatives = _open_route_alternatives(self.game_state, mission)
+                if alternatives:
+                    paragraph("OPEN OPERATIONS // " + " / ".join(
+                        f"{option.title} (risk {option.risk_level})" for option in alternatives
+                    ), 11)
             days = mission.duration_days if narrative else deployment_duration_days(self.game_state, mission)
             duration = f"{days} DAY" + ("S" if days != 1 else "")
             paragraph(
