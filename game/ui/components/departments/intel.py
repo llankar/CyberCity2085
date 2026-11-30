@@ -1,6 +1,7 @@
 """Intel archive: selectable dossiers, readable campaign threads and live situation."""
 
 from game.ui.layouts.world_map_beacons import Rect
+from game.ui.screens.dashboard import build_recent_consequence_lines
 from game.ui.theme.visual import CYAN, GOLD, MINT, PURPLE, TEXT, MUTED
 from game.ui.components.utilities.reports import report_lines
 
@@ -62,6 +63,11 @@ def draw_intel(k, left, center, right):
                 debrief.get("mission_title") or k.tr("debrief"),
                 k.tr("detail"),
             ),
+            (
+                "fallout",
+                k.word("RETOMBEES", "STRATEGIC FALLOUT"),
+                k.word("FACTIONS / QUARTIERS", "FACTIONS / DISTRICTS"),
+            ),
             ("aftermath", k.tr("aftermath"), k.word("ÉTAT DES AGENTS", "AGENT STATUS")),
         ]
     selected = k.selection.get("intel_" + mode, rows[0][0] if rows else None)
@@ -114,6 +120,8 @@ def draw_intel(k, left, center, right):
             + "\n\n"
             + "\n".join(report_lines(scenario.get(selected, {})))
         )
+    elif selected == "fallout":
+        text = "\n\n".join(build_recent_consequence_lines(gs.recent_consequences, limit=6))
     else:
         text = "\n".join(
             report_lines(

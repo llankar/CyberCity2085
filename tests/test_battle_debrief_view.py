@@ -227,3 +227,20 @@ def test_retreat_consequence_panel_reports_faction_fallout():
     lines = build_consequence_summary_lines(state, False, mission, [])
     index = lines.index("FACTION FALLOUT")
     assert lines[index + 1] == "Chrome Jackals: Hostility +3"
+
+def test_strategic_fallout_identifies_faction_and_district_after_reload(tmp_path):
+    from game.ui.screens.dashboard import build_recent_consequence_lines
+
+    state = GameState()
+    state.apply_consequence(Consequence(
+        affected_district="Chrome Warrens", affected_faction="Chrome Jackals",
+        narrative_text="The relay exposes the approach.",
+        mechanical_effects={"media_heat": 3},
+    ))
+    path = tmp_path / "campaign.json"
+    state.save(str(path))
+    restored = GameState.load(str(path))
+
+    lines = build_recent_consequence_lines(restored.recent_consequences)
+    assert "Chrome Jackals / Chrome Warrens" in lines[0]
+    assert "The relay exposes the approach." in lines[0]

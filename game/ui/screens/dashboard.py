@@ -114,12 +114,12 @@ def build_recent_consequence_lines(
 
     lines = []
     for consequence in consequences[-limit:][::-1]:
-        target = (
-            consequence.affected_agent
-            or consequence.affected_faction
-            or consequence.affected_district
-            or "city grid"
-        )
+        targets = tuple(dict.fromkeys(filter(None, (
+            consequence.affected_agent,
+            consequence.affected_faction,
+            consequence.affected_district,
+        ))))
+        target = " / ".join(targets) or "city grid"
         text = consequence.narrative_text or "Unspecified consequence ripples outward."
         lines.append(f"S{consequence.severity} {target}: {text}")
     return lines
