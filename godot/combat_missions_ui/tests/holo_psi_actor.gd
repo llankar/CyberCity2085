@@ -1,0 +1,54 @@
+﻿extends SceneTree
+## Verify a PSI burst and a distinct native animation share the active token.
+
+func _initialize() -> void:
+	call_deferred("run")
+
+
+func run() -> void:
+	var args := OS.get_cmdline_user_args()
+	if args.size() != 2:
+		quit(2)
+		return
+	OS.set_environment("CYBERCITY_3D_INDIVIDUAL_MODELS", "1")
+	var battlefield = load("res://scripts/visual_battlefield.gd").new()
+	root.add_child(battlefield)
+	if not battlefield.load_environment_model(args[0]):
+		quit(1)
+		return
+	battlefield._actor_root = args[1]
+	battlefield._u_axis = Vector2(400, 140)
+	battlefield._v_axis = Vector2(-280, 98)
+	var token = load("res://scripts/unit_visual.gd").new()
+	root.add_child(token)
+	token.visual_key = "agent_diverse_08_holo_hacker"
+	token.position = battlefield.iso_origin + (battlefield._u_axis + battlefield._v_axis) * 0.5
+
+	var mission = load("res://scripts/combat_mission_ui.gd").new()
+	mission.visual_mode = true
+	mission._unit_tokens = {"p0": token}
+	mission._visual_fx = load("res://scripts/combat_visual_fx.gd").new()
+	root.add_child(mission._visual_fx)
+	battlefield.sync_environment_actors(mission._unit_tokens, "p0")
+	var actor: Node3D = battlefield._actor_models.get("p0", {}).get("model")
+	if actor == null:
+		mission.free()
+		quit(1)
+		return
+	var player := actor.get_meta("animation_player", null) as AnimationPlayer
+	if player == null:
+		mission.free()
+		quit(1)
+		return
+
+	mission._visual_self_effect("psi")
+	battlefield.sync_environment_actors(mission._unit_tokens, "p0")
+	var passed := player.current_animation == "PsiCast"
+	passed = passed and player.get_animation("PsiCast").loop_mode == Animation.LOOP_NONE
+	var effects: Array = mission._visual_fx.effects
+	passed = passed and effects.size() == 1 and effects[0].kind == "psi" and effects[0].from == token.position
+	player.advance(player.current_animation_length + 0.1)
+	passed = passed and player.current_animation == "Idle"
+	print("HOLO_PSI_EFFECT_AND_CLIP_PASS" if passed else "HOLO_PSI_EFFECT_AND_CLIP_FAIL")
+	mission.free()
+	quit(0 if passed else 1)
