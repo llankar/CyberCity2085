@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from game.character import Character
 from game.gamestate import GameState
@@ -10,6 +11,17 @@ from game.management.spec_ops_assets import ArmorRating, CombatRobot
 
 
 class SaveSystemTests(unittest.TestCase):
+    def test_failed_slot_replacement_preserves_previous_save(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "slot.json"
+            self.assertTrue(SaveSystem.save_game(GameState(characters=[Character("Vera")]), path).ok)
+            before = path.read_bytes()
+            with patch("game.gamestate.Path.replace", side_effect=PermissionError):
+                result = SaveSystem.save_game(GameState(characters=[Character("Iris")]), path)
+            self.assertFalse(result.ok)
+            self.assertEqual(path.read_bytes(), before)
+            self.assertEqual(list(Path(temp_dir).iterdir()), [path])
+
     def test_release_state_roundtrip_preserves_campaign_scars_assets_and_board(self):
         agent = Character(name="Nyx", role="samurai")
         agent.temporary_scars = [{"id": "burn", "label": "Neon Burn", "days_left": 3}]

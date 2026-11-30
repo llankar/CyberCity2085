@@ -27,8 +27,11 @@ class SaveSystem:
     @staticmethod
     def save_game(game_state: GameState, path: Path | str = DEFAULT_SAVE_PATH) -> SaveSystemResult:
         save_path = Path(path)
-        save_path.parent.mkdir(parents=True, exist_ok=True)
-        game_state.save(str(save_path))
+        try:
+            save_path.parent.mkdir(parents=True, exist_ok=True)
+            game_state.save(str(save_path))
+        except (OSError, TypeError, ValueError):
+            return SaveSystemResult(False, f"Campaign could not be saved to {save_path}.")
         return SaveSystemResult(True, f"Campaign saved to {save_path}.")
 
     @staticmethod

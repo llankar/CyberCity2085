@@ -1835,3 +1835,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Identify newly discovered intelligence in saved tactical mission debriefs.
 
 - [x] Preserve the campaign progress displayed in each tactical debrief.
+
+- [x] Preserve the previous campaign slot when writing or replacing a save fails.
