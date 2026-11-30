@@ -74,13 +74,13 @@ def test_playable_armor_fire_has_a_right_arm_channel(model_id):
     )
 
 def test_samurai_heavy_armor_uses_individual_skinned_animations():
-    path = Path("E:/CyberCity2085-3d-lab/outputs/samurai-heavy-rig/robot_actions.glb")
+    path = Path("E:/CyberCity2085-3d-lab/outputs/samurai-heavy-arm-fit/robot_actions.glb")
     if not path.is_file():
         pytest.skip("Samurai heavy armor export is not installed")
     with path.open("rb") as stream:
         _, _, _, json_size, _ = struct.unpack("<4s4I", stream.read(20))
         model = json.loads(stream.read(json_size))
     joints = set(model["skins"][0]["joints"])
-    assert {clip["name"] for clip in model["animations"]} >= {"Idle", "Walk", "Melee", "Hit", "Death"}
+    assert {clip["name"] for clip in model["animations"]} >= {"Idle", "Walk", "Melee", "Hit", "Death", "Shoot"}
     for clip in model["animations"]:
         assert any(channel["target"]["node"] in joints for channel in clip["channels"]), clip["name"]

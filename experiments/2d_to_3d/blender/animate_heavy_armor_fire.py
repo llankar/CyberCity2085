@@ -62,6 +62,43 @@ def bind_left_gauntlet(rig):
     print(f"Bound {len(indices)} gauntlet vertices to forearm.L")
 
 
+def bind_samurai_right_arm(rig):
+    body = next(obj for obj in rig.children if obj.type == "MESH")
+    shoulder = body.vertex_groups["upper_arm.R"]
+    forearm = body.vertex_groups["forearm.R"]
+    chest = body.vertex_groups["chest"]
+    matched = set()
+    for island in mesh_islands(body):
+        points = [body.data.vertices[index].co for index in island]
+        if max(point.x for point in points) > -0.12 or min(point.x for point in points) > -0.52:
+            continue
+        bottom = min(point.z for point in points)
+        top = max(point.z for point in points)
+        if 0.90 < bottom < 1.04 and 1.0 < top < 1.14 and len(island) < 100 and all(point.x < -0.50 for point in points):
+            for group in body.vertex_groups:
+                group.remove(island)
+            forearm.add(island, 1.0, "REPLACE")
+            matched.add("wrist")
+        elif 1.0 < bottom < 1.05 and 2.0 < top < 2.12 and len(island) > 5000:
+            for group in body.vertex_groups:
+                group.remove(island)
+            for index, point in zip(island, points):
+                # Keep the medial edge at the torso and blend the elbow on
+                # the outer portion of the reconstructed sleeve.
+                torso = clamp((point.x + 0.42) / 0.26) * clamp((point.z - 1.40) / 0.45)
+                wrist = clamp((1.50 - point.z) / 0.35) * (1.0 - torso)
+                for group, weight in ((chest, torso), (forearm, wrist), (shoulder, 1.0 - torso - wrist)):
+                    if weight > 0.0:
+                        group.add([index], weight, "REPLACE")
+            matched.add("sleeve")
+    if matched != {"wrist", "sleeve"}:
+        raise ValueError("Expected Samurai wrist and right sleeve islands")
+
+
+def clamp(value):
+    return max(0.0, min(1.0, value))
+
+
 def bind_playable_weapon(rig, profile):
     body = next(obj for obj in rig.children if obj.type == "MESH")
     heavy = profile == "power_armor_heavy"
@@ -112,7 +149,9 @@ def main():
     rig = next(obj for obj in bpy.context.scene.objects if obj.type == "ARMATURE")
     if args.profile == "corp37":
         bind_left_gauntlet(rig)
-    elif args.profile.startswith("power_armor"):
+    elif args.profile == "samurai_heavy":
+        bind_samurai_right_arm(rig)
+    else:
         bind_playable_weapon(rig, args.profile)
     animation = rig.animation_data
     for track in animation.nla_tracks:
