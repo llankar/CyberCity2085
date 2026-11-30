@@ -1,6 +1,7 @@
 param(
     [string]$Actor,
-    [ValidateRange(1000, 500000)][int]$Triangles = 60000
+    [ValidateRange(1000, 500000)][int]$Triangles = 60000,
+    [switch]$Textured
 )
 
 $ErrorActionPreference = 'Stop'
@@ -12,14 +13,22 @@ $env:TEMP = Join-Path $lab 'tmp'
 $env:TMP = $env:TEMP
 
 $assets = Get-ChildItem -LiteralPath $catalogue -Directory |
-    Where-Object { (!$Actor -or $_.Name -eq $Actor) -and (Test-Path -LiteralPath "$($_.FullName)/result.json") }
+    Where-Object { !$Actor -or $_.Name -eq $Actor }
 foreach ($asset in $assets) {
-    $source = Join-Path $asset.FullName 'mesh.glb'
-    $result = Get-Content -LiteralPath "$($asset.FullName)/result.json" -Raw | ConvertFrom-Json
+    $inputDirectory = $asset.FullName
+    $outputName = 'prepaint'
+    if ($Textured) {
+        $inputDirectory = Join-Path $inputDirectory 'paint_reduced'
+        $outputName = 'runtime_reduced'
+    }
+    $resultPath = Join-Path $inputDirectory 'result.json'
+    if (!(Test-Path -LiteralPath $resultPath)) { continue }
+    $source = Join-Path $inputDirectory 'mesh.glb'
+    $result = Get-Content -LiteralPath $resultPath -Raw | ConvertFrom-Json
     if ($result.status -ne 'PASS' -or !(Test-Path -LiteralPath $source)) { continue }
     $sourceHash = (Get-FileHash -LiteralPath $source).Hash
     if ($sourceHash -ne $result.glb_sha256) { throw "Source changed for $($asset.Name)" }
-    $output = Join-Path $asset.FullName 'prepaint'
+    $output = Join-Path $asset.FullName $outputName
     $reportPath = Join-Path $output 'review.json'
     $optimizedPath = Join-Path $output 'optimized.glb'
     if ((Test-Path -LiteralPath $reportPath) -and (Test-Path -LiteralPath $optimizedPath)) {
