@@ -207,6 +207,10 @@ def main():
         for label in view._renderer.paint._texts.values()
     )
     arcade.get_image().save(output / "briefing-large-overflow.png")
+    assert any(
+        label.visible and label.text.startswith(("₦+", "₦-"))
+        for label in view._renderer.paint._texts.values()
+    ), "The net funds card must display the NeoDollar symbol"
     # Empty lists do not create bogus agents/support/consequences or disable controls.
     gs.selected_agent_names = []
     gs.selected_asset_ids = []

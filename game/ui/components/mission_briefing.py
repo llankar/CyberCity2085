@@ -4,6 +4,7 @@ import arcade
 from game.i18n import t
 from game.agent_readiness import estimate_mission_stress, projected_stress
 from game.deployment import selected_deployable_agents
+from game.management.economy import format_neodollars
 from game.ui.layouts.world_map_beacons import Rect
 from game.ui.layouts.mission_briefing import briefing_layout
 from .character_sheet import CharacterSheetRenderer
@@ -246,7 +247,7 @@ class MissionBriefingRenderer(CharacterSheetRenderer):
                 "clock",
                 CYAN,
             ),
-            (l.reward, "net", f"{self.mission.fund_reward-cost:+,}", "coins", MINT),
+            (l.reward, "net", format_neodollars(self.mission.fund_reward - cost, signed=True), "coins", MINT),
         ]:
             self.paint.panel(rect, color)
             if key != "net":

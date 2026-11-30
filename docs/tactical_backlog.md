@@ -1691,3 +1691,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] FINALE-RECOVERY-EPILOGUE - Carry active operative recovery into the final roll call.
 - [x] FINALE-OUTCOME-ROUNDTRIP - Exercise all four endings and reload their player-facing summary in isolated cases.
 - [x] LARGE-TEXT-DEBRIEF-NARRATIVE - Keep the outcome heading readable and display the skill check attribute actually used.
+- [x] BRIEFING-NEODOLLAR-LABEL - Show the NeoDollar symbol on net funds in the briefing.
