@@ -202,8 +202,16 @@ def main():
     animation = rig.animation_data
     for track in animation.nla_tracks:
         track.mute = True
+    animation.action = None
+    # Evaluating a new action leaves unkeyed pose channels at their last value.
+    # Start with planted feet rather than inheriting a gait or shutdown pose.
+    for bone in rig.pose.bones:
+        bone.matrix_basis.identity()
     action = bpy.data.actions.new("Shoot")
     animation.action = action
+    for bone in rig.pose.bones:
+        bone.keyframe_insert("location", frame=1)
+        bone.keyframe_insert("rotation_euler", frame=1)
     # Keep the boots planted. Read the brief recoil through the shoulders and arms.
     for frame, right_arm, left_arm, chest, head in FIRE_POSES[args.profile]:
         for name, pitch in {

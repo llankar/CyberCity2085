@@ -78,6 +78,7 @@ def test_combat_robot_finish_preserves_rig_and_embeds_sensor_texture():
 
 @pytest.mark.parametrize("key", [
     "enemy_giant_robot_01_assault_mech",
+    "enemy_giant_robot_03_missile_artillery",
     "enemy_giant_robot_16_twin_cannon",
     "enemy_giant_robot_20_command_titan",
 ])
@@ -90,6 +91,16 @@ def test_giant_robot_has_complete_tactical_clips(key):
     assert row["production_export"] == f"individual/{key}.glb"
     assert row["skins"] and row["embedded_images"]
     assert set(row["clips"]) >= {"Idle", "Walk", "Shoot", "Hit", "Melee", "Death"}
+    if key == "enemy_giant_robot_03_missile_artillery":
+        from glb_document import Glb
+
+        model = Glb(portable_actor_exports()[row["production_export"]]).doc
+        fire = next(clip for clip in model["animations"] if clip["name"] == "Shoot")
+        rotation_nodes = {
+            model["nodes"][channel["target"]["node"]]["name"]
+            for channel in fire["channels"] if channel["target"]["path"] == "rotation"
+        }
+        assert {"thigh.L", "thigh.R", "shin.L", "shin.R", "foot.L", "foot.R"} <= rotation_nodes
 
 @pytest.mark.parametrize("model_id", ["power_armor", "power_armor_heavy"])
 def test_playable_armor_fire_has_a_right_arm_channel(model_id):

@@ -1944,4 +1944,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Review the giant assault mech at combat zoom and rig other giant robot body types.
 
 - [x] Stage Twin Cannon and Command Titan with six tactical clips each.
-- [ ] Correct Missile Artillery lower-leg binding before release selection.
+- [x] Isolate Missile Artillery firing pose from previous walk samples and stage the six-clip GLB.

@@ -60,6 +60,11 @@ def main():
         strip = track.strips[0]
         # Evaluate the same action slot as the GLB exporter, even when the NLA
         # tracks are saved muted or have zero influence.
+        # Sparse clips only address selected bones. Clear the previous pose
+        # before assigning a clip so the last sampled stride cannot leak in.
+        rig.animation_data.action = None
+        for bone in rig.pose.bones:
+            bone.matrix_basis.identity()
         rig.animation_data.action = strip.action
         rig.animation_data.action_slot = strip.action_slot
         start, end = strip.action_frame_start, strip.action_frame_end
