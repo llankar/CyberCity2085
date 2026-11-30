@@ -672,6 +672,12 @@ func run() -> void:
 	mission.battle_started = was_started
 	mission.turn_side = old_side
 	var psi_target := {"defense": 5}
+	var phantom := {"aim": 5, "position": Vector2i(1, 1)}
+	var lock_target := {"defense": 5, "position": Vector2i(2, 1)}
+	assert(mission._player_hit_chance(phantom, lock_target, "FIRE", "Sensor Lock") ==
+		mission._player_hit_chance(phantom, lock_target, "FIRE", "EMP Pulse") + 20)
+	assert(mission._action_damage("Sensor Lock") < mission._action_damage("EMP Pulse"))
+	assert(mission._action_range("Sensor Lock") < mission._action_range("EMP Pulse"))
 	assert(mission._player_hit_chance({"psi": 8}, psi_target, "PSI") ==
 		mission._player_hit_chance({"psi": 5}, psi_target, "PSI") + 6)
 	var medical_healing := {"Trauma Patch": 12, "Med Kit Pro": 16, "Nano-Repair Kit": 18}

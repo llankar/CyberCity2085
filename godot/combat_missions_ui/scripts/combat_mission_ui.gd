@@ -34,7 +34,7 @@ const _ACTION_DEFS: Dictionary = {
 	"Rocket Volley": {"type":"FIRE_AOE","range":24,"damage":10,"heal":0,"ap":2,"aoe_radius":2},
 	"Grenade": {"type":"FIRE_AOE","range":12,"damage":8,"heal":0,"ap":2,"aoe_radius":2},
 	"EMP Pulse": {"type":"FIRE","range":18,"damage":5,"heal":0,"ap":1},
-	"Sensor Lock": {"type":"FIRE","range":9,"damage":3,"heal":0,"ap":1},
+	"Sensor Lock": {"type":"FIRE","range":9,"damage":3,"heal":0,"ap":1,"hit_bonus":20},
 	"Stun Strike": {"type":"MELEE","range":1,"damage":4,"heal":0,"ap":1},
 	"Silent Kill": {"type":"MELEE","range":1,"damage":6,"heal":0,"ap":1},
 	"Shield Bash": {"type":"MELEE","range":1,"damage":6,"heal":0,"ap":1},
@@ -1788,10 +1788,11 @@ func _cover_hit_penalty(attacker: Dictionary, target: Dictionary, attack_type: S
 	return 0.0
 
 
-func _player_hit_chance(attacker: Dictionary, target: Dictionary, attack_type: String) -> float:
+func _player_hit_chance(attacker: Dictionary, target: Dictionary, attack_type: String, action_name: String = "") -> float:
 	var aim := int(attacker.get("psi" if attack_type == "PSI" else "aim", 5))
 	var defense := int(target.get("defense", 6))
-	return clampf(50.0 + aim * 2.0 - defense * 2.0 - _cover_hit_penalty(attacker, target, attack_type), 20.0, 95.0)
+	var bonus := int(_ACTION_DEFS.get(action_name, {}).get("hit_bonus", 0))
+	return clampf(50.0 + aim * 2.0 - defense * 2.0 + bonus - _cover_hit_penalty(attacker, target, attack_type), 20.0, 95.0)
 
 
 func _attack_enemy(target_index: int, action_name: String, watcher_index: int = -1) -> void:
@@ -1831,7 +1832,7 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 	player_units[attacker_index] = attacker
 
 	var atype := _action_type(action_name)
-	var chance := _player_hit_chance(attacker, target, atype)
+	var chance := _player_hit_chance(attacker, target, atype, action_name)
 	var hit := randf() * 100.0 < chance
 
 	var ekey := "e%d" % target_index
@@ -3099,6 +3100,7 @@ func _configure_visual_hud() -> void:
 	_hud.supported_actions = _ACTION_DEFS.keys()
 	_hud.action_tooltips = {
 		"First Aid": "1 AP. Restore up to 2 HP and stop bleeding on yourself or an adjacent ally.",
+		"Sensor Lock": "A shorter-range shot with +%d percentage points to hit." % _ACTION_DEFS["Sensor Lock"]["hit_bonus"],
 		"Defend": "%d AP ? Gain 3 defense until the next player turn or until you move." % _action_ap_cost("Defend"),
 		"Overwatch": "%d AP · Fire once if a moving hostile ends its move in sight and weapon range." % _action_ap_cost("Overwatch"),
 		"Psi Focus": "%d AP · Relieve up to %d stress per living, standing squad member." % [
@@ -3241,7 +3243,7 @@ func _update_visual_context() -> void:
 	var rng := _action_range(selected_action)
 	if rng == 0: rng = _role_attack_range(str(active.get("role", "")), selected_action)
 	var los: bool = _battlefield.has_los(from,to,[])
-	var chance := _player_hit_chance(active, target, atype)
+	var chance := _player_hit_chance(active, target, atype, selected_action)
 	_hud.target_info = target.duplicate()
 	_hud.target_anchor_node = _unit_tokens.get("e%d" % selected_target_index,null)
 	var portrait_key := str(target.get("name", "enemy"))

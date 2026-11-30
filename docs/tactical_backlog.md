@@ -1909,3 +1909,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-SUPPORT-PSI-LIMITS - Verify relief cap, repeat cost and recipient feedback in the native Godot support fixture.
 
 - [x] TACTICAL-SUPPORT-BLEEDING - Cover bleeding-only first aid and accurate healing credit in the native tactical regression.
+
+- [x] TACTICAL-PHANTOM-SENSOR-LOCK - Give the Phantom a short-range, higher-accuracy alternative to EMP Pulse.
