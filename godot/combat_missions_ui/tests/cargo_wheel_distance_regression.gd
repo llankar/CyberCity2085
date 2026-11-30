@@ -5,8 +5,8 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	if args.size() != 2:
-		push_error("Expected map GLB and actor directory")
+	if args.size() != 4:
+		push_error("Expected map GLB, actor directory, visual key and wheel count")
 		quit(1)
 		return
 	OS.set_environment("CYBERCITY_3D_INDIVIDUAL_MODELS", "1")
@@ -19,7 +19,7 @@ func run() -> void:
 	battlefield._u_axis = Vector2(400, 140)
 	battlefield._v_axis = Vector2(-280, 98)
 	var token = load("res://scripts/unit_visual.gd").new()
-	token.visual_key = "vehicle_terrestrial_civil_07_cargo_hauler"
+	token.visual_key = args[2]
 	root.add_child(token)
 	token.model_action = "move"
 	var tokens := {"v1": token}
@@ -28,16 +28,21 @@ func run() -> void:
 	var player := actor.get_meta("animation_player") as AnimationPlayer
 	var radius := float(actor.get_meta("wheel_radius", 0.0))
 	var passed := radius > 0.0 and not player.is_playing()
-	var wheel := actor.find_child("CargoWheel_*", true, false) as Node3D
-	var initial_wheel := wheel.transform
+	var wheels := actor.find_children("*Wheel_*", "MeshInstance3D", true, false)
+	passed = passed and wheels.size() == int(args[3])
+	var initial_wheels: Array[Transform3D] = []
+	for wheel: MeshInstance3D in wheels:
+		initial_wheels.append(wheel.transform)
 	var start := actor.position
 	token.position += Vector2(1, .35)
 	battlefield.sync_environment_actors(tokens, "v1")
 	var length := player.get_animation("Wheel_Roll").length
 	var expected := fposmod(start.distance_to(actor.position) * length / (TAU * maxf(radius, .001)), length)
 	passed = passed and expected > 0.0 and is_equal_approx(player.current_animation_position, expected)
-	passed = passed and not wheel.basis.is_equal_approx(initial_wheel.basis)
-	passed = passed and wheel.position.is_equal_approx(initial_wheel.origin)
+	for i in range(wheels.size()):
+		var wheel := wheels[i] as MeshInstance3D
+		passed = passed and not wheel.basis.is_equal_approx(initial_wheels[i].basis)
+		passed = passed and wheel.position.is_equal_approx(initial_wheels[i].origin)
 	passed = passed and (actor.basis.x.normalized()).dot((actor.position - start).normalized()) > .99
 	battlefield.sync_environment_actors(tokens, "v1")
 	passed = passed and is_equal_approx(player.current_animation_position, expected)
@@ -47,5 +52,5 @@ func run() -> void:
 	battlefield.sync_environment_actors(tokens, "v1")
 	passed = passed and not player.is_playing()
 	passed = passed and is_equal_approx(player.current_animation_position, fposmod(expected * 2, length))
-	print("Cargo wheel distance: ", "PASS" if passed else "FAIL", " radius=", radius, " phase=", player.current_animation_position)
+	print("Ground vehicle wheel distance: ", "PASS" if passed else "FAIL", " radius=", radius, " phase=", player.current_animation_position)
 	quit(0 if passed else 1)

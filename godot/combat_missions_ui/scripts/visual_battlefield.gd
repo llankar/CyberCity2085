@@ -421,7 +421,9 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		actor.set_meta("holstered_equipment", body.find_children("EquipmentHolstered_*", "Node3D", true, false))
 		var player := players[0] as AnimationPlayer
 		actor.set_meta("animation_player", player)
-		var wheel := body.find_child("CargoWheel_*", true, false) as MeshInstance3D
+		var wheel := body.find_child("VehicleWheel_*", true, false) as MeshInstance3D
+		if wheel == null:
+			wheel = body.find_child("CargoWheel_*", true, false) as MeshInstance3D
 		if wheel != null and player.has_animation("Wheel_Roll"):
 			actor.set_meta("wheel_radius", wheel.get_aabb().size.y * 0.5)
 		player.animation_finished.connect(_on_actor_clip_finished.bind(actor))

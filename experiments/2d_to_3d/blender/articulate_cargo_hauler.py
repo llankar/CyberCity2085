@@ -1,4 +1,4 @@
-﻿"""Extract the cargo hauler's six textured wheels and export a roll cycle."""
+﻿"""Separate painted ground vehicle wheels and export a roll cycle."""
 import argparse
 from math import tau
 from pathlib import Path
@@ -7,6 +7,13 @@ import sys
 import bmesh
 import bpy
 from mathutils import Matrix, Vector
+
+
+# Axle positions, vertical center, half-track, lateral cut band and radius.
+PROFILES = {
+    "cargo-hauler": ((-0.371, -0.202, 0.267), -0.201, 0.151, (0.106, 0.198), 0.083),
+    "family-transport": ((-0.280, 0.321), -0.233, 0.209, (0.155, 0.266), 0.091),
+}
 
 
 def keep_faces(mesh, predicate):
@@ -21,6 +28,7 @@ def keep_faces(mesh, predicate):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--profile", choices=PROFILES, default="cargo-hauler")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     args.output.mkdir(parents=True, exist_ok=True)
     scene = bpy.context.scene
@@ -28,17 +36,18 @@ def main():
     hull.data.transform(hull.matrix_world)
     hull.parent = None
     hull.matrix_world = Matrix.Identity(4)
-    hull.name = "CargoHaulerHull"
+    hull.name = args.profile + "_Hull"
     source = hull.data
     wheel_faces = set()
     wheels = []
-    for axle, x in enumerate((-0.371, -0.202, 0.267), start=1):
+    axles, height, half_track, (inner, outer), radius = PROFILES[args.profile]
+    for axle, x in enumerate(axles, start=1):
         for side in (-1, 1):
-            center = Vector((x, side * 0.151, -0.201))
+            center = Vector((x, side * half_track, height))
             candidates = {
                 face.index for face in source.polygons
-                if 0.106 < face.center.y * side < 0.198
-                and (face.center.x - x) ** 2 + (face.center.z - center.z) ** 2 < 0.083 ** 2
+                if inner < face.center.y * side < outer
+                and (face.center.x - x) ** 2 + (face.center.z - center.z) ** 2 < radius ** 2
             }
             if len(candidates) < 150 or wheel_faces.intersection(candidates):
                 raise ValueError(f"Invalid wheel segmentation at axle {axle}, side {side}")
@@ -46,7 +55,7 @@ def main():
             mesh = source.copy()
             keep_faces(mesh, candidates.__contains__)
             mesh.transform(Matrix.Translation(-center))
-            wheel = bpy.data.objects.new(f"CargoWheel_{axle}_{'L' if side > 0 else 'R'}", mesh)
+            wheel = bpy.data.objects.new(f"VehicleWheel_{axle}_{'L' if side > 0 else 'R'}", mesh)
             scene.collection.objects.link(wheel)
             wheel.location = center
             for frame, angle in ((1, 0), (31, tau)):
@@ -69,12 +78,12 @@ def main():
     for obj in scene.objects:
         obj.select_set(obj == hull or obj in wheels)
     bpy.ops.file.pack_all()
-    bpy.ops.wm.save_as_mainfile(filepath=str(args.output / "cargo-hauler.blend"))
+    bpy.ops.wm.save_as_mainfile(filepath=str(args.output / f"{args.profile}.blend"))
     bpy.ops.export_scene.gltf(
-        filepath=str(args.output / "cargo-hauler.glb"), export_format="GLB",
+        filepath=str(args.output / f"{args.profile}.glb"), export_format="GLB",
         use_selection=True, export_animation_mode="NLA_TRACKS", export_force_sampling=True,
     )
-    print("Cargo wheel faces:", [len(wheel.data.polygons) for wheel in wheels])
+    print("Wheel faces:", [len(wheel.data.polygons) for wheel in wheels])
 
 
 if __name__ == "__main__":
