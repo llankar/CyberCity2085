@@ -5,7 +5,8 @@
   "baseline": "47d593beda195d9dcdb2930a3fd7e7aa24c91fbd",
   "working_branch": "main",
   "active_batch": [
-    "ENGLISH-UI-01"
+    "ENGLISH-UI-01",
+    "WINDOWS-CANDIDATE-796DDB8D"
   ],
   "active_scope": {
     "owner_closed_except_concrete_regressions": ["maps", "illustrations", "animations", "atlases", "calibration", "Combat Visual 2.4/2.5", "Hangar", "Operative Dossier", "general economy", "Arcade/Godot integration"],
@@ -13,6 +14,15 @@
     "next_action": "Consolidate the verified large-text, narrative skill preview, NeoDollar and tactical movement tooltip changes that postdate c97e8f8b. Install the resulting candidate in isolation and verify the changed paths."
   },
   "tasks": [
+    {
+      "id": "WINDOWS-CANDIDATE-796DDB8D",
+      "title": "Install and verify the consolidated accessibility and combat build",
+      "status": "IN_PROGRESS",
+      "files": ["tools/build_windows.ps1", "installer/CyberCity2085.iss"],
+      "tests": ["Frozen startup and the revision-matched Godot fog fixture passed. The executable archive contains the updated briefing, debrief and narrative display. All 81 checked audio files match the previously installed candidate by SHA-256."],
+      "evidence": ["E:/CyberCity2085-builds/consolidated-796ddb8d.log", "E:/CyberCity2085-builds/verify-796ddb8d"],
+      "remaining": ["Verify the queued installation and installed startup, then rerun the changed tactical fixture from the installed tree."]
+    },
     {
       "id": "WINDOWS-CANDIDATE-C97E8F8B",
       "title": "Verify the Windows installer containing the finale updates",
