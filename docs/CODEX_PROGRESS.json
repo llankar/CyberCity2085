@@ -5,14 +5,33 @@
   "baseline": "47d593beda195d9dcdb2930a3fd7e7aa24c91fbd",
   "working_branch": "main",
   "active_batch": [
-    "WINDOWS-CANDIDATE-4C00719D"
+    "WINDOWS-CANDIDATE-93D982F3"
   ],
   "active_scope": {
     "owner_closed_except_concrete_regressions": ["maps", "illustrations", "animations", "atlases", "calibration", "Combat Visual 2.4/2.5", "Hangar", "Operative Dossier", "general economy", "Arcade/Godot integration"],
     "historical_actions_are_archived": true,
-    "next_action": "Audit active gameplay and release acceptance against current evidence. The 4c00719d isolated installer verification passed."
+    "next_action": "Verify the production archives and queued isolated installation for 93d982f3, including the packaged Phantom targeting script."
   },
   "tasks": [
+    {
+      "id": "WINDOWS-CANDIDATE-93D982F3",
+      "status": "IN_PROGRESS",
+      "files": [
+        "tools/build_windows.ps1",
+        "godot/combat_missions_ui/scripts/combat_mission_ui.gd"
+      ],
+      "tests": [
+        "Frozen smoke and bundled Godot tactical startup passed.",
+        "Packaged Phantom target preview and range/LOS feedback passed using the bundled engine."
+      ],
+      "evidence": [
+        "E:/CyberCity2085-builds/windows-93d982f3.log",
+        "E:/CyberCity2085-builds/phantom-frozen.stdout.log"
+      ],
+      "remaining": [
+        "Complete production compilation and verify the installed executable, Godot startup and combat script hash."
+      ]
+    },
     {
       "id": "WINDOWS-CANDIDATE-4C00719D",
       "status": "DONE",
