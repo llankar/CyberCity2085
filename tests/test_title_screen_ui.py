@@ -101,6 +101,24 @@ class TitleScreenUITest(unittest.TestCase):
         self.assertEqual(view._elapsed, 0)
         self.assertEqual(view._focus_amounts, [0, 0, 1, 0])
 
+    def test_continue_falls_back_to_the_next_readable_slot(self):
+        from game.gamestate import GameState
+
+        view = TitleView()
+        with tempfile.TemporaryDirectory() as folder:
+            newest = Path(folder) / "slot_2.json"
+            newest.write_text("{", encoding="utf-8")
+            older = Path(folder) / "slot_1.json"
+            GameState().save(older)
+            view._continue_available = True
+            view._continue_path = newest
+            view._continue_candidates = [newest, older]
+            with patch.object(view, "_go_management") as management:
+                view._activate("continue")
+            loaded = management.call_args.args[0]
+            self.assertIn("Loaded slot_1.json", loaded.event_log[-1])
+            self.assertEqual(newest.read_text(encoding="utf-8"), "{")
+
     @unittest.skipUnless(os.environ.get("DISPLAY"), "Real Arcade capture requires X11")
     def test_native_visual_controls_and_persistence(self):
         with tempfile.TemporaryDirectory() as folder:

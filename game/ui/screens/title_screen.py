@@ -28,6 +28,7 @@ class TitleView(arcade.View):
         self._renderer = None
         self._continue_available = False
         self._continue_path = None
+        self._continue_candidates = []
         self._reduced_motion = False
         self._focus_amounts = [1.0, 0.0, 0.0, 0.0]
         self._message = ""
@@ -62,9 +63,10 @@ class TitleView(arcade.View):
                     existing.append((path.stat().st_mtime_ns, path))
             except OSError:
                 continue
-        self._continue_path = (
-            max(existing, key=lambda pair: pair[0])[1] if existing else None
-        )
+        self._continue_candidates = [
+            path for _, path in sorted(existing, key=lambda pair: pair[0], reverse=True)
+        ]
+        self._continue_path = next(iter(self._continue_candidates), None)
         self._continue_available = self._continue_path is not None
         if not self._shown:
             self._hover_index = 1 if self._continue_available else 0
@@ -165,20 +167,24 @@ class TitleView(arcade.View):
                 return
             from game.persistence import SaveSystem
 
-            try:
-                if self._continue_path.name in {"campaign_before.json","campaign_after.json"}:
-                    from game.combat.checkpoints import load_combat_checkpoint
-                    loaded,_session_id=load_combat_checkpoint(self._continue_path)
-                else:
-                    loaded, _result = SaveSystem.load_game(self._continue_path)
-            except (OSError, ValueError, KeyError, TypeError, AttributeError):
-                loaded = None
-            if loaded is not None:
-                self._go_management(loaded)
-            else:
-                self._message = "SAVE UNAVAILABLE — NO CAMPAIGN WAS LOADED"
-                self._continue_available = False
-                self._hover_index = 0
+            for path in self._continue_candidates or [self._continue_path]:
+                try:
+                    if path.name in {"campaign_before.json", "campaign_after.json"}:
+                        from game.combat.checkpoints import load_combat_checkpoint
+
+                        loaded, _session_id = load_combat_checkpoint(path)
+                    else:
+                        loaded, _result = SaveSystem.load_game(path)
+                except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError):
+                    continue
+                if loaded is not None:
+                    if path != self._continue_path:
+                        loaded.add_event(f"Newest campaign save unreadable. Loaded {path.name}.")
+                    self._go_management(loaded)
+                    return
+            self._message = "SAVE UNAVAILABLE — NO CAMPAIGN WAS LOADED"
+            self._continue_available = False
+            self._hover_index = 0
             return
         if key == "settings":
             from game.ui.screens.settings_screen import SettingsView
