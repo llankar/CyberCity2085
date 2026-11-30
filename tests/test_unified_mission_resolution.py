@@ -521,3 +521,13 @@ def test_godot_rescue_remembers_both_agents_once(tmp_path):
     assert sum("Vera stopped the bleeding for me" in line for line in treated.history) == 1
     assert any(moment["kind"] == "rescue" and moment["patient_name"] == "Rook"
                for moment in state.latest_mission_debrief["tactical_moments"])
+
+def test_objective_credit_cannot_exceed_recorded_progress(tmp_path):
+    state, mission, session, result = scenario(tmp_path)
+    result.update(objective_progress=1, objective_total=2)
+    result["agents"][0]["objective_contribution"] = 2
+    with pytest.raises(ValueError, match="contributions exceed"):
+        resolve_godot_result(state, mission, result, session["session_id"])
+    assert not state.latest_mission_debrief
+    result["agents"][0]["objective_contribution"] = 1
+    assert resolve_godot_result(state, mission, result, session["session_id"]) is not None

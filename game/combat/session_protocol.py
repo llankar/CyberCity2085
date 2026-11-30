@@ -161,6 +161,11 @@ def validate_result(result, record, session_id):
                 integer(row['last_stand_hp'], 'last_stand_hp', 1, max(1, expected_hp // 4))
             for name in ['kills','damage_dealt','damage_taken','actions_used','objective_contribution','ally_hp_restored']:
                 if name in row:integer(row[name],name)
+    if 'objective_progress' in result:
+        credited = sum(row.get('objective_contribution', 0)
+                       for group in ('agents', 'support') for row in result[group])
+        if credited > result['objective_progress']:
+            raise ValueError('Reported objective contributions exceed mission progress')
     # Do not accept economy commands from the combat engine.
     if any(k in result for k in ['funds_earned','xp_per_agent','rewards']):
         raise ValueError('Rewards must be calculated by the campaign resolver')
