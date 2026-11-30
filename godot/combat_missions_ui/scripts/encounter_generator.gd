@@ -498,6 +498,12 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 		}
 		if giant:
 			u = apply_giant(u)
+			if category == "robot":
+				u["visual_asset"] = {
+					"heavy": "enemy_giant_robot_03_missile_artillery",
+					"elite": "enemy_giant_robot_16_twin_cannon",
+					"commander": "enemy_giant_robot_20_command_titan",
+				}.get(sub, "enemy_giant_robot_01_assault_mech")
 		units.append(u)
 
 	var geometry := mission.get("objective_geometry", {}) as Dictionary
