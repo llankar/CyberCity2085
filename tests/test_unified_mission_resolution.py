@@ -329,7 +329,7 @@ def test_native_godot_exports_last_stand_for_campaign_debrief(tmp_path):
 
 @pytest.mark.parametrize(("contract", "outcome"), [
     ("clinic_breach", "victory"), ("clinic_breach", "defeat"),
-    ("shelter_perimeter", "victory"), ("samurai_intercept", "victory"),
+    ("shelter_perimeter", "victory"), ("samurai_intercept", "victory"), ("sabotage", "victory"),
 ])
 def test_native_regional_outcome_is_applied_once_after_save_reload(tmp_path, contract, outcome):
     import subprocess
@@ -341,7 +341,12 @@ def test_native_regional_outcome_is_applied_once_after_save_reload(tmp_path, con
         pytest.skip("Godot unavailable")
     agent = Character("Vera", role="sniper")
     state = GameState(characters=[agent], selected_agent_names=["Vera"])
-    mission = next(m for m in _regional_missions("Chrome Warrens") if m.id == contract)
+    if contract == "sabotage":
+        from game.mission_templates import create_mission_templates
+
+        mission = next(m for m in create_mission_templates("Chrome Warrens") if m.id == contract)
+    else:
+        mission = next(m for m in _regional_missions("Chrome Warrens") if m.id == contract)
     state.active_mission = mission
     handoff = write_godot_combat_handoff(state, mission, handoff_path=tmp_path / "handoff.json")
     handoff, session = create_session(state, mission, handoff)
@@ -356,6 +361,8 @@ def test_native_regional_outcome_is_applied_once_after_save_reload(tmp_path, con
     assert f"REGIONAL_NATIVE_OUTCOME_PASSED objective={mission.objective_type} outcome={outcome}" in output, output
     if mission.objective_type == "defend":
         assert "DEFENSE_REACTION_CHECK_PASSED" in output, output
+    if contract == "sabotage":
+        assert "SABOTAGE_COUNTERPUSH_CHECK_PASSED" in output, output
     result = json.loads(Path(session["result_path"]).read_text(encoding="utf-8"))
     assert result["outcome"] == outcome
     assert result["objective_completed"] is (outcome == "victory")

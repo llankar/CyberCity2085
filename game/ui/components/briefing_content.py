@@ -55,6 +55,8 @@ def briefing_lines(gs, mission, facts):
             "In Godot combat, a contested terminal can reroute the download through a field proxy. "
             "Starting the reroute costs 1 AP and adds one objective step."
         )
+    elif mission.objective_type == "sabotage_window":
+        objective.append("Arm the charge for 1 AP, then survive the enemy counterpush.")
     return {
         "objective": objective,
         "complications": facts["complications"] or [tr("none_complications")],

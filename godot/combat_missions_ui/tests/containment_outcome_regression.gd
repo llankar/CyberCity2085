@@ -49,6 +49,20 @@ func run() -> void:
 		mission.turn_side = "enemy"
 		mission._resolve_enemy_turn()
 		assert(mission._containment_breached())
+	elif kind == "sabotage_window":
+		var operative: Dictionary = mission.player_units[mission.active_player_index]
+		var marker: Vector2i = mission.objective.cell
+		operative["position"] = marker + Vector2i.LEFT
+		assert(not mission._battlefield.is_wall(operative.position) and not mission._objective_under_guard(operative))
+		var arming_turn: int = mission.turn_number
+		var initial_ap: int = operative.ap
+		mission._on_cell_clicked(marker)
+		assert(mission.objective_progress == 1 and operative.ap == initial_ap - 1)
+		assert(mission.objective.hold_until_turn == arming_turn + 1 and not mission.battle_ended)
+		mission._end_player_turn()
+		mission._resolve_enemy_turn()
+		assert(mission.turn_number == arming_turn + 1 and mission._enemy_alive_count() > 0)
+		print("SABOTAGE_COUNTERPUSH_CHECK_PASSED")
 	elif kind == "defend":
 		assert(not mission._defense_zone_breached())
 		_check_defense_reaction(mission)
