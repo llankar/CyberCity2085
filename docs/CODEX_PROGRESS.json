@@ -10,12 +10,12 @@
   "active_scope": {
     "owner_closed_except_concrete_regressions": ["maps", "illustrations", "animations", "atlases", "calibration", "Combat Visual 2.4/2.5", "Hangar", "Operative Dossier", "general economy", "Arcade/Godot integration"],
     "historical_actions_are_archived": true,
-    "next_action": "Wait for the 4c00719d production compilation and its isolated installation. Verify the installed launcher, Godot startup, and the two new UI backgrounds against staging before auditing final Windows acceptance."
+    "next_action": "Audit active gameplay and release acceptance against current evidence. The 4c00719d isolated installer verification passed."
   },
   "tasks": [
     {
       "id": "WINDOWS-CANDIDATE-4C00719D",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "files": [
         "tools/build_windows.ps1",
         "installer/CyberCity2085.iss",
@@ -30,7 +30,7 @@
         "E:/CyberCity2085-builds/verify-4c00719d-isolated/verify.stdout.log"
       ],
       "remaining": [
-        "Complete production compilation and the queued isolated installation of the updated candidate."
+        "No remaining isolated fixture installation checks."
       ]
     },
     {
