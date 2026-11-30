@@ -112,6 +112,8 @@ arm_groups={group.index for group in body.vertex_groups if group.name in arm_nam
 coat_corrected=0
 for vertex in body.data.vertices:
     z=vertex.co.z;limit=.20+.20*max(0,min(1,(1.35-z)/.5))
+    if args.split_raider_rifle:
+        limit = min(limit, 0.31)
     if z>=1.35 or abs(vertex.co.x)>=limit:continue
     bad=[weight.group for weight in vertex.groups if weight.group in arm_groups and weight.weight>0]
     if not bad:continue
@@ -125,11 +127,27 @@ for vertex in body.data.vertices:
         for group,weight in remaining:body.vertex_groups[group].add([vertex.index],weight/total,'REPLACE')
     coat_corrected+=1
 print('UNARMED175_COAT_WEIGHTS',coat_corrected,flush=True)
+if args.split_raider_rifle:
+    # Keep thigh panels attached to the leg even if heat binding succeeded
+    # locally next to the fingers.
+    for vertex in body.data.vertices:
+        x, _, z = vertex.co
+        if abs(x) > 0.34 or not 0.62 < z < 0.89:
+            continue
+        for weight in list(vertex.groups):
+            body.vertex_groups[weight.group].remove([vertex.index])
+        group_name = "thigh_l" if x > 0 else "thigh_r"
+        group = body.vertex_groups.get(group_name) or body.vertex_groups.new(name=group_name)
+        group.add([vertex.index], 1.0, "REPLACE")
 filled = 0
 if args.fill_unweighted:
     deform_bones = [bone for bone in target.data.bones if bone.use_deform]
     segments = [(bone.name, bone.head_local.copy(), bone.tail_local - bone.head_local)
                 for bone in deform_bones]
+    if args.split_raider_rifle:
+        segments = [segment for segment in segments if not segment[0].startswith(
+            ("thumb_", "index_", "middle_", "ring_", "pinky_")
+        )]
     groups = {bone.name: body.vertex_groups.get(bone.name) or body.vertex_groups.new(name=bone.name)
               for bone in deform_bones}
 
@@ -151,6 +169,20 @@ if args.fill_unweighted:
             if args.split_raider_rifle and z < 1.05 and abs(x) < 0.33 and z >= 0.72:
                 # Belt and hip plates stay out of the firing arm's weights.
                 groups["pelvis"].add([vertex.index], 1.0, "REPLACE")
+                filled += 1
+                continue
+            if args.split_raider_rifle and x < -0.15 and 0.8 < z < 1.55:
+                # Blend across the shoulder hinge; a chest plate should not
+                # inherit hand or elbow weights merely because it is nearby.
+                arm = max(0.0, min(1.0, (-x - 0.19) / 0.16))
+                elbow = max(0.0, min(1.0, (1.22 - z) / 0.16))
+                wrist = max(0.0, min(1.0, (0.95 - z) / 0.12))
+                for name, weight in (("spine_03", 1.0 - arm),
+                                     ("upperarm_r", arm * (1.0 - elbow)),
+                                     ("lowerarm_r", arm * elbow * (1.0 - wrist)),
+                                     ("hand_r", arm * elbow * wrist)):
+                    if weight > 0.0:
+                        groups[name].add([vertex.index], weight, "REPLACE")
                 filled += 1
                 continue
             if z < 0.72:

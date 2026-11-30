@@ -2003,3 +2003,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] Export the Raider Heavy rifle as a separate rigid mesh attached to the right hand.
 - [ ] Correct Raider Heavy shoulder deformation in the firing pose before production selection.
+
+- [x] Remove finger influence from Raider Heavy thigh plates and check native action dispatch on the corrected trial.
+- [ ] Review the corrected Raider Heavy at tactical zoom before making a production selection.
