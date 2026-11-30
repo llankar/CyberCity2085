@@ -1896,9 +1896,7 @@ func _resolve_enemy_turn() -> void:
 					_trigger_overwatch(i)
 			else:
 				_enemy_containment_support(i)
-		elif defending and i in breachers and _advance_defense_breacher(i):
-			_trigger_overwatch(i)
-		else:
+		elif not (defending and i in breachers and _advance_defense_breacher(i)):
 			_enemy_act(i)
 		if battle_ended:
 			return
@@ -2358,14 +2356,23 @@ func _advance_defense_breacher(enemy_index: int) -> bool:
 		var route: Array[Vector2i] = _battlefield.find_path(start, cell, occupied)
 		if route.size() >= 2 and (best_route.is_empty() or route.size() < best_route.size()):
 			best_route = route
-	if best_route.is_empty() or _is_cell_occupied(best_route[1], -1, enemy_index):
+	var steps := mini(int(enemy.get("ap", 0)), best_route.size() - 1)
+	var traveled: Array[Vector2i] = [start]
+	for index in range(1, steps + 1):
+		var destination := best_route[index]
+		if _is_cell_occupied(destination, -1, enemy_index):
+			break
+		enemy["position"] = destination
+		traveled.append(destination)
+		_trigger_overwatch(enemy_index)
+		if battle_ended or int(enemy.get("hp", 0)) <= 0 or _defense_zone_breached():
+			break
+	if traveled.size() == 1:
 		return false
-	var destination := best_route[1]
-	enemy["position"] = destination
 	enemy["ap"] = 0
 	var key := "e%d" % enemy_index
-	if _unit_tokens.has(key):
-		_visual_move_token(key, best_route.slice(0, 2), enemy)
+	if _unit_tokens.has(key) and not battle_ended and int(enemy.get("hp", 0)) > 0:
+		_visual_move_token(key, traveled, enemy)
 	return true
 
 func _enemy_hit_chance(enemy_index: int, target_index: int, attack_type: String, base_hit: float) -> float:

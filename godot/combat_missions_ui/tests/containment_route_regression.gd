@@ -38,6 +38,19 @@ func run() -> void:
 	mission._enemy_containment_support(1)
 	passed = passed and shots.size() == 1 and reserve["ap"] == 0
 	passed = passed and reserve["position"] == Vector2i(15, 10)
+	mission.objective = {"type": "defend", "cell": Vector2i(16, 10)}
+	mission.enemy_units.clear()
+	mission.player_units.clear()
+	reserve["position"] = Vector2i(20, 10)
+	reserve["ap"] = 2
+	mission.enemy_units.append(reserve)
+	var advanced: bool = mission._advance_defense_breacher(0)
+	passed = passed and advanced and reserve["position"] == Vector2i(18, 10)
+	passed = passed and reserve["ap"] == 0 and not mission._defense_zone_breached()
+	reserve["ap"] = 2
+	advanced = mission._advance_defense_breacher(0)
+	passed = passed and advanced and reserve["position"] == Vector2i(17, 10)
+	passed = passed and mission._defense_zone_breached()
 	print("CONTAINMENT_ROUTE_PASS" if passed else "CONTAINMENT_ROUTE_FAIL")
 	mission.free()
 	battlefield.free()
