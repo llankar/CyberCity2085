@@ -19,9 +19,9 @@
       "title": "Generate textured 3D combat actors and vehicles",
       "status": "IN_PROGRESS",
       "files": ["experiments/2d_to_3d/generate_actor_catalogue.py", "experiments/2d_to_3d/run_hunyuan_shape.py"],
-      "tests": ["Extracted 233 references from the existing combat atlases. Hunyuan imported successfully and began loading its local shape weights."],
-      "evidence": ["E:/CyberCity2085-3d-lab/tmp/actor-catalogue.log"],
-      "remaining": ["Generate and texture five family representatives, review their combat-scale renders, then extend the workflow to the remaining references."]
+      "tests": ["Extracted 233 references from the existing combat atlases. All five representative shape runs exported and reloaded their GLBs successfully. Paint loaded local models for the texture pass."],
+      "evidence": ["E:/CyberCity2085-3d-lab/tmp/actor-catalogue.log", "E:/CyberCity2085-3d-lab/tmp/actor-catalogue-paint.log", "E:/CyberCity2085-3d-lab/generated/actor_catalogue"],
+      "remaining": ["Finish the texture pass and optimized Blender exports for the five representatives, review their combat-scale renders, then extend the workflow to the remaining references."]
     },
     {
       "id": "WINDOWS-CANDIDATE-931B9F61",
