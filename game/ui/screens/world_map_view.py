@@ -743,7 +743,7 @@ class MissionWorldMapView(GameView):
             self._message = ""
             return
         if action == "confirm_mission":
-            self._back_to_management()
+            self._back_to_management(room="squad")
             return
         if action == "launch_mission":
             self._launch_selected_mission()
@@ -837,12 +837,14 @@ class MissionWorldMapView(GameView):
     def _draw_text_mission_details(self, left, bottom, right, top, tm):
         self._briefing(left, bottom, right, top, tm, tm.district_type.upper(), True)
 
-    def _back_to_management(self) -> None:
+    def _back_to_management(self, *, room: str | None = None) -> None:
         from game.ui.screens.management_screen import ManagementView
 
         view = ManagementView(self.game_state)
         view.setup()
         self.window.show_view(view)
+        if room is not None:
+            view._open_hub_room(room)
 
 
 __all__ = ["MissionWorldMapView", "WorldMapLayout", "build_world_map_layout"]

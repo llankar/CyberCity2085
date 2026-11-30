@@ -161,9 +161,11 @@ def main():
             ) as destination:
                 click("confirm_mission")
                 destination.return_value.setup.assert_called_once()
-                assert destination.return_value.active_tab == "squad"
+                destination.return_value._open_hub_room.assert_called_once_with("squad")
+                destination.return_value._open_hub_room.reset_mock()
                 click("back")
                 view.on_key_press(arcade.key.ESCAPE, 0)
+                destination.return_value._open_hub_room.assert_not_called()
                 assert show.call_count == 3
             show.reset_mock()
             with patch(
