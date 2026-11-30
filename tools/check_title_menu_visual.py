@@ -33,7 +33,7 @@ def main():
     ), patch(
         "game.audio.SoundManager.get", return_value=music
     ), patch(
-        "game.combat.checkpoints.latest_combat_checkpoint", return_value=None
+        "game.combat.checkpoints.iter_combat_checkpoints", return_value=()
     ):
         view = TitleView()
         window.show_view(view)
@@ -167,9 +167,10 @@ def main():
         # Preserve the old artwork fallback, plus a procedural last resort.
         set_text_size("medium")
         view._message = ""
-        with patch(
-            "game.ui.screens.title_screen._TITLE_VISUAL_ASSET",
-            Path(directory) / "missing.png",
+        missing_art = Path(directory) / "missing.png"
+        with (
+            patch("game.ui.screens.title_screen.TITLE_SKYLINE", missing_art),
+            patch("game.ui.screens.title_screen._TITLE_VISUAL_ASSET", missing_art),
         ):
             view._background_texture = view._load_background_texture()
         assert view._background_texture is not None
