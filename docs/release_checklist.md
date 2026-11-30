@@ -290,3 +290,4 @@ Pass `-ScratchRoot E:\CyberCity2085-builds` to keep the package, build
 intermediates, cache, and process temporary files together on `E:`. The
 directory must already exist. Each invocation creates a fresh
 `cybercity-build-<id>` directory and prints the verified executable path.
+- Consolidated candidate 1133238a passed isolated silent setup and installed headless smoke on Windows. Evidence and SHA-256 manifest are under E:/CyberCity2085-builds/verify-1133238a.
