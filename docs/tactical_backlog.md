@@ -1879,3 +1879,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Complete firing for both playable powered armors in the experimental catalogue.
 - [x] Stage the heavy playable armor with its textured weapon attached to the firing arm.
 - [x] Bind the standard armor rifle to its firing pose and clean the heavy hip fragments.
+- [x] Stage a distinct support drone treatment pose with continuous rotor animation.

@@ -1,0 +1,52 @@
+extends SceneTree
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func run() -> void:
+	var args := OS.get_cmdline_user_args()
+	if args.size() != 2:
+		push_error("Expected map GLB and actor directory")
+		quit(1)
+		return
+	OS.set_environment("CYBERCITY_3D_INDIVIDUAL_MODELS", "1")
+	var battlefield = load("res://scripts/visual_battlefield.gd").new()
+	root.add_child(battlefield)
+	if not battlefield.load_environment_model(args[0]):
+		quit(1)
+		return
+	battlefield._actor_root = args[1]
+	battlefield._u_axis = Vector2(400, 140)
+	battlefield._v_axis = Vector2(-280, 98)
+	var token = load("res://scripts/unit_visual.gd").new()
+	root.add_child(token)
+	token.visual_key = "robot_support"
+	var tokens := {"p0": token}
+	battlefield.sync_environment_actors(tokens, "p0")
+	var actor: Node3D = battlefield._actor_models.get("p0", {}).get("model")
+	if actor == null or not actor.has_meta("animation_player"):
+		quit(1)
+		return
+	var player := actor.get_meta("animation_player") as AnimationPlayer
+	var treatment := actor.find_child("TreatmentFlight", true, false) as Node3D
+	var rotors := actor.find_children("TaxiRotor_*", "Node3D", true, false)
+	var passed := player.current_animation == "Rotor_Spin" and treatment != null and rotors.size() == 4
+	token.play_action("heal")
+	battlefield.sync_environment_actors(tokens, "p0")
+	passed = passed and player.current_animation == "MedicalAid"
+	if passed:
+		player.seek(0.0, true)
+		var level := treatment.transform
+		var initial_rotors: Array[Transform3D] = []
+		for rotor: Node3D in rotors:
+			initial_rotors.append(rotor.transform)
+		player.seek(0.3, true)
+		passed = treatment.position.y < level.origin.y and not treatment.basis.is_equal_approx(level.basis)
+		for i in rotors.size():
+			var rotor := rotors[i] as Node3D
+			passed = passed and rotor.position.is_equal_approx(initial_rotors[i].origin)
+			passed = passed and not rotor.basis.is_equal_approx(initial_rotors[i].basis)
+		player.advance(1.0)
+		passed = passed and player.current_animation == "Rotor_Spin" and treatment.transform.is_equal_approx(level)
+	print("Support drone treatment: ", "PASS" if passed else "FAIL")
+	quit(0 if passed else 1)
