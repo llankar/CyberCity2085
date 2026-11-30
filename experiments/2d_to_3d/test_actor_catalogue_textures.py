@@ -77,6 +77,8 @@ def test_combat_robot_finish_preserves_rig_and_embeds_sensor_texture():
 
 
 @pytest.mark.parametrize("key", [
+    "enemy_corp_37_power_armor_heavy",
+    "enemy_corp_samurai_power_armor_heavy",
     "enemy_corp_37_power_armor_grunt",
     "enemy_corp_37_power_armor_elite",
     "enemy_corp_samurai_power_armor_grunt",
