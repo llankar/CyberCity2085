@@ -5,14 +5,21 @@
   "baseline": "47d593beda195d9dcdb2930a3fd7e7aa24c91fbd",
   "working_branch": "main",
   "active_batch": [
-    "WINDOWS-CANDIDATE-93D982F3"
+    "TACTICAL-RELEASE-ACCEPTANCE"
   ],
   "active_scope": {
     "owner_closed_except_concrete_regressions": ["maps", "illustrations", "animations", "atlases", "calibration", "Combat Visual 2.4/2.5", "Hangar", "Operative Dossier", "general economy", "Arcade/Godot integration"],
     "historical_actions_are_archived": true,
-    "next_action": "Reconcile final release criteria after successful 93d982f3 setup, isolated installation and installed Phantom preview."
+    "next_action": "Review remaining tactical balance evidence in isolated encounters. The owner accepted the Windows installer."
   },
   "tasks": [
+    {
+      "id": "TACTICAL-RELEASE-ACCEPTANCE",
+      "status": "IN_PROGRESS",
+      "remaining": [
+        "Check tactical class and support trade-offs beyond the isolated Phantom and PSI tests."
+      ]
+    },
     {
       "id": "WINDOWS-CANDIDATE-93D982F3",
       "status": "DONE",
