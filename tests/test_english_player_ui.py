@@ -159,6 +159,14 @@ def test_godot_player_copy_does_not_expose_debug_or_engine_labels():
     assert '_log_event("WALL TEST' not in source
 
 
+def test_godot_hud_does_not_declare_death_before_campaign_resolution():
+    scripts = ROOT / "godot/combat_missions_ui/scripts"
+    for name in ("hud_controller.gd", "visual_hud.gd"):
+        source = (scripts / name).read_text(encoding="utf-8")
+        assert '"DOWNED"' in source
+        assert '"K.I.A."' not in source
+
+
 def test_godot_project_scripts_parse_when_native_editor_is_available(tmp_path):
     from game.combat.godot_bridge import find_godot_executable
 

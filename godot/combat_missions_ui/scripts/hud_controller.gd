@@ -338,7 +338,7 @@ func _draw_portrait_strip() -> void:
 
 		if dead:
 			draw_rect(Rect2(x, strip_y + 2.0, CARD_W, card_h - 2.0), Color(0, 0, 0, 0.72), true)
-			_ds_center("K.I.A.", Vector2(x + CARD_W * 0.5, strip_y + card_h * 0.5 + 4.0),
+			_ds_center("DOWNED", Vector2(x + CARD_W * 0.5, strip_y + card_h * 0.5 + 4.0),
 					   10, ENEMY_COL, CARD_W)
 			continue
 

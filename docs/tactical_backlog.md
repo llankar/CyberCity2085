@@ -1694,3 +1694,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] BRIEFING-NEODOLLAR-LABEL - Show the NeoDollar symbol on net funds in the briefing.
 - [x] GODOT-MOVE-BUDGET-TOOLTIP - Report the current movement budget and suppression penalty before movement.
 - [x] LARGE-TEXT-MANAGEMENT-BALANCES - Fit complete resource values in all six management headers.
+- [x] GODOT-HUD-DOWNED-LABEL - Keep incapacitated agents marked downed until campaign casualty resolution.

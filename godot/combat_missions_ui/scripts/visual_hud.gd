@@ -243,7 +243,7 @@ func _draw_roster() -> void:
 			for n in range(ap): draw_rect(Rect2(x+5+n*11,y+119,8,3),NEON)
 		if int(u.get("hp",0)) <= 0:
 			draw_rect(rect,Color(0,0,0,0.75))
-			_ds("K.I.A.",Vector2(x+8,y+65),20,ENEMY_COL)
+			_ds("DOWNED",Vector2(x+8,y+65),18 if active else 12,ENEMY_COL)
 		x += w+7.0
 
 func _portrait(tex: Texture2D, rect: Rect2) -> void:
