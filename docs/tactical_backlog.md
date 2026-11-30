@@ -1970,3 +1970,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Hand off the player phase after all in-flight enemy movement and queued shot callbacks.
 
 - [x] Review the Godot handoff in a rendered scene driven by the normal End Turn action and two moving AI enemies.
+
+- [x] Stage Corp 37 grunt and elite powered armor with six native tactical animations.
+- [ ] Fix Samurai grunt and elite weapon binding and produce both powered armor commander models.

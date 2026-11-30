@@ -77,6 +77,8 @@ def test_combat_robot_finish_preserves_rig_and_embeds_sensor_texture():
 
 
 @pytest.mark.parametrize("key", [
+    "enemy_corp_37_power_armor_grunt",
+    "enemy_corp_37_power_armor_elite",
     "enemy_giant_robot_01_assault_mech",
     "enemy_giant_robot_02_quadruped_siege",
     "enemy_giant_robot_03_missile_artillery",
@@ -86,7 +88,7 @@ def test_combat_robot_finish_preserves_rig_and_embeds_sensor_texture():
     "enemy_giant_robot_16_twin_cannon",
     "enemy_giant_robot_20_command_titan",
 ])
-def test_giant_robot_has_complete_tactical_clips(key):
+def test_painted_mechanical_actor_has_complete_tactical_clips(key):
     from glb_document import Glb
     from portable_catalogue import LAB, actor_coverage, portable_actor_exports
 
