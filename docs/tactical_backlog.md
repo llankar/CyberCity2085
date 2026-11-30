@@ -1936,3 +1936,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] 3D-RECON-BUGGY - Clean the patchy body surfaces and review at tactical zoom.
 
 - [x] 3D-RECON-BUGGY-SHELL - Restore visible open-shell faces through the buggy material while preserving the original mesh and wheel animation.
+
+- [x] 3D-RECON-BUGGY - Compare single- and two-sided variants in the full combat UI at close tactical zoom.
+- [ ] 3D-RECON-BUGGY - Improve hull contrast against Convoy Crossing rubble in the next grouped actor paint pass.
