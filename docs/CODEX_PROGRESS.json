@@ -5,7 +5,8 @@
   "baseline": "47d593beda195d9dcdb2930a3fd7e7aa24c91fbd",
   "working_branch": "main",
   "active_batch": [
-    "ENGLISH-UI-01"
+    "ENGLISH-UI-01",
+    "WINDOWS-CANDIDATE-931B9F61"
   ],
   "active_scope": {
     "owner_closed_except_concrete_regressions": ["maps", "illustrations", "animations", "atlases", "calibration", "Combat Visual 2.4/2.5", "Hangar", "Operative Dossier", "general economy", "Arcade/Godot integration"],
@@ -13,6 +14,15 @@
     "next_action": "Verify the remaining English UI states against the available native captures."
   },
   "tasks": [
+    {
+      "id": "WINDOWS-CANDIDATE-931B9F61",
+      "title": "Verify the Windows delivery with the headquarters notification fix",
+      "status": "IN_PROGRESS",
+      "files": ["game/ui/components/headquarters.py", "tools/check_headquarters_visual.py"],
+      "tests": ["The native HQ driver passed five viewport sizes, and the 1280x720 Large capture was inspected. The frozen smoke passed startup, save roundtrip and bundled Godot startup. The embedded HQ notification uses the corrected header and room geometry."],
+      "evidence": ["E:/CyberCity2085-builds/consolidated-931b9f61.log", "E:/CyberCity2085-3d-lab/tmp/headquarters-notice-fix/hq-large-text.png"],
+      "remaining": ["Verify isolated installation and installed smoke, and record installer hashes."]
+    },
     {
       "id": "WINDOWS-CANDIDATE-C8EAABB4",
       "title": "Verify the Windows installer with the Prepare Squad navigation fix",
