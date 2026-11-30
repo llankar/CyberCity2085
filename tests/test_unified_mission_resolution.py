@@ -125,7 +125,7 @@ def test_final_mission_epilogue_includes_its_own_reputation_award(tmp_path):
 
     ending = state.campaign.ending
     assert ending is not None
-    assert any('Vera "Keymaker"' in line and "objective_specialist" in line for line in ending.agent_epilogues)
+    assert any('Vera "Keymaker"' in line and "Objective Specialist" in line for line in ending.agent_epilogues)
     assert sum(event.startswith("[FINALE]") for event in state.event_log) == 1
     assert resolve_godot_result(state, mission, result, session["session_id"]) is None
     assert state.campaign.ending is ending
@@ -201,6 +201,19 @@ def test_result_rejects_negative_objective_contribution(tmp_path):
     result['agents'][0]['objective_contribution'] = -1
     with pytest.raises(ValueError, match='objective_contribution'):
         validate_result(result, state.combat_sessions[session['session_id']], session['session_id'])
+
+
+def test_result_validates_objective_progress_against_a_known_total(tmp_path):
+    state, _, session, result = scenario(tmp_path)
+    session_id = session["session_id"]
+    record = state.combat_sessions[session_id]
+    result.update(outcome="retreat", objective_completed=False, objective_progress=2)
+    validate_result(result, record, session_id)
+    result["objective_total"] = 4
+    validate_result(result, record, session_id)
+    result["objective_total"] = 1
+    with pytest.raises(ValueError, match="Objective progress cannot exceed its total"):
+        validate_result(result, record, session_id)
 
 
 @pytest.mark.parametrize('outcome',['defeat','retreat'])

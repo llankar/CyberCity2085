@@ -163,14 +163,16 @@ func _prepared_path() -> String:
 	return str(_session.get("prepared_path",_result_path()+".prepared"))
 
 func _payload(phase: String) -> Dictionary:
-	return {"protocol_version":2,"session_id":_session.get("session_id",""),"mission_id":_session.get("mission_id",""),
+	var payload := {"protocol_version":2,"session_id":_session.get("session_id",""),"mission_id":_session.get("mission_id",""),
 		"phase":phase,"outcome":_outcome,"turn_reached":int(_result.get("turn_number",1)),
 		"initial_enemy_count":int(_result.get("initial_enemy_count",0)),"enemies_spawned_total":int(_result.get("enemies_spawned_total",_result.get("initial_enemy_count",0))),"enemies_killed":int(_result.get("enemies_killed",0)),
 		"agents":_result.get("agents",[]),"support":_result.get("support",[]),
 		"objective_completed":_result.get("objective_completed",false),"objective_progress":_result.get("objective_progress",0),
-		"objective_total": int(_result.get("objective_total", 1)),
 		"heavy_strike_used":_result.get("heavy_strike_used",false),
 		"music_playback":_result.get("music_playback",{})}
+	if _result.has("objective_total"):
+		payload["objective_total"] = int(_result["objective_total"])
+	return payload
 
 func _publish(path: String,payload: Dictionary) -> bool:
 	return preload("res://scripts/session_mailbox.gd").publish(path, payload)
