@@ -131,3 +131,34 @@ def test_windows_actor_staging_allowlists_only_reviewed_models():
         with actors[f"individual/{key}.glb"].open("rb") as stream:
             _, _, _, json_size, _ = struct.unpack("<4s4I", stream.read(20))
             assert json.loads(stream.read(json_size))["animations"], key
+
+
+def test_shared_portable_map_files_preserve_source_geometry():
+    from collections import defaultdict
+    from hashlib import file_digest
+    from portable_catalogue import portable_catalogue
+
+    if not Path("E:/CyberCity2085-3d-lab/current-catalogue/maps_3d").is_dir():
+        pytest.skip("Experimental map catalogue is not installed")
+    maps, _ = portable_catalogue()
+    shared = defaultdict(list)
+    for key, model in maps.items():
+        shared[model].append(Path("assets/maps") / key)
+
+    for identifiers in shared.values():
+        reference, *aliases = identifiers
+        if not aliases:
+            continue
+        with reference.with_suffix(".png").open("rb") as image:
+            reference_digest = file_digest(image, "sha256").digest()
+        for alias in aliases:
+            with alias.with_suffix(".png").open("rb") as image:
+                assert file_digest(image, "sha256").digest() == reference_digest, alias
+            for suffix, metadata in ((".walls.json", "image"), (".wall-traces.json", "same_pixels_as")):
+                original, duplicate = (
+                    json.loads(path.with_suffix(suffix).read_text(encoding="utf-8-sig"))
+                    for path in (reference, alias)
+                )
+                original.pop(metadata, None)
+                duplicate.pop(metadata, None)
+                assert original == duplicate, alias
