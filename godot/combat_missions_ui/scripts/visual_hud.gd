@@ -229,6 +229,8 @@ func _draw_roster() -> void:
 			_ds("HP  %d / %d" % [u.get("hp",0),u.get("max_hp",1)],Vector2(tx,y+52),19,TEXT)
 			_bar(Rect2(tx,y+60,158,6),hp_fraction,NEON)
 			_ds("AP  %d" % u.get("ap",0),Vector2(tx,y+87),19,NEON)
+			if "suppressed" in u.get("status_effects", []):
+				_ds("SUPPRESSED", Vector2(tx+72,y+87), 14, WARN)
 			_ds("STRESS  %d %%" % u.get("stress",0),Vector2(tx,y+113),17,TEXT)
 		else:
 			_bar(Rect2(x+5,y+112,w-10,5),hp_fraction,NEON)

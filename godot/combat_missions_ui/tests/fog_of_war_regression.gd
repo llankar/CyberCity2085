@@ -329,6 +329,11 @@ func run() -> void:
 	assert(mission.enemy_units[0].ap == 0, "Linked heavy spends two AP on suppression")
 	assert("suppressed" in mission.player_units[1].status_effects)
 	assert(mission._player_move_budget(mission.player_units[1]) == 2 and mission.player_units[1].ap == 4)
+	mission.active_player_index = 1
+	mission._move_active_unit_to(Vector2i(8, 9))
+	assert(mission.status_line.begins_with("Suppressed:"))
+	assert(mission.player_units[1].position == Vector2i(5, 9) and mission.player_units[1].ap == 4)
+	mission.active_player_index = 0
 	var link_wall: Array[Dictionary] = [{"cell": Vector2i(5, 6), "solid": true}]
 	board.configure(Vector2(1280, 720), null, link_wall, center)
 	assert(mission._linked_enemy_commander(0) == -1, "opaque wall breaks commander link")

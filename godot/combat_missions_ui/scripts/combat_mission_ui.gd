@@ -1612,7 +1612,11 @@ func _move_active_unit_to(cell: Vector2i) -> void:
 	var route: Array[Vector2i] = _battlefield.find_path(origin, cell, _player_known_occupied_cells())
 	if route.is_empty(): return
 	dist = route.size() - 1
-	if dist > ap: return
+	if dist > ap:
+		if "suppressed" in u.get("status_effects", []):
+			status_line = "Suppressed: movement reduced by up to 2 tiles."
+			_sync_display()
+		return
 	if cell not in _battlefield.move_range_cells:
 		status_line = "Out of move range."
 		_sync_display()
