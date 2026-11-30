@@ -28,6 +28,31 @@ def snapshot_for(record):
         player_units=units,enemy_units=[],vehicle_units=[],objective=dict(cell=[5,6])))
 
 
+def test_resumed_session_returns_original_equipment_with_migrated_identity(tmp_path):
+    from game.combat.godot_resolution import resolve_godot_result
+
+    state, mission, session, result = scenario(tmp_path, armed=True)
+    source_id = session["session_id"]
+    source = state.combat_sessions[source_id]
+    original_manifest = copy.deepcopy(source["equipment_snapshot"])
+    assert original_manifest[0]["items"]
+    state.characters[0].name = "Vera Prime"
+    state.characters[0].loadout.equip("primary_weapon", None)
+    source["agent_renames"] = {"Vera": "Vera Prime"}
+    atomic_json(session["snapshot_path"], snapshot_for(source))
+    handoff = tmp_path / "resume.json"
+    atomic_json(handoff, prepare_resume_payload(state, mission, source_id))
+
+    _, resumed = create_session(state, mission, handoff)
+    resumed_id = resumed["session_id"]
+    record = state.combat_sessions[resumed_id]
+    assert record["agent_renames"] == {"Vera": "Vera Prime"}
+    assert record["equipment_snapshot"] == original_manifest
+    result.update(session_id=resumed_id, outcome="retreat")
+    resolve_godot_result(state, mission, result, resumed_id)
+    assert state.latest_mission_debrief["equipment_recovery"]["status"] == "retained"
+
+
 def test_resume_preparation_is_read_only_and_new_session_preserves_runtime_state(tmp_path):
     gs, mission, session, result = scenario(tmp_path)
     record = gs.combat_sessions[session['session_id']]
