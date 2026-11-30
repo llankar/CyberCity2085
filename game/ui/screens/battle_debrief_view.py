@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 import arcade
 
 from game.management.economy import format_neodollars
+from game.narrative.agent_reputation import reputation_label
 
 if TYPE_CHECKING:
     from game.consequences import Consequence
@@ -102,7 +103,7 @@ def build_battle_debrief_summary(
             if not isinstance(award, dict):
                 continue
             agent = str(award.get("agent_name", "Unknown"))
-            tag = str(award.get("tag", "reputation"))
+            tag = reputation_label(str(award.get("tag", "reputation")))
             nickname = str(award.get("nickname", ""))
             reason = str(award.get("reason", "standout mission event"))
             label = f" '{nickname}'" if nickname else ""

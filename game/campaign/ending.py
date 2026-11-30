@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
 from game.narrative.agent_memory import tactical_memory_summary
+from game.narrative.agent_reputation import reputation_label
 
 if TYPE_CHECKING:
     from game.gamestate import GameState
@@ -71,7 +72,7 @@ def _agent_epilogue(character: object, fallen_names: set[str], roster_names: set
             return f"{display_name} carries {closest}'s memory into the new city."
         return f"{display_name} stays in CyberCity, watching {closest}'s back."
     if reputation:
-        return f"{display_name} leaves the war known for {reputation[-1]}."
+        return f"{display_name} leaves the war with a reputation as {reputation_label(reputation[-1])}."
     if scars:
         return f"{display_name} survives with scars that make the truth impossible to forget."
     remembered = tactical_memory_summary(getattr(character, "history", []), limit=110)

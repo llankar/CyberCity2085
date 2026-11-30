@@ -8,6 +8,11 @@ from ..character import Character
 from ..mission_templates import MissionComplication, MissionTemplate
 
 
+def reputation_label(tag: str) -> str:
+    """Format stored award identifiers while preserving authored reputation text."""
+    return tag.replace("_", " ").title() if "_" in tag else tag
+
+
 @dataclass(frozen=True)
 class AgentReputationAward:
     agent_name: str

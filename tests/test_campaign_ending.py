@@ -71,6 +71,13 @@ def test_finale_evaluation_uses_world_and_agent_history() -> None:
     assert any("Iris" in line and "Warsaw witness" in line for line in ending.agent_epilogues)
 
 
+def test_finale_formats_a_stored_reputation_award() -> None:
+    state = GameState(characters=[Character("Rook", reputation=["elite_breaker"])])
+    ending = evaluate_campaign_ending(state)
+    assert "Rook leaves the war with a reputation as Elite Breaker." in ending.agent_epilogues
+    assert state.characters[0].reputation == ["elite_breaker"]
+
+
 def test_finale_surfaces_tactical_memory_but_ignores_unrelated_history() -> None:
     remembered = Character("Vera")
     remembered.history = [

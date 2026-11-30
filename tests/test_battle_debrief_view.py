@@ -180,7 +180,7 @@ class BattleDebriefSummaryTest(unittest.TestCase):
             any("Vera returns injured" in line for line in summary["narrative_consequences"])
         )
         self.assertTrue(
-            any("elite_breaker" in line for line in summary["narrative_consequences"])
+            any("earned Elite Breaker" in line for line in summary["narrative_consequences"])
         )
         self.assertEqual(summary["continue_action"], "ManagementView")
 

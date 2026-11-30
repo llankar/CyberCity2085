@@ -1670,3 +1670,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - GODOT-VICTORY-OBJECTIVE-RESULT - DONE. Elimination victories now report the completed objective to the campaign.
 - [x] NATIVE-3D-START-ZOOM - Match the reference screenshot at deployment with a 69 px projected tile; covered by the native zoom regression.
 - [x] ENGLISH-MISSION-DURATION - Use singular day labels in Squad Ops and the briefing for one-day missions.
+- [x] ENGLISH-REPUTATION-LABELS - Display reputation awards as English labels in debriefs and newly generated epilogues.
