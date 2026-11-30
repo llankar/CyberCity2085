@@ -2005,4 +2005,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Correct Raider Heavy shoulder deformation in the firing pose before production selection.
 
 - [x] Remove finger influence from Raider Heavy thigh plates and check native action dispatch on the corrected trial.
-- [ ] Review the corrected Raider Heavy at tactical zoom before making a production selection.
+- [x] Review the corrected Raider Heavy at tactical zoom in the full Godot combat HUD.
+- [ ] Improve Raider Heavy armor and rifle separation against rubble before production selection.
