@@ -1678,3 +1678,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] WINDOWS-INSTALLER-REVISION - Resolve the installer revision at build start.
 - [x] GODOT-DATA-THEFT-SECOND-STEP - Show the next download interaction after breaching the terminal.
 - [x] GODOT-SABOTAGE-PARTIAL-PROGRESS - Count the counterpush as a distinct step in the debrief result.
+- [x] GODOT-FOLLOWUP-OBJECTIVE-HUD - Show the current marker instruction after objective progress.

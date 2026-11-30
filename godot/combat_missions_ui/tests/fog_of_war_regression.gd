@@ -434,6 +434,11 @@ func run() -> void:
 	assert(exit != witness and not board.is_wall(exit), "witness secured reveals a distinct floor marker")
 	assert(not board.find_path(witness, exit).is_empty(), "extraction stays reachable")
 	assert(board.objective_cell == exit and mission.objective.label == "Reach Extraction")
+	mission._hud = load("res://scripts/visual_hud.gd").new()
+	mission._update_visual_context()
+	assert(mission._hud.objective_text == "1/2 // Reach Extraction")
+	mission._hud.free()
+	mission._hud = base_hud
 	assert(not mission.objective_completed and not mission._objective_interaction_available())
 	mission.objective = generator.build_objective("data_with_detour", 40, 28)
 	mission.objective_progress = 0
