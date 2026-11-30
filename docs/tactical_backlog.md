@@ -1979,3 +1979,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Stage both corporate powered armor commanders with rigid weapon bindings and six clips.
 
 - [x] Review all eight enemy powered armors at tactical zoom and correct both heavy materials.
+
+- [x] Add hit and cover to the fitted and equipped Holo Hacker and stage the eight-clip model.

@@ -55,6 +55,18 @@ def test_individual_actor_catalogue_has_embedded_colour_textures():
         assert colour_images, key
         assert all(image.get("bufferView") is not None and "uri" not in image for image in colour_images), key
 
+def test_holo_hacker_has_armed_and_cyberpsychic_combat_clips():
+    from portable_catalogue import LAB, actor_coverage, portable_actor_exports
+
+    if not (LAB / "current-catalogue/actors_3d/individual").is_dir():
+        pytest.skip("Experimental actor catalogue is not installed")
+    key = "agent_diverse_08_holo_hacker"
+    row = actor_coverage([key], portable_actor_exports())[key]
+    assert row["production_export"] == f"individual/{key}.glb"
+    assert row["skins"] and row["embedded_images"]
+    assert set(row["clips"]) >= {"Idle", "Walk", "Shoot", "Melee", "Hit", "Death", "PsiCast", "CoverStudy"}
+
+
 def test_combat_robot_finish_preserves_rig_and_embeds_sensor_texture():
     path = Path("E:/CyberCity2085-3d-lab/outputs/combat-robot-cannon/robot_combat.glb")
     if not path.is_file():

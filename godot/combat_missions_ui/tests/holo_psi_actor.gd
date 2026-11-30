@@ -10,7 +10,11 @@ func run() -> void:
 	if args.size() < 2 or args.size() > 3:
 		quit(2)
 		return
-	OS.set_environment("CYBERCITY_3D_INDIVIDUAL_MODELS", "1")
+	var portable := FileAccess.file_exists(args[1].path_join("use_individual_models"))
+	if portable:
+		OS.unset_environment("CYBERCITY_3D_INDIVIDUAL_MODELS")
+	else:
+		OS.set_environment("CYBERCITY_3D_INDIVIDUAL_MODELS", "1")
 	var battlefield = load("res://scripts/visual_battlefield.gd").new()
 	root.add_child(battlefield)
 	if not battlefield.load_environment_model(args[0]):
@@ -98,6 +102,15 @@ func run() -> void:
 		for prop: Node3D in holstered:
 			passed = passed and prop.visible
 		print("Equipment parts per pose: ", drawn.size())
+	if portable:
+		token.play_action("hit")
+		battlefield.sync_environment_actors(mission._unit_tokens, "p0")
+		passed = passed and player.current_animation == "Hit"
+		player.advance(player.current_animation_length + 0.1)
+		passed = passed and player.current_animation == "Idle"
+		token.play_action("cover")
+		battlefield.sync_environment_actors(mission._unit_tokens, "p0")
+		passed = passed and player.current_animation == "CoverStudy"
 	print("HOLO_PSI_EFFECT_AND_CLIP_PASS" if passed else "HOLO_PSI_EFFECT_AND_CLIP_FAIL")
 	mission.free()
 	quit(0 if passed else 1)

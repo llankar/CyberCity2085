@@ -17,6 +17,7 @@ ACTOR_EXPORTS = {
     "vehicle": "vtol222/vtol_actions.glb",
 }
 RELEASE_ACTOR_IDS = (
+    "agent_diverse_08_holo_hacker",
     "robot_combat", "robot_support", "power_armor", "power_armor_heavy",
     "enemy_corp_37_power_armor_heavy", "enemy_corp_samurai_power_armor_heavy",
     "enemy_corp_37_power_armor_grunt", "enemy_corp_37_power_armor_elite",

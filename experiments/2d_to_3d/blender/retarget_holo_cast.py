@@ -7,14 +7,8 @@ import sys
 import bpy
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--output", type=Path, required=True)
-    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
-    args.output.mkdir(parents=True, exist_ok=True)
-    target = bpy.data.objects["HoloHackerRigTrial"]
-    source = bpy.data.objects["Armature"]
-    source_action = bpy.data.actions["Spell_Simple_Shoot"]
+def retarget_clip(source, target, source_name, target_name):
+    source_action = bpy.data.actions[source_name]
     source.animation_data.action = source_action
     if source_action.slots:
         source.animation_data.action_slot = source_action.slots[0]
@@ -22,7 +16,7 @@ def main():
     animation = target.animation_data
     for track in animation.nla_tracks:
         track.mute = True
-    cast = bpy.data.actions.new("PsiCast")
+    cast = bpy.data.actions.new(target_name)
     animation.action = cast
     ordered_bones = sorted(target.pose.bones, key=lambda bone: len(bone.parent_recursive))
     first, last = source_action.frame_range
@@ -59,6 +53,24 @@ def main():
     track.name = cast.name
     track.strips.new(cast.name, 0, cast)
     track.mute = True
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--combat-reactions", action="store_true", help="Add hit and cover to an already equipped rig")
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    args.output.mkdir(parents=True, exist_ok=True)
+    target = bpy.data.objects["HoloHackerRigTrial"]
+    source = bpy.data.objects["Armature"]
+    clips = (("Hit_Chest", "Hit"), ("Crouch_Idle_Loop", "CoverStudy")) if args.combat_reactions else (
+        ("Spell_Simple_Shoot", "PsiCast"),
+    )
+    for source_name, target_name in clips:
+        retarget_clip(source, target, source_name, target_name)
+    for bone in target.pose.bones:
+        bone.matrix_basis.identity()
+    bpy.context.scene.frame_set(0)
     for obj in bpy.context.scene.objects:
         obj.select_set(obj == target or obj in target.children_recursive)
     bpy.context.view_layer.objects.active = target
