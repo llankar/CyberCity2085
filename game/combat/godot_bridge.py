@@ -220,7 +220,7 @@ def _agent_payload(character, deployment_bonuses: dict[str, int] | None = None) 
     }
 
 
-def _asset_payload(asset) -> dict[str, Any]:
+def _asset_payload(asset, deployment_bonuses: dict[str, int]) -> dict[str, Any]:
     stats = asset.combat_stats()
     asset_type = str(asset.asset_type)
     is_robot = asset_type in {"combat_robot", "support_robot"} or asset_type.endswith("_robot")
@@ -231,8 +231,8 @@ def _asset_payload(asset) -> dict[str, Any]:
         "role": "robot" if is_robot else "power_armor",
         "hp": stats.hp,
         "max_hp": stats.max_hp,
-        "defense": stats.defense,
-        "initiative": 14 + stats.agi,
+        "defense": stats.defense + deployment_bonuses.get("defense", 0),
+        "initiative": 14 + stats.agi + deployment_bonuses.get("initiative", 0),
         "action_points": int(getattr(asset, "action_points", 2)),
         "actions": list(asset.combat_actions),
         "size_scale": 3.5 if is_robot else 1.15,
@@ -313,6 +313,7 @@ def build_godot_combat_payload(
         game_state.selected_asset_ids,
         selected_agents,
     )
+    deployment_bonuses = game_state.deployment_combat_bonuses()
     from game.audio.music_catalog import battle_music_key, music_path
     from game.ui.screens.settings_screen import load_settings
     audio_settings = load_settings()
@@ -354,8 +355,8 @@ def build_godot_combat_payload(
         },
         "mission": _mission_payload(mission),
         "map": map_payload,
-        "squad": [_agent_payload(character, game_state.deployment_combat_bonuses()) for character in selected_agents],
-        "support_assets": [_asset_payload(asset) for asset in selected_assets],
+        "squad": [_agent_payload(character, deployment_bonuses) for character in selected_agents],
+        "support_assets": [_asset_payload(asset, deployment_bonuses) for asset in selected_assets],
         "combat_ui": {
             "grid_size": 32,
             "movement_mode": "tactical_grid",

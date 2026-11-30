@@ -239,6 +239,11 @@ class GodotCombatBridgeTest(unittest.TestCase):
         )
         self.assertIn("Rail Burst", payload["support_assets"][0]["actions"])
         self.assertIn("Missile Salvo", payload["support_assets"][0]["actions"])
+
+        game_state.vehicle_upgrade_ids = ["vector_engines", "armored_cradle"]
+        upgraded = build_godot_combat_payload(game_state, _mission())["support_assets"][0]
+        self.assertEqual(upgraded["defense"], payload["support_assets"][0]["defense"] + 2)
+        self.assertEqual(upgraded["initiative"], payload["support_assets"][0]["initiative"] + 1)
         self.assertEqual(payload["support_assets"][0]["action_points"], 2)
         self.assertGreater(payload["support_assets"][0]["size_scale"], 1.0)
 

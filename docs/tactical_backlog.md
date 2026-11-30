@@ -1674,3 +1674,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] DEBRIEF-NARRATIVE-SPACE - Keep duplicate tactical moments from consuming the narrative consequence limit.
 - [x] ENGLISH-REPUTATION-CARD - Reuse the reputation label formatter in the operative performance card.
 - [x] SIGNAL-ARRAY-PURCHASE-COPY - Identify the hostile estimate on the purchase card.
+- [x] GODOT-SUPPORT-DEPLOYMENT-BONUSES - Apply deployment defense and initiative to support assets in the Godot handoff.
