@@ -157,8 +157,14 @@ def _actual_roundtrip(tmp_path,side,support,isometric=False,classic=False,resize
     assert result.returncode==0 and 'SCRIPT ERROR' not in output,output
     assert 'TACTICAL_CHECKPOINT_ROUNDTRIP_PASS '+side in output,output
     snapshot=json.loads(Path(session['snapshot_path']).read_text())
-    assert snapshot['state']['turn_side']=='player'  # Enemy case also exercises one real AI turn.
-    assert snapshot['state']['turn_number']==(4 if side=='enemy' else 3)
+    persisted = snapshot['state']
+    if side == 'player' and not support:
+        # The restored operative spends the squad's last AP on the click.
+        assert persisted['turn_side'] == 'enemy'
+        assert all(unit['ap'] == 0 for unit in persisted['player_units'] if unit['hp'] > 0)
+    else:
+        assert persisted['turn_side'] == 'player'
+    assert persisted['turn_number'] == (4 if side == 'enemy' else 3)
 
 
 def test_godot_refuses_corrupt_resume_without_silent_fresh_battle(tmp_path):
