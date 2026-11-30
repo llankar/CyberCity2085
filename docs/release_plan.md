@@ -75,12 +75,15 @@ are not mistaken for present limitations.
    legacy so the emotional core is preserved.
 3. Save/load preserves all information required to resume before and after the
    finale, including backward-compatible loading of older saves.
-4. The canonical automated suite passes, plus a headless full-campaign smoke
-   test covering start to ending.
+4. The active Windows goal uses focused unit, integration and regression
+   checks, including isolated tactical missions, act transitions and finale
+   scenarios. Full-campaign runs and long simulations are excluded from this
+   release gate by the current goal.
 5. The default presentation is coherent and readable at the supported window
    size; no release-path screen bypasses semantic theme tokens.
-6. A clean-machine launch path and a distributable build are documented and
-   verified. Godot is optional unless its round trip is fully proven.
+6. A standalone Windows installer includes the bundled Godot runtime. Verify
+   installation, the launcher, tactical startup and the changed assets for
+   the release payload.
 7. No blocker or critical data-loss bug remains in the documented release path.
 
 ## Ordered release slices
