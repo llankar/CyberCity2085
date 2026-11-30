@@ -1,7 +1,9 @@
 """Run Blender in background with the normalized taxi GLB's optimized.blend open."""
 
 from pathlib import Path
+import json
 import math
+import sys
 import bpy
 import bmesh
 from mathutils import Matrix, Vector
@@ -9,6 +11,17 @@ from mathutils import Matrix, Vector
 input_file = Path(bpy.data.filepath).resolve()
 if input_file.drive.upper() != "E:" or input_file.name != "optimized.blend":
     raise ValueError("Open the experimental taxi's optimized.blend on E:")
+rotor_regions = [(-.283, .300, .096), (.283, .300, .096), (-.246, -.338, .088), (.245, -.338, .088)]
+if "--" in sys.argv:
+    args = sys.argv[sys.argv.index("--") + 1:]
+    if len(args) != 1:
+        raise ValueError("Pass a single JSON file with [x, y, radius] rotor regions")
+    rotor_regions = json.loads(Path(args[0]).read_text(encoding="utf-8"))
+    if not rotor_regions or any(
+        len(region) != 3 or not all(math.isfinite(value) for value in region) or region[2] <= 0
+        for region in rotor_regions
+    ):
+        raise ValueError("Each rotor region needs a finite center and positive radius")
 scene=bpy.context.scene
 body=next(obj for obj in scene.objects if obj.type=="MESH")
 body.data.transform(body.matrix_world)
@@ -18,10 +31,11 @@ body.name="TaxiHull"
 rotors=[]
 cuts=set()
 source=body.data
-for i,(x,y,radius) in enumerate([(-.283,.300,.096),(.283,.300,.096),(-.246,-.338,.088),(.245,-.338,.088)]):
+for i,(x,y,radius) in enumerate(rotor_regions):
     center=Vector((x,y,0))
     faces={face.index for face in source.polygons if (face.center.xy-center.xy).length<radius}
-    assert len(faces)>100
+    if len(faces) <= 100 or cuts.intersection(faces):
+        raise ValueError(f"Rotor region {i+1} is empty, too small or overlaps another")
     cuts.update(faces)
     mesh=source.copy()
     edit=bmesh.new()
@@ -61,4 +75,4 @@ for obj in scene.objects:
 bpy.ops.file.pack_all()
 bpy.ops.wm.save_as_mainfile(filepath=str(out/"taxi.blend"))
 bpy.ops.export_scene.gltf(filepath=str(out/"taxi.glb"),export_format="GLB",use_selection=True,export_animations=True,export_animation_mode="NLA_TRACKS",export_force_sampling=True)
-print("Four rotor mesh exports", [len(r.data.polygons) for r in rotors])
+print("Rotor mesh exports", [len(r.data.polygons) for r in rotors])
