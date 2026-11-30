@@ -30,6 +30,17 @@ if (-not $BuildOutput.StartsWith($RunRoot.TrimEnd('\') + '\', [System.StringComp
 
 Set-Location -LiteralPath $ProjectRoot
 if (-not $SkipInstaller) {
+    if (-not $InnoCompiler) {
+        $InnoCandidates = @(
+            (Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"),
+            (Join-Path $env:ProgramFiles "Inno Setup 6\ISCC.exe"),
+            (Join-Path $env:LOCALAPPDATA "Programs\Inno Setup 6\ISCC.exe")
+        )
+        $InnoCompiler = $InnoCandidates | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Leaf) } | Select-Object -First 1
+    }
+    if (-not $InnoCompiler -or -not (Test-Path -LiteralPath $InnoCompiler -PathType Leaf)) {
+        throw "Inno Setup 6 is required to create the autonomous installer. Pass -InnoCompiler or use -SkipInstaller explicitly."
+    }
     $SourceRevision = git rev-parse --short=8 HEAD
     if ($LASTEXITCODE -ne 0 -or -not $SourceRevision) {
         throw "Could not identify the source revision for the installer."
@@ -92,17 +103,6 @@ if ($Smoke.status -ne "ok") { throw "Packaged headless smoke reported failure." 
 Write-Host "Build and headless smoke ready: $Executable"
 
 if (-not $SkipInstaller) {
-    if (-not $InnoCompiler) {
-        $InnoCandidates = @(
-            (Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"),
-            (Join-Path $env:ProgramFiles "Inno Setup 6\ISCC.exe"),
-            (Join-Path $env:LOCALAPPDATA "Programs\Inno Setup 6\ISCC.exe")
-        )
-        $InnoCompiler = $InnoCandidates | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Leaf) } | Select-Object -First 1
-    }
-    if (-not $InnoCompiler -or -not (Test-Path -LiteralPath $InnoCompiler -PathType Leaf)) {
-        throw "Inno Setup 6 is required to create the autonomous installer. Pass -InnoCompiler or use -SkipInstaller explicitly."
-    }
     $InstallerOutput = Join-Path $BuildOutput "installer"
     New-Item -Path $InstallerOutput -ItemType Directory -Force | Out-Null
     & $InnoCompiler "/DSourceDir=$(Join-Path $BuildOutput 'CyberCity2085')" "/DOutputDir=$InstallerOutput" "/DBuildVersion=$BuildVersion" (Join-Path $ProjectRoot "installer\CyberCity2085.iss")

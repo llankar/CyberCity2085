@@ -1849,3 +1849,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Preserve access to an applied campaign when its stored debrief is unreadable.
 
 - [x] Include save replacement and malformed-slot handling in the packaged runtime smoke command.
+
+- [x] Check the installer compiler early and exclude player data and working files from the Windows package.

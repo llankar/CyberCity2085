@@ -89,7 +89,9 @@ def test_windows_build_creates_a_single_autonomous_installer_by_default():
     assert 'Join-Path $MapStage "maps_3d.json") -Destination $Distribution' in script
     assert "CyberCity2085-Setup.exe" in script
     assert "Inno Setup 6 is required" in script
+    assert script.index("Inno Setup 6 is required") < script.index("python -m PyInstaller")
     assert "recursesubdirs createallsubdirs" in installer
+    assert r'Excludes: "\saves,\runtime,\savegame.json,.godot,__pycache__,*.tmp,*.log"' in installer
     assert "CyberCity2085.exe" in installer
     assert "PrivilegesRequired=lowest" in installer
     assert "DiskSpanning=yes" in installer
