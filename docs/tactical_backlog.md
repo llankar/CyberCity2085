@@ -1949,3 +1949,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Route existing procedural giant robot roles to the four staged 3D models without adding any giant encounters.
 
 - [x] Compare the four staged giant robots in the Full HD combat UI and correct their painted materials.
+
+- [x] Stage Riot Walker, Pacification Titan and Corp Security with their original textures, shield silhouettes and six action clips.
+- [ ] Route shield robot appearances into appropriate generated encounters and review them at tactical zoom.

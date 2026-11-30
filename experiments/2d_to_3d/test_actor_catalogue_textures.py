@@ -79,6 +79,9 @@ def test_combat_robot_finish_preserves_rig_and_embeds_sensor_texture():
 @pytest.mark.parametrize("key", [
     "enemy_giant_robot_01_assault_mech",
     "enemy_giant_robot_03_missile_artillery",
+    "enemy_giant_robot_04_riot_walker",
+    "enemy_giant_robot_10_pacification_titan",
+    "enemy_giant_robot_12_corp_security",
     "enemy_giant_robot_16_twin_cannon",
     "enemy_giant_robot_20_command_titan",
 ])
