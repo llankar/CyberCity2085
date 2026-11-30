@@ -567,8 +567,11 @@ def test_recon_debrief_records_completed_survey_points_once(tmp_path, scanned, o
     assert resolve_godot_result(state, mission, result, session["session_id"]) is None
     assert sum(line in event for event in state.event_log) == 1
 
-@pytest.mark.parametrize("contract", ["shelter_hostages", "mutant_signal"])
-def test_native_mixed_squad_completes_regional_objective_from_deployment(tmp_path, contract):
+@pytest.mark.parametrize(("contract", "stages"), [
+    ("shelter_hostages", 3), ("mutant_signal", 3),
+    ("starver_clinic", 2), ("samurai_archive", 2),
+])
+def test_native_mixed_squad_completes_regional_objective_from_deployment(tmp_path, contract, stages):
     import subprocess
     from game.combat.encounter_qa import create_qa_allies
     from game.combat.godot_bridge import find_godot_executable
@@ -599,5 +602,4 @@ def test_native_mixed_squad_completes_regional_objective_from_deployment(tmp_pat
     assert proc.returncode == 0 and "SCRIPT ERROR" not in output, output
     assert "UNIFIED_NATIVE_RESULT_CONFIRMED" in output, output
     result = json.loads(Path(session["result_path"]).read_text(encoding="utf-8"))
-    assert result["outcome"] == "victory" and result["objective_progress"] == 3
-
+    assert result["outcome"] == "victory" and result["objective_progress"] == stages
