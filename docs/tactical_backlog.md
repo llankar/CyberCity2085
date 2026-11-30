@@ -1931,3 +1931,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-TANK-RUNNING-GEAR - Animate twelve road wheels by ground distance while retaining independent turret recoil.
 
 - [x] 3D-EXACT-RELEASE-COVERAGE - Regenerate exact actor coverage per ID from production staging inputs and distinguish it from local assets.
+
+- [x] 3D-RECON-BUGGY - Stage the individual textured buggy with eight wheels driven by distance and verify the production marker path.
+- [ ] 3D-RECON-BUGGY - Clean the patchy body surfaces and review at tactical zoom.

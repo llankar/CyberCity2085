@@ -427,7 +427,11 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 	_environment_view.add_child(actor)
 	actor.add_child(body)
 	var model_scale := 1.0
-	if visual_key in ["vehicle_terrestrial_military_01_battle_tank", "vehicle_terrestrial_military_03_apc"]:
+	if visual_key in [
+		"vehicle_terrestrial_military_01_battle_tank",
+		"vehicle_terrestrial_military_03_apc",
+		"vehicle_terrestrial_military_06_recon_buggy",
+	]:
 		# These exports are centered, one-unit meshes. The tactical ground plane
 		# stays at zero and the vehicle model spans about two cells.
 		var bounds := AABB()

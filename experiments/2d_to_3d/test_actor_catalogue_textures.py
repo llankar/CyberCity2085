@@ -153,6 +153,7 @@ def test_windows_actor_staging_allowlists_only_reviewed_models():
 @pytest.mark.parametrize(("key", "export_path"), [
     ("vehicle_terrestrial_military_01_battle_tank", "running-gear/battle-tank.glb"),
     ("vehicle_terrestrial_military_03_apc", "articulated/apc.glb"),
+    ("vehicle_terrestrial_military_06_recon_buggy", "articulated/recon-buggy.glb"),
 ])
 def test_armored_vehicle_paint_preserves_animated_geometry(key, export_path):
     from glb_document import Glb

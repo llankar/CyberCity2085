@@ -1,6 +1,6 @@
 ﻿"""Separate painted ground vehicle wheels and export a roll cycle."""
 import argparse
-from math import tau
+from math import pi, tau
 from pathlib import Path
 import sys
 
@@ -14,6 +14,7 @@ PROFILES = {
     "cargo-hauler": ((-0.371, -0.202, 0.267), -0.201, 0.151, (0.106, 0.198), 0.083),
     "family-transport": ((-0.280, 0.321), -0.233, 0.209, (0.155, 0.266), 0.091),
     "apc": ((-0.289, -0.103, 0.087, 0.277), -0.320, 0.177, (0.125, 0.234), 0.092),
+    "recon-buggy": ((-0.366, -0.053, 0.154, 0.349), -0.181, 0.145, (0.095, 0.205), 0.095),
 }
 
 
@@ -75,7 +76,10 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     scene = bpy.context.scene
     hull = next(obj for obj in scene.objects if obj.type == "MESH")
-    hull.data.transform(hull.matrix_world)
+    alignment = Matrix.Identity(4)
+    if args.profile == "recon-buggy":
+        alignment = Matrix.Rotation(-pi / 2, 4, "Z")
+    hull.data.transform(alignment @ hull.matrix_world)
     hull.parent = None
     hull.matrix_world = Matrix.Identity(4)
     hull.name = args.profile + "_Hull"

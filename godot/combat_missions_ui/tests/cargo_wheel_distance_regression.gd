@@ -9,7 +9,10 @@ func run() -> void:
 		push_error("Expected map GLB, actor directory, visual key and wheel count")
 		quit(1)
 		return
-	OS.set_environment("CYBERCITY_3D_INDIVIDUAL_MODELS", "1")
+	if FileAccess.file_exists(args[1].path_join("use_individual_models")):
+		OS.unset_environment("CYBERCITY_3D_INDIVIDUAL_MODELS")
+	else:
+		OS.set_environment("CYBERCITY_3D_INDIVIDUAL_MODELS", "1")
 	var battlefield = load("res://scripts/visual_battlefield.gd").new()
 	root.add_child(battlefield)
 	if not battlefield.load_environment_model(args[0]):
