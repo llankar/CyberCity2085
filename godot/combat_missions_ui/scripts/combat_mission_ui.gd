@@ -2942,7 +2942,7 @@ func _update_visual_context() -> void:
 		return
 	var target := _current_target()
 	var atype := _action_type(selected_action)
-	if turn_side != "player" or target.is_empty() or active.is_empty() or atype not in ["FIRE", "MELEE", "FIRE_AOE"]: return
+	if turn_side != "player" or target.is_empty() or active.is_empty() or atype not in ["FIRE", "MELEE", "PSI", "FIRE_AOE"]: return
 	var from := _cell_position(active)
 	var to := _cell_position(target)
 	var distance := absi(from.x-to.x)+absi(from.y-to.y)
@@ -2967,7 +2967,7 @@ func _update_visual_context() -> void:
 		var radius := int(_ACTION_DEFS[selected_action].get("aoe_radius", 2))
 		_hud.target_info["chance_label"] = "AREA IMPACT // RADIUS %d" % radius
 	else:
-		var shot_label := "SHOT: %d %%" % int(chance)
+		var shot_label := "%s: %d %%" % ["PSI" if atype == "PSI" else "SHOT", int(chance)]
 		if _cover_hit_penalty(active, target, atype) > 0:
 			shot_label += " / LOW COVER"
 		_hud.target_info["chance_label"] = shot_label if los else "OBSTACLE: SIGHT BLOCKED"

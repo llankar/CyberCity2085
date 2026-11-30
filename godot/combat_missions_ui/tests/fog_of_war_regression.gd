@@ -218,6 +218,15 @@ func run() -> void:
 	mission.player_units[0].position = Vector2i(4, 6)
 	mission._update_visual_context()
 	assert(mission._hud.target_info.get("chance_label") == "SHOT: 52 %")
+	mission.selected_action = "Mind Spike"
+	mission.player_units[0].position = Vector2i(9, 5)
+	mission.player_units[0].psi = 9
+	mission._update_visual_context()
+	assert(mission._hud.target_info.get("chance_label") == "PSI: 60 %")
+	assert("RANGE 12" in mission._hud.target_info.get("detail", ""))
+	mission.player_units[0].position = Vector2i(20, 6)
+	mission._update_visual_context()
+	assert(mission._hud.target_info.get("chance_label") == "OUT OF RANGE")
 	mission._hud.free()
 	mission._hud = base_hud
 	mission.player_units.assign([{"hp": 20, "position": Vector2i(9, 5)}])
