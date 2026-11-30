@@ -3875,3 +3875,5 @@ Le nombre de tâches DONE et les critères ouverts sont calculés dans [le bilan
 - SAVE-RELIABILITY - IN_PROGRESS. Title discovery now lists checkpoint metadata without parsing historical campaign files. Continue validates candidates when selected and still falls back in recency order. Checkpoint suite 23 passed; title suite 6 passed, 1 skipped, run separately. Next: audit recovery from an invalid confirmed result without masking an otherwise readable checkpoint.
 
 - SAVE-RELIABILITY - IN_PROGRESS. Applied results with an unreadable debrief now open the campaign with a Journal notice instead of blocking Continue. Result validation remains mandatory for presentation and no rewards are replayed. The source checkpoint is left available. Unified checkpoints: 23 passed. Next: review Windows release acceptance beyond recovery.
+
+- WINDOWS-RELEASE - IN_PROGRESS. The release smoke command now checks replacement of an existing sandbox campaign and safe rejection of malformed data. Source CLI regression: 2 passed, 14 deselected. Installed validation remains open for the final package. Next: audit installer preflight and delivery readiness.

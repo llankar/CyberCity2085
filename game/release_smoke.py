@@ -118,6 +118,19 @@ def run_smoke():
             or restored.characters[0].humanity != 1
         ):
             raise RuntimeError("Packaged campaign save/load roundtrip failed")
+        restored.characters[0].starver_infection_days = 1
+        replaced = SaveSystem.save_game(restored, path)
+        overwritten, reloaded = SaveSystem.load_game(path)
+        if (
+            not replaced.ok or not reloaded.ok or overwritten is None
+            or overwritten.characters[0].starver_infection_days != 1
+        ):
+            raise RuntimeError("Packaged campaign could not replace an existing save")
+        invalid = path.with_name("invalid.json")
+        invalid.write_text("{", encoding="utf-8")
+        unreadable, failure = SaveSystem.load_game(invalid)
+        if unreadable is not None or failure.ok or invalid.read_text(encoding="utf-8") != "{":
+            raise RuntimeError("Packaged campaign did not safely reject a malformed save")
     entry = next(entry for entry in entries if entry.filename == "city_industrial_dockside_terminal.png")
     battle = simulate_encounter(theme="corp_37_robot", level=2, risk=2, count=2, seed=0,
                                 policy="objective_counterplay", map_path=entry.path, max_turns=60)
@@ -126,6 +139,7 @@ def run_smoke():
     return {"status": "ok", "manual_maps": len(entries), "mp3_tracks": len(music),
             "story_objectives_preserved": len(STORY_MISSIONS),
             "save_roundtrip": True, "cyberware_roundtrip": True,
+            "save_replacement": True, "malformed_save_rejected": True,
             "cyberware_atlas": cyberware_atlas.name,
             "cyberware_zones": sorted(expected_zones),
             "cyberware_choices_per_zone": choices_per_zone,

@@ -1847,3 +1847,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Defer combat checkpoint validation until Continue is activated.
 
 - [x] Preserve access to an applied campaign when its stored debrief is unreadable.
+
+- [x] Include save replacement and malformed-slot handling in the packaged runtime smoke command.
