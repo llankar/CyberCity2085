@@ -1,5 +1,6 @@
 """Campaign outcome presentations. All facts come from the existing view models."""
 
+from game.narrative.agent_reputation import reputation_label
 from game.ui.components.utilities.shell import UtilityDeck
 from game.ui.layouts.world_map_beacons import Rect
 from game.ui.theme.visual import CYAN, GOLD, MINT, RED, TEXT, MUTED
@@ -276,7 +277,7 @@ class ReportDeck(UtilityDeck):
                         value = f'{value}/{agent["max_hp_at_extraction"]}'
                     details.append(f"{label}  {value}")
             details.extend(agent["injuries"])
-            details.extend(tag.replace("_", " ").title() for tag in agent["reputation"])
+            details.extend(reputation_label(tag) for tag in agent["reputation"])
             self.document(
                 "agent_report",
                 "\n".join(details),

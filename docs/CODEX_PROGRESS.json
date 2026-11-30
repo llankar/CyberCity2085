@@ -2083,7 +2083,8 @@
         "Contrat : les anciennes sauvegardes fr sont normalisées en anglais",
         "Contrat : les copies Arcade et Godot inspectées ne contiennent plus les fuites françaises connues",
         "Contrat : les réglages joueur ne montrent plus le nom ou le chemin du moteur tactique",
-        "Audit élargi : la fiche de briefing de la carte mondiale affichait encore RISQUE, J et ENNEMI directement. Remplacés par RISK, DAYS et HOSTILES et ajoutés au contrat anti-régression. 31 tests ciblés réussis ; 2 captures Arcade X11 ignorées sous Windows."
+        "Audit élargi : la fiche de briefing de la carte mondiale affichait encore RISQUE, J et ENNEMI directement. Remplacés par RISK, DAYS et HOSTILES et ajoutés au contrat anti-régression. 31 tests ciblés réussis ; 2 captures Arcade X11 ignorées sous Windows.",
+        "37 tests ciblés réussis : interface anglaise, briefing, débrief, finale isolée et éditeur Godot headless. Deux tests couvrant les cinq actes exclus."
       ],
       "evidence": [
         "tests/test_english_player_ui.py"

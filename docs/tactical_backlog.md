@@ -1672,3 +1672,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] ENGLISH-MISSION-DURATION - Use singular day labels in Squad Ops and the briefing for one-day missions.
 - [x] ENGLISH-REPUTATION-LABELS - Display reputation awards as English labels in debriefs and newly generated epilogues.
 - [x] DEBRIEF-NARRATIVE-SPACE - Keep duplicate tactical moments from consuming the narrative consequence limit.
+- [x] ENGLISH-REPUTATION-CARD - Reuse the reputation label formatter in the operative performance card.
