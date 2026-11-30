@@ -133,15 +133,15 @@ def test_windows_actor_staging_allowlists_only_reviewed_models():
             assert json.loads(stream.read(json_size))["animations"], key
 
 
-@pytest.mark.parametrize(("key", "filename"), [
-    ("vehicle_terrestrial_military_01_battle_tank", "battle-tank.glb"),
-    ("vehicle_terrestrial_military_03_apc", "apc.glb"),
+@pytest.mark.parametrize(("key", "export_path"), [
+    ("vehicle_terrestrial_military_01_battle_tank", "running-gear/battle-tank.glb"),
+    ("vehicle_terrestrial_military_03_apc", "articulated/apc.glb"),
 ])
-def test_armored_vehicle_paint_preserves_animated_geometry(key, filename):
+def test_armored_vehicle_paint_preserves_animated_geometry(key, export_path):
     from glb_document import Glb
 
     root = Path("E:/CyberCity2085-3d-lab")
-    raw = root / "generated/actor_catalogue" / key / "runtime_reduced/articulated" / filename
+    raw = root / "generated/actor_catalogue" / key / "runtime_reduced" / export_path
     if not raw.is_file():
         pytest.skip("Articulated armored vehicle source is not installed")
     source = Glb(raw)

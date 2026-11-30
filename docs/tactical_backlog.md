@@ -1927,3 +1927,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-ARMORED-PAINT - Review tank and APC paint visibility in the native Convoy Crossing camera.
 
 - [x] TACTICAL-PHASE-BANNER-PLACEMENT - Keep turn announcements outside central combat sightlines.
+
+- [x] 3D-TANK-RUNNING-GEAR - Animate twelve road wheels by ground distance while retaining independent turret recoil.

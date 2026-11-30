@@ -26,22 +26,12 @@ def keep_faces(mesh, predicate):
     mesh.update()
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--profile", choices=PROFILES, default="cargo-hauler")
-    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
-    args.output.mkdir(parents=True, exist_ok=True)
+def articulate_wheels(hull, profile):
     scene = bpy.context.scene
-    hull = next(obj for obj in scene.objects if obj.type == "MESH")
-    hull.data.transform(hull.matrix_world)
-    hull.parent = None
-    hull.matrix_world = Matrix.Identity(4)
-    hull.name = args.profile + "_Hull"
     source = hull.data
     wheel_faces = set()
     wheels = []
-    axles, height, half_track, (inner, outer), radius = PROFILES[args.profile]
+    axles, height, half_track, (inner, outer), radius = profile
     for axle, x in enumerate(axles, start=1):
         for side in (-1, 1):
             center = Vector((x, side * half_track, height))
@@ -74,6 +64,22 @@ def main():
             wheels.append(wheel)
 
     keep_faces(source, lambda index: index not in wheel_faces)
+    return wheels
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--profile", choices=PROFILES, default="cargo-hauler")
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    args.output.mkdir(parents=True, exist_ok=True)
+    scene = bpy.context.scene
+    hull = next(obj for obj in scene.objects if obj.type == "MESH")
+    hull.data.transform(hull.matrix_world)
+    hull.parent = None
+    hull.matrix_world = Matrix.Identity(4)
+    hull.name = args.profile + "_Hull"
+    wheels = articulate_wheels(hull, PROFILES[args.profile])
     scene.render.fps = 30
     scene.frame_set(1)
     for obj in scene.objects:

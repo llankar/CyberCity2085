@@ -7,7 +7,7 @@ import sys
 import bpy
 from mathutils import Matrix
 
-from articulate_cargo_hauler import keep_faces
+from articulate_cargo_hauler import articulate_wheels, keep_faces
 
 
 def main():
@@ -42,10 +42,13 @@ def main():
     track.name = "Shoot"
     track.strips.new(track.name, 1, action)
     animation.action = None
+    wheels = articulate_wheels(
+        hull, ((-0.337, -0.223, -0.107, 0.013, 0.135, 0.257), -0.269, 0.163, (0.100, 0.238), 0.049)
+    )
     scene.render.fps = 30
     scene.frame_set(1)
     for obj in scene.objects:
-        obj.select_set(obj in (hull, turret))
+        obj.select_set(obj in (hull, turret) or obj in wheels)
     bpy.ops.file.pack_all()
     bpy.ops.wm.save_as_mainfile(filepath=str(args.output / "battle-tank.blend"))
     bpy.ops.export_scene.gltf(
