@@ -65,7 +65,7 @@ def main():
             scene.render.resolution_percentage = 100
             scene.render.filepath = str(args.output / f"{action}-{resolution}.png")
             bpy.ops.render.render(write_still=True)
-        if action == "PsiCast":
+        if action in ("Walk", "PsiCast"):
             camera.location.x *= -1
             camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
             for percent in (25, 75):
@@ -73,6 +73,8 @@ def main():
                 scene.frame_set(round(frame))
                 scene.render.filepath = str(args.output / f"{action}-phase{percent}-96.png")
                 bpy.ops.render.render(write_still=True)
+            camera.location.x *= -1
+            camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
         track.mute = True
 
 
