@@ -1952,3 +1952,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] Stage Riot Walker, Pacification Titan and Corp Security with their original textures, shield silhouettes and six action clips.
 - [ ] Route shield robot appearances into appropriate generated encounters and review them at tactical zoom.
+
+- [x] Route shielded robot variants through the existing city giant encounters.

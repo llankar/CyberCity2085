@@ -9,6 +9,17 @@ extends RefCounted
 ##   enemy_units = result["enemy_units"]
 ##   objective   = result["objective"]
 
+const GIANT_ROBOT_ART := {
+	"heavy": "enemy_giant_robot_03_missile_artillery",
+	"elite": "enemy_giant_robot_16_twin_cannon",
+	"commander": "enemy_giant_robot_20_command_titan",
+}
+const URBAN_GIANT_ROBOT_ART := {
+	"heavy": "enemy_giant_robot_04_riot_walker",
+	"elite": "enemy_giant_robot_12_corp_security",
+	"commander": "enemy_giant_robot_10_pacification_titan",
+}
+
 # ──────────────────────────────────────────────────────────────────────────────
 # Location classification
 # Maps map.environment, map.key, and mission.district to a canonical location
@@ -499,11 +510,8 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 		if giant:
 			u = apply_giant(u)
 			if category == "robot":
-				u["visual_asset"] = {
-					"heavy": "enemy_giant_robot_03_missile_artillery",
-					"elite": "enemy_giant_robot_16_twin_cannon",
-					"commander": "enemy_giant_robot_20_command_titan",
-				}.get(sub, "enemy_giant_robot_01_assault_mech")
+				var art := URBAN_GIANT_ROBOT_ART if analysis["location"] == "city" else GIANT_ROBOT_ART
+				u["visual_asset"] = art.get(sub, "enemy_giant_robot_01_assault_mech")
 		units.append(u)
 
 	var geometry := mission.get("objective_geometry", {}) as Dictionary
