@@ -2,6 +2,14 @@
 
 Date: November 13, 2026
 
+## Windows candidate 81b6dc7f
+
+- [x] The collected executable starts, round-trips a test save and starts bundled Godot in headless mode.
+- [x] The collected executable contains the corrected HQ Hangar mission-map hint.
+- [ ] Inno compilation, isolated installation and installed startup are pending.
+
+The build log is at `E:/CyberCity2085-builds/consolidated-81b6dc7f.log`.
+
 ## Current verified installation · 44254555
 
 - [x] Inno compiled from the collected package after a successful startup smoke retry. Isolated installation and installed startup passed, including save roundtrip and 122 map entries.
