@@ -12,7 +12,7 @@ BASE_UPGRADES = (
     BaseUpgrade("hangar", "Hangar Expansion", 0, "Increase operative capacity through the four Hangar levels.", "SQUAD CAPACITY +1"),
     BaseUpgrade("trauma_center", "Trauma Stabilization Center", 12_000, "Reduces recovery time after missions.", "RECOVERY -1 DAY"),
     BaseUpgrade("rapid_fabricator", "Rapid Fabricator", 18_000, "Reduces ordinary equipment purchase prices.", "EQUIPMENT COST -10%"),
-    BaseUpgrade("signal_array", "Strategic Signal Array", 25_000, "Improves mission intelligence before deployment.", "MISSION INTEL +1"),
+    BaseUpgrade("signal_array", "Strategic Signal Array", 25_000, "Reveals the estimated starting enemy count and faction doctrine before deployment.", "HOSTILE ESTIMATE UNLOCKED"),
 )
 
 VEHICLE_UPGRADES = (

@@ -80,6 +80,10 @@ def test_vector_engines_shorten_launched_mission_and_boost_both_combat_clients()
 
 
 def test_signal_array_reveals_real_hostile_estimate_in_briefing():
+    from game.management.base_upgrades import BASE_UPGRADES
+
+    signal_array = next(upgrade for upgrade in BASE_UPGRADES if upgrade.id == "signal_array")
+    assert signal_array.effect == "HOSTILE ESTIMATE UNLOCKED"
     mission = MissionTemplate(
         id="signal", title="Signal", objective_text="Inspect signals",
         target_faction="Starvers", district="Chrome", district_pressure={},
