@@ -185,15 +185,9 @@ def main():
         click(settings, action)
         assert getattr(settings._settings, field) != before
         draw(settings, "settings")
-    with patch(
-        "game.ui.screens.settings_screen._browse_for_godot_executable",
-        return_value="/tmp/Godot",
-    ), patch("game.ui.screens.settings_screen._persist_godot_bin_path"):
-        click(settings, "godot_bin_browse")
-        assert settings._settings.godot_bin_path == "/tmp/Godot"
-        draw(settings, "settings")
-        click(settings, "godot_bin_clear")
-        assert settings._settings.godot_bin_path == ""
+    assert not any(
+        hit.action in {"godot_bin_browse", "godot_bin_clear"} for hit in settings._visual_hits
+    ), "Player settings must not expose the tactical engine path"
     with patch("game.ui.screens.settings_screen.save_settings") as saved, patch(
         "game.ui.screens.settings_screen.apply_settings"
     ) as applied:
