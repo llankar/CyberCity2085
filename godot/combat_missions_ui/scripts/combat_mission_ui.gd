@@ -417,7 +417,7 @@ func _sync_display() -> void:
 			if available_ap == 0:
 				_battlefield.clear_highlights()
 			elif atype == "MOVE":
-				var budget := available_ap
+				var budget := _player_move_budget(active)
 				_battlefield.show_move_range(_battlefield.reachable_cells(origin, budget, _player_known_occupied_cells()), origin)
 			elif atype in ["FIRE", "MELEE", "PSI", "FIRE_AOE"]:
 				var rng := _action_range(selected_action)
@@ -1606,7 +1606,7 @@ func _move_active_unit_to(cell: Vector2i) -> void:
 	if active.is_empty(): return
 	var u      := player_units[active_player_index] as Dictionary
 	var origin := _cell_position(u)
-	var ap: int   = int(u.get("ap", 0))
+	var ap := _player_move_budget(u)
 	var dist: int = absi(cell.x - origin.x) + absi(cell.y - origin.y)
 	if dist == 0: return
 	var route: Array[Vector2i] = _battlefield.find_path(origin, cell, _player_known_occupied_cells())
@@ -1820,6 +1820,9 @@ func _trigger_overwatch(enemy_index: int) -> void:
 		_attack_enemy(enemy_index, weapon, index)
 
 func _end_player_turn() -> void:
+	for unit in player_units:
+		var statuses: Array = unit.get("status_effects", [])
+		statuses.erase("suppressed")
 	pending_end_turn_confirmation = false
 	selected_action = "MOVE"
 	turn_side = "enemy"
@@ -1903,6 +1906,11 @@ func _resolve_enemy_turn() -> void:
 			_activate_player_from_portrait(chosen)
 			return
 	_sync_display()
+
+func _player_move_budget(unit: Dictionary) -> int:
+	var suppressed: bool = "suppressed" in unit.get("status_effects", [])
+	return maxi(0, int(unit.get("ap", 0)) - (2 if suppressed else 0))
+
 
 func _player_turn_ap(unit: Dictionary) -> int:
 	if int(unit.get("hp", 0)) <= 0:
@@ -2077,8 +2085,9 @@ func _enemy_act(enemy_index: int) -> void:
 		if int(enemy.get("hp", 0)) <= 0 or battle_ended:
 			return
 	if dist <= rng and ap > 0 and _unit_can_see(enemy, player_units[ti] as Dictionary):
-		_enemy_attack(enemy_index, ti, subtype)
-		ap -= 1
+		var suppress := subtype == "heavy" and ap >= 2 and dist > 1 and _linked_enemy_commander(enemy_index) >= 0
+		_enemy_attack(enemy_index, ti, subtype, Vector2.INF, suppress)
+		ap -= 2 if suppress else 1
 		if raider and ap > 0:
 			ap -= _raider_withdraw(enemy_index, tp, ap)
 			if ap > 0 and int(enemy.get("hp", 0)) > 0:
@@ -2229,7 +2238,7 @@ func _advance_defense_breacher(enemy_index: int) -> bool:
 		_visual_move_token(key, best_route.slice(0, 2), enemy)
 	return true
 
-func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_point: Vector2 = Vector2.INF) -> void:
+func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_point: Vector2 = Vector2.INF, suppress: bool = false) -> void:
 	var enemy  := enemy_units[enemy_index] as Dictionary
 	var target := player_units[target_index] as Dictionary
 	var melee := str(enemy.get("enemy_theme", "")).begins_with("starver")
@@ -2279,6 +2288,12 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 		return
 
 	_apply_hp_damage(target, damage)
+	if suppress and int(target.hp) > 0:
+		var statuses: Array = target.get("status_effects", [])
+		if "suppressed" not in statuses:
+			statuses.append("suppressed")
+		target["status_effects"] = statuses
+		_log_event("%s suppressed: movement reduced for the next turn." % str(target.get("name", "Agent")))
 	if melee and damage > 0 and int(target.hp) > 0 and str(target.get("asset_id", "")).is_empty() \
 			and not target.get("starver_infected", false) \
 			and randf() < float(_mission_data().get("starver_bite_chance", 0.0)):

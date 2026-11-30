@@ -1655,3 +1655,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - GODOT-LOW-COVER-PREVIEW - DONE. The target panel explains the reduced firearm chance when low cover applies.
 - GODOT-PSI-TARGET-PREVIEW - DONE. Offensive PSI shows accuracy, range and AP before activation.
 - GODOT-TARGET-AP-PREVIEW - DONE. Target cards explain insufficient AP before a shot.
+- GODOT-CORPORATE-SUPPRESSION - DONE for the two-AP linked heavy attack and movement penalty. HUD visibility remains pending.

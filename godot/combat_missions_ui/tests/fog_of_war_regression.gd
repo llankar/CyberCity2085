@@ -315,6 +315,20 @@ func run() -> void:
 	mission.enemy_units[1]["status_effects"] = ["suppressed"]
 	assert(mission._enemy_engagement_target(0, "grunt", 10) == 0, "suppressed commander loses the link")
 	mission.enemy_units[1]["status_effects"] = []
+	mission.enemy_units[0].enemy_subtype = "heavy"
+	mission.enemy_units[0].ap = 2
+	mission.player_units[1].ap = 4
+	mission.player_units[1].defense = 0
+	var suppression_seed := 0
+	seed(suppression_seed)
+	while randf() >= 0.7:
+		suppression_seed += 1
+		seed(suppression_seed)
+	seed(suppression_seed)
+	mission._enemy_act(0)
+	assert(mission.enemy_units[0].ap == 0, "Linked heavy spends two AP on suppression")
+	assert("suppressed" in mission.player_units[1].status_effects)
+	assert(mission._player_move_budget(mission.player_units[1]) == 2 and mission.player_units[1].ap == 4)
 	var link_wall: Array[Dictionary] = [{"cell": Vector2i(5, 6), "solid": true}]
 	board.configure(Vector2(1280, 720), null, link_wall, center)
 	assert(mission._linked_enemy_commander(0) == -1, "opaque wall breaks commander link")
