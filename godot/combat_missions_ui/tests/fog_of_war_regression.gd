@@ -472,7 +472,7 @@ func run() -> void:
 	assert(mission.player_units[0].ap == 2, "arming only spends AP once")
 	assert(not mission._elimination_objective_met(), "clearing hostiles cannot skip the hold")
 	var armed_turn: int = mission.turn_number
-	for survives in [true, false]:
+	for survives in [false, true]:
 		mission.turn_number = armed_turn
 		mission.turn_side = "enemy"
 		mission.objective_completed = false
@@ -480,6 +480,8 @@ func run() -> void:
 		mission._resolve_enemy_turn()
 		assert(sink.outcome == ("victory" if survives else "defeat"))
 		assert(mission.objective_completed == survives)
+		assert(sink.result_data.objective_total == 2)
+		assert(sink.result_data.objective_progress == (2 if survives else 1))
 	mission.objective = generator.build_objective("defend", 40, 28)
 	mission.objective.cell = Vector2i(14, 14)
 	mission.player_units[0].hp = 20

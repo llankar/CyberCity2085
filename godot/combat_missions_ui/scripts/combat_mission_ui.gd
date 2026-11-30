@@ -2480,7 +2480,8 @@ func _is_cell_occupied(cell: Vector2i, exclude_player: int, exclude_enemy: int) 
 func _objective_total() -> int:
 	if objective.get("type") == "defend":
 		return int(objective.get("defend_turns_required", 4))
-	return int(objective.get("progress_needed", 1))
+	var interactions := int(objective.get("progress_needed", 1))
+	return interactions + int(objective.get("hold_turns_after_interaction", 0) > 0)
 
 
 func _complete_mission() -> void:

@@ -1677,3 +1677,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-SUPPORT-DEPLOYMENT-BONUSES - Apply deployment defense and initiative to support assets in the Godot handoff.
 - [x] WINDOWS-INSTALLER-REVISION - Resolve the installer revision at build start.
 - [x] GODOT-DATA-THEFT-SECOND-STEP - Show the next download interaction after breaching the terminal.
+- [x] GODOT-SABOTAGE-PARTIAL-PROGRESS - Count the counterpush as a distinct step in the debrief result.
