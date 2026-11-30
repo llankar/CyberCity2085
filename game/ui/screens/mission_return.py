@@ -66,6 +66,7 @@ def show_mission_debrief(self, victory, surviving_participants, all_player_units
         self.mission,
         agent_stats,
         self.triggered_complication,
+        mission_report=getattr(self, "mission_report", None),
     )
     def completed():
         callback=getattr(self,"on_return_complete",None)

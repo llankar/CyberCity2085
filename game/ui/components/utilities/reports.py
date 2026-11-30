@@ -176,7 +176,8 @@ class ReportDeck(UtilityDeck):
 
         self.gs = v.game_state
         summary = build_battle_debrief_summary(
-            v.game_state, v.victory, v.mission, v.agent_stats, v.triggered_complication
+            v.game_state, v.victory, v.mission, v.agent_stats, v.triggered_complication,
+            mission_report=getattr(v, "mission_report", None),
         )
         title = (
             "MISSION COMPLETE"
@@ -253,7 +254,8 @@ class ReportDeck(UtilityDeck):
         self.label(summary["objective_result"], status.left + 12 * u,
                    status.center[1], 17, accent, bold=True, width=status.width - 24 * u)
         lines = build_consequence_summary_lines(
-            v.game_state, v.victory, v.mission, v.agent_stats, v.triggered_complication
+            v.game_state, v.victory, v.mission, v.agent_stats, v.triggered_complication,
+            mission_report=getattr(v, "mission_report", None),
         )
         self.document("outcome", "\n".join(lines),
                       Rect(body.left, body.bottom, body.right, status.bottom - 12 * u), 17,

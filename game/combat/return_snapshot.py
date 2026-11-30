@@ -1,4 +1,5 @@
 """Serializable debrief data: replay presentation without replaying campaign rules."""
+from copy import deepcopy
 from types import SimpleNamespace
 from game.character import Character
 from game.mission_templates import MissionComplication
@@ -18,6 +19,7 @@ def build_return_snapshot(context,survivors,units,victory):
             xp=getattr(char,'_mission_xp_gained',0),
             metrics={key:getattr(unit,'_'+key,None) for key in ['kills','damage_dealt','damage_taken','actions_used','objective_contribution','ally_hp_restored']}))
     return dict(victory=victory,units=rows,surviving_names=[c.name for c in survivors],
+        report=deepcopy(context.game_state.latest_mission_debrief),
         complication=context.triggered_complication.to_dict() if context.triggered_complication else None)
 
 
@@ -43,6 +45,7 @@ def resume_return(state,mission,session_id):
             if value is not None:setattr(unit,'_'+key,value)
         units.append(unit)
     context=SimpleNamespace(game_state=state,mission=mission,window=None,_victory=data['victory'],
+        mission_report=data.get('report'),
         triggered_complication=MissionComplication.from_dict(data['complication']) if data['complication'] else None)
     survivors=[current[name] for name in data['surviving_names'] if name in current]
     return context,survivors,units

@@ -300,6 +300,7 @@ def test_reopened_victory_credits_objective_before_promotion_and_squad_return(tm
     sid = session["session_id"]
     resolve_godot_result(state, mission, result, sid)
     restored, _ = load_combat_checkpoint(state.combat_sessions[sid]["checkpoints"]["after"])
+    restored.latest_mission_debrief = {"mission_outcome": "retreat"}
     context, survivors, units = resume_return(restored, mission, sid)
     context.window = Mock()
     context.on_return_complete = lambda: complete_return(restored, sid)
@@ -311,6 +312,10 @@ def test_reopened_victory_credits_objective_before_promotion_and_squad_return(tm
     ):
         show_mission_debrief(context, True, survivors, units)
         assert debrief.call_args.args[3][0].objective_contribution == 3
+        report = debrief.call_args.kwargs["mission_report"]
+        assert report["mission_outcome"] == "victory"
+        assert report["civilian_rescue"] == {"rescued": 3, "total": 3}
+        assert restored.latest_mission_debrief["mission_outcome"] == "retreat"
         assert debrief.return_value.after_debrief() is True
         assert restored.combat_sessions[sid]["ui_status"] == "pending"
         _, promotions, next_view = promotion.call_args.args

@@ -83,10 +83,11 @@ def build_battle_debrief_summary(
     mission: "MissionTemplate | None",
     agent_stats: list[AgentDebriefStat],
     triggered_complication: "MissionComplication | None" = None,
+    *, mission_report: dict | None = None,
 ) -> dict[str, object]:
     """Build a render-independent post-battle report for UI and regression tests."""
     consequences = _applied_consequences(mission, victory, triggered_complication)
-    debrief_raw = getattr(game_state, "latest_mission_debrief", {}) or {}
+    debrief_raw = mission_report if mission_report is not None else getattr(game_state, "latest_mission_debrief", {}) or {}
     narrative_lines: list[str] = []
     tactical_moments: list[str] = []
     relationship_changes: list[str] = []
@@ -278,6 +279,7 @@ def build_consequence_summary_lines(
     mission: "MissionTemplate | None",
     agent_stats: list[AgentDebriefStat],
     triggered_complication: "MissionComplication | None" = None,
+    *, mission_report: dict | None = None,
 ) -> list[str]:
     """Build compact post-resolution state changes for the debrief panel."""
     import re
@@ -294,7 +296,9 @@ def build_consequence_summary_lines(
             lines.extend([title, *items])
 
     lines = []
-    summary = build_battle_debrief_summary(game_state, victory, mission, agent_stats, triggered_complication)
+    summary = build_battle_debrief_summary(
+        game_state, victory, mission, agent_stats, triggered_complication, mission_report=mission_report
+    )
     deployed = {stat.name for stat in agent_stats}
     infection_alerts = []
     for character in game_state.characters:
@@ -303,7 +307,7 @@ def build_consequence_summary_lines(
     section("MEDICAL ALERTS", infection_alerts)
     section("RESOURCES / FUNDS", summary["rewards"])
     section("ASSET BAY RECOVERY", summary["equipment_recovery"])
-    report = getattr(game_state, "latest_mission_debrief", {}) or {}
+    report = mission_report if mission_report is not None else getattr(game_state, "latest_mission_debrief", {}) or {}
     support = report.get("deployment_vehicle", {})
     support_lines = []
     if support.get("field_medevac_used"):
@@ -336,8 +340,7 @@ def build_consequence_summary_lines(
         "faction_influence": "Influence",
         "faction_legitimacy": "Public legitimacy",
     }
-    debrief_raw = getattr(game_state, "latest_mission_debrief", {}) or {}
-    faction_return = debrief_raw.get("faction_return") if isinstance(debrief_raw, dict) else None
+    faction_return = report.get("faction_return")
     faction_lines = [
         f"{consequence.affected_faction}: " + ", ".join(
             f"{label} {consequence.mechanical_effects[key]:+}"
@@ -402,6 +405,7 @@ class BattleDebriefView(arcade.View):
         mission: "MissionTemplate | None",
         agent_stats: list[AgentDebriefStat],
         triggered_complication: "MissionComplication | None" = None,
+        *, mission_report: dict | None = None,
     ) -> None:
         super().__init__()
         self.game_state = game_state
@@ -409,6 +413,7 @@ class BattleDebriefView(arcade.View):
         self.mission = mission
         self.agent_stats = agent_stats
         self.triggered_complication = triggered_complication
+        self.mission_report = mission_report
         self._continue_rect: tuple[int, int, int, int] | None = None
         self._portrait_cache: dict[str, arcade.Texture | None] = {}
 

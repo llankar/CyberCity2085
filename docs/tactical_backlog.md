@@ -1813,3 +1813,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Persist and display actual net district changes at tactical mission return.
 
 - [x] Persist and display actual faction fallout during tactical mission return.
+
+- [x] Bind resumed tactical debriefs to their own mission report.
