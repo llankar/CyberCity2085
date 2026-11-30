@@ -1801,3 +1801,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Return to Squad Ops after acknowledging mission promotions and preserve objective credit on reload.
 
 - [x] Show the recorded recovery duration in the mission agent report.
+
+- [x] Explain actual launch pressure changes in the campaign Journal.

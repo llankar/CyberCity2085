@@ -700,14 +700,27 @@ class GameState:
         """Apply up-front district pressure from the selected active mission."""
         if not self.active_mission:
             return
+        previous = {
+            key: getattr(self.district, key)
+            for key in ("stability", "unrest", "media_heat")
+            if key in self.active_mission.district_pressure
+        }
         for key, amount in self.active_mission.district_pressure.items():
             if hasattr(self.district, key):
                 setattr(self.district, key, getattr(self.district, key) + amount)
         self.district.clamp_pressure()
-        self.add_event(
+        message = (
             f"Mission launched: {self.active_mission.title} against "
             f"{self.active_mission.target_faction}."
         )
+        shifts = [
+            f"{key.replace('_', ' ').title()} {delta:+d}"
+            for key, baseline in previous.items()
+            if (delta := getattr(self.district, key) - baseline)
+        ]
+        if shifts:
+            message += f" {self.district.name}: {', '.join(shifts)}."
+        self.add_event(message)
 
     def get_faction(self, name: str) -> Faction | None:
         """Find a faction by name in the current world slice."""

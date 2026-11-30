@@ -3,6 +3,8 @@
 import unittest
 
 from game.mission_templates import create_mission_templates
+from game.gamestate import GameState
+from game.mission_system import launch_selected_mission
 from game.ui.mission_board import (
     build_mission_board_lines,
     build_selected_mission_lines,
@@ -12,6 +14,26 @@ from game.ui.mission_board import (
 
 
 class MissionBoardUITest(unittest.TestCase):
+    def test_launch_journal_records_actual_district_changes(self):
+        state = GameState()
+        mission = create_mission_templates(state.district.name)[0]
+        mission.district_pressure = {"stability": 5, "unrest": -4, "media_heat": 3}
+        state.mission_templates = [mission]
+        state.mission_board_generated_day = state.calendar.current_day
+        state.mission_board_version = 2
+        state.district.stability = 99
+        state.district.unrest = 0
+        state.district.media_heat = 20
+        launch_selected_mission(state)
+        self.assertEqual(state.district.stability, 100)
+        self.assertEqual(state.district.unrest, 0)
+        self.assertEqual(state.district.media_heat, 23)
+        self.assertEqual(
+            state.event_log[-1],
+            f"Mission launched: {mission.title} against {mission.target_faction}. "
+            f"{state.district.name}: Stability +1, Media Heat +3.",
+        )
+
     def test_risk_and_objective_labels_keep_mission_rows_readable(self):
         self.assertEqual(risk_label(1), "contained")
         self.assertEqual(risk_label(3), "elevated")
