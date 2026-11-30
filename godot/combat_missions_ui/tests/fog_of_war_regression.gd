@@ -662,6 +662,11 @@ func run() -> void:
 	assert(guard_actor.ally_hp_restored == 2 and guard_actor.rescued_allies == {"Vera": true})
 	mission._on_unit_clicked(2, false)
 	assert(guard_actor.ap == 1)
+	wounded["status_effects"] = ["bleeding"]
+	guard_actor["ap"] = 2
+	mission._on_unit_clicked(2, false)
+	assert(wounded.hp == 10 and wounded.status_effects.is_empty() and guard_actor.ap == 1)
+	assert(guard_actor.ally_hp_restored == 2, "Stopping bleeding alone must not add healing credit")
 	mission.selected_action = "MOVE"
 	mission.battle_ended = was_ended
 	mission.battle_started = was_started

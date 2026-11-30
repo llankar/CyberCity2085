@@ -1907,3 +1907,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-RECOVERY-WINDOWS - Verify the automatic phase change in solo tactical checkpoint round-trips with bundled Windows Godot.
 
 - [x] TACTICAL-SUPPORT-PSI-LIMITS - Verify relief cap, repeat cost and recipient feedback in the native Godot support fixture.
+
+- [x] TACTICAL-SUPPORT-BLEEDING - Cover bleeding-only first aid and accurate healing credit in the native tactical regression.
