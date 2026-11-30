@@ -14,8 +14,31 @@ func run() -> void:
 		"elite": "enemy_giant_robot_12_corp_security",
 		"commander": "enemy_giant_robot_10_pacification_titan",
 	})
+	check_story_quadruped()
 	print("GIANT_ROBOT_ENCOUNTER_PASS")
 	quit()
+
+func check_story_quadruped() -> void:
+	var generator = load("res://scripts/encounter_generator.gd").new()
+	var mission := {
+		"id": "sm_act4_archive", "enemy_theme": "corp_samurai_robot",
+		"risk_level": 9, "objective_type": "sabotage",
+	}
+	var handoff := {"mission": mission, "map": {"key": "city_underground_ai_node"}}
+	seed(42)
+	var story: Dictionary = generator.generate(handoff, 40, 28)
+	mission.erase("id")
+	seed(42)
+	var baseline: Dictionary = generator.generate(handoff, 40, 28)
+	var seen := 0
+	for unit: Dictionary in story.enemy_units:
+		if unit.has("visual_asset"):
+			assert(unit["visual_asset"] == "enemy_giant_robot_02_quadruped_siege")
+			unit.erase("visual_asset")
+			assert(unit.enemy_subtype == "heavy")
+			seen += 1
+	assert(seen == 1)
+	assert(story == baseline)
 
 func check_environment(environment: String, models: Dictionary) -> void:
 	var generator = load("res://scripts/encounter_generator.gd").new()

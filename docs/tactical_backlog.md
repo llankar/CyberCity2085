@@ -1957,3 +1957,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] Stage Quadruped Siege with four articulated legs, turret recoil and six native action clips.
 - [ ] Review the quadruped gait in combat and route it to an existing siege encounter.
+
+- [x] Assign Quadruped Siege to the first heavy Samurai Corp robot in Breach the AI Node Cache.

@@ -19,6 +19,10 @@ const URBAN_GIANT_ROBOT_ART := {
 	"elite": "enemy_giant_robot_12_corp_security",
 	"commander": "enemy_giant_robot_10_pacification_titan",
 }
+const STORY_HEAVY_ROBOT_ART := {
+	"sm_act4_archive": {"corp_samurai_robot": "enemy_giant_robot_02_quadruped_siege"},
+	"sm_act5_expose": {"corp_37_robot": "enemy_giant_robot_01_assault_mech"},
+}
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Location classification
@@ -518,10 +522,11 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 	var objective := build_objective(obj_type, grid_cols, grid_rows, geometry)
 	var placed    := place_enemies(units, objective["cell"] as Vector2i,
 								  tags, grid_cols, grid_rows)
-	if mission.get("id") == "sm_act5_expose" and theme == "corp_37_robot":
+	var story_art: String = STORY_HEAVY_ROBOT_ART.get(str(mission.get("id", "")), {}).get(theme, "")
+	if not story_art.is_empty():
 		for unit: Dictionary in placed:
 			if unit.get("enemy_subtype") == "heavy":
-				unit["visual_asset"] = "enemy_giant_robot_01_assault_mech"
+				unit["visual_asset"] = story_art
 				break
 
 	# Build vehicles — enemy vehicle may become a Giant combat unit.
