@@ -335,7 +335,7 @@ func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 			var kind := "vehicle" if key.begins_with("v") else (
 				"robot" if role == "robot" or asset_type.ends_with("_robot") else
 				"enemy" if key.begins_with("e") else "agent")
-			var model := _instantiate_actor_model(kind)
+			var model := _instantiate_actor_model(kind, str(token.visual_key))
 			if model == null:
 				continue
 			token.model_body_visible = false
@@ -396,22 +396,12 @@ func _update_environment_cutaway(target: Vector3) -> void:
 		entry.group.visible = not blocked
 
 
-func _instantiate_actor_model(kind: String) -> Node3D:
-	if not _actor_scenes.has(kind):
-		var packed: PackedScene
-		var path := _actor_root.path_join(kind + ".glb")
-		if FileAccess.file_exists(path):
-			var document := GLTFDocument.new()
-			var state := GLTFState.new()
-			if document.append_from_file(path, state) == OK:
-				var model := document.generate_scene(state) as Node3D
-				if model != null:
-					packed = PackedScene.new()
-					if packed.pack(model) != OK:
-						packed = null
-					model.free()
-		_actor_scenes[kind] = packed
-	var scene: PackedScene = _actor_scenes[kind]
+func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
+	var scene: PackedScene
+	if OS.get_environment("CYBERCITY_3D_INDIVIDUAL_MODELS") == "1" and visual_key.is_valid_identifier():
+		scene = _load_actor_scene("individual/" + visual_key)
+	if scene == null:
+		scene = _load_actor_scene(kind)
 	if scene == null:
 		return null
 	var actor := Node3D.new()
@@ -425,6 +415,24 @@ func _instantiate_actor_model(kind: String) -> Node3D:
 		player.animation_finished.connect(_on_actor_clip_finished.bind(actor))
 		_update_actor_clip(actor, "idle")
 	return actor
+
+
+func _load_actor_scene(asset_key: String) -> PackedScene:
+	if not _actor_scenes.has(asset_key):
+		var packed: PackedScene
+		var path := _actor_root.path_join(asset_key + ".glb")
+		if FileAccess.file_exists(path):
+			var document := GLTFDocument.new()
+			var state := GLTFState.new()
+			if document.append_from_file(path, state) == OK:
+				var model := document.generate_scene(state) as Node3D
+				if model != null:
+					packed = PackedScene.new()
+					if packed.pack(model) != OK:
+						packed = null
+					model.free()
+		_actor_scenes[asset_key] = packed
+	return _actor_scenes[asset_key]
 
 
 func _on_actor_clip_finished(_clip: StringName, actor: Node3D) -> void:
