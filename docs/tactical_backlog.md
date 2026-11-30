@@ -1815,3 +1815,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Persist and display actual faction fallout during tactical mission return.
 
 - [x] Bind resumed tactical debriefs to their own mission report.
+
+- [x] Resume the campaign epilogue after the final debrief has been acknowledged.

@@ -192,6 +192,11 @@ class TitleView(arcade.View):
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             self._message = "COMBAT RECOVERY INVALID — NO REWARD WAS REAPPLIED"
             return
+        if game_state.campaign.ending is not None:
+            from game.ui.screens.campaign_ending_view import CampaignEndingView
+
+            self.window.show_view(CampaignEndingView(game_state))
+            return
         from game.ui.screens.management_screen import ManagementView
 
         view = ManagementView(game_state)
