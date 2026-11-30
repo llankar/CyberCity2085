@@ -489,9 +489,19 @@ func run() -> void:
 	assert(mission.objective_progress == 0 and mission.player_units[0].ap == 3)
 	mission.player_units[0].position = witness - Vector2i(1, 0)
 	mission.enemy_units.assign([{"hp": 20, "position": witness}])
+	mission._update_player_visibility()
+	mission.selected_action = "MOVE"
 	mission._on_cell_clicked(witness, true)
 	assert(mission.objective_progress == 0 and mission.player_units[0].ap == 3)
 	assert("is contested" in mission.status_line)
+	mission.selected_action = "Rail Shot"
+	mission.player_units[0].ap = 1
+	mission.selected_target_index = -1
+	mission._on_cell_clicked(witness, true)
+	assert(mission.selected_target_index == 0 and mission.objective_progress == 0,
+		"a selected attack targets the visible hostile on the marker")
+	assert(mission.player_units[0].ap == 1, "insufficient AP cannot fire or spend objective AP")
+	mission.player_units[0].ap = 3
 	mission.enemy_units[0].hp = 0
 	mission._on_cell_clicked(witness, true)
 	assert(mission.objective_progress == 1 and mission.player_units[0].ap == 2)

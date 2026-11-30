@@ -1892,3 +1892,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Show First Aid feedback on the treated ally and keep the treatment animation on the medic.
 - [x] Show Psi Focus on the caster and each ally who actually receives stress relief.
 - [x] Release the held 3D cover pose when the tactical guard expires.
+- [x] Let a selected attack target a visible hostile standing on an objective marker.

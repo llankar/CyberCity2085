@@ -1045,10 +1045,15 @@ func _on_cell_clicked(cell: Vector2i, require_exact_target: bool = false) -> voi
 	if _cancel_tactical_confirmation():
 		return
 
+	var atype := _action_type(selected_action)
+	var attack_selected := atype in ["FIRE", "MELEE", "PSI", "FIRE_AOE"]
+	var visible_target := _enemy_at_cell(cell) if attack_selected else -1
+
 	# Objective interaction: clicking the objective cell when the active player
 	# is within interact_range and has AP triggers the mission-specific action.
+	# A visible hostile occupies the click when the player has selected an attack.
 	if not objective.is_empty() and objective.get("needs_marker", false) \
-			and objective.get("interactive", true) and not objective_completed:
+			and objective.get("interactive", true) and not objective_completed and visible_target < 0:
 		var obj_cell := objective["cell"] as Vector2i
 		if cell == obj_cell:
 			var active := _current_active_player()
@@ -1064,11 +1069,10 @@ func _on_cell_clicked(cell: Vector2i, require_exact_target: bool = false) -> voi
 			_on_unit_clicked(index,false)
 			return
 
-	var atype := _action_type(selected_action)
 	if atype == "MOVE":
 		_move_active_unit_to(cell)
 	elif atype in ["FIRE", "MELEE", "PSI"]:
-		var ti := _enemy_at_cell(cell)
+		var ti := visible_target
 		if ti >= 0:
 			selected_target_index = ti
 			_attack_enemy(ti, selected_action)
