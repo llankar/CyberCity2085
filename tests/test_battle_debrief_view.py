@@ -35,6 +35,20 @@ def test_retreat_debrief_shows_recorded_partial_objective_progress():
     assert "Mission funds: ₦+0" in summary["rewards"]
 
 
+def test_recon_retreat_report_without_external_payload_preserves_survey_count():
+    from game.narrative.debrief import build_mission_debrief_report
+
+    state = GameState()
+    mission = _mission()
+    report = build_mission_debrief_report([Character("Vera")], mission, False, retreated=True)
+    assert "withdraws" in report.lines[0].text
+    raw = report.to_dict()
+    raw["recon_scan"] = {"scanned": 1, "total": 3}
+    summary = build_battle_debrief_summary(state, False, mission, [], mission_report=raw)
+    assert summary["outcome"] == "retreat"
+    assert summary["objective_result"] == "1/3 survey points scanned"
+
+
 def test_debrief_distinguishes_downed_agents_from_recovery_and_death():
     state = GameState(characters=[Character("Vera"), Character("Rook", recovery_turns=2)])
     stats = [

@@ -178,6 +178,7 @@ def build_battle_debrief_summary(
         )
 
     external=debrief_raw.get("external_combat",{}) if isinstance(debrief_raw,dict) else {}
+    retreated = isinstance(debrief_raw, dict) and debrief_raw.get("mission_outcome") == "retreat"
     rewards=debrief_raw.get("campaign_rewards") if isinstance(debrief_raw,dict) else None
     reward_lines = None
     if isinstance(rewards, dict):
@@ -241,10 +242,11 @@ def build_battle_debrief_summary(
             "containment_breach": "A hostile crossed the containment line.",
             "defense_breach": "A hostile entered the defense zone.",
         }.get(external.get("failure_reason"), ""),
-        "objective_result": objective_text if external or civilian_rescue else (
-            "All objectives completed" if victory else "Mission objectives failed"
+        "objective_result": objective_text if external or civilian_rescue or recon else (
+            "All objectives completed" if victory else "Objective incomplete"
+            if retreated else "Mission objectives failed"
         ),
-        "outcome": external.get("outcome", "victory" if victory else "defeat"),
+        "outcome": external.get("outcome", "retreat" if retreated else "victory" if victory else "defeat"),
         "rewards": reward_lines if reward_lines is not None else [
             f"Mission funds: {format_neodollars(mission.fund_reward if victory and mission else 0, signed=True)}",
             f"Duration: {getattr(mission, 'duration_days', 0) if mission else 0}d",

@@ -187,6 +187,8 @@ def _line_text(
     mission: MissionTemplate | None,
     victory: bool,
     complication: MissionComplication | None,
+    *,
+    retreated: bool = False,
 ) -> tuple[str, str, str]:
     tone = _stress_tone(character.stress)
     consequence_type = _injury_type(character)
@@ -205,8 +207,14 @@ def _line_text(
             "injured": "{name} comes out bruised from {mission} and keeps the mission in mind.",
             "downed": "{name} collapses under the shock of {mission}.",
         },
+        "retreat": {
+            "operational": "{name} withdraws from {mission} with the squad.",
+            "recovering": "{name} needs recovery after withdrawing from {mission}.",
+            "injured": "{name} returns injured after the withdrawal from {mission}.",
+            "downed": "{name} was downed before the squad withdrew from {mission}.",
+        },
     }
-    outcome = _mission_outcome_label(victory)
+    outcome = "retreat" if retreated else _mission_outcome_label(victory)
     base = templates[outcome][consequence_type].format(name=character.name, mission=mission_title)
     if complication:
         base += f" Complication: {complication.name.lower()}."
@@ -241,7 +249,7 @@ def build_mission_debrief_report(
     lines = []
     for character in characters:
         tone, consequence_type, text = _line_text(
-            character, mission, victory, complication
+            character, mission, victory, complication, retreated=retreated
         )
         lines.append(
             DebriefLine(

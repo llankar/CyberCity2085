@@ -1897,3 +1897,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Resolve containment overwatch per cell and recognize an existing breach before enemy movement.
 - [x] Carry the Godot tactical defeat reason through to the campaign debrief.
 - [x] Recover one Intel when a surviving squad withdraws with completed reconnaissance scans.
+- [x] Distinguish withdrawal from defeat in agent reactions and retain partial survey progress in the report.
