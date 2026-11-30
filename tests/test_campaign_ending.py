@@ -93,6 +93,16 @@ def test_finale_surfaces_tactical_memory_but_ignores_unrelated_history() -> None
     assert any("Mako survives, carrying" in line for line in ending.agent_epilogues)
 
 
+def test_finale_acknowledges_operatives_still_recovering() -> None:
+    state = GameState(characters=[
+        Character("Mako", recovery_turns=1),
+        Character("Vera", recovery_turns=3),
+    ])
+    ending = evaluate_campaign_ending(state)
+    assert "Mako survives and has 1 day left before returning to duty." in ending.agent_epilogues
+    assert "Vera survives and has 3 days left before returning to duty." in ending.agent_epilogues
+
+
 def test_finale_remembers_the_fatal_mission_and_the_surviving_bond(tmp_path) -> None:
     from game.mission_templates import create_mission_templates
 

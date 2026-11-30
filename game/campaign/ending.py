@@ -78,6 +78,10 @@ def _agent_epilogue(character: object, fallen_names: set[str], roster_names: set
     remembered = tactical_memory_summary(getattr(character, "history", []), limit=110)
     if remembered:
         return f"{display_name} is remembered for how they {remembered}."
+    recovery_days = int(getattr(character, "recovery_turns", 0))
+    if recovery_days > 0:
+        unit = "day" if recovery_days == 1 else "days"
+        return f"{display_name} survives and has {recovery_days} {unit} left before returning to duty."
     return f"{display_name} survives, carrying the squad's story into the new city."
 
 
