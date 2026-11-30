@@ -65,6 +65,7 @@ def record_story_mission_complete(game_state: "GameState", story_mission_id: str
         return
 
     c.completed_story_missions.append(story_mission_id)
+    game_state.mission_board_generated_day = -1
     c.act_progress += 1
     game_state.add_event(
         f"[STORY] Story mission complete: {mission.title}. "

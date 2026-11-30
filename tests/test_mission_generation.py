@@ -1,5 +1,7 @@
 """Mission board generation keeps daily flavor while staying deterministic."""
 
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -11,6 +13,24 @@ from game.mission_system import ensure_mission_templates, resolve_mission_outcom
 
 
 class MissionGenerationTest(unittest.TestCase):
+    def test_story_board_refreshes_after_same_day_progress_and_reload(self):
+        from game.campaign.service import record_story_mission_complete
+
+        state = GameState()
+        state.campaign.current_act = 5
+        ensure_mission_templates(state)
+        self.assertIn("sm_act5_citadel", {mission.id for mission in state.mission_templates})
+
+        record_story_mission_complete(state, "sm_act5_citadel")
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "story.json"
+            state.save(path)
+            restored = GameState.load(path)
+        self.assertEqual(restored.calendar.current_day, state.calendar.current_day)
+        ensure_mission_templates(restored)
+        story_ids = [mission.id for mission in restored.mission_templates if mission.id.startswith("sm_")]
+        self.assertEqual(story_ids, ["sm_act5_expose"])
+
     def test_district_complication_reaches_board_with_two_authored_entries(self):
         state = GameState()
         template = create_mission_templates(state.district.name)[0]

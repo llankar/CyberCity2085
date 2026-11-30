@@ -1823,3 +1823,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Reflect permanent Starver conversion in finale outcomes and agent epilogues.
 
 - [x] Show full authored story context in tactical world-map briefings.
+
+- [x] Refresh the current story contract after progress on the same campaign day.

@@ -3851,3 +3851,5 @@ Le nombre de tâches DONE et les critères ouverts sont calculés dans [le bilan
 - STRATEGIC-NARRATIVE-INTEGRATION - IN_PROGRESS. The finale counts converted Starvers as operatives lost to the squad; epilogues reflect conversion and surviving bonds. Isolated finale tests: 6 passed, 10 deselected. Next: review remaining Act V narrative conditions.
 
 - STRATEGIC-NARRATIVE-INTEGRATION - IN_PROGRESS. The tactical world map now displays the full authored briefing for story contracts, including the emergency decree stakes in Seven Minutes to Dawn. Existing saved missions resolve this text by story ID. Map and briefing tests: 21 passed. Next: inspect the campaign board refresh when a story mission is completed or retried.
+
+- STRATEGIC-NARRATIVE-INTEGRATION - IN_PROGRESS. Completing a story mission invalidates the daily board even when the day has not advanced. A save/reload regression confirms Warsaw Citadel is replaced by the Pharmacorp broadcast. An ended campaign also stops injecting story contracts. Mission generation and board suites: 17 tests and 6 subtests passed. Next: inspect same-day replay and availability of completed story contracts on stale boards.

@@ -243,6 +243,8 @@ def _inject_story_mission(
         return
 
     c = game_state.campaign
+    if c.ending is not None:
+        return
     act_missions = story_missions_for_act(c.current_act)
     if not act_missions:
         return
