@@ -1894,6 +1894,8 @@ func _resolve_enemy_turn() -> void:
 				_enemy_containment_act(i)
 				if origin != _cell_position(enemy_units[i]):
 					_trigger_overwatch(i)
+			else:
+				_enemy_containment_support(i)
 		elif defending and i in breachers and _advance_defense_breacher(i):
 			_trigger_overwatch(i)
 		else:
@@ -2323,6 +2325,17 @@ func _enemy_containment_act(enemy_index: int) -> void:
 			_visual_move_token(ekey, route.slice(0, route.find(destination) + 1), enemy)
 	enemy["ap"] = 0
 	enemy_units[enemy_index] = enemy
+
+func _enemy_containment_support(enemy_index: int) -> void:
+	var enemy := enemy_units[enemy_index]
+	var subtype := str(enemy.get("enemy_subtype", "grunt")).to_lower()
+	var reach := _subtype_attack_range(subtype, str(enemy.get("enemy_theme", "")))
+	var target := _enemy_engagement_target(enemy_index, subtype, reach)
+	if target >= 0 and int(enemy.get("ap", 0)) > 0:
+		var offset := _cell_position(player_units[target]) - _cell_position(enemy)
+		if absi(offset.x) + absi(offset.y) <= reach:
+			_enemy_attack(enemy_index, target, subtype)
+	enemy["ap"] = 0
 
 func _containment_breached() -> bool:
 	return preload("res://scripts/containment_objective.gd").breached(enemy_units, objective)

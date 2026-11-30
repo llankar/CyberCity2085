@@ -1697,3 +1697,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-HUD-DOWNED-LABEL - Keep incapacitated agents marked downed until campaign casualty resolution.
 
 - ENEMY-TACTICAL-COORDINATION - IN_PROGRESS. Godot containment breachers now compare reachable entries across the whole breach line and prefer the direct row on ties. The focused containment_route_regression.gd fixture breaches in six one-cell phases around a barrier; containment_objective_regression.gd also passed. Next: assess which reserved enemies can support the breacher using only visible contacts.
+
+- ENEMY-TACTICAL-COORDINATION - IN_PROGRESS. Containment reserves hold their cells and take one attack against a visible contact within their subtype's range; only selected breachers advance. The Godot containment route fixture passed for a visible target, a target behind an opaque wall and a target outside weapon range. The objective fixture also passed. Next: check the same reserve behavior through the Arcade turn path.
