@@ -466,7 +466,7 @@ func _sync_display() -> void:
 		var currently_visible := _is_enemy_visible_to_player(j)
 		tok.update_data(u)
 		tok.set_active(false)
-		tok.has_overwatch = currently_visible and int(u.get("hp", 0)) > 0 and u.get("raider_overwatch", false)
+		tok.has_overwatch = currently_visible and _raider_can_react(u)
 		tok.set_targeted(currently_visible and j == selected_target_index \
 						  and _action_type(selected_action) in ["FIRE", "MELEE", "PSI", "FIRE_AOE"] \
 						  and turn_side == "player")
@@ -2173,9 +2173,12 @@ func _enemy_act(enemy_index: int) -> void:
 			ap -= _raider_withdraw(enemy_index, tp, ap)
 			if ap > 0 and int(enemy.get("hp", 0)) > 0:
 				enemy["raider_overwatch"] = true
-				ap -= 1
-				if _is_enemy_visible_to_player(enemy_index):
-					_log_event("%s is on overwatch." % str(enemy.get("name", "Raider")))
+				if _raider_can_react(enemy):
+					ap -= 1
+					if _is_enemy_visible_to_player(enemy_index):
+						_log_event("%s is on overwatch." % str(enemy.get("name", "Raider")))
+				else:
+					enemy.erase("raider_overwatch")
 
 	enemy["ap"] = ap
 	enemy_units[enemy_index] = enemy
@@ -2215,11 +2218,18 @@ func _precision_target_valid(enemy: Dictionary, index: int, cell: Vector2i, reac
 	return _cell_position(target) == cell and distance > 1 and distance <= reach and _unit_can_see(enemy, target)
 
 
+func _raider_can_react(enemy: Dictionary) -> bool:
+	if not enemy.get("raider_overwatch", false) or int(enemy.get("hp", 0)) <= 0:
+		return false
+	var statuses: Array = enemy.get("status_effects", [])
+	return not ("suppressed" in statuses or "stunned" in statuses or "panicked" in statuses)
+
 func _trigger_raider_overwatch(player_index: int) -> void:
 	var target := player_units[player_index]
 	for index in range(enemy_units.size()):
 		var enemy := enemy_units[index]
-		if not enemy.get("raider_overwatch", false) or int(enemy.get("hp", 0)) <= 0:
+		if not _raider_can_react(enemy):
+			enemy.erase("raider_overwatch")
 			continue
 		var subtype := str(enemy.get("enemy_subtype", "grunt"))
 		var gap := _cell_position(enemy) - _cell_position(target)
@@ -2587,6 +2597,8 @@ func _spend_player_ap(unit: Dictionary, cost: int) -> void:
 func _apply_hp_damage(target: Dictionary, damage: int, attacker: Dictionary = {}) -> void:
 	var before := int(target.get("hp", 0))
 	target["hp"] = maxi(0, before - damage)
+	if int(target.hp) == 0:
+		target.erase("raider_overwatch")
 	var lost := before - int(target.hp)
 	if target.has("damage_taken"):
 		target["damage_taken"] += lost

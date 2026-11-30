@@ -279,6 +279,17 @@ func run() -> void:
 	mission._unit_tokens.erase("e0")
 	mission._unit_tokens.erase("p0")
 	assert(not mission.enemy_units[0].has("raider_overwatch"), "Entering range spends the guard shot once")
+	var guard: Dictionary = mission.enemy_units[0]
+	for status in ["suppressed", "stunned", "panicked"]:
+		guard["raider_overwatch"] = true
+		guard["status_effects"] = [status]
+		assert(not mission._raider_can_react(guard))
+		var log_count: int = mission.combat_log.size()
+		mission._trigger_raider_overwatch(0)
+		assert(not guard.has("raider_overwatch") and mission.combat_log.size() == log_count)
+	guard["raider_overwatch"] = true
+	mission._apply_hp_damage(guard, int(guard.hp))
+	assert(not guard.has("raider_overwatch"), "A lethal hit immediately cancels the guard order")
 	mission.enemy_units.assign([
 		{"hp": 20, "position": Vector2i(5, 5), "enemy_theme": "raider", "vision_range": 1},
 		{"hp": 20, "position": Vector2i(10, 5), "enemy_theme": "raider"},
