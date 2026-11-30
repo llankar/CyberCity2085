@@ -154,6 +154,8 @@ def bind_playable_weapon(rig, profile):
 # (frame, right arm, left arm, torso, helmet), with the right arm
 # carrying the painted weapon on both playable variants.
 FIRE_POSES = {
+    "giant_assault_mech": ((1, 0, 0, 0, 0), (6, 0, 0, -3, 1),
+                          (8, 0, 0, 8, -3), (12, 0, 0, -2, 1), (21, 0, 0, 0, 0)),
     "corp37_robot_commander": ((1, 0, 0, 0, 0), (6, 49, 9, -3, 2), (8, 58, 10, 6, -4),
                                (13, 50, 8, -1, 1), (21, 0, 0, 0, 0)),
     "samurai_robot_commander": ((1, 0, 0, 0, 0), (7, 4, 45, -3, 2), (9, 4, 54, 5, -3),

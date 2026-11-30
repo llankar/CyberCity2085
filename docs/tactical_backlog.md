@@ -1939,3 +1939,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] 3D-RECON-BUGGY - Compare single- and two-sided variants in the full combat UI at close tactical zoom.
 - [ ] 3D-RECON-BUGGY - Improve hull contrast against Convoy Crossing rubble in the next grouped actor paint pass.
+
+- [x] Stage the giant assault mech with its own textures and six native action clips.
+- [ ] Review the giant assault mech at combat zoom and rig other giant robot body types.

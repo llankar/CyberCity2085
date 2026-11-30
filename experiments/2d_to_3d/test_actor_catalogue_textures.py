@@ -75,6 +75,18 @@ def test_combat_robot_finish_preserves_rig_and_embeds_sensor_texture():
         image = model["images"][model["textures"][texture_index]["source"]]
         assert "bufferView" in image and "uri" not in image
 
+
+def test_giant_assault_mech_has_complete_tactical_clips():
+    from portable_catalogue import LAB, actor_coverage, portable_actor_exports
+
+    if not (LAB / "current-catalogue/actors_3d/individual").is_dir():
+        pytest.skip("Experimental actor catalogue is not installed")
+    key = "enemy_giant_robot_01_assault_mech"
+    row = actor_coverage([key], portable_actor_exports())[key]
+    assert row["production_export"] == f"individual/{key}.glb"
+    assert row["skins"] and row["embedded_images"]
+    assert set(row["clips"]) >= {"Idle", "Walk", "Shoot", "Hit", "Melee", "Death"}
+
 @pytest.mark.parametrize("model_id", ["power_armor", "power_armor_heavy"])
 def test_playable_armor_fire_has_a_right_arm_channel(model_id):
     path = Path("E:/CyberCity2085-3d-lab/outputs/playable-armor-weapon-fit") / model_id / "robot_actions.glb"
