@@ -39,7 +39,7 @@ def test_individual_actor_catalogue_has_embedded_colour_textures():
         assert all(image.get("bufferView") is not None and "uri" not in image for image in colour_images), key
 
 def test_combat_robot_finish_preserves_rig_and_embeds_sensor_texture():
-    path = Path("E:/CyberCity2085-3d-lab/outputs/combat-robot-materials/robot_combat.glb")
+    path = Path("E:/CyberCity2085-3d-lab/outputs/combat-robot-cannon/robot_combat.glb")
     if not path.is_file():
         pytest.skip("Combat robot material export is not installed")
     with path.open("rb") as stream:
@@ -47,7 +47,7 @@ def test_combat_robot_finish_preserves_rig_and_embeds_sensor_texture():
         model = json.loads(stream.read(json_size))
 
     assert model["skins"]
-    assert {clip["name"] for clip in model["animations"]} >= {"Idle", "Walk", "Melee", "Hit", "Death"}
+    assert {clip["name"] for clip in model["animations"]} >= {"Idle", "Walk", "Melee", "Hit", "Death", "Shoot"}
     painted = next(material for material in model["materials"] if "emissiveTexture" in material)
     response = painted["pbrMetallicRoughness"]
     assert 0 < response["metallicFactor"] < 0.5

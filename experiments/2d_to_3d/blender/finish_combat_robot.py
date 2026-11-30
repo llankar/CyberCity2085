@@ -7,6 +7,9 @@ import sys
 import bpy
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).parent))
+from robot_cannon_recoil import add_cannon_recoil
+
 
 def finish_material(material, output_dir):
     if not material.use_nodes:
@@ -57,6 +60,7 @@ def main():
                  for material in obj.data.materials if material is not None}
     if not sum(finish_material(material, args.output) for material in materials):
         raise ValueError("No painted armour material found")
+    add_cannon_recoil(rig)
     for obj in bpy.context.scene.objects:
         obj.select_set(obj == rig or obj in rig.children_recursive)
     bpy.ops.file.pack_all()
