@@ -430,7 +430,17 @@ func run() -> void:
 	mission.objective_progress = 0
 	layout.place_encounter(mission.player_units, mission.enemy_units, mission.objective, board)
 	var witness: Vector2i = mission.objective.cell
-	mission._interact_with_objective()
+	mission.battle_started = true
+	mission.battle_ended = false
+	mission.turn_side = "player"
+	mission.selected_action = "Rail Shot"
+	mission.player_units[0].position = witness - Vector2i(2, 0)
+	mission._on_cell_clicked(witness, true)
+	assert(mission.objective_progress == 0 and mission.player_units[0].ap == 3)
+	mission.player_units[0].position = witness - Vector2i(1, 0)
+	mission._on_cell_clicked(witness, true)
+	assert(mission.objective_progress == 1 and mission.player_units[0].ap == 2)
+	mission.battle_ended = true
 	var exit: Vector2i = mission.objective.cell
 	assert(exit != witness and not board.is_wall(exit), "witness secured reveals a distinct floor marker")
 	assert(absi(exit.x - witness.x) + absi(exit.y - witness.y) > mission.objective.interact_range)
