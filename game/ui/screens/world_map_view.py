@@ -649,6 +649,10 @@ class MissionWorldMapView(GameView):
                 )
             else:
                 paragraph(mission.objective_text, 13)
+                if mission.id not in self.game_state.unavailable_mission_ids:
+                    pressure = self.game_state.mission_launch_pressure_summary(mission)
+                    if pressure:
+                        paragraph("ON DEPLOYMENT // " + pressure, 12)
                 selected = selected_deployable_agents(
                     self.game_state.characters, self.game_state.selected_agent_names
                 )

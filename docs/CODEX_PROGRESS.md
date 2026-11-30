@@ -3831,3 +3831,5 @@ Le nombre de tâches DONE et les critères ouverts sont calculés dans [le bilan
 - STRATEGIC-NARRATIVE-INTEGRATION - IN_PROGRESS. Agent reports show the recovery days recorded at mission return. Reopening a debrief after recovery has elapsed preserves its original RECOVERY status and duration. Checkpoint and debrief suites: 24 passed. Next: move to the next strategic integration gap after the return-report audit.
 
 - STRATEGIC-NARRATIVE-INTEGRATION - IN_PROGRESS. The mission launch Journal entry now names the affected district and its actual stability, unrest and media heat changes after clamping. Existing pressure rules are preserved. Mission board and personality tests: 11 passed. Next: inspect advance warning of these district effects in the mission briefing.
+
+- STRATEGIC-NARRATIVE-INTEGRATION - IN_PROGRESS. Open tactical briefings preview effective district pressure under ON DEPLOYMENT using the same summary as the launch journal. The regression verifies clamping and a non-mutating preview. Mission board and world-map suites: 19 passed, 1 native visual test skipped. Next: compare how mission outcome forecasts are presented before selection.

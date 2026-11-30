@@ -1803,3 +1803,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Show the recorded recovery duration in the mission agent report.
 
 - [x] Explain actual launch pressure changes in the campaign Journal.
+
+- [x] Preview effective district changes in tactical mission briefings before deployment.

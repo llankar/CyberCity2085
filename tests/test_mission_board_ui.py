@@ -24,6 +24,10 @@ class MissionBoardUITest(unittest.TestCase):
         state.district.stability = 99
         state.district.unrest = 0
         state.district.media_heat = 20
+        forecast = state.mission_launch_pressure_summary(mission)
+        self.assertEqual(forecast, f"{state.district.name}: Stability +1, Media Heat +3")
+        self.assertEqual(state.district.stability, 99)
+        self.assertEqual(state.district.media_heat, 20)
         launch_selected_mission(state)
         self.assertEqual(state.district.stability, 100)
         self.assertEqual(state.district.unrest, 0)

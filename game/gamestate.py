@@ -696,15 +696,21 @@ class GameState:
                 self.district.tags.append(tag)
         self.record_consequence(consequence)
 
+    def mission_launch_pressure_summary(self, mission: MissionTemplate) -> str:
+        """Describe the effective launch changes without mutating the district."""
+        shifts = []
+        for key in ("stability", "unrest", "media_heat"):
+            before = getattr(self.district, key)
+            after = max(0, min(100, before + mission.district_pressure.get(key, 0)))
+            if after != before:
+                shifts.append(f"{key.replace('_', ' ').title()} {after - before:+d}")
+        return f"{self.district.name}: {', '.join(shifts)}" if shifts else ""
+
     def apply_active_mission_pressure(self) -> None:
         """Apply up-front district pressure from the selected active mission."""
         if not self.active_mission:
             return
-        previous = {
-            key: getattr(self.district, key)
-            for key in ("stability", "unrest", "media_heat")
-            if key in self.active_mission.district_pressure
-        }
+        pressure_summary = self.mission_launch_pressure_summary(self.active_mission)
         for key, amount in self.active_mission.district_pressure.items():
             if hasattr(self.district, key):
                 setattr(self.district, key, getattr(self.district, key) + amount)
@@ -713,13 +719,8 @@ class GameState:
             f"Mission launched: {self.active_mission.title} against "
             f"{self.active_mission.target_faction}."
         )
-        shifts = [
-            f"{key.replace('_', ' ').title()} {delta:+d}"
-            for key, baseline in previous.items()
-            if (delta := getattr(self.district, key) - baseline)
-        ]
-        if shifts:
-            message += f" {self.district.name}: {', '.join(shifts)}."
+        if pressure_summary:
+            message += f" {pressure_summary}."
         self.add_event(message)
 
     def get_faction(self, name: str) -> Faction | None:
