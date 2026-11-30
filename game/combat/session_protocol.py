@@ -107,6 +107,11 @@ def validate_result(result, record, session_id):
         raise ValueError('Combat result belongs to another session or mission')
     if result.get('phase')!='confirmed' or not isinstance(result.get('outcome'),str) or result.get('outcome') not in {'victory','defeat','retreat'}:
         raise ValueError('Combat result has not been confirmed or has an invalid outcome')
+    if 'failure_reason' in result and (
+        result['outcome'] != 'defeat'
+        or result['failure_reason'] not in ('squad_eliminated', 'containment_breach', 'defense_breach')
+    ):
+        raise ValueError('Invalid tactical failure reason')
     integer(result.get('turn_reached'),'turn_reached',1)
     initial=integer(result.get('initial_enemy_count'),'initial_enemy_count',0,10000)
     spawned=integer(result.get('enemies_spawned_total',initial),'enemies_spawned_total',initial,10000)

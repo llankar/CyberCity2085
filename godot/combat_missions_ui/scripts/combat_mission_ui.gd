@@ -1939,10 +1939,10 @@ func _resolve_enemy_turn() -> void:
 	var containment: bool = objective.get("type", "") == "containment"
 	var defending: bool = objective.get("type", "") == "defend"
 	if containment and _containment_breached():
-		_end_combat("defeat", "Containment failed: a hostile crossed the marked breach zone.")
+		_end_combat("defeat", "containment_breach")
 		return
 	if defending and _defense_zone_breached():
-		_end_combat("defeat", "Defense failed: a hostile entered the marked zone.")
+		_end_combat("defeat", "defense_breach")
 		return
 	var breachers: Array[int] = []
 	if containment or defending:
@@ -1959,10 +1959,10 @@ func _resolve_enemy_turn() -> void:
 		if battle_ended:
 			return
 		if containment and _containment_breached():
-			_end_combat("defeat", "Containment failed: a hostile crossed the marked breach zone.")
+			_end_combat("defeat", "containment_breach")
 			return
 		if defending and _defense_zone_breached():
-			_end_combat("defeat", "Defense failed: a hostile entered the marked zone.")
+			_end_combat("defeat", "defense_breach")
 			return
 	for index in defend_indices:
 		var defender := player_units[index]
@@ -2604,10 +2604,13 @@ func _complete_mission() -> void:
 	_sync_display()
 	_end_combat("victory")
 
-func _end_combat(outcome: String, failure_message: String = "") -> void:
+func _end_combat(outcome: String, failure_reason: String = "squad_eliminated") -> void:
 	if outcome == "defeat":
 		turn_side   = "ended"
-		status_line = failure_message if not failure_message.is_empty() else "Squad eliminated. Mission failed."
+		status_line = {
+			"containment_breach": "Containment failed: a hostile crossed the marked breach zone.",
+			"defense_breach": "Defense failed: a hostile entered the marked zone.",
+		}.get(failure_reason, "Squad eliminated. Mission failed.")
 		_log_event("── MISSION FAILED ──")
 		_refresh_initiative()
 		_sync_display()
@@ -2650,6 +2653,8 @@ func _end_combat(outcome: String, failure_message: String = "") -> void:
 		"heavy_strike_used": heavy_strike_used,
 		"fund_reward":    enemies_killed * 150 + (500 if outcome == "victory" else 0),
 	}
+	if outcome == "defeat":
+		result["failure_reason"] = failure_reason
 	_banner.show_banner("ended", turn_number)
 	CombatSignals.combat_ended.emit(outcome, result)
 	_results.show_results(outcome, result, project_root, ipc_pipe_path, _audio)

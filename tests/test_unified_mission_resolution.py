@@ -12,6 +12,22 @@ from game.combat.godot_resolution import resolve_godot_result
 from game.management.funds import calculate_mission_fund_reward
 
 
+def test_containment_defeat_reason_reaches_campaign_debrief(tmp_path):
+    from game.ui.screens.battle_debrief_view import build_battle_debrief_summary
+
+    state, mission, session, result = scenario(tmp_path)
+    result["failure_reason"] = "containment_breach"
+    with pytest.raises(ValueError, match="Invalid tactical failure reason"):
+        resolve_godot_result(state, mission, result, session["session_id"])
+
+    result["outcome"] = "defeat"
+    resolve_godot_result(state, mission, result, session["session_id"])
+    external = state.latest_mission_debrief["external_combat"]
+    assert external["failure_reason"] == "containment_breach"
+    summary = build_battle_debrief_summary(state, False, mission, [])
+    assert summary["failure_detail"] == "A hostile crossed the containment line."
+
+
 def test_debrief_distinguishes_traumatized_extraction_from_capture(tmp_path):
     for outcome in ("traumatized but extracted", "captured"):
         state, mission, session, result = scenario(tmp_path / outcome)

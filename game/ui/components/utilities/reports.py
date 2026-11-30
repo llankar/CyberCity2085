@@ -257,6 +257,8 @@ class ReportDeck(UtilityDeck):
             v.game_state, v.victory, v.mission, v.agent_stats, v.triggered_complication,
             mission_report=getattr(v, "mission_report", None),
         )
+        if summary["failure_detail"]:
+            lines = [summary["failure_detail"], "", *lines]
         self.document("outcome", "\n".join(lines),
                       Rect(body.left, body.bottom, body.right, status.bottom - 12 * u), 17,
                       headings={line for line in lines if line.isupper()})

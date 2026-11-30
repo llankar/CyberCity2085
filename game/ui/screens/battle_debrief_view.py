@@ -236,6 +236,11 @@ def build_battle_debrief_summary(
             f"{district_return['name']} at return: {', '.join(changes) or 'No net pressure change'}"
         ]
     return {
+        "failure_detail": {
+            "squad_eliminated": "The squad was eliminated.",
+            "containment_breach": "A hostile crossed the containment line.",
+            "defense_breach": "A hostile entered the defense zone.",
+        }.get(external.get("failure_reason"), ""),
         "objective_result": objective_text if external or civilian_rescue else (
             "All objectives completed" if victory else "Mission objectives failed"
         ),

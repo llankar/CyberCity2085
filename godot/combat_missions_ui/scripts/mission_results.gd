@@ -172,6 +172,8 @@ func _payload(phase: String) -> Dictionary:
 		"music_playback":_result.get("music_playback",{})}
 	if _result.has("objective_total"):
 		payload["objective_total"] = int(_result["objective_total"])
+	if _result.has("failure_reason"):
+		payload["failure_reason"] = _result["failure_reason"]
 	return payload
 
 func _publish(path: String,payload: Dictionary) -> bool:

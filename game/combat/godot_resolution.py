@@ -102,7 +102,7 @@ def resolve_godot_result(game_state,mission,result,session_id):
     vehicle = shadow.latest_mission_debrief['deployment_vehicle']
     vehicle['heavy_strike_used'] = bool(result.get('heavy_strike_used', False))
     shadow.latest_mission_debrief['external_combat']={k:deepcopy(result[k]) for k in
-        ['outcome','turn_reached','enemies_killed','objective_completed','objective_progress','objective_total'] if k in result}
+        ['outcome','turn_reached','enemies_killed','objective_completed','objective_progress','objective_total','failure_reason'] if k in result}
     shadow.latest_mission_debrief['mission_outcome']=result['outcome']
     from .return_snapshot import build_return_snapshot
     shadow.combat_sessions[session_id].update(status='applied',result_digest=digest,confirmed_result=deepcopy(result),

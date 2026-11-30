@@ -611,6 +611,12 @@ func run() -> void:
 	sink.outcome = ""
 	mission._resolve_enemy_turn()
 	assert(sink.outcome == "defeat" and "Containment failed" in mission.status_line)
+	assert(sink.result_data.get("failure_reason") == "containment_breach")
+	var results = load("res://scripts/mission_results.gd").new()
+	results._result = sink.result_data
+	results._outcome = sink.outcome
+	assert(results._payload("confirmed").get("failure_reason") == "containment_breach")
+	results.free()
 	assert(mission.enemy_units[0].position == Vector2i(13, 14), "an existing breach ends the phase before movement")
 	mission.player_units.assign([
 		{"name": "Oracle", "hp": 20, "ap": 3, "stress": 0, "available_actions": []},
