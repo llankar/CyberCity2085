@@ -79,6 +79,7 @@ def show_mission_debrief(self, victory, surviving_participants, all_player_units
                 from game.ui.screens.management_screen import ManagementView
                 next_view=ManagementView(self.game_state)
                 next_view.setup()
+                next_view.active_tab = "squad"
             self.window.show_view(AgentPromotionView(self.game_state, promotions, next_view, on_complete=completed))
             return True
         debrief_view.after_debrief = after_debrief

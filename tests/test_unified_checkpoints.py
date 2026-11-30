@@ -275,3 +275,39 @@ def test_reopened_debrief_preserves_complication_and_medical_support(tmp_path):
     assert complication.trigger_text in lines
     assert resolve_godot_result(restored, mission, result, sid) is None
     assert restored.get_faction("Chrome Jackals").hostility_to_player == hostility
+
+
+def test_reopened_victory_credits_objective_before_promotion_and_squad_return(tmp_path):
+    from game.ui.screens.agent_promotion_view import AgentPromotionView
+    from game.ui.screens.mission_return import show_mission_debrief
+
+    state, mission, session, result = scenario(tmp_path, objective_type="civilian_rescue")
+    result.update(objective_progress=3, objective_completed=True)
+    result["agents"][0]["objective_contribution"] = 3
+    sid = session["session_id"]
+    resolve_godot_result(state, mission, result, sid)
+    restored, _ = load_combat_checkpoint(state.combat_sessions[sid]["checkpoints"]["after"])
+    context, survivors, units = resume_return(restored, mission, sid)
+    context.window = Mock()
+    context.on_return_complete = lambda: complete_return(restored, sid)
+
+    with (
+        patch("game.ui.screens.battle_debrief_view.BattleDebriefView") as debrief,
+        patch("game.ui.screens.agent_promotion_view.AgentPromotionView") as promotion,
+        patch("game.ui.screens.management_screen.ManagementView") as management,
+    ):
+        show_mission_debrief(context, True, survivors, units)
+        assert debrief.call_args.args[3][0].objective_contribution == 3
+        assert debrief.return_value.after_debrief() is True
+        assert restored.combat_sessions[sid]["ui_status"] == "pending"
+        _, promotions, next_view = promotion.call_args.args
+        assert [(record.old_level, record.new_level) for record in promotions] == [(1, 2)]
+        assert next_view is management.return_value
+        assert next_view.active_tab == "squad"
+
+    advance = Mock(_index=0, promotions=promotions, next_view=next_view, window=context.window)
+    advance.on_complete = promotion.call_args.kwargs["on_complete"]
+    with patch("game.audio.SoundManager"):
+        AgentPromotionView._advance(advance)
+    context.window.show_view.assert_called_with(next_view)
+    assert resume_return(restored, mission, sid) is None
