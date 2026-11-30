@@ -1975,3 +1975,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Fix Samurai grunt and elite weapon binding and produce both powered armor commander models.
 
 - [x] Correct Samurai line armor weapon bindings and stage both six-clip units.
+
+- [x] Stage both corporate powered armor commanders with rigid weapon bindings and six clips.

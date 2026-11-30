@@ -21,6 +21,7 @@ RELEASE_ACTOR_IDS = (
     "enemy_corp_37_power_armor_heavy", "enemy_corp_samurai_power_armor_heavy",
     "enemy_corp_37_power_armor_grunt", "enemy_corp_37_power_armor_elite",
     "enemy_corp_samurai_power_armor_grunt", "enemy_corp_samurai_power_armor_elite",
+    "enemy_corp_37_power_armor_commander", "enemy_corp_samurai_power_armor_commander",
     "enemy_giant_robot_01_assault_mech",
     "enemy_giant_robot_02_quadruped_siege",
     "enemy_giant_robot_03_missile_artillery",
