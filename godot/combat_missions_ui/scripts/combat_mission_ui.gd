@@ -1938,6 +1938,9 @@ func _resolve_enemy_turn() -> void:
 			enemy_units[i]["ap"] = 2
 	var containment: bool = objective.get("type", "") == "containment"
 	var defending: bool = objective.get("type", "") == "defend"
+	if containment and _containment_breached():
+		_end_combat("defeat", "Containment failed: a hostile crossed the marked breach zone.")
+		return
 	if defending and _defense_zone_breached():
 		_end_combat("defeat", "Defense failed: a hostile entered the marked zone.")
 		return
@@ -1948,10 +1951,7 @@ func _resolve_enemy_turn() -> void:
 		if int(enemy_units[i].get("hp", 0)) <= 0: continue
 		if containment:
 			if i in breachers:
-				var origin := _cell_position(enemy_units[i])
 				_enemy_containment_act(i)
-				if origin != _cell_position(enemy_units[i]):
-					_trigger_overwatch(i)
 			else:
 				_enemy_containment_support(i)
 		elif not (defending and i in breachers and _advance_defense_breacher(i)):
@@ -2386,16 +2386,19 @@ func _enemy_containment_act(enemy_index: int) -> void:
 		if alternate.size() >= 2 and (route.size() < 2 or alternate.size() < route.size()):
 			route = alternate
 	var step_budget := mini(int(enemy.get("ap", 0)), int(objective.get("breach_steps_per_phase", 1)))
-	var destination := start
+	var traveled: Array[Vector2i] = [start]
 	for step in range(1, mini(route.size(), step_budget + 1)):
 		if _is_cell_occupied(route[step], -1, enemy_index):
 			break
-		destination = route[step]
-	if destination != start:
-		enemy["position"] = destination
+		enemy["position"] = route[step]
+		traveled.append(route[step])
+		_trigger_overwatch(enemy_index)
+		if battle_ended or int(enemy.get("hp", 0)) <= 0 or _containment_breached():
+			break
+	if traveled.size() > 1 and not battle_ended and int(enemy.get("hp", 0)) > 0:
 		var ekey := "e%d" % enemy_index
 		if _unit_tokens.has(ekey):
-			_visual_move_token(ekey, route.slice(0, route.find(destination) + 1), enemy)
+			_visual_move_token(ekey, traveled, enemy)
 	enemy["ap"] = 0
 	enemy_units[enemy_index] = enemy
 

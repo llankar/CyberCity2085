@@ -123,6 +123,12 @@ func run() -> void:
 	mission.enemy_units.assign([{"hp": 20, "ap": 2, "position": Vector2i(7, 1)}])
 	mission._enemy_containment_act(0)
 	assert(mission.enemy_units[0].position == Vector2i(5, 1), "authored breach speed is capped by available AP")
+	mission.player_units.assign([{"hp": 20, "position": Vector2i(20, 1), "available_actions": ["Pistol Shot"]}])
+	mission.enemy_units.assign([{"hp": 100, "ap": 2, "position": Vector2i(11, 1)}])
+	mission.overwatch_indices.assign([0])
+	mission._enemy_containment_act(0)
+	assert(mission.enemy_units[0].position == Vector2i(9, 1))
+	assert(mission.overwatch_indices.is_empty(), "watcher reacts at the intermediate cell in pistol range")
 	var center := Vector2i(20, 14)
 	var center_wall: Array[Dictionary] = [{"cell": center, "solid": true}]
 	board.configure(Vector2(1280, 720), null, center_wall, center)
@@ -597,6 +603,15 @@ func run() -> void:
 	mission.enemy_units[0].position = Vector2i(15, 14)
 	layout.place_encounter(mission.player_units, mission.enemy_units, mission.objective, board)
 	assert(not mission._defense_zone_breached(), "deployment cannot place a guard inside the marked defense zone")
+	mission.objective = generator.build_objective("containment", 40, 28)
+	mission.objective.cell = Vector2i(14, 14)
+	mission.enemy_units.assign([{"hp": 20, "position": Vector2i(13, 14)}])
+	mission.turn_side = "enemy"
+	mission.battle_ended = false
+	sink.outcome = ""
+	mission._resolve_enemy_turn()
+	assert(sink.outcome == "defeat" and "Containment failed" in mission.status_line)
+	assert(mission.enemy_units[0].position == Vector2i(13, 14), "an existing breach ends the phase before movement")
 	mission.player_units.assign([
 		{"name": "Oracle", "hp": 20, "ap": 3, "stress": 0, "available_actions": []},
 		{"name": "Rook", "hp": 0, "stress": 35},

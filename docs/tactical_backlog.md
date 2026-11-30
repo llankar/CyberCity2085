@@ -1894,3 +1894,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Release the held 3D cover pose when the tactical guard expires.
 - [x] Let a selected attack target a visible hostile standing on an objective marker.
 - [x] Show a persistent next-turn objective hint during phased extraction.
+- [x] Resolve containment overwatch per cell and recognize an existing breach before enemy movement.
