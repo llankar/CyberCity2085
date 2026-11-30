@@ -508,12 +508,12 @@ def default_equipment_catalog() -> dict[str, list[EquipmentItem]]:
             EquipmentItem(
                 "trauma_patch", "Trauma Patch", "utility_item",
                 {"hp": 1}, ["medical"],
-                "Emergency stabilizer — staunches wounds in the field.",
+                "Emergency stabilizer. Spend 1 AP to restore up to 12 HP to the equipped agent.",
             ),
             EquipmentItem(
                 "med_kit_pro", "Med Kit Pro", "utility_item",
                 {"hp": 2, "max_hp": 1}, ["medical"],
-                "Full field surgical kit — serious trauma care.",
+                "Field surgical kit. Spend 1 AP to restore up to 16 HP to the equipped agent.",
             ),
             EquipmentItem(
                 "adrenaline_shot", "Adrenaline Shot", "utility_item",
@@ -533,7 +533,7 @@ def default_equipment_catalog() -> dict[str, list[EquipmentItem]]:
             EquipmentItem(
                 "nano_repair", "Nano-Repair Kit", "utility_item",
                 {"hp": 3}, ["medical", "tech"],
-                "Injected nanobots — rapid biological reconstruction.",
+                "Reconstructive nanobots. Spend 1 AP to restore up to 18 HP to the equipped agent.",
             ),
             EquipmentItem(
                 "stim_pack", "Stim Pack", "utility_item",

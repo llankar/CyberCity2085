@@ -23,6 +23,14 @@ class AgentEquipmentTest(unittest.TestCase):
                 self.assertEqual(item.name in loadout.combat_actions(), item.id in active)
                 self.assertEqual(loadout.total_stat_bonuses(), item.stat_bonuses)
 
+    def test_medical_utility_descriptions_disclose_the_action_cost_and_healing_cap(self):
+        caps = {"trauma_patch": 12, "med_kit_pro": 16, "nano_repair": 18}
+        for item in default_equipment_catalog()["utility_item"]:
+            if item.id in caps:
+                with self.subTest(item=item.id):
+                    self.assertIn("1 AP", item.description)
+                    self.assertIn(f"up to {caps[item.id]} HP", item.description)
+
     def test_assigning_equipment_to_valid_slots_updates_loadout(self):
         loadout = AgentLoadout()
         rifle = Weapon(
