@@ -538,3 +538,19 @@ def test_objective_credit_cannot_exceed_recorded_progress(tmp_path):
     assert not state.latest_mission_debrief
     result["agents"][0]["objective_contribution"] = 1
     assert resolve_godot_result(state, mission, result, session["session_id"]) is not None
+
+@pytest.mark.parametrize(("scanned", "outcome"), [(1, "retreat"), (3, "victory")])
+def test_recon_debrief_records_completed_survey_points_once(tmp_path, scanned, outcome):
+    from game.ui.screens.battle_debrief_view import build_battle_debrief_summary
+
+    state, mission, session, result = scenario(
+        tmp_path, objective_type="recon_scan", mission_id="mutant_signal",
+    )
+    victory = outcome == "victory"
+    result.update(outcome=outcome, objective_completed=victory, objective_progress=scanned, objective_total=3)
+    result["agents"][0]["objective_contribution"] = scanned
+    assert resolve_godot_result(state, mission, result, session["session_id"]) is not None
+    line = f"{scanned}/3 survey points scanned"
+    assert build_battle_debrief_summary(state, victory, mission, [])["objective_result"] == line
+    assert resolve_godot_result(state, mission, result, session["session_id"]) is None
+    assert sum(line in event for event in state.event_log) == 1

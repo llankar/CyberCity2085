@@ -93,12 +93,17 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
     objective = getattr(self, "battle_objective", None)
     if objective_progress is None and objective is not None:
         objective_progress = objective.progress
-    civilian_report = None
-    if getattr(self.mission, "objective_type", "") == "civilian_rescue" and type(objective_progress) is int:
+    civilian_report = recon_report = None
+    objective_type = getattr(self.mission, "objective_type", "")
+    if objective_type in {"civilian_rescue", "recon_scan"} and type(objective_progress) is int:
         from game.mission_objectives import create_battle_objective
 
         total = create_battle_objective(self.mission).required_interactions
-        civilian_report = {"rescued": max(0, min(objective_progress, total)), "total": total}
+        completed = max(0, min(objective_progress, total))
+        if objective_type == "civilian_rescue":
+            civilian_report = {"rescued": completed, "total": total}
+        else:
+            recon_report = {"scanned": completed, "total": total}
     objective_contributions = (
         combat_state.tactical_flags.get("objective_contributions", {})
         if combat_state is not None
@@ -200,6 +205,11 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
         self.game_state.latest_mission_debrief["civilian_rescue"] = civilian_report
         self.game_state.add_event(
             f"{self.mission.title}: {civilian_report['rescued']}/{civilian_report['total']} civilian groups rescued."
+        )
+    if recon_report is not None:
+        self.game_state.latest_mission_debrief["recon_scan"] = recon_report
+        self.game_state.add_event(
+            f"{self.mission.title}: {recon_report['scanned']}/{recon_report['total']} survey points scanned."
         )
     self.game_state.latest_mission_debrief["relationship_changes"] = relationship_changes
     mission_payout = sum(

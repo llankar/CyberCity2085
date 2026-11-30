@@ -191,6 +191,9 @@ def build_battle_debrief_summary(
     civilian_rescue = debrief_raw.get("civilian_rescue") if isinstance(debrief_raw, dict) else None
     if isinstance(civilian_rescue, dict):
         objective_text = f"{civilian_rescue['rescued']}/{civilian_rescue['total']} civilian groups rescued"
+    recon = debrief_raw.get("recon_scan") if isinstance(debrief_raw, dict) else None
+    if isinstance(recon, dict):
+        objective_text = f"{recon['scanned']}/{recon['total']} survey points scanned"
     equipment_lines = []
     equipment_report = debrief_raw.get("equipment_recovery", {}) if isinstance(debrief_raw, dict) else {}
     if isinstance(equipment_report, dict):
