@@ -1954,3 +1954,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Route shield robot appearances into appropriate generated encounters and review them at tactical zoom.
 
 - [x] Route shielded robot variants through the existing city giant encounters.
+
+- [x] Stage Quadruped Siege with four articulated legs, turret recoil and six native action clips.
+- [ ] Review the quadruped gait in combat and route it to an existing siege encounter.

@@ -24,18 +24,19 @@ def main():
     for track in tracks:
         track.mute = True
 
-    heights = [
-        (obj.matrix_world @ Vector(corner)).z
+    bounds = [
+        obj.matrix_world @ Vector(corner)
         for obj in rig.children_recursive if obj.type == "MESH"
         for corner in obj.bound_box
     ]
-    height = max(heights) - min(heights)
-    target = Vector((0, 0, (max(heights) + min(heights)) * 0.5))
+    low = Vector(tuple(min(point[i] for point in bounds) for i in range(3)))
+    high = Vector(tuple(max(point[i] for point in bounds) for i in range(3)))
+    target = (low + high) * 0.5
     bpy.ops.object.camera_add(location=(3, -4, 4.6))
     camera = bpy.context.object
     camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
     camera.data.type = "ORTHO"
-    camera.data.ortho_scale = max(2.4, height * 1.4)
+    camera.data.ortho_scale = max(2.4, max(high - low) * 1.4)
     scene.camera = camera
 
     for location, energy, size in (((2, -4, 5), 900, 4), ((-4, -1, 3), 600, 3), ((1, 3, 4), 800, 3)):
