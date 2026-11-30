@@ -70,7 +70,24 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
         self.game_state.characters, self.game_state.selected_agent_names,
         self.game_state.squad_capacity,
     )
-    resource_awards=self.game_state.award_mission_resources(self.mission, victory, defeated)
+    objective = getattr(self, "battle_objective", None)
+    if objective_progress is None and objective is not None:
+        objective_progress = objective.progress
+    civilian_report = recon_report = None
+    objective_type = getattr(self.mission, "objective_type", "")
+    if objective_type in {"civilian_rescue", "recon_scan"} and type(objective_progress) is int:
+        from game.mission_objectives import create_battle_objective
+
+        total = create_battle_objective(self.mission).required_interactions
+        completed = max(0, min(objective_progress, total))
+        if objective_type == "civilian_rescue":
+            civilian_report = {"rescued": completed, "total": total}
+        else:
+            recon_report = {"scanned": completed, "total": total}
+    recovered_recon = bool(retreated and surviving_participants and recon_report and recon_report["scanned"])
+    resource_awards = self.game_state.award_mission_resources(
+        self.mission, victory, defeated, recovered_recon=recovered_recon,
+    )
     district = self.game_state.district
     district_before = {key: getattr(district, key) for key in DISTRICT_PRESSURE_FIELDS}
     faction_fields = ("hostility_to_player", "influence", "public_legitimacy")
@@ -111,20 +128,6 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
     self.game_state.latest_agent_aftermath = aftermath_lines[-4:]
     performance_by_agent = {}
     combat_state = getattr(self, "combat_state", None)
-    objective = getattr(self, "battle_objective", None)
-    if objective_progress is None and objective is not None:
-        objective_progress = objective.progress
-    civilian_report = recon_report = None
-    objective_type = getattr(self.mission, "objective_type", "")
-    if objective_type in {"civilian_rescue", "recon_scan"} and type(objective_progress) is int:
-        from game.mission_objectives import create_battle_objective
-
-        total = create_battle_objective(self.mission).required_interactions
-        completed = max(0, min(objective_progress, total))
-        if objective_type == "civilian_rescue":
-            civilian_report = {"rescued": completed, "total": total}
-        else:
-            recon_report = {"scanned": completed, "total": total}
     objective_contributions = (
         combat_state.tactical_flags.get("objective_contributions", {})
         if combat_state is not None

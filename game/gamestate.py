@@ -408,7 +408,7 @@ class GameState:
         return amount
 
     def award_mission_resources(
-        self, mission: MissionTemplate | None, victory: bool, defeated: int
+        self, mission: MissionTemplate | None, victory: bool, defeated: int, *, recovered_recon: bool = False
     ) -> dict:
         """Award compact strategic resources from mission risk and performance."""
         if not mission:
@@ -431,8 +431,11 @@ class GameState:
                 rewards["salvage"] += 1
             if objective_type == "extract":
                 rewards["influence"] += 1
-        elif defeated >= 2:
-            rewards["salvage"] = 1
+        else:
+            if defeated >= 2:
+                rewards["salvage"] = 1
+            if recovered_recon and mission.objective_type == "recon_scan":
+                rewards["intel"] = 1
 
         rewards = {key: value for key, value in rewards.items() if value > 0}
         for key, value in rewards.items():
