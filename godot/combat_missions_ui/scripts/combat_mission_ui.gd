@@ -412,7 +412,7 @@ func _sync_display() -> void:
 			var obj_cell := objective["cell"] as Vector2i
 			var dist     := absi(obj_cell.x - apos.x) + absi(obj_cell.y - apos.y)
 			var needed   := int(objective.get("progress_needed", 1))
-			if dist <= int(objective.get("interact_range", 2)):
+			if dist <= int(objective.get("interact_range", 1)):
 				status_line = "[%s] click objective to %s (%d/%d)" % [
 					str(active.get("name", "Agent")),
 					str(objective.get("label", "interact")),
@@ -1046,7 +1046,7 @@ func _on_cell_clicked(cell: Vector2i, require_exact_target: bool = false) -> voi
 			if not active.is_empty() and int(active.get("ap", 0)) > 0:
 				var apos := _cell_position(active)
 				var dist := absi(cell.x - apos.x) + absi(cell.y - apos.y)
-				if dist <= int(objective.get("interact_range", 2)):
+				if dist <= int(objective.get("interact_range", 1)):
 					_interact_with_objective()
 					return
 

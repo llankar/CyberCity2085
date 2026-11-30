@@ -112,7 +112,7 @@ static func place_encounter(players: Array[Dictionary], enemies: Array[Dictionar
 		for cell in floor_cells:
 			var separation := absi(cell.x-closest.x) + absi(cell.y-closest.y)
 			var candidate_distance := absi(cell.x-desired_exit.x) + absi(cell.y-desired_exit.y)
-			if separation > int(objective.get("interact_range", 2)) and candidate_distance < exit_distance and not occupied.has(cell):
+			if separation > int(objective.get("interact_range", 1)) and candidate_distance < exit_distance and not occupied.has(cell):
 				objective[marker + "_cell"] = [cell.x, cell.y]
 				exit_distance = candidate_distance
 	var offsets: Array = objective.get("phase_offsets", [])

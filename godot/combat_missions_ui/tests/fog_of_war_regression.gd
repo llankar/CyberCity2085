@@ -409,6 +409,7 @@ func run() -> void:
 	var generator = load("res://scripts/encounter_generator.gd").new()
 	mission.objective = generator.build_objective("data_with_detour", 40, 28)
 	assert(mission.objective.progress_needed == 2, "data download takes two interactions")
+	assert(mission.objective.interact_range == 1, "new objectives use the same one-cell reach as Arcade")
 	mission.battle_ended = true # Skip presentation in the headless fixture.
 	mission.turn_number = 1
 	mission.active_player_index = 0
@@ -432,6 +433,7 @@ func run() -> void:
 	mission._interact_with_objective()
 	var exit: Vector2i = mission.objective.cell
 	assert(exit != witness and not board.is_wall(exit), "witness secured reveals a distinct floor marker")
+	assert(absi(exit.x - witness.x) + absi(exit.y - witness.y) > mission.objective.interact_range)
 	assert(not board.find_path(witness, exit).is_empty(), "extraction stays reachable")
 	assert(board.objective_cell == exit and mission.objective.label == "Reach Extraction")
 	mission._hud = load("res://scripts/visual_hud.gd").new()
