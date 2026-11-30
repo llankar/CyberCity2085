@@ -89,8 +89,6 @@ def main() -> None:
         except Exception as exc:
             failures.append(metadata.stem)
             print(f"{metadata.stem}: {exc}", file=sys.stderr, flush=True)
-            if len(failures) == 3:
-                raise RuntimeError("Three failed generations. Inspect the batch log.") from exc
     if failures:
         raise RuntimeError(f"Failed actors: {', '.join(failures)}")
 
