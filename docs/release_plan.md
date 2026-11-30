@@ -141,10 +141,10 @@ mission history rather than adding a new simulation system.
 
 ### Slice 7 — Package and release
 
-Verify clean setup, saves, fallback combat, full campaign smoke flow, and build
-packaging. Publish launch, controls, troubleshooting, and known-limitations
-instructions. Produce a versioned release candidate and complete a manual
-playthrough checklist.
+Verify clean setup, saves, tactical startup and the packaged assets using the
+focused checks in the release gate above. Publish launch, controls,
+troubleshooting and known-limitations instructions with the versioned Windows
+candidate.
 
 ## Visual QA and packaging batch — 12 November 2026
 
