@@ -318,6 +318,27 @@ func _update_environment_uvs(camera: Camera3D) -> void:
 		_environment_uvs.append(camera.unproject_position(corner) / Vector2(_environment_view.size))
 
 
+func weapon_muzzle_position(key: String, tokens: Dictionary, active_key: String) -> Vector2:
+	var actor: Node3D = _actor_models.get(key, {}).get("model")
+	if actor == null or not actor.has_meta("weapon_muzzle_skeleton") or not actor.visible:
+		return Vector2.INF
+	sync_environment_actors(tokens, active_key)
+	var player := actor.get_meta("animation_player") as AnimationPlayer
+	if player.assigned_animation != "Shoot":
+		return Vector2.INF
+	var skeleton := actor.get_meta("weapon_muzzle_skeleton") as Skeleton3D
+	var muzzle := skeleton.find_bone("WeaponMuzzle")
+	var elapsed := player.current_animation_position
+	player.seek(minf(0.22, player.current_animation_length), true)
+	var point := skeleton.to_global(skeleton.get_bone_global_pose(muzzle).origin)
+	player.seek(elapsed, true)
+	var camera := _environment_view.get_camera_3d()
+	var pixel := camera.unproject_position(point) / Vector2(_environment_view.size)
+	var projection := Transform2D(_environment_uvs[1] - _environment_uvs[0],
+		_environment_uvs[3] - _environment_uvs[0], _environment_uvs[0])
+	return uv_to_world(projection.affine_inverse() * pixel)
+
+
 func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 	if not has_environment_model():
 		return
@@ -454,6 +475,10 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		actor.set_meta("holstered_equipment", body.find_children("EquipmentHolstered_*", "Node3D", true, false))
 		var player := players[0] as AnimationPlayer
 		actor.set_meta("animation_player", player)
+		for skeleton: Skeleton3D in body.find_children("*", "Skeleton3D", true, false):
+			if skeleton.find_bone("WeaponMuzzle") >= 0:
+				actor.set_meta("weapon_muzzle_skeleton", skeleton)
+				break
 		if visual_key == "enemy_giant_robot_02_quadruped_siege" and player.has_animation("Walk"):
 			actor.set_meta("walk_cycle_distance", 0.72)
 		var wheel := body.find_child("VehicleWheel_*", true, false) as MeshInstance3D

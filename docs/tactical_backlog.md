@@ -1985,4 +1985,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Correct the Holo Hacker cloth lighting and verify both material variants in the tactical PSI fixture.
 
 - [x] Review the Holo Hacker firing pose in the full combat HUD at close zoom.
-- [ ] Align the 3D Holo Hacker muzzle flash with the animated pistol.
+- [x] Align the 3D Holo Hacker muzzle flash with the animated pistol.

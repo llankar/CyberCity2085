@@ -3355,6 +3355,11 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 	attacker.play_action("fire" if kind == "plasma" else kind,toward)
 	var a: Vector2 = attacker.position-Vector2(0,attacker._sh*0.55)
 	var b: Vector2 = toward-Vector2(0,target._sh*0.5)
+	if kind in ["fire", "plasma"] and visual_mode and _battlefield.has_environment_model():
+		var active_key := "p%d" % active_player_index if turn_side == "player" else ""
+		var muzzle: Vector2 = _battlefield.weapon_muzzle_position(attacker_key, _unit_tokens, active_key)
+		if muzzle.is_finite():
+			a = muzzle
 	var shots := 3 if "Burst" in action_name else 1
 	for shot in range(shots): _visual_fx.burst(kind,a,b,float(shot)*0.12)
 

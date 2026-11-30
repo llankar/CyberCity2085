@@ -90,6 +90,10 @@ func run() -> void:
 		token.play_action("fire")
 		battlefield.sync_environment_actors(mission._unit_tokens, "p0")
 		passed = passed and player.current_animation == "Shoot"
+		if portable:
+			var muzzle: Vector2 = battlefield.weapon_muzzle_position("p0", mission._unit_tokens, "p0")
+			passed = passed and muzzle.is_finite() and muzzle.distance_to(token.position) > 1.0
+			passed = passed and battlefield.weapon_muzzle_position("absent", mission._unit_tokens, "p0") == Vector2.INF
 		for prop: Node3D in drawn:
 			passed = passed and prop.visible
 		for prop: Node3D in holstered:

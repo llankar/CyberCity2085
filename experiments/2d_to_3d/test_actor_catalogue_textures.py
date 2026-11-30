@@ -69,6 +69,8 @@ def test_holo_hacker_has_armed_and_cyberpsychic_combat_clips():
     model = Glb(portable_actor_exports()[row["production_export"]])
     cloth = next(material for material in model.doc["materials"] if "emissiveTexture" in material)
     assert cloth["pbrMetallicRoughness"]["metallicFactor"] == 0.0
+    hand = next(node for node in model.doc["nodes"] if node.get("name") == "hand_r")
+    assert any(model.doc["nodes"][index].get("name") == "WeaponMuzzle" for index in hand["children"])
 
 
 def test_combat_robot_finish_preserves_rig_and_embeds_sensor_texture():
