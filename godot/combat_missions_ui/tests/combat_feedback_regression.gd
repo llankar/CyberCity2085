@@ -8,7 +8,10 @@ func run() -> void:
 	scene.handoff_path = "user://combat-feedback-fixture.json"
 	var fixture := FileAccess.open(scene.handoff_path,FileAccess.WRITE)
 	var asset_base_dir := ProjectSettings.globalize_path("res://../..")
-	fixture.store_string(JSON.stringify({"asset_base_dir":asset_base_dir,"mission":{"risk_level":3}, "squad":[{"name":"Tester","role":"samurai","hp":20,"max_hp":20}]}))
+	fixture.store_string(JSON.stringify({"asset_base_dir":asset_base_dir,"mission":{"risk_level":3}, "squad":[
+		{"name":"Tester","role":"samurai","hp":20,"max_hp":20},
+		{"name":"Spotter","role":"sniper","hp":20,"max_hp":20},
+	]}))
 	fixture.close()
 	root.add_child(scene)
 	await process_frame
@@ -17,11 +20,14 @@ func run() -> void:
 	scene.active_player_index = 0
 	scene.player_units[0]["position"] = Vector2i(5,5)
 	scene.player_units[0]["ap"] = 4
+	scene.player_units[1]["position"] = Vector2i(21,5)
 	scene.enemy_units[0]["position"] = Vector2i(20,5)
 	board._opaque_cells.clear()
 	board._opaque_cells.append(Vector2i(6,5))
 	scene.selected_action = "Pistol Shot"
 	scene.selected_target_index = 0
+	# The squad can see the target through the spotter, although the shooter cannot.
+	scene._update_player_visibility()
 	var before := JSON.stringify([scene.player_units,scene.enemy_units])
 	scene._attack_enemy(0,"Pistol Shot")
 	assert(scene.status_line.begins_with("Target out of range"), "range takes priority over blocked LOS")
@@ -29,6 +35,8 @@ func run() -> void:
 	assert(scene._hud.target_info.chance_label=="OUT OF RANGE", "target card matches click feedback")
 	assert(JSON.stringify([scene.player_units,scene.enemy_units])==before, "rejected shot spends no AP or HP")
 	scene.enemy_units[0]["position"] = Vector2i(7,5)
+	scene.player_units[1]["position"] = Vector2i(8,5)
+	scene._update_player_visibility()
 	before = JSON.stringify([scene.player_units,scene.enemy_units])
 	scene._attack_enemy(0,"Pistol Shot")
 	assert(scene.status_line.begins_with("Shot blocked"), "in-range obstruction uses generic accurate wording")

@@ -1902,3 +1902,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Verify and capture large-text epilogues with a long roster and working pagination.
 - [x] Check the optimized deployment art in the Windows smoke entry point without importing Arcade.
 - [x] Stage selected animated individual actors in the Windows package and select them by default.
+- [x] Exercise blocked shot feedback with a target spotted by a teammate under shared fog of war.
