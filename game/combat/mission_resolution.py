@@ -11,6 +11,7 @@ from game.world import DISTRICT_PRESSURE_FIELDS
 
 def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, objective_progress=None, retreated=False):
     ending_before = self.game_state.campaign.ending
+    act_before = self.game_state.campaign.current_act
     funds_before=self.game_state.available_funds
     transaction_start = len(self.game_state.funds.transaction_history)
     remaining_enemies = len(getattr(self, "enemy_units", []))
@@ -220,6 +221,9 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
         debrief_report.reputation_awards,
     )
     self.game_state.latest_mission_debrief = debrief_report.to_dict()
+    act_at_return = self.game_state.campaign.current_act
+    if act_at_return > act_before:
+        self.game_state.latest_mission_debrief["act_unlocked"] = act_at_return
     self.game_state.latest_mission_debrief["faction_return"] = faction_changes
     self.game_state.latest_mission_debrief["district_return"] = {
         "name": district_at_return.name,

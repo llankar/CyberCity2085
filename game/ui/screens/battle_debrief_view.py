@@ -308,6 +308,11 @@ def build_consequence_summary_lines(
     section("RESOURCES / FUNDS", summary["rewards"])
     section("ASSET BAY RECOVERY", summary["equipment_recovery"])
     report = mission_report if mission_report is not None else getattr(game_state, "latest_mission_debrief", {}) or {}
+    if act := report.get("act_unlocked"):
+        from game.campaign.acts import ACT_OPENING_TEXTS, ACT_TITLES
+
+        if act in ACT_TITLES:
+            section("CAMPAIGN PROGRESSION", [f"Act {act} begins: {ACT_TITLES[act]}", ACT_OPENING_TEXTS[act]])
     support = report.get("deployment_vehicle", {})
     support_lines = []
     if support.get("field_medevac_used"):

@@ -369,3 +369,20 @@ def test_continue_keeps_final_debrief_before_completed_epilogue(tmp_path, from_b
         debrief.assert_called_once()
         ending.assert_called_once_with(completed)
         title.window.show_view.assert_called_once_with(ending.return_value)
+
+
+def test_reopened_story_debrief_announces_the_act_it_unlocked(tmp_path):
+    from game.ui.screens.battle_debrief_view import build_consequence_summary_lines
+
+    state, mission, session, result = scenario(tmp_path, mission_id="sm_act4_two_voices")
+    state.campaign.current_act = 4
+    state.campaign.act_progress = state.campaign.missions_required - 1
+    sid = session["session_id"]
+    resolve_godot_result(state, mission, result, sid)
+    restored, _ = load_combat_checkpoint(state.combat_sessions[sid]["checkpoints"]["after"])
+    context, _, _ = resume_return(restored, mission, sid)
+    lines = build_consequence_summary_lines(
+        restored, True, mission, [], mission_report=context.mission_report
+    )
+    assert "Act 5 begins: The Seven" in lines
+    assert restored.campaign.current_act == 5

@@ -3857,3 +3857,5 @@ Le nombre de tâches DONE et les critères ouverts sont calculés dans [le bilan
 - STRATEGIC-NARRATIVE-INTEGRATION - IN_PROGRESS. Same-day boards now refresh if they contain a completed or wrong-act story contract, including older completion markers. Ended campaigns refresh any lingering story entries. Mission generation, board and world-map suites: 30 tests and 6 subtests passed. Next: audit story mission after-action continuity for retries.
 
 - STRATEGIC-NARRATIVE-INTEGRATION - IN_PROGRESS. Story briefings show the previous confirmed retreat or defeat for the same mission ID, using durable Godot combat sessions. Pending and unrelated sessions do not override the notice. World-map and checkpoint suites: 34 passed. Next: review campaign narrative progression beyond the tactical briefing.
+
+- STRATEGIC-NARRATIVE-INTEGRATION - IN_PROGRESS. After-action reports now include the title and opening text of the newly unlocked act. The announcement survives reload of the mission checkpoint. Checkpoint and debrief suites: 27 passed, including an isolated Act IV to V transition. Next: compare story reward visibility and outstanding scope against the release objective.
