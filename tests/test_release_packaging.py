@@ -97,6 +97,10 @@ def test_windows_build_creates_a_single_autonomous_installer_by_default():
     assert "DiskSpanning=yes" in installer
     assert "DiskSliceSize=2100000000" in installer
     assert "{localappdata}\\Programs\\CyberCity2085" in installer
+    fixture = installer.split("#ifdef FixtureInstall", 1)[1].split("#else", 1)[0]
+    assert "AppId=CyberCity2085InstallerFixture" in fixture
+    assert "Uninstallable=no" in fixture and "CreateUninstallRegKey=no" in fixture
+    assert "#ifndef FixtureInstall\n[Icons]" in installer
 
 
 def test_package_includes_atlases_and_map_art_without_authoring_sheets(tmp_path):

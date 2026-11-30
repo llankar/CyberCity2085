@@ -1851,3 +1851,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Include save replacement and malformed-slot handling in the packaged runtime smoke command.
 
 - [x] Check the installer compiler early and exclude player data and working files from the Windows package.
+
+- [x] Isolate miniature installer tests from the production Windows app identity.

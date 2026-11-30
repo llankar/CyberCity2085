@@ -11,11 +11,19 @@
 #endif
 
 [Setup]
+#ifdef FixtureInstall
+AppId=CyberCity2085InstallerFixture
+AppName=CyberCity 2085 Installer Fixture
+DefaultDirName={#OutputDir}\fixture-installed
+Uninstallable=no
+CreateUninstallRegKey=no
+#else
 AppId={{B56C89A4-8247-4E95-86E0-D6929AA2848B}
 AppName=CyberCity 2085
+DefaultDirName={localappdata}\Programs\CyberCity2085
+#endif
 AppVersion={#BuildVersion}
 AppPublisher=CyberCity 2085
-DefaultDirName={localappdata}\Programs\CyberCity2085
 DefaultGroupName=CyberCity 2085
 DisableProgramGroupPage=yes
 OutputDir={#OutputDir}
@@ -43,6 +51,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 [Files]
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Excludes: "\saves,\runtime,\savegame.json,.godot,__pycache__,*.tmp,*.log"; Flags: ignoreversion recursesubdirs createallsubdirs
 
+#ifndef FixtureInstall
 [Icons]
 Name: "{group}\CyberCity 2085"; Filename: "{app}\CyberCity2085.exe"; WorkingDir: "{app}"
 Name: "{autodesktop}\CyberCity 2085"; Filename: "{app}\CyberCity2085.exe"; WorkingDir: "{app}"; Tasks: desktopicon
@@ -52,3 +61,4 @@ Name: "desktopicon"; Description: "Créer un raccourci sur le bureau"; GroupDesc
 
 [Run]
 Filename: "{app}\CyberCity2085.exe"; Description: "Lancer CyberCity 2085"; Flags: nowait postinstall skipifsilent
+#endif
