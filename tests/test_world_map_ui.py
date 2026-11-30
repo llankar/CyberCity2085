@@ -126,6 +126,17 @@ class WorldMapUITest(unittest.TestCase):
         label, color = view._launch_button_presentation()
         self.assertEqual(label, "LAUNCH MISSION")
         self.assertGreater(min(color[:3]), 70)
+        from game.campaign.story_missions import STORY_MISSIONS_BY_ID
+        state.selected_mission_index = next(
+            i for i, mission in enumerate(state.mission_templates)
+            if mission.id not in STORY_MISSIONS_BY_ID
+        )
+        mission = state.mission_templates[state.selected_mission_index]
+        state.unavailable_mission_ids.append(mission.id)
+        self.assertEqual(view._launch_button_presentation()[0], "ROUTE CLOSED")
+        state.unavailable_mission_ids.clear()
+        self.assertEqual(view._launch_button_presentation()[0], "LAUNCH MISSION")
+
 
 
 if __name__ == "__main__":

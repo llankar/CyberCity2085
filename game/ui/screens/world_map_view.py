@@ -599,6 +599,9 @@ class MissionWorldMapView(GameView):
         try:
             paragraph(mission.title.upper(), 21, (244, 246, 250), 12, True)
             paragraph("SITE // " + site, 11, color, 16, True)
+            if not narrative and mission.id in self.game_state.unavailable_mission_ids:
+                paragraph("ROUTE CLOSED // This operation cannot be launched.",
+                          11, colors.accent_warning_text, 16, True)
             days = mission.duration_days if narrative else deployment_duration_days(self.game_state, mission)
             duration = f"{days} DAY" + ("S" if days != 1 else "")
             paragraph(
@@ -704,6 +707,8 @@ class MissionWorldMapView(GameView):
         )
         if mission is None:
             return "SELECT A MISSION", colors.accent_warning_text
+        if mission.id in self.game_state.unavailable_mission_ids:
+            return "ROUTE CLOSED", colors.accent_warning_text
         if not selected:
             return "ASSIGN AN AGENT FIRST", colors.accent_warning_text
         tactical = build_tactical_briefing(mission, selected)
