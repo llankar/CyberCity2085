@@ -441,7 +441,9 @@ func _on_actor_clip_finished(_clip: StringName, actor: Node3D) -> void:
 
 
 func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void:
-	var player := actor.get_meta("animation_player", null) as AnimationPlayer
+	if not actor.has_meta("animation_player"):
+		return
+	var player := actor.get_meta("animation_player") as AnimationPlayer
 	if player == null or (not restart and actor.get_meta("last_action", "") == action):
 		return
 	actor.set_meta("last_action", action)
