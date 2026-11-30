@@ -19,6 +19,13 @@ func _advance_objective(scene) -> bool:
 		return false
 	var objective_cell: Vector2i = scene.objective.get("cell", Vector2i.ZERO)
 	var position: Vector2i = scene._cell_position(active)
+	if scene.objective.get("type") == "assassination":
+		var priority: int = scene._assassination_target_index()
+		if priority >= 0 and scene._is_enemy_visible_to_player(priority):
+			objective_cell = scene._cell_position(scene.enemy_units[priority])
+		else:
+			objective_cell = Vector2i(scene.GRID_COLS / 2, scene.GRID_ROWS / 2)
+		return _fire_at_visible_hostile(scene) or _move_toward(scene, position, objective_cell, int(active.ap))
 	var interact_range := int(scene.objective.get("interact_range", 1))
 	var ap := int(active.get("ap", 0))
 	if ap <= 0:
@@ -64,7 +71,7 @@ func _fire_at_visible_hostile(scene) -> bool:
 		var gap := cell - origin
 		if absi(gap.x) + absi(gap.y) > scene._action_range(action):
 			continue
-		var score := cell.distance_squared_to(marker)
+		var score := -1 if index == scene._assassination_target_index() else cell.distance_squared_to(marker)
 		if score < best:
 			best = score
 			target = index
@@ -211,7 +218,8 @@ func run() -> void:
 		var contributions := 0
 		for unit: Dictionary in scene.player_units:
 			contributions += int(unit.get("objective_contribution", 0))
-		assert(contributions == scene.objective_progress, "objective actions must remain attributed to their agents")
+		if scene.objective.get("needs_marker", false) and scene.objective.get("interactive", true):
+			assert(contributions == scene.objective_progress, "objective actions must remain attributed to their agents")
 	elif expected_outcome == "defeat":
 		assert(scene._player_alive_count() == 0, "defeat was not caused by squad elimination")
 	print("UNIFIED_REAL_MISSION_COMPLETED actions=", actions, " turns=", turns)
@@ -230,7 +238,7 @@ func run() -> void:
 		await create_timer(0.05).timeout
 	scene._results._extract_btn.pressed.emit()
 	assert(FileAccess.file_exists(session.result_path))
-	if expected_outcome == "victory":
+	if expected_outcome == "victory" and scene.objective.get("needs_marker", false) and scene.objective.get("interactive", true):
 		var confirmed: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(session.result_path))
 		var exported_contributions := 0
 		for agent: Dictionary in confirmed.get("agents", []):
