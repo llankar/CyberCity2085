@@ -1861,3 +1861,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Holo Hacker individual model: complete the casting and armed poses after isometric combat-scale review.
 
 - [x] Switch experimental 3D pistol placement between fire, idle and PSI states.
+
+- [ ] Review articulation seams and native combat playback for the textured Corp 37 heavy powered armor trial.

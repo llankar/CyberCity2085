@@ -14,24 +14,28 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
 
     scene = bpy.context.scene
-    actions = ("Idle", "Walk", "Shoot")
     rig = next(
         obj for obj in scene.objects
         if obj.type == "ARMATURE" and obj.animation_data
-        and all(action in obj.animation_data.nla_tracks for action in actions)
+        and "Idle" in obj.animation_data.nla_tracks and "Walk" in obj.animation_data.nla_tracks
     )
     tracks = rig.animation_data.nla_tracks
-    if "PsiCast" in tracks:
-        actions += ("PsiCast",)
+    actions = tuple(action for action in ("Idle", "Walk", "Shoot", "Melee", "PsiCast") if action in tracks)
     for track in tracks:
         track.mute = True
 
-    target = Vector((0, 0, 0.9))
+    heights = [
+        (obj.matrix_world @ Vector(corner)).z
+        for obj in rig.children_recursive if obj.type == "MESH"
+        for corner in obj.bound_box
+    ]
+    height = max(heights) - min(heights)
+    target = Vector((0, 0, (max(heights) + min(heights)) * 0.5))
     bpy.ops.object.camera_add(location=(3, -4, 4.6))
     camera = bpy.context.object
     camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
     camera.data.type = "ORTHO"
-    camera.data.ortho_scale = 2.4
+    camera.data.ortho_scale = max(2.4, height * 1.4)
     scene.camera = camera
 
     for location, energy, size in (((2, -4, 5), 900, 4), ((-4, -1, 3), 600, 3), ((1, 3, 4), 800, 3)):
