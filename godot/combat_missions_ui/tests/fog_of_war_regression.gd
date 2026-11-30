@@ -596,6 +596,21 @@ func run() -> void:
 	mission._apply_psi_focus()
 	assert(mission.player_units[0].ap == 2 and mission.player_units[2].stress == 0)
 	assert(mission.player_units[1].stress == 35 and "8 stress" in mission.status_line)
+	var guard_actor: Dictionary = mission.player_units[0]
+	var was_started: bool = mission.battle_started
+	var old_side: String = mission.turn_side
+	mission.battle_started = true
+	mission.turn_side = "player"
+	guard_actor["defense"] = 4
+	guard_actor["ap"] = 1
+	mission._execute_action("Defend")
+	assert(guard_actor.ap == 0 and guard_actor.defense == 7 and 0 in mission.defend_indices)
+	mission._execute_action("Defend")
+	assert(guard_actor.ap == 0 and guard_actor.defense == 4 and 0 not in mission.defend_indices)
+	mission._execute_action("Defend")
+	assert(guard_actor.defense == 4 and mission.status_line == "Defend requires 1 AP.")
+	mission.battle_started = was_started
+	mission.turn_side = old_side
 	var medical_healing := {"Trauma Patch": 12, "Med Kit Pro": 16, "Nano-Repair Kit": 18}
 	for item in medical_healing:
 		var patient := {"name": "Oracle", "hp": 10, "max_hp": 40, "ap": 3, "available_actions": [item]}

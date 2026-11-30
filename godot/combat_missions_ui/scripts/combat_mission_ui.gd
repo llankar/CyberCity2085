@@ -1438,21 +1438,26 @@ func _execute_action(action_name: String) -> void:
 		_sync_display()
 		return
 	if atype == "DEFEND":
+		var unit := _current_active_player()
+		if int(unit.get("hp", 0)) <= 0:
+			return
 		if active_player_index in defend_indices:
 			defend_indices.erase(active_player_index)
-			var u := player_units[active_player_index] as Dictionary
-			u["defense"] = maxi(0, int(u.get("defense", 4)) - 3)
-			player_units[active_player_index] = u
-			_log_event("%s drops guard." % _active_unit_name())
+			unit["defense"] = maxi(0, int(unit.get("defense", 4)) - 3)
+			status_line = "%s drops guard." % _active_unit_name()
 		else:
+			var cost := _action_ap_cost("Defend")
+			if int(unit.get("ap", 0)) < cost:
+				status_line = "Defend requires %d AP." % cost
+				_sync_display()
+				return
+			_spend_player_ap(unit, cost)
 			defend_indices.append(active_player_index)
-			var u := player_units[active_player_index] as Dictionary
-			u["defense"] = int(u.get("defense", 4)) + 3
-			player_units[active_player_index] = u
-			_log_event("%s braces: DEF +3." % _active_unit_name())
+			unit["defense"] = int(unit.get("defense", 4)) + 3
+			status_line = "%s braces: DEF +3." % _active_unit_name()
 			_visual_self_effect("cover")
 			CombatSignals.audio_event.emit("shield")
-		status_line = "Defend toggled."
+		_log_event(status_line)
 		_sync_display()
 		return
 	if atype == "PSI_HEAL":
@@ -3030,6 +3035,7 @@ func _draw_text(text: String, pos: Vector2, font_size: int, color: Color) -> voi
 func _configure_visual_hud() -> void:
 	_hud.supported_actions = _ACTION_DEFS.keys()
 	_hud.action_tooltips = {
+		"Defend": "%d AP ? Gain 3 defense until the next player turn or until you move." % _action_ap_cost("Defend"),
 		"Overwatch": "%d AP · Fire once if a moving hostile ends its move in sight and weapon range." % _action_ap_cost("Overwatch"),
 		"Psi Focus": "%d AP · Relieve up to %d stress per living, standing squad member." % [
 			_action_ap_cost("Psi Focus"), _ACTION_DEFS["Psi Focus"]["stress_relief"]],
