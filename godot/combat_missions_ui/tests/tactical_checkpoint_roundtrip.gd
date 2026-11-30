@@ -39,6 +39,7 @@ func run() -> void:
 		scene.selected_action = "VTOL Heavy Strike"
 		scene._apply_missile_salvo(scene._cell_position(scene.player_units[0]))
 		assert(scene.heavy_strike_used and scene.player_units[0].ap == ap_before_overwatch - 1)
+		assert(scene.selected_action == "MOVE", "A spent strike exits targeting")
 	scene.player_units[0].hp = maxi(1, int(scene.player_units[0].hp)-2)
 	scene.player_units[0].starver_infected = true
 	scene.player_units[0].damage_taken = 2

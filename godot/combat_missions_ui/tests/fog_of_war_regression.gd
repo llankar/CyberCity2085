@@ -662,6 +662,14 @@ func run() -> void:
 	mission._visual_cell_hovered(Vector2i(14, 0))
 	assert(Vector2i(16, 0) in board.blast_preview_cells)
 	assert(board.blast_visible_targets == [Vector2i(14, 0)], "Blast highlights reveal only confirmed enemy positions")
+	mission.selected_action = "VTOL Heavy Strike"
+	mission.heavy_strike_available = true
+	mission.heavy_strike_used = true
+	mission._visual_cell_hovered(Vector2i(14, 0))
+	assert(board.blast_preview_cells.is_empty(), "An expended support strike never previews")
+	mission.heavy_strike_used = false
+	mission.heavy_strike_available = false
+	mission.selected_action = "Missile Salvo"
 	mission._visual_cell_hovered(Vector2i(16, 0))
 	assert(board.blast_preview_cells.is_empty(), "a hidden center has no blast preview")
 	mission._apply_missile_salvo(Vector2i(16, 0))

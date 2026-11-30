@@ -1664,3 +1664,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - GODOT-SLUDGE-RECOVERY - DONE. Active and queued sludge survive tactical recovery, and lethal exposure uses the standard death path.
 - GODOT-TERRAIN-PREVIEW-CLARITY - DONE. Toxin labels distinguish terrain states and suppression limits route preview.
 - GODOT-AOE-PREVIEW-3D - DONE. The native battlefield draws the blast footprint and distinguishes visible targets.
+- GODOT-STRIKE-TARGETING-LIFECYCLE - DONE. Expending the Nighthawk strike clears targeting and stale blast previews.

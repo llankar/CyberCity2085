@@ -1553,6 +1553,7 @@ func _apply_missile_salvo(center_cell: Vector2i) -> void:
 	player_units[active_player_index] = active
 	if action == "VTOL Heavy Strike":
 		heavy_strike_used = true
+		selected_action = "MOVE"
 		for unit: Dictionary in player_units:
 			var actions: Array = unit.get("available_actions", [])
 			actions.erase("VTOL Heavy Strike")
@@ -3123,6 +3124,9 @@ func _visual_cell_hovered(cell: Vector2i) -> void:
 	if active.is_empty(): return
 	var action_type := _action_type(selected_action)
 	if action_type == "FIRE_AOE":
+		if selected_action == "VTOL Heavy Strike" and (not heavy_strike_available or heavy_strike_used):
+			_battlefield.show_blast_preview(Vector2i(-1, -1), 0)
+			return
 		var offset := cell - _cell_position(active)
 		var in_range := absi(offset.x) + absi(offset.y) <= _action_range(selected_action)
 		if in_range and _player_visible_cells.has(cell) and int(active.get("ap", 0)) >= _action_ap_cost(selected_action):
