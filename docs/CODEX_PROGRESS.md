@@ -3695,3 +3695,5 @@ Le nombre de tâches DONE et les critères ouverts sont calculés dans [le bilan
 - ACTOR-3D-CATALOGUE - IN_PROGRESS. Staged the animated Gunship on E: after checking its top-view frames and running the Godot four-rotor playback fixture. The hull and rotor hubs stay fixed and the four rotors spin. Other rotor vehicles and humanoid fitting remain open.
 
 - ACTOR-3D-CATALOGUE - IN_PROGRESS. The Cargo Lifter reference obscures one side. Mirrored the existing forward rotor geometry onto that side to complete the intact flight silhouette and retained the original. Inspected the top-view animation frame and Godot passed the four-rotor check with fixed hull and hubs. Updated the E: review index and local staging. Next: continue remaining animation families.
+
+- ACTOR-3D-CATALOGUE - IN_PROGRESS. Installed the News Drone Van with four shortened rotor supports. Top view shows the supports stop at the housings. Godot passed the four-rotor playback check and the staged GLB hash matches. Other vehicle and humanoid animations remain open.
