@@ -1880,3 +1880,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Stage the heavy playable armor with its textured weapon attached to the firing arm.
 - [x] Bind the standard armor rifle to its firing pose and clean the heavy hip fragments.
 - [x] Stage a distinct support drone treatment pose with continuous rotor animation.
+- [x] Stage the textured Samurai Corp heavy enemy with its own five-clip mechanical rig.

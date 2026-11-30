@@ -1,13 +1,21 @@
 """One mechanical articulation trial of the already painted Hunyuan robot."""
 from pathlib import Path
+import argparse
 import bpy,sys,math,json,numpy as np
 from mathutils import Vector,Matrix
 sys.path.insert(0,str(Path(__file__).parent))
 from robot_gait import gait
 from robot_shutdown import shutdown_pose
-LAB=Path('E:/CyberCity2085-3d-lab');OUT=LAB/'generated/phase2'/('robot191' if '--arm191' in sys.argv else 'robot189');OUT.mkdir(exist_ok=True)
+LAB = Path('E:/CyberCity2085-3d-lab')
+parser = argparse.ArgumentParser()
+parser.add_argument('--arm191', action='store_true')
+parser.add_argument('--source', type=Path, default=LAB/'generated/phase2/paint168/robot_official/painted_material.glb')
+parser.add_argument('--output', type=Path)
+args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+OUT = args.output or LAB/'generated/phase2'/('robot191' if args.arm191 else 'robot189')
+OUT.mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.gltf(filepath=str(LAB/'generated/phase2/paint168/robot_official/painted_material.glb'))
+bpy.ops.import_scene.gltf(filepath=str(args.source))
 body=next(o for o in bpy.data.objects if o.type=='MESH');body.data.transform(body.matrix_world);body.parent=None;body.matrix_world=Matrix.Identity(4)
 low=Vector([min(v.co[i] for v in body.data.vertices) for i in range(3)]);high=Vector([max(v.co[i] for v in body.data.vertices) for i in range(3)])
 scale=2.4/(high.z-low.z);offset=Vector(((low.x+high.x)/2,(low.y+high.y)/2,low.z))
@@ -33,7 +41,7 @@ for name in segments:body.vertex_groups.new(name=name)
 # Below the shoulders, actual connected mesh islands distinguish hands from
 # thigh plates at the same height. UV seam vertices are matched by position.
 arm_vertices=set()
-if '--arm191' in sys.argv:
+if args.arm191:
  keys=[tuple(round(c,5) for c in v.co) for v in body.data.vertices]
  parent={k:k for k in keys if k[2]<1.32}
  def find(k):
@@ -57,7 +65,7 @@ if '--arm191' in sys.argv:
 counts={name:0 for name in segments}
 for v in body.data.vertices:
  p=v.co;side='L' if p.x>0 else 'R'
- if '--arm191' in sys.argv and (v.index in arm_vertices or (abs(p.x)>.43 and p.z>=1.32)):choices=['upper_arm.'+side,'forearm.'+side]
+ if args.arm191 and (v.index in arm_vertices or (abs(p.x)>.43 and p.z>=1.32)):choices=['upper_arm.'+side,'forearm.'+side]
  elif p.z<1.02 and abs(p.x)>.13:choices=['thigh.'+side,'shin.'+side,'foot.'+side]
  elif abs(p.x)>.43 and p.z>.8:choices=['upper_arm.'+side,'forearm.'+side]
  elif p.z>1.94:choices=['head']
@@ -96,7 +104,7 @@ for name,duration in [('Idle',2),('Walk',1.2),('Melee',1.2),('Hit',.7),('Death',
    pose=shutdown_pose(t);rig.pose.bones['root'].rotation_euler.x=-pose['fall_angle'];rig.pose.bones['head'].rotation_euler.x=pose['head_tilt']
   for p in rig.pose.bones:
    p.keyframe_insert(data_path='rotation_euler',frame=frame);p.keyframe_insert(data_path='location',frame=frame)
-  if name=='Death' and '--arm191' in sys.argv:
+  if name=='Death' and args.arm191:
    # Author floor contact into the clip, rather than correcting the runtime AABB.
    scene.frame_set(frame);bpy.context.view_layer.update()
    evaluated=body.evaluated_get(bpy.context.evaluated_depsgraph_get());snapshot=evaluated.to_mesh()
