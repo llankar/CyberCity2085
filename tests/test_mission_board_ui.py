@@ -2,18 +2,35 @@
 
 import unittest
 
+from game.consequences import Consequence
 from game.mission_templates import create_mission_templates
 from game.gamestate import GameState
 from game.mission_system import launch_selected_mission
 from game.ui.mission_board import (
     build_mission_board_lines,
     build_selected_mission_lines,
+    mission_outcome_pressure_lines,
     objective_label,
     risk_label,
 )
 
 
 class MissionBoardUITest(unittest.TestCase):
+    def test_outcome_pressure_preview_uses_authored_effects_without_story_text(self):
+        mission = create_mission_templates("Chrome Warrens")[0]
+        mission.success_consequences = [
+            Consequence(narrative_text="Hidden reveal", mechanical_effects={"stability": 4}),
+            Consequence(mechanical_effects={"stability": 2, "unrest": -1}),
+        ]
+        mission.failure_consequences = [
+            Consequence(mechanical_effects={"unrest": 3, "media_heat": -2}),
+            Consequence(mechanical_effects={"media_heat": 2}),
+        ]
+        self.assertEqual(mission_outcome_pressure_lines(mission), [
+            "ON VICTORY // District effects: Stability +6, Unrest -1",
+            "ON FAILURE // District effects: Unrest +3",
+        ])
+
     def test_launch_journal_records_actual_district_changes(self):
         state = GameState()
         mission = create_mission_templates(state.district.name)[0]

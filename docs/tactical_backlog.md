@@ -1805,3 +1805,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Explain actual launch pressure changes in the campaign Journal.
 
 - [x] Preview effective district changes in tactical mission briefings before deployment.
+
+- [x] Preview authored victory and failure district effects on the mission map.

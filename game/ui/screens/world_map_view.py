@@ -24,7 +24,7 @@ from game.missions.flow import (
 from game.text_missions.text_mission_library import text_missions_for_day
 from game.ui import GameView
 from game.ui.theme.colors import colors
-from game.ui.mission_board import risk_label
+from game.ui.mission_board import mission_outcome_pressure_lines, risk_label
 from game.ui.management.action_requirements import blocked_launch_reason
 from game.ui.screens.world_map import (
     build_world_map_mission_nodes,
@@ -653,6 +653,8 @@ class MissionWorldMapView(GameView):
                     pressure = self.game_state.mission_launch_pressure_summary(mission)
                     if pressure:
                         paragraph("ON DEPLOYMENT // " + pressure, 12)
+                    for line in mission_outcome_pressure_lines(mission):
+                        paragraph(line, 12)
                 selected = selected_deployable_agents(
                     self.game_state.characters, self.game_state.selected_agent_names
                 )

@@ -43,6 +43,26 @@ def _mission_consequence_preview(mission: MissionTemplate) -> str:
     return "Contained consequences"
 
 
+def mission_outcome_pressure_lines(mission: MissionTemplate) -> list[str]:
+    """Preview authored district effects without exposing outcome story text."""
+    lines = []
+    for label, consequences in (
+        ("ON VICTORY", mission.success_consequences),
+        ("ON FAILURE", mission.failure_consequences),
+    ):
+        changes = []
+        for key in ("stability", "unrest", "media_heat"):
+            amounts = [item.mechanical_effects.get(key, 0) for item in consequences]
+            # Opposing effects can clamp separately during resolution.
+            if any(amount > 0 for amount in amounts) and any(amount < 0 for amount in amounts):
+                continue
+            if total := sum(amounts):
+                changes.append(f"{key.replace('_', ' ').title()} {total:+d}")
+        if changes:
+            lines.append(f"{label} // District effects: {', '.join(changes)}")
+    return lines
+
+
 def _emotional_impact_short(mission: MissionTemplate) -> str:
     hint = mission.emotional_impact_hint or {}
     if not isinstance(hint, dict):
