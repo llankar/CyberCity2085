@@ -24,15 +24,9 @@ Stress-state modifiers:
 from __future__ import annotations
 
 
-def skill_total(
-    skill_name: str,
-    attributes: dict[str, int],
-    skills: dict[str, int],
-    temporary_mods: dict[str, int] | None,
-) -> int:
-    """Return a compact skill total from one linked attribute and skill rank."""
-    skill_key = str(skill_name)
-    linked_attr = {
+def skill_linked_attribute(skill_name: str) -> str:
+    """Return the attribute used by the skill total."""
+    return {
         "firearms": "agi",
         "close_combat": "str",
         "tactics": "cha",
@@ -45,7 +39,18 @@ def skill_total(
         "pyrokinesis": "psi",
         "cryokinesis": "psi",
         "telepathy": "psi",
-    }.get(skill_key, "cha")
+    }.get(str(skill_name), "cha")
+
+
+def skill_total(
+    skill_name: str,
+    attributes: dict[str, int],
+    skills: dict[str, int],
+    temporary_mods: dict[str, int] | None,
+) -> int:
+    """Return a compact skill total from one linked attribute and skill rank."""
+    skill_key = str(skill_name)
+    linked_attr = skill_linked_attribute(skill_key)
     base_attr = int(attributes.get(linked_attr, 0))
     rank = int(skills.get(skill_key, 0))
     bonus = int((temporary_mods or {}).get(skill_key, 0))

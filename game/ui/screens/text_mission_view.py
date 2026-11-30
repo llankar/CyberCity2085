@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 
 import arcade
 
-from game.agents.sheet_calculations import skill_total
+from game.agents.sheet_calculations import skill_linked_attribute, skill_total
 from game.deployment import selected_deployable_agents
 from game.text_missions.text_mission_runner import (
     RESULT_COLORS,
@@ -50,23 +50,6 @@ class _Hit:
         return self.left <= x <= self.right and self.bottom <= y <= self.top
 
 
-# Maps skill key → the primary attribute used in the total formula.
-_SKILL_ATTR: dict[str, str] = {
-    "firearms": "agi",
-    "melee": "str",
-    "stealth": "agi",
-    "hacking": "psi",
-    "medicine": "con",
-    "persuasion": "cha",
-    "intimidation": "str",
-    "electronics": "psi",
-    "piloting": "agi",
-    "explosives": "str",
-    "leadership": "cha",
-    "survival": "con",
-}
-
-
 def _agent_skill_total(char, skill_key: str) -> int:
     """Return the numeric skill total for one agent on the given skill."""
     attrs = {
@@ -82,7 +65,7 @@ def _agent_skill_total(char, skill_key: str) -> int:
 
 def _agent_skill_breakdown(char, skill_key: str) -> tuple[str, int, int, int]:
     """Return (attr_key, attr_val, rank, total) for display in agent cards."""
-    attr_key = _SKILL_ATTR.get(skill_key, "agi")
+    attr_key = skill_linked_attribute(skill_key)
     attr_val = int(getattr(char.stats, attr_key, 1))
     total = _agent_skill_total(char, skill_key)
     rank = max(0, total - attr_val)

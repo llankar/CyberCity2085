@@ -243,7 +243,7 @@ class ReportDeck(UtilityDeck):
             self.hit(card, "report_agent", i, " / ".join(stat.injuries))
         self.panel(
             center,
-            "OBJECTIVES / CONSEQUENCES",
+            "MISSION OUTCOME",
             "target",
         )
         body = self.body(center)
