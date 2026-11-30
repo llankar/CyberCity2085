@@ -73,6 +73,21 @@ def test_holo_hacker_has_armed_and_cyberpsychic_combat_clips():
     assert any(model.doc["nodes"][index].get("name") == "WeaponMuzzle" for index in hand["children"])
 
 
+def test_samurai_uses_distinct_skinned_melee_and_ranged_equipment():
+    from glb_document import Glb
+    from portable_catalogue import LAB, portable_actor_exports
+
+    if not (LAB / "current-catalogue/actors_3d/individual").is_dir():
+        pytest.skip("Experimental actor catalogue is not installed")
+    model = Glb(portable_actor_exports()["individual/agent_samurai.glb"]).doc
+    assert {clip["name"] for clip in model["animations"]} >= {
+        "Idle", "Walk", "Shoot", "Melee", "Hit", "CoverStudy", "Death"
+    }
+    for name in ("EquipmentMelee_Katana", "EquipmentDrawn_barrel"):
+        assert "skin" in next(node for node in model["nodes"] if node.get("name") == name)
+    assert any(node.get("name") == "WeaponMuzzle" for node in model["nodes"])
+
+
 def test_combat_robot_finish_preserves_rig_and_embeds_sensor_texture():
     path = Path("E:/CyberCity2085-3d-lab/outputs/combat-robot-cannon/robot_combat.glb")
     if not path.is_file():

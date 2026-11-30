@@ -6,11 +6,36 @@ import sys
 import bpy
 from mathutils import Vector
 
+sys.path.insert(0, str(Path(__file__).parent))
+from retarget_holo_cast import add_pistol_muzzle
+
+
+def add_pistol(rig, source):
+    with bpy.data.libraries.load(str(source), link=False) as (available, loaded):
+        loaded.objects = [name for name in available.objects
+                          if name == "HoloHackerRigTrial" or name.startswith("EquipmentDrawn_")]
+    source_rig = next(obj for obj in loaded.objects if obj.type == "ARMATURE")
+    target_hand = rig.data.bones["hand_r"].matrix_local
+    source_hand = source_rig.data.bones["hand_r"].matrix_local
+    for prop in loaded.objects:
+        if prop.type != "MESH":
+            continue
+        bpy.context.collection.objects.link(prop)
+        prop.data = prop.data.copy()
+        prop.data.transform(target_hand @ source_hand.inverted())
+        prop.parent = rig
+        prop.matrix_parent_inverse.identity()
+        prop.matrix_basis.identity()
+        for modifier in prop.modifiers:
+            if modifier.type == "ARMATURE":
+                modifier.object = rig
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--asset", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--pistol-source", type=Path, help="Reuse the fitted Holo Hacker pistol mesh")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     args.output.mkdir(parents=True, exist_ok=True)
     rig = bpy.data.objects["UnarmedRook175"]
@@ -48,8 +73,12 @@ def main():
     material.node_tree.links.new(texture.outputs["Color"], shader.inputs["Base Color"])
     sword.data.materials.clear()
     sword.data.materials.append(material)
+    if args.pistol_source:
+        add_pistol(rig, args.pistol_source)
 
     track.mute = True
+    if args.pistol_source:
+        add_pistol_muzzle(rig)
     for bone in rig.pose.bones:
         bone.matrix_basis.identity()
     scene.frame_set(0)

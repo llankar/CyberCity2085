@@ -1996,3 +1996,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Complete Samurai ranged equipment, hit and cover before release staging.
 
 - [x] Add and verify impact and cover clips on the experimental Samurai with katana.
+
+- [x] Stage the seven-clip Samurai with separate firing and melee props and the pistol muzzle anchor.

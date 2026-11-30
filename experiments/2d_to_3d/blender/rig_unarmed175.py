@@ -163,9 +163,13 @@ for label, original in clip_sources:
         poses={}
         progress = frame / count
         swing = math.sin(math.pi * progress) ** 2
-        strike_rotation = Quaternion((0, 0, 1), math.radians((progress - 0.5) * 95 * swing)) @ Quaternion(
+        arm_rotation = Quaternion((0, 0, 1), math.radians((progress - 0.5) * 95 * swing)) @ Quaternion(
             (1, 0, 0), math.radians(-72 * swing)
         )
+        if label == "Shoot":
+            # Keep the launch shoulder in front of the heavy chest plate.
+            recoil = math.exp(-((progress - 0.48) / 0.16) ** 2)
+            arm_rotation = Quaternion((1, 0, 0), math.radians(-67 - 9 * recoil))
         for bone in order:
             rest=bone.bone.matrix_local
             rotation = source.pose.bones[bone.name].matrix.to_quaternion()
@@ -179,10 +183,10 @@ for label, original in clip_sources:
             ):
                 rotation = rest.to_quaternion()
                 location = Vector()
-            if args.samurai_fit and label == "Melee" and (
+            if args.samurai_fit and label in ("Melee", "Shoot") and (
                 bone.name == "upperarm_r" or any(parent.name == "upperarm_r" for parent in bone.parent_recursive)
             ):
-                rotation = strike_rotation @ rest.to_quaternion()
+                rotation = arm_rotation @ rest.to_quaternion()
                 location = Vector()
             desired=rotation.to_matrix().to_4x4()
             if bone.parent:
