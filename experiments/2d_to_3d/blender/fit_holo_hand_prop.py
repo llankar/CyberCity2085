@@ -36,9 +36,14 @@ def main():
     # Undo the previous hip placement before binding the geometry to the hand.
     holster = Matrix.Translation(Vector((-0.23, 0.055, 0.93))) @ Matrix.Rotation(1.57, 4, "X")
     hand_binding = bind @ holster.inverted()
-    for obj in rig.children:
+    for obj in list(rig.children):
         if not obj.name.startswith("HoloPistol_"):
             continue
+        holstered = obj.copy()
+        holstered.name = obj.name.replace("HoloPistol_", "EquipmentHolstered_", 1)
+        scene.collection.objects.link(holstered)
+        obj.name = obj.name.replace("HoloPistol_", "EquipmentDrawn_", 1)
+        obj.data = obj.data.copy()
         obj.data.transform(hand_binding)
         obj.vertex_groups.clear()
         group = obj.vertex_groups.new(name="hand_r")

@@ -47,6 +47,11 @@ def main():
     scene.render.film_transparent = True
     scene.render.image_settings.file_format = "PNG"
     for action in actions:
+        for equipment in rig.children:
+            if equipment.name.startswith("EquipmentDrawn_"):
+                equipment.hide_render = action != "Shoot"
+            elif equipment.name.startswith("EquipmentHolstered_"):
+                equipment.hide_render = action == "Shoot"
         track = tracks[action]
         track.mute = False
         strip = track.strips[0]

@@ -74,6 +74,30 @@ func run() -> void:
 		player.play("PsiCast")
 	player.advance(player.current_animation_length + 0.1)
 	passed = passed and player.current_animation == "Idle"
+	var drawn: Array = actor.get_meta("drawn_equipment", [])
+	var holstered: Array = actor.get_meta("holstered_equipment", [])
+	if not drawn.is_empty() or not holstered.is_empty():
+		var complete_equipment := not drawn.is_empty() and drawn.size() == holstered.size()
+		passed = passed and complete_equipment
+		for prop: Node3D in drawn:
+			passed = passed and not prop.visible
+		for prop: Node3D in holstered:
+			passed = passed and prop.visible
+		token.play_action("fire")
+		battlefield.sync_environment_actors(mission._unit_tokens, "p0")
+		passed = passed and player.current_animation == "Shoot"
+		for prop: Node3D in drawn:
+			passed = passed and prop.visible
+		for prop: Node3D in holstered:
+			passed = passed and not prop.visible
+		mission._visual_self_effect("psi")
+		battlefield.sync_environment_actors(mission._unit_tokens, "p0")
+		passed = passed and player.current_animation == "PsiCast"
+		for prop: Node3D in drawn:
+			passed = passed and not prop.visible
+		for prop: Node3D in holstered:
+			passed = passed and prop.visible
+		print("Equipment parts per pose: ", drawn.size())
 	print("HOLO_PSI_EFFECT_AND_CLIP_PASS" if passed else "HOLO_PSI_EFFECT_AND_CLIP_FAIL")
 	mission.free()
 	quit(0 if passed else 1)

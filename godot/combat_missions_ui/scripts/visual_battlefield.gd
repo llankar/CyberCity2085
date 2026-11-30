@@ -410,6 +410,8 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 	actor.add_child(body)
 	var players := body.find_children("*", "AnimationPlayer", true, false)
 	if not players.is_empty():
+		actor.set_meta("drawn_equipment", body.find_children("EquipmentDrawn_*", "Node3D", true, false))
+		actor.set_meta("holstered_equipment", body.find_children("EquipmentHolstered_*", "Node3D", true, false))
 		var player := players[0] as AnimationPlayer
 		actor.set_meta("animation_player", player)
 		player.animation_finished.connect(_on_actor_clip_finished.bind(actor))
@@ -460,6 +462,11 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 				player.get_animation(clip_name).loop_mode = Animation.LOOP_LINEAR if looped else Animation.LOOP_NONE
 				if restart and not looped:
 					player.stop()
+				var equipment_drawn := action == "fire" and pattern in patterns
+				for prop: Node3D in actor.get_meta("drawn_equipment", []):
+					prop.visible = equipment_drawn
+				for prop: Node3D in actor.get_meta("holstered_equipment", []):
+					prop.visible = not equipment_drawn
 				player.play(clip_name)
 				return
 
