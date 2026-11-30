@@ -20,12 +20,19 @@ class RouteSink extends RefCounted:
 class ReactionToken extends RefCounted:
 	var position := Vector2.ZERO
 	var aimed_at := Vector2.INF
+	var hit_feedback: Array[bool] = []
 
 	func attack_lunge(target: Vector2) -> void:
 		aimed_at = target
 
-	func play_hit(_damage: int, _hit: bool) -> void:
-		pass
+	func play_hit(_damage: int, hit: bool) -> void:
+		hit_feedback.append(hit)
+
+class ApproachToken extends ReactionToken:
+	var pending: Callable
+
+	func after_move(action: Callable) -> void:
+		pending = action
 
 
 func _initialize() -> void:
@@ -186,6 +193,28 @@ func run() -> void:
 		if mission.player_units[0].hp < 20:
 			break
 	assert(mission.player_units[0].hp == 14, "a Starver grunt bite gains two damage over the ordinary grunt attack")
+	var approach_shooter := ApproachToken.new()
+	var approach_recipient := ReactionToken.new()
+	mission._unit_tokens["e0"] = approach_shooter
+	mission._unit_tokens["p0"] = approach_recipient
+	mission.enemy_units[0]["enemy_theme"] = "corp_samurai_robot"
+	var approach_outcomes: Dictionary = {}
+	for attempt in range(32):
+		mission.player_units[0].hp = 20
+		approach_shooter.aimed_at = Vector2.INF
+		approach_recipient.hit_feedback.clear()
+		seed(attempt)
+		mission._enemy_attack(0, 0, "grunt")
+		var hit: bool = mission.player_units[0].hp < 20
+		assert(approach_shooter.pending.is_valid() and approach_shooter.aimed_at == Vector2.INF and approach_recipient.hit_feedback.is_empty())
+		approach_shooter.pending.call()
+		assert(approach_shooter.aimed_at == approach_recipient.position and approach_recipient.hit_feedback == [hit])
+		approach_outcomes[hit] = true
+		if approach_outcomes.size() == 2:
+			break
+	assert(approach_outcomes.size() == 2, "Hit and miss both wait for the firing position")
+	mission._unit_tokens.erase("e0")
+	mission._unit_tokens.erase("p0")
 	mission.player_units[0].hp = 20
 	mission.player_units[0].position = Vector2i(20, 7)
 	mission.enemy_units.assign([{"hp": 20, "ap": 3, "position": center, "vision_range": 5, "enemy_subtype": "psi"}])

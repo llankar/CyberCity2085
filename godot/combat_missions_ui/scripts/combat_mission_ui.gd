@@ -2499,20 +2499,25 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 	var enemy_audio := "psi" if is_psi else ("fire_sniper" if subtype == "sniper" else ("fire_pistol" if subtype == "grunt" else "fire"))
 	if melee:
 		enemy_audio = "melee"
-	var present_attack := func():
-		_visual_attack(ekey, pkey, attack_type, "", aim_point)
-		CombatSignals.audio_event.emit(enemy_audio)
-	var token = _unit_tokens.get(ekey)
-	if is_instance_valid(token) and str(enemy.get("enemy_theme", "")).begins_with("raider") and token.has_method("after_move"):
-		token.after_move(present_attack)
-	else:
-		present_attack.call()
+	var present_attack := func(hit: bool, amount: int, lethal: bool):
+		var present := func():
+			_visual_attack(ekey, pkey, attack_type, "", aim_point)
+			CombatSignals.audio_event.emit(enemy_audio)
+			var recipient = _unit_tokens.get(pkey)
+			if is_instance_valid(recipient):
+				recipient.play_hit(amount, hit)
+				if lethal:
+					recipient.play_death()
+			CombatSignals.audio_event.emit("hit" if hit else "miss")
+		var token = _unit_tokens.get(ekey)
+		if is_instance_valid(token) and token.has_method("after_move"):
+			token.after_move(present)
+		else:
+			present.call()
 
 	if randf() * 100.0 >= chance:
 		_log_event("%s misses %s." % [str(enemy.get("name","?")), str(target.get("name","?"))])
-		if _unit_tokens.has(pkey):
-			_unit_tokens[pkey].play_hit(0, false)
-		CombatSignals.audio_event.emit("miss")
+		present_attack.call(false, 0, false)
 		return
 
 	if precision and randf() < 0.30:
@@ -2542,13 +2547,10 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 				str(enemy.get("name","?")), str(target.get("name","?")), damage])
 	player_units[target_index] = target
 
-	if _unit_tokens.has(pkey):
-		_unit_tokens[pkey].play_hit(damage, true)
-		if int(target.get("hp", 0)) <= 0:
-			_unit_tokens[pkey].play_death()
+	var lethal := int(target.get("hp", 0)) <= 0
+	present_attack.call(true, damage, lethal)
 	CombatSignals.unit_attacked.emit(enemy_index, true, target_index, false, damage, true)
-	CombatSignals.audio_event.emit("hit")
-	if int(target.get("hp", 0)) <= 0:
+	if lethal:
 		CombatSignals.unit_died.emit(target_index, false)
 
 func _nearest_player_to(enemy: Dictionary) -> int:

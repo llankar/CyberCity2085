@@ -1965,4 +1965,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Drive the siege quadruped stride by distance and capture a multi-cell walk at tactical zoom.
 
 - [x] Observe siege quadruped stride and visual arrival during an AI-selected move.
-- [ ] Align enemy shot and outcome feedback after movement in move-and-fire sequences.
+- [x] Align enemy shot and outcome feedback after movement in move-and-fire sequences.
