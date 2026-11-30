@@ -334,6 +334,13 @@ func run() -> void:
 	mission.active_player_index = 1
 	mission._move_active_unit_to(Vector2i(8, 9))
 	assert(mission.status_line.begins_with("Suppressed:"))
+	mission.battle_started = true
+	mission.selected_action = "MOVE"
+	mission._visual_cell_hovered(Vector2i(7, 9))
+	assert(board.path_cells.size() == 3)
+	mission._visual_cell_hovered(Vector2i(8, 9))
+	assert(board.path_cells.is_empty(), "Suppression hides routes beyond the reduced movement budget")
+	mission.battle_started = false
 	assert(mission.player_units[1].position == Vector2i(5, 9) and mission.player_units[1].ap == 4)
 	mission.active_player_index = 0
 	var link_wall: Array[Dictionary] = [{"cell": Vector2i(5, 6), "solid": true}]

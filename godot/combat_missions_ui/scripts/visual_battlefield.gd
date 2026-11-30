@@ -110,6 +110,12 @@ func _draw_path_preview() -> void:
 
 func _draw_hover() -> void:
 	if hovered_cell.x < 0: return
+	if toxin_markers.has(hovered_cell):
+		var pixel := _screen_unit()
+		var label := "SLUDGE ACTIVE" if toxin_markers[hovered_cell] else "TOXIN TARGET"
+		var base := cell_to_world(hovered_cell) + Vector2(-56, -24) * pixel
+		draw_rect(Rect2(base + Vector2(-5, -15) * pixel, Vector2(122, 21) * pixel), Color(0.07, 0.03, 0.12, 0.94))
+		draw_string(ThemeDB.fallback_font, base, label, HORIZONTAL_ALIGNMENT_LEFT, -1, maxi(1, roundi(13 * pixel)), Color(0.91, 0.78, 1.0))
 	if not path_cells.is_empty() and hovered_cell == path_cells[-1]: return
 	var corners := _iso_corners_inner(hovered_cell,DESTINATION_SCALE)
 	corners.append(corners[0])

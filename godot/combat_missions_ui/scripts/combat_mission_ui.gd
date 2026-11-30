@@ -3132,7 +3132,7 @@ func _visual_cell_hovered(cell: Vector2i) -> void:
 		return
 	if action_type != "MOVE": return
 	var route: Array[Vector2i] = _battlefield.find_path(_cell_position(active), cell, _player_known_occupied_cells())
-	if route.size()-1 > int(active.get("ap",0)): route.clear()
+	if route.size() - 1 > _player_move_budget(active): route.clear()
 	_battlefield.show_path(route)
 	_update_prop_occlusion()
 
