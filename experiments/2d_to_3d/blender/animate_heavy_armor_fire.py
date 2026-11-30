@@ -125,6 +125,30 @@ def bind_corp37_robot_rifle(rig):
     body.vertex_groups["forearm.R"].add(barrel, 1.0, "REPLACE")
 
 
+def bind_samurai_weapon(rig, profile):
+    body = next(obj for obj in rig.children if obj.type == "MESH")
+    elite = profile == "samurai_line_elite"
+    weapons = {"forearm.L": [], "forearm.R": []}
+    for island in mesh_islands(body):
+        points = [body.data.vertices[index].co for index in island]
+        x0, y0, z0 = (min(point[axis] for point in points) for axis in range(3))
+        x1, _, z1 = (max(point[axis] for point in points) for axis in range(3))
+        if elite:
+            if x0 > 0.70 and y0 < -0.5 and z1 < 1.25:
+                weapons["forearm.L"].extend(island)
+            elif x0 < -0.70 and x1 < -0.30 and z0 > 0.6 and z1 < 1.45:
+                weapons["forearm.R"].extend(island)
+        elif x1 < 0.02 and y0 < -0.5 and z1 < 1.30:
+            weapons["forearm.R"].extend(island)
+    if len(weapons["forearm.R"]) < 2000 or (elite and len(weapons["forearm.L"]) < 2000):
+        raise ValueError(f"Missing rigid Samurai weapon islands for {profile}")
+    for joint, indices in weapons.items():
+        if indices:
+            for group in body.vertex_groups:
+                group.remove(indices)
+            body.vertex_groups[joint].add(indices, 1.0, "REPLACE")
+
+
 def bind_playable_weapon(rig, profile):
     body = next(obj for obj in rig.children if obj.type == "MESH")
     heavy = profile == "power_armor_heavy"
@@ -154,6 +178,10 @@ def bind_playable_weapon(rig, profile):
 # (frame, right arm, left arm, torso, helmet), with the right arm
 # carrying the painted weapon on both playable variants.
 FIRE_POSES = {
+    "samurai_line_grunt": ((1, 0, 0, 0, 0), (6, 12, 0, -2, 1),
+                          (8, 18, 0, 4, -2), (20, 0, 0, 0, 0)),
+    "samurai_line_elite": ((1, 0, 0, 0, 0), (6, 12, 0, -2, 1),
+                          (8, 18, 0, 4, -2), (20, 0, 0, 0, 0)),
     "giant_assault_mech": ((1, 0, 0, 0, 0), (6, 0, 0, -3, 1),
                           (8, 0, 0, 8, -3), (12, 0, 0, -2, 1), (21, 0, 0, 0, 0)),
     "giant_twin_cannon": ((1, 0, 0, 0, 0), (9, 28, 28, -2, 0),
@@ -197,6 +225,8 @@ def main():
         bind_corp37_robot_rifle(rig)
     elif args.profile == "samurai_heavy":
         bind_samurai_right_arm(rig)
+    elif args.profile in ("samurai_line_grunt", "samurai_line_elite"):
+        bind_samurai_weapon(rig, args.profile)
     elif args.profile in ("power_armor", "power_armor_heavy"):
         bind_playable_weapon(rig, args.profile)
     animation = rig.animation_data

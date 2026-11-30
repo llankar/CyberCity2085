@@ -1973,3 +1973,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] Stage Corp 37 grunt and elite powered armor with six native tactical animations.
 - [ ] Fix Samurai grunt and elite weapon binding and produce both powered armor commander models.
+
+- [x] Correct Samurai line armor weapon bindings and stage both six-clip units.
