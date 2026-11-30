@@ -5,20 +5,35 @@
   "baseline": "47d593beda195d9dcdb2930a3fd7e7aa24c91fbd",
   "working_branch": "main",
   "active_batch": [
-    "TACTICAL-RELEASE-ACCEPTANCE"
+    "WINDOWS-CANDIDATE-1E008E1E"
   ],
   "active_scope": {
     "owner_closed_except_concrete_regressions": ["maps", "illustrations", "animations", "atlases", "calibration", "Combat Visual 2.4/2.5", "Hangar", "Operative Dossier", "general economy", "Arcade/Godot integration"],
     "historical_actions_are_archived": true,
-    "next_action": "Review remaining tactical balance evidence in isolated encounters. The owner accepted the Windows installer."
+    "next_action": "Verify the isolated installation of 1e008e1e and its retained runtime artwork."
   },
   "tasks": [
     {
-      "id": "TACTICAL-RELEASE-ACCEPTANCE",
+      "id": "WINDOWS-CANDIDATE-1E008E1E",
       "status": "IN_PROGRESS",
+      "tests": [
+        "23 focused packaging and artwork tests passed. Frozen launcher, Godot startup and save round-trip passed."
+      ],
+      "evidence": [
+        "E:/CyberCity2085-builds/windows-1e008e1e.log",
+        "E:/CyberCity2085-builds/verify-1e008e1e-isolated/production-installer-sha256.csv"
+      ],
       "remaining": [
-        "Check tactical class and support trade-offs beyond the isolated Phantom and PSI tests."
+        "Read the installed smoke report and verify exclusion of the inventory source sheets."
       ]
+    },
+    {
+      "id": "TACTICAL-RELEASE-ACCEPTANCE",
+      "status": "DONE",
+      "tests": [
+        "31 focused tactical tests passed. Six native Godot regional objective scenarios passed, including piloted armor on Mutant Signal."
+      ],
+      "remaining": []
     },
     {
       "id": "WINDOWS-CANDIDATE-93D982F3",
