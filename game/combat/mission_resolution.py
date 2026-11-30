@@ -35,6 +35,7 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
     )
     self._field_medevac_available = "field_medevac" in deployment_upgrades
     self._field_medevac_used = False
+    field_medevac_patient = None
     for unit in all_player_units:
         if unit.stats is not None:
             unit.extraction_max_hp = unit.stats.max_hp
@@ -48,6 +49,8 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
             unit.character.stress = unit.reported_stress
         if unit.health <= 0:
             outcome = self.resolve_defeated_player_unit(unit)
+            if outcome == "field medevac":
+                field_medevac_patient = unit.character.name
             if outcome in {"critically injured", "field medevac"}:
                 evacuated_patients.append(unit.character)
             elif outcome == "traumatized but extracted":
@@ -211,6 +214,7 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
     self.game_state.latest_mission_debrief["deployment_vehicle"] = {
         "field_medevac_available": self._field_medevac_available,
         "field_medevac_used": self._field_medevac_used,
+        "field_medevac_patient": field_medevac_patient,
         "heavy_strike_available": "heavy_strike" in deployment_upgrades,
         "heavy_strike_used": bool(getattr(self, "_heavy_strike_used", False)),
     }

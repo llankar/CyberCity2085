@@ -149,6 +149,8 @@ def test_field_medevac_prevents_exactly_one_fatality_per_mission(tmp_path):
     assert any("Field Medevac" in line for line in state.characters[0].history)
     vehicle = state.latest_mission_debrief["deployment_vehicle"]
     assert vehicle["field_medevac_available"] and vehicle["field_medevac_used"]
+    assert vehicle["field_medevac_patient"] == "Vera"
+    assert "Field Medevac stabilized Vera." in build_consequence_summary_lines(state, False, mission, [])
     assert any(
         line["agent_name"] == "Vera" and line["consequence_type"] in {"injured", "recovering"}
         for line in state.latest_mission_debrief["lines"]
@@ -157,6 +159,7 @@ def test_field_medevac_prevents_exactly_one_fatality_per_mission(tmp_path):
         "No surviving agents" in line
         for line in state.latest_mission_debrief["rpg_links"]
     )
+    vehicle.pop("field_medevac_patient")  # Reports from older saves only stored the usage flag.
     assert "Field Medevac stabilized a critically wounded operative." in build_consequence_summary_lines(
         state, False, mission, []
     )

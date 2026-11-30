@@ -272,7 +272,8 @@ def build_consequence_summary_lines(
     support = report.get("deployment_vehicle", {})
     support_lines = []
     if support.get("field_medevac_used"):
-        support_lines.append("Field Medevac stabilized a critically wounded operative.")
+        patient = support.get("field_medevac_patient") or "a critically wounded operative"
+        support_lines.append(f"Field Medevac stabilized {patient}.")
     if support.get("heavy_strike_used"):
         support_lines.append("Nighthawk support strike used.")
     support_lines.extend(
