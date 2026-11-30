@@ -1981,3 +1981,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Review all eight enemy powered armors at tactical zoom and correct both heavy materials.
 
 - [x] Add hit and cover to the fitted and equipped Holo Hacker and stage the eight-clip model.
+
+- [x] Correct the Holo Hacker cloth lighting and verify both material variants in the tactical PSI fixture.
