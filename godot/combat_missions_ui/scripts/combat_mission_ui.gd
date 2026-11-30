@@ -1240,6 +1240,13 @@ func _seed_combat_state() -> void:
 	turn_side           = "player"
 	turn_number         = 1
 	active_player_index   = 0
+	var upgrades: Array = handoff.get("combat_ui", {}).get("deployment_upgrades", [])
+	if "vector_engines" in upgrades:
+		for index in range(player_units.size()):
+			var candidate := player_units[index]
+			var current := player_units[active_player_index]
+			if int(candidate.get("hp", 0)) > 0 and (int(current.get("hp", 0)) <= 0 or _compare_unit_initiative(candidate, current)):
+				active_player_index = index
 	selected_target_index = 0
 	enemy_turn_timer    = 0.0
 	elapsed_time        = 0.0

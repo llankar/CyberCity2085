@@ -755,6 +755,16 @@ func run() -> void:
 	assert(mission.player_units[0].position == Vector2i(3, 2), "Lethal reaction stops the route on the first exposed step")
 	assert(mission.player_units[0].ap == 4, "Only the traversed step is charged")
 	assert(mission.active_player_index == 1, "Control passes to the surviving agent")
+	mission.handoff = {"squad": [
+		{"name": "Rook", "hp": 20, "max_hp": 20, "initiative": 8},
+		{"name": "Vera", "hp": 20, "max_hp": 20, "initiative": 12},
+		{"name": "Downed", "hp": 0, "max_hp": 20, "initiative": 99},
+	]}
+	mission._seed_combat_state()
+	assert(mission.active_player_index == 0)
+	mission.handoff["combat_ui"] = {"deployment_upgrades": ["vector_engines"]}
+	mission._seed_combat_state()
+	assert(mission.active_player_index == 1, "Vector Engines opens on the highest-initiative living operative")
 	sink.free()
 	mission._hud.free()
 	mission.free()
