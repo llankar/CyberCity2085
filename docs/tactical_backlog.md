@@ -1934,3 +1934,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] 3D-RECON-BUGGY - Stage the individual textured buggy with eight wheels driven by distance and verify the production marker path.
 - [ ] 3D-RECON-BUGGY - Clean the patchy body surfaces and review at tactical zoom.
+
+- [x] 3D-RECON-BUGGY-SHELL - Restore visible open-shell faces through the buggy material while preserving the original mesh and wheel animation.

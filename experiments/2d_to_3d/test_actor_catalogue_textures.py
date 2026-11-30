@@ -167,6 +167,8 @@ def test_armored_vehicle_paint_preserves_animated_geometry(key, export_path):
     assert staged.bin == source.bin
     assert staged.doc["animations"] == source.doc["animations"]
     assert staged.doc["materials"][0]["pbrMetallicRoughness"]["metallicFactor"] == 0.38
+    if key == "vehicle_terrestrial_military_06_recon_buggy":
+        assert staged.doc["materials"][0]["doubleSided"] is True
 
 
 def test_shared_portable_map_files_preserve_source_geometry():
