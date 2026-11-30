@@ -15,7 +15,7 @@ func run() -> void:
 	seed(2085)
 	var args := OS.get_cmdline_user_args()
 	var expected := _arg_value(args, "--qa-outcome")
-	assert(expected in ["victory", "defeat"])
+	assert(expected in ["victory", "defeat", "retreat"])
 	var mission = load("res://scenes/combat_mission_ui.tscn").instantiate()
 	mission.handoff_path = _arg_value(args, "--handoff")
 	root.add_child(mission)
@@ -49,6 +49,40 @@ func run() -> void:
 		mission.turn_side = "enemy"
 		mission._resolve_enemy_turn()
 		assert(mission._containment_breached())
+	elif kind in ["civilian_rescue", "recon_scan"]:
+		var stages := 1 if expected == "retreat" else int(mission.objective.progress_needed)
+		# Keep active hostiles on the map while isolating the marker/export contract.
+		var layout = load("res://scripts/map_wall_layout.gd")
+		var markers: Array[Vector2i] = [mission.objective.cell]
+		for cell: Array in mission.objective.phase_cells:
+			markers.append(Vector2i(cell[0], cell[1]))
+		var rear: Array[Vector2i] = layout.largest_floor_region(mission._battlefield, markers[0])
+		rear = rear.filter(func(cell: Vector2i):
+			return markers.all(func(marker: Vector2i): return cell.distance_squared_to(marker) > 100))
+		assert(rear.size() >= mission.enemy_units.size())
+		for index in mission.enemy_units.size():
+			mission.enemy_units[index]["position"] = rear[index]
+		var visited: Array[Vector2i] = []
+		for stage in range(stages):
+			var marker: Vector2i = mission.objective.cell
+			assert(marker not in visited and not mission._battlefield.is_wall(marker))
+			if not visited.is_empty():
+				assert(not mission._battlefield.find_path(visited.back(), marker).is_empty())
+			visited.append(marker)
+			var operative: Dictionary = mission.player_units[mission.active_player_index]
+			operative["position"] = marker
+			assert(not mission._objective_under_guard(operative))
+			mission._on_cell_clicked(marker)
+			assert(mission.objective_progress == stage + 1, "Stage %d, HP %d, AP %d, status: %s" % [stage, operative.hp, operative.ap, mission.status_line])
+			if stage + 1 < stages:
+				assert(not mission._objective_interaction_available())
+				mission._end_player_turn()
+				mission._resolve_enemy_turn()
+		if expected == "retreat":
+			mission._execute_action("RETREAT")
+			assert(not mission.battle_ended)
+			mission._execute_action("RETREAT")
+		print("REGIONAL_PHASES_CHECK_PASSED progress=", stages)
 	elif kind == "sabotage_window":
 		var operative: Dictionary = mission.player_units[mission.active_player_index]
 		var marker: Vector2i = mission.objective.cell

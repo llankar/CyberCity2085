@@ -330,6 +330,8 @@ def test_native_godot_exports_last_stand_for_campaign_debrief(tmp_path):
 @pytest.mark.parametrize(("contract", "outcome"), [
     ("clinic_breach", "victory"), ("clinic_breach", "defeat"),
     ("shelter_perimeter", "victory"), ("samurai_intercept", "victory"), ("sabotage", "victory"),
+    ("shelter_hostages", "victory"), ("shelter_hostages", "retreat"),
+    ("mutant_signal", "victory"), ("mutant_signal", "retreat"),
 ])
 def test_native_regional_outcome_is_applied_once_after_save_reload(tmp_path, contract, outcome):
     import subprocess
@@ -340,6 +342,9 @@ def test_native_regional_outcome_is_applied_once_after_save_reload(tmp_path, con
     if not godot:
         pytest.skip("Godot unavailable")
     agent = Character("Vera", role="sniper")
+    if contract in {"shelter_hostages", "mutant_signal"}:
+        # Isolate staged objective export from the survival of a lone test agent.
+        agent.stats.hp = agent.stats.max_hp = 100
     state = GameState(characters=[agent], selected_agent_names=["Vera"])
     if contract == "sabotage":
         from game.mission_templates import create_mission_templates
@@ -352,7 +357,7 @@ def test_native_regional_outcome_is_applied_once_after_save_reload(tmp_path, con
     handoff, session = create_session(state, mission, handoff)
     project = Path(__file__).resolve().parents[1] / "godot/combat_missions_ui"
     proc = subprocess.run([
-        godot, "--headless", "--audio-driver", "Dummy", "--path", str(project),
+        godot, "--headless", "--quit-after", "600", "--audio-driver", "Dummy", "--path", str(project),
         "--script", "res://tests/containment_outcome_regression.gd", "--",
         "--handoff", str(handoff), "--qa-outcome", outcome, "--qa-objective", mission.objective_type,
     ], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
@@ -367,6 +372,13 @@ def test_native_regional_outcome_is_applied_once_after_save_reload(tmp_path, con
     assert result["outcome"] == outcome
     assert result["objective_completed"] is (outcome == "victory")
     assert resolve_godot_result(state, mission, result, session["session_id"]) is not None
+    if mission.objective_type in {"civilian_rescue", "recon_scan"}:
+        progress = 3 if outcome == "victory" else 1
+        assert f"REGIONAL_PHASES_CHECK_PASSED progress={progress}" in output
+        assert result["objective_progress"] == progress
+        assert result["agents"][0]["objective_contribution"] == progress
+        field = "rescued" if mission.objective_type == "civilian_rescue" else "scanned"
+        assert state.latest_mission_debrief[mission.objective_type] == {field: progress, "total": 3}
     save = tmp_path / "campaign.json"
     state.save(str(save))
     restored = GameState.load(str(save))
