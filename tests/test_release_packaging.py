@@ -86,6 +86,7 @@ def test_windows_build_creates_a_single_autonomous_installer_by_default():
     assert script.count("git rev-parse --short=8 HEAD") == 1
     assert script.index("git rev-parse --short=8 HEAD") < script.index("python -m PyInstaller")
     assert script.index('portable_catalogue.py') < script.index('$SmokeProcess =')
+    assert script.index("--check") < script.index("python -m PyInstaller")
     assert 'Join-Path $MapStage "maps_3d.json") -Destination $Distribution' in script
     assert "CyberCity2085-Setup.exe" in script
     assert "Inno Setup 6 is required" in script

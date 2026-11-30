@@ -63,6 +63,10 @@ if (-not $SkipTests) {
     python -m pytest -q
     if ($LASTEXITCODE -ne 0) { throw "Tests failed; build cancelled." }
 }
+if (-not $Skip3DMaps) {
+    python (Join-Path $ProjectRoot "experiments/2d_to_3d/portable_catalogue.py") --check
+    if ($LASTEXITCODE -ne 0) { throw "3D catalogue inputs are unavailable." }
+}
 
 # PyInstaller writes routine progress messages to stderr. Windows PowerShell 5
 # promotes those messages to terminating errors while ErrorActionPreference is

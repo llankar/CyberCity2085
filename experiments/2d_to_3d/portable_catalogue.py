@@ -33,6 +33,11 @@ def portable_catalogue():
     return maps, assets
 
 
+def portable_actor_exports():
+    root = Path("E:/CyberCity2085-3d-lab/generated/phase2")
+    return {kind: (root / source).resolve(strict=True) for kind, source in ACTOR_EXPORTS.items()}
+
+
 def stage_portable_catalogue(output, maps, assets):
     output = output.resolve()
     if output.drive.upper() != "E:":
@@ -46,19 +51,23 @@ def stage_portable_catalogue(output, maps, assets):
             shutil.copyfile(source, stage / destination)
         actor_dir = stage / "actors_3d"
         actor_dir.mkdir()
-        exports = Path("E:/CyberCity2085-3d-lab/generated/phase2")
-        for kind, source in ACTOR_EXPORTS.items():
-            shutil.copyfile(exports / source, actor_dir / f"{kind}.glb")
+        for kind, source in portable_actor_exports().items():
+            shutil.copyfile(source, actor_dir / f"{kind}.glb")
         (stage / "maps_3d.json").write_text(json.dumps(maps, indent=2) + "\n", encoding="utf-8")
         stage.rename(output)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage", type=Path, help="New output directory on E:")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--stage", type=Path, help="New output directory on E:")
+    mode.add_argument("--check", action="store_true", help="Check staging inputs without copying assets")
     args = parser.parse_args()
     maps, assets = portable_catalogue()
     if args.stage:
         stage_portable_catalogue(args.stage, maps, assets)
+    elif args.check:
+        actors = portable_actor_exports()
+        print(f"Found {len(maps)} map IDs, {len(assets)} map files and {len(actors)} actor exports.")
     else:
         print(json.dumps(maps, indent=2))
