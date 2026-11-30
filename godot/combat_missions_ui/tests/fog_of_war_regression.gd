@@ -373,6 +373,21 @@ func run() -> void:
 	seed(suppression_seed)
 	mission._enemy_act(0)
 	assert(mission.player_units[0].hp in [22, 31] and mission.enemy_units[0].ap == 0, "Holding the marked tile allows the boosted shot")
+	mission.player_units[0].position = Vector2i(8, 5)
+	mission.enemy_units[0] = {"hp": 20, "ap": 2, "position": Vector2i(5, 5), "enemy_theme": "mutant", "enemy_subtype": "heavy"}
+	mission._enemy_act(0)
+	assert(mission.enemy_units[0].sludge_aim == [8, 5])
+	mission.player_units[0].position = Vector2i(9, 5)
+	mission.enemy_units[0].ap = 2
+	mission._enemy_act(0)
+	assert(mission.enemy_units[0].sludge_cell == [8, 5] and mission.enemy_units[0].ap == 0)
+	mission.player_units[0].hp = 20
+	mission.player_units[0].ap = 4
+	mission._apply_player_sludge()
+	assert(mission.player_units[0].hp == 20 and mission.player_units[0].ap == 4, "Sludge does not follow a moving target")
+	mission.player_units[0].position = Vector2i(8, 5)
+	mission._apply_player_sludge()
+	assert(mission.player_units[0].hp == 19 and mission.player_units[0].ap == 3, "The marked tile costs HP and AP on exposure")
 	mission.enemy_units.clear()
 	for action in ["EXTRACT", "RESCUE", "HACK"]:
 		mission.objective = {"needs_marker": true, "action_key": action}

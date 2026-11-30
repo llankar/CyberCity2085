@@ -76,6 +76,9 @@ def validate_tactical_snapshot(snapshot, record):
                 or not str(row.get('enemy_theme', '')).startswith('raider')
             ):
                 raise ValueError('Invalid tactical Raider overwatch')
+            for key in ('sludge_aim', 'sludge_cell'):
+                if key in row and (group != 'enemy_units' or not cell(row[key])):
+                    raise ValueError('Invalid tactical sludge cell')
             if 'precision_lock' in row:
                 lock = row['precision_lock']
                 if (group != 'enemy_units' or not isinstance(lock, list) or len(lock) != 3

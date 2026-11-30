@@ -40,6 +40,12 @@ func _screen_unit() -> float:
 	return 1.0 / maxf(0.01, absf(get_global_transform_with_canvas().get_scale().x))
 
 func _draw_range_highlights() -> void:
+	for cell: Vector2i in toxin_markers:
+		var polygon := _iso_corners_inner(cell, 0.62)
+		var color := Color(0.67, 0.38, 1.0, 0.5 if toxin_markers[cell] else 0.24)
+		draw_colored_polygon(polygon, color)
+		polygon.append(polygon[0])
+		draw_polyline(polygon, Color(0.83, 0.63, 1.0), 1.5 * _screen_unit(), true)
 	var pixel := _screen_unit()
 	for cell: Vector2i in move_range_cells:
 		var corners := _iso_corners_inner(cell,MOVE_MARKER_SCALE)

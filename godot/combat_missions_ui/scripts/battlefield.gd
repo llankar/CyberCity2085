@@ -423,6 +423,9 @@ func _draw_atmosphere() -> void:
 
 # ── Range highlights ─────────────────────────────────────────────────────────
 
+var toxin_markers: Dictionary = {}
+
+
 func _draw_range_highlights() -> void:
 	for cell: Vector2i in move_range_cells:
 		var c := _move_highlight_corners(cell)

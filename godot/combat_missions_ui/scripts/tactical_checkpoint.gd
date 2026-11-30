@@ -71,6 +71,9 @@ static func validate(snapshot: Dictionary, scene: Node) -> String:
 					or not _integer(row.get("damage_taken"), 1, 1000000)): return "Invalid tactical infection state"
 			if row.has("raider_overwatch") and (group != "enemy_units" or not row.raider_overwatch is bool \
 					or not row.raider_overwatch or not str(row.get("enemy_theme", "")).begins_with("raider")): return "Invalid Raider overwatch"
+			for key in ["sludge_aim", "sludge_cell"]:
+				if row.has(key) and (group != "enemy_units" or not _cell(row[key], scene.GRID_COLS, scene.GRID_ROWS)):
+					return "Invalid sludge cell"
 			if row.has("precision_lock"):
 				var lock: Variant = row.precision_lock
 				if group != "enemy_units" or not lock is Array or lock.size() != 3 \

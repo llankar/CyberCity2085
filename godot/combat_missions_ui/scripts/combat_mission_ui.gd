@@ -387,6 +387,17 @@ func _connect_signals() -> void:
 func _sync_display() -> void:
 	if battle_ended: return
 	_update_player_visibility()
+	if visual_mode:
+		_battlefield.toxin_markers.clear()
+		for index in range(enemy_units.size()):
+			var unit := enemy_units[index]
+			for field in ["sludge_cell", "sludge_aim"]:
+				var coords: Array = unit.get(field, [])
+				if coords.size() != 2:
+					continue
+				var cell := Vector2i(int(coords[0]), int(coords[1]))
+				if _player_visible_cells.has(cell) and (field == "sludge_cell" or _is_enemy_visible_to_player(index)):
+					_battlefield.toxin_markers[cell] = field == "sludge_cell" or _battlefield.toxin_markers.get(cell, false)
 	_queue_tactical_checkpoint()
 	_refresh_initiative()
 
@@ -1842,6 +1853,7 @@ func _resolve_enemy_turn() -> void:
 	if turn_side != "enemy": return
 	for i in range(enemy_units.size()):
 		enemy_units[i].erase("raider_overwatch")
+		enemy_units[i].erase("sludge_cell")
 		if int(enemy_units[i].get("hp", 0)) > 0:
 			enemy_units[i]["ap"] = 2
 	var containment: bool = objective.get("type", "") == "containment"
@@ -1878,6 +1890,7 @@ func _resolve_enemy_turn() -> void:
 	defend_indices.clear()
 	for unit in player_units:
 		unit["ap"] = _player_turn_ap(unit)
+	_apply_player_sludge()
 	turn_side    = "player"
 	turn_number += 1
 	overwatch_indices.clear()
@@ -2000,6 +2013,23 @@ func _enemy_act(enemy_index: int) -> void:
 		if _is_enemy_visible_to_player(enemy_index):
 			_log_event("%s lost its precision lock." % str(enemy.get("name", "Hostile")))
 	var ti: int = _enemy_engagement_target(enemy_index, subtype, rng)
+	if theme == "mutant" and subtype in ["heavy", "elite", "commander"]:
+		var aim: Array = enemy.get("sludge_aim", [])
+		enemy.erase("sludge_aim")
+		if aim.size() == 2:
+			var cell := Vector2i(int(aim[0]), int(aim[1]))
+			if ap >= 2 and _mutant_can_project(enemy, cell):
+				enemy["sludge_cell"] = [cell.x, cell.y]
+				enemy["ap"] = ap - 2
+				_log_event("TOXIN RELEASE: sludge covers the marked tile.")
+				return
+		elif ap >= 2 and ti >= 0 and _is_enemy_visible_to_player(enemy_index):
+			var cell := _cell_position(player_units[ti])
+			if _mutant_can_project(enemy, cell):
+				enemy["sludge_aim"] = [cell.x, cell.y]
+				enemy["ap"] = 0
+				_log_event("TOXIN AIM: tile %d,%d. Leave the marked tile." % [cell.x, cell.y])
+				return
 	if precision_specialist and previous_lock.is_empty() and ap >= 2 and ti >= 0 and _is_enemy_visible_to_player(enemy_index):
 		var marked_cell := _cell_position(player_units[ti])
 		if _precision_target_valid(enemy, ti, marked_cell, rng):
@@ -2124,6 +2154,25 @@ func _enemy_act(enemy_index: int) -> void:
 
 	enemy["ap"] = ap
 	enemy_units[enemy_index] = enemy
+
+func _mutant_can_project(enemy: Dictionary, cell: Vector2i) -> bool:
+	var origin := _cell_position(enemy)
+	var distance := origin.distance_to(cell)
+	return distance > 1.0 and distance <= 4.0 and _battlefield.has_los(origin, cell, [])
+
+
+func _apply_player_sludge() -> void:
+	var cells := {}
+	for enemy in enemy_units:
+		var sludge: Array = enemy.get("sludge_cell", [])
+		if sludge.size() == 2:
+			cells[Vector2i(int(sludge[0]), int(sludge[1]))] = true
+	for unit in player_units:
+		if int(unit.get("hp", 0)) > 0 and cells.has(_cell_position(unit)):
+			_apply_hp_damage(unit, 1)
+			unit["ap"] = maxi(0, int(unit.get("ap", 0)) - 1)
+			_log_event("%s: SLUDGE -1 HP / up to -1 AP." % str(unit.get("name", "Agent")))
+
 
 func _precision_target_valid(enemy: Dictionary, index: int, cell: Vector2i, reach: int) -> bool:
 	if index < 0 or index >= player_units.size():
