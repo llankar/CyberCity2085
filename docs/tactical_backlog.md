@@ -3,7 +3,7 @@
 - [x] ENEMY-OCCUPIED-ROUTES — Godot blocks enemy search and pursuit through occupied cells and preserves movement AP for steps actually taken. Native corridor regression in `fog_of_war_regression.gd`.
 - [x] ENEMY-CORPORATE-FOCUS — Followers can adopt their local commander's target if they can see and fire on it themselves. Walls, range and impaired commanders are covered by the native regression.
 - [x] MISSION-INTERACTIVE-VICTORY — Godot waits for the requested map interaction after the enemy squad is eliminated. Elimination and containment retain their existing win rules.
-- [ ] MISSION-OBJECTIVE-DIVERSITY — Audit Godot objective aliases against the Arcade mission contracts, prioritizing multi-stage objectives.
+- [x] MISSION-OBJECTIVE-DIVERSITY — Align the campaign handoff with Arcade objective families and fallback, retain authored variants, and verify witness extraction and three-stage reconnaissance through native campaign return.
 - [x] MISSION-DATA-DOWNLOAD — Data theft and data detour use two interactions on distinct squad turns in Godot. The last interaction turn is retained in the objective checkpoint.
 - [x] MISSION-WITNESS-EXTRACTION — Securing the witness reveals the extraction marker on the same connected floor region. The next squad turn can complete evacuation.
 - [x] MISSION-SABOTAGE-HOLD — Arming the relay costs one AP and starts the existing Arcade hold window. Victory follows the enemy phase only if the squad survives.
