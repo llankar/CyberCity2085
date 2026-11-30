@@ -310,7 +310,12 @@ class ReportDeck(UtilityDeck):
                 Rect(r.left, r.bottom, r.right, r.top - 205 * u),
                 18,
             )
-        self.footer("RETURN TO BASE [ENTER]", hint="TAB / ARROWS · SPACE TO SELECT")
+        next_label = (
+            "CONTINUE TO FINALE [ENTER]"
+            if v.game_state.campaign.ending is not None
+            else "RETURN TO BASE [ENTER]"
+        )
+        self.footer(next_label, hint="TAB / ARROWS · SPACE TO SELECT")
         self.end()
         last = v._hits[-1]
         v._continue_rect = (last.left, last.bottom, last.right, last.top)

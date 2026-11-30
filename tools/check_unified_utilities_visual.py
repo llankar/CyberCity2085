@@ -166,6 +166,12 @@ def main():
     assert debrief._visual_deck.selection["report_agent"] == 1
     click(debrief, "report_mission")
     assert "report_agent" not in debrief._visual_deck.selection
+    with patch.object(debrief._visual_deck, "footer", wraps=debrief._visual_deck.footer) as footer:
+        draw(debrief, "debrief-finale")
+        assert footer.call_args.args[0] == "CONTINUE TO FINALE [ENTER]"
+    with patch.object(CampaignEndingView, "on_show_view", lambda self: None):
+        click(debrief, "continue")
+    assert isinstance(window.current_view, CampaignEndingView)
     show(settings)
     draw(settings, "settings")
     settings._visual_deck.hover = ("toggle_grid", None)
