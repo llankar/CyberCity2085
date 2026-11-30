@@ -13,6 +13,7 @@ _MENU_ITEMS = [
 ]
 _TITLE_BACKGROUND_ASSET = Path("assets/ui/title_background.png")
 _TITLE_VISUAL_ASSET = Path("assets/ui/title/city_visual_2.png")
+_TITLE_SKYLINE_ASSET = Path("assets/ui/backgrounds/title_skyline.jpg")
 
 
 class TitleView(arcade.View):
@@ -76,7 +77,7 @@ class TitleView(arcade.View):
     def _load_background_texture(self):
         from game.ui.panels import _load_texture_once
 
-        for path in (_TITLE_VISUAL_ASSET, _TITLE_BACKGROUND_ASSET):
+        for path in (_TITLE_SKYLINE_ASSET, _TITLE_VISUAL_ASSET, _TITLE_BACKGROUND_ASSET):
             texture = _load_texture_once(str(path))
             if texture is not None:
                 return texture

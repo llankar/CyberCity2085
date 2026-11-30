@@ -186,7 +186,9 @@ class ReportDeck(UtilityDeck):
         )
         if summary.get("outcome")=="retreat":title="TACTICAL RETREAT"
         self.start(
-            v, title, getattr(v.mission, "title", ""), fractions=(0.37, 0.30, 0.33)
+            v, title, getattr(v.mission, "title", ""),
+            background="assets/ui/backgrounds/debrief_safehouse.jpg",
+            fractions=(0.37, 0.30, 0.33),
         )
         left, center, right = self.layout.columns
         u = self.u

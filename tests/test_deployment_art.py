@@ -29,3 +29,11 @@ def test_deployment_art_matches_mission_and_is_packaged(environment, title, vari
         assert image.format == "JPEG"
         assert image.width <= 1920 and image.height <= 1080
         image.verify()
+
+
+@pytest.mark.parametrize("name", ["title_skyline", "debrief_safehouse"])
+def test_additional_ui_background_is_a_decodable_runtime_jpeg(name):
+    with Image.open(Path("assets/ui/backgrounds") / f"{name}.jpg") as image:
+        assert image.format == "JPEG"
+        assert image.width <= 1920 and image.height <= 1080
+        image.load()

@@ -14,18 +14,20 @@ class HandoffDeck(UtilityDeck):
             if v._launch_failed
             else self.word("DÉPLOIEMENT EN COURS", "DEPLOYMENT IN PROGRESS")
         )
-        self.start(v, title, v.mission.title, fractions=(0.45, 0.55))
+        artwork = deployment_art_path(v.mission)
+        self.start(v, title, v.mission.title, background=artwork, fractions=(0.55, 0.45))
         left, right = self.layout.columns
         u = self.u
         self.paint.panel(left, CYAN)
         self.image(
-            deployment_art_path(v.mission),
+            artwork,
             Rect(
                 left.left + 5 * u,
                 left.bottom + 5 * u,
                 left.right - 5 * u,
                 left.top - 5 * u,
             ),
+            cover=False,
         )
         self.panel(
             right, self.word("ÉTAT DE LA MISSION", "MISSION STATUS"), "target"
