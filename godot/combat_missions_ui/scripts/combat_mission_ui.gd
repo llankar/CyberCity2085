@@ -1499,24 +1499,25 @@ func _apply_psi_focus() -> void:
 		_sync_display()
 		return
 	var relief: int = int((_ACTION_DEFS.get("Psi Focus", {}) as Dictionary).get("stress_relief", 25))
-	var affected := 0
+	var affected: Array[int] = []
 	var relieved := 0
-	for unit in player_units:
+	for index in player_units.size():
+		var unit := player_units[index]
 		if int(unit.get("hp", 0)) <= 0:
 			continue
 		var reduction := mini(relief, maxi(0, int(unit.get("stress", 0))))
 		if reduction > 0:
 			unit["stress"] = int(unit["stress"]) - reduction
-			affected += 1
+			affected.append(index)
 			relieved += reduction
-	if affected == 0:
+	if affected.is_empty():
 		status_line = "No active allies need stress relief."
 		_sync_display()
 		return
 	_spend_player_ap(active, 1)
 	player_units[active_player_index] = active
-	_visual_self_effect("psi")
-	var line := "%s: Psi Focus relieved %d stress across %d active allies." % [_active_unit_name(), relieved, affected]
+	_visual_psi_focus(affected)
+	var line := "%s: Psi Focus relieved %d stress across %d active allies." % [_active_unit_name(), relieved, affected.size()]
 	_log_event(line)
 	status_line = line
 	CombatSignals.audio_event.emit("psi")
@@ -3321,6 +3322,17 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 
 func _visual_self_effect(kind: String) -> void:
 	_visual_player_effect(kind, active_player_index)
+
+func _visual_psi_focus(affected: Array[int]) -> void:
+	if not visual_mode:
+		return
+	_visual_self_effect("psi")
+	for index in affected:
+		if index == active_player_index:
+			continue
+		var ally = _unit_tokens.get("p%d" % index)
+		if ally != null:
+			_visual_fx.burst("psi", ally.position, ally.position)
 
 func _visual_player_effect(kind: String, target_index: int) -> void:
 	if not visual_mode: return

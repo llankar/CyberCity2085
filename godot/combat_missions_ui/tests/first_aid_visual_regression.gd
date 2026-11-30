@@ -18,11 +18,13 @@ func _initialize() -> void:
 	var mission = load("res://scripts/combat_mission_ui.gd").new()
 	var medic := TestToken.new()
 	var patient := TestToken.new()
+	var calm := TestToken.new()
+	var downed := TestToken.new()
 	medic.position = Vector2(90, 110)
 	patient.position = Vector2(130, 150)
 	var effects := TestEffects.new()
 	mission.active_player_index = 0
-	mission._unit_tokens = {"p0": medic, "p1": patient}
+	mission._unit_tokens = {"p0": medic, "p1": patient, "p2": calm, "p3": downed}
 	mission._visual_fx = effects
 	mission._visual_player_effect("heal", 1)
 	var passed := medic.animation == "heal" and medic.aim == patient.position
@@ -33,8 +35,27 @@ func _initialize() -> void:
 	passed = passed and effects.bursts.back() == ["heal", medic.position, medic.position]
 	mission._visual_self_effect("cover")
 	passed = passed and medic.animation == "cover" and effects.bursts.size() == 2
+	effects.bursts.clear()
+	mission.battle_ended = true # Skip HUD refresh in this isolated effect check.
+	mission.player_units.assign([
+		{"name": "Oracle", "hp": 10, "ap": 3, "stress": 12, "available_actions": ["Psi Focus"]},
+		{"name": "Patient", "hp": 7, "stress": 8},
+		{"name": "Calm", "hp": 10, "stress": 0},
+		{"name": "Down", "hp": 0, "stress": 9},
+	])
+	mission._apply_psi_focus()
+	passed = passed and medic.animation == "psi" and patient.animation.is_empty()
+	passed = passed and effects.bursts == [
+		["psi", medic.position, medic.position],
+		["psi", patient.position, patient.position],
+	]
+	passed = passed and mission.player_units[0].ap == 2 and mission.player_units[1].stress == 0
+	mission._apply_psi_focus()
+	passed = passed and effects.bursts.size() == 2 and mission.player_units[0].ap == 2
 	mission.free()
 	medic.free()
 	patient.free()
-	print("First Aid recipient effect: ", "PASS" if passed else "FAIL")
+	calm.free()
+	downed.free()
+	print("First Aid and Psi Focus recipient effects: ", "PASS" if passed else "FAIL")
 	quit(0 if passed else 1)
