@@ -6,9 +6,9 @@ Date: November 13, 2026
 
 - [x] The collected executable starts, round-trips a test save and starts bundled Godot in headless mode.
 - [x] The collected executable contains the corrected HQ Hangar mission-map hint.
-- [ ] Inno compilation, isolated installation and installed startup are pending.
+- [x] Inno compiled successfully. Isolated installation on E: and the installed startup smoke passed. The installed launcher matches staging by SHA-256.
 
-The build log is at `E:/CyberCity2085-builds/consolidated-81b6dc7f.log`.
+Keep Setup and its BIN files together in `E:/CyberCity2085-builds/cybercity-build-21ed92e6d431485389ed4280bc806ae6/dist/installer`. Installation logs and the SHA-256 manifest are in `E:/CyberCity2085-builds/verify-81b6dc7f`.
 
 ## Current verified installation · 44254555
 
