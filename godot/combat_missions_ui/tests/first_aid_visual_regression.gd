@@ -39,7 +39,7 @@ func _initialize() -> void:
 	mission.battle_ended = true # Skip HUD refresh in this isolated effect check.
 	mission.player_units.assign([
 		{"name": "Oracle", "hp": 10, "ap": 3, "stress": 12, "available_actions": ["Psi Focus"]},
-		{"name": "Patient", "hp": 7, "stress": 8},
+		{"name": "Patient", "hp": 7, "stress": 33},
 		{"name": "Calm", "hp": 10, "stress": 0},
 		{"name": "Down", "hp": 0, "stress": 9},
 	])
@@ -49,9 +49,18 @@ func _initialize() -> void:
 		["psi", medic.position, medic.position],
 		["psi", patient.position, patient.position],
 	]
-	passed = passed and mission.player_units[0].ap == 2 and mission.player_units[1].stress == 0
+	passed = passed and mission.player_units[0].ap == 2
+	passed = passed and mission.player_units[0].stress == 0 and mission.player_units[1].stress == 8
+	passed = passed and mission.player_units[3].stress == 9
+	effects.bursts.clear()
 	mission._apply_psi_focus()
-	passed = passed and effects.bursts.size() == 2 and mission.player_units[0].ap == 2
+	passed = passed and mission.player_units[1].stress == 0 and mission.player_units[0].ap == 1
+	passed = passed and effects.bursts == [
+		["psi", medic.position, medic.position],
+		["psi", patient.position, patient.position],
+	]
+	mission._apply_psi_focus()
+	passed = passed and effects.bursts.size() == 2 and mission.player_units[0].ap == 1
 	var defender = load("res://scripts/unit_visual.gd").new()
 	defender.model_body_visible = false
 	defender.unit_data = {"hp": 10}

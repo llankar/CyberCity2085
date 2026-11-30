@@ -1905,3 +1905,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Exercise blocked shot feedback with a target spotted by a teammate under shared fog of war.
 
 - [x] TACTICAL-RECOVERY-WINDOWS - Verify the automatic phase change in solo tactical checkpoint round-trips with bundled Windows Godot.
+
+- [x] TACTICAL-SUPPORT-PSI-LIMITS - Verify relief cap, repeat cost and recipient feedback in the native Godot support fixture.
