@@ -29,6 +29,13 @@ if (-not $BuildOutput.StartsWith($RunRoot.TrimEnd('\') + '\', [System.StringComp
 }
 
 Set-Location -LiteralPath $ProjectRoot
+if (-not $SkipInstaller) {
+    $SourceRevision = git rev-parse --short=8 HEAD
+    if ($LASTEXITCODE -ne 0 -or -not $SourceRevision) {
+        throw "Could not identify the source revision for the installer."
+    }
+    $BuildVersion = $SourceRevision.Trim()
+}
 if (-not $GodotExecutable -or -not (Test-Path -LiteralPath $GodotExecutable -PathType Leaf)) {
     throw "Pass -GodotExecutable with the standalone Windows Godot executable."
 }
@@ -98,7 +105,6 @@ if (-not $SkipInstaller) {
     }
     $InstallerOutput = Join-Path $BuildOutput "installer"
     New-Item -Path $InstallerOutput -ItemType Directory -Force | Out-Null
-    $BuildVersion = (git rev-parse --short=8 HEAD).Trim()
     & $InnoCompiler "/DSourceDir=$(Join-Path $BuildOutput 'CyberCity2085')" "/DOutputDir=$InstallerOutput" "/DBuildVersion=$BuildVersion" (Join-Path $ProjectRoot "installer\CyberCity2085.iss")
     if ($LASTEXITCODE -ne 0) { throw "Windows installer compilation failed." }
     $Installer = Join-Path $InstallerOutput "CyberCity2085-Setup.exe"
