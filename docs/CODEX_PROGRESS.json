@@ -19,7 +19,7 @@
       "title": "Verify the consolidated Windows candidate after installation",
       "status": "IN_PROGRESS",
       "files": ["tools/build_windows.ps1", "installer/CyberCity2085.iss"],
-      "tests": ["108 targeted source tests and 13 subtests passed. Frozen launcher smoke and revision-matched bundled Godot fog and zoom checks passed."],
+      "tests": ["108 targeted source tests and 13 subtests passed. Frozen launcher smoke and revision-matched bundled Godot fog and zoom checks passed.", "Frozen catalogue: 122 map entries resolve to 92 existing GLB files. Four changed tactical scripts match source by SHA-256. Godot test fixtures and original combat art sheets are absent from the frozen payload."],
       "evidence": ["E:/CyberCity2085-builds/consolidated-8bc75c35.log", "E:/CyberCity2085-builds/verify-8bc75c35"],
       "remaining": ["Confirm Inno completion, isolated setup, installed launcher smoke and installed tactical checks."]
     },
