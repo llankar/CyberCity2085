@@ -42,6 +42,20 @@ func run() -> void:
 	assert(scene.status_line.begins_with("Shot blocked"), "in-range obstruction uses generic accurate wording")
 	assert(JSON.stringify([scene.player_units,scene.enemy_units])==before)
 	assert(scene._hud.target_info.chance_label=="OBSTACLE: SIGHT BLOCKED")
+	board._opaque_cells.clear()
+	scene.player_units[0].merge({"name": "Phantom", "role": "robot", "aim": 5,
+		"available_actions": ["EMP Pulse", "Sensor Lock"]}, true)
+	scene.enemy_units[0]["defense"] = 5
+	scene._update_player_visibility()
+	scene.selected_action = "EMP Pulse"
+	scene._update_visual_context()
+	var emp_label: String = scene._hud.target_info.chance_label
+	scene.selected_action = "Sensor Lock"
+	scene._update_visual_context()
+	var lock_label: String = scene._hud.target_info.chance_label
+	assert(emp_label.begins_with("SHOT: ") and lock_label.begins_with("SHOT: "))
+	assert(int(lock_label.get_slice(" ", 1)) - int(emp_label.get_slice(" ", 1)) == 20,
+		"Both previews use the same cover and show Sensor Lock's precision bonus")
 	var vehicles := {"agent_vehicle":{"name":"arrival VTOL"},"enemy_vehicle":{"name":"enemy vehicle"}}
 	for path in ["city_interior_blacksite_lab.png", "cybercity_inner_02_safehouse.png", "wasteland_inner_01_bunker.png", "city_maintenance_tunnel.png"]:
 		scene.handoff = {"map":{"path":"assets/maps/"+path}}
@@ -67,7 +81,9 @@ func run() -> void:
 	scene._load_map_and_portraits()
 	assert(scene.portrait_textures.has("Null"), "Null portrait remains keyed to the displayed agent name")
 	DirAccess.remove_absolute(scene.handoff_path)
+	scene._audio.stop_playback()
 	scene.queue_free()
 	await process_frame
+	await create_timer(0.1).timeout
 	print("COMBAT_FEEDBACK_CHECKS_PASSED")
 	quit()
