@@ -278,6 +278,8 @@ class ReportDeck(UtilityDeck):
                     details.append(f"{label}  {value}")
             if agent["objective_contribution"]:
                 details.append(f"Objective actions  {agent['objective_contribution']}")
+            if agent["ally_hp_restored"]:
+                details.append(f"Ally HP restored  {agent['ally_hp_restored']}")
             details.extend(agent["injuries"])
             details.extend(reputation_label(tag) for tag in agent["reputation"])
             self.document(

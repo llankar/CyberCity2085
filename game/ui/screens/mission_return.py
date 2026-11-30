@@ -56,6 +56,7 @@ def show_mission_debrief(self, victory, surviving_participants, all_player_units
             injuries=list(getattr(unit, "debrief_injuries", unit.character.injuries)),
             hp_remaining=unit.health,max_hp_at_extraction=getattr(unit,"extraction_max_hp",None),
             objective_contribution=getattr(unit, "_objective_contribution", 0),
+            ally_hp_restored=getattr(unit, "_ally_hp_restored", None),
         ))
 
     debrief_view = BattleDebriefView(

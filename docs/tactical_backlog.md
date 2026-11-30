@@ -1795,3 +1795,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Attribute promotion levels to the mission that awarded them when reopening the debrief.
 
 - [x] Keep attributes and available points on replayed promotion cards consistent with the recorded level.
+
+- [x] Display recorded ally healing on each agent's mission report, including after checkpoint reload.

@@ -242,7 +242,8 @@ def test_interrupted_combat_opens_debrief_automatically(tmp_path, phase):
 def test_reopened_debrief_preserves_complication_and_medical_support(tmp_path):
     from game.consequences import Consequence
     from game.mission_templates import MissionComplication
-    from game.ui.screens.battle_debrief_view import build_consequence_summary_lines
+    from game.ui.screens.battle_debrief_view import build_battle_debrief_summary, build_consequence_summary_lines
+    from game.ui.screens.mission_return import show_mission_debrief
 
     state, mission, session, result = scenario(tmp_path)
     complication = MissionComplication(
@@ -260,9 +261,15 @@ def test_reopened_debrief_preserves_complication_and_medical_support(tmp_path):
     path = state.combat_sessions[session["session_id"]]["checkpoints"]["after"]
 
     restored, sid = load_combat_checkpoint(path)
-    context, _, units = resume_return(restored, mission, sid)
+    context, survivors, units = resume_return(restored, mission, sid)
     assert context.triggered_complication.key == complication.key
     assert units[0]._ally_hp_restored == 2
+    context.window = Mock()
+    with patch("game.ui.screens.battle_debrief_view.BattleDebriefView") as view:
+        show_mission_debrief(context, False, survivors, units)
+    agent_stats = view.call_args.args[3]
+    summary = build_battle_debrief_summary(restored, False, mission, agent_stats)
+    assert summary["agent_rows"][0]["ally_hp_restored"] == 2
     lines = build_consequence_summary_lines(restored, False, mission, [], context.triggered_complication)
     assert "Chrome Jackals: Hostility +3" in lines
     assert complication.trigger_text in lines

@@ -36,6 +36,7 @@ class AgentDebriefStat:
     hp_remaining: int | None = None
     max_hp_at_extraction: int | None = None
     objective_contribution: int = 0
+    ally_hp_restored: int | None = None
 
 
 def _consequence_text(consequence: "Consequence") -> str:
@@ -158,6 +159,7 @@ def build_battle_debrief_summary(
                 ),
                 "kills": stat.kills,
                 "objective_contribution": stat.objective_contribution,
+                "ally_hp_restored": stat.ally_hp_restored,
                 "damage_dealt": stat.damage_dealt,
                 "damage_taken": stat.damage_taken,
                 "stress_delta": stat.stress_delta,
