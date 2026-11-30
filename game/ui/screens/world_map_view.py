@@ -209,8 +209,7 @@ class MissionWorldMapView(GameView):
         super().__init__(game_state)
         self._hits: list[_HitRegion] = []
         self._message = ""
-        self._pending_launch_confirm = False
-        self._pending_launch_mission_id: str | None = None
+        self._pending_launch_risk: tuple[str, tuple[str, ...], str] | None = None
         # Text-mission state
         self._text_missions: list["TextMissionTemplate"] = []
         self._selection_type: str = "combat"  # "combat" | "text"
@@ -758,11 +757,10 @@ class MissionWorldMapView(GameView):
     def _handle_action(self, action: str, data: object) -> None:
         if action in {"select_mission", "select_text_mission"}:
             self._briefing_scroll = 0.0
+            self._pending_launch_risk = None
         if action == "select_mission":
             self.game_state.selected_mission_index = int(data)
             self._selection_type = "combat"
-            self._pending_launch_confirm = False
-            self._pending_launch_mission_id = None
             self._message = ""
             return
         if action == "select_text_mission":
@@ -771,6 +769,7 @@ class MissionWorldMapView(GameView):
             self._message = ""
             return
         if action == "confirm_mission":
+            self._pending_launch_risk = None
             self._back_to_management(room="squad")
             return
         if action == "launch_mission":
@@ -806,22 +805,17 @@ class MissionWorldMapView(GameView):
         )
         if blocked is not None:
             self._message = blocked.to_ui_text()
-            self._pending_launch_confirm = False
-            self._pending_launch_mission_id = None
+            self._pending_launch_risk = None
             return
 
         warning = _breakdown_warning(selected_squad, selected_mission)
-        if warning and not (
-            self._pending_launch_confirm
-            and self._pending_launch_mission_id == selected_mission.id
-        ):
-            self._pending_launch_confirm = True
-            self._pending_launch_mission_id = selected_mission.id
+        confirmation = (selected_mission.id, tuple(agent.name for agent in selected_squad), warning)
+        if warning and self._pending_launch_risk != confirmation:
+            self._pending_launch_risk = confirmation
             self._message = warning + " Launch again to confirm."
             return
 
-        self._pending_launch_confirm = False
-        self._pending_launch_mission_id = None
+        self._pending_launch_risk = None
         gs.mark_tutorial_event("launched_mission")
 
         deploy_total = 0

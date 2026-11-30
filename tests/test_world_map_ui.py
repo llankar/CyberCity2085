@@ -173,3 +173,24 @@ def test_breakdown_preview_lists_only_deployable_agents_over_the_threshold():
         "BREAKDOWN RISK // Projected stress: Vera 85%."
     )
     assert not _breakdown_warning([steady, recovering], mission)
+
+def test_changed_squad_requires_new_breakdown_confirmation():
+    from unittest.mock import patch
+    from game.character import Character
+    from game.gamestate import GameState
+    from game.ui.screens.world_map_view import MissionWorldMapView
+
+    state = GameState(characters=[Character("Vera", stress=90), Character("Rook", stress=90)])
+    state.selected_agent_names = ["Vera"]
+    view = object.__new__(MissionWorldMapView)
+    view.game_state = state
+    view._selection_type = "combat"
+    view._pending_launch_risk = None
+
+    with patch("game.ui.screens.world_map_view._launch_mission") as launch:
+        view._launch_selected_mission()
+        assert "Vera" in view._message
+        state.selected_agent_names = ["Rook"]
+        view._launch_selected_mission()
+        assert "Rook" in view._message and "Vera" not in view._message
+        launch.assert_not_called()
