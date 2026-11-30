@@ -611,6 +611,9 @@ func run() -> void:
 	assert(guard_actor.defense == 4 and mission.status_line == "Defend requires 1 AP.")
 	mission.battle_started = was_started
 	mission.turn_side = old_side
+	var psi_target := {"defense": 5}
+	assert(mission._player_hit_chance({"psi": 8}, psi_target, "PSI") ==
+		mission._player_hit_chance({"psi": 5}, psi_target, "PSI") + 6)
 	var medical_healing := {"Trauma Patch": 12, "Med Kit Pro": 16, "Nano-Repair Kit": 18}
 	for item in medical_healing:
 		var patient := {"name": "Oracle", "hp": 10, "max_hp": 40, "ap": 3, "available_actions": [item]}

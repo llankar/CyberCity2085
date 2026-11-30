@@ -175,6 +175,7 @@ def _map_payload(mission: MissionTemplate) -> dict[str, Any]:
 
 def _agent_payload(character, deployment_bonuses: dict[str, int] | None = None) -> dict[str, Any]:
     from .agent_moments import last_stand_dialogue
+    from game.combat_actions import character_can_use_psi
     from game.agents.cyberware import combat_bonuses, humanity_remaining
 
     deployment_bonuses = deployment_bonuses or {}
@@ -201,6 +202,9 @@ def _agent_payload(character, deployment_bonuses: dict[str, int] | None = None) 
         loadout_bonuses[key] = loadout_bonuses.get(key, 0) + value
     derived = compute_derived_stats(sheet_attrs, character.skills, loadout_bonuses, stress_state)
     is_robot = str(getattr(character, "role", "")).lower() == "robot"
+    actions = character.loadout.combat_actions()
+    if character_can_use_psi(character) and "Mind Spike" not in actions:
+        actions.append("Mind Spike")
     return {
         "name": character.name,
         "role": character.role,
@@ -211,7 +215,8 @@ def _agent_payload(character, deployment_bonuses: dict[str, int] | None = None) 
         "portrait_path": portrait_path,
         "emotional_hook": getattr(character, "background", "")
         or getattr(character, "personality_primary_trait", ""),
-        "available_actions": character.loadout.combat_actions(),
+        "available_actions": actions,
+        "psi": max(0, int(stats.psi) + loadout_bonuses.get("psi", 0)),
         "last_stand_dialogue": last_stand_dialogue(character),
         "aim":         derived["aim"],
         "defense":     derived["defense"] + int(deployment_bonuses.get("defense", 0)),

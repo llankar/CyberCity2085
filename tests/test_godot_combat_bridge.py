@@ -390,3 +390,19 @@ class GodotCombatBridgeTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+def test_agent_handoff_carries_training_and_equipped_psi_bonus():
+    from game.combat.godot_bridge import _agent_payload
+    from game.management.equipment import default_equipment_catalog
+
+    agent = Character("Oracle", role="psi")
+    agent.loadout.psi_focus = None
+    bare = _agent_payload(agent)
+    assert "Mind Spike" in bare["available_actions"]
+    assert "Psi Focus" not in bare["available_actions"]
+    focus = default_equipment_catalog()["psi_focus"][0]
+    agent.loadout.equip("psi_focus", focus)
+    equipped = _agent_payload(agent)
+    assert equipped["available_actions"].count("Mind Spike") == 1
+    assert "Psi Focus" in equipped["available_actions"]
+    assert equipped["psi"] == bare["psi"] + focus.stat_bonuses["psi"]

@@ -78,14 +78,15 @@ def unit_can_melee(unit: Unit) -> bool:
 
 def unit_can_use_psi(unit: Unit) -> bool:
     """Return whether an agent has psi training or a psi focus equipped."""
-    if not unit.character:
-        return False
-    loadout = unit.character.loadout
-    psi_total = skill_total("telepathy", unit.character.attributes, unit.character.skills, {})
+    return unit.character is not None and character_can_use_psi(unit.character)
+
+
+def character_can_use_psi(character) -> bool:
+    psi_total = skill_total("telepathy", character.attributes, character.skills, {})
     return (
-        unit.character.role == "psi"
-        or bool(loadout.psi_focus)
-        or "psi" in {trait.lower() for trait in unit.character.traits}
+        character.role == "psi"
+        or bool(character.loadout.psi_focus)
+        or "psi" in {trait.lower() for trait in character.traits}
         or psi_total >= 4
     )
 
