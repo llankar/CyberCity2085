@@ -383,10 +383,15 @@ def test_reopened_story_debrief_announces_the_act_it_unlocked(tmp_path):
     resolve_godot_result(state, mission, result, sid)
     restored, _ = load_combat_checkpoint(state.combat_sessions[sid]["checkpoints"]["after"])
     context, _, _ = resume_return(restored, mission, sid)
+    at_return = context.mission_report["campaign_at_return"]
+    assert at_return["act"] == restored.campaign.current_act == 5
+    restored.campaign.world.hungry_tide_progress = at_return["hungry_tide"] + 1
     lines = build_consequence_summary_lines(
         restored, True, mission, [], mission_report=context.mission_report
     )
     assert "Act 5 begins: The Seven" in lines
+    assert "CAMPAIGN AT RETURN" in lines
+    assert f"Hungry Tide {at_return['hungry_tide']}%" in lines
     assert context.mission_report["intel_discovered"] == ["act4_hungry_thinks", "act4_ai_factions"]
     assert get_fragment("act4_ai_factions").title in lines
     assert get_fragment("act4_novatek_hybrids").title not in lines

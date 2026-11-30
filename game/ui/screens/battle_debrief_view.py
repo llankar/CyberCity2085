@@ -395,12 +395,20 @@ def build_consequence_summary_lines(
         else:
             intel = [get_fragment(fid) for fid in campaign.discovered_intel[-3:]]
             section("RECENT INTELLIGENCE", [fragment.title for fragment in intel if fragment])
-        world = campaign.world
-        section("CAMPAIGN PROGRESS", [
-            f"Act {campaign.current_act}  ·  {campaign.act_progress}/{campaign.missions_required} missions",
-            f"Hungry Tide {world.hungry_tide_progress}%",
-            f"New York — {display_name(world.new_york_status)}",
-        ])
+        recorded = report.get("campaign_at_return")
+        if recorded is not None:
+            section("CAMPAIGN AT RETURN", [
+                f"Act {recorded['act']}  ·  {recorded['progress']}/{recorded['required']} missions",
+                f"Hungry Tide {recorded['hungry_tide']}%",
+                f"New York — {display_name(recorded['new_york'])}",
+            ])
+        else:
+            world = campaign.world
+            section("CAMPAIGN PROGRESS", [
+                f"Act {campaign.current_act}  ·  {campaign.act_progress}/{campaign.missions_required} missions",
+                f"Hungry Tide {world.hungry_tide_progress}%",
+                f"New York — {display_name(world.new_york_status)}",
+            ])
     return lines
 
 

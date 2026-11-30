@@ -226,7 +226,15 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
         fragment_id for fragment_id in self.game_state.campaign.discovered_intel
         if fragment_id not in intel_before
     ]
-    act_at_return = self.game_state.campaign.current_act
+    campaign = self.game_state.campaign
+    act_at_return = campaign.current_act
+    self.game_state.latest_mission_debrief["campaign_at_return"] = {
+        "act": act_at_return,
+        "progress": campaign.act_progress,
+        "required": campaign.missions_required,
+        "hungry_tide": campaign.world.hungry_tide_progress,
+        "new_york": campaign.world.new_york_status,
+    }
     if act_at_return > act_before:
         self.game_state.latest_mission_debrief["act_unlocked"] = act_at_return
     self.game_state.latest_mission_debrief["faction_return"] = faction_changes
