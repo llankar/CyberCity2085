@@ -70,10 +70,13 @@ def main() -> None:
                 if report.exists() and json.loads(report.read_text(encoding="utf-8")).get("status") == "PASS":
                     continue
                 mesh = target / ("prepaint/optimized.glb" if args.prepaint_mesh else "mesh.glb")
+                paint_environment = (
+                    {"CYBERCITY_PAINT_COMPILED_INPAINT": "1"} if args.prepaint_mesh else {}
+                )
                 with patch.object(sys, "argv", [
                     "run_hunyuan_paint168", "--local-only", "--mesh", str(mesh),
                     "--reference", str(reference), "--output", str(painted), "--label", metadata.stem,
-                ]):
+                ]), patch.dict(os.environ, paint_environment):
                     paint()
                 continue
             extract_idle(metadata, args.project, reference)

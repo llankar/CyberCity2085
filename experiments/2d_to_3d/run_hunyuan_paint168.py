@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse
 import hashlib
+import inspect
 import json
 import os
 import sys
@@ -11,6 +12,33 @@ import urllib.request
 LAB=Path('/mnt/e/CyberCity2085-3d-lab')
 sys.path.insert(0,str(LAB/'repos/Hunyuan3D-2'))
 _PAINT_PIPELINE=None
+
+
+def enable_compiled_inpaint():
+    """Compile the local upstream CPU loop, preserving its traversal order."""
+    from numba import njit
+    from hy3dgen.texgen.differentiable_renderer import mesh_processor
+
+    original = mesh_processor.meshVerticeInpaint_smooth
+    if hasattr(original, "py_func"):
+        return
+    source = inspect.getsource(original)
+    replacements = {
+        "G = [[] for _ in range(vtx_num)]": (
+            "G = [[-1] for _ in range(vtx_num)]\n"
+            "    for neighbors in G:\n"
+            "        neighbors.pop()"
+        ),
+        "sum_color / total_weight": "(sum_color / total_weight).astype(np.float32)",
+    }
+    for old, new in replacements.items():
+        if source.count(old) != 1:
+            raise RuntimeError("Upstream inpaint changed; recheck the compiled variant")
+        source = source.replace(old, new)
+    namespace = {"np": mesh_processor.np}
+    exec(compile(source, inspect.getfile(original), "exec"), namespace)
+    mesh_processor.meshVerticeInpaint_smooth = njit(namespace[original.__name__])
+    print("PAINT_COMPILED_INPAINT_ENABLED", flush=True)
 
 def main():
     global _PAINT_PIPELINE
@@ -50,6 +78,8 @@ def main():
     # Actual texture generation is the next useful exercise of this kernel.
     print('PAINT_PROJECTION_KERNEL_REUSED',flush=True)
     from hy3dgen.texgen.pipelines import Hunyuan3DPaintPipeline,Hunyuan3DTexGenConfig
+    if os.environ.get("CYBERCITY_PAINT_COMPILED_INPAINT") == "1":
+        enable_compiled_inpaint()
     from huggingface_hub import snapshot_download
     import trimesh
     from PIL import Image
