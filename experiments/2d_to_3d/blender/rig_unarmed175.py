@@ -14,6 +14,7 @@ parser.add_argument("--source", type=Path, default=LAB / "generated/phase2/paint
 parser.add_argument("--output", type=Path, default=LAB / "generated/phase2/rig175")
 parser.add_argument("--fill-unweighted", action="store_true", help="Trial nearest-joint weights for open meshes")
 parser.add_argument("--samurai-fit", action="store_true", help="Fit joints to the armoured Samurai's wide stance")
+parser.add_argument("--split-raider-rifle", action="store_true", help="Separate the rifle of the cleaned Raider Heavy source")
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 bpy.ops.wm.read_factory_settings(use_empty=True)
 with bpy.data.libraries.load(str(LAB/'sources/quaternius_ual_standard/animation_library.blend'), link=False) as (_, loaded):
@@ -46,6 +47,22 @@ bm=bmesh.new();bm.from_mesh(body.data)
 bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=1e-6)
 bm.to_mesh(body.data);bm.free();body.data.update()
 print('UNARMED175_WELDED',paint_vertices,len(body.data.vertices),flush=True)
+rifle = None
+if args.split_raider_rifle:
+    sys.path.insert(0, str(Path(__file__).parent))
+    from articulate_cargo_hauler import keep_faces
+
+    rifle_faces = {
+        face.index for face in body.data.polygons
+        if face.center.x < -0.365 and 0.13 < face.center.z < 0.82
+    }
+    if len(rifle_faces) < 300:
+        raise ValueError("Expected Raider Heavy rifle geometry beside the right leg")
+    rifle_mesh = body.data.copy()
+    keep_faces(rifle_mesh, rifle_faces.__contains__)
+    keep_faces(body.data, lambda index: index not in rifle_faces)
+    rifle = bpy.data.objects.new("RaiderRifle", rifle_mesh)
+    bpy.context.collection.objects.link(rifle)
 target = source.copy(); target.data = source.data.copy(); target.animation_data_clear()
 target.name = 'UnarmedRook175'; bpy.context.scene.collection.objects.link(target)
 for bone in target.pose.bones:bone.matrix_basis = Matrix.Identity(4)
@@ -68,6 +85,9 @@ if args.samurai_fit:
             "upperarm": (0.24, 0.01, 1.43), "lowerarm": (0.33, 0.01, 1.15),
             "hand": (0.39, -0.035, 0.87),
         }
+        if args.split_raider_rifle:
+            joints.update({"upperarm": (0.25, 0.045, 1.43), "lowerarm": (0.37, 0.035, 1.14),
+                           "hand": (0.43, -0.035, 0.84)})
         edits = target.data.edit_bones
         for joint, point in joints.items():
             bone = edits[f"{joint}_{side}"]
@@ -128,6 +148,11 @@ if args.fill_unweighted:
                 groups["foot" + side].add([vertex.index], 1.0, "REPLACE")
                 filled += 1
                 continue
+            if args.split_raider_rifle and z < 1.05 and abs(x) < 0.33 and z >= 0.72:
+                # Belt and hip plates stay out of the firing arm's weights.
+                groups["pelvis"].add([vertex.index], 1.0, "REPLACE")
+                filled += 1
+                continue
             if z < 0.72:
                 candidates = [segment for segment in segments if segment[0] in ("thigh" + side, "calf" + side, "foot" + side)]
             elif y > 0.21 and z > 1.0:
@@ -144,6 +169,11 @@ if args.fill_unweighted:
     print("UNARMED175_PROVISIONAL_WEIGHTS", filled, flush=True)
 unweighted=sum(not any(group.weight > 0 for group in vertex.groups) for vertex in body.data.vertices)
 assert unweighted==0, f'Automatic binding left {unweighted} vertices without weights'
+if rifle is not None:
+    rifle.parent = target
+    group = rifle.vertex_groups.new(name="hand_r")
+    group.add(list(range(len(rifle.data.vertices))), 1.0, "REPLACE")
+    rifle.modifiers.new("Rigid rifle grip", "ARMATURE").object = target
 source.hide_render=True
 source_rest={bone.name:bone.matrix_local.copy() for bone in source.data.bones}
 order=sorted(target.pose.bones,key=lambda bone:len(bone.parent_recursive))
@@ -169,7 +199,8 @@ for label, original in clip_sources:
         if label == "Shoot":
             # Keep the launch shoulder in front of the heavy chest plate.
             recoil = math.exp(-((progress - 0.48) / 0.16) ** 2)
-            arm_rotation = Quaternion((1, 0, 0), math.radians(-67 - 9 * recoil))
+            aim = -35 if args.split_raider_rifle else -67
+            arm_rotation = Quaternion((1, 0, 0), math.radians(aim - 9 * recoil))
         for bone in order:
             rest=bone.bone.matrix_local
             rotation = source.pose.bones[bone.name].matrix.to_quaternion()
@@ -207,7 +238,7 @@ target.animation_data.action=None
 for action in baked:
     track=target.animation_data.nla_tracks.new();track.name=action.name
     strip=track.strips.new(action.name,0,action);track.mute=True
-for obj in bpy.context.scene.objects:obj.select_set(obj in [target,body])
+for obj in bpy.context.scene.objects:obj.select_set(obj in [target,body,rifle])
 bpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=str(folder/'human.blend'))
 bpy.ops.export_scene.gltf(filepath=str(folder/'human.glb'),export_format='GLB',use_selection=True,
     export_animations=True,export_animation_mode='NLA_TRACKS',export_force_sampling=True,export_frame_range=False)
