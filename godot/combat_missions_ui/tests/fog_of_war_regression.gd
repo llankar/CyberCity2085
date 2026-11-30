@@ -438,6 +438,11 @@ func run() -> void:
 	mission._on_cell_clicked(witness, true)
 	assert(mission.objective_progress == 0 and mission.player_units[0].ap == 3)
 	mission.player_units[0].position = witness - Vector2i(1, 0)
+	mission.enemy_units.assign([{"hp": 20, "position": witness}])
+	mission._on_cell_clicked(witness, true)
+	assert(mission.objective_progress == 0 and mission.player_units[0].ap == 3)
+	assert("is contested" in mission.status_line)
+	mission.enemy_units[0].hp = 0
 	mission._on_cell_clicked(witness, true)
 	assert(mission.objective_progress == 1 and mission.player_units[0].ap == 2)
 	mission.battle_ended = true

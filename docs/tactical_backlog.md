@@ -1685,3 +1685,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] WINDOWS-EXTRACTION-PROGRESS-RELOAD - Verify objective totals and agent contributions survive campaign reload.
 - [x] GODOT-OBJECTIVE-ALIAS-CONTRACT - Share supported objective families and legacy fallback at campaign handoff.
 - [x] WINDOWS-NATIVE-RECON-RETURN - Verify all three recon scans and their credited actions after save reload.
+- [x] GODOT-CONTESTED-OBJECTIVES - Require clearing visible guards before most objective interactions, preserving the field proxy branch.

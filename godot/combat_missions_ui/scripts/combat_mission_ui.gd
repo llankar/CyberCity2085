@@ -413,10 +413,12 @@ func _sync_display() -> void:
 			var dist     := absi(obj_cell.x - apos.x) + absi(obj_cell.y - apos.y)
 			var needed   := int(objective.get("progress_needed", 1))
 			if dist <= int(objective.get("interact_range", 1)):
-				status_line = "[%s] click objective to %s (%d/%d)" % [
-					str(active.get("name", "Agent")),
-					str(objective.get("label", "interact")),
-					objective_progress, needed]
+				var label := str(objective.get("label", "interact"))
+				if not _objective_can_detour() and _objective_under_guard(active):
+					status_line = "%s is contested. Clear nearby hostiles first." % label
+				else:
+					status_line = "[%s] click objective to %s (%d/%d)" % [
+						str(active.get("name", "Agent")), label, objective_progress, needed]
 
 	# Battlefield range highlights
 	if turn_side == "player":
@@ -1117,6 +1119,12 @@ func _interact_with_objective() -> void:
 	var label      := str(objective.get("label",           "Interact"))
 	var needed     := int(objective.get("progress_needed", 1))
 	var action_key := str(objective.get("action_key",      ""))
+	var guarded := _objective_under_guard(active)
+	var can_detour := _objective_can_detour()
+	if guarded and not can_detour:
+		status_line = "%s is contested. Clear nearby hostiles first." % label
+		_sync_display()
+		return
 
 	# Spend 1 AP per interaction tick.
 	_spend_player_ap(active, 1)
@@ -1124,7 +1132,7 @@ func _interact_with_objective() -> void:
 	player_units[active_player_index] = active
 	objective_progress += 1
 	var branch_note := ""
-	if objective_progress == 1 and objective.has("field_proxy_cell") and _terminal_under_guard(active):
+	if can_detour and guarded:
 		objective["progress_needed"] = needed + 1
 		_move_objective_marker(objective["field_proxy_cell"], "Establish Field Proxy")
 		branch_note = "Main access blocked. Reach the field proxy."
@@ -1178,10 +1186,13 @@ func _interact_with_objective() -> void:
 			_log_event(branch_note)
 		_sync_display()
 
-func _terminal_under_guard(actor: Dictionary) -> bool:
-	var terminal: Vector2i = objective["cell"]
+func _objective_can_detour() -> bool:
+	return objective_progress == 0 and objective.has("field_proxy_cell")
+
+func _objective_under_guard(actor: Dictionary) -> bool:
+	var marker: Vector2i = objective["cell"]
 	for enemy in enemy_units:
-		var offset := _cell_position(enemy) - terminal
+		var offset := _cell_position(enemy) - marker
 		if absi(offset.x) + absi(offset.y) <= 1 and _unit_can_see(actor, enemy):
 			return true
 	return false
