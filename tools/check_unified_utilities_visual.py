@@ -221,6 +221,7 @@ def main():
     window.dispatch_events()
     window.flip()
     set_text_size("large")
+    settings._settings.text_size = "large"
     gs.ui_language = "en"
     for name, v in [
         ("settings", settings),
