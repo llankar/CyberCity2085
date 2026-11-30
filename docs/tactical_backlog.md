@@ -1998,3 +1998,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Add and verify impact and cover clips on the experimental Samurai with katana.
 
 - [x] Stage the seven-clip Samurai with separate firing and melee props and the pistol muzzle anchor.
+
+- [ ] Fit Neon Blade and Raider Heavy from neutral or weapon-separated meshes after rejecting direct Samurai transfer.
