@@ -1,6 +1,7 @@
 """Generate one experimental Hunyuan mesh per combat atlas on E:."""
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -67,9 +68,25 @@ def main() -> None:
 
                 painted = target / ("paint_reduced" if args.prepaint_mesh else "paint")
                 report = painted / "result.json"
-                if report.exists() and json.loads(report.read_text(encoding="utf-8")).get("status") == "PASS":
-                    continue
                 mesh = target / ("prepaint/optimized.glb" if args.prepaint_mesh else "mesh.glb")
+                cleaned = target / "prepaint/cleanup_review/clean.glb"
+                if args.prepaint_mesh and cleaned.is_file():
+                    mesh = cleaned
+                if report.exists():
+                    evidence = json.loads(report.read_text(encoding="utf-8"))
+                    texture = painted / "colour.png"
+                    output_mesh = painted / "mesh.glb"
+                    if (
+                        evidence.get("status") == "PASS"
+                        and texture.is_file()
+                        and output_mesh.is_file()
+                        and evidence.get("source_sha256") == hashlib.sha256(mesh.read_bytes()).hexdigest()
+                        and evidence.get("reference_sha256") == hashlib.sha256(reference.read_bytes()).hexdigest()
+                        and evidence.get("glb_sha256") == hashlib.sha256(output_mesh.read_bytes()).hexdigest()
+                    ):
+                        print(f"Reused textured {metadata.stem}", flush=True)
+                        continue
+                    raise RuntimeError(f"Preserve and inspect existing texture result: {report}")
                 paint_environment = (
                     {"CYBERCITY_PAINT_COMPILED_INPAINT": "1"} if args.prepaint_mesh else {}
                 )
