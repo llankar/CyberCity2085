@@ -1922,6 +1922,9 @@ func _resolve_enemy_turn() -> void:
 		if chosen < player_units.size() and int(player_units[chosen].get("hp",0)) > 0:
 			_activate_player_from_portrait(chosen)
 			return
+	if int(_current_active_player().get("hp", 0)) <= 0:
+		_cycle_active_unit()
+		return
 	_sync_display()
 
 func _player_move_budget(unit: Dictionary) -> int:
@@ -2167,11 +2170,18 @@ func _apply_player_sludge() -> void:
 		var sludge: Array = enemy.get("sludge_cell", [])
 		if sludge.size() == 2:
 			cells[Vector2i(int(sludge[0]), int(sludge[1]))] = true
-	for unit in player_units:
+	for index in range(player_units.size()):
+		var unit := player_units[index]
 		if int(unit.get("hp", 0)) > 0 and cells.has(_cell_position(unit)):
 			_apply_hp_damage(unit, 1)
 			unit["ap"] = maxi(0, int(unit.get("ap", 0)) - 1)
 			_log_event("%s: SLUDGE -1 HP / up to -1 AP." % str(unit.get("name", "Agent")))
+			if int(unit.hp) == 0:
+				unit["ap"] = 0
+				var token = _unit_tokens.get("p%d" % index)
+				if is_instance_valid(token):
+					token.play_death()
+				CombatSignals.unit_died.emit(index, false)
 
 
 func _precision_target_valid(enemy: Dictionary, index: int, cell: Vector2i, reach: int) -> bool:

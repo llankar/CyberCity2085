@@ -388,6 +388,9 @@ func run() -> void:
 	mission.player_units[0].position = Vector2i(8, 5)
 	mission._apply_player_sludge()
 	assert(mission.player_units[0].hp == 19 and mission.player_units[0].ap == 3, "The marked tile costs HP and AP on exposure")
+	mission.player_units[0].hp = 1
+	mission._apply_player_sludge()
+	assert(mission.player_units[0].hp == 0 and mission.player_units[0].ap == 0, "Lethal sludge leaves no actions")
 	mission.enemy_units.clear()
 	for action in ["EXTRACT", "RESCUE", "HACK"]:
 		mission.objective = {"needs_marker": true, "action_key": action}

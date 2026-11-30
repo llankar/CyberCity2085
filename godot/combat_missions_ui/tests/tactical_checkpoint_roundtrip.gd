@@ -45,6 +45,8 @@ func run() -> void:
 	scene.player_units[0].status_effects = ["bleed"]
 	var marked_cell: Vector2i = scene._cell_position(scene.player_units[0])
 	scene.enemy_units[0].precision_lock = [0, marked_cell.x, marked_cell.y]
+	scene.enemy_units[0].sludge_aim = [marked_cell.x, marked_cell.y]
+	scene.enemy_units[0].sludge_cell = [origin.x, origin.y]
 	scene.turn_number = 3
 	scene.objective_progress = 1
 	scene.pending_retreat_confirmation = spent_strike
@@ -64,6 +66,9 @@ func run() -> void:
 	var invalid_lock := snapshot.duplicate(true)
 	invalid_lock.state.enemy_units[0].precision_lock = [scene.player_units.size(), marked_cell.x, marked_cell.y]
 	assert(Checkpoint.validate(invalid_lock, scene) == "Invalid precision lock")
+	var invalid_sludge := snapshot.duplicate(true)
+	invalid_sludge.state.enemy_units[0].sludge_cell = [-1, marked_cell.y]
+	assert(Checkpoint.validate(invalid_sludge, scene) == "Invalid sludge cell")
 	var invalid := snapshot.duplicate(true)
 	invalid.state.player_units[0].starver_infected = "true"
 	assert(not Checkpoint.validate(invalid, scene).is_empty())
@@ -106,7 +111,9 @@ func run() -> void:
 	var normalized: Dictionary = JSON.parse_string(JSON.stringify(after))
 	assert(normalized.state == snapshot.state, "All tactical state including AP/postures/objective must roundtrip")
 	assert(normalized.state.enemy_units[0].precision_lock == snapshot.state.enemy_units[0].precision_lock)
-	assert(resumed.player_units[0].hp == snapshot.state.player_units[0].hp, "Loading a lock must not release its shot")
+	for field in ["sludge_aim", "sludge_cell"]:
+		assert(normalized.state.enemy_units[0][field] == snapshot.state.enemy_units[0][field])
+	assert(resumed.player_units[0].hp == snapshot.state.player_units[0].hp, "Loading must not release queued damage")
 	assert(resumed.heavy_strike_used == spent_strike)
 	if resumed.heavy_strike_available:
 		assert(("VTOL Heavy Strike" in resumed.player_units[0].available_actions) != spent_strike)

@@ -102,6 +102,7 @@ def test_resume_preparation_is_read_only_and_new_session_preserves_runtime_state
  lambda s:s['state'].update(pending_retreat_confirmation=True,pending_end_turn_confirmation=True),
  lambda s:s['camera'].update(zoom=float('nan')),lambda s:s['camera'].update(zoom=8),
  lambda s:s['camera'].update(quarter_turns=4),
+ lambda s:s['state'].update(enemy_units=[dict(position=[20, 12], hp=20, max_hp=20, ap=1, sludge_cell=[-1, 4])]),
  lambda s:s['state'].update(enemy_units=[dict(position=[20, 12], hp=20, max_hp=20, ap=1, precision_lock=[2, 3, 4])]),
  lambda s:s['state'].update(enemy_units=[dict(position=[20, 12], hp=20, max_hp=20, ap=1, patrol_sector=4)]),
 ])

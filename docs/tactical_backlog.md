@@ -1661,3 +1661,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - GODOT-PRECISION-LOCK - DONE for the telegraphed attack and movement counterplay. Persistent HUD indicator remains TODO.
 - GODOT-PRECISION-LOCK-HUD - DONE. Visible precision locks persist on the targeted operative portrait while valid.
 - GODOT-MUTANT-SLUDGE - DONE for fixed-cell denial, counterplay and targeting overlay. Rendered verification and sludge checkpoint fixture remain TODO.
+- GODOT-SLUDGE-RECOVERY - DONE. Active and queued sludge survive tactical recovery, and lethal exposure uses the standard death path.
