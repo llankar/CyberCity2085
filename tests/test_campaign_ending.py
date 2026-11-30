@@ -122,7 +122,7 @@ def test_finale_formats_a_stored_reputation_award() -> None:
 
 
 def test_finale_surfaces_tactical_memory_but_ignores_unrelated_history() -> None:
-    remembered = Character("Vera")
+    remembered = Character("Vera", relationships={"Mako": 3})
     remembered.history = [
         "Joined the squad on day 2.",
         "Ghost Order Cache: held on at 2 HP and neutralized a hostile.",
@@ -132,7 +132,8 @@ def test_finale_surfaces_tactical_memory_but_ignores_unrelated_history() -> None
 
     ending = evaluate_campaign_ending(GameState(characters=[remembered, ordinary]))
 
-    assert any("Vera" in line and "held on at 2 HP" in line for line in ending.agent_epilogues)
+    vera_epilogue = next(line for line in ending.agent_epilogues if line.startswith("Vera"))
+    assert "watching Mako's back" in vera_epilogue and "held on at 2 HP" in vera_epilogue
     assert any("Mako survives, carrying" in line for line in ending.agent_epilogues)
 
 

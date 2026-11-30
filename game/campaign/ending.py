@@ -70,18 +70,22 @@ def _agent_epilogue(
         return f"{display_name} was lost to the squad after becoming a Starver."
     if not alive:
         return f"{display_name} lives on in the squad's roll of honour."
+    remembered = tactical_memory_summary(getattr(character, "history", []), limit=110)
     if relationships:
         closest = max(relationships, key=relationships.get)
         if closest in converted_names:
-            return f"{display_name} carries the memory of who {closest} was before the conversion."
-        if closest in fallen_names:
-            return f"{display_name} carries {closest}'s memory into the new city."
-        return f"{display_name} stays in CyberCity, watching {closest}'s back."
+            bond = f"{display_name} carries the memory of who {closest} was before the conversion."
+        elif closest in fallen_names:
+            bond = f"{display_name} carries {closest}'s memory into the new city."
+        else:
+            bond = f"{display_name} stays in CyberCity, watching {closest}'s back."
+        if remembered:
+            return f"{bond} The squad remembers how they {remembered}."
+        return bond
     if reputation:
         return f"{display_name} leaves the war with a reputation as {reputation_label(reputation[-1])}."
     if scars:
         return f"{display_name} survives with scars that make the truth impossible to forget."
-    remembered = tactical_memory_summary(getattr(character, "history", []), limit=110)
     if remembered:
         return f"{display_name} is remembered for how they {remembered}."
     recovery_days = int(getattr(character, "recovery_turns", 0))

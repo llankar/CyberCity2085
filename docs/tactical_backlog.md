@@ -1898,3 +1898,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Carry the Godot tactical defeat reason through to the campaign debrief.
 - [x] Recover one Intel when a surviving squad withdraws with completed reconnaissance scans.
 - [x] Distinguish withdrawal from defeat in agent reactions and retain partial survey progress in the report.
+- [x] Combine squad bonds and tactical memories in the finale for survivors who have both.
