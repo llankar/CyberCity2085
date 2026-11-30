@@ -99,6 +99,7 @@ def _mission_payload(mission: MissionTemplate) -> dict[str, Any]:
             "specialist_weight": profile.specialist_weight,
             "distance_weight": profile.distance_weight,
             "cover_bias": profile.cover_bias,
+            "objective_bias": profile.objective_bias,
         }
         if profile.key in CORPORATE_DOCTRINES:
             payload["tactical_profile"]["command_radius_cells"] = COMMAND_RADIUS / 32

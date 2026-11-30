@@ -149,6 +149,16 @@ func run() -> void:
 	mission._enemy_act(0)
 	assert(mission.enemy_units[0].position == Vector2i(20, 13), "one remaining AP still permits a patrol step")
 	assert(mission.player_units[0].hp == 20, "the lone AP was spent on movement")
+	var previous_objective: Dictionary = mission.objective
+	var patrol_handoff: Dictionary = mission.handoff
+	mission.objective = {"type": "sabotage", "cell": Vector2i(10, 14)}
+	mission.handoff = {"mission": {"tactical_profile": {"objective_bias": 1.2}}}
+	mission.enemy_units.assign([{"hp": 20, "ap": 1, "position": center}])
+	mission._enemy_act(0)
+	assert(mission.enemy_units[0].position == Vector2i(19, 14), "Objective doctrine patrols toward the installation")
+	assert(mission.player_units[0].hp == 20, "The installation does not reveal a hidden player")
+	mission.objective = previous_objective
+	mission.handoff = patrol_handoff
 	mission.enemy_units.assign([{"hp": 20, "ap": 1, "position": center, "enemy_theme": "starver_tide"}])
 	mission._enemy_act(0)
 	assert(mission.enemy_units[0].position == Vector2i(20, 12), "Starver patrol gains one movement-only cell")

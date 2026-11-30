@@ -132,6 +132,7 @@ class GodotCombatBridgeTest(unittest.TestCase):
             "specialist_weight": profile.specialist_weight,
             "distance_weight": profile.distance_weight,
             "cover_bias": profile.cover_bias,
+            "objective_bias": profile.objective_bias,
         })
         mission.enemy_theme = "corp_37"
         corporate = build_godot_combat_payload(state, mission)

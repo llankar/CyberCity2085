@@ -457,7 +457,7 @@ def _objective_pressure_step(enemy: Unit, objective: object | None) -> tuple[int
         "data_theft",
         "extract",
         "civilian_rescue",
-        "recon",
+        "recon_scan",
     }:
         steps = _candidate_steps_toward(enemy, getattr(objective, "position", enemy.position))
         return steps[0] if steps else None

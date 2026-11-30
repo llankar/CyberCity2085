@@ -2072,7 +2072,14 @@ func _enemy_act(enemy_index: int) -> void:
 		# After the initial sweep to the center, keep searching fixed sectors.
 		var patrol_phase := floori(float(maxi(1, turn_number) - 1) / 8.0)
 		var previous_sector := int(enemy.get("patrol_sector", -1))
-		if patrol_phase == 0 and previous_sector < 0:
+		var patrol_profile := _mission_data().get("tactical_profile", {}) as Dictionary
+		if previous_sector < 0 and not objective_completed \
+				and objective.get("type", "") in ["data_theft", "sabotage", "recon_scan"] \
+				and float(patrol_profile.get("objective_bias", 0.0)) >= 1.1:
+			var objective_cell: Vector2i = objective.get("cell", start)
+			if start.distance_squared_to(objective_cell) > 2:
+				route = _battlefield.find_path(start, objective_cell, occupied, true)
+		if route.size() <= 1 and patrol_phase == 0 and previous_sector < 0:
 			route = _battlefield.find_path(start, search_goal, occupied, true)
 		if route.size() <= 1:
 			var offsets := [Vector2i(0, -7), Vector2i(-10, 0), Vector2i(0, 7), Vector2i(10, 0)]
