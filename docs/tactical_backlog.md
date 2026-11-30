@@ -1873,3 +1873,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Review that motion at combat scale, then extend articulation to the other ground vehicles.
 
 - [x] Stage Family Transport with four source-textured wheels using distance-driven Godot playback.
+
+- [x] Stage the Combat Robot's improved painted metal and dedicated sensor texture.
+- [ ] Add mounted-cannon recoil to the individual Combat Robot's existing rig.
