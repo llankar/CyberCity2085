@@ -40,13 +40,26 @@ def test_after_checkpoint_replays_debrief_without_reapplying_result(tmp_path, ou
     original_delta = units[0].character.stress - units[0].character._pre_battle_stress
     original_injuries = list(units[0].character.injuries)
     original_level = units[0].character.stats.level
+    original_hp = units[0].character.stats.max_hp
+    original_points = units[0].character.pending_points
+    original_talent = units[0].character.talent_points
     units[0].character.stats.level += 1
+    units[0].character.stats.recalculate_hp()
+    units[0].character.pending_points += 5
+    units[0].character.talent_points += 1
     units[0].character.stress += 1
     units[0].character.injuries.append("Later injury")
     _, _, replayed_units = resume_return(restored, mission, sid)
     assert replayed_units[0].debrief_stress_delta == original_delta
     assert replayed_units[0].debrief_injuries == original_injuries
     assert replayed_units[0].debrief_level == original_level
+    if outcome == "victory":
+        promoted = replayed_units[0].promotion_character
+        assert (promoted.stats.max_hp, promoted.pending_points, promoted.talent_points) == (
+            original_hp, original_points, original_talent,
+        )
+    else:
+        assert not hasattr(replayed_units[0], "promotion_character")
     assert replayed_units[0].character.stress - replayed_units[0].character._pre_battle_stress == original_delta + 1
     restored.characters.remove(units[0].character)
     _, _, replayed_units = resume_return(restored, mission, sid)

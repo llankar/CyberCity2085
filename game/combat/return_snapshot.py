@@ -36,6 +36,8 @@ def resume_return(state,mission,session_id):
         unit.debrief_injuries = list(row['character'].get('injuries', []))
         unit.debrief_kia = row.get('kia', name not in current)
         unit.debrief_level = row['character']['stats'].get('level', char.stats.level)
+        if unit.debrief_level > row['pre_level']:
+            unit.promotion_character = Character.from_dict(row['character'])
         for key,value in row['metrics'].items():
             if value is not None:setattr(unit,'_'+key,value)
         units.append(unit)

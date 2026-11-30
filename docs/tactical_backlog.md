@@ -1793,3 +1793,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Keep mission injuries and casualty status stable when reopening a resolved debrief.
 
 - [x] Attribute promotion levels to the mission that awarded them when reopening the debrief.
+
+- [x] Keep attributes and available points on replayed promotion cards consistent with the recorded level.
