@@ -138,6 +138,7 @@ class BattleDebriefSummaryTest(unittest.TestCase):
                 role="sniper",
                 portrait_path=None,
                 damage_dealt=18,
+                objective_contribution=1,
                 damage_taken=7,
                 kills=2,
                 stress_delta=12,
@@ -163,6 +164,7 @@ class BattleDebriefSummaryTest(unittest.TestCase):
         self.assertEqual(summary["agent_rows"][0]["kills"], 2)
         self.assertEqual(summary["agent_rows"][0]["nickname"], "Breaker")
         self.assertIn("elite_breaker", summary["agent_rows"][0]["reputation"])
+        self.assertEqual(summary["agent_rows"][0]["objective_contribution"], 1)
         self.assertEqual(
             summary["relationship_changes"],
             ["Relationship: Vera and Rook gained +1 bond after the rescue."],

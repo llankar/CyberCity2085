@@ -109,6 +109,7 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
     for unit in all_player_units:
         if not unit.character:
             continue
+        unit._objective_contribution = int(objective_contributions.get(unit.character.name, 0))
         performance_by_agent[unit.character.name] = {
             "kills": getattr(unit, "_kills", 0),
             "damage_dealt": getattr(unit, "_damage_dealt", 0),
@@ -120,9 +121,7 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
             "saved_civilian": bool(getattr(unit, "_saved_civilian", False)) or bool(
                 civilian_report and civilian_report["rescued"] and objective_contributions.get(unit.character.name, 0)
             ),
-            "objective_contribution": int(
-                objective_contributions.get(unit.character.name, 0)
-            ),
+            "objective_contribution": unit._objective_contribution,
         }
     for unit in all_player_units:
         if unit.character and getattr(unit,"external_metrics",False):

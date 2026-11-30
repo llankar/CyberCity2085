@@ -276,6 +276,8 @@ class ReportDeck(UtilityDeck):
                     if field == "hp_remaining" and agent["max_hp_at_extraction"] is not None:
                         value = f'{value}/{agent["max_hp_at_extraction"]}'
                     details.append(f"{label}  {value}")
+            if agent["objective_contribution"]:
+                details.append(f"Objective actions  {agent['objective_contribution']}")
             details.extend(agent["injuries"])
             details.extend(reputation_label(tag) for tag in agent["reputation"])
             self.document(

@@ -100,6 +100,7 @@ def scenario(tmp_path, fund_reward=0, objective_type="extract", mission_id="unif
 
 @pytest.mark.parametrize("rescued", [0, 1])
 def test_rescue_progress_survives_retreat_and_credits_real_contributors(tmp_path, rescued):
+    from game.combat.return_snapshot import resume_return
     from game.ui.screens.battle_debrief_view import build_battle_debrief_summary
 
     state, mission, session, result = scenario(tmp_path, objective_type="civilian_rescue")
@@ -111,6 +112,8 @@ def test_rescue_progress_survives_retreat_and_credits_real_contributors(tmp_path
     assert build_battle_debrief_summary(state, False, mission, [])["objective_result"] == line
     assert sum(line in event for event in state.event_log) == 1
     assert ("civilian_shield" in state.characters[0].reputation) == bool(rescued)
+    _, _, restored_units = resume_return(state, mission, session["session_id"])
+    assert restored_units[0]._objective_contribution == rescued
     assert resolve_godot_result(state, mission, result, session["session_id"]) is None
     assert sum(line in event for event in state.event_log) == 1
 
