@@ -128,6 +128,7 @@ var active_player_index: int = 0
 var _queued_player_index: int = -1
 var selected_target_index: int = 0
 var enemy_turn_timer  : float = 0.0
+var _enemy_handoff_pending := false
 var enemy_turn_duration: float = 0.9
 var combat_log    : Array[String] = []
 var deploy_rect   : Rect2 = Rect2()
@@ -260,6 +261,9 @@ func _process(delta: float) -> void:
 			_depth_occlusion_clock=0
 			_update_prop_occlusion()
 	if turn_side == "enemy":
+		if _enemy_handoff_pending:
+			_try_finish_enemy_turn()
+			return
 		enemy_turn_timer = maxf(0.0, enemy_turn_timer - delta)
 		if enemy_turn_timer <= 0.0:
 			_resolve_enemy_turn()
@@ -1277,6 +1281,7 @@ func _seed_combat_state() -> void:
 				active_player_index = index
 	selected_target_index = 0
 	enemy_turn_timer    = 0.0
+	_enemy_handoff_pending = false
 	elapsed_time        = 0.0
 	battle_started      = false
 	overwatch_indices   = []
@@ -1931,7 +1936,7 @@ func _end_player_turn() -> void:
 	_sync_display()
 
 func _resolve_enemy_turn() -> void:
-	if turn_side != "enemy": return
+	if turn_side != "enemy" or _enemy_handoff_pending: return
 	for i in range(enemy_units.size()):
 		enemy_units[i].erase("raider_overwatch")
 		enemy_units[i].erase("sludge_cell")
@@ -1965,6 +1970,19 @@ func _resolve_enemy_turn() -> void:
 		if defending and _defense_zone_breached():
 			_end_combat("defeat", "defense_breach")
 			return
+	_enemy_handoff_pending = true
+	_try_finish_enemy_turn()
+
+
+func _try_finish_enemy_turn() -> void:
+	for key in _unit_tokens:
+		if not str(key).begins_with("e"):
+			continue
+		var token = _unit_tokens[key]
+		if is_instance_valid(token) and token.has_method("is_moving") and token.is_moving():
+			return
+	_enemy_handoff_pending = false
+	var defending: bool = objective.get("type", "") == "defend"
 	for index in defend_indices:
 		var defender := player_units[index]
 		defender["defense"] = maxi(0, int(defender.get("defense", 4)) - 3)

@@ -615,7 +615,30 @@ func run() -> void:
 	mission.objective_completed = false
 	sink.outcome = ""
 	assert(not mission._elimination_objective_met())
+	var handoff_tokens: Array = []
+	var arrivals: Array[int] = []
+	for step_count in [1, 3]:
+		var mover = load("res://scripts/unit_visual.gd").new()
+		root.add_child(mover)
+		var route: Array[Vector2] = []
+		for cell in range(1, step_count + 1):
+			route.append(Vector2(cell * 10, 0))
+		mover.move_route(route, {})
+		mover.after_move(func(): arrivals.append(step_count))
+		mission._unit_tokens["e%d" % handoff_tokens.size()] = mover
+		handoff_tokens.append(mover)
 	mission._resolve_enemy_turn()
+	assert(mission.turn_side == "enemy" and mission.turn_number == 3)
+	handoff_tokens[0]._moving.custom_step(0.20)
+	handoff_tokens[1]._moving.custom_step(0.20)
+	mission._try_finish_enemy_turn()
+	assert(arrivals == [1] and mission.turn_side == "enemy")
+	handoff_tokens[1]._moving.custom_step(0.30)
+	mission._try_finish_enemy_turn()
+	assert(arrivals == [1, 3] and mission.turn_side == "player" and mission.turn_number == 4)
+	for slot in handoff_tokens.size():
+		mission._unit_tokens.erase("e%d" % slot)
+		handoff_tokens[slot].free()
 	assert(sink.outcome.is_empty() and mission.objective_progress == 3)
 	mission.turn_side = "enemy"
 	mission._resolve_enemy_turn()

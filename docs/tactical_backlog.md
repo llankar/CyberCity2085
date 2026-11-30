@@ -1966,3 +1966,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] Observe siege quadruped stride and visual arrival during an AI-selected move.
 - [x] Align enemy shot and outcome feedback after movement in move-and-fire sequences.
+
+- [x] Hand off the player phase after all in-flight enemy movement and queued shot callbacks.

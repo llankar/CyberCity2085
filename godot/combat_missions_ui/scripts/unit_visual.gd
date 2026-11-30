@@ -140,10 +140,14 @@ func move_route(points: Array[Vector2], updated_data: Dictionary) -> void:
 
 
 func after_move(action: Callable) -> void:
-	if _moving and _moving.is_running():
+	if is_moving():
 		_moving.tween_callback(action)
 	else:
 		action.call()
+
+
+func is_moving() -> bool:
+	return _moving != null and _moving.is_running()
 
 
 func withdraw_route(points: Array[Vector2], updated_data: Dictionary) -> void:
