@@ -1,12 +1,19 @@
 """Fit the existing authored UAL skeleton to one unarmed neural candidate."""
 from pathlib import Path
+import argparse
 import json
 import math
+import sys
 import bpy
 import bmesh
 from mathutils import Matrix, Vector
 
 LAB = Path('E:/CyberCity2085-3d-lab')
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--source", type=Path, default=LAB / "generated/phase2/paint175/rook_unarmed/painted_material.glb")
+parser.add_argument("--output", type=Path, default=LAB / "generated/phase2/rig175")
+parser.add_argument("--fill-unweighted", action="store_true", help="Trial nearest-joint weights for open meshes")
+args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 bpy.ops.wm.read_factory_settings(use_empty=True)
 with bpy.data.libraries.load(str(LAB/'sources/quaternius_ual_standard/animation_library.blend'), link=False) as (_, loaded):
     loaded.objects = ['Armature']
@@ -17,8 +24,9 @@ for track in source.animation_data.nla_tracks:
 source.animation_data.action = None
 clips = {strip.action.name: strip.action for track in source.animation_data.nla_tracks for strip in track.strips}
 for bone in source.pose.bones:bone.matrix_basis = Matrix.Identity(4)
-folder = LAB/'generated/phase2/rig175'; folder.mkdir(exist_ok=True)
-material_mesh = LAB/'generated/phase2/paint175/rook_unarmed/painted_material.glb'
+folder = args.output
+folder.mkdir(parents=True, exist_ok=True)
+material_mesh = args.source
 assert material_mesh.is_file(), 'Finish colour generation before binding'
 before = set(bpy.data.objects)
 bpy.ops.import_scene.gltf(filepath=str(material_mesh))
@@ -77,7 +85,30 @@ for vertex in body.data.vertices:
         for group,weight in remaining:body.vertex_groups[group].add([vertex.index],weight/total,'REPLACE')
     coat_corrected+=1
 print('UNARMED175_COAT_WEIGHTS',coat_corrected,flush=True)
-unweighted=sum(not vertex.groups for vertex in body.data.vertices)
+filled = 0
+if args.fill_unweighted:
+    deform_bones = [bone for bone in target.data.bones if bone.use_deform]
+    segments = [(bone.name, bone.head_local.copy(), bone.tail_local - bone.head_local)
+                for bone in deform_bones]
+    groups = {bone.name: body.vertex_groups.get(bone.name) or body.vertex_groups.new(name=bone.name)
+              for bone in deform_bones}
+
+    def distance_squared(point, head, axis):
+        fraction = max(0.0, min(1.0, (point - head).dot(axis) / max(axis.length_squared, 1e-9)))
+        return (point - head - axis * fraction).length_squared
+
+    for vertex in body.data.vertices:
+        if any(group.weight > 0 for group in vertex.groups):
+            continue
+        closest = sorted((distance_squared(vertex.co, head, axis), name)
+                         for name, head, axis in segments)[:3]
+        weights = [(1.0 / max(distance, 0.0025), name) for distance, name in closest]
+        total = sum(weight for weight, _ in weights)
+        for weight, name in weights:
+            groups[name].add([vertex.index], weight / total, "REPLACE")
+        filled += 1
+    print("UNARMED175_PROVISIONAL_WEIGHTS", filled, flush=True)
+unweighted=sum(not any(group.weight > 0 for group in vertex.groups) for vertex in body.data.vertices)
 assert unweighted==0, f'Automatic binding left {unweighted} vertices without weights'
 source.hide_render=True
 source_rest={bone.name:bone.matrix_local.copy() for bone in source.data.bones}
@@ -118,6 +149,6 @@ for obj in bpy.context.scene.objects:obj.select_set(obj in [target,body])
 bpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=str(folder/'human.blend'))
 bpy.ops.export_scene.gltf(filepath=str(folder/'human.glb'),export_format='GLB',use_selection=True,
     export_animations=True,export_animation_mode='NLA_TRACKS',export_force_sampling=True,export_frame_range=False)
-(folder/'binding.json').write_text(json.dumps({'vertices':len(body.data.vertices),'unweighted':unweighted,'coat_vertices_corrected':coat_corrected,
+(folder/'binding.json').write_text(json.dumps({'vertices':len(body.data.vertices),'unweighted':unweighted,'provisional_weights':filled,'coat_vertices_corrected':coat_corrected,
     'clips':[action.name for action in baked],'scope':'First automatic binding; deformation/artistic review required'},indent=2))
 print('UNARMED175_BOUND',flush=True)

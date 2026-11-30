@@ -1986,3 +1986,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] Review the Holo Hacker firing pose in the full combat HUD at close zoom.
 - [x] Align the 3D Holo Hacker muzzle flash with the animated pistol.
+
+- [ ] Fit the reconstructed agent_samurai to a pose-matched rig and eliminate boot and torso deformation before staging.
