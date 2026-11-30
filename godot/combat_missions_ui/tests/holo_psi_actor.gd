@@ -7,7 +7,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	if args.size() != 2:
+	if args.size() < 2 or args.size() > 3:
 		quit(2)
 		return
 	OS.set_environment("CYBERCITY_3D_INDIVIDUAL_MODELS", "1")
@@ -19,10 +19,23 @@ func run() -> void:
 	battlefield._actor_root = args[1]
 	battlefield._u_axis = Vector2(400, 140)
 	battlefield._v_axis = Vector2(-280, 98)
+	var actor_uv := Vector2(0.52, 0.62)
+	if args.size() == 3:
+		battlefield._u_axis *= 4.0
+		battlefield._v_axis *= 4.0
+		battlefield.iso_origin = root.get_visible_rect().size * 0.5 - (
+			battlefield._u_axis * actor_uv.x + battlefield._v_axis * actor_uv.y
+		)
+		var visible := {}
+		for row in range(9, 26):
+			for col in range(12, 32):
+				visible[Vector2i(col, row)] = true
+		battlefield.set_fog(visible, visible)
+		battlefield.queue_redraw()
 	var token = load("res://scripts/unit_visual.gd").new()
 	root.add_child(token)
 	token.visual_key = "agent_diverse_08_holo_hacker"
-	token.position = battlefield.iso_origin + (battlefield._u_axis + battlefield._v_axis) * 0.5
+	token.position = battlefield.iso_origin + battlefield._u_axis * actor_uv.x + battlefield._v_axis * actor_uv.y
 
 	var mission = load("res://scripts/combat_mission_ui.gd").new()
 	mission.visual_mode = true
@@ -47,6 +60,18 @@ func run() -> void:
 	passed = passed and player.get_animation("PsiCast").loop_mode == Animation.LOOP_NONE
 	var effects: Array = mission._visual_fx.effects
 	passed = passed and effects.size() == 1 and effects[0].kind == "psi" and effects[0].from == token.position
+	if passed and args.size() == 3:
+		player.seek(0.28, true)
+		player.pause()
+		effects[0].age = 0.28
+		mission._visual_fx.set_process(false)
+		mission._visual_fx.queue_redraw()
+		await process_frame
+		await RenderingServer.frame_post_draw
+		await process_frame
+		await RenderingServer.frame_post_draw
+		passed = root.get_texture().get_image().save_png(args[2]) == OK
+		player.play("PsiCast")
 	player.advance(player.current_animation_length + 0.1)
 	passed = passed and player.current_animation == "Idle"
 	print("HOLO_PSI_EFFECT_AND_CLIP_PASS" if passed else "HOLO_PSI_EFFECT_AND_CLIP_FAIL")
