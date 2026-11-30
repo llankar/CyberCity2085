@@ -242,7 +242,7 @@ class MissionBriefingRenderer(CharacterSheetRenderer):
             (
                 l.duration,
                 "duration",
-                self.tr("days", n=self.mission.duration_days),
+                self.tr("one_day" if self.mission.duration_days == 1 else "days", n=self.mission.duration_days),
                 "clock",
                 CYAN,
             ),

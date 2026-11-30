@@ -110,7 +110,7 @@ def draw_mission(self, r):
             width=width * 0.29,
         )
         self.label(
-            self.tr("days", count=mission.duration_days),
+            self.tr("one_day" if mission.duration_days == 1 else "days", count=mission.duration_days),
             right,
             meta_y,
             13,

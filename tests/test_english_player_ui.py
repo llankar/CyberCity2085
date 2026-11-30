@@ -92,8 +92,15 @@ def test_arcade_and_godot_player_copy_has_no_known_french_leaks():
         assert phrase not in combined, phrase
     world_map = (ROOT / "game/ui/screens/world_map_view.py").read_text(encoding="utf-8")
     assert 'f"RISK {mission.risk_level}' in world_map
-    assert "{mission.duration_days} DAYS" in world_map
+    assert 'duration = f"{days} DAY" + ("S" if days != 1 else "")' in world_map
     assert 'paragraph("HOSTILES // "' in world_map
+
+
+def test_mission_duration_copy_has_singular_and_plural_forms():
+    assert t("squad.one_day", "en", count=1) == "1 day"
+    assert t("squad.days", "en", count=2) == "2 days"
+    assert t("briefing.one_day", "en", n=1) == "1 DAY"
+    assert t("briefing.days", "en", n=2) == "2 DAYS"
 
 
 def test_settings_do_not_expose_engine_internals_to_players():
