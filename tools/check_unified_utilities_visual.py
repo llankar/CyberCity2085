@@ -31,6 +31,9 @@ def main():
     )
     gs, management = fixture()
     gs.ui_language = "fr"
+    lead, partner = gs.characters[:2]
+    lead.relationships[partner.name] = 9
+    lead.history.append("Ghost Order Cache: held on at 2 HP and neutralized a hostile.")
     gs.campaign.ending = evaluate_campaign_ending(gs)
     stats = [
         AgentDebriefStat(
@@ -237,6 +240,19 @@ def main():
     ]:
         show(v)
         draw(v, name + "-large-en")
+    show(ending)
+    epilogues = ending.summary["agent_epilogues"] + [
+        f"Reserve operative {index} survives and carries the squad's story into the new city."
+        for index in range(1, 9)
+    ]
+    with patch.dict(ending.summary, agent_epilogues=epilogues):
+        draw(ending, "ending-memory-first-page")
+        deck = ending._visual_deck
+        pages, _, agent_panel = deck.capacities["agents"]
+        assert pages > 1
+        ending.on_mouse_scroll(*agent_panel.center, 0, -1)
+        draw(ending, "ending-memory-next-page")
+        assert deck.pages["agents"] == 1
     print(
         json.dumps(
             {
