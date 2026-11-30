@@ -5,23 +5,23 @@
   "baseline": "47d593beda195d9dcdb2930a3fd7e7aa24c91fbd",
   "working_branch": "main",
   "active_batch": [
-    "ENGLISH-UI-01",
-    "WINDOWS-CANDIDATE-8BC75C35"
+    "ENGLISH-UI-01"
   ],
   "active_scope": {
     "owner_closed_except_concrete_regressions": ["maps", "illustrations", "animations", "atlases", "calibration", "Combat Visual 2.4/2.5", "Hangar", "Operative Dossier", "general economy", "Arcade/Godot integration"],
     "historical_actions_are_archived": true,
-    "next_action": "Finish the isolated installation of candidate 8bc75c35, verify installed startup and the bundled tactical regressions, then reconcile remaining active gameplay and presentation acceptance against the final Windows delivery."
+    "next_action": "Compare the installed briefing, debrief and finale presentation with the focused English UI contract, then reconcile remaining active gameplay and release acceptance."
   },
   "tasks": [
     {
       "id": "WINDOWS-CANDIDATE-8BC75C35",
       "title": "Verify the consolidated Windows candidate after installation",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "files": ["tools/build_windows.ps1", "installer/CyberCity2085.iss"],
       "tests": ["108 targeted source tests and 13 subtests passed. Frozen launcher smoke and revision-matched bundled Godot fog and zoom checks passed.", "Frozen catalogue: 122 map entries resolve to 92 existing GLB files. Four changed tactical scripts match source by SHA-256. Godot test fixtures and original combat art sheets are absent from the frozen payload."],
       "evidence": ["E:/CyberCity2085-builds/consolidated-8bc75c35.log", "E:/CyberCity2085-builds/verify-8bc75c35"],
-      "remaining": ["Confirm Inno completion, isolated setup, installed launcher smoke and installed tactical checks."]
+      "installed_checks": ["Inno compilation and isolated setup succeeded. Installed launcher startup, save and cyberware round-trips, and bundled Godot startup passed. Installed fog and zoom fixtures passed with empty stderr. SHA-256 recorded for Setup and all data slices."],
+      "remaining": []
     },
     {
       "id": "WINDOWS-RELEASE-ACCEPTANCE",

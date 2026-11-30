@@ -292,3 +292,4 @@ directory must already exist. Each invocation creates a fresh
 `cybercity-build-<id>` directory and prints the verified executable path.
 - Consolidated candidate 1133238a passed isolated silent setup and installed headless smoke on Windows. Evidence and SHA-256 manifest are under E:/CyberCity2085-builds/verify-1133238a.
 - Candidate 1133238a passed the installed native 3D zoom regression with its bundled Godot and revision-matched fixture.
+- Consolidated candidate 8bc75c35 passed isolated setup, installed launcher smoke, and the installed Godot fog and starting zoom fixtures. Setup logs, test output and all installer SHA-256 hashes are under E:/CyberCity2085-builds/verify-8bc75c35.
