@@ -831,6 +831,8 @@ class GameState:
     def load(cls, path: str) -> "GameState":
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
+        if not isinstance(data, dict):
+            raise ValueError("Campaign save must contain a JSON object.")
         gs = cls()
         gs.corp_budget.update(data.get("corp_budget", {}))
         gs.city_budget.update(data.get("city_budget", {}))

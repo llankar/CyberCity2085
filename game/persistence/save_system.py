@@ -37,7 +37,12 @@ class SaveSystem:
     @staticmethod
     def load_game(path: Path | str = DEFAULT_SAVE_PATH) -> tuple[GameState | None, SaveSystemResult]:
         save_path = Path(path)
-        if not save_path.exists():
+        try:
+            game_state = GameState.load(str(save_path))
+        except FileNotFoundError:
             return None, SaveSystemResult(False, f"No save file at {save_path}.")
-        game_state = GameState.load(str(save_path))
+        except OSError:
+            return None, SaveSystemResult(False, f"Campaign save could not be read at {save_path}.")
+        except (AttributeError, KeyError, TypeError, ValueError, OverflowError):
+            return None, SaveSystemResult(False, f"Invalid campaign save at {save_path}.")
         return game_state, SaveSystemResult(True, f"Campaign loaded from {save_path}.")

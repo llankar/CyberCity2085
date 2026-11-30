@@ -1837,3 +1837,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Preserve the campaign progress displayed in each tactical debrief.
 
 - [x] Preserve the previous campaign slot when writing or replacing a save fails.
+
+- [x] Report unreadable or malformed save slots without interrupting HQ.

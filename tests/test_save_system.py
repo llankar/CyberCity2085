@@ -11,6 +11,25 @@ from game.management.spec_ops_assets import ArmorRating, CombatRobot
 
 
 class SaveSystemTests(unittest.TestCase):
+    def test_invalid_campaign_files_return_a_load_failure(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "slot.json"
+            for payload in ("{", "null", '{"campaign": "broken"}'):
+                with self.subTest(payload=payload):
+                    path.write_text(payload, encoding="utf-8")
+                    loaded, result = SaveSystem.load_game(path)
+                    self.assertIsNone(loaded)
+                    self.assertFalse(result.ok)
+                    self.assertIn("Invalid campaign save", result.message)
+                    self.assertEqual(path.read_text(encoding="utf-8"), payload)
+
+    def test_inaccessible_campaign_file_returns_a_load_failure(self):
+        with patch.object(GameState, "load", side_effect=PermissionError):
+            loaded, result = SaveSystem.load_game("slot.json")
+        self.assertIsNone(loaded)
+        self.assertFalse(result.ok)
+        self.assertIn("could not be read", result.message)
+
     def test_failed_slot_replacement_preserves_previous_save(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             path = Path(temp_dir) / "slot.json"
