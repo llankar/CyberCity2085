@@ -1559,7 +1559,7 @@ func _apply_first_aid(target_index: int) -> void:
 			_active_unit_name(), restored, str(patient.get("name", "Agent")),
 			" and stops bleeding" if bleeding else ""]
 		_log_event(status_line)
-		_visual_self_effect("heal")
+		_visual_player_effect("heal", target_index)
 		CombatSignals.audio_event.emit("heal")
 	_sync_display()
 
@@ -3320,13 +3320,18 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 	for shot in range(shots): _visual_fx.burst(kind,a,b,float(shot)*0.12)
 
 func _visual_self_effect(kind: String) -> void:
+	_visual_player_effect(kind, active_player_index)
+
+func _visual_player_effect(kind: String, target_index: int) -> void:
 	if not visual_mode: return
-	var key := "p%d" % active_player_index
-	if _unit_tokens.has(key):
-		var tok = _unit_tokens[key]
-		tok.play_action(kind)
-		if kind != "cover":
-			_visual_fx.burst(kind,tok.position,tok.position)
+	var actor = _unit_tokens.get("p%d" % active_player_index)
+	if actor == null:
+		return
+	var target = _unit_tokens.get("p%d" % target_index)
+	var toward: Vector2 = target.position if target != null and target != actor else Vector2.ZERO
+	actor.play_action(kind, toward)
+	if kind != "cover" and target != null:
+		_visual_fx.burst(kind, target.position, target.position)
 
 func _toggle_visual_interface() -> void:
 	if not battle_started or battle_ended: return
