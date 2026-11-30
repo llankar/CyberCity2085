@@ -190,3 +190,23 @@ def test_completed_objective_releases_the_reserved_breach_visibly():
     order = engine.enemy_intents()[0]
     assert order.action != "BREACH"
     assert "objective_completed" in order.rationale
+
+def test_containment_reserve_takes_one_stationary_shot_at_visible_contact():
+    a, _, reserve = squad()
+    reserve.position = (320, 256)
+    lead = Unit(position=(320, 192), health=30, stats=EnemyStats(max_hp=30),
+                unit_type="enemy", enemy_theme="generic", attack_range=1)
+    objective = BattleObjective("containment", (320, 128), "Hold zone", breach_y=128)
+    a.position = (448, 256)
+    for cover, expected in (([], "SCREEN"), ([CoverNode(12, 8, "high", False)], "HOLD")):
+        lead.position = (320, 192)
+        engine = CombatEngine(CombatState(None, [a], [lead, reserve], objective=objective),
+                              cover_nodes=cover)
+        engine.start_player_turn()
+        intent = next(intent for intent in engine.enemy_intents() if intent.enemy is reserve)
+        assert intent.action == expected
+        with patch("game.combat_system.resolve_attack", side_effect=lambda actor, *_args, **_kw: miss(actor)) as attack:
+            engine.start_enemy_turn()
+        assert attack.call_count == int(expected == "SCREEN")
+        assert reserve.position == (320, 256)
+        assert reserve.action_points == 0

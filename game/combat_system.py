@@ -628,6 +628,11 @@ def run_enemy_ai(
                 enemy.action_points = 0
                 break
             # ── Choose attack type: ranged if enemy has range and target reachable ──
+            if priority == "SCREEN":
+                from game.combat.enemy_orders import containment_contact
+                if not containment_contact(enemy, target, cover_nodes):
+                    enemy.action_points = 0
+                    break
             dist = enemy.distance_to(target)
             can_ranged = (
                 enemy.attack_range > 1
@@ -677,6 +682,9 @@ def run_enemy_ai(
                 suppression_hit = suppression and attack.hit
             else:
                 damage = 0  # out of range — will move below
+
+            if priority == "SCREEN":
+                enemy.action_points = 0
 
             if damage > 0:
                 if on_attack:

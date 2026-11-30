@@ -3,6 +3,7 @@
 from dataclasses import dataclass, replace
 
 from .battlefield import trace_sight_line
+
 from .tactical_identity import EnemyIntent, predict_enemy_intent
 from .command_network import CORPORATE_DOCTRINES, command_link_active, linked_commander
 from .tactical_identity import profile_for_theme, tactical_target_score, _target_name
@@ -11,6 +12,11 @@ from .mutant_control import can_project, reserve_projection
 from .precision_orders import lock_valid, reserve_precision
 from .pack_maneuvers import approach_step, route_step
 
+
+def containment_contact(enemy, target, cover_nodes):
+    reach = 1 if profile_for_theme(enemy.enemy_theme).key == "starver" else enemy.attack_range
+    return (target.health > 0 and enemy.distance_to(target) <= min(15, reach) * 32
+            and trace_sight_line(enemy.position, target.position, cover_nodes).clear)
 
 @dataclass
 class ReservedOrder:
@@ -31,7 +37,7 @@ class EnemyOrders:
         self.orders: dict[int, ReservedOrder] = {}
         self._next_targets: dict[int, object] = {}
 
-    def _stage_defensive_breaches(self, enemies, objective):
+    def _stage_defensive_breaches(self, enemies, objective, allies, cover_nodes):
         """Keep defensive pushes readable instead of rushing the full roster."""
         if objective is None or getattr(objective, "kind", "") not in {"defend", "containment"}:
             return
@@ -57,12 +63,19 @@ class EnemyOrders:
                         rationale="BREACH WAVE: advance one telegraphed cell toward the marked zone",
                     )
                 else:
-                    order.intent = replace(
-                        order.intent, action="HOLD", target=None,
-                        target_name="breach reserve", destination=None, coordinator=None,
-                        rationale="BREACH WAVE: screen the active push; advance when the lane opens",
+                    if order.intent.action == "SCREEN" or order.intent.target_name == "breach reserve":
+                        continue
+                    target = max(
+                        (ally for ally in allies if containment_contact(enemy, ally, cover_nodes)),
+                        key=lambda ally: tactical_target_score(enemy, ally), default=None,
                     )
-                order.target_position = None
+                    order.intent = replace(
+                        order.intent, action="SCREEN" if target is not None else "HOLD", target=target,
+                        target_name=_target_name(target) if target is not None else "breach reserve",
+                        destination=None, coordinator=None,
+                        rationale="BREACH WAVE: hold position and cover the active push",
+                    )
+                order.target_position = order.intent.target.position if order.intent.target is not None else None
             return
         breachers = [enemy for enemy in living_orders
                      if self.orders[id(enemy)].intent.action == "BREACH"
@@ -165,7 +178,7 @@ class EnemyOrders:
             order = self.orders[id(enemy)]
             order.intent = reserve_precision(enemy, order.intent, cover_nodes)
             order.target_position = order.intent.target.position if order.intent.target is not None else None
-        self._stage_defensive_breaches(enemies, objective)
+        self._stage_defensive_breaches(enemies, objective, allies, cover_nodes)
 
     def interrupt(self, enemy, reason, allies, objective, cover_nodes, logs, *, can_enter=None, terrain_profile=None):
         order = self.orders.get(id(enemy))
@@ -176,7 +189,7 @@ class EnemyOrders:
         self.reserve([enemy], allies, objective, cover_nodes, can_enter=can_enter, terrain_profile=terrain_profile)
         replacement = self.orders.get(id(enemy))
         if replacement is not None:
-            if reason in {"status_impaired", "movement_blocked"}:
+            if order.intent.action == "SCREEN" or reason in {"status_impaired", "movement_blocked"}:
                 replacement.intent = replace(replacement.intent, action="HOLD", target=None, target_name="position")
             elif reason == "line_blocked":
                 replacement.intent = replace(replacement.intent, action="HUNT")
