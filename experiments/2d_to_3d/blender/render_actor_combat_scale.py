@@ -36,7 +36,8 @@ def main():
     camera = bpy.context.object
     camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
     camera.data.type = "ORTHO"
-    camera.data.ortho_scale = max(2.4, max(high - low) * 1.4)
+    review_scale = max(2.4, max(high - low) * 1.4)
+    has_melee_prop = any(obj.name.startswith("EquipmentMelee_") for obj in rig.children)
     scene.camera = camera
 
     for location, energy, size in (((2, -4, 5), 900, 4), ((-4, -1, 3), 600, 3), ((1, 3, 4), 800, 3)):
@@ -52,11 +53,14 @@ def main():
     scene.render.film_transparent = True
     scene.render.image_settings.file_format = "PNG"
     for action in actions:
+        camera.data.ortho_scale = review_scale * (1.3 if has_melee_prop and action == "Melee" else 1.0)
         for equipment in rig.children:
             if equipment.name.startswith("EquipmentDrawn_"):
                 equipment.hide_render = action != "Shoot"
             elif equipment.name.startswith("EquipmentHolstered_"):
                 equipment.hide_render = action == "Shoot"
+            elif equipment.name.startswith("EquipmentMelee_"):
+                equipment.hide_render = action != "Melee"
         track = tracks[action]
         strip = track.strips[0]
         # Evaluate the same action slot as the GLB exporter, even when the NLA

@@ -473,6 +473,7 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 	if not players.is_empty():
 		actor.set_meta("drawn_equipment", body.find_children("EquipmentDrawn_*", "Node3D", true, false))
 		actor.set_meta("holstered_equipment", body.find_children("EquipmentHolstered_*", "Node3D", true, false))
+		actor.set_meta("melee_equipment", body.find_children("EquipmentMelee_*", "Node3D", true, false))
 		var player := players[0] as AnimationPlayer
 		actor.set_meta("animation_player", player)
 		for skeleton: Skeleton3D in body.find_children("*", "Skeleton3D", true, false):
@@ -554,6 +555,8 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 					prop.visible = equipment_drawn
 				for prop: Node3D in actor.get_meta("holstered_equipment", []):
 					prop.visible = not equipment_drawn
+				for prop: Node3D in actor.get_meta("melee_equipment", []):
+					prop.visible = action == "melee" and pattern in patterns
 				player.play(clip_name)
 				return
 	if action == "idle" and "wheel_roll" in player.current_animation.to_lower():

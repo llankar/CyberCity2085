@@ -6,7 +6,7 @@ import math
 import sys
 import bpy
 import bmesh
-from mathutils import Matrix, Vector
+from mathutils import Matrix, Quaternion, Vector
 
 LAB = Path('E:/CyberCity2085-3d-lab')
 parser = argparse.ArgumentParser(description=__doc__)
@@ -158,6 +158,11 @@ for label, original in [('Idle','Idle_Loop'),('Walk','Walk_Loop'),('Shoot','Pist
     for frame in range(count+1):
         at=first+(last-first)*frame/count;scene.frame_set(math.floor(at),subframe=at-math.floor(at))
         poses={}
+        progress = frame / count
+        swing = math.sin(math.pi * progress) ** 2
+        strike_rotation = Quaternion((0, 0, 1), math.radians((progress - 0.5) * 95 * swing)) @ Quaternion(
+            (1, 0, 0), math.radians(-72 * swing)
+        )
         for bone in order:
             rest=bone.bone.matrix_local
             rotation = source.pose.bones[bone.name].matrix.to_quaternion()
@@ -170,6 +175,11 @@ for label, original in [('Idle','Idle_Loop'),('Walk','Walk_Loop'),('Shoot','Pist
                 bone.name in ("root", "pelvis") or bone.name.startswith(("thigh_", "calf_", "foot_", "ball_"))
             ):
                 rotation = rest.to_quaternion()
+                location = Vector()
+            if args.samurai_fit and label == "Melee" and (
+                bone.name == "upperarm_r" or any(parent.name == "upperarm_r" for parent in bone.parent_recursive)
+            ):
+                rotation = strike_rotation @ rest.to_quaternion()
                 location = Vector()
             desired=rotation.to_matrix().to_4x4()
             if bone.parent:

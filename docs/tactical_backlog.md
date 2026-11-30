@@ -1991,3 +1991,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] Fit the reconstructed Samurai lower-body joints and retain planted feet in stationary clip trials.
 - [ ] Correct Samurai upper-body melee and add visible drawn equipment before staging.
+
+- [x] Author a clear Samurai right-arm sweep and draw the fitted katana only during melee.
+- [ ] Complete Samurai ranged equipment, hit and cover before release staging.
