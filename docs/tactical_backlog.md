@@ -1994,3 +1994,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] Author a clear Samurai right-arm sweep and draw the fitted katana only during melee.
 - [ ] Complete Samurai ranged equipment, hit and cover before release staging.
+
+- [x] Add and verify impact and cover clips on the experimental Samurai with katana.

@@ -148,7 +148,10 @@ source.hide_render=True
 source_rest={bone.name:bone.matrix_local.copy() for bone in source.data.bones}
 order=sorted(target.pose.bones,key=lambda bone:len(bone.parent_recursive))
 baked=[]; scene=bpy.context.scene;scene.render.fps=24
-for label, original in [('Idle','Idle_Loop'),('Walk','Walk_Loop'),('Shoot','Pistol_Shoot'),('Melee','Punch_Cross'),('Death','Death01')]:
+clip_sources = [('Idle','Idle_Loop'),('Walk','Walk_Loop'),('Shoot','Pistol_Shoot'),('Melee','Punch_Cross'),('Death','Death01')]
+if args.samurai_fit:
+    clip_sources.extend([("Hit", "Hit_Chest"), ("CoverStudy", "Crouch_Idle_Loop")])
+for label, original in clip_sources:
     action=clips[original];source.animation_data.action=action
     if action.slots:source.animation_data.action_slot=action.slots[0]
     first,last=action.frame_range;count=max(1,round(last-first))
@@ -171,7 +174,7 @@ for label, original in [('Idle','Idle_Loop'),('Walk','Walk_Loop'),('Shoot','Pist
                 # reconstructed wide stance is not collapsed into the UAL bind.
                 rotation = rotation @ source_rest[bone.name].to_quaternion().inverted() @ rest.to_quaternion()
             location = source.pose.bones[bone.name].location
-            if args.samurai_fit and label in ("Idle", "Shoot", "Melee") and (
+            if args.samurai_fit and label in ("Idle", "Shoot", "Melee", "Hit") and (
                 bone.name in ("root", "pelvis") or bone.name.startswith(("thigh_", "calf_", "foot_", "ball_"))
             ):
                 rotation = rest.to_quaternion()
