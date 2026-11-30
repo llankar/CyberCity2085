@@ -4098,3 +4098,8 @@ Le nombre de tâches DONE et les critères ouverts sont calculés dans [le bilan
 | Windows | Installateur de production et huit empreintes disponibles. Exécution de l'installation isolée sur contenu équivalent, lancement, sauvegarde et ressources ciblées vérifiés. Les raccourcis et la désinstallation de production n'ont pas fait l'objet d'un test indépendant. |
 
 Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de cartes 3D et 21 modèles d'acteurs sélectionnés. Les tests isolés ne revalident pas le chargement natif ou le rendu artistique de la totalité du catalogue, déjà hors périmètre actif. Aucun test de campagne complète ni nouvelle validation artistique globale. Aucune action obligatoire restante dans le périmètre actif.
+
+## Catalogue 3D complet et finition du combat — IN_PROGRESS
+
+- 3D-CATALOGUE-BASELINE - DONE for static inventory. Compared exact map IDs: 122/122 resolve to an existing GLB, with 30 pairs sharing a file and 92 unique GLBs. E: has 233 individual actor GLBs with embedded image entries, 23 with animation entries. Before this batch the package selected 17 individual files plus four fallbacks. Inventory by ID: E:/CyberCity2085-3d-lab/catalogue-production-inventory.json. Counts establish file and metadata coverage, not native or artistic acceptance.
+- 3D-ROTORCRAFT-RELEASE - IN_PROGRESS. Added five existing rotorcraft with prior native rotor playback evidence to portable_catalogue.py. Preflight found 22 individual exports plus four fallbacks; 15 GLB tests passed. The gunship remains pending because its map role can be a grounded wreck. Next: verify production model selection and rotor behavior as a group, then investigate map pairs and remaining animated actors.

@@ -16,6 +16,11 @@ ACTOR_EXPORTS = {
 RELEASE_ACTOR_IDS = (
     "robot_combat", "robot_support", "power_armor", "power_armor_heavy",
     "enemy_corp_37_power_armor_heavy", "enemy_corp_samurai_power_armor_heavy",
+    "vehicle_aerial_civil_01_vtol_air_taxi",
+    "vehicle_aerial_civil_02_vtol_medevac",
+    "vehicle_aerial_civil_03_vtol_cargo_lifter",
+    "vehicle_aerial_civil_04_vtol_news_drone_van",
+    "vehicle_aerial_military_07_armored_recon_flyer",
     "vehicle_aerial_civil_07_courier_quadcopter",
     "vehicle_terrestrial_civil_07_cargo_hauler", "vehicle_terrestrial_civil_08_family_transport",
     *(f"enemy_{faction}_robot_{role}"
