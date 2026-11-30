@@ -79,6 +79,15 @@ def bind_samurai_right_arm(rig):
                 group.remove(island)
             forearm.add(island, 1.0, "REPLACE")
             matched.add("wrist")
+        elif (
+            1.70 < bottom < 1.96 and 2.06 < top < 2.13
+            and 800 < len(island) < 1800 and all(point.x < -0.25 for point in points)
+        ):
+            # This upper plate is part of the torso shell, above the arm hinge.
+            for group in body.vertex_groups:
+                group.remove(island)
+            chest.add(island, 1.0, "REPLACE")
+            matched.add("pauldron")
         elif 1.0 < bottom < 1.05 and 2.0 < top < 2.12 and len(island) > 5000:
             for group in body.vertex_groups:
                 group.remove(island)
@@ -91,8 +100,8 @@ def bind_samurai_right_arm(rig):
                     if weight > 0.0:
                         group.add([index], weight, "REPLACE")
             matched.add("sleeve")
-    if matched != {"wrist", "sleeve"}:
-        raise ValueError("Expected Samurai wrist and right sleeve islands")
+    if matched != {"wrist", "sleeve", "pauldron"}:
+        raise ValueError("Expected Samurai wrist, right sleeve and pauldron islands")
 
 
 def clamp(value):

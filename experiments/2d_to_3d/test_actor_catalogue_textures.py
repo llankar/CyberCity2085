@@ -74,7 +74,7 @@ def test_playable_armor_fire_has_a_right_arm_channel(model_id):
     )
 
 def test_samurai_heavy_armor_uses_individual_skinned_animations():
-    path = Path("E:/CyberCity2085-3d-lab/outputs/samurai-heavy-arm-fit/robot_actions.glb")
+    path = Path("E:/CyberCity2085-3d-lab/outputs/samurai-heavy-shoulder-fit/robot_actions.glb")
     if not path.is_file():
         pytest.skip("Samurai heavy armor export is not installed")
     with path.open("rb") as stream:
