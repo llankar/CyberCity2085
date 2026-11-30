@@ -2967,7 +2967,10 @@ func _update_visual_context() -> void:
 		var radius := int(_ACTION_DEFS[selected_action].get("aoe_radius", 2))
 		_hud.target_info["chance_label"] = "AREA IMPACT // RADIUS %d" % radius
 	else:
-		_hud.target_info["chance_label"] = "SHOT: %d %%" % int(chance) if los else "OBSTACLE: SIGHT BLOCKED"
+		var shot_label := "SHOT: %d %%" % int(chance)
+		if _cover_hit_penalty(active, target, atype) > 0:
+			shot_label += " / LOW COVER"
+		_hud.target_info["chance_label"] = shot_label if los else "OBSTACLE: SIGHT BLOCKED"
 
 func _visual_cell_hovered(cell: Vector2i) -> void:
 	if cell.x < 0 or cell.y < 0 or cell.x >= GRID_COLS or cell.y >= GRID_ROWS:
