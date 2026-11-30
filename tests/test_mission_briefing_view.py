@@ -196,3 +196,18 @@ class MissionBriefingLaunchTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+def test_briefing_explains_only_the_authored_field_proxy_route():
+    from game.ui.components.briefing_content import briefing_lines
+
+    state = GameState()
+    mission = _mission()
+    for kind in ("data_theft", "data_with_detour"):
+        mission.objective_type = kind
+        facts = build_mission_briefing_facts(state, mission)
+        lines = briefing_lines(state, mission, facts)["objective"]
+        assert lines[0] == mission.objective_text
+        if kind == "data_with_detour":
+            assert "field proxy" in lines[1] and "1 AP" in lines[1]
+        else:
+            assert len(lines) == 1

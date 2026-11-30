@@ -49,8 +49,14 @@ def briefing_lines(gs, mission, facts):
             + ": "
             + ", ".join(mission_tag_label(tag) for tag in mission.tags)
         )
+    objective = [mission.objective_text]
+    if mission.objective_type == "data_with_detour":
+        objective.append(
+            "In Godot combat, a contested terminal can reroute the download through a field proxy. "
+            "Starting the reroute costs 1 AP and adds one objective step."
+        )
     return {
-        "objective": [mission.objective_text],
+        "objective": objective,
         "complications": facts["complications"] or [tr("none_complications")],
         "impact": impact,
         "success": [consequence_text(c) for c in mission.success_consequences]
