@@ -53,9 +53,9 @@ class TitleView(arcade.View):
         from game.persistence.save_system import SAVE_SLOT_COUNT
 
         paths = [SaveSystem.slot_path(i) for i in range(1, SAVE_SLOT_COUNT + 1)]
-        from game.combat.checkpoints import latest_combat_checkpoint
-        recovery=latest_combat_checkpoint()
-        if recovery is not None:paths.append(recovery)
+        from game.combat.checkpoints import iter_combat_checkpoints
+
+        paths.extend(iter_combat_checkpoints())
         existing = []
         for path in paths:
             try:

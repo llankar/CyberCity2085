@@ -77,7 +77,7 @@ class TitleScreenUITest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder, patch(
             "game.persistence.SaveSystem.slot_path",
             side_effect=lambda i: Path(folder) / f"slot_{i}.json",
-        ), patch("game.combat.checkpoints.latest_combat_checkpoint", return_value=None):
+        ), patch("game.combat.checkpoints.iter_combat_checkpoints", return_value=()):
             p = Path(folder)
             (p / "slot_1.json").write_text("{}")
             (p / "slot_4.json").write_text("{}")

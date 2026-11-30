@@ -23,6 +23,29 @@ def test_before_checkpoint_recovers_pending_mission(tmp_path):
     assert latest_combat_checkpoint(path.parent.parent) == path
 
 
+def test_continue_skips_newer_checkpoint_with_unreadable_campaign_data(tmp_path):
+    from game.combat.checkpoints import iter_combat_checkpoints
+    from game.ui.screens.title_screen import TitleView
+
+    state, mission, session, result = scenario(tmp_path)
+    sid = session["session_id"]
+    resolve_godot_result(state, mission, result, sid)
+    paths = state.combat_sessions[sid]["checkpoints"]
+    after = Path(paths["after"])
+    invalid = json.loads(after.read_text(encoding="utf-8"))
+    invalid["campaign"] = "broken"
+    after.write_text(json.dumps(invalid), encoding="utf-8")
+    candidates = list(iter_combat_checkpoints(after.parent.parent))
+    assert candidates == [after, Path(paths["before"])]
+    title = Mock(
+        _continue_available=True, _continue_path=after, _continue_candidates=candidates,
+    )
+    TitleView._activate(title, "continue")
+    restored = title._go_management.call_args.args[0]
+    assert restored.combat_sessions[sid]["status"] == "pending"
+    assert "Loaded campaign_before.json" in restored.event_log[-1]
+
+
 @pytest.mark.parametrize('outcome', ['victory', 'defeat', 'retreat'])
 def test_after_checkpoint_replays_debrief_without_reapplying_result(tmp_path, outcome):
     state, mission, session, result = scenario(tmp_path)

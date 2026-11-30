@@ -38,7 +38,7 @@ def checkpoint_info(path):
     return marker,record
 
 
-def latest_combat_checkpoint(directory=Path('runtime/godot_combat/sessions')):
+def iter_combat_checkpoints(directory=Path('runtime/godot_combat/sessions')):
     candidates=[]
     for name in ['campaign_before.json','campaign_after.json']:
         for path in Path(directory).glob('*/'+name):
@@ -46,9 +46,12 @@ def latest_combat_checkpoint(directory=Path('runtime/godot_combat/sessions')):
             except OSError:pass
     for _,path in sorted(candidates,key=lambda x:x[0],reverse=True):
         try:checkpoint_info(path)
-        except (OSError,ValueError,KeyError,TypeError):continue
-        return path
-    return None
+        except (OSError,ValueError,KeyError,TypeError,AttributeError):continue
+        yield path
+
+
+def latest_combat_checkpoint(directory=Path('runtime/godot_combat/sessions')):
+    return next(iter_combat_checkpoints(directory), None)
 
 
 def load_combat_checkpoint(path):
