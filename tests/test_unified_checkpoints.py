@@ -176,11 +176,22 @@ def test_corrupt_latest_file_does_not_hide_previous_valid_checkpoint(tmp_path):
 
 
 def test_stored_result_tampering_is_not_presented_as_valid_debrief(tmp_path):
+    from game.ui.screens.combat_recovery import show_loaded_campaign_return
+
     state, mission, session, result = scenario(tmp_path)
     resolve_godot_result(state, mission, result, session['session_id'])
     state.combat_sessions[session['session_id']]['confirmed_result']['agents'][0]['hp'] = 6
     with pytest.raises(ValueError, match='digest'):
         resume_return(state, mission, session['session_id'])
+    funds = state.available_funds
+    window = Mock()
+    assert show_loaded_campaign_return(window, state) is False
+    window.show_view.assert_not_called()
+    assert state.available_funds == funds
+    record = state.combat_sessions[session["session_id"]]
+    assert record["status"] == "applied"
+    assert record["ui_status"] == "complete"
+    assert "Combat debrief unavailable" in state.event_log[-1]
 
 
 def test_readiness_rejects_other_session_and_corrupt_status(tmp_path):

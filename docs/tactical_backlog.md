@@ -1845,3 +1845,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Fall back to an older eligible combat checkpoint when the newest one cannot load.
 
 - [x] Defer combat checkpoint validation until Continue is activated.
+
+- [x] Preserve access to an applied campaign when its stored debrief is unreadable.
