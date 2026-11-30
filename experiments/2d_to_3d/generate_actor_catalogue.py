@@ -33,9 +33,14 @@ def main() -> None:
     parser.add_argument("project", type=Path)
     parser.add_argument("--limit", type=int)
     parser.add_argument("--representatives", action="store_true")
+    parser.add_argument("--actor", help="Run only the atlas with this ID")
     parser.add_argument("--paint", action="store_true", help="Texture existing meshes with local Paint weights")
     parser.add_argument("--prepaint-mesh", action="store_true", help="Use the Blender-reduced prepaint/optimized.glb")
     args = parser.parse_args()
+    if args.actor and args.representatives:
+        parser.error("--actor and --representatives are mutually exclusive")
+    if args.prepaint_mesh and not args.paint:
+        parser.error("--prepaint-mesh requires --paint")
     lab = Path(os.environ["LAB"]).resolve()
     if lab != Path("/mnt/e/CyberCity2085-3d-lab"):
         raise ValueError("Actor generation must use the lab on E:")
@@ -43,6 +48,8 @@ def main() -> None:
     output = lab / "generated/actor_catalogue"
     references.mkdir(parents=True, exist_ok=True)
     atlases = sorted((args.project / "assets/combat_visual/animations").glob("*.json"))
+    if args.actor:
+        atlases = [path for path in atlases if path.stem == args.actor]
     if not atlases:
         raise ValueError("No combat atlases found")
     if args.representatives:
@@ -58,7 +65,7 @@ def main() -> None:
             if args.paint:
                 from run_hunyuan_paint168 import main as paint
 
-                painted = target / "paint"
+                painted = target / ("paint_reduced" if args.prepaint_mesh else "paint")
                 report = painted / "result.json"
                 if report.exists() and json.loads(report.read_text(encoding="utf-8")).get("status") == "PASS":
                     continue
