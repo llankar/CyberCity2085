@@ -1681,3 +1681,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-FOLLOWUP-OBJECTIVE-HUD - Show the current marker instruction after objective progress.
 - [x] GODOT-OBJECTIVE-RESULT-BOUNDS - Validate known objective totals and retain compatibility with legacy results.
 - [x] GODOT-OBJECTIVE-REACH - Align the default objective interaction range with Arcade.
+- [x] WINDOWS-NATIVE-EXTRACTION-RETURN - Complete a real witness extraction through Godot and verify campaign return.

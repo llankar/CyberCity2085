@@ -66,6 +66,7 @@ def main(argv=None):
     parser.add_argument("--crash-recovery", action="store_true")
     parser.add_argument("--resume-debrief", action="store_true")
     parser.add_argument("--real-mission", action="store_true", help="Play the authored objective to victory instead of forcing an outcome")
+    parser.add_argument("--objective", choices=["data_theft", "safe_extraction"], default="data_theft")
     parser.add_argument("--window-hold-seconds", type=float, default=0.0, help="Keep the native combat window idle for manual lifecycle QA")
     parser.add_argument("--resize-check", action="store_true", help="Resize the tactical window from inside Godot")
     parser.add_argument("--overlay-check", action="store_true", help="Check the Win32 client rectangles after handoff")
@@ -99,7 +100,8 @@ def main(argv=None):
             case=output/outcome;case.mkdir(exist_ok=True)
             with tempfile.TemporaryDirectory(prefix='cybercity-unified-') as tmp:
                 sandbox=Path(tmp);_link_directory(sandbox/'assets',root/'assets');_link_directory(sandbox/'godot',root/'godot');os.chdir(sandbox)
-                mission=MissionTemplate(id='unified_'+outcome,title='Unified '+outcome,objective_text='Retrieve the cache',target_faction='Corp 37',district='Chrome',district_pressure={},starting_enemy_count=3,risk_level=2,objective_type='data_theft')
+                objective_text = "Secure the witness and reach extraction" if args.objective == "safe_extraction" else "Retrieve the cache"
+                mission=MissionTemplate(id='unified_'+outcome,title='Unified '+outcome,objective_text=objective_text,target_faction='Corp 37',district='Chrome',district_pressure={},starting_enemy_count=3,risk_level=2,objective_type=args.objective)
                 names = ['Vera', 'Rook', 'Oracle', 'Mantis'] if args.real_mission else ['Vera']
                 state=GameState(characters=[Character(name) for name in names],selected_agent_names=names,mission_templates=[mission])
                 state.mission_board_generated_day=state.calendar.current_day;state.mission_board_version=2

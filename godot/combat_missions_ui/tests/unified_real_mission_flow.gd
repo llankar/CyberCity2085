@@ -19,7 +19,7 @@ func _advance_objective(scene) -> bool:
 		return false
 	var objective_cell: Vector2i = scene.objective.get("cell", Vector2i.ZERO)
 	var position: Vector2i = scene._cell_position(active)
-	var interact_range := int(scene.objective.get("interact_range", 2))
+	var interact_range := int(scene.objective.get("interact_range", 1))
 	var ap := int(active.get("ap", 0))
 	if ap <= 0:
 		return false
@@ -31,7 +31,7 @@ func _advance_objective(scene) -> bool:
 
 
 func _move_toward(scene, position: Vector2i, target: Vector2i, ap: int) -> bool:
-	var route: Array[Vector2i] = scene._battlefield.find_path(position, target)
+	var route: Array[Vector2i] = scene._battlefield.find_path(position, target, scene._player_known_occupied_cells(), true)
 	if route.size() <= 1:
 		return false
 	var destination_index := mini(route.size() - 1, ap)
@@ -41,7 +41,7 @@ func _move_toward(scene, position: Vector2i, target: Vector2i, ap: int) -> bool:
 		if destination in scene._battlefield.move_range_cells \
 				and not scene._is_cell_occupied(destination, scene.active_player_index, -1):
 			scene._move_active_unit_to(destination)
-			return true
+			return scene._cell_position(scene._current_active_player()) != position
 		destination_index -= 1
 	return false
 
@@ -153,6 +153,14 @@ func run() -> void:
 		var progressed := false
 		if expected_outcome == "victory":
 			progressed = _advance_objective(scene)
+			if not progressed:
+				for index in range(scene.player_units.size()):
+					if index == scene.active_player_index or int(scene.player_units[index].get("hp", 0)) <= 0:
+						continue
+					scene._on_unit_clicked(index, false)
+					if _advance_objective(scene):
+						progressed = true
+						break
 		elif expected_outcome == "defeat":
 			progressed = _approach_hostiles(scene)
 		if progressed:
@@ -161,7 +169,9 @@ func run() -> void:
 			scene._end_player_turn()
 		await process_frame
 
-	assert(scene.battle_ended, "real objective loop did not reach a terminal outcome")
+	assert(scene.battle_ended, "real objective loop did not reach a terminal outcome: actions=%d progress=%d marker=%s squad=%s status=%s" % [
+		actions, scene.objective_progress, scene.objective.get("cell"), scene.player_units.map(
+			func(unit: Dictionary): return [unit.get("position"), unit.get("hp")]), scene.status_line])
 	assert(scene._results._outcome == expected_outcome, "mission produced the wrong terminal outcome")
 	if expected_outcome == "victory":
 		assert(scene.objective_completed, "mission ended without completing its authored objective")
