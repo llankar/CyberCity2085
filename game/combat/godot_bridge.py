@@ -175,7 +175,7 @@ def _map_payload(mission: MissionTemplate) -> dict[str, Any]:
 
 def _agent_payload(character, deployment_bonuses: dict[str, int] | None = None) -> dict[str, Any]:
     from .agent_moments import last_stand_dialogue
-    from game.combat_actions import character_can_use_psi
+    from game.combat_actions import character_can_first_aid, character_can_use_psi
     from game.agents.cyberware import combat_bonuses, humanity_remaining
 
     deployment_bonuses = deployment_bonuses or {}
@@ -205,6 +205,8 @@ def _agent_payload(character, deployment_bonuses: dict[str, int] | None = None) 
     actions = character.loadout.combat_actions()
     if character_can_use_psi(character) and "Mind Spike" not in actions:
         actions.append("Mind Spike")
+    if character_can_first_aid(character):
+        actions.append("First Aid")
     return {
         "name": character.name,
         "role": character.role,

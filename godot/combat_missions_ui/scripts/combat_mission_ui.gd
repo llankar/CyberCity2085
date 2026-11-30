@@ -49,6 +49,7 @@ const _ACTION_DEFS: Dictionary = {
 	"Servo Punch":   {"type": "MELEE",    "range": 1, "damage": 9, "heal": 0, "ap": 1},
 	"Mind Spike":    {"type": "PSI",      "range": 12,"damage": 7, "heal": 0, "ap": 1},
 	"Psi Focus":     {"type": "PSI_HEAL", "range": 0, "damage": 0, "heal": 0, "ap": 1, "stress_relief": 25},
+	"First Aid":    {"type": "ALLY_AID", "range": 1, "damage": 0, "heal": 2, "ap": 1},
 	"Trauma Patch":  {"type": "HEAL",     "range": 0, "damage": 0, "heal": 12,"ap": 1},
 	"Med Kit Pro":   {"type": "HEAL",     "range": 0, "damage": 0, "heal": 16,"ap": 1},
 	"Nano-Repair Kit": {"type": "HEAL",   "range": 0, "damage": 0, "heal": 18,"ap": 1},
@@ -1101,7 +1102,9 @@ func _on_unit_clicked(unit_id: int, is_enemy: bool) -> void:
 			if unit_id >= 0 and unit_id < enemy_units.size():
 				_apply_missile_salvo(_cell_position(enemy_units[unit_id]))
 	else:
-		if unit_id >= 0 and unit_id < player_units.size() \
+		if _action_type(selected_action) == "ALLY_AID":
+			_apply_first_aid(unit_id)
+		elif unit_id >= 0 and unit_id < player_units.size() \
 				and int(player_units[unit_id].get("hp", 0)) > 0:
 			_activate_player_from_portrait(unit_id)
 
@@ -1469,7 +1472,7 @@ func _execute_action(action_name: String) -> void:
 	selected_action = action_name
 	pending_end_turn_confirmation = false
 	pending_retreat_confirmation = false
-	status_line = "%s: select a target in range." % action_name if atype in ["FIRE","MELEE","PSI","FIRE_AOE"] else "%s selected." % action_name
+	status_line = "%s: select a target in range." % action_name if atype in ["FIRE","MELEE","PSI","FIRE_AOE","ALLY_AID"] else "%s selected." % action_name
 	_sync_display()
 
 func _apply_psi_pulse() -> void:
@@ -1516,6 +1519,37 @@ func _apply_psi_focus() -> void:
 	_sync_display()
 	if int(active.get("ap", 0)) == 0:
 		_auto_advance_unit()
+
+func _apply_first_aid(target_index: int) -> void:
+	var actor := _current_active_player()
+	if int(actor.get("hp", 0)) <= 0 or "First Aid" not in actor.get("available_actions", []):
+		return
+	if target_index < 0 or target_index >= player_units.size():
+		return
+	var patient := player_units[target_index]
+	var offset := _cell_position(actor) - _cell_position(patient)
+	var cost := _action_ap_cost("First Aid")
+	var statuses: Array = patient.get("status_effects", [])
+	var before := int(patient.get("hp", 0))
+	var restored := mini(int(_ACTION_DEFS["First Aid"]["heal"]), maxi(0, int(patient.get("max_hp", before)) - before))
+	var bleeding := "bleeding" in statuses
+	if before <= 0 or absi(offset.x) + absi(offset.y) > _action_range("First Aid"):
+		status_line = "First Aid needs a living ally within one tile."
+	elif int(actor.get("ap", 0)) < cost:
+		status_line = "First Aid requires %d AP." % cost
+	elif restored == 0 and not bleeding:
+		status_line = "This ally does not need First Aid."
+	else:
+		_spend_player_ap(actor, cost)
+		patient["hp"] = before + restored
+		statuses.erase("bleeding")
+		status_line = "%s restores %d HP to %s%s." % [
+			_active_unit_name(), restored, str(patient.get("name", "Agent")),
+			" and stops bleeding" if bleeding else ""]
+		_log_event(status_line)
+		_visual_self_effect("heal")
+		CombatSignals.audio_event.emit("heal")
+	_sync_display()
 
 func _apply_medical_utility(action_name: String) -> void:
 	var active := _current_active_player()
@@ -3035,6 +3069,7 @@ func _draw_text(text: String, pos: Vector2, font_size: int, color: Color) -> voi
 func _configure_visual_hud() -> void:
 	_hud.supported_actions = _ACTION_DEFS.keys()
 	_hud.action_tooltips = {
+		"First Aid": "1 AP. Restore up to 2 HP and stop bleeding on yourself or an adjacent ally.",
 		"Defend": "%d AP ? Gain 3 defense until the next player turn or until you move." % _action_ap_cost("Defend"),
 		"Overwatch": "%d AP · Fire once if a moving hostile ends its move in sight and weapon range." % _action_ap_cost("Overwatch"),
 		"Psi Focus": "%d AP · Relieve up to %d stress per living, standing squad member." % [

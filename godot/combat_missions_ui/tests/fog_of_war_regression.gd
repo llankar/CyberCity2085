@@ -597,6 +597,8 @@ func run() -> void:
 	assert(mission.player_units[0].ap == 2 and mission.player_units[2].stress == 0)
 	assert(mission.player_units[1].stress == 35 and "8 stress" in mission.status_line)
 	var guard_actor: Dictionary = mission.player_units[0]
+	var was_ended: bool = mission.battle_ended
+	mission.battle_ended = false
 	var was_started: bool = mission.battle_started
 	var old_side: String = mission.turn_side
 	mission.battle_started = true
@@ -609,6 +611,19 @@ func run() -> void:
 	assert(guard_actor.ap == 0 and guard_actor.defense == 4 and 0 not in mission.defend_indices)
 	mission._execute_action("Defend")
 	assert(guard_actor.defense == 4 and mission.status_line == "Defend requires 1 AP.")
+	guard_actor.merge({"position": Vector2i(4, 4), "ap": 2, "available_actions": ["First Aid"]}, true)
+	var wounded := {"hp": 8, "max_hp": 10, "position": Vector2i(6, 4), "status_effects": ["bleeding"]}
+	mission.player_units[2] = wounded
+	mission._execute_action("First Aid")
+	mission._on_unit_clicked(2, false)
+	assert(wounded.hp == 8 and guard_actor.ap == 2)
+	wounded["position"] = Vector2i(5, 4)
+	mission._on_unit_clicked(2, false)
+	assert(wounded.hp == 10 and guard_actor.ap == 1 and wounded.status_effects.is_empty())
+	mission._on_unit_clicked(2, false)
+	assert(guard_actor.ap == 1)
+	mission.selected_action = "MOVE"
+	mission.battle_ended = was_ended
 	mission.battle_started = was_started
 	mission.turn_side = old_side
 	var psi_target := {"defense": 5}

@@ -93,9 +93,10 @@ def character_can_use_psi(character) -> bool:
 
 def unit_can_first_aid(unit: Unit) -> bool:
     """Return whether an agent carries medical gear or has medic training."""
-    if not unit.character:
-        return False
-    character = unit.character
+    return unit.character is not None and character_can_first_aid(unit.character)
+
+
+def character_can_first_aid(character) -> bool:
     loadout = character.loadout
     skill_markers = {
         character.role.lower(),

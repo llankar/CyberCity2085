@@ -388,7 +388,7 @@ func _ensure_action_buttons(actions: Array[String]) -> void:
 		elif "defend" in name_lower: key = "defend"
 		elif "psi" in name_lower: key = "psi"
 		elif "slash" in name_lower or "blade" in name_lower or "punch" in name_lower: key = "melee"
-		elif "patch" in name_lower: key = "heal"
+		elif "patch" in name_lower or name_lower == "first aid": key = "heal"
 		elif "overwatch" in name_lower: key = "watch"
 		elif "missile" in name_lower: key = "missile"
 		# Runtime SVG decoding also works on a fresh source checkout, before editor import.
