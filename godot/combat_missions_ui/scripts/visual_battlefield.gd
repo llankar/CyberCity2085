@@ -449,7 +449,7 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 	actor.set_meta("last_action", action)
 	var patterns: Array = {
 		"idle": ["idle", "hard stand", "rotor_spin"],
-		"move": ["walk"], "fire": ["shootstudy", "pistol_attack"],
+		"move": ["walk"], "fire": ["shootstudy", "pistol_attack", "shoot"],
 		"melee": ["melee", "attack"], "psi": ["psicast"], "heal": ["medicalaid"],
 		"cover": ["coverstudy", "crouch"], "hit": ["hit"], "death": ["death"],
 	}.get(action, [])

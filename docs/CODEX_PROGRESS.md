@@ -3697,3 +3697,5 @@ Le nombre de tâches DONE et les critères ouverts sont calculés dans [le bilan
 - ACTOR-3D-CATALOGUE - IN_PROGRESS. The Cargo Lifter reference obscures one side. Mirrored the existing forward rotor geometry onto that side to complete the intact flight silhouette and retained the original. Inspected the top-view animation frame and Godot passed the four-rotor check with fixed hull and hubs. Updated the E: review index and local staging. Next: continue remaining animation families.
 
 - ACTOR-3D-CATALOGUE - IN_PROGRESS. Installed the News Drone Van with four shortened rotor supports. Top view shows the supports stop at the housings. Godot passed the four-rotor playback check and the staged GLB hash matches. Other vehicle and humanoid animations remain open.
+
+- ACTOR-3D-CATALOGUE - IN_PROGRESS. Combat recognizes the Shoot clip exported by the individual UAL rig, after the existing fire aliases. Godot smoke selected Shoot instead of Idle and the individual taxi still started Rotor_Spin. Next: improve the fitted humanoid deformation and continue rotor-vehicle articulation.
