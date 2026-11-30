@@ -106,7 +106,9 @@ def main():
     center.z = min(v.z for v in vertices)
     body.data.transform(Matrix.Translation(-center))
     rig, legs = build_rig(body)
-    rig.scale = (3.1,) * 3
+    # This unit occupies one logical cell, including on narrow interior maps.
+    # The silhouette can extend past that cell, but must leave adjacent units readable.
+    rig.scale = (2.05,) * 3
     animate(rig, legs)
     for joint in rig.pose.bones:
         joint.matrix_basis.identity()
