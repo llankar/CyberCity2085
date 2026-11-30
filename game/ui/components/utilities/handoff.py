@@ -1,9 +1,27 @@
 """Combat handoff and recovery panel, sharing the utility shell."""
 
 import arcade
+from game.battle_maps import infer_battle_environment
 from game.ui.components.utilities.shell import UtilityDeck
 from game.ui.layouts.world_map_beacons import Rect
 from game.ui.theme.visual import CYAN, GOLD, RED, TEXT
+
+
+def deployment_art_path(mission):
+    """Choose an illustrated approach to the selected tactical zone."""
+    context = " ".join(
+        str(getattr(mission, field, "")).lower()
+        for field in ("id", "title", "district")
+    )
+    if infer_battle_environment(mission) == "wasteland":
+        variant = "badlands"
+    elif any(word in context for word in ("metro", "subway", "train", "transit", "rail", "station")):
+        variant = "transit"
+    elif any(word in context for word in ("corporate", "laboratory", "datavault", "data vault", "arcology")):
+        variant = "corporate"
+    else:
+        variant = "city"
+    return f"assets/ui/backgrounds/deployment_{variant}.jpg"
 
 
 class HandoffDeck(UtilityDeck):
@@ -18,10 +36,8 @@ class HandoffDeck(UtilityDeck):
         left, right = self.layout.columns
         u = self.u
         self.paint.panel(left, CYAN)
-        from game.ui.components.squad_mission import mission_art_path
-
         self.image(
-            mission_art_path(v.mission),
+            deployment_art_path(v.mission),
             Rect(
                 left.left + 5 * u,
                 left.bottom + 5 * u,

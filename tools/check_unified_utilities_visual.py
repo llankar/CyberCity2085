@@ -156,6 +156,10 @@ def main():
         checks.append([w, h])
     show(handoff)
     draw(handoff, "handoff")
+    with patch.object(handoff, "_launch_failed", False), patch.object(
+        handoff, "_status", "Tactical link established. Deploying squad…"
+    ):
+        draw(handoff, "deployment-wait")
     with patch.object(handoff, "_retry_godot") as retry:
         click(handoff, "handoff_key", arcade.key.R)
         retry.assert_called_once()

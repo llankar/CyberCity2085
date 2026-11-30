@@ -1886,3 +1886,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Stage both textured corporate heavy robots with individual firing and movement clips.
 - [x] Stage both corporate infantry robots with their distinct paints and six native clips.
 - [x] Stage both textured corporate elite robots with six clips each.
+- [x] Use contextual UI backgrounds on the tactical deployment wait and recovery screens.
