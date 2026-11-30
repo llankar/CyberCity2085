@@ -268,10 +268,11 @@ Packaging regression: the production executable now includes Arcade 3.3.3 versio
 - [x] World map, mission consequences, tactical preflight, deployment, and live
   Arcade combat are readable.
 
-## Known 1.0 limitations
+## Current Windows combat and remaining checks
 
-- Godot is an optional presentation client. Arcade is the authoritative,
-  finishable tactical path until the Godot result round trip is fully proven.
+- Mission deployment starts the bundled Godot client. The campaign applies
+  confirmed results through the shared resolver. Isolated Windows runs cover
+  victory, defeat and retreat. Arcade remains available through combat recovery.
 - The large Arcade `BattleView` remains in `game/views.py` for compatibility;
   new screens belong in `game/ui/screens/`.
 - Balance across a human-played five-act campaign still benefits from community
