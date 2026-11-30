@@ -2125,7 +2125,7 @@ func _enemy_act(enemy_index: int) -> void:
 		var previous_sector := int(enemy.get("patrol_sector", -1))
 		var patrol_profile := _mission_data().get("tactical_profile", {}) as Dictionary
 		if previous_sector < 0 and objective_progress == 0 and not objective_completed \
-				and objective.get("type", "") in ["data_theft", "sabotage", "recon_scan"] \
+				and objective.get("type", "") in ["data_theft", "data_with_detour", "sabotage", "sabotage_window", "recon_scan"] \
 				and float(patrol_profile.get("objective_bias", 0.0)) >= 1.1:
 			var objective_cell: Vector2i = objective.get("cell", start)
 			if start.distance_squared_to(objective_cell) > 2:

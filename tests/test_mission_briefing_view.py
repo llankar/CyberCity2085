@@ -211,3 +211,17 @@ def test_briefing_explains_only_the_authored_field_proxy_route():
             assert "field proxy" in lines[1] and "1 AP" in lines[1]
         else:
             assert len(lines) == 1
+
+def test_ghost_order_cache_preserves_its_detour_objective_in_combat():
+    from game.combat.godot_bridge import build_godot_combat_payload
+    from game.mission_templates import create_mission_templates
+    from game.ui.components.briefing_content import briefing_lines
+
+    state = GameState()
+    mission = next(m for m in create_mission_templates() if m.id == "data_theft")
+    facts = build_mission_briefing_facts(state, mission)
+    objective = briefing_lines(state, mission, facts)["objective"]
+    payload = build_godot_combat_payload(state, mission)
+    assert mission.title == "Data Theft: Ghost Order Cache"
+    assert payload["mission"]["objective_type"] == "data_with_detour"
+    assert any("field proxy" in line for line in objective)

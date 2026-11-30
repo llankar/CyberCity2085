@@ -151,7 +151,7 @@ func run() -> void:
 	assert(mission.player_units[0].hp == 20, "the lone AP was spent on movement")
 	var previous_objective: Dictionary = mission.objective
 	var patrol_handoff: Dictionary = mission.handoff
-	mission.objective = {"type": "sabotage", "cell": Vector2i(10, 14)}
+	mission.objective = {"type": "data_with_detour", "cell": Vector2i(10, 14)}
 	mission.handoff = {"mission": {"tactical_profile": {"objective_bias": 1.2}}}
 	mission.enemy_units.assign([{"hp": 20, "ap": 1, "position": center}])
 	mission._enemy_act(0)
