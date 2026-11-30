@@ -5,7 +5,8 @@
   "baseline": "47d593beda195d9dcdb2930a3fd7e7aa24c91fbd",
   "working_branch": "main",
   "active_batch": [
-    "ENGLISH-UI-01"
+    "ENGLISH-UI-01",
+    "WINDOWS-CANDIDATE-CB91D2E3"
   ],
   "active_scope": {
     "owner_closed_except_concrete_regressions": ["maps", "illustrations", "animations", "atlases", "calibration", "Combat Visual 2.4/2.5", "Hangar", "Operative Dossier", "general economy", "Arcade/Godot integration"],
@@ -13,6 +14,15 @@
     "next_action": "Consolidate the management balance readability fix into the Windows delivery. Carry forward the source-native English review of the title, six rooms, briefing, tactical HUD, narrative choices, debrief and finale."
   },
   "tasks": [
+    {
+      "id": "WINDOWS-CANDIDATE-CB91D2E3",
+      "title": "Verify the Windows installer containing the balance and downed HUD fixes",
+      "status": "IN_PROGRESS",
+      "files": ["game/ui/components/visual_kit.py", "game/ui/components/squad_command.py", "godot/combat_missions_ui/scripts/visual_hud.gd", "godot/combat_missions_ui/scripts/hud_controller.gd"],
+      "tests": ["The staged executable contains both updated balance call sites. Both staged HUD scripts match their sources by SHA-256. The bundled Godot zoom regression passed with empty stderr."],
+      "evidence": ["E:/CyberCity2085-builds/consolidated-cb91d2e3.log", "E:/CyberCity2085-builds/verify-cb91d2e3-zoom/native-zoom.log"],
+      "remaining": ["Finish Inno compression, verify the isolated installation and smoke test, and hash the installer set."]
+    },
     {
       "id": "WINDOWS-CANDIDATE-796DDB8D",
       "title": "Install and verify the consolidated accessibility and combat build",
