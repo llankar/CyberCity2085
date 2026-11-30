@@ -5,23 +5,32 @@
   "baseline": "47d593beda195d9dcdb2930a3fd7e7aa24c91fbd",
   "working_branch": "main",
   "active_batch": [
-    "ENGLISH-UI-01",
-    "ACTOR-3D-CATALOGUE"
+    "ACTOR-3D-CATALOGUE",
+    "WINDOWS-CANDIDATE-D31DA824"
   ],
   "active_scope": {
     "owner_closed_except_concrete_regressions": ["maps", "illustrations", "animations", "atlases", "calibration", "Combat Visual 2.4/2.5", "Hangar", "Operative Dossier", "general economy", "Arcade/Godot integration"],
     "historical_actions_are_archived": true,
-    "next_action": "Verify the remaining English UI states against the available native captures."
+    "next_action": "Evaluate the next individually rigged actor at combat scale, then reconcile remaining gameplay and English UI acceptance before the final Windows build."
   },
   "tasks": [
     {
       "id": "ACTOR-3D-CATALOGUE",
       "title": "Generate textured 3D combat actors and vehicles",
       "status": "IN_PROGRESS",
-      "files": ["experiments/2d_to_3d/generate_actor_catalogue.py", "experiments/2d_to_3d/run_hunyuan_shape.py"],
-      "tests": ["Extracted 233 references from the existing combat atlases. All five representative shape runs exported and reloaded their GLBs successfully. Paint loaded local models for the texture pass."],
-      "evidence": ["E:/CyberCity2085-3d-lab/tmp/actor-catalogue.log", "E:/CyberCity2085-3d-lab/tmp/actor-catalogue-paint.log", "E:/CyberCity2085-3d-lab/generated/actor_catalogue"],
-      "remaining": ["Finish the texture pass and optimized Blender exports for the five representatives, review their combat-scale renders, then extend the workflow to the remaining references."]
+      "files": ["experiments/2d_to_3d/generate_actor_catalogue.py", "experiments/2d_to_3d/test_actor_catalogue_textures.py"],
+      "tests": ["All 233 experimental GLBs have embedded colour textures. Ten staged models contain clips. Rigged Holo Hacker review renders are still in trial."],
+      "evidence": ["E:/CyberCity2085-3d-lab/current-catalogue/actors_3d/individual", "E:/CyberCity2085-3d-lab/generated/actor_catalogue/agent_diverse_08_holo_hacker/neutral_rig_textured/equipment_holster_review"],
+      "remaining": ["Verify materials and poses at combat scale, extend compatible animations and integrate accepted individual models. The d31da824 Windows candidate contains four baseline actors."]
+    },
+    {
+      "id": "WINDOWS-CANDIDATE-D31DA824",
+      "title": "Verify the current Windows candidate with the save recovery changes",
+      "status": "DONE",
+      "files": ["tools/build_windows.ps1", "installer/CyberCity2085.iss", "game/release_smoke.py"],
+      "tests": ["67 targeted source tests and 3 subtests passed. Production Inno compiled. The registry-safe variant installed the same staged payload, and the installed smoke passed with 122 map entries, save replacement and bundled Godot startup."],
+      "evidence": ["E:/CyberCity2085-builds/verify-d31da824-isolated/installed-smoke.json", "E:/CyberCity2085-builds/verify-d31da824-isolated/production-installer-sha256.csv"],
+      "remaining": []
     },
     {
       "id": "WINDOWS-CANDIDATE-931B9F61",
