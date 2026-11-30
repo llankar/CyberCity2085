@@ -500,3 +500,24 @@ def test_medical_support_result_reaches_the_debrief(tmp_path):
         and "2 HP" in moment["text"]
         for moment in state.latest_mission_debrief["tactical_moments"]
     )
+
+def test_godot_rescue_remembers_both_agents_once(tmp_path):
+    state, mission, _, result = scenario(tmp_path)
+    patient = Character("Rook")
+    state.characters.append(patient)
+    state.selected_agent_names.append(patient.name)
+    path = write_godot_combat_handoff(state, mission, handoff_path=tmp_path / "medical.json")
+    _, session = create_session(state, mission, path)
+    result["session_id"] = session["session_id"]
+    result["agents"].append(dict(name="Rook", hp=patient.stats.hp, max_hp=patient.stats.max_hp))
+    result["agents"][0]["rescued_allies"] = {"Vera": True}
+    with pytest.raises(ValueError, match="rescued ally"):
+        validate_result(result, state.combat_sessions[session["session_id"]], session["session_id"])
+    result["agents"][0]["rescued_allies"] = {"Rook": True}
+    assert resolve_godot_result(state, mission, result, session["session_id"]) is not None
+    assert resolve_godot_result(state, mission, result, session["session_id"]) is None
+    medic, treated = state.characters
+    assert sum("stopped the bleeding for Rook" in line for line in medic.history) == 1
+    assert sum("Vera stopped the bleeding for me" in line for line in treated.history) == 1
+    assert any(moment["kind"] == "rescue" and moment["patient_name"] == "Rook"
+               for moment in state.latest_mission_debrief["tactical_moments"])

@@ -1544,6 +1544,12 @@ func _apply_first_aid(target_index: int) -> void:
 		patient["hp"] = before + restored
 		if target_index != active_player_index and restored > 0:
 			actor["ally_hp_restored"] = int(actor.get("ally_hp_restored", 0)) + restored
+		if target_index != active_player_index and actor.has("campaign_name") and patient.has("campaign_name") \
+				and (bleeding or (restored > 0 and before <= maxi(1, int(patient.max_hp) / 4))):
+			var rescues: Dictionary = actor.get("rescued_allies", {})
+			if not rescues.has(patient.campaign_name):
+				rescues[patient.campaign_name] = bleeding
+				actor["rescued_allies"] = rescues
 		statuses.erase("bleeding")
 		status_line = "%s restores %d HP to %s%s." % [
 			_active_unit_name(), restored, str(patient.get("name", "Agent")),
@@ -2613,6 +2619,8 @@ func _end_combat(outcome: String, failure_message: String = "") -> void:
 				snapshot["last_stand_hp"] = int(unit.last_stand_hp)
 			if unit.get("starver_infected", false):
 				snapshot["starver_infected"] = true
+			if unit.has("rescued_allies"):
+				snapshot["rescued_allies"] = unit.rescued_allies
 			agents.append(snapshot)
 	var result := {
 		"session":handoff.get("session",{}),

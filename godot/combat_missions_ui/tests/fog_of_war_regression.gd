@@ -611,8 +611,8 @@ func run() -> void:
 	assert(guard_actor.ap == 0 and guard_actor.defense == 4 and 0 not in mission.defend_indices)
 	mission._execute_action("Defend")
 	assert(guard_actor.defense == 4 and mission.status_line == "Defend requires 1 AP.")
-	guard_actor.merge({"position": Vector2i(4, 4), "ap": 2, "available_actions": ["First Aid"]}, true)
-	var wounded := {"hp": 8, "max_hp": 10, "position": Vector2i(6, 4), "status_effects": ["bleeding"]}
+	guard_actor.merge({"position": Vector2i(4, 4), "ap": 2, "available_actions": ["First Aid"], "campaign_name": "Oracle"}, true)
+	var wounded := {"hp": 8, "max_hp": 10, "position": Vector2i(6, 4), "status_effects": ["bleeding"], "campaign_name": "Vera"}
 	mission.player_units[2] = wounded
 	mission._execute_action("First Aid")
 	mission._on_unit_clicked(2, false)
@@ -620,7 +620,7 @@ func run() -> void:
 	wounded["position"] = Vector2i(5, 4)
 	mission._on_unit_clicked(2, false)
 	assert(wounded.hp == 10 and guard_actor.ap == 1 and wounded.status_effects.is_empty())
-	assert(guard_actor.ally_hp_restored == 2)
+	assert(guard_actor.ally_hp_restored == 2 and guard_actor.rescued_allies == {"Vera": true})
 	mission._on_unit_clicked(2, false)
 	assert(guard_actor.ap == 1)
 	mission.selected_action = "MOVE"

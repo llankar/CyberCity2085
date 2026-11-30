@@ -148,6 +148,13 @@ def validate_result(result, record, session_id):
                 or type(row.get('damage_taken')) is not int or row['damage_taken'] <= 0
             ):
                 raise ValueError('Starver infection requires a damaged deployed agent')
+            if 'rescued_allies' in row:
+                rescues = row['rescued_allies']
+                if group != 'agents' or not isinstance(rescues, dict) or any(
+                    patient not in reference or patient == key or type(bleeding) is not bool
+                    for patient, bleeding in rescues.items()
+                ):
+                    raise ValueError('Invalid rescued ally identity or treatment')
             if 'last_stand_hp' in row:
                 if group != 'agents' or result['enemies_killed'] == 0:
                     raise ValueError('Last stand requires a deployed agent and a casualty')

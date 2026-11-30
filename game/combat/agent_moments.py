@@ -90,17 +90,22 @@ def record_rescue(state, actor, target, *, before_hp, cleared_bleeding):
     if pair in seen:
         return
     seen.add(pair)
-    mission = getattr(state.mission, "title", None) or "Tactical engagement"
+    moment = remember_rescue(helper, patient, state.mission, cleared_bleeding)
+    state.tactical_flags.setdefault("agent_moments", []).append(moment)
     reason = "stopped the bleeding" if cleared_bleeding else "treated critical wounds"
-    helper.history.append(f"{mission}: {reason} for {patient.name} under fire.")
-    patient.history.append(f"{mission}: {helper.name} {reason} for me under fire.")
-    state.tactical_flags.setdefault("agent_moments", []).append(
-        {"kind": "rescue", "agent_name": helper.name, "patient_name": patient.name,
-         "text": f"{helper.name} {reason} for {patient.name}."})
     bond = patient.relationships.get(helper.name, 0)
     line = "I knew you wouldn't leave me." if bond > 0 else "Didn't think you'd come back for me." if bond < 0 else "You came for me. Thank you."
     state.logs.append(f'{patient.name}: "{line}"')
     state.logs.append(f"REMEMBERED — {helper.name} helped {patient.name}: {reason}.")
+
+
+def remember_rescue(helper, patient, mission, cleared_bleeding):
+    title = getattr(mission, "title", None) or "Tactical engagement"
+    reason = "stopped the bleeding" if cleared_bleeding else "treated critical wounds"
+    helper.history.append(f"{title}: {reason} for {patient.name} under fire.")
+    patient.history.append(f"{title}: {helper.name} {reason} for me under fire.")
+    return {"kind": "rescue", "agent_name": helper.name, "patient_name": patient.name,
+            "text": f"{helper.name} {reason} for {patient.name}."}
 
 
 def record_losses(state, participants):

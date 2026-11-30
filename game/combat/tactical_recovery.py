@@ -71,6 +71,12 @@ def validate_tactical_snapshot(snapshot, record):
                 or not whole(row.get('damage_taken'), 1, 1000000)
             ):
                 raise ValueError('Invalid tactical infection state')
+            if 'rescued_allies' in row:
+                rescues = row['rescued_allies']
+                if (group != 'player_units' or row.get('asset_id') or not isinstance(rescues, dict)
+                        or any(not isinstance(name, str) or type(bleeding) is not bool
+                               for name, bleeding in rescues.items())):
+                    raise ValueError('Invalid tactical rescue history')
             if 'raider_overwatch' in row and (
                 group != 'enemy_units' or row['raider_overwatch'] is not True
                 or not str(row.get('enemy_theme', '')).startswith('raider')

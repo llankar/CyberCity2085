@@ -5,7 +5,7 @@ from types import SimpleNamespace
 from game.battle_outcomes import resolve_defeated_agent_outcome
 from game.mission_system import resolve_mission_outcome
 from game.unit import Unit
-from .agent_moments import record_losses, remember_last_stand
+from .agent_moments import record_losses, remember_last_stand, remember_rescue
 from .mission_resolution import resolve_campaign_battle
 from .session_protocol import agent_result_identities, validate_result
 from .checkpoints import write_campaign_checkpoint
@@ -43,6 +43,11 @@ def resolve_godot_result(game_state,mission,result,session_id):
             record_infection(character)
         if 'last_stand_hp' in row:
             moments.append(remember_last_stand(character, mission, row['last_stand_hp']))
+        for patient_name, bleeding in row.get('rescued_allies', {}).items():
+            patient = characters.get(renames.get(patient_name, patient_name))
+            if patient is None:
+                raise ValueError('Deployed patient no longer exists')
+            moments.append(remember_rescue(character, patient, mission, bleeding))
         unit=Unit((0,0),stats=character.stats,character=character,health=row['hp'])
         unit.external_metrics=True
         if 'stress' in row:unit.reported_stress=row['stress']
