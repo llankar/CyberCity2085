@@ -13,6 +13,15 @@ ACTOR_EXPORTS = {
     "robot": "robot210/robot_actions.glb",
     "vehicle": "vtol222/vtol_actions.glb",
 }
+RELEASE_ACTOR_IDS = (
+    "robot_combat", "robot_support", "power_armor", "power_armor_heavy",
+    "enemy_corp_37_power_armor_heavy", "enemy_corp_samurai_power_armor_heavy",
+    "vehicle_aerial_civil_07_courier_quadcopter",
+    "vehicle_terrestrial_civil_07_cargo_hauler", "vehicle_terrestrial_civil_08_family_transport",
+    *(f"enemy_{faction}_robot_{role}"
+      for faction in ("corp_37", "corp_samurai")
+      for role in ("grunt", "elite", "heavy", "commander")),
+)
 
 
 def portable_catalogue():
@@ -35,7 +44,12 @@ def portable_catalogue():
 
 def portable_actor_exports():
     root = Path("E:/CyberCity2085-3d-lab/generated/phase2")
-    return {kind: (root / source).resolve(strict=True) for kind, source in ACTOR_EXPORTS.items()}
+    individual = root.parents[1] / "current-catalogue/actors_3d/individual"
+    return {
+        **{f"{kind}.glb": (root / source).resolve(strict=True) for kind, source in ACTOR_EXPORTS.items()},
+        **{f"individual/{key}.glb": (individual / f"{key}.glb").resolve(strict=True)
+           for key in RELEASE_ACTOR_IDS},
+    }
 
 
 def stage_portable_catalogue(output, maps, assets):
@@ -51,8 +65,11 @@ def stage_portable_catalogue(output, maps, assets):
             shutil.copyfile(source, stage / destination)
         actor_dir = stage / "actors_3d"
         actor_dir.mkdir()
-        for kind, source in portable_actor_exports().items():
-            shutil.copyfile(source, actor_dir / f"{kind}.glb")
+        for filename, source in portable_actor_exports().items():
+            destination = actor_dir / filename
+            destination.parent.mkdir(exist_ok=True)
+            shutil.copyfile(source, destination)
+        (actor_dir / "use_individual_models").touch()
         (stage / "maps_3d.json").write_text(json.dumps(maps, indent=2) + "\n", encoding="utf-8")
         stage.rename(output)
 

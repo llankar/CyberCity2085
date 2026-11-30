@@ -407,7 +407,9 @@ func _update_environment_cutaway(target: Vector3) -> void:
 
 func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 	var scene: PackedScene
-	if OS.get_environment("CYBERCITY_3D_INDIVIDUAL_MODELS") == "1" and visual_key.is_valid_identifier():
+	var use_individual := OS.get_environment("CYBERCITY_3D_INDIVIDUAL_MODELS") == "1" \
+		or FileAccess.file_exists(_actor_root.path_join("use_individual_models"))
+	if use_individual and visual_key.is_valid_identifier():
 		scene = _load_actor_scene("individual/" + visual_key)
 	if scene == null:
 		scene = _load_actor_scene(kind)
