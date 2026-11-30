@@ -246,6 +246,10 @@ def test_reopened_debrief_preserves_complication_and_medical_support(tmp_path):
     from game.ui.screens.mission_return import show_mission_debrief
 
     state, mission, session, result = scenario(tmp_path)
+    state.district.stability = 99
+    mission.failure_consequences = [
+        Consequence(affected_district=state.district.name, mechanical_effects={"stability": 5}),
+    ]
     complication = MissionComplication(
         key="relay_trace", name="Relay Trace", trigger_text="The relay exposes the withdrawal.",
         risk_threshold=1,
@@ -276,6 +280,8 @@ def test_reopened_debrief_preserves_complication_and_medical_support(tmp_path):
     assert summary["agent_rows"][0]["ally_hp_restored"] == 2
     assert summary["agent_rows"][0]["status"] == "RECOVERY"
     assert summary["agent_rows"][0]["recovery_days"] == recorded_recovery
+    assert restored.latest_mission_debrief["district_return"]["changes"]["stability"] == state.district.stability - 99
+    assert "Stability +5" not in " ".join(summary["district_changes"])
     lines = build_consequence_summary_lines(restored, False, mission, [], context.triggered_complication)
     assert "Chrome Jackals: Hostility +3" in lines
     assert complication.trigger_text in lines

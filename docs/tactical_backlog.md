@@ -1809,3 +1809,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Preview authored victory and failure district effects on the mission map.
 
 - [x] Respect deployment pressure, effect order, and district caps in outcome forecasts.
+
+- [x] Persist and display actual net district changes at tactical mission return.

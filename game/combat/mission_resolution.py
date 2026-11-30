@@ -6,6 +6,7 @@ from game.agent_aftermath import apply_mission_aftermath
 from game.deployment import sanitize_selected_agent_names
 from game.narrative.debrief import build_mission_debrief_report
 from game.narrative.relationship_consequences import apply_tactical_relationship_consequences
+from game.world import DISTRICT_PRESSURE_FIELDS
 
 
 def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, objective_progress=None, retreated=False):
@@ -68,7 +69,10 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
         self.game_state.squad_capacity,
     )
     resource_awards=self.game_state.award_mission_resources(self.mission, victory, defeated)
+    district = self.game_state.district
+    district_before = {key: getattr(district, key) for key in DISTRICT_PRESSURE_FIELDS}
     self.resolve_mission_outcome(victory)
+    district_at_return = self.game_state.district
     aftermath_lines = apply_mission_aftermath(
         surviving_participants,
         self.mission,
@@ -201,6 +205,13 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
         debrief_report.reputation_awards,
     )
     self.game_state.latest_mission_debrief = debrief_report.to_dict()
+    self.game_state.latest_mission_debrief["district_return"] = {
+        "name": district_at_return.name,
+        "changes": {
+            key: getattr(district_at_return, key) - before
+            for key, before in district_before.items()
+        },
+    }
     if civilian_report is not None:
         self.game_state.latest_mission_debrief["civilian_rescue"] = civilian_report
         self.game_state.add_event(

@@ -219,6 +219,21 @@ def build_battle_debrief_summary(
                     for item_id, quantity in sorted(quantities.items())
                     if isinstance(quantity, int) and quantity > 0
                 )
+    district_return = debrief_raw.get("district_return") if isinstance(debrief_raw, dict) else None
+    if district_return is None:
+        district_changes = [
+            f"{consequence.affected_district}: {_effect_summary(consequence)}"
+            for consequence in consequences
+            if getattr(consequence, "affected_district", None)
+        ]
+    else:
+        changes = [
+            f"{key.replace('_', ' ').title()} {value:+d}"
+            for key, value in district_return["changes"].items() if value
+        ]
+        district_changes = [
+            f"{district_return['name']} at return: {', '.join(changes) or 'No net pressure change'}"
+        ]
     return {
         "objective_result": objective_text if external or civilian_rescue else (
             "All objectives completed" if victory else "Mission objectives failed"
@@ -239,11 +254,7 @@ def build_battle_debrief_summary(
             for consequence in consequences
             if getattr(consequence, "affected_faction", None)
         ],
-        "district_changes": [
-            f"{consequence.affected_district}: {_effect_summary(consequence)}"
-            for consequence in consequences
-            if getattr(consequence, "affected_district", None)
-        ],
+        "district_changes": district_changes,
         "narrative_consequences": distinct_narrative_lines[:10],
         "tactical_moments": tactical_moments,
         "relationship_changes": relationship_changes,
