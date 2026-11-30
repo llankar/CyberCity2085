@@ -10,6 +10,8 @@ const WARN       := Color(1.00, 0.72, 0.22, 1.0)
 
 const HOLD_DURATION  := 1.3
 const SLIDE_DURATION := 0.28
+const PANEL_HEIGHT := 38.0
+const PANEL_TOP := 74.0
 
 var _label_text : String = ""
 var _label_col  : Color  = NEON
@@ -65,10 +67,10 @@ func _draw() -> void:
 	if not _active:
 		return
 	var viewport_size := get_viewport_rect().size
-	var bw := viewport_size.x * 0.55
-	var bh := 56.0
+	var bw := minf(420.0, viewport_size.x * 0.30)
+	var bh := PANEL_HEIGHT
 	var bx := (viewport_size.x - bw) * 0.5
-	var slide_y := lerpf(-80.0, (viewport_size.y - bh) * 0.5, _slide_progress)
+	var slide_y := lerpf(-bh - 8.0, PANEL_TOP, minf(_slide_progress, 1.0))
 	# Shadow
 	draw_rect(Rect2(bx + 4, slide_y + 4, bw, bh), Color(0, 0, 0, 0.55), true)
 	# Panel
@@ -81,5 +83,5 @@ func _draw() -> void:
 			  Vector2(bx + bw + 24, slide_y + bh * 0.5), _bar_col, 2.0)
 	# Text
 	draw_string(ThemeDB.fallback_font,
-			Vector2(bx, slide_y + bh * 0.5 + 7.0),
+			Vector2(bx, slide_y + bh * 0.5 + 6.0),
 			_label_text, HORIZONTAL_ALIGNMENT_CENTER, bw, 18, _label_col)
