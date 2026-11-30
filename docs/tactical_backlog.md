@@ -1821,3 +1821,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Route HQ slot loads through combat recovery and the saved epilogue.
 
 - [x] Reflect permanent Starver conversion in finale outcomes and agent epilogues.
+
+- [x] Show full authored story context in tactical world-map briefings.

@@ -11,7 +11,7 @@ from game.ui.screens.world_map import (
     mission_label_text,
     mission_site_name,
 )
-from game.ui.screens.world_map_view import build_world_map_layout, _compact_briefing_lines
+from game.ui.screens.world_map_view import build_world_map_layout, _compact_briefing_lines, _story_briefing
 
 
 def _mission(title: str, district: str = "Chrome Warrens", objective_text: str = "Test the map flow.") -> MissionTemplate:
@@ -79,6 +79,15 @@ class WorldMapUITest(unittest.TestCase):
         self.assertEqual(len(lines), 4)
         self.assertTrue(lines[0].startswith("Risk:"))
         self.assertTrue(all(len(line) <= 80 for line in lines))
+
+    def test_final_mission_briefing_includes_authored_story_context(self):
+        from game.campaign.story_missions import STORY_MISSIONS_BY_ID
+
+        mission = _mission("Seven Minutes to Dawn")
+        self.assertEqual(_story_briefing(mission), "")
+        mission.id = "sm_act5_seven_minutes"
+        self.assertEqual(_story_briefing(mission), STORY_MISSIONS_BY_ID[mission.id].briefing)
+        self.assertIn("emergency authority", _story_briefing(mission))
 
     def test_mission_board_shortcuts_mention_map_pins(self):
         shortcuts = active_shortcuts_for_screen("mission_board", has_room_open=False)

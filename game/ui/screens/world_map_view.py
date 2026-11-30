@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 import arcade
 
 from game.agent_readiness import agents_at_breaking_risk, projected_stress
+from game.campaign.story_missions import STORY_MISSIONS_BY_ID
 from game.character import is_deployable
 from game.deployment import (
     build_tactical_briefing,
@@ -129,6 +130,11 @@ def _compact_briefing_lines(mission: "MissionTemplate") -> list[str]:
         f"Reward: ₦{mission.fund_reward}",
         f"Emotional: {_shorten(str(emotional), 58)}",
     ]
+
+
+def _story_briefing(mission: "MissionTemplate") -> str:
+    story = STORY_MISSIONS_BY_ID.get(mission.id)
+    return story.briefing if story is not None else ""
 
 
 def build_world_map_layout(
@@ -660,6 +666,8 @@ class MissionWorldMapView(GameView):
                 )
                 if warning := _breakdown_warning(selected, mission):
                     paragraph(warning, 12, colors.accent_warning_text, 10, True)
+                if story_briefing := _story_briefing(mission):
+                    paragraph(story_briefing, 12)
                 tactical = build_tactical_briefing(mission, selected)
                 paragraph("HOSTILES // " + tactical.enemy_label, 13, color, 10, True)
                 if estimate := signal_array_hostile_estimate(self.game_state, mission):
