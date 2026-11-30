@@ -43,6 +43,8 @@ func run() -> void:
 	scene.player_units[0].starver_infected = true
 	scene.player_units[0].damage_taken = 2
 	scene.player_units[0].status_effects = ["bleed"]
+	var marked_cell: Vector2i = scene._cell_position(scene.player_units[0])
+	scene.enemy_units[0].precision_lock = [0, marked_cell.x, marked_cell.y]
 	scene.turn_number = 3
 	scene.objective_progress = 1
 	scene.pending_retreat_confirmation = spent_strike
@@ -59,6 +61,9 @@ func run() -> void:
 	assert(FileAccess.file_exists(channel))
 	var snapshot: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(channel))
 	assert(Checkpoint.validate(snapshot, scene).is_empty())
+	var invalid_lock := snapshot.duplicate(true)
+	invalid_lock.state.enemy_units[0].precision_lock = [scene.player_units.size(), marked_cell.x, marked_cell.y]
+	assert(Checkpoint.validate(invalid_lock, scene) == "Invalid precision lock")
 	var invalid := snapshot.duplicate(true)
 	invalid.state.player_units[0].starver_infected = "true"
 	assert(not Checkpoint.validate(invalid, scene).is_empty())
@@ -100,6 +105,8 @@ func run() -> void:
 	var after := Checkpoint.capture(resumed)
 	var normalized: Dictionary = JSON.parse_string(JSON.stringify(after))
 	assert(normalized.state == snapshot.state, "All tactical state including AP/postures/objective must roundtrip")
+	assert(normalized.state.enemy_units[0].precision_lock == snapshot.state.enemy_units[0].precision_lock)
+	assert(resumed.player_units[0].hp == snapshot.state.player_units[0].hp, "Loading a lock must not release its shot")
 	assert(resumed.heavy_strike_used == spent_strike)
 	if resumed.heavy_strike_available:
 		assert(("VTOL Heavy Strike" in resumed.player_units[0].available_actions) != spent_strike)
