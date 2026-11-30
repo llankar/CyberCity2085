@@ -186,16 +186,12 @@ class TitleView(arcade.View):
             self.window.show_view(SettingsView(return_view=self))
 
     def _go_management(self, game_state):
-        from game.ui.screens.combat_recovery import show_combat_recovery
+        from game.ui.screens.combat_recovery import show_loaded_campaign_return
         try:
-            if show_combat_recovery(self.window,game_state):return
+            if show_loaded_campaign_return(self.window, game_state):
+                return
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             self._message = "COMBAT RECOVERY INVALID — NO REWARD WAS REAPPLIED"
-            return
-        if game_state.campaign.ending is not None:
-            from game.ui.screens.campaign_ending_view import CampaignEndingView
-
-            self.window.show_view(CampaignEndingView(game_state))
             return
         from game.ui.screens.management_screen import ManagementView
 

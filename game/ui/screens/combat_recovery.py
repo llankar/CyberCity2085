@@ -3,6 +3,18 @@ from game.combat.return_snapshot import complete_return,resume_return
 from game.mission_templates import MissionTemplate
 
 
+def show_loaded_campaign_return(window, state):
+    """Open unresolved combat presentation before a completed campaign's epilogue."""
+    if show_combat_recovery(window, state):
+        return True
+    if state.campaign.ending is None:
+        return False
+    from .campaign_ending_view import CampaignEndingView
+
+    window.show_view(CampaignEndingView(state))
+    return True
+
+
 def show_combat_recovery(window,state):
     for session_id,record in reversed(list(state.combat_sessions.items())):
         if record.get('status') not in {'pending','applied'}:continue

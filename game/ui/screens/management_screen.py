@@ -2487,7 +2487,18 @@ class ManagementView(GameView):
         self.game_state.add_event(push_action(self.notifications, "save", result.ok, result.message))
 
     def _do_load(self) -> None:
+        from game.ui.screens.combat_recovery import show_loaded_campaign_return
+
         loaded, result = SaveSystem.load_game(SaveSystem.slot_path(self.selected_save_slot))
+        if loaded is not None:
+            try:
+                if show_loaded_campaign_return(self.window, loaded):
+                    return
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                self.game_state.add_event(push_action(
+                    self.notifications, "load", False, "Combat recovery invalid."
+                ))
+                return
         self.game_state.add_event(push_action(self.notifications, "load", result.ok, result.message))
         if loaded is not None:
             self.game_state = loaded

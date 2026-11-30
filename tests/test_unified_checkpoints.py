@@ -331,7 +331,9 @@ def test_reopened_victory_credits_objective_before_promotion_and_squad_return(tm
     assert resume_return(restored, mission, sid) is None
 
 
-def test_continue_keeps_final_debrief_before_completed_epilogue(tmp_path):
+@pytest.mark.parametrize("from_base", [False, True])
+def test_continue_keeps_final_debrief_before_completed_epilogue(tmp_path, from_base):
+    from game.ui.screens.management_screen import ManagementView
     from game.ui.screens.title_screen import TitleView
 
     state, mission, session, result = scenario(tmp_path, mission_id="sm_act5_seven_minutes")
@@ -343,18 +345,27 @@ def test_continue_keeps_final_debrief_before_completed_epilogue(tmp_path):
     restored, _ = load_combat_checkpoint(path)
     assert restored.campaign.ending is not None
     title = Mock()
+
+    def load(campaign):
+        if from_base:
+            with patch("game.ui.screens.management_screen.SaveSystem") as saves:
+                saves.load_game.return_value = campaign, Mock(ok=True)
+                ManagementView._do_load(title)
+        else:
+            TitleView._go_management(title, campaign)
+
     with (
         patch("game.ui.screens.mission_return.show_mission_debrief") as debrief,
         patch("game.ui.screens.campaign_ending_view.CampaignEndingView") as ending,
     ):
-        TitleView._go_management(title, restored)
+        load(restored)
         debrief.assert_called_once()
         ending.assert_not_called()
         context = debrief.call_args.args[0]
         context.on_return_complete()
 
         completed, _ = load_combat_checkpoint(path)
-        TitleView._go_management(title, completed)
+        load(completed)
         debrief.assert_called_once()
         ending.assert_called_once_with(completed)
         title.window.show_view.assert_called_once_with(ending.return_value)
