@@ -1961,3 +1961,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Assign Quadruped Siege to the first heavy Samurai Corp robot in Breach the AI Node Cache.
 
 - [x] Correct Quadruped Siege scale after reviewing an Act IV walk pose in a narrow server-room corridor.
+
+- [x] Drive the siege quadruped stride by distance and capture a multi-cell walk at tactical zoom.

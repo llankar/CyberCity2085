@@ -375,6 +375,12 @@ func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 			_update_actor_clip(actor, token.model_action, true)
 		if wheel_radius > 0.0 and token.model_action == "move":
 			_sync_wheel_roll(actor, motion.length() if already_placed else 0.0, wheel_radius)
+		var stride := float(actor.get_meta("walk_cycle_distance", 0.0))
+		if stride > 0.0:
+			if token.model_action == "move":
+				_seek_distance_cycle(actor, "Walk", "walk_phase", motion.length() if already_placed else 0.0, stride)
+			else:
+				actor.set_meta("walk_phase", 0.0)
 	if not _actor_models.is_empty():
 		_environment_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	var active: Node3D = _actor_models.get(active_key, {}).get("model")
@@ -448,6 +454,8 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		actor.set_meta("holstered_equipment", body.find_children("EquipmentHolstered_*", "Node3D", true, false))
 		var player := players[0] as AnimationPlayer
 		actor.set_meta("animation_player", player)
+		if visual_key == "enemy_giant_robot_02_quadruped_siege" and player.has_animation("Walk"):
+			actor.set_meta("walk_cycle_distance", 0.72)
 		var wheel := body.find_child("VehicleWheel_*", true, false) as MeshInstance3D
 		if wheel == null:
 			wheel = body.find_child("CargoWheel_*", true, false) as MeshInstance3D
@@ -460,13 +468,17 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 
 
 func _sync_wheel_roll(actor: Node3D, distance: float, radius: float) -> void:
+	_seek_distance_cycle(actor, "Wheel_Roll", "wheel_phase", distance, TAU * radius)
+
+
+func _seek_distance_cycle(actor: Node3D, clip: StringName, phase_key: StringName, distance: float, period: float) -> void:
 	var player := actor.get_meta("animation_player") as AnimationPlayer
-	var length := player.get_animation("Wheel_Roll").length
-	var phase := float(actor.get_meta("wheel_phase", 0.0))
-	phase = fposmod(phase + distance / (TAU * radius) * length, length)
+	var length := player.get_animation(clip).length
+	var phase := float(actor.get_meta(phase_key, 0.0))
+	phase = fposmod(phase + distance / period * length, length)
 	player.pause()
 	player.seek(phase, true)
-	actor.set_meta("wheel_phase", phase)
+	actor.set_meta(phase_key, phase)
 
 
 func _load_actor_scene(asset_key: String) -> PackedScene:
