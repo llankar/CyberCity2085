@@ -3126,7 +3126,11 @@ func _visual_cell_hovered(cell: Vector2i) -> void:
 		var offset := cell - _cell_position(active)
 		var in_range := absi(offset.x) + absi(offset.y) <= _action_range(selected_action)
 		if in_range and _player_visible_cells.has(cell) and int(active.get("ap", 0)) >= _action_ap_cost(selected_action):
-			_battlefield.show_blast_preview(cell, int(_ACTION_DEFS[selected_action].get("aoe_radius", 2)))
+			var visible_targets: Array[Vector2i] = []
+			for enemy in _visible_enemy_units_for_hud():
+				visible_targets.append(_cell_position(enemy))
+			var radius := int(_ACTION_DEFS[selected_action].get("aoe_radius", 2))
+			_battlefield.show_blast_preview(cell, radius, visible_targets)
 		else:
 			_battlefield.show_blast_preview(Vector2i(-1, -1), 0)
 		return

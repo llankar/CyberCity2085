@@ -109,6 +109,7 @@ func _draw_path_preview() -> void:
 	draw_string(ThemeDB.fallback_font,rect.position+Vector2(10*pixel,21*pixel),text,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,ROUTE_COLOR)
 
 func _draw_hover() -> void:
+	_draw_blast_preview()
 	if hovered_cell.x < 0: return
 	if toxin_markers.has(hovered_cell):
 		var pixel := _screen_unit()

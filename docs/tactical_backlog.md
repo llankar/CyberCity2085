@@ -1663,3 +1663,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - GODOT-MUTANT-SLUDGE - DONE for fixed-cell denial, counterplay and targeting overlay. Rendered verification and sludge checkpoint fixture remain TODO.
 - GODOT-SLUDGE-RECOVERY - DONE. Active and queued sludge survive tactical recovery, and lethal exposure uses the standard death path.
 - GODOT-TERRAIN-PREVIEW-CLARITY - DONE. Toxin labels distinguish terrain states and suppression limits route preview.
+- GODOT-AOE-PREVIEW-3D - DONE. The native battlefield draws the blast footprint and distinguishes visible targets.
