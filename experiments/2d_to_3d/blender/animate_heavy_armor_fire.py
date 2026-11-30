@@ -91,6 +91,8 @@ def bind_playable_weapon(rig, profile):
 # (frame, right arm, left arm, torso, helmet), with the right arm
 # carrying the painted weapon on both playable variants.
 FIRE_POSES = {
+    "samurai_heavy": ((1, 0, 0, 0, 0), (7, 68, 17, -3, 3), (9, 77, 19, 6, -4),
+                      (13, 68, 17, -1, 1), (23, 0, 0, 0, 0)),
     "corp37": ((1, 0, 0, 0, 0), (7, 26, 58, -4, 4), (10, 32, 69, 7, -6),
                (13, 26, 58, -3, 3), (22, 0, 0, 0, 0)),
     "power_armor": ((1, 0, 0, 0, 0), (6, 35, 18, -3, 3), (8, 43, 20, 4, -3),
@@ -110,7 +112,7 @@ def main():
     rig = next(obj for obj in bpy.context.scene.objects if obj.type == "ARMATURE")
     if args.profile == "corp37":
         bind_left_gauntlet(rig)
-    else:
+    elif args.profile.startswith("power_armor"):
         bind_playable_weapon(rig, args.profile)
     animation = rig.animation_data
     for track in animation.nla_tracks:
