@@ -10,7 +10,7 @@
   "active_scope": {
     "owner_closed_except_concrete_regressions": ["maps", "illustrations", "animations", "atlases", "calibration", "Combat Visual 2.4/2.5", "Hangar", "Operative Dossier", "general economy", "Arcade/Godot integration"],
     "historical_actions_are_archived": true,
-    "next_action": "Reconcile the remaining English UI and gameplay acceptance against the verified c97e8f8b Windows delivery."
+    "next_action": "Consolidate the verified large-text, narrative skill preview, NeoDollar and tactical movement tooltip changes that postdate c97e8f8b. Install the resulting candidate in isolation and verify the changed paths."
   },
   "tasks": [
     {
@@ -2109,7 +2109,7 @@
       "evidence": [
         "tests/test_english_player_ui.py"
       ],
-      "remaining": "Validation visuelle humaine de tous les écrans non exécutée.",
+      "remaining": "Les captures natives ont été examinées pour le briefing, le débrief, la finale et les choix narratifs, y compris à 1280 × 720 en texte agrandi. La revue visuelle exhaustive des autres écrans reste non vérifiée.",
       "reason": "Un test natif nécessitant un environnement graphique a été ignoré."
     },
     {
