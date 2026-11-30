@@ -1988,3 +1988,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Align the 3D Holo Hacker muzzle flash with the animated pistol.
 
 - [ ] Fit the reconstructed agent_samurai to a pose-matched rig and eliminate boot and torso deformation before staging.
+
+- [x] Fit the reconstructed Samurai lower-body joints and retain planted feet in stationary clip trials.
+- [ ] Correct Samurai upper-body melee and add visible drawn equipment before staging.

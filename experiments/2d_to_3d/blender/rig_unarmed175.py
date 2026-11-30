@@ -13,6 +13,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--source", type=Path, default=LAB / "generated/phase2/paint175/rook_unarmed/painted_material.glb")
 parser.add_argument("--output", type=Path, default=LAB / "generated/phase2/rig175")
 parser.add_argument("--fill-unweighted", action="store_true", help="Trial nearest-joint weights for open meshes")
+parser.add_argument("--samurai-fit", action="store_true", help="Fit joints to the armoured Samurai's wide stance")
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 bpy.ops.wm.read_factory_settings(use_empty=True)
 with bpy.data.libraries.load(str(LAB/'sources/quaternius_ual_standard/animation_library.blend'), link=False) as (_, loaded):
@@ -59,6 +60,25 @@ for side, degrees in [('r', -55), ('l', 55)]:
     matrices = {bone.name:bone.matrix.copy() for bone in family}
     for bone in family:bone.use_connect=False
     for bone in family:bone.matrix=rotation@matrices[bone.name]
+if args.samurai_fit:
+    for side, sign in (("l", 1), ("r", -1)):
+        joints = {
+            "thigh": (0.13, 0.02, 0.93), "calf": (0.22, -0.035, 0.56),
+            "foot": (0.29, 0.03, 0.15), "ball": (0.31, -0.13, 0.05),
+            "upperarm": (0.24, 0.01, 1.43), "lowerarm": (0.33, 0.01, 1.15),
+            "hand": (0.39, -0.035, 0.87),
+        }
+        edits = target.data.edit_bones
+        for joint, point in joints.items():
+            bone = edits[f"{joint}_{side}"]
+            bone.use_connect = False
+            destination = Vector((point[0] * sign, point[1], point[2]))
+            shift = destination - bone.head
+            bone.head += shift
+            bone.tail += shift
+        for proximal, distal in (("thigh", "calf"), ("calf", "foot"), ("foot", "ball"),
+                                 ("upperarm", "lowerarm"), ("lowerarm", "hand")):
+            edits[f"{proximal}_{side}"].tail = edits[f"{distal}_{side}"].head
 bpy.ops.object.mode_set(mode='OBJECT')
 for bone in target.data.bones:
     if bone.name=='root' or bone.name.startswith('ik_'):bone.use_deform=False
@@ -100,8 +120,22 @@ if args.fill_unweighted:
     for vertex in body.data.vertices:
         if any(group.weight > 0 for group in vertex.groups):
             continue
+        candidates = segments
+        if args.samurai_fit:
+            x, y, z = vertex.co
+            side = "_l" if x > 0 else "_r"
+            if z < 0.14:
+                groups["foot" + side].add([vertex.index], 1.0, "REPLACE")
+                filled += 1
+                continue
+            if z < 0.72:
+                candidates = [segment for segment in segments if segment[0] in ("thigh" + side, "calf" + side, "foot" + side)]
+            elif y > 0.21 and z > 1.0:
+                groups["spine_03"].add([vertex.index], 1.0, "REPLACE")
+                filled += 1
+                continue
         closest = sorted((distance_squared(vertex.co, head, axis), name)
-                         for name, head, axis in segments)[:3]
+                         for name, head, axis in candidates)[:3]
         weights = [(1.0 / max(distance, 0.0025), name) for distance, name in closest]
         total = sum(weight for weight, _ in weights)
         for weight, name in weights:
@@ -126,12 +160,23 @@ for label, original in [('Idle','Idle_Loop'),('Walk','Walk_Loop'),('Shoot','Pist
         poses={}
         for bone in order:
             rest=bone.bone.matrix_local
-            desired=source.pose.bones[bone.name].matrix.to_quaternion().to_matrix().to_4x4()
+            rotation = source.pose.bones[bone.name].matrix.to_quaternion()
+            if args.samurai_fit:
+                # Apply the authored motion relative to its rest pose so the
+                # reconstructed wide stance is not collapsed into the UAL bind.
+                rotation = rotation @ source_rest[bone.name].to_quaternion().inverted() @ rest.to_quaternion()
+            location = source.pose.bones[bone.name].location
+            if args.samurai_fit and label in ("Idle", "Shoot", "Melee") and (
+                bone.name in ("root", "pelvis") or bone.name.startswith(("thigh_", "calf_", "foot_", "ball_"))
+            ):
+                rotation = rest.to_quaternion()
+                location = Vector()
+            desired=rotation.to_matrix().to_4x4()
             if bone.parent:
                 relative=bone.parent.bone.matrix_local.inverted()@rest
                 head_transform=poses[bone.parent.name]@relative
             else:head_transform=rest
-            desired.translation=head_transform@source.pose.bones[bone.name].location
+            desired.translation=head_transform@location
             poses[bone.name]=desired
             options={} if bone.parent is None else {'parent_matrix':poses[bone.parent.name], 'parent_matrix_local':bone.parent.bone.matrix_local}
             bone.matrix_basis=bone.bone.convert_local_to_pose(desired,rest,invert=True,**options)
