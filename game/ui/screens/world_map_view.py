@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 
 import arcade
 
-from game.agent_readiness import agents_at_breaking_risk
+from game.agent_readiness import agents_at_breaking_risk, projected_stress
 from game.character import is_deployable
 from game.deployment import (
     build_tactical_briefing,
@@ -97,6 +97,14 @@ class WorldMapLayout:
 def _shorten(text: str, limit: int) -> str:
     text = " ".join(text.split())
     return text if len(text) <= limit else f"{text[: max(0, limit - 3)]}..."
+
+
+def _breakdown_warning(agents, mission: "MissionTemplate") -> str:
+    at_risk = agents_at_breaking_risk(agents, mission)
+    if not at_risk:
+        return ""
+    forecasts = ", ".join(f"{agent.name} {projected_stress(agent, mission)}%" for agent in at_risk)
+    return f"BREAKDOWN RISK // Projected stress: {forecasts}."
 
 
 def _open_route_alternatives(game_state, closed_mission: "MissionTemplate") -> list["MissionTemplate"]:
@@ -645,6 +653,8 @@ class MissionWorldMapView(GameView):
                 selected = selected_deployable_agents(
                     self.game_state.characters, self.game_state.selected_agent_names
                 )
+                if warning := _breakdown_warning(selected, mission):
+                    paragraph(warning, 12, colors.accent_warning_text, 10, True)
                 tactical = build_tactical_briefing(mission, selected)
                 paragraph("HOSTILES // " + tactical.enemy_label, 13, color, 10, True)
                 if estimate := signal_array_hostile_estimate(self.game_state, mission):
@@ -800,17 +810,14 @@ class MissionWorldMapView(GameView):
             self._pending_launch_mission_id = None
             return
 
-        at_risk = agents_at_breaking_risk(selected_squad, selected_mission)
-        if at_risk and not (
+        warning = _breakdown_warning(selected_squad, selected_mission)
+        if warning and not (
             self._pending_launch_confirm
             and self._pending_launch_mission_id == selected_mission.id
         ):
-            lead = at_risk[0]
             self._pending_launch_confirm = True
             self._pending_launch_mission_id = selected_mission.id
-            self._message = (
-                f"WARNING: {lead.name} is at breakdown risk. Launch again to confirm."
-            )
+            self._message = warning + " Launch again to confirm."
             return
 
         self._pending_launch_confirm = False

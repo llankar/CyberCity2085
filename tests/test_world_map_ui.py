@@ -159,3 +159,17 @@ def test_closed_routes_suggest_open_contracts_in_the_same_environment_first():
         mission_templates=[closed, blocked, active, other, nearby],
     )
     assert _open_route_alternatives(state, closed) == [nearby, other]
+
+def test_breakdown_preview_lists_only_deployable_agents_over_the_threshold():
+    from game.character import Character
+    from game.ui.screens.world_map_view import _breakdown_warning
+
+    mission = _mission("Risky operation")
+    mission.risk_level = 4
+    ready = Character("Vera", stress=71)
+    steady = Character("Rook", stress=70)
+    recovering = Character("Echo", stress=90, recovery_turns=1)
+    assert _breakdown_warning([ready, steady, recovering], mission) == (
+        "BREAKDOWN RISK // Projected stress: Vera 85%."
+    )
+    assert not _breakdown_warning([steady, recovering], mission)
