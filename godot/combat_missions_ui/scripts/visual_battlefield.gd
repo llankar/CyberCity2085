@@ -426,6 +426,16 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 	var body := scene.instantiate() as Node3D
 	_environment_view.add_child(actor)
 	actor.add_child(body)
+	var model_scale := 1.0
+	if visual_key in ["vehicle_terrestrial_military_01_battle_tank", "vehicle_terrestrial_military_03_apc"]:
+		# These exports are centered, one-unit meshes. The tactical ground plane
+		# stays at zero and the vehicle model spans about two cells.
+		var bounds := AABB()
+		for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
+			bounds = bounds.merge(mesh.global_transform * mesh.get_aabb())
+		model_scale = 2.2
+		body.scale *= model_scale
+		body.position.y -= bounds.position.y * model_scale
 	if body.find_child("TankHull", true, false) != null:
 		actor.set_meta("facing_offset", -PI * 0.5)
 	var players := body.find_children("*", "AnimationPlayer", true, false)
@@ -438,7 +448,7 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		if wheel == null:
 			wheel = body.find_child("CargoWheel_*", true, false) as MeshInstance3D
 		if wheel != null and player.has_animation("Wheel_Roll"):
-			actor.set_meta("wheel_radius", wheel.get_aabb().size.y * 0.5)
+			actor.set_meta("wheel_radius", wheel.get_aabb().size.y * 0.5 * model_scale)
 			actor.set_meta("facing_offset", -PI * 0.5)
 		player.animation_finished.connect(_on_actor_clip_finished.bind(actor))
 		_update_actor_clip(actor, "idle")

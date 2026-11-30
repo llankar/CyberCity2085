@@ -32,6 +32,11 @@ func run() -> void:
 	var hull := actor.find_child("TankHull", true, false) as Node3D
 	var turret := actor.find_child("TankTurret", true, false) as Node3D
 	assert(hull != null and turret != null)
+	var bounds := AABB()
+	for mesh: MeshInstance3D in actor.find_children("*", "MeshInstance3D", true, false):
+		bounds = bounds.merge(mesh.global_transform * mesh.get_aabb())
+	assert(absf(bounds.position.y) < 0.001 and bounds.size.x > 2.0,
+		"The tank tracks meet the ground and the model spans about two cells")
 	var hull_transform := hull.transform
 	token.play_action("fire", token.position + field._v_axis)
 	field.sync_environment_actors(tokens, "e0")

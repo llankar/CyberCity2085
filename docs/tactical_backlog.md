@@ -1921,3 +1921,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] 3D-ARMORED-VEHICLES - Review the eight-wheel APC at tactical scale and animate the tank turret and tracked chassis.
 
 - [x] 3D-TANK-FACING - Align the native tank barrel with the combat target direction and retain the recoil and wheel regressions.
+
+- [x] 3D-ARMORED-GROUND-CONTACT - Ground and scale the exact tank and APC meshes in native Convoy Crossing.
