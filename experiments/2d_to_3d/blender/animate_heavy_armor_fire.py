@@ -1,0 +1,61 @@
+﻿"""Add an aim, recoil and recovery clip to the experimental heavy armour rig."""
+import argparse
+from math import radians
+from pathlib import Path
+import sys
+
+import bpy
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    args.output.mkdir(parents=True, exist_ok=True)
+
+    rig = next(obj for obj in bpy.context.scene.objects if obj.type == "ARMATURE")
+    animation = rig.animation_data
+    for track in animation.nla_tracks:
+        track.mute = True
+    action = bpy.data.actions.new("Shoot")
+    animation.action = action
+    # Keep the boots planted. Read the brief recoil through the shoulders and arms.
+    poses = (
+        (1, 0, 0, 0, 0),
+        (7, 26, 58, -4, 4),
+        (10, 32, 69, 7, -6),
+        (13, 26, 58, -3, 3),
+        (22, 0, 0, 0, 0),
+    )
+    for frame, right_arm, left_arm, chest, head in poses:
+        for name, pitch in {
+            "upper_arm.R": -right_arm,
+            "upper_arm.L": -left_arm,
+            "forearm.L": -left_arm * 0.18,
+            "chest": chest,
+            "head": head,
+        }.items():
+            bone = rig.pose.bones[name]
+            bone.rotation_mode = "XYZ"
+            bone.rotation_euler = (radians(pitch), 0, 0)
+            bone.keyframe_insert("rotation_euler", frame=frame)
+    animation.action = None
+    track = animation.nla_tracks.new()
+    track.name = action.name
+    track.strips.new(action.name, 1, action)
+    track.mute = True
+
+    bpy.context.scene.frame_set(1)
+    for obj in bpy.context.scene.objects:
+        obj.select_set(obj == rig or obj in rig.children_recursive)
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.file.pack_all()
+    bpy.ops.wm.save_as_mainfile(filepath=str(args.output / "robot_actions.blend"))
+    bpy.ops.export_scene.gltf(
+        filepath=str(args.output / "robot_actions.glb"), export_format="GLB",
+        use_selection=True, export_animation_mode="ACTIONS", export_force_sampling=True,
+    )
+
+
+if __name__ == "__main__":
+    main()
