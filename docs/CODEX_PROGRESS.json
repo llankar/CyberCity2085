@@ -5,15 +5,34 @@
   "baseline": "47d593beda195d9dcdb2930a3fd7e7aa24c91fbd",
   "working_branch": "main",
   "active_batch": [
-    "ACTOR-3D-CATALOGUE",
-    "WINDOWS-CANDIDATE-D31DA824"
+    "WINDOWS-CANDIDATE-4C00719D"
   ],
   "active_scope": {
     "owner_closed_except_concrete_regressions": ["maps", "illustrations", "animations", "atlases", "calibration", "Combat Visual 2.4/2.5", "Hangar", "Operative Dossier", "general economy", "Arcade/Godot integration"],
     "historical_actions_are_archived": true,
-    "next_action": "Evaluate the next individually rigged actor at combat scale, then reconcile remaining gameplay and English UI acceptance before the final Windows build."
+    "next_action": "Wait for the 4c00719d production compilation and its isolated installation. Verify the installed launcher, Godot startup, and the two new UI backgrounds against staging before auditing final Windows acceptance."
   },
   "tasks": [
+    {
+      "id": "WINDOWS-CANDIDATE-4C00719D",
+      "status": "IN_PROGRESS",
+      "files": [
+        "tools/build_windows.ps1",
+        "installer/CyberCity2085.iss",
+        "game/release_smoke.py"
+      ],
+      "tests": [
+        "Frozen executable smoke passed with bundled Godot, 122 indexed maps and save round-trip.",
+        "The preceding 901fb7be candidate passed isolated installation."
+      ],
+      "evidence": [
+        "E:/CyberCity2085-builds/windows-4c00719d.log",
+        "E:/CyberCity2085-builds/verify-4c00719d-isolated/verify.stdout.log"
+      ],
+      "remaining": [
+        "Complete production compilation and the queued isolated installation of the updated candidate."
+      ]
+    },
     {
       "id": "ACTOR-3D-CATALOGUE",
       "title": "Generate textured 3D combat actors and vehicles",
