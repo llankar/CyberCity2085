@@ -146,3 +146,17 @@ def test_mixed_squad_can_complete_regional_objective_with_hostiles_remaining(con
     assert report["outcome"] == "victory" and report["objective_progress"] == 3
     assert report["enemy_survivors"] > 0
     assert report["allied_losses"] == 0
+
+def test_understrength_recon_policy_can_clear_a_contested_scan():
+    from game.battle_maps import select_battle_map_entry
+    from game.mission_generation import _regional_missions
+
+    mission = next(item for item in _regional_missions("Chrome Warrens") if item.id == "mutant_signal")
+    report = simulate_encounter(
+        theme=mission.enemy_theme, level=1, risk=mission.risk_level,
+        count=mission.starting_enemy_count, seed=2085, policy="objective", max_turns=30,
+        mission_template=mission, squad_profile="understrength",
+        map_path=select_battle_map_entry(mission).path,
+    )
+    assert report["outcome"] == "victory"
+    assert report["objective_progress"] == 3

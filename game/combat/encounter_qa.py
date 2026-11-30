@@ -332,11 +332,13 @@ def _simulate(theme, level, risk, count, seed, policy, layout, max_turns, object
             while actor.health > 0 and actor.action_points > 0 and not engine.end_battle_check().ended:
                 before = actor.action_points
                 objective_blocked = False
+                objective_contested = False
                 if policy.startswith("objective") and objective is not None and objective.kind not in {"defend", "containment", "assassination"} and not objective.completed:
                     interaction = engine.interact_with_objective(actor)
                     if interaction.consumed_ap:
                         player_actions["objective"] += 1
                         continue
+                    objective_contested = interaction.reason == "objective_contested"
                     objective_blocked = interaction.reason in {"objective_contested", "interaction_already_used_this_turn"}
                 threats = engine.enemy_intents()
                 marked = policy in {"counterplay", "objective_counterplay"} and any(
@@ -361,6 +363,7 @@ def _simulate(theme, level, risk, count, seed, policy, layout, max_turns, object
                     targets = sorted(
                         (e for e in enemies if e.health > 0),
                         key=lambda e: (
+                            objective_contested and e.distance_to(objective) > 32,
                             objective_threat_distance(e, defensive_objective),
                             e.health,
                             actor.distance_to(e),
