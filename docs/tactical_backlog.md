@@ -1811,3 +1811,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Respect deployment pressure, effect order, and district caps in outcome forecasts.
 
 - [x] Persist and display actual net district changes at tactical mission return.
+
+- [x] Persist and display actual faction fallout during tactical mission return.

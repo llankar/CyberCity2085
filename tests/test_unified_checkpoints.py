@@ -247,6 +247,7 @@ def test_reopened_debrief_preserves_complication_and_medical_support(tmp_path):
 
     state, mission, session, result = scenario(tmp_path)
     state.district.stability = 99
+    state.get_faction("Chrome Jackals").hostility_to_player = 99
     mission.failure_consequences = [
         Consequence(affected_district=state.district.name, mechanical_effects={"stability": 5}),
     ]
@@ -283,7 +284,7 @@ def test_reopened_debrief_preserves_complication_and_medical_support(tmp_path):
     assert restored.latest_mission_debrief["district_return"]["changes"]["stability"] == state.district.stability - 99
     assert "Stability +5" not in " ".join(summary["district_changes"])
     lines = build_consequence_summary_lines(restored, False, mission, [], context.triggered_complication)
-    assert "Chrome Jackals: Hostility +3" in lines
+    assert "Chrome Jackals: Hostility +1" in lines
     assert complication.trigger_text in lines
     assert resolve_godot_result(restored, mission, result, sid) is None
     assert restored.get_faction("Chrome Jackals").hostility_to_player == hostility

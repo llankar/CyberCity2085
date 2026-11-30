@@ -336,7 +336,9 @@ def build_consequence_summary_lines(
         "faction_influence": "Influence",
         "faction_legitimacy": "Public legitimacy",
     }
-    section("FACTION FALLOUT", [
+    debrief_raw = getattr(game_state, "latest_mission_debrief", {}) or {}
+    faction_return = debrief_raw.get("faction_return") if isinstance(debrief_raw, dict) else None
+    faction_lines = [
         f"{consequence.affected_faction}: " + ", ".join(
             f"{label} {consequence.mechanical_effects[key]:+}"
             for key, label in faction_effects.items() if key in consequence.mechanical_effects
@@ -344,7 +346,23 @@ def build_consequence_summary_lines(
         for consequence in consequences
         if consequence.affected_faction and game_state.get_faction(consequence.affected_faction) is not None
         and any(key in consequence.mechanical_effects for key in faction_effects)
-    ])
+    ]
+    if faction_return is not None:
+        labels = {
+            "hostility_to_player": "Hostility",
+            "influence": "Influence",
+            "public_legitimacy": "Public legitimacy",
+        }
+        faction_lines = [
+            f"{name}: " + (
+                "New faction contact" if changes is None else ", ".join(
+                    f"{label} {changes[key]:+d}" for key, label in labels.items()
+                    if changes.get(key)
+                )
+            )
+            for name, changes in faction_return.items()
+        ]
+    section("FACTION FALLOUT", faction_lines)
     effects = dict.fromkeys(display_name(tag) for consequence in consequences
                             for tag in _tag_names(consequence.tags))
     section("NEW DEVELOPMENTS", list(effects))

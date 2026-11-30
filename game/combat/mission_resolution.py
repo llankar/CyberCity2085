@@ -71,8 +71,23 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
     resource_awards=self.game_state.award_mission_resources(self.mission, victory, defeated)
     district = self.game_state.district
     district_before = {key: getattr(district, key) for key in DISTRICT_PRESSURE_FIELDS}
+    faction_fields = ("hostility_to_player", "influence", "public_legitimacy")
+    factions_before = {
+        faction.name: {key: getattr(faction, key) for key in faction_fields}
+        for faction in self.game_state.factions
+    }
     self.resolve_mission_outcome(victory)
     district_at_return = self.game_state.district
+    faction_changes = {}
+    for faction in self.game_state.factions:
+        baseline = factions_before.get(faction.name)
+        if baseline is None:
+            # A newly introduced faction has no prior campaign values.
+            faction_changes[faction.name] = None
+            continue
+        changes = {key: getattr(faction, key) - before for key, before in baseline.items()}
+        if any(changes.values()):
+            faction_changes[faction.name] = changes
     aftermath_lines = apply_mission_aftermath(
         surviving_participants,
         self.mission,
@@ -205,6 +220,7 @@ def resolve_campaign_battle(self, victory: bool, *, defeated_override=None, obje
         debrief_report.reputation_awards,
     )
     self.game_state.latest_mission_debrief = debrief_report.to_dict()
+    self.game_state.latest_mission_debrief["faction_return"] = faction_changes
     self.game_state.latest_mission_debrief["district_return"] = {
         "name": district_at_return.name,
         "changes": {
