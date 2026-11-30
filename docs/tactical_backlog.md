@@ -1843,3 +1843,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Let Continue recover from an unreadable newest slot using the next readable candidate.
 
 - [x] Fall back to an older eligible combat checkpoint when the newest one cannot load.
+
+- [x] Defer combat checkpoint validation until Continue is activated.

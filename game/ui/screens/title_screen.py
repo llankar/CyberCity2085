@@ -55,7 +55,7 @@ class TitleView(arcade.View):
         paths = [SaveSystem.slot_path(i) for i in range(1, SAVE_SLOT_COUNT + 1)]
         from game.combat.checkpoints import iter_combat_checkpoints
 
-        paths.extend(iter_combat_checkpoints())
+        paths.extend(iter_combat_checkpoints(validate=False))
         existing = []
         for path in paths:
             try:

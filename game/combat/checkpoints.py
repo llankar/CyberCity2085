@@ -38,15 +38,17 @@ def checkpoint_info(path):
     return marker,record
 
 
-def iter_combat_checkpoints(directory=Path('runtime/godot_combat/sessions')):
+def iter_combat_checkpoints(directory=Path('runtime/godot_combat/sessions'), *, validate=True):
+    """List newest candidates first; callers may defer validation until loading."""
     candidates=[]
     for name in ['campaign_before.json','campaign_after.json']:
         for path in Path(directory).glob('*/'+name):
             try:candidates.append((path.stat().st_mtime_ns,path))
             except OSError:pass
     for _,path in sorted(candidates,key=lambda x:x[0],reverse=True):
-        try:checkpoint_info(path)
-        except (OSError,ValueError,KeyError,TypeError,AttributeError):continue
+        if validate:
+            try:checkpoint_info(path)
+            except (OSError,ValueError,KeyError,TypeError,AttributeError):continue
         yield path
 
 

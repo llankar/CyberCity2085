@@ -35,7 +35,9 @@ def test_continue_skips_newer_checkpoint_with_unreadable_campaign_data(tmp_path)
     invalid = json.loads(after.read_text(encoding="utf-8"))
     invalid["campaign"] = "broken"
     after.write_text(json.dumps(invalid), encoding="utf-8")
-    candidates = list(iter_combat_checkpoints(after.parent.parent))
+    with patch("game.combat.checkpoints.checkpoint_info") as inspect_checkpoint:
+        candidates = list(iter_combat_checkpoints(after.parent.parent, validate=False))
+    inspect_checkpoint.assert_not_called()
     assert candidates == [after, Path(paths["before"])]
     title = Mock(
         _continue_available=True, _continue_path=after, _continue_candidates=candidates,
