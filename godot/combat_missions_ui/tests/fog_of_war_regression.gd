@@ -415,6 +415,7 @@ func run() -> void:
 	mission.player_units.assign([{"hp": 20, "ap": 3}, {"hp": 20, "ap": 3}])
 	mission._interact_with_objective()
 	assert(mission.objective_progress == 1 and not mission.objective_completed)
+	assert(mission.objective.label == "Complete Download", "the terminal shows the second data theft step")
 	assert(mission.player_units[0].ap == 2)
 	mission.active_player_index = 1
 	mission._interact_with_objective()

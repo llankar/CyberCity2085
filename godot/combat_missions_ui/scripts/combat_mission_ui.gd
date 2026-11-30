@@ -1131,6 +1131,9 @@ func _interact_with_objective() -> void:
 	elif objective_progress == 2 and label == "Establish Field Proxy":
 		objective["label"] = "Complete Download"
 		branch_note = "Field proxy established. Complete the download next squad turn."
+	elif objective_progress == 1 and objective.get("type") in ["data_theft", "data_with_detour"]:
+		objective["label"] = "Complete Download"
+		branch_note = "Download started. Return to the terminal next squad turn."
 	if objective.get("once_per_turn", false):
 		objective["last_interaction_turn"] = turn_number
 	CombatSignals.audio_event.emit("terminal" if action_key in ["HACK", "SABOTAGE", "RETRIEVE", "PLANT", "SEARCH", "REPAIR", "ACTIVATE"] else "door_open")
