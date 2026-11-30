@@ -1900,3 +1900,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Distinguish withdrawal from defeat in agent reactions and retain partial survey progress in the report.
 - [x] Combine squad bonds and tactical memories in the finale for survivors who have both.
 - [x] Verify and capture large-text epilogues with a long roster and working pagination.
+- [x] Check the optimized deployment art in the Windows smoke entry point without importing Arcade.

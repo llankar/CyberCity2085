@@ -42,6 +42,20 @@ def check_bundled_tactical_startup(executable: str, project: Path) -> None:
             )
 
 
+def check_bundled_deployment_art(root: Path) -> None:
+    from PIL import Image
+    from game.ui.deployment_art import DEPLOYMENT_ART
+
+    for asset in DEPLOYMENT_ART.values():
+        try:
+            with Image.open(root / asset) as image:
+                if image.format != "JPEG":
+                    raise ValueError("Expected JPEG")
+                image.load()
+        except (OSError, ValueError) as error:
+            raise RuntimeError(f"Missing or unreadable deployment art: {asset}") from error
+
+
 def run_smoke():
     from game.campaign.story_missions import STORY_MISSIONS
     from game.mission_generation import story_mission_to_template
@@ -63,6 +77,7 @@ def run_smoke():
                 "Neon Highway Chase.mp3", "Cybernetic Final Battle.mp3", "Cybernetic Final Battle 2.mp3"}
     if not expected <= set(music):
         raise RuntimeError("Incomplete bundled MP3 soundtrack")
+    check_bundled_deployment_art(Path.cwd())
     godot_project = Path("godot/combat_missions_ui")
     if not (godot_project / "project.godot").is_file():
         raise RuntimeError("Missing optional Godot project")

@@ -79,6 +79,24 @@ def test_release_spec_bundles_required_runtime_directories():
     assert 'contents_directory="."' in spec
 
 
+def test_bundled_deployment_art_smoke_detects_missing_and_invalid_images(tmp_path):
+    from shutil import copy2
+
+    from game.release_smoke import check_bundled_deployment_art
+    from game.ui.deployment_art import DEPLOYMENT_ART
+
+    with pytest.raises(RuntimeError, match="deployment_badlands.jpg"):
+        check_bundled_deployment_art(tmp_path)
+    for asset in DEPLOYMENT_ART.values():
+        destination = tmp_path / asset
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        copy2(ROOT / asset, destination)
+    check_bundled_deployment_art(tmp_path)
+    (tmp_path / DEPLOYMENT_ART["city"]).write_bytes(b"not a JPEG")
+    with pytest.raises(RuntimeError, match="deployment_city.jpg"):
+        check_bundled_deployment_art(tmp_path)
+
+
 def test_windows_build_creates_a_single_autonomous_installer_by_default():
     script = (ROOT / "tools/build_windows.ps1").read_text(encoding="utf-8")
     installer = (ROOT / "installer/CyberCity2085.iss").read_text(encoding="utf-8")

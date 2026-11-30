@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import pytest
 from PIL import Image
 
-from game.ui.components.utilities.handoff import deployment_art_path
+from game.ui.deployment_art import deployment_art_path
 from tools.packaging_helpers import runtime_asset_data
 
 
