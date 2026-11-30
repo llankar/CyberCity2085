@@ -57,6 +57,7 @@ def main():
         window.dispatch_events()
         window.flip()
         draw()
+        w, h = window.get_size()
         layout = view._headquarters.layout
         assert len([hit for hit in view._hits if hit.action == "hq_room"]) == 12
         assert all(
@@ -64,7 +65,9 @@ def main():
             for hit in view._hits
         )
         for i, r in enumerate(layout.rooms):
-            assert headquarters_target_at(w, h, *r.center) == ROOMS[i][0]
+            assert headquarters_target_at(
+                w, h, *r.center, legacy=view._headquarters.legacy
+            ) == ROOMS[i][0]
         arcade.get_image(0, 0, w, h).save(output / f"hq-{w}x{h}.png")
         sizes.append([w, h])
     after = campaign_snapshot()
@@ -170,7 +173,7 @@ def main():
     visible_text = {
         text.text for text in view._headquarters.paint._texts.values() if text.visible
     }
-    assert {"FONDS", "CRÉDITS", "INTEL", "MATÉRIAUX", "INFLUENCE", "ESC"}.issubset(
+    assert {"FUNDS", "CREDITS", "INTEL", "SALVAGE", "INFLUENCE", "ESC"}.issubset(
         visible_text
     )
     assert not any(text.endswith("…") for text in visible_text)
