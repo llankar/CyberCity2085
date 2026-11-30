@@ -101,7 +101,8 @@ class BattleDebriefSummaryTest(unittest.TestCase):
                     "emotional_tone": "tense",
                     "consequence_type": "injured",
                     "text": "Vera returns injured but keeps the witness alive.",
-                }
+                },
+                {"text": "Vera fell during the extraction."},
             ],
             "decision_key": "Hold extraction under pressure.",
             "risk_taken": "Major narrative risk accepted.",
@@ -156,6 +157,7 @@ class BattleDebriefSummaryTest(unittest.TestCase):
         self.assertEqual(summary["objective_result"], "All objectives completed")
         self.assertEqual(summary["outcome"], "victory")
         self.assertEqual(summary["tactical_moments"], ["Vera fell during the extraction."])
+        self.assertNotIn("Vera fell during the extraction.", summary["narrative_consequences"])
         self.assertIn("Mission funds: ₦+120", summary["rewards"])
         self.assertEqual(summary["equipment_recovery"], ["Recovered: Pulse Rifle x1"])
         self.assertEqual(summary["agent_rows"][0]["kills"], 2)

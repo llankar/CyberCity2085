@@ -121,6 +121,14 @@ def build_battle_debrief_summary(
     narrative_lines.extend(
         _consequence_text(consequence) for consequence in consequences
     )
+    # The saved report repeats tactical moments in its narrative and heroic action.
+    # Remove those copies before they consume the narrative display limit.
+    shown_lines = set(tactical_moments)
+    distinct_narrative_lines = []
+    for line in narrative_lines:
+        if line not in shown_lines:
+            distinct_narrative_lines.append(line)
+            shown_lines.add(line)
 
     agent_rows = []
     for stat in agent_stats:
@@ -224,7 +232,7 @@ def build_battle_debrief_summary(
             for consequence in consequences
             if getattr(consequence, "affected_district", None)
         ],
-        "narrative_consequences": narrative_lines[:10],
+        "narrative_consequences": distinct_narrative_lines[:10],
         "tactical_moments": tactical_moments,
         "relationship_changes": relationship_changes,
         "equipment_recovery": equipment_lines,
