@@ -5,9 +5,14 @@ def show_mission_debrief(self, victory, surviving_participants, all_player_units
     from game.ui.screens.agent_promotion_view import AgentPromotionView, PromotionRecord
     from game.ui.portraits import portrait_path_for_character as _ppfc
     promotions: list[PromotionRecord] = []
+    recorded_levels = {
+        id(unit.character): unit.debrief_level
+        for unit in all_player_units
+        if hasattr(unit, "debrief_level")
+    }
     for char in surviving_participants:
         old_lvl = getattr(char, "_pre_battle_level", char.stats.level)
-        new_lvl = char.stats.level
+        new_lvl = recorded_levels.get(id(char), char.stats.level)
         if new_lvl > old_lvl:
             try:
                 _ppath = _ppfc(char)

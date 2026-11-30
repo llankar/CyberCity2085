@@ -1791,3 +1791,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Preserve the recorded mission stress delta when replaying a resolved debrief.
 
 - [x] Keep mission injuries and casualty status stable when reopening a resolved debrief.
+
+- [x] Attribute promotion levels to the mission that awarded them when reopening the debrief.

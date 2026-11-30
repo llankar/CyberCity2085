@@ -3819,3 +3819,5 @@ Le nombre de tâches DONE et les critères ouverts sont calculés dans [le bilan
 - STRATEGIC-NARRATIVE-INTEGRATION - IN_PROGRESS. Resumed debriefs now use the saved extraction stress and pre-battle value for their stress delta, even if current roster stress has changed. Existing snapshots are compatible. Unified checkpoint suite: 18 passed, including victory, defeat and retreat replay. Next: audit immutable debrief fields for other roster-dependent values.
 
 - STRATEGIC-NARRATIVE-INTEGRATION - IN_PROGRESS. Resumed debriefs show the injuries and casualty status recorded at mission resolution even if the current roster changes. Legacy snapshots derive casualty status from roster membership as before. Unified checkpoint and isolated mission-resolution suites: 78 passed. Next: inspect promotion attribution on replay.
+
+- STRATEGIC-NARRATIVE-INTEGRATION - IN_PROGRESS. Replayed promotion notices use the post-mission level stored in the existing return snapshot instead of counting later level gains. The live character remains available to the upgrade screen. Unified checkpoints: 18 passed. Next: verify promotion screen handling of saved level boundaries.

@@ -35,6 +35,7 @@ def resume_return(state,mission,session_id):
         unit.debrief_stress_delta = row['character'].get('stress', char.stress) - row['pre_stress']
         unit.debrief_injuries = list(row['character'].get('injuries', []))
         unit.debrief_kia = row.get('kia', name not in current)
+        unit.debrief_level = row['character']['stats'].get('level', char.stats.level)
         for key,value in row['metrics'].items():
             if value is not None:setattr(unit,'_'+key,value)
         units.append(unit)
