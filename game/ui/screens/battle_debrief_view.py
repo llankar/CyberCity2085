@@ -313,6 +313,20 @@ def build_consequence_summary_lines(
         ])
 
     consequences = _applied_consequences(mission, victory, triggered_complication)
+    faction_effects = {
+        "faction_hostility": "Hostility",
+        "faction_influence": "Influence",
+        "faction_legitimacy": "Public legitimacy",
+    }
+    section("FACTION FALLOUT", [
+        f"{consequence.affected_faction}: " + ", ".join(
+            f"{label} {consequence.mechanical_effects[key]:+}"
+            for key, label in faction_effects.items() if key in consequence.mechanical_effects
+        )
+        for consequence in consequences
+        if consequence.affected_faction and game_state.get_faction(consequence.affected_faction) is not None
+        and any(key in consequence.mechanical_effects for key in faction_effects)
+    ])
     effects = dict.fromkeys(display_name(tag) for consequence in consequences
                             for tag in _tag_names(consequence.tags))
     section("NEW DEVELOPMENTS", list(effects))

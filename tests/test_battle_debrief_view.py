@@ -214,3 +214,16 @@ class BattleDebriefSummaryTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+def test_retreat_consequence_panel_reports_faction_fallout():
+    state = GameState()
+    mission = _mission()
+    mission.failure_consequences = [Consequence(
+        affected_district=mission.district,
+        affected_faction=mission.target_faction,
+        mechanical_effects={"faction_hostility": 3, "media_heat": 2},
+    )]
+    state.apply_consequence(mission.failure_consequences[0])
+    lines = build_consequence_summary_lines(state, False, mission, [])
+    index = lines.index("FACTION FALLOUT")
+    assert lines[index + 1] == "Chrome Jackals: Hostility +3"
