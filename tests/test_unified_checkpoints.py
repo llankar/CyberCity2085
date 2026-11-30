@@ -211,3 +211,33 @@ def test_interrupted_combat_opens_debrief_automatically(tmp_path, phase):
         view.on_update(.1)
         show.assert_called_once()
     assert state.latest_mission_debrief["mission_outcome"] == "retreat"
+
+def test_reopened_debrief_preserves_complication_and_medical_support(tmp_path):
+    from game.consequences import Consequence
+    from game.mission_templates import MissionComplication
+    from game.ui.screens.battle_debrief_view import build_consequence_summary_lines
+
+    state, mission, session, result = scenario(tmp_path)
+    complication = MissionComplication(
+        key="relay_trace", name="Relay Trace", trigger_text="The relay exposes the withdrawal.",
+        risk_threshold=1,
+        consequence=Consequence(
+            affected_faction="Chrome Jackals", mechanical_effects={"faction_hostility": 3},
+        ),
+    )
+    mission.possible_complications = [complication]
+    result["outcome"] = "retreat"
+    result["agents"][0]["ally_hp_restored"] = 2
+    assert resolve_godot_result(state, mission, result, session["session_id"]) is not None
+    hostility = state.get_faction("Chrome Jackals").hostility_to_player
+    path = state.combat_sessions[session["session_id"]]["checkpoints"]["after"]
+
+    restored, sid = load_combat_checkpoint(path)
+    context, _, units = resume_return(restored, mission, sid)
+    assert context.triggered_complication.key == complication.key
+    assert units[0]._ally_hp_restored == 2
+    lines = build_consequence_summary_lines(restored, False, mission, [], context.triggered_complication)
+    assert "Chrome Jackals: Hostility +3" in lines
+    assert complication.trigger_text in lines
+    assert resolve_godot_result(restored, mission, result, sid) is None
+    assert restored.get_faction("Chrome Jackals").hostility_to_player == hostility

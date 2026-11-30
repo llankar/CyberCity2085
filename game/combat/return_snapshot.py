@@ -15,7 +15,7 @@ def build_return_snapshot(context,survivors,units,victory):
             pre_level=getattr(char,'_pre_battle_level',char.stats.level),
             pre_stress=getattr(char,'_pre_battle_stress',char.stress),
             xp=getattr(char,'_mission_xp_gained',0),
-            metrics={key:getattr(unit,'_'+key,None) for key in ['kills','damage_dealt','damage_taken','actions_used','objective_contribution']}))
+            metrics={key:getattr(unit,'_'+key,None) for key in ['kills','damage_dealt','damage_taken','actions_used','objective_contribution','ally_hp_restored']}))
     return dict(victory=victory,units=rows,surviving_names=[c.name for c in survivors],
         complication=context.triggered_complication.to_dict() if context.triggered_complication else None)
 
