@@ -44,10 +44,23 @@ def ensure_mission_templates(game_state: GameState) -> None:
     """Ensure there is a selectable mission board and clamp the selected index."""
     from .campaign.story_missions import STORY_MISSIONS_BY_ID
 
+    campaign = game_state.campaign
+    completed = set(campaign.completed_story_missions)
+    stale_story_contract = any(
+        mission.id in STORY_MISSIONS_BY_ID
+        and (
+            campaign.ending is not None
+            or STORY_MISSIONS_BY_ID[mission.id].act != campaign.current_act
+            or mission.id in completed
+            or f"story_complete_{mission.id}" in campaign.act_triggers_seen
+        )
+        for mission in game_state.mission_templates
+    )
     if (
         not game_state.mission_templates
         or game_state.mission_board_generated_day != game_state.calendar.current_day
         or game_state.mission_board_version < 2
+        or stale_story_contract
     ):
         game_state.mission_templates = generate_mission_board(game_state)
         game_state.mission_board_generated_day = game_state.calendar.current_day

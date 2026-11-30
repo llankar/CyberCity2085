@@ -13,6 +13,17 @@ from game.mission_system import ensure_mission_templates, resolve_mission_outcom
 
 
 class MissionGenerationTest(unittest.TestCase):
+    def test_same_day_board_replaces_story_completed_under_legacy_rules(self):
+        state = GameState()
+        state.campaign.current_act = 5
+        ensure_mission_templates(state)
+        self.assertIn("sm_act5_citadel", {mission.id for mission in state.mission_templates})
+        state.campaign.record_trigger("story_complete_sm_act5_citadel")
+        self.assertEqual(state.mission_board_generated_day, state.calendar.current_day)
+        ensure_mission_templates(state)
+        story_ids = [mission.id for mission in state.mission_templates if mission.id.startswith("sm_")]
+        self.assertEqual(story_ids, ["sm_act5_expose"])
+
     def test_story_board_refreshes_after_same_day_progress_and_reload(self):
         from game.campaign.service import record_story_mission_complete
 

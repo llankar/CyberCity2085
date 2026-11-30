@@ -1825,3 +1825,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Show full authored story context in tactical world-map briefings.
 
 - [x] Refresh the current story contract after progress on the same campaign day.
+
+- [x] Refresh saved mission boards containing stale story contracts.
