@@ -1,0 +1,87 @@
+"""Generate one experimental Hunyuan mesh per combat atlas on E:."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import sys
+from unittest.mock import patch
+
+from PIL import Image
+
+import run_hunyuan_shape
+
+
+def extract_idle(metadata_path: Path, project: Path, destination: Path) -> None:
+    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    width, height = metadata["frame_size"]
+    directions = metadata["directions"].split(",")
+    frame = metadata["animations"]["idle"]["rows"][directions.index("SE")][0]
+    with Image.open(project / metadata["texture"]) as atlas:
+        columns = atlas.width // width
+        row, column = divmod(frame, columns)
+        left, top = column * width, row * height
+        sprite = atlas.crop((left, top, left + width, top + height)).convert("RGBA")
+    bounds = sprite.getbbox()
+    if bounds is None:
+        raise ValueError(f"Empty reference for {metadata_path.stem}")
+    sprite.crop(bounds).save(destination)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("project", type=Path)
+    parser.add_argument("--limit", type=int)
+    parser.add_argument("--representatives", action="store_true")
+    parser.add_argument("--paint", action="store_true", help="Texture existing meshes with local Paint weights")
+    args = parser.parse_args()
+    lab = Path(os.environ["LAB"]).resolve()
+    if lab != Path("/mnt/e/CyberCity2085-3d-lab"):
+        raise ValueError("Actor generation must use the lab on E:")
+    references = lab / "sources/actor_catalogue"
+    output = lab / "generated/actor_catalogue"
+    references.mkdir(parents=True, exist_ok=True)
+    atlases = sorted((args.project / "assets/combat_visual/animations").glob("*.json"))
+    if not atlases:
+        raise ValueError("No combat atlases found")
+    if args.representatives:
+        atlases = [
+            next(path for path in atlases if path.stem.startswith(prefix + "_"))
+            for prefix in ("agent", "enemy", "robot", "power", "vehicle")
+        ]
+    failures = []
+    for metadata in atlases[:args.limit]:
+        reference = references / f"{metadata.stem}.png"
+        target = output / metadata.stem
+        try:
+            if args.paint:
+                from run_hunyuan_paint168 import main as paint
+
+                painted = target / "paint"
+                report = painted / "result.json"
+                if report.exists() and json.loads(report.read_text(encoding="utf-8")).get("status") == "PASS":
+                    continue
+                with patch.object(sys, "argv", [
+                    "run_hunyuan_paint168", "--local-only", "--mesh", str(target / "mesh.glb"),
+                    "--reference", str(reference), "--output", str(painted), "--label", metadata.stem,
+                ]):
+                    paint()
+                continue
+            extract_idle(metadata, args.project, reference)
+            print(f"Generating {metadata.stem}", flush=True)
+            with patch.object(sys, "argv", [
+                "run_hunyuan_shape", "rook", "--reference", str(reference),
+                "--output", str(target),
+            ]):
+                run_hunyuan_shape.main()
+        except Exception as exc:
+            failures.append(metadata.stem)
+            print(f"{metadata.stem}: {exc}", file=sys.stderr, flush=True)
+            if len(failures) == 3:
+                raise RuntimeError("Three failed generations. Inspect the batch log.") from exc
+    if failures:
+        raise RuntimeError(f"Failed actors: {', '.join(failures)}")
+
+
+if __name__ == "__main__":
+    main()

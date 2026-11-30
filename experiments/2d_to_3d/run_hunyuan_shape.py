@@ -30,7 +30,6 @@ def main():
         source = lab / "generated/phase2/reference175/rook_unarmed.png"
     if args.subject == "stealth_vtol":
         source = lab / "sources/vtol220/reference.png"
-    digest = hashlib.sha256(source.read_bytes()).hexdigest()
     output = lab / f"generated/phase2/{'hunyuan175' if args.subject=='rook_unarmed' else 'hunyuan166'}/{trial}"
     if args.subject == "stealth_vtol":
         output = lab / "generated/phase2/hunyuan220/stealth_vtol"
@@ -40,7 +39,7 @@ def main():
         source=args.reference.resolve();output=args.output.resolve()
         if not source.is_relative_to(lab) or not output.is_relative_to(lab/'generated'):
             raise ValueError('Custom experiments must remain inside E: lab')
-        digest=hashlib.sha256(source.read_bytes()).hexdigest()
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()
     output.mkdir(parents=True, exist_ok=True)
     evidence = output / "result.json"
     if evidence.exists():
