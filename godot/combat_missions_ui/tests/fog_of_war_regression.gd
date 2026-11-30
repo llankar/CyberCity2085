@@ -308,6 +308,8 @@ func run() -> void:
 		{"hp": 20, "position": Vector2i(5, 8), "enemy_theme": "corp_37", "enemy_subtype": "commander"},
 	])
 	assert(mission._enemy_engagement_target(0, "grunt", 10) == 1, "linked follower shares commander target")
+	assert(mission._enemy_hit_chance(0, 0, "FIRE", 60.0) == 50.0)
+	assert(mission._enemy_hit_chance(0, 0, "PSI", 60.0) == 48.0)
 	assert(mission._enemy_engagement_target(0, "grunt", 2) == 0, "follower cannot fire beyond range")
 	mission.enemy_units[0]["vision_range"] = 2
 	assert(mission._enemy_engagement_target(0, "grunt", 10) == 0, "command link cannot reveal targets")
@@ -337,6 +339,7 @@ func run() -> void:
 	var link_wall: Array[Dictionary] = [{"cell": Vector2i(5, 6), "solid": true}]
 	board.configure(Vector2(1280, 720), null, link_wall, center)
 	assert(mission._linked_enemy_commander(0) == -1, "opaque wall breaks commander link")
+	assert(mission._enemy_hit_chance(0, 0, "FIRE", 60.0) == 48.0)
 	mission.enemy_units.clear()
 	for action in ["EXTRACT", "RESCUE", "HACK"]:
 		mission.objective = {"needs_marker": true, "action_key": action}

@@ -2242,6 +2242,17 @@ func _advance_defense_breacher(enemy_index: int) -> bool:
 		_visual_move_token(key, best_route.slice(0, 2), enemy)
 	return true
 
+func _enemy_hit_chance(enemy_index: int, target_index: int, attack_type: String, base_hit: float) -> float:
+	var enemy := enemy_units[enemy_index]
+	var target := player_units[target_index]
+	# One point of supported aim has the same two-point weight as player aim.
+	var command_bonus := 2.0 if attack_type == "FIRE" and _linked_enemy_commander(enemy_index) >= 0 else 0.0
+	var defense := int(target.get("defense", 4))
+	var cover := _cover_hit_penalty(enemy, target, attack_type)
+	var chance := clampf(base_hit + command_bonus - defense * 3.0 - cover, 10.0, 90.0)
+	return chance - 12.0 if target_index in defend_indices else chance
+
+
 func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_point: Vector2 = Vector2.INF, suppress: bool = false) -> void:
 	var enemy  := enemy_units[enemy_index] as Dictionary
 	var target := player_units[target_index] as Dictionary
@@ -2262,11 +2273,10 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 	if melee:
 		damage += maxi(2, ceili(float(damage) / 4.0))
 
-	var defense: int = int(target.get("defense", 4))
-	var chance: float = clampf(base_hit - float(defense) * 3.0 - _cover_hit_penalty(enemy, target, "FIRE" if not melee and not is_psi else ""), 10.0, 90.0)
+	var attack_type := "MELEE" if melee else ("PSI" if is_psi else "FIRE")
+	var chance := _enemy_hit_chance(enemy_index, target_index, attack_type, base_hit)
 	if target_index in defend_indices:
-		damage  = maxi(0, damage - 1)
-		chance -= 12.0
+		damage = maxi(0, damage - 1)
 
 	# Lunge animation toward target
 	var ekey := "e%d" % enemy_index
@@ -2274,7 +2284,6 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 	var enemy_audio := "psi" if is_psi else ("fire_sniper" if subtype == "sniper" else ("fire_pistol" if subtype == "grunt" else "fire"))
 	if melee:
 		enemy_audio = "melee"
-	var attack_type := "MELEE" if melee else ("PSI" if is_psi else "FIRE")
 	var present_attack := func():
 		_visual_attack(ekey, pkey, attack_type, "", aim_point)
 		CombatSignals.audio_event.emit(enemy_audio)
