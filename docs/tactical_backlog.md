@@ -1913,3 +1913,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-PHANTOM-SENSOR-LOCK - Give the Phantom a short-range, higher-accuracy alternative to EMP Pulse.
 
 - [x] 3D-ROTORCRAFT-RELEASE - Verify portable Godot model selection and role-appropriate rotor playback for the five newly selected individual rotorcraft.
+
+- [x] 3D-NATIVE-MAP-IMPORT - Verify native mesh import for all 122 production map IDs using the installed portable index.
