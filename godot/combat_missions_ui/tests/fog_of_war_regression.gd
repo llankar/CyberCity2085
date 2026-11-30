@@ -334,6 +334,12 @@ func run() -> void:
 	assert("suppressed" in mission.player_units[1].status_effects)
 	assert(mission._player_move_budget(mission.player_units[1]) == 2 and mission.player_units[1].ap == 4)
 	mission.active_player_index = 1
+	mission._hud = load("res://scripts/visual_hud.gd").new()
+	mission._update_visual_context()
+	assert(mission._hud.action_tooltips["Move"].begins_with("Move up to 2 tiles."))
+	assert("Suppressed:" in mission._hud.action_tooltips["Move"])
+	mission._hud.free()
+	mission._hud = base_hud
 	mission._move_active_unit_to(Vector2i(8, 9))
 	assert(mission.status_line.begins_with("Suppressed:"))
 	mission.battle_started = true

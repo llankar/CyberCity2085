@@ -3077,6 +3077,9 @@ func _update_visual_context() -> void:
 	var active := _current_active_player()
 	_update_prop_occlusion()
 	if not _hud.has_signal("quality_changed"): return
+	_hud.action_tooltips["Move"] = "Move up to %d tiles. Each tile costs 1 AP." % _player_move_budget(active)
+	if "suppressed" in active.get("status_effects", []):
+		_hud.action_tooltips["Move"] += " Suppressed: movement range reduced by up to 2 tiles."
 	_hud.precision_targets.clear()
 	for index in range(enemy_units.size()):
 		var enemy := enemy_units[index]
