@@ -68,6 +68,11 @@ class MissionTemplate:
     tags: list[SavageTag] = field(default_factory=list)
     relation_impact: str = "low"
     emotional_impact_hint: dict = field(default_factory=dict)
+    defense_turn_limit: int | None = None
+
+    @property
+    def defense_turns(self) -> int:
+        return max(4, int(self.defense_turn_limit or (self.duration_days or 1) * 4))
 
     def to_dict(self) -> dict:
         return {
@@ -93,6 +98,7 @@ class MissionTemplate:
             "risk_level": self.risk_level,
             "fund_reward": self.fund_reward,
             "duration_days": max(1, int(self.duration_days)),
+            **({"defense_turn_limit": self.defense_turn_limit} if self.defense_turn_limit is not None else {}),
             "tags": [tag.to_dict() for tag in self.tags],
             "relation_impact": self.relation_impact,
             "emotional_impact_hint": dict(self.emotional_impact_hint),
@@ -148,6 +154,7 @@ class MissionTemplate:
             risk_level=data.get("risk_level", 1),
             fund_reward=int(data.get("fund_reward", 0)),
             duration_days=max(1, int(data.get("duration_days", 1))),
+            defense_turn_limit=data.get("defense_turn_limit"),
             tags=[SavageTag.from_dict(tag) for tag in data.get("tags", [])],
             relation_impact=str(data.get("relation_impact", "low")),
             emotional_impact_hint=emotional_impact_hint,

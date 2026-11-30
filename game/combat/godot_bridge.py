@@ -101,7 +101,7 @@ def _mission_payload(mission: MissionTemplate) -> dict[str, Any]:
         }
     elif payload["objective_type"] == "defend":
         payload["objective_geometry"] = {
-            "defend_turns_required": max(4, (mission.duration_days or 1) * 4),
+            "defend_turns_required": mission.defense_turns,
         }
     elif payload["objective_type"] in {
         "data_theft", "data_with_detour", "extract", "safe_extraction", "sabotage", "sabotage_window",

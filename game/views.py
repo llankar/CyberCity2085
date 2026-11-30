@@ -3498,7 +3498,7 @@ class BattleView(GameView):
             )
             self.combat_state.tactical_flags["assassination_target"] = self._assassination_target
         elif obj_type == "defend" and self.mission:
-            self._defend_turns_needed = max(4, (self.mission.duration_days or 1) * 4)
+            self._defend_turns_needed = self.mission.defense_turns
             self.combat_state.tactical_flags["defend_turns_required"] = self._defend_turns_needed
 
     def _handle_deployment_key(self, key: int) -> None:

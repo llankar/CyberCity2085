@@ -50,7 +50,7 @@ def test_vector_engines_shorten_launched_mission_and_boost_both_combat_clients()
     mission = MissionTemplate(
         id="vector", title="Vector", objective_text="Deploy",
         target_faction="Starvers", district="Chrome", district_pressure={},
-        starting_enemy_count=3, duration_days=3,
+        starting_enemy_count=3, duration_days=3, objective_type="defend",
     )
     state = GameState(
         characters=[agent], selected_agent_names=[agent.name],
@@ -60,6 +60,8 @@ def test_vector_engines_shorten_launched_mission_and_boost_both_combat_clients()
     state.mission_board_version = 2
     launched = launch_selected_mission(state)
     assert launched.duration_days == 2
+    assert launched.defense_turns == 12
+    assert MissionTemplate.from_dict(launched.to_dict()).defense_turns == 12
     assert deployment_duration_days(state, mission) == launched.duration_days
     assert mission.duration_days == 3
     assert build_mission_briefing_facts(state, launched)["duration_days"] == 2
@@ -71,6 +73,7 @@ def test_vector_engines_shorten_launched_mission_and_boost_both_combat_clients()
     assert unit.stats.defense == baseline.stats.defense + 2
     assert unit.initiative_bonus == baseline.initiative_bonus + 1
     payload = build_godot_combat_payload(state, launched)
+    assert payload["mission"]["objective_geometry"]["defend_turns_required"] == 12
     assert payload["squad"][0]["defense"] == baseline.stats.defense + 2
     assert payload["squad"][0]["initiative"] > 0
     assert payload["combat_ui"]["deployment_upgrades"] == ["vector_engines", "armored_cradle"]

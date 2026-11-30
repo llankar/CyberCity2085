@@ -247,7 +247,7 @@ def _simulate(theme, level, risk, count, seed, policy, layout, max_turns, object
     cover = [CoverNode(6, 4, "high", False), CoverNode(7, 6, "low")] if layout == "cover" else []
     state = CombatState(mission, allies, enemies, objective=objective)
     if objective_kind == "defend" and mission_template is not None:
-        state.tactical_flags["defend_turns_required"] = max(4, (mission.duration_days or 1) * 4)
+        state.tactical_flags["defend_turns_required"] = mission.defense_turns
     width, height, terrain = 640, 384, None
     if map_path is not None:
         from game.map_terrain import build_terrain_profile

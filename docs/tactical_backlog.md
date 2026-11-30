@@ -1666,3 +1666,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - GODOT-AOE-PREVIEW-3D - DONE. The native battlefield draws the blast footprint and distinguishes visible targets.
 - GODOT-STRIKE-TARGETING-LIFECYCLE - DONE. Expending the Nighthawk strike clears targeting and stale blast previews.
 - GODOT-VECTOR-ENGINES-OPENING - DONE. Upgraded opening focus uses initiative without changing manual agent selection.
+- VECTOR-ENGINES-DEFENSE-TIMER - DONE. Shorter deployment travel preserves the authored defense objective timer.
