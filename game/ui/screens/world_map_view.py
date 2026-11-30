@@ -137,6 +137,18 @@ def _story_briefing(mission: "MissionTemplate") -> str:
     return story.briefing if story is not None else ""
 
 
+def _story_retry_line(game_state: "GameState", mission: "MissionTemplate") -> str:
+    for record in reversed(game_state.combat_sessions.values()):
+        if record.get("mission_id") != mission.id or record.get("status") != "applied":
+            continue
+        outcome = record.get("confirmed_result", {}).get("outcome")
+        return {
+            "retreat": "PREVIOUS ATTEMPT // Tactical retreat. Objective still open.",
+            "defeat": "PREVIOUS ATTEMPT // Squad defeated. Objective still open.",
+        }.get(outcome, "")
+    return ""
+
+
 def build_world_map_layout(
     width: int, height: int, selected_pin_x: int | None = None
 ) -> WorldMapLayout:
@@ -667,6 +679,8 @@ class MissionWorldMapView(GameView):
                 if warning := _breakdown_warning(selected, mission):
                     paragraph(warning, 12, colors.accent_warning_text, 10, True)
                 if story_briefing := _story_briefing(mission):
+                    if retry := _story_retry_line(self.game_state, mission):
+                        paragraph(retry, 12, colors.accent_warning_text, 10, True)
                     paragraph(story_briefing, 12)
                 tactical = build_tactical_briefing(mission, selected)
                 paragraph("HOSTILES // " + tactical.enemy_label, 13, color, 10, True)

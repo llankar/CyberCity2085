@@ -11,7 +11,9 @@ from game.ui.screens.world_map import (
     mission_label_text,
     mission_site_name,
 )
-from game.ui.screens.world_map_view import build_world_map_layout, _compact_briefing_lines, _story_briefing
+from game.ui.screens.world_map_view import (
+    build_world_map_layout, _compact_briefing_lines, _story_briefing, _story_retry_line,
+)
 
 
 def _mission(title: str, district: str = "Chrome Warrens", objective_text: str = "Test the map flow.") -> MissionTemplate:
@@ -88,6 +90,21 @@ class WorldMapUITest(unittest.TestCase):
         mission.id = "sm_act5_seven_minutes"
         self.assertEqual(_story_briefing(mission), STORY_MISSIONS_BY_ID[mission.id].briefing)
         self.assertIn("emergency authority", _story_briefing(mission))
+
+    def test_story_retry_uses_last_applied_attempt_for_the_selected_mission(self):
+        from game.gamestate import GameState
+
+        state = GameState()
+        mission = _mission("Seven Minutes to Dawn")
+        mission.id = "sm_act5_seven_minutes"
+        state.combat_sessions = {
+            "earlier": {"mission_id": mission.id, "status": "applied", "confirmed_result": {"outcome": "defeat"}},
+            "last": {"mission_id": mission.id, "status": "applied", "confirmed_result": {"outcome": "retreat"}},
+            "pending": {"mission_id": mission.id, "status": "pending"},
+        }
+        self.assertIn("Tactical retreat", _story_retry_line(state, mission))
+        mission.id = "sm_act5_expose"
+        self.assertEqual(_story_retry_line(state, mission), "")
 
     def test_mission_board_shortcuts_mention_map_pins(self):
         shortcuts = active_shortcuts_for_screen("mission_board", has_room_open=False)

@@ -1827,3 +1827,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Refresh the current story contract after progress on the same campaign day.
 
 - [x] Refresh saved mission boards containing stale story contracts.
+
+- [x] Surface the last confirmed tactical attempt when retrying a story contract.
