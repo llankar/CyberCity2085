@@ -1,0 +1,61 @@
+﻿"""Render representative NLA poses under a neutral isometric camera."""
+import argparse
+from pathlib import Path
+import sys
+
+import bpy
+from mathutils import Vector
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    args.output.mkdir(parents=True, exist_ok=True)
+
+    scene = bpy.context.scene
+    actions = ("Idle", "Walk", "Shoot")
+    rig = next(
+        obj for obj in scene.objects
+        if obj.type == "ARMATURE" and obj.animation_data
+        and all(action in obj.animation_data.nla_tracks for action in actions)
+    )
+    tracks = rig.animation_data.nla_tracks
+    for track in tracks:
+        track.mute = True
+
+    target = Vector((0, 0, 0.9))
+    bpy.ops.object.camera_add(location=(3, -4, 4.6))
+    camera = bpy.context.object
+    camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
+    camera.data.type = "ORTHO"
+    camera.data.ortho_scale = 2.4
+    scene.camera = camera
+
+    for location, energy, size in (((2, -4, 5), 900, 4), ((-4, -1, 3), 600, 3), ((1, 3, 4), 800, 3)):
+        bpy.ops.object.light_add(type="AREA", location=location)
+        light = bpy.context.object
+        light.data.energy = energy
+        light.data.size = size
+        light.rotation_euler = (target - light.location).to_track_quat("-Z", "Y").to_euler()
+
+    scene.render.engine = "CYCLES"
+    scene.cycles.samples = 12
+    scene.cycles.use_denoising = True
+    scene.render.film_transparent = True
+    scene.render.image_settings.file_format = "PNG"
+    for action in actions:
+        track = tracks[action]
+        track.mute = False
+        strip = track.strips[0]
+        scene.frame_set(round((strip.frame_start + strip.frame_end) / 2))
+        for resolution in (384, 96):
+            scene.render.resolution_x = scene.render.resolution_y = resolution
+            scene.render.resolution_percentage = 100
+            scene.render.filepath = str(args.output / f"{action}-{resolution}.png")
+            bpy.ops.render.render(write_still=True)
+        track.mute = True
+
+
+if __name__ == "__main__":
+    main()
