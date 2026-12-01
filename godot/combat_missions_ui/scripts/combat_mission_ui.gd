@@ -130,6 +130,9 @@ var selected_target_index: int = 0
 var enemy_turn_timer  : float = 0.0
 var _enemy_handoff_pending := false
 var _enemy_feedback_until := 0.0
+var _enemy_ranged_presentations := 0
+const ENEMY_SHOT_SPACING := 0.13
+const ENEMY_MAX_SHOT_DELAY := 0.52
 const ENEMY_FEEDBACK_BEAT := 0.18
 const VisualFX = preload("res://scripts/combat_visual_fx.gd")
 var enemy_turn_duration: float = 0.9
@@ -1965,6 +1968,7 @@ func _end_player_turn() -> void:
 
 func _resolve_enemy_turn() -> void:
 	if turn_side != "enemy" or _enemy_handoff_pending: return
+	_enemy_ranged_presentations = 0
 	for i in range(enemy_units.size()):
 		enemy_units[i].erase("raider_overwatch")
 		enemy_units[i].erase("sludge_cell")
@@ -2551,11 +2555,8 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 	if melee:
 		enemy_audio = "melee"
 	var present_attack := func(hit: bool, amount: int, lethal: bool):
-		var present := func():
+		var present := func(animate_feedback: bool):
 			var impact_delay := _visual_attack(ekey, pkey, attack_type, "", aim_point)
-			var animate_feedback := visual_mode and _is_enemy_visible_to_player(enemy_index) \
-					and is_instance_valid(_unit_tokens.get(ekey)) and is_instance_valid(_unit_tokens.get(pkey)) \
-					and not bool(handoff.get("accessibility", {}).get("reduced_motion", false))
 			if turn_side == "enemy" and animate_feedback:
 				var beat := impact_delay + VisualFX.BALLISTIC_TRAIL_TIME - VisualFX.BALLISTIC_TRAVEL_TIME \
 					if attack_type == "FIRE" else ENEMY_FEEDBACK_BEAT
@@ -2572,11 +2573,24 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 				create_tween().tween_callback(impact).set_delay(impact_delay)
 			else:
 				impact.call()
+		var after_move := func():
+			var animate_feedback := visual_mode and _is_enemy_visible_to_player(enemy_index) \
+					and is_instance_valid(_unit_tokens.get(ekey)) and is_instance_valid(_unit_tokens.get(pkey)) \
+					and not bool(handoff.get("accessibility", {}).get("reduced_motion", false))
+			if turn_side == "enemy" and attack_type == "FIRE" and animate_feedback and is_inside_tree():
+				var delay := minf(_enemy_ranged_presentations * ENEMY_SHOT_SPACING, ENEMY_MAX_SHOT_DELAY)
+				_enemy_ranged_presentations += 1
+				if delay > 0.0:
+					# Keep the phase open while the queued shot is waiting to start.
+					_enemy_feedback_until = maxf(_enemy_feedback_until, elapsed_time + delay + VisualFX.BALLISTIC_TRAIL_TIME)
+					create_tween().tween_callback(present.bind(animate_feedback)).set_delay(delay)
+					return
+			present.call(animate_feedback)
 		var token = _unit_tokens.get(ekey)
 		if is_instance_valid(token) and token.has_method("after_move"):
-			token.after_move(present)
+			token.after_move(after_move)
 		else:
-			present.call()
+			after_move.call()
 
 	if randf() * 100.0 >= chance:
 		_log_event("%s misses %s." % [str(enemy.get("name","?")), str(target.get("name","?"))])

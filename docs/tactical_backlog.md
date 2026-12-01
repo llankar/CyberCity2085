@@ -2320,66 +2320,66 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Stage exact models for all 233 actor IDs. The portable coverage audit and grouped last-three native action checks passed.
 - [ ] Verify the complete catalogue in the Windows package and finish representative combat and artistic checks.
 
-- [x] 3D-WINDOWS-STAGED-NATIVE-IMPORT — Godot from the Windows staging bundle loaded 122/122 map IDs and 233/233 exact actor IDs. The 213 non-wreck actors contain clips.
-- [ ] 3D-WINDOWS-INSTALLED-COMBAT — Verify the completed autonomous installer in isolation and run representative tactical scenarios with performance and visual evidence.
+- [x] 3D-WINDOWS-STAGED-NATIVE-IMPORT ï¿½ Godot from the Windows staging bundle loaded 122/122 map IDs and 233/233 exact actor IDs. The 213 non-wreck actors contain clips.
+- [ ] 3D-WINDOWS-INSTALLED-COMBAT ï¿½ Verify the completed autonomous installer in isolation and run representative tactical scenarios with performance and visual evidence.
 
-- [x] 3D-WINDOWS-STAGED-TACTICAL-RENDER — Capture and measure native 1080p rendering on one interior and one outdoor map using the Windows bundle. Live combat performance and balance remain open.
+- [x] 3D-WINDOWS-STAGED-TACTICAL-RENDER ï¿½ Capture and measure native 1080p rendering on one interior and one outdoor map using the Windows bundle. Live combat performance and balance remain open.
 
-- [x] 3D-TACTICAL-ACTOR-FILL — Add actor-only fill lighting and verify all native actor meshes are assigned to it.
+- [x] 3D-TACTICAL-ACTOR-FILL ï¿½ Add actor-only fill lighting and verify all native actor meshes are assigned to it.
 
-- [ ] TACTICAL-PILOTED-ARMOR-EFFECTIVENESS — Reproduce the 36-turn seed-0 engagements in native Godot with matched distance and targets before any balance change.
+- [ ] TACTICAL-PILOTED-ARMOR-EFFECTIVENESS ï¿½ Reproduce the 36-turn seed-0 engagements in native Godot with matched distance and targets before any balance change.
 
-- [x] TACTICAL-SUPPORT-CHASSIS-AIM — Forward actual robot and armor aim through the Godot bridge with a regression for modern and legacy payloads.
+- [x] TACTICAL-SUPPORT-CHASSIS-AIM ï¿½ Forward actual robot and armor aim through the Godot bridge with a regression for modern and legacy payloads.
 
-- [x] TACTICAL-GODOT-PILOTED-DEPLOYMENT — Reuse shared deployment and link suit results to the frozen pilot.
-- [ ] TACTICAL-NATIVE-REGIONAL-GATE — Diagnose the regional native failures with bundled Godot and review the piloted armor encounter separately.
+- [x] TACTICAL-GODOT-PILOTED-DEPLOYMENT ï¿½ Reuse shared deployment and link suit results to the frozen pilot.
+- [ ] TACTICAL-NATIVE-REGIONAL-GATE ï¿½ Diagnose the regional native failures with bundled Godot and review the piloted armor encounter separately.
 
-- [x] TACTICAL-NATIVE-REGIONAL-GATE — Await native enemy presentation and verify all 15 isolated regional scenarios in both Godot versions.
+- [x] TACTICAL-NATIVE-REGIONAL-GATE ï¿½ Await native enemy presentation and verify all 15 isolated regional scenarios in both Godot versions.
 
-- [x] 3D-WINDOWS-6ED788F7 — Verify installed catalogue parity and standalone smoke for the full-catalogue candidate.
-- [x] TACTICAL-PILOTED-NATIVE-RECON — Capture a complete rendered native objective with one piloted suit and no duplicate foot unit.
+- [x] 3D-WINDOWS-6ED788F7 ï¿½ Verify installed catalogue parity and standalone smoke for the full-catalogue candidate.
+- [x] TACTICAL-PILOTED-NATIVE-RECON ï¿½ Capture a complete rendered native objective with one piloted suit and no duplicate foot unit.
 
-- [x] TACTICAL-NATIVE-EXCHANGE-SAMPLE — Measure visible enemy movement, hit/miss and return to player control in a rendered native exchange.
+- [x] TACTICAL-NATIVE-EXCHANGE-SAMPLE ï¿½ Measure visible enemy movement, hit/miss and return to player control in a rendered native exchange.
 
-- [x] TACTICAL-NATIVE-LIVE-FRAMES — Measure rendering with moving and firing enemy groups at 1080p independently of Movie Maker.
+- [x] TACTICAL-NATIVE-LIVE-FRAMES ï¿½ Measure rendering with moving and firing enemy groups at 1080p independently of Movie Maker.
 
-- [x] 3D-NAMED-SQUAD-APPEARANCES — Assign distinct staged tactical models to Rook, Longshot, Oracle and Null.
+- [x] 3D-NAMED-SQUAD-APPEARANCES ï¿½ Assign distinct staged tactical models to Rook, Longshot, Oracle and Null.
 
-- [x] 3D-NAMED-SQUAD-NATIVE-REVIEW — Verify exact tactical model selection and inspect the four agents together at 1080p.
+- [x] 3D-NAMED-SQUAD-NATIVE-REVIEW ï¿½ Verify exact tactical model selection and inspect the four agents together at 1080p.
 
-- [x] 3D-ROOK-NULL-MIDTONE-TEXTURES — Promote tactical texture corrections after native before/after review.
+- [x] 3D-ROOK-NULL-MIDTONE-TEXTURES ï¿½ Promote tactical texture corrections after native before/after review.
 
-- [ ] 3D-WINDOWS-E5059040 — Finish compiling and verify the autonomous candidate with updated 3D textures and tactical corrections.
+- [ ] 3D-WINDOWS-E5059040 ï¿½ Finish compiling and verify the autonomous candidate with updated 3D textures and tactical corrections.
 
-- [x] 3D-WINDOWS-E5059040-NATIVE — Load the complete staged catalogue and verify representative rendering and tactical regressions.
+- [x] 3D-WINDOWS-E5059040-NATIVE ï¿½ Load the complete staged catalogue and verify representative rendering and tactical regressions.
 
-- [x] TACTICAL-PLAYER-BALLISTIC-IMPACT — Synchronize nonlethal player feedback with projectile arrival.
+- [x] TACTICAL-PLAYER-BALLISTIC-IMPACT ï¿½ Synchronize nonlethal player feedback with projectile arrival.
 
-- [x] TACTICAL-PLAYER-BALLISTIC-RENDER — Capture and measure an aimed nonlethal hit using exact native actors.
+- [x] TACTICAL-PLAYER-BALLISTIC-RENDER ï¿½ Capture and measure an aimed nonlethal hit using exact native actors.
 
-- [x] TACTICAL-PLAYER-MISS-ACCESSIBILITY — Verify one miss feedback event and correct timing in standard and reduced-motion modes.
+- [x] TACTICAL-PLAYER-MISS-ACCESSIBILITY ï¿½ Verify one miss feedback event and correct timing in standard and reduced-motion modes.
 
-- [ ] 3D-WINDOWS-EBE9A757-DELTA — Finish autonomous archive and installed verification with the player impact correction.
+- [ ] 3D-WINDOWS-EBE9A757-DELTA ï¿½ Finish autonomous archive and installed verification with the player impact correction.
 
-- [x] 3D-SUPPORT-DRONE-DEATH — Export, review and verify the missing support drone loss-of-lift clip.
+- [x] 3D-SUPPORT-DRONE-DEATH ï¿½ Export, review and verify the missing support drone loss-of-lift clip.
 
-- [x] 3D-WINDOWS-EBE9A757-DRONE — Include the revised drone in the queued release and rerun packaged catalogue selection.
+- [x] 3D-WINDOWS-EBE9A757-DRONE ï¿½ Include the revised drone in the queued release and rerun packaged catalogue selection.
 
-- [x] 3D-COMBATANT-DEATH-COVERAGE — Verify every packaged combatant has a native Death clip.
+- [x] 3D-COMBATANT-DEATH-COVERAGE ï¿½ Verify every packaged combatant has a native Death clip.
 
-- [x] 3D-WINDOWS-E5059040 — Verify isolated installation against the pinned source revision and run targeted installed Godot regressions.
+- [x] 3D-WINDOWS-E5059040 ï¿½ Verify isolated installation against the pinned source revision and run targeted installed Godot regressions.
 
-- [x] 3D-SUPPORT-DRONE-TACTICAL-SCALE — Improve the drone silhouette without changing tactical occupancy.
+- [x] 3D-SUPPORT-DRONE-TACTICAL-SCALE ï¿½ Improve the drone silhouette without changing tactical occupancy.
 
-- [x] 3D-SUPPORT-DRONE-LATERAL-CUTAWAY — Clear visual occlusion along the selected drone silhouette and restore walls on deselection.
+- [x] 3D-SUPPORT-DRONE-LATERAL-CUTAWAY ï¿½ Clear visual occlusion along the selected drone silhouette and restore walls on deselection.
 
-- [x] TACTICAL-FLOATING-FEEDBACK-LEGIBILITY — Keep damage and miss labels centered above the health bar.
+- [x] TACTICAL-FLOATING-FEEDBACK-LEGIBILITY ï¿½ Keep damage and miss labels centered above the health bar.
 
-- [x] TACTICAL-FLOATING-FEEDBACK-SCREEN-EDGE — Keep hit and miss labels on-screen when the target bar is visible.
+- [x] TACTICAL-FLOATING-FEEDBACK-SCREEN-EDGE ï¿½ Keep hit and miss labels on-screen when the target bar is visible.
 
-- [x] 3D-PHANTOM-FIRING-CLIP — Add and verify a native firing response for the reconnaissance drone.
+- [x] 3D-PHANTOM-FIRING-CLIP ï¿½ Add and verify a native firing response for the reconnaissance drone.
 
-- [x] TACTICAL-PHANTOM-VISUAL-SIGNATURES — Distinguish EMP Pulse and Sensor Lock by color and impact shape.
+- [x] TACTICAL-PHANTOM-VISUAL-SIGNATURES ï¿½ Distinguish EMP Pulse and Sensor Lock by color and impact shape.
 
 - [x] 3D-PHANTOM-MUZZLE - Export and verify a native firing socket on the Phantom.
 
@@ -2466,4 +2466,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] TACTICAL-FLAME-AND-RAIL-FX - Distinguish the Flame Unit and Railgun Sniper in native combat.
 
-- [ ] TACTICAL-MIXED-HEAVY-PHASE - Separate simultaneous visible enemy fire and impact feedback with bounded pacing.
+- [x] TACTICAL-MIXED-HEAVY-PHASE - Separate simultaneous visible enemy fire and impact feedback with bounded pacing.
