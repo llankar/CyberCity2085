@@ -20,9 +20,18 @@ const URBAN_GIANT_ROBOT_ART := {
 	"commander": "enemy_giant_robot_10_pacification_titan",
 }
 const LOCATION_GIANT_ROBOT_ART := {
-	"industrial": {"heavy": "enemy_giant_robot_06_flame_unit"},
-	"bunker": {"elite": "enemy_giant_robot_05_railgun_sniper"},
-	"lab": {"heavy": "enemy_giant_robot_11_samurai_warbot"},
+	"industrial": {
+		"heavy": "enemy_giant_robot_06_flame_unit",
+		"elite": "enemy_giant_robot_13_salvage_warbot",
+	},
+	"bunker": {
+		"heavy": "enemy_giant_robot_15_stealth_mech",
+		"elite": "enemy_giant_robot_05_railgun_sniper",
+	},
+	"lab": {
+		"heavy": "enemy_giant_robot_11_samurai_warbot",
+		"elite": "enemy_giant_robot_14_killer_medic",
+	},
 	"ruins": {"elite": "enemy_giant_robot_17_blade_hunter"},
 }
 const STORY_HEAVY_ROBOT_ART := {
