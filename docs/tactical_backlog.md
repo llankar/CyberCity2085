@@ -2366,3 +2366,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-WINDOWS-EBE9A757-DRONE — Include the revised drone in the queued release and rerun packaged catalogue selection.
 
 - [x] 3D-COMBATANT-DEATH-COVERAGE — Verify every packaged combatant has a native Death clip.
+
+- [x] 3D-WINDOWS-E5059040 — Verify isolated installation against the pinned source revision and run targeted installed Godot regressions.
