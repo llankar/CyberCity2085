@@ -915,7 +915,7 @@ for label, original in clip_sources:
                 location = Vector()
                 if bone.name == "lowerarm_l" or any(parent.name == "lowerarm_l" for parent in bone.parent_recursive):
                     rotation = Quaternion((1, 0, 0), math.radians(-18 * recoil)) @ rotation
-            if args.dust_preacher_fit and label == "PsiCast":
+            if (args.dust_preacher_fit or args.preserve_ranged_grip) and label == "PsiCast":
                 rotation = rest.to_quaternion()
                 location = Vector()
                 if bone.name == "lowerarm_l" or any(parent.name == "lowerarm_l" for parent in bone.parent_recursive):

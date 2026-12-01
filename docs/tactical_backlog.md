@@ -2304,3 +2304,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] Stage five legacy Starver and mutant models after grouped native action checks.
 - [ ] Refit legacy Starver Grunt and Commander and Mutant Grunt accessories before staging.
+
+- [x] Stage exact Longcoat Gunner, Trench Sniper, Armored Vanguard and legacy PSI after grouped native checks.
+- [ ] Review medical action and remaining firing angle issues for the selected player variants.
