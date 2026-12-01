@@ -2085,3 +2085,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Review the first Raider trio in Godot and fit the heavy and attached-weapon variants.
 - [x] Fit shared pistols and stage the first three exact Raider models after native action checks.
 - [x] Rotate the three pistol-equipped Raider models among compatible grunts in named encounters.
+- [x] Export wide-stance animation trials for Tire Armor Brute, Mohawk Duelist and Skull Helm Heavy.
+- [ ] Separate the distorted Duelist sword and check the two heavies in native Godot.
