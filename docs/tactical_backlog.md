@@ -2414,4 +2414,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] 3D-REALTIME-IMPACT-SYNC - Compare wall-clock projectile arrival and hit feedback against the fixed-step timing.
 
-- [ ] 3D-NATIVE-COLD-START-PACING - Measure initial model loading and first actionable frame separately from warmed combat.
+- [x] 3D-NATIVE-COLD-START-PACING - Measure initial model loading and first actionable frame separately from warmed combat.
+
+- [ ] 3D-NATIVE-COLD-START-COST - Isolate startup GLB and texture costs on the measured maps.
