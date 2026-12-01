@@ -2545,3 +2545,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — Starver surface repair. Six repaired bodies active in the local catalogue. Remaining variants and live bite encounters are open.
 
 - IN_PROGRESS — Starver surface repair. Twenty-two repaired bodies are active locally. Commander and Grunt candidates are held for melee silhouette review; enemy bite behavior still needs native verification.
+
+- DONE — Local surface repair on all 24 Starver bodies. The controlled Godot bite regression passed; rendered enemy bite encounters and thin authored silhouette details remain open.
