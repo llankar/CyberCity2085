@@ -2147,3 +2147,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Hooded Infiltrator (DONE for portable staging):** separated dual blades and verified native melee dispatch. Refine clearance from the coat during the turn.
 
 - **Rail Sniper (DONE for portable staging):** original rifle and firing stance retained. Improve the visible rifle carry during locomotion.
+
+- **Ronin Duelist (DONE for portable staging):** original blade follows the right hand. Refine clearance from the coat during locomotion.

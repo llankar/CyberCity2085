@@ -29,6 +29,7 @@ parser.add_argument("--neon-blade-fit", action="store_true", help="Recenter Neon
 parser.add_argument("--hooded-infiltrator-fit", action="store_true", help="Separate the Hooded Infiltrator's original blades")
 parser.add_argument("--trench-sniper-fit", action="store_true", help="Separate the Trench Sniper rifle after normalizing its facing")
 parser.add_argument("--rail-sniper-fit", action="store_true", help="Isolate the Rail Sniper rifle and preserve its aiming stance")
+parser.add_argument("--ronin-blade-fit", action="store_true", help="Separate the Ronin Duelist's original blade")
 parser.add_argument("--magenta-pistol-fit", action="store_true", help="Recenter Magenta Pistol and bind the original sidearm")
 parser.add_argument("--silver-pistol-fit", action="store_true", help="Fit Silver Pistol's raised arm and bind the original sidearm")
 parser.add_argument("--body-fragment-limit", type=int, default=0, help="Remove detached body components up to this vertex count")
@@ -101,11 +102,20 @@ prop_hand = "hand_r"
 if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         args.split_raider_banner, args.split_raider_shield, args.split_street_medic_tablet,
         args.redline_runner_fit, args.longcoat_gunner_fit, args.neon_blade_fit, args.trench_sniper_fit,
-        args.magenta_pistol_fit, args.silver_pistol_fit, args.hooded_infiltrator_fit, args.rail_sniper_fit)):
+        args.magenta_pistol_fit, args.silver_pistol_fit, args.hooded_infiltrator_fit, args.rail_sniper_fit,
+        args.ronin_blade_fit)):
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
-    if args.rail_sniper_fit:
+    if args.ronin_blade_fit:
+        prop_faces = {
+            face.index for face in body.data.polygons
+            if face.center.x < -.22 and .16 < face.center.z < .80
+            and face.center.y < min(.10, 1.4 * face.center.z - .66)
+        }
+        prop_name = "RoninDuelistBlade"
+        min_faces = 80
+    elif args.rail_sniper_fit:
         prop_faces = {
             face.index for face in body.data.polygons
             if face.center.y < .13 and 1.24 < face.center.z < 1.58
