@@ -2649,3 +2649,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Phantom now has a native impact clip with continuous rotor motion. Review in-combat readability on a representative board.
 
 - DONE — Phantom impact and recovery verified under actual AI fire at default tactical zoom. Mixed-unit crowding can still hide the airframe.
+
+- DONE — Same-target floating feedback remains readable for impacts staggered across nearby frames. Cross-target overlaps remain open.

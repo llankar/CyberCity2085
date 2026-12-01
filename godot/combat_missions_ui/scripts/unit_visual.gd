@@ -182,6 +182,12 @@ func attack_lunge(target_pos: Vector2) -> void:
 var _pending_hits := 0
 var _pending_damage := 0
 var _pending_misses := 0
+const FEEDBACK_GROUP_WINDOW := 0.32
+var _feedback_started := -INF
+var _feedback_damage := 0
+var _feedback_has_hit := false
+var _feedback_misses := 0
+var _feedback_label: Label
 
 func play_hit(damage: int, hit: bool) -> void:
 	if _pending_hits + _pending_misses == 0:
@@ -195,16 +201,27 @@ func play_hit(damage: int, hit: bool) -> void:
 		_pending_misses += 1
 
 func _flush_hit_feedback() -> void:
+	if _elapsed - _feedback_started > FEEDBACK_GROUP_WINDOW:
+		_feedback_started = _elapsed
+		_feedback_damage = 0
+		_feedback_has_hit = false
+		_feedback_misses = 0
+	_feedback_damage += _pending_damage
+	_feedback_has_hit = _feedback_has_hit or _pending_hits > 0
+	_feedback_misses += _pending_misses
 	var parts := PackedStringArray()
-	var color := ENEMY_COL if _pending_hits > 0 else TEXT
-	if _pending_hits > 0:
-		parts.append("-%d" % _pending_damage)
-	if _pending_misses > 0:
-		parts.append("MISS" if _pending_misses == 1 else "MISS ×%d" % _pending_misses)
+	var color := ENEMY_COL if _feedback_has_hit else TEXT
+	if _feedback_has_hit:
+		parts.append("-%d" % _feedback_damage)
+	if _feedback_misses > 0:
+		parts.append("MISS" if _feedback_misses == 1 else "MISS ×%d" % _feedback_misses)
 	_pending_hits = 0
 	_pending_damage = 0
 	_pending_misses = 0
-	_spawn_float_text(" / ".join(parts), color)
+	if is_instance_valid(_feedback_label):
+		_feedback_label.hide()
+		_feedback_label.queue_free()
+	_feedback_label = _create_float_text(" / ".join(parts), color)
 
 func stop_at(cell_position: Vector2) -> void:
 	if _moving:
@@ -352,6 +369,9 @@ func _visual_size_scale() -> float:
 	return PRESENTATION.body_scale(unit_data,visual_key)
 
 func _spawn_float_text(text: String, color: Color) -> void:
+	_create_float_text(text, color)
+
+func _create_float_text(text: String, color: Color) -> Label:
 	var zoom := maxf(0.05,get_global_transform_with_canvas().get_scale().x)
 	var factor := clampf(get_viewport_rect().size.y/1080.0,0.85,2.5)/zoom
 	var label := Label.new()
@@ -380,10 +400,11 @@ func _spawn_float_text(text: String, color: Color) -> void:
 		else:
 			rise = minf(rise, (screen_label.position.y - view.position.y) / zoom)
 	label.position = start
-	var tween := create_tween()
+	var tween := label.create_tween()
 	tween.tween_property(label,"position:y",start.y-rise,1.1)
 	tween.parallel().tween_property(label,"modulate:a",0.0,0.65).set_delay(0.45)
 	tween.tween_callback(label.queue_free)
+	return label
 
 func _body_height() -> float:
 	# Terrain scale, independent of HUD size, window resolution and camera zoom.
