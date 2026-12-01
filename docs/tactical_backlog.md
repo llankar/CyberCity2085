@@ -2291,3 +2291,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] Stage exact legacy Raider Heavy, Elite and Commander after grouped Godot action checks.
 - [ ] Repair legacy Raider Grunt source accessory and review the low aim of staged ranged variants.
+
+- [x] Stage exact Corp 37 Grunt, Heavy, Elite and Commander after grouped native action checks.
+- [ ] Correct the legacy Samurai infantry blades and review Corp 37 firing silhouettes.
