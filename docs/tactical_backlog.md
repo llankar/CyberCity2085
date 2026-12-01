@@ -2432,3 +2432,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-COINCIDENT-ATTACK-LABELS - Make concurrent results on the same unit readable without increasing turn duration.
 
 - [x] 3D-NATIVE-SUPPORT-ACTIONS - Verify and capture native First Aid and Psi Focus alongside their real AP and state changes.
+
+- [x] TACTICAL-TWO-AP-WEAPON-MATRIX - Verify actual attack outcomes under a common action budget and four ranges.
+- [ ] TACTICAL-WEAPON-ACCURACY-TRADEOFF - Check ordinary aim, cover and vision for the comparison cases.
