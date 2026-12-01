@@ -2106,3 +2106,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Measure and capture the visible impact beat in a rendered multi-enemy turn.
 - [x] Separate the Shield Brawler's original shield and fit it to the left-hand grip.
 - [x] Compare exact Shield Brawler and Banner Carrier during native walk, cover, melee and death.
+- [x] Remove detached body fragments from Shield Brawler and Banner Carrier while preserving rigid accessories.

@@ -22,6 +22,7 @@ parser.add_argument("--split-duelist-blade", action="store_true", help="Separate
 parser.add_argument("--split-nailgun", action="store_true", help="Bind the Nailgunner's original tool to its left hand")
 parser.add_argument("--split-raider-banner", action="store_true", help="Separate and bind the Banner Carrier's original standard")
 parser.add_argument("--split-raider-shield", action="store_true", help="Bind the Shield Brawler's detached shield to its left hand")
+parser.add_argument("--body-fragment-limit", type=int, default=0, help="Remove detached body components up to this vertex count")
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 bpy.ops.wm.read_factory_settings(use_empty=True)
 with bpy.data.libraries.load(str(LAB/'sources/quaternius_ual_standard/animation_library.blend'), link=False) as (_, loaded):
@@ -116,6 +117,29 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         prop_mesh.transform(center)
     rigid_prop = bpy.data.objects.new(prop_name, prop_mesh)
     bpy.context.collection.objects.link(rigid_prop)
+if args.body_fragment_limit > 0:
+    mesh = bmesh.new()
+    mesh.from_mesh(body.data)
+    remaining = set(mesh.verts)
+    fragments = []
+    largest = 0
+    while remaining:
+        component = [remaining.pop()]
+        for vertex in component:
+            for edge in vertex.link_edges:
+                neighbor = edge.other_vert(vertex)
+                if neighbor in remaining:
+                    remaining.remove(neighbor)
+                    component.append(neighbor)
+        largest = max(largest, len(component))
+        if len(component) <= args.body_fragment_limit:
+            fragments.extend(component)
+    if largest <= args.body_fragment_limit:
+        raise ValueError("Body fragment limit would remove every component")
+    bmesh.ops.delete(mesh, geom=fragments, context="VERTS")
+    mesh.to_mesh(body.data)
+    mesh.free()
+    print("UNARMED175_BODY_FRAGMENT_VERTICES", len(fragments), flush=True)
 target = source.copy(); target.data = source.data.copy(); target.animation_data_clear()
 target.name = 'UnarmedRook175'; bpy.context.scene.collection.objects.link(target)
 for bone in target.pose.bones:bone.matrix_basis = Matrix.Identity(4)
