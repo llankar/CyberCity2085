@@ -2169,3 +2169,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Violet Fixer and Armored Vanguard (IN_PROGRESS):** Violet source cut did not isolate a usable sidearm. Vanguard aim trial passed native clip dispatch and still needs support-hand clearance.
 
 - **Numbered Starvers (IN_PROGRESS):** six textured animated trials, four checked in Godot. Fit the Crawler gait and repair the humanoid equipment and silhouettes before staging.
+
+- **Hospital Gown and Ash Burned (DONE for portable staging):** removed detached mesh islands and checked native action clips. Gown fold and dark material readability remain open.
