@@ -2579,3 +2579,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — Intact vehicle surfaces. Four thruster airframes repaired. Hulls with separate wheels, rotors or turrets remain open.
 
 - IN_PROGRESS — Five civilian rotorcraft repairs active locally with original animation pivots. Remaining rotorcraft and ground vehicles stay open.
+
+- IN_PROGRESS — Four military rotorcraft repairs active locally. Continue other articulated aircraft and ground vehicles.
