@@ -61,9 +61,14 @@ def test_portable_index_deduplicates_exports_without_lab_paths():
     maps, assets = portable_catalogue()
     assert len(maps) == 122
     assert len(assets) == len(set(assets.values())) == 92
+    source = Path(__file__).resolve().parents[2] / "assets/maps"
+    geometry_by_export = {}
     for name, relative_path in maps.items():
         assert re.fullmatch(r"maps_3d/[a-z0-9_]+\.glb", relative_path)
         assert assets[relative_path] == catalogue_environment(name).resolve()
+        geometry = json.loads((source / f"{name}.walls.json").read_text(encoding="utf-8"))
+        geometry.pop("image")  # Aliases differ in filename, even when their board is identical.
+        assert geometry_by_export.setdefault(relative_path, geometry) == geometry, name
 
 
 def test_selector_contains_a_preview_for_each_original_tactical_map():

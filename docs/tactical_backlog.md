@@ -2615,3 +2615,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Four tracked GLBs follow a resolved two-cell combat move, including AP cost and interpolation. Campaign vehicle eligibility and track belt animation were outside this fixture.
 
 - DONE — Existing military wheel and scanner clips verified in motion. TODO — Separate and texture animated track belts for applicable chassis.
+
+- DONE — Refreshed local inventory of 122 map IDs and 233 exact textured actor IDs. TODO — Produce missing Hit reactions for 16 playable agent variants and verify them in combat.
