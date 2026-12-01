@@ -2115,3 +2115,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Review seven agent sources and export animated Psi Doctor, Scout, Cyber Doc and Hooded Psion trials.
 - [ ] Retarget heal and PSI actions to the support agents and compare the four in native combat.
 - [x] Retarget and export PSI and medical clips on the three exact support agent rigs.
+- [x] Verify all three support action sets in Godot and stage the exact Hooded Psion.
