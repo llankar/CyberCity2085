@@ -44,8 +44,15 @@ func run() -> void:
 	assert(player.current_animation == "Shoot")
 	player.seek(0.0, true)
 	var rest := turret.position
+	var socket := turret.find_child("WeaponMuzzle", false, false) as Node3D
+	if token.visual_key == "vehicle_terrestrial_military_05_railgun_destroyer":
+		assert(socket != null and actor.get_meta("weapon_muzzle_socket") == socket)
+		assert((socket.global_position - turret.global_position).dot(Vector3.BACK) > 0.1)
+	var muzzle_at_rest := socket.global_position if socket != null else Vector3.ZERO
 	player.seek(0.1, true)
 	assert(turret.position.distance_to(rest) > 0.02 and hull.transform.is_equal_approx(hull_transform))
+	if socket != null:
+		assert((socket.global_position - muzzle_at_rest).dot(Vector3.BACK) < -0.02)
 	player.advance(1.0)
 	assert(turret.position.is_equal_approx(rest) and hull.transform.is_equal_approx(hull_transform))
 	field.free()

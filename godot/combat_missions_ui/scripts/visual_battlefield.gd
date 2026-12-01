@@ -320,17 +320,20 @@ func _update_environment_uvs(camera: Camera3D) -> void:
 
 func weapon_muzzle_position(key: String, tokens: Dictionary, active_key: String) -> Vector2:
 	var actor: Node3D = _actor_models.get(key, {}).get("model")
-	if actor == null or not actor.has_meta("weapon_muzzle_skeleton") or not actor.visible:
+	if actor == null or not actor.visible:
+		return Vector2.INF
+	var socket := actor.get_meta("weapon_muzzle_socket") as Node3D if actor.has_meta("weapon_muzzle_socket") else null
+	var skeleton := actor.get_meta("weapon_muzzle_skeleton") as Skeleton3D if actor.has_meta("weapon_muzzle_skeleton") else null
+	if socket == null and skeleton == null:
 		return Vector2.INF
 	sync_environment_actors(tokens, active_key)
 	var player := actor.get_meta("animation_player") as AnimationPlayer
 	if player.assigned_animation != "Shoot":
 		return Vector2.INF
-	var skeleton := actor.get_meta("weapon_muzzle_skeleton") as Skeleton3D
-	var muzzle := skeleton.find_bone("WeaponMuzzle")
 	var elapsed := player.current_animation_position
 	player.seek(minf(0.22, player.current_animation_length), true)
-	var point := skeleton.to_global(skeleton.get_bone_global_pose(muzzle).origin)
+	var point := socket.global_position if socket != null else skeleton.to_global(
+		skeleton.get_bone_global_pose(skeleton.find_bone("WeaponMuzzle")).origin)
 	player.seek(elapsed, true)
 	var camera := _environment_view.get_camera_3d()
 	var pixel := camera.unproject_position(point) / Vector2(_environment_view.size)
@@ -484,6 +487,10 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 			if skeleton.find_bone("WeaponMuzzle") >= 0:
 				actor.set_meta("weapon_muzzle_skeleton", skeleton)
 				break
+		if not actor.has_meta("weapon_muzzle_skeleton"):
+			var socket := body.find_child("WeaponMuzzle", true, false) as Node3D
+			if socket != null:
+				actor.set_meta("weapon_muzzle_socket", socket)
 		if visual_key in [
 			"enemy_giant_robot_02_quadruped_siege",
 			"enemy_giant_robot_07_drone_carrier",
