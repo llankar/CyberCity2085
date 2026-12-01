@@ -2319,3 +2319,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] Stage exact models for all 233 actor IDs. The portable coverage audit and grouped last-three native action checks passed.
 - [ ] Verify the complete catalogue in the Windows package and finish representative combat and artistic checks.
+
+- [x] 3D-WINDOWS-STAGED-NATIVE-IMPORT — Godot from the Windows staging bundle loaded 122/122 map IDs and 233/233 exact actor IDs. The 213 non-wreck actors contain clips.
+- [ ] 3D-WINDOWS-INSTALLED-COMBAT — Verify the completed autonomous installer in isolation and run representative tactical scenarios with performance and visual evidence.

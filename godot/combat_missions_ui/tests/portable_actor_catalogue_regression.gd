@@ -1,0 +1,50 @@
+extends SceneTree
+
+
+func _initialize() -> void:
+	run.call_deferred()
+
+
+func run() -> void:
+	var args := OS.get_cmdline_user_args()
+	if args.size() != 2:
+		push_error("Expected the portable actor directory and the source actor index")
+		quit(1)
+		return
+	var index = JSON.parse_string(FileAccess.get_file_as_string(args[1]))
+	if not index is Dictionary or index.is_empty():
+		push_error("Invalid source actor index")
+		quit(1)
+		return
+	OS.unset_environment("CYBERCITY_3D_INDIVIDUAL_MODELS")
+	var field = load("res://scripts/visual_battlefield.gd").new()
+	field._actor_root = args[0]
+	field._environment_view = SubViewport.new()
+	field._environment_view.add_child(Camera3D.new())
+	field.add_child(field._environment_view)
+	root.add_child(field)
+	var loaded := 0
+	var animated := 0
+	var missing_animations := 0
+	for key: String in index:
+		# An empty fallback kind makes each ID prove its exact portable selection.
+		var actor: Node3D = field._instantiate_actor_model("", key)
+		if actor != null and not actor.find_children("*", "MeshInstance3D", true, false).is_empty():
+			loaded += 1
+			var player: AnimationPlayer
+			if actor.has_meta("animation_player"):
+				player = actor.get_meta("animation_player") as AnimationPlayer
+			if player != null and not player.get_animation_list().is_empty():
+				animated += 1
+			elif not (key.begins_with("vehicle_aerial_") and key.ends_with("_crashed")):
+				missing_animations += 1
+				push_error("Missing animation on non-wreck actor: " + key)
+			print("PORTABLE_ACTOR_LOADED ", key, " ", player.get_animation_list() if player != null else [])
+		else:
+			push_error("Missing exact portable actor or geometry: " + key)
+		if actor != null:
+			actor.free()
+		field._actor_scenes.clear()
+	print("PORTABLE_ACTORS ", loaded, "/", index.size(), " with animation: ", animated)
+	field.free()
+	quit(0 if loaded == index.size() and missing_animations == 0 else 1)
