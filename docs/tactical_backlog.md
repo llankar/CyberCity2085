@@ -2515,3 +2515,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-CONTINUOUS-AGENT-LOT-SIX - Promote the six reviewed agent body repairs.
 
 - [x] 3D-CONTINUOUS-BIPED-GIANTS - Promote ten reconstructed biped giant body surfaces after grouped review.
+
+- IN_PROGRESS — Repair the remaining perforated actor surfaces in grouped native comparisons. Oracle's revised local body is active after the Server Room comparison and PsiCast check. Track mesh defects separately from renderer sampling, and retain the original exports until the affected family has been reviewed.

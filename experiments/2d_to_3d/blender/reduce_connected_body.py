@@ -13,6 +13,12 @@ for vertex in mesh.verts:
     if first != vertex:
         duplicates[vertex] = first
 bmesh.ops.weld_verts(mesh, targetmap=duplicates)
+boundary = [edge for edge in mesh.edges if edge.is_boundary]
+if len(boundary) == 3 and all(edge.calc_length() < 0.0005 for edge in boundary):
+    vertices = {vertex for edge in boundary for vertex in edge.verts}
+    if len(vertices) == 3:
+        # Collapse an isolated microscopic triangular defect without welding nearby surfaces.
+        bmesh.ops.remove_doubles(mesh, verts=list(vertices), dist=0.0005)
 assert not any(e.is_boundary for e in mesh.edges)
 mesh.to_mesh(body.data)
 mesh.free()
