@@ -54,7 +54,11 @@ func run() -> void:
 	token.model_action = "idle"
 	token.model_action_sequence += 1
 	battlefield.sync_environment_actors(tokens, "v1")
-	passed = passed and not player.is_playing()
-	passed = passed and is_equal_approx(player.current_animation_position, fposmod(expected * 2, length))
+	if player.has_animation("Idle"):
+		passed = passed and player.current_animation == "Idle"
+		passed = passed and is_equal_approx(float(actor.get_meta("wheel_phase")), fposmod(expected * 2, length))
+	else:
+		passed = passed and not player.is_playing()
+		passed = passed and is_equal_approx(player.current_animation_position, fposmod(expected * 2, length))
 	print("Ground vehicle wheel distance: ", "PASS" if passed else "FAIL", " radius=", radius, " phase=", player.current_animation_position)
 	quit(0 if passed else 1)

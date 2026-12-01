@@ -2111,3 +2111,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Separate and animate the two original Bike Scout tires, excluding the duplicate rear wheel.
 - [ ] Verify native wheel roll and author the Bike Scout rider action.
 - [x] Verify Bike Scout heading and distance-driven wheel roll through Godot, alongside the existing Neon Taxi regression.
+- [x] Skin and export Bike Scout rider reactions and confirm the exact rolling and action clips in Godot.
