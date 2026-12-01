@@ -25,6 +25,7 @@ parser.add_argument("--split-raider-shield", action="store_true", help="Bind the
 parser.add_argument("--split-street-medic-tablet", action="store_true", help="Bind the Street Medic's tablet to its right hand")
 parser.add_argument("--redline-runner-fit", action="store_true", help="Fit the raised right arm and isolate the original sidearm")
 parser.add_argument("--longcoat-gunner-fit", action="store_true", help="Fit the raised right arm and isolate the Longcoat Gunner rifle")
+parser.add_argument("--neon-blade-fit", action="store_true", help="Recenter Neon Blade and separate both original blades")
 parser.add_argument("--body-fragment-limit", type=int, default=0, help="Remove detached body components up to this vertex count")
 parser.add_argument("--support-clips", action="store_true", help="Retarget the existing PSI and kneeling medical clips")
 parser.add_argument("--remove-psi-doctor-orb", action="store_true", help="Remove the baked PSI effect from the normalized Doctor mesh")
@@ -90,14 +91,32 @@ if args.remove_psi_doctor_orb:
     keep_faces(body.data, lambda index: index not in orb_faces)
     print("UNARMED175_REMOVED_ORB_FACES", len(orb_faces), flush=True)
 rigid_prop = None
+offhand_prop = None
 prop_hand = "hand_r"
 if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         args.split_raider_banner, args.split_raider_shield, args.split_street_medic_tablet,
-        args.redline_runner_fit, args.longcoat_gunner_fit)):
+        args.redline_runner_fit, args.longcoat_gunner_fit, args.neon_blade_fit)):
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
-    if args.longcoat_gunner_fit:
+    if args.neon_blade_fit:
+        prop_faces = {
+            face.index for face in body.data.polygons
+            if .32 < face.center.z < .79 and face.center.x < min(-.12, .95 * face.center.z - .81)
+        }
+        offhand_faces = {
+            face.index for face in body.data.polygons
+            if face.center.x > .55 and face.center.z < .75
+        }
+        if len(offhand_faces) < 30:
+            raise ValueError("Expected Neon Blade off-hand geometry")
+        offhand_mesh = body.data.copy()
+        keep_faces(offhand_mesh, offhand_faces.__contains__)
+        offhand_prop = bpy.data.objects.new("NeonOffhandBlade", offhand_mesh)
+        bpy.context.collection.objects.link(offhand_prop)
+        prop_name = "NeonMainBlade"
+        min_faces = 80
+    elif args.longcoat_gunner_fit:
         prop_faces = {
             face.index for face in body.data.polygons
             if face.center.x < -.11 and face.center.y < -.12 and face.center.z > 1.47
@@ -155,7 +174,12 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         raise ValueError(f"Expected geometry for {prop_name}")
     prop_mesh = body.data.copy()
     keep_faces(prop_mesh, prop_faces.__contains__)
-    keep_faces(body.data, lambda index: index not in prop_faces)
+    removed_faces = prop_faces | offhand_faces if args.neon_blade_fit else prop_faces
+    keep_faces(body.data, lambda index: index not in removed_faces)
+    if args.neon_blade_fit:
+        center = Matrix.Translation(Vector((-.20, 0, 0)))
+        for mesh in (body.data, prop_mesh, offhand_mesh):
+            mesh.transform(center)
     if args.split_duelist_blade:
         # The long blade biases the imported bounds away from the torso.
         center = Matrix.Translation(Vector((-.39, 0, 0)))
@@ -371,10 +395,13 @@ if rigid_prop is not None:
         center = sum(corners, Vector()) / len(corners)
         grip = target.data.bones[prop_hand].head_local + Vector((.04, -.12, .10))
         rigid_prop.data.transform(Matrix.Translation(grip - center))
-    rigid_prop.parent = target
-    group = rigid_prop.vertex_groups.new(name=prop_hand)
-    group.add(list(range(len(rigid_prop.data.vertices))), 1.0, "REPLACE")
-    rigid_prop.modifiers.new("Rigid hand grip", "ARMATURE").object = target
+    for prop, hand in ((rigid_prop, prop_hand), (offhand_prop, "hand_l")):
+        if prop is None:
+            continue
+        prop.parent = target
+        group = prop.vertex_groups.new(name=hand)
+        group.add(list(range(len(prop.data.vertices))), 1.0, "REPLACE")
+        prop.modifiers.new("Rigid hand grip", "ARMATURE").object = target
 source.hide_render=True
 source_rest={bone.name:bone.matrix_local.copy() for bone in source.data.bones}
 order=sorted(target.pose.bones,key=lambda bone:len(bone.parent_recursive))
@@ -444,7 +471,7 @@ target.animation_data.action=None
 for action in baked:
     track=target.animation_data.nla_tracks.new();track.name=action.name
     strip=track.strips.new(action.name,0,action);track.mute=True
-for obj in bpy.context.scene.objects:obj.select_set(obj in [target,body,rigid_prop])
+for obj in bpy.context.scene.objects:obj.select_set(obj in [target,body,rigid_prop,offhand_prop])
 bpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=str(folder/'human.blend'))
 bpy.ops.export_scene.gltf(filepath=str(folder/'human.glb'),export_format='GLB',use_selection=True,
     export_animations=True,export_animation_mode='NLA_TRACKS',export_force_sampling=True,export_frame_range=False)
