@@ -2425,3 +2425,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-CURRENT-NATIVE-MAP-COVERAGE - Recheck all current local map IDs and native imports after texture changes.
 
 - [x] 3D-HEAVY-MAP-ARTWORK-BATCH - Qualify compact textures on the three largest current map GLBs.
+
+- [x] 3D-ENEMY-FEEDBACK-PACING - Validate native AI tracer and hit synchronization before return of control.
+- [ ] 3D-MULTI-ENEMY-FEEDBACK-PACING - Measure readability and delay during consecutive enemy actions.
