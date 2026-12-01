@@ -766,14 +766,21 @@ if args.mutant_bone_blade_fit:
 unweighted=sum(not any(group.weight > 0 for group in vertex.groups) for vertex in body.data.vertices)
 assert unweighted==0, f'Automatic binding left {unweighted} vertices without weights'
 if rigid_prop is not None:
-    if args.twin_axe_fit:
-        # The recovered glove sits behind the symmetric rig's palm.
-        palm = Vector((-.35, .31, .83))
-        rigid_prop.data.transform(Matrix.Translation(palm - Vector((-.387, -.037, .88))))
+    if args.twin_axe_fit or args.starver_knife_fit:
+        # Match the accessory to the glove geometry in the source mesh.
+        if args.starver_knife_fit:
+            palm = Vector((-.45, .35, .77))
+            handle = Vector((-.44, .04, .63))
+            glove_x, glove_y, glove_bottom, glove_top = -.39, .28, .68, .85
+        else:
+            palm = Vector((-.35, .31, .83))
+            handle = Vector((-.387, -.037, .88))
+            glove_x, glove_y, glove_bottom, glove_top = -.30, .23, .76, .91
+        rigid_prop.data.transform(Matrix.Translation(palm - handle))
         grip_group = body.vertex_groups.get(prop_hand)
         for vertex in body.data.vertices:
             x, y, z = vertex.co
-            if x < -.30 and y > .23 and .76 < z < .91:
+            if x < glove_x and y > glove_y and glove_bottom < z < glove_top:
                 for weight in list(vertex.groups):
                     body.vertex_groups[weight.group].remove([vertex.index])
                 grip_group.add([vertex.index], 1.0, "REPLACE")

@@ -2284,3 +2284,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] Stage and route Riot Armor and Sewer Wretch with native action and seeded rotation checks.
 - [ ] Align Hooded Knife to the skinned glove and review Sewer Wretch crawl in motion.
+
+- [x] Align Hooded Knife to the glove, stage the exact model and route it among Starver grunts.

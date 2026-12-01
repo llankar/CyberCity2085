@@ -558,6 +558,7 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 		raider_art["grunt"].append("enemy_raider_05_bike_scout")
 	var starver_grunt_art := [
 		"enemy_starver_01_crawler",
+		"enemy_starver_02_hooded_knife",
 		"enemy_starver_03_hospital_gown",
 		"enemy_starver_04_ash_burned",
 		"enemy_starver_07_gasmask",
