@@ -345,3 +345,21 @@ def test_tracked_vehicle_scanner_animation_covers_every_mount(key, scanner_count
     idle = next(clip for clip in model["animations"] if clip["name"] == "Idle")
     assert dishes == {channel["target"]["node"] for channel in idle["channels"]
                       if channel["target"]["path"] == "rotation"}
+
+@pytest.mark.parametrize(("key", "rotor_count"), [
+    ("vehicle_aerial_civil_05_commuter_skimmer", 2),
+    ("vehicle_aerial_civil_06_aero_limo", 4),
+    ("vehicle_aerial_civil_09_passenger_shuttle", 2),
+])
+def test_civilian_rotorcraft_spin_every_rotor(key, rotor_count):
+    from glb_document import Glb
+    from portable_catalogue import LAB, portable_actor_exports
+
+    if not (LAB / "current-catalogue/actors_3d/individual").is_dir():
+        pytest.skip("Experimental actor catalogue is not installed")
+    model = Glb(portable_actor_exports()[f"individual/{key}.glb"]).doc
+    rotors = {i for i, node in enumerate(model["nodes"]) if node.get("name", "").startswith("TaxiRotor_")}
+    assert len(rotors) == rotor_count
+    spin = next(clip for clip in model["animations"] if clip["name"] == "Rotor_Spin")
+    assert rotors == {channel["target"]["node"] for channel in spin["channels"]
+                      if channel["target"]["path"] == "rotation"}
