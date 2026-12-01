@@ -23,10 +23,11 @@ func _initialize() -> void:
 					_: passed = false
 				unit.erase("visual_asset")
 		passed = passed and encounter == baseline
-	passed = passed and grunt_art.size() == 4 and grunt_art.has_all([
+	passed = passed and grunt_art.size() == 5 and grunt_art.has_all([
 		"enemy_raider_07_wasteland_medic",
 		"enemy_raider_14_armored_queen",
 		"enemy_raider_19_oil_mechanic",
+		"enemy_raider_11_drone_scavenger",
 		"enemy_raider_05_bike_scout",
 	])
 	passed = passed and heavy_art.size() == 4 and heavy_art.has_all([

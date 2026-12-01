@@ -814,6 +814,15 @@ for label, original in clip_sources:
     baked.append(output)
     print('UNARMED175_CLIP',label,count+1,flush=True)
 target.animation_data.action=None
+if args.raider_drone_fit:
+    muzzle = min((vertex.co for vertex in rigid_prop.data.vertices), key=lambda point: point.y).copy()
+    bpy.context.view_layer.objects.active = target
+    bpy.ops.object.mode_set(mode="EDIT")
+    socket = target.data.edit_bones.new("WeaponMuzzle")
+    socket.parent = target.data.edit_bones[prop_hand]
+    socket.head = muzzle
+    socket.tail = muzzle + Vector((0, -.05, 0))
+    bpy.ops.object.mode_set(mode="OBJECT")
 for action in baked:
     track=target.animation_data.nla_tracks.new();track.name=action.name
     strip=track.strips.new(action.name,0,action);track.mute=True
