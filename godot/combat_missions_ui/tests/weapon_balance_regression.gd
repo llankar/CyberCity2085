@@ -76,6 +76,27 @@ func run() -> void:
 	assert(live._hud.target_info.chance_label == "AREA IMPACT // RADIUS 2")
 	live._apply_missile_salvo(Vector2i(10,5))
 	assert(live.player_units[0].ap==1 and live.enemy_units[0].hp==92,"AOE uses the selected weapon damage rather than hardcoded missile stats")
+	var missed: Array[String] = []
+	var record_miss := func(event: String):
+		if event == "miss":
+			missed.append(event)
+	signals.audio_event.connect(record_miss)
+	var miss_seed := 0
+	seed(miss_seed)
+	while randf() < .95:
+		miss_seed += 1
+		seed(miss_seed)
+	for reduced in [false, true]:
+		missed.clear()
+		live.handoff["accessibility"] = {"reduced_motion": reduced}
+		live.player_units[0].ap = 4
+		seed(miss_seed)
+		live._attack_enemy(0, "Rifle Burst")
+		assert(live.player_units[0].ap == 3 and live.enemy_units[0].hp == 92)
+		assert(missed.size() == (1 if reduced else 0))
+		await create_timer(0.30).timeout
+		assert(missed.size() == 1, "A miss has exactly one audio event in either motion mode")
+	signals.audio_event.disconnect(record_miss)
 	DirAccess.remove_absolute(live.handoff_path)
 	live.queue_free();await process_frame
 	print("WEAPON_BALANCE_CHECKS_PASSED")
