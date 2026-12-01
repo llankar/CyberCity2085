@@ -134,25 +134,20 @@ def draw_equipment(self, r):
             width=right - tx,
         )
         detail = []
+        bonuses = dict(item.stat_bonuses) if item else {}
         if isinstance(item, Weapon):
-            detail.append(f"CLASSIC RNG {item.range_cells}")
-            if item.damage_bonus:
-                detail.append(f"{item.attack_stat.upper()} ATK {item.damage_bonus:+}")
+            detail.append(f"2D RNG {item.range_cells}")
+            bonuses[item.attack_stat] = bonuses.get(item.attack_stat, 0) + item.damage_bonus
         elif isinstance(item, Armor):
             detail.append(self.tr("mitigation", value=item.mitigation))
-        if item:
-            detail.extend(
-                f"{key.upper()} {value:+}"
-                for key, value in item.stat_bonuses.items()
-                if value
-            )
+        detail.extend(f"{key.upper()} {value:+}" for key, value in bonuses.items() if value)
         self.label(
             "  ".join(detail),
             tx,
             rect.bottom + 12 * u,
             10.5,
             MINT,
-            width=right - tx,
+            width=rect.right - 5 * u - tx,
         )
         for j, (symbol, action) in enumerate(
             [("‹", "equip_prev"), ("›", "equip_next")]
