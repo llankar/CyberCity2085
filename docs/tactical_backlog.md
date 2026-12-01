@@ -2418,4 +2418,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] 3D-NATIVE-COLD-START-COST - Isolate startup GLB and texture costs on the measured maps.
 
-- [ ] 3D-MAP-ARTWORK-IMPORT-OPTIMIZATION - Compare a lower-cost map texture candidate at startup and tactical zoom.
+- [x] 3D-MAP-ARTWORK-IMPORT-OPTIMIZATION - Compare a lower-cost map texture candidate at startup and tactical zoom.
+
+- [ ] 3D-MAP-ARTWORK-BATCH - Qualify texture compaction on additional representative maps.
