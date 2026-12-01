@@ -11,6 +11,9 @@ func run() -> void:
 	var player := AnimationPlayer.new()
 	root.add_child(actor)
 	actor.add_child(player)
+	var medical_case := Node3D.new()
+	actor.add_child(medical_case)
+	actor.set_meta("heal_equipment", [medical_case])
 	actor.set_meta("animation_player", player)
 	var clips := AnimationLibrary.new()
 	clips.add_animation("Hard stand", Animation.new())
@@ -24,11 +27,11 @@ func run() -> void:
 	token.model_body_visible = false
 	token.play_action("heal")
 	field._update_actor_clip(actor, token.model_action, true)
-	var passed := player.current_animation == "MedicalAidPrototype"
+	var passed := player.current_animation == "MedicalAidPrototype" and medical_case.visible
 	if not passed:
 		push_error("Native heal fell back to idle")
 	player.advance(2.0)
-	if player.current_animation != "Hard stand":
+	if player.current_animation != "Hard stand" or medical_case.visible:
 		push_error("Native actor did not return to idle after healing")
 		passed = false
 	actor.set_meta("combat_token", token)
