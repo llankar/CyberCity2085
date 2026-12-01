@@ -2279,3 +2279,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Route Gasmask, Tech Worker and Frostbitten in Starver encounters with unchanged combat rules.
 - [ ] Review the three Starver short gaits in motion at tactical zoom.
 - [ ] Refit Bone Sprinter with a skeleton measured for its elongated limbs.
+
+- [x] Stage and route Burned Welder, Ruined Priest and Cyber Junk as melee Starver grunts. Native action and rotation checks passed.
