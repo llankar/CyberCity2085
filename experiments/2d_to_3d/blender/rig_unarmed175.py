@@ -49,6 +49,7 @@ parser.add_argument("--twin-blade-fit", action="store_true", help="Separate the 
 parser.add_argument("--drone-handler-fit", action="store_true", help="Separate the floating drone and keep it rigid relative to the torso")
 parser.add_argument("--raider-drone-fit", action="store_true", help="Bind the Scavenger drone rigidly to the upper torso")
 parser.add_argument("--dust-preacher-fit", action="store_true", help="Recover the skull staff and bake a PSI casting pose")
+parser.add_argument("--raider-thrower-fit", action="store_true", help="Bake a planted throwing gesture for the Explosive Thrower")
 parser.add_argument("--heavy-breacher-fit", action="store_true", help="Fit Heavy Breacher's raised arm and separate its weapon")
 parser.add_argument("--armored-vanguard-fit", action="store_true", help="Separate Armored Vanguard's forward weapon geometry")
 parser.add_argument("--magenta-pistol-fit", action="store_true", help="Recenter Magenta Pistol and bind the original sidearm")
@@ -831,6 +832,13 @@ for label, original in clip_sources:
                 location = Vector()
                 if bone.name == "lowerarm_l" or any(parent.name == "lowerarm_l" for parent in bone.parent_recursive):
                     rotation = Quaternion((1, 0, 0), math.radians(-32 * swing)) @ rotation
+            if args.raider_thrower_fit and label == "Shoot":
+                rotation = rest.to_quaternion()
+                location = Vector()
+                if bone.name == "upperarm_r" or any(parent.name == "upperarm_r" for parent in bone.parent_recursive):
+                    windup = math.exp(-((progress - .24) / .16) ** 2)
+                    release = math.exp(-((progress - .62) / .20) ** 2)
+                    rotation = Quaternion((1, 0, 0), math.radians(35 * windup - 95 * release)) @ rotation
             desired=rotation.to_matrix().to_4x4()
             if bone.parent:
                 relative=bone.parent.bone.matrix_local.inverted()@rest

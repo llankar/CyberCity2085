@@ -2261,3 +2261,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Review Nailgunner aim and muzzle placement at tactical zoom.
 
 - [x] Align Nailgunner tracer origin to its cloueuse muzzle and verify the native effect.
+
+- [ ] Explosive Thrower 3D: connect the hand pose to a visible release and review a compatible encounter slot. Portable staging and native dispatch are complete.
