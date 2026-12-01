@@ -428,19 +428,26 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         prop_mesh.transform(center)
         prop_mesh.transform(Matrix.Translation(Vector((.04, -.11, .13))))
     if args.split_chain_hook:
-        prop_mesh.transform(Matrix.Translation(Vector((-.07, -.10, .21))))
+        prop_mesh.transform(Matrix.Translation(Vector((.01, -.16, .21))))
     if args.raider_drone_fit:
         prop_mesh.transform(Matrix.Translation(Vector((.18, -.18, .18))))
-    if args.dust_preacher_fit:
-        # Bridge gaps in the reconstructed shaft beneath the original skull and wrappings.
-        shaft_material = bpy.data.materials.new("Dust Preacher worn staff")
+    if args.dust_preacher_fit or args.twin_axe_fit:
+        # Bridge gaps between the recovered accessory head and its grip.
+        if args.dust_preacher_fit:
+            shaft_start, shaft_end = Vector((-.255, -.33, .455)), Vector((-.255, -.33, 1.245))
+        else:
+            shaft_start, shaft_end = Vector((-.353, .035, .61)), Vector((-.39, -.045, .91))
+        axis = shaft_end - shaft_start
+        shaft_transform = axis.to_track_quat("Z", "Y").to_matrix().to_4x4()
+        shaft_transform.translation = shaft_start.lerp(shaft_end, .5)
+        shaft_material = bpy.data.materials.new(f"{prop_name} worn shaft")
         shaft_material.diffuse_color = (.15, .082, .041, 1)
         prop_mesh.materials.append(shaft_material)
         shaft_mesh = bmesh.new()
         shaft_mesh.from_mesh(prop_mesh)
         shaft = bmesh.ops.create_cone(
             shaft_mesh, cap_ends=True, segments=8, radius1=.014, radius2=.018,
-            depth=.79, matrix=Matrix.Translation(Vector((-.255, -.33, .85))),
+            depth=axis.length, matrix=shaft_transform,
         )
         shaft_vertices = set(shaft["verts"])
         for face in shaft_mesh.faces:
@@ -743,6 +750,10 @@ if args.mutant_bone_blade_fit:
 unweighted=sum(not any(group.weight > 0 for group in vertex.groups) for vertex in body.data.vertices)
 assert unweighted==0, f'Automatic binding left {unweighted} vertices without weights'
 if rigid_prop is not None:
+    if args.twin_axe_fit:
+        hand = target.data.bones[prop_hand]
+        palm = hand.head_local.lerp(hand.tail_local, .6)
+        rigid_prop.data.transform(Matrix.Translation(palm - Vector((-.387, -.037, .88))))
     if args.split_raider_shield:
         corners = [Vector(point) for point in rigid_prop.bound_box]
         center = sum(corners, Vector()) / len(corners)
