@@ -2080,3 +2080,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Route all fifteen staged animals into the existing small-contract rotation.
 - [x] Rig and export Rat King, Six-Leg Wolf, Vulture Raptor, Cave Gorilla and Bat Wing Dog.
 - [ ] Review and stage the five exceptional animal rigs in native Godot.
+- [x] Load, stage and route all five remaining animal IDs, bringing exact portable mutant animal selection to 20/20.

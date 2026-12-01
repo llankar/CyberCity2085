@@ -512,6 +512,9 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 		"enemy_mutant_animal_09_horned_bear", "enemy_mutant_animal_10_acid_lizard",
 		"enemy_mutant_animal_14_scarab_dog", "enemy_mutant_animal_16_quillback_beast",
 		"enemy_mutant_animal_17_scrap_turtle",
+		"enemy_mutant_animal_03_rat_king", "enemy_mutant_animal_05_six_leg_wolf",
+		"enemy_mutant_animal_07_vulture_raptor", "enemy_mutant_animal_15_cave_gorilla",
+		"enemy_mutant_animal_20_bat_wing_dog",
 	]
 	var animal_offset := 2 if analysis["location"] == "ruins" else 0
 	var contract_id := str(mission.get("id", ""))
