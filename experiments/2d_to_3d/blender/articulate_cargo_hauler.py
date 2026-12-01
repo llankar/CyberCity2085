@@ -11,6 +11,9 @@ from mathutils import Matrix, Vector
 
 # Axle positions, vertical center, half-track, lateral cut band and radius.
 PROFILES = {
+    "neon-taxi": ((-0.321, 0.329), -0.212, 0.191, (0.137, 0.246), 0.103),
+    "courier-van": ((-0.311, 0.323), -0.185, 0.178, (0.131, 0.222), 0.076),
+    "executive-sedan": ((-0.282, 0.315), -0.074, 0.161, (0.118, 0.196), 0.077),
     "cargo-hauler": ((-0.371, -0.202, 0.267), -0.201, 0.151, (0.106, 0.198), 0.083),
     "family-transport": ((-0.280, 0.321), -0.233, 0.209, (0.155, 0.266), 0.091),
     "apc": ((-0.289, -0.103, 0.087, 0.277), -0.320, 0.177, (0.125, 0.234), 0.092),

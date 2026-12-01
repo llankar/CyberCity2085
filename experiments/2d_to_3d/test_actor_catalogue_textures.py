@@ -302,13 +302,16 @@ def test_drone_carrier_rotor_joints_are_animated():
         assert rotors <= animated, clip["name"]
 
 @pytest.mark.parametrize(("key", "wheel_count"), [
+    ("vehicle_terrestrial_civil_01_neon_taxi", 4),
+    ("vehicle_terrestrial_civil_02_courier_van", 4),
+    ("vehicle_terrestrial_civil_05_executive_sedan", 4),
     ("vehicle_terrestrial_military_02_missile_truck", 8),
     ("vehicle_terrestrial_military_04_riot_crawler", 12),
     ("vehicle_terrestrial_military_05_railgun_destroyer", 10),
     ("vehicle_terrestrial_military_09_anti_air_truck", 6),
     ("vehicle_terrestrial_military_10_shield_generator_carrier", 4),
 ])
-def test_military_truck_wheel_animation_covers_every_wheel(key, wheel_count):
+def test_ground_vehicle_wheel_animation_covers_every_wheel(key, wheel_count):
     from glb_document import Glb
     from portable_catalogue import LAB, portable_actor_exports
 

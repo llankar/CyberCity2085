@@ -50,6 +50,8 @@ RELEASE_ACTOR_IDS = (
     "vehicle_aerial_military_07_armored_recon_flyer",
     "vehicle_aerial_civil_07_courier_quadcopter",
     "vehicle_terrestrial_civil_07_cargo_hauler", "vehicle_terrestrial_civil_08_family_transport",
+    "vehicle_terrestrial_civil_01_neon_taxi", "vehicle_terrestrial_civil_02_courier_van",
+    "vehicle_terrestrial_civil_05_executive_sedan",
     "vehicle_terrestrial_military_01_battle_tank", "vehicle_terrestrial_military_03_apc",
     "vehicle_terrestrial_military_02_missile_truck",
     "vehicle_terrestrial_military_04_riot_crawler",
