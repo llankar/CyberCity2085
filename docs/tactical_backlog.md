@@ -2435,3 +2435,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] TACTICAL-TWO-AP-WEAPON-MATRIX - Verify actual attack outcomes under a common action budget and four ranges.
 - [x] TACTICAL-WEAPON-ACCURACY-TRADEOFF - Check ordinary aim, cover and vision for the comparison cases.
+
+- [x] TACTICAL-EQUIPMENT-ATTRIBUTE-HANDOFF - Pass weapon STR and AGI bonuses into Godot tactical derived stats.

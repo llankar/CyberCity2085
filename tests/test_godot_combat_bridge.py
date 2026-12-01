@@ -42,6 +42,35 @@ def test_named_squad_uses_distinct_staged_tactical_appearances():
     assert "visual_asset" not in _agent_payload(Character("Rook", role="medic"))
 
 
+def test_equipped_weapon_and_cybereyes_modify_tactical_loadout():
+    from game.management.equipment import AgentLoadout, default_equipment_catalog
+
+    catalog = default_equipment_catalog()
+    weapons = {item.id: item for item in catalog["primary_weapon"]}
+    agent = Character("Rook", role="samurai")
+    agent.loadout = AgentLoadout()
+    bare = _agent_payload(agent)
+
+    agent.loadout.equip("primary_weapon", weapons["katana"])
+    blade = _agent_payload(agent)
+    assert blade["melee_power"] == bare["melee_power"] + 4
+    assert "Katana Slash" in blade["available_actions"]
+
+    agent.loadout.equip("primary_weapon", weapons["plasma_carbine"])
+    rifle = _agent_payload(agent)
+    assert rifle["aim"] == bare["aim"] + 3
+    assert "Plasma Burst" in rifle["available_actions"]
+    assert "Katana Slash" not in rifle["available_actions"]
+
+    agent.loadout.equip("armor", catalog["armor"][0])
+    agent.installed_cyberware = ["predator_optics"]
+    augmented = _agent_payload(agent)
+    assert augmented["defense"] == rifle["defense"] + 1
+    assert augmented["aim"] == rifle["aim"] + 3
+    assert augmented["vision_range"] == 17
+    assert augmented["humanity"] == 3
+
+
 def test_installed_map_resolution_preserves_the_2d_fallback(tmp_path):
     original = "assets/maps/warehouse_variant.png"
     index = tmp_path / "maps_3d.json"

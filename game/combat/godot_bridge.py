@@ -208,6 +208,8 @@ def _agent_payload(character, deployment_bonuses: dict[str, int] | None = None) 
     loadout_bonuses = character.loadout.total_stat_bonuses()
     for key, value in cyberware_bonuses.items():
         loadout_bonuses[key] = loadout_bonuses.get(key, 0) + value
+    for attribute in ("str", "agi"):
+        sheet_attrs[attribute] = max(0, sheet_attrs[attribute] + loadout_bonuses.get(attribute, 0))
     derived = compute_derived_stats(sheet_attrs, character.skills, loadout_bonuses, stress_state)
     is_robot = str(getattr(character, "role", "")).lower() == "robot"
     actions = character.loadout.combat_actions()
