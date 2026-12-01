@@ -2288,3 +2288,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Align Hooded Knife to the glove, stage the exact model and route it among Starver grunts.
 
 - [x] Fit Bone Sprinter limb joints and route the final numbered Starver variant. The native action and seeded rotation checks passed.
+
+- [x] Stage exact legacy Raider Heavy, Elite and Commander after grouped Godot action checks.
+- [ ] Repair legacy Raider Grunt source accessory and review the low aim of staged ranged variants.

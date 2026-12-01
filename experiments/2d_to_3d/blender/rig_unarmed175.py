@@ -49,6 +49,7 @@ parser.add_argument("--twin-blade-fit", action="store_true", help="Separate the 
 parser.add_argument("--twin-axe-fit", action="store_true", help="Separate the Twin Axe Raider's original axes")
 parser.add_argument("--cyber-jaw-fit", action="store_true", help="Separate the Cyber Jaw Raider's blade")
 parser.add_argument("--starver-lunge", action="store_true", help="Use a compact source-based melee lunge")
+parser.add_argument("--preserve-ranged-grip", action="store_true", help="Retain source weapon posture during fire and limit gait deformation")
 parser.add_argument("--bone-sprinter-fit", action="store_true", help="Fit the asymmetric Bone Sprinter limbs after a -90 degree source yaw")
 parser.add_argument("--drone-handler-fit", action="store_true", help="Separate the floating drone and keep it rigid relative to the torso")
 parser.add_argument("--raider-drone-fit", action="store_true", help="Bind the Scavenger drone rigidly to the upper torso")
@@ -883,7 +884,8 @@ for label, original in clip_sources:
                 aim = -54 if args.dreadlock_rifle_fit else -24
                 rotation = Quaternion((1, 0, 0), math.radians(aim + 6 * recoil)) @ rest.to_quaternion()
                 location = Vector()
-            if (args.rail_sniper_fit or args.harpoon_gunner_fit or args.scrap_sniper_fit or args.split_nailgun) and label == "Shoot":
+            if (args.rail_sniper_fit or args.harpoon_gunner_fit or args.scrap_sniper_fit
+                    or args.split_nailgun or args.preserve_ranged_grip) and label == "Shoot":
                 rotation = rest.to_quaternion()
                 location = Vector()
                 if bone.name == "root":
@@ -918,7 +920,7 @@ for label, original in clip_sources:
                     location = rest.to_3x3().inverted() @ Vector((0, -.12 * swing, 0))
                 if bone.name == "upperarm_r" or any(parent.name == "upperarm_r" for parent in bone.parent_recursive):
                     rotation = Quaternion((1, 0, 0), math.radians(-18 * swing)) @ rotation
-            if args.starver_lunge and label == "Walk":
+            if (args.starver_lunge or args.preserve_ranged_grip) and label == "Walk":
                 rotation = rest.to_quaternion().slerp(rotation, .30)
                 location *= .30
             desired=rotation.to_matrix().to_4x4()
