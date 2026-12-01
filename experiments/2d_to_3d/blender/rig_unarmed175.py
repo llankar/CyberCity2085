@@ -30,6 +30,7 @@ parser.add_argument("--hooded-infiltrator-fit", action="store_true", help="Separ
 parser.add_argument("--trench-sniper-fit", action="store_true", help="Separate the Trench Sniper rifle after normalizing its facing")
 parser.add_argument("--rail-sniper-fit", action="store_true", help="Isolate the Rail Sniper rifle and preserve its aiming stance")
 parser.add_argument("--dreadlock-rifle-fit", action="store_true", help="Bind Dreadlock Rifle's forward weapon and stabilize the coat")
+parser.add_argument("--yellow-strike-fit", action="store_true", help="Separate Yellow Strike's sidearm after facing correction")
 parser.add_argument("--ronin-blade-fit", action="store_true", help="Separate the Ronin Duelist's original blade")
 parser.add_argument("--red-enforcer-fit", action="store_true", help="Fit the Red Enforcer's raised arm and sidearm")
 parser.add_argument("--twin-blade-fit", action="store_true", help="Separate the Twin Blade Adept's original blades")
@@ -111,11 +112,19 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         args.redline_runner_fit, args.longcoat_gunner_fit, args.neon_blade_fit, args.trench_sniper_fit,
         args.magenta_pistol_fit, args.silver_pistol_fit, args.hooded_infiltrator_fit, args.rail_sniper_fit,
         args.ronin_blade_fit, args.heavy_breacher_fit, args.armored_vanguard_fit,
-        args.red_enforcer_fit, args.twin_blade_fit, args.drone_handler_fit, args.dreadlock_rifle_fit)):
+        args.red_enforcer_fit, args.twin_blade_fit, args.drone_handler_fit, args.dreadlock_rifle_fit,
+        args.yellow_strike_fit)):
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
-    if args.dreadlock_rifle_fit:
+    if args.yellow_strike_fit:
+        prop_faces = {
+            face.index for face in body.data.polygons
+            if face.center.x < -.29 and .48 < face.center.z < .79
+        }
+        prop_name = "YellowStrikeSidearm"
+        min_faces = 80
+    elif args.dreadlock_rifle_fit:
         prop_faces = {
             face.index for face in body.data.polygons
             if face.center.y < -.19 and .90 < face.center.z < 1.15
@@ -582,7 +591,7 @@ for label, original in clip_sources:
                 (args.redline_runner_fit or args.longcoat_gunner_fit or rifle_coat_fit
                  or args.magenta_pistol_fit or args.silver_pistol_fit or args.rail_sniper_fit
                  or args.heavy_breacher_fit or args.armored_vanguard_fit or args.red_enforcer_fit
-                 or args.drone_handler_fit) and label == "Shoot"
+                 or args.drone_handler_fit or args.yellow_strike_fit) and label == "Shoot"
             )
             if plant_feet and (
                 bone.name in ("root", "pelvis") or bone.name.startswith(("thigh_", "calf_", "foot_", "ball_"))

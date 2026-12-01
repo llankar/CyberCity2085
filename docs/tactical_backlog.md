@@ -2159,3 +2159,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Drone Handler (DONE for portable staging):** original drone isolated and rigged to follow the torso. Independent drone motion remains an artistic follow-up.
 
 - **Dreadlock Rifle (IN_PROGRESS):** stable lower coat and firing stance verified, with stock and support hand still obscured. Keep the candidate in preproduction.
+
+- **Yellow Strike (DONE for portable staging):** source sidearm bound and firing stance grounded. Refine the upward wrist angle.

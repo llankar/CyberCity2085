@@ -28,6 +28,7 @@ ANIMATED_ACTOR_IDS = (
     "agent_diverse_13_silver_pistol",
     "agent_diverse_15_chrome_medic",
     "agent_diverse_16_heavy_breacher",
+    "agent_diverse_17_yellow_strike",
     "agent_diverse_18_red_enforcer",
     "agent_diverse_19_drone_handler",
     "agent_diverse_21_twin_blade_adept",
