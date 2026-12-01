@@ -2621,3 +2621,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Added and loaded Hit clips for all 16 missing agent variants. TODO — Review impact timing under enemy fire and clean remaining visible source artifacts.
 
 - DONE — New Hit clips verified under enemy fire for Psi Doctor and Neon Blade. Outdoor readability and source-art repairs remain open.
+
+- DONE — Removed the Drone Handler duplicate accessory and detached debris. TODO — Clean the retained drone surface and review Heavy Breacher.
