@@ -22,6 +22,7 @@ parser.add_argument("--split-duelist-blade", action="store_true", help="Separate
 parser.add_argument("--split-nailgun", action="store_true", help="Bind the Nailgunner's original tool to its left hand")
 parser.add_argument("--split-raider-banner", action="store_true", help="Separate and bind the Banner Carrier's original standard")
 parser.add_argument("--split-raider-shield", action="store_true", help="Bind the Shield Brawler's detached shield to its left hand")
+parser.add_argument("--split-street-medic-tablet", action="store_true", help="Bind the Street Medic's tablet to its right hand")
 parser.add_argument("--body-fragment-limit", type=int, default=0, help="Remove detached body components up to this vertex count")
 parser.add_argument("--support-clips", action="store_true", help="Retarget the existing PSI and kneeling medical clips")
 parser.add_argument("--remove-psi-doctor-orb", action="store_true", help="Remove the baked PSI effect from the normalized Doctor mesh")
@@ -89,11 +90,18 @@ if args.remove_psi_doctor_orb:
 rigid_prop = None
 prop_hand = "hand_r"
 if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
-        args.split_raider_banner, args.split_raider_shield)):
+        args.split_raider_banner, args.split_raider_shield, args.split_street_medic_tablet)):
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
-    if args.split_raider_shield:
+    if args.split_street_medic_tablet:
+        prop_faces = {
+            face.index for face in body.data.polygons
+            if face.center.x < -.30 and face.center.y > .12 and 1.06 < face.center.z < 1.32
+        }
+        prop_name = "StreetMedicTablet"
+        min_faces = 80
+    elif args.split_raider_shield:
         prop_faces = {
             face.index for face in body.data.polygons
             if face.center.y < -.26 and .68 < face.center.z < 1.46

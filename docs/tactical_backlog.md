@@ -2125,3 +2125,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Additional agent variants (IN_PROGRESS):** Chrome Medic staged after Godot action checks. Street Medic and Redline Runner need accessory and pose cleanup before selection.
 
 - **Street Medic and Redline Runner (IN_PROGRESS):** hip-weight trials retained in the lab. Use the measured front/profile projections to isolate the tablet and align the raised arm before the next export.
+
+- **Street Medic tablet (DONE for portable staging):** original grip retained with rigid hand weighting. Redline Runner arm fit remains open.
