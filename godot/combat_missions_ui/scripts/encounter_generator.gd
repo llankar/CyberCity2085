@@ -546,6 +546,7 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 			"enemy_raider_02_tire_armor_brute",
 			"enemy_raider_15_skull_helm_heavy",
 			"enemy_raider_16_harpoon_gunner",
+			"enemy_raider_03_flame_lancer",
 		],
 	}
 	var raider_art_indices := {}
