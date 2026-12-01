@@ -1,4 +1,4 @@
-﻿"""Check that staged experimental actors actually use embedded colour textures."""
+"""Check that staged experimental actors actually use embedded colour textures."""
 
 import json
 from pathlib import Path
@@ -121,6 +121,8 @@ def test_combat_robot_finish_preserves_rig_and_embeds_sensor_texture():
     "enemy_giant_robot_01_assault_mech",
     "enemy_giant_robot_02_quadruped_siege",
     "enemy_giant_robot_03_missile_artillery",
+    "enemy_giant_robot_05_railgun_sniper",
+    "enemy_giant_robot_06_flame_unit",
     "enemy_giant_robot_04_riot_walker",
     "enemy_giant_robot_10_pacification_titan",
     "enemy_giant_robot_12_corp_security",

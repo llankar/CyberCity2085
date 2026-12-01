@@ -2012,3 +2012,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Fit the recovered rifle to the Raider firing hand and capture the exact model and clip in Godot.
 - [x] Correct metallic defaults on the fitted Raider rifle and armor, then compare the result in Godot.
 - [x] Bind a muzzle socket to the Raider rifle hand and verify an exact single-rig export and Godot firing sample.
+- [x] Stage exact textured and animated Railgun Sniper and Flame Unit giant models, with grouped Godot action checks.
