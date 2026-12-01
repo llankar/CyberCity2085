@@ -66,6 +66,7 @@ ANIMATED_ACTOR_IDS = (
     "enemy_raider_02_tire_armor_brute", "enemy_raider_15_skull_helm_heavy",
     "enemy_raider_09_mohawk_duelist",
     "enemy_raider_05_bike_scout",
+    "enemy_raider_04_scrap_sniper",
     "enemy_raider_01_sawblade_marauder",
     "enemy_raider_16_harpoon_gunner",
     "enemy_raider_08_shield_brawler", "enemy_raider_18_banner_carrier",

@@ -2229,3 +2229,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Bike Scout encounter appearance (DONE):** rotates as a grunt in named outdoor wasteland Raider contracts. Sawblade Marauder needs a ranged presentation or an evidence-backed melee role before encounter selection.
 
 - **Harpoon Gunner (DONE for portable staging and encounter selection):** launcher and firing pose verified. Remove the small remaining fragment near the barrel.
+
+- **Scrap Sniper and Flame Lancer (IN_PROGRESS):** Scrap Sniper staged and assigned to sniper, with aim height still open. Flame Lancer needs equipment separation.

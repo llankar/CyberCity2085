@@ -8,6 +8,7 @@ func _initialize() -> void:
 	var baseline: Dictionary = generator.generate(handoff, 40, 28)
 	var grunt_art := {}
 	var heavy_art := {}
+	var sniper_art := {}
 	var passed := true
 	for day in range(1, 13):
 		mission["id"] = "road_relay_d%d_s1" % day
@@ -18,6 +19,7 @@ func _initialize() -> void:
 				match unit.enemy_subtype:
 					"grunt": grunt_art[unit["visual_asset"]] = true
 					"heavy": heavy_art[unit["visual_asset"]] = true
+					"sniper": sniper_art[unit["visual_asset"]] = true
 					_: passed = false
 				unit.erase("visual_asset")
 		passed = passed and encounter == baseline
@@ -32,6 +34,7 @@ func _initialize() -> void:
 		"enemy_raider_15_skull_helm_heavy",
 		"enemy_raider_16_harpoon_gunner",
 	])
+	passed = passed and sniper_art.size() == 1 and sniper_art.has("enemy_raider_04_scrap_sniper")
 	handoff["map"]["path"] = "wasteland_interior_tunnel.png"
 	for day in range(1, 13):
 		mission["id"] = "road_relay_d%d_s1" % day

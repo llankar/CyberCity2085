@@ -536,6 +536,7 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 	}
 	var mutant_art_indices := {}
 	var raider_art := {
+		"sniper": ["enemy_raider_04_scrap_sniper"],
 		"grunt": [
 			"enemy_raider_07_wasteland_medic",
 			"enemy_raider_14_armored_queen",
