@@ -50,6 +50,7 @@ parser.add_argument("--twin-axe-fit", action="store_true", help="Separate the Tw
 parser.add_argument("--cyber-jaw-fit", action="store_true", help="Separate the Cyber Jaw Raider's blade")
 parser.add_argument("--starver-lunge", action="store_true", help="Use a compact source-based melee lunge")
 parser.add_argument("--preserve-ranged-grip", action="store_true", help="Retain source weapon posture during fire and limit gait deformation")
+parser.add_argument("--corp-samurai-blade", choices=("grunt", "elite"), help="Recover the original Samurai infantry blade")
 parser.add_argument("--bone-sprinter-fit", action="store_true", help="Fit the asymmetric Bone Sprinter limbs after a -90 degree source yaw")
 parser.add_argument("--drone-handler-fit", action="store_true", help="Separate the floating drone and keep it rigid relative to the torso")
 parser.add_argument("--raider-drone-fit", action="store_true", help="Bind the Scavenger drone rigidly to the upper torso")
@@ -155,7 +156,8 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         args.red_enforcer_fit, args.twin_blade_fit, args.drone_handler_fit, args.dreadlock_rifle_fit,
         args.yellow_strike_fit, args.blue_scout_fit, args.starver_knife_fit, args.starver_riot_fit,
         args.mutant_scrap_shield_fit, args.split_sawblade, args.split_chain_hook, args.harpoon_gunner_fit,
-        args.scrap_sniper_fit, args.raider_drone_fit, args.dust_preacher_fit, args.twin_axe_fit, args.cyber_jaw_fit)):
+        args.scrap_sniper_fit, args.raider_drone_fit, args.dust_preacher_fit, args.twin_axe_fit,
+        args.cyber_jaw_fit, args.corp_samurai_blade)):
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
@@ -409,6 +411,19 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         prop_name = "NailgunnerTool"
         min_faces = 80
         prop_hand = "hand_l"
+    elif args.corp_samurai_blade:
+        if args.corp_samurai_blade == "grunt":
+            prop_faces = {
+                face.index for face in body.data.polygons
+                if -.37 < face.center.x < -.18 and face.center.y < .13 and .49 < face.center.z < .76
+            }
+        else:
+            prop_faces = {
+                face.index for face in body.data.polygons
+                if face.center.x < -.27 and face.center.y < .09 and .19 < face.center.z < .74
+            }
+        prop_name = "CorpSamuraiBlade"
+        min_faces = 100
     elif args.cyber_jaw_fit:
         prop_faces = {
             face.index for face in body.data.polygons
@@ -441,6 +456,11 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         prop_mesh.transform(Matrix.Translation(Vector((.04, -.11, .13))))
     if args.split_chain_hook:
         prop_mesh.transform(Matrix.Translation(Vector((.01, -.16, .21))))
+    if args.corp_samurai_blade:
+        center = Matrix.Translation(Vector((0, -.30, 0) if args.corp_samurai_blade == "grunt" else (-.23, -.09, 0)))
+        body.data.transform(center)
+        prop_mesh.transform(center)
+        prop_mesh.transform(Matrix.Translation(Vector((0, .13, .14) if args.corp_samurai_blade == "grunt" else (.18, .07, .13))))
     if args.cyber_jaw_fit:
         center = Matrix.Translation(Vector((0, -.20, 0)))
         body.data.transform(center)

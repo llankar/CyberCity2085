@@ -2296,3 +2296,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Correct the legacy Samurai infantry blades and review Corp 37 firing silhouettes.
 
 - [x] Stage exact Samurai Heavy and Commander after the grouped native check.
+
+- [x] Isolate and stage the exact Samurai Grunt and Elite blades after grouped native action checks.
