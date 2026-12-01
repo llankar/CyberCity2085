@@ -2625,3 +2625,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Removed the Drone Handler duplicate accessory and detached debris. TODO — Clean the retained drone surface and review Heavy Breacher.
 
 - DONE — Restored a continuous painted shell on the Drone Handler accessory. Movement review at default zoom remains open.
+
+- DONE — Promoted Heavy Breacher continuous body after skin smoothing and native Melee/Hit comparison. Additional action poses remain open.
