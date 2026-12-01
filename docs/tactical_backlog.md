@@ -2257,4 +2257,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] Repair Dust Preacher staff shaft and repeat the native action check on the revised model.
 
-- [ ] Nailgunner 3D: connect the staged model to an existing ranged encounter slot and review the low aim.
+- [x] Route Nailgunner to ranged Raider grunts and verify seeded encounter equality.
+- [ ] Review Nailgunner aim and muzzle placement at tactical zoom.
