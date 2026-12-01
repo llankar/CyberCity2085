@@ -17,6 +17,8 @@ ACTOR_EXPORTS = {
     "vehicle": "vtol222/vtol_actions.glb",
 }
 ANIMATED_ACTOR_IDS = (
+    "enemy_mutant_01_hulk", "enemy_mutant_06_pit_fighter",
+    "enemy_mutant_16_gasmask_scavenger", "enemy_mutant_19_hive_scarred",
     "enemy_mutant_02_spine_stalker",
     "enemy_mutant_03_acid_psychic",
     "enemy_mutant_04_four_arm_brawler",

@@ -2310,3 +2310,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] Stage exact Violet Fixer, Cyber Doc, Veteran Inquisitor and Dreadlock Rifle with grouped native action checks.
 - [ ] Polish Cyber Doc medical prop and collar and review Violet Fixer facing.
+
+- [x] Stage exact Hulk, Pit Fighter, Gasmask Scavenger and Hive Scarred after grouped native checks.
+- [ ] Review mutant role assignment and polish the Hulk shell and Hive Scarred facing.
