@@ -10,6 +10,15 @@ from mathutils import Matrix, Vector
 
 # Coordinates in the centered, unit-length Blender mesh, with -Y forward.
 FITS = {
+    "crawler": {
+        "front": ((.25, -.18, .75), (.34, -.17, .45), (.35, -.30, .04)),
+        "rear": ((.22, .29, .48), (.18, -.03, .22), (.20, .37, .04)),
+        "head": ((0, -.23, .79), (0, -.43, .73)),
+        "head_boundary": -.25,
+        "head_floor": .61,
+        "leg_boundary": -.12,
+        "leg_span": .43,
+    },
     "boar": {
         "front": ((.137, -.19, .40), (.147, -.21, .22), (.153, -.23, .045)),
         "rear": ((.142, .25, .42), (.156, .29, .20), (.152, .30, .045)),
@@ -180,7 +189,7 @@ def build_rig(body, fit):
         if "middle" in fit:
             pair = min(pairs, key=lambda pair: abs(y - fit[pair][1][1]))
         else:
-            pair = "front" if y < 0 and "front" in fit else "rear"
+            pair = "front" if y < fit.get("leg_boundary", 0) and "front" in fit else "rear"
         hip, knee, _ = fit[pair]
         weights = {"Body": 1.0}
         if y < head_boundary and z > head_floor:
@@ -193,7 +202,7 @@ def build_rig(body, fit):
         elif "wing" in fit and abs(x) > .09 and z > .42:
             wing = min(1.0, (abs(x) - .09) / .12, (z - .42) / .07)
             weights = {"Body": 1.0 - wing, "Wing.l" if x > 0 else "Wing.r": wing}
-        elif abs(x) > .035 and abs(y - knee[1]) < .2 and z < hip[2]:
+        elif abs(x) > .035 and abs(y - knee[1]) < fit.get("leg_span", .2) and z < hip[2]:
             side = "l" if x > 0 else "r"
             name = f"{pair}.{side}"
             limb = min(1.0, (hip[2] - z) / .12)

@@ -2171,3 +2171,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Numbered Starvers (IN_PROGRESS):** six textured animated trials, four checked in Godot. Fit the Crawler gait and repair the humanoid equipment and silhouettes before staging.
 
 - **Hospital Gown and Ash Burned (DONE for portable staging):** removed detached mesh islands and checked native action clips. Gown fold and dark material readability remain open.
+
+- **Crawler (DONE for portable staging):** fitted four-limb movement. Improve contrast against rubble and verify ordinary encounter selection.
