@@ -33,10 +33,12 @@ const LOCATION_GIANT_ROBOT_ART := {
 	"lab": {
 		"heavy": "enemy_giant_robot_11_samurai_warbot",
 		"elite": "enemy_giant_robot_14_killer_medic",
+		"commander": "enemy_giant_robot_07_drone_carrier",
 	},
 	"ruins": {
 		"heavy": "enemy_giant_robot_08_claw_demolisher",
 		"elite": "enemy_giant_robot_17_blade_hunter",
+		"commander": "enemy_giant_robot_09_spider_tank",
 	},
 }
 const STORY_HEAVY_ROBOT_ART := {

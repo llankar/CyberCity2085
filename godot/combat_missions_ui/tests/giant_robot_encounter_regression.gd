@@ -27,12 +27,12 @@ func run() -> void:
 	check_environment("city", {
 		"heavy": "enemy_giant_robot_11_samurai_warbot",
 		"elite": "enemy_giant_robot_14_killer_medic",
-		"commander": "enemy_giant_robot_20_command_titan",
+		"commander": "enemy_giant_robot_07_drone_carrier",
 	}, "city_interior_blacksite_lab")
 	check_environment("wasteland", {
 		"heavy": "enemy_giant_robot_08_claw_demolisher",
 		"elite": "enemy_giant_robot_17_blade_hunter",
-		"commander": "enemy_giant_robot_20_command_titan",
+		"commander": "enemy_giant_robot_09_spider_tank",
 	}, "wasteland_outdoor_07_ashfield_ruins")
 	check_story_quadruped()
 	print("GIANT_ROBOT_ENCOUNTER_PASS")

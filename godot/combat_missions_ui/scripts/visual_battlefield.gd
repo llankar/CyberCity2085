@@ -480,7 +480,11 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 			if skeleton.find_bone("WeaponMuzzle") >= 0:
 				actor.set_meta("weapon_muzzle_skeleton", skeleton)
 				break
-		if visual_key == "enemy_giant_robot_02_quadruped_siege" and player.has_animation("Walk"):
+		if visual_key in [
+			"enemy_giant_robot_02_quadruped_siege",
+			"enemy_giant_robot_07_drone_carrier",
+			"enemy_giant_robot_09_spider_tank",
+		] and player.has_animation("Walk"):
 			actor.set_meta("walk_cycle_distance", 0.72)
 		var wheel := body.find_child("VehicleWheel_*", true, false) as MeshInstance3D
 		if wheel == null:

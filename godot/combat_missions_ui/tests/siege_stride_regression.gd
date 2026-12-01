@@ -5,7 +5,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2, "Expected map GLB and actor directory")
+	assert(args.size() in [2, 3], "Expected map GLB, actor directory and optional visual ID")
 	OS.unset_environment("CYBERCITY_3D_INDIVIDUAL_MODELS")
 	var battlefield = load("res://scripts/visual_battlefield.gd").new()
 	root.add_child(battlefield)
@@ -15,7 +15,7 @@ func run() -> void:
 	battlefield._v_axis = Vector2(-280, 98)
 	var token = load("res://scripts/unit_visual.gd").new()
 	root.add_child(token)
-	token.visual_key = "enemy_giant_robot_02_quadruped_siege"
+	token.visual_key = args[2] if args.size() == 3 else "enemy_giant_robot_02_quadruped_siege"
 	var tokens := {"e0": token}
 	battlefield.sync_environment_actors(tokens, "e0")
 	var actor: Node3D = battlefield._actor_models.e0.model
