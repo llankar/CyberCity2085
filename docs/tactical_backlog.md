@@ -2141,3 +2141,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Magenta Pistol (DONE for portable staging):** original pistol attached to the right hand. Aim height and grip refinement remain open.
 
 - **Additional agent variants 07-16 (IN_PROGRESS):** six full textured rig trials available. Godot loaded three exact candidates and dispatched three base clips. Equipment and arm deformation remain open before production staging.
+
+- **Silver Pistol (DONE for portable staging):** fitted right arm and rigid sidearm. Sidearm tip refinement remains open.

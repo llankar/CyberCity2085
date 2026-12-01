@@ -22,6 +22,7 @@ ANIMATED_ACTOR_IDS = (
     "agent_diverse_08_holo_hacker",
     "agent_diverse_05_psi_doctor",
     "agent_diverse_06_street_medic",
+    "agent_diverse_13_silver_pistol",
     "agent_diverse_15_chrome_medic",
     "agent_diverse_24_hooded_psion",
     "agent_diverse_25_redline_runner",
