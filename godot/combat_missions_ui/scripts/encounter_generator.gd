@@ -518,6 +518,12 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 	]
 	var animal_offset := 2 if analysis["location"] == "ruins" else 0
 	var contract_id := str(mission.get("id", ""))
+	var raider_pistol_art := [
+		"enemy_raider_07_wasteland_medic",
+		"enemy_raider_14_armored_queen",
+		"enemy_raider_19_oil_mechanic",
+	]
+	var raider_art_index := posmod(contract_id.hash(), raider_pistol_art.size())
 	if theme == "mutant_animal" and not contract_id.is_empty():
 		# Vary the opening pair across contracts without consuming encounter RNG.
 		animal_offset += 2 * posmod(contract_id.hash(), ceili(animal_art.size() * 0.5))
@@ -565,6 +571,9 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 		}
 		if theme == "mutant_animal":
 			u["visual_asset"] = animal_art[(i + animal_offset) % animal_art.size()]
+		elif category == "raider" and sub == "grunt" and not contract_id.is_empty():
+			u["visual_asset"] = raider_pistol_art[raider_art_index % raider_pistol_art.size()]
+			raider_art_index += 1
 		if giant:
 			u = apply_giant(u)
 			if category == "robot":

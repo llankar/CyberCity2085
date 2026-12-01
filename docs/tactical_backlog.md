@@ -2084,3 +2084,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Review six exact Raider meshes and export first animated Medic, Queen and Mechanic candidates.
 - [ ] Review the first Raider trio in Godot and fit the heavy and attached-weapon variants.
 - [x] Fit shared pistols and stage the first three exact Raider models after native action checks.
+- [x] Rotate the three pistol-equipped Raider models among compatible grunts in named encounters.
