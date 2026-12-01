@@ -2384,3 +2384,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-PHANTOM-MUZZLE - Export and verify a native firing socket on the Phantom.
 
 - [x] 3D-PHANTOM-MUZZLE-COMBAT - Verify the native firing socket through both Phantom attacks on Server Room.
+
+- [x] 3D-ACTOR-GEOMETRY-INVENTORY - Inventory the exported position and index signatures for all current actor IDs.
+- [ ] 3D-POWER-ARMOR-SILHOUETTES - Compare powered armor variants at tactical zoom and improve role readability.
