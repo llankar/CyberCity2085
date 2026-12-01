@@ -48,5 +48,12 @@ func run() -> void:
 			passed = passed and not rotor.basis.is_equal_approx(initial_rotors[i].basis)
 		player.advance(1.0)
 		passed = passed and player.current_animation == "Rotor_Spin" and treatment.transform.is_equal_approx(level)
-	print("Support drone treatment: ", "PASS" if passed else "FAIL")
+	if passed:
+		token.play_death()
+		battlefield.sync_environment_actors(tokens, "p0")
+		passed = player.current_animation == "Death"
+		if passed:
+			player.advance(1.2)
+			passed = player.assigned_animation == "Death" and treatment.position.y < -0.15
+	print("Support drone treatment and loss of lift: ", "PASS" if passed else "FAIL")
 	quit(0 if passed else 1)
