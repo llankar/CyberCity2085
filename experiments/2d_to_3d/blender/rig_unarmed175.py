@@ -473,6 +473,8 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         center = Matrix.Translation(Vector(recenter))
         body.data.transform(center)
         prop_mesh.transform(center)
+        if args.legacy_accessory in ("starver_commander", "starver_grunt"):
+            prop_mesh.transform(Matrix.Translation(Vector((.04, .13, .07))))
     if args.split_sawblade:
         center = Matrix.Translation(Vector((-.16, 0, 0)))
         body.data.transform(center)
@@ -823,6 +825,11 @@ if args.mutant_bone_blade_fit:
         hand.add([vertex.index], blend, "ADD")
 unweighted=sum(not any(group.weight > 0 for group in vertex.groups) for vertex in body.data.vertices)
 assert unweighted==0, f'Automatic binding left {unweighted} vertices without weights'
+if rigid_prop is not None:
+    if args.legacy_accessory == "raider_grunt":
+        # The narrow disconnected strip has no continuous surface to bind.
+        bpy.data.objects.remove(rigid_prop, do_unlink=True)
+        rigid_prop = None
 if rigid_prop is not None:
     if args.twin_axe_fit or args.starver_knife_fit:
         # Match the accessory to the glove geometry in the source mesh.

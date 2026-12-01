@@ -21,7 +21,12 @@ def test_coverage_distinguishes_local_models_from_exact_production_exports():
         key for key in exports if key.startswith("individual/")
     }
     assert all(row["local_model"] and row["embedded_images"] for row in coverage.values())
-    assert any(row["local_model"] and row["production_export"] is None for row in coverage.values())
+    assert all(row["production_export"] for row in coverage.values())
+    actor_id = next(iter(coverage))
+    partial_exports = dict(exports)
+    del partial_exports[coverage[actor_id]["production_export"]]
+    unstaged = actor_coverage([actor_id], partial_exports)[actor_id]
+    assert unstaged["local_model"] and unstaged["production_export"] is None
 
 
 def test_individual_actor_catalogue_has_embedded_colour_textures():

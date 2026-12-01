@@ -2316,3 +2316,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] Stage exact generic Commander, Heavy and Mutant Grunt after grouped native checks.
 - [ ] Fit the three remaining legacy Starver and Raider grips and remove visible duplicate fragments.
+
+- [x] Stage exact models for all 233 actor IDs. The portable coverage audit and grouped last-three native action checks passed.
+- [ ] Verify the complete catalogue in the Windows package and finish representative combat and artistic checks.
