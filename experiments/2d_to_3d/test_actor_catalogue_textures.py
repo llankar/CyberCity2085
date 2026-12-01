@@ -303,6 +303,7 @@ def test_drone_carrier_rotor_joints_are_animated():
 
 @pytest.mark.parametrize(("key", "wheel_count"), [
     ("vehicle_terrestrial_military_02_missile_truck", 8),
+    ("vehicle_terrestrial_military_04_riot_crawler", 12),
     ("vehicle_terrestrial_military_09_anti_air_truck", 6),
 ])
 def test_military_truck_wheel_animation_covers_every_wheel(key, wheel_count):

@@ -52,6 +52,7 @@ RELEASE_ACTOR_IDS = (
     "vehicle_terrestrial_civil_07_cargo_hauler", "vehicle_terrestrial_civil_08_family_transport",
     "vehicle_terrestrial_military_01_battle_tank", "vehicle_terrestrial_military_03_apc",
     "vehicle_terrestrial_military_02_missile_truck",
+    "vehicle_terrestrial_military_04_riot_crawler",
     "vehicle_terrestrial_military_06_recon_buggy",
     "vehicle_terrestrial_military_09_anti_air_truck",
     *(f"enemy_{faction}_robot_{role}"

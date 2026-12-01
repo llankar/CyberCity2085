@@ -17,6 +17,7 @@ PROFILES = {
     "recon-buggy": ((-0.366, -0.053, 0.154, 0.349), -0.181, 0.145, (0.095, 0.205), 0.095),
     "missile-truck": ((-0.286, -0.091, 0.110, 0.292), -0.253, 0.154, (0.102, 0.203), 0.087),
     "anti-air-truck": ((-0.301, 0.099, 0.326), -0.198, 0.129, (0.084, 0.199), 0.083),
+    "riot-crawler": ((-0.356, -0.239, -0.122, -0.006, 0.11, 0.229), -0.298, 0.192, (0.146, 0.247), 0.055),
 }
 
 
@@ -29,7 +30,7 @@ def keep_faces(mesh, predicate):
     mesh.update()
 
 
-def articulate_wheels(hull, profile):
+def articulate_wheels(hull, profile, *, minimum_faces=150):
     scene = bpy.context.scene
     source = hull.data
     wheel_faces = set()
@@ -43,7 +44,7 @@ def articulate_wheels(hull, profile):
                 if inner < face.center.y * side < outer
                 and (face.center.x - x) ** 2 + (face.center.z - center.z) ** 2 < radius ** 2
             }
-            if len(candidates) < 150 or wheel_faces.intersection(candidates):
+            if len(candidates) < minimum_faces or wheel_faces.intersection(candidates):
                 raise ValueError(f"Invalid wheel segmentation at axle {axle}, side {side}")
             wheel_faces.update(candidates)
             mesh = source.copy()
@@ -88,7 +89,8 @@ def main():
     if args.profile == "anti-air-truck":
         # The reconstruction includes a second, detached strip beside the cab.
         keep_faces(hull.data, lambda index: -0.20 < hull.data.polygons[index].center.y < 0.26)
-    wheels = articulate_wheels(hull, PROFILES[args.profile])
+    minimum_faces = 80 if args.profile == "riot-crawler" else 150
+    wheels = articulate_wheels(hull, PROFILES[args.profile], minimum_faces=minimum_faces)
     scene.render.fps = 30
     scene.frame_set(1)
     for obj in scene.objects:
