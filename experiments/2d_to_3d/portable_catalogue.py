@@ -17,6 +17,8 @@ ACTOR_EXPORTS = {
     "vehicle": "vtol222/vtol_actions.glb",
 }
 ANIMATED_ACTOR_IDS = (
+    "enemy_mutant_02_spine_stalker",
+    "enemy_mutant_05_irradiated_medic",
     "enemy_starver_01_crawler",
     "enemy_starver_03_hospital_gown",
     "enemy_starver_04_ash_burned",
