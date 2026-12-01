@@ -11,6 +11,14 @@ func _arg_value(args: PackedStringArray, key: String) -> String:
 			return args[index + 1]
 	return ""
 
+func _resolve_enemy_phase(mission) -> void:
+	mission._resolve_enemy_turn()
+	for frame in range(120):
+		if not mission._enemy_handoff_pending:
+			return
+		await process_frame
+	assert(not mission._enemy_handoff_pending, "Enemy presentation did not release the turn")
+
 func run() -> void:
 	seed(2085)
 	var args := OS.get_cmdline_user_args()
@@ -47,7 +55,7 @@ func run() -> void:
 			break
 		assert(placed, "The authored breach needs an unoccupied approach for this fixture.")
 		mission.turn_side = "enemy"
-		mission._resolve_enemy_turn()
+		await _resolve_enemy_phase(mission)
 		assert(mission._containment_breached())
 	elif kind in ["civilian_rescue", "recon_scan"]:
 		var stages := 1 if expected == "retreat" else int(mission.objective.progress_needed)
@@ -77,7 +85,7 @@ func run() -> void:
 			if stage + 1 < stages:
 				assert(not mission._objective_interaction_available())
 				mission._end_player_turn()
-				mission._resolve_enemy_turn()
+				await _resolve_enemy_phase(mission)
 		if expected == "retreat":
 			mission._execute_action("RETREAT")
 			assert(not mission.battle_ended)
@@ -94,7 +102,7 @@ func run() -> void:
 		assert(mission.objective_progress == 1 and operative.ap == initial_ap - 1)
 		assert(mission.objective.hold_until_turn == arming_turn + 1 and not mission.battle_ended)
 		mission._end_player_turn()
-		mission._resolve_enemy_turn()
+		await _resolve_enemy_phase(mission)
 		assert(mission.turn_number == arming_turn + 1 and mission._enemy_alive_count() > 0)
 		print("SABOTAGE_COUNTERPUSH_CHECK_PASSED")
 	elif kind == "defend":
@@ -102,7 +110,7 @@ func run() -> void:
 		_check_defense_reaction(mission)
 		mission.turn_number = int(mission.objective["defend_turns_required"])
 		mission.turn_side = "enemy"
-		mission._resolve_enemy_turn()
+		await _resolve_enemy_phase(mission)
 		assert(mission._enemy_alive_count() > 0)
 	else:
 		var actor := mission.player_units[mission.active_player_index] as Dictionary

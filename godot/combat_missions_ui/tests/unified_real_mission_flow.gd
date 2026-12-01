@@ -180,8 +180,9 @@ func run() -> void:
 			quit()
 			return
 		if scene.turn_side == "enemy":
-			scene._resolve_enemy_turn()
-			turns += 1
+			if not scene._enemy_handoff_pending:
+				scene._resolve_enemy_turn()
+				turns += 1
 			await process_frame
 			continue
 		if scene.turn_side != "player":

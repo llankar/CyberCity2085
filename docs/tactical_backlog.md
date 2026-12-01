@@ -2333,3 +2333,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] TACTICAL-GODOT-PILOTED-DEPLOYMENT — Reuse shared deployment and link suit results to the frozen pilot.
 - [ ] TACTICAL-NATIVE-REGIONAL-GATE — Diagnose the regional native failures with bundled Godot and review the piloted armor encounter separately.
+
+- [x] TACTICAL-NATIVE-REGIONAL-GATE — Await native enemy presentation and verify all 15 isolated regional scenarios in both Godot versions.
