@@ -2237,3 +2237,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Align the enemy phase handoff with ballistic tracer expiry. Verified in the native fog regression and two-enemy capture.
 
 - [x] Synchronize visible enemy ballistic reaction with projectile travel. Fog regression and native miss capture passed. A rendered landed-hit comparison remains open.
+
+- [x] Capture a landed enemy shot with projectile-synchronized feedback in the seeded two-enemy fixture.
+- [ ] Flame Lancer production follow-up: choose a compatible encounter role and review low aim and sleeve deformation. The textured model is selected in the portable catalogue.
