@@ -19,6 +19,10 @@ const URBAN_GIANT_ROBOT_ART := {
 	"elite": "enemy_giant_robot_12_corp_security",
 	"commander": "enemy_giant_robot_10_pacification_titan",
 }
+const LOCATION_GIANT_ROBOT_ART := {
+	"industrial": {"heavy": "enemy_giant_robot_06_flame_unit"},
+	"bunker": {"elite": "enemy_giant_robot_05_railgun_sniper"},
+}
 const STORY_HEAVY_ROBOT_ART := {
 	"sm_act4_archive": {"corp_samurai_robot": "enemy_giant_robot_02_quadruped_siege"},
 	"sm_act5_expose": {"corp_37_robot": "enemy_giant_robot_01_assault_mech"},
@@ -514,8 +518,10 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 		if giant:
 			u = apply_giant(u)
 			if category == "robot":
-				var art := URBAN_GIANT_ROBOT_ART if analysis["location"] == "city" else GIANT_ROBOT_ART
-				u["visual_asset"] = art.get(sub, "enemy_giant_robot_01_assault_mech")
+				var location: String = analysis["location"]
+				var art := URBAN_GIANT_ROBOT_ART if location == "city" else GIANT_ROBOT_ART
+				var regional_art: Dictionary = LOCATION_GIANT_ROBOT_ART.get(location, {})
+				u["visual_asset"] = regional_art.get(sub, art.get(sub, "enemy_giant_robot_01_assault_mech"))
 		units.append(u)
 
 	var geometry := mission.get("objective_geometry", {}) as Dictionary

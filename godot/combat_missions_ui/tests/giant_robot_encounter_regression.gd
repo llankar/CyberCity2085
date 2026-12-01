@@ -14,6 +14,16 @@ func run() -> void:
 		"elite": "enemy_giant_robot_12_corp_security",
 		"commander": "enemy_giant_robot_10_pacification_titan",
 	})
+	check_environment("city", {
+		"heavy": "enemy_giant_robot_06_flame_unit",
+		"elite": "enemy_giant_robot_16_twin_cannon",
+		"commander": "enemy_giant_robot_20_command_titan",
+	}, "city_industrial")
+	check_environment("wasteland", {
+		"heavy": "enemy_giant_robot_03_missile_artillery",
+		"elite": "enemy_giant_robot_05_railgun_sniper",
+		"commander": "enemy_giant_robot_20_command_titan",
+	}, "wasteland_bunker")
 	check_story_quadruped()
 	print("GIANT_ROBOT_ENCOUNTER_PASS")
 	quit()
@@ -40,9 +50,9 @@ func check_story_quadruped() -> void:
 	assert(seen == 1)
 	assert(story == baseline)
 
-func check_environment(environment: String, models: Dictionary) -> void:
+func check_environment(environment: String, models: Dictionary, map_key := "") -> void:
 	var generator = load("res://scripts/encounter_generator.gd").new()
-	var map := {"environment": environment}
+	var map := {"environment": environment, "key": map_key}
 	var seen := {}
 	for index in range(128):
 		seed(index)
