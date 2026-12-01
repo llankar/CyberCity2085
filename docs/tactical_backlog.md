@@ -2577,3 +2577,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Local topology repair for all twenty static aerial wrecks. Articulated vehicles and on-map wreck lighting are open.
 
 - IN_PROGRESS — Intact vehicle surfaces. Four thruster airframes repaired. Hulls with separate wheels, rotors or turrets remain open.
+
+- IN_PROGRESS — Five civilian rotorcraft repairs active locally with original animation pivots. Remaining rotorcraft and ground vehicles stay open.
