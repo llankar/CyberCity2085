@@ -2631,3 +2631,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Restored continuous body surfaces for legacy Raider Grunt, Elite, Heavy and Commander. Representative AI and other poses remain open.
 
 - DONE — Restored local Salvage Warbot, generic Sniper and generic PSI bodies. Mixed enemy AI review and remaining role-specific animations are open.
+
+- DONE — Mixed native Warbot, Sniper and PSI enemy phase on Convoy Crossing. Wider role balance and movement review remain open.
