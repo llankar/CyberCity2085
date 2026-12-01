@@ -24,6 +24,7 @@ parser.add_argument("--split-raider-banner", action="store_true", help="Separate
 parser.add_argument("--split-raider-shield", action="store_true", help="Bind the Shield Brawler's detached shield to its left hand")
 parser.add_argument("--split-street-medic-tablet", action="store_true", help="Bind the Street Medic's tablet to its right hand")
 parser.add_argument("--redline-runner-fit", action="store_true", help="Fit the raised right arm and isolate the original sidearm")
+parser.add_argument("--longcoat-gunner-fit", action="store_true", help="Fit the raised right arm and isolate the Longcoat Gunner rifle")
 parser.add_argument("--body-fragment-limit", type=int, default=0, help="Remove detached body components up to this vertex count")
 parser.add_argument("--support-clips", action="store_true", help="Retarget the existing PSI and kneeling medical clips")
 parser.add_argument("--remove-psi-doctor-orb", action="store_true", help="Remove the baked PSI effect from the normalized Doctor mesh")
@@ -92,11 +93,18 @@ rigid_prop = None
 prop_hand = "hand_r"
 if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         args.split_raider_banner, args.split_raider_shield, args.split_street_medic_tablet,
-        args.redline_runner_fit)):
+        args.redline_runner_fit, args.longcoat_gunner_fit)):
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
-    if args.redline_runner_fit:
+    if args.longcoat_gunner_fit:
+        prop_faces = {
+            face.index for face in body.data.polygons
+            if face.center.x < -.11 and face.center.y < -.12 and face.center.z > 1.47
+        }
+        prop_name = "LongcoatGunnerRifle"
+        min_faces = 80
+    elif args.redline_runner_fit:
         prop_faces = {
             face.index for face in body.data.polygons
             if face.center.x < -.32 and face.center.z > 1.59
@@ -222,15 +230,20 @@ if args.samurai_fit:
         for proximal, distal in (("thigh", "calf"), ("calf", "foot"), ("foot", "ball"),
                                  ("upperarm", "lowerarm"), ("lowerarm", "hand")):
             edits[f"{proximal}_{side}"].tail = edits[f"{distal}_{side}"].head
-if args.redline_runner_fit:
+if args.redline_runner_fit or args.longcoat_gunner_fit:
     edits = target.data.edit_bones
-    shoulder = Vector((-.115, -.055, 1.43))
-    elbow = Vector((-.29, -.135, 1.275))
-    wrist = Vector((-.379, -.213, 1.465))
+    if args.longcoat_gunner_fit:
+        shoulder, elbow, wrist, grip = map(Vector, (
+            (-.17, .01, 1.36), (-.26, -.05, 1.13), (-.21, -.18, 1.35), (-.18, -.19, 1.46),
+        ))
+    else:
+        shoulder, elbow, wrist, grip = map(Vector, (
+            (-.115, -.055, 1.43), (-.29, -.135, 1.275), (-.379, -.213, 1.465), (-.38, -.22, 1.575),
+        ))
     for name, head, tail in (
         ("upperarm_r", shoulder, elbow),
         ("lowerarm_r", elbow, wrist),
-        ("hand_r", wrist, Vector((-.38, -.22, 1.575))),
+        ("hand_r", wrist, grip),
     ):
         bone = edits[name]
         bone.use_connect = False
@@ -399,7 +412,10 @@ for label, original in clip_sources:
                 # reconstructed wide stance is not collapsed into the UAL bind.
                 rotation = rotation @ source_rest[bone.name].to_quaternion().inverted() @ rest.to_quaternion()
             location = source.pose.bones[bone.name].location
-            if args.samurai_fit and label in ("Idle", "Shoot", "Melee", "Hit") and (
+            plant_feet = (args.samurai_fit and label in ("Idle", "Shoot", "Melee", "Hit")) or (
+                (args.redline_runner_fit or args.longcoat_gunner_fit) and label == "Shoot"
+            )
+            if plant_feet and (
                 bone.name in ("root", "pelvis") or bone.name.startswith(("thigh_", "calf_", "foot_", "ball_"))
             ):
                 rotation = rest.to_quaternion()

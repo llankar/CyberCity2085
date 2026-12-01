@@ -2131,3 +2131,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Redline Runner arm (DONE for portable staging):** measured joint fit and rigid sidearm barrel verified in Godot. Refining the firing stance remains open.
 
 - **First four numbered agent variants (IN_PROGRESS):** textured seven-clip trials and front/profile mesh measurements ready. Refine weapon separation and shoulder pose before Godot review.
+
+- **Grounded firing poses (IN_PROGRESS):** Redline Runner update staged. Longcoat Gunner has a fitted rifle and planted pose, with sleeve intersection still to address.
