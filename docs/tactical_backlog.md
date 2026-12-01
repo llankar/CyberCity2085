@@ -2487,3 +2487,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-CYBER-DOC-FIRST-AID - Verify the retouched model in First Aid and identify its patient with a brief pulse.
 
 - [x] 3D-NATIVE-MOVE-MARKERS - Render movement-range hints at ground depth on native boards.
+
+- [x] 3D-NATIVE-MOVE-MARKERS-ASHFIELD - Review markers among rubble and verify their placement and clearing.
