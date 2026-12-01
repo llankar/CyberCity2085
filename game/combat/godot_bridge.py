@@ -20,7 +20,7 @@ from typing import Any
 
 from game.agents.sheet_calculations import compute_derived_stats
 from game.battle_maps import select_battle_map_entry
-from game.deployment import selected_deployable_agents, selected_deployable_assets
+from game.deployment import selected_deployment_manifest
 from game.enemy_themes import normalize_enemy_theme
 from game.gamestate import GameState
 from game.mission_templates import MissionTemplate
@@ -250,7 +250,7 @@ def _asset_payload(asset, deployment_bonuses: dict[str, int]) -> dict[str, Any]:
         "actions": list(asset.combat_actions),
         "size_scale": 3.5 if is_robot else 1.15,
         "portrait_path": portrait_path_for_robot(asset.id, asset_type) if is_robot else portrait_path_for_power_armor(asset.id, asset_type),
-        "pilot_agent_name": getattr(asset, "pilot_agent_name", ""),
+        "pilot_agent_name": (asset.pilot_agent_name or "") if asset.pilot_required else "",
     }
 
 
@@ -318,13 +318,11 @@ def build_godot_combat_payload(
     ipc_pipe_path: str = "",  # Optional IPC pipe path for two-way signaling
 ) -> dict[str, Any]:
     """Build a render-engine-neutral JSON payload for the Godot combat UI."""
-    selected_agents = selected_deployable_agents(
-        game_state.characters, game_state.selected_agent_names
-    )
-    selected_assets = selected_deployable_assets(
+    deployment = selected_deployment_manifest(
+        game_state.characters,
+        game_state.selected_agent_names,
         game_state.spec_ops_assets,
         game_state.selected_asset_ids,
-        selected_agents,
     )
     deployment_bonuses = game_state.deployment_combat_bonuses()
     from game.audio.music_catalog import battle_music_key, music_path
@@ -368,8 +366,8 @@ def build_godot_combat_payload(
         },
         "mission": _mission_payload(mission),
         "map": map_payload,
-        "squad": [_agent_payload(character, deployment_bonuses) for character in selected_agents],
-        "support_assets": [_asset_payload(asset, deployment_bonuses) for asset in selected_assets],
+        "squad": [_agent_payload(character, deployment_bonuses) for character in deployment.agents],
+        "support_assets": [_asset_payload(asset, deployment_bonuses) for asset in deployment.assets],
         "combat_ui": {
             "grid_size": 32,
             "movement_mode": "tactical_grid",

@@ -983,8 +983,9 @@ class GameState:
                 if record.get("status") != "pending":
                     continue
                 aliases = record.setdefault("agent_renames", {})
-                for agent in record.get("expected_agents", []):
-                    name = agent["name"]
+                deployed_names = [agent["name"] for agent in record.get("expected_agents", [])]
+                deployed_names.extend(asset.get("pilot_agent_name") for asset in record.get("expected_support", []))
+                for name in filter(None, deployed_names):
                     current_name = aliases.get(name, name)
                     if current_name in renamed:
                         aliases[name] = renamed[current_name]

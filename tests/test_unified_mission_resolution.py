@@ -114,6 +114,34 @@ def scenario(tmp_path, fund_reward=0, objective_type="extract", mission_id="unif
     return state,mission,session,result
 
 
+def test_piloted_armor_replaces_foot_agent_and_awards_pilot_xp(tmp_path):
+    from game.management.spec_ops_assets import default_spec_ops_assets
+
+    state, mission, _, result = scenario(tmp_path / "initial")
+    pilot = state.characters[0]
+    pilot.stats.level = 2
+    original_hp = pilot.stats.hp
+    suit = default_spec_ops_assets()[2]
+    suit.pilot_agent_name = pilot.name
+    state.spec_ops_assets = [suit]
+    state.selected_asset_ids = [suit.id]
+    path = write_godot_combat_handoff(state, mission, handoff_path=tmp_path / "handoff.json")
+    path, session = create_session(state, mission, path)
+    sid = session["session_id"]
+    record = state.combat_sessions[sid]
+    assert record["expected_agents"] == []
+    assert record["expected_support"][0]["pilot_agent_name"] == pilot.name
+    assert [row["agent_name"] for row in record["equipment_snapshot"]] == [pilot.name]
+    hull_hp = suit.combat_stats().max_hp
+    result.update(session_id=sid, agents=[], support=[dict(id=suit.id, hp=hull_hp - 2, max_hp=hull_hp)])
+
+    _, survivors, units = resolve_godot_result(state, mission, result, sid)
+    assert len(units) == 1 and units[0].spec_ops_asset.id == suit.id
+    assert [agent.name for agent in survivors] == [pilot.name]
+    assert survivors[0]._mission_xp_gained > 0
+    assert survivors[0].stats.hp == original_hp
+
+
 @pytest.mark.parametrize("rescued", [0, 1])
 def test_rescue_progress_survives_retreat_and_credits_real_contributors(tmp_path, rescued):
     from game.combat.return_snapshot import resume_return

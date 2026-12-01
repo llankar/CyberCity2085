@@ -2330,3 +2330,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] TACTICAL-PILOTED-ARMOR-EFFECTIVENESS — Reproduce the 36-turn seed-0 engagements in native Godot with matched distance and targets before any balance change.
 
 - [x] TACTICAL-SUPPORT-CHASSIS-AIM — Forward actual robot and armor aim through the Godot bridge with a regression for modern and legacy payloads.
+
+- [x] TACTICAL-GODOT-PILOTED-DEPLOYMENT — Reuse shared deployment and link suit results to the frozen pilot.
+- [ ] TACTICAL-NATIVE-REGIONAL-GATE — Diagnose the regional native failures with bundled Godot and review the piloted armor encounter separately.

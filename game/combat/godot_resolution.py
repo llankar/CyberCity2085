@@ -54,10 +54,19 @@ def resolve_godot_result(game_state,mission,result,session_id):
         for metric in ['kills','damage_dealt','damage_taken','actions_used','ally_hp_restored']:
             if metric in row:setattr(unit,'_'+metric,row[metric])
         units.append(unit)
+    deployed_on_foot = set(identities.values())
+    support_deployment = {entry['id']: entry for entry in record['expected_support']}
     for row in result['support']:
         if row['id'] not in assets:raise ValueError('Deployed support no longer exists')
         asset=assets[row['id']]
-        units.append(Unit((0,0),stats=asset.combat_stats(),spec_ops_asset=asset,health=row['hp']))
+        pilot_name = support_deployment[row['id']].get('pilot_agent_name')
+        # Older sessions already return a separate agent row for this pilot.
+        pilot = None
+        if pilot_name and pilot_name not in deployed_on_foot:
+            pilot = characters.get(renames.get(pilot_name, pilot_name))
+            if pilot is None:
+                raise ValueError('Deployed pilot no longer exists')
+        units.append(Unit((0,0),stats=asset.combat_stats(),character=pilot,spec_ops_asset=asset,health=row['hp']))
     objective_contributions = {
         renames.get(identities[row['name']], identities[row['name']]): row['objective_contribution']
         for row in result['agents'] if row.get('objective_contribution', 0) > 0

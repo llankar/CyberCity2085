@@ -51,8 +51,10 @@ def create_session(game_state, mission, handoff_path):
     agent_renames = dict(source_record.get('agent_renames', {}))
     equipment_snapshot = source_record.get('equipment_snapshot')
     if equipment_snapshot is None:
+        names = [entry['name'] for entry in payload['squad']]
+        names.extend(entry['pilot_agent_name'] for entry in payload['support_assets'] if entry.get('pilot_agent_name'))
         equipment_snapshot = snapshot_deployed_equipment(
-            game_state.characters, [agent_renames.get(entry['name'], entry['name']) for entry in payload['squad']]
+            game_state.characters, [agent_renames.get(name, name) for name in dict.fromkeys(names)]
         )
     game_state.combat_sessions[session_id]=dict(mission_id=mission.id,status='pending',
         session=session,superseded_sessions=superseded,expected_agents=payload['squad'],expected_support=payload['support_assets'],
