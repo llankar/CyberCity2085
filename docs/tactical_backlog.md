@@ -2103,3 +2103,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Load and capture the five third-lot Raider prototypes during native Walk, Shoot, Melee and Death.
 - [x] Isolate the original Banner Carrier standard and export its separate hand-bound mesh.
 - [x] Reserve a short display beat after visible enemy attack feedback and verify movement callbacks and AP handoff.
+- [x] Measure and capture the visible impact beat in a rendered multi-enemy turn.
