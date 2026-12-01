@@ -2585,3 +2585,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Local Air Taxi hull and four rotor surfaces repaired with the texture matching the replacement UVs. Other individually authored rotorcraft still need their cut settings recovered.
 
 - IN_PROGRESS — Cargo Lifter, News Drone Van and Gunship hull/rotor repairs active locally. Medevac held for lower rotor cleanup and Courier remains open.
+
+- DONE — Medevac local hull and rotor repair. Courier Quadcopter remains open.
