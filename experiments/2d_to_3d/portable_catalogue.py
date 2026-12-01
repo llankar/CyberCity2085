@@ -20,6 +20,7 @@ ANIMATED_ACTOR_IDS = (
     "enemy_starver_01_crawler",
     "enemy_starver_03_hospital_gown",
     "enemy_starver_04_ash_burned",
+    "enemy_starver_06_pack_leader",
     "agent_diverse_01_neon_blade",
     "agent_diverse_03_magenta_pistol",
     "agent_diverse_08_holo_hacker",

@@ -33,6 +33,8 @@ parser.add_argument("--dreadlock-rifle-fit", action="store_true", help="Bind Dre
 parser.add_argument("--yellow-strike-fit", action="store_true", help="Separate Yellow Strike's sidearm after facing correction")
 parser.add_argument("--blue-scout-fit", action="store_true", help="Fit Blue Mohawk Scout's raised arm and sidearm")
 parser.add_argument("--ronin-blade-fit", action="store_true", help="Separate the Ronin Duelist's original blade")
+parser.add_argument("--starver-knife-fit", action="store_true", help="Separate the Hooded Knife's blade")
+parser.add_argument("--starver-riot-fit", action="store_true", help="Separate the Riot Armor's shield after facing correction")
 parser.add_argument("--red-enforcer-fit", action="store_true", help="Fit the Red Enforcer's raised arm and sidearm")
 parser.add_argument("--twin-blade-fit", action="store_true", help="Separate the Twin Blade Adept's original blades")
 parser.add_argument("--drone-handler-fit", action="store_true", help="Separate the floating drone and keep it rigid relative to the torso")
@@ -114,11 +116,26 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         args.magenta_pistol_fit, args.silver_pistol_fit, args.hooded_infiltrator_fit, args.rail_sniper_fit,
         args.ronin_blade_fit, args.heavy_breacher_fit, args.armored_vanguard_fit,
         args.red_enforcer_fit, args.twin_blade_fit, args.drone_handler_fit, args.dreadlock_rifle_fit,
-        args.yellow_strike_fit, args.blue_scout_fit)):
+        args.yellow_strike_fit, args.blue_scout_fit, args.starver_knife_fit, args.starver_riot_fit)):
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
-    if args.blue_scout_fit:
+    if args.starver_knife_fit:
+        prop_faces = {
+            face.index for face in body.data.polygons
+            if face.center.x < -.40 and face.center.y < .13 and .37 < face.center.z < .69
+        }
+        prop_name = "StarverKnife"
+        min_faces = 80
+    elif args.starver_riot_fit:
+        prop_faces = {
+            face.index for face in body.data.polygons
+            if face.center.x > .34 and .42 < face.center.z < 1.33
+        }
+        prop_name = "StarverRiotShield"
+        min_faces = 100
+        prop_hand = "hand_l"
+    elif args.blue_scout_fit:
         prop_faces = {
             face.index for face in body.data.polygons
             if face.center.x < -.15 and face.center.y < -.09 and 1.40 < face.center.z < 1.65
