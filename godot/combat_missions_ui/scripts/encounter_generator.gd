@@ -506,8 +506,14 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 	var animal_art := [
 		"enemy_mutant_animal_01_sewer_boar", "enemy_mutant_animal_11_cyber_hyena",
 		"enemy_mutant_animal_02_two_head_hound", "enemy_mutant_animal_12_bone_panther",
+		"enemy_mutant_animal_04_rad_stag", "enemy_mutant_animal_13_mutant_elk",
+		"enemy_mutant_animal_18_irradiated_cougar", "enemy_mutant_animal_19_mandible_horse",
 	]
 	var animal_offset := 2 if analysis["location"] == "ruins" else 0
+	var contract_id := str(mission.get("id", ""))
+	if theme == "mutant_animal" and not contract_id.is_empty():
+		# Vary the opening pair across contracts without consuming encounter RNG.
+		animal_offset += 2 * posmod(contract_id.hash(), animal_art.size() / 2)
 
 	var units:      Array[Dictionary] = []
 	var giant_used := false

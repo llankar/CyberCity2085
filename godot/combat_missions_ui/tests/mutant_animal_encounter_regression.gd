@@ -4,6 +4,10 @@ const BOAR := "enemy_mutant_animal_01_sewer_boar"
 const HYENA := "enemy_mutant_animal_11_cyber_hyena"
 const HOUND := "enemy_mutant_animal_02_two_head_hound"
 const PANTHER := "enemy_mutant_animal_12_bone_panther"
+const STAG := "enemy_mutant_animal_04_rad_stag"
+const ELK := "enemy_mutant_animal_13_mutant_elk"
+const COUGAR := "enemy_mutant_animal_18_irradiated_cougar"
+const HORSE := "enemy_mutant_animal_19_mandible_horse"
 
 func _initialize() -> void:
 	var generator = load("res://scripts/encounter_generator.gd").new()
@@ -35,11 +39,19 @@ func _initialize() -> void:
 		animal["name"] = standard.name
 		animal["enemy_theme"] = standard.enemy_theme
 		passed = passed and animal == standard
-	passed = passed and art.size() == 4 and art.has(BOAR) and art.has(HYENA) and art.has(HOUND) and art.has(PANTHER)
+	passed = passed and art.size() == 6 and art.has_all([BOAR, HYENA, HOUND, PANTHER, STAG, ELK])
 	var ruins_art := {}
 	for animal: Dictionary in ruins_pack.enemy_units:
 		ruins_art[animal.get("visual_asset", "")] = true
 	passed = passed and ruins_art.size() == 2 and ruins_art.has(HOUND) and ruins_art.has(PANTHER)
+	var rotation := {}
+	for day in range(1, 21):
+		ruins.mission.id = "mutant_overpass_d%d_s1" % day
+		seed(42)
+		var contract: Dictionary = generator.generate(ruins, 40, 28)
+		for unit: Dictionary in contract.enemy_units:
+			rotation[unit.get("visual_asset", "")] = true
+	passed = passed and rotation.size() == 8 and rotation.has_all([BOAR, HYENA, HOUND, PANTHER, STAG, ELK, COUGAR, HORSE])
 	combat.free()
 	if not passed:
 		push_error("Mutant animal encounter has incorrect art, melee reach or baseline stats")
