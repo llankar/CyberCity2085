@@ -2571,3 +2571,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — Generic enemy surfaces. Elite, Grunt and Heavy active locally. Commander candidate held for garment weight review.
 
 - IN_PROGRESS — Generic Commander. The extra red shape is visible at rest and consistent with duplicate source equipment. Candidate remains held pending weapon separation.
+
+- DONE — Generic Commander local mesh repaired. Duplicate source blade masked while the separate weapon and original clips are retained.
