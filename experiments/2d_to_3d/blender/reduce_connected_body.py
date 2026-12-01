@@ -6,7 +6,13 @@ bpy.ops.import_scene.gltf(filepath=str(src))
 body=next(o for o in bpy.context.scene.objects if o.type=="MESH")
 mesh=bmesh.new()
 mesh.from_mesh(body.data)
-bmesh.ops.remove_doubles(mesh,verts=list(mesh.verts),dist=.0002)
+seam_vertices = {}
+duplicates = {}
+for vertex in mesh.verts:
+    first = seam_vertices.setdefault(tuple(vertex.co), vertex)
+    if first != vertex:
+        duplicates[vertex] = first
+bmesh.ops.weld_verts(mesh, targetmap=duplicates)
 assert not any(e.is_boundary for e in mesh.edges)
 mesh.to_mesh(body.data)
 mesh.free()
