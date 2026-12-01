@@ -18,6 +18,8 @@ func run() -> void:
 	field._environment_view.add_child(Camera3D.new())
 	field.add_child(field._environment_view)
 	root.add_child(field)
+	field._u_axis = Vector2(400, 140)
+	field._v_axis = Vector2(-280, 98)
 	var passed := true
 	for key in args.slice(1):
 		var actor: Node3D = field._instantiate_actor_model("vehicle", key)
@@ -36,6 +38,19 @@ func run() -> void:
 		if clip.loop_mode != Animation.LOOP_LINEAR or not player.is_playing():
 			push_error("Rotor loop stopped: " + key)
 			passed = false
+		if key == "robot_support":
+			var airframe := actor.find_child("TreatmentFlight", true, false) as Node3D
+			var rotor := actor.find_child("TaxiRotor_1", true, false) as Node3D
+			assert(airframe != null and rotor != null)
+			field._update_actor_clip(actor, "hit", true)
+			assert(player.current_animation == "Hit")
+			player.seek(0.0, true)
+			var origin := airframe.position
+			var rotor_basis := rotor.basis
+			player.seek(0.06, true)
+			assert(airframe.position.distance_to(origin) > 0.07 and not rotor.basis.is_equal_approx(rotor_basis))
+			player.advance(1.0)
+			assert(player.current_animation == "Rotor_Spin" and airframe.position.is_equal_approx(origin))
 		actor.free()
 	var tank = load("res://scripts/unit_visual.gd").new()
 	tank.visual_key = "vehicle_terrestrial_military_01_battle_tank"

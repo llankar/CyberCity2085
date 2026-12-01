@@ -2645,3 +2645,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — First Aid visual regression covers normal and reduced motion. Chrome Medic and Null support clips verified in native combat. TODO — Add visible treatment equipment for Chrome Medic and Cyber Doc.
 
 - DONE — Chrome Medic and Cyber Doc show a textured hand-held medical case during First Aid. Exact grip clearance across all poses remains open.
+
+- DONE — Phantom now has a native impact clip with continuous rotor motion. Review in-combat readability on a representative board.
