@@ -2453,3 +2453,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-TWIN-CANNON-MUZZLE - Anchor the heavy attack effect to the right barrel in native combat.
 
 - [x] 3D-RAILGUN-SNIPER-MUZZLE - Anchor the heavy shot to the modeled rail and verify native dispatch.
+
+- [x] 3D-FLAME-UNIT-MUZZLE - Attach the native shot origin to the modeled nozzle.
