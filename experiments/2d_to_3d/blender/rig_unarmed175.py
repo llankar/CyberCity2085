@@ -31,6 +31,7 @@ parser.add_argument("--trench-sniper-fit", action="store_true", help="Separate t
 parser.add_argument("--rail-sniper-fit", action="store_true", help="Isolate the Rail Sniper rifle and preserve its aiming stance")
 parser.add_argument("--dreadlock-rifle-fit", action="store_true", help="Bind Dreadlock Rifle's forward weapon and stabilize the coat")
 parser.add_argument("--yellow-strike-fit", action="store_true", help="Separate Yellow Strike's sidearm after facing correction")
+parser.add_argument("--blue-scout-fit", action="store_true", help="Fit Blue Mohawk Scout's raised arm and sidearm")
 parser.add_argument("--ronin-blade-fit", action="store_true", help="Separate the Ronin Duelist's original blade")
 parser.add_argument("--red-enforcer-fit", action="store_true", help="Fit the Red Enforcer's raised arm and sidearm")
 parser.add_argument("--twin-blade-fit", action="store_true", help="Separate the Twin Blade Adept's original blades")
@@ -113,11 +114,18 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         args.magenta_pistol_fit, args.silver_pistol_fit, args.hooded_infiltrator_fit, args.rail_sniper_fit,
         args.ronin_blade_fit, args.heavy_breacher_fit, args.armored_vanguard_fit,
         args.red_enforcer_fit, args.twin_blade_fit, args.drone_handler_fit, args.dreadlock_rifle_fit,
-        args.yellow_strike_fit)):
+        args.yellow_strike_fit, args.blue_scout_fit)):
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
-    if args.yellow_strike_fit:
+    if args.blue_scout_fit:
+        prop_faces = {
+            face.index for face in body.data.polygons
+            if face.center.x < -.15 and face.center.y < -.09 and 1.40 < face.center.z < 1.65
+        }
+        prop_name = "BlueScoutSidearm"
+        min_faces = 50
+    elif args.yellow_strike_fit:
         prop_faces = {
             face.index for face in body.data.polygons
             if face.center.x < -.29 and .48 < face.center.z < .79
@@ -386,11 +394,15 @@ if args.samurai_fit:
                                  ("upperarm", "lowerarm"), ("lowerarm", "hand")):
             edits[f"{proximal}_{side}"].tail = edits[f"{distal}_{side}"].head
 if (args.redline_runner_fit or args.longcoat_gunner_fit or args.silver_pistol_fit
-        or args.heavy_breacher_fit or args.red_enforcer_fit):
+        or args.heavy_breacher_fit or args.red_enforcer_fit or args.blue_scout_fit):
     edits = target.data.edit_bones
     if args.longcoat_gunner_fit:
         shoulder, elbow, wrist, grip = map(Vector, (
             (-.17, .01, 1.36), (-.26, -.05, 1.13), (-.21, -.18, 1.35), (-.18, -.19, 1.46),
+        ))
+    elif args.blue_scout_fit:
+        shoulder, elbow, wrist, grip = map(Vector, (
+            (-.13, .08, 1.43), (-.235, -.03, 1.21), (-.29, -.09, 1.35), (-.27, -.16, 1.43),
         ))
     elif args.red_enforcer_fit:
         shoulder, elbow, wrist, grip = map(Vector, (
@@ -591,7 +603,7 @@ for label, original in clip_sources:
                 (args.redline_runner_fit or args.longcoat_gunner_fit or rifle_coat_fit
                  or args.magenta_pistol_fit or args.silver_pistol_fit or args.rail_sniper_fit
                  or args.heavy_breacher_fit or args.armored_vanguard_fit or args.red_enforcer_fit
-                 or args.drone_handler_fit or args.yellow_strike_fit) and label == "Shoot"
+                 or args.drone_handler_fit or args.yellow_strike_fit or args.blue_scout_fit) and label == "Shoot"
             )
             if plant_feet and (
                 bone.name in ("root", "pelvis") or bone.name.startswith(("thigh_", "calf_", "foot_", "ball_"))

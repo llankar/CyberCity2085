@@ -2163,3 +2163,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Yellow Strike (DONE for portable staging):** source sidearm bound and firing stance grounded. Refine the upward wrist angle.
 
 - **Veteran Inquisitor (IN_PROGRESS):** source facing fixed in Blender trial. Coat panel and boot distortion remain before production staging.
+
+- **Blue Mohawk Scout (DONE for portable staging):** fitted raised arm and rigid sidearm. Refine clearance at the support hand.
