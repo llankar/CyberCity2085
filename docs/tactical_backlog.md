@@ -2412,4 +2412,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-NATIVE-COMBAT-FRAME-PACING - Measure real Full HD frame intervals on three representative boards during a camera pan.
 - [x] 3D-NATIVE-COMBAT-ACTION-PACING - Sample frame intervals during attacks and turn handoff.
 
-- [ ] 3D-REALTIME-IMPACT-SYNC - Compare wall-clock projectile arrival and hit feedback against the fixed-step timing.
+- [x] 3D-REALTIME-IMPACT-SYNC - Compare wall-clock projectile arrival and hit feedback against the fixed-step timing.
+
+- [ ] 3D-NATIVE-COLD-START-PACING - Measure initial model loading and first actionable frame separately from warmed combat.
