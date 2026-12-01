@@ -39,6 +39,7 @@ parser.add_argument("--starver-riot-fit", action="store_true", help="Separate th
 parser.add_argument("--mutant-bone-blade-fit", action="store_true", help="Keep Bone Blade's two forearm blades rigid")
 parser.add_argument("--mutant-scrap-shield-fit", action="store_true", help="Separate the mutant Scrap Shield")
 parser.add_argument("--hive-scarred-fit", action="store_true", help="Remove the detached duplicate limb and recenter Hive Scarred")
+parser.add_argument("--pit-fighter-fit", action="store_true", help="Remove Pit Fighter's detached duplicate arm after facing correction")
 parser.add_argument("--red-enforcer-fit", action="store_true", help="Fit the Red Enforcer's raised arm and sidearm")
 parser.add_argument("--twin-blade-fit", action="store_true", help="Separate the Twin Blade Adept's original blades")
 parser.add_argument("--drone-handler-fit", action="store_true", help="Separate the floating drone and keep it rigid relative to the torso")
@@ -83,13 +84,15 @@ bm=bmesh.new();bm.from_mesh(body.data)
 bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=1e-6)
 bm.to_mesh(body.data);bm.free();body.data.update()
 print('UNARMED175_WELDED',paint_vertices,len(body.data.vertices),flush=True)
-if args.hive_scarred_fit:
+if args.hive_scarred_fit or args.pit_fighter_fit:
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
-    fragments = {face.index for face in body.data.polygons if face.center.x < -.34}
+    boundary = -.34 if args.hive_scarred_fit else -.45
+    fragments = {face.index for face in body.data.polygons if face.center.x < boundary}
     keep_faces(body.data, lambda index: index not in fragments)
-    body.data.transform(Matrix.Translation(Vector((-.23, 0, 0))))
+    if args.hive_scarred_fit:
+        body.data.transform(Matrix.Translation(Vector((-.23, 0, 0))))
 if args.four_arm_brawler_fit:
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces

@@ -2209,3 +2209,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Bone Blade (DONE for portable staging and encounter selection):** welded forearms retain the organic blade connection. Refine clearance around the head in melee.
 
 - **Hive Scarred and Rust Mangler (IN_PROGRESS):** Rust Mangler staged and assigned to heavies. Hive Scarred still needs a melee arm refit.
+
+- **Pit Fighter and Hive Scarred (IN_PROGRESS):** source fragments removed and wide-stance trials run in Godot. Remaining sleeve and shoulder deformation prevents staging.
