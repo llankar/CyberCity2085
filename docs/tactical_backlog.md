@@ -2380,3 +2380,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-PHANTOM-FIRING-CLIP — Add and verify a native firing response for the reconnaissance drone.
 
 - [x] TACTICAL-PHANTOM-VISUAL-SIGNATURES — Distinguish EMP Pulse and Sensor Lock by color and impact shape.
+
+- [x] 3D-PHANTOM-MUZZLE - Export and verify a native firing socket on the Phantom.

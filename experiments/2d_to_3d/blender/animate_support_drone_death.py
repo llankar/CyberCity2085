@@ -18,6 +18,10 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     scene = bpy.context.scene
     pivot = scene.objects["TreatmentFlight"]
+    muzzle = bpy.data.objects.new("WeaponMuzzle", None)
+    scene.collection.objects.link(muzzle)
+    muzzle.parent = pivot
+    muzzle.location = (0, -0.44, 0)
     poses = (
         (1, 0.0, 0, 0),
         (6, -0.02, 6, -11),

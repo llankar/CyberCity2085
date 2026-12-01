@@ -78,6 +78,8 @@ func run() -> void:
 		token.play_action("fire", token.position + Vector2.RIGHT)
 		battlefield.sync_environment_actors(tokens, "p0")
 		assert(player.current_animation == "Shoot")
+		assert(actor.has_meta("weapon_muzzle_socket"))
+		assert(battlefield.weapon_muzzle_position("p0", tokens, "p0").is_finite())
 		player.seek(0.0, true)
 		var before := treatment.transform
 		player.advance(0.18)
