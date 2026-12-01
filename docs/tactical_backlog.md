@@ -2391,3 +2391,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-POWER-ARMOR-NATIVE-COMPARISON - Capture both exact playable armor exports side by side at deployment and close zoom.
 
 - [x] 3D-MOVE-RANGE-READABILITY - Reduce native 3D move-range marker opacity and review on indoor and outdoor boards.
+
+- [x] 3D-POWER-ARMOR-PLATE-FINISH - Improve amber plate contrast on the playable heavy suit and check its native outdoor appearance.
