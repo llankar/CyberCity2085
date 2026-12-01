@@ -2609,3 +2609,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Godot support model IDs carried across the handoff for four deployed equipment types. Factory capture confirmed exact combat robot and standard power armor loading.
 
 - DONE — Local surface repair for all ten military ground vehicles. Mine Clearer scanner Idle verified in Godot; tracked movement in tactical combat remains open.
+
+- DONE — Four tracked military models follow interpolated tactical positions and face both travel directions. Full combat path and visual track review remain open.
