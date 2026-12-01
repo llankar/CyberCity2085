@@ -2483,3 +2483,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] 3D-TRENCH-SNIPER-RIGID-RIFLE - Isolate fused rifle geometry before trying a separate prop and checking both hand contacts in Walk and Shoot.
 
 - [x] 3D-SUPPORT-ROLE-CONTRAST - Distinguish Cyber Doc from Chrome Medic and Street Medic in native combat.
+
+- [x] TACTICAL-CYBER-DOC-FIRST-AID - Verify the retouched model in First Aid and identify its patient with a brief pulse.

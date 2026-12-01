@@ -3477,7 +3477,10 @@ func _visual_player_effect(kind: String, target_index: int) -> void:
 	var toward: Vector2 = target.position if target != null and target != actor else Vector2.ZERO
 	actor.play_action(kind, toward)
 	if kind != "cover" and target != null:
-		_visual_fx.burst(kind, target.position, target.position)
+		var origin: Vector2 = target.position
+		if kind == "heal" and target != actor and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
+			origin = actor.position
+		_visual_fx.burst(kind, origin, target.position)
 
 func _toggle_visual_interface() -> void:
 	if not battle_started or battle_ended: return

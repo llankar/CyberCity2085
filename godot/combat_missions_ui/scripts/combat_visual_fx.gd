@@ -124,6 +124,14 @@ func _draw() -> void:
 		elif kind == "impact":
 			draw_circle(b,(12*(1-t)+2)*px,Color(1,0.65,0.2,(1-t)*0.35))
 			draw_arc(b,(4+20*t)*px,0,TAU,32,col,2*px,true)
+		elif kind == "heal":
+			if age < .30 and a.distance_squared_to(b) > 1.0:
+				var pulse := clampf(age / .30, 0.0, 1.0)
+				var tip := a.lerp(b, pulse)
+				var tail := a.lerp(b, maxf(0.0, pulse - .40))
+				draw_line(tail, tip, Color(col, .85), 2.0 * px, true)
+				draw_circle(tip, 2.8 * px, Color(.72, 1.0, .86, 1.0), true)
+			draw_arc(b,(5+32*t)*px,0,TAU,32,col,3*px,true)
 		else:
 			draw_arc(b,(5+32*t)*px,0,TAU,32,col,3*px,true)
 		if quality > 0 and kind not in ["fire","plasma","smoke","throw","rocket","flame","rail"]:
