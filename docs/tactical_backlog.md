@@ -2185,3 +2185,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Second Starver lot encounter rotation (DONE):** Chained and Pale Blind rotate among grunts, and Famine Bloater among non-giant heavies. Installed package review remains open.
 
 - **Third Starver lot (IN_PROGRESS):** Split Jaw, Corpse Soldier and Long Claw staged. Four other variants still require silhouette or pose fixes.
+
+- **Third Starver lot encounter rotation (DONE):** Split Jaw and Long Claw can appear as grunts, and Corpse Soldier as a non-giant heavy. Installed package review remains open.

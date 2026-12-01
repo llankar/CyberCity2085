@@ -26,16 +26,19 @@ func _initialize() -> void:
 				passed = passed and not unit.has("visual_asset")
 			unit.erase("visual_asset")
 		passed = passed and heavies == 1 and encounter == baseline
-	passed = passed and grunt_art.size() == 5 and grunt_art.has_all([
+	passed = passed and grunt_art.size() == 7 and grunt_art.has_all([
 		"enemy_starver_01_crawler",
 		"enemy_starver_03_hospital_gown",
 		"enemy_starver_04_ash_burned",
 		"enemy_starver_10_chained",
 		"enemy_starver_12_pale_blind",
+		"enemy_starver_17_split_jaw",
+		"enemy_starver_20_long_claw",
 	])
-	passed = passed and heavy_art.size() == 2 and heavy_art.has_all([
+	passed = passed and heavy_art.size() == 3 and heavy_art.has_all([
 		"enemy_starver_06_pack_leader",
 		"enemy_starver_08_famine_bloater",
+		"enemy_starver_19_corpse_soldier",
 	])
 	var saw_giant_heavy := false
 	mission["risk_level"] = 9
