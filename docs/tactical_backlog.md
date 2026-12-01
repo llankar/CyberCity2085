@@ -2513,3 +2513,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-CONTINUOUS-HEAVY-TOOLS - Make the transfer reproducible and apply it to three heavy robot bodies.
 
 - [x] 3D-CONTINUOUS-AGENT-LOT-SIX - Promote the six reviewed agent body repairs.
+
+- [x] 3D-CONTINUOUS-BIPED-GIANTS - Promote ten reconstructed biped giant body surfaces after grouped review.
