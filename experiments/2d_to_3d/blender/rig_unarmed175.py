@@ -32,6 +32,7 @@ parser.add_argument("--rail-sniper-fit", action="store_true", help="Isolate the 
 parser.add_argument("--ronin-blade-fit", action="store_true", help="Separate the Ronin Duelist's original blade")
 parser.add_argument("--red-enforcer-fit", action="store_true", help="Fit the Red Enforcer's raised arm and sidearm")
 parser.add_argument("--twin-blade-fit", action="store_true", help="Separate the Twin Blade Adept's original blades")
+parser.add_argument("--drone-handler-fit", action="store_true", help="Separate the floating drone and keep it rigid relative to the torso")
 parser.add_argument("--heavy-breacher-fit", action="store_true", help="Fit Heavy Breacher's raised arm and separate its weapon")
 parser.add_argument("--armored-vanguard-fit", action="store_true", help="Separate Armored Vanguard's forward weapon geometry")
 parser.add_argument("--magenta-pistol-fit", action="store_true", help="Recenter Magenta Pistol and bind the original sidearm")
@@ -108,11 +109,19 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         args.redline_runner_fit, args.longcoat_gunner_fit, args.neon_blade_fit, args.trench_sniper_fit,
         args.magenta_pistol_fit, args.silver_pistol_fit, args.hooded_infiltrator_fit, args.rail_sniper_fit,
         args.ronin_blade_fit, args.heavy_breacher_fit, args.armored_vanguard_fit,
-        args.red_enforcer_fit, args.twin_blade_fit)):
+        args.red_enforcer_fit, args.twin_blade_fit, args.drone_handler_fit)):
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
-    if args.red_enforcer_fit:
+    if args.drone_handler_fit:
+        prop_faces = {
+            face.index for face in body.data.polygons
+            if face.center.x < -.27 and 1.33 < face.center.z < 1.60
+        }
+        prop_name = "HandlerDrone"
+        min_faces = 100
+        prop_hand = "spine_03"
+    elif args.red_enforcer_fit:
         prop_faces = {
             face.index for face in body.data.polygons
             if face.center.x < -.19 and face.center.y < -.21 and 1.43 < face.center.z < 1.65
@@ -268,6 +277,10 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
     keep_faces(prop_mesh, prop_faces.__contains__)
     removed_faces = prop_faces | offhand_faces if offhand_prop is not None else prop_faces
     keep_faces(body.data, lambda index: index not in removed_faces)
+    if args.drone_handler_fit:
+        center = Matrix.Translation(Vector((-.15, -.30, 0)))
+        body.data.transform(center)
+        prop_mesh.transform(center)
     if args.rail_sniper_fit:
         center = Matrix.Translation(Vector((.13, -.43, 0)))
         body.data.transform(center)
@@ -559,7 +572,8 @@ for label, original in clip_sources:
             plant_feet = (args.samurai_fit and label in ("Idle", "Shoot", "Melee", "Hit")) or (
                 (args.redline_runner_fit or args.longcoat_gunner_fit or args.trench_sniper_fit
                  or args.magenta_pistol_fit or args.silver_pistol_fit or args.rail_sniper_fit
-                 or args.heavy_breacher_fit or args.armored_vanguard_fit or args.red_enforcer_fit) and label == "Shoot"
+                 or args.heavy_breacher_fit or args.armored_vanguard_fit or args.red_enforcer_fit
+                 or args.drone_handler_fit) and label == "Shoot"
             )
             if plant_feet and (
                 bone.name in ("root", "pelvis") or bone.name.startswith(("thigh_", "calf_", "foot_", "ball_"))
