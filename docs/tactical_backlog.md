@@ -2406,3 +2406,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] 3D-GENERATED-VEHICLE-FOOTPRINTS - Inspect rendered clearance for generated vehicles on representative maps.
 
 - [x] 3D-ACTOR-DEFAULT-ROUTING - Select individual native GLBs in the unmarked development catalogue.
+
+- [x] 3D-DEPLOYMENT-VTOL-SCALE - Scale and ground the exact native deployment VTOL.
