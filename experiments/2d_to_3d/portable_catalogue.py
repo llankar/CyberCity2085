@@ -87,6 +87,7 @@ ANIMATED_ACTOR_IDS = (
     "enemy_raider_heavy", "enemy_raider_elite", "enemy_raider_commander",
     "enemy_corp_37_grunt", "enemy_corp_37_heavy", "enemy_corp_37_elite", "enemy_corp_37_commander",
     "enemy_corp_samurai_grunt", "enemy_corp_samurai_heavy", "enemy_corp_samurai_elite", "enemy_corp_samurai_commander",
+    "enemy_grunt", "enemy_elite", "enemy_sniper", "enemy_psi",
     "enemy_raider_04_scrap_sniper",
     "enemy_raider_01_sawblade_marauder",
     "enemy_raider_16_harpoon_gunner",
