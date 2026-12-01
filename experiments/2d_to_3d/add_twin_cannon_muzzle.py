@@ -11,6 +11,8 @@ MUZZLES = {
     "flame-unit": ("forearm.R", [-0.15058106, 0.34653971, -0.51898851]),
     "quadruped-siege": ("Turret", [-0.01493, 0.43541, 0.01556]),
     "assault-mech": ("forearm.R", [0.22818, 0.21795, -0.31514]),
+    "missile-artillery": ("head", [-0.36774, 0.49451, -0.56423]),
+    "anti-air": ("head", [-0.25420, 0.44497, 0.45829]),
 }
 
 

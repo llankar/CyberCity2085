@@ -2459,3 +2459,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-QUADRUPED-SIEGE-MUZZLE - Attach the heavy attack effect to the articulated turret.
 
 - [x] 3D-ASSAULT-MECH-MUZZLE - Use the right forearm weapon as the native firing origin.
+
+- [x] 3D-SHOULDER-LAUNCHER-MUZZLES - Attach native Missile Artillery and Anti-Air shots to the modeled launchers.
