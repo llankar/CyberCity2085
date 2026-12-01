@@ -2301,3 +2301,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] Stage exact generic Grunt, Elite, Sniper and PSI after native action checks.
 - [ ] Clean up the fused Heavy gun and Commander blade geometry before staging their exact IDs.
+
+- [x] Stage five legacy Starver and mutant models after grouped native action checks.
+- [ ] Refit legacy Starver Grunt and Commander and Mutant Grunt accessories before staging.
