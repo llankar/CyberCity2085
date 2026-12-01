@@ -355,6 +355,7 @@ def test_tracked_vehicle_scanner_animation_covers_every_mount(key, scanner_count
     ("vehicle_aerial_military_02_vtol_troop_carrier", 2),
     ("vehicle_aerial_military_03_vtol_missile_interceptor", 2),
     ("vehicle_aerial_military_04_vtol_stealth_dropship", 2),
+    ("vehicle_aerial_military_05_attack_hover_drone", 1),
 ])
 def test_rotorcraft_spin_every_rotor(key, rotor_count):
     from glb_document import Glb

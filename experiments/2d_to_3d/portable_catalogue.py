@@ -55,6 +55,7 @@ RELEASE_ACTOR_IDS = (
     "vehicle_aerial_military_02_vtol_troop_carrier",
     "vehicle_aerial_military_03_vtol_missile_interceptor",
     "vehicle_aerial_military_04_vtol_stealth_dropship",
+    "vehicle_aerial_military_05_attack_hover_drone",
     "vehicle_aerial_military_07_armored_recon_flyer",
     "vehicle_aerial_civil_07_courier_quadcopter",
     "vehicle_terrestrial_civil_07_cargo_hauler", "vehicle_terrestrial_civil_08_family_transport",

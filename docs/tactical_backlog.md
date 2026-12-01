@@ -2044,3 +2044,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Stage exact Commuter Skimmer, Aero Limo and Passenger Shuttle with separate rotating meshes and verify their Godot loops.
 - [x] Stage exact Maintenance Hover Crane and Delivery Blimp Drone with native rotor loops.
 - [x] Stage exact VTOL Troop Carrier, Missile Interceptor and Stealth Dropship with separate animated rotors.
+- [x] Stage exact Attack Hover Drone with an independently rotating main rotor inside its fixed ring.
