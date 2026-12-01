@@ -2529,3 +2529,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Corporate powered armor surface repair for all eight local GLBs. Corporate robot surfaces and enemy-controlled encounter checks remain open.
 
 - IN_PROGRESS — Corporate robots. Six of eight repaired bodies are active locally. Corp 37 Heavy and Samurai Elite require additional painted-source cleanup.
+
+- DONE — Corporate robot surface repair for all eight local GLBs. Enemy-controlled encounters and remaining non-corporate actor surface repairs are still open.

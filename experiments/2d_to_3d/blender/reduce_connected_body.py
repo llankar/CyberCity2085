@@ -16,7 +16,7 @@ bmesh.ops.weld_verts(mesh, targetmap=duplicates)
 boundary = [edge for edge in mesh.edges if edge.is_boundary]
 boundary_faces = {edge.link_faces[0] for edge in boundary}
 specks = [face for face in boundary_faces if len(face.edges) == 3 and
-          all(edge.is_boundary and edge.calc_length() < 0.005 for edge in face.edges)]
+          all(edge.is_boundary and edge.calc_length() < 0.01 for edge in face.edges)]
 if specks:
     # Remove tiny triangles already disconnected along every edge.
     bmesh.ops.delete(mesh, geom=specks, context="FACES")
