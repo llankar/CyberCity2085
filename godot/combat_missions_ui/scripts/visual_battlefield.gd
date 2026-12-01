@@ -468,6 +468,10 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 	for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
 		mesh.layers |= ACTOR_LIGHT_LAYER
 	var model_scale := 1.0
+	if visual_key == "robot_support":
+		# Keep the small rotorcraft readable and clear of the board as it settles.
+		body.scale *= 1.35
+		body.position.y += 0.18
 	if is_wreck or visual_key in [
 		"vehicle_terrestrial_civil_01_neon_taxi",
 		"vehicle_terrestrial_civil_02_courier_van",

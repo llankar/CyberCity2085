@@ -28,6 +28,8 @@ func run() -> void:
 		quit(1)
 		return
 	var player := actor.get_meta("animation_player") as AnimationPlayer
+	var body := actor.get_child(0) as Node3D
+	assert(body.scale.is_equal_approx(Vector3.ONE * 1.35) and is_equal_approx(body.position.y, 0.18))
 	var treatment := actor.find_child("TreatmentFlight", true, false) as Node3D
 	var rotors := actor.find_children("TaxiRotor_*", "Node3D", true, false)
 	var passed := player.current_animation == "Rotor_Spin" and treatment != null and rotors.size() == 4
