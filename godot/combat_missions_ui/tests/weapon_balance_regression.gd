@@ -32,6 +32,19 @@ func run() -> void:
 	assert(is_equal_approx(
 		live._player_hit_chance(recon, hostile, "FIRE", "Sensor Lock") -
 		live._player_hit_chance(recon, hostile, "FIRE", "EMP Pulse"), 20.0))
+	var marksman := {"position": Vector2i(5, 5), "aim": 8, "psi": 8}
+	var covered := {"position": Vector2i(13, 5), "defense": 6}
+	var cover_cell := Vector2i(12, 5)
+	var board = live._battlefield
+	board._opaque_cells.clear()
+	board._blocked.clear()
+	assert(is_equal_approx(live._player_hit_chance(marksman, covered, "FIRE", "Rifle Burst"), 54.0))
+	board._blocked.append(cover_cell)
+	assert(board.has_los(marksman.position, covered.position, []))
+	assert(is_equal_approx(live._player_hit_chance(marksman, covered, "FIRE", "Rifle Burst"), 39.0))
+	assert(is_equal_approx(live._player_hit_chance(marksman, covered, "FIRE", "Plasma Burst"), 39.0))
+	assert(is_equal_approx(live._player_hit_chance(marksman, covered, "PSI", "Mind Spike"), 54.0))
+	board._blocked.clear()
 	assert(live.player_units.size()==3,"both support entity families retain default actions when a handoff omits them")
 	assert(live.player_units[1].available_actions==["Move","Defend","Rifle Burst","Servo Punch","Overwatch"])
 	assert(live.player_units[2].available_actions==["Move","Defend","Missile Salvo"])
@@ -50,6 +63,17 @@ func run() -> void:
 	live._on_unit_clicked(1000,false);assert(live.active_player_index==2,"decorative vehicles never become combat selections")
 	live._on_unit_clicked(0,false);assert(live.active_player_index==0)
 	assert(JSON.stringify(live.player_units)==selection_state,"selection never spends AP or changes unit statistics")
+	for ally: Dictionary in live.player_units:
+		ally.position = Vector2i(5, 5)
+		ally.vision_range = 15
+	live.enemy_units[0].position = Vector2i(30, 5)
+	live._update_player_visibility()
+	assert(not live._is_enemy_visible_to_player(0))
+	live._attack_enemy(0, "Precision Shot")
+	assert(live.status_line.begins_with("No visible hostile"))
+	live.player_units[1].position = Vector2i(19, 5)
+	live._update_player_visibility()
+	assert(live._is_enemy_visible_to_player(0), "An ally can spot a target for the sniper")
 	live.active_player_index=0;live.player_units[0].position=Vector2i(5,5);live.player_units[0].ap=4;live.player_units[0].aim=100
 	live.enemy_units[0].position=Vector2i(23,5);live.enemy_units[0].hp=100;live.enemy_units[0].defense=0
 	live._battlefield._opaque_cells.clear()
