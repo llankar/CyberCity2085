@@ -2446,3 +2446,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-SQUAD-WEAPON-LABEL-FIT - Fit range and effective attribute values in compact Squad cards.
 
 - [x] 3D-CLAW-DEMOLISHER-NATIVE-FIRE - Verify the exact ruins heavy model and its ranged feedback on Ashfield Ruins.
+
+- [x] 3D-GIANT-ROBOT-FIRING-SOCKET-INVENTORY - Check existing firing anchors across all 20 giant robots.
+- [ ] 3D-GIANT-ROBOT-FIRING-SOCKET-ART - Place firing anchors on visually identifiable weapons, beginning with Twin Cannon.
