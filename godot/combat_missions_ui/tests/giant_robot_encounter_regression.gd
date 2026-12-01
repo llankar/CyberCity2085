@@ -17,12 +17,12 @@ func run() -> void:
 	check_environment("city", {
 		"heavy": "enemy_giant_robot_06_flame_unit",
 		"elite": "enemy_giant_robot_13_salvage_warbot",
-		"commander": "enemy_giant_robot_20_command_titan",
+		"commander": "enemy_giant_robot_19_mining_combat",
 	}, "city_industrial_factory_floor")
 	check_environment("wasteland", {
 		"heavy": "enemy_giant_robot_15_stealth_mech",
 		"elite": "enemy_giant_robot_05_railgun_sniper",
-		"commander": "enemy_giant_robot_20_command_titan",
+		"commander": "enemy_giant_robot_18_anti_air",
 	}, "wasteland_inner_09_bunker_command_post")
 	check_environment("city", {
 		"heavy": "enemy_giant_robot_11_samurai_warbot",
@@ -30,7 +30,7 @@ func run() -> void:
 		"commander": "enemy_giant_robot_20_command_titan",
 	}, "city_interior_blacksite_lab")
 	check_environment("wasteland", {
-		"heavy": "enemy_giant_robot_03_missile_artillery",
+		"heavy": "enemy_giant_robot_08_claw_demolisher",
 		"elite": "enemy_giant_robot_17_blade_hunter",
 		"commander": "enemy_giant_robot_20_command_titan",
 	}, "wasteland_outdoor_07_ashfield_ruins")

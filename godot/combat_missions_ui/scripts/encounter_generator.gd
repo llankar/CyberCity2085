@@ -23,16 +23,21 @@ const LOCATION_GIANT_ROBOT_ART := {
 	"industrial": {
 		"heavy": "enemy_giant_robot_06_flame_unit",
 		"elite": "enemy_giant_robot_13_salvage_warbot",
+		"commander": "enemy_giant_robot_19_mining_combat",
 	},
 	"bunker": {
 		"heavy": "enemy_giant_robot_15_stealth_mech",
 		"elite": "enemy_giant_robot_05_railgun_sniper",
+		"commander": "enemy_giant_robot_18_anti_air",
 	},
 	"lab": {
 		"heavy": "enemy_giant_robot_11_samurai_warbot",
 		"elite": "enemy_giant_robot_14_killer_medic",
 	},
-	"ruins": {"elite": "enemy_giant_robot_17_blade_hunter"},
+	"ruins": {
+		"heavy": "enemy_giant_robot_08_claw_demolisher",
+		"elite": "enemy_giant_robot_17_blade_hunter",
+	},
 }
 const STORY_HEAVY_ROBOT_ART := {
 	"sm_act4_archive": {"corp_samurai_robot": "enemy_giant_robot_02_quadruped_siege"},
