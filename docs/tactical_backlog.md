@@ -2549,3 +2549,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Local surface repair on all 24 Starver bodies. The controlled Godot bite regression passed; rendered enemy bite encounters and thin authored silhouette details remain open.
 
 - DONE — Rendered adjacent Starver Grunt bite under the native enemy turn controller. Mixed enemy pursuit and remaining actor families stay open.
+
+- IN_PROGRESS — Mutant surface repairs. Six humanoid variants are active after native melee review. Remaining humanoids and animal rigs are open.
