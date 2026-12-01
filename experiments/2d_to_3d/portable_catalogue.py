@@ -22,6 +22,7 @@ ANIMATED_ACTOR_IDS = (
     "agent_diverse_06_street_medic",
     "agent_diverse_15_chrome_medic",
     "agent_diverse_24_hooded_psion",
+    "agent_diverse_25_redline_runner",
     "agent_samurai",
     "enemy_raider_07_wasteland_medic", "enemy_raider_14_armored_queen", "enemy_raider_19_oil_mechanic",
     "enemy_raider_02_tire_armor_brute", "enemy_raider_15_skull_helm_heavy",

@@ -23,6 +23,7 @@ parser.add_argument("--split-nailgun", action="store_true", help="Bind the Nailg
 parser.add_argument("--split-raider-banner", action="store_true", help="Separate and bind the Banner Carrier's original standard")
 parser.add_argument("--split-raider-shield", action="store_true", help="Bind the Shield Brawler's detached shield to its left hand")
 parser.add_argument("--split-street-medic-tablet", action="store_true", help="Bind the Street Medic's tablet to its right hand")
+parser.add_argument("--redline-runner-fit", action="store_true", help="Fit the raised right arm and isolate the original sidearm")
 parser.add_argument("--body-fragment-limit", type=int, default=0, help="Remove detached body components up to this vertex count")
 parser.add_argument("--support-clips", action="store_true", help="Retarget the existing PSI and kneeling medical clips")
 parser.add_argument("--remove-psi-doctor-orb", action="store_true", help="Remove the baked PSI effect from the normalized Doctor mesh")
@@ -90,11 +91,19 @@ if args.remove_psi_doctor_orb:
 rigid_prop = None
 prop_hand = "hand_r"
 if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
-        args.split_raider_banner, args.split_raider_shield, args.split_street_medic_tablet)):
+        args.split_raider_banner, args.split_raider_shield, args.split_street_medic_tablet,
+        args.redline_runner_fit)):
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
-    if args.split_street_medic_tablet:
+    if args.redline_runner_fit:
+        prop_faces = {
+            face.index for face in body.data.polygons
+            if face.center.x < -.32 and face.center.z > 1.59
+        }
+        prop_name = "RedlineSidearm"
+        min_faces = 30
+    elif args.split_street_medic_tablet:
         prop_faces = {
             face.index for face in body.data.polygons
             if face.center.x < -.30 and face.center.y > .12 and 1.06 < face.center.z < 1.32
@@ -213,6 +222,20 @@ if args.samurai_fit:
         for proximal, distal in (("thigh", "calf"), ("calf", "foot"), ("foot", "ball"),
                                  ("upperarm", "lowerarm"), ("lowerarm", "hand")):
             edits[f"{proximal}_{side}"].tail = edits[f"{distal}_{side}"].head
+if args.redline_runner_fit:
+    edits = target.data.edit_bones
+    shoulder = Vector((-.115, -.055, 1.43))
+    elbow = Vector((-.29, -.135, 1.275))
+    wrist = Vector((-.379, -.213, 1.465))
+    for name, head, tail in (
+        ("upperarm_r", shoulder, elbow),
+        ("lowerarm_r", elbow, wrist),
+        ("hand_r", wrist, Vector((-.38, -.22, 1.575))),
+    ):
+        bone = edits[name]
+        bone.use_connect = False
+        bone.head = head
+        bone.tail = tail
 bpy.ops.object.mode_set(mode='OBJECT')
 for bone in target.data.bones:
     if bone.name=='root' or bone.name.startswith('ik_'):bone.use_deform=False

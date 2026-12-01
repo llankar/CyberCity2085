@@ -2127,3 +2127,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Street Medic and Redline Runner (IN_PROGRESS):** hip-weight trials retained in the lab. Use the measured front/profile projections to isolate the tablet and align the raised arm before the next export.
 
 - **Street Medic tablet (DONE for portable staging):** original grip retained with rigid hand weighting. Redline Runner arm fit remains open.
+
+- **Redline Runner arm (DONE for portable staging):** measured joint fit and rigid sidearm barrel verified in Godot. Refining the firing stance remains open.
