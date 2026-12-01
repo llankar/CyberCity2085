@@ -2014,3 +2014,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Bind a muzzle socket to the Raider rifle hand and verify an exact single-rig export and Godot firing sample.
 - [x] Stage exact textured and animated Railgun Sniper and Flame Unit giant models, with grouped Godot action checks.
 - [x] Route Flame Unit to industrial heavy giants and Railgun Sniper to bunker elite giants.
+- [x] Capture Railgun Sniper and Flame Unit together in the combat HUD.
+- [x] Stage exact Samurai Warbot and Blade Hunter models with native action dispatch.
