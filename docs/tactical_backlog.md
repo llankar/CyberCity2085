@@ -2252,3 +2252,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Capture the Drone Scavenger tracer from the projected drone muzzle to the target in Godot.
 
 - [ ] Dust Preacher 3D: review staff shaft and compatible PSI encounter assignment. The portable model and native PsiCast check are complete.
+
+- [x] Route Dust Preacher to existing Raider PSI slots. Seeded risk-7 encounters preserve composition and combat stats.

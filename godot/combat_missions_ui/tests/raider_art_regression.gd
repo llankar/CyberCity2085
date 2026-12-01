@@ -2,13 +2,14 @@ extends SceneTree
 
 func _initialize() -> void:
 	var generator = load("res://scripts/encounter_generator.gd").new()
-	var mission := {"enemy_theme": "raider", "risk_level": 5, "starting_enemy_count": 8}
+	var mission := {"enemy_theme": "raider", "risk_level": 7, "starting_enemy_count": 8}
 	var handoff := {"mission": mission, "map": {"environment": "wasteland"}}
 	seed(42)
 	var baseline: Dictionary = generator.generate(handoff, 40, 28)
 	var grunt_art := {}
 	var heavy_art := {}
 	var sniper_art := {}
+	var psi_art := {}
 	var passed := true
 	for day in range(1, 13):
 		mission["id"] = "road_relay_d%d_s1" % day
@@ -20,6 +21,7 @@ func _initialize() -> void:
 					"grunt": grunt_art[unit["visual_asset"]] = true
 					"heavy": heavy_art[unit["visual_asset"]] = true
 					"sniper": sniper_art[unit["visual_asset"]] = true
+					"psi": psi_art[unit["visual_asset"]] = true
 					_: passed = false
 				unit.erase("visual_asset")
 		passed = passed and encounter == baseline
@@ -37,6 +39,7 @@ func _initialize() -> void:
 		"enemy_raider_03_flame_lancer",
 	])
 	passed = passed and sniper_art.size() == 1 and sniper_art.has("enemy_raider_04_scrap_sniper")
+	passed = passed and psi_art.size() == 1 and psi_art.has("enemy_raider_10_dust_preacher")
 	handoff["map"]["path"] = "wasteland_interior_tunnel.png"
 	for day in range(1, 13):
 		mission["id"] = "road_relay_d%d_s1" % day
@@ -45,5 +48,5 @@ func _initialize() -> void:
 		for unit: Dictionary in encounter.enemy_units:
 			passed = passed and unit.get("visual_asset", "") != "enemy_raider_05_bike_scout"
 	if not passed:
-		push_error("Raider art must vary the grunt and heavy models without changing the encounter")
+		push_error("Raider appearances must match their roles without changing the encounter")
 	quit(0 if passed else 1)
