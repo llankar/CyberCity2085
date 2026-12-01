@@ -21,6 +21,7 @@ ANIMATED_ACTOR_IDS = (
     "agent_samurai",
     "enemy_raider_07_wasteland_medic", "enemy_raider_14_armored_queen", "enemy_raider_19_oil_mechanic",
     "enemy_raider_02_tire_armor_brute", "enemy_raider_15_skull_helm_heavy",
+    "enemy_raider_09_mohawk_duelist",
     "enemy_mutant_animal_01_sewer_boar", "enemy_mutant_animal_11_cyber_hyena",
     "enemy_mutant_animal_02_two_head_hound", "enemy_mutant_animal_12_bone_panther",
     "enemy_mutant_animal_04_rad_stag", "enemy_mutant_animal_13_mutant_elk",
