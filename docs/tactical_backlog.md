@@ -2551,3 +2551,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Rendered adjacent Starver Grunt bite under the native enemy turn controller. Mixed enemy pursuit and remaining actor families stay open.
 
 - IN_PROGRESS — Mutant surface repairs. Six humanoid variants are active after native melee review. Remaining humanoids and animal rigs are open.
+
+- IN_PROGRESS — Mutant surface repairs. Nineteen numbered humanoids active locally. Four Arm Brawler and animal rigs still require dedicated review.
