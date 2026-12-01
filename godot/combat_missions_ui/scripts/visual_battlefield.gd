@@ -426,6 +426,7 @@ func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 			var model := _instantiate_actor_model(kind, visual_key)
 			if model == null:
 				continue
+			model.set_meta("combat_token", token)
 			token.model_body_visible = false
 			if token.has_defend and int(token.unit_data.get("hp", 0)) > 0:
 				token.play_action("cover")
@@ -634,7 +635,12 @@ func _load_actor_scene(asset_key: String) -> PackedScene:
 
 
 func _on_actor_clip_finished(_clip: StringName, actor: Node3D) -> void:
-	if actor.get_meta("last_action", "") not in ["death", "cover"]:
+	if actor.get_meta("last_action", "") in ["death", "cover"]:
+		return
+	var token = actor.get_meta("combat_token") if actor.has_meta("combat_token") else null
+	if is_instance_valid(token) and token.has_defend and int(token.unit_data.get("hp", 0)) > 0:
+		token.play_action("cover")
+	else:
 		_update_actor_clip(actor, "idle")
 
 

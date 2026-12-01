@@ -16,6 +16,8 @@ func run() -> void:
 	clips.add_animation("Hard stand", Animation.new())
 	clips.add_animation("MedicalAidPrototype", Animation.new())
 	clips.add_animation("DeathStudy", Animation.new())
+	clips.add_animation("CoverStudy", Animation.new())
+	clips.add_animation("Hit", Animation.new())
 	player.add_animation_library("", clips)
 	player.animation_finished.connect(field._on_actor_clip_finished.bind(actor))
 
@@ -28,6 +30,22 @@ func run() -> void:
 	player.advance(2.0)
 	if player.current_animation != "Hard stand":
 		push_error("Native actor did not return to idle after healing")
+		passed = false
+	actor.set_meta("combat_token", token)
+	token.unit_data = {"hp": 20}
+	token.sync_defend_pose(true)
+	field._update_actor_clip(actor, token.model_action, true)
+	token.play_action("hit")
+	field._update_actor_clip(actor, token.model_action, true)
+	player.advance(2.0)
+	field._update_actor_clip(actor, token.model_action, true)
+	if player.current_animation != "CoverStudy":
+		push_error("Native actor did not resume cover after an impact")
+		passed = false
+	token.sync_defend_pose(false)
+	field._update_actor_clip(actor, token.model_action, true)
+	if player.current_animation != "Hard stand":
+		push_error("Native actor remained in cover after defend ended")
 		passed = false
 	field._update_actor_clip(actor, "death", true)
 	player.advance(2.0)
