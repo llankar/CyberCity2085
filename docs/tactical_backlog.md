@@ -2477,3 +2477,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-LONGSHOT-FABRIC-CONTRAST - Improve the trench-sniper base color and review in native combat.
 
 - [x] 3D-ROOK-ARMOR-CONTRAST - Improve Rook armor contrast with a body-only color grade.
+
+- [x] 3D-NAMED-SQUAD-NATIVE-MOVEMENT - Verify the retouched Rook and Longshot models through real movement on Convoy Crossing.
