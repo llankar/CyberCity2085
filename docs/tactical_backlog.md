@@ -2165,3 +2165,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Veteran Inquisitor (IN_PROGRESS):** source facing fixed in Blender trial. Coat panel and boot distortion remain before production staging.
 
 - **Blue Mohawk Scout (DONE for portable staging):** fitted raised arm and rigid sidearm. Refine clearance at the support hand.
+
+- **Violet Fixer and Armored Vanguard (IN_PROGRESS):** Violet source cut did not isolate a usable sidearm. Vanguard aim trial passed native clip dispatch and still needs support-hand clearance.
