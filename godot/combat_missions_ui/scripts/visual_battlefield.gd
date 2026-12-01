@@ -223,6 +223,7 @@ var _actor_scenes: Dictionary = {}
 var _occluders: Array[Dictionary] = []
 var _cutaway_camera := Vector3.INF
 var _cutaway_target := Vector3.INF
+var _cutaway_span := 0.0
 const ENVIRONMENT_MIN_PIXELS_PER_CELL := 40
 const ENVIRONMENT_MAX_PIXELS_PER_CELL := 80
 const ENVIRONMENT_RESOLUTION_STEP := 8
@@ -416,7 +417,11 @@ func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 	if not _actor_models.is_empty():
 		_environment_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	var active: Node3D = _actor_models.get(active_key, {}).get("model")
-	_update_environment_cutaway(active.position + Vector3.UP * .65 if active != null and active.visible else Vector3.INF)
+	var support_drone := active != null and active.has_meta("support_drone_cutaway")
+	var focus_height := 0.28 if support_drone else 0.65
+	_update_environment_cutaway(
+		active.position + Vector3.UP * focus_height if active != null and active.visible else Vector3.INF,
+		0.38 if support_drone else 0.0)
 
 
 func _register_environment_occluders(scene: Node3D) -> void:
@@ -431,20 +436,24 @@ func _register_environment_occluders(scene: Node3D) -> void:
 			_occluders.append({"group": group, "bounds": bounds})
 
 
-func _update_environment_cutaway(target: Vector3) -> void:
+func _update_environment_cutaway(target: Vector3, span := 0.0) -> void:
 	var camera := _environment_view.get_camera_3d()
-	if target == _cutaway_target and camera.position == _cutaway_camera:
+	if target == _cutaway_target and camera.position == _cutaway_camera and span == _cutaway_span:
 		return
 	_cutaway_target = target
+	_cutaway_span = span
 	_cutaway_camera = camera.position
 	var origin := Vector3.ZERO
 	if target != Vector3.INF:
 		origin = camera.project_ray_origin(camera.unproject_position(target))
+	var lateral := camera.global_basis.x * span
 	for entry in _occluders:
 		var blocked := false
 		if target != Vector3.INF:
 			for bounds: AABB in entry.bounds:
-				if bounds.intersects_segment(origin, target) != null:
+				if bounds.intersects_segment(origin, target) != null or (span > 0.0 and (
+					bounds.intersects_segment(origin - lateral, target - lateral) != null or
+					bounds.intersects_segment(origin + lateral, target + lateral) != null)):
 					blocked = true
 					break
 		entry.group.visible = not blocked
@@ -472,6 +481,7 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		# Keep the small rotorcraft readable and clear of the board as it settles.
 		body.scale *= 1.35
 		body.position.y += 0.18
+		actor.set_meta("support_drone_cutaway", true)
 	if is_wreck or visual_key in [
 		"vehicle_terrestrial_civil_01_neon_taxi",
 		"vehicle_terrestrial_civil_02_courier_van",

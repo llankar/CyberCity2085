@@ -30,6 +30,21 @@ func run() -> void:
 	var player := actor.get_meta("animation_player") as AnimationPlayer
 	var body := actor.get_child(0) as Node3D
 	assert(body.scale.is_equal_approx(Vector3.ONE * 1.35) and is_equal_approx(body.position.y, 0.18))
+	var camera: Camera3D = battlefield._environment_view.get_camera_3d()
+	var focus := actor.position + Vector3.UP * 0.28
+	var origin := camera.project_ray_origin(camera.unproject_position(focus))
+	var obstruction := origin.lerp(focus, 0.95) + camera.global_basis.x * 0.38
+	var wall := Node3D.new()
+	battlefield._environment_view.add_child(wall)
+	battlefield._occluders.append({
+		"group": wall, "bounds": [AABB(obstruction - Vector3.ONE * 0.05, Vector3.ONE * 0.1)],
+	})
+	battlefield._update_environment_cutaway(focus)
+	assert(wall.visible, "The central sightline misses the edge obstruction")
+	battlefield.sync_environment_actors(tokens, "p0")
+	assert(not wall.visible, "The selected drone clears its lateral obstruction")
+	battlefield.sync_environment_actors(tokens, "")
+	assert(wall.visible, "Deselecting the drone restores the wall")
 	var treatment := actor.find_child("TreatmentFlight", true, false) as Node3D
 	var rotors := actor.find_children("TaxiRotor_*", "Node3D", true, false)
 	var passed := player.current_animation == "Rotor_Spin" and treatment != null and rotors.size() == 4

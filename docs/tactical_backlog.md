@@ -2370,3 +2370,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-WINDOWS-E5059040 — Verify isolated installation against the pinned source revision and run targeted installed Godot regressions.
 
 - [x] 3D-SUPPORT-DRONE-TACTICAL-SCALE — Improve the drone silhouette without changing tactical occupancy.
+
+- [x] 3D-SUPPORT-DRONE-LATERAL-CUTAWAY — Clear visual occlusion along the selected drone silhouette and restore walls on deselection.
