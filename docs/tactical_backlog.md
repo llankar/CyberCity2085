@@ -2275,3 +2275,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Cyber Jaw 3D: close the rigid blade grip gap and check native melee playback. Existing Raider contracts have no melee-only role.
 
 - [x] Repair the Cyber Jaw blade grip and stage the exact model after the native action check.
+
+- [ ] Route Gasmask, Tech Worker and Frostbitten in Starver encounters. Preserve melee rules and review the short gait in motion.
+- [ ] Refit Bone Sprinter with a skeleton measured for its elongated limbs.

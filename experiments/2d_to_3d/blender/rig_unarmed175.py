@@ -48,6 +48,7 @@ parser.add_argument("--red-enforcer-fit", action="store_true", help="Fit the Red
 parser.add_argument("--twin-blade-fit", action="store_true", help="Separate the Twin Blade Adept's original blades")
 parser.add_argument("--twin-axe-fit", action="store_true", help="Separate the Twin Axe Raider's original axes")
 parser.add_argument("--cyber-jaw-fit", action="store_true", help="Separate the Cyber Jaw Raider's blade")
+parser.add_argument("--starver-lunge", action="store_true", help="Use a compact source-based melee lunge")
 parser.add_argument("--drone-handler-fit", action="store_true", help="Separate the floating drone and keep it rigid relative to the torso")
 parser.add_argument("--raider-drone-fit", action="store_true", help="Bind the Scavenger drone rigidly to the upper torso")
 parser.add_argument("--dust-preacher-fit", action="store_true", help="Recover the skull staff and bake a PSI casting pose")
@@ -890,6 +891,16 @@ for label, original in clip_sources:
                 arm = "upperarm_l" if args.split_chain_hook else "upperarm_r"
                 if bone.name == arm or any(parent.name == arm for parent in bone.parent_recursive):
                     rotation = Quaternion((1, 0, 0), math.radians(-38 * swing)) @ rotation
+            if args.starver_lunge and label == "Melee":
+                rotation = rest.to_quaternion()
+                location = Vector()
+                if bone.name == "root":
+                    location = rest.to_3x3().inverted() @ Vector((0, -.12 * swing, 0))
+                if bone.name == "upperarm_r" or any(parent.name == "upperarm_r" for parent in bone.parent_recursive):
+                    rotation = Quaternion((1, 0, 0), math.radians(-18 * swing)) @ rotation
+            if args.starver_lunge and label == "Walk":
+                rotation = rest.to_quaternion().slerp(rotation, .30)
+                location *= .30
             desired=rotation.to_matrix().to_4x4()
             if bone.parent:
                 relative=bone.parent.bone.matrix_local.inverted()@rest
