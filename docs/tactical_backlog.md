@@ -2352,3 +2352,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] 3D-WINDOWS-E5059040 — Finish compiling and verify the autonomous candidate with updated 3D textures and tactical corrections.
 
 - [x] 3D-WINDOWS-E5059040-NATIVE — Load the complete staged catalogue and verify representative rendering and tactical regressions.
+
+- [x] TACTICAL-PLAYER-BALLISTIC-IMPACT — Synchronize nonlethal player feedback with projectile arrival.

@@ -1854,8 +1854,11 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 
 	var ekey := "e%d" % target_index
 	var akey := "p%d" % attacker_index
+	var feedback_delay := 0.0
 	if _unit_tokens.has(akey) and _unit_tokens.has(ekey):
-		_visual_attack(akey, ekey, _action_type(action_name), action_name)
+		var travel := _visual_attack(akey, ekey, atype, action_name)
+		if visual_mode and not reaction and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
+			feedback_delay = travel
 	# The weapon report happens when the shot leaves the barrel, independently
 	# of the later hit roll. This keeps missed sniper shots audible too.
 	if atype == "FIRE":
@@ -1865,9 +1868,7 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 		_log_event("%s misses %s. (%d%%)" % [
 				attacker_name, str(target.get("name", "?")), int(chance)])
 		status_line = "Miss!"
-		if _unit_tokens.has(ekey):
-			_unit_tokens[ekey].play_hit(0, false)
-		CombatSignals.audio_event.emit("miss")
+		_present_player_attack_result(ekey, 0, false, false, feedback_delay)
 		CombatSignals.unit_attacked.emit(
 			attacker_index, false, target_index, true, 0, false)
 		_sync_display()
@@ -1882,10 +1883,8 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 	_apply_hp_damage(target, damage, attacker)
 	enemy_units[target_index] = target
 
-	if _unit_tokens.has(ekey):
-		_unit_tokens[ekey].play_hit(damage, true)
-		if int(target.get("hp", 0)) <= 0:
-			_unit_tokens[ekey].play_death()
+	var lethal := int(target.get("hp", 0)) <= 0
+	_present_player_attack_result(ekey, damage, true, lethal, feedback_delay)
 
 	if atype != "FIRE":
 		CombatSignals.audio_event.emit(_attack_audio_event(attacker, action_name, atype))
@@ -1909,6 +1908,21 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 	_sync_display()
 	if not reaction and int(attacker.get("ap", 0)) == 0:
 		_auto_advance_unit()
+
+func _present_player_attack_result(key: String, damage: int, hit: bool, lethal: bool, delay: float) -> void:
+	var token = _unit_tokens.get(key)
+	var present := func():
+		if is_instance_valid(token) and (delay <= 0.0 or not token._death):
+			token.play_hit(damage, hit)
+			if lethal:
+				token.play_death()
+		if not hit:
+			CombatSignals.audio_event.emit("miss")
+	# A lethal result can hide the token or open the debrief in this update.
+	if delay > 0.0 and not lethal and is_inside_tree():
+		create_tween().tween_callback(present).set_delay(delay)
+	else:
+		present.call()
 
 func _overwatch_weapon(unit: Dictionary) -> String:
 	for action: String in unit.get("available_actions", []):

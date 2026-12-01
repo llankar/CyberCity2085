@@ -54,8 +54,18 @@ func run() -> void:
 	while randf()>=.94:
 		hit_seed+=1;seed(hit_seed)
 	seed(hit_seed)
+	var impacts: Array[Vector2] = []
+	var record_impact := func(kind: String, position: Vector2):
+		if kind == "impact":
+			impacts.append(position)
+	var signals := root.get_node("CombatSignals")
+	signals.fx_at.connect(record_impact)
 	live._attack_enemy(0,"Rifle Burst")
 	assert(live.player_units[0].ap==3 and live.enemy_units[0].hp==93,"rifle genuinely hits at 18 cells for its new damage and unchanged AP")
+	assert(impacts.is_empty(), "logical damage precedes the visual impact")
+	await create_timer(0.30).timeout
+	assert(impacts.size() == 1, "the target reacts when the ballistic tracer reaches it")
+	signals.fx_at.disconnect(record_impact)
 	live.selected_action="Missile Salvo"
 	live._apply_missile_salvo(Vector2i(39,27))
 	assert(live.player_units[0].ap==3,"AOE cannot bypass its displayed range or spend AP on an invalid target")
