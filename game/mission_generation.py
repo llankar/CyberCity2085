@@ -186,7 +186,7 @@ def _regional_missions(district_name: str) -> list[MissionTemplate]:
         ("starver_clinic", "Extraction: Last Patients", "Open an escape route for patients in a city clinic surrounded by Starvers.", "Starver Swarm", "starver", "city", "safe_extraction", 2),
         ("samurai_archive", "Infiltration: Clan Archives", "Hack the samurai clan archive terminal and recover its surveillance orders.", "Samurai Consortium", "corp_samurai", "city", "data_theft", 4),
         ("robot_factory", "Sabotage: Autonomous Line", "Stop the production controller in a factory guarded by security robots.", "Three Sevens Corp", "corp_37_robot", "city", "sabotage", 4),
-        ("mutant_overpass", "Clearance: Collapsed Overpass", "Eliminate the mutant pack blocking the collapsed overpass and reopen the refugee route.", "Mutant Clans", "mutant", "wasteland", "eliminate", 3),
+        ("mutant_overpass", "Clearance: Collapsed Overpass", "Eliminate the mutant animal pack blocking the collapsed overpass and reopen the refugee route.", "Mutant Clans", "mutant_animal", "wasteland", "eliminate", 3),
         ("starver_depot", "Recovery: Lost Medicine", "Recover the abandoned medical depot data before the Starvers seal its access points.", "Starver Swarm", "starver", "wasteland", "data_theft", 2),
         ("shelter_perimeter", "Defense: Shelter Perimeter", "Keep raiders outside the marked shelter perimeter until the residents can evacuate.", "Wasteland Raiders", "raider", "wasteland", "defend", 3),
         ("clinic_breach", "Containment: Quarantine Break", "Stop Starvers from crossing the marked breach and reaching the clinic evacuation route.", "Starver Swarm", "starver", "city", "containment", 3),

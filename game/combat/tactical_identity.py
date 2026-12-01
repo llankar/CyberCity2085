@@ -56,6 +56,10 @@ _PROFILES: dict[str, TacticalProfile] = {
         "mutant", "MUTANT BRUTE", "Brutes breach the line; specialists mark a tile for 2 AP sludge denial. Leave the mark or break sight before release.",
         15, 0, 5, 4, 0.0, 0.0, 1.2, (220, 100, 255),
     ),
+    "mutant_animal": TacticalProfile(
+        "mutant_animal", "MUTANT ANIMAL PACK", "Sewer Boars and Cyber Hyenas close in to bite. Keep distance and cover approaches with overwatch.",
+        15, 0, 5, 4, 0.0, 0.0, 1.2, (220, 100, 255),
+    ),
     "raider": TacticalProfile(
         "raider", "RAIDER", "Hunt isolated agents; fire then spend the remaining AP on a safer position. Regroup within 3 tiles or trap the exit with overwatch.",
         28, 8, 15, 2, 0.6, 1.4, 0.8, (255, 176, 72),

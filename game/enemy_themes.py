@@ -7,6 +7,7 @@ from typing import Any
 ENEMY_THEME_GENERIC = "generic"
 ENEMY_THEME_STARVER = "starver"
 ENEMY_THEME_MUTANT = "mutant"
+ENEMY_THEME_MUTANT_ANIMAL = "mutant_animal"
 ENEMY_THEME_RAIDER = "raider"
 ENEMY_THEME_CORP_SAMURAI = "corp_samurai"
 ENEMY_THEME_CORP_SAMURAI_ROBOT = "corp_samurai_robot"
@@ -20,6 +21,7 @@ ENEMY_THEMES: tuple[str, ...] = (
     ENEMY_THEME_GENERIC,
     ENEMY_THEME_STARVER,
     ENEMY_THEME_MUTANT,
+    ENEMY_THEME_MUTANT_ANIMAL,
     ENEMY_THEME_RAIDER,
     ENEMY_THEME_CORP_SAMURAI,
     ENEMY_THEME_CORP_SAMURAI_ROBOT,
@@ -61,6 +63,7 @@ _STATS_BY_THEME: dict[str, dict[str, float]] = {
     ENEMY_THEME_GENERIC: {"hp": 1.00, "str": 1.00, "agi": 1.00, "def": 1.00, "range": 3},
     ENEMY_THEME_STARVER: {"hp": 1.20, "str": 1.05, "agi": 0.80, "def": 0.85, "range": 1},
     ENEMY_THEME_MUTANT: {"hp": 1.45, "str": 1.25, "agi": 0.90, "def": 1.00, "range": 2},
+    ENEMY_THEME_MUTANT_ANIMAL: {"hp": 1.45, "str": 1.25, "agi": 0.90, "def": 1.00, "range": 1},
     ENEMY_THEME_RAIDER: {"hp": 1.10, "str": 1.10, "agi": 1.15, "def": 0.95, "range": 3},
     ENEMY_THEME_CORP_SAMURAI: {"hp": 1.00, "str": 1.20, "agi": 1.35, "def": 1.00, "range": 4},
     ENEMY_THEME_CORP_SAMURAI_ROBOT: {"hp": 1.35, "str": 1.20, "agi": 1.00, "def": 1.25, "range": 4},
@@ -87,6 +90,8 @@ def enemy_sprite_filename(theme: Any, subtype: Any) -> str:
     """Return the battle-token filename for a themed enemy subtype."""
     theme_key = normalize_enemy_theme(theme)
     subtype_key = str(subtype or "grunt").strip().lower() or "grunt"
+    if theme_key == ENEMY_THEME_MUTANT_ANIMAL:
+        return "enemy_mutant_animal_01_sewer_boar.png" if subtype_key in {"grunt", "heavy"} else "enemy_mutant_animal_11_cyber_hyena.png"
     if theme_key == ENEMY_THEME_GENERIC:
         return f"enemy_{subtype_key}.png"
     return f"enemy_{theme_key}_{subtype_key}.png"
