@@ -350,6 +350,8 @@ def test_tracked_vehicle_scanner_animation_covers_every_mount(key, scanner_count
     ("vehicle_aerial_civil_05_commuter_skimmer", 2),
     ("vehicle_aerial_civil_06_aero_limo", 4),
     ("vehicle_aerial_civil_09_passenger_shuttle", 2),
+    ("vehicle_aerial_civil_08_maintenance_hover_crane", 4),
+    ("vehicle_aerial_civil_10_delivery_blimp_drone", 2),
 ])
 def test_civilian_rotorcraft_spin_every_rotor(key, rotor_count):
     from glb_document import Glb

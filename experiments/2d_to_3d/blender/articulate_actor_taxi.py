@@ -15,10 +15,11 @@ rotor_regions = [(-.283, .300, .096), (.283, .300, .096), (-.246, -.338, .088), 
 if "--" in sys.argv:
     args = sys.argv[sys.argv.index("--") + 1:]
     if len(args) != 1:
-        raise ValueError("Pass a single JSON file with [x, y, radius] rotor regions")
+        raise ValueError("Pass one JSON file with [x, y, radius] or [x, y, radius, min_z, max_z] regions")
     rotor_regions = json.loads(Path(args[0]).read_text(encoding="utf-8"))
     if not rotor_regions or any(
-        len(region) != 3 or not all(math.isfinite(value) for value in region) or region[2] <= 0
+        len(region) not in (3, 5) or not all(math.isfinite(value) for value in region)
+        or region[2] <= 0 or (len(region) == 5 and region[3] >= region[4])
         for region in rotor_regions
     ):
         raise ValueError("Each rotor region needs a finite center and positive radius")
@@ -31,9 +32,12 @@ body.name="TaxiHull"
 rotors=[]
 cuts=set()
 source=body.data
-for i,(x,y,radius) in enumerate(rotor_regions):
+for i, region in enumerate(rotor_regions):
+    x, y, radius = region[:3]
+    low, high = region[3:] if len(region) == 5 else (-math.inf, math.inf)
     center=Vector((x,y,0))
-    faces={face.index for face in source.polygons if (face.center.xy-center.xy).length<radius}
+    faces={face.index for face in source.polygons
+           if low < face.center.z < high and (face.center.xy-center.xy).length < radius}
     if len(faces) <= 100 or cuts.intersection(faces):
         raise ValueError(f"Rotor region {i+1} is empty, too small or overlaps another")
     cuts.update(faces)

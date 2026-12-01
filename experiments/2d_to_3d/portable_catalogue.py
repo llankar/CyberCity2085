@@ -49,6 +49,8 @@ RELEASE_ACTOR_IDS = (
     "vehicle_aerial_civil_05_commuter_skimmer",
     "vehicle_aerial_civil_06_aero_limo",
     "vehicle_aerial_civil_09_passenger_shuttle",
+    "vehicle_aerial_civil_08_maintenance_hover_crane",
+    "vehicle_aerial_civil_10_delivery_blimp_drone",
     "vehicle_aerial_military_01_vtol_gunship",
     "vehicle_aerial_military_07_armored_recon_flyer",
     "vehicle_aerial_civil_07_courier_quadcopter",
