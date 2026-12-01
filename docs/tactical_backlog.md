@@ -2344,3 +2344,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-NATIVE-LIVE-FRAMES — Measure rendering with moving and firing enemy groups at 1080p independently of Movie Maker.
 
 - [x] 3D-NAMED-SQUAD-APPEARANCES — Assign distinct staged tactical models to Rook, Longshot, Oracle and Null.
+
+- [x] 3D-NAMED-SQUAD-NATIVE-REVIEW — Verify exact tactical model selection and inspect the four agents together at 1080p.
