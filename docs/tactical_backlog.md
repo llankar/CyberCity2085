@@ -2591,3 +2591,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Courier Quadcopter local surface repair. IN_PROGRESS — Mount continuity review and ground vehicle bodies.
 
 - IN_PROGRESS — Ground vehicle topology. Five civilian hull and wheel repairs active after native distance-driven wheel checks. Remaining wheeled and tracked models are open.
+
+- IN_PROGRESS — Nine of ten civilian ground vehicle repairs active locally. Armored Ambulance needs painted-source cleanup; military ground vehicles remain open.
