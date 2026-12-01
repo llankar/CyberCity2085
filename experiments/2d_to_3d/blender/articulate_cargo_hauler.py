@@ -18,6 +18,7 @@ PROFILES = {
     "missile-truck": ((-0.286, -0.091, 0.110, 0.292), -0.253, 0.154, (0.102, 0.203), 0.087),
     "anti-air-truck": ((-0.301, 0.099, 0.326), -0.198, 0.129, (0.084, 0.199), 0.083),
     "riot-crawler": ((-0.356, -0.239, -0.122, -0.006, 0.11, 0.229), -0.298, 0.192, (0.146, 0.247), 0.055),
+    "shield-carrier": ((-0.326, 0.312), -0.253, 0.153, (0.090, 0.207), 0.089),
 }
 
 
@@ -82,6 +83,8 @@ def main():
     alignment = Matrix.Identity(4)
     if args.profile in ("recon-buggy", "anti-air-truck"):
         alignment = Matrix.Rotation(-pi / 2, 4, "Z")
+    elif args.profile == "shield-carrier":
+        alignment = Matrix.Rotation(pi / 2, 4, "Z")
     hull.data.transform(alignment @ hull.matrix_world)
     hull.parent = None
     hull.matrix_world = Matrix.Identity(4)

@@ -2032,3 +2032,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Clean and stage the Railgun Destroyer with turret recoil and ten articulated wheels.
 - [x] Verify Railgun Destroyer native recoil dispatch and inspect its Full HD firing pose.
 - [x] Align the Railgun Destroyer visible barrel with the target and place the shot effect on the turret.
+- [x] Stage exact Shield Generator Carrier with four distance-driven wheels and verify native loading.

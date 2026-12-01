@@ -306,6 +306,7 @@ def test_drone_carrier_rotor_joints_are_animated():
     ("vehicle_terrestrial_military_04_riot_crawler", 12),
     ("vehicle_terrestrial_military_05_railgun_destroyer", 10),
     ("vehicle_terrestrial_military_09_anti_air_truck", 6),
+    ("vehicle_terrestrial_military_10_shield_generator_carrier", 4),
 ])
 def test_military_truck_wheel_animation_covers_every_wheel(key, wheel_count):
     from glb_document import Glb

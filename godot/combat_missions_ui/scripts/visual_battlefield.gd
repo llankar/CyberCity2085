@@ -465,6 +465,7 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		"vehicle_terrestrial_military_05_railgun_destroyer",
 		"vehicle_terrestrial_military_06_recon_buggy",
 		"vehicle_terrestrial_military_09_anti_air_truck",
+		"vehicle_terrestrial_military_10_shield_generator_carrier",
 	]:
 		# These exports are centered, one-unit meshes. The tactical ground plane
 		# stays at zero and the vehicle model spans about two cells.
