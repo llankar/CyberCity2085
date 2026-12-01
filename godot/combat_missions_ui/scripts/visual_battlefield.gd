@@ -229,7 +229,9 @@ var _cutaway_camera := Vector3.INF
 var _cutaway_target := Vector3.INF
 var _cutaway_span := 0.0
 const ENVIRONMENT_MIN_PIXELS_PER_CELL := 40
-const ENVIRONMENT_MAX_PIXELS_PER_CELL := 80
+const ENVIRONMENT_STANDARD_MAX_PIXELS_PER_CELL := 80
+const ENVIRONMENT_HIGH_MAX_PIXELS_PER_CELL := 128
+const ENVIRONMENT_HIGH_QUALITY_SAMPLE_SCALE := 1.45
 const ENVIRONMENT_RESOLUTION_STEP := 8
 
 
@@ -242,9 +244,14 @@ func _update_environment_resolution() -> void:
 		return
 	var screen_width := source_rect.size.x / _screen_unit()
 	var pixels_per_cell := screen_width / (projected_width * GRID_COLS)
+	var max_pixels_per_cell := ENVIRONMENT_STANDARD_MAX_PIXELS_PER_CELL
+	if quality >= 2:
+		# Keep extra samples at close zoom so the canvas does not soften actor edges.
+		pixels_per_cell *= ENVIRONMENT_HIGH_QUALITY_SAMPLE_SCALE
+		max_pixels_per_cell = ENVIRONMENT_HIGH_MAX_PIXELS_PER_CELL
 	var rounded := ceili(pixels_per_cell / ENVIRONMENT_RESOLUTION_STEP) * ENVIRONMENT_RESOLUTION_STEP
 	var target := Vector2i(GRID_COLS, GRID_ROWS) * clampi(
-		rounded, ENVIRONMENT_MIN_PIXELS_PER_CELL, ENVIRONMENT_MAX_PIXELS_PER_CELL)
+		rounded, ENVIRONMENT_MIN_PIXELS_PER_CELL, max_pixels_per_cell)
 	# Keep the aspect ratio fixed so tactical projection and picking stay aligned.
 	if target != _environment_view.size:
 		_environment_view.size = target
