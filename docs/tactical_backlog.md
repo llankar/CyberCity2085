@@ -2250,3 +2250,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Route Drone Scavenger to Raider grunts and expose its muzzle through the Godot model. Native fixture verified projection during Shoot.
 
 - [x] Capture the Drone Scavenger tracer from the projected drone muzzle to the target in Godot.
+
+- [ ] Dust Preacher 3D: review staff shaft and compatible PSI encounter assignment. The portable model and native PsiCast check are complete.

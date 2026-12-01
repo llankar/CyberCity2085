@@ -48,6 +48,7 @@ parser.add_argument("--red-enforcer-fit", action="store_true", help="Fit the Red
 parser.add_argument("--twin-blade-fit", action="store_true", help="Separate the Twin Blade Adept's original blades")
 parser.add_argument("--drone-handler-fit", action="store_true", help="Separate the floating drone and keep it rigid relative to the torso")
 parser.add_argument("--raider-drone-fit", action="store_true", help="Bind the Scavenger drone rigidly to the upper torso")
+parser.add_argument("--dust-preacher-fit", action="store_true", help="Recover the skull staff and bake a PSI casting pose")
 parser.add_argument("--heavy-breacher-fit", action="store_true", help="Fit Heavy Breacher's raised arm and separate its weapon")
 parser.add_argument("--armored-vanguard-fit", action="store_true", help="Separate Armored Vanguard's forward weapon geometry")
 parser.add_argument("--magenta-pistol-fit", action="store_true", help="Recenter Magenta Pistol and bind the original sidearm")
@@ -148,7 +149,7 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         args.red_enforcer_fit, args.twin_blade_fit, args.drone_handler_fit, args.dreadlock_rifle_fit,
         args.yellow_strike_fit, args.blue_scout_fit, args.starver_knife_fit, args.starver_riot_fit,
         args.mutant_scrap_shield_fit, args.split_sawblade, args.split_chain_hook, args.harpoon_gunner_fit,
-        args.scrap_sniper_fit, args.raider_drone_fit)):
+        args.scrap_sniper_fit, args.raider_drone_fit, args.dust_preacher_fit)):
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
@@ -225,6 +226,14 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         }
         prop_name = "DreadlockRifle"
         min_faces = 80
+    elif args.dust_preacher_fit:
+        prop_faces = {
+            face.index for face in body.data.polygons
+            if -.35 < face.center.x < -.15 and face.center.y < (-.24 if face.center.z > 1.18 else -.34)
+            and .45 < face.center.z < 1.46
+        }
+        prop_name = "DustPreacherStaff"
+        min_faces = 100
     elif args.raider_drone_fit:
         prop_faces = {
             face.index for face in body.data.polygons
@@ -723,8 +732,10 @@ baked=[]; scene=bpy.context.scene;scene.render.fps=24
 clip_sources = [('Idle','Idle_Loop'),('Walk','Walk_Loop'),('Shoot','Pistol_Shoot'),('Melee','Punch_Cross'),('Death','Death01')]
 if args.samurai_fit:
     clip_sources.extend([("Hit", "Hit_Chest"), ("CoverStudy", "Crouch_Idle_Loop")])
+if args.support_clips or args.dust_preacher_fit:
+    clip_sources.append(("PsiCast", "Spell_Simple_Shoot"))
 if args.support_clips:
-    clip_sources.extend([("PsiCast", "Spell_Simple_Shoot"), ("MedicalAidPrototype", "Fixing_Kneeling")])
+    clip_sources.append(("MedicalAidPrototype", "Fixing_Kneeling"))
 for label, original in clip_sources:
     action=clips[original];source.animation_data.action=action
     if action.slots:source.animation_data.action_slot=action.slots[0]
@@ -798,6 +809,11 @@ for label, original in clip_sources:
                 location = Vector()
                 if bone.name == "lowerarm_l" or any(parent.name == "lowerarm_l" for parent in bone.parent_recursive):
                     rotation = Quaternion((1, 0, 0), math.radians(-18 * recoil)) @ rotation
+            if args.dust_preacher_fit and label == "PsiCast":
+                rotation = rest.to_quaternion()
+                location = Vector()
+                if bone.name == "lowerarm_l" or any(parent.name == "lowerarm_l" for parent in bone.parent_recursive):
+                    rotation = Quaternion((1, 0, 0), math.radians(-32 * swing)) @ rotation
             desired=rotation.to_matrix().to_4x4()
             if bone.parent:
                 relative=bone.parent.bone.matrix_local.inverted()@rest
