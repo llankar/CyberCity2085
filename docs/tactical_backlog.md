@@ -2181,3 +2181,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Pack Leader encounter appearance (DONE):** assigned once to a non-giant heavy in named Starver contracts. Installed package review remains open.
 
 - **Second Starver lot (IN_PROGRESS):** Famine Bloater, Chained and Pale Blind staged. Four other variants still require grip, pose or body fixes.
+
+- **Second Starver lot encounter rotation (DONE):** Chained and Pale Blind rotate among grunts, and Famine Bloater among non-giant heavies. Installed package review remains open.
