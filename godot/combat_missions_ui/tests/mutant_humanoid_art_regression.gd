@@ -13,7 +13,7 @@ func _initialize() -> void:
 			"enemy_mutant_04_four_arm_brawler", "enemy_mutant_08_crystal_growth",
 			"enemy_mutant_11_cyber_graft", "enemy_mutant_13_scrap_shield",
 		],
-		"elite": ["enemy_mutant_12_plague_monk", "enemy_mutant_18_blind_sonar"],
+		"elite": ["enemy_mutant_10_bone_blade", "enemy_mutant_12_plague_monk", "enemy_mutant_18_blind_sonar"],
 		"commander": ["enemy_mutant_15_horned_warlord"],
 	}
 	var seen := {}

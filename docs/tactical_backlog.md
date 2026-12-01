@@ -2205,3 +2205,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Four-Arm Brawler (DONE for portable staging and encounter selection):** articulated the additional arm pair. Review shoulder clearance and the installed package.
 
 - **Mutant grip lot (IN_PROGRESS):** Scrap Shield staged and routed as heavy. Bone Blade needs a continuous forearm join during melee.
+
+- **Bone Blade (DONE for portable staging and encounter selection):** welded forearms retain the organic blade connection. Refine clearance around the head in melee.

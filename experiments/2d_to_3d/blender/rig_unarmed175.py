@@ -130,7 +130,7 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         args.ronin_blade_fit, args.heavy_breacher_fit, args.armored_vanguard_fit,
         args.red_enforcer_fit, args.twin_blade_fit, args.drone_handler_fit, args.dreadlock_rifle_fit,
         args.yellow_strike_fit, args.blue_scout_fit, args.starver_knife_fit, args.starver_riot_fit,
-        args.mutant_bone_blade_fit, args.mutant_scrap_shield_fit)):
+        args.mutant_scrap_shield_fit)):
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
@@ -243,7 +243,7 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         }
         prop_name = "TrenchSniperRifle"
         min_faces = 80
-    elif args.neon_blade_fit or args.hooded_infiltrator_fit or args.twin_blade_fit or args.mutant_bone_blade_fit:
+    elif args.neon_blade_fit or args.hooded_infiltrator_fit or args.twin_blade_fit:
         if args.neon_blade_fit:
             prop_faces = {
                 face.index for face in body.data.polygons
@@ -262,15 +262,6 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
                 face.index for face in body.data.polygons
                 if face.center.x > .40 and .39 < face.center.z < .78
             }
-        elif args.mutant_bone_blade_fit:
-            prop_faces = {
-                face.index for face in body.data.polygons
-                if face.center.x < -.31 and .35 < face.center.z < 1.04
-            }
-            offhand_faces = {
-                face.index for face in body.data.polygons
-                if face.center.x > .35 and .35 < face.center.z < 1.04
-            }
         else:
             prop_faces = {
                 face.index for face in body.data.polygons
@@ -283,8 +274,6 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         blade_prefix = "Neon" if args.neon_blade_fit else "Infiltrator"
         if args.twin_blade_fit:
             blade_prefix = "TwinAdept"
-        if args.mutant_bone_blade_fit:
-            blade_prefix = "MutantBone"
         if len(offhand_faces) < 30:
             raise ValueError(f"Expected {blade_prefix} off-hand geometry")
         offhand_mesh = body.data.copy()
@@ -614,6 +603,24 @@ if args.fill_unweighted:
             groups["pelvis"].add([vertex.index], coat_weight, "ADD")
         filled += 1
     print("UNARMED175_PROVISIONAL_WEIGHTS", filled, flush=True)
+if args.mutant_bone_blade_fit:
+    # Keep the organic blades welded to the arms and blend across the wrist.
+    for vertex in body.data.vertices:
+        x, _, z = vertex.co
+        edge = .31 if x < 0 else .35
+        if not .34 < z < 1.10 or abs(x) <= edge:
+            continue
+        hand_name = "hand_r" if x < 0 else "hand_l"
+        hand = body.vertex_groups.get(hand_name) or body.vertex_groups.new(name=hand_name)
+        blend = min(1.0, (abs(x) - edge) / .08, (1.10 - z) / .10)
+        old_weights = [(body.vertex_groups[w.group], w.weight) for w in vertex.groups]
+        total = sum(weight for _, weight in old_weights)
+        if total <= 0.0:
+            hand.add([vertex.index], 1.0, "REPLACE")
+            continue
+        for group, weight in old_weights:
+            group.add([vertex.index], (1.0 - blend) * weight / total, "REPLACE")
+        hand.add([vertex.index], blend, "ADD")
 unweighted=sum(not any(group.weight > 0 for group in vertex.groups) for vertex in body.data.vertices)
 assert unweighted==0, f'Automatic binding left {unweighted} vertices without weights'
 if rigid_prop is not None:
