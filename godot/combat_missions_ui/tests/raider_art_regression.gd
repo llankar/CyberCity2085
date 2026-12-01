@@ -6,7 +6,8 @@ func _initialize() -> void:
 	var handoff := {"mission": mission, "map": {"environment": "wasteland"}}
 	seed(42)
 	var baseline: Dictionary = generator.generate(handoff, 40, 28)
-	var art := {}
+	var grunt_art := {}
+	var heavy_art := {}
 	var passed := true
 	for day in range(1, 13):
 		mission["id"] = "road_relay_d%d_s1" % day
@@ -14,15 +15,21 @@ func _initialize() -> void:
 		var encounter: Dictionary = generator.generate(handoff, 40, 28)
 		for unit: Dictionary in encounter.enemy_units:
 			if unit.has("visual_asset"):
-				passed = passed and unit.enemy_subtype == "grunt"
-				art[unit["visual_asset"]] = true
+				match unit.enemy_subtype:
+					"grunt": grunt_art[unit["visual_asset"]] = true
+					"heavy": heavy_art[unit["visual_asset"]] = true
+					_: passed = false
 				unit.erase("visual_asset")
 		passed = passed and encounter == baseline
-	passed = passed and art.size() == 3 and art.has_all([
+	passed = passed and grunt_art.size() == 3 and grunt_art.has_all([
 		"enemy_raider_07_wasteland_medic",
 		"enemy_raider_14_armored_queen",
 		"enemy_raider_19_oil_mechanic",
 	])
+	passed = passed and heavy_art.size() == 2 and heavy_art.has_all([
+		"enemy_raider_02_tire_armor_brute",
+		"enemy_raider_15_skull_helm_heavy",
+	])
 	if not passed:
-		push_error("Raider art must vary only the pistol-wielding grunt appearance")
+		push_error("Raider art must vary the grunt and heavy models without changing the encounter")
 	quit(0 if passed else 1)
