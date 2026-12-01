@@ -2009,3 +2009,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Improve Raider Heavy armor and rifle separation against rubble before production selection.
 - [x] Compare distinct Raider rifle and armor materials at combat zoom. Geometry and silhouette remain open.
 - [x] Extract a standalone textured rifle candidate from the Corp 37 heavy robot geometry.
+- [x] Fit the recovered rifle to the Raider firing hand and capture the exact model and clip in Godot.
