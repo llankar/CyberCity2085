@@ -2335,3 +2335,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] TACTICAL-NATIVE-REGIONAL-GATE — Diagnose the regional native failures with bundled Godot and review the piloted armor encounter separately.
 
 - [x] TACTICAL-NATIVE-REGIONAL-GATE — Await native enemy presentation and verify all 15 isolated regional scenarios in both Godot versions.
+
+- [x] 3D-WINDOWS-6ED788F7 — Verify installed catalogue parity and standalone smoke for the full-catalogue candidate.
+- [x] TACTICAL-PILOTED-NATIVE-RECON — Capture a complete rendered native objective with one piloted suit and no duplicate foot unit.

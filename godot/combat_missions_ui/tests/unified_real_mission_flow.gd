@@ -163,6 +163,10 @@ func run() -> void:
 	var turns := 0
 	if "--qa-resize-check" in args:
 		await _check_resize(scene)
+	if not capture_dir.is_empty() and DisplayServer.get_name() != "headless":
+		DirAccess.make_dir_recursive_absolute(capture_dir)
+		await RenderingServer.frame_post_draw
+		assert(root.get_texture().get_image().save_png(capture_dir.path_join("godot-real-deployment.png")) == OK)
 	if expected_outcome == "retreat":
 		scene._execute_action("RETREAT")
 		assert(not scene.battle_ended, "retreat must require confirmation")
