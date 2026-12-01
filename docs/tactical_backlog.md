@@ -2471,3 +2471,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-DENSE-ENEMY-PHASE - Verify ranged presentation cap and reduced-motion behavior with six visible shooters.
 
 - [x] TACTICAL-HIDDEN-FIRE-FEEDBACK - Preserve target feedback while hiding a fogged firing origin.
+
+- [ ] 3D-SQUAD-SILHOUETTE-SAMPLING - Revise Longshot and Rook silhouette and local contrast after the paired render review.
