@@ -2045,8 +2045,11 @@ func _player_turn_ap(unit: Dictionary) -> int:
 	var budget := int(unit.get("base_ap", 4))
 	return mini(2, budget) if int(unit.get("stress", 0)) >= 80 else budget
 
+func _uses_enemy_melee(theme: String) -> bool:
+	return theme.begins_with("starver") or theme == "mutant_animal"
+
 func _subtype_attack_range(subtype: String, theme: String = "") -> int:
-	if theme.begins_with("starver"):
+	if _uses_enemy_melee(theme):
 		return 1
 	match subtype:
 		"grunt":     return 10    # pistol — short
@@ -2494,7 +2497,7 @@ func _enemy_hit_chance(enemy_index: int, target_index: int, attack_type: String,
 func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_point: Vector2 = Vector2.INF, suppress: bool = false, precision: bool = false) -> void:
 	var enemy  := enemy_units[enemy_index] as Dictionary
 	var target := player_units[target_index] as Dictionary
-	var melee := str(enemy.get("enemy_theme", "")).begins_with("starver")
+	var melee := _uses_enemy_melee(str(enemy.get("enemy_theme", "")))
 	var is_psi := subtype == "psi" and not melee
 
 	var damage: int

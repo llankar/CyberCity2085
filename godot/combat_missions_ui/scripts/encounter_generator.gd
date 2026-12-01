@@ -503,6 +503,7 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 	if mission.has("starting_enemy_count"):
 		count = clampi(int(mission["starting_enemy_count"]), 1, grid_cols * grid_rows)
 	var subtypes := select_subtypes(count, risk, is_story, category)
+	var animal_pack := theme == "mutant_animal"
 
 	var units:      Array[Dictionary] = []
 	var giant_used := false
@@ -545,6 +546,8 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 			"is_giant":       false,
 			"position":       Vector2i.ZERO,
 		}
+		if animal_pack:
+			u["visual_asset"] = "enemy_mutant_animal_01_sewer_boar" if i % 2 == 0 else "enemy_mutant_animal_11_cyber_hyena"
 		if giant:
 			u = apply_giant(u)
 			if category == "robot":
