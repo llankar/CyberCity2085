@@ -173,6 +173,14 @@ def _map_payload(mission: MissionTemplate) -> dict[str, Any]:
     return payload
 
 
+_NAMED_TACTICAL_APPEARANCES = {
+    ("rook", "samurai"): "agent_samurai",
+    ("longshot", "sniper"): "agent_diverse_04_trench_sniper",
+    ("oracle", "psi"): "agent_psi",
+    ("null", "psi"): "agent_diverse_24_hooded_psion",
+}
+
+
 def _agent_payload(character, deployment_bonuses: dict[str, int] | None = None) -> dict[str, Any]:
     from .agent_moments import last_stand_dialogue
     from game.combat_actions import character_can_first_aid, character_can_use_psi
@@ -207,9 +215,13 @@ def _agent_payload(character, deployment_bonuses: dict[str, int] | None = None) 
         actions.append("Mind Spike")
     if character_can_first_aid(character):
         actions.append("First Aid")
+    appearance = _NAMED_TACTICAL_APPEARANCES.get(
+        (character.name.strip().casefold(), character.role.strip().casefold())
+    )
     return {
         "name": character.name,
         "role": character.role,
+        **({"visual_asset": appearance} if appearance else {}),
         "level": stats.level,
         "hp": stats.hp,
         "max_hp": stats.max_hp,

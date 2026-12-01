@@ -13,6 +13,7 @@ from unittest.mock import patch
 from game.character import Character
 from game.combat.godot_bridge import (
     GODOT_COMBAT_PROJECT_DIR,
+    _agent_payload,
     _installed_3d_map,
     _map_payload,
     build_godot_combat_command,
@@ -26,6 +27,19 @@ from game.gamestate import GameState
 from game.management.spec_ops_assets import ArmorRating, CombatRobot, WeaponHardpoint
 from game.mission_templates import MissionTemplate
 from game.ui.screens import settings_screen
+
+
+def test_named_squad_uses_distinct_staged_tactical_appearances():
+    agents = [
+        ("Rook", "samurai", "agent_samurai"),
+        ("Longshot", "sniper", "agent_diverse_04_trench_sniper"),
+        ("Oracle", "psi", "agent_psi"),
+        ("Null", "psi", "agent_diverse_24_hooded_psion"),
+    ]
+    for name, role, expected in agents:
+        assert _agent_payload(Character(name, role=role))["visual_asset"] == expected
+        assert (Path("assets/units") / f"{expected}.png").is_file()
+    assert "visual_asset" not in _agent_payload(Character("Rook", role="medic"))
 
 
 def test_installed_map_resolution_preserves_the_2d_fallback(tmp_path):

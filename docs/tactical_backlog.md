@@ -2342,3 +2342,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-NATIVE-EXCHANGE-SAMPLE — Measure visible enemy movement, hit/miss and return to player control in a rendered native exchange.
 
 - [x] TACTICAL-NATIVE-LIVE-FRAMES — Measure rendering with moving and firing enemy groups at 1080p independently of Movie Maker.
+
+- [x] 3D-NAMED-SQUAD-APPEARANCES — Assign distinct staged tactical models to Rook, Longshot, Oracle and Null.
