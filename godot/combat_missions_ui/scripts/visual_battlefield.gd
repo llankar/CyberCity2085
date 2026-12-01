@@ -1,5 +1,7 @@
 extends "res://scripts/battlefield.gd"
 ## Original tactical board and geometry APIs; presentation overrides only.
+const ACTOR_LIGHT_LAYER := 1 << 1
+
 var top_down := true
 var human_height_ratio := .035
 var quality := 2
@@ -290,6 +292,12 @@ func load_environment_model(path: String) -> bool:
 	sun.rotation_degrees = Vector3(-55, -35, 0)
 	sun.shadow_enabled = true
 	_environment_view.add_child(sun)
+	# Lift shadowed actor surfaces without washing out the baked map art.
+	var actor_fill := DirectionalLight3D.new()
+	actor_fill.rotation_degrees = Vector3(-30, 145, 0)
+	actor_fill.light_energy = 0.45
+	actor_fill.light_cull_mask = ACTOR_LIGHT_LAYER
+	_environment_view.add_child(actor_fill)
 	return true
 
 
@@ -457,6 +465,8 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 	var body := scene.instantiate() as Node3D
 	_environment_view.add_child(actor)
 	actor.add_child(body)
+	for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
+		mesh.layers |= ACTOR_LIGHT_LAYER
 	var model_scale := 1.0
 	if is_wreck or visual_key in [
 		"vehicle_terrestrial_civil_01_neon_taxi",

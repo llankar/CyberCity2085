@@ -26,11 +26,15 @@ func run() -> void:
 	var loaded := 0
 	var animated := 0
 	var missing_animations := 0
+	var unlit_meshes := 0
 	for key: String in index:
 		# An empty fallback kind makes each ID prove its exact portable selection.
 		var actor: Node3D = field._instantiate_actor_model("", key)
 		if actor != null and not actor.find_children("*", "MeshInstance3D", true, false).is_empty():
 			loaded += 1
+			for mesh: MeshInstance3D in actor.find_children("*", "MeshInstance3D", true, false):
+				if not mesh.get_layer_mask_value(2):
+					unlit_meshes += 1
 			var player: AnimationPlayer
 			if actor.has_meta("animation_player"):
 				player = actor.get_meta("animation_player") as AnimationPlayer
@@ -45,6 +49,7 @@ func run() -> void:
 		if actor != null:
 			actor.free()
 		field._actor_scenes.clear()
-	print("PORTABLE_ACTORS ", loaded, "/", index.size(), " with animation: ", animated)
+	print("PORTABLE_ACTORS ", loaded, "/", index.size(), " with animation: ", animated,
+		"; meshes missing actor lighting layer: ", unlit_meshes)
 	field.free()
-	quit(0 if loaded == index.size() and missing_animations == 0 else 1)
+	quit(0 if loaded == index.size() and missing_animations == 0 and unlit_meshes == 0 else 1)

@@ -2324,3 +2324,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] 3D-WINDOWS-INSTALLED-COMBAT — Verify the completed autonomous installer in isolation and run representative tactical scenarios with performance and visual evidence.
 
 - [x] 3D-WINDOWS-STAGED-TACTICAL-RENDER — Capture and measure native 1080p rendering on one interior and one outdoor map using the Windows bundle. Live combat performance and balance remain open.
+
+- [x] 3D-TACTICAL-ACTOR-FILL — Add actor-only fill lighting and verify all native actor meshes are assigned to it.
