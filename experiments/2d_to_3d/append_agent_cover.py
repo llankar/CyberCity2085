@@ -19,7 +19,7 @@ def pose(model, clip):
     }
 
 
-def append_cover(donor, actor):
+def append_cover(donor, actor, gear_brace=False):
     if any(clip["name"] == "CoverStudy" for clip in actor.doc["animations"]):
         return False
     nodes = actor.doc["nodes"]
@@ -37,6 +37,16 @@ def append_cover(donor, actor):
         # Apply the authored joint excursion over this model's fitted idle.
         cover[key] = (Rotation.from_quat(idle[key]) * Rotation.from_quat(donor_idle[source]).inv()
                       * Rotation.from_quat(donor_cover[source])).as_quat()
+        if gear_brace:
+            # Keep the carried gear near its fitted idle orientation and limit the
+            # leg movement that pulls these long coats across the raised knee.
+            if name.startswith(("spine_", "neck_")) or name == "Head":
+                excursion = 0.95
+            elif name.startswith(("thigh_", "calf_", "foot_", "ball_")):
+                excursion = 0.4
+            else:
+                excursion = 0.18
+            cover[key] = Slerp([0, 1], Rotation.from_quat([idle[key], cover[key]]))(excursion).as_quat()
     pelvis_key = (joints["pelvis"], "translation")
     donor_pelvis = (donor_names["pelvis"], "translation")
     cover[pelvis_key] = idle[pelvis_key] + donor_cover[donor_pelvis] - donor_idle[donor_pelvis]
@@ -68,7 +78,8 @@ def append_cover(donor, actor):
                 state[key] = start + blend * (end - start)
         state[pelvis_key] += up * (floor - ground(state))
         states.append(state)
-    assert transform(joints["Head"], states[-1])[1, 3] < transform(joints["Head"], idle)[1, 3] - 0.08
+    head_drop = transform(joints["Head"], idle)[1, 3] - transform(joints["Head"], states[-1])[1, 3]
+    assert head_drop > (0.03 if gear_brace else 0.08), head_drop
     time = actor.add_floats(keys, len(keys))
     actor.doc["accessors"][time].update(min=[keys[0]], max=[keys[-1]])
     clip = {"name": "CoverStudy", "channels": [], "samplers": []}
@@ -94,7 +105,10 @@ def main():
     donor = Glb(args.actors / "agent_diverse_02_longcoat_gunner.glb")
     for path in sorted(args.actors.glob("agent_diverse_*.glb")):
         actor = Glb(path)
-        if append_cover(donor, actor):
+        gear_brace = path.stem in {
+            "agent_diverse_01_neon_blade", "agent_diverse_05_psi_doctor", "agent_diverse_06_street_medic",
+        }
+        if append_cover(donor, actor, gear_brace):
             actor.save(args.output / path.name)
             print(path.stem)
 
