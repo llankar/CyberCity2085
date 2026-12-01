@@ -45,6 +45,11 @@ const STORY_HEAVY_ROBOT_ART := {
 	"sm_act4_archive": {"corp_samurai_robot": "enemy_giant_robot_02_quadruped_siege"},
 	"sm_act5_expose": {"corp_37_robot": "enemy_giant_robot_01_assault_mech"},
 }
+const GROUND_VEHICLE_ART := {
+	"industrial": ["vehicle_terrestrial_military_04_riot_crawler", "vehicle_terrestrial_military_05_railgun_destroyer"],
+	"wasteland": ["vehicle_terrestrial_military_09_anti_air_truck", "vehicle_terrestrial_military_02_missile_truck"],
+	"ruins": ["vehicle_terrestrial_military_07_drone_command_halftrack", "vehicle_terrestrial_military_10_shield_generator_carrier"],
+}
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Location classification
@@ -464,6 +469,10 @@ func build_vehicles(analysis: Dictionary, giant_used: bool,
 	# If the vehicle fights it uses heavy subtype stats.
 	if becomes_giant:
 		enemy_veh["enemy_subtype"] = "heavy"
+	if _is_military_faction(theme):
+		var art: Array = GROUND_VEHICLE_ART.get(analysis.get("location", ""), [])
+		if not art.is_empty():
+			enemy_veh["visual_asset"] = art[int(becomes_giant)]
 
 	return {"agent_vehicle": agent_vtol, "enemy_vehicle": enemy_veh}
 

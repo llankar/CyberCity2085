@@ -569,9 +569,9 @@ func _spawn_all_tokens() -> void:
 	# Decorative vehicle tokens — use id ≥ 1000 so click handler ignores them.
 	for vi in range(vehicle_units.size()):
 		var v    := vehicle_units[vi] as Dictionary
-		var vkey := str(v.get("vehicle_key", "vehicle_agent_vtol"))
-		var tex  := unit_textures.get(vkey, null) as Texture2D
 		var is_ev := str(v.get("kind", "player")) == "enemy"
+		var vkey := _unit_texture_key(v, is_ev) if visual_mode else str(v.get("vehicle_key", "vehicle_agent_vtol"))
+		var tex  := unit_textures.get(vkey, null) as Texture2D
 		var tok  = preload("res://scripts/unit_visual.gd").new() if visual_mode else _TOKScript.new()
 		tok.name = "Vehicle%d" % vi
 		_units_layer.add_child(tok)
@@ -738,7 +738,15 @@ func _try_load_tex(key: String, path: String) -> void:
 func _unit_texture_key(unit: Dictionary, is_enemy: bool) -> String:
 	if visual_mode:
 		var vehicle_key := str(unit.get("vehicle_key", ""))
-		if not vehicle_key.is_empty() and unit_textures.has(vehicle_key): return vehicle_key
+		if not vehicle_key.is_empty():
+			var vehicle_art := str(unit.get("visual_asset", ""))
+			if vehicle_art.begins_with("vehicle_terrestrial_") and vehicle_art.is_valid_identifier():
+				if not unit_textures.has(vehicle_art):
+					_try_load_tex(vehicle_art, "assets/units/%s_512.png" % vehicle_art)
+				if unit_textures.has(vehicle_art):
+					return vehicle_art
+			if unit_textures.has(vehicle_key):
+				return vehicle_key
 		if not is_enemy and str(unit.get("role", "")) in ["power_armor","heavy_armor"]:
 			var is_heavy := str(unit.get("asset_type", unit.get("role", ""))) == "heavy_armor"
 			var suit_key := "power_armor_heavy" if is_heavy else "power_armor"
