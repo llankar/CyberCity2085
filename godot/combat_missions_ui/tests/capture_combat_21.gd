@@ -21,6 +21,7 @@ func run() -> void:
 	var reference_catalog := ""
 	var focus_object := ""
 	var portable_root := ""
+	var tracked_move_actor := ""
 	for i in range(args.size()-1):
 		if args[i]=="--output": output=args[i+1]
 		elif args[i]=="--map": selected_map=args[i+1]
@@ -34,6 +35,7 @@ func run() -> void:
 		elif args[i]=="--focus-object":focus_object=args[i+1]
 		elif args[i]=="--benchmark-frames":benchmark_frames=maxi(120,int(args[i+1]))
 		elif args[i]=="--portable-root":portable_root=args[i+1]
+		elif args[i]=="--tracked-move":tracked_move_actor=args[i+1]
 	DirAccess.make_dir_recursive_absolute(output)
 	# Persist completed maps across an interrupted desktop/environment session.
 	# A changed renderer or resource catalogue invalidates old checkpoints.
@@ -47,7 +49,7 @@ func run() -> void:
 		if filename.get_extension() == "png":
 			fingerprint_parts.append(filename + FileAccess.get_sha256(surface_dir.path_join(filename)))
 	if not reference_catalog.is_empty():fingerprint_parts.append(FileAccess.get_sha256(reference_catalog))
-	fingerprint_parts.append(str([selected_size,capture_quality,"--entities" in args,art_review,candidate_ratio,scale_comparison,"--isometric" in args]))
+	fingerprint_parts.append(str([selected_size,capture_quality,"--entities" in args,art_review,candidate_ratio,scale_comparison,"--isometric" in args,tracked_move_actor]))
 	var fingerprint:=str(fingerprint_parts).sha256_text()
 	var focus_art: Dictionary=preload("res://scripts/environment_catalog.gd").art_maps().duplicate(true)
 	if not reference_catalog.is_empty():
@@ -104,6 +106,8 @@ func run() -> void:
 					payload.squad[index]["visual_asset"] = identities[index]
 				payload["support_assets"][0]["visual_asset"] = "power_armor"
 				payload["support_assets"][1]["visual_asset"] = "robot_combat"
+		if not tracked_move_actor.is_empty():
+			payload.squad[0]["visual_asset"] = tracked_move_actor
 		file.store_string(JSON.stringify(payload));file.close()
 		var started_usec:=Time.get_ticks_usec()
 		seed(2085)
@@ -131,6 +135,7 @@ func run() -> void:
 			scene.enemy_units[2]["enemy_theme"]="corp_37_power_armor"
 			scene._spawn_all_tokens()
 		if polish or art_review: stage_polish_scene()
+		var tracked_move_checked := false
 		for dimensions: Vector2i in [Vector2i(1280,720),Vector2i(1920,1080),Vector2i(2560,1440)]:
 			if selected_size!=Vector2i.ZERO and dimensions!=selected_size: continue
 			root.size=dimensions
@@ -143,6 +148,9 @@ func run() -> void:
 				scene._camera.force_update_scroll()
 			scene.selected_action="MOVE";scene._sync_display()
 			if polish or art_review: preview_polish_route()
+			if not tracked_move_actor.is_empty() and not tracked_move_checked:
+				await verify_tracked_move(tracked_move_actor)
+				tracked_move_checked = true
 			if "--prop-focus" in args or "--new-prop-focus" in args or "--assembly-focus" in args or "--furniture-focus" in args:
 				var annotations: Array=focus_art.get(name+".png",{}).get("props",[])
 				for annotation: Dictionary in annotations:
@@ -272,6 +280,41 @@ func benchmark_rendered_frames(frame_count: int) -> Dictionary:
 		"static_memory_bytes":OS.get_static_memory_usage(),
 		"peak_static_memory_bytes":OS.get_static_memory_peak_usage()
 	}
+func verify_tracked_move(visual_id: String) -> void:
+	var board = scene._battlefield
+	assert(board._actor_scenes.get("individual/" + visual_id) != null)
+	var index: int = scene.active_player_index
+	var key := "p%d" % index
+	var token = scene._unit_tokens[key]
+	var model: Node3D = board._actor_models[key].model
+	var unit: Dictionary = scene.player_units[index]
+	assert(unit.visual_asset == visual_id and not token.model_body_visible)
+	var origin := model.position
+	var before_ap := int(unit.ap)
+	var route: Array[Vector2i] = []
+	for cell: Vector2i in board.move_range_cells:
+		var candidate: Array[Vector2i] = board.find_path(scene._cell_position(unit), cell, scene._player_known_occupied_cells())
+		if candidate.size() == 3:
+			route = candidate
+			break
+	assert(route.size() == 3, "Fixture requires a legal two-cell route")
+	scene._move_active_unit_to(route[-1])
+	assert(scene._cell_position(unit) == route[-1] and int(unit.ap) == before_ap - 2)
+	assert(token.is_moving())
+	var observed_interpolation := false
+	for frame in range(240):
+		await process_frame
+		if token.is_moving() and model.position.distance_to(origin) > 0.01:
+			observed_interpolation = true
+		if not token.is_moving():
+			await process_frame
+			break
+	assert(observed_interpolation and not token.is_moving())
+	var expected := Vector3(route[-1].x + 0.5 - board.GRID_COLS * 0.5, 0.0,
+		route[-1].y + 0.5 - board.GRID_ROWS * 0.5)
+	assert(model.position.distance_to(expected) < 0.001)
+	print("TRACKED_COMBAT_MOVE_PASS ", visual_id, " ", route, " ap=", before_ap, "->", unit.ap)
+
 func verify_interactions() -> void:
 	var board=scene._battlefield
 	var before := JSON.stringify([scene.player_units,scene.enemy_units,scene.cover_nodes,scene.objective])

@@ -2611,3 +2611,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Local surface repair for all ten military ground vehicles. Mine Clearer scanner Idle verified in Godot; tracked movement in tactical combat remains open.
 
 - DONE — Four tracked military models follow interpolated tactical positions and face both travel directions. Full combat path and visual track review remain open.
+
+- DONE — Four tracked GLBs follow a resolved two-cell combat move, including AP cost and interpolation. Campaign vehicle eligibility and track belt animation were outside this fixture.
