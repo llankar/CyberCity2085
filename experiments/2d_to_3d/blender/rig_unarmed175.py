@@ -46,6 +46,7 @@ parser.add_argument("--hive-scarred-fit", action="store_true", help="Remove the 
 parser.add_argument("--pit-fighter-fit", action="store_true", help="Remove Pit Fighter's detached duplicate arm after facing correction")
 parser.add_argument("--red-enforcer-fit", action="store_true", help="Fit the Red Enforcer's raised arm and sidearm")
 parser.add_argument("--twin-blade-fit", action="store_true", help="Separate the Twin Blade Adept's original blades")
+parser.add_argument("--twin-axe-fit", action="store_true", help="Separate the Twin Axe Raider's original axes")
 parser.add_argument("--drone-handler-fit", action="store_true", help="Separate the floating drone and keep it rigid relative to the torso")
 parser.add_argument("--raider-drone-fit", action="store_true", help="Bind the Scavenger drone rigidly to the upper torso")
 parser.add_argument("--dust-preacher-fit", action="store_true", help="Recover the skull staff and bake a PSI casting pose")
@@ -150,7 +151,7 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         args.red_enforcer_fit, args.twin_blade_fit, args.drone_handler_fit, args.dreadlock_rifle_fit,
         args.yellow_strike_fit, args.blue_scout_fit, args.starver_knife_fit, args.starver_riot_fit,
         args.mutant_scrap_shield_fit, args.split_sawblade, args.split_chain_hook, args.harpoon_gunner_fit,
-        args.scrap_sniper_fit, args.raider_drone_fit, args.dust_preacher_fit)):
+        args.scrap_sniper_fit, args.raider_drone_fit, args.dust_preacher_fit, args.twin_axe_fit)):
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
@@ -308,7 +309,7 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         }
         prop_name = "TrenchSniperRifle"
         min_faces = 80
-    elif args.neon_blade_fit or args.hooded_infiltrator_fit or args.twin_blade_fit:
+    elif args.neon_blade_fit or args.hooded_infiltrator_fit or args.twin_blade_fit or args.twin_axe_fit:
         if args.neon_blade_fit:
             prop_faces = {
                 face.index for face in body.data.polygons
@@ -327,6 +328,15 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
                 face.index for face in body.data.polygons
                 if face.center.x > .40 and .39 < face.center.z < .78
             }
+        elif args.twin_axe_fit:
+            prop_faces = {
+                face.index for face in body.data.polygons
+                if face.center.x < -.295 and face.center.y < .13 and .47 < face.center.z < .81
+            }
+            offhand_faces = {
+                face.index for face in body.data.polygons
+                if face.center.x > .275 and face.center.y < .13 and .39 < face.center.z < .79
+            }
         else:
             prop_faces = {
                 face.index for face in body.data.polygons
@@ -339,6 +349,8 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         blade_prefix = "Neon" if args.neon_blade_fit else "Infiltrator"
         if args.twin_blade_fit:
             blade_prefix = "TwinAdept"
+        if args.twin_axe_fit:
+            blade_prefix = "TwinAxe"
         if len(offhand_faces) < 30:
             raise ValueError(f"Expected {blade_prefix} off-hand geometry")
         offhand_mesh = body.data.copy()
@@ -839,6 +851,12 @@ for label, original in clip_sources:
                     windup = math.exp(-((progress - .24) / .16) ** 2)
                     release = math.exp(-((progress - .62) / .20) ** 2)
                     rotation = Quaternion((1, 0, 0), math.radians(35 * windup - 95 * release)) @ rotation
+            if (args.twin_axe_fit or args.split_chain_hook) and label == "Melee":
+                rotation = rest.to_quaternion()
+                location = Vector()
+                arm = "upperarm_l" if args.split_chain_hook else "upperarm_r"
+                if bone.name == arm or any(parent.name == arm for parent in bone.parent_recursive):
+                    rotation = Quaternion((1, 0, 0), math.radians(-38 * swing)) @ rotation
             desired=rotation.to_matrix().to_4x4()
             if bone.parent:
                 relative=bone.parent.bone.matrix_local.inverted()@rest
