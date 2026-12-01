@@ -2561,3 +2561,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Surface repairs on all twenty numbered mutant animals are active locally. AI encounters and unobstructed gait review remain open.
 
 - DONE — Local surface repairs cover the four generic mutants, twenty numbered humanoids and twenty numbered animals. Native AI encounters and unobstructed gait review remain open.
+
+- IN_PROGRESS — Agent surface repair. Ten more bodies are active after native melee, PSI and medical pose review. Heavy Breacher is held for shoulder deformation review.
