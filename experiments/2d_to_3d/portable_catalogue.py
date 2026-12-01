@@ -53,6 +53,7 @@ RELEASE_ACTOR_IDS = (
     "vehicle_terrestrial_military_01_battle_tank", "vehicle_terrestrial_military_03_apc",
     "vehicle_terrestrial_military_02_missile_truck",
     "vehicle_terrestrial_military_06_recon_buggy",
+    "vehicle_terrestrial_military_09_anti_air_truck",
     *(f"enemy_{faction}_robot_{role}"
       for faction in ("corp_37", "corp_samurai")
       for role in ("grunt", "elite", "heavy", "commander")),

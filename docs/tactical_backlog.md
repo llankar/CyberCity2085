@@ -2026,3 +2026,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Rig four separate Drone Carrier rotor joints and verify animation channels and retained native stride.
 - [x] Review Drone Carrier and Spider Tank at multiple distance-driven walk phases in the tactical HUD.
 - [x] Stage the exact Missile Truck with eight articulated wheels and verify distance-driven rotation in Godot.
+- [x] Clean and stage the exact Anti-Air Truck, with six wheels driven by distance in Godot.

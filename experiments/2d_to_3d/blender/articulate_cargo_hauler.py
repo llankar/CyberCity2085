@@ -16,6 +16,7 @@ PROFILES = {
     "apc": ((-0.289, -0.103, 0.087, 0.277), -0.320, 0.177, (0.125, 0.234), 0.092),
     "recon-buggy": ((-0.366, -0.053, 0.154, 0.349), -0.181, 0.145, (0.095, 0.205), 0.095),
     "missile-truck": ((-0.286, -0.091, 0.110, 0.292), -0.253, 0.154, (0.102, 0.203), 0.087),
+    "anti-air-truck": ((-0.301, 0.099, 0.326), -0.198, 0.129, (0.084, 0.199), 0.083),
 }
 
 
@@ -78,12 +79,15 @@ def main():
     scene = bpy.context.scene
     hull = next(obj for obj in scene.objects if obj.type == "MESH")
     alignment = Matrix.Identity(4)
-    if args.profile == "recon-buggy":
+    if args.profile in ("recon-buggy", "anti-air-truck"):
         alignment = Matrix.Rotation(-pi / 2, 4, "Z")
     hull.data.transform(alignment @ hull.matrix_world)
     hull.parent = None
     hull.matrix_world = Matrix.Identity(4)
     hull.name = args.profile + "_Hull"
+    if args.profile == "anti-air-truck":
+        # The reconstruction includes a second, detached strip beside the cab.
+        keep_faces(hull.data, lambda index: -0.20 < hull.data.polygons[index].center.y < 0.26)
     wheels = articulate_wheels(hull, PROFILES[args.profile])
     scene.render.fps = 30
     scene.frame_set(1)
