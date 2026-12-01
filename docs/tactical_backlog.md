@@ -2461,3 +2461,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-ASSAULT-MECH-MUZZLE - Use the right forearm weapon as the native firing origin.
 
 - [x] 3D-SHOULDER-LAUNCHER-MUZZLES - Attach native Missile Artillery and Anti-Air shots to the modeled launchers.
+
+- [x] TACTICAL-SHOULDER-LAUNCHER-FX - Distinguish shoulder-launched rockets at tactical zoom while preserving attack timing.

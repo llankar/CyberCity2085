@@ -5,7 +5,11 @@ var effects: Array[Dictionary] = []
 const LIMIT := 64
 const BALLISTIC_TRAVEL_TIME := 0.24
 const BALLISTIC_TRAIL_TIME := 0.32
-const BALLISTIC_KINDS := ["fire", "plasma", "emp", "sensor_lock"]
+const BALLISTIC_KINDS := ["fire", "plasma", "emp", "sensor_lock", "rocket"]
+const SHOULDER_LAUNCHER_ASSETS := [
+	"enemy_giant_robot_03_missile_artillery",
+	"enemy_giant_robot_18_anti_air",
+]
 const THROW_RELEASE_TIME := 0.39
 const THROW_FLIGHT_TIME := 0.28
 const LIGHTING = preload("res://scripts/visual_lighting.gd")
@@ -63,13 +67,18 @@ func _draw() -> void:
 			var travel := clampf(age/BALLISTIC_TRAVEL_TIME,0,1)
 			var tip := a.lerp(b,travel)
 			var tail := a.lerp(b,maxf(0,travel-0.20))
-			if age < BALLISTIC_TRAIL_TIME:
+			if kind == "rocket" and age < BALLISTIC_TRAIL_TIME:
+				_draw_rocket(a, b, travel, age, px)
+			elif age < BALLISTIC_TRAIL_TIME:
 				draw_line(tail,tip,Color(col,0.16),12*px,true)
 				draw_line(tail,tip,col,(4.0 if kind == "plasma" else 2.8)*px,true)
 				draw_circle(tip,(4.5 if kind == "plasma" else 2.5)*px,Color(0.9,1,1,col.a))
 			if quality > 0 and age >= BALLISTIC_TRAVEL_TIME:
 				var impact_age := age-BALLISTIC_TRAVEL_TIME
-				if kind == "emp":
+				if kind == "rocket":
+					var fade := maxf(0.0, 1.0 - impact_age / 0.20)
+					draw_arc(b, (5.0 + impact_age * 75.0) * px, 0, TAU, 24, Color(1.0, 0.53, 0.19, fade), 2.0 * px, true)
+				elif kind == "emp":
 					draw_arc(b, (6.0 + impact_age * 42.0) * px, 0, TAU, 20, col, 1.5 * px, true)
 				elif kind == "sensor_lock":
 					var radius := maxf(4.0, 10.0 - impact_age * 20.0) * px
@@ -107,7 +116,7 @@ func _draw() -> void:
 			draw_arc(b,(4+20*t)*px,0,TAU,32,col,2*px,true)
 		else:
 			draw_arc(b,(5+32*t)*px,0,TAU,32,col,3*px,true)
-		if quality > 0 and kind not in ["fire","plasma","smoke","throw"]:
+		if quality > 0 and kind not in ["fire","plasma","smoke","throw","rocket"]:
 			var count := 18 if quality == 2 else 8
 			for i in range(count):
 				var angle := float(i)*2.39996
@@ -115,12 +124,26 @@ func _draw() -> void:
 				var p := b+(drift*t*(20+float(i%5)*10)+Vector2(0,-18*t+22*t*t))*px
 				draw_line(p,p-drift*6*px,col,1.8*px,true)
 
+func _draw_rocket(origin: Vector2, target: Vector2, travel: float, age: float, px: float) -> void:
+	if quality > 0:
+		for i in range(7):
+			var fraction := travel - float(i + 1) * 0.045
+			if fraction < 0.0: break
+			var drift := Vector2(sin(float(i) * 2.4) * i * 0.7, -float(i)) * px
+			var fade := maxf(0.0, 1.0 - age / BALLISTIC_TRAIL_TIME)
+			draw_circle(origin.lerp(target, fraction) + drift, (3.0 + i * 0.8) * px, Color(0.67, 0.59, 0.51, fade * 0.55), true)
+	if travel >= 1.0: return
+	var tip := origin.lerp(target, travel)
+	var exhaust := tip - (target - origin).normalized() * 11.0 * px
+	draw_line(exhaust, tip, Color(1.0, 0.38, 0.08), 5.0 * px, true)
+	draw_circle(tip, 3.2 * px, Color(1.0, 0.91, 0.67), true)
+
 func _draw_flash(origin: Vector2, target: Vector2, kind: String, age: float, t: float, color: Color, px: float) -> void:
 	if _glow == null: return
 	var center := target
 	var radius := 35.0
 	var alpha := (1-t)*.55
-	if kind in ["fire","plasma"]:
+	if kind in ["fire","plasma","rocket"]:
 		center = origin if age < .14 else target
 		alpha = maxf(0,1-age/.14)*1.3 if age < .14 else maxf(0,1-absf(age-.25)/.15)*.7
 		radius = 46 if kind == "plasma" else 34
