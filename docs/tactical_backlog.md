@@ -2091,3 +2091,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Fit a suitable heavy ranged prop before selecting the two Raider heavies for release.
 - [x] Fit interim heavy rifles with muzzle sockets and stage both exact Raider heavies after native checks.
 - [x] Route Tire Armor Brute and Skull Helm Heavy among existing Raider heavies with unchanged seeded encounter data.
+- [x] Separate the exact Mohawk Duelist blade and recenter the body before assigning rigid hand weights.

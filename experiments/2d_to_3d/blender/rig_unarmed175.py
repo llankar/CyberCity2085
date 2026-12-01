@@ -18,6 +18,7 @@ parser.add_argument("--separate-leg-weights", action="store_true", help="Keep pr
 parser.add_argument("--violet-coat-fit", action="store_true", help="Anchor the Violet Fixer coat tail to the pelvis")
 parser.add_argument("--samurai-fit", action="store_true", help="Fit joints to the armoured Samurai's wide stance")
 parser.add_argument("--split-raider-rifle", action="store_true", help="Separate the rifle of the cleaned Raider Heavy source")
+parser.add_argument("--split-duelist-blade", action="store_true", help="Separate the exact Mohawk Duelist blade before binding")
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 bpy.ops.wm.read_factory_settings(use_empty=True)
 with bpy.data.libraries.load(str(LAB/'sources/quaternius_ual_standard/animation_library.blend'), link=False) as (_, loaded):
@@ -52,22 +53,31 @@ bm=bmesh.new();bm.from_mesh(body.data)
 bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=1e-6)
 bm.to_mesh(body.data);bm.free();body.data.update()
 print('UNARMED175_WELDED',paint_vertices,len(body.data.vertices),flush=True)
-rifle = None
-if args.split_raider_rifle:
+rigid_prop = None
+if args.split_raider_rifle or args.split_duelist_blade:
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
-    rifle_faces = {
-        face.index for face in body.data.polygons
-        if face.center.x < -0.365 and 0.13 < face.center.z < 0.82
-    }
-    if len(rifle_faces) < 300:
-        raise ValueError("Expected Raider Heavy rifle geometry beside the right leg")
-    rifle_mesh = body.data.copy()
-    keep_faces(rifle_mesh, rifle_faces.__contains__)
-    keep_faces(body.data, lambda index: index not in rifle_faces)
-    rifle = bpy.data.objects.new("RaiderRifle", rifle_mesh)
-    bpy.context.collection.objects.link(rifle)
+    if args.split_duelist_blade:
+        prop_faces = {face.index for face in body.data.polygons if face.center.x < -.025 and face.center.z < .83}
+        prop_name = "EquipmentMelee_DuelistBlade"
+        min_faces = 80
+    else:
+        prop_faces = {face.index for face in body.data.polygons if face.center.x < -.365 and .13 < face.center.z < .82}
+        prop_name = "RaiderRifle"
+        min_faces = 300
+    if len(prop_faces) < min_faces:
+        raise ValueError(f"Expected geometry for {prop_name}")
+    prop_mesh = body.data.copy()
+    keep_faces(prop_mesh, prop_faces.__contains__)
+    keep_faces(body.data, lambda index: index not in prop_faces)
+    if args.split_duelist_blade:
+        # The long blade biases the imported bounds away from the torso.
+        center = Matrix.Translation(Vector((-.39, 0, 0)))
+        body.data.transform(center)
+        prop_mesh.transform(center)
+    rigid_prop = bpy.data.objects.new(prop_name, prop_mesh)
+    bpy.context.collection.objects.link(rigid_prop)
 target = source.copy(); target.data = source.data.copy(); target.animation_data_clear()
 target.name = 'UnarmedRook175'; bpy.context.scene.collection.objects.link(target)
 for bone in target.pose.bones:bone.matrix_basis = Matrix.Identity(4)
@@ -217,11 +227,11 @@ if args.fill_unweighted:
     print("UNARMED175_PROVISIONAL_WEIGHTS", filled, flush=True)
 unweighted=sum(not any(group.weight > 0 for group in vertex.groups) for vertex in body.data.vertices)
 assert unweighted==0, f'Automatic binding left {unweighted} vertices without weights'
-if rifle is not None:
-    rifle.parent = target
-    group = rifle.vertex_groups.new(name="hand_r")
-    group.add(list(range(len(rifle.data.vertices))), 1.0, "REPLACE")
-    rifle.modifiers.new("Rigid rifle grip", "ARMATURE").object = target
+if rigid_prop is not None:
+    rigid_prop.parent = target
+    group = rigid_prop.vertex_groups.new(name="hand_r")
+    group.add(list(range(len(rigid_prop.data.vertices))), 1.0, "REPLACE")
+    rigid_prop.modifiers.new("Rigid hand grip", "ARMATURE").object = target
 source.hide_render=True
 source_rest={bone.name:bone.matrix_local.copy() for bone in source.data.bones}
 order=sorted(target.pose.bones,key=lambda bone:len(bone.parent_recursive))
@@ -286,7 +296,7 @@ target.animation_data.action=None
 for action in baked:
     track=target.animation_data.nla_tracks.new();track.name=action.name
     strip=track.strips.new(action.name,0,action);track.mute=True
-for obj in bpy.context.scene.objects:obj.select_set(obj in [target,body,rifle])
+for obj in bpy.context.scene.objects:obj.select_set(obj in [target,body,rigid_prop])
 bpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=str(folder/'human.blend'))
 bpy.ops.export_scene.gltf(filepath=str(folder/'human.glb'),export_format='GLB',use_selection=True,
     export_animations=True,export_animation_mode='NLA_TRACKS',export_force_sampling=True,export_frame_range=False)
