@@ -2089,3 +2089,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Separate the distorted Duelist sword and check the two heavies in native Godot.
 - [x] Load and capture the two exact Raider heavy prototypes with native action selection.
 - [ ] Fit a suitable heavy ranged prop before selecting the two Raider heavies for release.
+- [x] Fit interim heavy rifles with muzzle sockets and stage both exact Raider heavies after native checks.
