@@ -49,12 +49,18 @@ func _draw_range_highlights() -> void:
 		polygon.append(polygon[0])
 		draw_polyline(polygon, Color(0.83, 0.63, 1.0), 1.5 * _screen_unit(), true)
 	var pixel := _screen_unit()
+	# Native actors and scenery share a composited 3D image beneath these hints.
+	# Keep the range visible without letting its outline dominate nearby units.
+	var native_board := has_environment_model()
+	var fill := Color(ROUTE_COLOR, 0.07 if native_board else 0.16)
+	var shadow := Color(.005, .02, .025, 0.38 if native_board else 0.70)
+	var outline := Color(ROUTE_COLOR, 0.58 if native_board else 0.85)
 	for cell: Vector2i in move_range_cells:
 		var corners := _iso_corners_inner(cell,MOVE_MARKER_SCALE)
-		draw_colored_polygon(corners,Color(ROUTE_COLOR,0.16))
+		draw_colored_polygon(corners,fill)
 		corners.append(corners[0])
-		draw_polyline(corners,Color(.005,.02,.025,.70),4.0*pixel,true)
-		draw_polyline(corners,Color(ROUTE_COLOR,0.85),2.0*pixel,true)
+		draw_polyline(corners,shadow,4.0*pixel,true)
+		draw_polyline(corners,outline,2.0*pixel,true)
 	for cell: Vector2i in attack_range_cells:
 		draw_colored_polygon(_iso_corners_inner(cell,MOVE_MARKER_SCALE),Color(1,0.2,0.18,0.075))
 

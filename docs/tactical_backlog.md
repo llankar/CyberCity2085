@@ -2389,3 +2389,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] 3D-POWER-ARMOR-SILHOUETTES - Compare powered armor variants at tactical zoom and improve role readability.
 
 - [x] 3D-POWER-ARMOR-NATIVE-COMPARISON - Capture both exact playable armor exports side by side at deployment and close zoom.
+
+- [x] 3D-MOVE-RANGE-READABILITY - Reduce native 3D move-range marker opacity and review on indoor and outdoor boards.
