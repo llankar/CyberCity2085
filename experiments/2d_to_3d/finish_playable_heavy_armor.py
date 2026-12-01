@@ -27,6 +27,11 @@ def finish(source, output, profile="heavy"):
         mask = np.clip((np.minimum(green, blue) - red) * 10, 0, 1)
         graded = np.clip(rgb * [1.0, 1.30, 1.52], 0, 1)
         pbr["metallicFactor"] = .55
+    elif profile == "buggy":
+        mask = np.clip((np.minimum(red, green) - blue - .025) * 9, 0, 1)
+        mask *= np.clip((green - .68 * red) * 9, 0, 1)
+        graded = np.clip(rgb * [1.42, 1.78, 1.47] + [.035, .065, .045], 0, 1)
+        pbr["metallicFactor"] = .24
     elif profile == "infiltrator":
         saturation = rgb.max(axis=2) - rgb.min(axis=2)
         mask = np.clip((.19 - saturation) * 7, 0, 1)
@@ -52,6 +57,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--profile", choices=("heavy", "standard", "infiltrator"), default="heavy")
+    parser.add_argument("--profile", choices=("heavy", "standard", "infiltrator", "buggy"), default="heavy")
     args = parser.parse_args()
     finish(args.source, args.output, args.profile)

@@ -2399,3 +2399,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] 3D-GROUND-VEHICLE-GROUP - Compare four ground military models in a native Full HD combat scene.
 - [ ] 3D-RECON-BUGGY-TACTICAL-PAINT - Improve body readability against outdoor rubble.
+
+- [x] 3D-RECON-BUGGY-OLIVE-GRADE - Promote the tested olive paint grade and preserve its wheel tracks.
