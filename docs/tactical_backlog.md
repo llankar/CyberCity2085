@@ -2139,3 +2139,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Trench Sniper (IN_PROGRESS):** facing and lower-coat binding corrected. Complete the visible rifle and two-hand grip before portable staging.
 
 - **Magenta Pistol (DONE for portable staging):** original pistol attached to the right hand. Aim height and grip refinement remain open.
+
+- **Additional agent variants 07-16 (IN_PROGRESS):** six full textured rig trials available. Godot loaded three exact candidates and dispatched three base clips. Equipment and arm deformation remain open before production staging.
