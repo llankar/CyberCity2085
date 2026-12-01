@@ -2066,3 +2066,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Stage Sewer Boar and Cyber Hyena at the reviewed scale in the portable exact-ID catalogue.
 - [x] Generate melee-only mutant animal packs with exact Sewer Boar and Cyber Hyena visuals when explicitly requested by the mission.
 - [ ] Verify generated mutant animal pack AI in an isolated fight before selecting campaign assignments.
+- [x] Run a complete isolated generated Boar move-and-bite action with real AP and HP assertions.
