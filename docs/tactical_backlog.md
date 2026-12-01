@@ -2587,3 +2587,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — Cargo Lifter, News Drone Van and Gunship hull/rotor repairs active locally. Medevac held for lower rotor cleanup and Courier remains open.
 
 - DONE — Medevac local hull and rotor repair. Courier Quadcopter remains open.
+
+- DONE — Courier Quadcopter local surface repair. IN_PROGRESS — Mount continuity review and ground vehicle bodies.
