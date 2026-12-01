@@ -2593,3 +2593,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — Ground vehicle topology. Five civilian hull and wheel repairs active after native distance-driven wheel checks. Remaining wheeled and tracked models are open.
 
 - IN_PROGRESS — Nine of ten civilian ground vehicle repairs active locally. Armored Ambulance needs painted-source cleanup; military ground vehicles remain open.
+
+- DONE — Local topology repair on all ten civilian ground vehicles. Military ground vehicles remain open.
