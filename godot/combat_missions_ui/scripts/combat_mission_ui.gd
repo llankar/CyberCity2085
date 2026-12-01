@@ -129,6 +129,8 @@ var _queued_player_index: int = -1
 var selected_target_index: int = 0
 var enemy_turn_timer  : float = 0.0
 var _enemy_handoff_pending := false
+var _enemy_feedback_until := 0.0
+const ENEMY_FEEDBACK_BEAT := 0.18
 var enemy_turn_duration: float = 0.9
 var combat_log    : Array[String] = []
 var deploy_rect   : Rect2 = Rect2()
@@ -1290,6 +1292,7 @@ func _seed_combat_state() -> void:
 	selected_target_index = 0
 	enemy_turn_timer    = 0.0
 	_enemy_handoff_pending = false
+	_enemy_feedback_until = 0.0
 	elapsed_time        = 0.0
 	battle_started      = false
 	overwatch_indices   = []
@@ -1983,6 +1986,8 @@ func _resolve_enemy_turn() -> void:
 
 
 func _try_finish_enemy_turn() -> void:
+	if elapsed_time < _enemy_feedback_until:
+		return
 	for key in _unit_tokens:
 		if not str(key).begins_with("e"):
 			continue
@@ -2531,6 +2536,10 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 	var present_attack := func(hit: bool, amount: int, lethal: bool):
 		var present := func():
 			_visual_attack(ekey, pkey, attack_type, "", aim_point)
+			if turn_side == "enemy" and visual_mode and _is_enemy_visible_to_player(enemy_index) \
+					and is_instance_valid(_unit_tokens.get(ekey)) and is_instance_valid(_unit_tokens.get(pkey)) \
+					and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
+				_enemy_feedback_until = elapsed_time + ENEMY_FEEDBACK_BEAT
 			CombatSignals.audio_event.emit(enemy_audio)
 			var recipient = _unit_tokens.get(pkey)
 			if is_instance_valid(recipient):

@@ -2102,3 +2102,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Review the five new Raiders in Godot and isolate the Bike Scout, Shield Brawler and Banner Carrier accessories.
 - [x] Load and capture the five third-lot Raider prototypes during native Walk, Shoot, Melee and Death.
 - [x] Isolate the original Banner Carrier standard and export its separate hand-bound mesh.
+- [x] Reserve a short display beat after visible enemy attack feedback and verify movement callbacks and AP handoff.

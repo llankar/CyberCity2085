@@ -634,6 +634,10 @@ func run() -> void:
 	mission._try_finish_enemy_turn()
 	assert(arrivals == [1] and mission.turn_side == "enemy")
 	handoff_tokens[1]._moving.custom_step(0.30)
+	mission._enemy_feedback_until = mission.elapsed_time + 0.18
+	mission._try_finish_enemy_turn()
+	assert(arrivals == [1, 3] and mission.turn_side == "enemy")
+	mission.elapsed_time += 0.19
 	mission._try_finish_enemy_turn()
 	assert(arrivals == [1, 3] and mission.turn_side == "player" and mission.turn_number == 4)
 	for slot in handoff_tokens.size():
