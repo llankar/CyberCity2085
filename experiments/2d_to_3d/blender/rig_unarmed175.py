@@ -751,9 +751,16 @@ unweighted=sum(not any(group.weight > 0 for group in vertex.groups) for vertex i
 assert unweighted==0, f'Automatic binding left {unweighted} vertices without weights'
 if rigid_prop is not None:
     if args.twin_axe_fit:
-        hand = target.data.bones[prop_hand]
-        palm = hand.head_local.lerp(hand.tail_local, .6)
+        # The recovered glove sits behind the symmetric rig's palm.
+        palm = Vector((-.35, .31, .83))
         rigid_prop.data.transform(Matrix.Translation(palm - Vector((-.387, -.037, .88))))
+        grip_group = body.vertex_groups.get(prop_hand)
+        for vertex in body.data.vertices:
+            x, y, z = vertex.co
+            if x < -.30 and y > .23 and .76 < z < .91:
+                for weight in list(vertex.groups):
+                    body.vertex_groups[weight.group].remove([vertex.index])
+                grip_group.add([vertex.index], 1.0, "REPLACE")
     if args.split_raider_shield:
         corners = [Vector(point) for point in rigid_prop.bound_box]
         center = sum(corners, Vector()) / len(corners)

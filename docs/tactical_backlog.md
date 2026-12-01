@@ -2269,3 +2269,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Twin Axe and Chain Hook 3D: connect the primary axe head to the grip and improve the hook silhouette. Grouped native animation dispatch for both refits is verified.
 
 - [ ] Twin Axe: align the reconstructed handle to the skinned hand. Chain Hook is staged and still needs a compatible encounter role.
+
+- [x] Align Twin Axe main handle to the skinned glove and stage the model after grouped Godot action checks.
