@@ -2149,3 +2149,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Rail Sniper (DONE for portable staging):** original rifle and firing stance retained. Improve the visible rifle carry during locomotion.
 
 - **Ronin Duelist (DONE for portable staging):** original blade follows the right hand. Refine clearance from the coat during locomotion.
+
+- **Heavy agent variants (IN_PROGRESS):** Heavy Breacher staged with a fitted arm. Vanguard needs a clearer weapon grip, and the Breacher boot strip remains open.
