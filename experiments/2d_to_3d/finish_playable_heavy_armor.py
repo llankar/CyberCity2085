@@ -37,6 +37,11 @@ def finish(source, output, profile="heavy"):
         mask = np.clip((.19 - saturation) * 7, 0, 1)
         mask *= np.clip((.66 - rgb.max(axis=2)) * 4, 0, 1)
         graded = np.clip(rgb * [1.06, 1.10, 1.35], 0, 1)
+    elif profile == "trench-sniper":
+        # Lift the gray-blue fabric and keep warm details and bright trim.
+        mask = np.clip((blue - red + .035) * 9, 0, 1)
+        mask *= np.clip((.72 - rgb.max(axis=2)) * 4, 0, 1)
+        graded = np.clip(rgb * [1.08, 1.32, 1.45] + [.035, .075, .095], 0, 1)
     else:
         mask = np.clip((red - green - .035) * 7, 0, 1)
         mask *= np.clip((green - blue - .045) * 7, 0, 1)
@@ -46,6 +51,7 @@ def finish(source, output, profile="heavy"):
     encoded = BytesIO()
     Image.fromarray(pixels).save(encoded, "PNG")
     data = encoded.getvalue()
+    image["mimeType"] = "image/png"
     model.bin.extend(b"\0" * (-len(model.bin) % 4))
     view["byteOffset"] = len(model.bin)
     view["byteLength"] = len(data)
@@ -57,6 +63,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--profile", choices=("heavy", "standard", "infiltrator", "buggy"), default="heavy")
+    parser.add_argument("--profile", choices=("heavy", "standard", "infiltrator", "buggy", "trench-sniper"), default="heavy")
     args = parser.parse_args()
     finish(args.source, args.output, args.profile)
