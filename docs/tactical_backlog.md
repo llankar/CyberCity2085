@@ -2199,3 +2199,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Third humanoid mutant lot (IN_PROGRESS):** Horned Warlord, Glowing Vein and Blind Sonar staged. Four prototypes need body or equipment fixes; encounter assignment remains open.
 
 - **Third humanoid mutant lot encounter rotation (DONE):** Glowing Vein, Blind Sonar and Horned Warlord are assigned to existing grunt, elite and commander roles. Installed package review remains open.
+
+- **Mutant Crawler (DONE for portable staging and encounter selection):** low gait fitted and native actions checked. Review material contrast and the installed package.

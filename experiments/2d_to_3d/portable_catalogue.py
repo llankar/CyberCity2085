@@ -23,6 +23,7 @@ ANIMATED_ACTOR_IDS = (
     "enemy_mutant_09_toxin_carrier",
     "enemy_mutant_11_cyber_graft",
     "enemy_mutant_12_plague_monk",
+    "enemy_mutant_14_crawler",
     "enemy_mutant_15_horned_warlord",
     "enemy_mutant_17_glowing_vein",
     "enemy_mutant_18_blind_sonar",

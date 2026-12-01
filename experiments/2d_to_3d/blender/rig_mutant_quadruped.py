@@ -10,6 +10,15 @@ from mathutils import Matrix, Vector
 
 # Coordinates in the centered, unit-length Blender mesh, with -Y forward.
 FITS = {
+    "mutant_crawler": {
+        "front": ((.23, -.13, .72), (.37, -.27, .53), (.47, -.35, .29)),
+        "rear": ((.23, .34, .43), (.28, -.16, .32), (.27, .35, .04)),
+        "head": ((0, -.24, .72), (0, -.43, .69)),
+        "head_boundary": -.27,
+        "head_floor": .55,
+        "leg_boundary": -.18,
+        "leg_span": .54,
+    },
     "crawler": {
         "front": ((.25, -.18, .75), (.34, -.17, .45), (.35, -.30, .04)),
         "rear": ((.22, .29, .48), (.18, -.03, .22), (.20, .37, .04)),
