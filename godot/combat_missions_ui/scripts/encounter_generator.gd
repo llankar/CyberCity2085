@@ -560,8 +560,11 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 		"enemy_starver_01_crawler",
 		"enemy_starver_03_hospital_gown",
 		"enemy_starver_04_ash_burned",
+		"enemy_starver_07_gasmask",
 		"enemy_starver_10_chained",
 		"enemy_starver_12_pale_blind",
+		"enemy_starver_14_tech_worker",
+		"enemy_starver_16_frostbitten",
 		"enemy_starver_17_split_jaw",
 		"enemy_starver_20_long_claw",
 	]
