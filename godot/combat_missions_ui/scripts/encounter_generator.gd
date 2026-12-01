@@ -530,6 +530,12 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 		],
 	}
 	var raider_art_indices := {}
+	var starver_grunt_art := [
+		"enemy_starver_01_crawler",
+		"enemy_starver_03_hospital_gown",
+		"enemy_starver_04_ash_burned",
+	]
+	var starver_grunt_index := posmod(contract_id.hash(), starver_grunt_art.size())
 	if theme == "mutant_animal" and not contract_id.is_empty():
 		# Vary the opening pair across contracts without consuming encounter RNG.
 		animal_offset += 2 * posmod(contract_id.hash(), ceili(animal_art.size() * 0.5))
@@ -577,6 +583,9 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 		}
 		if theme == "mutant_animal":
 			u["visual_asset"] = animal_art[(i + animal_offset) % animal_art.size()]
+		elif category == "starver" and sub == "grunt" and not contract_id.is_empty():
+			u["visual_asset"] = starver_grunt_art[starver_grunt_index % starver_grunt_art.size()]
+			starver_grunt_index += 1
 		elif category == "raider" and not contract_id.is_empty() and raider_art.has(sub):
 			var variants: Array = raider_art[sub]
 			var index: int = raider_art_indices.get(sub, posmod(contract_id.hash(), variants.size()))

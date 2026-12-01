@@ -2173,3 +2173,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Hospital Gown and Ash Burned (DONE for portable staging):** removed detached mesh islands and checked native action clips. Gown fold and dark material readability remain open.
 
 - **Crawler (DONE for portable staging):** fitted four-limb movement. Improve contrast against rubble and verify ordinary encounter selection.
+
+- **Starver grunt appearance rotation (DONE):** Crawler, Hospital Gown and Ash Burned now rotate in named Starver encounters. Installed package review remains open.
