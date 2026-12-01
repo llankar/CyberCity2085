@@ -352,8 +352,11 @@ def test_tracked_vehicle_scanner_animation_covers_every_mount(key, scanner_count
     ("vehicle_aerial_civil_09_passenger_shuttle", 2),
     ("vehicle_aerial_civil_08_maintenance_hover_crane", 4),
     ("vehicle_aerial_civil_10_delivery_blimp_drone", 2),
+    ("vehicle_aerial_military_02_vtol_troop_carrier", 2),
+    ("vehicle_aerial_military_03_vtol_missile_interceptor", 2),
+    ("vehicle_aerial_military_04_vtol_stealth_dropship", 2),
 ])
-def test_civilian_rotorcraft_spin_every_rotor(key, rotor_count):
+def test_rotorcraft_spin_every_rotor(key, rotor_count):
     from glb_document import Glb
     from portable_catalogue import LAB, portable_actor_exports
 
