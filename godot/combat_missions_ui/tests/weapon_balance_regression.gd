@@ -91,6 +91,15 @@ func run() -> void:
 	assert(recipient.get_viewport_rect().encloses(edge_rect), "Feedback stays visible near the top-left edge")
 	assert(edge_feedback.position.y > recipient._health_bar_rect().end.y)
 	recipient.global_position = original_position
+	var children_before: int = recipient.get_child_count()
+	recipient.play_hit(3, true)
+	recipient.play_hit(4, true)
+	recipient.play_hit(0, false)
+	recipient.play_hit(0, false)
+	await process_frame
+	assert(recipient.get_child_count() == children_before + 1)
+	var grouped := recipient.get_child(-1) as Label
+	assert(grouped.text == "-7 / MISS ×2")
 	live.selected_action="Missile Salvo"
 	live._apply_missile_salvo(Vector2i(39,27))
 	assert(live.player_units[0].ap==3,"AOE cannot bypass its displayed range or spend AP on an invalid target")

@@ -179,11 +179,32 @@ func attack_lunge(target_pos: Vector2) -> void:
 	# Legacy API: no displacement masquerading as a character animation.
 	play_action("fire", target_pos)
 
+var _pending_hits := 0
+var _pending_damage := 0
+var _pending_misses := 0
+
 func play_hit(damage: int, hit: bool) -> void:
+	if _pending_hits + _pending_misses == 0:
+		_flush_hit_feedback.call_deferred()
 	if hit:
+		_pending_hits += 1
+		_pending_damage += damage
 		play_action("hit")
 		CombatSignals.fx_at.emit("impact",position-Vector2(0,_sh*0.5))
-	_spawn_float_text("-%d" % damage if hit else "MISS", ENEMY_COL if hit else TEXT)
+	else:
+		_pending_misses += 1
+
+func _flush_hit_feedback() -> void:
+	var parts := PackedStringArray()
+	var color := ENEMY_COL if _pending_hits > 0 else TEXT
+	if _pending_hits > 0:
+		parts.append("-%d" % _pending_damage)
+	if _pending_misses > 0:
+		parts.append("MISS" if _pending_misses == 1 else "MISS ×%d" % _pending_misses)
+	_pending_hits = 0
+	_pending_damage = 0
+	_pending_misses = 0
+	_spawn_float_text(" / ".join(parts), color)
 
 func stop_at(cell_position: Vector2) -> void:
 	if _moving:
