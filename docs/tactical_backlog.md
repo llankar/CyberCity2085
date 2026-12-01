@@ -2362,3 +2362,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] 3D-WINDOWS-EBE9A757-DELTA — Finish autonomous archive and installed verification with the player impact correction.
 
 - [x] 3D-SUPPORT-DRONE-DEATH — Export, review and verify the missing support drone loss-of-lift clip.
+
+- [x] 3D-WINDOWS-EBE9A757-DRONE — Include the revised drone in the queued release and rerun packaged catalogue selection.
