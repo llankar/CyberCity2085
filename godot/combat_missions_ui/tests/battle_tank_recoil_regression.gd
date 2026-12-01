@@ -7,8 +7,8 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	if args.size() != 1:
-		push_error("Expected a portable actor directory")
+	if args.size() not in [1, 2]:
+		push_error("Expected a portable actor directory and optional tank visual ID")
 		quit(1)
 		return
 	OS.unset_environment("CYBERCITY_3D_INDIVIDUAL_MODELS")
@@ -21,7 +21,7 @@ func run() -> void:
 	field._u_axis = Vector2(400, 140)
 	field._v_axis = Vector2(-280, 98)
 	var token = load("res://scripts/unit_visual.gd").new()
-	token.visual_key = "vehicle_terrestrial_military_01_battle_tank"
+	token.visual_key = args[1] if args.size() == 2 else "vehicle_terrestrial_military_01_battle_tank"
 	token.unit_data = {"role": "vehicle", "hp": 30}
 	root.add_child(token)
 	var tokens := {"e0": token}
