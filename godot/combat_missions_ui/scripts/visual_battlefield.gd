@@ -25,6 +25,7 @@ func _process(delta: float) -> void:
 	if _redraw_clock >= 1.0 / (30.0 if quality > 0 else 15.0):
 		_redraw_clock = 0
 		_update_environment_resolution()
+		_sync_native_move_markers()
 		queue_redraw()
 
 func _draw_vignette() -> void:
@@ -49,18 +50,13 @@ func _draw_range_highlights() -> void:
 		polygon.append(polygon[0])
 		draw_polyline(polygon, Color(0.83, 0.63, 1.0), 1.5 * _screen_unit(), true)
 	var pixel := _screen_unit()
-	# Native actors and scenery share a composited 3D image beneath these hints.
-	# Keep the range visible without letting its outline dominate nearby units.
-	var native_board := has_environment_model()
-	var fill := Color(ROUTE_COLOR, 0.07 if native_board else 0.16)
-	var shadow := Color(.005, .02, .025, 0.38 if native_board else 0.70)
-	var outline := Color(ROUTE_COLOR, 0.58 if native_board else 0.85)
-	for cell: Vector2i in move_range_cells:
-		var corners := _iso_corners_inner(cell,MOVE_MARKER_SCALE)
-		draw_colored_polygon(corners,fill)
-		corners.append(corners[0])
-		draw_polyline(corners,shadow,4.0*pixel,true)
-		draw_polyline(corners,outline,2.0*pixel,true)
+	if not has_environment_model():
+		for cell: Vector2i in move_range_cells:
+			var corners := _iso_corners_inner(cell,MOVE_MARKER_SCALE)
+			draw_colored_polygon(corners,Color(ROUTE_COLOR, .16))
+			corners.append(corners[0])
+			draw_polyline(corners,Color(.005,.02,.025,.70),4.0*pixel,true)
+			draw_polyline(corners,Color(ROUTE_COLOR,.85),2.0*pixel,true)
 	for cell: Vector2i in attack_range_cells:
 		draw_colored_polygon(_iso_corners_inner(cell,MOVE_MARKER_SCALE),Color(1,0.2,0.18,0.075))
 
@@ -221,6 +217,8 @@ func _iso_corners(cell: Vector2i) -> PackedVector2Array:
 	return PackedVector2Array([center+Vector2(0,-iso_th),center+Vector2(iso_tw,0),center+Vector2(0,iso_th),center+Vector2(-iso_tw,0)])
 
 var _environment_view: SubViewport
+var _native_move_markers: MultiMeshInstance3D
+var _native_marker_cells: Array[Vector2i] = []
 var _environment_uvs := PackedVector2Array()
 var environment_quarter_turns := 0
 var _actor_models: Dictionary = {}
@@ -258,6 +256,20 @@ func has_environment_model() -> bool:
 	return _environment_view != null
 
 
+func _sync_native_move_markers() -> void:
+	if not is_instance_valid(_native_move_markers) or _native_marker_cells == move_range_cells:
+		return
+	_native_marker_cells = move_range_cells.duplicate()
+	var instances := _native_move_markers.multimesh
+	instances.instance_count = _native_marker_cells.size()
+	for index in _native_marker_cells.size():
+		var cell := Vector2(_native_marker_cells[index]) + Vector2(.5, .5)
+		var position := Vector3(cell.x - GRID_COLS * .5, .022, cell.y - GRID_ROWS * .5)
+		instances.set_instance_transform(index, Transform3D(Basis.IDENTITY, position))
+	if _environment_view.render_target_update_mode != SubViewport.UPDATE_ALWAYS:
+		_environment_view.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
 func load_environment_model(path: String) -> bool:
 	if path.is_empty() or not FileAccess.file_exists(path):
 		return false
@@ -278,6 +290,18 @@ func load_environment_model(path: String) -> bool:
 	_environment_view.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(_environment_view)
 	_environment_view.add_child(scene)
+	var marker_mesh := PlaneMesh.new()
+	marker_mesh.size = Vector2.ONE * MOVE_MARKER_SCALE
+	var marker_material := ShaderMaterial.new()
+	marker_material.shader = preload("res://scripts/move_marker.gdshader")
+	marker_mesh.material = marker_material
+	_native_move_markers = MultiMeshInstance3D.new()
+	_native_move_markers.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_native_move_markers.multimesh = MultiMesh.new()
+	_native_move_markers.multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	_native_move_markers.multimesh.mesh = marker_mesh
+	_environment_view.add_child(_native_move_markers)
+	_native_marker_cells.clear()
 	_register_environment_occluders(scene)
 	_actor_root = path.get_base_dir().get_base_dir().path_join("actors_3d")
 	top_down = false
