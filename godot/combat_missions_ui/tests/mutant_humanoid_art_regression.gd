@@ -7,7 +7,8 @@ func _initialize() -> void:
 	var expected := {
 		"grunt": [
 			"enemy_mutant_02_spine_stalker", "enemy_mutant_05_irradiated_medic",
-			"enemy_mutant_09_toxin_carrier", "enemy_mutant_14_crawler", "enemy_mutant_17_glowing_vein",
+			"enemy_mutant_07_sewer_veil", "enemy_mutant_09_toxin_carrier",
+			"enemy_mutant_14_crawler", "enemy_mutant_17_glowing_vein",
 		],
 		"heavy": [
 			"enemy_mutant_04_four_arm_brawler", "enemy_mutant_08_crystal_growth",

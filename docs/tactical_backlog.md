@@ -2213,3 +2213,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Pit Fighter and Hive Scarred (IN_PROGRESS):** source fragments removed and wide-stance trials run in Godot. Remaining sleeve and shoulder deformation prevents staging.
 
 - **Acid Psychic (DONE for portable staging and encounter selection):** PSI clip verified in Godot, with casting hand height still open for artistic refinement.
+
+- **Hulk and Sewer Veil (IN_PROGRESS):** Sewer Veil staged and routed as grunt. Hulk needs a forearm weighting pass.

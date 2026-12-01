@@ -21,6 +21,7 @@ ANIMATED_ACTOR_IDS = (
     "enemy_mutant_03_acid_psychic",
     "enemy_mutant_04_four_arm_brawler",
     "enemy_mutant_05_irradiated_medic",
+    "enemy_mutant_07_sewer_veil",
     "enemy_mutant_08_crystal_growth",
     "enemy_mutant_09_toxin_carrier",
     "enemy_mutant_10_bone_blade",
