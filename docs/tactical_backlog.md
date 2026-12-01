@@ -2655,3 +2655,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — New adjacent-unit feedback uses nearby free screen positions. Highly crowded multi-target captures remain open.
 
 - DONE — Captured three simultaneous grenade impacts at two zoom levels with distinct damage labels. Larger clusters and corner crowding remain open.
+
+- DONE — Current native catalogue loads 122 map IDs and 233 exact actors. Old Windows stage is stale for 231 actor GLBs, six map GLBs and five Godot scripts. Artistic review and final delivery remain open.
