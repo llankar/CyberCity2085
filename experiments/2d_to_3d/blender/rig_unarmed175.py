@@ -29,6 +29,7 @@ parser.add_argument("--neon-blade-fit", action="store_true", help="Recenter Neon
 parser.add_argument("--hooded-infiltrator-fit", action="store_true", help="Separate the Hooded Infiltrator's original blades")
 parser.add_argument("--trench-sniper-fit", action="store_true", help="Separate the Trench Sniper rifle after normalizing its facing")
 parser.add_argument("--rail-sniper-fit", action="store_true", help="Isolate the Rail Sniper rifle and preserve its aiming stance")
+parser.add_argument("--dreadlock-rifle-fit", action="store_true", help="Bind Dreadlock Rifle's forward weapon and stabilize the coat")
 parser.add_argument("--ronin-blade-fit", action="store_true", help="Separate the Ronin Duelist's original blade")
 parser.add_argument("--red-enforcer-fit", action="store_true", help="Fit the Red Enforcer's raised arm and sidearm")
 parser.add_argument("--twin-blade-fit", action="store_true", help="Separate the Twin Blade Adept's original blades")
@@ -103,17 +104,25 @@ if args.remove_psi_doctor_orb:
     print("UNARMED175_REMOVED_ORB_FACES", len(orb_faces), flush=True)
 rigid_prop = None
 offhand_prop = None
+rifle_coat_fit = args.trench_sniper_fit or args.dreadlock_rifle_fit
 prop_hand = "hand_r"
 if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         args.split_raider_banner, args.split_raider_shield, args.split_street_medic_tablet,
         args.redline_runner_fit, args.longcoat_gunner_fit, args.neon_blade_fit, args.trench_sniper_fit,
         args.magenta_pistol_fit, args.silver_pistol_fit, args.hooded_infiltrator_fit, args.rail_sniper_fit,
         args.ronin_blade_fit, args.heavy_breacher_fit, args.armored_vanguard_fit,
-        args.red_enforcer_fit, args.twin_blade_fit, args.drone_handler_fit)):
+        args.red_enforcer_fit, args.twin_blade_fit, args.drone_handler_fit, args.dreadlock_rifle_fit)):
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
-    if args.drone_handler_fit:
+    if args.dreadlock_rifle_fit:
+        prop_faces = {
+            face.index for face in body.data.polygons
+            if face.center.y < -.19 and .90 < face.center.z < 1.15
+        }
+        prop_name = "DreadlockRifle"
+        min_faces = 80
+    elif args.drone_handler_fit:
         prop_faces = {
             face.index for face in body.data.polygons
             if face.center.x < -.27 and 1.33 < face.center.z < 1.60
@@ -414,7 +423,7 @@ for vertex in body.data.vertices:
     z=vertex.co.z;limit=.20+.20*max(0,min(1,(1.35-z)/.5))
     if args.split_raider_rifle:
         limit = min(limit, 0.31)
-    sniper_coat = args.trench_sniper_fit and z < 1.00
+    sniper_coat = rifle_coat_fit and z < 1.00
     if not sniper_coat and (z>=1.35 or abs(vertex.co.x)>=limit):continue
     bad=[weight.group for weight in vertex.groups if weight.group in arm_groups and weight.weight>0]
     if not bad:continue
@@ -462,13 +471,13 @@ if args.fill_unweighted:
             continue
         candidates = segments
         x, y, z = vertex.co
-        if args.trench_sniper_fit and z < 1.00:
+        if rifle_coat_fit and z < 1.00:
             candidates = coat_segments
         coat_weight = 0.0
         if args.violet_coat_fit and 0.30 < z < 1.05 and y > 0.10:
             # Fade the rear hem's pelvis influence toward the body.
             coat_weight = min(1.0, (y - 0.10) / 0.08, (z - 0.30) / 0.08, (1.05 - z) / 0.12)
-        if (args.remove_psi_doctor_orb or args.trench_sniper_fit) and .56 < z < 1.18 and abs(x) < .35:
+        if (args.remove_psi_doctor_orb or rifle_coat_fit) and .56 < z < 1.18 and abs(x) < .35:
             # The coat panels and waist wrap should follow the hips.
             coat_weight = min(1.0, (z - .56) / .16, (1.18 - z) / .12, (.35 - abs(x)) / .08)
         if args.separate_leg_weights and z < 0.72:
@@ -570,7 +579,7 @@ for label, original in clip_sources:
                 rotation = rotation @ source_rest[bone.name].to_quaternion().inverted() @ rest.to_quaternion()
             location = source.pose.bones[bone.name].location
             plant_feet = (args.samurai_fit and label in ("Idle", "Shoot", "Melee", "Hit")) or (
-                (args.redline_runner_fit or args.longcoat_gunner_fit or args.trench_sniper_fit
+                (args.redline_runner_fit or args.longcoat_gunner_fit or rifle_coat_fit
                  or args.magenta_pistol_fit or args.silver_pistol_fit or args.rail_sniper_fit
                  or args.heavy_breacher_fit or args.armored_vanguard_fit or args.red_enforcer_fit
                  or args.drone_handler_fit) and label == "Shoot"
@@ -585,10 +594,11 @@ for label, original in clip_sources:
             ):
                 rotation = arm_rotation @ rest.to_quaternion()
                 location = Vector()
-            if args.trench_sniper_fit and label == "Shoot" and (
+            if rifle_coat_fit and label == "Shoot" and (
                 bone.name == "upperarm_r" or any(parent.name == "upperarm_r" for parent in bone.parent_recursive)
             ):
-                rotation = Quaternion((1, 0, 0), math.radians(-24 + 6 * recoil)) @ rest.to_quaternion()
+                aim = -54 if args.dreadlock_rifle_fit else -24
+                rotation = Quaternion((1, 0, 0), math.radians(aim + 6 * recoil)) @ rest.to_quaternion()
                 location = Vector()
             if args.rail_sniper_fit and label == "Shoot":
                 rotation = rest.to_quaternion()

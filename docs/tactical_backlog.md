@@ -2157,3 +2157,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Red Enforcer and Twin Blade Adept (DONE for portable staging):** original equipment bound to hands, with native walk, fire, melee and death checks. Sleeve and offhand clearance remain open.
 
 - **Drone Handler (DONE for portable staging):** original drone isolated and rigged to follow the torso. Independent drone motion remains an artistic follow-up.
+
+- **Dreadlock Rifle (IN_PROGRESS):** stable lower coat and firing stance verified, with stock and support hand still obscured. Keep the candidate in preproduction.
