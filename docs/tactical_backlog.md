@@ -2635,3 +2635,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Mixed native Warbot, Sniper and PSI enemy phase on Convoy Crossing. Wider role balance and movement review remain open.
 
 - DONE — Existing native cover poses resume after impact while Defend remains active. TODO — Add grounded cover poses to 16 playable variants still missing them.
+
+- IN_PROGRESS — 13 of 16 missing agent cover clips are active locally. Neon Blade, Psi Doctor and Street Medic need individual pose adjustments.
