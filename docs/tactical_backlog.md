@@ -2627,3 +2627,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Restored a continuous painted shell on the Drone Handler accessory. Movement review at default zoom remains open.
 
 - DONE — Promoted Heavy Breacher continuous body after skin smoothing and native Melee/Hit comparison. Additional action poses remain open.
+
+- DONE — Restored continuous body surfaces for legacy Raider Grunt, Elite, Heavy and Commander. Representative AI and other poses remain open.
