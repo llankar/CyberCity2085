@@ -6,7 +6,30 @@ from pathlib import Path
 import sys
 
 import bpy
-from mathutils import Euler, Matrix, Vector
+from mathutils import Euler, Matrix, Quaternion, Vector
+
+
+def raise_firing_grip(rig, track, scene, angle):
+    """Lift the launcher forearm in Shoot while preserving the original recoil."""
+    strip = track.strips[0]
+    forearm = rig.pose.bones["lowerarm_l"]
+    lift = Quaternion((1, 0, 0), radians(-angle))
+    poses = {}
+    for frame in range(round(strip.frame_start), round(strip.frame_end) + 1):
+        scene.frame_set(frame)
+        rotation = forearm.matrix.to_quaternion()
+        poses[frame] = forearm.rotation_quaternion.copy() @ rotation.inverted() @ lift @ rotation
+
+    animation = rig.animation_data
+    track.mute = True
+    animation.action = strip.action
+    animation.action_slot = strip.action_slot
+    action_offset = strip.action_frame_start - strip.frame_start
+    for frame, rotation in poses.items():
+        forearm.rotation_quaternion = rotation
+        forearm.keyframe_insert("rotation_quaternion", frame=frame + action_offset)
+    animation.action = None
+    track.mute = False
 
 
 def main():
@@ -18,6 +41,7 @@ def main():
                         help="Grip coordinates within the rotated mesh bounds, from 0 to 1.")
     parser.add_argument("--length", type=float, default=0.78)
     parser.add_argument("--triangles", type=int, default=6000)
+    parser.add_argument("--aim-lift", type=float, default=0.0, help="Firing forearm lift in degrees.")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     scene = bpy.context.scene
     rig = next(
@@ -52,6 +76,8 @@ def main():
 
     for track in tracks:
         track.mute = track.name != "Shoot"
+    if args.aim_lift:
+        raise_firing_grip(rig, tracks["Shoot"], scene, args.aim_lift)
     strip = tracks["Shoot"].strips[0]
     scene.frame_set(round((strip.frame_start + strip.frame_end) / 2))
     hand = rig.pose.bones["hand_l"]
