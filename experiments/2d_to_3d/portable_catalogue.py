@@ -19,6 +19,7 @@ ACTOR_EXPORTS = {
 ANIMATED_ACTOR_IDS = (
     "agent_diverse_08_holo_hacker",
     "agent_samurai",
+    "enemy_mutant_animal_01_sewer_boar", "enemy_mutant_animal_11_cyber_hyena",
     "robot_combat", "robot_support", "power_armor", "power_armor_heavy",
     "enemy_corp_37_power_armor_heavy", "enemy_corp_samurai_power_armor_heavy",
     "enemy_corp_37_power_armor_grunt", "enemy_corp_37_power_armor_elite",

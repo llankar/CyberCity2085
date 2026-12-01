@@ -53,7 +53,7 @@ def build_rig(body, fit):
     for vertex in body.data.vertices:
         x, y, z = vertex.co
         pair = "front" if y < 0 else "rear"
-        hip, knee, paw = fit[pair]
+        hip, knee, _ = fit[pair]
         weights = {"Body": 1.0}
         if y < -.31 and z > .18:
             head = min(1.0, (-y - .31) / .12)
@@ -132,6 +132,8 @@ def main():
             if node.type == "BSDF_PRINCIPLED":
                 node.inputs["Metallic"].default_value = .10
     rig, legs = build_rig(body, FITS[args.fit])
+    # Keep the low body legible at combat zoom. Only the rendered mesh grows.
+    rig.scale = (1.3,) * 3
     assert all(abs(sum(group.weight for group in vertex.groups) - 1) < 1e-5 for vertex in body.data.vertices)
     animate(rig, legs)
     for joint in rig.pose.bones:

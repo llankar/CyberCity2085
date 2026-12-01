@@ -2063,3 +2063,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Review the two exact mutant animals during native Godot movement, bite and fall.
 - [x] Capture the first two exact mutant animals as native enemies during Walk, Melee and Death.
 - [ ] Tune quadruped contrast and one-cell scale, then route the eligible exact art through mutant encounter generation.
+- [x] Stage Sewer Boar and Cyber Hyena at the reviewed scale in the portable exact-ID catalogue.
