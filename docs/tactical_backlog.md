@@ -2177,3 +2177,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Starver grunt appearance rotation (DONE):** Crawler, Hospital Gown and Ash Burned now rotate in named Starver encounters. Installed package review remains open.
 
 - **Starver equipment lot (IN_PROGRESS):** Pack Leader staged. Hooded Knife still needs cloth cleanup and Riot Armor needs a clearer shield posture.
+
+- **Pack Leader encounter appearance (DONE):** assigned once to a non-giant heavy in named Starver contracts. Installed package review remains open.
