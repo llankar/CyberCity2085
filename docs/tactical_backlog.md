@@ -2423,3 +2423,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-MAP-ARTWORK-BATCH - Qualify texture compaction on additional representative maps.
 
 - [x] 3D-CURRENT-NATIVE-MAP-COVERAGE - Recheck all current local map IDs and native imports after texture changes.
+
+- [x] 3D-HEAVY-MAP-ARTWORK-BATCH - Qualify compact textures on the three largest current map GLBs.
