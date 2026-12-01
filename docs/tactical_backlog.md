@@ -2581,3 +2581,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — Five civilian rotorcraft repairs active locally with original animation pivots. Remaining rotorcraft and ground vehicles stay open.
 
 - IN_PROGRESS — Four military rotorcraft repairs active locally. Continue other articulated aircraft and ground vehicles.
+
+- DONE — Local Air Taxi hull and four rotor surfaces repaired with the texture matching the replacement UVs. Other individually authored rotorcraft still need their cut settings recovered.
