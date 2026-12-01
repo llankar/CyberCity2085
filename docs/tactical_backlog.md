@@ -2563,3 +2563,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Local surface repairs cover the four generic mutants, twenty numbered humanoids and twenty numbered animals. Native AI encounters and unobstructed gait review remain open.
 
 - IN_PROGRESS — Agent surface repair. Ten more bodies are active after native melee, PSI and medical pose review. Heavy Breacher is held for shoulder deformation review.
+
+- IN_PROGRESS — Heavy Breacher closed-source refit. Facing and weapon separation remove the visible shoulder arc in the sampled native pose. Remaining deformation exceeds the live asset under the pose audit; candidate held.
