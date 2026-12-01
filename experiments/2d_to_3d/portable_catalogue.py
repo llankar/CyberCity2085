@@ -18,6 +18,7 @@ ACTOR_EXPORTS = {
 }
 ANIMATED_ACTOR_IDS = (
     "enemy_mutant_02_spine_stalker",
+    "enemy_mutant_04_four_arm_brawler",
     "enemy_mutant_05_irradiated_medic",
     "enemy_mutant_08_crystal_growth",
     "enemy_mutant_09_toxin_carrier",

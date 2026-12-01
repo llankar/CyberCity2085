@@ -525,7 +525,7 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 			"enemy_mutant_02_spine_stalker", "enemy_mutant_05_irradiated_medic",
 			"enemy_mutant_09_toxin_carrier", "enemy_mutant_14_crawler", "enemy_mutant_17_glowing_vein",
 		],
-		"heavy": ["enemy_mutant_08_crystal_growth", "enemy_mutant_11_cyber_graft"],
+		"heavy": ["enemy_mutant_04_four_arm_brawler", "enemy_mutant_08_crystal_growth", "enemy_mutant_11_cyber_graft"],
 		"elite": ["enemy_mutant_12_plague_monk", "enemy_mutant_18_blind_sonar"],
 		"commander": ["enemy_mutant_15_horned_warlord"],
 	}

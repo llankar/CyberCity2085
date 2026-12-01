@@ -13,6 +13,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--source", type=Path, default=LAB / "generated/phase2/paint175/rook_unarmed/painted_material.glb")
 parser.add_argument("--output", type=Path, default=LAB / "generated/phase2/rig175")
 parser.add_argument("--fill-unweighted", action="store_true", help="Trial nearest-joint weights for open meshes")
+parser.add_argument("--four-arm-brawler-fit", action="store_true", help="Rig the Brawler's raised second arm pair")
 parser.add_argument("--source-yaw", type=float, default=0.0, help="Rotate the imported source around Blender Z before fitting")
 parser.add_argument("--separate-leg-weights", action="store_true", help="Keep provisional leg weights on the corresponding side below the hips")
 parser.add_argument("--violet-coat-fit", action="store_true", help="Anchor the Violet Fixer coat tail to the pelvis")
@@ -79,6 +80,16 @@ bm=bmesh.new();bm.from_mesh(body.data)
 bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=1e-6)
 bm.to_mesh(body.data);bm.free();body.data.update()
 print('UNARMED175_WELDED',paint_vertices,len(body.data.vertices),flush=True)
+if args.four_arm_brawler_fit:
+    sys.path.insert(0, str(Path(__file__).parent))
+    from articulate_cargo_hauler import keep_faces
+
+    fragments = {
+        face.index for face in body.data.polygons
+        if face.center.x < -.52 and .73 < face.center.z < 1.07
+    }
+    keep_faces(body.data, lambda index: index not in fragments)
+    body.data.transform(Matrix.Translation(Vector((-.12, -.16, 0))))
 if args.remove_psi_doctor_orb:
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
@@ -446,6 +457,23 @@ if (args.redline_runner_fit or args.longcoat_gunner_fit or args.silver_pistol_fi
         bone.use_connect = False
         bone.head = head
         bone.tail = tail
+if args.four_arm_brawler_fit:
+    edits = target.data.edit_bones
+    for side, sign in (("l", 1), ("r", -1)):
+        shoulder = Vector((sign * .20, .04, 1.44))
+        elbow = Vector((sign * .41, .02, 1.41))
+        wrist = Vector((sign * .40, -.06, 1.64))
+        tip = Vector((sign * .32, -.08, 1.78))
+        parent = edits["spine_03"]
+        for name, head, tail in (
+            ("upperarm_extra", shoulder, elbow),
+            ("lowerarm_extra", elbow, wrist),
+            ("hand_extra", wrist, tip),
+        ):
+            joint = edits.new(f"{name}_{side}")
+            joint.head, joint.tail = head, tail
+            joint.parent = parent
+            parent = joint
 bpy.ops.object.mode_set(mode='OBJECT')
 for bone in target.data.bones:
     if bone.name=='root' or bone.name.startswith('ik_'):bone.use_deform=False
@@ -610,12 +638,20 @@ for label, original in clip_sources:
             arm_rotation = Quaternion((1, 0, 0), math.radians(aim - 9 * recoil))
         for bone in order:
             rest=bone.bone.matrix_local
-            rotation = source.pose.bones[bone.name].matrix.to_quaternion()
-            if args.samurai_fit:
+            authored_bone = source.pose.bones.get(bone.name)
+            if authored_bone is None:
+                # The upper arms brace while walking and swing forward during the attack.
+                wave = math.sin(math.tau * progress) * (1 if bone.name.endswith("_l") else -1)
+                angle = -44 * swing if label == "Melee" else (12 * wave if label == "Walk" else 3 * wave)
+                rotation = Quaternion((1, 0, 0), math.radians(angle)) @ rest.to_quaternion()
+                location = Vector()
+            else:
+                rotation = authored_bone.matrix.to_quaternion()
+                location = authored_bone.location
+            if args.samurai_fit and authored_bone is not None:
                 # Apply the authored motion relative to its rest pose so the
                 # reconstructed wide stance is not collapsed into the UAL bind.
                 rotation = rotation @ source_rest[bone.name].to_quaternion().inverted() @ rest.to_quaternion()
-            location = source.pose.bones[bone.name].location
             plant_feet = (args.samurai_fit and label in ("Idle", "Shoot", "Melee", "Hit")) or (
                 (args.redline_runner_fit or args.longcoat_gunner_fit or rifle_coat_fit
                  or args.magenta_pistol_fit or args.silver_pistol_fit or args.rail_sniper_fit
