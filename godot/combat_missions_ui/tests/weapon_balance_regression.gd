@@ -22,11 +22,20 @@ func run() -> void:
 	var live=load("res://scenes/combat_mission_ui.tscn").instantiate()
 	live.handoff_path="user://weapon-balance-fixture.json"
 	var file:=FileAccess.open(live.handoff_path,FileAccess.WRITE)
-	file.store_string(JSON.stringify({"audio":{"enabled":false},"mission":{"objective_type":"hack","risk_level":1},"squad":[{"name":"QA","role":"samurai","hp":24,"max_hp":24,"aim":100}],"support_assets":[{"name":"QA Armor","asset_type":"power_armor","hp":40},{"name":"QA Robot","asset_type":"combat_robot","hp":36}]}));file.close()
+	file.store_string(JSON.stringify({"audio":{"enabled":false},"mission":{"objective_type":"hack","risk_level":1},"squad":[{"name":"QA","role":"samurai","hp":24,"max_hp":24,"aim":100}],"support_assets":[{"name":"QA Armor","asset_type":"power_armor","hp":40,"aim":3},{"name":"QA Robot","asset_type":"combat_robot","hp":36}]}));file.close()
 	root.add_child(live);await process_frame;await process_frame
 	assert(live.player_units.size()==3,"both support entity families retain default actions when a handoff omits them")
 	assert(live.player_units[1].available_actions==["Move","Defend","Rifle Burst","Servo Punch","Overwatch"])
 	assert(live.player_units[2].available_actions==["Move","Defend","Missile Salvo"])
+	assert(live.player_units[1].aim == 3 and live.player_units[2].aim == 5,
+		"Use the chassis accuracy supplied by the bridge and keep the legacy fallback")
+	var armor: Dictionary = live.player_units[1]
+	var target := {"position": armor.position + Vector2i(1, 0), "defense": 6}
+	var old_armor := armor.duplicate()
+	old_armor.aim = 5
+	assert(is_equal_approx(
+		live._player_hit_chance(old_armor, target, "FIRE", "Rifle Burst") -
+		live._player_hit_chance(armor, target, "FIRE", "Rifle Burst"), 4.0))
 	var selection_state:=JSON.stringify(live.player_units)
 	live._on_unit_clicked(1,false);assert(live.active_player_index==1,"power armor selects through the combat controller")
 	live._on_unit_clicked(2,false);assert(live.active_player_index==2,"robot selects through the combat controller")

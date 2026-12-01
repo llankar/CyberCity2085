@@ -244,6 +244,7 @@ def _asset_payload(asset, deployment_bonuses: dict[str, int]) -> dict[str, Any]:
         "hp": stats.hp,
         "max_hp": stats.max_hp,
         "defense": stats.defense + deployment_bonuses.get("defense", 0),
+        "aim": stats.agi,
         "initiative": 14 + stats.agi + deployment_bonuses.get("initiative", 0),
         "action_points": int(getattr(asset, "action_points", 2)),
         "actions": list(asset.combat_actions),

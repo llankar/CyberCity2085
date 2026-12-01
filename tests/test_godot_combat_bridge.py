@@ -247,6 +247,7 @@ class GodotCombatBridgeTest(unittest.TestCase):
         self.assertEqual(payload["support_assets"][0]["id"], "drone")
         self.assertEqual(payload["support_assets"][0]["asset_type"], "combat_robot")
         self.assertEqual(payload["support_assets"][0]["role"], "robot")
+        self.assertEqual(payload["support_assets"][0]["aim"], robot.combat_stats().agi)
         self.assertGreater(payload["support_assets"][0]["hp"], 0)
         self.assertGreaterEqual(
             payload["support_assets"][0]["max_hp"],
