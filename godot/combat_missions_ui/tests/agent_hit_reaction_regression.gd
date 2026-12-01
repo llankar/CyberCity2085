@@ -5,10 +5,11 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	if args.size() != 2:
-		push_error("Expected actor catalogue directory and capture path")
+	if args.size() not in [2, 3]:
+		push_error("Expected actor catalogue directory, capture path and optional aid mode")
 		quit(1)
 		return
+	var aid := args.size() == 3 and args[2] == "aid"
 	var field = load("res://scripts/visual_battlefield.gd").new()
 	root.add_child(field)
 	field._actor_root = args[0]
@@ -35,10 +36,11 @@ func run() -> void:
 		var id := file.get_basename()
 		var actor: Node3D = field._instantiate_actor_model("", id)
 		assert(actor != null)
-		actor.position = Vector3((count % 4 - 1.5) * 2.2, 0, (floori(count / 4.0) - 1.5) * 2.2)
+		var columns := 5 if aid else 4
+		actor.position = Vector3((count % columns - (columns - 1) * 0.5) * 2.2, 0, (floori(float(count) / columns) - 1.5) * 2.2)
 		var animation := actor.get_meta("animation_player") as AnimationPlayer
-		field._update_actor_clip(actor, "hit", true)
-		assert(animation.current_animation == "Hit", id)
+		field._update_actor_clip(actor, "heal" if aid else "hit", true)
+		assert(animation.current_animation == ("MedicalAid" if aid else "Hit"), id)
 		var skeleton := actor.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 		var chest := skeleton.find_bone("spine_03")
 		var foot := skeleton.find_bone("foot_l")
@@ -46,12 +48,12 @@ func run() -> void:
 		animation.seek(0.0, true)
 		var rest_chest := skeleton.get_bone_pose_rotation(chest)
 		var rest_foot := skeleton.get_bone_global_pose(foot)
-		animation.seek(0.10, true)
+		animation.seek(0.33 if aid else 0.10, true)
 		assert(not skeleton.get_bone_pose_rotation(chest).is_equal_approx(rest_chest), id)
 		assert(skeleton.get_bone_global_pose(foot).is_equal_approx(rest_foot), id)
 		animation.pause()
 		count += 1
-		print("AGENT_HIT_PASS ", id)
+		print("AGENT_AID_PASS " if aid else "AGENT_HIT_PASS ", id)
 	assert(count > 0)
 	await RenderingServer.frame_post_draw
 	assert(viewport.get_texture().get_image().save_png(args[1]) == OK)
