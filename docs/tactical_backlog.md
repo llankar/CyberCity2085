@@ -2036,3 +2036,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Stage exact Drone Command Halftrack with two rotating scanner dishes and capture native Idle presentation.
 - [x] Route six ground vehicle models to exterior military encounters and verify that vehicle gameplay data is preserved.
 - [x] Clean and stage the exact Mine Clearer, with a working roof scanner in Godot.
+- [x] Route Mine Clearer to the exterior Wrecked Highway map and verify its generated encounter.

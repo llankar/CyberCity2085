@@ -46,6 +46,7 @@ const STORY_HEAVY_ROBOT_ART := {
 	"sm_act5_expose": {"corp_37_robot": "enemy_giant_robot_01_assault_mech"},
 }
 const GROUND_VEHICLE_ART := {
+	"wasteland_outdoor_08_wrecked_highway": ["vehicle_terrestrial_military_08_mine_clearer", "vehicle_terrestrial_military_02_missile_truck"],
 	"industrial": ["vehicle_terrestrial_military_04_riot_crawler", "vehicle_terrestrial_military_05_railgun_destroyer"],
 	"wasteland": ["vehicle_terrestrial_military_09_anti_air_truck", "vehicle_terrestrial_military_02_missile_truck"],
 	"ruins": ["vehicle_terrestrial_military_07_drone_command_halftrack", "vehicle_terrestrial_military_10_shield_generator_carrier"],
@@ -114,6 +115,7 @@ func analyze_briefing(mission: Dictionary, map: Dictionary) -> Dictionary:
 
 	return {
 		"location": location,
+		"map_id":   str(map.get("path", map.get("key", ""))).get_file().get_basename().to_lower(),
 		"theme":    theme,
 		"category": theme_category(theme),
 		"risk":     risk,
@@ -470,7 +472,8 @@ func build_vehicles(analysis: Dictionary, giant_used: bool,
 	if becomes_giant:
 		enemy_veh["enemy_subtype"] = "heavy"
 	if _is_military_faction(theme):
-		var art: Array = GROUND_VEHICLE_ART.get(analysis.get("location", ""), [])
+		var art: Array = GROUND_VEHICLE_ART.get(analysis.get("map_id", ""),
+			GROUND_VEHICLE_ART.get(analysis.get("location", ""), []))
 		if not art.is_empty():
 			enemy_veh["visual_asset"] = art[int(becomes_giant)]
 
