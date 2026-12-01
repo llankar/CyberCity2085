@@ -2575,3 +2575,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Generic Commander local mesh repaired. Duplicate source blade masked while the separate weapon and original clips are retained.
 
 - DONE — Local topology repair for all twenty static aerial wrecks. Articulated vehicles and on-map wreck lighting are open.
+
+- IN_PROGRESS — Intact vehicle surfaces. Four thruster airframes repaired. Hulls with separate wheels, rotors or turrets remain open.
