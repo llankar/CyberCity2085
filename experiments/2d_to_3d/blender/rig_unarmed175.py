@@ -20,6 +20,7 @@ parser.add_argument("--samurai-fit", action="store_true", help="Fit joints to th
 parser.add_argument("--split-raider-rifle", action="store_true", help="Separate the rifle of the cleaned Raider Heavy source")
 parser.add_argument("--split-duelist-blade", action="store_true", help="Separate the exact Mohawk Duelist blade before binding")
 parser.add_argument("--split-nailgun", action="store_true", help="Bind the Nailgunner's original tool to its left hand")
+parser.add_argument("--split-raider-banner", action="store_true", help="Separate and bind the Banner Carrier's original standard")
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 bpy.ops.wm.read_factory_settings(use_empty=True)
 with bpy.data.libraries.load(str(LAB/'sources/quaternius_ual_standard/animation_library.blend'), link=False) as (_, loaded):
@@ -56,11 +57,20 @@ bm.to_mesh(body.data);bm.free();body.data.update()
 print('UNARMED175_WELDED',paint_vertices,len(body.data.vertices),flush=True)
 rigid_prop = None
 prop_hand = "hand_r"
-if args.split_raider_rifle or args.split_duelist_blade or args.split_nailgun:
+if args.split_raider_rifle or args.split_duelist_blade or args.split_nailgun or args.split_raider_banner:
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
-    if args.split_nailgun:
+    if args.split_raider_banner:
+        prop_faces = {
+            face.index for face in body.data.polygons
+            if face.center.z > 1.51 or (
+                face.center.x < -.10 and face.center.y < -.09 and face.center.z > .60
+            )
+        }
+        prop_name = "RaiderStandard"
+        min_faces = 150
+    elif args.split_nailgun:
         prop_faces = {
             face.index for face in body.data.polygons
             if face.center.x > .25 and .84 < face.center.z < 1.03
@@ -84,6 +94,10 @@ if args.split_raider_rifle or args.split_duelist_blade or args.split_nailgun:
     if args.split_duelist_blade:
         # The long blade biases the imported bounds away from the torso.
         center = Matrix.Translation(Vector((-.39, 0, 0)))
+        body.data.transform(center)
+        prop_mesh.transform(center)
+    if args.split_raider_banner:
+        center = Matrix.Scale(1.8 / max(v.co.z for v in body.data.vertices), 4) @ Matrix.Translation(Vector((0, -.14, 0)))
         body.data.transform(center)
         prop_mesh.transform(center)
     rigid_prop = bpy.data.objects.new(prop_name, prop_mesh)

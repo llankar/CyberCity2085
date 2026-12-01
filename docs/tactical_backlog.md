@@ -2101,3 +2101,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Review the remaining eight numbered Raiders and export five more animated mesh trials.
 - [ ] Review the five new Raiders in Godot and isolate the Bike Scout, Shield Brawler and Banner Carrier accessories.
 - [x] Load and capture the five third-lot Raider prototypes during native Walk, Shoot, Melee and Death.
+- [x] Isolate the original Banner Carrier standard and export its separate hand-bound mesh.
