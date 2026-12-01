@@ -2129,3 +2129,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Street Medic tablet (DONE for portable staging):** original grip retained with rigid hand weighting. Redline Runner arm fit remains open.
 
 - **Redline Runner arm (DONE for portable staging):** measured joint fit and rigid sidearm barrel verified in Godot. Refining the firing stance remains open.
+
+- **First four numbered agent variants (IN_PROGRESS):** textured seven-clip trials and front/profile mesh measurements ready. Refine weapon separation and shoulder pose before Godot review.
