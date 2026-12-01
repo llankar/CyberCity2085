@@ -18,12 +18,20 @@ func run() -> void:
 	assert(scene._action_type("Mind Spike")=="PSI" and scene._action_range("Mind Spike")>=10)
 	assert(scene._action_damage("Mind Spike")>0 and scene._action_ap_cost("Mind Spike")==1)
 	assert(scene._action_ap_cost("Rifle Burst")==1 and scene._action_ap_cost("Plasma Burst")==2)
+	var recon := {"aim": 5}
+	var hostile := {"defense": 5}
+	assert(scene._action_range("Sensor Lock") < scene._action_range("EMP Pulse"))
+	assert(scene._action_damage("Sensor Lock") < scene._action_damage("EMP Pulse"))
+	assert(scene._action_ap_cost("Sensor Lock") == scene._action_ap_cost("EMP Pulse"))
 	scene.free()
 	var live=load("res://scenes/combat_mission_ui.tscn").instantiate()
 	live.handoff_path="user://weapon-balance-fixture.json"
 	var file:=FileAccess.open(live.handoff_path,FileAccess.WRITE)
 	file.store_string(JSON.stringify({"audio":{"enabled":false},"mission":{"objective_type":"hack","risk_level":1},"squad":[{"name":"QA","role":"samurai","hp":24,"max_hp":24,"aim":100}],"support_assets":[{"name":"QA Armor","asset_type":"power_armor","hp":40,"aim":3},{"name":"QA Robot","asset_type":"combat_robot","hp":36}]}));file.close()
 	root.add_child(live);await process_frame;await process_frame
+	assert(is_equal_approx(
+		live._player_hit_chance(recon, hostile, "FIRE", "Sensor Lock") -
+		live._player_hit_chance(recon, hostile, "FIRE", "EMP Pulse"), 20.0))
 	assert(live.player_units.size()==3,"both support entity families retain default actions when a handoff omits them")
 	assert(live.player_units[1].available_actions==["Move","Defend","Rifle Burst","Servo Punch","Overwatch"])
 	assert(live.player_units[2].available_actions==["Move","Defend","Missile Salvo"])
