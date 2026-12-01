@@ -286,3 +286,17 @@ def test_shared_portable_map_files_preserve_source_geometry():
                 original.pop(metadata, None)
                 duplicate.pop(metadata, None)
                 assert original == duplicate, alias
+
+def test_drone_carrier_rotor_joints_are_animated():
+    from glb_document import Glb
+    from portable_catalogue import LAB, portable_actor_exports
+
+    if not (LAB / "current-catalogue/actors_3d/individual").is_dir():
+        pytest.skip("Experimental actor catalogue is not installed")
+    model = Glb(portable_actor_exports()["individual/enemy_giant_robot_07_drone_carrier.glb"]).doc
+    rotors = {i for i, node in enumerate(model["nodes"]) if node.get("name", "").startswith("CarrierRotor_")}
+    assert len(rotors) == 4
+    for clip in model["animations"]:
+        animated = {channel["target"]["node"] for channel in clip["channels"]
+                    if channel["target"]["path"] == "rotation"}
+        assert rotors <= animated, clip["name"]
