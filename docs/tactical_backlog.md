@@ -2057,3 +2057,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Fit compatible hand-held weapons for Violet Fixer and Yellow Strike and check their aim silhouette without movement highlights.
 - [x] Reuse the Holo Hacker pistol rigging workflow on Fixer and Strike and verify the drawn prop switches in the native action clips.
 - [x] Verify uninterrupted native Shoot-to-Idle playback and inspect a side-facing firing sequence for the two staged agents.
+- [x] Review the exact Sewer Boar, Two-Head Hound, Cyber Hyena and Bone Panther textured meshes in profile and isometric views.
+- [ ] Fit a reusable organic quadruped gait with joint positions tuned to the Sewer Boar and Cyber Hyena.
