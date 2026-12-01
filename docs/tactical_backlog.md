@@ -2107,3 +2107,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Separate the Shield Brawler's original shield and fit it to the left-hand grip.
 - [x] Compare exact Shield Brawler and Banner Carrier during native walk, cover, melee and death.
 - [x] Remove detached body fragments from Shield Brawler and Banner Carrier while preserving rigid accessories.
+- [x] Load and stage the cleaned exact Shield Brawler and Banner Carrier in the portable catalogue.
