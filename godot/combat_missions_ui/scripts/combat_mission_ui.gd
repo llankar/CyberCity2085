@@ -1660,7 +1660,12 @@ func _apply_missile_salvo(center_cell: Vector2i) -> void:
 			actions.erase("VTOL Heavy Strike")
 			unit["available_actions"] = actions
 	if visual_mode:
-		_visual_fx.burst("explosion", Vector2.ZERO, _battlefield.cell_to_world(center_cell))
+		var target_position: Vector2 = _battlefield.cell_to_world(center_cell)
+		if action == "Missile Salvo":
+			var launcher = _unit_tokens.get("p%d" % active_player_index)
+			if is_instance_valid(launcher):
+				launcher.play_action("fire", target_position)
+		_visual_fx.burst("explosion", Vector2.ZERO, target_position)
 	var base_dmg   := _action_damage(action)
 	var aoe_radius := int((_ACTION_DEFS.get(action, {}) as Dictionary).get("aoe_radius", 2))
 	var confirmed_hits := 0

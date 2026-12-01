@@ -2663,3 +2663,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Rook and Longshot have native treatment animations verified on real actions. Remaining loadout-enabled agent clips are open.
 
 - DONE — All 27 human catalogue IDs now include a treatment animation, with 17 new variants reviewed in Godot.
+
+- DONE — Combat Robot now animates the Missile Salvo rather than remaining idle. Dedicated launcher motion remains open.
