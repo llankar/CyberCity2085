@@ -3166,7 +3166,6 @@ func _configure_visual_hud() -> void:
 	_hud.supported_actions = _ACTION_DEFS.keys()
 	_hud.action_tooltips = {
 		"First Aid": "1 AP. Restore up to 2 HP and stop bleeding on yourself or an adjacent ally.",
-		"Sensor Lock": "A shorter-range shot with +%d percentage points to hit." % _ACTION_DEFS["Sensor Lock"]["hit_bonus"],
 		"Defend": "%d AP ? Gain 3 defense until the next player turn or until you move." % _action_ap_cost("Defend"),
 		"Overwatch": "%d AP · Fire once if a moving hostile ends its move in sight and weapon range." % _action_ap_cost("Overwatch"),
 		"Psi Focus": "%d AP · Relieve up to %d stress per living, standing squad member." % [
@@ -3177,6 +3176,19 @@ func _configure_visual_hud() -> void:
 		if definition["type"] == "HEAL":
 			_hud.action_tooltips[action] = "%d AP · Restore up to %d HP to this agent." % [
 				_action_ap_cost(action), definition["heal"]]
+		elif definition["type"] in ["FIRE", "FIRE_AOE", "MELEE", "PSI"]:
+			var range_text := "%d tiles" % _action_range(action)
+			if action == "VTOL Heavy Strike":
+				range_text = "battlefield-wide"
+			var tooltip := "%d AP · Range: %s · Base damage: %d" % [
+				_action_ap_cost(action), range_text, _action_damage(action)]
+			if definition["type"] == "MELEE":
+				tooltip += " · Adds melee power / 3"
+			if definition.has("aoe_radius"):
+				tooltip += " · Radius: %d tiles" % definition["aoe_radius"]
+			if definition.has("hit_bonus"):
+				tooltip += " · +%d percentage points to hit" % definition["hit_bonus"]
+			_hud.action_tooltips[action] = tooltip
 	if not _hud.has_signal("quality_changed"): return
 	_hud.mission_title = str(_mission_data().get("title", "TACTICAL INSERTION"))
 	_hud.objective_text = str(_mission_data().get("objective_text", "Complete the objective"))

@@ -29,6 +29,9 @@ func run() -> void:
 	var file:=FileAccess.open(live.handoff_path,FileAccess.WRITE)
 	file.store_string(JSON.stringify({"audio":{"enabled":false},"mission":{"objective_type":"hack","risk_level":1},"squad":[{"name":"QA","role":"samurai","hp":24,"max_hp":24,"aim":100}],"support_assets":[{"name":"QA Armor","asset_type":"power_armor","hp":40,"aim":3},{"name":"QA Robot","asset_type":"combat_robot","hp":36}]}));file.close()
 	root.add_child(live);await process_frame;await process_frame
+	assert(live._hud.action_tooltips["Plasma Burst"] == "2 AP · Range: 18 tiles · Base damage: 9")
+	assert(live._hud.action_tooltips["Katana Slash"].ends_with("Adds melee power / 3"))
+	assert(live._hud.action_tooltips["Sensor Lock"].ends_with("+20 percentage points to hit"))
 	assert(is_equal_approx(
 		live._player_hit_chance(recon, hostile, "FIRE", "Sensor Lock") -
 		live._player_hit_chance(recon, hostile, "FIRE", "EMP Pulse"), 20.0))
