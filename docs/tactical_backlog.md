@@ -2016,3 +2016,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Route Flame Unit to industrial heavy giants and Railgun Sniper to bunker elite giants.
 - [x] Capture Railgun Sniper and Flame Unit together in the combat HUD.
 - [x] Stage exact Samurai Warbot and Blade Hunter models with native action dispatch.
+- [x] Route Samurai Warbot to lab heavy giants and Blade Hunter to ruins elite giants, and sample their melee poses in the HUD.

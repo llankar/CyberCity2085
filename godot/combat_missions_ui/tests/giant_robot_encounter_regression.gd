@@ -24,6 +24,16 @@ func run() -> void:
 		"elite": "enemy_giant_robot_05_railgun_sniper",
 		"commander": "enemy_giant_robot_20_command_titan",
 	}, "wasteland_bunker")
+	check_environment("city", {
+		"heavy": "enemy_giant_robot_11_samurai_warbot",
+		"elite": "enemy_giant_robot_16_twin_cannon",
+		"commander": "enemy_giant_robot_20_command_titan",
+	}, "city_interior_blacksite_lab")
+	check_environment("wasteland", {
+		"heavy": "enemy_giant_robot_03_missile_artillery",
+		"elite": "enemy_giant_robot_17_blade_hunter",
+		"commander": "enemy_giant_robot_20_command_titan",
+	}, "wasteland_outdoor_07_ashfield_ruins")
 	check_story_quadruped()
 	print("GIANT_ROBOT_ENCOUNTER_PASS")
 	quit()

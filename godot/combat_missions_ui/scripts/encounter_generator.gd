@@ -22,6 +22,8 @@ const URBAN_GIANT_ROBOT_ART := {
 const LOCATION_GIANT_ROBOT_ART := {
 	"industrial": {"heavy": "enemy_giant_robot_06_flame_unit"},
 	"bunker": {"elite": "enemy_giant_robot_05_railgun_sniper"},
+	"lab": {"heavy": "enemy_giant_robot_11_samurai_warbot"},
+	"ruins": {"elite": "enemy_giant_robot_17_blade_hunter"},
 }
 const STORY_HEAVY_ROBOT_ART := {
 	"sm_act4_archive": {"corp_samurai_robot": "enemy_giant_robot_02_quadruped_siege"},
