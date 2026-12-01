@@ -36,6 +36,8 @@ ANIMATED_ACTOR_IDS = (
     "enemy_starver_01_crawler",
     "enemy_starver_03_hospital_gown",
     "enemy_starver_04_ash_burned",
+    "enemy_starver_05_riot_armor",
+    "enemy_starver_11_sewer_wretch",
     "enemy_starver_06_pack_leader",
     "enemy_starver_07_gasmask",
     "enemy_starver_14_tech_worker",

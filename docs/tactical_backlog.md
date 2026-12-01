@@ -2281,3 +2281,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Refit Bone Sprinter with a skeleton measured for its elongated limbs.
 
 - [x] Stage and route Burned Welder, Ruined Priest and Cyber Junk as melee Starver grunts. Native action and rotation checks passed.
+
+- [x] Stage and route Riot Armor and Sewer Wretch with native action and seeded rotation checks.
+- [ ] Align Hooded Knife to the skinned glove and review Sewer Wretch crawl in motion.

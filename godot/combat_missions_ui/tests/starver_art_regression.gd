@@ -9,7 +9,7 @@ func _initialize() -> void:
 	var grunt_art := {}
 	var heavy_art := {}
 	var passed := true
-	for day in range(1, 13):
+	for day in range(1, 49):
 		mission["id"] = "starver_relay_d%d_s1" % day
 		seed(42)
 		var encounter: Dictionary = generator.generate(handoff, 40, 28)
@@ -26,12 +26,13 @@ func _initialize() -> void:
 				passed = passed and not unit.has("visual_asset")
 			unit.erase("visual_asset")
 		passed = passed and heavies == 1 and encounter == baseline
-	passed = passed and grunt_art.size() == 13 and grunt_art.has_all([
+	passed = passed and grunt_art.size() == 14 and grunt_art.has_all([
 		"enemy_starver_01_crawler",
 		"enemy_starver_03_hospital_gown",
 		"enemy_starver_04_ash_burned",
 		"enemy_starver_07_gasmask",
 		"enemy_starver_10_chained",
+		"enemy_starver_11_sewer_wretch",
 		"enemy_starver_12_pale_blind",
 		"enemy_starver_14_tech_worker",
 		"enemy_starver_13_burned_welder",
@@ -41,7 +42,8 @@ func _initialize() -> void:
 		"enemy_starver_17_split_jaw",
 		"enemy_starver_20_long_claw",
 	])
-	passed = passed and heavy_art.size() == 3 and heavy_art.has_all([
+	passed = passed and heavy_art.size() == 4 and heavy_art.has_all([
+		"enemy_starver_05_riot_armor",
 		"enemy_starver_06_pack_leader",
 		"enemy_starver_08_famine_bloater",
 		"enemy_starver_19_corpse_soldier",
@@ -65,4 +67,5 @@ func _initialize() -> void:
 	passed = passed and saw_giant_heavy
 	if not passed:
 		push_error("Starver art must rotate grunt and heavy models without changing the encounter")
+		print("Observed grunt appearances: ", grunt_art.keys(), "; heavy appearances: ", heavy_art.keys())
 	quit(0 if passed else 1)
