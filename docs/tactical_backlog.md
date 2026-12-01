@@ -2408,3 +2408,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-ACTOR-DEFAULT-ROUTING - Select individual native GLBs in the unmarked development catalogue.
 
 - [x] 3D-DEPLOYMENT-VTOL-SCALE - Scale and ground the exact native deployment VTOL.
+
+- [x] 3D-NATIVE-COMBAT-FRAME-PACING - Measure real Full HD frame intervals on three representative boards during a camera pan.
+- [ ] 3D-NATIVE-COMBAT-ACTION-PACING - Sample frame intervals during attacks and turn handoff.
