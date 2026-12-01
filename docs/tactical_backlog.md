@@ -2231,3 +2231,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Harpoon Gunner (DONE for portable staging and encounter selection):** launcher and firing pose verified. Remove the small remaining fragment near the barrel.
 
 - **Scrap Sniper and Flame Lancer (IN_PROGRESS):** Scrap Sniper staged and assigned to sniper, with aim height still open. Flame Lancer needs equipment separation.
+
+- [ ] Flame Lancer 3D: fit a complete separate launcher to the textured body. The Convoy Crossing trial dispatched all four sampled actions, but the recovered fragments do not read as a launcher in the firing pose.
