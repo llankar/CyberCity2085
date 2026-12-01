@@ -20,6 +20,18 @@ FITS = {
         "rear": ((.151, .22, .39), (.173, .16, .22), (.181, .29, .04)),
         "head": ((0, -.22, .45), (0, -.43, .34)),
     },
+    "hound": {
+        "front": ((.107, -.20, .36), (.126, -.20, .16), (.137, -.24, .04)),
+        "rear": ((.115, .20, .35), (.126, .18, .16), (.130, .30, .04)),
+        "head": ((.085, -.22, .45), (.113, -.44, .45)),
+        "twin_heads": True,
+    },
+    "panther": {
+        "front": ((.12, -.22, .37), (.14, -.25, .17), (.15, -.31, .035)),
+        "rear": ((.13, .15, .41), (.15, .14, .19), (.16, .23, .04)),
+        "head": ((0, -.26, .38), (0, -.44, .25)),
+        "tail": ((0, .24, .40), (-.12, .43, .52)),
+    },
 }
 
 
@@ -38,7 +50,14 @@ def build_rig(body, fit):
             joint.parent = armature.edit_bones[parent]
 
     bone("Body", (0, 0, .39), (0, 0, .67))
-    bone("Head", *fit["head"], "Body")
+    head, snout = fit["head"]
+    if fit.get("twin_heads"):
+        bone("Head.l", head, snout, "Body")
+        bone("Head.r", (-head[0], *head[1:]), (-snout[0], *snout[1:]), "Body")
+    else:
+        bone("Head", head, snout, "Body")
+    if "tail" in fit:
+        bone("Tail", *fit["tail"], "Body")
     legs = []
     for pair in ("front", "rear"):
         for side, sign in (("l", 1), ("r", -1)):
@@ -57,7 +76,11 @@ def build_rig(body, fit):
         weights = {"Body": 1.0}
         if y < -.31 and z > .18:
             head = min(1.0, (-y - .31) / .12)
-            weights = {"Body": 1.0 - head, "Head": head}
+            head_name = ("Head.l" if x > 0 else "Head.r") if fit.get("twin_heads") else "Head"
+            weights = {"Body": 1.0 - head, head_name: head}
+        elif "tail" in fit and y > .26 and z > .38:
+            tail = min(1.0, (y - .26) / .12, (z - .38) / .09)
+            weights = {"Body": 1.0 - tail, "Tail": tail}
         elif abs(x) > .035 and abs(y - knee[1]) < .2 and z < hip[2]:
             side = "l" if x > 0 else "r"
             name = f"{pair}.{side}"
@@ -74,6 +97,8 @@ def build_rig(body, fit):
 
 def animate(rig, legs):
     rig.animation_data_create()
+    heads = [joint for joint in rig.pose.bones if joint.name.startswith("Head")]
+    tail = rig.pose.bones.get("Tail")
     for label, length in (("Idle", 56), ("Walk", 30), ("Melee", 23), ("Hit", 16), ("Death", 33)):
         action = bpy.data.actions.new(label)
         rig.animation_data.action = action
@@ -83,10 +108,13 @@ def animate(rig, legs):
             for joint in rig.pose.bones:
                 joint.matrix_basis.identity()
                 joint.rotation_mode = "XYZ"
-            body, head = rig.pose.bones["Body"], rig.pose.bones["Head"]
+            body = rig.pose.bones["Body"]
+            head_angle = 0.0
+            if tail and label in ("Idle", "Walk"):
+                tail.rotation_euler.z = radians(10) * sin(phase * tau)
             if label == "Walk":
                 body.location.y = .022 * (1 - cos(phase * tau * 2))
-                head.rotation_euler.x = radians(4) * sin(phase * tau * 2)
+                head_angle = radians(4) * sin(phase * tau * 2)
                 for index, name in enumerate(legs):
                     cycle = phase * tau + (tau / 2 if index in (1, 2) else 0)
                     rig.pose.bones[name].rotation_euler.x = radians(17) * sin(cycle)
@@ -95,10 +123,12 @@ def animate(rig, legs):
                 fall = phase * phase * (3 - 2 * phase)
                 body.location.y = -.21 * fall
                 body.rotation_euler.z = radians(74) * fall
-                head.rotation_euler.x = radians(18) * fall
+                head_angle = radians(18) * fall
             else:
-                head.rotation_euler.x = radians({"Idle": 3, "Hit": 17, "Melee": -23}[label]) * pulse
+                head_angle = radians({"Idle": 3, "Hit": 17, "Melee": -23}[label]) * pulse
                 body.location.z = -.13 * pulse ** 4 if label == "Melee" else 0.0
+            for index, head in enumerate(heads):
+                head.rotation_euler.x = head_angle * (1.0 - index * .22)
             for joint in rig.pose.bones:
                 joint.keyframe_insert("rotation_euler", frame=frame)
                 joint.keyframe_insert("location", frame=frame)

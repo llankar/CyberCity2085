@@ -2068,3 +2068,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Verify generated mutant animal pack AI in an isolated fight before selecting campaign assignments.
 - [x] Run a complete isolated generated Boar move-and-bite action with real AP and HP assertions.
 - [x] Assign the mutant animals to the Collapsed Overpass contract with a matching briefing, Godot theme and fallback sprites.
+- [x] Rig, capture and stage the exact Two-Head Hound and Bone Panther.
