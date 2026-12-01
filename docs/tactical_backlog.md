@@ -2567,3 +2567,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — Heavy Breacher closed-source refit. Facing and weapon separation remove the visible shoulder arc in the sampled native pose. Remaining deformation exceeds the live asset under the pose audit; candidate held.
 
 - IN_PROGRESS — Agent surface repair. Five more specialist bodies are active after native review. Heavy Breacher remains held for weight correction.
+
+- IN_PROGRESS — Generic enemy surfaces. Elite, Grunt and Heavy active locally. Commander candidate held for garment weight review.
