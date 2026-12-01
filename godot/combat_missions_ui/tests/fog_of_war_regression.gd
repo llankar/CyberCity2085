@@ -198,6 +198,8 @@ func run() -> void:
 	mission._unit_tokens["e0"] = approach_shooter
 	mission._unit_tokens["p0"] = approach_recipient
 	mission.enemy_units[0]["enemy_theme"] = "corp_samurai_robot"
+	var shooter_cell: Vector2i = mission.enemy_units[0].position
+	mission._player_visible_cells[shooter_cell] = true
 	var approach_outcomes: Dictionary = {}
 	for attempt in range(32):
 		mission.player_units[0].hp = 20
@@ -213,6 +215,14 @@ func run() -> void:
 		if approach_outcomes.size() == 2:
 			break
 	assert(approach_outcomes.size() == 2, "Hit and miss both wait for the firing position")
+	mission._player_visible_cells.erase(shooter_cell)
+	approach_shooter.aimed_at = Vector2.INF
+	approach_recipient.hit_feedback.clear()
+	mission.player_units[0].hp = 20
+	mission._enemy_attack(0, 0, "grunt")
+	approach_shooter.pending.call()
+	assert(approach_shooter.aimed_at == Vector2.INF, "Hidden fire must not draw a line from the shooter")
+	assert(approach_recipient.hit_feedback.size() == 1, "The target still receives hit or miss feedback")
 	mission._unit_tokens.erase("e0")
 	mission._unit_tokens.erase("p0")
 	mission.player_units[0].hp = 20

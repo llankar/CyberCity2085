@@ -2555,8 +2555,10 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 	if melee:
 		enemy_audio = "melee"
 	var present_attack := func(hit: bool, amount: int, lethal: bool):
-		var present := func(animate_feedback: bool):
-			var impact_delay := _visual_attack(ekey, pkey, attack_type, "", aim_point)
+		var present := func(source_visible: bool, animate_feedback: bool):
+			var impact_delay := 0.0
+			if source_visible:
+				impact_delay = _visual_attack(ekey, pkey, attack_type, "", aim_point)
 			if turn_side == "enemy" and animate_feedback:
 				var beat := impact_delay + VisualFX.BALLISTIC_TRAIL_TIME - VisualFX.BALLISTIC_TRAVEL_TIME \
 					if attack_type == "FIRE" else ENEMY_FEEDBACK_BEAT
@@ -2574,7 +2576,12 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 			else:
 				impact.call()
 		var after_move := func():
-			var animate_feedback := visual_mode and _is_enemy_visible_to_player(enemy_index) \
+			var source_visible := _is_enemy_visible_to_player(enemy_index)
+			if aim_point != Vector2.INF and turn_side == "player":
+				# Reaction fire can occur before the movement's fog refresh.
+				source_visible = player_units.any(func(observer: Dictionary):
+					return _unit_can_see(observer, enemy))
+			var animate_feedback := visual_mode and source_visible \
 					and is_instance_valid(_unit_tokens.get(ekey)) and is_instance_valid(_unit_tokens.get(pkey)) \
 					and not bool(handoff.get("accessibility", {}).get("reduced_motion", false))
 			if turn_side == "enemy" and attack_type == "FIRE" and animate_feedback and is_inside_tree():
@@ -2583,9 +2590,9 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 				if delay > 0.0:
 					# Keep the phase open while the queued shot is waiting to start.
 					_enemy_feedback_until = maxf(_enemy_feedback_until, elapsed_time + delay + VisualFX.BALLISTIC_TRAIL_TIME)
-					create_tween().tween_callback(present.bind(animate_feedback)).set_delay(delay)
+					create_tween().tween_callback(present.bind(source_visible, animate_feedback)).set_delay(delay)
 					return
-			present.call(animate_feedback)
+			present.call(source_visible, animate_feedback)
 		var token = _unit_tokens.get(ekey)
 		if is_instance_valid(token) and token.has_method("after_move"):
 			token.after_move(after_move)

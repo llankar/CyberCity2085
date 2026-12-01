@@ -2469,3 +2469,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-MIXED-HEAVY-PHASE - Separate simultaneous visible enemy fire and impact feedback with bounded pacing.
 
 - [x] TACTICAL-DENSE-ENEMY-PHASE - Verify ranged presentation cap and reduced-motion behavior with six visible shooters.
+
+- [x] TACTICAL-HIDDEN-FIRE-FEEDBACK - Preserve target feedback while hiding a fogged firing origin.
