@@ -2081,3 +2081,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Rig and export Rat King, Six-Leg Wolf, Vulture Raptor, Cave Gorilla and Bat Wing Dog.
 - [ ] Review and stage the five exceptional animal rigs in native Godot.
 - [x] Load, stage and route all five remaining animal IDs, bringing exact portable mutant animal selection to 20/20.
+- [x] Review six exact Raider meshes and export first animated Medic, Queen and Mechanic candidates.
+- [ ] Review the first Raider trio in Godot and fit the heavy and attached-weapon variants.
