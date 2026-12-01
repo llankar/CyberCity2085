@@ -2112,3 +2112,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Verify native wheel roll and author the Bike Scout rider action.
 - [x] Verify Bike Scout heading and distance-driven wheel roll through Godot, alongside the existing Neon Taxi regression.
 - [x] Skin and export Bike Scout rider reactions and confirm the exact rolling and action clips in Godot.
+- [x] Review seven agent sources and export animated Psi Doctor, Scout, Cyber Doc and Hooded Psion trials.
+- [ ] Retarget heal and PSI actions to the support agents and compare the four in native combat.
