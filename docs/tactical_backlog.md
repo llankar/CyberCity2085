@@ -2093,3 +2093,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Route Tire Armor Brute and Skull Helm Heavy among existing Raider heavies with unchanged seeded encounter data.
 - [x] Separate the exact Mohawk Duelist blade and recenter the body before assigning rigid hand weights.
 - [x] Load and stage the exact Mohawk Duelist with conditional native blade visibility.
+- [x] Review six additional Raider sources and rig Dust Preacher, Explosive Thrower and Nailgunner.
+- [ ] Fit compatible equipment and review the second Raider trio in Godot.
