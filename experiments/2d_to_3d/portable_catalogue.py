@@ -54,6 +54,7 @@ RELEASE_ACTOR_IDS = (
     "vehicle_terrestrial_civil_05_executive_sedan",
     "vehicle_terrestrial_civil_03_street_food_truck", "vehicle_terrestrial_civil_04_armored_ambulance",
     "vehicle_terrestrial_civil_10_bus_shuttle",
+    "vehicle_terrestrial_civil_06_utility_crawler", "vehicle_terrestrial_civil_09_delivery_rover",
     "vehicle_terrestrial_military_01_battle_tank", "vehicle_terrestrial_military_03_apc",
     "vehicle_terrestrial_military_02_missile_truck",
     "vehicle_terrestrial_military_04_riot_crawler",

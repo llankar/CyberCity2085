@@ -307,6 +307,8 @@ def test_drone_carrier_rotor_joints_are_animated():
     ("vehicle_terrestrial_civil_03_street_food_truck", 4),
     ("vehicle_terrestrial_civil_04_armored_ambulance", 4),
     ("vehicle_terrestrial_civil_05_executive_sedan", 4),
+    ("vehicle_terrestrial_civil_06_utility_crawler", 4),
+    ("vehicle_terrestrial_civil_09_delivery_rover", 6),
     ("vehicle_terrestrial_civil_10_bus_shuttle", 4),
     ("vehicle_terrestrial_military_02_missile_truck", 8),
     ("vehicle_terrestrial_military_04_riot_crawler", 12),

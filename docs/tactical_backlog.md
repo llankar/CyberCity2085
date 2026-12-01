@@ -2040,3 +2040,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Stage exact Neon Taxi, Courier Van and Executive Sedan with four distance-driven wheels each.
 - [x] Compare exact Neon Taxi, Courier Van and Executive Sedan in the Full HD Godot combat HUD.
 - [x] Stage exact Street Food Truck, Armored Ambulance and Bus Shuttle with distance-driven wheels.
+- [x] Stage exact Utility Crawler and Delivery Rover with distance-driven road wheels.
