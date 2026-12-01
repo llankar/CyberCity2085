@@ -2215,3 +2215,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Acid Psychic (DONE for portable staging and encounter selection):** PSI clip verified in Godot, with casting hand height still open for artistic refinement.
 
 - **Hulk and Sewer Veil (IN_PROGRESS):** Sewer Veil staged and routed as grunt. Hulk needs a forearm weighting pass.
+
+- **Hulk forearm (IN_PROGRESS):** blended weighting reduced the measured peak stretch; the fist-to-hip web remains visible. Diagnostic edges and trial patch retained.
