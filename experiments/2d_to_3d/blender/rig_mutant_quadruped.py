@@ -32,6 +32,30 @@ FITS = {
         "head": ((0, -.26, .38), (0, -.44, .25)),
         "tail": ((0, .24, .40), (-.12, .43, .52)),
     },
+    "stag": {
+        "front": ((.105, -.17, .41), (.113, -.23, .21), (.117, -.28, .04)),
+        "rear": ((.105, .22, .40), (.108, .22, .18), (.11, .33, .045)),
+        "head": ((0, -.24, .45), (0, -.42, .51)),
+        "head_boundary": -.25,
+    },
+    "elk": {
+        "front": ((.15, -.17, .40), (.15, -.17, .20), (.15, -.17, .05)),
+        "rear": ((.16, .26, .40), (.16, .28, .19), (.16, .30, .05)),
+        "head": ((0, -.21, .42), (0, -.42, .35)),
+        "head_boundary": -.23,
+    },
+    "cougar": {
+        "front": ((.14, -.18, .35), (.15, -.23, .16), (.16, -.32, .04)),
+        "rear": ((.14, .21, .34), (.16, .17, .17), (.17, .27, .04)),
+        "head": ((0, -.25, .35), (0, -.43, .28)),
+        "tail": ((0, .23, .35), (-.12, .43, .48)),
+    },
+    "horse": {
+        "front": ((.15, -.20, .45), (.15, -.23, .22), (.16, -.24, .05)),
+        "rear": ((.15, .20, .42), (.16, .19, .20), (.17, .24, .05)),
+        "head": ((0, -.23, .48), (0, -.42, .56)),
+        "head_boundary": -.25,
+    },
 }
 
 
@@ -69,13 +93,14 @@ def build_rig(body, fit):
     bpy.ops.object.mode_set(mode="OBJECT")
 
     groups = {joint.name: body.vertex_groups.new(name=joint.name) for joint in armature.bones}
+    head_boundary = fit.get("head_boundary", -.31)
     for vertex in body.data.vertices:
         x, y, z = vertex.co
         pair = "front" if y < 0 else "rear"
         hip, knee, _ = fit[pair]
         weights = {"Body": 1.0}
-        if y < -.31 and z > .18:
-            head = min(1.0, (-y - .31) / .12)
+        if y < head_boundary and z > .18:
+            head = min(1.0, (head_boundary - y) / .12)
             head_name = ("Head.l" if x > 0 else "Head.r") if fit.get("twin_heads") else "Head"
             weights = {"Body": 1.0 - head, head_name: head}
         elif "tail" in fit and y > .26 and z > .38:
