@@ -369,3 +369,24 @@ def test_rotorcraft_spin_every_rotor(key, rotor_count):
     spin = next(clip for clip in model["animations"] if clip["name"] == "Rotor_Spin")
     assert rotors == {channel["target"]["node"] for channel in spin["channels"]
                       if channel["target"]["path"] == "rotation"}
+
+@pytest.mark.parametrize("key", [
+    "vehicle_aerial_military_06_railgun_strike_craft",
+    "vehicle_aerial_military_08_heavy_bomber_skimmer",
+    "vehicle_aerial_military_09_electronic_warfare_drone",
+    "vehicle_aerial_military_10_command_airship_platform",
+])
+def test_thruster_airframes_have_hover_and_travel_motion(key):
+    from glb_document import Glb
+    from portable_catalogue import LAB, portable_actor_exports
+
+    if not (LAB / "current-catalogue/actors_3d/individual").is_dir():
+        pytest.skip("Experimental actor catalogue is not installed")
+    model = Glb(portable_actor_exports()[f"individual/{key}.glb"]).doc
+    hull = next(i for i, node in enumerate(model["nodes"]) if node.get("name") == "HoverAirframe")
+    clips = {clip["name"]: clip for clip in model["animations"]}
+    for name in ("Idle", "Walk"):
+        assert {"translation", "rotation"} <= {
+            channel["target"]["path"] for channel in clips[name]["channels"]
+            if channel["target"]["node"] == hull
+        }
