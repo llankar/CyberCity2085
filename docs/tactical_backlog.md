@@ -2061,3 +2061,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Fit a reusable organic quadruped gait with joint positions tuned to the Sewer Boar and Cyber Hyena.
 - [x] Bind and export the first Sewer Boar and Cyber Hyena quadruped animation sets.
 - [ ] Review the two exact mutant animals during native Godot movement, bite and fall.
+- [x] Capture the first two exact mutant animals as native enemies during Walk, Melee and Death.
+- [ ] Tune quadruped contrast and one-cell scale, then route the eligible exact art through mutant encounter generation.
