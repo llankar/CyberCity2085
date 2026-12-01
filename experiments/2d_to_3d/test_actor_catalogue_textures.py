@@ -256,10 +256,13 @@ def test_armored_vehicle_paint_preserves_animated_geometry(key, export_path):
         pytest.skip("Articulated armored vehicle source is not installed")
     source = Glb(raw)
     staged = Glb(root / "current-catalogue/actors_3d/individual" / f"{key}.glb")
-    assert staged.bin == source.bin
+    assert staged.doc["accessors"] == source.doc["accessors"]
+    for index in range(len(source.doc["accessors"])):
+        assert staged.expanded_values(index) == source.expanded_values(index)
     assert staged.doc["animations"] == source.doc["animations"]
-    assert staged.doc["materials"][0]["pbrMetallicRoughness"]["metallicFactor"] == 0.38
-    if key == "vehicle_terrestrial_military_06_recon_buggy":
+    is_buggy = key == "vehicle_terrestrial_military_06_recon_buggy"
+    assert staged.doc["materials"][0]["pbrMetallicRoughness"]["metallicFactor"] == (0.24 if is_buggy else 0.38)
+    if is_buggy:
         assert staged.doc["materials"][0]["doubleSided"] is True
 
 
