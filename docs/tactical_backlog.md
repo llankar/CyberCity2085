@@ -2501,3 +2501,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-ROOK-CONTINUOUS-BODY-NATIVE - Promote the closed body after checking native Walk and Katana Slash.
 
 - [ ] 3D-CONTINUOUS-ACTOR-BATCH - Review firing and reaction poses before promoting the closed Longshot, Combat Robot and Assault Mech bodies.
+
+- [x] 3D-CONTINUOUS-ACTOR-BATCH-NATIVE - Promote three continuous bodies after native movement and action checks.
