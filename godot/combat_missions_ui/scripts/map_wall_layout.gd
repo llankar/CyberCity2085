@@ -2,6 +2,17 @@ extends RefCounted
 ## Stored wall cells share the background texture UVs (top-left origin).
 
 const _BATTLEFIELD := preload("res://scripts/battlefield.gd")
+const VEHICLE_SPAWN_CLEARANCE_LIMIT := 5
+
+static func _has_vehicle_spawn_clearance(center: Vector2i, occupied: Array[Vector2i], board) -> bool:
+	for y in range(center.y - 1, center.y + 2):
+		for x in range(center.x - 1, center.x + 2):
+			var cell := Vector2i(x, y)
+			if x < 0 or y < 0 or x >= board.GRID_COLS or y >= board.GRID_ROWS:
+				return false
+			if board.is_wall(cell) or occupied.has(cell):
+				return false
+	return true
 
 static func geometry_for_map(map_data: Dictionary, asset_root: String) -> Dictionary:
 	var geometry := map_data.get("geometry", {}) as Dictionary
@@ -79,11 +90,18 @@ static func place_encounter(players: Array[Dictionary], enemies: Array[Dictionar
 			var desired: Vector2i = unit.get("position", origin)
 			var best := Vector2i(-1, -1)
 			var best_distance := 99999
+			var clear_spawn := Vector2i(-1, -1)
+			var clear_distance := VEHICLE_SPAWN_CLEARANCE_LIMIT + 1
 			for cell: Vector2i in floor_cells:
 				var distance := absi(cell.x-desired.x) + absi(cell.y-desired.y)
 				if not occupied.has(cell) and distance < best_distance:
 					best = cell
 					best_distance = distance
+				if unit.get("is_vehicle", false) and distance < clear_distance and _has_vehicle_spawn_clearance(cell, occupied, board):
+					clear_spawn = cell
+					clear_distance = distance
+			if clear_spawn.x >= 0:
+				best = clear_spawn
 			if best.x >= 0:
 				unit["position"] = best
 				occupied.append(best)
@@ -139,7 +157,16 @@ static func place_decorative_vehicles(vehicles: Array[Dictionary], players: Arra
 		for unit: Dictionary in group:
 			occupied.append(unit["position"])
 	for vehicle: Dictionary in vehicles:
-		var cell: Vector2i = board.nearest_open_cell(vehicle["position"], occupied)
+		var desired: Vector2i = vehicle["position"]
+		var cell: Vector2i = board.nearest_open_cell(desired, occupied)
+		var best_distance := VEHICLE_SPAWN_CLEARANCE_LIMIT + 1
+		for y in range(desired.y - VEHICLE_SPAWN_CLEARANCE_LIMIT, desired.y + VEHICLE_SPAWN_CLEARANCE_LIMIT + 1):
+			for x in range(desired.x - VEHICLE_SPAWN_CLEARANCE_LIMIT, desired.x + VEHICLE_SPAWN_CLEARANCE_LIMIT + 1):
+				var candidate := Vector2i(x, y)
+				var distance := absi(x - desired.x) + absi(y - desired.y)
+				if distance < best_distance and _has_vehicle_spawn_clearance(candidate, occupied, board):
+					cell = candidate
+					best_distance = distance
 		if cell.x >= 0:
 			vehicle["position"] = cell
 			occupied.append(cell)

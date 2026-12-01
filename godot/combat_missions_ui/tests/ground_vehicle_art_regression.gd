@@ -47,7 +47,7 @@ func run() -> void:
 	var objective := {"cell": Vector2i(2, 13)}
 	var layout = load("res://scripts/map_wall_layout.gd")
 	layout.place_decorative_vehicles(vehicles, players, enemies, objective, board)
-	assert(vehicles[0].position == Vector2i(2, 15))
+	assert(vehicles[0].position == Vector2i(2, 16))
 	assert(not board.is_wall(vehicles[1].position))
 	assert(vehicles[1].position not in [vehicles[0].position, players[0].position, enemies[0].position, objective.cell])
 	board.free()
