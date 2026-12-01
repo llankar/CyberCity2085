@@ -2098,3 +2098,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Capture the second exact Raider trio in Godot and isolate the remaining presentation gaps.
 - [x] Isolate and rigidly bind the protruding Nailgunner tool in a Blender trial.
 - [ ] Correct the Nailgunner source elbow geometry or replace it with a neutral posed reconstruction before reapplying the rigid tool.
+- [x] Review the remaining eight numbered Raiders and export five more animated mesh trials.
+- [ ] Review the five new Raiders in Godot and isolate the Bike Scout, Shield Brawler and Banner Carrier accessories.
