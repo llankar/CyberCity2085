@@ -2286,3 +2286,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Align Hooded Knife to the skinned glove and review Sewer Wretch crawl in motion.
 
 - [x] Align Hooded Knife to the glove, stage the exact model and route it among Starver grunts.
+
+- [x] Fit Bone Sprinter limb joints and route the final numbered Starver variant. The native action and seeded rotation checks passed.

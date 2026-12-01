@@ -47,6 +47,7 @@ ANIMATED_ACTOR_IDS = (
     "enemy_starver_18_cyber_junk",
     "enemy_starver_16_frostbitten",
     "enemy_starver_08_famine_bloater",
+    "enemy_starver_09_bone_sprinter",
     "enemy_starver_10_chained",
     "enemy_starver_12_pale_blind",
     "enemy_starver_17_split_jaw",

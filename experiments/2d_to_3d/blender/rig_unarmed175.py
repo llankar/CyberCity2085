@@ -49,6 +49,7 @@ parser.add_argument("--twin-blade-fit", action="store_true", help="Separate the 
 parser.add_argument("--twin-axe-fit", action="store_true", help="Separate the Twin Axe Raider's original axes")
 parser.add_argument("--cyber-jaw-fit", action="store_true", help="Separate the Cyber Jaw Raider's blade")
 parser.add_argument("--starver-lunge", action="store_true", help="Use a compact source-based melee lunge")
+parser.add_argument("--bone-sprinter-fit", action="store_true", help="Fit the asymmetric Bone Sprinter limbs after a -90 degree source yaw")
 parser.add_argument("--drone-handler-fit", action="store_true", help="Separate the floating drone and keep it rigid relative to the torso")
 parser.add_argument("--raider-drone-fit", action="store_true", help="Bind the Scavenger drone rigidly to the upper torso")
 parser.add_argument("--dust-preacher-fit", action="store_true", help="Recover the skull staff and bake a PSI casting pose")
@@ -550,6 +551,18 @@ if args.samurai_fit:
         if args.split_raider_rifle:
             joints.update({"upperarm": (0.25, 0.045, 1.43), "lowerarm": (0.37, 0.035, 1.14),
                            "hand": (0.43, -0.035, 0.84)})
+        if args.bone_sprinter_fit:
+            joints = ({
+                "thigh": (.15, .16, .95), "calf": (.27, .16, .49),
+                "foot": (.39, .69, .21), "ball": (.44, .64, .04),
+                "upperarm": (.22, -.16, 1.49), "lowerarm": (.28, .43, 1.37),
+                "hand": (.31, .68, 1.03),
+            } if side == "l" else {
+                "thigh": (.21, .08, .95), "calf": (.34, -.32, .78),
+                "foot": (.36, -.28, .17), "ball": (.43, -.40, .04),
+                "upperarm": (.24, -.26, 1.48), "lowerarm": (.40, -.32, 1.20),
+                "hand": (.44, -.65, .86),
+            })
         edits = target.data.edit_bones
         for joint, point in joints.items():
             bone = edits[f"{joint}_{side}"]

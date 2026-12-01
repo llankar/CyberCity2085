@@ -562,6 +562,7 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 		"enemy_starver_03_hospital_gown",
 		"enemy_starver_04_ash_burned",
 		"enemy_starver_07_gasmask",
+		"enemy_starver_09_bone_sprinter",
 		"enemy_starver_10_chained",
 		"enemy_starver_11_sewer_wretch",
 		"enemy_starver_12_pale_blind",
@@ -573,7 +574,7 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 		"enemy_starver_17_split_jaw",
 		"enemy_starver_20_long_claw",
 	]
-	var starver_grunt_index := posmod(contract_id.hash(), starver_grunt_art.size())
+	var starver_grunt_index := posmod(mixed_contract_hash, starver_grunt_art.size())
 	var starver_heavy_art := [
 		"enemy_starver_05_riot_armor",
 		"enemy_starver_06_pack_leader",
