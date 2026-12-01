@@ -21,6 +21,7 @@ parser.add_argument("--split-raider-rifle", action="store_true", help="Separate 
 parser.add_argument("--split-duelist-blade", action="store_true", help="Separate the exact Mohawk Duelist blade before binding")
 parser.add_argument("--split-nailgun", action="store_true", help="Bind the Nailgunner's original tool to its left hand")
 parser.add_argument("--split-raider-banner", action="store_true", help="Separate and bind the Banner Carrier's original standard")
+parser.add_argument("--split-raider-shield", action="store_true", help="Bind the Shield Brawler's detached shield to its left hand")
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 bpy.ops.wm.read_factory_settings(use_empty=True)
 with bpy.data.libraries.load(str(LAB/'sources/quaternius_ual_standard/animation_library.blend'), link=False) as (_, loaded):
@@ -57,11 +58,20 @@ bm.to_mesh(body.data);bm.free();body.data.update()
 print('UNARMED175_WELDED',paint_vertices,len(body.data.vertices),flush=True)
 rigid_prop = None
 prop_hand = "hand_r"
-if args.split_raider_rifle or args.split_duelist_blade or args.split_nailgun or args.split_raider_banner:
+if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
+        args.split_raider_banner, args.split_raider_shield)):
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
-    if args.split_raider_banner:
+    if args.split_raider_shield:
+        prop_faces = {
+            face.index for face in body.data.polygons
+            if face.center.y < -.26 and .68 < face.center.z < 1.46
+        }
+        prop_name = "RaiderShield"
+        min_faces = 150
+        prop_hand = "hand_l"
+    elif args.split_raider_banner:
         prop_faces = {
             face.index for face in body.data.polygons
             if face.center.z > 1.51 or (
@@ -98,6 +108,10 @@ if args.split_raider_rifle or args.split_duelist_blade or args.split_nailgun or 
         prop_mesh.transform(center)
     if args.split_raider_banner:
         center = Matrix.Scale(1.8 / max(v.co.z for v in body.data.vertices), 4) @ Matrix.Translation(Vector((0, -.14, 0)))
+        body.data.transform(center)
+        prop_mesh.transform(center)
+    if args.split_raider_shield:
+        center = Matrix.Translation(Vector((0, -.14, 0)))
         body.data.transform(center)
         prop_mesh.transform(center)
     rigid_prop = bpy.data.objects.new(prop_name, prop_mesh)
@@ -252,6 +266,11 @@ if args.fill_unweighted:
 unweighted=sum(not any(group.weight > 0 for group in vertex.groups) for vertex in body.data.vertices)
 assert unweighted==0, f'Automatic binding left {unweighted} vertices without weights'
 if rigid_prop is not None:
+    if args.split_raider_shield:
+        corners = [Vector(point) for point in rigid_prop.bound_box]
+        center = sum(corners, Vector()) / len(corners)
+        grip = target.data.bones[prop_hand].head_local + Vector((.04, -.12, .10))
+        rigid_prop.data.transform(Matrix.Translation(grip - center))
     rigid_prop.parent = target
     group = rigid_prop.vertex_groups.new(name=prop_hand)
     group.add(list(range(len(rigid_prop.data.vertices))), 1.0, "REPLACE")
