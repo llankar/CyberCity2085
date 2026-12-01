@@ -16,6 +16,9 @@ func run() -> void:
 		quit(1)
 		return
 	battlefield._actor_root = args[1]
+	var blocked_cell := Vector2i(3, 3)
+	var covers: Array[Dictionary] = [{"cell": blocked_cell, "solid": true, "high": true}]
+	battlefield.configure(Vector2(1920, 1080), null, covers, Vector2i(8, 8))
 	battlefield._u_axis = Vector2(400, 140)
 	battlefield._v_axis = Vector2(-280, 98)
 	var token = load("res://scripts/unit_visual.gd").new()
@@ -41,8 +44,14 @@ func run() -> void:
 	})
 	battlefield._update_environment_cutaway(focus)
 	assert(wall.visible, "The central sightline misses the edge obstruction")
+	var from := blocked_cell + Vector2i.LEFT
+	var to := blocked_cell + Vector2i.RIGHT
+	var route: Array[Vector2i] = battlefield.find_path(from, to)
+	assert(not route.is_empty() and not route.has(blocked_cell))
 	battlefield.sync_environment_actors(tokens, "p0")
 	assert(not wall.visible, "The selected drone clears its lateral obstruction")
+	assert(battlefield.is_wall(blocked_cell) and not battlefield.has_los(from, to))
+	assert(battlefield.find_path(from, to) == route, "The hidden wall keeps its tactical route")
 	battlefield.sync_environment_actors(tokens, "")
 	assert(wall.visible, "Deselecting the drone restores the wall")
 	var treatment := actor.find_child("TreatmentFlight", true, false) as Node3D
