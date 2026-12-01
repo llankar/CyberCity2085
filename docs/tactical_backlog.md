@@ -2248,3 +2248,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Drone Scavenger follow-up: select a compatible encounter role and use the drone as visual shot origin. Portable selection and four native action checks are complete.
 
 - [x] Route Drone Scavenger to Raider grunts and expose its muzzle through the Godot model. Native fixture verified projection during Shoot.
+
+- [x] Capture the Drone Scavenger tracer from the projected drone muzzle to the target in Godot.
