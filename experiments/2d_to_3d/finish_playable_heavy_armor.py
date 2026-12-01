@@ -11,7 +11,10 @@ from glb_document import Glb
 
 def finish(source, output, profile="heavy"):
     model = Glb(source)
-    material, = model.doc["materials"]
+    materials = model.doc["materials"]
+    if profile == "rook":
+        materials = [material for material in materials if material.get("name") == "Material_0"]
+    material, = materials
     pbr = material["pbrMetallicRoughness"]
     texture = model.doc["textures"][pbr["baseColorTexture"]["index"]]
     image = model.doc["images"][texture["source"]]
@@ -42,6 +45,10 @@ def finish(source, output, profile="heavy"):
         mask = np.clip((blue - red + .035) * 9, 0, 1)
         mask *= np.clip((.72 - rgb.max(axis=2)) * 4, 0, 1)
         graded = np.clip(rgb * [1.08, 1.32, 1.45] + [.035, .075, .095], 0, 1)
+    elif profile == "rook":
+        mask = np.clip((green - np.maximum(red, blue)) * 14, 0, 1)
+        mask *= np.clip((.78 - green) * 5, 0, 1)
+        graded = np.clip(rgb * [.88, 1.35, 1.20] + [.015, .09, .055], 0, 1)
     else:
         mask = np.clip((red - green - .035) * 7, 0, 1)
         mask *= np.clip((green - blue - .045) * 7, 0, 1)
@@ -63,6 +70,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--profile", choices=("heavy", "standard", "infiltrator", "buggy", "trench-sniper"), default="heavy")
+    parser.add_argument("--profile", choices=("heavy", "standard", "infiltrator", "buggy", "trench-sniper", "rook"), default="heavy")
     args = parser.parse_args()
     finish(args.source, args.output, args.profile)
