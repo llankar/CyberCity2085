@@ -2354,3 +2354,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-WINDOWS-E5059040-NATIVE — Load the complete staged catalogue and verify representative rendering and tactical regressions.
 
 - [x] TACTICAL-PLAYER-BALLISTIC-IMPACT — Synchronize nonlethal player feedback with projectile arrival.
+
+- [x] TACTICAL-PLAYER-BALLISTIC-RENDER — Capture and measure an aimed nonlethal hit using exact native actors.
