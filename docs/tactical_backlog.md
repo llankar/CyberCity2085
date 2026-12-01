@@ -2525,3 +2525,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — Corporate actor grain. All eight Corp 37 and Samurai infantry repairs are active in the local catalogue. The corporate powered armor and robot bodies remain open.
 
 - IN_PROGRESS — Corporate powered armor. Five of eight body repairs are active in the local catalogue. Review the three painted sources with remaining topology defects, then advance the corporate robots.
+
+- DONE — Corporate powered armor surface repair for all eight local GLBs. Corporate robot surfaces and enemy-controlled encounter checks remain open.

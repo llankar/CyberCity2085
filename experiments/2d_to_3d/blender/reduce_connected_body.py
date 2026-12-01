@@ -14,12 +14,13 @@ for vertex in mesh.verts:
         duplicates[vertex] = first
 bmesh.ops.weld_verts(mesh, targetmap=duplicates)
 boundary = [edge for edge in mesh.edges if edge.is_boundary]
-if len(boundary) == 3:
-    faces = {face for edge in boundary for face in edge.link_faces}
-    if len(faces) == 1 and all(edge.calc_length() < 0.002 for edge in boundary):
-        # All three edges belong to one detached speck in the painted source.
-        bmesh.ops.delete(mesh, geom=list(faces), context="FACES")
-        boundary = [edge for edge in mesh.edges if edge.is_boundary]
+boundary_faces = {edge.link_faces[0] for edge in boundary}
+specks = [face for face in boundary_faces if len(face.edges) == 3 and
+          all(edge.is_boundary and edge.calc_length() < 0.005 for edge in face.edges)]
+if specks:
+    # Remove tiny triangles already disconnected along every edge.
+    bmesh.ops.delete(mesh, geom=specks, context="FACES")
+    boundary = [edge for edge in mesh.edges if edge.is_boundary]
 if len(boundary) == 3 and all(edge.calc_length() < 0.0005 for edge in boundary):
     vertices = {vertex for edge in boundary for vertex in edge.verts}
     if len(vertices) == 3:
