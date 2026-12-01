@@ -2499,3 +2499,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] 3D-ROOK-CONTINUOUS-BODY - Transfer weights and verify the continuous 20k textured body in native combat.
 
 - [x] 3D-ROOK-CONTINUOUS-BODY-NATIVE - Promote the closed body after checking native Walk and Katana Slash.
+
+- [ ] 3D-CONTINUOUS-ACTOR-BATCH - Review firing and reaction poses before promoting the closed Longshot, Combat Robot and Assault Mech bodies.
