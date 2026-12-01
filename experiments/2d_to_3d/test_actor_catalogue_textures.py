@@ -222,7 +222,7 @@ def test_formation_paint_preserves_geometry_animations_and_textures():
                 assert paint["baseColorTexture"] and paint["metallicFactor"] == 0.38
 
 def test_windows_actor_staging_allowlists_only_reviewed_models():
-    from portable_catalogue import ACTOR_EXPORTS, RELEASE_ACTOR_IDS, portable_actor_exports
+    from portable_catalogue import ACTOR_EXPORTS, RELEASE_ACTOR_IDS, STATIC_WRECK_IDS, portable_actor_exports
 
     if not Path("E:/CyberCity2085-3d-lab/current-catalogue/actors_3d/individual").is_dir():
         pytest.skip("Experimental actor catalogue is not installed")
@@ -233,7 +233,8 @@ def test_windows_actor_staging_allowlists_only_reviewed_models():
     for key in RELEASE_ACTOR_IDS:
         with actors[f"individual/{key}.glb"].open("rb") as stream:
             _, _, _, json_size, _ = struct.unpack("<4s4I", stream.read(20))
-            assert json.loads(stream.read(json_size))["animations"], key
+            model = json.loads(stream.read(json_size))
+            assert bool(model.get("animations")) == (key not in STATIC_WRECK_IDS), key
 
 
 @pytest.mark.parametrize(("key", "export_path"), [

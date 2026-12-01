@@ -16,7 +16,7 @@ ACTOR_EXPORTS = {
     "robot": "robot210/robot_actions.glb",
     "vehicle": "vtol222/vtol_actions.glb",
 }
-RELEASE_ACTOR_IDS = (
+ANIMATED_ACTOR_IDS = (
     "agent_diverse_08_holo_hacker",
     "agent_samurai",
     "robot_combat", "robot_support", "power_armor", "power_armor_heavy",
@@ -81,6 +81,8 @@ RELEASE_ACTOR_IDS = (
       for faction in ("corp_37", "corp_samurai")
       for role in ("grunt", "elite", "heavy", "commander")),
 )
+STATIC_WRECK_IDS = tuple(f"{key}_crashed" for key in ANIMATED_ACTOR_IDS if key.startswith("vehicle_aerial_"))
+RELEASE_ACTOR_IDS = ANIMATED_ACTOR_IDS + STATIC_WRECK_IDS
 
 
 def portable_catalogue():
