@@ -57,6 +57,8 @@ ANIMATED_ACTOR_IDS = (
     "agent_diverse_02_longcoat_gunner",
     "agent_diverse_04_trench_sniper",
     "agent_diverse_14_armored_vanguard",
+    "agent_diverse_12_violet_fixer", "agent_diverse_20_cyber_doc",
+    "agent_diverse_22_veteran_inquisitor", "agent_diverse_23_dreadlock_rifle",
     "agent_psi",
     "agent_diverse_03_magenta_pistol",
     "agent_diverse_08_holo_hacker",

@@ -920,6 +920,11 @@ for label, original in clip_sources:
                 location = Vector()
                 if bone.name == "lowerarm_l" or any(parent.name == "lowerarm_l" for parent in bone.parent_recursive):
                     rotation = Quaternion((1, 0, 0), math.radians(-32 * swing)) @ rotation
+            if args.preserve_ranged_grip and label == "MedicalAidPrototype":
+                rotation = rest.to_quaternion()
+                location = Vector()
+                if bone.name == "lowerarm_r" or any(parent.name == "lowerarm_r" for parent in bone.parent_recursive):
+                    rotation = Quaternion((1, 0, 0), math.radians(-25 * swing)) @ rotation
             if args.raider_thrower_fit and label == "Shoot":
                 rotation = rest.to_quaternion()
                 location = Vector()
