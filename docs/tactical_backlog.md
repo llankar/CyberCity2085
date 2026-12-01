@@ -2467,3 +2467,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-FLAME-AND-RAIL-FX - Distinguish the Flame Unit and Railgun Sniper in native combat.
 
 - [x] TACTICAL-MIXED-HEAVY-PHASE - Separate simultaneous visible enemy fire and impact feedback with bounded pacing.
+
+- [x] TACTICAL-DENSE-ENEMY-PHASE - Verify ranged presentation cap and reduced-motion behavior with six visible shooters.
