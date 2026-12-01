@@ -250,10 +250,17 @@ def _asset_payload(asset, deployment_bonuses: dict[str, int]) -> dict[str, Any]:
     stats = asset.combat_stats()
     asset_type = str(asset.asset_type)
     is_robot = asset_type in {"combat_robot", "support_robot"} or asset_type.endswith("_robot")
+    appearance = {
+        "combat_robot": "robot_combat",
+        "support_robot": "robot_support",
+        "power_armor": "power_armor",
+        "heavy_armor": "power_armor_heavy",
+    }.get(asset_type.lower())
     return {
         "id": asset.id,
         "name": asset.name,
         "asset_type": asset_type,
+        **({"visual_asset": appearance} if appearance else {}),
         "role": "robot" if is_robot else "power_armor",
         "hp": stats.hp,
         "max_hp": stats.max_hp,

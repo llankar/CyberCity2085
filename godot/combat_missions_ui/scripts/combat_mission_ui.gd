@@ -2857,6 +2857,7 @@ func _build_player_units() -> Array[Dictionary]:
 			"name":              clean_name,
 			"role":              role,
 			"asset_type":        asset_type,
+			"visual_asset":      str(asset.get("visual_asset", "")),
 			"asset_id":          str(asset.get("id", "")),
 			"hp":                hp,
 			"max_hp":            maxi(hp, int(asset.get("max_hp", hp))),

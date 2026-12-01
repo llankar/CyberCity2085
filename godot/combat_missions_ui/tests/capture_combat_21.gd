@@ -102,6 +102,8 @@ func run() -> void:
 				var identities := ["agent_diverse_01_neon_blade", "agent_diverse_04_trench_sniper", "agent_diverse_05_psi_doctor"]
 				for index in identities.size():
 					payload.squad[index]["visual_asset"] = identities[index]
+				payload["support_assets"][0]["visual_asset"] = "power_armor"
+				payload["support_assets"][1]["visual_asset"] = "robot_combat"
 		file.store_string(JSON.stringify(payload));file.close()
 		var started_usec:=Time.get_ticks_usec()
 		seed(2085)
@@ -119,7 +121,7 @@ func run() -> void:
 		await create_timer(.05 if art_review else 2.15).timeout
 		if art_review:scene._banner.hide() # Inspect scenery after the transient turn announcement.
 		if not portable_maps.is_empty() and "--entities" in args:
-			for agent: Dictionary in payload.squad:
+			for agent: Dictionary in payload.squad + payload["support_assets"]:
 				assert(scene._battlefield._actor_scenes.get("individual/" + agent.visual_asset) != null,
 					"Portable capture did not load the requested native model: " + agent.visual_asset)
 		assert(scene.environment_depth_enabled==intended_depth)
