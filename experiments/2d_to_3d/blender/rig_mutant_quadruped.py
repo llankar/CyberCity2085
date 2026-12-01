@@ -101,6 +101,35 @@ FITS = {
         "head": ((0, -.23, .22), (0, -.44, .19)),
         "head_floor": .08,
     },
+    "rat": {
+        "front": ((.14, -.18, .32), (.15, -.20, .16), (.16, -.26, .04)),
+        "rear": ((.13, .20, .29), (.15, .20, .15), (.16, .24, .04)),
+        "head": ((0, -.22, .39), (0, -.43, .30)),
+    },
+    "wolf": {
+        "front": ((.12, -.18, .34), (.15, -.20, .17), (.16, -.24, .04)),
+        "middle": ((.13, .02, .32), (.15, .01, .16), (.16, .02, .04)),
+        "rear": ((.12, .18, .31), (.15, .20, .16), (.16, .26, .04)),
+        "head": ((0, -.24, .34), (0, -.43, .23)),
+        "tail": ((0, .23, .36), (0, .45, .34)),
+        "tail_floor": .24,
+    },
+    "raptor": {
+        "rear": ((.12, .035, .29), (.14, .01, .14), (.14, -.05, .035)),
+        "head": ((0, -.17, .50), (0, -.43, .51)),
+        "head_boundary": -.20,
+    },
+    "gorilla": {
+        "front": ((.22, -.19, .53), (.27, -.25, .26), (.28, -.32, .04)),
+        "rear": ((.19, .18, .40), (.20, .22, .20), (.22, .24, .04)),
+        "head": ((0, -.22, .58), (0, -.43, .49)),
+    },
+    "wingdog": {
+        "front": ((.13, -.20, .33), (.16, -.20, .16), (.16, -.26, .04)),
+        "rear": ((.14, .18, .31), (.15, .18, .17), (.16, .26, .04)),
+        "head": ((0, -.22, .34), (0, -.43, .29)),
+        "wing": ((.09, -.04, .42), (.27, .12, .55)),
+    },
 }
 
 
@@ -127,8 +156,13 @@ def build_rig(body, fit):
         bone("Head", head, snout, "Body")
     if "tail" in fit:
         bone("Tail", *fit["tail"], "Body")
+    if "wing" in fit:
+        root, tip = fit["wing"]
+        for side, sign in (("l", 1), ("r", -1)):
+            bone(f"Wing.{side}", (root[0] * sign, *root[1:]), (tip[0] * sign, *tip[1:]), "Body")
     legs = []
-    for pair in ("front", "rear"):
+    pairs = [pair for pair in ("front", "middle", "rear") if pair in fit]
+    for pair in pairs:
         for side, sign in (("l", 1), ("r", -1)):
             name = f"{pair}.{side}"
             hip, knee, paw = ((x * sign, y, z) for x, y, z in fit[pair])
@@ -143,7 +177,10 @@ def build_rig(body, fit):
     tail_floor = fit.get("tail_floor", .38)
     for vertex in body.data.vertices:
         x, y, z = vertex.co
-        pair = "front" if y < 0 else "rear"
+        if "middle" in fit:
+            pair = min(pairs, key=lambda pair: abs(y - fit[pair][1][1]))
+        else:
+            pair = "front" if y < 0 and "front" in fit else "rear"
         hip, knee, _ = fit[pair]
         weights = {"Body": 1.0}
         if y < head_boundary and z > head_floor:
@@ -153,6 +190,9 @@ def build_rig(body, fit):
         elif "tail" in fit and y > .26 and z > tail_floor:
             tail = min(1.0, (y - .26) / .12, (z - tail_floor) / .09)
             weights = {"Body": 1.0 - tail, "Tail": tail}
+        elif "wing" in fit and abs(x) > .09 and z > .42:
+            wing = min(1.0, (abs(x) - .09) / .12, (z - .42) / .07)
+            weights = {"Body": 1.0 - wing, "Wing.l" if x > 0 else "Wing.r": wing}
         elif abs(x) > .035 and abs(y - knee[1]) < .2 and z < hip[2]:
             side = "l" if x > 0 else "r"
             name = f"{pair}.{side}"
@@ -171,6 +211,7 @@ def animate(rig, legs):
     rig.animation_data_create()
     heads = [joint for joint in rig.pose.bones if joint.name.startswith("Head")]
     tail = rig.pose.bones.get("Tail")
+    wings = [joint for joint in rig.pose.bones if joint.name.startswith("Wing.")]
     for label, length in (("Idle", 56), ("Walk", 30), ("Melee", 23), ("Hit", 16), ("Death", 33)):
         action = bpy.data.actions.new(label)
         rig.animation_data.action = action
@@ -184,11 +225,14 @@ def animate(rig, legs):
             head_angle = 0.0
             if tail and label in ("Idle", "Walk"):
                 tail.rotation_euler.z = radians(10) * sin(phase * tau)
+            for index, wing in enumerate(wings):
+                wing.rotation_euler.y = radians(13) * pulse * (1 if index == 0 else -1)
             if label == "Walk":
                 body.location.y = .022 * (1 - cos(phase * tau * 2))
                 head_angle = radians(4) * sin(phase * tau * 2)
                 for index, name in enumerate(legs):
-                    cycle = phase * tau + (tau / 2 if index in (1, 2) else 0)
+                    reverse = (index // 2 + index % 2) % 2
+                    cycle = phase * tau + reverse * tau / 2
                     rig.pose.bones[name].rotation_euler.x = radians(17) * sin(cycle)
                     rig.pose.bones[f"shin.{name}"].rotation_euler.x = radians(17) * max(0, cos(cycle))
             elif label == "Death":

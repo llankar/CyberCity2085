@@ -2078,3 +2078,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Review the seven third-lot quadrupeds in Godot and fit the remaining winged, multi-legged and upright animals.
 - [x] Load and stage seven third-lot terrestrial species after the shared native action check.
 - [x] Route all fifteen staged animals into the existing small-contract rotation.
+- [x] Rig and export Rat King, Six-Leg Wolf, Vulture Raptor, Cave Gorilla and Bat Wing Dog.
+- [ ] Review and stage the five exceptional animal rigs in native Godot.
