@@ -2535,3 +2535,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Corporate robot enemy-phase sample rendered six exact repaired models and completed the seeded turn. IN_PROGRESS — Validate remaining actor families and mixed encounters, including movement clarity.
 
 - IN_PROGRESS — Raider surface repair. Six repaired bodies are active locally; continue the remaining IDs and separately review missing or role-specific animation coverage.
+
+- IN_PROGRESS — Raider surface repair. Twelve local bodies promoted across two groups. Remaining bodies, Bike Scout rig and live melee encounters are open.
