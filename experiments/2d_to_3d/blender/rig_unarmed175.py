@@ -30,6 +30,8 @@ parser.add_argument("--hooded-infiltrator-fit", action="store_true", help="Separ
 parser.add_argument("--trench-sniper-fit", action="store_true", help="Separate the Trench Sniper rifle after normalizing its facing")
 parser.add_argument("--rail-sniper-fit", action="store_true", help="Isolate the Rail Sniper rifle and preserve its aiming stance")
 parser.add_argument("--ronin-blade-fit", action="store_true", help="Separate the Ronin Duelist's original blade")
+parser.add_argument("--red-enforcer-fit", action="store_true", help="Fit the Red Enforcer's raised arm and sidearm")
+parser.add_argument("--twin-blade-fit", action="store_true", help="Separate the Twin Blade Adept's original blades")
 parser.add_argument("--heavy-breacher-fit", action="store_true", help="Fit Heavy Breacher's raised arm and separate its weapon")
 parser.add_argument("--armored-vanguard-fit", action="store_true", help="Separate Armored Vanguard's forward weapon geometry")
 parser.add_argument("--magenta-pistol-fit", action="store_true", help="Recenter Magenta Pistol and bind the original sidearm")
@@ -105,11 +107,19 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         args.split_raider_banner, args.split_raider_shield, args.split_street_medic_tablet,
         args.redline_runner_fit, args.longcoat_gunner_fit, args.neon_blade_fit, args.trench_sniper_fit,
         args.magenta_pistol_fit, args.silver_pistol_fit, args.hooded_infiltrator_fit, args.rail_sniper_fit,
-        args.ronin_blade_fit, args.heavy_breacher_fit, args.armored_vanguard_fit)):
+        args.ronin_blade_fit, args.heavy_breacher_fit, args.armored_vanguard_fit,
+        args.red_enforcer_fit, args.twin_blade_fit)):
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
-    if args.heavy_breacher_fit:
+    if args.red_enforcer_fit:
+        prop_faces = {
+            face.index for face in body.data.polygons
+            if face.center.x < -.19 and face.center.y < -.21 and 1.43 < face.center.z < 1.65
+        }
+        prop_name = "RedEnforcerSidearm"
+        min_faces = 80
+    elif args.heavy_breacher_fit:
         prop_faces = {
             face.index for face in body.data.polygons
             if face.center.x < -.21 and face.center.z > 1.53
@@ -159,7 +169,7 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         }
         prop_name = "TrenchSniperRifle"
         min_faces = 80
-    elif args.neon_blade_fit or args.hooded_infiltrator_fit:
+    elif args.neon_blade_fit or args.hooded_infiltrator_fit or args.twin_blade_fit:
         if args.neon_blade_fit:
             prop_faces = {
                 face.index for face in body.data.polygons
@@ -168,6 +178,15 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
             offhand_faces = {
                 face.index for face in body.data.polygons
                 if face.center.x > .55 and face.center.z < .75
+            }
+        elif args.twin_blade_fit:
+            prop_faces = {
+                face.index for face in body.data.polygons
+                if face.center.x < -.37 and .39 < face.center.z < .79
+            }
+            offhand_faces = {
+                face.index for face in body.data.polygons
+                if face.center.x > .40 and .39 < face.center.z < .78
             }
         else:
             prop_faces = {
@@ -179,6 +198,8 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
                 if face.center.x > .43 and .61 < face.center.z < .80
             }
         blade_prefix = "Neon" if args.neon_blade_fit else "Infiltrator"
+        if args.twin_blade_fit:
+            blade_prefix = "TwinAdept"
         if len(offhand_faces) < 30:
             raise ValueError(f"Expected {blade_prefix} off-hand geometry")
         offhand_mesh = body.data.copy()
@@ -333,11 +354,16 @@ if args.samurai_fit:
         for proximal, distal in (("thigh", "calf"), ("calf", "foot"), ("foot", "ball"),
                                  ("upperarm", "lowerarm"), ("lowerarm", "hand")):
             edits[f"{proximal}_{side}"].tail = edits[f"{distal}_{side}"].head
-if args.redline_runner_fit or args.longcoat_gunner_fit or args.silver_pistol_fit or args.heavy_breacher_fit:
+if (args.redline_runner_fit or args.longcoat_gunner_fit or args.silver_pistol_fit
+        or args.heavy_breacher_fit or args.red_enforcer_fit):
     edits = target.data.edit_bones
     if args.longcoat_gunner_fit:
         shoulder, elbow, wrist, grip = map(Vector, (
             (-.17, .01, 1.36), (-.26, -.05, 1.13), (-.21, -.18, 1.35), (-.18, -.19, 1.46),
+        ))
+    elif args.red_enforcer_fit:
+        shoulder, elbow, wrist, grip = map(Vector, (
+            (-.17, .01, 1.44), (-.33, -.05, 1.25), (-.29, -.23, 1.47), (-.28, -.29, 1.54),
         ))
     elif args.heavy_breacher_fit:
         shoulder, elbow, wrist, grip = map(Vector, (
@@ -533,7 +559,7 @@ for label, original in clip_sources:
             plant_feet = (args.samurai_fit and label in ("Idle", "Shoot", "Melee", "Hit")) or (
                 (args.redline_runner_fit or args.longcoat_gunner_fit or args.trench_sniper_fit
                  or args.magenta_pistol_fit or args.silver_pistol_fit or args.rail_sniper_fit
-                 or args.heavy_breacher_fit or args.armored_vanguard_fit) and label == "Shoot"
+                 or args.heavy_breacher_fit or args.armored_vanguard_fit or args.red_enforcer_fit) and label == "Shoot"
             )
             if plant_feet and (
                 bone.name in ("root", "pelvis") or bone.name.startswith(("thigh_", "calf_", "foot_", "ball_"))
