@@ -2019,3 +2019,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Route Samurai Warbot to lab heavy giants and Blade Hunter to ruins elite giants, and sample their melee poses in the HUD.
 - [x] Stage Salvage Warbot, Killer Medic and Stealth Mech with grouped native action checks.
 - [x] Route the three giant specialists to factory, lab and bunker encounters and capture them together at combat zoom.
+- [x] Stage exact Claw Demolisher, Anti-Air and Mining Combat models with grouped native action checks.
