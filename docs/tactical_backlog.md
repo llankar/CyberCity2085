@@ -2151,3 +2151,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Ronin Duelist (DONE for portable staging):** original blade follows the right hand. Refine clearance from the coat during locomotion.
 
 - **Heavy agent variants (IN_PROGRESS):** Heavy Breacher staged with a fitted arm. Vanguard needs a clearer weapon grip, and the Breacher boot strip remains open.
+
+- **Additional agent variants 12-23 (IN_PROGRESS):** seven textured rigs and measurement sheets available. Fix visible equipment and firing poses before staging.
