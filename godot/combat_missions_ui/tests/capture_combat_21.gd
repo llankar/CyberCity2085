@@ -20,6 +20,7 @@ func run() -> void:
 	var intended_depth := "--flat-environment" not in args
 	var reference_catalog := ""
 	var focus_object := ""
+	var portable_root := ""
 	for i in range(args.size()-1):
 		if args[i]=="--output": output=args[i+1]
 		elif args[i]=="--map": selected_map=args[i+1]
@@ -32,6 +33,7 @@ func run() -> void:
 		elif args[i]=="--reference-catalog":reference_catalog=args[i+1]
 		elif args[i]=="--focus-object":focus_object=args[i+1]
 		elif args[i]=="--benchmark-frames":benchmark_frames=maxi(120,int(args[i+1]))
+		elif args[i]=="--portable-root":portable_root=args[i+1]
 	DirAccess.make_dir_recursive_absolute(output)
 	# Persist completed maps across an interrupted desktop/environment session.
 	# A changed renderer or resource catalogue invalidates old checkpoints.
@@ -62,6 +64,15 @@ func run() -> void:
 				if row.get("capture_signature","")==fingerprint:
 					catalogue_report.append(row);completed[row.map]=true
 	var base := ProjectSettings.globalize_path("res://../..")
+	var portable_maps := {}
+	if not portable_root.is_empty():
+		base = portable_root
+		var index = JSON.parse_string(FileAccess.get_file_as_string(base.path_join("maps_3d.json")))
+		if not index is Dictionary or selected_map.is_empty() or not index.has(selected_map):
+			push_error("A portable capture requires a map in the installed index")
+			quit(1)
+			return
+		portable_maps = index
 	var maps := ["city_exterior_neon_market_alley","city_industrial_factory_floor","city_interior_blacksite_lab","wasteland_outdoor_01_dust_road_ambush"]
 	if "--depth-catalogue" in args:
 		maps=["cybercity_inner_02_safehouse","city_industrial_factory_floor","city_exterior_neon_market_alley","city_interior_blacksite_lab","wasteland_outdoor_01_dust_road_ambush"]
@@ -81,6 +92,7 @@ func run() -> void:
 		if not selected_prefix.is_empty() and not name.begins_with(selected_prefix):continue
 		var payload := {"asset_base_dir":base,"audio":{"enabled":false},"campaign":{"corp_name":"CYBERCITY 2085"},"mission":{"title":name.replace("_"," "),"objective_text":"Atteindre et sécuriser le terminal","objective_type":"hack","starting_enemy_count":3,"risk_level":3},"map":{"path":"assets/maps/%s.png"%name,"environment":"wasteland" if "wasteland" in name else "city"},"squad":[{"name":"Rook","role":"samurai","hp":24,"max_hp":24,"portrait_path":"assets/ui/portraits/agent_male_01.png"},{"name":"Longshot","role":"sniper","hp":18,"max_hp":24,"portrait_path":"assets/ui/portraits/agent_male_02.png"},{"name":"Oracle","role":"psi","hp":16,"max_hp":20,"portrait_path":"assets/ui/portraits/agent_male_03.png"}]}
 		if candidate_ratio>0:payload.map["presentation"]={"human_height_ratio":candidate_ratio}
+		if not portable_maps.is_empty():payload.map["model_3d"]=portable_maps[name]
 		if "--entity-showcase" in args:payload.mission["enemy_theme"]="corp_samurai"
 		var file := FileAccess.open(output.path_join("handoff.json"),FileAccess.WRITE)
 		if "--entities" in args:
@@ -91,6 +103,10 @@ func run() -> void:
 		scene=load("res://scenes/combat_mission_ui.tscn").instantiate()
 		scene.handoff_path=output.path_join("handoff.json")
 		root.add_child(scene)
+		if not portable_maps.is_empty() and not scene._battlefield.has_environment_model():
+			push_error("Portable capture fell back from native 3D: " + name)
+			quit(1)
+			return
 		# Other runtime tests toggle persistent preferences. Capture fixtures must
 		# choose their own mode instead of sampling another process's setting.
 		scene.environment_depth_enabled=intended_depth
@@ -160,10 +176,14 @@ func run() -> void:
 			if art_review:
 				await verify_interactions()
 			if "--entities" in args:
+				var native_actors := 0
 				for token in scene._unit_tokens.values():
 					var cell: Vector2i = scene._cell_position(token.unit_data)
 					var ground: Vector2 = scene._battlefield.cell_to_world(cell)
 					assert(token.position.is_equal_approx(ground), "token origin must follow its tactical cell")
+					if not token.model_body_visible:
+						native_actors += 1
+						continue
 					assert(token._art_sprite.visible and token._cast_shadow.visible)
 					assert(token._cast_shadow.texture==token._art_sprite.texture)
 					assert(token._cast_shadow.region_rect==token._art_sprite.region_rect)
@@ -174,6 +194,8 @@ func run() -> void:
 						assert(absf(body.end.y) < 0.001, "static portrait feet must meet the token origin: %s" % body.end.y)
 					if token.unit_id<1000:
 						assert(token.hit_test_screen(token.get_global_transform_with_canvas()*token._visible_body_rect().get_center()),"all combat entity families retain picking")
+				if not portable_maps.is_empty():
+					assert(native_actors > 0, "portable capture must include native actors")
 			if not baseline and not polish and not art_review and scene._battlefield.has_method("uv_to_world"):
 				await verify_interactions()
 				# Extra close framing verifies the requested larger visible characters.

@@ -2322,3 +2322,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] 3D-WINDOWS-STAGED-NATIVE-IMPORT — Godot from the Windows staging bundle loaded 122/122 map IDs and 233/233 exact actor IDs. The 213 non-wreck actors contain clips.
 - [ ] 3D-WINDOWS-INSTALLED-COMBAT — Verify the completed autonomous installer in isolation and run representative tactical scenarios with performance and visual evidence.
+
+- [x] 3D-WINDOWS-STAGED-TACTICAL-RENDER — Capture and measure native 1080p rendering on one interior and one outdoor map using the Windows bundle. Live combat performance and balance remain open.
