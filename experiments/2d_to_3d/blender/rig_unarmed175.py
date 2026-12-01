@@ -14,6 +14,7 @@ parser.add_argument("--source", type=Path, default=LAB / "generated/phase2/paint
 parser.add_argument("--output", type=Path, default=LAB / "generated/phase2/rig175")
 parser.add_argument("--fill-unweighted", action="store_true", help="Trial nearest-joint weights for open meshes")
 parser.add_argument("--separate-leg-weights", action="store_true", help="Keep provisional leg weights on the corresponding side below the hips")
+parser.add_argument("--violet-coat-fit", action="store_true", help="Anchor the Violet Fixer coat tail to the pelvis")
 parser.add_argument("--samurai-fit", action="store_true", help="Fit joints to the armoured Samurai's wide stance")
 parser.add_argument("--split-raider-rifle", action="store_true", help="Separate the rifle of the cleaned Raider Heavy source")
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
@@ -160,7 +161,11 @@ if args.fill_unweighted:
         if any(group.weight > 0 for group in vertex.groups):
             continue
         candidates = segments
-        x, _, z = vertex.co
+        x, y, z = vertex.co
+        coat_weight = 0.0
+        if args.violet_coat_fit and 0.30 < z < 1.05 and y > 0.10:
+            # Fade the rear hem's pelvis influence toward the body.
+            coat_weight = min(1.0, (y - 0.10) / 0.08, (z - 0.30) / 0.08, (1.05 - z) / 0.12)
         if args.separate_leg_weights and z < 0.72:
             side = "_l" if x > 0 else "_r"
             leg_names = {"thigh" + side, "calf" + side, "foot" + side, "ball" + side}
@@ -202,7 +207,9 @@ if args.fill_unweighted:
         weights = [(1.0 / max(distance, 0.0025), name) for distance, name in closest]
         total = sum(weight for weight, _ in weights)
         for weight, name in weights:
-            groups[name].add([vertex.index], weight / total, "REPLACE")
+            groups[name].add([vertex.index], (1.0 - coat_weight) * weight / total, "REPLACE")
+        if coat_weight:
+            groups["pelvis"].add([vertex.index], coat_weight, "ADD")
         filled += 1
     print("UNARMED175_PROVISIONAL_WEIGHTS", filled, flush=True)
 unweighted=sum(not any(group.weight > 0 for group in vertex.groups) for vertex in body.data.vertices)
