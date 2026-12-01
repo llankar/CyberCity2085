@@ -467,9 +467,7 @@ func _update_environment_cutaway(target: Vector3, span := 0.0) -> void:
 
 func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 	var scene: PackedScene
-	var use_individual := OS.get_environment("CYBERCITY_3D_INDIVIDUAL_MODELS") == "1" \
-		or FileAccess.file_exists(_actor_root.path_join("use_individual_models"))
-	if use_individual and visual_key.is_valid_identifier():
+	if visual_key.is_valid_identifier():
 		scene = _load_actor_scene("individual/" + visual_key)
 	var is_wreck := visual_key.begins_with("vehicle_aerial_") and visual_key.ends_with("_crashed")
 	if scene == null and not kind.is_empty() and not is_wreck:
