@@ -23,6 +23,7 @@ parser.add_argument("--split-nailgun", action="store_true", help="Bind the Nailg
 parser.add_argument("--split-raider-banner", action="store_true", help="Separate and bind the Banner Carrier's original standard")
 parser.add_argument("--split-raider-shield", action="store_true", help="Bind the Shield Brawler's detached shield to its left hand")
 parser.add_argument("--body-fragment-limit", type=int, default=0, help="Remove detached body components up to this vertex count")
+parser.add_argument("--support-clips", action="store_true", help="Retarget the existing PSI and kneeling medical clips")
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 bpy.ops.wm.read_factory_settings(use_empty=True)
 with bpy.data.libraries.load(str(LAB/'sources/quaternius_ual_standard/animation_library.blend'), link=False) as (_, loaded):
@@ -306,6 +307,8 @@ baked=[]; scene=bpy.context.scene;scene.render.fps=24
 clip_sources = [('Idle','Idle_Loop'),('Walk','Walk_Loop'),('Shoot','Pistol_Shoot'),('Melee','Punch_Cross'),('Death','Death01')]
 if args.samurai_fit:
     clip_sources.extend([("Hit", "Hit_Chest"), ("CoverStudy", "Crouch_Idle_Loop")])
+if args.support_clips:
+    clip_sources.extend([("PsiCast", "Spell_Simple_Shoot"), ("MedicalAidPrototype", "Fixing_Kneeling")])
 for label, original in clip_sources:
     action=clips[original];source.animation_data.action=action
     if action.slots:source.animation_data.action_slot=action.slots[0]

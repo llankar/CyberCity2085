@@ -2114,3 +2114,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Skin and export Bike Scout rider reactions and confirm the exact rolling and action clips in Godot.
 - [x] Review seven agent sources and export animated Psi Doctor, Scout, Cyber Doc and Hooded Psion trials.
 - [ ] Retarget heal and PSI actions to the support agents and compare the four in native combat.
+- [x] Retarget and export PSI and medical clips on the three exact support agent rigs.
