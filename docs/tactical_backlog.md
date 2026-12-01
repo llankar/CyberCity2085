@@ -2219,3 +2219,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Hulk forearm (IN_PROGRESS):** blended weighting reduced the measured peak stretch; the fist-to-hip web remains visible. Diagnostic edges and trial patch retained.
 
 - **Hulk topology fit (IN_PROGRESS):** connected weight smoothing reduces sampled stretching but a visible web remains. Preserve the trial and continue another enemy lot before revisiting the fused mesh.
+
+- **Bike Scout (DONE for portable staging):** exact mounted mesh and distance-driven wheel motion verified. Rider weapon, death pose and ordinary encounter assignment remain open.
