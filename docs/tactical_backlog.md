@@ -2441,4 +2441,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-NATIVE-CAMPAIGN-LOADOUT - Verify live combat stats and Katana damage from real catalogue equipment.
 
 - [x] TACTICAL-ACTION-TOOLTIPS - Show native range, AP and base damage in Godot action tooltips.
-- [ ] TACTICAL-EQUIPMENT-DISPLAY-PARITY - Clarify campaign inventory range and bonus fields alongside native actions.
+- [x] TACTICAL-EQUIPMENT-DISPLAY-PARITY - Clarify campaign inventory range and bonus fields alongside native actions.

@@ -226,9 +226,13 @@ def draw_inventory(p, r: Rect):
         if isinstance(chosen, Weapon):
             old_weapon = equipped if isinstance(equipped, Weapon) else None
             metrics.extend([
-                ("RANGE", old_weapon.range_cells if old_weapon else 0, chosen.range_cells),
-                ("DAMAGE", old_weapon.damage_bonus if old_weapon else 0, chosen.damage_bonus),
+                ("CLASSIC RNG", old_weapon.range_cells if old_weapon else 0, chosen.range_cells),
             ])
+            for stat in sorted({chosen.attack_stat} | ({old_weapon.attack_stat} if old_weapon else set())):
+                old_bonus = old_weapon.damage_bonus if old_weapon and old_weapon.attack_stat == stat else 0
+                new_bonus = chosen.damage_bonus if chosen.attack_stat == stat else 0
+                if old_bonus or new_bonus:
+                    metrics.append((f"{stat.upper()} ATK", old_bonus, new_bonus))
         if isinstance(chosen, Armor):
             old_armor = equipped if isinstance(equipped, Armor) else None
             metrics.append(("MITIGATION", old_armor.mitigation if old_armor else 0, chosen.mitigation))

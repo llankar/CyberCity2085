@@ -135,7 +135,9 @@ def draw_equipment(self, r):
         )
         detail = []
         if isinstance(item, Weapon):
-            detail.extend([f"RNG {item.range_cells}", f"DMG +{item.damage_bonus}"])
+            detail.append(f"CLASSIC RNG {item.range_cells}")
+            if item.damage_bonus:
+                detail.append(f"{item.attack_stat.upper()} ATK {item.damage_bonus:+}")
         elif isinstance(item, Armor):
             detail.append(self.tr("mitigation", value=item.mitigation))
         if item:

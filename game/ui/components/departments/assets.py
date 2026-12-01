@@ -126,7 +126,9 @@ def _draw_armory(k, left, center, right):
     y -= 29 * u
     effects = [f"{key.upper()} {value:+}" for key, value in selected.stat_bonuses.items() if value]
     if hasattr(selected, "damage_bonus"):
-        effects += [f"DMG +{selected.damage_bonus}", f"RANGE {selected.range_cells}"]
+        effects += [f"CLASSIC RANGE {selected.range_cells}", f"TACTICAL ACTION {selected.action_name}"]
+        if selected.damage_bonus:
+            effects.append(f"{selected.attack_stat.upper()} ATTACK BONUS {selected.damage_bonus:+}")
     if hasattr(selected, "mitigation"):
         effects += [f"MITIGATION +{selected.mitigation}"]
     detail = selected.description + "\n\n" + " // ".join(effects)

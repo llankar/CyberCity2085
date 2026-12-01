@@ -1754,7 +1754,7 @@ class ManagementView(GameView):
                 from game.management.equipment import Weapon, Armor
                 if isinstance(item, Weapon):
                     arcade.draw_text(
-                        f"RNG {item.range_cells}  DMG+{item.damage_bonus}  [{item.action_name}]",
+                        f"CLASSIC RNG {item.range_cells}  {item.attack_stat.upper()} ATK {item.damage_bonus:+}  [{item.action_name}]",
                         tx, sb + 22,
                         (*slot_col, 220), font_size=10,
                     )
