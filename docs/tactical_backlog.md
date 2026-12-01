@@ -2647,3 +2647,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Chrome Medic and Cyber Doc show a textured hand-held medical case during First Aid. Exact grip clearance across all poses remains open.
 
 - DONE — Phantom now has a native impact clip with continuous rotor motion. Review in-combat readability on a representative board.
+
+- DONE — Phantom impact and recovery verified under actual AI fire at default tactical zoom. Mixed-unit crowding can still hide the airframe.
