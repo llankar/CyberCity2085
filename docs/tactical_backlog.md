@@ -2059,3 +2059,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Verify uninterrupted native Shoot-to-Idle playback and inspect a side-facing firing sequence for the two staged agents.
 - [x] Review the exact Sewer Boar, Two-Head Hound, Cyber Hyena and Bone Panther textured meshes in profile and isometric views.
 - [ ] Fit a reusable organic quadruped gait with joint positions tuned to the Sewer Boar and Cyber Hyena.
+- [x] Bind and export the first Sewer Boar and Cyber Hyena quadruped animation sets.
+- [ ] Review the two exact mutant animals during native Godot movement, bite and fall.

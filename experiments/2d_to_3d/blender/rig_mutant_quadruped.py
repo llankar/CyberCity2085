@@ -1,0 +1,151 @@
+"""Fit the authored quadruped gait to grounded, textured mutant animal meshes."""
+import argparse
+from math import cos, radians, sin, tau
+from pathlib import Path
+import sys
+
+import bpy
+from mathutils import Matrix, Vector
+
+
+# Coordinates in the centered, unit-length Blender mesh, with -Y forward.
+FITS = {
+    "boar": {
+        "front": ((.137, -.19, .40), (.147, -.21, .22), (.153, -.23, .045)),
+        "rear": ((.142, .25, .42), (.156, .29, .20), (.152, .30, .045)),
+        "head": ((0, -.21, .43), (0, -.43, .28)),
+    },
+    "hyena": {
+        "front": ((.138, -.16, .43), (.152, -.20, .22), (.160, -.25, .04)),
+        "rear": ((.151, .22, .39), (.173, .16, .22), (.181, .29, .04)),
+        "head": ((0, -.22, .45), (0, -.43, .34)),
+    },
+}
+
+
+def build_rig(body, fit):
+    armature = bpy.data.armatures.new("Mutant quadruped")
+    rig = bpy.data.objects.new("Mutant quadruped", armature)
+    bpy.context.collection.objects.link(rig)
+    bpy.context.view_layer.objects.active = rig
+    rig.select_set(True)
+    bpy.ops.object.mode_set(mode="EDIT")
+
+    def bone(name, head, tail, parent=None):
+        joint = armature.edit_bones.new(name)
+        joint.head, joint.tail = head, tail
+        if parent:
+            joint.parent = armature.edit_bones[parent]
+
+    bone("Body", (0, 0, .39), (0, 0, .67))
+    bone("Head", *fit["head"], "Body")
+    legs = []
+    for pair in ("front", "rear"):
+        for side, sign in (("l", 1), ("r", -1)):
+            name = f"{pair}.{side}"
+            hip, knee, paw = ((x * sign, y, z) for x, y, z in fit[pair])
+            bone(name, hip, knee, "Body")
+            bone(f"shin.{name}", knee, paw, name)
+            legs.append(name)
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+    groups = {joint.name: body.vertex_groups.new(name=joint.name) for joint in armature.bones}
+    for vertex in body.data.vertices:
+        x, y, z = vertex.co
+        pair = "front" if y < 0 else "rear"
+        hip, knee, paw = fit[pair]
+        weights = {"Body": 1.0}
+        if y < -.31 and z > .18:
+            head = min(1.0, (-y - .31) / .12)
+            weights = {"Body": 1.0 - head, "Head": head}
+        elif abs(x) > .035 and abs(y - knee[1]) < .2 and z < hip[2]:
+            side = "l" if x > 0 else "r"
+            name = f"{pair}.{side}"
+            limb = min(1.0, (hip[2] - z) / .12)
+            shin = min(1.0, max(0.0, (knee[2] + .07 - z) / .14))
+            weights = {"Body": 1.0 - limb, name: limb * (1.0 - shin), f"shin.{name}": limb * shin}
+        for name, weight in weights.items():
+            if weight > 0:
+                groups[name].add([vertex.index], weight, "REPLACE")
+    body.parent = rig
+    body.modifiers.new("Quadruped skin", "ARMATURE").object = rig
+    return rig, legs
+
+
+def animate(rig, legs):
+    rig.animation_data_create()
+    for label, length in (("Idle", 56), ("Walk", 30), ("Melee", 23), ("Hit", 16), ("Death", 33)):
+        action = bpy.data.actions.new(label)
+        rig.animation_data.action = action
+        for frame in range(1, length + 2):
+            phase = (frame - 1) / length
+            pulse = sin(phase * tau / 2)
+            for joint in rig.pose.bones:
+                joint.matrix_basis.identity()
+                joint.rotation_mode = "XYZ"
+            body, head = rig.pose.bones["Body"], rig.pose.bones["Head"]
+            if label == "Walk":
+                body.location.y = .022 * (1 - cos(phase * tau * 2))
+                head.rotation_euler.x = radians(4) * sin(phase * tau * 2)
+                for index, name in enumerate(legs):
+                    cycle = phase * tau + (tau / 2 if index in (1, 2) else 0)
+                    rig.pose.bones[name].rotation_euler.x = radians(17) * sin(cycle)
+                    rig.pose.bones[f"shin.{name}"].rotation_euler.x = radians(17) * max(0, cos(cycle))
+            elif label == "Death":
+                fall = phase * phase * (3 - 2 * phase)
+                body.location.y = -.21 * fall
+                body.rotation_euler.z = radians(74) * fall
+                head.rotation_euler.x = radians(18) * fall
+            else:
+                head.rotation_euler.x = radians({"Idle": 3, "Hit": 17, "Melee": -23}[label]) * pulse
+                body.location.z = -.13 * pulse ** 4 if label == "Melee" else 0.0
+            for joint in rig.pose.bones:
+                joint.keyframe_insert("rotation_euler", frame=frame)
+                joint.keyframe_insert("location", frame=frame)
+        rig.animation_data.action = None
+        track = rig.animation_data.nla_tracks.new()
+        track.name = label
+        track.strips.new(label, 1, action)
+        track.mute = True
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--fit", choices=FITS, required=True)
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    args.output.mkdir(parents=True, exist_ok=True)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.import_scene.gltf(filepath=str(args.source))
+    body = next(obj for obj in bpy.context.scene.objects if obj.type == "MESH")
+    body.data.transform(body.matrix_world)
+    body.parent = None
+    body.matrix_world = Matrix.Identity(4)
+    low, high = (Vector(tuple(bound(v.co[i] for v in body.data.vertices) for i in range(3)))
+                 for bound in (min, max))
+    center = (low + high) / 2
+    center.z = low.z
+    body.data.transform(Matrix.Translation(-center))
+    for material in body.data.materials:
+        for node in material.node_tree.nodes:
+            if node.type == "BSDF_PRINCIPLED":
+                node.inputs["Metallic"].default_value = .10
+    rig, legs = build_rig(body, FITS[args.fit])
+    assert all(abs(sum(group.weight for group in vertex.groups) - 1) < 1e-5 for vertex in body.data.vertices)
+    animate(rig, legs)
+    for joint in rig.pose.bones:
+        joint.matrix_basis.identity()
+    bpy.context.scene.render.fps = 30
+    bpy.context.scene.frame_set(1)
+    for obj in bpy.context.scene.objects:
+        obj.select_set(obj in (body, rig))
+    bpy.ops.file.pack_all()
+    bpy.ops.wm.save_as_mainfile(filepath=str(args.output / "animal.blend"))
+    bpy.ops.export_scene.gltf(filepath=str(args.output / "animal.glb"), export_format="GLB",
+                              use_selection=True, export_animation_mode="NLA_TRACKS",
+                              export_force_sampling=True, export_frame_range=False)
+
+
+if __name__ == "__main__":
+    main()
