@@ -2430,3 +2430,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-MULTI-ENEMY-FEEDBACK-PACING - Measure readability and delay during consecutive enemy actions.
 
 - [x] 3D-COINCIDENT-ATTACK-LABELS - Make concurrent results on the same unit readable without increasing turn duration.
+
+- [x] 3D-NATIVE-SUPPORT-ACTIONS - Verify and capture native First Aid and Psi Focus alongside their real AP and state changes.
