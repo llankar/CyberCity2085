@@ -2421,3 +2421,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-MAP-ARTWORK-IMPORT-OPTIMIZATION - Compare a lower-cost map texture candidate at startup and tactical zoom.
 
 - [x] 3D-MAP-ARTWORK-BATCH - Qualify texture compaction on additional representative maps.
+
+- [x] 3D-CURRENT-NATIVE-MAP-COVERAGE - Recheck all current local map IDs and native imports after texture changes.
