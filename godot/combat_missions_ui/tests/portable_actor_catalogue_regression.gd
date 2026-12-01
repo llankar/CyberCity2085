@@ -40,6 +40,10 @@ func run() -> void:
 				player = actor.get_meta("animation_player") as AnimationPlayer
 			if player != null and not player.get_animation_list().is_empty():
 				animated += 1
+				if not key.begins_with("vehicle_") and not Array(player.get_animation_list()).any(
+						func(clip: StringName) -> bool: return "death" in str(clip).to_lower()):
+					missing_animations += 1
+					push_error("Missing native death clip on combatant: " + key)
 			elif not (key.begins_with("vehicle_aerial_") and key.ends_with("_crashed")):
 				missing_animations += 1
 				push_error("Missing animation on non-wreck actor: " + key)

@@ -2364,3 +2364,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-SUPPORT-DRONE-DEATH — Export, review and verify the missing support drone loss-of-lift clip.
 
 - [x] 3D-WINDOWS-EBE9A757-DRONE — Include the revised drone in the queued release and rerun packaged catalogue selection.
+
+- [x] 3D-COMBATANT-DEATH-COVERAGE — Verify every packaged combatant has a native Death clip.
