@@ -353,6 +353,8 @@ func weapon_muzzle_position(key: String, tokens: Dictionary, active_key: String,
 func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 	if not has_environment_model():
 		return
+	# All actors share the same non-orthogonal projection in this sync.
+	var inverse := Transform2D(_u_axis, _v_axis, iso_origin).affine_inverse()
 	for key in _actor_models.keys():
 		if not tokens.has(key) or _actor_models[key].token != tokens[key]:
 			_actor_models[key].model.queue_free()
@@ -383,8 +385,6 @@ func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 			token.queue_redraw()
 			_actor_models[key] = {"token": token, "model": model}
 		var actor: Node3D = _actor_models[key].model
-		# The isometric axes are not orthogonal, so use the full affine inverse.
-		var inverse := Transform2D(_u_axis, _v_axis, iso_origin).affine_inverse()
 		var uv := inverse * Vector2(token.position)
 		var target := Vector3(uv.x * GRID_COLS - GRID_COLS * .5, 0,
 			uv.y * GRID_ROWS - GRID_ROWS * .5)
