@@ -2053,3 +2053,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Compare exact Violet Fixer and Yellow Strike movement and matte materials together in the native combat HUD.
 - [ ] Resolve the exact humanoid artwork keys through the ordinary handoff and review the action clips before release.
 - [x] Preserve optional explicit agent artwork through Godot squad handoff and check the legacy default.
+- [x] Capture Shoot, Melee and Death for both exact staged agents in native Godot.
+- [ ] Fit compatible hand-held weapons for Violet Fixer and Yellow Strike and check their aim silhouette without movement highlights.
