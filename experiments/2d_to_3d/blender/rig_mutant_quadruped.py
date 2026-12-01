@@ -56,6 +56,51 @@ FITS = {
         "head": ((0, -.23, .48), (0, -.42, .56)),
         "head_boundary": -.25,
     },
+    "crocodile": {
+        "front": ((.16, -.12, .17), (.19, -.12, .08), (.21, -.18, .025)),
+        "rear": ((.16, .15, .16), (.19, .16, .08), (.20, .20, .025)),
+        "head": ((0, -.16, .20), (0, -.43, .14)),
+        "head_boundary": -.20,
+        "head_floor": .05,
+        "tail": ((0, .23, .15), (0, .44, .09)),
+        "tail_floor": .05,
+    },
+    "mole": {
+        "front": ((.17, -.12, .42), (.18, -.19, .24), (.19, -.25, .035)),
+        "rear": ((.16, .25, .36), (.16, .26, .17), (.17, .27, .04)),
+        "head": ((0, -.20, .40), (0, -.44, .30)),
+    },
+    "bear": {
+        "front": ((.17, -.15, .44), (.17, -.18, .23), (.17, -.23, .04)),
+        "rear": ((.17, .28, .40), (.17, .28, .18), (.17, .32, .04)),
+        "head": ((0, -.21, .46), (0, -.44, .39)),
+        "head_boundary": -.25,
+    },
+    "lizard": {
+        "front": ((.16, -.17, .27), (.18, -.18, .13), (.19, -.23, .03)),
+        "rear": ((.16, .15, .28), (.18, .16, .14), (.20, .20, .035)),
+        "head": ((0, -.22, .29), (0, -.44, .22)),
+        "tail": ((0, .24, .20), (0, .44, .14)),
+        "tail_floor": .08,
+    },
+    "scarab": {
+        "front": ((.15, -.17, .34), (.16, -.19, .17), (.17, -.23, .035)),
+        "rear": ((.15, .20, .31), (.16, .20, .16), (.17, .25, .035)),
+        "head": ((0, -.23, .34), (0, -.43, .29)),
+        "tail": ((0, .24, .36), (0, .44, .43)),
+        "tail_floor": .25,
+    },
+    "quillback": {
+        "front": ((.16, -.13, .33), (.18, -.13, .17), (.19, -.17, .03)),
+        "rear": ((.16, .23, .29), (.17, .23, .15), (.19, .25, .03)),
+        "head": ((0, -.22, .32), (0, -.43, .21)),
+    },
+    "turtle": {
+        "front": ((.17, -.18, .18), (.18, -.19, .10), (.18, -.23, .035)),
+        "rear": ((.17, .22, .18), (.18, .23, .10), (.18, .25, .035)),
+        "head": ((0, -.23, .22), (0, -.44, .19)),
+        "head_floor": .08,
+    },
 }
 
 
@@ -94,17 +139,19 @@ def build_rig(body, fit):
 
     groups = {joint.name: body.vertex_groups.new(name=joint.name) for joint in armature.bones}
     head_boundary = fit.get("head_boundary", -.31)
+    head_floor = fit.get("head_floor", .18)
+    tail_floor = fit.get("tail_floor", .38)
     for vertex in body.data.vertices:
         x, y, z = vertex.co
         pair = "front" if y < 0 else "rear"
         hip, knee, _ = fit[pair]
         weights = {"Body": 1.0}
-        if y < head_boundary and z > .18:
+        if y < head_boundary and z > head_floor:
             head = min(1.0, (head_boundary - y) / .12)
             head_name = ("Head.l" if x > 0 else "Head.r") if fit.get("twin_heads") else "Head"
             weights = {"Body": 1.0 - head, head_name: head}
-        elif "tail" in fit and y > .26 and z > .38:
-            tail = min(1.0, (y - .26) / .12, (z - .38) / .09)
+        elif "tail" in fit and y > .26 and z > tail_floor:
+            tail = min(1.0, (y - .26) / .12, (z - tail_floor) / .09)
             weights = {"Body": 1.0 - tail, "Tail": tail}
         elif abs(x) > .035 and abs(y - knee[1]) < .2 and z < hip[2]:
             side = "l" if x > 0 else "r"

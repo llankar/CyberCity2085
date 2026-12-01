@@ -2074,3 +2074,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Review the second quadruped lot together in native Godot and stage eligible models.
 - [x] Load and stage the four second-lot quadrupeds, with isolated Cougar fragments cleaned from a scratch copy.
 - [x] Route Stag, Elk, Cougar and Horse into deterministic small campaign packs.
+- [x] Rig and export the seven remaining standard quadrupeds with the existing gait.
+- [ ] Review the seven third-lot quadrupeds in Godot and fit the remaining winged, multi-legged and upright animals.
