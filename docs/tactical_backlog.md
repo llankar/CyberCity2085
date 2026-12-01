@@ -2639,3 +2639,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — 13 of 16 missing agent cover clips are active locally. Neon Blade, Psi Doctor and Street Medic need individual pose adjustments.
 
 - DONE — Filled the three remaining player cover-clip gaps with restrained stances. Tactical Defend lifecycle on the new assets remains open.
+
+- DONE — Verified Defend, impact, cover resume and manual release for the three individually fitted agents on Convoy Crossing.

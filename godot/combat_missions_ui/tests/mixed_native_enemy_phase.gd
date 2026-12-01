@@ -11,9 +11,10 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2, "Expected catalogue and evidence directory")
+	assert(args.size() in [2, 3], "Expected catalogue, evidence directory and optional defender ID")
 	var catalogue := args[0]
 	var output := args[1]
+	var defender_id := args[2] if args.size() == 3 else ""
 	root.size = Vector2i(1920, 1080)
 	const MAP := "wasteland_outdoor_11_convoy_crossing"
 	var handoff := output.path_join("handoff.json")
@@ -25,7 +26,7 @@ func run() -> void:
 		"map": {"path": "assets/maps/%s.png" % MAP, "environment": "wasteland",
 			"model_3d": catalogue.path_join("maps_3d/%s.glb" % MAP)},
 		"mission": {"title": "Mixed enemy phase", "starting_enemy_count": 3, "risk_level": 3},
-		"squad": [{"name": "Rook", "role": "samurai", "hp": 200, "max_hp": 200}],
+		"squad": [{"name": "Rook", "role": "samurai", "hp": 200, "max_hp": 200, "visual_asset": defender_id}],
 	}))
 	file.close()
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
@@ -59,6 +60,8 @@ func run() -> void:
 	board.sync_environment_actors(scene._unit_tokens, "p0")
 	for index in roles.size():
 		assert(board._actor_scenes.get("individual/" + ACTORS[roles[index]]) != null)
+	if not defender_id.is_empty():
+		await verify_defend(scene, board, defender_id, output)
 	seed(1)
 	var turn: int = scene.turn_number
 	scene._end_player_turn()
@@ -75,3 +78,36 @@ func run() -> void:
 	assert(scene.turn_number == turn + 1 and observed.size() == roles.size(), str(observed))
 	print("MIXED_NATIVE_PHASE_PASS ", observed, " HP=", scene.player_units[0].hp)
 	quit(0)
+
+func verify_defend(scene, board, id: String, output: String) -> void:
+	assert(board._actor_scenes.get("individual/" + id) != null)
+	var unit: Dictionary = scene.player_units[0]
+	var animation: AnimationPlayer = board._actor_models.p0.model.get_meta("animation_player")
+	var ap := int(unit.ap)
+	var defense := int(unit.defense)
+	scene._execute_action("Defend")
+	await create_timer(0.35).timeout
+	assert(int(unit.ap) == ap - 1 and int(unit.defense) == defense + 3)
+	assert(animation.assigned_animation == "CoverStudy")
+	var hp := int(unit.hp)
+	# Use the actual attack resolver with a fixed roll below even the hit floor.
+	var roll_seed := 0
+	while true:
+		seed(roll_seed)
+		if randf() < 0.1:
+			break
+		roll_seed += 1
+	seed(roll_seed)
+	scene._enemy_attack(0, 0, "heavy")
+	await create_timer(0.30).timeout
+	assert(int(unit.hp) < hp and animation.assigned_animation == "Hit")
+	await create_timer(0.55).timeout
+	assert(animation.assigned_animation == "CoverStudy" and 0 in scene.defend_indices)
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(output.path_join("defend-resumed.png")) == OK)
+	scene._execute_action("Defend")
+	await process_frame
+	await process_frame
+	assert(animation.assigned_animation == "Idle" and int(unit.defense) == defense)
+	assert(int(unit.ap) == ap - 1)
+	print("NATIVE_DEFEND_CYCLE_PASS ", id)
