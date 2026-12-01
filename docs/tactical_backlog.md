@@ -2358,3 +2358,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-PLAYER-BALLISTIC-RENDER — Capture and measure an aimed nonlethal hit using exact native actors.
 
 - [x] TACTICAL-PLAYER-MISS-ACCESSIBILITY — Verify one miss feedback event and correct timing in standard and reduced-motion modes.
+
+- [ ] 3D-WINDOWS-EBE9A757-DELTA — Finish autonomous archive and installed verification with the player impact correction.
