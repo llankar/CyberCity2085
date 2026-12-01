@@ -2227,3 +2227,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Twin Axe (IN_PROGRESS):** rigid axes tested in Blender and Godot. Sleeve stretch remains during melee.
 
 - **Bike Scout encounter appearance (DONE):** rotates as a grunt in named outdoor wasteland Raider contracts. Sawblade Marauder needs a ranged presentation or an evidence-backed melee role before encounter selection.
+
+- **Harpoon Gunner (DONE for portable staging and encounter selection):** launcher and firing pose verified. Remove the small remaining fragment near the barrel.

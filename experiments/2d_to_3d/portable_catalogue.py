@@ -67,6 +67,7 @@ ANIMATED_ACTOR_IDS = (
     "enemy_raider_09_mohawk_duelist",
     "enemy_raider_05_bike_scout",
     "enemy_raider_01_sawblade_marauder",
+    "enemy_raider_16_harpoon_gunner",
     "enemy_raider_08_shield_brawler", "enemy_raider_18_banner_carrier",
     "enemy_mutant_animal_01_sewer_boar", "enemy_mutant_animal_11_cyber_hyena",
     "enemy_mutant_animal_02_two_head_hound", "enemy_mutant_animal_12_bone_panther",

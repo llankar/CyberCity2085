@@ -27,9 +27,10 @@ func _initialize() -> void:
 		"enemy_raider_19_oil_mechanic",
 		"enemy_raider_05_bike_scout",
 	])
-	passed = passed and heavy_art.size() == 2 and heavy_art.has_all([
+	passed = passed and heavy_art.size() == 3 and heavy_art.has_all([
 		"enemy_raider_02_tire_armor_brute",
 		"enemy_raider_15_skull_helm_heavy",
+		"enemy_raider_16_harpoon_gunner",
 	])
 	handoff["map"]["path"] = "wasteland_interior_tunnel.png"
 	for day in range(1, 13):

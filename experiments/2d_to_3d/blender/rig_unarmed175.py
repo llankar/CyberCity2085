@@ -23,6 +23,7 @@ parser.add_argument("--split-duelist-blade", action="store_true", help="Separate
 parser.add_argument("--split-nailgun", action="store_true", help="Bind the Nailgunner's original tool to its left hand")
 parser.add_argument("--split-sawblade", action="store_true", help="Bind the Marauder's original saw to the right hand")
 parser.add_argument("--split-chain-hook", action="store_true", help="Bind Chain Hook's original tool to the left hand")
+parser.add_argument("--harpoon-gunner-fit", action="store_true", help="Bind the Harpoon Gunner launcher and retain its aiming stance")
 parser.add_argument("--split-raider-banner", action="store_true", help="Separate and bind the Banner Carrier's original standard")
 parser.add_argument("--split-raider-shield", action="store_true", help="Bind the Shield Brawler's detached shield to its left hand")
 parser.add_argument("--split-street-medic-tablet", action="store_true", help="Bind the Street Medic's tablet to its right hand")
@@ -144,11 +145,18 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         args.ronin_blade_fit, args.heavy_breacher_fit, args.armored_vanguard_fit,
         args.red_enforcer_fit, args.twin_blade_fit, args.drone_handler_fit, args.dreadlock_rifle_fit,
         args.yellow_strike_fit, args.blue_scout_fit, args.starver_knife_fit, args.starver_riot_fit,
-        args.mutant_scrap_shield_fit, args.split_sawblade, args.split_chain_hook)):
+        args.mutant_scrap_shield_fit, args.split_sawblade, args.split_chain_hook, args.harpoon_gunner_fit)):
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
-    if args.split_sawblade:
+    if args.harpoon_gunner_fit:
+        prop_faces = {
+            face.index for face in body.data.polygons
+            if 1.10 < face.center.z < 1.34 and (-.63 < face.center.y < -.10 or face.center.y > .43)
+        }
+        prop_name = "RaiderHarpoonLauncher"
+        min_faces = 80
+    elif args.split_sawblade:
         prop_faces = {
             face.index for face in body.data.polygons
             if face.center.x < -.22 and .18 < face.center.z < .81
@@ -370,6 +378,9 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
     prop_mesh = body.data.copy()
     keep_faces(prop_mesh, prop_faces.__contains__)
     removed_faces = prop_faces | offhand_faces if offhand_prop is not None else prop_faces
+    if args.harpoon_gunner_fit:
+        # The source contains a disconnected dart floating ahead of the launcher.
+        removed_faces.update(face.index for face in body.data.polygons if face.center.y <= -.63)
     keep_faces(body.data, lambda index: index not in removed_faces)
     if args.split_sawblade:
         center = Matrix.Translation(Vector((-.16, 0, 0)))
@@ -757,7 +768,7 @@ for label, original in clip_sources:
                 aim = -54 if args.dreadlock_rifle_fit else -24
                 rotation = Quaternion((1, 0, 0), math.radians(aim + 6 * recoil)) @ rest.to_quaternion()
                 location = Vector()
-            if args.rail_sniper_fit and label == "Shoot":
+            if (args.rail_sniper_fit or args.harpoon_gunner_fit) and label == "Shoot":
                 rotation = rest.to_quaternion()
                 location = Vector()
                 if bone.name == "root":

@@ -544,6 +544,7 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 		"heavy": [
 			"enemy_raider_02_tire_armor_brute",
 			"enemy_raider_15_skull_helm_heavy",
+			"enemy_raider_16_harpoon_gunner",
 		],
 	}
 	var raider_art_indices := {}
@@ -626,7 +627,8 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 			starver_heavy_index += 1
 		elif category == "raider" and not contract_id.is_empty() and raider_art.has(sub):
 			var variants: Array = raider_art[sub]
-			var index: int = raider_art_indices.get(sub, posmod(contract_id.hash(), variants.size()))
+			var start_hash := mixed_contract_hash if sub == "heavy" else contract_hash
+			var index: int = raider_art_indices.get(sub, posmod(start_hash, variants.size()))
 			u["visual_asset"] = variants[index % variants.size()]
 			raider_art_indices[sub] = index + 1
 		if giant:
