@@ -2623,3 +2623,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — New Hit clips verified under enemy fire for Psi Doctor and Neon Blade. Outdoor readability and source-art repairs remain open.
 
 - DONE — Removed the Drone Handler duplicate accessory and detached debris. TODO — Clean the retained drone surface and review Heavy Breacher.
+
+- DONE — Restored a continuous painted shell on the Drone Handler accessory. Movement review at default zoom remains open.
