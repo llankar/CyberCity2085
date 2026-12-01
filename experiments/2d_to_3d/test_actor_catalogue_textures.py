@@ -321,16 +321,19 @@ def test_military_truck_wheel_animation_covers_every_wheel(key, wheel_count):
     assert wheels == {channel["target"]["node"] for channel in clip["channels"]
                       if channel["target"]["path"] == "rotation"}
 
-def test_drone_command_halftrack_scans_with_both_dishes():
+@pytest.mark.parametrize(("key", "scanner_count"), [
+    ("vehicle_terrestrial_military_07_drone_command_halftrack", 2),
+    ("vehicle_terrestrial_military_08_mine_clearer", 1),
+])
+def test_tracked_vehicle_scanner_animation_covers_every_mount(key, scanner_count):
     from glb_document import Glb
     from portable_catalogue import LAB, portable_actor_exports
 
     if not (LAB / "current-catalogue/actors_3d/individual").is_dir():
         pytest.skip("Experimental actor catalogue is not installed")
-    key = "vehicle_terrestrial_military_07_drone_command_halftrack"
     model = Glb(portable_actor_exports()[f"individual/{key}.glb"]).doc
     dishes = {i for i, node in enumerate(model["nodes"]) if node.get("name", "").startswith("CommandScanner_")}
-    assert len(dishes) == 2
+    assert len(dishes) == scanner_count
     idle = next(clip for clip in model["animations"] if clip["name"] == "Idle")
     assert dishes == {channel["target"]["node"] for channel in idle["channels"]
                       if channel["target"]["path"] == "rotation"}

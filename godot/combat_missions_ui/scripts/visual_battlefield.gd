@@ -465,6 +465,7 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		"vehicle_terrestrial_military_05_railgun_destroyer",
 		"vehicle_terrestrial_military_06_recon_buggy",
 		"vehicle_terrestrial_military_07_drone_command_halftrack",
+		"vehicle_terrestrial_military_08_mine_clearer",
 		"vehicle_terrestrial_military_09_anti_air_truck",
 		"vehicle_terrestrial_military_10_shield_generator_carrier",
 	]:
@@ -476,7 +477,10 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		model_scale = 2.2
 		body.scale *= model_scale
 		body.position.y -= bounds.position.y * model_scale
-	if body.find_child("TankHull", true, false) != null or visual_key == "vehicle_terrestrial_military_07_drone_command_halftrack":
+	if body.find_child("TankHull", true, false) != null or visual_key in [
+		"vehicle_terrestrial_military_07_drone_command_halftrack",
+		"vehicle_terrestrial_military_08_mine_clearer",
+	]:
 		actor.set_meta("facing_offset", -PI * 0.5)
 	var players := body.find_children("*", "AnimationPlayer", true, false)
 	if not players.is_empty():

@@ -56,6 +56,7 @@ RELEASE_ACTOR_IDS = (
     "vehicle_terrestrial_military_05_railgun_destroyer",
     "vehicle_terrestrial_military_06_recon_buggy",
     "vehicle_terrestrial_military_07_drone_command_halftrack",
+    "vehicle_terrestrial_military_08_mine_clearer",
     "vehicle_terrestrial_military_09_anti_air_truck",
     "vehicle_terrestrial_military_10_shield_generator_carrier",
     *(f"enemy_{faction}_robot_{role}"
