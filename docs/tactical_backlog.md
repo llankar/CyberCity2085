@@ -2497,3 +2497,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] 3D-ACTOR-SURFACE-GRAIN - Repair open actor surfaces identified in the unlit native comparison.
 
 - [ ] 3D-ROOK-CONTINUOUS-BODY - Transfer weights and verify the continuous 20k textured body in native combat.
+
+- [x] 3D-ROOK-CONTINUOUS-BODY-NATIVE - Promote the closed body after checking native Walk and Katana Slash.
