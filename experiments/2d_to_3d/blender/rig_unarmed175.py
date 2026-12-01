@@ -26,6 +26,7 @@ parser.add_argument("--split-street-medic-tablet", action="store_true", help="Bi
 parser.add_argument("--redline-runner-fit", action="store_true", help="Fit the raised right arm and isolate the original sidearm")
 parser.add_argument("--longcoat-gunner-fit", action="store_true", help="Fit the raised right arm and isolate the Longcoat Gunner rifle")
 parser.add_argument("--neon-blade-fit", action="store_true", help="Recenter Neon Blade and separate both original blades")
+parser.add_argument("--hooded-infiltrator-fit", action="store_true", help="Separate the Hooded Infiltrator's original blades")
 parser.add_argument("--trench-sniper-fit", action="store_true", help="Separate the Trench Sniper rifle after normalizing its facing")
 parser.add_argument("--magenta-pistol-fit", action="store_true", help="Recenter Magenta Pistol and bind the original sidearm")
 parser.add_argument("--silver-pistol-fit", action="store_true", help="Fit Silver Pistol's raised arm and bind the original sidearm")
@@ -99,7 +100,7 @@ prop_hand = "hand_r"
 if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         args.split_raider_banner, args.split_raider_shield, args.split_street_medic_tablet,
         args.redline_runner_fit, args.longcoat_gunner_fit, args.neon_blade_fit, args.trench_sniper_fit,
-        args.magenta_pistol_fit, args.silver_pistol_fit)):
+        args.magenta_pistol_fit, args.silver_pistol_fit, args.hooded_infiltrator_fit)):
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
@@ -124,22 +125,33 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         }
         prop_name = "TrenchSniperRifle"
         min_faces = 80
-    elif args.neon_blade_fit:
-        prop_faces = {
-            face.index for face in body.data.polygons
-            if .32 < face.center.z < .79 and face.center.x < min(-.12, .95 * face.center.z - .81)
-        }
-        offhand_faces = {
-            face.index for face in body.data.polygons
-            if face.center.x > .55 and face.center.z < .75
-        }
+    elif args.neon_blade_fit or args.hooded_infiltrator_fit:
+        if args.neon_blade_fit:
+            prop_faces = {
+                face.index for face in body.data.polygons
+                if .32 < face.center.z < .79 and face.center.x < min(-.12, .95 * face.center.z - .81)
+            }
+            offhand_faces = {
+                face.index for face in body.data.polygons
+                if face.center.x > .55 and face.center.z < .75
+            }
+        else:
+            prop_faces = {
+                face.index for face in body.data.polygons
+                if face.center.x < -.31 and face.center.y < -.12 and .64 < face.center.z < .87
+            }
+            offhand_faces = {
+                face.index for face in body.data.polygons
+                if face.center.x > .43 and .61 < face.center.z < .80
+            }
+        blade_prefix = "Neon" if args.neon_blade_fit else "Infiltrator"
         if len(offhand_faces) < 30:
-            raise ValueError("Expected Neon Blade off-hand geometry")
+            raise ValueError(f"Expected {blade_prefix} off-hand geometry")
         offhand_mesh = body.data.copy()
         keep_faces(offhand_mesh, offhand_faces.__contains__)
-        offhand_prop = bpy.data.objects.new("NeonOffhandBlade", offhand_mesh)
+        offhand_prop = bpy.data.objects.new(f"{blade_prefix}OffhandBlade", offhand_mesh)
         bpy.context.collection.objects.link(offhand_prop)
-        prop_name = "NeonMainBlade"
+        prop_name = f"{blade_prefix}MainBlade"
         min_faces = 80
     elif args.longcoat_gunner_fit:
         prop_faces = {
@@ -199,7 +211,7 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         raise ValueError(f"Expected geometry for {prop_name}")
     prop_mesh = body.data.copy()
     keep_faces(prop_mesh, prop_faces.__contains__)
-    removed_faces = prop_faces | offhand_faces if args.neon_blade_fit else prop_faces
+    removed_faces = prop_faces | offhand_faces if offhand_prop is not None else prop_faces
     keep_faces(body.data, lambda index: index not in removed_faces)
     if args.magenta_pistol_fit:
         center = Matrix.Translation(Vector((-.16, 0, 0)))

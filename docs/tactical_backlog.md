@@ -2143,3 +2143,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Additional agent variants 07-16 (IN_PROGRESS):** six full textured rig trials available. Godot loaded three exact candidates and dispatched three base clips. Equipment and arm deformation remain open before production staging.
 
 - **Silver Pistol (DONE for portable staging):** fitted right arm and rigid sidearm. Sidearm tip refinement remains open.
+
+- **Hooded Infiltrator (DONE for portable staging):** separated dual blades and verified native melee dispatch. Refine clearance from the coat during the turn.
