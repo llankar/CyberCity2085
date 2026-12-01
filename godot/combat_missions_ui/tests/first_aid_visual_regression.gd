@@ -29,7 +29,12 @@ func _initialize() -> void:
 	mission._visual_player_effect("heal", 1)
 	var passed := medic.animation == "heal" and medic.aim == patient.position
 	passed = passed and patient.animation.is_empty()
+	passed = passed and effects.bursts == [["heal", medic.position, patient.position]]
+	effects.bursts.clear()
+	mission.handoff = {"accessibility": {"reduced_motion": true}}
+	mission._visual_player_effect("heal", 1)
 	passed = passed and effects.bursts == [["heal", patient.position, patient.position]]
+	mission.handoff.clear()
 	mission._visual_self_effect("heal")
 	passed = passed and medic.aim == Vector2.ZERO
 	passed = passed and effects.bursts.back() == ["heal", medic.position, medic.position]
