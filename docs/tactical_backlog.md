@@ -2135,3 +2135,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Grounded firing poses (IN_PROGRESS):** Redline Runner update staged. Longcoat Gunner has a fitted rifle and planted pose, with sleeve intersection still to address.
 
 - **Neon Blade (DONE for portable staging):** both original blades follow their respective hands. Main grip cleanup remains in the artistic backlog.
+
+- **Trench Sniper (IN_PROGRESS):** facing and lower-coat binding corrected. Complete the visible rifle and two-hand grip before portable staging.

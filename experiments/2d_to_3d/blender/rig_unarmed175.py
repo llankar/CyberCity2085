@@ -26,6 +26,7 @@ parser.add_argument("--split-street-medic-tablet", action="store_true", help="Bi
 parser.add_argument("--redline-runner-fit", action="store_true", help="Fit the raised right arm and isolate the original sidearm")
 parser.add_argument("--longcoat-gunner-fit", action="store_true", help="Fit the raised right arm and isolate the Longcoat Gunner rifle")
 parser.add_argument("--neon-blade-fit", action="store_true", help="Recenter Neon Blade and separate both original blades")
+parser.add_argument("--trench-sniper-fit", action="store_true", help="Separate the Trench Sniper rifle after normalizing its facing")
 parser.add_argument("--body-fragment-limit", type=int, default=0, help="Remove detached body components up to this vertex count")
 parser.add_argument("--support-clips", action="store_true", help="Retarget the existing PSI and kneeling medical clips")
 parser.add_argument("--remove-psi-doctor-orb", action="store_true", help="Remove the baked PSI effect from the normalized Doctor mesh")
@@ -95,11 +96,18 @@ offhand_prop = None
 prop_hand = "hand_r"
 if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         args.split_raider_banner, args.split_raider_shield, args.split_street_medic_tablet,
-        args.redline_runner_fit, args.longcoat_gunner_fit, args.neon_blade_fit)):
+        args.redline_runner_fit, args.longcoat_gunner_fit, args.neon_blade_fit, args.trench_sniper_fit)):
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
-    if args.neon_blade_fit:
+    if args.trench_sniper_fit:
+        prop_faces = {
+            face.index for face in body.data.polygons
+            if face.center.y < -.22 and .85 < face.center.z < 1.24
+        }
+        prop_name = "TrenchSniperRifle"
+        min_faces = 80
+    elif args.neon_blade_fit:
         prop_faces = {
             face.index for face in body.data.polygons
             if .32 < face.center.z < .79 and face.center.x < min(-.12, .95 * face.center.z - .81)
@@ -288,7 +296,8 @@ for vertex in body.data.vertices:
     z=vertex.co.z;limit=.20+.20*max(0,min(1,(1.35-z)/.5))
     if args.split_raider_rifle:
         limit = min(limit, 0.31)
-    if z>=1.35 or abs(vertex.co.x)>=limit:continue
+    sniper_coat = args.trench_sniper_fit and z < 1.00
+    if not sniper_coat and (z>=1.35 or abs(vertex.co.x)>=limit):continue
     bad=[weight.group for weight in vertex.groups if weight.group in arm_groups and weight.weight>0]
     if not bad:continue
     for group in bad:body.vertex_groups[group].remove([vertex.index])
@@ -324,6 +333,7 @@ if args.fill_unweighted:
         )]
     groups = {bone.name: body.vertex_groups.get(bone.name) or body.vertex_groups.new(name=bone.name)
               for bone in deform_bones}
+    coat_segments = [segment for segment in segments if segment[0] not in arm_names]
 
     def distance_squared(point, head, axis):
         fraction = max(0.0, min(1.0, (point - head).dot(axis) / max(axis.length_squared, 1e-9)))
@@ -334,11 +344,13 @@ if args.fill_unweighted:
             continue
         candidates = segments
         x, y, z = vertex.co
+        if args.trench_sniper_fit and z < 1.00:
+            candidates = coat_segments
         coat_weight = 0.0
         if args.violet_coat_fit and 0.30 < z < 1.05 and y > 0.10:
             # Fade the rear hem's pelvis influence toward the body.
             coat_weight = min(1.0, (y - 0.10) / 0.08, (z - 0.30) / 0.08, (1.05 - z) / 0.12)
-        if args.remove_psi_doctor_orb and .56 < z < 1.18 and abs(x) < .35:
+        if (args.remove_psi_doctor_orb or args.trench_sniper_fit) and .56 < z < 1.18 and abs(x) < .35:
             # The coat panels and waist wrap should follow the hips.
             coat_weight = min(1.0, (z - .56) / .16, (1.18 - z) / .12, (.35 - abs(x)) / .08)
         if args.separate_leg_weights and z < 0.72:
@@ -440,7 +452,7 @@ for label, original in clip_sources:
                 rotation = rotation @ source_rest[bone.name].to_quaternion().inverted() @ rest.to_quaternion()
             location = source.pose.bones[bone.name].location
             plant_feet = (args.samurai_fit and label in ("Idle", "Shoot", "Melee", "Hit")) or (
-                (args.redline_runner_fit or args.longcoat_gunner_fit) and label == "Shoot"
+                (args.redline_runner_fit or args.longcoat_gunner_fit or args.trench_sniper_fit) and label == "Shoot"
             )
             if plant_feet and (
                 bone.name in ("root", "pelvis") or bone.name.startswith(("thigh_", "calf_", "foot_", "ball_"))
@@ -451,6 +463,11 @@ for label, original in clip_sources:
                 bone.name == "upperarm_r" or any(parent.name == "upperarm_r" for parent in bone.parent_recursive)
             ):
                 rotation = arm_rotation @ rest.to_quaternion()
+                location = Vector()
+            if args.trench_sniper_fit and label == "Shoot" and (
+                bone.name == "upperarm_r" or any(parent.name == "upperarm_r" for parent in bone.parent_recursive)
+            ):
+                rotation = Quaternion((1, 0, 0), math.radians(-24 + 6 * recoil)) @ rest.to_quaternion()
                 location = Vector()
             desired=rotation.to_matrix().to_4x4()
             if bone.parent:
