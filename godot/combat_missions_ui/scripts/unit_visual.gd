@@ -341,9 +341,10 @@ func _spawn_float_text(text: String, color: Color) -> void:
 	label.add_theme_color_override("font_outline_color",Color(0.01,0.02,0.03))
 	label.add_theme_constant_override("outline_size",5)
 	label.scale = Vector2.ONE*factor
-	label.position = Vector2(-20*factor,-_sh-12*factor)
 	label.z_index = 60
 	add_child(label)
+	var extent := label.get_combined_minimum_size() * factor
+	label.position = Vector2(-extent.x * 0.5, _health_bar_rect().position.y - extent.y - 5.0 * factor)
 	var tween := create_tween()
 	tween.tween_property(label,"position:y",label.position.y-30*factor,1.1)
 	tween.parallel().tween_property(label,"modulate:a",0.0,0.65).set_delay(0.45)

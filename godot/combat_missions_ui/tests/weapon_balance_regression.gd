@@ -66,6 +66,12 @@ func run() -> void:
 	await create_timer(0.30).timeout
 	assert(impacts.size() == 1, "the target reacts when the ballistic tracer reaches it")
 	signals.fx_at.disconnect(record_impact)
+	var recipient = live._unit_tokens["e0"]
+	recipient._spawn_float_text("MISS", Color.WHITE)
+	var feedback := recipient.get_child(-1) as Label
+	var extent := feedback.get_combined_minimum_size() * feedback.scale
+	assert(is_equal_approx(feedback.position.x + extent.x * 0.5, 0.0))
+	assert(feedback.position.y + extent.y < recipient._health_bar_rect().position.y)
 	live.selected_action="Missile Salvo"
 	live._apply_missile_salvo(Vector2i(39,27))
 	assert(live.player_units[0].ap==3,"AOE cannot bypass its displayed range or spend AP on an invalid target")
