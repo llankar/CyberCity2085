@@ -2179,3 +2179,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Starver equipment lot (IN_PROGRESS):** Pack Leader staged. Hooded Knife still needs cloth cleanup and Riot Armor needs a clearer shield posture.
 
 - **Pack Leader encounter appearance (DONE):** assigned once to a non-giant heavy in named Starver contracts. Installed package review remains open.
+
+- **Second Starver lot (IN_PROGRESS):** Famine Bloater, Chained and Pale Blind staged. Four other variants still require grip, pose or body fixes.
