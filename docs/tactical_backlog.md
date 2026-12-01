@@ -2491,3 +2491,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-NATIVE-MOVE-MARKERS-ASHFIELD - Review markers among rubble and verify their placement and clearing.
 
 - [x] 3D-NATIVE-CLOSE-SHARP - Raise high quality render sampling within the existing zoom range.
+
+- [x] 3D-NATIVE-CLOSE-SHARP-DENSE - Compare standard and high sampling during a seeded six-robot phase.
