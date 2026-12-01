@@ -2072,3 +2072,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Route all four staged mutant quadrupeds through the campaign pack, prioritizing the Hound and Panther in ruins.
 - [x] Rig and export Rad Stag, Mutant Elk, Irradiated Cougar and Mandible Horse from their exact textured meshes.
 - [ ] Review the second quadruped lot together in native Godot and stage eligible models.
+- [x] Load and stage the four second-lot quadrupeds, with isolated Cougar fragments cleaned from a scratch copy.
