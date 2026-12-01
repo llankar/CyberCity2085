@@ -634,10 +634,14 @@ func run() -> void:
 	mission._try_finish_enemy_turn()
 	assert(arrivals == [1] and mission.turn_side == "enemy")
 	handoff_tokens[1]._moving.custom_step(0.30)
-	mission._enemy_feedback_until = mission.elapsed_time + 0.18
+	var fx = preload("res://scripts/combat_visual_fx.gd")
+	mission._enemy_feedback_until = mission.elapsed_time + fx.BALLISTIC_TRAIL_TIME
 	mission._try_finish_enemy_turn()
 	assert(arrivals == [1, 3] and mission.turn_side == "enemy")
-	mission.elapsed_time += 0.19
+	mission.elapsed_time += fx.BALLISTIC_TRAVEL_TIME
+	mission._try_finish_enemy_turn()
+	assert(mission.turn_side == "enemy", "The tracer is still visible at impact")
+	mission.elapsed_time += fx.BALLISTIC_TRAIL_TIME - fx.BALLISTIC_TRAVEL_TIME + 0.01
 	mission._try_finish_enemy_turn()
 	assert(arrivals == [1, 3] and mission.turn_side == "player" and mission.turn_number == 4)
 	for slot in handoff_tokens.size():

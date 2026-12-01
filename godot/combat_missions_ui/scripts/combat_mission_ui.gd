@@ -131,6 +131,7 @@ var enemy_turn_timer  : float = 0.0
 var _enemy_handoff_pending := false
 var _enemy_feedback_until := 0.0
 const ENEMY_FEEDBACK_BEAT := 0.18
+const VisualFX = preload("res://scripts/combat_visual_fx.gd")
 var enemy_turn_duration: float = 0.9
 var combat_log    : Array[String] = []
 var deploy_rect   : Rect2 = Rect2()
@@ -326,7 +327,7 @@ func _build_children() -> void:
 	_units_layer.name = "UnitsLayer"
 	_map_root.add_child(_units_layer)
 	_units_layer.y_sort_enabled = visual_mode
-	_visual_fx = preload("res://scripts/combat_visual_fx.gd").new()
+	_visual_fx = VisualFX.new()
 	_visual_fx.z_index = 50
 	_map_root.add_child(_visual_fx)
 
@@ -2539,7 +2540,8 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 			if turn_side == "enemy" and visual_mode and _is_enemy_visible_to_player(enemy_index) \
 					and is_instance_valid(_unit_tokens.get(ekey)) and is_instance_valid(_unit_tokens.get(pkey)) \
 					and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
-				_enemy_feedback_until = elapsed_time + ENEMY_FEEDBACK_BEAT
+				var beat := VisualFX.BALLISTIC_TRAIL_TIME if attack_type == "FIRE" else ENEMY_FEEDBACK_BEAT
+				_enemy_feedback_until = maxf(_enemy_feedback_until, elapsed_time + beat)
 			CombatSignals.audio_event.emit(enemy_audio)
 			var recipient = _unit_tokens.get(pkey)
 			if is_instance_valid(recipient):

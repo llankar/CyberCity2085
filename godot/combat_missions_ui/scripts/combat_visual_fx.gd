@@ -3,6 +3,8 @@ extends Node2D
 var quality := 2
 var effects: Array[Dictionary] = []
 const LIMIT := 64
+const BALLISTIC_TRAVEL_TIME := 0.24
+const BALLISTIC_TRAIL_TIME := 0.32
 const LIGHTING = preload("res://scripts/visual_lighting.gd")
 var _glow: Texture2D
 
@@ -47,15 +49,15 @@ func _draw() -> void:
 				var drift := Vector2(sin(float(i)*2.4)*t*20,-t*(22+float(i)*8))*px
 				draw_circle(b+drift,(5+t*(12+float(i)*3))*px,Color(0.12,0.15,0.18,(1-t)*0.22))
 		elif kind in ["fire","plasma"]:
-			var travel := clampf(age/0.24,0,1)
+			var travel := clampf(age/BALLISTIC_TRAVEL_TIME,0,1)
 			var tip := a.lerp(b,travel)
 			var tail := a.lerp(b,maxf(0,travel-0.20))
-			if age < 0.32:
+			if age < BALLISTIC_TRAIL_TIME:
 				draw_line(tail,tip,Color(col,0.16),12*px,true)
 				draw_line(tail,tip,col,(4.0 if kind == "plasma" else 2.8)*px,true)
 				draw_circle(tip,(4.5 if kind == "plasma" else 2.5)*px,Color(0.9,1,1,col.a))
-			if quality > 0 and age >= .20:
-				var impact_age := age-.20
+			if quality > 0 and age >= BALLISTIC_TRAVEL_TIME:
+				var impact_age := age-BALLISTIC_TRAVEL_TIME
 				var sparks := 9 if quality == 2 else 4
 				for index in range(sparks):
 					var angle := float(index)*2.39996

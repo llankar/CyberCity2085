@@ -2233,3 +2233,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Scrap Sniper and Flame Lancer (IN_PROGRESS):** Scrap Sniper staged and assigned to sniper, with aim height still open. Flame Lancer needs equipment separation.
 
 - [ ] Flame Lancer 3D: finish materials and raise the firing grip. The complete separate launcher is modeled and bound, and the Convoy Crossing trial checked all four sampled actions.
+
+- [x] Align the enemy phase handoff with ballistic tracer expiry. Verified in the native fog regression and two-enemy capture.
