@@ -2024,3 +2024,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Stage exact animated Spider Tank and Drone Carrier models with grouped native action checks.
 - [x] Route Drone Carrier and Spider Tank to lab and ruins encounters and synchronize their walk clips with distance.
 - [x] Rig four separate Drone Carrier rotor joints and verify animation channels and retained native stride.
+- [x] Review Drone Carrier and Spider Tank at multiple distance-driven walk phases in the tactical HUD.
