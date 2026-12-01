@@ -2095,3 +2095,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Load and stage the exact Mohawk Duelist with conditional native blade visibility.
 - [x] Review six additional Raider sources and rig Dust Preacher, Explosive Thrower and Nailgunner.
 - [ ] Fit compatible equipment and review the second Raider trio in Godot.
+- [x] Capture the second exact Raider trio in Godot and isolate the remaining presentation gaps.
