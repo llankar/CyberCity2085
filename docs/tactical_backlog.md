@@ -2123,3 +2123,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Cyber Doc 3D hand equipment (IN_PROGRESS):** two rigid-grip Blender trials exposed remaining fused faces and coat distortion. Continue source cleanup before adding this agent to the production catalogue.
 
 - **Additional agent variants (IN_PROGRESS):** Chrome Medic staged after Godot action checks. Street Medic and Redline Runner need accessory and pose cleanup before selection.
+
+- **Street Medic and Redline Runner (IN_PROGRESS):** hip-weight trials retained in the lab. Use the measured front/profile projections to isolate the tablet and align the raised arm before the next export.
