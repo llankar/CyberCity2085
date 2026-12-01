@@ -231,13 +231,18 @@ var _cutaway_span := 0.0
 const ENVIRONMENT_MIN_PIXELS_PER_CELL := 40
 const ENVIRONMENT_STANDARD_MAX_PIXELS_PER_CELL := 80
 const ENVIRONMENT_HIGH_MAX_PIXELS_PER_CELL := 128
-const ENVIRONMENT_HIGH_QUALITY_SAMPLE_SCALE := 1.45
+const ENVIRONMENT_HIGH_QUALITY_SAMPLE_SCALE := 1.6
 const ENVIRONMENT_RESOLUTION_STEP := 8
 
 
 func _update_environment_resolution() -> void:
 	if not has_environment_model() or source_rect.size.x <= 0.0:
 		return
+	var antialiasing := Viewport.MSAA_2X if quality >= 2 else Viewport.MSAA_DISABLED
+	if _environment_view.msaa_3d != antialiasing:
+		_environment_view.msaa_3d = antialiasing
+		if _actor_models.is_empty():
+			_environment_view.render_target_update_mode = SubViewport.UPDATE_ONCE
 	var projected_width := absf(_environment_uvs[2].x - _environment_uvs[0].x)
 	projected_width = maxf(projected_width, absf(_environment_uvs[3].x - _environment_uvs[1].x))
 	if is_zero_approx(projected_width):
@@ -609,6 +614,13 @@ func _load_actor_scene(asset_key: String) -> PackedScene:
 			if document.append_from_file(path, state) == OK:
 				var model := document.generate_scene(state) as Node3D
 				if model != null:
+					# Imported samplers can request nearest filtering. Smooth actor
+					# materials before caching so every instance uses the same sampler.
+					for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+						for surface in mesh.get_surface_override_material_count():
+							var material := mesh.get_active_material(surface) as BaseMaterial3D
+							if material != null:
+								material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 					packed = PackedScene.new()
 					if packed.pack(model) != OK:
 						packed = null

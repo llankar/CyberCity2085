@@ -49,6 +49,16 @@ func run() -> void:
 			passed = false
 		field.rotate_environment(1)
 	var checkpoint = load("res://scripts/tactical_checkpoint.gd")
+	field._update_environment_resolution()
+	var high_resolution := viewport.size
+	if viewport.msaa_3d != Viewport.MSAA_2X:
+		push_error("High quality native combat must antialias 3D geometry")
+		passed = false
+	field.quality = 1
+	field._update_environment_resolution()
+	if viewport.msaa_3d != Viewport.MSAA_DISABLED or viewport.size.x > high_resolution.x:
+		push_error("Medium quality must preserve the lighter render path")
+		passed = false
 	checkpoint.restore_orientation({"camera": {"quarter_turns": 3}}, combat)
 	if field.environment_quarter_turns != 3 or field.world_to_cell(field.cell_to_world(Vector2i(8, 10))) != Vector2i(8, 10):
 		push_error("Restored rotation displaced the tactical grid")

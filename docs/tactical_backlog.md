@@ -2601,3 +2601,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — Six military ground surface repairs now active locally, including APC and Riot Crawler. Tracked and half-track models remain open.
 
 - IN_PROGRESS — Nine of ten military ground vehicle repairs active locally. Mine Clearer requires source repair; tracked in-combat movement remains open.
+
+- IN_PROGRESS — Native 3D combat clarity: render settings and zoom regression covered; visual comparison and performance at tactical zoom pending.
