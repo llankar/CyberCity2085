@@ -2539,3 +2539,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — Raider surface repair. Twelve local bodies promoted across two groups. Remaining bodies, Bike Scout rig and live melee encounters are open.
 
 - IN_PROGRESS — Raider surface repair. Nineteen repaired bodies are active locally. Bike Scout needs separate rig and geometry assessment.
+
+- DONE — Local surface repair on all twenty numbered Raiders, including the mounted Bike Scout. Rider weapon and death staging remain open.
