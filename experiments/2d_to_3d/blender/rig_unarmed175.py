@@ -51,6 +51,7 @@ parser.add_argument("--cyber-jaw-fit", action="store_true", help="Separate the C
 parser.add_argument("--starver-lunge", action="store_true", help="Use a compact source-based melee lunge")
 parser.add_argument("--preserve-ranged-grip", action="store_true", help="Retain source weapon posture during fire and limit gait deformation")
 parser.add_argument("--corp-samurai-blade", choices=("grunt", "elite"), help="Recover the original Samurai infantry blade")
+parser.add_argument("--legacy-accessory", choices=("commander", "heavy", "starver_commander", "starver_grunt", "mutant_grunt", "raider_grunt"))
 parser.add_argument("--bone-sprinter-fit", action="store_true", help="Fit the asymmetric Bone Sprinter limbs after a -90 degree source yaw")
 parser.add_argument("--drone-handler-fit", action="store_true", help="Separate the floating drone and keep it rigid relative to the torso")
 parser.add_argument("--raider-drone-fit", action="store_true", help="Bind the Scavenger drone rigidly to the upper torso")
@@ -157,11 +158,30 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         args.yellow_strike_fit, args.blue_scout_fit, args.starver_knife_fit, args.starver_riot_fit,
         args.mutant_scrap_shield_fit, args.split_sawblade, args.split_chain_hook, args.harpoon_gunner_fit,
         args.scrap_sniper_fit, args.raider_drone_fit, args.dust_preacher_fit, args.twin_axe_fit,
-        args.cyber_jaw_fit, args.corp_samurai_blade)):
+        args.cyber_jaw_fit, args.corp_samurai_blade, args.legacy_accessory)):
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
-    if args.scrap_sniper_fit:
+    if args.legacy_accessory:
+        # Bounds measured on each normalized source projection.
+        bounds, recenter = {
+            "commander": ((-.72, -.32, -.30, .14, .04, .66), (-.10, -.14, 0)),
+            "heavy": ((-.62, -.26, -.81, -.07, .35, 1.10), (0, -.18, 0)),
+            "starver_commander": ((-.65, -.19, -.61, .18, .70, .85), (-.21, -.27, 0)),
+            "starver_grunt": ((-.63, -.20, -.46, .18, .54, .87), (-.16, -.20, 0)),
+            "mutant_grunt": ((-.68, -.12, -.71, .06, .46, 1.16), (-.10, -.27, 0)),
+            "raider_grunt": ((.16, .60, .35, .50, .96, 1.08), (.21, 0, 0)),
+        }[args.legacy_accessory]
+        x0, x1, y0, y1, z0, z1 = bounds
+        prop_faces = {
+            face.index for face in body.data.polygons
+            if x0 < face.center.x < x1 and y0 < face.center.y < y1 and z0 < face.center.z < z1
+        }
+        prop_name = "LegacyWeapon"
+        min_faces = 30
+        if args.legacy_accessory == "raider_grunt":
+            prop_hand = "hand_l"
+    elif args.scrap_sniper_fit:
         prop_faces = {
             face.index for face in body.data.polygons
             if face.center.y < -.26 and 1.00 < face.center.z < 1.24
@@ -449,6 +469,10 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         # The source contains a disconnected dart floating ahead of the launcher.
         removed_faces.update(face.index for face in body.data.polygons if face.center.y <= -.63)
     keep_faces(body.data, lambda index: index not in removed_faces)
+    if args.legacy_accessory:
+        center = Matrix.Translation(Vector(recenter))
+        body.data.transform(center)
+        prop_mesh.transform(center)
     if args.split_sawblade:
         center = Matrix.Translation(Vector((-.16, 0, 0)))
         body.data.transform(center)

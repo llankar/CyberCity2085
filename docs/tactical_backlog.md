@@ -2313,3 +2313,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] Stage exact Hulk, Pit Fighter, Gasmask Scavenger and Hive Scarred after grouped native checks.
 - [ ] Review mutant role assignment and polish the Hulk shell and Hive Scarred facing.
+
+- [x] Stage exact generic Commander, Heavy and Mutant Grunt after grouped native checks.
+- [ ] Fit the three remaining legacy Starver and Raider grips and remove visible duplicate fragments.
