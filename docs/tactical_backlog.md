@@ -2244,3 +2244,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Route Flame Lancer to ranged Raider heavies. The seeded regression verifies all four appearances and unchanged encounter data.
 
 - [ ] Drone Scavenger 3D: review planted drone-command pose and run native action comparison. Original drone is now separate from deforming body geometry.
+
+- [ ] Drone Scavenger follow-up: select a compatible encounter role and use the drone as visual shot origin. Portable selection and four native action checks are complete.

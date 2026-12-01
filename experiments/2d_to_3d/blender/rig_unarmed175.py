@@ -793,6 +793,11 @@ for label, original in clip_sources:
                 location = Vector()
                 if bone.name == "root":
                     location = rest.to_3x3().inverted() @ Vector((0, .035 * recoil, 0))
+            if args.raider_drone_fit and label == "Shoot":
+                rotation = rest.to_quaternion()
+                location = Vector()
+                if bone.name == "lowerarm_l" or any(parent.name == "lowerarm_l" for parent in bone.parent_recursive):
+                    rotation = Quaternion((1, 0, 0), math.radians(-18 * recoil)) @ rotation
             desired=rotation.to_matrix().to_4x4()
             if bone.parent:
                 relative=bone.parent.bone.matrix_local.inverted()@rest

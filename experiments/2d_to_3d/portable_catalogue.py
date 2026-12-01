@@ -67,6 +67,7 @@ ANIMATED_ACTOR_IDS = (
     "enemy_raider_09_mohawk_duelist",
     "enemy_raider_05_bike_scout",
     "enemy_raider_03_flame_lancer",
+    "enemy_raider_11_drone_scavenger",
     "enemy_raider_04_scrap_sniper",
     "enemy_raider_01_sawblade_marauder",
     "enemy_raider_16_harpoon_gunner",
