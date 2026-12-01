@@ -5,6 +5,7 @@ var effects: Array[Dictionary] = []
 const LIMIT := 64
 const BALLISTIC_TRAVEL_TIME := 0.24
 const BALLISTIC_TRAIL_TIME := 0.32
+const BALLISTIC_KINDS := ["fire", "plasma", "emp", "sensor_lock"]
 const THROW_RELEASE_TIME := 0.39
 const THROW_FLIGHT_TIME := 0.28
 const LIGHTING = preload("res://scripts/visual_lighting.gd")
@@ -46,6 +47,8 @@ func _draw() -> void:
 		var col := Color(1,0.72,0.22,1-t)
 		if kind in ["psi","heal"]: col = Color(0.7,0.35,1,1-t) if kind == "psi" else Color(0.1,1,0.65,1-t)
 		elif kind == "plasma": col = Color(0.15,0.85,1,1-t)
+		elif kind == "emp": col = Color(0.2,0.75,1,1-t)
+		elif kind == "sensor_lock": col = Color(0.95,0.36,0.85,1-t)
 		if quality > 0 and kind not in ["smoke", "throw"]:
 			_draw_flash(a,b,kind,age,t,col,px)
 		if kind == "smoke":
@@ -56,7 +59,7 @@ func _draw() -> void:
 			var tip := a.lerp(b, t) - Vector2(0, sin(t * PI) * 55 * px)
 			draw_circle(tip, 4.0 * px, Color(0.55, 1.0, 0.25))
 			draw_circle(tip, 2.0 * px, Color(1.0, 0.75, 0.3))
-		elif kind in ["fire","plasma"]:
+		elif kind in BALLISTIC_KINDS:
 			var travel := clampf(age/BALLISTIC_TRAVEL_TIME,0,1)
 			var tip := a.lerp(b,travel)
 			var tail := a.lerp(b,maxf(0,travel-0.20))
@@ -66,6 +69,11 @@ func _draw() -> void:
 				draw_circle(tip,(4.5 if kind == "plasma" else 2.5)*px,Color(0.9,1,1,col.a))
 			if quality > 0 and age >= BALLISTIC_TRAVEL_TIME:
 				var impact_age := age-BALLISTIC_TRAVEL_TIME
+				if kind == "emp":
+					draw_arc(b, (6.0 + impact_age * 42.0) * px, 0, TAU, 20, col, 1.5 * px, true)
+				elif kind == "sensor_lock":
+					var radius := maxf(4.0, 10.0 - impact_age * 20.0) * px
+					draw_rect(Rect2(b - Vector2.ONE * radius, Vector2.ONE * radius * 2.0), col, false, 1.5 * px)
 				var sparks := 9 if quality == 2 else 4
 				for index in range(sparks):
 					var angle := float(index)*2.39996

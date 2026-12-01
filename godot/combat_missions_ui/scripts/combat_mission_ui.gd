@@ -3397,12 +3397,14 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 		return impact_delay
 	var kind := "melee" if action_type == "MELEE" else ("psi" if action_type.begins_with("PSI") else "fire")
 	if "Plasma" in action_name: kind = "plasma"
-	attacker.play_action("fire" if kind == "plasma" else kind,toward)
+	elif action_name == "EMP Pulse": kind = "emp"
+	elif action_name == "Sensor Lock": kind = "sensor_lock"
+	attacker.play_action("fire" if kind in VisualFX.BALLISTIC_KINDS else kind,toward)
 	var a: Vector2 = attacker.position-Vector2(0,attacker._sh*0.55)
 	var b: Vector2 = toward-Vector2(0,target._sh*0.5)
 	var throwing := kind == "fire" and str(attacker.unit_data.get("visual_asset", "")) == "enemy_raider_12_explosive_thrower" \
 		and not bool(handoff.get("accessibility", {}).get("reduced_motion", false))
-	if kind in ["fire", "plasma"] and visual_mode and _battlefield.has_environment_model():
+	if kind in VisualFX.BALLISTIC_KINDS and visual_mode and _battlefield.has_environment_model():
 		var active_key := "p%d" % active_player_index if turn_side == "player" else ""
 		var sample_time := VisualFX.THROW_RELEASE_TIME if throwing else 0.22
 		var muzzle: Vector2 = _battlefield.weapon_muzzle_position(attacker_key, _unit_tokens, active_key, sample_time)

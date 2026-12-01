@@ -122,6 +122,11 @@ func run() -> void:
 		await create_timer(0.30).timeout
 		assert(missed.size() == 1, "A miss has exactly one audio event in either motion mode")
 	signals.audio_event.disconnect(record_miss)
+	var recon_effects := {"EMP Pulse": "emp", "Sensor Lock": "sensor_lock"}
+	for attack: String in recon_effects:
+		var travel: float = live._visual_attack("p0", "e0", "FIRE", attack)
+		assert(is_equal_approx(travel, 0.24))
+		assert(live._visual_fx.effects.back().kind == recon_effects[attack])
 	DirAccess.remove_absolute(live.handoff_path)
 	live.queue_free();await process_frame
 	print("WEAPON_BALANCE_CHECKS_PASSED")
