@@ -399,12 +399,32 @@ func _create_float_text(text: String, color: Color) -> Label:
 			rise = -minf(rise, maxf(0.0, (view.end.y - (canvas * (start + Vector2(0, extent.y))).y) / zoom))
 		else:
 			rise = minf(rise, (screen_label.position.y - view.position.y) / zoom)
+		start = _space_feedback(start, extent, canvas, view)
 	label.position = start
+	label.add_to_group("combat_impact_labels")
 	var tween := label.create_tween()
 	tween.tween_property(label,"position:y",start.y-rise,1.1)
 	tween.parallel().tween_property(label,"modulate:a",0.0,0.65).set_delay(0.45)
 	tween.tween_callback(label.queue_free)
 	return label
+
+func _space_feedback(start: Vector2, extent: Vector2, canvas: Transform2D, view: Rect2) -> Vector2:
+	var bounds := canvas * Rect2(start, extent)
+	var neighbors: Array[Rect2] = []
+	for other: Label in get_tree().get_nodes_in_group("combat_impact_labels"):
+		if other.get_parent() == self or other.get_viewport() != get_viewport():
+			continue
+		if not other.is_visible_in_tree() or other.modulate.a < 0.1:
+			continue
+		var rect := other.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, other.get_combined_minimum_size())
+		neighbors.append(rect.grow(4.0))
+	# Favor horizontal separation so labels remain distinct as both rise.
+	var stride := maxf(bounds.size.x, 40.0)
+	for lane in [0, 1, -1, 2, -2]:
+		var candidate := Rect2(bounds.position + Vector2(lane * stride, 0), bounds.size)
+		if view.encloses(candidate) and not neighbors.any(func(rect: Rect2): return rect.intersects(candidate)):
+			return canvas.affine_inverse() * candidate.position
+	return start
 
 func _body_height() -> float:
 	# Terrain scale, independent of HUD size, window resolution and camera zoom.

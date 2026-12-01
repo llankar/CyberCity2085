@@ -2651,3 +2651,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Phantom impact and recovery verified under actual AI fire at default tactical zoom. Mixed-unit crowding can still hide the airframe.
 
 - DONE — Same-target floating feedback remains readable for impacts staggered across nearby frames. Cross-target overlaps remain open.
+
+- DONE — New adjacent-unit feedback uses nearby free screen positions. Highly crowded multi-target captures remain open.

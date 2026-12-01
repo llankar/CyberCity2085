@@ -1,6 +1,7 @@
 extends SceneTree
 func _initialize() -> void:call_deferred("run")
 func run() -> void:
+	root.size = Vector2i(1280, 720)
 	var scene=load("res://scripts/combat_mission_ui.gd").new()
 	assert(scene._action_range("Pistol Shot")>=6)
 	assert(scene._action_range("Rifle Burst")>=18)
@@ -135,6 +136,22 @@ func run() -> void:
 	recipient.play_hit(0, false)
 	await process_frame
 	assert(recipient._feedback_label.text == "MISS")
+	var neighbor = live._unit_tokens["p0"]
+	var neighbor_position: Vector2 = neighbor.global_position
+	var neighbor_bar: Vector2 = neighbor.get_global_transform_with_canvas() * neighbor._health_bar_rect().get_center()
+	var recipient_bar: Vector2 = recipient.get_global_transform_with_canvas() * recipient._health_bar_rect().get_center()
+	var center: Vector2 = recipient.get_viewport_rect().get_center()
+	recipient.global_position += view_transform.affine_inverse().basis_xform(center - recipient_bar)
+	neighbor.global_position += view_transform.affine_inverse().basis_xform(center - neighbor_bar)
+	var latest: Label = recipient._create_float_text("MISS", Color.WHITE)
+	var latest_bounds := latest.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, latest.get_combined_minimum_size())
+	var adjacent: Label = neighbor._create_float_text("MISS", Color.WHITE)
+	var adjacent_bounds := adjacent.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, adjacent.get_combined_minimum_size())
+	assert(not latest_bounds.intersects(adjacent_bounds), "Adjacent feedback labels must not overlap")
+	neighbor.global_position = neighbor_position
+	recipient.global_position = original_position
+	latest.queue_free()
+	adjacent.queue_free()
 	live.selected_action="Missile Salvo"
 	live._apply_missile_salvo(Vector2i(39,27))
 	assert(live.player_units[0].ap==3,"AOE cannot bypass its displayed range or spend AP on an invalid target")
