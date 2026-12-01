@@ -21,6 +21,8 @@ parser.add_argument("--samurai-fit", action="store_true", help="Fit joints to th
 parser.add_argument("--split-raider-rifle", action="store_true", help="Separate the rifle of the cleaned Raider Heavy source")
 parser.add_argument("--split-duelist-blade", action="store_true", help="Separate the exact Mohawk Duelist blade before binding")
 parser.add_argument("--split-nailgun", action="store_true", help="Bind the Nailgunner's original tool to its left hand")
+parser.add_argument("--split-sawblade", action="store_true", help="Bind the Marauder's original saw to the right hand")
+parser.add_argument("--split-chain-hook", action="store_true", help="Bind Chain Hook's original tool to the left hand")
 parser.add_argument("--split-raider-banner", action="store_true", help="Separate and bind the Banner Carrier's original standard")
 parser.add_argument("--split-raider-shield", action="store_true", help="Bind the Shield Brawler's detached shield to its left hand")
 parser.add_argument("--split-street-medic-tablet", action="store_true", help="Bind the Street Medic's tablet to its right hand")
@@ -142,11 +144,26 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         args.ronin_blade_fit, args.heavy_breacher_fit, args.armored_vanguard_fit,
         args.red_enforcer_fit, args.twin_blade_fit, args.drone_handler_fit, args.dreadlock_rifle_fit,
         args.yellow_strike_fit, args.blue_scout_fit, args.starver_knife_fit, args.starver_riot_fit,
-        args.mutant_scrap_shield_fit)):
+        args.mutant_scrap_shield_fit, args.split_sawblade, args.split_chain_hook)):
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
-    if args.mutant_scrap_shield_fit:
+    if args.split_sawblade:
+        prop_faces = {
+            face.index for face in body.data.polygons
+            if face.center.x < -.22 and .18 < face.center.z < .81
+        }
+        prop_name = "MarauderSaw"
+        min_faces = 80
+    elif args.split_chain_hook:
+        prop_faces = {
+            face.index for face in body.data.polygons
+            if face.center.x > .34 and .45 < face.center.z < .87
+        }
+        prop_name = "RaiderChainHook"
+        min_faces = 80
+        prop_hand = "hand_l"
+    elif args.mutant_scrap_shield_fit:
         prop_faces = {
             face.index for face in body.data.polygons
             if face.center.x > .34 and face.center.y < -.10 and .27 < face.center.z < 1.53
@@ -354,6 +371,13 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
     keep_faces(prop_mesh, prop_faces.__contains__)
     removed_faces = prop_faces | offhand_faces if offhand_prop is not None else prop_faces
     keep_faces(body.data, lambda index: index not in removed_faces)
+    if args.split_sawblade:
+        center = Matrix.Translation(Vector((-.16, 0, 0)))
+        body.data.transform(center)
+        prop_mesh.transform(center)
+        prop_mesh.transform(Matrix.Translation(Vector((.04, -.11, .13))))
+    if args.split_chain_hook:
+        prop_mesh.transform(Matrix.Translation(Vector((-.07, -.10, .21))))
     if args.drone_handler_fit:
         center = Matrix.Translation(Vector((-.15, -.30, 0)))
         body.data.transform(center)
