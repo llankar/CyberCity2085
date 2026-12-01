@@ -2507,3 +2507,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] 3D-ACTOR-SURFACE-INVENTORY - Process the 164 prioritized repair candidates by rig and visual family.
 
 - [x] 3D-CONTINUOUS-ACTOR-BATCH-FOUR - Promote Null, Railgun Sniper, Flame Unit and heavy powered armor surfaces.
+
+- [x] 3D-STANDARD-POWER-ARMOR-CONTINUOUS - Promote the closed standard armor after grouped native movement and action review.
