@@ -3414,8 +3414,7 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 	elif action_name == "EMP Pulse": kind = "emp"
 	elif action_name == "Sensor Lock": kind = "sensor_lock"
 	elif action_type == "FIRE" and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
-		if str(attacker.unit_data.get("visual_asset", "")) in VisualFX.SHOULDER_LAUNCHER_ASSETS:
-			kind = "rocket"
+		kind = VisualFX.ACTOR_FIRE_EFFECTS.get(str(attacker.unit_data.get("visual_asset", "")), kind)
 	attacker.play_action("fire" if kind in VisualFX.BALLISTIC_KINDS else kind,toward)
 	var a: Vector2 = attacker.position-Vector2(0,attacker._sh*0.55)
 	var b: Vector2 = toward-Vector2(0,target._sh*0.5)
