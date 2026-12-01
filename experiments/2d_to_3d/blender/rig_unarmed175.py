@@ -27,6 +27,7 @@ parser.add_argument("--redline-runner-fit", action="store_true", help="Fit the r
 parser.add_argument("--longcoat-gunner-fit", action="store_true", help="Fit the raised right arm and isolate the Longcoat Gunner rifle")
 parser.add_argument("--neon-blade-fit", action="store_true", help="Recenter Neon Blade and separate both original blades")
 parser.add_argument("--trench-sniper-fit", action="store_true", help="Separate the Trench Sniper rifle after normalizing its facing")
+parser.add_argument("--magenta-pistol-fit", action="store_true", help="Recenter Magenta Pistol and bind the original sidearm")
 parser.add_argument("--body-fragment-limit", type=int, default=0, help="Remove detached body components up to this vertex count")
 parser.add_argument("--support-clips", action="store_true", help="Retarget the existing PSI and kneeling medical clips")
 parser.add_argument("--remove-psi-doctor-orb", action="store_true", help="Remove the baked PSI effect from the normalized Doctor mesh")
@@ -96,11 +97,19 @@ offhand_prop = None
 prop_hand = "hand_r"
 if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         args.split_raider_banner, args.split_raider_shield, args.split_street_medic_tablet,
-        args.redline_runner_fit, args.longcoat_gunner_fit, args.neon_blade_fit, args.trench_sniper_fit)):
+        args.redline_runner_fit, args.longcoat_gunner_fit, args.neon_blade_fit, args.trench_sniper_fit,
+        args.magenta_pistol_fit)):
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
-    if args.trench_sniper_fit:
+    if args.magenta_pistol_fit:
+        prop_faces = {
+            face.index for face in body.data.polygons
+            if face.center.x < -.15 and .65 < face.center.z < .88
+        }
+        prop_name = "MagentaSidearm"
+        min_faces = 80
+    elif args.trench_sniper_fit:
         prop_faces = {
             face.index for face in body.data.polygons
             if face.center.y < -.22 and .85 < face.center.z < 1.24
@@ -184,6 +193,10 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
     keep_faces(prop_mesh, prop_faces.__contains__)
     removed_faces = prop_faces | offhand_faces if args.neon_blade_fit else prop_faces
     keep_faces(body.data, lambda index: index not in removed_faces)
+    if args.magenta_pistol_fit:
+        center = Matrix.Translation(Vector((-.16, 0, 0)))
+        body.data.transform(center)
+        prop_mesh.transform(center)
     if args.neon_blade_fit:
         center = Matrix.Translation(Vector((-.20, 0, 0)))
         for mesh in (body.data, prop_mesh, offhand_mesh):
@@ -452,7 +465,8 @@ for label, original in clip_sources:
                 rotation = rotation @ source_rest[bone.name].to_quaternion().inverted() @ rest.to_quaternion()
             location = source.pose.bones[bone.name].location
             plant_feet = (args.samurai_fit and label in ("Idle", "Shoot", "Melee", "Hit")) or (
-                (args.redline_runner_fit or args.longcoat_gunner_fit or args.trench_sniper_fit) and label == "Shoot"
+                (args.redline_runner_fit or args.longcoat_gunner_fit or args.trench_sniper_fit
+                 or args.magenta_pistol_fit) and label == "Shoot"
             )
             if plant_feet and (
                 bone.name in ("root", "pelvis") or bone.name.startswith(("thigh_", "calf_", "foot_", "ball_"))

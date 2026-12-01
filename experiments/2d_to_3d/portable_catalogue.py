@@ -18,6 +18,7 @@ ACTOR_EXPORTS = {
 }
 ANIMATED_ACTOR_IDS = (
     "agent_diverse_01_neon_blade",
+    "agent_diverse_03_magenta_pistol",
     "agent_diverse_08_holo_hacker",
     "agent_diverse_05_psi_doctor",
     "agent_diverse_06_street_medic",

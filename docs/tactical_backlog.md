@@ -2137,3 +2137,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Neon Blade (DONE for portable staging):** both original blades follow their respective hands. Main grip cleanup remains in the artistic backlog.
 
 - **Trench Sniper (IN_PROGRESS):** facing and lower-coat binding corrected. Complete the visible rifle and two-hand grip before portable staging.
+
+- **Magenta Pistol (DONE for portable staging):** original pistol attached to the right hand. Aim height and grip refinement remain open.
