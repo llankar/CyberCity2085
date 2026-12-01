@@ -131,3 +131,15 @@ static func place_encounter(players: Array[Dictionary], enemies: Array[Dictionar
 			used.append(next)
 			followups.append([next.x, next.y])
 		objective["phase_cells"] = followups
+
+static func place_decorative_vehicles(vehicles: Array[Dictionary], players: Array[Dictionary],
+		enemies: Array[Dictionary], objective: Dictionary, board) -> void:
+	var occupied: Array[Vector2i] = [objective.get("cell", Vector2i(-1, -1))]
+	for group: Array in [players, enemies]:
+		for unit: Dictionary in group:
+			occupied.append(unit["position"])
+	for vehicle: Dictionary in vehicles:
+		var cell: Vector2i = board.nearest_open_cell(vehicle["position"], occupied)
+		if cell.x >= 0:
+			vehicle["position"] = cell
+			occupied.append(cell)

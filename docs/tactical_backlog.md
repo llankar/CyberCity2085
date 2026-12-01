@@ -2401,3 +2401,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] 3D-RECON-BUGGY-TACTICAL-PAINT - Improve body readability against outdoor rubble.
 
 - [x] 3D-RECON-BUGGY-OLIVE-GRADE - Promote the tested olive paint grade and preserve its wheel tracks.
+
+- [x] 3D-GENERATED-VEHICLE-SPAWNS - Keep decorative vehicle centers out of walls, units and the main objective.
+- [ ] 3D-GENERATED-VEHICLE-FOOTPRINTS - Inspect rendered clearance for generated vehicles on representative maps.
