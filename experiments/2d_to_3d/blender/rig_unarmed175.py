@@ -47,6 +47,7 @@ parser.add_argument("--pit-fighter-fit", action="store_true", help="Remove Pit F
 parser.add_argument("--red-enforcer-fit", action="store_true", help="Fit the Red Enforcer's raised arm and sidearm")
 parser.add_argument("--twin-blade-fit", action="store_true", help="Separate the Twin Blade Adept's original blades")
 parser.add_argument("--drone-handler-fit", action="store_true", help="Separate the floating drone and keep it rigid relative to the torso")
+parser.add_argument("--raider-drone-fit", action="store_true", help="Bind the Scavenger drone rigidly to the upper torso")
 parser.add_argument("--heavy-breacher-fit", action="store_true", help="Fit Heavy Breacher's raised arm and separate its weapon")
 parser.add_argument("--armored-vanguard-fit", action="store_true", help="Separate Armored Vanguard's forward weapon geometry")
 parser.add_argument("--magenta-pistol-fit", action="store_true", help="Recenter Magenta Pistol and bind the original sidearm")
@@ -147,7 +148,7 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         args.red_enforcer_fit, args.twin_blade_fit, args.drone_handler_fit, args.dreadlock_rifle_fit,
         args.yellow_strike_fit, args.blue_scout_fit, args.starver_knife_fit, args.starver_riot_fit,
         args.mutant_scrap_shield_fit, args.split_sawblade, args.split_chain_hook, args.harpoon_gunner_fit,
-        args.scrap_sniper_fit)):
+        args.scrap_sniper_fit, args.raider_drone_fit)):
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
@@ -224,6 +225,14 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         }
         prop_name = "DreadlockRifle"
         min_faces = 80
+    elif args.raider_drone_fit:
+        prop_faces = {
+            face.index for face in body.data.polygons
+            if face.center.x > .17 and face.center.y < -.25 and 1.24 < face.center.z < 1.52
+        }
+        prop_name = "ScavengerDrone"
+        min_faces = 100
+        prop_hand = "spine_03"
     elif args.drone_handler_fit:
         prop_faces = {
             face.index for face in body.data.polygons
@@ -398,6 +407,8 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         prop_mesh.transform(Matrix.Translation(Vector((.04, -.11, .13))))
     if args.split_chain_hook:
         prop_mesh.transform(Matrix.Translation(Vector((-.07, -.10, .21))))
+    if args.raider_drone_fit:
+        prop_mesh.transform(Matrix.Translation(Vector((.18, -.18, .18))))
     if args.drone_handler_fit:
         center = Matrix.Translation(Vector((-.15, -.30, 0)))
         body.data.transform(center)

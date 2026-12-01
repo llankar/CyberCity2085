@@ -2242,3 +2242,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Flame Lancer production follow-up: choose a compatible encounter role and review low aim and sleeve deformation. The textured model is selected in the portable catalogue.
 
 - [x] Route Flame Lancer to ranged Raider heavies. The seeded regression verifies all four appearances and unchanged encounter data.
+
+- [ ] Drone Scavenger 3D: review planted drone-command pose and run native action comparison. Original drone is now separate from deforming body geometry.
