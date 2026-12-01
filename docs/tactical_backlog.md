@@ -2521,3 +2521,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — Remaining continuous actor bodies. The three multi-legged giants are active in the local catalogue after grouped native movement and action checks. Review leg clearance in spaced enemy encounters and continue the corporate family.
 
 - IN_PROGRESS — Corporate actor grain. Four Corp 37 infantry bodies are repaired and active locally. Continue with Samurai corporation infantry, powered armor and robots.
+
+- IN_PROGRESS — Corporate actor grain. All eight Corp 37 and Samurai infantry repairs are active in the local catalogue. The corporate powered armor and robot bodies remain open.
