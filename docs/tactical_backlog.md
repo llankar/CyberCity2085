@@ -2189,3 +2189,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Third Starver lot encounter rotation (DONE):** Split Jaw and Long Claw can appear as grunts, and Corpse Soldier as a non-giant heavy. Installed package review remains open.
 
 - **First humanoid mutant lot (IN_PROGRESS):** Spine Stalker and Irradiated Medic staged. Remaining silhouettes and role actions need review.
+
+- **Humanoid mutant appearance rotation (DONE):** Spine Stalker and Irradiated Medic rotate among non-giant grunts. Medic support clip dispatch checked independently in Godot.

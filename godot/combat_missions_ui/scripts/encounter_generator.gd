@@ -518,6 +518,8 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 	]
 	var animal_offset := 2 if analysis["location"] == "ruins" else 0
 	var contract_id := str(mission.get("id", ""))
+	var mutant_grunt_art := ["enemy_mutant_02_spine_stalker", "enemy_mutant_05_irradiated_medic"]
+	var mutant_grunt_index := posmod(contract_id.hash(), mutant_grunt_art.size())
 	var raider_art := {
 		"grunt": [
 			"enemy_raider_07_wasteland_medic",
@@ -595,6 +597,9 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 		}
 		if theme == "mutant_animal":
 			u["visual_asset"] = animal_art[(i + animal_offset) % animal_art.size()]
+		elif category == "mutant" and sub == "grunt" and not giant and not contract_id.is_empty():
+			u["visual_asset"] = mutant_grunt_art[mutant_grunt_index % mutant_grunt_art.size()]
+			mutant_grunt_index += 1
 		elif category == "starver" and sub == "grunt" and not contract_id.is_empty():
 			u["visual_asset"] = starver_grunt_art[starver_grunt_index % starver_grunt_art.size()]
 			starver_grunt_index += 1
