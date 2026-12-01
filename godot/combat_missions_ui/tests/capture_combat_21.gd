@@ -97,6 +97,11 @@ func run() -> void:
 		var file := FileAccess.open(output.path_join("handoff.json"),FileAccess.WRITE)
 		if "--entities" in args:
 			payload["support_assets"]=[{"name":"Mantis","asset_type":"power_armor","hp":40},{"name":"Combat Robot","asset_type":"combat_robot","hp":36}]
+			if not portable_maps.is_empty():
+				# Exercise exact GLBs even when the portable catalogue has no 2D assets.
+				var identities := ["agent_diverse_01_neon_blade", "agent_diverse_04_trench_sniper", "agent_diverse_05_psi_doctor"]
+				for index in identities.size():
+					payload.squad[index]["visual_asset"] = identities[index]
 		file.store_string(JSON.stringify(payload));file.close()
 		var started_usec:=Time.get_ticks_usec()
 		seed(2085)
@@ -113,6 +118,10 @@ func run() -> void:
 		scene._set_visual_quality(capture_quality)
 		await create_timer(.05 if art_review else 2.15).timeout
 		if art_review:scene._banner.hide() # Inspect scenery after the transient turn announcement.
+		if not portable_maps.is_empty() and "--entities" in args:
+			for agent: Dictionary in payload.squad:
+				assert(scene._battlefield._actor_scenes.get("individual/" + agent.visual_asset) != null,
+					"Portable capture did not load the requested native model: " + agent.visual_asset)
 		assert(scene.environment_depth_enabled==intended_depth)
 		if "--entities" in args:
 			scene.enemy_units[1]["visual_asset"]="enemy_corp_37_robot_grunt"

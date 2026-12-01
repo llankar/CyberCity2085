@@ -410,6 +410,10 @@ func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 			var role := str(token.unit_data.get("role", "")).to_lower()
 			var asset_type := str(token.unit_data.get("asset_type", "")).to_lower()
 			var visual_key := str(token.visual_key)
+			var declared_key := str(token.unit_data.get("visual_asset", ""))
+			# Native asset identity does not depend on the matching sprite loading.
+			if declared_key.is_valid_identifier() and _load_actor_scene("individual/" + declared_key) != null:
+				visual_key = declared_key
 			var kind := "vehicle" if key.begins_with("v") or role == "vehicle" else (
 				"robot" if role == "robot" or asset_type.ends_with("_robot") else
 				"enemy" if key.begins_with("e") else "agent")

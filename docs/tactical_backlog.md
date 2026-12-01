@@ -2603,3 +2603,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — Nine of ten military ground vehicle repairs active locally. Mine Clearer requires source repair; tracked in-combat movement remains open.
 
 - IN_PROGRESS — Native 3D combat clarity: render settings and zoom regression covered; visual comparison and performance at tactical zoom pending.
+
+- DONE — Reviewed factory close-zoom High/Medium renders and verified three distinct GLBs from explicit squad identities. Full identity coverage and cross-map performance remain open.
