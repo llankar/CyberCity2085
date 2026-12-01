@@ -8,6 +8,11 @@ func run() -> void:
 	var output := args[0]
 	var catalogue := args[1]
 	var reduced := "--reduced" in OS.get_cmdline_user_args()
+	var hit_target := ""
+	var hit_option := args.find("--hit-target")
+	if hit_option >= 0:
+		assert(hit_option + 1 < args.size())
+		hit_target = args[hit_option + 1]
 	root.size = Vector2i(1920, 1080)
 	var fixture := output.path_join("handoff.json")
 	var file := FileAccess.open(fixture, FileAccess.WRITE)
@@ -17,7 +22,7 @@ func run() -> void:
 		"map": {"path":"assets/maps/city_interior_server_room.png", "environment":"city",
 			"model_3d":catalogue.path_join("maps_3d/city_interior_server_room.glb")},
 		"mission":{"title":"Breach the AI Node Cache", "id":"sm_act4_archive", "enemy_theme":"corp_samurai_robot", "risk_level":9, "objective_type":"sabotage"},
-		"squad":[{"name":"Rook","role":"samurai","hp":200,"max_hp":200}],
+		"squad":[{"name":"Rook","role":"samurai","hp":200,"max_hp":200,"visual_asset":hit_target}],
 	}))
 	file.close()
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
@@ -53,7 +58,10 @@ func run() -> void:
 	scene._spawn_all_tokens()
 	scene._update_player_visibility()
 	scene._sync_display()
-	scene._camera.zoom = Vector2.ONE * scene._close_zoom()
+	if hit_target.is_empty():
+		scene._camera.zoom = Vector2.ONE * scene._close_zoom()
+	else:
+		scene._frame_squad()
 	scene._camera.position = board.cell_to_world(origin).lerp(board.cell_to_world(starts.back()), 0.5)
 	scene._camera.force_update_scroll()
 	await create_timer(.15).timeout
@@ -63,16 +71,34 @@ func run() -> void:
 	var first_turn: float = scene.elapsed_time
 	var fire_times: Array[float] = []
 	var hit_times: Array[float] = []
+	var hit_actions: Array[String] = []
 	root.get_node("CombatSignals").audio_event.connect(func(key: String):
 		if key == "fire": fire_times.append(scene.elapsed_time-first_turn)
-		elif key in ["hit", "miss"]: hit_times.append(scene.elapsed_time-first_turn)
+		elif key in ["hit", "miss"]:
+			hit_times.append(scene.elapsed_time-first_turn)
+			if key == "hit": hit_actions.append(scene._unit_tokens.p0.model_action)
 	)
+	var captured_hit := false
 	while scene.turn_number == turn and scene.elapsed_time-first_turn < 8:
 		await process_frame
+		if not hit_target.is_empty() and not captured_hit:
+			assert(board._actor_scenes.get("individual/" + hit_target) != null)
+			var animation: AnimationPlayer = board._actor_models.p0.model.get_meta("animation_player")
+			if animation.current_animation == "Hit" and animation.current_animation_position >= 0.06:
+				assert(not hit_times.is_empty())
+				await RenderingServer.frame_post_draw
+				assert(root.get_texture().get_image().save_png(output.path_join("agent-hit.png")) == OK)
+				captured_hit = true
 	var duration: float = scene.elapsed_time-first_turn
 	print("DENSE_PHASE reduced=", reduced, " fires=", fire_times, " impacts=", hit_times, " duration=", duration, " hp=", scene.player_units[0].hp)
 	assert(fire_times.size() == 6 and hit_times.size() == 6 and scene.turn_number == turn+1)
 	assert(int(scene.player_units[0].hp) == 164)
+	if not hit_target.is_empty():
+		assert(captured_hit and not hit_actions.is_empty() and hit_actions.all(func(action: String): return action == "hit"))
+		var delay := hit_times[0] - fire_times[0]
+		if not reduced:
+			assert(absf(delay - preload("res://scripts/combat_visual_fx.gd").BALLISTIC_TRAVEL_TIME) < 0.06)
+		print("NATIVE_AGENT_IMPACT_PASS ", hit_target, " first impact delay=", delay)
 	var spread: float = fire_times.back() - fire_times.front()
 	if reduced:
 		assert(spread < .03 and duration < 1.0)
