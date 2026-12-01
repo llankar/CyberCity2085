@@ -2444,3 +2444,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-EQUIPMENT-DISPLAY-PARITY - Clarify campaign inventory range and bonus fields alongside native actions.
 
 - [x] TACTICAL-SQUAD-WEAPON-LABEL-FIT - Fit range and effective attribute values in compact Squad cards.
+
+- [x] 3D-CLAW-DEMOLISHER-NATIVE-FIRE - Verify the exact ruins heavy model and its ranged feedback on Ashfield Ruins.
