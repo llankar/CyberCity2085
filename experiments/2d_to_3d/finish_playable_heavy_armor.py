@@ -1,4 +1,4 @@
-"""Regrade the playable heavy suit's amber plates for tactical visibility."""
+"""Regrade selected actor textures for tactical visibility."""
 import argparse
 from io import BytesIO
 from pathlib import Path
@@ -9,7 +9,7 @@ from PIL import Image
 from glb_document import Glb
 
 
-def finish(source, output):
+def finish(source, output, profile="heavy"):
     model = Glb(source)
     material, = model.doc["materials"]
     pbr = material["pbrMetallicRoughness"]
@@ -23,10 +23,21 @@ def finish(source, output):
     rgb = pixels[:, :, :3].astype(np.float32) / 255.0
     red, green, blue = np.moveaxis(rgb, -1, 0)
     # Feather the color selection to preserve chipped edges and painted wear.
-    amber = np.clip((red - green - .035) * 7, 0, 1)
-    amber *= np.clip((green - blue - .045) * 7, 0, 1)
-    graded = np.clip(rgb * [1.32, 1.09, .90], 0, 1)
-    pixels[:, :, :3] = np.rint(255 * (rgb + (graded - rgb) * amber[:, :, None]))
+    if profile == "standard":
+        mask = np.clip((np.minimum(green, blue) - red) * 10, 0, 1)
+        graded = np.clip(rgb * [1.0, 1.30, 1.52], 0, 1)
+        pbr["metallicFactor"] = .55
+    elif profile == "infiltrator":
+        saturation = rgb.max(axis=2) - rgb.min(axis=2)
+        mask = np.clip((.19 - saturation) * 7, 0, 1)
+        mask *= np.clip((.66 - rgb.max(axis=2)) * 4, 0, 1)
+        graded = np.clip(rgb * [1.06, 1.10, 1.35], 0, 1)
+    else:
+        mask = np.clip((red - green - .035) * 7, 0, 1)
+        mask *= np.clip((green - blue - .045) * 7, 0, 1)
+        graded = np.clip(rgb * [1.32, 1.09, .90], 0, 1)
+        pbr["metallicFactor"] = .55
+    pixels[:, :, :3] = np.rint(255 * (rgb + (graded - rgb) * mask[:, :, None]))
     encoded = BytesIO()
     Image.fromarray(pixels).save(encoded, "PNG")
     data = encoded.getvalue()
@@ -34,7 +45,6 @@ def finish(source, output):
     view["byteOffset"] = len(model.bin)
     view["byteLength"] = len(data)
     model.bin.extend(data)
-    pbr["metallicFactor"] = .55
     model.save(output)
 
 
@@ -42,5 +52,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--profile", choices=("heavy", "standard", "infiltrator"), default="heavy")
     args = parser.parse_args()
-    finish(args.source, args.output)
+    finish(args.source, args.output, args.profile)
