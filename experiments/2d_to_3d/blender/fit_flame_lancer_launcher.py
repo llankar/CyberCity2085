@@ -32,6 +32,32 @@ def raise_firing_grip(rig, track, scene, angle):
     track.mute = False
 
 
+def align_carry_grip(rig, scene, hand, firing_orientation):
+    """Keep the tank under the barrel in the main walking pose."""
+    tracks = rig.animation_data.nla_tracks
+    track = tracks["Walk"]
+    strip = track.strips[0]
+    tracks["Shoot"].mute = True
+    track.mute = False
+    start, end = round(strip.frame_start), round(strip.frame_end)
+    scene.frame_set((start + end) // 2)
+    correction = hand.matrix.to_quaternion().inverted() @ firing_orientation
+    poses = {}
+    for frame in range(start, end + 1):
+        scene.frame_set(frame)
+        poses[frame] = hand.rotation_quaternion.copy() @ correction
+
+    animation = rig.animation_data
+    track.mute = True
+    animation.action = strip.action
+    animation.action_slot = strip.action_slot
+    offset = strip.action_frame_start - strip.frame_start
+    for frame, rotation in poses.items():
+        hand.rotation_quaternion = rotation
+        hand.keyframe_insert("rotation_quaternion", frame=frame + offset)
+    animation.action = None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--launcher", type=Path, required=True)
@@ -42,6 +68,7 @@ def main():
     parser.add_argument("--length", type=float, default=0.78)
     parser.add_argument("--triangles", type=int, default=6000)
     parser.add_argument("--aim-lift", type=float, default=0.0, help="Firing forearm lift in degrees.")
+    parser.add_argument("--align-carry", action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     scene = bpy.context.scene
     rig = next(
@@ -84,6 +111,8 @@ def main():
     palm = hand.head.lerp(hand.tail, 0.6)
     placement = Matrix.Translation(palm - grip * scale) @ Matrix.Scale(scale, 4)
     bind = hand.bone.matrix_local @ hand.matrix.inverted() @ placement @ rotation
+    if args.align_carry:
+        align_carry_grip(rig, scene, hand, hand.matrix.to_quaternion())
 
     for obj in meshes:
         mesh_transform = bind @ obj.matrix_world
