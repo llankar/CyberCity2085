@@ -72,6 +72,17 @@ func run() -> void:
 	var extent := feedback.get_combined_minimum_size() * feedback.scale
 	assert(is_equal_approx(feedback.position.x + extent.x * 0.5, 0.0))
 	assert(feedback.position.y + extent.y < recipient._health_bar_rect().position.y)
+	var original_position: Vector2 = recipient.global_position
+	var view_transform: Transform2D = recipient.get_canvas_transform()
+	var bar_center: Vector2 = recipient.get_global_transform_with_canvas() * recipient._health_bar_rect().get_center()
+	recipient.global_position += view_transform.affine_inverse().basis_xform(Vector2(4, 8) - bar_center)
+	recipient._spawn_float_text("MISS", Color.WHITE)
+	var edge_feedback := recipient.get_child(-1) as Label
+	var edge_rect: Rect2 = recipient.get_global_transform_with_canvas() * Rect2(
+		edge_feedback.position, edge_feedback.get_combined_minimum_size() * edge_feedback.scale)
+	assert(recipient.get_viewport_rect().encloses(edge_rect), "Feedback stays visible near the top-left edge")
+	assert(edge_feedback.position.y > recipient._health_bar_rect().end.y)
+	recipient.global_position = original_position
 	live.selected_action="Missile Salvo"
 	live._apply_missile_salvo(Vector2i(39,27))
 	assert(live.player_units[0].ap==3,"AOE cannot bypass its displayed range or spend AP on an invalid target")

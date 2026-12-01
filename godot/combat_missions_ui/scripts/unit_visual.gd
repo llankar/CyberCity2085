@@ -344,9 +344,23 @@ func _spawn_float_text(text: String, color: Color) -> void:
 	label.z_index = 60
 	add_child(label)
 	var extent := label.get_combined_minimum_size() * factor
-	label.position = Vector2(-extent.x * 0.5, _health_bar_rect().position.y - extent.y - 5.0 * factor)
+	var bar := _health_bar_rect()
+	var canvas := get_global_transform_with_canvas()
+	var view := get_viewport_rect()
+	var start := Vector2(-extent.x * 0.5, bar.position.y - extent.y - 5.0 * factor)
+	var rise := 30.0 * factor
+	if view.has_point(canvas * bar.get_center()):
+		var screen_label := canvas * Rect2(start, extent)
+		var adjusted_x := clampf(screen_label.position.x, view.position.x, maxf(view.position.x, view.end.x - screen_label.size.x))
+		start.x = (canvas.affine_inverse() * Vector2(adjusted_x, screen_label.position.y)).x
+		if screen_label.position.y < view.position.y:
+			start.y = bar.end.y + 5.0 * factor
+			rise = -minf(rise, maxf(0.0, (view.end.y - (canvas * (start + Vector2(0, extent.y))).y) / zoom))
+		else:
+			rise = minf(rise, (screen_label.position.y - view.position.y) / zoom)
+	label.position = start
 	var tween := create_tween()
-	tween.tween_property(label,"position:y",label.position.y-30*factor,1.1)
+	tween.tween_property(label,"position:y",start.y-rise,1.1)
 	tween.parallel().tween_property(label,"modulate:a",0.0,0.65).set_delay(0.45)
 	tween.tween_callback(label.queue_free)
 

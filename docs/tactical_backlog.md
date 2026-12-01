@@ -2374,3 +2374,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-SUPPORT-DRONE-LATERAL-CUTAWAY — Clear visual occlusion along the selected drone silhouette and restore walls on deselection.
 
 - [x] TACTICAL-FLOATING-FEEDBACK-LEGIBILITY — Keep damage and miss labels centered above the health bar.
+
+- [x] TACTICAL-FLOATING-FEEDBACK-SCREEN-EDGE — Keep hit and miss labels on-screen when the target bar is visible.
