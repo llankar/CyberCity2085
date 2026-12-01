@@ -34,6 +34,10 @@ func run() -> void:
 		field.sync_environment_actors(tokens, "v0")
 		assert(not token.model_body_visible and field._actor_scenes.get("individual/" + visual_id) != null)
 		var actor: Node3D = field._actor_models.v0.model
+		var scanners := actor.find_children("CommandScanner_*", "MeshInstance3D", true, false)
+		var expected_scanners := 2 if visual_id.ends_with("halftrack") else (1 if visual_id.ends_with("mine_clearer") else 0)
+		assert(scanners.size() == expected_scanners, visual_id)
+		var animation := actor.get_meta("animation_player") as AnimationPlayer
 		for leg in range(1, path.size()):
 			var source: Vector2 = field.cell_to_world(path[leg - 1])
 			var destination: Vector2 = field.cell_to_world(path[leg])
@@ -43,6 +47,15 @@ func run() -> void:
 			field.sync_environment_actors(tokens, "v0")
 			assert(is_equal_approx(actor.position.distance_to(actor_start), 0.5), visual_id)
 			assert(actor.basis.x.normalized().dot(actor_start.direction_to(actor.position)) > 0.99, visual_id)
+			if not scanners.is_empty():
+				assert(animation.current_animation == "Idle", visual_id)
+				animation.seek(0.0, true)
+				var scanner_bases: Array[Basis] = []
+				for scanner: MeshInstance3D in scanners:
+					scanner_bases.append(scanner.basis)
+				animation.seek(0.6, true)
+				for index in scanners.size():
+					assert(not scanners[index].basis.is_equal_approx(scanner_bases[index]), visual_id)
 			token.position = destination
 			token.play_action("idle")
 			field.sync_environment_actors(tokens, "v0")

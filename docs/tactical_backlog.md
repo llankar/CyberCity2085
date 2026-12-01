@@ -2613,3 +2613,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Four tracked military models follow interpolated tactical positions and face both travel directions. Full combat path and visual track review remain open.
 
 - DONE — Four tracked GLBs follow a resolved two-cell combat move, including AP cost and interpolation. Campaign vehicle eligibility and track belt animation were outside this fixture.
+
+- DONE — Existing military wheel and scanner clips verified in motion. TODO — Separate and texture animated track belts for applicable chassis.
