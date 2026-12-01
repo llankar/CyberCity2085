@@ -2396,3 +2396,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] 3D-DARK-UNITS-NATIVE-REVIEW - Compare four exact actor models in the same outdoor tactical fixture.
 - [x] 3D-DARK-UNITS-CONTRAST - Improve the infiltrator body and standard armor readability using the grouped baseline.
+
+- [x] 3D-GROUND-VEHICLE-GROUP - Compare four ground military models in a native Full HD combat scene.
+- [ ] 3D-RECON-BUGGY-TACTICAL-PAINT - Improve body readability against outdoor rubble.
