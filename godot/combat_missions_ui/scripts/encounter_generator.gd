@@ -518,8 +518,14 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 	]
 	var animal_offset := 2 if analysis["location"] == "ruins" else 0
 	var contract_id := str(mission.get("id", ""))
-	var mutant_grunt_art := ["enemy_mutant_02_spine_stalker", "enemy_mutant_05_irradiated_medic"]
-	var mutant_grunt_index := posmod(contract_id.hash(), mutant_grunt_art.size())
+	var contract_hash := contract_id.hash()
+	var mixed_contract_hash := contract_hash ^ (contract_hash >> 8)
+	var mutant_art := {
+		"grunt": ["enemy_mutant_02_spine_stalker", "enemy_mutant_05_irradiated_medic", "enemy_mutant_09_toxin_carrier"],
+		"heavy": ["enemy_mutant_08_crystal_growth", "enemy_mutant_11_cyber_graft"],
+		"elite": ["enemy_mutant_12_plague_monk"],
+	}
+	var mutant_art_indices := {}
 	var raider_art := {
 		"grunt": [
 			"enemy_raider_07_wasteland_medic",
@@ -548,8 +554,7 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 		"enemy_starver_19_corpse_soldier",
 	]
 	# Mix upper bits because generated contract IDs share an identical suffix.
-	var contract_hash := contract_id.hash()
-	var starver_heavy_index := posmod(contract_hash ^ (contract_hash >> 8), starver_heavy_art.size())
+	var starver_heavy_index := posmod(mixed_contract_hash, starver_heavy_art.size())
 	if theme == "mutant_animal" and not contract_id.is_empty():
 		# Vary the opening pair across contracts without consuming encounter RNG.
 		animal_offset += 2 * posmod(contract_id.hash(), ceili(animal_art.size() * 0.5))
@@ -597,9 +602,11 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 		}
 		if theme == "mutant_animal":
 			u["visual_asset"] = animal_art[(i + animal_offset) % animal_art.size()]
-		elif category == "mutant" and sub == "grunt" and not giant and not contract_id.is_empty():
-			u["visual_asset"] = mutant_grunt_art[mutant_grunt_index % mutant_grunt_art.size()]
-			mutant_grunt_index += 1
+		elif category == "mutant" and mutant_art.has(sub) and not giant and not contract_id.is_empty():
+			var variants: Array = mutant_art[sub]
+			var index: int = mutant_art_indices.get(sub, posmod(mixed_contract_hash, variants.size()))
+			u["visual_asset"] = variants[index % variants.size()]
+			mutant_art_indices[sub] = index + 1
 		elif category == "starver" and sub == "grunt" and not contract_id.is_empty():
 			u["visual_asset"] = starver_grunt_art[starver_grunt_index % starver_grunt_art.size()]
 			starver_grunt_index += 1
