@@ -320,3 +320,17 @@ def test_military_truck_wheel_animation_covers_every_wheel(key, wheel_count):
     clip = next(clip for clip in model["animations"] if clip["name"] == "Wheel_Roll")
     assert wheels == {channel["target"]["node"] for channel in clip["channels"]
                       if channel["target"]["path"] == "rotation"}
+
+def test_drone_command_halftrack_scans_with_both_dishes():
+    from glb_document import Glb
+    from portable_catalogue import LAB, portable_actor_exports
+
+    if not (LAB / "current-catalogue/actors_3d/individual").is_dir():
+        pytest.skip("Experimental actor catalogue is not installed")
+    key = "vehicle_terrestrial_military_07_drone_command_halftrack"
+    model = Glb(portable_actor_exports()[f"individual/{key}.glb"]).doc
+    dishes = {i for i, node in enumerate(model["nodes"]) if node.get("name", "").startswith("CommandScanner_")}
+    assert len(dishes) == 2
+    idle = next(clip for clip in model["animations"] if clip["name"] == "Idle")
+    assert dishes == {channel["target"]["node"] for channel in idle["channels"]
+                      if channel["target"]["path"] == "rotation"}
