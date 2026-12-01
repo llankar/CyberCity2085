@@ -2161,3 +2161,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Dreadlock Rifle (IN_PROGRESS):** stable lower coat and firing stance verified, with stock and support hand still obscured. Keep the candidate in preproduction.
 
 - **Yellow Strike (DONE for portable staging):** source sidearm bound and firing stance grounded. Refine the upward wrist angle.
+
+- **Veteran Inquisitor (IN_PROGRESS):** source facing fixed in Blender trial. Coat panel and boot distortion remain before production staging.
