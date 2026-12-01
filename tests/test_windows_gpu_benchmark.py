@@ -10,7 +10,7 @@ def test_benchmark_fixture_forces_rendered_frames_without_tactical_mutation():
     assert '"--gpu-benchmark"' in source
     assert "await RenderingServer.frame_post_draw" in source
     assert "DisplayServer.VSYNC_DISABLED" in source
-    benchmark = source[source.index("func benchmark_rendered_frames"):source.index("func verify_interactions")]
+    benchmark = source[source.index("func benchmark_rendered_frames"):].split("\nfunc ", 1)[0]
     assert "player_units" not in benchmark and "enemy_units" not in benchmark
 
 

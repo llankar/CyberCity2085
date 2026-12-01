@@ -21,6 +21,7 @@ func run() -> void:
 	var reference_catalog := ""
 	var focus_object := ""
 	var portable_root := ""
+	var asset_root := ""
 	var tracked_move_actor := ""
 	for i in range(args.size()-1):
 		if args[i]=="--output": output=args[i+1]
@@ -35,6 +36,7 @@ func run() -> void:
 		elif args[i]=="--focus-object":focus_object=args[i+1]
 		elif args[i]=="--benchmark-frames":benchmark_frames=maxi(120,int(args[i+1]))
 		elif args[i]=="--portable-root":portable_root=args[i+1]
+		elif args[i]=="--asset-root":asset_root=args[i+1]
 		elif args[i]=="--tracked-move":tracked_move_actor=args[i+1]
 	DirAccess.make_dir_recursive_absolute(output)
 	# Persist completed maps across an interrupted desktop/environment session.
@@ -49,7 +51,7 @@ func run() -> void:
 		if filename.get_extension() == "png":
 			fingerprint_parts.append(filename + FileAccess.get_sha256(surface_dir.path_join(filename)))
 	if not reference_catalog.is_empty():fingerprint_parts.append(FileAccess.get_sha256(reference_catalog))
-	fingerprint_parts.append(str([selected_size,capture_quality,"--entities" in args,art_review,candidate_ratio,scale_comparison,"--isometric" in args,tracked_move_actor]))
+	fingerprint_parts.append(str([selected_size,capture_quality,"--entities" in args,art_review,candidate_ratio,scale_comparison,"--isometric" in args,tracked_move_actor,portable_root,asset_root]))
 	var fingerprint:=str(fingerprint_parts).sha256_text()
 	var focus_art: Dictionary=preload("res://scripts/environment_catalog.gd").art_maps().duplicate(true)
 	if not reference_catalog.is_empty():
@@ -75,6 +77,8 @@ func run() -> void:
 			quit(1)
 			return
 		portable_maps = index
+	if not asset_root.is_empty():
+		base = asset_root
 	var maps := ["city_exterior_neon_market_alley","city_industrial_factory_floor","city_interior_blacksite_lab","wasteland_outdoor_01_dust_road_ambush"]
 	if "--depth-catalogue" in args:
 		maps=["cybercity_inner_02_safehouse","city_industrial_factory_floor","city_exterior_neon_market_alley","city_interior_blacksite_lab","wasteland_outdoor_01_dust_road_ambush"]
@@ -94,7 +98,7 @@ func run() -> void:
 		if not selected_prefix.is_empty() and not name.begins_with(selected_prefix):continue
 		var payload := {"asset_base_dir":base,"audio":{"enabled":false},"campaign":{"corp_name":"CYBERCITY 2085"},"mission":{"title":name.replace("_"," "),"objective_text":"Atteindre et sécuriser le terminal","objective_type":"hack","starting_enemy_count":3,"risk_level":3},"map":{"path":"assets/maps/%s.png"%name,"environment":"wasteland" if "wasteland" in name else "city"},"squad":[{"name":"Rook","role":"samurai","hp":24,"max_hp":24,"portrait_path":"assets/ui/portraits/agent_male_01.png"},{"name":"Longshot","role":"sniper","hp":18,"max_hp":24,"portrait_path":"assets/ui/portraits/agent_male_02.png"},{"name":"Oracle","role":"psi","hp":16,"max_hp":20,"portrait_path":"assets/ui/portraits/agent_male_03.png"}]}
 		if candidate_ratio>0:payload.map["presentation"]={"human_height_ratio":candidate_ratio}
-		if not portable_maps.is_empty():payload.map["model_3d"]=portable_maps[name]
+		if not portable_maps.is_empty():payload.map["model_3d"]=portable_root.path_join(portable_maps[name])
 		if "--entity-showcase" in args:payload.mission["enemy_theme"]="corp_samurai"
 		var file := FileAccess.open(output.path_join("handoff.json"),FileAccess.WRITE)
 		if "--entities" in args:

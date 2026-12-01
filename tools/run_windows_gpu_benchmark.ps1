@@ -4,7 +4,8 @@ param(
     [string]$Size = '2560x1440',
     [int]$Frames = 2400,
     [string]$ProjectDirectory,
-    [string]$OutputDirectory
+    [string]$OutputDirectory,
+    [string]$PortableCatalogue
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -15,6 +16,10 @@ $stdout = Join-Path $out 'godot.stdout.log'
 $stderr = Join-Path $out 'godot.stderr.log'
 $fixture = Join-Path $root 'godot\combat_missions_ui\tests\capture_combat_21.gd'
 $arguments = @('--path', ('"{0}"' -f $project), '--audio-driver', 'Dummy', '--script', ('"{0}"' -f $fixture), '--', '--all-maps', '--map', $Map, '--size', $Size, '--art-review', '--entities', '--gpu-benchmark', '--benchmark-frames', $Frames, '--output', ('"{0}"' -f $out))
+if ($PortableCatalogue) {
+    $catalogue = (Resolve-Path -LiteralPath $PortableCatalogue).Path
+    $arguments += @('--portable-root', ('"{0}"' -f $catalogue), '--asset-root', ('"{0}"' -f $root))
+}
 $process = Start-Process -FilePath $Godot -ArgumentList $arguments -PassThru -NoNewWindow -RedirectStandardOutput $stdout -RedirectStandardError $stderr
 $null = $process.Handle
 $started = Get-Date
