@@ -2225,3 +2225,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Raider melee equipment (IN_PROGRESS):** Sawblade Marauder staged, with a small handle gap. Chain Hook and Twin Axe remain open.
 
 - **Twin Axe (IN_PROGRESS):** rigid axes tested in Blender and Godot. Sleeve stretch remains during melee.
+
+- **Bike Scout encounter appearance (DONE):** rotates as a grunt in named outdoor wasteland Raider contracts. Sawblade Marauder needs a ranged presentation or an evidence-backed melee role before encounter selection.

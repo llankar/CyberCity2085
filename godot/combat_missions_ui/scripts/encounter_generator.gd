@@ -547,6 +547,8 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 		],
 	}
 	var raider_art_indices := {}
+	if category == "raider" and analysis["location"] == "wasteland" and not is_interior_map(map):
+		raider_art["grunt"].append("enemy_raider_05_bike_scout")
 	var starver_grunt_art := [
 		"enemy_starver_01_crawler",
 		"enemy_starver_03_hospital_gown",
