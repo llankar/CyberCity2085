@@ -2659,3 +2659,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Current native catalogue loads 122 map IDs and 233 exact actors. Old Windows stage is stale for 231 actor GLBs, six map GLBs and five Godot scripts. Artistic review and final delivery remain open.
 
 - DONE — Measured current native catalogue on Factory Floor, Server Room and Convoy Crossing at 1080p. Active effects and broader hardware coverage remain open.
+
+- DONE — Rook and Longshot have native treatment animations verified on real actions. Remaining loadout-enabled agent clips are open.
