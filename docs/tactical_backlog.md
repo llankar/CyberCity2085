@@ -2050,3 +2050,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Refine Violet Fixer coat and Yellow Strike leg weights on their exact textured meshes, then review their clips in a shared Godot encounter before release selection.
 - [x] Constrain and verify same-side provisional leg weights for Yellow Strike.
 - [x] Export and verify a pelvis-weighted Violet Fixer coat trial for comparison in Godot.
+- [x] Compare exact Violet Fixer and Yellow Strike movement and matte materials together in the native combat HUD.
+- [ ] Resolve the exact humanoid artwork keys through the ordinary handoff and review the action clips before release.
