@@ -270,6 +270,9 @@ if args.fill_unweighted:
         if args.violet_coat_fit and 0.30 < z < 1.05 and y > 0.10:
             # Fade the rear hem's pelvis influence toward the body.
             coat_weight = min(1.0, (y - 0.10) / 0.08, (z - 0.30) / 0.08, (1.05 - z) / 0.12)
+        if args.remove_psi_doctor_orb and .56 < z < 1.18 and abs(x) < .35:
+            # The coat panels and waist wrap should follow the hips.
+            coat_weight = min(1.0, (z - .56) / .16, (1.18 - z) / .12, (.35 - abs(x)) / .08)
         if args.separate_leg_weights and z < 0.72:
             side = "_l" if x > 0 else "_r"
             leg_names = {"thigh" + side, "calf" + side, "foot" + side, "ball" + side}
