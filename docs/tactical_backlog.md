@@ -2119,3 +2119,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Finish removing the baked Psi Doctor effect and refit its raised arm, using the two cut trials as references.
 - [x] Remove visible remaining Psi Doctor orb faces using a UV color check limited to the raised hand.
 - [x] Improve coat weighting and stage the cleaned exact Psi Doctor after native support checks.
+
+- **Cyber Doc 3D hand equipment (IN_PROGRESS):** two rigid-grip Blender trials exposed remaining fused faces and coat distortion. Continue source cleanup before adding this agent to the production catalogue.
