@@ -24,6 +24,7 @@ parser.add_argument("--split-raider-banner", action="store_true", help="Separate
 parser.add_argument("--split-raider-shield", action="store_true", help="Bind the Shield Brawler's detached shield to its left hand")
 parser.add_argument("--body-fragment-limit", type=int, default=0, help="Remove detached body components up to this vertex count")
 parser.add_argument("--support-clips", action="store_true", help="Retarget the existing PSI and kneeling medical clips")
+parser.add_argument("--remove-psi-doctor-orb", action="store_true", help="Remove the baked PSI effect from the normalized Doctor mesh")
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 bpy.ops.wm.read_factory_settings(use_empty=True)
 with bpy.data.libraries.load(str(LAB/'sources/quaternius_ual_standard/animation_library.blend'), link=False) as (_, loaded):
@@ -58,6 +59,18 @@ bm=bmesh.new();bm.from_mesh(body.data)
 bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=1e-6)
 bm.to_mesh(body.data);bm.free();body.data.update()
 print('UNARMED175_WELDED',paint_vertices,len(body.data.vertices),flush=True)
+if args.remove_psi_doctor_orb:
+    sys.path.insert(0, str(Path(__file__).parent))
+    from articulate_cargo_hauler import keep_faces
+
+    orb_faces = {
+        face.index for face in body.data.polygons
+        if face.center.x > .32 and face.center.z > 1.35
+    }
+    if len(orb_faces) < 80:
+        raise ValueError("Expected the baked PSI orb beside the Doctor's raised hand")
+    keep_faces(body.data, lambda index: index not in orb_faces)
+    print("UNARMED175_REMOVED_ORB_FACES", len(orb_faces), flush=True)
 rigid_prop = None
 prop_hand = "hand_r"
 if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
