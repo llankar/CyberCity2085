@@ -19,6 +19,7 @@ parser.add_argument("--violet-coat-fit", action="store_true", help="Anchor the V
 parser.add_argument("--samurai-fit", action="store_true", help="Fit joints to the armoured Samurai's wide stance")
 parser.add_argument("--split-raider-rifle", action="store_true", help="Separate the rifle of the cleaned Raider Heavy source")
 parser.add_argument("--split-duelist-blade", action="store_true", help="Separate the exact Mohawk Duelist blade before binding")
+parser.add_argument("--split-nailgun", action="store_true", help="Bind the Nailgunner's original tool to its left hand")
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 bpy.ops.wm.read_factory_settings(use_empty=True)
 with bpy.data.libraries.load(str(LAB/'sources/quaternius_ual_standard/animation_library.blend'), link=False) as (_, loaded):
@@ -54,11 +55,20 @@ bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=1e-6)
 bm.to_mesh(body.data);bm.free();body.data.update()
 print('UNARMED175_WELDED',paint_vertices,len(body.data.vertices),flush=True)
 rigid_prop = None
-if args.split_raider_rifle or args.split_duelist_blade:
+prop_hand = "hand_r"
+if args.split_raider_rifle or args.split_duelist_blade or args.split_nailgun:
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
-    if args.split_duelist_blade:
+    if args.split_nailgun:
+        prop_faces = {
+            face.index for face in body.data.polygons
+            if face.center.x > .25 and .84 < face.center.z < 1.03
+        }
+        prop_name = "NailgunnerTool"
+        min_faces = 80
+        prop_hand = "hand_l"
+    elif args.split_duelist_blade:
         prop_faces = {face.index for face in body.data.polygons if face.center.x < -.025 and face.center.z < .83}
         prop_name = "EquipmentMelee_DuelistBlade"
         min_faces = 80
@@ -229,7 +239,7 @@ unweighted=sum(not any(group.weight > 0 for group in vertex.groups) for vertex i
 assert unweighted==0, f'Automatic binding left {unweighted} vertices without weights'
 if rigid_prop is not None:
     rigid_prop.parent = target
-    group = rigid_prop.vertex_groups.new(name="hand_r")
+    group = rigid_prop.vertex_groups.new(name=prop_hand)
     group.add(list(range(len(rigid_prop.data.vertices))), 1.0, "REPLACE")
     rigid_prop.modifiers.new("Rigid hand grip", "ARMATURE").object = target
 source.hide_render=True
