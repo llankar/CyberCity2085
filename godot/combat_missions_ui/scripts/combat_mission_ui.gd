@@ -2537,18 +2537,24 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 	var present_attack := func(hit: bool, amount: int, lethal: bool):
 		var present := func():
 			_visual_attack(ekey, pkey, attack_type, "", aim_point)
-			if turn_side == "enemy" and visual_mode and _is_enemy_visible_to_player(enemy_index) \
+			var animate_feedback := visual_mode and _is_enemy_visible_to_player(enemy_index) \
 					and is_instance_valid(_unit_tokens.get(ekey)) and is_instance_valid(_unit_tokens.get(pkey)) \
-					and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
+					and not bool(handoff.get("accessibility", {}).get("reduced_motion", false))
+			if turn_side == "enemy" and animate_feedback:
 				var beat := VisualFX.BALLISTIC_TRAIL_TIME if attack_type == "FIRE" else ENEMY_FEEDBACK_BEAT
 				_enemy_feedback_until = maxf(_enemy_feedback_until, elapsed_time + beat)
 			CombatSignals.audio_event.emit(enemy_audio)
 			var recipient = _unit_tokens.get(pkey)
-			if is_instance_valid(recipient):
-				recipient.play_hit(amount, hit)
-				if lethal:
-					recipient.play_death()
-			CombatSignals.audio_event.emit("hit" if hit else "miss")
+			var impact := func():
+				if is_instance_valid(recipient):
+					recipient.play_hit(amount, hit)
+					if lethal:
+						recipient.play_death()
+				CombatSignals.audio_event.emit("hit" if hit else "miss")
+			if attack_type == "FIRE" and animate_feedback and is_inside_tree():
+				create_tween().tween_callback(impact).set_delay(VisualFX.BALLISTIC_TRAVEL_TIME)
+			else:
+				impact.call()
 		var token = _unit_tokens.get(ekey)
 		if is_instance_valid(token) and token.has_method("after_move"):
 			token.after_move(present)
