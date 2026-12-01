@@ -2259,3 +2259,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] Route Nailgunner to ranged Raider grunts and verify seeded encounter equality.
 - [ ] Review Nailgunner aim and muzzle placement at tactical zoom.
+
+- [x] Align Nailgunner tracer origin to its cloueuse muzzle and verify the native effect.

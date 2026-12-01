@@ -847,7 +847,7 @@ for label, original in clip_sources:
     baked.append(output)
     print('UNARMED175_CLIP',label,count+1,flush=True)
 target.animation_data.action=None
-if args.raider_drone_fit:
+if args.raider_drone_fit or args.split_nailgun:
     muzzle = min((vertex.co for vertex in rigid_prop.data.vertices), key=lambda point: point.y).copy()
     bpy.context.view_layer.objects.active = target
     bpy.ops.object.mode_set(mode="EDIT")
