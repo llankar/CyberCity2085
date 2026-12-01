@@ -2263,3 +2263,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Align Nailgunner tracer origin to its cloueuse muzzle and verify the native effect.
 
 - [ ] Explosive Thrower 3D: connect the hand pose to a visible release and review a compatible encounter slot. Portable staging and native dispatch are complete.
+
+- [x] Route Explosive Thrower and synchronize its projected hand release with visible projectile travel. Source prop visibility during follow-through remains an art task.

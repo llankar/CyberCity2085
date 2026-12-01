@@ -544,6 +544,7 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 			"enemy_raider_19_oil_mechanic",
 			"enemy_raider_11_drone_scavenger",
 			"enemy_raider_13_nailgunner",
+			"enemy_raider_12_explosive_thrower",
 		],
 		"heavy": [
 			"enemy_raider_02_tire_armor_brute",

@@ -5,6 +5,8 @@ var effects: Array[Dictionary] = []
 const LIMIT := 64
 const BALLISTIC_TRAVEL_TIME := 0.24
 const BALLISTIC_TRAIL_TIME := 0.32
+const THROW_RELEASE_TIME := 0.39
+const THROW_FLIGHT_TIME := 0.28
 const LIGHTING = preload("res://scripts/visual_lighting.gd")
 var _glow: Texture2D
 
@@ -18,8 +20,10 @@ func burst(kind: String, origin: Vector2, target: Vector2, delay: float = 0.0) -
 	if kind == "smoke": life = 2.4
 	elif kind in ["psi","heal","explosion"]: life = 1.15
 	elif kind == "plasma": life = 0.85
+	elif kind == "throw": life = THROW_FLIGHT_TIME
 	effects.append({"kind":kind,"from":origin,"to":target,"age":-delay,"life":life})
 	if kind == "explosion" and quality > 0: burst("smoke",target,target,delay)
+	if kind == "throw": burst("impact", target, target, delay + THROW_FLIGHT_TIME)
 	set_process(true)
 	queue_redraw()
 
@@ -42,12 +46,16 @@ func _draw() -> void:
 		var col := Color(1,0.72,0.22,1-t)
 		if kind in ["psi","heal"]: col = Color(0.7,0.35,1,1-t) if kind == "psi" else Color(0.1,1,0.65,1-t)
 		elif kind == "plasma": col = Color(0.15,0.85,1,1-t)
-		if quality > 0 and kind != "smoke":
+		if quality > 0 and kind not in ["smoke", "throw"]:
 			_draw_flash(a,b,kind,age,t,col,px)
 		if kind == "smoke":
 			for i in range(5):
 				var drift := Vector2(sin(float(i)*2.4)*t*20,-t*(22+float(i)*8))*px
 				draw_circle(b+drift,(5+t*(12+float(i)*3))*px,Color(0.12,0.15,0.18,(1-t)*0.22))
+		elif kind == "throw":
+			var tip := a.lerp(b, t) - Vector2(0, sin(t * PI) * 55 * px)
+			draw_circle(tip, 4.0 * px, Color(0.55, 1.0, 0.25))
+			draw_circle(tip, 2.0 * px, Color(1.0, 0.75, 0.3))
 		elif kind in ["fire","plasma"]:
 			var travel := clampf(age/BALLISTIC_TRAVEL_TIME,0,1)
 			var tip := a.lerp(b,travel)
@@ -91,7 +99,7 @@ func _draw() -> void:
 			draw_arc(b,(4+20*t)*px,0,TAU,32,col,2*px,true)
 		else:
 			draw_arc(b,(5+32*t)*px,0,TAU,32,col,3*px,true)
-		if quality > 0 and kind not in ["fire","plasma","smoke"]:
+		if quality > 0 and kind not in ["fire","plasma","smoke","throw"]:
 			var count := 18 if quality == 2 else 8
 			for i in range(count):
 				var angle := float(i)*2.39996

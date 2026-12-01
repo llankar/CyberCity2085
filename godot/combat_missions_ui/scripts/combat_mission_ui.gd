@@ -2536,12 +2536,13 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 		enemy_audio = "melee"
 	var present_attack := func(hit: bool, amount: int, lethal: bool):
 		var present := func():
-			_visual_attack(ekey, pkey, attack_type, "", aim_point)
+			var impact_delay := _visual_attack(ekey, pkey, attack_type, "", aim_point)
 			var animate_feedback := visual_mode and _is_enemy_visible_to_player(enemy_index) \
 					and is_instance_valid(_unit_tokens.get(ekey)) and is_instance_valid(_unit_tokens.get(pkey)) \
 					and not bool(handoff.get("accessibility", {}).get("reduced_motion", false))
 			if turn_side == "enemy" and animate_feedback:
-				var beat := VisualFX.BALLISTIC_TRAIL_TIME if attack_type == "FIRE" else ENEMY_FEEDBACK_BEAT
+				var beat := impact_delay + VisualFX.BALLISTIC_TRAIL_TIME - VisualFX.BALLISTIC_TRAVEL_TIME \
+					if attack_type == "FIRE" else ENEMY_FEEDBACK_BEAT
 				_enemy_feedback_until = maxf(_enemy_feedback_until, elapsed_time + beat)
 			CombatSignals.audio_event.emit(enemy_audio)
 			var recipient = _unit_tokens.get(pkey)
@@ -2552,7 +2553,7 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 						recipient.play_death()
 				CombatSignals.audio_event.emit("hit" if hit else "miss")
 			if attack_type == "FIRE" and animate_feedback and is_inside_tree():
-				create_tween().tween_callback(impact).set_delay(VisualFX.BALLISTIC_TRAVEL_TIME)
+				create_tween().tween_callback(impact).set_delay(impact_delay)
 			else:
 				impact.call()
 		var token = _unit_tokens.get(ekey)
@@ -3370,27 +3371,35 @@ func _visual_move_token(key: String, route: Array[Vector2i], data: Dictionary) -
 		points.append(_battlefield.cell_to_world(cell))
 	tok.move_route(points,data)
 
-func _visual_attack(attacker_key: String, target_key: String, action_type: String, action_name: String = "", aim_point: Vector2 = Vector2.INF) -> void:
+func _visual_attack(attacker_key: String, target_key: String, action_type: String, action_name: String = "", aim_point: Vector2 = Vector2.INF) -> float:
+	var impact_delay := VisualFX.BALLISTIC_TRAVEL_TIME if action_type == "FIRE" else 0.0
 	if not _unit_tokens.has(attacker_key) or not _unit_tokens.has(target_key):
-		return
+		return impact_delay
 	var attacker = _unit_tokens[attacker_key]
 	var target = _unit_tokens[target_key]
 	var toward: Vector2 = target.position if aim_point == Vector2.INF else aim_point
 	if not attacker.has_method("play_action"):
 		attacker.attack_lunge(toward)
-		return
+		return impact_delay
 	var kind := "melee" if action_type == "MELEE" else ("psi" if action_type.begins_with("PSI") else "fire")
 	if "Plasma" in action_name: kind = "plasma"
 	attacker.play_action("fire" if kind == "plasma" else kind,toward)
 	var a: Vector2 = attacker.position-Vector2(0,attacker._sh*0.55)
 	var b: Vector2 = toward-Vector2(0,target._sh*0.5)
+	var throwing := kind == "fire" and str(attacker.unit_data.get("visual_asset", "")) == "enemy_raider_12_explosive_thrower" \
+		and not bool(handoff.get("accessibility", {}).get("reduced_motion", false))
 	if kind in ["fire", "plasma"] and visual_mode and _battlefield.has_environment_model():
 		var active_key := "p%d" % active_player_index if turn_side == "player" else ""
-		var muzzle: Vector2 = _battlefield.weapon_muzzle_position(attacker_key, _unit_tokens, active_key)
+		var sample_time := VisualFX.THROW_RELEASE_TIME if throwing else 0.22
+		var muzzle: Vector2 = _battlefield.weapon_muzzle_position(attacker_key, _unit_tokens, active_key, sample_time)
 		if muzzle.is_finite():
 			a = muzzle
+	if throwing:
+		_visual_fx.burst("throw", a, b, VisualFX.THROW_RELEASE_TIME)
+		return VisualFX.THROW_RELEASE_TIME + VisualFX.THROW_FLIGHT_TIME
 	var shots := 3 if "Burst" in action_name else 1
 	for shot in range(shots): _visual_fx.burst(kind,a,b,float(shot)*0.12)
+	return impact_delay
 
 func _visual_self_effect(kind: String) -> void:
 	_visual_player_effect(kind, active_player_index)

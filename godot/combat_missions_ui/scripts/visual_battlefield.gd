@@ -318,7 +318,7 @@ func _update_environment_uvs(camera: Camera3D) -> void:
 		_environment_uvs.append(camera.unproject_position(corner) / Vector2(_environment_view.size))
 
 
-func weapon_muzzle_position(key: String, tokens: Dictionary, active_key: String) -> Vector2:
+func weapon_muzzle_position(key: String, tokens: Dictionary, active_key: String, sample_time := 0.22) -> Vector2:
 	var actor: Node3D = _actor_models.get(key, {}).get("model")
 	if actor == null or not actor.visible:
 		return Vector2.INF
@@ -331,7 +331,7 @@ func weapon_muzzle_position(key: String, tokens: Dictionary, active_key: String)
 	if player.assigned_animation != "Shoot":
 		return Vector2.INF
 	var elapsed := player.current_animation_position
-	player.seek(minf(0.22, player.current_animation_length), true)
+	player.seek(minf(sample_time, player.current_animation_length), true)
 	var point := socket.global_position if socket != null else skeleton.to_global(
 		skeleton.get_bone_global_pose(skeleton.find_bone("WeaponMuzzle")).origin)
 	player.seek(elapsed, true)
