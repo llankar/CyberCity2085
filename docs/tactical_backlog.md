@@ -2271,3 +2271,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] Twin Axe: align the reconstructed handle to the skinned hand. Chain Hook is staged and still needs a compatible encounter role.
 
 - [x] Align Twin Axe main handle to the skinned glove and stage the model after grouped Godot action checks.
+
+- [ ] Cyber Jaw 3D: close the rigid blade grip gap and check native melee playback. Existing Raider contracts have no melee-only role.

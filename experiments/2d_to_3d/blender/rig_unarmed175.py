@@ -47,6 +47,7 @@ parser.add_argument("--pit-fighter-fit", action="store_true", help="Remove Pit F
 parser.add_argument("--red-enforcer-fit", action="store_true", help="Fit the Red Enforcer's raised arm and sidearm")
 parser.add_argument("--twin-blade-fit", action="store_true", help="Separate the Twin Blade Adept's original blades")
 parser.add_argument("--twin-axe-fit", action="store_true", help="Separate the Twin Axe Raider's original axes")
+parser.add_argument("--cyber-jaw-fit", action="store_true", help="Separate the Cyber Jaw Raider's blade")
 parser.add_argument("--drone-handler-fit", action="store_true", help="Separate the floating drone and keep it rigid relative to the torso")
 parser.add_argument("--raider-drone-fit", action="store_true", help="Bind the Scavenger drone rigidly to the upper torso")
 parser.add_argument("--dust-preacher-fit", action="store_true", help="Recover the skull staff and bake a PSI casting pose")
@@ -151,7 +152,7 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         args.red_enforcer_fit, args.twin_blade_fit, args.drone_handler_fit, args.dreadlock_rifle_fit,
         args.yellow_strike_fit, args.blue_scout_fit, args.starver_knife_fit, args.starver_riot_fit,
         args.mutant_scrap_shield_fit, args.split_sawblade, args.split_chain_hook, args.harpoon_gunner_fit,
-        args.scrap_sniper_fit, args.raider_drone_fit, args.dust_preacher_fit, args.twin_axe_fit)):
+        args.scrap_sniper_fit, args.raider_drone_fit, args.dust_preacher_fit, args.twin_axe_fit, args.cyber_jaw_fit)):
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
@@ -405,6 +406,14 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         prop_name = "NailgunnerTool"
         min_faces = 80
         prop_hand = "hand_l"
+    elif args.cyber_jaw_fit:
+        prop_faces = {
+            face.index for face in body.data.polygons
+            if -.36 < face.center.x < -.065 and .32 < face.center.z < .81
+            and face.center.y < min(.17, max(-.10, .19 - (.81 - face.center.z) * 1.65))
+        }
+        prop_name = "CyberJawBlade"
+        min_faces = 100
     elif args.split_duelist_blade:
         prop_faces = {face.index for face in body.data.polygons if face.center.x < -.025 and face.center.z < .83}
         prop_name = "EquipmentMelee_DuelistBlade"
@@ -429,6 +438,10 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         prop_mesh.transform(Matrix.Translation(Vector((.04, -.11, .13))))
     if args.split_chain_hook:
         prop_mesh.transform(Matrix.Translation(Vector((.01, -.16, .21))))
+    if args.cyber_jaw_fit:
+        center = Matrix.Translation(Vector((0, -.20, 0)))
+        body.data.transform(center)
+        prop_mesh.transform(center)
     if args.raider_drone_fit:
         prop_mesh.transform(Matrix.Translation(Vector((.18, -.18, .18))))
     if args.dust_preacher_fit or args.twin_axe_fit:
@@ -869,7 +882,7 @@ for label, original in clip_sources:
                     windup = math.exp(-((progress - .24) / .16) ** 2)
                     release = math.exp(-((progress - .62) / .20) ** 2)
                     rotation = Quaternion((1, 0, 0), math.radians(35 * windup - 95 * release)) @ rotation
-            if (args.twin_axe_fit or args.split_chain_hook) and label == "Melee":
+            if (args.twin_axe_fit or args.split_chain_hook or args.cyber_jaw_fit) and label == "Melee":
                 rotation = rest.to_quaternion()
                 location = Vector()
                 arm = "upperarm_l" if args.split_chain_hook else "upperarm_r"
