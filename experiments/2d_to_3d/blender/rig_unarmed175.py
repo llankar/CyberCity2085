@@ -229,8 +229,8 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
     elif args.dust_preacher_fit:
         prop_faces = {
             face.index for face in body.data.polygons
-            if -.35 < face.center.x < -.15 and face.center.y < (-.24 if face.center.z > 1.18 else -.34)
-            and .45 < face.center.z < 1.46
+            if -.35 < face.center.x < -.15 and .28 < face.center.z < 1.46
+            and face.center.y < (-.24 if face.center.z < .94 or face.center.z > 1.18 else -.34)
         }
         prop_name = "DustPreacherStaff"
         min_faces = 100
@@ -418,6 +418,23 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         prop_mesh.transform(Matrix.Translation(Vector((-.07, -.10, .21))))
     if args.raider_drone_fit:
         prop_mesh.transform(Matrix.Translation(Vector((.18, -.18, .18))))
+    if args.dust_preacher_fit:
+        # Bridge gaps in the reconstructed shaft beneath the original skull and wrappings.
+        shaft_material = bpy.data.materials.new("Dust Preacher worn staff")
+        shaft_material.diffuse_color = (.15, .082, .041, 1)
+        prop_mesh.materials.append(shaft_material)
+        shaft_mesh = bmesh.new()
+        shaft_mesh.from_mesh(prop_mesh)
+        shaft = bmesh.ops.create_cone(
+            shaft_mesh, cap_ends=True, segments=8, radius1=.014, radius2=.018,
+            depth=.79, matrix=Matrix.Translation(Vector((-.255, -.33, .85))),
+        )
+        shaft_vertices = set(shaft["verts"])
+        for face in shaft_mesh.faces:
+            if all(vertex in shaft_vertices for vertex in face.verts):
+                face.material_index = len(prop_mesh.materials) - 1
+        shaft_mesh.to_mesh(prop_mesh)
+        shaft_mesh.free()
     if args.drone_handler_fit:
         center = Matrix.Translation(Vector((-.15, -.30, 0)))
         body.data.transform(center)
