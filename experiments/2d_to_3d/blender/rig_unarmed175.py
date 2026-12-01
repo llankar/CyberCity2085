@@ -63,9 +63,24 @@ if args.remove_psi_doctor_orb:
     sys.path.insert(0, str(Path(__file__).parent))
     from articulate_cargo_hauler import keep_faces
 
+    texture = next(
+        node.image for node in body.data.materials[0].node_tree.nodes
+        if node.type == "TEX_IMAGE" and node.image is not None
+    )
+    width, height = texture.size
+    pixels = texture.pixels[:]
+    uv_data = body.data.uv_layers.active.data
+
+    def orb_tint(face):
+        uv = sum((uv_data[index].uv for index in face.loop_indices), Vector((0, 0))) / len(face.loop_indices)
+        index = 4 * (int(uv.y * height) % height * width + int(uv.x * width) % width)
+        red, green, blue = pixels[index:index + 3]
+        return blue > max(.14, green * 1.35) and red > green * 1.12
+
     orb_faces = {
         face.index for face in body.data.polygons
-        if face.center.x > .32 and face.center.z > 1.35
+        if face.center.x > .20 and face.center.z > 1.25
+        and (face.center.x > .32 and face.center.z > 1.35 or orb_tint(face))
     }
     if len(orb_faces) < 80:
         raise ValueError("Expected the baked PSI orb beside the Doctor's raised hand")

@@ -2117,3 +2117,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Retarget and export PSI and medical clips on the three exact support agent rigs.
 - [x] Verify all three support action sets in Godot and stage the exact Hooded Psion.
 - [ ] Finish removing the baked Psi Doctor effect and refit its raised arm, using the two cut trials as references.
+- [x] Remove visible remaining Psi Doctor orb faces using a UV color check limited to the raised hand.
