@@ -2553,3 +2553,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — Mutant surface repairs. Six humanoid variants are active after native melee review. Remaining humanoids and animal rigs are open.
 
 - IN_PROGRESS — Mutant surface repairs. Nineteen numbered humanoids active locally. Four Arm Brawler and animal rigs still require dedicated review.
+
+- DONE — Local surface repair on all twenty numbered mutant humanoids. Mutant animal rigs and remaining non-numbered variants still require review.
