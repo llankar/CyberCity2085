@@ -2211,3 +2211,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Hive Scarred and Rust Mangler (IN_PROGRESS):** Rust Mangler staged and assigned to heavies. Hive Scarred still needs a melee arm refit.
 
 - **Pit Fighter and Hive Scarred (IN_PROGRESS):** source fragments removed and wide-stance trials run in Godot. Remaining sleeve and shoulder deformation prevents staging.
+
+- **Acid Psychic (DONE for portable staging and encounter selection):** PSI clip verified in Godot, with casting hand height still open for artistic refinement.

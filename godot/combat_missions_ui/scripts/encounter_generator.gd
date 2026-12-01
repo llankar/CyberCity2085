@@ -531,6 +531,7 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 		],
 		"elite": ["enemy_mutant_10_bone_blade", "enemy_mutant_12_plague_monk", "enemy_mutant_18_blind_sonar"],
 		"commander": ["enemy_mutant_15_horned_warlord"],
+		"psi": ["enemy_mutant_03_acid_psychic"],
 	}
 	var mutant_art_indices := {}
 	var raider_art := {

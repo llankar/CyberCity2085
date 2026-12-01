@@ -49,6 +49,7 @@ parser.add_argument("--magenta-pistol-fit", action="store_true", help="Recenter 
 parser.add_argument("--silver-pistol-fit", action="store_true", help="Fit Silver Pistol's raised arm and bind the original sidearm")
 parser.add_argument("--body-fragment-limit", type=int, default=0, help="Remove detached body components up to this vertex count")
 parser.add_argument("--support-clips", action="store_true", help="Retarget the existing PSI and kneeling medical clips")
+parser.add_argument("--acid-psychic-fit", action="store_true", help="Fit Acid Psychic's bent casting arm")
 parser.add_argument("--remove-psi-doctor-orb", action="store_true", help="Remove the baked PSI effect from the normalized Doctor mesh")
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -496,6 +497,19 @@ if args.four_arm_brawler_fit:
             joint.head, joint.tail = head, tail
             joint.parent = parent
             parent = joint
+if args.acid_psychic_fit:
+    edits = target.data.edit_bones
+    shoulder = Vector((.20, .04, 1.43))
+    elbow = Vector((.29, .15, 1.10))
+    wrist = Vector((.38, -.04, 1.15))
+    for name, head, tail in (
+        ("upperarm_l", shoulder, elbow),
+        ("lowerarm_l", elbow, wrist),
+        ("hand_l", wrist, Vector((.42, -.085, 1.21))),
+    ):
+        joint = edits[name]
+        joint.use_connect = False
+        joint.head, joint.tail = head, tail
 bpy.ops.object.mode_set(mode='OBJECT')
 for bone in target.data.bones:
     if bone.name=='root' or bone.name.startswith('ik_'):bone.use_deform=False
@@ -692,6 +706,11 @@ for label, original in clip_sources:
                 # Apply the authored motion relative to its rest pose so the
                 # reconstructed wide stance is not collapsed into the UAL bind.
                 rotation = rotation @ source_rest[bone.name].to_quaternion().inverted() @ rest.to_quaternion()
+            if args.acid_psychic_fit and label == "PsiCast" and (
+                bone.name == "upperarm_l" or any(parent.name == "upperarm_l" for parent in bone.parent_recursive)
+            ):
+                rotation = Quaternion((1, 0, 0), math.radians(-18 * swing)) @ rest.to_quaternion()
+                location = Vector()
             plant_feet = (args.samurai_fit and label in ("Idle", "Shoot", "Melee", "Hit")) or (
                 (args.redline_runner_fit or args.longcoat_gunner_fit or rifle_coat_fit
                  or args.magenta_pistol_fit or args.silver_pistol_fit or args.rail_sniper_fit
