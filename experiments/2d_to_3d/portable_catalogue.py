@@ -30,6 +30,7 @@ ANIMATED_ACTOR_IDS = (
     "enemy_mutant_15_horned_warlord",
     "enemy_mutant_17_glowing_vein",
     "enemy_mutant_18_blind_sonar",
+    "enemy_mutant_20_rust_mangler",
     "enemy_starver_01_crawler",
     "enemy_starver_03_hospital_gown",
     "enemy_starver_04_ash_burned",

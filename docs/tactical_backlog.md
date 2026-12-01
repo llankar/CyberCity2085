@@ -2207,3 +2207,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Mutant grip lot (IN_PROGRESS):** Scrap Shield staged and routed as heavy. Bone Blade needs a continuous forearm join during melee.
 
 - **Bone Blade (DONE for portable staging and encounter selection):** welded forearms retain the organic blade connection. Refine clearance around the head in melee.
+
+- **Hive Scarred and Rust Mangler (IN_PROGRESS):** Rust Mangler staged and assigned to heavies. Hive Scarred still needs a melee arm refit.
