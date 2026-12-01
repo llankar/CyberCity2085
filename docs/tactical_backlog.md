@@ -2346,3 +2346,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-NAMED-SQUAD-APPEARANCES — Assign distinct staged tactical models to Rook, Longshot, Oracle and Null.
 
 - [x] 3D-NAMED-SQUAD-NATIVE-REVIEW — Verify exact tactical model selection and inspect the four agents together at 1080p.
+
+- [x] 3D-ROOK-NULL-MIDTONE-TEXTURES — Promote tactical texture corrections after native before/after review.
