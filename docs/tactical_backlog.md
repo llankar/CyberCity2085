@@ -2465,3 +2465,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-SHOULDER-LAUNCHER-FX - Distinguish shoulder-launched rockets at tactical zoom while preserving attack timing.
 
 - [x] TACTICAL-FLAME-AND-RAIL-FX - Distinguish the Flame Unit and Railgun Sniper in native combat.
+
+- [ ] TACTICAL-MIXED-HEAVY-PHASE - Separate simultaneous visible enemy fire and impact feedback with bounded pacing.
