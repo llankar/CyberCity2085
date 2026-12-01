@@ -75,6 +75,15 @@ func run() -> void:
 		player.advance(1.0)
 		passed = passed and player.current_animation == "Rotor_Spin" and treatment.transform.is_equal_approx(level)
 	if passed:
+		token.play_action("fire", token.position + Vector2.RIGHT)
+		battlefield.sync_environment_actors(tokens, "p0")
+		assert(player.current_animation == "Shoot")
+		player.seek(0.0, true)
+		var before := treatment.transform
+		player.advance(0.18)
+		assert(not treatment.transform.is_equal_approx(before))
+		player.advance(1.0)
+		assert(player.current_animation == "Rotor_Spin")
 		token.play_death()
 		battlefield.sync_environment_actors(tokens, "p0")
 		passed = player.current_animation == "Death"

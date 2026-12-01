@@ -1,7 +1,7 @@
-"""Add a loss-of-lift clip to the painted, articulated support drone."""
+"""Add firing and loss-of-lift clips to the articulated support drone."""
 
 import argparse
-from math import radians
+from math import radians, tau
 from pathlib import Path
 import sys
 
@@ -31,6 +31,24 @@ def main():
         pivot.keyframe_insert("location", frame=frame)
         pivot.keyframe_insert("rotation_euler", frame=frame)
     add_track(pivot, "Death")
+    for frame, height, pitch in ((1, 0, 0), (6, 0.045, 9), (12, -0.02, -3), (20, 0, 0)):
+        pivot.location.z = height
+        pivot.rotation_euler = (radians(pitch), 0, 0)
+        pivot.keyframe_insert("location", frame=frame)
+        pivot.keyframe_insert("rotation_euler", frame=frame)
+    add_track(pivot, "Shoot")
+    for rotor in pivot.children:
+        if not rotor.name.startswith("TaxiRotor_"):
+            continue
+        spin = rotor.animation_data.nla_tracks["Rotor_Spin"].strips[0].action
+        sign = 1 if spin.fcurves.find("rotation_euler", index=2).keyframe_points[-1].co.y > 0 else -1
+        for frame, angle in ((1, 0), (20, sign * tau)):
+            rotor.rotation_euler.z = angle
+            rotor.keyframe_insert("rotation_euler", frame=frame)
+        action = add_track(rotor, "Shoot")
+        for curve in action.fcurves:
+            for key in curve.keyframe_points:
+                key.interpolation = "LINEAR"
     scene.frame_set(1)
     for obj in scene.objects:
         obj.select_set(obj == pivot or obj.parent == pivot)
