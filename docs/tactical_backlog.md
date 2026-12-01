@@ -2021,3 +2021,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Route the three giant specialists to factory, lab and bunker encounters and capture them together at combat zoom.
 - [x] Stage exact Claw Demolisher, Anti-Air and Mining Combat models with grouped native action checks.
 - [x] Route Claw Demolisher, Anti-Air and Mining Combat to ruins, bunker and factory encounters and capture them in the tactical HUD.
+- [x] Stage exact animated Spider Tank and Drone Carrier models with grouped native action checks.

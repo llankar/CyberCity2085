@@ -130,6 +130,8 @@ def test_combat_robot_finish_preserves_rig_and_embeds_sensor_texture():
     "enemy_giant_robot_14_killer_medic",
     "enemy_giant_robot_15_stealth_mech",
     "enemy_giant_robot_08_claw_demolisher",
+    "enemy_giant_robot_07_drone_carrier",
+    "enemy_giant_robot_09_spider_tank",
     "enemy_giant_robot_18_anti_air",
     "enemy_giant_robot_19_mining_combat",
     "enemy_giant_robot_16_twin_cannon",
