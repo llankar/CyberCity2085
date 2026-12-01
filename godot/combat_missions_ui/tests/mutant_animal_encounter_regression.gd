@@ -2,6 +2,8 @@ extends SceneTree
 
 const BOAR := "enemy_mutant_animal_01_sewer_boar"
 const HYENA := "enemy_mutant_animal_11_cyber_hyena"
+const HOUND := "enemy_mutant_animal_02_two_head_hound"
+const PANTHER := "enemy_mutant_animal_12_bone_panther"
 
 func _initialize() -> void:
 	var generator = load("res://scripts/encounter_generator.gd").new()
@@ -12,6 +14,11 @@ func _initialize() -> void:
 	}
 	seed(42)
 	var pack: Dictionary = generator.generate(handoff, 40, 28)
+	var ruins := handoff.duplicate(true)
+	ruins.map.key = "wasteland_outdoor_07_ashfield_ruins"
+	ruins.mission.starting_enemy_count = 2
+	seed(42)
+	var ruins_pack: Dictionary = generator.generate(ruins, 40, 28)
 	handoff.mission.enemy_theme = "mutant"
 	seed(42)
 	var mutants: Dictionary = generator.generate(handoff, 40, 28)
@@ -28,7 +35,11 @@ func _initialize() -> void:
 		animal["name"] = standard.name
 		animal["enemy_theme"] = standard.enemy_theme
 		passed = passed and animal == standard
-	passed = passed and art.size() == 2 and art.has(BOAR) and art.has(HYENA)
+	passed = passed and art.size() == 4 and art.has(BOAR) and art.has(HYENA) and art.has(HOUND) and art.has(PANTHER)
+	var ruins_art := {}
+	for animal: Dictionary in ruins_pack.enemy_units:
+		ruins_art[animal.get("visual_asset", "")] = true
+	passed = passed and ruins_art.size() == 2 and ruins_art.has(HOUND) and ruins_art.has(PANTHER)
 	combat.free()
 	if not passed:
 		push_error("Mutant animal encounter has incorrect art, melee reach or baseline stats")

@@ -57,7 +57,7 @@ _PROFILES: dict[str, TacticalProfile] = {
         15, 0, 5, 4, 0.0, 0.0, 1.2, (220, 100, 255),
     ),
     "mutant_animal": TacticalProfile(
-        "mutant_animal", "MUTANT ANIMAL PACK", "Sewer Boars and Cyber Hyenas close in to bite. Keep distance and cover approaches with overwatch.",
+        "mutant_animal", "MUTANT ANIMAL PACK", "Mutant animals close in to bite. Keep distance and cover approaches with overwatch.",
         15, 0, 5, 4, 0.0, 0.0, 1.2, (220, 100, 255),
     ),
     "raider": TacticalProfile(
