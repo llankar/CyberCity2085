@@ -300,3 +300,16 @@ def test_drone_carrier_rotor_joints_are_animated():
         animated = {channel["target"]["node"] for channel in clip["channels"]
                     if channel["target"]["path"] == "rotation"}
         assert rotors <= animated, clip["name"]
+
+def test_missile_truck_has_eight_animated_wheels():
+    from glb_document import Glb
+    from portable_catalogue import LAB, portable_actor_exports
+
+    if not (LAB / "current-catalogue/actors_3d/individual").is_dir():
+        pytest.skip("Experimental actor catalogue is not installed")
+    model = Glb(portable_actor_exports()["individual/vehicle_terrestrial_military_02_missile_truck.glb"]).doc
+    wheels = {i for i, node in enumerate(model["nodes"]) if node.get("name", "").startswith("VehicleWheel_")}
+    assert len(wheels) == 8
+    clip = next(clip for clip in model["animations"] if clip["name"] == "Wheel_Roll")
+    assert wheels == {channel["target"]["node"] for channel in clip["channels"]
+                      if channel["target"]["path"] == "rotation"}
