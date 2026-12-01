@@ -46,9 +46,23 @@ def close_shooting_hand(rig, strip, scene):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--rig", default="HoloHackerRigTrial")
+    parser.add_argument("--prop-library", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     args.output.mkdir(parents=True, exist_ok=True)
-    rig = bpy.data.objects["HoloHackerRigTrial"]
+    rig = bpy.data.objects[args.rig]
+    if args.prop_library:
+        with bpy.data.libraries.load(str(args.prop_library)) as (available, loaded):
+            loaded.objects = [name for name in available.objects if name.startswith("EquipmentHolstered_")]
+        for prop in loaded.objects:
+            prop.name = prop.name.replace("EquipmentHolstered_", "HoloPistol_", 1)
+            bpy.context.scene.collection.objects.link(prop)
+            prop.parent = rig
+            for modifier in prop.modifiers:
+                if modifier.type == "ARMATURE":
+                    modifier.object = rig
+    if not any(obj.name.startswith("HoloPistol_") for obj in rig.children):
+        raise ValueError("No HoloPistol prop meshes available for binding")
     tracks = rig.animation_data.nla_tracks
     for track in tracks:
         track.mute = track.name != "Shoot"
