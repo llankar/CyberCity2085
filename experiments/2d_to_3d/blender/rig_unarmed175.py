@@ -444,12 +444,14 @@ if any((args.split_raider_rifle, args.split_duelist_blade, args.split_nailgun,
         prop_mesh.transform(center)
     if args.raider_drone_fit:
         prop_mesh.transform(Matrix.Translation(Vector((.18, -.18, .18))))
-    if args.dust_preacher_fit or args.twin_axe_fit:
+    if args.dust_preacher_fit or args.twin_axe_fit or args.cyber_jaw_fit:
         # Bridge gaps between the recovered accessory head and its grip.
         if args.dust_preacher_fit:
             shaft_start, shaft_end = Vector((-.255, -.33, .455)), Vector((-.255, -.33, 1.245))
-        else:
+        elif args.twin_axe_fit:
             shaft_start, shaft_end = Vector((-.353, .035, .61)), Vector((-.39, -.045, .91))
+        else:
+            shaft_start, shaft_end = Vector((-.255, -.19, .74)), Vector((-.35, .02, .87))
         axis = shaft_end - shaft_start
         shaft_transform = axis.to_track_quat("Z", "Y").to_matrix().to_4x4()
         shaft_transform.translation = shaft_start.lerp(shaft_end, .5)
