@@ -2757,6 +2757,7 @@ func _build_player_units() -> Array[Dictionary]:
 			"name":              clean,
 			"campaign_name":     str(raw_n) if raw_n != null else clean,
 			"role":              role,
+			"visual_asset":      str(agent.get("visual_asset", "")),
 			"hp":                int(agent.get("hp", 30)),
 			"max_hp":            maxi(1, int(agent.get("max_hp", agent.get("hp", 30)))),
 			"stress":            int(agent.get("stress", 0)),

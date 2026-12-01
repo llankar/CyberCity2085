@@ -2052,3 +2052,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Export and verify a pelvis-weighted Violet Fixer coat trial for comparison in Godot.
 - [x] Compare exact Violet Fixer and Yellow Strike movement and matte materials together in the native combat HUD.
 - [ ] Resolve the exact humanoid artwork keys through the ordinary handoff and review the action clips before release.
+- [x] Preserve optional explicit agent artwork through Godot squad handoff and check the legacy default.
