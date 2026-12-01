@@ -304,7 +304,10 @@ def test_drone_carrier_rotor_joints_are_animated():
 @pytest.mark.parametrize(("key", "wheel_count"), [
     ("vehicle_terrestrial_civil_01_neon_taxi", 4),
     ("vehicle_terrestrial_civil_02_courier_van", 4),
+    ("vehicle_terrestrial_civil_03_street_food_truck", 4),
+    ("vehicle_terrestrial_civil_04_armored_ambulance", 4),
     ("vehicle_terrestrial_civil_05_executive_sedan", 4),
+    ("vehicle_terrestrial_civil_10_bus_shuttle", 4),
     ("vehicle_terrestrial_military_02_missile_truck", 8),
     ("vehicle_terrestrial_military_04_riot_crawler", 12),
     ("vehicle_terrestrial_military_05_railgun_destroyer", 10),

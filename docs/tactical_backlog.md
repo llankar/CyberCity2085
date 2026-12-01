@@ -2039,3 +2039,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Route Mine Clearer to the exterior Wrecked Highway map and verify its generated encounter.
 - [x] Stage exact Neon Taxi, Courier Van and Executive Sedan with four distance-driven wheels each.
 - [x] Compare exact Neon Taxi, Courier Van and Executive Sedan in the Full HD Godot combat HUD.
+- [x] Stage exact Street Food Truck, Armored Ambulance and Bus Shuttle with distance-driven wheels.

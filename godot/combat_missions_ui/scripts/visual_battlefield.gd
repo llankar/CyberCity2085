@@ -460,7 +460,10 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 	if visual_key in [
 		"vehicle_terrestrial_civil_01_neon_taxi",
 		"vehicle_terrestrial_civil_02_courier_van",
+		"vehicle_terrestrial_civil_03_street_food_truck",
+		"vehicle_terrestrial_civil_04_armored_ambulance",
 		"vehicle_terrestrial_civil_05_executive_sedan",
+		"vehicle_terrestrial_civil_10_bus_shuttle",
 		"vehicle_terrestrial_military_01_battle_tank",
 		"vehicle_terrestrial_military_02_missile_truck",
 		"vehicle_terrestrial_military_03_apc",
