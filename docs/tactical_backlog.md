@@ -2223,3 +2223,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Bike Scout (DONE for portable staging):** exact mounted mesh and distance-driven wheel motion verified. Rider weapon, death pose and ordinary encounter assignment remain open.
 
 - **Raider melee equipment (IN_PROGRESS):** Sawblade Marauder staged, with a small handle gap. Chain Hook and Twin Axe remain open.
+
+- **Twin Axe (IN_PROGRESS):** rigid axes tested in Blender and Godot. Sleeve stretch remains during melee.
