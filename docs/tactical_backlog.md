@@ -2047,3 +2047,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Stage exact Attack Hover Drone with an independently rotating main rotor inside its fixed ring.
 - [x] Stage four intact military thruster airframes with dedicated hover and travel clips.
 - [x] Include the twenty exact static aircraft wrecks and verify portable Godot loading and grounding.
+- [ ] Refine Violet Fixer coat and Yellow Strike leg weights on their exact textured meshes, then review their clips in a shared Godot encounter before release selection.
