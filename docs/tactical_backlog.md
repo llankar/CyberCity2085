@@ -2256,3 +2256,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Route Dust Preacher to existing Raider PSI slots. Seeded risk-7 encounters preserve composition and combat stats.
 
 - [x] Repair Dust Preacher staff shaft and repeat the native action check on the revised model.
+
+- [ ] Nailgunner 3D: connect the staged model to an existing ranged encounter slot and review the low aim.

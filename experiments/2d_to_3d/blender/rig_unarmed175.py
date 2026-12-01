@@ -816,7 +816,7 @@ for label, original in clip_sources:
                 aim = -54 if args.dreadlock_rifle_fit else -24
                 rotation = Quaternion((1, 0, 0), math.radians(aim + 6 * recoil)) @ rest.to_quaternion()
                 location = Vector()
-            if (args.rail_sniper_fit or args.harpoon_gunner_fit or args.scrap_sniper_fit) and label == "Shoot":
+            if (args.rail_sniper_fit or args.harpoon_gunner_fit or args.scrap_sniper_fit or args.split_nailgun) and label == "Shoot":
                 rotation = rest.to_quaternion()
                 location = Vector()
                 if bone.name == "root":
