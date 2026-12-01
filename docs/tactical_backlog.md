@@ -2145,3 +2145,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - **Silver Pistol (DONE for portable staging):** fitted right arm and rigid sidearm. Sidearm tip refinement remains open.
 
 - **Hooded Infiltrator (DONE for portable staging):** separated dual blades and verified native melee dispatch. Refine clearance from the coat during the turn.
+
+- **Rail Sniper (DONE for portable staging):** original rifle and firing stance retained. Improve the visible rifle carry during locomotion.
