@@ -42,11 +42,12 @@ func run() -> void:
 	var length := player.get_animation("Wheel_Roll").length
 	var expected := fposmod(start.distance_to(actor.position) * length / (TAU * maxf(radius, .001)), length)
 	passed = passed and expected > 0.0 and is_equal_approx(player.current_animation_position, expected)
+	var forward := actor.basis.z if args[2] == "enemy_raider_05_bike_scout" else actor.basis.x
 	for i in range(wheels.size()):
 		var wheel := wheels[i] as MeshInstance3D
 		passed = passed and not wheel.basis.is_equal_approx(initial_wheels[i].basis)
 		passed = passed and wheel.position.is_equal_approx(initial_wheels[i].origin)
-	passed = passed and (actor.basis.x.normalized()).dot((actor.position - start).normalized()) > .99
+	passed = passed and forward.normalized().dot((actor.position - start).normalized()) > .99
 	battlefield.sync_environment_actors(tokens, "v1")
 	passed = passed and is_equal_approx(player.current_animation_position, expected)
 	token.position += Vector2(1, .35)

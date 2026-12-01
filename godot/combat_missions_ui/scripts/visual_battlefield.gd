@@ -517,7 +517,9 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 			wheel = body.find_child("CargoWheel_*", true, false) as MeshInstance3D
 		if wheel != null and player.has_animation("Wheel_Roll"):
 			actor.set_meta("wheel_radius", wheel.get_aabb().size.y * 0.5 * model_scale)
-			actor.set_meta("facing_offset", -PI * 0.5)
+			# The mounted Scout is authored along the forward Z axis.
+			if body.find_child("BikeScoutMounted", true, false) == null:
+				actor.set_meta("facing_offset", -PI * 0.5)
 		player.animation_finished.connect(_on_actor_clip_finished.bind(actor))
 		_update_actor_clip(actor, "idle")
 	return actor

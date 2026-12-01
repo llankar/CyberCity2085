@@ -2110,3 +2110,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Load and stage the cleaned exact Shield Brawler and Banner Carrier in the portable catalogue.
 - [x] Separate and animate the two original Bike Scout tires, excluding the duplicate rear wheel.
 - [ ] Verify native wheel roll and author the Bike Scout rider action.
+- [x] Verify Bike Scout heading and distance-driven wheel roll through Godot, alongside the existing Neon Taxi regression.
