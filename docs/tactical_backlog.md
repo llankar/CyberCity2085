@@ -2008,3 +2008,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Review the corrected Raider Heavy at tactical zoom in the full Godot combat HUD.
 - [ ] Improve Raider Heavy armor and rifle separation against rubble before production selection.
 - [x] Compare distinct Raider rifle and armor materials at combat zoom. Geometry and silhouette remain open.
+- [x] Extract a standalone textured rifle candidate from the Corp 37 heavy robot geometry.
