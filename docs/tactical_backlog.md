@@ -2326,3 +2326,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-WINDOWS-STAGED-TACTICAL-RENDER — Capture and measure native 1080p rendering on one interior and one outdoor map using the Windows bundle. Live combat performance and balance remain open.
 
 - [x] 3D-TACTICAL-ACTOR-FILL — Add actor-only fill lighting and verify all native actor meshes are assigned to it.
+
+- [ ] TACTICAL-PILOTED-ARMOR-EFFECTIVENESS — Reproduce the 36-turn seed-0 engagements in native Godot with matched distance and targets before any balance change.
