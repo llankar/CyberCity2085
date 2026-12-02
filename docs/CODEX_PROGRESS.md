@@ -5203,3 +5203,9 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - native_enemy_phase_pacing.gd accepte --factory pour reproduire en intérieur le scénario de synchronisation des PV à trois ennemis. Godot 4.6.3 à 1080p : NATIVE_ENEMY_PHASE_PACING_PASS avec et sans limitation de cadence des indicateurs.
 - Les PV après impact restent 180, 160 puis 140. Le p95 par phase est de 17,84 à 20,23 ms sans limitation et de 17,90 à 19,72 ms avec limitation dans la paire finale. Les plages se chevauchent sur cette scène moins peuplée.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/native-overlay-cadence-indoor. Le gain mesuré avec douze ennemis sur Convoy Crossing ne se généralise pas à partir de cette paire. Suite : reprendre la revue artistique du catalogue par famille.
+
+### DONE — Échelle et contact au sol du Cargo Hauler et du Family Transport
+
+- visual_battlefield.gd applique aux deux GLB civils centrés la même échelle 2,2 et la correction verticale déjà utilisées pour les autres véhicules terrestres. La géométrie tactique et les GLB sont conservés.
+- Comparaison Convoy Crossing en 1080p, Godot 4.6.3 : les deux véhicules ne sont plus miniaturisés ni partiellement enterrés. Le scénario vérifie aussi le Courier Van et le Bus Shuttle et émet NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS. La régression Ground Vehicle Art passe.
+- Preuve : E:/CyberCity2085-3d-lab/outputs/civilian-vehicle-grounding/grounding-comparison.png. Les deux véhicules sont chargés sur des jetons contrôlés. Les barres peuvent encore chevaucher les toits selon le cadrage. Suite : examiner l’ancrage des barres de châssis longs en projection.

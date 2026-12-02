@@ -2701,3 +2701,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Cadence des indicateurs 2D optimisée. Le p95 baisse sur les deux répétitions de Convoy Crossing, avec résolution et résultats tactiques identiques.
 
 - DONE — Phase ennemie native reproductible sur Factory Floor. Indicateurs et PV restent synchronisés sur le cas intérieur à trois ennemis.
+
+- DONE — Cargo Hauler et Family Transport rendus à la même échelle que les autres véhicules terrestres. Placement des barres longues à revoir en projection.

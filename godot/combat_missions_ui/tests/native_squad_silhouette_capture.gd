@@ -22,6 +22,10 @@ func run() -> void:
 		assert(token.visual_key == expected and field._actor_scenes.get("individual/" + expected) != null)
 		var native_actor: Node3D = field._actor_models.get(key, {}).get("model")
 		assert(is_instance_valid(native_actor) and native_actor.visible and not token.model_body_visible)
+		if expected.begins_with("vehicle_terrestrial_civil_"):
+			var body := native_actor.get_child(0) as Node3D
+			assert(body.scale.is_equal_approx(Vector3.ONE * 2.2) and body.position.y > 0.0,
+				"Civilian vehicle uses the native scale and its ground offset: " + expected)
 		if expected == "robot_support":
 			assert(token.native_health_top < 0.0)
 			var bar: Rect2 = token._health_bar_rect(false)

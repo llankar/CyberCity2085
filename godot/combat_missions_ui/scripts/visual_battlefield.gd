@@ -568,6 +568,8 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		"vehicle_terrestrial_civil_04_armored_ambulance",
 		"vehicle_terrestrial_civil_05_executive_sedan",
 		"vehicle_terrestrial_civil_06_utility_crawler",
+		"vehicle_terrestrial_civil_07_cargo_hauler",
+		"vehicle_terrestrial_civil_08_family_transport",
 		"vehicle_terrestrial_civil_09_delivery_rover",
 		"vehicle_terrestrial_civil_10_bus_shuttle",
 		"vehicle_terrestrial_military_01_battle_tank",
