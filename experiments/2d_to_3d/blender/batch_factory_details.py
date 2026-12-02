@@ -1,0 +1,54 @@
+"""Batch rigid factory details by their immediate occlusion group and material."""
+
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+import bpy
+
+
+def main(source: Path, destination: Path) -> None:
+    if source.resolve() == destination.resolve():
+        raise ValueError("The candidate must use a different path from the source")
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.import_scene.gltf(filepath=str(source))
+    groups = defaultdict(list)
+    for obj in bpy.context.scene.objects:
+        parent = obj.parent
+        if obj.type != "MESH" or parent is None or not parent.name.startswith("Occludable_"):
+            continue
+        if obj.children or len(obj.data.polygons) > 1024 or len(obj.material_slots) != 1:
+            continue
+        material = obj.material_slots[0].material
+        if material is not None:
+            groups[parent, material].append(obj)
+
+    removed = 0
+    polygons_before = sum(len(obj.data.polygons) for obj in bpy.context.scene.objects if obj.type == "MESH")
+    for (parent, material), objects in groups.items():
+        if len(objects) < 2:
+            continue
+        bpy.ops.object.select_all(action="DESELECT")
+        for obj in objects:
+            obj.select_set(True)
+        active = objects[0]
+        # Repeated assemblies can share this mesh across occlusion groups.
+        if active.data.users > 1:
+            active.data = active.data.copy()
+        bpy.context.view_layer.objects.active = active
+        bpy.ops.object.join()
+        active.name = f"Batch_{parent.name}_{material.name}"
+        removed += len(objects) - 1
+    if not removed:
+        raise ValueError("No compatible factory details were found")
+    polygons_after = sum(len(obj.data.polygons) for obj in bpy.context.scene.objects if obj.type == "MESH")
+    if polygons_after != polygons_before:
+        raise ValueError(f"Batching changed the polygon count: {polygons_before} -> {polygons_after}")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.export_scene.gltf(filepath=str(destination), export_format="GLB", export_lights=True)
+    print(f"FACTORY_BATCH removed_mesh_nodes={removed}")
+
+
+if __name__ == "__main__":
+    source_arg, destination_arg = sys.argv[sys.argv.index("--") + 1 :]
+    main(Path(source_arg), Path(destination_arg))

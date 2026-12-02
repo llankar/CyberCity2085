@@ -5324,3 +5324,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le scénario de phase adverse relève maintenant les appels de rendu et les primitives du viewport 3D pendant les trois tours. Godot 4.6.3 en OpenGL Compatibility, RTX 5070 Ti, 1080p : scénario réussi sur les deux cartes.
 - Factory Floor : environ 1 812 appels et 1,44 million de primitives visibles par trame, p95 de 18,92 à 20,77 ms. Convoy Crossing : 140 appels et 680 392 primitives, p95 de 14,47 à 15,25 ms. La passe d’ombres est rapportée à zéro par ce compteur sur les deux cartes, donc son coût reste indéterminé.
 - Preuve : E:/CyberCity2085-3d-lab/outputs/native-workload. Suite : comparer un regroupement des petites pièces statiques de Factory Floor par matériau, en conservant les groupes de découpe.
+
+### IN_PROGRESS — Regroupement des meshes de Factory Floor
+
+- batch_factory_details.py produit un GLB séparé. Regroupe les petites pièces partageant un parent de découpe et un matériau. Le premier essai modifiait des maillages partagés et augmentait le nombre de triangles. La variante corrigée isole les données partagées, conserve les lumières et vérifie le nombre de polygones.
+- Variante corrigée, Godot 4.6.3 à 1080p : NATIVE_ENEMY_PHASE_PACING_PASS avec les mêmes PV (180, 160, 140). Environ 224 appels visibles contre 1 812, soit 88 % de moins, pour 1,44 million de primitives dans les deux cas. p95 de 21,50, 15,56 et 15,39 ms, avec un pic de 143 ms au premier tour. Cette série ne démontre pas la disparition des saccades.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/factory-material-batch. Le candidat reste distinct du GLB actif. Suite : comparer les captures et l’occultation en mouvement. Le regroupement élargit certaines boîtes englobantes et peut modifier la découpe.

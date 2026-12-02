@@ -2742,3 +2742,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - DONE — Compteurs du viewport natif relevés en combat. Factory Floor atteint environ 1 812 appels visibles par trame contre 140 pour Convoy Crossing.
 - TODO — Tester le regroupement des pièces statiques de Factory Floor et comparer la découpe et le rendu natifs.
+
+- IN_PROGRESS — Factory Floor : variante regroupée à 224 appels de rendu visibles. Combat vérifié. Comparaison artistique et découpe requises avant promotion.

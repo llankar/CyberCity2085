@@ -19,6 +19,9 @@ func run() -> void:
 	root.size = Vector2i(1920, 1080)
 	var factory := "--factory" in args
 	var map_id := "city_industrial_factory_floor" if factory else "wasteland_outdoor_11_convoy_crossing"
+	var map_model := OS.get_environment("CYBERCITY_TEST_MAP_MODEL")
+	if map_model.is_empty():
+		map_model = catalogue.path_join("maps_3d/%s.glb" % map_id)
 	var handoff := output.path_join("handoff.json")
 	var file := FileAccess.open(handoff, FileAccess.WRITE)
 	file.store_string(JSON.stringify({
@@ -26,7 +29,7 @@ func run() -> void:
 		"audio": {"enabled": false},
 		"accessibility": {"reduced_motion": reduced_motion},
 		"map": {"path": "assets/maps/%s.png" % map_id, "environment": "city" if factory else "wasteland",
-			"model_3d": catalogue.path_join("maps_3d/%s.glb" % map_id)},
+			"model_3d": map_model},
 		"mission": {"title": "Mixed enemy phase", "starting_enemy_count": 3, "risk_level": 3},
 		"support_assets": [{"id": "phantom", "name": "Phantom", "asset_type": "support_robot", "hp": 200, "max_hp": 200, "visual_asset": "robot_support"}],
 	}))
