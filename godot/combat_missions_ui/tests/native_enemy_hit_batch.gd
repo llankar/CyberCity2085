@@ -11,7 +11,8 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2, "Expected starter handoff and evidence directory")
+	assert(args.size() == 2 or (args.size() == 3 and args[2] == "--finish"),
+		"Expected starter handoff, evidence directory and optional --finish")
 	root.size = Vector2i(1920, 1080)
 	var combat = load("res://scenes/combat_mission_ui.tscn").instantiate()
 	combat.handoff_path = args[0]
@@ -28,6 +29,10 @@ func run() -> void:
 			target_cell = cell
 			break
 	assert(target_cell.x >= 0)
+	if args.size() == 3:
+		await check_finishing_shot(combat, target_cell, args[1])
+		quit()
+		return
 	for id: String in ENEMIES:
 		if not await check_hit(combat, target_cell, id, args[1]):
 			quit(1)
@@ -69,3 +74,39 @@ func check_hit(combat, target_cell: Vector2i, id: String, output: String) -> boo
 	assert(animation.current_animation == "Idle")
 	print("NATIVE_ENEMY_HIT ", id, " damage=11 clip=Hit return=Idle")
 	return true
+
+
+func check_finishing_shot(combat, target_cell: Vector2i, output: String) -> void:
+	combat.objective = {"type": "eliminate", "progress_needed": 1}
+	for index in range(1, combat.enemy_units.size()):
+		combat.enemy_units[index].hp = 0
+	var enemy: Dictionary = combat.enemy_units[0]
+	enemy.merge({"position": target_cell, "hp": 3, "max_hp": 13, "visual_asset": ENEMIES[0]}, true)
+	combat._spawn_all_tokens()
+	combat._sync_display()
+	combat._on_unit_clicked(1, false)
+	combat._execute_action("Precision Shot")
+	var board = combat._battlefield
+	board.sync_environment_actors(combat._unit_tokens, "p1")
+	var actor: Node3D = board._actor_models.e0.model
+	var token = combat._unit_tokens.e0
+	var animation := actor.get_meta("animation_player") as AnimationPlayer
+	combat._camera.position = token.position
+	combat._camera.force_update_scroll()
+	seed(1)
+	combat._on_unit_clicked(0, true)
+	assert(enemy.hp == 0 and combat.player_units[1].ap == 2)
+	assert(token.displayed_hp() == 3 and not token._death and not combat.battle_ended)
+	assert(combat.turn_side == "ended")
+	var saw_impact := false
+	for frame in range(180):
+		await RenderingServer.frame_post_draw
+		if combat.battle_ended:
+			break
+		if animation.current_animation == "Death":
+			assert(token.displayed_hp() == 0 and actor.visible and not combat._results.visible)
+			if not saw_impact:
+				assert(root.get_texture().get_image().save_png(output.path_join("death-before-victory.png")) == OK)
+				saw_impact = true
+	assert(saw_impact and combat.battle_ended and combat._results.visible)
+	print("NATIVE_FINAL_PLAYER_SHOT_PASS")

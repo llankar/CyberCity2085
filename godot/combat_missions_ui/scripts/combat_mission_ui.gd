@@ -134,6 +134,7 @@ var _enemy_ranged_presentations := 0
 const ENEMY_SHOT_SPACING := 0.13
 const ENEMY_MAX_SHOT_DELAY := 0.52
 const ENEMY_FEEDBACK_BEAT := 0.18
+const FINAL_IMPACT_BEAT := 0.32
 const VisualFX = preload("res://scripts/combat_visual_fx.gd")
 var enemy_turn_duration: float = 0.45
 var combat_log    : Array[String] = []
@@ -212,14 +213,14 @@ func _session_superseded() -> bool:
 	return command is Dictionary and command.get("protocol_version") == 2 and command.get("session_id") == session.get("session_id") and command.get("event") == "superseded"
 
 func _queue_tactical_checkpoint() -> void:
-	if _checkpoint_queued or not battle_started or battle_ended or not _recovery_error.is_empty(): return
+	if _checkpoint_queued or not battle_started or battle_ended or turn_side == "ended" or not _recovery_error.is_empty(): return
 	if not handoff.get("session", {}).has("snapshot_path"): return
 	_checkpoint_queued = true
 	call_deferred("_write_tactical_checkpoint")
 
 func _write_tactical_checkpoint() -> void:
 	_checkpoint_queued = false
-	if not battle_started or battle_ended or _session_superseded(): return
+	if not battle_started or battle_ended or turn_side == "ended" or _session_superseded(): return
 	var snapshot := preload("res://scripts/tactical_checkpoint.gd").capture(self)
 	var signature := JSON.stringify(snapshot)
 	if signature == _checkpoint_signature: return
@@ -490,7 +491,10 @@ func _sync_display() -> void:
 		tok.set_targeted(currently_visible and j == selected_target_index \
 						  and _action_type(selected_action) in ["FIRE", "MELEE", "PSI", "FIRE_AOE"] \
 						  and turn_side == "player")
-		tok.visible = currently_visible and (int(u.get("hp", 0)) > 0 or (visual_mode and tok._death))
+		if visual_mode:
+			tok.visible = currently_visible and (tok.displayed_hp() > 0 or tok._death)
+		else:
+			tok.visible = currently_visible and int(u.get("hp", 0)) > 0
 
 	_update_visual_context()
 	var reaction_weapon := _overwatch_weapon(_current_active_player())
@@ -1923,6 +1927,7 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 	# Melee attacks gain a bonus from the attacker's melee_power (str + close_combat).
 	if _action_type(action_name) == "MELEE":
 		damage += int(attacker.get("melee_power", 0)) / 3
+	var hp_before := int(target.get("hp", 0))
 	_apply_hp_damage(target, damage, attacker)
 	enemy_units[target_index] = target
 
@@ -1931,7 +1936,9 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 		var dying_token = _unit_tokens[ekey]
 		if is_instance_valid(dying_token):
 			dying_token.stop_at(_battlefield.cell_to_world(tpos))
-	_present_player_attack_result(ekey, damage, true, lethal, feedback_delay)
+	var victory := _elimination_objective_met()
+	var final_shot_hp := hp_before if lethal and victory else 0
+	var deferred := _present_player_attack_result(ekey, damage, true, lethal, feedback_delay, final_shot_hp)
 
 	if atype != "FIRE":
 		CombatSignals.audio_event.emit(_attack_audio_event(attacker, action_name, atype))
@@ -1949,18 +1956,23 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 	_selected_target_validity()
 	_refresh_initiative()
 
-	if _elimination_objective_met():
-		_complete_mission()
+	if victory:
+		if deferred and final_shot_hp > 0:
+			turn_side = "ended"
+			_sync_display()
+			create_tween().tween_callback(_complete_mission).set_delay(feedback_delay + FINAL_IMPACT_BEAT)
+		else:
+			_complete_mission()
 		return
 	_sync_display()
 	if not reaction and int(attacker.get("ap", 0)) == 0:
 		_auto_advance_unit()
 
-func _present_player_attack_result(key: String, damage: int, hit: bool, lethal: bool, delay: float) -> void:
+func _present_player_attack_result(key: String, damage: int, hit: bool, lethal: bool, delay: float,
+		final_shot_hp := 0) -> bool:
 	var token = _unit_tokens.get(key)
-	# A lethal result can hide the token or open the debrief in this update.
-	var deferred := delay > 0.0 and not lethal and is_inside_tree()
-	var pending_damage := damage if deferred and hit else 0
+	var deferred := delay > 0.0 and (not lethal or final_shot_hp > 0) and is_inside_tree() and is_instance_valid(token)
+	var pending_damage := (final_shot_hp if lethal else damage) if deferred and hit else 0
 	if pending_damage > 0 and is_instance_valid(token):
 		token.pending_impact_damage += pending_damage
 	var present := func():
@@ -1979,6 +1991,7 @@ func _present_player_attack_result(key: String, damage: int, hit: bool, lethal: 
 		create_tween().tween_callback(present).set_delay(delay)
 	else:
 		present.call()
+	return deferred
 
 func _overwatch_weapon(unit: Dictionary) -> String:
 	for action: String in unit.get("available_actions", []):
@@ -2634,7 +2647,7 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 				var beat := impact_delay + VisualFX.BALLISTIC_TRAIL_TIME - VisualFX.BALLISTIC_TRAVEL_TIME \
 					if attack_type == "FIRE" else ENEMY_FEEDBACK_BEAT
 				if lethal and pending_damage > 0 and _player_alive_count() == 0:
-					beat += 0.32
+					beat += FINAL_IMPACT_BEAT
 				_enemy_feedback_until = maxf(_enemy_feedback_until, elapsed_time + beat)
 			CombatSignals.audio_event.emit(enemy_audio)
 			var impact := func():
