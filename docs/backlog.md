@@ -1045,3 +1045,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-SCANNER-VEHICLE-TRACK-SURVEY Fit and qualify distance-driven track models for the Command Halftrack and Mine Clearer.
 
 - [x] 3D-HALFTRACK-INDEPENDENT-TREADS Drive the Halftrack treads by distance while preserving its two scanner animations, then qualify the local GLB.
+
+- [x] 3D-HEAVY-MAP-ARTWORK-SECOND-BATCH Qualify and stage compact embedded artwork for three additional heavy outdoor maps.
