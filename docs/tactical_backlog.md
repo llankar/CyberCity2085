@@ -2735,3 +2735,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Écart Windows actualisé : 14 identifiants de carte (10 GLB), 232 GLB individuels et huit scripts diffèrent de l’installation isolée et du staging. Livraison finale, revue artistique complète et performances représentatives restent ouvertes.
 
 - DONE — L’origine visuelle du tir 3D suit le pion courant. Régression native du drone de soutien réussie.
+
+- DONE - Le calcul de la bouche du canon ne met a jour que le tireur. Regressions natives Support Drone et Holo PSI reussies.

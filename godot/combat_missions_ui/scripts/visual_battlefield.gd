@@ -384,10 +384,10 @@ func _update_environment_uvs(camera: Camera3D) -> void:
 		_environment_uvs.append(camera.unproject_position(corner) / Vector2(_environment_view.size))
 
 
-func weapon_muzzle_position(key: String, tokens: Dictionary, active_key: String, sample_time := 0.22) -> Vector2:
+func weapon_muzzle_position(key: String, tokens: Dictionary, sample_time := 0.22) -> Vector2:
 	if not is_instance_valid(tokens.get(key)):
 		return Vector2.INF
-	sync_environment_actors(tokens, active_key)
+	_sync_environment_actors(tokens, "", key)
 	var actor: Node3D = _actor_models.get(key, {}).get("model")
 	if actor == null or not actor.visible:
 		return Vector2.INF
@@ -415,6 +415,10 @@ func _environment_point_to_world(point: Vector3) -> Vector2:
 
 
 func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
+	_sync_environment_actors(tokens, active_key)
+
+
+func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key := "") -> void:
 	if not has_environment_model():
 		return
 	# All actors share the same non-orthogonal projection in this sync.
@@ -422,11 +426,15 @@ func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 	var projected_origin := _environment_point_to_world(Vector3.ZERO).y
 	var health_height_scale := _environment_point_to_world(Vector3.UP).y - projected_origin
 	var projected_y := Vector3.ZERO
-	for key in _actor_models.keys():
+	var previous_keys := _actor_models.keys() if sample_key.is_empty() else [sample_key]
+	for key in previous_keys:
+		if not _actor_models.has(key):
+			continue
 		if not tokens.has(key) or _actor_models[key].token != tokens[key]:
 			_actor_models[key].model.queue_free()
 			_actor_models.erase(key)
-	for key: String in tokens:
+	var current_keys := tokens.keys() if sample_key.is_empty() else [sample_key]
+	for key: String in current_keys:
 		var token = tokens[key]
 		if not is_instance_valid(token):
 			continue
@@ -503,6 +511,8 @@ func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 					motion.length() if already_placed else 0.0, stride)
 			else:
 				actor.set_meta("walk_phase", 0.0)
+	if not sample_key.is_empty():
+		return
 	if not _actor_models.is_empty():
 		_environment_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	_layout_native_health_bars()

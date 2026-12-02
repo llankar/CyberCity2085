@@ -77,11 +77,11 @@ func run() -> void:
 		passed = passed and player.current_animation == "Rotor_Spin" and treatment.transform.is_equal_approx(level)
 	if passed:
 		token.play_action("fire", token.position + Vector2.RIGHT)
-		battlefield.sync_environment_actors(tokens, "p0")
+		assert(battlefield.weapon_muzzle_position("p0", {"p0": token, "p1": token}).is_finite())
 		assert(player.current_animation == "Shoot")
 		assert(actor.has_meta("weapon_muzzle_socket"))
-		assert(battlefield.weapon_muzzle_position("p0", tokens, "p0").is_finite())
-		assert(battlefield.weapon_muzzle_position("p0", {}, "") == Vector2.INF,
+		assert(not battlefield._actor_models.has("p1"), "Muzzle sampling only synchronizes the shooter")
+		assert(battlefield.weapon_muzzle_position("p0", {}) == Vector2.INF,
 			"A removed token cannot supply a muzzle position from its old actor")
 		player.seek(0.0, true)
 		var before := treatment.transform

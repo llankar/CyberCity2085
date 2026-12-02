@@ -3552,9 +3552,8 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 	var throwing := kind == "fire" and str(attacker.unit_data.get("visual_asset", "")) == "enemy_raider_12_explosive_thrower" \
 		and not bool(handoff.get("accessibility", {}).get("reduced_motion", false))
 	if kind in VisualFX.BALLISTIC_KINDS and visual_mode and _battlefield.has_environment_model():
-		var active_key := "p%d" % active_player_index if turn_side == "player" else ""
 		var sample_time := VisualFX.THROW_RELEASE_TIME if throwing else 0.22
-		var muzzle: Vector2 = _battlefield.weapon_muzzle_position(attacker_key, _unit_tokens, active_key, sample_time)
+		var muzzle: Vector2 = _battlefield.weapon_muzzle_position(attacker_key, _unit_tokens, sample_time)
 		if muzzle.is_finite():
 			a = muzzle
 	if throwing:

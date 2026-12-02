@@ -5306,3 +5306,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - visual_battlefield.gd synchronise le modèle avec le pion courant avant d’échantillonner le canon. Un pion absent ne peut plus fournir l’origine de tir de son ancien modèle.
 - Godot 4.6.3, régression du drone de soutien sur Server Room avec les GLB actifs : PASS. Le test vérifie l’origine projetée, le rejet d’un pion retiré, le recul, les soins et la perte de portance. Journal : E:/CyberCity2085-3d-lab/outputs/muzzle-token-sync.log.
 - Suite : relever le coût de la synchronisation 3D avec plusieurs unités actives et reprendre les accessoires encore fusionnés aux mains.
+
+### DONE - Mise a jour ciblee du tireur pendant le calcul du flash 3D
+
+- Le calcul de la bouche du canon synchronise uniquement le tireur. La boucle normale reste responsable des autres acteurs, des barres de vie et de la decoupe du decor.
+- Godot 4.6.3 sur Server Room avec le catalogue actif : regressions Support Drone et Holo PSI reussies. Le test du drone determine une origine valide avant la mise a jour globale et verifie que le second pion ne charge pas de modele lors de cet appel. Journal : E:/CyberCity2085-3d-lab/outputs/muzzle-isolated-sync.log.
+- Suite : mesurer les temps de trame en conditions de rendu et poursuivre la finition artistique des accessoires.
