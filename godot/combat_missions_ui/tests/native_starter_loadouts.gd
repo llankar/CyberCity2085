@@ -67,6 +67,9 @@ func run() -> void:
 		print("STARTER_ACTION ", attacker.name, " ", action, " distance=", trial[1],
 			" AP=", ap - attacker.ap, " damage=", hp - enemy.hp, " hit_chance=", chance)
 	await check_spotter(scene, enemy, args[1])
+	if not await check_low_cover(scene, enemy, args[1]):
+		quit(1)
+		return
 	print("NATIVE_STARTER_LOADOUTS_PASS")
 	quit()
 
@@ -115,3 +118,59 @@ func check_spotter(scene, enemy: Dictionary, output: String) -> void:
 	await RenderingServer.frame_post_draw
 	assert(root.get_texture().get_image().save_png(output.path_join("spotter.png")) == OK)
 	print("STARTER_SPOTTER distance=", distance, " AP=2, damage=", 100 - enemy.hp)
+
+
+func check_low_cover(scene, enemy: Dictionary, output: String) -> bool:
+	var board = scene._battlefield
+	var sniper: Dictionary = scene.player_units[1]
+	var shooter: Vector2i = sniper.position
+	var target := Vector2i(-1, -1)
+	var cover := Vector2i(-1, -1)
+	for direction: Vector2i in [Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT, Vector2i.UP]:
+		var end := shooter + direction * 5
+		var candidate := end - direction
+		if board.find_path(shooter, end).is_empty() or not board.has_los(shooter, end, []):
+			continue
+		if candidate not in board._blocked and not board.has_low_cover_toward(end, shooter):
+			target = end
+			cover = candidate
+			break
+	assert(target.x >= 0, "Expected an open lane for the controlled cover fixture")
+	sniper.ap = 4
+	board._blocked.append(cover)
+	enemy.merge({"position": target, "hp": 100}, true)
+	scene._spawn_all_tokens()
+	scene._update_player_visibility()
+	scene._on_unit_clicked(1, false)
+	scene._frame_squad()
+	scene._camera.force_update_scroll()
+	scene._execute_action("Precision Shot")
+	scene.selected_target_index = 0
+	scene._sync_display()
+	var chance: float = scene._player_hit_chance(sniper, enemy, "FIRE", "Precision Shot")
+	assert(scene._hud.target_info.chance_label == "SHOT: %d %% / LOW COVER" % int(chance))
+	var roll_seed := 1
+	seed(roll_seed)
+	var roll := randf() * 100.0
+	while roll_seed < 100 and (roll < chance or roll >= chance + 15.0):
+		roll_seed += 1
+		seed(roll_seed)
+		roll = randf() * 100.0
+	assert(roll >= chance and roll < chance + 15.0)
+	seed(roll_seed)
+	scene._on_unit_clicked(0, true)
+	assert(sniper.ap == 2 and enemy.hp == 100)
+	await create_timer(0.28).timeout
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(output.path_join("low-cover.png")) == OK)
+	board._blocked.erase(cover)
+	var open_chance: float = scene._player_hit_chance(sniper, enemy, "FIRE", "Precision Shot")
+	assert(open_chance == chance + 15.0)
+	sniper.ap = 4
+	scene._execute_action("Precision Shot")
+	seed(roll_seed)
+	scene._on_unit_clicked(0, true)
+	assert(sniper.ap == 2 and enemy.hp == 89)
+	print("STARTER_LOW_COVER covered=", chance, " open=", open_chance, " roll=", roll,
+		" AP=2, covered_damage=0, open_damage=11")
+	return true

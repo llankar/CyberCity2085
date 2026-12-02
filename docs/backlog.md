@@ -987,3 +987,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] TACTICAL-STARTER-LOADOUTS-NATIVE Exercise four real starter kits from the Python bridge through the Godot combat HUD.
 
 - [x] TACTICAL-STARTER-SPOTTER Verify long-range sniper fire needs a visible target and can use a squadmate's sight.
+
+- [x] TACTICAL-STARTER-COVER Compare actual sniper shot outcomes and HUD preview with a matched low-cover fixture.
