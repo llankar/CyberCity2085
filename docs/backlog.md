@@ -977,3 +977,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-NATIVE-UNIT-OVERLAY Avoid updating hidden fallback sprite materials during native combat.
 
 - [x] TACTICAL-ACTION-CAPTIONS Keep action names legible in narrow combat buttons.
+
+- [x] 3D-HUD-PHASE-PROFILE Compare crowded-turn frame timing with HUD processing and drawing isolated.

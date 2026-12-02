@@ -81,6 +81,10 @@ func run() -> void:
 			board._environment_view.disable_3d = true
 		"no_prop_occlusion":
 			scene.environment_depth_enabled = false
+		"no_hud_animation":
+			scene._hud.set_process(false)
+		"no_hud_drawing":
+			scene._hud_layer.hide()
 		_:
 			push_error("Unknown render mode: " + render_mode)
 			quit(1)
