@@ -11,7 +11,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--factory", "--rust-mangler", "--rust-toxin"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--factory", "--rust-mangler", "--rust-toxin", "--mixed-threats"]),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args
 	var catalogue := args[0]
@@ -40,8 +40,8 @@ func run() -> void:
 	board._actor_root = catalogue.path_join("actors_3d")
 	board._actor_scenes.clear()
 	var origin: Vector2i = scene.player_units[0].position
-	if "--rust-mangler" in args or "--rust-toxin" in args:
-		quit(0 if await verify_rust_mangler(scene, origin, output, "--rust-toxin" in args) else 1)
+	if "--rust-mangler" in args or "--rust-toxin" in args or "--mixed-threats" in args:
+		quit(0 if await verify_rust_mangler(scene, origin, output, args[2]) else 1)
 		return
 	var enemies: Array[Dictionary] = []
 	var roles := ACTORS.keys()
@@ -113,8 +113,9 @@ func run() -> void:
 	print("NATIVE_ENEMY_PHASE_PACING_PASS ", map_id)
 	quit()
 
-func verify_rust_mangler(scene, origin: Vector2i, output: String, toxin: bool) -> bool:
+func verify_rust_mangler(scene, origin: Vector2i, output: String, scenario: String) -> bool:
 	const VISUAL := "enemy_mutant_20_rust_mangler"
+	var toxin := scenario != "--rust-mangler"
 	var board = scene._battlefield
 	var enemy: Dictionary = scene.enemy_units[0]
 	var attack_range: int = scene._subtype_attack_range("heavy", "mutant")
@@ -130,6 +131,15 @@ func verify_rust_mangler(scene, origin: Vector2i, output: String, toxin: bool) -
 		"enemy_subtype": "heavy", "visual_asset": VISUAL, "aim": 100}, true)
 	for index in range(1, scene.enemy_units.size()):
 		scene.enemy_units[index].hp = 0
+	if scenario == "--mixed-threats":
+		var shooter: Dictionary = scene.enemy_units[1]
+		for cell: Vector2i in board.reachable_cells(origin, 3):
+			var offset := cell - origin
+			if cell != start and absi(offset.x) + absi(offset.y) == 3 and board.has_los(origin, cell, []):
+				shooter.merge({"position": cell, "enemy_theme": "corp_37_robot", "enemy_subtype": "elite",
+					"visual_asset": "enemy_corp_37_robot_elite", "hp": 20}, true)
+				break
+		assert(shooter.hp > 0)
 	scene._spawn_all_tokens()
 	scene._update_player_visibility()
 	scene._sync_display()
@@ -140,6 +150,8 @@ func verify_rust_mangler(scene, origin: Vector2i, output: String, toxin: bool) -
 	var token = scene._unit_tokens.e0
 	scene._camera.position = (token.position + board.cell_to_world(origin)) * 0.5 if toxin else token.position
 	scene._camera.force_update_scroll()
+	if scenario == "--mixed-threats":
+		return await verify_mixed_threats(scene, origin, output)
 	if toxin:
 		return await verify_toxin(scene, enemy, origin, output)
 	var before: int = scene.player_units[0].hp
@@ -158,6 +170,32 @@ func verify_rust_mangler(scene, origin: Vector2i, output: String, toxin: bool) -
 	assert(scene.turn_number == turn + 1 and enemy.position != start)
 	assert(clips.has("Walk") and clips.has("Shoot") and scene.player_units[0].hp < before, str(clips))
 	print("NATIVE_RUST_MANGLER_PASS damage=", before - scene.player_units[0].hp)
+	return true
+
+func verify_mixed_threats(scene, origin: Vector2i, output: String) -> bool:
+	var board = scene._battlefield
+	var turn: int = scene.turn_number
+	var hp: int = scene.player_units[0].hp
+	scene._end_player_turn()
+	for frame in range(240):
+		await RenderingServer.frame_post_draw
+		if scene.turn_number > turn:
+			break
+	assert(scene.turn_number == turn + 1 and scene.player_units[0].hp == hp)
+	assert(board.precision_lock_cells.has(origin) and board.toxin_markers.has(origin))
+	assert(not board.toxin_markers[origin])
+	assert(root.get_texture().get_image().save_png(output.path_join("mixed-warning.png")) == OK)
+	scene._execute_action("MOVE")
+	for cell: Vector2i in board.move_range_cells:
+		if (cell - origin).length_squared() == 1:
+			scene._move_active_unit_to(cell)
+			break
+	assert(scene.player_units[0].position != origin and board.precision_lock_cells.is_empty())
+	assert(board.toxin_markers.has(origin))
+	await create_timer(0.25).timeout
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(output.path_join("mixed-evasion.png")) == OK)
+	print("NATIVE_MIXED_THREATS_PASS")
 	return true
 
 func verify_toxin(scene, enemy: Dictionary, origin: Vector2i, output: String) -> bool:

@@ -2721,3 +2721,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Visée de toxine et nappe active distinguées par la couleur et le motif. Cycle ennemi natif vérifié.
 
 - DONE — Verrouillage de précision indiqué sur la case visée et dans l’infobulle de déplacement. Brouillard et déplacement vérifiés.
+
+- DONE — Repères combinés de précision et de toxine distincts. L’esquive rompt le verrouillage en conservant le repère de zone.

@@ -46,7 +46,7 @@ func _draw_range_highlights() -> void:
 	var pixel := _screen_unit()
 	for cell: Vector2i in toxin_markers:
 		var active: bool = toxin_markers[cell]
-		var polygon := _iso_corners_inner(cell, 0.84)
+		var polygon := _iso_corners_inner(cell, 0.68 if precision_lock_cells.has(cell) else 0.84)
 		draw_colored_polygon(polygon, Color(0.67, 0.38, 1.0, 0.42 if active else 0.16))
 		polygon.append(polygon[0])
 		draw_polyline(polygon, Color(0.04, 0.015, 0.07, 0.9), 5.0 * pixel, true)

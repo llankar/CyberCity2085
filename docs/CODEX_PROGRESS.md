@@ -5263,3 +5263,9 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - Le verrouillage affiche quatre coins rouges autour de la case visée, en complément du badge LOCKED. L’infobulle de Move indique comment rompre le verrouillage. Le marqueur utilise la même visibilité et la même validité que le badge.
 - Godot 4.6.3 : GODOT_FOG_OF_WAR_CHECKS_PASSED, avec marqueur absent pour un tireur caché ou une cible qui quitte la case. Le scénario natif Convoy Crossing à 1080p a déclenché le verrouillage avec un robot d’élite Corp 37, capturé le repère et vérifié sa disparition après un vrai déplacement.
 - Preuve : E:/CyberCity2085-3d-lab/outputs/native-precision-warning. Suite : comparer les réponses possibles face aux attaques à retardement dans un groupe mixte.
+
+### DONE — Avertissements de toxine et de précision simultanés
+
+- visual_battlefield.gd resserre le contour de toxine lorsque la même case porte les coins rouges du verrouillage. Le contour s’agrandit de nouveau quand il reste seul.
+- native_enemy_phase_pacing.gd --mixed-threats : NATIVE_MIXED_THREATS_PASS sur Convoy Crossing, Godot 4.6.3, 1080p. L’IA du Rust Mangler et du robot d’élite marque le Phantom sans dégât immédiat. Un déplacement efface le verrouillage et laisse la toxine sur la case d’origine. Fog of War passe.
+- Captures relues dans E:/CyberCity2085-3d-lab/outputs/native-mixed-threats. Le test s’arrête après l’esquive. Suite : poursuivre la revue des familles et des actions restantes.
