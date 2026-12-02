@@ -965,3 +965,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - [x] 3D-ACTIVE-EFFECTS-BENCHMARK Compare native combat rendering with overlapping attack effects on three representative maps.
 - [ ] 3D-COMBAT-PACING Profile isolated enemy phases and identify what contributes to long frames.
+
+- [x] 3D-ENEMY-PHASE-INTRO Reduce the measured opening pause and reproduce the change with the same enemy lineup.
