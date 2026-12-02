@@ -2669,3 +2669,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Débrief Godot vérifié jusqu’à la confirmation du résultat après le tir décisif. Consommation Python de ce résultat à vérifier séparément.
 
 - DONE — Résultat du tir décisif appliqué une fois côté Python. Les scénarios Clinic Breach et Samurai Intercept couvrent le retour après la transition différée.
+
+- DONE — Soins et Psi Focus affichent les valeurs réelles sur les bénéficiaires. Vérification native sur Server Room.

@@ -1541,7 +1541,7 @@ func _apply_psi_focus() -> void:
 		_sync_display()
 		return
 	var relief: int = int((_ACTION_DEFS.get("Psi Focus", {}) as Dictionary).get("stress_relief", 25))
-	var affected: Array[int] = []
+	var affected := {}
 	var relieved := 0
 	for index in player_units.size():
 		var unit := player_units[index]
@@ -1550,7 +1550,7 @@ func _apply_psi_focus() -> void:
 		var reduction := mini(relief, maxi(0, int(unit.get("stress", 0))))
 		if reduction > 0:
 			unit["stress"] = int(unit["stress"]) - reduction
-			affected.append(index)
+			affected[index] = reduction
 			relieved += reduction
 	if affected.is_empty():
 		status_line = "No active allies need stress relief."
@@ -1603,6 +1603,8 @@ func _apply_first_aid(target_index: int) -> void:
 			" and stops bleeding" if bleeding else ""]
 		_log_event(status_line)
 		_visual_player_effect("heal", target_index)
+		var feedback := "+%d HP" % restored if restored > 0 else "BLEEDING STOPPED"
+		_show_support_feedback(target_index, feedback, Color(0.25, 1.0, 0.72))
 		CombatSignals.audio_event.emit("heal")
 		if int(actor.get("ap", 0)) == 0:
 			_auto_advance_unit()
@@ -1632,6 +1634,7 @@ func _apply_medical_utility(action_name: String) -> void:
 	_visual_self_effect("heal")
 	CombatSignals.audio_event.emit("heal")
 	var healed := int(active.get("hp", 0)) - old_hp
+	_show_support_feedback(active_player_index, "+%d HP" % healed, Color(0.25, 1.0, 0.72))
 	var line := "%s: %s +%d HP." % [_active_unit_name(), action_name, healed]
 	_log_event(line)
 	status_line = line
@@ -3547,11 +3550,17 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 func _visual_self_effect(kind: String) -> void:
 	_visual_player_effect(kind, active_player_index)
 
-func _visual_psi_focus(affected: Array[int]) -> void:
+func _show_support_feedback(index: int, message: String, color: Color) -> void:
+	var token = _unit_tokens.get("p%d" % index)
+	if visual_mode and is_instance_valid(token):
+		token._spawn_float_text(message, color)
+
+func _visual_psi_focus(affected: Dictionary) -> void:
 	if not visual_mode:
 		return
 	_visual_self_effect("psi")
 	for index in affected:
+		_show_support_feedback(index, "-%d STRESS" % affected[index], Color(0.85, 0.65, 1.0))
 		if index == active_player_index:
 			continue
 		var ally = _unit_tokens.get("p%d" % index)

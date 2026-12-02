@@ -5100,3 +5100,10 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - La suite ciblée initiale a donné 86 réussites, 3 cas ignorés et 2 échecs. Clinic Breach et Samurai Intercept attendaient un débrief synchrone. Le pilote Godot attend désormais la transition lorsque le combat se termine avec présentation différée. Les 3 cas ciblés (dont la défaite Clinic Breach) passent après correction.
 - Preuve : E:/CyberCity2085-3d-lab/outputs/debrief-d561967277b642a2b57e564268ed395c/campaign-check.log.
 - Suite : vérifier la lisibilité et le rythme des actions de soutien en situation native représentative.
+
+### DONE — Indications des soins et du soutien PSI sur le terrain
+
+- combat_mission_ui.gd affiche les PV rendus ou l’arrêt du saignement, et la réduction effective de stress au-dessus de chaque bénéficiaire de Psi Focus.
+- Godot 4.6.3 sur Server Room à 1080p : animation du médecin, +2 HP, arrêt du saignement, puis animation PSI et deux labels -25 STRESS vérifiés. Captures et script dans E:/CyberCity2085-3d-lab/outputs/support-feedback-current.
+- Suite Python du lot précédent relancée avant ce changement : 88 réussites, 3 cas ignorés. La vérification native du changement couvre un soin et deux bénéficiaires de Psi Focus.
+- Suite : mesurer la lisibilité des effets lors d’une phase de combat chargée.
