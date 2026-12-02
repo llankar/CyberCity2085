@@ -2746,3 +2746,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — Factory Floor : variante regroupée à 224 appels de rendu visibles. Combat vérifié. Comparaison artistique et découpe requises avant promotion.
 
 - DONE — Factory Floor regroupée et promue. Comparaison visuelle native, déplacement du robot et balayage de découpe concordants aux quatre orientations.
+
+- DONE — Neon Market Alley et Research Lab optimisées, volumes d’occultation d’origine conservés et vérifiés.
+- IN_PROGRESS — Rusted Trainyard : variante vérifiée visuellement, gain en temps de trame non établi.

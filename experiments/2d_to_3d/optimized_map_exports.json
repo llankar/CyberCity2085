@@ -1,4 +1,12 @@
 {
+  "maps_3d/city_exterior_neon_market_alley.glb": {
+    "source": "99b5a2efa00e5863eab5a8a3faf37457db5106fcb179ad265cc9b160101b0220",
+    "optimized": "3d1f70a31ac1ca42ec4878f8651fc78c8cced65ea63f04102c9992de2f3e0fea"
+  },
+  "maps_3d/city_interior_research_lab.glb": {
+    "source": "dc84905a2b68070a5b50d90aab29413450149a3041a7478cbc2356838ca015b0",
+    "optimized": "8d02e712fe7ed94a7ebe9164bdf48a2c760ae3413ff10c050ac26deaf613a441"
+  },
   "maps_3d/city_industrial_factory_floor.glb": {
     "source": "91528d5ec00467564a6bd21826a197f0d68a6b93e59316eae0155725e3a95f81",
     "optimized": "cafbcfcbf2c9f9a7e643ce088acff67ecb5bfbda58d03b482ef9218c0563c1bb"

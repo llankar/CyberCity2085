@@ -550,7 +550,13 @@ func _register_environment_occluders(scene: Node3D) -> void:
 		for child in group.find_children("*", "MeshInstance3D", true, false):
 			var mesh := child as MeshInstance3D
 			if mesh.visible and mesh.mesh != null:
-				bounds.append(mesh.global_transform * mesh.get_aabb())
+				var pieces := mesh.find_children("CutawayBounds_*", "Node3D", false, false)
+				if pieces.is_empty():
+					bounds.append(mesh.global_transform * mesh.get_aabb())
+				else:
+					# Batched geometry keeps the individual bounds used for scenery cutaway.
+					for piece: Node3D in pieces:
+						bounds.append(piece.global_transform * AABB(-Vector3.ONE * 0.5, Vector3.ONE))
 		if group.visible and not bounds.is_empty():
 			_occluders.append({"group": group, "bounds": bounds})
 

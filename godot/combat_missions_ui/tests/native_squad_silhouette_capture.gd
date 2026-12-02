@@ -65,9 +65,17 @@ func run() -> void:
 	await create_timer(0.25).timeout
 	await RenderingServer.frame_post_draw
 	assert(root.get_texture().get_image().save_png(output.path_join("close.png")) == OK)
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	var viewport: SubViewport = field._environment_view
+	var rendering_rid := viewport.get_viewport_rid()
 	var started := Time.get_ticks_usec()
-	for frame in range(120): await RenderingServer.frame_post_draw
+	var draw_calls := 0
+	for frame in range(120):
+		await RenderingServer.frame_post_draw
+		draw_calls += RenderingServer.viewport_get_render_info(rendering_rid,
+			RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME)
 	print("RENDER_MS ", (Time.get_ticks_usec() - started) / 120000.0)
+	print("MEAN_NATIVE_DRAW_CALLS ", draw_calls / 120.0)
 	for index in combat.player_units.size():
 		if combat.player_units[index].visual_asset == "robot_combat":
 			if not await check_robot_cutaway(combat, index, output):

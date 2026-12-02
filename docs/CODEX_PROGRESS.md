@@ -5337,3 +5337,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Balayage de la découpe depuis le centre des cases sans mur, aux quatre orientations, à hauteur et largeur du robot. Les 237 configurations qui masquent un groupe produisent les mêmes listes avant et après. Les tests de rotation, de retour caméra et de déplacement du robot passent également.
 - GLB promu sur E: après conservation de la version précédente et contrôle SHA-256. Manifeste portable mis à jour. Test de sélection par hash : 1 réussi. Le pic de temps de trame au premier tour reste à expliquer.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/factory-material-batch. Suite : appliquer le même diagnostic à d’autres cartes seulement si leurs compteurs révèlent un coût analogue.
+
+### DONE — Regroupement avec conservation des volumes d’occultation
+
+- Le premier regroupement modifiait les masques de 149 vues de Neon Market Alley, 233 de Research Lab et 36 de Rusted Trainyard. Les exports corrigés embarquent les volumes individuels sous forme de repères non rendus. Godot les utilise pour la découpe.
+- Godot 4.6.3, RTX 5070 Ti, 1080p : aucune différence dans les balayages des cases sans mur aux quatre angles. Les trois scènes passent les checks de rotation et de déplacement du robot. Les planches comparatives ont été relues.
+- Neon Market Alley (2 359 → 957 appels visibles, moyenne 12,17 → 9,30 ms) et Research Lab (1 622 → 720, 11,25 → 9,74 ms) promues avec sauvegardes et hashes vérifiés. Rusted Trainyard reste candidat : 1 845 → 377 appels, mais 10,10 → 10,71 ms dans ce relevé unique. Le test de sélection du manifeste par hash passe.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/static-detail-batch. Les trois exports intermédiaires aux volumes élargis ont été supprimés. Suite : revenir à la qualité artistique et aux actions du combat sur les familles encore ouvertes.

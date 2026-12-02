@@ -5,6 +5,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import bpy
+from mathutils import Matrix, Vector
 
 
 def main(source: Path, destination: Path) -> None:
@@ -32,12 +33,25 @@ def main(source: Path, destination: Path) -> None:
         for obj in objects:
             obj.select_set(True)
         active = objects[0]
+        original_bounds = []
+        for obj in objects:
+            corners = [Vector(corner) for corner in obj.bound_box]
+            low = Vector(min(c[i] for c in corners) for i in range(3))
+            high = Vector(max(c[i] for c in corners) for i in range(3))
+            size = high - low
+            box = Matrix.Translation((low + high) / 2) @ Matrix.Diagonal((*size, 1.0))
+            original_bounds.append(obj.matrix_world @ box)
         # Repeated assemblies can share this mesh across occlusion groups.
         if active.data.users > 1:
             active.data = active.data.copy()
         bpy.context.view_layer.objects.active = active
         bpy.ops.object.join()
         active.name = f"Batch_{parent.name}_{material.name}"
+        for bounds in original_bounds:
+            marker = bpy.data.objects.new("CutawayBounds_Piece", None)
+            bpy.context.collection.objects.link(marker)
+            marker.parent = active
+            marker.matrix_world = bounds
         removed += len(objects) - 1
     if not removed:
         raise ValueError("No compatible factory details were found")
