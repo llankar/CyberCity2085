@@ -5197,3 +5197,9 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - Deux essais à douze ennemis, Convoy Crossing, 1080p, même échantillonnage et mêmes ombres : p95 par phase de 17,34 à 18,45 ms contre 19,28 à 21,92 ms dans les deux séries de référence. Les six phases gardent le même ordre de positions et les mêmes PV. La durée totale des tours reste dans la plage précédente.
 - Weapon Balance passe. Le test natif à trois ennemis vérifie la synchronisation des PV affichés avec l’impact (180, 160, 140 PV). Sur un changement hors action ciblée, le prochain rafraîchissement périodique peut prendre jusqu’à environ 33 ms. Mesure sur un GPU et une carte.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/native-overlay-cadence. Suite : échantillonner une scène intérieure et revenir à la revue artistique des familles restantes.
+
+### DONE — Phase ennemie de référence sur Factory Floor
+
+- native_enemy_phase_pacing.gd accepte --factory pour reproduire en intérieur le scénario de synchronisation des PV à trois ennemis. Godot 4.6.3 à 1080p : NATIVE_ENEMY_PHASE_PACING_PASS avec et sans limitation de cadence des indicateurs.
+- Les PV après impact restent 180, 160 puis 140. Le p95 par phase est de 17,84 à 20,23 ms sans limitation et de 17,90 à 19,72 ms avec limitation dans la paire finale. Les plages se chevauchent sur cette scène moins peuplée.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/native-overlay-cadence-indoor. Le gain mesuré avec douze ennemis sur Convoy Crossing ne se généralise pas à partir de cette paire. Suite : reprendre la revue artistique du catalogue par famille.

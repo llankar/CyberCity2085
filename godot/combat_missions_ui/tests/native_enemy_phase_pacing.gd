@@ -11,21 +11,22 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--factory"]),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args
 	var catalogue := args[0]
 	var output := args[1]
 	root.size = Vector2i(1920, 1080)
-	const MAP := "wasteland_outdoor_11_convoy_crossing"
+	var factory := "--factory" in args
+	var map_id := "city_industrial_factory_floor" if factory else "wasteland_outdoor_11_convoy_crossing"
 	var handoff := output.path_join("handoff.json")
 	var file := FileAccess.open(handoff, FileAccess.WRITE)
 	file.store_string(JSON.stringify({
 		"asset_base_dir": ProjectSettings.globalize_path("res://../.."),
 		"audio": {"enabled": false},
 		"accessibility": {"reduced_motion": reduced_motion},
-		"map": {"path": "assets/maps/%s.png" % MAP, "environment": "wasteland",
-			"model_3d": catalogue.path_join("maps_3d/%s.glb" % MAP)},
+		"map": {"path": "assets/maps/%s.png" % map_id, "environment": "city" if factory else "wasteland",
+			"model_3d": catalogue.path_join("maps_3d/%s.glb" % map_id)},
 		"mission": {"title": "Mixed enemy phase", "starting_enemy_count": 3, "risk_level": 3},
 		"support_assets": [{"id": "phantom", "name": "Phantom", "asset_type": "support_robot", "hp": 200, "max_hp": 200, "visual_asset": "robot_support"}],
 	}))
@@ -106,6 +107,7 @@ func run() -> void:
 			" presentation_ms=", (last-dispatch)/1000.0,
 			" p95_frame_ms=", frames[ceili(frames.size()*.95)-1],
 			" max_frame_ms=", frames.back(), " HP=", scene.player_units[0].hp)
+	print("NATIVE_ENEMY_PHASE_PACING_PASS ", map_id)
 	quit()
 
 

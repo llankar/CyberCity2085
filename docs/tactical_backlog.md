@@ -2699,3 +2699,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Ombres et MSAA comparés séparément. Les réglages actuels sont conservés après les essais à douze ennemis.
 
 - DONE — Cadence des indicateurs 2D optimisée. Le p95 baisse sur les deux répétitions de Convoy Crossing, avec résolution et résultats tactiques identiques.
+
+- DONE — Phase ennemie native reproductible sur Factory Floor. Indicateurs et PV restent synchronisés sur le cas intérieur à trois ennemis.
