@@ -5344,3 +5344,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Godot 4.6.3, RTX 5070 Ti, 1080p : aucune différence dans les balayages des cases sans mur aux quatre angles. Les trois scènes passent les checks de rotation et de déplacement du robot. Les planches comparatives ont été relues.
 - Neon Market Alley (2 359 → 957 appels visibles, moyenne 12,17 → 9,30 ms) et Research Lab (1 622 → 720, 11,25 → 9,74 ms) promues avec sauvegardes et hashes vérifiés. Rusted Trainyard reste candidat : 1 845 → 377 appels, mais 10,10 → 10,71 ms dans ce relevé unique. Le test de sélection du manifeste par hash passe.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/static-detail-batch. Les trois exports intermédiaires aux volumes élargis ont été supprimés. Suite : revenir à la qualité artistique et aux actions du combat sur les familles encore ouvertes.
+
+### DONE — Impact du lancer de l’Explosive Thrower
+
+- Le projectile déclenche l’effet d’explosion et le son existant à l’arrivée. Le son de pistolet du grunt ne joue plus pour ce lancer. En mouvement réduit, l’effet se déclenche immédiatement. Aucun dégât de zone ajouté.
+- Godot 4.6.3, Convoy Crossing, RTX 5070 Ti, 1080p : NATIVE_EXPLOSIVE_THROWER_PASS. L’IA avance, joue Shoot, et le test relève le projectile en vol sans son d’explosion, puis un seul son à l’impact. Le lancer manque et le Phantom conserve ses 200 PV. Fog of War passe. Le mouvement réduit n’a pas été vérifié sur ce modèle.
+- Capture et journal : E:/CyberCity2085-3d-lab/outputs/thrower-impact-sync. Suite : détacher l’accessoire encore fusionné à la main et comparer le mouvement de libération.

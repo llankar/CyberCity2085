@@ -14,6 +14,7 @@ const ACTOR_FIRE_EFFECTS := {
 }
 const THROW_RELEASE_TIME := 0.39
 const THROW_FLIGHT_TIME := 0.28
+const EXPLOSIVE_THROWER := "enemy_raider_12_explosive_thrower"
 const LIGHTING = preload("res://scripts/visual_lighting.gd")
 var _glow: Texture2D
 
@@ -32,7 +33,7 @@ func burst(kind: String, origin: Vector2, target: Vector2, delay: float = 0.0,
 	elif kind == "salvo_rocket": life = flight_time
 	effects.append({"kind":kind,"from":origin,"to":target,"age":-delay,"life":life})
 	if kind == "explosion" and quality > 0: burst("smoke",target,target,delay)
-	if kind == "throw": burst("impact", target, target, delay + THROW_FLIGHT_TIME)
+	if kind == "throw": burst("explosion", target, target, delay + THROW_FLIGHT_TIME)
 	set_process(true)
 	queue_redraw()
 

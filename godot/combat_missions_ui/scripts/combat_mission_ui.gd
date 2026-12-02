@@ -2639,6 +2639,7 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 	if melee:
 		enemy_audio = "melee"
 	var target_hp_before := int(target.get("hp", 0))
+	var explosive_throw := attack_type == "FIRE" and str(enemy.get("visual_asset", "")) == VisualFX.EXPLOSIVE_THROWER
 	var present_attack := func(hit: bool, amount: int, lethal: bool):
 		var recipient = _unit_tokens.get(pkey)
 		var token = _unit_tokens.get(ekey)
@@ -2666,9 +2667,12 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 				if lethal and pending_damage > 0 and _player_alive_count() == 0:
 					beat += FINAL_IMPACT_BEAT
 				_enemy_feedback_until = maxf(_enemy_feedback_until, elapsed_time + beat)
-			CombatSignals.audio_event.emit(enemy_audio)
+			if not explosive_throw:
+				CombatSignals.audio_event.emit(enemy_audio)
 			var impact := func():
 				release_health.call()
+				if explosive_throw and source_visible:
+					CombatSignals.audio_event.emit("explosion_small")
 				if is_instance_valid(recipient):
 					recipient.play_hit(amount, hit)
 					if lethal:
@@ -3549,8 +3553,10 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 	attacker.play_action("fire" if kind in VisualFX.BALLISTIC_KINDS else kind,toward)
 	var a: Vector2 = attacker.position-Vector2(0,attacker._sh*0.55)
 	var b: Vector2 = toward-Vector2(0,target._sh*0.5)
-	var throwing := kind == "fire" and str(attacker.unit_data.get("visual_asset", "")) == "enemy_raider_12_explosive_thrower" \
-		and not bool(handoff.get("accessibility", {}).get("reduced_motion", false))
+	var throwing := kind == "fire" and str(attacker.unit_data.get("visual_asset", "")) == VisualFX.EXPLOSIVE_THROWER
+	if throwing and bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
+		_visual_fx.burst("explosion", b, b)
+		return 0.0
 	if kind in VisualFX.BALLISTIC_KINDS and visual_mode and _battlefield.has_environment_model():
 		var sample_time := VisualFX.THROW_RELEASE_TIME if throwing else 0.22
 		var muzzle: Vector2 = _battlefield.weapon_muzzle_position(attacker_key, _unit_tokens, sample_time)

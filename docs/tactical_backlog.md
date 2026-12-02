@@ -2749,3 +2749,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - DONE — Neon Market Alley et Research Lab optimisées, volumes d’occultation d’origine conservés et vérifiés.
 - IN_PROGRESS — Rusted Trainyard : variante vérifiée visuellement, gain en temps de trame non établi.
+
+- DONE — Explosive Thrower : l’effet et le son d’explosion coïncident avec l’arrivée du projectile. Tour adverse natif et brouillard vérifiés.
