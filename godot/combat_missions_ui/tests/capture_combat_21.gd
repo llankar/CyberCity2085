@@ -153,7 +153,9 @@ func run() -> void:
 			scene.selected_action="MOVE";scene._sync_display()
 			if polish or art_review: preview_polish_route()
 			if not tracked_move_actor.is_empty() and not tracked_move_checked:
-				await verify_tracked_move(tracked_move_actor, output)
+				if not await verify_tracked_move(tracked_move_actor, output):
+					quit(1)
+					return
 				tracked_move_checked = true
 			if "--prop-focus" in args or "--new-prop-focus" in args or "--assembly-focus" in args or "--furniture-focus" in args:
 				var annotations: Array=focus_art.get(name+".png",{}).get("props",[])
@@ -297,7 +299,7 @@ func benchmark_rendered_frames(frame_count: int, active_effects := false) -> Dic
 		"static_memory_bytes":OS.get_static_memory_usage(),
 		"peak_static_memory_bytes":OS.get_static_memory_peak_usage()
 	}
-func verify_tracked_move(visual_id: String, output: String) -> void:
+func verify_tracked_move(visual_id: String, output: String) -> bool:
 	var board = scene._battlefield
 	assert(board._actor_scenes.get("individual/" + visual_id) != null)
 	var index: int = scene.active_player_index
@@ -326,18 +328,26 @@ func verify_tracked_move(visual_id: String, output: String) -> void:
 	var observed_airframe_move := false
 	var captured_movement := false
 	for frame in range(240):
-		await process_frame
+		await RenderingServer.frame_post_draw
 		if token.is_moving() and model.position.distance_to(origin) > 0.01:
 			observed_interpolation = true
+			if visual_id.begins_with("vehicle_terrestrial_"):
+				var bounds: AABB = model.get_meta("ground_vehicle_bounds")
+				var projected_top := INF
+				for corner in range(8):
+					var point: Vector2 = board._environment_point_to_world(model.to_global(bounds.get_endpoint(corner)))
+					projected_top = minf(projected_top, point.y - token.position.y)
+				var bar: Rect2 = token._health_bar_rect(false)
+				assert(bar.end.y < projected_top,
+					"Health bar must clear the projected moving hull: %f >= %f" % [bar.end.y, projected_top])
 			if airframe != null:
 				var animation := model.get_meta("animation_player") as AnimationPlayer
 				observed_airframe_move = observed_airframe_move or animation.current_animation == "Walk"
 			if not captured_movement and model.position.distance_to(origin) >= 0.5:
 				captured_movement = true
-				await RenderingServer.frame_post_draw
 				assert(root.get_texture().get_image().save_png(output.path_join(visual_id + "-moving.png")) == OK)
 		if not token.is_moving():
-			await process_frame
+			await RenderingServer.frame_post_draw
 			break
 	assert(observed_interpolation and captured_movement and not token.is_moving())
 	assert(airframe == null or observed_airframe_move)
@@ -345,6 +355,7 @@ func verify_tracked_move(visual_id: String, output: String) -> void:
 		route[-1].y + 0.5 - board.GRID_ROWS * 0.5)
 	assert(model.position.distance_to(expected) < 0.001)
 	print("TRACKED_COMBAT_MOVE_PASS ", visual_id, " ", route, " ap=", before_ap, "->", unit.ap)
+	return true
 
 func verify_interactions() -> void:
 	var board=scene._battlefield

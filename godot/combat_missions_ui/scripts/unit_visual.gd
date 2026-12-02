@@ -15,6 +15,7 @@ var visual_quality := 2
 var model_body_visible := true
 var native_health_top := 0.0
 var native_health_lift := 0.0
+var native_vehicle_health_world_y := INF
 var pending_impact_damage := 0
 var model_action := "idle"
 var model_action_direction := Vector2.ZERO
@@ -487,6 +488,8 @@ func _health_bar_rect(include_lift := true) -> Rect2:
 	var body := _visible_body_rect()
 	var width := clampf(body.size.y/pixel.y*1.05,48,108)*pixel.x
 	var top := body.position.y if model_body_visible else minf(body.position.y, native_health_top)
+	if not model_body_visible and is_finite(native_vehicle_health_world_y):
+		top = minf(top, native_vehicle_health_world_y - position.y)
 	var gap := 14.0
 	if not model_body_visible and visual_key == "robot_support" and native_health_top < 0.0:
 		# The wide rotor span projects above the hull at the tactical camera angle.

@@ -5215,3 +5215,9 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - visual_battlefield.gd projette le point haut de la boîte du châssis selon l’orientation du modèle et de la caméra. La boîte est calculée au chargement du modèle. La barre prend en compte la longueur du toit en plus de la hauteur.
 - Godot 4.6.3, Convoy Crossing à 1080p : NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS, avec comparaison aux huit coins projetés pour Cargo Hauler, Family Transport, Courier Van et Bus Shuttle. Les barres sont au-dessus de la boîte projetée dans ce scénario. Captures : E:/CyberCity2085-3d-lab/outputs/vehicle-projected-health.
 - Suite : vérifier les directions en mouvement et les châssis militaires, puis reprendre la revue artistique du catalogue.
+
+### DONE — Barres des véhicules pendant les déplacements natifs
+
+- visual_battlefield.gd transmet la coordonnée du toit projeté à unit_visual.gd. La barre combine cette coordonnée avec la position courante du jeton afin de conserver la marge quand le Tween 2D et le modèle 3D sont échantillonnés à des instants différents.
+- capture_combat_21.gd vérifie la marge au-dessus des huit coins en mouvement et attend une image rendue après l’arrêt. Un échec du sous-test interrompt désormais la capture.
+- Godot 4.6.3, Convoy Crossing, 1080p : TRACKED_COMBAT_MOVE_PASS pour le Battle Tank, l’APC et le Cargo Hauler, deux cases et 2 PA chacun. Captures dans E:/CyberCity2085-3d-lab/outputs/projected-health-moving. Les trois parcours suivent le même axe. L’autre axe et les changements de caméra en mouvement restent à échantillonner.

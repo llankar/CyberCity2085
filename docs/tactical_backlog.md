@@ -2705,3 +2705,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Cargo Hauler et Family Transport rendus à la même échelle que les autres véhicules terrestres. Placement des barres longues à revoir en projection.
 
 - DONE — Barres des véhicules terrestres ancrées à la boîte projetée. Quatre véhicules civils vérifiés en natif.
+
+- DONE — Barres de vie vérifiées pendant le déplacement natif du Battle Tank, de l’APC et du Cargo Hauler.

@@ -472,6 +472,7 @@ func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 				bounds.position.y if local_y.y >= 0.0 else bounds.end.y,
 				bounds.position.z if local_y.z >= 0.0 else bounds.end.z)
 			token.native_health_top = local_y.dot(top_corner)
+			token.native_vehicle_health_world_y = token.position.y + token.native_health_top
 		if wheel_radius > 0.0 and token.model_action == "move":
 			_sync_wheel_roll(actor, motion.length() if already_placed else 0.0, wheel_radius)
 		var tread_player := actor.get_meta("tread_player") as AnimationPlayer if actor.has_meta("tread_player") else null
