@@ -5158,3 +5158,10 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - native_squad_silhouette_capture.gd exerce E et Q dans l’interface et sélectionne une autre unité, avec une obstruction latérale contrôlée. Attend la fin du rendu avant de vérifier la visibilité. Le sous-test doit retourner vrai avant que le scénario annonce sa réussite.
 - Godot 4.6.3, 1080p : NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS sur Factory Floor et Convoy Crossing. La rotation et la désélection restaurent le décor hors du rayon. Le retour à l’angle initial redéclenche la découpe. Le robot se déplace ensuite d’une case pour 1 PA.
 - Preuve : E:/CyberCity2085-3d-lab/outputs/robot-camera-cutaway, avec capture de la vue tournée sur Convoy Crossing. La sonde est contrôlée et couvre l’unité active. Suite : revenir aux lacunes de mouvement et de matériaux par famille.
+
+### IN_PROGRESS — Animation de lancement dédiée au Combat Robot
+
+- Le solveur envoie une action visuelle Missile Salvo au modèle 3D. Le lecteur préfère MissileSalvo si le GLB le fournit et conserve Shoot sur les ressources antérieures. Le sprite continue à jouer Fire.
+- Un GLB candidat sur E: ajoute une pose de préparation, un recul du buste et des bras, puis le retour en garde sur 0,64 s. Les jambes gardent la pose d’attente. Le script vérifie la conservation du buffer original.
+- Godot 4.6.3, Convoy Crossing 1080p : NATIVE_ROBOT_SALVO_PASS avec le candidat et avec l’ancien GLB, 2 PA et 3 cibles. Preuves, modèle et script : E:/CyberCity2085-3d-lab/outputs/combat-robot-salvo-pose.
+- La capture montre le lancement mais la proximité des cibles masque la pose du châssis. Le GLB actif est conservé jusqu’à comparaison dégagée, notamment au zoom maximal.

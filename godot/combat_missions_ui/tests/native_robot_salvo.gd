@@ -102,17 +102,18 @@ func run() -> void:
 	assert(flight_time >= 0.35 if long_range else is_equal_approx(flight_time, 0.0 if reduced_motion else 0.24))
 	var launcher: Node3D = board._actor_models.p0.model
 	var player: AnimationPlayer = launcher.get_meta("animation_player")
+	var expected_clip := "MissileSalvo" if player.has_animation("MissileSalvo") else "Shoot"
 	if not reduced_motion:
 		await create_timer(flight_time * 0.5).timeout
 		await RenderingServer.frame_post_draw
-		assert(player.current_animation == "Shoot")
+		assert(player.current_animation == expected_clip)
 		assert(root.get_texture().get_image().save_png(output.path_join("flight.png")) == OK)
 		await create_timer(flight_time * 0.5 + 0.04).timeout
 	await process_frame
 	await process_frame
 	await RenderingServer.frame_post_draw
 	if reduced_motion:
-		assert(player.current_animation == "Shoot")
+		assert(player.current_animation == expected_clip)
 	assert(board._actor_scenes.get("individual/robot_combat") != null)
 	var bounds: Array[Rect2] = []
 	for i in enemies.size():

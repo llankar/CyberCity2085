@@ -725,6 +725,7 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 	var patterns: Array = {
 		"idle": ["idle", "hard stand", "rotor_spin"],
 		"move": ["walk", "wheel_roll"], "fire": ["shootstudy", "pistol_attack", "shoot"],
+		"missile_salvo": ["missilesalvo", "shoot"],
 		"melee": ["melee", "attack"], "psi": ["psicast"], "heal": ["medicalaid"],
 		"cover": ["coverstudy", "crouch"], "hit": ["hit"], "death": ["death"],
 	}.get(action, [])

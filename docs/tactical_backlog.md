@@ -2687,3 +2687,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Le Combat Robot sélectionné écarte les obstacles visuels latéraux. Déplacement et découpe vérifiés sur un scénario Factory Floor.
 
 - DONE — Rotation et changement de sélection exercent le recalcul de la découpe du Combat Robot sur deux cartes natives.
+
+- IN_PROGRESS — Clip MissileSalvo candidat et sélection native vérifiés. Comparer les poses en plan dégagé avant de promouvoir le GLB.

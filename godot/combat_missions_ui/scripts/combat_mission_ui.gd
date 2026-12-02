@@ -1717,7 +1717,7 @@ func _apply_missile_salvo(center_cell: Vector2i) -> void:
 		if action == "Missile Salvo":
 			var launcher = _unit_tokens.get("p%d" % active_player_index)
 			if is_instance_valid(launcher):
-				launcher.play_action("fire", target_position)
+				launcher.play_action("fire" if launcher.model_body_visible else "missile_salvo", target_position)
 				if not lethal_hit and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
 					var launch_position: Vector2 = launcher.position - Vector2(0, launcher._sh * 0.55)
 					# Give longer trajectories time to read without affecting tactical resolution.
