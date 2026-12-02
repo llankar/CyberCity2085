@@ -1,6 +1,24 @@
 from PIL import Image
 
-from prepare_floor248 import prepare, restore_cratered_foundations, restore_cratered_quayside
+from prepare_floor248 import (
+    prepare, restore_bridge_access_paving, restore_cratered_foundations, restore_cratered_quayside,
+)
+
+
+def test_bridge_access_paving_preserves_unmasked_street():
+    original = Image.new("RGB", (960, 540), "#34373a")
+    floor = Image.new("RGB", original.size, "#706859")
+    mask = Image.new("L", original.size, 0)
+    mask.paste(255, (24, 51, 74, 171))
+    survey = {
+        "canvas_size": [960, 540],
+        "walls": [{"id": "nw_tower", "rect": [24, 51, 126, 171]}],
+    }
+
+    repaired = restore_bridge_access_paving(floor, original, survey, mask)
+
+    assert repaired.getpixel((56, 90)) == original.getpixel((56, 90))
+    assert repaired.crop((74, 51, 126, 171)).tobytes() == floor.crop((74, 51, 126, 171)).tobytes()
 
 
 def test_cratered_foundation_detail_stays_inside_repair_mask():

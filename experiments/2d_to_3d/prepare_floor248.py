@@ -195,6 +195,18 @@ def restore_cratered_quayside(floor, original, survey, repair_mask):
     }, repair_mask=repair_mask, opacity=1.0)
 
 
+def restore_bridge_access_paving(floor, original, survey, repair_mask):
+    """Keep cutaway foundation and guard-post footprints patterned at street level."""
+    return restore_donor_pavement(floor, original, survey, {
+        "nw_block": (202, 145, 226, 189),
+        "nw_tower": (202, 145, 226, 189),
+        "sw_block": (183, 396, 212, 432),
+        "south_block": (183, 396, 212, 432),
+        "north_guard": (395, 96, 423, 129),
+        "south_guard": (389, 381, 413, 411),
+    }, repair_mask=repair_mask, opacity=1.0)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--map',default=NAME)
@@ -479,6 +491,8 @@ def main():
                                         {"crane_dock_paving": (861,145,902,176)})
         result = restore_cratered_foundations(result, original, survey, Image.fromarray(mask))
         result = restore_cratered_quayside(result, original, survey, Image.fromarray(mask))
+    if args.map == "cybercity_street_14_bridge_access":
+        result = restore_bridge_access_paving(result, original, survey, Image.fromarray(mask))
     if args.map == "cybercity_street_04_waterfront_docks":
         result = restore_donor_pavement(result, original, survey, {
             "north_cargo_w": (350, 20, 412, 82),

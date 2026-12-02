@@ -1051,3 +1051,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-CRATERED-WATERFRONT-FOUNDATIONS Restore patterned paving under northern ruined structures when cut away.
 
 - [x] 3D-CRATERED-WATERFRONT-QUAYSIDE Reconstruct paving within the five quayside fixture masks and preserve surveyed water pixels.
+
+- [x] 3D-BRIDGE-ACCESS-PAVING Restore patterned paving beneath the tower, buildings and guard posts on Bridge Access.
