@@ -11,7 +11,9 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2, "Expected catalogue, evidence directory")
+	assert(args.size() == 2 or (args.size() == 3 and args[2] == "--reduced-motion"),
+		"Expected catalogue, evidence directory and optional --reduced-motion")
+	var reduced_motion := args.size() == 3
 	var catalogue := args[0]
 	var output := args[1]
 	root.size = Vector2i(1920, 1080)
@@ -21,7 +23,7 @@ func run() -> void:
 	file.store_string(JSON.stringify({
 		"asset_base_dir": ProjectSettings.globalize_path("res://../.."),
 		"audio": {"enabled": false},
-		"accessibility": {"reduced_motion": false},
+		"accessibility": {"reduced_motion": reduced_motion},
 		"map": {"path": "assets/maps/%s.png" % MAP, "environment": "wasteland",
 			"model_3d": catalogue.path_join("maps_3d/%s.glb" % MAP)},
 		"mission": {"title": "Multi-target impact", "starting_enemy_count": 3, "risk_level": 3},
@@ -70,15 +72,19 @@ func run() -> void:
 	var ap_before: int = scene.player_units[0].ap
 	scene.selected_action = "Missile Salvo"
 	scene._apply_missile_salvo(target)
-	assert(scene._visual_fx.effects.any(func(effect: Dictionary): return effect.kind == "salvo_rocket"))
-	assert(scene._visual_fx.effects.any(func(effect: Dictionary): return effect.kind == "explosion" and effect.age < 0))
+	assert(scene._visual_fx.effects.any(func(effect: Dictionary): return effect.kind == "salvo_rocket") == not reduced_motion)
+	assert(scene._visual_fx.effects.any(func(effect: Dictionary):
+		return effect.kind == "explosion" and (effect.age < 0) == not reduced_motion))
 	for index in enemies.size():
 		assert(enemies[index].hp < hp_before[index])
-		assert(not is_instance_valid(scene._unit_tokens["e%d" % index]._feedback_label))
-	await create_timer(0.10).timeout
-	await RenderingServer.frame_post_draw
-	assert(root.get_texture().get_image().save_png(output.path_join("flight.png")) == OK)
-	await create_timer(0.18).timeout
+		var token = scene._unit_tokens["e%d" % index]
+		assert(not is_instance_valid(token._feedback_label))
+		assert(token._pending_hits == (1 if reduced_motion else 0))
+	if not reduced_motion:
+		await create_timer(0.10).timeout
+		await RenderingServer.frame_post_draw
+		assert(root.get_texture().get_image().save_png(output.path_join("flight.png")) == OK)
+		await create_timer(0.18).timeout
 	await process_frame
 	await process_frame
 	await RenderingServer.frame_post_draw

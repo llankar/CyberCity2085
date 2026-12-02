@@ -1025,3 +1025,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-METRO-FIXTURES Detail Metro Interchange column and ticket machine sides, then rebuild and load the map in native combat.
 
 - [x] 3D-PORTABLE-OPTIMIZED-MAPS Preserve the six qualified compact GLBs in portable staging while allowing rebuilt sources to supersede them.
+
+- [x] 3D-NATIVE-SALVO-MOTION-VARIANTS Exercise native robot area-attack feedback under normal and reduced motion.
