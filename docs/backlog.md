@@ -1001,3 +1001,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] TACTICAL-OVERWATCH-LETHAL-CELL Cancel the movement tween before presenting a lethal reaction at the triggering tile.
 
 - [x] TACTICAL-NATIVE-LETHAL-OVERWATCH Capture the exact native death clip and position on the reaction tile.
+
+- [x] TACTICAL-NATIVE-MIXED-ROUNDS Exercise four starter roles and recovery through two full isolated rounds.

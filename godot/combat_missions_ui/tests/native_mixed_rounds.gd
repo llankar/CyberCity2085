@@ -1,0 +1,72 @@
+extends SceneTree
+
+const ATTACKS := ["Katana Slash", "Precision Shot", "Mind Spike", "Plasma Burst"]
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func run() -> void:
+	var args := OS.get_cmdline_user_args()
+	assert(args.size() == 2, "Expected starter-kit handoff and evidence directory")
+	root.size = Vector2i(1920, 1080)
+	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
+	scene.handoff_path = args[0]
+	root.add_child(scene)
+	await create_timer(0.25).timeout
+	var board = scene._battlefield
+	assert(board.has_environment_model() and scene.player_units.size() == ATTACKS.size())
+	var hostile: Dictionary = scene.enemy_units[0]
+	var origin: Vector2i = scene.player_units[0].position
+	var occupied: Array[Vector2i] = []
+	for unit: Dictionary in scene.player_units:
+		occupied.append(unit.position)
+	var neighbors: Array[Vector2i] = board.reachable_cells(origin, 1, occupied)
+	assert(not neighbors.is_empty())
+	hostile.merge({"position": neighbors[0], "hp": 70, "max_hp": 70, "visual_asset": "enemy_grunt"}, true)
+	scene._spawn_all_tokens()
+	scene._update_player_visibility()
+	scene._sync_display()
+	board.sync_environment_actors(scene._unit_tokens, "p0")
+	seed(2086)
+	var actions_taken := 0
+	for round_index in 2:
+		var turn: int = scene.turn_number
+		for index in ATTACKS.size():
+			var actor: Dictionary = scene.player_units[index]
+			var action: String = ATTACKS[index]
+			if actor.hp <= 0 or actor.ap < scene._action_ap_cost(action):
+				continue
+			var offset: Vector2i = hostile.position - actor.position
+			if absi(offset.x) + absi(offset.y) > scene._action_range(action) or not board.has_los(actor.position, hostile.position, []):
+				continue
+			scene._on_unit_clicked(index, false)
+			if index == 0 and round_index > 0 and actor.hp < actor.max_hp:
+				var wounded_hp: int = actor.hp
+				var treatment_ap: int = actor.ap
+				scene._execute_action("Trauma Patch")
+				assert(actor.hp > wounded_hp and actor.ap == treatment_ap - 1)
+				print("ROUND_SUPPORT ", turn, " ", actor.name, " healed=", actor.hp - wounded_hp)
+				await create_timer(0.30).timeout
+			scene._execute_action(action)
+			var before_ap: int = actor.ap
+			var before_hp: int = hostile.hp
+			scene._on_unit_clicked(0, true)
+			assert(actor.ap == before_ap - scene._action_ap_cost(action))
+			actions_taken += 1
+			print("ROUND_ACTION ", turn, " ", actor.name, " ", action, " damage=", before_hp - hostile.hp)
+			await create_timer(0.28).timeout
+		assert(hostile.hp > 0 and not scene.battle_ended)
+		await RenderingServer.frame_post_draw
+		assert(root.get_texture().get_image().save_png(args[1].path_join("round-%d.png" % turn)) == OK)
+		scene._execute_action("END TURN")
+		scene._execute_action("END TURN")
+		assert(scene.turn_side == "enemy")
+		var deadline := Time.get_ticks_msec() + 5000
+		while scene.turn_number == turn and Time.get_ticks_msec() < deadline:
+			await process_frame
+		assert(scene.turn_number == turn + 1 and scene.turn_side == "player")
+		print("ROUND_COMPLETE ", round_index + 1, " hostile_hp=", hostile.hp,
+			" squad_hp=", scene.player_units.map(func(unit: Dictionary): return unit.hp))
+	assert(actions_taken >= 4)
+	print("NATIVE_MIXED_ROUNDS_PASS")
+	quit()
