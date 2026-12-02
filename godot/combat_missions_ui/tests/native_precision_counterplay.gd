@@ -7,7 +7,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2, "Expected handoff and output")
+	assert(args.size() in [2, 3], "Expected handoff, output and optional sniper scenario")
 	root.size = Vector2i(1920, 1080)
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
 	scene.handoff_path = args[0]
@@ -17,6 +17,10 @@ func run() -> void:
 	assert(board.has_environment_model() and scene.player_units.size() == ATTACKS.size())
 	var hostile: Dictionary = scene.enemy_units[0]
 	var rook: Dictionary = scene.player_units[0]
+	if args.size() == 3:
+		var passed := await ordinary_sniper(scene, hostile, rook, args[1], args[2])
+		quit(0 if passed else 1)
+		return
 	var origin: Vector2i = rook.position
 	var enemy_cell := Vector2i(-1, -1)
 	for cell: Vector2i in board.reachable_cells(origin, 12):
@@ -63,3 +67,57 @@ func enemy_phase(scene) -> bool:
 	while scene.turn_number == turn and Time.get_ticks_msec() < deadline:
 		await process_frame
 	return scene.turn_side == "player" and scene.turn_number == turn + 1
+
+
+func ordinary_sniper(scene, hostile: Dictionary, rook: Dictionary, output: String, mode: String) -> bool:
+	assert(mode in ["exposed", "break-sight"])
+	var board = scene._battlefield
+	var origin := Vector2i(-1, -1)
+	var shelter := Vector2i(-1, -1)
+	var sniper_cell := Vector2i(-1, -1)
+	for y in range(1, board.GRID_ROWS - 1):
+		for x in range(1, board.GRID_COLS - 1):
+			var start := Vector2i(x, y)
+			if board.is_wall(start):
+				continue
+			var exits: Array[Vector2i] = board.reachable_cells(start, 1)
+			for cell: Vector2i in board.reachable_cells(start, 10):
+				var offset := cell - start
+				if absi(offset.x) + absi(offset.y) != 10 or not board.has_los(start, cell, []):
+					continue
+				for step in exits:
+					if not board.has_los(step, cell, []):
+						origin = start
+						shelter = step
+						sniper_cell = cell
+						break
+				if origin.x >= 0:
+					break
+			if origin.x >= 0:
+				break
+		if origin.x >= 0:
+			break
+	assert(origin.x >= 0, "Expected a ten-tile sight line with an adjacent safe step")
+	for index in range(1, scene.player_units.size()):
+		scene.player_units[index].hp = 0
+	rook.merge({"position": origin, "hp": 50, "max_hp": 50}, true)
+	hostile.merge({"name": "Sniper", "position": sniper_cell, "enemy_subtype": "sniper",
+		"enemy_theme": "corp_37", "visual_asset": "enemy_sniper"}, true)
+	scene._spawn_all_tokens()
+	scene._sync_display()
+	scene._frame_squad()
+	scene._camera.force_update_scroll()
+	board.sync_environment_actors(scene._unit_tokens, "p0")
+	assert(board._actor_scenes.get("individual/enemy_sniper") != null)
+	if mode == "break-sight":
+		scene._on_cell_clicked(shelter)
+		assert(rook.position == shelter and not scene._unit_can_see(hostile, rook))
+	seed(1)
+	assert(await enemy_phase(scene))
+	assert(not hostile.has("precision_lock"))
+	assert(rook.hp == 50 if mode == "break-sight" else rook.hp < 50)
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(output.path_join(mode + ".png")) == OK)
+	print("NATIVE_SNIPER_COUNTERPLAY_PASS ", mode, " start=", origin, " shelter=", shelter,
+		" sniper=", sniper_cell, " damage=", 50 - rook.hp)
+	return true
