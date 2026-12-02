@@ -5133,3 +5133,10 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - Quatre essais Godot 4.6.3 à 1080p réussis avec les identifiants exacts : original et variante sur Convoy Crossing et Server Room, au zoom initial et maximal.
 - Revue : l’ambre est visible sur le haut du torse au zoom maximal. Au zoom initial la surface modifiée est trop petite pour améliorer clairement la silhouette sur les débris. Variante gardée à titre expérimental.
 - Preuves et script : E:/CyberCity2085-3d-lab/outputs/null-material-review. Suite : accentuer un panneau plus large du manteau ou du harnais, puis comparer aux mêmes cadrages.
+
+### DONE — Essai de contraste étendu sur Null
+
+- La variante de texture projette un masque depuis 4 809 triangles des épaules et de la capuche vers leurs UV. Elle conserve les maillages et animations.
+- Godot 4.6.3 : NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS sur Convoy Crossing et Server Room, au zoom initial et maximal.
+- La comparaison sur Convoy Crossing montre une capuche orange lisible au zoom initial, mais le rendu est trop uniforme et évoque un casque. Variante expérimentale conservée sans promotion. Captures et script dans E:/CyberCity2085-3d-lab/outputs/null-coat-review.
+- Suite : passer à la revue groupée des silhouettes robotiques et des véhicules. Null reste ouvert pour une retouche de matière qui conserve l’aspect tissu.

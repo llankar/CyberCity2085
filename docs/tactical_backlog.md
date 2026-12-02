@@ -2679,3 +2679,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — Revue artistique des agents au zoom tactique. Convoy Crossing capturé pour quatre agents. Contraste de Null sur débris à affiner.
 
 - IN_PROGRESS — Null : le changement de couleur des petits accents est insuffisant au zoom initial. Le prochain essai cible une surface plus large du manteau ou du harnais.
+
+- IN_PROGRESS — Null : le masque UV étendu améliore le repérage, mais la capuche orange uniforme est écartée. Reprendre la matière lors du prochain lot humanoïde.
