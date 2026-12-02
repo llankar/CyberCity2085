@@ -622,11 +622,21 @@ func _load_actor_scene(asset_key: String) -> PackedScene:
 				if model != null:
 					# Imported samplers can request nearest filtering. Smooth actor
 					# materials before caching so every instance uses the same sampler.
+					var mipmapped_albedos: Dictionary = {}
 					for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 						for surface in mesh.get_surface_override_material_count():
 							var material := mesh.get_active_material(surface) as BaseMaterial3D
 							if material != null:
 								material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+								var atlas := material.albedo_texture
+								if atlas != null:
+									if not mipmapped_albedos.has(atlas):
+										var pixels := atlas.get_image()
+										mipmapped_albedos[atlas] = atlas
+										if pixels != null and not pixels.is_compressed() and not pixels.has_mipmaps() \
+												and pixels.generate_mipmaps() == OK:
+											mipmapped_albedos[atlas] = ImageTexture.create_from_image(pixels)
+									material.albedo_texture = mipmapped_albedos[atlas]
 					packed = PackedScene.new()
 					if packed.pack(model) != OK:
 						packed = null

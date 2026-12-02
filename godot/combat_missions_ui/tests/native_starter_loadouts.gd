@@ -54,6 +54,8 @@ func run() -> void:
 			visual_id = str(token.visual_key)
 		assert(not token.model_body_visible)
 		assert(board._actor_scenes.get("individual/" + visual_id) != null)
+		var model: Node3D = board._actor_models["p%d" % index].model
+		assert(has_mipmapped_albedo(model), visual_id)
 		assert(action in scene._hud._visible_actions)
 		if action == "Precision Shot":
 			var overwatch := scene._hud._action_btns["Overwatch"] as Button
@@ -86,6 +88,20 @@ func run() -> void:
 		return
 	print("NATIVE_STARTER_LOADOUTS_PASS")
 	quit()
+
+
+func has_mipmapped_albedo(model: Node3D) -> bool:
+	var found := false
+	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		for surface in mesh.get_surface_override_material_count():
+			var material := mesh.get_active_material(surface) as BaseMaterial3D
+			if material == null or material.albedo_texture == null:
+				continue
+			var image := material.albedo_texture.get_image()
+			if image == null or not image.has_mipmaps():
+				return false
+			found = true
+	return found
 
 
 func check_spotter(scene, enemy: Dictionary, output: String) -> void:

@@ -1008,3 +1008,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] TACTICAL-SNIPER-COUNTERPLAY Compare exposed and obstructed ordinary sniper fire at range in native combat.
 
 - [x] TACTICAL-NATIVE-PRECISION-LOCK Verify the telegraph and movement counterplay for a precision specialist at range.
+
+- [x] 3D-ACTOR-ALBEDO-MIPMAPS Supply actual mip levels for native actor albedo sampling.
