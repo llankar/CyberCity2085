@@ -2727,3 +2727,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Le scénario mixte couvre maintenant aussi la résolution adverse après esquive et distingue le tir ordinaire des menaces évitées.
 
 - DONE — Le Crawler mutant dispose du clip Shoot et le joue dans une phase adverse native.
+
+- DONE — PsiCast présent sur les 27 modèles humains. Dix-huit nouveaux gestes contrôlés en natif et Psi Focus vérifié avec Rook.

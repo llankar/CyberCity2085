@@ -5282,3 +5282,10 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - Ajout d’un mouvement de préparation et de recul de tête, avec les quatre appuis dans la pose de repos. Le buffer original et les cinq clips précédents sont conservés. Le GLB actif sur E: est vérifié par SHA-256 et la version précédente est sauvegardée.
 - native_enemy_phase_pacing.gd --crawler : NATIVE_CRAWLER_RANGED_PASS avec le candidat puis le GLB actif sur Convoy Crossing, Godot 4.6.3, 1080p. L’IA avance et déclenche Walk puis Shoot. Le tir manque sa cible dans ce scénario. Captures et script dans E:/CyberCity2085-3d-lab/outputs/mutant-crawler-ranged.
 - Suite : chercher les autres écarts entre les actions effectives et les animations disponibles, en tenant compte des rôles et des modèles décoratifs.
+
+### DONE — Gestes PSI pour les agents équipés
+
+- Les règles autorisent Mind Spike au-delà du rôle PSI, notamment avec un PSI Focus. Dix-huit des 27 modèles humains n’avaient pas de PsiCast et reprenaient la pose d’attente.
+- append_agent_psi.py adapte le geste de l’avant-bras gauche d’Oracle à cette série. Godot 4.6.3 a vérifié les 18 modèles exacts, la main en mouvement et le pied fixe. La planche montre des poses distinctes et des équipements reconstruits dont les extrémités restent parfois irrégulières.
+- Sur Server Room en 1080p, le scénario contrôlé a déclenché Psi Focus avec Rook équipé, dépensé 1 PA et soulagé le stress sur deux agents. Dix-huit GLB promus après sauvegarde, avec conservation du buffer et des anciens clips. Les 27 GLB humains ont maintenant un PsiCast.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/loadout-psi-animations. Suite : vérifier Mind Spike sur plusieurs équipements et contrôler les accessoires près du bras pendant le geste.
