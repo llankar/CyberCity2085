@@ -1,0 +1,90 @@
+extends SceneTree
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func run() -> void:
+	var args := OS.get_cmdline_user_args()
+	assert(args.size() == 2, "Expected catalogue and evidence directory")
+	var catalogue := args[0]
+	var output := args[1]
+	for action: String in ["EMP Pulse", "Sensor Lock"]:
+		if not await check_pulse(catalogue, output, action):
+			quit(1)
+			return
+	print("NATIVE_RECON_FEEDBACK_PASS")
+	quit()
+
+func check_pulse(catalogue: String, output: String, action: String) -> bool:
+	root.size = Vector2i(1920, 1080)
+	const MAP := "wasteland_outdoor_11_convoy_crossing"
+	var handoff := output.path_join("handoff.json")
+	var file := FileAccess.open(handoff, FileAccess.WRITE)
+	file.store_string(JSON.stringify({
+		"asset_base_dir": ProjectSettings.globalize_path("res://../.."),
+		"audio": {"enabled": false},
+		"accessibility": {"reduced_motion": false},
+		"map": {"path": "assets/maps/%s.png" % MAP, "environment": "wasteland",
+			"model_3d": catalogue.path_join("maps_3d/%s.glb" % MAP)},
+		"mission": {"title": "Servo Punch â€“ native combat", "starting_enemy_count": 1, "risk_level": 3},
+		"support_assets": [{"id": "phantom", "name": "Phantom", "asset_type": "support_robot", "hp": 40, "aim": 100, "action_points": 4, "visual_asset": "robot_support", "actions": ["Move", action]}],
+	}))
+	file.close()
+	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
+	scene.handoff_path = handoff
+	root.add_child(scene)
+	await create_timer(0.25).timeout
+	var board = scene._battlefield
+	assert(board.has_environment_model())
+	board._actor_root = catalogue.path_join("actors_3d")
+	board._actor_scenes.clear()
+
+	var attacker: Dictionary = scene.player_units[0]
+	var origin: Vector2i = attacker.position
+	var enemy: Dictionary = scene.enemy_units[0]
+	var cells: Array[Vector2i] = []
+	for cell in board.reachable_cells(origin, 6):
+		if absi(cell.x - origin.x) + absi(cell.y - origin.y) == 4 and board.has_los(origin, cell, []):
+			cells.append(cell)
+	assert(not cells.is_empty(), "Expected an open attack cell at range four")
+	enemy.merge({"position": cells[0], "hp": 100, "max_hp": 100, "visual_asset": "enemy_grunt"}, true)
+	scene._spawn_all_tokens()
+	scene._update_player_visibility()
+	scene._sync_display()
+	scene._frame_squad()
+	scene._camera.force_update_scroll()
+	board.sync_environment_actors(scene._unit_tokens, "p0")
+	var model: Node3D = board._actor_models.p0.model
+	var animation: AnimationPlayer = model.get_meta("animation_player")
+	assert(board._actor_scenes.get("individual/robot_support") != null)
+	var ap: int = attacker.ap
+	# Hit chance is capped, so choose a repeatable successful roll.
+	var chance: float = scene._player_hit_chance(attacker, enemy, "FIRE", action)
+	var roll_seed := 1
+	seed(roll_seed)
+	while roll_seed < 100 and randf() * 100.0 >= chance:
+		roll_seed += 1
+		seed(roll_seed)
+	seed(roll_seed)
+	scene._attack_enemy(0, action)
+	await process_frame
+	board.sync_environment_actors(scene._unit_tokens, "p0")
+	if animation.current_animation != "Shoot":
+		push_error("%s played %s: %s" % [action, animation.current_animation, scene.status_line])
+		return false
+	assert(attacker.ap == ap - 1 and enemy.hp < 100 and enemy.hp > 0)
+	var effect_kind := "emp" if action == "EMP Pulse" else "sensor_lock"
+	assert(scene._visual_fx.effects.any(func(effect: Dictionary): return effect.kind == effect_kind))
+	var token = scene._unit_tokens.e0
+	assert(not is_instance_valid(token._feedback_label))
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		assert(root.get_texture().get_image().save_png(output.path_join(effect_kind + "-launch.png")) == OK)
+	await create_timer(0.28).timeout
+	assert(is_instance_valid(token._feedback_label))
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		assert(root.get_texture().get_image().save_png(output.path_join(effect_kind + "-impact.png")) == OK)
+	scene.queue_free()
+	await process_frame
+	return true

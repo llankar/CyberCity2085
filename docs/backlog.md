@@ -960,3 +960,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] 3D-SUPPORT-ACTIONS Review the remaining support-action animation and impact timing at tactical zoom.
 
 - [x] 3D-ROBOT-SALVO-FLIGHT Add missile travel and synchronize surviving target reactions on nonlethal salvos.
+
+- [x] 3D-RECON-IMPACT-TIMING Synchronize EMP Pulse and Sensor Lock target flashes and particles with projectile arrival.

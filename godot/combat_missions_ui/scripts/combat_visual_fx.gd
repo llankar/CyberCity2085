@@ -137,7 +137,7 @@ func _draw() -> void:
 			draw_arc(b,(5+32*t)*px,0,TAU,32,col,3*px,true)
 		else:
 			draw_arc(b,(5+32*t)*px,0,TAU,32,col,3*px,true)
-		if quality > 0 and kind not in ["fire","plasma","smoke","throw","rocket","flame","rail","salvo_rocket"]:
+		if quality > 0 and kind not in BALLISTIC_KINDS and kind not in ["smoke", "throw", "salvo_rocket"]:
 			var count := 18 if quality == 2 else 8
 			for i in range(count):
 				var angle := float(i)*2.39996
@@ -176,9 +176,10 @@ func _draw_flash(origin: Vector2, target: Vector2, kind: String, age: float, t: 
 	var center := target
 	var radius := 35.0
 	var alpha := (1-t)*.55
-	if kind in ["fire","plasma","rocket","flame","rail"]:
+	if kind in BALLISTIC_KINDS:
 		center = origin if age < .14 else target
-		alpha = maxf(0,1-age/.14)*1.3 if age < .14 else maxf(0,1-absf(age-.25)/.15)*.7
+		var since_impact := age - BALLISTIC_TRAVEL_TIME
+		alpha = maxf(0,1-age/.14)*1.3 if age < .14 else (maxf(0,1-since_impact/.15)*.7 if since_impact >= 0.0 else 0.0)
 		radius = 46 if kind == "plasma" else 34
 	elif kind == "explosion":
 		radius = 85+45*t
