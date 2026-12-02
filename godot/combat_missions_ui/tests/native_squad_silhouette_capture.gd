@@ -73,6 +73,8 @@ func run() -> void:
 			if not await check_robot_cutaway(combat, index, output):
 				quit(1)
 				return
+	if OS.has_environment("CYBERCITY_TEST_CUTAWAY_SWEEP"):
+		write_cutaway_sweep(field, output)
 	print("NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS")
 	quit()
 
@@ -110,12 +112,14 @@ func check_robot_cutaway(combat, index: int, output: String) -> bool:
 	await RenderingServer.frame_post_draw
 	assert(field.environment_quarter_turns == posmod(orientation + 1, 4))
 	assert(sample.visible, "Rotation restores scenery outside the new sightline")
+	print_cutaway_groups(field, "rotated")
 	assert(root.get_texture().get_image().save_png(output.path_join("robot-rotated.png")) == OK)
 	rotate.keycode = KEY_Q
 	combat._gui_input(rotate)
 	await RenderingServer.frame_post_draw
 	assert(field.environment_quarter_turns == orientation and not sample.visible,
 		"Returning the camera reevaluates the obstruction")
+	print_cutaway_groups(field, "selected")
 	var other_index: int = (index + 1) % combat.player_units.size()
 	combat._on_unit_clicked(other_index, false)
 	await RenderingServer.frame_post_draw
@@ -130,7 +134,41 @@ func check_robot_cutaway(combat, index: int, output: String) -> bool:
 	assert(robot.position == destination and robot.ap == expected_ap)
 	await create_timer(0.06).timeout
 	await RenderingServer.frame_post_draw
+	print_cutaway_groups(field, "moving")
 	assert(root.get_texture().get_image().save_png(output.path_join("robot-move.png")) == OK)
 	await create_timer(0.24).timeout
 	assert(not token.is_moving() and token.position != before)
+	print_cutaway_groups(field, "arrived")
 	return true
+
+
+func print_cutaway_groups(field, phase: String) -> void:
+	print("CUTAWAY ", phase, " ", JSON.stringify(hidden_cutaway_groups(field)))
+
+
+func hidden_cutaway_groups(field) -> PackedStringArray:
+	var hidden: PackedStringArray = []
+	for entry: Dictionary in field._occluders:
+		var group: Node3D = entry.group
+		if not group.visible and group.name.begins_with("Occludable_"):
+			hidden.append(group.name)
+	hidden.sort()
+	return hidden
+
+
+func write_cutaway_sweep(field, output: String) -> void:
+	var result := {}
+	for angle in range(4):
+		for row in range(field.GRID_ROWS):
+			for col in range(field.GRID_COLS):
+				if field.is_wall(Vector2i(col, row)):
+					continue
+				var focus := Vector3(col + 0.5 - field.GRID_COLS * 0.5, 0.65,
+					row + 0.5 - field.GRID_ROWS * 0.5)
+				field._update_environment_cutaway(focus, 0.42)
+				var hidden := hidden_cutaway_groups(field)
+				if not hidden.is_empty():
+					result["%d:%d,%d" % [angle, col, row]] = hidden
+		field.rotate_environment(1)
+	var file := FileAccess.open(output.path_join("cutaway-sweep.json"), FileAccess.WRITE)
+	file.store_string(JSON.stringify(result))

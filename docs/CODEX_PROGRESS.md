@@ -5330,3 +5330,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - batch_factory_details.py produit un GLB séparé. Regroupe les petites pièces partageant un parent de découpe et un matériau. Le premier essai modifiait des maillages partagés et augmentait le nombre de triangles. La variante corrigée isole les données partagées, conserve les lumières et vérifie le nombre de polygones.
 - Variante corrigée, Godot 4.6.3 à 1080p : NATIVE_ENEMY_PHASE_PACING_PASS avec les mêmes PV (180, 160, 140). Environ 224 appels visibles contre 1 812, soit 88 % de moins, pour 1,44 million de primitives dans les deux cas. p95 de 21,50, 15,56 et 15,39 ms, avec un pic de 143 ms au premier tour. Cette série ne démontre pas la disparition des saccades.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/factory-material-batch. Le candidat reste distinct du GLB actif. Suite : comparer les captures et l’occultation en mouvement. Le regroupement élargit certaines boîtes englobantes et peut modifier la découpe.
+
+### DONE — Factory Floor optimisée dans le catalogue actif
+
+- Deux captures Godot 4.6.3 à 1080p par angle comparé, avec les mêmes modèles exacts et le déplacement légal du robot. La planche montre les matériaux, les éclairages et les décors conservés aux angles vérifiés.
+- Balayage de la découpe depuis le centre des cases sans mur, aux quatre orientations, à hauteur et largeur du robot. Les 237 configurations qui masquent un groupe produisent les mêmes listes avant et après. Les tests de rotation, de retour caméra et de déplacement du robot passent également.
+- GLB promu sur E: après conservation de la version précédente et contrôle SHA-256. Manifeste portable mis à jour. Test de sélection par hash : 1 réussi. Le pic de temps de trame au premier tour reste à expliquer.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/factory-material-batch. Suite : appliquer le même diagnostic à d’autres cartes seulement si leurs compteurs révèlent un coût analogue.

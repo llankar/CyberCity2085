@@ -2744,3 +2744,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - TODO — Tester le regroupement des pièces statiques de Factory Floor et comparer la découpe et le rendu natifs.
 
 - IN_PROGRESS — Factory Floor : variante regroupée à 224 appels de rendu visibles. Combat vérifié. Comparaison artistique et découpe requises avant promotion.
+
+- DONE — Factory Floor regroupée et promue. Comparaison visuelle native, déplacement du robot et balayage de découpe concordants aux quatre orientations.
