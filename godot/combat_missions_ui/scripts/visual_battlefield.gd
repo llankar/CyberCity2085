@@ -65,6 +65,15 @@ func _draw_range_highlights() -> void:
 			draw_polyline(corners,Color(ROUTE_COLOR,.85),2.0*pixel,true)
 	for cell: Vector2i in attack_range_cells:
 		draw_colored_polygon(_iso_corners_inner(cell,MOVE_MARKER_SCALE),Color(1,0.2,0.18,0.075))
+	for cell: Vector2i in precision_lock_cells:
+		var corners := _iso_corners_inner(cell, 0.96)
+		for index in corners.size():
+			var corner := corners[index]
+			var left := corner.lerp(corners[posmod(index - 1, corners.size())], 0.26)
+			var right := corner.lerp(corners[(index + 1) % corners.size()], 0.26)
+			var bracket := PackedVector2Array([left, corner, right])
+			draw_polyline(bracket, Color(0.10, 0.025, 0.03), 5.0 * pixel, true)
+			draw_polyline(bracket, Color(1.0, 0.36, 0.29), 2.0 * pixel, true)
 
 func _route_preview_geometry() -> Dictionary:
 	if path_cells.size() < 2: return {}

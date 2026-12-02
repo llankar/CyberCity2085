@@ -5257,3 +5257,9 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - visual_battlefield.gd distingue la case visée par un contour ambre en pointillés et la nappe active par un contour violet continu et un remplissage plus dense. Les deux utilisent un liseré sombre et une emprise plus large, lisible sous le jeton.
 - native_enemy_phase_pacing.gd --rust-toxin : NATIVE_RUST_TOXIN_PASS sur Convoy Crossing, Godot 4.6.3, 1080p. Deux tours adverses ont produit d’abord la visée sans dégât, puis la nappe et la perte d’un PV. La régression Fog of War passe également.
 - Captures : E:/CyberCity2085-3d-lab/outputs/rust-toxin-presentation. Suite : comparer la lisibilité des autres menaces à retardement et reprendre les cas visuels encore ouverts.
+
+### DONE — Verrouillage de précision visible sur le terrain
+
+- Le verrouillage affiche quatre coins rouges autour de la case visée, en complément du badge LOCKED. L’infobulle de Move indique comment rompre le verrouillage. Le marqueur utilise la même visibilité et la même validité que le badge.
+- Godot 4.6.3 : GODOT_FOG_OF_WAR_CHECKS_PASSED, avec marqueur absent pour un tireur caché ou une cible qui quitte la case. Le scénario natif Convoy Crossing à 1080p a déclenché le verrouillage avec un robot d’élite Corp 37, capturé le repère et vérifié sa disparition après un vrai déplacement.
+- Preuve : E:/CyberCity2085-3d-lab/outputs/native-precision-warning. Suite : comparer les réponses possibles face aux attaques à retardement dans un groupe mixte.

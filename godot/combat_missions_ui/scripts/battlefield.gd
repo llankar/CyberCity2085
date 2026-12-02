@@ -437,6 +437,7 @@ func _draw_atmosphere() -> void:
 # ── Range highlights ─────────────────────────────────────────────────────────
 
 var toxin_markers: Dictionary = {}
+var precision_lock_cells: Dictionary = {}
 
 
 func _draw_range_highlights() -> void:

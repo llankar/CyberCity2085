@@ -3403,6 +3403,7 @@ func _update_prop_occlusion() -> void:
 func _update_visual_context() -> void:
 	var active := _current_active_player()
 	_update_prop_occlusion()
+	_battlefield.precision_lock_cells.clear()
 	if not _hud.has_signal("quality_changed"): return
 	_hud.action_tooltips["Move"] = "Move up to %d tiles. Each tile costs 1 AP." % _player_move_budget(active)
 	if "suppressed" in active.get("status_effects", []):
@@ -3418,6 +3419,9 @@ func _update_visual_context() -> void:
 		var reach := _subtype_attack_range(str(enemy.get("enemy_subtype", "")))
 		if _precision_target_valid(enemy, target_index, marked_cell, reach):
 			_hud.precision_targets[target_index] = true
+			_battlefield.precision_lock_cells[marked_cell] = true
+	if _hud.precision_targets.has(active_player_index):
+		_hud.action_tooltips["Move"] += " Precision lock: move off this tile or break line of sight."
 	if objective.get("type", "") == "containment":
 		_hud.objective_text = "HOLD // %s" % str(_mission_data().get("objective_text","Hold the breach zone"))
 	elif objective.get("type", "") == "defend":
