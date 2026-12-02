@@ -1,4 +1,4 @@
-"""Fit animated track shoes to the existing painted Battle Tank wheels."""
+"""Fit animated track shoes to the existing painted tank wheels."""
 
 import argparse
 from math import cos, pi, sin, tau
@@ -7,6 +7,13 @@ import sys
 
 import bpy
 from mathutils import Quaternion
+
+
+# Wheel count, track radius, outboard offset and shoe width in source units.
+PROFILES = {
+    "battle-tank": (12, 0.057, 0.028, 0.042),
+    "railgun-destroyer": (10, 0.071, 0.028, 0.052),
+}
 
 
 def track_pose(distance, rear, front, height, radius):
@@ -30,18 +37,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--profile", choices=PROFILES, default="battle-tank")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.preferences.filepaths.save_version = 0
     bpy.context.scene.render.fps = 30
     bpy.ops.import_scene.gltf(filepath=str(args.source))
     wheels = [obj for obj in bpy.context.scene.objects if obj.name.startswith("VehicleWheel_")]
-    if len(wheels) != 12:
-        raise ValueError("Expected the twelve authored Battle Tank wheels")
+    wheel_count, radius, outboard_offset, width = PROFILES[args.profile]
+    if len(wheels) != wheel_count:
+        raise ValueError(f"{args.profile} requires {wheel_count} authored wheels")
 
     rear, front = min(w.location.x for w in wheels), max(w.location.x for w in wheels)
     height = wheels[0].location.z
-    radius = 0.057
+    half_track = max(abs(w.location.y) for w in wheels) + outboard_offset
     perimeter = 2 * (front - rear) + tau * radius
     count = 36
     pitch = perimeter / count
@@ -49,7 +58,7 @@ def main():
 
     bpy.ops.mesh.primitive_cube_add(size=1)
     template = bpy.context.object
-    template.dimensions = (pitch * 0.84, 0.042, 0.009)
+    template.dimensions = (pitch * 0.84, width, 0.009)
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     bevel = template.modifiers.new("Cast edges", "BEVEL")
     bevel.width = 0.002
@@ -77,7 +86,7 @@ def main():
             name = f"TrackShoe_{side}_{index:02d}"
             bone = armature.edit_bones.new(name)
             x, z, _ = track_pose(pitch * index, rear, front, height, radius)
-            rest = (x, side * 0.191, z)
+            rest = (x, side * half_track, z)
             bone.head = rest
             bone.tail = (x, rest[1] + 0.03, z)
             shoes[name] = (index, rest)
@@ -118,8 +127,8 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     bpy.context.scene.frame_set(1)
     bpy.ops.file.pack_all()
-    bpy.ops.wm.save_as_mainfile(filepath=str(args.output / "battle-tank-treads.blend"))
-    bpy.ops.export_scene.gltf(filepath=str(args.output / "battle-tank-treads.glb"),
+    bpy.ops.wm.save_as_mainfile(filepath=str(args.output / f"{args.profile}-treads.blend"))
+    bpy.ops.export_scene.gltf(filepath=str(args.output / f"{args.profile}-treads.glb"),
                               export_format="GLB", export_animation_mode="NLA_TRACKS",
                               export_force_sampling=True)
 

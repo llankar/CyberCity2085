@@ -1039,3 +1039,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-BATTLE-TANK-TREADS-SKIN Reduce prototype tread rendering to one skinned surface and preserve Wheel Roll and Shoot behavior.
 
 - [x] 3D-BATTLE-TANK-TREADS-TACTICAL Compare the skinned Battle Tank in native movement and promote the reviewed local GLB.
+
+- [x] 3D-RAILGUN-TREADS Fit and qualify animated tracks for the exact Railgun Destroyer and verify its original muzzle and recoil.
