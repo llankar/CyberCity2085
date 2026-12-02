@@ -41,5 +41,46 @@ func run() -> void:
 	var started := Time.get_ticks_usec()
 	for frame in range(120): await RenderingServer.frame_post_draw
 	print("RENDER_MS ", (Time.get_ticks_usec() - started) / 120000.0)
+	for index in combat.player_units.size():
+		if combat.player_units[index].visual_asset == "robot_combat":
+			await check_robot_cutaway(combat, index, output)
 	print("NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS")
 	quit()
+
+func check_robot_cutaway(combat, index: int, output: String) -> void:
+	var field = combat._battlefield
+	var key := "p%d" % index
+	var token = combat._unit_tokens[key]
+	var model: Node3D = field._actor_models[key].model
+	combat._on_unit_clicked(index, false)
+	combat._execute_action("MOVE")
+	var robot: Dictionary = combat.player_units[index]
+	var destination: Vector2i = robot.position
+	for cell: Vector2i in field.move_range_cells:
+		if (cell - Vector2i(robot.position)).length_squared() == 1:
+			destination = cell
+			break
+	assert(destination != robot.position, "Robot needs one free adjacent tile")
+	var focus := model.position + Vector3.UP * 0.65
+	var camera: Camera3D = field._environment_view.get_camera_3d()
+	var origin := camera.project_ray_origin(camera.unproject_position(focus))
+	var obstruction := origin.lerp(focus, 0.95) + camera.global_basis.x * 0.42
+	var sample := Node3D.new()
+	field._environment_view.add_child(sample)
+	field._occluders.append({"group": sample, "bounds": [
+		AABB(obstruction - Vector3.ONE * 0.05, Vector3.ONE * 0.1)]})
+	field._update_environment_cutaway(focus)
+	assert(sample.visible, "The central ray misses the lateral obstruction")
+	field.sync_environment_actors(combat._unit_tokens, key)
+	assert(not sample.visible, "Selecting the broad robot clears the lateral obstruction")
+	field._occluders.pop_back()
+	sample.queue_free()
+	var before: Vector2 = token.position
+	var expected_ap: int = robot.ap - 1
+	combat._move_active_unit_to(destination)
+	assert(robot.position == destination and robot.ap == expected_ap)
+	await create_timer(0.06).timeout
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(output.path_join("robot-move.png")) == OK)
+	await create_timer(0.24).timeout
+	assert(not token.is_moving() and token.position != before)

@@ -5146,3 +5146,9 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - Factory Floor et Convoy Crossing, Godot 4.6.3, 1080p : chargement natif vérifié pour Phantom, Combat Robot, Mantis, char, APC et bombardier, sur deux groupes de démonstration. Captures au zoom initial et maximal.
 - La barre du Phantom utilisait le haut de la silhouette 2D et semblait éloignée du drone. Elle suit désormais la hauteur du modèle natif avec une marge pour le rotor. La fixture vérifie le calcul et la visibilité des vrais modèles 3D.
 - Comparaison avant/après dans E:/CyberCity2085-3d-lab/outputs/mechanical-silhouette-review. Le char et l’APC sont distincts sur les débris. L’occultation du robot sur Factory Floor et le contraste du drone au-dessus de la chaussée restent à revoir pendant le mouvement.
+
+### DONE — Occultation latérale du Combat Robot sélectionné
+
+- visual_battlefield.gd élargit la sonde de découpe des décors pour le châssis du Combat Robot. Le test isole une obstruction qui échappe au rayon central, puis vérifie sa disparition avec le robot sélectionné.
+- Godot 4.6.3, Factory Floor en 1080p : NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS, avec un mouvement légal d’une case pour 1 PA et une capture pendant le déplacement. Preuve : E:/CyberCity2085-3d-lab/outputs/mechanical-silhouette-review/factory/robot-move.png.
+- Le test de soin et de perte de portance du Phantom initialisait un jeton sans PV. Avec un jeton vivant, il passe aussi le contrôle de découpe et de restauration du mur. Les changements de caméra et les occultations touchant plusieurs unités restent à examiner.

@@ -2683,3 +2683,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — Null : le masque UV étendu améliore le repérage, mais la capuche orange uniforme est écartée. Reprendre la matière lors du prochain lot humanoïde.
 
 - DONE — Barre de vie du Phantom rattachée à la hauteur du modèle 3D et vérifiée sur Factory Floor et Convoy Crossing.
+
+- DONE — Le Combat Robot sélectionné écarte les obstacles visuels latéraux. Déplacement et découpe vérifiés sur un scénario Factory Floor.

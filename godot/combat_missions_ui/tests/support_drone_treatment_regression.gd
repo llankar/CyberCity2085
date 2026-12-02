@@ -24,6 +24,7 @@ func run() -> void:
 	var token = load("res://scripts/unit_visual.gd").new()
 	root.add_child(token)
 	token.visual_key = "robot_support"
+	token.unit_data = {"hp": 30, "max_hp": 30}
 	var tokens := {"p0": token}
 	battlefield.sync_environment_actors(tokens, "p0")
 	var actor: Node3D = battlefield._actor_models.get("p0", {}).get("model")

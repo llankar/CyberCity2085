@@ -476,11 +476,12 @@ func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 		_environment_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	_layout_native_health_bars()
 	var active: Node3D = _actor_models.get(active_key, {}).get("model")
-	var support_drone := active != null and active.has_meta("support_drone_cutaway")
-	var focus_height := 0.28 if support_drone else 0.65
+	var focus := Vector2(0.65, 0.0)
+	if active != null:
+		focus = active.get_meta("cutaway_focus", focus)
 	_update_environment_cutaway(
-		active.position + Vector3.UP * focus_height if active != null and active.visible else Vector3.INF,
-		0.38 if support_drone else 0.0)
+		active.position + Vector3.UP * focus.x if active != null and active.visible else Vector3.INF,
+		focus.y)
 
 
 func _layout_native_health_bars() -> void:
@@ -557,7 +558,9 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		# Keep the small rotorcraft readable and clear of the board as it settles.
 		body.scale *= 1.35
 		body.position.y += 0.18
-		actor.set_meta("support_drone_cutaway", true)
+		actor.set_meta("cutaway_focus", Vector2(0.28, 0.38))
+	if visual_key == "robot_combat":
+		actor.set_meta("cutaway_focus", Vector2(0.65, 0.42))
 	if exact_aerial or visual_key in [
 		"vehicle_terrestrial_civil_01_neon_taxi",
 		"vehicle_terrestrial_civil_02_courier_van",
