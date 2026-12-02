@@ -14,7 +14,11 @@ PROFILES = {
     "battle-tank": (12, 0.057, 0.028, 0.042),
     "railgun-destroyer": (10, 0.071, 0.028, 0.052),
 }
-HALFTRACK_PROFILE = "command-halftrack"
+# Hull node, rear/front centers, height, radius, lateral centers and shoe width.
+SCANNER_PROFILES = {
+    "command-halftrack": ("CommandHalftrackHull", -0.39, 0.23, -0.17, 0.052, (-0.13, 0.13), 0.045),
+    "mine-clearer": ("MineClearerHull", -0.31, 0.32, -0.238, 0.078, (-0.018, 0.29), 0.092),
+}
 
 
 def track_pose(distance, rear, front, height, radius):
@@ -38,19 +42,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--profile", choices=(*PROFILES, HALFTRACK_PROFILE), default="battle-tank")
+    parser.add_argument("--profile", choices=(*PROFILES, *SCANNER_PROFILES), default="battle-tank")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.preferences.filepaths.save_version = 0
     bpy.context.scene.render.fps = 30
     bpy.ops.import_scene.gltf(filepath=str(args.source))
-    halftrack = args.profile == HALFTRACK_PROFILE
-    if halftrack:
-        if bpy.data.objects.get("CommandHalftrackHull") is None:
-            raise ValueError("Expected the painted Command Halftrack hull")
-        # Side projection of the retained hull, with the ground sweep just below its painted belt.
-        rear, front, height = -0.39, 0.23, -0.17
-        radius, half_track, width = 0.052, 0.13, 0.045
+    if args.profile in SCANNER_PROFILES:
+        hull, rear, front, height, radius, lateral_centers, width = SCANNER_PROFILES[args.profile]
+        if bpy.data.objects.get(hull) is None:
+            raise ValueError(f"Expected the painted {hull} hull")
         nominal_travel = 0.30
     else:
         wheels = [obj for obj in bpy.context.scene.objects if obj.name.startswith("VehicleWheel_")]
@@ -60,6 +61,7 @@ def main():
         rear, front = min(w.location.x for w in wheels), max(w.location.x for w in wheels)
         height = wheels[0].location.z
         half_track = max(abs(w.location.y) for w in wheels) + outboard_offset
+        lateral_centers = (-half_track, half_track)
         nominal_travel = pi * wheels[0].dimensions.z
     perimeter = 2 * (front - rear) + tau * radius
     count = 36
@@ -91,12 +93,12 @@ def main():
     rig.select_set(True)
     bpy.ops.object.mode_set(mode="EDIT")
     shoes = {}
-    for side in (-1, 1):
+    for side, center in enumerate(lateral_centers):
         for index in range(count):
             name = f"TrackShoe_{side}_{index:02d}"
             bone = armature.edit_bones.new(name)
             x, z, _ = track_pose(pitch * index, rear, front, height, radius)
-            rest = (x, side * half_track, z)
+            rest = (x, center, z)
             bone.head = rest
             bone.tail = (x, rest[1] + 0.03, z)
             shoes[name] = (index, rest)

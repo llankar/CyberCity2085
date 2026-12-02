@@ -12,8 +12,8 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	if args.size() not in [1, 2]:
-		push_error("Expected the native map GLB and optional Halftrack candidate directory")
+	if args.size() not in [1, 2, 3]:
+		push_error("Expected a map GLB, optional candidate directory and optional scanner vehicle ID")
 		quit(1)
 		return
 	var field = load("res://scripts/visual_battlefield.gd").new()
@@ -23,9 +23,11 @@ func run() -> void:
 		quit(1)
 		return
 	field._compute_rect()
-	for visual_id: String in (VEHICLES if args.size() == 1 else [VEHICLES[2]]):
-		if args.size() == 2:
-			field._actor_root = args[1]
+	var visual_ids := VEHICLES
+	if args.size() > 1:
+		field._actor_root = args[1]
+		visual_ids = [args[2] if args.size() == 3 else VEHICLES[2]]
+	for visual_id: String in visual_ids:
 		var token = load("res://scripts/unit_visual.gd").new()
 		token.unit_data = {"role": "vehicle", "hp": 30, "visual_asset": visual_id}
 		root.add_child(token)
@@ -40,8 +42,8 @@ func run() -> void:
 		var expected_scanners := 2 if visual_id.ends_with("halftrack") else (1 if visual_id.ends_with("mine_clearer") else 0)
 		assert(scanners.size() == expected_scanners, visual_id)
 		var animation := actor.get_meta("animation_player") as AnimationPlayer
-		var tread := actor.get_meta("tread_player") as AnimationPlayer if args.size() == 2 else null
-		if args.size() == 2:
+		var tread := actor.get_meta("tread_player") as AnimationPlayer if args.size() > 1 else null
+		if args.size() > 1:
 			assert(tread != null and not tread.is_playing())
 		for leg in range(1, path.size()):
 			var source: Vector2 = field.cell_to_world(path[leg - 1])

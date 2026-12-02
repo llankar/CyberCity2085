@@ -463,8 +463,7 @@ func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 			_sync_wheel_roll(actor, motion.length() if already_placed else 0.0, wheel_radius)
 		var tread_player := actor.get_meta("tread_player") as AnimationPlayer if actor.has_meta("tread_player") else null
 		if tread_player != null and already_placed and motion.length_squared() > 0.0:
-			# One authored loop advances seven shoe pitches on this hull.
-			var period := 2.2 * (2.0 * (0.62 + PI * 0.052)) * 7.0 / 36.0
+			var period := float(actor.get_meta("tread_cycle_distance"))
 			_seek_distance_cycle(actor, tread_player, "Wheel_Roll", "tread_phase", motion.length(), period)
 		var stride := float(actor.get_meta("walk_cycle_distance", 0.0))
 		if stride > 0.0:
@@ -624,8 +623,12 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 			# The mounted Scout is authored along the forward Z axis.
 			if body.find_child("BikeScoutMounted", true, false) == null:
 				actor.set_meta("facing_offset", -PI * 0.5)
-		if visual_key == "vehicle_terrestrial_military_07_drone_command_halftrack" \
-				and player.has_animation("Wheel_Roll") and body.find_child("TankTrackShoes", true, false) != null:
+		var tread_profile: Vector3 = {
+			"vehicle_terrestrial_military_07_drone_command_halftrack": Vector3(0.62, 0.052, 7),
+			"vehicle_terrestrial_military_08_mine_clearer": Vector3(0.63, 0.078, 6),
+		}.get(visual_key, Vector3.ZERO)
+		if tread_profile != Vector3.ZERO and player.has_animation("Wheel_Roll") \
+				and body.find_child("TankTrackShoes", true, false) != null:
 			var tread_player := AnimationPlayer.new()
 			tread_player.root_node = player.root_node
 			var library := AnimationLibrary.new()
@@ -636,6 +639,9 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 			tread_player.pause()
 			tread_player.seek(0.0, true)
 			actor.set_meta("tread_player", tread_player)
+			# The Blender loop advances a whole number of the 36 shoe pitches.
+			actor.set_meta("tread_cycle_distance",
+				model_scale * 2.0 * (tread_profile.x + PI * tread_profile.y) * tread_profile.z / 36.0)
 		player.animation_finished.connect(_on_actor_clip_finished.bind(actor))
 		_update_actor_clip(actor, "idle")
 	var health_height := 0.0
