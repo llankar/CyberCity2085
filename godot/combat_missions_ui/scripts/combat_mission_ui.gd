@@ -490,6 +490,13 @@ func _sync_display() -> void:
 		tok.visible = currently_visible and (int(u.get("hp", 0)) > 0 or (visual_mode and tok._death))
 
 	_update_visual_context()
+	var reaction_weapon := _overwatch_weapon(_current_active_player())
+	if not reaction_weapon.is_empty():
+		var reach := mini(_action_range(reaction_weapon), _vision_range(_current_active_player()))
+		_hud.action_tooltips["Overwatch"] = "%d AP. Fire %s once when a moving hostile enters this unit's line of sight within %d tiles." % [
+			_action_ap_cost("Overwatch"), reaction_weapon, reach]
+	else:
+		_hud.action_tooltips.erase("Overwatch")
 	_hud.show_log = show_combat_log
 	_hud.update_state(player_units, _visible_enemy_units_for_hud(), initiative_entries,
 					  active_player_index, selected_action,
@@ -3216,7 +3223,6 @@ func _configure_visual_hud() -> void:
 	_hud.action_tooltips = {
 		"First Aid": "1 AP. Restore up to 2 HP and stop bleeding on yourself or an adjacent ally.",
 		"Defend": "%d AP ? Gain 3 defense until the next player turn or until you move." % _action_ap_cost("Defend"),
-		"Overwatch": "%d AP · Fire once if a moving hostile ends its move in sight and weapon range." % _action_ap_cost("Overwatch"),
 		"Psi Focus": "%d AP · Relieve up to %d stress per living, standing squad member." % [
 			_action_ap_cost("Psi Focus"), _ACTION_DEFS["Psi Focus"]["stress_relief"]],
 	}

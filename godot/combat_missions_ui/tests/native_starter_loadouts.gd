@@ -55,6 +55,10 @@ func run() -> void:
 		assert(not token.model_body_visible)
 		assert(board._actor_scenes.get("individual/" + visual_id) != null)
 		assert(action in scene._hud._visible_actions)
+		if action == "Precision Shot":
+			var overwatch := scene._hud._action_btns["Overwatch"] as Button
+			assert(overwatch.tooltip_text.begins_with("1 AP. Fire Precision Shot once"))
+			assert(overwatch.tooltip_text.ends_with("within 15 tiles."))
 		var hp: int = enemy.hp
 		var ap: int = attacker.ap
 		scene._execute_action(action)

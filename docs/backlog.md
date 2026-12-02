@@ -993,3 +993,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] TACTICAL-BOUNDARY-COVER Preserve real low obstacles and exclude map boundaries from the cover bonus.
 
 - [x] TACTICAL-CIVIC-BOLLARDS Verify authored low cover in native Civic Center combat.
+
+- [x] TACTICAL-OVERWATCH-TOOLTIP Show the reaction weapon and effective sight-limited range for the selected agent.
