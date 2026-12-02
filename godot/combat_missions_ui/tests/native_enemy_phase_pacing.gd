@@ -195,7 +195,18 @@ func verify_mixed_threats(scene, origin: Vector2i, output: String) -> bool:
 	await create_timer(0.25).timeout
 	await RenderingServer.frame_post_draw
 	assert(root.get_texture().get_image().save_png(output.path_join("mixed-evasion.png")) == OK)
-	print("NATIVE_MIXED_THREATS_PASS")
+	turn = scene.turn_number
+	scene._end_player_turn()
+	for frame in range(240):
+		await RenderingServer.frame_post_draw
+		if scene.turn_number > turn:
+			break
+	assert(scene.turn_number == turn + 1 and board.precision_lock_cells.is_empty())
+	assert(board.toxin_markers.has(origin) and board.toxin_markers[origin])
+	assert(scene.combat_log.any(func(line: String): return "lost its precision lock." in line))
+	assert(not scene.combat_log.any(func(line: String): return "SLUDGE -1 HP" in line))
+	assert(root.get_texture().get_image().save_png(output.path_join("mixed-resolved.png")) == OK)
+	print("NATIVE_MIXED_THREATS_PASS after_evasion_hp=", scene.player_units[0].hp)
 	return true
 
 func verify_toxin(scene, enemy: Dictionary, origin: Vector2i, output: String) -> bool:

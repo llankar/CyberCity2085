@@ -5269,3 +5269,9 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - visual_battlefield.gd resserre le contour de toxine lorsque la même case porte les coins rouges du verrouillage. Le contour s’agrandit de nouveau quand il reste seul.
 - native_enemy_phase_pacing.gd --mixed-threats : NATIVE_MIXED_THREATS_PASS sur Convoy Crossing, Godot 4.6.3, 1080p. L’IA du Rust Mangler et du robot d’élite marque le Phantom sans dégât immédiat. Un déplacement efface le verrouillage et laisse la toxine sur la case d’origine. Fog of War passe.
 - Captures relues dans E:/CyberCity2085-3d-lab/outputs/native-mixed-threats. Le test s’arrête après l’esquive. Suite : poursuivre la revue des familles et des actions restantes.
+
+### DONE — Résolution des menaces combinées après esquive
+
+- native_enemy_phase_pacing.gd --mixed-threats poursuit le scénario jusqu’à la fin du second tour adverse. Vérifie le message de perte du verrouillage, la nappe active sur la case quittée et l’absence de dégâts de toxine.
+- Godot 4.6.3, Convoy Crossing, 1080p : NATIVE_MIXED_THREATS_PASS after_evasion_hp=193. Le Phantom évite la toxine et le tir verrouillé, puis subit 7 dégâts du tir ordinaire. Les règles ne changent pas.
+- Preuve : E:/CyberCity2085-3d-lab/outputs/native-mixed-threats/resolved. Suite : cadrer les critères restants du catalogue et sélectionner un lot d’actions encore non vérifiées plutôt que prolonger ce scénario.

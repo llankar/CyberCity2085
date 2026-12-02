@@ -2723,3 +2723,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Verrouillage de précision indiqué sur la case visée et dans l’infobulle de déplacement. Brouillard et déplacement vérifiés.
 
 - DONE — Repères combinés de précision et de toxine distincts. L’esquive rompt le verrouillage en conservant le repère de zone.
+
+- DONE — Le scénario mixte couvre maintenant aussi la résolution adverse après esquive et distingue le tir ordinaire des menaces évitées.
