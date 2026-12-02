@@ -2709,3 +2709,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Barres de vie vérifiées pendant le déplacement natif du Battle Tank, de l’APC et du Cargo Hauler.
 
 - DONE — Q/E pendant un trajet applique la rotation à l’arrêt du mouvement. Virage natif du Battle Tank vérifié.
+
+- DONE — Le VTOL d’arrivée extérieur utilise le Gunship exact et son animation de rotors.

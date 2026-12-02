@@ -5227,3 +5227,9 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - combat_mission_ui.gd garde les rotations Q/E en attente jusqu’à la fin des déplacements visuels. Les étapes du trajet restent dans la projection où elles ont été calculées. Les demandes successives sont cumulées modulo quatre.
 - capture_combat_21.gd --tracked-turn vérifie un virage de deux cases et une demande de rotation pendant le trajet. Godot 4.6.3, Convoy Crossing, 1080p : Battle Tank (1,1) ? (2,1) ? (2,2), 4 ? 2 PA. Barre dégagée pendant le trajet, orientation appliquée à l’arrêt et châssis sur la case attendue. La régression du zoom aux quatre orientations passe.
 - Captures : E:/CyberCity2085-3d-lab/outputs/projected-health-turn. Plusieurs unités en mouvement ont encore besoin d’un scénario de démonstration. Suite : revenir à la revue artistique par famille.
+
+### DONE — VTOL d’arrivée natif sur les cartes extérieures
+
+- encounter_generator.gd déclare pour le VTOL d’arrivée le Gunship du catalogue, déjà utilisé comme illustration 2D. Le châssis exact et ses rotors peuvent être chargés depuis le catalogue de mission, y compris sans modèle générique de véhicule.
+- Convoy Crossing, Godot 4.6.3 à 1080p : NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS, avec contrôle du modèle instancié, de Rotor_Spin et de la désactivation du sprite de corps. GROUND_VEHICLE_ART_PASS et PORTABLE_WRECKS_PASS (20 intacts et 20 épaves).
+- Preuves visuelles dans E:/CyberCity2085-3d-lab/outputs/exterior-arrival-vtol. Les vingt épaves sont vérifiées au chargement, mais leurs placements artistiques en extérieur restent à revoir.

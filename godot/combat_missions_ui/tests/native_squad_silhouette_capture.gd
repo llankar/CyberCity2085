@@ -38,6 +38,15 @@ func run() -> void:
 			var bar: Rect2 = token._health_bar_rect(false)
 			assert(is_equal_approx(bar.position.y, token.native_health_top - 40.0 * token._screen_pixel().y))
 		print("EXACT ", combat.player_units[index].name, " ", expected)
+	for index in combat.vehicle_units.size():
+		if combat.vehicle_units[index].vehicle_key != "vehicle_agent_vtol":
+			continue
+		const ARRIVAL := "vehicle_aerial_military_01_vtol_gunship"
+		assert(combat.vehicle_units[index].visual_asset == ARRIVAL and field._actor_scenes.has("individual/" + ARRIVAL))
+		var key := "v%d" % index
+		var arrival: Node3D = field._actor_models.get(key, {}).get("model")
+		assert(is_instance_valid(arrival) and not combat._unit_tokens[key].model_body_visible)
+		assert(arrival.get_meta("animation_player").current_animation == "Rotor_Spin")
 	await RenderingServer.frame_post_draw
 	assert(root.get_texture().get_image().save_png(output.path_join("deployment.png")) == OK)
 	var center := Vector2.ZERO

@@ -25,6 +25,7 @@ func run() -> void:
 			var vehicles: Dictionary = generator.build_vehicles(analysis, false, 40, 28)
 			seed(index)
 			var original: Dictionary = generator.build_vehicles(baseline, false, 40, 28)
+			assert(vehicles["agent_vehicle"]["visual_asset"] == "vehicle_aerial_military_01_vtol_gunship")
 			var enemy: Dictionary = vehicles["enemy_vehicle"]
 			var visual: String = enemy.get("visual_asset", "")
 			assert(visual == cases[map_key][int(enemy["is_giant"])])

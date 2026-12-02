@@ -430,6 +430,7 @@ func build_vehicles(analysis: Dictionary, giant_used: bool,
 		"is_vehicle":  true,
 		"is_giant":    false,
 		"vehicle_key": "vehicle_agent_vtol",
+		"visual_asset": "vehicle_aerial_military_01_vtol_gunship",
 		"position":    Vector2i(2, mid_row),
 	}
 
