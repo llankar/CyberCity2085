@@ -6,6 +6,7 @@ var objective_text := ""
 var target_info: Dictionary = {}
 var precision_targets: Dictionary = {}
 var target_anchor_node: Node2D
+var unit_visuals: Dictionary = {}
 var _target_anchor := Vector2(-10000,-10000)
 var _target_rect := Rect2()
 var settings_open := false
@@ -209,6 +210,13 @@ func _panel(rect: Rect2, color: Color) -> void:
 	draw_polyline(p, Color(color, 0.7), 1.2, true)
 	draw_line(rect.position + Vector2(10, 0), rect.position + Vector2(minf(90, rect.size.x - 10), 0), color, 2, true)
 
+func _displayed_player_hp(index: int) -> int:
+	var token = unit_visuals.get("p%d" % index)
+	if is_instance_valid(token) and token.has_method("displayed_hp"):
+		return token.displayed_hp()
+	return int(player_units[index].get("hp", 0))
+
+
 func _draw_roster() -> void:
 	_portrait_rects.clear()
 	var x := 16.0
@@ -232,9 +240,10 @@ func _draw_roster() -> void:
 		var name_width := w-116 if active else w-10
 		var name_font := _fitted_font(agent_name,name_width,22 if active else 16,18 if active else 14)
 		_ds(_fit(agent_name,name_width,name_font),Vector2(tx,y+25 if active else y+105),name_font,TEXT)
-		var hp_fraction := float(u.get("hp",0))/maxf(1,float(u.get("max_hp",1)))
+		var hp := _displayed_player_hp(i)
+		var hp_fraction := float(hp)/maxf(1,float(u.get("max_hp",1)))
 		if active:
-			_ds("HP  %d / %d" % [u.get("hp",0),u.get("max_hp",1)],Vector2(tx,y+52),19,TEXT)
+			_ds("HP  %d / %d" % [hp,u.get("max_hp",1)],Vector2(tx,y+52),19,TEXT)
 			_bar(Rect2(tx,y+60,158,6),hp_fraction,NEON)
 			_ds("AP  %d" % u.get("ap",0),Vector2(tx,y+87),19,NEON)
 			if "suppressed" in u.get("status_effects", []):

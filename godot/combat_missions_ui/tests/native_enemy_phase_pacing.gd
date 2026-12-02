@@ -11,7 +11,9 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2, "Expected catalogue and evidence directory")
+	assert(args.size() == 2 or (args.size() == 3 and args[2] == "--reduced-motion"),
+		"Expected catalogue, evidence directory and optional --reduced-motion")
+	var reduced_motion := args.size() == 3
 	var catalogue := args[0]
 	var output := args[1]
 	root.size = Vector2i(1920, 1080)
@@ -21,7 +23,7 @@ func run() -> void:
 	file.store_string(JSON.stringify({
 		"asset_base_dir": ProjectSettings.globalize_path("res://../.."),
 		"audio": {"enabled": false},
-		"accessibility": {"reduced_motion": false},
+		"accessibility": {"reduced_motion": reduced_motion},
 		"map": {"path": "assets/maps/%s.png" % MAP, "environment": "wasteland",
 			"model_3d": catalogue.path_join("maps_3d/%s.glb" % MAP)},
 		"mission": {"title": "Mixed enemy phase", "starting_enemy_count": 3, "risk_level": 3},
@@ -60,6 +62,7 @@ func run() -> void:
 	for index in roles.size():
 		assert(board._actor_scenes.get("individual/" + ACTORS[roles[index]]) != null)
 	var drone: Node3D = board._actor_models.p0.model
+	var recipient = scene._unit_tokens.p0
 	assert(board._actor_scenes.get("individual/robot_support") != null)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	for sample in 3:
@@ -68,6 +71,7 @@ func run() -> void:
 		var start := Time.get_ticks_usec()
 		var last := start
 		var dispatch := 0
+		var observed_pending_hp := false
 		var turn: int = scene.turn_number
 		scene._end_player_turn()
 		assert(is_equal_approx(scene.enemy_turn_timer, 0.45))
@@ -78,8 +82,15 @@ func run() -> void:
 			last = now
 			if dispatch == 0 and scene.enemy_turn_timer <= 0.0:
 				dispatch = now
+			if recipient.pending_impact_damage > 0:
+				var tactical_hp := int(scene.player_units[0].hp)
+				var displayed_hp: int = scene._hud._displayed_player_hp(0)
+				assert(displayed_hp > tactical_hp and displayed_hp == recipient.displayed_hp())
+				observed_pending_hp = true
 		assert(dispatch > start and scene.turn_number == turn + 1)
 		assert(scene.player_units[0].hp < 200)
+		assert(observed_pending_hp == not reduced_motion and recipient.pending_impact_damage == 0)
+		assert(scene._hud._displayed_player_hp(0) == scene.player_units[0].hp)
 		frames.sort()
 		print("PHASE ", sample, " duration_ms=", (last-start)/1000.0,
 			" dispatch_ms=", (dispatch-start)/1000.0,

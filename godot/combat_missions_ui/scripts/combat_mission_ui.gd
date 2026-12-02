@@ -2606,7 +2606,8 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 	if melee:
 		enemy_audio = "melee"
 	var present_attack := func(hit: bool, amount: int, lethal: bool):
-		var present := func(source_visible: bool, animate_feedback: bool):
+		var recipient = _unit_tokens.get(pkey)
+		var present := func(source_visible: bool, animate_feedback: bool, pending_damage: int):
 			var impact_delay := 0.0
 			if source_visible:
 				impact_delay = _visual_attack(ekey, pkey, attack_type, "", aim_point)
@@ -2615,12 +2616,14 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 					if attack_type == "FIRE" else ENEMY_FEEDBACK_BEAT
 				_enemy_feedback_until = maxf(_enemy_feedback_until, elapsed_time + beat)
 			CombatSignals.audio_event.emit(enemy_audio)
-			var recipient = _unit_tokens.get(pkey)
 			var impact := func():
 				if is_instance_valid(recipient):
+					recipient.pending_impact_damage -= pending_damage
 					recipient.play_hit(amount, hit)
 					if lethal:
 						recipient.play_death()
+					recipient.queue_redraw()
+					_hud.queue_redraw()
 				CombatSignals.audio_event.emit("hit" if hit else "miss")
 			if attack_type == "FIRE" and animate_feedback and is_inside_tree():
 				create_tween().tween_callback(impact).set_delay(impact_delay)
@@ -2633,17 +2636,20 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 				source_visible = player_units.any(func(observer: Dictionary):
 					return _unit_can_see(observer, enemy))
 			var animate_feedback := visual_mode and source_visible \
-					and is_instance_valid(_unit_tokens.get(ekey)) and is_instance_valid(_unit_tokens.get(pkey)) \
+					and is_instance_valid(_unit_tokens.get(ekey)) and is_instance_valid(recipient) \
 					and not bool(handoff.get("accessibility", {}).get("reduced_motion", false))
+			var pending_damage := amount if hit and not lethal and attack_type == "FIRE" and animate_feedback and is_inside_tree() else 0
+			if pending_damage > 0:
+				recipient.pending_impact_damage += pending_damage
 			if turn_side == "enemy" and attack_type == "FIRE" and animate_feedback and is_inside_tree():
 				var delay := minf(_enemy_ranged_presentations * ENEMY_SHOT_SPACING, ENEMY_MAX_SHOT_DELAY)
 				_enemy_ranged_presentations += 1
 				if delay > 0.0:
 					# Keep the phase open while the queued shot is waiting to start.
 					_enemy_feedback_until = maxf(_enemy_feedback_until, elapsed_time + delay + VisualFX.BALLISTIC_TRAIL_TIME)
-					create_tween().tween_callback(present.bind(source_visible, animate_feedback)).set_delay(delay)
+					create_tween().tween_callback(present.bind(source_visible, animate_feedback, pending_damage)).set_delay(delay)
 					return
-			present.call(source_visible, animate_feedback)
+			present.call(source_visible, animate_feedback, pending_damage)
 		var token = _unit_tokens.get(ekey)
 		if is_instance_valid(token) and token.has_method("after_move"):
 			token.after_move(after_move)
@@ -3262,6 +3268,7 @@ func _configure_visual_hud() -> void:
 				tooltip += " · +%d percentage points to hit" % definition["hit_bonus"]
 			_hud.action_tooltips[action] = tooltip
 	if not _hud.has_signal("quality_changed"): return
+	_hud.unit_visuals = _unit_tokens
 	_hud.mission_title = str(_mission_data().get("title", "TACTICAL INSERTION"))
 	_hud.objective_text = str(_mission_data().get("objective_text", "Complete the objective"))
 	_hud.quality = visual_quality
