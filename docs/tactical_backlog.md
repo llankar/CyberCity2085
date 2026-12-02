@@ -2754,3 +2754,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - DONE — Explosive Thrower vérifié en mouvement réduit.
 - IN_PROGRESS — Projectile soudé au maillage de la main. Détourage par faces requis pour remplacer la séparation par composantes.
+
+- IN_PROGRESS — Projectile de l’Explosive Thrower séparé dans un GLB candidat. Fermeture, finition de la prise et vérification du lâcher dans Godot restent ouvertes.

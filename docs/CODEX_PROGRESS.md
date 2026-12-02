@@ -5356,3 +5356,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Inspection Blender du GLB actif, avec soudure des doublons de position uniquement en mémoire. Le corps et l’accessoire forment une composante de 9 997 sommets. La seule autre composante est un triangle éloigné de la main. Le projectile ne peut pas être extrait par séparation des pièces libres. Le GLB actif reste intact.
 - Godot 4.6.3, Convoy Crossing, 1080p : NATIVE_EXPLOSIVE_THROWER_PASS en mouvement réduit. Explosion immédiate, un seul événement sonore, aucune traînée, tir manqué. Le scénario attend la capture de l’explosion même si le tour est déjà rendu au joueur.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/thrower-impact-sync (mesh-components.json et reduced). Suite : détourer l’accessoire par sélection de faces et reconstruire la prise de main si nécessaire, puis comparer les silhouettes au lâcher.
+
+### IN_PROGRESS — Projectile séparé dans un candidat Blender
+
+- split_thrower_prop_candidate.py utilise la position des faces et la texture verte pour isoler 427 faces du projectile. Le total de 19 999 faces est conservé entre le corps et la pièce séparée. Le GLB candidat conserve les sept clips, la peau du projectile et le repère WeaponMuzzle.
+- Captures Blender relues avec et sans projectile au milieu du lancer. La silhouette du gant reste lisible et la bouteille disparaît, avec du vert résiduel au bord de la prise. Les deux pièces restent ouvertes à la découpe. Aucun remplacement du modèle actif.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/thrower-impact-sync/prop-cut-texture. Suite : fermer et retoucher la prise, puis vérifier la disparition du projectile au lâcher dans Godot.
