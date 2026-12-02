@@ -68,12 +68,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("actors", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--enemies", action="store_true", help="Generate missing Hit clips for enemy rigs")
     args = parser.parse_args()
     if args.output.resolve().drive.upper() != "E:":
         parser.error("Write candidate models on E:")
     args.output.mkdir(parents=True, exist_ok=True)
     donor = Glb(args.actors / "agent_diverse_02_longcoat_gunner.glb")
-    for path in sorted(args.actors.glob("agent_diverse_*.glb")):
+    pattern = "enemy_*.glb" if args.enemies else "agent_diverse_*.glb"
+    for path in sorted(args.actors.glob(pattern)):
         actor = Glb(path)
         if append_hit(donor, actor):
             actor.save(args.output / path.name)

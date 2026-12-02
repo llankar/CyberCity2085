@@ -6,10 +6,11 @@ func _initialize() -> void:
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.size() not in [2, 3]:
-		push_error("Expected actor catalogue directory, capture path and optional aid mode")
+		push_error("Expected actor catalogue directory, capture path and optional aid or enemy mode")
 		quit(1)
 		return
 	var aid := args.size() == 3 and args[2] == "aid"
+	var enemy := args.size() == 3 and args[2] == "enemy"
 	var field = load("res://scripts/visual_battlefield.gd").new()
 	root.add_child(field)
 	field._actor_root = args[0]
@@ -24,19 +25,19 @@ func run() -> void:
 	camera.position = Vector3(2, 8, 9)
 	camera.look_at(Vector3(0, 0.6, 0))
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
-	camera.size = 10.0
+	camera.size = 15.0 if enemy else 10.0
 	camera.make_current()
 	var light := DirectionalLight3D.new()
 	light.rotation_degrees = Vector3(-48, -12, 0)
 	viewport.add_child(light)
 	var count := 0
 	for file: String in DirAccess.get_files_at(args[0].path_join("individual")):
-		if not file.begins_with("agent_diverse_") or not file.ends_with(".glb"):
+		if not file.begins_with("enemy_" if enemy else "agent_diverse_") or not file.ends_with(".glb"):
 			continue
 		var id := file.get_basename()
 		var actor: Node3D = field._instantiate_actor_model("", id)
 		assert(actor != null)
-		var columns := 5 if aid else 4
+		var columns := 6 if enemy else (5 if aid else 4)
 		actor.position = Vector3((count % columns - (columns - 1) * 0.5) * 2.2, 0, (floori(float(count) / columns) - 1.5) * 2.2)
 		var animation := actor.get_meta("animation_player") as AnimationPlayer
 		field._update_actor_clip(actor, "heal" if aid else "hit", true)

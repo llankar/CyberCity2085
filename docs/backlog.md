@@ -1017,3 +1017,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-NATIVE-HEALTH-ANCHOR Place health bars above projected native model height and check Heavy Breacher readability.
 
 - [x] 3D-NATIVE-HEALTH-OVERLAP Separate overlapping native health bars in screen space.
+
+- [x] 3D-ENEMY-HIT-COVERAGE Add missing native hit reactions to the 26 compatible enemy rigs.
