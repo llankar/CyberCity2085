@@ -81,6 +81,9 @@ func run() -> void:
 	if not await check_low_cover(scene, enemy, args[1]):
 		quit(1)
 		return
+	if not await check_lethal_overwatch(scene, enemy, args[1]):
+		quit(1)
+		return
 	print("NATIVE_STARTER_LOADOUTS_PASS")
 	quit()
 
@@ -193,4 +196,45 @@ func check_low_cover(scene, enemy: Dictionary, output: String, authored := false
 	assert(sniper.ap == 2 and enemy.hp == 89)
 	print("STARTER_LOW_COVER covered=", chance, " open=", open_chance, " roll=", roll,
 		" AP=2, covered_damage=0, open_damage=11")
+	await create_timer(0.28).timeout
+	return true
+
+
+func check_lethal_overwatch(scene, enemy: Dictionary, output: String) -> bool:
+	var board = scene._battlefield
+	var sniper: Dictionary = scene.player_units[1]
+	var trigger: Vector2i = enemy.position
+	var approach: Array[Vector2i] = board.reachable_cells(trigger, 1)
+	approach.erase(sniper.position)
+	assert(not approach.is_empty())
+	enemy.merge({"position": approach[0], "hp": 1, "visual_asset": "enemy_grunt"}, true)
+	scene._spawn_all_tokens()
+	scene._update_player_visibility()
+	scene._on_unit_clicked(1, false)
+	scene._frame_squad()
+	scene._camera.force_update_scroll()
+	board.sync_environment_actors(scene._unit_tokens, "p1")
+	var token = scene._unit_tokens.e0
+	var model: Node3D = board._actor_models.e0.model
+	var animation := model.get_meta("animation_player") as AnimationPlayer
+	assert(board._actor_scenes.get("individual/enemy_grunt") != null)
+	scene._execute_action("Overwatch")
+	assert(1 in scene.overwatch_indices)
+	enemy.position = trigger
+	var route: Array[Vector2i] = [approach[0], trigger]
+	scene._visual_move_token("e0", route, enemy)
+	var endpoint: Vector2 = board.cell_to_world(trigger)
+	assert(token.is_moving() and not token.position.is_equal_approx(endpoint))
+	seed(1)
+	scene._trigger_overwatch(0)
+	assert(enemy.hp == 0 and not token.is_moving() and token.position.is_equal_approx(endpoint))
+	assert(scene.overwatch_indices.is_empty())
+	board.sync_environment_actors(scene._unit_tokens, "p1")
+	var position_at_death := model.position
+	assert("death" in animation.current_animation.to_lower())
+	await create_timer(0.35).timeout
+	await RenderingServer.frame_post_draw
+	assert(model.position.is_equal_approx(position_at_death))
+	assert(root.get_texture().get_image().save_png(output.path_join("overwatch-death.png")) == OK)
+	print("NATIVE_LETHAL_OVERWATCH_PASS cell=", trigger, " clip=", animation.current_animation)
 	return true
