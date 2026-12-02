@@ -81,6 +81,8 @@ func run() -> void:
 		assert(player.current_animation == "Shoot")
 		assert(actor.has_meta("weapon_muzzle_socket"))
 		assert(battlefield.weapon_muzzle_position("p0", tokens, "p0").is_finite())
+		assert(battlefield.weapon_muzzle_position("p0", {}, "") == Vector2.INF,
+			"A removed token cannot supply a muzzle position from its old actor")
 		player.seek(0.0, true)
 		var before := treatment.transform
 		player.advance(0.18)

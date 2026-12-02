@@ -2733,3 +2733,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Mind Spike vérifié avec deux équipements et deux modèles natifs. L’événement sonore est émis aussi en cas de miss.
 
 - DONE â€” Ã‰cart Windows actualisÃ© : 14 identifiants de carte (10 GLB), 232 GLB individuels et huit scripts diffÃ¨rent de lâ€™installation isolÃ©e et du staging. Livraison finale, revue artistique complÃ¨te et performances reprÃ©sentatives restent ouvertes.
+
+- DONE â€” Lâ€™origine visuelle du tir 3D suit le pion courant. RÃ©gression native du drone de soutien rÃ©ussie.

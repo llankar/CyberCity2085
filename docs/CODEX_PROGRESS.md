@@ -5300,3 +5300,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 
 - Comparaison SHA-256 en lecture seule avec l’installation isolée e5059040 et le staging ebe9a757. Pour chacun, 14 identifiants de carte pointent vers des GLB différents (10 exports physiques), 232 GLB individuels et huit scripts Godot diffèrent. Les ensembles comparés couvrent 122 identifiants de carte, 92 exports physiques, 233 GLB individuels et 30 scripts, sans entrée absente ni supplémentaire.
 - Preuve : E:/CyberCity2085-3d-lab/outputs/production-coverage-current/native-refresh/windows-delivery-gap.json. Cette mesure couvre les fichiers comparés. La parité du futur package, sa validation et la revue artistique complète restent ouvertes. Suite : reprendre les écarts entre les actions effectives et les animations natives, puis mesurer les performances sur les cartes représentatives.
+
+### DONE — Synchronisation de l’origine des tirs 3D
+
+- visual_battlefield.gd synchronise le modèle avec le pion courant avant d’échantillonner le canon. Un pion absent ne peut plus fournir l’origine de tir de son ancien modèle.
+- Godot 4.6.3, régression du drone de soutien sur Server Room avec les GLB actifs : PASS. Le test vérifie l’origine projetée, le rejet d’un pion retiré, le recul, les soins et la perte de portance. Journal : E:/CyberCity2085-3d-lab/outputs/muzzle-token-sync.log.
+- Suite : relever le coût de la synchronisation 3D avec plusieurs unités actives et reprendre les accessoires encore fusionnés aux mains.

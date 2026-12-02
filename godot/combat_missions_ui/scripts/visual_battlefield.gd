@@ -385,6 +385,9 @@ func _update_environment_uvs(camera: Camera3D) -> void:
 
 
 func weapon_muzzle_position(key: String, tokens: Dictionary, active_key: String, sample_time := 0.22) -> Vector2:
+	if not is_instance_valid(tokens.get(key)):
+		return Vector2.INF
+	sync_environment_actors(tokens, active_key)
 	var actor: Node3D = _actor_models.get(key, {}).get("model")
 	if actor == null or not actor.visible:
 		return Vector2.INF
@@ -392,9 +395,8 @@ func weapon_muzzle_position(key: String, tokens: Dictionary, active_key: String,
 	var skeleton := actor.get_meta("weapon_muzzle_skeleton") as Skeleton3D if actor.has_meta("weapon_muzzle_skeleton") else null
 	if socket == null and skeleton == null:
 		return Vector2.INF
-	sync_environment_actors(tokens, active_key)
 	var player := actor.get_meta("animation_player") as AnimationPlayer
-	if player.assigned_animation != "Shoot":
+	if player == null or player.assigned_animation != "Shoot":
 		return Vector2.INF
 	var elapsed := player.current_animation_position
 	player.seek(minf(sample_time, player.current_animation_length), true)
