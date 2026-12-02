@@ -1019,3 +1019,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-NATIVE-HEALTH-OVERLAP Separate overlapping native health bars in screen space.
 
 - [x] 3D-ENEMY-HIT-COVERAGE Add missing native hit reactions to the 26 compatible enemy rigs.
+
+- [x] 3D-NATIVE-ENEMY-HIT-SAMPLE Exercise the new enemy Hit clips through actual projectile resolution on three different rigs.
