@@ -1923,6 +1923,10 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 	enemy_units[target_index] = target
 
 	var lethal := int(target.get("hp", 0)) <= 0
+	if lethal and reaction and visual_mode and _unit_tokens.has(ekey):
+		var dying_token = _unit_tokens[ekey]
+		if is_instance_valid(dying_token):
+			dying_token.stop_at(_battlefield.cell_to_world(tpos))
 	_present_player_attack_result(ekey, damage, true, lethal, feedback_delay)
 
 	if atype != "FIRE":

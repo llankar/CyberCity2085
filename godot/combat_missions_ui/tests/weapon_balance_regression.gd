@@ -199,6 +199,14 @@ func run() -> void:
 		var travel: float = live._visual_attack("p0", "e0", "FIRE", attack)
 		assert(is_equal_approx(travel, 0.24))
 		assert(live._visual_fx.effects.back().kind == recon_effects[attack])
+	live.enemy_units[0].hp = 1
+	var pending_route: Array[Vector2] = [reaction_position + Vector2(70, 24)]
+	moving_target.move_route(pending_route, live.enemy_units[0])
+	assert(moving_target.is_moving())
+	seed(1)
+	live._attack_enemy(0, "Rifle Burst", 0)
+	assert(live.enemy_units[0].hp == 0 and moving_target._death)
+	assert(not moving_target.is_moving() and moving_target.position.is_equal_approx(reaction_position))
 	DirAccess.remove_absolute(live.handoff_path)
 	live.queue_free();await process_frame
 	print("WEAPON_BALANCE_CHECKS_PASSED")

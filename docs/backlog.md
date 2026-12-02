@@ -997,3 +997,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] TACTICAL-OVERWATCH-TOOLTIP Show the reaction weapon and effective sight-limited range for the selected agent.
 
 - [x] TACTICAL-OVERWATCH-IMPACT-CELL Keep reaction shot effects aligned with the cell triggering Overwatch.
+
+- [x] TACTICAL-OVERWATCH-LETHAL-CELL Cancel the movement tween before presenting a lethal reaction at the triggering tile.
