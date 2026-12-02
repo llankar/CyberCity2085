@@ -1590,6 +1590,9 @@ func _apply_first_aid(target_index: int) -> void:
 		_log_event(status_line)
 		_visual_player_effect("heal", target_index)
 		CombatSignals.audio_event.emit("heal")
+		if int(actor.get("ap", 0)) == 0:
+			_auto_advance_unit()
+			return
 	_sync_display()
 
 func _apply_medical_utility(action_name: String) -> void:

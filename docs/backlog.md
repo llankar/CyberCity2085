@@ -979,3 +979,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] TACTICAL-ACTION-CAPTIONS Keep action names legible in narrow combat buttons.
 
 - [x] 3D-HUD-PHASE-PROFILE Compare crowded-turn frame timing with HUD processing and drawing isolated.
+
+- [x] TACTICAL-FIRST-AID-ADVANCE Advance to the next ready ally after a successful First Aid spends the final AP.
