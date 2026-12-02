@@ -5178,3 +5178,9 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - Zoom initial : p95 par phase 19,26–20,35 ms. Zoom maximal : 19,57–21,26 ms. Les plages se chevauchent et dépassent le budget de 16,67 ms à 60 images/s. Le viewport 3D est à 5120 × 3584 dans les deux cas, ce qui donne une piste de comparaison contrôlée pour l’échantillonnage et le MSAA.
 - Preuve : E:/CyberCity2085-3d-lab/outputs/crowded-combat-zoom-profile, script et quatre journaux. Le code de sortie PowerShell reflète le message de calibration de la manette écrit sur stderr. Les marqueurs des quatre scénarios et les assertions ont été vérifiés. Échantillon d’une carte et d’une machine.
 - Suite : mesurer un réglage d’échantillonnage par paire et comparer les silhouettes au zoom de départ avant toute modification du rendu.
+
+### DONE — Comparaison de la densité du viewport au zoom initial
+
+- L’essai a abaissé le viewport de départ de 5120 × 3584 à 3840 × 2688, avec MSAA 2× et 5120 × 3584 au zoom maximal. Trois exécutions Godot 4.6.3 à 1080p ont validé les positions et les PV du scénario à douze ennemis.
+- p95 au zoom initial : 18,30–20,49 ms avec l’essai, contre 19,26–20,35 ms sur la référence. Le recouvrement ne démontre aucun gain robuste. Sur les captures, les contours et certains détails du sol sont légèrement adoucis.
+- Réglage initial restauré. Les tests de caméra et de silhouettes passent sur la variante testée. Preuves dans E:/CyberCity2085-3d-lab/outputs/crowded-screen-density. Suite : comparer le coût des ombres et du MSAA séparément.
