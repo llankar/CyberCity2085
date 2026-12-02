@@ -26,6 +26,13 @@ func run() -> void:
 			var body := native_actor.get_child(0) as Node3D
 			assert(body.scale.is_equal_approx(Vector3.ONE * 2.2) and body.position.y > 0.0,
 				"Civilian vehicle uses the native scale and its ground offset: " + expected)
+			var bounds: AABB = native_actor.get_meta("ground_vehicle_bounds")
+			var projected_top := INF
+			for corner in range(8):
+				var world: Vector2 = field._environment_point_to_world(native_actor.to_global(bounds.get_endpoint(corner)))
+				projected_top = minf(projected_top, world.y - token.position.y)
+			var bar: Rect2 = token._health_bar_rect(false)
+			assert(is_equal_approx(token.native_health_top, projected_top) and bar.end.y < projected_top)
 		if expected == "robot_support":
 			assert(token.native_health_top < 0.0)
 			var bar: Rect2 = token._health_bar_rect(false)

@@ -402,7 +402,9 @@ func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 		return
 	# All actors share the same non-orthogonal projection in this sync.
 	var inverse := Transform2D(_u_axis, _v_axis, iso_origin).affine_inverse()
-	var health_height_scale := _environment_point_to_world(Vector3.UP).y - _environment_point_to_world(Vector3.ZERO).y
+	var projected_origin := _environment_point_to_world(Vector3.ZERO).y
+	var health_height_scale := _environment_point_to_world(Vector3.UP).y - projected_origin
+	var projected_y := Vector3.ZERO
 	for key in _actor_models.keys():
 		if not tokens.has(key) or _actor_models[key].token != tokens[key]:
 			_actor_models[key].model.queue_free()
@@ -459,6 +461,17 @@ func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 			if direction.length_squared() > .000001:
 				actor.rotation.y = atan2(direction.x * GRID_COLS, direction.y * GRID_ROWS) + facing_offset
 			_update_actor_clip(actor, token.model_action, true)
+		if actor.has_meta("ground_vehicle_bounds"):
+			if projected_y == Vector3.ZERO:
+				projected_y = Vector3(_environment_point_to_world(Vector3.RIGHT).y - projected_origin,
+					health_height_scale, _environment_point_to_world(Vector3.BACK).y - projected_origin)
+			var bounds: AABB = actor.get_meta("ground_vehicle_bounds")
+			var local_y := actor.basis.transposed() * projected_y
+			# The nearest roof corner depends on both camera and vehicle heading.
+			var top_corner := Vector3(bounds.position.x if local_y.x >= 0.0 else bounds.end.x,
+				bounds.position.y if local_y.y >= 0.0 else bounds.end.y,
+				bounds.position.z if local_y.z >= 0.0 else bounds.end.z)
+			token.native_health_top = local_y.dot(top_corner)
 		if wheel_radius > 0.0 and token.model_action == "move":
 			_sync_wheel_roll(actor, motion.length() if already_placed else 0.0, wheel_radius)
 		var tread_player := actor.get_meta("tread_player") as AnimationPlayer if actor.has_meta("tread_player") else null
@@ -650,11 +663,17 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		player.animation_finished.connect(_on_actor_clip_finished.bind(actor))
 		_update_actor_clip(actor, "idle")
 	var health_height := 0.0
+	var ground_bounds := AABB()
+	var ground_vehicle := model_scale > 1.0 and visual_key.begins_with("vehicle_terrestrial_")
 	for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
 		if mesh.is_visible_in_tree() and mesh.mesh != null:
 			var bounds := (actor.global_transform.affine_inverse() * mesh.global_transform) * mesh.get_aabb()
 			health_height = maxf(health_height, bounds.end.y)
+			if ground_vehicle:
+				ground_bounds = ground_bounds.merge(bounds)
 	actor.set_meta("health_height", health_height)
+	if ground_vehicle:
+		actor.set_meta("ground_vehicle_bounds", ground_bounds)
 	return actor
 
 

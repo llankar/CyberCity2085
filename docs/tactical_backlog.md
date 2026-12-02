@@ -2703,3 +2703,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Phase ennemie native reproductible sur Factory Floor. Indicateurs et PV restent synchronisés sur le cas intérieur à trois ennemis.
 
 - DONE — Cargo Hauler et Family Transport rendus à la même échelle que les autres véhicules terrestres. Placement des barres longues à revoir en projection.
+
+- DONE — Barres des véhicules terrestres ancrées à la boîte projetée. Quatre véhicules civils vérifiés en natif.

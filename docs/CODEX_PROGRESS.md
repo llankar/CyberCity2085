@@ -5209,3 +5209,9 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - visual_battlefield.gd applique aux deux GLB civils centrés la même échelle 2,2 et la correction verticale déjà utilisées pour les autres véhicules terrestres. La géométrie tactique et les GLB sont conservés.
 - Comparaison Convoy Crossing en 1080p, Godot 4.6.3 : les deux véhicules ne sont plus miniaturisés ni partiellement enterrés. Le scénario vérifie aussi le Courier Van et le Bus Shuttle et émet NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS. La régression Ground Vehicle Art passe.
 - Preuve : E:/CyberCity2085-3d-lab/outputs/civilian-vehicle-grounding/grounding-comparison.png. Les deux véhicules sont chargés sur des jetons contrôlés. Les barres peuvent encore chevaucher les toits selon le cadrage. Suite : examiner l’ancrage des barres de châssis longs en projection.
+
+### DONE — Barres de vie des véhicules terrestres en projection
+
+- visual_battlefield.gd projette le point haut de la boîte du châssis selon l’orientation du modèle et de la caméra. La boîte est calculée au chargement du modèle. La barre prend en compte la longueur du toit en plus de la hauteur.
+- Godot 4.6.3, Convoy Crossing à 1080p : NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS, avec comparaison aux huit coins projetés pour Cargo Hauler, Family Transport, Courier Van et Bus Shuttle. Les barres sont au-dessus de la boîte projetée dans ce scénario. Captures : E:/CyberCity2085-3d-lab/outputs/vehicle-projected-health.
+- Suite : vérifier les directions en mouvement et les châssis militaires, puis reprendre la revue artistique du catalogue.
