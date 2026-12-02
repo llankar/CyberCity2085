@@ -5119,3 +5119,10 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - weapon_balance_regression.gd vérifie huit indications de dégâts, soins, stress et saignement, dans le coin supérieur gauche. Les huit rectangles restent dans la fenêtre et disjoints à l’apparition.
 - Godot 4.6.3 headless : WEAPON_BALANCE_CHECKS_PASSED. Le scénario sollicite le placement réel avec des positions contrôlées. La superposition en mouvement lors d’un combat complet reste à examiner.
 - Suite : reprendre la finition visuelle du catalogue par famille et les mesures de performance sous charge.
+
+### DONE — Revue des silhouettes de quatre agents sur Convoy Crossing
+
+- native_squad_silhouette_capture.gd produit deux captures Full HD au lancement et au zoom maximal et vérifie les quatre identifiants exacts du scénario fourni.
+- Godot 4.6.3 sur RTX 5070 Ti : NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS. Captures relues dans E:/CyberCity2085-3d-lab/outputs/current-squad-silhouettes, avec handoff.json.
+- Longshot et Oracle se détachent du sol à ces deux zooms. Null reste moins lisible à distance contre les débris. Rook se détache surtout par son vert. Suite : comparer la silhouette de Null sur un second sol et examiner la possibilité d’un contraste local sur son équipement.
+- L’échantillon statique de 120 images mesure 16,61 ms/image en moyenne. La charge active et les autres familles ne sont pas couvertes par ce lot.

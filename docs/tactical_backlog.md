@@ -2675,3 +2675,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Les indications simultanées sur une même unité sont espacées, y compris au bord supérieur gauche dans le scénario de régression. Les groupes denses restent à revoir.
 
 - DONE — Couverture de régression pour huit indications simultanées près du coin supérieur gauche.
+
+- IN_PROGRESS — Revue artistique des agents au zoom tactique. Convoy Crossing capturé pour quatre agents. Contraste de Null sur débris à affiner.
