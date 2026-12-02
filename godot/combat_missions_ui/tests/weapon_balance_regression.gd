@@ -184,6 +184,16 @@ func run() -> void:
 		await create_timer(0.30).timeout
 		assert(missed.size() == 1, "A miss has exactly one audio event in either motion mode")
 	signals.audio_event.disconnect(record_miss)
+	var moving_target = live._unit_tokens.e0
+	var reaction_cell: Vector2i = live.enemy_units[0].position
+	var reaction_position: Vector2 = board.cell_to_world(reaction_cell)
+	moving_target.position = reaction_position - Vector2(70, 24)
+	live._visual_fx.effects.clear()
+	seed(miss_seed)
+	live._attack_enemy(0, "Rifle Burst", 0)
+	assert(not live._visual_fx.effects.is_empty())
+	assert(live._visual_fx.effects.back().to.is_equal_approx(
+		reaction_position - Vector2(0, moving_target._sh * 0.5)))
 	var recon_effects := {"EMP Pulse": "emp", "Sensor Lock": "sensor_lock"}
 	for attack: String in recon_effects:
 		var travel: float = live._visual_attack("p0", "e0", "FIRE", attack)

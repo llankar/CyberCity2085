@@ -995,3 +995,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] TACTICAL-CIVIC-BOLLARDS Verify authored low cover in native Civic Center combat.
 
 - [x] TACTICAL-OVERWATCH-TOOLTIP Show the reaction weapon and effective sight-limited range for the selected agent.
+
+- [x] TACTICAL-OVERWATCH-IMPACT-CELL Keep reaction shot effects aligned with the cell triggering Overwatch.

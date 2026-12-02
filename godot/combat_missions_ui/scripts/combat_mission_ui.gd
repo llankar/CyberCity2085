@@ -1892,7 +1892,10 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 	var akey := "p%d" % attacker_index
 	var feedback_delay := 0.0
 	if _unit_tokens.has(akey) and _unit_tokens.has(ekey):
-		var travel := _visual_attack(akey, ekey, atype, action_name)
+		# Reaction fire resolves at the hostile's current tactical cell even
+		# while its token is still animating the preceding movement.
+		var aim_point: Vector2 = _battlefield.cell_to_world(tpos) if reaction else Vector2.INF
+		var travel := _visual_attack(akey, ekey, atype, action_name, aim_point)
 		if visual_mode and not reaction and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
 			feedback_delay = travel
 	# The weapon report happens when the shot leaves the barrel, independently
