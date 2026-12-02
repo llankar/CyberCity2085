@@ -5233,3 +5233,9 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - encounter_generator.gd déclare pour le VTOL d’arrivée le Gunship du catalogue, déjà utilisé comme illustration 2D. Le châssis exact et ses rotors peuvent être chargés depuis le catalogue de mission, y compris sans modèle générique de véhicule.
 - Convoy Crossing, Godot 4.6.3 à 1080p : NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS, avec contrôle du modèle instancié, de Rotor_Spin et de la désactivation du sprite de corps. GROUND_VEHICLE_ART_PASS et PORTABLE_WRECKS_PASS (20 intacts et 20 épaves).
 - Preuves visuelles dans E:/CyberCity2085-3d-lab/outputs/exterior-arrival-vtol. Les vingt épaves sont vérifiées au chargement, mais leurs placements artistiques en extérieur restent à revoir.
+
+### DONE — Appareils et épaves en contexte extérieur
+
+- Deux scénarios contrôlés en 1080p comparent les paires Gunship et Medevac sur Convoy Crossing, puis Commuter Skimmer et Heavy Bomber sur Ashfield Ruins. Le relevé Ashfield 07 utilise bien l’export partagé 02 indiqué par l’index. Aucun point de placement d’épave aérienne explicite n’a été identifié dans les relevés. Les captures utilisent les positions de départ du scénario, sans modifier la carte.
+- Les barres des appareils utilisent désormais la boîte projetée du châssis comme les véhicules terrestres. Les assertions vérifient les coins projetés et la marge de la barre, ainsi que l’absence d’animation et le contact au sol sur les épaves.
+- Godot 4.6.3 : NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS sur les deux cartes après la correction. Captures avant/après et handoffs dans E:/CyberCity2085-3d-lab/outputs/wrecks-in-context. Le bombardier accidenté est sombre sur les gravats. Suite : revenir aux groupes de silhouettes ennemies et aux matériaux à contraste insuffisant.

@@ -338,8 +338,8 @@ func verify_tracked_move(visual_id: String, output: String, turn_camera: bool) -
 		await RenderingServer.frame_post_draw
 		if token.is_moving() and model.position.distance_to(origin) > 0.01:
 			observed_interpolation = true
-			if visual_id.begins_with("vehicle_terrestrial_"):
-				var bounds: AABB = model.get_meta("ground_vehicle_bounds")
+			if model.has_meta("vehicle_bounds"):
+				var bounds: AABB = model.get_meta("vehicle_bounds")
 				var projected_top := INF
 				for corner in range(8):
 					var point: Vector2 = board._environment_point_to_world(model.to_global(bounds.get_endpoint(corner)))

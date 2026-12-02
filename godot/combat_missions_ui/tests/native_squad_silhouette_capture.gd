@@ -22,11 +22,18 @@ func run() -> void:
 		assert(token.visual_key == expected and field._actor_scenes.get("individual/" + expected) != null)
 		var native_actor: Node3D = field._actor_models.get(key, {}).get("model")
 		assert(is_instance_valid(native_actor) and native_actor.visible and not token.model_body_visible)
+		if expected.begins_with("vehicle_aerial_") and expected.ends_with("_crashed"):
+			assert(not native_actor.has_meta("animation_player"), "Wreck carries an active animation: " + expected)
+			var bounds := AABB()
+			for mesh: MeshInstance3D in native_actor.find_children("*", "MeshInstance3D", true, false):
+				bounds = bounds.merge((native_actor.global_transform.affine_inverse() * mesh.global_transform) * mesh.get_aabb())
+			assert(absf(bounds.position.y) < 0.001 and bounds.size.y > 0.0, "Wreck must rest on the ground: " + expected)
 		if expected.begins_with("vehicle_terrestrial_civil_"):
 			var body := native_actor.get_child(0) as Node3D
 			assert(body.scale.is_equal_approx(Vector3.ONE * 2.2) and body.position.y > 0.0,
 				"Civilian vehicle uses the native scale and its ground offset: " + expected)
-			var bounds: AABB = native_actor.get_meta("ground_vehicle_bounds")
+		if expected.begins_with("vehicle_terrestrial_") or expected.begins_with("vehicle_aerial_"):
+			var bounds: AABB = native_actor.get_meta("vehicle_bounds")
 			var projected_top := INF
 			for corner in range(8):
 				var world: Vector2 = field._environment_point_to_world(native_actor.to_global(bounds.get_endpoint(corner)))

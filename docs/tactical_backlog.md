@@ -2711,3 +2711,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Q/E pendant un trajet applique la rotation à l’arrêt du mouvement. Virage natif du Battle Tank vérifié.
 
 - DONE — Le VTOL d’arrivée extérieur utilise le Gunship exact et son animation de rotors.
+
+- DONE — Barres corrigées sur les appareils 3D. Quatre paires intact/épave chargées sur deux terrains extérieurs de test.
