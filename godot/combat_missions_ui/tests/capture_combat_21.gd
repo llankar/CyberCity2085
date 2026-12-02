@@ -153,7 +153,7 @@ func run() -> void:
 			scene.selected_action="MOVE";scene._sync_display()
 			if polish or art_review: preview_polish_route()
 			if not tracked_move_actor.is_empty() and not tracked_move_checked:
-				await verify_tracked_move(tracked_move_actor)
+				await verify_tracked_move(tracked_move_actor, output)
 				tracked_move_checked = true
 			if "--prop-focus" in args or "--new-prop-focus" in args or "--assembly-focus" in args or "--furniture-focus" in args:
 				var annotations: Array=focus_art.get(name+".png",{}).get("props",[])
@@ -297,7 +297,7 @@ func benchmark_rendered_frames(frame_count: int, active_effects := false) -> Dic
 		"static_memory_bytes":OS.get_static_memory_usage(),
 		"peak_static_memory_bytes":OS.get_static_memory_peak_usage()
 	}
-func verify_tracked_move(visual_id: String) -> void:
+func verify_tracked_move(visual_id: String, output: String) -> void:
 	var board = scene._battlefield
 	assert(board._actor_scenes.get("individual/" + visual_id) != null)
 	var index: int = scene.active_player_index
@@ -328,9 +328,12 @@ func verify_tracked_move(visual_id: String) -> void:
 		await process_frame
 		if token.is_moving() and model.position.distance_to(origin) > 0.01:
 			observed_interpolation = true
-			if airframe != null:
+			if airframe != null and not observed_airframe_move:
 				var animation := model.get_meta("animation_player") as AnimationPlayer
-				observed_airframe_move = observed_airframe_move or animation.current_animation == "Walk"
+				if animation.current_animation == "Walk" and model.position.distance_to(origin) >= 0.5:
+					observed_airframe_move = true
+					await RenderingServer.frame_post_draw
+					assert(root.get_texture().get_image().save_png(output.path_join(visual_id + "-moving.png")) == OK)
 		if not token.is_moving():
 			await process_frame
 			break
