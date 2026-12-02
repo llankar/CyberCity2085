@@ -12,7 +12,8 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2, "Expected bridge handoff and evidence directory")
+	assert(args.size() == 2 or (args.size() == 3 and args[2] == "authored-cover"),
+		"Expected bridge handoff, evidence directory and optional authored-cover mode")
 	root.size = Vector2i(1920, 1080)
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
 	scene.handoff_path = args[0]
@@ -21,6 +22,12 @@ func run() -> void:
 	var board = scene._battlefield
 	assert(board.has_environment_model() and scene.player_units.size() == TRIALS.size())
 	var enemy: Dictionary = scene.enemy_units[0]
+	if args.size() == 3:
+		var passed := await check_low_cover(scene, enemy, args[1], true)
+		if passed:
+			print("NATIVE_AUTHORED_COVER_PASS")
+		quit(0 if passed else 1)
+		return
 	for index in TRIALS.size():
 		var trial: Array = TRIALS[index]
 		var action: String = trial[0]
@@ -120,25 +127,34 @@ func check_spotter(scene, enemy: Dictionary, output: String) -> void:
 	print("STARTER_SPOTTER distance=", distance, " AP=2, damage=", 100 - enemy.hp)
 
 
-func check_low_cover(scene, enemy: Dictionary, output: String) -> bool:
+func check_low_cover(scene, enemy: Dictionary, output: String, authored := false) -> bool:
 	var board = scene._battlefield
 	var sniper: Dictionary = scene.player_units[1]
 	var shooter: Vector2i = sniper.position
 	var target := Vector2i(-1, -1)
 	var cover := Vector2i(-1, -1)
-	for direction: Vector2i in [Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT, Vector2i.UP]:
-		var end := shooter + direction * 5
-		var candidate := end - direction
-		if board.find_path(shooter, end).is_empty() or not board.has_los(shooter, end, []):
-			continue
-		if candidate not in board._blocked and not board.has_low_cover_toward(end, shooter):
-			target = end
-			cover = candidate
-			break
-	assert(target.x >= 0, "Expected an open lane for the controlled cover fixture")
+	if authored:
+		shooter = Vector2i(19, 5)
+		cover = Vector2i(19, 8)
+		target = Vector2i(19, 9)
+		assert(board.cover_nodes.any(func(node: Dictionary): return node.wall_id == "north_bollards" and node.cell == cover))
+		assert(not board.is_wall(shooter) and not board.is_wall(target))
+		assert(board.has_los(shooter, target, []) and board.has_low_cover_toward(target, shooter))
+	else:
+		for direction: Vector2i in [Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT, Vector2i.UP]:
+			var end := shooter + direction * 5
+			var candidate := end - direction
+			if board.find_path(shooter, end).is_empty() or not board.has_los(shooter, end, []):
+				continue
+			if candidate not in board._blocked and not board.has_low_cover_toward(end, shooter):
+				target = end
+				cover = candidate
+				break
+		assert(target.x >= 0, "Expected an open lane for the controlled cover fixture")
+		board._blocked.append(cover)
+	sniper.position = shooter
 	sniper.ap = 4
-	board._blocked.append(cover)
-	enemy.merge({"position": target, "hp": 100}, true)
+	enemy.merge({"position": target, "hp": 100, "max_hp": 100}, true)
 	scene._spawn_all_tokens()
 	scene._update_player_visibility()
 	scene._on_unit_clicked(1, false)

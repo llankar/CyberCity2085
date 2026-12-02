@@ -991,3 +991,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] TACTICAL-STARTER-COVER Compare actual sniper shot outcomes and HUD preview with a matched low-cover fixture.
 
 - [x] TACTICAL-BOUNDARY-COVER Preserve real low obstacles and exclude map boundaries from the cover bonus.
+
+- [x] TACTICAL-CIVIC-BOLLARDS Verify authored low cover in native Civic Center combat.
