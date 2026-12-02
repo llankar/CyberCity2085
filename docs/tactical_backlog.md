@@ -2725,3 +2725,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Repères combinés de précision et de toxine distincts. L’esquive rompt le verrouillage en conservant le repère de zone.
 
 - DONE — Le scénario mixte couvre maintenant aussi la résolution adverse après esquive et distingue le tir ordinaire des menaces évitées.
+
+- DONE — Le Crawler mutant dispose du clip Shoot et le joue dans une phase adverse native.

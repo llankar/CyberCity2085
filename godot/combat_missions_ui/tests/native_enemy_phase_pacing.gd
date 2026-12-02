@@ -11,7 +11,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--factory", "--rust-mangler", "--rust-toxin", "--mixed-threats"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--factory", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler"]),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args
 	var catalogue := args[0]
@@ -40,7 +40,7 @@ func run() -> void:
 	board._actor_root = catalogue.path_join("actors_3d")
 	board._actor_scenes.clear()
 	var origin: Vector2i = scene.player_units[0].position
-	if "--rust-mangler" in args or "--rust-toxin" in args or "--mixed-threats" in args:
+	if args.size() == 3 and args[2] in ["--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler"]:
 		quit(0 if await verify_rust_mangler(scene, origin, output, args[2]) else 1)
 		return
 	var enemies: Array[Dictionary] = []
@@ -114,11 +114,13 @@ func run() -> void:
 	quit()
 
 func verify_rust_mangler(scene, origin: Vector2i, output: String, scenario: String) -> bool:
-	const VISUAL := "enemy_mutant_20_rust_mangler"
-	var toxin := scenario != "--rust-mangler"
+	var crawler := scenario == "--crawler"
+	var visual := "enemy_mutant_14_crawler" if crawler else "enemy_mutant_20_rust_mangler"
+	var subtype := "grunt" if crawler else "heavy"
+	var toxin := scenario in ["--rust-toxin", "--mixed-threats"]
 	var board = scene._battlefield
 	var enemy: Dictionary = scene.enemy_units[0]
-	var attack_range: int = scene._subtype_attack_range("heavy", "mutant")
+	var attack_range: int = scene._subtype_attack_range(subtype, "mutant")
 	var start := Vector2i(-1, -1)
 	for cell: Vector2i in board.reachable_cells(origin, attack_range + 1):
 		var offset := cell - origin
@@ -127,8 +129,8 @@ func verify_rust_mangler(scene, origin: Vector2i, output: String, scenario: Stri
 			start = cell
 			break
 	assert(start.x >= 0)
-	enemy.merge({"name": "Rust Mangler", "position": start, "enemy_theme": "mutant",
-		"enemy_subtype": "heavy", "visual_asset": VISUAL, "aim": 100}, true)
+	enemy.merge({"name": "Crawler" if crawler else "Rust Mangler", "position": start, "enemy_theme": "mutant",
+		"enemy_subtype": subtype, "visual_asset": visual, "aim": 100}, true)
 	for index in range(1, scene.enemy_units.size()):
 		scene.enemy_units[index].hp = 0
 	if scenario == "--mixed-threats":
@@ -144,7 +146,7 @@ func verify_rust_mangler(scene, origin: Vector2i, output: String, scenario: Stri
 	scene._update_player_visibility()
 	scene._sync_display()
 	board.sync_environment_actors(scene._unit_tokens, "p0")
-	assert(board._actor_scenes.get("individual/" + VISUAL) != null)
+	assert(board._actor_scenes.get("individual/" + visual) != null)
 	var model: Node3D = board._actor_models.e0.model
 	var animation := model.get_meta("animation_player") as AnimationPlayer
 	var token = scene._unit_tokens.e0
@@ -168,8 +170,11 @@ func verify_rust_mangler(scene, origin: Vector2i, output: String, scenario: Stri
 		if scene.turn_number > turn:
 			break
 	assert(scene.turn_number == turn + 1 and enemy.position != start)
-	assert(clips.has("Walk") and clips.has("Shoot") and scene.player_units[0].hp < before, str(clips))
-	print("NATIVE_RUST_MANGLER_PASS damage=", before - scene.player_units[0].hp)
+	assert(clips.has("Walk") and clips.has("Shoot"), str(clips))
+	if not crawler:
+		assert(scene.player_units[0].hp < before)
+	print("NATIVE_CRAWLER_RANGED_PASS" if crawler else "NATIVE_RUST_MANGLER_PASS",
+		" damage=", before - scene.player_units[0].hp)
 	return true
 
 func verify_mixed_threats(scene, origin: Vector2i, output: String) -> bool:

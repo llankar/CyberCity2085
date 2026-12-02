@@ -5275,3 +5275,10 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - native_enemy_phase_pacing.gd --mixed-threats poursuit le scénario jusqu’à la fin du second tour adverse. Vérifie le message de perte du verrouillage, la nappe active sur la case quittée et l’absence de dégâts de toxine.
 - Godot 4.6.3, Convoy Crossing, 1080p : NATIVE_MIXED_THREATS_PASS after_evasion_hp=193. Le Phantom évite la toxine et le tir verrouillé, puis subit 7 dégâts du tir ordinaire. Les règles ne changent pas.
 - Preuve : E:/CyberCity2085-3d-lab/outputs/native-mixed-threats/resolved. Suite : cadrer les critères restants du catalogue et sélectionner un lot d’actions encore non vérifiées plutôt que prolonger ce scénario.
+
+### DONE — Animation de tir du Crawler mutant
+
+- La comparaison des modèles du groupe mutant avec leurs actions a identifié enemy_mutant_14_crawler, sélectionné comme grunt à distance, sans clip Shoot. Les mutants animaux restent des unités de mêlée.
+- Ajout d’un mouvement de préparation et de recul de tête, avec les quatre appuis dans la pose de repos. Le buffer original et les cinq clips précédents sont conservés. Le GLB actif sur E: est vérifié par SHA-256 et la version précédente est sauvegardée.
+- native_enemy_phase_pacing.gd --crawler : NATIVE_CRAWLER_RANGED_PASS avec le candidat puis le GLB actif sur Convoy Crossing, Godot 4.6.3, 1080p. L’IA avance et déclenche Walk puis Shoot. Le tir manque sa cible dans ce scénario. Captures et script dans E:/CyberCity2085-3d-lab/outputs/mutant-crawler-ranged.
+- Suite : chercher les autres écarts entre les actions effectives et les animations disponibles, en tenant compte des rôles et des modèles décoratifs.
