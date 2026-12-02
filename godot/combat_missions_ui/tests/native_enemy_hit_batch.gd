@@ -93,6 +93,14 @@ func check_finishing_shot(combat, target_cell: Vector2i, output: String) -> void
 	var animation := actor.get_meta("animation_player") as AnimationPlayer
 	combat._camera.position = token.position
 	combat._camera.force_update_scroll()
+	var result_path := output.path_join("confirmed.json")
+	var prepared_path := output.path_join("prepared.json")
+	var snapshot_path := output.path_join("snapshot.json")
+	combat.handoff["session"] = {
+		"session_id": "native-final-shot", "mission_id": "final-shot",
+		"result_path": result_path, "prepared_path": prepared_path,
+		"snapshot_path": snapshot_path,
+	}
 	seed(1)
 	combat._on_unit_clicked(0, true)
 	assert(enemy.hp == 0 and combat.player_units[1].ap == 2)
@@ -103,10 +111,21 @@ func check_finishing_shot(combat, target_cell: Vector2i, output: String) -> void
 		await RenderingServer.frame_post_draw
 		if combat.battle_ended:
 			break
+		assert(not FileAccess.file_exists(prepared_path) and not FileAccess.file_exists(result_path))
+		assert(not FileAccess.file_exists(snapshot_path))
 		if animation.current_animation == "Death":
 			assert(token.displayed_hp() == 0 and actor.visible and not combat._results.visible)
 			if not saw_impact:
 				assert(root.get_texture().get_image().save_png(output.path_join("death-before-victory.png")) == OK)
 				saw_impact = true
 	assert(saw_impact and combat.battle_ended and combat._results.visible)
+	assert(not FileAccess.file_exists(snapshot_path) and not FileAccess.file_exists(result_path))
+	var prepared: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(prepared_path))
+	assert(prepared.phase == "prepared" and prepared.outcome == "victory")
+	combat._results._on_extract()
+	var confirmed: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(result_path))
+	prepared.phase = "confirmed"
+	prepared.erase("music_playback")
+	confirmed.erase("music_playback")
+	assert(prepared == confirmed and confirmed.session_id == "native-final-shot")
 	print("NATIVE_FINAL_PLAYER_SHOT_PASS")
