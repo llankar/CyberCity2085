@@ -2737,3 +2737,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — L’origine visuelle du tir 3D suit le pion courant. Régression native du drone de soutien réussie.
 
 - DONE - Le calcul de la bouche du canon ne met a jour que le tireur. Regressions natives Support Drone et Holo PSI reussies.
+
+- DONE — Temps de trame mesurés pendant des tours adverses natifs sur Convoy Crossing et Factory Floor. La scène intérieure reste au-delà du budget de 16,67 ms au p95.

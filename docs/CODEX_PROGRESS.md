@@ -5312,3 +5312,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le calcul de la bouche du canon synchronise uniquement le tireur. La boucle normale reste responsable des autres acteurs, des barres de vie et de la decoupe du decor.
 - Godot 4.6.3 sur Server Room avec le catalogue actif : regressions Support Drone et Holo PSI reussies. Le test du drone determine une origine valide avant la mise a jour globale et verifie que le second pion ne charge pas de modele lors de cet appel. Journal : E:/CyberCity2085-3d-lab/outputs/muzzle-isolated-sync.log.
 - Suite : mesurer les temps de trame en conditions de rendu et poursuivre la finition artistique des accessoires.
+
+### DONE — Mesure des phases adverses avec la synchronisation ciblée
+
+- Godot 4.6.3, OpenGL Compatibility, RTX 5070 Ti, 1920 × 1080. Trois tours adverses à trois ennemis par carte, avec modèles natifs du catalogue actif. NATIVE_ENEMY_PHASE_PACING_PASS sur Convoy Crossing et Factory Floor, avec la même progression de PV du Phantom (200 → 180 → 160 → 140).
+- Temps par tour et p95 des trames : 834–910 ms et 15,66–16,07 ms sur Convoy Crossing, 842–923 ms et 18,49–19,25 ms sur Factory Floor. Pics jusqu’à 38,69 ms. Cet échantillon de l’état courant ne mesure pas un gain avant/après.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/shooter-sync-native. Suite : isoler le surcoût de Factory Floor avec le même scénario et poursuivre la revue artistique.
