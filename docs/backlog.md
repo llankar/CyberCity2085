@@ -1027,3 +1027,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-PORTABLE-OPTIMIZED-MAPS Preserve the six qualified compact GLBs in portable staging while allowing rebuilt sources to supersede them.
 
 - [x] 3D-NATIVE-SALVO-MOTION-VARIANTS Exercise native robot area-attack feedback under normal and reduced motion.
+
+- [x] 3D-SALVO-FLIGHT-DISTANCE Give longer native missile trajectories more screen time while keeping impact effects synchronized.

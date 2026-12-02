@@ -11,9 +11,10 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] == "--reduced-motion"),
-		"Expected catalogue, evidence directory and optional --reduced-motion")
-	var reduced_motion := args.size() == 3
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--long-range"]),
+		"Expected catalogue, evidence directory and optional --reduced-motion or --long-range")
+	var reduced_motion := "--reduced-motion" in args
+	var long_range := "--long-range" in args
 	var catalogue := args[0]
 	var output := args[1]
 	root.size = Vector2i(1920, 1080)
@@ -41,10 +42,16 @@ func run() -> void:
 	var origin: Vector2i = scene.player_units[0].position
 	var enemies: Array[Dictionary] = []
 	var roles := ACTORS.keys()
-	for cell: Vector2i in board.reachable_cells(origin, 6):
+	var search: Array = board.reachable_cells(origin, 24 if long_range else 6)
+	for cell: Vector2i in search:
 		var distance := absi(cell.x - origin.x) + absi(cell.y - origin.y)
-		if distance < 2 or distance > 4 or not board.has_los(origin, cell, []):
+		var valid_distance := distance >= 11 and distance <= 15 if long_range else distance >= 2 and distance <= 4
+		if not valid_distance or not board.has_los(origin, cell, []):
 			continue
+		if long_range and not enemies.is_empty():
+			var first: Vector2i = enemies[0].position
+			if absi(first.x - cell.x) + absi(first.y - cell.y) > 2:
+				continue
 		var role: String = roles[enemies.size()]
 		var unit: Dictionary = scene.enemy_units[0].duplicate(true)
 		unit.merge({"position": cell, "enemy_subtype": role, "enemy_theme": "", "visual_asset": ACTORS[role]}, true)
@@ -62,12 +69,17 @@ func run() -> void:
 	for index in roles.size():
 		assert(board._actor_scenes.get("individual/" + ACTORS[roles[index]]) != null)
 	var target := Vector2i(-1, -1)
-	for cell: Vector2i in board.reachable_cells(origin, 6):
+	for cell: Vector2i in search:
+		if long_range and absi(cell.x - origin.x) + absi(cell.y - origin.y) < 10:
+			continue
 		if scene._player_visible_cells.has(cell) and enemies.all(func(unit: Dictionary):
 			return absi(cell.x - unit.position.x) + absi(cell.y - unit.position.y) <= 2):
 			target = cell
 			break
 	assert(target.x >= 0)
+	if long_range:
+		scene._camera.position = (board.cell_to_world(origin) + board.cell_to_world(target)) * 0.5
+		scene._camera.force_update_scroll()
 	var hp_before: Array = enemies.map(func(unit: Dictionary): return unit.hp)
 	var ap_before: int = scene.player_units[0].ap
 	scene.selected_action = "Missile Salvo"
@@ -80,17 +92,24 @@ func run() -> void:
 		var token = scene._unit_tokens["e%d" % index]
 		assert(not is_instance_valid(token._feedback_label))
 		assert(token._pending_hits == (1 if reduced_motion else 0))
+	var flight_time := 0.0
+	for effect: Dictionary in scene._visual_fx.effects:
+		if effect.kind == "salvo_rocket":
+			flight_time = effect.life
+	assert(flight_time >= 0.35 if long_range else is_equal_approx(flight_time, 0.0 if reduced_motion else 0.24))
+	var launcher: Node3D = board._actor_models.p0.model
+	var player: AnimationPlayer = launcher.get_meta("animation_player")
 	if not reduced_motion:
-		await create_timer(0.10).timeout
+		await create_timer(flight_time * 0.5).timeout
 		await RenderingServer.frame_post_draw
+		assert(player.current_animation == "Shoot")
 		assert(root.get_texture().get_image().save_png(output.path_join("flight.png")) == OK)
-		await create_timer(0.18).timeout
+		await create_timer(flight_time * 0.5 + 0.04).timeout
 	await process_frame
 	await process_frame
 	await RenderingServer.frame_post_draw
-	var launcher: Node3D = board._actor_models.p0.model
-	var player: AnimationPlayer = launcher.get_meta("animation_player")
-	assert(player.current_animation == "Shoot")
+	if reduced_motion:
+		assert(player.current_animation == "Shoot")
 	assert(board._actor_scenes.get("individual/robot_combat") != null)
 	var bounds: Array[Rect2] = []
 	for i in enemies.size():
@@ -102,6 +121,6 @@ func run() -> void:
 		bounds.append(rect)
 	assert(scene.player_units[0].ap == ap_before - scene._action_ap_cost("Missile Salvo"))
 	assert(root.get_texture().get_image().save_png(output.path_join("salvo.png")) == OK)
-	print("NATIVE_ROBOT_SALVO_PASS ", bounds)
+	print("NATIVE_ROBOT_SALVO_PASS flight=", flight_time, " ", bounds)
 	quit()
 

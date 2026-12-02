@@ -21,14 +21,15 @@ func _ready() -> void:
 	_glow = LIGHTING.glow_texture()
 	set_process(false)
 
-func burst(kind: String, origin: Vector2, target: Vector2, delay: float = 0.0) -> void:
+func burst(kind: String, origin: Vector2, target: Vector2, delay: float = 0.0,
+		flight_time: float = BALLISTIC_TRAVEL_TIME) -> void:
 	if effects.size() >= LIMIT: effects.pop_front()
 	var life := 0.65
 	if kind == "smoke": life = 2.4
 	elif kind in ["psi","heal","explosion"]: life = 1.15
 	elif kind == "plasma": life = 0.85
 	elif kind == "throw": life = THROW_FLIGHT_TIME
-	elif kind == "salvo_rocket": life = BALLISTIC_TRAVEL_TIME
+	elif kind == "salvo_rocket": life = flight_time
 	effects.append({"kind":kind,"from":origin,"to":target,"age":-delay,"life":life})
 	if kind == "explosion" and quality > 0: burst("smoke",target,target,delay)
 	if kind == "throw": burst("impact", target, target, delay + THROW_FLIGHT_TIME)

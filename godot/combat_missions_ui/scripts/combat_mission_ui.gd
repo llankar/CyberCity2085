@@ -1710,8 +1710,9 @@ func _apply_missile_salvo(center_cell: Vector2i) -> void:
 				launcher.play_action("fire", target_position)
 				if not lethal_hit and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
 					var launch_position: Vector2 = launcher.position - Vector2(0, launcher._sh * 0.55)
-					_visual_fx.burst("salvo_rocket", launch_position, target_position)
-					impact_delay = VisualFX.BALLISTIC_TRAVEL_TIME
+					# Give longer trajectories time to read without affecting tactical resolution.
+					impact_delay = clampf(distance * 0.035, VisualFX.BALLISTIC_TRAVEL_TIME, 0.55)
+					_visual_fx.burst("salvo_rocket", launch_position, target_position, 0.0, impact_delay)
 		_visual_fx.burst("explosion", Vector2.ZERO, target_position, impact_delay)
 	for key: String in surviving_hits:
 		_present_player_attack_result(key, surviving_hits[key], true, false, impact_delay)
