@@ -5350,3 +5350,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le projectile déclenche l’effet d’explosion et le son existant à l’arrivée. Le son de pistolet du grunt ne joue plus pour ce lancer. En mouvement réduit, l’effet se déclenche immédiatement. Aucun dégât de zone ajouté.
 - Godot 4.6.3, Convoy Crossing, RTX 5070 Ti, 1080p : NATIVE_EXPLOSIVE_THROWER_PASS. L’IA avance, joue Shoot, et le test relève le projectile en vol sans son d’explosion, puis un seul son à l’impact. Le lancer manque et le Phantom conserve ses 200 PV. Fog of War passe. Le mouvement réduit n’a pas été vérifié sur ce modèle.
 - Capture et journal : E:/CyberCity2085-3d-lab/outputs/thrower-impact-sync. Suite : détacher l’accessoire encore fusionné à la main et comparer le mouvement de libération.
+
+### IN_PROGRESS — Accessoire de l’Explosive Thrower
+
+- Inspection Blender du GLB actif, avec soudure des doublons de position uniquement en mémoire. Le corps et l’accessoire forment une composante de 9 997 sommets. La seule autre composante est un triangle éloigné de la main. Le projectile ne peut pas être extrait par séparation des pièces libres. Le GLB actif reste intact.
+- Godot 4.6.3, Convoy Crossing, 1080p : NATIVE_EXPLOSIVE_THROWER_PASS en mouvement réduit. Explosion immédiate, un seul événement sonore, aucune traînée, tir manqué. Le scénario attend la capture de l’explosion même si le tour est déjà rendu au joueur.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/thrower-impact-sync (mesh-components.json et reduced). Suite : détourer l’accessoire par sélection de faces et reconstruire la prise de main si nécessaire, puis comparer les silhouettes au lâcher.

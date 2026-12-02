@@ -2751,3 +2751,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — Rusted Trainyard : variante vérifiée visuellement, gain en temps de trame non établi.
 
 - DONE — Explosive Thrower : l’effet et le son d’explosion coïncident avec l’arrivée du projectile. Tour adverse natif et brouillard vérifiés.
+
+- DONE — Explosive Thrower vérifié en mouvement réduit.
+- IN_PROGRESS — Projectile soudé au maillage de la main. Détourage par faces requis pour remplacer la séparation par composantes.

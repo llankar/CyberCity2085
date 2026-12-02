@@ -11,9 +11,9 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--factory", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--factory", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced"]),
 		"Expected catalogue, evidence directory and optional scenario")
-	var reduced_motion := "--reduced-motion" in args
+	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args
 	var catalogue := args[0]
 	var output := args[1]
 	root.size = Vector2i(1920, 1080)
@@ -43,7 +43,7 @@ func run() -> void:
 	board._actor_root = catalogue.path_join("actors_3d")
 	board._actor_scenes.clear()
 	var origin: Vector2i = scene.player_units[0].position
-	if args.size() == 3 and args[2] in ["--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower"]:
+	if args.size() == 3 and args[2] in ["--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced"]:
 		quit(0 if await verify_rust_mangler(scene, origin, output, args[2]) else 1)
 		return
 	var enemies: Array[Dictionary] = []
@@ -133,7 +133,8 @@ func run() -> void:
 
 func verify_rust_mangler(scene, origin: Vector2i, output: String, scenario: String) -> bool:
 	var crawler := scenario == "--crawler"
-	var thrower := scenario == "--thrower"
+	var thrower := scenario in ["--thrower", "--thrower-reduced"]
+	var reduced_throw := scenario == "--thrower-reduced"
 	var visual := "enemy_mutant_14_crawler" if crawler else "enemy_mutant_20_rust_mangler"
 	if thrower:
 		visual = "enemy_raider_12_explosive_thrower"
@@ -187,7 +188,7 @@ func verify_rust_mangler(scene, origin: Vector2i, output: String, scenario: Stri
 	scene.get_node("/root/CombatSignals").audio_event.connect(audio_listener)
 	var in_flight := false
 	var explosion_captured := false
-	seed(1)
+	seed(2 if reduced_throw else 1)
 	scene._end_player_turn()
 	for frame in range(240):
 		await RenderingServer.frame_post_draw
@@ -203,15 +204,15 @@ func verify_rust_mangler(scene, origin: Vector2i, output: String, scenario: Stri
 		if clip in ["Walk", "Shoot"] and not clips.has(clip):
 			clips[clip] = true
 			assert(root.get_texture().get_image().save_png(output.path_join(clip.to_lower() + ".png")) == OK)
-		if scene.turn_number > turn:
+		if scene.turn_number > turn and (not reduced_throw or explosion_captured):
 			break
 	assert(scene.turn_number == turn + 1 and enemy.position != start)
-	assert(clips.has("Walk") and clips.has("Shoot"), str(clips))
+	assert((reduced_throw or clips.has("Walk")) and clips.has("Shoot"), str(clips))
 	scene.get_node("/root/CombatSignals").audio_event.disconnect(audio_listener)
 	if thrower:
-		assert(in_flight and explosion_captured and audio_events.count("explosion_small") == 1 and "fire_pistol" not in audio_events,
+		assert(in_flight == not reduced_throw and explosion_captured and audio_events.count("explosion_small") == 1 and "fire_pistol" not in audio_events,
 			str(audio_events))
-		print("NATIVE_EXPLOSIVE_THROWER_PASS damage=", before - scene.player_units[0].hp)
+		print("NATIVE_EXPLOSIVE_THROWER_PASS reduced_motion=", reduced_throw, " damage=", before - scene.player_units[0].hp)
 		return true
 	if not crawler:
 		assert(scene.player_units[0].hp < before)
