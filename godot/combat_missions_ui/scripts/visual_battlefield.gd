@@ -469,12 +469,31 @@ func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 				actor.set_meta("walk_phase", 0.0)
 	if not _actor_models.is_empty():
 		_environment_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	_layout_native_health_bars()
 	var active: Node3D = _actor_models.get(active_key, {}).get("model")
 	var support_drone := active != null and active.has_meta("support_drone_cutaway")
 	var focus_height := 0.28 if support_drone else 0.65
 	_update_environment_cutaway(
 		active.position + Vector3.UP * focus_height if active != null and active.visible else Vector3.INF,
 		0.38 if support_drone else 0.0)
+
+
+func _layout_native_health_bars() -> void:
+	var occupied: Array[Rect2] = []
+	for entry: Dictionary in _actor_models.values():
+		var token = entry.token
+		token.native_health_lift = 0.0
+		if not token.visible or token.unit_id >= 1000 or int(token.unit_data.get("hp", 0)) <= 0:
+			continue
+		var screen_rect: Rect2 = token.get_global_transform_with_canvas() * token._health_bar_rect(false)
+		var lift := 0.0
+		for attempt in 4:
+			if not occupied.any(func(other: Rect2): return other.intersects(screen_rect)):
+				break
+			lift += screen_rect.size.y + 2.0
+			screen_rect.position.y -= screen_rect.size.y + 2.0
+		token.native_health_lift = lift
+		occupied.append(screen_rect)
 
 
 func _register_environment_occluders(scene: Node3D) -> void:

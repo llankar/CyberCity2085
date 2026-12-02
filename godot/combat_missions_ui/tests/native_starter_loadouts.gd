@@ -28,6 +28,7 @@ func run() -> void:
 			print("NATIVE_AUTHORED_COVER_PASS")
 		quit(0 if passed else 1)
 		return
+	check_health_bar_overlap(scene)
 	for index in TRIALS.size():
 		var trial: Array = TRIALS[index]
 		var action: String = trial[0]
@@ -104,6 +105,25 @@ func has_mipmapped_albedo(model: Node3D) -> bool:
 				return false
 			found = true
 	return found
+
+
+func check_health_bar_overlap(scene) -> void:
+	var board = scene._battlefield
+	board.sync_environment_actors(scene._unit_tokens, "p0")
+	var first = scene._unit_tokens.p0
+	var second = scene._unit_tokens.p1
+	var saved: Vector2 = second.position
+	second.position = first.position
+	second.native_health_top = first.native_health_top
+	var first_base: Rect2 = first.get_global_transform_with_canvas() * first._health_bar_rect(false)
+	var second_base: Rect2 = second.get_global_transform_with_canvas() * second._health_bar_rect(false)
+	assert(first_base.intersects(second_base))
+	board._layout_native_health_bars()
+	var first_bar: Rect2 = first.get_global_transform_with_canvas() * first._health_bar_rect()
+	var second_bar: Rect2 = second.get_global_transform_with_canvas() * second._health_bar_rect()
+	assert(not first_bar.intersects(second_bar))
+	second.position = saved
+	board.sync_environment_actors(scene._unit_tokens, "p0")
 
 
 func check_spotter(scene, enemy: Dictionary, output: String) -> void:

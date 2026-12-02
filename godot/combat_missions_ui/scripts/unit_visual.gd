@@ -14,6 +14,7 @@ var terrain_scale := 1.0
 var visual_quality := 2
 var model_body_visible := true
 var native_health_top := 0.0
+var native_health_lift := 0.0
 var model_action := "idle"
 var model_action_direction := Vector2.ZERO
 var model_action_sequence := 0
@@ -454,11 +455,13 @@ func _screen_pixel() -> Vector2:
 func _visible_body_rect() -> Rect2:
 	return Rect2(_art_rect.position+_active_bounds_uv.position*_art_rect.size,_active_bounds_uv.size*_art_rect.size)
 
-func _health_bar_rect() -> Rect2:
+func _health_bar_rect(include_lift := true) -> Rect2:
 	var pixel := _screen_pixel()
 	var body := _visible_body_rect()
 	var width := clampf(body.size.y/pixel.y*1.05,48,108)*pixel.x
 	var top := body.position.y if model_body_visible else minf(body.position.y, native_health_top)
+	if include_lift and not model_body_visible:
+		top -= native_health_lift * pixel.y
 	return Rect2(Vector2(body.get_center().x-width*0.5,top-14*pixel.y),Vector2(width,6*pixel.y))
 
 func _health_segment_fills() -> Array[float]:
