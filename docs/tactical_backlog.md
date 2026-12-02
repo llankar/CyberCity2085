@@ -2697,3 +2697,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Réduction du viewport de départ évaluée puis écartée. Tester indépendamment les ombres et le MSAA.
 
 - DONE — Ombres et MSAA comparés séparément. Les réglages actuels sont conservés après les essais à douze ennemis.
+
+- DONE — Cadence des indicateurs 2D optimisée. Le p95 baisse sur les deux répétitions de Convoy Crossing, avec résolution et résultats tactiques identiques.

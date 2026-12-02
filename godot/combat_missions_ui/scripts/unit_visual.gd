@@ -115,6 +115,7 @@ func sync_defend_pose(defending: bool) -> void:
 		play_action("idle")
 
 func _process(delta: float) -> void:
+	var previous_time := _elapsed
 	_elapsed += delta
 	_pulse = sin(_elapsed * 3.0) * 0.5 + 0.5
 	if model_body_visible and not manifest.is_empty() and atlas != null:
@@ -127,7 +128,9 @@ func _process(delta: float) -> void:
 				var tick := int(frame_time * float(anim.get("fps", 8)))
 				frame_index = tick % maxi(1, frames.size()) if bool(anim.get("loop", false)) else mini(tick, frames.size()-1)
 				if tick >= frames.size() and not bool(anim.get("loop", false)) and not _death: play_action("idle")
-	queue_redraw()
+	# Native meshes animate independently of their 2D tactical indicators.
+	if model_body_visible or is_active or is_targeted or int(previous_time * 30.0) != int(_elapsed * 30.0):
+		queue_redraw()
 
 func set_active(active: bool) -> void:
 	is_active = active

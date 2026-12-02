@@ -5190,3 +5190,10 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - Six séries de trois phases à douze ennemis sur Convoy Crossing, en 1080p, RTX 5070 Ti et Godot 4.6.3 Compatibility. Avec le même viewport de 5120 × 3584, p95 par phase de 19,28 à 21,92 ms en référence, de 18,42 à 20,97 ms sans ombres, et de 19,39 à 23,80 ms sans MSAA.
 - Tous les marqueurs CROWDED_ZOOM_PROFILE_PASS sont présents. Les pertes de PV et les positions sont identiques. Les intervalles se chevauchent et ces essais ne démontrent pas un gain fiable. Les captures montrent des ombres utiles au détachement des châssis. Réglages de production restaurés.
 - Journaux et comparaison : E:/CyberCity2085-3d-lab/outputs/crowded-combat-shadows. Suite : mesurer le coût de la présentation des unités et du HUD avec les réglages actuels, puis concentrer les retouches sur les cas visibles.
+
+### DONE — Cadence des indicateurs 2D des unités 3D
+
+- unit_visual.gd rafraîchit les indicateurs des unités 3D inactives et non ciblées à 30 Hz. Les animations du modèle, les sprites 2D et les indicateurs des unités actives ou ciblées conservent leur cadence.
+- Deux essais à douze ennemis, Convoy Crossing, 1080p, même échantillonnage et mêmes ombres : p95 par phase de 17,34 à 18,45 ms contre 19,28 à 21,92 ms dans les deux séries de référence. Les six phases gardent le même ordre de positions et les mêmes PV. La durée totale des tours reste dans la plage précédente.
+- Weapon Balance passe. Le test natif à trois ennemis vérifie la synchronisation des PV affichés avec l’impact (180, 160, 140 PV). Sur un changement hors action ciblée, le prochain rafraîchissement périodique peut prendre jusqu’à environ 33 ms. Mesure sur un GPU et une carte.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/native-overlay-cadence. Suite : échantillonner une scène intérieure et revenir à la revue artistique des familles restantes.
