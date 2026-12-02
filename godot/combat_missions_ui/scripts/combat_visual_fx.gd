@@ -28,6 +28,7 @@ func burst(kind: String, origin: Vector2, target: Vector2, delay: float = 0.0) -
 	elif kind in ["psi","heal","explosion"]: life = 1.15
 	elif kind == "plasma": life = 0.85
 	elif kind == "throw": life = THROW_FLIGHT_TIME
+	elif kind == "salvo_rocket": life = BALLISTIC_TRAVEL_TIME
 	effects.append({"kind":kind,"from":origin,"to":target,"age":-delay,"life":life})
 	if kind == "explosion" and quality > 0: burst("smoke",target,target,delay)
 	if kind == "throw": burst("impact", target, target, delay + THROW_FLIGHT_TIME)
@@ -57,7 +58,7 @@ func _draw() -> void:
 		elif kind == "sensor_lock": col = Color(0.95,0.36,0.85,1-t)
 		elif kind == "rail": col = Color(0.52,0.88,1.0,1-t)
 		elif kind == "flame": col = Color(1.0,0.43,0.12,1-t)
-		if quality > 0 and kind not in ["smoke", "throw"]:
+		if quality > 0 and kind not in ["smoke", "throw", "salvo_rocket"]:
 			_draw_flash(a,b,kind,age,t,col,px)
 		if kind == "smoke":
 			for i in range(5):
@@ -67,6 +68,8 @@ func _draw() -> void:
 			var tip := a.lerp(b, t) - Vector2(0, sin(t * PI) * 55 * px)
 			draw_circle(tip, 4.0 * px, Color(0.55, 1.0, 0.25))
 			draw_circle(tip, 2.0 * px, Color(1.0, 0.75, 0.3))
+		elif kind == "salvo_rocket":
+			_draw_rocket(a, b, t, age, px)
 		elif kind in BALLISTIC_KINDS:
 			var travel := clampf(age/BALLISTIC_TRAVEL_TIME,0,1)
 			var tip := a.lerp(b,travel)
@@ -134,7 +137,7 @@ func _draw() -> void:
 			draw_arc(b,(5+32*t)*px,0,TAU,32,col,3*px,true)
 		else:
 			draw_arc(b,(5+32*t)*px,0,TAU,32,col,3*px,true)
-		if quality > 0 and kind not in ["fire","plasma","smoke","throw","rocket","flame","rail"]:
+		if quality > 0 and kind not in ["fire","plasma","smoke","throw","rocket","flame","rail","salvo_rocket"]:
 			var count := 18 if quality == 2 else 8
 			for i in range(count):
 				var angle := float(i)*2.39996

@@ -958,3 +958,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - [x] 3D-POWER-ARMOR-SERVO-PUNCH Verify both powered suits play native melee and distinguish the contact effect from a blade swing.
 - [ ] 3D-SUPPORT-ACTIONS Review the remaining support-action animation and impact timing at tactical zoom.
+
+- [x] 3D-ROBOT-SALVO-FLIGHT Add missile travel and synchronize surviving target reactions on nonlethal salvos.
