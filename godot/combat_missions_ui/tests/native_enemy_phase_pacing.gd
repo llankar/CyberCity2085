@@ -11,7 +11,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--factory"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--factory", "--rust-mangler"]),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args
 	var catalogue := args[0]
@@ -40,6 +40,9 @@ func run() -> void:
 	board._actor_root = catalogue.path_join("actors_3d")
 	board._actor_scenes.clear()
 	var origin: Vector2i = scene.player_units[0].position
+	if "--rust-mangler" in args:
+		quit(0 if await verify_rust_mangler(scene, origin, output) else 1)
+		return
 	var enemies: Array[Dictionary] = []
 	var roles := ACTORS.keys()
 	for cell: Vector2i in board.reachable_cells(origin, 6):
@@ -109,6 +112,50 @@ func run() -> void:
 			" max_frame_ms=", frames.back(), " HP=", scene.player_units[0].hp)
 	print("NATIVE_ENEMY_PHASE_PACING_PASS ", map_id)
 	quit()
+
+func verify_rust_mangler(scene, origin: Vector2i, output: String) -> bool:
+	const VISUAL := "enemy_mutant_20_rust_mangler"
+	var board = scene._battlefield
+	var enemy: Dictionary = scene.enemy_units[0]
+	var attack_range: int = scene._subtype_attack_range("heavy", "mutant")
+	var start := Vector2i(-1, -1)
+	for cell: Vector2i in board.reachable_cells(origin, attack_range + 1):
+		var offset := cell - origin
+		if absi(offset.x) + absi(offset.y) == attack_range + 1 and board.has_los(origin, cell, []):
+			start = cell
+			break
+	assert(start.x >= 0)
+	enemy.merge({"name": "Rust Mangler", "position": start, "enemy_theme": "mutant",
+		"enemy_subtype": "heavy", "visual_asset": VISUAL, "aim": 100}, true)
+	for index in range(1, scene.enemy_units.size()):
+		scene.enemy_units[index].hp = 0
+	scene._spawn_all_tokens()
+	scene._update_player_visibility()
+	scene._sync_display()
+	board.sync_environment_actors(scene._unit_tokens, "p0")
+	assert(board._actor_scenes.get("individual/" + VISUAL) != null)
+	var model: Node3D = board._actor_models.e0.model
+	var animation := model.get_meta("animation_player") as AnimationPlayer
+	var token = scene._unit_tokens.e0
+	scene._camera.position = token.position
+	scene._camera.force_update_scroll()
+	var before: int = scene.player_units[0].hp
+	var turn: int = scene.turn_number
+	var clips := {}
+	seed(1)
+	scene._end_player_turn()
+	for frame in range(240):
+		await RenderingServer.frame_post_draw
+		var clip := animation.current_animation
+		if clip in ["Walk", "Shoot"] and not clips.has(clip):
+			clips[clip] = true
+			assert(root.get_texture().get_image().save_png(output.path_join(clip.to_lower() + ".png")) == OK)
+		if scene.turn_number > turn:
+			break
+	assert(scene.turn_number == turn + 1 and enemy.position != start)
+	assert(clips.has("Walk") and clips.has("Shoot") and scene.player_units[0].hp < before, str(clips))
+	print("NATIVE_RUST_MANGLER_PASS damage=", before - scene.player_units[0].hp)
+	return true
 
 
 func verify_move_first(scene, output: String) -> void:

@@ -5245,3 +5245,9 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - Quatre essais Godot 4.6.3 à 1080p comparent huit modèles exacts sur Convoy Crossing et Server Room, au zoom initial et maximal. Les modèles sont placés sur des jetons contrôlés. Les scénarios ne démontrent pas le comportement de leur IA.
 - Le Rust Mangler se confondait avec les gravats clairs. Une teinte rouille plus profonde et une rugosité légèrement réduite améliorent sa séparation dans la comparaison. Les fichiers candidats passent sur les deux cartes. Le GLB a été promu dans le catalogue actif sur E:, avec sauvegarde et vérification que son buffer de texture, géométrie et animation est identique.
 - Captures, script et SHA-256 : E:/CyberCity2085-3d-lab/outputs/enemy-silhouette-families. Suite : vérifier le Rust Mangler comme véritable ennemi en mouvement et continuer les autres familles.
+
+### DONE — Rust Mangler piloté par le tour adverse
+
+- native_enemy_phase_pacing.gd --rust-mangler place le modèle exact du catalogue actif à une case au-delà de sa portée avec ligne de vue, puis déclenche le tour adverse par le chemin normal. La position de départ et la visée sont contrôlées.
+- Godot 4.6.3, Convoy Crossing, 1080p : NATIVE_RUST_MANGLER_PASS damage=9. L’IA a avancé et tiré, déclenchant Walk et Shoot, puis la phase joueur a repris. Les captures montrent la teinte rouille au zoom de départ. Elles ne couvrent pas le cycle de toxine.
+- Captures et handoff : E:/CyberCity2085-3d-lab/outputs/rust-mangler-native-enemy. Suite : examiner la lisibilité des menaces de zone pendant la phase ennemie.
