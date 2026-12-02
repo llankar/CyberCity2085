@@ -2691,3 +2691,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — Clip MissileSalvo candidat et sélection native vérifiés. Comparer les poses en plan dégagé avant de promouvoir le GLB.
 
 - DONE — MissileSalvo actif sur le Combat Robot local après comparaison native à longue distance. Le cas mouvement réduit passe également.
+
+- IN_PROGRESS — À douze ennemis, p95 supérieur à 16,67 ms aux deux zooms sur Convoy Crossing en qualité haute. Évaluer le budget du viewport 3D avec comparaison visuelle.

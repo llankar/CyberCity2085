@@ -5171,3 +5171,10 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - native_robot_salvo.gd capture aussi le lanceur au zoom maximal pendant le vol, puis rétablit le cadrage d’ensemble. Godot 4.6.3 à 1080p : NATIVE_ROBOT_SALVO_PASS avec Shoot et MissileSalvo à distance longue, pour 2 PA, trois cibles et 0,35 s de vol.
 - La comparaison dégagée montre un recul distinct mais discret des bras et du buste. Le GLB a été promu dans le catalogue actif sur E:, avec sauvegarde de la version précédente et SHA-256 vérifié. Le modèle actif passe également le cas réduit, sans vol différé.
 - Preuve : E:/CyberCity2085-3d-lab/outputs/combat-robot-salvo-pose, dont salvo-close-comparison.png et promotion-sha256.txt. Le mouvement est échantillonné sur une salve, sans revue cinématique complète. Suite : revenir à la couverture des autres châssis et aux performances sous charge.
+
+### DONE — Profil de douze ennemis aux deux zooms tactiques
+
+- Godot 4.6.3, Compatibility, RTX 5070 Ti, Convoy Crossing en 1080p et qualité haute. Quatre essais alternés, trois phases adverses chacun. Les quatre ont émis CROWDED_ZOOM_PROFILE_PASS, avec les mêmes positions et les mêmes PV (1938, 1876, 1834).
+- Zoom initial : p95 par phase 19,26–20,35 ms. Zoom maximal : 19,57–21,26 ms. Les plages se chevauchent et dépassent le budget de 16,67 ms à 60 images/s. Le viewport 3D est à 5120 × 3584 dans les deux cas, ce qui donne une piste de comparaison contrôlée pour l’échantillonnage et le MSAA.
+- Preuve : E:/CyberCity2085-3d-lab/outputs/crowded-combat-zoom-profile, script et quatre journaux. Le code de sortie PowerShell reflète le message de calibration de la manette écrit sur stderr. Les marqueurs des quatre scénarios et les assertions ont été vérifiés. Échantillon d’une carte et d’une machine.
+- Suite : mesurer un réglage d’échantillonnage par paire et comparer les silhouettes au zoom de départ avant toute modification du rendu.
