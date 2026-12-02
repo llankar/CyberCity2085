@@ -42,6 +42,7 @@ var _astar      := AStar2D.new()
 var _blocked    : Array[Vector2i] = []
 var _wall_cells : Array[Vector2i] = []
 var _opaque_cells : Array[Vector2i] = []
+var _non_cover_cells: Dictionary = {}
 var fog_visible_cells: Dictionary = {}
 var fog_explored_cells: Dictionary = {}
 var pan_lock    : bool = false   # set by CombatRoot while camera pan is active
@@ -73,11 +74,15 @@ func configure(vp_size: Vector2, map_tex: Texture2D,
 	cover_nodes    = covers
 	_wall_cells.clear()
 	_opaque_cells.clear()
+	_non_cover_cells.clear()
 	for wall: Dictionary in covers:
 		if bool(wall.get("solid", false)):
-			_wall_cells.append(wall["cell"] as Vector2i)
+			var cell := wall["cell"] as Vector2i
+			_wall_cells.append(cell)
 			if bool(wall.get("high", true)):
-				_opaque_cells.append(wall["cell"] as Vector2i)
+				_opaque_cells.append(cell)
+			elif wall.get("kind", "") in ["water", "void", "unplayable_margin"]:
+				_non_cover_cells[cell] = true
 	_blocked = _wall_cells.duplicate()
 	objective_cell = obj_cell
 	objective_data = obj_data.duplicate()
@@ -327,7 +332,8 @@ func has_low_cover_toward(cell: Vector2i, threat: Vector2i) -> bool:
 	var offset := threat - cell
 	for step in [Vector2i(signi(offset.x), 0), Vector2i(0, signi(offset.y))]:
 		var neighbor: Vector2i = cell + step
-		if step != Vector2i.ZERO and _blocked.has(neighbor) and not _opaque_cells.has(neighbor):
+		if step != Vector2i.ZERO and _blocked.has(neighbor) and not _opaque_cells.has(neighbor) \
+				and not _non_cover_cells.has(neighbor):
 			return true
 	return false
 

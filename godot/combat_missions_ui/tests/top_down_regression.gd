@@ -8,6 +8,8 @@ func run() -> void:
 	var layout=load("res://scripts/map_wall_layout.gd")
 	var directory:=ProjectSettings.globalize_path("res://../../assets/maps")
 	var count:=0
+	var boundaries_checked := 0
+	var low_obstacles_checked := 0
 	for filename: String in DirAccess.get_files_at(directory):
 		if not filename.ends_with(".walls.json"):continue
 		var data: Dictionary=JSON.parse_string(FileAccess.get_file_as_string(directory.path_join(filename)))
@@ -17,6 +19,23 @@ func run() -> void:
 		board.human_height_ratio=profiles.human_height_ratio({"path":data.image})
 		for resolution: Vector2 in [Vector2(1280,720),Vector2(1920,1080),Vector2(2560,1440)]:
 			board.configure(resolution*4,tex,covers,Vector2i(20,14))
+			if resolution.x == 1920:
+				for cover: Dictionary in covers:
+					if cover.high:
+						continue
+					var obstacle: Vector2i = cover.cell
+					var boundary: bool = cover.kind in ["water", "void", "unplayable_margin"]
+					for step: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+						var neighbor := obstacle + step
+						if neighbor.x < 0 or neighbor.x >= 40 or neighbor.y < 0 or neighbor.y >= 28:
+							continue
+						if board.is_wall(neighbor):
+							continue
+						assert(board.has_low_cover_toward(neighbor, obstacle) == not boundary)
+						if boundary:
+							boundaries_checked += 1
+						else:
+							low_obstacles_checked += 1
 			assert(board.top_down and board._u_axis.y==0 and board._v_axis.x==0,"source orientation preserved")
 			assert(is_equal_approx(board._u_axis.length()/tex.size.x,board._v_axis.length()/tex.size.y),"no image stretching")
 			unit.cell_size=Vector2.ONE*board.iso_tw*2
@@ -50,6 +69,8 @@ func run() -> void:
 			assert(is_zero_approx(points[1].y-points[0].y) and is_zero_approx(points[2].x-points[1].x),"top-view cell outlines match projection")
 		count+=1
 	assert(count==122)
+	assert(boundaries_checked > 0 and low_obstacles_checked > 0)
+	print("LOW_COVER_EDGES boundary=", boundaries_checked, " obstacles=", low_obstacles_checked)
 	assert(is_equal_approx(profiles.human_height_ratio({"path":"cybercity_inner_02_safehouse.png"}),.02),"reviewed interior profile")
 	assert(is_equal_approx(profiles.human_height_ratio({"path":"wasteland_outdoor_01_dust_road_ambush.png"}),.015),"reviewed open-wasteland profile")
 	assert(profiles.human_height_ratio({"path":"unknown.png","presentation":{"human_height_ratio":.075}})==.075)
