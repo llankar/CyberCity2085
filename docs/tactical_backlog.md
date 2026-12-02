@@ -2695,3 +2695,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — À douze ennemis, p95 supérieur à 16,67 ms aux deux zooms sur Convoy Crossing en qualité haute. Évaluer le budget du viewport 3D avec comparaison visuelle.
 
 - DONE — Réduction du viewport de départ évaluée puis écartée. Tester indépendamment les ombres et le MSAA.
+
+- DONE — Ombres et MSAA comparés séparément. Les réglages actuels sont conservés après les essais à douze ennemis.

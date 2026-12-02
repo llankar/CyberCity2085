@@ -5184,3 +5184,9 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - L’essai a abaissé le viewport de départ de 5120 × 3584 à 3840 × 2688, avec MSAA 2× et 5120 × 3584 au zoom maximal. Trois exécutions Godot 4.6.3 à 1080p ont validé les positions et les PV du scénario à douze ennemis.
 - p95 au zoom initial : 18,30–20,49 ms avec l’essai, contre 19,26–20,35 ms sur la référence. Le recouvrement ne démontre aucun gain robuste. Sur les captures, les contours et certains détails du sol sont légèrement adoucis.
 - Réglage initial restauré. Les tests de caméra et de silhouettes passent sur la variante testée. Preuves dans E:/CyberCity2085-3d-lab/outputs/crowded-screen-density. Suite : comparer le coût des ombres et du MSAA séparément.
+
+### DONE — Coût des ombres et du MSAA sous charge
+
+- Six séries de trois phases à douze ennemis sur Convoy Crossing, en 1080p, RTX 5070 Ti et Godot 4.6.3 Compatibility. Avec le même viewport de 5120 × 3584, p95 par phase de 19,28 à 21,92 ms en référence, de 18,42 à 20,97 ms sans ombres, et de 19,39 à 23,80 ms sans MSAA.
+- Tous les marqueurs CROWDED_ZOOM_PROFILE_PASS sont présents. Les pertes de PV et les positions sont identiques. Les intervalles se chevauchent et ces essais ne démontrent pas un gain fiable. Les captures montrent des ombres utiles au détachement des châssis. Réglages de production restaurés.
+- Journaux et comparaison : E:/CyberCity2085-3d-lab/outputs/crowded-combat-shadows. Suite : mesurer le coût de la présentation des unités et du HUD avec les réglages actuels, puis concentrer les retouches sur les cas visibles.
