@@ -971,3 +971,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-ENEMY-PURSUIT-PRUNING Skip pursuit searches that cannot affect the selected move and verify outcomes in a twelve-enemy fixture.
 
 - [x] 3D-ENEMY-DISPATCH-PROFILE Separate the CPU cost of tactical resolution from frame intervals during a crowded enemy turn.
+
+- [x] 3D-ENEMY-RENDER-ISOLATION Compare individual render stages in an isolated crowded turn before reducing visual quality.

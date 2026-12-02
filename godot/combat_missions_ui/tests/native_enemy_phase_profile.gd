@@ -11,7 +11,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2, "Expected catalogue and evidence directory")
+	assert(args.size() in [2, 3], "Expected catalogue, evidence directory and optional render mode")
 	var catalogue := args[0]
 	var output := args[1]
 	root.size = Vector2i(1920, 1080)
@@ -60,6 +60,28 @@ func run() -> void:
 	for index in roles.size():
 		assert(board._actor_scenes.get("individual/" + ACTORS[roles[index]]) != null)
 	assert(board._actor_scenes.get("individual/robot_support") != null)
+	var render_mode := args[2] if args.size() == 3 else "baseline"
+	match render_mode:
+		"baseline":
+			pass
+		"no_shadows":
+			var viewport: SubViewport = board._environment_view
+			for light in viewport.find_children("*", "DirectionalLight3D", true, false):
+				light.shadow_enabled = false
+		"no_actor_meshes":
+			for entry: Dictionary in board._actor_models.values():
+				for mesh in entry.model.find_children("*", "MeshInstance3D", true, false):
+					mesh.layers = 0
+		"no_effects":
+			scene._visual_fx.hide()
+		"no_3d":
+			board._environment_view.disable_3d = true
+		"no_prop_occlusion":
+			scene.environment_depth_enabled = false
+		_:
+			push_error("Unknown render mode: " + render_mode)
+			quit(1)
+			return
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	for sample in 3:
 		seed(1)
