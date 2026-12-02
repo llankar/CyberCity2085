@@ -2681,3 +2681,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — Null : le changement de couleur des petits accents est insuffisant au zoom initial. Le prochain essai cible une surface plus large du manteau ou du harnais.
 
 - IN_PROGRESS — Null : le masque UV étendu améliore le repérage, mais la capuche orange uniforme est écartée. Reprendre la matière lors du prochain lot humanoïde.
+
+- DONE — Barre de vie du Phantom rattachée à la hauteur du modèle 3D et vérifiée sur Factory Floor et Convoy Crossing.

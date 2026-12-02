@@ -5140,3 +5140,9 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - Godot 4.6.3 : NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS sur Convoy Crossing et Server Room, au zoom initial et maximal.
 - La comparaison sur Convoy Crossing montre une capuche orange lisible au zoom initial, mais le rendu est trop uniforme et évoque un casque. Variante expérimentale conservée sans promotion. Captures et script dans E:/CyberCity2085-3d-lab/outputs/null-coat-review.
 - Suite : passer à la revue groupée des silhouettes robotiques et des véhicules. Null reste ouvert pour une retouche de matière qui conserve l’aspect tissu.
+
+### DONE — Revue des châssis et ancrage de la barre du Phantom
+
+- Factory Floor et Convoy Crossing, Godot 4.6.3, 1080p : chargement natif vérifié pour Phantom, Combat Robot, Mantis, char, APC et bombardier, sur deux groupes de démonstration. Captures au zoom initial et maximal.
+- La barre du Phantom utilisait le haut de la silhouette 2D et semblait éloignée du drone. Elle suit désormais la hauteur du modèle natif avec une marge pour le rotor. La fixture vérifie le calcul et la visibilité des vrais modèles 3D.
+- Comparaison avant/après dans E:/CyberCity2085-3d-lab/outputs/mechanical-silhouette-review. Le char et l’APC sont distincts sur les débris. L’occultation du robot sur Factory Floor et le contraste du drone au-dessus de la chaussée restent à revoir pendant le mouvement.

@@ -20,6 +20,12 @@ func run() -> void:
 		var token = combat._unit_tokens[key]
 		var expected: String = combat.player_units[index].visual_asset
 		assert(token.visual_key == expected and field._actor_scenes.get("individual/" + expected) != null)
+		var native_actor: Node3D = field._actor_models.get(key, {}).get("model")
+		assert(is_instance_valid(native_actor) and native_actor.visible and not token.model_body_visible)
+		if expected == "robot_support":
+			assert(token.native_health_top < 0.0)
+			var bar: Rect2 = token._health_bar_rect(false)
+			assert(is_equal_approx(bar.position.y, token.native_health_top - 40.0 * token._screen_pixel().y))
 		print("EXACT ", combat.player_units[index].name, " ", expected)
 	await RenderingServer.frame_post_draw
 	assert(root.get_texture().get_image().save_png(output.path_join("deployment.png")) == OK)

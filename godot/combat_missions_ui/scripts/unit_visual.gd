@@ -484,9 +484,14 @@ func _health_bar_rect(include_lift := true) -> Rect2:
 	var body := _visible_body_rect()
 	var width := clampf(body.size.y/pixel.y*1.05,48,108)*pixel.x
 	var top := body.position.y if model_body_visible else minf(body.position.y, native_health_top)
+	var gap := 14.0
+	if not model_body_visible and visual_key == "robot_support" and native_health_top < 0.0:
+		# The wide rotor span projects above the hull at the tactical camera angle.
+		top = native_health_top
+		gap = 40.0
 	if include_lift and not model_body_visible:
 		top -= native_health_lift * pixel.y
-	return Rect2(Vector2(body.get_center().x-width*0.5,top-14*pixel.y),Vector2(width,6*pixel.y))
+	return Rect2(Vector2(body.get_center().x-width*0.5,top-gap*pixel.y),Vector2(width,6*pixel.y))
 
 func displayed_hp() -> int:
 	var hp := int(unit_data.get("hp", 0))
