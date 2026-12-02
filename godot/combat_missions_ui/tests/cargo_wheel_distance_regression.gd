@@ -36,12 +36,16 @@ func run() -> void:
 	var initial_wheels: Array[Transform3D] = []
 	for wheel: MeshInstance3D in wheels:
 		initial_wheels.append(wheel.transform)
-	var shoes := actor.find_children("TrackShoe_*", "MeshInstance3D", true, false)
+	var tread_rig: Skeleton3D
 	var initial_shoes: Array[Vector3] = []
 	if args.size() == 5:
-		passed = passed and shoes.size() == int(args[4])
-		for shoe: MeshInstance3D in shoes:
-			initial_shoes.append(shoe.position)
+		var rigs := actor.find_children("*", "Skeleton3D", true, false)
+		assert(rigs.size() == 1)
+		tread_rig = rigs[0] as Skeleton3D
+		passed = passed and tread_rig.get_bone_count() == int(args[4])
+		assert(actor.find_children("TankTrackShoes", "MeshInstance3D", true, false).size() == 1)
+		for i in tread_rig.get_bone_count():
+			initial_shoes.append(tread_rig.get_bone_pose_position(i))
 	var start := actor.position
 	token.position += Vector2(1, .35)
 	battlefield.sync_environment_actors(tokens, "v1")
@@ -49,8 +53,9 @@ func run() -> void:
 	var expected := fposmod(start.distance_to(actor.position) * length / (TAU * maxf(radius, .001)), length)
 	passed = passed and expected > 0.0 and is_equal_approx(player.current_animation_position, expected)
 	for i in initial_shoes.size():
-		passed = passed and not shoes[i].position.is_equal_approx(initial_shoes[i])
-		initial_shoes[i] = shoes[i].position
+		var position := tread_rig.get_bone_pose_position(i)
+		passed = passed and not position.is_equal_approx(initial_shoes[i])
+		initial_shoes[i] = position
 	var forward := actor.basis.z if args[2] == "enemy_raider_05_bike_scout" else actor.basis.x
 	for i in range(wheels.size()):
 		var wheel := wheels[i] as MeshInstance3D
@@ -60,7 +65,7 @@ func run() -> void:
 	battlefield.sync_environment_actors(tokens, "v1")
 	passed = passed and is_equal_approx(player.current_animation_position, expected)
 	for i in initial_shoes.size():
-		passed = passed and shoes[i].position.is_equal_approx(initial_shoes[i])
+		passed = passed and tread_rig.get_bone_pose_position(i).is_equal_approx(initial_shoes[i])
 	token.position += Vector2(1, .35)
 	token.model_action = "idle"
 	token.model_action_sequence += 1

@@ -15,7 +15,11 @@ func run() -> void:
 	var field = load("res://scripts/visual_battlefield.gd").new()
 	field._actor_root = args[0]
 	field._environment_view = SubViewport.new()
-	field._environment_view.add_child(Camera3D.new())
+	field._environment_view.size = Vector2i(640, 480)
+	var camera := Camera3D.new()
+	camera.position = Vector3(0, 0, 5)
+	field._environment_view.add_child(camera)
+	field._environment_uvs = PackedVector2Array([Vector2.ZERO, Vector2.RIGHT, Vector2.ONE, Vector2.DOWN])
 	field.add_child(field._environment_view)
 	root.add_child(field)
 	field._u_axis = Vector2(400, 140)

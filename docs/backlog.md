@@ -1035,3 +1035,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-AERIAL-EXTERIOR-REVIEW Compare the four thruster craft at tactical scale in the same exterior movement fixture.
 
 - [ ] 3D-BATTLE-TANK-TREADS Prototype complete. Compare animated shoes at tactical scale and resolve remaining overlap with the original painted belt before promotion.
+
+- [x] 3D-BATTLE-TANK-TREADS-SKIN Reduce prototype tread rendering to one skinned surface and preserve Wheel Roll and Shoot behavior.

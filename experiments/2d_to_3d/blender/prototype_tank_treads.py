@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 
 import bpy
+from mathutils import Quaternion
 
 
 def track_pose(distance, rear, front, height, radius):
@@ -31,6 +32,8 @@ def main():
     parser.add_argument("output", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.context.preferences.filepaths.save_version = 0
+    bpy.context.scene.render.fps = 30
     bpy.ops.import_scene.gltf(filepath=str(args.source))
     wheels = [obj for obj in bpy.context.scene.objects if obj.name.startswith("VehicleWheel_")]
     if len(wheels) != 12:
@@ -58,26 +61,61 @@ def main():
     material.roughness = 0.8
     mesh = template.data
     mesh.materials.append(material)
-    for side in (-1, 1):
-        for index in range(count):
-            shoe = bpy.data.objects.new(f"TrackShoe_{side}_{index:02d}", mesh)
-            bpy.context.collection.objects.link(shoe)
-            for frame in range(1, 32):
-                position = pitch * index + travel * (frame - 1) / 30
-                x, z, angle = track_pose(position, rear, front, height, radius)
-                shoe.location = (x, side * 0.191, z)
-                shoe.rotation_euler.y = angle + tau * int(position / perimeter)
-                shoe.keyframe_insert(data_path="location", frame=frame)
-                shoe.keyframe_insert(data_path="rotation_euler", frame=frame)
-            animation = shoe.animation_data
-            track = animation.nla_tracks.new()
-            track.name = "Wheel_Roll"
-            track.strips.new(track.name, 1, animation.action)
-            animation.action = None
+    vertices = [tuple(vertex.co) for vertex in mesh.vertices]
+    faces = [tuple(face.vertices) for face in mesh.polygons]
     bpy.data.objects.remove(template, do_unlink=True)
 
+    armature = bpy.data.armatures.new("Tank track rig")
+    rig = bpy.data.objects.new("Tank track rig", armature)
+    bpy.context.collection.objects.link(rig)
+    bpy.context.view_layer.objects.active = rig
+    rig.select_set(True)
+    bpy.ops.object.mode_set(mode="EDIT")
+    shoes = {}
+    for side in (-1, 1):
+        for index in range(count):
+            name = f"TrackShoe_{side}_{index:02d}"
+            bone = armature.edit_bones.new(name)
+            x, z, _ = track_pose(pitch * index, rear, front, height, radius)
+            rest = (x, side * 0.191, z)
+            bone.head = rest
+            bone.tail = (x, rest[1] + 0.03, z)
+            shoes[name] = (index, rest)
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+    combined = bpy.data.meshes.new("Track shoe mesh")
+    combined.from_pydata([
+        (x + rest[0], y + rest[1], z + rest[2])
+        for _, rest in shoes.values() for x, y, z in vertices
+    ], [], [
+        tuple(index * len(vertices) + vertex for vertex in face)
+        for index in range(len(shoes)) for face in faces
+    ])
+    combined.materials.append(material)
+    tread = bpy.data.objects.new("TankTrackShoes", combined)
+    bpy.context.collection.objects.link(tread)
+    tread.parent = rig
+    modifier = tread.modifiers.new("Track shoe skin", "ARMATURE")
+    modifier.object = rig
+    for slot, (name, (index, rest)) in enumerate(shoes.items()):
+        group = tread.vertex_groups.new(name=name)
+        group.add(list(range(slot * len(vertices), (slot + 1) * len(vertices))), 1.0, "REPLACE")
+        bone = rig.pose.bones[name]
+        for frame in range(1, 32):
+            position = pitch * index + travel * (frame - 1) / 30
+            x, z, angle = track_pose(position, rear, front, height, radius)
+            bone.location = (x - rest[0], 0, z - rest[2])
+            bone.rotation_quaternion = Quaternion((0, 1, 0), angle + tau * int(position / perimeter))
+            bone.keyframe_insert(data_path="location", frame=frame)
+            bone.keyframe_insert(data_path="rotation_quaternion", frame=frame)
+    animation = rig.animation_data
+    action = animation.action
+    track = animation.nla_tracks.new()
+    track.name = "Wheel_Roll"
+    track.strips.new(track.name, 1, action)
+    animation.action = None
+
     args.output.mkdir(parents=True, exist_ok=True)
-    bpy.context.scene.render.fps = 30
     bpy.context.scene.frame_set(1)
     bpy.ops.file.pack_all()
     bpy.ops.wm.save_as_mainfile(filepath=str(args.output / "battle-tank-treads.blend"))
