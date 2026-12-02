@@ -2713,3 +2713,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Le VTOL d’arrivée extérieur utilise le Gunship exact et son animation de rotors.
 
 - DONE — Barres corrigées sur les appareils 3D. Quatre paires intact/épave chargées sur deux terrains extérieurs de test.
+
+- DONE — Rust Mangler retouché dans le catalogue local après comparaison native sur deux terrains. Revue en situation ennemie encore ouverte.

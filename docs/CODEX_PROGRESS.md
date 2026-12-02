@@ -5239,3 +5239,9 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - Deux scénarios contrôlés en 1080p comparent les paires Gunship et Medevac sur Convoy Crossing, puis Commuter Skimmer et Heavy Bomber sur Ashfield Ruins. Le relevé Ashfield 07 utilise bien l’export partagé 02 indiqué par l’index. Aucun point de placement d’épave aérienne explicite n’a été identifié dans les relevés. Les captures utilisent les positions de départ du scénario, sans modifier la carte.
 - Les barres des appareils utilisent désormais la boîte projetée du châssis comme les véhicules terrestres. Les assertions vérifient les coins projetés et la marge de la barre, ainsi que l’absence d’animation et le contact au sol sur les épaves.
 - Godot 4.6.3 : NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS sur les deux cartes après la correction. Captures avant/après et handoffs dans E:/CyberCity2085-3d-lab/outputs/wrecks-in-context. Le bombardier accidenté est sombre sur les gravats. Suite : revenir aux groupes de silhouettes ennemies et aux matériaux à contraste insuffisant.
+
+### DONE — Revue de huit silhouettes ennemies et finition du Rust Mangler
+
+- Quatre essais Godot 4.6.3 à 1080p comparent huit modèles exacts sur Convoy Crossing et Server Room, au zoom initial et maximal. Les modèles sont placés sur des jetons contrôlés. Les scénarios ne démontrent pas le comportement de leur IA.
+- Le Rust Mangler se confondait avec les gravats clairs. Une teinte rouille plus profonde et une rugosité légèrement réduite améliorent sa séparation dans la comparaison. Les fichiers candidats passent sur les deux cartes. Le GLB a été promu dans le catalogue actif sur E:, avec sauvegarde et vérification que son buffer de texture, géométrie et animation est identique.
+- Captures, script et SHA-256 : E:/CyberCity2085-3d-lab/outputs/enemy-silhouette-families. Suite : vérifier le Rust Mangler comme véritable ennemi en mouvement et continuer les autres familles.
