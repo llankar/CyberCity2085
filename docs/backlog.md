@@ -1012,3 +1012,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-ACTOR-ALBEDO-MIPMAPS Supply actual mip levels for native actor albedo sampling.
 
 - [x] 3D-ACTOR-MIPMAP-IMPACT Measure one paired native workload and review a tactical crop after enabling actor mipmaps.
+
+- [x] 3D-CURRENT-SURFACE-TRIAGE Refresh active body topology counts and sample Heavy Breacher movement, firing and death.
+- [ ] 3D-NATIVE-HEALTH-ANCHOR Review native actor health bar height against projected silhouettes.
