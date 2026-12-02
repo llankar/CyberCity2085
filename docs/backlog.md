@@ -1010,3 +1010,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] TACTICAL-NATIVE-PRECISION-LOCK Verify the telegraph and movement counterplay for a precision specialist at range.
 
 - [x] 3D-ACTOR-ALBEDO-MIPMAPS Supply actual mip levels for native actor albedo sampling.
+
+- [x] 3D-ACTOR-MIPMAP-IMPACT Measure one paired native workload and review a tactical crop after enabling actor mipmaps.
