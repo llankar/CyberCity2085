@@ -967,3 +967,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] 3D-COMBAT-PACING Profile isolated enemy phases and identify what contributes to long frames.
 
 - [x] 3D-ENEMY-PHASE-INTRO Reduce the measured opening pause and reproduce the change with the same enemy lineup.
+
+- [x] 3D-ENEMY-PURSUIT-PRUNING Skip pursuit searches that cannot affect the selected move and verify outcomes in a twelve-enemy fixture.
