@@ -88,6 +88,7 @@ var visual_mode := true
 var visual_quality := 2
 var environment_depth_enabled := true
 var _depth_occlusion_clock := 0.0
+var _pending_camera_rotation := 0
 var _visual_fx = null
 var _visual_obstacles: Array[Node2D] = []
 var _visual_lighting: Node2D
@@ -261,6 +262,8 @@ func _process(delta: float) -> void:
 		return
 	elapsed_time += delta
 	if visual_mode and _battlefield.has_environment_model():
+		if _pending_camera_rotation != 0:
+			_apply_pending_camera_rotation()
 		_battlefield.sync_environment_actors(_unit_tokens, "p%d" % active_player_index if turn_side == "player" else "")
 	if visual_mode and environment_depth_enabled and visual_quality>0 and not battle_ended:
 		_depth_occlusion_clock+=delta
@@ -510,6 +513,20 @@ func _sync_display() -> void:
 					  turn_side, turn_number, combat_log,
 					  portrait_textures, status_line)
 	queue_redraw()
+
+func _apply_pending_camera_rotation() -> void:
+	if _pending_camera_rotation == 0:
+		return
+	# Routes use projected waypoints, so keep their projection until the tween ends.
+	for token in _unit_tokens.values():
+		if is_instance_valid(token) and token.has_method("is_moving") and token.is_moving():
+			return
+	var steps := _pending_camera_rotation
+	_pending_camera_rotation = 0
+	_battlefield.rotate_environment(steps)
+	_resize_tokens()
+	_sync_display()
+	_frame_squad()
 
 func _resize_tokens() -> void:
 	# Called after NOTIFICATION_RESIZED: update every live token's card dimensions
@@ -937,10 +954,8 @@ func _gui_input(event: InputEvent) -> void:
 				accept_event()
 			KEY_Q, KEY_E:
 				if visual_mode and _battlefield.has_environment_model():
-					_battlefield.rotate_environment(-1 if ke.keycode == KEY_Q else 1)
-					_resize_tokens()
-					_sync_display()
-					_frame_squad()
+					_pending_camera_rotation = posmod(_pending_camera_rotation + (-1 if ke.keycode == KEY_Q else 1), 4)
+					_apply_pending_camera_rotation()
 					accept_event()
 			KEY_F11:
 				if visual_mode and not _battlefield.has_environment_model():

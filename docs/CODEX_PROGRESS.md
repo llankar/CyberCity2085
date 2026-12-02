@@ -5221,3 +5221,9 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - visual_battlefield.gd transmet la coordonnée du toit projeté à unit_visual.gd. La barre combine cette coordonnée avec la position courante du jeton afin de conserver la marge quand le Tween 2D et le modèle 3D sont échantillonnés à des instants différents.
 - capture_combat_21.gd vérifie la marge au-dessus des huit coins en mouvement et attend une image rendue après l’arrêt. Un échec du sous-test interrompt désormais la capture.
 - Godot 4.6.3, Convoy Crossing, 1080p : TRACKED_COMBAT_MOVE_PASS pour le Battle Tank, l’APC et le Cargo Hauler, deux cases et 2 PA chacun. Captures dans E:/CyberCity2085-3d-lab/outputs/projected-health-moving. Les trois parcours suivent le même axe. L’autre axe et les changements de caméra en mouvement restent à échantillonner.
+
+### DONE — Rotation de caméra demandée pendant un déplacement
+
+- combat_mission_ui.gd garde les rotations Q/E en attente jusqu’à la fin des déplacements visuels. Les étapes du trajet restent dans la projection où elles ont été calculées. Les demandes successives sont cumulées modulo quatre.
+- capture_combat_21.gd --tracked-turn vérifie un virage de deux cases et une demande de rotation pendant le trajet. Godot 4.6.3, Convoy Crossing, 1080p : Battle Tank (1,1) ? (2,1) ? (2,2), 4 ? 2 PA. Barre dégagée pendant le trajet, orientation appliquée à l’arrêt et châssis sur la case attendue. La régression du zoom aux quatre orientations passe.
+- Captures : E:/CyberCity2085-3d-lab/outputs/projected-health-turn. Plusieurs unités en mouvement ont encore besoin d’un scénario de démonstration. Suite : revenir à la revue artistique par famille.

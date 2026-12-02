@@ -51,7 +51,7 @@ func run() -> void:
 		if filename.get_extension() == "png":
 			fingerprint_parts.append(filename + FileAccess.get_sha256(surface_dir.path_join(filename)))
 	if not reference_catalog.is_empty():fingerprint_parts.append(FileAccess.get_sha256(reference_catalog))
-	fingerprint_parts.append(str([selected_size,capture_quality,"--entities" in args,art_review,candidate_ratio,scale_comparison,"--isometric" in args,tracked_move_actor,portable_root,asset_root]))
+	fingerprint_parts.append(str([selected_size,capture_quality,"--entities" in args,art_review,candidate_ratio,scale_comparison,"--isometric" in args,tracked_move_actor,"--tracked-turn" in args,portable_root,asset_root]))
 	var fingerprint:=str(fingerprint_parts).sha256_text()
 	var focus_art: Dictionary=preload("res://scripts/environment_catalog.gd").art_maps().duplicate(true)
 	if not reference_catalog.is_empty():
@@ -153,7 +153,7 @@ func run() -> void:
 			scene.selected_action="MOVE";scene._sync_display()
 			if polish or art_review: preview_polish_route()
 			if not tracked_move_actor.is_empty() and not tracked_move_checked:
-				if not await verify_tracked_move(tracked_move_actor, output):
+				if not await verify_tracked_move(tracked_move_actor, output, "--tracked-turn" in args):
 					quit(1)
 					return
 				tracked_move_checked = true
@@ -299,7 +299,7 @@ func benchmark_rendered_frames(frame_count: int, active_effects := false) -> Dic
 		"static_memory_bytes":OS.get_static_memory_usage(),
 		"peak_static_memory_bytes":OS.get_static_memory_peak_usage()
 	}
-func verify_tracked_move(visual_id: String, output: String) -> bool:
+func verify_tracked_move(visual_id: String, output: String, turn_camera: bool) -> bool:
 	var board = scene._battlefield
 	assert(board._actor_scenes.get("individual/" + visual_id) != null)
 	var index: int = scene.active_player_index
@@ -317,13 +317,20 @@ func verify_tracked_move(visual_id: String, output: String) -> bool:
 		assert(model.get_child(0).position.y > 0.18)
 	for cell: Vector2i in board.move_range_cells:
 		var candidate: Array[Vector2i] = board.find_path(scene._cell_position(unit), cell, scene._player_known_occupied_cells())
-		if candidate.size() == 3:
+		if candidate.size() == 3 and (not turn_camera or candidate[1] - candidate[0] != candidate[2] - candidate[1]):
 			route = candidate
 			break
 	assert(route.size() == 3, "Fixture requires a legal two-cell route")
 	scene._move_active_unit_to(route[-1])
 	assert(scene._cell_position(unit) == route[-1] and int(unit.ap) == before_ap - 2)
 	assert(token.is_moving())
+	var initial_orientation: int = board.environment_quarter_turns
+	if turn_camera:
+		var rotate := InputEventKey.new()
+		rotate.keycode = KEY_E
+		rotate.pressed = true
+		scene._gui_input(rotate)
+		assert(board.environment_quarter_turns == initial_orientation)
 	var observed_interpolation := false
 	var observed_airframe_move := false
 	var captured_movement := false
@@ -354,6 +361,9 @@ func verify_tracked_move(visual_id: String, output: String) -> bool:
 	var expected := Vector3(route[-1].x + 0.5 - board.GRID_COLS * 0.5, 0.0,
 		route[-1].y + 0.5 - board.GRID_ROWS * 0.5)
 	assert(model.position.distance_to(expected) < 0.001)
+	if turn_camera:
+		assert(board.environment_quarter_turns == posmod(initial_orientation + 1, 4))
+		assert(root.get_texture().get_image().save_png(output.path_join(visual_id + "-rotated.png")) == OK)
 	print("TRACKED_COMBAT_MOVE_PASS ", visual_id, " ", route, " ap=", before_ap, "->", unit.ap)
 	return true
 
