@@ -2667,3 +2667,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Combat Robot now animates the Missile Salvo rather than remaining idle. Dedicated launcher motion remains open.
 
 - DONE — Débrief Godot vérifié jusqu’à la confirmation du résultat après le tir décisif. Consommation Python de ce résultat à vérifier séparément.
+
+- DONE — Résultat du tir décisif appliqué une fois côté Python. Les scénarios Clinic Breach et Samurai Intercept couvrent le retour après la transition différée.

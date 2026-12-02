@@ -132,6 +132,8 @@ func run() -> void:
 		if kind == "assassination":
 			assert(priority_target >= 0 and mission._enemy_alive_count() > 0)
 
+	if mission.turn_side == "ended" and not mission.battle_ended:
+		await create_timer(2.0).timeout
 	assert(mission.battle_ended)
 	assert(mission._results._outcome == expected)
 	if expected == "victory":

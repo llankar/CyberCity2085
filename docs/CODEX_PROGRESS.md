@@ -5093,3 +5093,10 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - Test Godot --finish exécuté : NATIVE_FINAL_PLAYER_SHOT_PASS. Le résultat préparé suit la mort visible, le résultat confirmé suit le retour, sans snapshot terminal.
 - Preuve : E:/CyberCity2085-3d-lab/outputs/debrief-d561967277b642a2b57e564268ed395c.
 - Suite : vérifier la consommation de ce résultat côté Python sur un état de campagne isolé.
+
+### DONE — Application du tir décisif à une campagne isolée
+
+- Vérification Python avec les deux JSON réellement produits par Godot, rattachés par identifiant à une session de test créée via create_session. Le résultat préparé est rejeté, le résultat confirmé applique une victoire avec une élimination, et sa répétition retourne sans réapplication.
+- La suite ciblée initiale a donné 86 réussites, 3 cas ignorés et 2 échecs. Clinic Breach et Samurai Intercept attendaient un débrief synchrone. Le pilote Godot attend désormais la transition lorsque le combat se termine avec présentation différée. Les 3 cas ciblés (dont la défaite Clinic Breach) passent après correction.
+- Preuve : E:/CyberCity2085-3d-lab/outputs/debrief-d561967277b642a2b57e564268ed395c/campaign-check.log.
+- Suite : vérifier la lisibilité et le rythme des actions de soutien en situation native représentative.
