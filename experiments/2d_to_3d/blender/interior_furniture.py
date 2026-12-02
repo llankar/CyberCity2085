@@ -625,6 +625,16 @@ def build_facility_fixture(group, kind, x, y, w, d, steel, trim, screen, *, proj
         part("Ticket machine face", 0,-width*.35,.80,length*.31,width*.046,.28,trim)
         part("Ticket machine display", 0,-width*.405,.94,length*.24,width*.018,.105,screen)
         part("Ticket machine collection slot", 0,-width*.405,.66,length*.16,width*.018,.026,steel)
+        for side in (-1, 1):
+            part("Ticket machine inset service door", side*length*.38,0,.53,
+                 length*.018,width*.265,.32,trim)
+            part("Ticket machine door latch", side*length*.403,-width*.15,.62,
+                 length*.012,width*.035,.07,steel)
+            for z in (.35, .43, .51):
+                part("Ticket machine ventilation louver", side*length*.408,width*.08,z,
+                     length*.014,width*.11,.018,steel)
+            part("Ticket machine status strip", side*length*.403,0,.91,
+                 length*.014,width*.19,.021,screen)
     elif kind == "shelter_table":
         for strip in (-1, 0, 1):
             part("Shelter tabletop plank", 0,strip*width*.285,.72,length*.46,width*.138,.045,steel)

@@ -999,7 +999,13 @@ def build(name):
                     (w*.34,d*.037,.23), partition_cap,.022).parent = group
                 box("Tunnel column upper brace", (x,track_face,1.41),
                     (w*.34,d*.037,.11), rail,.018).parent = group
-            if name == "city_transit_metro_interchange":
+            if metro:
+                for side in (-1, 1):
+                    box("Metro column maintenance panel", (x+side*w*.394,y,.77),
+                        (w*.022,d*.29,.44), partition_cap,.022).parent = group
+                    for z in (.54, .62, .70):
+                        box("Metro column vent", (x+side*w*.421,y,z),
+                            (w*.012,d*.17,.023), rail,.008).parent = group
                 facing = -1 if y > 0 else 1
                 front = y + facing*d*.39
                 box(identifier+" inset equipment panel", (x,front,1.01),
