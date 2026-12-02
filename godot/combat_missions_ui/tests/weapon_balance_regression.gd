@@ -49,6 +49,7 @@ func run() -> void:
 	assert(is_equal_approx(live._player_hit_chance(marksman, covered, "FIRE", "Plasma Burst"), 39.0))
 	assert(is_equal_approx(live._player_hit_chance(marksman, covered, "PSI", "Mind Spike"), 54.0))
 	board._blocked.clear()
+	check_role_attack_choices(live, marksman, covered)
 	assert(live.player_units.size()==3,"both support entity families retain default actions when a handoff omits them")
 	assert(live.player_units[1].available_actions==["Move","Defend","Rifle Burst","Servo Punch","Overwatch"])
 	assert(live.player_units[2].available_actions==["Move","Defend","Missile Salvo"])
@@ -192,3 +193,28 @@ func run() -> void:
 	live.queue_free();await process_frame
 	print("WEAPON_BALANCE_CHECKS_PASSED")
 	quit()
+
+
+func check_role_attack_choices(scene, attacker: Dictionary, target: Dictionary) -> void:
+	# Same offensive stat and defender isolate the effect of the action itself.
+	var cases := [
+		["Katana Slash", 1, 1, 7],
+		["Servo Punch", 1, 1, 9],
+		["Precision Shot", 36, 2, 11],
+		["Mind Spike", 12, 1, 7],
+		["EMP Pulse", 18, 1, 5],
+		["Sensor Lock", 9, 1, 3],
+	]
+	for test: Array in cases:
+		var action: String = test[0]
+		assert(scene._action_range(action) == test[1])
+		assert(scene._action_ap_cost(action) == test[2])
+		assert(scene._action_damage(action) == test[3])
+		var attack_type: String = scene._action_type(action)
+		var open: float = scene._player_hit_chance(attacker, target, attack_type, action)
+		scene._battlefield._blocked.append(Vector2i(12, 5))
+		var covered: float = scene._player_hit_chance(attacker, target, attack_type, action)
+		scene._battlefield._blocked.clear()
+		assert(open - covered == (15.0 if attack_type == "FIRE" else 0.0))
+		print("ROLE_ATTACK ", action, " range=", test[1], " ap=", test[2],
+			" damage=", test[3], " hit_open=", open, " hit_low_cover=", covered)

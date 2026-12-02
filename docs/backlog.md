@@ -981,3 +981,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-HUD-PHASE-PROFILE Compare crowded-turn frame timing with HUD processing and drawing isolated.
 
 - [x] TACTICAL-FIRST-AID-ADVANCE Advance to the next ready ally after a successful First Aid spends the final AP.
+
+- [x] TACTICAL-ROLE-ATTACK-COMPARISON Record matched-stat attack profiles for melee, sniper, PSI and support weapons.
