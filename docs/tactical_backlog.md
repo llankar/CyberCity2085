@@ -2671,3 +2671,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Résultat du tir décisif appliqué une fois côté Python. Les scénarios Clinic Breach et Samurai Intercept couvrent le retour après la transition différée.
 
 - DONE — Soins et Psi Focus affichent les valeurs réelles sur les bénéficiaires. Vérification native sur Server Room.
+
+- DONE — Les indications simultanées sur une même unité sont espacées, y compris au bord supérieur gauche dans le scénario de régression. Les groupes denses restent à revoir.

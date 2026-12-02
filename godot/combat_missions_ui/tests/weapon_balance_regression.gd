@@ -119,6 +119,12 @@ func run() -> void:
 		edge_feedback.position, edge_feedback.get_combined_minimum_size() * edge_feedback.scale)
 	assert(recipient.get_viewport_rect().encloses(edge_rect), "Feedback stays visible near the top-left edge")
 	assert(edge_feedback.position.y > recipient._health_bar_rect().end.y)
+	recipient._spawn_float_text("+2 HP", Color.AQUAMARINE)
+	var support := recipient.get_child(-1) as Label
+	var support_rect: Rect2 = recipient.get_global_transform_with_canvas() * Rect2(
+		support.position, support.get_combined_minimum_size() * support.scale)
+	assert(recipient.get_viewport_rect().encloses(support_rect) and not support_rect.intersects(edge_rect),
+		"Simultaneous damage and treatment labels for one unit stay distinct")
 	recipient.global_position = original_position
 	await create_timer(0.35).timeout
 	recipient.play_hit(3, true)

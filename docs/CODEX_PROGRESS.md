@@ -5107,3 +5107,9 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - Godot 4.6.3 sur Server Room à 1080p : animation du médecin, +2 HP, arrêt du saignement, puis animation PSI et deux labels -25 STRESS vérifiés. Captures et script dans E:/CyberCity2085-3d-lab/outputs/support-feedback-current.
 - Suite Python du lot précédent relancée avant ce changement : 88 réussites, 3 cas ignorés. La vérification native du changement couvre un soin et deux bénéficiaires de Psi Focus.
 - Suite : mesurer la lisibilité des effets lors d’une phase de combat chargée.
+
+### DONE — Espacement des indications de soutien
+
+- unit_visual.gd tient compte des indications déjà présentes sur la même unité et essaie une rangée voisine lorsque la rangée initiale est occupée. La trajectoire reste bornée par les bords verticaux après placement.
+- weapon_balance_regression.gd vérifie deux indications simultanées sur la même unité près du bord supérieur gauche. Godot 4.6.3 : WEAPON_BALANCE_CHECKS_PASSED. Le scénario de soutien natif à 1080p a aussi passé. Captures et script dans E:/CyberCity2085-3d-lab/outputs/support-feedback-spacing.
+- Suite : mesurer l’effet d’une charge combinée en combat et vérifier les limites dans un groupe dense.

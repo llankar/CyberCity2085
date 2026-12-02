@@ -423,10 +423,11 @@ func _create_float_text(text: String, color: Color) -> Label:
 		start.x = (canvas.affine_inverse() * Vector2(adjusted_x, screen_label.position.y)).x
 		if screen_label.position.y < view.position.y:
 			start.y = bar.end.y + 5.0 * factor
-			rise = -minf(rise, maxf(0.0, (view.end.y - (canvas * (start + Vector2(0, extent.y))).y) / zoom))
-		else:
-			rise = minf(rise, (screen_label.position.y - view.position.y) / zoom)
+			rise = -rise
 		start = _space_feedback(start, extent, canvas, view)
+		var placed := canvas * Rect2(start, extent)
+		rise = clampf(rise, -maxf(0.0, view.end.y - placed.end.y) / zoom,
+			maxf(0.0, placed.position.y - view.position.y) / zoom)
 	label.position = start
 	label.add_to_group("combat_impact_labels")
 	var tween := label.create_tween()
@@ -439,7 +440,7 @@ func _space_feedback(start: Vector2, extent: Vector2, canvas: Transform2D, view:
 	var bounds := canvas * Rect2(start, extent)
 	var neighbors: Array[Rect2] = []
 	for other: Label in get_tree().get_nodes_in_group("combat_impact_labels"):
-		if other.get_parent() == self or other.get_viewport() != get_viewport():
+		if other.get_viewport() != get_viewport():
 			continue
 		if not other.is_visible_in_tree() or other.modulate.a < 0.1:
 			continue
@@ -447,10 +448,12 @@ func _space_feedback(start: Vector2, extent: Vector2, canvas: Transform2D, view:
 		neighbors.append(rect.grow(4.0))
 	# Favor horizontal separation so labels remain distinct as both rise.
 	var stride := maxf(bounds.size.x, 40.0)
-	for lane in [0, 1, -1, 2, -2]:
-		var candidate := Rect2(bounds.position + Vector2(lane * stride, 0), bounds.size)
-		if view.encloses(candidate) and not neighbors.any(func(rect: Rect2): return rect.intersects(candidate)):
-			return canvas.affine_inverse() * candidate.position
+	for row in [0, -1, 1]:
+		for lane in [0, 1, -1, 2, -2]:
+			var offset := Vector2(lane * stride, row * (bounds.size.y + 8.0))
+			var candidate := Rect2(bounds.position + offset, bounds.size)
+			if view.encloses(candidate) and not neighbors.any(func(rect: Rect2): return rect.intersects(candidate)):
+				return canvas.affine_inverse() * candidate.position
 	return start
 
 func _body_height() -> float:
