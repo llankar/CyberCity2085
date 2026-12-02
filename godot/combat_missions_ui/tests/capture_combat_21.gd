@@ -324,20 +324,22 @@ func verify_tracked_move(visual_id: String, output: String) -> void:
 	assert(token.is_moving())
 	var observed_interpolation := false
 	var observed_airframe_move := false
+	var captured_movement := false
 	for frame in range(240):
 		await process_frame
 		if token.is_moving() and model.position.distance_to(origin) > 0.01:
 			observed_interpolation = true
-			if airframe != null and not observed_airframe_move:
+			if airframe != null:
 				var animation := model.get_meta("animation_player") as AnimationPlayer
-				if animation.current_animation == "Walk" and model.position.distance_to(origin) >= 0.5:
-					observed_airframe_move = true
-					await RenderingServer.frame_post_draw
-					assert(root.get_texture().get_image().save_png(output.path_join(visual_id + "-moving.png")) == OK)
+				observed_airframe_move = observed_airframe_move or animation.current_animation == "Walk"
+			if not captured_movement and model.position.distance_to(origin) >= 0.5:
+				captured_movement = true
+				await RenderingServer.frame_post_draw
+				assert(root.get_texture().get_image().save_png(output.path_join(visual_id + "-moving.png")) == OK)
 		if not token.is_moving():
 			await process_frame
 			break
-	assert(observed_interpolation and not token.is_moving())
+	assert(observed_interpolation and captured_movement and not token.is_moving())
 	assert(airframe == null or observed_airframe_move)
 	var expected := Vector3(route[-1].x + 0.5 - board.GRID_COLS * 0.5, 0.0,
 		route[-1].y + 0.5 - board.GRID_ROWS * 0.5)
