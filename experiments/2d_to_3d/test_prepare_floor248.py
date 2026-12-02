@@ -1,6 +1,22 @@
 from PIL import Image
 
-from prepare_floor248 import prepare
+from prepare_floor248 import prepare, restore_cratered_foundations
+
+
+def test_cratered_foundation_detail_stays_inside_repair_mask():
+    original = Image.new("RGB", (960, 540), "#53504b")
+    floor = Image.new("RGB", original.size, "#8c8275")
+    mask = Image.new("L", original.size, 0)
+    mask.paste(255, (20, 20, 60, 60))
+    survey = {
+        "canvas_size": [960, 540],
+        "walls": [{"id": "nw_ruin", "rect": [10, 10, 90, 90]}],
+    }
+
+    repaired = restore_cratered_foundations(floor, original, survey, mask)
+
+    assert repaired.getpixel((40, 40)) == original.getpixel((40, 40))
+    assert repaired.crop((60, 10, 90, 90)).tobytes() == floor.crop((60, 10, 90, 90)).tobytes()
 
 
 def test_open_guardrail_mask_preserves_road_between_segments():

@@ -1047,3 +1047,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-HALFTRACK-INDEPENDENT-TREADS Drive the Halftrack treads by distance while preserving its two scanner animations, then qualify the local GLB.
 
 - [x] 3D-HEAVY-MAP-ARTWORK-SECOND-BATCH Qualify and stage compact embedded artwork for three additional heavy outdoor maps.
+
+- [x] 3D-CRATERED-WATERFRONT-FOUNDATIONS Restore patterned paving under northern ruined structures when cut away.

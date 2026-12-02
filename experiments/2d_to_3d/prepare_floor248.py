@@ -174,6 +174,16 @@ def restore_donor_pavement(floor, original, survey, donors, *, water_only=False,
         floor.paste(patch,(left,top),alpha)
     return floor
 
+def restore_cratered_foundations(floor, original, survey, repair_mask):
+    """Put cracked paving beneath the four ruined structures at the north edge."""
+    return restore_donor_pavement(floor, original, survey, {
+        "nw_ruin": (313, 202, 359, 232),
+        "nw_rubble": (302, 196, 341, 225),
+        "north_ruin": (322, 211, 374, 245),
+        "ne_ruin": (867, 188, 893, 227),
+    }, repair_mask=repair_mask, opacity=1.0)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--map',default=NAME)
@@ -456,6 +466,7 @@ def main():
         ]}
         result = restore_donor_pavement(result, original, {**survey, "walls": [dock]},
                                         {"crane_dock_paving": (861,145,902,176)})
+        result = restore_cratered_foundations(result, original, survey, Image.fromarray(mask))
     if args.map == "cybercity_street_04_waterfront_docks":
         result = restore_donor_pavement(result, original, survey, {
             "north_cargo_w": (350, 20, 412, 82),
