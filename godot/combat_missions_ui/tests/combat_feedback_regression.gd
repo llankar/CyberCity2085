@@ -48,6 +48,13 @@ func run() -> void:
 	scene.enemy_units[0]["defense"] = 5
 	scene._update_player_visibility()
 	scene.selected_action = "EMP Pulse"
+	scene._sync_display()
+	scene._hud.fit_viewport(Vector2(1280, 720))
+	var lock_button: Button = scene._hud._action_btns["Sensor Lock"]
+	var caption := lock_button.get_node("Caption") as Label
+	assert(caption.text == "SENSOR LOCK" and caption.max_lines_visible == 2)
+	assert(caption.autowrap_mode == TextServer.AUTOWRAP_WORD_SMART)
+	assert(caption.position.y + caption.size.y <= lock_button.size.y)
 	scene._update_visual_context()
 	var emp_label: String = scene._hud.target_info.chance_label
 	scene.selected_action = "Sensor Lock"

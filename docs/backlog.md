@@ -975,3 +975,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-ENEMY-RENDER-ISOLATION Compare individual render stages in an isolated crowded turn before reducing visual quality.
 
 - [x] 3D-NATIVE-UNIT-OVERLAY Avoid updating hidden fallback sprite materials during native combat.
+
+- [x] TACTICAL-ACTION-CAPTIONS Keep action names legible in narrow combat buttons.

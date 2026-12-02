@@ -114,8 +114,11 @@ func _reposition_buttons() -> void:
 			glyph.size = Vector2(38,38)
 			var caption := btn.get_node("Caption") as Label
 			caption.text = str(labels.get(actions[i],actions[i].to_upper()))
-			caption.position = Vector2(3,58)
-			caption.size = Vector2(width-6,30)
+			var font := caption.get_theme_font("font")
+			var fits := font.get_string_size(caption.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x <= width - 6
+			caption.add_theme_font_size_override("font_size", 18 if fits else 15)
+			caption.position = Vector2(3,50)
+			caption.size = Vector2(width-6,44)
 			caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	for action: String in _SYSTEM_ACTIONS:
 		if not _action_btns.has(action): continue
@@ -404,6 +407,9 @@ func _ensure_action_buttons(actions: Array[String]) -> void:
 			var caption := Label.new()
 			caption.name = "Caption"
 			caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			caption.max_lines_visible = 2
 			caption.add_theme_font_size_override("font_size",18)
 			caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			btn.add_child(caption)
