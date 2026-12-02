@@ -1023,3 +1023,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-NATIVE-ENEMY-HIT-SAMPLE Exercise the new enemy Hit clips through actual projectile resolution on three different rigs.
 
 - [x] 3D-METRO-FIXTURES Detail Metro Interchange column and ticket machine sides, then rebuild and load the map in native combat.
+
+- [x] 3D-PORTABLE-OPTIMIZED-MAPS Preserve the six qualified compact GLBs in portable staging while allowing rebuilt sources to supersede them.

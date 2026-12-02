@@ -1,0 +1,26 @@
+{
+  "maps_3d/city_industrial_factory_floor.glb": {
+    "source": "91528d5ec00467564a6bd21826a197f0d68a6b93e59316eae0155725e3a95f81",
+    "optimized": "c3eaf531531e5b4572668b2b91c5175bc38172061888c7d101a26867b2bb9127"
+  },
+  "maps_3d/city_interior_server_room.glb": {
+    "source": "1260d00e408649c80f08420cdd1998b4dc5a788921a334692fdb84fdc01dd02c",
+    "optimized": "69cf71b1730861b7f99c80e7d7d6d64d2b11f82f50c725537f1e7da904c08e14"
+  },
+  "maps_3d/cybercity_street_02_neon_market_alley.glb": {
+    "source": "ce9f2cffb46bb53f973ba51ed69e94cc68269f809e93238d4d972dfc67252593",
+    "optimized": "5374770626df226e0cde12c5b35a490c6622371fdf139e3a6fa1228bede6ece2"
+  },
+  "maps_3d/cybercity_street_13_flood_prone_avenue.glb": {
+    "source": "7f5231a6c54f16fbd8c40c8853e4f2a8f7c36dd4e21fb7d1bbd727f4fdcd8894",
+    "optimized": "84a44fd7373f1323046a5b8b239a5ed089b5213ab9894e4d20a80bc382b5d495"
+  },
+  "maps_3d/wasteland_outdoor_05_irradiated_basin.glb": {
+    "source": "77900f5f2cf561ea54ae99b790fa16f7c4dc1e450e4ea6e551b8c3137cf14e77",
+    "optimized": "4fc43680c1539ad9dfd0bf6c001871505572f51794eace3f19cb27ca9b0a0dc1"
+  },
+  "maps_3d/wasteland_outdoor_11_convoy_crossing.glb": {
+    "source": "ff96a04cc5b58a8381794bf7ac44856f7328779ef6ac50a5ad5a96ea34e003fe",
+    "optimized": "7aba9489112506533c68cdc0a5457e7f908056102b113f1557fd2d7ee8c838ae"
+  }
+}

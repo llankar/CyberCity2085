@@ -1,5 +1,6 @@
 """Build an install-relative map index and a separate list of staging inputs."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -234,12 +235,31 @@ def actor_coverage(expected_ids, exports):
     return coverage
 
 
+def select_map_exports(assets, catalogue_root, approvals):
+    """Reuse a qualified compact GLB only for the exact source it replaced."""
+    selected = dict(assets)
+
+    def digest(path):
+        with path.open("rb") as stream:
+            return hashlib.file_digest(stream, "sha256").hexdigest()
+
+    for destination in assets.keys() & approvals.keys():
+        approved = approvals[destination]
+        optimized = catalogue_root / destination
+        if (optimized.is_file() and digest(assets[destination]) == approved["source"]
+                and digest(optimized) == approved["optimized"]):
+            selected[destination] = optimized
+    return selected
+
+
 def stage_portable_catalogue(output, maps, assets):
     output = output.resolve()
     if output.drive.upper() != "E:":
         raise ValueError("Stage the experimental catalogue on E:")
     if output.exists():
         raise FileExistsError(output)
+    approvals = json.loads(Path(__file__).with_name("optimized_map_exports.json").read_text())
+    assets = select_map_exports(assets, LAB / "current-catalogue", approvals)
     with TemporaryDirectory(dir=output.parent, prefix="catalogue-stage-") as temp:
         stage = Path(temp) / "payload"
         (stage / "maps_3d").mkdir(parents=True)

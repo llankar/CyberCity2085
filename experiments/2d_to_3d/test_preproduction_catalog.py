@@ -71,6 +71,31 @@ def test_portable_index_deduplicates_exports_without_lab_paths():
         assert geometry_by_export.setdefault(relative_path, geometry) == geometry, name
 
 
+def test_staging_uses_only_the_approved_source_and_compact_pair(tmp_path):
+    import hashlib
+    from portable_catalogue import select_map_exports
+
+    destination = "maps_3d/example.glb"
+    source = tmp_path / "source.glb"
+    compact = tmp_path / destination
+    compact.parent.mkdir()
+    source.write_bytes(b"original")
+    compact.write_bytes(b"compact")
+    assets = {destination: source}
+    approvals = {destination: {
+        "source": hashlib.sha256(b"original").hexdigest(),
+        "optimized": hashlib.sha256(b"compact").hexdigest(),
+    }}
+    assert select_map_exports(assets, tmp_path, approvals) == {destination: compact}
+    compact.write_bytes(b"unreviewed")
+    assert select_map_exports(assets, tmp_path, approvals) == assets
+    compact.write_bytes(b"compact")
+    source.write_bytes(b"rebuilt")
+    assert select_map_exports(assets, tmp_path, approvals) == assets
+    compact.unlink()
+    assert select_map_exports(assets, tmp_path, approvals) == assets
+
+
 def test_selector_contains_a_preview_for_each_original_tactical_map():
     experiment = Path(__file__).resolve().parent
     godot = experiment / "godot"
