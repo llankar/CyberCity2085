@@ -2673,3 +2673,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Soins et Psi Focus affichent les valeurs réelles sur les bénéficiaires. Vérification native sur Server Room.
 
 - DONE — Les indications simultanées sur une même unité sont espacées, y compris au bord supérieur gauche dans le scénario de régression. Les groupes denses restent à revoir.
+
+- DONE — Couverture de régression pour huit indications simultanées près du coin supérieur gauche.

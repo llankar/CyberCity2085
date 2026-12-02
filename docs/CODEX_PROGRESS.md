@@ -5113,3 +5113,9 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - unit_visual.gd tient compte des indications déjà présentes sur la même unité et essaie une rangée voisine lorsque la rangée initiale est occupée. La trajectoire reste bornée par les bords verticaux après placement.
 - weapon_balance_regression.gd vérifie deux indications simultanées sur la même unité près du bord supérieur gauche. Godot 4.6.3 : WEAPON_BALANCE_CHECKS_PASSED. Le scénario de soutien natif à 1080p a aussi passé. Captures et script dans E:/CyberCity2085-3d-lab/outputs/support-feedback-spacing.
 - Suite : mesurer l’effet d’une charge combinée en combat et vérifier les limites dans un groupe dense.
+
+### DONE — Régression des indications tactiques en groupe dense
+
+- weapon_balance_regression.gd vérifie huit indications de dégâts, soins, stress et saignement, dans le coin supérieur gauche. Les huit rectangles restent dans la fenêtre et disjoints à l’apparition.
+- Godot 4.6.3 headless : WEAPON_BALANCE_CHECKS_PASSED. Le scénario sollicite le placement réel avec des positions contrôlées. La superposition en mouvement lors d’un combat complet reste à examiner.
+- Suite : reprendre la finition visuelle du catalogue par famille et les mesures de performance sous charge.

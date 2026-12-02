@@ -125,6 +125,15 @@ func run() -> void:
 		support.position, support.get_combined_minimum_size() * support.scale)
 	assert(recipient.get_viewport_rect().encloses(support_rect) and not support_rect.intersects(edge_rect),
 		"Simultaneous damage and treatment labels for one unit stay distinct")
+	var visible_feedback: Array[Rect2] = [edge_rect, support_rect]
+	for message in ["-25 STRESS", "+12 HP", "-14", "BLEEDING STOPPED", "-8 / MISS", "-9"]:
+		var packed_label: Label = recipient._create_float_text(message, Color.WHITE)
+		var packed_bounds := packed_label.get_global_transform_with_canvas() * Rect2(
+			Vector2.ZERO, packed_label.get_combined_minimum_size())
+		assert(recipient.get_viewport_rect().encloses(packed_bounds))
+		assert(not visible_feedback.any(func(rect: Rect2): return rect.intersects(packed_bounds)),
+			"Closely spaced feedback near the corner remains legible: " + message)
+		visible_feedback.append(packed_bounds)
 	recipient.global_position = original_position
 	await create_timer(0.35).timeout
 	recipient.play_hit(3, true)
