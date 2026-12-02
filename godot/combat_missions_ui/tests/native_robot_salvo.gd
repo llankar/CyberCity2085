@@ -83,6 +83,7 @@ func run() -> void:
 	var hp_before: Array = enemies.map(func(unit: Dictionary): return unit.hp)
 	var ap_before: int = scene.player_units[0].ap
 	scene.selected_action = "Missile Salvo"
+	scene._visual_unit_hovered(0, true)
 	scene._apply_missile_salvo(target)
 	assert(scene._visual_fx.effects.any(func(effect: Dictionary): return effect.kind == "salvo_rocket") == not reduced_motion)
 	assert(scene._visual_fx.effects.any(func(effect: Dictionary):
@@ -92,6 +93,8 @@ func run() -> void:
 		var token = scene._unit_tokens["e%d" % index]
 		assert(not is_instance_valid(token._feedback_label))
 		assert(token._pending_hits == (1 if reduced_motion else 0))
+		assert(token.displayed_hp() == (enemies[index].hp if reduced_motion else hp_before[index]))
+	assert(scene._hud._displayed_target_hp() == (enemies[0].hp if reduced_motion else hp_before[0]))
 	var flight_time := 0.0
 	for effect: Dictionary in scene._visual_fx.effects:
 		if effect.kind == "salvo_rocket":
@@ -115,11 +118,13 @@ func run() -> void:
 	for i in enemies.size():
 		assert(enemies[i].hp < hp_before[i] and enemies[i].hp > 0)
 		var label: Label = scene._unit_tokens["e%d" % i]._feedback_label
+		assert(scene._unit_tokens["e%d" % i].displayed_hp() == enemies[i].hp)
 		assert(is_instance_valid(label) and label.is_visible_in_tree())
 		var rect := label.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, label.get_combined_minimum_size())
 		assert(not bounds.any(func(other: Rect2): return other.intersects(rect)))
 		bounds.append(rect)
 	assert(scene.player_units[0].ap == ap_before - scene._action_ap_cost("Missile Salvo"))
+	assert(scene._hud._displayed_target_hp() == enemies[0].hp)
 	assert(root.get_texture().get_image().save_png(output.path_join("salvo.png")) == OK)
 	print("NATIVE_ROBOT_SALVO_PASS flight=", flight_time, " ", bounds)
 	quit()

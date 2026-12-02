@@ -1955,15 +1955,24 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 
 func _present_player_attack_result(key: String, damage: int, hit: bool, lethal: bool, delay: float) -> void:
 	var token = _unit_tokens.get(key)
+	# A lethal result can hide the token or open the debrief in this update.
+	var deferred := delay > 0.0 and not lethal and is_inside_tree()
+	var pending_damage := damage if deferred and hit else 0
+	if pending_damage > 0 and is_instance_valid(token):
+		token.pending_impact_damage += pending_damage
 	var present := func():
-		if is_instance_valid(token) and (delay <= 0.0 or not token._death):
-			token.play_hit(damage, hit)
-			if lethal:
-				token.play_death()
+		if is_instance_valid(token):
+			token.pending_impact_damage -= pending_damage
+			if delay <= 0.0 or not token._death:
+				token.play_hit(damage, hit)
+				if lethal:
+					token.play_death()
+			token.queue_redraw()
+			if visual_mode and _hud.target_anchor_node == token:
+				_hud.queue_redraw()
 		if not hit:
 			CombatSignals.audio_event.emit("miss")
-	# A lethal result can hide the token or open the debrief in this update.
-	if delay > 0.0 and not lethal and is_inside_tree():
+	if deferred:
 		create_tween().tween_callback(present).set_delay(delay)
 	else:
 		present.call()

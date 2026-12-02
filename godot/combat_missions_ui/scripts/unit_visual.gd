@@ -15,6 +15,7 @@ var visual_quality := 2
 var model_body_visible := true
 var native_health_top := 0.0
 var native_health_lift := 0.0
+var pending_impact_damage := 0
 var model_action := "idle"
 var model_action_direction := Vector2.ZERO
 var model_action_sequence := 0
@@ -464,10 +465,17 @@ func _health_bar_rect(include_lift := true) -> Rect2:
 		top -= native_health_lift * pixel.y
 	return Rect2(Vector2(body.get_center().x-width*0.5,top-14*pixel.y),Vector2(width,6*pixel.y))
 
+func displayed_hp() -> int:
+	var hp := int(unit_data.get("hp", 0))
+	if hp <= 0 or pending_impact_damage == 0:
+		return hp
+	return mini(hp + pending_impact_damage, maxi(hp, int(unit_data.get("max_hp", hp))))
+
+
 func _health_segment_fills() -> Array[float]:
 	var maximum := maxf(1,float(unit_data.get("max_hp",1)))
 	var count := clampi(ceili(maximum/6.0),3,10)
-	var fraction := clampf(float(unit_data.get("hp",0))/maximum,0,1)
+	var fraction := clampf(float(displayed_hp())/maximum,0,1)
 	var result: Array[float] = []
 	for i in range(count): result.append(clampf(fraction*count-i,0,1))
 	return result

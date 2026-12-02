@@ -304,6 +304,12 @@ func _target_segments(rect: Rect2, hp: int, maximum: int) -> void:
 		if fill.size.x>0: draw_rect(fill,ENEMY_COL)
 		draw_rect(segment,Color(ENEMY_COL,0.75),false,0.8)
 
+func _displayed_target_hp() -> int:
+	if is_instance_valid(target_anchor_node) and target_anchor_node.has_method("displayed_hp"):
+		return target_anchor_node.displayed_hp()
+	return int(target_info.get("hp", 0))
+
+
 func _draw_target() -> void:
 	_target_rect = Rect2()
 	if target_info.is_empty(): return
@@ -327,8 +333,10 @@ func _draw_target() -> void:
 		_portrait(portrait,Rect2(x+12,y+12,74,76))
 		draw_rect(Rect2(x+12,y+12,74,76),Color(ENEMY_COL,0.8),false,1)
 	_ds(_fit(str(target_info.get("name","CONTACT")).to_upper(),rect.size.x-114,22),Vector2(x+98,y+30),22,TEXT)
-	_ds("HP  %d / %d" % [target_info.get("hp",0),target_info.get("max_hp",1)],Vector2(x+98,y+59),20,TEXT)
-	_target_segments(Rect2(x+98,y+70,rect.size.x-114,8),int(target_info.get("hp",0)),int(target_info.get("max_hp",1)))
+	var hp := _displayed_target_hp()
+	var max_hp := int(target_info.get("max_hp", 1))
+	_ds("HP  %d / %d" % [hp, max_hp],Vector2(x+98,y+59),20,TEXT)
+	_target_segments(Rect2(x+98,y+70,rect.size.x-114,8),hp,max_hp)
 	var shield := PackedVector2Array([Vector2(x+19,y+100),Vector2(x+29,y+97),Vector2(x+39,y+100),Vector2(x+38,y+113),Vector2(x+29,y+119),Vector2(x+20,y+113)])
 	draw_colored_polygon(shield,NEON)
 	_ds("DEFENSE: %d" % int(target_info.get("defense",0)),Vector2(x+53,y+116),18,TEXT)

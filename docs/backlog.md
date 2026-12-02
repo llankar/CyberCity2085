@@ -1053,3 +1053,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-CRATERED-WATERFRONT-QUAYSIDE Reconstruct paving within the five quayside fixture masks and preserve surveyed water pixels.
 
 - [x] 3D-BRIDGE-ACCESS-PAVING Restore patterned paving beneath the tower, buildings and guard posts on Bridge Access.
+
+- [x] TACTICAL-PLAYER-PROJECTILE-HEALTH Update visible health bars and target panel at nonlethal player projectile impact.
