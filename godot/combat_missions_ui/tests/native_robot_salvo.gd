@@ -108,6 +108,19 @@ func run() -> void:
 		await RenderingServer.frame_post_draw
 		assert(player.current_animation == expected_clip)
 		assert(root.get_texture().get_image().save_png(output.path_join("flight.png")) == OK)
+		if long_range:
+			var camera: Camera2D = scene._camera
+			var overview_position := camera.position
+			var overview_zoom := camera.zoom
+			camera.position = board.cell_to_world(origin) - Vector2(0, 30)
+			camera.zoom = Vector2.ONE * scene._close_zoom()
+			camera.force_update_scroll()
+			await RenderingServer.frame_post_draw
+			assert(player.current_animation == expected_clip)
+			assert(root.get_texture().get_image().save_png(output.path_join("launcher-close.png")) == OK)
+			camera.zoom = overview_zoom
+			camera.position = overview_position
+			camera.force_update_scroll()
 		await create_timer(flight_time * 0.5 + 0.04).timeout
 	await process_frame
 	await process_frame

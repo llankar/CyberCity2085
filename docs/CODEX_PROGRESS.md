@@ -5165,3 +5165,9 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - Un GLB candidat sur E: ajoute une pose de préparation, un recul du buste et des bras, puis le retour en garde sur 0,64 s. Les jambes gardent la pose d’attente. Le script vérifie la conservation du buffer original.
 - Godot 4.6.3, Convoy Crossing 1080p : NATIVE_ROBOT_SALVO_PASS avec le candidat et avec l’ancien GLB, 2 PA et 3 cibles. Preuves, modèle et script : E:/CyberCity2085-3d-lab/outputs/combat-robot-salvo-pose.
 - La capture montre le lancement mais la proximité des cibles masque la pose du châssis. Le GLB actif est conservé jusqu’à comparaison dégagée, notamment au zoom maximal.
+
+### DONE — Animation MissileSalvo dans le catalogue local
+
+- native_robot_salvo.gd capture aussi le lanceur au zoom maximal pendant le vol, puis rétablit le cadrage d’ensemble. Godot 4.6.3 à 1080p : NATIVE_ROBOT_SALVO_PASS avec Shoot et MissileSalvo à distance longue, pour 2 PA, trois cibles et 0,35 s de vol.
+- La comparaison dégagée montre un recul distinct mais discret des bras et du buste. Le GLB a été promu dans le catalogue actif sur E:, avec sauvegarde de la version précédente et SHA-256 vérifié. Le modèle actif passe également le cas réduit, sans vol différé.
+- Preuve : E:/CyberCity2085-3d-lab/outputs/combat-robot-salvo-pose, dont salvo-close-comparison.png et promotion-sha256.txt. Le mouvement est échantillonné sur une salve, sans revue cinématique complète. Suite : revenir à la couverture des autres châssis et aux performances sous charge.

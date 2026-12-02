@@ -2689,3 +2689,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Rotation et changement de sélection exercent le recalcul de la découpe du Combat Robot sur deux cartes natives.
 
 - IN_PROGRESS — Clip MissileSalvo candidat et sélection native vérifiés. Comparer les poses en plan dégagé avant de promouvoir le GLB.
+
+- DONE — MissileSalvo actif sur le Combat Robot local après comparaison native à longue distance. Le cas mouvement réduit passe également.
