@@ -1033,3 +1033,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-AERIAL-TACTICAL-SCALE Apply consistent tactical scale to the exact aircraft catalogue and exercise a native thruster craft movement order.
 
 - [x] 3D-AERIAL-EXTERIOR-REVIEW Compare the four thruster craft at tactical scale in the same exterior movement fixture.
+
+- [ ] 3D-BATTLE-TANK-TREADS Prototype complete. Compare animated shoes at tactical scale and resolve remaining overlap with the original painted belt before promotion.

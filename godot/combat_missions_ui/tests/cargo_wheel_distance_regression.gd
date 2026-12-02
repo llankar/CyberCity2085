@@ -5,8 +5,8 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	if args.size() != 4:
-		push_error("Expected map GLB, actor directory, visual key and wheel count")
+	if args.size() not in [4, 5]:
+		push_error("Expected map GLB, actor directory, visual key, wheel count and optional shoe count")
 		quit(1)
 		return
 	if FileAccess.file_exists(args[1].path_join("use_individual_models")):
@@ -36,12 +36,21 @@ func run() -> void:
 	var initial_wheels: Array[Transform3D] = []
 	for wheel: MeshInstance3D in wheels:
 		initial_wheels.append(wheel.transform)
+	var shoes := actor.find_children("TrackShoe_*", "MeshInstance3D", true, false)
+	var initial_shoes: Array[Vector3] = []
+	if args.size() == 5:
+		passed = passed and shoes.size() == int(args[4])
+		for shoe: MeshInstance3D in shoes:
+			initial_shoes.append(shoe.position)
 	var start := actor.position
 	token.position += Vector2(1, .35)
 	battlefield.sync_environment_actors(tokens, "v1")
 	var length := player.get_animation("Wheel_Roll").length
 	var expected := fposmod(start.distance_to(actor.position) * length / (TAU * maxf(radius, .001)), length)
 	passed = passed and expected > 0.0 and is_equal_approx(player.current_animation_position, expected)
+	for i in initial_shoes.size():
+		passed = passed and not shoes[i].position.is_equal_approx(initial_shoes[i])
+		initial_shoes[i] = shoes[i].position
 	var forward := actor.basis.z if args[2] == "enemy_raider_05_bike_scout" else actor.basis.x
 	for i in range(wheels.size()):
 		var wheel := wheels[i] as MeshInstance3D
@@ -50,6 +59,8 @@ func run() -> void:
 	passed = passed and forward.normalized().dot((actor.position - start).normalized()) > .99
 	battlefield.sync_environment_actors(tokens, "v1")
 	passed = passed and is_equal_approx(player.current_animation_position, expected)
+	for i in initial_shoes.size():
+		passed = passed and shoes[i].position.is_equal_approx(initial_shoes[i])
 	token.position += Vector2(1, .35)
 	token.model_action = "idle"
 	token.model_action_sequence += 1
