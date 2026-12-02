@@ -14,6 +14,7 @@ PROFILES = {
     "battle-tank": (12, 0.057, 0.028, 0.042),
     "railgun-destroyer": (10, 0.071, 0.028, 0.052),
 }
+HALFTRACK_PROFILE = "command-halftrack"
 
 
 def track_pose(distance, rear, front, height, radius):
@@ -37,24 +38,33 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--profile", choices=PROFILES, default="battle-tank")
+    parser.add_argument("--profile", choices=(*PROFILES, HALFTRACK_PROFILE), default="battle-tank")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.preferences.filepaths.save_version = 0
     bpy.context.scene.render.fps = 30
     bpy.ops.import_scene.gltf(filepath=str(args.source))
-    wheels = [obj for obj in bpy.context.scene.objects if obj.name.startswith("VehicleWheel_")]
-    wheel_count, radius, outboard_offset, width = PROFILES[args.profile]
-    if len(wheels) != wheel_count:
-        raise ValueError(f"{args.profile} requires {wheel_count} authored wheels")
-
-    rear, front = min(w.location.x for w in wheels), max(w.location.x for w in wheels)
-    height = wheels[0].location.z
-    half_track = max(abs(w.location.y) for w in wheels) + outboard_offset
+    halftrack = args.profile == HALFTRACK_PROFILE
+    if halftrack:
+        if bpy.data.objects.get("CommandHalftrackHull") is None:
+            raise ValueError("Expected the painted Command Halftrack hull")
+        # Side projection of the retained hull, with the ground sweep just below its painted belt.
+        rear, front, height = -0.39, 0.23, -0.17
+        radius, half_track, width = 0.052, 0.13, 0.045
+        nominal_travel = 0.30
+    else:
+        wheels = [obj for obj in bpy.context.scene.objects if obj.name.startswith("VehicleWheel_")]
+        wheel_count, radius, outboard_offset, width = PROFILES[args.profile]
+        if len(wheels) != wheel_count:
+            raise ValueError(f"{args.profile} requires {wheel_count} authored wheels")
+        rear, front = min(w.location.x for w in wheels), max(w.location.x for w in wheels)
+        height = wheels[0].location.z
+        half_track = max(abs(w.location.y) for w in wheels) + outboard_offset
+        nominal_travel = pi * wheels[0].dimensions.z
     perimeter = 2 * (front - rear) + tau * radius
     count = 36
     pitch = perimeter / count
-    travel = pitch * round(tau * (wheels[0].dimensions.z / 2) / pitch)
+    travel = pitch * round(nominal_travel / pitch)
 
     bpy.ops.mesh.primitive_cube_add(size=1)
     template = bpy.context.object
