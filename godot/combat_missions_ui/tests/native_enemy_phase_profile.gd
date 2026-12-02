@@ -60,6 +60,9 @@ func run() -> void:
 	for index in roles.size():
 		assert(board._actor_scenes.get("individual/" + ACTORS[roles[index]]) != null)
 	assert(board._actor_scenes.get("individual/robot_support") != null)
+	await RenderingServer.frame_post_draw
+	for entry: Dictionary in board._actor_models.values():
+		assert(not entry.token._art_sprite.visible and not entry.token._cast_shadow.visible)
 	var render_mode := args[2] if args.size() == 3 else "baseline"
 	match render_mode:
 		"baseline":

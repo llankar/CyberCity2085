@@ -285,32 +285,36 @@ func _draw() -> void:
 		var authored: Array=manifest.anchor_uv
 		anchor=Vector2(float(authored[0]),float(authored[1]))
 	_art_rect = Rect2(-anchor.x*width,-anchor.y*height,width,height)
-	# Keep the source texture data-only; a separate sprite isolates the material
-	# from HP bars, selection diamonds and floating combat text.
-	_art_sprite.texture = tex
-	_art_sprite.region_rect = source
-	_art_sprite.position = _art_rect.position
-	_art_sprite.scale = _art_rect.size / source.size
-	_art_sprite.modulate = Color(0.36,0.4,0.44) if dead else Color.WHITE
-	_art_sprite.visible = model_body_visible
-	# The same source/frame casts a flattened silhouette for every entity family.
-	# A foot at (0,0) stays fixed; tall art projects to the lower right on the floor.
-	_cast_shadow.texture=tex
-	_cast_shadow.region_rect=source
-	var art_scale:=_art_rect.size/source.size
-	var projection: Vector2=PRESENTATION.shadow_projection(unit_data,visual_key)
-	_cast_shadow.transform=Transform2D(Vector2(art_scale.x,0),projection*art_scale.y,Vector2(_art_rect.position.x+projection.x*_art_rect.position.y,projection.y*_art_rect.position.y))
-	_shadow_material.set_shader_parameter("shadow_opacity",PRESENTATION.shadow_opacity(unit_data,visual_key))
-	_cast_shadow.visible=model_body_visible and visual_quality>0 and not dead
-	_shadow_material.set_shader_parameter("frame_uv",Vector4(source.position.x/tex.get_width(),source.position.y/tex.get_height(),source.end.x/tex.get_width(),source.end.y/tex.get_height()))
 	var pixel := _screen_pixel()
-	var texture_size := tex.get_size()
-	var sample_step := source.size / _art_rect.size * pixel / texture_size
-	_art_material.set_shader_parameter("outline_step",sample_step*(1.8 if is_active or is_targeted else 1.35))
-	_art_material.set_shader_parameter("frame_uv",Vector4(source.position.x/texture_size.x,source.position.y/texture_size.y,source.end.x/texture_size.x,source.end.y/texture_size.y))
-	_art_material.set_shader_parameter("rim_color",Color(1.0,0.45,0.38) if is_enemy else Color(0.40,0.88,0.94))
-	_art_material.set_shader_parameter("fallen",dead)
-	_art_material.set_shader_parameter("focus_strength",1.0 if is_active or is_targeted else 0.0)
+	if model_body_visible:
+		# Keep the source texture data-only; a separate sprite isolates the material
+		# from HP bars, selection diamonds and floating combat text.
+		_art_sprite.texture = tex
+		_art_sprite.region_rect = source
+		_art_sprite.position = _art_rect.position
+		_art_sprite.scale = _art_rect.size / source.size
+		_art_sprite.modulate = Color(0.36,0.4,0.44) if dead else Color.WHITE
+		_art_sprite.show()
+		# The same source/frame casts a flattened silhouette for every entity family.
+		# A foot at (0,0) stays fixed; tall art projects to the lower right on the floor.
+		_cast_shadow.texture=tex
+		_cast_shadow.region_rect=source
+		var art_scale:=_art_rect.size/source.size
+		var projection: Vector2=PRESENTATION.shadow_projection(unit_data,visual_key)
+		_cast_shadow.transform=Transform2D(Vector2(art_scale.x,0),projection*art_scale.y,Vector2(_art_rect.position.x+projection.x*_art_rect.position.y,projection.y*_art_rect.position.y))
+		_shadow_material.set_shader_parameter("shadow_opacity",PRESENTATION.shadow_opacity(unit_data,visual_key))
+		_cast_shadow.visible=visual_quality>0 and not dead
+		_shadow_material.set_shader_parameter("frame_uv",Vector4(source.position.x/tex.get_width(),source.position.y/tex.get_height(),source.end.x/tex.get_width(),source.end.y/tex.get_height()))
+		var texture_size := tex.get_size()
+		var sample_step := source.size / _art_rect.size * pixel / texture_size
+		_art_material.set_shader_parameter("outline_step",sample_step*(1.8 if is_active or is_targeted else 1.35))
+		_art_material.set_shader_parameter("frame_uv",Vector4(source.position.x/texture_size.x,source.position.y/texture_size.y,source.end.x/texture_size.x,source.end.y/texture_size.y))
+		_art_material.set_shader_parameter("rim_color",Color(1.0,0.45,0.38) if is_enemy else Color(0.40,0.88,0.94))
+		_art_material.set_shader_parameter("fallen",dead)
+		_art_material.set_shader_parameter("focus_strength",1.0 if is_active or is_targeted else 0.0)
+	else:
+		_art_sprite.hide()
+		_cast_shadow.hide()
 	_card_w = width
 	_card_h = height
 	_sh = visible_height
