@@ -66,5 +66,52 @@ func run() -> void:
 		assert(root.get_texture().get_image().save_png(args[1].path_join("%s.png" % attacker.role)) == OK)
 		print("STARTER_ACTION ", attacker.name, " ", action, " distance=", trial[1],
 			" AP=", ap - attacker.ap, " damage=", hp - enemy.hp, " hit_chance=", chance)
+	await check_spotter(scene, enemy, args[1])
 	print("NATIVE_STARTER_LOADOUTS_PASS")
 	quit()
+
+
+func check_spotter(scene, enemy: Dictionary, output: String) -> void:
+	var board = scene._battlefield
+	var sniper: Dictionary = scene.player_units[1]
+	var spotter: Dictionary = scene.player_units[0]
+	var origin: Vector2i = sniper.position
+	var distance: int = scene._vision_range(sniper) + 1
+	assert(distance <= scene._action_range("Precision Shot"))
+	var destination := Vector2i(-1, -1)
+	var spot := Vector2i(-1, -1)
+	for cell: Vector2i in board.reachable_cells(origin, distance):
+		var offset := cell - origin
+		if absi(offset.x) + absi(offset.y) != distance or not board.has_los(origin, cell, []):
+			continue
+		var adjacent: Array[Vector2i] = board.reachable_cells(cell, 1)
+		if not adjacent.is_empty():
+			destination = cell
+			spot = adjacent[0]
+			break
+	assert(destination.x >= 0)
+	for index in [0, 2, 3]:
+		scene.player_units[index].hp = 0
+	enemy.merge({"position": destination, "hp": 100}, true)
+	scene._spawn_all_tokens()
+	scene._update_player_visibility()
+	scene._on_unit_clicked(1, false)
+	sniper.ap = 4
+	assert(not scene._is_enemy_visible_to_player(0))
+	scene._attack_enemy(0, "Precision Shot")
+	assert(sniper.ap == 4 and enemy.hp == 100)
+
+	spotter.hp = spotter.max_hp
+	spotter.position = spot
+	scene._spawn_all_tokens()
+	scene._update_player_visibility()
+	scene._sync_display()
+	assert(scene._is_enemy_visible_to_player(0))
+	scene._execute_action("Precision Shot")
+	seed(1)
+	scene._on_unit_clicked(0, true)
+	assert(sniper.ap == 2 and enemy.hp == 89, "A spotted hostile within weapon range permits the shot")
+	await create_timer(0.28).timeout
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(output.path_join("spotter.png")) == OK)
+	print("STARTER_SPOTTER distance=", distance, " AP=2, damage=", 100 - enemy.hp)
