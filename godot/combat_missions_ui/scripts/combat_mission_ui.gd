@@ -1924,9 +1924,8 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 		var travel := _visual_attack(akey, ekey, atype, action_name, aim_point)
 		if visual_mode and not reaction and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
 			feedback_delay = travel
-	# The weapon report happens when the shot leaves the barrel, independently
-	# of the later hit roll. This keeps missed sniper shots audible too.
-	if atype == "FIRE":
+	# Fire and PSI casting sounds belong to the action, including misses.
+	if atype in ["FIRE", "PSI"]:
 		CombatSignals.audio_event.emit(_attack_audio_event(attacker, action_name, atype))
 
 	if not hit:
@@ -1958,7 +1957,7 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 	var final_shot_hp := hp_before if lethal and victory else 0
 	var deferred := _present_player_attack_result(ekey, damage, true, lethal, feedback_delay, final_shot_hp)
 
-	if atype != "FIRE":
+	if atype not in ["FIRE", "PSI"]:
 		CombatSignals.audio_event.emit(_attack_audio_event(attacker, action_name, atype))
 	CombatSignals.unit_attacked.emit(
 		attacker_index, false, target_index, true, damage, true)

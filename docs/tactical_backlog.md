@@ -2729,3 +2729,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Le Crawler mutant dispose du clip Shoot et le joue dans une phase adverse native.
 
 - DONE — PsiCast présent sur les 27 modèles humains. Dix-huit nouveaux gestes contrôlés en natif et Psi Focus vérifié avec Rook.
+
+- DONE — Mind Spike vérifié avec deux équipements et deux modèles natifs. L’événement sonore est émis aussi en cas de miss.

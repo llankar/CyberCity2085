@@ -5289,3 +5289,9 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - append_agent_psi.py adapte le geste de l’avant-bras gauche d’Oracle à cette série. Godot 4.6.3 a vérifié les 18 modèles exacts, la main en mouvement et le pied fixe. La planche montre des poses distinctes et des équipements reconstruits dont les extrémités restent parfois irrégulières.
 - Sur Server Room en 1080p, le scénario contrôlé a déclenché Psi Focus avec Rook équipé, dépensé 1 PA et soulagé le stress sur deux agents. Dix-huit GLB promus après sauvegarde, avec conservation du buffer et des anciens clips. Les 27 GLB humains ont maintenant un PsiCast.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/loadout-psi-animations. Suite : vérifier Mind Spike sur plusieurs équipements et contrôler les accessoires près du bras pendant le geste.
+
+### DONE — Mind Spike sur deux équipements humains
+
+- combat_mission_ui.gd déclenche le son de lancement PSI que la cible soit touchée ou manquée. Le son reste unique par action.
+- native_mind_spike_loadouts.gd valide Rook et Longshot, équipés respectivement d’un Echo Implant et d’un Neural Spike via le payload Python. Godot 4.6.3 sur Server Room à 1080p : NATIVE_MIND_SPIKE_LOADOUTS_PASS, 1 PA et PsiCast dans les deux cas, 7 dégâts pour Rook et aucun sur le tir manqué de Longshot. Le test vérifie l’événement sonore, avec audio de sortie désactivé.
+- Weapon Balance passe. Handoff et captures : E:/CyberCity2085-3d-lab/outputs/loadout-mind-spike. Suite : vérifier les autres actions non couvertes et la cohérence du catalogue de livraison.
