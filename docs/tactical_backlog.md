@@ -2677,3 +2677,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Couverture de régression pour huit indications simultanées près du coin supérieur gauche.
 
 - IN_PROGRESS — Revue artistique des agents au zoom tactique. Convoy Crossing capturé pour quatre agents. Contraste de Null sur débris à affiner.
+
+- IN_PROGRESS — Null : le changement de couleur des petits accents est insuffisant au zoom initial. Le prochain essai cible une surface plus large du manteau ou du harnais.

@@ -5126,3 +5126,10 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - Godot 4.6.3 sur RTX 5070 Ti : NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS. Captures relues dans E:/CyberCity2085-3d-lab/outputs/current-squad-silhouettes, avec handoff.json.
 - Longshot et Oracle se détachent du sol à ces deux zooms. Null reste moins lisible à distance contre les débris. Rook se détache surtout par son vert. Suite : comparer la silhouette de Null sur un second sol et examiner la possibilité d’un contraste local sur son équipement.
 - L’échantillon statique de 120 images mesure 16,61 ms/image en moyenne. La charge active et les autres familles ne sont pas couvertes par ce lot.
+
+### IN_PROGRESS — Contraste de Null selon le terrain
+
+- Variante GLB isolée : conversion cyan vers ambre des accents de la texture de Null, sur 12 396 pixels. Le script ajoute l’image au GLB en conservant les buffers existants de géométrie et d’animation.
+- Quatre essais Godot 4.6.3 à 1080p réussis avec les identifiants exacts : original et variante sur Convoy Crossing et Server Room, au zoom initial et maximal.
+- Revue : l’ambre est visible sur le haut du torse au zoom maximal. Au zoom initial la surface modifiée est trop petite pour améliorer clairement la silhouette sur les débris. Variante gardée à titre expérimental.
+- Preuves et script : E:/CyberCity2085-3d-lab/outputs/null-material-review. Suite : accentuer un panneau plus large du manteau ou du harnais, puis comparer aux mêmes cadrages.
