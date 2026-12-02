@@ -77,6 +77,8 @@ func run() -> void:
 		quit()
 		return
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	var native_viewport: SubViewport = board._environment_view
+	var native_viewport_rid := native_viewport.get_viewport_rid()
 	for sample in 3:
 		seed(1)
 		var frames: Array[float] = []
@@ -84,6 +86,9 @@ func run() -> void:
 		var last := start
 		var dispatch := 0
 		var observed_pending_hp := false
+		var native_draw_calls := 0
+		var native_primitives := 0
+		var shadow_draw_calls := 0
 		var turn: int = scene.turn_number
 		scene._end_player_turn()
 		assert(is_equal_approx(scene.enemy_turn_timer, 0.45))
@@ -92,6 +97,12 @@ func run() -> void:
 			var now := Time.get_ticks_usec()
 			frames.append((now - last) / 1000.0)
 			last = now
+			native_draw_calls += RenderingServer.viewport_get_render_info(native_viewport_rid,
+				RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME)
+			native_primitives += RenderingServer.viewport_get_render_info(native_viewport_rid,
+				RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, RenderingServer.VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME)
+			shadow_draw_calls += RenderingServer.viewport_get_render_info(native_viewport_rid,
+				RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME)
 			if dispatch == 0 and scene.enemy_turn_timer <= 0.0:
 				dispatch = now
 			if recipient.pending_impact_damage > 0:
@@ -110,6 +121,10 @@ func run() -> void:
 			" presentation_ms=", (last-dispatch)/1000.0,
 			" p95_frame_ms=", frames[ceili(frames.size()*.95)-1],
 			" max_frame_ms=", frames.back(), " HP=", scene.player_units[0].hp)
+		print("NATIVE_WORKLOAD frames=", frames.size(),
+			" mean_visible_draw_calls=", float(native_draw_calls) / frames.size(),
+			" mean_visible_primitives=", float(native_primitives) / frames.size(),
+			" mean_shadow_draw_calls=", float(shadow_draw_calls) / frames.size())
 	print("NATIVE_ENEMY_PHASE_PACING_PASS ", map_id)
 	quit()
 

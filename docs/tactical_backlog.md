@@ -2739,3 +2739,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE - Le calcul de la bouche du canon ne met a jour que le tireur. Regressions natives Support Drone et Holo PSI reussies.
 
 - DONE — Temps de trame mesurés pendant des tours adverses natifs sur Convoy Crossing et Factory Floor. La scène intérieure reste au-delà du budget de 16,67 ms au p95.
+
+- DONE — Compteurs du viewport natif relevés en combat. Factory Floor atteint environ 1 812 appels visibles par trame contre 140 pour Convoy Crossing.
+- TODO — Tester le regroupement des pièces statiques de Factory Floor et comparer la découpe et le rendu natifs.

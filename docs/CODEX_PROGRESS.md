@@ -5318,3 +5318,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Godot 4.6.3, OpenGL Compatibility, RTX 5070 Ti, 1920 × 1080. Trois tours adverses à trois ennemis par carte, avec modèles natifs du catalogue actif. NATIVE_ENEMY_PHASE_PACING_PASS sur Convoy Crossing et Factory Floor, avec la même progression de PV du Phantom (200 → 180 → 160 → 140).
 - Temps par tour et p95 des trames : 834–910 ms et 15,66–16,07 ms sur Convoy Crossing, 842–923 ms et 18,49–19,25 ms sur Factory Floor. Pics jusqu’à 38,69 ms. Cet échantillon de l’état courant ne mesure pas un gain avant/après.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/shooter-sync-native. Suite : isoler le surcoût de Factory Floor avec le même scénario et poursuivre la revue artistique.
+
+### DONE — Charge de rendu pendant les tours adverses
+
+- Le scénario de phase adverse relève maintenant les appels de rendu et les primitives du viewport 3D pendant les trois tours. Godot 4.6.3 en OpenGL Compatibility, RTX 5070 Ti, 1080p : scénario réussi sur les deux cartes.
+- Factory Floor : environ 1 812 appels et 1,44 million de primitives visibles par trame, p95 de 18,92 à 20,77 ms. Convoy Crossing : 140 appels et 680 392 primitives, p95 de 14,47 à 15,25 ms. La passe d’ombres est rapportée à zéro par ce compteur sur les deux cartes, donc son coût reste indéterminé.
+- Preuve : E:/CyberCity2085-3d-lab/outputs/native-workload. Suite : comparer un regroupement des petites pièces statiques de Factory Floor par matériau, en conservant les groupes de découpe.
