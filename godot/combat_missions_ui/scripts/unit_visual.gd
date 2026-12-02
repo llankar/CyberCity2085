@@ -13,6 +13,7 @@ var _shadow_material: ShaderMaterial
 var terrain_scale := 1.0
 var visual_quality := 2
 var model_body_visible := true
+var native_health_top := 0.0
 var model_action := "idle"
 var model_action_direction := Vector2.ZERO
 var model_action_sequence := 0
@@ -457,7 +458,8 @@ func _health_bar_rect() -> Rect2:
 	var pixel := _screen_pixel()
 	var body := _visible_body_rect()
 	var width := clampf(body.size.y/pixel.y*1.05,48,108)*pixel.x
-	return Rect2(Vector2(body.get_center().x-width*0.5,body.position.y-14*pixel.y),Vector2(width,6*pixel.y))
+	var top := body.position.y if model_body_visible else minf(body.position.y, native_health_top)
+	return Rect2(Vector2(body.get_center().x-width*0.5,top-14*pixel.y),Vector2(width,6*pixel.y))
 
 func _health_segment_fills() -> Array[float]:
 	var maximum := maxf(1,float(unit_data.get("max_hp",1)))

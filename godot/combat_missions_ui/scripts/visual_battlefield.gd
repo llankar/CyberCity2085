@@ -386,6 +386,10 @@ func weapon_muzzle_position(key: String, tokens: Dictionary, active_key: String,
 	var point := socket.global_position if socket != null else skeleton.to_global(
 		skeleton.get_bone_global_pose(skeleton.find_bone("WeaponMuzzle")).origin)
 	player.seek(elapsed, true)
+	return _environment_point_to_world(point)
+
+
+func _environment_point_to_world(point: Vector3) -> Vector2:
 	var camera := _environment_view.get_camera_3d()
 	var pixel := camera.unproject_position(point) / Vector2(_environment_view.size)
 	var projection := Transform2D(_environment_uvs[1] - _environment_uvs[0],
@@ -398,6 +402,7 @@ func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 		return
 	# All actors share the same non-orthogonal projection in this sync.
 	var inverse := Transform2D(_u_axis, _v_axis, iso_origin).affine_inverse()
+	var health_height_scale := _environment_point_to_world(Vector3.UP).y - _environment_point_to_world(Vector3.ZERO).y
 	for key in _actor_models.keys():
 		if not tokens.has(key) or _actor_models[key].token != tokens[key]:
 			_actor_models[key].model.queue_free()
@@ -433,6 +438,7 @@ func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 			token.queue_redraw()
 			_actor_models[key] = {"token": token, "model": model}
 		var actor: Node3D = _actor_models[key].model
+		token.native_health_top = health_height_scale * float(actor.get_meta("health_height", 0.0))
 		var uv := inverse * Vector2(token.position)
 		var target := Vector3(uv.x * GRID_COLS - GRID_COLS * .5, 0,
 			uv.y * GRID_ROWS - GRID_ROWS * .5)
@@ -593,6 +599,12 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 				actor.set_meta("facing_offset", -PI * 0.5)
 		player.animation_finished.connect(_on_actor_clip_finished.bind(actor))
 		_update_actor_clip(actor, "idle")
+	var health_height := 0.0
+	for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
+		if mesh.is_visible_in_tree() and mesh.mesh != null:
+			var bounds := (actor.global_transform.affine_inverse() * mesh.global_transform) * mesh.get_aabb()
+			health_height = maxf(health_height, bounds.end.y)
+	actor.set_meta("health_height", health_height)
 	return actor
 
 

@@ -1014,4 +1014,4 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-ACTOR-MIPMAP-IMPACT Measure one paired native workload and review a tactical crop after enabling actor mipmaps.
 
 - [x] 3D-CURRENT-SURFACE-TRIAGE Refresh active body topology counts and sample Heavy Breacher movement, firing and death.
-- [ ] 3D-NATIVE-HEALTH-ANCHOR Review native actor health bar height against projected silhouettes.
+- [x] 3D-NATIVE-HEALTH-ANCHOR Place health bars above projected native model height and check Heavy Breacher readability.

@@ -56,6 +56,8 @@ func run() -> void:
 		assert(board._actor_scenes.get("individual/" + visual_id) != null)
 		var model: Node3D = board._actor_models["p%d" % index].model
 		assert(has_mipmapped_albedo(model), visual_id)
+		assert(token.native_health_top < 0.0, visual_id)
+		assert(token._health_bar_rect().end.y < token.native_health_top, visual_id)
 		assert(action in scene._hud._visible_actions)
 		if action == "Precision Shot":
 			var overwatch := scene._hud._action_btns["Overwatch"] as Button
