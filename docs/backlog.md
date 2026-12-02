@@ -955,3 +955,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] MEDEVAC-PATIENT-DEBRIEF - Name the rescued operative in the mission debrief.
 
 - [x] UI-BACKGROUND-ART - Integrate supplied backgrounds into the title menu, deployment and mission debrief.
+
+- [x] 3D-POWER-ARMOR-SERVO-PUNCH Verify both powered suits play native melee and distinguish the contact effect from a blade swing.
+- [ ] 3D-SUPPORT-ACTIONS Review the remaining support-action animation and impact timing at tactical zoom.
