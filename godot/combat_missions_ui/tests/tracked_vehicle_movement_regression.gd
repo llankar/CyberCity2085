@@ -12,8 +12,8 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	if args.size() != 1:
-		push_error("Expected the native map GLB")
+	if args.size() not in [1, 2]:
+		push_error("Expected the native map GLB and optional Halftrack candidate directory")
 		quit(1)
 		return
 	var field = load("res://scripts/visual_battlefield.gd").new()
@@ -23,7 +23,9 @@ func run() -> void:
 		quit(1)
 		return
 	field._compute_rect()
-	for visual_id: String in VEHICLES:
+	for visual_id: String in (VEHICLES if args.size() == 1 else [VEHICLES[2]]):
+		if args.size() == 2:
+			field._actor_root = args[1]
 		var token = load("res://scripts/unit_visual.gd").new()
 		token.unit_data = {"role": "vehicle", "hp": 30, "visual_asset": visual_id}
 		root.add_child(token)
@@ -38,15 +40,21 @@ func run() -> void:
 		var expected_scanners := 2 if visual_id.ends_with("halftrack") else (1 if visual_id.ends_with("mine_clearer") else 0)
 		assert(scanners.size() == expected_scanners, visual_id)
 		var animation := actor.get_meta("animation_player") as AnimationPlayer
+		var tread := actor.get_meta("tread_player") as AnimationPlayer if args.size() == 2 else null
+		if args.size() == 2:
+			assert(tread != null and not tread.is_playing())
 		for leg in range(1, path.size()):
 			var source: Vector2 = field.cell_to_world(path[leg - 1])
 			var destination: Vector2 = field.cell_to_world(path[leg])
 			token.play_action("move", destination)
 			var actor_start := actor.position
+			var tread_start := tread.current_animation_position if tread != null else 0.0
 			token.position = source.lerp(destination, 0.5)
 			field.sync_environment_actors(tokens, "v0")
 			assert(is_equal_approx(actor.position.distance_to(actor_start), 0.5), visual_id)
 			assert(actor.basis.x.normalized().dot(actor_start.direction_to(actor.position)) > 0.99, visual_id)
+			if tread != null:
+				assert(not is_equal_approx(tread.current_animation_position, tread_start))
 			if not scanners.is_empty():
 				assert(animation.current_animation == "Idle", visual_id)
 				animation.seek(0.0, true)
@@ -61,8 +69,11 @@ func run() -> void:
 			field.sync_environment_actors(tokens, "v0")
 			assert(is_equal_approx(actor.position.distance_to(actor_start), 1.0), visual_id)
 			var settled := actor.position
+			var settled_phase := tread.current_animation_position if tread != null else 0.0
 			field.sync_environment_actors(tokens, "v0")
 			assert(actor.position.is_equal_approx(settled), visual_id)
+			if tread != null:
+				assert(is_equal_approx(tread.current_animation_position, settled_phase))
 		field.sync_environment_actors({}, "")
 		token.queue_free()
 		print("TRACKED_MOVE_PASS ", visual_id)

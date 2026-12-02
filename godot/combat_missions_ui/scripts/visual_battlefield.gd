@@ -461,10 +461,16 @@ func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 			_update_actor_clip(actor, token.model_action, true)
 		if wheel_radius > 0.0 and token.model_action == "move":
 			_sync_wheel_roll(actor, motion.length() if already_placed else 0.0, wheel_radius)
+		var tread_player := actor.get_meta("tread_player") as AnimationPlayer if actor.has_meta("tread_player") else null
+		if tread_player != null and already_placed and motion.length_squared() > 0.0:
+			# One authored loop advances seven shoe pitches on this hull.
+			var period := 2.2 * (2.0 * (0.62 + PI * 0.052)) * 7.0 / 36.0
+			_seek_distance_cycle(actor, tread_player, "Wheel_Roll", "tread_phase", motion.length(), period)
 		var stride := float(actor.get_meta("walk_cycle_distance", 0.0))
 		if stride > 0.0:
 			if token.model_action == "move":
-				_seek_distance_cycle(actor, "Walk", "walk_phase", motion.length() if already_placed else 0.0, stride)
+				_seek_distance_cycle(actor, actor.get_meta("animation_player"), "Walk", "walk_phase",
+					motion.length() if already_placed else 0.0, stride)
 			else:
 				actor.set_meta("walk_phase", 0.0)
 	if not _actor_models.is_empty():
@@ -618,6 +624,18 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 			# The mounted Scout is authored along the forward Z axis.
 			if body.find_child("BikeScoutMounted", true, false) == null:
 				actor.set_meta("facing_offset", -PI * 0.5)
+		if visual_key == "vehicle_terrestrial_military_07_drone_command_halftrack" \
+				and player.has_animation("Wheel_Roll") and body.find_child("TankTrackShoes", true, false) != null:
+			var tread_player := AnimationPlayer.new()
+			tread_player.root_node = player.root_node
+			var library := AnimationLibrary.new()
+			library.add_animation("Wheel_Roll", player.get_animation("Wheel_Roll"))
+			tread_player.add_animation_library("", library)
+			player.get_parent().add_child(tread_player)
+			tread_player.play("Wheel_Roll")
+			tread_player.pause()
+			tread_player.seek(0.0, true)
+			actor.set_meta("tread_player", tread_player)
 		player.animation_finished.connect(_on_actor_clip_finished.bind(actor))
 		_update_actor_clip(actor, "idle")
 	var health_height := 0.0
@@ -630,11 +648,11 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 
 
 func _sync_wheel_roll(actor: Node3D, distance: float, radius: float) -> void:
-	_seek_distance_cycle(actor, "Wheel_Roll", "wheel_phase", distance, TAU * radius)
+	_seek_distance_cycle(actor, actor.get_meta("animation_player"), "Wheel_Roll", "wheel_phase", distance, TAU * radius)
 
 
-func _seek_distance_cycle(actor: Node3D, clip: StringName, phase_key: StringName, distance: float, period: float) -> void:
-	var player := actor.get_meta("animation_player") as AnimationPlayer
+func _seek_distance_cycle(actor: Node3D, player: AnimationPlayer, clip: StringName,
+		phase_key: StringName, distance: float, period: float) -> void:
 	var length := player.get_animation(clip).length
 	var phase := float(actor.get_meta(phase_key, 0.0))
 	phase = fposmod(phase + distance / period * length, length)
@@ -702,6 +720,8 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 		"cover": ["coverstudy", "crouch"], "hit": ["hit"], "death": ["death"],
 	}.get(action, [])
 	for pattern: String in patterns + ["idle", "hard stand", "rotor_spin"]:
+		if pattern == "wheel_roll" and actor.has_meta("tread_player"):
+			continue
 		for clip_name in player.get_animation_list():
 			if pattern in clip_name.to_lower():
 				var looped := pattern in ["idle", "hard stand", "rotor_spin", "walk", "wheel_roll"]
