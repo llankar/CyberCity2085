@@ -2717,3 +2717,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Rust Mangler retouché dans le catalogue local après comparaison native sur deux terrains. Revue en situation ennemie encore ouverte.
 
 - DONE — Rust Mangler actif vérifié comme ennemi en déplacement et au tir à 1080p. Cycle de toxine hors du scénario.
+
+- DONE — Visée de toxine et nappe active distinguées par la couleur et le motif. Cycle ennemi natif vérifié.

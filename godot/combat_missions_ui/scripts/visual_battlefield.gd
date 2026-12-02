@@ -43,13 +43,19 @@ func _screen_unit() -> float:
 	return 1.0 / maxf(0.01, absf(get_global_transform_with_canvas().get_scale().x))
 
 func _draw_range_highlights() -> void:
-	for cell: Vector2i in toxin_markers:
-		var polygon := _iso_corners_inner(cell, 0.62)
-		var color := Color(0.67, 0.38, 1.0, 0.5 if toxin_markers[cell] else 0.24)
-		draw_colored_polygon(polygon, color)
-		polygon.append(polygon[0])
-		draw_polyline(polygon, Color(0.83, 0.63, 1.0), 1.5 * _screen_unit(), true)
 	var pixel := _screen_unit()
+	for cell: Vector2i in toxin_markers:
+		var active: bool = toxin_markers[cell]
+		var polygon := _iso_corners_inner(cell, 0.84)
+		draw_colored_polygon(polygon, Color(0.67, 0.38, 1.0, 0.42 if active else 0.16))
+		polygon.append(polygon[0])
+		draw_polyline(polygon, Color(0.04, 0.015, 0.07, 0.9), 5.0 * pixel, true)
+		if active:
+			draw_polyline(polygon, Color(0.88, 0.66, 1.0), 2.0 * pixel, true)
+		else:
+			for index in range(polygon.size() - 1):
+				draw_dashed_line(polygon[index], polygon[index + 1], Color(1.0, 0.76, 0.36),
+					2.0 * pixel, 6.0 * pixel, true, true)
 	if not has_environment_model():
 		for cell: Vector2i in move_range_cells:
 			var corners := _iso_corners_inner(cell,MOVE_MARKER_SCALE)

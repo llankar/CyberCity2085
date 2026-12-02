@@ -5251,3 +5251,9 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - native_enemy_phase_pacing.gd --rust-mangler place le modèle exact du catalogue actif à une case au-delà de sa portée avec ligne de vue, puis déclenche le tour adverse par le chemin normal. La position de départ et la visée sont contrôlées.
 - Godot 4.6.3, Convoy Crossing, 1080p : NATIVE_RUST_MANGLER_PASS damage=9. L’IA a avancé et tiré, déclenchant Walk et Shoot, puis la phase joueur a repris. Les captures montrent la teinte rouille au zoom de départ. Elles ne couvrent pas le cycle de toxine.
 - Captures et handoff : E:/CyberCity2085-3d-lab/outputs/rust-mangler-native-enemy. Suite : examiner la lisibilité des menaces de zone pendant la phase ennemie.
+
+### DONE — Avertissement de toxine et nappe active
+
+- visual_battlefield.gd distingue la case visée par un contour ambre en pointillés et la nappe active par un contour violet continu et un remplissage plus dense. Les deux utilisent un liseré sombre et une emprise plus large, lisible sous le jeton.
+- native_enemy_phase_pacing.gd --rust-toxin : NATIVE_RUST_TOXIN_PASS sur Convoy Crossing, Godot 4.6.3, 1080p. Deux tours adverses ont produit d’abord la visée sans dégât, puis la nappe et la perte d’un PV. La régression Fog of War passe également.
+- Captures : E:/CyberCity2085-3d-lab/outputs/rust-toxin-presentation. Suite : comparer la lisibilité des autres menaces à retardement et reprendre les cas visuels encore ouverts.

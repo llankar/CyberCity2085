@@ -11,7 +11,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--factory", "--rust-mangler"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--factory", "--rust-mangler", "--rust-toxin"]),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args
 	var catalogue := args[0]
@@ -40,8 +40,8 @@ func run() -> void:
 	board._actor_root = catalogue.path_join("actors_3d")
 	board._actor_scenes.clear()
 	var origin: Vector2i = scene.player_units[0].position
-	if "--rust-mangler" in args:
-		quit(0 if await verify_rust_mangler(scene, origin, output) else 1)
+	if "--rust-mangler" in args or "--rust-toxin" in args:
+		quit(0 if await verify_rust_mangler(scene, origin, output, "--rust-toxin" in args) else 1)
 		return
 	var enemies: Array[Dictionary] = []
 	var roles := ACTORS.keys()
@@ -113,7 +113,7 @@ func run() -> void:
 	print("NATIVE_ENEMY_PHASE_PACING_PASS ", map_id)
 	quit()
 
-func verify_rust_mangler(scene, origin: Vector2i, output: String) -> bool:
+func verify_rust_mangler(scene, origin: Vector2i, output: String, toxin: bool) -> bool:
 	const VISUAL := "enemy_mutant_20_rust_mangler"
 	var board = scene._battlefield
 	var enemy: Dictionary = scene.enemy_units[0]
@@ -121,7 +121,8 @@ func verify_rust_mangler(scene, origin: Vector2i, output: String) -> bool:
 	var start := Vector2i(-1, -1)
 	for cell: Vector2i in board.reachable_cells(origin, attack_range + 1):
 		var offset := cell - origin
-		if absi(offset.x) + absi(offset.y) == attack_range + 1 and board.has_los(origin, cell, []):
+		var distance := absi(offset.x) + absi(offset.y)
+		if distance == (3 if toxin else attack_range + 1) and board.has_los(origin, cell, []):
 			start = cell
 			break
 	assert(start.x >= 0)
@@ -137,8 +138,10 @@ func verify_rust_mangler(scene, origin: Vector2i, output: String) -> bool:
 	var model: Node3D = board._actor_models.e0.model
 	var animation := model.get_meta("animation_player") as AnimationPlayer
 	var token = scene._unit_tokens.e0
-	scene._camera.position = token.position
+	scene._camera.position = (token.position + board.cell_to_world(origin)) * 0.5 if toxin else token.position
 	scene._camera.force_update_scroll()
+	if toxin:
+		return await verify_toxin(scene, enemy, origin, output)
 	var before: int = scene.player_units[0].hp
 	var turn: int = scene.turn_number
 	var clips := {}
@@ -155,6 +158,24 @@ func verify_rust_mangler(scene, origin: Vector2i, output: String) -> bool:
 	assert(scene.turn_number == turn + 1 and enemy.position != start)
 	assert(clips.has("Walk") and clips.has("Shoot") and scene.player_units[0].hp < before, str(clips))
 	print("NATIVE_RUST_MANGLER_PASS damage=", before - scene.player_units[0].hp)
+	return true
+
+func verify_toxin(scene, enemy: Dictionary, origin: Vector2i, output: String) -> bool:
+	var hp: int = scene.player_units[0].hp
+	var board = scene._battlefield
+	for active in [false, true]:
+		var turn: int = scene.turn_number
+		scene._end_player_turn()
+		for frame in range(240):
+			await RenderingServer.frame_post_draw
+			if scene.turn_number > turn:
+				break
+		assert(scene.turn_number == turn + 1)
+		assert(board.toxin_markers.has(origin) and board.toxin_markers[origin] == active)
+		assert(enemy.get("sludge_cell" if active else "sludge_aim", []) == [origin.x, origin.y])
+		assert(scene.player_units[0].hp == hp - int(active))
+		assert(root.get_texture().get_image().save_png(output.path_join("sludge.png" if active else "warning.png")) == OK)
+	print("NATIVE_RUST_TOXIN_PASS")
 	return true
 
 
