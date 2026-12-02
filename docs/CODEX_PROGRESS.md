@@ -5152,3 +5152,9 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - visual_battlefield.gd élargit la sonde de découpe des décors pour le châssis du Combat Robot. Le test isole une obstruction qui échappe au rayon central, puis vérifie sa disparition avec le robot sélectionné.
 - Godot 4.6.3, Factory Floor en 1080p : NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS, avec un mouvement légal d’une case pour 1 PA et une capture pendant le déplacement. Preuve : E:/CyberCity2085-3d-lab/outputs/mechanical-silhouette-review/factory/robot-move.png.
 - Le test de soin et de perte de portance du Phantom initialisait un jeton sans PV. Avec un jeton vivant, il passe aussi le contrôle de découpe et de restauration du mur. Les changements de caméra et les occultations touchant plusieurs unités restent à examiner.
+
+### DONE — Rotation et sélection pendant la découpe des décors
+
+- native_squad_silhouette_capture.gd exerce E et Q dans l’interface et sélectionne une autre unité, avec une obstruction latérale contrôlée. Attend la fin du rendu avant de vérifier la visibilité. Le sous-test doit retourner vrai avant que le scénario annonce sa réussite.
+- Godot 4.6.3, 1080p : NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS sur Factory Floor et Convoy Crossing. La rotation et la désélection restaurent le décor hors du rayon. Le retour à l’angle initial redéclenche la découpe. Le robot se déplace ensuite d’une case pour 1 PA.
+- Preuve : E:/CyberCity2085-3d-lab/outputs/robot-camera-cutaway, avec capture de la vue tournée sur Convoy Crossing. La sonde est contrôlée et couvre l’unité active. Suite : revenir aux lacunes de mouvement et de matériaux par famille.

@@ -2685,3 +2685,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Barre de vie du Phantom rattachée à la hauteur du modèle 3D et vérifiée sur Factory Floor et Convoy Crossing.
 
 - DONE — Le Combat Robot sélectionné écarte les obstacles visuels latéraux. Déplacement et découpe vérifiés sur un scénario Factory Floor.
+
+- DONE — Rotation et changement de sélection exercent le recalcul de la découpe du Combat Robot sur deux cartes natives.

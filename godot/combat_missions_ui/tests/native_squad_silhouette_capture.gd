@@ -43,11 +43,13 @@ func run() -> void:
 	print("RENDER_MS ", (Time.get_ticks_usec() - started) / 120000.0)
 	for index in combat.player_units.size():
 		if combat.player_units[index].visual_asset == "robot_combat":
-			await check_robot_cutaway(combat, index, output)
+			if not await check_robot_cutaway(combat, index, output):
+				quit(1)
+				return
 	print("NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS")
 	quit()
 
-func check_robot_cutaway(combat, index: int, output: String) -> void:
+func check_robot_cutaway(combat, index: int, output: String) -> bool:
 	var field = combat._battlefield
 	var key := "p%d" % index
 	var token = combat._unit_tokens[key]
@@ -73,6 +75,26 @@ func check_robot_cutaway(combat, index: int, output: String) -> void:
 	assert(sample.visible, "The central ray misses the lateral obstruction")
 	field.sync_environment_actors(combat._unit_tokens, key)
 	assert(not sample.visible, "Selecting the broad robot clears the lateral obstruction")
+	var rotate := InputEventKey.new()
+	rotate.keycode = KEY_E
+	rotate.pressed = true
+	var orientation: int = field.environment_quarter_turns
+	combat._gui_input(rotate)
+	await RenderingServer.frame_post_draw
+	assert(field.environment_quarter_turns == posmod(orientation + 1, 4))
+	assert(sample.visible, "Rotation restores scenery outside the new sightline")
+	assert(root.get_texture().get_image().save_png(output.path_join("robot-rotated.png")) == OK)
+	rotate.keycode = KEY_Q
+	combat._gui_input(rotate)
+	await RenderingServer.frame_post_draw
+	assert(field.environment_quarter_turns == orientation and not sample.visible,
+		"Returning the camera reevaluates the obstruction")
+	var other_index: int = (index + 1) % combat.player_units.size()
+	combat._on_unit_clicked(other_index, false)
+	await RenderingServer.frame_post_draw
+	assert(sample.visible, "Selecting a different unit restores the robot's cutaway")
+	combat._on_unit_clicked(index, false)
+	combat._execute_action("MOVE")
 	field._occluders.pop_back()
 	sample.queue_free()
 	var before: Vector2 = token.position
@@ -84,3 +106,4 @@ func check_robot_cutaway(combat, index: int, output: String) -> void:
 	assert(root.get_texture().get_image().save_png(output.path_join("robot-move.png")) == OK)
 	await create_timer(0.24).timeout
 	assert(not token.is_moving() and token.position != before)
+	return true
