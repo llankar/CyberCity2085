@@ -7,7 +7,10 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2, "Expected starter-kit handoff and evidence directory")
+	assert(args.size() in [2, 4], "Expected handoff and output, optionally followed by seed and hostile subtype")
+	var roll_seed := int(args[2]) if args.size() == 4 else 2086
+	var subtype := args[3] if args.size() == 4 else "grunt"
+	assert(subtype in ["grunt", "psi", "sniper"])
 	root.size = Vector2i(1920, 1080)
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
 	scene.handoff_path = args[0]
@@ -22,12 +25,14 @@ func run() -> void:
 		occupied.append(unit.position)
 	var neighbors: Array[Vector2i] = board.reachable_cells(origin, 1, occupied)
 	assert(not neighbors.is_empty())
-	hostile.merge({"position": neighbors[0], "hp": 70, "max_hp": 70, "visual_asset": "enemy_grunt"}, true)
+	hostile.merge({"position": neighbors[0], "hp": 70, "max_hp": 70,
+		"enemy_subtype": subtype, "visual_asset": "enemy_" + subtype}, true)
 	scene._spawn_all_tokens()
 	scene._update_player_visibility()
 	scene._sync_display()
 	board.sync_environment_actors(scene._unit_tokens, "p0")
-	seed(2086)
+	seed(roll_seed)
+	print("ROUND_SCENARIO ", scene.handoff.map.path, " seed=", roll_seed, " enemy=", subtype)
 	var actions_taken := 0
 	for round_index in 2:
 		var turn: int = scene.turn_number

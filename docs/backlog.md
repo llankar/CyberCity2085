@@ -1003,3 +1003,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] TACTICAL-NATIVE-LETHAL-OVERWATCH Capture the exact native death clip and position on the reaction tile.
 
 - [x] TACTICAL-NATIVE-MIXED-ROUNDS Exercise four starter roles and recovery through two full isolated rounds.
+
+- [x] TACTICAL-MIXED-ROUND-MATRIX Run starter combat over two maps and multiple hostile profiles.
+- [ ] TACTICAL-SNIPER-COUNTERPLAY Review hostile sniper burst and telegraph under ordinary deployment geometry.
