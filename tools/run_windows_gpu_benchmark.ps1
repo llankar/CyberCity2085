@@ -5,7 +5,8 @@ param(
     [int]$Frames = 2400,
     [string]$ProjectDirectory,
     [string]$OutputDirectory,
-    [string]$PortableCatalogue
+    [string]$PortableCatalogue,
+    [switch]$ActiveEffects
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -16,6 +17,7 @@ $stdout = Join-Path $out 'godot.stdout.log'
 $stderr = Join-Path $out 'godot.stderr.log'
 $fixture = Join-Path $root 'godot\combat_missions_ui\tests\capture_combat_21.gd'
 $arguments = @('--path', ('"{0}"' -f $project), '--audio-driver', 'Dummy', '--script', ('"{0}"' -f $fixture), '--', '--all-maps', '--map', $Map, '--size', $Size, '--art-review', '--entities', '--gpu-benchmark', '--benchmark-frames', $Frames, '--output', ('"{0}"' -f $out))
+if ($ActiveEffects) { $arguments += '--benchmark-active-effects' }
 if ($PortableCatalogue) {
     $catalogue = (Resolve-Path -LiteralPath $PortableCatalogue).Path
     $arguments += @('--portable-root', ('"{0}"' -f $catalogue), '--asset-root', ('"{0}"' -f $root))
@@ -55,8 +57,9 @@ $elapsed = ((Get-Date) - $started).TotalSeconds
 $native = Get-Content (Join-Path $out 'native-report.json') -Raw | ConvertFrom-Json
 $b = $native[0].gpu_benchmark
 $completed = (Get-Content $stdout -Raw) -match 'COMBAT_21_CAPTURE_PASSED'
+$effectsCompleted = -not $ActiveEffects -or ($b.active_effects.frames -eq $Frames -and $b.active_effects.effect_bursts -gt 0)
 $result = [ordered]@{
-    status = if ($completed -and $process.ExitCode -eq 0 -and $peakWorkingSet -gt 0 -and $b.adapter -match 'NVIDIA' -and $gpu.Count -gt 0 -and $b.frames -eq $Frames) { 'PASS' } else { 'FAIL' }
+    status = if ($completed -and $effectsCompleted -and $process.ExitCode -eq 0 -and $peakWorkingSet -gt 0 -and $b.adapter -match 'NVIDIA' -and $gpu.Count -gt 0 -and $b.frames -eq $Frames) { 'PASS' } else { 'FAIL' }
     measured_at = (Get-Date).ToString('o')
     godot = $Godot
     map = "$Map.png"
@@ -81,5 +84,7 @@ $result = [ordered]@{
     stderr = (Resolve-Path $stderr).Path
     limits = "CPU and process memory sample the benchmark renderer during startup and rendering. GPU load and VRAM are adapter-wide. Single Windows machine at $Size."
 }
-$result | ConvertTo-Json -Depth 8
+$json = $result | ConvertTo-Json -Depth 8
+$json | Set-Content -LiteralPath (Join-Path $out 'system-report.json') -Encoding utf8
+$json
 if ($result.status -ne 'PASS') { exit 1 }

@@ -14,6 +14,15 @@ def test_benchmark_fixture_forces_rendered_frames_without_tactical_mutation():
     assert "player_units" not in benchmark and "enemy_units" not in benchmark
 
 
+def test_active_effects_benchmark_reports_a_separate_sample():
+    fixture = (ROOT / "godot/combat_missions_ui/tests/capture_combat_21.gd").read_text()
+    runner = (ROOT / "tools/run_windows_gpu_benchmark.ps1").read_text()
+    assert 'benchmark["active_effects"] = await benchmark_rendered_frames(benchmark_frames, true)' in fixture
+    assert '"effect_bursts":bursts' in fixture
+    assert "$b.active_effects.frames -eq $Frames" in runner
+    assert "$b.active_effects.effect_bursts -gt 0" in runner
+
+
 def test_archived_windows_gpu_benchmark_is_native_and_complete():
     report = json.loads((ROOT / "docs/reports/windows_gpu_benchmark_system.json").read_text(encoding="utf-8-sig"))
     native = report["native"]

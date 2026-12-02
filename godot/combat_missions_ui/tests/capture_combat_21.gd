@@ -244,6 +244,8 @@ func run() -> void:
 		var benchmark: Dictionary={}
 		if gpu_benchmark:
 			benchmark=await benchmark_rendered_frames(benchmark_frames)
+			if "--benchmark-active-effects" in args:
+				benchmark["active_effects"] = await benchmark_rendered_frames(benchmark_frames, true)
 		catalogue_report.append({"human_ratio_requested":candidate_ratio,"human_ratio_applied":scene._battlefield.human_height_ratio,"scale_comparison_only":scale_comparison,"scale_calibration_status":"NOT VERIFIED","map":name+".png","elapsed_ms":(Time.get_ticks_usec()-started_usec)/1000.0,"static_memory_bytes":OS.get_static_memory_usage(),"props":scene._visual_obstacles.size(),"rendered_sprites":active_sprites,"projection":"top_down" if scene._battlefield.top_down else "isometric","native_render":true,"projection_and_zoom_checked":polish or art_review,"capture_signature":fingerprint,"entity_families_checked":"--entities" in args,"vehicle_count":scene.vehicle_units.size(),"gpu_benchmark":benchmark})
 		var report:=FileAccess.open(output.path_join("native-report.json"),FileAccess.WRITE)
 		report.store_string(JSON.stringify(catalogue_report,"  "));report.close()
@@ -251,7 +253,7 @@ func run() -> void:
 	print("COMBAT_21_CAPTURE_PASSED")
 	quit()
 
-func benchmark_rendered_frames(frame_count: int) -> Dictionary:
+func benchmark_rendered_frames(frame_count: int, active_effects := false) -> Dictionary:
 	# Render-changing workload: camera movement, unit animation, environment depth
 	# and HUD remain active. Tactical state and collision data are untouched.
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
@@ -259,10 +261,20 @@ func benchmark_rendered_frames(frame_count: int) -> Dictionary:
 		scene._camera.position.x+=sin(float(warmup)*.17)*.08
 		await RenderingServer.frame_post_draw
 	var samples: Array[float]=[]
+	var bursts := 0
+	var next_burst := 0
 	var started:=Time.get_ticks_usec()
 	for frame in range(frame_count):
 		scene._camera.position+=Vector2(sin(float(frame)*.11),cos(float(frame)*.07))*.22
 		scene._camera.zoom=Vector2.ONE*(scene._overview_zoom()*(1.0+sin(float(frame)*.031)*.025))
+		if active_effects and Time.get_ticks_usec() >= next_burst:
+			var source: Vector2 = scene._unit_tokens["p0"].position - Vector2(0, 20)
+			var target := source + Vector2(110, 30)
+			scene._visual_fx.burst("fire", source, target)
+			scene._visual_fx.burst("emp", source, target + Vector2(40, -20))
+			scene._visual_fx.burst("explosion", Vector2.ZERO, target, 0.24)
+			bursts += 3
+			next_burst = Time.get_ticks_usec() + 350000
 		var before:=Time.get_ticks_usec()
 		await RenderingServer.frame_post_draw
 		samples.append((Time.get_ticks_usec()-before)/1000.0)
@@ -276,6 +288,7 @@ func benchmark_rendered_frames(frame_count: int) -> Dictionary:
 		"vendor":RenderingServer.get_video_adapter_vendor(),
 		"renderer":RenderingServer.get_current_rendering_method(),
 		"frames":frame_count,
+		"effect_bursts":bursts,
 		"elapsed_ms":elapsed_ms,
 		"average_frame_ms":total/samples.size(),
 		"p95_frame_ms":samples[p95_index],
