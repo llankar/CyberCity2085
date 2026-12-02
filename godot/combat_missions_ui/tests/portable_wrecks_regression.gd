@@ -13,13 +13,23 @@ func run() -> void:
 	field.add_child(field._environment_view)
 	root.add_child(field)
 	var count := 0
+	var intact_count := 0
 	for file in DirAccess.get_files_at(args[0].path_join("individual")):
-		if not file.begins_with("vehicle_aerial_") or not file.ends_with("_crashed.glb"):
+		if not file.begins_with("vehicle_aerial_") or not file.ends_with(".glb"):
 			continue
 		var key := file.get_basename()
+		var wreck := key.ends_with("_crashed")
 		var actor: Node3D = field._instantiate_actor_model("vehicle", key)
 		assert(actor != null and field._actor_scenes.has("individual/" + key), key)
-		assert(not actor.has_meta("animation_player"), key)
+		assert(actor.has_meta("animation_player") == not wreck, key)
+		var body := actor.get_child(0) as Node3D
+		assert(body.scale.is_equal_approx(Vector3.ONE * 2.2), key)
+		if not wreck:
+			var animation := actor.get_meta("animation_player") as AnimationPlayer
+			assert(animation.current_animation in ["Idle", "Rotor_Spin"], key)
+			actor.free()
+			intact_count += 1
+			continue
 		var meshes := actor.find_children("*", "MeshInstance3D", true, false)
 		assert(not meshes.is_empty(), key)
 		var bounds := AABB()
@@ -29,7 +39,8 @@ func run() -> void:
 		actor.free()
 		count += 1
 	assert(count == 20, str(count))
+	assert(intact_count == 20, str(intact_count))
 	assert(field._instantiate_actor_model("vehicle", "vehicle_aerial_missing_crashed") == null)
 	field.free()
-	print("PORTABLE_WRECKS_PASS ", count)
+	print("PORTABLE_WRECKS_PASS ", count, " intact=", intact_count)
 	quit()

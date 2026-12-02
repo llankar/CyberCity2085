@@ -309,6 +309,10 @@ func verify_tracked_move(visual_id: String) -> void:
 	var origin := model.position
 	var before_ap := int(unit.ap)
 	var route: Array[Vector2i] = []
+	var airframe := model.find_child("HoverAirframe", true, false) as Node3D
+	if airframe != null:
+		assert(is_equal_approx(airframe.global_basis.get_scale().x, 2.2))
+		assert(model.get_child(0).position.y > 0.18)
 	for cell: Vector2i in board.move_range_cells:
 		var candidate: Array[Vector2i] = board.find_path(scene._cell_position(unit), cell, scene._player_known_occupied_cells())
 		if candidate.size() == 3:
@@ -319,14 +323,19 @@ func verify_tracked_move(visual_id: String) -> void:
 	assert(scene._cell_position(unit) == route[-1] and int(unit.ap) == before_ap - 2)
 	assert(token.is_moving())
 	var observed_interpolation := false
+	var observed_airframe_move := false
 	for frame in range(240):
 		await process_frame
 		if token.is_moving() and model.position.distance_to(origin) > 0.01:
 			observed_interpolation = true
+			if airframe != null:
+				var animation := model.get_meta("animation_player") as AnimationPlayer
+				observed_airframe_move = observed_airframe_move or animation.current_animation == "Walk"
 		if not token.is_moving():
 			await process_frame
 			break
 	assert(observed_interpolation and not token.is_moving())
+	assert(airframe == null or observed_airframe_move)
 	var expected := Vector3(route[-1].x + 0.5 - board.GRID_COLS * 0.5, 0.0,
 		route[-1].y + 0.5 - board.GRID_ROWS * 0.5)
 	assert(model.position.distance_to(expected) < 0.001)

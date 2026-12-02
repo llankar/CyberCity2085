@@ -1029,3 +1029,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-NATIVE-SALVO-MOTION-VARIANTS Exercise native robot area-attack feedback under normal and reduced motion.
 
 - [x] 3D-SALVO-FLIGHT-DISTANCE Give longer native missile trajectories more screen time while keeping impact effects synchronized.
+
+- [x] 3D-AERIAL-TACTICAL-SCALE Apply consistent tactical scale to the exact aircraft catalogue and exercise a native thruster craft movement order.
