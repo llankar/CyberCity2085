@@ -1,6 +1,6 @@
 from PIL import Image
 
-from prepare_floor248 import prepare, restore_cratered_foundations
+from prepare_floor248 import prepare, restore_cratered_foundations, restore_cratered_quayside
 
 
 def test_cratered_foundation_detail_stays_inside_repair_mask():
@@ -17,6 +17,22 @@ def test_cratered_foundation_detail_stays_inside_repair_mask():
 
     assert repaired.getpixel((40, 40)) == original.getpixel((40, 40))
     assert repaired.crop((60, 10, 90, 90)).tobytes() == floor.crop((60, 10, 90, 90)).tobytes()
+
+
+def test_cratered_quayside_detail_preserves_unmasked_water():
+    original = Image.new("RGB", (960, 540), "#53504b")
+    floor = Image.new("RGB", original.size, "#29434d")
+    mask = Image.new("L", original.size, 0)
+    mask.paste(255, (845, 359, 880, 400))
+    survey = {
+        "canvas_size": [960, 540],
+        "walls": [{"id": "crane_se", "rect": [845, 359, 912, 431]}],
+    }
+
+    repaired = restore_cratered_quayside(floor, original, survey, mask)
+
+    assert repaired.getpixel((862, 380)) == original.getpixel((862, 380))
+    assert repaired.crop((880, 359, 912, 431)).tobytes() == floor.crop((880, 359, 912, 431)).tobytes()
 
 
 def test_open_guardrail_mask_preserves_road_between_segments():

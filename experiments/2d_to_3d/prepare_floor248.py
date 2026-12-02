@@ -184,6 +184,17 @@ def restore_cratered_foundations(floor, original, survey, repair_mask):
     }, repair_mask=repair_mask, opacity=1.0)
 
 
+def restore_cratered_quayside(floor, original, survey, repair_mask):
+    """Reconstruct paved ground under the replaced quayside fixtures."""
+    return restore_donor_pavement(floor, original, survey, {
+        "cargo_w": (112, 221, 132, 252),
+        "cargo_e": (551, 266, 584, 294),
+        "cargo_e2": (533, 262, 565, 293),
+        "truck_se": (915, 273, 947, 306),
+        "crane_se": (910, 414, 945, 447),
+    }, repair_mask=repair_mask, opacity=1.0)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--map',default=NAME)
@@ -467,6 +478,7 @@ def main():
         result = restore_donor_pavement(result, original, {**survey, "walls": [dock]},
                                         {"crane_dock_paving": (861,145,902,176)})
         result = restore_cratered_foundations(result, original, survey, Image.fromarray(mask))
+        result = restore_cratered_quayside(result, original, survey, Image.fromarray(mask))
     if args.map == "cybercity_street_04_waterfront_docks":
         result = restore_donor_pavement(result, original, survey, {
             "north_cargo_w": (350, 20, 412, 82),

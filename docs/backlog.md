@@ -1049,3 +1049,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-HEAVY-MAP-ARTWORK-SECOND-BATCH Qualify and stage compact embedded artwork for three additional heavy outdoor maps.
 
 - [x] 3D-CRATERED-WATERFRONT-FOUNDATIONS Restore patterned paving under northern ruined structures when cut away.
+
+- [x] 3D-CRATERED-WATERFRONT-QUAYSIDE Reconstruct paving within the five quayside fixture masks and preserve surveyed water pixels.
