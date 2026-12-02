@@ -11,8 +11,8 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first"]),
-		"Expected catalogue, evidence directory and optional --reduced-motion or --move-first")
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal"]),
+		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args
 	var catalogue := args[0]
 	var output := args[1]
@@ -64,6 +64,10 @@ func run() -> void:
 	var drone: Node3D = board._actor_models.p0.model
 	var recipient = scene._unit_tokens.p0
 	assert(board._actor_scenes.get("individual/robot_support") != null)
+	if "--lethal" in args:
+		await verify_lethal(scene, output)
+		quit()
+		return
 	if "--move-first" in args:
 		await verify_move_first(scene, output)
 		quit()
@@ -89,7 +93,8 @@ func run() -> void:
 			if recipient.pending_impact_damage > 0:
 				var tactical_hp := int(scene.player_units[0].hp)
 				var displayed_hp: int = scene._hud._displayed_player_hp(0)
-				assert(displayed_hp > tactical_hp and displayed_hp == recipient.displayed_hp())
+				assert(displayed_hp == tactical_hp + recipient.pending_impact_damage)
+				assert(displayed_hp == recipient.displayed_hp())
 				observed_pending_hp = true
 		assert(dispatch > start and scene.turn_number == turn + 1)
 		assert(scene.player_units[0].hp < 200)
@@ -150,3 +155,40 @@ func verify_move_first(scene, output: String) -> void:
 			assert(root.get_texture().get_image().save_png(output.path_join("impact.png")) == OK)
 		shooter.position = board.cell_to_world(start)
 	print("ENEMY_MOVE_FIRST_HP_PASS")
+
+
+func verify_lethal(scene, output: String) -> void:
+	# Keep one heavy so the final hit has a known ballistic presentation.
+	for index in range(1, scene.enemy_units.size()):
+		scene.enemy_units[index].hp = 0
+	scene.player_units[0].hp = 3
+	scene._sync_display()
+	await process_frame
+	var recipient = scene._unit_tokens.p0
+	var drone: Node3D = scene._battlefield._actor_models.p0.model
+	var animation := drone.get_meta("animation_player") as AnimationPlayer
+	var roll_seed := 0
+	while true:
+		seed(roll_seed)
+		if randf() < 0.1:
+			break
+		roll_seed += 1
+	seed(roll_seed)
+	scene._end_player_turn()
+	var saw_flight := false
+	var saw_death := false
+	for frame in range(260):
+		await RenderingServer.frame_post_draw
+		if scene.battle_ended:
+			break
+		if scene.player_units[0].hp == 0 and not recipient._death:
+			assert(recipient.displayed_hp() == 3 and scene._hud._displayed_player_hp(0) == 3)
+			assert(recipient.visible and drone.visible)
+			saw_flight = true
+		if animation.current_animation == "Death":
+			assert(recipient.displayed_hp() == 0 and drone.visible and not scene._results.visible)
+			if not saw_death:
+				assert(root.get_texture().get_image().save_png(output.path_join("death-before-debrief.png")) == OK)
+				saw_death = true
+	assert(saw_flight and saw_death and scene.battle_ended and scene._results.visible)
+	print("ENEMY_LETHAL_IMPACT_PASS")

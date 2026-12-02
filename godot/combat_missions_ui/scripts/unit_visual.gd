@@ -258,7 +258,7 @@ func play_death() -> void:
 	CombatSignals.audio_event.emit("death")
 
 func _draw() -> void:
-	var dead := int(unit_data.get("hp", 0)) <= 0
+	var dead := displayed_hp() <= 0
 	if dead and (not _death or clip != "death"):
 		_art_sprite.hide()
 		_cast_shadow.hide()
@@ -487,7 +487,7 @@ func _health_bar_rect(include_lift := true) -> Rect2:
 
 func displayed_hp() -> int:
 	var hp := int(unit_data.get("hp", 0))
-	if hp <= 0 or pending_impact_damage == 0:
+	if _death or pending_impact_damage == 0:
 		return hp
 	return mini(hp + pending_impact_damage, maxi(hp, int(unit_data.get("max_hp", hp))))
 

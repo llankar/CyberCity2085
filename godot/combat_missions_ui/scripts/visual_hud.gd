@@ -253,7 +253,7 @@ func _draw_roster() -> void:
 			_bar(Rect2(x+5,y+112,w-10,5),hp_fraction,NEON)
 			var ap := mini(6,int(u.get("ap",0)))
 			for n in range(ap): draw_rect(Rect2(x+5+n*11,y+119,8,3),NEON)
-		if int(u.get("hp",0)) <= 0:
+		if hp <= 0:
 			draw_rect(rect,Color(0,0,0,0.75))
 			_ds("DOWNED",Vector2(x+8,y+65),18 if active else 12,ENEMY_COL)
 		x += w+7.0

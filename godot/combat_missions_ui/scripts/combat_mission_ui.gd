@@ -473,7 +473,10 @@ func _sync_display() -> void:
 		else:
 			tok.has_defend = i in defend_indices
 		tok.set_targeted(false)
-		tok.visible = int(u.get("hp", 0)) > 0 or (visual_mode and tok._death)
+		if visual_mode:
+			tok.visible = tok.displayed_hp() > 0 or tok._death
+		else:
+			tok.visible = int(u.get("hp", 0)) > 0
 	for j in range(enemy_units.size()):
 		var key := "e%d" % j
 		if not _unit_tokens.has(key): continue
@@ -2605,12 +2608,16 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 	var enemy_audio := "psi" if is_psi else ("fire_sniper" if subtype == "sniper" else ("fire_pistol" if subtype == "grunt" else "fire"))
 	if melee:
 		enemy_audio = "melee"
+	var target_hp_before := int(target.get("hp", 0))
 	var present_attack := func(hit: bool, amount: int, lethal: bool):
 		var recipient = _unit_tokens.get(pkey)
 		var token = _unit_tokens.get(ekey)
 		var can_animate := visual_mode and is_instance_valid(token) and is_instance_valid(recipient) \
 			and not bool(handoff.get("accessibility", {}).get("reduced_motion", false))
-		var pending_damage := amount if hit and not lethal and attack_type == "FIRE" and can_animate and is_inside_tree() else 0
+		var pending_damage := mini(amount, target_hp_before) if hit and attack_type == "FIRE" and can_animate and is_inside_tree() else 0
+		if hit and visual_mode and is_instance_valid(recipient) and recipient.has_method("displayed_hp"):
+			# The phase can resolve several attacks before the next HUD sync.
+			recipient.unit_data["hp"] = int(target.hp)
 		if pending_damage > 0:
 			recipient.pending_impact_damage += pending_damage
 		var release_health := func():
@@ -2626,6 +2633,8 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 			if turn_side == "enemy" and animate_feedback:
 				var beat := impact_delay + VisualFX.BALLISTIC_TRAIL_TIME - VisualFX.BALLISTIC_TRAVEL_TIME \
 					if attack_type == "FIRE" else ENEMY_FEEDBACK_BEAT
+				if lethal and pending_damage > 0 and _player_alive_count() == 0:
+					beat += 0.32
 				_enemy_feedback_until = maxf(_enemy_feedback_until, elapsed_time + beat)
 			CombatSignals.audio_event.emit(enemy_audio)
 			var impact := func():
@@ -2634,6 +2643,8 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 					recipient.play_hit(amount, hit)
 					if lethal:
 						recipient.play_death()
+						if visual_mode:
+							recipient.show()
 				CombatSignals.audio_event.emit("hit" if hit else "miss")
 			if attack_type == "FIRE" and animate_feedback and is_inside_tree():
 				create_tween().tween_callback(impact).set_delay(impact_delay)

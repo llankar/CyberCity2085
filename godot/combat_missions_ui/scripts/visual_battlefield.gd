@@ -450,7 +450,7 @@ func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 			actor.rotation.y = atan2(motion.x, motion.z) + facing_offset
 		actor.position = target
 		actor.set_meta("placed", true)
-		actor.visible = token.visible and (int(token.unit_data.get("hp", 1)) > 0 or token.model_action == "death")
+		actor.visible = token.visible and (token.displayed_hp() > 0 or token.model_action == "death")
 		if wheel_radius > 0.0 and token.model_action != "move" and actor.get_meta("last_action", "") == "move":
 			_sync_wheel_roll(actor, motion.length(), wheel_radius)
 		if actor.get_meta("action_sequence", -1) != token.model_action_sequence:

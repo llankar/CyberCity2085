@@ -1059,3 +1059,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] TACTICAL-ENEMY-PROJECTILE-HEALTH Synchronize roster and board HP with visible enemy ballistic impacts and exercise reduced motion.
 
 - [x] TACTICAL-ENEMY-APPROACH-HEALTH Keep visible health pending across approach and fire, release it on impact or interrupted movement, and preserve shoot-before-withdraw.
+
+- [x] TACTICAL-ENEMY-LETHAL-IMPACT Keep the final victim visible until a ballistic hit arrives and present the native death before defeat.
