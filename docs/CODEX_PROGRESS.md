@@ -5295,3 +5295,8 @@ Les 122 cartes correspondent Ã  l'index. Le paquet contient 92 fichiers de carte
 - combat_mission_ui.gd déclenche le son de lancement PSI que la cible soit touchée ou manquée. Le son reste unique par action.
 - native_mind_spike_loadouts.gd valide Rook et Longshot, équipés respectivement d’un Echo Implant et d’un Neural Spike via le payload Python. Godot 4.6.3 sur Server Room à 1080p : NATIVE_MIND_SPIKE_LOADOUTS_PASS, 1 PA et PsiCast dans les deux cas, 7 dégâts pour Rook et aucun sur le tir manqué de Longshot. Le test vérifie l’événement sonore, avec audio de sortie désactivé.
 - Weapon Balance passe. Handoff et captures : E:/CyberCity2085-3d-lab/outputs/loadout-mind-spike. Suite : vérifier les autres actions non couvertes et la cohérence du catalogue de livraison.
+
+### DONE â€” Ã‰cart entre le catalogue actif et la livraison Windows
+
+- Comparaison SHA-256 en lecture seule avec lâ€™installation isolÃ©e e5059040 et le staging ebe9a757. Pour chacun, 14 identifiants de carte pointent vers des GLB diffÃ©rents (10 exports physiques), 232 GLB individuels et huit scripts Godot diffÃ¨rent. Les ensembles comparÃ©s couvrent 122 identifiants de carte, 92 exports physiques, 233 GLB individuels et 30 scripts, sans entrÃ©e absente ni supplÃ©mentaire.
+- Preuve : E:/CyberCity2085-3d-lab/outputs/production-coverage-current/native-refresh/windows-delivery-gap.json. Cette mesure couvre les fichiers comparÃ©s. La paritÃ© du futur package, sa validation et la revue artistique complÃ¨te restent ouvertes. Suite : reprendre les Ã©carts entre les actions effectives et les animations natives, puis mesurer les performances sur les cartes reprÃ©sentatives.
