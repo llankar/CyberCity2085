@@ -11,9 +11,9 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] == "--reduced-motion"),
-		"Expected catalogue, evidence directory and optional --reduced-motion")
-	var reduced_motion := args.size() == 3
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first"]),
+		"Expected catalogue, evidence directory and optional --reduced-motion or --move-first")
+	var reduced_motion := "--reduced-motion" in args
 	var catalogue := args[0]
 	var output := args[1]
 	root.size = Vector2i(1920, 1080)
@@ -64,6 +64,10 @@ func run() -> void:
 	var drone: Node3D = board._actor_models.p0.model
 	var recipient = scene._unit_tokens.p0
 	assert(board._actor_scenes.get("individual/robot_support") != null)
+	if "--move-first" in args:
+		await verify_move_first(scene, output)
+		quit()
+		return
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	for sample in 3:
 		seed(1)
@@ -98,3 +102,51 @@ func run() -> void:
 			" p95_frame_ms=", frames[ceili(frames.size()*.95)-1],
 			" max_frame_ms=", frames.back(), " HP=", scene.player_units[0].hp)
 	quit()
+
+
+func verify_move_first(scene, output: String) -> void:
+	var board = scene._battlefield
+	var enemy: Dictionary = scene.enemy_units[0]
+	var shooter = scene._unit_tokens.e0
+	var recipient = scene._unit_tokens.p0
+	var start: Vector2i = enemy.position
+	var destination := Vector2i(-1, -1)
+	var origin: Vector2i = scene.player_units[0].position
+	for cell: Vector2i in board.reachable_cells(start, 1):
+		var distance := absi(cell.x - origin.x) + absi(cell.y - origin.y)
+		if cell != start and distance >= 2 and board.has_los(origin, cell, []):
+			destination = cell
+			break
+	assert(destination.x >= 0)
+	scene.turn_side = "enemy"
+	scene.enemy_turn_timer = 60.0
+	for cancelled in [false, true]:
+		var before := int(scene.player_units[0].hp)
+		var route: Array[Vector2i] = [start, destination]
+		enemy.position = destination
+		scene._visual_move_token("e0", route, enemy)
+		var roll_seed := 0
+		while true:
+			seed(roll_seed)
+			if randf() < 0.1:
+				break
+			roll_seed += 1
+		seed(roll_seed)
+		scene._enemy_attack(0, 0, "heavy")
+		scene._sync_display()
+		var damaged := int(scene.player_units[0].hp)
+		assert(shooter.is_moving() and damaged < before and recipient.displayed_hp() == before)
+		assert(scene._hud._displayed_player_hp(0) == before)
+		if cancelled:
+			shooter.stop_at(board.cell_to_world(destination))
+			assert(recipient.pending_impact_damage == 0 and recipient.displayed_hp() == damaged)
+		else:
+			await RenderingServer.frame_post_draw
+			assert(root.get_texture().get_image().save_png(output.path_join("approach.png")) == OK)
+			await create_timer(0.55).timeout
+			assert(not shooter.is_moving() and recipient.pending_impact_damage == 0)
+			assert(recipient.displayed_hp() == damaged and scene._hud._displayed_player_hp(0) == damaged)
+			await RenderingServer.frame_post_draw
+			assert(root.get_texture().get_image().save_png(output.path_join("impact.png")) == OK)
+		shooter.position = board.cell_to_world(start)
+	print("ENEMY_MOVE_FIRST_HP_PASS")

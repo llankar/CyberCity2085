@@ -29,6 +29,7 @@ var clip := "idle"
 var frame_time := 0.0
 var frame_index := 0
 var _moving: Tween
+var _move_followups: Array[Dictionary] = []
 var _death := false
 var _art_rect := Rect2()
 var _hit_image: Image
@@ -137,16 +138,35 @@ func move_to(target_pos: Vector2, updated_data: Dictionary) -> void:
 
 func move_route(points: Array[Vector2], updated_data: Dictionary) -> void:
 	unit_data = updated_data.duplicate()
-	if _moving: _moving.kill()
+	_cancel_move()
 	_moving = create_tween()
 	_append_route(points)
 
 
-func after_move(action: Callable) -> void:
+func after_move(action: Callable, cancelled := Callable()) -> void:
 	if is_moving():
-		_moving.tween_callback(action)
+		_move_followups.append({"action": action, "cancelled": cancelled})
 	else:
 		action.call()
+
+
+func _flush_move_followups(stage: String) -> void:
+	var followups := _move_followups.duplicate()
+	_move_followups.clear()
+	for followup: Dictionary in followups:
+		var callback: Callable = followup[stage]
+		if callback.is_valid():
+			callback.call()
+
+
+func _cancel_move() -> void:
+	if _moving:
+		_moving.kill()
+	_flush_move_followups("cancelled")
+
+
+func _exit_tree() -> void:
+	_cancel_move()
 
 
 func is_moving() -> bool:
@@ -166,6 +186,7 @@ func _append_route(points: Array[Vector2]) -> void:
 		_moving.tween_callback(_play_route_step.bind(p))
 		_moving.tween_property(self, "position", p, 0.13)
 	_moving.tween_callback(play_action.bind("idle"))
+	_moving.tween_callback(_flush_move_followups.bind("action"))
 	var moving_role := str(unit_data.get("role", "")).to_lower()
 	var moving_asset_type := str(unit_data.get("asset_type", "")).to_lower()
 	if moving_role == "robot" or moving_asset_type.ends_with("_robot"):
@@ -227,8 +248,7 @@ func _flush_hit_feedback() -> void:
 	_feedback_label = _create_float_text(" / ".join(parts), color)
 
 func stop_at(cell_position: Vector2) -> void:
-	if _moving:
-		_moving.kill()
+	_cancel_move()
 	position = cell_position
 
 

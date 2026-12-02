@@ -52,6 +52,12 @@ func run() -> void:
 	assert(token.position == Vector2(10, 0), "withdrawal waits for the shot")
 	token._moving.custom_step(1.0)
 	assert(token.position == Vector2(20, 0))
+	token.move_route(approach, {})
+	token._moving.custom_step(0.05)
+	token.after_move(func(): shot_positions.append(token.position))
+	assert(shot_positions.size() == 1, "Follow-up waits even when the approach has already started")
+	token._moving.custom_step(1.0)
+	assert(shot_positions == [Vector2(10, 0), Vector2(10, 0)])
 	token.free()
 	var fog = preload("res://scripts/fog_of_war.gd")
 	var clear_los := func(_origin: Vector2i, _destination: Vector2i): return true
