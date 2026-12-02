@@ -57,7 +57,7 @@ def main(source, output):
     prop = body.copy()
     prop.data = body.data.copy()
     bpy.context.collection.objects.link(prop)
-    prop.name = "ProjectileCutCandidate"
+    prop.name = "EquipmentThrown_Bottle"
     body_boundary = keep_faces(body, selected, False)
     prop_boundary = keep_faces(prop, selected, True)
     assert len(body.data.polygons) + len(prop.data.polygons) == total

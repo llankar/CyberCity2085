@@ -142,6 +142,12 @@ func verify_rust_mangler(scene, origin: Vector2i, output: String, scenario: Stri
 	var theme := "raider" if thrower else "mutant"
 	var toxin := scenario in ["--rust-toxin", "--mixed-threats"]
 	var board = scene._battlefield
+	var test_root := OS.get_environment("CYBERCITY_TEST_THROWER_ROOT")
+	if thrower and not test_root.is_empty():
+		var active_root: String = board._actor_root
+		board._actor_root = test_root
+		assert(board._load_actor_scene("individual/" + visual) != null)
+		board._actor_root = active_root
 	var enemy: Dictionary = scene.enemy_units[0]
 	var attack_range: int = scene._subtype_attack_range(subtype, theme)
 	var start := Vector2i(-1, -1)
@@ -174,6 +180,9 @@ func verify_rust_mangler(scene, origin: Vector2i, output: String, scenario: Stri
 	var model: Node3D = board._actor_models.e0.model
 	var animation := model.get_meta("animation_player") as AnimationPlayer
 	var token = scene._unit_tokens.e0
+	var throw_equipment: Array = model.get_meta("throw_equipment", [])
+	if thrower and not test_root.is_empty():
+		assert(throw_equipment.size() == 1 and not throw_equipment[0].visible)
 	scene._camera.position = (token.position + board.cell_to_world(origin)) * 0.5 if toxin else token.position
 	scene._camera.force_update_scroll()
 	if scenario == "--mixed-threats":
@@ -188,11 +197,22 @@ func verify_rust_mangler(scene, origin: Vector2i, output: String, scenario: Stri
 	scene.get_node("/root/CombatSignals").audio_event.connect(audio_listener)
 	var in_flight := false
 	var explosion_captured := false
+	var prop_held := false
+	var prop_released := false
 	seed(2 if reduced_throw else 1)
 	scene._end_player_turn()
 	for frame in range(240):
 		await RenderingServer.frame_post_draw
 		var clip := animation.current_animation
+		if not throw_equipment.is_empty() and clip == "Shoot":
+			if animation.current_animation_position < 0.30 and animation.current_animation_position > 0.20 and not prop_held:
+				assert(throw_equipment[0].visible)
+				prop_held = true
+				assert(root.get_texture().get_image().save_png(output.path_join("throw-held.png")) == OK)
+			elif animation.current_animation_position > 0.43 and not prop_released:
+				assert(not throw_equipment[0].visible)
+				prop_released = true
+				assert(root.get_texture().get_image().save_png(output.path_join("throw-released.png")) == OK)
 		if thrower:
 			for effect: Dictionary in scene._visual_fx.effects:
 				if effect.kind == "throw" and effect.age >= 0.0 and effect.age < 0.2:
@@ -210,6 +230,8 @@ func verify_rust_mangler(scene, origin: Vector2i, output: String, scenario: Stri
 	assert((reduced_throw or clips.has("Walk")) and clips.has("Shoot"), str(clips))
 	scene.get_node("/root/CombatSignals").audio_event.disconnect(audio_listener)
 	if thrower:
+		if not throw_equipment.is_empty():
+			assert(prop_held and prop_released)
 		assert(in_flight == not reduced_throw and explosion_captured and audio_events.count("explosion_small") == 1 and "fire_pistol" not in audio_events,
 			str(audio_events))
 		print("NATIVE_EXPLOSIVE_THROWER_PASS reduced_motion=", reduced_throw, " damage=", before - scene.player_units[0].hp)

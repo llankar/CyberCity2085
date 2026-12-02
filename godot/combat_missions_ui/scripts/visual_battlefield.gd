@@ -486,6 +486,12 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 			if direction.length_squared() > .000001:
 				actor.rotation.y = atan2(direction.x * GRID_COLS, direction.y * GRID_ROWS) + facing_offset
 			_update_actor_clip(actor, token.model_action, true)
+		if actor.has_meta("throw_equipment"):
+			var throw_player := actor.get_meta("animation_player") as AnimationPlayer
+			var release_time := preload("res://scripts/combat_visual_fx.gd").THROW_RELEASE_TIME
+			if throw_player.current_animation == "Shoot" and throw_player.current_animation_position >= release_time:
+				for prop: Node3D in actor.get_meta("throw_equipment"):
+					prop.hide()
 		if actor.has_meta("vehicle_bounds"):
 			if projected_y == Vector3.ZERO:
 				projected_y = Vector3(_environment_point_to_world(Vector3.RIGHT).y - projected_origin,
@@ -651,6 +657,9 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		actor.set_meta("holstered_equipment", body.find_children("EquipmentHolstered_*", "Node3D", true, false))
 		actor.set_meta("melee_equipment", body.find_children("EquipmentMelee_*", "Node3D", true, false))
 		actor.set_meta("heal_equipment", body.find_children("EquipmentHeal_*", "Node3D", true, false))
+		var throw_equipment := body.find_children("EquipmentThrown_*", "Node3D", true, false)
+		if not throw_equipment.is_empty():
+			actor.set_meta("throw_equipment", throw_equipment)
 		var player := players[0] as AnimationPlayer
 		actor.set_meta("animation_player", player)
 		for skeleton: Skeleton3D in body.find_children("*", "Skeleton3D", true, false):
@@ -802,6 +811,8 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 					prop.visible = action == "melee" and pattern in patterns
 				for prop: Node3D in actor.get_meta("heal_equipment", []):
 					prop.visible = action == "heal" and pattern in patterns
+				for prop: Node3D in actor.get_meta("throw_equipment", []):
+					prop.visible = equipment_drawn
 				player.play(clip_name)
 				return
 	if action == "idle" and "wheel_roll" in player.current_animation.to_lower():

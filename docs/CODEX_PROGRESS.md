@@ -5362,3 +5362,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - split_thrower_prop_candidate.py utilise la position des faces et la texture verte pour isoler 427 faces du projectile. Le total de 19 999 faces est conservé entre le corps et la pièce séparée. Le GLB candidat conserve les sept clips, la peau du projectile et le repère WeaponMuzzle.
 - Captures Blender relues avec et sans projectile au milieu du lancer. La silhouette du gant reste lisible et la bouteille disparaît, avec du vert résiduel au bord de la prise. Les deux pièces restent ouvertes à la découpe. Aucun remplacement du modèle actif.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/thrower-impact-sync/prop-cut-texture. Suite : fermer et retoucher la prise, puis vérifier la disparition du projectile au lâcher dans Godot.
+
+### DONE — Synchronisation du projectile séparé avec le lâcher Godot
+
+- Le candidat expose EquipmentThrown_Bottle. visual_battlefield.gd affiche la pièce pendant la préparation de Shoot et la masque à 390 ms, sur la durée utilisée pour démarrer la trajectoire.
+- Godot 4.6.3, Convoy Crossing, 1080p : NATIVE_EXPLOSIVE_THROWER_PASS avec le GLB candidat. Vérifie la bouteille cachée à l’attente, visible avant le lâcher et cachée pendant le vol. L’effet et le son à l’arrivée sont toujours déclenchés. La régression Fog of War passe.
+- Captures : E:/CyberCity2085-3d-lab/outputs/thrower-impact-sync/godot-prop. Le GLB actif conserve sa géométrie d’origine. La couture du gant et l’alignement précis du point de départ du projectile restent à finir avant promotion.
