@@ -983,3 +983,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] TACTICAL-FIRST-AID-ADVANCE Advance to the next ready ally after a successful First Aid spends the final AP.
 
 - [x] TACTICAL-ROLE-ATTACK-COMPARISON Record matched-stat attack profiles for melee, sniper, PSI and support weapons.
+
+- [x] TACTICAL-STARTER-LOADOUTS-NATIVE Exercise four real starter kits from the Python bridge through the Godot combat HUD.
