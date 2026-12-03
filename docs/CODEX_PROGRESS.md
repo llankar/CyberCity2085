@@ -5745,3 +5745,8 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - map_wall_layout.gd cherche une aire libre de 3 × 3 sur le côté d’arrivée au-delà de dix cases. Le placement des véhicules de combat conserve sa règle.
 - ground_vehicle_art_regression.gd passe sous Godot 4.6.3 sur 73 cartes extérieures, avec 292 placements et zéro position à l’étroit contre 15 avant cet élargissement. Le cas synthétique vérifie une aire accessible au-delà de dix cases.
 - Preuve : E:/CyberCity2085-3d-lab/outputs/generated-vehicle-clearance/parking/ground.log. La capture native du nouveau placement reste à faire : le lanceur direct échoue au chargement de CombatSignals. Reprendre depuis la scène de combat normale pour la revue au zoom tactique.
+
+### DONE — Capture du stationnement natif à Waterfront Docks
+
+- native_squad_silhouette_capture.gd charge la scène de combat normale en Full HD et vérifie l’appareil exact animé, les murs et les unités dans la zone de 3 × 3. Le scénario atteint NATIVE_VEHICLE_PARKING_PASS en (6, 7) et termine ses contrôles de sélection et de déplacement. Le journal signale aussi une erreur de calibration de manette.
+- Capture inspectée : E:/CyberCity2085-3d-lab/outputs/generated-vehicle-clearance/parking/arrival-parking.png. L’appareil est identifiable à l’échelle tactique, même si sa silhouette se superpose en projection à un robot voisin. La revue visuelle reste limitée à cette carte. Suite : reprendre la lisibilité et les réactions des unités ennemies.

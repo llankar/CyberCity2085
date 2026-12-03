@@ -5,7 +5,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--boundary-aircraft", "--depth-fog"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--boundary-aircraft", "--depth-fog", "--vehicle-parking"]),
 		"Expected handoff path, evidence directory and optional visual check")
 	var output := args[1]
 	root.size = Vector2i(1920,1080)
@@ -61,6 +61,25 @@ func run() -> void:
 		var arrival: Node3D = field._actor_models.get(key, {}).get("model")
 		assert(is_instance_valid(arrival) and not combat._unit_tokens[key].model_body_visible)
 		assert(arrival.get_meta("animation_player").current_animation == "Rotor_Spin")
+	if "--vehicle-parking" in args:
+		var parking_index: int = combat.vehicle_units.find_custom(
+			func(vehicle): return vehicle.vehicle_key == "vehicle_agent_vtol")
+		assert(parking_index >= 0, "Expected a deployment VTOL")
+		var cell: Vector2i = combat.vehicle_units[parking_index].position
+		for offset_y in range(-1, 2):
+			for offset_x in range(-1, 2):
+				var neighbor := cell + Vector2i(offset_x, offset_y)
+				assert(neighbor.x >= 0 and neighbor.x < field.GRID_COLS)
+				assert(neighbor.y >= 0 and neighbor.y < field.GRID_ROWS)
+				assert(not field.is_wall(neighbor))
+				for unit in combat.player_units + combat.enemy_units:
+					assert(unit.position != neighbor)
+		combat._camera.position = field.cell_to_world(cell)
+		combat._camera.zoom = Vector2.ONE * combat._close_zoom()
+		combat._camera.force_update_scroll()
+		await RenderingServer.frame_post_draw
+		assert(root.get_texture().get_image().save_png(output.path_join("arrival-parking.png")) == OK)
+		print("NATIVE_VEHICLE_PARKING_PASS ", cell)
 	if combat.player_units.size() >= 2:
 		check_native_picking(combat)
 	await RenderingServer.frame_post_draw

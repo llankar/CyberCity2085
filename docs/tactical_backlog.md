@@ -2865,3 +2865,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-DECORATIVE-VEHICLE-CLEARANCE — Recherche élargie et vérification sur 73 cartes extérieures et 292 véhicules décoratifs.
 
 - [ ] GODOT-DECORATIVE-VEHICLE-PARKING-REVIEW — Zéro placement à l’étroit sur 292 placements contrôlés après élargissement. Revue visuelle du nouvel emplacement en jeu encore ouverte.
+
+- [x] GODOT-DECORATIVE-VEHICLE-WATERFRONT — Capture de l’appareil natif et dégagement de 3 × 3 vérifiés sur Waterfront Docks.
