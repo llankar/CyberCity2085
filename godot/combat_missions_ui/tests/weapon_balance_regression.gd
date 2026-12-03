@@ -33,6 +33,7 @@ func run() -> void:
 	assert(live._hud.action_tooltips["Plasma Burst"] == "2 AP · Range: 18 tiles · Base damage: 9")
 	assert(live._hud.action_tooltips["Katana Slash"].ends_with("Adds melee power / 3"))
 	assert(live._hud.action_tooltips["Sensor Lock"].ends_with("+20 percentage points to hit"))
+	assert(live._hud.action_tooltips["Missile Salvo"].contains("Blast radius: 2 tiles. Enemies take 1 less damage per tile from center"))
 	assert(is_equal_approx(
 		live._player_hit_chance(recon, hostile, "FIRE", "Sensor Lock") -
 		live._player_hit_chance(recon, hostile, "FIRE", "EMP Pulse"), 20.0))
@@ -230,10 +231,48 @@ func run() -> void:
 	assert(not moving_target.is_moving() and moving_target.position.is_equal_approx(reaction_position))
 	await create_timer(0.30).timeout
 	assert(moving_target._death and moving_target.displayed_hp() == 0)
+	check_precision_and_salvo(live, hit_seed)
 	DirAccess.remove_absolute(live.handoff_path)
 	live.queue_free();await process_frame
 	print("WEAPON_BALANCE_CHECKS_PASSED")
 	quit()
+
+func check_precision_and_salvo(scene, hit_seed: int) -> void:
+	var board = scene._battlefield
+	board._opaque_cells.clear()
+	board._blocked.clear()
+	scene.handoff["accessibility"] = {"reduced_motion": true}
+	var origin := Vector2i(5, 5)
+	var center := Vector2i(11, 5)
+	for slot in [0, 2]:
+		scene.player_units[slot].position = origin
+		scene.player_units[slot].vision_range = 15
+	scene.player_units[0].aim = 100
+	var template: Dictionary = scene.enemy_units[0].duplicate(true)
+	for spacing: int in [1, 3]:
+		var damage_totals: Array[int] = []
+		for slot in [0, 2]:
+			scene.active_player_index = slot
+			scene.player_units[slot].ap = 3
+			scene.enemy_units.clear()
+			for offset in [-spacing, 0, spacing]:
+				var enemy := template.duplicate(true)
+				enemy.merge({"position": center + Vector2i(0, offset), "hp": 30, "max_hp": 30, "defense": 0}, true)
+				scene.enemy_units.append(enemy)
+			scene._spawn_all_tokens()
+			scene._update_player_visibility()
+			assert(scene._visible_enemy_units_for_hud().size() == 3)
+			if slot == 0:
+				seed(hit_seed)
+				scene.selected_action = "Precision Shot"
+				scene._on_unit_clicked(1, true)
+			else:
+				scene.selected_action = "Missile Salvo"
+				scene._on_cell_clicked(center)
+			assert(scene.player_units[slot].ap == 1, "Both choices cost exactly 2 AP")
+			damage_totals.append(90 - int(scene.enemy_units[0].hp) - int(scene.enemy_units[1].hp) - int(scene.enemy_units[2].hp))
+		assert(damage_totals == ([11, 28] if spacing == 1 else [11, 10]))
+		print("AREA_VS_PRECISION spacing=", spacing, " damage_precision_salvo=", damage_totals)
 
 
 func check_role_attack_choices(scene, attacker: Dictionary, target: Dictionary) -> void:

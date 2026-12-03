@@ -5637,3 +5637,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le scénario dense mesure la recherche de cible 3D sur 60 points, avec cinq alliés et neuf ennemis. Six passes de 1 800 requêtes, dont une de chauffe, donnent une médiane de 24,44 µs par recherche sur Godot 4.6.3 Compatibility, RTX 5070 Ti, Full HD.
 - Un essai avec une seule inversion de transformation par mesh donne 24,80 µs et 1 650 résultats positifs comme la référence. La variante est écartée. La mesure couvre la sélection, indépendamment du recalcul de la zone et du rendu.
 - Les deux suites denses passent (déplacement, tir, trois phases adverses), ainsi que la salve native lors de l’essai. Journaux : E:/CyberCity2085-3d-lab/outputs/native-pointer-cost. Suite : comparer Missile Salvo et Precision Shot sur des groupes dispersés et regroupés.
+
+### DONE — Comparaison entre salve de zone et tir de précision
+
+- Les infobulles des attaques de zone précisent le rayon et la perte de dégâts par case depuis le centre. La comparaison passe par les commandes de combat Godot et vérifie que chaque choix coûte 2 PA.
+- Sur terrain dégagé à six cases, Precision Shot retire 11 PV sur un tir réussi contrôlé. Missile Salvo retire 28 PV au total si trois ennemis sont espacés par une case, et 10 PV si les deux autres se trouvent hors du rayon. Ce cas ne mesure pas la rentabilité moyenne du tir ni les rencontres avec couverture.
+- Godot 4.6.3 headless : WEAPON_BALANCE_CHECKS_PASSED. Journal : E:/CyberCity2085-3d-lab/outputs/tactical-area-vs-precision/balance.log. Les valeurs de combat sont conservées.

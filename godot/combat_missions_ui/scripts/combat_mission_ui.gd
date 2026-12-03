@@ -3407,7 +3407,7 @@ func _configure_visual_hud() -> void:
 			if definition["type"] == "MELEE":
 				tooltip += " · Adds melee power / 3"
 			if definition.has("aoe_radius"):
-				tooltip += " · Radius: %d tiles" % definition["aoe_radius"]
+				tooltip += "\nBlast radius: %d tiles. Enemies take 1 less damage per tile from center (min. 1)." % definition["aoe_radius"]
 			if definition.has("hit_bonus"):
 				tooltip += " · +%d percentage points to hit" % definition["hit_bonus"]
 			_hud.action_tooltips[action] = tooltip
