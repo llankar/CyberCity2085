@@ -1,4 +1,4 @@
-"""Grade interior floors while preserving their baked illumination details."""
+"""Grade ground materials while preserving their baked illumination details."""
 import argparse
 from pathlib import Path
 
@@ -9,6 +9,7 @@ PROFILES = {
     "city_interior_research_lab": ("OriginalFloor", "Original laboratory floor", [.62, .60, .52, 1], .79),
     "city_interior_police_records": ("Plane", "Original interior floor", [.49, .55, .63, 1], .88),
     "wasteland_inner_03_ruined_clinic": ("Plane", "Original interior floor", [.63, .64, .62, 1], .92),
+    "wasteland_city_05_scavenger_plaza": ("Plane", "Original avenue pavement", [.67, .69, .71, 1], .93),
 }
 
 

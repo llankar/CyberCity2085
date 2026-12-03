@@ -3004,3 +3004,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-PORTABLE-B573D713 — Portable autonome, Medbay, impacts groupés et captures transports vérifiés.
 
 - [x] 3D-MEDBAY-TURN-CUTAWAY — Mur d’entrée maintenu en découpe pendant les phases ennemies.
+
+- [x] 3D-SCAVENGER-PAVEMENT — Réduire les hautes lumières du sol sur les deux identifiants Scavenger Plaza.

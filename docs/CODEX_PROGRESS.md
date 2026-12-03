@@ -6702,3 +6702,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le cadrage d’escouade a été observé aux quatre orientations. Le nouveau contrôle de phase échoue avec le Godot du portable b573d713 et passe dans la source corrigée. Trois phases à cinq alliés et trois hostiles passent sur Medbay. Factory Floor passe trois phases à cinq alliés et neuf hostiles ainsi que le contrôle des textes groupés.
 - Comparaison Full HD et journaux sur E:/CyberCity2085-3d-lab/outputs/medbay-cutaway-review. Le premier lancement de Factory Floor a reçu un argument mal transmis par PowerShell. Le relancement avec l’argument explicite a passé avec le code 0.
 - TODO : poursuivre la validation artistique et inclure la continuité d’occultation dans le prochain portable.
+
+### DONE — Revue de Wasteland City et finition de Scavenger Plaza
+
+- Douze cadrages Full HD des cartes wasteland_city ont été reproduits dans Godot et examinés en planche, avec les empreintes exactes des GLB. Les deux Scavenger Plaza partagent un GLB. Leur pavement est désormais plus mat et légèrement moins chaud, ce qui détache les armures claires et les balises cyan.
+- Sur la variante 10, dont le placement visible correspond sur les deux captures, le cadrage comparatif passe de 4 837 à 1 957 pixels de luminance au moins égale à 245. La variante 05 présente un déplacement d’un hostile entre les deux prises. Les textures d’origine et le buffer binaire sont identiques. Seule la matière de sol du GLB a été modifiée. Les deux captures candidates passent, le modèle est promu et son empreinte est enregistrée pour le package.
+- Dix tests Python ciblés passent. Preuves sur E:/CyberCity2085-3d-lab/outputs/current-wasteland-city-review. L’index relie 15 captures prioritaires au portable actuel et deux au nouvel export promu. Les panoramas restent des observations sur les zones vues.
+- TODO : poursuivre la revue par groupes sur Wasteland extérieur et les cartes industrielles restantes. Le changement de sol précède sa mise en package.

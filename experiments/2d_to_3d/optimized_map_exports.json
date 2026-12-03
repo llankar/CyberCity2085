@@ -134,5 +134,9 @@
   "maps_3d/wasteland_inner_11_emergency_medbay.glb": {
     "source": "344f72223ff0bb9c5b38cae7513eebcbdcc6e31d81e7a81c69c5b2d48a3ceb58",
     "optimized": "ab399941b0f1697b8af15f3f131ada889998237a28bb2f2afe8768a135072a15"
+  },
+  "maps_3d/wasteland_city_05_scavenger_plaza.glb": {
+    "source": "f1ff2c657a8feb2b29b1e1fcc9dd733a962ecfb986259bb05e3f576e81a3e168",
+    "optimized": "091a868e8271ce5c35d0ceb400af4b8d340227b54f38eead5653a8a3bca297fc"
   }
 }

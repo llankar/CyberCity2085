@@ -365,8 +365,9 @@ def test_salt_flat_ground_finish_changes_only_selected_surface_color():
     ("city_interior_research_lab", "OriginalFloor", [.62, .60, .52, 1], .79),
     ("city_interior_police_records", "Plane", [.49, .55, .63, 1], .88),
     ("wasteland_inner_03_ruined_clinic", "Plane", [.63, .64, .62, 1], .92),
+    ("wasteland_city_05_scavenger_plaza", "Plane", [.67, .69, .71, 1], .93),
 ])
-def test_interior_floor_finish_preserves_walkable_surface(name, floor_node, color, roughness):
+def test_floor_finish_preserves_walkable_surface(name, floor_node, color, roughness):
     from glb_document import Glb
     from portable_catalogue import LAB, select_map_exports
 
