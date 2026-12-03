@@ -5505,3 +5505,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Lorsqu’un robot visible verrouille un agent, un faisceau pointillé et un cercle rouge relient brièvement le tireur à la case à quitter. Le repère de case et l’indication de déplacement restent visibles après le faisceau. En mouvements réduits, seuls les repères fixes s’affichent.
 - Godot 4.6.3, OpenGL, Convoy Crossing, 1080p : NATIVE_MIXED_THREATS_PASS. Le test vérifie l’effet sur la case choisie, l’absence de dégâts à l’acquisition et la perte du verrouillage après déplacement, alors que la toxine reste sur la case initiale. Capture et journal : E:/CyberCity2085-3d-lab/outputs/precision-lock-acquisition.
 - Sur la capture, la proximité des unités raccourcit le faisceau. Suite : comparer cette indication lors d’un verrouillage à plus longue distance et mesurer les performances du combat avec une escouade représentative.
+
+### DONE — Mesures 3D avec l’escouade nommée
+
+- Le scénario natif ajoute Rook, Longshot, Oracle et Null avec leurs identifiants de production et le drone médical. Trois ennemis mixtes, trois tours par carte. Les deux modes vérifient le chargement exact des cinq alliés, une variation de PV à chaque tour et la concordance des PV tactiques et affichés après chaque phase.
+- Godot 4.6.3, Compatibility, RTX 5070 Ti, 1080p : NATIVE_ENEMY_PHASE_PACING_PASS sur Convoy Crossing et Factory Floor. P95 par phase de 15,90 à 18,14 ms en extérieur, de 17,27 à 17,48 ms en usine. Des pics de 44,90 et 51,31 ms restent observés. Mesure des intervalles de trame dans ce scénario isolé.
+- Journaux et captures : E:/CyberCity2085-3d-lab/outputs/full-squad-performance. Suite : comparer le coût par phase avec davantage d’ennemis visibles, puis isoler les pics d’usine par classe de charge.

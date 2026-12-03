@@ -11,13 +11,24 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons"]),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args
 	var catalogue := args[0]
 	var output := args[1]
 	root.size = Vector2i(1920, 1080)
-	var factory := "--factory" in args
+	var factory := "--factory" in args or "--factory-squad" in args
+	var full_squad := "--squad" in args or "--factory-squad" in args
+	var squad: Array[Dictionary] = []
+	if full_squad:
+		squad = [
+			{"name": "Rook", "role": "samurai", "visual_asset": "agent_samurai"},
+			{"name": "Longshot", "role": "sniper", "visual_asset": "agent_diverse_04_trench_sniper"},
+			{"name": "Oracle", "role": "psi", "visual_asset": "agent_psi"},
+			{"name": "Null", "role": "psi", "visual_asset": "agent_diverse_24_hooded_psion"},
+		]
+		for agent in squad:
+			agent.merge({"hp": 200, "max_hp": 200})
 	var map_id := "city_industrial_factory_floor" if factory else "wasteland_outdoor_11_convoy_crossing"
 	var map_model := OS.get_environment("CYBERCITY_TEST_MAP_MODEL")
 	if map_model.is_empty():
@@ -31,6 +42,7 @@ func run() -> void:
 		"map": {"path": "assets/maps/%s.png" % map_id, "environment": "city" if factory else "wasteland",
 			"model_3d": map_model},
 		"mission": {"title": "Mixed enemy phase", "starting_enemy_count": 3, "risk_level": 3},
+		"squad": squad,
 		"support_assets": [{"id": "phantom", "name": "Phantom", "asset_type": "support_robot", "hp": 200, "max_hp": 200, "visual_asset": "robot_support"}],
 	}))
 	file.close()
@@ -43,6 +55,7 @@ func run() -> void:
 	board._actor_root = catalogue.path_join("actors_3d")
 	board._actor_scenes.clear()
 	var origin: Vector2i = scene.player_units[0].position
+	var occupied: Array = scene.player_units.map(func(unit: Dictionary): return unit.position)
 	if "--reaction-lethal" in args:
 		await verify_reaction_lethal(scene, origin, output)
 		quit()
@@ -59,7 +72,7 @@ func run() -> void:
 	var roles := actors.keys()
 	for cell: Vector2i in board.reachable_cells(origin, 6):
 		var distance := absi(cell.x - origin.x) + absi(cell.y - origin.y)
-		if distance < 2 or distance > 4 or not board.has_los(origin, cell, []):
+		if distance < 2 or distance > 4 or cell in occupied or not board.has_los(origin, cell, []):
 			continue
 		var role: String = roles[enemies.size()]
 		var unit: Dictionary = scene.enemy_units[0].duplicate(true)
@@ -75,6 +88,10 @@ func run() -> void:
 	scene._frame_squad()
 	scene._camera.force_update_scroll()
 	board.sync_environment_actors(scene._unit_tokens, "p0")
+	if full_squad:
+		for agent: Dictionary in squad:
+			assert(board._actor_scenes.get("individual/" + str(agent.visual_asset)) != null)
+		assert(board._actor_scenes.get("individual/robot_support") != null)
 	for index in roles.size():
 		assert(board._actor_scenes.get("individual/" + actors[roles[index]]) != null)
 	var drone: Node3D = board._actor_models.p0.model
@@ -108,6 +125,7 @@ func run() -> void:
 		var shadow_draw_calls := 0
 		var robot_effects := {}
 		var turn: int = scene.turn_number
+		var phase_hp: Array = scene.player_units.map(func(unit: Dictionary): return unit.hp)
 		scene._end_player_turn()
 		assert(is_equal_approx(scene.enemy_turn_timer, 0.45))
 		while scene.turn_number == turn and Time.get_ticks_usec() - start < 5000000:
@@ -138,8 +156,14 @@ func run() -> void:
 				assert(displayed_hp == recipient.displayed_hp())
 				observed_pending_hp = true
 		assert(dispatch > start and scene.turn_number == turn + 1)
-		assert(scene.player_units[0].hp < 200)
-		assert(observed_pending_hp == not reduced_motion and recipient.pending_impact_damage == 0)
+		if not full_squad:
+			assert(scene.player_units[0].hp < 200)
+			assert(observed_pending_hp == not reduced_motion)
+		for index in scene.player_units.size():
+			var token = scene._unit_tokens["p%d" % index]
+			assert(token.pending_impact_damage == 0)
+			assert(token.displayed_hp() == scene.player_units[index].hp)
+		assert(scene.player_units.map(func(unit: Dictionary): return unit.hp) != phase_hp)
 		assert(scene._hud._displayed_player_hp(0) == scene.player_units[0].hp)
 		if robot_weapons:
 			assert(robot_effects.has("rail") and robot_effects.has("rocket") and robot_effects.has("impact_metal"),
@@ -161,7 +185,9 @@ func run() -> void:
 	if robot_weapons:
 		scene.get_node("/root/CombatSignals").audio_event.disconnect(audio_listener)
 		print("NATIVE_ROBOT_WEAPONS_PASS")
-	print("NATIVE_ENEMY_PHASE_PACING_PASS ", map_id)
+	if full_squad:
+		assert(root.get_texture().get_image().save_png(output.path_join("squad-after-phase.png")) == OK)
+	print("NATIVE_ENEMY_PHASE_PACING_PASS ", map_id, " with ", scene.player_units.size(), " allies")
 	quit()
 
 func verify_enemy_variant(scene, origin: Vector2i, output: String, scenario: String) -> bool:
