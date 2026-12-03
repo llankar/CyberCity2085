@@ -6340,3 +6340,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Capture Full HD des versions active et expérimentale sur Convoy Crossing et Corporate Server Floor. Les quatre exécutions finales chargent les modèles natifs attendus et passent le contrôle de sélection en profondeur. Le premier essai du candidat a échoué à cause du VTOL absent du répertoire d’essai, corrigé avec les ressources actives liées sur E:.
 - La retouche textile limitée aux épaules évite l’effet de casque du précédent essai, mais sa différence reste trop faible au zoom tactique sur les deux cartes. Le modèle actif de Null est conservé. Captures, journaux et script sur E:/CyberCity2085-3d-lab/outputs/null-textile-review.
 - TODO : privilégier un changement de silhouette visible pour Null et poursuivre la revue des autres archétypes. Le package final reste ouvert.
+
+### DONE — Profil et contraste du modèle 3D de Null
+
+- refine_null_appearance.py élargit progressivement la capuche au-dessus du col et teinte les surfaces neutres en bleu charbon, conformément au sprite de référence. Le GLB actif est remplacé sur E: et la version précédente est conservée dans outputs/null-textile-review.
+- Convoy Crossing et Corporate Server Floor : les deux captures Full HD passent les contrôles de chargement natif et de sélection. La comparaison silhouette-comparison.png montre un contraste plus net avec Oracle. Les relevés d'animation, les poids, le squelette et les positions en dessous du col ont été contrôlés avant la promotion. Pas de nouvelle vérification des poses en mouvement.
+- TODO : poursuivre la revue des autres archétypes et reconstruire le package autonome final à partir du catalogue promu.
