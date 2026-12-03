@@ -187,7 +187,7 @@ func run() -> void:
 			scene.enemy_units[2]["enemy_theme"]="corp_37_power_armor"
 			scene._spawn_all_tokens()
 		if polish or art_review: stage_polish_scene()
-		if not portable_maps.is_empty():
+		if not portable_maps.is_empty() or not authentic_payload.is_empty():
 			await process_frame
 			await RenderingServer.frame_post_draw
 			if not verify_native_combatants():
@@ -340,6 +340,15 @@ func run() -> void:
 				benchmark["active_effects"] = await benchmark_rendered_frames(benchmark_frames, true)
 		catalogue_report.append({"human_ratio_requested":candidate_ratio,"human_ratio_applied":scene._battlefield.human_height_ratio,"scale_comparison_only":scale_comparison,"scale_calibration_status":"NOT VERIFIED","map":name+".png","elapsed_ms":(Time.get_ticks_usec()-started_usec)/1000.0,"static_memory_bytes":OS.get_static_memory_usage(),"props":scene._visual_obstacles.size(),"rendered_sprites":active_sprites,"projection":"top_down" if scene._battlefield.top_down else "isometric","native_render":scene._battlefield.has_environment_model(),"projection_and_zoom_checked":polish or art_review,"capture_signature":map_fingerprint,"entity_families_checked":"--entities" in args,"vehicle_count":scene.vehicle_units.size(),"gpu_benchmark":benchmark})
 		if not authentic_payload.is_empty():
+			var allies: Array[Dictionary] = []
+			for index in scene.player_units.size():
+				var unit: Dictionary = scene.player_units[index]
+				var actor: Node3D = scene._battlefield._actor_models.get("p%d" % index, {}).get("model")
+				allies.append({
+					"name": unit.get("name", ""),
+					"visual_asset": unit.get("visual_asset", ""),
+					"model_key": str(actor.get_meta("catalogue_model_key", "")) if is_instance_valid(actor) else "",
+				})
 			var enemies: Array[Dictionary] = []
 			for index in scene.enemy_units.size():
 				var enemy: Dictionary = scene.enemy_units[index]
@@ -354,7 +363,8 @@ func run() -> void:
 					"native_model": is_instance_valid(actor),
 					"model_key": str(actor.get_meta("catalogue_model_key", "")) if is_instance_valid(actor) else "",
 				})
-			catalogue_report[-1].merge({"mission": payload.mission.id, "mission_theme": payload.mission.enemy_theme, "enemies": enemies})
+			catalogue_report[-1].merge({"mission": payload.mission.id, "mission_theme": payload.mission.enemy_theme,
+				"allies": allies, "enemies": enemies})
 		catalogue_report[-1]["native_render"] = scene._battlefield.has_environment_model()
 		if not native_map_digest.is_empty():
 			catalogue_report[-1]["native_map_sha256"] = native_map_digest
