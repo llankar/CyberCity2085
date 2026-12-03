@@ -102,7 +102,8 @@ func run() -> void:
 	board._actor_root = catalogue.path_join("actors_3d")
 	board._actor_scenes.clear()
 	var origin: Vector2i = scene.player_units[0].position
-	var occupied: Array = scene.player_units.map(func(unit: Dictionary): return unit.position)
+	var occupied: Array[Vector2i] = []
+	occupied.assign(scene.player_units.map(func(unit: Dictionary): return unit.position))
 	if cover_choice:
 		board.sync_environment_actors({}, "")
 		await verify_cover_choice(scene, occupied, output)
@@ -147,12 +148,24 @@ func run() -> void:
 	var enemy_count := specialist_themes.size() if specialists else 9 if dense else roles.size()
 	# The clinic's deployment corridor has fewer than three free sightlines
 	# within four cells. Keep all three roles and use the longer hallway.
+	var medbay := full_squad and map_id == "wasteland_inner_11_emergency_medbay"
 	var clinic := full_squad and map_id in ["wasteland_inner_03_ruined_clinic", "wasteland_inner_08_ruined_clinic"]
 	var max_distance := 9 if dense or novatek or clinic else 4
-	for cell: Vector2i in board.reachable_cells(origin, max_distance + 2):
-		var distance := absi(cell.x - origin.x) + absi(cell.y - origin.y)
-		if distance < 2 or distance > max_distance or cell in occupied or not board.has_los(origin, cell, []):
-			continue
+	var enemy_cells := visible_enemy_cells(board, origin, occupied, max_distance)
+	if medbay and enemy_cells.size() < enemy_count:
+		# Stage the isolated engagement in the entry corridor, on a legal
+		# cell that Rook can reach without going through another unit.
+		var deployment := origin
+		for cell: Vector2i in board.reachable_cells(deployment, 9, occupied):
+			var sightlines := visible_enemy_cells(board, cell, occupied, 9)
+			if sightlines.size() >= enemy_count:
+				origin = cell
+				enemy_cells = sightlines
+				scene.player_units[0]["position"] = origin
+				occupied[0] = origin
+				print("MEDBAY_ENGAGEMENT_CELL ", deployment, " -> ", origin)
+				break
+	for cell: Vector2i in enemy_cells:
 		var role: String = roles[enemies.size() % roles.size()]
 		var unit: Dictionary = scene.enemy_units[0].duplicate(true)
 		if specialists:
@@ -413,6 +426,15 @@ func run() -> void:
 	print("NATIVE_ENEMY_PHASE_PACING_PASS ", map_id, " with ", scene.player_units.size(),
 		" allies and ", enemy_count, " enemies")
 	quit()
+
+
+func visible_enemy_cells(board, origin: Vector2i, occupied: Array, max_distance: int) -> Array[Vector2i]:
+	var result: Array[Vector2i] = []
+	for cell: Vector2i in board.reachable_cells(origin, max_distance + 2):
+		var distance := absi(cell.x - origin.x) + absi(cell.y - origin.y)
+		if distance >= 2 and distance <= max_distance and cell not in occupied and board.has_los(origin, cell, []):
+			result.append(cell)
+	return result
 
 
 func check_dense_feedback(scene, output: String) -> bool:
