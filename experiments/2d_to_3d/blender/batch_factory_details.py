@@ -1,4 +1,4 @@
-"""Batch rigid factory details by their immediate occlusion group and material."""
+"""Batch rigid map details while keeping their individual cutaway bounds."""
 
 import sys
 from collections import defaultdict
@@ -8,7 +8,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 
-def main(source: Path, destination: Path) -> None:
+def main(source: Path, destination: Path, *, multi_material: bool = False) -> None:
     if source.resolve() == destination.resolve():
         raise ValueError("The candidate must use a different path from the source")
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -18,11 +18,15 @@ def main(source: Path, destination: Path) -> None:
         parent = obj.parent
         if obj.type != "MESH" or parent is None or not parent.name.startswith("Occludable_"):
             continue
-        if obj.children or len(obj.data.polygons) > 1024 or len(obj.material_slots) != 1:
+        if obj.children or len(obj.data.polygons) > 1024 or not obj.material_slots:
             continue
-        material = obj.material_slots[0].material
-        if material is not None:
-            groups[parent, material].append(obj)
+        if multi_material:
+            materials = tuple(slot.material for slot in obj.material_slots)
+            if any(material is None or material.surface_render_method == "BLENDED" for material in materials):
+                continue
+            groups[parent, None].append(obj)
+        elif len(obj.material_slots) == 1 and obj.material_slots[0].material is not None:
+            groups[parent, obj.material_slots[0].material].append(obj)
 
     removed = 0
     polygons_before = sum(len(obj.data.polygons) for obj in bpy.context.scene.objects if obj.type == "MESH")
@@ -46,7 +50,7 @@ def main(source: Path, destination: Path) -> None:
             active.data = active.data.copy()
         bpy.context.view_layer.objects.active = active
         bpy.ops.object.join()
-        active.name = f"Batch_{parent.name}_{material.name}"
+        active.name = f"Batch_{parent.name}" if material is None else f"Batch_{parent.name}_{material.name}"
         for bounds in original_bounds:
             marker = bpy.data.objects.new("CutawayBounds_Piece", None)
             bpy.context.collection.objects.link(marker)
@@ -64,5 +68,7 @@ def main(source: Path, destination: Path) -> None:
 
 
 if __name__ == "__main__":
-    source_arg, destination_arg = sys.argv[sys.argv.index("--") + 1 :]
-    main(Path(source_arg), Path(destination_arg))
+    source_arg, destination_arg, *options = sys.argv[sys.argv.index("--") + 1 :]
+    if options not in ([], ["--multi-material"]):
+        raise ValueError(f"Unknown options: {options}")
+    main(Path(source_arg), Path(destination_arg), multi_material=bool(options))

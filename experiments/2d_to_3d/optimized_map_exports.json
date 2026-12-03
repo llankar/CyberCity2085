@@ -58,5 +58,13 @@
   "maps_3d/wasteland_city_12_cratered_waterfront.glb": {
     "source": "42f97859fcac78fc5b2f2c4bdd96e1f45a7443771cf3c964881a8084500dc7b6",
     "optimized": "73c42cb6466c945fe8fceac5c9165e97f2d202a494801feb3c62db53428e6ca3"
+  },
+  "maps_3d/wasteland_inner_10_detention_block.glb": {
+    "source": "6bb13a9518bcef48de37d6aa2afbc924fa31fd3a97f90c7cadee8aa1c5fdb0f1",
+    "optimized": "46e41b356a805a0afbd39c0ac1a943c4cc9662c7788c7ab62860bd9494ec868a"
+  },
+  "maps_3d/cybercity_inner_11_cyber_cafe.glb": {
+    "source": "82a5e17e193d3023a4ebeb42358dd5af9623a8f8cfefe635a090c040d848f41b",
+    "optimized": "b68f04f02b7d6f5afe1a7106c21af311639b8a546cd462d9e8943328bfd45453"
   }
 }

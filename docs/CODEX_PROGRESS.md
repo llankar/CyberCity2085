@@ -6170,3 +6170,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Factory Floor, Detention Block, Cyber Cafe et Convoy Crossing, cinq alliés et neuf ennemis sur chaque carte. Godot 4.6.3 Compatibility, RTX 5070 Ti : trois phases par carte, toutes terminées, dégâts et PV affichés cohérents. Durée de 1,19 à 1,31 s, p95 de 7,30 à 9,69 ms, pic maximal de 33,46 ms.
 - Detention Block et Cyber Cafe approchent 903 et 943 appels de rendu visibles moyens, contre 245 pour Factory Floor et 161 pour Convoy Crossing. Les deux intérieurs restent les candidats prioritaires pour la réduction des appels de rendu. Preuves sur E:/CyberCity2085-3d-lab/outputs/dense-native-phases, summary.csv et journaux.
 - TODO : revoir les groupes de géométrie statique des deux intérieurs en conservant l’occultation et comparer les temps sur le même scénario.
+
+### DONE — Regroupement statique de Detention Block et Cyber Cafe
+
+- Blender regroupe les petits maillages opaques par groupe d’occultation et conserve leurs matériaux, leurs triangles et leurs boîtes de découpe individuelles. Godot vérifie la correspondance de 124 boîtes dans 48 groupes et de 189 boîtes dans 27 groupes, à moins de 0,001 unité.
+- Sur RTX 5070 Ti, Full HD, trois phases denses avant et après par carte : Detention Block passe de 903 à 347 appels de rendu visibles moyens et Cyber Cafe de 943 à 219. Le p95 médian passe respectivement de 8,36 à 7,62 ms et de 8,63 à 7,80 ms. La première passe de Cyber Cafe après changement atteint 10,31 ms au p95. Les captures montrent les mêmes décors et zones masquées.
+- GLB promus sur E: et sélectionnés pour la production par les empreintes de optimized_map_exports.json. Originaux, captures et journaux sur E:/CyberCity2085-3d-lab/outputs/batched-interiors. Fichiers : batch_factory_details.py, native_batched_cutaway.gd et optimized_map_exports.json.
+- TODO : poursuivre la couverture réelle du catalogue et cibler les prochains terrains en fonction des mesures jouées.
