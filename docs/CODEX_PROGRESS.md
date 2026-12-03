@@ -5368,3 +5368,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le candidat expose EquipmentThrown_Bottle. visual_battlefield.gd affiche la pièce pendant la préparation de Shoot et la masque à 390 ms, sur la durée utilisée pour démarrer la trajectoire.
 - Godot 4.6.3, Convoy Crossing, 1080p : NATIVE_EXPLOSIVE_THROWER_PASS avec le GLB candidat. Vérifie la bouteille cachée à l’attente, visible avant le lâcher et cachée pendant le vol. L’effet et le son à l’arrivée sont toujours déclenchés. La régression Fog of War passe.
 - Captures : E:/CyberCity2085-3d-lab/outputs/thrower-impact-sync/godot-prop. Le GLB actif conserve sa géométrie d’origine. La couture du gant et l’alignement précis du point de départ du projectile restent à finir avant promotion.
+
+### DONE — Point de départ recalé sur le projectile de l’Explosive Thrower
+
+- Blender évalue la bouteille à 390 ms et fixe un nouveau repère au poignet. L’écart mesuré au centre du projectile passe de 0,482 unité Blender à moins de 0,001 dans cette pose. Le repère de tir d’origine reste disponible pour les autres modèles.
+- Godot 4.6.3, Convoy Crossing, 1080p : NATIVE_EXPLOSIVE_THROWER_PASS. Le test vérifie la sélection du nouveau repère et un départ de trajectoire à moins de 0,5 px du repère projeté. La régression du drone de soutien passe également.
+- Le candidat ferme la base de la bouteille. Le contour du gant reste ouvert et demande une retouche manuelle. Le GLB actif est conservé. Preuves : E:/CyberCity2085-3d-lab/outputs/thrower-impact-sync/capped-fit.

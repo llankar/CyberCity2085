@@ -400,8 +400,9 @@ func weapon_muzzle_position(key: String, tokens: Dictionary, sample_time := 0.22
 		return Vector2.INF
 	var elapsed := player.current_animation_position
 	player.seek(minf(sample_time, player.current_animation_length), true)
+	var bone := int(actor.get_meta("weapon_muzzle_bone", -1))
 	var point := socket.global_position if socket != null else skeleton.to_global(
-		skeleton.get_bone_global_pose(skeleton.find_bone("WeaponMuzzle")).origin)
+		skeleton.get_bone_global_pose(bone).origin)
 	player.seek(elapsed, true)
 	return _environment_point_to_world(point)
 
@@ -663,8 +664,12 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		var player := players[0] as AnimationPlayer
 		actor.set_meta("animation_player", player)
 		for skeleton: Skeleton3D in body.find_children("*", "Skeleton3D", true, false):
-			if skeleton.find_bone("WeaponMuzzle") >= 0:
+			var muzzle_bone := skeleton.find_bone("ThrowReleaseSocket")
+			if muzzle_bone < 0:
+				muzzle_bone = skeleton.find_bone("WeaponMuzzle")
+			if muzzle_bone >= 0:
 				actor.set_meta("weapon_muzzle_skeleton", skeleton)
+				actor.set_meta("weapon_muzzle_bone", muzzle_bone)
 				break
 		if not actor.has_meta("weapon_muzzle_skeleton"):
 			var socket := body.find_child("WeaponMuzzle", true, false) as Node3D

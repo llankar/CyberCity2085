@@ -183,6 +183,8 @@ func verify_rust_mangler(scene, origin: Vector2i, output: String, scenario: Stri
 	var throw_equipment: Array = model.get_meta("throw_equipment", [])
 	if thrower and not test_root.is_empty():
 		assert(throw_equipment.size() == 1 and not throw_equipment[0].visible)
+		var skeleton: Skeleton3D = model.get_meta("weapon_muzzle_skeleton")
+		assert(skeleton.get_bone_name(model.get_meta("weapon_muzzle_bone")) == "ThrowReleaseSocket")
 	scene._camera.position = (token.position + board.cell_to_world(origin)) * 0.5 if toxin else token.position
 	scene._camera.force_update_scroll()
 	if scenario == "--mixed-threats":
@@ -217,6 +219,9 @@ func verify_rust_mangler(scene, origin: Vector2i, output: String, scenario: Stri
 			for effect: Dictionary in scene._visual_fx.effects:
 				if effect.kind == "throw" and effect.age >= 0.0 and effect.age < 0.2:
 					assert("explosion_small" not in audio_events)
+					if not in_flight and not throw_equipment.is_empty():
+						var muzzle: Vector2 = board.weapon_muzzle_position("e0", scene._unit_tokens, 0.39)
+						assert(muzzle.is_finite() and muzzle.distance_to(effect.from) < 0.5)
 					in_flight = true
 				elif effect.kind == "explosion" and effect.age >= 0.05 and not explosion_captured:
 					explosion_captured = true

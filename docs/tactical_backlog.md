@@ -2758,3 +2758,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — Projectile de l’Explosive Thrower séparé dans un GLB candidat. Fermeture, finition de la prise et vérification du lâcher dans Godot restent ouvertes.
 
 - DONE — Lâcher du projectile séparé vérifié dans Godot avec le candidat. La finition de la prise et le recalage du point de départ précèdent la promotion.
+
+- DONE — Départ du projectile de l’Explosive Thrower recalé et vérifié dans Godot sur le GLB candidat. La prise de main reste à retoucher avant promotion.
