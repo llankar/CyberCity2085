@@ -86,5 +86,9 @@
   "maps_3d/wasteland_outdoor_12_salt_flat_ambush.glb": {
     "source": "106aeb57faba5166b7e652f59b49811f86683dd836dae1dec69ed833bac309e4",
     "optimized": "af5170a4a7f91f8e19a2f2451c3c5ea1c9cd008c67bf7d0a3e3c86c626ee9bfa"
+  },
+  "maps_3d/city_interior_police_records.glb": {
+    "source": "6798d333d75686d3e5bbf7d5e7d886640144ff876a61887c27d0038af423c05d",
+    "optimized": "3b7275bfe9266be94d47431d28647876d0d8f153e1cfdd620396d958004a825e"
   }
 }

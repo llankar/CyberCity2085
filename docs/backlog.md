@@ -1123,3 +1123,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Salt Flat Ambush : réduire l’éblouissement du sol sans changer sa géométrie, vérifier une phase dense de combat.
 
 - [x] Research Lab : sol mat et contraste corrigé dans le catalogue actif. Lot de 11 intérieurs capturé en natif et reprise vérifiée.
+
+- [x] Police Records : carrelage mat et contraste corrigé. Les sept cartes industrielles ont été capturées et examinées en planche.

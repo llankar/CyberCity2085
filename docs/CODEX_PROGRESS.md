@@ -6451,3 +6451,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le Godot embarqué passe les captures des deux laboratoires. Le scénario isolé de Research Lab chargé depuis l’export promu passe trois phases avec cinq alliés et neuf ennemis, p95 de 7,84 à 7,91 ms. Quatre tests Python ciblés passent.
 - capture_combat_21.gd peut traiter une famille entière via le catalogue portable. La reprise tient compte de l’empreinte du GLB et du scénario. Le premier lot a exposé deux itinéraires d’essai calculés sans les cases occupées. Après correction, les 11 cartes city_interior passent en 1920 × 1080 sans erreur de script. La reprise a reconnu les 11 captures et n’a relancé aucune scène.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/dec03-map-tactical-review. TODO : examiner le sol de Police Records, repéré sur la planche groupée, puis passer aux autres familles. Le package existant précède la nouvelle finition.
+
+### DONE — Police Records et revue du lot industriel
+
+- Police Records reçoit un sol plus mat et bleu-gris via finish_interior_ground.py, qui reprend aussi le réglage de Research Lab. Les pixels de luminance au moins égale à 245 passent de 20 510 à 5 480 dans le même cadrage. Les dessins du carrelage et les lumières restent visibles. Le GLB actif conserve les données binaires de géométrie, y compris les UV.
+- Le Godot embarqué passe la capture de Police Records. L’export promu passe ensuite trois phases isolées avec cinq alliés et neuf ennemis, p95 de 7,23 à 7,41 ms. Cinq tests Python passent, dont la sélection et la conservation des surfaces.
+- Les sept cartes city_industrial passent en Full HD dans un seul lot et sont examinées en planche. La station de distribution et le tunnel de service restent les scènes les plus sombres dans le champ visible. Examiner les silhouettes à ces emplacements au zoom de combat avant tout réglage.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/dec03-map-tactical-review. TODO : revue rapprochée de Power Substation et Service Tunnel, puis lots des extérieurs et transports. Le package existant précède la nouvelle finition.

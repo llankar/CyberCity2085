@@ -355,11 +355,14 @@ def test_salt_flat_ground_finish_changes_only_selected_surface_color():
     assert material.pop("baseColorFactor") == [.50, .56, .63, 1]
     assert before.doc == after.doc
 
-def test_research_lab_floor_finish_preserves_walkable_surface():
+@pytest.mark.parametrize(("name", "floor_node", "color", "roughness"), [
+    ("city_interior_research_lab", "OriginalFloor", [.62, .60, .52, 1], .79),
+    ("city_interior_police_records", "Plane", [.49, .55, .63, 1], .88),
+])
+def test_interior_floor_finish_preserves_walkable_surface(name, floor_node, color, roughness):
     from glb_document import Glb
     from portable_catalogue import LAB, select_map_exports
 
-    name = "city_interior_research_lab"
     source = catalogue_environment(name)
     if not source.is_file():
         pytest.skip("Build the experimental catalogue on E: first")
@@ -371,12 +374,12 @@ def test_research_lab_floor_finish_preserves_walkable_surface():
     before, after = Glb(source), Glb(selected)
     parts = []
     for model in (before, after):
-        ground, = [node for node in model.doc["nodes"] if node.get("name") == "OriginalFloor"]
+        ground, = [node for node in model.doc["nodes"] if node.get("name") == floor_node]
         part, = model.doc["meshes"][ground["mesh"]]["primitives"]
         parts.append(part)
     for attribute in ("POSITION", "NORMAL", "TEXCOORD_0"):
         assert before.values(parts[0]["attributes"][attribute]) == after.values(parts[1]["attributes"][attribute])
     assert before.values(parts[0]["indices"]) == after.values(parts[1]["indices"])
     material = after.doc["materials"][parts[1]["material"]]["pbrMetallicRoughness"]
-    assert material["baseColorFactor"] == [.62, .60, .52, 1]
-    assert material["roughnessFactor"] == .79
+    assert material["baseColorFactor"] == color
+    assert material["roughnessFactor"] == roughness
