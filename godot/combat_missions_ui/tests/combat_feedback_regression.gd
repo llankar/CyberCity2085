@@ -63,6 +63,25 @@ func run() -> void:
 	assert(emp_label.begins_with("SHOT: ") and lock_label.begins_with("SHOT: "))
 	assert(int(lock_label.get_slice(" ", 1)) - int(emp_label.get_slice(" ", 1)) == 20,
 		"Both previews use the same cover and show Sensor Lock's precision bonus")
+	# A low obstacle leaves the shot available. PSI uses the same sightline
+	# without the ballistic chance penalty.
+	var cover_cell := Vector2i(6, 5)
+	board._non_cover_cells.erase(cover_cell)
+	if not board._blocked.has(cover_cell):
+		board._blocked.append(cover_cell)
+	scene.player_units[0]["psi"] = 5
+	scene.selected_action = "Rifle Burst"
+	scene._update_visual_context()
+	assert(scene._hud.target_info.chance_label == "SHOT: 35 % · COVER −15")
+	assert(scene._hud._fit(scene._hud.target_info.chance_label, 294, 23) == scene._hud.target_info.chance_label)
+	scene.selected_action = "Mind Spike"
+	scene._update_visual_context()
+	assert(scene._hud.target_info.chance_label == "PSI: 50 %")
+	scene.player_units[0]["aim"] = 28
+	scene.selected_action = "Rifle Burst"
+	scene._update_visual_context()
+	assert(scene._hud.target_info.chance_label == "SHOT: 81 % · COVER −14")
+	board._blocked.erase(cover_cell)
 	var impacts: Array[String] = []
 	var record_impact := func(event: String):
 		if event.begins_with("hit"):

@@ -2835,3 +2835,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Psi Focus affiche le coût, le soulagement prévu et le nombre d’alliés concernés avant confirmation. Comparaison avec les effets réels vérifiée.
 
 - DONE — Psi Focus annonce les PA récupérables au tour suivant. Seuil de stress vérifié sur deux tours en combat 3D.
+
+- DONE — La fiche distingue le malus réel de couverture basse du tir et les chances PSI. Bornes et largeur du libellé vérifiées.

@@ -5596,3 +5596,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - L’infobulle annonce les PA que le soulagement peut rendre au prochain tour si le stress reste au niveau prévu. Elle réutilise le calcul réel d’allocation de PA.
 - Godot 4.6.3, Compatibility, Full HD : NATIVE_PSI_FOCUS_UNDER_PRESSURE_PASS sur Convoy Crossing. Un ennemi PSI fait passer Null de 70 à 92 de stress et son prochain tour commence à 2 PA. Oracle utilise Psi Focus : Null revient à 67, conserve 2 PA pendant le tour en cours et en récupère 4 au suivant. Le scénario impose un échec de la deuxième attaque adverse pour isoler cet effet.
 - First Aid et la régression visuelle headless passent aussi. Capture et journaux : E:/CyberCity2085-3d-lab/outputs/native-psi-focus-pressure. Suite : comparer d’autres arbitrages entre soutien, défense et tir avec un budget de PA limité.
+
+### DONE — Effet de la couverture chiffré sur la fiche de cible
+
+- La fiche indique la perte effective de chances de toucher due à la couverture basse, après application des bornes du moteur. Exemple : SHOT: 35 % · COVER −15. La ligne PSI utilise son calcul existant, sans malus de couverture basse.
+- Godot 4.6.3 headless : COMBAT_FEEDBACK_CHECKS_PASSED et WEAPON_BALANCE_CHECKS_PASSED. Le scénario vérifie le tir à 35 %, le PSI à 50 % et la baisse réelle de 14 points lorsque le tir à découvert atteint son plafond de 95 %. Le libellé complet tient dans la largeur de la fiche.
+- Journaux : E:/CyberCity2085-3d-lab/outputs/tactical-cover-preview. L’essai utilise un obstacle bas contrôlé. Suite : comparer une décision de tir, PSI et soutien dans une scène native avec couverture réelle.

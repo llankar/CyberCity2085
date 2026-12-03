@@ -1901,11 +1901,13 @@ func _cover_hit_penalty(attacker: Dictionary, target: Dictionary, attack_type: S
 	return 0.0
 
 
-func _player_hit_chance(attacker: Dictionary, target: Dictionary, attack_type: String, action_name: String = "") -> float:
+func _player_hit_chance(attacker: Dictionary, target: Dictionary, attack_type: String, action_name: String = "",
+		ignore_low_cover := false) -> float:
 	var aim := int(attacker.get("psi" if attack_type == "PSI" else "aim", 5))
 	var defense := int(target.get("defense", 6))
 	var bonus := int(_ACTION_DEFS.get(action_name, {}).get("hit_bonus", 0))
-	return clampf(50.0 + aim * 2.0 - defense * 2.0 + bonus - _cover_hit_penalty(attacker, target, attack_type), 20.0, 95.0)
+	var cover := 0.0 if ignore_low_cover else _cover_hit_penalty(attacker, target, attack_type)
+	return clampf(50.0 + aim * 2.0 - defense * 2.0 + bonus - cover, 20.0, 95.0)
 
 
 func _attack_enemy(target_index: int, action_name: String, watcher_index: int = -1) -> void:
@@ -3584,7 +3586,10 @@ func _update_visual_context() -> void:
 	else:
 		var shot_label := "%s: %d %%" % ["PSI" if atype == "PSI" else "SHOT", int(chance)]
 		if _cover_hit_penalty(active, target, atype) > 0:
-			shot_label += " / LOW COVER"
+			var open_chance := _player_hit_chance(active, target, atype, selected_action, true)
+			var lost_points := int(open_chance - chance)
+			if lost_points > 0:
+				shot_label += " · COVER −%d" % lost_points
 		_hud.target_info["chance_label"] = shot_label
 
 func _visual_cell_hovered(cell: Vector2i) -> void:
