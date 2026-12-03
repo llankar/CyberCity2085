@@ -25,7 +25,7 @@
   },
   "maps_3d/city_interior_server_room.glb": {
     "source": "1260d00e408649c80f08420cdd1998b4dc5a788921a334692fdb84fdc01dd02c",
-    "optimized": "69cf71b1730861b7f99c80e7d7d6d64d2b11f82f50c725537f1e7da904c08e14"
+    "optimized": "98ee8c6174358fba05cc93d14931e7d770e9fa1ac0feb9b32673d98d175fe2ca"
   },
   "maps_3d/cybercity_street_02_neon_market_alley.glb": {
     "source": "ce9f2cffb46bb53f973ba51ed69e94cc68269f809e93238d4d972dfc67252593",
@@ -148,8 +148,8 @@
     "optimized": "5bd051a84d010e32dc86a42437bfac2db5fb50ef5c8a9018c4e7cb8f2866e7b3"
   },
   "maps_3d/city_interior_control_center.glb": {
-    "source": "8ed840eb1b2707ff9dd70fcbc18c6a960213ffe1b60d52f2ae2ca26d22967007",
-    "optimized": "38a2118fe101174782bba84e3f88e963b9487e1416dd98390e0eb9dddb6aae72"
+    "source": "18b5ca7c81c1f9714150b7a26e495c3cb3e27b594ec7d03ce24d6db582ed3693",
+    "optimized": "3aa2e85d2a0a905f97b9ea113efc98b2154bd220a880b89fc7d649558e88385c"
   },
   "maps_3d/city_interior_medical_clinic.glb": {
     "source": "9f97b615579feeafeb155af9f6d7c670e6b814be6cb0007ea44c8c13975f44dc",
@@ -202,5 +202,13 @@
   "maps_3d/cybercity_street_05_civic_plaza.glb": {
     "source": "b2a8678b570cd45f1f97db8f3170cfeebd4bd9ebe3324dcb4dc0e3c3fd5a2b52",
     "optimized": "369ced37ab280a29c080019997b9338f774d0fa06da2158593e2e6ae3751f3ac"
+  },
+  "maps_3d/city_interior_command_deck.glb": {
+    "source": "2db51880ec2c91dfc71d32495ad1596777278d066cfd23119dc8e588e1878ba5",
+    "optimized": "aa2e56ac0304517b1475ea809ccfb186ec063dddd32d70284de0810f33a8d324"
+  },
+  "maps_3d/cybercity_inner_05_server_room.glb": {
+    "source": "1c376df50f328e8c1e5c5650d270d90035993dfea5e78176e287912dce330b0e",
+    "optimized": "09e6e2d4a64384d1f9552e0792d664f187531d92fd2eaf7a8909880335983f7a"
   }
 }
