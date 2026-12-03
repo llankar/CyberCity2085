@@ -1,0 +1,23 @@
+# Catalogue 3D de production et combat tactique
+
+**CHANTIER GLOBAL INCOMPLET**
+
+Package Windows de référence sur `E:/CyberCity2085-builds/cybercity-build-9d901a3ef3e64c6882762dad974f2650/dist/CyberCity2085`.
+
+| Exigence | Preuve et portée | Reste |
+|---|---|---|
+| Cartes 3D et géométrie tactique | 122 identifiants importés depuis 92 GLB avec le Godot du package. Les 122 PNG source et distribués concordent avec les SHA-256 des relevés. Les tests de catalogue couvrent les variantes partagées et des changements ciblés de géométrie et d’occultation. | La concordance des PNG établit leur intégrité. La jouabilité des relevés est vérifiée par échantillon de combats et de cartes. |
+| Finition des cartes | 122 cadrages initiaux natifs Full HD répertoriés. Des comparaisons rapprochées existent pour les retouches de matériaux, ponts, rails, pièces intérieures et Wasteland. | Nombre de cartes artistiquement finalisées sur toute leur surface et aux différents angles : NOT VERIFIED. Revoir d’abord les sommets de murs et le mobilier des intérieurs les plus répétitifs. |
+| Identités et animations | 250 modèles exacts importés, dont 230 avec des animations et 20 épaves aériennes statiques. Les tests natifs couvrent les actions des agents et ennemis et la sélection des véhicules. | Nombre de silhouettes artistiquement finalisées : NOT VERIFIED. La revue des clips à l’écran et du contraste reste échantillonnée. |
+| Combat et performances | Les combats isolés du lot couvrent la cadence, le mouvement, les impacts, les soins, le soutien PSI, le repérage allié et les phases denses. Factory Floor atteint 8,48 à 8,98 ms au p95 sur trois phases avec cinq alliés et neuf ennemis, sur RTX 5070 Ti. | Les 30 simulations Python décrivent des situations reproductibles. Les écarts de résultat entre compositions complètes restent NOT VERIFIED dans Godot. |
+| Distribution | EXE autonome vérifié avec un PATH système et un profil utilisateur isolé. Le catalogue livré comprend 346 GLB. Les deux exports biologiques retouchés concordent avec les modèles approuvés et passent dans des tours ennemis. | Refaire les contrôles du contenu et du lancement après les prochaines modifications distribuées. |
+
+Preuves du package sur `E:/CyberCity2085-3d-lab/outputs/current-portable-acceptance`. Les rapports de cadence et la planche d’actions sont dans `outputs/factory-tactical-balance`. Les rapports de cadrage initiaux sont dans `outputs/dec03-map-tactical-review`.
+
+Commande des tests ciblés depuis la racine du dépôt
+
+```powershell
+python -m pytest experiments/2d_to_3d/test_preproduction_catalog.py experiments/2d_to_3d/test_actor_catalogue_textures.py tests/test_mixed_squad_balance.py -q --junitxml=E:/CyberCity2085-3d-lab/outputs/current-portable-acceptance/targeted.xml
+```
+
+Le registre de ce lot compte trois contrôles effectués sur trois, avec les imports natifs, l’intégrité des cartes et le lancement isolé. Les 133 tests ciblés passent. L’ensemble du jeu et les scènes de campagne restent hors de ce relevé.

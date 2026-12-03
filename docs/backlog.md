@@ -1149,3 +1149,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Actualiser le portable et comparer cinq compositions d’escouade sur trente combats isolés.
 
 - [x] Vérifier le tir, les soins, le soutien PSI et les phases denses sur Factory Floor dans le portable Windows.
+
+- [x] Refaire les imports complets et le démarrage isolé avec le portable actuel. Documenter les limites des preuves artistiques et tactiques.

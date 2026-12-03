@@ -6550,3 +6550,11 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - First Aid et Psi Focus passent sur Factory Floor, dont traitement du saignement, pression renouvelée et prévision groupée à +5 PA. Le scénario dense à cinq alliés et neuf ennemis passe trois phases de 1,30 à 1,40 s, p95 de 8,48 à 8,98 ms.
 - La comparaison de couverture basse n’est pas applicable ici : les 32 obstacles du relevé Factory Floor bloquent la vue. L’essai échoue à trouver une couverture basse et le relevé reste intact. Les simulations Python et les scénarios Godot couvrent des questions différentes. Aucun changement de règle.
 - Les 346 GLB du portable récent ont été recomparés à ceux du candidat précédent. Seuls les deux modèles biologiques approuvés diffèrent. Preuves sur E:/CyberCity2085-3d-lab/outputs/factory-tactical-balance. TODO : consolider l’acceptation artistique et reproduire, si utile, les résultats des compositions entières dans Godot.
+
+
+### DONE — Bilan reproductible du portable actuel
+
+- Le Godot embarqué importe 122/122 cartes à partir de 92 GLB et 250/250 identités, dont 230 animées. Journaux : E:/CyberCity2085-3d-lab/outputs/current-portable-acceptance.
+- Les 122 PNG source et distribués concordent avec leurs relevés. Le registre par carte rattache les 122 cadrages initiaux natifs Full HD à leur lot. Le lancement EXE avec profil utilisateur isolé et PATH système passe.
+- 133 tests ciblés passent, zéro échec et zéro test ignoré dans cette commande. Voir docs/production-3d-acceptance.md pour la portée, les preuves et les critères ouverts. Le contrôle historique Combat Visual 2.5 reste archivé.
+- TODO : revue rapprochée par lots des couronnements et du mobilier intérieur, puis comparaisons de compositions complètes si nécessaires aux décisions d’équilibre.
