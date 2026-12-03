@@ -920,7 +920,8 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 				model_scale * 2.0 * (tread_profile.x + PI * tread_profile.y) * tread_profile.z / 36.0)
 		player.animation_finished.connect(_on_actor_clip_finished.bind(actor))
 		_update_actor_clip(actor, "idle")
-	var project_silhouette := visual_key.begins_with("enemy_giant_robot_")
+	# Headless catalogue imports have no rendering skeleton for pose baking.
+	var project_silhouette := visual_key.begins_with("enemy_giant_robot_") and DisplayServer.get_name() != "headless"
 	if project_silhouette and actor.has_meta("animation_player"):
 		# The baked idle pose accounts for skeleton transforms missing from mesh bounds.
 		actor.get_meta("animation_player").advance(0.0)
