@@ -1239,3 +1239,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Examiner les silhouettes APC, char et transporteur natifs au zoom de combat sur Civic Center.
 
 - [x] Partager les identifiants visuels des véhicules de faction entre génération et rendu.
+
+- [x] Protéger la cible ennemie visible de la découpe visuelle du premier plan lors du ciblage.

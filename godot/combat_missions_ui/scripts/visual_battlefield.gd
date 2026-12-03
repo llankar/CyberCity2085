@@ -256,7 +256,7 @@ var _occluders: Array[Dictionary] = []
 var _cutaway_camera := Vector3.INF
 var _cutaway_target := Vector3.INF
 var _cutaway_span := 0.0
-var _cutaway_squad: Array[Vector3] = []
+var _cutaway_secondary: Array[Vector3] = []
 var show_squad_cutaway := false
 const ENVIRONMENT_MIN_PIXELS_PER_CELL := 40
 const ENVIRONMENT_STANDARD_MAX_PIXELS_PER_CELL := 80
@@ -681,7 +681,7 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 	_layout_native_health_bars()
 	var active: Node3D = _actor_models.get(active_key, {}).get("model")
 	var focus := Vector2(0.65, 0.0)
-	var nearby_allies: Array[Vector3] = []
+	var secondary_foci: Array[Vector3] = []
 	if active != null and active.visible:
 		focus = active.get_meta("cutaway_focus", focus)
 	if show_squad_cutaway and active != null and active.visible:
@@ -692,10 +692,18 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 			var token = _actor_models[key].token
 			if ally.visible and token.displayed_hp() > 0:
 				var ally_focus: Vector2 = ally.get_meta("cutaway_focus", Vector2(0.65, 0.0))
-				nearby_allies.append(ally.position + Vector3.UP * ally_focus.x)
+				secondary_foci.append(ally.position + Vector3.UP * ally_focus.x)
+	for key: String in _actor_models:
+		if not key.begins_with("e"):
+			continue
+		var entry: Dictionary = _actor_models[key]
+		if entry.model.visible and entry.token.is_targeted and entry.token.displayed_hp() > 0:
+			var bounds: AABB = entry.model.get_meta("actor_bounds")
+			secondary_foci.append(entry.model.to_global(bounds.get_center()))
+			break
 	_update_environment_cutaway(
 		active.position + Vector3.UP * focus.x if active != null and active.visible else Vector3.INF,
-		focus.y, nearby_allies)
+		focus.y, secondary_foci)
 
 
 func _layout_native_health_bars() -> void:
@@ -755,21 +763,21 @@ func _register_environment_occluders(scene: Node3D) -> void:
 			_occluders.append({"group": group, "bounds": bounds})
 
 
-func _update_environment_cutaway(target: Vector3, span := 0.0, nearby_allies: Array[Vector3] = []) -> void:
+func _update_environment_cutaway(target: Vector3, span := 0.0, secondary_foci: Array[Vector3] = []) -> void:
 	var camera := _environment_view.get_camera_3d()
-	if target == _cutaway_target and camera.position == _cutaway_camera and span == _cutaway_span and nearby_allies == _cutaway_squad:
+	if target == _cutaway_target and camera.position == _cutaway_camera and span == _cutaway_span and secondary_foci == _cutaway_secondary:
 		return
 	_cutaway_target = target
 	_cutaway_span = span
 	_cutaway_camera = camera.position
-	_cutaway_squad = nearby_allies
+	_cutaway_secondary = secondary_foci
 	var origin := Vector3.ZERO
 	if target != Vector3.INF:
 		origin = camera.project_ray_origin(camera.unproject_position(target))
 	var lateral := camera.global_basis.x * span
-	var ally_origins: Array[Vector3] = []
-	for ally_focus in nearby_allies:
-		ally_origins.append(camera.project_ray_origin(camera.unproject_position(ally_focus)))
+	var secondary_origins: Array[Vector3] = []
+	for secondary_focus in secondary_foci:
+		secondary_origins.append(camera.project_ray_origin(camera.unproject_position(secondary_focus)))
 	for entry in _occluders:
 		var blocked := false
 		if target != Vector3.INF:
@@ -779,8 +787,8 @@ func _update_environment_cutaway(target: Vector3, span := 0.0, nearby_allies: Ar
 					bounds.intersects_segment(origin + lateral, target + lateral) != null)):
 					blocked = true
 					break
-				for index in nearby_allies.size():
-					if bounds.intersects_segment(ally_origins[index], nearby_allies[index]) != null:
+				for index in secondary_foci.size():
+					if bounds.intersects_segment(secondary_origins[index], secondary_foci[index]) != null:
 						blocked = true
 						break
 				if blocked:

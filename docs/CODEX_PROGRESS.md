@@ -6948,3 +6948,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - `encounter_generator.gd` assigne le modèle terrestre dès la génération. Le moteur 3D et les sprites utilisent la même table de correspondance. Les variantes par carte et les anciens checkpoints restent pris en charge.
 - Les trois rencontres Civic Center confirment l’identifiant généré et le GLB chargé. Le contrôle de placement passe sur 73 extérieurs et 292 décors de véhicule. Journaux `angles.log` et `geometry.log` dans E:/CyberCity2085-3d-lab/outputs/faction-vehicles-civic-center.
 - TODO : intégrer au portable final et poursuivre la finition artistique. Aucun test de campagne.
+
+### DONE — Découpe du décor devant la cible 3D sélectionnée
+
+- `visual_battlefield.gd` ajoute le centre du maillage de la cible ennemie visible aux points protégés par la découpe de premier plan. Le décor revient quand le ciblage cesse ou que la cible disparaît de la vue. La géométrie tactique et les règles de ligne de vue restent identiques.
+- Civic Center passe avec une boîte d’occultation placée sur le rayon caméra dans le scénario de test. Emergency Medbay passe toujours durant le tir et l’impact hostiles. Journaux `target-cutaway.log` et `target-cutaway-regression.log` sous E:/CyberCity2085-3d-lab/outputs.
+- TODO : produire des captures de ciblage avec une façade réelle et intégrer au portable final. La cause du flou observé sur certains véhicules reste à isoler.

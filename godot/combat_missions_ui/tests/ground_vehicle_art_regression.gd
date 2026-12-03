@@ -132,9 +132,39 @@ func verify_native_faction_vehicles(catalogue: String, output: String) -> bool:
 				push_error("Could not capture faction vehicle for %s at angle %d" % [faction, angle])
 				return false
 		print("NATIVE_FACTION_VEHICLE ", faction, " ", cell, " ", actor.get_meta("catalogue_model_key"))
+		if faction == "corp_37" and not verify_target_cutaway(combat):
+			return false
 		combat.queue_free()
 		await process_frame
 	print("NATIVE_FACTION_VEHICLES_PASS")
+	return true
+
+
+func verify_target_cutaway(combat) -> bool:
+	var field = combat._battlefield
+	var camera: Camera3D = field._environment_view.get_camera_3d()
+	var target = combat._unit_tokens.e0
+	var model: Node3D = field._actor_models.e0.model
+	var body_bounds: AABB = model.get_meta("actor_bounds")
+	var focus := model.to_global(body_bounds.get_center())
+	var foreground := focus + camera.global_basis.z * 2.0
+	var wall := Node3D.new()
+	field._environment_view.add_child(wall)
+	field._occluders.append({"group": wall, "bounds": [AABB(foreground - Vector3.ONE * 0.1, Vector3.ONE * 0.2)]})
+	target.visible = true
+	target.set_targeted(true)
+	field.sync_environment_actors(combat._unit_tokens, "p0")
+	var cut_while_targeted := not wall.visible
+	target.set_targeted(false)
+	field.sync_environment_actors(combat._unit_tokens, "p0")
+	var restored_while_untargeted := wall.visible
+	target.set_targeted(true)
+	target.visible = false
+	field.sync_environment_actors(combat._unit_tokens, "p0")
+	if not cut_while_targeted or not restored_while_untargeted or not wall.visible:
+		push_error("Foreground cutaway must follow visible selected enemies only")
+		return false
+	print("NATIVE_VISIBLE_TARGET_CUTAWAY_PASS")
 	return true
 
 
