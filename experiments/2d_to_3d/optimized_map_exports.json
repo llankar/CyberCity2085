@@ -102,5 +102,17 @@
   "maps_3d/city_district_apartment_block.glb": {
     "source": "eef4bea8601cdc65a1240118acdea42fce2c2395129e4e09bd7ed7b3338caad1",
     "optimized": "1889cc10f0918df5d55d9dfe726cc384a9b8d590e97b8ff16473e23f30500837"
+  },
+  "maps_3d/cybercity_street_07_neon_market_alley.glb": {
+    "source": "69ad85845316c15956d7a71e5e65da5af14027dbf9247181b6dd10002f7ade53",
+    "optimized": "165760eaf0eedc3c968827edeafd9b804e034391e2de8f6401e9aa1fc69bf3d6"
+  },
+  "maps_3d/cybercity_street_08_elevated_freeway.glb": {
+    "source": "394cc16215ab3867927e015d7d5e66a541be960673c520f1c0ca88dd5109d63a",
+    "optimized": "fb6cd569b3369320b8250d6bb6ae66de8e7b898622be3288d97dfe68af5d1269"
+  },
+  "maps_3d/cybercity_street_11_transit_interchange.glb": {
+    "source": "a1d2ed758ab5b48337e14b14a83deeb60d7dae4a2d20df03747a4e53a9f4d2d6",
+    "optimized": "12f41bbbede65212580a49fb27f61919093e59c5eddc7622b00d4c96caadac4b"
   }
 }

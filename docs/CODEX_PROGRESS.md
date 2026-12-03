@@ -6474,3 +6474,11 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Regroupement des meshes de Skybridge Spine, Rooftop Access et Apartment Block. Appels visibles au repos : 2 295 à 1 519, 1 412 à 920, et 1 400 à 1 240. Les triangles, les passerelles, les couronnements et les résultats des 1 098 entrées d’occultation non vides restent identiques. Le balayage de Skybridge n’avait aucune entrée non vide aux cellules échantillonnées.
 - Les quatre GLB sont promus sur E: et sélectionnés pour le prochain package. Huit tests Python passent. Preuves sur E:/CyberCity2085-3d-lab/outputs/dec03-map-tactical-review.
 - TODO : poursuivre la revue par groupes des cartes historiques et Wasteland et vérifier le package final. Le scan des surfaces n’a repéré qu’Elevated Freeway historique sans grand plan unique. Vérifier visuellement si son tablier segmenté couvre le terrain.
+
+
+### DONE — Rues historiques et Wasteland extérieur
+
+- 26 rues historiques et 12 cartes Wasteland capturées en Full HD et examinées en planche. Le tablier et les rampes d’Elevated Freeway sont visibles dans le cadrage rapproché.
+- GLB approuvés dans optimized_map_exports.json pour Neon Market Alley 07, Elevated Freeway 08 et Transit Interchange 11. Appels de rendu visibles de 1 640 à 1 476, de 1 194 à 728 et de 1 260 à 776. Six exécutions Godot avant et après réussies, 1 859 entrées d’occultation identiques et huit tests Python réussis sur les triangles et groupes d’occultation.
+- Preuves sur E:/CyberCity2085-3d-lab/outputs/dec03-map-tactical-review.
+- TODO : familles restantes, examen rapproché des ruines et véhicules et package final avec les exports approuvés.

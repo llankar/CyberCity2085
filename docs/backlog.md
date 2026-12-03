@@ -1129,3 +1129,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Power Substation et Service Tunnel : regroupement du décor sans perte de triangles ni changement des occultations mesurées. Lot des quatre cartes de transport capturé.
 
 - [x] Neon Market Alley : intégrer le pavement 3D manquant. Regrouper les décors de Skybridge Spine, Rooftop Access et Apartment Block. Lot de 14 cartes urbaines revu.
+
+- [x] Examiner les 38 captures des rues historiques et du Wasteland, et regrouper les décors de trois cartes historiques.

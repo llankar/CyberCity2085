@@ -393,6 +393,8 @@ def test_interior_floor_finish_preserves_walkable_surface(name, floor_node, colo
 @pytest.mark.parametrize("name", [
     "city_industrial_power_substation", "city_industrial_service_tunnel",
     "city_rooftop_skybridge_spine", "city_exterior_rooftop_access", "city_district_apartment_block",
+    "cybercity_street_07_neon_market_alley", "cybercity_street_08_elevated_freeway",
+    "cybercity_street_11_transit_interchange",
 ])
 def test_map_batch_keeps_triangle_count_and_cutaway_groups(name):
     from glb_document import Glb
