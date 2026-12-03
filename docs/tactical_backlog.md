@@ -2839,3 +2839,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — La fiche distingue le malus réel de couverture basse du tir et les chances PSI. Bornes et largeur du libellé vérifiées.
 
 - DONE — Tir, PSI et soutien comparés dans Godot avec une couverture basse réelle sur Civic Center.
+
+- DONE — Defend expose ses effets et sa durée. Résolution du tir et expiration de la garde vérifiées sur Civic Center.

@@ -16,6 +16,9 @@ const ROLE_PSI     := Color(0.76, 0.56, 1.0,  1.0)
 const ROLE_SAMURAI := Color(0.28, 1.0,  0.74, 1.0)
 
 const ACTIONS: Array[String] = ["MOVE", "MELEE", "FIRE", "PSI", "DEFEND", "OVERWATCH", "END TURN"]
+const GUARD_DEFENSE_BONUS := 3
+const GUARD_HIT_PENALTY := 12
+const GUARD_DAMAGE_REDUCTION := 1
 
 # Named actions implemented by the tactical client. The handoff can also
 # contain equipment names whose bonuses are already included in agent stats.
@@ -1516,7 +1519,7 @@ func _execute_action(action_name: String) -> void:
 			return
 		if active_player_index in defend_indices:
 			defend_indices.erase(active_player_index)
-			unit["defense"] = maxi(0, int(unit.get("defense", 4)) - 3)
+			unit["defense"] = maxi(0, int(unit.get("defense", 4)) - GUARD_DEFENSE_BONUS)
 			status_line = "%s drops guard." % _active_unit_name()
 		else:
 			var cost := _action_ap_cost("Defend")
@@ -1526,8 +1529,8 @@ func _execute_action(action_name: String) -> void:
 				return
 			_spend_player_ap(unit, cost)
 			defend_indices.append(active_player_index)
-			unit["defense"] = int(unit.get("defense", 4)) + 3
-			status_line = "%s braces: DEF +3." % _active_unit_name()
+			unit["defense"] = int(unit.get("defense", 4)) + GUARD_DEFENSE_BONUS
+			status_line = "%s braces: DEF +%d." % [_active_unit_name(), GUARD_DEFENSE_BONUS]
 			CombatSignals.audio_event.emit("shield")
 		_log_event(status_line)
 		_sync_display()
@@ -1827,7 +1830,7 @@ func _move_active_unit_to(cell: Vector2i) -> void:
 	overwatch_indices.erase(active_player_index)
 	if active_player_index in defend_indices:
 		defend_indices.erase(active_player_index)
-		u["defense"] = maxi(0, int(u.get("defense", 4)) - 3)
+		u["defense"] = maxi(0, int(u.get("defense", 4)) - GUARD_DEFENSE_BONUS)
 
 	var traveled: Array[Vector2i] = [origin]
 	_enemy_ranged_presentations = 0
@@ -2146,7 +2149,7 @@ func _try_finish_enemy_turn() -> void:
 	var defending: bool = objective.get("type", "") == "defend"
 	for index in defend_indices:
 		var defender := player_units[index]
-		defender["defense"] = maxi(0, int(defender.get("defense", 4)) - 3)
+		defender["defense"] = maxi(0, int(defender.get("defense", 4)) - GUARD_DEFENSE_BONUS)
 	defend_indices.clear()
 	for unit in player_units:
 		unit["ap"] = _player_turn_ap(unit)
@@ -2655,7 +2658,7 @@ func _enemy_hit_chance(enemy_index: int, target_index: int, attack_type: String,
 	var defense := int(target.get("defense", 4))
 	var cover := _cover_hit_penalty(enemy, target, attack_type)
 	var chance := clampf(base_hit + command_bonus - defense * 3.0 - cover, 10.0, 90.0)
-	return chance - 12.0 if target_index in defend_indices else chance
+	return chance - GUARD_HIT_PENALTY if target_index in defend_indices else chance
 
 
 func _present_toxin_release(enemy_index: int, cell: Vector2i) -> void:
@@ -2700,7 +2703,7 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 		damage += 2
 	var chance := _enemy_hit_chance(enemy_index, target_index, attack_type, base_hit)
 	if target_index in defend_indices:
-		damage = maxi(0, damage - 1)
+		damage = maxi(0, damage - GUARD_DAMAGE_REDUCTION)
 
 	# Lunge animation toward target
 	var ekey := "e%d" % enemy_index
@@ -3380,7 +3383,6 @@ func _configure_visual_hud() -> void:
 	_hud.supported_actions = _ACTION_DEFS.keys()
 	_hud.action_tooltips = {
 		"First Aid": "1 AP. Restore up to 2 HP and stop bleeding on yourself or an adjacent ally.",
-		"Defend": "%d AP ? Gain 3 defense until the next player turn or until you move." % _action_ap_cost("Defend"),
 	}
 	for action: String in _ACTION_DEFS:
 		var definition: Dictionary = _ACTION_DEFS[action]
@@ -3490,6 +3492,10 @@ func _update_visual_context() -> void:
 	_battlefield.precision_lock_cells.clear()
 	if not _hud.has_signal("quality_changed"): return
 	_hud.action_tooltips["Move"] = "Move up to %d tiles. Each tile costs 1 AP." % _player_move_budget(active)
+	_hud.action_tooltips["Defend"] = "Drop guard without spending AP." if active_player_index in defend_indices else \
+		"%d AP · +%d defense, −%d extra points to enemy hit chance, −%d base damage per hit. Ends when you move or at your next turn." % [
+			_action_ap_cost("Defend"), GUARD_DEFENSE_BONUS, GUARD_HIT_PENALTY, GUARD_DAMAGE_REDUCTION,
+		]
 	if "Psi Focus" in active.get("available_actions", []):
 		var affected := _psi_focus_relief()
 		var stress := 0

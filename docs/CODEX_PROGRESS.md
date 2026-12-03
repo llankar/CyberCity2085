@@ -5608,3 +5608,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le scénario --cover-choice compare trois usages d’un même budget de 1 PA sur Civic Center. Il utilise les couvertures basses du relevé de la carte. Factory Floor a été écarté pour cette comparaison, car ses obstacles relevés bloquent la visibilité.
 - Godot 4.6.3, Compatibility, Full HD : NATIVE_COVER_CHOICE_PASS. À neuf cases, Oracle voit 35 % pour Rifle Burst avec couverture et 50 % pour Mind Spike. Avec le même jet contrôlé, le tir rate et le PSI inflige 7 dégâts. Psi Focus retire 20 points de stress sans dégâts ennemis supplémentaires.
 - Captures et journal : E:/CyberCity2085-3d-lab/outputs/civic-cover-choice. Ce scénario compare un cas reproductible sans représenter l’équilibre de toutes les classes. Suite : comparer l’utilité des options de contrôle et défense sur plusieurs tours.
+
+### DONE — Effets de Defend détaillés dans l’infobulle
+
+- L’infobulle affiche le coût, les trois points de Défense, le malus supplémentaire de douze points aux chances de toucher de l’adversaire et la réduction d’un point de dégâts de base. Une fois la garde active, l’infobulle indique que la relâcher est gratuit.
+- Godot 4.6.3, Compatibility, Full HD : NATIVE_GUARD_CHOICE_PASS sur Civic Center. Oracle consacre son dernier PA à la garde. La chance de toucher de l’ennemi passe de 51 à 30 %. Le tir contrôlé touche et inflige trois dégâts contre quatre de base. La Défense retrouve sa valeur initiale au tour suivant. WEAPON_BALANCE_CHECKS_PASSED en headless.
+- Capture et journaux : E:/CyberCity2085-3d-lab/outputs/civic-guard-choice. Suite : comparer une capacité de contrôle et sa durée dans un échange prolongé.

@@ -287,6 +287,52 @@ func verify_cover_choice(scene, occupied: Array, output: String) -> void:
 			assert(oracle.ap == 0 and target.hp == (100 if action == "Rifle Burst" else 93))
 		await create_timer(1.40).timeout
 	print("NATIVE_COVER_CHOICE_PASS actor=", oracle.position, " target=", target_cell)
+	await verify_guard_choice(scene, target, oracle, output)
+
+
+func verify_guard_choice(scene, enemy: Dictionary, oracle: Dictionary, output: String) -> void:
+	var board = scene._battlefield
+	var origin: Vector2i = oracle.position
+	var occupied: Array = scene.player_units.map(func(unit: Dictionary): return unit.position)
+	enemy.merge({"enemy_subtype": "grunt", "enemy_theme": ""}, true)
+	var enemy_cell := origin
+	for cell: Vector2i in board.reachable_cells(origin, 1):
+		if cell in occupied or not board.has_los(cell, origin, []):
+			continue
+		enemy.position = cell
+		if scene._enemy_engagement_target(0, "grunt", 7) == 2:
+			enemy_cell = cell
+			break
+	assert(enemy_cell != origin)
+	scene._spawn_all_tokens()
+	oracle.ap = 1
+	scene._on_action_pressed("Move")
+	scene._on_unit_clicked(2, false)
+	var defense := int(oracle.defense)
+	var hp := int(oracle.hp)
+	var exposed: float = scene._enemy_hit_chance(0, 2, "FIRE", 60.0)
+	scene._on_action_pressed("Defend")
+	var guarded: float = scene._enemy_hit_chance(0, 2, "FIRE", 60.0)
+	assert(oracle.ap == 0 and oracle.defense == defense + 3 and is_equal_approx(exposed - guarded, 21.0))
+	await RenderingServer.frame_post_draw
+	assert(scene._hud._action_btns["Defend"].tooltip_text == "Drop guard without spending AP.")
+	assert(root.get_texture().get_image().save_png(output.path_join("guard.png")) == OK)
+	var roll_seed := 0
+	while true:
+		seed(roll_seed)
+		if randf() < 0.05:
+			break
+		roll_seed += 1
+	seed(roll_seed)
+	var turn: int = scene.turn_number
+	scene._end_player_turn()
+	for frame in range(240):
+		await RenderingServer.frame_post_draw
+		if scene.turn_number > turn:
+			break
+	assert(scene.turn_number == turn + 1 and oracle.hp == hp - 3 and oracle.defense == defense)
+	assert(not 2 in scene.defend_indices)
+	print("NATIVE_GUARD_CHOICE_PASS exposed=", exposed, " guarded=", guarded, " damage=", hp - int(oracle.hp))
 
 
 func verify_first_aid_target(scene, origin: Vector2i, occupied: Array, output: String) -> void:
