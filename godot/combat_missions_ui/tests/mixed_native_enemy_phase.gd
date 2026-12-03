@@ -19,6 +19,9 @@ func run() -> void:
 	if args.size() >= 4:
 		actors["psi"] = args[3]
 	var generated := args.size() >= 5
+	if generated and args[4] == "raider":
+		actors.erase("heavy")
+		actors["elite"] = "enemy_raider_13_nailgunner"
 	var mission := {"title": "Mixed enemy phase", "starting_enemy_count": 3, "risk_level": 3}
 	if generated:
 		var mission_id := args[5] if args.size() == 6 else "native_psi_%s" % args[4]
@@ -61,6 +64,8 @@ func run() -> void:
 		print("GENERATED_FACTION_PSI ", args[4], " ", generated_by_role.psi.visual_asset)
 		if args[4] == "mutant":
 			assert(generated_by_role.sniper.get("visual_asset", "") == "enemy_mutant_16_gasmask_scavenger")
+		if args[4] == "raider":
+			assert(generated_by_role.elite.get("visual_asset", "") == actors.elite)
 	for cell: Vector2i in board.reachable_cells(origin, 6):
 		var distance := absi(cell.x - origin.x) + absi(cell.y - origin.y)
 		if distance < 2 or distance > 4 or not board.has_los(origin, cell, []):
@@ -111,7 +116,8 @@ func run() -> void:
 				observed[roles[index]] = expected
 				await RenderingServer.frame_post_draw
 				assert(root.get_texture().get_image().save_png(output.path_join(roles[index] + ".png")) == OK)
-	assert(scene.turn_number == turn + 1 and (observed.has_all(["psi", "sniper"]) if generated else observed.size() == roles.size()),
+	var required := ["psi", "sniper"] if generated and args[4] != "raider" else roles
+	assert(scene.turn_number == turn + 1 and observed.has_all(required),
 		str(observed))
 	print("MIXED_NATIVE_PHASE_PASS ", observed, " HP=", scene.player_units[0].hp)
 	quit(0)

@@ -10,6 +10,7 @@ func _initialize() -> void:
 	var heavy_art := {}
 	var sniper_art := {}
 	var psi_art := {}
+	var elite_art := {}
 	var passed := true
 	for day in range(1, 13):
 		mission["id"] = "road_relay_d%d_s1" % day
@@ -22,15 +23,15 @@ func _initialize() -> void:
 					"heavy": heavy_art[unit["visual_asset"]] = true
 					"sniper": sniper_art[unit["visual_asset"]] = true
 					"psi": psi_art[unit["visual_asset"]] = true
+					"elite": elite_art[unit["visual_asset"]] = true
 					_: passed = false
 				unit.erase("visual_asset")
 		passed = passed and encounter == baseline
-	passed = passed and grunt_art.size() == 7 and grunt_art.has_all([
+	passed = passed and grunt_art.size() == 6 and grunt_art.has_all([
 		"enemy_raider_07_wasteland_medic",
 		"enemy_raider_14_armored_queen",
 		"enemy_raider_19_oil_mechanic",
 		"enemy_raider_11_drone_scavenger",
-		"enemy_raider_13_nailgunner",
 		"enemy_raider_12_explosive_thrower",
 		"enemy_raider_05_bike_scout",
 	])
@@ -42,6 +43,7 @@ func _initialize() -> void:
 	])
 	passed = passed and sniper_art.size() == 1 and sniper_art.has("enemy_raider_04_scrap_sniper")
 	passed = passed and psi_art.size() == 1 and psi_art.has("enemy_raider_10_dust_preacher")
+	passed = passed and elite_art.size() == 1 and elite_art.has("enemy_raider_13_nailgunner")
 	handoff["map"]["path"] = "wasteland_interior_tunnel.png"
 	for day in range(1, 13):
 		mission["id"] = "road_relay_d%d_s1" % day
