@@ -13,16 +13,26 @@ const LEGACY_SPECIALISTS := [
 	["agent_diverse_11_rail_sniper", "enemy_raider_04_scrap_sniper"],
 	["agent_diverse_16_heavy_breacher", "enemy_psi"],
 ]
+const FACTION_PSI := [
+	["agent_diverse_11_rail_sniper", "enemy_corp_37_psi"],
+	["agent_diverse_16_heavy_breacher", "enemy_corp_samurai_psi"],
+]
 
 func _initialize() -> void:
 	run.call_deferred()
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 3 or (args.size() == 4 and args[3] in ["--snipers", "--legacy-specialists"]),
+	assert(args.size() == 3 or (args.size() == 4 and args[3] in ["--snipers", "--legacy-specialists", "--faction-psi"]),
 		"Expected map GLB, actor root, evidence directory and optional scenario")
 	var legacy := "--legacy-specialists" in args
-	var pairs := LEGACY_SPECIALISTS if legacy else (SNIPERS if "--snipers" in args else CHASSIS)
+	var faction_psi := "--faction-psi" in args
+	var scenario := args[3] if args.size() == 4 else ""
+	var pairs: Array = {"--legacy-specialists": LEGACY_SPECIALISTS, "--snipers": SNIPERS,
+		"--faction-psi": FACTION_PSI}.get(scenario, CHASSIS)
+	var enemy_themes: Array = {"--legacy-specialists": ["raider", "corp_37"],
+		"--snipers": ["corp_37_power_armor", "corp_samurai_power_armor"],
+		"--faction-psi": ["corp_37", "corp_samurai"]}.get(scenario, [])
 	var output := args[2]
 	root.size = Vector2i(1920, 1080)
 	var fixture := output.path_join("handoff.json")
@@ -53,6 +63,8 @@ func run() -> void:
 	assert(field.has_environment_model())
 	field._actor_root = args[1]
 	field._actor_scenes.clear()
+	if legacy:
+		field._actor_scenes["individual/enemy_corp_37_psi"] = null
 	for index in pairs.size():
 		var ally: Vector2i = scene.player_units[index].position
 		var cell := ally
@@ -66,8 +78,8 @@ func run() -> void:
 		if pairs != CHASSIS:
 			var enemy: Dictionary = scene.enemy_units[index]
 			enemy.erase("visual_asset")
-			enemy["enemy_theme"] = (["raider", "corp_37"] if legacy else ["corp_37_power_armor", "corp_samurai_power_armor"])[index]
-			enemy["enemy_subtype"] = "psi" if legacy and index == 1 else "sniper"
+			enemy["enemy_theme"] = enemy_themes[index]
+			enemy["enemy_subtype"] = "psi" if faction_psi or (legacy and index == 1) else "sniper"
 	scene._spawn_all_tokens()
 	scene._update_player_visibility()
 	scene._sync_display()
@@ -97,18 +109,19 @@ func run() -> void:
 				push_error("Wrong native model for " + key + ": " + str(model.get_meta("catalogue_model_key")))
 				quit(1)
 				return
-		if legacy:
+		if legacy or faction_psi:
 			var enemy_key := "e%d" % index
-			var action := "fire" if index == 0 else "psi"
+			var action := "fire" if legacy and index == 0 else "psi"
 			scene._unit_tokens[enemy_key].play_action(action)
 			field.sync_environment_actor(scene._unit_tokens, enemy_key)
 			var clip: AnimationPlayer = field.actor_animation_player(enemy_key)
-			var expected := "Shoot" if index == 0 else "PsiCast"
+			var expected := "Shoot" if action == "fire" else "PsiCast"
 			if clip == null or clip.current_animation != expected:
 				push_error("Missing native action " + expected)
 				quit(1)
 				return
-			print("LEGACY_NATIVE_SPECIALIST ", pairs[index][1], " ", expected)
+			clip.seek(0.26, true)
+			print("NATIVE_SPECIALIST_ACTION ", pairs[index][1], " ", expected)
 		await RenderingServer.frame_post_draw
 		assert(root.get_texture().get_image().save_png(output.path_join("pair-%d.png" % index)) == OK)
 	print("NATIVE_ALLIED_CHASSIS_CAPTURE_PASS")

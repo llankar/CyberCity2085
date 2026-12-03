@@ -7014,3 +7014,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Lorsque l’ancien roster ne fournit pas de visuel et que la clé de faction n’a pas de GLB exact, `visual_battlefield.gd` privilégie les maillages de spécialistes Raider et Mutant disponibles. Les PSI humains Corp 37 et Corp Samurai utilisent le modèle PSI animé en attendant leur propre export.
 - Convoy Crossing confirme le maillage Raider et le clip Shoot ainsi que le maillage PSI et le clip PsiCast. Le premier lancement a trouvé une annotation de type manquante dans le test. Après correction, le scénario passe et produit deux PNG. Journal et captures dans E:/CyberCity2085-3d-lab/outputs/native-legacy-specialists. Les clips sont observés sur commande du scénario, sans simulation de dégâts.
 - TODO : produire et examiner les deux PSI humains aux couleurs de faction, puis intégrer au portable. Aucun test de campagne.
+
+### DONE — Deux PSI humains de faction intégrés
+
+- `finish_faction_human_psi.py` adapte les silhouettes des commandants humains Corp 37 et Corp Samurai, avec livrées acier bleuté et bordeaux. Les deux exports réutilisent leurs squelettes et animations existantes, auxquelles le geste `PsiCast` a été adapté.
+- Convoy Crossing charge les deux nouveaux maillages exacts à partir de la faction et du sous-type et sélectionne `PsiCast`. Deux captures Full HD et `faction-psi-comparison.jpg` montrent les nouvelles silhouettes. Le contrôle des anciens rosters repasse avec indisponibilité du GLB PSI de faction simulée.
+- Les deux GLB sont promus dans le catalogue actif. `portable_catalogue.py --check` passe avec 122 identifiants de carte, 92 GLB de carte et 256 exports d’acteurs au total. Journaux, comparatif et empreintes sous E:/CyberCity2085-3d-lab/outputs/human-faction-psi. TODO : vérifier les pouvoirs dans des combats isolés et intégrer au portable. Aucun test de campagne.
