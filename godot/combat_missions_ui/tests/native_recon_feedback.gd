@@ -5,27 +5,27 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2, "Expected catalogue and evidence directory")
+	assert(args.size() in [2, 3], "Expected catalogue, evidence directory and optional map ID")
 	var catalogue := args[0]
 	var output := args[1]
+	var map_id := args[2] if args.size() == 3 else "wasteland_outdoor_11_convoy_crossing"
 	for action: String in ["EMP Pulse", "Sensor Lock"]:
-		if not await check_pulse(catalogue, output, action):
+		if not await check_pulse(catalogue, output, map_id, action):
 			quit(1)
 			return
 	print("NATIVE_RECON_FEEDBACK_PASS")
 	quit()
 
-func check_pulse(catalogue: String, output: String, action: String) -> bool:
+func check_pulse(catalogue: String, output: String, map_id: String, action: String) -> bool:
 	root.size = Vector2i(1920, 1080)
-	const MAP := "wasteland_outdoor_11_convoy_crossing"
 	var handoff := output.path_join("handoff.json")
 	var file := FileAccess.open(handoff, FileAccess.WRITE)
 	file.store_string(JSON.stringify({
 		"asset_base_dir": ProjectSettings.globalize_path("res://../.."),
 		"audio": {"enabled": false},
 		"accessibility": {"reduced_motion": false},
-		"map": {"path": "assets/maps/%s.png" % MAP, "environment": "wasteland",
-			"model_3d": catalogue.path_join("maps_3d/%s.glb" % MAP)},
+		"map": {"path": "assets/maps/%s.png" % map_id, "environment": "city" if map_id.begins_with("city_") else "wasteland",
+			"model_3d": catalogue.path_join("maps_3d/%s.glb" % map_id)},
 		"mission": {"title": "Phantom recon feedback", "starting_enemy_count": 1, "risk_level": 3},
 		"support_assets": [{"id": "phantom", "name": "Phantom", "asset_type": "support_robot", "hp": 40, "aim": 100, "action_points": 4, "visual_asset": "robot_support", "actions": ["Move", action]}],
 	}))

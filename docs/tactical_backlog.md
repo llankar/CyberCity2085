@@ -2948,3 +2948,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-PORTABLE-METRO-SAFEHOUSE — Versions retouchées vérifiées par empreinte dans le sélecteur portable.
 - [x] GODOT-FIRST-AID-NATIVE-ANCHORS — Impulsion reconnectée aux modèles et traitement vérifié en combat isolé.
 - [x] GODOT-PHANTOM-SENSOR-LOCK — Verrouillage différencié et départ des deux actions vérifié en combat natif.
+- [x] 3D-PHANTOM-INDOOR-READABILITY — Coque diffuse promue et deux tirs vérifiés sur Server Room.

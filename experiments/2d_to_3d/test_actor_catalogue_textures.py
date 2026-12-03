@@ -93,6 +93,24 @@ def test_samurai_uses_distinct_skinned_melee_and_ranged_equipment():
     assert any(node.get("name") == "WeaponMuzzle" for node in model["nodes"])
 
 
+def test_phantom_uses_diffuse_response_for_its_painted_shell():
+    from glb_document import Glb
+    from portable_catalogue import LAB
+
+    path = LAB / "current-catalogue/actors_3d/individual/robot_support.glb"
+    if not path.is_file():
+        pytest.skip("Phantom catalogue export is not installed")
+    model = Glb(path).doc
+    hull = next(node for node in model["nodes"] if node["name"] == "TaxiHull")
+    for surface in model["meshes"][hull["mesh"]]["primitives"]:
+        response = model["materials"][surface["material"]]["pbrMetallicRoughness"]
+        assert "baseColorTexture" in response
+        assert 0.0 < response["metallicFactor"] < 0.5
+    assert {clip["name"] for clip in model["animations"]} >= {
+        "Rotor_Spin", "Shoot", "MedicalAid", "Death"
+    }
+
+
 def test_combat_robot_finish_preserves_rig_and_embeds_sensor_texture():
     path = Path("E:/CyberCity2085-3d-lab/outputs/combat-robot-cannon/robot_combat.glb")
     if not path.is_file():

@@ -6038,3 +6038,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le Phantom de campagne dispose d’EMP Pulse et de Sensor Lock. Son animation de traitement reste vérifiée isolément, sans commande de soin dans son équipement de campagne.
 - combat_visual_fx.gd différencie Sensor Lock par un balayage magenta et des angles de verrouillage sur la cible. EMP Pulse garde son anneau à l’impact. Le scénario de combat natif vérifie le départ au repère du drone et l’arrivée au centre de la cible pour les deux actions, le coût de 1 PA et l’affichage différé des dégâts.
 - Godot 4.6.3 sur Convoy Crossing : NATIVE_RECON_FEEDBACK_PASS. Le test d’équilibrage passe aussi. Fichiers : combat_visual_fx.gd et native_recon_feedback.gd. Captures et journal : E:/CyberCity2085-3d-lab/outputs/phantom-sensor-lock. Suite : comparer la lisibilité du châssis du drone sur un sol intérieur moins contrasté.
+
+### DONE — Lisibilité du Phantom dans Server Room
+
+- La coque du Phantom utilisait le comportement entièrement métallique par défaut du GLB. Le catalogue local utilise désormais une valeur de 0,30 pour restituer la composante diffuse de la peinture. La vérification binaire confirme que seule cette propriété change. Le modèle précédent est sauvegardé.
+- Godot 4.6.3 Compatibility, Full HD : les deux variantes passent EMP Pulse et Sensor Lock sur Server Room. Les captures au même cadrage montrent une coque plus claire sur le sol bleu sombre. Le test du GLB et le scénario du drone confirment les animations existantes. Le scénario headless émet aussi un diagnostic de matériau nul à la fermeture du moteur de rendu factice.
+- Fichiers : native_recon_feedback.gd et test_actor_catalogue_textures.py. Preuves : E:/CyberCity2085-3d-lab/outputs/phantom-interior-finish. Suite : appliquer une revue comparable aux véhicules ou unités de soutien dont la finition est encore trop sombre.
