@@ -21,7 +21,7 @@ func _initialize() -> void:
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	assert(args.size() == 2 or (args.size() == 3 and (ANIMAL_SCENARIOS.has(args[2]) or STARVER_SCENARIOS.has(args[2]) or args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--four-arm-brawler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers", "--corporate-psi", "--corporate-psi-reduced", "--armored-psi-approach", "--armored-snipers", "--novatek"]))
-		or (args.size() == 4 and args[2] in ["--factory-dense", "--cover-choice", "--squad", "--first-aid", "--longshot", "--composition-rifle", "--composition-support"] and args[3].is_valid_identifier()),
+		or (args.size() == 4 and args[2] in ["--factory-dense", "--cover-choice", "--squad", "--first-aid", "--longshot", "--composition-rifle", "--composition-support", "--reaction-lethal"] and args[3].is_valid_identifier()),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args or "--corporate-psi-reduced" in args
 	var catalogue := args[0]
@@ -39,7 +39,7 @@ func run() -> void:
 		deployment_hp = JSON.parse_string(FileAccess.get_file_as_string(composition_hp_path))
 		assert(deployment_hp.size() == 5 and deployment_hp.all(func(hp): return int(hp) > 1))
 	var factory := "--factory" in args or "--factory-squad" in args or dense or armored_snipers
-	var full_squad := "--squad" in args or "--factory-squad" in args or "--longshot" in args or "--first-aid" in args or dense or cover_choice or novatek or composition
+	var full_squad := "--squad" in args or "--factory-squad" in args or "--longshot" in args or "--first-aid" in args or "--reaction-lethal" in args or dense or cover_choice or novatek or composition
 	var squad: Array[Dictionary] = []
 	if full_squad:
 		squad = [
@@ -1593,8 +1593,13 @@ func verify_reaction_lethal(scene, origin: Vector2i, output: String) -> void:
 	scene._spawn_all_tokens()
 	scene._update_player_visibility()
 	scene._sync_display()
+	scene._frame_squad()
+	board.sync_environment_actors(scene._unit_tokens, "p0")
 	await RenderingServer.frame_post_draw
 	var recipient = scene._unit_tokens.p0
+	var actor: Node3D = board._actor_models.get("p0", {}).get("model")
+	assert(is_instance_valid(actor) and not recipient.model_body_visible)
+	assert(actor.get_meta("catalogue_model_key", "") == "individual/" + str(scene.player_units[0].visual_asset))
 	var roll_seed := 0
 	while true:
 		seed(roll_seed)
@@ -1612,7 +1617,8 @@ func verify_reaction_lethal(scene, origin: Vector2i, output: String) -> void:
 		await RenderingServer.frame_post_draw
 		if scene.battle_ended:
 			break
-		if recipient.displayed_hp() == 1 and not recipient._death:
+		if recipient.displayed_hp() == 1 and not recipient._death and not saw_first_impact:
+			assert(root.get_texture().get_image().save_png(output.path_join("reaction-first-impact.png")) == OK)
 			saw_first_impact = true
 		if recipient._death and not saw_death:
 			assert(recipient.displayed_hp() == 0 and not scene._results.visible)

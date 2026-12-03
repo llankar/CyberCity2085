@@ -6765,3 +6765,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les libellés de dégâts et de soutien gardent leur position en mouvements réduits, avec le même fondu et la même durée. Le réglage de la mission est transmis aux jetons alliés et hostiles à leur création. En mode normal, le déplacement vertical reste actif quand l’espace le permet.
 - Le test armes et soutien confirme l’immobilité avant et pendant le fondu. Le scénario Godot natif Factory Floor passe trois phases avec cinq alliés et neuf hostiles. Six libellés restent distincts autour de 14 barres visibles. P95 de 7,38 à 7,81 ms. Preuves sur E:/CyberCity2085-3d-lab/outputs/stationary-impact-feedback. Le premier lancement de Factory Floor a échoué car le dossier de sortie du scénario manquait. Le relancement a passé après sa création.
 - TODO : reprendre les autres situations de réaction et vérifier le portable final.
+
+### DONE — Double tir de réaction létal sur trois terrains
+
+- Le scénario Godot peut sélectionner un terrain et prépare explicitement le modèle natif de Rook. Il capture le premier impact et la mise hors combat avant le débriefing. Le premier essai, qui utilisait le déploiement implicite, échouait au nouveau contrôle d’identité du modèle. La version avec Rook explicite passe.
+- Convoy Crossing, Factory Floor et Maintenance Depot passent le même enchaînement. Les PV affichés passent de 5 à 1 puis 0 au lieu de sauter directement à 0, et le débriefing suit la réaction létale. Six captures et journaux sur E:/CyberCity2085-3d-lab/outputs/reaction-urban-interior. La bannière initiale reste visible dans ces captures déclenchées aussitôt après le déploiement de la fixture.
+- TODO : poursuivre la finition artistique et intégrer les derniers changements au portable avant la vérification finale.
