@@ -1329,3 +1329,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Rapprocher les preuves visuelles et les empreintes des 122 cartes et 256 modèles du catalogue actif. La finition artistique reste à traiter.
 
 - [x] Reprendre un ancien checkpoint Godot avec le GLB disponible dans le catalogue actif, sans changer l’identité du combat ni son état.
+
+- [x] Assembler le portable 4efcbd0d et vérifier les empreintes, la reprise 3D et la séquence de salve avec le Godot embarqué.
