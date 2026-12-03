@@ -55,6 +55,11 @@ func _draw() -> void:
 		var a: Vector2 = e["from"]
 		var b: Vector2 = e["to"]
 		var kind: String = e["kind"]
+		if kind == "precision_warning":
+			var warning := Color(1.0, 0.36, 0.29, (1.0 - t) * 0.85)
+			draw_dashed_line(a, b, warning, 1.5 * px, 7.0 * px, true, true)
+			draw_arc(b, lerpf(15.0, 6.0, t) * px, 0, TAU, 24, warning, 1.5 * px, true)
+			continue
 		if kind in ["impact_metal", "impact_organic"]:
 			_draw_body_impact(b, t, px, kind == "impact_metal")
 			continue

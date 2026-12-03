@@ -2803,3 +2803,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Defend du Combat Robot et du drone médical. Retour au repos et rotation des rotors vérifiés.
 
 - DONE — Projection de toxine animée jusqu’à la case annoncée. Impact sur place et esquive vérifiés sur Convoy Crossing.
+
+- DONE — Le verrouillage de précision annonce visuellement le tireur et la case à quitter. Vérifié avec la menace toxique simultanée.

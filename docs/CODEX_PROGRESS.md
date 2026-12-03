@@ -5499,3 +5499,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - La libération de toxine visible joue le clip Shoot natif et affiche un projectile vert arqué jusqu’à la case annoncée. Le projectile suit les règles de visibilité et de mouvements réduits. La nappe et les dégâts continuent d’être résolus par le moteur tactique.
 - Godot 4.6.3, OpenGL, Convoy Crossing, 1080p : NATIVE_RUST_TOXIN_PASS et NATIVE_MIXED_THREATS_PASS. Le premier scénario vérifie le clip, la destination et le point de dégâts. Le second confirme que quitter la case marquée évite les dégâts. Le projectile est visible à l’échelle de combat sur la capture. Preuves : E:/CyberCity2085-3d-lab/outputs/rust-toxin-release.
 - Suite : chercher les autres capacités ennemies dont la résolution manque d’animation ou de retour visuel.
+
+### DONE — Acquisition du verrouillage de précision
+
+- Lorsqu’un robot visible verrouille un agent, un faisceau pointillé et un cercle rouge relient brièvement le tireur à la case à quitter. Le repère de case et l’indication de déplacement restent visibles après le faisceau. En mouvements réduits, seuls les repères fixes s’affichent.
+- Godot 4.6.3, OpenGL, Convoy Crossing, 1080p : NATIVE_MIXED_THREATS_PASS. Le test vérifie l’effet sur la case choisie, l’absence de dégâts à l’acquisition et la perte du verrouillage après déplacement, alors que la toxine reste sur la case initiale. Capture et journal : E:/CyberCity2085-3d-lab/outputs/precision-lock-acquisition.
+- Sur la capture, la proximité des unités raccourcit le faisceau. Suite : comparer cette indication lors d’un verrouillage à plus longue distance et mesurer les performances du combat avec une escouade représentative.

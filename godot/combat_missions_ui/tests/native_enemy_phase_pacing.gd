@@ -311,12 +311,20 @@ func verify_mixed_threats(scene, origin: Vector2i, output: String) -> bool:
 	var board = scene._battlefield
 	var turn: int = scene.turn_number
 	var hp: int = scene.player_units[0].hp
+	var saw_lock := false
 	scene._end_player_turn()
 	for frame in range(240):
 		await RenderingServer.frame_post_draw
+		if not saw_lock:
+			for effect: Dictionary in scene._visual_fx.effects:
+				if effect.kind == "precision_warning" and effect.age > 0.05:
+					assert(effect.to.is_equal_approx(board.cell_to_world(origin)))
+					assert(root.get_texture().get_image().save_png(output.path_join("precision-acquired.png")) == OK)
+					saw_lock = true
+					break
 		if scene.turn_number > turn:
 			break
-	assert(scene.turn_number == turn + 1 and scene.player_units[0].hp == hp)
+	assert(saw_lock and scene.turn_number == turn + 1 and scene.player_units[0].hp == hp)
 	assert(board.precision_lock_cells.has(origin) and board.toxin_markers.has(origin))
 	assert(not board.toxin_markers[origin])
 	assert(root.get_texture().get_image().save_png(output.path_join("mixed-warning.png")) == OK)
