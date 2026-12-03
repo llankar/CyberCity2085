@@ -2845,3 +2845,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Suppression visible sur les portraits non sélectionnés. Durée et budget de déplacement vérifiés sur Civic Center.
 - [x] GODOT-AOE-PREVIEW-DAMAGE — Aperçu du coût et des PV retirés aux ennemis visibles sur une case valide, vérifié en combat natif et sous brouillard.
 - [x] GODOT-AOE-POINTER-3D — La zone prévisualisée au survol du corps 3D correspond à la case que cible le clic.
+- [x] GODOT-3D-POINTER-COST — Mesure reproductible du coût de sélection native sur Factory Floor en combat dense.

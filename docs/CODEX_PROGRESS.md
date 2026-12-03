@@ -5631,3 +5631,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 
 - Le survol avec Missile Salvo utilise la même sélection 3D que le clic. Le centre prévisualisé suit la case tactique même quand le corps se projette sur une autre case. Le HUD et le déplacement caméra effacent la prévision.
 - Godot 4.6.3 Compatibility, Convoy Crossing, 1080p : NATIVE_ROBOT_SALVO_PASS et GODOT_FOG_OF_WAR_CHECKS_PASSED. Le scénario vérifie le centre après survol du corps et la disparition sur le HUD. Preuves : E:/CyberCity2085-3d-lab/outputs/native-salvo-pointer. Le coût de la sélection au survol dans les grandes mêlées reste à mesurer.
+
+### DONE — Mesure du coût de la sélection 3D sur Factory Floor
+
+- Le scénario dense mesure la recherche de cible 3D sur 60 points, avec cinq alliés et neuf ennemis. Six passes de 1 800 requêtes, dont une de chauffe, donnent une médiane de 24,44 µs par recherche sur Godot 4.6.3 Compatibility, RTX 5070 Ti, Full HD.
+- Un essai avec une seule inversion de transformation par mesh donne 24,80 µs et 1 650 résultats positifs comme la référence. La variante est écartée. La mesure couvre la sélection, indépendamment du recalcul de la zone et du rendu.
+- Les deux suites denses passent (déplacement, tir, trois phases adverses), ainsi que la salve native lors de l’essai. Journaux : E:/CyberCity2085-3d-lab/outputs/native-pointer-cost. Suite : comparer Missile Salvo et Precision Shot sur des groupes dispersés et regroupés.

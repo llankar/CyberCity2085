@@ -133,6 +133,7 @@ func run() -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	if dense:
 		await verify_squad_approach(scene, output)
+		measure_native_pointer_picks(scene)
 	var native_viewport: SubViewport = board._environment_view
 	var native_viewport_rid := native_viewport.get_viewport_rid()
 	var audio_events: Array[String] = []
@@ -1014,3 +1015,27 @@ func verify_reaction_lethal(scene, origin: Vector2i, output: String) -> void:
 			saw_death = true
 	assert(saw_first_impact and saw_death and scene.battle_ended and scene._results.visible)
 	print("ENEMY_REACTION_LETHAL_PASS")
+
+func measure_native_pointer_picks(scene) -> void:
+	var board = scene._battlefield
+	var points := PackedVector2Array()
+	for entry: Dictionary in board._actor_models.values():
+		var feet: Vector2 = entry.token.get_global_transform_with_canvas().origin
+		for offset in [Vector2.ZERO, Vector2(0, -20), Vector2(16, -32), Vector2(-16, -32)]:
+			points.append(feet + offset)
+	var samples: Array[int] = []
+	var hits := 0
+	for batch in range(6):
+		var start := Time.get_ticks_usec()
+		var batch_hits := 0
+		for repeat in range(30):
+			for point in points:
+				if board.pick_native_combatant(point) != null:
+					batch_hits += 1
+		if batch > 0:
+			samples.append(Time.get_ticks_usec() - start)
+		hits = batch_hits
+	assert(hits > 0 and hits < points.size() * 30)
+	samples.sort()
+	print("NATIVE_POINTER_PICK actors=", board._actor_models.size(), " points=", points.size(),
+		" hits=", hits, " median_usec_per_pick=", float(samples[2]) / (points.size() * 30))
