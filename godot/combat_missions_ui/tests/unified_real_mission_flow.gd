@@ -82,6 +82,12 @@ func _fire_at_visible_hostile(scene) -> bool:
 	return int(actor.ap) < before
 
 
+func _take_victory_action(scene, args: PackedStringArray) -> bool:
+	if "--qa-clear-route" in args and _fire_at_visible_hostile(scene):
+		return true
+	return _advance_objective(scene) or ("--qa-fight" in args and _fire_at_visible_hostile(scene))
+
+
 func _approach_hostiles(scene) -> bool:
 	# The defeat fixture must establish contact under fog without forcing damage.
 	var active: Dictionary = scene._current_active_player()
@@ -200,15 +206,13 @@ func run() -> void:
 			continue
 		var progressed := false
 		if expected_outcome == "victory":
-			progressed = _advance_objective(scene)
-			if not progressed and "--qa-fight" in args:
-				progressed = _fire_at_visible_hostile(scene)
+			progressed = _take_victory_action(scene, args)
 			if not progressed:
 				for index in range(scene.player_units.size()):
 					if index == scene.active_player_index or int(scene.player_units[index].get("hp", 0)) <= 0:
 						continue
 					scene._on_unit_clicked(index, false)
-					if _advance_objective(scene) or ("--qa-fight" in args and _fire_at_visible_hostile(scene)):
+					if _take_victory_action(scene, args):
 						progressed = true
 						break
 		elif expected_outcome == "defeat":
@@ -222,7 +226,10 @@ func run() -> void:
 	assert(scene.battle_ended, "real objective loop did not reach a terminal outcome: actions=%d progress=%d marker=%s squad=%s status=%s" % [
 		actions, scene.objective_progress, scene.objective.get("cell"), scene.player_units.map(
 			func(unit: Dictionary): return [unit.get("position"), unit.get("hp")]), scene.status_line])
-	assert(scene._results._outcome == expected_outcome, "mission produced the wrong terminal outcome")
+	assert(scene._results._outcome == expected_outcome,
+		"Expected %s, got %s after %d actions and %d turns (objective %d/%d)" % [
+			expected_outcome, scene._results._outcome, actions, turns, scene.objective_progress,
+			scene.objective.get("progress_needed", 1)])
 	if expected_outcome == "victory":
 		assert(scene.objective_completed, "mission ended without completing its authored objective")
 		assert(actions >= int(scene.objective.get("progress_needed", 1)), "objective was not completed through actions")

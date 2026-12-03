@@ -1377,3 +1377,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - [x] Vérifier le retour natif Windows après Recon Scan et retraite, avec sauvegarde isolée et protection contre le double paiement.
 - [ ] Rejouer Data Theft vers la victoire dans le portable QA natif et expliquer l’issue du premier scénario.
+
+- [x] Data Theft : victoire 2/2 et retour depuis le portable QA natif. Le pilote équipé engage les menaces avant la progression vers l’objectif.

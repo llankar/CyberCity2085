@@ -47,6 +47,7 @@ def main(argv=None):
     import arcade
     from game.character import Character
     from game.gamestate import GameState
+    from game.management.equipment import equip_starter_loadout
     from game.mission_templates import MissionTemplate
     from game.ui.music_window import MusicTransitionMixin
     from game.ui.screens.management_screen import ManagementView
@@ -119,7 +120,13 @@ def main(argv=None):
                 enemy_count = 1 if args.objective == "recon_scan" else 3
                 mission=MissionTemplate(id='unified_'+outcome,title='Unified '+outcome,objective_text=objective_text,target_faction='Corp 37',district='Chrome',district_pressure={},starting_enemy_count=enemy_count,risk_level=2,objective_type=args.objective)
                 names = ['Vera', 'Rook', 'Oracle', 'Mantis'] if args.real_mission else ['Vera']
-                state=GameState(characters=[Character(name) for name in names],selected_agent_names=names,mission_templates=[mission])
+                armed_heist = args.real_mission and args.objective == "data_theft"
+                roles = ["samurai", "sniper", "psi", "samurai"] if armed_heist else ["samurai"] * len(names)
+                squad = [Character(name, role=role) for name, role in zip(names, roles)]
+                if armed_heist:
+                    for agent in squad:
+                        equip_starter_loadout(agent.loadout, agent.role)
+                state=GameState(characters=squad,selected_agent_names=names,mission_templates=[mission])
                 state.mission_board_generated_day=state.calendar.current_day;state.mission_board_version=2
                 hq=ManagementView(state);hq.setup();window.show_view(hq);frame(case/'01-headquarters.png')
                 hq._open_mission_map();assert isinstance(window.current_view,MissionWorldMapView);frame(case/'02-world-map.png')
@@ -143,6 +150,8 @@ def main(argv=None):
                         command+=['--qa-confirm',str(confirm),'--qa-captures',str(case)]
                         if not args.real_mission: command += ['--qa-outcome',outcome]
                         else: command += ['--qa-real-outcome',outcome]
+                        if args.real_mission and outcome == "victory" and args.objective == "data_theft":
+                            command.append("--qa-clear-route")
                         if args.real_mission and has_catalogue:
                             command.append("--qa-require-native")
                         if args.window_hold_seconds > 0: command += ['--qa-window-hold-seconds',str(args.window_hold_seconds)]
