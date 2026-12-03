@@ -5487,3 +5487,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - append_armor_cover.py ajoute une garde de 260 ms à partir de la pose épaulée propre à chaque armure. Les jambes restent dans leur pose d’attente. Maillages, textures, squelettes et anciens clips sont préservés.
 - Godot 4.6.3, OpenGL, Convoy Crossing, 1080p : NATIVE_ARMOR_GUARD_PASS pour les deux armures, avec 1 PA dépensé et +3 Défense. Sur les captures, le mouvement des bras est discret au zoom de départ. Après promotion avec sauvegarde, le contrôle du catalogue actif passe à 268 sélections de clips, pour 233 identifiants chargés.
 - Comparaison, fichiers et empreintes : E:/CyberCity2085-3d-lab/outputs/armor-guard. Suite : donner une garde propre au Combat Robot et au drone médical.
+
+### DONE — Postures Defend du Combat Robot et du drone médical
+
+- Le Combat Robot replie son bras en garde, avec les pieds au sol. Le drone abaisse son vol stationnaire tout en gardant ses rotors animés. La boucle de vol ordinaire remet le drone à sa hauteur neutre.
+- Godot 4.6.3, OpenGL, Convoy Crossing, 1080p : NATIVE_SUPPORT_GUARD_PASS pour les deux robots. Vérifié le coût de 1 PA, le bonus de +3 Défense, la boucle des rotors et le retour à l’animation d’attente. Les captures montrent un mouvement discret au zoom de départ.
+- Les deux versions sont promues avec sauvegarde. Le catalogue actif charge 233/233 identifiants et vérifie 270 sélections de clips. Comparaison et journaux : E:/CyberCity2085-3d-lab/outputs/robot-guard. Suite : examiner les mouvements propres aux familles ennemies, puis comparer les silhouettes et les performances en combat.

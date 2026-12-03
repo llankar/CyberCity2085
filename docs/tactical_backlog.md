@@ -2799,3 +2799,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - TODO — Ajouter une posture Defend adaptée aux quatre châssis de soutien.
 
 - DONE — Defend joue une garde dédiée sur les deux armures. TODO — Combat Robot et drone médical.
+
+- DONE — Defend du Combat Robot et du drone médical. Retour au repos et rotation des rotors vérifiés.

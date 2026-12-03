@@ -1,5 +1,6 @@
-"""Fit a planted guard stance to the two playable powered-armor rigs."""
+"""Fit guard stances to the playable support chassis."""
 import argparse
+from copy import deepcopy
 from pathlib import Path
 
 import numpy as np
@@ -10,12 +11,12 @@ from glb_document import COMPONENTS, Glb
 from gltf_pose import sample
 
 
-def append_cover(actor):
+def append_cover(actor, source_clip="Shoot"):
     if any(clip["name"] == "CoverStudy" for clip in actor.doc["animations"]):
         raise ValueError("CoverStudy already exists")
     idle = pose(actor, "Idle")
     ready = {}
-    for target, sampler in clip_tracks(actor, "Shoot"):
+    for target, sampler in clip_tracks(actor, source_clip):
         if target["path"] == "rotation":
             times = samples(actor, sampler["input"])
             values = np.asarray(samples(actor, sampler["output"])).reshape(-1, 4)
@@ -37,15 +38,39 @@ def append_cover(actor):
     actor.doc["animations"].append(cover)
 
 
+def append_drone_cover(actor):
+    animations = actor.doc["animations"]
+    if any(clip["name"] == "CoverStudyRotor" for clip in animations):
+        raise ValueError("CoverStudyRotor already exists")
+    rotor = next(clip for clip in animations if clip["name"] == "Rotor_Spin")
+    cover = deepcopy(rotor)
+    cover["name"] = "CoverStudyRotor"
+    hull = next(index for index, node in enumerate(actor.doc["nodes"]) if node.get("name") == "TreatmentFlight")
+    # Pair the lowered guard hover with an explicit neutral hover on release.
+    for clip, height in ((rotor, 0.0), (cover, -0.10)):
+        time = clip["samplers"][0]["input"]
+        count = actor.doc["accessors"][time]["count"]
+        clip["channels"].append({
+            "target": {"node": hull, "path": "translation"}, "sampler": len(clip["samplers"]),
+        })
+        clip["samplers"].append({"input": time, "output": actor.add_floats([0.0, height, 0.0] * count, count, "VEC3")})
+    animations.append(cover)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("actors", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--robots", action="store_true", help="Generate the two robot guard clips")
     args = parser.parse_args()
     if args.output.resolve().drive.upper() != "E:":
         parser.error("Write candidate models on E:")
     args.output.mkdir(parents=True, exist_ok=True)
-    for name in ("power_armor.glb", "power_armor_heavy.glb"):
+    names = ("robot_combat.glb", "robot_support.glb") if args.robots else ("power_armor.glb", "power_armor_heavy.glb")
+    for name in names:
         actor = Glb(args.actors / name)
-        append_cover(actor)
+        if name == "robot_support.glb":
+            append_drone_cover(actor)
+        else:
+            append_cover(actor, "Melee" if name == "robot_combat.glb" else "Shoot")
         actor.save(args.output / name)

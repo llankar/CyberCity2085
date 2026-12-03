@@ -841,7 +841,8 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 			continue
 		for clip_name in player.get_animation_list():
 			if pattern in clip_name.to_lower():
-				var looped := pattern in ["idle", "hard stand", "rotor_spin", "walk", "wheel_roll"]
+				var looped := pattern in ["idle", "hard stand", "rotor_spin", "walk", "wheel_roll"] \
+					or clip_name == "CoverStudyRotor"
 				player.get_animation(clip_name).loop_mode = Animation.LOOP_LINEAR if looped else Animation.LOOP_NONE
 				if restart and not looped:
 					player.stop()

@@ -14,11 +14,11 @@ const SUPPORT_ACTION_CLIPS := {
 	"power_armor_heavy": ARMOR_ACTION_CLIPS,
 	"robot_combat": {
 		"idle": ["Idle"], "move": ["Walk"], "fire": ["Shoot"], "missile_salvo": ["MissileSalvo"],
-		"hit": ["Hit"], "death": ["Death"],
+		"cover": ["CoverStudy"], "hit": ["Hit"], "death": ["Death"],
 	},
 	"robot_support": {
 		"idle": ["Rotor_Spin"], "move": ["Rotor_Spin"], "heal": ["MedicalAid"],
-		"hit": ["Hit"], "death": ["Death"],
+		"cover": ["CoverStudyRotor"], "hit": ["Hit"], "death": ["Death"],
 	},
 }
 
@@ -75,8 +75,6 @@ func run() -> void:
 						push_error("Native action %s fell back on %s: %s" % [action, key, player.assigned_animation])
 					else:
 						actions_checked += 1
-				if key in SUPPORT_ACTION_CLIPS and not player.has_animation("CoverStudy"):
-					print("PORTABLE_SUPPORT_COVER_GAP ", key)
 			elif not (key.begins_with("vehicle_aerial_") and key.ends_with("_crashed")):
 				missing_animations += 1
 				push_error("Missing animation on non-wreck actor: " + key)

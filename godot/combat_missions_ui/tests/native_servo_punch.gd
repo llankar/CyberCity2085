@@ -5,12 +5,14 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced", "--lethal", "--final", "--guard"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced", "--lethal", "--final", "--guard", "--robot-guard"]),
 		"Expected catalogue, evidence directory and optional scenario")
 	var catalogue := args[0]
 	var output := args[1]
-	for suit: String in ["power_armor", "power_armor_heavy"]:
-		if not await check_suit(catalogue, output, suit, args[2] if args.size() == 3 else ""):
+	var scenario := args[2] if args.size() == 3 else ""
+	var chassis := ["robot_combat", "robot_support"] if scenario == "--robot-guard" else ["power_armor", "power_armor_heavy"]
+	for suit: String in chassis:
+		if not await check_suit(catalogue, output, suit, scenario):
 			quit(1)
 			return
 	print("NATIVE_SERVO_PUNCH_PASS")
@@ -32,7 +34,9 @@ func check_suit(catalogue: String, output: String, suit: String, scenario: Strin
 			"model_3d": catalogue.path_join("maps_3d/%s.glb" % MAP)},
 		"mission": {"title": "Servo Punch – native combat", "starting_enemy_count": 1, "risk_level": 3,
 			"objective_type": "eliminate"},
-		"support_assets": [{"id": "mantis", "name": "Mantis", "asset_type": "power_armor", "hp": 40, "aim": 100, "action_points": 4, "visual_asset": suit}],
+		"support_assets": [{"id": "mantis", "name": "Mantis", "asset_type": {"robot_combat": "combat_robot",
+			"robot_support": "support_robot"}.get(suit, "power_armor"),
+			"hp": 40, "aim": 100, "action_points": 4, "visual_asset": suit}],
 	}))
 	file.close()
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
@@ -74,20 +78,27 @@ func check_suit(catalogue: String, output: String, suit: String, scenario: Strin
 	var model: Node3D = board._actor_models.p0.model
 	var animation: AnimationPlayer = model.get_meta("animation_player")
 	assert(board._actor_scenes.get("individual/" + suit) != null)
-	if scenario == "--guard":
+	if scenario in ["--guard", "--robot-guard"]:
 		await RenderingServer.frame_post_draw
 		assert(root.get_texture().get_image().save_png(output.path_join(suit + "-idle.png")) == OK)
 		var before := int(attacker.defense)
 		var guard_ap := int(attacker.ap)
 		scene._on_action_pressed("Defend")
 		await create_timer(0.35).timeout
-		assert(animation.assigned_animation == "CoverStudy")
+		var drone := suit == "robot_support"
+		assert(animation.assigned_animation == ("CoverStudyRotor" if drone else "CoverStudy"))
+		if drone:
+			assert(animation.is_playing() and animation.get_animation("CoverStudyRotor").loop_mode == Animation.LOOP_LINEAR)
 		assert(attacker.ap == guard_ap - 1 and attacker.defense == before + 3)
 		await RenderingServer.frame_post_draw
 		assert(root.get_texture().get_image().save_png(output.path_join(suit + "-guard.png")) == OK)
+		scene._on_action_pressed("Defend")
+		board.sync_environment_actors(scene._unit_tokens, "p0")
+		assert(animation.assigned_animation == ("Rotor_Spin" if drone else "Idle"))
+		assert(attacker.ap == guard_ap - 1 and attacker.defense == before)
 		scene.queue_free()
 		await process_frame
-		print("NATIVE_ARMOR_GUARD_PASS ", suit)
+		print("NATIVE_SUPPORT_GUARD_PASS ", suit)
 		return true
 	var recipient = scene._unit_tokens.e0
 	var contacts: Array[float] = []
