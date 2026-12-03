@@ -5602,3 +5602,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - La fiche indique la perte effective de chances de toucher due à la couverture basse, après application des bornes du moteur. Exemple : SHOT: 35 % · COVER −15. La ligne PSI utilise son calcul existant, sans malus de couverture basse.
 - Godot 4.6.3 headless : COMBAT_FEEDBACK_CHECKS_PASSED et WEAPON_BALANCE_CHECKS_PASSED. Le scénario vérifie le tir à 35 %, le PSI à 50 % et la baisse réelle de 14 points lorsque le tir à découvert atteint son plafond de 95 %. Le libellé complet tient dans la largeur de la fiche.
 - Journaux : E:/CyberCity2085-3d-lab/outputs/tactical-cover-preview. L’essai utilise un obstacle bas contrôlé. Suite : comparer une décision de tir, PSI et soutien dans une scène native avec couverture réelle.
+
+### DONE — Tir, PSI et soutien derrière une couverture réelle
+
+- Le scénario --cover-choice compare trois usages d’un même budget de 1 PA sur Civic Center. Il utilise les couvertures basses du relevé de la carte. Factory Floor a été écarté pour cette comparaison, car ses obstacles relevés bloquent la visibilité.
+- Godot 4.6.3, Compatibility, Full HD : NATIVE_COVER_CHOICE_PASS. À neuf cases, Oracle voit 35 % pour Rifle Burst avec couverture et 50 % pour Mind Spike. Avec le même jet contrôlé, le tir rate et le PSI inflige 7 dégâts. Psi Focus retire 20 points de stress sans dégâts ennemis supplémentaires.
+- Captures et journal : E:/CyberCity2085-3d-lab/outputs/civic-cover-choice. Ce scénario compare un cas reproductible sans représenter l’équilibre de toutes les classes. Suite : comparer l’utilité des options de contrôle et défense sur plusieurs tours.

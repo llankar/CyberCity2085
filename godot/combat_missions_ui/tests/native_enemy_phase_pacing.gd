@@ -11,15 +11,16 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons"]),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args
 	var catalogue := args[0]
 	var output := args[1]
 	root.size = Vector2i(1920, 1080)
 	var dense := "--factory-dense" in args
+	var cover_choice := "--cover-choice" in args
 	var factory := "--factory" in args or "--factory-squad" in args or dense
-	var full_squad := "--squad" in args or "--factory-squad" in args or "--longshot" in args or "--first-aid" in args or dense
+	var full_squad := "--squad" in args or "--factory-squad" in args or "--longshot" in args or "--first-aid" in args or dense or cover_choice
 	var squad: Array[Dictionary] = []
 	if full_squad:
 		squad = [
@@ -31,10 +32,14 @@ func run() -> void:
 		]
 		for agent in squad:
 			agent.merge({"hp": 200, "max_hp": 200})
+	if cover_choice:
+		squad[2].merge({"aim": 5, "psi": 5, "available_actions": ["Move", "Defend", "Rifle Burst", "Mind Spike", "Psi Focus"]}, true)
 	if "--first-aid" in args:
 		squad[0].merge({"name": "Street Medic", "visual_asset": "agent_diverse_06_street_medic",
 			"available_actions": ["Move", "Defend", "First Aid"]}, true)
 	var map_id := "city_industrial_factory_floor" if factory else "wasteland_outdoor_11_convoy_crossing"
+	if cover_choice:
+		map_id = "city_district_civic_center"
 	var map_model := OS.get_environment("CYBERCITY_TEST_MAP_MODEL")
 	if map_model.is_empty():
 		map_model = catalogue.path_join("maps_3d/%s.glb" % map_id)
@@ -44,7 +49,7 @@ func run() -> void:
 		"asset_base_dir": ProjectSettings.globalize_path("res://../.."),
 		"audio": {"enabled": false},
 		"accessibility": {"reduced_motion": reduced_motion},
-		"map": {"path": "assets/maps/%s.png" % map_id, "environment": "city" if factory else "wasteland",
+		"map": {"path": "assets/maps/%s.png" % map_id, "environment": "city" if factory or cover_choice else "wasteland",
 			"model_3d": map_model},
 		"mission": {"title": "Mixed enemy phase", "starting_enemy_count": 3, "risk_level": 3},
 		"squad": squad,
@@ -61,6 +66,10 @@ func run() -> void:
 	board._actor_scenes.clear()
 	var origin: Vector2i = scene.player_units[0].position
 	var occupied: Array = scene.player_units.map(func(unit: Dictionary): return unit.position)
+	if cover_choice:
+		await verify_cover_choice(scene, occupied, output)
+		quit()
+		return
 	if "--first-aid" in args:
 		await verify_first_aid_target(scene, origin, occupied, output)
 		quit()
@@ -224,6 +233,60 @@ func run() -> void:
 	print("NATIVE_ENEMY_PHASE_PACING_PASS ", map_id, " with ", scene.player_units.size(),
 		" allies and ", enemy_count, " enemies")
 	quit()
+
+
+func verify_cover_choice(scene, occupied: Array, output: String) -> void:
+	var board = scene._battlefield
+	var oracle: Dictionary = scene.player_units[2]
+	var origin: Vector2i = oracle.position
+	var target_cell := origin
+	for firing_cell: Vector2i in board.reachable_cells(origin, 25):
+		if firing_cell != origin and firing_cell in occupied:
+			continue
+		for cell: Vector2i in board.reachable_cells(firing_cell, 12):
+			var offset := cell - firing_cell
+			if cell not in occupied and absi(offset.x) + absi(offset.y) >= 2 \
+					and board.has_low_cover_toward(cell, firing_cell) and board.has_los(firing_cell, cell, []):
+				oracle.position = firing_cell
+				target_cell = cell
+				break
+		if target_cell != origin:
+			break
+	assert(target_cell != origin, "Expected real low cover in the Civic Center survey")
+	scene.enemy_units.resize(1)
+	var target: Dictionary = scene.enemy_units[0]
+	target.merge({"position": target_cell, "hp": 100, "max_hp": 100, "defense": 5,
+		"visual_asset": "enemy_grunt"}, true)
+	scene._spawn_all_tokens()
+	scene._sync_display()
+	var roll_seed := 0
+	while true:
+		seed(roll_seed)
+		var roll := randf()
+		if roll > 0.35 and roll < 0.50:
+			break
+		roll_seed += 1
+	for action in ["Rifle Burst", "Mind Spike", "Psi Focus"]:
+		# Compare three actions from the same one-AP starting budget.
+		oracle.ap = 1
+		oracle.stress = 20
+		scene._on_action_pressed("Move")
+		scene._on_unit_clicked(2, false)
+		seed(roll_seed)
+		if action == "Psi Focus":
+			scene._on_action_pressed(action)
+			assert(oracle.ap == 0 and oracle.stress == 0 and target.hp == 93)
+		else:
+			scene._on_action_pressed(action)
+			scene._visual_unit_hovered(0, true)
+			await RenderingServer.frame_post_draw
+			var chance := "SHOT: 35 % · COVER −15" if action == "Rifle Burst" else "PSI: 50 %"
+			assert(scene._hud.target_info.chance_label == chance)
+			assert(root.get_texture().get_image().save_png(output.path_join(action.to_snake_case() + ".png")) == OK)
+			scene._on_unit_clicked(0, true)
+			assert(oracle.ap == 0 and target.hp == (100 if action == "Rifle Burst" else 93))
+		await create_timer(1.40).timeout
+	print("NATIVE_COVER_CHOICE_PASS actor=", oracle.position, " target=", target_cell)
 
 
 func verify_first_aid_target(scene, origin: Vector2i, occupied: Array, output: String) -> void:
