@@ -5458,3 +5458,8 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Un ennemi intercepté s’arrête immédiatement sur la case du tir de réaction. En mouvement normal, sa mort et la perte des derniers PV affichés attendent l’impact de la rafale. Les PV tactiques sont résolus immédiatement.
 - Godot 4.6.3 : WEAPON_BALANCE_CHECKS_PASSED. Le scénario vérifie la position d’arrêt, le dernier PV avant impact et la mort après impact. Journal : E:/CyberCity2085-3d-lab/outputs/overwatch-lethal/weapon-balance.log.
 - Suite : vérifier en combat natif les réactions du joueur et des Raiders sur une route à plusieurs cases avec plusieurs observateurs.
+
+### DONE — Défaite après un tir de réaction des Raiders
+
+- La visibilité du tireur est évaluée avant les dégâts. Si un tir visible intercepte le dernier agent, celui-ci s’arrête sur la case touchée et le débriefing attend son impact.
+- Godot 4.6.3, OpenGL, Convoy Crossing, 1080p : ENEMY_REACTION_LETHAL_PASS et ENEMY_LETHAL_IMPACT_PASS. Capture et journaux : E:/CyberCity2085-3d-lab/outputs/raider-overwatch-lethal. Suite : route à plusieurs cases avec plusieurs observateurs.

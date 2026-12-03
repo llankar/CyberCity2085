@@ -11,7 +11,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--factory", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons"]),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args
 	var catalogue := args[0]
@@ -43,6 +43,10 @@ func run() -> void:
 	board._actor_root = catalogue.path_join("actors_3d")
 	board._actor_scenes.clear()
 	var origin: Vector2i = scene.player_units[0].position
+	if "--reaction-lethal" in args:
+		await verify_reaction_lethal(scene, origin, output)
+		quit()
+		return
 	if args.size() == 3 and args[2] in ["--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout"]:
 		quit(0 if await verify_enemy_variant(scene, origin, output, args[2]) else 1)
 		return
@@ -442,3 +446,51 @@ func verify_lethal(scene, output: String) -> void:
 				saw_death = true
 	assert(saw_flight and saw_death and scene.battle_ended and scene._results.visible)
 	print("ENEMY_LETHAL_IMPACT_PASS")
+
+func verify_reaction_lethal(scene, origin: Vector2i, output: String) -> void:
+	var board = scene._battlefield
+	var destination := origin
+	for cell: Vector2i in board.reachable_cells(origin, 1):
+		if cell != origin:
+			destination = cell
+			break
+	assert(destination != origin)
+	var shooter := origin
+	for cell: Vector2i in board.reachable_cells(destination, 4):
+		if cell not in [origin, destination] and board.has_los(destination, cell, []):
+			shooter = cell
+			break
+	assert(shooter != origin)
+	scene.player_units.resize(1)
+	scene.player_units[0].hp = 1
+	scene.player_units[0].ap = 4
+	scene.enemy_units.resize(1)
+	scene.enemy_units[0].merge({"position": shooter, "enemy_subtype": "grunt",
+		"enemy_theme": "", "raider_overwatch": true}, true)
+	scene._spawn_all_tokens()
+	scene._update_player_visibility()
+	scene._sync_display()
+	await RenderingServer.frame_post_draw
+	var recipient = scene._unit_tokens.p0
+	var roll_seed := 0
+	while true:
+		seed(roll_seed)
+		if randf() < 0.1:
+			break
+		roll_seed += 1
+	seed(roll_seed)
+	scene._move_active_unit_to(destination)
+	assert(scene.player_units[0].hp == 0 and recipient.displayed_hp() == 1)
+	assert(not recipient._death and not scene.battle_ended)
+	assert(recipient.position.is_equal_approx(board.cell_to_world(destination)))
+	var saw_death := false
+	for frame in range(240):
+		await RenderingServer.frame_post_draw
+		if scene.battle_ended:
+			break
+		if recipient._death and not saw_death:
+			assert(recipient.displayed_hp() == 0 and not scene._results.visible)
+			assert(root.get_texture().get_image().save_png(output.path_join("reaction-death.png")) == OK)
+			saw_death = true
+	assert(saw_death and scene.battle_ended and scene._results.visible)
+	print("ENEMY_REACTION_LETHAL_PASS")

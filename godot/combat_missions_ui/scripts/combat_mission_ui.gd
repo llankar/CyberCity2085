@@ -1831,6 +1831,12 @@ func _move_active_unit_to(cell: Vector2i) -> void:
 			else:
 				token.position = stopped_at
 	if _player_alive_count() == 0:
+		var recipient = _unit_tokens.get(pkey)
+		if visual_mode and is_instance_valid(recipient) and not recipient._death \
+				and recipient.pending_impact_damage > 0:
+			turn_side = "ended"
+			_sync_display()
+			return
 		_end_combat("defeat")
 		return
 
@@ -2660,6 +2666,9 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 		enemy_audio = "fire_laser"
 	var target_hp_before := int(target.get("hp", 0))
 	var target_impact_audio := _impact_audio_event(target)
+	# A lethal reaction can remove the last observer before presentation starts.
+	var reaction_visible := aim_point != Vector2.INF and turn_side == "player" \
+		and player_units.any(func(observer: Dictionary): return _unit_can_see(observer, enemy))
 	var explosive_impact := attack_type == "FIRE" and (
 		visual_asset == VisualFX.EXPLOSIVE_THROWER or fire_effect == "rocket")
 	var present_attack := func(hit: bool, amount: int, lethal: bool):
@@ -2702,6 +2711,9 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 						if visual_mode:
 							recipient.show()
 				CombatSignals.audio_event.emit(target_impact_audio if hit else "miss")
+				if aim_point != Vector2.INF and lethal and pending_damage > 0 \
+						and turn_side == "ended" and _player_alive_count() == 0:
+					create_tween().tween_callback(_end_combat.bind("defeat")).set_delay(FINAL_IMPACT_BEAT)
 			if attack_type == "FIRE" and animate_feedback and is_inside_tree():
 				create_tween().tween_callback(impact).set_delay(impact_delay)
 			else:
@@ -2710,8 +2722,7 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 			var source_visible := _is_enemy_visible_to_player(enemy_index)
 			if aim_point != Vector2.INF and turn_side == "player":
 				# Reaction fire can occur before the movement's fog refresh.
-				source_visible = player_units.any(func(observer: Dictionary):
-					return _unit_can_see(observer, enemy))
+				source_visible = reaction_visible
 			var animate_feedback := can_animate and source_visible and is_instance_valid(recipient)
 			if turn_side == "enemy" and attack_type == "FIRE" and animate_feedback and is_inside_tree():
 				var delay := minf(_enemy_ranged_presentations * ENEMY_SHOT_SPACING, ENEMY_MAX_SHOT_DELAY)
