@@ -5386,3 +5386,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Réutilisation du modèle FireWarden existant avec sa texture intégrée au GLB. Le premier essai au fusil récupéré flottait devant la roue et a été écarté. La version retenue est fixée au carénage et expose la bouche du canon aux effets Godot.
 - Convoy Crossing, Godot 4.6.3, 1080p : NATIVE_BIKE_SCOUT_WEAPON_PASS pendant un vrai tour adverse. La roue tourne pendant le déplacement, Shoot est joué et la traînée démarre au canon. Le test de roulement à deux roues passe.
 - Captures Blender relues. Le GLB actif est remplacé avec sauvegarde et vérification des cinq clips et des deux textures intégrées. Le pilote reste en selle à la mort et la géométrie d’origine garde un fragment près de la roue arrière. Preuves : E:/CyberCity2085-3d-lab/outputs/bike-scout-weapon/final. Suite : comparer d’autres modèles au zoom tactique et traiter les défauts de silhouette les plus visibles.
+
+### DONE — Nettoyage de la silhouette du Bike Scout
+
+- Suppression du composant flottant à côté de la roue arrière. Les 71 faces supprimées étaient disjointes du châssis et du pilote. La capture Blender confirme la disparition du fragment.
+- Les buffers de géométrie des deux roues et de l’arme sont identiques à ceux du GLB précédent. Les cinq clips et les deux textures embarquées sont présents. Godot 4.6.3 : phase adverse native à 1080p sur Convoy Crossing et test de roulement à deux roues réussis.
+- Variante promue avec sauvegarde et contrôle de hash. Preuves : E:/CyberCity2085-3d-lab/outputs/bike-scout-weapon/clean-silhouette. L’animation de mort du pilote reste attachée à la moto. Suite : comparer une autre famille de silhouettes en combat.

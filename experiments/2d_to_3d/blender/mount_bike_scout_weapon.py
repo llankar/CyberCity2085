@@ -3,14 +3,40 @@
 import sys
 from pathlib import Path
 
+import bmesh
 import bpy
 from mathutils import Matrix, Vector
+
+
+def remove_reconstruction_fragment(body):
+    edit = bmesh.new()
+    edit.from_mesh(body.data)
+    # The detached patch sits beyond the outer edge of the rider and bodywork.
+    fragment = [vertex for vertex in edit.verts if (body.matrix_world @ vertex.co).x > 0.32]
+    fragment_set = set(fragment)
+    if not fragment or any(
+        vert not in fragment_set
+        for vertex in fragment for face in vertex.link_faces for vert in face.verts
+    ):
+        edit.free()
+        raise ValueError("The outlying Bike Scout geometry is not a separate fragment")
+    before = len(edit.faces)
+    bmesh.ops.delete(edit, geom=fragment, context="VERTS")
+    removed = before - len(edit.faces)
+    if not 0 < removed < 200:
+        edit.free()
+        raise ValueError(f"Unexpected number of Bike Scout fragment faces: {removed}")
+    edit.to_mesh(body.data)
+    edit.free()
+    body.data.update()
+    print(f"BIKE_SCOUT_FRAGMENT removed_faces={removed}")
 
 
 def main(bike, donor, output):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(bike))
     body = bpy.data.objects["BikeScoutMounted"]
+    remove_reconstruction_fragment(body)
     with bpy.data.libraries.load(str(donor)) as (_, loaded):
         loaded.objects = ["Pistol", "barrel", "slide", "night sights"]
     bpy.ops.object.select_all(action="DESELECT")
