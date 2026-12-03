@@ -2774,3 +2774,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Impacts métalliques et organiques distincts dans Godot, calés sur Hit. Captures vérifiées sur Convoy Crossing et Server Room.
 
 - DONE — Sélection 3D par profondeur sur les unités superposées, exclusion des pions cachés vérifiée.
+
+- DONE — Un clic entre deux meshes visibles peut atteindre l’unité derrière. Vérifié sur Factory Floor et Convoy Crossing.

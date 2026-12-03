@@ -111,6 +111,21 @@ func check_native_picking(combat) -> void:
 	field._actor_models.p1.token.hide()
 	assert(combat._pick_map_unit(screen) == field._actor_models.p0.token)
 	field._actor_models.p1.token.show()
+	var original_meshes: Array = front.get_meta("pick_meshes")
+	var separated_meshes: Array[MeshInstance3D] = []
+	for side in [-1, 1]:
+		var part := MeshInstance3D.new()
+		part.mesh = BoxMesh.new()
+		front.add_child(part)
+		part.global_position = point - ray * 3.0 + camera.global_basis.x * (2.0 * side)
+		separated_meshes.append(part)
+	front.set_meta("pick_meshes", separated_meshes)
+	assert(combat._pick_map_unit(screen) == field._actor_models.p0.token,
+		"A click between the front model's meshes should reach the rear combatant")
+	front.set_meta("pick_meshes", original_meshes)
+	for part in separated_meshes:
+		part.hide()
+		part.queue_free()
 	front.position = front_position
 	for model in hidden:
 		model.show()

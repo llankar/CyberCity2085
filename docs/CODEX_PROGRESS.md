@@ -5416,3 +5416,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Sur le plateau natif, le clic intersecte les volumes des modèles depuis la caméra 3D. Si deux volumes se superposent, le premier le long du rayon est sélectionné. Les pions cachés, éliminés et décoratifs sont exclus.
 - Godot 4.6.3, Factory Floor en 1080p : NATIVE_DEPTH_PICK_PASS avec deux modèles exacts alignés dans le scénario contrôlé. Masquer le pion au premier plan rend le pion arrière sélectionnable. La rotation, la découpe et le mouvement du robot passent également. Fog of War passe.
 - Preuve : E:/CyberCity2085-3d-lab/outputs/native-depth-picking. La sélection suit les boîtes englobantes des modèles, avec une tolérance inhérente à la forme de ces volumes. Suite : comparer dans d’autres scènes les clics près des extrémités des grands modèles.
+
+### DONE — Clics entre les pièces d’un modèle 3D
+
+- Le clic teste les volumes individuels des meshes visibles à leur position courante. L’espace entre deux pièces séparées peut laisser passer le clic vers une unité derrière. Les modèles restent triés par profondeur au point d’intersection.
+- Godot 4.6.3, 1080p : NATIVE_DEPTH_PICK_PASS sur Factory Floor et Convoy Crossing. La regression aligne deux modèles exacts, vérifie la priorité du premier plan, masque le pion avant, puis place deux volumes de part et d’autre du clic pour reproduire le vide entre pièces.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/native-mesh-picking. Le test utilise des volumes englobants par mesh. Une ouverture à l’intérieur d’un mesh unique reste incluse dans son volume. La suite revient à la revue des familles et des actions.

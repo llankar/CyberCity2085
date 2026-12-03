@@ -436,10 +436,14 @@ func pick_native_combatant(screen_point: Vector2) -> Node2D:
 		if not token.is_visible_in_tree() or not actor.visible or token.unit_id >= 1000 \
 				or int(token.unit_data.get("hp", 0)) <= 0:
 			continue
-		var bounds: AABB = actor.get_meta("actor_bounds", AABB())
-		var hit: Variant = bounds.intersects_segment(actor.to_local(start), actor.to_local(end))
-		if hit != null:
-			var depth := start.distance_squared_to(actor.to_global(hit))
+		for mesh: MeshInstance3D in actor.get_meta("pick_meshes", []):
+			if not mesh.is_visible_in_tree() or mesh.mesh == null:
+				continue
+			var bounds := mesh.get_aabb()
+			var hit: Variant = bounds.intersects_segment(mesh.to_local(start), mesh.to_local(end))
+			if hit == null:
+				continue
+			var depth := start.distance_squared_to(mesh.to_global(hit))
 			if depth < distance:
 				distance = depth
 				selected = token
@@ -636,7 +640,8 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 	var body := scene.instantiate() as Node3D
 	_environment_view.add_child(actor)
 	actor.add_child(body)
-	for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
+	var pick_meshes := body.find_children("*", "MeshInstance3D", true, false)
+	for mesh: MeshInstance3D in pick_meshes:
 		mesh.layers |= ACTOR_LIGHT_LAYER
 	var model_scale := 1.0
 	if visual_key == "robot_support":
@@ -744,13 +749,14 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 	var health_height := 0.0
 	var actor_bounds := AABB()
 	var project_vehicle_bounds := model_scale > 1.0
-	for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
+	for mesh: MeshInstance3D in pick_meshes:
 		if mesh.is_visible_in_tree() and mesh.mesh != null:
 			var bounds := (actor.global_transform.affine_inverse() * mesh.global_transform) * mesh.get_aabb()
 			health_height = maxf(health_height, bounds.end.y)
 			actor_bounds = actor_bounds.merge(bounds) if actor_bounds.has_volume() else bounds
 	actor.set_meta("health_height", health_height)
 	actor.set_meta("actor_bounds", actor_bounds)
+	actor.set_meta("pick_meshes", pick_meshes)
 	if project_vehicle_bounds:
 		actor.set_meta("vehicle_bounds", actor_bounds.merge(AABB()))
 	return actor
