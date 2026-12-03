@@ -47,6 +47,16 @@ func _initialize() -> void:
 	effects.bursts.clear()
 	mission.battle_ended = true # Skip HUD refresh in this isolated effect check.
 	mission.player_units.assign([
+		{"name": "Medic", "hp": 10, "ap": 2, "position": Vector2i.ZERO, "available_actions": ["First Aid"]},
+		{"name": "Patient", "hp": 8, "max_hp": 10, "position": Vector2i.RIGHT, "status_effects": ["bleeding"]},
+	])
+	mission._apply_first_aid(1)
+	passed = passed and patient.feedback == ["+2 HP", "BLEEDING STOPPED"]
+	passed = passed and mission.player_units[1].hp == 10 and mission.player_units[1].status_effects.is_empty()
+	passed = passed and mission.player_units[0].ap == 1
+	patient.feedback.clear()
+	effects.bursts.clear()
+	mission.player_units.assign([
 		{"name": "Oracle", "hp": 10, "ap": 3, "stress": 12, "available_actions": ["Psi Focus"]},
 		{"name": "Patient", "hp": 7, "stress": 33},
 		{"name": "Calm", "hp": 10, "stress": 0},

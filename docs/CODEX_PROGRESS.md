@@ -5840,3 +5840,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - finish_freight_yard_cutaway.py prolonge le revêtement sous les trois bâtiments au nord. Le premier donneur réintroduisait des fragments de marquage. Le donneur retenu au nord-ouest reprend le revêtement déjà utilisé pour les raccords du quai.
 - Godot 4.6.3 Compatibility, Full HD : quatre orientations et déplacement vérifiés sur le candidat. La capture au zoom rapproché confirme le retour du grain de chaussée au nord-ouest. Les deux autres empreintes ne sont pas isolées dans ce cadrage.
 - GLB promu sur E: après sauvegarde. Comparaison binaire : seuls les octets de l’image du sol diffèrent et tous les pixels à partir du bord nord de la première voie restent identiques. Preuves : E:/CyberCity2085-3d-lab/outputs/transit-production-cutaway/city_transit_freight_yard/paving. Suite : revenir aux actions tactiques des unités de soutien.
+
+### DONE — Afficher les deux effets de First Aid
+
+- First Aid affiche maintenant le gain de PV et l’arrêt du saignement quand un même soin produit ces deux effets. Le coût et les règles de soin restent identiques.
+- Régression ciblée réussie sous Godot 4.6.3 headless : 1 PA, +2 PV, saignement retiré et deux messages. En Full HD sur Server Room, les deux textes restent distincts au-dessus du patient et le soigneur joue son clip. Le scénario vérifie aussi le retour de Psi Focus.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/first-aid-both-outcomes. Suite : comparer l’action de soutien PSI entre groupes dispersés et regroupés.

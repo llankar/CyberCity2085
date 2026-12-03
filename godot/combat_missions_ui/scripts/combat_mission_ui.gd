@@ -1643,8 +1643,11 @@ func _apply_first_aid(target_index: int) -> void:
 			" and stops bleeding" if bleeding else ""]
 		_log_event(status_line)
 		_visual_player_effect("heal", target_index)
-		var feedback := "+%d HP" % restored if restored > 0 else "BLEEDING STOPPED"
-		_show_support_feedback(target_index, feedback, Color(0.25, 1.0, 0.72))
+		var treatment_color := Color(0.25, 1.0, 0.72)
+		if restored > 0:
+			_show_support_feedback(target_index, "+%d HP" % restored, treatment_color)
+		if bleeding:
+			_show_support_feedback(target_index, "BLEEDING STOPPED", treatment_color)
 		CombatSignals.audio_event.emit("heal")
 		if int(actor.get("ap", 0)) == 0:
 			_auto_advance_unit()
