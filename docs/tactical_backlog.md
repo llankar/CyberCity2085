@@ -2863,3 +2863,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-ORDERED-MIXED-IMPACTS — Tir et mêlée calibrée conservent leur ordre sur une cible, avec la cadence des rencontres à tir seul préservée.
 - [x] GODOT-VEHICLE-CLIP-DISPATCH — Contrat de déplacement, de veille ou de statisme vérifié pour les 60 véhicules et épaves.
 - [x] GODOT-DECORATIVE-VEHICLE-CLEARANCE — Recherche élargie et vérification sur 73 cartes extérieures et 292 véhicules décoratifs.
+
+- [ ] GODOT-DECORATIVE-VEHICLE-PARKING-REVIEW — Zéro placement à l’étroit sur 292 placements contrôlés après élargissement. Revue visuelle du nouvel emplacement en jeu encore ouverte.

@@ -159,16 +159,27 @@ static func place_decorative_vehicles(vehicles: Array[Dictionary], players: Arra
 			occupied.append(unit["position"])
 	for vehicle: Dictionary in vehicles:
 		var desired: Vector2i = vehicle["position"]
-		var cell: Vector2i = board.nearest_open_cell(desired, occupied)
-		var limit := DECORATIVE_VEHICLE_CLEARANCE_LIMIT
-		var best_distance := limit + 1
-		for y in range(maxi(0, desired.y - limit), mini(board.GRID_ROWS, desired.y + limit + 1)):
-			for x in range(maxi(0, desired.x - limit), mini(board.GRID_COLS, desired.x + limit + 1)):
-				var candidate := Vector2i(x, y)
-				var distance := absi(x - desired.x) + absi(y - desired.y)
-				if distance < best_distance and _has_vehicle_spawn_clearance(candidate, occupied, board):
-					cell = candidate
-					best_distance = distance
+		var cell := _decorative_parking_cell(desired, occupied, board)
+		if cell.x < 0:
+			cell = board.nearest_open_cell(desired, occupied)
 		if cell.x >= 0:
 			vehicle["position"] = cell
 			occupied.append(cell)
+
+static func _decorative_parking_cell(desired: Vector2i, occupied: Array[Vector2i], board) -> Vector2i:
+	var best := Vector2i(-1, -1)
+	var best_distance: int = board.GRID_COLS + board.GRID_ROWS
+	var west_side: bool = desired.x * 2 < board.GRID_COLS
+	for y in range(1, board.GRID_ROWS - 1):
+		for x in range(1, board.GRID_COLS - 1):
+			var distance := absi(x - desired.x) + absi(y - desired.y)
+			if distance >= best_distance:
+				continue
+			# Beyond the local search, keep scenery on its own deployment side.
+			if distance > DECORATIVE_VEHICLE_CLEARANCE_LIMIT and (x * 2 < board.GRID_COLS) != west_side:
+				continue
+			var candidate := Vector2i(x, y)
+			if _has_vehicle_spawn_clearance(candidate, occupied, board):
+				best = candidate
+				best_distance = distance
+	return best

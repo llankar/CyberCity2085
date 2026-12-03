@@ -52,7 +52,7 @@ func run() -> void:
 	assert(not board.is_wall(vehicles[1].position))
 	assert(vehicles[1].position not in [vehicles[0].position, players[0].position, enemies[0].position, objective.cell])
 	board._wall_cells.clear()
-	for x in range(9):
+	for x in range(13):
 		for y in range(board.GRID_ROWS):
 			if y != 14:
 				board._wall_cells.append(Vector2i(x, y))
@@ -60,7 +60,7 @@ func run() -> void:
 	layout.place_decorative_vehicles(vehicles, players, enemies, objective, board)
 	var fixture_occupied: Array[Vector2i] = [objective.cell]
 	assert(layout._has_vehicle_spawn_clearance(vehicles[0].position, fixture_occupied, board))
-	assert((vehicles[0].position - Vector2i(2, 14)).length() > layout.VEHICLE_SPAWN_CLEARANCE_LIMIT)
+	assert(vehicles[0].position == Vector2i(14, 14))
 	board.free()
 	audit_exterior_placements(generator, layout)
 	print("GROUND_VEHICLE_ART_PASS")
@@ -114,3 +114,4 @@ func audit_exterior_placements(generator, layout) -> void:
 				occupied.append(cell)
 	board.free()
 	print("EXTERIOR_VEHICLE_PLACEMENT maps=", maps_checked, " props=", props_checked, " tight=", tight)
+	assert(maps_checked > 0 and props_checked > 0 and tight == 0)

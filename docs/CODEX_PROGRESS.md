@@ -5739,3 +5739,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les véhicules décoratifs recherchent une zone libre de 3 × 3 cases dans un rayon de dix cases autour de leur position prévue. Le contrôle fait toujours passer la position la plus proche en premier. La limite des véhicules combattants reste à cinq cases.
 - Godot 4.6.3 headless : 73 cartes extérieures, trois générations chacune et 292 véhicules décoratifs. À scénarios identiques, 63 positions sans dégagement complet avant la modification, 15 après. Les véhicules conservent une case centrale libre. Le test ciblé couvre un couloir dont le premier espace dégagé est au-delà de cinq cases.
 - Dockside Terminal, Compatibility, Full HD : capture native, sélection par profondeur, rotation et déplacement du robot réussis. Preuves : E:/CyberCity2085-3d-lab/outputs/generated-vehicle-clearance. Suite : examiner les 15 positions résiduelles et décider si une zone de stationnement adaptée est possible sur ces cartes.
+
+### IN_PROGRESS — Derniers emplacements des véhicules décoratifs
+
+- map_wall_layout.gd cherche une aire libre de 3 × 3 sur le côté d’arrivée au-delà de dix cases. Le placement des véhicules de combat conserve sa règle.
+- ground_vehicle_art_regression.gd passe sous Godot 4.6.3 sur 73 cartes extérieures, avec 292 placements et zéro position à l’étroit contre 15 avant cet élargissement. Le cas synthétique vérifie une aire accessible au-delà de dix cases.
+- Preuve : E:/CyberCity2085-3d-lab/outputs/generated-vehicle-clearance/parking/ground.log. La capture native du nouveau placement reste à faire : le lanceur direct échoue au chargement de CombatSignals. Reprendre depuis la scène de combat normale pour la revue au zoom tactique.
