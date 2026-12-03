@@ -18,6 +18,11 @@ FINISHES = {
     "corp_37": ((.78, 1.12, 1.28), [.70, .83, 1.0, 1]),
     "corp_samurai": ((1.24, .83, .72), [1.0, .74, .57, 1]),
 }
+SUPPORT_WRIST_BASIS = Rotation.from_matrix(np.array([
+    [-.822872, .551095, -.138478],
+    [-.471095, -.797910, -.376042],
+    [-.317729, -.244198, .916196],
+]).T).as_matrix()
 
 
 def shoot_tracks(actor):
@@ -124,9 +129,10 @@ def fit_rifle(actor, donor, tint, support_hand=False):
     hand_index = next(i for i, node in enumerate(doc["nodes"]) if node["name"] == "hand_r")
     tracks = shoot_tracks(actor)
     if support_hand:
-        fit_arm(actor, tracks, "r", lambda _world: np.array([-.13, 1.16, .19]))
+        fit_arm(actor, tracks, "r", lambda _world: np.array([.05, 1.16, .19]))
         tracks = shoot_tracks(actor)
-    pose = shoot_transforms(actor, tracks, .22)(hand_index)[:3, :3] if support_hand else shooting_hand_basis(actor, hand_index)
+    # Godot's imported two-handed shoot pose is the reference for the rifle mount.
+    pose = SUPPORT_WRIST_BASIS if support_hand else shooting_hand_basis(actor, hand_index)
     barrel = pose @ (tip - (local.min(0) + local.max(0)) * .5)
     # Adjust around the grip so the barrel follows the tactical shot heading.
     yaw = Rotation.from_rotvec([0, -np.arctan2(barrel[0], barrel[2]), 0]).as_matrix()

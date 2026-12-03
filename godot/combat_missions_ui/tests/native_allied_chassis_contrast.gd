@@ -126,6 +126,7 @@ func run() -> void:
 				push_error("Missing native action " + expected)
 				quit(1)
 				return
+			clip.advance(0.0)
 			clip.seek(0.22 if faction_snipers else 0.26, true)
 			if faction_snipers and not field.weapon_muzzle_position(enemy_key, scene._unit_tokens).is_finite():
 				push_error("Missing native rifle muzzle")
@@ -138,6 +139,7 @@ func run() -> void:
 				var muzzle := shooter.find_child("WeaponMuzzle", true, false) as Node3D
 				var attachment := muzzle.get_parent() as BoneAttachment3D
 				var skeleton := attachment.get_parent() as Skeleton3D
+				skeleton.force_update_all_bone_transforms()
 				var pose := skeleton.global_transform * skeleton.get_bone_global_pose(attachment.bone_idx)
 				var barrel: Vector3 = muzzle.position - rifle.get_aabb().get_center()
 				var bounds: AABB = recipient.get_meta("actor_bounds")
@@ -148,6 +150,9 @@ func run() -> void:
 				var heading_alignment := horizontal_barrel.dot(Vector2(forward.x, forward.z).normalized())
 				var target_alignment := horizontal_barrel.dot(Vector2(shot.x, shot.z).normalized())
 				print("NATIVE_RIFLE_ALIGNMENT ", pairs[index][1], " heading=", heading_alignment, " target=", target_alignment)
+				print("NATIVE_RIFLE_FRAME axis=", shooter.global_basis.inverse() * axis,
+					" basis=", shooter.global_basis.inverse() * pose.basis,
+					" barrel=", barrel, " muzzle=", muzzle.position, " shot=", shooter.global_basis.inverse() * shot)
 				var support := shooter.find_child("RifleSupportWrist", true, false) as Node3D
 				if support != null:
 					var left_hand := skeleton.find_bone("hand_l")
@@ -163,6 +168,8 @@ func run() -> void:
 					quit(1)
 					return
 			print("NATIVE_SPECIALIST_ACTION ", pairs[index][1], " ", expected)
+			clip.pause()
+		await process_frame
 		await RenderingServer.frame_post_draw
 		assert(root.get_texture().get_image().save_png(output.path_join("pair-%d.png" % index)) == OK)
 	print("NATIVE_ALLIED_CHASSIS_CAPTURE_PASS")

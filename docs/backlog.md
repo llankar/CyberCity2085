@@ -1273,3 +1273,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Aligner les canons des snipers humains sur l’orientation tactique à la pose de tir.
 
 - [ ] Concilier la prise à deux mains avec l’alignement du canon des snipers humains.
+
+- [x] Vérifier et intégrer la prise à deux mains alignée des snipers Corp 37 et Corp Samurai.

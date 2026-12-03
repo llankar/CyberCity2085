@@ -7044,3 +7044,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - `finish_faction_human_snipers.py --support-hand` recale la poignée et adapte les deux bras pendant le tir. Sur le premier sniper, Godot mesure un écart de 0,045 unité entre le poignet gauche et son repère. Le contrôle échoue ensuite sur l’orientation du canon, donc le deuxième sniper reste non vérifié dans ce scénario.
 - Les modèles actifs conservent leur alignement et passent le contrôle sur Convoy Crossing. La commande sans option régénère leurs deux empreintes à l’octet près. Journaux sous E:/CyberCity2085-3d-lab/outputs/human-faction-snipers/support-hand.
 - TODO : examiner l’axe du canon dans le repère du poignet importé par Godot, corriger la rotation autour de la poignée, et exécuter le test sur les deux candidats avant promotion. Aucun test de campagne.
+
+### DONE — Prise à deux mains et visée des snipers humains
+
+- La pose de tir adapte les deux bras et la mise en joue est recalée dans le repère du poignet réellement importé par Godot. Le garde-main est atteint à 0,024 unité près pour les deux modèles. Le canon s’écarte de moins d’un degré de l’orientation tactique à 0,22 s et les deux tests d’axe vers la cible passent.
+- Convoy Crossing passe les captures de pose et trois phases ennemies avec les effets issus des canons. Les candidats sont promus. Les squelettes et clips hors tir sont conservés. Comparatif, journaux et empreintes sous E:/CyberCity2085-3d-lab/outputs/human-faction-snipers/support-hand/calibrated.
+- TODO : reporter le lot dans le portable final et poursuivre les autres familles. Aucun test de campagne.
