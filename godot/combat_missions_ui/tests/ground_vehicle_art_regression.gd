@@ -118,6 +118,11 @@ func verify_native_faction_vehicles(catalogue: String, output: String) -> bool:
 				faction, field.has_environment_model(), index,
 				actor.get_meta("catalogue_model_key") if is_instance_valid(actor) else "", combat.vehicle_units])
 			return false
+		var vehicle_token = combat._unit_tokens[key]
+		assert(not vehicle_token._uses_grounding_shadow(), "Native vehicles use the 3D shadow")
+		vehicle_token.model_body_visible = true
+		assert(vehicle_token._uses_grounding_shadow(), "Sprite vehicles retain their contact shadow")
+		vehicle_token.model_body_visible = false
 		var textured := actor.find_children("*", "MeshInstance3D", true, false).any(
 			func(mesh: MeshInstance3D) -> bool:
 				if mesh.mesh == null:

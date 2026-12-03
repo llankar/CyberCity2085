@@ -1343,3 +1343,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Atténuer les hautes lumières de Mantis et comparer à Aegis dans Convoy Crossing. Capture Full HD et régression Godot ciblée réussies.
 
 - [x] Atténuer les hautes lumières des trois robots alliés à Convoy Crossing. Comparatif Full HD et test des quatre attaques des recrues réussis.
+
+- [x] Supprimer le disque d’ombre 2D sous les véhicules terrestres natifs. Trois véhicules, quatre orientations et deux contrôles d’occultation réussis.

@@ -596,19 +596,25 @@ func _atlas_idle_height() -> float:
 	var bounds: Rect2=_frame_bounds.get(index,_active_bounds_uv)
 	return maxf(.05,bounds.size.y)
 
+func _uses_grounding_shadow() -> bool:
+	# Native vehicles already cast a shadow in the 3D viewport.
+	return model_body_visible or not PRESENTATION.is_vehicle(unit_data, visual_key)
+
+
 func _draw_grounding(footprint: float, color: Color) -> void:
 	if PRESENTATION.is_aircraft(unit_data,visual_key):return
 	var pixel := _screen_pixel().x
-	# Broad penumbra follows a chassis; humanoids keep their small foot contact.
-	var contact: float=PRESENTATION.contact_half_width(unit_data,visual_key,_visible_body_rect().size.x,footprint)
-	var chassis: bool=PRESENTATION.is_vehicle(unit_data,visual_key)
-	var contact_origin:=Vector2(0,-_body_height()*.035) if chassis else Vector2(footprint*.13,footprint*.10)
-	draw_set_transform(contact_origin,0,Vector2(1,.22 if chassis else .34))
-	if visual_quality > 0:
-		for layer in range(2,0,-1):
-			draw_circle(Vector2.ZERO,contact*(.62+layer*.18),Color(0,.005,.012,.055))
-	draw_circle(Vector2.ZERO,contact*.68,Color(0,0,0,.38))
-	draw_set_transform(Vector2.ZERO,0,Vector2.ONE)
+	if _uses_grounding_shadow():
+		# Broad penumbra follows a chassis; humanoids keep their small foot contact.
+		var contact: float=PRESENTATION.contact_half_width(unit_data,visual_key,_visible_body_rect().size.x,footprint)
+		var chassis: bool=PRESENTATION.is_vehicle(unit_data,visual_key)
+		var contact_origin:=Vector2(0,-_body_height()*.035) if chassis else Vector2(footprint*.13,footprint*.10)
+		draw_set_transform(contact_origin,0,Vector2(1,.22 if chassis else .34))
+		if visual_quality > 0:
+			for layer in range(2,0,-1):
+				draw_circle(Vector2.ZERO,contact*(.62+layer*.18),Color(0,.005,.012,.055))
+		draw_circle(Vector2.ZERO,contact*.68,Color(0,0,0,.38))
+		draw_set_transform(Vector2.ZERO,0,Vector2.ONE)
 	if not is_enemy or unit_id >= 1000 or int(unit_data.get("hp",0))<=0: return
 	draw_set_transform(Vector2.ZERO,0,Vector2(1,.48))
 	draw_circle(Vector2.ZERO,footprint*1.18,Color(color,.075))
