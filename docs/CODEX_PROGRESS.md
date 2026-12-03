@@ -5560,3 +5560,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - La fiche de cible utilise l’illustration de l’identifiant visuel exact, en 512 px si disponible, avec les portraits de faction et de classe en repli. La clé de cache inclut l’identifiant visuel pour différencier deux ennemis de même nom.
 - Godot 4.6.3, Compatibility, Full HD : le scénario Factory Floor à neuf ennemis vérifie la texture du Salvage Warbot, la même cible après un quart de tour et une ancre à moins d’un pixel de la projection. Le retour caméra et les trois phases adverses réussissent. Capture et journal : E:/CyberCity2085-3d-lab/outputs/factory-target-rotation.
 - La fiche conserve le nom tactique de l’ennemi. Certaines silhouettes restent superposées au zoom initial. Suite : comparer la lisibilité et la cadence sur une mission à plus longue distance.
+
+### DONE — Traînée de précision et son de l’arme équipée
+
+- Precision Shot utilise une traînée unique et fine sur fond sombre. Le choix du son dépend de l’action de tir. Longshot déclenche le son sniper pour Precision Shot, le son pistolet pour Pistol Shot et le son plasma pour Plasma Shot.
+- Godot 4.6.3, Compatibility, Full HD : NATIVE_LONGSHOT_PASS sur Convoy Crossing à dix cases. Le test vérifie la traînée unique, le signal sonore de départ, 2 PA, 11 dégâts et leur affichage à l’impact. WEAPON_BALANCE_CHECKS_PASSED en headless.
+- L’essai couvre les signaux audio et la présentation. Le niveau et le mixage du WAV en sortie ne sont pas mesurés. Capture et journaux : E:/CyberCity2085-3d-lab/outputs/native-longshot. Suite : comparer des engagements à portée plus longue et les réactions adverses.

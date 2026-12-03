@@ -6,7 +6,7 @@ const LIMIT := 64
 const BALLISTIC_TRAVEL_TIME := 0.24
 const BALLISTIC_TRAIL_TIME := 0.32
 const SERVO_PUNCH_CONTACT_TIME := 0.317
-const BALLISTIC_KINDS := ["fire", "plasma", "emp", "sensor_lock", "rocket", "flame", "rail", "toxin"]
+const BALLISTIC_KINDS := ["fire", "plasma", "emp", "sensor_lock", "rocket", "flame", "rail", "toxin", "precision"]
 const ACTOR_FIRE_EFFECTS := {
 	"enemy_giant_robot_03_missile_artillery": "rocket",
 	"enemy_giant_robot_18_anti_air": "rocket",
@@ -69,6 +69,7 @@ func _draw() -> void:
 		elif kind == "emp": col = Color(0.2,0.75,1,1-t)
 		elif kind == "sensor_lock": col = Color(0.95,0.36,0.85,1-t)
 		elif kind == "rail": col = Color(0.52,0.88,1.0,1-t)
+		elif kind == "precision": col = Color(1.0,0.87,0.62,1-t)
 		elif kind == "flame": col = Color(1.0,0.43,0.12,1-t)
 		elif kind == "toxin": col = Color(0.55,0.96,0.20,1-t)
 		if quality > 0 and kind not in ["smoke", "throw", "salvo_rocket", "toxin"]:
@@ -103,6 +104,11 @@ func _draw() -> void:
 				var afterglow := 1.0 - age / BALLISTIC_TRAIL_TIME
 				draw_line(a,tip,Color(col,afterglow*0.25),9*px,true)
 				draw_line(a,tip,Color(0.8,0.96,1.0,afterglow),2*px,true)
+			elif kind == "precision":
+				if age < BALLISTIC_TRAVEL_TIME:
+					var trace_start := a.lerp(b, maxf(0.0, travel - 0.42))
+					draw_line(trace_start, tip, Color(0.10, 0.045, 0.015, col.a * 0.75), 4.5 * px, true)
+					draw_line(trace_start, tip, col, 2.0 * px, true)
 			elif age < BALLISTIC_TRAIL_TIME:
 				draw_line(tail,tip,Color(col,0.16),12*px,true)
 				draw_line(tail,tip,col,(4.0 if kind == "plasma" else 2.8)*px,true)

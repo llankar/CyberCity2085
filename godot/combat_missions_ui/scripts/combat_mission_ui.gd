@@ -1860,7 +1860,7 @@ func _log_last_stand(attacker: Dictionary) -> void:
 	attacker["last_stand_hp"] = hp
 	_log_event('%s: "%s"' % [str(attacker.get("name", "Agent")), line])
 
-func _attack_audio_event(attacker: Dictionary, action_name: String, attack_type: String) -> String:
+func _attack_audio_event(_attacker: Dictionary, action_name: String, attack_type: String) -> String:
 	if attack_type == "PSI":
 		return "psi"
 	if attack_type == "MELEE":
@@ -1868,7 +1868,7 @@ func _attack_audio_event(attacker: Dictionary, action_name: String, attack_type:
 	if attack_type != "FIRE":
 		return "hit"
 	var normalized_action := action_name.to_lower()
-	if str(attacker.get("role", "")).to_lower() == "sniper" or "precision" in normalized_action or "sniper" in normalized_action:
+	if "precision" in normalized_action or "sniper" in normalized_action:
 		return "fire_sniper"
 	if "pistol" in normalized_action:
 		return "fire_pistol"
@@ -3617,6 +3617,7 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 	if "Plasma" in action_name: kind = "plasma"
 	elif action_name == "EMP Pulse": kind = "emp"
 	elif action_name == "Sensor Lock": kind = "sensor_lock"
+	elif action_name == "Precision Shot": kind = "precision"
 	elif action_type == "FIRE" and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
 		kind = VisualFX.ACTOR_FIRE_EFFECTS.get(str(attacker.unit_data.get("visual_asset", "")), kind)
 	var a: Vector2 = attacker.position-Vector2(0,attacker._sh*0.55)

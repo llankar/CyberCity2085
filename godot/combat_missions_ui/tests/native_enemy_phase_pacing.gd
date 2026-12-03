@@ -11,7 +11,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons"]),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args
 	var catalogue := args[0]
@@ -19,12 +19,13 @@ func run() -> void:
 	root.size = Vector2i(1920, 1080)
 	var dense := "--factory-dense" in args
 	var factory := "--factory" in args or "--factory-squad" in args or dense
-	var full_squad := "--squad" in args or "--factory-squad" in args or dense
+	var full_squad := "--squad" in args or "--factory-squad" in args or "--longshot" in args or dense
 	var squad: Array[Dictionary] = []
 	if full_squad:
 		squad = [
 			{"name": "Rook", "role": "samurai", "visual_asset": "agent_samurai"},
-			{"name": "Longshot", "role": "sniper", "visual_asset": "agent_diverse_04_trench_sniper"},
+			{"name": "Longshot", "role": "sniper", "visual_asset": "agent_diverse_04_trench_sniper",
+				"actions": ["Move", "Defend", "Precision Shot", "Pistol Shot"]},
 			{"name": "Oracle", "role": "psi", "visual_asset": "agent_psi"},
 			{"name": "Null", "role": "psi", "visual_asset": "agent_diverse_24_hooded_psion"},
 		]
@@ -57,6 +58,10 @@ func run() -> void:
 	board._actor_scenes.clear()
 	var origin: Vector2i = scene.player_units[0].position
 	var occupied: Array = scene.player_units.map(func(unit: Dictionary): return unit.position)
+	if "--longshot" in args:
+		await verify_longshot(scene, occupied, output)
+		quit()
+		return
 	if "--reaction-lethal" in args:
 		await verify_reaction_lethal(scene, origin, output)
 		quit()
@@ -212,6 +217,51 @@ func run() -> void:
 	print("NATIVE_ENEMY_PHASE_PACING_PASS ", map_id, " with ", scene.player_units.size(),
 		" allies and ", enemy_count, " enemies")
 	quit()
+
+
+func verify_longshot(scene, occupied: Array, output: String) -> void:
+	var board = scene._battlefield
+	var shooter: Dictionary = scene.player_units[1]
+	var origin: Vector2i = shooter.position
+	var target_cell := origin
+	for cell: Vector2i in board.reachable_cells(origin, 16):
+		var distance := absi(cell.x - origin.x) + absi(cell.y - origin.y)
+		if distance >= 10 and distance <= 15 and cell not in occupied and board.has_los(origin, cell, []):
+			target_cell = cell
+			break
+	assert(target_cell != origin)
+	scene.enemy_units.resize(1)
+	var target: Dictionary = scene.enemy_units[0]
+	target.merge({"position": target_cell, "hp": 100, "max_hp": 100, "visual_asset": "enemy_grunt"}, true)
+	scene._spawn_all_tokens()
+	scene._update_player_visibility()
+	scene._sync_display()
+	scene._on_unit_clicked(1, false)
+	scene._on_action_pressed("Precision Shot")
+	var audio: Array[String] = []
+	scene.get_node("/root/CombatSignals").audio_event.connect(func(event: String): audio.append(event))
+	assert(scene._attack_audio_event(shooter, "Pistol Shot", "FIRE") == "fire_pistol")
+	assert(scene._attack_audio_event(shooter, "Plasma Shot", "FIRE") == "fire_laser")
+	var roll_seed := 0
+	while true:
+		seed(roll_seed)
+		if randf() < 0.1:
+			break
+		roll_seed += 1
+	seed(roll_seed)
+	var ap := int(shooter.ap)
+	scene._on_unit_clicked(0, true)
+	assert(shooter.ap == ap - 2 and target.hp == 89)
+	assert(audio == ["fire_sniper"])
+	var fx: Array = scene._visual_fx.effects.filter(func(effect: Dictionary): return effect.kind == "precision")
+	assert(fx.size() == 1 and scene._unit_tokens.e0.displayed_hp() == 100)
+	await create_timer(0.13).timeout
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(output.path_join("precision-tracer.png")) == OK)
+	await create_timer(0.30).timeout
+	assert(scene._unit_tokens.e0.displayed_hp() == 89)
+	assert(audio.has("hit_organic"))
+	print("NATIVE_LONGSHOT_PASS distance=", absi(target_cell.x - origin.x) + absi(target_cell.y - origin.y))
 
 
 func verify_squad_approach(scene, output: String) -> void:

@@ -2823,3 +2823,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Le repère de la fiche de cible suit le modèle natif dans un groupe dense. Projection et résolution du tir vérifiées sur Factory Floor.
 
 - DONE — Illustration exacte de la cible lorsqu’elle existe et repère stable après rotation de la caméra en combat dense.
+
+- DONE — Tir de précision lisible et son choisi par arme, vérifiés avec Longshot sur Convoy Crossing.
