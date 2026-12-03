@@ -5924,3 +5924,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Inspection du GLB actif sous Blender 4.5.17 au moment du tir, de face, de profil et en isométrique : le fusil est solidaire du maillage du corps et reste orienté vers le bas. Dans la région du canon sondée, 251 sommets sont principalement liés au mollet droit et 84 à un os du pied.
 - Relever l’épaule seule ne relève pas le canon. Un essai de réassignation géométrique partielle à la main lève une partie de l’arme mais étire nettement sa jonction. Le candidat a été rejeté à la revue visuelle. Le modèle actif conserve son origine d’effet générique et son animation précédente.
 - Preuves et scripts d’essai : E:/CyberCity2085-3d-lab/outputs/gasmask-rifle-review. Suite : isoler le fusil complet à la source ou monter un fusil séparé après retrait propre de l’arme fusionnée, puis poser la main et vérifier le départ du tir dans Godot.
+
+### IN_PROGRESS — Fusil du Gasmask Scavenger et point de départ animé
+
+- Une sélection élargie rattache la longueur du canon à la main. Le profil Blender montre un tir moins incliné vers le sol, mais l’arme fusionnée conserve une jonction déformée et reste trop basse. Le candidat reste sur E:.
+- Le candidat a révélé un défaut distinct dans visual_battlefield.gd : pour un point de départ importé sous BoneAttachment3D, la transformation du nœud peut dater de la pose précédente. Le moteur lit maintenant directement la pose de l’os échantillonnée pour le tir.
+- Convoy Crossing, Godot 4.6.3 : l’origine du projectile différait du point échantillonné avant la correction. Après correction, le scénario candidat confirme leur égalité, joue Shoot et finit la phase avec 179 PV. Weapon Balance passe aussi en headless.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/gasmask-rifle-review/whole-rifle. Suite : détacher le fusil du maillage du personnage ou monter un fusil séparé avec une pose d’épaulé, puis reprendre la revue artistique.

@@ -461,8 +461,17 @@ func weapon_muzzle_position(key: String, tokens: Dictionary, sample_time := 0.22
 	var elapsed := player.current_animation_position
 	player.seek(minf(sample_time, player.current_animation_length), true)
 	var bone := int(actor.get_meta("weapon_muzzle_bone", -1))
-	var point := socket.global_position if socket != null else skeleton.to_global(
-		skeleton.get_bone_global_pose(bone).origin)
+	var point: Vector3
+	if socket != null:
+		point = socket.global_position
+		var attachment := socket.get_parent() as BoneAttachment3D
+		if attachment != null and attachment.bone_idx >= 0 and attachment.get_parent() is Skeleton3D:
+			# The attachment node receives updates after animation evaluation.
+			# Sample the bone directly while the player is at the firing pose.
+			var owner_skeleton := attachment.get_parent() as Skeleton3D
+			point = owner_skeleton.to_global(owner_skeleton.get_bone_global_pose(attachment.bone_idx) * socket.position)
+	else:
+		point = skeleton.to_global(skeleton.get_bone_global_pose(bone).origin)
 	player.seek(elapsed, true)
 	return _environment_point_to_world(point)
 
