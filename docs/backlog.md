@@ -1071,3 +1071,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] TACTICAL-ENEMY-PSI-SALVO Espacer les ondes PSI et afficher une dissipation distincte en cas d’échec.
 
 - [x] 3D-TRAIN-TUNNEL-UTILITY-WALLS Texturer les façades des deux locaux techniques et vérifier les voies et le cutaway dans le jeu.
+
+- [x] 3D-TRANSIT-ACTIVE-RAIL Contrôler les ouvertures dans les GLB actifs de Subway Platform et Train Tunnel.

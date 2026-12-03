@@ -6230,3 +6230,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les façades gris uni des deux locaux techniques reprennent l’acier texturé de la station. Les dessus conservent la projection de l’illustration d’origine. Les rails, leurs extrémités ouvertes et les traverses passent les contrôles ciblés.
 - Blender et GLB actifs sur E:, avec sauvegarde des versions précédentes. Trois tests Python et deux sous-cas passent. Godot 4.6.3 charge la carte et les six alliés natifs, avec quatre angles de caméra puis sélection et déplacement. Les deux ouvertures du métro sont aussi couvertes par les tests de géométrie.
 - Fichiers : build_interiors.py et test_interior_batch.py. Preuves sur E:/CyberCity2085-3d-lab/outputs/train-tunnel-wall-finish. Un essai initial de capture a échoué sur des métadonnées manquantes du scénario, complétées dans la copie de test. TODO : poursuivre la revue des familles ouvertes.
+
+### DONE — Ouvertures des voies dans le catalogue actif
+
+- Les régressions inspectent désormais les GLB résolus par l’index actif de Subway Platform et de Train Tunnel. Elles couvrent les ouvertures, la continuité des rails et les couronnements. Quatre tests réussis, trois sous-cas réussis.
+- Sur Subway Platform, Godot 4.6.3 a chargé six modèles alliés natifs, exercé quatre angles de caméra et vérifié la sélection et le déplacement. Le journal relève 1 170 appels de rendu visibles moyens sur ce scénario. Captures et journal sur E:/CyberCity2085-3d-lab/outputs/active-subway-rail-review.
+- Fichiers : test_rail_exits272.py et test_interior_batch.py. TODO : examiner les groupes statiques de Subway Platform pour réduire le coût de rendu en conservant les ouvertures et l’occultation.

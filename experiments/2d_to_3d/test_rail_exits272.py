@@ -6,8 +6,8 @@ from PIL import Image
 from test_industry256 import LAB,ROOT
 
 class RailwayExits(unittest.TestCase):
- def read_export(self, folder):
-  self.raw=(folder/'environment.glb').read_bytes()
+ def read_export(self, path):
+  self.raw=path.read_bytes()
   self.json_size=struct.unpack_from('<I',self.raw,12)[0]
   self.data=json.loads(self.raw[20:20+self.json_size])
  def array(self,index,columns):
@@ -22,12 +22,16 @@ class RailwayExits(unittest.TestCase):
   scene = godot / entry["scene"].removeprefix("res://")
   folder = next(line.split('"')[1] for line in scene.read_text().splitlines()
                 if line.startswith("review_folder = "))
-  for export in (LAB / "generated/phase2/metro270", Path(folder)):
+  active = LAB / "current-catalogue"
+  with (active / "maps_3d.json").open(encoding="utf-8-sig") as index:
+   active_model = active / json.load(index)["city_transit_subway_platform"]
+  reference = LAB / "generated/phase2/metro270/environment.glb"
+  for export in (reference, Path(folder) / "environment.glb", active_model):
    with self.subTest(export=export):
     self.read_export(export)
     self.check_opening()
     self.check_track_extent()
-    if export == Path(folder):
+    if export != reference:
      self.check_wall_coping()
 
  def check_wall_coping(self):

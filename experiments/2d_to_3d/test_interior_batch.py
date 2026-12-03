@@ -1,3 +1,7 @@
+from pathlib import Path
+
+import pytest
+
 from catalogue_test_assets import catalogue_environment, has_mesh
 from interior_batch import AGED_CONCRETE_INTERIORS, INTERIORS, fixtures
 
@@ -211,16 +215,23 @@ def test_interior_batch_limits_replacements_to_modelled_footprints():
     assert metro["east_top_tracks"] == "track"
     assert metro["north_stairs_w"] == "stair"
 
-def test_train_tunnel_exports_edge_to_edge_rails_and_two_sleeper_beds():
+@pytest.mark.parametrize("active", [False, True], ids=["source", "active-catalogue"])
+def test_train_tunnel_exports_edge_to_edge_rails_and_two_sleeper_beds(active):
     import json
-    from pathlib import Path
     import struct
 
-    path = Path("E:/CyberCity2085-3d-lab/generated/phase2/interiors/"
-                "city_transit_train_tunnel/environment.glb")
-    if not path.is_file():
-        import pytest
-        pytest.skip("Build the experimental Train Tunnel on E: first")
+    lab = Path("E:/CyberCity2085-3d-lab")
+    map_id = "city_transit_train_tunnel"
+    if active:
+        catalogue = lab / "current-catalogue"
+        index = catalogue / "maps_3d.json"
+        if not index.is_file():
+            pytest.skip("The native catalogue is unavailable on E:")
+        path = catalogue / json.loads(index.read_text(encoding="utf-8-sig"))[map_id]
+    else:
+        path = lab / "generated/phase2/interiors" / map_id / "environment.glb"
+        if not path.is_file():
+            pytest.skip("Build the experimental Train Tunnel on E: first")
     with path.open("rb") as model:
         _, _, _, size, _ = struct.unpack("<4sIII4s", model.read(20))
         data = json.loads(model.read(size))
@@ -228,8 +239,6 @@ def test_train_tunnel_exports_edge_to_edge_rails_and_two_sleeper_beds():
         data, ("north_wall", "south_wall", "west_n_wall", "west_s_wall", "east_n_wall", "east_s_wall"),
         "Original industrial wall top artwork",
     )
-    import pytest
-
     survey, _ = fixtures("city_transit_train_tunnel")
     grid_path = Path(__file__).resolve().parents[2] / "assets/maps/city_transit_train_tunnel.walls.json"
     grid_depth = json.loads(grid_path.read_text())["grid"][1]
