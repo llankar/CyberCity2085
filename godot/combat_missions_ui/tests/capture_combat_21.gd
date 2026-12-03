@@ -223,6 +223,8 @@ func run() -> void:
 				for index in range(2):
 					scene.active_player_index = index
 					scene._sync_display()
+					var armor: Node3D = board._actor_models["p%d" % index].model
+					assert_armor_body_grade(armor, 0.63 if index == 0 else 1.0)
 					if not await verify_tracked_move(["power_armor", "power_armor_aegis"][index], output, false):
 						quit(1)
 						return
@@ -455,6 +457,20 @@ func capture_map_angles(output: String, capture_name: String) -> void:
 		assert(root.get_texture().get_image().save_png(path) == OK)
 		scene._gui_input(rotate)
 	assert(scene._battlefield.environment_quarter_turns == initial)
+
+
+func assert_armor_body_grade(armor: Node3D, grade: float) -> void:
+	var checked := 0
+	for mesh: MeshInstance3D in armor.find_children("*", "MeshInstance3D", true, false):
+		for surface in mesh.mesh.get_surface_count():
+			var source := mesh.mesh.surface_get_material(surface) as BaseMaterial3D
+			if source == null or source.resource_name != "Material_0":
+				continue
+			var active := mesh.get_active_material(surface) as BaseMaterial3D
+			assert(is_equal_approx(active.albedo_color.g, source.albedo_color.g * grade))
+			assert(active.albedo_texture == source.albedo_texture)
+			checked += 1
+	assert(checked > 0)
 
 
 func verify_tracked_move(visual_id: String, output: String, turn_camera: bool) -> bool:

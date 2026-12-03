@@ -1339,3 +1339,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - DONE — Reprise Godot : essayer le GLB natif enregistré si le GLB de récupération échoue, et journaliser le repli 2.5D. Deux tests de reprise Godot réussis.
 
 - [ ] Ctrl+5 de bout en bout : vérifier le passage du menu à la mission après appui physique. La configuration VS Code, le smoke source et le rejeu Godot Full HD de Grid 7 sont vérifiés séparément.
+
+- [x] Atténuer les hautes lumières de Mantis et comparer à Aegis dans Convoy Crossing. Capture Full HD et régression Godot ciblée réussies.
