@@ -49,6 +49,7 @@ func run() -> void:
 	scene.enemy_units[0].sludge_aim = [marked_cell.x, marked_cell.y]
 	scene.enemy_units[0].sludge_cell = [origin.x, origin.y]
 	scene.turn_number = 3
+	scene.player_units[0].medical_utility_turn = 3
 	scene.objective_progress = 1
 	scene.pending_retreat_confirmation = spent_strike
 	scene.pending_end_turn_confirmation = not spent_strike
@@ -64,6 +65,10 @@ func run() -> void:
 	assert(FileAccess.file_exists(channel))
 	var snapshot: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(channel))
 	assert(Checkpoint.validate(snapshot, scene).is_empty())
+	assert(snapshot.state.player_units[0].medical_utility_turn == 3)
+	var invalid_medical := snapshot.duplicate(true)
+	invalid_medical.state.player_units[0].medical_utility_turn = 4
+	assert(Checkpoint.validate(invalid_medical, scene) == "Invalid medical utility turn")
 	var invalid_lock := snapshot.duplicate(true)
 	invalid_lock.state.enemy_units[0].precision_lock = [scene.player_units.size(), marked_cell.x, marked_cell.y]
 	assert(Checkpoint.validate(invalid_lock, scene) == "Invalid precision lock")
@@ -115,6 +120,7 @@ func run() -> void:
 	for field in ["sludge_aim", "sludge_cell"]:
 		assert(normalized.state.enemy_units[0][field] == snapshot.state.enemy_units[0][field])
 	assert(resumed.player_units[0].hp == snapshot.state.player_units[0].hp, "Loading must not release queued damage")
+	assert(resumed.player_units[0].medical_utility_turn == resumed.turn_number)
 	assert(resumed.heavy_strike_used == spent_strike)
 	if resumed.heavy_strike_available:
 		assert(("VTOL Heavy Strike" in resumed.player_units[0].available_actions) != spent_strike)
@@ -146,6 +152,11 @@ func run() -> void:
 		assert(resumed.overwatch_indices.is_empty(), "moving cancels restored Overwatch")
 	if side == "enemy":
 		resumed._resolve_enemy_turn()
+		# The restored enemy phase can wait for its queued impact presentation.
+		resumed.set_process(true)
+		var deadline := Time.get_ticks_msec() + 1500
+		while resumed.turn_side == "enemy" and Time.get_ticks_msec() < deadline:
+			await process_frame
 		assert(resumed.turn_number == 4 and resumed.turn_side == "player")
 		assert(resumed.overwatch_indices.is_empty(), "restored Overwatch expires after the enemy phase")
 	print("TACTICAL_CHECKPOINT_ROUNDTRIP_PASS ", side)

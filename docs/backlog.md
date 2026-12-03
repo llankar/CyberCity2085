@@ -1113,3 +1113,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Candidat Windows portable de décembre : contenu 3D actuel vérifié par SHA-256, chargements natifs et scénarios isolés avec le Godot embarqué.
 
 - [x] Isoler le coût de la capture Full HD des mesures du premier tour ennemi sur Factory Floor et Convoy Crossing.
+
+- [x] Borner le soin d’équipement à un usage par agent et par tour. Vérifié dans le combat Godot et à la reprise de partie.

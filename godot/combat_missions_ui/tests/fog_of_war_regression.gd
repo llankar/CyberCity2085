@@ -18,6 +18,7 @@ class RouteSink extends RefCounted:
 		points = route
 
 class ReactionToken extends RefCounted:
+	var visual_key := ""
 	var position := Vector2.ZERO
 	var aimed_at := Vector2.INF
 	var hit_feedback: Array[bool] = []
@@ -793,7 +794,11 @@ func run() -> void:
 		assert(patient.ap == 2 and item in mission.status_line)
 		patient.hp = 39
 		mission._apply_medical_utility(item)
+		assert(patient.hp == 39 and patient.ap == 2 and "already used" in mission.status_line)
+		mission.turn_number += 1
+		mission._apply_medical_utility(item)
 		assert(patient.hp == 40 and patient.ap == 1)
+		assert(patient.medical_utility_turn == mission.turn_number)
 		mission._apply_medical_utility(item)
 		assert(patient.ap == 1)
 		patient.hp = 20

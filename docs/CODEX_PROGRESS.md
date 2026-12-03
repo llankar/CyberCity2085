@@ -6415,3 +6415,11 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Quatre essais avec le Godot embarqué passent, trois phases de chaque côté, pour les armures de précision sur Factory Floor et les spécialistes PSI sur Convoy Crossing. Au premier tour mesuré, les pics avec capture atteignent respectivement 222,09 et 187,71 ms. Sans capture en phase, les maxima sont de 9,89 et 9,30 ms. Lecture GPU 3,77 à 6,58 ms et écriture PNG 173,81 à 208,94 ms.
 - Les premiers pics rapportés provenaient de l’instrumentation de ces deux scénarios. Le résultat ne mesure pas tous les chargements à froid ni les cartes denses. Aucun changement de rythme ou de règles n’a été nécessaire sur cette observation. Rapports : E:/CyberCity2085-3d-lab/outputs/dec03-portable/capture-attribution/final-*.
 - TODO : poursuivre l’équilibrage ciblé des capacités de soutien et la qualification artistique.
+
+### DONE — Limiter les soins d’équipement répétés au même tour
+
+- Sur le candidat Windows précédent, quatre clics Trauma Patch restauraient 48 PV en un tour pour 4 PA. Ce cumul pouvait absorber plusieurs attaques sans s’exposer à une nouvelle phase ennemie. Le test natif de référence reproduit le cas sur Corporate Server Floor.
+- Trauma Patch, Med Kit Pro et Nano-Repair Kit sont désormais utilisables une fois par agent et par tour. Le coût de 1 PA et les plafonds respectifs de 12, 16 et 18 PV restent en vigueur. L’infobulle indique le gain réel ou l’indisponibilité. First Aid et Psi Focus conservent leurs règles. Un ancien point de reprise sans marqueur médical reste compatible.
+- Godot 4.6.3 : le scénario native_medical_utility_reuse.gd passe la limite dans le tour, puis la réutilisation après une phase ennemie. La régression fog_of_war passe pour les trois kits. Les tests Python ciblés réussissent 6 tests et 11 sous-tests, dont quatre reprises natives avec le marqueur médical. Les fixtures ont été ajustées pour le champ visual_key et l’attente des impacts différés.
+- Fichiers : combat_mission_ui.gd, tactical_checkpoint.gd, equipment.py et les trois scénarios Godot ciblés. Preuves sur E:/CyberCity2085-3d-lab/outputs/medical-utility-balance.
+- TODO : poursuivre l’équilibrage ciblé et incorporer le changement dans le package final. Le candidat Windows précédent reste la référence avant correction.

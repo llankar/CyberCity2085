@@ -1681,6 +1681,10 @@ func _apply_medical_utility(action_name: String) -> void:
 	var active := _current_active_player()
 	if int(active.get("hp", 0)) <= 0 or action_name not in active.get("available_actions", []):
 		return
+	if int(active.get("medical_utility_turn", 0)) == turn_number:
+		status_line = "Medical utility already used this turn."
+		_sync_display()
+		return
 	var cost := _action_ap_cost(action_name)
 	var ap := int(active.get("ap", 0))
 	if ap < cost:
@@ -1695,6 +1699,7 @@ func _apply_medical_utility(action_name: String) -> void:
 		_sync_display()
 		return
 	_spend_player_ap(active, cost)
+	active["medical_utility_turn"] = turn_number
 	active["hp"] = mini(max_hp, old_hp + heal_amt)
 	player_units[active_player_index] = active
 	_visual_self_effect("heal")
@@ -3486,7 +3491,7 @@ func _configure_visual_hud() -> void:
 	for action: String in _ACTION_DEFS:
 		var definition: Dictionary = _ACTION_DEFS[action]
 		if definition["type"] == "HEAL":
-			_hud.action_tooltips[action] = "%d AP · Restore up to %d HP to this agent." % [
+			_hud.action_tooltips[action] = "%d AP · Restore up to %d HP to this agent. Once per turn." % [
 				_action_ap_cost(action), definition["heal"]]
 		elif definition["type"] in ["FIRE", "FIRE_AOE", "MELEE", "PSI"]:
 			var range_text := "%d tiles" % _action_range(action)
@@ -3595,6 +3600,18 @@ func _update_visual_context() -> void:
 		"%d AP · +%d defense, −%d extra points to enemy hit chance, −%d base damage per hit. Ends when you move or at your next turn." % [
 			_action_ap_cost("Defend"), GUARD_DEFENSE_BONUS, GUARD_HIT_PENALTY, GUARD_DAMAGE_REDUCTION,
 		]
+	for action: String in active.get("available_actions", []):
+		if _action_type(action) != "HEAL":
+			continue
+		var missing_hp := maxi(0, int(active.get("max_hp", 0)) - int(active.get("hp", 0)))
+		if int(active.get("medical_utility_turn", 0)) == turn_number:
+			_hud.action_tooltips[action] = "Medical utility already used this turn."
+		elif missing_hp == 0:
+			_hud.action_tooltips[action] = "Already at full HP. No AP spent."
+		else:
+			var heal_amount := mini(missing_hp, int(_ACTION_DEFS[action]["heal"]))
+			_hud.action_tooltips[action] = "%d AP. Restore %d HP to this agent. Once per turn." % [
+				_action_ap_cost(action), heal_amount]
 	if "Psi Focus" in active.get("available_actions", []):
 		var affected := _psi_focus_relief()
 		var stress := 0

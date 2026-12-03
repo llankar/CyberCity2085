@@ -86,6 +86,9 @@ static func validate(snapshot: Dictionary, scene: Node) -> String:
 					if not patient is String or not row.rescued_allies[patient] is bool:
 						return "Invalid tactical rescue history"
 			if row.has("patrol_sector") and not _integer(row.patrol_sector, 0, 3): return "Invalid patrol sector"
+			if row.has("medical_utility_turn") and (group != "player_units" \
+					or not _integer(row.medical_utility_turn, 1, int(state.turn_number))):
+				return "Invalid medical utility turn"
 			for key in ["stress", "defense", "initiative", "aim", "melee_power", "damage_dealt", "damage_taken", "kills", "actions_used", "ally_hp_restored", "objective_contribution"]:
 				if row.has(key) and not _integer(row[key], 0, 1000000): return "Invalid unit statistic"
 			if row.has("size_scale") and (not (row.size_scale is int or row.size_scale is float) or not is_finite(float(row.size_scale)) or row.size_scale < 0.1 or row.size_scale > 50): return "Invalid unit scale"
