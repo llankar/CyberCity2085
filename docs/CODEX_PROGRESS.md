@@ -6796,3 +6796,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - L’albédo éclaircit les tons charbon du manteau et les décale vers le gris bleu. Le passepoil doré et les ombres les plus profondes sont conservés. Le résultat a été retenu après quatre captures natives Full HD avant/après sur Convoy Crossing et Server Room. Le modèle chargé correspond à l’identifiant exact dans les quatre essais.
 - Quatorze tests passent. Le modèle promu conserve maillage, UV, rig et clips. L’original, les empreintes, les journaux et la comparaison sont sur E:/CyberCity2085-3d-lab/outputs/longcoat-gunner-textile.
 - TODO : regrouper les textures des deux agents dans le prochain portable. Comparer les retouches en mouvement au zoom normal.
+
+### DONE — Longcoat Gunner et Drone Handler en mouvement natif
+
+- Sur le même GLB de Factory Floor, les deux agents ont chacun parcouru le même virage de deux cases avec leur modèle exact, en dépensant 2 PA. Quatre essais Godot Full HD passent, avec textures d’origine et textures promues. Le contrôle exige désormais le clip Walk pour les agents suivis et vérifie l’identité du modèle attaché.
+- Les quatre captures de marche et leurs vues après rotation sont dans E:/CyberCity2085-3d-lab/outputs/two-agent-textile-movement. La comparaison montre des tons plus froids pendant la marche, avec passepoil doré et casque cyan visibles. Elle couvre une pose intermédiaire par essai et conserve le cadrage tactique.
+- TODO : intégrer les deux textures au prochain portable et reprendre les cas encore ouverts de lisibilité et d’équilibre.

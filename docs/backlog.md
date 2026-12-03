@@ -1191,3 +1191,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Améliorer le contraste de la tenue de Drone Handler sur le terrain de ferraille et comparer sur sol urbain.
 
 - [x] Retoucher le manteau de Longcoat Gunner et comparer le modèle exact sur gravats et sol urbain.
+
+- [x] Vérifier la lisibilité des deux textures d’agents pendant un déplacement natif de deux cases.

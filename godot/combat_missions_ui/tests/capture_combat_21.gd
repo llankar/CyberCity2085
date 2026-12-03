@@ -428,6 +428,7 @@ func verify_tracked_move(visual_id: String, output: String, turn_camera: bool) -
 	var model: Node3D = board._actor_models[key].model
 	var unit: Dictionary = scene.player_units[index]
 	assert(unit.visual_asset == visual_id and not token.model_body_visible)
+	assert(model.get_meta("catalogue_model_key", "") == "individual/" + visual_id)
 	var origin := model.position
 	var before_ap := int(unit.ap)
 	var route: Array[Vector2i] = []
@@ -455,16 +456,18 @@ func verify_tracked_move(visual_id: String, output: String, turn_camera: bool) -
 	var observed_airframe_move := false
 	var uses_wheels := model.has_meta("wheel_radius")
 	var observed_wheel_move := false
-	var observed_armor_walk := false
+	var observed_walk := false
 	var is_armor := visual_id in ["power_armor", "power_armor_aegis"]
+	var needs_walk := is_armor or visual_id.begins_with("agent_")
 	var captured_movement := false
 	for frame in range(240):
 		await RenderingServer.frame_post_draw
 		if token.is_moving() and model.position.distance_to(origin) > 0.01:
 			observed_interpolation = true
-			if is_armor:
+			if needs_walk:
 				var player := model.get_meta("animation_player") as AnimationPlayer
-				observed_armor_walk = observed_armor_walk or player.current_animation == "Walk"
+				observed_walk = observed_walk or player.current_animation == "Walk"
+			if is_armor:
 				assert(token._health_bar_rect(false).end.y < token.native_health_top)
 			if model.has_meta("vehicle_bounds"):
 				var bounds: AABB = model.get_meta("vehicle_bounds")
@@ -503,7 +506,7 @@ func verify_tracked_move(visual_id: String, output: String, turn_camera: bool) -
 	assert(observed_interpolation and captured_movement and not token.is_moving())
 	assert(airframe == null or observed_airframe_move)
 	assert(not uses_wheels or observed_wheel_move)
-	assert(not is_armor or observed_armor_walk)
+	assert(not needs_walk or observed_walk)
 	var expected := Vector3(route[-1].x + 0.5 - board.GRID_COLS * 0.5, 0.0,
 		route[-1].y + 0.5 - board.GRID_ROWS * 0.5)
 	assert(model.position.distance_to(expected) < 0.001)
