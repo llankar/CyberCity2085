@@ -2963,3 +2963,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-REGIONAL-HANDOFF-PERF — Onze handoffs, dix cartes, 37 ennemis natifs et mesures Full HD.
 - [x] GODOT-STORY-HANDOFF — Quinze cartes scénarisées chargées ; dix replis génériques remplacés par des châssis de la bonne famille.
 - [x] 3D-CORPORATE-ROBOT-SNIPERS — Deux châssis distincts, quatre apparitions exactes en mission.
+- [x] GODOT-CORPORATE-SNIPER-FEEDBACK — Tirs depuis les canons, impacts et sons vérifiés en phase ennemie.

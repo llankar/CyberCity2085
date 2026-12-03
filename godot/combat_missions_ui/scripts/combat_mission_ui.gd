@@ -2752,6 +2752,9 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 	var ekey := "e%d" % enemy_index
 	var pkey := "p%d" % target_index
 	var visual_asset := str(enemy.get("visual_asset", ""))
+	var firing_token = _unit_tokens.get(ekey)
+	if visual_asset.is_empty() and is_instance_valid(firing_token):
+		visual_asset = firing_token.visual_key
 	var fire_effect := str(VisualFX.ACTOR_FIRE_EFFECTS.get(visual_asset, "")) if attack_type == "FIRE" else ""
 	var enemy_audio := "psi" if is_psi else ("fire_sniper" if subtype == "sniper" else ("fire_pistol" if subtype == "grunt" else "fire"))
 	if melee:
@@ -3784,7 +3787,10 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 	elif action_name == "Fire Spray": kind = "flame"
 	elif action_name == "Precision Shot": kind = "precision"
 	elif action_type == "FIRE" and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
-		kind = VisualFX.ACTOR_FIRE_EFFECTS.get(str(attacker.unit_data.get("visual_asset", "")), kind)
+		var visual_asset := str(attacker.unit_data.get("visual_asset", ""))
+		if visual_asset.is_empty():
+			visual_asset = attacker.visual_key
+		kind = VisualFX.ACTOR_FIRE_EFFECTS.get(visual_asset, kind)
 	var a: Vector2 = attacker.position-Vector2(0,attacker._sh*0.55)
 	var b: Vector2 = toward-Vector2(0,target._sh*0.5)
 	if visual_mode and aim_point == Vector2.INF and action_type in ["FIRE", "PSI"] \

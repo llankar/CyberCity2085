@@ -11,7 +11,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers"]),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args
 	var catalogue := args[0]
@@ -88,12 +88,14 @@ func run() -> void:
 		return
 	var enemies: Array[Dictionary] = []
 	var robot_weapons := "--robot-weapons" in args
+	var corporate_snipers := "--corporate-snipers" in args
+	var sniper_themes := ["corp_37_robot", "corp_samurai_robot"]
 	var actors := ACTORS if not robot_weapons else {
 		"heavy": "enemy_giant_robot_03_missile_artillery",
 		"sniper": "enemy_giant_robot_05_railgun_sniper",
 	}
 	var roles := actors.keys()
-	var enemy_count := 9 if dense else roles.size()
+	var enemy_count := 2 if corporate_snipers else 9 if dense else roles.size()
 	var max_distance := 9 if dense else 4
 	for cell: Vector2i in board.reachable_cells(origin, max_distance + 2):
 		var distance := absi(cell.x - origin.x) + absi(cell.y - origin.y)
@@ -101,12 +103,19 @@ func run() -> void:
 			continue
 		var role: String = roles[enemies.size() % roles.size()]
 		var unit: Dictionary = scene.enemy_units[0].duplicate(true)
-		unit.merge({"position": cell, "enemy_subtype": role, "enemy_theme": "", "visual_asset": actors[role]}, true)
+		if corporate_snipers:
+			unit.merge({"position": cell, "enemy_subtype": "sniper", "enemy_theme": sniper_themes[enemies.size()], "visual_asset": ""}, true)
+		else:
+			unit.merge({"position": cell, "enemy_subtype": role, "enemy_theme": "", "visual_asset": actors[role]}, true)
 		enemies.append(unit)
 		if enemies.size() == enemy_count:
 			break
 	assert(enemies.size() == enemy_count)
 	scene.enemy_units.assign(enemies)
+	if corporate_snipers:
+		# A regular mission preloads one faction; this fixture stages two.
+		for theme in sniper_themes:
+			scene.unit_textures["enemy_%s_sniper" % theme] = scene.unit_textures.enemy_sniper
 	scene._spawn_all_tokens()
 	scene._update_player_visibility()
 	scene._sync_display()
@@ -117,8 +126,13 @@ func run() -> void:
 		for agent: Dictionary in squad:
 			assert(board._actor_scenes.get("individual/" + str(agent.visual_asset)) != null)
 		assert(board._actor_scenes.get("individual/robot_support") != null)
-	for index in roles.size():
-		assert(board._actor_scenes.get("individual/" + actors[roles[index]]) != null)
+	if corporate_snipers:
+		for index in sniper_themes.size():
+			var model: Node3D = board._actor_models["e%d" % index].model
+			assert(model.get_meta("catalogue_model_key") == "individual/enemy_%s_sniper" % sniper_themes[index])
+	else:
+		for index in roles.size():
+			assert(board._actor_scenes.get("individual/" + actors[roles[index]]) != null)
 	var drone: Node3D = board._actor_models.p0.model
 	var recipient = scene._unit_tokens.p0
 	assert(board._actor_scenes.get("individual/robot_support") != null)
@@ -138,7 +152,7 @@ func run() -> void:
 	var native_viewport_rid := native_viewport.get_viewport_rid()
 	var audio_events: Array[String] = []
 	var audio_listener := func(event: String): audio_events.append(event)
-	if robot_weapons:
+	if robot_weapons or corporate_snipers:
 		scene.get_node("/root/CombatSignals").audio_event.connect(audio_listener)
 	for sample in 3:
 		audio_events.clear()
@@ -196,6 +210,17 @@ func run() -> void:
 						robot_effects[effect.kind] = true
 						if sample == 0:
 							assert(root.get_texture().get_image().save_png(output.path_join(effect.kind + "-shot.png")) == OK)
+			if corporate_snipers:
+				for effect: Dictionary in scene._visual_fx.effects:
+					if effect.kind not in ["rail", "precision"] or robot_effects.has(effect.kind):
+						continue
+					var key := "e0" if effect.kind == "rail" else "e1"
+					var muzzle: Vector2 = board.weapon_muzzle_position(key, scene._unit_tokens)
+					assert(muzzle.is_finite() and muzzle.is_equal_approx(effect.from))
+					assert(effect.to.is_equal_approx(board.actor_body_center("p0")))
+					robot_effects[effect.kind] = true
+					if sample == 0:
+						assert(root.get_texture().get_image().save_png(output.path_join(effect.kind + "-shot.png")) == OK)
 			if recipient.pending_impact_damage > 0:
 				var tactical_hp := int(scene.player_units[0].hp)
 				var displayed_hp: int = scene._hud._displayed_player_hp(0)
@@ -219,6 +244,9 @@ func run() -> void:
 				str(audio_events))
 			assert("fire" not in audio_events and "fire_sniper" not in audio_events, str(audio_events))
 			assert(audio_events.count("hit_metal") == 2 and "hit_organic" not in audio_events, str(audio_events))
+		if corporate_snipers:
+			assert(robot_effects.has("rail") and robot_effects.has("precision"), str(robot_effects))
+			assert(audio_events.count("fire_laser") == 1 and audio_events.count("fire_sniper") == 1, str(audio_events))
 		frames.sort()
 		print("PHASE ", sample, " duration_ms=", (last-start)/1000.0,
 			" dispatch_ms=", (dispatch-start)/1000.0,

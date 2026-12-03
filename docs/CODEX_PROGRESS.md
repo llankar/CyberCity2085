@@ -6143,3 +6143,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Fichiers : finish_playable_heavy_armor.py (profils corp-rail et samurai-rail), portable_catalogue.py, visual_battlefield.gd et test_actor_catalogue_textures.py. Les GLB et l’index sont sur E:.
 - Godot 4.6.3 Compatibility, Full HD : quatre apparitions utilisent l’identifiant exact dans les missions Drone, Archive, Two Voices et Expose. Les deux modèles se déplacent de deux cases pour 2 PA sur Convoy Crossing dans un scénario isolé. Trois tests Python passent. Preuves sur E:/CyberCity2085-3d-lab/outputs/story-robot-snipers.
 - TODO : vérifier les tirs en phase ennemie, puis différencier les spécialistes PSI et les snipers en armure motorisée.
+
+### DONE — Tirs des snipers robotiques pendant la phase ennemie
+
+- Lorsque la mission fournit un thème et un rôle, les effets de tir utilisent aussi la clé visuelle résolue du token. Le sniper Corpo 37 produit une traînée de rail et le Samurai un tir de précision. Les deux partent de leur repère de canon et touchent le centre du modèle cible.
+- Fichiers : combat_mission_ui.gd, combat_visual_fx.gd et native_enemy_phase_pacing.gd. Godot 4.6.3, Compatibility, Full HD : trois phases sur Convoy Crossing, deux tireurs contre le Phantom. Ancrages, sons, impacts et affichage des PV contrôlés. Le scénario des robots lourds et le test d’équilibrage passent aussi.
+- Les deux phases sans capture pendant la mesure durent environ 0,90 s, avec un p95 de 2,20 à 2,26 ms. La passe avec enregistrement des PNG pendant les actions présente un pic de 196 ms et est conservée à part dans le journal. Preuves sur E:/CyberCity2085-3d-lab/outputs/story-robot-snipers/phase.
+- TODO : spécialistes PSI et snipers en armure motorisée, puis phases ennemies sur d’autres cartes coûteuses.
