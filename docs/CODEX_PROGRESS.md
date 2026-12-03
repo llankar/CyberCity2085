@@ -6840,3 +6840,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Sur le même GLB de Factory Floor, le camion antiaérien et le semi-chenillé ont parcouru un virage de deux cases et dépensé 2 PA. Quatre essais avant/après puis deux relances avec assertions renforcées passent dans Godot. Le contrôle exige les roues du camion, les chenilles du semi-chenillé et la progression de leurs phases de déplacement.
 - Captures Full HD, positions de fin et journaux sur E:/CyberCity2085-3d-lab/outputs/ground-vehicle-material-movement. Les vues pendant le trajet montrent les coques retouchées. Les unités sont pilotées depuis les emplacements du scénario de test.
 - TODO : regrouper le rotor et les deux coques dans le prochain portable.
+
+### DONE — Portable 6de5d554 avec les trois véhicules retouchés
+
+- Dossier autonome sur E:/CyberCity2085-builds/cybercity-build-672da4fcb3d7432787f2fdb29e5bf49e/dist/CyberCity2085. Les deux tests de démarrage passent, dont un avec PATH Windows réduit et profil vierge. La sauvegarde d’essai est relue. Les empreintes vérifiées identifient les trois seuls GLB modifiés depuis 0dc962d5.
+- Godot embarqué importe 250/250 modèles individuels, dont 230 animés, et retrouve 291 associations d’actions alliées et 780 ennemies ainsi que les 60 véhicules. Le scénario Full HD sur Convoy Crossing charge les trois véhicules exacts, vérifie la rotation du drone et confirme la sélection native. 127 tests Python ciblés passent.
+- Les index du portable relient les 250 modèles et les 122 cartes à des vues correspondant aux empreintes livrées. Les 122 ressources de carte sont identiques à celles du portable précédent, et leurs cadrages proviennent des essais antérieurs. TODO : poursuivre les points artistiques ouverts et les situations de combat restantes. Aucun test de campagne.

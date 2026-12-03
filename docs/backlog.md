@@ -1204,3 +1204,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Reprendre le contraste du camion antiaérien et du semi-chenillé de commandement sur deux terrains.
 
 - [x] Vérifier les roues et les chenilles des deux véhicules retouchés pendant un virage natif.
+
+- [x] Intégrer le rotor et les deux coques retouchés au portable et vérifier les modèles exacts dans Godot.
