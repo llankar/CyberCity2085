@@ -1366,3 +1366,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] Distinguer visuellement Bastion de l’Assault Mech et Sentinel du Twin Cannon. Les deux paires partagent actuellement tous leurs flux de positions et d’indices. Vérifier ensuite les corps partagés des snipers corporatistes et d’Aegis.
 
 - [x] Donner une géométrie propre à Bastion et Sentinel. Comparatifs natifs côte à côte, quatre attaques et deux tests de géométrie réussis.
+
+- [x] Donner aux snipers Corp 37 et Corp Samurai des profils distincts des élites. Comparatifs Godot, deux tests de géométrie et trois phases ennemies vérifiés.

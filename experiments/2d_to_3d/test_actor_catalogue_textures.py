@@ -36,6 +36,27 @@ def test_recruit_reshape_changes_upper_geometry_without_moving_ground_contact(ch
         assert primitive["attributes"][key] == original_attributes[key]
 
 
+@pytest.mark.parametrize("faction", ["corp_37", "corp_samurai"])
+def test_corporate_sniper_refit_targets_the_body_and_keeps_weapon_geometry(faction):
+    from glb_document import Glb
+    from portable_catalogue import LAB
+    from refit_corporate_sniper_armor import body_primitive, refit
+
+    source = LAB / "current-catalogue/actors_3d/individual" / f"enemy_{faction}_sniper.glb"
+    if not source.is_file():
+        pytest.skip("Corporate sniper model is unavailable")
+    actor = Glb(source)
+    body = body_primitive(actor)
+    assert actor.doc["accessors"][body["attributes"]["POSITION"]]["count"] > 50000
+    other_meshes = [primitive for mesh in actor.doc["meshes"] for primitive in mesh["primitives"]
+                    if primitive is not body]
+    original_attributes = [primitive["attributes"].copy() for primitive in other_meshes]
+    position = actor.values(body["attributes"]["POSITION"])
+    refit(actor, faction)
+    assert actor.values(body["attributes"]["POSITION"]) != position
+    assert [primitive["attributes"] for primitive in other_meshes] == original_attributes
+
+
 def test_coverage_distinguishes_local_models_from_exact_production_exports():
     from portable_catalogue import LAB, actor_coverage, portable_actor_exports
 

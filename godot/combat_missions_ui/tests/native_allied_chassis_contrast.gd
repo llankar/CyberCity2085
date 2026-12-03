@@ -25,25 +25,33 @@ const FACTION_SNIPERS := [
 	["agent_diverse_11_rail_sniper", "enemy_corp_37_sniper"],
 	["agent_diverse_16_heavy_breacher", "enemy_corp_samurai_sniper"],
 ]
+const FACTION_SNIPER_ELITES := [
+	["enemy_corp_37_elite", "enemy_corp_37_sniper"],
+	["enemy_corp_samurai_elite", "enemy_corp_samurai_sniper"],
+]
 
 func _initialize() -> void:
 	run.call_deferred()
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 3 or (args.size() == 4 and args[3] in ["--recruits", "--snipers", "--legacy-specialists", "--faction-psi", "--faction-snipers"]),
+	assert(args.size() == 3 or (args.size() == 4 and args[3] in ["--recruits", "--snipers", "--legacy-specialists", "--faction-psi", "--faction-snipers", "--faction-sniper-elites"]),
 		"Expected map GLB, actor root, evidence directory and optional scenario")
 	var legacy := "--legacy-specialists" in args
 	var faction_psi := "--faction-psi" in args
-	var faction_snipers := "--faction-snipers" in args
+	var elite_pair := "--faction-sniper-elites" in args
+	var faction_snipers := "--faction-snipers" in args or elite_pair
 	var scenario := args[3] if args.size() == 4 else ""
 	var pairs: Array = {"--legacy-specialists": LEGACY_SPECIALISTS, "--snipers": SNIPERS,
 		"--faction-psi": FACTION_PSI, "--faction-snipers": FACTION_SNIPERS, "--recruits": RECRUITS}.get(scenario, CHASSIS)
+	if elite_pair:
+		pairs = FACTION_SNIPER_ELITES
 	var robot_pair := pairs == CHASSIS or pairs == RECRUITS
 	var enemy_themes: Array = {"--legacy-specialists": ["raider", "corp_37"],
 		"--snipers": ["corp_37_power_armor", "corp_samurai_power_armor"],
 		"--faction-psi": ["corp_37", "corp_samurai"],
-		"--faction-snipers": ["corp_37", "corp_samurai"]}.get(scenario, [])
+		"--faction-snipers": ["corp_37", "corp_samurai"],
+		"--faction-sniper-elites": ["corp_37", "corp_samurai"]}.get(scenario, [])
 	var output := args[2]
 	root.size = Vector2i(1920, 1080)
 	var fixture := output.path_join("handoff.json")
@@ -55,8 +63,8 @@ func run() -> void:
 			"environment": "wasteland", "model_3d": args[0]},
 		"mission": {"title": "Convoy Crossing", "starting_enemy_count": 2},
 		"squad": [
-			{"name": "Rail Sniper", "role": "sniper", "visual_asset": SNIPERS[0][0]},
-			{"name": "Heavy Breacher", "role": "samurai", "visual_asset": SNIPERS[1][0]},
+			{"name": "Corp 37 Elite" if elite_pair else "Rail Sniper", "role": "sniper", "visual_asset": pairs[0][0]},
+			{"name": "Samurai Elite" if elite_pair else "Heavy Breacher", "role": "samurai", "visual_asset": pairs[1][0]},
 		] if not robot_pair else [],
 		"support_assets": [
 			{"id": "robot_a", "name": "Bastion" if pairs == RECRUITS else "K-9 Breacher", "asset_type": "combat_robot",

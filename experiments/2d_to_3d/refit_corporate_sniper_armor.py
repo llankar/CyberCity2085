@@ -10,8 +10,15 @@ from glb_document import Glb
 from reshape_allied_chassis import smooth_between
 
 
+def body_primitive(actor):
+    primitives = (primitive for mesh in actor.doc["meshes"] for primitive in mesh["primitives"]
+                  if "JOINTS_0" in primitive["attributes"])
+    return max(primitives, key=lambda primitive:
+               actor.doc["accessors"][primitive["attributes"]["POSITION"]]["count"])
+
+
 def refit(actor, faction):
-    attributes = actor.doc["meshes"][0]["primitives"][0]["attributes"]
+    attributes = body_primitive(actor)["attributes"]
     position = np.frombuffer(actor.values(attributes["POSITION"]), "<f4").reshape(-1, 3).copy()
     normal = np.frombuffer(actor.values(attributes["NORMAL"]), "<f4").reshape(-1, 3).copy()
     joint_names = [actor.doc["nodes"][index]["name"] for index in actor.doc["skins"][0]["joints"]]
@@ -44,7 +51,7 @@ def refit(actor, faction):
 
 
 def finish_plates(actor, faction):
-    primitive = actor.doc["meshes"][0]["primitives"][0]
+    primitive = body_primitive(actor)
     attributes = primitive["attributes"]
     positions = np.frombuffer(actor.values(attributes["POSITION"]), "<f4").reshape(-1, 3)
     uv = np.frombuffer(actor.values(attributes["TEXCOORD_0"]), "<f4").reshape(-1, 2)
@@ -83,8 +90,10 @@ if __name__ == "__main__":
     parser.add_argument("faction", choices=("corp_37", "corp_samurai"))
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--geometry-only", action="store_true")
     args = parser.parse_args()
     actor = Glb(args.source)
     refit(actor, args.faction)
-    finish_plates(actor, args.faction)
+    if not args.geometry_only:
+        finish_plates(actor, args.faction)
     actor.save(args.output)
