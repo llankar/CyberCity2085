@@ -717,6 +717,48 @@ func verify_first_aid_target(scene, origin: Vector2i, occupied: Array, output: S
 			break
 	assert(saw_stress and scene.turn_number == turn + 1 and distant.stress == 89 and distant.ap == 2)
 	print("NATIVE_PSI_FOCUS_RENEWED_PRESSURE_PASS")
+	# Three agents are near the break point, with different available turn budgets.
+	var expected_recovery := 0
+	for index in [0, 1, 3]:
+		var ally: Dictionary = scene.player_units[index]
+		ally.stress = 92
+		ally.ap = 2
+		ally.base_ap = 3 if index == 1 else 4
+		expected_recovery += int(ally.base_ap) - 2
+	scene._on_unit_clicked(2, false)
+	var before_ap: int = oracle.ap
+	var tooltip: String = scene._hud._action_btns["Psi Focus"].tooltip_text
+	assert("Squad AP next turn: +%d" % expected_recovery in tooltip)
+	for index in [0, 1, 3]:
+		var ally: Dictionary = scene.player_units[index]
+		assert("%s +%d" % [ally.name, int(ally.base_ap) - 2] in tooltip)
+	scene._on_action_pressed("Psi Focus")
+	assert(oracle.ap == before_ap - 1)
+	for index in [0, 1, 3]:
+		var ally: Dictionary = scene.player_units[index]
+		assert(ally.stress == 67 and ally.ap == 2 and scene._player_turn_ap(ally) == ally.base_ap)
+	await create_timer(.20).timeout
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(output.path_join("psi-group-forecast.png")) == OK)
+	roll_seed = 0
+	while true:
+		seed(roll_seed)
+		if randf() > 0.95:
+			break
+		roll_seed += 1
+	seed(roll_seed)
+	turn = scene.turn_number
+	scene._end_player_turn()
+	for frame in range(240):
+		await RenderingServer.frame_post_draw
+		if scene.turn_number > turn:
+			break
+	assert(scene.turn_number == turn + 1)
+	for index in [0, 1, 3]:
+		var ally: Dictionary = scene.player_units[index]
+		assert(ally.stress == 67 and ally.ap == ally.base_ap)
+	print("NATIVE_PSI_FOCUS_GROUP_FORECAST_PASS +", expected_recovery)
+
 
 
 func verify_longshot(scene, occupied: Array, output: String) -> void:

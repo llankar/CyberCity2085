@@ -6423,3 +6423,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Godot 4.6.3 : le scénario native_medical_utility_reuse.gd passe la limite dans le tour, puis la réutilisation après une phase ennemie. La régression fog_of_war passe pour les trois kits. Les tests Python ciblés réussissent 6 tests et 11 sous-tests, dont quatre reprises natives avec le marqueur médical. Les fixtures ont été ajustées pour le champ visual_key et l’attente des impacts différés.
 - Fichiers : combat_mission_ui.gd, tactical_checkpoint.gd, equipment.py et les trois scénarios Godot ciblés. Preuves sur E:/CyberCity2085-3d-lab/outputs/medical-utility-balance.
 - TODO : poursuivre l’équilibrage ciblé et incorporer le changement dans le package final. Le candidat Windows précédent reste la référence avant correction.
+
+### DONE — Prévision de récupération des PA par agent avec Psi Focus
+
+- Le calcul de récupération alimente l’infobulle et le résultat du soutien. L’infobulle détaille les agents qui franchissent le seuil, leurs gains individuels et le total conditionnel au tour suivant. Le coût de 1 PA et le retrait de 25 stress par allié restent inchangés.
+- Convoy Crossing, Godot 4.6.3 : trois alliés à 92 de stress et 2 PA passent à 67. L’infobulle prévoit +2, +1 et +2 selon les budgets individuels. Le lancer coûte 1 PA à Oracle, les autres PA restent stables jusqu’à la phase suivante, puis le total prévu de +5 est observé après une attaque ennemie manquée. Le scénario de pression renouvelée passe également et montre la perte du gain si l’ennemi touche.
+- First Aid, Psi Focus et Defend passent la régression visuelle headless. Fichiers : combat_mission_ui.gd et native_enemy_phase_pacing.gd. Rapports et capture : E:/CyberCity2085-3d-lab/outputs/psi-focus-group-forecast.
+- TODO : poursuivre la revue artistique et les arbitrages tactiques avant la livraison Windows finale.

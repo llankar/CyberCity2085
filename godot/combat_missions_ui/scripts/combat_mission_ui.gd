@@ -1588,7 +1588,8 @@ func _apply_psi_focus() -> void:
 		_sync_display()
 		return
 	var relieved := 0
-	var recovered_ap := _psi_focus_ap_recovery(affected)
+	var recovered_ap: int = _psi_focus_ap_recovery(affected).values().reduce(
+		func(total: int, amount: int) -> int: return total + amount, 0)
 	for index: int in affected:
 		player_units[index]["stress"] -= affected[index]
 		relieved += int(affected[index])
@@ -1616,11 +1617,14 @@ func _psi_focus_relief() -> Dictionary:
 			affected[index] = reduction
 	return affected
 
-func _psi_focus_ap_recovery(affected: Dictionary) -> int:
-	var recovered := 0
+func _psi_focus_ap_recovery(affected: Dictionary) -> Dictionary:
+	var recovered := {}
 	for index: int in affected:
 		var ally := player_units[index]
-		recovered += _player_turn_ap(ally, int(ally.get("stress", 0)) - int(affected[index])) - _player_turn_ap(ally)
+		var current := _player_turn_ap(ally)
+		var projected := _player_turn_ap(ally, int(ally.get("stress", 0)) - int(affected[index]))
+		if projected > current:
+			recovered[index] = projected - current
 	return recovered
 
 func _apply_first_aid(target_index: int) -> void:
@@ -3617,12 +3621,19 @@ func _update_visual_context() -> void:
 		var stress := 0
 		for index: int in affected:
 			stress += int(affected[index])
-		var recovered_ap := _psi_focus_ap_recovery(affected)
+		var ap_recovery := _psi_focus_ap_recovery(affected)
 		_hud.action_tooltips["Psi Focus"] = "%d AP · Relieve %d total stress · Recipients anywhere on the map: %d." % [
 			_action_ap_cost("Psi Focus"), stress, affected.size()
 		] if not affected.is_empty() else "No active allies need stress relief. No AP spent."
-		if recovered_ap > 0:
-			_hud.action_tooltips["Psi Focus"] += "\nSquad AP next turn: +%d if stress stays at this level." % recovered_ap
+		if not ap_recovery.is_empty():
+			var recovered_ap := 0
+			var recipients := PackedStringArray()
+			for index: int in ap_recovery:
+				var amount := int(ap_recovery[index])
+				recovered_ap += amount
+				recipients.append("%s +%d" % [player_units[index].get("name", "Agent"), amount])
+			_hud.action_tooltips["Psi Focus"] += "\nSquad AP next turn: +%d if stress stays at this level.\n%s" % [
+				recovered_ap, ", ".join(recipients)]
 	if "suppressed" in active.get("status_effects", []):
 		_hud.action_tooltips["Move"] += " Suppressed: movement range reduced by up to 2 tiles until this turn ends."
 	_hud.precision_targets.clear()
