@@ -508,7 +508,8 @@ def test_civic_kiosk_exports_controls_under_the_occlusion_group():
         pytest.skip("Run the civic Blender batch on E: first")
     with path.open("rb") as glb:
         _, _, _, size, _ = struct.unpack("<4sIII4s", glb.read(20))
-        nodes = json.loads(glb.read(size))["nodes"]
+        data = json.loads(glb.read(size))
+        nodes = data["nodes"]
     kiosk = next(node for node in nodes if node["name"] == "Occludable_northwest_kiosk")
     parts = {nodes[index]["name"] for index in kiosk["children"]}
     assert {f"northwest_kiosk {part}" for part in ("screen", "screen bezel", "hood", "control shelf")} <= parts
@@ -520,6 +521,13 @@ def test_civic_kiosk_exports_controls_under_the_occlusion_group():
     landmark = [nodes[index]["name"] for index in roots["Occludable_monument_planter"]["children"]]
     assert "Civic monument beacon" in landmark
     assert any(" foliage" in part for part in landmark)
+    crowns = [node for node in nodes if " foliage" in node["name"] and "mesh" in node]
+    assert crowns
+    for crown in crowns:
+        primitives = data["meshes"][crown["mesh"]]["primitives"]
+        assert {data["materials"][part["material"]]["name"] for part in primitives} == {
+            "Hardy street shrubs", "New shrub growth",
+        }
 
 
 @pytest.mark.parametrize(("name", "identifier"), [

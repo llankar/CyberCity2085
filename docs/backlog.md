@@ -1077,3 +1077,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-SUBWAY-BATCH Regrouper les murs de Subway Platform et préserver les voies et l’occultation dans l’export actif.
 
 - [x] 3D-TRAIN-TUNNEL-BATCH Regrouper les maillages statiques et vérifier les ouvertures et l’occultation en combat.
+
+- [x] 3D-CIVIC-CENTER-FOLIAGE Remplacer les couronnes facettées des jardinières de Civic Center après inspection en combat.

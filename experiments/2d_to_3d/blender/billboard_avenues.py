@@ -532,6 +532,32 @@ def build_civic_roof_coping(identifier, group, points, height, material, roof, g
     coping.parent = group
 
 
+def build_civic_shrub(parent, identifier, center, radii, foliage, leaf_tips):
+    vertices, faces = [], []
+    for leaf in range(52):
+        azimuth = leaf * 2.39996323
+        vertical = -0.75 + 1.65 * (leaf + 0.5) / 52
+        spread = math.sqrt(1 - vertical * vertical)
+        direction = Vector((spread * math.cos(azimuth), spread * math.sin(azimuth), vertical))
+        tip = direction * (0.77 + 0.20 * ((leaf * 13) % 17) / 16)
+        along = Vector((direction.x, direction.y, 0.33)).normalized() * 0.17
+        across = Vector((-along.y, along.x, 0)) * 0.58
+        base = len(vertices)
+        for offset in (-along, across, along, -across):
+            point = tip + offset
+            vertices.append(tuple(center[i] + radii[i] * max(-1, min(1, point[i])) for i in range(3)))
+        faces.append((base, base + 3, base + 2, base + 1))
+    mesh = bpy.data.meshes.new(identifier + " layered foliage")
+    mesh.from_pydata(vertices, [], faces)
+    mesh.materials.append(foliage)
+    mesh.materials.append(leaf_tips)
+    for face in mesh.polygons:
+        face.material_index = int(face.index % 5 == 0)
+    shrub = bpy.data.objects.new(identifier + " foliage", mesh)
+    bpy.context.collection.objects.link(shrub)
+    shrub.parent = parent
+
+
 def build(name):
     reset_library_cache()
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -805,6 +831,10 @@ def build(name):
                     for index, point in enumerate(cluster):
                         if identifier == "statue_planter" and (point-monument_center).length < 1.10:
                             continue
+                        if name == "city_district_civic_center":
+                            build_civic_shrub(group, identifier, (point.x, point.y, z),
+                                              (radius, radius*(.82+index*.09), radius*.76), foliage, leaf_tips)
+                            continue
                         bpy.ops.mesh.primitive_ico_sphere_add(
                             subdivisions=2, radius=1, location=(point.x,point.y,z)
                         )
@@ -1014,6 +1044,13 @@ def build(name):
             continue
         if "tree" in identifier:
             box(identifier+" pot", (x,y,.16), (w*.43,d*.43,.16), frame).parent = group
+            if name == "city_district_civic_center":
+                long_x = w >= d
+                radii = (w * (.20 if long_x else .42), d * (.42 if long_x else .20), .46)
+                for offset in (-.22, 0, .22):
+                    center = (x + w * offset, y, .78) if long_x else (x, y + d * offset, .78)
+                    build_civic_shrub(group, identifier, center, radii, foliage, leaf_tips)
+                continue
             bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1, location=(x,y,.78))
             crown = bpy.context.object
             crown.scale = (w*.42,d*.42,.46)

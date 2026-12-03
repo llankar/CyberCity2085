@@ -6266,3 +6266,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Sur Civic Center et Convoy Crossing, la graine 2086 produit un coup de katana de 10 dégâts pour 1 PA après l’approche de deux cases. Godot vérifie les clips Melee et Hit des modèles natifs et capture l’impact. Les deux combats isolés de deux tours passent.
 - Le panneau de cible affiche maintenant MELEE pour une attaque de mêlée. Le premier rendu affichait SHOT. Les dégâts et chances de toucher sont inchangés.
 - Fichiers : combat_mission_ui.gd et native_mixed_rounds.gd. Preuves sur E:/CyberCity2085-3d-lab/outputs/mixed-rounds-melee-hit. TODO : reprendre les différences de couverture et les trajectoires selon le terrain.
+
+### DONE — Végétation des jardinières de Civic Center
+
+- Les feuilles géométriques remplacent les volumes facettés dans les jardinières et bacs arborés de Civic Center. Les empreintes relevées, les chemins et les règles de couvert restent identiques. Le GLB actif est environ 352 kB plus petit.
+- Dix-sept tests ciblés de façades et jardinières passent. Le combat mixte avec approche, mêlée et soutien PSI passe dans Godot 4.6.3 sur le candidat Full HD. La comparaison au zoom tactique montre les nouvelles silhouettes.
+- Fichiers : billboard_avenues.py et test_urban_facades.py. Exports actifs et versions antérieures conservés sur E:. Preuves et comparaison sur E:/CyberCity2085-3d-lab/outputs/civic-shrub-finish. TODO : traiter les variantes Riot Square et Civic Plaza après revue de leurs plantations.
