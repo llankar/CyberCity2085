@@ -2974,3 +2974,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] WINDOWS-NATIVE-PAYLOAD-AUDIT — Candidat autonome compilé, ressources 3D vérifiées par empreinte et scène Novatek chargée depuis le package.
 
 - [x] Rejouer deux tours avec les kits mixtes natifs contre grunt et PSI sur Civic Center et Convoy Crossing. Revue des engagements mobiles ouverte.
+
+- [x] Tester l’approche de mêlée, son coût en PA et l’animation native dans deux combats mixtes isolés.

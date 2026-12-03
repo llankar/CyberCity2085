@@ -6254,3 +6254,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Quatre rencontres Godot 4.6.3 en Full HD, deux tours chacune, avec les quatre kits de départ et les modèles natifs exacts. Graine 2086 contre un grunt et 2041 contre un spécialiste PSI sur les deux cartes.
 - 32 attaques contrôlées côté joueur. Les deux scénarios grunt donnent 28 dégâts, les deux PSI 38. Trauma Patch rend respectivement 4 et 2 PV pour 1 PA. Dans chaque scénario PSI, Oracle enlève 22 points de stress à Rook pour 1 PA après l’attaque hostile.
 - Fichier : native_mixed_rounds.gd. Une erreur de typage dans l’assertion de stress a été corrigée avant les deux exécutions PSI finales. Le scénario stationnaire et les deux graines donnent les mêmes résultats sur les deux terrains et ne justifient pas de retoucher les valeurs. TODO : différencier les situations de déplacement, couverture et composition adverse. Preuves sur E:/CyberCity2085-3d-lab/outputs/mixed-rounds-terrain.
+
+### DONE — Approche de mêlée dans une escouade mixte
+
+- Sur Civic Center et Convoy Crossing, Rook rejoint un spécialiste PSI depuis trois cases de distance. Le clic de déplacement parcourt deux cases pour 2 PA. Godot vérifie le clip Walk et l’arrivée du modèle à la case prévue, puis la dépense de 1 PA pour le katana.
+- Deux combats isolés de deux tours passent à la graine 2041. Les attaques de mêlée manquent avec cette graine. Les tirs, le soin et le soutien PSI restent exercés. Le premier contrôle du clip lisait l’animation trop tôt. Le test attend désormais son démarrage pendant le déplacement.
+- Fichier : native_mixed_rounds.gd. Preuves sur E:/CyberCity2085-3d-lab/outputs/mixed-rounds-approach. TODO : comparer des trajectoires depuis des points distincts avec une couverture qui modifie réellement l’engagement.
