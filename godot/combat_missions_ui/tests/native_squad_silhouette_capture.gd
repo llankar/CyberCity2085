@@ -139,25 +139,9 @@ func run() -> void:
 
 func capture_chassis_impacts(combat, output: String) -> void:
 	var field = combat._battlefield
-	var saved_positions := {}
-	var stack_at := root.get_visible_rect().get_center()
-	for index in combat.player_units.size():
-		var key := "p%d" % index
-		var token = combat._unit_tokens[key]
-		saved_positions[key] = token.position
-		var transform: Transform2D = token.get_global_transform_with_canvas()
-		var center: Vector2 = transform * token._health_bar_rect(false).get_center()
-		token.position += transform.affine_inverse().basis_xform(stack_at - center)
-	field._layout_native_health_bars()
-	var placed: Array[Rect2] = []
-	for key in saved_positions:
-		var token = combat._unit_tokens[key]
-		var bar: Rect2 = token.get_global_transform_with_canvas() * token._health_bar_rect()
-		assert(not placed.any(func(other: Rect2): return bar.intersects(other)), "Squad health bars overlap")
-		placed.append(bar)
-		token.position = saved_positions[key]
-	field._layout_native_health_bars()
-	print("NATIVE_CHASSIS_HEALTH_STACK_PASS ", placed.size())
+	var view := root.get_visible_rect()
+	for y: float in [view.position.y + 4.0, view.get_center().y, view.end.y - 4.0]:
+		check_health_stack(combat, Vector2(view.get_center().x, y))
 	var captured := []
 	for index in combat.player_units.size():
 		var target: Dictionary = combat.player_units[index]
@@ -195,6 +179,29 @@ func capture_chassis_impacts(combat, output: String) -> void:
 		await create_timer(0.35).timeout
 	assert(captured.size() >= 3)
 	print("NATIVE_CHASSIS_IMPACTS_PASS ", captured)
+
+
+func check_health_stack(combat, stack_at: Vector2) -> void:
+	var field = combat._battlefield
+	var saved_positions := {}
+	for index in combat.player_units.size():
+		var key := "p%d" % index
+		var token = combat._unit_tokens[key]
+		saved_positions[key] = token.position
+		var transform: Transform2D = token.get_global_transform_with_canvas()
+		var center: Vector2 = transform * token._health_bar_rect(false).get_center()
+		token.position += transform.affine_inverse().basis_xform(stack_at - center)
+	field._layout_native_health_bars()
+	var placed: Array[Rect2] = []
+	for key in saved_positions:
+		var token = combat._unit_tokens[key]
+		var bar: Rect2 = token.get_global_transform_with_canvas() * token._health_bar_rect()
+		assert(root.get_visible_rect().encloses(bar), "Stacked health bar leaves the viewport")
+		assert(not placed.any(func(other: Rect2): return bar.intersects(other)), "Squad health bars overlap")
+		placed.append(bar)
+		token.position = saved_positions[key]
+	field._layout_native_health_bars()
+	print("NATIVE_CHASSIS_HEALTH_STACK_PASS ", placed.size(), " at y=", stack_at.y)
 
 
 func capture_flooded_wreck_surfaces(combat, output: String) -> void:

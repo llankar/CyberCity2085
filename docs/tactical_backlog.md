@@ -2917,3 +2917,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-NATIVE-CHASSIS-IMPACTS — Impact métallique et dégâts vérifiés en combat sur quatre modèles alliés distincts.
 
 - [x] GODOT-NATIVE-HEALTH-STACK — Six barres au même point de projection séparées dans la scène de combat 3D.
+
+- [x] GODOT-NATIVE-HEALTH-STACK-VERTICAL-EDGES — Six jauges vérifiées près du haut, au centre et près du bas du viewport.

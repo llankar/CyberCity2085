@@ -661,23 +661,41 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 
 func _layout_native_health_bars() -> void:
 	var occupied: Array[Rect2] = []
+	var view := get_viewport_rect().grow(-3.0)
 	for entry: Dictionary in _actor_models.values():
 		var token = entry.token
 		token.native_health_lift = 0.0
 		if not token.visible or token.unit_id >= 1000 or int(token.unit_data.get("hp", 0)) <= 0:
 			continue
-		var screen_rect: Rect2 = token.get_global_transform_with_canvas() * token._health_bar_rect(false)
+		var transform: Transform2D = token.get_global_transform_with_canvas()
+		var screen_rect: Rect2 = transform * token._health_bar_rect(false)
 		var original_y := screen_rect.position.y
-		while true:
-			var free_y := screen_rect.position.y
-			for other: Rect2 in occupied:
-				if other.grow(1.0).intersects(screen_rect.grow(1.0)):
-					free_y = minf(free_y, other.position.y - screen_rect.size.y - 2.0)
-			if free_y == screen_rect.position.y:
-				break
-			screen_rect.position.y = free_y
+		var keep_in_view := view.intersects(screen_rect) or view.has_point(transform.origin)
+		if keep_in_view:
+			screen_rect.position.y = clampf(original_y, view.position.y, view.end.y - screen_rect.size.y)
+		var above := _available_health_bar_y(screen_rect, occupied, -1)
+		if keep_in_view and above < view.position.y:
+			var below := _available_health_bar_y(screen_rect, occupied, 1)
+			if below + screen_rect.size.y <= view.end.y:
+				above = below
+		screen_rect.position.y = above
 		token.native_health_lift = original_y - screen_rect.position.y
 		occupied.append(screen_rect)
+
+
+func _available_health_bar_y(bar: Rect2, occupied: Array[Rect2], direction: int) -> float:
+	while true:
+		var candidate := bar.position.y
+		for other: Rect2 in occupied:
+			if other.grow(1.0).intersects(bar.grow(1.0)):
+				if direction < 0:
+					candidate = minf(candidate, other.position.y - bar.size.y - 2.0)
+				else:
+					candidate = maxf(candidate, other.end.y + 2.0)
+		if candidate == bar.position.y:
+			return candidate
+		bar.position.y = candidate
+	return bar.position.y
 
 
 func _register_environment_occluders(scene: Node3D) -> void:

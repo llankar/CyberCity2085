@@ -531,7 +531,7 @@ func _health_bevel(rect: Rect2,slant: float) -> PackedVector2Array:
 func _draw_segmented_health(color: Color) -> void:
 	var pixel := _screen_pixel()
 	var bar := _health_bar_rect()
-	if not model_body_visible and native_health_lift > 0.0:
+	if not model_body_visible and not is_zero_approx(native_health_lift):
 		var left := Vector2(bar.position.x - 3.0 * pixel.x, bar.get_center().y)
 		var anchor := left + Vector2(0, native_health_lift * pixel.y)
 		draw_line(left, anchor, Color(0.005, 0.015, 0.02, 0.95), 3.0 * pixel.x, true)

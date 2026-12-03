@@ -5894,3 +5894,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Quand plusieurs barres natives se projettent au même endroit, chaque barre est levée jusqu’à la première position libre au-dessus des collisions détectées. Un trait discret relie la barre déplacée à sa hauteur d’ancrage.
 - Waterfront Docks, Godot 4.6.3 Compatibility, Full HD : six jauges superposées par le banc de test sont toutes séparées. Les pions retrouvent leurs positions avant les quatre tirs de contrôle. Les impacts et la sélection passent aussi.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/native-impact-chassis/stacked-health. Le cas forcé valide les rectangles de jauge et ne garantit pas la séparation des silhouettes ni le cadrage d’une pile en bord d’écran.
+
+### DONE — Jauges natives aux bords supérieur et inférieur
+
+- Le placement des jauges conserve un espace au bord de la fenêtre. Si une pile remonte trop haut, les jauges suivantes cherchent une place vers le bas et gardent leur trait de rattachement. Les unités hors champ ne font pas ramener leur jauge à l’écran par ce calcul seul.
+- Waterfront Docks, Godot 4.6.3 Compatibility, Full HD : six jauges forcées au même point de projection restent visibles et disjointes à y=4, y=540 et y=1076. Les quatre tirs sur châssis et les contrôles de sélection et déplacement passent après restauration des positions. Ce test cible les bords verticaux de la fenêtre, sans couvrir les panneaux du HUD ou les bords latéraux.
+- Preuve : E:/CyberCity2085-3d-lab/outputs/native-impact-chassis/stacked-edges/native.log. Suite : revenir aux écarts de modèles et d’animations qui restent visibles en combat.
