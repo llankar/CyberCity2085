@@ -496,3 +496,20 @@ def test_aegis_shield_and_cannon_follow_separate_arms():
     shield = model["meshes"][nodes["AegisShield"]["mesh"]]["primitives"][0]
     assert "TEXCOORD_0" in shield["attributes"]
     assert {"Shoot", "Melee", "CoverStudy"} <= {clip["name"] for clip in model["animations"]}
+
+
+def test_corporate_robot_snipers_use_distinct_armed_meshes():
+    from glb_document import Glb
+    from portable_catalogue import LAB, portable_actor_exports
+
+    if not (LAB / "current-catalogue/actors_3d/individual").is_dir():
+        pytest.skip("Experimental actor catalogue is not installed")
+    exports = portable_actor_exports()
+    meshes = []
+    for faction in ("corp_37", "corp_samurai"):
+        model = Glb(exports[f"individual/enemy_{faction}_robot_sniper.glb"])
+        assert any(node["name"] == "WeaponMuzzle" for node in model.doc["nodes"])
+        assert {"Idle", "Walk", "Shoot", "Hit", "Death"} <= {clip["name"] for clip in model.doc["animations"]}
+        primitive = model.doc["meshes"][0]["primitives"][0]
+        meshes.append(model.values(primitive["attributes"]["POSITION"]))
+    assert meshes[0] != meshes[1]

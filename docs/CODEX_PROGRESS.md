@@ -6136,3 +6136,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Dix spécialistes sur sept missions retombaient auparavant sur le châssis générique. visual_battlefield.gd conserve la famille robot ou armure motorisée en utilisant le châssis Elite pour Sniper et Commander pour PSI, lorsqu’un GLB propre au rôle manque. Le rapport enregistre désormais le modèle réellement instancié. Après reprise des sept scènes touchées, 64 sur 64 apparitions ennemies utilisent une entrée individuelle du catalogue. Dix réemploient un châssis de leur famille.
 - Reproduction : write_native_mission_benchmarks.py avec --story, puis capture_combat_21.gd avec --handoff source.json --baseline --size 1920x1080. Preuves sur E:/CyberCity2085-3d-lab/outputs/story-bridge et story-bridge-family. 34 tests et 13 sous-tests du pont et des cartes passent.
 - TODO : distinguer visuellement les spécialistes qui réemploient un châssis et profiler des phases ennemies complètes sur les cartes avec les temps de rendu les plus élevés.
+
+### DONE — Snipers robotiques distincts par faction
+
+- Le sniper Corpo 37 reçoit une variante bleu acier du Railgun Sniper. Le sniper Samurai reçoit une variante magenta du Twin Cannon. Les deux utilisent des maillages distincts, un repère de canon et leurs animations source. Le profil de peinture relève le contraste au zoom tactique et les châssis sont réduits à l’échelle des spécialistes.
+- Fichiers : finish_playable_heavy_armor.py (profils corp-rail et samurai-rail), portable_catalogue.py, visual_battlefield.gd et test_actor_catalogue_textures.py. Les GLB et l’index sont sur E:.
+- Godot 4.6.3 Compatibility, Full HD : quatre apparitions utilisent l’identifiant exact dans les missions Drone, Archive, Two Voices et Expose. Les deux modèles se déplacent de deux cases pour 2 PA sur Convoy Crossing dans un scénario isolé. Trois tests Python passent. Preuves sur E:/CyberCity2085-3d-lab/outputs/story-robot-snipers.
+- TODO : vérifier les tirs en phase ennemie, puis différencier les spécialistes PSI et les snipers en armure motorisée.

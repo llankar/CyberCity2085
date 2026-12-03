@@ -177,7 +177,7 @@ ANIMATED_ACTOR_IDS = (
     "vehicle_terrestrial_military_10_shield_generator_carrier",
     *(f"enemy_{faction}_robot_{role}"
       for faction in ("corp_37", "corp_samurai")
-      for role in ("grunt", "elite", "heavy", "commander")),
+      for role in ("grunt", "elite", "heavy", "commander", "sniper")),
 )
 STATIC_WRECK_IDS = tuple(f"{key}_crashed" for key in ANIMATED_ACTOR_IDS if key.startswith("vehicle_aerial_"))
 RELEASE_ACTOR_IDS = ANIMATED_ACTOR_IDS + STATIC_WRECK_IDS

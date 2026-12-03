@@ -30,6 +30,14 @@ def finish(source, output, profile="heavy"):
         mask = np.clip((np.minimum(green, blue) - red) * 10, 0, 1)
         graded = np.clip(rgb * [1.0, 1.30, 1.52], 0, 1)
         pbr["metallicFactor"] = .55
+    elif profile in {"corp-rail", "samurai-rail"}:
+        # Refinish the broad metal panels and retain the colored sensors.
+        neutral = rgb.max(axis=2) - rgb.min(axis=2)
+        mask = np.clip((.23 - neutral) * 7, 0, 1)
+        mask *= np.clip((rgb.mean(axis=2) - .16) * 5, 0, 1)
+        tint = [.79, 1.16, 1.41] if profile == "corp-rail" else [1.32, .78, 1.17]
+        graded = np.clip(rgb * tint, 0, 1)
+        pbr["metallicFactor"] = .40
     elif profile == "buggy":
         mask = np.clip((np.minimum(red, green) - blue - .025) * 9, 0, 1)
         mask *= np.clip((green - .68 * red) * 9, 0, 1)
@@ -76,6 +84,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--profile", choices=("heavy", "standard", "infiltrator", "buggy", "trench-sniper", "rook", "cyber-doc"), default="heavy")
+    parser.add_argument("--profile", choices=("heavy", "standard", "infiltrator", "buggy", "trench-sniper", "rook", "cyber-doc", "corp-rail", "samurai-rail"), default="heavy")
     args = parser.parse_args()
     finish(args.source, args.output, args.profile)

@@ -810,6 +810,8 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		actor.set_meta("cutaway_focus", Vector2(0.65, 0.42))
 	if visual_key == "robot_k9_breacher":
 		body.scale *= 0.55
+	if visual_key in ["enemy_corp_37_robot_sniper", "enemy_corp_samurai_robot_sniper"]:
+		body.scale *= 0.73
 	if exact_aerial or visual_key in [
 		"vehicle_terrestrial_civil_01_neon_taxi",
 		"vehicle_terrestrial_civil_02_courier_van",
