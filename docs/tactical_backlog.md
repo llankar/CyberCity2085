@@ -2879,3 +2879,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] GODOT-LONG-CLAW-HIT — Variante du recul testée en combat. Comparaison vidéo avant décision de promotion.
 
 - [x] GODOT-LONG-CLAW-HIT-DECISION — Comparaison vidéo exécutée à 30 FPS. Version d’origine conservée après revue.
+
+- [ ] GODOT-HOLO-SQUARE-FACADE — Combat 3D et occultation active vérifiés. Lisibilité du groupe au déploiement et finition des façades à traiter.

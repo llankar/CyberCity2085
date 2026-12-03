@@ -5785,3 +5785,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - native_enemy_hit_batch.gd --long-claw isole un tir réel avec une fenêtre avant et après l’impact. Godot Movie Maker a enregistré 53 images à 30 FPS pour chaque version, en 1280 × 720 par vue. Les deux essais confirment 11 dégâts, Hit puis Idle.
 - Dans la séquence synchronisée, les silhouettes diffèrent peu au cadrage tactique. La version d’origine reste active et la variante est archivée comme essai. Le MP4 final conserve les deux prises. Les AVI intermédiaires ont été nettoyés.
 - Preuve : E:/CyberCity2085-3d-lab/outputs/long-claw-recoil/recoil-ab.mp4 et motion-ab.png. Suite : revenir à la couverture du catalogue et cibler des écarts plus visibles.
+
+### IN_PROGRESS — Revue tactique du catalogue sur Holo Square
+
+- La scène de combat charge le GLB actif de Holo Square et les six identifiants exacts du groupe. Godot 4.6.3 Compatibility, Full HD : sélection par profondeur, déplacement du robot et changement de façade occultante avec rotation réussis. Le viewport a compté environ 1 060 appels de dessin visibles par image sur 120 images au zoom rapproché. Ce relevé est pris hors phase ennemie.
+- La capture montre plusieurs unités partiellement cachées au déploiement. Le contrôle vérifie la découpe pour l’unité active. La lisibilité de l’ensemble du groupe derrière les façades et la présentation des grands murs gris restent à reprendre sans modifier les obstacles tactiques.
+- Preuve : E:/CyberCity2085-3d-lab/outputs/holo-square-tactical, handoff.json, native.log et close.png. Suite : comparer la même zone avant et après amélioration des façades et revoir le cadrage du déploiement.
