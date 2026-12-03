@@ -20,6 +20,7 @@ func run() -> void:
 	var intended_depth := "--flat-environment" not in args
 	var reference_catalog := ""
 	var focus_object := ""
+	var native_focus := ""
 	var portable_root := ""
 	var asset_root := ""
 	var tracked_move_actor := ""
@@ -35,6 +36,7 @@ func run() -> void:
 		elif args[i]=="--human-ratio":candidate_ratio=float(args[i+1])
 		elif args[i]=="--reference-catalog":reference_catalog=args[i+1]
 		elif args[i]=="--focus-object":focus_object=args[i+1]
+		elif args[i]=="--native-focus": native_focus=args[i+1]
 		elif args[i]=="--benchmark-frames":benchmark_frames=maxi(120,int(args[i+1]))
 		elif args[i]=="--portable-root":portable_root=args[i+1]
 		elif args[i]=="--asset-root":asset_root=args[i+1]
@@ -69,6 +71,8 @@ func run() -> void:
 	var four_angles := "--four-angles" in args
 	if four_angles:
 		fingerprint = (fingerprint + ":four-angles").sha256_text()
+	if not native_focus.is_empty():
+		fingerprint = (fingerprint + ":native-focus:" + native_focus).sha256_text()
 	var focus_art: Dictionary=preload("res://scripts/environment_catalog.gd").art_maps().duplicate(true)
 	if not reference_catalog.is_empty():
 		var reference: Variant=JSON.parse_string(FileAccess.get_file_as_string(reference_catalog))
@@ -231,6 +235,21 @@ func run() -> void:
 					scene._camera.position=scene._battlefield.uv_to_world(Vector2((b[0]+b[2])*.5,(b[1]+b[3])*.5))+Vector2(0,scene.size.y*.06/scene._camera.zoom.y)
 					scene._camera.force_update_scroll()
 					break
+			if not native_focus.is_empty():
+				var board = scene._battlefield
+				var mesh := board._environment_view.find_child(native_focus, true, false) as MeshInstance3D
+				if mesh == null:
+					push_error("Missing native focus mesh: " + native_focus)
+					quit(1)
+					return
+				var visible_cells := {}
+				for row in board.GRID_ROWS:
+					for column in board.GRID_COLS:
+						visible_cells[Vector2i(column, row)] = true
+				board.set_fog(visible_cells, {})
+				scene._camera.zoom = Vector2.ONE * scene._close_zoom()
+				scene._camera.position = board._environment_point_to_world(mesh.to_global(mesh.get_aabb().get_center()))
+				scene._camera.force_update_scroll()
 			await process_frame
 			await RenderingServer.frame_post_draw
 			var path := output.path_join("%s-%dx%d%s.png"%[name,dimensions.x,dimensions.y,"-before" if baseline else ""])

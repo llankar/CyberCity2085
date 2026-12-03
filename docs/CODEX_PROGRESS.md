@@ -6990,3 +6990,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - `finish_ground_vehicle_surfaces.py` remplace l’image d’albédo dans son emplacement GLB et réutilise le compacteur existant. Les trois GLB générés et référencés par le catalogue actif économisent 3 414 012 octets par rapport aux premières livrées promues.
 - Les textures utilisées, les matériaux et tous les accès binaires de géométrie et d’animation sont identiques aux versions promues. Godot recharge les trois fichiers actifs et le contrôle de recul du char passe. Empreintes `compact-promotion.json` et journal `compact-import.log` sous E:/CyberCity2085-3d-lab/outputs/faction-vehicle-pbr.
 - TODO : poursuivre la finition artistique sur les cartes et unités encore ouvertes puis regrouper la livraison Windows. Aucun test de campagne.
+
+### IN_PROGRESS — Auvents de Burned Market Block
+
+- Une capture centrée sur un maillage natif, au zoom de combat et avec le brouillard révélé pour la revue, montre les restes d’auvent derrière les armatures. Trois maillages n’avaient aucune coordonnée UV. `finish_wasteland_surfaces.py` leur ajoute une projection et un matériau suie et cendres. Les positions, la géométrie et les groupes d’occultation sont conservés.
+- Godot charge les versions d’origine et candidate avec les modèles natifs. Le contrôle des données confirme trois UV ajoutés et des sommets inchangés. Le comparatif `canopy-comparison.jpg` montre un effet trop discret à ce cadrage. Journaux et captures dans E:/CyberCity2085-3d-lab/outputs/burned-market-canvas.
+- TODO : traiter la silhouette des bandes de tissu déchiré et les comptoirs aux faces uniformes avant de promouvoir la carte partagée par les identifiants 02 et 07.

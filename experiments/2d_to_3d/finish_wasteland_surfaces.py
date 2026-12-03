@@ -4,6 +4,7 @@ from copy import deepcopy
 from io import BytesIO
 from pathlib import Path
 from random import Random
+from struct import iter_unpack
 
 from PIL import Image, ImageFilter
 
@@ -147,6 +148,19 @@ def finish_surfaces(model, map_id):
         ):
             materials[name]["pbrMetallicRoughness"].update(
                 baseColorFactor=color, baseColorTexture={"index": texture}, roughnessFactor=.97)
+    elif map_id == "wasteland_city_02_burned_market_block":
+        texture = add_surface_wear(model, "Burned Market soot and ash", 207, 48, 147, 39)
+        materials["Scorched market canvas"]["pbrMetallicRoughness"].update(
+            baseColorFactor=[.43, .23, .12, 1], baseColorTexture={"index": texture},
+            metallicFactor=0, roughnessFactor=.97)
+        for node in model.doc["nodes"]:
+            if not node["name"].startswith("Hanging canopy remnants"):
+                continue
+            for primitive in model.doc["meshes"][node["mesh"]]["primitives"]:
+                attributes = primitive["attributes"]
+                points = list(iter_unpack("<fff", model.values(attributes["POSITION"])))
+                uv = [value for x, y, _ in points for value in (x, y * 2.0)]
+                attributes["TEXCOORD_0"] = model.add_floats(uv, len(points), "VEC2")
     elif map_id == "city_exterior_corporate_plaza":
         finish_corporate_plaza(model, materials)
     else:
