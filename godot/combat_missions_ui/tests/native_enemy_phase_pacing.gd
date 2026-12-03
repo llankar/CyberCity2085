@@ -12,7 +12,7 @@ func _initialize() -> void:
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--four-arm-brawler", "--long-claw", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers", "--corporate-psi", "--corporate-psi-reduced", "--armored-psi-approach", "--armored-snipers", "--novatek"])
-		or (args.size() == 4 and args[2] in ["--factory-dense", "--cover-choice", "--squad"] and args[3].is_valid_identifier()),
+		or (args.size() == 4 and args[2] in ["--factory-dense", "--cover-choice", "--squad", "--first-aid", "--longshot"] and args[3].is_valid_identifier()),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args or "--corporate-psi-reduced" in args
 	var catalogue := args[0]
@@ -770,14 +770,29 @@ func verify_first_aid_target(scene, origin: Vector2i, occupied: Array, output: S
 func verify_longshot(scene, occupied: Array, output: String) -> void:
 	var board = scene._battlefield
 	var shooter: Dictionary = scene.player_units[1]
-	var origin: Vector2i = shooter.position
-	var target_cell := origin
-	for cell: Vector2i in board.reachable_cells(origin, 25):
-		var distance := absi(cell.x - origin.x) + absi(cell.y - origin.y)
-		if distance >= 18 and distance <= 22 and cell not in occupied and board.has_los(origin, cell, []):
+	var deployment: Vector2i = shooter.position
+	var origin := deployment
+	var target_cell := Vector2i(-1, -1)
+	var firing_cells: Array[Vector2i] = [deployment]
+	firing_cells.append_array(board.reachable_cells(deployment, 12))
+	for firing_cell in firing_cells:
+		if firing_cell != deployment and firing_cell in occupied:
+			continue
+		for cell: Vector2i in board.reachable_cells(firing_cell, 36):
+			var distance := absi(cell.x - firing_cell.x) + absi(cell.y - firing_cell.y)
+			if distance < 18 or distance > 22 or cell in occupied or not board.has_los(firing_cell, cell, []):
+				continue
+			if scene.player_units.any(func(unit): return unit != shooter and scene._unit_can_see(unit, {"position": cell, "hp": 1})):
+				continue
+			if not board.reachable_cells(firing_cell, 6).any(func(side): return side not in occupied and not board.has_los(side, cell, [])):
+				continue
+			origin = firing_cell
 			target_cell = cell
 			break
-	assert(target_cell != origin)
+		if target_cell.x >= 0:
+			break
+	assert(target_cell.x >= 0, "Expected an unspotted target in a long firing lane near deployment")
+	shooter.position = origin
 	scene.enemy_units.resize(1)
 	var target: Dictionary = scene.enemy_units[0]
 	target.merge({"position": target_cell, "hp": 100, "max_hp": 100, "visual_asset": "enemy_grunt"}, true)

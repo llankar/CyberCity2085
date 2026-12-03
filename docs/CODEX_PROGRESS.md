@@ -6542,3 +6542,11 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Package E:/CyberCity2085-builds/cybercity-build-9d901a3ef3e64c6882762dad974f2650/dist/CyberCity2085. Smoke EXE réussi. Les SHA-256 des deux textures promues correspondent et les deux scénarios IA passent dans le Godot embarqué avec leurs modèles exacts. La vérification exhaustive des imports appartient au package précédent.
 - Trente combats Python isolés couvrent cinq escouades, trois couples carte et faction et deux graines. Victoires sur six : fusils 6, soutien 6, armure pilotée 5, mixte 4, sous-effectif 1. Aucun combat n’atteint la limite de 60 tours. La plus longue stagnation observée est d’un tour. Le soutien termine les deux Factory Floor en 22 et 24 tours contre 35 pour les fusils. Ces résultats isolent des cas, sans estimer les taux de victoire du jeu.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/biological-tactical-contrast. TODO : vérifier les grandes différences de Factory Floor dans Godot et consolider l’acceptation artistique.
+
+
+### DONE — Comparaison tactique native sur Factory Floor
+
+- Le Godot embarqué vérifie le tir de précision à 22 cases, avec repérage allié, obstacle bloquant et impact différé. Le scénario cherche désormais une ligne de tir près du déploiement. La régression passe aussi à 18 cases sur Convoy Crossing.
+- First Aid et Psi Focus passent sur Factory Floor, dont traitement du saignement, pression renouvelée et prévision groupée à +5 PA. Le scénario dense à cinq alliés et neuf ennemis passe trois phases de 1,30 à 1,40 s, p95 de 8,48 à 8,98 ms.
+- La comparaison de couverture basse n’est pas applicable ici : les 32 obstacles du relevé Factory Floor bloquent la vue. L’essai échoue à trouver une couverture basse et le relevé reste intact. Les simulations Python et les scénarios Godot couvrent des questions différentes. Aucun changement de règle.
+- Les 346 GLB du portable récent ont été recomparés à ceux du candidat précédent. Seuls les deux modèles biologiques approuvés diffèrent. Preuves sur E:/CyberCity2085-3d-lab/outputs/factory-tactical-balance. TODO : consolider l’acceptation artistique et reproduire, si utile, les résultats des compositions entières dans Godot.

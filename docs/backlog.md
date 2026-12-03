@@ -1147,3 +1147,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Vérifier les modèles du Four Arm Brawler et du Long Claw pendant le tour ennemi, avec un cas de contact séparé.
 
 - [x] Actualiser le portable et comparer cinq compositions d’escouade sur trente combats isolés.
+
+- [x] Vérifier le tir, les soins, le soutien PSI et les phases denses sur Factory Floor dans le portable Windows.
