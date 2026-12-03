@@ -1145,3 +1145,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Rehausser le contraste du Long Claw et du Four Arm Brawler au zoom de combat sur deux terrains.
 
 - [x] Vérifier les modèles du Four Arm Brawler et du Long Claw pendant le tour ennemi, avec un cas de contact séparé.
+
+- [x] Actualiser le portable et comparer cinq compositions d’escouade sur trente combats isolés.

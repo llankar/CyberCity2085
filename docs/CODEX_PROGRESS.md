@@ -6535,3 +6535,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les deux variantes sont testées comme adversaires sur Convoy Crossing. La scène vérifie l’identifiant GLB exact, le déplacement et le passage au tour suivant. Le Four Arm Brawler tire et inflige 9 PV de dégâts. Le Long Claw joue sa mêlée en fin de déplacement, sans perte de PV pour le premier agent dans ce tirage.
 - Le scénario de contact contrôlé du Long Claw confirme six PV au moment du geste, à 325 ms et à 0,309 s dans le clip. Le Rust Mangler passe en régression avec neuf PV infligés. Les règles restent identiques.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/biological-tactical-contrast, dossiers ai-four-arm-brawler, ai-long-claw, ai-rust-mangler et melee-contact. TODO : package portable actualisé et bilan d’équilibre.
+
+
+### DONE — Livraison portable actualisée et échantillon d’équilibre
+
+- Package E:/CyberCity2085-builds/cybercity-build-9d901a3ef3e64c6882762dad974f2650/dist/CyberCity2085. Smoke EXE réussi. Les SHA-256 des deux textures promues correspondent et les deux scénarios IA passent dans le Godot embarqué avec leurs modèles exacts. La vérification exhaustive des imports appartient au package précédent.
+- Trente combats Python isolés couvrent cinq escouades, trois couples carte et faction et deux graines. Victoires sur six : fusils 6, soutien 6, armure pilotée 5, mixte 4, sous-effectif 1. Aucun combat n’atteint la limite de 60 tours. La plus longue stagnation observée est d’un tour. Le soutien termine les deux Factory Floor en 22 et 24 tours contre 35 pour les fusils. Ces résultats isolent des cas, sans estimer les taux de victoire du jeu.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/biological-tactical-contrast. TODO : vérifier les grandes différences de Factory Floor dans Godot et consolider l’acceptation artistique.
