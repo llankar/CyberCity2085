@@ -132,7 +132,11 @@ func _check_native_units(scene, observed: Dictionary) -> bool:
 				scene.handoff.map.model_3d, key, token.unit_data.get("visual_asset", token.visual_key)])
 			quit(1)
 			return false
-		observed[key] = true
+		if not observed.has(key):
+			observed[key] = {
+				"asset": str(actor.get_meta("catalogue_model_key", "")),
+				"turn": scene.turn_number,
+			}
 	return true
 
 
@@ -244,7 +248,7 @@ func run() -> void:
 		await process_frame
 
 	if require_native:
-		print("UNIFIED_NATIVE_UNITS_CHECKED ", observed_native_units.keys())
+		print("UNIFIED_NATIVE_UNITS_CHECKED ", JSON.stringify(observed_native_units))
 	assert(scene.battle_ended, "real objective loop did not reach a terminal outcome: actions=%d progress=%d marker=%s squad=%s status=%s" % [
 		actions, scene.objective_progress, scene.objective.get("cell"), scene.player_units.map(
 			func(unit: Dictionary): return [unit.get("position"), unit.get("hp")]), scene.status_line])
