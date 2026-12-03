@@ -54,7 +54,7 @@ def near_grip(point):
     return point.x < -0.27 and point.y < -0.10 and point.z > 1.10
 
 
-def keep_faces(obj, selected, keep_selected, cap_material):
+def keep_faces(obj, selected, keep_selected):
     edit = bmesh.new()
     edit.from_mesh(obj.data)
     edit.faces.index_update()
@@ -62,32 +62,41 @@ def keep_faces(obj, selected, keep_selected, cap_material):
         face for face in edit.faces if (face.index in selected) != keep_selected
     ], context="FACES")
     bmesh.ops.delete(edit, geom=[vert for vert in edit.verts if not vert.link_faces], context="VERTS")
-    # Work on a temporary welded mesh to recover the edge loops without altering UV seams.
-    preserved = edit.copy()
-    bmesh.ops.remove_doubles(edit, verts=list(edit.verts), dist=0.00001)
-    def at_seam(vert):
-        point = obj.matrix_world @ vert.co
-        return point.x < -0.22 and point.y < -0.05 and point.z > 1.02
-
-    boundary_edges = [edge for edge in edit.edges if edge.is_boundary and
-                      all(at_seam(vert) for vert in edge.verts)]
-    caps = bmesh.ops.holes_fill(edit, edges=boundary_edges, sides=0)["faces"]
-    source_weights = edit.verts.layers.deform.active
-    cap_weights = preserved.verts.layers.deform.verify()
-    copied = {}
-    for face in caps:
-        for vert in face.verts:
-            if vert not in copied:
-                copied[vert] = preserved.verts.new(vert.co)
-                for group, weight in vert[source_weights].items():
-                    copied[vert][cap_weights][group] = weight
-        cap = preserved.faces.new([copied[vert] for vert in face.verts])
-        cap.material_index = cap_material
-    preserved.normal_update()
-    preserved.to_mesh(obj.data)
-    preserved.free()
+    edit.to_mesh(obj.data)
     edit.free()
     obj.data.update()
+
+
+def close_grip_seam(body, prop):
+    # Find the contour on the separated bottle, where it is a single loop.
+    edit = bmesh.new()
+    edit.from_mesh(prop.data)
+    bmesh.ops.remove_doubles(edit, verts=list(edit.verts), dist=0.00001)
+    caps = bmesh.ops.holes_fill(edit, edges=[edge for edge in edit.edges if edge.is_boundary],
+                               sides=0)["faces"]
+    if not caps:
+        raise ValueError("The bottle cutting contour could not be closed")
+    source_weights = edit.verts.layers.deform.active
+    for obj in (prop, body):
+        preserved = bmesh.new()
+        preserved.from_mesh(obj.data)
+        cap_weights = preserved.verts.layers.deform.verify()
+        copied = {}
+        for face in caps:
+            for vert in face.verts:
+                if vert not in copied:
+                    vertex = preserved.verts.new(vert.co)
+                    for group, weight in vert[source_weights].items():
+                        vertex[cap_weights][group] = weight
+                    copied[vert] = vertex
+            vertices = [copied[vert] for vert in face.verts]
+            cap = preserved.faces.new(vertices if obj == prop else vertices[::-1])
+            cap.material_index = len(obj.data.materials) - 1
+        preserved.normal_update()
+        preserved.to_mesh(obj.data)
+        preserved.free()
+        obj.data.update()
+    edit.free()
     return len(caps)
 
 
@@ -128,9 +137,10 @@ def main(source, output):
     bottle.diffuse_color = (0.13, 0.19, 0.015, 1)
     body.data.materials.append(glove)
     prop.data.materials.append(bottle)
-    body_caps = keep_faces(body, selected, False, len(body.data.materials) - 1)
-    prop_caps = keep_faces(prop, selected, True, len(prop.data.materials) - 1)
-    assert len(body.data.polygons) + len(prop.data.polygons) == total + body_caps + prop_caps
+    keep_faces(body, selected, False)
+    keep_faces(prop, selected, True)
+    caps = close_grip_seam(body, prop)
+    assert len(body.data.polygons) + len(prop.data.polygons) == total + 2 * caps
     rig = next(mod.object for mod in body.modifiers if mod.type == "ARMATURE")
     original_error, release_error = fit_release_socket(rig, prop)
     output.mkdir(parents=True, exist_ok=True)
@@ -139,7 +149,7 @@ def main(source, output):
                              export_animation_mode="NLA_TRACKS")
     (output / "mesh-split.json").write_text(json.dumps({
         "total_faces": total, "projectile_candidate_faces": len(selected),
-        "body_cap_faces": body_caps, "prop_cap_faces": prop_caps,
+        "body_cap_faces": caps, "prop_cap_faces": caps,
         "old_socket_error": original_error, "release_socket_error": release_error,
     }, indent=2), encoding="utf-8")
 

@@ -3550,13 +3550,13 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 	elif action_name == "Sensor Lock": kind = "sensor_lock"
 	elif action_type == "FIRE" and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
 		kind = VisualFX.ACTOR_FIRE_EFFECTS.get(str(attacker.unit_data.get("visual_asset", "")), kind)
-	attacker.play_action("fire" if kind in VisualFX.BALLISTIC_KINDS else kind,toward)
 	var a: Vector2 = attacker.position-Vector2(0,attacker._sh*0.55)
 	var b: Vector2 = toward-Vector2(0,target._sh*0.5)
 	var throwing := kind == "fire" and str(attacker.unit_data.get("visual_asset", "")) == VisualFX.EXPLOSIVE_THROWER
 	if throwing and bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
 		_visual_fx.burst("explosion", b, b)
 		return 0.0
+	attacker.play_action("fire" if kind in VisualFX.BALLISTIC_KINDS else kind,toward)
 	if kind in VisualFX.BALLISTIC_KINDS and visual_mode and _battlefield.has_environment_model():
 		var sample_time := VisualFX.THROW_RELEASE_TIME if throwing else 0.22
 		var muzzle: Vector2 = _battlefield.weapon_muzzle_position(attacker_key, _unit_tokens, sample_time)

@@ -5374,3 +5374,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Blender évalue la bouteille à 390 ms et fixe un nouveau repère au poignet. L’écart mesuré au centre du projectile passe de 0,482 unité Blender à moins de 0,001 dans cette pose. Le repère de tir d’origine reste disponible pour les autres modèles.
 - Godot 4.6.3, Convoy Crossing, 1080p : NATIVE_EXPLOSIVE_THROWER_PASS. Le test vérifie la sélection du nouveau repère et un départ de trajectoire à moins de 0,5 px du repère projeté. La régression du drone de soutien passe également.
 - Le candidat ferme la base de la bouteille. Le contour du gant reste ouvert et demande une retouche manuelle. Le GLB actif est conservé. Preuves : E:/CyberCity2085-3d-lab/outputs/thrower-impact-sync/capped-fit.
+
+### DONE — Explosive Thrower avec bouteille détachable dans le catalogue actif
+
+- Les deux surfaces de découpe utilisent le contour de la bouteille, avec des normales opposées et les poids d’origine. Les captures Blender avec et sans bouteille montrent une prise refermée et une légère teinte verte résiduelle au bord du gant.
+- Godot 4.6.3, Convoy Crossing, 1080p : NATIVE_EXPLOSIVE_THROWER_PASS en mode normal et en mouvement réduit. Le mode réduit affiche l’impact immédiat sans rejouer le geste du lancer. Fog of War passe. Les deux scénarios contrôlés se terminent sur un lancer manqué.
+- GLB promu sur E: après conservation de l’original, vérification des sept clips et des textures embarquées. La sélection du catalogue portable pointe vers le GLB actif. Preuve : E:/CyberCity2085-3d-lab/outputs/thrower-impact-sync/glove-repair. Suite : comparer d’autres silhouettes de combat et corriger les défauts visibles au zoom tactique.

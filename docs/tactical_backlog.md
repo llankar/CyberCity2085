@@ -2760,3 +2760,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Lâcher du projectile séparé vérifié dans Godot avec le candidat. La finition de la prise et le recalage du point de départ précèdent la promotion.
 
 - DONE — Départ du projectile de l’Explosive Thrower recalé et vérifié dans Godot sur le GLB candidat. La prise de main reste à retoucher avant promotion.
+
+- DONE — Explosive Thrower détachable promu dans le catalogue actif. Lâcher normal et retour immédiat en mouvement réduit vérifiés.

@@ -232,10 +232,13 @@ func verify_rust_mangler(scene, origin: Vector2i, output: String, scenario: Stri
 		if scene.turn_number > turn and (not reduced_throw or explosion_captured):
 			break
 	assert(scene.turn_number == turn + 1 and enemy.position != start)
-	assert((reduced_throw or clips.has("Walk")) and clips.has("Shoot"), str(clips))
+	if reduced_throw:
+		assert(not clips.has("Shoot"))
+	else:
+		assert(clips.has("Walk") and clips.has("Shoot"), str(clips))
 	scene.get_node("/root/CombatSignals").audio_event.disconnect(audio_listener)
 	if thrower:
-		if not throw_equipment.is_empty():
+		if not throw_equipment.is_empty() and not reduced_throw:
 			assert(prop_held and prop_released)
 		assert(in_flight == not reduced_throw and explosion_captured and audio_events.count("explosion_small") == 1 and "fire_pistol" not in audio_events,
 			str(audio_events))
