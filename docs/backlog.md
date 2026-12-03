@@ -1372,3 +1372,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Différencier Aegis de l’armure lourde Corp 37 et vérifier son bouclier, son tir et son déplacement. Les cinq partages relevés par l’audit d’identité géométrique sont traités.
 
 - [x] Actualiser les preuves des cinq silhouettes promues et contrôler le chargement complet de la sélection portable actuelle.
+
+- [x] Assembler le candidat Windows autonome 36d793dd et vérifier le smoke, les 352 empreintes, le rendu et la marche des deux armures dans le Godot embarqué.
