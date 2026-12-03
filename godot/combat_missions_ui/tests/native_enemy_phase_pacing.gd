@@ -106,8 +106,7 @@ func run() -> void:
 	occupied.assign(scene.player_units.map(func(unit: Dictionary): return unit.position))
 	if cover_choice:
 		board.sync_environment_actors({}, "")
-		await verify_cover_choice(scene, occupied, output)
-		quit()
+		quit(0 if await verify_cover_choice(scene, occupied, output) else 1)
 		return
 	if "--first-aid" in args:
 		await verify_first_aid_target(scene, origin, occupied, output)
@@ -639,7 +638,7 @@ func save_timed_capture(path: String) -> Dictionary:
 	return report
 
 
-func verify_cover_choice(scene, occupied: Array, output: String) -> void:
+func verify_cover_choice(scene, occupied: Array, output: String) -> bool:
 	var board = scene._battlefield
 	var oracle: Dictionary = scene.player_units[2]
 	var origin: Vector2i = oracle.position
@@ -671,7 +670,9 @@ func verify_cover_choice(scene, occupied: Array, output: String) -> void:
 					break
 		if target_cell != origin:
 			break
-	assert(target_cell != origin, "Expected surveyed low cover and a legal flanking route")
+	if target_cell == origin:
+		push_error("Expected surveyed low cover and a legal flanking route")
+		return false
 	scene.enemy_units.resize(1)
 	var target: Dictionary = scene.enemy_units[0]
 	target.merge({"position": target_cell, "hp": 100, "max_hp": 100, "defense": 5,
@@ -731,10 +732,10 @@ func verify_cover_choice(scene, occupied: Array, output: String) -> void:
 	await create_timer(0.35).timeout
 	print("NATIVE_COVER_FLANK_PASS route=", covered_origin, " -> ", flank_cell, " move_ap=", flank_cost)
 	oracle.position = covered_origin
-	await verify_guard_choice(scene, target, oracle, output)
+	return await verify_guard_choice(scene, target, oracle, output)
 
 
-func verify_guard_choice(scene, enemy: Dictionary, oracle: Dictionary, output: String) -> void:
+func verify_guard_choice(scene, enemy: Dictionary, oracle: Dictionary, output: String) -> bool:
 	var board = scene._battlefield
 	var origin: Vector2i = oracle.position
 	var occupied: Array = scene.player_units.map(func(unit: Dictionary): return unit.position)
@@ -777,10 +778,10 @@ func verify_guard_choice(scene, enemy: Dictionary, oracle: Dictionary, output: S
 	assert(scene.turn_number == turn + 1 and oracle.hp == hp - 3 and oracle.defense == defense)
 	assert(not 2 in scene.defend_indices)
 	print("NATIVE_GUARD_CHOICE_PASS exposed=", exposed, " guarded=", guarded, " damage=", hp - int(oracle.hp))
-	await verify_suppression_choice(scene, enemy, oracle, output)
+	return await verify_suppression_choice(scene, enemy, oracle, output)
 
 
-func verify_suppression_choice(scene, enemy: Dictionary, oracle: Dictionary, output: String) -> void:
+func verify_suppression_choice(scene, enemy: Dictionary, oracle: Dictionary, output: String) -> bool:
 	var board = scene._battlefield
 	var origin: Vector2i = oracle.position
 	var occupied: Array = scene.player_units.map(func(unit: Dictionary): return unit.position)
@@ -833,6 +834,7 @@ func verify_suppression_choice(scene, enemy: Dictionary, oracle: Dictionary, out
 	scene._end_player_turn()
 	assert(not "suppressed" in oracle.status_effects)
 	print("NATIVE_SUPPRESSION_CHOICE_PASS")
+	return true
 
 
 func verify_first_aid_target(scene, origin: Vector2i, occupied: Array, output: String) -> void:
