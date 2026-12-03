@@ -6224,3 +6224,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les ondes ennemies sont espacées de 65 ms dans une salve PSI. La file conserve l’ordre de départ des actions et le plafond existant de 520 ms. Une onde manquée se dissipe avant le corps, sans anneau d’impact.
 - Sur Convoy Crossing, Godot 4.6.3 a passé trois phases avec quatre spécialistes PSI en mode normal et trois avec mouvement réduit. Le contrôle direct des effets vérifie la dissipation avant la cible. Trois phases de tireurs corporatistes passent aussi. Preuves sur E:/CyberCity2085-3d-lab/outputs/enemy-psi-readability.
 - Fichiers : combat_mission_ui.gd, combat_visual_fx.gd et native_enemy_phase_pacing.gd. TODO : reprendre la revue artistique du catalogue au zoom tactique sur les familles encore ouvertes.
+
+### DONE — Finition des locaux techniques de Train Tunnel
+
+- Les façades gris uni des deux locaux techniques reprennent l’acier texturé de la station. Les dessus conservent la projection de l’illustration d’origine. Les rails, leurs extrémités ouvertes et les traverses passent les contrôles ciblés.
+- Blender et GLB actifs sur E:, avec sauvegarde des versions précédentes. Trois tests Python et deux sous-cas passent. Godot 4.6.3 charge la carte et les six alliés natifs, avec quatre angles de caméra puis sélection et déplacement. Les deux ouvertures du métro sont aussi couvertes par les tests de géométrie.
+- Fichiers : build_interiors.py et test_interior_batch.py. Preuves sur E:/CyberCity2085-3d-lab/outputs/train-tunnel-wall-finish. Un essai initial de capture a échoué sur des métadonnées manquantes du scénario, complétées dans la copie de test. TODO : poursuivre la revue des familles ouvertes.

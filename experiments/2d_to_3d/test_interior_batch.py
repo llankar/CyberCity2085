@@ -265,6 +265,10 @@ def test_train_tunnel_exports_edge_to_edge_rails_and_two_sleeper_beds():
         top, = [part for part in data["meshes"][room["mesh"]]["primitives"]
                 if data["materials"][part["material"]]["name"] == "Original industrial wall top artwork"]
         assert "TEXCOORD_0" in top["attributes"]
+        facade, = [part for part in data["meshes"][room["mesh"]]["primitives"]
+                   if data["materials"][part["material"]]["name"] == "Wall269 worn steel PBR"]
+        assert "TEXCOORD_0" in facade["attributes"]
+        assert "baseColorTexture" in data["materials"][facade["material"]]["pbrMetallicRoughness"]
     decks = [node for node in data["nodes"] if node["name"].startswith("Maintenance crossing ")
              and node["name"].endswith(" deck")]
     assert len(decks) == 2

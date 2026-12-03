@@ -1,6 +1,7 @@
 """Place shared wall, laboratory, clinic and freight assets on surveyed interiors."""
 import json
 import math
+import os
 from pathlib import Path
 import sys
 
@@ -873,11 +874,12 @@ def build(name):
                                steel, partition_cap, screen, floor, project_work_surface)
         elif kind == "rail_service_room":
             inward = -1 if identifier.startswith("north") else 1
+            room_wall = bpy.data.materials["Wall269 worn steel PBR"]
             box("Rail service room rear wall", (x,y-inward*d*.45,.56),
-                (w*.47,d*.047,.56),steel,.02).parent = group
+                (w*.47,d*.047,.56),room_wall,.02).parent = group
             for side in (-1,1):
                 box("Rail service room side wall", (x+side*w*.43,y,.56),
-                    (w*.055,d*.43,.56),steel,.02).parent = group
+                    (w*.055,d*.43,.56),room_wall,.02).parent = group
                 box("Rail service room skirting", (x+side*w*.366,y,.14),
                     (w*.019,d*.415,.105),partition_cap,.012).parent = group
                 box("Rail service room conduit", (x+side*w*.366,y,.87),
@@ -1546,9 +1548,15 @@ def build(name):
         bpy.ops.mesh.primitive_plane_add(size=2, location=(0,0,-.025))
         bpy.context.object.scale = (gw/2,gh/2,1)
         bpy.context.object.data.materials.append(floor)
+    destination = out
+    if "CYBERCITY_INTERIOR_BUILD_ROOT" in os.environ:
+        destination = Path(os.environ["CYBERCITY_INTERIOR_BUILD_ROOT"]).resolve() / name
+        if destination.drive.upper() != "E:":
+            raise ValueError("Interior candidates must be exported on E:")
+        destination.mkdir(parents=True, exist_ok=True)
     bpy.ops.file.pack_all()
-    bpy.ops.wm.save_as_mainfile(filepath=str(out / "environment.blend"))
-    bpy.ops.export_scene.gltf(filepath=str(out / "environment.glb"), export_format="GLB")
+    bpy.ops.wm.save_as_mainfile(filepath=str(destination / "environment.blend"))
+    bpy.ops.export_scene.gltf(filepath=str(destination / "environment.glb"), export_format="GLB")
     print("INTERIOR_EXPORTED", name, len(selected))
 
 

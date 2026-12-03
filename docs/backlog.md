@@ -1069,3 +1069,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] TACTICAL-ENEMY-PSI-IMPACT Synchroniser l’onde PSI ennemie et les PV affichés sur le point d’impact du modèle.
 
 - [x] TACTICAL-ENEMY-PSI-SALVO Espacer les ondes PSI et afficher une dissipation distincte en cas d’échec.
+
+- [x] 3D-TRAIN-TUNNEL-UTILITY-WALLS Texturer les façades des deux locaux techniques et vérifier les voies et le cutaway dans le jeu.
