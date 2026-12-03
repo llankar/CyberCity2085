@@ -1309,3 +1309,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Rejouer le soin du drone et les salves Titan/K-9 sur le catalogue actif. L’équilibrage comparé des options de soutien reste en cours.
 
 - [x] Restaurer les armes de reconnaissance de Phantom lors d’un handoff ancien sans liste d’actions. Vérifier leurs effets et le compromis précision/dégâts.
+
+- [x] Assembler les ressources 3D portables et vérifier les empreintes, Phantom et Factory Floor dense. Le paquet Windows autonome reste dans le lot de livraison.
