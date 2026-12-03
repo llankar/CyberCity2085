@@ -6596,3 +6596,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les PV sont calculés depuis create_qa_allies au niveau 4 et le manifeste de déploiement du Phantom. Quatre agents à 41 PV, drone à 13 PV. Les deux scènes utilisent ces valeurs et gardent le placement, les ennemis et les autres paramètres du scénario identiques. Une blessure de départ retire un PV à Longshot pour rendre le choix du soin observable.
 - Les deux combats isolés passent sans erreur de script dans le Godot du portable. Fusil : victoire au tour 3, Longshot à 27 PV. Soutien : victoire au tour 4, Longshot à 31 PV, 13 PV rendus au total. La comparaison isole un emplacement et ne suffit pas à modifier les règles.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/convoy-composition-comparison. TODO : revue artistique ciblée des familles restantes, en priorisant les défauts visibles au zoom tactique.
+
+
+### DONE — Revue tactique des vingt animaux mutants
+
+- Dix scènes Full HD sur Convoy Crossing et Server Room montrent les vingt identifiants exacts au zoom tactique sur les deux terrains. Les modèles prennent les emplacements alliés dans cette revue. Les deux planches sont dans E:/CyberCity2085-3d-lab/outputs/animal-family-tactical-review.
+- Six Leg Wolf et Bat Wing Dog se détachaient mal des gravats. Quatre captures candidates sur les deux terrains passent. La texture du loup révèle mieux son dos dans une teinte plus froide. Le chien conserve des ailes chaudes et un flanc plus lisible. Les buffers d’origine, les UV, le rig et les clips restent intacts.
+- Deux exports promus. 97 tests Python passent et le test de génération des rencontres animales s’exécute sans erreur. Preuves : contrast-comparison.png, coverage.json et promotion-sha256.txt. TODO : finition ciblée des autres familles, contrôle des deux variantes en mouvement et renouvellement du package.

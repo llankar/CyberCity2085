@@ -327,6 +327,8 @@ def test_armored_vehicle_release_keeps_textured_paint_and_articulation(key, meta
 @pytest.mark.parametrize("key", [
     "enemy_mutant_04_four_arm_brawler",
     "enemy_starver_20_long_claw",
+    "enemy_mutant_animal_05_six_leg_wolf",
+    "enemy_mutant_animal_20_bat_wing_dog",
 ])
 def test_biological_albedo_grade_preserves_mesh_and_motion(key):
     from copy import deepcopy
