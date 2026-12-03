@@ -37,7 +37,7 @@ def project_service_wall_caps(objects, artwork_path, grid, material_name, *, sta
         project_wall_cap(wall, coping, grid, rise=rise)
 
 
-def project_wall_cap(wall, coping, grid, *, rise):
+def project_wall_cap(wall, coping, grid, *, rise, strip_uv=None):
     gw, gh = grid
     if wall.data.users > 1:
         wall.data = wall.data.copy()
@@ -54,7 +54,7 @@ def project_wall_cap(wall, coping, grid, *, rise):
         face.material_index = len(mesh.materials) - 1
         crown_vertices.update(face.vertices)
         for index, point in zip(face.loop_indices, points):
-            uv.data[index].uv = (point.x / gw + .5, point.y / gh + .5)
+            uv.data[index].uv = strip_uv(point) if strip_uv else (point.x / gw + .5, point.y / gh + .5)
     lift = wall.matrix_world.to_3x3().inverted() @ Vector((0, 0, rise))
     for index in crown_vertices:
         mesh.vertices[index].co += lift

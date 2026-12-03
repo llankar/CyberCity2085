@@ -1371,7 +1371,12 @@ def build(name):
         elif kind == "wall":
             count = max(1, round(length/2))
             span = length/count
-            coping = slab_top if collapsed_tunnel else illustrated_worktop if penthouse else wall_top
+            coping = slab_top if collapsed_tunnel else illustrated_worktop if penthouse else blacksite_cap or wall_top
+            strip_uv = None
+            if blacksite_cap:
+                def strip_uv(point):
+                    along, across = (point.y, point.x - x) if vertical else (point.x, point.y - y)
+                    return along / 4.0, min(1.0, max(0.0, across / breadth + .5))
             for i in range(count):
                 offset = (i+.5)*span-length/2
                 center = (x if vertical else x+offset, y+offset if vertical else y, 0)
@@ -1383,7 +1388,7 @@ def build(name):
                         fit_wall_footprint(module, center, (breadth, span) if vertical else (span, breadth))
                         crown_height = max((module.matrix_world @ vertex.co).z for vertex in module.data.vertices)
                         rise = 1.7-crown_height
-                    project_wall_cap(module, coping, (gw, gh), rise=rise)
+                    project_wall_cap(module, coping, (gw, gh), rise=rise, strip_uv=strip_uv)
             if name.endswith("_abandoned_safehouse") and identifier in {"north_wall", "south_wall"}:
                 north = identifier == "north_wall"
                 opening_centers = (168,369,591,842) if north else (122,487,822)

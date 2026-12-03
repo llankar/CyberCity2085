@@ -576,7 +576,8 @@ def test_split_perimeters_have_level_textured_crowns_and_open_entrances():
             data = json.loads(model.read(size))
         assert_level_service_wall_caps(
             data, ("north_wall", "south_wall_w", "south_wall_e", "west_wall", "east_wall"),
-            "Original interior wall top artwork",
+            "Blacksite steel partition coping" if name == "city_interior_blacksite_lab"
+            else "Original interior wall top artwork",
         )
         survey, _ = fixtures(name)
         canvas_width = survey["canvas_size"][0]
