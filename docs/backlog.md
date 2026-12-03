@@ -1137,3 +1137,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Adoucir les dalles d’Ashfield et les surfaces de Ruined Clinic en conservant la géométrie.
 
 - [x] Vérifier le candidat Windows portable après la finition du Wasteland dans un profil isolé et avec le Godot embarqué.
+
+- [x] Vérifier le rythme des tours dans les deux variantes de Ruined Clinic avec le Godot du package.

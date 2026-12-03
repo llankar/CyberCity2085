@@ -6505,3 +6505,11 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Lancement EXE avec profil utilisateur isolé et PATH système réussi. SHA-256 identiques aux sources sélectionnées sur les 92 GLB de cartes et 254 exports d’unités. Le Godot embarqué importe 122/122 cartes et 250/250 identités, dont 230 avec animations, et couvre 291 actions alliées et 780 actions ennemies.
 - Deux combats isolés avec cinq alliés et trois ennemis passent sur Ashfield Ruins et Factory Floor. Sur trois phases par carte, p95 de 7,82 à 9,01 ms et de 6,04 à 8,89 ms, respectivement. Le scénario de Ruined Clinic échoue au placement initial des trois ennemis visibles. Son chargement natif et la capture ont été vérifiés indépendamment.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/dec03-map-tactical-review/package-final-candidate. TODO : scénario intérieur adapté aux lignes de vue de la clinique et bilan global de la couverture artistique et de l’équilibre.
+
+
+### DONE — Combat isolé dans les deux variantes de Ruined Clinic
+
+- Le scénario de cadence ouvre le placement à neuf cellules dans les couloirs de la clinique. Il conserve la ligne de vue, les cinq alliés et les trois rôles ennemis. Un placement impossible se termine désormais avec un diagnostic explicite. Aucun changement dans les règles du jeu.
+- Trois phases passent dans chacune des deux variantes avec le Godot du package Windows. Durées de 1,03 à 1,15 s et p95 de 7,06 à 9,31 ms. Ashfield passe aussi en régression. Le premier agent conserve ses PV dans la clinique, donc ce lot ne démontre pas de dégâts reçus par cet agent.
+- Sept tests d’équilibre d’escouade et la régression Godot des armes passent. Dans le scénario de zone, la salve retire 28 PV aux cibles groupées et 10 aux cibles espacées, contre 11 pour le tir de précision dans les deux cas.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/dec03-map-tactical-review/package-final-candidate, dossiers clinic-hallway et hallway-regression. TODO : bilan artistique par famille et examen de l’équilibre hors de ces scénarios.

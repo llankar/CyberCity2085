@@ -120,7 +120,10 @@ func run() -> void:
 			actors[role] = "enemy_novatek_hybrid_" + role
 	var roles := actors.keys()
 	var enemy_count := specialist_themes.size() if specialists else 9 if dense else roles.size()
-	var max_distance := 9 if dense or novatek else 4
+	# The clinic's deployment corridor has fewer than three free sightlines
+	# within four cells. Keep all three roles and use the longer hallway.
+	var clinic := full_squad and map_id in ["wasteland_inner_03_ruined_clinic", "wasteland_inner_08_ruined_clinic"]
+	var max_distance := 9 if dense or novatek or clinic else 4
 	for cell: Vector2i in board.reachable_cells(origin, max_distance + 2):
 		var distance := absi(cell.x - origin.x) + absi(cell.y - origin.y)
 		if distance < 2 or distance > max_distance or cell in occupied or not board.has_los(origin, cell, []):
@@ -136,7 +139,10 @@ func run() -> void:
 		enemies.append(unit)
 		if enemies.size() == enemy_count:
 			break
-	assert(enemies.size() == enemy_count)
+	if enemies.size() != enemy_count:
+		push_error("%s: placed %d of %d enemies with a line of sight from %s" % [map_id, enemies.size(), enemy_count, origin])
+		quit(1)
+		return
 	scene.enemy_units.assign(enemies)
 	if specialists:
 		# A regular mission preloads one faction; this fixture stages two.
