@@ -226,8 +226,13 @@ func play_hit(damage: int, hit: bool) -> void:
 		_pending_damage += damage
 		play_action("hit")
 		var kind := "impact_metal" if PRESENTATION.has_metal_impact(unit_data) else "impact_organic"
-		var center_y := native_health_top * 0.5 if not model_body_visible and native_health_top < 0.0 else -_sh * 0.5
-		CombatSignals.fx_at.emit(kind, position + Vector2(0, center_y))
+		var center := Vector2(0, -_sh * 0.5)
+		if not model_body_visible:
+			if native_target_local.is_finite():
+				center = native_target_local
+			elif native_health_top < 0.0:
+				center.y = native_health_top * 0.5
+		CombatSignals.fx_at.emit(kind, position + center)
 	else:
 		_pending_misses += 1
 

@@ -189,7 +189,9 @@ func _draw_body_impact(center: Vector2, progress: float, px: float, metal: bool)
 			var spark := center + direction * (5.0 + progress * (15.0 + float(i % 3) * 6.0)) * px
 			draw_line(spark, spark - direction * (6.0 * fade) * px, Color(1.0, 0.66, 0.24, fade), 1.7 * px, true)
 	else:
-		draw_arc(center, (5.0 + 13.0 * progress) * px, 0, TAU, 20, Color(1.0, 0.46, 0.40, fade), 2.0 * px, true)
+		var radius := (5.0 + 13.0 * progress) * px
+		draw_arc(center, radius, 0, TAU, 20, Color(0.13, 0.025, 0.035, fade * 0.85), 4.0 * px, true)
+		draw_arc(center, radius, 0, TAU, 20, Color(1.0, 0.46, 0.40, fade), 2.0 * px, true)
 		draw_circle(center, 8.0 * fade * px, Color(1.0, 0.63, 0.51, 0.35 * fade), true)
 
 

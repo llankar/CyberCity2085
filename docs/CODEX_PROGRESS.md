@@ -5767,3 +5767,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Sur Convoy Crossing, le cercle du panneau cible couvrait le torse des trois ennemis observés. visual_hud.gd relie désormais le panneau au côté du cadre de ciblage pour les modèles natifs.
 - native_enemy_hit_batch.gd --compare capture Idle et Hit en Full HD au cadrage tactique. Godot 4.6.3 confirme les 11 dégâts, Hit puis Idle pour Four Arm Brawler, Armored Queen et Long Claw. La comparaison avant/après inspectée montre des torses dégagés. La réaction du Long Claw reste discrète sur le sol chargé.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/native-hit-silhouettes/side-link. Suite : examiner le contraste et l’amplitude des réactions sur d’autres terrains.
+
+### DONE — Contraste des impacts organiques en intérieur
+
+- combat_visual_fx.gd ajoute un contour sombre au flash organique. unit_visual.gd utilise le centre projeté du modèle quand le ciblage natif le fournit.
+- Server Room, Godot Compatibility Full HD : les trois tirs à 11 dégâts déclenchent Hit puis Idle. La comparaison inspectée montre un anneau plus distinct sur le Long Claw. Le mouvement de sa silhouette reste modeste. Weapon Balance passe en headless.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/native-hit-silhouettes/server/contrast. Suite : comparer les animations de certains ennemis peu lisibles et mesurer le contraste sur les décors extérieurs.

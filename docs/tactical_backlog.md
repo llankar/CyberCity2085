@@ -2873,3 +2873,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-IMPACT-OUTLINE-EDGE — Marge du contour vérifiée sur trois impacts de tir natifs, avec capture Full HD.
 
 - [x] GODOT-NATIVE-TARGET-SILHOUETTE — Liaison du panneau déplacée sur le côté. Trois réactions natives capturées sur Convoy Crossing.
+
+- [x] GODOT-ORGANIC-IMPACT-CONTRAST — Anneau d’impact comparé en Full HD dans Server Room. Animation du Long Claw encore discrète.
