@@ -5548,3 +5548,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le scénario --factory-dense utilise Factory Floor avec Rook, Longshot, Oracle, Null, le drone et neuf ennemis. Rook se déplace via le clic de case, joue Walk et dépense 1 PA. Le tir via la sélection de cible joue Shoot, dépense 1 PA et inflige 7 dégâts. Les PV affichés rejoignent les PV tactiques à l’impact.
 - Godot 4.6.3, Compatibility, Full HD : NATIVE_SQUAD_APPROACH_PASS, NATIVE_SQUAD_APPROACH_SHOT_PASS et NATIVE_ENEMY_PHASE_PACING_PASS. Trois phases adverses durent 1,28 à 1,33 s. P95 de 20,77 à 20,92 ms et pic à 50,75 ms. Les captures montrent que les silhouettes se recouvrent dans ce regroupement contrôlé. Preuves : E:/CyberCity2085-3d-lab/outputs/factory-dense-squad.
 - Suite : chercher d’où vient le coût restant dans cet intérieur et améliorer la lisibilité de l’unité ciblée lorsque plusieurs silhouettes se superposent.
+
+### DONE — Repère de cible ancré au modèle 3D
+
+- La fiche de cible en combat natif pointe sur la projection du centre du modèle. Un anneau rouge cerclé de sombre reste lisible sur les armures et dans un groupe serré. Le HUD 2D conserve son ancrage existant.
+- Godot 4.6.3, Compatibility, Full HD : le scénario Factory Floor à neuf ennemis vérifie l’écart inférieur à un pixel entre l’ancre HUD et la projection, puis les dégâts et trois phases adverses. WEAPON_BALANCE_CHECKS_PASSED en mode headless.
+- La comparaison montre le lien sur le robot choisi au milieu du groupe. Les silhouettes restent partiellement superposées. Preuves : E:/CyberCity2085-3d-lab/outputs/factory-native-target. Suite : évaluer la sélection après rotation et lors d’un déplacement de caméra dans un groupe dense.

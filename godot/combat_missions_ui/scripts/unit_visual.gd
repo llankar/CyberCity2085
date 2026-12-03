@@ -16,6 +16,7 @@ var model_body_visible := true
 var native_health_top := 0.0
 var native_health_lift := 0.0
 var native_vehicle_health_world_y := INF
+var native_target_local := Vector2.INF
 var pending_impact_damage := 0
 var model_action := "idle"
 var model_action_direction := Vector2.ZERO

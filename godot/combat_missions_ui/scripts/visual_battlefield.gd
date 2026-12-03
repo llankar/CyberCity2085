@@ -523,6 +523,13 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 			if direction.length_squared() > .000001:
 				actor.rotation.y = atan2(direction.x * GRID_COLS, direction.y * GRID_ROWS) + facing_offset
 			_update_actor_clip(actor, token.model_action, true)
+		if token.is_targeted:
+			var bounds: AABB = actor.get_meta("actor_bounds")
+			if bounds.has_volume():
+				var projected := _environment_point_to_world(actor.to_global(bounds.get_center()))
+				token.native_target_local = token.to_local(to_global(projected))
+		elif token.native_target_local.is_finite():
+			token.native_target_local = Vector2.INF
 		if actor.has_meta("throw_equipment"):
 			var throw_player := actor.get_meta("animation_player") as AnimationPlayer
 			var release_time := preload("res://scripts/combat_visual_fx.gd").THROW_RELEASE_TIME

@@ -260,6 +260,15 @@ func verify_squad_approach(scene, output: String) -> void:
 	await create_timer(0.12).timeout
 	await RenderingServer.frame_post_draw
 	assert(animation.current_animation == "Shoot")
+	var target_key := "e%d" % target_index
+	var target_token = scene._unit_tokens[target_key]
+	var target_model: Node3D = board._actor_models[target_key].model
+	var target_bounds: AABB = target_model.get_meta("actor_bounds")
+	var point: Vector2 = board._environment_point_to_world(target_model.to_global(target_bounds.get_center()))
+	var screen: Vector2 = board.get_global_transform_with_canvas() * point
+	var expected: Vector2 = scene._hud.get_global_transform_with_canvas().affine_inverse() * screen
+	assert(scene._hud.target_anchor_node == target_token and target_token.native_target_local.is_finite())
+	assert(scene._hud._target_anchor.distance_to(expected) < 1.0)
 	assert(root.get_texture().get_image().save_png(output.path_join("approach-shot.png")) == OK)
 	await create_timer(0.50).timeout
 	assert(scene._unit_tokens["e%d" % target_index].displayed_hp() == int(target.hp))

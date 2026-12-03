@@ -69,7 +69,9 @@ func _process(delta: float) -> void:
 	# panning, zoom and movement; portraits remain cached textures.
 	if not target_info.is_empty() and is_instance_valid(target_anchor_node):
 		var local_body := Vector2(0,-target_anchor_node._sh*0.5)
-		if target_anchor_node.has_method("_visible_body_rect"):
+		if not target_anchor_node.model_body_visible and target_anchor_node.native_target_local.is_finite():
+			local_body = target_anchor_node.native_target_local
+		elif target_anchor_node.has_method("_visible_body_rect"):
 			local_body = target_anchor_node._visible_body_rect().get_center()
 		var screen := target_anchor_node.get_global_transform_with_canvas()*local_body
 		var anchor := get_global_transform_with_canvas().affine_inverse()*screen
@@ -332,7 +334,11 @@ func _draw_target() -> void:
 	if linked:
 		draw_polyline(link,Color(ENEMY_COL,0.12),6,true)
 		draw_polyline(link,Color(ENEMY_COL,0.9),1.5,true)
-		draw_circle(anchor,3,ENEMY_COL)
+		if not target_anchor_node.model_body_visible and target_anchor_node.native_target_local.is_finite():
+			draw_arc(anchor, 10.0, 0, TAU, 24, Color(0.06, 0.015, 0.02), 4.0, true)
+			draw_arc(anchor, 10.0, 0, TAU, 24, ENEMY_COL, 1.8, true)
+		else:
+			draw_circle(anchor,3,ENEMY_COL)
 	_panel(rect,ENEMY_COL)
 	draw_rect(rect.grow(2),Color(ENEMY_COL,0.10),false,5)
 	var x := rect.position.x
