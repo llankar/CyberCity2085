@@ -73,6 +73,8 @@ func run() -> void:
 		fingerprint = (fingerprint + ":four-angles").sha256_text()
 	if not native_focus.is_empty():
 		fingerprint = (fingerprint + ":native-focus:" + native_focus).sha256_text()
+	if "--check-pod-cutaway" in args:
+		fingerprint = (fingerprint + ":check-pod-cutaway").sha256_text()
 	var focus_art: Dictionary=preload("res://scripts/environment_catalog.gd").art_maps().duplicate(true)
 	if not reference_catalog.is_empty():
 		var reference: Variant=JSON.parse_string(FileAccess.get_file_as_string(reference_catalog))
@@ -208,6 +210,9 @@ func run() -> void:
 					quit(1)
 					return
 				tracked_move_checked = true
+				if "--check-pod-cutaway" in args and not verify_pod_cutaway():
+					quit(1)
+					return
 			if "--armor-pair" in args and not tracked_move_checked:
 				var board = scene._battlefield
 				var first: Vector2 = board.cell_to_world(scene._cell_position(scene.player_units[0]))
@@ -402,6 +407,18 @@ func benchmark_rendered_frames(frame_count: int, active_effects := false) -> Dic
 		"static_memory_bytes":OS.get_static_memory_usage(),
 		"peak_static_memory_bytes":OS.get_static_memory_peak_usage()
 	}
+func verify_pod_cutaway() -> bool:
+	var hidden := false
+	var visible := false
+	for entry: Dictionary in scene._battlefield._occluders:
+		if "_pods" in str(entry.group.name):
+			hidden = hidden or not entry.group.visible
+			visible = visible or entry.group.visible
+	if not hidden or not visible:
+		push_error("Expected the selected operative's foreground pods alone to cut away")
+	return hidden and visible
+
+
 func verify_native_combatants() -> bool:
 	var checked := 0
 	for key: String in scene._unit_tokens:

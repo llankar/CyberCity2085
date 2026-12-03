@@ -701,6 +701,9 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 	var secondary_foci: Array[Vector3] = []
 	if active != null and active.visible:
 		focus = active.get_meta("cutaway_focus", focus)
+		# A prop may hide the operative's legs and selection tile while
+		# leaving the upper-body ray clear.
+		secondary_foci.append(active.position + Vector3.UP * minf(focus.x * 0.4, 0.25))
 	if show_squad_cutaway and active != null and active.visible:
 		for key: String in _actor_models:
 			if key == active_key or not key.begins_with("p"):

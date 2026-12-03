@@ -1293,3 +1293,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-ACTOR-MATERIALS : atténuer les hautes lumières intégrées aux atlas Rook et Longshot, comparer sur Grid 7 et rejouer le déplacement. La revue artistique des autres agents et cartes reste ouverte.
 
 - [ ] 3D-MIXED-INTERIOR : améliorer les couronnes de murs uniformes et examiner l’occultation par les cuves à Blacksite Lab. Le chargement de la formation, le déplacement et le benchmark Full HD sont vérifiés.
+
+- [x] 3D-POD-CUTAWAY : dégager le bas de l’agent sélectionné à Blacksite Lab. Les couronnes de murs restent dans le lot suivant.
