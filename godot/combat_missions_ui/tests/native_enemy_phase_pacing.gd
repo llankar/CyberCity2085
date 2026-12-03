@@ -20,7 +20,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and (ANIMAL_SCENARIOS.has(args[2]) or STARVER_SCENARIOS.has(args[2]) or args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--four-arm-brawler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers", "--corporate-psi", "--corporate-psi-reduced", "--human-psi", "--armored-psi-approach", "--armored-snipers", "--novatek"]))
+	assert(args.size() == 2 or (args.size() == 3 and (ANIMAL_SCENARIOS.has(args[2]) or STARVER_SCENARIOS.has(args[2]) or args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--four-arm-brawler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers", "--human-snipers", "--corporate-psi", "--corporate-psi-reduced", "--human-psi", "--armored-psi-approach", "--armored-snipers", "--novatek"]))
 		or (args.size() == 4 and args[2] in ["--factory-dense", "--cover-choice", "--wall-choice", "--squad", "--first-aid", "--longshot", "--composition-rifle", "--composition-support", "--reaction-lethal", "--human-psi"] and args[3].is_valid_identifier()),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args or "--corporate-psi-reduced" in args
@@ -131,18 +131,19 @@ func run() -> void:
 	var enemies: Array[Dictionary] = []
 	var robot_weapons := "--robot-weapons" in args
 	var corporate_snipers := "--corporate-snipers" in args or armored_snipers
+	var human_snipers := "--human-snipers" in args
 	var armored_psi_approach := "--armored-psi-approach" in args
 	var human_psi := "--human-psi" in args
 	var corporate_psi := "--corporate-psi" in args or "--corporate-psi-reduced" in args or armored_psi_approach or human_psi
 	var specialist_role := "psi" if corporate_psi else "sniper"
 	var specialist_themes := ["corp_37_power_armor", "corp_samurai_power_armor"] if armored_snipers else ["corp_37_robot", "corp_samurai_robot"]
-	if human_psi:
+	if human_psi or human_snipers:
 		specialist_themes = ["corp_37", "corp_samurai"]
 	elif armored_psi_approach:
 		specialist_themes = ["corp_37_power_armor", "corp_samurai_power_armor"]
 	elif corporate_psi:
 		specialist_themes.append_array(["corp_37_power_armor", "corp_samurai_power_armor"])
-	var specialists := corporate_snipers or corporate_psi
+	var specialists := corporate_snipers or corporate_psi or human_snipers
 	var actors := ACTORS if not robot_weapons else {
 		"heavy": "enemy_giant_robot_03_missile_artillery",
 		"sniper": "enemy_giant_robot_05_railgun_sniper",
@@ -256,7 +257,7 @@ func run() -> void:
 	var native_viewport_rid := native_viewport.get_viewport_rid()
 	var audio_events: Array[String] = []
 	var audio_listener := func(event: String): audio_events.append(event)
-	if robot_weapons or corporate_snipers:
+	if robot_weapons or corporate_snipers or human_snipers:
 		scene.get_node("/root/CombatSignals").audio_event.connect(audio_listener)
 	var capture_timing := OS.get_environment("CYBERCITY_TEST_PACE_CAPTURE") != "0"
 	if composition:
@@ -362,6 +363,20 @@ func run() -> void:
 					robot_effects[effect.kind] = true
 					if sample == 0 and capture_timing:
 						captures.append(save_timed_capture(output.path_join(effect.kind + "-shot.png")))
+			if human_snipers:
+				for effect: Dictionary in scene._visual_fx.effects:
+					if effect.kind != "fire":
+						continue
+					for index in specialist_themes.size():
+						var key := "e%d" % index
+						if robot_effects.has(key):
+							continue
+						var muzzle: Vector2 = board.weapon_muzzle_position(key, scene._unit_tokens)
+						if muzzle.is_finite() and muzzle.is_equal_approx(effect.from):
+							assert(effect.to.is_equal_approx(board.actor_body_center("p0")))
+							robot_effects[key] = true
+							if sample == 0 and capture_timing:
+								captures.append(save_timed_capture(output.path_join(key + "-human-sniper-shot.png")))
 			if corporate_psi:
 				for index in specialist_themes.size():
 					var key := "e%d" % index
@@ -418,6 +433,12 @@ func run() -> void:
 		if corporate_snipers:
 			assert(robot_effects.has("rail") and robot_effects.has("precision"), str(robot_effects))
 			assert(audio_events.count("fire_laser") == 1 and audio_events.count("fire_sniper") == 1, str(audio_events))
+		if human_snipers:
+			if robot_effects.size() != specialist_themes.size() or audio_events.count("fire_sniper") != specialist_themes.size():
+				push_error("Missing native human sniper muzzle or shot sound: %s %s" % [robot_effects, audio_events])
+				quit(1)
+				return
+			print("HUMAN_SNIPER_PHASE ", sample, " rifle_origins=", robot_effects.keys())
 		if corporate_psi:
 			assert(active_casts.size() == specialist_themes.size(), str(active_casts))
 		if human_psi:
@@ -442,8 +463,9 @@ func run() -> void:
 			" mean_shadow_draw_calls=", float(shadow_draw_calls) / frames.size())
 		print("PHASE_FRAME_PEAKS end_turn_cpu_ms=", end_turn_cpu_ms, " first_frame_ms=", first_frame_ms,
 			" intro_ms=", intro_peak_ms, " dispatch_ms=", dispatch_frame_ms, " actions_ms=", action_peak_ms)
-	if robot_weapons:
+	if robot_weapons or corporate_snipers or human_snipers:
 		scene.get_node("/root/CombatSignals").audio_event.disconnect(audio_listener)
+	if robot_weapons:
 		print("NATIVE_ROBOT_WEAPONS_PASS")
 	if full_squad:
 		assert(root.get_texture().get_image().save_png(output.path_join("squad-after-phase.png")) == OK)

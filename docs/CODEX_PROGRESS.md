@@ -7026,3 +7026,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - `native_enemy_phase_pacing.gd` vérifie les deux maillages exacts, leurs clips `PsiCast`, l’arrivée de l’effet au centre du modèle cible et le rattrapage des PV affichés après l’impact.
 - Convoy Crossing et Maintenance Depot passent trois phases chacun sur le catalogue actif. Dans cette fixture, les deux adversaires jouent leur animation à chaque phase et la cible passe de 200 à 196, 192, puis 188 PV. Les quatre phases sans écriture PNG se terminent en 0,935 à 0,943 s, avec un P95 de 2,31 à 3,33 ms sur RTX 5070 Ti. Captures et journaux sous E:/CyberCity2085-3d-lab/outputs/human-faction-psi.
 - TODO : intégrer les modifications au portable final et poursuivre la couverture des autres spécialistes. Aucun test de campagne.
+
+### DONE — Snipers humains de faction et origine native du tir
+
+- `finish_faction_human_snipers.py` conserve les deux corps d’élite et leurs animations, adapte la livrée et attache un fusil de précision texturé avec un point de départ du tir. Deux maillages exacts sont intégrés au catalogue actif et au sélecteur de livraison.
+- Convoy Crossing passe trois phases ennemies avec les deux tireurs. Les deux effets partent de leurs canons, atteignent la cible et demandent le son de précision. Le premier essai ne connectait pas le nouvel identifiant de scénario au registre audio du test. Le relancement passe. Le test vérifie les événements, sans écoute du mix.
+- Comparatif, captures de tir et empreintes sous E:/CyberCity2085-3d-lab/outputs/human-faction-snipers. Le contrôle de livraison passe avec 122 cartes indexées, 92 GLB de carte et 258 exports d’acteurs. TODO : revoir la prise en main du fusil sous d’autres angles et intégrer au portable. Aucun test de campagne.

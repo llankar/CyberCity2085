@@ -180,7 +180,7 @@ ANIMATED_ACTOR_IDS = (
       for faction in ("corp_37", "corp_samurai")
       for role in ("grunt", "elite", "heavy", "commander", "sniper", "psi")),
     *(f"enemy_novatek_hybrid_{role}" for role in ("grunt", "heavy", "sniper", "elite", "psi", "commander")),
-    "enemy_corp_37_psi", "enemy_corp_samurai_psi",
+    *(f"enemy_{faction}_{role}" for faction in ("corp_37", "corp_samurai") for role in ("psi", "sniper")),
 )
 STATIC_WRECK_IDS = tuple(f"{key}_crashed" for key in ANIMATED_ACTOR_IDS if key.startswith("vehicle_aerial_"))
 RELEASE_ACTOR_IDS = ANIMATED_ACTOR_IDS + STATIC_WRECK_IDS

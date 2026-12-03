@@ -1267,3 +1267,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Intégrer deux PSI humains de faction et vérifier le rendu de leur clip PsiCast.
 
 - [x] Vérifier les PSI humains Corp 37 et Corp Samurai pendant trois phases ennemies sur deux cartes.
+
+- [x] Intégrer les snipers humains Corp 37 et Corp Samurai avec leurs fusils et départs de tir natifs.

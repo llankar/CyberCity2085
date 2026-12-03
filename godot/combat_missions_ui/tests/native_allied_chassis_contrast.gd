@@ -17,22 +17,28 @@ const FACTION_PSI := [
 	["agent_diverse_11_rail_sniper", "enemy_corp_37_psi"],
 	["agent_diverse_16_heavy_breacher", "enemy_corp_samurai_psi"],
 ]
+const FACTION_SNIPERS := [
+	["agent_diverse_11_rail_sniper", "enemy_corp_37_sniper"],
+	["agent_diverse_16_heavy_breacher", "enemy_corp_samurai_sniper"],
+]
 
 func _initialize() -> void:
 	run.call_deferred()
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 3 or (args.size() == 4 and args[3] in ["--snipers", "--legacy-specialists", "--faction-psi"]),
+	assert(args.size() == 3 or (args.size() == 4 and args[3] in ["--snipers", "--legacy-specialists", "--faction-psi", "--faction-snipers"]),
 		"Expected map GLB, actor root, evidence directory and optional scenario")
 	var legacy := "--legacy-specialists" in args
 	var faction_psi := "--faction-psi" in args
+	var faction_snipers := "--faction-snipers" in args
 	var scenario := args[3] if args.size() == 4 else ""
 	var pairs: Array = {"--legacy-specialists": LEGACY_SPECIALISTS, "--snipers": SNIPERS,
-		"--faction-psi": FACTION_PSI}.get(scenario, CHASSIS)
+		"--faction-psi": FACTION_PSI, "--faction-snipers": FACTION_SNIPERS}.get(scenario, CHASSIS)
 	var enemy_themes: Array = {"--legacy-specialists": ["raider", "corp_37"],
 		"--snipers": ["corp_37_power_armor", "corp_samurai_power_armor"],
-		"--faction-psi": ["corp_37", "corp_samurai"]}.get(scenario, [])
+		"--faction-psi": ["corp_37", "corp_samurai"],
+		"--faction-snipers": ["corp_37", "corp_samurai"]}.get(scenario, [])
 	var output := args[2]
 	root.size = Vector2i(1920, 1080)
 	var fixture := output.path_join("handoff.json")
@@ -109,10 +115,10 @@ func run() -> void:
 				push_error("Wrong native model for " + key + ": " + str(model.get_meta("catalogue_model_key")))
 				quit(1)
 				return
-		if legacy or faction_psi:
+		if legacy or faction_psi or faction_snipers:
 			var enemy_key := "e%d" % index
-			var action := "fire" if legacy and index == 0 else "psi"
-			scene._unit_tokens[enemy_key].play_action(action)
+			var action := "fire" if faction_snipers or (legacy and index == 0) else "psi"
+			scene._unit_tokens[enemy_key].play_action(action, field.cell_to_world(ally))
 			field.sync_environment_actor(scene._unit_tokens, enemy_key)
 			var clip: AnimationPlayer = field.actor_animation_player(enemy_key)
 			var expected := "Shoot" if action == "fire" else "PsiCast"
@@ -121,6 +127,10 @@ func run() -> void:
 				quit(1)
 				return
 			clip.seek(0.26, true)
+			if faction_snipers and not field.weapon_muzzle_position(enemy_key, scene._unit_tokens).is_finite():
+				push_error("Missing native rifle muzzle")
+				quit(1)
+				return
 			print("NATIVE_SPECIALIST_ACTION ", pairs[index][1], " ", expected)
 		await RenderingServer.frame_post_draw
 		assert(root.get_texture().get_image().save_png(output.path_join("pair-%d.png" % index)) == OK)
