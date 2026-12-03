@@ -528,3 +528,20 @@ def test_neon_market_floor_is_embedded_in_portable_map():
     image = doc["images"][doc["textures"][texture]["source"]]
     view = doc["bufferViews"][image["bufferView"]]
     assert model.bin[view["byteOffset"]:view["byteOffset"] + 8] == b"\x89PNG\r\n\x1a\n"
+
+
+@pytest.mark.parametrize("name", [
+    "city_district_holo_square",
+    "city_transit_freight_yard",
+    "wasteland_city_04_flooded_civic_square",
+])
+def test_portable_selects_reviewed_cutaway_surfaces(name):
+    from portable_catalogue import LAB, select_map_exports
+
+    source = catalogue_environment(name)
+    if not source.is_file():
+        pytest.skip("Build the experimental catalogue on E: first")
+    key = f"maps_3d/{name}.glb"
+    root = LAB / "current-catalogue"
+    approvals = json.loads(Path(__file__).with_name("optimized_map_exports.json").read_text())
+    assert select_map_exports({key: source}, root, approvals)[key] == root / key

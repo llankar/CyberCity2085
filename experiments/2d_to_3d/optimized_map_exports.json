@@ -162,5 +162,17 @@
   "maps_3d/wasteland_city_02_burned_market_block.glb": {
     "source": "93e71ec672cebab486a2bd37d41f6c9787868616a2917ee90b0e845c7a95c94a",
     "optimized": "99f6e6a1f2c244755f9a6579a05cdd01a81ab0bfe4ae268af54997863222c3b1"
+  },
+  "maps_3d/city_district_holo_square.glb": {
+    "source": "c473c5ace7cb876cfc124e070202e203e6a7e36f5c699b3d0a337fccf09d1cc5",
+    "optimized": "8f3218d3533cab1b17a0ee68e63efd882946cfb0fd15a6a69881a6672e3cf2cf"
+  },
+  "maps_3d/city_transit_freight_yard.glb": {
+    "source": "be581546ad328886e0b2a48ac9abbc00fc905ac8920c378fe73c083a19bf77c2",
+    "optimized": "ee1d4991ffb391197ee4216914b428c020b57a94261d358f63dd89edf16bfc6c"
+  },
+  "maps_3d/wasteland_city_04_flooded_civic_square.glb": {
+    "source": "c97c5cd53d13ef652186e2dd1c579f4616d260be9aba46748497bdb73e8dea94",
+    "optimized": "abf090ef160a30906a965d35864a42ef95e637d36643d03ceb392f7b14dc431a"
   }
 }

@@ -1301,3 +1301,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Texturer les dessus des murs périphériques de Blacksite Lab et préserver l’entrée sud.
 
 - [x] Lot de couronnes acier tirées des illustrations d’origine pour Blacksite Lab, CyberCity Inner 06, Control Center et Command Deck. Revue des autres familles à poursuivre.
+
+- [x] Préserver dans la sélection portable les finitions validées de Holo Square, Freight Yard et Flooded Civic Square.
