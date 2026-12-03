@@ -48,8 +48,19 @@ func run() -> void:
 	assert(muzzle.is_finite())
 	assert(actor.get_meta("drawn_equipment").all(func(part: Node3D): return part.is_visible_in_tree()))
 	assert(actor.get_meta("melee_equipment").all(func(part: Node3D): return not part.is_visible_in_tree()))
-	player.pause()
-	player.seek(0.22, true)
+	# Let the live firing animation reach its authored contact pose before sampling it.
+	while player.current_animation == "Shoot" and player.current_animation_position < 0.22 \
+			and Time.get_ticks_msec() < deadline:
+		await process_frame
+	assert(player.current_animation == "Shoot")
+	var skeleton := actor.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	var right := skeleton.find_bone("DEF-hand.R")
+	var left := skeleton.find_bone("DEF-hand.L")
+	assert(right >= 0 and left >= 0)
+	var hand_distance := skeleton.get_bone_global_pose(right).origin.distance_to(
+		skeleton.get_bone_global_pose(left).origin)
+	assert(hand_distance < 0.12, "The support hand must reach the firing hand at contact")
+	print("ROOK_FIRE_POSE time=", player.current_animation_position, " hand_distance=", hand_distance)
 	scene._camera.zoom = Vector2.ONE * scene._close_zoom()
 	scene._camera.position = field.actor_body_center("p0")
 	scene._camera.force_update_scroll()
