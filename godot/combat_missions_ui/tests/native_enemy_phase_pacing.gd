@@ -122,6 +122,8 @@ func run() -> void:
 			unit.merge({"position": cell, "enemy_subtype": specialist_role, "enemy_theme": specialist_themes[enemies.size()], "visual_asset": ""}, true)
 		else:
 			unit.merge({"position": cell, "enemy_subtype": role, "enemy_theme": "novatek_hybrid" if novatek else "", "visual_asset": actors[role]}, true)
+			if novatek:
+				unit["name"] = "Novatek " + role.capitalize()
 		enemies.append(unit)
 		if enemies.size() == enemy_count:
 			break
@@ -299,6 +301,24 @@ func run() -> void:
 		print("NATIVE_ROBOT_WEAPONS_PASS")
 	if full_squad:
 		assert(root.get_texture().get_image().save_png(output.path_join("squad-after-phase.png")) == OK)
+	if novatek:
+		for key: String in actors.values():
+			assert(scene._load_tex("assets/units/%s_512.png" % key) != null)
+			assert(scene._load_tex("assets/ui/portraits/%s_portrait.png" % key) != null)
+		scene.active_player_index = 0
+		scene._on_action_pressed("Rifle Burst")
+		var target := -1
+		for index in scene.enemy_units.size():
+			if scene._is_enemy_visible_to_player(index):
+				target = index
+				break
+		assert(target >= 0)
+		scene.selected_target_index = target
+		scene._sync_display()
+		var visual_id: String = scene.enemy_units[target].visual_asset
+		assert(scene._hud.target_info.get("portrait") == scene._load_tex("assets/ui/portraits/%s_portrait.png" % visual_id))
+		await RenderingServer.frame_post_draw
+		assert(root.get_texture().get_image().save_png(output.path_join("target-portrait.png")) == OK)
 	var report := FileAccess.open(output.path_join("phase-report.json"), FileAccess.WRITE)
 	report.store_string(JSON.stringify({"map": map_id, "allies": scene.player_units.size(),
 		"enemies": enemy_count, "adapter": RenderingServer.get_video_adapter_name(),

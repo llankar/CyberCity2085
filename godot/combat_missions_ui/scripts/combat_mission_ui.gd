@@ -3662,7 +3662,9 @@ func _update_visual_context() -> void:
 	if not _visual_enemy_portraits.has(cache_key):
 		var portrait: Texture2D
 		if visual_key.is_valid_identifier():
-			portrait = _load_tex("assets/units/%s_512.png" % visual_key)
+			portrait = _load_tex("assets/ui/portraits/%s_portrait.png" % visual_key)
+			if portrait == null:
+				portrait = _load_tex("assets/units/%s_512.png" % visual_key)
 			if portrait == null:
 				portrait = _load_tex("assets/units/%s.png" % visual_key)
 		var portrait_path := "assets/ui/portraits/enemy_%s_%02d.png" % [theme,(portrait_key.hash() & 0x7fffffff)%20+1]

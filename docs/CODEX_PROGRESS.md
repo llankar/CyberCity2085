@@ -6191,3 +6191,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Godot 4.6.3 Compatibility, Full HD : six modèles exacts dans un handoff Novatek à risque 8 sur Command Deck, 30 choix de clips vérifiés, et trois phases ennemies sur Convoy Crossing avec cinq alliés et six hybrides. Les régressions d’art Mutant, Starver et Raider et deux tests Python passent.
 - Fichiers : build_novatek_hybrids.py, finish_playable_heavy_armor.py, portable_catalogue.py, encounter_generator.gd, portable_actor_catalogue_regression.gd et native_enemy_phase_pacing.gd. GLB et index local sur E:. Preuves sur E:/CyberCity2085-3d-lab/outputs/novatek-hybrids.
 - TODO : revue de lisibilité rapprochée du lot et portraits Novatek. Les portraits et la présentation de repli 2D utilisent les illustrations génériques existantes.
+
+### DONE — Portraits tactiques et sprites de repli Novatek
+
+- Six sprites transparents et six portraits de cible proviennent des GLB Novatek actifs. Les cadrages rapprochés rendent visibles les masques, implants et protections à la taille du panneau de cible. Le HUD privilégie un portrait propre à l’identifiant lorsqu’il existe.
+- Blender 4.5.17 a produit les rendus. Les sprites ont été recadrés à l’alpha, redimensionnés à 352 × 480 au maximum et centrés dans un cadre transparent de 384 × 512. Les douze PNG de production totalisent environ 1,13 Mo.
+- Godot 4.6.3 sur Convoy Crossing : trois phases ennemies vérifiées. Le scénario confirme le chargement des douze images et la sélection du portrait de la cible Novatek dans le HUD. Preuves sur E:/CyberCity2085-3d-lab/outputs/novatek-unit-art, contact-sheet.png et target-portrait.png.
+- Fichiers : render_novatek_fallbacks.py, combat_mission_ui.gd, native_enemy_phase_pacing.gd, assets/units et assets/ui/portraits. Les sprites de repli sont des poses statiques. TODO : préparer la prochaine revue jouée du catalogue et vérifier l’intégration des ressources dans la sélection Windows.
