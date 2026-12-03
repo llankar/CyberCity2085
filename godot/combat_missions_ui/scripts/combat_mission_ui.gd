@@ -397,7 +397,7 @@ func _connect_signals() -> void:
 	CombatSignals.unit_clicked.connect(_on_unit_clicked)
 	CombatSignals.fx_at.connect(func(kind: String, pos: Vector2):
 		if visual_mode: _visual_fx.burst(kind,pos,pos,0.2 if kind == "impact" else 0.0))
-	CombatSignals.cell_hovered.connect(_visual_cell_hovered)
+	CombatSignals.cell_hovered.connect(_on_pointer_cell_hovered)
 	CombatSignals.unit_hovered.connect(_visual_unit_hovered)
 
 # ─── Display sync ─────────────────────────────────────────────────────────────
@@ -1077,9 +1077,13 @@ func _input(event: InputEvent) -> void:
 			if not _drag_started:
 				_drag_started = true
 				_battlefield.pan_lock = true
+				if _action_type(selected_action) == "FIRE_AOE":
+					_visual_cell_hovered(Vector2i(-1, -1))
 			var delta := (mme.position - _pan_start_screen) / _camera.zoom.x
 			_camera.position = _pan_start_cam - delta
 			get_viewport().set_input_as_handled()
+	elif event is InputEventMouseMotion and _action_type(selected_action) == "FIRE_AOE":
+		_preview_area_at_pointer(event.position)
 
 func _zoom_at(cursor_screen: Vector2, factor: float) -> void:
 	var old_zoom := _camera.zoom.x
@@ -3602,6 +3606,23 @@ func _update_visual_context() -> void:
 			if lost_points > 0:
 				shot_label += " · COVER −%d" % lost_points
 		_hud.target_info["chance_label"] = shot_label
+
+func _on_pointer_cell_hovered(cell: Vector2i) -> void:
+	if _action_type(selected_action) != "FIRE_AOE":
+		_visual_cell_hovered(cell)
+
+func _preview_area_at_pointer(screen_point: Vector2) -> void:
+	var no_cell := Vector2i(-1, -1)
+	if _hud.blocks_map_input(screen_point):
+		_visual_cell_hovered(no_cell)
+		return
+	var picked := _pick_map_unit(screen_point)
+	if picked != null:
+		var id := int(picked.get("unit_id"))
+		_visual_cell_hovered(_cell_position(enemy_units[id]) if bool(picked.get("is_enemy")) and id >= 0 and id < enemy_units.size() else no_cell)
+		return
+	var world_point := get_viewport().get_canvas_transform().affine_inverse() * screen_point
+	_visual_cell_hovered(_battlefield.world_to_cell(world_point) if _battlefield.battlefield_rect.has_point(world_point) else no_cell)
 
 func _visual_cell_hovered(cell: Vector2i) -> void:
 	if cell.x < 0 or cell.y < 0 or cell.x >= GRID_COLS or cell.y >= GRID_ROWS:

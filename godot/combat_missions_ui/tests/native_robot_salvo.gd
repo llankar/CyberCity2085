@@ -94,6 +94,28 @@ func run() -> void:
 	var ap_before: int = scene.player_units[0].ap
 	scene._on_action_pressed("Missile Salvo")
 	scene._visual_unit_hovered(0, true)
+	if mixed_lethal:
+		var pointer := InputEventMouseMotion.new()
+		var picked_enemy := false
+		await process_frame
+		for index in enemies.size():
+			var token: Node2D = scene._unit_tokens["e%d" % index]
+			var feet := token.get_global_transform_with_canvas().origin
+			for offset in range(0, 900):
+				var point := feet + Vector2((offset % 30 - 15) * 2, -(offset / 30) * 3)
+				var world := root.get_canvas_transform().affine_inverse() * point
+				if board.world_to_cell(world) != enemies[index].position and scene._pick_map_unit(point) == token:
+					pointer.position = point
+					scene._input(pointer)
+					assert(board.blast_preview_center == enemies[index].position)
+					picked_enemy = true
+					break
+			if picked_enemy:
+				break
+		assert(picked_enemy, "The fixture must exercise a model silhouette over a different ground tile")
+		pointer.position = Vector2(500, 1040)
+		scene._input(pointer)
+		assert(board.blast_preview_label.is_empty(), "The HUD clears the pointer forecast")
 	var preview_loss := 0
 	for unit in enemies:
 		var offset: Vector2i = unit.position - target

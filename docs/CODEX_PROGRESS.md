@@ -5626,3 +5626,8 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le survol d’une zone valide affiche le coût en PA, le nombre d’ennemis visibles touchés et la perte totale de PV prévue pour eux. Le calcul de distance et de dégâts est partagé avec la résolution, et la prévision est plafonnée aux PV restants des cibles. Les ennemis masqués ou déjà neutralisés ne sont pas comptés.
 - Convoy Crossing, Godot 4.6.3 Compatibility, 1920 × 1080 : Missile Salvo annonce 2 PA, 3 cibles visibles et 19 PV retirés, dont une cible à 1 PV. La résolution confirme le total, et l’aperçu disparaît en quittant la case et après le tir. Régressions brouillard de guerre et équilibre des armes réussies. Le journal natif contient un avertissement SDL de calibration de manette.
 - Capture et journaux : E:/CyberCity2085-3d-lab/outputs/native-salvo-preview. Suite : comparer l’utilisation de Missile Salvo à un tir direct sous un budget de PA identique.
+
+### DONE — Visée de zone sur les silhouettes 3D
+
+- Le survol avec Missile Salvo utilise la même sélection 3D que le clic. Le centre prévisualisé suit la case tactique même quand le corps se projette sur une autre case. Le HUD et le déplacement caméra effacent la prévision.
+- Godot 4.6.3 Compatibility, Convoy Crossing, 1080p : NATIVE_ROBOT_SALVO_PASS et GODOT_FOG_OF_WAR_CHECKS_PASSED. Le scénario vérifie le centre après survol du corps et la disparition sur le HUD. Preuves : E:/CyberCity2085-3d-lab/outputs/native-salvo-pointer. Le coût de la sélection au survol dans les grandes mêlées reste à mesurer.
