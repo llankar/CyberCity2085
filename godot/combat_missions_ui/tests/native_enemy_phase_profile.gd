@@ -75,6 +75,11 @@ func run() -> void:
 			for entry: Dictionary in board._actor_models.values():
 				for mesh in entry.model.find_children("*", "MeshInstance3D", true, false):
 					mesh.layers = 0
+		"no_actor_animation":
+			for entry: Dictionary in board._actor_models.values():
+				var player := entry.model.get_meta("animation_player", null) as AnimationPlayer
+				if player != null:
+					player.active = false
 		"no_effects":
 			scene._visual_fx.hide()
 		"no_3d":
@@ -90,6 +95,8 @@ func run() -> void:
 			quit(1)
 			return
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	print("PROFILE_MODE ", render_mode, " native_viewport=", board._environment_view.size,
+		" actor_count=", board._actor_models.size())
 	for sample in 3:
 		seed(1)
 		var frames: Array[float] = []

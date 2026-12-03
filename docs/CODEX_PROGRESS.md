@@ -5517,3 +5517,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le profil natif sépare désormais l’entrée en phase, la résolution et les animations. Sur Factory Floor avec cinq alliés et trois ennemis, le plus gros pic des trois tours coïncidait avec la première trame après End Turn.
 - L’entrée en phase adverse réutilise la visibilité courante puisque les unités et les obstacles restent en place à ce moment. Godot 4.6.3, Compatibility, 1080p : trois tours réussis sur Factory Floor et Convoy Crossing, avec visibilité identique au changement de phase. La régression ciblée du brouillard passe aussi.
 - Factory Floor : coût CPU du changement de phase de 13,73–15,37 ms avant à 3,65–3,86 ms après. Première trame de 43,11–52,53 ms avant à 24,76–40,41 ms après. Des pics de plus de 33 ms restent pendant les actions. Journaux : E:/CyberCity2085-3d-lab/outputs/full-squad-phase-peaks. Suite : mesurer le coût des animations avec un groupe adverse plus dense.
+
+### DONE — Profil différentiel avec douze ennemis
+
+- native_enemy_phase_profile.gd ajoute un mode de mesure qui suspend les AnimationPlayer des acteurs et journalise le nombre d’acteurs ainsi que la résolution native. Le mode normal du jeu conserve toutes ses animations.
+- Godot 4.6.3, Compatibility, Convoy Crossing, 1080p avec viewport 3D de 5120 × 3584 : sept séries réussies, trois phases par série. Douze ennemis, le drone allié et le VTOL. Les PV du drone suivent 1938, 1876 puis 1834 dans chaque série.
+- P95 par phase : 16,94–19,06 ms sur les quatre références, 16,06–17,60 ms sans maillages d’acteurs, 16,51–18,01 ms sans animation et 18,10–19,63 ms sans occultation des accessoires 2D. Le recouvrement ne démontre pas de gain robuste sur l’animation seule, et les mesures n’incluent pas un profil GPU. Journaux : E:/CyberCity2085-3d-lab/outputs/dense-native-performance.
+- Suite : poursuivre la revue visuelle au zoom tactique sur une carte intérieure et une carte de transport avec les modèles actifs.
