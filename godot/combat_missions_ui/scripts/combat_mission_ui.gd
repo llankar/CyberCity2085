@@ -1988,6 +1988,7 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 func _present_player_attack_result(key: String, damage: int, hit: bool, lethal: bool, delay: float,
 		final_shot_hp := 0) -> bool:
 	var token = _unit_tokens.get(key)
+	var impact_audio := _impact_audio_event(token.unit_data) if hit and is_instance_valid(token) else ""
 	var deferred := delay > 0.0 and (not lethal or final_shot_hp > 0) and is_inside_tree() and is_instance_valid(token)
 	var pending_damage := (final_shot_hp if lethal else damage) if deferred and hit else 0
 	if pending_damage > 0 and is_instance_valid(token):
@@ -1997,6 +1998,8 @@ func _present_player_attack_result(key: String, damage: int, hit: bool, lethal: 
 			token.pending_impact_damage -= pending_damage
 			if delay <= 0.0 or not token._death:
 				token.play_hit(damage, hit)
+				if not impact_audio.is_empty():
+					CombatSignals.audio_event.emit(impact_audio)
 				if lethal:
 					token.play_death()
 			token.queue_redraw()
@@ -2009,6 +2012,19 @@ func _present_player_attack_result(key: String, damage: int, hit: bool, lethal: 
 	else:
 		present.call()
 	return deferred
+
+func _impact_audio_event(target: Dictionary) -> String:
+	var role := str(target.get("role", ""))
+	var theme := str(target.get("enemy_theme", ""))
+	var asset := str(target.get("visual_asset", ""))
+	var asset_type := str(target.get("asset_type", ""))
+	if bool(target.get("is_vehicle", false)) or not str(target.get("vehicle_key", "")).is_empty():
+		return "hit_metal"
+	var plating := ["robot", "power_armor", "heavy_armor", "vehicle"]
+	for material_role: String in plating:
+		if role == material_role or material_role in theme or material_role in asset or material_role in asset_type:
+			return "hit_metal"
+	return "hit_organic"
 
 func _overwatch_weapon(unit: Dictionary) -> String:
 	for action: String in unit.get("available_actions", []):
@@ -2643,6 +2659,7 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 	elif fire_effect == "rail":
 		enemy_audio = "fire_laser"
 	var target_hp_before := int(target.get("hp", 0))
+	var target_impact_audio := _impact_audio_event(target)
 	var explosive_impact := attack_type == "FIRE" and (
 		visual_asset == VisualFX.EXPLOSIVE_THROWER or fire_effect == "rocket")
 	var present_attack := func(hit: bool, amount: int, lethal: bool):
@@ -2684,7 +2701,7 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 						recipient.play_death()
 						if visual_mode:
 							recipient.show()
-				CombatSignals.audio_event.emit("hit" if hit else "miss")
+				CombatSignals.audio_event.emit(target_impact_audio if hit else "miss")
 			if attack_type == "FIRE" and animate_feedback and is_inside_tree():
 				create_tween().tween_callback(impact).set_delay(impact_delay)
 			else:

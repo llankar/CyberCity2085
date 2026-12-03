@@ -2768,3 +2768,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Fragment flottant retiré de la silhouette du Bike Scout. Roulage et tir natifs revérifiés.
 
 - DONE — Sons de Railgun Sniper et Missile Artillery différenciés et événements vérifiés sur trois tours mixtes.
+
+- DONE — Sons d’impact organique et métallique raccordés aux réactions des cibles. Délais et mouvement réduit vérifiés.

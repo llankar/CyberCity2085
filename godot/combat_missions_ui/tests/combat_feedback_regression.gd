@@ -63,6 +63,27 @@ func run() -> void:
 	assert(emp_label.begins_with("SHOT: ") and lock_label.begins_with("SHOT: "))
 	assert(int(lock_label.get_slice(" ", 1)) - int(emp_label.get_slice(" ", 1)) == 20,
 		"Both previews use the same cover and show Sensor Lock's precision bonus")
+	var impacts: Array[String] = []
+	var record_impact := func(event: String):
+		if event.begins_with("hit"):
+			impacts.append(event)
+	var signals := root.get_node("CombatSignals")
+	signals.audio_event.connect(record_impact)
+	var enemy_token = scene._unit_tokens.e0
+	var saved_target: Dictionary = enemy_token.unit_data
+	enemy_token.unit_data = saved_target.duplicate()
+	enemy_token.unit_data["enemy_theme"] = "corp_samurai_robot"
+	assert(scene._present_player_attack_result("e0", 3, true, false, 0.02))
+	assert(impacts.is_empty(), "Impact audio waits for the projectile")
+	await create_timer(0.06).timeout
+	await process_frame
+	assert(impacts == ["hit_metal"], str(impacts))
+	enemy_token.unit_data["enemy_theme"] = "mutant"
+	enemy_token.unit_data["visual_asset"] = "enemy_mutant_01_hulk"
+	scene._present_player_attack_result("e0", 3, true, false, 0.0)
+	assert(impacts == ["hit_metal", "hit_organic"], str(impacts))
+	enemy_token.unit_data = saved_target
+	signals.audio_event.disconnect(record_impact)
 	var vehicles := {"agent_vehicle":{"name":"arrival VTOL"},"enemy_vehicle":{"name":"enemy vehicle"}}
 	for path in ["city_interior_blacksite_lab.png", "cybercity_inner_02_safehouse.png", "wasteland_inner_01_bunker.png", "city_maintenance_tunnel.png"]:
 		scene.handoff = {"map":{"path":"assets/maps/"+path}}

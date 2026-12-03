@@ -140,6 +140,7 @@ func run() -> void:
 			assert(audio_events.count("fire_laser") == 1 and audio_events.count("explosion_small") == 1,
 				str(audio_events))
 			assert("fire" not in audio_events and "fire_sniper" not in audio_events, str(audio_events))
+			assert(audio_events.count("hit_metal") == 2 and "hit_organic" not in audio_events, str(audio_events))
 		frames.sort()
 		print("PHASE ", sample, " duration_ms=", (last-start)/1000.0,
 			" dispatch_ms=", (dispatch-start)/1000.0,

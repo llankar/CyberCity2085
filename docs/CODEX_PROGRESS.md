@@ -5398,3 +5398,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Railgun Sniper utilise l’impulsion énergétique existante. Missile Artillery et Anti-Air jouent l’explosion à l’arrivée du projectile. Les attaques, dégâts et portées restent ceux du combat existant.
 - Godot 4.6.3, Convoy Crossing, RTX 5070 Ti, 1080p : trois tours mixtes avec le Railgun Sniper et le Missile Artillery. NATIVE_ROBOT_WEAPONS_PASS, exactement un événement énergétique et un événement d’explosion par tour, avec les deux effets visuels. Le Phantom passe de 200 à 140 PV. Les tests Fog of War et Weapon Balance passent.
 - Preuve : E:/CyberCity2085-3d-lab/outputs/native-robot-weapon-audio. La sortie audio était désactivée pendant ce test et le modèle Anti-Air n’a pas été joué. Un pic de 211 ms est observé au premier tour. Suite : comparer d’autres groupes de robots et affiner les réactions aux impacts.
+
+### DONE — Sons d’impact selon la cible
+
+- Les impacts sur robots, véhicules et armures motorisées utilisent le son métallique. Les autres unités utilisent le son organique. Le retour sonore du joueur est déclenché avec la réaction de la cible, y compris si celle-ci est différée par le vol du projectile.
+- Godot 4.6.3 : COMBAT_FEEDBACK_CHECKS_PASSED, avec vérification de l’attente avant le son. Trois tours natifs sur Convoy Crossing testent deux impacts métalliques par tour sur le Phantom. Server Room à 1080p : six tirs sur Rook, Hit observé, premier impact à 233 ms, et le mode réduit résout la séquence immédiatement après la pause d’ouverture.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/material-impact-audio. La sortie audio était désactivée. Le scénario dense relève maintenant les départs via les effets visuels, puisque les roquettes jouent à l’arrivée. Suite : comparer la lisibilité des impacts visuels sur les mêmes cibles.

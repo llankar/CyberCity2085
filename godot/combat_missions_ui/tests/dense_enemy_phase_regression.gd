@@ -70,17 +70,22 @@ func run() -> void:
 	scene._end_player_turn()
 	var first_turn: float = scene.elapsed_time
 	var fire_times: Array[float] = []
+	var fire_origins := {}
 	var hit_times: Array[float] = []
 	var hit_actions: Array[String] = []
 	root.get_node("CombatSignals").audio_event.connect(func(key: String):
-		if key == "fire": fire_times.append(scene.elapsed_time-first_turn)
-		elif key in ["hit", "miss"]:
+		if key in ["hit_organic", "miss"]:
 			hit_times.append(scene.elapsed_time-first_turn)
-			if key == "hit": hit_actions.append(scene._unit_tokens.p0.model_action)
+			if key == "hit_organic": hit_actions.append(scene._unit_tokens.p0.model_action)
 	)
 	var captured_hit := false
 	while scene.turn_number == turn and scene.elapsed_time-first_turn < 8:
 		await process_frame
+		# Each shooter has a distinct origin. Launch audio is optional for rockets.
+		for effect: Dictionary in scene._visual_fx.effects:
+			if effect.kind in ["fire", "rail", "rocket", "flame"] and not fire_origins.has(effect.from):
+				fire_origins[effect.from] = true
+				fire_times.append(scene.elapsed_time - first_turn - effect.age)
 		if not hit_target.is_empty() and not captured_hit:
 			assert(board._actor_scenes.get("individual/" + hit_target) != null)
 			var animation: AnimationPlayer = board._actor_models.p0.model.get_meta("animation_player")
