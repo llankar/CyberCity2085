@@ -2939,3 +2939,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-RAIDER-HARPOON-MUZZLE — Origine raccordée à la pointe visible, GLB local mis à jour et phase ennemie vérifiée.
 - [x] GODOT-RAIDER-HARPOON-FX — Pointe et câble lisibles en vol dans le combat natif.
 - [x] GODOT-RAIDER-SCRAP-SNIPER-MUZZLE — Raccord du canon intégré au GLB local et vérifié dans la phase ennemie native.
+- [x] GODOT-RAIDER-SAFEHOUSE — Phase intérieure isolée : sniper, PSI et commandant vérifiés avec leurs modèles 3D.

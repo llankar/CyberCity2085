@@ -5985,3 +5985,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le fusil séparé RaiderScrapRifle est lié à hand_r. Le profil raider-scrap-sniper place WeaponMuzzle à la bouche mesurée du fusil. Le GLB a été intégré au catalogue local, avec sauvegarde de la version précédente et vérification SHA-256.
 - Convoy Crossing, Godot 4.6.3 : mixed_native_enemy_phase.gd confirme le tir du sniper généré et le départ de sa traînée à moins de 0,5 unité écran du point animé. L’élite, le commandant et le lanceur PSI ont aussi agi, puis le tour joueur est revenu. La capture montre la trajectoire décalée de l’ancien départ générique. La pose du fusil reste basse.
 - Fichiers : add_twin_cannon_muzzle.py et mixed_native_enemy_phase.gd. Preuves : E:/CyberCity2085-3d-lab/outputs/raider-sniper-muzzle. Suite : évaluer la pose de tir du fusil séparé et vérifier un autre environnement représentatif.
+
+### DONE — Phase raider sur Abandoned Safehouse
+
+- mixed_native_enemy_phase.gd accepte un identifiant de carte et trouve une salle offrant des lignes de vue pour la mise en place. La carte et ses obstacles restent ceux du jeu. Les unités générées sont repositionnées pour le scénario isolé.
+- Godot 4.6.3 : le scénario intérieur charge les modèles exacts et confirme le tir du Scrap Sniper, le pouvoir de Dust Preacher, le harpon du commandant, les origines animées et le retour au joueur. Nailgunner est chargé, son tir reste couvert par le scénario extérieur. La passe intérieure ne démontre pas son tir.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/raider-safehouse-phase. Les captures montrent un contraste marqué entre unités éclairées et zones sombres. Suite : examiner l’éclairage des unités dans les salles sombres, puis vérifier les améliorations sur les deux cartes.

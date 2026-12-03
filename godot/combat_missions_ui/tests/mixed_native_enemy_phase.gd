@@ -11,7 +11,8 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() >= 2 and args.size() <= 6, "Expected catalogue, evidence directory, optional defender ID, enemy PSI ID, faction and mission ID")
+	assert(args.size() >= 2 and args.size() <= 7,
+		"Expected catalogue, evidence directory, optional defender ID, enemy PSI ID, faction, mission ID and map ID")
 	var catalogue := args[0]
 	var output := args[1]
 	var defender_id := args[2] if args.size() >= 3 else ""
@@ -25,19 +26,19 @@ func run() -> void:
 		actors["commander"] = "enemy_raider_16_harpoon_gunner"
 	var mission := {"title": "Mixed enemy phase", "starting_enemy_count": 3, "risk_level": 3}
 	if generated:
-		var mission_id := args[5] if args.size() == 6 else "native_psi_%s" % args[4]
+		var mission_id := args[5] if args.size() >= 6 else "native_psi_%s" % args[4]
 		mission.merge({"id": mission_id, "enemy_theme": args[4],
 			"risk_level": 7, "starting_enemy_count": 6}, true)
 	root.size = Vector2i(1920, 1080)
-	const MAP := "wasteland_outdoor_11_convoy_crossing"
+	var map_id := args[6] if args.size() == 7 else "wasteland_outdoor_11_convoy_crossing"
 	var handoff := output.path_join("handoff.json")
 	var file := FileAccess.open(handoff, FileAccess.WRITE)
 	file.store_string(JSON.stringify({
 		"asset_base_dir": ProjectSettings.globalize_path("res://../.."),
 		"audio": {"enabled": false},
 		"accessibility": {"reduced_motion": false},
-		"map": {"path": "assets/maps/%s.png" % MAP, "environment": "wasteland",
-			"model_3d": catalogue.path_join("maps_3d/%s.glb" % MAP)},
+		"map": {"path": "assets/maps/%s.png" % map_id, "environment": "wasteland",
+			"model_3d": catalogue.path_join("maps_3d/%s.glb" % map_id)},
 		"mission": mission,
 		"squad": [{"name": "Rook", "role": "samurai", "hp": 200, "max_hp": 200, "visual_asset": defender_id}],
 	}))
@@ -55,6 +56,20 @@ func run() -> void:
 	var origin: Vector2i = scene.player_units[0].position
 	var enemies: Array[Dictionary] = []
 	var roles := actors.keys()
+	var uses_default_map := map_id == "wasteland_outdoor_11_convoy_crossing"
+	var staging_cells: Array[Vector2i] = board.reachable_cells(origin, 6)
+	if not uses_default_map:
+		# Find a room with four clear lanes at equal range before placing the actors.
+		for room: Vector2i in board.reachable_cells(origin, 12):
+			var room_cells: Array[Vector2i] = board.reachable_cells(room, 4)
+			var lanes := room_cells.filter(func(cell: Vector2i) -> bool:
+				var offset := cell - room
+				return absi(offset.x) + absi(offset.y) == 3 and board.has_los(room, cell, []))
+			if lanes.size() >= roles.size():
+				origin = room
+				scene.player_units[0].position = room
+				staging_cells = lanes
+				break
 	var generated_by_role := {}
 	if generated:
 		for unit: Dictionary in scene.enemy_units:
@@ -67,7 +82,7 @@ func run() -> void:
 			assert(generated_by_role.sniper.get("visual_asset", "") == "enemy_mutant_16_gasmask_scavenger")
 		if args[4] == "raider":
 			assert(generated_by_role.elite.get("visual_asset", "") == actors.elite)
-	for cell: Vector2i in board.reachable_cells(origin, 6):
+	for cell: Vector2i in staging_cells:
 		var distance := absi(cell.x - origin.x) + absi(cell.y - origin.y)
 		if distance < 2 or distance > 4 or not board.has_los(origin, cell, []):
 			continue
@@ -125,14 +140,18 @@ func run() -> void:
 						model.to_global(bounds.get_center())))
 					assert(origins.back().from.is_equal_approx(body_center))
 				observed[roles[index]] = expected
-				if generated and args[4] == "raider" and roles[index] in ["sniper", "commander"]:
+				if uses_default_map and generated and args[4] == "raider" and roles[index] in ["sniper", "commander"]:
 					await create_timer(0.10).timeout
 				await RenderingServer.frame_post_draw
 				assert(root.get_texture().get_image().save_png(output.path_join(roles[index] + ".png")) == OK)
-	var required := ["psi", "sniper"] if generated and args[4] != "raider" else roles
+	var required := roles
+	if generated and (args[4] != "raider" or not uses_default_map):
+		required = ["psi", "sniper"]
+		if args[4] == "raider":
+			required.append("commander")
 	assert(scene.turn_number == turn + 1 and observed.has_all(required),
 		str(observed))
-	print("MIXED_NATIVE_PHASE_PASS ", observed, " HP=", scene.player_units[0].hp)
+	print("MIXED_NATIVE_PHASE_PASS ", map_id, " ", observed, " HP=", scene.player_units[0].hp)
 	quit(0)
 
 func verify_defend(scene, board, id: String, output: String) -> void:
