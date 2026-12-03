@@ -1374,3 +1374,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Actualiser les preuves des cinq silhouettes promues et contrôler le chargement complet de la sélection portable actuelle.
 
 - [x] Assembler le candidat Windows autonome 36d793dd et vérifier le smoke, les 352 empreintes, le rendu et la marche des deux armures dans le Godot embarqué.
+
+- [x] Vérifier le retour natif Windows après Recon Scan et retraite, avec sauvegarde isolée et protection contre le double paiement.
+- [ ] Rejouer Data Theft vers la victoire dans le portable QA natif et expliquer l’issue du premier scénario.

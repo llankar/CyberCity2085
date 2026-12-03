@@ -72,6 +72,7 @@ def main(argv=None):
     parser.add_argument("--overlay-check", action="store_true", help="Check the Win32 client rectangles after handoff")
     parser.add_argument("--godot-verbose", action="store_true", help="Log Godot lifetime diagnostics")
     parser.add_argument("--native-audio", action="store_true", help="Use the host audio driver instead of Dummy")
+    parser.add_argument("--catalogue-root", type=Path, help="Require a native 3D catalogue for the real mission")
     args=parser.parse_args(argv);output=args.output.resolve();output.mkdir(parents=True,exist_ok=True)
     if args.resize_check and not args.real_mission:
         parser.error("--resize-check requires --real-mission")
@@ -84,6 +85,12 @@ def main(argv=None):
     if args.real_mission and any(outcome not in {"victory", "defeat", "retreat"} for outcome in args.outcomes):
         parser.error("--real-mission supports victory, defeat, and retreat")
     root=Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parents[1]
+    catalogue = args.catalogue_root.resolve() if args.catalogue_root else root
+    has_catalogue = (catalogue / "maps_3d.json").is_file()
+    if args.catalogue_root and not has_catalogue:
+        parser.error("--catalogue-root must contain maps_3d.json")
+    if has_catalogue and not all((catalogue / folder).is_dir() for folder in ("maps_3d", "actors_3d")):
+        parser.error("The 3D catalogue must contain maps_3d and actors_3d directories")
     previous=Path.cwd();real_popen=subprocess.Popen
     class Window(MusicTransitionMixin,arcade.Window):pass
     window=Window(args.width,args.height,'CyberCity unified experience — Linux validation',visible=True)
@@ -100,6 +107,10 @@ def main(argv=None):
             case=output/outcome;case.mkdir(exist_ok=True)
             with tempfile.TemporaryDirectory(prefix='cybercity-unified-') as tmp:
                 sandbox=Path(tmp);_link_directory(sandbox/'assets',root/'assets');_link_directory(sandbox/'godot',root/'godot');os.chdir(sandbox)
+                if has_catalogue:
+                    for folder in ("maps_3d", "actors_3d"):
+                        _link_directory(sandbox / folder, catalogue / folder)
+                    (sandbox / "maps_3d.json").write_bytes((catalogue / "maps_3d.json").read_bytes())
                 objective_text = {
                     "data_theft": "Retrieve the cache",
                     "safe_extraction": "Secure the witness and reach extraction",
@@ -132,6 +143,8 @@ def main(argv=None):
                         command+=['--qa-confirm',str(confirm),'--qa-captures',str(case)]
                         if not args.real_mission: command += ['--qa-outcome',outcome]
                         else: command += ['--qa-real-outcome',outcome]
+                        if args.real_mission and has_catalogue:
+                            command.append("--qa-require-native")
                         if args.window_hold_seconds > 0: command += ['--qa-window-hold-seconds',str(args.window_hold_seconds)]
                         if args.resize_check: command += ['--qa-resize-check']
                         if args.godot_verbose: command.insert(1, '--verbose')
@@ -183,6 +196,9 @@ def main(argv=None):
                             time.sleep(.03)
                         result_ready_at=time.monotonic()
                         log_text=log.read_text()
+                        native_3d = "UNIFIED_NATIVE_3D_READY" in log_text
+                        if args.real_mission and has_catalogue:
+                            assert native_3d, "The battle did not verify native 3D rendering"
                         if first_frame_at is None and 'UNIFIED_FIRST_FRAME' in log_text:first_frame_at=result_ready_at
                         if ready_at is None and ready_marker in log_text:ready_at=result_ready_at
                         from PIL import Image

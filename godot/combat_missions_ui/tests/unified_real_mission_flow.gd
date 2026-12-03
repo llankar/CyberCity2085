@@ -138,6 +138,12 @@ func run() -> void:
 			break
 		await process_frame
 	assert(scene.battle_started, "combat did not deploy")
+	if "--qa-require-native" in args:
+		assert(scene._battlefield.has_environment_model(), "Packaged mission must load its native GLB")
+		scene._battlefield.sync_environment_actors(scene._unit_tokens, "p0")
+		assert(scene._battlefield._actor_models.has("p0") and not scene._unit_tokens.p0.model_body_visible,
+			"Packaged player unit must use a native model")
+		print("UNIFIED_NATIVE_3D_READY ", scene.handoff.map.model_3d)
 	if resumed:
 		var checkpoint: Dictionary = JSON.parse_string(JSON.stringify(preload("res://scripts/tactical_checkpoint.gd").capture(scene)))
 		assert(checkpoint.state == scene.handoff.resume_snapshot.state)
