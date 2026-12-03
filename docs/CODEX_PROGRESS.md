@@ -6393,3 +6393,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - build_novatek_hybrids.py donne à Grunt, Heavy, Sniper, Elite, PSI et Commander des proportions propres de casque et d’épaules. Les six GLB actifs ont été promus sur E:. Les appuis, les textures, le rig, les clips et les armes sont préservés. Le changement de silhouette reste discret au zoom tactique.
 - native_enemy_phase_pacing.gd --novatek : six identités exactes et six captures rapprochées avant/après, puis trois phases ennemies sur Convoy Crossing dans chaque configuration avec cinq alliés. Après refonte, les phases durent 1,13 à 1,39 s, avec un p95 de 6,10 à 7,12 ms. Planche et journaux sur E:/CyberCity2085-3d-lab/outputs/novatek-hybrid-profile.
 - L’audit du maillage actif trouve 246 géométries pour 250 identifiants. TODO : traiter les quatre doublons exacts entre robots corporatistes PSI/precision et méchas géants, puis poursuivre la revue artistique et le package final.
+
+### DONE — Géométries des quatre robots corporatistes spécialistes
+
+- refit_corporate_robot_specialists.py différencie les épaules et le bloc de capteurs des robots PSI et de précision de Corpo 37 et du Clan Samurai. Les quatre GLB actifs ont été promus après comparaison à leur version précédente. Les proportions modifiées restent discrètes au zoom tactique. Les textures, armes, points de tir, pieds, rigs et clips sont préservés.
+- native_enemy_phase_pacing.gd capture les modèles exacts et passe trois phases de chaque scénario PSI et précision, avant et après. Les PV, les effets PSI, les tirs de précision, les sons et les ancrages restent cohérents. Les pics initiaux avec capture sont de 186 à 188 ms, puis de 8 ms environ. Preuves sur E:/CyberCity2085-3d-lab/outputs/corporate-specialist-chassis.
+- L’audit trouve 250 géométries exactes distinctes pour 250 identifiants. Ce chiffre valide la différenciation des données. La revue artistique élargie, la couverture jouée des actions et le package Windows autonome restent ouverts.
+- TODO : réexécuter la couverture native sur le catalogue promu puis préparer le package autonome avec tools/build_windows.ps1 -SkipInstaller, sur E:.

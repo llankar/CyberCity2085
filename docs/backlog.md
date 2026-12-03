@@ -1107,3 +1107,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Armures de précision Corpo 37 et Clan Samurai : profils et plaques propres, tir natif vérifié sur Factory Floor.
 
 - [x] Novatek : six profils de maille séparés de leurs donneurs, comparés et joués sur Convoy Crossing.
+
+- [x] Quatre robots corporatistes spécialistes différenciés des méchas donneurs. Audit de 250 géométries distinctes sur le catalogue actif.
