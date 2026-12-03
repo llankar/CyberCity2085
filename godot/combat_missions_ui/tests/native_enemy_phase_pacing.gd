@@ -347,11 +347,22 @@ func verify_mixed_threats(scene, origin: Vector2i, output: String) -> bool:
 func verify_toxin(scene, enemy: Dictionary, origin: Vector2i, output: String) -> bool:
 	var hp: int = scene.player_units[0].hp
 	var board = scene._battlefield
+	var saw_release := false
 	for active in [false, true]:
 		var turn: int = scene.turn_number
 		scene._end_player_turn()
 		for frame in range(240):
 			await RenderingServer.frame_post_draw
+			if active and not saw_release:
+				for effect: Dictionary in scene._visual_fx.effects:
+					if effect.kind == "toxin" and effect.age > 0.08 and effect.age < 0.20:
+						assert(effect.to.is_equal_approx(board.cell_to_world(origin)))
+						var model: Node3D = board._actor_models.e0.model
+						var clip: AnimationPlayer = model.get_meta("animation_player")
+						assert(clip.current_animation == "Shoot")
+						assert(root.get_texture().get_image().save_png(output.path_join("toxin-flight.png")) == OK)
+						saw_release = true
+						break
 			if scene.turn_number > turn:
 				break
 		assert(scene.turn_number == turn + 1)
@@ -359,6 +370,7 @@ func verify_toxin(scene, enemy: Dictionary, origin: Vector2i, output: String) ->
 		assert(enemy.get("sludge_cell" if active else "sludge_aim", []) == [origin.x, origin.y])
 		assert(scene.player_units[0].hp == hp - int(active))
 		assert(root.get_texture().get_image().save_png(output.path_join("sludge.png" if active else "warning.png")) == OK)
+	assert(saw_release)
 	print("NATIVE_RUST_TOXIN_PASS")
 	return true
 

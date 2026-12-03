@@ -6,7 +6,7 @@ const LIMIT := 64
 const BALLISTIC_TRAVEL_TIME := 0.24
 const BALLISTIC_TRAIL_TIME := 0.32
 const SERVO_PUNCH_CONTACT_TIME := 0.317
-const BALLISTIC_KINDS := ["fire", "plasma", "emp", "sensor_lock", "rocket", "flame", "rail"]
+const BALLISTIC_KINDS := ["fire", "plasma", "emp", "sensor_lock", "rocket", "flame", "rail", "toxin"]
 const ACTOR_FIRE_EFFECTS := {
 	"enemy_giant_robot_03_missile_artillery": "rocket",
 	"enemy_giant_robot_18_anti_air": "rocket",
@@ -65,7 +65,8 @@ func _draw() -> void:
 		elif kind == "sensor_lock": col = Color(0.95,0.36,0.85,1-t)
 		elif kind == "rail": col = Color(0.52,0.88,1.0,1-t)
 		elif kind == "flame": col = Color(1.0,0.43,0.12,1-t)
-		if quality > 0 and kind not in ["smoke", "throw", "salvo_rocket"]:
+		elif kind == "toxin": col = Color(0.55,0.96,0.20,1-t)
+		if quality > 0 and kind not in ["smoke", "throw", "salvo_rocket", "toxin"]:
 			_draw_flash(a,b,kind,age,t,col,px)
 		if kind == "smoke":
 			for i in range(5):
@@ -84,7 +85,12 @@ func _draw() -> void:
 			var travel := clampf(age/BALLISTIC_TRAVEL_TIME,0,1)
 			var tip := a.lerp(b,travel)
 			var tail := a.lerp(b,maxf(0,travel-0.20))
-			if kind == "rocket" and age < BALLISTIC_TRAIL_TIME:
+			if kind == "toxin":
+				if age < BALLISTIC_TRAVEL_TIME:
+					tip -= Vector2(0, sin(travel * PI) * 22.0 * px)
+					draw_circle(tip, 6.0 * px, Color(col, 0.30), true)
+					draw_circle(tip, 3.0 * px, col, true)
+			elif kind == "rocket" and age < BALLISTIC_TRAIL_TIME:
 				_draw_rocket(a, b, travel, age, px)
 			elif kind == "flame" and age < BALLISTIC_TRAIL_TIME:
 				_draw_flame(a, b, travel, age, px)
@@ -98,7 +104,9 @@ func _draw() -> void:
 				draw_circle(tip,(4.5 if kind == "plasma" else 2.5)*px,Color(0.9,1,1,col.a))
 			if quality > 0 and age >= BALLISTIC_TRAVEL_TIME:
 				var impact_age := age-BALLISTIC_TRAVEL_TIME
-				if kind == "rocket":
+				if kind == "toxin":
+					draw_arc(b, (3.0 + impact_age * 36.0) * px, 0, TAU, 20, col, 2.0 * px, true)
+				elif kind == "rocket":
 					var fade := maxf(0.0, 1.0 - impact_age / 0.20)
 					draw_arc(b, (5.0 + impact_age * 75.0) * px, 0, TAU, 24, Color(1.0, 0.53, 0.19, fade), 2.0 * px, true)
 				elif kind == "emp":

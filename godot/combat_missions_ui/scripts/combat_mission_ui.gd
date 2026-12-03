@@ -2264,6 +2264,7 @@ func _enemy_act(enemy_index: int) -> void:
 			if ap >= 2 and _mutant_can_project(enemy, cell):
 				enemy["sludge_cell"] = [cell.x, cell.y]
 				enemy["ap"] = ap - 2
+				_present_toxin_release(enemy_index, cell)
 				_log_event("TOXIN RELEASE: sludge covers the marked tile.")
 				return
 		elif ap >= 2 and ti >= 0 and _is_enemy_visible_to_player(enemy_index):
@@ -2625,6 +2626,22 @@ func _enemy_hit_chance(enemy_index: int, target_index: int, attack_type: String,
 	var cover := _cover_hit_penalty(enemy, target, attack_type)
 	var chance := clampf(base_hit + command_bonus - defense * 3.0 - cover, 10.0, 90.0)
 	return chance - 12.0 if target_index in defend_indices else chance
+
+
+func _present_toxin_release(enemy_index: int, cell: Vector2i) -> void:
+	if not visual_mode or not _is_enemy_visible_to_player(enemy_index) \
+			or bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
+		return
+	var key := "e%d" % enemy_index
+	var token = _unit_tokens.get(key)
+	if not is_instance_valid(token):
+		return
+	var destination: Vector2 = _battlefield.cell_to_world(cell)
+	token.play_action("fire", destination)
+	if _player_visible_cells.has(cell):
+		var origin: Vector2 = token.position - Vector2(0, token._sh * 0.55)
+		_visual_fx.burst("toxin", origin, destination)
+		_enemy_feedback_until = maxf(_enemy_feedback_until, elapsed_time + VisualFX.BALLISTIC_TRAIL_TIME)
 
 
 func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_point: Vector2 = Vector2.INF, suppress: bool = false, precision: bool = false) -> void:

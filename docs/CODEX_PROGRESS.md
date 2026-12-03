@@ -5493,3 +5493,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le Combat Robot replie son bras en garde, avec les pieds au sol. Le drone abaisse son vol stationnaire tout en gardant ses rotors animés. La boucle de vol ordinaire remet le drone à sa hauteur neutre.
 - Godot 4.6.3, OpenGL, Convoy Crossing, 1080p : NATIVE_SUPPORT_GUARD_PASS pour les deux robots. Vérifié le coût de 1 PA, le bonus de +3 Défense, la boucle des rotors et le retour à l’animation d’attente. Les captures montrent un mouvement discret au zoom de départ.
 - Les deux versions sont promues avec sauvegarde. Le catalogue actif charge 233/233 identifiants et vérifie 270 sélections de clips. Comparaison et journaux : E:/CyberCity2085-3d-lab/outputs/robot-guard. Suite : examiner les mouvements propres aux familles ennemies, puis comparer les silhouettes et les performances en combat.
+
+### DONE — Projection de toxine du Rust Mangler
+
+- La libération de toxine visible joue le clip Shoot natif et affiche un projectile vert arqué jusqu’à la case annoncée. Le projectile suit les règles de visibilité et de mouvements réduits. La nappe et les dégâts continuent d’être résolus par le moteur tactique.
+- Godot 4.6.3, OpenGL, Convoy Crossing, 1080p : NATIVE_RUST_TOXIN_PASS et NATIVE_MIXED_THREATS_PASS. Le premier scénario vérifie le clip, la destination et le point de dégâts. Le second confirme que quitter la case marquée évite les dégâts. Le projectile est visible à l’échelle de combat sur la capture. Preuves : E:/CyberCity2085-3d-lab/outputs/rust-toxin-release.
+- Suite : chercher les autres capacités ennemies dont la résolution manque d’animation ou de retour visuel.
