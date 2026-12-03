@@ -142,13 +142,14 @@ func run() -> void:
 			map_fingerprint = (fingerprint + native_map_digest).sha256_text()
 		if "--entity-showcase" in args:payload.mission["enemy_theme"]="corp_samurai"
 		var file := FileAccess.open(output.path_join("handoff.json"),FileAccess.WRITE)
+		if not portable_maps.is_empty():
+			# The native fixture also runs without the optional support units.
+			var identities := ["agent_diverse_01_neon_blade", "agent_diverse_04_trench_sniper", "agent_diverse_05_psi_doctor"]
+			for index in identities.size():
+				payload.squad[index]["visual_asset"] = identities[index]
 		if "--entities" in args:
 			payload["support_assets"]=[{"name":"Mantis","asset_type":"power_armor","hp":40},{"name":"Combat Robot","asset_type":"combat_robot","hp":36}]
 			if not portable_maps.is_empty():
-				# Exercise exact GLBs even when the portable catalogue has no 2D assets.
-				var identities := ["agent_diverse_01_neon_blade", "agent_diverse_04_trench_sniper", "agent_diverse_05_psi_doctor"]
-				for index in identities.size():
-					payload.squad[index]["visual_asset"] = identities[index]
 				payload["support_assets"][0]["visual_asset"] = "power_armor"
 				payload["support_assets"][1]["visual_asset"] = "robot_combat"
 		if not tracked_move_actor.is_empty():
@@ -186,7 +187,7 @@ func run() -> void:
 			scene.enemy_units[2]["enemy_theme"]="corp_37_power_armor"
 			scene._spawn_all_tokens()
 		if polish or art_review: stage_polish_scene()
-		if not portable_maps.is_empty() and "--entities" in args:
+		if not portable_maps.is_empty():
 			await process_frame
 			await RenderingServer.frame_post_draw
 			if not verify_native_combatants():
@@ -425,11 +426,11 @@ func verify_native_combatants() -> bool:
 	var checked := 0
 	for key: String in scene._unit_tokens:
 		var token = scene._unit_tokens[key]
-		if key.begins_with("v") or not token.is_visible_in_tree() or token.displayed_hp() <= 0:
+		if not token.is_visible_in_tree() or token.displayed_hp() <= 0:
 			continue
 		var model: Node3D = scene._battlefield._actor_models.get(key, {}).get("model")
 		var declared := str(token.unit_data.get("visual_asset", ""))
-		if not is_instance_valid(model) or token.model_body_visible:
+		if not is_instance_valid(model) or not model.is_visible_in_tree() or token.model_body_visible:
 			push_error("Visible combatant fell back to a sprite: %s (%s)" % [key, declared])
 			return false
 		if not declared.is_empty() and str(model.get_meta("catalogue_model_key", "")) != "individual/" + declared:
