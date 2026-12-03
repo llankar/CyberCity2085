@@ -2848,3 +2848,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-3D-POINTER-COST — Mesure reproductible du coût de sélection native sur Factory Floor en combat dense.
 - [x] GODOT-AREA-VS-PRECISION — Comparaison à coût égal sur deux formations et explication de la décroissance des dégâts de zone.
 - [x] GODOT-AREA-OBJECTIVE-CLICK — Une attaque de zone explicitement sélectionnée conserve la priorité sur la case du marqueur.
+- [x] GODOT-TRAINYARD-MESH-BATCH — Regroupement promu après deux paires natives avec découpe identique et vérification de la sélection portable.

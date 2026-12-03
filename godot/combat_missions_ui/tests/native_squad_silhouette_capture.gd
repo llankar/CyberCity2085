@@ -15,6 +15,12 @@ func run() -> void:
 	await create_timer(0.25).timeout
 	var field = combat._battlefield
 	assert(field.has_environment_model())
+	var actor_root := OS.get_environment("CYBERCITY_TEST_ACTOR_ROOT")
+	if not actor_root.is_empty():
+		field._actor_root = actor_root
+		field._actor_scenes.clear()
+		field.sync_environment_actors({}, "")
+		field.sync_environment_actors(combat._unit_tokens, "p%d" % combat.active_player_index)
 	assert(combat.player_units.size() > 0)
 	for index in combat.player_units.size():
 		var key := "p%d" % index

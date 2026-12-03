@@ -5649,3 +5649,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Avec une attaque de zone sélectionnée, cliquer sur un objectif à portée déclenche la frappe prévisualisée. Le test du témoin confirme que le clic avec Move permet toujours de progresser pour 1 PA.
 - Godot 4.6.3 Compatibility, Convoy Crossing, 1080p : NATIVE_ROBOT_SALVO_PASS. La fixture place temporairement un objectif interactif sur la case visée. Le clic touche les trois cibles et conserve la progression de l’objectif. Fog of War et Weapon Balance passent en headless. Le premier essai headless a révélé une référence d’effets absente dans la fixture, corrigée en exécutant cette assertion hors mode visuel.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/tactical-area-objective. Suite : revenir à la revue visuelle des familles de modèles et des cartes de production.
+
+### DONE — Regroupement des meshes de Rusted Trainyard
+
+- Deux passes par version, en ordre alterné ABBA, avec six unités exactes, dont le samouraï dans le premier emplacement. Godot 4.6.3 Compatibility, RTX 5070 Ti, Full HD : 1 845 à 377 appels de rendu visibles. Les moyennes sur 120 trames au repos passent de 10,08–10,12 ms à 8,34–8,43 ms. Ce relevé ne mesure pas un tour complet.
+- Les quatre captures passent les contrôles de sélection 3D, rotation et déplacement du robot. Les 232 entrées de découpe qui masquent au moins un groupe sont identiques. Les captures relues conservent les rails et les wagons aux angles vérifiés. Les premiers candidats testés hors du catalogue chargeaient sans modèles exacts : le test permet maintenant de spécifier une racine d’acteurs commune.
+- Variante promue avec sauvegarde de l’original, vérification SHA-256 et sélection portable confirmée. Treize tests du catalogue réussis. Preuves : E:/CyberCity2085-3d-lab/outputs/trainyard-drawcall-review. Suite artistique : les flancs unis et les panneaux de toiture sans finition visible des wagons restent à traiter.
