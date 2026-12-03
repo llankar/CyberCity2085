@@ -5,23 +5,29 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := Array(OS.get_cmdline_user_args())
-	var breacher := args.has("--breacher")
-	args = args.filter(func(arg: String): return arg != "--breacher")
+	var model_id := "robot_support"
+	if args.has("--breacher"): model_id = "robot_k9_breacher"
+	elif args.has("--titan"): model_id = "robot_titan_combat"
+	args = args.filter(func(arg: String): return arg not in ["--breacher", "--titan"])
 	assert(args.size() in [2, 3], "Expected catalogue, evidence directory and optional map ID")
 	var catalogue: String = args[0]
 	var output: String = args[1]
 	var map_id: String = args[2] if args.size() == 3 else "wasteland_outdoor_11_convoy_crossing"
-	for action: String in (["Shock Burst", "Grenade"] if breacher else ["EMP Pulse", "Sensor Lock"]):
-		if not await check_pulse(catalogue, output, map_id, action, breacher):
+	var actions: Array = {
+		"robot_k9_breacher": ["Shock Burst", "Grenade"],
+		"robot_titan_combat": ["Rail Shot", "Fire Spray"],
+		"robot_support": ["EMP Pulse", "Sensor Lock"],
+	}[model_id]
+	for action: String in actions:
+		if not await check_pulse(catalogue, output, map_id, action, model_id):
 			quit(1)
 			return
 	print("NATIVE_RECON_FEEDBACK_PASS")
 	quit()
 
-func check_pulse(catalogue: String, output: String, map_id: String, action: String, breacher: bool) -> bool:
+func check_pulse(catalogue: String, output: String, map_id: String, action: String, model_id: String) -> bool:
 	root.size = Vector2i(1920, 1080)
-	var model_id := "robot_k9_breacher" if breacher else "robot_support"
-	var actor_name := "K-9 Breacher" if breacher else "Phantom"
+	var actor_name: String = {"robot_k9_breacher": "K-9 Breacher", "robot_titan_combat": "Titan", "robot_support": "Phantom"}[model_id]
 	var handoff := output.path_join("handoff.json")
 	var file := FileAccess.open(handoff, FileAccess.WRITE)
 	file.store_string(JSON.stringify({
@@ -31,7 +37,7 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 		"map": {"path": "assets/maps/%s.png" % map_id, "environment": "city" if map_id.begins_with("city_") else "wasteland",
 			"model_3d": catalogue.path_join("maps_3d/%s.glb" % map_id)},
 		"mission": {"title": actor_name + " combat feedback", "starting_enemy_count": 1, "risk_level": 3},
-		"support_assets": [{"id": model_id, "name": actor_name, "asset_type": "combat_robot" if breacher else "support_robot", "hp": 40, "aim": 100, "action_points": 4, "visual_asset": model_id, "actions": ["Move", action]}],
+		"support_assets": [{"id": model_id, "name": actor_name, "asset_type": "support_robot" if model_id == "robot_support" else "combat_robot", "hp": 40, "aim": 100, "action_points": 4, "visual_asset": model_id, "actions": ["Move", action]}],
 	}))
 	file.close()
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
@@ -83,8 +89,9 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 	if animation.current_animation != "Shoot":
 		push_error("%s played %s: %s" % [action, animation.current_animation, scene.status_line])
 		return false
-	assert(attacker.ap == ap - (2 if area_attack else 1) and enemy.hp < 100 and enemy.hp > 0)
-	var effect_kind: String = {"EMP Pulse": "emp", "Sensor Lock": "sensor_lock", "Shock Burst": "fire", "Grenade": "throw"}[action]
+	var expected_cost := 2 if action in ["Grenade", "Rail Shot", "Fire Spray"] else 1
+	assert(attacker.ap == ap - expected_cost and enemy.hp < 100 and enemy.hp > 0)
+	var effect_kind: String = {"EMP Pulse": "emp", "Sensor Lock": "sensor_lock", "Shock Burst": "fire", "Grenade": "throw", "Rail Shot": "rail", "Fire Spray": "flame"}[action]
 	var effect_index: int = scene._visual_fx.effects.find_custom(func(effect: Dictionary): return effect.kind == effect_kind)
 	assert(effect_index >= 0)
 	var effect: Dictionary = scene._visual_fx.effects[effect_index]

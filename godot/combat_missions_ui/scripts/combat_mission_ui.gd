@@ -3780,6 +3780,8 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 	if "Plasma" in action_name: kind = "plasma"
 	elif action_name == "EMP Pulse": kind = "emp"
 	elif action_name == "Sensor Lock": kind = "sensor_lock"
+	elif action_name == "Rail Shot": kind = "rail"
+	elif action_name == "Fire Spray": kind = "flame"
 	elif action_name == "Precision Shot": kind = "precision"
 	elif action_type == "FIRE" and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
 		kind = VisualFX.ACTOR_FIRE_EFFECTS.get(str(attacker.unit_data.get("visual_asset", "")), kind)

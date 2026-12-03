@@ -6098,3 +6098,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Grenade joue désormais le clip de tir et lance un projectile depuis le canon. L’explosion, le son et la réaction de la cible arrivent à l’impact. En mouvement réduit, l’explosion reste immédiate. Les coûts et dégâts sont inchangés.
 - Fichiers : combat_mission_ui.gd et native_recon_feedback.gd. Godot 4.6.3, Convoy Crossing, Full HD : Shock Burst et Grenade passent, avec contrôle du point de départ, de la cible, des PA et du retour de dégâts. Captures et journaux : E:/CyberCity2085-3d-lab/outputs/k9-feedback.
 - Suite : traiter les châssis Titan, Mantis et Aegis.
+
+### DONE — Châssis du Titan Combat Robot et effets d’armement
+
+- Le Titan acheté charge une variante texturée du Railgun Sniper, retenue pour son canon long et sa silhouette verticale. Le K-9 conserve son châssis quadrupède. Le Rail Shot et le Fire Spray disposent d’effets distincts.
+- Godot 4.6.3, Compatibility, Full HD sur Convoy Crossing : chargement natif, clip de tir, ancrage au canon, impact, dégâts et coût de 2 PA vérifiés pour chaque action. Trois tests Python ciblés passent. Captures et journal : E:/CyberCity2085-3d-lab/outputs/titan-combat-feedback.
+- Reproduction : finish_playable_heavy_armor.py enemy_giant_robot_05_railgun_sniper.glb robot_titan_combat.glb --profile heavy. Le lance-flammes utilise le même point de sortie que le railgun. Suite : distinguer Mantis et Aegis et vérifier les actions d’armure.

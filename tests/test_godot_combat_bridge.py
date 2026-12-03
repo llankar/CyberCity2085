@@ -52,7 +52,12 @@ def test_k9_campaign_model_survives_purchase_and_rename():
         payload = _asset_payload(breacher, {})
         assert payload["visual_asset"] == "robot_k9_breacher"
         assert {"Shock Burst", "Grenade"} <= set(payload["actions"])
-    assert _asset_payload(assets["cat_robot_titan_bot"], {})["visual_asset"] == "robot_combat"
+    titan = assets["cat_robot_titan_bot"]
+    for asset_id in ("cat_robot_titan_bot", "cat_robot_titan_bot_013"):
+        titan.id = asset_id
+        payload = _asset_payload(titan, {})
+        assert payload["visual_asset"] == "robot_titan_combat"
+        assert {"Rail Shot", "Fire Spray"} <= set(payload["actions"])
 
 
 def test_equipped_weapon_and_cybereyes_modify_tactical_loadout():
