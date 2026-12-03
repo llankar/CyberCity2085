@@ -1093,3 +1093,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] Catalogue 3D / Null : rechercher une silhouette distincte au zoom tactique. La retouche textile comparée sur Convoy Crossing et Corporate Server Floor reste expérimentale.
 
 - [x] Null : capuche élargie et manteau bleu charbon promus dans le catalogue actif après comparaison en combat sur deux cartes. La revue des poses en mouvement reste à faire.
+
+- [x] Null : poses au repos, en marche, en concentration PSI et à l'impact examinées au zoom tactique sur Corporate Server Floor.

@@ -6346,3 +6346,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - refine_null_appearance.py élargit progressivement la capuche au-dessus du col et teinte les surfaces neutres en bleu charbon, conformément au sprite de référence. Le GLB actif est remplacé sur E: et la version précédente est conservée dans outputs/null-textile-review.
 - Convoy Crossing et Corporate Server Floor : les deux captures Full HD passent les contrôles de chargement natif et de sélection. La comparaison silhouette-comparison.png montre un contraste plus net avec Oracle. Les relevés d'animation, les poids, le squelette et les positions en dessous du col ont été contrôlés avant la promotion. Pas de nouvelle vérification des poses en mouvement.
 - TODO : poursuivre la revue des autres archétypes et reconstruire le package autonome final à partir du catalogue promu.
+
+### DONE — Null en mouvement dans le combat Godot
+
+- native_null_motion.gd charge le GLB actif sur Corporate Server Floor. Le test vérifie la dépense de 1 PA et la baisse du stress sur Psi Focus, le coût et l’arrivée à la case cible pendant le déplacement, puis la lecture de Hit via le chemin de présentation natif.
+- Godot 4.6.3, RTX 5070 Ti, Full HD : NATIVE_NULL_MOTION_PASS. La planche motion-comparison.png montre les quatre poses au zoom tactique. La capuche et le manteau restent lisibles sur ces images. Le test d’impact déclenche l’animation de réaction, sans simuler un tir ennemi.
+- Reproduction : lancer Godot avec --path godot/combat_missions_ui --script res://tests/native_null_motion.gd -- suivi du handoff.json et du dossier de sortie dans E:/CyberCity2085-3d-lab/outputs/null-motion.
+- TODO : poursuivre la revue des autres archétypes et le package final.
