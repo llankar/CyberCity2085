@@ -1258,3 +1258,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] Reprendre les silhouettes des auvents et des comptoirs de Burned Market Block après l’essai UV.
 
 - [x] Refaire les pans d’auvents et le matériau des comptoirs de Burned Market Block.
+
+- [x] Sélectionner la variante 3D du sous-type ennemi quand une ancienne clé de sprite est partagée.

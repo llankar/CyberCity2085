@@ -7002,3 +7002,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Trois pans d’auvent descendent davantage sous leur rail, à l’intérieur des étals. Vingt-deux comptoirs reçoivent des panneaux assombris, des joints et de l’usure. Les transformations, les autres maillages et les relevés tactiques restent inchangés.
 - Godot charge le candidat en combat natif au zoom tactique. La capture Full HD et `stall-detail-comparison.jpg` montrent les formes et les matériaux. Le contrôle GLB isole 25 maillages retouchés. Le fichier promu est épinglé par empreinte pour les identifiants 02 et 07, qui partagent le même export. Preuves dans E:/CyberCity2085-3d-lab/outputs/burned-market-canvas.
 - TODO : vérifier le second identifiant dans le prochain portable et continuer la revue des autres décors. Aucun test de campagne.
+
+### DONE — Identité native des spécialistes avec anciens sprites partagés
+
+- `visual_battlefield.gd` résout le modèle d’un ennemi d’après sa faction et son sous-type quand la rencontre ne déclare pas de visuel. Un modèle individuel correspondant prend le dessus sur une ancienne clé de sprite partagée. Les identifiants visuels explicites et le chemin des véhicules gardent leur priorité.
+- Convoy Crossing passe avec deux tireurs d’élite en armure motorisée, Corp 37 et Corp Samurai. Le scénario retire l’identifiant explicite et impose la clé sprite de l’élite. Les deux maillages sniper exacts sont chargés, visibles et remplacent les sprites. Journal et deux captures dans E:/CyberCity2085-3d-lab/outputs/native-sniper-identity.
+- TODO : intégrer le correctif à la livraison Windows et poursuivre la revue des autres familles. Aucun test de campagne.

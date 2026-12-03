@@ -579,6 +579,11 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 			var asset_type := str(token.unit_data.get("asset_type", "")).to_lower()
 			var visual_key := str(token.visual_key)
 			var declared_key := str(token.unit_data.get("visual_asset", ""))
+			if declared_key.is_empty() and key.begins_with("e") and role != "vehicle":
+				var theme := str(token.unit_data.get("enemy_theme", "")).to_lower().replace(" ", "_")
+				var subtype := str(token.unit_data.get("enemy_subtype", "grunt")).to_lower()
+				if not theme.is_empty() and theme != "generic":
+					declared_key = "enemy_%s_%s" % [theme, subtype]
 			# Native asset identity does not depend on the matching sprite loading.
 			if declared_key.is_valid_identifier() and _load_actor_scene("individual/" + declared_key) != null:
 				visual_key = declared_key

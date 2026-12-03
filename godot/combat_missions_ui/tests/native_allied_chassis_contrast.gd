@@ -58,10 +58,21 @@ func run() -> void:
 		assert(cell != ally)
 		scene.enemy_units[index].merge({"position": cell, "visual_asset": pairs[index][1],
 			"is_giant": false, "size_scale": 0.75}, true)
+		if pairs == SNIPERS:
+			var enemy: Dictionary = scene.enemy_units[index]
+			enemy.erase("visual_asset")
+			enemy["enemy_theme"] = ["corp_37_power_armor", "corp_samurai_power_armor"][index]
+			enemy["enemy_subtype"] = "sniper"
 	scene._spawn_all_tokens()
 	scene._update_player_visibility()
 	scene._sync_display()
 	scene._camera.zoom = Vector2.ONE * scene._close_zoom()
+	if pairs == SNIPERS:
+		for index in pairs.size():
+			var token = scene._unit_tokens["e%d" % index]
+			# Older sprite tables can point both roles at the same elite artwork.
+			token.visual_key = str(pairs[index][1]).trim_suffix("_sniper") + "_elite"
+		field.sync_environment_actors({}, "")
 	for index in pairs.size():
 		var ally: Vector2i = scene.player_units[index].position
 		var enemy: Vector2i = scene.enemy_units[index].position
@@ -76,8 +87,11 @@ func run() -> void:
 		for team in ["p", "e"]:
 			var key := "%s%d" % [team, index]
 			var model: Node3D = field._actor_models[key].model
-			assert(model.get_meta("catalogue_model_key") == "individual/" + pairs[index][int(team == "e")])
-			assert(model.visible and not scene._unit_tokens[key].model_body_visible)
+			if model.get_meta("catalogue_model_key") != "individual/" + pairs[index][int(team == "e")] \
+					or not model.visible or scene._unit_tokens[key].model_body_visible:
+				push_error("Wrong native model for " + key + ": " + str(model.get_meta("catalogue_model_key")))
+				quit(1)
+				return
 		await RenderingServer.frame_post_draw
 		assert(root.get_texture().get_image().save_png(output.path_join("pair-%d.png" % index)) == OK)
 	print("NATIVE_ALLIED_CHASSIS_CAPTURE_PASS")
