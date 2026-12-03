@@ -1810,6 +1810,7 @@ func _move_active_unit_to(cell: Vector2i) -> void:
 		u["defense"] = maxi(0, int(u.get("defense", 4)) - 3)
 
 	var traveled: Array[Vector2i] = [origin]
+	_enemy_ranged_presentations = 0
 	for step in route.slice(1):
 		u["position"] = step
 		traveled.append(step)
@@ -2724,12 +2725,14 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 				# Reaction fire can occur before the movement's fog refresh.
 				source_visible = reaction_visible
 			var animate_feedback := can_animate and source_visible and is_instance_valid(recipient)
-			if turn_side == "enemy" and attack_type == "FIRE" and animate_feedback and is_inside_tree():
+			if (turn_side == "enemy" or reaction_visible) and attack_type == "FIRE" \
+					and animate_feedback and is_inside_tree():
 				var delay := minf(_enemy_ranged_presentations * ENEMY_SHOT_SPACING, ENEMY_MAX_SHOT_DELAY)
 				_enemy_ranged_presentations += 1
 				if delay > 0.0:
 					# Keep the phase open while the queued shot is waiting to start.
-					_enemy_feedback_until = maxf(_enemy_feedback_until, elapsed_time + delay + VisualFX.BALLISTIC_TRAIL_TIME)
+					if turn_side == "enemy":
+						_enemy_feedback_until = maxf(_enemy_feedback_until, elapsed_time + delay + VisualFX.BALLISTIC_TRAIL_TIME)
 					create_tween().tween_callback(present.bind(source_visible, animate_feedback)).set_delay(delay)
 					return
 			present.call(source_visible, animate_feedback)

@@ -5463,3 +5463,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 
 - La visibilité du tireur est évaluée avant les dégâts. Si un tir visible intercepte le dernier agent, celui-ci s’arrête sur la case touchée et le débriefing attend son impact.
 - Godot 4.6.3, OpenGL, Convoy Crossing, 1080p : ENEMY_REACTION_LETHAL_PASS et ENEMY_LETHAL_IMPACT_PASS. Capture et journaux : E:/CyberCity2085-3d-lab/outputs/raider-overwatch-lethal. Suite : route à plusieurs cases avec plusieurs observateurs.
+
+### DONE — Deux tirs de réaction sur le même déplacement
+
+- Les réactions balistiques visibles des Raiders réutilisent l’espacement de 130 ms des tirs adverses. Le compteur repart à zéro à chaque déplacement. Les points d’action, les trajectoires tactiques et les dégâts sont calculés comme avant.
+- Godot 4.6.3, OpenGL, Convoy Crossing, 1080p : ENEMY_REACTION_LETHAL_PASS avec deux Raiders et le dernier agent. Le test exige les trois états visibles successifs (5 PV, 1 PV, puis mort) avant le résultat. Capture et journal : E:/CyberCity2085-3d-lab/outputs/raider-overwatch-pair.
+- Le test couvre une case d’interception commune. Il reste à examiner les réactions sur plusieurs cases d’un même trajet.

@@ -2790,3 +2790,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Mort des ennemis interceptés synchronisée avec la rafale de réaction. Arrêt et PV affichés couverts par la régression Godot.
 
 - DONE — Dernier agent intercepté par un Raider : résultat de mission après impact, vérifié en combat Godot 3D.
+
+- DONE — Deux réactions balistiques des Raiders sont espacées et leurs impacts s’affichent successivement. Vérifié en 3D sur Convoy Crossing.

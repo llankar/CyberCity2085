@@ -455,18 +455,20 @@ func verify_reaction_lethal(scene, origin: Vector2i, output: String) -> void:
 			destination = cell
 			break
 	assert(destination != origin)
-	var shooter := origin
+	var shooters: Array[Vector2i] = []
 	for cell: Vector2i in board.reachable_cells(destination, 4):
 		if cell not in [origin, destination] and board.has_los(destination, cell, []):
-			shooter = cell
-			break
-	assert(shooter != origin)
+			shooters.append(cell)
+			if shooters.size() == 2:
+				break
+	assert(shooters.size() == 2)
 	scene.player_units.resize(1)
-	scene.player_units[0].hp = 1
+	scene.player_units[0].hp = 5
 	scene.player_units[0].ap = 4
-	scene.enemy_units.resize(1)
-	scene.enemy_units[0].merge({"position": shooter, "enemy_subtype": "grunt",
-		"enemy_theme": "", "raider_overwatch": true}, true)
+	scene.enemy_units.resize(2)
+	for index in range(2):
+		scene.enemy_units[index].merge({"position": shooters[index], "enemy_subtype": "grunt",
+			"enemy_theme": "", "raider_overwatch": true}, true)
 	scene._spawn_all_tokens()
 	scene._update_player_visibility()
 	scene._sync_display()
@@ -475,22 +477,25 @@ func verify_reaction_lethal(scene, origin: Vector2i, output: String) -> void:
 	var roll_seed := 0
 	while true:
 		seed(roll_seed)
-		if randf() < 0.1:
+		if randf() < 0.1 and randf() < 0.1:
 			break
 		roll_seed += 1
 	seed(roll_seed)
 	scene._move_active_unit_to(destination)
-	assert(scene.player_units[0].hp == 0 and recipient.displayed_hp() == 1)
+	assert(scene.player_units[0].hp == 0 and recipient.displayed_hp() == 5)
 	assert(not recipient._death and not scene.battle_ended)
 	assert(recipient.position.is_equal_approx(board.cell_to_world(destination)))
 	var saw_death := false
+	var saw_first_impact := false
 	for frame in range(240):
 		await RenderingServer.frame_post_draw
 		if scene.battle_ended:
 			break
+		if recipient.displayed_hp() == 1 and not recipient._death:
+			saw_first_impact = true
 		if recipient._death and not saw_death:
 			assert(recipient.displayed_hp() == 0 and not scene._results.visible)
 			assert(root.get_texture().get_image().save_png(output.path_join("reaction-death.png")) == OK)
 			saw_death = true
-	assert(saw_death and scene.battle_ended and scene._results.visible)
+	assert(saw_first_impact and saw_death and scene.battle_ended and scene._results.visible)
 	print("ENEMY_REACTION_LETHAL_PASS")
