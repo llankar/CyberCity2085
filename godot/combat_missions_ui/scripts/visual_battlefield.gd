@@ -851,6 +851,11 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 				if source == null or source.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
 					continue
 				var material := source.duplicate() as BaseMaterial3D
+				# These two reconstructed outfit atlases contain bright baked highlights.
+				# Temper their albedo while preserving the separately textured weapons.
+				if model_key in ["individual/agent_samurai", "individual/agent_diverse_04_trench_sniper"] and source.resource_name == "Material_0":
+					var albedo := material.albedo_color
+					material.albedo_color = Color(albedo.r * 0.78, albedo.g * 0.78, albedo.b * 0.78, albedo.a)
 				material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
 				material.render_priority = NATIVE_FOG_PRIORITY + 1
 				mesh.set_surface_override_material(surface, material)
