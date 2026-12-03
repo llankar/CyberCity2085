@@ -496,6 +496,36 @@ func verify_first_aid_target(scene, origin: Vector2i, occupied: Array, output: S
 			break
 	assert(scene.turn_number == turn + 1 and distant.stress == 67 and distant.ap == 4)
 	print("NATIVE_PSI_FOCUS_UNDER_PRESSURE_PASS")
+	distant.stress = 92
+	distant.ap = 2
+	scene._on_unit_clicked(2, false)
+	scene._on_action_pressed("Psi Focus")
+	assert(distant.stress == 67 and scene.status_line.ends_with("Up to +2 AP next turn."))
+	roll_seed = 0
+	while true:
+		seed(roll_seed)
+		if randf() < 0.1:
+			break
+		roll_seed += 1
+	seed(roll_seed)
+	var saw_stress := false
+	var earlier_labels := get_nodes_in_group("combat_impact_labels")
+	turn = scene.turn_number
+	scene._camera.position = board.cell_to_world(distant.position)
+	scene._camera.zoom = Vector2.ONE * scene._close_zoom()
+	scene._camera.force_update_scroll()
+	scene._end_player_turn()
+	for frame in range(240):
+		await RenderingServer.frame_post_draw
+		if not saw_stress and get_nodes_in_group("combat_impact_labels").any(
+			func(label: Label): return label.text == "+22 STRESS" and not earlier_labels.has(label)):
+			saw_stress = true
+			await RenderingServer.frame_post_draw
+			assert(root.get_texture().get_image().save_png(output.path_join("psi-renewed-pressure.png")) == OK)
+		if scene.turn_number > turn:
+			break
+	assert(saw_stress and scene.turn_number == turn + 1 and distant.stress == 89 and distant.ap == 2)
+	print("NATIVE_PSI_FOCUS_RENEWED_PRESSURE_PASS")
 
 
 func verify_longshot(scene, occupied: Array, output: String) -> void:

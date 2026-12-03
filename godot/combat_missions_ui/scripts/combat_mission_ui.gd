@@ -2752,7 +2752,7 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 		and player_units.any(func(observer: Dictionary): return _unit_can_see(observer, enemy))
 	var explosive_impact := attack_type == "FIRE" and (
 		visual_asset == VisualFX.EXPLOSIVE_THROWER or fire_effect == "rocket")
-	var present_attack := func(hit: bool, amount: int, lethal: bool):
+	var present_attack := func(hit: bool, amount: int, lethal: bool, psi_stress := 0):
 		var recipient = _unit_tokens.get(pkey)
 		var token = _unit_tokens.get(ekey)
 		var can_animate := visual_mode and is_instance_valid(token) and is_instance_valid(recipient) \
@@ -2797,6 +2797,8 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 					CombatSignals.audio_event.emit("explosion_small")
 				if is_instance_valid(recipient):
 					recipient.play_hit(amount, hit)
+					if psi_stress > 0 and not lethal:
+						_show_support_feedback(target_index, "+%d STRESS" % psi_stress, Color(0.85, 0.65, 1.0))
 					if lethal:
 						recipient.play_death()
 						if visual_mode:
@@ -2867,11 +2869,13 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 			and randf() < float(_mission_data().get("starver_bite_chance", 0.0)):
 		target["starver_infected"] = true
 		_log_event("%s contracted Starver infection." % str(target.name))
+	var psi_stress := 0
 	if is_psi:
-		var stress_gain := 22
-		target["stress"] = mini(100, int(target.get("stress", 0)) + stress_gain)
+		var before := int(target.get("stress", 0))
+		target["stress"] = mini(100, before + 22)
+		psi_stress = int(target.stress) - before
 		_log_event("%s PSI-blasts %s: -%d HP +%d stress." % [
-				str(enemy.get("name","?")), str(target.get("name","?")), damage, stress_gain])
+				str(enemy.get("name","?")), str(target.get("name","?")), damage, psi_stress])
 	else:
 		target["stress"] = mini(100, int(target.get("stress", 0)) + 5)
 		var attack_message := "%s bites %s for %d." if melee else "%s hits %s for %d."
@@ -2880,7 +2884,7 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 	player_units[target_index] = target
 
 	var lethal := int(target.get("hp", 0)) <= 0
-	present_attack.call(true, damage, lethal)
+	present_attack.call(true, damage, lethal, psi_stress)
 	CombatSignals.unit_attacked.emit(enemy_index, true, target_index, false, damage, true)
 	if lethal:
 		CombatSignals.unit_died.emit(target_index, false)

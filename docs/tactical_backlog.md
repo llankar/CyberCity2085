@@ -2907,3 +2907,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-PSI-FOCUS-END-TURN — Bilan conservé pendant la transition ennemie, tour 2 vérifié.
 
 - [x] GODOT-PSI-FOCUS-AP-OUTCOME — Gain potentiel annoncé et retour de 2 à 4 PA vérifié au tour suivant.
+
+- [x] GODOT-PSI-RENEWED-PRESSURE — Stress réel affiché à l’impact et récupération conditionnelle des PA vérifiée dans les deux issues.

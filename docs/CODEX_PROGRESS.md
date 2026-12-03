@@ -5864,3 +5864,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - L’infobulle et le résultat de Psi Focus partagent le même calcul de PA récupérables au tour suivant. Le bilan indique le gain potentiel lorsque la réduction de stress franchit le seuil. Aucun PA n’est ajouté au tour courant.
 - Convoy Crossing, Godot 4.6.3, Compatibility, Full HD : Null subit une attaque PSI et passe à 92 de stress et 2 PA. Après Psi Focus, son stress est de 67, ses PA restent à 2 et le HUD annonce jusqu’à +2 PA au tour suivant. L’attaque suivante rate dans ce scénario et Null commence le tour suivant avec 4 PA. Les régressions soutien headless et native passent.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/psi-focus-ap-preview. Suite : comparer à une nouvelle attaque PSI réussie qui fait remonter le stress au-dessus du seuil.
+
+### DONE — Stress infligé et récupération de PA sous pression PSI
+
+- Une attaque PSI réussie affiche le stress réellement ajouté au moment de l’impact. Le journal utilise la même valeur et tient compte du plafond de 100. Le résultat létal conserve son affichage de mort.
+- Convoy Crossing, Godot 4.6.3 Compatibility, Full HD : après Psi Focus, un tir PSI manqué laisse Null à 67 de stress et 4 PA au tour suivant. Une attaque réussie dans le scénario complémentaire affiche +22 STRESS, remonte Null à 89 et le laisse à 2 PA. Le contrôle écarte les textes déjà présents avant la phase ennemie.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/psi-focus-renewed-pressure. Suite : reprendre les écarts de chargement ou de présentation visibles sur une autre famille d’unités.
