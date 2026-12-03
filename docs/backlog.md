@@ -1220,3 +1220,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - [x] Mesurer 12 phases sur quatre rencontres natives du portable 652b9380 sans capture pendant la mesure.
 - [x] Vérifier la reproductibilité du pic de la première phase Novatek avec et sans stabilisation du scénario.
+
+- [x] Confirmer les imports exacts de tout le catalogue dans le Godot du portable 652b9380 et rapprocher les preuves de rendu.
+- [ ] Reprendre les silhouettes à fort gabarit et leurs actions masquées sous plusieurs angles tactiques.
