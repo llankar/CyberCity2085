@@ -51,7 +51,8 @@ func run() -> void:
 		"accessibility": {"reduced_motion": reduced_motion},
 		"map": {"path": "assets/maps/%s.png" % map_id, "environment": "city" if factory or cover_choice else "wasteland",
 			"model_3d": map_model},
-		"mission": {"title": "Mixed enemy phase", "starting_enemy_count": 3, "risk_level": 3},
+		"mission": {"title": "Mixed enemy phase", "starting_enemy_count": 3, "risk_level": 3,
+			"tactical_profile": {"command_radius_cells": 6} if cover_choice else {}},
 		"squad": squad,
 		"support_assets": [{"id": "phantom", "name": "Phantom", "asset_type": "support_robot", "hp": 200, "max_hp": 200, "visual_asset": "robot_support"}],
 	}))
@@ -333,6 +334,62 @@ func verify_guard_choice(scene, enemy: Dictionary, oracle: Dictionary, output: S
 	assert(scene.turn_number == turn + 1 and oracle.hp == hp - 3 and oracle.defense == defense)
 	assert(not 2 in scene.defend_indices)
 	print("NATIVE_GUARD_CHOICE_PASS exposed=", exposed, " guarded=", guarded, " damage=", hp - int(oracle.hp))
+	await verify_suppression_choice(scene, enemy, oracle, output)
+
+
+func verify_suppression_choice(scene, enemy: Dictionary, oracle: Dictionary, output: String) -> void:
+	var board = scene._battlefield
+	var origin: Vector2i = oracle.position
+	var occupied: Array = scene.player_units.map(func(unit: Dictionary): return unit.position)
+	enemy.merge({"enemy_subtype": "heavy", "enemy_theme": "corp_37", "initiative": 99,
+		"visual_asset": "enemy_corp_37_heavy"}, true)
+	var heavy_cell := origin
+	for cell: Vector2i in board.reachable_cells(origin, 3):
+		var offset := cell - origin
+		if cell in occupied or absi(offset.x) + absi(offset.y) < 2 or not board.has_los(cell, origin, []):
+			continue
+		enemy.position = cell
+		if scene._enemy_engagement_target(0, "heavy", 7) == 2:
+			heavy_cell = cell
+			break
+	assert(heavy_cell != origin)
+	var commander := enemy.duplicate(true)
+	var commander_cell := heavy_cell
+	for cell: Vector2i in board.reachable_cells(heavy_cell, 2):
+		if cell not in occupied and cell != heavy_cell:
+			commander_cell = cell
+			break
+	assert(commander_cell != heavy_cell)
+	commander.merge({"position": commander_cell, "enemy_subtype": "commander", "initiative": 1,
+		"visual_asset": "enemy_corp_37_commander"}, true)
+	scene.enemy_units.append(commander)
+	assert(scene._linked_enemy_commander(0) == 1)
+	assert(scene._enemy_engagement_target(0, "heavy", 7) == 2)
+	scene._spawn_all_tokens()
+	scene._sync_display()
+	var roll_seed := 0
+	while true:
+		seed(roll_seed)
+		if randf() < 0.05 and randf() > 0.95:
+			break
+		roll_seed += 1
+	seed(roll_seed)
+	var turn: int = scene.turn_number
+	scene._end_player_turn()
+	for frame in range(240):
+		await RenderingServer.frame_post_draw
+		if scene.turn_number > turn:
+			break
+	assert(scene.turn_number == turn + 1 and "suppressed" in oracle.status_effects)
+	assert(oracle.ap == 4 and scene._player_move_budget(oracle) == 2)
+	scene._on_unit_clicked(0, false)
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(output.path_join("suppressed-roster.png")) == OK)
+	scene._on_unit_clicked(2, false)
+	assert(scene._hud.action_tooltips["Move"].contains("until this turn ends"))
+	scene._end_player_turn()
+	assert(not "suppressed" in oracle.status_effects)
+	print("NATIVE_SUPPRESSION_CHOICE_PASS")
 
 
 func verify_first_aid_target(scene, origin: Vector2i, occupied: Array, output: String) -> void:

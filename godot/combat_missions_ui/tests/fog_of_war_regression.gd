@@ -283,7 +283,7 @@ func run() -> void:
 	mission.enemy_units.assign([covered_guard.merged({"hp": 20})])
 	mission._player_visible_cells[covered_guard.position] = true
 	mission._update_visual_context()
-	assert(mission._hud.target_info.get("chance_label") == "SHOT: 37 % / LOW COVER")
+	assert(mission._hud.target_info.get("chance_label") == "SHOT: 37 % · COVER −15")
 	mission.player_units[0].position = Vector2i(4, 6)
 	mission._update_visual_context()
 	assert(mission._hud.target_info.get("chance_label") == "SHOT: 52 %")

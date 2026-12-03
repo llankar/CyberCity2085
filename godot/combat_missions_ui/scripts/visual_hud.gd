@@ -237,6 +237,11 @@ func _draw_roster() -> void:
 			var badge_y := y + (100 if active else 64)
 			draw_rect(Rect2(x+5, badge_y, 92 if active else w-10, 20), Color(0.12, 0.03, 0.04, 0.94))
 			_ds("LOCKED", Vector2(x+10, badge_y+15), 13, ENEMY_COL)
+		var suppressed: bool = "suppressed" in u.get("status_effects", [])
+		if suppressed and not active:
+			var badge_y := y + (44 if precision_targets.has(i) else 64)
+			draw_rect(Rect2(x+5, badge_y, w-10, 20), Color(0.12, 0.07, 0.015, 0.94))
+			_ds(_fit("SUPPRESSED", w-14, 11), Vector2(x+7, badge_y+14), 11, WARN)
 		var tx := x+108 if active else x+5
 		var agent_name := str(u.get("name","AGENT")).to_upper()
 		var name_width := w-116 if active else w-10
@@ -248,7 +253,7 @@ func _draw_roster() -> void:
 			_ds("HP  %d / %d" % [hp,u.get("max_hp",1)],Vector2(tx,y+52),19,TEXT)
 			_bar(Rect2(tx,y+60,158,6),hp_fraction,NEON)
 			_ds("AP  %d" % u.get("ap",0),Vector2(tx,y+87),19,NEON)
-			if "suppressed" in u.get("status_effects", []):
+			if suppressed:
 				_ds("SUPPRESSED", Vector2(tx+72,y+87), 14, WARN)
 			_ds("STRESS  %d %%" % u.get("stress",0),Vector2(tx,y+113),17,TEXT)
 		else:

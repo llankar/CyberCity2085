@@ -5614,3 +5614,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - L’infobulle affiche le coût, les trois points de Défense, le malus supplémentaire de douze points aux chances de toucher de l’adversaire et la réduction d’un point de dégâts de base. Une fois la garde active, l’infobulle indique que la relâcher est gratuit.
 - Godot 4.6.3, Compatibility, Full HD : NATIVE_GUARD_CHOICE_PASS sur Civic Center. Oracle consacre son dernier PA à la garde. La chance de toucher de l’ennemi passe de 51 à 30 %. Le tir contrôlé touche et inflige trois dégâts contre quatre de base. La Défense retrouve sa valeur initiale au tour suivant. WEAPON_BALANCE_CHECKS_PASSED en headless.
 - Capture et journaux : E:/CyberCity2085-3d-lab/outputs/civic-guard-choice. Suite : comparer une capacité de contrôle et sa durée dans un échange prolongé.
+
+### DONE — Suppression visible sur les portraits compacts
+
+- Le portrait d’un agent sous suppression affiche un badge même lorsqu’un autre agent est actif. Si un verrouillage de précision s’ajoute, les deux indications ont chacune leur emplacement. L’infobulle de déplacement précise la durée du malus.
+- Godot 4.6.3, Compatibility, Full HD : NATIVE_SUPPRESSION_CHOICE_PASS sur Civic Center. Un lourd lié à son commandant supprime Oracle. Oracle garde ses 4 PA mais sa capacité de déplacement tombe à deux cases, jusqu’à la fin du tour. La capture montre le badge sur Oracle lorsque Rook est sélectionné.
+- GODOT_FOG_OF_WAR_CHECKS_PASSED après actualisation d’une attente devenue obsolète pour le libellé de couverture et rétablissement du texte de repli de Psi Focus avant initialisation. Preuves : E:/CyberCity2085-3d-lab/outputs/civic-suppression. Suite : comparer la suppression et le contrôle de zone sur une carte plus ouverte.

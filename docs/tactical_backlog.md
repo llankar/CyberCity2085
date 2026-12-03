@@ -2841,3 +2841,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Tir, PSI et soutien comparés dans Godot avec une couverture basse réelle sur Civic Center.
 
 - DONE — Defend expose ses effets et sa durée. Résolution du tir et expiration de la garde vérifiées sur Civic Center.
+
+- DONE — Suppression visible sur les portraits non sélectionnés. Durée et budget de déplacement vérifiés sur Civic Center.

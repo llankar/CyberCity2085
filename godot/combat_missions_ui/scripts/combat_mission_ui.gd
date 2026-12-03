@@ -3383,6 +3383,8 @@ func _configure_visual_hud() -> void:
 	_hud.supported_actions = _ACTION_DEFS.keys()
 	_hud.action_tooltips = {
 		"First Aid": "1 AP. Restore up to 2 HP and stop bleeding on yourself or an adjacent ally.",
+		"Psi Focus": "%d AP · Relieve up to %d stress per living squad member." % [
+			_action_ap_cost("Psi Focus"), _ACTION_DEFS["Psi Focus"]["stress_relief"]],
 	}
 	for action: String in _ACTION_DEFS:
 		var definition: Dictionary = _ACTION_DEFS[action]
@@ -3511,7 +3513,7 @@ func _update_visual_context() -> void:
 		if recovered_ap > 0:
 			_hud.action_tooltips["Psi Focus"] += "\nSquad AP next turn: +%d if stress stays at this level." % recovered_ap
 	if "suppressed" in active.get("status_effects", []):
-		_hud.action_tooltips["Move"] += " Suppressed: movement range reduced by up to 2 tiles."
+		_hud.action_tooltips["Move"] += " Suppressed: movement range reduced by up to 2 tiles until this turn ends."
 	_hud.precision_targets.clear()
 	for index in range(enemy_units.size()):
 		var enemy := enemy_units[index]
