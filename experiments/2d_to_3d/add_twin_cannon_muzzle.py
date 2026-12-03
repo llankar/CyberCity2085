@@ -16,6 +16,7 @@ MUZZLES = {
     "combat-robot-salvo": ("head", [0.16307, 0.19068, 0.62969]),
     # The visible harpoon tip is still skinned to the torso in Shoot.
     "raider-harpoon": ("spine_02", [-0.222447, 0.071687, 0.70958]),
+    "raider-scrap-sniper": ("hand_r", [-0.16918, -0.29336, 0.55959]),
 }
 
 

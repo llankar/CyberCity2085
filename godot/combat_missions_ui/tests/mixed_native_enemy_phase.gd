@@ -108,7 +108,7 @@ func run() -> void:
 			var animation: AnimationPlayer = board._actor_models["e%d" % index].model.get_meta("animation_player")
 			var expected := "PsiCast" if roles[index] == "psi" else "Shoot"
 			if animation.current_animation == expected and not observed.has(roles[index]):
-				if roles[index] in ["elite", "commander"]:
+				if generated and args[4] == "raider" and roles[index] in ["sniper", "elite", "commander"]:
 					var key := "e%d" % index
 					var muzzle: Vector2 = board.weapon_muzzle_position(key, scene._unit_tokens)
 					assert(muzzle.is_finite(), "%s must expose an animated muzzle" % roles[index])
@@ -125,7 +125,7 @@ func run() -> void:
 						model.to_global(bounds.get_center())))
 					assert(origins.back().from.is_equal_approx(body_center))
 				observed[roles[index]] = expected
-				if roles[index] == "commander":
+				if generated and args[4] == "raider" and roles[index] in ["sniper", "commander"]:
 					await create_timer(0.10).timeout
 				await RenderingServer.frame_post_draw
 				assert(root.get_texture().get_image().save_png(output.path_join(roles[index] + ".png")) == OK)

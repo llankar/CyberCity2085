@@ -5979,3 +5979,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - combat_visual_fx.gd dessine une pointe métallique et son câble depuis le point animé du lanceur. Le projectile suit le temps balistique existant, avec un effet de départ adapté à l’arme.
 - Convoy Crossing, Godot 4.6.3 : mixed_native_enemy_phase.gd confirme l’effet harpoon, son origine et le passage au tour joueur. La capture Full HD montre le câble continu et la pointe détachée du lanceur. La fin de phase reste à 172 PV pour la cible, comme dans la passe précédente. Le moteur signale une erreur de calibration manette indépendante du scénario.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/raider-harpoon-fx. Suite : examiner l’origine et la lisibilité du tir de Scrap Sniper.
+
+### DONE — Départ du tir du Scrap Sniper
+
+- Le fusil séparé RaiderScrapRifle est lié à hand_r. Le profil raider-scrap-sniper place WeaponMuzzle à la bouche mesurée du fusil. Le GLB a été intégré au catalogue local, avec sauvegarde de la version précédente et vérification SHA-256.
+- Convoy Crossing, Godot 4.6.3 : mixed_native_enemy_phase.gd confirme le tir du sniper généré et le départ de sa traînée à moins de 0,5 unité écran du point animé. L’élite, le commandant et le lanceur PSI ont aussi agi, puis le tour joueur est revenu. La capture montre la trajectoire décalée de l’ancien départ générique. La pose du fusil reste basse.
+- Fichiers : add_twin_cannon_muzzle.py et mixed_native_enemy_phase.gd. Preuves : E:/CyberCity2085-3d-lab/outputs/raider-sniper-muzzle. Suite : évaluer la pose de tir du fusil séparé et vérifier un autre environnement représentatif.
