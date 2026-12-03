@@ -540,6 +540,7 @@ func check_dense_feedback(scene, output: String) -> bool:
 		push_error("Could not save the dense feedback capture")
 		return false
 	var label_bounds: Array[Rect2] = []
+	var tether_count := 0
 	for label in labels:
 		var bounds := label.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, label.get_combined_minimum_size())
 		if not view.encloses(bounds) or bars.any(func(bar: Rect2): return bar.intersects(bounds)) \
@@ -547,7 +548,21 @@ func check_dense_feedback(scene, output: String) -> bool:
 			push_error("Impact text overlaps a bar, another label or the viewport edge: " + label.text)
 			return false
 		label_bounds.append(bounds)
-	print("DENSE_IMPACT_TEXT_PASS ", labels.size(), " labels across ", bars.size(), " visible health bars")
+		var leader := label.get_node_or_null("TargetLeader") as Line2D
+		if leader != null:
+			var token = label.get_parent()
+			var bar: Rect2 = token._health_bar_rect()
+			var anchor := label.position + leader.points[1] * label.scale
+			if not is_equal_approx(anchor.x, bar.get_center().x) or (
+					not is_equal_approx(anchor.y, bar.position.y) and not is_equal_approx(anchor.y, bar.end.y)):
+				push_error("Impact marker does not reach the recipient's health bar")
+				return false
+			tether_count += 1
+	if tether_count == 0:
+		push_error("Dense feedback did not exercise displaced impact markers")
+		return false
+	print("DENSE_IMPACT_TEXT_PASS ", labels.size(), " labels across ", bars.size(),
+		" visible health bars, displaced labels with markers: ", tether_count)
 	return true
 
 

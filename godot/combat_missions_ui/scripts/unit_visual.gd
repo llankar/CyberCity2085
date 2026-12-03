@@ -433,6 +433,7 @@ func _create_float_text(text: String, color: Color) -> Label:
 	var view := viewport_bounds.grow(-6.0 * factor * zoom)
 	var start := Vector2(-extent.x * 0.5, bar.position.y - extent.y - 5.0 * factor)
 	var rise := 0.0 if reduced_motion else 18.0 * factor
+	var tether := false
 	if viewport_bounds.intersects(canvas * bar):
 		var screen_label := canvas * Rect2(start, extent)
 		var adjusted_x := clampf(screen_label.position.x, view.position.x, maxf(view.position.x, view.end.x - screen_label.size.x))
@@ -443,7 +444,27 @@ func _create_float_text(text: String, color: Color) -> Label:
 		var placement := _space_feedback(start, extent, canvas, view, rise)
 		start = Vector2(placement.x, placement.y)
 		rise = placement.z
+		var horizontal_gap := absf(start.x + extent.x * 0.5 - bar.get_center().x)
+		var vertical_gap := minf(absf(start.y + extent.y - bar.position.y), absf(start.y - bar.end.y))
+		tether = horizontal_gap > 14.0 * factor or vertical_gap > 16.0 * factor
 	label.position = start
+	if tether:
+		# Keep the marker fixed to the health bar while the label fades.
+		rise = 0.0
+		var anchor := bar.get_center()
+		anchor.y = bar.position.y if start.y < bar.position.y else bar.end.y
+		var edge := (anchor - start) / factor
+		var size := extent / factor
+		edge.x = clampf(edge.x, 0.0, size.x)
+		edge.y = size.y if start.y < anchor.y else 0.0
+		var leader := Line2D.new()
+		leader.name = "TargetLeader"
+		leader.points = PackedVector2Array([edge, (anchor - start) / factor])
+		leader.width = 1.5
+		leader.default_color = Color(color, 0.6)
+		leader.antialiased = true
+		leader.show_behind_parent = true
+		label.add_child(leader)
 	label.set_meta("feedback_end_y", start.y - rise)
 	label.add_to_group("combat_impact_labels")
 	var tween := label.create_tween()
