@@ -52,7 +52,7 @@ func run() -> void:
 		selected_map = str(authentic_payload.map.path).get_file().get_basename()
 	# Persist completed maps across an interrupted desktop/environment session.
 	# A changed renderer or resource catalogue invalidates old checkpoints.
-	var fingerprint_parts: Array[String]=[]
+	var fingerprint_parts: Array[String]=[FileAccess.get_sha256(get_script().resource_path)]
 	for directory: String in ["res://scripts","res://shaders","res://art/environment"]:
 		for filename: String in DirAccess.get_files_at(directory):
 			if filename.get_extension() in ["gd","gdshader","json"]:fingerprint_parts.append(filename+FileAccess.get_sha256(directory.path_join(filename)))
@@ -73,25 +73,32 @@ func run() -> void:
 		# QA-only replay of a committed catalogue. Source files and campaign stay intact.
 		var active_art: Dictionary=preload("res://scripts/environment_catalog.gd").art_maps()
 		active_art.clear();active_art.merge(reference.maps)
-	var completed: Dictionary={}
-	if "--resume" in args and FileAccess.file_exists(output.path_join("native-report.json")):
-		var previous: Variant=JSON.parse_string(FileAccess.get_file_as_string(output.path_join("native-report.json")))
-		if previous is Array:
-			for row: Dictionary in previous:
-				if row.get("capture_signature","")==fingerprint:
-					catalogue_report.append(row);completed[row.map]=true
 	var base := ProjectSettings.globalize_path("res://../..")
 	var portable_maps := {}
 	if not portable_root.is_empty():
 		base = portable_root
 		var index = JSON.parse_string(FileAccess.get_file_as_string(base.path_join("maps_3d.json")))
-		if not index is Dictionary or selected_map.is_empty() or not index.has(selected_map):
-			push_error("A portable capture requires a map in the installed index")
+		var grouped := "--all-maps" in args
+		if not index is Dictionary or index.is_empty() or (selected_map.is_empty() and not grouped) \
+				or (not selected_map.is_empty() and not index.has(selected_map)):
+			push_error("A portable capture requires --all-maps or a map in the installed index")
 			quit(1)
 			return
 		portable_maps = index
 	if not asset_root.is_empty():
 		base = asset_root
+	var completed: Dictionary={}
+	if "--resume" in args and FileAccess.file_exists(output.path_join("native-report.json")):
+		var previous: Variant=JSON.parse_string(FileAccess.get_file_as_string(output.path_join("native-report.json")))
+		if previous is Array:
+			for row: Dictionary in previous:
+				var previous_id := str(row.map).trim_suffix(".png")
+				var expected := fingerprint
+				if portable_maps.has(previous_id):
+					var model_path := portable_root.path_join(portable_maps[previous_id])
+					expected = (fingerprint + FileAccess.get_sha256(model_path)).sha256_text()
+				if row.get("capture_signature","")==expected:
+					catalogue_report.append(row);completed[row.map]=true
 	var maps := ["city_exterior_neon_market_alley","city_industrial_factory_floor","city_interior_blacksite_lab","wasteland_outdoor_01_dust_road_ambush"]
 	if "--depth-catalogue" in args:
 		maps=["cybercity_inner_02_safehouse","city_industrial_factory_floor","city_exterior_neon_market_alley","city_interior_blacksite_lab","wasteland_outdoor_01_dust_road_ambush"]
@@ -103,8 +110,12 @@ func run() -> void:
 		maps=["city_interior_safehouse","cybercity_inner_14_detention_block","wasteland_inner_03_ruined_clinic","city_transit_metro_interchange","city_district_holo_square","wasteland_inner_07_apartment_shelter"]
 	if "--all-maps" in args:
 		maps=[]
-		for filename: String in DirAccess.get_files_at(base.path_join("assets/maps")):
-			if filename.ends_with(".walls.json"):maps.append(filename.trim_suffix(".walls.json"))
+		if not portable_maps.is_empty():
+			maps.assign(portable_maps.keys())
+			maps.sort()
+		else:
+			for filename: String in DirAccess.get_files_at(base.path_join("assets/maps")):
+				if filename.ends_with(".walls.json"):maps.append(filename.trim_suffix(".walls.json"))
 	if not selected_map.is_empty():
 		maps = [selected_map]
 	for name: String in maps:
@@ -113,7 +124,11 @@ func run() -> void:
 		if not selected_prefix.is_empty() and not name.begins_with(selected_prefix):continue
 		var payload := {"asset_base_dir":base,"audio":{"enabled":false},"campaign":{"corp_name":"CYBERCITY 2085"},"mission":{"title":name.replace("_"," "),"objective_text":"Atteindre et sécuriser le terminal","objective_type":"hack","starting_enemy_count":3,"risk_level":3},"map":{"path":"assets/maps/%s.png"%name,"environment":"wasteland" if "wasteland" in name else "city"},"squad":[{"name":"Rook","role":"samurai","hp":24,"max_hp":24,"portrait_path":"assets/ui/portraits/agent_male_01.png"},{"name":"Longshot","role":"sniper","hp":18,"max_hp":24,"portrait_path":"assets/ui/portraits/agent_male_02.png"},{"name":"Oracle","role":"psi","hp":16,"max_hp":20,"portrait_path":"assets/ui/portraits/agent_male_03.png"}]}
 		if candidate_ratio>0:payload.map["presentation"]={"human_height_ratio":candidate_ratio}
-		if not portable_maps.is_empty():payload.map["model_3d"]=portable_root.path_join(portable_maps[name])
+		var map_fingerprint := fingerprint
+		if not portable_maps.is_empty():
+			var native_path := portable_root.path_join(portable_maps[name])
+			payload.map["model_3d"] = native_path
+			map_fingerprint = (fingerprint + FileAccess.get_sha256(native_path)).sha256_text()
 		if "--entity-showcase" in args:payload.mission["enemy_theme"]="corp_samurai"
 		var file := FileAccess.open(output.path_join("handoff.json"),FileAccess.WRITE)
 		if "--entities" in args:
@@ -285,7 +300,7 @@ func run() -> void:
 			benchmark=await benchmark_rendered_frames(benchmark_frames)
 			if "--benchmark-active-effects" in args:
 				benchmark["active_effects"] = await benchmark_rendered_frames(benchmark_frames, true)
-		catalogue_report.append({"human_ratio_requested":candidate_ratio,"human_ratio_applied":scene._battlefield.human_height_ratio,"scale_comparison_only":scale_comparison,"scale_calibration_status":"NOT VERIFIED","map":name+".png","elapsed_ms":(Time.get_ticks_usec()-started_usec)/1000.0,"static_memory_bytes":OS.get_static_memory_usage(),"props":scene._visual_obstacles.size(),"rendered_sprites":active_sprites,"projection":"top_down" if scene._battlefield.top_down else "isometric","native_render":true,"projection_and_zoom_checked":polish or art_review,"capture_signature":fingerprint,"entity_families_checked":"--entities" in args,"vehicle_count":scene.vehicle_units.size(),"gpu_benchmark":benchmark})
+		catalogue_report.append({"human_ratio_requested":candidate_ratio,"human_ratio_applied":scene._battlefield.human_height_ratio,"scale_comparison_only":scale_comparison,"scale_calibration_status":"NOT VERIFIED","map":name+".png","elapsed_ms":(Time.get_ticks_usec()-started_usec)/1000.0,"static_memory_bytes":OS.get_static_memory_usage(),"props":scene._visual_obstacles.size(),"rendered_sprites":active_sprites,"projection":"top_down" if scene._battlefield.top_down else "isometric","native_render":true,"projection_and_zoom_checked":polish or art_review,"capture_signature":map_fingerprint,"entity_families_checked":"--entities" in args,"vehicle_count":scene.vehicle_units.size(),"gpu_benchmark":benchmark})
 		if not authentic_payload.is_empty():
 			var enemies: Array[Dictionary] = []
 			for index in scene.enemy_units.size():
@@ -491,9 +506,10 @@ func preview_polish_route() -> void:
 	var origin: Vector2i = scene._cell_position(scene.player_units[0])
 	var best := origin
 	var distance := 0.0
-	for cell: Vector2i in board.reachable_cells(origin,4):
+	var occupied: Array[Vector2i] = scene._player_known_occupied_cells()
+	for cell: Vector2i in board.reachable_cells(origin, 4, occupied):
 		if scene._is_cell_occupied(cell,0,-1): continue
-		var route: Array[Vector2i] = board.find_path(origin,cell)
+		var route: Array[Vector2i] = board.find_path(origin, cell, occupied)
 		var score: float = board.cell_to_world(cell).x-board.cell_to_world(origin).x
 		if route.size()==5 and score>distance:
 			best=cell;distance=score

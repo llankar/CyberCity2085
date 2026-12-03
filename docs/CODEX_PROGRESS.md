@@ -6444,3 +6444,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le Godot embarqué vérifie rendu natif, zoom et projection. Sur l’export promu, le scénario isolé à cinq alliés et neuf ennemis passe trois phases de 1,29 à 1,39 s. P95 de 7,11 à 7,30 ms et maximum de 25,83 ms sur la RTX 5070 Ti.
 - Trois tests ciblés passent. Le sélecteur de package retient le GLB validé par empreinte. Planches, journaux et sauvegarde sur E:/CyberCity2085-3d-lab/outputs/dec03-map-tactical-review.
 - TODO : vérifier les sols fortement éclairés du Research Lab puis poursuivre la revue des autres familles de cartes. Le package existant précède la nouvelle finition.
+
+### DONE — Sol du Research Lab et revue groupée des intérieurs
+
+- finish_laboratory_ground.py assombrit et matifie le sol natif de Research Lab. Le nombre de pixels de luminance au moins égale à 245 passe de 28 469 à 11 483 dans le cadrage Full HD apparié. Les passerelles, volumes, textures et géométrie restent identiques. La variante CyberCity Inner Research Lab était déjà lisible et garde son export actif après comparaison.
+- Le Godot embarqué passe les captures des deux laboratoires. Le scénario isolé de Research Lab chargé depuis l’export promu passe trois phases avec cinq alliés et neuf ennemis, p95 de 7,84 à 7,91 ms. Quatre tests Python ciblés passent.
+- capture_combat_21.gd peut traiter une famille entière via le catalogue portable. La reprise tient compte de l’empreinte du GLB et du scénario. Le premier lot a exposé deux itinéraires d’essai calculés sans les cases occupées. Après correction, les 11 cartes city_interior passent en 1920 × 1080 sans erreur de script. La reprise a reconnu les 11 captures et n’a relancé aucune scène.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/dec03-map-tactical-review. TODO : examiner le sol de Police Records, repéré sur la planche groupée, puis passer aux autres familles. Le package existant précède la nouvelle finition.
