@@ -5709,3 +5709,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Sur le modèle exact du Long Claw, l’extension maximale des griffes est mesurée à 0,30 s. Godot déclenche maintenant l’effet, la réaction, le son d’impact et la baisse de PV affichée lorsque le clip atteint cette pose. Les dégâts tactiques restent immédiats. La première tentative par minuterie pouvait partir en avance lors d’une trame longue et a été remplacée par une lecture du clip.
 - Convoy Crossing, Godot 4.6.3 Compatibility, Full HD : impact à 0,304 s dans le clip et à 307 ms mesurées, pour 6 PV. Retour immédiat en mouvements réduits. Fog of War et Weapon Balance passent en headless.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/native-enemy-melee. Le scénario isole une frappe non létale. Suite : appliquer une mesure équivalente à une attaque animale, puis vérifier les cas successifs et létaux avant extension.
+
+### DONE — Contact du Sewer Boar et dernier coup du Long Claw
+
+- Le Sewer Boar déclenche les effets de morsure sur le mouvement maximal de sa tête à 0,40 s. Le retour des dégâts apparaît à 0,403 s dans le clip et retire les 6 PV attendus. La mesure utilise la rotation de tête, car la distance tête-corps ne permettait pas de dater le mouvement.
+- Godot 4.6.3, Compatibility, Full HD, Convoy Crossing : le Long Claw retire les 5 PV du dernier allié. L’affichage conserve les PV et retarde la mort jusqu’au contact, puis la phase adverse annonce la défaite. En mouvements réduits la mort s’affiche immédiatement, avec le même résultat de mission. Les trois cas ciblés passent.
+- Captures et journaux : E:/CyberCity2085-3d-lab/outputs/native-enemy-melee-phase2. La fixture isole une frappe par cas et exerce le passage de phase après la frappe létale. Suite : comparer deux frappes successives sur la même cible.
