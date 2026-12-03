@@ -1199,4 +1199,4 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Livrer les textures de Longcoat Gunner et Drone Handler dans un portable autonome et rejouer les cas tactiques ciblés.
 
 - [x] Rattacher les 250 modèles individuels aux preuves visuelles et aux empreintes du portable 0dc962d5.
-- [ ] Examiner la lisibilité et la matière du rotor d’Attack Hover Drone en mouvement.
+- [x] Reprendre la mati?re du rotor et la v?rifier en rotation sur Attack Hover Drone.
