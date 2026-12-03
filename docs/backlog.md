@@ -1291,3 +1291,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] 3D-ACTOR-MATERIALS : corriger l’albédo et la rugosité des surfaces brillantes de Rook et Longshot, puis comparer à Grid 7 au même zoom. La réduction globale du remplissage a été essayée puis écartée.
 
 - [x] 3D-ACTOR-MATERIALS : atténuer les hautes lumières intégrées aux atlas Rook et Longshot, comparer sur Grid 7 et rejouer le déplacement. La revue artistique des autres agents et cartes reste ouverte.
+
+- [ ] 3D-MIXED-INTERIOR : améliorer les couronnes de murs uniformes et examiner l’occultation par les cuves à Blacksite Lab. Le chargement de la formation, le déplacement et le benchmark Full HD sont vérifiés.
