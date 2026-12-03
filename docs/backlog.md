@@ -1163,3 +1163,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Rejouer la comparaison fusil et soutien jusqu’à la victoire sur Convoy Crossing aux PV de déploiement.
 
 - [x] Examiner les vingt animaux sur deux terrains et améliorer le contraste du Six Leg Wolf et du Bat Wing Dog.
+
+- [x] Vérifier le Six Leg Wolf et le Bat Wing Dog en déplacement et en mêlée avec le portable actualisé.

@@ -6603,3 +6603,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Dix scènes Full HD sur Convoy Crossing et Server Room montrent les vingt identifiants exacts au zoom tactique sur les deux terrains. Les modèles prennent les emplacements alliés dans cette revue. Les deux planches sont dans E:/CyberCity2085-3d-lab/outputs/animal-family-tactical-review.
 - Six Leg Wolf et Bat Wing Dog se détachaient mal des gravats. Quatre captures candidates sur les deux terrains passent. La texture du loup révèle mieux son dos dans une teinte plus froide. Le chien conserve des ailes chaudes et un flanc plus lisible. Les buffers d’origine, les UV, le rig et les clips restent intacts.
 - Deux exports promus. 97 tests Python passent et le test de génération des rencontres animales s’exécute sans erreur. Preuves : contrast-comparison.png, coverage.json et promotion-sha256.txt. TODO : finition ciblée des autres familles, contrôle des deux variantes en mouvement et renouvellement du package.
+
+
+### DONE — Animaux en mouvement et portable actualisé
+
+- Six Leg Wolf et Bat Wing Dog se déplacent et jouent la mêlée pendant deux tours ennemis isolés sur Convoy Crossing. Les identifiants GLB exacts et le passage au tour suivant sont vérifiés dans le dépôt et dans le Godot embarqué. Aucun PV perdu par le premier allié dans ces deux tirages. Long Claw passe en régression dans le dépôt.
+- Portable E:/CyberCity2085-builds/cybercity-build-c3e119134527422e90c7d8fae0396007/dist/CyberCity2085. Smoke avec profil et PATH isolés réussi. Parmi les 346 GLB, seules les deux textures approuvées diffèrent du candidat précédent.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/animal-family-tactical-review, animal-actions.png et dossiers packaged-. TODO : revue par identifiant des familles d’unités restantes.
