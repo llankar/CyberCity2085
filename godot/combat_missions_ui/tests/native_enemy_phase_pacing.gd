@@ -11,7 +11,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers", "--corporate-psi", "--corporate-psi-reduced", "--armored-psi-approach", "--armored-snipers", "--novatek"])
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--four-arm-brawler", "--long-claw", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers", "--corporate-psi", "--corporate-psi-reduced", "--armored-psi-approach", "--armored-snipers", "--novatek"])
 		or (args.size() == 4 and args[2] in ["--factory-dense", "--cover-choice", "--squad"] and args[3].is_valid_identifier()),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args or "--corporate-psi-reduced" in args
@@ -95,7 +95,7 @@ func run() -> void:
 		await verify_reaction_lethal(scene, origin, output)
 		quit()
 		return
-	if args.size() == 3 and args[2] in ["--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout"]:
+	if args.size() == 3 and args[2] in ["--rust-mangler", "--four-arm-brawler", "--long-claw", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout"]:
 		quit(0 if await verify_enemy_variant(scene, origin, output, args[2]) else 1)
 		return
 	var enemies: Array[Dictionary] = []
@@ -931,6 +931,8 @@ func assert_target_anchor(scene, target_index: int) -> void:
 
 
 func verify_enemy_variant(scene, origin: Vector2i, output: String, scenario: String) -> bool:
+	var brawler := scenario == "--four-arm-brawler"
+	var long_claw := scenario == "--long-claw"
 	var crawler := scenario == "--crawler"
 	var thrower := scenario in ["--thrower", "--thrower-reduced"]
 	var biker := scenario == "--bike-scout"
@@ -940,8 +942,12 @@ func verify_enemy_variant(scene, origin: Vector2i, output: String, scenario: Str
 		visual = "enemy_raider_12_explosive_thrower"
 	elif biker:
 		visual = "enemy_raider_05_bike_scout"
-	var subtype := "grunt" if crawler or thrower or biker else "heavy"
-	var theme := "raider" if thrower or biker else "mutant"
+	elif brawler:
+		visual = "enemy_mutant_04_four_arm_brawler"
+	elif long_claw:
+		visual = "enemy_starver_20_long_claw"
+	var subtype := "grunt" if crawler or thrower or biker or long_claw else "heavy"
+	var theme := "starver" if long_claw else ("raider" if thrower or biker else "mutant")
 	var toxin := scenario in ["--rust-toxin", "--mixed-threats"]
 	var board = scene._battlefield
 	var root_variable := "CYBERCITY_TEST_BIKE_ROOT" if biker else "CYBERCITY_TEST_THROWER_ROOT"
@@ -964,6 +970,10 @@ func verify_enemy_variant(scene, origin: Vector2i, output: String, scenario: Str
 	var enemy_name := "Explosive Thrower" if thrower else ("Crawler" if crawler else "Rust Mangler")
 	if biker:
 		enemy_name = "Bike Scout"
+	elif brawler:
+		enemy_name = "Four Arm Brawler"
+	elif long_claw:
+		enemy_name = "Long Claw"
 	enemy.merge({"name": enemy_name, "position": start, "enemy_theme": theme,
 		"enemy_subtype": subtype, "visual_asset": visual, "aim": 100}, true)
 	for index in range(1, scene.enemy_units.size()):
@@ -983,6 +993,7 @@ func verify_enemy_variant(scene, origin: Vector2i, output: String, scenario: Str
 	board.sync_environment_actors(scene._unit_tokens, "p0")
 	assert(board._actor_scenes.get("individual/" + visual) != null)
 	var model: Node3D = board._actor_models.e0.model
+	assert(model.get_meta("catalogue_model_key") == "individual/" + visual)
 	var animation := model.get_meta("animation_player") as AnimationPlayer
 	var token = scene._unit_tokens.e0
 	var throw_equipment: Array = model.get_meta("throw_equipment", [])
@@ -1045,7 +1056,7 @@ func verify_enemy_variant(scene, origin: Vector2i, output: String, scenario: Str
 				elif effect.kind == "explosion" and effect.age >= 0.05 and not explosion_captured:
 					explosion_captured = true
 					assert(root.get_texture().get_image().save_png(output.path_join("throw-impact.png")) == OK)
-		if clip in ["Walk", "Wheel_Roll", "Shoot"] and not clips.has(clip):
+		if clip in ["Walk", "Wheel_Roll", "Shoot", "Melee"] and not clips.has(clip):
 			clips[clip] = true
 			assert(root.get_texture().get_image().save_png(output.path_join(clip.to_lower() + ".png")) == OK)
 		if scene.turn_number > turn and (not reduced_throw or explosion_captured):
@@ -1054,7 +1065,7 @@ func verify_enemy_variant(scene, origin: Vector2i, output: String, scenario: Str
 	if reduced_throw:
 		assert(not clips.has("Shoot"))
 	else:
-		assert((wheel_rolled if biker else clips.has("Walk")) and clips.has("Shoot"), str(clips))
+		assert((wheel_rolled if biker else clips.has("Walk")) and clips.has("Melee" if long_claw else "Shoot"), str(clips))
 	scene.get_node("/root/CombatSignals").audio_event.disconnect(audio_listener)
 	if biker:
 		assert(mounted_launch)
@@ -1067,10 +1078,9 @@ func verify_enemy_variant(scene, origin: Vector2i, output: String, scenario: Str
 			str(audio_events))
 		print("NATIVE_EXPLOSIVE_THROWER_PASS reduced_motion=", reduced_throw, " damage=", before - scene.player_units[0].hp)
 		return true
-	if not crawler:
+	if not crawler and not long_claw:
 		assert(scene.player_units[0].hp < before)
-	print("NATIVE_CRAWLER_RANGED_PASS" if crawler else "NATIVE_RUST_MANGLER_PASS",
-		" damage=", before - scene.player_units[0].hp)
+	print("NATIVE_ENEMY_VARIANT_PASS ", scenario, " model=", visual, " damage=", before - scene.player_units[0].hp)
 	return true
 
 func verify_mixed_threats(scene, origin: Vector2i, output: String) -> bool:

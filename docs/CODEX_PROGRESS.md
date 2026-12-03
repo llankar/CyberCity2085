@@ -6528,3 +6528,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - finish_biological_albedo.py rehausse les détails sombres de deux textures existantes. Le Long Claw se détache plus nettement des gravats et des murs bleus par un teint plus froid. Le changement du Four Arm Brawler est plus discret.
 - Les quatre captures Godot avant et après passent sur Convoy Crossing et Server Room, au zoom de combat et avec les identifiants exacts. La scène de revue met les modèles aux emplacements alliés pour les comparer. Les buffers d’origine, les UV, le rig et les animations sont conservés. Les deux exports ont été promus sur E: et 95 tests passent.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/biological-tactical-contrast. TODO : vérifier les deux modèles en action avec l’IA, poursuivre le bilan d’équilibre et actualiser la livraison portable après intégration.
+
+
+### DONE — IA et contact du Four Arm Brawler et du Long Claw
+
+- Les deux variantes sont testées comme adversaires sur Convoy Crossing. La scène vérifie l’identifiant GLB exact, le déplacement et le passage au tour suivant. Le Four Arm Brawler tire et inflige 9 PV de dégâts. Le Long Claw joue sa mêlée en fin de déplacement, sans perte de PV pour le premier agent dans ce tirage.
+- Le scénario de contact contrôlé du Long Claw confirme six PV au moment du geste, à 325 ms et à 0,309 s dans le clip. Le Rust Mangler passe en régression avec neuf PV infligés. Les règles restent identiques.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/biological-tactical-contrast, dossiers ai-four-arm-brawler, ai-long-claw, ai-rust-mangler et melee-contact. TODO : package portable actualisé et bilan d’équilibre.
