@@ -6978,3 +6978,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - `finish_ground_vehicle_surfaces.py` inscrit une paire de chevrons orange sur le glacis du char Corp Samurai et un numéro 37 sur la caisse de l’APC. Le comparatif `fleet-comparison.jpg` montre les chevrons et le numéro du transporteur au zoom tactique. Le numéro de l’APC reste partiellement masqué ou fragmenté par le relief selon le cadrage.
 - Les trois rencontres Civic Center passent avec les GLB en staging. Le contrôle mécanique du char passe avec la peinture appliquée et vérifie le recul et la rotation de la tourelle sans déplacer la caisse. Journaux `fleet-paint.log` et `recoil-marking.log` sous E:/CyberCity2085-3d-lab/outputs/faction-vehicle-pbr.
 - TODO : isoler une surface continue pour l’identifiant APC, puis promouvoir les candidats retenus après comparaison à la source. Aucun test de campagne.
+
+### DONE — Livrées des trois véhicules dans le catalogue actif
+
+- Deux bandes bleu pétrole remplacent le numéro illisible de l’APC. Le comparatif `fleet-comparison.jpg` montre les trois marquages au zoom tactique sur Civic Center. Les trois rencontres passent dans Godot avec les GLB retenus.
+- Les trois modèles sont promus sous E:/CyberCity2085-3d-lab/current-catalogue. Le sélecteur de livraison résout leurs empreintes exactes. Maillages, nœuds, accès aux sommets et animations sont identiques aux sources. La promotion ajoute environ 5,9 Mo au catalogue. Les versions précédentes et les empreintes sont dans E:/CyberCity2085-3d-lab/outputs/faction-vehicle-pbr.
+- TODO : intégrer les trois GLB et les changements Godot au portable final. La netteté générale de la peinture et la finition artistique du reste du catalogue restent ouvertes.

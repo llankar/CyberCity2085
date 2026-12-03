@@ -50,13 +50,15 @@ def roof_paint(model, albedo, vehicle):
     roof = (normals[:, 1] > 0.6 * np.linalg.norm(normals, axis=1)) & (triangles[:, :, 1].min(axis=1) > minimum_height)
     stencil = Image.new("L", (256, 160))
     draw = ImageDraw.Draw(stencil)
-    if vehicle == VEHICLES[1]:
+    if vehicle == VEHICLES[0]:
+        for x in (74, 139):
+            draw.polygon(((x, 13), (x + 29, 13), (x + 52, 147), (x + 23, 147)), fill=228)
+    elif vehicle == VEHICLES[1]:
         for x in (42, 115):
             draw.polygon(((x, 20), (x + 45, 20), (x + 112, 80), (x + 45, 140),
                           (x, 140), (x + 67, 80)), fill=228)
     else:
-        draw.text((128, 77), "37" if vehicle == VEHICLES[0] else "07",
-                  fill=235, font=ImageFont.load_default(size=96), anchor="mm")
+        draw.text((128, 77), "07", fill=235, font=ImageFont.load_default(size=96), anchor="mm")
         for x in (28, 216):
             draw.line((x, 43, x + 12, 63), fill=210, width=6)
             draw.line((x, 66, x + 12, 86), fill=210, width=6)

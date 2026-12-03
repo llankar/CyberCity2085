@@ -1250,3 +1250,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - [x] Tester les chevrons de caisse du char et le marquage de l’APC dans Godot.
 - [ ] Reprendre la lisibilité du numéro de l’APC sur une surface continue.
+
+- [x] Remplacer le numéro de l’APC par deux bandes et promouvoir les trois livrées vérifiées.
