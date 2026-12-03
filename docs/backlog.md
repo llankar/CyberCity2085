@@ -1315,3 +1315,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Assembler et vérifier le candidat portable 0fc40f33 avec le Godot embarqué, contrôler les 352 empreintes GLB et retirer la copie intermédiaire. La finition et le bilan de livraison global restent ouverts.
 
 - [ ] Gasmask Scavenger : corriger les poids du coude et la ligne de visée du candidat gaucher avant promotion.
+
+- [ ] Gasmask Scavenger : reconstruire ou remplacer le maillage soudé main/bassin avant de reprendre l’intégration du fusil. Les essais de réaffectation et de découpe simple restent hors catalogue.
