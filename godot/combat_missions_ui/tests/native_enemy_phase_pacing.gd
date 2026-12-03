@@ -574,8 +574,10 @@ func compare_composition_action(scene, origin: Vector2i, occupied: Array, suppor
 	assert(scene.selected_action == action)
 	seed(1)
 	if support:
+		assert(scene._hud.action_tooltips["First Aid"] == "1 AP · Longshot: +1 HP, stop bleeding")
 		scene._on_cell_clicked(cell)
 		assert(patient.hp == patient.max_hp and not "bleeding" in patient.status_effects and target.hp == enemy_hp)
+		assert(scene._hud.action_tooltips["First Aid"].begins_with("No injured or bleeding ally"))
 	else:
 		scene._on_unit_clicked(0, true)
 		assert(target.hp < enemy_hp and patient.hp == wounded_hp and "bleeding" in patient.status_effects)

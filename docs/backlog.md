@@ -1360,3 +1360,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Afficher le couvert bas directionnel dans l’aperçu de déplacement Godot. Régression brouillard et scénario Civic Center réussis.
 
 - [x] Signaler les sorties de couvert et vérifier la distinction entre cloisons et couvert bas dans Server Room et Blacksite Lab.
+
+- [x] Comparer les compositions fusil et soutien à Blacksite Lab, et afficher les bénéficiaires et effets réels dans l’infobulle First Aid.

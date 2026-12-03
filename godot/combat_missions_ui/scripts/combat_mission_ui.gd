@@ -3672,6 +3672,23 @@ func _update_visual_context() -> void:
 		"%d AP · +%d defense, −%d extra points to enemy hit chance, −%d base damage per hit. Ends when you move or at your next turn." % [
 			_action_ap_cost("Defend"), GUARD_DEFENSE_BONUS, GUARD_HIT_PENALTY, GUARD_DAMAGE_REDUCTION,
 		]
+	if "First Aid" in active.get("available_actions", []):
+		var patients := PackedStringArray()
+		for ally: Dictionary in player_units:
+			if not _first_aid_reachable(active, ally):
+				continue
+			var restored := _first_aid_amount(ally)
+			var bleeding: bool = "bleeding" in ally.get("status_effects", [])
+			if restored == 0 and not bleeding:
+				continue
+			var effect := PackedStringArray()
+			if restored > 0:
+				effect.append("+%d HP" % restored)
+			if bleeding:
+				effect.append("stop bleeding")
+			patients.append("%s: %s" % [ally.get("name", "Agent"), ", ".join(effect)])
+		_hud.action_tooltips["First Aid"] = ("%d AP · %s" % [_action_ap_cost("First Aid"), "\n".join(patients)]
+			if not patients.is_empty() else "No injured or bleeding ally within one tile. No AP spent.")
 	for action: String in active.get("available_actions", []):
 		if _action_type(action) != "HEAL":
 			continue
