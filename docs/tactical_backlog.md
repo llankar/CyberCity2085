@@ -2850,3 +2850,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-AREA-OBJECTIVE-CLICK — Une attaque de zone explicitement sélectionnée conserve la priorité sur la case du marqueur.
 - [x] GODOT-TRAINYARD-MESH-BATCH — Regroupement promu après deux paires natives avec découpe identique et vérification de la sélection portable.
 - [x] GODOT-TRAINYARD-WAGON-FINISH — Matériau patiné des panneaux, portes et châssis de wagons, avec géométrie et découpe vérifiées.
+- [x] GODOT-TRAINYARD-RUNNING-GEAR — Roues et pièces basses en acier usé avec géométrie et découpe préservées.

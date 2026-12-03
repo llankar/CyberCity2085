@@ -5661,3 +5661,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - finish_trainyard_wagons.py applique les textures couleur et rugosité existantes à seize meshes de wagons regroupés. Les panneaux de réparation des toits, les portes et les parties basses passent du gris uniforme à un acier brun texturé. Les pièces utilisent les UV déjà présents.
 - Comparaison du GLB : buffer binaire, nœuds et accesseurs identiques. Godot 4.6.3, Compatibility, Full HD : sélection, rotation et déplacement vérifiés sur la variante. Les 232 entrées de découpe sont identiques et le compteur reste à 377 appels visibles. La capture relue montre les panneaux et les portes mieux intégrés. Les roues claires restent à reprendre séparément.
 - Variante promue avec copie de la version regroupée précédente. Empreinte portable mise à jour et sélection réelle confirmée. Capture et journaux : E:/CyberCity2085-3d-lab/outputs/trainyard-wagon-finish.
+
+### DONE — Roues et pièces basses de Rusted Trainyard
+
+- Dix-sept surfaces regroupées utilisent un acier usé plus sombre et moins réfléchissant pour les roues, attelages et guides. La capture au zoom maximal montre que les disques clairs ne détachent plus les wagons de la voie. Les roues conservent leur géométrie simple.
+- Godot 4.6.3, Compatibility, Full HD : sélection, rotation et déplacement du robot réussis, avec 377 appels visibles. Comparaison exacte : même bloc binaire, mêmes nœuds, mêmes meshes et mêmes 232 entrées de découpe.
+- Export promu avec copie de la finition précédente, empreinte portable actualisée et sélection vérifiée. Preuves : E:/CyberCity2085-3d-lab/outputs/trainyard-running-gear. Suite : appliquer la revue comparative à une autre famille de cartes.

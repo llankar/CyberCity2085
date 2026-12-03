@@ -1,4 +1,4 @@
-"""Reuse Trainyard's worn steel texture on the plain wagon panels."""
+"""Reuse Trainyard's worn steel textures on wagon panels and running gear."""
 import argparse
 from copy import deepcopy
 from pathlib import Path
@@ -33,6 +33,23 @@ def finish_wagon_panels(model):
     return len(panels)
 
 
+def finish_running_gear(model):
+    materials = model.doc["materials"]
+    steel = next(material for material in materials if material["name"] == "Trainyard worn steel")
+    index = next(i for i, material in enumerate(materials) if material["name"] == "Trainyard worn wheel steel")
+    primitives = [
+        primitive for mesh in model.doc["meshes"] for primitive in mesh["primitives"]
+        if primitive.get("material") == index
+    ]
+    if not primitives or any("TEXCOORD_0" not in primitive["attributes"] for primitive in primitives):
+        raise ValueError("Expected UV-mapped Trainyard running gear")
+    finish = deepcopy(steel["pbrMetallicRoughness"])
+    finish["baseColorFactor"] = [0.34, 0.39, 0.43, 1.0]
+    finish["metallicFactor"] = 0.35
+    materials[index]["pbrMetallicRoughness"] = finish
+    return len(primitives)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
@@ -42,5 +59,6 @@ if __name__ == "__main__":
         parser.error("Choose a new candidate path on E:")
     model = Glb(args.source)
     count = finish_wagon_panels(model)
+    gear_count = finish_running_gear(model)
     model.save(args.output)
-    print(f"Finished {count} wagon meshes")
+    print(f"Finished {count} wagon meshes and {gear_count} running gear surfaces")
