@@ -308,3 +308,28 @@ def test_bridge_deck_and_river_are_separated_in_height(street):
             assert len(supports) == 2
             for support in supports:
                 assert low < support["translation"][1] < high
+
+@pytest.mark.parametrize("name", ["city_exterior_rooftop_access", "city_rooftop_skybridge_spine"])
+def test_rooftop_wall_finish_is_selected_and_preserves_binary_geometry(name):
+    from glb_document import Glb
+    from portable_catalogue import LAB, select_map_exports
+
+    source = catalogue_environment(name)
+    if not source.is_file():
+        pytest.skip("Build the experimental catalogue on E: first")
+    key = f"maps_3d/{name}.glb"
+    approvals = json.loads(Path(__file__).with_name("optimized_map_exports.json").read_text())
+    root = LAB / "current-catalogue"
+    selected = select_map_exports({key: source}, root, approvals)[key]
+    assert selected == root / key
+    before, after = Glb(source), Glb(selected)
+    assert before.bin == after.bin
+    original_materials = before.doc["materials"]
+    wall = next(node for node in before.doc["nodes"] if node.get("name") == "Rooftop canyon retaining walls")
+    adjusted_parts = after.doc["meshes"][wall["mesh"]]["primitives"]
+    for original, adjusted in zip(before.doc["meshes"][wall["mesh"]]["primitives"], adjusted_parts, strict=True):
+        assert adjusted["material"] == len(original_materials)
+        adjusted["material"] = original["material"]
+    finish = after.doc["materials"].pop()
+    assert finish["name"] == "Rooftop weathered blue-grey concrete"
+    assert before.doc == after.doc

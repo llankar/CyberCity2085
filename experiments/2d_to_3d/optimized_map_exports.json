@@ -74,5 +74,13 @@
   "maps_3d/cybercity_inner_11_cyber_cafe.glb": {
     "source": "82a5e17e193d3023a4ebeb42358dd5af9623a8f8cfefe635a090c040d848f41b",
     "optimized": "b68f04f02b7d6f5afe1a7106c21af311639b8a546cd462d9e8943328bfd45453"
+  },
+  "maps_3d/city_exterior_rooftop_access.glb": {
+    "source": "e250649ca692684c72de6606e466a9b37775e71795c0f921cc44a25962a12771",
+    "optimized": "8ad8590ab657a2b5ba27c426d9d47b6bdc33743c548546ae1e3ba7d378df7af9"
+  },
+  "maps_3d/city_rooftop_skybridge_spine.glb": {
+    "source": "4fd76e84e587b17a74d52109acbb93cbc579a5e93d49cb4063032e7915b18d56",
+    "optimized": "dae68785c765215fe6fc1b42b84aa3748ddef61cc3a4b2181e5eb3e80fc72a30"
   }
 }

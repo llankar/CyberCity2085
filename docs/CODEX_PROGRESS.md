@@ -6430,3 +6430,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Convoy Crossing, Godot 4.6.3 : trois alliés à 92 de stress et 2 PA passent à 67. L’infobulle prévoit +2, +1 et +2 selon les budgets individuels. Le lancer coûte 1 PA à Oracle, les autres PA restent stables jusqu’à la phase suivante, puis le total prévu de +5 est observé après une attaque ennemie manquée. Le scénario de pression renouvelée passe également et montre la perte du gain si l’ennemi touche.
 - First Aid, Psi Focus et Defend passent la régression visuelle headless. Fichiers : combat_mission_ui.gd et native_enemy_phase_pacing.gd. Rapports et capture : E:/CyberCity2085-3d-lab/outputs/psi-focus-group-forecast.
 - TODO : poursuivre la revue artistique et les arbitrages tactiques avant la livraison Windows finale.
+
+### DONE — Contraste des murs de soutènement sur les deux cartes de toiture
+
+- Revue de Rooftop Access, Skybridge Spine, Freight Yard, Research Lab et Salt Flat Ambush dans le Godot embarqué. Les cinq cartes passent les contrôles de rendu natif, zoom, projection et familles d’entités. Les captures montrent des murs trop clairs sur les deux toitures, et un contraste faible sur le sol de Salt Flat Ambush.
+- finish_rooftop_facades.py assombrit les faces verticales des murs de soutènement par un béton bleu-gris. La première tentative sur les encadrements a eu peu d’effet. Le réglage retenu conserve les textures, le dessus des murs, les passerelles, les fenêtres et la géométrie tactique. Les deux exports actifs sont promus sur E: et sélectionnés pour le prochain package.
+- Les deux captures candidates passent dans le Godot embarqué. Trois tests Python passent, dont la sélection des deux exports par leurs empreintes et l’identité binaire de la géométrie. Planches, journaux et originaux sur E:/CyberCity2085-3d-lab/outputs/dec03-map-tactical-review.
+- TODO : rééquilibrer le contraste du sol de Salt Flat Ambush et poursuivre les cartes restantes. Le package existant précède la nouvelle finition.

@@ -1117,3 +1117,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Borner le soin d’équipement à un usage par agent et par tour. Vérifié dans le combat Godot et à la reprise de partie.
 
 - [x] Psi Focus : afficher et vérifier la récupération conditionnelle des PA par agent et pour l’escouade.
+
+- [x] Rooftop Access et Skybridge Spine : assombrir le béton vertical des murs et conserver leurs couronnements et passerelles.
