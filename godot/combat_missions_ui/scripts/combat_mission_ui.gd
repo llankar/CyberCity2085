@@ -1697,8 +1697,7 @@ func _apply_missile_salvo(center_cell: Vector2i) -> void:
 	var base_dmg   := _action_damage(action)
 	var aoe_radius := int((_ACTION_DEFS.get(action, {}) as Dictionary).get("aoe_radius", 2))
 	var confirmed_hits := 0
-	var surviving_hits: Dictionary = {}
-	var lethal_hit := false
+	var visible_hits: Dictionary = {}
 	for j in range(enemy_units.size()):
 		var eu := enemy_units[j] as Dictionary
 		if int(eu.get("hp", 0)) <= 0: continue
@@ -1707,18 +1706,15 @@ func _apply_missile_salvo(center_cell: Vector2i) -> void:
 		if dist > aoe_radius: continue
 		var visible := _is_enemy_visible_to_player(j)
 		var dmg := maxi(1, base_dmg - dist)
+		var hp_before := int(eu.get("hp", 0))
 		_apply_hp_damage(eu, dmg, active)
 		enemy_units[j] = eu
 		var ekey := "e%d" % j
 		var lethal := int(eu.get("hp", 0)) <= 0
-		lethal_hit = lethal_hit or lethal
 		if visible and _unit_tokens.has(ekey) and is_instance_valid(_unit_tokens[ekey]):
+			visible_hits[ekey] = {"damage": dmg, "lethal_hp_before": hp_before if lethal else 0}
 			if lethal:
-				_unit_tokens[ekey].play_hit(dmg, true)
-				_unit_tokens[ekey].play_death()
 				CombatSignals.unit_died.emit(j, true)
-			else:
-				surviving_hits[ekey] = dmg
 		if visible and int(eu.get("hp", 0)) <= 0:
 			_log_last_stand(active)
 		if visible:
@@ -1733,14 +1729,16 @@ func _apply_missile_salvo(center_cell: Vector2i) -> void:
 			var launcher = _unit_tokens.get("p%d" % active_player_index)
 			if is_instance_valid(launcher):
 				launcher.play_action("fire" if launcher.model_body_visible else "missile_salvo", target_position)
-				if not lethal_hit and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
+				if not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
 					var launch_position: Vector2 = launcher.position - Vector2(0, launcher._sh * 0.55)
 					# Give longer trajectories time to read without affecting tactical resolution.
 					impact_delay = clampf(distance * 0.035, VisualFX.BALLISTIC_TRAVEL_TIME, 0.55)
 					_visual_fx.burst("salvo_rocket", launch_position, target_position, 0.0, impact_delay)
 		_visual_fx.burst("explosion", Vector2.ZERO, target_position, impact_delay)
-	for key: String in surviving_hits:
-		_present_player_attack_result(key, surviving_hits[key], true, false, impact_delay)
+	for key: String in visible_hits:
+		var presentation: Dictionary = visible_hits[key]
+		_present_player_attack_result(key, presentation.damage, true,
+			presentation.lethal_hp_before > 0, impact_delay, presentation.lethal_hp_before)
 	if impact_delay > 0.0:
 		create_tween().tween_callback(CombatSignals.audio_event.emit.bind("explosion_small")).set_delay(impact_delay)
 	else:
@@ -1748,7 +1746,12 @@ func _apply_missile_salvo(center_cell: Vector2i) -> void:
 	_selected_target_validity()
 	_refresh_initiative()
 	if _elimination_objective_met():
-		_complete_mission()
+		if impact_delay > 0.0:
+			turn_side = "ended"
+			_sync_display()
+			create_tween().tween_callback(_complete_mission).set_delay(impact_delay + FINAL_IMPACT_BEAT)
+		else:
+			_complete_mission()
 		return
 	_sync_display()
 	if int(active.get("ap", 0)) == 0:

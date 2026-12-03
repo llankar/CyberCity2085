@@ -11,10 +11,12 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--long-range"]),
-		"Expected catalogue, evidence directory and optional --reduced-motion or --long-range")
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--long-range", "--mixed-lethal", "--final"]),
+		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args
 	var long_range := "--long-range" in args
+	var mixed_lethal := "--mixed-lethal" in args
+	var final := "--final" in args
 	var catalogue := args[0]
 	var output := args[1]
 	root.size = Vector2i(1920, 1080)
@@ -27,7 +29,8 @@ func run() -> void:
 		"accessibility": {"reduced_motion": reduced_motion},
 		"map": {"path": "assets/maps/%s.png" % MAP, "environment": "wasteland",
 			"model_3d": catalogue.path_join("maps_3d/%s.glb" % MAP)},
-		"mission": {"title": "Multi-target impact", "starting_enemy_count": 3, "risk_level": 3},
+		"mission": {"title": "Multi-target impact", "starting_enemy_count": 3, "risk_level": 3,
+			"objective_type": "eliminate"},
 		"support_assets": [{"id": "combat_robot", "name": "Combat Robot", "asset_type": "combat_robot", "hp": 200, "max_hp": 200, "action_points": 4, "visual_asset": "robot_combat"}],
 	}))
 	file.close()
@@ -55,6 +58,8 @@ func run() -> void:
 		var role: String = roles[enemies.size()]
 		var unit: Dictionary = scene.enemy_units[0].duplicate(true)
 		unit.merge({"position": cell, "enemy_subtype": role, "enemy_theme": "", "visual_asset": ACTORS[role]}, true)
+		if final or (mixed_lethal and enemies.size() == 1):
+			unit.hp = 1
 		enemies.append(unit)
 		if enemies.size() == roles.size():
 			break
@@ -85,6 +90,7 @@ func run() -> void:
 	scene.selected_action = "Missile Salvo"
 	scene._visual_unit_hovered(0, true)
 	scene._apply_missile_salvo(target)
+	assert(not scene.battle_ended and (scene.turn_side == "ended") == final)
 	assert(scene._visual_fx.effects.any(func(effect: Dictionary): return effect.kind == "salvo_rocket") == not reduced_motion)
 	assert(scene._visual_fx.effects.any(func(effect: Dictionary):
 		return effect.kind == "explosion" and (effect.age < 0) == not reduced_motion))
@@ -94,7 +100,9 @@ func run() -> void:
 		assert(not is_instance_valid(token._feedback_label))
 		assert(token._pending_hits == (1 if reduced_motion else 0))
 		assert(token.displayed_hp() == (enemies[index].hp if reduced_motion else hp_before[index]))
-	assert(scene._hud._displayed_target_hp() == (enemies[0].hp if reduced_motion else hp_before[0]))
+		assert(not token._death and token.visible)
+	if not final:
+		assert(scene._hud._displayed_target_hp() == (enemies[0].hp if reduced_motion else hp_before[0]))
 	var flight_time := 0.0
 	for effect: Dictionary in scene._visual_fx.effects:
 		if effect.kind == "salvo_rocket":
@@ -130,16 +138,23 @@ func run() -> void:
 	assert(board._actor_scenes.get("individual/robot_combat") != null)
 	var bounds: Array[Rect2] = []
 	for i in enemies.size():
-		assert(enemies[i].hp < hp_before[i] and enemies[i].hp > 0)
-		var label: Label = scene._unit_tokens["e%d" % i]._feedback_label
-		assert(scene._unit_tokens["e%d" % i].displayed_hp() == enemies[i].hp)
+		var lethal := final or (mixed_lethal and i == 1)
+		assert(enemies[i].hp < hp_before[i] and (enemies[i].hp == 0) == lethal)
+		var token = scene._unit_tokens["e%d" % i]
+		var label: Label = token._feedback_label
+		assert(token.displayed_hp() == enemies[i].hp and token._death == lethal)
 		assert(is_instance_valid(label) and label.is_visible_in_tree())
 		var rect := label.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, label.get_combined_minimum_size())
 		assert(not bounds.any(func(other: Rect2): return other.intersects(rect)))
 		bounds.append(rect)
 	assert(scene.player_units[0].ap == ap_before - scene._action_ap_cost("Missile Salvo"))
-	assert(scene._hud._displayed_target_hp() == enemies[0].hp)
+	if not final:
+		assert(scene._hud._displayed_target_hp() == enemies[0].hp)
 	assert(root.get_texture().get_image().save_png(output.path_join("salvo.png")) == OK)
+	if final:
+		await create_timer(0.35).timeout
+		await process_frame
+		assert(scene.battle_ended and scene._results.visible)
 	print("NATIVE_ROBOT_SALVO_PASS flight=", flight_time, " ", bounds)
 	quit()
 

@@ -5434,3 +5434,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les attaques du joueur avec un délai de présentation conservent les PV affichés de la cible jusqu’à l’impact, y compris si elle est éliminée alors que le combat continue. Les PV tactiques sont résolus immédiatement. La dernière élimination attend toujours l’impact avant le résultat de mission.
 - Godot 4.6.3, Convoy Crossing, 1080p : NATIVE_SERVO_PUNCH_PASS sur les deux armures avec un ennemi restant et en élimination finale. Quatre impacts mesurés entre 0,607 et 0,633 s du clip accéléré. Le scénario vérifie la visibilité de la cible avant contact, la mort au contact et la transition vers le résultat seulement à la dernière élimination.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/servo-punch-lethal-contact. Ce lot exerce la branche commune avec Servo Punch. Les autres actions létales qui utilisent ce délai restent à échantillonner.
+
+### DONE — Impact de Missile Salvo sur plusieurs cibles
+
+- La salve conserve sa trajectoire lorsque des cibles sont éliminées. Les cibles visibles, survivantes ou mortes, présentent leurs dégâts à l’arrivée du projectile. Si la salve termine la mission, le résultat attend l’explosion. Les dégâts et le coût de 2 PA sont résolus immédiatement.
+- Godot 4.6.3, Convoy Crossing, 1080p : NATIVE_ROBOT_SALVO_PASS avec une élimination et deux survivants, puis avec trois éliminations et résultat de mission. Vol de 240 ms dans les deux cas. En mouvements réduits, le scénario à trois survivants conserve un impact immédiat. Les trois libellés de dégâts restent distincts.
+- Captures et journaux : E:/CyberCity2085-3d-lab/outputs/salvo-lethal-impact. Le point de départ utilise encore le repère visuel générique du lanceur. Suite : vérifier le départ du projectile sur le modèle de Combat Robot.
