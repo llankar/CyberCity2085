@@ -1154,8 +1154,7 @@ func _on_cell_clicked(cell: Vector2i, require_exact_target: bool = false) -> voi
 		_execute_action(selected_action)
 
 func _on_unit_clicked(unit_id: int, is_enemy: bool) -> void:
-	if visual_mode:
-		_battlefield.show_squad_cutaway = false
+	_clear_squad_cutaway()
 	if battle_started and not battle_ended and turn_side == "enemy" and not is_enemy:
 		if unit_id >= 0 and unit_id < player_units.size() and int(player_units[unit_id].get("hp",0)) > 0:
 			_queued_player_index = unit_id
@@ -1377,6 +1376,10 @@ func _close_zoom() -> float:
 		return _native_zoom_for_tile_width(_NATIVE_3D_CLOSE_TILE_WIDTH)
 	return minf(_ZOOM_MAX,_overview_zoom()*(3.0 if _battlefield.top_down else 1.65)) if visual_mode else _overview_zoom()
 
+func _clear_squad_cutaway() -> void:
+	if is_instance_valid(_battlefield) and "show_squad_cutaway" in _battlefield:
+		_battlefield.show_squad_cutaway = false
+
 func _frame_squad() -> void:
 	if _camera==null or player_units.is_empty():return
 	var bounds:=Rect2(_battlefield.cell_to_world(_cell_position(player_units[0])),Vector2.ZERO)
@@ -1476,8 +1479,7 @@ func _start_combat(source: String) -> void:
 
 func _execute_action(action_name: String) -> void:
 	if not battle_started or turn_side != "player": return
-	if visual_mode:
-		_battlefield.show_squad_cutaway = false
+	_clear_squad_cutaway()
 	if action_name == "RETREAT":
 		if pending_retreat_confirmation:
 			pending_retreat_confirmation = false
@@ -1830,8 +1832,7 @@ func _resolve_selected_attack() -> void:
 		_attack_enemy(selected_target_index, selected_action)
 
 func _move_active_unit_to(cell: Vector2i) -> void:
-	if visual_mode:
-		_battlefield.show_squad_cutaway = false
+	_clear_squad_cutaway()
 	var active := _current_active_player()
 	if active.is_empty(): return
 	var u      := player_units[active_player_index] as Dictionary
@@ -2069,7 +2070,7 @@ func _present_player_attack_result(key: String, damage: int, hit: bool, lethal: 
 		if is_instance_valid(token):
 			token.pending_impact_damage -= pending_damage
 			if delay <= 0.0 or not token._death:
-				token.play_hit(damage, hit)
+				_play_unit_hit(key, token, damage, hit)
 				if not impact_audio.is_empty():
 					CombatSignals.audio_event.emit(impact_audio)
 				if lethal:
@@ -2087,6 +2088,12 @@ func _present_player_attack_result(key: String, damage: int, hit: bool, lethal: 
 
 func _impact_audio_event(target: Dictionary) -> String:
 	return "hit_metal" if preload("res://scripts/unit_presentation.gd").has_metal_impact(target) else "hit_organic"
+
+func _play_unit_hit(key: String, token, damage: int, hit: bool) -> void:
+	if hit and visual_mode and _battlefield.has_method("actor_body_center") and not token.model_body_visible:
+		token.play_hit(damage, hit, _battlefield.actor_body_center(key))
+	else:
+		token.play_hit(damage, hit)
 
 func _overwatch_weapon(unit: Dictionary) -> String:
 	for action: String in unit.get("available_actions", []):
@@ -2796,7 +2803,7 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 				if explosive_impact and source_visible:
 					CombatSignals.audio_event.emit("explosion_small")
 				if is_instance_valid(recipient):
-					recipient.play_hit(amount, hit)
+					_play_unit_hit(pkey, recipient, amount, hit)
 					if psi_stress > 0 and not lethal:
 						_show_support_feedback(target_index, "+%d STRESS" % psi_stress, Color(0.85, 0.65, 1.0))
 					if lethal:
@@ -3773,7 +3780,7 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 	var a: Vector2 = attacker.position-Vector2(0,attacker._sh*0.55)
 	var b: Vector2 = toward-Vector2(0,target._sh*0.5)
 	if visual_mode and aim_point == Vector2.INF and action_type in ["FIRE", "PSI"] \
-			and not target.model_body_visible and _battlefield.has_environment_model():
+			and _battlefield.has_method("actor_body_center") and not target.model_body_visible:
 		var native_center: Vector2 = _battlefield.actor_body_center(target_key)
 		if native_center.is_finite():
 			b = native_center
@@ -4001,8 +4008,7 @@ func _fit_hud_viewport() -> void:
 		_hud._reposition_buttons()
 
 func _activate_player_from_portrait(index: int) -> void:
-	if visual_mode:
-		_battlefield.show_squad_cutaway = false
+	_clear_squad_cutaway()
 	active_player_index = index
 	pending_end_turn_confirmation = false
 	var unit := player_units[index] as Dictionary

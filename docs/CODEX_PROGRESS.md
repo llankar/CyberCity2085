@@ -5876,3 +5876,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le HUD et les trajectoires de tir partagent la projection du centre du modèle. Les tirs balistiques et PSI visent ce point sur les unités natives visibles. Une réaction avec point visé explicite conserve sa destination.
 - Convoy Crossing, Godot 4.6.3 Compatibility, Full HD : le test compare la destination du rail et de la roquette à la projection du Phantom. Trois phases résolues, PV 180, 160 puis 140. Les sons et impacts attendus passent, ainsi que Weapon Balance en headless.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/native-projectile-robot-center. Ce contrôle couvre le Phantom immobile et les deux armes lourdes. Suite : comparer la position de l’impact lui-même sur les châssis de tailles différentes.
+
+### DONE — Impact ancré sur le corps natif
+
+- Les impacts métalliques et organiques utilisent le centre projeté du modèle au moment du contact. Le test vérifie l’alignement du rail, de la roquette et de l’impact sur le Phantom, ainsi que l’impact sur trois silhouettes ennemies dans Server Room. Godot 4.6.3 Compatibility, Full HD : les deux scénarios passent.
+- La régression Fog of War a révélé que la remise à zéro de la découpe d’escouade supposait un champ de bataille 3D. Cette remise à zéro vérifie maintenant la présence de la propriété. Fog of War et Weapon Balance passent en headless.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/native-impact-body. Suite : comparer une escouade équipée de plusieurs tailles de châssis en situation de combat.

@@ -2911,3 +2911,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-PSI-RENEWED-PRESSURE — Stress réel affiché à l’impact et récupération conditionnelle des PA vérifiée dans les deux issues.
 
 - [x] GODOT-NATIVE-PROJECTILE-ENDPOINT — Rail et roquette atteignent le centre projeté du Phantom, vérifié pendant trois phases.
+
+- [x] GODOT-NATIVE-IMPACT-BODY — Centre de l’impact vérifié sur le Phantom et trois silhouettes ennemies. Repli hors 3D exercé.

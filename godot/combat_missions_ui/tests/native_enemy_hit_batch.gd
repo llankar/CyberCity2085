@@ -85,6 +85,10 @@ func check_hit(combat, target_cell: Vector2i, id: String, output: String, mode: 
 	while animation.current_animation != "Hit" and Time.get_ticks_msec() < deadline:
 		await process_frame
 	assert(animation.current_animation == "Hit")
+	var impacts: Array = combat._visual_fx.effects.filter(
+		func(effect: Dictionary): return effect.kind in ["impact_metal", "impact_organic"])
+	assert(not impacts.is_empty())
+	assert(impacts.back().to.is_equal_approx(board.actor_body_center("e0")))
 	await create_timer(0.10).timeout
 	await RenderingServer.frame_post_draw
 	if mode == "--edge":

@@ -218,7 +218,7 @@ var _feedback_has_hit := false
 var _feedback_misses := 0
 var _feedback_label: Label
 
-func play_hit(damage: int, hit: bool) -> void:
+func play_hit(damage: int, hit: bool, impact_point := Vector2.INF) -> void:
 	if _pending_hits + _pending_misses == 0:
 		_flush_hit_feedback.call_deferred()
 	if hit:
@@ -232,7 +232,7 @@ func play_hit(damage: int, hit: bool) -> void:
 				center = native_target_local
 			elif native_health_top < 0.0:
 				center.y = native_health_top * 0.5
-		CombatSignals.fx_at.emit(kind, position + center)
+		CombatSignals.fx_at.emit(kind, impact_point if impact_point.is_finite() else position + center)
 	else:
 		_pending_misses += 1
 
