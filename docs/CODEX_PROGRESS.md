@@ -7062,3 +7062,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Deux GLB de recrues utilisent des silhouettes de robots bipèdes déjà texturées, en livrées acier bleuté et ocre. Les deux prototypes conservent leurs données de maillage, de squelette et de mouvement et disposent d’une pose de garde. `godot_bridge.py` les assigne comme variantes visuelles et réserve le châssis de Wraith-7.
 - 28 tests et 13 sous-tests du pont Godot passent. Le handoff de Convoy Crossing charge trois robots distincts. Le test sélectionne marche, garde, tir et mêlée exactement sur les deux nouveaux châssis et vérifie que le canon fournit un point de départ. Il n’effectue pas de résolution de dégâts.
 - Les deux exports sont promus. Contrôle du sélecteur avec 260 exports d’acteurs, 122 identifiants de carte et 92 fichiers de carte. Preuves sur E:/CyberCity2085-3d-lab/outputs/recruit-robot-chassis. TODO : intégrer au portable et contrôler le rendu de leurs attaques en combat isolé. Aucun test de campagne.
+
+### DONE — Résolution des attaques des robots recrutés
+
+- Un handoff produit par le pont Python équipe les deux recrues d’un Pulse Rifle et d’un Mono-Knife. Sur Convoy Crossing, `native_squad_silhouette_capture.gd` sélectionne les actions dans la scène et déclenche chaque attaque sur une case adjacente libre, avec un tirage reproductible.
+- Les quatre attaques réussissent. Chaque action coûte 1 PA et inflige 7 PV dans cette fixture. Le test confirme les clips, l’origine du tir au canon, sa destination sur le maillage cible et les PV affichés après résolution. Quatre captures et journal sous E:/CyberCity2085-3d-lab/outputs/recruit-robot-chassis/combat.
+- TODO : caler la présentation de l’impact de mêlée sur le mouvement des châssis, puis intégrer au portable. Aucun test de campagne.

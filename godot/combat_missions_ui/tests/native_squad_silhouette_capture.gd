@@ -190,7 +190,84 @@ func capture_robot_recruit_actions(combat, output: String) -> bool:
 			if root.get_texture().get_image().save_png(output.path_join("%s-%s.png" % [unit.visual_asset, action])) != OK:
 				return false
 			print("NATIVE_ROBOT_RECRUIT ", unit.visual_asset, " ", expected)
-	return count == 2
+	if count != 2:
+		push_error("Expected two recruited robot chassis")
+		return false
+	return await verify_robot_recruit_damage(combat, output)
+
+
+func verify_robot_recruit_damage(combat, output: String) -> bool:
+	var field = combat._battlefield
+	for index in combat.player_units.size():
+		var unit: Dictionary = combat.player_units[index]
+		if not str(unit.visual_asset).begins_with("robot_recruit_"):
+			continue
+		var key := "p%d" % index
+		var occupied: Array[Vector2i] = []
+		occupied.assign(combat.player_units.map(func(ally: Dictionary): return ally.position))
+		var start: Vector2i = unit.position
+		var adjacent := Vector2i(-1, -1)
+		for cell: Vector2i in field.reachable_cells(start, 1, occupied):
+			if (absi(cell.x - start.x) + absi(cell.y - start.y) == 1
+					and field.has_los(start, cell, []) and cell != combat.objective.get("cell", Vector2i(-1, -1))):
+				adjacent = cell
+				break
+		if adjacent.x < 0:
+			push_error("No adjacent target cell for " + unit.name)
+			return false
+		combat.enemy_units[0].merge({"position": adjacent, "hp": 100, "max_hp": 100}, true)
+		combat._spawn_all_tokens()
+		combat._activate_player_from_portrait(index)
+		combat._sync_display()
+		field.sync_environment_actors(combat._unit_tokens, key)
+		combat._camera.position = field.cell_to_world(start).lerp(field.cell_to_world(adjacent), .5) - Vector2(0, 60)
+		combat._camera.zoom = Vector2.ONE * combat._close_zoom()
+		combat._camera.force_update_scroll()
+		for action in ["Rifle Burst", "Silent Kill"]:
+			var hp := int(combat.enemy_units[0].hp)
+			var ap := int(unit.ap)
+			var kind: String = combat._action_type(action)
+			var chance: float = combat._player_hit_chance(unit, combat.enemy_units[0], kind, action)
+			var hit_seed := -1
+			for candidate in range(100):
+				seed(candidate)
+				if randf() * 100.0 < chance:
+					hit_seed = candidate
+					break
+			if hit_seed < 0:
+				push_error("No reproducible hit roll for " + action)
+				return false
+			combat._on_action_pressed(action)
+			seed(hit_seed)
+			combat._on_unit_clicked(0, true)
+			var cost: int = combat._action_ap_cost(action)
+			var remaining := int(combat.enemy_units[0].hp)
+			if int(combat.player_units[index].ap) != ap - cost or remaining >= hp:
+				push_error("%s did not resolve %s: %s" % [unit.name, action, combat.status_line])
+				return false
+			var clip: AnimationPlayer = field.actor_animation_player(key)
+			field.sync_environment_actor(combat._unit_tokens, key)
+			var expected_clip := "Shoot" if kind == "FIRE" else "Melee"
+			if clip == null or clip.assigned_animation != expected_clip:
+				push_error("Resolved attack did not play " + expected_clip)
+				return false
+			if kind == "FIRE":
+				var muzzle: Vector2 = field.weapon_muzzle_position(key, combat._unit_tokens)
+				if not muzzle.is_finite() or not combat._visual_fx.effects.any(func(effect: Dictionary):
+						return (effect.kind == "fire" and effect.from.is_equal_approx(muzzle)
+							and effect.to.is_equal_approx(field.actor_body_center("e0")))):
+					push_error("Rifle effect does not follow the native muzzle and target")
+					return false
+			await process_frame
+			await RenderingServer.frame_post_draw
+			if root.get_texture().get_image().save_png(output.path_join("%s-resolved-%s.png" % [unit.visual_asset, kind])) != OK:
+				return false
+			print("NATIVE_ROBOT_RECRUIT_DAMAGE ", unit.visual_asset, " ", action, " PA=", cost, " HP=", hp, " -> ", remaining)
+			await create_timer(.55).timeout
+			if combat._unit_tokens.e0.displayed_hp() != remaining:
+				push_error("Displayed health did not finish resolving " + action)
+				return false
+	return true
 
 
 func capture_chassis_impacts(combat, output: String) -> void:
