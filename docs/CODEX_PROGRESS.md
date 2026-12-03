@@ -6984,3 +6984,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Deux bandes bleu pétrole remplacent le numéro illisible de l’APC. Le comparatif `fleet-comparison.jpg` montre les trois marquages au zoom tactique sur Civic Center. Les trois rencontres passent dans Godot avec les GLB retenus.
 - Les trois modèles sont promus sous E:/CyberCity2085-3d-lab/current-catalogue. Le sélecteur de livraison résout leurs empreintes exactes. Maillages, nœuds, accès aux sommets et animations sont identiques aux sources. La promotion ajoute environ 5,9 Mo au catalogue. Les versions précédentes et les empreintes sont dans E:/CyberCity2085-3d-lab/outputs/faction-vehicle-pbr.
 - TODO : intégrer les trois GLB et les changements Godot au portable final. La netteté générale de la peinture et la finition artistique du reste du catalogue restent ouvertes.
+
+### DONE — Allègement sans perte des trois livrées terrestres
+
+- `finish_ground_vehicle_surfaces.py` remplace l’image d’albédo dans son emplacement GLB et réutilise le compacteur existant. Les trois GLB générés et référencés par le catalogue actif économisent 3 414 012 octets par rapport aux premières livrées promues.
+- Les textures utilisées, les matériaux et tous les accès binaires de géométrie et d’animation sont identiques aux versions promues. Godot recharge les trois fichiers actifs et le contrôle de recul du char passe. Empreintes `compact-promotion.json` et journal `compact-import.log` sous E:/CyberCity2085-3d-lab/outputs/faction-vehicle-pbr.
+- TODO : poursuivre la finition artistique sur les cartes et unités encore ouvertes puis regrouper la livraison Windows. Aucun test de campagne.

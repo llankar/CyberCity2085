@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+from compact_glb import compact
 from glb_document import Glb
 
 
@@ -89,15 +90,24 @@ def roof_paint(model, albedo, vehicle):
     return Image.composite(Image.new("RGB", albedo.size, color), original, Image.fromarray(paint))
 
 
-def append_image(model, image, name):
+def store_image(model, image, name, replace_index=None):
     encoded = BytesIO()
     image.save(encoded, format="PNG")
     document = model.doc
     model.bin.extend(b"\0" * (-len(model.bin) % 4))
-    document["bufferViews"].append({"buffer": 0, "byteOffset": len(model.bin), "byteLength": encoded.tell()})
+    view = {"buffer": 0, "byteOffset": len(model.bin), "byteLength": encoded.tell()}
     model.bin.extend(encoded.getbuffer())
-    document["images"].append({"name": name, "mimeType": "image/png", "bufferView": len(document["bufferViews"]) - 1})
-    return len(document["images"]) - 1
+    if replace_index is None:
+        image_index = len(document["images"])
+        view_index = len(document["bufferViews"])
+        document["bufferViews"].append(view)
+        document["images"].append({})
+    else:
+        image_index = replace_index
+        view_index = document["images"][image_index]["bufferView"]
+        document["bufferViews"][view_index] = view
+    document["images"][image_index] = {"name": name, "mimeType": "image/png", "bufferView": view_index}
+    return image_index
 
 
 def finish(source, destination):
@@ -113,8 +123,8 @@ def finish(source, destination):
     start = view.get("byteOffset", 0)
     with Image.open(BytesIO(model.bin[start:start + view["byteLength"]])) as albedo:
         marked = roof_paint(model, albedo, source.stem)
-        texture["source"] = append_image(model, marked, "Vehicle identification paint")
-        material_image = append_image(model, surface_map(marked), "Weathered vehicle surface")
+        store_image(model, marked, "Vehicle identification paint", replace_index=texture["source"])
+        material_image = store_image(model, surface_map(marked), "Weathered vehicle surface")
     new_texture = {"source": material_image}
     if "sampler" in texture:
         new_texture["sampler"] = texture["sampler"]
@@ -122,6 +132,8 @@ def finish(source, destination):
     paint.update(metallicFactor=1.0, roughnessFactor=1.0)
     document["textures"].append(new_texture)
     model.save(destination)
+    packed, _ = compact(destination.read_bytes())
+    destination.write_bytes(packed)
 
 
 if __name__ == "__main__":

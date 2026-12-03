@@ -1252,3 +1252,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] Reprendre la lisibilité du numéro de l’APC sur une surface continue.
 
 - [x] Remplacer le numéro de l’APC par deux bandes et promouvoir les trois livrées vérifiées.
+
+- [x] Éliminer les anciennes textures non utilisées des trois livrées promues.
