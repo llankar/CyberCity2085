@@ -335,6 +335,8 @@ func verify_tracked_move(visual_id: String, output: String, turn_camera: bool) -
 		assert(board.environment_quarter_turns == initial_orientation)
 	var observed_interpolation := false
 	var observed_airframe_move := false
+	var uses_wheels := model.has_meta("wheel_radius")
+	var observed_wheel_move := false
 	var captured_movement := false
 	for frame in range(240):
 		await RenderingServer.frame_post_draw
@@ -352,6 +354,9 @@ func verify_tracked_move(visual_id: String, output: String, turn_camera: bool) -
 			if airframe != null:
 				var animation := model.get_meta("animation_player") as AnimationPlayer
 				observed_airframe_move = observed_airframe_move or animation.current_animation == "Walk"
+			if uses_wheels:
+				var phase := float(model.get_meta("wheel_phase", 0.0))
+				observed_wheel_move = observed_wheel_move or phase > 0.0
 			if not captured_movement and model.position.distance_to(origin) >= 0.5:
 				captured_movement = true
 				assert(root.get_texture().get_image().save_png(output.path_join(visual_id + "-moving.png")) == OK)
@@ -360,6 +365,7 @@ func verify_tracked_move(visual_id: String, output: String, turn_camera: bool) -
 			break
 	assert(observed_interpolation and captured_movement and not token.is_moving())
 	assert(airframe == null or observed_airframe_move)
+	assert(not uses_wheels or observed_wheel_move)
 	var expected := Vector3(route[-1].x + 0.5 - board.GRID_COLS * 0.5, 0.0,
 		route[-1].y + 0.5 - board.GRID_ROWS * 0.5)
 	assert(model.position.distance_to(expected) < 0.001)

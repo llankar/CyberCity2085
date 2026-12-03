@@ -6068,3 +6068,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Commuter Skimmer, Aero Limo, Maintenance Hover Crane, Passenger Shuttle et Delivery Blimp Drone ont reçu un réglage métallique de 0,62 dans leurs versions accidentées. Les cinq GLB sont promus sur E: et les originaux sauvegardés. Les tampons des maillages et textures sont identiques.
 - Ashfield Ruins et Convoy Crossing, Godot 4.6.3 Compatibility, Full HD : quatre passes comparatives. Chaque épave a été chargée par identifiant, contrôlée au sol et inspectée au zoom tactique. La sélection par profondeur passe. Ces scènes emploient des placements de démonstration.
 - Le test de test_actor_catalogue_textures.py couvre désormais les vingt épaves aériennes et passe. Preuves : E:/CyberCity2085-3d-lab/outputs/civil-wreck-finish. Suite : revoir Cargo Hauler et Family Transport en situation terrestre.
+
+### DONE — Cargo Hauler et Family Transport en mouvement
+
+- Les deux véhicules terrestres civils passent à une réponse métallique de 0,48. Les captures comparatives sur Convoy Crossing montrent mieux le relief et les couleurs des carrosseries. Les GLB sont intégrés au catalogue local avec sauvegarde des originaux. Les tampons de géométrie, textures et clips sont identiques.
+- Godot 4.6.3, Compatibility, Full HD : les deux modèles exacts se déplacent de deux cases pour 2 PA. Le scénario capture_combat_21.gd vérifie désormais la progression du cycle de roue, l’interpolation et le dégagement de la barre de PV. Les véhicules occupent des emplacements de test.
+- Fichier : capture_combat_21.gd. Preuves : E:/CyberCity2085-3d-lab/outputs/civil-road-paint. Suite : comparer le Bike Scout et l’Armored Recon Flyer qui gardent un matériau entièrement métallique.
