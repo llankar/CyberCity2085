@@ -5,7 +5,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--boundary-aircraft", "--depth-fog", "--vehicle-parking", "--squad-angles", "--wreck-surfaces", "--impact-chassis"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--boundary-aircraft", "--depth-fog", "--vehicle-parking", "--squad-angles", "--wreck-surfaces", "--impact-chassis", "--individual"]),
 		"Expected handoff path, evidence directory and optional visual check")
 	var output := args[1]
 	root.size = Vector2i(1920,1080)
@@ -104,6 +104,8 @@ func run() -> void:
 	await create_timer(0.25).timeout
 	await RenderingServer.frame_post_draw
 	assert(root.get_texture().get_image().save_png(output.path_join("close.png")) == OK)
+	if "--individual" in args:
+		await capture_individual_models(combat, output)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	var viewport: SubViewport = field._environment_view
 	var rendering_rid := viewport.get_viewport_rid()
@@ -367,11 +369,14 @@ func check_native_picking(combat) -> void:
 		if model != back and model != front and model.visible:
 			hidden.append(model)
 			model.hide()
-	var back_bounds: AABB = back.get_meta("actor_bounds")
-	var front_bounds: AABB = front.get_meta("actor_bounds")
-	var point := back.to_global(back_bounds.get_center())
+	# A bounding box around a multi-legged chassis can center on empty space.
+	var point := native_pick_mesh_center(back)
+	var front_point := native_pick_mesh_center(front)
 	var ray := camera.project_ray_normal(camera.unproject_position(point))
-	front.global_position += point - ray * 3.0 - front.to_global(front_bounds.get_center())
+	var back_bounds: AABB = back.global_transform * back.get_meta("actor_bounds", AABB())
+	var front_bounds: AABB = front.global_transform * front.get_meta("actor_bounds", AABB())
+	var front_depth := back_bounds.size.length() + front_bounds.size.length() + 1.0
+	front.global_position += point - ray * front_depth - front_point
 	var world: Vector2 = field._environment_point_to_world(point)
 	var screen: Vector2 = field.get_global_transform_with_canvas() * world
 	assert(combat._pick_map_unit(screen) == field._actor_models.p1.token)
@@ -384,7 +389,7 @@ func check_native_picking(combat) -> void:
 		var part := MeshInstance3D.new()
 		part.mesh = BoxMesh.new()
 		front.add_child(part)
-		part.global_position = point - ray * 3.0 + camera.global_basis.x * (2.0 * side)
+		part.global_position = point - ray * front_depth + camera.global_basis.x * (2.0 * side)
 		separated_meshes.append(part)
 	front.set_meta("pick_meshes", separated_meshes)
 	assert(combat._pick_map_unit(screen) == field._actor_models.p0.token,
@@ -397,6 +402,46 @@ func check_native_picking(combat) -> void:
 	for model in hidden:
 		model.show()
 	print("NATIVE_DEPTH_PICK_PASS")
+
+
+func native_pick_mesh_center(actor: Node3D) -> Vector3:
+	var largest_volume := 0.0
+	var center := actor.global_position
+	for mesh: MeshInstance3D in actor.get_meta("pick_meshes", []):
+		if not mesh.is_visible_in_tree() or mesh.mesh == null:
+			continue
+		var bounds := mesh.get_aabb()
+		if bounds.get_volume() > largest_volume:
+			largest_volume = bounds.get_volume()
+			center = mesh.to_global(bounds.get_center())
+	assert(largest_volume > 0.0)
+	return center
+
+
+func capture_individual_models(combat, output: String) -> void:
+	var field = combat._battlefield
+	var camera: Camera2D = combat._camera
+	var original_position := camera.position
+	var tokens: Array[Node2D] = []
+	for index in combat.player_units.size():
+		tokens.append(combat._unit_tokens["p%d" % index])
+	for index in tokens.size():
+		for slot in tokens.size():
+			tokens[slot].visible = slot == index
+		var key := "p%d" % index
+		field.sync_environment_actors(combat._unit_tokens, key)
+		var center: Vector2 = field.actor_body_center(key)
+		assert(center.is_finite())
+		camera.position = center
+		camera.force_update_scroll()
+		await RenderingServer.frame_post_draw
+		var model_id: String = combat.player_units[index].visual_asset
+		assert(root.get_texture().get_image().save_png(output.path_join(model_id + ".png")) == OK)
+	for token in tokens:
+		token.show()
+	camera.position = original_position
+	camera.force_update_scroll()
+	field.sync_environment_actors(combat._unit_tokens, "p0")
 
 
 func check_robot_cutaway(combat, index: int, output: String) -> bool:

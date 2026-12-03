@@ -6625,3 +6625,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le Sawblade Marauder reçoit un éclaircissement chaud et le Scrap Shield une teinte plus froide qui distingue le plastron des gravats. Les deux captures candidates passent. Maillages, rig, UV et clips restent identiques. Deux exports promus et 101 tests Python passent.
 - Le Tech Worker et le Corpse Soldier passent chacun un tour ennemi sur Convoy Crossing, avec déplacement et mêlée sous leur identifiant exact. Le premier allié ne perd pas de PV dans ces deux tirages. Preuves sur E:/CyberCity2085-3d-lab/outputs/starver-tactical-review, dossiers ai-.
 - TODO : revue par identifiant des familles corporatistes et mécaniques. Le portable actuel précède ces quatre retouches.
+
+
+### DONE — Revue des châssis corporatistes et mécaniques
+
+- 17 cadrages de groupes sur Convoy Crossing couvrent 65 identifiants exacts : 32 Corpo 37 et Clan Samurai, 20 géants, 6 Novatek, 4 robots alliés et 3 armures alliées. Les 20 géants ont également été cadrés individuellement au zoom de combat pour distinguer leurs silhouettes malgré les chevauchements du groupe.
+- Le test de sélection superposait le Spider Tank et le Pacification Titan de trois unités seulement, avec un point au milieu des boîtes globales. Il vise désormais le centre d’un maillage visible et place le modèle de devant à une distance proportionnée aux volumes. Le cas échoué et les régressions humanoïdes et robots passent. Les cinq groupes de géants passent aussi avec le mode individuel.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/corporate-mechanical-tactical-review. Les gabarits très larges restent parfois associés à une barre de vie distante. TODO : examiner cet ancrage et terminer la revue des agents et véhicules, puis intégrer au portable les retouches de textures déjà promues.
