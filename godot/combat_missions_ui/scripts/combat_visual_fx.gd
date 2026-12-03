@@ -59,6 +59,7 @@ func burst(kind: String, origin: Vector2, target: Vector2, delay: float = 0.0,
 	if kind == "smoke": life = 2.4
 	elif kind in ["psi","heal","explosion"]: life = 1.15
 	elif kind == "psi_strike": life = PSI_STRIKE_TRAVEL_TIME + PSI_STRIKE_RING_TIME
+	elif kind == "psi_fizzle": life = PSI_STRIKE_TRAVEL_TIME
 	elif kind == "plasma": life = 0.85
 	elif kind == "throw": life = THROW_FLIGHT_TIME
 	elif kind == "salvo_rocket": life = flight_time
@@ -85,7 +86,7 @@ func _draw() -> void:
 		var a: Vector2 = e["from"]
 		var b: Vector2 = e["to"]
 		var kind: String = e["kind"]
-		if kind == "psi_strike":
+		if kind in ["psi_strike", "psi_fizzle"]:
 			_draw_psi_strike(a, b, age, px)
 			continue
 		if kind == "precision_warning":

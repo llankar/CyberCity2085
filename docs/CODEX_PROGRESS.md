@@ -6218,3 +6218,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le front de l’onde PSI part du modèle, atteint le corps en 240 ms puis déclenche un anneau d’impact. Les PV affichés et le texte de stress suivent l’impact. Les règles et dégâts restent résolus immédiatement. En mouvement réduit, le retour reste immédiat.
 - Godot 4.6.3, Convoy Crossing, Full HD : trois phases PSI avec contrôle de l’ancrage, des animations et des PV affichés. Trois phases adjacentes en mouvement réduit passent également. Pic ponctuel de 195 ms à la première phase avec capture. Preuves sur E:/CyberCity2085-3d-lab/outputs/enemy-psi-strike.
 - Fichiers : combat_mission_ui.gd, combat_visual_fx.gd et native_enemy_phase_pacing.gd. TODO : poursuivre la revue jouée des réactions et de la lisibilité par famille de terrain.
+
+### DONE — Lisibilité des salves PSI ennemies
+
+- Les ondes ennemies sont espacées de 65 ms dans une salve PSI. La file conserve l’ordre de départ des actions et le plafond existant de 520 ms. Une onde manquée se dissipe avant le corps, sans anneau d’impact.
+- Sur Convoy Crossing, Godot 4.6.3 a passé trois phases avec quatre spécialistes PSI en mode normal et trois avec mouvement réduit. Le contrôle direct des effets vérifie la dissipation avant la cible. Trois phases de tireurs corporatistes passent aussi. Preuves sur E:/CyberCity2085-3d-lab/outputs/enemy-psi-readability.
+- Fichiers : combat_mission_ui.gd, combat_visual_fx.gd et native_enemy_phase_pacing.gd. TODO : reprendre la revue artistique du catalogue au zoom tactique sur les familles encore ouvertes.

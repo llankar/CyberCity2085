@@ -11,10 +11,10 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers", "--corporate-psi", "--armored-snipers", "--novatek"])
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers", "--corporate-psi", "--corporate-psi-reduced", "--armored-snipers", "--novatek"])
 		or (args.size() == 4 and args[2] == "--factory-dense" and args[3].is_valid_identifier()),
 		"Expected catalogue, evidence directory and optional scenario")
-	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args
+	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args or "--corporate-psi-reduced" in args
 	var catalogue := args[0]
 	var output := args[1]
 	root.size = Vector2i(1920, 1080)
@@ -95,7 +95,7 @@ func run() -> void:
 	var enemies: Array[Dictionary] = []
 	var robot_weapons := "--robot-weapons" in args
 	var corporate_snipers := "--corporate-snipers" in args or armored_snipers
-	var corporate_psi := "--corporate-psi" in args
+	var corporate_psi := "--corporate-psi" in args or "--corporate-psi-reduced" in args
 	var specialist_role := "psi" if corporate_psi else "sniper"
 	var specialist_themes := ["corp_37_power_armor", "corp_samurai_power_armor"] if armored_snipers else ["corp_37_robot", "corp_samurai_robot"]
 	if corporate_psi:
@@ -152,6 +152,13 @@ func run() -> void:
 			assert(board._actor_scenes.get("individual/" + actors[roles[index]]) != null)
 	var drone: Node3D = board._actor_models.p0.model
 	var recipient = scene._unit_tokens.p0
+	if corporate_psi and not reduced_motion:
+		var travel: float = scene._visual_attack("e0", "p0", "PSI", "", Vector2.INF, false)
+		var effect: Dictionary = scene._visual_fx.effects.back()
+		assert(travel > 0.0 and effect.kind == "psi_fizzle")
+		var target_center: Vector2 = board.actor_body_center("p0")
+		assert(effect.to.is_equal_approx(effect.from.lerp(target_center, 0.72)))
+		scene._visual_fx.effects.clear()
 	assert(board._actor_scenes.get("individual/robot_support") != null)
 	if "--lethal" in args:
 		await verify_lethal(scene, output)

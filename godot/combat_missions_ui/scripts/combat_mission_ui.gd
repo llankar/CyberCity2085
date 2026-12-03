@@ -134,7 +134,7 @@ var selected_target_index: int = 0
 var enemy_turn_timer  : float = 0.0
 var _enemy_handoff_pending := false
 var _enemy_feedback_until := 0.0
-var _enemy_ranged_presentations := 0
+var _enemy_ranged_delay := 0.0
 var _enemy_impact_queues: Dictionary = {}
 const ENEMY_SHOT_SPACING := 0.13
 const ENEMY_MAX_SHOT_DELAY := 0.52
@@ -1870,7 +1870,7 @@ func _move_active_unit_to(cell: Vector2i) -> void:
 		u["defense"] = maxi(0, int(u.get("defense", 4)) - GUARD_DEFENSE_BONUS)
 
 	var traveled: Array[Vector2i] = [origin]
-	_enemy_ranged_presentations = 0
+	_enemy_ranged_delay = 0.0
 	for step in route.slice(1):
 		u["position"] = step
 		traveled.append(step)
@@ -2141,7 +2141,7 @@ func _end_player_turn(action_feedback := "") -> void:
 
 func _resolve_enemy_turn() -> void:
 	if turn_side != "enemy" or _enemy_handoff_pending: return
-	_enemy_ranged_presentations = 0
+	_enemy_ranged_delay = 0.0
 	for i in range(enemy_units.size()):
 		enemy_units[i].erase("raider_overwatch")
 		enemy_units[i].erase("sludge_cell")
@@ -2795,7 +2795,7 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 		var present := func(source_visible: bool, animate_feedback: bool):
 			var impact_delay := 0.0
 			if source_visible:
-				impact_delay = _visual_attack(ekey, pkey, attack_type, "", aim_point)
+				impact_delay = _visual_attack(ekey, pkey, attack_type, "", aim_point, hit)
 			if turn_side == "enemy" and animate_feedback:
 				var beat := impact_delay + (VisualFX.BALLISTIC_TRAIL_TIME - VisualFX.BALLISTIC_TRAVEL_TIME \
 					if attack_type == "FIRE" else ENEMY_FEEDBACK_BEAT)
@@ -2837,10 +2837,12 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 				# Reaction fire can occur before the movement's fog refresh.
 				source_visible = reaction_visible
 			var animate_feedback := can_animate and source_visible and is_instance_valid(recipient)
-			if not ordered_impact and (turn_side == "enemy" or reaction_visible) and attack_type == "FIRE" \
+			if not ordered_impact and (turn_side == "enemy" or reaction_visible) and (attack_type == "FIRE" or is_psi) \
 					and animate_feedback and is_inside_tree():
-				var delay := minf(_enemy_ranged_presentations * ENEMY_SHOT_SPACING, ENEMY_MAX_SHOT_DELAY)
-				_enemy_ranged_presentations += 1
+				# Share the queue with weapons, but group brief PSI pulses more tightly.
+				var delay := _enemy_ranged_delay
+				var spacing := ENEMY_SHOT_SPACING * (0.5 if is_psi else 1.0)
+				_enemy_ranged_delay = minf(delay + spacing, ENEMY_MAX_SHOT_DELAY)
 				if delay > 0.0:
 					# Keep the phase open while the queued shot is waiting to start.
 					if turn_side == "enemy":
@@ -3771,7 +3773,7 @@ func _visual_move_token(key: String, route: Array[Vector2i], data: Dictionary) -
 		points.append(_battlefield.cell_to_world(cell))
 	tok.move_route(points,data)
 
-func _visual_attack(attacker_key: String, target_key: String, action_type: String, action_name: String = "", aim_point: Vector2 = Vector2.INF) -> float:
+func _visual_attack(attacker_key: String, target_key: String, action_type: String, action_name: String = "", aim_point: Vector2 = Vector2.INF, hit: bool = true) -> float:
 	var impact_delay := VisualFX.BALLISTIC_TRAVEL_TIME if action_type == "FIRE" else 0.0
 	if not _unit_tokens.has(attacker_key) or not _unit_tokens.has(target_key):
 		return impact_delay
@@ -3835,7 +3837,10 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 		return VisualFX.THROW_RELEASE_TIME + VisualFX.THROW_FLIGHT_TIME
 	if kind == "psi" and attacker_key.begins_with("e") \
 			and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
-		_visual_fx.burst("psi_strike", a, b)
+		if hit:
+			_visual_fx.burst("psi_strike", a, b)
+		else:
+			_visual_fx.burst("psi_fizzle", a, a.lerp(b, 0.72))
 		return VisualFX.PSI_STRIKE_TRAVEL_TIME
 	var shots := 3 if "Burst" in action_name else 1
 	for shot in range(shots): _visual_fx.burst(kind,a,b,float(shot)*0.12)
