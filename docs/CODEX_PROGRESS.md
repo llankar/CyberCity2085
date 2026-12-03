@@ -6581,3 +6581,11 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le premier lancement fusil a précédé la fin de la préparation du catalogue. Le premier lancement soutien a révélé une référence périmée après recréation des jetons. Les deux relances passent avec le package terminé et le jeton rafraîchi. La comparaison porte sur une action suivie de trois phases, pas sur l’issue du combat.
 - Package E:/CyberCity2085-builds/cybercity-build-4e6225d24fac4b81971ad597c7161a70/dist/CyberCity2085. Smoke isolé réussi. Les 346 hashes ont été comparés et seuls trois GLB changent. Les six identifiants d’intérieur associés importent avec le Godot embarqué.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/factory-composition-comparison. TODO : compléter l’acceptation artistique et reproduire les résultats de compositions jusqu’à l’issue si une décision d’équilibre le nécessite.
+
+
+### DONE — Comparaison sur Factory Floor jusqu’à la victoire
+
+- Les deux escouades de cinq vont jusqu’au panneau de victoire contre trois ennemis dans le Godot du package. Fusil : tour 6. Soutien : tour 7, 17 PV rendus et Longshot termine à 128 PV contre 120. Les scénarios partagent le placement, les ennemis et la graine de la séquence de résolution.
+- Le pilote de test utilise les interactions Godot. Il connaît les positions ennemies pour choisir ses déplacements et vérifie la visibilité avant de tirer. Les alliés ont 200 PV pour isoler les interactions. Aucun changement de règle.
+- Correction du scénario de test : attendre le dernier impact différé et l’apparition du panneau avant de prendre la capture. Les deux scénarios passent sans erreur de script. Preuves sur E:/CyberCity2085-3d-lab/outputs/factory-composition-comparison, dossiers rifle-complete et support-complete.
+- TODO : échantillon de compositions sur une deuxième famille de cartes avec des PV de déploiement réels, et revue artistique des dernières familles du catalogue.

@@ -357,6 +357,10 @@ func run() -> void:
 		print("NATIVE_ROBOT_WEAPONS_PASS")
 	if full_squad:
 		assert(root.get_texture().get_image().save_png(output.path_join("squad-after-phase.png")) == OK)
+	if composition:
+		if not await finish_composition_encounter(scene, output):
+			quit(1)
+			return
 	if novatek:
 		for key: String in actors.values():
 			assert(scene._load_tex("assets/units/%s_512.png" % key) != null)
@@ -418,6 +422,108 @@ func compare_composition_action(scene, origin: Vector2i, occupied: Array, suppor
 	assert(root.get_texture().get_image().save_png(output.path_join("composition-action.png")) == OK)
 	print("NATIVE_COMPOSITION_ACTION_PASS ", action, " healed=", patient.hp - 199,
 		" bleeding=", "bleeding" in patient.status_effects, " enemy_damage=", enemy_hp - target.hp)
+
+
+func finish_composition_encounter(scene, output: String) -> bool:
+	var board = scene._battlefield
+	var actions := ["Rifle Burst", "Precision Shot", "Mind Spike", "Mind Spike"]
+	var start_turn: int = scene.turn_number
+	seed(23)
+	for _round_index in 12:
+		for index in actions.size():
+			if scene.turn_side != "player" or scene.objective_completed:
+				break
+			var unit: Dictionary = scene.player_units[index]
+			var action: String = actions[index]
+			if unit.hp <= 0:
+				continue
+			if action not in unit.available_actions:
+				if "First Aid" in unit.available_actions:
+					for patient: Dictionary in scene.player_units:
+						if patient == unit or patient.hp <= 0 or patient.hp >= patient.max_hp:
+							continue
+						var distance: Vector2i = patient.position - unit.position
+						if absi(distance.x) + absi(distance.y) != 1:
+							continue
+						scene._on_unit_clicked(index, false)
+						scene._on_action_pressed("First Aid")
+						scene._on_cell_clicked(patient.position)
+						await create_timer(0.35).timeout
+						break
+				continue
+			var attacked := false
+			for enemy_index in scene.enemy_units.size():
+				var enemy: Dictionary = scene.enemy_units[enemy_index]
+				if enemy.hp <= 0 or not scene._is_enemy_visible_to_player(enemy_index):
+					continue
+				if not board.has_los(unit.position, enemy.position, []):
+					continue
+				scene._on_unit_clicked(index, false)
+				scene._on_action_pressed(action)
+				var before: int = unit.ap
+				scene._on_unit_clicked(enemy_index, true)
+				if unit.ap < before:
+					attacked = true
+					await create_timer(0.55).timeout
+					break
+			if not attacked:
+				await advance_composition_unit(scene, index, unit)
+		if scene.turn_side == "ended" or scene.objective_completed:
+			break
+		if scene.turn_side == "player":
+			scene._end_player_turn()
+		var deadline := Time.get_ticks_msec() + 5000
+		while scene.turn_side == "enemy" and Time.get_ticks_msec() < deadline:
+			await process_frame
+		if scene.turn_side == "enemy":
+			push_error("Enemy phase did not finish during composition comparison")
+			return false
+		print("COMPOSITION_ROUND ", scene.turn_number, " allies=", scene.player_units.map(func(unit): return [unit.position, unit.hp]),
+			" enemies=", scene.enemy_units.map(func(unit): return [unit.position, unit.hp]))
+	# The final impact and death beat precede the result panel.
+	var result_deadline := Time.get_ticks_msec() + 2000
+	while (scene.turn_side == "ended" and not scene.objective_completed
+			and scene._enemy_alive_count() == 0 and Time.get_ticks_msec() < result_deadline):
+		await process_frame
+	if not scene.objective_completed or scene._enemy_alive_count() != 0:
+		push_error("Composition comparison did not eliminate the enemy squad")
+		return false
+	await create_timer(0.35).timeout
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(output.path_join("composition-victory.png")) == OK)
+	var squad: Array = scene.player_units.map(func(unit: Dictionary): return {
+		"name": unit.name, "hp": unit.hp, "damage": unit.get("damage_dealt", 0), "healed": unit.get("ally_hp_restored", 0)})
+	var result := {"turn": scene.turn_number, "comparison_start_turn": start_turn, "squad": squad}
+	var report := FileAccess.open(output.path_join("composition-result.json"), FileAccess.WRITE)
+	report.store_string(JSON.stringify(result, "  "))
+	report.close()
+	print("NATIVE_COMPOSITION_VICTORY_PASS ", JSON.stringify(result))
+	return true
+
+
+func advance_composition_unit(scene, index: int, unit: Dictionary) -> void:
+	var board = scene._battlefield
+	var origin: Vector2i = unit.position
+	var destination := origin
+	var best := INF
+	var threats: Array[Vector2i] = []
+	for enemy_index in scene.enemy_units.size():
+		var enemy: Dictionary = scene.enemy_units[enemy_index]
+		if enemy.hp > 0:
+			threats.append(enemy.position)
+	for cell: Vector2i in board.reachable_cells(origin, mini(2, unit.ap), scene._player_known_occupied_cells()):
+		for threat in threats:
+			var score: float = Vector2(cell - threat).length() + (0.0 if board.has_los(cell, threat, []) else 20.0)
+			if score < best:
+				best = score
+				destination = cell
+	if destination != origin:
+		scene._on_unit_clicked(index, false)
+		scene._on_action_pressed("Move")
+		scene._on_cell_clicked(destination, true)
+		var deadline := Time.get_ticks_msec() + 2000
+		while scene._unit_tokens["p%d" % index].is_moving() and Time.get_ticks_msec() < deadline:
+			await process_frame
 
 
 func save_timed_capture(path: String) -> Dictionary:

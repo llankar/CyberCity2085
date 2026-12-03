@@ -1157,3 +1157,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Donner un émail distinct à la baignoire d’Abandoned Safehouse et une patine aux comptoirs d’Underground Market.
 
 - [x] Comparer un tir et un soin dans deux escouades de même effectif et vérifier le portable des intérieurs Wasteland.
+
+- [x] Prolonger la comparaison fusil et soutien jusqu’au panneau de victoire dans le Godot embarqué.
