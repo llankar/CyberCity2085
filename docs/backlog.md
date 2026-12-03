@@ -1200,3 +1200,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - [x] Rattacher les 250 modèles individuels aux preuves visuelles et aux empreintes du portable 0dc962d5.
 - [x] Reprendre la mati?re du rotor et la v?rifier en rotation sur Attack Hover Drone.
+
+- [x] Reprendre le contraste du camion antiaérien et du semi-chenillé de commandement sur deux terrains.

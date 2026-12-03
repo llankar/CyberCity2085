@@ -6827,3 +6827,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le rotor reçoit une texture d’alliage bleui et des repères ocre en périphérie. Le fuselage, les sommets, les UV d’origine et la piste Rotor_Spin sont conservés. Une deuxième couche UV est ajoutée au seul rotor.
 - Deux essais Godot Full HD passent avec le modèle exact, et les images avant/après montrent les repères pendant la rotation. Le scénario vérifie le changement d’orientation du rotor entre deux images. Treize tests ciblés passent. Version promue, original conservé et preuves sur E:/CyberCity2085-3d-lab/outputs/attack-hover-rotor.
 - TODO : intégrer l’export au prochain portable et reprendre les cas visuels encore ouverts. Cette passe vérifie la rotation sur Convoy Crossing.
+
+### DONE — Contraste du camion antiaérien et du semi-chenillé de commandement
+
+- La planche des vingt véhicules terrestres a montré deux coques qui se confondaient avec les gravats. Le camion antiaérien reçoit un olive plus clair et le semi-chenillé une teinte plus froide. Les retouches portent sur l’albédo primaire et conservent le maillage, les UV, les pièces mobiles et les clips.
+- Quatre essais Godot Full HD passent pour les deux modèles exacts sur Convoy Crossing et Factory Floor. La comparaison montre les volumes supérieurs et les chenilles plus distincts. Les deux exports sont promus avec sauvegarde des originaux. Preuves sur E:/CyberCity2085-3d-lab/outputs/ground-vehicle-material-review.
+- Quinze tests ciblés passent. Le premier essai a trouvé une incompatibilité entre la retouche d’albédo et le nouveau matériau du rotor. La retouche sélectionne désormais la texture primaire et conserve la couche UV secondaire.
+- TODO : vérifier les deux véhicules en déplacement et intégrer les exports au prochain portable.

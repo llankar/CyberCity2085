@@ -17,6 +17,8 @@ PROFILES = {
     "vehicle_aerial_military_07_armored_recon_flyer": (.69, (.90, 1.05, 1.16)),
     "agent_diverse_19_drone_handler": (.72, (.88, 1.02, 1.24)),
     "agent_diverse_02_longcoat_gunner": (.73, (.94, 1.05, 1.23)),
+    "vehicle_terrestrial_military_09_anti_air_truck": (.66, (.97, 1.12, 1.19)),
+    "vehicle_terrestrial_military_07_drone_command_halftrack": (.78, (.92, 1.03, 1.22)),
 }
 
 
@@ -41,12 +43,13 @@ def dark_fabric_mask(albedo):
 def grade_albedo(model, key):
     gamma, gains = PROFILES[key]
     doc = model.doc
-    pbr, = (
-        material["pbrMetallicRoughness"]
+    primary_texture, = {
+        base_color["index"]
         for material in doc["materials"]
-        if "baseColorTexture" in material.get("pbrMetallicRoughness", {})
-    )
-    texture = doc["textures"][pbr["baseColorTexture"]["index"]]
+        if (base_color := material.get("pbrMetallicRoughness", {}).get("baseColorTexture"))
+        and base_color.get("texCoord", 0) == 0
+    }
+    texture = doc["textures"][primary_texture]
     image = doc["images"][texture["source"]]
     view = doc["bufferViews"][image["bufferView"]]
     start = view.get("byteOffset", 0)
@@ -55,7 +58,7 @@ def grade_albedo(model, key):
     tables = [min(255, round(255 * (value / 255) ** gamma * gain))
               for gain in gains for value in range(256)]
     graded = rgba.point(tables + list(range(256)))
-    if key == "agent_diverse_19_drone_handler":
+    if key in {"agent_diverse_19_drone_handler", "vehicle_terrestrial_military_09_anti_air_truck"}:
         graded = Image.composite(graded, rgba, olive_fabric_mask(rgba))
     elif key == "agent_diverse_02_longcoat_gunner":
         graded = Image.composite(graded, rgba, dark_fabric_mask(rgba))

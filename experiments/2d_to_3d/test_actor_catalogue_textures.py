@@ -337,6 +337,8 @@ def test_armored_vehicle_release_keeps_textured_paint_and_articulation(key, meta
     "vehicle_aerial_military_07_armored_recon_flyer",
     "agent_diverse_19_drone_handler",
     "agent_diverse_02_longcoat_gunner",
+    "vehicle_terrestrial_military_09_anti_air_truck",
+    "vehicle_terrestrial_military_07_drone_command_halftrack",
 ])
 def test_tactical_albedo_grade_preserves_mesh_and_motion(key):
     from copy import deepcopy
