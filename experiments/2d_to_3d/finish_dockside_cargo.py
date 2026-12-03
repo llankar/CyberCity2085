@@ -1,4 +1,4 @@
-"""Weather Dockside Terminal cranes and container shells with the embedded steel."""
+"""Weather Dockside Terminal cargo surfaces and space the barge loads."""
 import argparse
 from copy import deepcopy
 from io import BytesIO
@@ -62,7 +62,27 @@ def finish_cargo_surfaces(model):
             primitive["material"] = finishes[index]
     if len(finishes) != 5:
         raise ValueError(f"Expected two crane and three container materials, found {len(finishes)}")
+    for material in materials:
+        if material["name"] in {"Weathered cargo deckhouse", "Cargo hold anti-slip steel"}:
+            pbr = material["pbrMetallicRoughness"]
+            pbr["baseColorTexture"] = {"index": texture}
+            pbr["metallicRoughnessTexture"] = steel["metallicRoughnessTexture"].copy()
     return len(reviewed)
+
+
+def separate_barge_loads(model):
+    nodes = model.doc["nodes"]
+    vessels = [node for node in nodes if node["name"].endswith("moored cargo vessel")]
+    if len(vessels) != 2:
+        raise ValueError("Expected the north and south cargo vessels")
+    for vessel in vessels:
+        loads = [nodes[i] for i in vessel["children"] if nodes[i]["name"].startswith("Warehouse shipping container")]
+        if len(loads) != 3 or any(load["scale"][0] != 1 for load in loads):
+            raise ValueError(f"Unexpected deck loads on {vessel['name']}")
+        for load in loads:
+            # The 1.42 m shells overlap at the authored 1.22 m spacing.
+            # Keep their anchors and height while allowing a gap on each deck.
+            load["scale"][0] = 0.81
 
 
 if __name__ == "__main__":
@@ -74,5 +94,6 @@ if __name__ == "__main__":
         parser.error("Choose a new candidate path on E:")
     model = Glb(args.source)
     count = finish_cargo_surfaces(model)
+    separate_barge_loads(model)
     model.save(args.output)
     print(f"Reviewed {count} crane and container meshes")

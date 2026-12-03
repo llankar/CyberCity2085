@@ -2853,3 +2853,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-TRAINYARD-RUNNING-GEAR — Roues et pièces basses en acier usé avec géométrie et découpe préservées.
 - [x] GODOT-INDUSTRIAL-FORKLIFT-FINISH — Finition commune des chariots élévateurs de Warehouse Floor et Dockside Terminal.
 - [x] GODOT-DOCKSIDE-CARGO-FINISH — Patine des grues et conteneurs, avec géométrie et occultation natives vérifiées.
+- [x] GODOT-DOCKSIDE-BARGE-FINISH — Patine des timoneries et des cales, séparation des cargaisons décoratives.
