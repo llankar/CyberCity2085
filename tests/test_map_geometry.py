@@ -10,6 +10,24 @@ from game.battle_maps import build_battle_map_catalog
 from game.map_geometry import geometry_path, load_map_geometry, scan_map_walls, stroke_outline
 
 
+@pytest.mark.parametrize(("name", "barrier_ids"), [
+    ("city_district_civic_center", {"southwest_barrier", "southeast_barrier"}),
+    *[
+        (f"cybercity_street_{variant}_billboard_avenue",
+         {f"{side}_barrier_{position}" for side in ("north", "south") for position in "wce"})
+        for variant in (15, 16)
+    ],
+])
+def test_street_barriers_block_movement_without_blocking_vision(name, barrier_ids):
+    survey = load_map_geometry(f"assets/maps/{name}.png")
+    barriers = {wall["id"]: wall for wall in survey["walls"] if wall["id"] in barrier_ids}
+    assert barriers.keys() == barrier_ids
+    for wall in barriers.values():
+        assert wall["kind"] == "solid_obstacle"
+        assert wall["cells"]
+        assert wall["blocks_sight"] is False
+
+
 def test_every_background_has_an_independent_valid_stored_wall_survey():
     entries = build_battle_map_catalog()
     assert entries

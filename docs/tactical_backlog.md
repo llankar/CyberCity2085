@@ -2984,3 +2984,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Classer les barricades de Riot Square en couvert bas et comparer leur contournement à Civic Center.
 
 - [x] Reclasser les barrières basses de Downtown Intersection et Flood Prone Avenue en conservant les empreintes bloquantes.
+
+- [x] Mettre les barrières de Civic Center et Billboard Avenue en couvert bas après mesure des GLB actifs.

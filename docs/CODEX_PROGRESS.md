@@ -6303,3 +6303,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Deux barrières de Downtown Intersection et six par variante de Flood Prone Avenue ont été reclassées en couvert bas. Leurs modèles 3D culminent à moins de 0,45 unité. La recompilation confirme que seuls les indicateurs de visibilité ont changé, avec les mêmes empreintes bloquantes.
 - Godot 4.6.3 Full HD : couvert, contournement, garde et suppression passent sur les trois identifiants. Le gain de 15 points de probabilité coûte 3 PA de déplacement à Downtown et 1 PA sur Flood Prone 13 et 14. La fixture résout maintenant l’alias 14 par l’index du catalogue. Quatorze tests Python de géométrie passent, deux audits de catalogue hors sélection.
 - Fichiers : les trois relevés et leurs compilations, et native_enemy_phase_pacing.gd. Preuves sur E:/CyberCity2085-3d-lab/outputs/avenue-low-cover. TODO : réexaminer les autres obstacles bas et les performances avant la livraison Windows.
+
+### DONE — Couvert bas de Civic Center et Billboard Avenue
+
+- Le GLB actif confirme une hauteur de 0,48 unité pour les deux barrières sud de Civic Center et de 0,375 pour les six barrières de Billboard Avenue 15/16. Elles donnent désormais le malus de couvert sans bloquer la vue. La recompilation confirme que seules les propriétés de visibilité ont changé.
+- Godot 4.6.3, Full HD : le couvert, le contournement, la garde et la suppression passent sur les trois identifiants. Le gain de 15 points nécessite 2 PA de déplacement dans le scénario Billboard, contre 3 PA sur Civic Center. Dix-sept tests Python de géométrie passent, deux audits de catalogue hors sélection.
+- Fichiers : trois relevés et leurs compilations, et test_map_geometry.py. Preuves sur E:/CyberCity2085-3d-lab/outputs/plaza-billboard-cover. TODO : étendre la revue aux objets bas du Wasteland et des sites industriels, puis réexaminer les livrables restants.
