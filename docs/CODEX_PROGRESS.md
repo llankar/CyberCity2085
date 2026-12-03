@@ -6972,3 +6972,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - `finish_ground_vehicle_surfaces.py` projette le numéro de parc 07 en coordonnées du modèle puis l’inscrit dans les îlots UV du toit. Le reste de la peinture, le maillage et l’animation des roues sont conservés.
 - Godot charge le candidat en staging sur Civic Center. Les trois rencontres passent. Le comparatif `roof-comparison.jpg` montre le marquage au zoom tactique. Journal `roof-paint.log` et GLB sous E:/CyberCity2085-3d-lab/outputs/faction-vehicle-pbr.
 - TODO : compléter les marquages et le traitement de la peinture du char et de l’APC, puis décider de la promotion dans le catalogue. Le transporteur conserve encore les détails mous de son albédo source en dehors du marquage.
+
+### IN_PROGRESS — Marquages des blindés de faction
+
+- `finish_ground_vehicle_surfaces.py` inscrit une paire de chevrons orange sur le glacis du char Corp Samurai et un numéro 37 sur la caisse de l’APC. Le comparatif `fleet-comparison.jpg` montre les chevrons et le numéro du transporteur au zoom tactique. Le numéro de l’APC reste partiellement masqué ou fragmenté par le relief selon le cadrage.
+- Les trois rencontres Civic Center passent avec les GLB en staging. Le contrôle mécanique du char passe avec la peinture appliquée et vérifie le recul et la rotation de la tourelle sans déplacer la caisse. Journaux `fleet-paint.log` et `recoil-marking.log` sous E:/CyberCity2085-3d-lab/outputs/faction-vehicle-pbr.
+- TODO : isoler une surface continue pour l’identifiant APC, puis promouvoir les candidats retenus après comparaison à la source. Aucun test de campagne.

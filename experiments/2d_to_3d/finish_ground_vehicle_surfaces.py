@@ -31,9 +31,14 @@ def surface_map(albedo):
     return Image.fromarray(np.rint(packed * 255).astype(np.uint8))
 
 
-def cargo_roof_paint(model, albedo):
-    """Bake a fleet number onto the cargo roof in model space across UV islands."""
-    hull = next(node for node in model.doc["nodes"] if node.get("name") == "CargoHaulerHull")
+def roof_paint(model, albedo, vehicle):
+    """Bake chassis-specific markings across the roof's UV islands."""
+    hull_name, x_bounds, z_bounds, minimum_height, color = {
+        VEHICLES[0]: ("apc_Hull", (0.18, 0.43), (-0.16, 0.16), -0.17, (25, 72, 81)),
+        VEHICLES[1]: ("TankHull", (0.25, 0.40), (-0.19, 0.19), -0.16, (186, 73, 43)),
+        VEHICLES[2]: ("CargoHaulerHull", (-0.17, 0.24), (-0.13, 0.13), 0.17, (212, 169, 80)),
+    }[vehicle]
+    hull = next(node for node in model.doc["nodes"] if node.get("name") == hull_name)
     primitive, = model.doc["meshes"][hull["mesh"]]["primitives"]
     attributes = primitive["attributes"]
     positions = np.frombuffer(model.values(attributes["POSITION"]), "<f4").reshape(-1, 3)
@@ -42,15 +47,19 @@ def cargo_roof_paint(model, albedo):
     faces = np.frombuffer(model.values(primitive["indices"]), dtype).reshape(-1, 3)
     triangles = positions[faces]
     normals = np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0])
-    roof = (normals[:, 1] > 0.6 * np.linalg.norm(normals, axis=1)) & (triangles[:, :, 1].min(axis=1) > 0.17)
-    x_bounds = (-0.17, 0.24)
-    z_bounds = (-0.13, 0.13)
+    roof = (normals[:, 1] > 0.6 * np.linalg.norm(normals, axis=1)) & (triangles[:, :, 1].min(axis=1) > minimum_height)
     stencil = Image.new("L", (256, 160))
     draw = ImageDraw.Draw(stencil)
-    draw.text((128, 77), "07", fill=235, font=ImageFont.load_default(size=96), anchor="mm")
-    for x in (28, 216):
-        draw.line((x, 43, x + 12, 63), fill=210, width=6)
-        draw.line((x, 66, x + 12, 86), fill=210, width=6)
+    if vehicle == VEHICLES[1]:
+        for x in (42, 115):
+            draw.polygon(((x, 20), (x + 45, 20), (x + 112, 80), (x + 45, 140),
+                          (x, 140), (x + 67, 80)), fill=228)
+    else:
+        draw.text((128, 77), "37" if vehicle == VEHICLES[0] else "07",
+                  fill=235, font=ImageFont.load_default(size=96), anchor="mm")
+        for x in (28, 216):
+            draw.line((x, 43, x + 12, 63), fill=210, width=6)
+            draw.line((x, 66, x + 12, 86), fill=210, width=6)
     stencil = np.asarray(stencil)
     width, height = albedo.size
     paint = np.zeros((height, width), dtype=np.uint8)
@@ -73,9 +82,9 @@ def cargo_roof_paint(model, albedo):
         hit = (u >= 0) & (v >= 0) & (u + v <= 1) & (sx >= 0) & (sx < 1) & (sz >= 0) & (sz < 1)
         paint[y[hit], x[hit]] = stencil[(sz[hit] * 160).astype(int), (sx[hit] * 256).astype(int)]
     if np.count_nonzero(paint) < 100:
-        raise ValueError("The fleet number does not cover the cargo roof")
+        raise ValueError(f"The markings do not cover the hull of {vehicle}")
     original = albedo.convert("RGB")
-    return Image.composite(Image.new("RGB", albedo.size, (212, 169, 80)), original, Image.fromarray(paint))
+    return Image.composite(Image.new("RGB", albedo.size, color), original, Image.fromarray(paint))
 
 
 def append_image(model, image, name):
@@ -101,11 +110,8 @@ def finish(source, destination):
     view = document["bufferViews"][image["bufferView"]]
     start = view.get("byteOffset", 0)
     with Image.open(BytesIO(model.bin[start:start + view["byteLength"]])) as albedo:
-        if source.stem == VEHICLES[2]:
-            marked = cargo_roof_paint(model, albedo)
-            texture["source"] = append_image(model, marked, "Cargo roof fleet number")
-        else:
-            marked = albedo
+        marked = roof_paint(model, albedo, source.stem)
+        texture["source"] = append_image(model, marked, "Vehicle identification paint")
         material_image = append_image(model, surface_map(marked), "Weathered vehicle surface")
     new_texture = {"source": material_image}
     if "sampler" in texture:

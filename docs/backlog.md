@@ -1247,3 +1247,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] Affiner l’albédo des trois véhicules terrestres après essai des cartes PBR en staging.
 
 - [x] Tester un marquage peint en coordonnées 3D sur le toit du transporteur Raider.
+
+- [x] Tester les chevrons de caisse du char et le marquage de l’APC dans Godot.
+- [ ] Reprendre la lisibilité du numéro de l’APC sur une surface continue.
