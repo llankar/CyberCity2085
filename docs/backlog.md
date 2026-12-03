@@ -1362,3 +1362,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Signaler les sorties de couvert et vérifier la distinction entre cloisons et couvert bas dans Server Room et Blacksite Lab.
 
 - [x] Comparer les compositions fusil et soutien à Blacksite Lab, et afficher les bénéficiaires et effets réels dans l’infobulle First Aid.
+
+- [ ] Distinguer visuellement Bastion de l’Assault Mech et Sentinel du Twin Cannon. Les deux paires partagent actuellement tous leurs flux de positions et d’indices. Vérifier ensuite les corps partagés des snipers corporatistes et d’Aegis.
