@@ -5797,3 +5797,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le cadrage d’escouade examine aussi les lignes de vue de la caméra vers les alliés vivants. La sélection d’une unité ou d’une action revient au cadrage individuel. Cette découpe visuelle n’intervient pas dans la grille, le brouillard ni les lignes de vue tactiques.
 - Holo Square, Godot 4.6.3 Compatibility, Full HD : le test compare zéro façade masquée en cadrage individuel à une en vue d’escouade. La capture montre les unités jusque-là cachées derrière la façade ouest. La sélection par profondeur, la rotation et le déplacement du robot passent également.
 - Preuve : E:/CyberCity2085-3d-lab/outputs/holo-square-tactical/squad-cutaway. La finition des façades et des surfaces révélées reste ouverte.
+
+### DONE — Dallage révélé par la découpe à Holo Square
+
+- finish_holo_square_cutaway.py prolonge le dallage de la place sous les six bâtiments relevés, avec un raccord progressif à la limite du masque. Le rendu masqué affichait auparavant des aplats étirés.
+- Holo Square, Godot 4.6.3 Compatibility, Full HD : découpe groupée, sélection et mouvement natifs passent avec le GLB candidat. La capture montre du dallage sous la façade ouest. Les jointures sous les cinq autres bâtiments restent à examiner visuellement.
+- Le GLB actif sur E: a été remplacé par le candidat après sauvegarde. La comparaison des buffers confirme que seule l’image du sol change, et les deux empreintes du candidat et du fichier actif concordent. Preuves : E:/CyberCity2085-3d-lab/outputs/holo-square-tactical/surface. Suite : reprendre les grandes faces visibles des bâtiments.
