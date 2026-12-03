@@ -1125,3 +1125,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Research Lab : sol mat et contraste corrigé dans le catalogue actif. Lot de 11 intérieurs capturé en natif et reprise vérifiée.
 
 - [x] Police Records : carrelage mat et contraste corrigé. Les sept cartes industrielles ont été capturées et examinées en planche.
+
+- [x] Power Substation et Service Tunnel : regroupement du décor sans perte de triangles ni changement des occultations mesurées. Lot des quatre cartes de transport capturé.

@@ -90,5 +90,13 @@
   "maps_3d/city_interior_police_records.glb": {
     "source": "6798d333d75686d3e5bbf7d5e7d886640144ff876a61887c27d0038af423c05d",
     "optimized": "3b7275bfe9266be94d47431d28647876d0d8f153e1cfdd620396d958004a825e"
+  },
+  "maps_3d/city_industrial_power_substation.glb": {
+    "source": "312901c1012bb32f8d753809d0fa4ec1f9237073d4a2666d2f14af9d0423caf6",
+    "optimized": "51bc98b65efcee95d61a176e5c6131e346897fd8a29d48e3e32b213c4c5cb7c1"
+  },
+  "maps_3d/city_industrial_service_tunnel.glb": {
+    "source": "b1909c08874f3563f2e2caee6d5ae64f76b25e3703b822d3265a4b7a8e516dba",
+    "optimized": "c0bc792c1e96ebc40aac2f57695ac06474aafb08f342b6d829039d587fe3631d"
   }
 }

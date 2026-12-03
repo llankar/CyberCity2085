@@ -6458,3 +6458,11 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le Godot embarqué passe la capture de Police Records. L’export promu passe ensuite trois phases isolées avec cinq alliés et neuf ennemis, p95 de 7,23 à 7,41 ms. Cinq tests Python passent, dont la sélection et la conservation des surfaces.
 - Les sept cartes city_industrial passent en Full HD dans un seul lot et sont examinées en planche. La station de distribution et le tunnel de service restent les scènes les plus sombres dans le champ visible. Examiner les silhouettes à ces emplacements au zoom de combat avant tout réglage.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/dec03-map-tactical-review. TODO : revue rapprochée de Power Substation et Service Tunnel, puis lots des extérieurs et transports. Le package existant précède la nouvelle finition.
+
+### DONE — Regroupement du décor industriel et revue des transports
+
+- Power Substation et Service Tunnel restent lisibles au zoom maximal dans leurs zones visibles. Les détails fixes ont été regroupés au sein de chaque groupe d’occultation avec batch_factory_details.py. Les deux exports actifs sont promus. Les comptes de triangles et les groupes d’occultation sont conservés.
+- Godot 4.6.3, RTX 5070 Ti, Full HD : 876 à 180 appels de rendu visibles sur Power Substation et 1 192 à 494 sur Service Tunnel. Les moyennes au repos mesurées sur 120 images passent respectivement de 3,29 à 2,50 ms et de 3,61 à 2,90 ms. Les quatre rotations, la sélection par profondeur et les 1 402 entrées de découpe concordent avant et après. Les captures comparées conservent les surfaces et le cadrage.
+- Le test de silhouette vérifie l’identité native exacte, ce qui distingue un sprite de secours absent du chargement réussi du K-9. Un premier scénario avec le robot générique était bloqué par le déploiement serré du tunnel. Le scénario de rotation avec le K-9 valide le chargement, la sélection et la rotation, sans couvrir le déplacement dans ce déploiement. Sept tests Python passent.
+- Les quatre cartes city_transit passent et sont examinées en Full HD. Les portions de rails visibles sont libres à leurs extrémités dans les cadrages échantillonnés. Preuves sur E:/CyberCity2085-3d-lab/outputs/dec03-map-tactical-review.
+- TODO : revue des extérieurs et des autres familles, puis package final avec les exports promus.

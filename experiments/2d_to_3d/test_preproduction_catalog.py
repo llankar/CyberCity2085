@@ -383,3 +383,31 @@ def test_interior_floor_finish_preserves_walkable_surface(name, floor_node, colo
     material = after.doc["materials"][parts[1]["material"]]["pbrMetallicRoughness"]
     assert material["baseColorFactor"] == color
     assert material["roughnessFactor"] == roughness
+
+@pytest.mark.parametrize("name", ["city_industrial_power_substation", "city_industrial_service_tunnel"])
+def test_industrial_batch_keeps_triangle_count_and_cutaway_groups(name):
+    from glb_document import Glb
+    from portable_catalogue import LAB, select_map_exports
+
+    source = catalogue_environment(name)
+    if not source.is_file():
+        pytest.skip("Build the experimental catalogue on E: first")
+    key = f"maps_3d/{name}.glb"
+    approvals = json.loads(Path(__file__).with_name("optimized_map_exports.json").read_text())
+    root = LAB / "current-catalogue"
+    selected = select_map_exports({key: source}, root, approvals)[key]
+    assert selected == root / key
+    before, after = [Glb(path).doc for path in (source, selected)]
+
+    def stats(document):
+        mesh_nodes = [node for node in document["nodes"] if "mesh" in node]
+        primitives = [part for node in mesh_nodes for part in document["meshes"][node["mesh"]]["primitives"]]
+        index_count = sum(document["accessors"][part["indices"]]["count"] for part in primitives)
+        groups = {node["name"] for node in document["nodes"] if node["name"].startswith("Occludable_") and "mesh" not in node}
+        return len(mesh_nodes), index_count, groups
+
+    old_nodes, old_indices, old_groups = stats(before)
+    new_nodes, new_indices, new_groups = stats(after)
+    assert new_nodes < old_nodes
+    assert new_indices == old_indices
+    assert new_groups == old_groups

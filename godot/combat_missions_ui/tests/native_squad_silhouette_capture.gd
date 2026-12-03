@@ -37,9 +37,9 @@ func run() -> void:
 		var key := "p%d" % index
 		var token = combat._unit_tokens[key]
 		var expected: String = combat.player_units[index].visual_asset
-		assert(token.visual_key == expected and field._actor_scenes.get("individual/" + expected) != null)
 		var native_actor: Node3D = field._actor_models.get(key, {}).get("model")
 		assert(is_instance_valid(native_actor) and native_actor.visible and not token.model_body_visible)
+		assert(native_actor.get_meta("catalogue_model_key") == "individual/" + expected)
 		if expected.begins_with("vehicle_aerial_") and expected.ends_with("_crashed"):
 			assert(not native_actor.has_meta("animation_player"), "Wreck carries an active animation: " + expected)
 			var bounds := AABB()
