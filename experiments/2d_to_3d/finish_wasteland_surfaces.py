@@ -46,6 +46,32 @@ def finish_medbay(model, materials):
         baseColorFactor=[.82, .84, .83, 1], metallicFactor=0, roughnessFactor=.95)
 
 
+def finish_corporate_plaza(model, materials):
+    texture = add_surface_wear(model, "Corporate Plaza ceramic wear", 628, 112, 104, 24)
+    doc = model.doc
+    cladding = materials["Dark ceramic cladding"]
+    original = doc["materials"].index(cladding)
+    finish = deepcopy(cladding)
+    finish["name"] = "Corporate Plaza weathered ceramic"
+    finish["pbrMetallicRoughness"].update(
+        baseColorFactor=[.093, .115, .142, 1], baseColorTexture={"index": texture},
+        metallicFactor=.13, roughnessFactor=.87)
+    index = len(doc["materials"])
+    doc["materials"].append(finish)
+    for side in ("west", "east"):
+        for segment in ("north", "middle", "south"):
+            tower, = [node for node in doc["nodes"] if node["name"] == f"{side}_tower_{segment}"]
+            mesh = tower["mesh"]
+            if sum(node.get("mesh") == mesh for node in doc["nodes"]) != 1:
+                raise ValueError(f"{tower['name']} must have a dedicated facade mesh")
+            shell, = [part for part in doc["meshes"][mesh]["primitives"] if part["material"] == original]
+            if "TEXCOORD_0" not in shell["attributes"]:
+                raise ValueError(f"{tower['name']} is missing facade UVs")
+            shell["material"] = index
+    materials["Blue enamel seating"]["pbrMetallicRoughness"].update(
+        baseColorFactor=[.060, .19, .23, 1], baseColorTexture={"index": texture}, roughnessFactor=.81)
+
+
 def finish_tub(doc, concrete_normal):
     tub, = [node for node in doc["nodes"] if node["name"] == "Tub enamel shell"]
     mesh = tub["mesh"]
@@ -106,6 +132,8 @@ def finish_surfaces(model, map_id):
         ):
             materials[name]["pbrMetallicRoughness"].update(
                 baseColorFactor=color, baseColorTexture={"index": texture}, roughnessFactor=.97)
+    elif map_id == "city_exterior_corporate_plaza":
+        finish_corporate_plaza(model, materials)
     else:
         raise ValueError(f"No surface finish for {map_id}")
 

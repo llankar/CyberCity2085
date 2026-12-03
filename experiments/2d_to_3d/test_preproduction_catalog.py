@@ -399,6 +399,7 @@ def test_floor_finish_preserves_walkable_surface(name, floor_node, color, roughn
     "wasteland_inner_01_abandoned_safehouse", "wasteland_inner_10_detention_block",
     "wasteland_inner_09_underground_market", "wasteland_inner_11_emergency_medbay",
     "wasteland_outdoor_01_dust_road_ambush",
+    "city_exterior_corporate_plaza",
 ])
 def test_wasteland_surface_finish_preserves_geometry(name):
     from hashlib import file_digest
@@ -425,7 +426,10 @@ def test_wasteland_surface_finish_preserves_geometry(name):
     if name == "wasteland_inner_03_ruined_clinic":
         grade_floor(expected, name)
     finish_surfaces(expected, name)
-    appended_wear = name in {"wasteland_inner_11_emergency_medbay", "wasteland_outdoor_01_dust_road_ambush"}
+    appended_wear = name in {
+        "wasteland_inner_11_emergency_medbay", "wasteland_outdoor_01_dust_road_ambush",
+        "city_exterior_corporate_plaza",
+    }
     if appended_wear:
         expected.doc["buffers"][0]["byteLength"] = len(expected.bin)
         expected.bin.extend(b"\0" * (-len(expected.bin) % 4))
@@ -433,10 +437,21 @@ def test_wasteland_surface_finish_preserves_geometry(name):
     assert actual.bin == expected.bin
     if appended_wear:
         original = Glb(source)
-        for section in ("nodes", "meshes", "accessors", "scenes"):
+        for section in ("nodes", "accessors", "scenes"):
             assert actual.doc[section] == original.doc[section]
         assert actual.bin[:len(original.bin)] == original.bin
         assert len(actual.doc["images"]) == len(original.doc["images"]) + 1
+        if name == "city_exterior_corporate_plaza":
+            changed_meshes = []
+            for index, (previous, current) in enumerate(zip(original.doc["meshes"], actual.doc["meshes"], strict=True)):
+                for before, after in zip(previous["primitives"], current["primitives"], strict=True):
+                    assert {**after, "material": before["material"]} == before
+                    if before["material"] != after["material"]:
+                        changed_meshes.append(index)
+                        assert actual.doc["materials"][after["material"]]["name"] == "Corporate Plaza weathered ceramic"
+            assert len(set(changed_meshes)) == 6
+        else:
+            assert actual.doc["meshes"] == original.doc["meshes"]
     if name == "wasteland_inner_01_abandoned_safehouse":
         original = Glb(source).doc
         tub, = [node for node in original["nodes"] if node["name"] == "Tub enamel shell"]

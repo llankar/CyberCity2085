@@ -6723,3 +6723,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les deux captures candidates passent. Dans les cadrages comparés, les pixels de luminance au moins égale à 245 passent de 7 171 à 4 625 pour la clinique, et de 3 326 à 2 437 pour le centre de contrôle. Les deux exports sont promus avec sélection portable par empreinte. Treize tests Python ciblés passent.
 - Preuves sur E:/CyberCity2085-3d-lab/outputs/current-city-interior-review. L’index relie les captures de 41 cartes au portable actuel et de six cartes aux exports promus depuis ce portable.
 - TODO : poursuivre les districts et les extérieurs urbains. Conserver le portable actuel jusqu’au prochain lot de livraison.
+
+### DONE — Revue des districts, extérieurs et toitures urbaines
+
+- Quatorze cartes city_district, city_exterior et city_rooftop recapturées en Full HD et examinées en planche, avec les empreintes exactes des GLB. Les corrections existantes du pavement de Neon Market et des façades des toitures sont visibles dans les cadrages.
+- Corporate Plaza reçoit une patine mate sur les six façades principales et l’émail des bancs. La retouche distingue les surfaces planes du mobilier voisin. Le vitrage, les portes et les couronnements conservent leurs matériaux. Les maillages, UV, relevés, volumes d’occultation et données binaires d’origine sont conservés.
+- Les trois captures de famille et la capture candidate passent avec le code 0. Quatorze tests Python ciblés passent. Le GLB de Corporate Plaza est promu et figé par empreinte pour la sélection portable. Preuves sur E:/CyberCity2085-3d-lab/outputs/current-urban-exterior-review. L’index relie 54 cadrages au portable et sept aux GLB promus depuis ce portable.
+- TODO : poursuivre les rues et intérieurs historiques et les intérieurs Wasteland. Les nouveaux cadrages demeurent distincts de la validation de chaque surface. Corporate Plaza reste à intégrer au prochain portable.

@@ -150,5 +150,9 @@
   "maps_3d/city_interior_medical_clinic.glb": {
     "source": "9f97b615579feeafeb155af9f6d7c670e6b814be6cb0007ea44c8c13975f44dc",
     "optimized": "0fe55c513096305218267bf8fbe6c2b51097fe52210f5edaab388f26f516e3c3"
+  },
+  "maps_3d/city_exterior_corporate_plaza.glb": {
+    "source": "e63b4ceedae0251cbbfa9f507196bb9d6bb7d37205dbfe5c2a3d36a69322dc69",
+    "optimized": "5d16dee8b66b9e09a12c69cad2dfb6e0456b833762c396e274cbf9e6cf5bed50"
   }
 }

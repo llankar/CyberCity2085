@@ -3010,3 +3010,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-DUST-ROAD-CANVAS — Toile des sacs de sable des variantes 01 et 06 promue après revue tactique.
 
 - [x] 3D-URBAN-INTERIOR-FLOORS — Sols de Medical Clinic et Control Center promus après comparaison Full HD.
+
+- [x] 3D-CORPORATE-PLAZA-CLADDING — Patine des six façades et des assises contrôlée au zoom tactique.
