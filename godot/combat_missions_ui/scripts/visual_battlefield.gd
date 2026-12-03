@@ -2,6 +2,14 @@ extends "res://scripts/battlefield.gd"
 ## Original tactical board and geometry APIs; presentation overrides only.
 const ACTOR_LIGHT_LAYER := 1 << 1
 const NATIVE_FOG_PRIORITY := 100
+const LEGACY_SPECIALIST_MODELS := {
+	"enemy_corp_37_psi": "enemy_psi",
+	"enemy_corp_samurai_psi": "enemy_psi",
+	"enemy_raider_sniper": "enemy_raider_04_scrap_sniper",
+	"enemy_raider_psi": "enemy_raider_10_dust_preacher",
+	"enemy_mutant_sniper": "enemy_mutant_16_gasmask_scavenger",
+	"enemy_mutant_psi": "enemy_mutant_03_acid_psychic",
+}
 
 var top_down := true
 var human_height_ratio := .035
@@ -587,6 +595,10 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 			# Native asset identity does not depend on the matching sprite loading.
 			if declared_key.is_valid_identifier() and _load_actor_scene("individual/" + declared_key) != null:
 				visual_key = declared_key
+			elif LEGACY_SPECIALIST_MODELS.has(declared_key):
+				var specialist: String = LEGACY_SPECIALIST_MODELS[declared_key]
+				if _load_actor_scene("individual/" + specialist) != null:
+					visual_key = specialist
 			var kind := "vehicle" if key.begins_with("v") or role == "vehicle" else (
 				"robot" if role == "robot" or asset_type.ends_with("_robot") else
 				"enemy" if key.begins_with("e") else "agent")

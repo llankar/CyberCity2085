@@ -9,15 +9,20 @@ const SNIPERS := [
 	["agent_diverse_11_rail_sniper", "enemy_corp_37_power_armor_sniper"],
 	["agent_diverse_16_heavy_breacher", "enemy_corp_samurai_power_armor_sniper"],
 ]
+const LEGACY_SPECIALISTS := [
+	["agent_diverse_11_rail_sniper", "enemy_raider_04_scrap_sniper"],
+	["agent_diverse_16_heavy_breacher", "enemy_psi"],
+]
 
 func _initialize() -> void:
 	run.call_deferred()
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 3 or (args.size() == 4 and args[3] == "--snipers"),
-		"Expected map GLB, actor root, evidence directory and optional --snipers")
-	var pairs := SNIPERS if "--snipers" in args else CHASSIS
+	assert(args.size() == 3 or (args.size() == 4 and args[3] in ["--snipers", "--legacy-specialists"]),
+		"Expected map GLB, actor root, evidence directory and optional scenario")
+	var legacy := "--legacy-specialists" in args
+	var pairs := LEGACY_SPECIALISTS if legacy else (SNIPERS if "--snipers" in args else CHASSIS)
 	var output := args[2]
 	root.size = Vector2i(1920, 1080)
 	var fixture := output.path_join("handoff.json")
@@ -31,7 +36,7 @@ func run() -> void:
 		"squad": [
 			{"name": "Rail Sniper", "role": "sniper", "visual_asset": SNIPERS[0][0]},
 			{"name": "Heavy Breacher", "role": "samurai", "visual_asset": SNIPERS[1][0]},
-		] if pairs == SNIPERS else [],
+		] if pairs != CHASSIS else [],
 		"support_assets": [
 			{"id": "k9", "name": "K-9 Breacher", "asset_type": "combat_robot",
 				"visual_asset": CHASSIS[0][0], "hp": 70, "max_hp": 70},
@@ -58,20 +63,20 @@ func run() -> void:
 		assert(cell != ally)
 		scene.enemy_units[index].merge({"position": cell, "visual_asset": pairs[index][1],
 			"is_giant": false, "size_scale": 0.75}, true)
-		if pairs == SNIPERS:
+		if pairs != CHASSIS:
 			var enemy: Dictionary = scene.enemy_units[index]
 			enemy.erase("visual_asset")
-			enemy["enemy_theme"] = ["corp_37_power_armor", "corp_samurai_power_armor"][index]
-			enemy["enemy_subtype"] = "sniper"
+			enemy["enemy_theme"] = (["raider", "corp_37"] if legacy else ["corp_37_power_armor", "corp_samurai_power_armor"])[index]
+			enemy["enemy_subtype"] = "psi" if legacy and index == 1 else "sniper"
 	scene._spawn_all_tokens()
 	scene._update_player_visibility()
 	scene._sync_display()
 	scene._camera.zoom = Vector2.ONE * scene._close_zoom()
-	if pairs == SNIPERS:
+	if pairs != CHASSIS:
 		for index in pairs.size():
 			var token = scene._unit_tokens["e%d" % index]
 			# Older sprite tables can point both roles at the same elite artwork.
-			token.visual_key = str(pairs[index][1]).trim_suffix("_sniper") + "_elite"
+			token.visual_key = "enemy_%s_elite" % scene.enemy_units[index].enemy_theme
 		field.sync_environment_actors({}, "")
 	for index in pairs.size():
 		var ally: Vector2i = scene.player_units[index].position
@@ -92,6 +97,18 @@ func run() -> void:
 				push_error("Wrong native model for " + key + ": " + str(model.get_meta("catalogue_model_key")))
 				quit(1)
 				return
+		if legacy:
+			var enemy_key := "e%d" % index
+			var action := "fire" if index == 0 else "psi"
+			scene._unit_tokens[enemy_key].play_action(action)
+			field.sync_environment_actor(scene._unit_tokens, enemy_key)
+			var clip: AnimationPlayer = field.actor_animation_player(enemy_key)
+			var expected := "Shoot" if index == 0 else "PsiCast"
+			if clip == null or clip.current_animation != expected:
+				push_error("Missing native action " + expected)
+				quit(1)
+				return
+			print("LEGACY_NATIVE_SPECIALIST ", pairs[index][1], " ", expected)
 		await RenderingServer.frame_post_draw
 		assert(root.get_texture().get_image().save_png(output.path_join("pair-%d.png" % index)) == OK)
 	print("NATIVE_ALLIED_CHASSIS_CAPTURE_PASS")

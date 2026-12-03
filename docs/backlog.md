@@ -1260,3 +1260,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Refaire les pans d’auvents et le matériau des comptoirs de Burned Market Block.
 
 - [x] Sélectionner la variante 3D du sous-type ennemi quand une ancienne clé de sprite est partagée.
+
+- [x] Conserver les clips de tir et de PSI des spécialistes chargés depuis les anciens rosters.
+- [ ] Produire les PSI humains Corp 37 et Corp Samurai avec leurs propres silhouettes et livrées.
