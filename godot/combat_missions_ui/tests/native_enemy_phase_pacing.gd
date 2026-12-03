@@ -11,7 +11,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--factory", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--factory", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout"]),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args
 	var catalogue := args[0]
@@ -43,8 +43,8 @@ func run() -> void:
 	board._actor_root = catalogue.path_join("actors_3d")
 	board._actor_scenes.clear()
 	var origin: Vector2i = scene.player_units[0].position
-	if args.size() == 3 and args[2] in ["--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced"]:
-		quit(0 if await verify_rust_mangler(scene, origin, output, args[2]) else 1)
+	if args.size() == 3 and args[2] in ["--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout"]:
+		quit(0 if await verify_enemy_variant(scene, origin, output, args[2]) else 1)
 		return
 	var enemies: Array[Dictionary] = []
 	var roles := ACTORS.keys()
@@ -131,19 +131,23 @@ func run() -> void:
 	print("NATIVE_ENEMY_PHASE_PACING_PASS ", map_id)
 	quit()
 
-func verify_rust_mangler(scene, origin: Vector2i, output: String, scenario: String) -> bool:
+func verify_enemy_variant(scene, origin: Vector2i, output: String, scenario: String) -> bool:
 	var crawler := scenario == "--crawler"
 	var thrower := scenario in ["--thrower", "--thrower-reduced"]
+	var biker := scenario == "--bike-scout"
 	var reduced_throw := scenario == "--thrower-reduced"
 	var visual := "enemy_mutant_14_crawler" if crawler else "enemy_mutant_20_rust_mangler"
 	if thrower:
 		visual = "enemy_raider_12_explosive_thrower"
-	var subtype := "grunt" if crawler or thrower else "heavy"
-	var theme := "raider" if thrower else "mutant"
+	elif biker:
+		visual = "enemy_raider_05_bike_scout"
+	var subtype := "grunt" if crawler or thrower or biker else "heavy"
+	var theme := "raider" if thrower or biker else "mutant"
 	var toxin := scenario in ["--rust-toxin", "--mixed-threats"]
 	var board = scene._battlefield
-	var test_root := OS.get_environment("CYBERCITY_TEST_THROWER_ROOT")
-	if thrower and not test_root.is_empty():
+	var root_variable := "CYBERCITY_TEST_BIKE_ROOT" if biker else "CYBERCITY_TEST_THROWER_ROOT"
+	var test_root := OS.get_environment(root_variable)
+	if (thrower or biker) and not test_root.is_empty():
 		var active_root: String = board._actor_root
 		board._actor_root = test_root
 		assert(board._load_actor_scene("individual/" + visual) != null)
@@ -159,6 +163,8 @@ func verify_rust_mangler(scene, origin: Vector2i, output: String, scenario: Stri
 			break
 	assert(start.x >= 0)
 	var enemy_name := "Explosive Thrower" if thrower else ("Crawler" if crawler else "Rust Mangler")
+	if biker:
+		enemy_name = "Bike Scout"
 	enemy.merge({"name": enemy_name, "position": start, "enemy_theme": theme,
 		"enemy_subtype": subtype, "visual_asset": visual, "aim": 100}, true)
 	for index in range(1, scene.enemy_units.size()):
@@ -198,6 +204,10 @@ func verify_rust_mangler(scene, origin: Vector2i, output: String, scenario: Stri
 	var audio_listener := func(event: String): audio_events.append(event)
 	scene.get_node("/root/CombatSignals").audio_event.connect(audio_listener)
 	var in_flight := false
+	var mounted_launch := false
+	var front_wheel := model.find_child("VehicleWheel_Front", true, false) as Node3D
+	var wheel_start := front_wheel.quaternion if front_wheel != null else Quaternion.IDENTITY
+	var wheel_rolled := false
 	var explosion_captured := false
 	var prop_held := false
 	var prop_released := false
@@ -206,6 +216,16 @@ func verify_rust_mangler(scene, origin: Vector2i, output: String, scenario: Stri
 	for frame in range(240):
 		await RenderingServer.frame_post_draw
 		var clip := animation.current_animation
+		if biker and front_wheel != null and not front_wheel.quaternion.is_equal_approx(wheel_start):
+			wheel_rolled = true
+		if biker and clip == "Shoot" and not mounted_launch:
+			var weapon := model.find_child("BikeScoutFairingWeapon", true, false) as MeshInstance3D
+			assert(weapon != null and weapon.is_visible_in_tree() and model.has_meta("weapon_muzzle_socket"))
+			var muzzle: Vector2 = board.weapon_muzzle_position("e0", scene._unit_tokens)
+			for effect: Dictionary in scene._visual_fx.effects:
+				if effect.kind == "fire" and muzzle.distance_to(effect.from) < 0.5:
+					mounted_launch = true
+					break
 		if not throw_equipment.is_empty() and clip == "Shoot":
 			if animation.current_animation_position < 0.30 and animation.current_animation_position > 0.20 and not prop_held:
 				assert(throw_equipment[0].visible)
@@ -226,7 +246,7 @@ func verify_rust_mangler(scene, origin: Vector2i, output: String, scenario: Stri
 				elif effect.kind == "explosion" and effect.age >= 0.05 and not explosion_captured:
 					explosion_captured = true
 					assert(root.get_texture().get_image().save_png(output.path_join("throw-impact.png")) == OK)
-		if clip in ["Walk", "Shoot"] and not clips.has(clip):
+		if clip in ["Walk", "Wheel_Roll", "Shoot"] and not clips.has(clip):
 			clips[clip] = true
 			assert(root.get_texture().get_image().save_png(output.path_join(clip.to_lower() + ".png")) == OK)
 		if scene.turn_number > turn and (not reduced_throw or explosion_captured):
@@ -235,8 +255,12 @@ func verify_rust_mangler(scene, origin: Vector2i, output: String, scenario: Stri
 	if reduced_throw:
 		assert(not clips.has("Shoot"))
 	else:
-		assert(clips.has("Walk") and clips.has("Shoot"), str(clips))
+		assert((wheel_rolled if biker else clips.has("Walk")) and clips.has("Shoot"), str(clips))
 	scene.get_node("/root/CombatSignals").audio_event.disconnect(audio_listener)
+	if biker:
+		assert(mounted_launch)
+		print("NATIVE_BIKE_SCOUT_WEAPON_PASS")
+		return true
 	if thrower:
 		if not throw_equipment.is_empty() and not reduced_throw:
 			assert(prop_held and prop_released)

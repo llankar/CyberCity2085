@@ -5380,3 +5380,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les deux surfaces de découpe utilisent le contour de la bouteille, avec des normales opposées et les poids d’origine. Les captures Blender avec et sans bouteille montrent une prise refermée et une légère teinte verte résiduelle au bord du gant.
 - Godot 4.6.3, Convoy Crossing, 1080p : NATIVE_EXPLOSIVE_THROWER_PASS en mode normal et en mouvement réduit. Le mode réduit affiche l’impact immédiat sans rejouer le geste du lancer. Fog of War passe. Les deux scénarios contrôlés se terminent sur un lancer manqué.
 - GLB promu sur E: après conservation de l’original, vérification des sept clips et des textures embarquées. La sélection du catalogue portable pointe vers le GLB actif. Preuve : E:/CyberCity2085-3d-lab/outputs/thrower-impact-sync/glove-repair. Suite : comparer d’autres silhouettes de combat et corriger les défauts visibles au zoom tactique.
+
+### DONE — Arme de carénage du Bike Scout
+
+- Réutilisation du modèle FireWarden existant avec sa texture intégrée au GLB. Le premier essai au fusil récupéré flottait devant la roue et a été écarté. La version retenue est fixée au carénage et expose la bouche du canon aux effets Godot.
+- Convoy Crossing, Godot 4.6.3, 1080p : NATIVE_BIKE_SCOUT_WEAPON_PASS pendant un vrai tour adverse. La roue tourne pendant le déplacement, Shoot est joué et la traînée démarre au canon. Le test de roulement à deux roues passe.
+- Captures Blender relues. Le GLB actif est remplacé avec sauvegarde et vérification des cinq clips et des deux textures intégrées. Le pilote reste en selle à la mort et la géométrie d’origine garde un fragment près de la roue arrière. Preuves : E:/CyberCity2085-3d-lab/outputs/bike-scout-weapon/final. Suite : comparer d’autres modèles au zoom tactique et traiter les défauts de silhouette les plus visibles.
