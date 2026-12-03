@@ -96,6 +96,26 @@ def test_staging_uses_only_the_approved_source_and_compact_pair(tmp_path):
     assert select_map_exports(assets, tmp_path, approvals) == assets
 
 
+def test_windows_payload_audit_rejects_same_size_asset_corruption(tmp_path, monkeypatch):
+    import verify_windows_3d_payload as audit
+
+    destination = "maps_3d/example.glb"
+    source = tmp_path / "source.glb"
+    source.write_bytes(b"native")
+    maps = {"example": destination}
+    monkeypatch.setattr(audit, "portable_catalogue", lambda: (maps, {destination: source}))
+    monkeypatch.setattr(audit, "portable_actor_exports", dict)
+    monkeypatch.setattr(audit, "DONORS", {})
+    (tmp_path / "maps_3d.json").write_text(json.dumps(maps), encoding="utf-8")
+    installed = tmp_path / destination
+    installed.parent.mkdir()
+    installed.write_bytes(b"native")
+    assert audit.verify(tmp_path)["map_files"] == 1
+    installed.write_bytes(b"broken")
+    with pytest.raises(ValueError, match=destination):
+        audit.verify(tmp_path)
+
+
 def test_selector_contains_a_preview_for_each_original_tactical_map():
     experiment = Path(__file__).resolve().parent
     godot = experiment / "godot"
