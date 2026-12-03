@@ -1233,3 +1233,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Vérifier les huit corps 3D natifs et l’occultation du mur au tir et à l’impact dans Emergency Medbay.
 
 - [x] Charger les modèles natifs correspondant aux trois anciens identifiants de véhicules de faction.
+
+- [x] Vérifier les trois anciens véhicules de faction au lancement de rencontres natives sur Civic Center.

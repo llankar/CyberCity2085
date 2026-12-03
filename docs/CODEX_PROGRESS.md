@@ -6931,3 +6931,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - `visual_battlefield.gd` résout les anciens identifiants APC Corp 37, char Corp Samurai et transporteur Raider avec les modèles individuels correspondant à leur illustration. Les variantes 3D explicites restent prioritaires et les véhicules terrestres sans modèle conservent leur sprite de secours.
 - `battle_tank_recoil_regression.gd` passe avec les GLB du portable 652b9380. Les trois identifiants chargent le maillage attendu et masquent le corps sprite. Le recul du char passe. Preuve sur E:/CyberCity2085-3d-lab/outputs/legacy-ground-native.log.
 - TODO : vérifier un lancement de rencontre avec le rendu embarqué, puis intégrer le correctif au prochain portable. Aucun test de campagne.
+
+### DONE — Véhicules de faction en rencontre native sur Civic Center
+
+- Trois rencontres isolées chargent via le handoff Godot la carte et les ressources du portable 652b9380, avec le code source corrigé. Les véhicules générés pour Corp 37, Corp Samurai et Raider correspondent chacun au maillage attendu et leur sprite est masqué.
+- `ground_vehicle_art_regression.gd` vérifie les trois cas et produit trois PNG en 1920 × 1080. Journal et captures dans E:/CyberCity2085-3d-lab/outputs/faction-vehicles-civic-center. Les captures révèlent localement le brouillard pour cadrer les véhicules. Le premier essai observait la scène avant sa synchronisation des unités. La relance synchronisée passe.
+- TODO : intégrer le correctif au portable final. Qualité artistique du catalogue encore ouverte. Aucun test de campagne.

@@ -4,6 +4,10 @@ func _initialize() -> void:
 	run.call_deferred()
 
 func run() -> void:
+	var args := OS.get_cmdline_user_args()
+	if args.size() == 2:
+		quit(0 if await verify_native_faction_vehicles(args[0], args[1]) else 1)
+		return
 	var generator = load("res://scripts/encounter_generator.gd").new()
 	var cases := {
 		"city_industrial_factory_floor": ["vehicle_terrestrial_military_04_riot_crawler", "vehicle_terrestrial_military_05_railgun_destroyer"],
@@ -65,6 +69,66 @@ func run() -> void:
 	audit_exterior_placements(generator, layout)
 	print("GROUND_VEHICLE_ART_PASS")
 	quit()
+
+
+func verify_native_faction_vehicles(catalogue: String, output: String) -> bool:
+	const MAP_ID := "city_district_civic_center"
+	const MODELS := {
+		"corp_37": "vehicle_terrestrial_military_03_apc",
+		"corp_samurai": "vehicle_terrestrial_military_01_battle_tank",
+		"raider": "vehicle_terrestrial_civil_07_cargo_hauler",
+	}
+	var maps = JSON.parse_string(FileAccess.get_file_as_string(catalogue.path_join("maps_3d.json")))
+	var model_path := catalogue.path_join(str(maps[MAP_ID]))
+	root.size = Vector2i(1920, 1080)
+	for faction: String in MODELS:
+		var handoff := output.path_join(faction + ".json")
+		var file := FileAccess.open(handoff, FileAccess.WRITE)
+		file.store_string(JSON.stringify({
+			"asset_base_dir": catalogue,
+			"audio": {"enabled": false},
+			"map": {"path": "assets/maps/%s.png" % MAP_ID, "environment": "city", "model_3d": model_path},
+			"mission": {"title": "Faction vehicle / " + faction, "enemy_theme": faction, "risk_level": 3},
+			"squad": [{"name": "Rook", "role": "samurai", "visual_asset": "agent_samurai", "hp": 56, "max_hp": 56}],
+		}))
+		file.close()
+		seed(42)
+		var combat = load("res://scenes/combat_mission_ui.tscn").instantiate()
+		combat.handoff_path = handoff
+		root.add_child(combat)
+		await process_frame
+		var field = combat._battlefield
+		field.sync_environment_actors(combat._unit_tokens, "p0")
+		var index: int = combat.vehicle_units.find_custom(
+			func(vehicle): return vehicle.get("vehicle_key") == "vehicle_enemy_" + faction)
+		var key := "v%d" % index
+		var actor: Node3D = field._actor_models.get(key, {}).get("model")
+		if not field.has_environment_model() or index < 0 or not is_instance_valid(actor) \
+				or actor.get_meta("catalogue_model_key") != "individual/" + MODELS[faction] \
+				or combat._unit_tokens[key].model_body_visible:
+			push_error("Expected native faction vehicle for %s (map=%s, index=%d, model=%s, vehicles=%s)" % [
+				faction, field.has_environment_model(), index,
+				actor.get_meta("catalogue_model_key") if is_instance_valid(actor) else "", combat.vehicle_units])
+			return false
+		var cell: Vector2i = combat.vehicle_units[index].position
+		var visible_cells := {}
+		for x in range(maxi(0, cell.x - 4), mini(field.GRID_COLS, cell.x + 5)):
+			for y in range(maxi(0, cell.y - 4), mini(field.GRID_ROWS, cell.y + 5)):
+				visible_cells[Vector2i(x, y)] = true
+		field.set_fog(visible_cells, {})
+		field.sync_environment_actors(combat._unit_tokens, key)
+		combat._camera.position = field.cell_to_world(cell)
+		combat._camera.zoom = Vector2.ONE * combat._close_zoom()
+		combat._camera.force_update_scroll()
+		await RenderingServer.frame_post_draw
+		if not actor.visible or root.get_texture().get_image().save_png(output.path_join(faction + ".png")) != OK:
+			push_error("Could not capture visible faction vehicle for " + faction)
+			return false
+		print("NATIVE_FACTION_VEHICLE ", faction, " ", cell, " ", actor.get_meta("catalogue_model_key"))
+		combat.queue_free()
+		await process_frame
+	print("NATIVE_FACTION_VEHICLES_PASS")
+	return true
 
 
 func audit_exterior_placements(generator, layout) -> void:
