@@ -6242,3 +6242,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - 480 nœuds de maillage regroupés. Godot vérifie les 520 boîtes des 24 groupes d’occultation, puis quatre angles de caméra et le déplacement de l’escouade. La comparaison Full HD conserve le décor et les ouvertures de voies.
 - Trois phases avant et trois après avec cinq alliés et neuf ennemis : 1 177 à 413 appels de rendu visibles moyens, avec le même nombre de primitives et les mêmes dégâts. P95 médian de 8,59 à 7,18 ms. Le pic de la première phase monte de 25,95 à 35,88 ms.
 - Export optimisé actif sur E:, sélectionné pour le prochain package par empreinte. Quatre tests de voies et deux de sélection ou d’intégrité passent. Fichiers : optimized_map_exports.json et test_rail_exits272.py. Preuves sur E:/CyberCity2085-3d-lab/outputs/subway-batched. TODO : traiter Train Tunnel avec la même comparaison avant et après.
+
+### DONE — Regroupement statique de Train Tunnel
+
+- Export actif regroupant 130 nœuds de maillage en conservant les 160 boîtes des 30 groupes d’occultation. Les quatre vues, le déplacement de l’escouade et les tests des voies passent avec le GLB actif.
+- Sur trois phases denses avant et après, cinq alliés et neuf ennemis : 895 à 343 appels de rendu visibles moyens, même nombre de primitives et mêmes PV observés. P95 médian de 8,16 à 7,18 ms. Pic maximal de 23,73 à 26,72 ms.
+- Export source conservé sur E:. La sélection Windows résout bien l’empreinte optimisée dans optimized_map_exports.json. Quatre tests de voies et trois sous-cas réussis. Preuves sur E:/CyberCity2085-3d-lab/outputs/train-tunnel-batched. TODO : reprendre les autres familles et confronter la couverture native aux critères artistiques et tactiques du chantier.
