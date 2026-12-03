@@ -5,12 +5,19 @@ const CHASSIS := [
 	["robot_titan_combat", "enemy_giant_robot_05_railgun_sniper"],
 ]
 
+const SNIPERS := [
+	["agent_diverse_11_rail_sniper", "enemy_corp_37_power_armor_sniper"],
+	["agent_diverse_16_heavy_breacher", "enemy_corp_samurai_power_armor_sniper"],
+]
+
 func _initialize() -> void:
 	run.call_deferred()
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 3, "Expected map GLB, actor root and evidence directory")
+	assert(args.size() == 3 or (args.size() == 4 and args[3] == "--snipers"),
+		"Expected map GLB, actor root, evidence directory and optional --snipers")
+	var pairs := SNIPERS if "--snipers" in args else CHASSIS
 	var output := args[2]
 	root.size = Vector2i(1920, 1080)
 	var fixture := output.path_join("handoff.json")
@@ -21,12 +28,16 @@ func run() -> void:
 		"map": {"path": "assets/maps/wasteland_outdoor_11_convoy_crossing.png",
 			"environment": "wasteland", "model_3d": args[0]},
 		"mission": {"title": "Convoy Crossing", "starting_enemy_count": 2},
+		"squad": [
+			{"name": "Rail Sniper", "role": "sniper", "visual_asset": SNIPERS[0][0]},
+			{"name": "Heavy Breacher", "role": "samurai", "visual_asset": SNIPERS[1][0]},
+		] if pairs == SNIPERS else [],
 		"support_assets": [
 			{"id": "k9", "name": "K-9 Breacher", "asset_type": "combat_robot",
 				"visual_asset": CHASSIS[0][0], "hp": 70, "max_hp": 70},
 			{"id": "titan", "name": "Titan", "asset_type": "combat_robot",
 				"visual_asset": CHASSIS[1][0], "hp": 70, "max_hp": 70},
-		],
+		] if pairs == CHASSIS else [],
 	}))
 	file.close()
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
@@ -37,7 +48,7 @@ func run() -> void:
 	assert(field.has_environment_model())
 	field._actor_root = args[1]
 	field._actor_scenes.clear()
-	for index in CHASSIS.size():
+	for index in pairs.size():
 		var ally: Vector2i = scene.player_units[index].position
 		var cell := ally
 		for option: Vector2i in field.reachable_cells(ally, 3):
@@ -45,13 +56,13 @@ func run() -> void:
 				cell = option
 				break
 		assert(cell != ally)
-		scene.enemy_units[index].merge({"position": cell, "visual_asset": CHASSIS[index][1],
+		scene.enemy_units[index].merge({"position": cell, "visual_asset": pairs[index][1],
 			"is_giant": false, "size_scale": 0.75}, true)
 	scene._spawn_all_tokens()
 	scene._update_player_visibility()
 	scene._sync_display()
 	scene._camera.zoom = Vector2.ONE * scene._close_zoom()
-	for index in CHASSIS.size():
+	for index in pairs.size():
 		var ally: Vector2i = scene.player_units[index].position
 		var enemy: Vector2i = scene.enemy_units[index].position
 		scene._camera.position = field.cell_to_world(ally).lerp(field.cell_to_world(enemy), .5) - Vector2(0, 85)
@@ -65,7 +76,7 @@ func run() -> void:
 		for team in ["p", "e"]:
 			var key := "%s%d" % [team, index]
 			var model: Node3D = field._actor_models[key].model
-			assert(model.get_meta("catalogue_model_key") == "individual/" + CHASSIS[index][int(team == "e")])
+			assert(model.get_meta("catalogue_model_key") == "individual/" + pairs[index][int(team == "e")])
 			assert(model.visible and not scene._unit_tokens[key].model_body_visible)
 		await RenderingServer.frame_post_draw
 		assert(root.get_texture().get_image().save_png(output.path_join("pair-%d.png" % index)) == OK)

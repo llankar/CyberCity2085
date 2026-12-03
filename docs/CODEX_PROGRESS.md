@@ -6380,3 +6380,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Comparaison avant/après des deux paires sur Convoy Crossing. La modification du profil est visible mais modeste à côté de la couleur. Le scénario de capture isole chaque paire pour éviter la superposition des robots.
 - Quatre chargements natifs vérifiés avant/après et les deux salves longues passent sur les exports promus. Journaux, captures et originaux sur E:/CyberCity2085-3d-lab/outputs/allied-chassis-shape.
 - TODO : poursuivre la différenciation des unités humaines et adversaires qui partagent une géométrie, puis vérifier le package final.
+
+### DONE — Armures de précision Corpo 37 et Clan Samurai
+
+- refit_corporate_sniper_armor.py distingue les profils des deux ennemis de leurs donneurs recrutables. Corpo 37 reçoit un casque plus bas et large avec des plaques bleu acier. Clan Samurai reçoit une crête rehaussée et des plaques prune. Les modèles actifs sur E: préservent les rigs, clips, poids, maillages des armes et points de départ de tir.
+- native_allied_chassis_contrast.gd --snipers charge les quatre identités exactes avant/après sur Convoy Crossing. La livrée produit le contraste le plus lisible. Le scénario d’origine sur les robots passe également.
+- native_enemy_phase_pacing.gd --armored-snipers passe trois phases sur Factory Floor, avec tir rail et tir de précision, sons, ancrages et PV vérifiés. Phases 0,89 à 0,97 s. Pic de 224 ms au passage avec capture, contre 8,6 à 8,8 ms ensuite. Captures, sauvegardes et journaux sur E:/CyberCity2085-3d-lab/outputs/corporate-sniper-armor-refit.
+- TODO : poursuivre la revue des autres géométries partagées et du package final.
