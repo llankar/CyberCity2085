@@ -1081,3 +1081,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-CIVIC-CENTER-FOLIAGE Remplacer les couronnes facettées des jardinières de Civic Center après inspection en combat.
 
 - [x] 3D-CIVIC-FAMILY-FOLIAGE Étendre la finition à Riot Square et aux trois identifiants Civic Plaza.
+
+- [x] 3D-RIOT-SQUARE-FURNITURE Projeter les assises et texturer les socles de barricade.

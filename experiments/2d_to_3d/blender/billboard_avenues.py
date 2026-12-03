@@ -633,7 +633,9 @@ def build(name):
         shader.inputs["Emission Strength"].default_value = .65
         signs.append(sign)
 
-    seat = make_material("Blue enamel seating", (.047, .19, .25, 1), .38, .52)
+    seat = make_material("Riot Square worn enamel" if riot_square else "Blue enamel seating",
+                         (.024, .077, .105, 1) if riot_square else (.047, .19, .25, 1),
+                         .38, .68 if riot_square else .52)
     gravel = make_material("Planted gravel", (.086, .079, .058, 1), .05, .93)
     foliage = make_material("Hardy street shrubs", (.062, .116, .043, 1), .03, .84)
     leaf_tips = make_material("New shrub growth", (.14, .22, .072, 1), .03, .88)
@@ -833,7 +835,7 @@ def build(name):
                             continue
                         build_civic_shrub(group, identifier, (point.x, point.y, z),
                                           (radius, radius*(.82+index*.09), radius*.76), foliage, leaf_tips)
-            if is_building or holo_top or projected_planter:
+            if is_building or holo_top or projected_planter or polygon_bench:
                 mesh.materials.append(platform_artwork if identifier == "holo_platform" else roof)
                 mesh.polygons[1].material_index = 1
                 uv = mesh.uv_layers.new()
@@ -1457,7 +1459,8 @@ def build(name):
             continue
         if name == "city_district_riot_square" and identifier.startswith("barricade_"):
             footing = box("Riot barricade footing", (x,y,.105),
-                          (w*.46,d*.49,.105),wall,.025)
+                          (w*.46,d*.49,.105),facade_surface,.025)
+            map_concrete_box_uv(footing)
             lower = box("Riot barricade lower rail", (x,y,.31),
                         (w*.15,d*.49,.038),frame,.009)
             upper = box("Riot barricade upper rail", (x,y,.64),
@@ -1491,10 +1494,15 @@ def build(name):
                         ("back support", (length*offset,depth*.29,.45),
                          (length*.035,depth*.035,.18), frame),
                     ))
-                for label, position, half_size, material in parts:
-                    box(f"{identifier} {label}", position, half_size, material).parent = group
                 group.location = (x,y,0)
                 group.rotation_euler.z = (math.pi/2 if vertical else 0) + (math.pi if direction < 0 else 0)
+                placement = group.rotation_euler.to_matrix().to_4x4()
+                placement.translation = group.location
+                for label, position, half_size, material in parts:
+                    part = box(f"{identifier} {label}", position, half_size, material)
+                    part.parent = group
+                    if riot_square and label == "seat panel":
+                        texture_box_top(part, roof, gw, gh, placement)
                 continue
             else:
                 concrete_base = "barrier" in identifier and name.endswith("_billboard_avenue")

@@ -687,6 +687,23 @@ def test_riot_square_and_safehouse_export_surveyed_fixtures(name, folder, fixtur
     assert any(nodes[index]["name"].startswith(part) for index in groups[f"Occludable_{fixture}"])
 
 
+def test_riot_square_seat_surfaces_project_the_original_artwork():
+    path = catalogue_environment("city_district_riot_square")
+    if not path.is_file():
+        pytest.skip("Build Riot Square on E: first")
+    with path.open("rb") as model:
+        size = struct.unpack("<4sIII4s", model.read(20))[3]
+        data = json.loads(model.read(size))
+    seats = [node for node in data["nodes"] if node["name"] in {"bench_nw", "bench_se"}
+             or " seat panel" in node["name"]]
+    assert len(seats) >= 10
+    for seat in seats:
+        parts = data["meshes"][seat["mesh"]]["primitives"]
+        tops = [part for part in parts if data["materials"][part["material"]]["name"]
+                == "Original rooftop artwork"]
+        assert len(tops) == 1 and "TEXCOORD_0" in tops[0]["attributes"]
+
+
 @pytest.mark.parametrize("variant", ["08", "09"])
 def test_freeway_rails_follow_survey_segments(variant):
     name = f"cybercity_street_{variant}_elevated_freeway"
