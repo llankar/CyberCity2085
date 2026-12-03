@@ -1356,3 +1356,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Ancrer les effets de soin au modèle 3D du patient et distinguer l’impact par une croix. Régression ciblée et combat isolé Server Room réussis.
 
 - [x] Conserver la confirmation des soins au dernier PA. Régression First Aid et Trauma Patch, puis rejeu natif First Aid réussis.
+
+- [x] Afficher le couvert bas directionnel dans l’aperçu de déplacement Godot. Régression brouillard et scénario Civic Center réussis.

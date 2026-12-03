@@ -866,7 +866,36 @@ func verify_cover_choice(scene, occupied: Array, output: String) -> bool:
 	await create_timer(0.35).timeout
 	print("NATIVE_COVER_FLANK_PASS route=", covered_origin, " -> ", flank_cell, " move_ap=", flank_cost)
 	oracle.position = covered_origin
-	return await verify_guard_choice(scene, target, oracle, output)
+	if not await verify_guard_choice(scene, target, oracle, output):
+		return false
+	var neighbors: Array[Vector2i] = board.reachable_cells(target_cell, 1)
+	var approach := target_cell
+	for neighbor in neighbors:
+		if (neighbor != target_cell and neighbor != covered_origin and neighbor not in occupied
+				and board.has_los(neighbor, covered_origin, [])):
+			approach = neighbor
+			break
+	assert(approach != target_cell)
+	scene.enemy_units.assign([target])
+	target.position = covered_origin
+	oracle.position = approach
+	oracle.ap = 4
+	scene.turn_side = "player"
+	scene.active_player_index = 2
+	scene.selected_action = "MOVE"
+	scene.status_line = ""
+	scene._banner.hide()
+	scene._spawn_all_tokens()
+	scene._sync_display()
+	scene._camera.position = board.cell_to_world(target_cell)
+	scene._camera.zoom = Vector2.ONE * scene._close_zoom()
+	scene._camera.force_update_scroll()
+	scene._visual_cell_hovered(target_cell)
+	assert(board.path_cover_label == "LOW COVER 1/1", board.path_cover_label)
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(output.path_join("destination-cover.png")) == OK)
+	print("NATIVE_DESTINATION_COVER_PASS")
+	return true
 
 
 func verify_guard_choice(scene, enemy: Dictionary, oracle: Dictionary, output: String) -> bool:

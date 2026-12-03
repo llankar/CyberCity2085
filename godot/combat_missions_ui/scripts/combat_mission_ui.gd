@@ -3552,7 +3552,7 @@ func _draw_text(text: String, pos: Vector2, font_size: int, color: Color) -> voi
 
 # Presentation adapters: no damage, AP, AI or mission result mutations here.
 func _configure_visual_hud() -> void:
-	if visual_mode:
+	if visual_mode and _hud.has_signal("quality_changed"):
 		_hud.native_battlefield = _battlefield
 	_hud.supported_actions = _ACTION_DEFS.keys()
 	_hud.action_tooltips = {
@@ -3851,8 +3851,22 @@ func _visual_cell_hovered(cell: Vector2i) -> void:
 	if action_type != "MOVE": return
 	var route: Array[Vector2i] = _battlefield.find_path(_cell_position(active), cell, _player_known_occupied_cells())
 	if route.size() - 1 > _player_move_budget(active): route.clear()
-	_battlefield.show_path(route)
+	_battlefield.show_path(route, _move_cover_label(cell) if route.size() > 1 else "")
 	_update_prop_occlusion()
+
+func _move_cover_label(destination: Vector2i) -> String:
+	if not _player_visible_cells.has(destination):
+		return ""
+	var threats_with_los := 0
+	var covered_threats := 0
+	for enemy in _visible_enemy_units_for_hud():
+		var threat := _cell_position(enemy)
+		if int(enemy.get("hp", 0)) <= 0 or not _battlefield.has_los(destination, threat, []):
+			continue
+		threats_with_los += 1
+		if _battlefield.has_low_cover_toward(destination, threat):
+			covered_threats += 1
+	return "LOW COVER %d/%d" % [covered_threats, threats_with_los] if covered_threats > 0 else ""
 
 func _visual_unit_hovered(id: int, enemy: bool) -> void:
 	if enemy and id >= 0 and id < enemy_units.size() and int(enemy_units[id].get("hp",0)) > 0:

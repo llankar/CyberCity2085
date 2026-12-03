@@ -444,6 +444,24 @@ func run() -> void:
 	assert(board.path_cells.size() == 3)
 	mission._visual_cell_hovered(Vector2i(8, 9))
 	assert(board.path_cells.is_empty(), "Suppression hides routes beyond the reduced movement budget")
+	assert(board.path_cover_label.is_empty())
+	var low_barricade: Array[Dictionary] = [{"cell": Vector2i(8, 9), "solid": true, "high": false}]
+	board.configure(Vector2(1280, 720), null, low_barricade, center)
+	var saved_enemies: Array[Dictionary] = mission.enemy_units.duplicate(true)
+	var saved_visibility: Dictionary = mission._player_visible_cells.duplicate()
+	mission.enemy_units.assign([
+		{"hp": 20, "position": Vector2i(9, 9)},
+		{"hp": 20, "position": Vector2i(7, 12)},
+		{"hp": 20, "position": Vector2i(10, 9)},
+	])
+	mission._player_visible_cells = {Vector2i(7, 9): true, Vector2i(9, 9): true, Vector2i(7, 12): true}
+	mission._visual_cell_hovered(Vector2i(7, 9))
+	assert(board.path_cover_label == "LOW COVER 1/2", "Only visible threats with LOS count")
+	mission._player_visible_cells.erase(Vector2i(9, 9))
+	mission._visual_cell_hovered(Vector2i(7, 9))
+	assert(board.path_cover_label.is_empty(), "Hidden threats must not reveal cover status")
+	mission.enemy_units.assign(saved_enemies)
+	mission._player_visible_cells = saved_visibility
 	mission.battle_started = false
 	assert(mission.player_units[1].position == Vector2i(5, 9) and mission.player_units[1].ap == 4)
 	mission.active_player_index = 0

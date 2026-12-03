@@ -32,6 +32,7 @@ var move_range_cells  : Array[Vector2i] = []
 var move_range_anchor : Vector2i = Vector2i(-1, -1)
 var attack_range_cells: Array[Vector2i] = []
 var path_cells        : Array[Vector2i] = []
+var path_cover_label := ""
 var blast_preview_cells: Array[Vector2i] = []
 var blast_visible_targets: Array[Vector2i] = []
 var blast_preview_center := Vector2i(-1, -1)
@@ -178,6 +179,7 @@ func show_move_range(cells: Array[Vector2i], anchor_cell: Vector2i = Vector2i(-1
 	move_range_anchor  = anchor_cell
 	attack_range_cells = []
 	path_cells         = []
+	path_cover_label   = ""
 	queue_redraw()
 
 func show_attack_range(cells: Array[Vector2i]) -> void:
@@ -186,10 +188,12 @@ func show_attack_range(cells: Array[Vector2i]) -> void:
 	move_range_cells   = []
 	move_range_anchor  = Vector2i(-1, -1)
 	path_cells         = []
+	path_cover_label   = ""
 	queue_redraw()
 
-func show_path(cells: Array[Vector2i]) -> void:
+func show_path(cells: Array[Vector2i], cover_label := "") -> void:
 	path_cells = cells
+	path_cover_label = cover_label
 	queue_redraw()
 
 func clear_highlights() -> void:
@@ -198,6 +202,7 @@ func clear_highlights() -> void:
 	move_range_anchor  = Vector2i(-1, -1)
 	attack_range_cells = []
 	path_cells         = []
+	path_cover_label   = ""
 	selected_cell      = Vector2i(-1, -1)
 	queue_redraw()
 
