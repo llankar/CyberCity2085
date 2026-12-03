@@ -6367,3 +6367,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - --corporate-psi : trois phases complètes sur Convoy Crossing, quatre ennemis natifs. Phases 1,00 à 1,06 s et p95 de 2,71 à 2,85 ms sur RTX 5070 Ti. Pic de 187 ms au premier passage instrumenté avec capture, puis 8,42 et 9,07 ms.
 - Les quatre poses capturées sont lisibles au zoom tactique. La première tentative d’approche a raté l’échantillon de marche à froid. Le test laisse maintenant le rendu se stabiliser après le changement de cadrage. Captures et journaux sous E:/CyberCity2085-3d-lab/outputs/psi-armor-contrast.
 - TODO : poursuivre la différenciation des géométries partagées et vérifier le package final.
+
+### DONE — Identification visuelle des châssis alliés K-9 et Titan
+
+- K-9 reçoit des panneaux bleu cyan, Titan une livrée ambre. La finition conserve les joints sombres et les marques d’usure. Les deux GLB actifs sont promus sur E:. Le maillage, les squelettes et les clips d’action sont identiques aux versions précédentes.
+- native_allied_chassis_contrast.gd passe avant et après sur Convoy Crossing. La comparaison Full HD réunit les deux alliés et leurs deux châssis donneurs ennemis. Les deux tests de salve longue passent sur les exports promus, avec 350 ms de vol vers trois cibles.
+- Fichiers : finish_playable_heavy_armor.py et native_allied_chassis_contrast.gd. Preuves et sauvegardes : E:/CyberCity2085-3d-lab/outputs/allied-chassis-iff. TODO : différencier les géométries partagées lorsqu’une variation de livrée seule ne suffit pas, et vérifier le package final.

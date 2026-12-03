@@ -30,6 +30,16 @@ def finish(source, output, profile="heavy"):
         mask = np.clip((np.minimum(green, blue) - red) * 10, 0, 1)
         graded = np.clip(rgb * [1.0, 1.30, 1.52], 0, 1)
         pbr["metallicFactor"] = .55
+    elif profile in {"k9-iff", "titan-iff"}:
+        # Keep joints dark while separating the allied armor panels from their hostile donors.
+        luminance = rgb @ np.array([.2126, .7152, .0722])
+        mask = np.clip((luminance - .19) * 4.5, 0, 1)
+        if profile == "k9-iff":
+            graded = luminance[:, :, None] * [0.46, 1.28, 1.55] + [.025, .09, .11]
+        else:
+            graded = luminance[:, :, None] * [1.50, 1.16, .60] + [.13, .07, .018]
+        graded = np.clip(graded, 0, 1)
+        pbr["metallicFactor"] = .34
     elif profile in {"corp-rail", "samurai-rail"}:
         # Refinish the broad metal panels and retain the colored sensors.
         neutral = rgb.max(axis=2) - rgb.min(axis=2)
@@ -91,6 +101,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--profile", choices=("heavy", "standard", "infiltrator", "buggy", "trench-sniper", "rook", "cyber-doc", "corp-rail", "samurai-rail", "novatek"), default="heavy")
+    parser.add_argument("--profile", choices=("heavy", "standard", "infiltrator", "buggy", "trench-sniper", "rook", "cyber-doc", "corp-rail", "samurai-rail", "novatek", "k9-iff", "titan-iff"), default="heavy")
     args = parser.parse_args()
     finish(args.source, args.output, args.profile)

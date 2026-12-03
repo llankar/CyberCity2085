@@ -1,0 +1,68 @@
+﻿extends SceneTree
+
+const CHASSIS := [
+	["robot_k9_breacher", "enemy_giant_robot_02_quadruped_siege"],
+	["robot_titan_combat", "enemy_giant_robot_05_railgun_sniper"],
+]
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func run() -> void:
+	var args := OS.get_cmdline_user_args()
+	assert(args.size() == 3, "Expected map GLB, actor root and evidence directory")
+	var output := args[2]
+	root.size = Vector2i(1920, 1080)
+	var fixture := output.path_join("handoff.json")
+	var file := FileAccess.open(fixture, FileAccess.WRITE)
+	file.store_string(JSON.stringify({
+		"asset_base_dir": ProjectSettings.globalize_path("res://../.."),
+		"audio": {"enabled": false},
+		"map": {"path": "assets/maps/wasteland_outdoor_11_convoy_crossing.png",
+			"environment": "wasteland", "model_3d": args[0]},
+		"mission": {"title": "Convoy Crossing", "starting_enemy_count": 2},
+		"support_assets": [
+			{"id": "k9", "name": "K-9 Breacher", "asset_type": "combat_robot",
+				"visual_asset": CHASSIS[0][0], "hp": 70, "max_hp": 70},
+			{"id": "titan", "name": "Titan", "asset_type": "combat_robot",
+				"visual_asset": CHASSIS[1][0], "hp": 70, "max_hp": 70},
+		],
+	}))
+	file.close()
+	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
+	scene.handoff_path = fixture
+	root.add_child(scene)
+	await create_timer(.25).timeout
+	var field = scene._battlefield
+	assert(field.has_environment_model())
+	field._actor_root = args[1]
+	field._actor_scenes.clear()
+	for index in CHASSIS.size():
+		var ally: Vector2i = scene.player_units[index].position
+		var cell := ally
+		for option: Vector2i in field.reachable_cells(ally, 3):
+			if ally.distance_to(option) >= 1.8 and field.has_los(ally, option, []) 					and not scene._is_cell_occupied(option, -1, index):
+				cell = option
+				break
+		assert(cell != ally)
+		scene.enemy_units[index].merge({"position": cell, "visual_asset": CHASSIS[index][1],
+			"is_giant": false, "size_scale": 0.75}, true)
+	scene._spawn_all_tokens()
+	scene._update_player_visibility()
+	scene._sync_display()
+	scene._camera.zoom = Vector2.ONE * scene._close_zoom()
+	for index in CHASSIS.size():
+		var ally: Vector2i = scene.player_units[index].position
+		var enemy: Vector2i = scene.enemy_units[index].position
+		scene._camera.position = field.cell_to_world(ally).lerp(field.cell_to_world(enemy), .5)
+		scene._camera.force_update_scroll()
+		await create_timer(.25).timeout
+		for team in ["p", "e"]:
+			var key := "%s%d" % [team, index]
+			var model: Node3D = field._actor_models[key].model
+			assert(model.get_meta("catalogue_model_key") == "individual/" + CHASSIS[index][int(team == "e")])
+			assert(model.visible and not scene._unit_tokens[key].model_body_visible)
+		await RenderingServer.frame_post_draw
+		assert(root.get_texture().get_image().save_png(output.path_join("pair-%d.png" % index)) == OK)
+	print("NATIVE_ALLIED_CHASSIS_CAPTURE_PASS")
+	quit()
