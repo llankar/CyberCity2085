@@ -2931,3 +2931,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-BONE-ATTACHMENT-MUZZLE — Origine lue sur la pose de tir échantillonnée. Cas Gasmask candidat vérifié, modèle actif conservé.
 
 - [ ] GODOT-GASMASK-RIFLE-SEPARATION — Fusil séparé testé sous Blender. Reprise des poids de la main et retrait du fragment résiduel encore ouverts.
+- [x] GODOT-MUTANT-HIVE-PSI — Hive Scarred intégré à la rotation PSI et chargé en combat natif sur Convoy Crossing.

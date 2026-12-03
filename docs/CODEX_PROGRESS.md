@@ -5937,3 +5937,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le contrôle de connexité confirme que la région du canon appartient au même composant soudé que le corps. Une découpe contrôlée retire le canon fusionné et conserve la silhouette principale. Un fragment reste près de la poignée.
 - Un fusil séparé issu de la bibliothèque locale a été monté sur la main droite avec une pose de tir relevée. Le rendu Blender 4.5.17 montre que l’arme se détache encore de la main visible pendant Shoot : la position de l’os et la peau de la main divergent. Le candidat est rejeté et le GLB actif est conservé.
 - Sources expérimentales, GLB et contrôle Blender : E:/CyberCity2085-3d-lab/outputs/gasmask-rifle-review/standalone. La suite nécessite une correction des poids de la main et du bras. Mettre cet essai de côté et traiter un autre rôle de faction avant de reprendre ce modèle.
+
+### DONE — Hive Scarred dans les rencontres mutantes
+
+- Le générateur fait tourner Acid Psychic et Hive Scarred dans le rôle PSI. Le test headless couvre les deux modèles et confirme que les données du combat restent identiques après retrait de l’identifiant visuel.
+- Godot 4.6.3 sur Convoy Crossing, contrat native_psi_mutant_hive_3 : chargement du GLB Hive Scarred par son identifiant, animation PsiCast, tir du sniper et retour au tour joueur. La capture Full HD montre un lien PSI lisible, avec des silhouettes rapprochées dans ce scénario. Godot signale aussi une erreur de calibration manette indépendante du scénario.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/hive-scarred-encounter. Fichiers : encounter_generator.gd, mutant_humanoid_art_regression.gd et mixed_native_enemy_phase.gd. Suite : examiner les rôles raiders et les variantes dont l’équipement correspond à leurs actions.

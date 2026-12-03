@@ -17,7 +17,7 @@ func _initialize() -> void:
 		"elite": ["enemy_mutant_10_bone_blade", "enemy_mutant_12_plague_monk", "enemy_mutant_18_blind_sonar"],
 		"commander": ["enemy_mutant_15_horned_warlord"],
 		"sniper": ["enemy_mutant_16_gasmask_scavenger"],
-		"psi": ["enemy_mutant_03_acid_psychic"],
+		"psi": ["enemy_mutant_03_acid_psychic", "enemy_mutant_19_hive_scarred"],
 	}
 	var seen := {}
 	var passed := true

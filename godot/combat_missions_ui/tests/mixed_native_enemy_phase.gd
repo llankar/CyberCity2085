@@ -11,17 +11,18 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() in [2, 3, 4, 5], "Expected catalogue, evidence directory, optional defender ID, enemy PSI ID and faction")
+	assert(args.size() >= 2 and args.size() <= 6, "Expected catalogue, evidence directory, optional defender ID, enemy PSI ID, faction and mission ID")
 	var catalogue := args[0]
 	var output := args[1]
 	var defender_id := args[2] if args.size() >= 3 else ""
 	var actors := ACTORS.duplicate()
 	if args.size() >= 4:
 		actors["psi"] = args[3]
-	var generated := args.size() == 5
+	var generated := args.size() >= 5
 	var mission := {"title": "Mixed enemy phase", "starting_enemy_count": 3, "risk_level": 3}
 	if generated:
-		mission.merge({"id": "native_psi_%s" % args[4], "enemy_theme": args[4],
+		var mission_id := args[5] if args.size() == 6 else "native_psi_%s" % args[4]
+		mission.merge({"id": mission_id, "enemy_theme": args[4],
 			"risk_level": 7, "starting_enemy_count": 6}, true)
 	root.size = Vector2i(1920, 1080)
 	const MAP := "wasteland_outdoor_11_convoy_crossing"
