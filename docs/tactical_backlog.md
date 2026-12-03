@@ -2811,3 +2811,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — End Turn réutilise la visibilité existante avant les déplacements ennemis. Gain CPU mesuré sur Factory Floor, pics d’animation encore ouverts.
 
 - DONE — Mesures isolées avec douze ennemis, comportement tactique conservé. Pas de gain robuste démontré en suspendant les animations.
+
+- DONE — Ballast des six voies de Metro Interchange texturé à partir de la carte originale. Géométrie conservée et intégration portable vérifiée.

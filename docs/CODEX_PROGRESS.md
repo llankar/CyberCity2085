@@ -5524,3 +5524,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Godot 4.6.3, Compatibility, Convoy Crossing, 1080p avec viewport 3D de 5120 × 3584 : sept séries réussies, trois phases par série. Douze ennemis, le drone allié et le VTOL. Les PV du drone suivent 1938, 1876 puis 1834 dans chaque série.
 - P95 par phase : 16,94–19,06 ms sur les quatre références, 16,06–17,60 ms sans maillages d’acteurs, 16,51–18,01 ms sans animation et 18,10–19,63 ms sans occultation des accessoires 2D. Le recouvrement ne démontre pas de gain robuste sur l’animation seule, et les mesures n’incluent pas un profil GPU. Journaux : E:/CyberCity2085-3d-lab/outputs/dense-native-performance.
 - Suite : poursuivre la revue visuelle au zoom tactique sur une carte intérieure et une carte de transport avec les modèles actifs.
+
+### DONE — Revue de l’escouade en intérieur et ballast de Metro Interchange
+
+- Godot 4.6.3, Compatibility, Full HD : six modèles exacts et sélection par profondeur vérifiés sur Server Room et Metro Interchange. Les captures au zoom initial et maximal montrent des silhouettes distinctes, mais certaines se recouvrent dans les groupes. Les mesures de rendu au repos ne couvrent pas les échanges de tirs.
+- Les six lits de rails de Metro Interchange présentaient des bandes grises uniformes. Le script projette la carte d’origine sur leurs maillages par les UV. Comparaison relue en salle : la bande récupère les valeurs et reflets du décor. Le GLB actif est promu avec copie de l’original. Validation : mêmes nœuds, positions, indices et géométrie, sélection portable par empreinte vérifiée, deux tests pytest réussis. L’image embarquée ajoute environ 4,1 Mo.
+- Captures, comparaison et journaux : E:/CyberCity2085-3d-lab/outputs/current-squad-interior-transit. Suite : comparer les surfaces des autres cartes de transport et traiter les chevauchements visuels les plus gênants.
