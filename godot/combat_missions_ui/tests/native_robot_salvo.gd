@@ -92,20 +92,36 @@ func run() -> void:
 		scene._camera.force_update_scroll()
 	var hp_before: Array = enemies.map(func(unit: Dictionary): return unit.hp)
 	var ap_before: int = scene.player_units[0].ap
-	scene.selected_action = "Missile Salvo"
+	scene._on_action_pressed("Missile Salvo")
 	scene._visual_unit_hovered(0, true)
+	var preview_loss := 0
+	for unit in enemies:
+		var offset: Vector2i = unit.position - target
+		preview_loss += mini(unit.hp, scene._action_damage("Missile Salvo") - absi(offset.x) - absi(offset.y))
+	scene._visual_cell_hovered(target)
+	assert(board.blast_visible_targets.size() == enemies.size())
+	assert(board.blast_preview_label == "%d AP  /  3 VISIBLE  /  −%d HP" % [scene._action_ap_cost("Missile Salvo"), preview_loss])
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(output.path_join("salvo-preview.png")) == OK)
+	scene._visual_cell_hovered(Vector2i(-1, -1))
+	assert(board.blast_preview_label.is_empty())
+	scene._visual_cell_hovered(target)
 	scene._apply_missile_salvo(target)
+	assert(board.blast_preview_label.is_empty())
 	assert(not scene.battle_ended and (scene.turn_side == "ended") == final)
 	assert(scene._visual_fx.effects.any(func(effect: Dictionary): return effect.kind == "salvo_rocket") == not reduced_motion)
 	assert(scene._visual_fx.effects.any(func(effect: Dictionary):
 		return effect.kind == "explosion" and (effect.age < 0) == not reduced_motion))
+	var actual_hp_loss := 0
 	for index in enemies.size():
 		assert(enemies[index].hp < hp_before[index])
+		actual_hp_loss += int(hp_before[index]) - int(enemies[index].hp)
 		var token = scene._unit_tokens["e%d" % index]
 		assert(not is_instance_valid(token._feedback_label))
 		assert(token._pending_hits == (1 if reduced_motion else 0))
 		assert(token.displayed_hp() == (enemies[index].hp if reduced_motion else hp_before[index]))
 		assert(not token._death and token.visible)
+	assert(actual_hp_loss == preview_loss)
 	if not final:
 		assert(scene._hud._displayed_target_hp() == (enemies[0].hp if reduced_motion else hp_before[0]))
 	var flight_time := 0.0

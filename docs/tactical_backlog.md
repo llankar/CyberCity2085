@@ -2843,3 +2843,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Defend expose ses effets et sa durée. Résolution du tir et expiration de la garde vérifiées sur Civic Center.
 
 - DONE — Suppression visible sur les portraits non sélectionnés. Durée et budget de déplacement vérifiés sur Civic Center.
+- [x] GODOT-AOE-PREVIEW-DAMAGE — Aperçu du coût et des PV retirés aux ennemis visibles sur une case valide, vérifié en combat natif et sous brouillard.

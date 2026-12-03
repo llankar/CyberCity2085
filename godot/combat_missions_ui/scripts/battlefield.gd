@@ -34,6 +34,8 @@ var attack_range_cells: Array[Vector2i] = []
 var path_cells        : Array[Vector2i] = []
 var blast_preview_cells: Array[Vector2i] = []
 var blast_visible_targets: Array[Vector2i] = []
+var blast_preview_center := Vector2i(-1, -1)
+var blast_preview_label := ""
 var hovered_cell      : Vector2i = Vector2i(-1, -1)
 var selected_cell     : Vector2i = Vector2i(-1, -1)
 
@@ -171,8 +173,7 @@ func _move_highlight_corners(cell: Vector2i) -> PackedVector2Array:
 # ── Range / path highlighting ─────────────────────────────────────────────────
 
 func show_move_range(cells: Array[Vector2i], anchor_cell: Vector2i = Vector2i(-1, -1)) -> void:
-	blast_preview_cells.clear()
-	blast_visible_targets.clear()
+	_clear_blast_preview()
 	move_range_cells   = cells
 	move_range_anchor  = anchor_cell
 	attack_range_cells = []
@@ -180,8 +181,7 @@ func show_move_range(cells: Array[Vector2i], anchor_cell: Vector2i = Vector2i(-1
 	queue_redraw()
 
 func show_attack_range(cells: Array[Vector2i]) -> void:
-	blast_preview_cells.clear()
-	blast_visible_targets.clear()
+	_clear_blast_preview()
 	attack_range_cells = cells
 	move_range_cells   = []
 	move_range_anchor  = Vector2i(-1, -1)
@@ -193,8 +193,7 @@ func show_path(cells: Array[Vector2i]) -> void:
 	queue_redraw()
 
 func clear_highlights() -> void:
-	blast_preview_cells.clear()
-	blast_visible_targets.clear()
+	_clear_blast_preview()
 	move_range_cells   = []
 	move_range_anchor  = Vector2i(-1, -1)
 	attack_range_cells = []
@@ -202,9 +201,16 @@ func clear_highlights() -> void:
 	selected_cell      = Vector2i(-1, -1)
 	queue_redraw()
 
-func show_blast_preview(center: Vector2i, radius: int, visible_targets: Array[Vector2i] = []) -> void:
+func _clear_blast_preview() -> void:
 	blast_preview_cells.clear()
 	blast_visible_targets.clear()
+	blast_preview_center = Vector2i(-1, -1)
+	blast_preview_label = ""
+
+func show_blast_preview(center: Vector2i, radius: int, visible_targets: Array[Vector2i] = [], label: String = "") -> void:
+	_clear_blast_preview()
+	blast_preview_center = center
+	blast_preview_label = label
 	for dx in range(-radius, radius + 1):
 		var span := radius - absi(dx)
 		for dy in range(-span, span + 1):

@@ -1683,6 +1683,11 @@ func _apply_medical_utility(action_name: String) -> void:
 	if int(active.get("ap", 0)) == 0:
 		_auto_advance_unit()
 
+func _blast_damage(base_damage: int, radius: int, center: Vector2i, target: Vector2i) -> int:
+	var offset := target - center
+	var distance := absi(offset.x) + absi(offset.y)
+	return maxi(1, base_damage - distance) if distance <= radius else 0
+
 func _apply_missile_salvo(center_cell: Vector2i) -> void:
 	var active := _current_active_player()
 	if active.is_empty(): return
@@ -1724,11 +1729,9 @@ func _apply_missile_salvo(center_cell: Vector2i) -> void:
 	for j in range(enemy_units.size()):
 		var eu := enemy_units[j] as Dictionary
 		if int(eu.get("hp", 0)) <= 0: continue
-		var epos := _cell_position(eu)
-		var dist := absi(epos.x - center_cell.x) + absi(epos.y - center_cell.y)
-		if dist > aoe_radius: continue
+		var dmg := _blast_damage(base_dmg, aoe_radius, center_cell, _cell_position(eu))
+		if dmg == 0: continue
 		var visible := _is_enemy_visible_to_player(j)
-		var dmg := maxi(1, base_dmg - dist)
 		var hp_before := int(eu.get("hp", 0))
 		_apply_hp_damage(eu, dmg, active)
 		enemy_units[j] = eu
@@ -3616,12 +3619,22 @@ func _visual_cell_hovered(cell: Vector2i) -> void:
 			return
 		var offset := cell - _cell_position(active)
 		var in_range := absi(offset.x) + absi(offset.y) <= _action_range(selected_action)
-		if in_range and _player_visible_cells.has(cell) and int(active.get("ap", 0)) >= _action_ap_cost(selected_action):
+		var cost := _action_ap_cost(selected_action)
+		if in_range and _player_visible_cells.has(cell) and int(active.get("ap", 0)) >= cost:
 			var visible_targets: Array[Vector2i] = []
-			for enemy in _visible_enemy_units_for_hud():
-				visible_targets.append(_cell_position(enemy))
 			var radius := int(_ACTION_DEFS[selected_action].get("aoe_radius", 2))
-			_battlefield.show_blast_preview(cell, radius, visible_targets)
+			var base_damage := _action_damage(selected_action)
+			var visible_hp_loss := 0
+			for enemy in _visible_enemy_units_for_hud():
+				if int(enemy.hp) <= 0:
+					continue
+				var target := _cell_position(enemy)
+				var damage := _blast_damage(base_damage, radius, cell, target)
+				if damage > 0:
+					visible_targets.append(target)
+					visible_hp_loss += mini(damage, int(enemy.hp))
+			var label := "%d AP  /  %d VISIBLE  /  −%d HP" % [cost, visible_targets.size(), visible_hp_loss]
+			_battlefield.show_blast_preview(cell, radius, visible_targets, label)
 		else:
 			_battlefield.show_blast_preview(Vector2i(-1, -1), 0)
 		return

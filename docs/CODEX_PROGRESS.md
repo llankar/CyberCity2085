@@ -5620,3 +5620,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le portrait d’un agent sous suppression affiche un badge même lorsqu’un autre agent est actif. Si un verrouillage de précision s’ajoute, les deux indications ont chacune leur emplacement. L’infobulle de déplacement précise la durée du malus.
 - Godot 4.6.3, Compatibility, Full HD : NATIVE_SUPPRESSION_CHOICE_PASS sur Civic Center. Un lourd lié à son commandant supprime Oracle. Oracle garde ses 4 PA mais sa capacité de déplacement tombe à deux cases, jusqu’à la fin du tour. La capture montre le badge sur Oracle lorsque Rook est sélectionné.
 - GODOT_FOG_OF_WAR_CHECKS_PASSED après actualisation d’une attente devenue obsolète pour le libellé de couverture et rétablissement du texte de repli de Psi Focus avant initialisation. Preuves : E:/CyberCity2085-3d-lab/outputs/civic-suppression. Suite : comparer la suppression et le contrôle de zone sur une carte plus ouverte.
+
+### DONE — Prévisualisation des attaques de zone
+
+- Le survol d’une zone valide affiche le coût en PA, le nombre d’ennemis visibles touchés et la perte totale de PV prévue pour eux. Le calcul de distance et de dégâts est partagé avec la résolution, et la prévision est plafonnée aux PV restants des cibles. Les ennemis masqués ou déjà neutralisés ne sont pas comptés.
+- Convoy Crossing, Godot 4.6.3 Compatibility, 1920 × 1080 : Missile Salvo annonce 2 PA, 3 cibles visibles et 19 PV retirés, dont une cible à 1 PV. La résolution confirme le total, et l’aperçu disparaît en quittant la case et après le tir. Régressions brouillard de guerre et équilibre des armes réussies. Le journal natif contient un avertissement SDL de calibration de manette.
+- Capture et journaux : E:/CyberCity2085-3d-lab/outputs/native-salvo-preview. Suite : comparer l’utilisation de Missile Salvo à un tir direct sous un budget de PA identique.

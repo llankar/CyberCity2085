@@ -129,6 +129,17 @@ func _draw_path_preview() -> void:
 
 func _draw_hover() -> void:
 	_draw_blast_preview()
+	if not blast_preview_label.is_empty():
+		var pixel := _screen_unit()
+		var font_size := maxi(1, roundi(16 * pixel))
+		var width := ThemeDB.fallback_font.get_string_size(blast_preview_label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x + 20 * pixel
+		var anchor := cell_to_world(blast_preview_center) - Vector2(0, iso_th)
+		var badge := Rect2(anchor - Vector2(width * 0.5, 32 * pixel), Vector2(width, 26 * pixel))
+		var amber := Color(1.0, 0.78, 0.38)
+		draw_rect(badge, Color(0.06, 0.035, 0.014, 0.96))
+		draw_rect(badge, amber, false, pixel)
+		draw_string(ThemeDB.fallback_font, badge.position + Vector2(10, 18) * pixel,
+			blast_preview_label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, amber)
 	if hovered_cell.x < 0: return
 	if toxin_markers.has(hovered_cell):
 		var pixel := _screen_unit()

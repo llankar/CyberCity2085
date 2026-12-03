@@ -913,6 +913,9 @@ func run() -> void:
 	mission._visual_cell_hovered(Vector2i(14, 0))
 	assert(Vector2i(16, 0) in board.blast_preview_cells)
 	assert(board.blast_visible_targets == [Vector2i(14, 0)], "Blast highlights reveal only confirmed enemy positions")
+	assert(board.blast_preview_label == "%d AP  /  1 VISIBLE  /  −%d HP" % [
+		mission._action_ap_cost("Missile Salvo"), mission._action_damage("Missile Salvo")],
+		"Visible HP estimate excludes a hidden enemy within the blast")
 	mission.selected_action = "VTOL Heavy Strike"
 	mission.heavy_strike_available = true
 	mission.heavy_strike_used = true
