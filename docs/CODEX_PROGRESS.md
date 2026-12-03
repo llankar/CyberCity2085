@@ -6966,3 +6966,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - `finish_ground_vehicle_surfaces.py` a produit trois variantes en staging. Elles conservent les UV, l’albédo et les animations. Les cartes de rugosité et de métallisation sont dérivées des couleurs de la peinture existante et intégrées aux GLB.
 - Godot charge les deux canaux sur l’APC, le char et le transporteur dans les trois rencontres Civic Center. Les captures et `run.log` sont dans E:/CyberCity2085-3d-lab/outputs/faction-vehicle-pbr. Le comparatif au même angle montre un effet discret sur les reflets. La définition des détails peints reste similaire.
 - TODO : poursuivre le traitement de l’albédo à partir des illustrations ou revoir les zones de peinture manuellement avant promotion. Le catalogue livré conserve ses GLB actuels. Aucun test de campagne.
+
+### IN_PROGRESS — Marquage peint sur le transporteur Raider
+
+- `finish_ground_vehicle_surfaces.py` projette le numéro de parc 07 en coordonnées du modèle puis l’inscrit dans les îlots UV du toit. Le reste de la peinture, le maillage et l’animation des roues sont conservés.
+- Godot charge le candidat en staging sur Civic Center. Les trois rencontres passent. Le comparatif `roof-comparison.jpg` montre le marquage au zoom tactique. Journal `roof-paint.log` et GLB sous E:/CyberCity2085-3d-lab/outputs/faction-vehicle-pbr.
+- TODO : compléter les marquages et le traitement de la peinture du char et de l’APC, puis décider de la promotion dans le catalogue. Le transporteur conserve encore les détails mous de son albédo source en dehors du marquage.

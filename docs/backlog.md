@@ -1245,3 +1245,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Capturer l’occultation et la réapparition d’une façade native pendant le ciblage sur Civic Center.
 
 - [ ] Affiner l’albédo des trois véhicules terrestres après essai des cartes PBR en staging.
+
+- [x] Tester un marquage peint en coordonnées 3D sur le toit du transporteur Raider.
