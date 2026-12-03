@@ -3521,13 +3521,21 @@ func _update_visual_context() -> void:
 	_hud.target_info = target.duplicate()
 	_hud.target_anchor_node = _unit_tokens.get("e%d" % selected_target_index,null)
 	var portrait_key := str(target.get("name", "enemy"))
-	if not _visual_enemy_portraits.has(portrait_key):
-		var theme := str(target.get("enemy_theme", "generic"))
+	var theme := str(target.get("enemy_theme", "generic"))
+	var subtype := str(target.get("enemy_subtype", "grunt"))
+	var visual_key := str(target.get("visual_asset", ""))
+	var cache_key := "%s/%s/%s/%s" % [visual_key, theme, subtype, portrait_key]
+	if not _visual_enemy_portraits.has(cache_key):
+		var portrait: Texture2D
+		if visual_key.is_valid_identifier():
+			portrait = _load_tex("assets/units/%s_512.png" % visual_key)
+			if portrait == null:
+				portrait = _load_tex("assets/units/%s.png" % visual_key)
 		var portrait_path := "assets/ui/portraits/enemy_%s_%02d.png" % [theme,(portrait_key.hash() & 0x7fffffff)%20+1]
-		var portrait := _load_tex(portrait_path)
-		if portrait == null: portrait = _load_tex("assets/ui/portraits/enemy_%s.png" % str(target.get("enemy_subtype","grunt")))
-		_visual_enemy_portraits[portrait_key] = portrait
-	_hud.target_info["portrait"] = _visual_enemy_portraits[portrait_key]
+		if portrait == null: portrait = _load_tex(portrait_path)
+		if portrait == null: portrait = _load_tex("assets/ui/portraits/enemy_%s.png" % subtype)
+		_visual_enemy_portraits[cache_key] = portrait
+	_hud.target_info["portrait"] = _visual_enemy_portraits[cache_key]
 	var cost := _action_ap_cost(selected_action)
 	_hud.target_info["detail"] = "DISTANCE %d  //  RANGE %d  //  %d AP" % [distance, rng, cost]
 	if distance > rng:

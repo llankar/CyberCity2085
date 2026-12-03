@@ -260,6 +260,30 @@ func verify_squad_approach(scene, output: String) -> void:
 	await create_timer(0.12).timeout
 	await RenderingServer.frame_post_draw
 	assert(animation.current_animation == "Shoot")
+	assert_target_anchor(scene, target_index)
+	assert(scene._hud.target_info.portrait == scene._load_tex("assets/units/%s_512.png" % target.visual_asset))
+	assert(root.get_texture().get_image().save_png(output.path_join("approach-shot.png")) == OK)
+	await create_timer(0.50).timeout
+	assert(scene._unit_tokens["e%d" % target_index].displayed_hp() == int(target.hp))
+	var orientation: int = board.environment_quarter_turns
+	var camera_input := InputEventKey.new()
+	camera_input.pressed = true
+	camera_input.keycode = KEY_E
+	scene._gui_input(camera_input)
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	assert(board.environment_quarter_turns == posmod(orientation + 1, 4))
+	assert_target_anchor(scene, target_index)
+	assert(root.get_texture().get_image().save_png(output.path_join("target-rotated.png")) == OK)
+	camera_input.keycode = KEY_Q
+	scene._gui_input(camera_input)
+	await RenderingServer.frame_post_draw
+	assert(board.environment_quarter_turns == orientation)
+	print("NATIVE_SQUAD_APPROACH_SHOT_PASS damage=", hp - int(target.hp))
+
+
+func assert_target_anchor(scene, target_index: int) -> void:
+	var board = scene._battlefield
 	var target_key := "e%d" % target_index
 	var target_token = scene._unit_tokens[target_key]
 	var target_model: Node3D = board._actor_models[target_key].model
@@ -269,10 +293,6 @@ func verify_squad_approach(scene, output: String) -> void:
 	var expected: Vector2 = scene._hud.get_global_transform_with_canvas().affine_inverse() * screen
 	assert(scene._hud.target_anchor_node == target_token and target_token.native_target_local.is_finite())
 	assert(scene._hud._target_anchor.distance_to(expected) < 1.0)
-	assert(root.get_texture().get_image().save_png(output.path_join("approach-shot.png")) == OK)
-	await create_timer(0.50).timeout
-	assert(scene._unit_tokens["e%d" % target_index].displayed_hp() == int(target.hp))
-	print("NATIVE_SQUAD_APPROACH_SHOT_PASS damage=", hp - int(target.hp))
 
 
 func verify_enemy_variant(scene, origin: Vector2i, output: String, scenario: String) -> bool:

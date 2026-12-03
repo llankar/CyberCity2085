@@ -2821,3 +2821,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Combat 3D intérieur à cinq alliés et neuf ennemis, déplacement et tir testés. Temps de trame et lisibilité des unités groupées encore à améliorer.
 
 - DONE — Le repère de la fiche de cible suit le modèle natif dans un groupe dense. Projection et résolution du tir vérifiées sur Factory Floor.
+
+- DONE — Illustration exacte de la cible lorsqu’elle existe et repère stable après rotation de la caméra en combat dense.

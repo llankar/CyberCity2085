@@ -5554,3 +5554,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - La fiche de cible en combat natif pointe sur la projection du centre du modèle. Un anneau rouge cerclé de sombre reste lisible sur les armures et dans un groupe serré. Le HUD 2D conserve son ancrage existant.
 - Godot 4.6.3, Compatibility, Full HD : le scénario Factory Floor à neuf ennemis vérifie l’écart inférieur à un pixel entre l’ancre HUD et la projection, puis les dégâts et trois phases adverses. WEAPON_BALANCE_CHECKS_PASSED en mode headless.
 - La comparaison montre le lien sur le robot choisi au milieu du groupe. Les silhouettes restent partiellement superposées. Preuves : E:/CyberCity2085-3d-lab/outputs/factory-native-target. Suite : évaluer la sélection après rotation et lors d’un déplacement de caméra dans un groupe dense.
+
+### DONE — Identification de la cible après rotation
+
+- La fiche de cible utilise l’illustration de l’identifiant visuel exact, en 512 px si disponible, avec les portraits de faction et de classe en repli. La clé de cache inclut l’identifiant visuel pour différencier deux ennemis de même nom.
+- Godot 4.6.3, Compatibility, Full HD : le scénario Factory Floor à neuf ennemis vérifie la texture du Salvage Warbot, la même cible après un quart de tour et une ancre à moins d’un pixel de la projection. Le retour caméra et les trois phases adverses réussissent. Capture et journal : E:/CyberCity2085-3d-lab/outputs/factory-target-rotation.
+- La fiche conserve le nom tactique de l’ennemi. Certaines silhouettes restent superposées au zoom initial. Suite : comparer la lisibilité et la cadence sur une mission à plus longue distance.
