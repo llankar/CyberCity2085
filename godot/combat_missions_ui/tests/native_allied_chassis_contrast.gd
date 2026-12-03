@@ -1,4 +1,4 @@
-﻿extends SceneTree
+extends SceneTree
 
 const CHASSIS := [
 	["robot_k9_breacher", "enemy_giant_robot_02_quadruped_siege"],
@@ -54,9 +54,14 @@ func run() -> void:
 	for index in CHASSIS.size():
 		var ally: Vector2i = scene.player_units[index].position
 		var enemy: Vector2i = scene.enemy_units[index].position
-		scene._camera.position = field.cell_to_world(ally).lerp(field.cell_to_world(enemy), .5)
+		scene._camera.position = field.cell_to_world(ally).lerp(field.cell_to_world(enemy), .5) - Vector2(0, 85)
 		scene._camera.force_update_scroll()
 		await create_timer(.25).timeout
+		for team in ["p", "e"]:
+			var other_key := "%s%d" % [team, 1 - index]
+			scene._unit_tokens[other_key].hide()
+			scene._unit_tokens["%s%d" % [team, index]].show()
+		field.sync_environment_actors(scene._unit_tokens, "")
 		for team in ["p", "e"]:
 			var key := "%s%d" % [team, index]
 			var model: Node3D = field._actor_models[key].model

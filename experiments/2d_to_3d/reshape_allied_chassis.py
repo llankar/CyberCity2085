@@ -1,0 +1,58 @@
+﻿"""Form a broader K-9 hull and a lower Titan turret without moving their weapon anchors."""
+import argparse
+from pathlib import Path
+
+import numpy as np
+
+from glb_document import Glb
+
+
+def smooth_between(values, start, end):
+    t = np.clip((values - start) / (end - start), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def reshape(actor, chassis):
+    attributes = actor.doc["meshes"][0]["primitives"][0]["attributes"]
+    position = np.frombuffer(actor.values(attributes["POSITION"]), "<f4").reshape(-1, 3).copy()
+    normal = np.frombuffer(actor.values(attributes["NORMAL"]), "<f4").reshape(-1, 3).copy()
+    skin_joints = actor.doc["skins"][0]["joints"]
+    joint_names = [actor.doc["nodes"][index]["name"] for index in skin_joints]
+    joint_index = attributes["JOINTS_0"]
+    joint_type = actor.doc["accessors"][joint_index]["componentType"]
+    joints = np.frombuffer(actor.values(joint_index), {5121: "u1", 5123: "<u2"}[joint_type]).reshape(-1, 4)
+    weights = np.frombuffer(actor.values(attributes["WEIGHTS_0"]), "<f4").reshape(-1, 4)
+    x, y, z = position.T
+    scale = np.ones_like(position)
+    if chassis == "k9":
+        hull = np.sum(weights * (joints == joint_names.index("Hull")), axis=1)
+        # Clear the legs and leave the rotating gun cradle at its original width.
+        skirt = hull * smooth_between(y, .82, 1.27) * (1 - smooth_between(np.abs(z), 1.10, 1.70))
+        scale[:, 0] += .28 * skirt
+    else:
+        head = np.sum(weights * (joints == joint_names.index("head")), axis=1)
+        chest = np.sum(weights * (joints == joint_names.index("chest")), axis=1)
+        cap = head * smooth_between(y, 1.94, 2.40)
+        plate = chest * smooth_between(y, 1.40, 1.82) * (1 - smooth_between(z, -.34, -.08))
+        y -= .24 * cap
+        scale[:, 0] += .26 * plate + .16 * cap
+        scale[:, 1] -= .20 * cap
+    x *= scale[:, 0]
+    normal /= scale
+    normal /= np.maximum(np.linalg.norm(normal, axis=1, keepdims=True), 1e-8)
+    for name, data in (("POSITION", position), ("NORMAL", normal)):
+        index = actor.add_floats(data.ravel(), len(data), "VEC3")
+        attributes[name] = index
+        if name == "POSITION":
+            actor.doc["accessors"][index].update(min=data.min(0).tolist(), max=data.max(0).tolist())
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("chassis", choices=("k9", "titan"))
+    parser.add_argument("source", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    actor = Glb(args.source)
+    reshape(actor, args.chassis)
+    actor.save(args.output)

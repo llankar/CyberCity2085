@@ -6373,3 +6373,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - K-9 reçoit des panneaux bleu cyan, Titan une livrée ambre. La finition conserve les joints sombres et les marques d’usure. Les deux GLB actifs sont promus sur E:. Le maillage, les squelettes et les clips d’action sont identiques aux versions précédentes.
 - native_allied_chassis_contrast.gd passe avant et après sur Convoy Crossing. La comparaison Full HD réunit les deux alliés et leurs deux châssis donneurs ennemis. Les deux tests de salve longue passent sur les exports promus, avec 350 ms de vol vers trois cibles.
 - Fichiers : finish_playable_heavy_armor.py et native_allied_chassis_contrast.gd. Preuves et sauvegardes : E:/CyberCity2085-3d-lab/outputs/allied-chassis-iff. TODO : différencier les géométries partagées lorsqu’une variation de livrée seule ne suffit pas, et vérifier le package final.
+
+### DONE — Géométrie propre aux robots alliés K-9 et Titan
+
+- reshape_allied_chassis.py élargit la caisse du K-9 et abaisse le capot de tête du Titan tout en élargissant son blindage supérieur. Les deux exports actifs sont désormais géométriquement distincts de leurs donneurs. Les appuis au sol, les points de tir, les textures, le rig et les clips sont préservés.
+- Comparaison avant/après des deux paires sur Convoy Crossing. La modification du profil est visible mais modeste à côté de la couleur. Le scénario de capture isole chaque paire pour éviter la superposition des robots.
+- Quatre chargements natifs vérifiés avant/après et les deux salves longues passent sur les exports promus. Journaux, captures et originaux sur E:/CyberCity2085-3d-lab/outputs/allied-chassis-shape.
+- TODO : poursuivre la différenciation des unités humaines et adversaires qui partagent une géométrie, puis vérifier le package final.

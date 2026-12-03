@@ -1101,3 +1101,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Armures PSI Corpo 37 et Clan Samurai : marche, déclenchement différé de PsiCast et lecture des PV vérifiés sur Convoy Crossing.
 
 - [x] Identifier les robots alliés K-9 et Titan par des livrées distinctes des châssis donneurs ennemis. Les géométries restent partagées.
+
+- [x] Donner aux robots alliés K-9 et Titan une caisse et un capot distincts des profils ennemis correspondants.
