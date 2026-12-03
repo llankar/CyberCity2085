@@ -1217,3 +1217,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - [x] Confirmer les arbitrages PSI, couverture et suppression sur Civic Center dans le portable actuel.
 - [x] Comparer tir, PSI et soutien dans trois intérieurs avec des murs opaques et un flanc accessible.
+
+- [x] Mesurer 12 phases sur quatre rencontres natives du portable 652b9380 sans capture pendant la mesure.
+- [ ] Vérifier la reproductibilité du pic de la première phase Novatek.

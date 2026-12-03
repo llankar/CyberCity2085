@@ -6882,3 +6882,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les relevés des intérieurs essayés distinguent murs opaques et marges non jouables. Le scénario dédié utilise leurs cellules et cherche un trajet de 1 à 2 PA qui rouvre une ligne de vue, sans modifier la géométrie.
 - Maintenance Depot, Server Room et Subway Platform passent avec le Godot du portable 652b9380. Derrière le mur, Rifle Burst et Mind Spike ne dépensent aucun PA. Psi Focus ramène 20 stress à 0 pour 1 PA. Le déplacement coûte respectivement 1, 1 et 2 PA, puis Mind Spike devient disponible et coûte 1 PA. Le modèle exact d’Oracle est contrôlé.
 - Trois journaux et trois captures sur E:/CyberCity2085-3d-lab/outputs/psi-interior-cover. TODO : regrouper les preuves d’équilibre sans extrapoler aux rencontres non exercées. Aucun changement de règle.
+
+### DONE — Cadence de quatre rencontres sur le portable 652b9380
+
+- Quatre scénarios isolés passent avec le Godot livré, soit 12 phases ennemies sans capture pendant la mesure. Factory Floor dense (5 alliés / 9 hostiles) : 1,27 à 1,39 s. Convoy Crossing Novatek (5 / 6) : 1,15 à 1,37 s. Spécialistes PSI (1 / 4) : 0,95 à 1,06 s. Armures de précision (1 / 2) : 0,79 à 0,90 s.
+- P95 de 3,55 à 8,88 ms en Full HD sur RTX 5070 Ti. L’introduction de la première phase Novatek présente un pic de 43,89 ms, avec distribution CPU de 4,16 ms. Sa cause reste non vérifiée. Le pic ne correspond pas à une création de PNG pendant la phase. Les mesures d’action indiquent 21,73 ms au maximum pour cette phase.
+- Preuves sur E:/CyberCity2085-3d-lab/outputs/portable-652b9380-tactical-pacing. TODO : observer la reproductibilité du pic Novatek et rapprocher les mesures du bilan tactique. Aucun changement de rythme ou de règle dans ce lot.
