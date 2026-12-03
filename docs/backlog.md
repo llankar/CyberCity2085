@@ -1085,3 +1085,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-RIOT-SQUARE-FURNITURE Projeter les assises et texturer les socles de barricade.
 
 - [x] 3D-K9-TITAN-GUARD Ajouter une garde native aux deux robots de combat et vérifier la reprise après impact.
+
+- [x] 3D-K9-TITAN-SALVO Donner un recul de salve distinct aux deux robots et vérifier les variantes de mouvement.

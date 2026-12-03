@@ -6321,3 +6321,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - K-9 oriente sa tourelle en garde et Titan rentre le haut du corps. Les jambes gardent leur pose d’appui. Les deux exports actifs reçoivent CoverStudy. Les maillages, textures, rigs et six clips d’origine sont identiques au niveau des données.
 - Godot 4.6.3 : les douze sélections d’actions passent pour les deux modèles. Sur Convoy Crossing, chaque robot dépense 1 PA pour +3 DEF, joue Hit à l’impact, reprend CoverStudy puis revient à Idle lorsqu’on relâche la garde. Les phases ennemies isolées passent aussi. Le test attend la reprise selon la durée du clip Hit et reconnaît les effets PSI actuels.
 - Fichiers : append_armor_cover.py, mixed_native_enemy_phase.gd et portable_actor_catalogue_regression.gd. Comparaison et sauvegardes des GLB sur E:/CyberCity2085-3d-lab/outputs/k9-titan-guard. TODO : reprendre les autres animations applicables et le package final.
+
+### DONE — Recul de salve pour K-9 et Titan
+
+- Les deux GLB actifs possèdent un clip MissileSalvo. Le recul de la tourelle K-9 et du haut du châssis Titan reprend les mouvements de leurs rigs, avec un retour progressif en 550 ms et des appuis immobiles. Maillages, textures, rigs et sept clips antérieurs préservés.
+- Godot 4.6.3 Full HD : deux salves longues avec trois cibles et 350 ms de vol, puis deux salves en mouvement réduit sur les modèles actifs. Dégâts, coût, ancrage et sélection de clip contrôlés. Les quatorze sélections d’actions passent pour les deux modèles.
+- Fichiers : append_robot_salvo.py, native_robot_salvo.gd et portable_actor_catalogue_regression.gd. Captures et sauvegardes des GLB sur E:/CyberCity2085-3d-lab/outputs/k9-titan-salvo. TODO : reprendre les contrastes des modèles et les preuves du package autonome.

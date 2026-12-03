@@ -11,8 +11,13 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--long-range", "--mixed-lethal", "--final"]),
+	assert(args.size() == 2 or (args.size() >= 3 and args.size() <= 4
+		and args[2] in ["--reduced-motion", "--long-range", "--mixed-lethal", "--final"]),
 		"Expected catalogue, evidence directory and optional scenario")
+	var robot := args[3] if args.size() == 4 else "robot_combat"
+	var robot_names := {"robot_combat": "Combat Robot", "robot_k9_breacher": "K-9 Breacher",
+		"robot_titan_combat": "Titan Combat Robot"}
+	assert(robot_names.has(robot))
 	var reduced_motion := "--reduced-motion" in args
 	var long_range := "--long-range" in args
 	var mixed_lethal := "--mixed-lethal" in args
@@ -31,7 +36,7 @@ func run() -> void:
 			"model_3d": catalogue.path_join("maps_3d/%s.glb" % MAP)},
 		"mission": {"title": "Multi-target impact", "starting_enemy_count": 3, "risk_level": 3,
 			"objective_type": "eliminate"},
-		"support_assets": [{"id": "combat_robot", "name": "Combat Robot", "asset_type": "combat_robot", "hp": 200, "max_hp": 200, "action_points": 4, "visual_asset": "robot_combat"}],
+		"support_assets": [{"id": robot, "name": robot_names[robot], "asset_type": "combat_robot", "hp": 200, "max_hp": 200, "action_points": 4, "visual_asset": robot}],
 	}))
 	file.close()
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
@@ -45,7 +50,7 @@ func run() -> void:
 	var candidate_root := OS.get_environment("CYBERCITY_TEST_SALVO_ROOT")
 	if not candidate_root.is_empty():
 		board._actor_root = candidate_root
-		assert(board._load_actor_scene("individual/robot_combat") != null)
+		assert(board._load_actor_scene("individual/" + robot) != null)
 		board._actor_root = catalogue.path_join("actors_3d")
 	var origin: Vector2i = scene.player_units[0].position
 	var enemies: Array[Dictionary] = []
@@ -169,6 +174,9 @@ func run() -> void:
 				print("SALVO_MUZZLE ", launch)
 	assert(flight_time >= 0.35 if long_range else is_equal_approx(flight_time, 0.0 if reduced_motion else 0.24))
 	var player: AnimationPlayer = launcher.get_meta("animation_player")
+	assert(launcher.get_meta("catalogue_model_key") == "individual/" + robot)
+	if robot != "robot_combat":
+		assert(player.has_animation("MissileSalvo"))
 	var expected_clip := "MissileSalvo" if player.has_animation("MissileSalvo") else "Shoot"
 	if not reduced_motion:
 		await RenderingServer.frame_post_draw
@@ -196,7 +204,7 @@ func run() -> void:
 	await RenderingServer.frame_post_draw
 	if reduced_motion:
 		assert(player.current_animation == expected_clip)
-	assert(board._actor_scenes.get("individual/robot_combat") != null)
+	assert(board._actor_scenes.get("individual/" + robot) != null)
 	var bounds: Array[Rect2] = []
 	for i in enemies.size():
 		var lethal := final or (mixed_lethal and i == 1)

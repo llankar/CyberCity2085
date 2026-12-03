@@ -15,9 +15,11 @@ const SUPPORT_ACTION_CLIPS := {
 	"power_armor_aegis": ARMOR_ACTION_CLIPS,
 	"robot_k9_breacher": {
 		"idle": ["Idle"], "move": ["Walk"], "fire": ["Shoot"], "cover": ["CoverStudy"], "hit": ["Hit"], "death": ["Death"],
+		"missile_salvo": ["MissileSalvo"],
 	},
 	"robot_titan_combat": {
 		"idle": ["Idle"], "move": ["Walk"], "fire": ["Shoot"], "cover": ["CoverStudy"], "hit": ["Hit"], "death": ["Death"],
+		"missile_salvo": ["MissileSalvo"],
 	},
 	"robot_combat": {
 		"idle": ["Idle"], "move": ["Walk"], "fire": ["Shoot"], "missile_salvo": ["MissileSalvo"],
