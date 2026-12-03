@@ -6925,3 +6925,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - `native_enemy_phase_pacing.gd` vérifie le décor natif et les huit maillages individuels de la rencontre. Les corps sprites sont désactivés dans cette scène. Le mur de premier plan reste occulté au départ du tir et à l’impact.
 - Relance isolée réussie. Journal `native-identity.log` et captures `enemy-cutaway-shot.png` et `enemy-cutaway-impact.png` dans E:/CyberCity2085-3d-lab/outputs/medbay-hostile-shot-cutaway. Le pic de la première phase inclut les captures PNG. Aucun test de campagne.
 - TODO : poursuivre la revue artistique et vérifier séparément le lancement concerné si une autre carte est signalée.
+
+### DONE — Correspondance 3D des anciens véhicules de faction
+
+- `visual_battlefield.gd` résout les anciens identifiants APC Corp 37, char Corp Samurai et transporteur Raider avec les modèles individuels correspondant à leur illustration. Les variantes 3D explicites restent prioritaires et les véhicules terrestres sans modèle conservent leur sprite de secours.
+- `battle_tank_recoil_regression.gd` passe avec les GLB du portable 652b9380. Les trois identifiants chargent le maillage attendu et masquent le corps sprite. Le recul du char passe. Preuve sur E:/CyberCity2085-3d-lab/outputs/legacy-ground-native.log.
+- TODO : vérifier un lancement de rencontre avec le rendu embarqué, puis intégrer le correctif au prochain portable. Aucun test de campagne.

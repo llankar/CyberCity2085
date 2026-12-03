@@ -59,6 +59,25 @@ func run() -> void:
 		assert((socket.global_position - muzzle_at_rest).dot(Vector3.BACK) < -0.02)
 	player.advance(1.0)
 	assert(turret.position.is_equal_approx(rest) and hull.transform.is_equal_approx(hull_transform))
+	field.sync_environment_actors({}, "")
+	var legacy_vehicles := {
+		"vehicle_enemy_corp_37": "vehicle_terrestrial_military_03_apc",
+		"vehicle_enemy_corp_samurai": "vehicle_terrestrial_military_01_battle_tank",
+		"vehicle_enemy_raider": "vehicle_terrestrial_civil_07_cargo_hauler",
+	}
+	for legacy_key: String in legacy_vehicles:
+		token.unit_data["vehicle_key"] = legacy_key
+		token.visual_key = legacy_key
+		token.model_body_visible = true
+		field.sync_environment_actors(tokens, "e0")
+		var legacy_actor: Node3D = field._actor_models.get("e0", {}).get("model")
+		if not is_instance_valid(legacy_actor) or token.model_body_visible \
+				or legacy_actor.get_meta("catalogue_model_key") != "individual/" + legacy_vehicles[legacy_key]:
+			push_error("Missing native legacy vehicle for " + legacy_key)
+			quit(1)
+			return
+		print("NATIVE_LEGACY_VEHICLE ", legacy_key, " ", legacy_actor.get_meta("catalogue_model_key"))
+		field.sync_environment_actors({}, "")
 	field.free()
 	token.free()
 	print("BATTLE_TANK_RECOIL_PASS")
