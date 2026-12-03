@@ -6846,3 +6846,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Dossier autonome sur E:/CyberCity2085-builds/cybercity-build-672da4fcb3d7432787f2fdb29e5bf49e/dist/CyberCity2085. Les deux tests de démarrage passent, dont un avec PATH Windows réduit et profil vierge. La sauvegarde d’essai est relue. Les empreintes vérifiées identifient les trois seuls GLB modifiés depuis 0dc962d5.
 - Godot embarqué importe 250/250 modèles individuels, dont 230 animés, et retrouve 291 associations d’actions alliées et 780 ennemies ainsi que les 60 véhicules. Le scénario Full HD sur Convoy Crossing charge les trois véhicules exacts, vérifie la rotation du drone et confirme la sélection native. 127 tests Python ciblés passent.
 - Les index du portable relient les 250 modèles et les 122 cartes à des vues correspondant aux empreintes livrées. Les 122 ressources de carte sont identiques à celles du portable précédent, et leurs cadrages proviennent des essais antérieurs. TODO : poursuivre les points artistiques ouverts et les situations de combat restantes. Aucun test de campagne.
+
+### DONE — Contraste des deux épaves de drones militaires
+
+- La planche des vingt épaves aériennes a signalé deux coques peu distinctes des gravats. Les épaves d’Attack Hover Drone et d’Electronic Warfare Drone reçoivent un métal plus froid. Les marques de brûlure, le maillage, les UV et l’absence de clips sont conservés.
+- Quatre essais avant/après sur Convoy Crossing et Factory Floor passent. Godot vérifie que les deux modèles exacts restent statiques et posés au sol. Les originaux sont conservés et les deux textures promues. 23 tests ciblés passent. Preuves sur E:/CyberCity2085-3d-lab/outputs/aerial-wreck-material-review.
+- TODO : examiner des placements réels d’épaves et inclure les retouches au prochain portable. Les prises présentées utilisent les emplacements du scénario de revue.

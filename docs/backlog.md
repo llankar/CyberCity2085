@@ -1206,3 +1206,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Vérifier les roues et les chenilles des deux véhicules retouchés pendant un virage natif.
 
 - [x] Intégrer le rotor et les deux coques retouchés au portable et vérifier les modèles exacts dans Godot.
+
+- [x] Reprendre le contraste des deux épaves de drones militaires et vérifier leur pose au sol.

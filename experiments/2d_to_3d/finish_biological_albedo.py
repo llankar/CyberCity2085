@@ -19,6 +19,8 @@ PROFILES = {
     "agent_diverse_02_longcoat_gunner": (.73, (.94, 1.05, 1.23)),
     "vehicle_terrestrial_military_09_anti_air_truck": (.66, (.97, 1.12, 1.19)),
     "vehicle_terrestrial_military_07_drone_command_halftrack": (.78, (.92, 1.03, 1.22)),
+    "vehicle_aerial_military_05_attack_hover_drone_crashed": (.83, (.91, 1.03, 1.17)),
+    "vehicle_aerial_military_09_electronic_warfare_drone_crashed": (.77, (.94, 1.05, 1.16)),
 }
 
 
