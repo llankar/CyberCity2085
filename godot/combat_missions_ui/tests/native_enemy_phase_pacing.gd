@@ -379,6 +379,10 @@ func run() -> void:
 		print("NATIVE_ROBOT_WEAPONS_PASS")
 	if full_squad:
 		assert(root.get_texture().get_image().save_png(output.path_join("squad-after-phase.png")) == OK)
+	if dense:
+		if not await check_dense_feedback(scene, output):
+			quit(1)
+			return
 	if composition:
 		if not await finish_composition_encounter(scene, output):
 			quit(1)
@@ -409,6 +413,42 @@ func run() -> void:
 	print("NATIVE_ENEMY_PHASE_PACING_PASS ", map_id, " with ", scene.player_units.size(),
 		" allies and ", enemy_count, " enemies")
 	quit()
+
+
+func check_dense_feedback(scene, output: String) -> bool:
+	await create_timer(1.15).timeout
+	var view := root.get_visible_rect()
+	var bars: Array[Rect2] = []
+	var recipients: Array[Node2D] = []
+	for token in scene._unit_tokens.values():
+		if not token.is_visible_in_tree() or token.unit_id >= 1000 or token.displayed_hp() <= 0:
+			continue
+		var bar: Rect2 = token.get_global_transform_with_canvas() * token._health_bar_rect()
+		if view.encloses(bar):
+			bars.append(bar)
+			if token.is_enemy:
+				recipients.append(token)
+	if recipients.size() < 6:
+		push_error("Dense feedback requires six visible hostile units")
+		return false
+	var labels: Array[Label] = []
+	for token in recipients.slice(0, 6):
+		var unit = token
+		labels.append(unit._create_float_text("-6 / MISS ×2" if labels.size() % 2 == 0 else "-11", Color.SALMON))
+	await RenderingServer.frame_post_draw
+	if root.get_texture().get_image().save_png(output.path_join("dense-feedback.png")) != OK:
+		push_error("Could not save the dense feedback capture")
+		return false
+	var label_bounds: Array[Rect2] = []
+	for label in labels:
+		var bounds := label.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, label.get_combined_minimum_size())
+		if not view.encloses(bounds) or bars.any(func(bar: Rect2): return bar.intersects(bounds)) \
+				or label_bounds.any(func(rect: Rect2): return rect.intersects(bounds)):
+			push_error("Impact text overlaps a bar, another label or the viewport edge: " + label.text)
+			return false
+		label_bounds.append(bounds)
+	print("DENSE_IMPACT_TEXT_PASS ", labels.size(), " labels across ", bars.size(), " visible health bars")
+	return true
 
 
 func compare_composition_action(scene, origin: Vector2i, occupied: Array, support: bool, output: String) -> void:

@@ -160,12 +160,17 @@ func run() -> void:
 	var recipient_bar: Vector2 = recipient.get_global_transform_with_canvas() * recipient._health_bar_rect().get_center()
 	var center: Vector2 = recipient.get_viewport_rect().get_center()
 	recipient.global_position += view_transform.affine_inverse().basis_xform(center - recipient_bar)
-	neighbor.global_position += view_transform.affine_inverse().basis_xform(center - neighbor_bar)
+	neighbor.global_position += view_transform.affine_inverse().basis_xform(center - Vector2(0, 18) - neighbor_bar)
 	var latest: Label = recipient._create_float_text("MISS", Color.WHITE)
 	var latest_bounds := latest.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, latest.get_combined_minimum_size())
 	var adjacent: Label = neighbor._create_float_text("MISS", Color.WHITE)
 	var adjacent_bounds := adjacent.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, adjacent.get_combined_minimum_size())
 	assert(not latest_bounds.intersects(adjacent_bounds), "Adjacent feedback labels must not overlap")
+	var bar_bounds: Rect2 = neighbor.get_global_transform_with_canvas() * neighbor._health_bar_rect()
+	var drift: Vector2 = recipient.get_global_transform_with_canvas().basis_xform(
+		Vector2(0, float(latest.get_meta("feedback_end_y")) - latest.position.y))
+	var latest_path := latest_bounds.merge(Rect2(latest_bounds.position + drift, latest_bounds.size))
+	assert(not latest_path.intersects(bar_bounds), "Impact text must clear the neighboring health bar throughout its rise")
 	neighbor.global_position = neighbor_position
 	recipient.global_position = original_position
 	latest.queue_free()

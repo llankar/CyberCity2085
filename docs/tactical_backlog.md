@@ -2995,4 +2995,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-AERIAL-CONTRAST ? Drone d?attaque et appareil de reconnaissance corrig?s sur deux terrains.
 
 - [x] 3D-PORTABLE-47E4B728 — Contrôles natifs des cartes et modèles, démarrage isolé et scénarios ciblés.
-- [ ] 3D-DENSE-IMPACT-CLARITY — Revoir la lisibilité des impacts et barres sur une escouade dense dans Factory Floor.
+- [x] 3D-DENSE-IMPACT-CLARITY ? Six textes autour de quatorze barres dans Factory Floor et trois impacts au bord de l??cran sur Server Room.

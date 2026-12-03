@@ -42,6 +42,7 @@ static var _atlas_cache: Dictionary = {}
 
 func _ready() -> void:
 	super._ready()
+	add_to_group("combat_health_tokens")
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_art_material = ShaderMaterial.new()
 	_art_material.shader = READABILITY_SHADER
@@ -430,7 +431,7 @@ func _create_float_text(text: String, color: Color) -> Label:
 	var viewport_bounds := get_viewport_rect()
 	var view := viewport_bounds.grow(-6.0 * factor * zoom)
 	var start := Vector2(-extent.x * 0.5, bar.position.y - extent.y - 5.0 * factor)
-	var rise := 30.0 * factor
+	var rise := 18.0 * factor
 	if viewport_bounds.intersects(canvas * bar):
 		var screen_label := canvas * Rect2(start, extent)
 		var adjusted_x := clampf(screen_label.position.x, view.position.x, maxf(view.position.x, view.end.x - screen_label.size.x))
@@ -438,11 +439,11 @@ func _create_float_text(text: String, color: Color) -> Label:
 		if screen_label.position.y < view.position.y:
 			start.y = bar.end.y + 5.0 * factor
 			rise = -rise
-		start = _space_feedback(start, extent, canvas, view)
-		var placed := canvas * Rect2(start, extent)
-		rise = clampf(rise, -maxf(0.0, view.end.y - placed.end.y) / zoom,
-			maxf(0.0, placed.position.y - view.position.y) / zoom)
+		var placement := _space_feedback(start, extent, canvas, view, rise)
+		start = Vector2(placement.x, placement.y)
+		rise = placement.z
 	label.position = start
+	label.set_meta("feedback_end_y", start.y - rise)
 	label.add_to_group("combat_impact_labels")
 	var tween := label.create_tween()
 	tween.tween_property(label,"position:y",start.y-rise,1.1)
@@ -450,7 +451,8 @@ func _create_float_text(text: String, color: Color) -> Label:
 	tween.tween_callback(label.queue_free)
 	return label
 
-func _space_feedback(start: Vector2, extent: Vector2, canvas: Transform2D, view: Rect2) -> Vector2:
+func _space_feedback(start: Vector2, extent: Vector2, canvas: Transform2D, view: Rect2,
+		rise: float) -> Vector3:
 	var bounds := canvas * Rect2(start, extent)
 	var neighbors: Array[Rect2] = []
 	for other: Label in get_tree().get_nodes_in_group("combat_impact_labels"):
@@ -459,16 +461,35 @@ func _space_feedback(start: Vector2, extent: Vector2, canvas: Transform2D, view:
 		if not other.is_visible_in_tree() or other.modulate.a < 0.1:
 			continue
 		var rect := other.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, other.get_combined_minimum_size())
-		neighbors.append(rect.grow(4.0))
-	# Favor horizontal separation so labels remain distinct as both rise.
+		var end_y := float(other.get_meta("feedback_end_y", other.position.y))
+		var remaining := (other.get_parent() as Node2D).get_global_transform_with_canvas().basis_xform(
+			Vector2(0, end_y - other.position.y))
+		neighbors.append(rect.merge(Rect2(rect.position + remaining, rect.size)).grow(4.0))
+	for token in get_tree().get_nodes_in_group("combat_health_tokens"):
+		if token.get_viewport() == get_viewport() and token.is_visible_in_tree() \
+				and token.unit_id < 1000 and token.displayed_hp() > 0:
+			var bar: Rect2 = token.get_global_transform_with_canvas() * token._health_bar_rect()
+			if view.intersects(bar):
+				neighbors.append(bar.grow(4.0))
+	# Reserve the path until the text fades. A stationary label still reads in a tight cluster.
 	var stride := maxf(bounds.size.x, 40.0)
-	for row in [0, -1, 1, -2, 2]:
-		for lane in [0, 1, -1, 2, -2]:
-			var offset := Vector2(lane * stride, row * (bounds.size.y + 8.0))
-			var candidate := Rect2(bounds.position + offset, bounds.size)
-			if view.encloses(candidate) and not neighbors.any(func(rect: Rect2): return rect.intersects(candidate)):
-				return canvas.affine_inverse() * candidate.position
-	return start
+	var inverse := canvas.affine_inverse()
+	const OFFSETS := [0, -1, 1, -2, 2, -3, 3, -4, 4]
+	for radius in range(5):
+		var offsets := OFFSETS.slice(0, radius * 2 + 1)
+		for travel: float in [rise, 0.0]:
+			var drift := canvas.basis_xform(Vector2(0, -travel))
+			for row: int in offsets:
+				for lane: int in offsets:
+					if maxi(absi(row), absi(lane)) != radius:
+						continue
+					var offset := Vector2(lane * stride, row * (bounds.size.y + 8.0))
+					var candidate := Rect2(bounds.position + offset, bounds.size)
+					var path := candidate.merge(Rect2(candidate.position + drift, candidate.size))
+					if view.encloses(path) and not neighbors.any(func(rect: Rect2): return rect.intersects(path)):
+						var local := inverse * candidate.position
+						return Vector3(local.x, local.y, travel)
+	return Vector3(start.x, start.y, 0.0)
 
 func _body_height() -> float:
 	# Terrain scale, independent of HUD size, window resolution and camera zoom.
