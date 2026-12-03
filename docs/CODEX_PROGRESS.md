@@ -5900,3 +5900,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le placement des jauges conserve un espace au bord de la fenêtre. Si une pile remonte trop haut, les jauges suivantes cherchent une place vers le bas et gardent leur trait de rattachement. Les unités hors champ ne font pas ramener leur jauge à l’écran par ce calcul seul.
 - Waterfront Docks, Godot 4.6.3 Compatibility, Full HD : six jauges forcées au même point de projection restent visibles et disjointes à y=4, y=540 et y=1076. Les quatre tirs sur châssis et les contrôles de sélection et déplacement passent après restauration des positions. Ce test cible les bords verticaux de la fenêtre, sans couvrir les panneaux du HUD ou les bords latéraux.
 - Preuve : E:/CyberCity2085-3d-lab/outputs/native-impact-chassis/stacked-edges/native.log. Suite : revenir aux écarts de modèles et d’animations qui restent visibles en combat.
+
+### DONE — Origine du lien PSI chez les lanceurs natifs
+
+- Le lien PSI part du centre projeté du lanceur après son orientation vers la cible. Sans cette mise à jour avant l’émission, le point de départ du Dust Preacher reflétait encore son orientation précédente.
+- Convoy Crossing, Godot 4.6.3 Compatibility, Full HD : Acid Psychic et Dust Preacher chargent chacun leur modèle exact, jouent PsiCast pendant une phase ennemie mixte et émettent le lien depuis le corps orienté. Deux phases terminées et deux cycles Defend réussis sur le même scénario.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/native-faction-psi. Ce contrôle vérifie la présentation de l’action. La sélection des variantes par le générateur selon la mission reste hors de ce scénario.

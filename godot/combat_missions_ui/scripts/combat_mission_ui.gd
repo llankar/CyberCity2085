@@ -3798,6 +3798,11 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 		attacker.play_action("melee", toward)
 		return 0.0
 	attacker.play_action("fire" if kind in VisualFX.BALLISTIC_KINDS else kind,toward)
+	if kind == "psi" and _battlefield.has_method("actor_body_center") and not attacker.model_body_visible:
+		_battlefield.sync_environment_actor(_unit_tokens, attacker_key)
+		var native_origin: Vector2 = _battlefield.actor_body_center(attacker_key)
+		if native_origin.is_finite():
+			a = native_origin
 	if kind == "melee" and visual_mode and not attacker.model_body_visible \
 			and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
 		impact_delay = float(VisualFX.ENEMY_MELEE_CONTACT_TIMES.get(str(attacker.unit_data.get("visual_asset", "")), 0.0))

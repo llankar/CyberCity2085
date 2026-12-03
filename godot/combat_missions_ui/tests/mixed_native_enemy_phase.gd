@@ -11,10 +11,13 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() in [2, 3], "Expected catalogue, evidence directory and optional defender ID")
+	assert(args.size() in [2, 3, 4], "Expected catalogue, evidence directory, optional defender ID and optional enemy PSI ID")
 	var catalogue := args[0]
 	var output := args[1]
-	var defender_id := args[2] if args.size() == 3 else ""
+	var defender_id := args[2] if args.size() >= 3 else ""
+	var actors := ACTORS.duplicate()
+	if args.size() == 4:
+		actors["psi"] = args[3]
 	root.size = Vector2i(1920, 1080)
 	const MAP := "wasteland_outdoor_11_convoy_crossing"
 	var handoff := output.path_join("handoff.json")
@@ -39,14 +42,14 @@ func run() -> void:
 	board._actor_scenes.clear()
 	var origin: Vector2i = scene.player_units[0].position
 	var enemies: Array[Dictionary] = []
-	var roles := ACTORS.keys()
+	var roles := actors.keys()
 	for cell: Vector2i in board.reachable_cells(origin, 6):
 		var distance := absi(cell.x - origin.x) + absi(cell.y - origin.y)
 		if distance < 2 or distance > 4 or not board.has_los(origin, cell, []):
 			continue
 		var role: String = roles[enemies.size()]
 		var unit: Dictionary = scene.enemy_units[0].duplicate(true)
-		unit.merge({"position": cell, "enemy_subtype": role, "enemy_theme": "", "visual_asset": ACTORS[role]}, true)
+		unit.merge({"position": cell, "enemy_subtype": role, "enemy_theme": "", "visual_asset": actors[role]}, true)
 		enemies.append(unit)
 		if enemies.size() == roles.size():
 			break
@@ -59,7 +62,7 @@ func run() -> void:
 	scene._camera.force_update_scroll()
 	board.sync_environment_actors(scene._unit_tokens, "p0")
 	for index in roles.size():
-		assert(board._actor_scenes.get("individual/" + ACTORS[roles[index]]) != null)
+		assert(board._actor_scenes.get("individual/" + actors[roles[index]]) != null)
 	if not defender_id.is_empty():
 		await verify_defend(scene, board, defender_id, output)
 	seed(1)
@@ -72,6 +75,14 @@ func run() -> void:
 			var animation: AnimationPlayer = board._actor_models["e%d" % index].model.get_meta("animation_player")
 			var expected := "PsiCast" if roles[index] == "psi" else "Shoot"
 			if animation.current_animation == expected and not observed.has(roles[index]):
+				if roles[index] == "psi":
+					var origins: Array = scene._visual_fx.effects.filter(func(effect: Dictionary): return effect.kind == "psi")
+					assert(not origins.is_empty())
+					var model: Node3D = board._actor_models["e%d" % index].model
+					var bounds: AABB = model.get_meta("actor_bounds")
+					var body_center: Vector2 = board.to_global(board._environment_point_to_world(
+						model.to_global(bounds.get_center())))
+					assert(origins.back().from.is_equal_approx(body_center))
 				observed[roles[index]] = expected
 				await RenderingServer.frame_post_draw
 				assert(root.get_texture().get_image().save_png(output.path_join(roles[index] + ".png")) == OK)
