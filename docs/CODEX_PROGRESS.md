@@ -6284,3 +6284,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les bancs reprennent l’illustration d’origine sur leurs assises, avec un émail sombre sur les dossiers et les chants. Les socles de barricade utilisent le béton patiné de la place. Géométrie, groupes d’occultation et relevés tactiques conservés.
 - Le GLB actif est intégré sur E:. Vingt-deux tests ciblés passent. Le scénario Godot 4.6.3 Full HD termine deux tours avec déplacement, mêlée et soutien PSI. La planche avant/après rend visibles les assises dans le décor.
 - Fichiers : billboard_avenues.py et test_urban_facades.py. Exports antérieurs et preuves sur E:/CyberCity2085-3d-lab/outputs/riot-square-street-furniture. TODO : examen des prochains terrains et confrontation de l’équilibre avec des engagements à couvert.
+
+### DONE — Contournement du couvert sur Civic Center
+
+- Oracle se déplace de (8, 7) à (9, 9) par trois cases jouables. Le panneau passe de 35 % avec couvert à 50 % sur la même cible. Avec le même tirage, le fusil manque depuis la première position puis inflige 7 dégâts après le déplacement. Le déplacement coûte 3 PA et le tir 1 PA.
+- Godot 4.6.3, Full HD : les vérifications couvert, contournement, garde et suppression passent. Un premier essai utilisait un tableau non typé pour la recherche de chemin, corrigé dans la fixture. Les valeurs d’équilibrage ne changent pas.
+- Fichier : native_enemy_phase_pacing.gd. Preuves sur E:/CyberCity2085-3d-lab/outputs/civic-cover-flank. TODO : comparer les choix à couvert sur d’autres familles et poursuivre la revue artistique.

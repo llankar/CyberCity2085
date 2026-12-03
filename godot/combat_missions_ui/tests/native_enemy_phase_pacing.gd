@@ -344,6 +344,8 @@ func verify_cover_choice(scene, occupied: Array, output: String) -> void:
 	var oracle: Dictionary = scene.player_units[2]
 	var origin: Vector2i = oracle.position
 	var target_cell := origin
+	var flank_cell := origin
+	var flank_cost := 0
 	for firing_cell: Vector2i in board.reachable_cells(origin, 25):
 		if firing_cell != origin and firing_cell in occupied:
 			continue
@@ -351,9 +353,22 @@ func verify_cover_choice(scene, occupied: Array, output: String) -> void:
 			var offset := cell - firing_cell
 			if cell not in occupied and absi(offset.x) + absi(offset.y) >= 2 \
 					and board.has_low_cover_toward(cell, firing_cell) and board.has_los(firing_cell, cell, []):
-				oracle.position = firing_cell
-				target_cell = cell
-				break
+				var blocked: Array[Vector2i] = []
+				blocked.assign(occupied)
+				blocked.append(cell)
+				for flank: Vector2i in board.reachable_cells(firing_cell, 3, blocked):
+					if flank == firing_cell or board.has_low_cover_toward(cell, flank) \
+							or not board.has_los(flank, cell, []):
+						continue
+					var route: Array[Vector2i] = board.find_path(firing_cell, flank, blocked)
+					if route.size() in [2, 3, 4]:
+						oracle.position = firing_cell
+						target_cell = cell
+						flank_cell = flank
+						flank_cost = route.size() - 1
+						break
+				if flank_cost > 0:
+					break
 		if target_cell != origin:
 			break
 	assert(target_cell != origin, "Expected real low cover in the Civic Center survey")
@@ -391,6 +406,27 @@ func verify_cover_choice(scene, occupied: Array, output: String) -> void:
 			assert(oracle.ap == 0 and target.hp == (100 if action == "Rifle Burst" else 93))
 		await create_timer(1.40).timeout
 	print("NATIVE_COVER_CHOICE_PASS actor=", oracle.position, " target=", target_cell)
+	var covered_origin: Vector2i = oracle.position
+	oracle.ap = 4
+	scene._on_action_pressed("Move")
+	scene._on_unit_clicked(2, false)
+	scene._on_cell_clicked(flank_cell, true)
+	assert(oracle.position == flank_cell and oracle.ap == 4 - flank_cost)
+	var deadline := Time.get_ticks_msec() + 2000
+	while scene._unit_tokens.p2.is_moving() and Time.get_ticks_msec() < deadline:
+		await process_frame
+	assert(not scene._unit_tokens.p2.is_moving())
+	scene._on_action_pressed("Rifle Burst")
+	scene._visual_unit_hovered(0, true)
+	await RenderingServer.frame_post_draw
+	assert(scene._hud.target_info.chance_label == "SHOT: 50 %")
+	assert(root.get_texture().get_image().save_png(output.path_join("flanked-target.png")) == OK)
+	seed(roll_seed)
+	scene._on_unit_clicked(0, true)
+	assert(oracle.ap == 3 - flank_cost and target.hp == 86)
+	await create_timer(0.35).timeout
+	print("NATIVE_COVER_FLANK_PASS route=", covered_origin, " -> ", flank_cell, " move_ap=", flank_cost)
+	oracle.position = covered_origin
 	await verify_guard_choice(scene, target, oracle, output)
 
 

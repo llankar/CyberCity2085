@@ -2978,3 +2978,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Tester l’approche de mêlée, son coût en PA et l’animation native dans deux combats mixtes isolés.
 
 - [x] Vérifier le coup de katana après déplacement et libeller la probabilité de mêlée sur la fiche cible.
+
+- [x] Vérifier le contournement d’un couvert relevé en comparant l’aperçu, les PA et les dégâts pour le même tirage sur Civic Center.
