@@ -6736,3 +6736,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les 26 identifiants cybercity_street ont produit une capture native isométrique Full HD après la correction de l’antivirus. Les 26 empreintes GLB correspondent au portable b573d713. Les deux planches ont été examinées pour le cadrage d’ouverture et la lisibilité des unités.
 - Le script Godot de capture groupée est sorti avec le code 0. Preuves sur E:/CyberCity2085-3d-lab/outputs/current-historical-street-review. L’index relie désormais 80 cadrages au portable et sept aux exports promus depuis ce portable.
 - TODO : reprendre les 35 cadrages restants dans les familles cybercity_inner et wasteland_inner. Les panoramas d’ouverture ne couvrent que les surfaces visibles. La revue artistique complète, la finition tactique et le portable final restent ouverts.
+
+### DONE — Cadrages de combat natifs sur les intérieurs historiques
+
+- Godot 4.6.3 a recapturé 15 intérieurs CyberCity et 21 intérieurs Wasteland en Full HD. Les deux lots sont sortis avec le code 0. Tous les GLB rendus correspondent à leur empreinte dans le portable b573d713. Quatre planches examinées sur E:/CyberCity2085-3d-lab/outputs/current-historical-inner-review.
+- Le registre externe couvre désormais les 122 identifiants avec un cadrage natif et une empreinte, dont 115 cadrages du portable et sept des exports promus. Les 36 captures incluent Emergency Medbay, déjà documenté séparément.
+- TODO : inspecter les murs clairs et couronnements de Ruined Clinic et Maintenance Depot sous plusieurs angles, puis reprendre la lisibilité des impacts et intégrer les exports promus au portable final.
