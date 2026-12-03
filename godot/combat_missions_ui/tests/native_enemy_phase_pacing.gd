@@ -20,8 +20,8 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and (ANIMAL_SCENARIOS.has(args[2]) or STARVER_SCENARIOS.has(args[2]) or args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--four-arm-brawler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers", "--corporate-psi", "--corporate-psi-reduced", "--armored-psi-approach", "--armored-snipers", "--novatek"]))
-		or (args.size() == 4 and args[2] in ["--factory-dense", "--cover-choice", "--wall-choice", "--squad", "--first-aid", "--longshot", "--composition-rifle", "--composition-support", "--reaction-lethal"] and args[3].is_valid_identifier()),
+	assert(args.size() == 2 or (args.size() == 3 and (ANIMAL_SCENARIOS.has(args[2]) or STARVER_SCENARIOS.has(args[2]) or args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--four-arm-brawler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers", "--corporate-psi", "--corporate-psi-reduced", "--human-psi", "--armored-psi-approach", "--armored-snipers", "--novatek"]))
+		or (args.size() == 4 and args[2] in ["--factory-dense", "--cover-choice", "--wall-choice", "--squad", "--first-aid", "--longshot", "--composition-rifle", "--composition-support", "--reaction-lethal", "--human-psi"] and args[3].is_valid_identifier()),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args or "--corporate-psi-reduced" in args
 	var catalogue := args[0]
@@ -132,10 +132,13 @@ func run() -> void:
 	var robot_weapons := "--robot-weapons" in args
 	var corporate_snipers := "--corporate-snipers" in args or armored_snipers
 	var armored_psi_approach := "--armored-psi-approach" in args
-	var corporate_psi := "--corporate-psi" in args or "--corporate-psi-reduced" in args or armored_psi_approach
+	var human_psi := "--human-psi" in args
+	var corporate_psi := "--corporate-psi" in args or "--corporate-psi-reduced" in args or armored_psi_approach or human_psi
 	var specialist_role := "psi" if corporate_psi else "sniper"
 	var specialist_themes := ["corp_37_power_armor", "corp_samurai_power_armor"] if armored_snipers else ["corp_37_robot", "corp_samurai_robot"]
-	if armored_psi_approach:
+	if human_psi:
+		specialist_themes = ["corp_37", "corp_samurai"]
+	elif armored_psi_approach:
 		specialist_themes = ["corp_37_power_armor", "corp_samurai_power_armor"]
 	elif corporate_psi:
 		specialist_themes.append_array(["corp_37_power_armor", "corp_samurai_power_armor"])
@@ -417,6 +420,9 @@ func run() -> void:
 			assert(audio_events.count("fire_laser") == 1 and audio_events.count("fire_sniper") == 1, str(audio_events))
 		if corporate_psi:
 			assert(active_casts.size() == specialist_themes.size(), str(active_casts))
+		if human_psi:
+			print("HUMAN_PSI_PHASE ", sample, " casters=", active_casts.keys(),
+				" HP=", phase_hp[0], " -> ", scene.player_units[0].hp)
 		frames.sort()
 		phase_report.append({
 			"phase_ms": (last-start)/1000.0, "dispatch_ms": (dispatch-start)/1000.0,

@@ -1265,3 +1265,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] Produire les PSI humains Corp 37 et Corp Samurai avec leurs propres silhouettes et livrées.
 
 - [x] Intégrer deux PSI humains de faction et vérifier le rendu de leur clip PsiCast.
+
+- [x] Vérifier les PSI humains Corp 37 et Corp Samurai pendant trois phases ennemies sur deux cartes.

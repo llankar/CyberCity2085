@@ -7020,3 +7020,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - `finish_faction_human_psi.py` adapte les silhouettes des commandants humains Corp 37 et Corp Samurai, avec livrées acier bleuté et bordeaux. Les deux exports réutilisent leurs squelettes et animations existantes, auxquelles le geste `PsiCast` a été adapté.
 - Convoy Crossing charge les deux nouveaux maillages exacts à partir de la faction et du sous-type et sélectionne `PsiCast`. Deux captures Full HD et `faction-psi-comparison.jpg` montrent les nouvelles silhouettes. Le contrôle des anciens rosters repasse avec indisponibilité du GLB PSI de faction simulée.
 - Les deux GLB sont promus dans le catalogue actif. `portable_catalogue.py --check` passe avec 122 identifiants de carte, 92 GLB de carte et 256 exports d’acteurs au total. Journaux, comparatif et empreintes sous E:/CyberCity2085-3d-lab/outputs/human-faction-psi. TODO : vérifier les pouvoirs dans des combats isolés et intégrer au portable. Aucun test de campagne.
+
+### DONE — Pouvoirs des PSI humains pendant la phase ennemie
+
+- `native_enemy_phase_pacing.gd` vérifie les deux maillages exacts, leurs clips `PsiCast`, l’arrivée de l’effet au centre du modèle cible et le rattrapage des PV affichés après l’impact.
+- Convoy Crossing et Maintenance Depot passent trois phases chacun sur le catalogue actif. Dans cette fixture, les deux adversaires jouent leur animation à chaque phase et la cible passe de 200 à 196, 192, puis 188 PV. Les quatre phases sans écriture PNG se terminent en 0,935 à 0,943 s, avec un P95 de 2,31 à 3,33 ms sur RTX 5070 Ti. Captures et journaux sous E:/CyberCity2085-3d-lab/outputs/human-faction-psi.
+- TODO : intégrer les modifications au portable final et poursuivre la couverture des autres spécialistes. Aucun test de campagne.
