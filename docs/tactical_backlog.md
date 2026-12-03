@@ -2993,3 +2993,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] 3D-TACTICAL-CATALOGUE-CAPTURES — Index des captures par identifiant pour les 250 GLB individuels actifs.
 - [x] 3D-AERIAL-CONTRAST ? Drone d?attaque et appareil de reconnaissance corrig?s sur deux terrains.
+
+- [x] 3D-PORTABLE-47E4B728 — Contrôles natifs des cartes et modèles, démarrage isolé et scénarios ciblés.
+- [ ] 3D-DENSE-IMPACT-CLARITY — Revoir la lisibilité des impacts et barres sur une escouade dense dans Factory Floor.
