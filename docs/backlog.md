@@ -1189,3 +1189,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - [x] Refaire les 27 cadrages individuels des agents avec les empreintes des modèles livrés.
 - [x] Améliorer le contraste de la tenue de Drone Handler sur le terrain de ferraille et comparer sur sol urbain.
+
+- [x] Retoucher le manteau de Longcoat Gunner et comparer le modèle exact sur gravats et sol urbain.

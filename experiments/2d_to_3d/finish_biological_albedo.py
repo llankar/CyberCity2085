@@ -16,6 +16,7 @@ PROFILES = {
     "vehicle_aerial_military_05_attack_hover_drone": (.67, (.94, 1.04, 1.14)),
     "vehicle_aerial_military_07_armored_recon_flyer": (.69, (.90, 1.05, 1.16)),
     "agent_diverse_19_drone_handler": (.72, (.88, 1.02, 1.24)),
+    "agent_diverse_02_longcoat_gunner": (.73, (.94, 1.05, 1.23)),
 }
 
 
@@ -26,6 +27,15 @@ def olive_fabric_mask(albedo):
     saturation_weight = saturation.point([round(255 * max(0, min(1, (s - 22) / 32)))
                                           for s in range(256)])
     return ImageChops.multiply(hue_weight, saturation_weight)
+
+
+def dark_fabric_mask(albedo):
+    _, saturation, value = albedo.convert("HSV").split()
+    saturation_weight = saturation.point([round(255 * max(0, min(1, (115 - s) / 55)))
+                                          for s in range(256)])
+    value_weight = value.point([round(255 * max(0, min(1, (v - 12) / 20, (125 - v) / 38)))
+                                for v in range(256)])
+    return ImageChops.multiply(saturation_weight, value_weight)
 
 
 def grade_albedo(model, key):
@@ -47,6 +57,8 @@ def grade_albedo(model, key):
     graded = rgba.point(tables + list(range(256)))
     if key == "agent_diverse_19_drone_handler":
         graded = Image.composite(graded, rgba, olive_fabric_mask(rgba))
+    elif key == "agent_diverse_02_longcoat_gunner":
+        graded = Image.composite(graded, rgba, dark_fabric_mask(rgba))
     if graded.getextrema()[3] == (255, 255):
         graded = graded.convert("RGB")
     encoded = BytesIO()

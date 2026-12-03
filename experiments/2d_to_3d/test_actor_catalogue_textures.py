@@ -336,6 +336,7 @@ def test_armored_vehicle_release_keeps_textured_paint_and_articulation(key, meta
     "vehicle_aerial_military_05_attack_hover_drone",
     "vehicle_aerial_military_07_armored_recon_flyer",
     "agent_diverse_19_drone_handler",
+    "agent_diverse_02_longcoat_gunner",
 ])
 def test_tactical_albedo_grade_preserves_mesh_and_motion(key):
     from copy import deepcopy
@@ -365,6 +366,17 @@ def test_drone_handler_grade_preserves_cyan_helmet_and_neutral_details():
     olive, cyan, neutral, red = olive_fabric_mask(atlas).tobytes()
     assert olive > 200
     assert (cyan, neutral, red) == (0, 0, 0)
+
+
+def test_longcoat_grade_preserves_gold_trim_and_deep_shadows():
+    from finish_biological_albedo import dark_fabric_mask
+    from PIL import Image
+
+    atlas = Image.new("RGB", (4, 1))
+    atlas.putdata([(66, 63, 55), (123, 86, 21), (8, 8, 8), (166, 150, 133)])
+    charcoal, gold, shadow, bright = dark_fabric_mask(atlas).tobytes()
+    assert charcoal > 200
+    assert (gold, shadow, bright) == (0, 0, 0)
 
 
 def test_shared_portable_map_files_preserve_source_geometry():

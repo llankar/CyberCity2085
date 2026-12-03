@@ -6790,3 +6790,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le traitement d’albédo éclaircit les tons olive et les refroidit pour détacher les jambes et le torse des gravats. Le casque cyan et les détails neutres ou rouges restent visibles. Le GLB actif conserve le maillage, les UV, le rig et les clips. L’export retouché est promu et sa version précédente est conservée.
 - Quatre essais Godot Full HD passent avec le modèle exact sur Convoy Crossing et Server Room, avant et après. Les deux comparaisons ont été examinées et douze tests ciblés passent. Preuves sur E:/CyberCity2085-3d-lab/outputs/drone-handler-textile.
 - TODO : traiter le bas du manteau de Longcoat Gunner et intégrer la retouche au prochain portable.
+
+### DONE — Contraste du manteau de Longcoat Gunner
+
+- L’albédo éclaircit les tons charbon du manteau et les décale vers le gris bleu. Le passepoil doré et les ombres les plus profondes sont conservés. Le résultat a été retenu après quatre captures natives Full HD avant/après sur Convoy Crossing et Server Room. Le modèle chargé correspond à l’identifiant exact dans les quatre essais.
+- Quatorze tests passent. Le modèle promu conserve maillage, UV, rig et clips. L’original, les empreintes, les journaux et la comparaison sont sur E:/CyberCity2085-3d-lab/outputs/longcoat-gunner-textile.
+- TODO : regrouper les textures des deux agents dans le prochain portable. Comparer les retouches en mouvement au zoom normal.
