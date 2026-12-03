@@ -1325,3 +1325,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Traiter en lot les façades de Riot Square, Civic Plaza 10/11 et Billboard Avenue 15/16 et vérifier leur sélection portable.
 
 - [x] Intégrer la finition des façades béton de Civic Plaza 05 et Billboard Avenue original.
+
+- [x] Rapprocher les preuves visuelles et les empreintes des 122 cartes et 256 modèles du catalogue actif. La finition artistique reste à traiter.
