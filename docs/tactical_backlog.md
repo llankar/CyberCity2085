@@ -2782,3 +2782,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Mort synchronisée au contact du Servo Punch, avec un ennemi restant puis à la dernière élimination.
 
 - DONE — Missile Salvo conserve le vol lors des éliminations. Impacts et fin de mission synchronisés sur Convoy Crossing.
+
+- DONE — Missile Salvo part du lanceur animé du Combat Robot, avec un flash au départ. Vérifié sur Convoy Crossing.

@@ -396,7 +396,7 @@ func weapon_muzzle_position(key: String, tokens: Dictionary, sample_time := 0.22
 	if socket == null and skeleton == null:
 		return Vector2.INF
 	var player := actor.get_meta("animation_player") as AnimationPlayer
-	if player == null or player.assigned_animation != "Shoot":
+	if player == null or player.assigned_animation not in ["Shoot", "MissileSalvo"]:
 		return Vector2.INF
 	var elapsed := player.current_animation_position
 	player.seek(minf(sample_time, player.current_animation_length), true)

@@ -42,6 +42,11 @@ func run() -> void:
 	assert(board.has_environment_model())
 	board._actor_root = catalogue.path_join("actors_3d")
 	board._actor_scenes.clear()
+	var candidate_root := OS.get_environment("CYBERCITY_TEST_SALVO_ROOT")
+	if not candidate_root.is_empty():
+		board._actor_root = candidate_root
+		assert(board._load_actor_scene("individual/robot_combat") != null)
+		board._actor_root = catalogue.path_join("actors_3d")
 	var origin: Vector2i = scene.player_units[0].position
 	var enemies: Array[Dictionary] = []
 	var roles := ACTORS.keys()
@@ -104,14 +109,23 @@ func run() -> void:
 	if not final:
 		assert(scene._hud._displayed_target_hp() == (enemies[0].hp if reduced_motion else hp_before[0]))
 	var flight_time := 0.0
+	var launcher: Node3D = board._actor_models.p0.model
+	var muzzle_socket := launcher.find_child("WeaponMuzzle", true, false) as Node3D
+	if not candidate_root.is_empty():
+		assert(muzzle_socket != null, "Candidate launcher must export the measured muzzle")
 	for effect: Dictionary in scene._visual_fx.effects:
 		if effect.kind == "salvo_rocket":
 			flight_time = effect.life
+			if muzzle_socket != null:
+				var launch: Vector2 = board.weapon_muzzle_position("p0", scene._unit_tokens, 0.0)
+				assert(launch.is_finite() and launch.distance_to(effect.from) < 0.5)
+				print("SALVO_MUZZLE ", launch)
 	assert(flight_time >= 0.35 if long_range else is_equal_approx(flight_time, 0.0 if reduced_motion else 0.24))
-	var launcher: Node3D = board._actor_models.p0.model
 	var player: AnimationPlayer = launcher.get_meta("animation_player")
 	var expected_clip := "MissileSalvo" if player.has_animation("MissileSalvo") else "Shoot"
 	if not reduced_motion:
+		await RenderingServer.frame_post_draw
+		assert(root.get_texture().get_image().save_png(output.path_join("launch.png")) == OK)
 		await create_timer(flight_time * 0.5).timeout
 		await RenderingServer.frame_post_draw
 		assert(player.current_animation == expected_clip)

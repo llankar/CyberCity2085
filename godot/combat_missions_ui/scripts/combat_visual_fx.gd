@@ -77,6 +77,9 @@ func _draw() -> void:
 			draw_circle(tip, 2.0 * px, Color(1.0, 0.75, 0.3))
 		elif kind == "salvo_rocket":
 			_draw_rocket(a, b, t, age, px)
+			if age < 0.09:
+				var flash := 1.0 - age / 0.09
+				draw_circle(a, (3.0 + 5.0 * flash) * px, Color(1.0, 0.58, 0.17, flash), true)
 		elif kind in BALLISTIC_KINDS:
 			var travel := clampf(age/BALLISTIC_TRAVEL_TIME,0,1)
 			var tip := a.lerp(b,travel)

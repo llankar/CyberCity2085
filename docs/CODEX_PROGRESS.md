@@ -5440,3 +5440,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - La salve conserve sa trajectoire lorsque des cibles sont éliminées. Les cibles visibles, survivantes ou mortes, présentent leurs dégâts à l’arrivée du projectile. Si la salve termine la mission, le résultat attend l’explosion. Les dégâts et le coût de 2 PA sont résolus immédiatement.
 - Godot 4.6.3, Convoy Crossing, 1080p : NATIVE_ROBOT_SALVO_PASS avec une élimination et deux survivants, puis avec trois éliminations et résultat de mission. Vol de 240 ms dans les deux cas. En mouvements réduits, le scénario à trois survivants conserve un impact immédiat. Les trois libellés de dégâts restent distincts.
 - Captures et journaux : E:/CyberCity2085-3d-lab/outputs/salvo-lethal-impact. Le point de départ utilise encore le repère visuel générique du lanceur. Suite : vérifier le départ du projectile sur le modèle de Combat Robot.
+
+### DONE — Départ de Missile Salvo au lanceur du Combat Robot
+
+- Le repère WeaponMuzzle suit le squelette du robot. La roquette et le flash partent de sa projection dans Godot. Le GLB actif conserve ses maillages, textures, matériaux et animations.
+- Godot 4.6.3, Convoy Crossing, 1080p : NATIVE_ROBOT_SALVO_PASS à longue portée (350 ms) et sur le GLB actif avec une cible éliminée et deux survivantes (240 ms). Le test compare la position initiale de la roquette à la projection du lanceur à 0,5 px près.
+- Captures, journaux et preuve de promotion : E:/CyberCity2085-3d-lab/outputs/combat-robot-muzzle. Suite : échantillonner le rythme et la lisibilité des autres familles d’actions.
