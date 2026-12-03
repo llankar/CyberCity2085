@@ -1212,3 +1212,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Placer les deux épaves 3D près des objectifs de récupération et contrôler leur apparition dans le brouillard.
 
 - [x] Restaurer le brouillard exploré et les épaves de récupération au checkpoint sans duplication.
+
+- [x] Livrer les épaves et la reprise du brouillard dans un portable autonome et rejouer les deux missions isolées.

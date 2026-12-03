@@ -6864,3 +6864,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le checkpoint conserve les cases explorées. Godot et Python vérifient les coordonnées et continuent à accepter les anciennes sauvegardes sans ce champ. L’épave décorative possède 0 PA et la reprise réutilise celle du checkpoint sans en ajouter une seconde.
 - Les deux scènes isolées passent après recréation de la scène depuis leur checkpoint. Elles vérifient la case de l’objectif, la présence d’une seule épave au même endroit et sa visibilité. Le test Godot accepte aussi l’ancien format et refuse une case explorée hors grille. Python : 38 réussis et 8 ignorés. Preuves sur E:/CyberCity2085-3d-lab/outputs/story-recovery-wrecks.
 - TODO : intégrer les corrections de reprise et les épaves au prochain portable. Aucun test de campagne.
+
+### DONE — Portable 652b9380 avec les épaves et la reprise du brouillard
+
+- Le dossier autonome est sur E:/CyberCity2085-builds/cybercity-build-1f8c930423fc4335a2106a42322d710d/dist/CyberCity2085. Les tests de démarrage ordinaires et en profil vierge avec PATH Windows réduit passent. La sauvegarde d’essai est relue. Les deux épaves sont les seuls actifs modifiés selon les empreintes comparées au portable précédent.
+- Le Godot embarqué rejoue les deux missions de récupération isolées et leur reprise, avec conservation du marqueur, de l’épave exacte et de l’exploration. Les index relient 250 modèles et 122 cartes aux captures. Les vues des cartes proviennent des versions antérieures aux GLB identiques.
+- 63 tests de reprise et de packaging passent, y compris les scénarios Godot de la suite Python. Le premier lancement utilisait le chargeur console de Godot sous un alias refusé par ce chargeur. Le relancement avec l’exécutable livré passe. Aucun test de campagne. TODO : poursuivre la revue artistique et les situations tactiques encore ouvertes.
