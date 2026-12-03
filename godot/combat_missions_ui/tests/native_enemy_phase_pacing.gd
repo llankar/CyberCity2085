@@ -540,7 +540,7 @@ func check_dense_feedback(scene, output: String) -> bool:
 		push_error("Could not save the dense feedback capture")
 		return false
 	var label_bounds: Array[Rect2] = []
-	var tether_count := 0
+	var leaders: Array[Line2D] = []
 	for label in labels:
 		var bounds := label.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, label.get_combined_minimum_size())
 		if not view.encloses(bounds) or bars.any(func(bar: Rect2): return bar.intersects(bounds)) \
@@ -550,20 +550,39 @@ func check_dense_feedback(scene, output: String) -> bool:
 		label_bounds.append(bounds)
 		var leader := label.get_node_or_null("TargetLeader") as Line2D
 		if leader != null:
-			var token = label.get_parent()
-			var bar: Rect2 = token._health_bar_rect()
-			var anchor := label.position + leader.points[1] * label.scale
-			if not is_equal_approx(anchor.x, bar.get_center().x) or (
-					not is_equal_approx(anchor.y, bar.position.y) and not is_equal_approx(anchor.y, bar.end.y)):
-				push_error("Impact marker does not reach the recipient's health bar")
-				return false
-			tether_count += 1
-	if tether_count == 0:
+			leaders.append(leader)
+	if leaders.is_empty():
 		push_error("Dense feedback did not exercise displaced impact markers")
 		return false
+	if not leaders.all(impact_leader_reaches_recipient):
+		push_error("Impact marker does not reach the recipient's health bar")
+		return false
+	var angle: int = scene._battlefield.environment_quarter_turns
+	var rotate := InputEventKey.new()
+	rotate.pressed = true
+	rotate.keycode = KEY_E
+	scene._gui_input(rotate)
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	var rotated: bool = scene._battlefield.environment_quarter_turns == posmod(angle + 1, 4)
+	if not rotated or not leaders.all(impact_leader_reaches_recipient):
+		push_error("Displaced impact markers lost their targets during camera rotation")
+		return false
+	if root.get_texture().get_image().save_png(output.path_join("dense-feedback-rotated.png")) != OK:
+		return false
 	print("DENSE_IMPACT_TEXT_PASS ", labels.size(), " labels across ", bars.size(),
-		" visible health bars, displaced labels with markers: ", tether_count)
+		" visible health bars, displaced labels with markers after rotation: ", leaders.size())
 	return true
+
+func impact_leader_reaches_recipient(leader: Line2D) -> bool:
+	if not is_instance_valid(leader):
+		return false
+	var label := leader.get_parent() as Label
+	var token = label.get_parent()
+	var bar: Rect2 = token._health_bar_rect()
+	var anchor := label.position + leader.points[1] * label.scale
+	return is_equal_approx(anchor.x, bar.get_center().x) and (
+		is_equal_approx(anchor.y, bar.position.y) or is_equal_approx(anchor.y, bar.end.y))
 
 
 func compare_composition_action(scene, origin: Vector2i, occupied: Array, support: bool, output: String) -> void:

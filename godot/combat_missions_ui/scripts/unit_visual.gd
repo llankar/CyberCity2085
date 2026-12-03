@@ -118,7 +118,11 @@ func sync_defend_pose(defending: bool) -> void:
 	elif (model_body_visible and clip == "cover") or (not model_body_visible and model_action == "cover"):
 		play_action("idle")
 
+var _impact_leaders: Array[Line2D] = []
+
 func _process(delta: float) -> void:
+	for leader in _impact_leaders:
+		_sync_impact_leader(leader)
 	var previous_time := _elapsed
 	_elapsed += delta
 	_pulse = sin(_elapsed * 3.0) * 0.5 + 0.5
@@ -451,20 +455,16 @@ func _create_float_text(text: String, color: Color) -> Label:
 	if tether:
 		# Keep the marker fixed to the health bar while the label fades.
 		rise = 0.0
-		var anchor := bar.get_center()
-		anchor.y = bar.position.y if start.y < bar.position.y else bar.end.y
-		var edge := (anchor - start) / factor
-		var size := extent / factor
-		edge.x = clampf(edge.x, 0.0, size.x)
-		edge.y = size.y if start.y < anchor.y else 0.0
 		var leader := Line2D.new()
 		leader.name = "TargetLeader"
-		leader.points = PackedVector2Array([edge, (anchor - start) / factor])
 		leader.width = 1.5
 		leader.default_color = Color(color, 0.6)
 		leader.antialiased = true
 		leader.show_behind_parent = true
 		label.add_child(leader)
+		_impact_leaders.append(leader)
+		leader.tree_exiting.connect(func(): _impact_leaders.erase(leader))
+		_sync_impact_leader(leader)
 	label.set_meta("feedback_end_y", start.y - rise)
 	label.add_to_group("combat_impact_labels")
 	var tween := label.create_tween()
@@ -473,6 +473,17 @@ func _create_float_text(text: String, color: Color) -> Label:
 		tween.parallel().tween_property(label,"position:y",start.y-rise,1.1)
 	tween.tween_callback(label.queue_free)
 	return label
+
+func _sync_impact_leader(leader: Line2D) -> void:
+	var label := leader.get_parent() as Label
+	var bar := _health_bar_rect()
+	var anchor := bar.get_center()
+	anchor.y = bar.position.y if label.position.y < bar.position.y else bar.end.y
+	var tip := (anchor - label.position) / label.scale
+	var size := label.get_combined_minimum_size()
+	var edge := Vector2(clampf(tip.x, 0.0, size.x), size.y if tip.y > 0 else 0.0)
+	if leader.get_point_count() != 2 or leader.get_point_position(0) != edge or leader.get_point_position(1) != tip:
+		leader.points = PackedVector2Array([edge, tip])
 
 func _space_feedback(start: Vector2, extent: Vector2, canvas: Transform2D, view: Rect2,
 		rise: float) -> Vector3:
