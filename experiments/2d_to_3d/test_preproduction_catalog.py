@@ -396,6 +396,7 @@ def test_floor_finish_preserves_walkable_surface(name, floor_node, color, roughn
     "wasteland_outdoor_02_ashfield_ruins", "wasteland_inner_03_ruined_clinic",
     "wasteland_inner_01_abandoned_safehouse", "wasteland_inner_10_detention_block",
     "wasteland_inner_09_underground_market", "wasteland_inner_11_emergency_medbay",
+    "wasteland_outdoor_01_dust_road_ambush",
 ])
 def test_wasteland_surface_finish_preserves_geometry(name):
     from hashlib import file_digest
@@ -422,12 +423,13 @@ def test_wasteland_surface_finish_preserves_geometry(name):
     if name == "wasteland_inner_03_ruined_clinic":
         grade_floor(expected, name)
     finish_surfaces(expected, name)
-    if name == "wasteland_inner_11_emergency_medbay":
+    appended_wear = name in {"wasteland_inner_11_emergency_medbay", "wasteland_outdoor_01_dust_road_ambush"}
+    if appended_wear:
         expected.doc["buffers"][0]["byteLength"] = len(expected.bin)
         expected.bin.extend(b"\0" * (-len(expected.bin) % 4))
     assert actual.doc == expected.doc
     assert actual.bin == expected.bin
-    if name == "wasteland_inner_11_emergency_medbay":
+    if appended_wear:
         original = Glb(source)
         for section in ("nodes", "meshes", "accessors", "scenes"):
             assert actual.doc[section] == original.doc[section]

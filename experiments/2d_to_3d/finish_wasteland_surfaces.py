@@ -10,15 +10,14 @@ from PIL import Image, ImageFilter
 from glb_document import Glb
 
 
-def finish_medbay(model, materials):
-    """Keep the original upholstery UVs and add worn vinyl grain."""
-    random = Random(2085)
+def add_surface_wear(model, name, seed, base, mottling_strength, grain_strength):
+    random = Random(seed)
     size = 128
     mottling = Image.frombytes("L", (16, 16), random.randbytes(16 * 16))
     mottling = mottling.resize((size, size), Image.Resampling.BICUBIC).filter(ImageFilter.GaussianBlur(2))
     grain = random.randbytes(size * size)
     wear = Image.frombytes("L", (size, size), bytes(
-        145 + (broad * 70 + fine * 26) // 255
+        base + (broad * mottling_strength + fine * grain_strength) // 255
         for broad, fine in zip(mottling.tobytes(), grain, strict=True)
     ))
     encoded = BytesIO()
@@ -29,9 +28,15 @@ def finish_medbay(model, materials):
     doc["bufferViews"].append({"buffer": 0, "byteOffset": len(model.bin), "byteLength": encoded.tell()})
     model.bin.extend(encoded.getvalue())
     image = len(doc["images"])
-    doc["images"].append({"name": "Medbay upholstery wear", "bufferView": view, "mimeType": "image/png"})
+    doc["images"].append({"name": name, "bufferView": view, "mimeType": "image/png"})
     texture = len(doc["textures"])
     doc["textures"].append({"source": image, "sampler": 0})
+    return texture
+
+
+def finish_medbay(model, materials):
+    """Keep the original upholstery UVs and add worn vinyl grain."""
+    texture = add_surface_wear(model, "Medbay upholstery wear", 2085, 145, 70, 26)
     materials["Worn stretcher vinyl"]["pbrMetallicRoughness"].update(
         baseColorFactor=[.058, .104, .093, 1], baseColorTexture={"index": texture},
         metallicFactor=0, roughnessFactor=.94)
@@ -93,6 +98,14 @@ def finish_surfaces(model, map_id):
         worktop["pbrMetallicRoughness"].update(baseColorFactor=[.78, .77, .70, 1], roughnessFactor=.92)
     elif map_id == "wasteland_inner_11_emergency_medbay":
         finish_medbay(model, materials)
+    elif map_id == "wasteland_outdoor_01_dust_road_ambush":
+        texture = add_surface_wear(model, "Dust Road weathered canvas", 413, 95, 116, 35)
+        for name, color in (
+            ("Dust Road faded canvas", [.22, .17, .105, 1]),
+            ("Dust Road stained canvas", [.145, .109, .065, 1]),
+        ):
+            materials[name]["pbrMetallicRoughness"].update(
+                baseColorFactor=color, baseColorTexture={"index": texture}, roughnessFactor=.97)
     else:
         raise ValueError(f"No surface finish for {map_id}")
 

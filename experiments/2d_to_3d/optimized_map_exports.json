@@ -138,5 +138,9 @@
   "maps_3d/wasteland_city_05_scavenger_plaza.glb": {
     "source": "f1ff2c657a8feb2b29b1e1fcc9dd733a962ecfb986259bb05e3f576e81a3e168",
     "optimized": "091a868e8271ce5c35d0ceb400af4b8d340227b54f38eead5653a8a3bca297fc"
+  },
+  "maps_3d/wasteland_outdoor_01_dust_road_ambush.glb": {
+    "source": "f1116273d237cc9d3e48c8b03f5ddf09199bb844199d3a2adac622f014acc9af",
+    "optimized": "5bd051a84d010e32dc86a42437bfac2db5fb50ef5c8a9018c4e7cb8f2866e7b3"
   }
 }

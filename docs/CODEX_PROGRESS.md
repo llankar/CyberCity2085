@@ -6709,3 +6709,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Sur la variante 10, dont le placement visible correspond sur les deux captures, le cadrage comparatif passe de 4 837 à 1 957 pixels de luminance au moins égale à 245. La variante 05 présente un déplacement d’un hostile entre les deux prises. Les textures d’origine et le buffer binaire sont identiques. Seule la matière de sol du GLB a été modifiée. Les deux captures candidates passent, le modèle est promu et son empreinte est enregistrée pour le package.
 - Dix tests Python ciblés passent. Preuves sur E:/CyberCity2085-3d-lab/outputs/current-wasteland-city-review. L’index relie 15 captures prioritaires au portable actuel et deux au nouvel export promu. Les panoramas restent des observations sur les zones vues.
 - TODO : poursuivre la revue par groupes sur Wasteland extérieur et les cartes industrielles restantes. Le changement de sol précède sa mise en package.
+
+### DONE — Revue industrielle et des extérieurs Wasteland
+
+- Les sept cartes city_industrial et douze cartes wasteland_outdoor ont été recapturées en Full HD, puis examinées sur deux planches. Les empreintes identifient les GLB rendus. Les anciennes reprises des chariots, wagons et sols restent en place.
+- Les sacs de sable uniformes de Dust Road Ambush reçoivent une toile mate usée, visible au zoom tactique. Les deux identifiants 01 et 06 utilisent le même GLB promu. Maillages, UV, volumes d’occultation et données binaires d’origine sont conservés. Une texture est ajoutée au GLB. Les deux captures candidates passent et le choix d’export est figé par empreinte.
+- Onze tests Python ciblés passent. Les captures groupées et leurs deux variantes candidates passent avec le code 0. Preuves sur E:/CyberCity2085-3d-lab/outputs/current-industrial-outdoor-review. L’index relie 32 captures prioritaires au portable et quatre aux GLB promus depuis ce portable.
+- TODO : poursuivre les familles d’intérieurs et de quartiers urbains. La couverture des cadrages reste distincte de la validation artistique définitive. Les deux variantes Dust Road restent à intégrer au prochain portable.
