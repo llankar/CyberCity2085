@@ -23,6 +23,7 @@ func run() -> void:
 		quit(1)
 		return
 	field._compute_rect()
+	assert_bounds_exclude_origin_and_hidden_geometry(field)
 	var visual_ids := VEHICLES
 	if args.size() > 1:
 		field._actor_root = args[1]
@@ -55,6 +56,20 @@ func run() -> void:
 			field.sync_environment_actors(tokens, "v0")
 			assert(is_equal_approx(actor.position.distance_to(actor_start), 0.5), visual_id)
 			assert(actor.basis.x.normalized().dot(actor_start.direction_to(actor.position)) > 0.99, visual_id)
+			var floor := INF
+			var floor_mesh := ""
+			for mesh: MeshInstance3D in actor.find_children("*", "MeshInstance3D", true, false):
+				if not mesh.is_visible_in_tree() or mesh.mesh == null or mesh.skin != null:
+					continue
+				for surface in mesh.mesh.get_surface_count():
+					for vertex: Vector3 in mesh.mesh.surface_get_arrays(surface)[Mesh.ARRAY_VERTEX]:
+						var height := (mesh.global_transform * vertex).y
+						if height < floor:
+							floor = height
+							floor_mesh = str(mesh.name)
+			print("TRACKED_FLOOR ", visual_id, " ", floor, " ", floor_mesh)
+			if expected_scanners > 0:
+				assert(absf(floor) < 0.03, "Hull must stay at ground level: " + visual_id)
 			if tread != null:
 				assert(not is_equal_approx(tread.current_animation_position, tread_start))
 			if not scanners.is_empty():
@@ -80,3 +95,19 @@ func run() -> void:
 		token.queue_free()
 		print("TRACKED_MOVE_PASS ", visual_id)
 	quit(0)
+
+
+func assert_bounds_exclude_origin_and_hidden_geometry(field) -> void:
+	var hull := MeshInstance3D.new()
+	hull.mesh = BoxMesh.new()
+	hull.position.y = 2.0
+	root.add_child(hull)
+	var hidden := MeshInstance3D.new()
+	hidden.mesh = BoxMesh.new()
+	hidden.hide()
+	root.add_child(hidden)
+	var meshes: Array[Node] = [hidden, hull]
+	var bounds: AABB = field._visible_mesh_bounds(meshes)
+	assert(is_equal_approx(bounds.position.y, 1.5))
+	hull.queue_free()
+	hidden.queue_free()

@@ -906,9 +906,7 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 	]:
 		# These exports are centered, one-unit meshes. The tactical ground plane
 		# stays at zero and the vehicle model spans about two cells.
-		var bounds := AABB()
-		for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
-			bounds = bounds.merge(mesh.global_transform * mesh.get_aabb())
+		var bounds := _visible_mesh_bounds(pick_meshes)
 		model_scale = 2.2
 		body.scale *= model_scale
 		body.position.y -= bounds.position.y * model_scale
@@ -1008,6 +1006,18 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 	if project_vehicle_bounds:
 		actor.set_meta("vehicle_bounds", actor_bounds.merge(AABB()))
 	return actor
+
+
+func _visible_mesh_bounds(meshes: Array[Node]) -> AABB:
+	var bounds := AABB()
+	var found := false
+	for mesh: MeshInstance3D in meshes:
+		if mesh.mesh == null or not mesh.is_visible_in_tree():
+			continue
+		var mesh_bounds := mesh.global_transform * mesh.get_aabb()
+		bounds = bounds.merge(mesh_bounds) if found else mesh_bounds
+		found = true
+	return bounds
 
 
 func _sync_wheel_roll(actor: Node3D, distance: float, radius: float) -> void:
