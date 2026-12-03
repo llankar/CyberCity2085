@@ -6327,3 +6327,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les deux GLB actifs possèdent un clip MissileSalvo. Le recul de la tourelle K-9 et du haut du châssis Titan reprend les mouvements de leurs rigs, avec un retour progressif en 550 ms et des appuis immobiles. Maillages, textures, rigs et sept clips antérieurs préservés.
 - Godot 4.6.3 Full HD : deux salves longues avec trois cibles et 350 ms de vol, puis deux salves en mouvement réduit sur les modèles actifs. Dégâts, coût, ancrage et sélection de clip contrôlés. Les quatorze sélections d’actions passent pour les deux modèles.
 - Fichiers : append_robot_salvo.py, native_robot_salvo.gd et portable_actor_catalogue_regression.gd. Captures et sauvegardes des GLB sur E:/CyberCity2085-3d-lab/outputs/k9-titan-salvo. TODO : reprendre les contrastes des modèles et les preuves du package autonome.
+
+### DONE — Couverture native actuelle et contrôle des relevés Windows
+
+- Godot 4.6.3 importe 122 identifiants de carte servis par 92 GLB et instancie les 250 modèles individuels. 230 sont animés et 20 sont des épaves statiques. Le routeur vérifie 291 actions d’agents et soutiens, 780 d’ennemis et 60 contrats de véhicules. Ce contrôle ne qualifie pas la finition artistique.
+- verify_windows_3d_payload.py compare également les 122 relevés tactiques compilés, chacun à son identifiant même si deux cartes partagent un GLB. Deux tests ciblés passent, dont la détection d’une corruption de même taille d’un GLB ou d’un relevé.
+- Le candidat Windows autonome précédent échoue comme attendu à l’audit du contenu actuel : huit GLB de carte, deux modèles de robot et huit relevés tactiques sont antérieurs aux dernières promotions. Journaux sur E:/CyberCity2085-3d-lab/outputs/dec03-native-coverage.
+- Fichiers : verify_windows_3d_payload.py et test_preproduction_catalog.py. TODO : consolider la revue artistique puis reconstruire et vérifier le package final autonome.

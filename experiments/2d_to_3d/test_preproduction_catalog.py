@@ -106,11 +106,23 @@ def test_windows_payload_audit_rejects_same_size_asset_corruption(tmp_path, monk
     monkeypatch.setattr(audit, "portable_catalogue", lambda: (maps, {destination: source}))
     monkeypatch.setattr(audit, "portable_actor_exports", dict)
     monkeypatch.setattr(audit, "DONORS", {})
+    source_tree = tmp_path / "source"
+    monkeypatch.setattr(audit, "REPO", source_tree)
+    survey_path = Path("assets/maps/example.walls.json")
+    (source_tree / survey_path).parent.mkdir(parents=True)
+    (source_tree / survey_path).write_bytes(b"survey")
+    (tmp_path / survey_path).parent.mkdir(parents=True)
+    (tmp_path / survey_path).write_bytes(b"survey")
     (tmp_path / "maps_3d.json").write_text(json.dumps(maps), encoding="utf-8")
     installed = tmp_path / destination
     installed.parent.mkdir()
     installed.write_bytes(b"native")
-    assert audit.verify(tmp_path)["map_files"] == 1
+    report = audit.verify(tmp_path)
+    assert report["map_files"] == 1 and report["wall_surveys"] == 1
+    (tmp_path / survey_path).write_bytes(b"broken")
+    with pytest.raises(ValueError, match=survey_path.name):
+        audit.verify(tmp_path)
+    (tmp_path / survey_path).write_bytes(b"survey")
     installed.write_bytes(b"broken")
     with pytest.raises(ValueError, match=destination):
         audit.verify(tmp_path)

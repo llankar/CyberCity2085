@@ -8,6 +8,8 @@ from pathlib import Path
 from build_novatek_hybrids import DONORS
 from portable_catalogue import LAB, portable_actor_exports, portable_catalogue, select_map_exports
 
+REPO = Path(__file__).resolve().parents[2]
+
 
 def digest(path):
     with path.open("rb") as stream:
@@ -22,13 +24,14 @@ def verify(distribution):
         raise ValueError("Bundled map aliases differ from the production selection")
     actor_sources = portable_actor_exports()
     actors = {f"actors_3d/{key}": source for key, source in actor_sources.items()}
-    repo = Path(__file__).resolve().parents[2]
+    surveys = {f"assets/maps/{identifier}.walls.json": REPO / f"assets/maps/{identifier}.walls.json"
+               for identifier in maps}
     art = {}
     for role in DONORS:
         key = f"enemy_novatek_hybrid_{role}"
         for path in (f"assets/units/{key}_512.png", f"assets/ui/portraits/{key}_portrait.png"):
-            art[path] = repo / path
-    expected = maps_expected | actors | art
+            art[path] = REPO / path
+    expected = maps_expected | actors | surveys | art
     payload = {}
     mismatches = []
     for relative, source in sorted(expected.items()):
@@ -46,6 +49,7 @@ def verify(distribution):
     return {
         "map_ids": len(maps),
         "map_files": len(maps_expected),
+        "wall_surveys": len(surveys),
         "optimized_map_files": sum(maps_expected[path] != source for path, source in map_sources.items()),
         "actors": len(actors),
         "individual_actors": sum(key.startswith("individual/") for key in actor_sources),
