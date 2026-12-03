@@ -2892,3 +2892,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] GODOT-FLOODED-CIVIC-WRECK-FLOOR — Aplat flou sous l’épave visible au zoom de combat.
 
 - [x] GODOT-FLOODED-CIVIC-WRECK-PAVING — Textures de chaussée restaurées et épave du déploiement vérifiée, avec un raccord encore perceptible.
+
+- [x] GODOT-FLOODED-CIVIC-WRECK-REVIEW — Sept empreintes examinées, donneur du trottoir nord corrigé et vérifié en combat.

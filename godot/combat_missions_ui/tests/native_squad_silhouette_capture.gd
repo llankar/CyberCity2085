@@ -5,7 +5,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--boundary-aircraft", "--depth-fog", "--vehicle-parking", "--squad-angles"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--boundary-aircraft", "--depth-fog", "--vehicle-parking", "--squad-angles", "--wreck-surfaces"]),
 		"Expected handoff path, evidence directory and optional visual check")
 	var output := args[1]
 	root.size = Vector2i(1920,1080)
@@ -129,8 +129,33 @@ func run() -> void:
 	if "--depth-fog" in args:
 		await measure_native_fog(field)
 		await check_native_depth_fog(field)
+	if "--wreck-surfaces" in args:
+		await capture_flooded_wreck_surfaces(combat, output)
 	print("NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS")
 	quit()
+
+
+func capture_flooded_wreck_surfaces(combat, output: String) -> void:
+	assert(str(combat.handoff.map.path).ends_with("/wasteland_city_04_flooded_civic_square.png"))
+	var field = combat._battlefield
+	var visible_cells := {}
+	for row in field.GRID_ROWS:
+		for column in field.GRID_COLS:
+			visible_cells[Vector2i(column, row)] = true
+	field.set_fog(visible_cells, {})
+	var wrecks := {
+		"car_w": Vector2(127, 170), "car_e": Vector2(774, 138),
+		"car_e2": Vector2(799, 279), "car_s": Vector2(592, 397),
+		"wreck_n": Vector2(413, 66), "southwest_curb": Vector2(116, 400),
+		"north_curb": Vector2(599, 98),
+	}
+	combat._camera.zoom = Vector2.ONE * combat._close_zoom()
+	for id: String in wrecks:
+		combat._camera.position = field.uv_to_world(wrecks[id] / Vector2(960, 540))
+		combat._camera.force_update_scroll()
+		await RenderingServer.frame_post_draw
+		assert(root.get_texture().get_image().save_png(output.path_join("wreck-" + id + ".png")) == OK)
+	print("NATIVE_FLOODED_WRECK_SURFACES_CAPTURED ", wrecks.size())
 
 
 func capture_squad_angles(combat, output: String) -> void:

@@ -5822,3 +5822,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - finish_flooded_civic_wrecks.py réutilise des zones voisines de la chaussée sous sept empreintes d’épaves. L’essai qui corrigeait la couche sèche seule laissait l’aplat visible. La correction traite aussi la texture sous l’eau peu profonde.
 - Godot 4.6.3 Compatibility, Full HD : quatre orientations et déplacement du robot réussis. La comparaison montre des détails de chaussée rétablis sous l’épave près du déploiement. Un raccord demeure perceptible au zoom rapproché et les autres épaves restent à examiner individuellement.
 - GLB actif remplacé sur E: après sauvegarde. Seules les deux images de sol changent. Preuves : E:/CyberCity2085-3d-lab/outputs/flooded-civic-tactical/wreck-floor.
+
+### DONE — Revue groupée des sept raccords d’épaves
+
+- native_squad_silhouette_capture.gd --wreck-surfaces cadre chaque empreinte à la même échelle dans la scène 3D. Le brouillard est levé dans la prise de vue de test. La planche du catalogue actif révèle que le donneur du trottoir nord chevauchait un aplat de bâtiment.
+- Le donneur nord est remplacé par de la chaussée inondée voisine et le GLB est promu après sauvegarde. La capture montre la matière retrouvée. Des raccords légers restent visibles autour des carrosseries, ainsi que des débris peints près des trottoirs.
+- Godot 4.6.3, Compatibility, Full HD : sept captures par version, sélection par profondeur et déplacement du robot réussis. Vérification du GLB : seules les deux images de sol changent. Preuves : E:/CyberCity2085-3d-lab/outputs/flooded-civic-tactical/wreck-review et north-curb. Suite : comparer une autre famille de cartes au zoom tactique.

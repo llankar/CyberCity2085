@@ -16,7 +16,7 @@ DONORS = {
     "car_s": (539, 385, 566, 416),
     "wreck_n": (369, 51, 389, 86),
     "southwest_curb_wreck_art": (149, 374, 177, 402),
-    "north_curb_wreck_art": (624, 74, 651, 100),
+    "north_curb_wreck_art": (542, 123, 571, 145),
 }
 
 
