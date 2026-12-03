@@ -1225,3 +1225,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] Reprendre les silhouettes à fort gabarit et leurs actions masquées sous plusieurs angles tactiques.
 
 - [x] Examiner Quadruped Siege, Spider Tank et Command Titan en déplacement et sous quatre angles natifs.
+
+- [x] Placer le panneau de ciblage en tenant compte des volumes 3D visibles.

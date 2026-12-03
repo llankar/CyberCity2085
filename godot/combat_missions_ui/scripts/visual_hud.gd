@@ -4,6 +4,7 @@ signal quality_changed(level: int)
 var mission_title := "TACTICAL INSERTION"
 var objective_text := ""
 var target_info: Dictionary = {}
+var native_battlefield: Node2D
 var precision_targets: Dictionary = {}
 var target_anchor_node: Node2D
 var unit_visuals: Dictionary = {}
@@ -289,17 +290,32 @@ func _target_panel_rect(anchor: Vector2) -> Rect2:
 	if not is_instance_valid(target_anchor_node): return initial
 	# Prefer a side that leaves the target and other silhouettes unobscured.
 	var bodies: Array[Rect2] = []
+	var target_body := Rect2()
+	var to_hud := get_global_transform_with_canvas().affine_inverse()
 	for unit: Node in target_anchor_node.get_parent().get_children():
 		if not unit.has_method("_visible_body_rect"): continue
-		if int(unit.unit_data.get("hp",0)) <= 0: continue
-		var transform: Transform2D = get_global_transform_with_canvas().affine_inverse()*unit.get_global_transform_with_canvas()
-		bodies.append(transform*unit._visible_body_rect())
+		if not unit.is_visible_in_tree() or unit.unit_id >= 1000 or int(unit.unit_data.get("hp",0)) <= 0: continue
+		var native := Rect2()
+		if is_instance_valid(native_battlefield) and not unit.model_body_visible:
+			native = native_battlefield.actor_body_canvas_rect(unit)
+		var body: Rect2 = to_hud * native if native.has_area() else (to_hud * unit.get_global_transform_with_canvas()) * unit._visible_body_rect()
+		bodies.append(body)
+		if unit == target_anchor_node:
+			target_body = body
 	var best := initial
 	var best_score := INF
-	for candidate_x in [x,clampf(anchor.x-width-50,16,size.x-width-16),clampf(anchor.x+50,16,size.x-width-16)]:
-		for candidate_y in [initial.position.y,top,bottom]:
+	var side_positions := [x, anchor.x-width-50, anchor.x+50]
+	var heights := [initial.position.y, top, bottom]
+	if target_body.has_area():
+		side_positions.append_array([target_body.position.x-width-16, target_body.end.x+16])
+		heights.append_array([target_body.position.y-height-16, target_body.end.y+16])
+	for side: float in side_positions:
+		var candidate_x := clampf(side, 16, size.x-width-16)
+		for height_position: float in heights:
+			var candidate_y := clampf(height_position, top, bottom)
 			var candidate := Rect2(candidate_x,candidate_y,width,height)
 			var score := candidate.position.distance_to(initial.position)*.04
+			score += candidate.intersection(target_body.grow(8)).get_area()*4.0 if target_body.has_area() else 0.0
 			for body: Rect2 in bodies:
 				var overlap := candidate.intersection(body.grow(8))
 				score += overlap.get_area() if overlap.has_area() else 0.0

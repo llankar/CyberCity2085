@@ -493,6 +493,20 @@ func actor_body_center(key: String) -> Vector2:
 		return Vector2.INF
 	return to_global(_environment_point_to_world(actor.to_global(bounds.get_center())))
 
+func actor_body_canvas_rect(token: Node2D) -> Rect2:
+	var key := "e%d" % token.unit_id if token.is_enemy else "p%d" % token.unit_id
+	var actor: Node3D = _actor_models.get(key, {}).get("model")
+	if not is_instance_valid(actor) or not actor.visible:
+		return Rect2()
+	var bounds: AABB = actor.get_meta("actor_bounds", AABB())
+	if not bounds.has_volume():
+		return Rect2()
+	var canvas := get_global_transform_with_canvas()
+	var rect := Rect2(canvas * _environment_point_to_world(actor.to_global(bounds.position)), Vector2.ZERO)
+	for corner in range(1, 8):
+		rect = rect.expand(canvas * _environment_point_to_world(actor.to_global(bounds.get_endpoint(corner))))
+	return rect
+
 
 func pick_native_combatant(screen_point: Vector2) -> Node2D:
 	if not has_environment_model():

@@ -3520,6 +3520,8 @@ func _draw_text(text: String, pos: Vector2, font_size: int, color: Color) -> voi
 
 # Presentation adapters: no damage, AP, AI or mission result mutations here.
 func _configure_visual_hud() -> void:
+	if visual_mode:
+		_hud.native_battlefield = _battlefield
 	_hud.supported_actions = _ACTION_DEFS.keys()
 	_hud.action_tooltips = {
 		"First Aid": "1 AP. Restore up to 2 HP and stop bleeding on yourself or an adjacent ally.",

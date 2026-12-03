@@ -64,7 +64,7 @@ func run() -> void:
 	if not reference_catalog.is_empty():fingerprint_parts.append(FileAccess.get_sha256(reference_catalog))
 	if not source_handoff.is_empty():fingerprint_parts.append(FileAccess.get_sha256(source_handoff))
 	fingerprint_parts.append(str([gpu_benchmark, benchmark_frames, "--benchmark-active-effects" in args]))
-	fingerprint_parts.append(str([selected_size,capture_quality,"--entities" in args,art_review,candidate_ratio,scale_comparison,"--isometric" in args,tracked_move_actor,"--tracked-turn" in args,"--armor-pair" in args,portable_root,asset_root]))
+	fingerprint_parts.append(str([selected_size,capture_quality,"--entities" in args,art_review,candidate_ratio,scale_comparison,"--isometric" in args,tracked_move_actor,"--tracked-turn" in args,"--armor-pair" in args,"--giant-target" in args,portable_root,asset_root]))
 	var fingerprint:=str(fingerprint_parts).sha256_text()
 	var four_angles := "--four-angles" in args
 	if four_angles:
@@ -173,6 +173,8 @@ func run() -> void:
 		if art_review:scene._banner.hide() # Inspect scenery after the transient turn announcement.
 		assert(scene.environment_depth_enabled==intended_depth)
 		if "--entities" in args:
+			if "--giant-target" in args:
+				scene.enemy_units[0]["visual_asset"] = "enemy_giant_robot_20_command_titan"
 			scene.enemy_units[1]["visual_asset"]="enemy_corp_37_robot_grunt"
 			scene.enemy_units[2]["visual_asset"]="enemy_corp_37_power_armor_grunt"
 			scene.enemy_units[2]["enemy_theme"]="corp_37_power_armor"
@@ -609,6 +611,12 @@ func capture_polish_target(output: String, label: String) -> void:
 	effect.set_process(false)
 	await process_frame
 	await RenderingServer.frame_post_draw
+	if "--giant-target" in OS.get_cmdline_user_args():
+		var bounds: Rect2 = scene._battlefield.actor_body_canvas_rect(enemy)
+		assert(bounds.has_area())
+		var panel: Rect2 = scene._hud.get_global_transform_with_canvas() * scene._hud._target_rect
+		assert(panel.has_area() and not panel.intersects(bounds), "Target panel covers the projected giant")
+		print("NATIVE_GIANT_TARGET_PANEL_PASS ", bounds, " panel=", panel)
 	assert(root.get_texture().get_image().save_png(output.path_join(label+"-target-fx.png"))==OK)
 	effect.effects.clear()
 	effect.queue_redraw()

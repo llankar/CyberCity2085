@@ -6907,3 +6907,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le Godot livré dans 652b9380 a chargé les trois modèles exacts et exécuté les virages de deux cases pour 2 PA. Quadruped Siege sur Factory Floor, Spider Tank dans Maintenance Depot, Command Titan dans Server Room. Le test vérifie l’interpolation, la rotation différée et l’occupation finale.
 - Douze vues Full HD sous quatre orientations et trois vues pendant la marche sur E:/CyberCity2085-3d-lab/outputs/giant-native-wall-review. Lors de l’échantillon animé, la barre reste à 9,59, 10,04 et 6,43 pixels au-dessus de la silhouette, respectivement. Les panneaux de cible et les murs peuvent encore couvrir une partie des silhouettes en intérieur. Les trois scénarios sont réussis et les robots occupent des emplacements alliés dans cette fixture.
 - TODO : comparer le recouvrement par les panneaux de cible et par la géométrie pendant des actions adverses de grands châssis.
+
+### DONE — Placement du panneau de ciblage autour des volumes 3D
+
+- Le panneau utilise la projection des volumes natifs des combattants visibles. Il cherche une position à côté ou au-dessus des silhouettes en évitant en priorité la cible. Les unités masquées par le brouillard ne déplacent plus le panneau. Le comportement d’infobulle sans ancre reste disponible.
+- Command Titan ciblé sur Server Room et Maintenance Depot en Full HD. Les deux tests passent avec un panneau sans intersection avec le volume projeté de la cible. Le modèle exact charge et les captures natives sont produites. Preuves sur E:/CyberCity2085-3d-lab/outputs/giant-target-panel.
+- TODO : vérifier les bords d’écran et les actions adverses. Les deux cadrages mesurés ne couvrent pas les scènes saturées ou tous les niveaux de zoom. Intégrer le code au prochain portable.
