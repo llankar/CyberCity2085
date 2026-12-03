@@ -18,6 +18,8 @@ const ACTOR_FIRE_EFFECTS := {
 	"enemy_giant_robot_05_railgun_sniper": "rail",
 	"enemy_corp_37_robot_sniper": "rail",
 	"enemy_corp_samurai_robot_sniper": "precision",
+	"enemy_corp_37_power_armor_sniper": "rail",
+	"enemy_corp_samurai_power_armor_sniper": "precision",
 	"enemy_raider_16_harpoon_gunner": "harpoon",
 }
 const THROW_RELEASE_TIME := 0.39

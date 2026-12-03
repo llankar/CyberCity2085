@@ -2965,3 +2965,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-CORPORATE-ROBOT-SNIPERS — Deux châssis distincts, quatre apparitions exactes en mission.
 - [x] GODOT-CORPORATE-SNIPER-FEEDBACK — Tirs depuis les canons, impacts et sons vérifiés en phase ennemie.
 - [x] 3D-CORPORATE-SPECIALISTS — Six variantes individuelles, avec quatre animations PSI vérifiées en phase ennemie.
+- [x] GODOT-ARMORED-SNIPER-FEEDBACK — Canons, effets, sons et impacts des deux armures vérifiés en phase ennemie.

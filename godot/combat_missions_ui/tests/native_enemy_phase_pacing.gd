@@ -11,7 +11,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers", "--corporate-psi"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers", "--corporate-psi", "--armored-snipers"]),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args
 	var catalogue := args[0]
@@ -19,7 +19,8 @@ func run() -> void:
 	root.size = Vector2i(1920, 1080)
 	var dense := "--factory-dense" in args
 	var cover_choice := "--cover-choice" in args
-	var factory := "--factory" in args or "--factory-squad" in args or dense
+	var armored_snipers := "--armored-snipers" in args
+	var factory := "--factory" in args or "--factory-squad" in args or dense or armored_snipers
 	var full_squad := "--squad" in args or "--factory-squad" in args or "--longshot" in args or "--first-aid" in args or dense or cover_choice
 	var squad: Array[Dictionary] = []
 	if full_squad:
@@ -88,10 +89,10 @@ func run() -> void:
 		return
 	var enemies: Array[Dictionary] = []
 	var robot_weapons := "--robot-weapons" in args
-	var corporate_snipers := "--corporate-snipers" in args
+	var corporate_snipers := "--corporate-snipers" in args or armored_snipers
 	var corporate_psi := "--corporate-psi" in args
 	var specialist_role := "psi" if corporate_psi else "sniper"
-	var specialist_themes := ["corp_37_robot", "corp_samurai_robot"]
+	var specialist_themes := ["corp_37_power_armor", "corp_samurai_power_armor"] if armored_snipers else ["corp_37_robot", "corp_samurai_robot"]
 	if corporate_psi:
 		specialist_themes.append_array(["corp_37_power_armor", "corp_samurai_power_armor"])
 	var specialists := corporate_snipers or corporate_psi

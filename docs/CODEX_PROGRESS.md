@@ -6157,3 +6157,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Godot 4.6.3, Compatibility, Full HD : six apparitions utilisent leur identifiant exact dans Performance, Citadel, Expose et Seven Minutes. Les quatre variantes PSI jouent PsiCast pendant trois phases ennemies sur Convoy Crossing. Les deux passes sans écriture de PNG durent environ 0,64 s, avec un p95 de 3,33 à 3,73 ms. Quatre tests Python passent.
 - Fichiers : build_corporate_specialists.py, portable_catalogue.py, test_actor_catalogue_textures.py, visual_battlefield.gd et native_enemy_phase_pacing.gd. GLB et index local sur E:. Preuves sur E:/CyberCity2085-3d-lab/outputs/story-corporate-specialists.
 - TODO : vérifier les tirs des snipers en armure et profiler les phases complètes sur les cartes plus coûteuses. Les armures PSI reprennent les formes de leurs commandants, avec une texture et une animation PSI propres.
+
+### DONE — Canons des snipers en armure motorisée
+
+- Les deux châssis portent maintenant une arme visible. Le Samurai reprend le Heavy Breacher équipé. Le script calcule la bouche de chaque canon sur le maillage de l’arme et l’attache à la main. Le Corpo 37 produit un tir de rail et le Samurai un effet de précision.
+- Godot 4.6.3 Compatibility, Full HD : trois phases ennemies sur Factory Floor, impacts, ancrages, sons et réconciliation des PV vérifiés. Les deux passes sans capture pendant la mesure durent environ 0,90 s, avec un p95 de 2,45 à 2,47 ms et des pics inférieurs à 9,5 ms. Trois tests Python passent.
+- Fichiers : build_corporate_specialists.py, test_actor_catalogue_textures.py, combat_visual_fx.gd et native_enemy_phase_pacing.gd. GLB précédents sauvegardés sur E:. Preuves : E:/CyberCity2085-3d-lab/outputs/armored-sniper-phase. TODO : mesurer le rythme des groupes plus nombreux en isolant le coût des captures.

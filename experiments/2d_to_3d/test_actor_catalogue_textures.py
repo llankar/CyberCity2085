@@ -535,3 +535,18 @@ def test_corporate_psi_specialists_have_a_moving_cast_gesture():
         for joint in ("upper_arm.R", "forearm.R", "head"):
             values = tracks[joint]
             assert tuple(values[:4]) != tuple(values[12:16]), (key, joint)
+
+
+def test_armored_snipers_have_a_visible_weapon_and_hand_bound_muzzle():
+    from build_corporate_specialists import SNIPER_WEAPONS
+    from glb_document import Glb
+    from portable_catalogue import LAB, portable_actor_exports
+
+    if not (LAB / "current-catalogue/actors_3d/individual").is_dir():
+        pytest.skip("Experimental actor catalogue is not installed")
+    exports = portable_actor_exports()
+    for key, weapon in SNIPER_WEAPONS.items():
+        model = Glb(exports[f"individual/{key}.glb"]).doc
+        nodes = {node["name"]: node for node in model["nodes"]}
+        assert "mesh" in nodes[weapon]
+        assert "WeaponMuzzle" in [model["nodes"][index]["name"] for index in nodes["hand_r"]["children"]]
