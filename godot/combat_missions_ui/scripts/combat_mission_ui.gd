@@ -1154,6 +1154,8 @@ func _on_cell_clicked(cell: Vector2i, require_exact_target: bool = false) -> voi
 		_execute_action(selected_action)
 
 func _on_unit_clicked(unit_id: int, is_enemy: bool) -> void:
+	if visual_mode:
+		_battlefield.show_squad_cutaway = false
 	if battle_started and not battle_ended and turn_side == "enemy" and not is_enemy:
 		if unit_id >= 0 and unit_id < player_units.size() and int(player_units[unit_id].get("hp",0)) > 0:
 			_queued_player_index = unit_id
@@ -1380,6 +1382,7 @@ func _frame_squad() -> void:
 	for unit: Dictionary in player_units:
 		if int(unit.get("hp",0))>0:bounds=bounds.expand(_battlefield.cell_to_world(_cell_position(unit)))
 	if visual_mode and _battlefield.has_environment_model():
+		_battlefield.show_squad_cutaway = true
 		_camera.zoom = Vector2.ONE * _native_zoom_for_tile_width(_NATIVE_3D_START_TILE_WIDTH)
 		_camera.position = bounds.get_center() + Vector2(0, size.y * .07 / _camera.zoom.y)
 		return
@@ -1472,6 +1475,8 @@ func _start_combat(source: String) -> void:
 
 func _execute_action(action_name: String) -> void:
 	if not battle_started or turn_side != "player": return
+	if visual_mode:
+		_battlefield.show_squad_cutaway = false
 	if action_name == "RETREAT":
 		if pending_retreat_confirmation:
 			pending_retreat_confirmation = false
@@ -1810,6 +1815,8 @@ func _resolve_selected_attack() -> void:
 		_attack_enemy(selected_target_index, selected_action)
 
 func _move_active_unit_to(cell: Vector2i) -> void:
+	if visual_mode:
+		_battlefield.show_squad_cutaway = false
 	var active := _current_active_player()
 	if active.is_empty(): return
 	var u      := player_units[active_player_index] as Dictionary
@@ -3973,6 +3980,8 @@ func _fit_hud_viewport() -> void:
 		_hud._reposition_buttons()
 
 func _activate_player_from_portrait(index: int) -> void:
+	if visual_mode:
+		_battlefield.show_squad_cutaway = false
 	active_player_index = index
 	pending_end_turn_confirmation = false
 	var unit := player_units[index] as Dictionary

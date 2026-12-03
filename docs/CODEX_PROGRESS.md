@@ -5791,3 +5791,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - La scène de combat charge le GLB actif de Holo Square et les six identifiants exacts du groupe. Godot 4.6.3 Compatibility, Full HD : sélection par profondeur, déplacement du robot et changement de façade occultante avec rotation réussis. Le viewport a compté environ 1 060 appels de dessin visibles par image sur 120 images au zoom rapproché. Ce relevé est pris hors phase ennemie.
 - La capture montre plusieurs unités partiellement cachées au déploiement. Le contrôle vérifie la découpe pour l’unité active. La lisibilité de l’ensemble du groupe derrière les façades et la présentation des grands murs gris restent à reprendre sans modifier les obstacles tactiques.
 - Preuve : E:/CyberCity2085-3d-lab/outputs/holo-square-tactical, handoff.json, native.log et close.png. Suite : comparer la même zone avant et après amélioration des façades et revoir le cadrage du déploiement.
+
+### DONE — Vue d’escouade dégagée à Holo Square
+
+- Le cadrage d’escouade examine aussi les lignes de vue de la caméra vers les alliés vivants. La sélection d’une unité ou d’une action revient au cadrage individuel. Cette découpe visuelle n’intervient pas dans la grille, le brouillard ni les lignes de vue tactiques.
+- Holo Square, Godot 4.6.3 Compatibility, Full HD : le test compare zéro façade masquée en cadrage individuel à une en vue d’escouade. La capture montre les unités jusque-là cachées derrière la façade ouest. La sélection par profondeur, la rotation et le déplacement du robot passent également.
+- Preuve : E:/CyberCity2085-3d-lab/outputs/holo-square-tactical/squad-cutaway. La finition des façades et des surfaces révélées reste ouverte.

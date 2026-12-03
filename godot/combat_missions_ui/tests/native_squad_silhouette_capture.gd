@@ -15,6 +15,17 @@ func run() -> void:
 	await create_timer(0.25).timeout
 	var field = combat._battlefield
 	assert(field.has_environment_model())
+	if str(combat.handoff.get("map", {}).get("path", "")).ends_with("/city_district_holo_square.png"):
+		var active_key := "p%d" % combat.active_player_index
+		assert(field.show_squad_cutaway)
+		var squad_hidden: int = field._occluders.filter(func(entry: Dictionary): return not entry.group.visible).size()
+		field.show_squad_cutaway = false
+		field.sync_environment_actors(combat._unit_tokens, active_key)
+		var active_hidden: int = field._occluders.filter(func(entry: Dictionary): return not entry.group.visible).size()
+		assert(squad_hidden > active_hidden, "Squad framing reveals allies behind an additional facade")
+		combat._frame_squad()
+		field.sync_environment_actors(combat._unit_tokens, active_key)
+		print("NATIVE_SQUAD_CUTAWAY_PASS ", active_hidden, " -> ", squad_hidden)
 	var actor_root := OS.get_environment("CYBERCITY_TEST_ACTOR_ROOT")
 	if not actor_root.is_empty():
 		field._actor_root = actor_root
