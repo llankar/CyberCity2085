@@ -667,13 +667,16 @@ func _layout_native_health_bars() -> void:
 		if not token.visible or token.unit_id >= 1000 or int(token.unit_data.get("hp", 0)) <= 0:
 			continue
 		var screen_rect: Rect2 = token.get_global_transform_with_canvas() * token._health_bar_rect(false)
-		var lift := 0.0
-		for attempt in 4:
-			if not occupied.any(func(other: Rect2): return other.intersects(screen_rect)):
+		var original_y := screen_rect.position.y
+		while true:
+			var free_y := screen_rect.position.y
+			for other: Rect2 in occupied:
+				if other.grow(1.0).intersects(screen_rect.grow(1.0)):
+					free_y = minf(free_y, other.position.y - screen_rect.size.y - 2.0)
+			if free_y == screen_rect.position.y:
 				break
-			lift += screen_rect.size.y + 2.0
-			screen_rect.position.y -= screen_rect.size.y + 2.0
-		token.native_health_lift = lift
+			screen_rect.position.y = free_y
+		token.native_health_lift = original_y - screen_rect.position.y
 		occupied.append(screen_rect)
 
 

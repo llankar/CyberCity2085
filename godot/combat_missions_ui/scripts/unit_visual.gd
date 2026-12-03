@@ -531,6 +531,11 @@ func _health_bevel(rect: Rect2,slant: float) -> PackedVector2Array:
 func _draw_segmented_health(color: Color) -> void:
 	var pixel := _screen_pixel()
 	var bar := _health_bar_rect()
+	if not model_body_visible and native_health_lift > 0.0:
+		var left := Vector2(bar.position.x - 3.0 * pixel.x, bar.get_center().y)
+		var anchor := left + Vector2(0, native_health_lift * pixel.y)
+		draw_line(left, anchor, Color(0.005, 0.015, 0.02, 0.95), 3.0 * pixel.x, true)
+		draw_line(left, anchor, Color(color, 0.8), pixel.x, true)
 	var fills := _health_segment_fills()
 	var gap := 1.5*pixel.x
 	var width := (bar.size.x-gap*(fills.size()-1))/fills.size()

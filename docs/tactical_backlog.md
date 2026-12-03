@@ -2915,3 +2915,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-NATIVE-IMPACT-BODY — Centre de l’impact vérifié sur le Phantom et trois silhouettes ennemies. Repli hors 3D exercé.
 
 - [x] GODOT-NATIVE-CHASSIS-IMPACTS — Impact métallique et dégâts vérifiés en combat sur quatre modèles alliés distincts.
+
+- [x] GODOT-NATIVE-HEALTH-STACK — Six barres au même point de projection séparées dans la scène de combat 3D.

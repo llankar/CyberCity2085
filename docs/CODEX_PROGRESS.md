@@ -5888,3 +5888,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - native_squad_silhouette_capture.gd --impact-chassis exerce le résolveur de tir contre Mantis, Titan, Combat Robot et Phantom dans le même combat sur Waterfront Docks. Godot 4.6.3 Compatibility, Full HD : quatre identifiants exacts, quatre tirs de 7 PV et quatre impacts au centre projeté vérifiés. Sélection et déplacement passent aussi.
 - Les captures montrent que les étincelles apparaissent sur la carrosserie. Le cadrage serré met encore en évidence des superpositions de silhouettes et de barres entre différents châssis. Le banc isole le résolveur de tir, sans prétendre couvrir les choix de cible de l’IA.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/native-impact-chassis. Suite : comparer la lisibilité des barres lorsque plusieurs châssis sont au même niveau de projection.
+
+### DONE — Séparation des barres de vie en formation serrée
+
+- Quand plusieurs barres natives se projettent au même endroit, chaque barre est levée jusqu’à la première position libre au-dessus des collisions détectées. Un trait discret relie la barre déplacée à sa hauteur d’ancrage.
+- Waterfront Docks, Godot 4.6.3 Compatibility, Full HD : six jauges superposées par le banc de test sont toutes séparées. Les pions retrouvent leurs positions avant les quatre tirs de contrôle. Les impacts et la sélection passent aussi.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/native-impact-chassis/stacked-health. Le cas forcé valide les rectangles de jauge et ne garantit pas la séparation des silhouettes ni le cadrage d’une pile en bord d’écran.
