@@ -5404,3 +5404,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les impacts sur robots, véhicules et armures motorisées utilisent le son métallique. Les autres unités utilisent le son organique. Le retour sonore du joueur est déclenché avec la réaction de la cible, y compris si celle-ci est différée par le vol du projectile.
 - Godot 4.6.3 : COMBAT_FEEDBACK_CHECKS_PASSED, avec vérification de l’attente avant le son. Trois tours natifs sur Convoy Crossing testent deux impacts métalliques par tour sur le Phantom. Server Room à 1080p : six tirs sur Rook, Hit observé, premier impact à 233 ms, et le mode réduit résout la séquence immédiatement après la pause d’ouverture.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/material-impact-audio. La sortie audio était désactivée. Le scénario dense relève maintenant les départs via les effets visuels, puisque les roquettes jouent à l’arrivée. Suite : comparer la lisibilité des impacts visuels sur les mêmes cibles.
+
+### DONE — Impacts visuels sur blindage et sur agent
+
+- Les cibles métalliques émettent un bref bouquet d’étincelles, les autres une onde compacte. Le centre de l’effet est dérivé de la hauteur du modèle natif. L’effet démarre avec la réaction Hit et les sons partagent la même classification de la cible.
+- Godot 4.6.3, 1080p : NATIVE_ROBOT_WEAPONS_PASS sur Convoy Crossing et DENSE_PHASE_PASS sur Server Room, avec effet organique pendant Hit de Rook. La réaction apparaît à environ 234 ms dans le scénario de tir. Combat Feedback passe en mode headless.
+- Captures relues dans E:/CyberCity2085-3d-lab/outputs/material-impact-visual. L’effet reste visible dans les deux scènes, mais la silhouette de la cible est partiellement masquée quand les grands robots se superposent. Suite : travailler la lecture des cibles dans les groupes serrés.

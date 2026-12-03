@@ -91,6 +91,7 @@ func run() -> void:
 			var animation: AnimationPlayer = board._actor_models.p0.model.get_meta("animation_player")
 			if animation.current_animation == "Hit" and animation.current_animation_position >= 0.06:
 				assert(not hit_times.is_empty())
+				assert(scene._visual_fx.effects.any(func(effect: Dictionary): return effect.kind == "impact_organic"))
 				await RenderingServer.frame_post_draw
 				assert(root.get_texture().get_image().save_png(output.path_join("agent-hit.png")) == OK)
 				captured_hit = true

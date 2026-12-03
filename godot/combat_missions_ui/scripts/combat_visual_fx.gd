@@ -31,6 +31,7 @@ func burst(kind: String, origin: Vector2, target: Vector2, delay: float = 0.0,
 	elif kind == "plasma": life = 0.85
 	elif kind == "throw": life = THROW_FLIGHT_TIME
 	elif kind == "salvo_rocket": life = flight_time
+	elif kind in ["impact_metal", "impact_organic"]: life = 0.26
 	effects.append({"kind":kind,"from":origin,"to":target,"age":-delay,"life":life})
 	if kind == "explosion" and quality > 0: burst("smoke",target,target,delay)
 	if kind == "throw": burst("explosion", target, target, delay + THROW_FLIGHT_TIME)
@@ -53,6 +54,9 @@ func _draw() -> void:
 		var a: Vector2 = e["from"]
 		var b: Vector2 = e["to"]
 		var kind: String = e["kind"]
+		if kind in ["impact_metal", "impact_organic"]:
+			_draw_body_impact(b, t, px, kind == "impact_metal")
+			continue
 		var col := Color(1,0.72,0.22,1-t)
 		if kind in ["psi","heal"]: col = Color(0.7,0.35,1,1-t) if kind == "psi" else Color(0.1,1,0.65,1-t)
 		elif kind == "plasma": col = Color(0.15,0.85,1,1-t)
@@ -146,6 +150,21 @@ func _draw() -> void:
 				var drift := Vector2(cos(angle),sin(angle)*0.65)
 				var p := b+(drift*t*(20+float(i%5)*10)+Vector2(0,-18*t+22*t*t))*px
 				draw_line(p,p-drift*6*px,col,1.8*px,true)
+
+func _draw_body_impact(center: Vector2, progress: float, px: float, metal: bool) -> void:
+	var fade := 1.0 - progress
+	if metal:
+		draw_circle(center, maxf(1.0, 4.0 * fade) * px, Color(1.0, 0.92, 0.66, fade), true)
+		var count := 7 if quality > 0 else 3
+		for i in range(count):
+			var angle := float(i) * TAU / count
+			var direction := Vector2(cos(angle), sin(angle) * 0.75)
+			var spark := center + direction * (5.0 + progress * (15.0 + float(i % 3) * 6.0)) * px
+			draw_line(spark, spark - direction * (6.0 * fade) * px, Color(1.0, 0.66, 0.24, fade), 1.7 * px, true)
+	else:
+		draw_arc(center, (5.0 + 13.0 * progress) * px, 0, TAU, 20, Color(1.0, 0.46, 0.40, fade), 2.0 * px, true)
+		draw_circle(center, 8.0 * fade * px, Color(1.0, 0.63, 0.51, 0.35 * fade), true)
+
 
 func _draw_rocket(origin: Vector2, target: Vector2, travel: float, age: float, px: float) -> void:
 	if quality > 0:

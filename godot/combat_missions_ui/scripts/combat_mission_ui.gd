@@ -2014,17 +2014,7 @@ func _present_player_attack_result(key: String, damage: int, hit: bool, lethal: 
 	return deferred
 
 func _impact_audio_event(target: Dictionary) -> String:
-	var role := str(target.get("role", ""))
-	var theme := str(target.get("enemy_theme", ""))
-	var asset := str(target.get("visual_asset", ""))
-	var asset_type := str(target.get("asset_type", ""))
-	if bool(target.get("is_vehicle", false)) or not str(target.get("vehicle_key", "")).is_empty():
-		return "hit_metal"
-	var plating := ["robot", "power_armor", "heavy_armor", "vehicle"]
-	for material_role: String in plating:
-		if role == material_role or material_role in theme or material_role in asset or material_role in asset_type:
-			return "hit_metal"
-	return "hit_organic"
+	return "hit_metal" if preload("res://scripts/unit_presentation.gd").has_metal_impact(target) else "hit_organic"
 
 func _overwatch_weapon(unit: Dictionary) -> String:
 	for action: String in unit.get("available_actions", []):

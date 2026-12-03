@@ -6,6 +6,18 @@ static func is_vehicle(data: Dictionary, key: String) -> bool:
 static func is_aircraft(data: Dictionary, key: String) -> bool:
 	return is_vehicle(data,key) and ("aerial" in key or "vtol" in key or "vtol" in str(data.get("vehicle_key","")))
 
+static func has_metal_impact(data: Dictionary) -> bool:
+	var asset := str(data.get("visual_asset", ""))
+	if bool(data.get("is_vehicle", false)) or is_vehicle(data, asset):
+		return true
+	var role := str(data.get("role", ""))
+	var theme := str(data.get("enemy_theme", ""))
+	var asset_type := str(data.get("asset_type", ""))
+	for tag: String in ["robot", "power_armor", "heavy_armor", "vehicle"]:
+		if role == tag or tag in theme or tag in asset or tag in asset_type:
+			return true
+	return false
+
 static func body_scale(data: Dictionary, key: String) -> float:
 	var requested:=clampf(float(data.get("size_scale",1)),.5,3.5)
 	# Preserve deliberate giants and the established vehicle scale.

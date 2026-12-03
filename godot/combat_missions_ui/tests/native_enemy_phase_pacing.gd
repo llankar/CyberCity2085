@@ -121,7 +121,9 @@ func run() -> void:
 				dispatch = now
 			if robot_weapons:
 				for effect: Dictionary in scene._visual_fx.effects:
-					if effect.kind in ["rail", "rocket"] and not robot_effects.has(effect.kind):
+					if effect.kind == "impact_metal" and ("hit_metal" not in audio_events or effect.age < 0.04):
+						continue
+					if effect.kind in ["rail", "rocket", "impact_metal"] and not robot_effects.has(effect.kind):
 						robot_effects[effect.kind] = true
 						if sample == 0:
 							assert(root.get_texture().get_image().save_png(output.path_join(effect.kind + "-shot.png")) == OK)
@@ -136,7 +138,8 @@ func run() -> void:
 		assert(observed_pending_hp == not reduced_motion and recipient.pending_impact_damage == 0)
 		assert(scene._hud._displayed_player_hp(0) == scene.player_units[0].hp)
 		if robot_weapons:
-			assert(robot_effects.has("rail") and robot_effects.has("rocket"), str(robot_effects))
+			assert(robot_effects.has("rail") and robot_effects.has("rocket") and robot_effects.has("impact_metal"),
+				str(robot_effects))
 			assert(audio_events.count("fire_laser") == 1 and audio_events.count("explosion_small") == 1,
 				str(audio_events))
 			assert("fire" not in audio_events and "fire_sniper" not in audio_events, str(audio_events))
