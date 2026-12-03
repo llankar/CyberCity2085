@@ -7032,3 +7032,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - `finish_faction_human_snipers.py` conserve les deux corps d’élite et leurs animations, adapte la livrée et attache un fusil de précision texturé avec un point de départ du tir. Deux maillages exacts sont intégrés au catalogue actif et au sélecteur de livraison.
 - Convoy Crossing passe trois phases ennemies avec les deux tireurs. Les deux effets partent de leurs canons, atteignent la cible et demandent le son de précision. Le premier essai ne connectait pas le nouvel identifiant de scénario au registre audio du test. Le relancement passe. Le test vérifie les événements, sans écoute du mix.
 - Comparatif, captures de tir et empreintes sous E:/CyberCity2085-3d-lab/outputs/human-faction-snipers. Le contrôle de livraison passe avec 122 cartes indexées, 92 GLB de carte et 258 exports d’acteurs. TODO : revoir la prise en main du fusil sous d’autres angles et intégrer au portable. Aucun test de campagne.
+
+### DONE — Alignement des canons des snipers humains à la pose de tir
+
+- La rotation corrective est calculée autour de la main au moment où le moteur échantillonne le départ du tir (0,22 s). Les sommets et normales des deux fusils et leur point de sortie changent. Les corps, prises d’animation et squelettes restent identiques.
+- Convoy Crossing confirme un alignement horizontal à moins de 6° de l’orientation tactique pour les deux fusils. Le seuil sur la ligne canon-cible tient compte du décalage entre le canon et le centre de la case. Les trois phases ennemies vérifient encore les origines des effets et les événements sonores.
+- Les GLB corrigés sont promus. Captures, journaux et empreintes sous E:/CyberCity2085-3d-lab/outputs/human-faction-snipers/alignment-corrected. TODO : intégrer au portable et contrôler le placement de la seconde main sous d’autres angles. Aucun test de campagne.

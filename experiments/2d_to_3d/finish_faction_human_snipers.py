@@ -4,16 +4,41 @@ from copy import deepcopy
 from pathlib import Path
 
 import numpy as np
+from scipy.spatial.transform import Rotation
 
+from append_agent_hit import clip_tracks, samples
 from compact_glb import compact
 from finish_faction_human_psi import grade_uniform
-from glb_document import Glb
+from glb_document import COMPONENTS, Glb
+from gltf_pose import matrix_trs, sample
 
 
 FINISHES = {
     "corp_37": ((.78, 1.12, 1.28), [.70, .83, 1.0, 1]),
     "corp_samurai": ((1.24, .83, .72), [1.0, .74, .57, 1]),
 }
+
+
+def shooting_hand_basis(actor, hand_index, frame=0.22):
+    nodes = actor.doc["nodes"]
+    parents = {child: index for index, node in enumerate(nodes) for child in node.get("children", [])}
+    tracks = {}
+    for target, sampler in clip_tracks(actor, "Shoot"):
+        size = COMPONENTS[actor.doc["accessors"][sampler["output"]]["type"]]
+        path = target["path"]
+        tracks[target["node"], path] = sample(
+            samples(actor, sampler["input"]),
+            np.asarray(samples(actor, sampler["output"])).reshape(-1, size),
+            frame, quaternion=path == "rotation",
+        )
+    basis = np.eye(3)
+    while True:
+        node = nodes[hand_index]
+        rotation = tracks.get((hand_index, "rotation"), node.get("rotation", [0, 0, 0, 1]))
+        basis = matrix_trs([0, 0, 0], rotation, [1, 1, 1])[:3, :3] @ basis
+        if hand_index not in parents:
+            return basis
+        hand_index = parents[hand_index]
 
 
 def fit_rifle(actor, donor, tint):
@@ -30,6 +55,15 @@ def fit_rifle(actor, donor, tint):
     local_normals = normals @ np.linalg.inv(bind[:3, :3])
     local_normals /= np.maximum(np.linalg.norm(local_normals, axis=1, keepdims=True), 1e-8)
     tip = local[positions[:, 2] >= positions[:, 2].max() - .016].mean(axis=0)
+    hand_index = next(i for i, node in enumerate(doc["nodes"]) if node["name"] == "hand_r")
+    pose = shooting_hand_basis(actor, hand_index)
+    barrel = pose @ (tip - (local.min(0) + local.max(0)) * .5)
+    # Adjust around the grip so the barrel follows the tactical shot heading.
+    yaw = Rotation.from_rotvec([0, -np.arctan2(barrel[0], barrel[2]), 0]).as_matrix()
+    correction = pose.T @ yaw @ pose
+    local = local @ correction.T
+    local_normals = local_normals @ correction.T
+    tip = correction @ tip
 
     paint = deepcopy(source["materials"][primitive["material"]])
     paint["name"] = "Corporate precision rifle"
@@ -60,7 +94,7 @@ def fit_rifle(actor, donor, tint):
     for node in nodes:
         if node["name"] == "CorpSamuraiBlade":
             node["name"] = "EquipmentHolstered_CorpSamuraiBlade"
-    hand = next(node for node in nodes if node["name"] == "hand_r")
+    hand = nodes[hand_index]
     hand.setdefault("children", []).extend((len(nodes), len(nodes) + 1))
     nodes.extend([{"name": "EquipmentDrawn_CorporateRifle", "mesh": mesh},
                   {"name": "WeaponMuzzle", "translation": tip.tolist()}])

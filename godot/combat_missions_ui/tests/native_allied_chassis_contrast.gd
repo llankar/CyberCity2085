@@ -126,11 +126,32 @@ func run() -> void:
 				push_error("Missing native action " + expected)
 				quit(1)
 				return
-			clip.seek(0.26, true)
+			clip.seek(0.22 if faction_snipers else 0.26, true)
 			if faction_snipers and not field.weapon_muzzle_position(enemy_key, scene._unit_tokens).is_finite():
 				push_error("Missing native rifle muzzle")
 				quit(1)
 				return
+			if faction_snipers:
+				var shooter: Node3D = field._actor_models[enemy_key].model
+				var recipient: Node3D = field._actor_models["p%d" % index].model
+				var rifle := shooter.find_child("EquipmentDrawn_CorporateRifle", true, false) as MeshInstance3D
+				var muzzle := shooter.find_child("WeaponMuzzle", true, false) as Node3D
+				var attachment := muzzle.get_parent() as BoneAttachment3D
+				var skeleton := attachment.get_parent() as Skeleton3D
+				var pose := skeleton.global_transform * skeleton.get_bone_global_pose(attachment.bone_idx)
+				var barrel: Vector3 = muzzle.position - rifle.get_aabb().get_center()
+				var bounds: AABB = recipient.get_meta("actor_bounds")
+				var shot: Vector3 = recipient.to_global(bounds.get_center()) - pose * muzzle.position
+				var axis: Vector3 = pose.basis * barrel
+				var horizontal_barrel := Vector2(axis.x, axis.z).normalized()
+				var forward := shooter.global_basis.z
+				var heading_alignment := horizontal_barrel.dot(Vector2(forward.x, forward.z).normalized())
+				var target_alignment := horizontal_barrel.dot(Vector2(shot.x, shot.z).normalized())
+				print("NATIVE_RIFLE_ALIGNMENT ", pairs[index][1], " heading=", heading_alignment, " target=", target_alignment)
+				if heading_alignment < 0.99 or target_alignment < 0.96:
+					push_error("Rifle barrel must follow the tactical heading and point near the target")
+					quit(1)
+					return
 			print("NATIVE_SPECIALIST_ACTION ", pairs[index][1], " ", expected)
 		await RenderingServer.frame_post_draw
 		assert(root.get_texture().get_image().save_png(output.path_join("pair-%d.png" % index)) == OK)

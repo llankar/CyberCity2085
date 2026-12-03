@@ -1269,3 +1269,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Vérifier les PSI humains Corp 37 et Corp Samurai pendant trois phases ennemies sur deux cartes.
 
 - [x] Intégrer les snipers humains Corp 37 et Corp Samurai avec leurs fusils et départs de tir natifs.
+
+- [x] Aligner les canons des snipers humains sur l’orientation tactique à la pose de tir.
