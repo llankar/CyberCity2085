@@ -394,6 +394,7 @@ def test_interior_floor_finish_preserves_walkable_surface(name, floor_node, colo
 @pytest.mark.parametrize("name", [
     "wasteland_outdoor_02_ashfield_ruins", "wasteland_inner_03_ruined_clinic",
     "wasteland_inner_01_abandoned_safehouse", "wasteland_inner_10_detention_block",
+    "wasteland_inner_09_underground_market",
 ])
 def test_wasteland_surface_finish_preserves_geometry(name):
     from hashlib import file_digest
@@ -422,6 +423,17 @@ def test_wasteland_surface_finish_preserves_geometry(name):
     finish_surfaces(expected, name)
     assert actual.doc == expected.doc
     assert actual.bin == expected.bin
+    if name == "wasteland_inner_01_abandoned_safehouse":
+        original = Glb(source).doc
+        tub, = [node for node in original["nodes"] if node["name"] == "Tub enamel shell"]
+        for index, mesh in enumerate(actual.doc["meshes"]):
+            previous = original["meshes"][index]
+            if index == tub["mesh"]:
+                old_part, = previous["primitives"]
+                new_part, = mesh["primitives"]
+                assert {**new_part, "material": old_part["material"]} == old_part
+            else:
+                assert mesh == previous
 
 
 @pytest.mark.parametrize("name", [

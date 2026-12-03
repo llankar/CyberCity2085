@@ -1153,3 +1153,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Refaire les imports complets et le démarrage isolé avec le portable actuel. Documenter les limites des preuves artistiques et tactiques.
 
 - [x] Adoucir les couronnements et les plans de travail d’Abandoned Safehouse et de Detention Block.
+
+- [x] Donner un émail distinct à la baignoire d’Abandoned Safehouse et une patine aux comptoirs d’Underground Market.

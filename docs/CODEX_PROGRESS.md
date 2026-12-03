@@ -6566,3 +6566,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Deux GLB promus couvrent quatre identifiants. Les données binaires et la scène hors matériaux restent identiques. Le premier test de Detention Block comparait à l’export antérieur au regroupement des maillages. Le test utilise désormais l’export optimisé précédent, identifié par SHA-256. Huit tests ciblés passent.
 - Les variantes 06 et 15 passent chacune trois phases avec cinq alliés et trois ennemis dans le Godot embarqué, chargé avec les GLB promus. P95 de 5,96 à 9,46 ms. Les retouches ne figurent pas encore dans les fichiers du package.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/wasteland-interior-coping. TODO : traiter les principaux meubles trop uniformes dans les autres intérieurs et vérifier les escouades complètes avant de renouveler le portable.
+
+
+### DONE — Émail, assises et comptoirs du Wasteland
+
+- Abandoned Safehouse : matériau d’émail propre à la baignoire, relief discret sur les assises. Underground Market : quatre comptoirs conservent le motif original et reçoivent une patine mate. Les modifications restent localisées et les silhouettes du mobilier sont identiques.
+- Les quatre captures natives avant et après passent. Neuf tests ciblés passent. Les buffers, les nœuds et la géométrie restent identiques. Seule la primitive de la baignoire change d’affectation de matériau. Deux GLB mis à jour servent quatre identifiants.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/wasteland-furniture-finish/comparison.png. TODO : comparaison de compositions complètes, puis renouvellement du portable avec les intérieurs promus.
