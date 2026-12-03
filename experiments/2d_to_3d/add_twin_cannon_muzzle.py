@@ -1,4 +1,4 @@
-"""Attach a sampled firing origin to an existing giant robot rig."""
+"""Attach a sampled firing origin to an existing actor rig."""
 import argparse
 from pathlib import Path
 
@@ -14,6 +14,8 @@ MUZZLES = {
     "missile-artillery": ("head", [-0.36774, 0.49451, -0.56423]),
     "anti-air": ("head", [-0.25420, 0.44497, 0.45829]),
     "combat-robot-salvo": ("head", [0.16307, 0.19068, 0.62969]),
+    # The visible harpoon tip is still skinned to the torso in Shoot.
+    "raider-harpoon": ("spine_02", [-0.222447, 0.071687, 0.70958]),
 }
 
 

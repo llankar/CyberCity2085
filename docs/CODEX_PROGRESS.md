@@ -5967,3 +5967,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Mesure sur le maillage RaiderHarpoonLauncher : ses 1 494 sommets sont rattachés à hand_r. Le point avant (+Z) de la géométrie correspond à [0.08819, -0.41965, 0.59366] dans l’espace de liaison de cet os.
 - Un GLB candidat ajoute WeaponMuzzle à cette position. Dans Godot 4.6.3 sur Convoy Crossing, la traînée part du point projeté à moins de 0,5 unité écran, mais elle apparaît au-dessus de la pointe visible. Échantillonner le début de Shoot au lieu de 0,22 s ne règle pas l’écart. Le candidat reste isolé, le modèle actif et le comportement de production sont conservés.
 - Candidat, journal et capture : E:/CyberCity2085-3d-lab/outputs/raider-harpoon-muzzle. Suite : comparer dans Godot la pointe du maillage déformé et le point importé au même instant avant de modifier le GLB actif.
+
+### DONE — Départ du tir sur la pointe du lance-harpon
+
+- Dans la pose de tir Godot, la pointe visible appartient au maillage du corps et suit principalement spine_02. Le point sur le maillage séparé, lié à la main, se projetait environ 55 pixels au-dessus. Le profil de génération raider-harpoon reproduit la position mesurée sur la pointe visible dans l’espace de spine_02.
+- Convoy Crossing, Godot 4.6.3 : le scénario passe avec le départ de traînée raccordé pour le commandant et le Nailgunner. La capture Full HD confirme l’alignement de la trajectoire. Le GLB a été intégré au catalogue local, avec sauvegarde de la version précédente et comparaison SHA-256 du candidat et de la copie active.
+- Fichiers : add_twin_cannon_muzzle.py et mixed_native_enemy_phase.gd. Preuves : E:/CyberCity2085-3d-lab/outputs/raider-harpoon-muzzle. L’effet reste une traînée balistique générique. Suite : reprendre la lisibilité des autres spécialistes à distance.

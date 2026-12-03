@@ -108,13 +108,13 @@ func run() -> void:
 			var animation: AnimationPlayer = board._actor_models["e%d" % index].model.get_meta("animation_player")
 			var expected := "PsiCast" if roles[index] == "psi" else "Shoot"
 			if animation.current_animation == expected and not observed.has(roles[index]):
-				if roles[index] == "elite":
+				if roles[index] in ["elite", "commander"]:
 					var key := "e%d" % index
 					var muzzle: Vector2 = board.weapon_muzzle_position(key, scene._unit_tokens)
-					assert(muzzle.is_finite(), "Nailgunner must expose an animated muzzle")
+					assert(muzzle.is_finite(), "%s must expose an animated muzzle" % roles[index])
 					var fire_effects: Array = scene._visual_fx.effects.filter(func(effect: Dictionary): return effect.kind == "fire")
 					assert(fire_effects.any(func(effect: Dictionary): return muzzle.distance_to(effect.from) < 0.5),
-						"Nailgunner fire must start at its animated muzzle")
+						"%s fire must start at its animated muzzle" % roles[index])
 				if roles[index] == "psi":
 					var origins: Array = scene._visual_fx.effects.filter(func(effect: Dictionary): return effect.kind == "psi")
 					assert(not origins.is_empty())
