@@ -754,6 +754,14 @@ func verify_wall_choice(scene, occupied: Array, output: String) -> bool:
 	if oracle.ap != 3 or oracle.stress != 0:
 		return false
 	scene._on_action_pressed("Move")
+	scene._camera.position = board.cell_to_world(flank)
+	scene._camera.zoom = Vector2.ONE * scene._close_zoom()
+	scene._camera.force_update_scroll()
+	scene._visual_cell_hovered(flank)
+	assert(board.path_cells.size() == flank_cost + 1)
+	assert(board.path_cover_label.is_empty(), "An opaque wall does not count as low cover")
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(output.path_join("wall-flank-preview.png")) == OK)
 	scene._on_cell_clicked(flank, true)
 	if oracle.position != flank or oracle.ap != 3 - flank_cost or not scene._is_enemy_visible_to_player(0):
 		return false

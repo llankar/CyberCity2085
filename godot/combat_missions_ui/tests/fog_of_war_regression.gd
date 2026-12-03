@@ -460,6 +460,15 @@ func run() -> void:
 	mission._player_visible_cells.erase(Vector2i(9, 9))
 	mission._visual_cell_hovered(Vector2i(7, 9))
 	assert(board.path_cover_label.is_empty(), "Hidden threats must not reveal cover status")
+	mission.player_units[1].position = Vector2i(7, 9)
+	mission._player_visible_cells[Vector2i(9, 9)] = true
+	mission._player_visible_cells[Vector2i(7, 8)] = true
+	mission._visual_cell_hovered(Vector2i(7, 8))
+	assert(board.path_cover_label == "LEAVES COVER")
+	mission._player_visible_cells.erase(Vector2i(7, 8))
+	mission._visual_cell_hovered(Vector2i(7, 8))
+	assert(board.path_cover_label.is_empty(), "Unseen destinations must not reveal cover status")
+	mission.player_units[1].position = Vector2i(5, 9)
 	mission.enemy_units.assign(saved_enemies)
 	mission._player_visible_cells = saved_visibility
 	mission.battle_started = false
