@@ -5667,3 +5667,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Dix-sept surfaces regroupées utilisent un acier usé plus sombre et moins réfléchissant pour les roues, attelages et guides. La capture au zoom maximal montre que les disques clairs ne détachent plus les wagons de la voie. Les roues conservent leur géométrie simple.
 - Godot 4.6.3, Compatibility, Full HD : sélection, rotation et déplacement du robot réussis, avec 377 appels visibles. Comparaison exacte : même bloc binaire, mêmes nœuds, mêmes meshes et mêmes 232 entrées de découpe.
 - Export promu avec copie de la finition précédente, empreinte portable actualisée et sélection vérifiée. Preuves : E:/CyberCity2085-3d-lab/outputs/trainyard-running-gear. Suite : appliquer la revue comparative à une autre famille de cartes.
+
+### DONE — Finition des chariots élévateurs sur deux cartes industrielles
+
+- Revue native groupée de Warehouse Floor, Dockside Terminal et Power Substation. Les trois scènes passent les contrôles de sélection 3D, rotation et déplacement du robot. Les chariots de Warehouse Floor et Dockside Terminal ont reçu une finition acier usé sur les mâts, fourches et toits. La peinture de sécurité orange est conservée et reçoit la rugosité du métal. Le premier essai teintait la peinture en vert et a été écarté.
+- Godot 4.6.3, Compatibility, Full HD : les deux variantes finales passent le même scénario. Les empreintes de découpe sont identiques, les nœuds, positions et UV sont préservés, et les appels visibles restent à 1 187 et 1 465. Les captures relues montrent surtout le gain sur les toits. Les silhouettes restent simples.
+- Deux exports activés avec sauvegardes et sélection portable confirmée. Preuves : E:/CyberCity2085-3d-lab/outputs/industrial-forklift-final. Suite : reprendre les grues et les conteneurs unis de Dockside Terminal.
