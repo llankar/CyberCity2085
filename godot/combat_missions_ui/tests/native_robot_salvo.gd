@@ -82,6 +82,8 @@ func run() -> void:
 	for cell: Vector2i in search:
 		if long_range and absi(cell.x - origin.x) + absi(cell.y - origin.y) < 10:
 			continue
+		if mixed_lethal and enemies.any(func(unit: Dictionary): return unit.position == cell):
+			continue
 		if scene._player_visible_cells.has(cell) and enemies.all(func(unit: Dictionary):
 			return absi(cell.x - unit.position.x) + absi(cell.y - unit.position.y) <= 2):
 			target = cell
@@ -128,7 +130,14 @@ func run() -> void:
 	scene._visual_cell_hovered(Vector2i(-1, -1))
 	assert(board.blast_preview_label.is_empty())
 	scene._visual_cell_hovered(target)
-	scene._apply_missile_salvo(target)
+	if mixed_lethal:
+		scene.objective.merge({"cell": target, "needs_marker": true, "interactive": true,
+			"progress_needed": 2, "interact_range": (target - origin).abs().x + (target - origin).abs().y}, true)
+		var before_progress: int = scene.objective_progress
+		scene._on_cell_clicked(target)
+		assert(scene.objective_progress == before_progress)
+	else:
+		scene._apply_missile_salvo(target)
 	assert(board.blast_preview_label.is_empty())
 	assert(not scene.battle_ended and (scene.turn_side == "ended") == final)
 	assert(scene._visual_fx.effects.any(func(effect: Dictionary): return effect.kind == "salvo_rocket") == not reduced_motion)

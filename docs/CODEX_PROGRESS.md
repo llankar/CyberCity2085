@@ -5643,3 +5643,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les infobulles des attaques de zone précisent le rayon et la perte de dégâts par case depuis le centre. La comparaison passe par les commandes de combat Godot et vérifie que chaque choix coûte 2 PA.
 - Sur terrain dégagé à six cases, Precision Shot retire 11 PV sur un tir réussi contrôlé. Missile Salvo retire 28 PV au total si trois ennemis sont espacés par une case, et 10 PV si les deux autres se trouvent hors du rayon. Ce cas ne mesure pas la rentabilité moyenne du tir ni les rencontres avec couverture.
 - Godot 4.6.3 headless : WEAPON_BALANCE_CHECKS_PASSED. Journal : E:/CyberCity2085-3d-lab/outputs/tactical-area-vs-precision/balance.log. Les valeurs de combat sont conservées.
+
+### DONE — Priorité de la visée de zone sur une case d’objectif
+
+- Avec une attaque de zone sélectionnée, cliquer sur un objectif à portée déclenche la frappe prévisualisée. Le test du témoin confirme que le clic avec Move permet toujours de progresser pour 1 PA.
+- Godot 4.6.3 Compatibility, Convoy Crossing, 1080p : NATIVE_ROBOT_SALVO_PASS. La fixture place temporairement un objectif interactif sur la case visée. Le clic touche les trois cibles et conserve la progression de l’objectif. Fog of War et Weapon Balance passent en headless. Le premier essai headless a révélé une référence d’effets absente dans la fixture, corrigée en exécutant cette assertion hors mode visuel.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/tactical-area-objective. Suite : revenir à la revue visuelle des familles de modèles et des cartes de production.

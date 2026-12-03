@@ -558,6 +558,20 @@ func run() -> void:
 	assert(mission.player_units[0].ap == 1, "insufficient AP cannot fire or spend objective AP")
 	mission.player_units[0].ap = 3
 	mission.enemy_units[0].hp = 0
+	mission.enemy_units.append({"hp": 20, "position": witness + Vector2i(0, 1)})
+	mission.selected_action = "Missile Salvo"
+	mission._update_player_visibility()
+	mission._visual_cell_hovered(witness)
+	assert(board.blast_preview_center == witness)
+	var was_visual: bool = mission.visual_mode
+	mission.visual_mode = false
+	mission._on_cell_clicked(witness, true)
+	mission.visual_mode = was_visual
+	assert(mission.objective_progress == 0 and mission.player_units[0].ap == 1)
+	assert(mission.enemy_units[1].hp == 11, "Clicking the empty objective resolves the aimed blast")
+	mission.enemy_units[1].hp = 0
+	mission.player_units[0].ap = 3
+	mission.selected_action = "MOVE"
 	mission._on_cell_clicked(witness, true)
 	assert(mission.objective_progress == 1 and mission.player_units[0].ap == 2)
 	mission.battle_ended = true

@@ -1112,10 +1112,10 @@ func _on_cell_clicked(cell: Vector2i, require_exact_target: bool = false) -> voi
 
 	# Objective interaction: clicking the objective cell when the active player
 	# is within interact_range and has AP triggers the mission-specific action.
-	# A visible hostile occupies the click when the player has selected an attack.
+	# A visible hostile or an explicitly aimed blast takes priority over the marker.
 	if not objective.is_empty() and objective.get("needs_marker", false) \
 			and objective.get("interactive", true) and not objective_completed and visible_target < 0 \
-			and atype != "ALLY_AID":
+			and atype not in ["ALLY_AID", "FIRE_AOE"]:
 		var obj_cell := objective["cell"] as Vector2i
 		if cell == obj_cell:
 			var active := _current_active_player()
