@@ -513,3 +513,25 @@ def test_corporate_robot_snipers_use_distinct_armed_meshes():
         primitive = model.doc["meshes"][0]["primitives"][0]
         meshes.append(model.values(primitive["attributes"]["POSITION"]))
     assert meshes[0] != meshes[1]
+
+
+def test_corporate_psi_specialists_have_a_moving_cast_gesture():
+    from append_agent_hit import clip_tracks, samples
+    from build_corporate_specialists import SPECIALISTS
+    from glb_document import Glb
+    from portable_catalogue import LAB, portable_actor_exports
+
+    if not (LAB / "current-catalogue/actors_3d/individual").is_dir():
+        pytest.skip("Experimental actor catalogue is not installed")
+    exports = portable_actor_exports()
+    for key in SPECIALISTS:
+        if not key.endswith("_psi"):
+            continue
+        model = Glb(exports[f"individual/{key}.glb"])
+        tracks = {
+            model.doc["nodes"][target["node"]]["name"]: samples(model, sampler["output"])
+            for target, sampler in clip_tracks(model, "PsiCast") if target["path"] == "rotation"
+        }
+        for joint in ("upper_arm.R", "forearm.R", "head"):
+            values = tracks[joint]
+            assert tuple(values[:4]) != tuple(values[12:16]), (key, joint)

@@ -122,6 +122,7 @@ ANIMATED_ACTOR_IDS = (
     "enemy_corp_37_power_armor_grunt", "enemy_corp_37_power_armor_elite",
     "enemy_corp_samurai_power_armor_grunt", "enemy_corp_samurai_power_armor_elite",
     "enemy_corp_37_power_armor_commander", "enemy_corp_samurai_power_armor_commander",
+    *(f"enemy_{faction}_power_armor_{role}" for faction in ("corp_37", "corp_samurai") for role in ("sniper", "psi")),
     "enemy_giant_robot_01_assault_mech",
     "enemy_giant_robot_02_quadruped_siege",
     "enemy_giant_robot_03_missile_artillery",
@@ -177,7 +178,7 @@ ANIMATED_ACTOR_IDS = (
     "vehicle_terrestrial_military_10_shield_generator_carrier",
     *(f"enemy_{faction}_robot_{role}"
       for faction in ("corp_37", "corp_samurai")
-      for role in ("grunt", "elite", "heavy", "commander", "sniper")),
+      for role in ("grunt", "elite", "heavy", "commander", "sniper", "psi")),
 )
 STATIC_WRECK_IDS = tuple(f"{key}_crashed" for key in ANIMATED_ACTOR_IDS if key.startswith("vehicle_aerial_"))
 RELEASE_ACTOR_IDS = ANIMATED_ACTOR_IDS + STATIC_WRECK_IDS

@@ -6150,3 +6150,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Fichiers : combat_mission_ui.gd, combat_visual_fx.gd et native_enemy_phase_pacing.gd. Godot 4.6.3, Compatibility, Full HD : trois phases sur Convoy Crossing, deux tireurs contre le Phantom. Ancrages, sons, impacts et affichage des PV contrôlés. Le scénario des robots lourds et le test d’équilibrage passent aussi.
 - Les deux phases sans capture pendant la mesure durent environ 0,90 s, avec un p95 de 2,20 à 2,26 ms. La passe avec enregistrement des PNG pendant les actions présente un pic de 196 ms et est conservée à part dans le journal. Preuves sur E:/CyberCity2085-3d-lab/outputs/story-robot-snipers/phase.
 - TODO : spécialistes PSI et snipers en armure motorisée, puis phases ennemies sur d’autres cartes coûteuses.
+
+### DONE — Variantes PSI et snipers en armure motorisée
+
+- Six GLB complètent les rôles corporatistes : quatre spécialistes PSI et deux snipers en armure motorisée. L’outil build_corporate_specialists.py utilise les maillages texturés existants, leur applique une livrée de faction et ajoute aux modèles PSI un geste animé du bras et de la tête.
+- Godot 4.6.3, Compatibility, Full HD : six apparitions utilisent leur identifiant exact dans Performance, Citadel, Expose et Seven Minutes. Les quatre variantes PSI jouent PsiCast pendant trois phases ennemies sur Convoy Crossing. Les deux passes sans écriture de PNG durent environ 0,64 s, avec un p95 de 3,33 à 3,73 ms. Quatre tests Python passent.
+- Fichiers : build_corporate_specialists.py, portable_catalogue.py, test_actor_catalogue_textures.py, visual_battlefield.gd et native_enemy_phase_pacing.gd. GLB et index local sur E:. Preuves sur E:/CyberCity2085-3d-lab/outputs/story-corporate-specialists.
+- TODO : vérifier les tirs des snipers en armure et profiler les phases complètes sur les cartes plus coûteuses. Les armures PSI reprennent les formes de leurs commandants, avec une texture et une animation PSI propres.
