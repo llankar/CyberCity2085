@@ -2921,3 +2921,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-NATIVE-HEALTH-STACK-VERTICAL-EDGES — Six jauges vérifiées près du haut, au centre et près du bas du viewport.
 
 - [x] GODOT-FACTION-PSI-ORIGIN — Acid Psychic et Dust Preacher vérifiés en phase ennemie avec le point de départ du lien PSI aligné.
+
+- [x] GODOT-GENERATED-FACTION-PSI — Identifiants Acid Psychic et Dust Preacher vérifiés du générateur au lancer natif.

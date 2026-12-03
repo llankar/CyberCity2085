@@ -5906,3 +5906,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le lien PSI part du centre projeté du lanceur après son orientation vers la cible. Sans cette mise à jour avant l’émission, le point de départ du Dust Preacher reflétait encore son orientation précédente.
 - Convoy Crossing, Godot 4.6.3 Compatibility, Full HD : Acid Psychic et Dust Preacher chargent chacun leur modèle exact, jouent PsiCast pendant une phase ennemie mixte et émettent le lien depuis le corps orienté. Deux phases terminées et deux cycles Defend réussis sur le même scénario.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/native-faction-psi. Ce contrôle vérifie la présentation de l’action. La sélection des variantes par le générateur selon la mission reste hors de ce scénario.
+
+### DONE — Variantes PSI issues du générateur de rencontres
+
+- mixed_native_enemy_phase.gd accepte une faction et vérifie l’identifiant choisi par le générateur du jeu avant le chargement 3D. Deux rencontres de risque 7, graine 42, sélectionnent Acid Psychic pour les mutants et Dust Preacher pour les raiders. Le banc rapproche trois ennemis générés pour observer la phase sans modifier leurs modèles ni leurs statistiques.
+- Convoy Crossing, Godot 4.6.3 Compatibility, Full HD : les deux modèles exacts jouent PsiCast et les deux liens partent du corps orienté. Les phases se terminent avec 179 PV côté mutant et 172 côté raider. Les tirs du tireur et le cycle Defend passent aussi.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/generated-faction-psi. Ce scénario couvre une composition par faction. Suite : examiner l’affectation des rôles dont l’apparence reste générique.

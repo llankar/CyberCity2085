@@ -11,13 +11,18 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() in [2, 3, 4], "Expected catalogue, evidence directory, optional defender ID and optional enemy PSI ID")
+	assert(args.size() in [2, 3, 4, 5], "Expected catalogue, evidence directory, optional defender ID, enemy PSI ID and faction")
 	var catalogue := args[0]
 	var output := args[1]
 	var defender_id := args[2] if args.size() >= 3 else ""
 	var actors := ACTORS.duplicate()
-	if args.size() == 4:
+	if args.size() >= 4:
 		actors["psi"] = args[3]
+	var generated := args.size() == 5
+	var mission := {"title": "Mixed enemy phase", "starting_enemy_count": 3, "risk_level": 3}
+	if generated:
+		mission.merge({"id": "native_psi_%s" % args[4], "enemy_theme": args[4],
+			"risk_level": 7, "starting_enemy_count": 6}, true)
 	root.size = Vector2i(1920, 1080)
 	const MAP := "wasteland_outdoor_11_convoy_crossing"
 	var handoff := output.path_join("handoff.json")
@@ -28,12 +33,14 @@ func run() -> void:
 		"accessibility": {"reduced_motion": false},
 		"map": {"path": "assets/maps/%s.png" % MAP, "environment": "wasteland",
 			"model_3d": catalogue.path_join("maps_3d/%s.glb" % MAP)},
-		"mission": {"title": "Mixed enemy phase", "starting_enemy_count": 3, "risk_level": 3},
+		"mission": mission,
 		"squad": [{"name": "Rook", "role": "samurai", "hp": 200, "max_hp": 200, "visual_asset": defender_id}],
 	}))
 	file.close()
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
 	scene.handoff_path = handoff
+	if generated:
+		seed(42)
 	root.add_child(scene)
 	await create_timer(0.25).timeout
 	var board = scene._battlefield
@@ -43,13 +50,23 @@ func run() -> void:
 	var origin: Vector2i = scene.player_units[0].position
 	var enemies: Array[Dictionary] = []
 	var roles := actors.keys()
+	var generated_by_role := {}
+	if generated:
+		for unit: Dictionary in scene.enemy_units:
+			if unit.enemy_subtype in roles:
+				generated_by_role[unit.enemy_subtype] = unit
+		assert(generated_by_role.has_all(roles))
+		assert(generated_by_role.psi.get("visual_asset", "") == actors.psi, str(generated_by_role.psi))
+		print("GENERATED_FACTION_PSI ", args[4], " ", generated_by_role.psi.visual_asset)
 	for cell: Vector2i in board.reachable_cells(origin, 6):
 		var distance := absi(cell.x - origin.x) + absi(cell.y - origin.y)
 		if distance < 2 or distance > 4 or not board.has_los(origin, cell, []):
 			continue
 		var role: String = roles[enemies.size()]
-		var unit: Dictionary = scene.enemy_units[0].duplicate(true)
-		unit.merge({"position": cell, "enemy_subtype": role, "enemy_theme": "", "visual_asset": actors[role]}, true)
+		var unit: Dictionary = generated_by_role[role].duplicate(true) if generated else scene.enemy_units[0].duplicate(true)
+		unit.position = cell
+		if not generated:
+			unit.merge({"enemy_subtype": role, "enemy_theme": "", "visual_asset": actors[role]}, true)
 		enemies.append(unit)
 		if enemies.size() == roles.size():
 			break
@@ -62,7 +79,8 @@ func run() -> void:
 	scene._camera.force_update_scroll()
 	board.sync_environment_actors(scene._unit_tokens, "p0")
 	for index in roles.size():
-		assert(board._actor_scenes.get("individual/" + actors[roles[index]]) != null)
+		var id: String = scene._unit_tokens["e%d" % index].visual_key if generated else actors[roles[index]]
+		assert(not id.is_empty() and board._actor_scenes.get("individual/" + id) != null)
 	if not defender_id.is_empty():
 		await verify_defend(scene, board, defender_id, output)
 	seed(1)
@@ -86,7 +104,8 @@ func run() -> void:
 				observed[roles[index]] = expected
 				await RenderingServer.frame_post_draw
 				assert(root.get_texture().get_image().save_png(output.path_join(roles[index] + ".png")) == OK)
-	assert(scene.turn_number == turn + 1 and observed.size() == roles.size(), str(observed))
+	assert(scene.turn_number == turn + 1 and (observed.has("psi") if generated else observed.size() == roles.size()),
+		str(observed))
 	print("MIXED_NATIVE_PHASE_PASS ", observed, " HP=", scene.player_units[0].hp)
 	quit(0)
 
