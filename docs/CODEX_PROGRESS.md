@@ -5803,3 +5803,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - finish_holo_square_cutaway.py prolonge le dallage de la place sous les six bâtiments relevés, avec un raccord progressif à la limite du masque. Le rendu masqué affichait auparavant des aplats étirés.
 - Holo Square, Godot 4.6.3 Compatibility, Full HD : découpe groupée, sélection et mouvement natifs passent avec le GLB candidat. La capture montre du dallage sous la façade ouest. Les jointures sous les cinq autres bâtiments restent à examiner visuellement.
 - Le GLB actif sur E: a été remplacé par le candidat après sauvegarde. La comparaison des buffers confirme que seule l’image du sol change, et les deux empreintes du candidat et du fichier actif concordent. Preuves : E:/CyberCity2085-3d-lab/outputs/holo-square-tactical/surface. Suite : reprendre les grandes faces visibles des bâtiments.
+
+### DONE — Joints de façade à Holo Square
+
+- La texture de béton existante reçoit des joints de panneaux décalés et des traces de ruissellement. La comparaison native en Full HD montre des pans plus structurés, avec un effet volontairement discret. Les éléments architecturaux restent ceux du GLB existant.
+- Le test Godot vérifie de nouveau le chargement exact des unités, la découpe d’escouade, la sélection par profondeur, la rotation et le déplacement. Le GLB candidat a été promu sur E: après sauvegarde. Seule l’image de couleur du béton diffère. Preuves : E:/CyberCity2085-3d-lab/outputs/holo-square-tactical/facades.
+- Suite : comparer les façades et les raccords de dallage sous les autres angles, puis reprendre un écart visible sur une autre famille de cartes.

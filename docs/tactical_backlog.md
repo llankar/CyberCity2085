@@ -2885,3 +2885,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-HOLO-SQUARE-SQUAD-CUTAWAY — Façade occultante masquée en vue d’escouade et retour à la cible active vérifiés.
 
 - [x] GODOT-HOLO-SQUARE-CUTAWAY-FLOOR — Dallage prolongé sous les six bâtiments et vue ouest vérifiée en combat.
+
+- [x] GODOT-HOLO-SQUARE-FACADE-PANELS — Texture de béton détaillée, comparaison tactique et promotion locale.
