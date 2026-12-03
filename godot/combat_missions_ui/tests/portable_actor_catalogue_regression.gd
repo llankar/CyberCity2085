@@ -12,6 +12,13 @@ const ARMOR_ACTION_CLIPS := {
 const SUPPORT_ACTION_CLIPS := {
 	"power_armor": ARMOR_ACTION_CLIPS,
 	"power_armor_heavy": ARMOR_ACTION_CLIPS,
+	"power_armor_aegis": ARMOR_ACTION_CLIPS,
+	"robot_k9_breacher": {
+		"idle": ["Idle"], "move": ["Walk"], "fire": ["Shoot"], "hit": ["Hit"], "death": ["Death"],
+	},
+	"robot_titan_combat": {
+		"idle": ["Idle"], "move": ["Walk"], "fire": ["Shoot"], "hit": ["Hit"], "death": ["Death"],
+	},
 	"robot_combat": {
 		"idle": ["Idle"], "move": ["Walk"], "fire": ["Shoot"], "missile_salvo": ["MissileSalvo"],
 		"cover": ["CoverStudy"], "hit": ["Hit"], "death": ["Death"],
@@ -62,9 +69,8 @@ func run() -> void:
 	var enemies_checked := 0
 	var vehicles_checked := 0
 	for key: String in index:
-		# An empty fallback kind makes each ID prove its exact portable selection.
 		var actor: Node3D = field._instantiate_actor_model("", key)
-		if actor != null and not actor.find_children("*", "MeshInstance3D", true, false).is_empty():
+		if actor != null and actor.get_meta("catalogue_model_key", "") == "individual/" + key and not actor.find_children("*", "MeshInstance3D", true, false).is_empty():
 			loaded += 1
 			for mesh: MeshInstance3D in actor.find_children("*", "MeshInstance3D", true, false):
 				if not mesh.get_layer_mask_value(2):
@@ -122,7 +128,7 @@ func enemy_action_clips(key: String) -> Dictionary:
 	clips["move"] = ["Wheel_Roll"] if key == "enemy_raider_05_bike_scout" else ["Walk"]
 	if key.begins_with("enemy_starver_") or key.begins_with("enemy_mutant_animal_"):
 		clips["melee"] = ["Melee"]
-	elif key in PSI_ENEMY_MODELS:
+	elif key in PSI_ENEMY_MODELS or (key.begins_with("enemy_corp_") and key.ends_with("_psi")):
 		clips["psi"] = ["PsiCast"]
 	else:
 		clips["fire"] = ["Shoot"]

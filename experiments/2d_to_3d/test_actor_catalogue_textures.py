@@ -14,6 +14,8 @@ def test_coverage_distinguishes_local_models_from_exact_production_exports():
     if not index.is_file():
         pytest.skip("Experimental actor catalogue is not installed")
     expected = json.loads(index.read_text(encoding="utf-8"))
+    source_atlases = Path(__file__).resolve().parents[2] / "assets/combat_visual/animations"
+    assert {atlas.stem for atlas in source_atlases.glob("*.json")} <= expected.keys()
     exports = portable_actor_exports()
     coverage = actor_coverage(expected, exports)
     assert set(coverage) == set(expected)

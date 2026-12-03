@@ -6177,3 +6177,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Sur RTX 5070 Ti, Full HD, trois phases denses avant et après par carte : Detention Block passe de 903 à 347 appels de rendu visibles moyens et Cyber Cafe de 943 à 219. Le p95 médian passe respectivement de 8,36 à 7,62 ms et de 8,63 à 7,80 ms. La première passe de Cyber Cafe après changement atteint 10,31 ms au p95. Les captures montrent les mêmes décors et zones masquées.
 - GLB promus sur E: et sélectionnés pour la production par les empreintes de optimized_map_exports.json. Originaux, captures et journaux sur E:/CyberCity2085-3d-lab/outputs/batched-interiors. Fichiers : batch_factory_details.py, native_batched_cutaway.gd et optimized_map_exports.json.
 - TODO : poursuivre la couverture réelle du catalogue et cibler les prochains terrains en fonction des mesures jouées.
+
+### DONE — Inventaire natif par identifiant
+
+- L’index de production correspond aux 122 cartes sélectionnables par le jeu, avec 92 fichiers GLB distincts. Godot 4.6.3 a importé les 122 entrées. Le contrôle par identifiant sait désormais charger une seule fois les fichiers partagés et propose --all. Deux alias de Transit Interchange ont confirmé ce comportement.
+- Les 233 identifiants des atlas d’origine et 11 ajouts sont sélectionnés individuellement, plus quatre exports génériques. Godot a instancié 244 sur 244 modèles exacts, dont 224 animés et 20 épaves statiques. Le routeur a vérifié 287 actions d’agents et soutiens, 750 actions d’ennemis et 60 contrats de véhicules. Deux tests Python passent.
+- Lacune confirmée : Novatek Hybrid existe dans les thèmes pris en charge, hors atlas d’origine. Un combat isolé avec ce thème emploie les silhouettes génériques pour Grunt, Heavy, Sniper et Elite. Il reste à créer et intégrer ces variantes ainsi que les autres rôles que le générateur peut choisir pour ce thème.
+- Fichiers : portable_actor_catalogue_regression.gd, portable_catalogue_check.gd et test_actor_catalogue_textures.py. Crosswalk et journaux sur E:/CyberCity2085-3d-lab/outputs/current-catalogue-audit. L’import natif et la sélection des clips ne constituent pas une revue artistique.

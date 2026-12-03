@@ -2968,3 +2968,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-ARMORED-SNIPER-FEEDBACK — Canons, effets, sons et impacts des deux armures vérifiés en phase ennemie.
 - [x] GODOT-DENSE-PHASE-PERF — Douze phases sans capture pendant la mesure, quatre cartes, cinq alliés et neuf ennemis.
 - [x] GODOT-BATCHED-INTERIORS — Detention Block et Cyber Cafe optimisés, boîtes de découpe vérifiées dans Godot.
+- [x] GODOT-CATALOGUE-EXACT-AUDIT — 122 cartes et 244 modèles individuels chargés par identifiant.
+- [ ] 3D-NOVATEK-HYBRID — Variantes de faction à créer pour les rôles réellement générés.
