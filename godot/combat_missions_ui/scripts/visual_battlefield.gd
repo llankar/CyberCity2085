@@ -474,6 +474,15 @@ func _environment_point_to_world(point: Vector3) -> Vector2:
 		_environment_uvs[3] - _environment_uvs[0], _environment_uvs[0])
 	return uv_to_world(projection.affine_inverse() * pixel)
 
+func actor_body_center(key: String) -> Vector2:
+	var actor: Node3D = _actor_models.get(key, {}).get("model")
+	if not is_instance_valid(actor) or not actor.visible:
+		return Vector2.INF
+	var bounds: AABB = actor.get_meta("actor_bounds", AABB())
+	if not bounds.has_volume():
+		return Vector2.INF
+	return to_global(_environment_point_to_world(actor.to_global(bounds.get_center())))
+
 
 func pick_native_combatant(screen_point: Vector2) -> Node2D:
 	if not has_environment_model():
@@ -590,10 +599,9 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 				actor.rotation.y = atan2(direction.x * GRID_COLS, direction.y * GRID_ROWS) + facing_offset
 			_update_actor_clip(actor, token.model_action, true)
 		if token.is_targeted:
-			var bounds: AABB = actor.get_meta("actor_bounds")
-			if bounds.has_volume():
-				var projected := _environment_point_to_world(actor.to_global(bounds.get_center()))
-				token.native_target_local = token.to_local(to_global(projected))
+			var body_center := actor_body_center(key)
+			if body_center.is_finite():
+				token.native_target_local = token.to_local(body_center)
 		elif token.native_target_local.is_finite():
 			token.native_target_local = Vector2.INF
 		if actor.has_meta("throw_equipment"):

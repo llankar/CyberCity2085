@@ -3772,6 +3772,11 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 		kind = VisualFX.ACTOR_FIRE_EFFECTS.get(str(attacker.unit_data.get("visual_asset", "")), kind)
 	var a: Vector2 = attacker.position-Vector2(0,attacker._sh*0.55)
 	var b: Vector2 = toward-Vector2(0,target._sh*0.5)
+	if visual_mode and aim_point == Vector2.INF and action_type in ["FIRE", "PSI"] \
+			and not target.model_body_visible and _battlefield.has_environment_model():
+		var native_center: Vector2 = _battlefield.actor_body_center(target_key)
+		if native_center.is_finite():
+			b = native_center
 	var throwing := kind == "fire" and str(attacker.unit_data.get("visual_asset", "")) == VisualFX.EXPLOSIVE_THROWER
 	if action_type == "FIRE" and bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
 		if throwing:

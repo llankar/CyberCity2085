@@ -189,6 +189,11 @@ func run() -> void:
 					if effect.kind == "impact_metal" and ("hit_metal" not in audio_events or effect.age < 0.04):
 						continue
 					if effect.kind in ["rail", "rocket", "impact_metal"] and not robot_effects.has(effect.kind):
+						if effect.kind in ["rail", "rocket"]:
+							var bounds: AABB = drone.get_meta("actor_bounds")
+							var expected: Vector2 = board.to_global(board._environment_point_to_world(
+								drone.to_global(bounds.get_center())))
+							assert(effect.to.is_equal_approx(expected), "The shot ends on the native drone body")
 						robot_effects[effect.kind] = true
 						if sample == 0:
 							assert(root.get_texture().get_image().save_png(output.path_join(effect.kind + "-shot.png")) == OK)

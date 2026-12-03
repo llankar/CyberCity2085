@@ -5870,3 +5870,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Une attaque PSI réussie affiche le stress réellement ajouté au moment de l’impact. Le journal utilise la même valeur et tient compte du plafond de 100. Le résultat létal conserve son affichage de mort.
 - Convoy Crossing, Godot 4.6.3 Compatibility, Full HD : après Psi Focus, un tir PSI manqué laisse Null à 67 de stress et 4 PA au tour suivant. Une attaque réussie dans le scénario complémentaire affiche +22 STRESS, remonte Null à 89 et le laisse à 2 PA. Le contrôle écarte les textes déjà présents avant la phase ennemie.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/psi-focus-renewed-pressure. Suite : reprendre les écarts de chargement ou de présentation visibles sur une autre famille d’unités.
+
+### DONE — Destination des tirs sur les modèles natifs
+
+- Le HUD et les trajectoires de tir partagent la projection du centre du modèle. Les tirs balistiques et PSI visent ce point sur les unités natives visibles. Une réaction avec point visé explicite conserve sa destination.
+- Convoy Crossing, Godot 4.6.3 Compatibility, Full HD : le test compare la destination du rail et de la roquette à la projection du Phantom. Trois phases résolues, PV 180, 160 puis 140. Les sons et impacts attendus passent, ainsi que Weapon Balance en headless.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/native-projectile-robot-center. Ce contrôle couvre le Phantom immobile et les deux armes lourdes. Suite : comparer la position de l’impact lui-même sur les châssis de tailles différentes.

@@ -2909,3 +2909,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-PSI-FOCUS-AP-OUTCOME — Gain potentiel annoncé et retour de 2 à 4 PA vérifié au tour suivant.
 
 - [x] GODOT-PSI-RENEWED-PRESSURE — Stress réel affiché à l’impact et récupération conditionnelle des PA vérifiée dans les deux issues.
+
+- [x] GODOT-NATIVE-PROJECTILE-ENDPOINT — Rail et roquette atteignent le centre projeté du Phantom, vérifié pendant trois phases.
