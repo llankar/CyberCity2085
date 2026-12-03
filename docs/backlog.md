@@ -1305,3 +1305,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Préserver dans la sélection portable les finitions validées de Holo Square, Freight Yard et Flooded Civic Square.
 
 - [x] Réconcilier la couverture de 256 GLB et vérifier la résolution native des clips, y compris les actions de soutien. La qualité artistique et les combats représentatifs restent en cours.
+
+- [x] Rejouer le soin du drone et les salves Titan/K-9 sur le catalogue actif. L’équilibrage comparé des options de soutien reste en cours.
