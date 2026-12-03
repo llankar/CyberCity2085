@@ -8,6 +8,10 @@ const RECRUITS := [
 	["robot_recruit_assault", "enemy_giant_robot_01_assault_mech"],
 	["robot_recruit_sentinel", "enemy_giant_robot_16_twin_cannon"],
 ]
+const ARMOR := [
+	["power_armor_aegis", "enemy_corp_37_power_armor_heavy"],
+	["power_armor", "enemy_corp_samurai_power_armor_heavy"],
+]
 
 const SNIPERS := [
 	["agent_diverse_11_rail_sniper", "enemy_corp_37_power_armor_sniper"],
@@ -35,7 +39,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 3 or (args.size() == 4 and args[3] in ["--recruits", "--snipers", "--legacy-specialists", "--faction-psi", "--faction-snipers", "--faction-sniper-elites"]),
+	assert(args.size() == 3 or (args.size() == 4 and args[3] in ["--armor", "--recruits", "--snipers", "--legacy-specialists", "--faction-psi", "--faction-snipers", "--faction-sniper-elites"]),
 		"Expected map GLB, actor root, evidence directory and optional scenario")
 	var legacy := "--legacy-specialists" in args
 	var faction_psi := "--faction-psi" in args
@@ -46,7 +50,10 @@ func run() -> void:
 		"--faction-psi": FACTION_PSI, "--faction-snipers": FACTION_SNIPERS, "--recruits": RECRUITS}.get(scenario, CHASSIS)
 	if elite_pair:
 		pairs = FACTION_SNIPER_ELITES
-	var robot_pair := pairs == CHASSIS or pairs == RECRUITS
+	var armor_pair := "--armor" in args
+	if armor_pair:
+		pairs = ARMOR
+	var support_pair := pairs in [CHASSIS, RECRUITS, ARMOR]
 	var enemy_themes: Array = {"--legacy-specialists": ["raider", "corp_37"],
 		"--snipers": ["corp_37_power_armor", "corp_samurai_power_armor"],
 		"--faction-psi": ["corp_37", "corp_samurai"],
@@ -65,13 +72,15 @@ func run() -> void:
 		"squad": [
 			{"name": "Corp 37 Elite" if elite_pair else "Rail Sniper", "role": "sniper", "visual_asset": pairs[0][0]},
 			{"name": "Samurai Elite" if elite_pair else "Heavy Breacher", "role": "samurai", "visual_asset": pairs[1][0]},
-		] if not robot_pair else [],
+		] if not support_pair else [],
 		"support_assets": [
-			{"id": "robot_a", "name": "Bastion" if pairs == RECRUITS else "K-9 Breacher", "asset_type": "combat_robot",
+			{"id": "support_a", "name": "Aegis" if armor_pair else ("Bastion" if pairs == RECRUITS else "K-9 Breacher"),
+				"asset_type": "power_armor" if armor_pair else "combat_robot",
 				"visual_asset": pairs[0][0], "hp": 70, "max_hp": 70},
-			{"id": "robot_b", "name": "Sentinel" if pairs == RECRUITS else "Titan", "asset_type": "combat_robot",
+			{"id": "support_b", "name": "Mantis" if armor_pair else ("Sentinel" if pairs == RECRUITS else "Titan"),
+				"asset_type": "power_armor" if armor_pair else "combat_robot",
 				"visual_asset": pairs[1][0], "hp": 70, "max_hp": 70},
-		] if robot_pair else [],
+		] if support_pair else [],
 	}))
 	file.close()
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
@@ -94,7 +103,7 @@ func run() -> void:
 		assert(cell != ally)
 		scene.enemy_units[index].merge({"position": cell, "visual_asset": pairs[index][1],
 			"is_giant": false, "size_scale": 0.75}, true)
-		if not robot_pair:
+		if not support_pair:
 			var enemy: Dictionary = scene.enemy_units[index]
 			enemy.erase("visual_asset")
 			enemy["enemy_theme"] = enemy_themes[index]
@@ -103,7 +112,7 @@ func run() -> void:
 	scene._update_player_visibility()
 	scene._sync_display()
 	scene._camera.zoom = Vector2.ONE * scene._close_zoom()
-	if not robot_pair:
+	if not support_pair:
 		for index in pairs.size():
 			var token = scene._unit_tokens["e%d" % index]
 			# Older sprite tables can point both roles at the same elite artwork.

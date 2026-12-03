@@ -1368,3 +1368,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Donner une géométrie propre à Bastion et Sentinel. Comparatifs natifs côte à côte, quatre attaques et deux tests de géométrie réussis.
 
 - [x] Donner aux snipers Corp 37 et Corp Samurai des profils distincts des élites. Comparatifs Godot, deux tests de géométrie et trois phases ennemies vérifiés.
+
+- [x] Différencier Aegis de l’armure lourde Corp 37 et vérifier son bouclier, son tir et son déplacement. Les cinq partages relevés par l’audit d’identité géométrique sont traités.

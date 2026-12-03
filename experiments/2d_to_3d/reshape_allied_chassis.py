@@ -46,11 +46,18 @@ def reshape(actor, chassis):
             scale[:, 0] += .32 * chest * upper
             scale[:, 2] += .21 * chest * upper
             y -= .16 * head * upper
-        else:
+        elif chassis == "sentinel":
             # Taper the top of the torso and raise the sensor housing.
             scale[:, 0] -= .24 * chest * upper
             scale[:, 2] += .13 * chest * upper
             y += .18 * head * upper
+        else:
+            # Aegis uses a low helmet and a deeper, flared upper chest plate.
+            collar = chest * smooth_between(y, 1.55, 2.03)
+            helmet = head * smooth_between(y, 1.88, 2.31)
+            scale[:, 0] += .30 * collar + .12 * helmet
+            scale[:, 2] += .30 * collar
+            y -= .16 * helmet
     x *= scale[:, 0]
     z *= scale[:, 2]
     normal /= scale
@@ -64,7 +71,7 @@ def reshape(actor, chassis):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("chassis", choices=("k9", "titan", "bastion", "sentinel"))
+    parser.add_argument("chassis", choices=("k9", "titan", "bastion", "sentinel", "aegis"))
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()

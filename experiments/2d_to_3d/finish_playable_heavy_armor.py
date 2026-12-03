@@ -12,7 +12,7 @@ from glb_document import Glb
 def finish(source, output, profile="heavy"):
     model = Glb(source)
     materials = model.doc["materials"]
-    if profile == "rook":
+    if profile in {"rook", "aegis"}:
         materials = [material for material in materials if material.get("name") == "Material_0"]
     material, = materials
     pbr = material["pbrMetallicRoughness"]
@@ -70,6 +70,12 @@ def finish(source, output, profile="heavy"):
         mask = np.clip((blue - red + .035) * 9, 0, 1)
         mask *= np.clip((.72 - rgb.max(axis=2)) * 4, 0, 1)
         graded = np.clip(rgb * [1.08, 1.32, 1.45] + [.035, .075, .095], 0, 1)
+    elif profile == "aegis":
+        # Refinish the pale armor as brass while retaining the joints, optics and shield.
+        neutral = rgb.max(axis=2) - rgb.min(axis=2)
+        mask = np.clip((.27 - neutral) * 5, 0, 1)
+        mask *= np.clip((rgb.mean(axis=2) - .36) * 4, 0, 1)
+        graded = np.clip(rgb * [1.01, .70, .31], 0, 1)
     elif profile == "rook":
         mask = np.clip((green - np.maximum(red, blue)) * 14, 0, 1)
         mask *= np.clip((.78 - green) * 5, 0, 1)
@@ -101,6 +107,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--profile", choices=("heavy", "standard", "infiltrator", "buggy", "trench-sniper", "rook", "cyber-doc", "corp-rail", "samurai-rail", "novatek", "k9-iff", "titan-iff"), default="heavy")
+    parser.add_argument("--profile", choices=("heavy", "standard", "infiltrator", "buggy", "trench-sniper", "rook", "aegis", "cyber-doc", "corp-rail", "samurai-rail", "novatek", "k9-iff", "titan-iff"), default="heavy")
     args = parser.parse_args()
     finish(args.source, args.output, args.profile)

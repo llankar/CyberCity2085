@@ -10,8 +10,9 @@ import pytest
 @pytest.mark.parametrize(("chassis", "donor"), [
     ("bastion", "enemy_giant_robot_01_assault_mech"),
     ("sentinel", "enemy_giant_robot_16_twin_cannon"),
+    ("aegis", "power_armor_aegis"),
 ])
-def test_recruit_reshape_changes_upper_geometry_without_moving_ground_contact(chassis, donor):
+def test_allied_reshape_changes_upper_geometry_without_moving_ground_contact(chassis, donor):
     import numpy as np
 
     from glb_document import Glb
@@ -25,6 +26,8 @@ def test_recruit_reshape_changes_upper_geometry_without_moving_ground_contact(ch
     original_document = json.loads(json.dumps(actor.doc))
     primitive = actor.doc["meshes"][0]["primitives"][0]
     original_attributes = primitive["attributes"].copy()
+    attached = actor.doc["meshes"][1:]
+    original_attached = json.loads(json.dumps(attached))
     before = np.frombuffer(actor.values(original_attributes["POSITION"]), "<f4").reshape(-1, 3)
     reshape(actor, chassis)
     after = np.frombuffer(actor.values(primitive["attributes"]["POSITION"]), "<f4").reshape(-1, 3)
@@ -34,6 +37,7 @@ def test_recruit_reshape_changes_upper_geometry_without_moving_ground_contact(ch
         assert actor.doc[key] == original_document[key]
     for key in original_attributes.keys() - {"POSITION", "NORMAL"}:
         assert primitive["attributes"][key] == original_attributes[key]
+    assert attached == original_attached
 
 
 @pytest.mark.parametrize("faction", ["corp_37", "corp_samurai"])
