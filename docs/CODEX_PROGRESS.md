@@ -5755,3 +5755,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 
 - unit_visual.gd conserve les messages de combat dans la zone visible dès qu’une partie de la barre de vie est à l’écran. Deux rangées supplémentaires permettent de répartir les messages simultanés près d’un coin.
 - weapon_balance_regression.gd place le centre de la barre hors du champ. Avec le cadrage seul, le huitième message chevauchait un autre message. Godot 4.6.3 headless confirme le cadrage et la séparation des huit messages après correction. Preuve : E:/CyberCity2085-3d-lab/outputs/impact-feedback-edge/weapon-fixed.log. Revue visuelle du cas en combat et revue des silhouettes ennemies encore ouvertes.
+
+### DONE — Contour des dégâts flottants en combat 3D
+
+- La capture Full HD montrait le signe moins contre le bord, malgré un rectangle de texte entièrement visible. unit_visual.gd réserve une marge proportionnelle à la taille du texte pour son contour.
+- native_enemy_hit_batch.gd --edge vérifie un tir réel à 11 dégâts contre Four Arm Brawler, Armored Queen et Long Claw. La barre est partiellement hors champ, le texte garde sa marge et chaque modèle joue Hit puis Idle. Godot 4.6.3 Compatibility, RTX 5070 Ti : les trois cas passent et le recadrage final est inspecté. Weapon Balance passe aussi en headless.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/impact-feedback-edge, native-margin.log, weapon-margin.log et edge-final.png. Cette caméra coupe les corps par construction. Suite : comparer leurs réactions et silhouettes avec les corps entièrement en vue au zoom tactique.

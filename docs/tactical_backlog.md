@@ -2869,3 +2869,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-DECORATIVE-VEHICLE-WATERFRONT — Capture de l’appareil natif et dégagement de 3 × 3 vérifiés sur Waterfront Docks.
 
 - [x] GODOT-IMPACT-FEEDBACK-EDGE — Messages d’impact cadrés et séparés dans le scénario de barre de vie partiellement hors champ.
+
+- [x] GODOT-IMPACT-OUTLINE-EDGE — Marge du contour vérifiée sur trois impacts de tir natifs, avec capture Full HD.

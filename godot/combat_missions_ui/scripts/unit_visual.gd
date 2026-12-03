@@ -422,10 +422,11 @@ func _create_float_text(text: String, color: Color) -> Label:
 	var extent := label.get_combined_minimum_size() * factor
 	var bar := _health_bar_rect()
 	var canvas := get_global_transform_with_canvas()
-	var view := get_viewport_rect()
+	var viewport_bounds := get_viewport_rect()
+	var view := viewport_bounds.grow(-6.0 * factor * zoom)
 	var start := Vector2(-extent.x * 0.5, bar.position.y - extent.y - 5.0 * factor)
 	var rise := 30.0 * factor
-	if view.intersects(canvas * bar):
+	if viewport_bounds.intersects(canvas * bar):
 		var screen_label := canvas * Rect2(start, extent)
 		var adjusted_x := clampf(screen_label.position.x, view.position.x, maxf(view.position.x, view.end.x - screen_label.size.x))
 		start.x = (canvas.affine_inverse() * Vector2(adjusted_x, screen_label.position.y)).x

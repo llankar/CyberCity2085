@@ -11,8 +11,8 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] == "--finish"),
-		"Expected starter handoff, evidence directory and optional --finish")
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--finish", "--edge"]),
+		"Expected starter handoff, evidence directory and optional --finish or --edge")
 	root.size = Vector2i(1920, 1080)
 	var combat = load("res://scenes/combat_mission_ui.tscn").instantiate()
 	combat.handoff_path = args[0]
@@ -29,19 +29,19 @@ func run() -> void:
 			target_cell = cell
 			break
 	assert(target_cell.x >= 0)
-	if args.size() == 3:
+	if "--finish" in args:
 		await check_finishing_shot(combat, target_cell, args[1])
 		quit()
 		return
 	for id: String in ENEMIES:
-		if not await check_hit(combat, target_cell, id, args[1]):
+		if not await check_hit(combat, target_cell, id, args[1], "--edge" in args):
 			quit(1)
 			return
 	print("NATIVE_ENEMY_HIT_BATCH_PASS")
 	quit()
 
 
-func check_hit(combat, target_cell: Vector2i, id: String, output: String) -> bool:
+func check_hit(combat, target_cell: Vector2i, id: String, output: String, edge: bool) -> bool:
 	var enemy: Dictionary = combat.enemy_units[0]
 	enemy.merge({"position": target_cell, "hp": 70, "max_hp": 70, "visual_asset": id}, true)
 	combat.player_units[1].ap = 4
@@ -61,12 +61,27 @@ func check_hit(combat, target_cell: Vector2i, id: String, output: String) -> boo
 	combat._on_unit_clicked(0, true)
 	assert(enemy.hp == 59 and combat.player_units[1].ap == 2)
 	assert(animation.current_animation == "Idle")
+	var token = combat._unit_tokens.e0
+	if edge:
+		combat._camera.force_update_scroll()
+		var canvas: Transform2D = token.get_canvas_transform()
+		var bar_center: Vector2 = token.get_global_transform_with_canvas() * token._health_bar_rect().get_center()
+		combat._camera.position += canvas.affine_inverse().basis_xform(bar_center - Vector2(-4, 225))
+		combat._camera.force_update_scroll()
 	var deadline := Time.get_ticks_msec() + 2000
 	while animation.current_animation != "Hit" and Time.get_ticks_msec() < deadline:
 		await process_frame
 	assert(animation.current_animation == "Hit")
 	await create_timer(0.10).timeout
 	await RenderingServer.frame_post_draw
+	if edge:
+		var bar: Rect2 = token.get_global_transform_with_canvas() * token._health_bar_rect()
+		var label: Label = token._feedback_label
+		assert(is_instance_valid(label) and label.text == "-11")
+		var bounds := label.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, label.get_combined_minimum_size())
+		var view := root.get_visible_rect()
+		assert(view.intersects(bar) and not view.has_point(bar.get_center()))
+		assert(view.grow(-5.0).encloses(bounds), "Impact text retains a margin for its outline")
 	assert(root.get_texture().get_image().save_png(output.path_join(id + ".png")) == OK)
 	deadline = Time.get_ticks_msec() + 2000
 	while animation.current_animation != "Idle" and Time.get_ticks_msec() < deadline:
