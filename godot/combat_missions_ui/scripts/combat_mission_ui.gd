@@ -132,6 +132,7 @@ var active_player_index: int = 0
 var _queued_player_index: int = -1
 var selected_target_index: int = 0
 var enemy_turn_timer  : float = 0.0
+var _pending_player_impacts := 0
 var _enemy_handoff_pending := false
 var _enemy_feedback_until := 0.0
 var _enemy_ranged_delay := 0.0
@@ -280,7 +281,7 @@ func _process(delta: float) -> void:
 			_try_finish_enemy_turn()
 			return
 		enemy_turn_timer = maxf(0.0, enemy_turn_timer - delta)
-		if enemy_turn_timer <= 0.0:
+		if enemy_turn_timer <= 0.0 and _pending_player_impacts == 0:
 			_resolve_enemy_turn()
 
 func _notification(what: int) -> void:
@@ -1813,7 +1814,7 @@ func _apply_missile_salvo(center_cell: Vector2i) -> void:
 		_present_player_attack_result(key, presentation.damage, true,
 			presentation.lethal_hp_before > 0, impact_delay, presentation.lethal_hp_before)
 	if impact_delay > 0.0:
-		create_tween().tween_callback(CombatSignals.audio_event.emit.bind("explosion_small")).set_delay(impact_delay)
+		_schedule_player_impact(impact_delay, CombatSignals.audio_event.emit.bind("explosion_small"))
 	else:
 		CombatSignals.audio_event.emit("explosion_small")
 	_selected_target_validity()
@@ -2097,10 +2098,17 @@ func _present_player_attack_result(key: String, damage: int, hit: bool, lethal: 
 		if not hit:
 			CombatSignals.audio_event.emit("miss")
 	if deferred:
-		create_tween().tween_callback(present).set_delay(delay)
+		_schedule_player_impact(delay, present)
 	else:
 		present.call()
 	return deferred
+
+func _schedule_player_impact(delay: float, present: Callable) -> void:
+	_pending_player_impacts += 1
+	create_tween().tween_callback(func():
+		present.call()
+		_pending_player_impacts -= 1
+	).set_delay(delay)
 
 func _impact_audio_event(target: Dictionary) -> String:
 	return "hit_metal" if preload("res://scripts/unit_presentation.gd").has_metal_impact(target) else "hit_organic"

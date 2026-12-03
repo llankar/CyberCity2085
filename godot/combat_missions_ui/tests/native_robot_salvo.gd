@@ -12,14 +12,15 @@ func _initialize() -> void:
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	assert(args.size() == 2 or (args.size() >= 3 and args.size() <= 4
-		and args[2] in ["--reduced-motion", "--long-range", "--mixed-lethal", "--final"]),
+		and args[2] in ["--reduced-motion", "--long-range", "--mixed-lethal", "--final", "--last-ap"]),
 		"Expected catalogue, evidence directory and optional scenario")
 	var robot := args[3] if args.size() == 4 else "robot_combat"
 	var robot_names := {"robot_combat": "Combat Robot", "robot_k9_breacher": "K-9 Breacher",
 		"robot_titan_combat": "Titan Combat Robot"}
 	assert(robot_names.has(robot))
 	var reduced_motion := "--reduced-motion" in args
-	var long_range := "--long-range" in args
+	var last_ap := "--last-ap" in args
+	var long_range := "--long-range" in args or last_ap
 	var mixed_lethal := "--mixed-lethal" in args
 	var final := "--final" in args
 	var catalogue := args[0]
@@ -98,6 +99,8 @@ func run() -> void:
 		scene._camera.position = (board.cell_to_world(origin) + board.cell_to_world(target)) * 0.5
 		scene._camera.force_update_scroll()
 	var hp_before: Array = enemies.map(func(unit: Dictionary): return unit.hp)
+	if last_ap:
+		scene.player_units[0].ap = scene._action_ap_cost("Missile Salvo")
 	var ap_before: int = scene.player_units[0].ap
 	scene._on_action_pressed("Missile Salvo")
 	scene._visual_unit_hovered(0, true)
@@ -145,6 +148,14 @@ func run() -> void:
 		scene._apply_missile_salvo(target)
 	assert(board.blast_preview_label.is_empty())
 	assert(not scene.battle_ended and (scene.turn_side == "ended") == final)
+	if last_ap:
+		assert(scene.turn_side == "enemy")
+		# Expire the phase timer while the projectile is still in flight.
+		scene.enemy_turn_timer = 0.0
+		scene._process(0.0)
+		assert(not scene._enemy_handoff_pending and scene.turn_number == 1)
+		# Leave the frame sampler time to verify the impact before allowing AI.
+		scene.enemy_turn_timer = 10.0
 	assert(scene._visual_fx.effects.any(func(effect: Dictionary): return effect.kind == "salvo_rocket") == not reduced_motion)
 	assert(scene._visual_fx.effects.any(func(effect: Dictionary):
 		return effect.kind == "explosion" and (effect.age < 0) == not reduced_motion))
@@ -158,7 +169,7 @@ func run() -> void:
 		assert(token.displayed_hp() == (enemies[index].hp if reduced_motion else hp_before[index]))
 		assert(not token._death and token.visible)
 	assert(actual_hp_loss == preview_loss)
-	if not final:
+	if not final and not last_ap:
 		assert(scene._hud._displayed_target_hp() == (enemies[0].hp if reduced_motion else hp_before[0]))
 	var flight_time := 0.0
 	var launcher: Node3D = board._actor_models.p0.model
@@ -217,8 +228,10 @@ func run() -> void:
 		assert(not bounds.any(func(other: Rect2): return other.intersects(rect)))
 		bounds.append(rect)
 	assert(scene.player_units[0].ap == ap_before - scene._action_ap_cost("Missile Salvo"))
-	if not final:
+	if not final and not last_ap:
 		assert(scene._hud._displayed_target_hp() == enemies[0].hp)
+	if last_ap:
+		assert(scene._pending_player_impacts == 0)
 	assert(root.get_texture().get_image().save_png(output.path_join("salvo.png")) == OK)
 	if final:
 		await create_timer(0.35).timeout
