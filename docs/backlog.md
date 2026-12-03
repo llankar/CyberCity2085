@@ -1311,3 +1311,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Restaurer les armes de reconnaissance de Phantom lors d’un handoff ancien sans liste d’actions. Vérifier leurs effets et le compromis précision/dégâts.
 
 - [x] Assembler les ressources 3D portables et vérifier les empreintes, Phantom et Factory Floor dense. Le paquet Windows autonome reste dans le lot de livraison.
+
+- [x] Assembler et vérifier le candidat portable 0fc40f33 avec le Godot embarqué, contrôler les 352 empreintes GLB et retirer la copie intermédiaire. La finition et le bilan de livraison global restent ouverts.
