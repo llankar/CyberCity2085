@@ -379,6 +379,42 @@ def test_longcoat_grade_preserves_gold_trim_and_deep_shadows():
     assert (gold, shadow, bright) == (0, 0, 0)
 
 
+def test_hover_drone_rotor_finish_preserves_hull_and_rotation():
+    from copy import deepcopy
+    from hashlib import sha256
+
+    from finish_hover_drone_rotor import finish_rotor
+    from glb_document import Glb
+    from portable_catalogue import LAB
+
+    key = "vehicle_aerial_military_05_attack_hover_drone.glb"
+    source = LAB / "current-catalogue/actors_3d/individual" / key
+    if not source.is_file():
+        pytest.skip("Experimental actor catalogue is not installed")
+    model = Glb(source)
+    if any(m["name"] == "Worn rotor alloy" for m in model.doc["materials"]):
+        source = LAB / "outputs/attack-hover-rotor" / ("original-" + key)
+        if not source.is_file():
+            pytest.skip("Original rotor export is unavailable")
+        model = Glb(source)
+    original = deepcopy(model.doc)
+    binary = sha256(model.bin).digest()
+    length = len(model.bin)
+    finish_rotor(model)
+    rotor, = (node["mesh"] for node in original["nodes"] if node["name"] == "TaxiRotor_1")
+    for i, mesh in enumerate(model.doc["meshes"]):
+        if i != rotor:
+            assert mesh == original["meshes"][i]
+    part, = model.doc["meshes"][rotor]["primitives"]
+    before, = original["meshes"][rotor]["primitives"]
+    assert {k: v for k, v in part["attributes"].items() if k != "TEXCOORD_1"} == before["attributes"]
+    assert part["indices"] == before["indices"]
+    assert model.doc["materials"][part["material"]]["pbrMetallicRoughness"]["baseColorTexture"]["texCoord"] == 1
+    assert model.doc["nodes"] == original["nodes"]
+    assert model.doc["animations"] == original["animations"]
+    assert sha256(model.bin[:length]).digest() == binary
+
+
 def test_shared_portable_map_files_preserve_source_geometry():
     from collections import defaultdict
     from hashlib import file_digest

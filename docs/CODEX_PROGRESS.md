@@ -6821,3 +6821,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - 215 captures ou vues groupées historiques correspondent aux empreintes GLB du portable d’après le dossier d’actifs de leurs handoffs. Huit autres modèles ont été recapturés avec le Godot livré parce que ces handoffs pointaient vers des exports antérieurs. Les deux groupes passent avec leurs modèles exacts. La planche recaptured.jpg a été examinée dans E:/CyberCity2085-3d-lab/outputs/current-portable-actor-proof.
 - Avec les 27 cadrages d’agents déjà indexés, actor-visual-evidence.json associe 250/250 identifiants à une vue et à une empreinte sur le portable 0dc962d5. Les 215 preuves historiques identifient le modèle et son dossier d’actifs. Elles ne constituent pas une nouvelle exécution sur le portable actuel.
 - TODO : examiner le dessus gris uniforme du rotor d’Attack Hover Drone en mouvement, puis reprendre les surfaces et poses encore signalées. La finition artistique exhaustive reste NOT VERIFIED.
+
+### DONE — Matière du rotor d’Attack Hover Drone
+
+- Le rotor reçoit une texture d’alliage bleui et des repères ocre en périphérie. Le fuselage, les sommets, les UV d’origine et la piste Rotor_Spin sont conservés. Une deuxième couche UV est ajoutée au seul rotor.
+- Deux essais Godot Full HD passent avec le modèle exact, et les images avant/après montrent les repères pendant la rotation. Le scénario vérifie le changement d’orientation du rotor entre deux images. Treize tests ciblés passent. Version promue, original conservé et preuves sur E:/CyberCity2085-3d-lab/outputs/attack-hover-rotor.
+- TODO : intégrer l’export au prochain portable et reprendre les cas visuels encore ouverts. Cette passe vérifie la rotation sur Convoy Crossing.

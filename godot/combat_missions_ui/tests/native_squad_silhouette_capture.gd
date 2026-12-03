@@ -449,6 +449,15 @@ func capture_individual_models(combat, output: String) -> void:
 		await RenderingServer.frame_post_draw
 		var model_id: String = combat.player_units[index].visual_asset
 		assert(root.get_texture().get_image().save_png(output.path_join(model_id + ".png")) == OK)
+		if model_id == "vehicle_aerial_military_05_attack_hover_drone":
+			var model: Node3D = field._actor_models[key].model
+			var rotor := model.find_child("TaxiRotor_1", true, false) as Node3D
+			assert(rotor != null)
+			var before := rotor.basis
+			await create_timer(.11).timeout
+			await RenderingServer.frame_post_draw
+			assert(not rotor.basis.is_equal_approx(before), "Rotor must turn in combat")
+			assert(root.get_texture().get_image().save_png(output.path_join(model_id + "-spinning.png")) == OK)
 	for token in tokens:
 		token.show()
 	camera.position = original_position
