@@ -121,6 +121,21 @@ func _check_resize(scene) -> void:
 	print("UNIFIED_INTERNAL_RESIZE_PASSED")
 
 
+func _check_native_units(scene, observed: Dictionary) -> bool:
+	for key: String in scene._unit_tokens:
+		var token = scene._unit_tokens[key]
+		if not token.is_visible_in_tree() or (token.displayed_hp() <= 0 and token.model_action != "death"):
+			continue
+		var actor: Node3D = scene._battlefield._actor_models.get(key, {}).get("model")
+		if not is_instance_valid(actor) or not actor.is_visible_in_tree() or token.model_body_visible:
+			push_error("Native actor missing on %s for %s (%s)" % [
+				scene.handoff.map.model_3d, key, token.unit_data.get("visual_asset", token.visual_key)])
+			quit(1)
+			return false
+		observed[key] = true
+	return true
+
+
 func run() -> void:
 	seed(2085)
 	var args := OS.get_cmdline_user_args()
@@ -144,11 +159,14 @@ func run() -> void:
 			break
 		await process_frame
 	assert(scene.battle_started, "combat did not deploy")
-	if "--qa-require-native" in args:
+	var require_native := "--qa-require-native" in args
+	var observed_native_units := {}
+	if require_native:
 		assert(scene._battlefield.has_environment_model(), "Packaged mission must load its native GLB")
-		scene._battlefield.sync_environment_actors(scene._unit_tokens, "p0")
-		assert(scene._battlefield._actor_models.has("p0") and not scene._unit_tokens.p0.model_body_visible,
-			"Packaged player unit must use a native model")
+		scene._battlefield.sync_environment_actors(scene._unit_tokens, "p%d" % scene.active_player_index)
+		if not _check_native_units(scene, observed_native_units):
+			return
+		assert(observed_native_units.has("p0"), "First player unit must be visible at deployment")
 		print("UNIFIED_NATIVE_3D_READY ", scene.handoff.map.model_3d)
 	if resumed:
 		var checkpoint: Dictionary = JSON.parse_string(JSON.stringify(preload("res://scripts/tactical_checkpoint.gd").capture(scene)))
@@ -184,6 +202,8 @@ func run() -> void:
 		assert(not scene.battle_ended, "retreat must require confirmation")
 		scene._execute_action("RETREAT")
 	while not scene.battle_ended and turns < 80 and actions < 320:
+		if require_native and not _check_native_units(scene, observed_native_units):
+			return
 		if not resumed and actions > 0 and scene.turn_side == interrupt_phase:
 			scene.set_process(false)
 			await process_frame
@@ -223,6 +243,8 @@ func run() -> void:
 			scene._end_player_turn()
 		await process_frame
 
+	if require_native:
+		print("UNIFIED_NATIVE_UNITS_CHECKED ", observed_native_units.keys())
 	assert(scene.battle_ended, "real objective loop did not reach a terminal outcome: actions=%d progress=%d marker=%s squad=%s status=%s" % [
 		actions, scene.objective_progress, scene.objective.get("cell"), scene.player_units.map(
 			func(unit: Dictionary): return [unit.get("position"), unit.get("hp")]), scene.status_line])

@@ -1379,3 +1379,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] Rejouer Data Theft vers la victoire dans le portable QA natif et expliquer l’issue du premier scénario.
 
 - [x] Data Theft : victoire 2/2 et retour depuis le portable QA natif. Le pilote équipé engage les menaces avant la progression vers l’objectif.
+
+- 3D-NATIVE-UNIT-VISIBILITY — DONE sur Warehouse Floor. Le test Godot vérifie chaque unité visible au déploiement et à chaque passage de la boucle du combat. Un repli sprite ou un modèle masqué interrompt le test et identifie la carte et le modèle concernés. Rejeu Windows depuis les sources avec le binaire Godot livré, à 1280 × 720 : 9 unités observées (4 alliés, 2 véhicules, 3 ennemis), victoire en 65 actions et 14 tours. Preuves sur E:/CyberCity2085-3d-lab/outputs/native-unit-visibility/final. Suite : appliquer le contrôle aux autres scénarios représentatifs et à la prochaine consolidation du portable. La fenêtre observée précédemment reste non identifiée.
