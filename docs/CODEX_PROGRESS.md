@@ -6408,3 +6408,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le Godot embarqué passe les combats isolés Novatek sur Convoy Crossing, tireurs corporatistes sur Factory Floor et les choix de couverture, contournement, garde et suppression sur Civic Center. Les phases mesurées durent 0,90 à 1,39 s. Un passage avec capture atteint 239 ms, les autres maxima 8 à 20 ms.
 - Distribution : E:/CyberCity2085-builds/cybercity-build-43f8b6667a464a6683e5c2771bb01069/dist/CyberCity2085. Preuves, rapports et captures sur E:/CyberCity2085-3d-lab/outputs/dec03-portable. La commande de suppression des intermédiaires a été rejetée par le contrôle d’exécution. Aucun octet récupéré lors de ce lot.
 - TODO : poursuivre la qualification artistique et l’équilibre en combat, puis vérifier les modifications ultérieures dans la livraison finale.
+
+### DONE — Attribution du pic de capture dans le package Windows
+
+- native_enemy_phase_pacing.gd permet de couper les captures pendant les mesures via CYBERCITY_TEST_PACE_CAPTURE=0. En mode capture, le rapport sépare la lecture GPU et l’encodage PNG par image.
+- Quatre essais avec le Godot embarqué passent, trois phases de chaque côté, pour les armures de précision sur Factory Floor et les spécialistes PSI sur Convoy Crossing. Au premier tour mesuré, les pics avec capture atteignent respectivement 222,09 et 187,71 ms. Sans capture en phase, les maxima sont de 9,89 et 9,30 ms. Lecture GPU 3,77 à 6,58 ms et écriture PNG 173,81 à 208,94 ms.
+- Les premiers pics rapportés provenaient de l’instrumentation de ces deux scénarios. Le résultat ne mesure pas tous les chargements à froid ni les cartes denses. Aucun changement de rythme ou de règles n’a été nécessaire sur cette observation. Rapports : E:/CyberCity2085-3d-lab/outputs/dec03-portable/capture-attribution/final-*.
+- TODO : poursuivre l’équilibrage ciblé des capacités de soutien et la qualification artistique.

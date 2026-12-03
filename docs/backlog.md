@@ -1111,3 +1111,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Quatre robots corporatistes spécialistes différenciés des méchas donneurs. Audit de 250 géométries distinctes sur le catalogue actif.
 
 - [x] Candidat Windows portable de décembre : contenu 3D actuel vérifié par SHA-256, chargements natifs et scénarios isolés avec le Godot embarqué.
+
+- [x] Isoler le coût de la capture Full HD des mesures du premier tour ennemi sur Factory Floor et Convoy Crossing.

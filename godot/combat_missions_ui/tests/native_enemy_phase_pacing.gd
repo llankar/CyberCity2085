@@ -207,11 +207,13 @@ func run() -> void:
 	var audio_listener := func(event: String): audio_events.append(event)
 	if robot_weapons or corporate_snipers:
 		scene.get_node("/root/CombatSignals").audio_event.connect(audio_listener)
+	var capture_timing := OS.get_environment("CYBERCITY_TEST_PACE_CAPTURE") != "0"
 	var phase_report: Array[Dictionary] = []
 	for sample in 3:
 		audio_events.clear()
 		seed(1)
 		var frames: Array[float] = []
+		var captures: Array[Dictionary] = []
 		var start := Time.get_ticks_usec()
 		var last := start
 		var dispatch := 0
@@ -263,8 +265,8 @@ func run() -> void:
 							drone.to_global(bounds.get_center())))
 						assert(effect.to.is_equal_approx(expected), "The shot and impact meet on the native drone body")
 						robot_effects[effect.kind] = true
-						if sample == 0:
-							assert(root.get_texture().get_image().save_png(output.path_join(effect.kind + "-shot.png")) == OK)
+						if sample == 0 and capture_timing:
+							captures.append(save_timed_capture(output.path_join(effect.kind + "-shot.png")))
 			if corporate_snipers:
 				for effect: Dictionary in scene._visual_fx.effects:
 					if effect.kind not in ["rail", "precision"] or robot_effects.has(effect.kind):
@@ -274,17 +276,17 @@ func run() -> void:
 					assert(muzzle.is_finite() and muzzle.is_equal_approx(effect.from))
 					assert(effect.to.is_equal_approx(board.actor_body_center("p0")))
 					robot_effects[effect.kind] = true
-					if sample == 0:
-						assert(root.get_texture().get_image().save_png(output.path_join(effect.kind + "-shot.png")) == OK)
+					if sample == 0 and capture_timing:
+						captures.append(save_timed_capture(output.path_join(effect.kind + "-shot.png")))
 			if corporate_psi:
 				for index in specialist_themes.size():
 					var key := "e%d" % index
 					var animation: AnimationPlayer = board.actor_animation_player(key)
 					if animation.current_animation == "PsiCast":
 						active_casts[key] = true
-				if sample == 0 and active_casts.size() == specialist_themes.size() and not robot_effects.has("psi"):
+				if capture_timing and sample == 0 and active_casts.size() == specialist_themes.size() and not robot_effects.has("psi"):
 					robot_effects["psi"] = true
-					assert(root.get_texture().get_image().save_png(output.path_join("psi-casts.png")) == OK)
+					captures.append(save_timed_capture(output.path_join("psi-casts.png")))
 			if recipient.pending_impact_damage > 0:
 				if corporate_psi:
 					assert(scene._visual_fx.effects.any(func(effect: Dictionary):
@@ -322,7 +324,7 @@ func run() -> void:
 			"p95_frame_ms": frames[ceili(frames.size()*.95)-1],
 			"p99_frame_ms": frames[ceili(frames.size()*.99)-1],
 			"max_frame_ms": frames.back(), "frames": frames.size(),
-			"capture_during_measurement": sample == 0 and (robot_weapons or specialists),
+			"capture_during_measurement": not captures.is_empty(), "captures": captures,
 		})
 		print("PHASE ", sample, " duration_ms=", (last-start)/1000.0,
 			" dispatch_ms=", (dispatch-start)/1000.0,
@@ -366,6 +368,17 @@ func run() -> void:
 	print("NATIVE_ENEMY_PHASE_PACING_PASS ", map_id, " with ", scene.player_units.size(),
 		" allies and ", enemy_count, " enemies")
 	quit()
+
+
+func save_timed_capture(path: String) -> Dictionary:
+	var start := Time.get_ticks_usec()
+	var image := root.get_texture().get_image()
+	var readback := Time.get_ticks_usec()
+	assert(image.save_png(path) == OK)
+	var report := {"name": path.get_file(), "readback_ms": (readback - start) / 1000.0,
+		"png_ms": (Time.get_ticks_usec() - readback) / 1000.0}
+	print("PHASE_CAPTURE ", report)
+	return report
 
 
 func verify_cover_choice(scene, occupied: Array, output: String) -> void:
