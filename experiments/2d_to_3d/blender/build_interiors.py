@@ -1264,6 +1264,27 @@ def build(name):
                 partition_cap,.055).parent = group
             box("Metro kiosk reader", (x,y-d*.30,.84), (w*.22,d*.061,.025),
                 console_glass,.012).parent = group
+            for side in (-1, 1):
+                front_x = x+side*w*.365
+                box("Metro kiosk side cover", (x+side*w*.439,y,.64),
+                    (w*.013,d*.244,.32), partition_cap,.02).parent = group
+                box("Metro kiosk side conduit", (x+side*w*.454,y,.42),
+                    (w*.009,d*.212,.042), rail,.013).parent = group
+                for bolt_y in (-.201,.201):
+                    box("Metro kiosk side fastener", (x+side*w*.456,y+d*bolt_y,.86),
+                        (w*.008,.028,.028), rail,.008).parent = group
+                box("Metro kiosk access panel", (front_x,y-d*.348,.53),
+                    (w*.056,d*.018,.27), partition_cap,.015).parent = group
+                box("Metro kiosk status light", (front_x,y-d*.369,.743),
+                    (w*.034,d*.008,.017), console_glass,.006).parent = group
+                for vent_z in (.36,.41,.46):
+                    box("Metro kiosk ventilation louver", (front_x,y-d*.369,vent_z),
+                        (w*.038,d*.008,.012), rail,.005).parent = group
+            box("Metro kiosk counter fascia", (x,y-d*.429,.66), (w*.285,d*.009,.046),
+                partition_cap,.016).parent = group
+            for offset in (-.18, 0, .18):
+                box("Metro kiosk fascia light", (x+offset*w,y-d*.440,.66),
+                    (w*.055,d*.006,.011), console_glass,.004).parent = group
             merge_fixture_meshes(group, "Metro information kiosk")
         elif metro and (kind == "table" or identifier.startswith("ticket_")):
             fixture = "metro_bench" if kind == "table" else "metro_ticket_machine"

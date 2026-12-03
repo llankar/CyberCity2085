@@ -6015,3 +6015,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - build_interiors.py donne à la banquette un châssis sur pieds, deux accoudoirs et trois assises avec dossiers séparés. Les coussins reprennent la texture de l’illustration d’origine et restent dans l’emprise relevée.
 - Blender 4.5.17 a exporté la ressource partagée par les cartes 01 et 06. Godot 4.6.3 a chargé la carte 01 en combat Full HD. Les accoudoirs et les séparations des coussins se distinguent au zoom testé. La finition latérale reste simple. Le test d’export des aménagements passe et compte les pièces sur les deux identifiants.
 - Fichiers : build_interiors.py et test_interior_batch.py. Preuves et sauvegarde précédente : E:/CyberCity2085-3d-lab/outputs/safehouse-seating. Suite : appliquer la revue à une autre famille de carte.
+
+### DONE — Kiosque de Metro Interchange
+
+- build_interiors.py ajoute des panneaux latéraux, des fixations, des ouïes et une signalisation lumineuse au kiosque central. Le test ciblé vérifie leurs matériaux exportés ainsi que les surfaces texturées de la station.
+- Le GLB actif conserve son ballast texturé, absent d’un export Blender brut. Seuls le maillage du kiosque et son origine de fusion ont été transférés dans la version active. Les extrêmes de son emprise correspondent à la version précédente. La comparaison confirme la conservation des images, du tampon d’origine et des autres nœuds et maillages.
+- Godot 4.6.3 charge et cadre le kiosque transféré en Full HD. La capture de détail désactive le brouillard pour inspecter les flancs. Fichiers : build_interiors.py et test_interior_batch.py. Preuves, script de transfert et sauvegarde : E:/CyberCity2085-3d-lab/outputs/metro-kiosk. Suite : vérifier que les variantes retouchées sont retenues par la préparation portable.
