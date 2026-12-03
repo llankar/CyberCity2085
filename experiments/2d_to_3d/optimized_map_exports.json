@@ -174,5 +174,9 @@
   "maps_3d/wasteland_city_04_flooded_civic_square.glb": {
     "source": "c97c5cd53d13ef652186e2dd1c579f4616d260be9aba46748497bdb73e8dea94",
     "optimized": "abf090ef160a30906a965d35864a42ef95e637d36643d03ceb392f7b14dc431a"
+  },
+  "maps_3d/city_district_civic_center.glb": {
+    "source": "d65879ec1768ccc430dde770a7a425ae8b39407d6e102d46ea5dfde82e26e468",
+    "optimized": "5982e84cad1c7bddc67cd14b6368e53a4ad3ec9fc43d93acb18748d00902bbf4"
   }
 }
