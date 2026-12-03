@@ -1449,6 +1449,7 @@ func _start_combat(source: String) -> void:
 					  turn_side, turn_number, combat_log,
 					  portrait_textures, status_line)
 
+	_add_recovery_wreck()
 	_spawn_all_tokens()
 	_build_visual_obstacles()
 	_sync_display()
@@ -3244,6 +3245,12 @@ func _update_player_visibility() -> void:
 	for cell: Vector2i in _player_visible_cells:
 		_explored_cells[cell] = true
 	_battlefield.set_fog(_player_visible_cells, _explored_cells)
+	for index in vehicle_units.size():
+		var vehicle := vehicle_units[index]
+		if vehicle.get("recovery_wreck", false):
+			var token = _unit_tokens.get("v%d" % index)
+			if is_instance_valid(token):
+				token.visible = _explored_cells.has(_cell_position(vehicle))
 	for prop: Node2D in _visual_obstacles:
 		var prop_cell: Vector2i = prop.tactical_cell
 		prop.visible = visual_quality > 0 and _explored_cells.has(prop_cell)
@@ -3478,6 +3485,27 @@ func _decorative_vehicles(vehicles: Dictionary) -> Array[Dictionary]:
 		var vehicle := vehicles.get(key, {}) as Dictionary
 		if not vehicle.is_empty(): result.append(vehicle)
 	return result
+
+func _add_recovery_wreck() -> void:
+	if not visual_mode or not _battlefield.has_environment_model() or _is_interior_map():
+		return
+	var art: String = {
+		"sm_act1_recon": "vehicle_aerial_military_05_attack_hover_drone_crashed",
+		"sm_act2_drone": "vehicle_aerial_military_09_electronic_warfare_drone_crashed",
+	}.get(_mission_data().get("id", ""), "")
+	if art.is_empty() or _battlefield._load_actor_scene("individual/" + art) == null:
+		return
+	var marker: Vector2i = objective.get("cell", Vector2i(-1, -1))
+	if marker.x < 0:
+		return
+	var reserved: Array[Vector2i] = [marker]
+	var cell: Vector2i = _battlefield.nearest_open_cell(marker, reserved)
+	if cell.x < 0:
+		return
+	vehicle_units.append({
+		"name": "Drone wreck", "role": "vehicle", "vehicle_key": art, "visual_asset": art,
+		"position": cell, "recovery_wreck": true, "hp": 1, "max_hp": 1,
+	})
 
 func _map_data() -> Dictionary:
 	var raw: Variant = handoff.get("map", {})

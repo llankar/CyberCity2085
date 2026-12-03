@@ -5,7 +5,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--boundary-aircraft", "--depth-fog", "--vehicle-parking", "--squad-angles", "--wreck-surfaces", "--impact-chassis", "--individual"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--boundary-aircraft", "--depth-fog", "--vehicle-parking", "--squad-angles", "--wreck-surfaces", "--impact-chassis", "--individual", "--recovery-wreck"]),
 		"Expected handoff path, evidence directory and optional visual check")
 	var output := args[1]
 	root.size = Vector2i(1920,1080)
@@ -145,6 +145,8 @@ func run() -> void:
 		await check_native_depth_fog(field)
 	if "--wreck-surfaces" in args:
 		await capture_flooded_wreck_surfaces(combat, output)
+	if "--recovery-wreck" in args:
+		await capture_recovery_wreck(combat, output)
 	if "--impact-chassis" in args:
 		await capture_chassis_impacts(combat, output)
 	print("NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS")
@@ -216,6 +218,34 @@ func check_health_stack(combat, stack_at: Vector2) -> void:
 		token.position = saved_positions[key]
 	field._layout_native_health_bars()
 	print("NATIVE_CHASSIS_HEALTH_STACK_PASS ", placed.size(), " at y=", stack_at.y)
+
+
+func capture_recovery_wreck(combat, output: String) -> void:
+	var field = combat._battlefield
+	var wrecks: Array = combat.vehicle_units.filter(func(unit: Dictionary): return unit.get("recovery_wreck", false))
+	assert(wrecks.size() == 1)
+	var wreck: Dictionary = wrecks[0]
+	var cell: Vector2i = wreck.position
+	var marker: Vector2i = combat.objective.cell
+	assert(not field.is_wall(cell) and cell != marker)
+	var key := "v%d" % combat.vehicle_units.find(wreck)
+	var token = combat._unit_tokens[key]
+	var expected: String = {
+		"sm_act1_recon": "vehicle_aerial_military_05_attack_hover_drone_crashed",
+		"sm_act2_drone": "vehicle_aerial_military_09_electronic_warfare_drone_crashed",
+	}[combat.handoff.mission.id]
+	var actor: Node3D = field._actor_models[key].model
+	assert(actor.get_meta("catalogue_model_key") == "individual/" + expected)
+	assert(not actor.has_meta("animation_player") and not token.model_body_visible)
+	assert(token.visible == combat._explored_cells.has(cell))
+	combat._explored_cells[cell] = true
+	combat._sync_display()
+	assert(token.visible)
+	combat._camera.position = field.cell_to_world(cell)
+	combat._camera.force_update_scroll()
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(output.path_join(expected + ".png")) == OK)
+	print("NATIVE_RECOVERY_WRECK_PASS ", expected, " cell=", cell, " objective=", marker)
 
 
 func capture_flooded_wreck_surfaces(combat, output: String) -> void:

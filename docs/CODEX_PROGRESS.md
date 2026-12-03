@@ -6852,3 +6852,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - La planche des vingt épaves aériennes a signalé deux coques peu distinctes des gravats. Les épaves d’Attack Hover Drone et d’Electronic Warfare Drone reçoivent un métal plus froid. Les marques de brûlure, le maillage, les UV et l’absence de clips sont conservés.
 - Quatre essais avant/après sur Convoy Crossing et Factory Floor passent. Godot vérifie que les deux modèles exacts restent statiques et posés au sol. Les originaux sont conservés et les deux textures promues. 23 tests ciblés passent. Preuves sur E:/CyberCity2085-3d-lab/outputs/aerial-wreck-material-review.
 - TODO : examiner des placements réels d’épaves et inclure les retouches au prochain portable. Les prises présentées utilisent les emplacements du scénario de revue.
+
+### DONE — Épaves décoratives dans les deux missions de récupération
+
+- Badlands Survey: Grid 7 et Recover Drone 7-Whiskey montrent désormais leur épave 3D respective sur une case libre près du marqueur, quand le modèle exact est disponible. La case de l’objectif reste réservée. L’épave apparaît avec l’exploration et reste hors des unités de combat.
+- Deux scènes isolées Godot utilisant les identifiants de mission réels passent. Scavenger Plaza place l’épave en (25, 15) pour un objectif en (24, 15). Convoy Crossing la place en (30, 17) pour un objectif en (29, 17). Le test contrôle le modèle statique exact et la visibilité liée au brouillard. Les premiers essais ont révélé un tableau non typé puis une clé véhicule manquante. Les deux erreurs ont été corrigées et les relances passent.
+- Preuves sur E:/CyberCity2085-3d-lab/outputs/story-recovery-wrecks. TODO : intégrer les placements et les deux textures au portable. Aucun déroulement de campagne effectué.

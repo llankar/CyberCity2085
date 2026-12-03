@@ -1208,3 +1208,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Intégrer le rotor et les deux coques retouchés au portable et vérifier les modèles exacts dans Godot.
 
 - [x] Reprendre le contraste des deux épaves de drones militaires et vérifier leur pose au sol.
+
+- [x] Placer les deux épaves 3D près des objectifs de récupération et contrôler leur apparition dans le brouillard.
