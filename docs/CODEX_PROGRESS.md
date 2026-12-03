@@ -6808,3 +6808,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le Godot embarqué du portable b06b60c8 a exécuté deux combats isolés jusqu’à la victoire. Même placement, trois adversaires et PV de déploiement de la comparaison Convoy Crossing. Les deux runs passent avec le code 0.
 - Rifle Burst : victoire au tour 3, Longshot finit à 29 PV. First Aid : victoire au tour 4, Longshot finit à 33 PV et Street Medic rend 13 PV au total. Le résultat retrouve le compromis observé sur Convoy Crossing pour ces deux tirages contrôlés. Les règles restent identiques. Les journaux, captures initiales et résultats sont sur E:/CyberCity2085-3d-lab/outputs/depot-composition-comparison.
 - TODO : regrouper les preuves de cadence, d’équilibre et de rendu sur la version de livraison. Les comparaisons contrôlées ne couvrent que les compositions, positions et graines exercées.
+
+### DONE — Portable 0dc962d5 avec les deux textures d’agents
+
+- Le portable est dans E:/CyberCity2085-builds/cybercity-build-07196fd4f1a44c799adef43d8b638ee1/dist/CyberCity2085. Les deux tests de démarrage passent, dont un avec PATH Windows réduit et profil vierge. La sauvegarde d’essai est relue. Les deux textures d’agents sont les seuls actifs modifiés selon la vérification SHA-256 comparée à b06b60c8.
+- Le registre matched-visual-evidence.json associe 122/122 cadrages de cartes et 27/27 cadrages d’agents aux empreintes GLB du portable. Ces cadrages documentent les vues rendues. La revue artistique exhaustive reste NOT VERIFIED.
+- Le Godot embarqué rejoue la marche des deux agents exacts, les trois phases denses de Factory Floor et les deux compositions de Maintenance Depot jusqu’à la victoire. Les deux compositions reproduisent leurs résultats précédents. Aucun test de campagne.
+- TODO : rattacher les preuves artistiques des 223 autres modèles aux empreintes du portable en privilégiant les familles à problèmes. Conserver distincts les contrôles d’import et les critères de finition artistique.

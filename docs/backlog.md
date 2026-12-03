@@ -1195,3 +1195,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Vérifier la lisibilité des deux textures d’agents pendant un déplacement natif de deux cases.
 
 - [x] Comparer Rifle Burst et First Aid jusqu’au débriefing dans Maintenance Depot avec des PV de déploiement.
+
+- [x] Livrer les textures de Longcoat Gunner et Drone Handler dans un portable autonome et rejouer les cas tactiques ciblés.
