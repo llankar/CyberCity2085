@@ -68,8 +68,7 @@ func run() -> void:
 							floor = height
 							floor_mesh = str(mesh.name)
 			print("TRACKED_FLOOR ", visual_id, " ", floor, " ", floor_mesh)
-			if expected_scanners > 0:
-				assert(absf(floor) < 0.03, "Hull must stay at ground level: " + visual_id)
+			assert(absf(floor) < 0.03, "Running gear must stay near the ground: " + visual_id)
 			if tread != null:
 				assert(not is_equal_approx(tread.current_animation_position, tread_start))
 			if not scanners.is_empty():

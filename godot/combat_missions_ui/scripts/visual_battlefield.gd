@@ -928,6 +928,9 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 			actor.set_meta("throw_equipment", throw_equipment)
 		var player := players[0] as AnimationPlayer
 		actor.set_meta("animation_player", player)
+		if visual_key in ["vehicle_terrestrial_military_01_battle_tank", "vehicle_terrestrial_military_05_railgun_destroyer"] \
+				and body.find_child("TankTrackShoes", true, false) != null:
+			_keep_scanned_road_wheels_static(player)
 		for skeleton: Skeleton3D in body.find_children("*", "Skeleton3D", true, false):
 			var muzzle_bone := skeleton.find_bone("ThrowReleaseSocket")
 			if muzzle_bone < 0:
@@ -1018,6 +1021,24 @@ func _visible_mesh_bounds(meshes: Array[Node]) -> AABB:
 		bounds = bounds.merge(mesh_bounds) if found else mesh_bounds
 		found = true
 	return bounds
+
+
+func _keep_scanned_road_wheels_static(player: AnimationPlayer) -> void:
+	if not player.has_animation("Wheel_Roll"):
+		return
+	# The scanned wheel meshes include fragments of the surrounding track.
+	# Animate the separate track shoes to keep those fragments above the road.
+	var roll := player.get_animation("Wheel_Roll").duplicate() as Animation
+	for index in range(roll.get_track_count() - 1, -1, -1):
+		var path := roll.track_get_path(index)
+		var target := String(path.get_concatenated_names()).get_file()
+		if target.begins_with("VehicleWheel_"):
+			roll.remove_track(index)
+	var library := player.get_animation_library("").duplicate() as AnimationLibrary
+	library.remove_animation("Wheel_Roll")
+	library.add_animation("Wheel_Roll", roll)
+	player.remove_animation_library("")
+	player.add_animation_library("", library)
 
 
 func _sync_wheel_roll(actor: Node3D, distance: float, radius: float) -> void:

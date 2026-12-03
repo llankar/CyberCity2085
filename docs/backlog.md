@@ -1348,3 +1348,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - [x] Aligner les véhicules natifs sur leurs maillages visibles. Vérification des quatre trajets et des trois variantes Civic Center réussie.
 - [ ] Corriger les roues du char et du Railgun Destroyer qui pénètrent le sol pendant leur rotation.
+
+- [x] Éliminer l’enfoncement des roues du Battle Tank et du Railgun Destroyer en animant leurs chenilles séparées. Virages, animation des patins et recul vérifiés.

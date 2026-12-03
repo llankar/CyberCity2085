@@ -57,9 +57,13 @@ func run() -> void:
 		passed = passed and not position.is_equal_approx(initial_shoes[i])
 		initial_shoes[i] = position
 	var forward := actor.basis.z if args[2] == "enemy_raider_05_bike_scout" else actor.basis.x
+	var scanned_road_wheels := args[2] in [
+		"vehicle_terrestrial_military_01_battle_tank",
+		"vehicle_terrestrial_military_05_railgun_destroyer",
+	] and actor.find_child("TankTrackShoes", true, false) != null
 	for i in range(wheels.size()):
 		var wheel := wheels[i] as MeshInstance3D
-		passed = passed and not wheel.basis.is_equal_approx(initial_wheels[i].basis)
+		passed = passed and wheel.basis.is_equal_approx(initial_wheels[i].basis) == scanned_road_wheels
 		passed = passed and wheel.position.is_equal_approx(initial_wheels[i].origin)
 	passed = passed and forward.normalized().dot((actor.position - start).normalized()) > .99
 	battlefield.sync_environment_actors(tokens, "v1")
