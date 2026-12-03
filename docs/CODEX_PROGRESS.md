@@ -6163,3 +6163,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les deux châssis portent maintenant une arme visible. Le Samurai reprend le Heavy Breacher équipé. Le script calcule la bouche de chaque canon sur le maillage de l’arme et l’attache à la main. Le Corpo 37 produit un tir de rail et le Samurai un effet de précision.
 - Godot 4.6.3 Compatibility, Full HD : trois phases ennemies sur Factory Floor, impacts, ancrages, sons et réconciliation des PV vérifiés. Les deux passes sans capture pendant la mesure durent environ 0,90 s, avec un p95 de 2,45 à 2,47 ms et des pics inférieurs à 9,5 ms. Trois tests Python passent.
 - Fichiers : build_corporate_specialists.py, test_actor_catalogue_textures.py, combat_visual_fx.gd et native_enemy_phase_pacing.gd. GLB précédents sauvegardés sur E:. Preuves : E:/CyberCity2085-3d-lab/outputs/armored-sniper-phase. TODO : mesurer le rythme des groupes plus nombreux en isolant le coût des captures.
+
+### DONE — Phases ennemies denses sur quatre terrains
+
+- native_enemy_phase_pacing.gd accepte une carte alternative et produit un rapport JSON par phase, avec p95, p99 et pic. Les douze mesures denses sont prises sans capture pendant la phase. Les captures Full HD sont enregistrées après la mesure.
+- Factory Floor, Detention Block, Cyber Cafe et Convoy Crossing, cinq alliés et neuf ennemis sur chaque carte. Godot 4.6.3 Compatibility, RTX 5070 Ti : trois phases par carte, toutes terminées, dégâts et PV affichés cohérents. Durée de 1,19 à 1,31 s, p95 de 7,30 à 9,69 ms, pic maximal de 33,46 ms.
+- Detention Block et Cyber Cafe approchent 903 et 943 appels de rendu visibles moyens, contre 245 pour Factory Floor et 161 pour Convoy Crossing. Les deux intérieurs restent les candidats prioritaires pour la réduction des appels de rendu. Preuves sur E:/CyberCity2085-3d-lab/outputs/dense-native-phases, summary.csv et journaux.
+- TODO : revoir les groupes de géométrie statique des deux intérieurs en conservant l’occultation et comparer les temps sur le même scénario.

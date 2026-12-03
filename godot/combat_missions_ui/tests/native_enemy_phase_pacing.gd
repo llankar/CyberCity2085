@@ -11,7 +11,8 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers", "--corporate-psi", "--armored-snipers"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers", "--corporate-psi", "--armored-snipers"])
+		or (args.size() == 4 and args[2] == "--factory-dense" and args[3].is_valid_identifier()),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args
 	var catalogue := args[0]
@@ -39,6 +40,9 @@ func run() -> void:
 		squad[0].merge({"name": "Street Medic", "visual_asset": "agent_diverse_06_street_medic",
 			"available_actions": ["Move", "Defend", "First Aid"]}, true)
 	var map_id := "city_industrial_factory_floor" if factory else "wasteland_outdoor_11_convoy_crossing"
+	var alternate_map := args.size() == 4
+	if alternate_map:
+		map_id = args[3]
 	if cover_choice:
 		map_id = "city_district_civic_center"
 	var map_model := OS.get_environment("CYBERCITY_TEST_MAP_MODEL")
@@ -50,7 +54,7 @@ func run() -> void:
 		"asset_base_dir": ProjectSettings.globalize_path("res://../.."),
 		"audio": {"enabled": false},
 		"accessibility": {"reduced_motion": reduced_motion},
-		"map": {"path": "assets/maps/%s.png" % map_id, "environment": "city" if factory or cover_choice else "wasteland",
+		"map": {"path": "assets/maps/%s.png" % map_id, "environment": "wasteland" if map_id.begins_with("wasteland_") else "city",
 			"model_3d": map_model},
 		"mission": {"title": "Mixed enemy phase", "starting_enemy_count": 3, "risk_level": 3,
 			"tactical_profile": {"command_radius_cells": 6} if cover_choice else {}},
@@ -151,7 +155,7 @@ func run() -> void:
 		quit()
 		return
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-	if dense:
+	if dense and not alternate_map:
 		await verify_squad_approach(scene, output)
 		measure_native_pointer_picks(scene)
 	var native_viewport: SubViewport = board._environment_view
@@ -160,6 +164,7 @@ func run() -> void:
 	var audio_listener := func(event: String): audio_events.append(event)
 	if robot_weapons or corporate_snipers:
 		scene.get_node("/root/CombatSignals").audio_event.connect(audio_listener)
+	var phase_report: Array[Dictionary] = []
 	for sample in 3:
 		audio_events.clear()
 		seed(1)
@@ -266,6 +271,13 @@ func run() -> void:
 		if corporate_psi:
 			assert(active_casts.size() == specialist_themes.size(), str(active_casts))
 		frames.sort()
+		phase_report.append({
+			"phase_ms": (last-start)/1000.0, "dispatch_ms": (dispatch-start)/1000.0,
+			"p95_frame_ms": frames[ceili(frames.size()*.95)-1],
+			"p99_frame_ms": frames[ceili(frames.size()*.99)-1],
+			"max_frame_ms": frames.back(), "frames": frames.size(),
+			"capture_during_measurement": sample == 0 and (robot_weapons or specialists),
+		})
 		print("PHASE ", sample, " duration_ms=", (last-start)/1000.0,
 			" dispatch_ms=", (dispatch-start)/1000.0,
 			" presentation_ms=", (last-dispatch)/1000.0,
@@ -282,6 +294,11 @@ func run() -> void:
 		print("NATIVE_ROBOT_WEAPONS_PASS")
 	if full_squad:
 		assert(root.get_texture().get_image().save_png(output.path_join("squad-after-phase.png")) == OK)
+	var report := FileAccess.open(output.path_join("phase-report.json"), FileAccess.WRITE)
+	report.store_string(JSON.stringify({"map": map_id, "allies": scene.player_units.size(),
+		"enemies": enemy_count, "adapter": RenderingServer.get_video_adapter_name(),
+		"renderer": RenderingServer.get_current_rendering_method(), "samples": phase_report}, "  "))
+	report.close()
 	print("NATIVE_ENEMY_PHASE_PACING_PASS ", map_id, " with ", scene.player_units.size(),
 		" allies and ", enemy_count, " enemies")
 	quit()
