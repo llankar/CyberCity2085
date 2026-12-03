@@ -1,4 +1,4 @@
-"""Weather tunnel and interchange cabinets and caps using their embedded steel."""
+"""Weather service fittings using steel textures already embedded in their maps."""
 
 import argparse
 from copy import deepcopy
@@ -9,7 +9,7 @@ from glb_document import Glb
 SURFACES = {"Interior service steel", "Partition cap", "Equipment enamel"}
 
 
-def finish(glb: Glb, subway_caps: bool = False) -> int:
+def finish(glb: Glb, profile: str = "transit") -> int:
     materials = glb.doc["materials"]
     steel = next(material["pbrMetallicRoughness"] for material in materials
                  if material["name"] == "Wall269 worn steel PBR")
@@ -17,10 +17,13 @@ def finish(glb: Glb, subway_caps: bool = False) -> int:
     changed = 0
     mesh_ids = range(len(glb.doc["meshes"]))
     surfaces = SURFACES
-    if subway_caps:
+    if profile == "subway":
         mesh_ids = sorted({node["mesh"] for node in glb.doc["nodes"]
                            if node.get("name", "").startswith("Batch_Occludable_column_")})
         surfaces = {"Brushed stair nosing"}
+    elif profile == "industrial":
+        surfaces = {"Partition cap", "Interior service steel", "Server bank graphite",
+                    "Substation conduit metal", "Substation switchgear casing"}
     for mesh_id in mesh_ids:
         mesh = glb.doc["meshes"][mesh_id]
         for primitive in mesh["primitives"]:
@@ -49,8 +52,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--subway-caps", action="store_true")
+    profiles = parser.add_mutually_exclusive_group()
+    profiles.add_argument("--subway-caps", dest="profile", action="store_const", const="subway")
+    profiles.add_argument("--industrial", dest="profile", action="store_const", const="industrial")
+    parser.set_defaults(profile="transit")
     args = parser.parse_args()
     model = Glb(args.source)
-    print(f"Finished {finish(model, args.subway_caps)} transit surfaces")
+    print(f"Finished {finish(model, args.profile)} service surfaces")
     model.save(args.output)
