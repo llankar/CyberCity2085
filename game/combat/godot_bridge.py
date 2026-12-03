@@ -256,6 +256,13 @@ def _asset_payload(asset, deployment_bonuses: dict[str, int]) -> dict[str, Any]:
         "power_armor": "power_armor",
         "heavy_armor": "power_armor_heavy",
     }.get(asset_type.lower())
+    asset_id = str(asset.id)
+    catalog_id, _, instance_suffix = asset_id.rpartition("_")
+    if asset_type == "combat_robot" and (
+        asset_id in {"robot_k9_01", "cat_robot_k9"}
+        or (catalog_id == "cat_robot_k9" and instance_suffix.isdigit())
+    ):
+        appearance = "robot_k9_breacher"
     return {
         "id": asset.id,
         "name": asset.name,

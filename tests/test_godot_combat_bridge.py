@@ -14,6 +14,7 @@ from game.character import Character
 from game.combat.godot_bridge import (
     GODOT_COMBAT_PROJECT_DIR,
     _agent_payload,
+    _asset_payload,
     _installed_3d_map,
     _map_payload,
     build_godot_combat_command,
@@ -24,7 +25,7 @@ from game.combat.godot_bridge import (
     write_godot_combat_handoff,
 )
 from game.gamestate import GameState
-from game.management.spec_ops_assets import ArmorRating, CombatRobot, WeaponHardpoint
+from game.management.spec_ops_assets import ArmorRating, CombatRobot, WeaponHardpoint, asset_catalog
 from game.mission_templates import MissionTemplate
 from game.ui.screens import settings_screen
 
@@ -40,6 +41,18 @@ def test_named_squad_uses_distinct_staged_tactical_appearances():
         assert _agent_payload(Character(name, role=role))["visual_asset"] == expected
         assert (Path("assets/units") / f"{expected}.png").is_file()
     assert "visual_asset" not in _agent_payload(Character("Rook", role="medic"))
+
+
+def test_k9_campaign_model_survives_purchase_and_rename():
+    assets = {asset.id: asset for asset in asset_catalog()}
+    breacher = assets["cat_robot_k9"]
+    for asset_id in ("cat_robot_k9", "cat_robot_k9_012", "robot_k9_01"):
+        breacher.id = asset_id
+        breacher.name = "Renamed"
+        payload = _asset_payload(breacher, {})
+        assert payload["visual_asset"] == "robot_k9_breacher"
+        assert {"Shock Burst", "Grenade"} <= set(payload["actions"])
+    assert _asset_payload(assets["cat_robot_titan_bot"], {})["visual_asset"] == "robot_combat"
 
 
 def test_equipped_weapon_and_cybereyes_modify_tactical_loadout():

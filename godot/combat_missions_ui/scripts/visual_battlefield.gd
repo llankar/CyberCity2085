@@ -796,6 +796,8 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		actor.set_meta("cutaway_focus", Vector2(0.28, 0.38))
 	if visual_key == "robot_combat":
 		actor.set_meta("cutaway_focus", Vector2(0.65, 0.42))
+	if visual_key == "robot_k9_breacher":
+		body.scale *= 0.55
 	if exact_aerial or visual_key in [
 		"vehicle_terrestrial_civil_01_neon_taxi",
 		"vehicle_terrestrial_civil_02_courier_van",
@@ -857,11 +859,12 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 			if socket != null:
 				actor.set_meta("weapon_muzzle_socket", socket)
 		if visual_key in [
+			"robot_k9_breacher",
 			"enemy_giant_robot_02_quadruped_siege",
 			"enemy_giant_robot_07_drone_carrier",
 			"enemy_giant_robot_09_spider_tank",
 		] and player.has_animation("Walk"):
-			actor.set_meta("walk_cycle_distance", 0.72)
+			actor.set_meta("walk_cycle_distance", 0.40 if visual_key == "robot_k9_breacher" else 0.72)
 		var wheel := body.find_child("VehicleWheel_*", true, false) as MeshInstance3D
 		if wheel == null:
 			wheel = body.find_child("CargoWheel_*", true, false) as MeshInstance3D
