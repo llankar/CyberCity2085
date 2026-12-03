@@ -1,5 +1,6 @@
 """Batch rigid map details while keeping their individual cutaway bounds."""
 
+import argparse
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -8,7 +9,8 @@ import bpy
 from mathutils import Matrix, Vector
 
 
-def main(source: Path, destination: Path, *, multi_material: bool = False) -> None:
+def main(source: Path, destination: Path, *, multi_material: bool = False,
+         static_groups: frozenset[str] = frozenset()) -> None:
     if source.resolve() == destination.resolve():
         raise ValueError("The candidate must use a different path from the source")
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -16,7 +18,9 @@ def main(source: Path, destination: Path, *, multi_material: bool = False) -> No
     groups = defaultdict(list)
     for obj in bpy.context.scene.objects:
         parent = obj.parent
-        if obj.type != "MESH" or parent is None or not parent.name.startswith("Occludable_"):
+        if obj.type != "MESH" or parent is None:
+            continue
+        if not parent.name.startswith("Occludable_") and parent.name not in static_groups:
             continue
         if obj.children or len(obj.data.polygons) > 1024 or not obj.material_slots:
             continue
@@ -38,7 +42,7 @@ def main(source: Path, destination: Path, *, multi_material: bool = False) -> No
             obj.select_set(True)
         active = objects[0]
         original_bounds = []
-        for obj in objects:
+        for obj in objects if parent.name.startswith("Occludable_") else ():
             corners = [Vector(corner) for corner in obj.bound_box]
             low = Vector(min(c[i] for c in corners) for i in range(3))
             high = Vector(max(c[i] for c in corners) for i in range(3))
@@ -68,7 +72,12 @@ def main(source: Path, destination: Path, *, multi_material: bool = False) -> No
 
 
 if __name__ == "__main__":
-    source_arg, destination_arg, *options = sys.argv[sys.argv.index("--") + 1 :]
-    if options not in ([], ["--multi-material"]):
-        raise ValueError(f"Unknown options: {options}")
-    main(Path(source_arg), Path(destination_arg), multi_material=bool(options))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("destination", type=Path)
+    parser.add_argument("--multi-material", action="store_true")
+    parser.add_argument("--static-group", action="append", default=[], metavar="NAME",
+                        help="Also batch direct meshes under this exact non-occluding parent name")
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    main(args.source, args.destination, multi_material=args.multi_material,
+         static_groups=frozenset(args.static_group))

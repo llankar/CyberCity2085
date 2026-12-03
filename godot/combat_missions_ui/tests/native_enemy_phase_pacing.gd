@@ -12,7 +12,7 @@ func _initialize() -> void:
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers", "--corporate-psi", "--corporate-psi-reduced", "--armored-psi-approach", "--armored-snipers", "--novatek"])
-		or (args.size() == 4 and args[2] in ["--factory-dense", "--cover-choice"] and args[3].is_valid_identifier()),
+		or (args.size() == 4 and args[2] in ["--factory-dense", "--cover-choice", "--squad"] and args[3].is_valid_identifier()),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args or "--corporate-psi-reduced" in args
 	var catalogue := args[0]

@@ -310,7 +310,7 @@ def test_bridge_deck_and_river_are_separated_in_height(street):
                 assert low < support["translation"][1] < high
 
 @pytest.mark.parametrize("name", ["city_exterior_rooftop_access", "city_rooftop_skybridge_spine"])
-def test_rooftop_wall_finish_is_selected_and_preserves_binary_geometry(name):
+def test_rooftop_wall_finish_is_selected_and_preserves_wall_and_deck_geometry(name):
     from glb_document import Glb
     from portable_catalogue import LAB, select_map_exports
 
@@ -323,16 +323,22 @@ def test_rooftop_wall_finish_is_selected_and_preserves_binary_geometry(name):
     selected = select_map_exports({key: source}, root, approvals)[key]
     assert selected == root / key
     before, after = Glb(source), Glb(selected)
-    assert before.bin == after.bin
-    original_materials = before.doc["materials"]
-    wall = next(node for node in before.doc["nodes"] if node.get("name") == "Rooftop canyon retaining walls")
-    adjusted_parts = after.doc["meshes"][wall["mesh"]]["primitives"]
-    for original, adjusted in zip(before.doc["meshes"][wall["mesh"]]["primitives"], adjusted_parts, strict=True):
-        assert adjusted["material"] == len(original_materials)
-        adjusted["material"] = original["material"]
-    finish = after.doc["materials"].pop()
-    assert finish["name"] == "Rooftop weathered blue-grey concrete"
-    assert before.doc == after.doc
+    for label in ("Rooftop canyon retaining walls", "Rooftop retaining wall coping", "Rooftop deck"):
+        original, revised = (
+            next(node for node in model.doc["nodes"] if node.get("name") == label)
+            for model in (before, after)
+        )
+        old_parts = before.doc["meshes"][original["mesh"]]["primitives"]
+        new_parts = after.doc["meshes"][revised["mesh"]]["primitives"]
+        for old, new in zip(old_parts, new_parts, strict=True):
+            for attribute in ("POSITION", "NORMAL", "TEXCOORD_0"):
+                assert before.values(old["attributes"][attribute]) == after.values(new["attributes"][attribute])
+            assert before.values(old["indices"]) == after.values(new["indices"])
+            if label == "Rooftop canyon retaining walls":
+                finish = after.doc["materials"][new["material"]]
+                assert finish["name"] == "Rooftop weathered blue-grey concrete"
+                assert finish["pbrMetallicRoughness"]["baseColorFactor"] == pytest.approx((.39, .50, .59, 1))
+
 
 def test_salt_flat_ground_finish_changes_only_selected_surface_color():
     from glb_document import Glb
@@ -384,8 +390,11 @@ def test_interior_floor_finish_preserves_walkable_surface(name, floor_node, colo
     assert material["baseColorFactor"] == color
     assert material["roughnessFactor"] == roughness
 
-@pytest.mark.parametrize("name", ["city_industrial_power_substation", "city_industrial_service_tunnel"])
-def test_industrial_batch_keeps_triangle_count_and_cutaway_groups(name):
+@pytest.mark.parametrize("name", [
+    "city_industrial_power_substation", "city_industrial_service_tunnel",
+    "city_rooftop_skybridge_spine", "city_exterior_rooftop_access", "city_district_apartment_block",
+])
+def test_map_batch_keeps_triangle_count_and_cutaway_groups(name):
     from glb_document import Glb
     from portable_catalogue import LAB, select_map_exports
 
@@ -411,3 +420,28 @@ def test_industrial_batch_keeps_triangle_count_and_cutaway_groups(name):
     assert new_nodes < old_nodes
     assert new_indices == old_indices
     assert new_groups == old_groups
+
+def test_neon_market_floor_is_embedded_in_portable_map():
+    from glb_document import Glb
+    from portable_catalogue import LAB, select_map_exports
+
+    source = catalogue_environment("city_exterior_neon_market_alley")
+    if not source.is_file():
+        pytest.skip("Build the experimental catalogue on E: first")
+    key = "maps_3d/city_exterior_neon_market_alley.glb"
+    root = LAB / "current-catalogue"
+    approvals = json.loads(Path(__file__).with_name("optimized_map_exports.json").read_text())
+    selected = select_map_exports({key: source}, root, approvals)[key]
+    assert selected == root / key
+    model = Glb(selected)
+    doc = model.doc
+    ground, = [node for node in doc["nodes"] if node.get("name") == "Neon Market source pavement"]
+    surface, = doc["meshes"][ground["mesh"]]["primitives"]
+    positions = doc["accessors"][surface["attributes"]["POSITION"]]
+    assert positions["min"] == [-20, -.03, -14]
+    assert positions["max"] == [20, -.03, 14]
+    assert positions["count"] == 6 and "TEXCOORD_0" in surface["attributes"]
+    texture = doc["materials"][surface["material"]]["pbrMetallicRoughness"]["baseColorTexture"]["index"]
+    image = doc["images"][doc["textures"][texture]["source"]]
+    view = doc["bufferViews"][image["bufferView"]]
+    assert model.bin[view["byteOffset"]:view["byteOffset"] + 8] == b"\x89PNG\r\n\x1a\n"

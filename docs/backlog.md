@@ -1127,3 +1127,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Police Records : carrelage mat et contraste corrigé. Les sept cartes industrielles ont été capturées et examinées en planche.
 
 - [x] Power Substation et Service Tunnel : regroupement du décor sans perte de triangles ni changement des occultations mesurées. Lot des quatre cartes de transport capturé.
+
+- [x] Neon Market Alley : intégrer le pavement 3D manquant. Regrouper les décors de Skybridge Spine, Rooftop Access et Apartment Block. Lot de 14 cartes urbaines revu.

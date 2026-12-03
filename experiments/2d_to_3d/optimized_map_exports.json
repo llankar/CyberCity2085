@@ -13,7 +13,7 @@
   },
   "maps_3d/city_exterior_neon_market_alley.glb": {
     "source": "99b5a2efa00e5863eab5a8a3faf37457db5106fcb179ad265cc9b160101b0220",
-    "optimized": "3d1f70a31ac1ca42ec4878f8651fc78c8cced65ea63f04102c9992de2f3e0fea"
+    "optimized": "452245a26ba35139067f1a220201129bc6eec9cc01f8623394cd121b7eac0443"
   },
   "maps_3d/city_interior_research_lab.glb": {
     "source": "dc84905a2b68070a5b50d90aab29413450149a3041a7478cbc2356838ca015b0",
@@ -77,11 +77,11 @@
   },
   "maps_3d/city_exterior_rooftop_access.glb": {
     "source": "e250649ca692684c72de6606e466a9b37775e71795c0f921cc44a25962a12771",
-    "optimized": "8ad8590ab657a2b5ba27c426d9d47b6bdc33743c548546ae1e3ba7d378df7af9"
+    "optimized": "0f5c57f63c9db04b315fe4c5270a67107666b1918d17f217e20daff1e31ae720"
   },
   "maps_3d/city_rooftop_skybridge_spine.glb": {
     "source": "4fd76e84e587b17a74d52109acbb93cbc579a5e93d49cb4063032e7915b18d56",
-    "optimized": "dae68785c765215fe6fc1b42b84aa3748ddef61cc3a4b2181e5eb3e80fc72a30"
+    "optimized": "ba81a4dc42b59f8cd97305cd056b86fc8cc9aabe7d3e928d27f454ae6aa44b27"
   },
   "maps_3d/wasteland_outdoor_12_salt_flat_ambush.glb": {
     "source": "106aeb57faba5166b7e652f59b49811f86683dd836dae1dec69ed833bac309e4",
@@ -98,5 +98,9 @@
   "maps_3d/city_industrial_service_tunnel.glb": {
     "source": "b1909c08874f3563f2e2caee6d5ae64f76b25e3703b822d3265a4b7a8e516dba",
     "optimized": "c0bc792c1e96ebc40aac2f57695ac06474aafb08f342b6d829039d587fe3631d"
+  },
+  "maps_3d/city_district_apartment_block.glb": {
+    "source": "eef4bea8601cdc65a1240118acdea42fce2c2395129e4e09bd7ed7b3338caad1",
+    "optimized": "1889cc10f0918df5d55d9dfe726cc384a9b8d590e97b8ff16473e23f30500837"
   }
 }
