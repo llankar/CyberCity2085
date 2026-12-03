@@ -2792,3 +2792,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Dernier agent intercepté par un Raider : résultat de mission après impact, vérifié en combat Godot 3D.
 
 - DONE — Deux réactions balistiques des Raiders sont espacées et leurs impacts s’affichent successivement. Vérifié en 3D sur Convoy Crossing.
+
+- DONE — Couverture des neuf animations des 27 agents humains vérifiée via le routeur Godot du catalogue actif (243 sélections).

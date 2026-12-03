@@ -5469,3 +5469,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les réactions balistiques visibles des Raiders réutilisent l’espacement de 130 ms des tirs adverses. Le compteur repart à zéro à chaque déplacement. Les points d’action, les trajectoires tactiques et les dégâts sont calculés comme avant.
 - Godot 4.6.3, OpenGL, Convoy Crossing, 1080p : ENEMY_REACTION_LETHAL_PASS avec deux Raiders et le dernier agent. Le test exige les trois états visibles successifs (5 PV, 1 PV, puis mort) avant le résultat. Capture et journal : E:/CyberCity2085-3d-lab/outputs/raider-overwatch-pair.
 - Le test couvre une case d’interception commune. Il reste à examiner les réactions sur plusieurs cases d’un même trajet.
+
+### DONE — Routage des animations des 27 agents humains
+
+- portable_actor_catalogue_regression.gd vérifie désormais le clip choisi par le routeur de production pour neuf actions par agent, y compris couverture, PSI et soin. Les deux noms de clips de soin du catalogue sont acceptés.
+- Godot 4.6.3 sur le catalogue actif : 233/233 identifiants exacts chargés, 213 modèles animés et 243/243 actions d’agents dirigées vers le clip attendu. Index et journal : E:/CyberCity2085-3d-lab/outputs/production-coverage-current/agent-action-dispatch. Le premier lancement a pointé sur un sous-dossier trop profond. Le lancement corrigé a utilisé la racine actors_3d.
+- Cette mesure couvre le chargement et le routage, sans évaluer les poses. Suite : appliquer une vérification par rôle aux robots et aux armures, puis comparer les silhouettes de ces familles sur une carte représentative.
