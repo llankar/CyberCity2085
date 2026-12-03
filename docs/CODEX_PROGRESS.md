@@ -6778,3 +6778,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Vérification SHA-256 du contenu : 122 relevés et 122 identifiants pour 92 GLB, dont 40 exports optimisés. Godot embarqué importe 122/122 cartes et charge 250/250 modèles individuels, dont 230 animés. Journaux d’erreur d’import vides. Les tests de packaging et de catalogue passent, 58 sur 58.
 - Factory Floor passe trois phases avec cinq alliés et neuf hostiles. Six libellés restent distincts autour de 14 barres visibles. P95 8,67 à 10,01 ms en Full HD, pointe 39,05 ms. Maintenance Depot passe le double tir de réaction létal. Preuves à côté du dossier dist. Aucun test de campagne.
 - TODO : poursuivre la revue artistique des unités et des cartes ainsi que les comparaisons tactiques restantes avant de qualifier un portable de final. L’import des modèles et les contrôles d’animation n’établissent pas leur finition artistique.
+
+### DONE — Revue des 27 agents du portable b06b60c8
+
+- Sept scènes Godot sur Convoy Crossing au zoom tactique, avec 27 cadrages individuels Full HD. Les sept scénarios passent et vérifient chacun l’identité du maillage affiché. L’index associe chaque capture à l’empreinte SHA-256 du GLB livré. Trois planches examinées sur E:/CyberCity2085-3d-lab/outputs/agent-portable-b06b60c8-review.
+- Le fusil long de Rail Sniper, le manteau de Trench Sniper et le tablier de Street Medic restent reconnaissables. La tenue olive de Drone Handler se confond avec le fond de ferraille malgré le casque vert. Le long manteau sombre de Longcoat Gunner présente un problème voisin au niveau des jambes.
+- TODO : comparer une finition textile ciblée sur Drone Handler sur Convoy Crossing et un terrain urbain. Les prises couvrent la pose et l’angle utilisés, et les retouches restent à produire.
