@@ -9,10 +9,16 @@ const ARMOR_ACTION_CLIPS := {
 	"idle": ["Idle"], "move": ["Walk"], "fire": ["Shoot"], "servo_punch": ["Melee"],
 	"cover": ["CoverStudy"], "hit": ["Hit"], "death": ["Death"],
 }
+const ROBOT_RECRUIT_ACTION_CLIPS := {
+	"idle": ["Idle"], "move": ["Walk"], "fire": ["Shoot"], "melee": ["Melee"],
+	"cover": ["CoverStudy"], "hit": ["Hit"], "death": ["Death"],
+}
 const SUPPORT_ACTION_CLIPS := {
 	"power_armor": ARMOR_ACTION_CLIPS,
 	"power_armor_heavy": ARMOR_ACTION_CLIPS,
 	"power_armor_aegis": ARMOR_ACTION_CLIPS,
+	"robot_recruit_assault": ROBOT_RECRUIT_ACTION_CLIPS,
+	"robot_recruit_sentinel": ROBOT_RECRUIT_ACTION_CLIPS,
 	"robot_k9_breacher": {
 		"idle": ["Idle"], "move": ["Walk"], "fire": ["Shoot"], "cover": ["CoverStudy"], "hit": ["Hit"], "death": ["Death"],
 		"missile_salvo": ["MissileSalvo"],
@@ -94,6 +100,10 @@ func run() -> void:
 					push_error("Missing native death clip on combatant: " + key)
 				var expected: Dictionary = AGENT_ACTION_CLIPS if key.begins_with("agent_") else SUPPORT_ACTION_CLIPS.get(key, {})
 				var enemy_model := key.begins_with("enemy_")
+				if key.begins_with("robot_recruit_") or key in ["enemy_corp_37_sniper", "enemy_corp_samurai_sniper"]:
+					if not actor.has_meta("weapon_muzzle_socket") and not actor.has_meta("weapon_muzzle_skeleton"):
+						missing_animations += 1
+						push_error("Missing native firing socket: " + key)
 				if enemy_model:
 					expected = enemy_action_clips(key)
 					enemies_checked += 1

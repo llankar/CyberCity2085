@@ -162,6 +162,12 @@ def test_source_launch_resolves_the_development_catalogue(tmp_path, monkeypatch)
                return_value=BattleMapEntry("warehouse", "warehouse.png", "Warehouse", "city", "industrial")), \
          patch("game.map_geometry.load_map_geometry", return_value={}):
         assert _map_payload(_mission())["model_3d"] == model.as_posix()
+        monkeypatch.delenv("CYBERCITY_DEV_3D_CATALOGUE")
+        monkeypatch.setattr("game.combat.godot_bridge._DEFAULT_DEV_3D_CATALOGUE", str(tmp_path))
+        assert _map_payload(_mission())["model_3d"] == model.as_posix()
+        monkeypatch.setenv("CYBERCITY_DEV_3D_CATALOGUE", "")
+        assert "model_3d" not in _map_payload(_mission())
+        monkeypatch.delenv("CYBERCITY_DEV_3D_CATALOGUE")
         monkeypatch.setattr("game.combat.godot_bridge.sys.frozen", True, raising=False)
         assert "model_3d" not in _map_payload(_mission())
 

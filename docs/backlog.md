@@ -1283,3 +1283,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Vérifier les PA, impacts et dégâts des attaques des deux robots recrutés dans les commandes normales de combat.
 
 - [x] Synchroniser l’impact de mêlée des robots recrutés et vérifier le mode mouvements réduits.
+
+- [ ] 3D-SOURCE-LAUNCH : vérifier visuellement le combat Ctrl+5 à partir du handoff Grid 7. La sélection du GLB par le pont est vérifiée.
