@@ -1105,3 +1105,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Donner aux robots alliés K-9 et Titan une caisse et un capot distincts des profils ennemis correspondants.
 
 - [x] Armures de précision Corpo 37 et Clan Samurai : profils et plaques propres, tir natif vérifié sur Factory Floor.
+
+- [x] Novatek : six profils de maille séparés de leurs donneurs, comparés et joués sur Convoy Crossing.

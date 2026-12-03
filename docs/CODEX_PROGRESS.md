@@ -6387,3 +6387,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - native_allied_chassis_contrast.gd --snipers charge les quatre identités exactes avant/après sur Convoy Crossing. La livrée produit le contraste le plus lisible. Le scénario d’origine sur les robots passe également.
 - native_enemy_phase_pacing.gd --armored-snipers passe trois phases sur Factory Floor, avec tir rail et tir de précision, sons, ancrages et PV vérifiés. Phases 0,89 à 0,97 s. Pic de 224 ms au passage avec capture, contre 8,6 à 8,8 ms ensuite. Captures, sauvegardes et journaux sur E:/CyberCity2085-3d-lab/outputs/corporate-sniper-armor-refit.
 - TODO : poursuivre la revue des autres géométries partagées et du package final.
+
+### DONE — Profils des six hybrides Novatek
+
+- build_novatek_hybrids.py donne à Grunt, Heavy, Sniper, Elite, PSI et Commander des proportions propres de casque et d’épaules. Les six GLB actifs ont été promus sur E:. Les appuis, les textures, le rig, les clips et les armes sont préservés. Le changement de silhouette reste discret au zoom tactique.
+- native_enemy_phase_pacing.gd --novatek : six identités exactes et six captures rapprochées avant/après, puis trois phases ennemies sur Convoy Crossing dans chaque configuration avec cinq alliés. Après refonte, les phases durent 1,13 à 1,39 s, avec un p95 de 6,10 à 7,12 ms. Planche et journaux sur E:/CyberCity2085-3d-lab/outputs/novatek-hybrid-profile.
+- L’audit du maillage actif trouve 246 géométries pour 250 identifiants. TODO : traiter les quatre doublons exacts entre robots corporatistes PSI/precision et méchas géants, puis poursuivre la revue artistique et le package final.

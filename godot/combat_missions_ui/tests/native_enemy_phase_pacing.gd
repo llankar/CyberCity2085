@@ -159,6 +159,21 @@ func run() -> void:
 	else:
 		for index in roles.size():
 			assert(board._actor_scenes.get("individual/" + actors[roles[index]]) != null)
+	if novatek:
+		var previous_position: Vector2 = scene._camera.position
+		var previous_zoom: Vector2 = scene._camera.zoom
+		scene._camera.zoom = Vector2.ONE * scene._close_zoom()
+		for index in scene.enemy_units.size():
+			var enemy: Dictionary = scene.enemy_units[index]
+			var model: Node3D = board._actor_models["e%d" % index].model
+			assert(model.visible and model.get_meta("catalogue_model_key") == "individual/" + enemy.visual_asset)
+			scene._camera.position = board.cell_to_world(enemy.position) - Vector2(0, 60)
+			scene._camera.force_update_scroll()
+			await RenderingServer.frame_post_draw
+			assert(root.get_texture().get_image().save_png(output.path_join(enemy.enemy_subtype + "-tactical.png")) == OK)
+		scene._camera.position = previous_position
+		scene._camera.zoom = previous_zoom
+		scene._camera.force_update_scroll()
 	var drone: Node3D = board._actor_models.p0.model
 	var recipient = scene._unit_tokens.p0
 	if armored_psi_approach:
