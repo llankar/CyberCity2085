@@ -1178,3 +1178,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - [x] Examiner Ruined Clinic 03 et Maintenance Depot 06 sous les quatre angles tactiques.
 - [x] Reprendre les matériaux des faces arrière et des chants de Ruined Clinic et Maintenance Depot et comparer les variantes.
+
+- [x] Refuser les captures portables de combat si un combattant visible utilise un sprite de repli.

@@ -6753,3 +6753,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les faces en béton, les chants et le dessus des murs reçoivent une finition mate. Les deux exports couvrent quatre identifiants. Géométrie, UV, textures sources et données binaires sont identiques aux sources.
 - Seize captures Godot natives Full HD produites, deux planches avant/après examinées. La différence est surtout visible sur les chants et le béton du dépôt. Le premier lancement a échoué faute de lien vers les modèles d’unités dans le dossier candidat. Le lancement corrigé a produit les 16 captures. Neuf tests de finition passent. Preuves sur E:/CyberCity2085-3d-lab/outputs/wasteland-wall-finish.
 - TODO : poursuivre la lisibilité des impacts dans les combats isolés. Les deux exports sont sélectionnés par empreinte pour le package final.
+
+### DONE — Refus des captures portables avec sprites de repli
+
+- La capture portable en mode entities vérifie le modèle effectivement attaché aux combattants visibles et l’identité des modèles déclarés. Le rapport lit aussi l’état du décor natif au lieu de déclarer cet état arbitrairement.
+- Ruined Clinic 03 dans Godot 4.6.3 : le portable complet passe avec le code 0. Le même GLB de carte dans un dossier privé des modèles de combattants est refusé avec le code 1 et identifie p0. Preuves sur E:/CyberCity2085-3d-lab/outputs/native-capture-guard. Cette passe contrôle le scénario de capture et la présence de modèles, pas le catalogue artistique complet.
+- TODO : poursuivre la lisibilité des impacts et la livraison finale.

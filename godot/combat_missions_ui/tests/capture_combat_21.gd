@@ -171,10 +171,6 @@ func run() -> void:
 		scene._set_visual_quality(capture_quality)
 		await create_timer(.05 if art_review else 2.15).timeout
 		if art_review:scene._banner.hide() # Inspect scenery after the transient turn announcement.
-		if not portable_maps.is_empty() and "--entities" in args:
-			for agent: Dictionary in payload.squad + payload["support_assets"]:
-				assert(scene._battlefield._actor_scenes.get("individual/" + agent.visual_asset) != null,
-					"Portable capture did not load the requested native model: " + agent.visual_asset)
 		assert(scene.environment_depth_enabled==intended_depth)
 		if "--entities" in args:
 			scene.enemy_units[1]["visual_asset"]="enemy_corp_37_robot_grunt"
@@ -182,6 +178,12 @@ func run() -> void:
 			scene.enemy_units[2]["enemy_theme"]="corp_37_power_armor"
 			scene._spawn_all_tokens()
 		if polish or art_review: stage_polish_scene()
+		if not portable_maps.is_empty() and "--entities" in args:
+			await process_frame
+			await RenderingServer.frame_post_draw
+			if not verify_native_combatants():
+				quit(1)
+				return
 		var tracked_move_checked := false
 		for dimensions: Vector2i in [Vector2i(1280,720),Vector2i(1920,1080),Vector2i(2560,1440)]:
 			if selected_size!=Vector2i.ZERO and dimensions!=selected_size: continue
@@ -307,7 +309,7 @@ func run() -> void:
 			benchmark=await benchmark_rendered_frames(benchmark_frames)
 			if "--benchmark-active-effects" in args:
 				benchmark["active_effects"] = await benchmark_rendered_frames(benchmark_frames, true)
-		catalogue_report.append({"human_ratio_requested":candidate_ratio,"human_ratio_applied":scene._battlefield.human_height_ratio,"scale_comparison_only":scale_comparison,"scale_calibration_status":"NOT VERIFIED","map":name+".png","elapsed_ms":(Time.get_ticks_usec()-started_usec)/1000.0,"static_memory_bytes":OS.get_static_memory_usage(),"props":scene._visual_obstacles.size(),"rendered_sprites":active_sprites,"projection":"top_down" if scene._battlefield.top_down else "isometric","native_render":true,"projection_and_zoom_checked":polish or art_review,"capture_signature":map_fingerprint,"entity_families_checked":"--entities" in args,"vehicle_count":scene.vehicle_units.size(),"gpu_benchmark":benchmark})
+		catalogue_report.append({"human_ratio_requested":candidate_ratio,"human_ratio_applied":scene._battlefield.human_height_ratio,"scale_comparison_only":scale_comparison,"scale_calibration_status":"NOT VERIFIED","map":name+".png","elapsed_ms":(Time.get_ticks_usec()-started_usec)/1000.0,"static_memory_bytes":OS.get_static_memory_usage(),"props":scene._visual_obstacles.size(),"rendered_sprites":active_sprites,"projection":"top_down" if scene._battlefield.top_down else "isometric","native_render":scene._battlefield.has_environment_model(),"projection_and_zoom_checked":polish or art_review,"capture_signature":map_fingerprint,"entity_families_checked":"--entities" in args,"vehicle_count":scene.vehicle_units.size(),"gpu_benchmark":benchmark})
 		if not authentic_payload.is_empty():
 			var enemies: Array[Dictionary] = []
 			for index in scene.enemy_units.size():
@@ -379,6 +381,26 @@ func benchmark_rendered_frames(frame_count: int, active_effects := false) -> Dic
 		"static_memory_bytes":OS.get_static_memory_usage(),
 		"peak_static_memory_bytes":OS.get_static_memory_peak_usage()
 	}
+func verify_native_combatants() -> bool:
+	var checked := 0
+	for key: String in scene._unit_tokens:
+		var token = scene._unit_tokens[key]
+		if key.begins_with("v") or not token.is_visible_in_tree() or token.displayed_hp() <= 0:
+			continue
+		var model: Node3D = scene._battlefield._actor_models.get(key, {}).get("model")
+		var declared := str(token.unit_data.get("visual_asset", ""))
+		if not is_instance_valid(model) or token.model_body_visible:
+			push_error("Visible combatant fell back to a sprite: %s (%s)" % [key, declared])
+			return false
+		if not declared.is_empty() and str(model.get_meta("catalogue_model_key", "")) != "individual/" + declared:
+			push_error("Visible combatant did not use its exact 3D model: %s (%s)" % [key, declared])
+			return false
+		checked += 1
+	if checked == 0:
+		push_error("No visible combatants were checked")
+	return checked > 0
+
+
 func capture_map_angles(output: String, capture_name: String) -> void:
 	var initial: int = scene._battlefield.environment_quarter_turns
 	var rotate := InputEventKey.new()
