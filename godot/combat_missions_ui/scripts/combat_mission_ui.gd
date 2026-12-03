@@ -1585,13 +1585,17 @@ func _apply_psi_focus() -> void:
 		_sync_display()
 		return
 	var relieved := 0
+	var recovered_ap := _psi_focus_ap_recovery(affected)
 	for index: int in affected:
 		player_units[index]["stress"] -= affected[index]
 		relieved += int(affected[index])
 	_spend_player_ap(active, cost)
 	player_units[active_player_index] = active
 	_visual_psi_focus(affected)
-	var line := "%s: Psi Focus relieved %d stress across %d active allies." % [_active_unit_name(), relieved, affected.size()]
+	var recipients := "1 squad member" if affected.size() == 1 else "%d squad members" % affected.size()
+	var line := "%s: Psi Focus relieved %d stress from %s." % [_active_unit_name(), relieved, recipients]
+	if recovered_ap > 0:
+		line += " Up to +%d AP next turn." % recovered_ap
 	_log_event(line)
 	status_line = line
 	CombatSignals.audio_event.emit("psi")
@@ -1608,6 +1612,13 @@ func _psi_focus_relief() -> Dictionary:
 		if int(unit.get("hp", 0)) > 0 and reduction > 0:
 			affected[index] = reduction
 	return affected
+
+func _psi_focus_ap_recovery(affected: Dictionary) -> int:
+	var recovered := 0
+	for index: int in affected:
+		var ally := player_units[index]
+		recovered += _player_turn_ap(ally, int(ally.get("stress", 0)) - int(affected[index])) - _player_turn_ap(ally)
+	return recovered
 
 func _apply_first_aid(target_index: int) -> void:
 	var actor := _current_active_player()
@@ -3565,12 +3576,9 @@ func _update_visual_context() -> void:
 	if "Psi Focus" in active.get("available_actions", []):
 		var affected := _psi_focus_relief()
 		var stress := 0
-		var recovered_ap := 0
 		for index: int in affected:
-			var reduction := int(affected[index])
-			stress += reduction
-			var ally := player_units[index]
-			recovered_ap += _player_turn_ap(ally, int(ally.get("stress", 0)) - reduction) - _player_turn_ap(ally)
+			stress += int(affected[index])
+		var recovered_ap := _psi_focus_ap_recovery(affected)
 		_hud.action_tooltips["Psi Focus"] = "%d AP · Relieve %d total stress · Recipients anywhere on the map: %d." % [
 			_action_ap_cost("Psi Focus"), stress, affected.size()
 		] if not affected.is_empty() else "No active allies need stress relief. No AP spent."

@@ -477,6 +477,7 @@ func verify_first_aid_target(scene, origin: Vector2i, occupied: Array, output: S
 	assert(scene._hud._action_btns["Psi Focus"].tooltip_text.contains("Squad AP next turn: +2"))
 	scene._on_action_pressed("Psi Focus")
 	assert(distant.stress == 67 and distant.ap == 2 and scene._player_turn_ap(distant) == 4)
+	assert(scene.status_line.ends_with("Up to +2 AP next turn."))
 	await create_timer(0.20).timeout
 	await RenderingServer.frame_post_draw
 	assert(root.get_texture().get_image().save_png(output.path_join("psi-recovery.png")) == OK)

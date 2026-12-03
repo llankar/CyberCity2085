@@ -94,7 +94,7 @@ func _initialize() -> void:
 	mission._apply_psi_focus()
 	passed = passed and mission.active_player_index == 1 and mission.player_units[0].ap == 0
 	passed = passed and mission.player_units[1].stress == 0
-	passed = passed and mission.status_line == "Oracle: Psi Focus relieved 18 stress across 1 active allies."
+	passed = passed and mission.status_line == "Oracle: Psi Focus relieved 18 stress from 1 squad member."
 	var banner := TestBanner.new()
 	mission._banner = banner
 	mission.active_player_index = 0
@@ -104,7 +104,7 @@ func _initialize() -> void:
 	mission._apply_psi_focus()
 	passed = passed and mission.turn_side == "enemy" and banner.phase == "enemy"
 	passed = passed and mission.player_units[0].ap == 0 and mission.player_units[1].stress == 0
-	passed = passed and mission.status_line == "Oracle: Psi Focus relieved 18 stress across 1 active allies."
+	passed = passed and mission.status_line == "Oracle: Psi Focus relieved 18 stress from 1 squad member."
 	var defender = load("res://scripts/unit_visual.gd").new()
 	defender.model_body_visible = false
 	defender.unit_data = {"hp": 10}

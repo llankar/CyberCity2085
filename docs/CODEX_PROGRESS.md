@@ -5858,3 +5858,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Lorsque Psi Focus consomme le dernier PA de l’escouade, la bannière annonce la phase ennemie tandis que la zone de messages conserve le résultat du soutien. Le déclenchement de la phase et la dépense de PA conservent leur cadence.
 - Régression headless réussie. Dans Server Room, Godot 4.6.3 Compatibility, Full HD : Oracle joue PsiCast, le HUD affiche 50 points de stress retirés à deux alliés dont un hors champ, et la phase ennemie se termine avec reprise du contrôle au tour 2.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/psi-focus-end-turn. Suite : comparer l’effet sur le budget de PA du tour suivant pour les agents proches du seuil de stress.
+
+### DONE — PA potentiels après Psi Focus
+
+- L’infobulle et le résultat de Psi Focus partagent le même calcul de PA récupérables au tour suivant. Le bilan indique le gain potentiel lorsque la réduction de stress franchit le seuil. Aucun PA n’est ajouté au tour courant.
+- Convoy Crossing, Godot 4.6.3, Compatibility, Full HD : Null subit une attaque PSI et passe à 92 de stress et 2 PA. Après Psi Focus, son stress est de 67, ses PA restent à 2 et le HUD annonce jusqu’à +2 PA au tour suivant. L’attaque suivante rate dans ce scénario et Null commence le tour suivant avec 4 PA. Les régressions soutien headless et native passent.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/psi-focus-ap-preview. Suite : comparer à une nouvelle attaque PSI réussie qui fait remonter le stress au-dessus du seuil.
