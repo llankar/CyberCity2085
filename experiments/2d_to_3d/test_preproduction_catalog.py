@@ -333,3 +333,24 @@ def test_rooftop_wall_finish_is_selected_and_preserves_binary_geometry(name):
     finish = after.doc["materials"].pop()
     assert finish["name"] == "Rooftop weathered blue-grey concrete"
     assert before.doc == after.doc
+
+def test_salt_flat_ground_finish_changes_only_selected_surface_color():
+    from glb_document import Glb
+    from portable_catalogue import LAB, select_map_exports
+
+    name = "wasteland_outdoor_12_salt_flat_ambush"
+    source = catalogue_environment(name)
+    if not source.is_file():
+        pytest.skip("Build the experimental catalogue on E: first")
+    key = f"maps_3d/{name}.glb"
+    approvals = json.loads(Path(__file__).with_name("optimized_map_exports.json").read_text())
+    root = LAB / "current-catalogue"
+    selected = select_map_exports({key: source}, root, approvals)[key]
+    assert selected == root / key
+    before, after = Glb(source), Glb(selected)
+    assert before.bin == after.bin
+    ground, = [node for node in before.doc["nodes"] if node.get("name") == "Plane"]
+    surface, = before.doc["meshes"][ground["mesh"]]["primitives"]
+    material = after.doc["materials"][surface["material"]]["pbrMetallicRoughness"]
+    assert material.pop("baseColorFactor") == [.50, .56, .63, 1]
+    assert before.doc == after.doc

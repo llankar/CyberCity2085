@@ -1119,3 +1119,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Psi Focus : afficher et vérifier la récupération conditionnelle des PA par agent et pour l’escouade.
 
 - [x] Rooftop Access et Skybridge Spine : assombrir le béton vertical des murs et conserver leurs couronnements et passerelles.
+
+- [x] Salt Flat Ambush : réduire l’éblouissement du sol sans changer sa géométrie, vérifier une phase dense de combat.

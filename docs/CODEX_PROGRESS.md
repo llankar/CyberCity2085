@@ -6437,3 +6437,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - finish_rooftop_facades.py assombrit les faces verticales des murs de soutènement par un béton bleu-gris. La première tentative sur les encadrements a eu peu d’effet. Le réglage retenu conserve les textures, le dessus des murs, les passerelles, les fenêtres et la géométrie tactique. Les deux exports actifs sont promus sur E: et sélectionnés pour le prochain package.
 - Les deux captures candidates passent dans le Godot embarqué. Trois tests Python passent, dont la sélection des deux exports par leurs empreintes et l’identité binaire de la géométrie. Planches, journaux et originaux sur E:/CyberCity2085-3d-lab/outputs/dec03-map-tactical-review.
 - TODO : rééquilibrer le contraste du sol de Salt Flat Ambush et poursuivre les cartes restantes. Le package existant précède la nouvelle finition.
+
+### DONE — Lisibilité du terrain de Salt Flat Ambush
+
+- finish_salt_flat_ground.py abaisse la luminosité du matériau de la croûte de sel dans le catalogue actif. Sur les captures appariées Full HD, les pixels de luminance au moins égale à 245 passent de 339 814 à 146 068 dans le même cadrage. Les fissures, l’itinéraire cyan et les figurines se détachent davantage. Le fichier GLB ne change que par le facteur de couleur de la surface au sol.
+- Le Godot embarqué vérifie rendu natif, zoom et projection. Sur l’export promu, le scénario isolé à cinq alliés et neuf ennemis passe trois phases de 1,29 à 1,39 s. P95 de 7,11 à 7,30 ms et maximum de 25,83 ms sur la RTX 5070 Ti.
+- Trois tests ciblés passent. Le sélecteur de package retient le GLB validé par empreinte. Planches, journaux et sauvegarde sur E:/CyberCity2085-3d-lab/outputs/dec03-map-tactical-review.
+- TODO : vérifier les sols fortement éclairés du Research Lab puis poursuivre la revue des autres familles de cartes. Le package existant précède la nouvelle finition.

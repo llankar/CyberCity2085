@@ -82,5 +82,9 @@
   "maps_3d/city_rooftop_skybridge_spine.glb": {
     "source": "4fd76e84e587b17a74d52109acbb93cbc579a5e93d49cb4063032e7915b18d56",
     "optimized": "dae68785c765215fe6fc1b42b84aa3748ddef61cc3a4b2181e5eb3e80fc72a30"
+  },
+  "maps_3d/wasteland_outdoor_12_salt_flat_ambush.glb": {
+    "source": "106aeb57faba5166b7e652f59b49811f86683dd836dae1dec69ed833bac309e4",
+    "optimized": "af5170a4a7f91f8e19a2f2451c3c5ea1c9cd008c67bf7d0a3e3c86c626ee9bfa"
   }
 }
