@@ -3489,6 +3489,8 @@ func _decorative_vehicles(vehicles: Dictionary) -> Array[Dictionary]:
 func _add_recovery_wreck() -> void:
 	if not visual_mode or not _battlefield.has_environment_model() or _is_interior_map():
 		return
+	if vehicle_units.any(func(vehicle: Dictionary): return vehicle.get("recovery_wreck", false)):
+		return
 	var art: String = {
 		"sm_act1_recon": "vehicle_aerial_military_05_attack_hover_drone_crashed",
 		"sm_act2_drone": "vehicle_aerial_military_09_electronic_warfare_drone_crashed",
@@ -3504,7 +3506,7 @@ func _add_recovery_wreck() -> void:
 		return
 	vehicle_units.append({
 		"name": "Drone wreck", "role": "vehicle", "vehicle_key": art, "visual_asset": art,
-		"position": cell, "recovery_wreck": true, "hp": 1, "max_hp": 1,
+		"position": cell, "recovery_wreck": true, "hp": 1, "max_hp": 1, "ap": 0,
 	})
 
 func _map_data() -> Dictionary:

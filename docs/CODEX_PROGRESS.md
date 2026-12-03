@@ -6858,3 +6858,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Badlands Survey: Grid 7 et Recover Drone 7-Whiskey montrent désormais leur épave 3D respective sur une case libre près du marqueur, quand le modèle exact est disponible. La case de l’objectif reste réservée. L’épave apparaît avec l’exploration et reste hors des unités de combat.
 - Deux scènes isolées Godot utilisant les identifiants de mission réels passent. Scavenger Plaza place l’épave en (25, 15) pour un objectif en (24, 15). Convoy Crossing la place en (30, 17) pour un objectif en (29, 17). Le test contrôle le modèle statique exact et la visibilité liée au brouillard. Les premiers essais ont révélé un tableau non typé puis une clé véhicule manquante. Les deux erreurs ont été corrigées et les relances passent.
 - Preuves sur E:/CyberCity2085-3d-lab/outputs/story-recovery-wrecks. TODO : intégrer les placements et les deux textures au portable. Aucun déroulement de campagne effectué.
+
+### DONE — Reprise tactique des missions avec épave découverte
+
+- Le checkpoint conserve les cases explorées. Godot et Python vérifient les coordonnées et continuent à accepter les anciennes sauvegardes sans ce champ. L’épave décorative possède 0 PA et la reprise réutilise celle du checkpoint sans en ajouter une seconde.
+- Les deux scènes isolées passent après recréation de la scène depuis leur checkpoint. Elles vérifient la case de l’objectif, la présence d’une seule épave au même endroit et sa visibilité. Le test Godot accepte aussi l’ancien format et refuse une case explorée hors grille. Python : 38 réussis et 8 ignorés. Preuves sur E:/CyberCity2085-3d-lab/outputs/story-recovery-wrecks.
+- TODO : intégrer les corrections de reprise et les épaves au prochain portable. Aucun test de campagne.

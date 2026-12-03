@@ -246,6 +246,33 @@ func capture_recovery_wreck(combat, output: String) -> void:
 	await RenderingServer.frame_post_draw
 	assert(root.get_texture().get_image().save_png(output.path_join(expected + ".png")) == OK)
 	print("NATIVE_RECOVERY_WRECK_PASS ", expected, " cell=", cell, " objective=", marker)
+	var checkpoint := preload("res://scripts/tactical_checkpoint.gd")
+	combat.handoff["session"] = {"session_id": "wreck-fixture", "mission_id": combat.handoff.mission.id,
+		"handoff_fingerprint": "wreck-fixture"}
+	var snapshot := checkpoint.capture(combat)
+	assert(checkpoint.validate(snapshot, combat).is_empty())
+	var legacy := snapshot.duplicate(true)
+	legacy.state.erase("explored_cells")
+	assert(checkpoint.validate(legacy, combat).is_empty())
+	var malformed := snapshot.duplicate(true)
+	malformed.state.explored_cells.append([-1, 0])
+	assert(checkpoint.validate(malformed, combat) == "Invalid explored cell")
+	var payload: Dictionary = combat.handoff.duplicate(true)
+	payload["resume_snapshot"] = snapshot
+	var path := output.path_join("resume-handoff.json")
+	assert(preload("res://scripts/session_mailbox.gd").publish(path, payload))
+	combat.queue_free()
+	await process_frame
+	var resumed = load("res://scenes/combat_mission_ui.tscn").instantiate()
+	resumed.handoff_path = path
+	root.add_child(resumed)
+	await create_timer(.15).timeout
+	assert(resumed.battle_started and resumed._recovery_error.is_empty())
+	assert(resumed.objective.cell == marker and resumed._explored_cells.has(cell))
+	var restored: Array = resumed.vehicle_units.filter(func(unit: Dictionary): return unit.get("recovery_wreck", false))
+	assert(restored.size() == 1 and restored[0].position == cell and restored[0].visual_asset == expected)
+	assert(resumed._unit_tokens[key].visible)
+	print("NATIVE_RECOVERY_WRECK_RESUME_PASS ", expected)
 
 
 func capture_flooded_wreck_surfaces(combat, output: String) -> void:

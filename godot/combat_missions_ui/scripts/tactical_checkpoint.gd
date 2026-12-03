@@ -23,6 +23,10 @@ static func capture(scene: Node) -> Dictionary:
 	state.objective = scene.objective.duplicate(true)
 	var cell: Vector2i = state.objective.get("cell", Vector2i.ZERO)
 	state.objective.cell = [cell.x, cell.y]
+	var explored: Array = []
+	for visited: Vector2i in scene._explored_cells:
+		explored.append([visited.x, visited.y])
+	state.explored_cells = explored
 	var facings := {}
 	for key in scene._unit_tokens:
 		var token = scene._unit_tokens[key]
@@ -112,6 +116,12 @@ static func validate(snapshot: Dictionary, scene: Node) -> String:
 		for index in state[key]:
 			if not _integer(index, 0, state.player_units.size()-1): return "Invalid posture index"
 	if not state.get("objective") is Dictionary or not _cell(state.objective.get("cell"), scene.GRID_COLS, scene.GRID_ROWS): return "Invalid objective"
+	var explored: Variant = state.get("explored_cells", [])
+	if not explored is Array or explored.size() > scene.GRID_COLS * scene.GRID_ROWS:
+		return "Invalid explored cells"
+	for visited in explored:
+		if not _cell(visited, scene.GRID_COLS, scene.GRID_ROWS):
+			return "Invalid explored cell"
 	if state.objective.has("extraction_cell") and not _cell(state.objective.extraction_cell, scene.GRID_COLS, scene.GRID_ROWS): return "Invalid extraction cell"
 	if state.objective.has("field_proxy_cell") and not _cell(state.objective.field_proxy_cell, scene.GRID_COLS, scene.GRID_ROWS): return "Invalid field proxy cell"
 	var phase_cells: Variant = state.objective.get("phase_cells", [])
@@ -177,6 +187,9 @@ static func restore(snapshot: Dictionary, scene: Node) -> void:
 		scene.set(group, units)
 	scene.objective = state.objective.duplicate(true)
 	scene.objective.cell = Vector2i(int(scene.objective.cell[0]), int(scene.objective.cell[1]))
+	scene._explored_cells.clear()
+	for visited in state.get("explored_cells", []):
+		scene._explored_cells[Vector2i(int(visited[0]), int(visited[1]))] = true
 
 static func restore_orientation(snapshot: Dictionary, scene: Node) -> void:
 	if not scene.visual_mode or not scene._battlefield.has_environment_model():

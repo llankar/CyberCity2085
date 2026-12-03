@@ -123,6 +123,9 @@ def validate_tactical_snapshot(snapshot, record):
             raise ValueError('Invalid tactical posture')
     if not isinstance(state.get('objective'), dict) or not cell(state['objective'].get('cell')):
         raise ValueError('Invalid tactical objective')
+    explored = state.get('explored_cells', [])
+    if not isinstance(explored, list) or len(explored) > math.prod(GRID) or not all(map(cell, explored)):
+        raise ValueError('Invalid explored cells')
     facings = snapshot.get('token_facings', {})
     if not isinstance(facings, dict):
         raise ValueError('Invalid token facing table')
