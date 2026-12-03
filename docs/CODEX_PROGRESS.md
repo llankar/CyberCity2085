@@ -5481,3 +5481,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le contrôle du catalogue charge à nouveau 233/233 identifiants dans Godot 4.6.3. Les 266 actions contrôlées incluent 243 sélections d’agents et 23 sélections pour les deux armures, le Combat Robot et le drone médical. Missile Salvo exige son clip dédié. Le drone conserve le rotor lors du déplacement.
 - Sur Convoy Crossing, Servo Punch passe pour les deux armures à 1080p et le test du drone confirme le soin et la perte de portance. Captures et journaux : E:/CyberCity2085-3d-lab/outputs/production-coverage-current/support-action-dispatch.
 - TODO : les quatre châssis utilisent encore leur animation d’attente pour Defend. Commencer par une posture de garde distincte pour les deux armures, puis comparer en combat la lisibilité à l’échelle réelle.
+
+### DONE — Posture Defend des armures motorisées
+
+- append_armor_cover.py ajoute une garde de 260 ms à partir de la pose épaulée propre à chaque armure. Les jambes restent dans leur pose d’attente. Maillages, textures, squelettes et anciens clips sont préservés.
+- Godot 4.6.3, OpenGL, Convoy Crossing, 1080p : NATIVE_ARMOR_GUARD_PASS pour les deux armures, avec 1 PA dépensé et +3 Défense. Sur les captures, le mouvement des bras est discret au zoom de départ. Après promotion avec sauvegarde, le contrôle du catalogue actif passe à 268 sélections de clips, pour 233 identifiants chargés.
+- Comparaison, fichiers et empreintes : E:/CyberCity2085-3d-lab/outputs/armor-guard. Suite : donner une garde propre au Combat Robot et au drone médical.

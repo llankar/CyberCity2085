@@ -7,7 +7,7 @@ const AGENT_ACTION_CLIPS := {
 }
 const ARMOR_ACTION_CLIPS := {
 	"idle": ["Idle"], "move": ["Walk"], "fire": ["Shoot"], "servo_punch": ["Melee"],
-	"hit": ["Hit"], "death": ["Death"],
+	"cover": ["CoverStudy"], "hit": ["Hit"], "death": ["Death"],
 }
 const SUPPORT_ACTION_CLIPS := {
 	"power_armor": ARMOR_ACTION_CLIPS,

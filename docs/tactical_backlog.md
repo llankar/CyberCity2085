@@ -2797,3 +2797,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - DONE — Routage Godot de 23 animations de soutien vérifié sur les quatre châssis.
 - TODO — Ajouter une posture Defend adaptée aux quatre châssis de soutien.
+
+- DONE — Defend joue une garde dédiée sur les deux armures. TODO — Combat Robot et drone médical.

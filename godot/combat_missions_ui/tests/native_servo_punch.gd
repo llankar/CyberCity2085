@@ -5,7 +5,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced", "--lethal", "--final"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced", "--lethal", "--final", "--guard"]),
 		"Expected catalogue, evidence directory and optional scenario")
 	var catalogue := args[0]
 	var output := args[1]
@@ -41,7 +41,9 @@ func check_suit(catalogue: String, output: String, suit: String, scenario: Strin
 	await create_timer(0.25).timeout
 	var board = scene._battlefield
 	assert(board.has_environment_model())
-	board._actor_root = catalogue.path_join("actors_3d")
+	board._actor_root = OS.get_environment("CYBERCITY_TEST_ACTOR_ROOT")
+	if board._actor_root.is_empty():
+		board._actor_root = catalogue.path_join("actors_3d")
 	board._actor_scenes.clear()
 
 	var attacker: Dictionary = scene.player_units[0]
@@ -72,6 +74,21 @@ func check_suit(catalogue: String, output: String, suit: String, scenario: Strin
 	var model: Node3D = board._actor_models.p0.model
 	var animation: AnimationPlayer = model.get_meta("animation_player")
 	assert(board._actor_scenes.get("individual/" + suit) != null)
+	if scenario == "--guard":
+		await RenderingServer.frame_post_draw
+		assert(root.get_texture().get_image().save_png(output.path_join(suit + "-idle.png")) == OK)
+		var before := int(attacker.defense)
+		var guard_ap := int(attacker.ap)
+		scene._on_action_pressed("Defend")
+		await create_timer(0.35).timeout
+		assert(animation.assigned_animation == "CoverStudy")
+		assert(attacker.ap == guard_ap - 1 and attacker.defense == before + 3)
+		await RenderingServer.frame_post_draw
+		assert(root.get_texture().get_image().save_png(output.path_join(suit + "-guard.png")) == OK)
+		scene.queue_free()
+		await process_frame
+		print("NATIVE_ARMOR_GUARD_PASS ", suit)
+		return true
 	var recipient = scene._unit_tokens.e0
 	var contacts: Array[float] = []
 	var record_contact := func(event: String):
