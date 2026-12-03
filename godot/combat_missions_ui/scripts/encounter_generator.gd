@@ -538,6 +538,7 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 	}
 	var mutant_art_indices := {}
 	var raider_art := {
+		"commander": ["enemy_raider_16_harpoon_gunner"],
 		"elite": ["enemy_raider_13_nailgunner"],
 		"psi": ["enemy_raider_10_dust_preacher"],
 		"sniper": ["enemy_raider_04_scrap_sniper"],
@@ -551,7 +552,6 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 		"heavy": [
 			"enemy_raider_02_tire_armor_brute",
 			"enemy_raider_15_skull_helm_heavy",
-			"enemy_raider_16_harpoon_gunner",
 			"enemy_raider_03_flame_lancer",
 		],
 	}

@@ -22,7 +22,7 @@ func run() -> void:
 	if generated and args[4] == "raider":
 		actors.erase("heavy")
 		actors["elite"] = "enemy_raider_13_nailgunner"
-		actors["commander"] = "enemy_raider_commander"
+		actors["commander"] = "enemy_raider_16_harpoon_gunner"
 	var mission := {"title": "Mixed enemy phase", "starting_enemy_count": 3, "risk_level": 3}
 	if generated:
 		var mission_id := args[5] if args.size() == 6 else "native_psi_%s" % args[4]

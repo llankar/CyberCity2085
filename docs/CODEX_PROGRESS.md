@@ -5955,3 +5955,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le GLB actif contient une cloueuse séparée et un os WeaponMuzzle lié à la main gauche. Le banc mixed_native_enemy_phase.gd vérifie désormais que la traînée démarre à moins de 0,5 unité écran du point projeté à la pose de tir.
 - Convoy Crossing, Godot 4.6.3 : le scénario passe avec Shoot pour le Nailgunner, le sniper et le commandant, puis PsiCast pour Dust Preacher. Le commandant généré charge son GLB de faction exact enemy_raider_commander. Son GLB ne contient pas de point de départ de tir dédié.
 - Captures et journal : E:/CyberCity2085-3d-lab/outputs/raider-elite-muzzle. Avertissement de calibration manette dans le journal. Suite : examiner l’origine de tir du commandant et la lisibilité de l’arme du Nailgunner au zoom tactique.
+
+### DONE — Harpoon Gunner en commandant raider
+
+- La capture précédente montrait le commandant tirant derrière un objet qui se lit comme un bouclier. Le générateur réserve désormais le Harpoon Gunner et son lance-harpon au commandant. Le test headless confirme que les contrats gardent les mêmes statistiques et positions hors identifiants visuels.
+- Sur Convoy Crossing, le scénario Godot 4.6.3 vérifie le GLB exact, Shoot et le retour au joueur. Les quatre rôles générés ont agi. La capture Full HD montre le lance-harpon orienté vers la cible. La traînée est encore générique et son origine reste à raccorder au bout du lanceur.
+- Fichiers : encounter_generator.gd, raider_art_regression.gd et mixed_native_enemy_phase.gd. Preuves : E:/CyberCity2085-3d-lab/outputs/raider-harpoon-command. Suite : mesurer le point de départ sur le lanceur séparé.
