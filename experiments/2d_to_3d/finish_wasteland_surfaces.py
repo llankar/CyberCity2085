@@ -88,6 +88,19 @@ def finish_tub(doc, concrete_normal):
     doc["materials"].append(finish)
 
 
+def finish_wasteland_partitions(materials, concrete_tint):
+    concrete = materials["Wasteland aged concrete"]
+    concrete["pbrMetallicRoughness"]["baseColorFactor"] = concrete_tint
+    normal = concrete["normalTexture"]
+    top = materials["Original Wasteland wall top artwork"]
+    top["normalTexture"] = {**normal, "scale": .34}
+    top["pbrMetallicRoughness"]["baseColorFactor"] = [.80, .83, .85, 1]
+    cap = materials["Partition cap"]
+    cap["normalTexture"] = {**normal, "scale": .36}
+    cap["pbrMetallicRoughness"].update(
+        baseColorFactor=[.075, .068, .059, 1], metallicFactor=.12, roughnessFactor=.92)
+
+
 def finish_surfaces(model, map_id):
     materials = {material["name"]: material for material in model.doc["materials"]}
     if map_id == "wasteland_outdoor_02_ashfield_ruins":
@@ -97,11 +110,13 @@ def finish_surfaces(model, map_id):
         slab["normalTexture"] = {**concrete["normalTexture"], "scale": .24}
         concrete["pbrMetallicRoughness"].update(baseColorFactor=[.60, .55, .46, 1], roughnessFactor=.96)
     elif map_id == "wasteland_inner_03_ruined_clinic":
+        finish_wasteland_partitions(materials, [.38, .44, .45, 1])
         concrete = materials["Wasteland aged concrete"]
-        concrete["pbrMetallicRoughness"]["baseColorFactor"] = [.52, .55, .56, 1]
         worktop = materials["Brushed equipment worktop"]
         worktop["pbrMetallicRoughness"].update(metallicFactor=.35, roughnessFactor=.82)
         worktop["normalTexture"] = {**concrete["normalTexture"], "scale": .26}
+    elif map_id == "wasteland_inner_06_maintenance_depot":
+        finish_wasteland_partitions(materials, [.51, .47, .40, 1])
     elif map_id in {"wasteland_inner_01_abandoned_safehouse", "wasteland_inner_10_detention_block"}:
         concrete_normal = materials["Wasteland aged concrete"]["normalTexture"]
         wall_top = materials["Original Wasteland wall top artwork"]

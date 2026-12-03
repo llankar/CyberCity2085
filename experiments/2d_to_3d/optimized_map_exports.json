@@ -117,7 +117,7 @@
   },
   "maps_3d/wasteland_inner_03_ruined_clinic.glb": {
     "source": "730b86d71af53516a6cc58efe58b31994b85c90df0c88c2a3add31b7e35609ac",
-    "optimized": "4d9fa9379587a2e834cf88c372feeddbd266a454394548bc802792d90c7dd08a"
+    "optimized": "6ab52c29d49bee8b87592bfdcb1968571863c9f500583b8039885a7967c44802"
   },
   "maps_3d/wasteland_outdoor_02_ashfield_ruins.glb": {
     "source": "ecfc2c38037023f48fa4f4fc1dee0f483bc3e4de94563f8a18f441105af7296e",
@@ -154,5 +154,9 @@
   "maps_3d/city_exterior_corporate_plaza.glb": {
     "source": "e63b4ceedae0251cbbfa9f507196bb9d6bb7d37205dbfe5c2a3d36a69322dc69",
     "optimized": "5d16dee8b66b9e09a12c69cad2dfb6e0456b833762c396e274cbf9e6cf5bed50"
+  },
+  "maps_3d/wasteland_inner_06_maintenance_depot.glb": {
+    "source": "16c77b6c978eafdfcb71cc9177bcac09f8157b98accba0749aac110778370eb5",
+    "optimized": "ec1a43335452375e21ace3ceaa2bdc9546f146ce884426443cc2ed7217424a31"
   }
 }

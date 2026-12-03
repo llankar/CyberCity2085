@@ -396,6 +396,7 @@ def test_floor_finish_preserves_walkable_surface(name, floor_node, color, roughn
 
 @pytest.mark.parametrize("name", [
     "wasteland_outdoor_02_ashfield_ruins", "wasteland_inner_03_ruined_clinic",
+    "wasteland_inner_06_maintenance_depot",
     "wasteland_inner_01_abandoned_safehouse", "wasteland_inner_10_detention_block",
     "wasteland_inner_09_underground_market", "wasteland_inner_11_emergency_medbay",
     "wasteland_outdoor_01_dust_road_ambush",
@@ -435,6 +436,11 @@ def test_wasteland_surface_finish_preserves_geometry(name):
         expected.bin.extend(b"\0" * (-len(expected.bin) % 4))
     assert actual.doc == expected.doc
     assert actual.bin == expected.bin
+    if name in {"wasteland_inner_03_ruined_clinic", "wasteland_inner_06_maintenance_depot"}:
+        original = Glb(source)
+        for section in ("nodes", "meshes", "accessors", "images", "scenes"):
+            assert actual.doc[section] == original.doc[section]
+        assert actual.bin == original.bin
     if appended_wear:
         original = Glb(source)
         for section in ("nodes", "accessors", "scenes"):

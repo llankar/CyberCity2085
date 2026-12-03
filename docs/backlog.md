@@ -1177,4 +1177,4 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] Inspecter les murs et couronnements visibles de Ruined Clinic et Maintenance Depot sous plusieurs angles.
 
 - [x] Examiner Ruined Clinic 03 et Maintenance Depot 06 sous les quatre angles tactiques.
-- [ ] Habiller leurs faces arrière grises et comparer les variantes avant mise en package.
+- [x] Reprendre les matériaux des faces arrière et des chants de Ruined Clinic et Maintenance Depot et comparer les variantes.

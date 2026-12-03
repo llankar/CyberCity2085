@@ -6747,3 +6747,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 
 - Le script de capture Godot accepte désormais --four-angles, utilise la rotation du jeu et vérifie le retour à l’angle initial. Les deux exécutions isolées sur Ruined Clinic 03 et Maintenance Depot 06 sortent avec le code 0. Huit PNG Full HD examinés sur deux planches, preuves dans E:/CyberCity2085-3d-lab/outputs/wasteland-wall-angles.
 - TODO : reprendre les grandes faces arrière grises et uniformes dont le contraste avec les murs habillés reste visible sur les deux cartes. Conserver les volumes de tactique et d’occultation, puis comparer les matériaux à angle égal sur les deux variantes de chaque carte.
+
+### DONE — Finition des cloisons de Ruined Clinic et Maintenance Depot
+
+- Les faces en béton, les chants et le dessus des murs reçoivent une finition mate. Les deux exports couvrent quatre identifiants. Géométrie, UV, textures sources et données binaires sont identiques aux sources.
+- Seize captures Godot natives Full HD produites, deux planches avant/après examinées. La différence est surtout visible sur les chants et le béton du dépôt. Le premier lancement a échoué faute de lien vers les modèles d’unités dans le dossier candidat. Le lancement corrigé a produit les 16 captures. Neuf tests de finition passent. Preuves sur E:/CyberCity2085-3d-lab/outputs/wasteland-wall-finish.
+- TODO : poursuivre la lisibilité des impacts dans les combats isolés. Les deux exports sont sélectionnés par empreinte pour le package final.
