@@ -18,6 +18,11 @@ func run() -> void:
 	await create_timer(0.25).timeout
 	var board = scene._battlefield
 	assert(board.has_environment_model() and scene.player_units.size() == ATTACKS.size())
+	var actor_root := OS.get_environment("CYBERCITY_TEST_ACTOR_ROOT")
+	if not actor_root.is_empty():
+		board._actor_root = actor_root
+		board._actor_scenes.clear()
+		board.sync_environment_actors({}, "")
 	var hostile: Dictionary = scene.enemy_units[0]
 	var origin: Vector2i = scene.player_units[0].position
 	var occupied: Array[Vector2i] = []
@@ -26,11 +31,17 @@ func run() -> void:
 	var neighbors: Array[Vector2i] = board.reachable_cells(origin, 1, occupied)
 	assert(not neighbors.is_empty())
 	hostile.merge({"position": neighbors[0], "hp": 70, "max_hp": 70,
-		"enemy_subtype": subtype, "visual_asset": "enemy_" + subtype}, true)
+		"enemy_theme": "", "enemy_subtype": subtype, "visual_asset": "enemy_" + subtype}, true)
+	if scene.unit_textures.has("enemy_grunt") and not scene.unit_textures.has("enemy_" + subtype):
+		scene.unit_textures["enemy_" + subtype] = scene.unit_textures["enemy_grunt"]
 	scene._spawn_all_tokens()
 	scene._update_player_visibility()
 	scene._sync_display()
 	board.sync_environment_actors(scene._unit_tokens, "p0")
+	if not actor_root.is_empty():
+		for key: String in ["p0", "p1", "p2", "p3", "e0"]:
+			var model: Node3D = board._actor_models[key].model
+			assert(model.get_meta("catalogue_model_key") == "individual/" + scene._unit_tokens[key].visual_key)
 	seed(roll_seed)
 	print("ROUND_SCENARIO ", scene.handoff.map.path, " seed=", roll_seed, " enemy=", subtype)
 	var actions_taken := 0
@@ -39,6 +50,7 @@ func run() -> void:
 		for index in ATTACKS.size():
 			var actor: Dictionary = scene.player_units[index]
 			var action: String = ATTACKS[index]
+			assert(action in actor.available_actions)
 			if actor.hp <= 0 or actor.ap < scene._action_ap_cost(action):
 				continue
 			var offset: Vector2i = hostile.position - actor.position
@@ -60,6 +72,19 @@ func run() -> void:
 			actions_taken += 1
 			print("ROUND_ACTION ", turn, " ", actor.name, " ", action, " damage=", before_hp - hostile.hp)
 			await create_timer(0.28).timeout
+		if subtype == "psi" and round_index == 1:
+			var caster: Dictionary = scene.player_units[2]
+			var cost: int = scene._action_ap_cost("Psi Focus")
+			var affected: Dictionary = scene._psi_focus_relief()
+			assert(caster.ap >= cost and not affected.is_empty())
+			var stress_before: Array = scene.player_units.map(func(unit: Dictionary): return unit.stress)
+			var before_ap: int = caster.ap
+			scene._on_unit_clicked(2, false)
+			scene._execute_action("Psi Focus")
+			assert(caster.ap == before_ap - cost)
+			for index in ATTACKS.size():
+				assert(scene.player_units[index].stress == stress_before[index] - affected.get(index, 0))
+			print("ROUND_PSI_SUPPORT ", turn, " relief_by_index=", affected, " ap=", cost)
 		assert(hostile.hp > 0 and not scene.battle_ended)
 		await RenderingServer.frame_post_draw
 		assert(root.get_texture().get_image().save_png(args[1].path_join("round-%d.png" % turn)) == OK)

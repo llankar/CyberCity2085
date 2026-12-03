@@ -2972,3 +2972,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-NOVATEK-HYBRID ? Six r?les avec GLB exacts et trois phases ennemies v?rifi?es.
 - [x] GODOT-NOVATEK-PORTRAITS — Six portraits et six sprites de repli raccordés aux identifiants Novatek.
 - [x] WINDOWS-NATIVE-PAYLOAD-AUDIT — Candidat autonome compilé, ressources 3D vérifiées par empreinte et scène Novatek chargée depuis le package.
+
+- [x] Rejouer deux tours avec les kits mixtes natifs contre grunt et PSI sur Civic Center et Convoy Crossing. Revue des engagements mobiles ouverte.

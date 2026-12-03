@@ -6248,3 +6248,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Export actif regroupant 130 nœuds de maillage en conservant les 160 boîtes des 30 groupes d’occultation. Les quatre vues, le déplacement de l’escouade et les tests des voies passent avec le GLB actif.
 - Sur trois phases denses avant et après, cinq alliés et neuf ennemis : 895 à 343 appels de rendu visibles moyens, même nombre de primitives et mêmes PV observés. P95 médian de 8,16 à 7,18 ms. Pic maximal de 23,73 à 26,72 ms.
 - Export source conservé sur E:. La sélection Windows résout bien l’empreinte optimisée dans optimized_map_exports.json. Quatre tests de voies et trois sous-cas réussis. Preuves sur E:/CyberCity2085-3d-lab/outputs/train-tunnel-batched. TODO : reprendre les autres familles et confronter la couverture native aux critères artistiques et tactiques du chantier.
+
+### DONE — Escouade mixte sur Civic Center et Convoy Crossing
+
+- Quatre rencontres Godot 4.6.3 en Full HD, deux tours chacune, avec les quatre kits de départ et les modèles natifs exacts. Graine 2086 contre un grunt et 2041 contre un spécialiste PSI sur les deux cartes.
+- 32 attaques contrôlées côté joueur. Les deux scénarios grunt donnent 28 dégâts, les deux PSI 38. Trauma Patch rend respectivement 4 et 2 PV pour 1 PA. Dans chaque scénario PSI, Oracle enlève 22 points de stress à Rook pour 1 PA après l’attaque hostile.
+- Fichier : native_mixed_rounds.gd. Une erreur de typage dans l’assertion de stress a été corrigée avant les deux exécutions PSI finales. Le scénario stationnaire et les deux graines donnent les mêmes résultats sur les deux terrains et ne justifient pas de retoucher les valeurs. TODO : différencier les situations de déplacement, couverture et composition adverse. Preuves sur E:/CyberCity2085-3d-lab/outputs/mixed-rounds-terrain.
