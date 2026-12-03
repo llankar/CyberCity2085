@@ -2941,3 +2941,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-RAIDER-SCRAP-SNIPER-MUZZLE — Raccord du canon intégré au GLB local et vérifié dans la phase ennemie native.
 - [x] GODOT-RAIDER-SAFEHOUSE — Phase intérieure isolée : sniper, PSI et commandant vérifiés avec leurs modèles 3D.
 - [x] GODOT-NATIVE-FOG-ACTOR-CLARITY — Silhouettes protégées pour les unités visibles sur Safehouse, avec invisibilité tactique vérifiée sur deux cartes.
+- [x] GODOT-NATIVE-FOG-ACTOR-PROFILE — Comparatif 14 acteurs en Compatibility et contrôle visuel Forward+ sur Safehouse.

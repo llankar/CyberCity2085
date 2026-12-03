@@ -67,6 +67,15 @@ func run() -> void:
 	match render_mode:
 		"baseline":
 			pass
+		"no_actor_fog_prepass":
+			var fog_priority: int = board.NATIVE_FOG_PRIORITY
+			for entry: Dictionary in board._actor_models.values():
+				for mesh: MeshInstance3D in entry.model.find_children("*", "MeshInstance3D", true, false):
+					for surface in mesh.mesh.get_surface_count():
+						var overlay := mesh.get_surface_override_material(surface) as BaseMaterial3D
+						if (overlay != null and overlay.render_priority == fog_priority + 1
+								and overlay.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS):
+							mesh.set_surface_override_material(surface, null)
 		"no_shadows":
 			var viewport: SubViewport = board._environment_view
 			for light in viewport.find_children("*", "DirectionalLight3D", true, false):
@@ -96,7 +105,8 @@ func run() -> void:
 			return
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	print("PROFILE_MODE ", render_mode, " native_viewport=", board._environment_view.size,
-		" actor_count=", board._actor_models.size())
+		" actor_count=", board._actor_models.size(), " visible=",
+		board._actor_models.values().filter(func(entry: Dictionary) -> bool: return entry.model.visible).size())
 	for sample in 3:
 		seed(1)
 		var frames: Array[float] = []

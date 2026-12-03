@@ -5997,3 +5997,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - La comparaison avec le brouillard désactivé confirme que la silhouette noire sur Safehouse venait du voile par fragment. visual_battlefield.gd dessine désormais les surfaces opaques des combattants visibles après ce voile, avec un prépass de profondeur. Leur visibilité reste pilotée par la case tactique du jeton.
 - Godot 4.6.3 Compatibility, RTX 5070 Ti, Full HD : les phases isolées de Safehouse et Convoy Crossing passent. Six modèles hors de vue restent cachés au début de chaque scénario. La comparaison des captures Safehouse montre un sniper reconnaissable avec les zones du décor toujours masquées. Le test Convoy confirme aussi le tir de l’élite.
 - Fichiers : visual_battlefield.gd et mixed_native_enemy_phase.gd. Preuves : E:/CyberCity2085-3d-lab/outputs/raider-safehouse-lighting. Le coût GPU du prépass en groupe dense et le rendu Forward+ restent à mesurer.
+
+### DONE — Profil du rendu des acteurs après le brouillard
+
+- native_enemy_phase_profile.gd ajoute un témoin sans prépass des combattants. Quatre passes alternées sur Convoy Crossing, avec 14 modèles visibles, sortie Full HD, sous-vue native 5120 × 3584, Godot 4.6.3 Compatibility et RTX 5070 Ti. Les douze phases retrouvent les mêmes PV attendus.
+- Médiane des percentiles 95 par phase : 5,22 ms avec le prépass et 5,07 ms sans, soit environ 0,15 ms d’écart. Ce sont des temps de trame complets, pas une mesure GPU isolée.
+- Forward+ Vulkan sur Abandoned Safehouse : phase isolée réussie, six ennemis hors de vue masqués, silhouettes visibles lisibles sur la capture. Preuves : E:/CyberCity2085-3d-lab/outputs/native-fog-actor-profile. Les mesures sur des GPU moins rapides restent ouvertes. Suite : revenir aux modèles et aux actions du catalogue qui manquent de revue en situation.
