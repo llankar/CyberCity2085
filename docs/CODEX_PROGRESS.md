@@ -6695,3 +6695,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Medbay et Factory Floor passent trois phases chacun dans le portable, avec vérification des pertes de PV. Factory Floor valide aussi six textes d’impact autour de quatorze barres. Phases 1,06 à 1,39 s et P95 de 6,4 à 8,2 ms en Full HD sur RTX 5070 Ti. Une pointe de 63 ms est mesurée sur la première phase de Medbay. Aucun test de campagne.
 - Les quatre cartes city_transit passent dans le portable et ont été revues sur une planche Full HD. Les portions de rails visibles sont libres dans les cadrages échantillonnés. Cinq captures d’ensemble, dont Medbay, sont maintenant associées au fichier GLB exact du portable. Les 117 autres entrées conservent leurs captures historiques. Preuves dans transit-review et dans l’index catalogue-native-map-evidence.json sur E:.
 - TODO : poursuivre la validation artistique au zoom de combat sur les ressources identifiées et examiner les coupes d’occultation du couloir d’entrée de Medbay. Cette livraison est un portable vérifié, le chantier artistique complet reste ouvert.
+
+### DONE — Découpe du couloir de Medbay pendant le tour ennemi
+
+- CombatMissionUI conserve le point de découpe du cadrage courant pendant les actions ennemies. Auparavant le changement de phase réaffichait les pans au premier plan et masquait plusieurs alliés. Le correctif est visuel, sans changement des murs tactiques, de la ligne de vue ou de la simulation.
+- Le cadrage d’escouade a été observé aux quatre orientations. Le nouveau contrôle de phase échoue avec le Godot du portable b573d713 et passe dans la source corrigée. Trois phases à cinq alliés et trois hostiles passent sur Medbay. Factory Floor passe trois phases à cinq alliés et neuf hostiles ainsi que le contrôle des textes groupés.
+- Comparaison Full HD et journaux sur E:/CyberCity2085-3d-lab/outputs/medbay-cutaway-review. Le premier lancement de Factory Floor a reçu un argument mal transmis par PowerShell. Le relancement avec l’argument explicite a passé avec le code 0.
+- TODO : poursuivre la validation artistique et inclure la continuité d’occultation dans le prochain portable.

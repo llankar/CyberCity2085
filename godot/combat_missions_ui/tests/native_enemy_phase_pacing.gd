@@ -259,6 +259,12 @@ func run() -> void:
 			quit(0 if await finish_composition_encounter(scene, output, true) else 1)
 			return
 	var phase_report: Array[Dictionary] = []
+	var medbay_cutaway: Array[Node3D] = []
+	if medbay:
+		for entry: Dictionary in board._occluders:
+			if not entry.group.visible:
+				medbay_cutaway.append(entry.group)
+		assert(not medbay_cutaway.is_empty(), "Expected an entrance wall cut away for the squad")
 	for sample in 3:
 		audio_events.clear()
 		seed(1)
@@ -286,6 +292,14 @@ func run() -> void:
 		assert(is_equal_approx(scene.enemy_turn_timer, 0.45))
 		while scene.turn_number == turn and Time.get_ticks_usec() - start < 5000000:
 			await RenderingServer.frame_post_draw
+			if medbay and scene.turn_side == "enemy" and frames.size() == 2:
+				var wall_reappeared := medbay_cutaway.any(func(wall: Node3D): return wall.visible)
+				if sample == 0:
+					captures.append(save_timed_capture(output.path_join("enemy-phase-cutaway.png")))
+				if wall_reappeared:
+					push_error("A foreground Medbay wall reappeared during the enemy phase")
+					quit(1)
+					return
 			var now := Time.get_ticks_usec()
 			var interval_ms := (now - last) / 1000.0
 			if frames.is_empty():
