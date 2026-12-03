@@ -167,6 +167,18 @@ func capture_robot_recruit_actions(combat, output: String) -> bool:
 		count += 1
 		var key := "p%d" % index
 		var token = combat._unit_tokens[key]
+		var model: Node3D = field._actor_models[key].model
+		var graded_surfaces := 0
+		for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+			for surface in mesh.mesh.get_surface_count():
+				var source := mesh.mesh.surface_get_material(surface) as BaseMaterial3D
+				if source == null or source.resource_name != "Material_0":
+					continue
+				var active := mesh.get_active_material(surface) as BaseMaterial3D
+				assert(is_equal_approx(active.albedo_color.r, source.albedo_color.r * 0.72))
+				assert(active.albedo_texture == source.albedo_texture)
+				graded_surfaces += 1
+		assert(graded_surfaces > 0)
 		var clip: AnimationPlayer = field.actor_animation_player(key)
 		combat._camera.position = field.cell_to_world(unit.position) - Vector2(0, 60)
 		combat._camera.zoom = Vector2.ONE * combat._close_zoom()

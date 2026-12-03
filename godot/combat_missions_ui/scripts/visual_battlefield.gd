@@ -862,6 +862,8 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 							body_grade = 0.78
 						"individual/power_armor":
 							body_grade = 0.63
+						"individual/robot_combat", "individual/robot_recruit_assault", "individual/robot_recruit_sentinel":
+							body_grade = 0.72
 					var albedo := material.albedo_color
 					material.albedo_color = Color(albedo.r * body_grade, albedo.g * body_grade, albedo.b * body_grade, albedo.a)
 				material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
