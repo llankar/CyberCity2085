@@ -6353,3 +6353,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Godot 4.6.3, RTX 5070 Ti, Full HD : NATIVE_NULL_MOTION_PASS. La planche motion-comparison.png montre les quatre poses au zoom tactique. La capuche et le manteau restent lisibles sur ces images. Le test d’impact déclenche l’animation de réaction, sans simuler un tir ennemi.
 - Reproduction : lancer Godot avec --path godot/combat_missions_ui --script res://tests/native_null_motion.gd -- suivi du handoff.json et du dossier de sortie dans E:/CyberCity2085-3d-lab/outputs/null-motion.
 - TODO : poursuivre la revue des autres archétypes et le package final.
+
+### DONE — Contraste des armures PSI corporatistes
+
+- L'inventaire des 250 GLB actifs a identifié 234 géométries exactes avant ce lot. Parmi les groupes restants, Corpo 37 et Clan Samurai réutilisaient chacun le châssis de commandement pour leur spécialiste PSI.
+- refine_corporate_psi_armor.py resserre le profil supérieur et applique une livrée violette aux deux spécialistes. Les GLB sont promus dans current-catalogue sur E:. Le squelette, les poids, les animations et les données de l'ancien maillage sont préservés.
+- native_corporate_psi_armor.gd passe sur Convoy Crossing pour chaque faction. Les captures Full HD et comparison.png montrent les armures côte à côte. Le contrôle vérifie les modèles exacts et la présence du clip Walk. La lecture en mouvement des nouveaux profils reste à vérifier.
+- Preuves et sauvegardes : E:/CyberCity2085-3d-lab/outputs/psi-armor-contrast. TODO : traiter les autres silhouettes partagées, puis vérifier le package final.
