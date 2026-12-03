@@ -1354,3 +1354,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Animer discrètement le vol stationnaire du VTOL natif et respecter les mouvements réduits pour l’oscillation. Contrôles sur Waterfront Docks et Convoy Crossing réussis.
 
 - [x] Ancrer les effets de soin au modèle 3D du patient et distinguer l’impact par une croix. Régression ciblée et combat isolé Server Room réussis.
+
+- [x] Conserver la confirmation des soins au dernier PA. Régression First Aid et Trauma Patch, puis rejeu natif First Aid réussis.

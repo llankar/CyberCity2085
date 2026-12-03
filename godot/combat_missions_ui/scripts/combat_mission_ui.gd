@@ -1693,7 +1693,7 @@ func _apply_first_aid(target_index: int) -> void:
 			_show_support_feedback(target_index, "BLEEDING STOPPED", treatment_color)
 		CombatSignals.audio_event.emit("heal")
 		if int(actor.get("ap", 0)) == 0:
-			_auto_advance_unit()
+			_auto_advance_unit(status_line)
 			return
 	_sync_display()
 
@@ -1740,9 +1740,10 @@ func _apply_medical_utility(action_name: String) -> void:
 	var pkey := "p%d" % active_player_index
 	if _unit_tokens.has(pkey) and is_instance_valid(_unit_tokens[pkey]):
 		_unit_tokens[pkey].update_data(active)
-	_sync_display()
 	if int(active.get("ap", 0)) == 0:
-		_auto_advance_unit()
+		_auto_advance_unit(line)
+	else:
+		_sync_display()
 
 func _blast_damage(base_damage: int, radius: int, center: Vector2i, target: Vector2i) -> int:
 	var offset := target - center

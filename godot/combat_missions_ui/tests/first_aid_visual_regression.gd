@@ -12,6 +12,9 @@ class TestToken extends Node2D:
 	func _spawn_float_text(message: String, _color: Color) -> void:
 		feedback.append(message)
 
+	func update_data(_data: Dictionary) -> void:
+		pass
+
 class TestEffects extends RefCounted:
 	var bursts: Array = []
 
@@ -128,6 +131,21 @@ func _initialize() -> void:
 	passed = passed and mission.turn_side == "enemy" and banner.phase == "enemy"
 	passed = passed and mission.player_units[0].ap == 0 and mission.player_units[1].stress == 0
 	passed = passed and mission.status_line == "Oracle: Psi Focus relieved 18 stress from 1 squad member."
+	mission.player_units.assign([
+		{"name": "Medic", "hp": 8, "max_hp": 10, "ap": 1, "position": Vector2i.ZERO,
+			"available_actions": ["First Aid", "Trauma Patch"]},
+		{"name": "Patient", "hp": 8, "max_hp": 10, "ap": 0, "position": Vector2i.RIGHT,
+			"status_effects": ["bleeding"]},
+	])
+	mission.turn_side = "player"
+	mission._apply_first_aid(1)
+	passed = passed and mission.turn_side == "enemy" and mission.enemy_turn_timer == mission.enemy_turn_duration
+	passed = passed and mission.status_line == "Medic restores 2 HP to Patient and stops bleeding."
+	mission.turn_side = "player"
+	mission.player_units[0].ap = 1
+	mission._apply_medical_utility("Trauma Patch")
+	passed = passed and mission.turn_side == "enemy"
+	passed = passed and mission.status_line == "Medic: Trauma Patch +2 HP."
 	var defender = load("res://scripts/unit_visual.gd").new()
 	defender.model_body_visible = false
 	defender.unit_data = {"hp": 10}
