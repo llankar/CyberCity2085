@@ -48,7 +48,12 @@ func run() -> void:
 		map_id = "city_district_civic_center"
 	var map_model := OS.get_environment("CYBERCITY_TEST_MAP_MODEL")
 	if map_model.is_empty():
-		map_model = catalogue.path_join("maps_3d/%s.glb" % map_id)
+		var index_path := catalogue.path_join("maps_3d.json")
+		var index: Variant = JSON.parse_string(FileAccess.get_file_as_string(index_path)) \
+			if FileAccess.file_exists(index_path) else {}
+		var relative_model := str(index.get(map_id, "maps_3d/%s.glb" % map_id)) \
+			if index is Dictionary else "maps_3d/%s.glb" % map_id
+		map_model = catalogue.path_join(relative_model)
 	var handoff := output.path_join("handoff.json")
 	var file := FileAccess.open(handoff, FileAccess.WRITE)
 	file.store_string(JSON.stringify({

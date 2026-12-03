@@ -97,6 +97,7 @@
     },
     {
       "id": "west_barrier",
+      "blocks_sight": false,
       "rect": [
         207,
         231,
@@ -106,6 +107,7 @@
     },
     {
       "id": "east_barrier",
+      "blocks_sight": false,
       "rect": [
         548,
         234,

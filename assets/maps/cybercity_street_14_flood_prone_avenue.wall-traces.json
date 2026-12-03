@@ -70,6 +70,7 @@
     },
     {
       "id": "barrier_nw",
+      "blocks_sight": false,
       "rect": [
         211,
         162,
@@ -79,6 +80,7 @@
     },
     {
       "id": "barrier_nw2",
+      "blocks_sight": false,
       "rect": [
         301,
         163,
@@ -88,6 +90,7 @@
     },
     {
       "id": "barrier_sw",
+      "blocks_sight": false,
       "rect": [
         157,
         300,
@@ -97,6 +100,7 @@
     },
     {
       "id": "barrier_sw2",
+      "blocks_sight": false,
       "rect": [
         227,
         310,
@@ -106,6 +110,7 @@
     },
     {
       "id": "barrier_e",
+      "blocks_sight": false,
       "rect": [
         815,
         309,
@@ -115,6 +120,7 @@
     },
     {
       "id": "barrier_ne",
+      "blocks_sight": false,
       "rect": [
         730,
         162,

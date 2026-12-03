@@ -2982,3 +2982,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Vérifier le contournement d’un couvert relevé en comparant l’aperçu, les PA et les dégâts pour le même tirage sur Civic Center.
 
 - [x] Classer les barricades de Riot Square en couvert bas et comparer leur contournement à Civic Center.
+
+- [x] Reclasser les barrières basses de Downtown Intersection et Flood Prone Avenue en conservant les empreintes bloquantes.

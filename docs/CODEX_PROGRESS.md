@@ -6297,3 +6297,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Godot 4.6.3 Full HD charge les modèles exacts et passe le couvert, le contournement, la garde et la suppression sur Civic Center et Riot Square. À Riot Square, Oracle gagne les mêmes 15 points de probabilité pour 2 PA de déplacement, contre 3 PA sur Civic Center.
 - Factory Floor et Convoy Crossing ne proposent pas de couvert bas exploitable pour cette fixture. Leur configuration reste en place. Suite Python de géométrie : 15 tests réussis, un échec dû aux chemins obsolètes de la fixture Godot. Le test ciblé passe après correction.
 - Fichiers : relevé et compilation Riot Square, native_enemy_phase_pacing.gd et test_map_geometry.py. Captures et journaux sur E:/CyberCity2085-3d-lab/outputs/multi-terrain-cover-flank. TODO : examiner les obstacles bas des autres familles à partir des modèles réellement affichés.
+
+### DONE — Couvert bas de Downtown Intersection et Flood Prone Avenue
+
+- Deux barrières de Downtown Intersection et six par variante de Flood Prone Avenue ont été reclassées en couvert bas. Leurs modèles 3D culminent à moins de 0,45 unité. La recompilation confirme que seuls les indicateurs de visibilité ont changé, avec les mêmes empreintes bloquantes.
+- Godot 4.6.3 Full HD : couvert, contournement, garde et suppression passent sur les trois identifiants. Le gain de 15 points de probabilité coûte 3 PA de déplacement à Downtown et 1 PA sur Flood Prone 13 et 14. La fixture résout maintenant l’alias 14 par l’index du catalogue. Quatorze tests Python de géométrie passent, deux audits de catalogue hors sélection.
+- Fichiers : les trois relevés et leurs compilations, et native_enemy_phase_pacing.gd. Preuves sur E:/CyberCity2085-3d-lab/outputs/avenue-low-cover. TODO : réexaminer les autres obstacles bas et les performances avant la livraison Windows.
