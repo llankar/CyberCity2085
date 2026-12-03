@@ -12,7 +12,7 @@ func _initialize() -> void:
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers", "--corporate-psi", "--corporate-psi-reduced", "--armored-snipers", "--novatek"])
-		or (args.size() == 4 and args[2] == "--factory-dense" and args[3].is_valid_identifier()),
+		or (args.size() == 4 and args[2] in ["--factory-dense", "--cover-choice"] and args[3].is_valid_identifier()),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args or "--corporate-psi-reduced" in args
 	var catalogue := args[0]
@@ -44,7 +44,7 @@ func run() -> void:
 	var alternate_map := args.size() == 4
 	if alternate_map:
 		map_id = args[3]
-	if cover_choice:
+	if cover_choice and not alternate_map:
 		map_id = "city_district_civic_center"
 	var map_model := OS.get_environment("CYBERCITY_TEST_MAP_MODEL")
 	if map_model.is_empty():
@@ -74,6 +74,7 @@ func run() -> void:
 	var origin: Vector2i = scene.player_units[0].position
 	var occupied: Array = scene.player_units.map(func(unit: Dictionary): return unit.position)
 	if cover_choice:
+		board.sync_environment_actors({}, "")
 		await verify_cover_choice(scene, occupied, output)
 		quit()
 		return
@@ -371,13 +372,17 @@ func verify_cover_choice(scene, occupied: Array, output: String) -> void:
 					break
 		if target_cell != origin:
 			break
-	assert(target_cell != origin, "Expected real low cover in the Civic Center survey")
+	assert(target_cell != origin, "Expected surveyed low cover and a legal flanking route")
 	scene.enemy_units.resize(1)
 	var target: Dictionary = scene.enemy_units[0]
 	target.merge({"position": target_cell, "hp": 100, "max_hp": 100, "defense": 5,
 		"visual_asset": "enemy_grunt"}, true)
 	scene._spawn_all_tokens()
 	scene._sync_display()
+	board.sync_environment_actors(scene._unit_tokens, "p2")
+	for key: String in ["p2", "e0"]:
+		var model: Node3D = board._actor_models[key].model
+		assert(model.get_meta("catalogue_model_key") == "individual/" + scene._unit_tokens[key].visual_key)
 	var roll_seed := 0
 	while true:
 		seed(roll_seed)

@@ -2980,3 +2980,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Vérifier le coup de katana après déplacement et libeller la probabilité de mêlée sur la fiche cible.
 
 - [x] Vérifier le contournement d’un couvert relevé en comparant l’aperçu, les PA et les dégâts pour le même tirage sur Civic Center.
+
+- [x] Classer les barricades de Riot Square en couvert bas et comparer leur contournement à Civic Center.

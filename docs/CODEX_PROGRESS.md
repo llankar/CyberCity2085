@@ -6290,3 +6290,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Oracle se déplace de (8, 7) à (9, 9) par trois cases jouables. Le panneau passe de 35 % avec couvert à 50 % sur la même cible. Avec le même tirage, le fusil manque depuis la première position puis inflige 7 dégâts après le déplacement. Le déplacement coûte 3 PA et le tir 1 PA.
 - Godot 4.6.3, Full HD : les vérifications couvert, contournement, garde et suppression passent. Un premier essai utilisait un tableau non typé pour la recherche de chemin, corrigé dans la fixture. Les valeurs d’équilibrage ne changent pas.
 - Fichier : native_enemy_phase_pacing.gd. Preuves sur E:/CyberCity2085-3d-lab/outputs/civic-cover-flank. TODO : comparer les choix à couvert sur d’autres familles et poursuivre la revue artistique.
+
+### DONE — Couvert bas des barricades de Riot Square
+
+- Les deux barrières basses de Riot Square arrêtent toujours les déplacements et donnent le malus de couvert existant. Leur hauteur visuelle ne justifiait pas de bloquer entièrement la vue. La recompilation a confirmé que seuls les deux indicateurs de visibilité ont changé, avec les mêmes cellules.
+- Godot 4.6.3 Full HD charge les modèles exacts et passe le couvert, le contournement, la garde et la suppression sur Civic Center et Riot Square. À Riot Square, Oracle gagne les mêmes 15 points de probabilité pour 2 PA de déplacement, contre 3 PA sur Civic Center.
+- Factory Floor et Convoy Crossing ne proposent pas de couvert bas exploitable pour cette fixture. Leur configuration reste en place. Suite Python de géométrie : 15 tests réussis, un échec dû aux chemins obsolètes de la fixture Godot. Le test ciblé passe après correction.
+- Fichiers : relevé et compilation Riot Square, native_enemy_phase_pacing.gd et test_map_geometry.py. Captures et journaux sur E:/CyberCity2085-3d-lab/outputs/multi-terrain-cover-flank. TODO : examiner les obstacles bas des autres familles à partir des modèles réellement affichés.

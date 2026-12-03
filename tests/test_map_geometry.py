@@ -130,15 +130,16 @@ def test_godot_wall_layout_blocks_movement_los_and_preserves_projection(tmp_path
     if not executable:
         pytest.skip("Godot not installed")
     scripts = Path("godot/combat_missions_ui/scripts")
+    (tmp_path / "scripts").mkdir()
     for name in ("map_wall_layout.gd", "battlefield.gd", "combat_signals.gd"):
-        shutil.copy2(scripts / name, tmp_path / name)
-    (tmp_path / "project.godot").write_text('config_version=5\n[autoload]\nCombatSignals="*res://combat_signals.gd"\n', encoding="utf-8")
+        shutil.copy2(scripts / name, tmp_path / "scripts" / name)
+    (tmp_path / "project.godot").write_text('config_version=5\n[autoload]\nCombatSignals="*res://scripts/combat_signals.gd"\n', encoding="utf-8")
     (tmp_path / "actual.json").write_text(json.dumps(load_map_geometry("assets/maps/city_district_riot_square.png")), encoding="utf-8")
     (tmp_path / "clinic.json").write_text(json.dumps(load_map_geometry("assets/maps/wasteland_inner_03_ruined_clinic.png")), encoding="utf-8")
     (tmp_path / "city_district_riot_square.walls.json").write_text((tmp_path / "actual.json").read_text(encoding="utf-8"), encoding="utf-8")
     smoke = '''extends SceneTree
 func _initialize():
-    var layout = load("res://map_wall_layout.gd")
+    var layout = load("res://scripts/map_wall_layout.gd")
     var clinic = JSON.parse_string(FileAccess.get_file_as_string("res://clinic.json"))
     var margin_found := false
     for node: Dictionary in layout.cover_nodes(clinic):
@@ -159,7 +160,7 @@ func _initialize():
         quit(6)
         return
     var geometry := {"grid": [40,28], "walls": [{"id":"wall_001", "cells":[[2,0],[2,1],[2,2]]}]}
-    var board = load("res://battlefield.gd").new()
+    var board = load("res://scripts/battlefield.gd").new()
     root.add_child(board)
     board.configure(Vector2(1280,720), null, layout.cover_nodes(geometry), Vector2i(3,1))
     if not board.debug_walls_visible:
@@ -170,7 +171,7 @@ func _initialize():
         quit(1)
         return
     var water := {"grid":[40,28],"walls":[{"id":"water","blocks_sight":false,"cells":[[2,1]]}]}
-    var water_board = load("res://battlefield.gd").new()
+    var water_board = load("res://scripts/battlefield.gd").new()
     root.add_child(water_board)
     water_board.configure(Vector2(1280,720),null,layout.cover_nodes(water),Vector2i(3,1))
     if not water_board.is_wall(Vector2i(2,1)) or not water_board.has_los(Vector2i(1,1),Vector2i(3,1),[]):
