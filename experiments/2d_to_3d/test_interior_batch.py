@@ -1810,6 +1810,9 @@ def test_clinic_and_shelter_plumbing_is_exported_as_geometry():
             for label, count in (("Stove oven door", 1), ("Stove oven handle", 1),
                                  ("Stove control knob", 4), ("Stove burner grate", 6)):
                 assert sum(part.startswith(label) for part in stove_parts) == count, name
+            seat_parts = [nodes[index]["name"] for index in groups["Occludable_sofa_nw"]]
+            for label, count in (("foot", 4), ("armrest", 2), ("seat cushion", 3), ("back cushion", 3)):
+                assert sum(part.startswith(f"sofa_nw {label}") for part in seat_parts) == count, name
             for wall, openings in (("north_wall", 4), ("south_wall", 3)):
                 frames = [nodes[index] for index in groups[f"Occludable_{wall}"]
                           if nodes[index]["name"].startswith("Boarded opening recess")]

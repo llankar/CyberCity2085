@@ -6009,3 +6009,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - interior_furniture.py remplace les surfaces plates de la cuisinière par une porte de four, une poignée, des commandes et deux grilles de brûleurs. La géométrie ajoutée tient dans l’emprise relevée. Les relevés tactiques et les PNG source restent identiques.
 - Blender 4.5.17 a produit le GLB canonique utilisé par les variantes 01 et 06. Godot 4.6.3 a chargé la variante 01 en combat Full HD et confirmé la phase raider. La capture montre la façade et les grilles, avec une finition encore uniforme. Le test ciblé vérifie les pièces exportées sur les deux identifiants.
 - Fichiers : interior_furniture.py et test_interior_batch.py. Version précédente et preuves : E:/CyberCity2085-3d-lab/outputs/safehouse-stove. Suite : revoir les autres accessoires visibles à proximité, notamment les surfaces volumétriques du mobilier.
+
+### DONE — Banquette d’Abandoned Safehouse
+
+- build_interiors.py donne à la banquette un châssis sur pieds, deux accoudoirs et trois assises avec dossiers séparés. Les coussins reprennent la texture de l’illustration d’origine et restent dans l’emprise relevée.
+- Blender 4.5.17 a exporté la ressource partagée par les cartes 01 et 06. Godot 4.6.3 a chargé la carte 01 en combat Full HD. Les accoudoirs et les séparations des coussins se distinguent au zoom testé. La finition latérale reste simple. Le test d’export des aménagements passe et compte les pièces sur les deux identifiants.
+- Fichiers : build_interiors.py et test_interior_batch.py. Preuves et sauvegarde précédente : E:/CyberCity2085-3d-lab/outputs/safehouse-seating. Suite : appliquer la revue à une autre famille de carte.

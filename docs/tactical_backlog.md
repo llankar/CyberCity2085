@@ -2943,3 +2943,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-NATIVE-FOG-ACTOR-CLARITY — Silhouettes protégées pour les unités visibles sur Safehouse, avec invisibilité tactique vérifiée sur deux cartes.
 - [x] GODOT-NATIVE-FOG-ACTOR-PROFILE — Comparatif 14 acteurs en Compatibility et contrôle visuel Forward+ sur Safehouse.
 - [x] 3D-SAFEHOUSE-STOVE — Façade et plaques modélisées sur la ressource partagée, chargement natif et export vérifiés.
+- [x] 3D-SAFEHOUSE-SEATING — Banquette détaillée et chargée en combat sur la carte 01, pièces vérifiées sur les deux alias.

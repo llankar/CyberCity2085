@@ -1140,20 +1140,45 @@ def build(name):
                     back.parent = group
             merge_fixture_meshes(group, "Clinic waiting island")
         elif kind == "sofa":
-            frame_finish = salvaged_seat_frame if abandoned_shelter else steel
-            fabric = salvaged_seat_fabric if abandoned_shelter else upholstery
+            if abandoned_shelter:
+                # Break up the long rectangular profile without moving the fixture.
+                length, depth = (d, w) if vertical else (w, d)
+
+                def salvage_seat_part(label, along, across, height, size, material, artwork=False):
+                    dx, dy = (across, along) if vertical else (along, across)
+                    half_length, half_depth, half_height = size
+                    extent = (half_depth, half_length, half_height) if vertical else size
+                    part = box(f"{identifier} {label}", (x+dx,y+dy,height), extent, material,.025)
+                    part.parent = group
+                    if artwork:
+                        project_work_surface(part, x+dx, y+dy)
+
+                salvage_seat_part("lower frame", 0,0,.218,(length*.46,depth*.43,.115),salvaged_seat_frame)
+                for side in (-1, 1):
+                    salvage_seat_part("armrest", side*length*.412,0,.43,
+                                      (length*.058,depth*.43,.103),salvaged_seat_fabric)
+                    for front in (-1, 1):
+                        salvage_seat_part("foot", side*length*.372,front*depth*.335,.065,
+                                          (length*.035,depth*.05,.065),salvaged_seat_frame)
+                for offset in (-.233,0,.233):
+                    salvage_seat_part("seat cushion", offset*length,-depth*.052,.38,
+                                      (length*.112,depth*.348,.078),salvaged_seat_fabric,True)
+                    salvage_seat_part("back cushion", offset*length,depth*.365,.55,
+                                      (length*.112,depth*.085,.23),salvaged_seat_fabric,True)
+                continue
+            fabric = upholstery
             if corporate_lobby:
                 fabric = lobby_seat_fabric
             elif residential_partitions:
                 fabric = apartment_fabric
-            box(identifier+" frame", (x,y,.18), (w*.47,d*.46,.16), frame_finish).parent = group
+            box(identifier+" frame", (x,y,.18), (w*.47,d*.46,.16), steel).parent = group
             seat = box(identifier+" cushions", (x,y,.37), (w*.43,d*.39,.088), fabric)
             seat.parent = group
             back = (x+w*.37,y,.55) if vertical else (x,y+d*.37,.55)
             size = (w*.085,d*.43,.23) if vertical else (w*.43,d*.085,.23)
             backrest = box(identifier+" back", back, size, fabric)
             backrest.parent = group
-            if abandoned_shelter or corporate_lobby or penthouse or residential_partitions:
+            if corporate_lobby or penthouse or residential_partitions:
                 project_work_surface(seat, x, y)
                 project_work_surface(backrest, *back[:2])
         elif kind == "planter":
