@@ -3568,6 +3568,14 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 	if throwing and bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
 		_visual_fx.burst("explosion", b, b)
 		return 0.0
+	if action_name == "Servo Punch":
+		if bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
+			return 0.0
+		if visual_mode and not attacker.model_body_visible:
+			attacker.play_action("servo_punch", toward)
+			return VisualFX.SERVO_PUNCH_CONTACT_TIME
+		attacker.play_action("melee", toward)
+		return 0.0
 	attacker.play_action("fire" if kind in VisualFX.BALLISTIC_KINDS else kind,toward)
 	if kind in VisualFX.BALLISTIC_KINDS and visual_mode and _battlefield.has_environment_model():
 		var sample_time := VisualFX.THROW_RELEASE_TIME if throwing else 0.22
@@ -3578,8 +3586,7 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 		_visual_fx.burst("throw", a, b, VisualFX.THROW_RELEASE_TIME)
 		return VisualFX.THROW_RELEASE_TIME + VisualFX.THROW_FLIGHT_TIME
 	var shots := 3 if "Burst" in action_name else 1
-	var effect := "impact" if action_name == "Servo Punch" else kind
-	for shot in range(shots): _visual_fx.burst(effect,a,b,float(shot)*0.12)
+	for shot in range(shots): _visual_fx.burst(kind,a,b,float(shot)*0.12)
 	return impact_delay
 
 func _visual_self_effect(kind: String) -> void:

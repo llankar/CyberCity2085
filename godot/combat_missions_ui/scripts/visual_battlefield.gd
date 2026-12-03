@@ -832,7 +832,8 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 		"idle": ["idle", "hard stand", "rotor_spin"],
 		"move": ["walk", "wheel_roll"], "fire": ["shootstudy", "pistol_attack", "shoot"],
 		"missile_salvo": ["missilesalvo", "shoot"],
-		"melee": ["melee", "attack"], "psi": ["psicast"], "heal": ["medicalaid"],
+		"melee": ["melee", "attack"], "servo_punch": ["melee", "attack"],
+		"psi": ["psicast"], "heal": ["medicalaid"],
 		"cover": ["coverstudy", "crouch"], "hit": ["hit"], "death": ["death"],
 	}.get(action, [])
 	for pattern: String in patterns + ["idle", "hard stand", "rotor_spin"]:
@@ -850,12 +851,12 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 				for prop: Node3D in actor.get_meta("holstered_equipment", []):
 					prop.visible = not equipment_drawn
 				for prop: Node3D in actor.get_meta("melee_equipment", []):
-					prop.visible = action == "melee" and pattern in patterns
+					prop.visible = action in ["melee", "servo_punch"] and pattern in patterns
 				for prop: Node3D in actor.get_meta("heal_equipment", []):
 					prop.visible = action == "heal" and pattern in patterns
 				for prop: Node3D in actor.get_meta("throw_equipment", []):
 					prop.visible = equipment_drawn
-				player.play(clip_name)
+				player.play(clip_name, -1, 2.0 if action == "servo_punch" and pattern in patterns else 1.0)
 				return
 	if action == "idle" and "wheel_roll" in player.current_animation.to_lower():
 		player.pause()

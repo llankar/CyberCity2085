@@ -5422,3 +5422,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le clic teste les volumes individuels des meshes visibles à leur position courante. L’espace entre deux pièces séparées peut laisser passer le clic vers une unité derrière. Les modèles restent triés par profondeur au point d’intersection.
 - Godot 4.6.3, 1080p : NATIVE_DEPTH_PICK_PASS sur Factory Floor et Convoy Crossing. La regression aligne deux modèles exacts, vérifie la priorité du premier plan, masque le pion avant, puis place deux volumes de part et d’autre du clic pour reproduire le vide entre pièces.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/native-mesh-picking. Le test utilise des volumes englobants par mesh. Une ouverture à l’intérieur d’un mesh unique reste incluse dans son volume. La suite revient à la revue des familles et des actions.
+
+### DONE — Contact du Servo Punch sur les deux armures motorisées
+
+- Les deux clips Melee atteignent leur extension mesurée à 0,633 s. Servo Punch les joue à double vitesse et synchronise la réaction, le son et les PV affichés à environ 317 ms. La résolution tactique reste immédiate. En mouvement réduit, le retour d’impact est immédiat sans geste de frappe.
+- Godot 4.6.3, Convoy Crossing, 1080p : NATIVE_SERVO_PUNCH_PASS pour les deux armures en modes normal et réduit. Les deux impacts normaux sont observés à 0,633 s sur la chronologie du clip et la dépense reste de 1 PA. Les quatre cas sont non létaux.
+- Weapon Balance passe après adaptation du test Rifle Burst aux événements d’impact par matériau. Captures et journaux : E:/CyberCity2085-3d-lab/outputs/servo-punch-contact. Suite : comparer le contact des autres animations de mêlée et les cas létaux.

@@ -93,7 +93,7 @@ func run() -> void:
 	seed(hit_seed)
 	var impacts: Array[Vector2] = []
 	var record_impact := func(kind: String, position: Vector2):
-		if kind == "impact":
+		if kind in ["impact_metal", "impact_organic"]:
 			impacts.append(position)
 	var signals := root.get_node("CombatSignals")
 	signals.fx_at.connect(record_impact)
@@ -101,6 +101,7 @@ func run() -> void:
 	assert(live.player_units[0].ap==3 and live.enemy_units[0].hp==93,"rifle genuinely hits at 18 cells for its new damage and unchanged AP")
 	assert(impacts.is_empty(), "logical damage precedes the visual impact")
 	await create_timer(0.30).timeout
+	await process_frame
 	assert(impacts.size() == 1, "the target reacts when the ballistic tracer reaches it")
 	signals.fx_at.disconnect(record_impact)
 	var recipient = live._unit_tokens["e0"]

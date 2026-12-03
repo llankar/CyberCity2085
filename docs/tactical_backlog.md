@@ -2776,3 +2776,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Sélection 3D par profondeur sur les unités superposées, exclusion des pions cachés vérifiée.
 
 - DONE — Un clic entre deux meshes visibles peut atteindre l’unité derrière. Vérifié sur Factory Floor et Convoy Crossing.
+
+- DONE — Servo Punch accéléré et impact synchronisé sur les deux armures motorisées. Vérifié en mouvement normal et réduit.

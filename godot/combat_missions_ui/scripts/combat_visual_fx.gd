@@ -5,6 +5,7 @@ var effects: Array[Dictionary] = []
 const LIMIT := 64
 const BALLISTIC_TRAVEL_TIME := 0.24
 const BALLISTIC_TRAIL_TIME := 0.32
+const SERVO_PUNCH_CONTACT_TIME := 0.317
 const BALLISTIC_KINDS := ["fire", "plasma", "emp", "sensor_lock", "rocket", "flame", "rail"]
 const ACTOR_FIRE_EFFECTS := {
 	"enemy_giant_robot_03_missile_artillery": "rocket",
