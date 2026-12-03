@@ -6954,3 +6954,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - `visual_battlefield.gd` ajoute le centre du maillage de la cible ennemie visible aux points protégés par la découpe de premier plan. Le décor revient quand le ciblage cesse ou que la cible disparaît de la vue. La géométrie tactique et les règles de ligne de vue restent identiques.
 - Civic Center passe avec une boîte d’occultation placée sur le rayon caméra dans le scénario de test. Emergency Medbay passe toujours durant le tir et l’impact hostiles. Journaux `target-cutaway.log` et `target-cutaway-regression.log` sous E:/CyberCity2085-3d-lab/outputs.
 - TODO : produire des captures de ciblage avec une façade réelle et intégrer au portable final. La cause du flou observé sur certains véhicules reste à isoler.
+
+### DONE — Comparatif de ciblage derrière une façade native
+
+- Le scénario Civic Center place un ennemi sur la case libre (3, 3) derrière `Occludable_west_outside_building` selon le rayon de la caméra. Le groupe de façade est présent avant ciblage, disparaît pendant le ciblage et revient après désélection.
+- `ground_vehicle_art_regression.gd` vérifie la séquence avec la géométrie native du portable 652b9380. La planche `native-facade-comparison.jpg` montre le corps révélé au même cadrage. Captures et journal `native-facade.log` dans E:/CyberCity2085-3d-lab/outputs/faction-vehicles-civic-center. La visibilité locale est préparée par le scénario. Aucun test de campagne.
+- TODO : intégrer le rendu à la livraison finale et poursuivre les corrections artistiques des modèles et cartes.

@@ -1241,3 +1241,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Partager les identifiants visuels des véhicules de faction entre génération et rendu.
 
 - [x] Protéger la cible ennemie visible de la découpe visuelle du premier plan lors du ciblage.
+
+- [x] Capturer l’occultation et la réapparition d’une façade native pendant le ciblage sur Civic Center.

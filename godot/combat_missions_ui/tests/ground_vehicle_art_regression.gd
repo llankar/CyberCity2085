@@ -132,7 +132,7 @@ func verify_native_faction_vehicles(catalogue: String, output: String) -> bool:
 				push_error("Could not capture faction vehicle for %s at angle %d" % [faction, angle])
 				return false
 		print("NATIVE_FACTION_VEHICLE ", faction, " ", cell, " ", actor.get_meta("catalogue_model_key"))
-		if faction == "corp_37" and not verify_target_cutaway(combat):
+		if faction == "corp_37" and (not verify_target_cutaway(combat) or not await capture_facade_cutaway(combat, output)):
 			return false
 		combat.queue_free()
 		await process_frame
@@ -165,6 +165,60 @@ func verify_target_cutaway(combat) -> bool:
 		push_error("Foreground cutaway must follow visible selected enemies only")
 		return false
 	print("NATIVE_VISIBLE_TARGET_CUTAWAY_PASS")
+	return true
+
+
+func capture_facade_cutaway(combat, output: String) -> bool:
+	var field = combat._battlefield
+	field._occluders.pop_back().group.queue_free() # Remove the synthetic test box.
+	var token = combat._unit_tokens.e0
+	var camera: Camera3D = field._environment_view.get_camera_3d()
+	var actor: Node3D = field._actor_models.e0.model
+	var bounds: AABB = actor.get_meta("actor_bounds")
+	var cell := Vector2i(-1, -1)
+	var facade: Node3D
+	token.visible = true
+	token.set_targeted(false)
+	field.sync_environment_actors(combat._unit_tokens, "p0")
+	for y in range(3, field.GRID_ROWS - 3):
+		for x in range(3, field.GRID_COLS - 3):
+			var candidate := Vector2i(x, y)
+			if field.is_wall(candidate) or candidate == combat.player_units[0].position:
+				continue
+			token.position = field.cell_to_world(candidate)
+			field.sync_environment_actor(combat._unit_tokens, "e0")
+			var focus := actor.to_global(bounds.get_center())
+			var origin := camera.project_ray_origin(camera.unproject_position(focus))
+			for entry: Dictionary in field._occluders:
+				if entry.group.visible and entry.bounds.any(func(box: AABB): return box.intersects_segment(origin, focus) != null):
+					cell = candidate
+					facade = entry.group
+					break
+			if facade != null:
+				break
+		if facade != null:
+			break
+	if facade == null:
+		push_error("No native Civic Center facade intersects a target sightline")
+		return false
+	var visible_cells := {}
+	for y in field.GRID_ROWS:
+		for x in field.GRID_COLS:
+			visible_cells[Vector2i(x, y)] = true
+	field.set_fog(visible_cells, {})
+	combat._camera.position = field.cell_to_world(cell)
+	combat._camera.force_update_scroll()
+	for targeted in [false, true, false]:
+		token.set_targeted(targeted)
+		field.sync_environment_actors(combat._unit_tokens, "p0")
+		if facade.visible == targeted:
+			push_error("The actual facade did not follow the selected target")
+			return false
+		await RenderingServer.frame_post_draw
+		var capture := output.path_join("native-facade-%s.png" % ("targeted" if targeted else "untargeted"))
+		if root.get_texture().get_image().save_png(capture) != OK:
+			return false
+	print("NATIVE_FACADE_TARGET_CUTAWAY_PASS ", facade.name, " ", cell)
 	return true
 
 
