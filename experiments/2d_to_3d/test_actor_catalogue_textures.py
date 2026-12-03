@@ -135,7 +135,7 @@ def test_vtol_paint_and_wreck_keep_distinct_animation_coverage(airframe):
                 assert 0.0 < paint["metallicFactor"] < 1.0
 
 
-def test_military_aerial_wrecks_have_painted_static_hulls():
+def test_aerial_wrecks_have_painted_static_hulls():
     from glb_document import Glb
     from portable_catalogue import LAB, STATIC_WRECK_IDS
 
@@ -143,8 +143,6 @@ def test_military_aerial_wrecks_have_painted_static_hulls():
     if not directory.is_dir():
         pytest.skip("Experimental actor catalogue is not installed")
     for key in STATIC_WRECK_IDS:
-        if not key.startswith("vehicle_aerial_military_"):
-            continue
         model = Glb(directory / f"{key}.glb").doc
         assert not model.get("animations"), key
         painted = [

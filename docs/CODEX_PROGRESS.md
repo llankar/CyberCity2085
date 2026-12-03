@@ -6062,3 +6062,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les neuf épaves militaires encore entièrement métalliques utilisent un réglage à 0,58. Les tampons des GLB sont identiques et la comparaison de leurs métadonnées confirme la conservation des maillages et textures. Neuf versions promues et originaux sauvegardés.
 - Ashfield Ruins, Godot 4.6.3, Compatibility, Full HD : six passes comparatives de trois épaves. Toutes chargent par identifiant, restent statiques et posées au sol. La sélection par profondeur passe. Les captures montrent les coques et silhouettes sur les gravats, dans les emplacements du scénario de revue.
 - Le test de test_actor_catalogue_textures.py couvre désormais les dix épaves militaires, dont le Gunship du lot précédent. Preuves : E:/CyberCity2085-3d-lab/outputs/military-vtol-wreck-finish. Suite : comparer les épaves civiles restantes et les châssis terrestres civils.
+
+### DONE — Finition des cinq autres épaves civiles aériennes
+
+- Commuter Skimmer, Aero Limo, Maintenance Hover Crane, Passenger Shuttle et Delivery Blimp Drone ont reçu un réglage métallique de 0,62 dans leurs versions accidentées. Les cinq GLB sont promus sur E: et les originaux sauvegardés. Les tampons des maillages et textures sont identiques.
+- Ashfield Ruins et Convoy Crossing, Godot 4.6.3 Compatibility, Full HD : quatre passes comparatives. Chaque épave a été chargée par identifiant, contrôlée au sol et inspectée au zoom tactique. La sélection par profondeur passe. Ces scènes emploient des placements de démonstration.
+- Le test de test_actor_catalogue_textures.py couvre désormais les vingt épaves aériennes et passe. Preuves : E:/CyberCity2085-3d-lab/outputs/civil-wreck-finish. Suite : revoir Cargo Hauler et Family Transport en situation terrestre.

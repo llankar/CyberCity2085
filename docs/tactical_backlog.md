@@ -2952,3 +2952,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-VTOL-GUNSHIP-MEDEVAC-FINISH — Quatre coques et épaves revues et chargées par identifiant dans Godot.
 - [x] 3D-CIVIL-VTOL-FINISH — Quatre appareils et quatre épaves revus en deux groupes sur Convoy Crossing.
 - [x] 3D-MILITARY-WRECK-FINISH — Neuf épaves révisées et chargées par identifiant sur Ashfield Ruins.
+- [x] 3D-CIVIL-WRECK-FINISH — Cinq épaves révisées sur deux cartes, test des vingt épaves étendu.
