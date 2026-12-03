@@ -5961,3 +5961,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - La capture précédente montrait le commandant tirant derrière un objet qui se lit comme un bouclier. Le générateur réserve désormais le Harpoon Gunner et son lance-harpon au commandant. Le test headless confirme que les contrats gardent les mêmes statistiques et positions hors identifiants visuels.
 - Sur Convoy Crossing, le scénario Godot 4.6.3 vérifie le GLB exact, Shoot et le retour au joueur. Les quatre rôles générés ont agi. La capture Full HD montre le lance-harpon orienté vers la cible. La traînée est encore générique et son origine reste à raccorder au bout du lanceur.
 - Fichiers : encounter_generator.gd, raider_art_regression.gd et mixed_native_enemy_phase.gd. Preuves : E:/CyberCity2085-3d-lab/outputs/raider-harpoon-command. Suite : mesurer le point de départ sur le lanceur séparé.
+
+### IN_PROGRESS — Point de départ du lance-harpon
+
+- Mesure sur le maillage RaiderHarpoonLauncher : ses 1 494 sommets sont rattachés à hand_r. Le point avant (+Z) de la géométrie correspond à [0.08819, -0.41965, 0.59366] dans l’espace de liaison de cet os.
+- Un GLB candidat ajoute WeaponMuzzle à cette position. Dans Godot 4.6.3 sur Convoy Crossing, la traînée part du point projeté à moins de 0,5 unité écran, mais elle apparaît au-dessus de la pointe visible. Échantillonner le début de Shoot au lieu de 0,22 s ne règle pas l’écart. Le candidat reste isolé, le modèle actif et le comportement de production sont conservés.
+- Candidat, journal et capture : E:/CyberCity2085-3d-lab/outputs/raider-harpoon-muzzle. Suite : comparer dans Godot la pointe du maillage déformé et le point importé au même instant avant de modifier le GLB actif.
