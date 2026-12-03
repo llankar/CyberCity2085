@@ -1184,3 +1184,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Immobiliser les libellés de dégâts et de soutien en mouvements réduits et vérifier la régression sur Factory Floor.
 
 - [x] Vérifier le double tir de réaction létal contre Rook natif sur trois terrains.
+
+- [x] Intégrer le dernier lot au portable Windows et vérifier l’autonomie, les imports natifs et deux scénarios de combat.
