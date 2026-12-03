@@ -243,6 +243,7 @@ func _iso_corners(cell: Vector2i) -> PackedVector2Array:
 	return PackedVector2Array([center+Vector2(0,-iso_th),center+Vector2(iso_tw,0),center+Vector2(0,iso_th),center+Vector2(-iso_tw,0)])
 
 var _environment_view: SubViewport
+var _native_fog: ImageTexture
 var _native_move_markers: MultiMeshInstance3D
 var _native_marker_cells: Array[Vector2i] = []
 var _environment_uvs := PackedVector2Array()
@@ -352,6 +353,7 @@ func load_environment_model(path: String) -> bool:
 	camera.look_at(Vector3.ZERO)
 	camera.make_current()
 	_update_environment_uvs(camera)
+	_install_native_fog(camera)
 	var sky_light := WorldEnvironment.new()
 	sky_light.environment = Environment.new()
 	sky_light.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
@@ -369,6 +371,49 @@ func load_environment_model(path: String) -> bool:
 	actor_fill.light_cull_mask = ACTOR_LIGHT_LAYER
 	_environment_view.add_child(actor_fill)
 	return true
+
+
+func _install_native_fog(camera: Camera3D) -> void:
+	var overlay := MeshInstance3D.new()
+	var quad := QuadMesh.new()
+	quad.size = Vector2(2.0, 2.0)
+	overlay.mesh = quad
+	overlay.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	overlay.extra_cull_margin = 100.0
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://scripts/native_fog.gdshader")
+	mat.render_priority = 100
+	mat.set_shader_parameter("grid_size", Vector2(GRID_COLS, GRID_ROWS))
+	_native_fog = ImageTexture.create_from_image(_native_fog_image())
+	mat.set_shader_parameter("fog_cells", _native_fog)
+	overlay.material_override = mat
+	camera.add_child(overlay)
+
+
+func _native_fog_image() -> Image:
+	var mask := Image.create_empty(GRID_COLS, GRID_ROWS, false, Image.FORMAT_R8)
+	for y in range(GRID_ROWS):
+		for x in range(GRID_COLS):
+			var cell := Vector2i(x, y)
+			if not fog_visible_cells.has(cell):
+				var opacity := 0.58 if fog_explored_cells.has(cell) else 0.94
+				mask.set_pixel(x, y, Color(opacity, 0, 0))
+	return mask
+
+
+func set_fog(visible_cells: Dictionary, explored_cells: Dictionary) -> void:
+	if fog_visible_cells == visible_cells and fog_explored_cells == explored_cells:
+		return
+	super.set_fog(visible_cells, explored_cells)
+	if _native_fog != null:
+		_native_fog.update(_native_fog_image())
+		if _environment_view.render_target_update_mode != SubViewport.UPDATE_ALWAYS:
+			_environment_view.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
+func _draw_fog_of_war() -> void:
+	if _native_fog == null:
+		super._draw_fog_of_war()
 
 
 func rotate_environment(steps: int) -> void:

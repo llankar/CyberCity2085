@@ -5,8 +5,8 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] == "--boundary-aircraft"),
-		"Expected handoff path, evidence directory and optional boundary test")
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--boundary-aircraft", "--depth-fog"]),
+		"Expected handoff path, evidence directory and optional visual check")
 	var output := args[1]
 	root.size = Vector2i(1920,1080)
 	var combat = load("res://scenes/combat_mission_ui.tscn").instantiate()
@@ -94,8 +94,42 @@ func run() -> void:
 				return
 	if OS.has_environment("CYBERCITY_TEST_CUTAWAY_SWEEP"):
 		write_cutaway_sweep(field, output)
+	if "--depth-fog" in args:
+		await check_native_depth_fog(field)
 	print("NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS")
 	quit()
+
+
+func check_native_depth_fog(field) -> void:
+	var viewport: SubViewport = field._environment_view
+	var camera := viewport.get_camera_3d()
+	var probes: Array[MeshInstance3D] = []
+	var cells := [Vector2i(16, 11), Vector2i(19, 11)]
+	for cell: Vector2i in cells:
+		var probe := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = Vector3(0.65, 0.25, 0.65)
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.albedo_color = Color(1.0, 0.0, 1.0)
+		box.material = mat
+		probe.mesh = box
+		viewport.add_child(probe)
+		probe.position = Vector3(cell.x - field.GRID_COLS * 0.5 + 0.5, 6.0,
+			cell.y - field.GRID_ROWS * 0.5 + 0.5)
+		probes.append(probe)
+	field.set_fog({cells[0]: true}, {})
+	for angle in range(4):
+		await process_frame
+		await RenderingServer.frame_post_draw
+		var rendered := viewport.get_texture().get_image()
+		for i in probes.size():
+			var pixel := Vector2i(camera.unproject_position(probes[i].position))
+			var red := rendered.get_pixelv(pixel).r
+			assert(red > 0.8 if i == 0 else red < 0.4,
+				"Elevated geometry must sample its own tactical cell at angle %d" % angle)
+		field.rotate_environment(1)
+	print("NATIVE_DEPTH_FOG_PASS")
 
 
 func check_boundary_aircraft(combat, output: String) -> void:
