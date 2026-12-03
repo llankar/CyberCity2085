@@ -5475,3 +5475,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - portable_actor_catalogue_regression.gd vérifie désormais le clip choisi par le routeur de production pour neuf actions par agent, y compris couverture, PSI et soin. Les deux noms de clips de soin du catalogue sont acceptés.
 - Godot 4.6.3 sur le catalogue actif : 233/233 identifiants exacts chargés, 213 modèles animés et 243/243 actions d’agents dirigées vers le clip attendu. Index et journal : E:/CyberCity2085-3d-lab/outputs/production-coverage-current/agent-action-dispatch. Le premier lancement a pointé sur un sous-dossier trop profond. Le lancement corrigé a utilisé la racine actors_3d.
 - Cette mesure couvre le chargement et le routage, sans évaluer les poses. Suite : appliquer une vérification par rôle aux robots et aux armures, puis comparer les silhouettes de ces familles sur une carte représentative.
+
+### DONE — Routage des animations des quatre châssis de soutien
+
+- Le contrôle du catalogue charge à nouveau 233/233 identifiants dans Godot 4.6.3. Les 266 actions contrôlées incluent 243 sélections d’agents et 23 sélections pour les deux armures, le Combat Robot et le drone médical. Missile Salvo exige son clip dédié. Le drone conserve le rotor lors du déplacement.
+- Sur Convoy Crossing, Servo Punch passe pour les deux armures à 1080p et le test du drone confirme le soin et la perte de portance. Captures et journaux : E:/CyberCity2085-3d-lab/outputs/production-coverage-current/support-action-dispatch.
+- TODO : les quatre châssis utilisent encore leur animation d’attente pour Defend. Commencer par une posture de garde distincte pour les deux armures, puis comparer en combat la lisibilité à l’échelle réelle.

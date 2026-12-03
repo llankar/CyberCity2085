@@ -2794,3 +2794,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Deux réactions balistiques des Raiders sont espacées et leurs impacts s’affichent successivement. Vérifié en 3D sur Convoy Crossing.
 
 - DONE — Couverture des neuf animations des 27 agents humains vérifiée via le routeur Godot du catalogue actif (243 sélections).
+
+- DONE — Routage Godot de 23 animations de soutien vérifié sur les quatre châssis.
+- TODO — Ajouter une posture Defend adaptée aux quatre châssis de soutien.

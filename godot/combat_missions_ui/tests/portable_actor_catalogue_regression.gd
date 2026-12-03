@@ -5,6 +5,22 @@ const AGENT_ACTION_CLIPS := {
 	"psi": ["PsiCast"], "heal": ["MedicalAid", "MedicalAidPrototype"],
 	"cover": ["CoverStudy"], "hit": ["Hit"], "death": ["Death"],
 }
+const ARMOR_ACTION_CLIPS := {
+	"idle": ["Idle"], "move": ["Walk"], "fire": ["Shoot"], "servo_punch": ["Melee"],
+	"hit": ["Hit"], "death": ["Death"],
+}
+const SUPPORT_ACTION_CLIPS := {
+	"power_armor": ARMOR_ACTION_CLIPS,
+	"power_armor_heavy": ARMOR_ACTION_CLIPS,
+	"robot_combat": {
+		"idle": ["Idle"], "move": ["Walk"], "fire": ["Shoot"], "missile_salvo": ["MissileSalvo"],
+		"hit": ["Hit"], "death": ["Death"],
+	},
+	"robot_support": {
+		"idle": ["Rotor_Spin"], "move": ["Rotor_Spin"], "heal": ["MedicalAid"],
+		"hit": ["Hit"], "death": ["Death"],
+	},
+}
 
 func _initialize() -> void:
 	run.call_deferred()
@@ -32,7 +48,7 @@ func run() -> void:
 	var animated := 0
 	var missing_animations := 0
 	var unlit_meshes := 0
-	var agent_actions_checked := 0
+	var actions_checked := 0
 	for key: String in index:
 		# An empty fallback kind makes each ID prove its exact portable selection.
 		var actor: Node3D = field._instantiate_actor_model("", key)
@@ -50,15 +66,17 @@ func run() -> void:
 						func(clip: StringName) -> bool: return "death" in str(clip).to_lower()):
 					missing_animations += 1
 					push_error("Missing native death clip on combatant: " + key)
-				if key.begins_with("agent_"):
-					for action: String in AGENT_ACTION_CLIPS:
-						player.stop()
-						field._update_actor_clip(actor, action, true)
-						if not player.is_playing() or player.assigned_animation not in AGENT_ACTION_CLIPS[action]:
-							missing_animations += 1
-							push_error("Native action %s fell back on %s: %s" % [action, key, player.assigned_animation])
-						else:
-							agent_actions_checked += 1
+				var expected: Dictionary = AGENT_ACTION_CLIPS if key.begins_with("agent_") else SUPPORT_ACTION_CLIPS.get(key, {})
+				for action: String in expected:
+					player.stop()
+					field._update_actor_clip(actor, action, true)
+					if not player.is_playing() or player.assigned_animation not in expected[action]:
+						missing_animations += 1
+						push_error("Native action %s fell back on %s: %s" % [action, key, player.assigned_animation])
+					else:
+						actions_checked += 1
+				if key in SUPPORT_ACTION_CLIPS and not player.has_animation("CoverStudy"):
+					print("PORTABLE_SUPPORT_COVER_GAP ", key)
 			elif not (key.begins_with("vehicle_aerial_") and key.ends_with("_crashed")):
 				missing_animations += 1
 				push_error("Missing animation on non-wreck actor: " + key)
@@ -70,6 +88,6 @@ func run() -> void:
 		field._actor_scenes.clear()
 	print("PORTABLE_ACTORS ", loaded, "/", index.size(), " with animation: ", animated,
 		"; meshes missing actor lighting layer: ", unlit_meshes)
-	print("PORTABLE_AGENT_ACTIONS ", agent_actions_checked)
+	print("PORTABLE_AGENT_AND_SUPPORT_ACTIONS ", actions_checked)
 	field.free()
 	quit(0 if loaded == index.size() and missing_animations == 0 and unlit_meshes == 0 else 1)
