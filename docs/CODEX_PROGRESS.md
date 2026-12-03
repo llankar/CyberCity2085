@@ -5721,3 +5721,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les attaques de mêlée 3D dont le contact est calibré sont présentées dans leur ordre de résolution pour une cible donnée. La phase attend la fin de cette file. Chaque contact libère sa propre perte de PV affichée et l’animation de mort démarre au coup fatal.
 - Convoy Crossing, Godot 4.6.3 Compatibility, Full HD : morsure du Sewer Boar suivie du Long Claw sur le dernier allié. Les PV affichés passent par 11, 5 puis 0 et la défaite suit la mort. Fog of War et Weapon Balance passent en headless. Un premier essai headless a révélé une incompatibilité avec le jeton de test à un seul argument, corrigée en conservant cet appel hors des présentations avec annulation.
 - Captures et journaux : E:/CyberCity2085-3d-lab/outputs/native-enemy-melee-sequence. Le scénario couvre deux attaquants enregistrés sur une seule cible. Les séquences mêlant des tirs et des attaques de contact demandent une vérification distincte.
+
+### DONE — Ordre des tirs et des contacts sur une même cible
+
+- Le scénario a reproduit la perte du palier intermédiaire : un tir létal atteignait la cible avant la morsure résolue en premier. Dans les rencontres avec mêlée calibrée, les présentations attendent leur tour par cible. Les rencontres de tir sans ces modèles gardent leur cadence existante.
+- Convoy Crossing, Godot 4.6.3 Compatibility, Full HD : morsure puis tir, 9 → 3 → 0 PV affichés. Tir puis morsure, 9 → 5 → 0. Deux contacts successifs, 11 → 5 → 0. La défaite intervient après la mort affichée dans les trois scénarios. Factory Floor dense passe trois phases de tir, et Fog of War et Weapon Balance passent en headless.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/native-enemy-mixed-order. Les trois fixtures résolvent deux attaques sur un seul allié. Suite : reprendre la revue visuelle des modèles ennemis au zoom réel.

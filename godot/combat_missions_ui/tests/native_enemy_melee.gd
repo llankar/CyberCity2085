@@ -9,7 +9,8 @@ func run() -> void:
 	var reduced := "--reduced-motion" in args
 	var boar := "--boar" in args
 	var lethal := "--lethal" in args
-	var sequence := "--sequence" in args
+	var mixed := "--mixed" in args or "--mixed-reverse" in args
+	var sequence := "--sequence" in args or mixed
 	var model := "enemy_mutant_animal_01_sewer_boar" if boar else "enemy_starver_20_long_claw"
 	root.size = Vector2i(1920, 1080)
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
@@ -23,7 +24,7 @@ func run() -> void:
 	var adjacent: Array[Vector2i] = board.reachable_cells(origin, 1)
 	assert(not adjacent.is_empty())
 	if sequence:
-		await check_attack_sequence(scene, adjacent, args[1])
+		await check_attack_sequence(scene, adjacent, args[1], mixed, "--mixed-reverse" in args)
 		quit()
 		return
 	var enemy: Dictionary = scene.enemy_units[0]
@@ -100,18 +101,20 @@ func run() -> void:
 	quit()
 
 
-func check_attack_sequence(scene, adjacent: Array[Vector2i], output: String) -> void:
+func check_attack_sequence(scene, adjacent: Array[Vector2i], output: String, mixed: bool, reverse: bool) -> void:
 	assert(adjacent.size() >= 2)
 	var enemy: Dictionary = scene.enemy_units[0]
 	var boar := enemy.duplicate(true)
 	var claw := enemy.duplicate(true)
 	boar.merge({"position": adjacent[0], "enemy_theme": "mutant_animal",
 		"enemy_subtype": "grunt", "visual_asset": "enemy_mutant_animal_01_sewer_boar"}, true)
-	claw.merge({"position": adjacent[1], "enemy_theme": "starver",
-		"enemy_subtype": "grunt", "visual_asset": "enemy_starver_20_long_claw"}, true)
-	scene.enemy_units.assign([boar, claw])
+	claw.merge({"position": adjacent[1], "enemy_theme": "" if mixed else "starver",
+		"enemy_subtype": "grunt", "visual_asset": "enemy_grunt" if mixed else "enemy_starver_20_long_claw"}, true)
+	scene.enemy_units.assign([claw, boar] if reverse else [boar, claw])
 	var target: Dictionary = scene.player_units[0]
-	target.hp = 11
+	var start_hp := 9 if mixed else 11
+	var midpoint := start_hp - (4 if reverse else 6)
+	target.hp = start_hp
 	target.defense = 0
 	scene._spawn_all_tokens()
 	scene._update_player_visibility()
@@ -127,20 +130,20 @@ func check_attack_sequence(scene, adjacent: Array[Vector2i], output: String) -> 
 	seed(1)
 	scene._enemy_attack(1, 0, "grunt")
 	var recipient = scene._unit_tokens.p0
-	assert(target.hp == 0 and recipient.displayed_hp() == 11 and not recipient._death)
+	assert(target.hp == 0 and recipient.displayed_hp() == start_hp and not recipient._death)
 	scene._enemy_handoff_pending = true
-	var observed: Array[int] = [11]
+	var observed: Array[int] = [start_hp]
 	var deadline := Time.get_ticks_msec() + 2500
 	while scene.turn_side == "enemy" and Time.get_ticks_msec() < deadline:
 		await process_frame
 		var hp: int = recipient.displayed_hp()
 		if hp != observed.back():
 			observed.append(hp)
-			if hp == 5:
+			if hp == midpoint:
 				assert(not recipient._death)
 				await RenderingServer.frame_post_draw
 				assert(root.get_texture().get_image().save_png(output.path_join("first-contact.png")) == OK)
-	assert(observed == [11, 5, 0], str(observed))
+	assert(observed == [start_hp, midpoint, 0], str(observed))
 	assert(recipient._death and recipient.pending_impact_damage == 0)
 	assert(scene.turn_side == "ended" and "Squad eliminated" in scene.status_line)
 	print("NATIVE_ENEMY_MELEE_SEQUENCE_PASS hp=", observed)

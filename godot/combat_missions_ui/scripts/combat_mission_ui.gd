@@ -135,7 +135,7 @@ var enemy_turn_timer  : float = 0.0
 var _enemy_handoff_pending := false
 var _enemy_feedback_until := 0.0
 var _enemy_ranged_presentations := 0
-var _enemy_melee_queues: Dictionary = {}
+var _enemy_impact_queues: Dictionary = {}
 const ENEMY_SHOT_SPACING := 0.13
 const ENEMY_MAX_SHOT_DELAY := 0.52
 const ENEMY_FEEDBACK_BEAT := 0.18
@@ -2145,7 +2145,7 @@ func _resolve_enemy_turn() -> void:
 
 
 func _try_finish_enemy_turn() -> void:
-	if elapsed_time < _enemy_feedback_until or not _enemy_melee_queues.is_empty():
+	if elapsed_time < _enemy_feedback_until or not _enemy_impact_queues.is_empty():
 		return
 	for key in _unit_tokens:
 		if not str(key).begins_with("e"):
@@ -2738,7 +2738,11 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 		var native_melee: bool = melee and can_animate and not token.model_body_visible \
 			and VisualFX.ENEMY_MELEE_CONTACT_TIMES.has(visual_asset)
 		var delayed_attack := attack_type == "FIRE" or native_melee
-		var pending_damage := mini(amount, target_hp_before) if hit and delayed_attack and can_animate and is_inside_tree() else 0
+		# Reserve the first impact too, even when it is a shot and the contact attack comes later.
+		var ordered_impact := native_melee or (turn_side == "enemy" and can_animate and enemy_units.any(
+			func(unit: Dictionary): return VisualFX.ENEMY_MELEE_CONTACT_TIMES.has(str(unit.get("visual_asset", "")))))
+		var pending_damage := mini(amount, target_hp_before) if hit and (delayed_attack or ordered_impact) \
+			and can_animate and is_inside_tree() else 0
 		if hit and visual_mode and is_instance_valid(recipient) and recipient.has_method("displayed_hp"):
 			# The phase can resolve several attacks before the next HUD sync.
 			recipient.unit_data["hp"] = int(target.hp)
@@ -2776,8 +2780,8 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 						if visual_mode:
 							recipient.show()
 				CombatSignals.audio_event.emit(target_impact_audio if hit else "miss")
-				if native_melee:
-					_finish_enemy_melee_presentation(pkey)
+				if ordered_impact:
+					_finish_enemy_impact(pkey)
 				if aim_point != Vector2.INF and lethal and pending_damage > 0 \
 						and turn_side == "ended" and _player_alive_count() == 0:
 					create_tween().tween_callback(_end_combat.bind("defeat")).set_delay(FINAL_IMPACT_BEAT)
@@ -2793,7 +2797,7 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 				# Reaction fire can occur before the movement's fog refresh.
 				source_visible = reaction_visible
 			var animate_feedback := can_animate and source_visible and is_instance_valid(recipient)
-			if (turn_side == "enemy" or reaction_visible) and attack_type == "FIRE" \
+			if not ordered_impact and (turn_side == "enemy" or reaction_visible) and attack_type == "FIRE" \
 					and animate_feedback and is_inside_tree():
 				var delay := minf(_enemy_ranged_presentations * ENEMY_SHOT_SPACING, ENEMY_MAX_SHOT_DELAY)
 				_enemy_ranged_presentations += 1
@@ -2807,17 +2811,17 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 		var start_presentation := func():
 			var cancel := func():
 				release_health.call()
-				if native_melee:
-					_finish_enemy_melee_presentation(pkey)
+				if ordered_impact:
+					_finish_enemy_impact(pkey)
 			if is_instance_valid(token) and token.has_method("after_move"):
-				if native_melee or pending_damage > 0:
+				if ordered_impact or pending_damage > 0:
 					token.after_move(after_move, cancel)
 				else:
 					token.after_move(after_move)
 			else:
 				after_move.call()
-		if native_melee:
-			_queue_enemy_melee_presentation(pkey, start_presentation)
+		if ordered_impact:
+			_queue_enemy_impact(pkey, start_presentation)
 		else:
 			start_presentation.call()
 
@@ -2859,17 +2863,17 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 	if lethal:
 		CombatSignals.unit_died.emit(target_index, false)
 
-func _queue_enemy_melee_presentation(target_key: String, start: Callable) -> void:
-	if _enemy_melee_queues.has(target_key):
-		_enemy_melee_queues[target_key].append(start)
+func _queue_enemy_impact(target_key: String, start: Callable) -> void:
+	if _enemy_impact_queues.has(target_key):
+		_enemy_impact_queues[target_key].append(start)
 		return
-	_enemy_melee_queues[target_key] = []
+	_enemy_impact_queues[target_key] = []
 	start.call()
 
-func _finish_enemy_melee_presentation(target_key: String) -> void:
-	var queued: Array = _enemy_melee_queues[target_key]
+func _finish_enemy_impact(target_key: String) -> void:
+	var queued: Array = _enemy_impact_queues[target_key]
 	if queued.is_empty():
-		_enemy_melee_queues.erase(target_key)
+		_enemy_impact_queues.erase(target_key)
 		return
 	var next: Callable = queued.pop_front()
 	next.call_deferred()
