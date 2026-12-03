@@ -795,6 +795,12 @@ func _unit_texture_key(unit: Dictionary, is_enemy: bool) -> String:
 					return vehicle_art
 			if unit_textures.has(vehicle_key):
 				return vehicle_key
+		var explicit_art := str(unit.get("visual_asset", ""))
+		if explicit_art.is_valid_identifier():
+			if not unit_textures.has(explicit_art):
+				_try_load_tex(explicit_art, "assets/units/%s.png" % explicit_art)
+			if unit_textures.has(explicit_art):
+				return explicit_art
 		if not is_enemy and str(unit.get("role", "")) in ["power_armor","heavy_armor"]:
 			var is_heavy := str(unit.get("asset_type", unit.get("role", ""))) == "heavy_armor"
 			var suit_key := "power_armor_heavy" if is_heavy else "power_armor"
@@ -805,11 +811,6 @@ func _unit_texture_key(unit: Dictionary, is_enemy: bool) -> String:
 			var armor_key := "visual_power_armor"
 			if not unit_textures.has(armor_key): _try_load_tex(armor_key,"assets/units/enemy_corp_37_power_armor_grunt.png")
 			if unit_textures.has(armor_key): return armor_key
-		var explicit_art := str(unit.get("visual_asset", ""))
-		# A handoff may opt into any catalogued family without executable paths.
-		if not explicit_art.is_empty() and explicit_art == explicit_art.get_file() and not "." in explicit_art:
-			if not unit_textures.has(explicit_art): _try_load_tex(explicit_art,"assets/units/%s.png" % explicit_art)
-			if unit_textures.has(explicit_art): return explicit_art
 	if not is_enemy:
 		var role := str(unit.get("role", "samurai")).to_lower()
 		if role == "robot":

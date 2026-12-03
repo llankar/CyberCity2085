@@ -2955,3 +2955,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-CIVIL-WRECK-FINISH — Cinq épaves révisées sur deux cartes, test des vingt épaves étendu.
 - [x] 3D-CIVIL-ROAD-FINISH — Cargo Hauler et Family Transport revus en mouvement sur Convoy Crossing.
 - [x] 3D-SCOUT-FINISH — Bike Scout et Armored Recon Flyer revus en mouvement sur Convoy Crossing.
+- [x] GODOT-ARMOR-VISUAL-IDENTITY — Apparence déclarée prioritaire et repli par type vérifié.
+- [ ] 3D-DEPLOYABLE-CHASSIS — Modèles distincts pour K-9, Titan Combat Robot, Mantis et Aegis.

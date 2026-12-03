@@ -6080,3 +6080,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les coques peintes passent à une réponse métallique de 0,48. Comparaison avant/après au zoom tactique sur Convoy Crossing : le relief des panneaux ressort davantage. Les GLB sont promus sur E: avec sauvegarde des originaux. Les maillages, textures et clips ont des tampons identiques.
 - Godot 4.6.3, Compatibility, Full HD : quatre passes, chacune charge le modèle exact et vérifie un déplacement de deux cases pour 2 PA. Deux tests Python passent pour la peinture et les clips spécifiques. Le Flyer est contrôlé avec son clip Rotor_Spin et le Bike Scout avec Wheel_Roll et ses clips de combat.
 - Fichier : test_actor_catalogue_textures.py. Captures et journaux : E:/CyberCity2085-3d-lab/outputs/scout-paint. TODO : vérifier les correspondances entre les identifiants de campagne, les modèles réellement chargés en mission et les animations déclenchées par rôle.
+
+### DONE — Priorité de l’apparence déclarée pour les armures alliées
+
+- La sélection du sprite privilégie désormais l’identifiant explicite du handoff avant le type générique d’armure. Godot 3D utilisait déjà ce principe pour le modèle, ce qui pouvait dissocier le modèle du sprite et de la clé d’animation. Sans identifiant explicite ou avec une image manquante, le repli par type reste disponible.
+- Fichiers : combat_mission_ui.gd et native_agent_visual_handoff.gd. Godot 4.6.3 headless passe avec une armure qui déclare une apparence distincte de son type ainsi qu’une armure issue d’un handoff sans apparence. Les 24 tests et 13 sous-tests du pont Python passent. Journaux : E:/CyberCity2085-3d-lab/outputs/campaign-visual-identity.
+- TODO : le pont Python mappe toujours K-9 et Titan vers robot_combat et Mantis et Aegis vers power_armor. Produire des silhouettes propres à ces châssis et raccorder leurs actions avant de compter ces identités comme distinctes en campagne.
