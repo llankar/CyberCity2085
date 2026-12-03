@@ -224,9 +224,9 @@ func verify_longshot(scene, occupied: Array, output: String) -> void:
 	var shooter: Dictionary = scene.player_units[1]
 	var origin: Vector2i = shooter.position
 	var target_cell := origin
-	for cell: Vector2i in board.reachable_cells(origin, 16):
+	for cell: Vector2i in board.reachable_cells(origin, 25):
 		var distance := absi(cell.x - origin.x) + absi(cell.y - origin.y)
-		if distance >= 10 and distance <= 15 and cell not in occupied and board.has_los(origin, cell, []):
+		if distance >= 18 and distance <= 22 and cell not in occupied and board.has_los(origin, cell, []):
 			target_cell = cell
 			break
 	assert(target_cell != origin)
@@ -242,6 +242,23 @@ func verify_longshot(scene, occupied: Array, output: String) -> void:
 	scene.get_node("/root/CombatSignals").audio_event.connect(func(event: String): audio.append(event))
 	assert(scene._attack_audio_event(shooter, "Pistol Shot", "FIRE") == "fire_pistol")
 	assert(scene._attack_audio_event(shooter, "Plasma Shot", "FIRE") == "fire_laser")
+	var ap := int(shooter.ap)
+	assert(not scene._is_enemy_visible_to_player(0))
+	scene._on_unit_clicked(0, true)
+	assert(shooter.ap == ap and target.hp == 100 and audio.is_empty())
+	assert(scene.status_line.begins_with("No visible hostile"))
+	var spotter_cell := target_cell
+	for cell: Vector2i in board.reachable_cells(target_cell, 3):
+		if cell != target_cell and cell not in occupied and board.has_los(cell, target_cell, []):
+			spotter_cell = cell
+			break
+	assert(spotter_cell != target_cell)
+	scene.player_units[0].position = spotter_cell
+	scene._spawn_all_tokens()
+	scene._update_player_visibility()
+	scene._sync_display()
+	assert(scene._unit_can_see(scene.player_units[0], target))
+	assert(not scene._unit_can_see(shooter, target) and scene._is_enemy_visible_to_player(0))
 	var roll_seed := 0
 	while true:
 		seed(roll_seed)
@@ -249,12 +266,12 @@ func verify_longshot(scene, occupied: Array, output: String) -> void:
 			break
 		roll_seed += 1
 	seed(roll_seed)
-	var ap := int(shooter.ap)
 	scene._on_unit_clicked(0, true)
 	assert(shooter.ap == ap - 2 and target.hp == 89)
 	assert(audio == ["fire_sniper"])
 	var fx: Array = scene._visual_fx.effects.filter(func(effect: Dictionary): return effect.kind == "precision")
 	assert(fx.size() == 1 and scene._unit_tokens.e0.displayed_hp() == 100)
+	assert(scene._hud.target_info.detail.begins_with("ALLY SPOTTED"))
 	await create_timer(0.13).timeout
 	await RenderingServer.frame_post_draw
 	assert(root.get_texture().get_image().save_png(output.path_join("precision-tracer.png")) == OK)

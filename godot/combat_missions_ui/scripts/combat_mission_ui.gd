@@ -3552,6 +3552,8 @@ func _update_visual_context() -> void:
 		if _cover_hit_penalty(active, target, atype) > 0:
 			shot_label += " / LOW COVER"
 		_hud.target_info["chance_label"] = shot_label
+		if not _unit_can_see(active, target):
+			_hud.target_info["detail"] = "ALLY SPOTTED  //  %d/%d TILES  //  %d AP" % [distance, rng, cost]
 
 func _visual_cell_hovered(cell: Vector2i) -> void:
 	if cell.x < 0 or cell.y < 0 or cell.x >= GRID_COLS or cell.y >= GRID_ROWS:

@@ -5566,3 +5566,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Precision Shot utilise une traînée unique et fine sur fond sombre. Le choix du son dépend de l’action de tir. Longshot déclenche le son sniper pour Precision Shot, le son pistolet pour Pistol Shot et le son plasma pour Plasma Shot.
 - Godot 4.6.3, Compatibility, Full HD : NATIVE_LONGSHOT_PASS sur Convoy Crossing à dix cases. Le test vérifie la traînée unique, le signal sonore de départ, 2 PA, 11 dégâts et leur affichage à l’impact. WEAPON_BALANCE_CHECKS_PASSED en headless.
 - L’essai couvre les signaux audio et la présentation. Le niveau et le mixage du WAV en sortie ne sont pas mesurés. Capture et journaux : E:/CyberCity2085-3d-lab/outputs/native-longshot. Suite : comparer des engagements à portée plus longue et les réactions adverses.
+
+### DONE — Tir de Longshot avec repérage allié
+
+- La fiche indique ALLY SPOTTED lorsqu’un tir est autorisé grâce à la visibilité partagée mais que le tireur ne voit pas la cible dans sa propre portée de vision. La distance, la portée de l’arme et le coût restent affichés.
+- Godot 4.6.3, Compatibility, Full HD : NATIVE_LONGSHOT_PASS à 18 cases sur Convoy Crossing. La cible inconnue ne consomme aucun PA. Après placement de Rook en observation, Longshot tire pour 2 PA et 11 dégâts avec le même délai d’impact. WEAPON_BALANCE_CHECKS_PASSED.
+- Capture et journaux : E:/CyberCity2085-3d-lab/outputs/native-longshot-spotter. Le placement de l’observateur est contrôlé par le scénario. Suite : vérifier le cas où l’observateur voit la cible mais qu’un obstacle ferme la ligne de tir du sniper.

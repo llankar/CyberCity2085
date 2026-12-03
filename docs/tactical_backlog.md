@@ -2825,3 +2825,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Illustration exacte de la cible lorsqu’elle existe et repère stable après rotation de la caméra en combat dense.
 
 - DONE — Tir de précision lisible et son choisi par arme, vérifiés avec Longshot sur Convoy Crossing.
+
+- DONE — Repérage allié annoncé dans la fiche de cible. Tir de précision vérifié à dix-huit cases sur Convoy Crossing.
