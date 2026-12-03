@@ -265,6 +265,13 @@ func run() -> void:
 	var phase_report: Array[Dictionary] = []
 	var medbay_cutaway: Array[Node3D] = []
 	if medbay:
+		for key: String in scene._unit_tokens:
+			var token = scene._unit_tokens[key]
+			var model: Node3D = board._actor_models.get(key, {}).get("model")
+			assert(is_instance_valid(model) and not token.model_body_visible,
+				"Expected a native mesh for %s" % key)
+			assert(model.get_meta("catalogue_model_key", "") == "individual/" + str(token.unit_data.visual_asset))
+			print("MEDBAY_NATIVE_ACTOR ", key, " ", model.get_meta("catalogue_model_key"))
 		for entry: Dictionary in board._occluders:
 			if not entry.group.visible:
 				medbay_cutaway.append(entry.group)
@@ -286,6 +293,8 @@ func run() -> void:
 		var dispatch_frame_ms := 0.0
 		var action_peak_ms := 0.0
 		var observed_pending_hp := false
+		var observed_cutaway_shot := false
+		var observed_cutaway_impact := false
 		var native_draw_calls := 0
 		var native_primitives := 0
 		var shadow_draw_calls := 0
@@ -368,7 +377,25 @@ func run() -> void:
 				assert(displayed_hp == tactical_hp + recipient.pending_impact_damage)
 				assert(displayed_hp == recipient.displayed_hp())
 				observed_pending_hp = true
+			if medbay and scene.turn_side == "enemy" and not observed_cutaway_impact:
+				for effect: Dictionary in scene._visual_fx.effects:
+					if not observed_cutaway_shot and effect.kind in preload("res://scripts/combat_visual_fx.gd").BALLISTIC_KINDS:
+						assert(not medbay_cutaway.any(func(wall: Node3D): return wall.visible))
+						observed_cutaway_shot = true
+						if sample == 0 and capture_timing:
+							captures.append(save_timed_capture(output.path_join("enemy-cutaway-shot.png")))
+					if not observed_cutaway_impact and effect.kind in ["impact_metal", "impact_organic"]:
+						assert(not medbay_cutaway.any(func(wall: Node3D): return wall.visible))
+						observed_cutaway_impact = true
+						if sample == 0 and capture_timing:
+							captures.append(save_timed_capture(output.path_join("enemy-cutaway-impact.png")))
 		assert(dispatch > start and scene.turn_number == turn + 1)
+		if medbay and sample == 0:
+			if not observed_cutaway_shot or not observed_cutaway_impact:
+				push_error("Expected a visible shot and impact during the Medbay cutaway")
+				quit(1)
+				return
+			print("NATIVE_MEDBAY_SHOT_CUTAWAY_PASS")
 		if not full_squad:
 			assert(scene.player_units[0].hp < 200)
 			assert(observed_pending_hp == (not reduced_motion))

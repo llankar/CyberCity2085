@@ -1229,3 +1229,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Placer le panneau de ciblage en tenant compte des volumes 3D visibles.
 
 - [x] Vérifier le panneau de ciblage du Titan aux bords de l’écran et son retrait en phase ennemie.
+
+- [x] Vérifier les huit corps 3D natifs et l’occultation du mur au tir et à l’impact dans Emergency Medbay.

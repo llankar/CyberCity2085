@@ -6919,3 +6919,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Deux scénarios Godot passent sur Server Room et Maintenance Depot, au zoom maximal. Les huit cadrages rapprochent le Command Titan de chaque bord. Le panneau reste dans la fenêtre et hors du volume projeté de la cible. Deux autres vues confirment sa disparition dès l’entrée en phase ennemie.
 - Journaux et planche sur E:/CyberCity2085-3d-lab/outputs/giant-target-edges. La transition est contrôlée dès sa première trame. Les animations adverses sous occultation restent à examiner séparément.
 - TODO : intégrer le panneau au prochain portable et contrôler un tir hostile derrière un mur proche.
+
+### DONE — Identification du rendu natif et tir hostile sur Emergency Medbay
+
+- `native_enemy_phase_pacing.gd` vérifie le décor natif et les huit maillages individuels de la rencontre. Les corps sprites sont désactivés dans cette scène. Le mur de premier plan reste occulté au départ du tir et à l’impact.
+- Relance isolée réussie. Journal `native-identity.log` et captures `enemy-cutaway-shot.png` et `enemy-cutaway-impact.png` dans E:/CyberCity2085-3d-lab/outputs/medbay-hostile-shot-cutaway. Le pic de la première phase inclut les captures PNG. Aucun test de campagne.
+- TODO : poursuivre la revue artistique et vérifier séparément le lancement concerné si une autre carte est signalée.
