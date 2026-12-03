@@ -10,12 +10,13 @@ const ENEMY_MELEE_CONTACT_TIMES := {
 	"enemy_starver_20_long_claw": 0.30,
 	"enemy_mutant_animal_01_sewer_boar": 0.40,
 }
-const BALLISTIC_KINDS := ["fire", "plasma", "emp", "sensor_lock", "rocket", "flame", "rail", "toxin", "precision"]
+const BALLISTIC_KINDS := ["fire", "plasma", "emp", "sensor_lock", "rocket", "flame", "rail", "toxin", "precision", "harpoon"]
 const ACTOR_FIRE_EFFECTS := {
 	"enemy_giant_robot_03_missile_artillery": "rocket",
 	"enemy_giant_robot_18_anti_air": "rocket",
 	"enemy_giant_robot_06_flame_unit": "flame",
 	"enemy_giant_robot_05_railgun_sniper": "rail",
+	"enemy_raider_16_harpoon_gunner": "harpoon",
 }
 const THROW_RELEASE_TIME := 0.39
 const THROW_FLIGHT_TIME := 0.28
@@ -76,7 +77,7 @@ func _draw() -> void:
 		elif kind == "precision": col = Color(1.0,0.87,0.62,1-t)
 		elif kind == "flame": col = Color(1.0,0.43,0.12,1-t)
 		elif kind == "toxin": col = Color(0.55,0.96,0.20,1-t)
-		if quality > 0 and kind not in ["smoke", "throw", "salvo_rocket", "toxin"]:
+		if quality > 0 and kind not in ["smoke", "throw", "salvo_rocket", "toxin", "harpoon"]:
 			_draw_flash(a,b,kind,age,t,col,px)
 		if kind == "smoke":
 			for i in range(5):
@@ -95,7 +96,10 @@ func _draw() -> void:
 			var travel := clampf(age/BALLISTIC_TRAVEL_TIME,0,1)
 			var tip := a.lerp(b,travel)
 			var tail := a.lerp(b,maxf(0,travel-0.20))
-			if kind == "toxin":
+			if kind == "harpoon":
+				if age < BALLISTIC_TRAIL_TIME and not tip.is_equal_approx(a):
+					_draw_harpoon(a, b, tip, clampf(1.0 - age / BALLISTIC_TRAIL_TIME, 0.0, 1.0), px)
+			elif kind == "toxin":
 				if age < BALLISTIC_TRAVEL_TIME:
 					tip -= Vector2(0, sin(travel * PI) * 22.0 * px)
 					draw_circle(tip, 6.0 * px, Color(col, 0.30), true)
@@ -220,6 +224,17 @@ func _draw_flame(origin: Vector2, target: Vector2, travel: float, age: float, px
 		center += side * sin(float(i) * 2.4 + age * 32.0) * width * 0.6
 		draw_circle(center, width, Color(1.0, 0.32, 0.07, fade * 0.48), true)
 		draw_circle(center, width * 0.48, Color(1.0, 0.8, 0.3, fade * 0.85), true)
+
+func _draw_harpoon(origin: Vector2, target: Vector2, tip: Vector2, fade: float, px: float) -> void:
+	var axis := origin.direction_to(target)
+	var flank := axis.orthogonal()
+	var shaft := tip - axis * minf(14.0 * px, origin.distance_to(tip))
+	var barbs := tip - axis * minf(6.0 * px, origin.distance_to(tip))
+	draw_line(origin, shaft, Color(0.06, 0.07, 0.08, fade), 3.2 * px, true)
+	draw_line(origin, shaft, Color(0.74, 0.63, 0.42, fade), 1.3 * px, true)
+	draw_line(shaft, tip, Color(0.78, 0.87, 0.92, fade), 2.5 * px, true)
+	draw_colored_polygon(PackedVector2Array([tip, barbs + flank * 3.2 * px, barbs - flank * 3.2 * px]),
+		Color(0.9, 0.96, 1.0, fade))
 
 func _draw_flash(origin: Vector2, target: Vector2, kind: String, age: float, t: float, color: Color, px: float) -> void:
 	if _glow == null: return

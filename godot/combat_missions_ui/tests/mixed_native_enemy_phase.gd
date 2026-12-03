@@ -112,7 +112,8 @@ func run() -> void:
 					var key := "e%d" % index
 					var muzzle: Vector2 = board.weapon_muzzle_position(key, scene._unit_tokens)
 					assert(muzzle.is_finite(), "%s must expose an animated muzzle" % roles[index])
-					var fire_effects: Array = scene._visual_fx.effects.filter(func(effect: Dictionary): return effect.kind == "fire")
+					var effect_kind := "harpoon" if roles[index] == "commander" else "fire"
+					var fire_effects: Array = scene._visual_fx.effects.filter(func(effect: Dictionary): return effect.kind == effect_kind)
 					assert(fire_effects.any(func(effect: Dictionary): return muzzle.distance_to(effect.from) < 0.5),
 						"%s fire must start at its animated muzzle" % roles[index])
 				if roles[index] == "psi":
@@ -124,6 +125,8 @@ func run() -> void:
 						model.to_global(bounds.get_center())))
 					assert(origins.back().from.is_equal_approx(body_center))
 				observed[roles[index]] = expected
+				if roles[index] == "commander":
+					await create_timer(0.10).timeout
 				await RenderingServer.frame_post_draw
 				assert(root.get_texture().get_image().save_png(output.path_join(roles[index] + ".png")) == OK)
 	var required := ["psi", "sniper"] if generated and args[4] != "raider" else roles

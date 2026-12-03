@@ -5973,3 +5973,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Dans la pose de tir Godot, la pointe visible appartient au maillage du corps et suit principalement spine_02. Le point sur le maillage séparé, lié à la main, se projetait environ 55 pixels au-dessus. Le profil de génération raider-harpoon reproduit la position mesurée sur la pointe visible dans l’espace de spine_02.
 - Convoy Crossing, Godot 4.6.3 : le scénario passe avec le départ de traînée raccordé pour le commandant et le Nailgunner. La capture Full HD confirme l’alignement de la trajectoire. Le GLB a été intégré au catalogue local, avec sauvegarde de la version précédente et comparaison SHA-256 du candidat et de la copie active.
 - Fichiers : add_twin_cannon_muzzle.py et mixed_native_enemy_phase.gd. Preuves : E:/CyberCity2085-3d-lab/outputs/raider-harpoon-muzzle. L’effet reste une traînée balistique générique. Suite : reprendre la lisibilité des autres spécialistes à distance.
+
+### DONE — Projectile câblé du commandant raider
+
+- combat_visual_fx.gd dessine une pointe métallique et son câble depuis le point animé du lanceur. Le projectile suit le temps balistique existant, avec un effet de départ adapté à l’arme.
+- Convoy Crossing, Godot 4.6.3 : mixed_native_enemy_phase.gd confirme l’effet harpoon, son origine et le passage au tour joueur. La capture Full HD montre le câble continu et la pointe détachée du lanceur. La fin de phase reste à 172 PV pour la cible, comme dans la passe précédente. Le moteur signale une erreur de calibration manette indépendante du scénario.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/raider-harpoon-fx. Suite : examiner l’origine et la lisibilité du tir de Scrap Sniper.

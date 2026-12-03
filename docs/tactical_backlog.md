@@ -2937,3 +2937,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-RAIDER-HARPOON-COMMAND — Harpoon Gunner affecté au commandant et tir vérifié dans la phase ennemie native.
 - [ ] GODOT-RAIDER-HARPOON-MUZZLE — Candidat rejeté en revue visuelle. Comparer le maillage déformé et le point de tir dans la même pose.
 - [x] GODOT-RAIDER-HARPOON-MUZZLE — Origine raccordée à la pointe visible, GLB local mis à jour et phase ennemie vérifiée.
+- [x] GODOT-RAIDER-HARPOON-FX — Pointe et câble lisibles en vol dans le combat natif.
