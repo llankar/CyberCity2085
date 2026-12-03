@@ -6589,3 +6589,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le pilote de test utilise les interactions Godot. Il connaît les positions ennemies pour choisir ses déplacements et vérifie la visibilité avant de tirer. Les alliés ont 200 PV pour isoler les interactions. Aucun changement de règle.
 - Correction du scénario de test : attendre le dernier impact différé et l’apparition du panneau avant de prendre la capture. Les deux scénarios passent sans erreur de script. Preuves sur E:/CyberCity2085-3d-lab/outputs/factory-composition-comparison, dossiers rifle-complete et support-complete.
 - TODO : échantillon de compositions sur une deuxième famille de cartes avec des PV de déploiement réels, et revue artistique des dernières familles du catalogue.
+
+
+### DONE — Comparaison sur Convoy Crossing aux PV de déploiement
+
+- Les PV sont calculés depuis create_qa_allies au niveau 4 et le manifeste de déploiement du Phantom. Quatre agents à 41 PV, drone à 13 PV. Les deux scènes utilisent ces valeurs et gardent le placement, les ennemis et les autres paramètres du scénario identiques. Une blessure de départ retire un PV à Longshot pour rendre le choix du soin observable.
+- Les deux combats isolés passent sans erreur de script dans le Godot du portable. Fusil : victoire au tour 3, Longshot à 27 PV. Soutien : victoire au tour 4, Longshot à 31 PV, 13 PV rendus au total. La comparaison isole un emplacement et ne suffit pas à modifier les règles.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/convoy-composition-comparison. TODO : revue artistique ciblée des familles restantes, en priorisant les défauts visibles au zoom tactique.

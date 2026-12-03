@@ -24,6 +24,11 @@ func run() -> void:
 	var novatek := "--novatek" in args
 	var composition_support := "--composition-support" in args
 	var composition := composition_support or "--composition-rifle" in args
+	var composition_hp_path := OS.get_environment("CYBERCITY_TEST_COMPOSITION_HP") if composition else ""
+	var deployment_hp: Array = []
+	if not composition_hp_path.is_empty():
+		deployment_hp = JSON.parse_string(FileAccess.get_file_as_string(composition_hp_path))
+		assert(deployment_hp.size() == 5 and deployment_hp.all(func(hp): return int(hp) > 1))
 	var factory := "--factory" in args or "--factory-squad" in args or dense or armored_snipers
 	var full_squad := "--squad" in args or "--factory-squad" in args or "--longshot" in args or "--first-aid" in args or dense or cover_choice or novatek or composition
 	var squad: Array[Dictionary] = []
@@ -46,6 +51,9 @@ func run() -> void:
 		squad[0]["available_actions"] = ["Move", "Defend", "First Aid" if composition_support else "Rifle Burst"]
 		if composition_support:
 			squad[0].merge({"name": "Street Medic", "visual_asset": "agent_diverse_06_street_medic"}, true)
+		if not deployment_hp.is_empty():
+			for index in squad.size():
+				squad[index].merge({"hp": int(deployment_hp[index]), "max_hp": int(deployment_hp[index])}, true)
 	var map_id := "city_industrial_factory_floor" if factory else "wasteland_outdoor_11_convoy_crossing"
 	var alternate_map := args.size() == 4
 	if alternate_map:
@@ -71,7 +79,9 @@ func run() -> void:
 		"mission": {"title": "Mixed enemy phase", "starting_enemy_count": 3, "risk_level": 3,
 			"tactical_profile": {"command_radius_cells": 6} if cover_choice else {}},
 		"squad": squad,
-		"support_assets": [{"id": "phantom", "name": "Phantom", "asset_type": "support_robot", "hp": 200, "max_hp": 200, "visual_asset": "robot_support"}],
+		"support_assets": [{"id": "phantom", "name": "Phantom", "asset_type": "support_robot",
+			"hp": 200 if deployment_hp.is_empty() else int(deployment_hp[4]),
+			"max_hp": 200 if deployment_hp.is_empty() else int(deployment_hp[4]), "visual_asset": "robot_support"}],
 	}))
 	file.close()
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
@@ -223,6 +233,9 @@ func run() -> void:
 	if composition:
 		await compare_composition_action(scene, origin, occupied, composition_support, output)
 		recipient = scene._unit_tokens.p0
+		if not deployment_hp.is_empty():
+			quit(0 if await finish_composition_encounter(scene, output, true) else 1)
+			return
 	var phase_report: Array[Dictionary] = []
 	for sample in 3:
 		audio_events.clear()
@@ -392,13 +405,14 @@ func run() -> void:
 func compare_composition_action(scene, origin: Vector2i, occupied: Array, support: bool, output: String) -> void:
 	var board = scene._battlefield
 	var patient: Dictionary = scene.player_units[1]
+	var wounded_hp := int(patient.max_hp) - 1
 	var cell: Vector2i = patient.position
 	for neighbor: Vector2i in board.reachable_cells(origin, 1):
 		if neighbor != origin and neighbor not in occupied:
 			cell = neighbor
 			break
 	assert(cell != patient.position, "Expected a legal adjacent position for the wounded ally")
-	patient.merge({"position": cell, "hp": 199, "status_effects": ["bleeding"]}, true)
+	patient.merge({"position": cell, "hp": wounded_hp, "status_effects": ["bleeding"]}, true)
 	scene._spawn_all_tokens()
 	scene._update_player_visibility()
 	scene._sync_display()
@@ -412,19 +426,19 @@ func compare_composition_action(scene, origin: Vector2i, occupied: Array, suppor
 	seed(1)
 	if support:
 		scene._on_cell_clicked(cell)
-		assert(patient.hp == 200 and not "bleeding" in patient.status_effects and target.hp == enemy_hp)
+		assert(patient.hp == patient.max_hp and not "bleeding" in patient.status_effects and target.hp == enemy_hp)
 	else:
 		scene._on_unit_clicked(0, true)
-		assert(target.hp < enemy_hp and patient.hp == 199 and "bleeding" in patient.status_effects)
+		assert(target.hp < enemy_hp and patient.hp == wounded_hp and "bleeding" in patient.status_effects)
 	assert(scene.player_units[0].ap == ap - 1)
 	await create_timer(0.35).timeout
 	await RenderingServer.frame_post_draw
 	assert(root.get_texture().get_image().save_png(output.path_join("composition-action.png")) == OK)
-	print("NATIVE_COMPOSITION_ACTION_PASS ", action, " healed=", patient.hp - 199,
+	print("NATIVE_COMPOSITION_ACTION_PASS ", action, " healed=", patient.hp - wounded_hp,
 		" bleeding=", "bleeding" in patient.status_effects, " enemy_damage=", enemy_hp - target.hp)
 
 
-func finish_composition_encounter(scene, output: String) -> bool:
+func finish_composition_encounter(scene, output: String, allow_defeat := false) -> bool:
 	var board = scene._battlefield
 	var actions := ["Rifle Burst", "Precision Shot", "Mind Spike", "Mind Spike"]
 	var start_turn: int = scene.turn_number
@@ -485,19 +499,22 @@ func finish_composition_encounter(scene, output: String) -> bool:
 	while (scene.turn_side == "ended" and not scene.objective_completed
 			and scene._enemy_alive_count() == 0 and Time.get_ticks_msec() < result_deadline):
 		await process_frame
-	if not scene.objective_completed or scene._enemy_alive_count() != 0:
+	var victory: bool = scene.objective_completed and scene._enemy_alive_count() == 0
+	var defeat: bool = scene.turn_side == "ended" and scene._player_alive_count() == 0
+	if not victory and not (allow_defeat and defeat):
 		push_error("Composition comparison did not eliminate the enemy squad")
 		return false
 	await create_timer(0.35).timeout
 	await RenderingServer.frame_post_draw
-	assert(root.get_texture().get_image().save_png(output.path_join("composition-victory.png")) == OK)
+	var outcome := "victory" if victory else "defeat"
+	assert(root.get_texture().get_image().save_png(output.path_join("composition-" + outcome + ".png")) == OK)
 	var squad: Array = scene.player_units.map(func(unit: Dictionary): return {
 		"name": unit.name, "hp": unit.hp, "damage": unit.get("damage_dealt", 0), "healed": unit.get("ally_hp_restored", 0)})
-	var result := {"turn": scene.turn_number, "comparison_start_turn": start_turn, "squad": squad}
+	var result := {"turn": scene.turn_number, "comparison_start_turn": start_turn, "squad": squad, "outcome": outcome}
 	var report := FileAccess.open(output.path_join("composition-result.json"), FileAccess.WRITE)
 	report.store_string(JSON.stringify(result, "  "))
 	report.close()
-	print("NATIVE_COMPOSITION_VICTORY_PASS ", JSON.stringify(result))
+	print("NATIVE_COMPOSITION_VICTORY_PASS " if victory else "NATIVE_COMPOSITION_DEFEAT_PASS ", JSON.stringify(result))
 	return true
 
 

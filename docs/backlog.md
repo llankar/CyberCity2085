@@ -1159,3 +1159,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Comparer un tir et un soin dans deux escouades de même effectif et vérifier le portable des intérieurs Wasteland.
 
 - [x] Prolonger la comparaison fusil et soutien jusqu’au panneau de victoire dans le Godot embarqué.
+
+- [x] Rejouer la comparaison fusil et soutien jusqu’à la victoire sur Convoy Crossing aux PV de déploiement.
