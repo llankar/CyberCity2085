@@ -162,6 +162,12 @@ def prepare_resume_payload(game_state, mission, session_id):
     snapshot = validate_tactical_snapshot(json.loads(path.read_text(encoding='utf-8')), record)
     payload = json.loads(path.with_name('handoff.json').read_text(encoding='utf-8'))
     # Keep the deployed roster/map from this session, not a newly generated encounter.
+    from .godot_bridge import resolve_3d_map
+
+    map_path = payload.get('map', {}).get('path')
+    payload.pop('resume_model_3d', None)
+    if map_path and (model := resolve_3d_map(map_path)) is not None:
+        payload['resume_model_3d'] = Path(model).resolve().as_posix()
     payload['resume_snapshot'] = deepcopy(snapshot)
     return payload
 

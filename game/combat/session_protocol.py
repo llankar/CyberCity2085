@@ -29,7 +29,8 @@ def create_session(game_state, mission, handoff_path):
     session['audio_path']=str((directory/'audio_release.json').resolve())
     session['snapshot_path']=str((directory/'tactical_snapshot.json').resolve())
     session['control_path']=str((directory/'control.json').resolve())
-    fingerprint_payload={k:v for k,v in payload.items() if k not in {'session','audio','resume_snapshot'}}
+    # A resumed fight may relocate the rendered asset while keeping its original map and survey.
+    fingerprint_payload={k:v for k,v in payload.items() if k not in {'session','audio','resume_snapshot','resume_model_3d'}}
     session['handoff_fingerprint']=hashlib.sha256(json.dumps(fingerprint_payload,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
     resume=payload.get('resume_snapshot')
     if resume is not None:

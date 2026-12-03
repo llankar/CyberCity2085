@@ -152,6 +152,19 @@ def _installed_3d_map(root: Path, map_path: str) -> str | None:
 _DEFAULT_DEV_3D_CATALOGUE = "E:/CyberCity2085-3d-lab/current-catalogue"
 
 
+def resolve_3d_map(map_path: str) -> str | None:
+    model = _installed_3d_map(Path.cwd(), map_path)
+    if model is None and not getattr(sys, "frozen", False):
+        override = os.environ.get("CYBERCITY_DEV_3D_CATALOGUE")
+        default_root = Path(_DEFAULT_DEV_3D_CATALOGUE)
+        if override or (override is None and default_root.is_absolute()):
+            root = Path(override).resolve() if override else default_root
+            development_model = _installed_3d_map(root, map_path)
+            if development_model is not None:
+                model = (root / development_model).as_posix()
+    return model
+
+
 def _map_payload(mission: MissionTemplate) -> dict[str, Any]:
     map_entry = select_battle_map_entry(mission)
     if map_entry is None:
@@ -164,16 +177,7 @@ def _map_payload(mission: MissionTemplate) -> dict[str, Any]:
         "environment": map_entry.environment,
         "geometry": load_map_geometry(map_entry.path),
     }
-    model = _installed_3d_map(Path.cwd(), map_entry.path)
-    if model is None and not getattr(sys, "frozen", False):
-        override = os.environ.get("CYBERCITY_DEV_3D_CATALOGUE")
-        default_root = Path(_DEFAULT_DEV_3D_CATALOGUE)
-        if override or (override is None and default_root.is_absolute()):
-            root = Path(override).resolve() if override else default_root
-            development_model = _installed_3d_map(root, map_entry.path)
-            if development_model is not None:
-                model = (root / development_model).as_posix()
-    if model is not None:
+    if (model := resolve_3d_map(map_entry.path)) is not None:
         payload["model_3d"] = model
     return payload
 

@@ -332,6 +332,9 @@ func _build_children() -> void:
 	_battlefield.name = "Battlefield"
 	_map_root.add_child(_battlefield)
 	var model_path := str(_map_data().get("model_3d", ""))
+	var resume_model := str(handoff.get("resume_model_3d", ""))
+	if handoff.has("resume_snapshot") and not resume_model.is_empty() and FileAccess.file_exists(resume_model):
+		model_path = resume_model
 	if visual_mode and not model_path.is_empty():
 		_battlefield.load_environment_model(_asset_path(model_path))
 

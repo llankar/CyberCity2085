@@ -82,6 +82,32 @@ def test_resume_preparation_is_read_only_and_new_session_preserves_runtime_state
     with pytest.raises(ValueError):resolve_godot_result(gs,mission,result,session['session_id'])
 
 
+def test_legacy_recovery_resolves_3d_without_changing_tactical_identity(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("CYBERCITY_DEV_3D_CATALOGUE", "")
+    state, mission, session, _ = scenario(tmp_path)
+    session_id = session["session_id"]
+    snapshot = snapshot_for(state.combat_sessions[session_id])
+    snapshot_path = Path(session["snapshot_path"])
+    atomic_json(snapshot_path, snapshot)
+    original = json.loads(snapshot_path.with_name("handoff.json").read_text(encoding="utf-8"))
+    assert "model_3d" not in original["map"]
+
+    map_id = Path(original["map"]["path"]).stem
+    model = tmp_path / "maps_3d" / "recovered.glb"
+    model.parent.mkdir()
+    model.touch()
+    atomic_json(tmp_path / "maps_3d.json", {map_id: "maps_3d/recovered.glb"})
+    resume = prepare_resume_payload(state, mission, session_id)
+    assert resume["map"] == original["map"]
+    assert resume["resume_model_3d"] == model.as_posix()
+    assert resume["resume_snapshot"] == snapshot
+    handoff = tmp_path / "resume.json"
+    atomic_json(handoff, resume)
+    _, restored = create_session(state, mission, handoff)
+    assert restored["handoff_fingerprint"] == session["handoff_fingerprint"]
+
+
 @pytest.mark.parametrize('mutate',[
  lambda s:s.update(protocol_version=1),lambda s:s.update(snapshot_version=2),
  lambda s:s.update(session_id='other'),lambda s:s.update(mission_id='other'),
@@ -139,7 +165,19 @@ def test_actual_godot_tactical_checkpoint_roundtrip(tmp_path,side,support):
     _actual_roundtrip(tmp_path,side,support)
 
 
-def _actual_roundtrip(tmp_path,side,support,isometric=False,classic=False,resize=False):
+def test_actual_godot_recovers_a_native_map_for_legacy_checkpoint(tmp_path, monkeypatch):
+    from game.combat.godot_bridge import resolve_3d_map
+
+    _, _, session, _ = scenario(tmp_path / "source")
+    handoff = json.loads(Path(session["snapshot_path"]).with_name("handoff.json").read_text())
+    model = resolve_3d_map(handoff["map"]["path"])
+    if model is None:
+        pytest.skip("Native map catalogue unavailable")
+    monkeypatch.setenv("CYBERCITY_DEV_3D_CATALOGUE", "")
+    _actual_roundtrip(tmp_path / "recovery", "player", False, resume_model=Path(model).resolve())
+
+
+def _actual_roundtrip(tmp_path,side,support,isometric=False,classic=False,resize=False,resume_model=None):
     godot=shutil.which('godot')
     if not godot:pytest.skip('Godot unavailable')
     state,mission,session,_=scenario(tmp_path, armed=True)
@@ -154,7 +192,7 @@ def _actual_roundtrip(tmp_path,side,support,isometric=False,classic=False,resize
         assert len(state.combat_sessions[session['session_id']]['expected_support'])==2
     path=Path(session['snapshot_path']).with_name('handoff.json')
     result=subprocess.run([godot,'--headless','--quit-after','120','--audio-driver','Dummy','--path',str(ROOT/'godot/combat_missions_ui'),
-        '--script','tests/tactical_checkpoint_roundtrip.gd','--','--handoff',str(path),'--phase',side]+(['--qa-isometric'] if isometric else [])+(['--qa-classic'] if classic else [])+(['--qa-resize'] if resize else []),capture_output=True,text=True,timeout=45)
+        '--script','tests/tactical_checkpoint_roundtrip.gd','--','--handoff',str(path),'--phase',side]+(['--qa-isometric'] if isometric else [])+(['--qa-classic'] if classic else [])+(['--qa-resize'] if resize else [])+(['--qa-resume-model', str(resume_model)] if resume_model else []),capture_output=True,text=True,timeout=45)
     output=result.stdout+result.stderr
     assert result.returncode==0 and 'SCRIPT ERROR' not in output,output
     assert 'TACTICAL_CHECKPOINT_ROUNDTRIP_PASS '+side in output,output

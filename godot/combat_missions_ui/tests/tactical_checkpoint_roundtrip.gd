@@ -5,10 +5,12 @@ func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var path := ""
 	var side := "player"
+	var resume_model := ""
 	var reject_resume := "--reject-resume" in args
 	for i in range(args.size()-1):
 		if args[i] == "--handoff": path = args[i+1]
 		if args[i] == "--phase": side = args[i+1]
+		if args[i] == "--qa-resume-model": resume_model = args[i+1]
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
 	scene.handoff_path = path
 	if "--qa-classic" in args: scene.visual_mode = false
@@ -84,6 +86,9 @@ func run() -> void:
 	assert(scene._cell_position(scene.player_units[0]) != origin)
 	var handoff: Dictionary = scene.handoff.duplicate(true)
 	handoff.resume_snapshot = snapshot.duplicate(true)
+	if not resume_model.is_empty():
+		assert(not scene._battlefield.has_environment_model())
+		handoff["resume_model_3d"] = resume_model
 	handoff.resume_snapshot.state.player_units[0].erase("base_ap")
 	if side == "player":
 		handoff.resume_snapshot.state.erase("heavy_strike_used")
@@ -112,6 +117,8 @@ func run() -> void:
 		quit(); return
 	assert(resumed._recovery_error.is_empty(), resumed._recovery_error)
 	assert(resumed.battle_started)
+	if not resume_model.is_empty():
+		assert(resumed._battlefield.has_environment_model())
 	resumed.set_process(false)
 	var after := Checkpoint.capture(resumed)
 	var normalized: Dictionary = JSON.parse_string(JSON.stringify(after))
