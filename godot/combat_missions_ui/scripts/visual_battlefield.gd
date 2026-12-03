@@ -635,6 +635,10 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 		actor.position = target
 		actor.set_meta("placed", true)
 		actor.visible = token.visible and (token.displayed_hp() > 0 or token.model_action == "death")
+		if token.unit_data.get("vehicle_key") == "vehicle_agent_vtol" and actor.has_meta("deployment_hover_base"):
+			var airframe := actor.get_child(0) as Node3D
+			var base_height := float(actor.get_meta("deployment_hover_base"))
+			airframe.position.y = base_height if token.reduced_motion else base_height + sin(_elapsed * 2.4) * 0.045
 		if wheel_radius > 0.0 and token.model_action != "move" and actor.get_meta("last_action", "") == "move":
 			_sync_wheel_roll(actor, motion.length(), wheel_radius)
 		if actor.get_meta("action_sequence", -1) != token.model_action_sequence:
@@ -912,6 +916,9 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		body.position.y -= bounds.position.y * model_scale
 		if body.find_child("HoverAirframe", true, false) != null:
 			body.position.y += 0.18
+		if visual_key == "vehicle_aerial_military_01_vtol_gunship":
+			body.position.y += 0.20
+			actor.set_meta("deployment_hover_base", body.position.y)
 	if body.find_child("TankHull", true, false) != null or visual_key in [
 		"vehicle_terrestrial_military_07_drone_command_halftrack",
 		"vehicle_terrestrial_military_08_mine_clearer",

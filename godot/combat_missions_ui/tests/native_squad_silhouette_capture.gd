@@ -89,6 +89,27 @@ func run() -> void:
 			func(vehicle): return vehicle.vehicle_key == "vehicle_agent_vtol")
 		assert(parking_index >= 0, "Expected a deployment VTOL")
 		var cell: Vector2i = combat.vehicle_units[parking_index].position
+		var parking_key := "v%d" % parking_index
+		var parked: Node3D = field._actor_models[parking_key].model
+		var token = combat._unit_tokens[parking_key]
+		var airframe := parked.get_child(0) as Node3D
+		var ground: Vector3 = parked.position
+		var elapsed: float = field._elapsed
+		var reduced: bool = token.reduced_motion
+		token.reduced_motion = false
+		field._elapsed = PI / 4.8
+		field.sync_environment_actor(combat._unit_tokens, parking_key)
+		var high := airframe.position.y
+		field._elapsed = 3.0 * PI / 4.8
+		field.sync_environment_actor(combat._unit_tokens, parking_key)
+		var low := airframe.position.y
+		assert(is_equal_approx(high - low, 0.09) and parked.position.is_equal_approx(ground))
+		token.reduced_motion = true
+		field.sync_environment_actor(combat._unit_tokens, parking_key)
+		assert(is_equal_approx(airframe.position.y, (high + low) * 0.5))
+		token.reduced_motion = reduced
+		field._elapsed = elapsed
+		field.sync_environment_actor(combat._unit_tokens, parking_key)
 		for offset_y in range(-1, 2):
 			for offset_x in range(-1, 2):
 				var neighbor := cell + Vector2i(offset_x, offset_y)

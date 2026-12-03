@@ -641,6 +641,7 @@ func _spawn_all_tokens() -> void:
 		_units_layer.add_child(tok)
 		# id ≥ 1000 signals "vehicle" to _on_unit_clicked so it is silently ignored.
 		if visual_mode:
+			tok.reduced_motion = reduced_motion
 			tok.terrain_scale=_battlefield.token_terrain_scale()
 			tok.facing_y_scale=_battlefield.iso_tw/maxf(.001,_battlefield.iso_th) if _battlefield.top_down else 2.0
 		tok.setup(v, 1000 + vi, is_ev, tex, cell_size)
