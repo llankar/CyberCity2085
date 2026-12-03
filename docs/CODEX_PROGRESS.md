@@ -6937,3 +6937,8 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Trois rencontres isolées chargent via le handoff Godot la carte et les ressources du portable 652b9380, avec le code source corrigé. Les véhicules générés pour Corp 37, Corp Samurai et Raider correspondent chacun au maillage attendu et leur sprite est masqué.
 - `ground_vehicle_art_regression.gd` vérifie les trois cas et produit trois PNG en 1920 × 1080. Journal et captures dans E:/CyberCity2085-3d-lab/outputs/faction-vehicles-civic-center. Les captures révèlent localement le brouillard pour cadrer les véhicules. Le premier essai observait la scène avant sa synchronisation des unités. La relance synchronisée passe.
 - TODO : intégrer le correctif au portable final. Qualité artistique du catalogue encore ouverte. Aucun test de campagne.
+
+### DONE — Revue des silhouettes des véhicules de faction sous quatre angles
+
+- `ground_vehicle_art_regression.gd` capture les trois véhicules de Civic Center en 1920 × 1080 au zoom maximal, avec la rotation de combat qui resynchronise les positions projetées. Les 12 captures et le journal `angles.log` sont dans E:/CyberCity2085-3d-lab/outputs/faction-vehicles-civic-center.
+- La planche `angles.jpg` montre l’occultation du premier angle et trois angles lisibles. Le char se distingue par son canon, l’APC par sa tourelle basse et le transporteur par sa caisse bleue. La validation porte sur ces silhouettes dans cette scène. La finition des matériaux et les autres cartes restent ouvertes.

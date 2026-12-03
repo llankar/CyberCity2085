@@ -115,15 +115,20 @@ func verify_native_faction_vehicles(catalogue: String, output: String) -> bool:
 		for x in range(maxi(0, cell.x - 4), mini(field.GRID_COLS, cell.x + 5)):
 			for y in range(maxi(0, cell.y - 4), mini(field.GRID_ROWS, cell.y + 5)):
 				visible_cells[Vector2i(x, y)] = true
-		field.set_fog(visible_cells, {})
-		field.sync_environment_actors(combat._unit_tokens, key)
-		combat._camera.position = field.cell_to_world(cell)
-		combat._camera.zoom = Vector2.ONE * combat._close_zoom()
-		combat._camera.force_update_scroll()
-		await RenderingServer.frame_post_draw
-		if not actor.visible or root.get_texture().get_image().save_png(output.path_join(faction + ".png")) != OK:
-			push_error("Could not capture visible faction vehicle for " + faction)
-			return false
+		for angle in range(4):
+			if angle > 0:
+				combat._pending_camera_rotation = 1
+				combat._apply_pending_camera_rotation()
+			field.set_fog(visible_cells, {})
+			field.sync_environment_actors(combat._unit_tokens, "p0")
+			combat._camera.zoom = Vector2.ONE * combat._close_zoom()
+			combat._camera.position = field.cell_to_world(cell)
+			combat._camera.force_update_scroll()
+			await RenderingServer.frame_post_draw
+			var capture := output.path_join("%s-%d.png" % [faction, angle])
+			if not actor.visible or root.get_texture().get_image().save_png(capture) != OK:
+				push_error("Could not capture faction vehicle for %s at angle %d" % [faction, angle])
+				return false
 		print("NATIVE_FACTION_VEHICLE ", faction, " ", cell, " ", actor.get_meta("catalogue_model_key"))
 		combat.queue_free()
 		await process_frame
