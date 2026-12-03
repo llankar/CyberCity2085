@@ -2945,3 +2945,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-SAFEHOUSE-STOVE — Façade et plaques modélisées sur la ressource partagée, chargement natif et export vérifiés.
 - [x] 3D-SAFEHOUSE-SEATING — Banquette détaillée et chargée en combat sur la carte 01, pièces vérifiées sur les deux alias.
 - [x] 3D-METRO-KIOSK — Façades enrichies, géométrie exportée et chargée dans Godot, ballast actif conservé.
+- [x] 3D-PORTABLE-METRO-SAFEHOUSE — Versions retouchées vérifiées par empreinte dans le sélecteur portable.
