@@ -53,6 +53,17 @@ func run() -> void:
 	assert(board.has_environment_model())
 	board._actor_root = catalogue.path_join("actors_3d")
 	board._actor_scenes.clear()
+	if generated:
+		board.sync_environment_actors(scene._unit_tokens, "p0")
+		var hidden_count := 0
+		for index in scene.enemy_units.size():
+			if not scene._is_enemy_visible_to_player(index):
+				var entry: Dictionary = board._actor_models.get("e%d" % index, {})
+				var hidden_model := entry.get("model") as Node3D
+				assert(hidden_model != null and not hidden_model.visible)
+				hidden_count += 1
+		assert(hidden_count > 0, "The fixture must exercise the hidden-enemy path")
+		print("NATIVE_HIDDEN_ACTORS_PASS ", hidden_count)
 	var origin: Vector2i = scene.player_units[0].position
 	var enemies: Array[Dictionary] = []
 	var roles := actors.keys()

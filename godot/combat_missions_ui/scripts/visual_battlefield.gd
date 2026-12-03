@@ -1,6 +1,7 @@
 extends "res://scripts/battlefield.gd"
 ## Original tactical board and geometry APIs; presentation overrides only.
 const ACTOR_LIGHT_LAYER := 1 << 1
+const NATIVE_FOG_PRIORITY := 100
 
 var top_down := true
 var human_height_ratio := .035
@@ -385,7 +386,7 @@ func _install_native_fog(camera: Camera3D) -> void:
 	overlay.extra_cull_margin = 100.0
 	var mat := ShaderMaterial.new()
 	mat.shader = preload("res://scripts/native_fog.gdshader")
-	mat.render_priority = 100
+	mat.render_priority = NATIVE_FOG_PRIORITY
 	mat.set_shader_parameter("grid_size", Vector2(GRID_COLS, GRID_ROWS))
 	_native_fog = ImageTexture.create_from_image(_native_fog_image())
 	mat.set_shader_parameter("fog_cells", _native_fog)
@@ -775,6 +776,18 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 	var pick_meshes := body.find_children("*", "MeshInstance3D", true, false)
 	for mesh: MeshInstance3D in pick_meshes:
 		mesh.layers |= ACTOR_LIGHT_LAYER
+		if kind in ["agent", "enemy", "robot"] and mesh.mesh != null:
+			# Combatant visibility is resolved by the token's tactical cell.
+			# Keep opaque equipment and bodies depth-tested against the map, but
+			# draw their color after the per-fragment fog applied to scenery.
+			for surface in mesh.mesh.get_surface_count():
+				var source := mesh.get_active_material(surface) as BaseMaterial3D
+				if source == null or source.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+					continue
+				var material := source.duplicate() as BaseMaterial3D
+				material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
+				material.render_priority = NATIVE_FOG_PRIORITY + 1
+				mesh.set_surface_override_material(surface, material)
 	var model_scale := 1.0
 	if visual_key == "robot_support":
 		# Keep the small rotorcraft readable and clear of the board as it settles.

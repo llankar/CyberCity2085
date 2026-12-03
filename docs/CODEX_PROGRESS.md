@@ -5991,3 +5991,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - mixed_native_enemy_phase.gd accepte un identifiant de carte et trouve une salle offrant des lignes de vue pour la mise en place. La carte et ses obstacles restent ceux du jeu. Les unités générées sont repositionnées pour le scénario isolé.
 - Godot 4.6.3 : le scénario intérieur charge les modèles exacts et confirme le tir du Scrap Sniper, le pouvoir de Dust Preacher, le harpon du commandant, les origines animées et le retour au joueur. Nailgunner est chargé, son tir reste couvert par le scénario extérieur. La passe intérieure ne démontre pas son tir.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/raider-safehouse-phase. Les captures montrent un contraste marqué entre unités éclairées et zones sombres. Suite : examiner l’éclairage des unités dans les salles sombres, puis vérifier les améliorations sur les deux cartes.
+
+### DONE — Silhouettes des combattants visibles dans le brouillard natif
+
+- La comparaison avec le brouillard désactivé confirme que la silhouette noire sur Safehouse venait du voile par fragment. visual_battlefield.gd dessine désormais les surfaces opaques des combattants visibles après ce voile, avec un prépass de profondeur. Leur visibilité reste pilotée par la case tactique du jeton.
+- Godot 4.6.3 Compatibility, RTX 5070 Ti, Full HD : les phases isolées de Safehouse et Convoy Crossing passent. Six modèles hors de vue restent cachés au début de chaque scénario. La comparaison des captures Safehouse montre un sniper reconnaissable avec les zones du décor toujours masquées. Le test Convoy confirme aussi le tir de l’élite.
+- Fichiers : visual_battlefield.gd et mixed_native_enemy_phase.gd. Preuves : E:/CyberCity2085-3d-lab/outputs/raider-safehouse-lighting. Le coût GPU du prépass en groupe dense et le rendu Forward+ restent à mesurer.
