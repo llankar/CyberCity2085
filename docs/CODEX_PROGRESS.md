@@ -5779,3 +5779,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le clip actuel dure 0,433 s et le haut du torse atteint son recul maximal vers 0,25 s. refine_long_claw_hit.py produit une variante avec pic à 0,15 s et 25 % d’amplitude supplémentaire sur les trois articulations du dos. Le fichier candidat reste sur E:.
 - native_enemy_hit_batch.gd permet de tester un répertoire candidat. Dans Server Room, les trois tirs à 11 dégâts passent, dont le Long Claw avec le clip candidat. La capture avant/après montre une ouverture légèrement plus nette du haut du corps. Le gain à l’échelle réelle reste faible sur ces images fixes.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/long-claw-recoil. Aucun changement de modèle actif. Suite : comparer le mouvement complet en vidéo à cadence identique avant décision d’intégration.
+
+### DONE — Décision sur le recul du Long Claw
+
+- native_enemy_hit_batch.gd --long-claw isole un tir réel avec une fenêtre avant et après l’impact. Godot Movie Maker a enregistré 53 images à 30 FPS pour chaque version, en 1280 × 720 par vue. Les deux essais confirment 11 dégâts, Hit puis Idle.
+- Dans la séquence synchronisée, les silhouettes diffèrent peu au cadrage tactique. La version d’origine reste active et la variante est archivée comme essai. Le MP4 final conserve les deux prises. Les AVI intermédiaires ont été nettoyés.
+- Preuve : E:/CyberCity2085-3d-lab/outputs/long-claw-recoil/recoil-ab.mp4 et motion-ab.png. Suite : revenir à la couverture du catalogue et cibler des écarts plus visibles.

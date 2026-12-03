@@ -2877,3 +2877,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-ORGANIC-IMPACT-CONTRAST — Anneau d’impact comparé en Full HD dans Server Room. Animation du Long Claw encore discrète.
 
 - [ ] GODOT-LONG-CLAW-HIT — Variante du recul testée en combat. Comparaison vidéo avant décision de promotion.
+
+- [x] GODOT-LONG-CLAW-HIT-DECISION — Comparaison vidéo exécutée à 30 FPS. Version d’origine conservée après revue.

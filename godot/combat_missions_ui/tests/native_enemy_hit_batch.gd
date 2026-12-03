@@ -11,8 +11,8 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--finish", "--edge", "--compare"]),
-		"Expected starter handoff, evidence directory and optional --finish, --edge or --compare")
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--finish", "--edge", "--compare", "--long-claw"]),
+		"Expected starter handoff, evidence directory and optional --finish, --edge, --compare or --long-claw")
 	root.size = Vector2i(1920, 1080)
 	var combat = load("res://scenes/combat_mission_ui.tscn").instantiate()
 	combat.handoff_path = args[0]
@@ -37,8 +37,10 @@ func run() -> void:
 		await check_finishing_shot(combat, target_cell, args[1])
 		quit()
 		return
-	for id: String in ENEMIES:
-		if not await check_hit(combat, target_cell, id, args[1], args[2] if args.size() == 3 else ""):
+	var mode := args[2] if args.size() == 3 else ""
+	var enemies: Array = [ENEMIES[2]] if mode == "--long-claw" else ENEMIES
+	for id: String in enemies:
+		if not await check_hit(combat, target_cell, id, args[1], mode):
 			quit(1)
 			return
 	print("NATIVE_ENEMY_HIT_BATCH_PASS")
@@ -61,6 +63,8 @@ func check_hit(combat, target_cell: Vector2i, id: String, output: String, mode: 
 	assert(animation.current_animation == "Idle")
 	combat._camera.position = combat._unit_tokens.e0.position
 	combat._camera.force_update_scroll()
+	if mode == "--long-claw":
+		await create_timer(0.65).timeout
 	if mode == "--compare":
 		await RenderingServer.frame_post_draw
 		assert(root.get_texture().get_image().save_png(output.path_join(id + "-idle.png")) == OK)
@@ -68,6 +72,8 @@ func check_hit(combat, target_cell: Vector2i, id: String, output: String, mode: 
 	combat._on_unit_clicked(0, true)
 	assert(enemy.hp == 59 and combat.player_units[1].ap == 2)
 	assert(animation.current_animation == "Idle")
+	if mode == "--long-claw":
+		await create_timer(0.65).timeout
 	var token = combat._unit_tokens.e0
 	if mode == "--edge":
 		combat._camera.force_update_scroll()
