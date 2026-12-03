@@ -158,5 +158,9 @@
   "maps_3d/wasteland_inner_06_maintenance_depot.glb": {
     "source": "16c77b6c978eafdfcb71cc9177bcac09f8157b98accba0749aac110778370eb5",
     "optimized": "ec1a43335452375e21ace3ceaa2bdc9546f146ce884426443cc2ed7217424a31"
+  },
+  "maps_3d/wasteland_city_02_burned_market_block.glb": {
+    "source": "93e71ec672cebab486a2bd37d41f6c9787868616a2917ee90b0e845c7a95c94a",
+    "optimized": "99f6e6a1f2c244755f9a6579a05cdd01a81ab0bfe4ae268af54997863222c3b1"
   }
 }

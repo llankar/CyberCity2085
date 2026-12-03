@@ -6996,3 +6996,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Une capture centrée sur un maillage natif, au zoom de combat et avec le brouillard révélé pour la revue, montre les restes d’auvent derrière les armatures. Trois maillages n’avaient aucune coordonnée UV. `finish_wasteland_surfaces.py` leur ajoute une projection et un matériau suie et cendres. Les positions, la géométrie et les groupes d’occultation sont conservés.
 - Godot charge les versions d’origine et candidate avec les modèles natifs. Le contrôle des données confirme trois UV ajoutés et des sommets inchangés. Le comparatif `canopy-comparison.jpg` montre un effet trop discret à ce cadrage. Journaux et captures dans E:/CyberCity2085-3d-lab/outputs/burned-market-canvas.
 - TODO : traiter la silhouette des bandes de tissu déchiré et les comptoirs aux faces uniformes avant de promouvoir la carte partagée par les identifiants 02 et 07.
+
+### DONE — Auvents déchirés et comptoirs de Burned Market Block
+
+- Trois pans d’auvent descendent davantage sous leur rail, à l’intérieur des étals. Vingt-deux comptoirs reçoivent des panneaux assombris, des joints et de l’usure. Les transformations, les autres maillages et les relevés tactiques restent inchangés.
+- Godot charge le candidat en combat natif au zoom tactique. La capture Full HD et `stall-detail-comparison.jpg` montrent les formes et les matériaux. Le contrôle GLB isole 25 maillages retouchés. Le fichier promu est épinglé par empreinte pour les identifiants 02 et 07, qui partagent le même export. Preuves dans E:/CyberCity2085-3d-lab/outputs/burned-market-canvas.
+- TODO : vérifier le second identifiant dans le prochain portable et continuer la revue des autres décors. Aucun test de campagne.

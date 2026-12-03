@@ -6,9 +6,25 @@ from pathlib import Path
 from random import Random
 from struct import iter_unpack
 
-from PIL import Image, ImageFilter
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
 
 from glb_document import Glb
+
+
+def embed_surface_image(model, name, image):
+    encoded = BytesIO()
+    image.convert("RGB").save(encoded, "PNG")
+    doc = model.doc
+    model.bin.extend(b"\0" * (-len(model.bin) % 4))
+    view = len(doc["bufferViews"])
+    doc["bufferViews"].append({"buffer": 0, "byteOffset": len(model.bin), "byteLength": encoded.tell()})
+    model.bin.extend(encoded.getvalue())
+    image = len(doc["images"])
+    doc["images"].append({"name": name, "bufferView": view, "mimeType": "image/png"})
+    texture = len(doc["textures"])
+    doc["textures"].append({"source": image, "sampler": 0})
+    return texture
 
 
 def add_surface_wear(model, name, seed, base, mottling_strength, grain_strength):
@@ -21,18 +37,66 @@ def add_surface_wear(model, name, seed, base, mottling_strength, grain_strength)
         base + (broad * mottling_strength + fine * grain_strength) // 255
         for broad, fine in zip(mottling.tobytes(), grain, strict=True)
     ))
-    encoded = BytesIO()
-    wear.convert("RGB").save(encoded, "PNG")
+    return embed_surface_image(model, name, wear)
+
+
+def finish_burned_market(model, materials):
     doc = model.doc
-    model.bin.extend(b"\0" * (-len(model.bin) % 4))
-    view = len(doc["bufferViews"])
-    doc["bufferViews"].append({"buffer": 0, "byteOffset": len(model.bin), "byteLength": encoded.tell()})
-    model.bin.extend(encoded.getvalue())
-    image = len(doc["images"])
-    doc["images"].append({"name": name, "bufferView": view, "mimeType": "image/png"})
-    texture = len(doc["textures"])
-    doc["textures"].append({"source": image, "sampler": 0})
-    return texture
+    texture = add_surface_wear(model, "Burned Market soot and ash", 207, 48, 147, 39)
+    canvas = materials["Scorched market canvas"]
+    canvas["doubleSided"] = True
+    canvas["pbrMetallicRoughness"].update(
+        baseColorFactor=[.43, .23, .12, 1], baseColorTexture={"index": texture},
+        metallicFactor=0, roughnessFactor=.97)
+
+    panels = Image.new("RGB", (128, 128), (74, 62, 49))
+    detail = ImageDraw.Draw(panels)
+    detail.rectangle((3, 10, 124, 114), fill=(109, 91, 69), outline=(43, 36, 29), width=4)
+    detail.rectangle((7, 14, 120, 27), fill=(132, 108, 76))
+    detail.line((10, 91, 116, 91), fill=(52, 43, 34), width=4)
+    for x in (11, 115):
+        for y in (18, 106):
+            detail.ellipse((x - 3, y - 3, x + 3, y + 3), fill=(151, 123, 92))
+    random = Random(231)
+    wear = Image.frombytes("L", (16, 16), random.randbytes(16 * 16)).resize(panels.size, Image.Resampling.BICUBIC)
+    wear = np.asarray(wear, dtype=np.float32) / 255
+    darkened_panels = np.asarray(panels) * (0.53 + 0.43 * wear[..., None])
+    panels = Image.fromarray(np.rint(darkened_panels).astype(np.uint8))
+    panel_texture = embed_surface_image(model, "Burned Market counter panels", panels)
+    counter_material = len(doc["materials"])
+    doc["materials"].append({
+        "name": "Burned Market scorched counter panels",
+        "pbrMetallicRoughness": {"baseColorTexture": {"index": panel_texture},
+                                 "metallicFactor": .19, "roughnessFactor": .91},
+    })
+    for node in doc["nodes"]:
+        canopy = node["name"].startswith("Hanging canopy remnants")
+        counter = node["name"].startswith("Charred stall counter")
+        if not canopy and not counter:
+            continue
+        for primitive in doc["meshes"][node["mesh"]]["primitives"]:
+            attributes = primitive["attributes"]
+            points = np.frombuffer(model.values(attributes["POSITION"]), "<f4").reshape(-1, 3).copy()
+            if canopy:
+                rail_height = points[:, 1].max()
+                rail_depth = points[:, 2].max()
+                hanging = rail_height - points[:, 1]
+                points[:, 1] = rail_height - hanging * 2.45
+                points[:, 2] = rail_depth + (rail_depth - points[:, 2]) * 2.15
+                positions = model.add_floats(points.ravel(), len(points), "VEC3")
+                doc["accessors"][positions].update(min=points.min(axis=0).tolist(), max=points.max(axis=0).tolist())
+                attributes["POSITION"] = positions
+                normals = np.frombuffer(model.values(attributes["NORMAL"]), "<f4").reshape(-1, 3).copy()
+                normals *= (1, 1 / 2.45, -1 / 2.15)
+                normals /= np.linalg.norm(normals, axis=1, keepdims=True)
+                attributes["NORMAL"] = model.add_floats(normals.ravel(), len(normals), "VEC3")
+                uv = [(x, y * 2.0) for x, y, _ in points]
+            else:
+                normals = list(iter_unpack("<fff", model.values(attributes["NORMAL"])))
+                uv = [(x if abs(nx) < .5 else z, z * 2 if abs(ny) > .5 else y + .5)
+                      for (x, y, z), (nx, ny, _) in zip(points, normals, strict=True)]
+                primitive["material"] = counter_material
+            attributes["TEXCOORD_0"] = model.add_floats(np.asarray(uv).ravel(), len(points), "VEC2")
 
 
 def finish_medbay(model, materials):
@@ -149,18 +213,7 @@ def finish_surfaces(model, map_id):
             materials[name]["pbrMetallicRoughness"].update(
                 baseColorFactor=color, baseColorTexture={"index": texture}, roughnessFactor=.97)
     elif map_id == "wasteland_city_02_burned_market_block":
-        texture = add_surface_wear(model, "Burned Market soot and ash", 207, 48, 147, 39)
-        materials["Scorched market canvas"]["pbrMetallicRoughness"].update(
-            baseColorFactor=[.43, .23, .12, 1], baseColorTexture={"index": texture},
-            metallicFactor=0, roughnessFactor=.97)
-        for node in model.doc["nodes"]:
-            if not node["name"].startswith("Hanging canopy remnants"):
-                continue
-            for primitive in model.doc["meshes"][node["mesh"]]["primitives"]:
-                attributes = primitive["attributes"]
-                points = list(iter_unpack("<fff", model.values(attributes["POSITION"])))
-                uv = [value for x, y, _ in points for value in (x, y * 2.0)]
-                attributes["TEXCOORD_0"] = model.add_floats(uv, len(points), "VEC2")
+        finish_burned_market(model, materials)
     elif map_id == "city_exterior_corporate_plaza":
         finish_corporate_plaza(model, materials)
     else:
