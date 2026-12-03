@@ -6272,3 +6272,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les feuilles géométriques remplacent les volumes facettés dans les jardinières et bacs arborés de Civic Center. Les empreintes relevées, les chemins et les règles de couvert restent identiques. Le GLB actif est environ 352 kB plus petit.
 - Dix-sept tests ciblés de façades et jardinières passent. Le combat mixte avec approche, mêlée et soutien PSI passe dans Godot 4.6.3 sur le candidat Full HD. La comparaison au zoom tactique montre les nouvelles silhouettes.
 - Fichiers : billboard_avenues.py et test_urban_facades.py. Exports actifs et versions antérieures conservés sur E:. Preuves et comparaison sur E:/CyberCity2085-3d-lab/outputs/civic-shrub-finish. TODO : traiter les variantes Riot Square et Civic Plaza après revue de leurs plantations.
+
+### DONE — Végétation de Riot Square et Civic Plaza
+
+- Finition feuillue étendue à trois GLB actifs couvrant Riot Square et Civic Plaza 05, 10 et 11. Les bases et les couvertures relevées restent en place. Le monument de Riot Square conserve son dégagement.
+- 21 tests ciblés passent. Godot 4.6.3 termine deux tours de combat avec les modèles exacts sur les quatre identifiants. Riot Square et Civic Plaza 05 exercent l’approche et le PSI. La zone de départ des variantes 10 et 11 ne permet pas l’approche prévue par la fixture et le scénario PSI n’y provoquait pas de stress, donc ces deux variantes ont été vérifiées en engagement direct contre un grunt.
+- Fichiers : billboard_avenues.py et test_urban_facades.py. Exports antérieurs et planche avant/après sur E:/CyberCity2085-3d-lab/outputs/civic-family-foliage. TODO : reprendre les variantes de terrain restantes et la mesure d’engagement depuis des positions de couvert distinctes.

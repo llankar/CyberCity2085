@@ -658,8 +658,14 @@ def test_civic_plaza_polygon_planters_export_foliage(variant, count):
                 if data["materials"][part["material"]]["name"] == "Original rooftop artwork"]
         assert "TEXCOORD_0" in cap["attributes"]
     for identifier in polygons:
-        parts = [nodes[index]["name"] for index in roots[f"Occludable_{identifier}"]["children"]]
-        assert any(" foliage" in part for part in parts), identifier
+        plants = [nodes[index] for index in roots[f"Occludable_{identifier}"]["children"]
+                  if " foliage" in nodes[index]["name"]]
+        assert plants, identifier
+        for plant in plants:
+            parts = data["meshes"][plant["mesh"]]["primitives"]
+            assert {data["materials"][part["material"]]["name"] for part in parts} == {
+                "Hardy street shrubs", "New shrub growth",
+            }
 
 
 @pytest.mark.parametrize(("name", "folder", "fixture", "part"), [

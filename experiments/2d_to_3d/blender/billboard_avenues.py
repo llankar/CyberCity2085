@@ -831,18 +831,8 @@ def build(name):
                     for index, point in enumerate(cluster):
                         if identifier == "statue_planter" and (point-monument_center).length < 1.10:
                             continue
-                        if name == "city_district_civic_center":
-                            build_civic_shrub(group, identifier, (point.x, point.y, z),
-                                              (radius, radius*(.82+index*.09), radius*.76), foliage, leaf_tips)
-                            continue
-                        bpy.ops.mesh.primitive_ico_sphere_add(
-                            subdivisions=2, radius=1, location=(point.x,point.y,z)
-                        )
-                        shrub = bpy.context.object
-                        shrub.name = identifier + " foliage"
-                        shrub.scale = (radius,radius*(.82+index*.09),radius*.76)
-                        shrub.data.materials.append(leaf_tips if index == 1 else foliage)
-                        shrub.parent = group
+                        build_civic_shrub(group, identifier, (point.x, point.y, z),
+                                          (radius, radius*(.82+index*.09), radius*.76), foliage, leaf_tips)
             if is_building or holo_top or projected_planter:
                 mesh.materials.append(platform_artwork if identifier == "holo_platform" else roof)
                 mesh.polygons[1].material_index = 1
@@ -1044,7 +1034,7 @@ def build(name):
             continue
         if "tree" in identifier:
             box(identifier+" pot", (x,y,.16), (w*.43,d*.43,.16), frame).parent = group
-            if name == "city_district_civic_center":
+            if civic:
                 long_x = w >= d
                 radii = (w * (.20 if long_x else .42), d * (.42 if long_x else .20), .46)
                 for offset in (-.22, 0, .22):
