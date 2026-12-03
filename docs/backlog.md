@@ -1089,3 +1089,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-K9-TITAN-SALVO Donner un recul de salve distinct aux deux robots et vérifier les variantes de mouvement.
 
 - [x] 3D-WINDOWS-SURVEY-PAYLOAD Vérifier par empreinte les relevés tactiques à côté des cartes et unités natives.
+
+- [ ] Catalogue 3D / Null : rechercher une silhouette distincte au zoom tactique. La retouche textile comparée sur Convoy Crossing et Corporate Server Floor reste expérimentale.

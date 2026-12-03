@@ -6334,3 +6334,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - verify_windows_3d_payload.py compare également les 122 relevés tactiques compilés, chacun à son identifiant même si deux cartes partagent un GLB. Deux tests ciblés passent, dont la détection d’une corruption de même taille d’un GLB ou d’un relevé.
 - Le candidat Windows autonome précédent échoue comme attendu à l’audit du contenu actuel : huit GLB de carte, deux modèles de robot et huit relevés tactiques sont antérieurs aux dernières promotions. Journaux sur E:/CyberCity2085-3d-lab/outputs/dec03-native-coverage.
 - Fichiers : verify_windows_3d_payload.py et test_preproduction_catalog.py. TODO : consolider la revue artistique puis reconstruire et vérifier le package final autonome.
+
+### DONE — Reprise Godot et comparaison de la tenue de Null
+
+- Capture Full HD des versions active et expérimentale sur Convoy Crossing et Corporate Server Floor. Les quatre exécutions finales chargent les modèles natifs attendus et passent le contrôle de sélection en profondeur. Le premier essai du candidat a échoué à cause du VTOL absent du répertoire d’essai, corrigé avec les ressources actives liées sur E:.
+- La retouche textile limitée aux épaules évite l’effet de casque du précédent essai, mais sa différence reste trop faible au zoom tactique sur les deux cartes. Le modèle actif de Null est conservé. Captures, journaux et script sur E:/CyberCity2085-3d-lab/outputs/null-textile-review.
+- TODO : privilégier un changement de silhouette visible pour Null et poursuivre la revue des autres archétypes. Le package final reste ouvert.
