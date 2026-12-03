@@ -1155,3 +1155,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Adoucir les couronnements et les plans de travail d’Abandoned Safehouse et de Detention Block.
 
 - [x] Donner un émail distinct à la baignoire d’Abandoned Safehouse et une patine aux comptoirs d’Underground Market.
+
+- [x] Comparer un tir et un soin dans deux escouades de même effectif et vérifier le portable des intérieurs Wasteland.

@@ -6573,3 +6573,11 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Abandoned Safehouse : matériau d’émail propre à la baignoire, relief discret sur les assises. Underground Market : quatre comptoirs conservent le motif original et reçoivent une patine mate. Les modifications restent localisées et les silhouettes du mobilier sont identiques.
 - Les quatre captures natives avant et après passent. Neuf tests ciblés passent. Les buffers, les nœuds et la géométrie restent identiques. Seule la primitive de la baignoire change d’affectation de matériau. Deux GLB mis à jour servent quatre identifiants.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/wasteland-furniture-finish/comparison.png. TODO : comparaison de compositions complètes, puis renouvellement du portable avec les intérieurs promus.
+
+
+### DONE — Comparaison fusil et soutien et portable Wasteland
+
+- Sur Factory Floor, deux groupes de cinq utilisent le même terrain, les mêmes positions et les mêmes adversaires. La première unité effectue Rifle Burst ou First Aid pour un PA. Le tir retire sept PV. Le soin restaure le dernier PV manquant et arrête le saignement. Les deux branches poursuivent trois phases ennemies dans le Godot du package. P95 de 6,14 à 7,37 ms.
+- Le premier lancement fusil a précédé la fin de la préparation du catalogue. Le premier lancement soutien a révélé une référence périmée après recréation des jetons. Les deux relances passent avec le package terminé et le jeton rafraîchi. La comparaison porte sur une action suivie de trois phases, pas sur l’issue du combat.
+- Package E:/CyberCity2085-builds/cybercity-build-4e6225d24fac4b81971ad597c7161a70/dist/CyberCity2085. Smoke isolé réussi. Les 346 hashes ont été comparés et seuls trois GLB changent. Les six identifiants d’intérieur associés importent avec le Godot embarqué.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/factory-composition-comparison. TODO : compléter l’acceptation artistique et reproduire les résultats de compositions jusqu’à l’issue si une décision d’équilibre le nécessite.

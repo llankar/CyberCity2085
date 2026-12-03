@@ -12,7 +12,7 @@ func _initialize() -> void:
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--four-arm-brawler", "--long-claw", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers", "--corporate-psi", "--corporate-psi-reduced", "--armored-psi-approach", "--armored-snipers", "--novatek"])
-		or (args.size() == 4 and args[2] in ["--factory-dense", "--cover-choice", "--squad", "--first-aid", "--longshot"] and args[3].is_valid_identifier()),
+		or (args.size() == 4 and args[2] in ["--factory-dense", "--cover-choice", "--squad", "--first-aid", "--longshot", "--composition-rifle", "--composition-support"] and args[3].is_valid_identifier()),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args or "--corporate-psi-reduced" in args
 	var catalogue := args[0]
@@ -22,8 +22,10 @@ func run() -> void:
 	var cover_choice := "--cover-choice" in args
 	var armored_snipers := "--armored-snipers" in args
 	var novatek := "--novatek" in args
+	var composition_support := "--composition-support" in args
+	var composition := composition_support or "--composition-rifle" in args
 	var factory := "--factory" in args or "--factory-squad" in args or dense or armored_snipers
-	var full_squad := "--squad" in args or "--factory-squad" in args or "--longshot" in args or "--first-aid" in args or dense or cover_choice or novatek
+	var full_squad := "--squad" in args or "--factory-squad" in args or "--longshot" in args or "--first-aid" in args or dense or cover_choice or novatek or composition
 	var squad: Array[Dictionary] = []
 	if full_squad:
 		squad = [
@@ -40,6 +42,10 @@ func run() -> void:
 	if "--first-aid" in args:
 		squad[0].merge({"name": "Street Medic", "visual_asset": "agent_diverse_06_street_medic",
 			"available_actions": ["Move", "Defend", "First Aid"]}, true)
+	if composition:
+		squad[0]["available_actions"] = ["Move", "Defend", "First Aid" if composition_support else "Rifle Burst"]
+		if composition_support:
+			squad[0].merge({"name": "Street Medic", "visual_asset": "agent_diverse_06_street_medic"}, true)
 	var map_id := "city_industrial_factory_floor" if factory else "wasteland_outdoor_11_convoy_crossing"
 	var alternate_map := args.size() == 4
 	if alternate_map:
@@ -214,6 +220,9 @@ func run() -> void:
 	if robot_weapons or corporate_snipers:
 		scene.get_node("/root/CombatSignals").audio_event.connect(audio_listener)
 	var capture_timing := OS.get_environment("CYBERCITY_TEST_PACE_CAPTURE") != "0"
+	if composition:
+		await compare_composition_action(scene, origin, occupied, composition_support, output)
+		recipient = scene._unit_tokens.p0
 	var phase_report: Array[Dictionary] = []
 	for sample in 3:
 		audio_events.clear()
@@ -374,6 +383,41 @@ func run() -> void:
 	print("NATIVE_ENEMY_PHASE_PACING_PASS ", map_id, " with ", scene.player_units.size(),
 		" allies and ", enemy_count, " enemies")
 	quit()
+
+
+func compare_composition_action(scene, origin: Vector2i, occupied: Array, support: bool, output: String) -> void:
+	var board = scene._battlefield
+	var patient: Dictionary = scene.player_units[1]
+	var cell: Vector2i = patient.position
+	for neighbor: Vector2i in board.reachable_cells(origin, 1):
+		if neighbor != origin and neighbor not in occupied:
+			cell = neighbor
+			break
+	assert(cell != patient.position, "Expected a legal adjacent position for the wounded ally")
+	patient.merge({"position": cell, "hp": 199, "status_effects": ["bleeding"]}, true)
+	scene._spawn_all_tokens()
+	scene._update_player_visibility()
+	scene._sync_display()
+	scene._on_unit_clicked(0, false)
+	var ap: int = scene.player_units[0].ap
+	var target: Dictionary = scene.enemy_units[0]
+	var enemy_hp: int = target.hp
+	var action := "First Aid" if support else "Rifle Burst"
+	scene._on_action_pressed(action)
+	assert(scene.selected_action == action)
+	seed(1)
+	if support:
+		scene._on_cell_clicked(cell)
+		assert(patient.hp == 200 and not "bleeding" in patient.status_effects and target.hp == enemy_hp)
+	else:
+		scene._on_unit_clicked(0, true)
+		assert(target.hp < enemy_hp and patient.hp == 199 and "bleeding" in patient.status_effects)
+	assert(scene.player_units[0].ap == ap - 1)
+	await create_timer(0.35).timeout
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(output.path_join("composition-action.png")) == OK)
+	print("NATIVE_COMPOSITION_ACTION_PASS ", action, " healed=", patient.hp - 199,
+		" bleeding=", "bleeding" in patient.status_effects, " enemy_damage=", enemy_hp - target.hp)
 
 
 func save_timed_capture(path: String) -> Dictionary:

@@ -2,7 +2,7 @@
 
 **CHANTIER GLOBAL INCOMPLET**
 
-Package Windows de référence sur `E:/CyberCity2085-builds/cybercity-build-9d901a3ef3e64c6882762dad974f2650/dist/CyberCity2085`.
+Package Windows de référence sur `E:/CyberCity2085-builds/cybercity-build-4e6225d24fac4b81971ad597c7161a70/dist/CyberCity2085`. Par rapport au candidat audité précédent, seuls trois GLB d’intérieurs changent parmi 346, et leurs six identifiants passent l’import natif dans le nouveau package.
 
 | Exigence | Preuve et portée | Reste |
 |---|---|---|
@@ -12,7 +12,7 @@ Package Windows de référence sur `E:/CyberCity2085-builds/cybercity-build-9d90
 | Combat et performances | Les combats isolés du lot couvrent la cadence, le mouvement, les impacts, les soins, le soutien PSI, le repérage allié et les phases denses. Factory Floor atteint 8,48 à 8,98 ms au p95 sur trois phases avec cinq alliés et neuf ennemis, sur RTX 5070 Ti. | Les 30 simulations Python décrivent des situations reproductibles. Les écarts de résultat entre compositions complètes restent NOT VERIFIED dans Godot. |
 | Distribution | EXE autonome vérifié avec un PATH système et un profil utilisateur isolé. Le catalogue livré comprend 346 GLB. Les deux exports biologiques retouchés concordent avec les modèles approuvés et passent dans des tours ennemis. | Refaire les contrôles du contenu et du lancement après les prochaines modifications distribuées. |
 
-Preuves du package sur `E:/CyberCity2085-3d-lab/outputs/current-portable-acceptance`. Les rapports de cadence et la planche d’actions sont dans `outputs/factory-tactical-balance`. Les rapports de cadrage initiaux sont dans `outputs/dec03-map-tactical-review`.
+Preuves du nouveau package et de la comparaison fusil et soutien sur `E:/CyberCity2085-3d-lab/outputs/factory-composition-comparison`. L’audit exhaustif du candidat précédent figure dans `outputs/current-portable-acceptance`. Les rapports de cadrage initiaux sont dans `outputs/dec03-map-tactical-review`.
 
 Commande des tests ciblés depuis la racine du dépôt
 
