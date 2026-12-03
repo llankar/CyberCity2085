@@ -1310,7 +1310,7 @@ func _auto_advance_unit(action_feedback := "") -> void:
 			_sync_display()
 			return
 	# All living units have spent their AP — end the player turn automatically.
-	_end_player_turn()
+	_end_player_turn(action_feedback)
 
 # ─── Combat flow ──────────────────────────────────────────────────────────────
 
@@ -2099,7 +2099,7 @@ func _trigger_overwatch(enemy_index: int) -> void:
 		_log_event("%s fires on overwatch." % str(watcher.get("name", "Agent")))
 		_attack_enemy(enemy_index, weapon, index)
 
-func _end_player_turn() -> void:
+func _end_player_turn(action_feedback := "") -> void:
 	for unit in player_units:
 		var statuses: Array = unit.get("status_effects", [])
 		statuses.erase("suppressed")
@@ -2108,7 +2108,7 @@ func _end_player_turn() -> void:
 	turn_side = "enemy"
 	enemy_turn_timer = enemy_turn_duration
 	_log_event("── Player ends turn %02d ──" % turn_number)
-	status_line = "Enemy turn..."
+	status_line = action_feedback if not action_feedback.is_empty() else "Enemy turn..."
 	_banner.show_banner("enemy", turn_number)
 	CombatSignals.turn_changed.emit("enemy", turn_number)
 	CombatSignals.audio_event.emit("turn_enemy")

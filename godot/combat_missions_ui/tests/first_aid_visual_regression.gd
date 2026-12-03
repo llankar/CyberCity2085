@@ -18,6 +18,12 @@ class TestEffects extends RefCounted:
 	func burst(kind: String, origin: Vector2, destination: Vector2) -> void:
 		bursts.append([kind, origin, destination])
 
+class TestBanner extends RefCounted:
+	var phase := ""
+
+	func show_banner(side: String, _turn: int) -> void:
+		phase = side
+
 func _initialize() -> void:
 	var mission = load("res://scripts/combat_mission_ui.gd").new()
 	var medic := TestToken.new()
@@ -88,6 +94,16 @@ func _initialize() -> void:
 	mission._apply_psi_focus()
 	passed = passed and mission.active_player_index == 1 and mission.player_units[0].ap == 0
 	passed = passed and mission.player_units[1].stress == 0
+	passed = passed and mission.status_line == "Oracle: Psi Focus relieved 18 stress across 1 active allies."
+	var banner := TestBanner.new()
+	mission._banner = banner
+	mission.active_player_index = 0
+	mission.player_units[0].ap = 1
+	mission.player_units[1].ap = 0
+	mission.player_units[1].stress = 18
+	mission._apply_psi_focus()
+	passed = passed and mission.turn_side == "enemy" and banner.phase == "enemy"
+	passed = passed and mission.player_units[0].ap == 0 and mission.player_units[1].stress == 0
 	passed = passed and mission.status_line == "Oracle: Psi Focus relieved 18 stress across 1 active allies."
 	var defender = load("res://scripts/unit_visual.gd").new()
 	defender.model_body_visible = false

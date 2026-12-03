@@ -5852,3 +5852,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le passage automatique à l’agent suivant conserve le bilan de Psi Focus tant qu’un autre agent peut jouer. Avant la correction, le message de sélection remplaçait ce bilan au moment du relais.
 - Dans Server Room, Godot 4.6.3 Compatibility, Full HD : Oracle lance Psi Focus pour son dernier PA, joue PsiCast et retire 25 points de stress à deux agents dont un hors champ. Le lanceur change, le HUD conserve le total de 50 points. La régression headless couvre aussi un seul bénéficiaire distant et la sélection automatique.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/psi-focus-dispersed. Le cas où aucun agent n’a de PA et où la phase ennemie commence reste distinct.
+
+### DONE — Psi Focus au passage en phase ennemie
+
+- Lorsque Psi Focus consomme le dernier PA de l’escouade, la bannière annonce la phase ennemie tandis que la zone de messages conserve le résultat du soutien. Le déclenchement de la phase et la dépense de PA conservent leur cadence.
+- Régression headless réussie. Dans Server Room, Godot 4.6.3 Compatibility, Full HD : Oracle joue PsiCast, le HUD affiche 50 points de stress retirés à deux alliés dont un hors champ, et la phase ennemie se termine avec reprise du contrôle au tour 2.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/psi-focus-end-turn. Suite : comparer l’effet sur le budget de PA du tour suivant pour les agents proches du seuil de stress.
