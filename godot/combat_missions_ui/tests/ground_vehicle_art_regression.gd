@@ -90,7 +90,8 @@ func verify_native_faction_vehicles(catalogue: String, output: String) -> bool:
 			"audio": {"enabled": false},
 			"map": {"path": "assets/maps/%s.png" % MAP_ID, "environment": "city", "model_3d": model_path},
 			"mission": {"title": "Faction vehicle / " + faction, "enemy_theme": faction, "risk_level": 3},
-			"squad": [{"name": "Rook", "role": "samurai", "visual_asset": "agent_samurai", "hp": 56, "max_hp": 56}],
+			"squad": [{"name": "Rook", "role": "samurai", "visual_asset": "agent_samurai",
+				"portrait_path": "assets/ui/portraits/agent_male_14.png", "hp": 56, "max_hp": 56}],
 		}))
 		file.close()
 		seed(42)
@@ -117,19 +118,18 @@ func verify_native_faction_vehicles(catalogue: String, output: String) -> bool:
 				faction, field.has_environment_model(), index,
 				actor.get_meta("catalogue_model_key") if is_instance_valid(actor) else "", combat.vehicle_units])
 			return false
-		if not staged_actors.is_empty():
-			var textured := actor.find_children("*", "MeshInstance3D", true, false).any(
-				func(mesh: MeshInstance3D) -> bool:
-					if mesh.mesh == null:
-						return false
-					for surface in mesh.mesh.get_surface_count():
-						var material := mesh.get_active_material(surface) as BaseMaterial3D
-						if material != null and material.roughness_texture != null and material.metallic_texture != null:
-							return true
-					return false)
-			if not textured:
-				push_error("Missing native surface texture for " + faction)
-				return false
+		var textured := actor.find_children("*", "MeshInstance3D", true, false).any(
+			func(mesh: MeshInstance3D) -> bool:
+				if mesh.mesh == null:
+					return false
+				for surface in mesh.mesh.get_surface_count():
+					var material := mesh.get_active_material(surface) as BaseMaterial3D
+					if material != null and material.roughness_texture != null and material.metallic_texture != null:
+						return true
+				return false)
+		if not textured:
+			push_error("Missing native surface texture for " + faction)
+			return false
 		var cell: Vector2i = combat.vehicle_units[index].position
 		var visible_cells := {}
 		for x in range(maxi(0, cell.x - 4), mini(field.GRID_COLS, cell.x + 5)):
@@ -144,6 +144,8 @@ func verify_native_faction_vehicles(catalogue: String, output: String) -> bool:
 			combat._camera.zoom = Vector2.ONE * combat._close_zoom()
 			combat._camera.position = field.cell_to_world(cell)
 			combat._camera.force_update_scroll()
+			# Let the native viewport settle at the new tactical zoom.
+			await process_frame
 			await RenderingServer.frame_post_draw
 			var capture := output.path_join("%s-%d.png" % [faction, angle])
 			if not actor.visible or root.get_texture().get_image().save_png(capture) != OK:

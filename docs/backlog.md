@@ -1317,3 +1317,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] Gasmask Scavenger : corriger les poids du coude et la ligne de visée du candidat gaucher avant promotion.
 
 - [ ] Gasmask Scavenger : reconstruire ou remplacer le maillage soudé main/bassin avant de reprendre l’intégration du fusil. Les essais de réaffectation et de découpe simple restent hors catalogue.
+
+- [x] Vérifier les trois véhicules de faction et leurs canaux PBR avec le Godot embarqué, à quatre angles.
