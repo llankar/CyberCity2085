@@ -12,14 +12,15 @@ func _initialize() -> void:
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	assert(args.size() == 2 or (args.size() >= 3 and args.size() <= 4
-		and args[2] in ["--reduced-motion", "--long-range", "--mixed-lethal", "--final", "--last-ap"]),
+		and args[2] in ["--reduced-motion", "--long-range", "--mixed-lethal", "--final", "--last-ap", "--natural-handoff"]),
 		"Expected catalogue, evidence directory and optional scenario")
 	var robot := args[3] if args.size() == 4 else "robot_combat"
 	var robot_names := {"robot_combat": "Combat Robot", "robot_k9_breacher": "K-9 Breacher",
 		"robot_titan_combat": "Titan Combat Robot"}
 	assert(robot_names.has(robot))
 	var reduced_motion := "--reduced-motion" in args
-	var last_ap := "--last-ap" in args
+	var natural_handoff := "--natural-handoff" in args
+	var last_ap := "--last-ap" in args or natural_handoff
 	var long_range := "--long-range" in args or last_ap
 	var mixed_lethal := "--mixed-lethal" in args
 	var final := "--final" in args
@@ -60,6 +61,8 @@ func run() -> void:
 	for cell: Vector2i in search:
 		var distance := absi(cell.x - origin.x) + absi(cell.y - origin.y)
 		var valid_distance := distance >= 11 and distance <= 15 if long_range else distance >= 2 and distance <= 4
+		if natural_handoff:
+			valid_distance = distance >= 14 and distance <= 15
 		if not valid_distance or not board.has_los(origin, cell, []):
 			continue
 		if long_range and not enemies.is_empty():
@@ -86,7 +89,7 @@ func run() -> void:
 		assert(board._actor_scenes.get("individual/" + ACTORS[roles[index]]) != null)
 	var target := Vector2i(-1, -1)
 	for cell: Vector2i in search:
-		if long_range and absi(cell.x - origin.x) + absi(cell.y - origin.y) < 10:
+		if long_range and absi(cell.x - origin.x) + absi(cell.y - origin.y) < (14 if natural_handoff else 10):
 			continue
 		if mixed_lethal and enemies.any(func(unit: Dictionary): return unit.position == cell):
 			continue
@@ -150,6 +153,7 @@ func run() -> void:
 	assert(not scene.battle_ended and (scene.turn_side == "ended") == final)
 	if last_ap:
 		assert(scene.turn_side == "enemy")
+	if last_ap and not natural_handoff:
 		# Expire the phase timer while the projectile is still in flight.
 		scene.enemy_turn_timer = 0.0
 		scene._process(0.0)
@@ -184,6 +188,24 @@ func run() -> void:
 				assert(launch.is_finite() and launch.distance_to(effect.from) < 0.5)
 				print("SALVO_MUZZLE ", launch)
 	assert(flight_time >= 0.35 if long_range else is_equal_approx(flight_time, 0.0 if reduced_motion else 0.24))
+	if natural_handoff:
+		assert(flight_time > scene.enemy_turn_duration)
+		var started := Time.get_ticks_msec()
+		var waited_after_timer := false
+		while scene.turn_number == 1 and not scene._enemy_handoff_pending and not scene.battle_ended:
+			waited_after_timer = waited_after_timer or (
+				scene.enemy_turn_timer <= 0.0 and scene._pending_player_impacts > 0)
+			if Time.get_ticks_msec() - started > 3000:
+				push_error("Enemy turn did not resume after the last player impact")
+				quit(1)
+				return
+			await process_frame
+		assert(waited_after_timer and scene._pending_player_impacts == 0)
+		await RenderingServer.frame_post_draw
+		assert(root.get_texture().get_image().save_png(output.path_join("enemy-resumed.png")) == OK)
+		print("NATIVE_SALVO_HANDOFF_PASS flight=", flight_time)
+		quit()
+		return
 	var player: AnimationPlayer = launcher.get_meta("animation_player")
 	assert(launcher.get_meta("catalogue_model_key") == "individual/" + robot)
 	if robot != "robot_combat":

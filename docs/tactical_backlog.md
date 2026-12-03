@@ -3014,3 +3014,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-CORPORATE-PLAZA-CLADDING — Patine des six façades et des assises contrôlée au zoom tactique.
 
 - [x] TACTICAL-LAST-AP-IMPACT — Attendre l’impact différé avant de lancer les actions ennemies, vérifié avec la dernière salve du K-9.
+
+- [x] Vérifier la reprise naturelle du tour ennemi après une salve à 14 cases consommant les derniers PA, pour K-9 et Titan.
