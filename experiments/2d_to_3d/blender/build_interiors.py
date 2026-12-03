@@ -325,6 +325,14 @@ def build(name):
         "cybercity_inner_11_cyber_cafe", "city_interior_command_deck",
         "city_interior_corporate_lobby", "cybercity_inner_07_corporate_lobby",
     }
+    blacksite_cap = None
+    if blacksite:
+        blacksite_cap = make_material("Blacksite steel partition coping", (.15,.14,.12,1), .14,.82)
+        artwork = blacksite_cap.node_tree.nodes.new("ShaderNodeTexImage")
+        artwork.image = bpy.data.images.load(str(OUTPUT / "blacksite_partition_cap.png"))
+        blacksite_cap.node_tree.links.new(
+            artwork.outputs["Color"], blacksite_cap.node_tree.nodes["Principled BSDF"].inputs["Base Color"]
+        )
     partition_meshes = []
     partition_caps = []
     closed_wall_ids = {"west_wall", "east_wall", "north_wall", "south_wall"}
@@ -448,9 +456,10 @@ def build(name):
             faces.extend((i,(i+1)%count,(i+1)%count+count,i+count) for i in range(count))
             mesh = bpy.data.meshes.new(identifier)
             partition_height = .92 if identifier == "reception_counter" else 1.50
-            if partition_height == 1.50 and kind == "partition":
+            if kind == "partition":
                 xs, ys = zip(*outline)
                 left, right, bottom, upper = min(xs), max(xs), min(ys), max(ys)
+            if partition_height == 1.50 and kind == "partition":
                 layers = {layer for x1, x2, y1, y2, layer in partition_caps
                           if min(right, x2) > max(left, x1) and min(upper, y2) > max(bottom, y1)}
                 layer = 0
@@ -467,7 +476,7 @@ def build(name):
             mesh.materials.append(aged_concrete if concrete_partitions else steel)
             if projected_top or not concrete_partitions:
                 mesh.materials.append((slab_top if collapsed_tunnel else
-                                       illustrated_worktop if penthouse else wall_top)
+                                       illustrated_worktop if penthouse else blacksite_cap or wall_top)
                                       if projected_top else partition_cap)
                 for face in mesh.polygons[1:top_face_count]:
                     face.material_index = 1
@@ -476,8 +485,14 @@ def build(name):
                 for face in mesh.polygons[:top_face_count]:
                     for loop in face.loop_indices:
                         x,y,_ = mesh.vertices[mesh.loops[loop].vertex_index].co
-                        uv.data[loop].uv = ((x/gw+.5,y/gh+.5) if projected_top and face.index > 0
-                                             else (x/1.7,y/1.7))
+                        if blacksite_cap and kind == "partition" and face.index > 0:
+                            if right - left >= upper - bottom:
+                                uv.data[loop].uv = (x / 4.0, (y - bottom) / (upper - bottom))
+                            else:
+                                uv.data[loop].uv = (y / 4.0, (x - left) / (right - left))
+                        else:
+                            uv.data[loop].uv = ((x/gw+.5,y/gh+.5) if projected_top and face.index > 0
+                                                 else (x/1.7,y/1.7))
                 u_start = 0
                 for edge, face in enumerate(mesh.polygons[top_face_count:]):
                     start, end = outline[edge], outline[(edge+1) % count]

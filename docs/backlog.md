@@ -1295,3 +1295,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] 3D-MIXED-INTERIOR : améliorer les couronnes de murs uniformes et examiner l’occultation par les cuves à Blacksite Lab. Le chargement de la formation, le déplacement et le benchmark Full HD sont vérifiés.
 
 - [x] 3D-POD-CUTAWAY : dégager le bas de l’agent sélectionné à Blacksite Lab. Les couronnes de murs restent dans le lot suivant.
+
+- [x] Texturer les dessus des cloisons de Blacksite Lab. Les murs périphériques et les autres intérieurs restent à examiner.

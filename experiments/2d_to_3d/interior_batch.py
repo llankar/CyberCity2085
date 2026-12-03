@@ -318,6 +318,9 @@ def main():
             image.crop(bounds).convert("RGB").resize(
                 (192, 112), Image.Resampling.LANCZOS
             ).save(OUTPUT / "blacksite_display_source.png")
+            bounds = tuple(round(value * extent / reference) for value, extent, reference in
+                           zip((71, 15, 246, 26), (image.width, image.height)*2, (960, 540)*2))
+            image.crop(bounds).convert("RGB").save(OUTPUT / "blacksite_partition_cap.png")
     for name in names:
         if name not in INTERIORS:
             raise ValueError(f"Unconfigured interior: {name}")
