@@ -1223,3 +1223,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - [x] Confirmer les imports exacts de tout le catalogue dans le Godot du portable 652b9380 et rapprocher les preuves de rendu.
 - [ ] Reprendre les silhouettes à fort gabarit et leurs actions masquées sous plusieurs angles tactiques.
+
+- [x] Examiner Quadruped Siege, Spider Tank et Command Titan en déplacement et sous quatre angles natifs.
