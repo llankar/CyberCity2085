@@ -5931,3 +5931,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le candidat a révélé un défaut distinct dans visual_battlefield.gd : pour un point de départ importé sous BoneAttachment3D, la transformation du nœud peut dater de la pose précédente. Le moteur lit maintenant directement la pose de l’os échantillonnée pour le tir.
 - Convoy Crossing, Godot 4.6.3 : l’origine du projectile différait du point échantillonné avant la correction. Après correction, le scénario candidat confirme leur égalité, joue Shoot et finit la phase avec 179 PV. Weapon Balance passe aussi en headless.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/gasmask-rifle-review/whole-rifle. Suite : détacher le fusil du maillage du personnage ou monter un fusil séparé avec une pose d’épaulé, puis reprendre la revue artistique.
+
+### IN_PROGRESS — Essai de fusil séparé pour le Gasmask Scavenger
+
+- Le contrôle de connexité confirme que la région du canon appartient au même composant soudé que le corps. Une découpe contrôlée retire le canon fusionné et conserve la silhouette principale. Un fragment reste près de la poignée.
+- Un fusil séparé issu de la bibliothèque locale a été monté sur la main droite avec une pose de tir relevée. Le rendu Blender 4.5.17 montre que l’arme se détache encore de la main visible pendant Shoot : la position de l’os et la peau de la main divergent. Le candidat est rejeté et le GLB actif est conservé.
+- Sources expérimentales, GLB et contrôle Blender : E:/CyberCity2085-3d-lab/outputs/gasmask-rifle-review/standalone. La suite nécessite une correction des poids de la main et du bras. Mettre cet essai de côté et traiter un autre rôle de faction avant de reprendre ce modèle.

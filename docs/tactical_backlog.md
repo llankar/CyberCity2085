@@ -2929,3 +2929,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] GODOT-GASMASK-RIFLE-BINDING — Le canon est partiellement lié à la jambe. Réassignation partielle rejetée, isolation complète de l’arme à faire.
 
 - [x] GODOT-BONE-ATTACHMENT-MUZZLE — Origine lue sur la pose de tir échantillonnée. Cas Gasmask candidat vérifié, modèle actif conservé.
+
+- [ ] GODOT-GASMASK-RIFLE-SEPARATION — Fusil séparé testé sous Blender. Reprise des poids de la main et retrait du fragment résiduel encore ouverts.
