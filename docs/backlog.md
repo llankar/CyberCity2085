@@ -1063,3 +1063,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] TACTICAL-ENEMY-LETHAL-IMPACT Keep the final victim visible until a ballistic hit arrives and present the native death before defeat.
 
 - [x] TACTICAL-FINAL-PLAYER-SHOT Show the final ballistic impact and native death before victory while preserving immediate rules and blocking transition snapshots.
+
+- DONE — Appuis sous les tabliers Skybridge et Rooftop Access intégrés au catalogue 3D. TODO — revoir les autres familles au zoom tactique et intégrer les exports au package final.

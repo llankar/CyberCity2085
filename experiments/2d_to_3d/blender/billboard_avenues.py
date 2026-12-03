@@ -1,6 +1,7 @@
 """Build original urban streets using shared facade and street furniture modules."""
 import json
 import math
+import os
 from pathlib import Path
 import sys
 
@@ -287,6 +288,8 @@ def build_rooftop_ground(out, floor, roof, grid, canvas, library, water=None, sh
     facade = bpy.data.objects.new("Canyon facade details", None)
     bpy.context.collection.objects.link(facade)
     rail = make_material("Facade floor divisions", (.027,.039,.050,1), .51,.57)
+    column = make_material("Canyon exposed steel columns", (.044, .062, .077, 1), .38, .68)
+    collar = make_material("Canyon column cap plates", (.105, .134, .147, 1), .46, .52)
     edges = [(vertex(a,deck_z), vertex(b,deck_z)) for a,b in terrain["edges"]]
     build_retaining_coping("Rooftop retaining wall coping", edges, rail, (roof, gw, gh))
     window_asset = library / "urban_facade280/window.glb"
@@ -313,6 +316,18 @@ def build_rooftop_ground(out, floor, roof, grid, canvas, library, water=None, sh
             for height in (-2.22,-.98):
                 place(window_asset, facade, (x,y,height), (min(1.38,length/bays*.73),.22,.72),
                       yaw=yaw, merge=True)
+        # Structural ties break the repeating glazing on long exposed spans.
+        # All parts stay below the deck, on the recessed side of the trace.
+        for index in range(2, bays, 3):
+            fraction = index / bays
+            x, y = ax + fraction * dx + nx * .105, ay + fraction * dy + ny * .105
+            pier = box("Canyon structural column", (x, y, -1.78), (.15, .12, 1.64), column, .024)
+            pier.rotation_euler.z = yaw
+            pier.parent = facade
+            for height in (-.38, -1.17, -2.45):
+                tie = box("Canyon column tie plate", (x, y, height), (.18, .139, .04), collar, .012)
+                tie.rotation_euler.z = yaw
+                tie.parent = facade
 
 
 
@@ -521,7 +536,11 @@ def build(name):
     reset_library_cache()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.preferences.filepaths.save_version = 0
-    out = LAB / "generated/phase2/billboard_avenues" / name
+    default_output = LAB / "generated/phase2/billboard_avenues"
+    output_root = Path(os.environ.get("CYBERCITY_URBAN_BUILD_ROOT", str(default_output)))
+    if output_root.resolve().drive.upper() != "E:":
+        raise ValueError("Build urban environments on E:")
+    out = output_root / name
     survey = json.loads((MAPS / f"{name}.wall-traces.json").read_text())
     gw, gh = json.loads((MAPS / f"{name}.walls.json").read_text())["grid"]
     cw, ch = survey["canvas_size"]

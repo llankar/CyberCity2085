@@ -113,6 +113,18 @@ def test_native_export_preserves_terrain_levels(map_name):
         top, = [part for part in parts if data["materials"][part["material"]]["name"]
                 == "Original rooftop artwork"]
         assert "TEXCOORD_0" in top["attributes"]
+    if map_name in ROOFTOPS:
+        facade = nodes["Canyon facade details"]
+        details = [data["nodes"][index] for index in facade["children"]]
+        columns = [node for node in details if node["name"].startswith("Canyon structural column")]
+        plates = [node for node in details if node["name"].startswith("Canyon column tie plate")]
+        assert columns and len(plates) == 3 * len(columns)
+        for node in columns + plates:
+            height = node["translation"][1]
+            primitives = data["meshes"][node["mesh"]]["primitives"]
+            positions = [data["accessors"][part["attributes"]["POSITION"]] for part in primitives]
+            assert min(accessor["min"][1] for accessor in positions) + height > -3.6
+            assert max(accessor["max"][1] for accessor in positions) + height < -.025
     for name, low, high in ((deck,-.025,-.025), (lower,depth,depth), (boundary,depth,-.025)):
         primitives = data["meshes"][nodes[name]["mesh"]]["primitives"]
         positions = [data["accessors"][part["attributes"]["POSITION"]] for part in primitives]
@@ -123,7 +135,7 @@ def test_native_export_preserves_terrain_levels(map_name):
         identifier = trace["id"]
         if "points" in trace and map_name in ROOFTOPS:
             parts = [data["nodes"][index]["name"] for index in nodes[f"Occludable_{identifier}"]["children"]]
-            assert sum("parapet body" in name for name in parts) == len(trace["points"])-1
-            assert sum("coping" in name for name in parts) == len(trace["points"])-1
+            assert parts.count(f"{identifier} parapet body") == 1
+            assert parts.count(f"{identifier} coping") == 1
         if trace.get("kind") == "water":
             assert f"Occludable_{identifier}" not in nodes

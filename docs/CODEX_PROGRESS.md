@@ -6205,3 +6205,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - verify_windows_3d_payload.py compare les empreintes des fichiers réellement livrés à celles de la sélection de production. Résultat : 122 identifiants, 92 GLB de carte dont 17 optimisés, 254 GLB d’unités dont 250 individuels, et les 12 PNG Novatek. Le test détecte une corruption de même taille. Les 23 tests de packaging et d’illustrations et les deux tests ciblés de sélection et d’empreintes passent.
 - Le Godot embarqué charge Command Deck et les six ennemis Novatek par identifiant depuis la distribution, en Full HD. En amont, le test natif des ressources préparées charge les 250 modèles exacts. Preuves sur E:/CyberCity2085-builds/catalogue-candidate : distribution-audit.json, packaged-novatek et packaged-smoke.json dans le répertoire dist.
 - Le nettoyage des deux anciens répertoires de compilation a été refusé par l’exécuteur. Aucun espace récupéré par cette opération. TODO : poursuivre la revue artistique et tactique avant de qualifier le candidat comme livraison finale.
+
+### DONE — Appuis architecturaux de Skybridge et Rooftop Access
+
+- Appuis sous les tabliers, avec traverses et travées alternées. Les positions et indices des tabliers, rues, murs de soutènement et couronnements sont identiques aux exports précédents.
+- Deux exports intégrés au catalogue actif sur E:. Sources et versions précédentes conservées. Comparaison visuelle Godot dans E:/CyberCity2085-3d-lab/outputs/tactical-art-review/rooftop-candidates/comparison.png. Les deux captures tactiques Full HD passent. Tests ciblés de géométrie et façades : 16 réussis, 84 hors sélection.
+- Fichiers : experiments/2d_to_3d/blender/billboard_avenues.py et experiments/2d_to_3d/test_rooftop_terrain.py.
+- TODO : poursuivre la revue au zoom tactique sur les autres familles et intégrer ces exports au package final.
