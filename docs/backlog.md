@@ -1097,3 +1097,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Null : poses au repos, en marche, en concentration PSI et à l'impact examinées au zoom tactique sur Corporate Server Floor.
 
 - [x] Différencier les deux armures PSI corporatistes de leurs variantes de commandement au zoom tactique.
+
+- [x] Armures PSI Corpo 37 et Clan Samurai : marche, déclenchement différé de PsiCast et lecture des PV vérifiés sur Convoy Crossing.

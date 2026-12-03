@@ -11,7 +11,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers", "--corporate-psi", "--corporate-psi-reduced", "--armored-snipers", "--novatek"])
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers", "--corporate-psi", "--corporate-psi-reduced", "--armored-psi-approach", "--armored-snipers", "--novatek"])
 		or (args.size() == 4 and args[2] in ["--factory-dense", "--cover-choice"] and args[3].is_valid_identifier()),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args or "--corporate-psi-reduced" in args
@@ -101,10 +101,13 @@ func run() -> void:
 	var enemies: Array[Dictionary] = []
 	var robot_weapons := "--robot-weapons" in args
 	var corporate_snipers := "--corporate-snipers" in args or armored_snipers
-	var corporate_psi := "--corporate-psi" in args or "--corporate-psi-reduced" in args
+	var armored_psi_approach := "--armored-psi-approach" in args
+	var corporate_psi := "--corporate-psi" in args or "--corporate-psi-reduced" in args or armored_psi_approach
 	var specialist_role := "psi" if corporate_psi else "sniper"
 	var specialist_themes := ["corp_37_power_armor", "corp_samurai_power_armor"] if armored_snipers else ["corp_37_robot", "corp_samurai_robot"]
-	if corporate_psi:
+	if armored_psi_approach:
+		specialist_themes = ["corp_37_power_armor", "corp_samurai_power_armor"]
+	elif corporate_psi:
 		specialist_themes.append_array(["corp_37_power_armor", "corp_samurai_power_armor"])
 	var specialists := corporate_snipers or corporate_psi
 	var actors := ACTORS if not robot_weapons else {
@@ -158,6 +161,10 @@ func run() -> void:
 			assert(board._actor_scenes.get("individual/" + actors[roles[index]]) != null)
 	var drone: Node3D = board._actor_models.p0.model
 	var recipient = scene._unit_tokens.p0
+	if armored_psi_approach:
+		await verify_armored_psi_approach(scene, output)
+		quit()
+		return
 	if corporate_psi and not reduced_motion:
 		var travel: float = scene._visual_attack("e0", "p0", "PSI", "", Vector2.INF, false)
 		var effect: Dictionary = scene._visual_fx.effects.back()
@@ -1063,6 +1070,58 @@ func verify_toxin(scene, enemy: Dictionary, origin: Vector2i, output: String) ->
 	assert(saw_release)
 	print("NATIVE_RUST_TOXIN_PASS")
 	return true
+
+
+func verify_armored_psi_approach(scene, output: String) -> void:
+	scene._start_combat("armored PSI regression")
+	var board = scene._battlefield
+	var recipient = scene._unit_tokens.p0
+	var target: Vector2i = scene.player_units[0].position
+	scene.turn_side = "enemy"
+	scene.enemy_turn_timer = 60.0
+	for index in scene.enemy_units.size():
+		var key := "e%d" % index
+		var token = scene._unit_tokens[key]
+		var enemy: Dictionary = scene.enemy_units[index]
+		var origin: Vector2i = enemy.position
+		var destination := origin
+		for cell: Vector2i in board.reachable_cells(origin, 1):
+			if cell != origin and not scene._is_cell_occupied(cell, -1, index) and board.has_los(cell, target, []):
+				destination = cell
+				break
+		assert(destination != origin)
+		scene._camera.position = board.cell_to_world(target).lerp(board.cell_to_world(destination), 0.5)
+		scene._camera.zoom = Vector2.ONE * scene._close_zoom()
+		scene._camera.force_update_scroll()
+		for frame in range(12):
+			await RenderingServer.frame_post_draw
+		var route: Array[Vector2i] = [origin, destination]
+		enemy.position = destination
+		scene._visual_move_token(key, route, enemy)
+		var hp: int = scene.player_units[0].hp
+		seed(1)
+		scene._enemy_attack(index, 0, "psi")
+		scene._sync_display()
+		assert(token.is_moving() and recipient.displayed_hp() == hp)
+		var player: AnimationPlayer = board.actor_animation_player(key)
+		var observed := {}
+		var saw_walk := false
+		var saw_cast := false
+		var deadline := Time.get_ticks_msec() + 1800
+		while Time.get_ticks_msec() < deadline and not saw_cast:
+			await RenderingServer.frame_post_draw
+			observed["%s/%s/%s" % [token.model_action, player.assigned_animation, token.is_moving()]] = true
+			if not saw_walk and player.assigned_animation == "Walk" and token.is_moving():
+				saw_walk = true
+				assert(root.get_texture().get_image().save_png(output.path_join(key + "-walk.png")) == OK)
+			if player.current_animation == "PsiCast":
+				assert(not token.is_moving(), "The cast must start after the approach ends")
+				saw_cast = true
+				assert(root.get_texture().get_image().save_png(output.path_join(key + "-cast.png")) == OK)
+		assert(saw_walk and saw_cast, "%s clips=%s" % [observed, player.get_animation_list()])
+		await create_timer(0.65).timeout
+		assert(recipient.pending_impact_damage == 0 and recipient.displayed_hp() == scene.player_units[0].hp)
+		print("ARMORED_PSI_APPROACH_PASS ", enemy.enemy_theme)
 
 
 func verify_move_first(scene, output: String) -> void:

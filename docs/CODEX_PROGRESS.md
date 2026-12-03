@@ -6360,3 +6360,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - refine_corporate_psi_armor.py resserre le profil supérieur et applique une livrée violette aux deux spécialistes. Les GLB sont promus dans current-catalogue sur E:. Le squelette, les poids, les animations et les données de l'ancien maillage sont préservés.
 - native_corporate_psi_armor.gd passe sur Convoy Crossing pour chaque faction. Les captures Full HD et comparison.png montrent les armures côte à côte. Le contrôle vérifie les modèles exacts et la présence du clip Walk. La lecture en mouvement des nouveaux profils reste à vérifier.
 - Preuves et sauvegardes : E:/CyberCity2085-3d-lab/outputs/psi-armor-contrast. TODO : traiter les autres silhouettes partagées, puis vérifier le package final.
+
+### DONE — Marche et attaque PSI des armures corporatistes
+
+- native_enemy_phase_pacing.gd --armored-psi-approach : les deux modèles promus jouent Walk pendant le déplacement, puis PsiCast à l’arrêt. Le test vérifie l’affichage des PV pendant le déplacement et sa convergence avec les PV tactiques après l’impact. L’approche est imposée par le scénario, la résolution utilise l’attaque PSI existante.
+- --corporate-psi : trois phases complètes sur Convoy Crossing, quatre ennemis natifs. Phases 1,00 à 1,06 s et p95 de 2,71 à 2,85 ms sur RTX 5070 Ti. Pic de 187 ms au premier passage instrumenté avec capture, puis 8,42 et 9,07 ms.
+- Les quatre poses capturées sont lisibles au zoom tactique. La première tentative d’approche a raté l’échantillon de marche à froid. Le test laisse maintenant le rendu se stabiliser après le changement de cadrage. Captures et journaux sous E:/CyberCity2085-3d-lab/outputs/psi-armor-contrast.
+- TODO : poursuivre la différenciation des géométries partagées et vérifier le package final.
