@@ -2996,3 +2996,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] 3D-PORTABLE-47E4B728 — Contrôles natifs des cartes et modèles, démarrage isolé et scénarios ciblés.
 - [x] 3D-DENSE-IMPACT-CLARITY ? Six textes autour de quatorze barres dans Factory Floor et trois impacts au bord de l??cran sur Server Room.
+
+- [x] 3D-MEDBAY-MATERIALS — Revue Full HD et promotion de la finition des lits. Géométrie tactique conservée.

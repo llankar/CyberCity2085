@@ -394,7 +394,7 @@ def test_interior_floor_finish_preserves_walkable_surface(name, floor_node, colo
 @pytest.mark.parametrize("name", [
     "wasteland_outdoor_02_ashfield_ruins", "wasteland_inner_03_ruined_clinic",
     "wasteland_inner_01_abandoned_safehouse", "wasteland_inner_10_detention_block",
-    "wasteland_inner_09_underground_market",
+    "wasteland_inner_09_underground_market", "wasteland_inner_11_emergency_medbay",
 ])
 def test_wasteland_surface_finish_preserves_geometry(name):
     from hashlib import file_digest
@@ -421,8 +421,17 @@ def test_wasteland_surface_finish_preserves_geometry(name):
     if name == "wasteland_inner_03_ruined_clinic":
         grade_floor(expected, name)
     finish_surfaces(expected, name)
+    if name == "wasteland_inner_11_emergency_medbay":
+        expected.doc["buffers"][0]["byteLength"] = len(expected.bin)
+        expected.bin.extend(b"\0" * (-len(expected.bin) % 4))
     assert actual.doc == expected.doc
     assert actual.bin == expected.bin
+    if name == "wasteland_inner_11_emergency_medbay":
+        original = Glb(source)
+        for section in ("nodes", "meshes", "accessors", "scenes"):
+            assert actual.doc[section] == original.doc[section]
+        assert actual.bin[:len(original.bin)] == original.bin
+        assert len(actual.doc["images"]) == len(original.doc["images"]) + 1
     if name == "wasteland_inner_01_abandoned_safehouse":
         original = Glb(source).doc
         tub, = [node for node in original["nodes"] if node["name"] == "Tub enamel shell"]

@@ -130,5 +130,9 @@
   "maps_3d/wasteland_inner_09_underground_market.glb": {
     "source": "30148754c70a58edae2805fa006c8a4a9cf65008cb2368bb39783995eab953fc",
     "optimized": "a0910758d96414dfe2fc4a19b8e10803688112c54fac4ae067258418d6814ce5"
+  },
+  "maps_3d/wasteland_inner_11_emergency_medbay.glb": {
+    "source": "344f72223ff0bb9c5b38cae7513eebcbdcc6e31d81e7a81c69c5b2d48a3ceb58",
+    "optimized": "ab399941b0f1697b8af15f3f131ada889998237a28bb2f2afe8768a135072a15"
   }
 }

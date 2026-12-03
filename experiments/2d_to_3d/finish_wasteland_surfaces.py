@@ -1,9 +1,44 @@
 """Regrade exposed surfaces while retaining the original map geometry and textures."""
 import argparse
 from copy import deepcopy
+from io import BytesIO
 from pathlib import Path
+from random import Random
+
+from PIL import Image, ImageFilter
 
 from glb_document import Glb
+
+
+def finish_medbay(model, materials):
+    """Keep the original upholstery UVs and add worn vinyl grain."""
+    random = Random(2085)
+    size = 128
+    mottling = Image.frombytes("L", (16, 16), random.randbytes(16 * 16))
+    mottling = mottling.resize((size, size), Image.Resampling.BICUBIC).filter(ImageFilter.GaussianBlur(2))
+    grain = random.randbytes(size * size)
+    wear = Image.frombytes("L", (size, size), bytes(
+        145 + (broad * 70 + fine * 26) // 255
+        for broad, fine in zip(mottling.tobytes(), grain, strict=True)
+    ))
+    encoded = BytesIO()
+    wear.convert("RGB").save(encoded, "PNG")
+    doc = model.doc
+    model.bin.extend(b"\0" * (-len(model.bin) % 4))
+    view = len(doc["bufferViews"])
+    doc["bufferViews"].append({"buffer": 0, "byteOffset": len(model.bin), "byteLength": encoded.tell()})
+    model.bin.extend(encoded.getvalue())
+    image = len(doc["images"])
+    doc["images"].append({"name": "Medbay upholstery wear", "bufferView": view, "mimeType": "image/png"})
+    texture = len(doc["textures"])
+    doc["textures"].append({"source": image, "sampler": 0})
+    materials["Worn stretcher vinyl"]["pbrMetallicRoughness"].update(
+        baseColorFactor=[.058, .104, .093, 1], baseColorTexture={"index": texture},
+        metallicFactor=0, roughnessFactor=.94)
+    materials["Treatment linen"]["pbrMetallicRoughness"].update(
+        baseColorFactor=[.34, .29, .21, 1], baseColorTexture={"index": texture}, roughnessFactor=.96)
+    materials["Original interior floor"]["pbrMetallicRoughness"].update(
+        baseColorFactor=[.82, .84, .83, 1], metallicFactor=0, roughnessFactor=.95)
 
 
 def finish_tub(doc, concrete_normal):
@@ -56,6 +91,8 @@ def finish_surfaces(model, map_id):
         worktop = materials["Original underground market worktop artwork"]
         worktop["normalTexture"] = {**concrete_normal, "scale": .22}
         worktop["pbrMetallicRoughness"].update(baseColorFactor=[.78, .77, .70, 1], roughnessFactor=.92)
+    elif map_id == "wasteland_inner_11_emergency_medbay":
+        finish_medbay(model, materials)
     else:
         raise ValueError(f"No surface finish for {map_id}")
 

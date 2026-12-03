@@ -125,10 +125,12 @@ func run() -> void:
 		var payload := {"asset_base_dir":base,"audio":{"enabled":false},"campaign":{"corp_name":"CYBERCITY 2085"},"mission":{"title":name.replace("_"," "),"objective_text":"Atteindre et sécuriser le terminal","objective_type":"hack","starting_enemy_count":3,"risk_level":3},"map":{"path":"assets/maps/%s.png"%name,"environment":"wasteland" if "wasteland" in name else "city"},"squad":[{"name":"Rook","role":"samurai","hp":24,"max_hp":24,"portrait_path":"assets/ui/portraits/agent_male_01.png"},{"name":"Longshot","role":"sniper","hp":18,"max_hp":24,"portrait_path":"assets/ui/portraits/agent_male_02.png"},{"name":"Oracle","role":"psi","hp":16,"max_hp":20,"portrait_path":"assets/ui/portraits/agent_male_03.png"}]}
 		if candidate_ratio>0:payload.map["presentation"]={"human_height_ratio":candidate_ratio}
 		var map_fingerprint := fingerprint
+		var native_map_digest := ""
 		if not portable_maps.is_empty():
 			var native_path := portable_root.path_join(portable_maps[name])
 			payload.map["model_3d"] = native_path
-			map_fingerprint = (fingerprint + FileAccess.get_sha256(native_path)).sha256_text()
+			native_map_digest = FileAccess.get_sha256(native_path)
+			map_fingerprint = (fingerprint + native_map_digest).sha256_text()
 		if "--entity-showcase" in args:payload.mission["enemy_theme"]="corp_samurai"
 		var file := FileAccess.open(output.path_join("handoff.json"),FileAccess.WRITE)
 		if "--entities" in args:
@@ -318,6 +320,8 @@ func run() -> void:
 				})
 			catalogue_report[-1].merge({"mission": payload.mission.id, "mission_theme": payload.mission.enemy_theme, "enemies": enemies})
 		catalogue_report[-1]["native_render"] = scene._battlefield.has_environment_model()
+		if not native_map_digest.is_empty():
+			catalogue_report[-1]["native_map_sha256"] = native_map_digest
 		var report:=FileAccess.open(output.path_join("native-report.json"),FileAccess.WRITE)
 		report.store_string(JSON.stringify(catalogue_report,"  "));report.close()
 		scene.queue_free();await process_frame
