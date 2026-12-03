@@ -2923,3 +2923,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-FACTION-PSI-ORIGIN — Acid Psychic et Dust Preacher vérifiés en phase ennemie avec le point de départ du lien PSI aligné.
 
 - [x] GODOT-GENERATED-FACTION-PSI — Identifiants Acid Psychic et Dust Preacher vérifiés du générateur au lancer natif.
+
+- [x] GODOT-MUTANT-SNIPER-IDENTITY — Gasmask Scavenger intégré aux contrats mutants et animation Shoot vérifiée dans la rencontre générée.

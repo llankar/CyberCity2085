@@ -5912,3 +5912,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - mixed_native_enemy_phase.gd accepte une faction et vérifie l’identifiant choisi par le générateur du jeu avant le chargement 3D. Deux rencontres de risque 7, graine 42, sélectionnent Acid Psychic pour les mutants et Dust Preacher pour les raiders. Le banc rapproche trois ennemis générés pour observer la phase sans modifier leurs modèles ni leurs statistiques.
 - Convoy Crossing, Godot 4.6.3 Compatibility, Full HD : les deux modèles exacts jouent PsiCast et les deux liens partent du corps orienté. Les phases se terminent avec 179 PV côté mutant et 172 côté raider. Les tirs du tireur et le cycle Defend passent aussi.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/generated-faction-psi. Ce scénario couvre une composition par faction. Suite : examiner l’affectation des rôles dont l’apparence reste générique.
+
+### DONE — Modèle de faction pour le tireur mutant
+
+- encounter_generator.gd affecte Gasmask Scavenger, dont le modèle porte un fusil, aux tireurs mutants non géants des contrats. La rotation de modèles conserve les caractéristiques et le placement de l’ennemi.
+- La régression headless compare 24 générations avec et sans sélection d’apparence. Sur Convoy Crossing, Godot 4.6.3 Compatibility, Full HD : le modèle exact du tireur charge et joue Shoot pendant la même phase qu’Acid Psychic joue PsiCast. Le tour se termine avec 179 PV.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/generated-mutant-sniper. Le fusil intégré au modèle utilise encore le point de départ générique du tir. Suite : comparer cette silhouette avec le modèle générique précédent et examiner les autres rôles de faction.

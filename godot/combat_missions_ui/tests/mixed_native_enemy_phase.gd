@@ -58,6 +58,8 @@ func run() -> void:
 		assert(generated_by_role.has_all(roles))
 		assert(generated_by_role.psi.get("visual_asset", "") == actors.psi, str(generated_by_role.psi))
 		print("GENERATED_FACTION_PSI ", args[4], " ", generated_by_role.psi.visual_asset)
+		if args[4] == "mutant":
+			assert(generated_by_role.sniper.get("visual_asset", "") == "enemy_mutant_16_gasmask_scavenger")
 	for cell: Vector2i in board.reachable_cells(origin, 6):
 		var distance := absi(cell.x - origin.x) + absi(cell.y - origin.y)
 		if distance < 2 or distance > 4 or not board.has_los(origin, cell, []):
@@ -83,6 +85,10 @@ func run() -> void:
 		assert(not id.is_empty() and board._actor_scenes.get("individual/" + id) != null)
 	if not defender_id.is_empty():
 		await verify_defend(scene, board, defender_id, output)
+	if generated:
+		scene._camera.position = board.cell_to_world(origin).lerp(board.cell_to_world(enemies[1].position), 0.5)
+		scene._camera.zoom = Vector2.ONE * scene._close_zoom()
+		scene._camera.force_update_scroll()
 	seed(1)
 	var turn: int = scene.turn_number
 	scene._end_player_turn()
@@ -104,7 +110,7 @@ func run() -> void:
 				observed[roles[index]] = expected
 				await RenderingServer.frame_post_draw
 				assert(root.get_texture().get_image().save_png(output.path_join(roles[index] + ".png")) == OK)
-	assert(scene.turn_number == turn + 1 and (observed.has("psi") if generated else observed.size() == roles.size()),
+	assert(scene.turn_number == turn + 1 and (observed.has_all(["psi", "sniper"]) if generated else observed.size() == roles.size()),
 		str(observed))
 	print("MIXED_NATIVE_PHASE_PASS ", observed, " HP=", scene.player_units[0].hp)
 	quit(0)
