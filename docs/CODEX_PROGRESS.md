@@ -6003,3 +6003,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - native_enemy_phase_profile.gd ajoute un témoin sans prépass des combattants. Quatre passes alternées sur Convoy Crossing, avec 14 modèles visibles, sortie Full HD, sous-vue native 5120 × 3584, Godot 4.6.3 Compatibility et RTX 5070 Ti. Les douze phases retrouvent les mêmes PV attendus.
 - Médiane des percentiles 95 par phase : 5,22 ms avec le prépass et 5,07 ms sans, soit environ 0,15 ms d’écart. Ce sont des temps de trame complets, pas une mesure GPU isolée.
 - Forward+ Vulkan sur Abandoned Safehouse : phase isolée réussie, six ennemis hors de vue masqués, silhouettes visibles lisibles sur la capture. Preuves : E:/CyberCity2085-3d-lab/outputs/native-fog-actor-profile. Les mesures sur des GPU moins rapides restent ouvertes. Suite : revenir aux modèles et aux actions du catalogue qui manquent de revue en situation.
+
+### DONE — Cuisinière d’Abandoned Safehouse
+
+- interior_furniture.py remplace les surfaces plates de la cuisinière par une porte de four, une poignée, des commandes et deux grilles de brûleurs. La géométrie ajoutée tient dans l’emprise relevée. Les relevés tactiques et les PNG source restent identiques.
+- Blender 4.5.17 a produit le GLB canonique utilisé par les variantes 01 et 06. Godot 4.6.3 a chargé la variante 01 en combat Full HD et confirmé la phase raider. La capture montre la façade et les grilles, avec une finition encore uniforme. Le test ciblé vérifie les pièces exportées sur les deux identifiants.
+- Fichiers : interior_furniture.py et test_interior_batch.py. Version précédente et preuves : E:/CyberCity2085-3d-lab/outputs/safehouse-stove. Suite : revoir les autres accessoires visibles à proximité, notamment les surfaces volumétriques du mobilier.

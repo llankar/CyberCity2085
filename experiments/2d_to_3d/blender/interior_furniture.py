@@ -491,10 +491,19 @@ def build_safehouse_fixture(group, kind, x, y, w, d, steel, enamel, rail):
             fitted("Toilet seat recess", -length*.1,0,.493,length*.24,breadth*.29,.016,steel)
             fitted("Toilet cistern", length*.31,0,.67,length*.127,breadth*.35,.22,enamel)
         else:
-            fitted("Stove cabinet", 0,0,.39,length*.46,breadth*.44,.39,steel)
+            fitted("Stove cabinet", 0,0,.39,length*.46,breadth*.41,.39,steel)
             fitted("Stove cooktop", 0,0,.811,length*.45,breadth*.42,.034,rail)
-            for side in (-1,1):
-                fitted("Stove burner", side*length*.22,0,.854,length*.13,breadth*.24,.021,steel)
+            front = breadth if vertical else -breadth
+            fitted("Stove oven door", 0,front*.419,.43,length*.37,breadth*.015,.24,rail)
+            fitted("Stove oven window", 0,front*.436,.43,length*.28,breadth*.008,.14,steel)
+            fitted("Stove oven handle", 0,front*.452,.625,length*.29,breadth*.018,.027,enamel)
+            fitted("Stove control rail", 0,front*.425,.735,length*.40,breadth*.014,.045,rail)
+            for knob in (-.28,-.09,.09,.28):
+                fitted("Stove control knob", knob*length,front*.451,.735,.039,breadth*.017,.028,enamel)
+            for along in (-.22,.22):
+                fitted("Stove burner", along*length,0,.854,length*.15,breadth*.26,.021,steel)
+                for bar in (-.10,0,.10):
+                    fitted("Stove burner grate", (along+bar)*length,0,.879,.018,breadth*.25,.014,rail)
         return
     if kind == "toilet_stalls":
         for offset in (-.26,.26):
