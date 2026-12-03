@@ -7050,3 +7050,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - La pose de tir adapte les deux bras et la mise en joue est recalée dans le repère du poignet réellement importé par Godot. Le garde-main est atteint à 0,024 unité près pour les deux modèles. Le canon s’écarte de moins d’un degré de l’orientation tactique à 0,22 s et les deux tests d’axe vers la cible passent.
 - Convoy Crossing passe les captures de pose et trois phases ennemies avec les effets issus des canons. Les candidats sont promus. Les squelettes et clips hors tir sont conservés. Comparatif, journaux et empreintes sous E:/CyberCity2085-3d-lab/outputs/human-faction-snipers/support-hand/calibrated.
 - TODO : reporter le lot dans le portable final et poursuivre les autres familles. Aucun test de campagne.
+
+### DONE — Modèles de combat choisis par rôle pour les recrues humaines
+
+- `godot_bridge.py` fournit un identifiant 3D explicite pour les recrues samouraïs, snipers et PSI. La sélection est déterministe par nom, réserve les modèles des agents nommés et évite les doublons dans une escouade tant que le rôle dispose de modèles libres. Le choix reste indépendant de l’ordre de sélection. Une autre composition peut résoudre une collision différemment. Aucun changement de sauvegarde.
+- 27 tests et 13 sous-tests du pont Godot passent. Un handoff produit par `build_godot_combat_payload` avec trois snipers et deux PSI charge cinq GLB exacts sur Convoy Crossing. La sélection native et quatre captures passent. Preuves sur E:/CyberCity2085-3d-lab/outputs/recruit-role-native.
+- TODO : poursuivre la diversité des robots recrutés et intégrer en fin de chantier au portable. Aucun test de campagne.

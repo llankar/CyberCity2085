@@ -17,6 +17,7 @@ from game.combat.godot_bridge import (
     _asset_payload,
     _installed_3d_map,
     _map_payload,
+    _squad_payload,
     build_godot_combat_command,
     build_godot_combat_payload,
     find_godot_executable,
@@ -41,6 +42,25 @@ def test_named_squad_uses_distinct_staged_tactical_appearances():
         assert _agent_payload(Character(name, role=role))["visual_asset"] == expected
         assert (Path("assets/units") / f"{expected}.png").is_file()
     assert "visual_asset" not in _agent_payload(Character("Rook", role="medic"))
+
+
+def test_recruited_squad_reserves_story_appearances_and_uses_role_models():
+    agents = [
+        Character("Longshot", role="sniper"),
+        Character("Vanta", role="sniper"),
+        Character("Iris", role="sniper"),
+        Character("Oracle", role="psi"),
+        Character("Wisp", role="psi"),
+    ]
+    squad = _squad_payload(agents, {})
+    models = {unit["name"]: unit["visual_asset"] for unit in squad}
+    assert [unit["name"] for unit in squad] == [agent.name for agent in agents]
+    assert models["Longshot"] == "agent_diverse_04_trench_sniper"
+    assert models["Oracle"] == "agent_psi"
+    assert len(set(models.values())) == len(agents)
+    assert models["Vanta"] in {"agent_diverse_11_rail_sniper", "agent_diverse_02_longcoat_gunner", "agent_diverse_23_dreadlock_rifle"}
+    assert models["Wisp"] in {"agent_diverse_05_psi_doctor", "agent_diverse_08_holo_hacker", "agent_diverse_12_violet_fixer", "agent_diverse_24_hooded_psion"}
+    assert {unit["name"]: unit["visual_asset"] for unit in _squad_payload(reversed(agents), {})} == models
 
 
 def test_k9_campaign_model_survives_purchase_and_rename():

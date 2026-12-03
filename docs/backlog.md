@@ -1275,3 +1275,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] Concilier la prise à deux mains avec l’alignement du canon des snipers humains.
 
 - [x] Vérifier et intégrer la prise à deux mains alignée des snipers Corp 37 et Corp Samurai.
+
+- [x] Choisir des GLB distincts par rôle pour les recrues humaines et vérifier le handoff dans Godot.

@@ -15,6 +15,7 @@ import re
 import string
 import sys
 from dataclasses import dataclass, field
+from hashlib import blake2s
 from pathlib import Path
 from typing import Any
 
@@ -179,6 +180,21 @@ _NAMED_TACTICAL_APPEARANCES = {
     ("oracle", "psi"): "agent_psi",
     ("null", "psi"): "agent_diverse_24_hooded_psion",
 }
+_ROLE_TACTICAL_APPEARANCES = {
+    "samurai": (
+        "agent_diverse_01_neon_blade", "agent_diverse_10_ronin_duelist",
+        "agent_diverse_14_armored_vanguard", "agent_diverse_21_twin_blade_adept",
+        "agent_diverse_25_redline_runner",
+    ),
+    "sniper": (
+        "agent_diverse_04_trench_sniper", "agent_diverse_11_rail_sniper",
+        "agent_diverse_02_longcoat_gunner", "agent_diverse_23_dreadlock_rifle",
+    ),
+    "psi": (
+        "agent_diverse_05_psi_doctor", "agent_diverse_08_holo_hacker",
+        "agent_diverse_12_violet_fixer", "agent_diverse_24_hooded_psion",
+    ),
+}
 
 
 def _agent_payload(character, deployment_bonuses: dict[str, int] | None = None) -> dict[str, Any]:
@@ -244,6 +260,23 @@ def _agent_payload(character, deployment_bonuses: dict[str, int] | None = None) 
         "cyberware": list(getattr(character, "installed_cyberware", [])),
         "size_scale":  3.5 if is_robot else (1.15 if str(character.role).lower() in {"power_armor", "heavy_armor"} else 1.0),
     }
+
+
+def _squad_payload(characters, deployment_bonuses: dict[str, int]) -> list[dict[str, Any]]:
+    squad = [_agent_payload(character, deployment_bonuses) for character in characters]
+    reserved = {unit["visual_asset"] for unit in squad if "visual_asset" in unit}
+    for unit in sorted(squad, key=lambda member: member["name"].casefold()):
+        role = unit["role"].strip().casefold()
+        appearances = _ROLE_TACTICAL_APPEARANCES.get(role)
+        if "visual_asset" in unit or not appearances:
+            continue
+        name = unit["name"].strip().casefold()
+        offset = int.from_bytes(blake2s(name.encode("utf-8"), digest_size=4).digest(), "big") % len(appearances)
+        candidates = appearances[offset:] + appearances[:offset]
+        appearance = next((candidate for candidate in candidates if candidate not in reserved), candidates[0])
+        unit["visual_asset"] = appearance
+        reserved.add(appearance)
+    return squad
 
 
 def _asset_payload(asset, deployment_bonuses: dict[str, int]) -> dict[str, Any]:
@@ -404,7 +437,7 @@ def build_godot_combat_payload(
         },
         "mission": _mission_payload(mission),
         "map": map_payload,
-        "squad": [_agent_payload(character, deployment_bonuses) for character in deployment.agents],
+        "squad": _squad_payload(deployment.agents, deployment_bonuses),
         "support_assets": [_asset_payload(asset, deployment_bonuses) for asset in deployment.assets],
         "combat_ui": {
             "grid_size": 32,
