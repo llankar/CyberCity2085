@@ -11,7 +11,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers", "--corporate-psi", "--armored-snipers"])
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers", "--corporate-psi", "--armored-snipers", "--novatek"])
 		or (args.size() == 4 and args[2] == "--factory-dense" and args[3].is_valid_identifier()),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args
@@ -21,8 +21,9 @@ func run() -> void:
 	var dense := "--factory-dense" in args
 	var cover_choice := "--cover-choice" in args
 	var armored_snipers := "--armored-snipers" in args
+	var novatek := "--novatek" in args
 	var factory := "--factory" in args or "--factory-squad" in args or dense or armored_snipers
-	var full_squad := "--squad" in args or "--factory-squad" in args or "--longshot" in args or "--first-aid" in args or dense or cover_choice
+	var full_squad := "--squad" in args or "--factory-squad" in args or "--longshot" in args or "--first-aid" in args or dense or cover_choice or novatek
 	var squad: Array[Dictionary] = []
 	if full_squad:
 		squad = [
@@ -104,9 +105,13 @@ func run() -> void:
 		"heavy": "enemy_giant_robot_03_missile_artillery",
 		"sniper": "enemy_giant_robot_05_railgun_sniper",
 	}
+	if novatek:
+		actors = {}
+		for role: String in ["grunt", "heavy", "sniper", "elite", "psi", "commander"]:
+			actors[role] = "enemy_novatek_hybrid_" + role
 	var roles := actors.keys()
 	var enemy_count := specialist_themes.size() if specialists else 9 if dense else roles.size()
-	var max_distance := 9 if dense else 4
+	var max_distance := 9 if dense or novatek else 4
 	for cell: Vector2i in board.reachable_cells(origin, max_distance + 2):
 		var distance := absi(cell.x - origin.x) + absi(cell.y - origin.y)
 		if distance < 2 or distance > max_distance or cell in occupied or not board.has_los(origin, cell, []):
@@ -116,7 +121,7 @@ func run() -> void:
 		if specialists:
 			unit.merge({"position": cell, "enemy_subtype": specialist_role, "enemy_theme": specialist_themes[enemies.size()], "visual_asset": ""}, true)
 		else:
-			unit.merge({"position": cell, "enemy_subtype": role, "enemy_theme": "", "visual_asset": actors[role]}, true)
+			unit.merge({"position": cell, "enemy_subtype": role, "enemy_theme": "novatek_hybrid" if novatek else "", "visual_asset": actors[role]}, true)
 		enemies.append(unit)
 		if enemies.size() == enemy_count:
 			break

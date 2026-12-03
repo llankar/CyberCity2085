@@ -6184,3 +6184,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les 233 identifiants des atlas d’origine et 11 ajouts sont sélectionnés individuellement, plus quatre exports génériques. Godot a instancié 244 sur 244 modèles exacts, dont 224 animés et 20 épaves statiques. Le routeur a vérifié 287 actions d’agents et soutiens, 750 actions d’ennemis et 60 contrats de véhicules. Deux tests Python passent.
 - Lacune confirmée : Novatek Hybrid existe dans les thèmes pris en charge, hors atlas d’origine. Un combat isolé avec ce thème emploie les silhouettes génériques pour Grunt, Heavy, Sniper et Elite. Il reste à créer et intégrer ces variantes ainsi que les autres rôles que le générateur peut choisir pour ce thème.
 - Fichiers : portable_actor_catalogue_regression.gd, portable_catalogue_check.gd et test_actor_catalogue_textures.py. Crosswalk et journaux sur E:/CyberCity2085-3d-lab/outputs/current-catalogue-audit. L’import natif et la sélection des clips ne constituent pas une revue artistique.
+
+### DONE — Novatek Hybrid en 3D native
+
+- Six variantes couvrent Grunt, Heavy, Sniper, Elite, PSI et Commander. build_novatek_hybrids.py adapte des maillages Starvers, mutants et raiders avec un traitement de texture Novatek. Les rigs et clips sources sont conservés. Le générateur transmet l’identifiant exact, sans changement de statistiques ni de placement.
+- Godot 4.6.3 Compatibility, Full HD : six modèles exacts dans un handoff Novatek à risque 8 sur Command Deck, 30 choix de clips vérifiés, et trois phases ennemies sur Convoy Crossing avec cinq alliés et six hybrides. Les régressions d’art Mutant, Starver et Raider et deux tests Python passent.
+- Fichiers : build_novatek_hybrids.py, finish_playable_heavy_armor.py, portable_catalogue.py, encounter_generator.gd, portable_actor_catalogue_regression.gd et native_enemy_phase_pacing.gd. GLB et index local sur E:. Preuves sur E:/CyberCity2085-3d-lab/outputs/novatek-hybrids.
+- TODO : revue de lisibilité rapprochée du lot et portraits Novatek. Les portraits et la présentation de repli 2D utilisent les illustrations génériques existantes.

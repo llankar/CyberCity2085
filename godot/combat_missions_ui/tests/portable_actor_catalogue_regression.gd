@@ -28,7 +28,7 @@ const SUPPORT_ACTION_CLIPS := {
 		"cover": ["CoverStudyRotor"], "hit": ["Hit"], "death": ["Death"],
 	},
 }
-const PSI_ENEMY_MODELS := ["enemy_psi", "enemy_mutant_03_acid_psychic", "enemy_raider_10_dust_preacher"]
+const PSI_ENEMY_MODELS := ["enemy_psi", "enemy_mutant_03_acid_psychic", "enemy_raider_10_dust_preacher", "enemy_novatek_hybrid_psi"]
 const THRUSTER_AIRFRAMES := [
 	"vehicle_aerial_military_06_railgun_strike_craft",
 	"vehicle_aerial_military_08_heavy_bomber_skimmer",

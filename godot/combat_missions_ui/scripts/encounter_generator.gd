@@ -632,6 +632,8 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 		}
 		if theme == "mutant_animal":
 			u["visual_asset"] = animal_art[(i + animal_offset) % animal_art.size()]
+		elif theme == "novatek_hybrid":
+			u["visual_asset"] = "enemy_novatek_hybrid_" + sub
 		elif category == "mutant" and mutant_art.has(sub) and not giant and not contract_id.is_empty():
 			var variants: Array = mutant_art[sub]
 			var index: int = mutant_art_indices.get(sub, posmod(mixed_contract_hash, variants.size()))

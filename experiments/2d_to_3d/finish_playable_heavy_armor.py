@@ -38,6 +38,13 @@ def finish(source, output, profile="heavy"):
         tint = [.79, 1.16, 1.41] if profile == "corp-rail" else [1.32, .78, 1.17]
         graded = np.clip(rgb * tint, 0, 1)
         pbr["metallicFactor"] = .40
+    elif profile == "novatek":
+        # Cool implants and oxidized armor surround warmer exposed tissue.
+        neutral = rgb.max(axis=2) - rgb.min(axis=2)
+        mask = np.clip((.27 - neutral) * 5, 0, 1)
+        mask *= np.clip((rgb.mean(axis=2) - .11) * 4, 0, 1)
+        graded = np.clip(rgb * [.78, 1.28, 1.24] + [.005, .042, .046], 0, 1)
+        pbr["metallicFactor"] = .29
     elif profile == "buggy":
         mask = np.clip((np.minimum(red, green) - blue - .025) * 9, 0, 1)
         mask *= np.clip((green - .68 * red) * 9, 0, 1)
@@ -84,6 +91,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--profile", choices=("heavy", "standard", "infiltrator", "buggy", "trench-sniper", "rook", "cyber-doc", "corp-rail", "samurai-rail"), default="heavy")
+    parser.add_argument("--profile", choices=("heavy", "standard", "infiltrator", "buggy", "trench-sniper", "rook", "cyber-doc", "corp-rail", "samurai-rail", "novatek"), default="heavy")
     args = parser.parse_args()
     finish(args.source, args.output, args.profile)
