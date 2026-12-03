@@ -6960,3 +6960,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le scénario Civic Center place un ennemi sur la case libre (3, 3) derrière `Occludable_west_outside_building` selon le rayon de la caméra. Le groupe de façade est présent avant ciblage, disparaît pendant le ciblage et revient après désélection.
 - `ground_vehicle_art_regression.gd` vérifie la séquence avec la géométrie native du portable 652b9380. La planche `native-facade-comparison.jpg` montre le corps révélé au même cadrage. Captures et journal `native-facade.log` dans E:/CyberCity2085-3d-lab/outputs/faction-vehicles-civic-center. La visibilité locale est préparée par le scénario. Aucun test de campagne.
 - TODO : intégrer le rendu à la livraison finale et poursuivre les corrections artistiques des modèles et cartes.
+
+### IN_PROGRESS — Cartes PBR par zone pour trois véhicules terrestres
+
+- `finish_ground_vehicle_surfaces.py` a produit trois variantes en staging. Elles conservent les UV, l’albédo et les animations. Les cartes de rugosité et de métallisation sont dérivées des couleurs de la peinture existante et intégrées aux GLB.
+- Godot charge les deux canaux sur l’APC, le char et le transporteur dans les trois rencontres Civic Center. Les captures et `run.log` sont dans E:/CyberCity2085-3d-lab/outputs/faction-vehicle-pbr. Le comparatif au même angle montre un effet discret sur les reflets. La définition des détails peints reste similaire.
+- TODO : poursuivre le traitement de l’albédo à partir des illustrations ou revoir les zones de peinture manuellement avant promotion. Le catalogue livré conserve ses GLB actuels. Aucun test de campagne.

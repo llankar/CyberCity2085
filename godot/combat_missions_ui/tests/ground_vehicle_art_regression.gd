@@ -99,6 +99,11 @@ func verify_native_faction_vehicles(catalogue: String, output: String) -> bool:
 		root.add_child(combat)
 		await process_frame
 		var field = combat._battlefield
+		var staged_actors := OS.get_environment("CYBERCITY_TEST_ACTOR_ROOT")
+		if not staged_actors.is_empty():
+			field.sync_environment_actors({}, "")
+			field._actor_root = staged_actors
+			field._actor_scenes.clear()
 		field.sync_environment_actors(combat._unit_tokens, "p0")
 		var index: int = combat.vehicle_units.find_custom(
 			func(vehicle): return vehicle.get("vehicle_key") == "vehicle_enemy_" + faction)
@@ -112,6 +117,19 @@ func verify_native_faction_vehicles(catalogue: String, output: String) -> bool:
 				faction, field.has_environment_model(), index,
 				actor.get_meta("catalogue_model_key") if is_instance_valid(actor) else "", combat.vehicle_units])
 			return false
+		if not staged_actors.is_empty():
+			var textured := actor.find_children("*", "MeshInstance3D", true, false).any(
+				func(mesh: MeshInstance3D) -> bool:
+					if mesh.mesh == null:
+						return false
+					for surface in mesh.mesh.get_surface_count():
+						var material := mesh.get_active_material(surface) as BaseMaterial3D
+						if material != null and material.roughness_texture != null and material.metallic_texture != null:
+							return true
+					return false)
+			if not textured:
+				push_error("Missing native surface texture for " + faction)
+				return false
 		var cell: Vector2i = combat.vehicle_units[index].position
 		var visible_cells := {}
 		for x in range(maxi(0, cell.x - 4), mini(field.GRID_COLS, cell.x + 5)):

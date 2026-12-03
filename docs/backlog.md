@@ -1243,3 +1243,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Protéger la cible ennemie visible de la découpe visuelle du premier plan lors du ciblage.
 
 - [x] Capturer l’occultation et la réapparition d’une façade native pendant le ciblage sur Civic Center.
+
+- [ ] Affiner l’albédo des trois véhicules terrestres après essai des cartes PBR en staging.
