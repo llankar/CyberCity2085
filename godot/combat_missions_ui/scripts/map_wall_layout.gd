@@ -3,6 +3,7 @@ extends RefCounted
 
 const _BATTLEFIELD := preload("res://scripts/battlefield.gd")
 const VEHICLE_SPAWN_CLEARANCE_LIMIT := 5
+const DECORATIVE_VEHICLE_CLEARANCE_LIMIT := 10
 
 static func _has_vehicle_spawn_clearance(center: Vector2i, occupied: Array[Vector2i], board) -> bool:
 	for y in range(center.y - 1, center.y + 2):
@@ -159,9 +160,10 @@ static func place_decorative_vehicles(vehicles: Array[Dictionary], players: Arra
 	for vehicle: Dictionary in vehicles:
 		var desired: Vector2i = vehicle["position"]
 		var cell: Vector2i = board.nearest_open_cell(desired, occupied)
-		var best_distance := VEHICLE_SPAWN_CLEARANCE_LIMIT + 1
-		for y in range(desired.y - VEHICLE_SPAWN_CLEARANCE_LIMIT, desired.y + VEHICLE_SPAWN_CLEARANCE_LIMIT + 1):
-			for x in range(desired.x - VEHICLE_SPAWN_CLEARANCE_LIMIT, desired.x + VEHICLE_SPAWN_CLEARANCE_LIMIT + 1):
+		var limit := DECORATIVE_VEHICLE_CLEARANCE_LIMIT
+		var best_distance := limit + 1
+		for y in range(maxi(0, desired.y - limit), mini(board.GRID_ROWS, desired.y + limit + 1)):
+			for x in range(maxi(0, desired.x - limit), mini(board.GRID_COLS, desired.x + limit + 1)):
 				var candidate := Vector2i(x, y)
 				var distance := absi(x - desired.x) + absi(y - desired.y)
 				if distance < best_distance and _has_vehicle_spawn_clearance(candidate, occupied, board):
