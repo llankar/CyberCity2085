@@ -6315,3 +6315,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les cinq tronçons de garde-corps du GLB actif culminent à 0,38 unité. Ils donnent maintenant le malus de couvert bas sans opacifier la ligne de vue. Les cellules bloquantes, épaves, camions et modèles 3D ont été conservés.
 - Godot 4.6.3 Full HD : le contournement coûte 1 PA et augmente la probabilité de 35 à 50 %. Le fusil rate depuis la position couverte puis touche pour 7 dégâts avec le même tirage. Garde et suppression passent. Trois phases denses avec cinq alliés et neuf ennemis passent également, avec un p95 de 6,75 à 6,90 ms.
 - 18 tests ciblés de géométrie réussis, deux audits de catalogue hors sélection. Fichiers : relevé et compilation Convoy Crossing, test_map_geometry.py. Preuves sur E:/CyberCity2085-3d-lab/outputs/convoy-roadside-cover. TODO : revoir les environnements industriels et le rendu des unités encore ouverts.
+
+### DONE — Animations de garde K-9 et Titan
+
+- K-9 oriente sa tourelle en garde et Titan rentre le haut du corps. Les jambes gardent leur pose d’appui. Les deux exports actifs reçoivent CoverStudy. Les maillages, textures, rigs et six clips d’origine sont identiques au niveau des données.
+- Godot 4.6.3 : les douze sélections d’actions passent pour les deux modèles. Sur Convoy Crossing, chaque robot dépense 1 PA pour +3 DEF, joue Hit à l’impact, reprend CoverStudy puis revient à Idle lorsqu’on relâche la garde. Les phases ennemies isolées passent aussi. Le test attend la reprise selon la durée du clip Hit et reconnaît les effets PSI actuels.
+- Fichiers : append_armor_cover.py, mixed_native_enemy_phase.gd et portable_actor_catalogue_regression.gd. Comparaison et sauvegardes des GLB sur E:/CyberCity2085-3d-lab/outputs/k9-titan-guard. TODO : reprendre les autres animations applicables et le package final.

@@ -1083,3 +1083,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-CIVIC-FAMILY-FOLIAGE Étendre la finition à Riot Square et aux trois identifiants Civic Plaza.
 
 - [x] 3D-RIOT-SQUARE-FURNITURE Projeter les assises et texturer les socles de barricade.
+
+- [x] 3D-K9-TITAN-GUARD Ajouter une garde native aux deux robots de combat et vérifier la reprise après impact.

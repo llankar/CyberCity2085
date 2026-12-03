@@ -11,7 +11,10 @@ from glb_document import COMPONENTS, Glb
 from gltf_pose import sample
 
 
-def append_cover(actor, source_clip="Shoot"):
+ARMOR_GUARD_JOINTS = {"chest", "head", "upper_arm.L", "forearm.L", "upper_arm.R", "forearm.R"}
+
+
+def append_cover(actor, source_clip="Shoot", *, guard_rotations=ARMOR_GUARD_JOINTS):
     if any(clip["name"] == "CoverStudy" for clip in actor.doc["animations"]):
         raise ValueError("CoverStudy already exists")
     idle = pose(actor, "Idle")
@@ -22,7 +25,6 @@ def append_cover(actor, source_clip="Shoot"):
             values = np.asarray(samples(actor, sampler["output"])).reshape(-1, 4)
             ready[target["node"]] = sample(times, values, min(0.35, times[-1]), quaternion=True)
     # Keep the feet and the integrated weapon on their fitted rig.
-    guard_rotations = {"chest", "head", "upper_arm.L", "forearm.L", "upper_arm.R", "forearm.R"}
     time = actor.add_floats([0.0, 0.26], 2)
     actor.doc["accessors"][time].update(min=[0.0], max=[0.26])
     cover = {"name": "CoverStudy", "channels": [], "samplers": []}
@@ -61,16 +63,25 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("actors", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--robots", action="store_true", help="Generate the two robot guard clips")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--robots", action="store_true", help="Generate the original robot guard clips")
+    group.add_argument("--robot-variants", action="store_true", help="Generate K-9 and Titan guard clips")
     args = parser.parse_args()
     if args.output.resolve().drive.upper() != "E:":
         parser.error("Write candidate models on E:")
     args.output.mkdir(parents=True, exist_ok=True)
-    names = ("robot_combat.glb", "robot_support.glb") if args.robots else ("power_armor.glb", "power_armor_heavy.glb")
+    if args.robot_variants:
+        names = ("robot_k9_breacher.glb", "robot_titan_combat.glb")
+    elif args.robots:
+        names = ("robot_combat.glb", "robot_support.glb")
+    else:
+        names = ("power_armor.glb", "power_armor_heavy.glb")
     for name in names:
         actor = Glb(args.actors / name)
         if name == "robot_support.glb":
             append_drone_cover(actor)
+        elif name == "robot_k9_breacher.glb":
+            append_cover(actor, "Melee", guard_rotations={"Turret"})
         else:
-            append_cover(actor, "Melee" if name == "robot_combat.glb" else "Shoot")
+            append_cover(actor, "Melee" if name.startswith("robot_") else "Shoot")
         actor.save(args.output / name)

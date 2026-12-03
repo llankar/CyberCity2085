@@ -31,6 +31,11 @@ func run() -> void:
 			"risk_level": 7, "starting_enemy_count": 6}, true)
 	root.size = Vector2i(1920, 1080)
 	var map_id := args[6] if args.size() == 7 else "wasteland_outdoor_11_convoy_crossing"
+	var robot_names := {"robot_k9_breacher": "K-9 Breacher", "robot_titan_combat": "Titan Combat Robot"}
+	var robot_actions := {
+		"robot_k9_breacher": ["Move", "Defend", "Shock Burst", "Grenade", "Missile Salvo"],
+		"robot_titan_combat": ["Move", "Defend", "Rail Shot", "Fire Spray", "Missile Salvo"],
+	}
 	var handoff := output.path_join("handoff.json")
 	var file := FileAccess.open(handoff, FileAccess.WRITE)
 	file.store_string(JSON.stringify({
@@ -40,7 +45,10 @@ func run() -> void:
 		"map": {"path": "assets/maps/%s.png" % map_id, "environment": "wasteland",
 			"model_3d": catalogue.path_join("maps_3d/%s.glb" % map_id)},
 		"mission": mission,
-		"squad": [{"name": "Rook", "role": "samurai", "hp": 200, "max_hp": 200, "visual_asset": defender_id}],
+		"squad": [{"name": robot_names.get(defender_id, "Rook"),
+			"role": "robot" if defender_id.begins_with("robot_") else "samurai",
+			"available_actions": robot_actions.get(defender_id, []),
+			"hp": 200, "max_hp": 200, "visual_asset": defender_id}],
 	}))
 	file.close()
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
@@ -143,7 +151,8 @@ func run() -> void:
 					assert(fire_effects.any(func(effect: Dictionary): return muzzle.distance_to(effect.from) < 0.5),
 						"%s fire must start at its animated muzzle" % roles[index])
 				if roles[index] == "psi":
-					var origins: Array = scene._visual_fx.effects.filter(func(effect: Dictionary): return effect.kind == "psi")
+					var origins: Array = scene._visual_fx.effects.filter(
+						func(effect: Dictionary): return effect.kind in ["psi_strike", "psi_fizzle"])
 					assert(not origins.is_empty())
 					var model: Node3D = board._actor_models["e%d" % index].model
 					var bounds: AABB = model.get_meta("actor_bounds")
@@ -169,6 +178,11 @@ func verify_defend(scene, board, id: String, output: String) -> void:
 	assert(board._actor_scenes.get("individual/" + id) != null)
 	var unit: Dictionary = scene.player_units[0]
 	var animation: AnimationPlayer = board._actor_models.p0.model.get_meta("animation_player")
+	if id.begins_with("robot_"):
+		scene._camera.zoom = Vector2.ONE * scene._close_zoom()
+		scene._camera.force_update_scroll()
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(output.path_join("defend-idle.png")) == OK)
 	var ap := int(unit.ap)
 	var defense := int(unit.defense)
 	scene._execute_action("Defend")
@@ -187,7 +201,9 @@ func verify_defend(scene, board, id: String, output: String) -> void:
 	scene._enemy_attack(0, 0, "heavy")
 	await create_timer(0.30).timeout
 	assert(int(unit.hp) < hp and animation.assigned_animation == "Hit")
-	await create_timer(0.55).timeout
+	var deadline := Time.get_ticks_msec() + int(animation.get_animation("Hit").length * 1000.0) + 500
+	while animation.assigned_animation != "CoverStudy" and Time.get_ticks_msec() < deadline:
+		await process_frame
 	assert(animation.assigned_animation == "CoverStudy" and 0 in scene.defend_indices)
 	await RenderingServer.frame_post_draw
 	assert(root.get_texture().get_image().save_png(output.path_join("defend-resumed.png")) == OK)
