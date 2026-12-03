@@ -21,6 +21,7 @@ const SUPPORT_ACTION_CLIPS := {
 		"cover": ["CoverStudyRotor"], "hit": ["Hit"], "death": ["Death"],
 	},
 }
+const PSI_ENEMY_MODELS := ["enemy_psi", "enemy_mutant_03_acid_psychic", "enemy_raider_10_dust_preacher"]
 
 func _initialize() -> void:
 	run.call_deferred()
@@ -49,6 +50,8 @@ func run() -> void:
 	var missing_animations := 0
 	var unlit_meshes := 0
 	var actions_checked := 0
+	var enemy_actions_checked := 0
+	var enemies_checked := 0
 	for key: String in index:
 		# An empty fallback kind makes each ID prove its exact portable selection.
 		var actor: Node3D = field._instantiate_actor_model("", key)
@@ -67,12 +70,18 @@ func run() -> void:
 					missing_animations += 1
 					push_error("Missing native death clip on combatant: " + key)
 				var expected: Dictionary = AGENT_ACTION_CLIPS if key.begins_with("agent_") else SUPPORT_ACTION_CLIPS.get(key, {})
+				var enemy_model := key.begins_with("enemy_")
+				if enemy_model:
+					expected = enemy_action_clips(key)
+					enemies_checked += 1
 				for action: String in expected:
 					player.stop()
 					field._update_actor_clip(actor, action, true)
 					if not player.is_playing() or player.assigned_animation not in expected[action]:
 						missing_animations += 1
 						push_error("Native action %s fell back on %s: %s" % [action, key, player.assigned_animation])
+					elif enemy_model:
+						enemy_actions_checked += 1
 					else:
 						actions_checked += 1
 			elif not (key.begins_with("vehicle_aerial_") and key.ends_with("_crashed")):
@@ -87,5 +96,18 @@ func run() -> void:
 	print("PORTABLE_ACTORS ", loaded, "/", index.size(), " with animation: ", animated,
 		"; meshes missing actor lighting layer: ", unlit_meshes)
 	print("PORTABLE_AGENT_AND_SUPPORT_ACTIONS ", actions_checked)
+	print("PORTABLE_ENEMY_ACTIONS ", enemy_actions_checked, " across ", enemies_checked, " models")
 	field.free()
 	quit(0 if loaded == index.size() and missing_animations == 0 and unlit_meshes == 0 else 1)
+
+
+func enemy_action_clips(key: String) -> Dictionary:
+	var clips := {"idle": ["Idle"], "hit": ["Hit"], "death": ["Death"]}
+	clips["move"] = ["Wheel_Roll"] if key == "enemy_raider_05_bike_scout" else ["Walk"]
+	if key.begins_with("enemy_starver_") or key.begins_with("enemy_mutant_animal_"):
+		clips["melee"] = ["Melee"]
+	elif key in PSI_ENEMY_MODELS:
+		clips["psi"] = ["PsiCast"]
+	else:
+		clips["fire"] = ["Shoot"]
+	return clips

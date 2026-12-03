@@ -2856,3 +2856,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-DOCKSIDE-BARGE-FINISH — Patine des timoneries et des cales, séparation des cargaisons décoratives.
 - [x] GODOT-NATIVE-DEPTH-FOG — Le masque 3D utilise les coordonnées de surface, avec quatre rotations vérifiées sous Compatibility.
 - [x] GODOT-NATIVE-FOG-RENDERERS — Contrôle des quatre rotations et profil différentiel du viewport sur OpenGL Compatibility et Forward+ Vulkan.
+- [x] GODOT-ENEMY-CLIP-DISPATCH — 142 identifiants ennemis vérifiés par le lecteur natif pour cinq actions de rôle chacun.

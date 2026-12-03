@@ -5697,3 +5697,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le scénario Warehouse Floor compare le masque 2D et le masque de profondeur en ordre ABBA, avec six unités et quatre fenêtres de 120 trames au repos. Godot 4.6.3, RTX 5070 Ti, Full HD, viewport 3D 5 120 × 3 584.
 - Compatibility : médiane GPU du viewport de 3,29–3,38 ms en mode 2D et 2,06–2,07 ms en mode profondeur dans ces captures. Forward+ Vulkan : 1,77–1,78 ms en 2D et 2,15 ms en profondeur, soit environ 0,38 ms de surcoût GPU dans ce cas. Ces mesures concernent une scène au repos et ne démontrent pas un gain généralisé.
 - Les sondes, la sélection, la rotation et le déplacement passent dans les deux moteurs. Le moteur par défaut reste Compatibility. Captures et journaux : E:/CyberCity2085-3d-lab/outputs/native-fog-renderers.
+
+### DONE — Sélection des clips des 142 modèles ennemis
+
+- Le contrôle du catalogue demande cinq gestes par modèle ennemi : attente, déplacement, impact, mort et attaque correspondante. Les Starvers et animaux utilisent Melee, les trois modèles PSI utilisent PsiCast, le Bike Scout avance avec Wheel_Roll et les autres attaquants utilisent Shoot.
+- Godot 4.6.3 headless : 233/233 identifiants exacts chargés, 213 animés, 270 actions alliées et 710 actions ennemies sélectionnées sans repli. Ceci vérifie le choix du clip, pas sa qualité artistique ni la correspondance de chaque pose avec les effets.
+- Convoy Crossing, Compatibility, Full HD : Bike Scout, Crawler et Explosive Thrower passent leurs scénarios natifs. Les tirs du Crawler et du Thrower manquent la cible dans ce lot. La capture du lancer montre le projectile séparé mais il reste petit au zoom de départ. Preuves : E:/CyberCity2085-3d-lab/outputs/enemy-catalogue-action-dispatch. Suite : échantillonner une attaque de mêlée ennemie en combat réel.
