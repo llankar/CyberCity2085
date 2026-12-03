@@ -190,5 +190,13 @@
   "maps_3d/cybercity_street_15_billboard_avenue.glb": {
     "source": "941a4fa716bc633782a5bb2561f93dda2560ff3222ae071680c161c00583beaf",
     "optimized": "1e6e31f324bd1e1a89fd1c714d46e4c43d5977b9552595969467d712ee739590"
+  },
+  "maps_3d/city_exterior_billboard_avenue.glb": {
+    "source": "6f4c7d6417332595b4a7b095de5fd94e9becfc3c5c176b97368ce0be879bbea1",
+    "optimized": "96e75ffc3a14ad54794b87f22d506a30f7da162dc07d5d84a069f13668f55fa1"
+  },
+  "maps_3d/cybercity_street_05_civic_plaza.glb": {
+    "source": "b2a8678b570cd45f1f97db8f3170cfeebd4bd9ebe3324dcb4dc0e3c3fd5a2b52",
+    "optimized": "369ced37ab280a29c080019997b9338f774d0fa06da2158593e2e6ae3751f3ac"
   }
 }
