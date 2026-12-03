@@ -95,9 +95,44 @@ func run() -> void:
 	if OS.has_environment("CYBERCITY_TEST_CUTAWAY_SWEEP"):
 		write_cutaway_sweep(field, output)
 	if "--depth-fog" in args:
+		await measure_native_fog(field)
 		await check_native_depth_fog(field)
 	print("NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS")
 	quit()
+
+
+func measure_native_fog(field) -> void:
+	var viewport: SubViewport = field._environment_view
+	var rid := viewport.get_viewport_rid()
+	var overlay := viewport.get_camera_3d().get_node("NativeFogOverlay") as MeshInstance3D
+	var fog: ImageTexture = field._native_fog
+	RenderingServer.viewport_set_measure_render_time(rid, true)
+	for native_fog: bool in [false, true, true, false]:
+		overlay.visible = native_fog
+		field._native_fog = fog if native_fog else null
+		field.queue_redraw()
+		for warmup in range(24):
+			await RenderingServer.frame_post_draw
+		var gpu: Array[float] = []
+		var frames: Array[float] = []
+		var previous := Time.get_ticks_usec()
+		for frame in range(120):
+			await RenderingServer.frame_post_draw
+			var now := Time.get_ticks_usec()
+			frames.append((now - previous) / 1000.0)
+			previous = now
+			var elapsed := RenderingServer.viewport_get_measured_render_time_gpu(rid)
+			if elapsed > 0.0:
+				gpu.append(elapsed)
+		gpu.sort()
+		frames.sort()
+		print("NATIVE_FOG_COST enabled=", native_fog, " viewport=", viewport.size,
+			" median_frame_ms=", frames[60], " p95_frame_ms=", frames[113],
+			" median_viewport_gpu_ms=", gpu[gpu.size() >> 1] if not gpu.is_empty() else "unavailable")
+	overlay.show()
+	field._native_fog = fog
+	field.queue_redraw()
+	RenderingServer.viewport_set_measure_render_time(rid, false)
 
 
 func check_native_depth_fog(field) -> void:

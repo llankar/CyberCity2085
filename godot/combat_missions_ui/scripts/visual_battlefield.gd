@@ -375,6 +375,7 @@ func load_environment_model(path: String) -> bool:
 
 func _install_native_fog(camera: Camera3D) -> void:
 	var overlay := MeshInstance3D.new()
+	overlay.name = "NativeFogOverlay"
 	var quad := QuadMesh.new()
 	quad.size = Vector2(2.0, 2.0)
 	overlay.mesh = quad

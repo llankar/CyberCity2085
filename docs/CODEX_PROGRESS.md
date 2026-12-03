@@ -5691,3 +5691,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Sur Warehouse Floor, le masque 2D coupait le haut de l’armure alliée en superposant la case au sol située derrière elle. Le viewport 3D applique maintenant le masque aux coordonnées de la surface réellement visible. Les cartes de repli conservent le masque 2D. Le masque utilise la même visibilité tactique et les mêmes intensités pour les cases explorées et inconnues.
 - Godot 4.6.3, Compatibility, Full HD : deux sondes surélevées vérifient par lecture des pixels que la sonde en case visible reste claire et que celle en case masquée est assombrie aux quatre rotations. Relecture de Warehouse Floor : le haut de l’armure reste visible. Le test natif Missile Salvo sur Convoy Crossing et la régression brouillard headless passent aussi.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/native-depth-fog. Une passe visible supplémentaire dans le compteur Warehouse Floor. Le coût GPU et le comportement sous Forward+ restent à mesurer. La reconstruction suit la documentation Godot Advanced post-processing.
+
+### DONE — Profil du brouillard natif sous Compatibility et Forward+
+
+- Le scénario Warehouse Floor compare le masque 2D et le masque de profondeur en ordre ABBA, avec six unités et quatre fenêtres de 120 trames au repos. Godot 4.6.3, RTX 5070 Ti, Full HD, viewport 3D 5 120 × 3 584.
+- Compatibility : médiane GPU du viewport de 3,29–3,38 ms en mode 2D et 2,06–2,07 ms en mode profondeur dans ces captures. Forward+ Vulkan : 1,77–1,78 ms en 2D et 2,15 ms en profondeur, soit environ 0,38 ms de surcoût GPU dans ce cas. Ces mesures concernent une scène au repos et ne démontrent pas un gain généralisé.
+- Les sondes, la sélection, la rotation et le déplacement passent dans les deux moteurs. Le moteur par défaut reste Compatibility. Captures et journaux : E:/CyberCity2085-3d-lab/outputs/native-fog-renderers.
