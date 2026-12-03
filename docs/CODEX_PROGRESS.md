@@ -6110,3 +6110,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - L’Aegis de catalogue et les exemplaires achetés sélectionnent power_armor_aegis. Son châssis dérive de l’armure lourde Corpo 37 et reprend ses épaulières et son blindage massif. Le Mantis conserve le modèle léger existant.
 - Le GLB Aegis utilise la finition standard de finish_playable_heavy_armor.py et la posture append_cover de append_armor_cover.py. Catalogue et index mis à jour sur E:. Godot 4.6.3, Compatibility, Full HD sur Convoy Crossing : Plasma Shot joue Shoot et Shield Bash joue Melee. Les dégâts et le coût de 1 PA sont vérifiés dans les deux cas. Trois tests Python ciblés passent.
 - Fichiers : godot_bridge.py, portable_catalogue.py, native_recon_feedback.gd et test_godot_combat_bridge.py. Preuves : E:/CyberCity2085-3d-lab/outputs/aegis-feedback. TODO : équipement visuel de l’Aegis, notamment le bouclier et le point de sortie du canon, puis revue de Mantis et Aegis côte à côte.
+
+### DONE — Bouclier articulé et canon de l’Aegis
+
+- equip_aegis_shield.py réutilise le bouclier texturé du Raider. Sa géométrie et ses UV suivent l’avant-bras droit. Le point de sortie du canon suit l’avant-bras gauche. Le GLB d’origine est sauvegardé et ses animations de tir, mêlée et garde sont conservées.
+- Godot 4.6.3 sur Convoy Crossing : captures Full HD et contrôle headless du chargement du bouclier, du clip Shield Bash et de l’origine réelle de Plasma Shot. Trois tests Python passent. Preuves : E:/CyberCity2085-3d-lab/outputs/aegis-equipped.
+- TODO : comparer Mantis et Aegis ensemble en mouvement. Shield Bash emploie toujours le clip de mêlée existant.

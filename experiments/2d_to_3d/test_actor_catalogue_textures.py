@@ -479,3 +479,20 @@ def test_scout_vehicle_paint_preserves_tactical_clips(key, expected_clips):
     factors = {paint.get("metallicFactor", 1.0) for paint in painted}
     assert 0.48 in factors and 1.0 not in factors
     assert expected_clips <= {clip["name"] for clip in model["animations"]}
+
+
+def test_aegis_shield_and_cannon_follow_separate_arms():
+    from glb_document import Glb
+    from portable_catalogue import LAB, portable_actor_exports
+
+    if not (LAB / "current-catalogue/actors_3d/individual").is_dir():
+        pytest.skip("Experimental actor catalogue is not installed")
+    model = Glb(portable_actor_exports()["individual/power_armor_aegis.glb"]).doc
+    nodes = {node["name"]: node for node in model["nodes"]}
+    right_children = [model["nodes"][index]["name"] for index in nodes["forearm.R"]["children"]]
+    left_children = [model["nodes"][index]["name"] for index in nodes["forearm.L"]["children"]]
+    assert "AegisShield" in right_children
+    assert "WeaponMuzzle" in left_children
+    shield = model["meshes"][nodes["AegisShield"]["mesh"]]["primitives"][0]
+    assert "TEXCOORD_0" in shield["attributes"]
+    assert {"Shoot", "Melee", "CoverStudy"} <= {clip["name"] for clip in model["animations"]}

@@ -74,6 +74,9 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 	var model: Node3D = board._actor_models.p0.model
 	var animation: AnimationPlayer = model.get_meta("animation_player")
 	assert(board._actor_scenes.get("individual/" + model_id) != null)
+	if model_id == "power_armor_aegis":
+		assert(model.find_child("AegisShield", true, false) != null)
+		assert(model.has_meta("weapon_muzzle_socket") or model.has_meta("weapon_muzzle_bone"))
 	var ap: int = attacker.ap
 	# Hit chance is capped, so choose a repeatable successful roll.
 	var chance: float = scene._player_hit_chance(attacker, enemy, "MELEE" if melee else "FIRE", action)
@@ -109,9 +112,6 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 	assert(effect_index >= 0)
 	var effect: Dictionary = scene._visual_fx.effects[effect_index]
 	var muzzle: Vector2 = board.weapon_muzzle_position("p0", scene._unit_tokens, 0.0 if area_attack else 0.22)
-	if model_id == "power_armor_aegis" and not muzzle.is_finite():
-		var launcher = scene._unit_tokens.p0
-		muzzle = launcher.position - Vector2(0, launcher._sh * 0.55)
 	assert(muzzle.is_finite() and muzzle.is_equal_approx(effect.from))
 	var target: Vector2 = board.cell_to_world(cells[0]) if area_attack else board.actor_body_center("e0")
 	assert(effect.to.is_equal_approx(target))
