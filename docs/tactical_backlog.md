@@ -2949,3 +2949,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-FIRST-AID-NATIVE-ANCHORS — Impulsion reconnectée aux modèles et traitement vérifié en combat isolé.
 - [x] GODOT-PHANTOM-SENSOR-LOCK — Verrouillage différencié et départ des deux actions vérifié en combat natif.
 - [x] 3D-PHANTOM-INDOOR-READABILITY — Coque diffuse promue et deux tirs vérifiés sur Server Room.
+- [x] 3D-VTOL-GUNSHIP-MEDEVAC-FINISH — Quatre coques et épaves revues et chargées par identifiant dans Godot.

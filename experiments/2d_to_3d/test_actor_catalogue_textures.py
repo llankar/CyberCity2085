@@ -111,6 +111,26 @@ def test_phantom_uses_diffuse_response_for_its_painted_shell():
     }
 
 
+@pytest.mark.parametrize("airframe", [
+    "vehicle_aerial_military_01_vtol_gunship",
+    "vehicle_aerial_civil_02_vtol_medevac",
+])
+def test_vtol_paint_and_wreck_keep_distinct_animation_coverage(airframe):
+    from glb_document import Glb
+    from portable_catalogue import LAB
+
+    directory = LAB / "current-catalogue/actors_3d/individual"
+    if not directory.is_dir():
+        pytest.skip("Experimental actor catalogue is not installed")
+    for suffix in ("", "_crashed"):
+        model = Glb(directory / f"{airframe}{suffix}.glb").doc
+        assert bool(model.get("animations")) == (suffix == "")
+        for material in model["materials"]:
+            paint = material.get("pbrMetallicRoughness", {})
+            if "baseColorTexture" in paint:
+                assert 0.0 < paint["metallicFactor"] < 1.0
+
+
 def test_combat_robot_finish_preserves_rig_and_embeds_sensor_texture():
     path = Path("E:/CyberCity2085-3d-lab/outputs/combat-robot-cannon/robot_combat.glb")
     if not path.is_file():
