@@ -6730,3 +6730,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Corporate Plaza reçoit une patine mate sur les six façades principales et l’émail des bancs. La retouche distingue les surfaces planes du mobilier voisin. Le vitrage, les portes et les couronnements conservent leurs matériaux. Les maillages, UV, relevés, volumes d’occultation et données binaires d’origine sont conservés.
 - Les trois captures de famille et la capture candidate passent avec le code 0. Quatorze tests Python ciblés passent. Le GLB de Corporate Plaza est promu et figé par empreinte pour la sélection portable. Preuves sur E:/CyberCity2085-3d-lab/outputs/current-urban-exterior-review. L’index relie 54 cadrages au portable et sept aux GLB promus depuis ce portable.
 - TODO : poursuivre les rues et intérieurs historiques et les intérieurs Wasteland. Les nouveaux cadrages demeurent distincts de la validation de chaque surface. Corporate Plaza reste à intégrer au prochain portable.
+
+### DONE — Reprise des rues historiques
+
+- Les 26 identifiants cybercity_street ont produit une capture native isométrique Full HD après la correction de l’antivirus. Les 26 empreintes GLB correspondent au portable b573d713. Les deux planches ont été examinées pour le cadrage d’ouverture et la lisibilité des unités.
+- Le script Godot de capture groupée est sorti avec le code 0. Preuves sur E:/CyberCity2085-3d-lab/outputs/current-historical-street-review. L’index relie désormais 80 cadrages au portable et sept aux exports promus depuis ce portable.
+- TODO : reprendre les 35 cadrages restants dans les familles cybercity_inner et wasteland_inner. Les panoramas d’ouverture ne couvrent que les surfaces visibles. La revue artistique complète, la finition tactique et le portable final restent ouverts.

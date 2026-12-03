@@ -1171,3 +1171,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Examiner les 48 Raiders et mutants humanoïdes, retoucher deux textures et vérifier le déplacement des deux Starvers retouchés.
 
 - [x] Examiner par identifiant les 65 châssis corporatistes et mécaniques et isoler les vingt géants à leur zoom de combat.
+
+- [x] Reproduire et indexer les 26 cadrages Full HD des rues historiques en Godot natif.
+- [ ] Reprendre les 35 cadrages des intérieurs historiques et Wasteland et poursuivre leur finition artistique.
