@@ -212,3 +212,4 @@ static func restore_camera(snapshot: Dictionary, scene: Node) -> void:
 	if scene.visual_mode and scene._battlefield.has_environment_model():
 		zoom = minf(zoom, scene._close_zoom())
 	scene._camera.zoom = Vector2.ONE * zoom
+	scene._refresh_native_camera_resolution()

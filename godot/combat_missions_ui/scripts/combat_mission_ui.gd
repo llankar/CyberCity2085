@@ -1100,6 +1100,12 @@ func _zoom_at(cursor_screen: Vector2, factor: float) -> void:
 	var world_under := _camera.position + (cursor_screen - vp_center) / old_zoom
 	_camera.zoom     = Vector2(new_zoom, new_zoom)
 	_camera.position = world_under - (cursor_screen - vp_center) / new_zoom
+	_refresh_native_camera_resolution()
+
+func _refresh_native_camera_resolution() -> void:
+	if visual_mode and _battlefield.has_environment_model():
+		_camera.force_update_scroll()
+		_battlefield._update_environment_resolution()
 
 # ─── Signal handlers from CombatSignals ──────────────────────────────────────
 
@@ -1394,6 +1400,7 @@ func _frame_squad() -> void:
 		_battlefield.show_squad_cutaway = true
 		_camera.zoom = Vector2.ONE * _native_zoom_for_tile_width(_NATIVE_3D_START_TILE_WIDTH)
 		_camera.position = bounds.get_center() + Vector2(0, size.y * .07 / _camera.zoom.y)
+		_refresh_native_camera_resolution()
 		return
 	var reading:=_overview_zoom()
 	if visual_mode and _battlefield.top_down:

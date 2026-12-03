@@ -29,6 +29,7 @@ func run() -> void:
 	combat._battlefield = field
 	combat._camera = Camera2D.new()
 	root.add_child(combat._camera)
+	combat._camera.make_current()
 	var passed := true
 	combat.player_units.append({"position": Vector2i(8, 10), "hp": 1})
 	combat._frame_squad()
@@ -36,8 +37,11 @@ func run() -> void:
 	if absf(tile_width - 69.0) > 1.0:
 		push_error("Default native 3D zoom must match the 69 px reference tile width")
 		passed = false
+	combat._camera.zoom = Vector2.ONE * combat._ZOOM_MIN
+	combat._refresh_native_camera_resolution()
+	var starting_resolution := viewport.size
 	for turn in range(4):
-		for step in range(25):
+		for step in range(40):
 			combat._zoom_at(Vector2(900, 500), 1.12)
 		var corners: PackedVector2Array = field._iso_corners_inner(Vector2i.ZERO, field.MOVE_MARKER_SCALE)
 		var bounds := Rect2(corners[0], Vector2.ZERO)
@@ -48,6 +52,9 @@ func run() -> void:
 			push_error("Unexpected move marker width at rotation %d: %f" % [turn, width])
 			passed = false
 		field.rotate_environment(1)
+	if viewport.size.x <= starting_resolution.x:
+		push_error("Close zoom must increase viewport resolution before the next process tick")
+		passed = false
 	var checkpoint = load("res://scripts/tactical_checkpoint.gd")
 	field._update_environment_resolution()
 	var high_resolution := viewport.size

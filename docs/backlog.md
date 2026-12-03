@@ -1331,3 +1331,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Reprendre un ancien checkpoint Godot avec le GLB disponible dans le catalogue actif, sans changer l’identité du combat ni son état.
 
 - [x] Assembler le portable 4efcbd0d et vérifier les empreintes, la reprise 3D et la séquence de salve avec le Godot embarqué.
+
+- [x] Actualiser la résolution 3D dès le zoom, le cadrage initial et la restauration caméra.
