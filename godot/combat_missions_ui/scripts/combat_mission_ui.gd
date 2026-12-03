@@ -2190,11 +2190,12 @@ func _player_move_budget(unit: Dictionary) -> int:
 	return maxi(0, int(unit.get("ap", 0)) - (2 if suppressed else 0))
 
 
-func _player_turn_ap(unit: Dictionary) -> int:
+func _player_turn_ap(unit: Dictionary, stress_override: int = -1) -> int:
 	if int(unit.get("hp", 0)) <= 0:
 		return 0
 	var budget := int(unit.get("base_ap", 4))
-	return mini(2, budget) if int(unit.get("stress", 0)) >= 80 else budget
+	var stress := int(unit.get("stress", 0)) if stress_override < 0 else stress_override
+	return mini(2, budget) if stress >= 80 else budget
 
 func _uses_enemy_melee(theme: String) -> bool:
 	return theme.begins_with("starver") or theme == "mutant_animal"
@@ -3490,11 +3491,17 @@ func _update_visual_context() -> void:
 	if "Psi Focus" in active.get("available_actions", []):
 		var affected := _psi_focus_relief()
 		var stress := 0
-		for reduction: int in affected.values():
+		var recovered_ap := 0
+		for index: int in affected:
+			var reduction := int(affected[index])
 			stress += reduction
+			var ally := player_units[index]
+			recovered_ap += _player_turn_ap(ally, int(ally.get("stress", 0)) - reduction) - _player_turn_ap(ally)
 		_hud.action_tooltips["Psi Focus"] = "%d AP · Relieve %d total stress · Recipients anywhere on the map: %d." % [
 			_action_ap_cost("Psi Focus"), stress, affected.size()
 		] if not affected.is_empty() else "No active allies need stress relief. No AP spent."
+		if recovered_ap > 0:
+			_hud.action_tooltips["Psi Focus"] += "\nSquad AP next turn: +%d if stress stays at this level." % recovered_ap
 	if "suppressed" in active.get("status_effects", []):
 		_hud.action_tooltips["Move"] += " Suppressed: movement range reduced by up to 2 tiles."
 	_hud.precision_targets.clear()

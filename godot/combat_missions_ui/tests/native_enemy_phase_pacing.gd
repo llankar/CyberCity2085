@@ -274,6 +274,60 @@ func verify_first_aid_target(scene, origin: Vector2i, occupied: Array, output: S
 	assert(scene._hud._action_btns["Psi Focus"].tooltip_text == "1 AP · Relieve 7 total stress · Recipients anywhere on the map: 1.")
 	assert(root.get_texture().get_image().save_png(output.path_join("psi-focus.png")) == OK)
 	print("NATIVE_PSI_FOCUS_PREVIEW_PASS")
+	distant.stress = 70
+	scene.enemy_units.resize(1)
+	var enemy: Dictionary = scene.enemy_units[0]
+	enemy.merge({"enemy_subtype": "psi", "enemy_theme": "", "visual_asset": "enemy_psi"}, true)
+	var distant_cell: Vector2i = distant.position
+	var enemy_cell := distant_cell
+	var current_occupied: Array = scene.player_units.map(func(unit: Dictionary): return unit.position)
+	for cell: Vector2i in board.reachable_cells(distant_cell, 2):
+		if cell in current_occupied or not board.has_los(cell, distant_cell, []):
+			continue
+		enemy.position = cell
+		if scene._enemy_engagement_target(0, "psi", 4) == 3:
+			enemy_cell = cell
+			break
+	assert(enemy_cell != distant_cell)
+	scene._spawn_all_tokens()
+	scene._sync_display()
+	var roll_seed := 0
+	while true:
+		seed(roll_seed)
+		if randf() < 0.1:
+			break
+		roll_seed += 1
+	seed(roll_seed)
+	var turn: int = scene.turn_number
+	scene._end_player_turn()
+	for frame in range(240):
+		await RenderingServer.frame_post_draw
+		if scene.turn_number > turn:
+			break
+	assert(scene.turn_number == turn + 1 and distant.stress == 92 and distant.ap == 2)
+	scene._on_unit_clicked(2, false)
+	await RenderingServer.frame_post_draw
+	assert(scene._hud._action_btns["Psi Focus"].tooltip_text.contains("Squad AP next turn: +2"))
+	scene._on_action_pressed("Psi Focus")
+	assert(distant.stress == 67 and distant.ap == 2 and scene._player_turn_ap(distant) == 4)
+	await create_timer(0.20).timeout
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(output.path_join("psi-recovery.png")) == OK)
+	roll_seed = 0
+	while true:
+		seed(roll_seed)
+		if randf() > 0.95:
+			break
+		roll_seed += 1
+	seed(roll_seed)
+	turn = scene.turn_number
+	scene._end_player_turn()
+	for frame in range(240):
+		await RenderingServer.frame_post_draw
+		if scene.turn_number > turn:
+			break
+	assert(scene.turn_number == turn + 1 and distant.stress == 67 and distant.ap == 4)
+	print("NATIVE_PSI_FOCUS_UNDER_PRESSURE_PASS")
 
 
 func verify_longshot(scene, occupied: Array, output: String) -> void:

@@ -2833,3 +2833,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — First Aid met les patients admissibles en évidence et soigne un allié sur la case d’objectif. Vérifié en combat 3D.
 
 - DONE — Psi Focus affiche le coût, le soulagement prévu et le nombre d’alliés concernés avant confirmation. Comparaison avec les effets réels vérifiée.
+
+- DONE — Psi Focus annonce les PA récupérables au tour suivant. Seuil de stress vérifié sur deux tours en combat 3D.

@@ -5590,3 +5590,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - L’infobulle de Psi Focus affiche le coût en PA, le soulagement exact prévu et le nombre de bénéficiaires. L’aperçu et l’action utilisent le même calcul par personnage, y compris les alliés distants et l’exclusion des unités à 0 PV.
 - Godot 4.6.3, Compatibility, Full HD : NATIVE_PSI_FOCUS_PREVIEW_PASS sur Convoy Crossing. Oracle et Null, séparés de plusieurs cases, perdent respectivement 12 et 25 de stress pour 1 PA. L’infobulle passe de 37 points sur deux alliés à 7 sur un. First Aid et la régression visuelle headless passent aussi.
 - Le passage d’un soigneur à Oracle dans le scénario désélectionne d’abord First Aid avec Move, puisque cliquer un portrait pendant First Aid tente un soin. Preuves : E:/CyberCity2085-3d-lab/outputs/native-psi-focus-preview. Suite : comparer les effets des actions de soutien sur un tour sous pression.
+
+### DONE — Regain de PA annoncé après Psi Focus
+
+- L’infobulle annonce les PA que le soulagement peut rendre au prochain tour si le stress reste au niveau prévu. Elle réutilise le calcul réel d’allocation de PA.
+- Godot 4.6.3, Compatibility, Full HD : NATIVE_PSI_FOCUS_UNDER_PRESSURE_PASS sur Convoy Crossing. Un ennemi PSI fait passer Null de 70 à 92 de stress et son prochain tour commence à 2 PA. Oracle utilise Psi Focus : Null revient à 67, conserve 2 PA pendant le tour en cours et en récupère 4 au suivant. Le scénario impose un échec de la deuxième attaque adverse pour isoler cet effet.
+- First Aid et la régression visuelle headless passent aussi. Capture et journaux : E:/CyberCity2085-3d-lab/outputs/native-psi-focus-pressure. Suite : comparer d’autres arbitrages entre soutien, défense et tir avec un budget de PA limité.
