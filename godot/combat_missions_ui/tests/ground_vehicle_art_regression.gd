@@ -34,7 +34,8 @@ func run() -> void:
 			var visual: String = enemy.get("visual_asset", "")
 			assert(visual == cases[map_key][int(enemy["is_giant"])])
 			seen[visual] = true
-			enemy.erase("visual_asset")
+			assert(original.enemy_vehicle.visual_asset == "vehicle_terrestrial_military_01_battle_tank")
+			enemy["visual_asset"] = original.enemy_vehicle.visual_asset
 			assert(vehicles == original)
 		assert(seen.size() == 2)
 	var handoff := {
@@ -104,6 +105,7 @@ func verify_native_faction_vehicles(catalogue: String, output: String) -> bool:
 		var key := "v%d" % index
 		var actor: Node3D = field._actor_models.get(key, {}).get("model")
 		if not field.has_environment_model() or index < 0 or not is_instance_valid(actor) \
+				or combat.vehicle_units[index].visual_asset != MODELS[faction] \
 				or actor.get_meta("catalogue_model_key") != "individual/" + MODELS[faction] \
 				or combat._unit_tokens[key].model_body_visible:
 			push_error("Expected native faction vehicle for %s (map=%s, index=%d, model=%s, vehicles=%s)" % [

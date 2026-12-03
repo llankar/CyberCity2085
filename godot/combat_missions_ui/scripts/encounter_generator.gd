@@ -45,6 +45,11 @@ const STORY_HEAVY_ROBOT_ART := {
 	"sm_act4_archive": {"corp_samurai_robot": "enemy_giant_robot_02_quadruped_siege"},
 	"sm_act5_expose": {"corp_37_robot": "enemy_giant_robot_01_assault_mech"},
 }
+const FACTION_GROUND_VEHICLE_ART := {
+	"vehicle_enemy_corp_37": "vehicle_terrestrial_military_03_apc",
+	"vehicle_enemy_corp_samurai": "vehicle_terrestrial_military_01_battle_tank",
+	"vehicle_enemy_raider": "vehicle_terrestrial_civil_07_cargo_hauler",
+}
 const GROUND_VEHICLE_ART := {
 	"wasteland_outdoor_08_wrecked_highway": ["vehicle_terrestrial_military_08_mine_clearer", "vehicle_terrestrial_military_02_missile_truck"],
 	"industrial": ["vehicle_terrestrial_military_04_riot_crawler", "vehicle_terrestrial_military_05_railgun_destroyer"],
@@ -467,6 +472,7 @@ func build_vehicles(analysis: Dictionary, giant_used: bool,
 		"enemy_theme":    theme,
 		"status_effects": [],
 		"vehicle_key":    vkey,
+		"visual_asset":   FACTION_GROUND_VEHICLE_ART[vkey],
 		"position":       Vector2i(grid_cols - 4, mid_row),
 	}
 	# If the vehicle fights it uses heavy subtype stats.

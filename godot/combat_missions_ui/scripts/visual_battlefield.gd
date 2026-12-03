@@ -588,11 +588,8 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 			# The generic vehicle is a VTOL. Keep the tactical sprite visible
 			# for a ground vehicle until its exact model is available.
 			var ground_vehicle_key := str(token.unit_data.get("vehicle_key", ""))
-			var legacy_ground_art: String = {
-				"vehicle_enemy_corp_37": "vehicle_terrestrial_military_03_apc",
-				"vehicle_enemy_corp_samurai": "vehicle_terrestrial_military_01_battle_tank",
-				"vehicle_enemy_raider": "vehicle_terrestrial_civil_07_cargo_hauler",
-			}.get(ground_vehicle_key, "")
+			var legacy_ground_art: String = preload("res://scripts/encounter_generator.gd").FACTION_GROUND_VEHICLE_ART.get(
+				ground_vehicle_key, "")
 			if not legacy_ground_art.is_empty() and not visual_key.begins_with("vehicle_terrestrial_") \
 					and (not visual_key.is_valid_identifier() or _load_actor_scene("individual/" + visual_key) == null):
 				visual_key = legacy_ground_art

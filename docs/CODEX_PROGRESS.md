@@ -6942,3 +6942,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 
 - `ground_vehicle_art_regression.gd` capture les trois véhicules de Civic Center en 1920 × 1080 au zoom maximal, avec la rotation de combat qui resynchronise les positions projetées. Les 12 captures et le journal `angles.log` sont dans E:/CyberCity2085-3d-lab/outputs/faction-vehicles-civic-center.
 - La planche `angles.jpg` montre l’occultation du premier angle et trois angles lisibles. Le char se distingue par son canon, l’APC par sa tourelle basse et le transporteur par sa caisse bleue. La validation porte sur ces silhouettes dans cette scène. La finition des matériaux et les autres cartes restent ouvertes.
+
+### DONE — Identifiants explicites pour les véhicules de faction générés
+
+- `encounter_generator.gd` assigne le modèle terrestre dès la génération. Le moteur 3D et les sprites utilisent la même table de correspondance. Les variantes par carte et les anciens checkpoints restent pris en charge.
+- Les trois rencontres Civic Center confirment l’identifiant généré et le GLB chargé. Le contrôle de placement passe sur 73 extérieurs et 292 décors de véhicule. Journaux `angles.log` et `geometry.log` dans E:/CyberCity2085-3d-lab/outputs/faction-vehicles-civic-center.
+- TODO : intégrer au portable final et poursuivre la finition artistique. Aucun test de campagne.

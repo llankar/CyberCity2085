@@ -1237,3 +1237,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Vérifier les trois anciens véhicules de faction au lancement de rencontres natives sur Civic Center.
 
 - [x] Examiner les silhouettes APC, char et transporteur natifs au zoom de combat sur Civic Center.
+
+- [x] Partager les identifiants visuels des véhicules de faction entre génération et rendu.

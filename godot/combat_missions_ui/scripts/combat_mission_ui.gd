@@ -759,13 +759,9 @@ func _load_unit_textures() -> void:
 			unit_textures["enemy_%s_psi" % theme] = unit_textures[elite_key]
 
 	# Faction-specific enemy ground vehicles (agent VTOL already loaded above).
-	var vehicle_map: Dictionary = {
-		"vehicle_enemy_corp_37":      "assets/units/vehicle_terrestrial_military_03_apc_512.png",
-		"vehicle_enemy_corp_samurai": "assets/units/vehicle_terrestrial_military_01_battle_tank_512.png",
-		"vehicle_enemy_raider":       "assets/units/vehicle_terrestrial_civil_07_cargo_hauler_512.png",
-	}
+	var vehicle_map: Dictionary = preload("res://scripts/encounter_generator.gd").FACTION_GROUND_VEHICLE_ART
 	for vk: String in vehicle_map:
-		_try_load_tex(vk, str(vehicle_map[vk]))
+		_try_load_tex(vk, "assets/units/%s_512.png" % vehicle_map[vk])
 
 func _asset_path(rel: String) -> String:
 	if rel.begins_with("/") or (rel.length() > 1 and rel[1] == ":"):
