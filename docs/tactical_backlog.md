@@ -3000,3 +3000,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-MEDBAY-MATERIALS — Revue Full HD et promotion de la finition des lits. Géométrie tactique conservée.
 
 - [x] 3D-MEDBAY-CORRIDOR — Trois phases ennemies vérifiées dans un combat isolé avec cinq alliés et trois hostiles.
+
+- [x] 3D-PORTABLE-B573D713 — Portable autonome, Medbay, impacts groupés et captures transports vérifiés.
