@@ -1139,3 +1139,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Vérifier le candidat Windows portable après la finition du Wasteland dans un profil isolé et avec le Godot embarqué.
 
 - [x] Vérifier le rythme des tours dans les deux variantes de Ruined Clinic avec le Godot du package.
+
+- [x] Vérifier la répartition des 250 modèles et les animations du train de roulement du Railgun Destroyer dans le catalogue livré.

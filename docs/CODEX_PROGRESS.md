@@ -6513,3 +6513,11 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Trois phases passent dans chacune des deux variantes avec le Godot du package Windows. Durées de 1,03 à 1,15 s et p95 de 7,06 à 9,31 ms. Ashfield passe aussi en régression. Le premier agent conserve ses PV dans la clinique, donc ce lot ne démontre pas de dégâts reçus par cet agent.
 - Sept tests d’équilibre d’escouade et la régression Godot des armes passent. Dans le scénario de zone, la salve retire 28 PV aux cibles groupées et 10 aux cibles espacées, contre 11 pour le tir de précision dans les deux cas.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/dec03-map-tactical-review/package-final-candidate, dossiers clinic-hallway et hallway-regression. TODO : bilan artistique par famille et examen de l’équilibre hors de ces scénarios.
+
+
+### DONE — Inventaire natif des unités et revue visuelle représentative
+
+- Les identifiants du journal du Godot embarqué correspondent exactement aux 250 entrées de l’index. Les 27 agents, 156 ennemis, 4 robots alliés, 3 armures alliées et 40 véhicules actifs ont des clips. Les 20 modèles sans animation sont les variantes aériennes accidentées.
+- Planche de six cadrages représentatifs et inventaire par identifiant : E:/CyberCity2085-3d-lab/outputs/dec03-map-tactical-review/package-final-candidate, art-family-review-detail.png et art-family-evidence.json. Les cadres proviennent de lots antérieurs. Certains modèles biologiques restent uniformes sur les gravats et les véhicules clairs sont plus faciles à lire. La planche ne certifie pas la finition individuelle.
+- Quatre anciennes assertions reflétaient des exports antérieurs aux retouches de géométrie et aux chaînons animés. Les tests vérifient maintenant le matériau texturé et les clips de l’export livré, puis la couverture exacte des dix roues et des 72 chaînons du Railgun Destroyer. 93 tests passent.
+- TODO : échantillon récent des variantes biologiques les moins contrastées et confrontation à plusieurs terrains, puis bilan d’équilibre.

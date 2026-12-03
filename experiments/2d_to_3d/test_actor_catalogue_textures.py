@@ -304,28 +304,24 @@ def test_windows_actor_staging_allowlists_only_reviewed_models():
             assert bool(model.get("animations")) == (key not in STATIC_WRECK_IDS), key
 
 
-@pytest.mark.parametrize(("key", "export_path"), [
-    ("vehicle_terrestrial_military_01_battle_tank", "running-gear/battle-tank.glb"),
-    ("vehicle_terrestrial_military_03_apc", "articulated/apc.glb"),
-    ("vehicle_terrestrial_military_06_recon_buggy", "articulated/recon-buggy.glb"),
+@pytest.mark.parametrize(("key", "metallic", "clips"), [
+    ("vehicle_terrestrial_military_01_battle_tank", .38, {"Wheel_Roll", "Shoot"}),
+    ("vehicle_terrestrial_military_03_apc", .38, {"Wheel_Roll"}),
+    ("vehicle_terrestrial_military_06_recon_buggy", .24, {"Wheel_Roll"}),
 ])
-def test_armored_vehicle_paint_preserves_animated_geometry(key, export_path):
+def test_armored_vehicle_release_keeps_textured_paint_and_articulation(key, metallic, clips):
     from glb_document import Glb
+    from portable_catalogue import LAB, portable_actor_exports
 
-    root = Path("E:/CyberCity2085-3d-lab")
-    raw = root / "generated/actor_catalogue" / key / "runtime_reduced" / export_path
-    if not raw.is_file():
-        pytest.skip("Articulated armored vehicle source is not installed")
-    source = Glb(raw)
-    staged = Glb(root / "current-catalogue/actors_3d/individual" / f"{key}.glb")
-    assert staged.doc["accessors"] == source.doc["accessors"]
-    for index in range(len(source.doc["accessors"])):
-        assert staged.expanded_values(index) == source.expanded_values(index)
-    assert staged.doc["animations"] == source.doc["animations"]
-    is_buggy = key == "vehicle_terrestrial_military_06_recon_buggy"
-    assert staged.doc["materials"][0]["pbrMetallicRoughness"]["metallicFactor"] == (0.24 if is_buggy else 0.38)
-    if is_buggy:
-        assert staged.doc["materials"][0]["doubleSided"] is True
+    if not (LAB / "current-catalogue/actors_3d/individual").is_dir():
+        pytest.skip("Experimental actor catalogue is not installed")
+    staged = Glb(portable_actor_exports()[f"individual/{key}.glb"]).doc
+    paint = staged["materials"][0]
+    assert paint["pbrMetallicRoughness"]["metallicFactor"] == pytest.approx(metallic)
+    assert "baseColorTexture" in paint["pbrMetallicRoughness"]
+    assert clips <= {clip["name"] for clip in staged["animations"]}
+    if key.endswith("_recon_buggy"):
+        assert paint["doubleSided"] is True
 
 
 def test_shared_portable_map_files_preserve_source_geometry():
@@ -397,8 +393,14 @@ def test_ground_vehicle_wheel_animation_covers_every_wheel(key, wheel_count):
     wheels = {i for i, node in enumerate(model["nodes"]) if node.get("name", "").startswith("VehicleWheel_")}
     assert len(wheels) == wheel_count
     clip = next(clip for clip in model["animations"] if clip["name"] == "Wheel_Roll")
-    assert wheels == {channel["target"]["node"] for channel in clip["channels"]
-                      if channel["target"]["path"] == "rotation"}
+    shoes = {i for i, node in enumerate(model["nodes"]) if node.get("name", "").startswith("TrackShoe_")}
+    if key.endswith("_railgun_destroyer"):
+        assert len(shoes) == 72
+        for path in ("translation", "scale"):
+            assert shoes == {channel["target"]["node"] for channel in clip["channels"]
+                             if channel["target"]["path"] == path}
+    assert wheels | shoes == {channel["target"]["node"] for channel in clip["channels"]
+                              if channel["target"]["path"] == "rotation"}
 
 @pytest.mark.parametrize(("key", "scanner_count"), [
     ("vehicle_terrestrial_military_07_drone_command_halftrack", 2),
