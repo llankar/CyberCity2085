@@ -1133,3 +1133,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Examiner les 38 captures des rues historiques et du Wasteland, et regrouper les décors de trois cartes historiques.
 
 - [x] Capturer les 48 dernières cartes en natif et réduire l’éblouissement du sol des deux variantes de Ruined Clinic.
+
+- [x] Adoucir les dalles d’Ashfield et les surfaces de Ruined Clinic en conservant la géométrie.

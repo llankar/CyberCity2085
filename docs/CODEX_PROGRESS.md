@@ -6490,3 +6490,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Ruined Clinic 03 et 08 réutilisent le même GLB. finish_interior_ground.py conserve le carrelage et les UV et réduit l’éblouissement du sol. Le cadrage comparatif passe de 5 668 à 1 899 pixels de luminance au moins égale à 245. Godot charge le candidat en Full HD et douze tests ciblés passent.
 - Revue rapprochée sur Ashfield Ruins, Wrecked Highway, Rusted Trainyard et Convoy Crossing. Les carrosseries se détachent du sol. Certaines dalles d’Ashfield ont encore des faces claires et uniformes. Les 18 tests Wasteland extérieur passent.
 - Preuves sur E:/CyberCity2085-3d-lab/outputs/dec03-map-tactical-review. TODO : finition des dalles d’Ashfield et des grandes faces uniformes de Ruined Clinic, puis package Windows et vérification de bout en bout.
+
+
+### DONE — Matériaux des ruines et de la clinique
+
+- finish_wasteland_surfaces.py réutilise les normales intégrées et réduit la brillance des dalles d’Ashfield et des surfaces de Ruined Clinic. Quatre identifiants utilisent les deux GLB promus. Les deux captures natives passent en Full HD et six tests passent, dont la comparaison des buffers complets.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/dec03-map-tactical-review/wasteland-surface-comparison.png. Les silhouettes restent identiques. La variation de matière est plus visible sur les dalles d’Ashfield que sur le mobilier de la clinique.
+- TODO : package portable Windows sans installateur, puis contrôle de son contenu et des combats isolés.

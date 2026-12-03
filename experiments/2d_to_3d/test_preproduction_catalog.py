@@ -392,6 +392,31 @@ def test_interior_floor_finish_preserves_walkable_surface(name, floor_node, colo
     assert material["roughnessFactor"] == roughness
 
 @pytest.mark.parametrize("name", [
+    "wasteland_outdoor_02_ashfield_ruins", "wasteland_inner_03_ruined_clinic",
+])
+def test_wasteland_surface_finish_preserves_geometry(name):
+    from finish_interior_ground import grade_floor
+    from finish_wasteland_surfaces import finish_surfaces
+    from glb_document import Glb
+    from portable_catalogue import LAB, select_map_exports
+
+    source = catalogue_environment(name)
+    if not source.is_file():
+        pytest.skip("Build the experimental catalogue on E: first")
+    key = f"maps_3d/{name}.glb"
+    root = LAB / "current-catalogue"
+    approvals = json.loads(Path(__file__).with_name("optimized_map_exports.json").read_text())
+    selected = select_map_exports({key: source}, root, approvals)[key]
+    assert selected == root / key
+    expected, actual = Glb(source), Glb(selected)
+    if name == "wasteland_inner_03_ruined_clinic":
+        grade_floor(expected, name)
+    finish_surfaces(expected, name)
+    assert actual.doc == expected.doc
+    assert actual.bin == expected.bin
+
+
+@pytest.mark.parametrize("name", [
     "city_industrial_power_substation", "city_industrial_service_tunnel",
     "city_rooftop_skybridge_spine", "city_exterior_rooftop_access", "city_district_apartment_block",
     "cybercity_street_07_neon_market_alley", "cybercity_street_08_elevated_freeway",
