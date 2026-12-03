@@ -2957,4 +2957,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-SCOUT-FINISH — Bike Scout et Armored Recon Flyer revus en mouvement sur Convoy Crossing.
 - [x] GODOT-ARMOR-VISUAL-IDENTITY — Apparence déclarée prioritaire et repli par type vérifié.
 - [ ] 3D-DEPLOYABLE-CHASSIS — Modèles distincts pour K-9, Titan Combat Robot, Mantis et Aegis.
-- [ ] 3D-K9-COMBAT-ACTIONS — Modèle K-9 raccordé et déplacement vérifié. Shock Burst et Grenade à capturer en mission isolée.
+- [x] 3D-K9-COMBAT-ACTIONS — Modèle K-9 raccordé et déplacement vérifié. Shock Burst et Grenade à capturer en mission isolée.

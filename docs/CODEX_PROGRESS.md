@@ -6092,3 +6092,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le K-9 Breacher charge désormais un GLB compact à quatre pattes dérivé du Quadruped Siege. La finition utilise le profil standard de finish_playable_heavy_armor.py et conserve les clips source. Le pont reconnaît les identifiants du K-9 de départ et des exemplaires achetés, y compris si le joueur renomme le robot.
 - Fichiers : godot_bridge.py, visual_battlefield.gd, portable_catalogue.py et test_godot_combat_bridge.py. GLB et index local mis à jour sur E:. Trois tests ciblés passent. Godot 4.6.3 sur Convoy Crossing, en Full HD : chargement natif et déplacement de deux cases pour 2 PA vérifiés. Capture et journal : E:/CyberCity2085-3d-lab/outputs/k9-breacher/compact.
 - Reproduction : lancer finish_playable_heavy_armor.py avec enemy_giant_robot_02_quadruped_siege.glb en entrée, robot_k9_breacher.glb en sortie et --profile standard. Suite : vérifier Shock Burst et Grenade depuis les commandes d’un K-9 réellement déployé, puis distinguer le Titan, le Mantis et l’Aegis.
+
+### DONE — Tir et grenade du K-9 en combat natif
+
+- Grenade joue désormais le clip de tir et lance un projectile depuis le canon. L’explosion, le son et la réaction de la cible arrivent à l’impact. En mouvement réduit, l’explosion reste immédiate. Les coûts et dégâts sont inchangés.
+- Fichiers : combat_mission_ui.gd et native_recon_feedback.gd. Godot 4.6.3, Convoy Crossing, Full HD : Shock Burst et Grenade passent, avec contrôle du point de départ, de la cible, des PA et du retour de dégâts. Captures et journaux : E:/CyberCity2085-3d-lab/outputs/k9-feedback.
+- Suite : traiter les châssis Titan, Mantis et Aegis.

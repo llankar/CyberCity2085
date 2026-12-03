@@ -4,20 +4,24 @@ func _initialize() -> void:
 	run.call_deferred()
 
 func run() -> void:
-	var args := OS.get_cmdline_user_args()
+	var args := Array(OS.get_cmdline_user_args())
+	var breacher := args.has("--breacher")
+	args = args.filter(func(arg: String): return arg != "--breacher")
 	assert(args.size() in [2, 3], "Expected catalogue, evidence directory and optional map ID")
-	var catalogue := args[0]
-	var output := args[1]
-	var map_id := args[2] if args.size() == 3 else "wasteland_outdoor_11_convoy_crossing"
-	for action: String in ["EMP Pulse", "Sensor Lock"]:
-		if not await check_pulse(catalogue, output, map_id, action):
+	var catalogue: String = args[0]
+	var output: String = args[1]
+	var map_id: String = args[2] if args.size() == 3 else "wasteland_outdoor_11_convoy_crossing"
+	for action: String in (["Shock Burst", "Grenade"] if breacher else ["EMP Pulse", "Sensor Lock"]):
+		if not await check_pulse(catalogue, output, map_id, action, breacher):
 			quit(1)
 			return
 	print("NATIVE_RECON_FEEDBACK_PASS")
 	quit()
 
-func check_pulse(catalogue: String, output: String, map_id: String, action: String) -> bool:
+func check_pulse(catalogue: String, output: String, map_id: String, action: String, breacher: bool) -> bool:
 	root.size = Vector2i(1920, 1080)
+	var model_id := "robot_k9_breacher" if breacher else "robot_support"
+	var actor_name := "K-9 Breacher" if breacher else "Phantom"
 	var handoff := output.path_join("handoff.json")
 	var file := FileAccess.open(handoff, FileAccess.WRITE)
 	file.store_string(JSON.stringify({
@@ -26,8 +30,8 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 		"accessibility": {"reduced_motion": false},
 		"map": {"path": "assets/maps/%s.png" % map_id, "environment": "city" if map_id.begins_with("city_") else "wasteland",
 			"model_3d": catalogue.path_join("maps_3d/%s.glb" % map_id)},
-		"mission": {"title": "Phantom recon feedback", "starting_enemy_count": 1, "risk_level": 3},
-		"support_assets": [{"id": "phantom", "name": "Phantom", "asset_type": "support_robot", "hp": 40, "aim": 100, "action_points": 4, "visual_asset": "robot_support", "actions": ["Move", action]}],
+		"mission": {"title": actor_name + " combat feedback", "starting_enemy_count": 1, "risk_level": 3},
+		"support_assets": [{"id": model_id, "name": actor_name, "asset_type": "combat_robot" if breacher else "support_robot", "hp": 40, "aim": 100, "action_points": 4, "visual_asset": model_id, "actions": ["Move", action]}],
 	}))
 	file.close()
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
@@ -58,7 +62,7 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 	board.sync_environment_actors(scene._unit_tokens, "p0")
 	var model: Node3D = board._actor_models.p0.model
 	var animation: AnimationPlayer = model.get_meta("animation_player")
-	assert(board._actor_scenes.get("individual/robot_support") != null)
+	assert(board._actor_scenes.get("individual/" + model_id) != null)
 	var ap: int = attacker.ap
 	# Hit chance is capped, so choose a repeatable successful roll.
 	var chance: float = scene._player_hit_chance(attacker, enemy, "FIRE", action)
@@ -68,20 +72,28 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 		roll_seed += 1
 		seed(roll_seed)
 	seed(roll_seed)
-	scene._attack_enemy(0, action)
+	var area_attack := action == "Grenade"
+	if area_attack:
+		scene.selected_action = action
+		scene._apply_missile_salvo(cells[0])
+	else:
+		scene._attack_enemy(0, action)
 	await process_frame
 	board.sync_environment_actors(scene._unit_tokens, "p0")
 	if animation.current_animation != "Shoot":
 		push_error("%s played %s: %s" % [action, animation.current_animation, scene.status_line])
 		return false
-	assert(attacker.ap == ap - 1 and enemy.hp < 100 and enemy.hp > 0)
-	var effect_kind := "emp" if action == "EMP Pulse" else "sensor_lock"
+	assert(attacker.ap == ap - (2 if area_attack else 1) and enemy.hp < 100 and enemy.hp > 0)
+	var effect_kind: String = {"EMP Pulse": "emp", "Sensor Lock": "sensor_lock", "Shock Burst": "fire", "Grenade": "throw"}[action]
 	var effect_index: int = scene._visual_fx.effects.find_custom(func(effect: Dictionary): return effect.kind == effect_kind)
 	assert(effect_index >= 0)
 	var effect: Dictionary = scene._visual_fx.effects[effect_index]
-	var muzzle: Vector2 = board.weapon_muzzle_position("p0", scene._unit_tokens)
+	var muzzle: Vector2 = board.weapon_muzzle_position("p0", scene._unit_tokens, 0.0 if area_attack else 0.22)
 	assert(muzzle.is_finite() and muzzle.is_equal_approx(effect.from))
-	assert(effect.to.is_equal_approx(board.actor_body_center("e0")))
+	var target: Vector2 = board.cell_to_world(cells[0]) if area_attack else board.actor_body_center("e0")
+	assert(effect.to.is_equal_approx(target))
+	if area_attack:
+		assert(scene._visual_fx.effects.filter(func(entry: Dictionary): return entry.kind == "explosion").size() == 1)
 	var token = scene._unit_tokens.e0
 	assert(not is_instance_valid(token._feedback_label))
 	if DisplayServer.get_name() != "headless":
@@ -91,7 +103,7 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
 		assert(root.get_texture().get_image().save_png(output.path_join(effect_kind + "-flight.png")) == OK)
-	await create_timer(0.17).timeout
+	await create_timer(0.22).timeout
 	assert(is_instance_valid(token._feedback_label))
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw

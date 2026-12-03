@@ -1779,20 +1779,25 @@ func _apply_missile_salvo(center_cell: Vector2i) -> void:
 	var impact_delay := 0.0
 	if visual_mode:
 		var target_position: Vector2 = _battlefield.cell_to_world(center_cell)
-		if action == "Missile Salvo":
+		if action in ["Missile Salvo", "Grenade"]:
 			var launcher = _unit_tokens.get("p%d" % active_player_index)
 			if is_instance_valid(launcher):
-				launcher.play_action("fire" if launcher.model_body_visible else "missile_salvo", target_position)
+				var launch_action := "missile_salvo" if action == "Missile Salvo" and not launcher.model_body_visible else "fire"
+				launcher.play_action(launch_action, target_position)
 				if not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
 					var launch_position: Vector2 = launcher.position - Vector2(0, launcher._sh * 0.55)
 					var muzzle: Vector2 = _battlefield.weapon_muzzle_position("p%d" % active_player_index,
 						_unit_tokens, 0.0)
 					if muzzle.is_finite():
 						launch_position = muzzle
-					# Give longer trajectories time to read without affecting tactical resolution.
-					impact_delay = clampf(distance * 0.035, VisualFX.BALLISTIC_TRAVEL_TIME, 0.55)
-					_visual_fx.burst("salvo_rocket", launch_position, target_position, 0.0, impact_delay)
-		_visual_fx.burst("explosion", Vector2.ZERO, target_position, impact_delay)
+					if action == "Grenade":
+						impact_delay = VisualFX.THROW_FLIGHT_TIME
+						_visual_fx.burst("throw", launch_position, target_position)
+					else:
+						impact_delay = clampf(distance * 0.035, VisualFX.BALLISTIC_TRAVEL_TIME, 0.55)
+						_visual_fx.burst("salvo_rocket", launch_position, target_position, 0.0, impact_delay)
+		if action != "Grenade" or impact_delay == 0.0:
+			_visual_fx.burst("explosion", Vector2.ZERO, target_position, impact_delay)
 	for key: String in visible_hits:
 		var presentation: Dictionary = visible_hits[key]
 		_present_player_attack_result(key, presentation.damage, true,
