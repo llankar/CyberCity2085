@@ -1285,3 +1285,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Synchroniser l’impact de mêlée des robots recrutés et vérifier le mode mouvements réduits.
 
 - [ ] 3D-SOURCE-LAUNCH : vérifier visuellement le combat Ctrl+5 à partir du handoff Grid 7. La sélection du GLB par le pont est vérifiée.
+
+- [x] Rejouer le handoff Grid 7 issu du pont source en Godot natif, inspecter la capture Full HD et contrôler un déplacement. Le lancement par le raccourci physique reste à vérifier.
