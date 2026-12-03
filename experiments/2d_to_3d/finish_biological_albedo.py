@@ -14,14 +14,18 @@ PROFILES = {
     "enemy_raider_01_sawblade_marauder": (.72, (1.08, .99, .94)),
     "enemy_mutant_13_scrap_shield": (.82, (.94, 1.04, 1.14)),
     "vehicle_aerial_military_05_attack_hover_drone": (.67, (.94, 1.04, 1.14)),
+    "vehicle_aerial_military_07_armored_recon_flyer": (.69, (.90, 1.05, 1.16)),
 }
 
 
 def grade_albedo(model, key):
     gamma, gains = PROFILES[key]
     doc = model.doc
-    material, = doc["materials"]
-    pbr = material["pbrMetallicRoughness"]
+    pbr, = (
+        material["pbrMetallicRoughness"]
+        for material in doc["materials"]
+        if "baseColorTexture" in material.get("pbrMetallicRoughness", {})
+    )
     texture = doc["textures"][pbr["baseColorTexture"]["index"]]
     image = doc["images"][texture["source"]]
     view = doc["bufferViews"][image["bufferView"]]

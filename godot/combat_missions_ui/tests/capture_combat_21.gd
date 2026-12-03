@@ -434,6 +434,19 @@ func verify_tracked_move(visual_id: String, output: String, turn_camera: bool) -
 				observed_wheel_move = observed_wheel_move or phase > 0.0
 			if not captured_movement and model.position.distance_to(origin) >= 0.5:
 				captured_movement = true
+				if model.has_meta("health_vertices"):
+					var pose_top := INF
+					for mesh: MeshInstance3D in model.get_meta("pick_meshes"):
+						var posed: Mesh = mesh.mesh if mesh.skin == null else mesh.bake_mesh_from_current_skeleton_pose()
+						assert(posed != null)
+						for surface in posed.get_surface_count():
+							for vertex: Vector3 in posed.surface_get_arrays(surface)[Mesh.ARRAY_VERTEX]:
+								var world: Vector2 = board._environment_point_to_world(mesh.to_global(vertex))
+								pose_top = minf(pose_top, world.y - token.position.y)
+					var bar: Rect2 = token._health_bar_rect(false)
+					var gap: float = (pose_top - bar.end.y) / token._screen_pixel().y
+					print("NATIVE_MOVING_HEALTH_GAP ", visual_id, " ", gap)
+					assert(gap > 0.0 and gap < 35.0, "Health bar must remain close to the moving silhouette")
 				assert(root.get_texture().get_image().save_png(output.path_join(visual_id + "-moving.png")) == OK)
 		if not token.is_moving():
 			await RenderingServer.frame_post_draw

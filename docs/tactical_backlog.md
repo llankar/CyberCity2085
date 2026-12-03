@@ -2992,4 +2992,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-GIANT-HEALTH-ANCHOR — Ancrer les barres sur la silhouette au repos. Cinq groupes et vingt châssis contrôlés.
 
 - [x] 3D-TACTICAL-CATALOGUE-CAPTURES — Index des captures par identifiant pour les 250 GLB individuels actifs.
-- [ ] 3D-AERIAL-CONTRAST ? Drone d?attaque corrig? sur deux terrains. Reprendre le v?hicule de reconnaissance blind?.
+- [x] 3D-AERIAL-CONTRAST ? Drone d?attaque et appareil de reconnaissance corrig?s sur deux terrains.

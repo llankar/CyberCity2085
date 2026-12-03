@@ -334,6 +334,7 @@ def test_armored_vehicle_release_keeps_textured_paint_and_articulation(key, meta
     "enemy_raider_01_sawblade_marauder",
     "enemy_mutant_13_scrap_shield",
     "vehicle_aerial_military_05_attack_hover_drone",
+    "vehicle_aerial_military_07_armored_recon_flyer",
 ])
 def test_tactical_albedo_grade_preserves_mesh_and_motion(key):
     from copy import deepcopy
