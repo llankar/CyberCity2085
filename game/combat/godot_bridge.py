@@ -268,6 +268,11 @@ def _asset_payload(asset, deployment_bonuses: dict[str, int]) -> dict[str, Any]:
         or (catalog_id == "cat_robot_titan_bot" and instance_suffix.isdigit())
     ):
         appearance = "robot_titan_combat"
+    if asset_type == "power_armor" and (
+        asset_id == "cat_armor_aegis"
+        or (catalog_id == "cat_armor_aegis" and instance_suffix.isdigit())
+    ):
+        appearance = "power_armor_aegis"
     return {
         "id": asset.id,
         "name": asset.name,

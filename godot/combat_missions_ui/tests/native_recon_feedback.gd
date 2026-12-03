@@ -8,7 +8,8 @@ func run() -> void:
 	var model_id := "robot_support"
 	if args.has("--breacher"): model_id = "robot_k9_breacher"
 	elif args.has("--titan"): model_id = "robot_titan_combat"
-	args = args.filter(func(arg: String): return arg not in ["--breacher", "--titan"])
+	elif args.has("--aegis"): model_id = "power_armor_aegis"
+	args = args.filter(func(arg: String): return arg not in ["--breacher", "--titan", "--aegis"])
 	assert(args.size() in [2, 3], "Expected catalogue, evidence directory and optional map ID")
 	var catalogue: String = args[0]
 	var output: String = args[1]
@@ -16,6 +17,7 @@ func run() -> void:
 	var actions: Array = {
 		"robot_k9_breacher": ["Shock Burst", "Grenade"],
 		"robot_titan_combat": ["Rail Shot", "Fire Spray"],
+		"power_armor_aegis": ["Plasma Shot", "Shield Bash"],
 		"robot_support": ["EMP Pulse", "Sensor Lock"],
 	}[model_id]
 	for action: String in actions:
@@ -27,7 +29,8 @@ func run() -> void:
 
 func check_pulse(catalogue: String, output: String, map_id: String, action: String, model_id: String) -> bool:
 	root.size = Vector2i(1920, 1080)
-	var actor_name: String = {"robot_k9_breacher": "K-9 Breacher", "robot_titan_combat": "Titan", "robot_support": "Phantom"}[model_id]
+	var actor_name: String = {"robot_k9_breacher": "K-9 Breacher", "robot_titan_combat": "Titan", "robot_support": "Phantom", "power_armor_aegis": "Aegis"}[model_id]
+	var asset_type: String = {"robot_support": "support_robot", "power_armor_aegis": "power_armor"}.get(model_id, "combat_robot")
 	var handoff := output.path_join("handoff.json")
 	var file := FileAccess.open(handoff, FileAccess.WRITE)
 	file.store_string(JSON.stringify({
@@ -37,7 +40,7 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 		"map": {"path": "assets/maps/%s.png" % map_id, "environment": "city" if map_id.begins_with("city_") else "wasteland",
 			"model_3d": catalogue.path_join("maps_3d/%s.glb" % map_id)},
 		"mission": {"title": actor_name + " combat feedback", "starting_enemy_count": 1, "risk_level": 3},
-		"support_assets": [{"id": model_id, "name": actor_name, "asset_type": "support_robot" if model_id == "robot_support" else "combat_robot", "hp": 40, "aim": 100, "action_points": 4, "visual_asset": model_id, "actions": ["Move", action]}],
+		"support_assets": [{"id": model_id, "name": actor_name, "asset_type": asset_type, "hp": 40, "aim": 100, "action_points": 4, "visual_asset": model_id, "actions": ["Move", action]}],
 	}))
 	file.close()
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
@@ -53,8 +56,10 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 	var origin: Vector2i = attacker.position
 	var enemy: Dictionary = scene.enemy_units[0]
 	var cells: Array[Vector2i] = []
+	var melee := action == "Shield Bash"
+	var distance := 1 if melee else 4
 	for cell in board.reachable_cells(origin, 6):
-		if absi(cell.x - origin.x) + absi(cell.y - origin.y) == 4 and board.has_los(origin, cell, []):
+		if absi(cell.x - origin.x) + absi(cell.y - origin.y) == distance and board.has_los(origin, cell, []):
 			cells.append(cell)
 	assert(not cells.is_empty(), "Expected an open attack cell at range four")
 	enemy.merge({"position": cells[0], "hp": 100, "max_hp": 100, "visual_asset": "enemy_grunt"}, true)
@@ -71,7 +76,7 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 	assert(board._actor_scenes.get("individual/" + model_id) != null)
 	var ap: int = attacker.ap
 	# Hit chance is capped, so choose a repeatable successful roll.
-	var chance: float = scene._player_hit_chance(attacker, enemy, "FIRE", action)
+	var chance: float = scene._player_hit_chance(attacker, enemy, "MELEE" if melee else "FIRE", action)
 	var roll_seed := 1
 	seed(roll_seed)
 	while roll_seed < 100 and randf() * 100.0 >= chance:
@@ -86,16 +91,27 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 		scene._attack_enemy(0, action)
 	await process_frame
 	board.sync_environment_actors(scene._unit_tokens, "p0")
-	if animation.current_animation != "Shoot":
+	if animation.current_animation != ("Melee" if melee else "Shoot"):
 		push_error("%s played %s: %s" % [action, animation.current_animation, scene.status_line])
 		return false
 	var expected_cost := 2 if action in ["Grenade", "Rail Shot", "Fire Spray"] else 1
 	assert(attacker.ap == ap - expected_cost and enemy.hp < 100 and enemy.hp > 0)
-	var effect_kind: String = {"EMP Pulse": "emp", "Sensor Lock": "sensor_lock", "Shock Burst": "fire", "Grenade": "throw", "Rail Shot": "rail", "Fire Spray": "flame"}[action]
+	if melee:
+		assert(is_instance_valid(scene._unit_tokens.e0._feedback_label))
+		if DisplayServer.get_name() != "headless":
+			await RenderingServer.frame_post_draw
+			assert(root.get_texture().get_image().save_png(output.path_join("shield-bash.png")) == OK)
+		scene.queue_free()
+		await process_frame
+		return true
+	var effect_kind: String = {"EMP Pulse": "emp", "Sensor Lock": "sensor_lock", "Shock Burst": "fire", "Grenade": "throw", "Rail Shot": "rail", "Fire Spray": "flame", "Plasma Shot": "plasma"}[action]
 	var effect_index: int = scene._visual_fx.effects.find_custom(func(effect: Dictionary): return effect.kind == effect_kind)
 	assert(effect_index >= 0)
 	var effect: Dictionary = scene._visual_fx.effects[effect_index]
 	var muzzle: Vector2 = board.weapon_muzzle_position("p0", scene._unit_tokens, 0.0 if area_attack else 0.22)
+	if model_id == "power_armor_aegis" and not muzzle.is_finite():
+		var launcher = scene._unit_tokens.p0
+		muzzle = launcher.position - Vector2(0, launcher._sh * 0.55)
 	assert(muzzle.is_finite() and muzzle.is_equal_approx(effect.from))
 	var target: Vector2 = board.cell_to_world(cells[0]) if area_attack else board.actor_body_center("e0")
 	assert(effect.to.is_equal_approx(target))

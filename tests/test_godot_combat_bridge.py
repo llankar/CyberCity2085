@@ -60,6 +60,17 @@ def test_k9_campaign_model_survives_purchase_and_rename():
         assert {"Rail Shot", "Fire Spray"} <= set(payload["actions"])
 
 
+def test_aegis_and_mantis_have_distinct_tactical_appearances():
+    assets = {asset.id: asset for asset in asset_catalog()}
+    aegis = assets["cat_armor_aegis"]
+    for asset_id in ("cat_armor_aegis", "cat_armor_aegis_014"):
+        aegis.id = asset_id
+        payload = _asset_payload(aegis, {})
+        assert payload["visual_asset"] == "power_armor_aegis"
+        assert {"Plasma Shot", "Shield Bash"} <= set(payload["actions"])
+    assert _asset_payload(assets["cat_armor_mantis"], {})["visual_asset"] == "power_armor"
+
+
 def test_equipped_weapon_and_cybereyes_modify_tactical_loadout():
     from game.management.equipment import AgentLoadout, default_equipment_catalog
 

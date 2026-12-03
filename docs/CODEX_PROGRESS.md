@@ -6104,3 +6104,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le Titan acheté charge une variante texturée du Railgun Sniper, retenue pour son canon long et sa silhouette verticale. Le K-9 conserve son châssis quadrupède. Le Rail Shot et le Fire Spray disposent d’effets distincts.
 - Godot 4.6.3, Compatibility, Full HD sur Convoy Crossing : chargement natif, clip de tir, ancrage au canon, impact, dégâts et coût de 2 PA vérifiés pour chaque action. Trois tests Python ciblés passent. Captures et journal : E:/CyberCity2085-3d-lab/outputs/titan-combat-feedback.
 - Reproduction : finish_playable_heavy_armor.py enemy_giant_robot_05_railgun_sniper.glb robot_titan_combat.glb --profile heavy. Le lance-flammes utilise le même point de sortie que le railgun. Suite : distinguer Mantis et Aegis et vérifier les actions d’armure.
+
+### IN_PROGRESS — Aegis et Mantis distincts en combat
+
+- L’Aegis de catalogue et les exemplaires achetés sélectionnent power_armor_aegis. Son châssis dérive de l’armure lourde Corpo 37 et reprend ses épaulières et son blindage massif. Le Mantis conserve le modèle léger existant.
+- Le GLB Aegis utilise la finition standard de finish_playable_heavy_armor.py et la posture append_cover de append_armor_cover.py. Catalogue et index mis à jour sur E:. Godot 4.6.3, Compatibility, Full HD sur Convoy Crossing : Plasma Shot joue Shoot et Shield Bash joue Melee. Les dégâts et le coût de 1 PA sont vérifiés dans les deux cas. Trois tests Python ciblés passent.
+- Fichiers : godot_bridge.py, portable_catalogue.py, native_recon_feedback.gd et test_godot_combat_bridge.py. Preuves : E:/CyberCity2085-3d-lab/outputs/aegis-feedback. TODO : équipement visuel de l’Aegis, notamment le bouclier et le point de sortie du canon, puis revue de Mantis et Aegis côte à côte.
