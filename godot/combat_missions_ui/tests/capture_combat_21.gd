@@ -620,6 +620,8 @@ func capture_polish_target(output: String, label: String) -> void:
 	assert(root.get_texture().get_image().save_png(output.path_join(label+"-target-fx.png"))==OK)
 	effect.effects.clear()
 	effect.queue_redraw()
+	if "--giant-target" in OS.get_cmdline_user_args():
+		await verify_giant_target_edges(enemy, output, label)
 	if label=="city_industrial_factory_floor-1920x1080" and "--effects-showcase" in OS.get_cmdline_user_args():
 		for kind in ["fire","impact","explosion","heal","psi","melee"]:
 			effect.effects.clear()
@@ -631,3 +633,33 @@ func capture_polish_target(output: String, label: String) -> void:
 			root.get_texture().get_image().save_png(output.path_join(label+"-"+kind+".png"))
 		effect.effects.clear()
 		effect.queue_redraw()
+
+
+func verify_giant_target_edges(enemy: Node2D, output: String, label: String) -> void:
+	var board = scene._battlefield
+	var camera: Camera2D = scene._camera
+	camera.zoom = Vector2.ONE * scene._close_zoom()
+	camera.force_update_scroll()
+	await process_frame
+	var pixels := Vector2(root.size)
+	var view := Rect2(Vector2.ZERO, pixels)
+	for index in range(4):
+		var left := index % 2 == 0
+		var top := index < 2
+		var desired := Vector2(62.0 if left else pixels.x - 62.0, 164.0 if top else pixels.y * .76)
+		var bounds: Rect2 = board.actor_body_canvas_rect(enemy)
+		camera.position += (bounds.get_center() - desired) / camera.zoom
+		camera.force_update_scroll()
+		await process_frame
+		await RenderingServer.frame_post_draw
+		bounds = board.actor_body_canvas_rect(enemy)
+		assert(bounds.get_center().distance_to(desired) < 3.0, "Target must be framed by the chosen edge")
+		var panel: Rect2 = scene._hud.get_global_transform_with_canvas() * scene._hud._target_rect
+		assert(panel.has_area() and view.encloses(panel) and not panel.intersects(bounds),
+			"Panel must stay on-screen and clear of the projected target at corner %d" % index)
+		assert(root.get_texture().get_image().save_png(output.path_join("%s-giant-edge-%d.png" % [label, index])) == OK)
+	scene._end_player_turn()
+	await RenderingServer.frame_post_draw
+	assert(scene.turn_side == "enemy" and scene._hud.target_info.is_empty() and not scene._hud._target_rect.has_area())
+	assert(root.get_texture().get_image().save_png(output.path_join(label + "-giant-enemy-phase.png")) == OK)
+	print("NATIVE_GIANT_TARGET_EDGES_PASS ", label)

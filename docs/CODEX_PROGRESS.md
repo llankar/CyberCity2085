@@ -6913,3 +6913,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le panneau utilise la projection des volumes natifs des combattants visibles. Il cherche une position à côté ou au-dessus des silhouettes en évitant en priorité la cible. Les unités masquées par le brouillard ne déplacent plus le panneau. Le comportement d’infobulle sans ancre reste disponible.
 - Command Titan ciblé sur Server Room et Maintenance Depot en Full HD. Les deux tests passent avec un panneau sans intersection avec le volume projeté de la cible. Le modèle exact charge et les captures natives sont produites. Preuves sur E:/CyberCity2085-3d-lab/outputs/giant-target-panel.
 - TODO : vérifier les bords d’écran et les actions adverses. Les deux cadrages mesurés ne couvrent pas les scènes saturées ou tous les niveaux de zoom. Intégrer le code au prochain portable.
+
+### DONE — Ciblage d’un Titan aux bords d’écran et transition de phase
+
+- Deux scénarios Godot passent sur Server Room et Maintenance Depot, au zoom maximal. Les huit cadrages rapprochent le Command Titan de chaque bord. Le panneau reste dans la fenêtre et hors du volume projeté de la cible. Deux autres vues confirment sa disparition dès l’entrée en phase ennemie.
+- Journaux et planche sur E:/CyberCity2085-3d-lab/outputs/giant-target-edges. La transition est contrôlée dès sa première trame. Les animations adverses sous occultation restent à examiner séparément.
+- TODO : intégrer le panneau au prochain portable et contrôler un tir hostile derrière un mur proche.

@@ -1227,3 +1227,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Examiner Quadruped Siege, Spider Tank et Command Titan en déplacement et sous quatre angles natifs.
 
 - [x] Placer le panneau de ciblage en tenant compte des volumes 3D visibles.
+
+- [x] Vérifier le panneau de ciblage du Titan aux bords de l’écran et son retrait en phase ennemie.
