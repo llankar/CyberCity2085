@@ -117,6 +117,7 @@ ANIMATED_ACTOR_IDS = (
     "enemy_mutant_animal_07_vulture_raptor", "enemy_mutant_animal_15_cave_gorilla",
     "enemy_mutant_animal_20_bat_wing_dog",
     "robot_combat", "robot_support", "robot_k9_breacher", "robot_titan_combat",
+    "robot_recruit_assault", "robot_recruit_sentinel",
     "power_armor", "power_armor_heavy", "power_armor_aegis",
     "enemy_corp_37_power_armor_heavy", "enemy_corp_samurai_power_armor_heavy",
     "enemy_corp_37_power_armor_grunt", "enemy_corp_37_power_armor_elite",

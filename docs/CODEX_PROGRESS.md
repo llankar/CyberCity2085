@@ -7056,3 +7056,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - `godot_bridge.py` fournit un identifiant 3D explicite pour les recrues samouraïs, snipers et PSI. La sélection est déterministe par nom, réserve les modèles des agents nommés et évite les doublons dans une escouade tant que le rôle dispose de modèles libres. Le choix reste indépendant de l’ordre de sélection. Une autre composition peut résoudre une collision différemment. Aucun changement de sauvegarde.
 - 27 tests et 13 sous-tests du pont Godot passent. Un handoff produit par `build_godot_combat_payload` avec trois snipers et deux PSI charge cinq GLB exacts sur Convoy Crossing. La sélection native et quatre captures passent. Preuves sur E:/CyberCity2085-3d-lab/outputs/recruit-role-native.
 - TODO : poursuivre la diversité des robots recrutés et intégrer en fin de chantier au portable. Aucun test de campagne.
+
+### DONE — Châssis distincts pour les robots recrutés
+
+- Deux GLB de recrues utilisent des silhouettes de robots bipèdes déjà texturées, en livrées acier bleuté et ocre. Les deux prototypes conservent leurs données de maillage, de squelette et de mouvement et disposent d’une pose de garde. `godot_bridge.py` les assigne comme variantes visuelles et réserve le châssis de Wraith-7.
+- 28 tests et 13 sous-tests du pont Godot passent. Le handoff de Convoy Crossing charge trois robots distincts. Le test sélectionne marche, garde, tir et mêlée exactement sur les deux nouveaux châssis et vérifie que le canon fournit un point de départ. Il n’effectue pas de résolution de dégâts.
+- Les deux exports sont promus. Contrôle du sélecteur avec 260 exports d’acteurs, 122 identifiants de carte et 92 fichiers de carte. Preuves sur E:/CyberCity2085-3d-lab/outputs/recruit-robot-chassis. TODO : intégrer au portable et contrôler le rendu de leurs attaques en combat isolé. Aucun test de campagne.

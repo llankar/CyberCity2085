@@ -5,7 +5,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--boundary-aircraft", "--depth-fog", "--vehicle-parking", "--squad-angles", "--wreck-surfaces", "--impact-chassis", "--individual", "--recovery-wreck"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--boundary-aircraft", "--depth-fog", "--vehicle-parking", "--squad-angles", "--wreck-surfaces", "--impact-chassis", "--individual", "--recovery-wreck", "--recruit-robots"]),
 		"Expected handoff path, evidence directory and optional visual check")
 	var output := args[1]
 	root.size = Vector2i(1920,1080)
@@ -149,8 +149,48 @@ func run() -> void:
 		await capture_recovery_wreck(combat, output)
 	if "--impact-chassis" in args:
 		await capture_chassis_impacts(combat, output)
+	if "--recruit-robots" in args and not await capture_robot_recruit_actions(combat, output):
+		quit(1)
+		return
 	print("NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS")
 	quit()
+
+
+func capture_robot_recruit_actions(combat, output: String) -> bool:
+	const ACTION_CLIPS := {"move": "Walk", "cover": "CoverStudy", "fire": "Shoot", "melee": "Melee"}
+	var field = combat._battlefield
+	var count := 0
+	for index in combat.player_units.size():
+		var unit: Dictionary = combat.player_units[index]
+		if not str(unit.visual_asset).begins_with("robot_recruit_"):
+			continue
+		count += 1
+		var key := "p%d" % index
+		var token = combat._unit_tokens[key]
+		var clip: AnimationPlayer = field.actor_animation_player(key)
+		combat._camera.position = field.cell_to_world(unit.position) - Vector2(0, 60)
+		combat._camera.zoom = Vector2.ONE * combat._close_zoom()
+		combat._camera.force_update_scroll()
+		for action: String in ACTION_CLIPS:
+			var toward: Vector2 = field.cell_to_world(unit.position + Vector2i.RIGHT)
+			token.play_action(action, toward)
+			field.sync_environment_actor(combat._unit_tokens, key)
+			var expected: String = ACTION_CLIPS[action]
+			if clip == null or clip.assigned_animation != expected:
+				push_error("Missing native recruit action: " + str(unit.visual_asset) + "/" + expected)
+				return false
+			clip.advance(0.0)
+			clip.seek(minf(.22, clip.current_animation_length), true)
+			if action == "fire" and not field.weapon_muzzle_position(key, combat._unit_tokens).is_finite():
+				push_error("Robot recruit weapon muzzle unavailable")
+				return false
+			clip.pause()
+			await process_frame
+			await RenderingServer.frame_post_draw
+			if root.get_texture().get_image().save_png(output.path_join("%s-%s.png" % [unit.visual_asset, action])) != OK:
+				return false
+			print("NATIVE_ROBOT_RECRUIT ", unit.visual_asset, " ", expected)
+	return count == 2
 
 
 func capture_chassis_impacts(combat, output: String) -> void:

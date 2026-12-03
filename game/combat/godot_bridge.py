@@ -179,6 +179,7 @@ _NAMED_TACTICAL_APPEARANCES = {
     ("longshot", "sniper"): "agent_diverse_04_trench_sniper",
     ("oracle", "psi"): "agent_psi",
     ("null", "psi"): "agent_diverse_24_hooded_psion",
+    ("wraith-7", "robot"): "robot_combat",
 }
 _ROLE_TACTICAL_APPEARANCES = {
     "samurai": (
@@ -194,6 +195,7 @@ _ROLE_TACTICAL_APPEARANCES = {
         "agent_diverse_05_psi_doctor", "agent_diverse_08_holo_hacker",
         "agent_diverse_12_violet_fixer", "agent_diverse_24_hooded_psion",
     ),
+    "robot": ("robot_recruit_assault", "robot_recruit_sentinel", "robot_combat"),
 }
 
 

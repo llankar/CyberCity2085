@@ -63,6 +63,17 @@ def test_recruited_squad_reserves_story_appearances_and_uses_role_models():
     assert {unit["name"]: unit["visual_asset"] for unit in _squad_payload(reversed(agents), {})} == models
 
 
+def test_robot_recruits_use_distinct_chassis_alongside_wraith():
+    agents = [Character(name, role="robot") for name in ("Wraith-7", "Bastion", "Sentinel")]
+    squad = _squad_payload(agents, {})
+    assert squad[0]["visual_asset"] == "robot_combat"
+    assert {unit["visual_asset"] for unit in squad[1:]} == {"robot_recruit_assault", "robot_recruit_sentinel"}
+    for character, unit in zip(agents, squad, strict=True):
+        assert {k: v for k, v in unit.items() if k != "visual_asset"} == {
+            k: v for k, v in _agent_payload(character).items() if k != "visual_asset"
+        }
+
+
 def test_k9_campaign_model_survives_purchase_and_rename():
     assets = {asset.id: asset for asset in asset_catalog()}
     breacher = assets["cat_robot_k9"]

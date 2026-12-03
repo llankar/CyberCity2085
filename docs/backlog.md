@@ -1277,3 +1277,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Vérifier et intégrer la prise à deux mains alignée des snipers Corp 37 et Corp Samurai.
 
 - [x] Choisir des GLB distincts par rôle pour les recrues humaines et vérifier le handoff dans Godot.
+
+- [x] Intégrer deux châssis de recrues robots distincts de Wraith-7 et vérifier les clips natifs.

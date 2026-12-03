@@ -860,7 +860,7 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		body.scale *= 1.35
 		body.position.y += 0.18
 		actor.set_meta("cutaway_focus", Vector2(0.28, 0.38))
-	if visual_key == "robot_combat":
+	if visual_key == "robot_combat" or visual_key.begins_with("robot_recruit_"):
 		actor.set_meta("cutaway_focus", Vector2(0.65, 0.42))
 	if visual_key == "robot_k9_breacher":
 		body.scale *= 0.55
