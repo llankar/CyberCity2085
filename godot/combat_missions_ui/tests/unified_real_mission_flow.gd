@@ -132,9 +132,16 @@ func _check_native_units(scene, observed: Dictionary) -> bool:
 				scene.handoff.map.model_3d, key, token.unit_data.get("visual_asset", token.visual_key)])
 			quit(1)
 			return false
+		var actual := str(actor.get_meta("catalogue_model_key", ""))
+		var declared := str(token.unit_data.get("visual_asset", ""))
+		if not actual.begins_with("individual/") or (not declared.is_empty() and actual != "individual/" + declared):
+			push_error("Unexpected native actor on %s for %s: declared=%s, loaded=%s" % [
+				scene.handoff.map.model_3d, key, declared, actual])
+			quit(1)
+			return false
 		if not observed.has(key):
 			observed[key] = {
-				"asset": str(actor.get_meta("catalogue_model_key", "")),
+				"asset": actual,
 				"turn": scene.turn_number,
 			}
 	return true
@@ -206,8 +213,14 @@ func run() -> void:
 		assert(not scene.battle_ended, "retreat must require confirmation")
 		scene._execute_action("RETREAT")
 	while not scene.battle_ended and turns < 80 and actions < 320:
-		if require_native and not _check_native_units(scene, observed_native_units):
-			return
+		if require_native:
+			# process_frame fires before the battlefield synchronizes the model visibility.
+			if DisplayServer.get_name() == "headless":
+				scene._battlefield.sync_environment_actors(scene._unit_tokens, "p%d" % scene.active_player_index)
+			else:
+				await RenderingServer.frame_post_draw
+			if not _check_native_units(scene, observed_native_units):
+				return
 		if not resumed and actions > 0 and scene.turn_side == interrupt_phase:
 			scene.set_process(false)
 			await process_frame

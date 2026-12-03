@@ -269,8 +269,6 @@ func _process(delta: float) -> void:
 	if visual_mode and _battlefield.has_environment_model():
 		if _pending_camera_rotation != 0:
 			_apply_pending_camera_rotation()
-		# Keep the current framing readable while enemy actions play out.
-		_battlefield.sync_environment_actors(_unit_tokens, "p%d" % active_player_index)
 	if visual_mode and environment_depth_enabled and visual_quality>0 and not battle_ended:
 		_depth_occlusion_clock+=delta
 		if _depth_occlusion_clock>=.05:
@@ -279,10 +277,13 @@ func _process(delta: float) -> void:
 	if turn_side == "enemy":
 		if _enemy_handoff_pending:
 			_try_finish_enemy_turn()
-			return
-		enemy_turn_timer = maxf(0.0, enemy_turn_timer - delta)
-		if enemy_turn_timer <= 0.0 and _pending_player_impacts == 0:
-			_resolve_enemy_turn()
+		else:
+			enemy_turn_timer = maxf(0.0, enemy_turn_timer - delta)
+			if enemy_turn_timer <= 0.0 and _pending_player_impacts == 0:
+				_resolve_enemy_turn()
+	if visual_mode and _battlefield.has_environment_model():
+		# Enemy movement can reveal units during this frame.
+		_battlefield.sync_environment_actors(_unit_tokens, "p%d" % active_player_index)
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_RESIZED and _battlefield != null and not battle_ended:
