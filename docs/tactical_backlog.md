@@ -2890,3 +2890,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] GODOT-SQUAD-ANGLE-REVIEW — Quatre rotations exécutées sur Holo Square et Flooded Civic Square. Positions tactiques vérifiées.
 - [ ] GODOT-FLOODED-CIVIC-WRECK-FLOOR — Aplat flou sous l’épave visible au zoom de combat.
+
+- [x] GODOT-FLOODED-CIVIC-WRECK-PAVING — Textures de chaussée restaurées et épave du déploiement vérifiée, avec un raccord encore perceptible.

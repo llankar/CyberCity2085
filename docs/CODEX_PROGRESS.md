@@ -5816,3 +5816,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Holo Square, catalogue actif : les angles déclenchent la découpe ouest, nord-ouest ou des deux. Les surfaces révélées ont été examinées sur la planche. Les autres bâtiments restent hors de ce déploiement.
 - Flooded Civic Square : les quatre orientations passent sans découpe nécessaire au point de déploiement testé. La capture rapprochée fait ressortir un aplat sous l’épave, à reprendre. Sélection et déplacement du robot réussis sur les deux cartes.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/holo-square-tactical/angles et E:/CyberCity2085-3d-lab/outputs/flooded-civic-tactical.
+
+### DONE — Chaussée sous les épaves de Flooded Civic Square
+
+- finish_flooded_civic_wrecks.py réutilise des zones voisines de la chaussée sous sept empreintes d’épaves. L’essai qui corrigeait la couche sèche seule laissait l’aplat visible. La correction traite aussi la texture sous l’eau peu profonde.
+- Godot 4.6.3 Compatibility, Full HD : quatre orientations et déplacement du robot réussis. La comparaison montre des détails de chaussée rétablis sous l’épave près du déploiement. Un raccord demeure perceptible au zoom rapproché et les autres épaves restent à examiner individuellement.
+- GLB actif remplacé sur E: après sauvegarde. Seules les deux images de sol changent. Preuves : E:/CyberCity2085-3d-lab/outputs/flooded-civic-tactical/wreck-floor.
