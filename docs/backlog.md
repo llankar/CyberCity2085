@@ -1321,3 +1321,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Vérifier les trois véhicules de faction et leurs canaux PBR avec le Godot embarqué, à quatre angles.
 
 - [x] Ajouter des joints aux façades béton de Civic Center et promouvoir le GLB validé dans la sélection portable.
+
+- [x] Traiter en lot les façades de Riot Square, Civic Plaza 10/11 et Billboard Avenue 15/16 et vérifier leur sélection portable.

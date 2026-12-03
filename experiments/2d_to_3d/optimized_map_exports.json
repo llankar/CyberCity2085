@@ -178,5 +178,17 @@
   "maps_3d/city_district_civic_center.glb": {
     "source": "d65879ec1768ccc430dde770a7a425ae8b39407d6e102d46ea5dfde82e26e468",
     "optimized": "5982e84cad1c7bddc67cd14b6368e53a4ad3ec9fc43d93acb18748d00902bbf4"
+  },
+  "maps_3d/city_district_riot_square.glb": {
+    "source": "a57296349b9fbeeb56b414bf61f38fcbbf8a8f9c77f53d66cbad554709f5b110",
+    "optimized": "e893e8ce4122ff9a28698baa980d35caad3d2a0bee7dfd36e6a2ac24ef696f59"
+  },
+  "maps_3d/cybercity_street_10_civic_plaza.glb": {
+    "source": "67040d33cf9d2f205282fb870b7b60c998191e8852d103fd2ff629e36fdd0871",
+    "optimized": "e0da4da39290a5b606247f535f0a351294f4ed88fbb02f5cc632b817f6bef111"
+  },
+  "maps_3d/cybercity_street_15_billboard_avenue.glb": {
+    "source": "941a4fa716bc633782a5bb2561f93dda2560ff3222ae071680c161c00583beaf",
+    "optimized": "1e6e31f324bd1e1a89fd1c714d46e4c43d5977b9552595969467d712ee739590"
   }
 }
