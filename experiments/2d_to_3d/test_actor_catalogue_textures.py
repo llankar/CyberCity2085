@@ -135,6 +135,26 @@ def test_vtol_paint_and_wreck_keep_distinct_animation_coverage(airframe):
                 assert 0.0 < paint["metallicFactor"] < 1.0
 
 
+def test_military_aerial_wrecks_have_painted_static_hulls():
+    from glb_document import Glb
+    from portable_catalogue import LAB, STATIC_WRECK_IDS
+
+    directory = LAB / "current-catalogue/actors_3d/individual"
+    if not directory.is_dir():
+        pytest.skip("Experimental actor catalogue is not installed")
+    for key in STATIC_WRECK_IDS:
+        if not key.startswith("vehicle_aerial_military_"):
+            continue
+        model = Glb(directory / f"{key}.glb").doc
+        assert not model.get("animations"), key
+        painted = [
+            material["pbrMetallicRoughness"]
+            for material in model["materials"]
+            if "baseColorTexture" in material.get("pbrMetallicRoughness", {})
+        ]
+        assert painted and all(0.0 < paint["metallicFactor"] < 1.0 for paint in painted), key
+
+
 def test_combat_robot_finish_preserves_rig_and_embeds_sensor_texture():
     path = Path("E:/CyberCity2085-3d-lab/outputs/combat-robot-cannon/robot_combat.glb")
     if not path.is_file():

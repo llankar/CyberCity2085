@@ -6056,3 +6056,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Air Taxi, Cargo Lifter, News Drone Van et Courier Quadcopter utilisent une réponse de peinture moins métallique. Les versions intactes sont réglées à 0,48, les épaves à 0,55 pour garder leurs panneaux plus sombres. Huit GLB promus sur E: après vérification des tampons et sauvegarde des originaux.
 - Convoy Crossing, Godot 4.6.3 Compatibility, Full HD : quatre passes comparatives en deux groupes. Les identifiants exacts, la pose au sol des épaves et la sélection par profondeur passent. Les captures montrent les livrées sur le terrain. Les véhicules sont placés dans les emplacements du scénario de revue et leurs placements de campagne restent à vérifier.
 - Fichier : test_actor_catalogue_textures.py. Six tests ciblés passent. Captures et journaux : E:/CyberCity2085-3d-lab/outputs/civil-vtol-paint. Suite : examiner les épaves restantes par famille et les deux châssis terrestres civils encore entièrement métalliques.
+
+### DONE — Finition des neuf autres épaves militaires aériennes
+
+- Les neuf épaves militaires encore entièrement métalliques utilisent un réglage à 0,58. Les tampons des GLB sont identiques et la comparaison de leurs métadonnées confirme la conservation des maillages et textures. Neuf versions promues et originaux sauvegardés.
+- Ashfield Ruins, Godot 4.6.3, Compatibility, Full HD : six passes comparatives de trois épaves. Toutes chargent par identifiant, restent statiques et posées au sol. La sélection par profondeur passe. Les captures montrent les coques et silhouettes sur les gravats, dans les emplacements du scénario de revue.
+- Le test de test_actor_catalogue_textures.py couvre désormais les dix épaves militaires, dont le Gunship du lot précédent. Preuves : E:/CyberCity2085-3d-lab/outputs/military-vtol-wreck-finish. Suite : comparer les épaves civiles restantes et les châssis terrestres civils.
