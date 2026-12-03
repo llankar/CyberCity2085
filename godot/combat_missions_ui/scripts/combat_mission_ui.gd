@@ -3572,8 +3572,9 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 	var a: Vector2 = attacker.position-Vector2(0,attacker._sh*0.55)
 	var b: Vector2 = toward-Vector2(0,target._sh*0.5)
 	var throwing := kind == "fire" and str(attacker.unit_data.get("visual_asset", "")) == VisualFX.EXPLOSIVE_THROWER
-	if throwing and bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
-		_visual_fx.burst("explosion", b, b)
+	if action_type == "FIRE" and bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
+		if throwing:
+			_visual_fx.burst("explosion", b, b)
 		return 0.0
 	if action_name == "Servo Punch":
 		if bool(handoff.get("accessibility", {}).get("reduced_motion", false)):

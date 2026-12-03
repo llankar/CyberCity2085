@@ -193,13 +193,17 @@ func run() -> void:
 		missed.clear()
 		live.handoff["accessibility"] = {"reduced_motion": reduced}
 		live.player_units[0].ap = 4
+		live._visual_fx.effects.clear()
 		seed(miss_seed)
 		live._attack_enemy(0, "Rifle Burst")
 		assert(live.player_units[0].ap == 3 and live.enemy_units[0].hp == 92)
 		assert(missed.size() == (1 if reduced else 0))
+		assert(live._visual_fx.effects.is_empty() if reduced else live._visual_fx.effects.size() == 3,
+			"Reduced motion suppresses traveling tracers while normal mode shows the burst")
 		await create_timer(0.30).timeout
 		assert(missed.size() == 1, "A miss has exactly one audio event in either motion mode")
 	signals.audio_event.disconnect(record_miss)
+	live.handoff["accessibility"]["reduced_motion"] = false
 	var moving_target = live._unit_tokens.e0
 	var reaction_cell: Vector2i = live.enemy_units[0].position
 	var reaction_position: Vector2 = board.cell_to_world(reaction_cell)

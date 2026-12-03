@@ -5446,3 +5446,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le repère WeaponMuzzle suit le squelette du robot. La roquette et le flash partent de sa projection dans Godot. Le GLB actif conserve ses maillages, textures, matériaux et animations.
 - Godot 4.6.3, Convoy Crossing, 1080p : NATIVE_ROBOT_SALVO_PASS à longue portée (350 ms) et sur le GLB actif avec une cible éliminée et deux survivantes (240 ms). Le test compare la position initiale de la roquette à la projection du lanceur à 0,5 px près.
 - Captures, journaux et preuve de promotion : E:/CyberCity2085-3d-lab/outputs/combat-robot-muzzle. Suite : échantillonner le rythme et la lisibilité des autres familles d’actions.
+
+### DONE — Rafales en mouvements réduits
+
+- Le combat Godot supprime les trajectoires animées des tirs en mouvements réduits. Le retour de touche ou de raté est immédiat. En mode normal, Rifle Burst conserve ses trois traînées.
+- Godot 4.6.3, test weapon_balance_regression.gd : WEAPON_BALANCE_CHECKS_PASSED. Le scénario vérifie trois traînées en mode normal, aucune en mouvements réduits, un seul son de raté et un coût identique. Journal : E:/CyberCity2085-3d-lab/outputs/reduced-motion-rifle/weapon-balance.log.
+- Suite : vérifier la lisibilité et la synchronisation des tirs de réaction avec les déplacements natifs.

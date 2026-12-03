@@ -2784,3 +2784,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Missile Salvo conserve le vol lors des éliminations. Impacts et fin de mission synchronisés sur Convoy Crossing.
 
 - DONE — Missile Salvo part du lanceur animé du Combat Robot, avec un flash au départ. Vérifié sur Convoy Crossing.
+
+- DONE — Tirs sans trajectoire animée en mouvements réduits. Rafale normale et coût en PA couverts par la régression Godot.
