@@ -2887,3 +2887,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-HOLO-SQUARE-CUTAWAY-FLOOR — Dallage prolongé sous les six bâtiments et vue ouest vérifiée en combat.
 
 - [x] GODOT-HOLO-SQUARE-FACADE-PANELS — Texture de béton détaillée, comparaison tactique et promotion locale.
+
+- [x] GODOT-SQUAD-ANGLE-REVIEW — Quatre rotations exécutées sur Holo Square et Flooded Civic Square. Positions tactiques vérifiées.
+- [ ] GODOT-FLOODED-CIVIC-WRECK-FLOOR — Aplat flou sous l’épave visible au zoom de combat.

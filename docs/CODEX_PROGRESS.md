@@ -5809,3 +5809,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - La texture de béton existante reçoit des joints de panneaux décalés et des traces de ruissellement. La comparaison native en Full HD montre des pans plus structurés, avec un effet volontairement discret. Les éléments architecturaux restent ceux du GLB existant.
 - Le test Godot vérifie de nouveau le chargement exact des unités, la découpe d’escouade, la sélection par profondeur, la rotation et le déplacement. Le GLB candidat a été promu sur E: après sauvegarde. Seule l’image de couleur du béton diffère. Preuves : E:/CyberCity2085-3d-lab/outputs/holo-square-tactical/facades.
 - Suite : comparer les façades et les raccords de dallage sous les autres angles, puis reprendre un écart visible sur une autre famille de cartes.
+
+### DONE — Rotation tactique de Holo Square et Flooded Civic Square
+
+- native_squad_silhouette_capture.gd --squad-angles utilise la commande de rotation du jeu et prend quatre vues Full HD par carte. Les coordonnées de chaque agent restent identiques. La caméra revient à son orientation initiale.
+- Holo Square, catalogue actif : les angles déclenchent la découpe ouest, nord-ouest ou des deux. Les surfaces révélées ont été examinées sur la planche. Les autres bâtiments restent hors de ce déploiement.
+- Flooded Civic Square : les quatre orientations passent sans découpe nécessaire au point de déploiement testé. La capture rapprochée fait ressortir un aplat sous l’épave, à reprendre. Sélection et déplacement du robot réussis sur les deux cartes.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/holo-square-tactical/angles et E:/CyberCity2085-3d-lab/outputs/flooded-civic-tactical.

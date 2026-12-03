@@ -5,7 +5,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--boundary-aircraft", "--depth-fog", "--vehicle-parking"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--boundary-aircraft", "--depth-fog", "--vehicle-parking", "--squad-angles"]),
 		"Expected handoff path, evidence directory and optional visual check")
 	var output := args[1]
 	root.size = Vector2i(1920,1080)
@@ -117,6 +117,8 @@ func run() -> void:
 	print("MEAN_NATIVE_DRAW_CALLS ", draw_calls / 120.0)
 	if "--boundary-aircraft" in args:
 		await check_boundary_aircraft(combat, output)
+	if "--squad-angles" in args:
+		await capture_squad_angles(combat, output)
 	for index in combat.player_units.size():
 		if combat.player_units[index].visual_asset == "robot_combat":
 			if not await check_robot_cutaway(combat, index, output):
@@ -129,6 +131,30 @@ func run() -> void:
 		await check_native_depth_fog(field)
 	print("NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS")
 	quit()
+
+
+func capture_squad_angles(combat, output: String) -> void:
+	var field = combat._battlefield
+	var initial: int = field.environment_quarter_turns
+	var rotate := InputEventKey.new()
+	rotate.keycode = KEY_E
+	rotate.pressed = true
+	var positions: Array[Vector2i] = []
+	for unit in combat.player_units:
+		positions.append(unit.position)
+	for step in range(4):
+		var angle := posmod(initial + step, 4)
+		assert(field.environment_quarter_turns == angle)
+		combat._frame_squad()
+		combat._camera.force_update_scroll()
+		await process_frame
+		await RenderingServer.frame_post_draw
+		for index in positions.size():
+			assert(combat.player_units[index].position == positions[index])
+		assert(root.get_texture().get_image().save_png(output.path_join("squad-angle-%d.png" % angle)) == OK)
+		print_cutaway_groups(field, "squad-angle-%d" % angle)
+		combat._gui_input(rotate)
+	assert(field.environment_quarter_turns == initial)
 
 
 func measure_native_fog(field) -> void:
