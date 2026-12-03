@@ -23,6 +23,7 @@ func run() -> void:
 	var portable_root := ""
 	var asset_root := ""
 	var tracked_move_actor := ""
+	var source_handoff := ""
 	for i in range(args.size()-1):
 		if args[i]=="--output": output=args[i+1]
 		elif args[i]=="--map": selected_map=args[i+1]
@@ -38,7 +39,17 @@ func run() -> void:
 		elif args[i]=="--portable-root":portable_root=args[i+1]
 		elif args[i]=="--asset-root":asset_root=args[i+1]
 		elif args[i]=="--tracked-move":tracked_move_actor=args[i+1]
+		elif args[i]=="--handoff":source_handoff=args[i+1]
 	DirAccess.make_dir_recursive_absolute(output)
+	var authentic_payload: Dictionary = {}
+	if not source_handoff.is_empty():
+		var decoded: Variant = JSON.parse_string(FileAccess.get_file_as_string(source_handoff))
+		if not decoded is Dictionary or str(decoded.get("map", {}).get("model_3d", "")).is_empty():
+			push_error("Expected a mission handoff with a native 3D map")
+			quit(1)
+			return
+		authentic_payload = decoded
+		selected_map = str(authentic_payload.map.path).get_file().get_basename()
 	# Persist completed maps across an interrupted desktop/environment session.
 	# A changed renderer or resource catalogue invalidates old checkpoints.
 	var fingerprint_parts: Array[String]=[]
@@ -51,6 +62,8 @@ func run() -> void:
 		if filename.get_extension() == "png":
 			fingerprint_parts.append(filename + FileAccess.get_sha256(surface_dir.path_join(filename)))
 	if not reference_catalog.is_empty():fingerprint_parts.append(FileAccess.get_sha256(reference_catalog))
+	if not source_handoff.is_empty():fingerprint_parts.append(FileAccess.get_sha256(source_handoff))
+	fingerprint_parts.append(str([gpu_benchmark, benchmark_frames, "--benchmark-active-effects" in args]))
 	fingerprint_parts.append(str([selected_size,capture_quality,"--entities" in args,art_review,candidate_ratio,scale_comparison,"--isometric" in args,tracked_move_actor,"--tracked-turn" in args,"--armor-pair" in args,portable_root,asset_root]))
 	var fingerprint:=str(fingerprint_parts).sha256_text()
 	var focus_art: Dictionary=preload("res://scripts/environment_catalog.gd").art_maps().duplicate(true)
@@ -120,13 +133,15 @@ func run() -> void:
 				{"name": "Mantis", "asset_type": "power_armor", "visual_asset": "power_armor", "hp": 40, "action_points": 4, "actions": ["Move", "Defend", "Rifle Burst", "Servo Punch"]},
 				{"name": "Aegis", "asset_type": "power_armor", "visual_asset": "power_armor_aegis", "hp": 40, "action_points": 4, "actions": ["Move", "Defend", "Plasma Shot", "Shield Bash"]},
 			]
+		if not authentic_payload.is_empty():
+			payload = authentic_payload
 		file.store_string(JSON.stringify(payload));file.close()
 		var started_usec:=Time.get_ticks_usec()
 		seed(2085)
 		scene=load("res://scenes/combat_mission_ui.tscn").instantiate()
 		scene.handoff_path=output.path_join("handoff.json")
 		root.add_child(scene)
-		if not portable_maps.is_empty() and not scene._battlefield.has_environment_model():
+		if (not portable_maps.is_empty() or not authentic_payload.is_empty()) and not scene._battlefield.has_environment_model():
 			push_error("Portable capture fell back from native 3D: " + name)
 			quit(1)
 			return
@@ -271,6 +286,21 @@ func run() -> void:
 			if "--benchmark-active-effects" in args:
 				benchmark["active_effects"] = await benchmark_rendered_frames(benchmark_frames, true)
 		catalogue_report.append({"human_ratio_requested":candidate_ratio,"human_ratio_applied":scene._battlefield.human_height_ratio,"scale_comparison_only":scale_comparison,"scale_calibration_status":"NOT VERIFIED","map":name+".png","elapsed_ms":(Time.get_ticks_usec()-started_usec)/1000.0,"static_memory_bytes":OS.get_static_memory_usage(),"props":scene._visual_obstacles.size(),"rendered_sprites":active_sprites,"projection":"top_down" if scene._battlefield.top_down else "isometric","native_render":true,"projection_and_zoom_checked":polish or art_review,"capture_signature":fingerprint,"entity_families_checked":"--entities" in args,"vehicle_count":scene.vehicle_units.size(),"gpu_benchmark":benchmark})
+		if not authentic_payload.is_empty():
+			var enemies: Array[Dictionary] = []
+			for index in scene.enemy_units.size():
+				var enemy: Dictionary = scene.enemy_units[index]
+				var key := "e%d" % index
+				var token = scene._unit_tokens.get(key)
+				enemies.append({
+					"theme": enemy.get("enemy_theme", ""),
+					"subtype": enemy.get("enemy_subtype", ""),
+					"visual_asset": enemy.get("visual_asset", ""),
+					"token_visual": token.visual_key if is_instance_valid(token) else "",
+					"native_model": scene._battlefield._actor_models.has(key),
+				})
+			catalogue_report[-1].merge({"mission": payload.mission.id, "mission_theme": payload.mission.enemy_theme, "enemies": enemies})
+		catalogue_report[-1]["native_render"] = scene._battlefield.has_environment_model()
 		var report:=FileAccess.open(output.path_join("native-report.json"),FileAccess.WRITE)
 		report.store_string(JSON.stringify(catalogue_report,"  "));report.close()
 		scene.queue_free();await process_frame
@@ -288,6 +318,7 @@ func benchmark_rendered_frames(frame_count: int, active_effects := false) -> Dic
 	var bursts := 0
 	var next_burst := 0
 	var started:=Time.get_ticks_usec()
+	var previous_frame := started
 	for frame in range(frame_count):
 		scene._camera.position+=Vector2(sin(float(frame)*.11),cos(float(frame)*.07))*.22
 		scene._camera.zoom=Vector2.ONE*(scene._overview_zoom()*(1.0+sin(float(frame)*.031)*.025))
@@ -299,9 +330,10 @@ func benchmark_rendered_frames(frame_count: int, active_effects := false) -> Dic
 			scene._visual_fx.burst("explosion", Vector2.ZERO, target, 0.24)
 			bursts += 3
 			next_burst = Time.get_ticks_usec() + 350000
-		var before:=Time.get_ticks_usec()
 		await RenderingServer.frame_post_draw
-		samples.append((Time.get_ticks_usec()-before)/1000.0)
+		var rendered := Time.get_ticks_usec()
+		samples.append((rendered-previous_frame)/1000.0)
+		previous_frame = rendered
 	var elapsed_ms:=(Time.get_ticks_usec()-started)/1000.0
 	samples.sort()
 	var total:=0.0
@@ -316,7 +348,7 @@ func benchmark_rendered_frames(frame_count: int, active_effects := false) -> Dic
 		"elapsed_ms":elapsed_ms,
 		"average_frame_ms":total/samples.size(),
 		"p95_frame_ms":samples[p95_index],
-		"minimum_fps":1000.0/maxf(samples[p95_index],.001),
+		"fps_at_p95_frame_time":1000.0/maxf(samples[p95_index],.001),
 		"average_fps":float(frame_count)*1000.0/maxf(elapsed_ms,.001),
 		"static_memory_bytes":OS.get_static_memory_usage(),
 		"peak_static_memory_bytes":OS.get_static_memory_peak_usage()

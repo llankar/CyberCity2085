@@ -2960,3 +2960,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-K9-COMBAT-ACTIONS — Modèle K-9 raccordé et déplacement vérifié. Shock Burst et Grenade à capturer en mission isolée.
 - [x] 3D-TITAN-COMBAT-ROBOT — Châssis et deux actions du Titan vérifiés en combat isolé.
 - [x] 3D-AEGIS-EQUIPMENT ? Bouclier et ancrage du canon v?rifi?s dans Godot.
+- [x] GODOT-REGIONAL-HANDOFF-PERF — Onze handoffs, dix cartes, 37 ennemis natifs et mesures Full HD.
