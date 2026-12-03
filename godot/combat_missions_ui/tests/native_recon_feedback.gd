@@ -31,6 +31,10 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 	root.size = Vector2i(1920, 1080)
 	var actor_name: String = {"robot_k9_breacher": "K-9 Breacher", "robot_titan_combat": "Titan", "robot_support": "Phantom", "power_armor_aegis": "Aegis"}[model_id]
 	var asset_type: String = {"robot_support": "support_robot", "power_armor_aegis": "power_armor"}.get(model_id, "combat_robot")
+	var asset := {"id": model_id, "name": actor_name, "asset_type": asset_type, "hp": 40,
+		"aim": 100, "action_points": 4, "visual_asset": model_id}
+	if model_id != "robot_support":
+		asset["actions"] = ["Move", action]
 	var handoff := output.path_join("handoff.json")
 	var file := FileAccess.open(handoff, FileAccess.WRITE)
 	file.store_string(JSON.stringify({
@@ -40,13 +44,16 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 		"map": {"path": "assets/maps/%s.png" % map_id, "environment": "city" if map_id.begins_with("city_") else "wasteland",
 			"model_3d": catalogue.path_join("maps_3d/%s.glb" % map_id)},
 		"mission": {"title": actor_name + " combat feedback", "starting_enemy_count": 1, "risk_level": 3},
-		"support_assets": [{"id": model_id, "name": actor_name, "asset_type": asset_type, "hp": 40, "aim": 100, "action_points": 4, "visual_asset": model_id, "actions": ["Move", action]}],
+		"support_assets": [asset],
 	}))
 	file.close()
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
 	scene.handoff_path = handoff
 	root.add_child(scene)
 	await create_timer(0.25).timeout
+	if model_id == "robot_support":
+		var available: Array = scene.player_units[0].available_actions
+		assert("EMP Pulse" in available and "Sensor Lock" in available and "Missile Salvo" not in available)
 	var board = scene._battlefield
 	assert(board.has_environment_model())
 	board._actor_root = catalogue.path_join("actors_3d")

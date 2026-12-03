@@ -1307,3 +1307,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Réconcilier la couverture de 256 GLB et vérifier la résolution native des clips, y compris les actions de soutien. La qualité artistique et les combats représentatifs restent en cours.
 
 - [x] Rejouer le soin du drone et les salves Titan/K-9 sur le catalogue actif. L’équilibrage comparé des options de soutien reste en cours.
+
+- [x] Restaurer les armes de reconnaissance de Phantom lors d’un handoff ancien sans liste d’actions. Vérifier leurs effets et le compromis précision/dégâts.
