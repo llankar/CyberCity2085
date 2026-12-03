@@ -335,14 +335,17 @@ func _draw_target() -> void:
 	_target_rect = rect
 	var edge := Vector2(rect.position.x if rect.get_center().x>anchor.x else rect.end.x,clampf(anchor.y,rect.position.y+28,rect.end.y-28))
 	var elbow := Vector2(edge.x+(-24 if edge.x>anchor.x else 24),edge.y)
-	var link := PackedVector2Array([anchor,elbow,edge])
 	if linked:
+		var native_target: bool = not target_anchor_node.model_body_visible and target_anchor_node.native_target_local.is_finite()
+		var endpoint := anchor
+		if native_target:
+			var body: Rect2 = target_anchor_node.get_global_transform_with_canvas() * target_anchor_node._target_frame_rect()
+			endpoint.x = maxf(anchor.x + 14.0, body.end.x + 4.0) if edge.x > anchor.x else minf(anchor.x - 14.0, body.position.x - 4.0)
+			endpoint.x = clampf(endpoint.x, minf(anchor.x, elbow.x), maxf(anchor.x, elbow.x))
+		var link := PackedVector2Array([endpoint,elbow,edge])
 		draw_polyline(link,Color(ENEMY_COL,0.12),6,true)
 		draw_polyline(link,Color(ENEMY_COL,0.9),1.5,true)
-		if not target_anchor_node.model_body_visible and target_anchor_node.native_target_local.is_finite():
-			draw_arc(anchor, 10.0, 0, TAU, 24, Color(0.06, 0.015, 0.02), 4.0, true)
-			draw_arc(anchor, 10.0, 0, TAU, 24, ENEMY_COL, 1.8, true)
-		else:
+		if not native_target:
 			draw_circle(anchor,3,ENEMY_COL)
 	_panel(rect,ENEMY_COL)
 	draw_rect(rect.grow(2),Color(ENEMY_COL,0.10),false,5)

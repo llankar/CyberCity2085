@@ -5761,3 +5761,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - La capture Full HD montrait le signe moins contre le bord, malgré un rectangle de texte entièrement visible. unit_visual.gd réserve une marge proportionnelle à la taille du texte pour son contour.
 - native_enemy_hit_batch.gd --edge vérifie un tir réel à 11 dégâts contre Four Arm Brawler, Armored Queen et Long Claw. La barre est partiellement hors champ, le texte garde sa marge et chaque modèle joue Hit puis Idle. Godot 4.6.3 Compatibility, RTX 5070 Ti : les trois cas passent et le recadrage final est inspecté. Weapon Balance passe aussi en headless.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/impact-feedback-edge, native-margin.log, weapon-margin.log et edge-final.png. Cette caméra coupe les corps par construction. Suite : comparer leurs réactions et silhouettes avec les corps entièrement en vue au zoom tactique.
+
+### DONE — Dégager les silhouettes ciblées lors des impacts
+
+- Sur Convoy Crossing, le cercle du panneau cible couvrait le torse des trois ennemis observés. visual_hud.gd relie désormais le panneau au côté du cadre de ciblage pour les modèles natifs.
+- native_enemy_hit_batch.gd --compare capture Idle et Hit en Full HD au cadrage tactique. Godot 4.6.3 confirme les 11 dégâts, Hit puis Idle pour Four Arm Brawler, Armored Queen et Long Claw. La comparaison avant/après inspectée montre des torses dégagés. La réaction du Long Claw reste discrète sur le sol chargé.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/native-hit-silhouettes/side-link. Suite : examiner le contraste et l’amplitude des réactions sur d’autres terrains.

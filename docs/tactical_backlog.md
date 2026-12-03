@@ -2871,3 +2871,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-IMPACT-FEEDBACK-EDGE — Messages d’impact cadrés et séparés dans le scénario de barre de vie partiellement hors champ.
 
 - [x] GODOT-IMPACT-OUTLINE-EDGE — Marge du contour vérifiée sur trois impacts de tir natifs, avec capture Full HD.
+
+- [x] GODOT-NATIVE-TARGET-SILHOUETTE — Liaison du panneau déplacée sur le côté. Trois réactions natives capturées sur Convoy Crossing.

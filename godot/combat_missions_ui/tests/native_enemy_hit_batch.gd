@@ -11,8 +11,8 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--finish", "--edge"]),
-		"Expected starter handoff, evidence directory and optional --finish or --edge")
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--finish", "--edge", "--compare"]),
+		"Expected starter handoff, evidence directory and optional --finish, --edge or --compare")
 	root.size = Vector2i(1920, 1080)
 	var combat = load("res://scenes/combat_mission_ui.tscn").instantiate()
 	combat.handoff_path = args[0]
@@ -34,14 +34,14 @@ func run() -> void:
 		quit()
 		return
 	for id: String in ENEMIES:
-		if not await check_hit(combat, target_cell, id, args[1], "--edge" in args):
+		if not await check_hit(combat, target_cell, id, args[1], args[2] if args.size() == 3 else ""):
 			quit(1)
 			return
 	print("NATIVE_ENEMY_HIT_BATCH_PASS")
 	quit()
 
 
-func check_hit(combat, target_cell: Vector2i, id: String, output: String, edge: bool) -> bool:
+func check_hit(combat, target_cell: Vector2i, id: String, output: String, mode: String) -> bool:
 	var enemy: Dictionary = combat.enemy_units[0]
 	enemy.merge({"position": target_cell, "hp": 70, "max_hp": 70, "visual_asset": id}, true)
 	combat.player_units[1].ap = 4
@@ -57,12 +57,15 @@ func check_hit(combat, target_cell: Vector2i, id: String, output: String, edge: 
 	assert(animation.current_animation == "Idle")
 	combat._camera.position = combat._unit_tokens.e0.position
 	combat._camera.force_update_scroll()
+	if mode == "--compare":
+		await RenderingServer.frame_post_draw
+		assert(root.get_texture().get_image().save_png(output.path_join(id + "-idle.png")) == OK)
 	seed(1)
 	combat._on_unit_clicked(0, true)
 	assert(enemy.hp == 59 and combat.player_units[1].ap == 2)
 	assert(animation.current_animation == "Idle")
 	var token = combat._unit_tokens.e0
-	if edge:
+	if mode == "--edge":
 		combat._camera.force_update_scroll()
 		var canvas: Transform2D = token.get_canvas_transform()
 		var bar_center: Vector2 = token.get_global_transform_with_canvas() * token._health_bar_rect().get_center()
@@ -74,7 +77,7 @@ func check_hit(combat, target_cell: Vector2i, id: String, output: String, edge: 
 	assert(animation.current_animation == "Hit")
 	await create_timer(0.10).timeout
 	await RenderingServer.frame_post_draw
-	if edge:
+	if mode == "--edge":
 		var bar: Rect2 = token.get_global_transform_with_canvas() * token._health_bar_rect()
 		var label: Label = token._feedback_label
 		assert(is_instance_valid(label) and label.text == "-11")
