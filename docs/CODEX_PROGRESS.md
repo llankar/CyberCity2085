@@ -6521,3 +6521,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Planche de six cadrages représentatifs et inventaire par identifiant : E:/CyberCity2085-3d-lab/outputs/dec03-map-tactical-review/package-final-candidate, art-family-review-detail.png et art-family-evidence.json. Les cadres proviennent de lots antérieurs. Certains modèles biologiques restent uniformes sur les gravats et les véhicules clairs sont plus faciles à lire. La planche ne certifie pas la finition individuelle.
 - Quatre anciennes assertions reflétaient des exports antérieurs aux retouches de géométrie et aux chaînons animés. Les tests vérifient maintenant le matériau texturé et les clips de l’export livré, puis la couverture exacte des dix roues et des 72 chaînons du Railgun Destroyer. 93 tests passent.
 - TODO : échantillon récent des variantes biologiques les moins contrastées et confrontation à plusieurs terrains, puis bilan d’équilibre.
+
+
+### DONE — Contraste tactique du Long Claw et du Four Arm Brawler
+
+- finish_biological_albedo.py rehausse les détails sombres de deux textures existantes. Le Long Claw se détache plus nettement des gravats et des murs bleus par un teint plus froid. Le changement du Four Arm Brawler est plus discret.
+- Les quatre captures Godot avant et après passent sur Convoy Crossing et Server Room, au zoom de combat et avec les identifiants exacts. La scène de revue met les modèles aux emplacements alliés pour les comparer. Les buffers d’origine, les UV, le rig et les animations sont conservés. Les deux exports ont été promus sur E: et 95 tests passent.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/biological-tactical-contrast. TODO : vérifier les deux modèles en action avec l’IA, poursuivre le bilan d’équilibre et actualiser la livraison portable après intégration.

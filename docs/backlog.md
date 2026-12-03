@@ -1141,3 +1141,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Vérifier le rythme des tours dans les deux variantes de Ruined Clinic avec le Godot du package.
 
 - [x] Vérifier la répartition des 250 modèles et les animations du train de roulement du Railgun Destroyer dans le catalogue livré.
+
+- [x] Rehausser le contraste du Long Claw et du Four Arm Brawler au zoom de combat sur deux terrains.

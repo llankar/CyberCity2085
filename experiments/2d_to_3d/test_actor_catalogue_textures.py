@@ -324,6 +324,29 @@ def test_armored_vehicle_release_keeps_textured_paint_and_articulation(key, meta
         assert paint["doubleSided"] is True
 
 
+@pytest.mark.parametrize("key", [
+    "enemy_mutant_04_four_arm_brawler",
+    "enemy_starver_20_long_claw",
+])
+def test_biological_albedo_grade_preserves_mesh_and_motion(key):
+    from copy import deepcopy
+    from finish_biological_albedo import grade_albedo
+    from glb_document import Glb
+    from portable_catalogue import LAB
+
+    path = LAB / "current-catalogue/actors_3d/individual" / f"{key}.glb"
+    if not path.is_file():
+        pytest.skip("Experimental actor catalogue is not installed")
+    model = Glb(path)
+    original = deepcopy(model.doc)
+    binary = bytes(model.bin)
+    grade_albedo(model, key)
+    for section in ("nodes", "meshes", "skins", "animations", "accessors", "materials"):
+        assert model.doc[section] == original[section]
+    assert model.bin[:len(binary)] == binary
+    assert model.doc["images"] != original["images"]
+
+
 def test_shared_portable_map_files_preserve_source_geometry():
     from collections import defaultdict
     from hashlib import file_digest

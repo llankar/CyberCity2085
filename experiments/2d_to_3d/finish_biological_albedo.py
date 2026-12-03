@@ -1,0 +1,34 @@
+"""Lift dark albedo details on two biological enemies at tactical scale."""
+from io import BytesIO
+
+from PIL import Image
+
+
+PROFILES = {
+    "enemy_mutant_04_four_arm_brawler": (.86, (1.07, 1.01, .96)),
+    "enemy_starver_20_long_claw": (.79, (.95, 1.02, 1.13)),
+}
+
+
+def grade_albedo(model, key):
+    gamma, gains = PROFILES[key]
+    doc = model.doc
+    material, = doc["materials"]
+    pbr = material["pbrMetallicRoughness"]
+    texture = doc["textures"][pbr["baseColorTexture"]["index"]]
+    image = doc["images"][texture["source"]]
+    view = doc["bufferViews"][image["bufferView"]]
+    start = view.get("byteOffset", 0)
+    with Image.open(BytesIO(model.bin[start:start + view["byteLength"]])) as source:
+        rgba = source.convert("RGBA")
+    tables = [min(255, round(255 * (value / 255) ** gamma * gain))
+              for gain in gains for value in range(256)]
+    graded = rgba.point(tables + list(range(256)))
+    if graded.getextrema()[3] == (255, 255):
+        graded = graded.convert("RGB")
+    encoded = BytesIO()
+    graded.save(encoded, "PNG", optimize=True)
+    model.bin.extend(b"\0" * (-len(model.bin) % 4))
+    image.update(bufferView=len(doc["bufferViews"]), mimeType="image/png")
+    doc["bufferViews"].append({"buffer": 0, "byteOffset": len(model.bin), "byteLength": encoded.tell()})
+    model.bin.extend(encoded.getvalue())
