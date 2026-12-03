@@ -6116,3 +6116,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - equip_aegis_shield.py réutilise le bouclier texturé du Raider. Sa géométrie et ses UV suivent l’avant-bras droit. Le point de sortie du canon suit l’avant-bras gauche. Le GLB d’origine est sauvegardé et ses animations de tir, mêlée et garde sont conservées.
 - Godot 4.6.3 sur Convoy Crossing : captures Full HD et contrôle headless du chargement du bouclier, du clip Shield Bash et de l’origine réelle de Plasma Shot. Trois tests Python passent. Preuves : E:/CyberCity2085-3d-lab/outputs/aegis-equipped.
 - TODO : comparer Mantis et Aegis ensemble en mouvement. Shield Bash emploie toujours le clip de mêlée existant.
+
+### DONE — Comparaison en mouvement du Mantis et de l’Aegis
+
+- Le scénario --armor-pair déploie les deux armures avec leurs commandes respectives. Sur Convoy Crossing, chaque modèle exact joue Walk pendant un déplacement de deux cases pour 2 PA. Les barres de vie restent au-dessus de leur repère 3D pendant le mouvement.
+- Fichier : capture_combat_21.gd. Godot 4.6.3, Compatibility, Full HD : deux déplacements vérifiés dans la même scène. Captures au zoom tactique et journal : E:/CyberCity2085-3d-lab/outputs/armor-pair/close. Une alerte SDL de calibration de manette apparaît dans le journal.
+- TODO : auditer les familles de cartes et les thèmes réellement choisis par le pont de mission, puis échantillonner les performances sur les variantes de terrain représentatives.

@@ -51,7 +51,7 @@ func run() -> void:
 		if filename.get_extension() == "png":
 			fingerprint_parts.append(filename + FileAccess.get_sha256(surface_dir.path_join(filename)))
 	if not reference_catalog.is_empty():fingerprint_parts.append(FileAccess.get_sha256(reference_catalog))
-	fingerprint_parts.append(str([selected_size,capture_quality,"--entities" in args,art_review,candidate_ratio,scale_comparison,"--isometric" in args,tracked_move_actor,"--tracked-turn" in args,portable_root,asset_root]))
+	fingerprint_parts.append(str([selected_size,capture_quality,"--entities" in args,art_review,candidate_ratio,scale_comparison,"--isometric" in args,tracked_move_actor,"--tracked-turn" in args,"--armor-pair" in args,portable_root,asset_root]))
 	var fingerprint:=str(fingerprint_parts).sha256_text()
 	var focus_art: Dictionary=preload("res://scripts/environment_catalog.gd").art_maps().duplicate(true)
 	if not reference_catalog.is_empty():
@@ -114,6 +114,12 @@ func run() -> void:
 				payload["support_assets"][1]["visual_asset"] = "robot_combat"
 		if not tracked_move_actor.is_empty():
 			payload.squad[0]["visual_asset"] = tracked_move_actor
+		if "--armor-pair" in args:
+			payload.squad = []
+			payload["support_assets"] = [
+				{"name": "Mantis", "asset_type": "power_armor", "visual_asset": "power_armor", "hp": 40, "action_points": 4, "actions": ["Move", "Defend", "Rifle Burst", "Servo Punch"]},
+				{"name": "Aegis", "asset_type": "power_armor", "visual_asset": "power_armor_aegis", "hp": 40, "action_points": 4, "actions": ["Move", "Defend", "Plasma Shot", "Shield Bash"]},
+			]
 		file.store_string(JSON.stringify(payload));file.close()
 		var started_usec:=Time.get_ticks_usec()
 		seed(2085)
@@ -158,6 +164,20 @@ func run() -> void:
 				if not await verify_tracked_move(tracked_move_actor, output, "--tracked-turn" in args):
 					quit(1)
 					return
+				tracked_move_checked = true
+			if "--armor-pair" in args and not tracked_move_checked:
+				var board = scene._battlefield
+				var first: Vector2 = board.cell_to_world(scene._cell_position(scene.player_units[0]))
+				var second: Vector2 = board.cell_to_world(scene._cell_position(scene.player_units[1]))
+				scene._camera.position = first.lerp(second, 0.5)
+				scene._camera.zoom = Vector2.ONE * scene._close_zoom()
+				scene._camera.force_update_scroll()
+				for index in range(2):
+					scene.active_player_index = index
+					scene._sync_display()
+					if not await verify_tracked_move(["power_armor", "power_armor_aegis"][index], output, false):
+						quit(1)
+						return
 				tracked_move_checked = true
 			if "--prop-focus" in args or "--new-prop-focus" in args or "--assembly-focus" in args or "--furniture-focus" in args:
 				var annotations: Array=focus_art.get(name+".png",{}).get("props",[])
@@ -337,11 +357,17 @@ func verify_tracked_move(visual_id: String, output: String, turn_camera: bool) -
 	var observed_airframe_move := false
 	var uses_wheels := model.has_meta("wheel_radius")
 	var observed_wheel_move := false
+	var observed_armor_walk := false
+	var is_armor := visual_id in ["power_armor", "power_armor_aegis"]
 	var captured_movement := false
 	for frame in range(240):
 		await RenderingServer.frame_post_draw
 		if token.is_moving() and model.position.distance_to(origin) > 0.01:
 			observed_interpolation = true
+			if is_armor:
+				var player := model.get_meta("animation_player") as AnimationPlayer
+				observed_armor_walk = observed_armor_walk or player.current_animation == "Walk"
+				assert(token._health_bar_rect(false).end.y < token.native_health_top)
 			if model.has_meta("vehicle_bounds"):
 				var bounds: AABB = model.get_meta("vehicle_bounds")
 				var projected_top := INF
@@ -366,6 +392,7 @@ func verify_tracked_move(visual_id: String, output: String, turn_camera: bool) -
 	assert(observed_interpolation and captured_movement and not token.is_moving())
 	assert(airframe == null or observed_airframe_move)
 	assert(not uses_wheels or observed_wheel_move)
+	assert(not is_armor or observed_armor_walk)
 	var expected := Vector3(route[-1].x + 0.5 - board.GRID_COLS * 0.5, 0.0,
 		route[-1].y + 0.5 - board.GRID_ROWS * 0.5)
 	assert(model.position.distance_to(expected) < 0.001)
