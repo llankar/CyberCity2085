@@ -2894,3 +2894,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-FLOODED-CIVIC-WRECK-PAVING — Textures de chaussée restaurées et épave du déploiement vérifiée, avec un raccord encore perceptible.
 
 - [x] GODOT-FLOODED-CIVIC-WRECK-REVIEW — Sept empreintes examinées, donneur du trottoir nord corrigé et vérifié en combat.
+
+- [x] GODOT-TRANSIT-PRODUCTION-REVIEW — Quatre cartes ferroviaires vérifiées en combat. Ouvertures du GLB actif Subway Platform contrôlées directement.
+- [ ] GODOT-FREIGHT-YARD-SURFACE — Raccord de sol étiré près du déploiement, à localiser dans la texture.

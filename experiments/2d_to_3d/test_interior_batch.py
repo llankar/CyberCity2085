@@ -311,13 +311,18 @@ def test_research_lab_partition_crowns_separate_at_intersections():
 
 
 def test_subway_platform_wall_crowns_stop_at_both_track_exits():
+    import os
     import json
     from pathlib import Path
     import struct
 
     import pytest
 
-    path = Path("E:/CyberCity2085-3d-lab/generated/phase2/metro293/environment.glb")
+    catalogue = os.environ.get("CYBERCITY_3D_TEST_CATALOGUE")
+    path = (Path(catalogue) / "maps_3d/city_transit_subway_platform.glb" if catalogue else
+            Path("E:/CyberCity2085-3d-lab/generated/phase2/metro293/environment.glb"))
+    if catalogue:
+        assert path.is_file(), f"Production Subway Platform missing from {catalogue}"
     if not path.is_file():
         pytest.skip("Build the experimental Subway Platform on E: first")
     with path.open("rb") as model:

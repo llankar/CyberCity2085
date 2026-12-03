@@ -5828,3 +5828,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - native_squad_silhouette_capture.gd --wreck-surfaces cadre chaque empreinte à la même échelle dans la scène 3D. Le brouillard est levé dans la prise de vue de test. La planche du catalogue actif révèle que le donneur du trottoir nord chevauchait un aplat de bâtiment.
 - Le donneur nord est remplacé par de la chaussée inondée voisine et le GLB est promu après sauvegarde. La capture montre la matière retrouvée. Des raccords légers restent visibles autour des carrosseries, ainsi que des débris peints près des trottoirs.
 - Godot 4.6.3, Compatibility, Full HD : sept captures par version, sélection par profondeur et déplacement du robot réussis. Vérification du GLB : seules les deux images de sol changent. Preuves : E:/CyberCity2085-3d-lab/outputs/flooded-civic-tactical/wreck-review et north-curb. Suite : comparer une autre famille de cartes au zoom tactique.
+
+### DONE — Revue du catalogue ferroviaire actif
+
+- Godot 4.6.3 Compatibility, Full HD : Subway Platform, Train Tunnel, Metro Interchange et Freight Yard chargent les six modèles, passent quatre rotations à positions tactiques constantes, puis la sélection par profondeur et le déplacement du robot.
+- test_interior_batch.py accepte le catalogue actif via CYBERCITY_3D_TEST_CATALOGUE. Le test Subway Platform vérifie directement les triangles des murs ouest et est : aucun ne traverse l’ouverture des voies et les couronnes texturées restent présentes sur les deux flancs. Résultat : un test réussi, 29 désélectionnés.
+- La planche inspectée montre des raccords de sol étirés derrière la façade de Freight Yard au déploiement. Preuves : E:/CyberCity2085-3d-lab/outputs/transit-production-cutaway. Suite : comparer ce raccord de Freight Yard aux relevés et traiter les surfaces sans modifier les voies.
