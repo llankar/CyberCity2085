@@ -24,6 +24,14 @@ def finish(glb: Glb, profile: str = "transit") -> int:
     elif profile == "industrial":
         surfaces = {"Partition cap", "Interior service steel", "Server bank graphite",
                     "Substation conduit metal", "Substation switchgear casing"}
+    color_texture = steel["baseColorTexture"]
+    if profile == "clinic":
+        from finish_wasteland_surfaces import add_surface_wear
+
+        surfaces = {"Interior service steel", "Equipment enamel", "Brushed equipment worktop",
+                    "Scanner blue steel enamel", "Cabinet worn enamel"}
+        # Light, neutral grain preserves the clinic's enamel and blue fittings.
+        color_texture = {"index": add_surface_wear(glb, "Clinic enamel grain", 2085, 147, 90, 18)}
     for mesh_id in mesh_ids:
         mesh = glb.doc["meshes"][mesh_id]
         for primitive in mesh["primitives"]:
@@ -36,7 +44,7 @@ def finish(glb: Glb, profile: str = "transit") -> int:
                 worn["name"] += " weathered"
                 pbr = worn["pbrMetallicRoughness"]
                 pbr["baseColorFactor"] = [value ** 0.42 for value in pbr["baseColorFactor"][:3]] + [1]
-                pbr["baseColorTexture"] = dict(steel["baseColorTexture"])
+                pbr["baseColorTexture"] = dict(color_texture)
                 pbr["metallicRoughnessTexture"] = dict(steel["metallicRoughnessTexture"])
                 pbr["roughnessFactor"] = 1.0
                 finishes[index] = len(materials)
@@ -55,6 +63,7 @@ if __name__ == "__main__":
     profiles = parser.add_mutually_exclusive_group()
     profiles.add_argument("--subway-caps", dest="profile", action="store_const", const="subway")
     profiles.add_argument("--industrial", dest="profile", action="store_const", const="industrial")
+    profiles.add_argument("--clinic", dest="profile", action="store_const", const="clinic")
     parser.set_defaults(profile="transit")
     args = parser.parse_args()
     model = Glb(args.source)

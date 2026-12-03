@@ -153,7 +153,7 @@
   },
   "maps_3d/city_interior_medical_clinic.glb": {
     "source": "9f97b615579feeafeb155af9f6d7c670e6b814be6cb0007ea44c8c13975f44dc",
-    "optimized": "0fe55c513096305218267bf8fbe6c2b51097fe52210f5edaab388f26f516e3c3"
+    "optimized": "ade875fc2d16d1b5f38575af3cf24c21980bf89eb87bdea481eac25c168ea46d"
   },
   "maps_3d/city_exterior_corporate_plaza.glb": {
     "source": "e63b4ceedae0251cbbfa9f507196bb9d6bb7d37205dbfe5c2a3d36a69322dc69",
@@ -210,5 +210,9 @@
   "maps_3d/cybercity_inner_05_server_room.glb": {
     "source": "1c376df50f328e8c1e5c5650d270d90035993dfea5e78176e287912dce330b0e",
     "optimized": "09e6e2d4a64384d1f9552e0792d664f187531d92fd2eaf7a8909880335983f7a"
+  },
+  "maps_3d/cybercity_inner_04_medical_clinic.glb": {
+    "source": "b83c3301116268555b80d680cee73b9185620dc254d96916bd1d40fee32616c2",
+    "optimized": "715c23e17fe8760da9b75f385a4b62675fe2d3dcf95482b7507f5b80951eb60d"
   }
 }
