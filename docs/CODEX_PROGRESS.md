@@ -6236,3 +6236,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les régressions inspectent désormais les GLB résolus par l’index actif de Subway Platform et de Train Tunnel. Elles couvrent les ouvertures, la continuité des rails et les couronnements. Quatre tests réussis, trois sous-cas réussis.
 - Sur Subway Platform, Godot 4.6.3 a chargé six modèles alliés natifs, exercé quatre angles de caméra et vérifié la sélection et le déplacement. Le journal relève 1 170 appels de rendu visibles moyens sur ce scénario. Captures et journal sur E:/CyberCity2085-3d-lab/outputs/active-subway-rail-review.
 - Fichiers : test_rail_exits272.py et test_interior_batch.py. TODO : examiner les groupes statiques de Subway Platform pour réduire le coût de rendu en conservant les ouvertures et l’occultation.
+
+### DONE — Regroupement statique de Subway Platform
+
+- 480 nœuds de maillage regroupés. Godot vérifie les 520 boîtes des 24 groupes d’occultation, puis quatre angles de caméra et le déplacement de l’escouade. La comparaison Full HD conserve le décor et les ouvertures de voies.
+- Trois phases avant et trois après avec cinq alliés et neuf ennemis : 1 177 à 413 appels de rendu visibles moyens, avec le même nombre de primitives et les mêmes dégâts. P95 médian de 8,59 à 7,18 ms. Le pic de la première phase monte de 25,95 à 35,88 ms.
+- Export optimisé actif sur E:, sélectionné pour le prochain package par empreinte. Quatre tests de voies et deux de sélection ou d’intégrité passent. Fichiers : optimized_map_exports.json et test_rail_exits272.py. Preuves sur E:/CyberCity2085-3d-lab/outputs/subway-batched. TODO : traiter Train Tunnel avec la même comparaison avant et après.

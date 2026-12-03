@@ -1073,3 +1073,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] 3D-TRAIN-TUNNEL-UTILITY-WALLS Texturer les façades des deux locaux techniques et vérifier les voies et le cutaway dans le jeu.
 
 - [x] 3D-TRANSIT-ACTIVE-RAIL Contrôler les ouvertures dans les GLB actifs de Subway Platform et Train Tunnel.
+
+- [x] 3D-SUBWAY-BATCH Regrouper les murs de Subway Platform et préserver les voies et l’occultation dans l’export actif.
