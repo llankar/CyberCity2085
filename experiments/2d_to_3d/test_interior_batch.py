@@ -554,6 +554,8 @@ def test_modular_perimeters_have_level_textured_crowns():
         material = next(item["name"] for item in data["materials"]
                         if item["name"].endswith("wall top artwork")
                         or item["name"] == "Original penthouse worktop artwork")
+        if any(item["name"] == "Illustrated steel partition coping" for item in data["materials"]):
+            material = "Illustrated steel partition coping"
         assert_level_service_wall_caps(data, sorted(walls), material)
         checked += 1
     assert checked >= 39
@@ -576,7 +578,7 @@ def test_split_perimeters_have_level_textured_crowns_and_open_entrances():
             data = json.loads(model.read(size))
         assert_level_service_wall_caps(
             data, ("north_wall", "south_wall_w", "south_wall_e", "west_wall", "east_wall"),
-            "Blacksite steel partition coping" if name == "city_interior_blacksite_lab"
+            "Illustrated steel partition coping" if name != "cybercity_inner_14_detention_block"
             else "Original interior wall top artwork",
         )
         survey, _ = fixtures(name)

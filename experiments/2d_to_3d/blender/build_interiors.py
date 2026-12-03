@@ -11,7 +11,7 @@ from mathutils.geometry import tessellate_polygon
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
-from interior_batch import AGED_CONCRETE_INTERIORS, INTERIORS, MAPS, OUTPUT, wall_surface_source
+from interior_batch import AGED_CONCRETE_INTERIORS, INTERIORS, MAPS, OUTPUT, STEEL_COPING_SWATCHES, wall_surface_source
 from create_hardsurface_crate import box, make_material, texture_box_top
 from interior_furniture import (
     build_bed, build_containment_chamber, build_medical_scanner, build_rack, build_security_bay,
@@ -325,13 +325,13 @@ def build(name):
         "cybercity_inner_11_cyber_cafe", "city_interior_command_deck",
         "city_interior_corporate_lobby", "cybercity_inner_07_corporate_lobby",
     }
-    blacksite_cap = None
-    if blacksite:
-        blacksite_cap = make_material("Blacksite steel partition coping", (.15,.14,.12,1), .14,.82)
-        artwork = blacksite_cap.node_tree.nodes.new("ShaderNodeTexImage")
-        artwork.image = bpy.data.images.load(str(OUTPUT / "blacksite_partition_cap.png"))
-        blacksite_cap.node_tree.links.new(
-            artwork.outputs["Color"], blacksite_cap.node_tree.nodes["Principled BSDF"].inputs["Base Color"]
+    steel_coping = None
+    if name in STEEL_COPING_SWATCHES:
+        steel_coping = make_material("Illustrated steel partition coping", (.15,.14,.12,1), .14,.82)
+        artwork = steel_coping.node_tree.nodes.new("ShaderNodeTexImage")
+        artwork.image = bpy.data.images.load(str(out / "steel_coping.png"))
+        steel_coping.node_tree.links.new(
+            artwork.outputs["Color"], steel_coping.node_tree.nodes["Principled BSDF"].inputs["Base Color"]
         )
     partition_meshes = []
     partition_caps = []
@@ -476,7 +476,7 @@ def build(name):
             mesh.materials.append(aged_concrete if concrete_partitions else steel)
             if projected_top or not concrete_partitions:
                 mesh.materials.append((slab_top if collapsed_tunnel else
-                                       illustrated_worktop if penthouse else blacksite_cap or wall_top)
+                                       illustrated_worktop if penthouse else steel_coping or wall_top)
                                       if projected_top else partition_cap)
                 for face in mesh.polygons[1:top_face_count]:
                     face.material_index = 1
@@ -485,7 +485,7 @@ def build(name):
                 for face in mesh.polygons[:top_face_count]:
                     for loop in face.loop_indices:
                         x,y,_ = mesh.vertices[mesh.loops[loop].vertex_index].co
-                        if blacksite_cap and kind == "partition" and face.index > 0:
+                        if steel_coping and kind == "partition" and face.index > 0:
                             if right - left >= upper - bottom:
                                 uv.data[loop].uv = (x / 4.0, (y - bottom) / (upper - bottom))
                             else:
@@ -1371,9 +1371,9 @@ def build(name):
         elif kind == "wall":
             count = max(1, round(length/2))
             span = length/count
-            coping = slab_top if collapsed_tunnel else illustrated_worktop if penthouse else blacksite_cap or wall_top
+            coping = slab_top if collapsed_tunnel else illustrated_worktop if penthouse else steel_coping or wall_top
             strip_uv = None
-            if blacksite_cap:
+            if steel_coping:
                 def strip_uv(point):
                     along, across = (point.y, point.x - x) if vertical else (point.x, point.y - y)
                     return along / 4.0, min(1.0, max(0.0, across / breadth + .5))

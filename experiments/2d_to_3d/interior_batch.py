@@ -7,6 +7,13 @@ import sys
 ROOT = Path(__file__).resolve().parent
 MAPS = ROOT.parents[1] / "assets/maps"
 OUTPUT = Path("E:/CyberCity2085-3d-lab/generated/phase2/interiors")
+# Horizontal wall-top swatches in the 960 × 540 source previews.
+STEEL_COPING_SWATCHES = {
+    "city_interior_blacksite_lab": (71, 15, 246, 26),
+    "cybercity_inner_06_blacksite_lab": (83, 14, 193, 24),
+    "city_interior_control_center": (278, 9, 685, 19),
+    "city_interior_command_deck": (33, 134, 147, 145),
+}
 CONCRETE_FLOOR_REPAIR_MAPS = {
     "city_industrial_service_tunnel",
     "cybercity_inner_12_maintenance_tunnel",
@@ -318,9 +325,6 @@ def main():
             image.crop(bounds).convert("RGB").resize(
                 (192, 112), Image.Resampling.LANCZOS
             ).save(OUTPUT / "blacksite_display_source.png")
-            bounds = tuple(round(value * extent / reference) for value, extent, reference in
-                           zip((71, 15, 246, 26), (image.width, image.height)*2, (960, 540)*2))
-            image.crop(bounds).convert("RGB").save(OUTPUT / "blacksite_partition_cap.png")
     for name in names:
         if name not in INTERIORS:
             raise ValueError(f"Unconfigured interior: {name}")
@@ -337,6 +341,13 @@ def main():
                 [{"id": row["id"], "rect": row["rect"]} for row in decorative], separators=(",", ":")
             )]
         subprocess.run(floor_command, check=True)
+        if name in STEEL_COPING_SWATCHES:
+            from PIL import Image
+
+            with Image.open(MAPS / f"{name}.png") as image:
+                bounds = tuple(round(value * extent / reference) for value, extent, reference in
+                               zip(STEEL_COPING_SWATCHES[name], image.size * 2, (960, 540) * 2))
+                image.crop(bounds).convert("RGB").save(OUTPUT / name / "steel_coping.png")
         if name.endswith((*AGED_CONCRETE_INTERIORS, "_apartment_block")):
             from PIL import Image, ImageEnhance
 

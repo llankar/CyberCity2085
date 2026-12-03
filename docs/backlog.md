@@ -1299,3 +1299,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Texturer les dessus des cloisons de Blacksite Lab. Les murs périphériques et les autres intérieurs restent à examiner.
 
 - [x] Texturer les dessus des murs périphériques de Blacksite Lab et préserver l’entrée sud.
+
+- [x] Lot de couronnes acier tirées des illustrations d’origine pour Blacksite Lab, CyberCity Inner 06, Control Center et Command Deck. Revue des autres familles à poursuivre.
