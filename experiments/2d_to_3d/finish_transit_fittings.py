@@ -9,17 +9,24 @@ from glb_document import Glb
 SURFACES = {"Interior service steel", "Partition cap", "Equipment enamel"}
 
 
-def finish(glb: Glb) -> int:
+def finish(glb: Glb, subway_caps: bool = False) -> int:
     materials = glb.doc["materials"]
     steel = next(material["pbrMetallicRoughness"] for material in materials
                  if material["name"] == "Wall269 worn steel PBR")
     finishes = {}
     changed = 0
-    for mesh in glb.doc["meshes"]:
+    mesh_ids = range(len(glb.doc["meshes"]))
+    surfaces = SURFACES
+    if subway_caps:
+        mesh_ids = sorted({node["mesh"] for node in glb.doc["nodes"]
+                           if node.get("name", "").startswith("Batch_Occludable_column_")})
+        surfaces = {"Brushed stair nosing"}
+    for mesh_id in mesh_ids:
+        mesh = glb.doc["meshes"][mesh_id]
         for primitive in mesh["primitives"]:
             index = primitive["material"]
             material = materials[index]
-            if material["name"] not in SURFACES or "TEXCOORD_0" not in primitive["attributes"]:
+            if material["name"] not in surfaces or "TEXCOORD_0" not in primitive["attributes"]:
                 continue
             if index not in finishes:
                 worn = deepcopy(material)
@@ -42,7 +49,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--subway-caps", action="store_true")
     args = parser.parse_args()
     model = Glb(args.source)
-    print(f"Finished {finish(model)} transit surfaces")
+    print(f"Finished {finish(model, args.subway_caps)} transit surfaces")
     model.save(args.output)
