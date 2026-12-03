@@ -6802,3 +6802,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Sur le même GLB de Factory Floor, les deux agents ont chacun parcouru le même virage de deux cases avec leur modèle exact, en dépensant 2 PA. Quatre essais Godot Full HD passent, avec textures d’origine et textures promues. Le contrôle exige désormais le clip Walk pour les agents suivis et vérifie l’identité du modèle attaché.
 - Les quatre captures de marche et leurs vues après rotation sont dans E:/CyberCity2085-3d-lab/outputs/two-agent-textile-movement. La comparaison montre des tons plus froids pendant la marche, avec passepoil doré et casque cyan visibles. Elle couvre une pose intermédiaire par essai et conserve le cadrage tactique.
 - TODO : intégrer les deux textures au prochain portable et reprendre les cas encore ouverts de lisibilité et d’équilibre.
+
+### DONE — Comparaison fusil et soutien dans Maintenance Depot
+
+- Le Godot embarqué du portable b06b60c8 a exécuté deux combats isolés jusqu’à la victoire. Même placement, trois adversaires et PV de déploiement de la comparaison Convoy Crossing. Les deux runs passent avec le code 0.
+- Rifle Burst : victoire au tour 3, Longshot finit à 29 PV. First Aid : victoire au tour 4, Longshot finit à 33 PV et Street Medic rend 13 PV au total. Le résultat retrouve le compromis observé sur Convoy Crossing pour ces deux tirages contrôlés. Les règles restent identiques. Les journaux, captures initiales et résultats sont sur E:/CyberCity2085-3d-lab/outputs/depot-composition-comparison.
+- TODO : regrouper les preuves de cadence, d’équilibre et de rendu sur la version de livraison. Les comparaisons contrôlées ne couvrent que les compositions, positions et graines exercées.

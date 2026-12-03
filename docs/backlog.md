@@ -1193,3 +1193,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Retoucher le manteau de Longcoat Gunner et comparer le modèle exact sur gravats et sol urbain.
 
 - [x] Vérifier la lisibilité des deux textures d’agents pendant un déplacement natif de deux cases.
+
+- [x] Comparer Rifle Burst et First Aid jusqu’au débriefing dans Maintenance Depot avec des PV de déploiement.
