@@ -5834,3 +5834,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Godot 4.6.3 Compatibility, Full HD : Subway Platform, Train Tunnel, Metro Interchange et Freight Yard chargent les six modèles, passent quatre rotations à positions tactiques constantes, puis la sélection par profondeur et le déplacement du robot.
 - test_interior_batch.py accepte le catalogue actif via CYBERCITY_3D_TEST_CATALOGUE. Le test Subway Platform vérifie directement les triangles des murs ouest et est : aucun ne traverse l’ouverture des voies et les couronnes texturées restent présentes sur les deux flancs. Résultat : un test réussi, 29 désélectionnés.
 - La planche inspectée montre des raccords de sol étirés derrière la façade de Freight Yard au déploiement. Preuves : E:/CyberCity2085-3d-lab/outputs/transit-production-cutaway. Suite : comparer ce raccord de Freight Yard aux relevés et traiter les surfaces sans modifier les voies.
+
+### DONE — Chaussée révélée à Freight Yard
+
+- finish_freight_yard_cutaway.py prolonge le revêtement sous les trois bâtiments au nord. Le premier donneur réintroduisait des fragments de marquage. Le donneur retenu au nord-ouest reprend le revêtement déjà utilisé pour les raccords du quai.
+- Godot 4.6.3 Compatibility, Full HD : quatre orientations et déplacement vérifiés sur le candidat. La capture au zoom rapproché confirme le retour du grain de chaussée au nord-ouest. Les deux autres empreintes ne sont pas isolées dans ce cadrage.
+- GLB promu sur E: après sauvegarde. Comparaison binaire : seuls les octets de l’image du sol diffèrent et tous les pixels à partir du bord nord de la première voie restent identiques. Preuves : E:/CyberCity2085-3d-lab/outputs/transit-production-cutaway/city_transit_freight_yard/paving. Suite : revenir aux actions tactiques des unités de soutien.

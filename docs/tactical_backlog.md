@@ -2897,3 +2897,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] GODOT-TRANSIT-PRODUCTION-REVIEW — Quatre cartes ferroviaires vérifiées en combat. Ouvertures du GLB actif Subway Platform contrôlées directement.
 - [ ] GODOT-FREIGHT-YARD-SURFACE — Raccord de sol étiré près du déploiement, à localiser dans la texture.
+
+- [x] GODOT-FREIGHT-YARD-CUTAWAY-PAVING — Revêtement restauré sous les bâtiments nord, raccord du déploiement vérifié.
