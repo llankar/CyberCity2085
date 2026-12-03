@@ -7038,3 +7038,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - La rotation corrective est calculée autour de la main au moment où le moteur échantillonne le départ du tir (0,22 s). Les sommets et normales des deux fusils et leur point de sortie changent. Les corps, prises d’animation et squelettes restent identiques.
 - Convoy Crossing confirme un alignement horizontal à moins de 6° de l’orientation tactique pour les deux fusils. Le seuil sur la ligne canon-cible tient compte du décalage entre le canon et le centre de la case. Les trois phases ennemies vérifient encore les origines des effets et les événements sonores.
 - Les GLB corrigés sont promus. Captures, journaux et empreintes sous E:/CyberCity2085-3d-lab/outputs/human-faction-snipers/alignment-corrected. TODO : intégrer au portable et contrôler le placement de la seconde main sous d’autres angles. Aucun test de campagne.
+
+### IN_PROGRESS — Prise à deux mains des snipers humains
+
+- `finish_faction_human_snipers.py --support-hand` recale la poignée et adapte les deux bras pendant le tir. Sur le premier sniper, Godot mesure un écart de 0,045 unité entre le poignet gauche et son repère. Le contrôle échoue ensuite sur l’orientation du canon, donc le deuxième sniper reste non vérifié dans ce scénario.
+- Les modèles actifs conservent leur alignement et passent le contrôle sur Convoy Crossing. La commande sans option régénère leurs deux empreintes à l’octet près. Journaux sous E:/CyberCity2085-3d-lab/outputs/human-faction-snipers/support-hand.
+- TODO : examiner l’axe du canon dans le repère du poignet importé par Godot, corriger la rotation autour de la poignée, et exécuter le test sur les deux candidats avant promotion. Aucun test de campagne.

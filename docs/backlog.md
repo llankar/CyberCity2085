@@ -1271,3 +1271,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Intégrer les snipers humains Corp 37 et Corp Samurai avec leurs fusils et départs de tir natifs.
 
 - [x] Aligner les canons des snipers humains sur l’orientation tactique à la pose de tir.
+
+- [ ] Concilier la prise à deux mains avec l’alignement du canon des snipers humains.

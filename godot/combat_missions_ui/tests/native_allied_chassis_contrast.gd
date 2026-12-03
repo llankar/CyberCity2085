@@ -148,6 +148,16 @@ func run() -> void:
 				var heading_alignment := horizontal_barrel.dot(Vector2(forward.x, forward.z).normalized())
 				var target_alignment := horizontal_barrel.dot(Vector2(shot.x, shot.z).normalized())
 				print("NATIVE_RIFLE_ALIGNMENT ", pairs[index][1], " heading=", heading_alignment, " target=", target_alignment)
+				var support := shooter.find_child("RifleSupportWrist", true, false) as Node3D
+				if support != null:
+					var left_hand := skeleton.find_bone("hand_l")
+					var support_position := skeleton.get_bone_global_pose(attachment.bone_idx) * support.position
+					var grip_error := support_position.distance_to(skeleton.get_bone_global_pose(left_hand).origin)
+					print("NATIVE_RIFLE_SUPPORT ", pairs[index][1], " distance=", grip_error)
+					if grip_error > .08:
+						push_error("Left wrist misses the rifle support position")
+						quit(1)
+						return
 				if heading_alignment < 0.99 or target_alignment < 0.96:
 					push_error("Rifle barrel must follow the tactical heading and point near the target")
 					quit(1)
