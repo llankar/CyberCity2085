@@ -22,6 +22,7 @@ func run() -> void:
 	if generated and args[4] == "raider":
 		actors.erase("heavy")
 		actors["elite"] = "enemy_raider_13_nailgunner"
+		actors["commander"] = "enemy_raider_commander"
 	var mission := {"title": "Mixed enemy phase", "starting_enemy_count": 3, "risk_level": 3}
 	if generated:
 		var mission_id := args[5] if args.size() == 6 else "native_psi_%s" % args[4]
@@ -89,6 +90,8 @@ func run() -> void:
 	for index in roles.size():
 		var id: String = scene._unit_tokens["e%d" % index].visual_key if generated else actors[roles[index]]
 		assert(not id.is_empty() and board._actor_scenes.get("individual/" + id) != null)
+		if roles[index] == "commander":
+			assert(id == actors.commander, "Raider commander must load its faction model")
 	if not defender_id.is_empty():
 		await verify_defend(scene, board, defender_id, output)
 	if generated:
@@ -105,6 +108,13 @@ func run() -> void:
 			var animation: AnimationPlayer = board._actor_models["e%d" % index].model.get_meta("animation_player")
 			var expected := "PsiCast" if roles[index] == "psi" else "Shoot"
 			if animation.current_animation == expected and not observed.has(roles[index]):
+				if roles[index] == "elite":
+					var key := "e%d" % index
+					var muzzle: Vector2 = board.weapon_muzzle_position(key, scene._unit_tokens)
+					assert(muzzle.is_finite(), "Nailgunner must expose an animated muzzle")
+					var fire_effects: Array = scene._visual_fx.effects.filter(func(effect: Dictionary): return effect.kind == "fire")
+					assert(fire_effects.any(func(effect: Dictionary): return muzzle.distance_to(effect.from) < 0.5),
+						"Nailgunner fire must start at its animated muzzle")
 				if roles[index] == "psi":
 					var origins: Array = scene._visual_fx.effects.filter(func(effect: Dictionary): return effect.kind == "psi")
 					assert(not origins.is_empty())

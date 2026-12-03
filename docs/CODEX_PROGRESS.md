@@ -5949,3 +5949,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le générateur réserve Nailgunner au rôle d’élite, qui utilise son tir à distance. Le test raider headless couvre les variantes restantes et confirme que les données de rencontre sont identiques hors identifiants visuels.
 - Sur Convoy Crossing, Godot 4.6.3 charge le modèle exact et joue Shoot pour le Nailgunner et le sniper ainsi que PsiCast pour Dust Preacher. La phase rend la main au joueur. La capture Full HD confirme le tir et la silhouette, mais la cloueuse est peu lisible de profil. Le journal signale un avertissement de calibration manette.
 - Fichiers : encounter_generator.gd, raider_art_regression.gd et mixed_native_enemy_phase.gd. Preuves : E:/CyberCity2085-3d-lab/outputs/raider-elite-encounter. Suite : examiner l’origine du tir de la cloueuse et préserver un commandant capable de tirer.
+
+### DONE — Origine du tir du Nailgunner et modèle du commandant raider
+
+- Le GLB actif contient une cloueuse séparée et un os WeaponMuzzle lié à la main gauche. Le banc mixed_native_enemy_phase.gd vérifie désormais que la traînée démarre à moins de 0,5 unité écran du point projeté à la pose de tir.
+- Convoy Crossing, Godot 4.6.3 : le scénario passe avec Shoot pour le Nailgunner, le sniper et le commandant, puis PsiCast pour Dust Preacher. Le commandant généré charge son GLB de faction exact enemy_raider_commander. Son GLB ne contient pas de point de départ de tir dédié.
+- Captures et journal : E:/CyberCity2085-3d-lab/outputs/raider-elite-muzzle. Avertissement de calibration manette dans le journal. Suite : examiner l’origine de tir du commandant et la lisibilité de l’arme du Nailgunner au zoom tactique.

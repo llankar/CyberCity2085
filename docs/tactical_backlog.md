@@ -2933,3 +2933,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] GODOT-GASMASK-RIFLE-SEPARATION — Fusil séparé testé sous Blender. Reprise des poids de la main et retrait du fragment résiduel encore ouverts.
 - [x] GODOT-MUTANT-HIVE-PSI — Hive Scarred intégré à la rotation PSI et chargé en combat natif sur Convoy Crossing.
 - [x] GODOT-RAIDER-ELITE — Nailgunner intégré au rôle élite et tir vérifié dans une phase ennemie native.
+- [x] GODOT-RAIDER-ROLE-RUNTIME — Départ animé de la cloueuse et tir du modèle exact du commandant vérifiés en combat natif.
