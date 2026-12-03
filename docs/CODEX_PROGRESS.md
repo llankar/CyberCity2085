@@ -5846,3 +5846,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - First Aid affiche maintenant le gain de PV et l’arrêt du saignement quand un même soin produit ces deux effets. Le coût et les règles de soin restent identiques.
 - Régression ciblée réussie sous Godot 4.6.3 headless : 1 PA, +2 PV, saignement retiré et deux messages. En Full HD sur Server Room, les deux textes restent distincts au-dessus du patient et le soigneur joue son clip. Le scénario vérifie aussi le retour de Psi Focus.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/first-aid-both-outcomes. Suite : comparer l’action de soutien PSI entre groupes dispersés et regroupés.
+
+### DONE — Résumé de Psi Focus quand le lanceur dépense son dernier PA
+
+- Le passage automatique à l’agent suivant conserve le bilan de Psi Focus tant qu’un autre agent peut jouer. Avant la correction, le message de sélection remplaçait ce bilan au moment du relais.
+- Dans Server Room, Godot 4.6.3 Compatibility, Full HD : Oracle lance Psi Focus pour son dernier PA, joue PsiCast et retire 25 points de stress à deux agents dont un hors champ. Le lanceur change, le HUD conserve le total de 50 points. La régression headless couvre aussi un seul bénéficiaire distant et la sélection automatique.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/psi-focus-dispersed. Le cas où aucun agent n’a de PA et où la phase ennemie commence reste distinct.

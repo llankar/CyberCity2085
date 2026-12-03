@@ -2901,3 +2901,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-FREIGHT-YARD-CUTAWAY-PAVING — Revêtement restauré sous les bâtiments nord, raccord du déploiement vérifié.
 
 - [x] GODOT-FIRST-AID-DUAL-FEEDBACK — Les deux résultats d’un soin simultané s’affichent sans chevauchement dans le scénario natif.
+
+- [x] GODOT-PSI-FOCUS-OFFSCREEN — Bilan des effets conservé au relais automatique, avec bénéficiaire hors champ vérifié en combat.

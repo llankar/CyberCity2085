@@ -1295,7 +1295,7 @@ func _cycle_active_unit() -> void:
 			_sync_display()
 			return
 
-func _auto_advance_unit() -> void:
+func _auto_advance_unit(action_feedback := "") -> void:
 	# Find the next living unit that still has AP; called after AP-spending actions.
 	var count := player_units.size()
 	for offset in range(1, count + 1):
@@ -1304,7 +1304,8 @@ func _auto_advance_unit() -> void:
 				and int(player_units[next].get("ap", 0)) > 0:
 			active_player_index = next
 			selected_action     = "MOVE"
-			status_line = "%s — ready." % str(player_units[next].get("name", "Agent")).split(" ")[0]
+			status_line = action_feedback if not action_feedback.is_empty() else (
+				"%s — ready." % str(player_units[next].get("name", "Agent")).split(" ")[0])
 			_refresh_initiative()
 			_sync_display()
 			return
@@ -1596,7 +1597,7 @@ func _apply_psi_focus() -> void:
 	CombatSignals.audio_event.emit("psi")
 	_sync_display()
 	if int(active.get("ap", 0)) == 0:
-		_auto_advance_unit()
+		_auto_advance_unit(line)
 
 func _psi_focus_relief() -> Dictionary:
 	var limit := int(_ACTION_DEFS["Psi Focus"]["stress_relief"])
