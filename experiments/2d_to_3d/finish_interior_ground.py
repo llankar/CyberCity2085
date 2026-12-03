@@ -8,6 +8,8 @@ from glb_document import Glb
 PROFILES = {
     "city_interior_research_lab": ("OriginalFloor", "Original laboratory floor", [.62, .60, .52, 1], .79),
     "city_interior_police_records": ("Plane", "Original interior floor", [.49, .55, .63, 1], .88),
+    "city_interior_medical_clinic": ("Plane", "Original interior floor", [.70, .69, .66, 1], .93),
+    "city_interior_control_center": ("Plane", "Original interior floor", [.73, .71, .66, 1], .91),
     "wasteland_inner_03_ruined_clinic": ("Plane", "Original interior floor", [.63, .64, .62, 1], .92),
     "wasteland_city_05_scavenger_plaza": ("Plane", "Original avenue pavement", [.67, .69, .71, 1], .93),
 }

@@ -364,6 +364,8 @@ def test_salt_flat_ground_finish_changes_only_selected_surface_color():
 @pytest.mark.parametrize(("name", "floor_node", "color", "roughness"), [
     ("city_interior_research_lab", "OriginalFloor", [.62, .60, .52, 1], .79),
     ("city_interior_police_records", "Plane", [.49, .55, .63, 1], .88),
+    ("city_interior_medical_clinic", "Plane", [.70, .69, .66, 1], .93),
+    ("city_interior_control_center", "Plane", [.73, .71, .66, 1], .91),
     ("wasteland_inner_03_ruined_clinic", "Plane", [.63, .64, .62, 1], .92),
     ("wasteland_city_05_scavenger_plaza", "Plane", [.67, .69, .71, 1], .93),
 ])

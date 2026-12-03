@@ -142,5 +142,13 @@
   "maps_3d/wasteland_outdoor_01_dust_road_ambush.glb": {
     "source": "f1116273d237cc9d3e48c8b03f5ddf09199bb844199d3a2adac622f014acc9af",
     "optimized": "5bd051a84d010e32dc86a42437bfac2db5fb50ef5c8a9018c4e7cb8f2866e7b3"
+  },
+  "maps_3d/city_interior_control_center.glb": {
+    "source": "8ed840eb1b2707ff9dd70fcbc18c6a960213ffe1b60d52f2ae2ca26d22967007",
+    "optimized": "38a2118fe101174782bba84e3f88e963b9487e1416dd98390e0eb9dddb6aae72"
+  },
+  "maps_3d/city_interior_medical_clinic.glb": {
+    "source": "9f97b615579feeafeb155af9f6d7c670e6b814be6cb0007ea44c8c13975f44dc",
+    "optimized": "0fe55c513096305218267bf8fbe6c2b51097fe52210f5edaab388f26f516e3c3"
   }
 }

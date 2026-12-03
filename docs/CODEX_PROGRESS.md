@@ -6716,3 +6716,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les sacs de sable uniformes de Dust Road Ambush reçoivent une toile mate usée, visible au zoom tactique. Les deux identifiants 01 et 06 utilisent le même GLB promu. Maillages, UV, volumes d’occultation et données binaires d’origine sont conservés. Une texture est ajoutée au GLB. Les deux captures candidates passent et le choix d’export est figé par empreinte.
 - Onze tests Python ciblés passent. Les captures groupées et leurs deux variantes candidates passent avec le code 0. Preuves sur E:/CyberCity2085-3d-lab/outputs/current-industrial-outdoor-review. L’index relie 32 captures prioritaires au portable et quatre aux GLB promus depuis ce portable.
 - TODO : poursuivre les familles d’intérieurs et de quartiers urbains. La couverture des cadrages reste distincte de la validation artistique définitive. Les deux variantes Dust Road restent à intégrer au prochain portable.
+
+### DONE — Revue des intérieurs urbains et contraste des sols
+
+- Les onze cartes city_interior ont été recapturées en Full HD et examinées en planche. Medical Clinic et Control Center reçoivent un sol plus mat et moins bleu dans les zones éclairées. Le carrelage et les marquages d’origine restent visibles. Seule leur matière de sol change. Les maillages, UV, textures et données binaires sont identiques.
+- Les deux captures candidates passent. Dans les cadrages comparés, les pixels de luminance au moins égale à 245 passent de 7 171 à 4 625 pour la clinique, et de 3 326 à 2 437 pour le centre de contrôle. Les deux exports sont promus avec sélection portable par empreinte. Treize tests Python ciblés passent.
+- Preuves sur E:/CyberCity2085-3d-lab/outputs/current-city-interior-review. L’index relie les captures de 41 cartes au portable actuel et de six cartes aux exports promus depuis ce portable.
+- TODO : poursuivre les districts et les extérieurs urbains. Conserver le portable actuel jusqu’au prochain lot de livraison.
