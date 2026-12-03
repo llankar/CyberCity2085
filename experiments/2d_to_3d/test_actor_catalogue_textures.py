@@ -113,7 +113,11 @@ def test_phantom_uses_diffuse_response_for_its_painted_shell():
 
 @pytest.mark.parametrize("airframe", [
     "vehicle_aerial_military_01_vtol_gunship",
+    "vehicle_aerial_civil_01_vtol_air_taxi",
     "vehicle_aerial_civil_02_vtol_medevac",
+    "vehicle_aerial_civil_03_vtol_cargo_lifter",
+    "vehicle_aerial_civil_04_vtol_news_drone_van",
+    "vehicle_aerial_civil_07_courier_quadcopter",
 ])
 def test_vtol_paint_and_wreck_keep_distinct_animation_coverage(airframe):
     from glb_document import Glb
