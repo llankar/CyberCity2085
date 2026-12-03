@@ -3688,7 +3688,11 @@ func _update_visual_context() -> void:
 		var radius := int(_ACTION_DEFS[selected_action].get("aoe_radius", 2))
 		_hud.target_info["chance_label"] = "AREA IMPACT // RADIUS %d" % radius
 	else:
-		var shot_label := "%s: %d %%" % ["PSI" if atype == "PSI" else "SHOT", int(chance)]
+		var attack_label := "SHOT"
+		match atype:
+			"MELEE": attack_label = "MELEE"
+			"PSI": attack_label = "PSI"
+		var shot_label := "%s: %d %%" % [attack_label, int(chance)]
 		if _cover_hit_penalty(active, target, atype) > 0:
 			var open_chance := _player_hit_chance(active, target, atype, selected_action, true)
 			var lost_points := int(open_chance - chance)

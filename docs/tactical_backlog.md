@@ -2976,3 +2976,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Rejouer deux tours avec les kits mixtes natifs contre grunt et PSI sur Civic Center et Convoy Crossing. Revue des engagements mobiles ouverte.
 
 - [x] Tester l’approche de mêlée, son coût en PA et l’animation native dans deux combats mixtes isolés.
+
+- [x] Vérifier le coup de katana après déplacement et libeller la probabilité de mêlée sur la fiche cible.

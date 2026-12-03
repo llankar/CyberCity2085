@@ -6260,3 +6260,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Sur Civic Center et Convoy Crossing, Rook rejoint un spécialiste PSI depuis trois cases de distance. Le clic de déplacement parcourt deux cases pour 2 PA. Godot vérifie le clip Walk et l’arrivée du modèle à la case prévue, puis la dépense de 1 PA pour le katana.
 - Deux combats isolés de deux tours passent à la graine 2041. Les attaques de mêlée manquent avec cette graine. Les tirs, le soin et le soutien PSI restent exercés. Le premier contrôle du clip lisait l’animation trop tôt. Le test attend désormais son démarrage pendant le déplacement.
 - Fichier : native_mixed_rounds.gd. Preuves sur E:/CyberCity2085-3d-lab/outputs/mixed-rounds-approach. TODO : comparer des trajectoires depuis des points distincts avec une couverture qui modifie réellement l’engagement.
+
+### DONE — Impact de katana après déplacement
+
+- Sur Civic Center et Convoy Crossing, la graine 2086 produit un coup de katana de 10 dégâts pour 1 PA après l’approche de deux cases. Godot vérifie les clips Melee et Hit des modèles natifs et capture l’impact. Les deux combats isolés de deux tours passent.
+- Le panneau de cible affiche maintenant MELEE pour une attaque de mêlée. Le premier rendu affichait SHOT. Les dégâts et chances de toucher sont inchangés.
+- Fichiers : combat_mission_ui.gd et native_mixed_rounds.gd. Preuves sur E:/CyberCity2085-3d-lab/outputs/mixed-rounds-melee-hit. TODO : reprendre les différences de couverture et les trajectoires selon le terrain.

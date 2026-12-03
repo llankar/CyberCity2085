@@ -107,6 +107,21 @@ func run() -> void:
 			assert(actor.ap == before_ap - scene._action_ap_cost(action))
 			actions_taken += 1
 			print("ROUND_ACTION ", turn, " ", actor.name, " ", action, " damage=", before_hp - hostile.hp)
+			if approach and index == 0 and round_index == 0 and hostile.hp < before_hp:
+				assert(str(scene._hud.target_info.get("chance_label", "")).begins_with("MELEE:"))
+				var damage: int = scene._action_damage(action) + int(actor.melee_power) / 3
+				assert(before_hp - hostile.hp == damage)
+				if not actor_root.is_empty():
+					var attacker_anim: AnimationPlayer = board.actor_animation_player("p0")
+					var target_anim: AnimationPlayer = board.actor_animation_player("e0")
+					var contact_deadline := Time.get_ticks_msec() + 500
+					while (attacker_anim.current_animation != "Melee" or target_anim.current_animation != "Hit") \
+							and Time.get_ticks_msec() < contact_deadline:
+						await process_frame
+					assert(attacker_anim.current_animation == "Melee" and target_anim.current_animation == "Hit")
+				await RenderingServer.frame_post_draw
+				assert(root.get_texture().get_image().save_png(args[1].path_join("melee-hit.png")) == OK)
+				print("ROUND_MELEE_HIT damage=", damage, " ap=", before_ap, " -> ", actor.ap)
 			await create_timer(0.28).timeout
 		if subtype == "psi" and round_index == 1:
 			var caster: Dictionary = scene.player_units[2]
