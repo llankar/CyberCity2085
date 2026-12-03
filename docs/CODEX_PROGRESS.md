@@ -5572,3 +5572,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - La fiche indique ALLY SPOTTED lorsqu’un tir est autorisé grâce à la visibilité partagée mais que le tireur ne voit pas la cible dans sa propre portée de vision. La distance, la portée de l’arme et le coût restent affichés.
 - Godot 4.6.3, Compatibility, Full HD : NATIVE_LONGSHOT_PASS à 18 cases sur Convoy Crossing. La cible inconnue ne consomme aucun PA. Après placement de Rook en observation, Longshot tire pour 2 PA et 11 dégâts avec le même délai d’impact. WEAPON_BALANCE_CHECKS_PASSED.
 - Capture et journaux : E:/CyberCity2085-3d-lab/outputs/native-longshot-spotter. Le placement de l’observateur est contrôlé par le scénario. Suite : vérifier le cas où l’observateur voit la cible mais qu’un obstacle ferme la ligne de tir du sniper.
+
+### DONE — Cible repérée derrière un obstacle
+
+- La fiche conserve ALLY SPOTTED lorsque l’observateur voit la cible et que le tireur est bloqué. Le message LINE OF FIRE BLOCKED tient dans la fiche. Le repérage partagé ne contourne pas l’obstacle.
+- Godot 4.6.3, Compatibility, Full HD : NATIVE_LONGSHOT_PASS sur Convoy Crossing. Le scénario utilise un obstacle réel qui coupe la ligne de Longshot tandis que Rook garde le contact. Le tir bloqué ne déclenche aucun projectile, son, dégât ni dépense de PA. Après remise en ligne de tir, Longshot touche à 18 cases. COMBAT_FEEDBACK_CHECKS_PASSED en headless.
+- Capture et journaux : E:/CyberCity2085-3d-lab/outputs/native-longshot-obstructed. Suite : comparer le coût d’action et la lisibilité des capacités de soutien en complément des tests d’armes.

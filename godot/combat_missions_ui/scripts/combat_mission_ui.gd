@@ -3538,10 +3538,12 @@ func _update_visual_context() -> void:
 	_hud.target_info["portrait"] = _visual_enemy_portraits[cache_key]
 	var cost := _action_ap_cost(selected_action)
 	_hud.target_info["detail"] = "DISTANCE %d  //  RANGE %d  //  %d AP" % [distance, rng, cost]
+	if not _unit_can_see(active, target):
+		_hud.target_info["detail"] = "ALLY SPOTTED  //  %d/%d TILES  //  %d AP" % [distance, rng, cost]
 	if distance > rng:
 		_hud.target_info["chance_label"] = "OUT OF RANGE"
 	elif not los and atype != "FIRE_AOE":
-		_hud.target_info["chance_label"] = "OBSTACLE: SIGHT BLOCKED"
+		_hud.target_info["chance_label"] = "LINE OF FIRE BLOCKED"
 	elif int(active.get("ap", 0)) < cost:
 		_hud.target_info["chance_label"] = "INSUFFICIENT AP"
 	elif atype == "FIRE_AOE":
@@ -3552,8 +3554,6 @@ func _update_visual_context() -> void:
 		if _cover_hit_penalty(active, target, atype) > 0:
 			shot_label += " / LOW COVER"
 		_hud.target_info["chance_label"] = shot_label
-		if not _unit_can_see(active, target):
-			_hud.target_info["detail"] = "ALLY SPOTTED  //  %d/%d TILES  //  %d AP" % [distance, rng, cost]
 
 func _visual_cell_hovered(cell: Vector2i) -> void:
 	if cell.x < 0 or cell.y < 0 or cell.x >= GRID_COLS or cell.y >= GRID_ROWS:

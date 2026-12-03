@@ -259,6 +259,26 @@ func verify_longshot(scene, occupied: Array, output: String) -> void:
 	scene._sync_display()
 	assert(scene._unit_can_see(scene.player_units[0], target))
 	assert(not scene._unit_can_see(shooter, target) and scene._is_enemy_visible_to_player(0))
+	var blocked_origin := origin
+	for cell: Vector2i in board.reachable_cells(origin, 6):
+		if cell not in occupied and cell != spotter_cell and not board.has_los(cell, target_cell, []):
+			blocked_origin = cell
+			break
+	assert(blocked_origin != origin, "Expected a real obstacle near the shooter's firing position")
+	shooter.position = blocked_origin
+	scene._spawn_all_tokens()
+	scene._sync_display()
+	scene._on_unit_clicked(0, true)
+	assert(scene.status_line.begins_with("Shot blocked"))
+	assert(scene._hud.target_info.chance_label == "LINE OF FIRE BLOCKED")
+	assert(scene._hud.target_info.detail.begins_with("ALLY SPOTTED"))
+	assert(shooter.ap == ap and target.hp == 100 and audio.is_empty())
+	assert(scene._visual_fx.effects.is_empty())
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(output.path_join("spotter-obstructed.png")) == OK)
+	shooter.position = origin
+	scene._spawn_all_tokens()
+	scene._sync_display()
 	var roll_seed := 0
 	while true:
 		seed(roll_seed)

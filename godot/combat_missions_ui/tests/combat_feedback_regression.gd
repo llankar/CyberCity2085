@@ -41,7 +41,7 @@ func run() -> void:
 	scene._attack_enemy(0,"Pistol Shot")
 	assert(scene.status_line.begins_with("Shot blocked"), "in-range obstruction uses generic accurate wording")
 	assert(JSON.stringify([scene.player_units,scene.enemy_units])==before)
-	assert(scene._hud.target_info.chance_label=="OBSTACLE: SIGHT BLOCKED")
+	assert(scene._hud.target_info.chance_label=="LINE OF FIRE BLOCKED")
 	board._opaque_cells.clear()
 	scene.player_units[0].merge({"name": "Phantom", "role": "robot", "aim": 5,
 		"available_actions": ["EMP Pulse", "Sensor Lock"]}, true)
