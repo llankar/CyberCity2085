@@ -1954,8 +1954,8 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 		if is_instance_valid(dying_token):
 			dying_token.stop_at(_battlefield.cell_to_world(tpos))
 	var victory := _elimination_objective_met()
-	var final_shot_hp := hp_before if lethal and victory else 0
-	var deferred := _present_player_attack_result(ekey, damage, true, lethal, feedback_delay, final_shot_hp)
+	var lethal_hp_before := hp_before if lethal else 0
+	var deferred := _present_player_attack_result(ekey, damage, true, lethal, feedback_delay, lethal_hp_before)
 
 	if atype not in ["FIRE", "PSI"]:
 		CombatSignals.audio_event.emit(_attack_audio_event(attacker, action_name, atype))
@@ -1974,7 +1974,7 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 	_refresh_initiative()
 
 	if victory:
-		if deferred and final_shot_hp > 0:
+		if deferred and lethal:
 			turn_side = "ended"
 			_sync_display()
 			create_tween().tween_callback(_complete_mission).set_delay(feedback_delay + FINAL_IMPACT_BEAT)
@@ -1986,11 +1986,11 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 		_auto_advance_unit()
 
 func _present_player_attack_result(key: String, damage: int, hit: bool, lethal: bool, delay: float,
-		final_shot_hp := 0) -> bool:
+		lethal_hp_before := 0) -> bool:
 	var token = _unit_tokens.get(key)
 	var impact_audio := _impact_audio_event(token.unit_data) if hit and is_instance_valid(token) else ""
-	var deferred := delay > 0.0 and (not lethal or final_shot_hp > 0) and is_inside_tree() and is_instance_valid(token)
-	var pending_damage := (final_shot_hp if lethal else damage) if deferred and hit else 0
+	var deferred := delay > 0.0 and (not lethal or lethal_hp_before > 0) and is_inside_tree() and is_instance_valid(token)
+	var pending_damage := (lethal_hp_before if lethal else damage) if deferred and hit else 0
 	if pending_damage > 0 and is_instance_valid(token):
 		token.pending_impact_damage += pending_damage
 	var present := func():

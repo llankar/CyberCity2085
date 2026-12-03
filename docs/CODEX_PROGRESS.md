@@ -5428,3 +5428,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les deux clips Melee atteignent leur extension mesurée à 0,633 s. Servo Punch les joue à double vitesse et synchronise la réaction, le son et les PV affichés à environ 317 ms. La résolution tactique reste immédiate. En mouvement réduit, le retour d’impact est immédiat sans geste de frappe.
 - Godot 4.6.3, Convoy Crossing, 1080p : NATIVE_SERVO_PUNCH_PASS pour les deux armures en modes normal et réduit. Les deux impacts normaux sont observés à 0,633 s sur la chronologie du clip et la dépense reste de 1 PA. Les quatre cas sont non létaux.
 - Weapon Balance passe après adaptation du test Rifle Burst aux événements d’impact par matériau. Captures et journaux : E:/CyberCity2085-3d-lab/outputs/servo-punch-contact. Suite : comparer le contact des autres animations de mêlée et les cas létaux.
+
+### DONE — Impact létal du Servo Punch
+
+- Les attaques du joueur avec un délai de présentation conservent les PV affichés de la cible jusqu’à l’impact, y compris si elle est éliminée alors que le combat continue. Les PV tactiques sont résolus immédiatement. La dernière élimination attend toujours l’impact avant le résultat de mission.
+- Godot 4.6.3, Convoy Crossing, 1080p : NATIVE_SERVO_PUNCH_PASS sur les deux armures avec un ennemi restant et en élimination finale. Quatre impacts mesurés entre 0,607 et 0,633 s du clip accéléré. Le scénario vérifie la visibilité de la cible avant contact, la mort au contact et la transition vers le résultat seulement à la dernière élimination.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/servo-punch-lethal-contact. Ce lot exerce la branche commune avec Servo Punch. Les autres actions létales qui utilisent ce délai restent à échantillonner.

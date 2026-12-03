@@ -2778,3 +2778,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Un clic entre deux meshes visibles peut atteindre l’unité derrière. Vérifié sur Factory Floor et Convoy Crossing.
 
 - DONE — Servo Punch accéléré et impact synchronisé sur les deux armures motorisées. Vérifié en mouvement normal et réduit.
+
+- DONE — Mort synchronisée au contact du Servo Punch, avec un ennemi restant puis à la dernière élimination.

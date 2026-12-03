@@ -5,18 +5,21 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] == "--reduced"),
-		"Expected catalogue, evidence directory and optional reduced motion flag")
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced", "--lethal", "--final"]),
+		"Expected catalogue, evidence directory and optional scenario")
 	var catalogue := args[0]
 	var output := args[1]
 	for suit: String in ["power_armor", "power_armor_heavy"]:
-		if not await check_suit(catalogue, output, suit, "--reduced" in args):
+		if not await check_suit(catalogue, output, suit, args[2] if args.size() == 3 else ""):
 			quit(1)
 			return
 	print("NATIVE_SERVO_PUNCH_PASS")
 	quit()
 
-func check_suit(catalogue: String, output: String, suit: String, reduced: bool) -> bool:
+func check_suit(catalogue: String, output: String, suit: String, scenario: String) -> bool:
+	var reduced := scenario == "--reduced"
+	var lethal := scenario in ["--lethal", "--final"]
+	var final := scenario == "--final"
 	root.size = Vector2i(1920, 1080)
 	const MAP := "wasteland_outdoor_11_convoy_crossing"
 	var handoff := output.path_join("handoff.json")
@@ -27,7 +30,8 @@ func check_suit(catalogue: String, output: String, suit: String, reduced: bool) 
 		"accessibility": {"reduced_motion": reduced},
 		"map": {"path": "assets/maps/%s.png" % MAP, "environment": "wasteland",
 			"model_3d": catalogue.path_join("maps_3d/%s.glb" % MAP)},
-		"mission": {"title": "Servo Punch – native combat", "starting_enemy_count": 1, "risk_level": 3},
+		"mission": {"title": "Servo Punch – native combat", "starting_enemy_count": 1, "risk_level": 3,
+			"objective_type": "eliminate"},
 		"support_assets": [{"id": "mantis", "name": "Mantis", "asset_type": "power_armor", "hp": 40, "aim": 100, "action_points": 4, "visual_asset": suit}],
 	}))
 	file.close()
@@ -48,7 +52,17 @@ func check_suit(catalogue: String, output: String, suit: String, reduced: bool) 
 		if absi(cell.x - origin.x) + absi(cell.y - origin.y) == 1 and board.has_los(origin, cell, []):
 			cells.append(cell)
 	assert(not cells.is_empty(), "Expected an adjacent open attack cell")
-	enemy.merge({"position": cells[0], "hp": 100, "max_hp": 100, "visual_asset": "enemy_grunt"}, true)
+	var initial_hp := 3 if lethal else 100
+	enemy.merge({"position": cells[0], "hp": initial_hp, "max_hp": initial_hp, "visual_asset": "enemy_grunt"}, true)
+	scene.enemy_units.assign([enemy])
+	if lethal and not final:
+		for cell: Vector2i in board.reachable_cells(origin, 4):
+			if cell != origin and cell != cells[0]:
+				var reserve := enemy.duplicate(true)
+				reserve.merge({"position": cell, "hp": 100, "max_hp": 100}, true)
+				scene.enemy_units.append(reserve)
+				break
+		assert(scene.enemy_units.size() == 2)
 	scene._spawn_all_tokens()
 	scene._update_player_visibility()
 	scene._sync_display()
@@ -77,9 +91,13 @@ func check_suit(catalogue: String, output: String, suit: String, reduced: bool) 
 		seed(roll_seed)
 	seed(roll_seed)
 	scene._attack_enemy(0, "Servo Punch")
-	assert(attacker.ap == ap - 1 and enemy.hp < 100 and enemy.hp > 0)
+	assert(attacker.ap == ap - 1 and enemy.hp < initial_hp and (enemy.hp == 0) == lethal)
+	assert(not scene.battle_ended)
+	if lethal:
+		assert((scene.turn_side == "ended") == final)
 	if not reduced:
-		assert(recipient.displayed_hp() == 100 and contacts.is_empty())
+		assert(recipient.displayed_hp() == initial_hp and contacts.is_empty())
+		assert(recipient.visible and not recipient._death)
 	await process_frame
 	board.sync_environment_actors(scene._unit_tokens, "p0")
 	if (animation.current_animation == "Melee") == reduced:
@@ -91,13 +109,20 @@ func check_suit(catalogue: String, output: String, suit: String, reduced: bool) 
 		await process_frame
 		assert(contacts.size() == 1 and absf(contacts[0] - 0.633) < 0.10, str(contacts))
 	assert(contacts.size() == 1 and recipient.displayed_hp() == enemy.hp)
+	assert(recipient._death == lethal)
 	assert(scene._visual_fx.effects.any(func(effect: Dictionary): return effect.kind == "impact_organic"))
 	assert(not scene._visual_fx.effects.any(func(effect: Dictionary): return effect.kind == "melee"))
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
 		assert(root.get_texture().get_image().save_png(output.path_join(suit + ".png")) == OK)
+	if final:
+		await create_timer(0.35).timeout
+		await process_frame
+		assert(scene.battle_ended and scene._results.visible)
+	elif lethal:
+		assert(not scene.battle_ended and scene.turn_side == "player" and scene._enemy_alive_count() == 1)
 	root.get_node("CombatSignals").audio_event.disconnect(record_contact)
-	print("SERVO_CONTACT ", suit, " reduced=", reduced, " clip_seconds=", contacts[0])
+	print("SERVO_CONTACT ", suit, " scenario=", scenario, " clip_seconds=", contacts[0])
 	scene.queue_free()
 	await process_frame
 	return true
