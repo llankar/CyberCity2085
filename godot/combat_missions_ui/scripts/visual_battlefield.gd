@@ -511,6 +511,13 @@ func pick_native_combatant(screen_point: Vector2) -> Node2D:
 func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 	_sync_environment_actors(tokens, active_key)
 
+func sync_environment_actor(tokens: Dictionary, key: String) -> void:
+	_sync_environment_actors(tokens, "", key)
+
+func actor_animation_player(key: String) -> AnimationPlayer:
+	var actor: Node3D = _actor_models.get(key, {}).get("model")
+	return actor.get_meta("animation_player", null) as AnimationPlayer if is_instance_valid(actor) else null
+
 
 func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key := "") -> void:
 	if not has_environment_model():

@@ -5703,3 +5703,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le contrôle du catalogue demande cinq gestes par modèle ennemi : attente, déplacement, impact, mort et attaque correspondante. Les Starvers et animaux utilisent Melee, les trois modèles PSI utilisent PsiCast, le Bike Scout avance avec Wheel_Roll et les autres attaquants utilisent Shoot.
 - Godot 4.6.3 headless : 233/233 identifiants exacts chargés, 213 animés, 270 actions alliées et 710 actions ennemies sélectionnées sans repli. Ceci vérifie le choix du clip, pas sa qualité artistique ni la correspondance de chaque pose avec les effets.
 - Convoy Crossing, Compatibility, Full HD : Bike Scout, Crawler et Explosive Thrower passent leurs scénarios natifs. Les tirs du Crawler et du Thrower manquent la cible dans ce lot. La capture du lancer montre le projectile séparé mais il reste petit au zoom de départ. Preuves : E:/CyberCity2085-3d-lab/outputs/enemy-catalogue-action-dispatch. Suite : échantillonner une attaque de mêlée ennemie en combat réel.
+
+### DONE — Impact de la mêlée du Long Claw
+
+- Sur le modèle exact du Long Claw, l’extension maximale des griffes est mesurée à 0,30 s. Godot déclenche maintenant l’effet, la réaction, le son d’impact et la baisse de PV affichée lorsque le clip atteint cette pose. Les dégâts tactiques restent immédiats. La première tentative par minuterie pouvait partir en avance lors d’une trame longue et a été remplacée par une lecture du clip.
+- Convoy Crossing, Godot 4.6.3 Compatibility, Full HD : impact à 0,304 s dans le clip et à 307 ms mesurées, pour 6 PV. Retour immédiat en mouvements réduits. Fog of War et Weapon Balance passent en headless.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/native-enemy-melee. Le scénario isole une frappe non létale. Suite : appliquer une mesure équivalente à une attaque animale, puis vérifier les cas successifs et létaux avant extension.

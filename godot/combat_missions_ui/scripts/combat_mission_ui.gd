@@ -2734,7 +2734,10 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 		var token = _unit_tokens.get(ekey)
 		var can_animate := visual_mode and is_instance_valid(token) and is_instance_valid(recipient) \
 			and not bool(handoff.get("accessibility", {}).get("reduced_motion", false))
-		var pending_damage := mini(amount, target_hp_before) if hit and attack_type == "FIRE" and can_animate and is_inside_tree() else 0
+		var native_melee: bool = melee and can_animate and not token.model_body_visible \
+			and VisualFX.ENEMY_MELEE_CONTACT_TIMES.has(visual_asset)
+		var delayed_attack := attack_type == "FIRE" or native_melee
+		var pending_damage := mini(amount, target_hp_before) if hit and delayed_attack and can_animate and is_inside_tree() else 0
 		if hit and visual_mode and is_instance_valid(recipient) and recipient.has_method("displayed_hp"):
 			# The phase can resolve several attacks before the next HUD sync.
 			recipient.unit_data["hp"] = int(target.hp)
@@ -2751,8 +2754,8 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 			if source_visible:
 				impact_delay = _visual_attack(ekey, pkey, attack_type, "", aim_point)
 			if turn_side == "enemy" and animate_feedback:
-				var beat := impact_delay + VisualFX.BALLISTIC_TRAIL_TIME - VisualFX.BALLISTIC_TRAVEL_TIME \
-					if attack_type == "FIRE" else ENEMY_FEEDBACK_BEAT
+				var beat := impact_delay + (VisualFX.BALLISTIC_TRAIL_TIME - VisualFX.BALLISTIC_TRAVEL_TIME \
+					if attack_type == "FIRE" else ENEMY_FEEDBACK_BEAT)
 				if lethal and pending_damage > 0 and _player_alive_count() == 0:
 					beat += FINAL_IMPACT_BEAT
 				_enemy_feedback_until = maxf(_enemy_feedback_until, elapsed_time + beat)
@@ -2760,6 +2763,9 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 				CombatSignals.audio_event.emit(enemy_audio)
 			var impact := func():
 				release_health.call()
+				if native_melee and impact_delay > 0.0 and is_instance_valid(token) and is_instance_valid(recipient):
+					_visual_fx.burst("melee", token.position - Vector2(0, token._sh * 0.55),
+						recipient.position - Vector2(0, recipient._sh * 0.5))
 				if explosive_impact and source_visible:
 					CombatSignals.audio_event.emit("explosion_small")
 				if is_instance_valid(recipient):
@@ -2772,7 +2778,9 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 				if aim_point != Vector2.INF and lethal and pending_damage > 0 \
 						and turn_side == "ended" and _player_alive_count() == 0:
 					create_tween().tween_callback(_end_combat.bind("defeat")).set_delay(FINAL_IMPACT_BEAT)
-			if attack_type == "FIRE" and animate_feedback and is_inside_tree():
+			if native_melee and impact_delay > 0.0 and animate_feedback and is_inside_tree():
+				_present_at_melee_contact(ekey, impact_delay, impact)
+			elif delayed_attack and impact_delay > 0.0 and animate_feedback and is_inside_tree():
 				create_tween().tween_callback(impact).set_delay(impact_delay)
 			else:
 				impact.call()
@@ -2838,6 +2846,13 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 	CombatSignals.unit_attacked.emit(enemy_index, true, target_index, false, damage, true)
 	if lethal:
 		CombatSignals.unit_died.emit(target_index, false)
+
+func _present_at_melee_contact(key: String, contact: float, impact: Callable) -> void:
+	var player: AnimationPlayer = _battlefield.actor_animation_player(key)
+	while is_instance_valid(player) and player.is_playing() and player.current_animation == "Melee" \
+			and player.current_animation_position < contact:
+		await get_tree().process_frame
+	impact.call()
 
 func _nearest_player_to(enemy: Dictionary) -> int:
 	var ep := _cell_position(enemy)
@@ -3717,6 +3732,12 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 		attacker.play_action("melee", toward)
 		return 0.0
 	attacker.play_action("fire" if kind in VisualFX.BALLISTIC_KINDS else kind,toward)
+	if kind == "melee" and visual_mode and not attacker.model_body_visible \
+			and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
+		impact_delay = float(VisualFX.ENEMY_MELEE_CONTACT_TIMES.get(str(attacker.unit_data.get("visual_asset", "")), 0.0))
+		if impact_delay > 0.0:
+			_battlefield.sync_environment_actor(_unit_tokens, attacker_key)
+			return impact_delay
 	if kind in VisualFX.BALLISTIC_KINDS and visual_mode and _battlefield.has_environment_model():
 		var sample_time := VisualFX.THROW_RELEASE_TIME if throwing else 0.22
 		var muzzle: Vector2 = _battlefield.weapon_muzzle_position(attacker_key, _unit_tokens, sample_time)
