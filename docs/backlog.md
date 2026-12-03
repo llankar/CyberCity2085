@@ -1216,4 +1216,4 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Livrer les épaves et la reprise du brouillard dans un portable autonome et rejouer les deux missions isolées.
 
 - [x] Confirmer les arbitrages PSI, couverture et suppression sur Civic Center dans le portable actuel.
-- [ ] Adapter le scénario de comparaison de couverture à un intérieur représentatif.
+- [x] Comparer tir, PSI et soutien dans trois intérieurs avec des murs opaques et un flanc accessible.

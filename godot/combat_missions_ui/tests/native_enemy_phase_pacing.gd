@@ -21,7 +21,7 @@ func _initialize() -> void:
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	assert(args.size() == 2 or (args.size() == 3 and (ANIMAL_SCENARIOS.has(args[2]) or STARVER_SCENARIOS.has(args[2]) or args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--four-arm-brawler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers", "--corporate-psi", "--corporate-psi-reduced", "--armored-psi-approach", "--armored-snipers", "--novatek"]))
-		or (args.size() == 4 and args[2] in ["--factory-dense", "--cover-choice", "--squad", "--first-aid", "--longshot", "--composition-rifle", "--composition-support", "--reaction-lethal"] and args[3].is_valid_identifier()),
+		or (args.size() == 4 and args[2] in ["--factory-dense", "--cover-choice", "--wall-choice", "--squad", "--first-aid", "--longshot", "--composition-rifle", "--composition-support", "--reaction-lethal"] and args[3].is_valid_identifier()),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args or "--corporate-psi-reduced" in args
 	var catalogue := args[0]
@@ -29,6 +29,7 @@ func run() -> void:
 	root.size = Vector2i(1920, 1080)
 	var dense := "--factory-dense" in args
 	var cover_choice := "--cover-choice" in args
+	var wall_choice := "--wall-choice" in args
 	var armored_snipers := "--armored-snipers" in args
 	var novatek := "--novatek" in args
 	var composition_support := "--composition-support" in args
@@ -39,7 +40,7 @@ func run() -> void:
 		deployment_hp = JSON.parse_string(FileAccess.get_file_as_string(composition_hp_path))
 		assert(deployment_hp.size() == 5 and deployment_hp.all(func(hp): return int(hp) > 1))
 	var factory := "--factory" in args or "--factory-squad" in args or dense or armored_snipers
-	var full_squad := "--squad" in args or "--factory-squad" in args or "--longshot" in args or "--first-aid" in args or "--reaction-lethal" in args or dense or cover_choice or novatek or composition
+	var full_squad := "--squad" in args or "--factory-squad" in args or "--longshot" in args or "--first-aid" in args or "--reaction-lethal" in args or dense or cover_choice or wall_choice or novatek or composition
 	var squad: Array[Dictionary] = []
 	if full_squad:
 		squad = [
@@ -51,7 +52,7 @@ func run() -> void:
 		]
 		for agent in squad:
 			agent.merge({"hp": 200, "max_hp": 200})
-	if cover_choice:
+	if cover_choice or wall_choice:
 		squad[2].merge({"aim": 5, "psi": 5, "available_actions": ["Move", "Defend", "Rifle Burst", "Mind Spike", "Psi Focus"]}, true)
 	if "--first-aid" in args:
 		squad[0].merge({"name": "Street Medic", "visual_asset": "agent_diverse_06_street_medic",
@@ -104,6 +105,10 @@ func run() -> void:
 	var origin: Vector2i = scene.player_units[0].position
 	var occupied: Array[Vector2i] = []
 	occupied.assign(scene.player_units.map(func(unit: Dictionary): return unit.position))
+	if wall_choice:
+		board.sync_environment_actors({}, "")
+		quit(0 if await verify_wall_choice(scene, occupied, output) else 1)
+		return
 	if cover_choice:
 		board.sync_environment_actors({}, "")
 		quit(0 if await verify_cover_choice(scene, occupied, output) else 1)
@@ -636,6 +641,75 @@ func save_timed_capture(path: String) -> Dictionary:
 		"png_ms": (Time.get_ticks_usec() - readback) / 1000.0}
 	print("PHASE_CAPTURE ", report)
 	return report
+
+
+func verify_wall_choice(scene, occupied: Array, output: String) -> bool:
+	var board = scene._battlefield
+	var oracle: Dictionary = scene.player_units[2]
+	var allies: Array[Vector2i] = []
+	allies.assign(occupied)
+	allies.erase(oracle.position)
+	var start := Vector2i(-1, -1)
+	var target_cell := start
+	var flank := start
+	var flank_cost := 0
+	for cell: Vector2i in board.reachable_cells(oracle.position, 25):
+		if cell in allies:
+			continue
+		for end: Vector2i in board.reachable_cells(cell, 2, allies):
+			if end == cell:
+				continue
+			for target: Vector2i in board.reachable_cells(end, 5, allies):
+				if target in [end, cell] or board.has_los(cell, target, []) or not board.has_los(end, target, []):
+					continue
+				var blocked := allies.duplicate()
+				blocked.append(target)
+				var path: Array[Vector2i] = board.find_path(cell, end, blocked)
+				if path.size() not in [2, 3]:
+					continue
+				start = cell
+				target_cell = target
+				flank = end
+				flank_cost = path.size() - 1
+				break
+			if flank_cost > 0:
+				break
+		if flank_cost > 0:
+			break
+	if flank_cost == 0:
+		push_error("Expected a wall-obstructed line of sight with a reachable flank")
+		return false
+	oracle.merge({"position": start, "ap": 4, "stress": 20}, true)
+	scene.enemy_units.resize(1)
+	var target: Dictionary = scene.enemy_units[0]
+	target.merge({"position": target_cell, "hp": 100, "max_hp": 100, "visual_asset": "enemy_grunt"}, true)
+	scene._spawn_all_tokens()
+	scene._sync_display()
+	scene._on_unit_clicked(2, false)
+	for action in ["Rifle Burst", "Mind Spike"]:
+		scene._attack_enemy(0, action)
+		if oracle.ap != 4 or target.hp != 100:
+			return false
+	scene._on_action_pressed("Psi Focus")
+	if oracle.ap != 3 or oracle.stress != 0:
+		return false
+	scene._on_action_pressed("Move")
+	scene._on_cell_clicked(flank, true)
+	if oracle.position != flank or oracle.ap != 3 - flank_cost or not scene._is_enemy_visible_to_player(0):
+		return false
+	await create_timer(.55).timeout
+	await RenderingServer.frame_post_draw
+	var actor: Node3D = board._actor_models.get("p2", {}).get("model")
+	assert(is_instance_valid(actor) and actor.get_meta("catalogue_model_key") == "individual/agent_psi")
+	scene._on_action_pressed("Mind Spike")
+	scene._visual_unit_hovered(0, true)
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(output.path_join("wall-flank.png")) == OK)
+	scene._on_unit_clicked(0, true)
+	if oracle.ap != 2 - flank_cost:
+		return false
+	print("NATIVE_WALL_CHOICE_PASS start=", start, " target=", target_cell, " flank=", flank, " move_ap=", flank_cost)
+	return true
 
 
 func verify_cover_choice(scene, occupied: Array, output: String) -> bool:

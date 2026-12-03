@@ -6876,3 +6876,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Sur Civic Center, le Godot livré passe les choix Rifle Burst, Mind Spike et Psi Focus, le contournement de la couverture, la garde et la suppression. Dans cette fixture, le flanc coûte 3 PA et la garde fait passer la probabilité d’impact ennemie de 51 à 30 %. Les règles de combat restent identiques.
 - Maintenance Depot et Subway Platform ne fournissent pas, depuis les zones cherchées, la configuration de couverture basse et de flanc exigée par ce scénario. L’ancien lancement pouvait sortir avec un code 0 après l’assertion. Le scénario renvoie maintenant un échec explicite tant que la comparaison complète ne passe pas. Dernière passe : Civic Center code 0, Depot et Subway code 1. Preuves sur E:/CyberCity2085-3d-lab/outputs/psi-cover-current-portable.
 - TODO : exercer un intérieur avec une fixture adaptée à sa géométrie native.
+
+### DONE — Arbitrages PSI derrière un mur sur trois cartes natives
+
+- Les relevés des intérieurs essayés distinguent murs opaques et marges non jouables. Le scénario dédié utilise leurs cellules et cherche un trajet de 1 à 2 PA qui rouvre une ligne de vue, sans modifier la géométrie.
+- Maintenance Depot, Server Room et Subway Platform passent avec le Godot du portable 652b9380. Derrière le mur, Rifle Burst et Mind Spike ne dépensent aucun PA. Psi Focus ramène 20 stress à 0 pour 1 PA. Le déplacement coûte respectivement 1, 1 et 2 PA, puis Mind Spike devient disponible et coûte 1 PA. Le modèle exact d’Oracle est contrôlé.
+- Trois journaux et trois captures sur E:/CyberCity2085-3d-lab/outputs/psi-interior-cover. TODO : regrouper les preuves d’équilibre sans extrapoler aux rencontres non exercées. Aucun changement de règle.
