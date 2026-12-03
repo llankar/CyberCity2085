@@ -2867,3 +2867,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [ ] GODOT-DECORATIVE-VEHICLE-PARKING-REVIEW — Zéro placement à l’étroit sur 292 placements contrôlés après élargissement. Revue visuelle du nouvel emplacement en jeu encore ouverte.
 
 - [x] GODOT-DECORATIVE-VEHICLE-WATERFRONT — Capture de l’appareil natif et dégagement de 3 × 3 vérifiés sur Waterfront Docks.
+
+- [x] GODOT-IMPACT-FEEDBACK-EDGE — Messages d’impact cadrés et séparés dans le scénario de barre de vie partiellement hors champ.

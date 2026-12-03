@@ -5750,3 +5750,8 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 
 - native_squad_silhouette_capture.gd charge la scène de combat normale en Full HD et vérifie l’appareil exact animé, les murs et les unités dans la zone de 3 × 3. Le scénario atteint NATIVE_VEHICLE_PARKING_PASS en (6, 7) et termine ses contrôles de sélection et de déplacement. Le journal signale aussi une erreur de calibration de manette.
 - Capture inspectée : E:/CyberCity2085-3d-lab/outputs/generated-vehicle-clearance/parking/arrival-parking.png. L’appareil est identifiable à l’échelle tactique, même si sa silhouette se superpose en projection à un robot voisin. La revue visuelle reste limitée à cette carte. Suite : reprendre la lisibilité et les réactions des unités ennemies.
+
+### DONE — Lisibilité des impacts au bord de l’écran
+
+- unit_visual.gd conserve les messages de combat dans la zone visible dès qu’une partie de la barre de vie est à l’écran. Deux rangées supplémentaires permettent de répartir les messages simultanés près d’un coin.
+- weapon_balance_regression.gd place le centre de la barre hors du champ. Avec le cadrage seul, le huitième message chevauchait un autre message. Godot 4.6.3 headless confirme le cadrage et la séparation des huit messages après correction. Preuve : E:/CyberCity2085-3d-lab/outputs/impact-feedback-edge/weapon-fixed.log. Revue visuelle du cas en combat et revue des silhouettes ennemies encore ouvertes.

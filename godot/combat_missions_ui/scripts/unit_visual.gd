@@ -425,7 +425,7 @@ func _create_float_text(text: String, color: Color) -> Label:
 	var view := get_viewport_rect()
 	var start := Vector2(-extent.x * 0.5, bar.position.y - extent.y - 5.0 * factor)
 	var rise := 30.0 * factor
-	if view.has_point(canvas * bar.get_center()):
+	if view.intersects(canvas * bar):
 		var screen_label := canvas * Rect2(start, extent)
 		var adjusted_x := clampf(screen_label.position.x, view.position.x, maxf(view.position.x, view.end.x - screen_label.size.x))
 		start.x = (canvas.affine_inverse() * Vector2(adjusted_x, screen_label.position.y)).x
@@ -456,7 +456,7 @@ func _space_feedback(start: Vector2, extent: Vector2, canvas: Transform2D, view:
 		neighbors.append(rect.grow(4.0))
 	# Favor horizontal separation so labels remain distinct as both rise.
 	var stride := maxf(bounds.size.x, 40.0)
-	for row in [0, -1, 1]:
+	for row in [0, -1, 1, -2, 2]:
 		for lane in [0, 1, -1, 2, -2]:
 			var offset := Vector2(lane * stride, row * (bounds.size.y + 8.0))
 			var candidate := Rect2(bounds.position + offset, bounds.size)
