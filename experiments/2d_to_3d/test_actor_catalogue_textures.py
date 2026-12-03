@@ -305,23 +305,36 @@ def test_windows_actor_staging_allowlists_only_reviewed_models():
 
 
 @pytest.mark.parametrize(("key", "metallic", "clips"), [
-    ("vehicle_terrestrial_military_01_battle_tank", .38, {"Wheel_Roll", "Shoot"}),
-    ("vehicle_terrestrial_military_03_apc", .38, {"Wheel_Roll"}),
+    ("vehicle_terrestrial_military_01_battle_tank", 1.0, {"Wheel_Roll", "Shoot"}),
+    ("vehicle_terrestrial_military_03_apc", 1.0, {"Wheel_Roll"}),
     ("vehicle_terrestrial_military_06_recon_buggy", .24, {"Wheel_Roll"}),
 ])
 def test_armored_vehicle_release_keeps_textured_paint_and_articulation(key, metallic, clips):
+    from io import BytesIO
+    from PIL import Image
     from glb_document import Glb
     from portable_catalogue import LAB, portable_actor_exports
 
     if not (LAB / "current-catalogue/actors_3d/individual").is_dir():
         pytest.skip("Experimental actor catalogue is not installed")
-    staged = Glb(portable_actor_exports()[f"individual/{key}.glb"]).doc
+    model = Glb(portable_actor_exports()[f"individual/{key}.glb"])
+    staged = model.doc
     paint = staged["materials"][0]
     assert paint["pbrMetallicRoughness"]["metallicFactor"] == pytest.approx(metallic)
     assert "baseColorTexture" in paint["pbrMetallicRoughness"]
     assert clips <= {clip["name"] for clip in staged["animations"]}
     if key.endswith("_recon_buggy"):
         assert paint["doubleSided"] is True
+    else:
+        texture = paint["pbrMetallicRoughness"]["metallicRoughnessTexture"]["index"]
+        image = staged["images"][staged["textures"][texture]["source"]]
+        view = staged["bufferViews"][image["bufferView"]]
+        start = view.get("byteOffset", 0)
+        with Image.open(BytesIO(model.bin[start:start + view["byteLength"]])) as packed:
+            _, roughness, metalness = packed.convert("RGB").split()
+            for channel in (roughness, metalness):
+                low, high = channel.getextrema()
+                assert 0 < low < high < 255, key
 
 
 @pytest.mark.parametrize("key", [

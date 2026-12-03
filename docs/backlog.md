@@ -1303,3 +1303,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Lot de couronnes acier tirées des illustrations d’origine pour Blacksite Lab, CyberCity Inner 06, Control Center et Command Deck. Revue des autres familles à poursuivre.
 
 - [x] Préserver dans la sélection portable les finitions validées de Holo Square, Freight Yard et Flooded Civic Square.
+
+- [x] Réconcilier la couverture de 256 GLB et vérifier la résolution native des clips, y compris les actions de soutien. La qualité artistique et les combats représentatifs restent en cours.

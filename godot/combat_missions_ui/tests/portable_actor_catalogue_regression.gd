@@ -21,19 +21,19 @@ const SUPPORT_ACTION_CLIPS := {
 	"robot_recruit_sentinel": ROBOT_RECRUIT_ACTION_CLIPS,
 	"robot_k9_breacher": {
 		"idle": ["Idle"], "move": ["Walk"], "fire": ["Shoot"], "cover": ["CoverStudy"], "hit": ["Hit"], "death": ["Death"],
-		"missile_salvo": ["MissileSalvo"],
+		"missile_salvo": ["MissileSalvo"], "melee": ["Melee"],
 	},
 	"robot_titan_combat": {
 		"idle": ["Idle"], "move": ["Walk"], "fire": ["Shoot"], "cover": ["CoverStudy"], "hit": ["Hit"], "death": ["Death"],
-		"missile_salvo": ["MissileSalvo"],
+		"missile_salvo": ["MissileSalvo"], "melee": ["Melee"],
 	},
 	"robot_combat": {
 		"idle": ["Idle"], "move": ["Walk"], "fire": ["Shoot"], "missile_salvo": ["MissileSalvo"],
-		"cover": ["CoverStudy"], "hit": ["Hit"], "death": ["Death"],
+		"cover": ["CoverStudy"], "hit": ["Hit"], "death": ["Death"], "melee": ["Melee"],
 	},
 	"robot_support": {
 		"idle": ["Rotor_Spin"], "move": ["Rotor_Spin"], "heal": ["MedicalAid"],
-		"cover": ["CoverStudyRotor"], "hit": ["Hit"], "death": ["Death"],
+		"cover": ["CoverStudyRotor"], "hit": ["Hit"], "death": ["Death"], "fire": ["Shoot"],
 	},
 }
 const PSI_ENEMY_MODELS := ["enemy_psi", "enemy_mutant_03_acid_psychic", "enemy_raider_10_dust_preacher", "enemy_novatek_hybrid_psi"]
