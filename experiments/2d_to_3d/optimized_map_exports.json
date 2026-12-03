@@ -61,7 +61,7 @@
   },
   "maps_3d/wasteland_inner_10_detention_block.glb": {
     "source": "6bb13a9518bcef48de37d6aa2afbc924fa31fd3a97f90c7cadee8aa1c5fdb0f1",
-    "optimized": "46e41b356a805a0afbd39c0ac1a943c4cc9662c7788c7ab62860bd9494ec868a"
+    "optimized": "3c597a6bdb938806000cbb7b7a45719c01405e64a75ccd549d37204d84e4d74c"
   },
   "maps_3d/city_transit_train_tunnel.glb": {
     "source": "88957cd790374069b341622e7e1236296f762bec3842f82af55a1509cf01cee7",
@@ -122,5 +122,9 @@
   "maps_3d/wasteland_outdoor_02_ashfield_ruins.glb": {
     "source": "ecfc2c38037023f48fa4f4fc1dee0f483bc3e4de94563f8a18f441105af7296e",
     "optimized": "f50ce295e8b2261ab584bee1abf5d2741d4e62d5ffb59583283ac0dbedf86fea"
+  },
+  "maps_3d/wasteland_inner_01_abandoned_safehouse.glb": {
+    "source": "9b0c72ad3ba8bcd8dc4ff171826d3dbf5ec284ab9d76c484d70f5aba7abe1f1b",
+    "optimized": "1bd5d43e6db624fed3bc1177ee2c390895e1420d1cdc241345418a6f83491bb6"
   }
 }

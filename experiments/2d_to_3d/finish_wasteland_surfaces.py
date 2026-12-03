@@ -19,6 +19,17 @@ def finish_surfaces(model, map_id):
         worktop = materials["Brushed equipment worktop"]
         worktop["pbrMetallicRoughness"].update(metallicFactor=.35, roughnessFactor=.82)
         worktop["normalTexture"] = {**concrete["normalTexture"], "scale": .26}
+    elif map_id in {"wasteland_inner_01_abandoned_safehouse", "wasteland_inner_10_detention_block"}:
+        concrete_normal = materials["Wasteland aged concrete"]["normalTexture"]
+        wall_top = materials["Original Wasteland wall top artwork"]
+        wall_top["normalTexture"] = {**concrete_normal, "scale": .30}
+        wall_top["pbrMetallicRoughness"]["baseColorFactor"] = [.80, .83, .85, 1]
+        cap = materials["Partition cap"]
+        cap["normalTexture"] = {**concrete_normal, "scale": .32}
+        cap["pbrMetallicRoughness"].update(baseColorFactor=[.075, .068, .059, 1], roughnessFactor=.89)
+        worktop = materials["Brushed equipment worktop"]
+        worktop["normalTexture"] = {**concrete_normal, "scale": .23}
+        worktop["pbrMetallicRoughness"].update(metallicFactor=.35, roughnessFactor=.84)
     else:
         raise ValueError(f"No surface finish for {map_id}")
 

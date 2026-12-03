@@ -393,8 +393,10 @@ def test_interior_floor_finish_preserves_walkable_surface(name, floor_node, colo
 
 @pytest.mark.parametrize("name", [
     "wasteland_outdoor_02_ashfield_ruins", "wasteland_inner_03_ruined_clinic",
+    "wasteland_inner_01_abandoned_safehouse", "wasteland_inner_10_detention_block",
 ])
 def test_wasteland_surface_finish_preserves_geometry(name):
+    from hashlib import file_digest
     from finish_interior_ground import grade_floor
     from finish_wasteland_surfaces import finish_surfaces
     from glb_document import Glb
@@ -408,6 +410,12 @@ def test_wasteland_surface_finish_preserves_geometry(name):
     approvals = json.loads(Path(__file__).with_name("optimized_map_exports.json").read_text())
     selected = select_map_exports({key: source}, root, approvals)[key]
     assert selected == root / key
+    if name == "wasteland_inner_10_detention_block":
+        source = LAB / "outputs/batched-interiors" / key
+        if not source.is_file():
+            pytest.skip("Previously approved batched detention block is not installed")
+        with source.open("rb") as stream:
+            assert file_digest(stream, "sha256").hexdigest() == "46e41b356a805a0afbd39c0ac1a943c4cc9662c7788c7ab62860bd9494ec868a"
     expected, actual = Glb(source), Glb(selected)
     if name == "wasteland_inner_03_ruined_clinic":
         grade_floor(expected, name)

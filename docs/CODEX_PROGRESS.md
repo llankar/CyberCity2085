@@ -6558,3 +6558,11 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les 122 PNG source et distribués concordent avec leurs relevés. Le registre par carte rattache les 122 cadrages initiaux natifs Full HD à leur lot. Le lancement EXE avec profil utilisateur isolé et PATH système passe.
 - 133 tests ciblés passent, zéro échec et zéro test ignoré dans cette commande. Voir docs/production-3d-acceptance.md pour la portée, les preuves et les critères ouverts. Le contrôle historique Combat Visual 2.5 reste archivé.
 - TODO : revue rapprochée par lots des couronnements et du mobilier intérieur, puis comparaisons de compositions complètes si nécessaires aux décisions d’équilibre.
+
+
+### DONE — Couronnements et mobilier de deux intérieurs Wasteland
+
+- Abandoned Safehouse et Detention Block reçoivent des dessus de murs moins brillants et un relief discret sur les chants et plans de travail, à partir de la normale intégrée du béton. Les quatre cadrages natifs avant et après passent. La différence est surtout visible sur les couronnements. Les formes du mobilier restent simples.
+- Deux GLB promus couvrent quatre identifiants. Les données binaires et la scène hors matériaux restent identiques. Le premier test de Detention Block comparait à l’export antérieur au regroupement des maillages. Le test utilise désormais l’export optimisé précédent, identifié par SHA-256. Huit tests ciblés passent.
+- Les variantes 06 et 15 passent chacune trois phases avec cinq alliés et trois ennemis dans le Godot embarqué, chargé avec les GLB promus. P95 de 5,96 à 9,46 ms. Les retouches ne figurent pas encore dans les fichiers du package.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/wasteland-interior-coping. TODO : traiter les principaux meubles trop uniformes dans les autres intérieurs et vérifier les escouades complètes avant de renouveler le portable.

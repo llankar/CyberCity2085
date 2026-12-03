@@ -1151,3 +1151,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Vérifier le tir, les soins, le soutien PSI et les phases denses sur Factory Floor dans le portable Windows.
 
 - [x] Refaire les imports complets et le démarrage isolé avec le portable actuel. Documenter les limites des preuves artistiques et tactiques.
+
+- [x] Adoucir les couronnements et les plans de travail d’Abandoned Safehouse et de Detention Block.
