@@ -593,7 +593,12 @@ func finish_composition_encounter(scene, output: String, allow_defeat := false) 
 	var board = scene._battlefield
 	var actions := ["Rifle Burst", "Precision Shot", "Mind Spike", "Mind Spike"]
 	var start_turn: int = scene.turn_number
-	seed(23)
+	var configured_seed := OS.get_environment("CYBERCITY_TEST_COMPOSITION_SEED")
+	if not configured_seed.is_empty() and not configured_seed.is_valid_int():
+		push_error("CYBERCITY_TEST_COMPOSITION_SEED must be an integer")
+		return false
+	var combat_seed := 23 if configured_seed.is_empty() else int(configured_seed)
+	seed(combat_seed)
 	for _round_index in 12:
 		for index in actions.size():
 			if scene.turn_side != "player" or scene.objective_completed:
@@ -661,7 +666,8 @@ func finish_composition_encounter(scene, output: String, allow_defeat := false) 
 	assert(root.get_texture().get_image().save_png(output.path_join("composition-" + outcome + ".png")) == OK)
 	var squad: Array = scene.player_units.map(func(unit: Dictionary): return {
 		"name": unit.name, "hp": unit.hp, "damage": unit.get("damage_dealt", 0), "healed": unit.get("ally_hp_restored", 0)})
-	var result := {"turn": scene.turn_number, "comparison_start_turn": start_turn, "squad": squad, "outcome": outcome}
+	var result := {"seed": combat_seed, "turn": scene.turn_number, "comparison_start_turn": start_turn,
+		"squad": squad, "outcome": outcome}
 	var report := FileAccess.open(output.path_join("composition-result.json"), FileAccess.WRITE)
 	report.store_string(JSON.stringify(result, "  "))
 	report.close()
