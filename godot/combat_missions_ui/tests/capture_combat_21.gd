@@ -92,6 +92,8 @@ func run() -> void:
 		maps=[]
 		for filename: String in DirAccess.get_files_at(base.path_join("assets/maps")):
 			if filename.ends_with(".walls.json"):maps.append(filename.trim_suffix(".walls.json"))
+	if not selected_map.is_empty():
+		maps = [selected_map]
 	for name: String in maps:
 		if completed.has(name+".png"):continue
 		if not selected_map.is_empty() and name!=selected_map: continue

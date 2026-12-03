@@ -2861,3 +2861,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-BOAR-MELEE-CONTACT — Contact du Sewer Boar et défaite après le contact létal du Long Claw vérifiés dans Godot.
 - [x] GODOT-ORDERED-NATIVE-MELEE — PV, contact et défaite présentés dans le même ordre pour deux frappes successives.
 - [x] GODOT-ORDERED-MIXED-IMPACTS — Tir et mêlée calibrée conservent leur ordre sur une cible, avec la cadence des rencontres à tir seul préservée.
+- [x] GODOT-VEHICLE-CLIP-DISPATCH — Contrat de déplacement, de veille ou de statisme vérifié pour les 60 véhicules et épaves.

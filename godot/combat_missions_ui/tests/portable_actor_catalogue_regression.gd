@@ -22,6 +22,14 @@ const SUPPORT_ACTION_CLIPS := {
 	},
 }
 const PSI_ENEMY_MODELS := ["enemy_psi", "enemy_mutant_03_acid_psychic", "enemy_raider_10_dust_preacher"]
+const THRUSTER_AIRFRAMES := [
+	"vehicle_aerial_military_06_railgun_strike_craft",
+	"vehicle_aerial_military_08_heavy_bomber_skimmer",
+	"vehicle_aerial_military_09_electronic_warfare_drone",
+	"vehicle_aerial_military_10_command_airship_platform",
+]
+const TRACKED_GUNS := ["vehicle_terrestrial_military_01_battle_tank", "vehicle_terrestrial_military_05_railgun_destroyer"]
+const TRACKED_SCANNERS := ["vehicle_terrestrial_military_07_drone_command_halftrack", "vehicle_terrestrial_military_08_mine_clearer"]
 
 func _initialize() -> void:
 	run.call_deferred()
@@ -52,6 +60,7 @@ func run() -> void:
 	var actions_checked := 0
 	var enemy_actions_checked := 0
 	var enemies_checked := 0
+	var vehicles_checked := 0
 	for key: String in index:
 		# An empty fallback kind makes each ID prove its exact portable selection.
 		var actor: Node3D = field._instantiate_actor_model("", key)
@@ -63,6 +72,12 @@ func run() -> void:
 			var player: AnimationPlayer
 			if actor.has_meta("animation_player"):
 				player = actor.get_meta("animation_player") as AnimationPlayer
+			if key.begins_with("vehicle_"):
+				if check_vehicle(field, actor, player, key):
+					vehicles_checked += 1
+				else:
+					missing_animations += 1
+					push_error("Native vehicle animation contract failed: " + key)
 			if player != null and not player.get_animation_list().is_empty():
 				animated += 1
 				if not key.begins_with("vehicle_") and not Array(player.get_animation_list()).any(
@@ -97,6 +112,7 @@ func run() -> void:
 		"; meshes missing actor lighting layer: ", unlit_meshes)
 	print("PORTABLE_AGENT_AND_SUPPORT_ACTIONS ", actions_checked)
 	print("PORTABLE_ENEMY_ACTIONS ", enemy_actions_checked, " across ", enemies_checked, " models")
+	print("PORTABLE_VEHICLE_MODELS ", vehicles_checked)
 	field.free()
 	quit(0 if loaded == index.size() and missing_animations == 0 and unlit_meshes == 0 else 1)
 
@@ -111,3 +127,39 @@ func enemy_action_clips(key: String) -> Dictionary:
 	else:
 		clips["fire"] = ["Shoot"]
 	return clips
+
+
+func check_vehicle(field, actor: Node3D, player: AnimationPlayer, key: String) -> bool:
+	if key.ends_with("_crashed"):
+		return player == null
+	if player == null:
+		return false
+	if key.begins_with("vehicle_aerial_"):
+		var idle := "Idle" if key in THRUSTER_AIRFRAMES else "Rotor_Spin"
+		field._update_actor_clip(actor, "idle", true)
+		if player.current_animation != idle or player.get_animation(idle).loop_mode != Animation.LOOP_LINEAR:
+			return false
+		if key in THRUSTER_AIRFRAMES:
+			field._update_actor_clip(actor, "move", true)
+			return player.current_animation == "Walk"
+		return true
+	if key in TRACKED_SCANNERS:
+		var treads := actor.get_meta("tread_player", null) as AnimationPlayer
+		if treads == null or player.current_animation != "Idle":
+			return false
+		var period := float(actor.get_meta("tread_cycle_distance"))
+		field._seek_distance_cycle(actor, treads, "Wheel_Roll", "tread_phase", period * 0.25, period)
+		return is_equal_approx(treads.current_animation_position, treads.get_animation("Wheel_Roll").length * 0.25)
+	var radius := float(actor.get_meta("wheel_radius", 0.0))
+	if radius <= 0.0:
+		return false
+	field._update_actor_clip(actor, "move", true)
+	if player.current_animation != "Wheel_Roll":
+		return false
+	field._sync_wheel_roll(actor, TAU * radius * 0.25, radius)
+	if player.is_playing() or not is_equal_approx(player.current_animation_position, player.get_animation("Wheel_Roll").length * 0.25):
+		return false
+	if key in TRACKED_GUNS:
+		field._update_actor_clip(actor, "fire", true)
+		return player.current_animation == "Shoot"
+	return true
