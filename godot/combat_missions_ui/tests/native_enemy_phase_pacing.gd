@@ -424,6 +424,13 @@ func verify_first_aid_target(scene, origin: Vector2i, occupied: Array, output: S
 		"Expected capped treatment: %s (%d/%d HP)" % [scene.status_line, patient.hp, patient.max_hp])
 	assert(scene.player_units[0].ap == ap - 1 and scene.objective_progress == progress)
 	assert(not scene._unit_tokens.p1.is_targeted)
+	var treatment: Array = scene._visual_fx.effects.filter(func(effect: Dictionary): return effect.kind == "heal")
+	assert(not treatment.is_empty())
+	assert(treatment.back().from.is_equal_approx(board.actor_body_center("p0")))
+	assert(treatment.back().to.is_equal_approx(board.actor_body_center("p1")))
+	await create_timer(0.14).timeout
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(output.path_join("first-aid-pulse.png")) == OK)
 	print("NATIVE_FIRST_AID_TARGET_PASS")
 	var oracle: Dictionary = scene.player_units[2]
 	var distant: Dictionary = scene.player_units[3]

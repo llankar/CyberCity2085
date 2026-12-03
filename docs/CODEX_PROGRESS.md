@@ -6026,3 +6026,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 
 - optimized_map_exports.json référence le couple vérifié pour Metro Interchange. Le sélecteur reprend ainsi la version avec le kiosque détaillé et le ballast texturé. Les deux identifiants Abandoned Safehouse résolvent le même export canonique, identique par SHA-256 au GLB du catalogue actif.
 - La sélection réelle couvre 122 identifiants, 92 fichiers et les 15 variantes approuvées. Les 13 tests de test_preproduction_catalog.py passent. Preuves : E:/CyberCity2085-3d-lab/outputs/metro-kiosk/portable-selection.json et portable-tests.log. Ce contrôle porte sur les entrées de préparation. Suite : reprendre les revues artistiques sur les autres familles et les actions encore peu vérifiées.
+
+### DONE — Impulsion de soin raccordée aux combattants 3D
+
+- combat_mission_ui.gd utilise le centre projeté des deux modèles pour l’impulsion de First Aid sur un allié. Le soin personnel et le mode de mouvement réduit gardent leur repère habituel.
+- Godot 4.6.3 sur Convoy Crossing : le scénario Full HD vérifie les deux extrémités, le coût de 1 PA, la récupération plafonnée et l’arrêt du saignement. Les vérifications Psi Focus du même scénario passent aussi. Le test headless confirme les effets First Aid, Psi Focus et Defend.
+- Fichiers : combat_mission_ui.gd et native_enemy_phase_pacing.gd. Preuves : E:/CyberCity2085-3d-lab/outputs/native-first-aid-body. Le soin est raccordé au corps, avec un repère de trousse à évaluer pour les modèles qui en disposent. Suite : examiner le départ du soin du drone dans une situation réelle.
