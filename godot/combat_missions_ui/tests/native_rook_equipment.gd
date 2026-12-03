@@ -24,7 +24,7 @@ func run() -> void:
 	var adjacent: Array[Vector2i] = field.reachable_cells(rook.position, 1, occupied)
 	assert(not adjacent.is_empty() and "Magnum Shot" in rook.available_actions)
 	var hostile: Dictionary = scene.enemy_units[0]
-	hostile.position = adjacent[0]
+	hostile.merge({"position": adjacent[0], "hp": 70, "max_hp": 70}, true)
 	scene._spawn_all_tokens()
 	scene._update_player_visibility()
 	scene._sync_display()
@@ -66,5 +66,37 @@ func run() -> void:
 	scene._camera.force_update_scroll()
 	await RenderingServer.frame_post_draw
 	assert(root.get_texture().get_image().save_png(args[2].path_join("magnum-shot.png")) == OK)
-	print("NATIVE_ROOK_EQUIPMENT_PASS magnum_ap=", ap - rook.ap, " muzzle=", muzzle)
+	var magnum_ap: int = ap - rook.ap
+	await create_timer(0.65).timeout
+	ap = rook.ap
+	scene._execute_action("Katana Slash")
+	scene._on_unit_clicked(0, true)
+	assert(rook.ap == ap - scene._action_ap_cost("Katana Slash"))
+	if not await capture_pose(player, "Melee", 0.5, args[2].path_join("katana-slash.png")):
+		quit(1)
+		return
+	assert(actor.get_meta("melee_equipment").all(func(part: Node3D): return part.is_visible_in_tree()))
+	assert(actor.get_meta("drawn_equipment").all(func(part: Node3D): return not part.is_visible_in_tree()))
+	await create_timer(0.55).timeout
+	rook.hp = int(rook.max_hp) - 4
+	scene._sync_display()
+	ap = rook.ap
+	scene._execute_action("Trauma Patch")
+	assert(rook.hp == rook.max_hp and rook.ap == ap - 1)
+	if not await capture_pose(player, "MedicalAid", 0.25, args[2].path_join("trauma-patch.png")):
+		quit(1)
+		return
+	assert(actor.get_meta("melee_equipment").all(func(part: Node3D): return not part.is_visible_in_tree()))
+	assert(actor.get_meta("drawn_equipment").all(func(part: Node3D): return not part.is_visible_in_tree()))
+	print("NATIVE_ROOK_EQUIPMENT_PASS magnum_ap=", magnum_ap, " muzzle=", muzzle, " heal=4")
 	quit()
+
+
+func capture_pose(player: AnimationPlayer, clip: String, sample_time: float, output: String) -> bool:
+	var deadline := Time.get_ticks_msec() + 1500
+	while Time.get_ticks_msec() < deadline:
+		await RenderingServer.frame_post_draw
+		if player.current_animation == clip and player.current_animation_position >= sample_time:
+			return root.get_texture().get_image().save_png(output) == OK
+	push_error("Expected %s at %.2f seconds" % [clip, sample_time])
+	return false
