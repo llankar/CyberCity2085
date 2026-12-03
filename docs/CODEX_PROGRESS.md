@@ -6074,3 +6074,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les deux véhicules terrestres civils passent à une réponse métallique de 0,48. Les captures comparatives sur Convoy Crossing montrent mieux le relief et les couleurs des carrosseries. Les GLB sont intégrés au catalogue local avec sauvegarde des originaux. Les tampons de géométrie, textures et clips sont identiques.
 - Godot 4.6.3, Compatibility, Full HD : les deux modèles exacts se déplacent de deux cases pour 2 PA. Le scénario capture_combat_21.gd vérifie désormais la progression du cycle de roue, l’interpolation et le dégagement de la barre de PV. Les véhicules occupent des emplacements de test.
 - Fichier : capture_combat_21.gd. Preuves : E:/CyberCity2085-3d-lab/outputs/civil-road-paint. Suite : comparer le Bike Scout et l’Armored Recon Flyer qui gardent un matériau entièrement métallique.
+
+### DONE — Finition du Bike Scout et de l’Armored Recon Flyer
+
+- Les coques peintes passent à une réponse métallique de 0,48. Comparaison avant/après au zoom tactique sur Convoy Crossing : le relief des panneaux ressort davantage. Les GLB sont promus sur E: avec sauvegarde des originaux. Les maillages, textures et clips ont des tampons identiques.
+- Godot 4.6.3, Compatibility, Full HD : quatre passes, chacune charge le modèle exact et vérifie un déplacement de deux cases pour 2 PA. Deux tests Python passent pour la peinture et les clips spécifiques. Le Flyer est contrôlé avec son clip Rotor_Spin et le Bike Scout avec Wheel_Roll et ses clips de combat.
+- Fichier : test_actor_catalogue_textures.py. Captures et journaux : E:/CyberCity2085-3d-lab/outputs/scout-paint. TODO : vérifier les correspondances entre les identifiants de campagne, les modèles réellement chargés en mission et les animations déclenchées par rôle.

@@ -459,3 +459,23 @@ def test_thruster_airframes_have_hover_and_travel_motion(key):
             channel["target"]["path"] for channel in clips[name]["channels"]
             if channel["target"]["node"] == hull
         }
+
+@pytest.mark.parametrize("key, expected_clips", [
+    ("enemy_raider_05_bike_scout", {"Wheel_Roll", "Death", "Hit", "Shoot", "Idle"}),
+    ("vehicle_aerial_military_07_armored_recon_flyer", {"Rotor_Spin"}),
+])
+def test_scout_vehicle_paint_preserves_tactical_clips(key, expected_clips):
+    from glb_document import Glb
+    from portable_catalogue import LAB, portable_actor_exports
+
+    if not (LAB / "current-catalogue/actors_3d/individual").is_dir():
+        pytest.skip("Experimental actor catalogue is not installed")
+    model = Glb(portable_actor_exports()[f"individual/{key}.glb"]).doc
+    painted = [
+        material["pbrMetallicRoughness"]
+        for material in model["materials"]
+        if "baseColorTexture" in material.get("pbrMetallicRoughness", {})
+    ]
+    factors = {paint.get("metallicFactor", 1.0) for paint in painted}
+    assert 0.48 in factors and 1.0 not in factors
+    assert expected_clips <= {clip["name"] for clip in model["animations"]}
