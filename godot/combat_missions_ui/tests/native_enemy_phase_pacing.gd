@@ -11,7 +11,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--factory", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--factory", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons"]),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args
 	var catalogue := args[0]
@@ -47,14 +47,19 @@ func run() -> void:
 		quit(0 if await verify_enemy_variant(scene, origin, output, args[2]) else 1)
 		return
 	var enemies: Array[Dictionary] = []
-	var roles := ACTORS.keys()
+	var robot_weapons := "--robot-weapons" in args
+	var actors := ACTORS if not robot_weapons else {
+		"heavy": "enemy_giant_robot_03_missile_artillery",
+		"sniper": "enemy_giant_robot_05_railgun_sniper",
+	}
+	var roles := actors.keys()
 	for cell: Vector2i in board.reachable_cells(origin, 6):
 		var distance := absi(cell.x - origin.x) + absi(cell.y - origin.y)
 		if distance < 2 or distance > 4 or not board.has_los(origin, cell, []):
 			continue
 		var role: String = roles[enemies.size()]
 		var unit: Dictionary = scene.enemy_units[0].duplicate(true)
-		unit.merge({"position": cell, "enemy_subtype": role, "enemy_theme": "", "visual_asset": ACTORS[role]}, true)
+		unit.merge({"position": cell, "enemy_subtype": role, "enemy_theme": "", "visual_asset": actors[role]}, true)
 		enemies.append(unit)
 		if enemies.size() == roles.size():
 			break
@@ -67,7 +72,7 @@ func run() -> void:
 	scene._camera.force_update_scroll()
 	board.sync_environment_actors(scene._unit_tokens, "p0")
 	for index in roles.size():
-		assert(board._actor_scenes.get("individual/" + ACTORS[roles[index]]) != null)
+		assert(board._actor_scenes.get("individual/" + actors[roles[index]]) != null)
 	var drone: Node3D = board._actor_models.p0.model
 	var recipient = scene._unit_tokens.p0
 	assert(board._actor_scenes.get("individual/robot_support") != null)
@@ -82,7 +87,12 @@ func run() -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	var native_viewport: SubViewport = board._environment_view
 	var native_viewport_rid := native_viewport.get_viewport_rid()
+	var audio_events: Array[String] = []
+	var audio_listener := func(event: String): audio_events.append(event)
+	if robot_weapons:
+		scene.get_node("/root/CombatSignals").audio_event.connect(audio_listener)
 	for sample in 3:
+		audio_events.clear()
 		seed(1)
 		var frames: Array[float] = []
 		var start := Time.get_ticks_usec()
@@ -92,6 +102,7 @@ func run() -> void:
 		var native_draw_calls := 0
 		var native_primitives := 0
 		var shadow_draw_calls := 0
+		var robot_effects := {}
 		var turn: int = scene.turn_number
 		scene._end_player_turn()
 		assert(is_equal_approx(scene.enemy_turn_timer, 0.45))
@@ -108,6 +119,12 @@ func run() -> void:
 				RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME)
 			if dispatch == 0 and scene.enemy_turn_timer <= 0.0:
 				dispatch = now
+			if robot_weapons:
+				for effect: Dictionary in scene._visual_fx.effects:
+					if effect.kind in ["rail", "rocket"] and not robot_effects.has(effect.kind):
+						robot_effects[effect.kind] = true
+						if sample == 0:
+							assert(root.get_texture().get_image().save_png(output.path_join(effect.kind + "-shot.png")) == OK)
 			if recipient.pending_impact_damage > 0:
 				var tactical_hp := int(scene.player_units[0].hp)
 				var displayed_hp: int = scene._hud._displayed_player_hp(0)
@@ -118,6 +135,11 @@ func run() -> void:
 		assert(scene.player_units[0].hp < 200)
 		assert(observed_pending_hp == not reduced_motion and recipient.pending_impact_damage == 0)
 		assert(scene._hud._displayed_player_hp(0) == scene.player_units[0].hp)
+		if robot_weapons:
+			assert(robot_effects.has("rail") and robot_effects.has("rocket"), str(robot_effects))
+			assert(audio_events.count("fire_laser") == 1 and audio_events.count("explosion_small") == 1,
+				str(audio_events))
+			assert("fire" not in audio_events and "fire_sniper" not in audio_events, str(audio_events))
 		frames.sort()
 		print("PHASE ", sample, " duration_ms=", (last-start)/1000.0,
 			" dispatch_ms=", (dispatch-start)/1000.0,
@@ -128,6 +150,9 @@ func run() -> void:
 			" mean_visible_draw_calls=", float(native_draw_calls) / frames.size(),
 			" mean_visible_primitives=", float(native_primitives) / frames.size(),
 			" mean_shadow_draw_calls=", float(shadow_draw_calls) / frames.size())
+	if robot_weapons:
+		scene.get_node("/root/CombatSignals").audio_event.disconnect(audio_listener)
+		print("NATIVE_ROBOT_WEAPONS_PASS")
 	print("NATIVE_ENEMY_PHASE_PACING_PASS ", map_id)
 	quit()
 

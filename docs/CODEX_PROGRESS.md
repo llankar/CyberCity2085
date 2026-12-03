@@ -5392,3 +5392,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Suppression du composant flottant à côté de la roue arrière. Les 71 faces supprimées étaient disjointes du châssis et du pilote. La capture Blender confirme la disparition du fragment.
 - Les buffers de géométrie des deux roues et de l’arme sont identiques à ceux du GLB précédent. Les cinq clips et les deux textures embarquées sont présents. Godot 4.6.3 : phase adverse native à 1080p sur Convoy Crossing et test de roulement à deux roues réussis.
 - Variante promue avec sauvegarde et contrôle de hash. Preuves : E:/CyberCity2085-3d-lab/outputs/bike-scout-weapon/clean-silhouette. L’animation de mort du pilote reste attachée à la moto. Suite : comparer une autre famille de silhouettes en combat.
+
+### DONE — Sons distincts du Railgun Sniper et du Missile Artillery
+
+- Railgun Sniper utilise l’impulsion énergétique existante. Missile Artillery et Anti-Air jouent l’explosion à l’arrivée du projectile. Les attaques, dégâts et portées restent ceux du combat existant.
+- Godot 4.6.3, Convoy Crossing, RTX 5070 Ti, 1080p : trois tours mixtes avec le Railgun Sniper et le Missile Artillery. NATIVE_ROBOT_WEAPONS_PASS, exactement un événement énergétique et un événement d’explosion par tour, avec les deux effets visuels. Le Phantom passe de 200 à 140 PV. Les tests Fog of War et Weapon Balance passent.
+- Preuve : E:/CyberCity2085-3d-lab/outputs/native-robot-weapon-audio. La sortie audio était désactivée pendant ce test et le modèle Anti-Air n’a pas été joué. Un pic de 211 ms est observé au premier tour. Suite : comparer d’autres groupes de robots et affiner les réactions aux impacts.

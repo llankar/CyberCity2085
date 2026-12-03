@@ -2635,11 +2635,16 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 	# Lunge animation toward target
 	var ekey := "e%d" % enemy_index
 	var pkey := "p%d" % target_index
+	var visual_asset := str(enemy.get("visual_asset", ""))
+	var fire_effect := str(VisualFX.ACTOR_FIRE_EFFECTS.get(visual_asset, "")) if attack_type == "FIRE" else ""
 	var enemy_audio := "psi" if is_psi else ("fire_sniper" if subtype == "sniper" else ("fire_pistol" if subtype == "grunt" else "fire"))
 	if melee:
 		enemy_audio = "melee"
+	elif fire_effect == "rail":
+		enemy_audio = "fire_laser"
 	var target_hp_before := int(target.get("hp", 0))
-	var explosive_throw := attack_type == "FIRE" and str(enemy.get("visual_asset", "")) == VisualFX.EXPLOSIVE_THROWER
+	var explosive_impact := attack_type == "FIRE" and (
+		visual_asset == VisualFX.EXPLOSIVE_THROWER or fire_effect == "rocket")
 	var present_attack := func(hit: bool, amount: int, lethal: bool):
 		var recipient = _unit_tokens.get(pkey)
 		var token = _unit_tokens.get(ekey)
@@ -2667,11 +2672,11 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 				if lethal and pending_damage > 0 and _player_alive_count() == 0:
 					beat += FINAL_IMPACT_BEAT
 				_enemy_feedback_until = maxf(_enemy_feedback_until, elapsed_time + beat)
-			if not explosive_throw:
+			if not explosive_impact:
 				CombatSignals.audio_event.emit(enemy_audio)
 			var impact := func():
 				release_health.call()
-				if explosive_throw and source_visible:
+				if explosive_impact and source_visible:
 					CombatSignals.audio_event.emit("explosion_small")
 				if is_instance_valid(recipient):
 					recipient.play_hit(amount, hit)
