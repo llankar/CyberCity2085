@@ -331,6 +331,8 @@ def test_armored_vehicle_release_keeps_textured_paint_and_articulation(key, meta
     "enemy_starver_19_corpse_soldier",
     "enemy_mutant_animal_05_six_leg_wolf",
     "enemy_mutant_animal_20_bat_wing_dog",
+    "enemy_raider_01_sawblade_marauder",
+    "enemy_mutant_13_scrap_shield",
 ])
 def test_biological_albedo_grade_preserves_mesh_and_motion(key):
     from copy import deepcopy

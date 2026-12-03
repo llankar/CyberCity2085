@@ -11,6 +11,8 @@ PROFILES = {
     "enemy_starver_19_corpse_soldier": (.84, (1.04, 1.07, .96)),
     "enemy_mutant_animal_05_six_leg_wolf": (.73, (.94, 1.06, 1.16)),
     "enemy_mutant_animal_20_bat_wing_dog": (.71, (1.11, 1.02, .94)),
+    "enemy_raider_01_sawblade_marauder": (.72, (1.08, .99, .94)),
+    "enemy_mutant_13_scrap_shield": (.82, (.94, 1.04, 1.14)),
 }
 
 

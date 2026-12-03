@@ -6617,3 +6617,11 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Six scènes Full HD sur Convoy Crossing montrent les 24 identifiants Starver exacts au zoom tactique. La planche et la liste par identifiant se trouvent dans E:/CyberCity2085-3d-lab/outputs/starver-tactical-review. Les figurants utilisent des positions alliées pendant cette revue.
 - Le Tech Worker reçoit un éclaircissement gris froid et le Corpse Soldier un contraste plus marqué qui garde son uniforme olive. Les vues avant et après sur Convoy Crossing et Server Room passent. Les maillages, les UV, le rig et les clips sont conservés.
 - Deux exports promus. Les 99 tests Python du catalogue passent. Le test Godot de génération Starver se termine sans erreur. Preuves : starver-review.png et contrast-comparison.png. TODO : vérifier les deux Starvers en déplacement, puis poursuivre les familles Raider et Mutant humanoïde avant un nouveau lot portable.
+
+
+### DONE — Revue des Raiders et mutants humanoïdes
+
+- Douze scènes Full HD sur Convoy Crossing montrent les 24 Raiders et 24 mutants humanoïdes au zoom de combat, avec les identifiants exacts. Ces scènes placent les modèles aux emplacements alliés. Les deux planches et les listes par identifiant se trouvent dans E:/CyberCity2085-3d-lab/outputs/raider-mutant-tactical-review.
+- Le Sawblade Marauder reçoit un éclaircissement chaud et le Scrap Shield une teinte plus froide qui distingue le plastron des gravats. Les deux captures candidates passent. Maillages, rig, UV et clips restent identiques. Deux exports promus et 101 tests Python passent.
+- Le Tech Worker et le Corpse Soldier passent chacun un tour ennemi sur Convoy Crossing, avec déplacement et mêlée sous leur identifiant exact. Le premier allié ne perd pas de PV dans ces deux tirages. Preuves sur E:/CyberCity2085-3d-lab/outputs/starver-tactical-review, dossiers ai-.
+- TODO : revue par identifiant des familles corporatistes et mécaniques. Le portable actuel précède ces quatre retouches.

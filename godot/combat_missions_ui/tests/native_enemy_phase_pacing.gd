@@ -9,13 +9,18 @@ const ANIMAL_SCENARIOS := {
 	"--six-leg-wolf": "enemy_mutant_animal_05_six_leg_wolf",
 	"--bat-wing-dog": "enemy_mutant_animal_20_bat_wing_dog",
 }
+const STARVER_SCENARIOS := {
+	"--long-claw": "enemy_starver_20_long_claw",
+	"--tech-worker": "enemy_starver_14_tech_worker",
+	"--corpse-soldier": "enemy_starver_19_corpse_soldier",
+}
 
 func _initialize() -> void:
 	run.call_deferred()
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and (ANIMAL_SCENARIOS.has(args[2]) or args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--four-arm-brawler", "--long-claw", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers", "--corporate-psi", "--corporate-psi-reduced", "--armored-psi-approach", "--armored-snipers", "--novatek"]))
+	assert(args.size() == 2 or (args.size() == 3 and (ANIMAL_SCENARIOS.has(args[2]) or STARVER_SCENARIOS.has(args[2]) or args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--cover-choice", "--rust-mangler", "--four-arm-brawler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons", "--corporate-snipers", "--corporate-psi", "--corporate-psi-reduced", "--armored-psi-approach", "--armored-snipers", "--novatek"]))
 		or (args.size() == 4 and args[2] in ["--factory-dense", "--cover-choice", "--squad", "--first-aid", "--longshot", "--composition-rifle", "--composition-support"] and args[3].is_valid_identifier()),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args or "--corporate-psi-reduced" in args
@@ -115,7 +120,7 @@ func run() -> void:
 		await verify_reaction_lethal(scene, origin, output)
 		quit()
 		return
-	if args.size() == 3 and (ANIMAL_SCENARIOS.has(args[2]) or args[2] in ["--rust-mangler", "--four-arm-brawler", "--long-claw", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout"]):
+	if args.size() == 3 and (ANIMAL_SCENARIOS.has(args[2]) or STARVER_SCENARIOS.has(args[2]) or args[2] in ["--rust-mangler", "--four-arm-brawler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout"]):
 		quit(0 if await verify_enemy_variant(scene, origin, output, args[2]) else 1)
 		return
 	var enemies: Array[Dictionary] = []
@@ -1118,9 +1123,9 @@ func assert_target_anchor(scene, target_index: int) -> void:
 
 func verify_enemy_variant(scene, origin: Vector2i, output: String, scenario: String) -> bool:
 	var brawler := scenario == "--four-arm-brawler"
-	var long_claw := scenario == "--long-claw"
+	var starver := STARVER_SCENARIOS.has(scenario)
 	var animal := ANIMAL_SCENARIOS.has(scenario)
-	var melee := long_claw or animal
+	var melee := starver or animal
 	var crawler := scenario == "--crawler"
 	var thrower := scenario in ["--thrower", "--thrower-reduced"]
 	var biker := scenario == "--bike-scout"
@@ -1132,12 +1137,12 @@ func verify_enemy_variant(scene, origin: Vector2i, output: String, scenario: Str
 		visual = "enemy_raider_05_bike_scout"
 	elif brawler:
 		visual = "enemy_mutant_04_four_arm_brawler"
-	elif long_claw:
-		visual = "enemy_starver_20_long_claw"
+	elif starver:
+		visual = STARVER_SCENARIOS[scenario]
 	elif animal:
 		visual = ANIMAL_SCENARIOS[scenario]
 	var subtype := "grunt" if crawler or thrower or biker or melee else "heavy"
-	var theme := "mutant_animal" if animal else "starver" if long_claw else ("raider" if thrower or biker else "mutant")
+	var theme := "mutant_animal" if animal else "starver" if starver else ("raider" if thrower or biker else "mutant")
 	var toxin := scenario in ["--rust-toxin", "--mixed-threats"]
 	var board = scene._battlefield
 	var root_variable := "CYBERCITY_TEST_BIKE_ROOT" if biker else "CYBERCITY_TEST_THROWER_ROOT"
@@ -1162,9 +1167,7 @@ func verify_enemy_variant(scene, origin: Vector2i, output: String, scenario: Str
 		enemy_name = "Bike Scout"
 	elif brawler:
 		enemy_name = "Four Arm Brawler"
-	elif long_claw:
-		enemy_name = "Long Claw"
-	elif animal:
+	elif melee:
 		enemy_name = scenario.trim_prefix("--").replace("-", " ").capitalize()
 	enemy.merge({"name": enemy_name, "position": start, "enemy_theme": theme,
 		"enemy_subtype": subtype, "visual_asset": visual, "aim": 100}, true)
@@ -1194,7 +1197,7 @@ func verify_enemy_variant(scene, origin: Vector2i, output: String, scenario: Str
 		var skeleton: Skeleton3D = model.get_meta("weapon_muzzle_skeleton")
 		assert(skeleton.get_bone_name(model.get_meta("weapon_muzzle_bone")) == "ThrowReleaseSocket")
 	scene._camera.position = (token.position + board.cell_to_world(origin)) * 0.5 if toxin else token.position
-	if animal:
+	if melee:
 		scene._camera.zoom = Vector2.ONE * scene._close_zoom()
 	scene._camera.force_update_scroll()
 	if scenario == "--mixed-threats":

@@ -1167,3 +1167,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Vérifier le Six Leg Wolf et le Bat Wing Dog en déplacement et en mêlée avec le portable actualisé.
 
 - [x] Examiner les 24 Starvers au zoom tactique et renforcer le contraste du Tech Worker et du Corpse Soldier.
+
+- [x] Examiner les 48 Raiders et mutants humanoïdes, retoucher deux textures et vérifier le déplacement des deux Starvers retouchés.
