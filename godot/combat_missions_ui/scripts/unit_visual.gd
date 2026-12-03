@@ -274,12 +274,13 @@ func _draw() -> void:
 	var footprint := cell_size.x * terrain_scale * 0.10 * minf(_visual_size_scale(),3.0) * TOKEN_PRESENTATION_SCALE
 	_draw_grounding(footprint,rc)
 	if is_active or is_targeted or has_defend or has_overwatch:
+		var ring_color := Color(0.25, 1.0, 0.72) if is_targeted and not is_enemy else rc
 		var radius := maxf(footprint,cell_size.x*0.21) if is_active or is_targeted else footprint
 		var ring := PackedVector2Array([Vector2(0,-radius*0.5),Vector2(radius,0),Vector2(0,radius*0.5),Vector2(-radius,0),Vector2(0,-radius*0.5)])
-		draw_colored_polygon(ring, Color(rc, 0.08))
+		draw_colored_polygon(ring, Color(ring_color, 0.08))
 		if is_active or is_targeted:
-			draw_polyline(ring,Color(rc,0.12),10*_screen_pixel().x,true)
-		draw_polyline(ring,Color(rc,0.9),2*_screen_pixel().x,true)
+			draw_polyline(ring,Color(ring_color,0.12),10*_screen_pixel().x,true)
+		draw_polyline(ring,Color(ring_color,0.9),2*_screen_pixel().x,true)
 	var tex := sprite.texture if sprite != null else null
 	if tex == null:
 		_art_sprite.hide()

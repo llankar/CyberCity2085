@@ -3,10 +3,14 @@ extends SceneTree
 class TestToken extends Node2D:
 	var animation := ""
 	var aim := Vector2.ZERO
+	var feedback: Array[String] = []
 
 	func play_action(kind: String, toward := Vector2.ZERO) -> void:
 		animation = kind
 		aim = toward
+
+	func _spawn_float_text(message: String, _color: Color) -> void:
+		feedback.append(message)
 
 class TestEffects extends RefCounted:
 	var bursts: Array = []
@@ -57,6 +61,8 @@ func _initialize() -> void:
 	passed = passed and mission.player_units[0].ap == 2
 	passed = passed and mission.player_units[0].stress == 0 and mission.player_units[1].stress == 8
 	passed = passed and mission.player_units[3].stress == 9
+	passed = passed and medic.feedback.size() == 1 and patient.feedback.size() == 1
+	passed = passed and calm.feedback.is_empty() and downed.feedback.is_empty()
 	effects.bursts.clear()
 	mission._apply_psi_focus()
 	passed = passed and mission.player_units[1].stress == 0 and mission.player_units[0].ap == 1

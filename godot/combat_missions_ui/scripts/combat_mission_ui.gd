@@ -418,7 +418,8 @@ func _sync_display(refresh_visibility: bool = true) -> void:
 	_refresh_initiative()
 
 	# Objective proximity hint — overrides status line when actionable.
-	if turn_side == "player" and not pending_end_turn_confirmation and not pending_retreat_confirmation \
+	if turn_side == "player" and selected_action != "First Aid" \
+			and not pending_end_turn_confirmation and not pending_retreat_confirmation \
 			and not objective.is_empty() \
 			and objective.get("needs_marker", false) and objective.get("interactive", true) \
 			and not objective_completed and _objective_interaction_available():
@@ -464,6 +465,10 @@ func _sync_display(refresh_visibility: bool = true) -> void:
 		_battlefield.clear_highlights()
 
 	# Token data + flags (NOT position — position is managed by spawn/move code)
+	var medic := _current_active_player()
+	var selecting_aid: bool = turn_side == "player" and selected_action == "First Aid" \
+		and "First Aid" in medic.get("available_actions", []) \
+		and int(medic.get("ap", 0)) >= _action_ap_cost("First Aid")
 	for i in range(player_units.size()):
 		var key := "p%d" % i
 		if not _unit_tokens.has(key): continue
@@ -477,7 +482,8 @@ func _sync_display(refresh_visibility: bool = true) -> void:
 			tok.sync_defend_pose(i in defend_indices)
 		else:
 			tok.has_defend = i in defend_indices
-		tok.set_targeted(false)
+		tok.set_targeted(selecting_aid and _first_aid_reachable(medic, u) \
+			and (_first_aid_amount(u) > 0 or "bleeding" in u.get("status_effects", [])))
 		if visual_mode:
 			tok.visible = tok.displayed_hp() > 0 or tok._death
 		else:
@@ -1101,7 +1107,8 @@ func _on_cell_clicked(cell: Vector2i, require_exact_target: bool = false) -> voi
 	# is within interact_range and has AP triggers the mission-specific action.
 	# A visible hostile occupies the click when the player has selected an attack.
 	if not objective.is_empty() and objective.get("needs_marker", false) \
-			and objective.get("interactive", true) and not objective_completed and visible_target < 0:
+			and objective.get("interactive", true) and not objective_completed and visible_target < 0 \
+			and atype != "ALLY_AID":
 		var obj_cell := objective["cell"] as Vector2i
 		if cell == obj_cell:
 			var active := _current_active_player()
@@ -1535,6 +1542,8 @@ func _execute_action(action_name: String) -> void:
 	pending_end_turn_confirmation = false
 	pending_retreat_confirmation = false
 	status_line = "%s: select a target in range." % action_name if atype in ["FIRE","MELEE","PSI","FIRE_AOE","ALLY_AID"] else "%s selected." % action_name
+	if atype == "ALLY_AID":
+		status_line = "First Aid: select an injured or bleeding ally within one tile."
 	_sync_display()
 
 func _apply_psi_pulse() -> void:
@@ -1590,13 +1599,12 @@ func _apply_first_aid(target_index: int) -> void:
 	if target_index < 0 or target_index >= player_units.size():
 		return
 	var patient := player_units[target_index]
-	var offset := _cell_position(actor) - _cell_position(patient)
 	var cost := _action_ap_cost("First Aid")
 	var statuses: Array = patient.get("status_effects", [])
 	var before := int(patient.get("hp", 0))
-	var restored := mini(int(_ACTION_DEFS["First Aid"]["heal"]), maxi(0, int(patient.get("max_hp", before)) - before))
+	var restored := _first_aid_amount(patient)
 	var bleeding := "bleeding" in statuses
-	if before <= 0 or absi(offset.x) + absi(offset.y) > _action_range("First Aid"):
+	if not _first_aid_reachable(actor, patient):
 		status_line = "First Aid needs a living ally within one tile."
 	elif int(actor.get("ap", 0)) < cost:
 		status_line = "First Aid requires %d AP." % cost
@@ -1626,6 +1634,14 @@ func _apply_first_aid(target_index: int) -> void:
 			_auto_advance_unit()
 			return
 	_sync_display()
+
+func _first_aid_reachable(actor: Dictionary, patient: Dictionary) -> bool:
+	var offset := _cell_position(actor) - _cell_position(patient)
+	return int(patient.get("hp", 0)) > 0 and absi(offset.x) + absi(offset.y) <= _action_range("First Aid")
+
+func _first_aid_amount(patient: Dictionary) -> int:
+	var hp := int(patient.get("hp", 0))
+	return mini(int(_ACTION_DEFS["First Aid"]["heal"]), maxi(0, int(patient.get("max_hp", hp)) - hp))
 
 func _apply_medical_utility(action_name: String) -> void:
 	var active := _current_active_player()

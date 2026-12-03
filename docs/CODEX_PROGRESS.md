@@ -5578,3 +5578,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - La fiche conserve ALLY SPOTTED lorsque l’observateur voit la cible et que le tireur est bloqué. Le message LINE OF FIRE BLOCKED tient dans la fiche. Le repérage partagé ne contourne pas l’obstacle.
 - Godot 4.6.3, Compatibility, Full HD : NATIVE_LONGSHOT_PASS sur Convoy Crossing. Le scénario utilise un obstacle réel qui coupe la ligne de Longshot tandis que Rook garde le contact. Le tir bloqué ne déclenche aucun projectile, son, dégât ni dépense de PA. Après remise en ligne de tir, Longshot touche à 18 cases. COMBAT_FEEDBACK_CHECKS_PASSED en headless.
 - Capture et journaux : E:/CyberCity2085-3d-lab/outputs/native-longshot-obstructed. Suite : comparer le coût d’action et la lisibilité des capacités de soutien en complément des tests d’armes.
+
+### DONE — Patients admissibles visibles pour First Aid
+
+- First Aid marque d’un anneau vert les alliés vivants, blessés ou en saignement, à une case maximum lorsque le soigneur dispose du PA nécessaire. La sélection du soin garde la priorité lorsqu’un patient occupe la case d’un objectif interactif.
+- Godot 4.6.3, Compatibility, Full HD : NATIVE_FIRST_AID_TARGET_PASS sur Convoy Crossing. Le Street Medic exact soigne Longshot sur une case d’objectif configurée par le scénario. Le soin restaure le dernier PV manquant, arrête le saignement et coûte 1 PA. Le repère disparaît après traitement. Les régressions First Aid, Psi Focus, Defend et du brouillard passent en headless.
+- L’essai initial utilisait la mauvaise clé de données pour les actions de l’agent. Le scénario corrigé utilise available_actions. Le test visuel headless enregistre aussi les libellés de soutien émis, ce qui supprime une erreur de son faux jeton. Preuves : E:/CyberCity2085-3d-lab/outputs/native-first-aid-target. Suite : comparer l’indication et la portée des capacités de soutien à distance.

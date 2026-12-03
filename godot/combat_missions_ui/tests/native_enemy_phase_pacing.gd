@@ -11,7 +11,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--longshot", "--first-aid", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons"]),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args
 	var catalogue := args[0]
@@ -19,18 +19,21 @@ func run() -> void:
 	root.size = Vector2i(1920, 1080)
 	var dense := "--factory-dense" in args
 	var factory := "--factory" in args or "--factory-squad" in args or dense
-	var full_squad := "--squad" in args or "--factory-squad" in args or "--longshot" in args or dense
+	var full_squad := "--squad" in args or "--factory-squad" in args or "--longshot" in args or "--first-aid" in args or dense
 	var squad: Array[Dictionary] = []
 	if full_squad:
 		squad = [
 			{"name": "Rook", "role": "samurai", "visual_asset": "agent_samurai"},
 			{"name": "Longshot", "role": "sniper", "visual_asset": "agent_diverse_04_trench_sniper",
-				"actions": ["Move", "Defend", "Precision Shot", "Pistol Shot"]},
+				"available_actions": ["Move", "Defend", "Precision Shot", "Pistol Shot"]},
 			{"name": "Oracle", "role": "psi", "visual_asset": "agent_psi"},
 			{"name": "Null", "role": "psi", "visual_asset": "agent_diverse_24_hooded_psion"},
 		]
 		for agent in squad:
 			agent.merge({"hp": 200, "max_hp": 200})
+	if "--first-aid" in args:
+		squad[0].merge({"name": "Street Medic", "visual_asset": "agent_diverse_06_street_medic",
+			"available_actions": ["Move", "Defend", "First Aid"]}, true)
 	var map_id := "city_industrial_factory_floor" if factory else "wasteland_outdoor_11_convoy_crossing"
 	var map_model := OS.get_environment("CYBERCITY_TEST_MAP_MODEL")
 	if map_model.is_empty():
@@ -58,6 +61,10 @@ func run() -> void:
 	board._actor_scenes.clear()
 	var origin: Vector2i = scene.player_units[0].position
 	var occupied: Array = scene.player_units.map(func(unit: Dictionary): return unit.position)
+	if "--first-aid" in args:
+		await verify_first_aid_target(scene, origin, occupied, output)
+		quit()
+		return
 	if "--longshot" in args:
 		await verify_longshot(scene, occupied, output)
 		quit()
@@ -217,6 +224,36 @@ func run() -> void:
 	print("NATIVE_ENEMY_PHASE_PACING_PASS ", map_id, " with ", scene.player_units.size(),
 		" allies and ", enemy_count, " enemies")
 	quit()
+
+
+func verify_first_aid_target(scene, origin: Vector2i, occupied: Array, output: String) -> void:
+	var board = scene._battlefield
+	var destination := origin
+	for cell: Vector2i in board.reachable_cells(origin, 1):
+		if cell != origin and cell not in occupied:
+			destination = cell
+			break
+	assert(destination != origin)
+	var patient: Dictionary = scene.player_units[1]
+	patient.merge({"position": destination, "hp": 199, "status_effects": ["bleeding"]}, true)
+	scene._spawn_all_tokens()
+	scene._sync_display()
+	scene._on_action_pressed("First Aid")
+	board.sync_environment_actors(scene._unit_tokens, "p0")
+	assert(board._actor_scenes.get("individual/agent_diverse_06_street_medic") != null)
+	await RenderingServer.frame_post_draw
+	assert(scene._unit_tokens.p1.is_targeted)
+	assert(not scene._unit_tokens.p0.is_targeted and not scene._unit_tokens.p2.is_targeted)
+	assert(root.get_texture().get_image().save_png(output.path_join("first-aid-target.png")) == OK)
+	scene.objective.merge({"cell": destination, "needs_marker": true, "interactive": true, "interact_range": 1}, true)
+	var progress: int = scene.objective_progress
+	var ap: int = scene.player_units[0].ap
+	scene._on_cell_clicked(destination)
+	assert(patient.hp == int(patient.max_hp) and not "bleeding" in patient.status_effects,
+		"Expected capped treatment: %s (%d/%d HP)" % [scene.status_line, patient.hp, patient.max_hp])
+	assert(scene.player_units[0].ap == ap - 1 and scene.objective_progress == progress)
+	assert(not scene._unit_tokens.p1.is_targeted)
+	print("NATIVE_FIRST_AID_TARGET_PASS")
 
 
 func verify_longshot(scene, occupied: Array, output: String) -> void:

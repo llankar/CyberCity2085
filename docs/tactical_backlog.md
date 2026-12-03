@@ -2829,3 +2829,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Repérage allié annoncé dans la fiche de cible. Tir de précision vérifié à dix-huit cases sur Convoy Crossing.
 
 - DONE — Un repérage allié derrière un obstacle affiche la cause du tir bloqué et n’engage aucune ressource. Vérifié sur Convoy Crossing.
+
+- DONE — First Aid met les patients admissibles en évidence et soigne un allié sur la case d’objectif. Vérifié en combat 3D.
