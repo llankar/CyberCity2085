@@ -8,6 +8,8 @@ const BALLISTIC_TRAIL_TIME := 0.32
 const PSI_STRIKE_TRAVEL_TIME := 0.24
 const PSI_STRIKE_RING_TIME := 0.32
 const SERVO_PUNCH_CONTACT_TIME := 0.317
+const ROBOT_RECRUIT_MELEE_SPEED := 1.6
+const ROBOT_RECRUIT_MELEE_CONTACT := 0.633333 / ROBOT_RECRUIT_MELEE_SPEED
 const ENEMY_MELEE_CONTACT_TIMES := {
 	"enemy_starver_20_long_claw": 0.30,
 	"enemy_mutant_animal_01_sewer_boar": 0.40,

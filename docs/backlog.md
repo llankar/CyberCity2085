@@ -1281,3 +1281,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Intégrer deux châssis de recrues robots distincts de Wraith-7 et vérifier les clips natifs.
 
 - [x] Vérifier les PA, impacts et dégâts des attaques des deux robots recrutés dans les commandes normales de combat.
+
+- [x] Synchroniser l’impact de mêlée des robots recrutés et vérifier le mode mouvements réduits.

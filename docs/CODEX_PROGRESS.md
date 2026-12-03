@@ -7068,3 +7068,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Un handoff produit par le pont Python équipe les deux recrues d’un Pulse Rifle et d’un Mono-Knife. Sur Convoy Crossing, `native_squad_silhouette_capture.gd` sélectionne les actions dans la scène et déclenche chaque attaque sur une case adjacente libre, avec un tirage reproductible.
 - Les quatre attaques réussissent. Chaque action coûte 1 PA et inflige 7 PV dans cette fixture. Le test confirme les clips, l’origine du tir au canon, sa destination sur le maillage cible et les PV affichés après résolution. Quatre captures et journal sous E:/CyberCity2085-3d-lab/outputs/recruit-robot-chassis/combat.
 - TODO : caler la présentation de l’impact de mêlée sur le mouvement des châssis, puis intégrer au portable. Aucun test de campagne.
+
+### DONE — Impact de mêlée synchronisé des robots recrutés
+
+- Les clips de mêlée des deux châssis sont joués à ×1,6. La réaction de la cible, le son d’impact et les PV affichés sont calés sur le contact par le mécanisme de présentation différée. Le résultat tactique garde ses PA et dégâts.
+- Convoy Crossing passe en mode normal et en mouvements réduits. En mode normal, le test observe l’actualisation aux positions 0,593 et 0,615 s du clip, pour un repère de contact à 0,633 s. En mouvements réduits, les PV s’actualisent immédiatement. Les deux variantes conservent 1 PA et 7 PV par attaque dans ce scénario. Journaux et captures sous E:/CyberCity2085-3d-lab/outputs/recruit-robot-chassis.
+- TODO : regrouper la livraison Windows et poursuivre les autres familles de finition. Aucun test de campagne.

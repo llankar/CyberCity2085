@@ -1090,7 +1090,13 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 					prop.visible = action == "heal" and pattern in patterns
 				for prop: Node3D in actor.get_meta("throw_equipment", []):
 					prop.visible = equipment_drawn
-				player.play(clip_name, -1, 2.0 if action == "servo_punch" and pattern in patterns else 1.0)
+				var speed := 1.0
+				if action == "servo_punch" and pattern in patterns:
+					speed = 2.0
+				elif action == "melee" and pattern in patterns \
+						and str(actor.get_meta("catalogue_model_key", "")).begins_with("individual/robot_recruit_"):
+					speed = preload("res://scripts/combat_visual_fx.gd").ROBOT_RECRUIT_MELEE_SPEED
+				player.play(clip_name, -1, speed)
 				return
 	if action == "idle" and "wheel_roll" in player.current_animation.to_lower():
 		player.pause()

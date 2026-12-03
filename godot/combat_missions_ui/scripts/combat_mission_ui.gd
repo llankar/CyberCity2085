@@ -3887,7 +3887,9 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 			a = native_origin
 	if kind == "melee" and visual_mode and not attacker.model_body_visible \
 			and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
-		impact_delay = float(VisualFX.ENEMY_MELEE_CONTACT_TIMES.get(str(attacker.unit_data.get("visual_asset", "")), 0.0))
+		var asset := str(attacker.unit_data.get("visual_asset", ""))
+		impact_delay = VisualFX.ROBOT_RECRUIT_MELEE_CONTACT if asset.begins_with("robot_recruit_") \
+			else float(VisualFX.ENEMY_MELEE_CONTACT_TIMES.get(asset, 0.0))
 		if impact_delay > 0.0:
 			_battlefield.sync_environment_actor(_unit_tokens, attacker_key)
 			return impact_delay

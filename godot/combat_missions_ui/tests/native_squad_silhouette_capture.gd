@@ -198,6 +198,7 @@ func capture_robot_recruit_actions(combat, output: String) -> bool:
 
 func verify_robot_recruit_damage(combat, output: String) -> bool:
 	var field = combat._battlefield
+	var reduced := bool(combat.handoff.get("accessibility", {}).get("reduced_motion", false))
 	for index in combat.player_units.size():
 		var unit: Dictionary = combat.player_units[index]
 		if not str(unit.visual_asset).begins_with("robot_recruit_"):
@@ -248,10 +249,18 @@ func verify_robot_recruit_damage(combat, output: String) -> bool:
 			var clip: AnimationPlayer = field.actor_animation_player(key)
 			field.sync_environment_actor(combat._unit_tokens, key)
 			var expected_clip := "Shoot" if kind == "FIRE" else "Melee"
-			if clip == null or clip.assigned_animation != expected_clip:
+			if (kind != "FIRE" or not reduced) and (clip == null or clip.assigned_animation != expected_clip):
 				push_error("Resolved attack did not play " + expected_clip)
 				return false
-			if kind == "FIRE":
+			var pending_melee := kind == "MELEE" and not reduced
+			var target = combat._unit_tokens.e0
+			if pending_melee and (target.displayed_hp() != hp or not is_equal_approx(clip.get_playing_speed(), 1.6)):
+				push_error("Robot melee feedback appeared before contact")
+				return false
+			if reduced and target.displayed_hp() != remaining:
+				push_error("Reduced motion deferred the robot attack feedback")
+				return false
+			if kind == "FIRE" and not reduced:
 				var muzzle: Vector2 = field.weapon_muzzle_position(key, combat._unit_tokens)
 				if not muzzle.is_finite() or not combat._visual_fx.effects.any(func(effect: Dictionary):
 						return (effect.kind == "fire" and effect.from.is_equal_approx(muzzle)
@@ -263,7 +272,19 @@ func verify_robot_recruit_damage(combat, output: String) -> bool:
 			if root.get_texture().get_image().save_png(output.path_join("%s-resolved-%s.png" % [unit.visual_asset, kind])) != OK:
 				return false
 			print("NATIVE_ROBOT_RECRUIT_DAMAGE ", unit.visual_asset, " ", action, " PA=", cost, " HP=", hp, " -> ", remaining)
-			await create_timer(.55).timeout
+			if pending_melee:
+				var deadline := Time.get_ticks_msec() + 1200
+				while target.displayed_hp() == hp and Time.get_ticks_msec() < deadline:
+					await process_frame
+				if absf(clip.current_animation_position - .633333) > .14:
+					push_error("Robot hit did not coincide with its melee contact pose")
+					return false
+				print("NATIVE_ROBOT_MELEE_CONTACT ", unit.visual_asset, " clip_time=", clip.current_animation_position)
+				await RenderingServer.frame_post_draw
+				if root.get_texture().get_image().save_png(output.path_join("%s-melee-contact.png" % unit.visual_asset)) != OK:
+					return false
+			else:
+				await create_timer(.55).timeout
 			if combat._unit_tokens.e0.displayed_hp() != remaining:
 				push_error("Displayed health did not finish resolving " + action)
 				return false
