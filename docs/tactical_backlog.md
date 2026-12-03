@@ -2925,3 +2925,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-GENERATED-FACTION-PSI — Identifiants Acid Psychic et Dust Preacher vérifiés du générateur au lancer natif.
 
 - [x] GODOT-MUTANT-SNIPER-IDENTITY — Gasmask Scavenger intégré aux contrats mutants et animation Shoot vérifiée dans la rencontre générée.
+
+- [ ] GODOT-GASMASK-RIFLE-BINDING — Le canon est partiellement lié à la jambe. Réassignation partielle rejetée, isolation complète de l’arme à faire.

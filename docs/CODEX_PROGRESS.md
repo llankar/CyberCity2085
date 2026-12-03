@@ -5918,3 +5918,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - encounter_generator.gd affecte Gasmask Scavenger, dont le modèle porte un fusil, aux tireurs mutants non géants des contrats. La rotation de modèles conserve les caractéristiques et le placement de l’ennemi.
 - La régression headless compare 24 générations avec et sans sélection d’apparence. Sur Convoy Crossing, Godot 4.6.3 Compatibility, Full HD : le modèle exact du tireur charge et joue Shoot pendant la même phase qu’Acid Psychic joue PsiCast. Le tour se termine avec 179 PV.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/generated-mutant-sniper. Le fusil intégré au modèle utilise encore le point de départ générique du tir. Suite : comparer cette silhouette avec le modèle générique précédent et examiner les autres rôles de faction.
+
+### IN_PROGRESS — Fusil du Gasmask Scavenger
+
+- Inspection du GLB actif sous Blender 4.5.17 au moment du tir, de face, de profil et en isométrique : le fusil est solidaire du maillage du corps et reste orienté vers le bas. Dans la région du canon sondée, 251 sommets sont principalement liés au mollet droit et 84 à un os du pied.
+- Relever l’épaule seule ne relève pas le canon. Un essai de réassignation géométrique partielle à la main lève une partie de l’arme mais étire nettement sa jonction. Le candidat a été rejeté à la revue visuelle. Le modèle actif conserve son origine d’effet générique et son animation précédente.
+- Preuves et scripts d’essai : E:/CyberCity2085-3d-lab/outputs/gasmask-rifle-review. Suite : isoler le fusil complet à la source ou monter un fusil séparé après retrait propre de l’arme fusionnée, puis poser la main et vérifier le départ du tir dans Godot.
