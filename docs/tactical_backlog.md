@@ -2817,3 +2817,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Le bord du sol ne coupe plus les silhouettes 3D élevées. Comparaison Freight Yard et contrôle du zoom sur quatre orientations.
 
 - DONE — Tests du VTOL en bord de carte et du coût de composition avec douze ennemis sur Convoy Crossing.
+
+- DONE — Combat 3D intérieur à cinq alliés et neuf ennemis, déplacement et tir testés. Temps de trame et lisibilité des unités groupées encore à améliorer.

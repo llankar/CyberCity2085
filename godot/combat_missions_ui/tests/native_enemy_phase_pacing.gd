@@ -11,14 +11,15 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced-motion", "--move-first", "--lethal", "--reaction-lethal", "--factory", "--squad", "--factory-squad", "--factory-dense", "--rust-mangler", "--rust-toxin", "--mixed-threats", "--crawler", "--thrower", "--thrower-reduced", "--bike-scout", "--robot-weapons"]),
 		"Expected catalogue, evidence directory and optional scenario")
 	var reduced_motion := "--reduced-motion" in args or "--thrower-reduced" in args
 	var catalogue := args[0]
 	var output := args[1]
 	root.size = Vector2i(1920, 1080)
-	var factory := "--factory" in args or "--factory-squad" in args
-	var full_squad := "--squad" in args or "--factory-squad" in args
+	var dense := "--factory-dense" in args
+	var factory := "--factory" in args or "--factory-squad" in args or dense
+	var full_squad := "--squad" in args or "--factory-squad" in args or dense
 	var squad: Array[Dictionary] = []
 	if full_squad:
 		squad = [
@@ -70,17 +71,19 @@ func run() -> void:
 		"sniper": "enemy_giant_robot_05_railgun_sniper",
 	}
 	var roles := actors.keys()
-	for cell: Vector2i in board.reachable_cells(origin, 6):
+	var enemy_count := 9 if dense else roles.size()
+	var max_distance := 9 if dense else 4
+	for cell: Vector2i in board.reachable_cells(origin, max_distance + 2):
 		var distance := absi(cell.x - origin.x) + absi(cell.y - origin.y)
-		if distance < 2 or distance > 4 or cell in occupied or not board.has_los(origin, cell, []):
+		if distance < 2 or distance > max_distance or cell in occupied or not board.has_los(origin, cell, []):
 			continue
-		var role: String = roles[enemies.size()]
+		var role: String = roles[enemies.size() % roles.size()]
 		var unit: Dictionary = scene.enemy_units[0].duplicate(true)
 		unit.merge({"position": cell, "enemy_subtype": role, "enemy_theme": "", "visual_asset": actors[role]}, true)
 		enemies.append(unit)
-		if enemies.size() == roles.size():
+		if enemies.size() == enemy_count:
 			break
-	assert(enemies.size() == roles.size())
+	assert(enemies.size() == enemy_count)
 	scene.enemy_units.assign(enemies)
 	scene._spawn_all_tokens()
 	scene._update_player_visibility()
@@ -106,6 +109,8 @@ func run() -> void:
 		quit()
 		return
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	if dense:
+		await verify_squad_approach(scene, output)
 	var native_viewport: SubViewport = board._environment_view
 	var native_viewport_rid := native_viewport.get_viewport_rid()
 	var audio_events: Array[String] = []
@@ -204,8 +209,62 @@ func run() -> void:
 		print("NATIVE_ROBOT_WEAPONS_PASS")
 	if full_squad:
 		assert(root.get_texture().get_image().save_png(output.path_join("squad-after-phase.png")) == OK)
-	print("NATIVE_ENEMY_PHASE_PACING_PASS ", map_id, " with ", scene.player_units.size(), " allies")
+	print("NATIVE_ENEMY_PHASE_PACING_PASS ", map_id, " with ", scene.player_units.size(),
+		" allies and ", enemy_count, " enemies")
 	quit()
+
+
+func verify_squad_approach(scene, output: String) -> void:
+	var board = scene._battlefield
+	var token = scene._unit_tokens.p0
+	var actor: Node3D = board._actor_models.p0.model
+	var animation: AnimationPlayer = actor.get_meta("animation_player")
+	var origin: Vector2i = scene.player_units[0].position
+	var destination := origin
+	for cell: Vector2i in board.move_range_cells:
+		if (cell - origin).length_squared() == 1:
+			destination = cell
+			break
+	assert(destination != origin)
+	var ap: int = scene.player_units[0].ap
+	scene._on_cell_clicked(destination)
+	assert(scene.player_units[0].position == destination and scene.player_units[0].ap == ap - 1)
+	var saw_walk := false
+	for frame in range(120):
+		await RenderingServer.frame_post_draw
+		if animation.current_animation == "Walk" and not saw_walk:
+			assert(root.get_texture().get_image().save_png(output.path_join("approach.png")) == OK)
+			saw_walk = true
+		if saw_walk and not token.is_moving():
+			break
+	assert(saw_walk and token.position.is_equal_approx(board.cell_to_world(destination)))
+	print("NATIVE_SQUAD_APPROACH_PASS ", origin, " -> ", destination)
+	scene._on_action_pressed("Rifle Burst")
+	var target_index := -1
+	for index in scene.enemy_units.size():
+		if scene._is_enemy_visible_to_player(index) and board.has_los(destination, scene.enemy_units[index].position, []):
+			target_index = index
+			break
+	assert(target_index >= 0)
+	var target: Dictionary = scene.enemy_units[target_index]
+	var hp := int(target.hp)
+	var roll_seed := 0
+	while true:
+		seed(roll_seed)
+		if randf() < 0.1:
+			break
+		roll_seed += 1
+	seed(roll_seed)
+	scene._on_unit_clicked(target_index, true)
+	assert(scene.player_units[0].ap == ap - 2 and int(target.hp) < hp and int(target.hp) > 0)
+	await create_timer(0.12).timeout
+	await RenderingServer.frame_post_draw
+	assert(animation.current_animation == "Shoot")
+	assert(root.get_texture().get_image().save_png(output.path_join("approach-shot.png")) == OK)
+	await create_timer(0.50).timeout
+	assert(scene._unit_tokens["e%d" % target_index].displayed_hp() == int(target.hp))
+	print("NATIVE_SQUAD_APPROACH_SHOT_PASS damage=", hp - int(target.hp))
+
 
 func verify_enemy_variant(scene, origin: Vector2i, output: String, scenario: String) -> bool:
 	var crawler := scenario == "--crawler"

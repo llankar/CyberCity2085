@@ -5542,3 +5542,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le scénario --boundary-aircraft place le VTOL d’arrivée exact au coin de Convoy Crossing. La comparaison d’images, animations en pause, détecte 824 échantillons de pixels attribuables à l’appareil au-delà du polygone du sol. La capture montre le fuselage et les rotors entiers.
 - Godot 4.6.3, Compatibility, Full HD : NATIVE_BOUNDARY_AIRCRAFT_PASS et deux NATIVE_ENEMY_PHASE_PROFILE_PASS à douze ennemis. P95 par phase de 16,99 à 18,58 ms avec la composition entière, dans la plage précédente de 16,94 à 19,06 ms. Le pic maximal des deux séries est 26,66 ms. Les PV suivent 1938, 1876 puis 1834.
 - Capture et journaux : E:/CyberCity2085-3d-lab/outputs/boundary-aircraft. Le profil de charge concerne une carte extérieure. Suite : comparer une escouade en mouvement et en combat dans un intérieur plus dense.
+
+### DONE — Déplacement et attaque avec neuf ennemis en intérieur
+
+- Le scénario --factory-dense utilise Factory Floor avec Rook, Longshot, Oracle, Null, le drone et neuf ennemis. Rook se déplace via le clic de case, joue Walk et dépense 1 PA. Le tir via la sélection de cible joue Shoot, dépense 1 PA et inflige 7 dégâts. Les PV affichés rejoignent les PV tactiques à l’impact.
+- Godot 4.6.3, Compatibility, Full HD : NATIVE_SQUAD_APPROACH_PASS, NATIVE_SQUAD_APPROACH_SHOT_PASS et NATIVE_ENEMY_PHASE_PACING_PASS. Trois phases adverses durent 1,28 à 1,33 s. P95 de 20,77 à 20,92 ms et pic à 50,75 ms. Les captures montrent que les silhouettes se recouvrent dans ce regroupement contrôlé. Preuves : E:/CyberCity2085-3d-lab/outputs/factory-dense-squad.
+- Suite : chercher d’où vient le coût restant dans cet intérieur et améliorer la lisibilité de l’unité ciblée lorsque plusieurs silhouettes se superposent.
