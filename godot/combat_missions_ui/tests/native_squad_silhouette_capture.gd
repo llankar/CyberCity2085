@@ -58,6 +58,18 @@ func run() -> void:
 				projected_top = minf(projected_top, world.y - token.position.y)
 			var bar: Rect2 = token._health_bar_rect(false)
 			assert(is_equal_approx(token.native_health_top, projected_top) and bar.end.y < projected_top)
+		if expected.begins_with("enemy_giant_robot_"):
+			var projected_top := INF
+			for vertex: Vector3 in native_actor.get_meta("health_vertices"):
+				var world: Vector2 = field._environment_point_to_world(native_actor.to_global(vertex))
+				projected_top = minf(projected_top, world.y - token.position.y)
+			var bar: Rect2 = token._health_bar_rect(false)
+			assert(absf(token.native_health_top - projected_top) < 0.01, expected)
+			assert(absf(projected_top - bar.end.y - 8.0 * token._screen_pixel().y) < 0.02, expected)
+			if expected == "enemy_giant_robot_02_quadruped_siege":
+				assert(projected_top - native_actor.get_meta("health_height") * (
+					field._environment_point_to_world(Vector3.UP).y -
+					field._environment_point_to_world(Vector3.ZERO).y) > 100.0)
 		if expected == "robot_support":
 			assert(token.native_health_top < 0.0)
 			var bar: Rect2 = token._health_bar_rect(false)

@@ -2988,3 +2988,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Mettre les barrières de Civic Center et Billboard Avenue en couvert bas après mesure des GLB actifs.
 
 - [x] Classer les cinq garde-corps de Convoy Crossing en couvert bas après mesure du GLB actif.
+
+- [x] 3D-GIANT-HEALTH-ANCHOR — Ancrer les barres sur la silhouette au repos. Cinq groupes et vingt châssis contrôlés.

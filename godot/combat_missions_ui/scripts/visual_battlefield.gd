@@ -620,12 +620,23 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 			if throw_player.current_animation == "Shoot" and throw_player.current_animation_position >= release_time:
 				for prop: Node3D in actor.get_meta("throw_equipment"):
 					prop.hide()
-		if actor.has_meta("vehicle_bounds"):
+		if actor.has_meta("vehicle_bounds") or actor.has_meta("health_vertices"):
 			if projected_y == Vector3.ZERO:
 				projected_y = Vector3(_environment_point_to_world(Vector3.RIGHT).y - projected_origin,
 					health_height_scale, _environment_point_to_world(Vector3.BACK).y - projected_origin)
-			var bounds: AABB = actor.get_meta("vehicle_bounds")
 			var local_y := actor.basis.transposed() * projected_y
+			if actor.has_meta("health_vertices"):
+				var previous_projection: Vector3 = actor.get_meta("health_projection", Vector3.INF)
+				if not previous_projection.is_equal_approx(local_y):
+					var top := 0.0
+					for vertex: Vector3 in actor.get_meta("health_vertices"):
+						top = minf(top, local_y.dot(vertex))
+					actor.set_meta("health_projection", local_y)
+					actor.set_meta("health_projected_top", top)
+				token.native_health_top = actor.get_meta("health_projected_top")
+		if actor.has_meta("vehicle_bounds"):
+			var local_y := actor.basis.transposed() * projected_y
+			var bounds: AABB = actor.get_meta("vehicle_bounds")
 			# The nearest roof corner depends on both camera and vehicle heading.
 			var top_corner := Vector3(bounds.position.x if local_y.x >= 0.0 else bounds.end.x,
 				bounds.position.y if local_y.y >= 0.0 else bounds.end.y,
@@ -909,14 +920,29 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 				model_scale * 2.0 * (tread_profile.x + PI * tread_profile.y) * tread_profile.z / 36.0)
 		player.animation_finished.connect(_on_actor_clip_finished.bind(actor))
 		_update_actor_clip(actor, "idle")
+	var project_silhouette := visual_key.begins_with("enemy_giant_robot_")
+	if project_silhouette and actor.has_meta("animation_player"):
+		# The baked idle pose accounts for skeleton transforms missing from mesh bounds.
+		actor.get_meta("animation_player").advance(0.0)
 	var health_height := 0.0
 	var actor_bounds := AABB()
 	var project_vehicle_bounds := model_scale > 1.0
+	var health_vertices := PackedVector3Array()
 	for mesh: MeshInstance3D in pick_meshes:
 		if mesh.is_visible_in_tree() and mesh.mesh != null:
-			var bounds := (actor.global_transform.affine_inverse() * mesh.global_transform) * mesh.get_aabb()
+			var mesh_to_actor := actor.global_transform.affine_inverse() * mesh.global_transform
+			if project_silhouette:
+				var silhouette_mesh: Mesh = mesh.mesh if mesh.skin == null else mesh.bake_mesh_from_current_skeleton_pose()
+				if silhouette_mesh == null:
+					silhouette_mesh = mesh.mesh
+				for surface in silhouette_mesh.get_surface_count():
+					for vertex: Vector3 in silhouette_mesh.surface_get_arrays(surface)[Mesh.ARRAY_VERTEX]:
+						health_vertices.append(mesh_to_actor * vertex)
+			var bounds := mesh_to_actor * mesh.get_aabb()
 			health_height = maxf(health_height, bounds.end.y)
 			actor_bounds = actor_bounds.merge(bounds) if actor_bounds.has_volume() else bounds
+	if not health_vertices.is_empty():
+		actor.set_meta("health_vertices", health_vertices)
 	actor.set_meta("health_height", health_height)
 	actor.set_meta("actor_bounds", actor_bounds)
 	actor.set_meta("pick_meshes", pick_meshes)

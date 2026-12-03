@@ -6632,3 +6632,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - 17 cadrages de groupes sur Convoy Crossing couvrent 65 identifiants exacts : 32 Corpo 37 et Clan Samurai, 20 géants, 6 Novatek, 4 robots alliés et 3 armures alliées. Les 20 géants ont également été cadrés individuellement au zoom de combat pour distinguer leurs silhouettes malgré les chevauchements du groupe.
 - Le test de sélection superposait le Spider Tank et le Pacification Titan de trois unités seulement, avec un point au milieu des boîtes globales. Il vise désormais le centre d’un maillage visible et place le modèle de devant à une distance proportionnée aux volumes. Le cas échoué et les régressions humanoïdes et robots passent. Les cinq groupes de géants passent aussi avec le mode individuel.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/corporate-mechanical-tactical-review. Les gabarits très larges restent parfois associés à une barre de vie distante. TODO : examiner cet ancrage et terminer la revue des agents et véhicules, puis intégrer au portable les retouches de textures déjà promues.
+
+### DONE — Ancrage des barres de vie des robots géants
+
+- Dans `godot/combat_missions_ui/scripts/visual_battlefield.gd`, la barre s'ancre sur le haut de la silhouette 3D projetée depuis la pose de repos. Le quadrupède utilisait auparavant les dimensions du maillage avant déformation par le squelette. La projection est mise en cache par orientation.
+- Le contrôle `native_squad_silhouette_capture.gd` passe sur cinq groupes couvrant vingt châssis sur Convoy Crossing. Les captures isolées et journaux se trouvent dans E:/CyberCity2085-3d-lab/outputs/giant-health-bars. La capture avant/après du quadrupède a été examinée. L'ancrage en mouvement reste à examiner.
+- TODO : revue des agents et véhicules par identifiant, puis intégration des correctifs dans le portable de fin de chantier.
