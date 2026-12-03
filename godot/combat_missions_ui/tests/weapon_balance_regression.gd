@@ -238,6 +238,19 @@ func run() -> void:
 	assert(moving_target._death and moving_target.displayed_hp() == 0)
 	check_precision_and_salvo(live, hit_seed)
 	DirAccess.remove_absolute(live.handoff_path)
+	live.handoff["accessibility"]["reduced_motion"] = true
+	live._spawn_all_tokens()
+	await process_frame
+	var stationary_recipient = live._unit_tokens.e0
+	assert(live._unit_tokens.p0.reduced_motion and stationary_recipient.reduced_motion)
+	var stationary: Label = stationary_recipient._create_float_text("-7 / MISS", Color.SALMON)
+	var start := stationary.position
+	await create_timer(0.35).timeout
+	assert(stationary.position == start and stationary.modulate.a == 1.0,
+		"Reduced-motion feedback remains legible at its initial position")
+	await create_timer(0.34).timeout
+	assert(stationary.position == start and stationary.modulate.a < 1.0,
+		"Reduced-motion feedback fades without drifting")
 	live.queue_free();await process_frame
 	print("WEAPON_BALANCE_CHECKS_PASSED")
 	quit()

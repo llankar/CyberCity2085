@@ -6759,3 +6759,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - La capture portable en mode entities vérifie le modèle effectivement attaché aux combattants visibles et l’identité des modèles déclarés. Le rapport lit aussi l’état du décor natif au lieu de déclarer cet état arbitrairement.
 - Ruined Clinic 03 dans Godot 4.6.3 : le portable complet passe avec le code 0. Le même GLB de carte dans un dossier privé des modèles de combattants est refusé avec le code 1 et identifie p0. Preuves sur E:/CyberCity2085-3d-lab/outputs/native-capture-guard. Cette passe contrôle le scénario de capture et la présence de modèles, pas le catalogue artistique complet.
 - TODO : poursuivre la lisibilité des impacts et la livraison finale.
+
+### DONE — Libellés d’impact fixes en mouvements réduits
+
+- Les libellés de dégâts et de soutien gardent leur position en mouvements réduits, avec le même fondu et la même durée. Le réglage de la mission est transmis aux jetons alliés et hostiles à leur création. En mode normal, le déplacement vertical reste actif quand l’espace le permet.
+- Le test armes et soutien confirme l’immobilité avant et pendant le fondu. Le scénario Godot natif Factory Floor passe trois phases avec cinq alliés et neuf hostiles. Six libellés restent distincts autour de 14 barres visibles. P95 de 7,38 à 7,81 ms. Preuves sur E:/CyberCity2085-3d-lab/outputs/stationary-impact-feedback. Le premier lancement de Factory Floor a échoué car le dossier de sortie du scénario manquait. Le relancement a passé après sa création.
+- TODO : reprendre les autres situations de réaction et vérifier le portable final.

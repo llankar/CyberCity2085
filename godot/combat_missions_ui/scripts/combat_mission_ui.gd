@@ -569,6 +569,7 @@ func _resize_tokens() -> void:
 			_unit_tokens[k].position = _battlefield.cell_to_world(_cell_position(vehicle_units[vi]))
 
 func _spawn_all_tokens() -> void:
+	var reduced_motion := bool(handoff.get("accessibility", {}).get("reduced_motion", false))
 	# Destroy old tokens first
 	for key in _unit_tokens.keys():
 		var tok = _unit_tokens[key]
@@ -591,6 +592,7 @@ func _spawn_all_tokens() -> void:
 		tok.name = "Player%d" % i
 		_units_layer.add_child(tok)
 		if visual_mode:
+			tok.reduced_motion = reduced_motion
 			tok.terrain_scale=_battlefield.token_terrain_scale()
 			tok.facing_y_scale=_battlefield.iso_tw/maxf(.001,_battlefield.iso_th) if _battlefield.top_down else 2.0
 		tok.setup(u, i, false, tex, cell_size)
@@ -607,6 +609,7 @@ func _spawn_all_tokens() -> void:
 		tok.name = "Enemy%d" % j
 		_units_layer.add_child(tok)
 		if visual_mode:
+			tok.reduced_motion = reduced_motion
 			tok.terrain_scale=_battlefield.token_terrain_scale()
 			tok.facing_y_scale=_battlefield.iso_tw/maxf(.001,_battlefield.iso_th) if _battlefield.top_down else 2.0
 		tok.setup(u, j, true, tex, cell_size)

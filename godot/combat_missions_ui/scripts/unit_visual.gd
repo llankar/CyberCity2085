@@ -11,6 +11,7 @@ var _cast_shadow: Sprite2D
 var _shadow_material: ShaderMaterial
 
 var terrain_scale := 1.0
+var reduced_motion := false
 var visual_quality := 2
 var model_body_visible := true
 var native_health_top := 0.0
@@ -431,7 +432,7 @@ func _create_float_text(text: String, color: Color) -> Label:
 	var viewport_bounds := get_viewport_rect()
 	var view := viewport_bounds.grow(-6.0 * factor * zoom)
 	var start := Vector2(-extent.x * 0.5, bar.position.y - extent.y - 5.0 * factor)
-	var rise := 18.0 * factor
+	var rise := 0.0 if reduced_motion else 18.0 * factor
 	if viewport_bounds.intersects(canvas * bar):
 		var screen_label := canvas * Rect2(start, extent)
 		var adjusted_x := clampf(screen_label.position.x, view.position.x, maxf(view.position.x, view.end.x - screen_label.size.x))
@@ -446,8 +447,9 @@ func _create_float_text(text: String, color: Color) -> Label:
 	label.set_meta("feedback_end_y", start.y - rise)
 	label.add_to_group("combat_impact_labels")
 	var tween := label.create_tween()
-	tween.tween_property(label,"position:y",start.y-rise,1.1)
-	tween.parallel().tween_property(label,"modulate:a",0.0,0.65).set_delay(0.45)
+	tween.tween_property(label,"modulate:a",0.0,0.65).set_delay(0.45)
+	if not is_zero_approx(rise):
+		tween.parallel().tween_property(label,"position:y",start.y-rise,1.1)
 	tween.tween_callback(label.queue_free)
 	return label
 
@@ -477,7 +479,7 @@ func _space_feedback(start: Vector2, extent: Vector2, canvas: Transform2D, view:
 	const OFFSETS := [0, -1, 1, -2, 2, -3, 3, -4, 4]
 	for radius in range(5):
 		var offsets := OFFSETS.slice(0, radius * 2 + 1)
-		for travel: float in [rise, 0.0]:
+		for travel: float in ([0.0] if is_zero_approx(rise) else [rise, 0.0]):
 			var drift := canvas.basis_xform(Vector2(0, -travel))
 			for row: int in offsets:
 				for lane: int in offsets:
