@@ -5,7 +5,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--boundary-aircraft", "--depth-fog", "--vehicle-parking", "--squad-angles", "--wreck-surfaces"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--boundary-aircraft", "--depth-fog", "--vehicle-parking", "--squad-angles", "--wreck-surfaces", "--impact-chassis"]),
 		"Expected handoff path, evidence directory and optional visual check")
 	var output := args[1]
 	root.size = Vector2i(1920,1080)
@@ -131,8 +131,51 @@ func run() -> void:
 		await check_native_depth_fog(field)
 	if "--wreck-surfaces" in args:
 		await capture_flooded_wreck_surfaces(combat, output)
+	if "--impact-chassis" in args:
+		await capture_chassis_impacts(combat, output)
 	print("NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS")
 	quit()
+
+
+func capture_chassis_impacts(combat, output: String) -> void:
+	var field = combat._battlefield
+	var captured := []
+	for index in combat.player_units.size():
+		var target: Dictionary = combat.player_units[index]
+		if target.visual_asset not in ["power_armor", "power_armor_heavy", "robot_combat", "robot_support"]:
+			continue
+		var key := "p%d" % index
+		var before: int = target.hp
+		var chance: float = combat._enemy_hit_chance(0, index, "FIRE", 70.0)
+		var hit_seed := -1
+		for candidate in range(100):
+			seed(candidate)
+			if randf() * 100.0 < chance:
+				hit_seed = candidate
+				break
+		assert(hit_seed >= 0)
+		combat._activate_player_from_portrait(index)
+		combat._camera.zoom = Vector2.ONE * combat._close_zoom()
+		combat._camera.force_update_scroll()
+		await RenderingServer.frame_post_draw
+		seed(hit_seed)
+		combat._enemy_attack(0, index, "elite")
+		assert(target.hp == before - 7)
+		var deadline := Time.get_ticks_msec() + 1500
+		var impact := {}
+		while impact.is_empty() and Time.get_ticks_msec() < deadline:
+			await RenderingServer.frame_post_draw
+			for effect: Dictionary in combat._visual_fx.effects:
+				if effect.kind == "impact_metal":
+					impact = effect
+					break
+		assert(not impact.is_empty() and impact.to.is_equal_approx(field.actor_body_center(key)))
+		await RenderingServer.frame_post_draw
+		assert(root.get_texture().get_image().save_png(output.path_join(target.visual_asset + ".png")) == OK)
+		captured.append(target.visual_asset)
+		await create_timer(0.35).timeout
+	assert(captured.size() >= 3)
+	print("NATIVE_CHASSIS_IMPACTS_PASS ", captured)
 
 
 func capture_flooded_wreck_surfaces(combat, output: String) -> void:

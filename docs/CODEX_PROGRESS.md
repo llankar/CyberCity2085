@@ -5882,3 +5882,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les impacts métalliques et organiques utilisent le centre projeté du modèle au moment du contact. Le test vérifie l’alignement du rail, de la roquette et de l’impact sur le Phantom, ainsi que l’impact sur trois silhouettes ennemies dans Server Room. Godot 4.6.3 Compatibility, Full HD : les deux scénarios passent.
 - La régression Fog of War a révélé que la remise à zéro de la découpe d’escouade supposait un champ de bataille 3D. Cette remise à zéro vérifie maintenant la présence de la propriété. Fog of War et Weapon Balance passent en headless.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/native-impact-body. Suite : comparer une escouade équipée de plusieurs tailles de châssis en situation de combat.
+
+### DONE — Impact métallique sur quatre châssis alliés
+
+- native_squad_silhouette_capture.gd --impact-chassis exerce le résolveur de tir contre Mantis, Titan, Combat Robot et Phantom dans le même combat sur Waterfront Docks. Godot 4.6.3 Compatibility, Full HD : quatre identifiants exacts, quatre tirs de 7 PV et quatre impacts au centre projeté vérifiés. Sélection et déplacement passent aussi.
+- Les captures montrent que les étincelles apparaissent sur la carrosserie. Le cadrage serré met encore en évidence des superpositions de silhouettes et de barres entre différents châssis. Le banc isole le résolveur de tir, sans prétendre couvrir les choix de cible de l’IA.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/native-impact-chassis. Suite : comparer la lisibilité des barres lorsque plusieurs châssis sont au même niveau de projection.
