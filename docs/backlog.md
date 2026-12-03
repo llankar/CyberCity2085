@@ -1335,3 +1335,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Actualiser la résolution 3D dès le zoom, le cadrage initial et la restauration caméra.
 
 - [x] Conserver le zoom sélectionné lors d’une rotation après déplacement. Rejeu intérieur et extérieur passé.
+
+- DONE — Reprise Godot : essayer le GLB natif enregistré si le GLB de récupération échoue, et journaliser le repli 2.5D. Deux tests de reprise Godot réussis.

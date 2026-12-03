@@ -177,7 +177,20 @@ def test_actual_godot_recovers_a_native_map_for_legacy_checkpoint(tmp_path, monk
     _actual_roundtrip(tmp_path / "recovery", "player", False, resume_model=Path(model).resolve())
 
 
-def _actual_roundtrip(tmp_path,side,support,isometric=False,classic=False,resize=False,resume_model=None):
+def test_actual_godot_keeps_native_map_when_recovery_glb_is_invalid(tmp_path):
+    from game.combat.godot_bridge import resolve_3d_map
+
+    _, _, session, _ = scenario(tmp_path / "source")
+    handoff = json.loads(Path(session["snapshot_path"]).with_name("handoff.json").read_text())
+    if resolve_3d_map(handoff["map"]["path"]) is None:
+        pytest.skip("Native map catalogue unavailable")
+    invalid_model = tmp_path / "invalid.glb"
+    invalid_model.write_bytes(b"Invalid glTF")
+    _actual_roundtrip(tmp_path / "recovery", "player", False,
+                      resume_model=invalid_model, native_start=True)
+
+
+def _actual_roundtrip(tmp_path,side,support,isometric=False,classic=False,resize=False,resume_model=None,native_start=False):
     godot=shutil.which('godot')
     if not godot:pytest.skip('Godot unavailable')
     state,mission,session,_=scenario(tmp_path, armed=True)
@@ -192,7 +205,7 @@ def _actual_roundtrip(tmp_path,side,support,isometric=False,classic=False,resize
         assert len(state.combat_sessions[session['session_id']]['expected_support'])==2
     path=Path(session['snapshot_path']).with_name('handoff.json')
     result=subprocess.run([godot,'--headless','--quit-after','120','--audio-driver','Dummy','--path',str(ROOT/'godot/combat_missions_ui'),
-        '--script','tests/tactical_checkpoint_roundtrip.gd','--','--handoff',str(path),'--phase',side]+(['--qa-isometric'] if isometric else [])+(['--qa-classic'] if classic else [])+(['--qa-resize'] if resize else [])+(['--qa-resume-model', str(resume_model)] if resume_model else []),capture_output=True,text=True,timeout=45)
+        '--script','tests/tactical_checkpoint_roundtrip.gd','--','--handoff',str(path),'--phase',side]+(['--qa-isometric'] if isometric else [])+(['--qa-classic'] if classic else [])+(['--qa-resize'] if resize else [])+(['--qa-resume-model', str(resume_model)] if resume_model else [])+(['--qa-native-start'] if native_start else []),capture_output=True,text=True,timeout=45)
     output=result.stdout+result.stderr
     assert result.returncode==0 and 'SCRIPT ERROR' not in output,output
     assert 'TACTICAL_CHECKPOINT_ROUNDTRIP_PASS '+side in output,output

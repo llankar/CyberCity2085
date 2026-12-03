@@ -333,10 +333,17 @@ func _build_children() -> void:
 	_map_root.add_child(_battlefield)
 	var model_path := str(_map_data().get("model_3d", ""))
 	var resume_model := str(handoff.get("resume_model_3d", ""))
-	if handoff.has("resume_snapshot") and not resume_model.is_empty() and FileAccess.file_exists(resume_model):
-		model_path = resume_model
-	if visual_mode and not model_path.is_empty():
-		_battlefield.load_environment_model(_asset_path(model_path))
+	if visual_mode:
+		var native_loaded := false
+		if handoff.has("resume_snapshot") and not resume_model.is_empty():
+			native_loaded = _battlefield.load_environment_model(_asset_path(resume_model))
+			if not native_loaded:
+				push_warning("Could not load recovery GLB: " + resume_model)
+		if not native_loaded and not model_path.is_empty():
+			native_loaded = _battlefield.load_environment_model(_asset_path(model_path))
+		if not native_loaded:
+			push_warning("Combat uses 2.5D fallback for %s (map GLB: %s)" % [
+				_map_data().get("path", ""), model_path])
 
 	# Units layer: parent for all UnitToken nodes
 	_units_layer = Node2D.new()

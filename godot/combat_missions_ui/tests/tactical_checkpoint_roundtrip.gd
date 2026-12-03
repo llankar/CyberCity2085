@@ -87,7 +87,7 @@ func run() -> void:
 	var handoff: Dictionary = scene.handoff.duplicate(true)
 	handoff.resume_snapshot = snapshot.duplicate(true)
 	if not resume_model.is_empty():
-		assert(not scene._battlefield.has_environment_model())
+		assert(scene._battlefield.has_environment_model() == ("--qa-native-start" in args))
 		handoff["resume_model_3d"] = resume_model
 	handoff.resume_snapshot.state.player_units[0].erase("base_ap")
 	if side == "player":
