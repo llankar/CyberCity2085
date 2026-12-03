@@ -1,4 +1,4 @@
-﻿"""Form a broader K-9 hull and a lower Titan turret without moving their weapon anchors."""
+﻿"""Differentiate allied chassis without moving their rigs or weapon anchors."""
 import argparse
 from pathlib import Path
 
@@ -29,7 +29,7 @@ def reshape(actor, chassis):
         # Clear the legs and leave the rotating gun cradle at its original width.
         skirt = hull * smooth_between(y, .82, 1.27) * (1 - smooth_between(np.abs(z), 1.10, 1.70))
         scale[:, 0] += .28 * skirt
-    else:
+    elif chassis == "titan":
         head = np.sum(weights * (joints == joint_names.index("head")), axis=1)
         chest = np.sum(weights * (joints == joint_names.index("chest")), axis=1)
         cap = head * smooth_between(y, 1.94, 2.40)
@@ -37,7 +37,22 @@ def reshape(actor, chassis):
         y -= .24 * cap
         scale[:, 0] += .26 * plate + .16 * cap
         scale[:, 1] -= .20 * cap
+    else:
+        chest = np.sum(weights * (joints == joint_names.index("chest")), axis=1)
+        head = np.sum(weights * (joints == joint_names.index("head")), axis=1)
+        upper = smooth_between(y, 1.15, 1.93)
+        if chassis == "bastion":
+            # Broaden the central armor and tuck the head into the shoulders.
+            scale[:, 0] += .32 * chest * upper
+            scale[:, 2] += .21 * chest * upper
+            y -= .16 * head * upper
+        else:
+            # Taper the top of the torso and raise the sensor housing.
+            scale[:, 0] -= .24 * chest * upper
+            scale[:, 2] += .13 * chest * upper
+            y += .18 * head * upper
     x *= scale[:, 0]
+    z *= scale[:, 2]
     normal /= scale
     normal /= np.maximum(np.linalg.norm(normal, axis=1, keepdims=True), 1e-8)
     for name, data in (("POSITION", position), ("NORMAL", normal)):
@@ -49,7 +64,7 @@ def reshape(actor, chassis):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("chassis", choices=("k9", "titan"))
+    parser.add_argument("chassis", choices=("k9", "titan", "bastion", "sentinel"))
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()

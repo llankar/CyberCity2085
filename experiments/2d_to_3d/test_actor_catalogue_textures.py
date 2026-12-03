@@ -7,6 +7,35 @@ import struct
 import pytest
 
 
+@pytest.mark.parametrize(("chassis", "donor"), [
+    ("bastion", "enemy_giant_robot_01_assault_mech"),
+    ("sentinel", "enemy_giant_robot_16_twin_cannon"),
+])
+def test_recruit_reshape_changes_upper_geometry_without_moving_ground_contact(chassis, donor):
+    import numpy as np
+
+    from glb_document import Glb
+    from portable_catalogue import LAB
+    from reshape_allied_chassis import reshape
+
+    source = LAB / "current-catalogue/actors_3d/individual" / f"{donor}.glb"
+    if not source.is_file():
+        pytest.skip("Recruit donor model is unavailable")
+    actor = Glb(source)
+    original_document = json.loads(json.dumps(actor.doc))
+    primitive = actor.doc["meshes"][0]["primitives"][0]
+    original_attributes = primitive["attributes"].copy()
+    before = np.frombuffer(actor.values(original_attributes["POSITION"]), "<f4").reshape(-1, 3)
+    reshape(actor, chassis)
+    after = np.frombuffer(actor.values(primitive["attributes"]["POSITION"]), "<f4").reshape(-1, 3)
+    assert np.array_equal(before[before[:, 1] <= 1.15], after[before[:, 1] <= 1.15])
+    assert np.max(np.linalg.norm(after - before, axis=1)) > 0.1
+    for key in ("nodes", "skins", "animations", "materials", "images"):
+        assert actor.doc[key] == original_document[key]
+    for key in original_attributes.keys() - {"POSITION", "NORMAL"}:
+        assert primitive["attributes"][key] == original_attributes[key]
+
+
 def test_coverage_distinguishes_local_models_from_exact_production_exports():
     from portable_catalogue import LAB, actor_coverage, portable_actor_exports
 
