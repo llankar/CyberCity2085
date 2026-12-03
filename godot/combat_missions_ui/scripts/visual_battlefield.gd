@@ -313,6 +313,7 @@ func load_environment_model(path: String) -> bool:
 
 	_environment_view = SubViewport.new()
 	_environment_view.own_world_3d = true
+	_environment_view.transparent_bg = true
 	_environment_view.size = Vector2i(GRID_COLS, GRID_ROWS) * ENVIRONMENT_MIN_PIXELS_PER_CELL
 	_environment_view.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(_environment_view)
@@ -864,12 +865,18 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 
 
 func _draw_map() -> void:
-	var quad:=PackedVector2Array([uv_to_world(Vector2.ZERO),uv_to_world(Vector2(1,0)),uv_to_world(Vector2.ONE),uv_to_world(Vector2(0,1))])
+	var texture_corners := PackedVector2Array([Vector2.ZERO, Vector2.RIGHT, Vector2.ONE, Vector2.DOWN])
+	var quad := PackedVector2Array()
 	if _environment_view != null:
-		draw_polygon(quad, PackedColorArray([Color.WHITE]),
-			_environment_uvs,
-			_environment_view.get_texture())
+		# Draw the full orthographic image so geometry can rise above the projected ground border.
+		var projection := Transform2D(_environment_uvs[1] - _environment_uvs[0],
+			_environment_uvs[3] - _environment_uvs[0], _environment_uvs[0]).affine_inverse()
+		for corner in texture_corners:
+			quad.append(uv_to_world(projection * corner))
+		draw_polygon(quad, PackedColorArray([Color.WHITE]), texture_corners, _environment_view.get_texture())
 		return
+	for corner in texture_corners:
+		quad.append(uv_to_world(corner))
 	if map_texture!=null:draw_polygon(quad,PackedColorArray([Color.WHITE]),PackedVector2Array([Vector2.ZERO,Vector2(1,0),Vector2.ONE,Vector2(0,1)]),map_texture)
 	else:draw_colored_polygon(quad,Color(.025,.055,.065))
 	if surface_texture != null and surface_feather > 0.0:

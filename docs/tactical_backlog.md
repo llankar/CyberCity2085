@@ -2813,3 +2813,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Mesures isolées avec douze ennemis, comportement tactique conservé. Pas de gain robuste démontré en suspendant les animations.
 
 - DONE — Ballast des six voies de Metro Interchange texturé à partir de la carte originale. Géométrie conservée et intégration portable vérifiée.
+
+- DONE — Le bord du sol ne coupe plus les silhouettes 3D élevées. Comparaison Freight Yard et contrôle du zoom sur quatre orientations.
