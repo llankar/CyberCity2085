@@ -1202,3 +1202,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Reprendre la mati?re du rotor et la v?rifier en rotation sur Attack Hover Drone.
 
 - [x] Reprendre le contraste du camion antiaérien et du semi-chenillé de commandement sur deux terrains.
+
+- [x] Vérifier les roues et les chenilles des deux véhicules retouchés pendant un virage natif.

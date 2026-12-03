@@ -6834,3 +6834,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Quatre essais Godot Full HD passent pour les deux modèles exacts sur Convoy Crossing et Factory Floor. La comparaison montre les volumes supérieurs et les chenilles plus distincts. Les deux exports sont promus avec sauvegarde des originaux. Preuves sur E:/CyberCity2085-3d-lab/outputs/ground-vehicle-material-review.
 - Quinze tests ciblés passent. Le premier essai a trouvé une incompatibilité entre la retouche d’albédo et le nouveau matériau du rotor. La retouche sélectionne désormais la texture primaire et conserve la couche UV secondaire.
 - TODO : vérifier les deux véhicules en déplacement et intégrer les exports au prochain portable.
+
+### DONE — Roues et chenilles des deux véhicules retouchés en mouvement
+
+- Sur le même GLB de Factory Floor, le camion antiaérien et le semi-chenillé ont parcouru un virage de deux cases et dépensé 2 PA. Quatre essais avant/après puis deux relances avec assertions renforcées passent dans Godot. Le contrôle exige les roues du camion, les chenilles du semi-chenillé et la progression de leurs phases de déplacement.
+- Captures Full HD, positions de fin et journaux sur E:/CyberCity2085-3d-lab/outputs/ground-vehicle-material-movement. Les vues pendant le trajet montrent les coques retouchées. Les unités sont pilotées depuis les emplacements du scénario de test.
+- TODO : regrouper le rotor et les deux coques dans le prochain portable.

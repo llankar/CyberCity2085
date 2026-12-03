@@ -456,6 +456,12 @@ func verify_tracked_move(visual_id: String, output: String, turn_camera: bool) -
 	var observed_airframe_move := false
 	var uses_wheels := model.has_meta("wheel_radius")
 	var observed_wheel_move := false
+	var uses_treads := model.has_meta("tread_player")
+	var observed_tread_move := false
+	if visual_id == "vehicle_terrestrial_military_09_anti_air_truck":
+		assert(uses_wheels, "The anti-air truck needs its wheel animation")
+	if visual_id == "vehicle_terrestrial_military_07_drone_command_halftrack":
+		assert(uses_treads, "The command half-track needs its tread animation")
 	var observed_walk := false
 	var is_armor := visual_id in ["power_armor", "power_armor_aegis"]
 	var needs_walk := is_armor or visual_id.begins_with("agent_")
@@ -484,6 +490,9 @@ func verify_tracked_move(visual_id: String, output: String, turn_camera: bool) -
 			if uses_wheels:
 				var phase := float(model.get_meta("wheel_phase", 0.0))
 				observed_wheel_move = observed_wheel_move or phase > 0.0
+			if uses_treads:
+				var phase := float(model.get_meta("tread_phase", 0.0))
+				observed_tread_move = observed_tread_move or phase > 0.0
 			if not captured_movement and model.position.distance_to(origin) >= 0.5:
 				captured_movement = true
 				if model.has_meta("health_vertices"):
@@ -506,6 +515,7 @@ func verify_tracked_move(visual_id: String, output: String, turn_camera: bool) -
 	assert(observed_interpolation and captured_movement and not token.is_moving())
 	assert(airframe == null or observed_airframe_move)
 	assert(not uses_wheels or observed_wheel_move)
+	assert(not uses_treads or observed_tread_move)
 	assert(not needs_walk or observed_walk)
 	var expected := Vector3(route[-1].x + 0.5 - board.GRID_COLS * 0.5, 0.0,
 		route[-1].y + 0.5 - board.GRID_ROWS * 0.5)
