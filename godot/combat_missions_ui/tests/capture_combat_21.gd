@@ -480,6 +480,10 @@ func verify_tracked_move(visual_id: String, output: String, turn_camera: bool) -
 			route = candidate
 			break
 	assert(route.size() == 3, "Fixture requires a legal two-cell route")
+	var zoom_fraction := 0.0
+	if turn_camera:
+		scene._zoom_at(scene.size * 0.5, 1.5)
+		zoom_fraction = scene._camera.zoom.x / scene._close_zoom()
 	scene._move_active_unit_to(route[-1])
 	assert(scene._cell_position(unit) == route[-1] and int(unit.ap) == before_ap - 2)
 	assert(token.is_moving())
@@ -560,6 +564,8 @@ func verify_tracked_move(visual_id: String, output: String, turn_camera: bool) -
 	assert(model.position.distance_to(expected) < 0.001)
 	if turn_camera:
 		assert(board.environment_quarter_turns == posmod(initial_orientation + 1, 4))
+		assert(is_equal_approx(scene._camera.zoom.x / scene._close_zoom(), zoom_fraction),
+			"Rotating after a move must preserve the selected native zoom")
 		assert(root.get_texture().get_image().save_png(output.path_join(visual_id + "-rotated.png")) == OK)
 	print("TRACKED_COMBAT_MOVE_PASS ", visual_id, " ", route, " ap=", before_ap, "->", unit.ap)
 	return true

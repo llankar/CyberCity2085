@@ -1333,3 +1333,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Assembler le portable 4efcbd0d et vérifier les empreintes, la reprise 3D et la séquence de salve avec le Godot embarqué.
 
 - [x] Actualiser la résolution 3D dès le zoom, le cadrage initial et la restauration caméra.
+
+- [x] Conserver le zoom sélectionné lors d’une rotation après déplacement. Rejeu intérieur et extérieur passé.

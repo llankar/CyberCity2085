@@ -539,10 +539,11 @@ func _apply_pending_camera_rotation() -> void:
 			return
 	var steps := _pending_camera_rotation
 	_pending_camera_rotation = 0
+	var zoom_fraction := _camera.zoom.x / _close_zoom() if _battlefield.has_environment_model() else 0.0
 	_battlefield.rotate_environment(steps)
 	_resize_tokens()
 	_sync_display()
-	_frame_squad()
+	_frame_squad(zoom_fraction)
 
 func _resize_tokens() -> void:
 	# Called after NOTIFICATION_RESIZED: update every live token's card dimensions
@@ -1391,14 +1392,17 @@ func _clear_squad_cutaway() -> void:
 	if is_instance_valid(_battlefield) and "show_squad_cutaway" in _battlefield:
 		_battlefield.show_squad_cutaway = false
 
-func _frame_squad() -> void:
+func _frame_squad(native_zoom_fraction := 0.0) -> void:
 	if _camera==null or player_units.is_empty():return
 	var bounds:=Rect2(_battlefield.cell_to_world(_cell_position(player_units[0])),Vector2.ZERO)
 	for unit: Dictionary in player_units:
 		if int(unit.get("hp",0))>0:bounds=bounds.expand(_battlefield.cell_to_world(_cell_position(unit)))
 	if visual_mode and _battlefield.has_environment_model():
 		_battlefield.show_squad_cutaway = true
-		_camera.zoom = Vector2.ONE * _native_zoom_for_tile_width(_NATIVE_3D_START_TILE_WIDTH)
+		var zoom := _native_zoom_for_tile_width(_NATIVE_3D_START_TILE_WIDTH)
+		if native_zoom_fraction > 0.0:
+			zoom = clampf(native_zoom_fraction * _close_zoom(), _ZOOM_MIN, _close_zoom())
+		_camera.zoom = Vector2.ONE * zoom
 		_camera.position = bounds.get_center() + Vector2(0, size.y * .07 / _camera.zoom.y)
 		_refresh_native_camera_resolution()
 		return
