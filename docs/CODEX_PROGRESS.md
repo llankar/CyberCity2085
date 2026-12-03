@@ -6784,3 +6784,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Sept scènes Godot sur Convoy Crossing au zoom tactique, avec 27 cadrages individuels Full HD. Les sept scénarios passent et vérifient chacun l’identité du maillage affiché. L’index associe chaque capture à l’empreinte SHA-256 du GLB livré. Trois planches examinées sur E:/CyberCity2085-3d-lab/outputs/agent-portable-b06b60c8-review.
 - Le fusil long de Rail Sniper, le manteau de Trench Sniper et le tablier de Street Medic restent reconnaissables. La tenue olive de Drone Handler se confond avec le fond de ferraille malgré le casque vert. Le long manteau sombre de Longcoat Gunner présente un problème voisin au niveau des jambes.
 - TODO : comparer une finition textile ciblée sur Drone Handler sur Convoy Crossing et un terrain urbain. Les prises couvrent la pose et l’angle utilisés, et les retouches restent à produire.
+
+### DONE — Contraste de Drone Handler sur deux terrains
+
+- Le traitement d’albédo éclaircit les tons olive et les refroidit pour détacher les jambes et le torse des gravats. Le casque cyan et les détails neutres ou rouges restent visibles. Le GLB actif conserve le maillage, les UV, le rig et les clips. L’export retouché est promu et sa version précédente est conservée.
+- Quatre essais Godot Full HD passent avec le modèle exact sur Convoy Crossing et Server Room, avant et après. Les deux comparaisons ont été examinées et douze tests ciblés passent. Preuves sur E:/CyberCity2085-3d-lab/outputs/drone-handler-textile.
+- TODO : traiter le bas du manteau de Longcoat Gunner et intégrer la retouche au prochain portable.

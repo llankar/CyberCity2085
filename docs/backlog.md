@@ -1188,4 +1188,4 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Intégrer le dernier lot au portable Windows et vérifier l’autonomie, les imports natifs et deux scénarios de combat.
 
 - [x] Refaire les 27 cadrages individuels des agents avec les empreintes des modèles livrés.
-- [ ] Améliorer le contraste de la tenue de Drone Handler sur le terrain de ferraille et comparer sur sol urbain.
+- [x] Améliorer le contraste de la tenue de Drone Handler sur le terrain de ferraille et comparer sur sol urbain.
