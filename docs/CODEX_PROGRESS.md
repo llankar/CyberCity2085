@@ -6309,3 +6309,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le GLB actif confirme une hauteur de 0,48 unité pour les deux barrières sud de Civic Center et de 0,375 pour les six barrières de Billboard Avenue 15/16. Elles donnent désormais le malus de couvert sans bloquer la vue. La recompilation confirme que seules les propriétés de visibilité ont changé.
 - Godot 4.6.3, Full HD : le couvert, le contournement, la garde et la suppression passent sur les trois identifiants. Le gain de 15 points nécessite 2 PA de déplacement dans le scénario Billboard, contre 3 PA sur Civic Center. Dix-sept tests Python de géométrie passent, deux audits de catalogue hors sélection.
 - Fichiers : trois relevés et leurs compilations, et test_map_geometry.py. Preuves sur E:/CyberCity2085-3d-lab/outputs/plaza-billboard-cover. TODO : étendre la revue aux objets bas du Wasteland et des sites industriels, puis réexaminer les livrables restants.
+
+### DONE — Couverts routiers de Convoy Crossing
+
+- Les cinq tronçons de garde-corps du GLB actif culminent à 0,38 unité. Ils donnent maintenant le malus de couvert bas sans opacifier la ligne de vue. Les cellules bloquantes, épaves, camions et modèles 3D ont été conservés.
+- Godot 4.6.3 Full HD : le contournement coûte 1 PA et augmente la probabilité de 35 à 50 %. Le fusil rate depuis la position couverte puis touche pour 7 dégâts avec le même tirage. Garde et suppression passent. Trois phases denses avec cinq alliés et neuf ennemis passent également, avec un p95 de 6,75 à 6,90 ms.
+- 18 tests ciblés de géométrie réussis, deux audits de catalogue hors sélection. Fichiers : relevé et compilation Convoy Crossing, test_map_geometry.py. Preuves sur E:/CyberCity2085-3d-lab/outputs/convoy-roadside-cover. TODO : revoir les environnements industriels et le rendu des unités encore ouverts.

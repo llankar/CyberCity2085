@@ -12,6 +12,7 @@ from game.map_geometry import geometry_path, load_map_geometry, scan_map_walls, 
 
 @pytest.mark.parametrize(("name", "barrier_ids"), [
     ("city_district_civic_center", {"southwest_barrier", "southeast_barrier"}),
+    ("wasteland_outdoor_11_convoy_crossing", {"wall_nw", "wall_midwest", "wall_ne", "wall_se", "wall_sw"}),
     *[
         (f"cybercity_street_{variant}_billboard_avenue",
          {f"{side}_barrier_{position}" for side in ("north", "south") for position in "wce"})

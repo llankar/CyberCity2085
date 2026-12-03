@@ -178,6 +178,7 @@
     },
     {
       "id": "wall_nw",
+      "blocks_sight": false,
       "width": 12,
       "points": [
         [
@@ -196,6 +197,7 @@
     },
     {
       "id": "wall_midwest",
+      "blocks_sight": false,
       "width": 12,
       "points": [
         [
@@ -218,6 +220,7 @@
     },
     {
       "id": "wall_ne",
+      "blocks_sight": false,
       "width": 12,
       "points": [
         [
@@ -236,6 +239,7 @@
     },
     {
       "id": "wall_se",
+      "blocks_sight": false,
       "width": 12,
       "points": [
         [
@@ -254,6 +258,7 @@
     },
     {
       "id": "wall_sw",
+      "blocks_sight": false,
       "width": 12,
       "points": [
         [
