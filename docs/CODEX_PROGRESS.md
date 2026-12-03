@@ -6482,3 +6482,11 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - GLB approuvés dans optimized_map_exports.json pour Neon Market Alley 07, Elevated Freeway 08 et Transit Interchange 11. Appels de rendu visibles de 1 640 à 1 476, de 1 194 à 728 et de 1 260 à 776. Six exécutions Godot avant et après réussies, 1 859 entrées d’occultation identiques et huit tests Python réussis sur les triangles et groupes d’occultation.
 - Preuves sur E:/CyberCity2085-3d-lab/outputs/dec03-map-tactical-review.
 - TODO : familles restantes, examen rapproché des ruines et véhicules et package final avec les exports approuvés.
+
+
+### DONE — Revue des 122 cartes et finition de Ruined Clinic
+
+- Dernier lot de 48 panoramas natifs Full HD : 15 intérieurs CyberCity, 21 intérieurs Wasteland et 12 zones urbaines Wasteland. Les rapports groupés couvrent les 122 identifiants du catalogue et leurs variantes partagées. Les planches évaluent le cadrage initial, pas toute la qualité artistique.
+- Ruined Clinic 03 et 08 réutilisent le même GLB. finish_interior_ground.py conserve le carrelage et les UV et réduit l’éblouissement du sol. Le cadrage comparatif passe de 5 668 à 1 899 pixels de luminance au moins égale à 245. Godot charge le candidat en Full HD et douze tests ciblés passent.
+- Revue rapprochée sur Ashfield Ruins, Wrecked Highway, Rusted Trainyard et Convoy Crossing. Les carrosseries se détachent du sol. Certaines dalles d’Ashfield ont encore des faces claires et uniformes. Les 18 tests Wasteland extérieur passent.
+- Preuves sur E:/CyberCity2085-3d-lab/outputs/dec03-map-tactical-review. TODO : finition des dalles d’Ashfield et des grandes faces uniformes de Ruined Clinic, puis package Windows et vérification de bout en bout.

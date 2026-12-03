@@ -8,6 +8,7 @@ from glb_document import Glb
 PROFILES = {
     "city_interior_research_lab": ("OriginalFloor", "Original laboratory floor", [.62, .60, .52, 1], .79),
     "city_interior_police_records": ("Plane", "Original interior floor", [.49, .55, .63, 1], .88),
+    "wasteland_inner_03_ruined_clinic": ("Plane", "Original interior floor", [.63, .64, .62, 1], .92),
 }
 
 

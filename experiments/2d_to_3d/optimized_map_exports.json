@@ -114,5 +114,9 @@
   "maps_3d/cybercity_street_11_transit_interchange.glb": {
     "source": "a1d2ed758ab5b48337e14b14a83deeb60d7dae4a2d20df03747a4e53a9f4d2d6",
     "optimized": "12f41bbbede65212580a49fb27f61919093e59c5eddc7622b00d4c96caadac4b"
+  },
+  "maps_3d/wasteland_inner_03_ruined_clinic.glb": {
+    "source": "730b86d71af53516a6cc58efe58b31994b85c90df0c88c2a3add31b7e35609ac",
+    "optimized": "fef4fd04f971436d19ec9cfe4f49ced126578847c2e7c9f1809c2d818a2725ae"
   }
 }

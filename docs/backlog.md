@@ -1131,3 +1131,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Neon Market Alley : intégrer le pavement 3D manquant. Regrouper les décors de Skybridge Spine, Rooftop Access et Apartment Block. Lot de 14 cartes urbaines revu.
 
 - [x] Examiner les 38 captures des rues historiques et du Wasteland, et regrouper les décors de trois cartes historiques.
+
+- [x] Capturer les 48 dernières cartes en natif et réduire l’éblouissement du sol des deux variantes de Ruined Clinic.
