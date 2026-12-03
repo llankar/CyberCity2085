@@ -6497,3 +6497,11 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - finish_wasteland_surfaces.py réutilise les normales intégrées et réduit la brillance des dalles d’Ashfield et des surfaces de Ruined Clinic. Quatre identifiants utilisent les deux GLB promus. Les deux captures natives passent en Full HD et six tests passent, dont la comparaison des buffers complets.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/dec03-map-tactical-review/wasteland-surface-comparison.png. Les silhouettes restent identiques. La variation de matière est plus visible sur les dalles d’Ashfield que sur le mobilier de la clinique.
 - TODO : package portable Windows sans installateur, puis contrôle de son contenu et des combats isolés.
+
+
+### DONE — Candidat Windows portable après finition du Wasteland
+
+- Distribution : E:/CyberCity2085-builds/cybercity-build-fd0a1b3881c041ee91dd112a10433e89/dist/CyberCity2085. Compilation PyInstaller et lancement headless réussis avec le Godot Windows autonome. Le premier essai pointait vers le lanceur console et s’est arrêté avant compilation.
+- Lancement EXE avec profil utilisateur isolé et PATH système réussi. SHA-256 identiques aux sources sélectionnées sur les 92 GLB de cartes et 254 exports d’unités. Le Godot embarqué importe 122/122 cartes et 250/250 identités, dont 230 avec animations, et couvre 291 actions alliées et 780 actions ennemies.
+- Deux combats isolés avec cinq alliés et trois ennemis passent sur Ashfield Ruins et Factory Floor. Sur trois phases par carte, p95 de 7,82 à 9,01 ms et de 6,04 à 8,89 ms, respectivement. Le scénario de Ruined Clinic échoue au placement initial des trois ennemis visibles. Son chargement natif et la capture ont été vérifiés indépendamment.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/dec03-map-tactical-review/package-final-candidate. TODO : scénario intérieur adapté aux lignes de vue de la clinique et bilan global de la couverture artistique et de l’équilibre.

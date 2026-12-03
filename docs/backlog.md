@@ -1135,3 +1135,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Capturer les 48 dernières cartes en natif et réduire l’éblouissement du sol des deux variantes de Ruined Clinic.
 
 - [x] Adoucir les dalles d’Ashfield et les surfaces de Ruined Clinic en conservant la géométrie.
+
+- [x] Vérifier le candidat Windows portable après la finition du Wasteland dans un profil isolé et avec le Godot embarqué.
