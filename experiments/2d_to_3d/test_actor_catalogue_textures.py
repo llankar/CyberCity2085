@@ -333,8 +333,9 @@ def test_armored_vehicle_release_keeps_textured_paint_and_articulation(key, meta
     "enemy_mutant_animal_20_bat_wing_dog",
     "enemy_raider_01_sawblade_marauder",
     "enemy_mutant_13_scrap_shield",
+    "vehicle_aerial_military_05_attack_hover_drone",
 ])
-def test_biological_albedo_grade_preserves_mesh_and_motion(key):
+def test_tactical_albedo_grade_preserves_mesh_and_motion(key):
     from copy import deepcopy
     from finish_biological_albedo import grade_albedo
     from glb_document import Glb
@@ -348,7 +349,7 @@ def test_biological_albedo_grade_preserves_mesh_and_motion(key):
     binary = bytes(model.bin)
     grade_albedo(model, key)
     for section in ("nodes", "meshes", "skins", "animations", "accessors", "materials"):
-        assert model.doc[section] == original[section]
+        assert model.doc.get(section) == original.get(section)
     assert model.bin[:len(binary)] == binary
     assert model.doc["images"] != original["images"]
 

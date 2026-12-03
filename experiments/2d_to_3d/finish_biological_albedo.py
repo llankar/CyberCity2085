@@ -1,4 +1,4 @@
-"""Lift dark albedo details on selected biological enemies at tactical scale."""
+"""Lift dark albedo details on selected units at tactical scale."""
 from io import BytesIO
 
 from PIL import Image
@@ -13,6 +13,7 @@ PROFILES = {
     "enemy_mutant_animal_20_bat_wing_dog": (.71, (1.11, 1.02, .94)),
     "enemy_raider_01_sawblade_marauder": (.72, (1.08, .99, .94)),
     "enemy_mutant_13_scrap_shield": (.82, (.94, 1.04, 1.14)),
+    "vehicle_aerial_military_05_attack_hover_drone": (.67, (.94, 1.04, 1.14)),
 }
 
 
