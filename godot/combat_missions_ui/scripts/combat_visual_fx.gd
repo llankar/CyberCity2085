@@ -212,6 +212,10 @@ func _draw() -> void:
 				draw_line(tail, tip, Color(col, .85), 2.0 * px, true)
 				draw_circle(tip, 2.8 * px, Color(.72, 1.0, .86, 1.0), true)
 			draw_arc(b,(5+32*t)*px,0,TAU,32,col,3*px,true)
+			var arm := 5.5 * px
+			var cross_color := Color(0.65, 1.0, 0.83, 1.0 - t)
+			draw_line(b - Vector2(arm, 0), b + Vector2(arm, 0), cross_color, 2.2 * px, true)
+			draw_line(b - Vector2(0, arm), b + Vector2(0, arm), cross_color, 2.2 * px, true)
 		else:
 			draw_arc(b,(5+32*t)*px,0,TAU,32,col,3*px,true)
 		if quality > 0 and kind not in BALLISTIC_KINDS and kind not in ["smoke", "throw", "salvo_rocket"]:

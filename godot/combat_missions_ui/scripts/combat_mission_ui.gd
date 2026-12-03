@@ -3977,16 +3977,19 @@ func _visual_player_effect(kind: String, target_index: int) -> void:
 	actor.play_action(kind, toward)
 	if kind != "cover" and target != null:
 		var destination: Vector2 = target.position
+		if kind == "heal":
+			destination = _treatment_anchor(target_index, destination)
 		var origin := destination
 		if kind == "heal" and target != actor and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
-			origin = actor.position
-			if _battlefield != null and _battlefield.has_method("actor_body_center"):
-				var source_center: Vector2 = _battlefield.actor_body_center("p%d" % active_player_index)
-				var target_center: Vector2 = _battlefield.actor_body_center("p%d" % target_index)
-				if source_center.is_finite() and target_center.is_finite():
-					origin = source_center
-					destination = target_center
+			origin = _treatment_anchor(active_player_index, actor.position)
 		_visual_fx.burst(kind, origin, destination)
+
+func _treatment_anchor(index: int, fallback: Vector2) -> Vector2:
+	if _battlefield != null and _battlefield.has_method("actor_body_center"):
+		var center: Vector2 = _battlefield.actor_body_center("p%d" % index)
+		if center.is_finite():
+			return center
+	return fallback
 
 func _toggle_visual_interface() -> void:
 	if not battle_started or battle_ended: return

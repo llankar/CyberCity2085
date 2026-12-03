@@ -24,6 +24,12 @@ class TestBanner extends RefCounted:
 	func show_banner(side: String, _turn: int) -> void:
 		phase = side
 
+class TestBattlefield extends RefCounted:
+	var centers := {"p0": Vector2(90, 92), "p1": Vector2(130, 132)}
+
+	func actor_body_center(key: String) -> Vector2:
+		return centers.get(key, Vector2.INF)
+
 func _initialize() -> void:
 	var mission = load("res://scripts/combat_mission_ui.gd").new()
 	var medic := TestToken.new()
@@ -50,6 +56,23 @@ func _initialize() -> void:
 	passed = passed and effects.bursts.back() == ["heal", medic.position, medic.position]
 	mission._visual_self_effect("cover")
 	passed = passed and medic.animation == "cover" and effects.bursts.size() == 2
+	var battlefield := TestBattlefield.new()
+	mission._battlefield = battlefield
+	mission._visual_player_effect("heal", 1)
+	passed = passed and effects.bursts.back() == ["heal", battlefield.centers.p0, battlefield.centers.p1]
+	battlefield.centers.erase("p0")
+	mission._visual_player_effect("heal", 1)
+	passed = passed and effects.bursts.back() == ["heal", medic.position, battlefield.centers.p1]
+	mission.handoff = {"accessibility": {"reduced_motion": true}}
+	mission._visual_player_effect("heal", 1)
+	passed = passed and effects.bursts.back() == ["heal", battlefield.centers.p1, battlefield.centers.p1]
+	mission.active_player_index = 1
+	mission._visual_self_effect("heal")
+	passed = passed and effects.bursts.back() == ["heal", battlefield.centers.p1, battlefield.centers.p1]
+	patient.animation = ""
+	mission.active_player_index = 0
+	mission.handoff.clear()
+	mission._battlefield = null
 	effects.bursts.clear()
 	mission.battle_ended = true # Skip HUD refresh in this isolated effect check.
 	mission.player_units.assign([
