@@ -1197,3 +1197,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Comparer Rifle Burst et First Aid jusqu’au débriefing dans Maintenance Depot avec des PV de déploiement.
 
 - [x] Livrer les textures de Longcoat Gunner et Drone Handler dans un portable autonome et rejouer les cas tactiques ciblés.
+
+- [x] Rattacher les 250 modèles individuels aux preuves visuelles et aux empreintes du portable 0dc962d5.
+- [ ] Examiner la lisibilité et la matière du rotor d’Attack Hover Drone en mouvement.

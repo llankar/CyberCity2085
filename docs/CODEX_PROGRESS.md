@@ -6815,3 +6815,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le registre matched-visual-evidence.json associe 122/122 cadrages de cartes et 27/27 cadrages d’agents aux empreintes GLB du portable. Ces cadrages documentent les vues rendues. La revue artistique exhaustive reste NOT VERIFIED.
 - Le Godot embarqué rejoue la marche des deux agents exacts, les trois phases denses de Factory Floor et les deux compositions de Maintenance Depot jusqu’à la victoire. Les deux compositions reproduisent leurs résultats précédents. Aucun test de campagne.
 - TODO : rattacher les preuves artistiques des 223 autres modèles aux empreintes du portable en privilégiant les familles à problèmes. Conserver distincts les contrôles d’import et les critères de finition artistique.
+
+### DONE — Index visuel des 250 modèles du portable 0dc962d5
+
+- 215 captures ou vues groupées historiques correspondent aux empreintes GLB du portable d’après le dossier d’actifs de leurs handoffs. Huit autres modèles ont été recapturés avec le Godot livré parce que ces handoffs pointaient vers des exports antérieurs. Les deux groupes passent avec leurs modèles exacts. La planche recaptured.jpg a été examinée dans E:/CyberCity2085-3d-lab/outputs/current-portable-actor-proof.
+- Avec les 27 cadrages d’agents déjà indexés, actor-visual-evidence.json associe 250/250 identifiants à une vue et à une empreinte sur le portable 0dc962d5. Les 215 preuves historiques identifient le modèle et son dossier d’actifs. Elles ne constituent pas une nouvelle exécution sur le portable actuel.
+- TODO : examiner le dessus gris uniforme du rotor d’Attack Hover Drone en mouvement, puis reprendre les surfaces et poses encore signalées. La finition artistique exhaustive reste NOT VERIFIED.
