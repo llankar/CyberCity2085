@@ -2815,3 +2815,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Ballast des six voies de Metro Interchange texturé à partir de la carte originale. Géométrie conservée et intégration portable vérifiée.
 
 - DONE — Le bord du sol ne coupe plus les silhouettes 3D élevées. Comparaison Freight Yard et contrôle du zoom sur quatre orientations.
+
+- DONE — Tests du VTOL en bord de carte et du coût de composition avec douze ennemis sur Convoy Crossing.

@@ -5,7 +5,8 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2, "Expected handoff path and evidence directory")
+	assert(args.size() == 2 or (args.size() == 3 and args[2] == "--boundary-aircraft"),
+		"Expected handoff path, evidence directory and optional boundary test")
 	var output := args[1]
 	root.size = Vector2i(1920,1080)
 	var combat = load("res://scenes/combat_mission_ui.tscn").instantiate()
@@ -78,6 +79,8 @@ func run() -> void:
 			RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME)
 	print("RENDER_MS ", (Time.get_ticks_usec() - started) / 120000.0)
 	print("MEAN_NATIVE_DRAW_CALLS ", draw_calls / 120.0)
+	if "--boundary-aircraft" in args:
+		await check_boundary_aircraft(combat, output)
 	for index in combat.player_units.size():
 		if combat.player_units[index].visual_asset == "robot_combat":
 			if not await check_robot_cutaway(combat, index, output):
@@ -87,6 +90,45 @@ func run() -> void:
 		write_cutaway_sweep(field, output)
 	print("NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS")
 	quit()
+
+
+func check_boundary_aircraft(combat, output: String) -> void:
+	var field = combat._battlefield
+	var index: int = combat.vehicle_units.find_custom(
+		func(vehicle: Dictionary) -> bool: return vehicle.vehicle_key == "vehicle_agent_vtol")
+	assert(index >= 0)
+	var key := "v%d" % index
+	var token = combat._unit_tokens[key]
+	var model: Node3D = field._actor_models[key].model
+	token.position = field.cell_to_world(Vector2i.ZERO)
+	combat._camera.position = token.position
+	combat._camera.force_update_scroll()
+	field.sync_environment_actors(combat._unit_tokens, "")
+	for player: AnimationPlayer in field._environment_view.find_children("*", "AnimationPlayer", true, false):
+		player.pause()
+	await RenderingServer.frame_post_draw
+	var rendered := root.get_texture().get_image()
+	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		mesh.layers = 0
+	await RenderingServer.frame_post_draw
+	var without_aircraft := root.get_texture().get_image()
+	var canvas_to_world: Transform2D = field.get_global_transform_with_canvas().affine_inverse()
+	var world_to_ground := Transform2D(field._u_axis, field._v_axis, field.iso_origin).affine_inverse()
+	var screen_to_ground := world_to_ground * canvas_to_world
+	var outside_pixels := 0
+	for y in range(root.size.y / 3, root.size.y * 2 / 3, 3):
+		for x in range(root.size.x / 3, root.size.x * 2 / 3, 3):
+			var grid_uv := screen_to_ground * Vector2(x, y)
+			if Rect2(Vector2.ZERO, Vector2.ONE).has_point(grid_uv):
+				continue
+			var pixel := rendered.get_pixel(x, y)
+			var background := without_aircraft.get_pixel(x, y)
+			if absf(pixel.r - background.r) + absf(pixel.g - background.g) + absf(pixel.b - background.b) > 0.18:
+				outside_pixels += 1
+	assert(outside_pixels > 30, "The arrival VTOL must render beyond the ground polygon")
+	assert(rendered.save_png(output.path_join("boundary-aircraft.png")) == OK)
+	print("NATIVE_BOUNDARY_AIRCRAFT_PASS samples=", outside_pixels)
+
 
 func check_native_picking(combat) -> void:
 	var field = combat._battlefield

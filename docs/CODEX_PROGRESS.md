@@ -5536,3 +5536,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Revue de Train Tunnel, Subway Platform et Freight Yard au zoom initial et maximal avec six modèles exacts. Les voies échantillonnées n’avaient pas le même défaut de ballast que Metro Interchange. À Freight Yard, une diagonale coupait le haut de Rook en bordure, ainsi qu’une partie du décor vertical. La coupe venait du polygone de composition, limité au plan projeté du sol.
 - visual_battlefield.gd compose maintenant le viewport 3D transparent entier. Le même repère orthographique aligne les cases et les clics. La comparaison Freight Yard montre la silhouette et le mur continuer au-dessus du bord du sol.
 - Godot 4.6.3, Compatibility, Full HD : sélection par profondeur et captures réussies sur Freight Yard et Subway Platform après modification. Le test du zoom passe sur les quatre rotations. Preuves : E:/CyberCity2085-3d-lab/outputs/transit-active-review. Suite : vérifier la composition sur une carte ouverte avec un VTOL près du bord et mesurer l’effet du rectangle plus grand sur la fluidité.
+
+### DONE — VTOL au bord du plateau et coût de la composition entière
+
+- Le scénario --boundary-aircraft place le VTOL d’arrivée exact au coin de Convoy Crossing. La comparaison d’images, animations en pause, détecte 824 échantillons de pixels attribuables à l’appareil au-delà du polygone du sol. La capture montre le fuselage et les rotors entiers.
+- Godot 4.6.3, Compatibility, Full HD : NATIVE_BOUNDARY_AIRCRAFT_PASS et deux NATIVE_ENEMY_PHASE_PROFILE_PASS à douze ennemis. P95 par phase de 16,99 à 18,58 ms avec la composition entière, dans la plage précédente de 16,94 à 19,06 ms. Le pic maximal des deux séries est 26,66 ms. Les PV suivent 1938, 1876 puis 1834.
+- Capture et journaux : E:/CyberCity2085-3d-lab/outputs/boundary-aircraft. Le profil de charge concerne une carte extérieure. Suite : comparer une escouade en mouvement et en combat dans un intérieur plus dense.
