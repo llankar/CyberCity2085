@@ -6032,3 +6032,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - combat_mission_ui.gd utilise le centre projeté des deux modèles pour l’impulsion de First Aid sur un allié. Le soin personnel et le mode de mouvement réduit gardent leur repère habituel.
 - Godot 4.6.3 sur Convoy Crossing : le scénario Full HD vérifie les deux extrémités, le coût de 1 PA, la récupération plafonnée et l’arrêt du saignement. Les vérifications Psi Focus du même scénario passent aussi. Le test headless confirme les effets First Aid, Psi Focus et Defend.
 - Fichiers : combat_mission_ui.gd et native_enemy_phase_pacing.gd. Preuves : E:/CyberCity2085-3d-lab/outputs/native-first-aid-body. Le soin est raccordé au corps, avec un repère de trousse à évaluer pour les modèles qui en disposent. Suite : examiner le départ du soin du drone dans une situation réelle.
+
+### DONE — Signal de verrouillage du Phantom
+
+- Le Phantom de campagne dispose d’EMP Pulse et de Sensor Lock. Son animation de traitement reste vérifiée isolément, sans commande de soin dans son équipement de campagne.
+- combat_visual_fx.gd différencie Sensor Lock par un balayage magenta et des angles de verrouillage sur la cible. EMP Pulse garde son anneau à l’impact. Le scénario de combat natif vérifie le départ au repère du drone et l’arrivée au centre de la cible pour les deux actions, le coût de 1 PA et l’affichage différé des dégâts.
+- Godot 4.6.3 sur Convoy Crossing : NATIVE_RECON_FEEDBACK_PASS. Le test d’équilibrage passe aussi. Fichiers : combat_visual_fx.gd et native_recon_feedback.gd. Captures et journal : E:/CyberCity2085-3d-lab/outputs/phantom-sensor-lock. Suite : comparer la lisibilité du châssis du drone sur un sol intérieur moins contrasté.

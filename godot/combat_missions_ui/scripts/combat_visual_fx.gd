@@ -77,7 +77,7 @@ func _draw() -> void:
 		elif kind == "precision": col = Color(1.0,0.87,0.62,1-t)
 		elif kind == "flame": col = Color(1.0,0.43,0.12,1-t)
 		elif kind == "toxin": col = Color(0.55,0.96,0.20,1-t)
-		if quality > 0 and kind not in ["smoke", "throw", "salvo_rocket", "toxin", "harpoon"]:
+		if quality > 0 and kind not in ["smoke", "throw", "salvo_rocket", "toxin", "harpoon", "sensor_lock"]:
 			_draw_flash(a,b,kind,age,t,col,px)
 		if kind == "smoke":
 			for i in range(5):
@@ -117,6 +117,10 @@ func _draw() -> void:
 					var trace_start := a.lerp(b, maxf(0.0, travel - 0.42))
 					draw_line(trace_start, tip, Color(0.10, 0.045, 0.015, col.a * 0.75), 4.5 * px, true)
 					draw_line(trace_start, tip, col, 2.0 * px, true)
+			elif kind == "sensor_lock":
+				if age < BALLISTIC_TRAVEL_TIME and not tip.is_equal_approx(a):
+					draw_dashed_line(a, tip, Color(col, .85), 1.8 * px, 5.0 * px, true, true)
+					draw_arc(tip, 4.0 * px, 0.0, TAU, 12, col, 1.5 * px, true)
 			elif age < BALLISTIC_TRAIL_TIME:
 				draw_line(tail,tip,Color(col,0.16),12*px,true)
 				draw_line(tail,tip,col,(4.0 if kind == "plasma" else 2.8)*px,true)
@@ -131,15 +135,20 @@ func _draw() -> void:
 				elif kind == "emp":
 					draw_arc(b, (6.0 + impact_age * 42.0) * px, 0, TAU, 20, col, 1.5 * px, true)
 				elif kind == "sensor_lock":
-					var radius := maxf(4.0, 10.0 - impact_age * 20.0) * px
-					draw_rect(Rect2(b - Vector2.ONE * radius, Vector2.ONE * radius * 2.0), col, false, 1.5 * px)
+					var radius := lerpf(18.0, 12.0, clampf(impact_age / .12, 0.0, 1.0)) * px
+					var lock_color := Color(col, 1.0 - smoothstep(.16, .40, impact_age))
+					for side: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
+						var corner := b + side * radius
+						draw_line(corner, corner - Vector2(side.x, 0.0) * radius * .55, lock_color, 2.0 * px, true)
+						draw_line(corner, corner - Vector2(0.0, side.y) * radius * .55, lock_color, 2.0 * px, true)
+					continue
 				var sparks := 9 if quality == 2 else 4
 				for index in range(sparks):
 					var angle := float(index)*2.39996
 					var direction := Vector2(cos(angle),sin(angle)*.65)
 					var tip_spark := b+(direction*impact_age*(70+index*9)+Vector2(0,impact_age*impact_age*70))*px
 					draw_line(tip_spark,tip_spark-direction*4*px,Color(col,(1-t)*.8),1.4*px,true)
-			if age < 0.14:
+			if age < 0.14 and kind not in ["sensor_lock", "harpoon"]:
 				var radius := (14.0 if kind == "plasma" else 11.0)*(1-age/0.14)*px
 				draw_circle(a,radius*1.8,Color(col,0.12))
 				draw_circle(a,radius,Color(col,0.7))

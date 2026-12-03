@@ -26,7 +26,7 @@ func check_pulse(catalogue: String, output: String, action: String) -> bool:
 		"accessibility": {"reduced_motion": false},
 		"map": {"path": "assets/maps/%s.png" % MAP, "environment": "wasteland",
 			"model_3d": catalogue.path_join("maps_3d/%s.glb" % MAP)},
-		"mission": {"title": "Servo Punch â€“ native combat", "starting_enemy_count": 1, "risk_level": 3},
+		"mission": {"title": "Phantom recon feedback", "starting_enemy_count": 1, "risk_level": 3},
 		"support_assets": [{"id": "phantom", "name": "Phantom", "asset_type": "support_robot", "hp": 40, "aim": 100, "action_points": 4, "visual_asset": "robot_support", "actions": ["Move", action]}],
 	}))
 	file.close()
@@ -52,6 +52,8 @@ func check_pulse(catalogue: String, output: String, action: String) -> bool:
 	scene._update_player_visibility()
 	scene._sync_display()
 	scene._frame_squad()
+	scene._camera.position = board.cell_to_world(origin).lerp(board.cell_to_world(cells[0]), 0.5)
+	scene._camera.zoom = Vector2.ONE * scene._close_zoom()
 	scene._camera.force_update_scroll()
 	board.sync_environment_actors(scene._unit_tokens, "p0")
 	var model: Node3D = board._actor_models.p0.model
@@ -74,13 +76,22 @@ func check_pulse(catalogue: String, output: String, action: String) -> bool:
 		return false
 	assert(attacker.ap == ap - 1 and enemy.hp < 100 and enemy.hp > 0)
 	var effect_kind := "emp" if action == "EMP Pulse" else "sensor_lock"
-	assert(scene._visual_fx.effects.any(func(effect: Dictionary): return effect.kind == effect_kind))
+	var effect_index: int = scene._visual_fx.effects.find_custom(func(effect: Dictionary): return effect.kind == effect_kind)
+	assert(effect_index >= 0)
+	var effect: Dictionary = scene._visual_fx.effects[effect_index]
+	var muzzle: Vector2 = board.weapon_muzzle_position("p0", scene._unit_tokens)
+	assert(muzzle.is_finite() and muzzle.is_equal_approx(effect.from))
+	assert(effect.to.is_equal_approx(board.actor_body_center("e0")))
 	var token = scene._unit_tokens.e0
 	assert(not is_instance_valid(token._feedback_label))
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
 		assert(root.get_texture().get_image().save_png(output.path_join(effect_kind + "-launch.png")) == OK)
-	await create_timer(0.28).timeout
+	await create_timer(0.11).timeout
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		assert(root.get_texture().get_image().save_png(output.path_join(effect_kind + "-flight.png")) == OK)
+	await create_timer(0.17).timeout
 	assert(is_instance_valid(token._feedback_label))
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
