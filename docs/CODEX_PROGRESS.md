@@ -6742,3 +6742,8 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Godot 4.6.3 a recapturé 15 intérieurs CyberCity et 21 intérieurs Wasteland en Full HD. Les deux lots sont sortis avec le code 0. Tous les GLB rendus correspondent à leur empreinte dans le portable b573d713. Quatre planches examinées sur E:/CyberCity2085-3d-lab/outputs/current-historical-inner-review.
 - Le registre externe couvre désormais les 122 identifiants avec un cadrage natif et une empreinte, dont 115 cadrages du portable et sept des exports promus. Les 36 captures incluent Emergency Medbay, déjà documenté séparément.
 - TODO : inspecter les murs clairs et couronnements de Ruined Clinic et Maintenance Depot sous plusieurs angles, puis reprendre la lisibilité des impacts et intégrer les exports promus au portable final.
+
+### DONE — Revue des murs Wasteland sur quatre angles
+
+- Le script de capture Godot accepte désormais --four-angles, utilise la rotation du jeu et vérifie le retour à l’angle initial. Les deux exécutions isolées sur Ruined Clinic 03 et Maintenance Depot 06 sortent avec le code 0. Huit PNG Full HD examinés sur deux planches, preuves dans E:/CyberCity2085-3d-lab/outputs/wasteland-wall-angles.
+- TODO : reprendre les grandes faces arrière grises et uniformes dont le contraste avec les murs habillés reste visible sur les deux cartes. Conserver les volumes de tactique et d’occultation, puis comparer les matériaux à angle égal sur les deux variantes de chaque carte.

@@ -1175,3 +1175,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Reproduire et indexer les 26 cadrages Full HD des rues historiques en Godot natif.
 - [x] Reprendre les cadrages des intérieurs historiques et Wasteland pour compléter les preuves de rendu natif.
 - [ ] Inspecter les murs et couronnements visibles de Ruined Clinic et Maintenance Depot sous plusieurs angles.
+
+- [x] Examiner Ruined Clinic 03 et Maintenance Depot 06 sous les quatre angles tactiques.
+- [ ] Habiller leurs faces arrière grises et comparer les variantes avant mise en package.

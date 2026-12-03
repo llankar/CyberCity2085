@@ -66,6 +66,9 @@ func run() -> void:
 	fingerprint_parts.append(str([gpu_benchmark, benchmark_frames, "--benchmark-active-effects" in args]))
 	fingerprint_parts.append(str([selected_size,capture_quality,"--entities" in args,art_review,candidate_ratio,scale_comparison,"--isometric" in args,tracked_move_actor,"--tracked-turn" in args,"--armor-pair" in args,portable_root,asset_root]))
 	var fingerprint:=str(fingerprint_parts).sha256_text()
+	var four_angles := "--four-angles" in args
+	if four_angles:
+		fingerprint = (fingerprint + ":four-angles").sha256_text()
 	var focus_art: Dictionary=preload("res://scripts/environment_catalog.gd").art_maps().duplicate(true)
 	if not reference_catalog.is_empty():
 		var reference: Variant=JSON.parse_string(FileAccess.get_file_as_string(reference_catalog))
@@ -252,6 +255,8 @@ func run() -> void:
 				scene._battlefield.queue_redraw()
 			if polish:
 				await capture_polish_target(output,"%s-%dx%d"%[name,dimensions.x,dimensions.y])
+			if four_angles:
+				await capture_map_angles(output, "%s-%dx%d" % [name, dimensions.x, dimensions.y])
 			if art_review:
 				await verify_interactions()
 			if "--entities" in args:
@@ -374,6 +379,24 @@ func benchmark_rendered_frames(frame_count: int, active_effects := false) -> Dic
 		"static_memory_bytes":OS.get_static_memory_usage(),
 		"peak_static_memory_bytes":OS.get_static_memory_peak_usage()
 	}
+func capture_map_angles(output: String, capture_name: String) -> void:
+	var initial: int = scene._battlefield.environment_quarter_turns
+	var rotate := InputEventKey.new()
+	rotate.keycode = KEY_E
+	rotate.pressed = true
+	for step in range(4):
+		var angle := posmod(initial + step, 4)
+		assert(scene._battlefield.environment_quarter_turns == angle)
+		scene._frame_squad()
+		scene._camera.force_update_scroll()
+		await process_frame
+		await RenderingServer.frame_post_draw
+		var path := output.path_join("%s-angle-%d.png" % [capture_name, angle])
+		assert(root.get_texture().get_image().save_png(path) == OK)
+		scene._gui_input(rotate)
+	assert(scene._battlefield.environment_quarter_turns == initial)
+
+
 func verify_tracked_move(visual_id: String, output: String, turn_camera: bool) -> bool:
 	var board = scene._battlefield
 	assert(board._actor_scenes.get("individual/" + visual_id) != null)
