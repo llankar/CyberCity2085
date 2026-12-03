@@ -1924,11 +1924,12 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 	var ekey := "e%d" % target_index
 	var akey := "p%d" % attacker_index
 	var feedback_delay := 0.0
+	var travel := 0.0
 	if _unit_tokens.has(akey) and _unit_tokens.has(ekey):
 		# Reaction fire resolves at the hostile's current tactical cell even
 		# while its token is still animating the preceding movement.
 		var aim_point: Vector2 = _battlefield.cell_to_world(tpos) if reaction else Vector2.INF
-		var travel := _visual_attack(akey, ekey, atype, action_name, aim_point)
+		travel = _visual_attack(akey, ekey, atype, action_name, aim_point)
 		if visual_mode and not reaction and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
 			feedback_delay = travel
 	# Fire and PSI casting sounds belong to the action, including misses.
@@ -1960,6 +1961,8 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 		var dying_token = _unit_tokens[ekey]
 		if is_instance_valid(dying_token):
 			dying_token.stop_at(_battlefield.cell_to_world(tpos))
+			if not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
+				feedback_delay = travel
 	var victory := _elimination_objective_met()
 	var lethal_hp_before := hp_before if lethal else 0
 	var deferred := _present_player_attack_result(ekey, damage, true, lethal, feedback_delay, lethal_hp_before)

@@ -225,8 +225,11 @@ func run() -> void:
 	assert(moving_target.is_moving())
 	seed(1)
 	live._attack_enemy(0, "Rifle Burst", 0)
-	assert(live.enemy_units[0].hp == 0 and moving_target._death)
+	assert(live.enemy_units[0].hp == 0 and not moving_target._death)
+	assert(moving_target.displayed_hp() == 1, "The stopped target retains its displayed health until impact")
 	assert(not moving_target.is_moving() and moving_target.position.is_equal_approx(reaction_position))
+	await create_timer(0.30).timeout
+	assert(moving_target._death and moving_target.displayed_hp() == 0)
 	DirAccess.remove_absolute(live.handoff_path)
 	live.queue_free();await process_frame
 	print("WEAPON_BALANCE_CHECKS_PASSED")

@@ -5452,3 +5452,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le combat Godot supprime les trajectoires animées des tirs en mouvements réduits. Le retour de touche ou de raté est immédiat. En mode normal, Rifle Burst conserve ses trois traînées.
 - Godot 4.6.3, test weapon_balance_regression.gd : WEAPON_BALANCE_CHECKS_PASSED. Le scénario vérifie trois traînées en mode normal, aucune en mouvements réduits, un seul son de raté et un coût identique. Journal : E:/CyberCity2085-3d-lab/outputs/reduced-motion-rifle/weapon-balance.log.
 - Suite : vérifier la lisibilité et la synchronisation des tirs de réaction avec les déplacements natifs.
+
+### DONE — Impact létal du tir de réaction
+
+- Un ennemi intercepté s’arrête immédiatement sur la case du tir de réaction. En mouvement normal, sa mort et la perte des derniers PV affichés attendent l’impact de la rafale. Les PV tactiques sont résolus immédiatement.
+- Godot 4.6.3 : WEAPON_BALANCE_CHECKS_PASSED. Le scénario vérifie la position d’arrêt, le dernier PV avant impact et la mort après impact. Journal : E:/CyberCity2085-3d-lab/outputs/overwatch-lethal/weapon-balance.log.
+- Suite : vérifier en combat natif les réactions du joueur et des Raiders sur une route à plusieurs cases avec plusieurs observateurs.

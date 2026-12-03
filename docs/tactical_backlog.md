@@ -2786,3 +2786,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Missile Salvo part du lanceur animé du Combat Robot, avec un flash au départ. Vérifié sur Convoy Crossing.
 
 - DONE — Tirs sans trajectoire animée en mouvements réduits. Rafale normale et coût en PA couverts par la régression Godot.
+
+- DONE — Mort des ennemis interceptés synchronisée avec la rafale de réaction. Arrêt et PV affichés couverts par la régression Godot.
