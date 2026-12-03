@@ -1370,3 +1370,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Donner aux snipers Corp 37 et Corp Samurai des profils distincts des élites. Comparatifs Godot, deux tests de géométrie et trois phases ennemies vérifiés.
 
 - [x] Différencier Aegis de l’armure lourde Corp 37 et vérifier son bouclier, son tir et son déplacement. Les cinq partages relevés par l’audit d’identité géométrique sont traités.
+
+- [x] Actualiser les preuves des cinq silhouettes promues et contrôler le chargement complet de la sélection portable actuelle.
