@@ -5773,3 +5773,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - combat_visual_fx.gd ajoute un contour sombre au flash organique. unit_visual.gd utilise le centre projeté du modèle quand le ciblage natif le fournit.
 - Server Room, Godot Compatibility Full HD : les trois tirs à 11 dégâts déclenchent Hit puis Idle. La comparaison inspectée montre un anneau plus distinct sur le Long Claw. Le mouvement de sa silhouette reste modeste. Weapon Balance passe en headless.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/native-hit-silhouettes/server/contrast. Suite : comparer les animations de certains ennemis peu lisibles et mesurer le contraste sur les décors extérieurs.
+
+### IN_PROGRESS — Recul du Long Claw
+
+- Le clip actuel dure 0,433 s et le haut du torse atteint son recul maximal vers 0,25 s. refine_long_claw_hit.py produit une variante avec pic à 0,15 s et 25 % d’amplitude supplémentaire sur les trois articulations du dos. Le fichier candidat reste sur E:.
+- native_enemy_hit_batch.gd permet de tester un répertoire candidat. Dans Server Room, les trois tirs à 11 dégâts passent, dont le Long Claw avec le clip candidat. La capture avant/après montre une ouverture légèrement plus nette du haut du corps. Le gain à l’échelle réelle reste faible sur ces images fixes.
+- Preuves : E:/CyberCity2085-3d-lab/outputs/long-claw-recoil. Aucun changement de modèle actif. Suite : comparer le mouvement complet en vidéo à cadence identique avant décision d’intégration.

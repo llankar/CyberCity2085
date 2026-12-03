@@ -20,6 +20,10 @@ func run() -> void:
 	await create_timer(0.25).timeout
 	var board = combat._battlefield
 	assert(board.has_environment_model())
+	var actor_root := OS.get_environment("CYBERCITY_TEST_ACTOR_ROOT")
+	if not actor_root.is_empty():
+		board._actor_root = actor_root
+		board._actor_scenes.clear()
 	var shooter: Dictionary = combat.player_units[1]
 	var origin: Vector2i = shooter.position
 	var target_cell := Vector2i(-1, -1)
