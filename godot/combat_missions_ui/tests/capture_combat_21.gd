@@ -292,12 +292,14 @@ func run() -> void:
 				var enemy: Dictionary = scene.enemy_units[index]
 				var key := "e%d" % index
 				var token = scene._unit_tokens.get(key)
+				var actor: Node3D = scene._battlefield._actor_models.get(key, {}).get("model")
 				enemies.append({
 					"theme": enemy.get("enemy_theme", ""),
 					"subtype": enemy.get("enemy_subtype", ""),
 					"visual_asset": enemy.get("visual_asset", ""),
 					"token_visual": token.visual_key if is_instance_valid(token) else "",
-					"native_model": scene._battlefield._actor_models.has(key),
+					"native_model": is_instance_valid(actor),
+					"model_key": str(actor.get_meta("catalogue_model_key", "")) if is_instance_valid(actor) else "",
 				})
 			catalogue_report[-1].merge({"mission": payload.mission.id, "mission_theme": payload.mission.enemy_theme, "enemies": enemies})
 		catalogue_report[-1]["native_render"] = scene._battlefield.has_environment_model()

@@ -761,15 +761,27 @@ func _update_environment_cutaway(target: Vector3, span := 0.0, nearby_allies: Ar
 
 func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 	var scene: PackedScene
+	var model_key := "individual/" + visual_key
 	if visual_key.is_valid_identifier():
-		scene = _load_actor_scene("individual/" + visual_key)
+		scene = _load_actor_scene(model_key)
+	if scene == null:
+		var chassis := visual_key.get_slice("_", visual_key.get_slice_count("_") - 1)
+		var family := visual_key.trim_suffix("_" + chassis)
+		if family in ["enemy_corp_37_robot", "enemy_corp_samurai_robot",
+				"enemy_corp_37_power_armor", "enemy_corp_samurai_power_armor"]:
+			var counterpart: String = {"sniper": "elite", "psi": "commander"}.get(chassis, "")
+			if not counterpart.is_empty():
+				model_key = "individual/" + family + "_" + counterpart
+				scene = _load_actor_scene(model_key)
 	var exact_aerial := scene != null and visual_key.begins_with("vehicle_aerial_")
 	var is_wreck := visual_key.begins_with("vehicle_aerial_") and visual_key.ends_with("_crashed")
 	if scene == null and not kind.is_empty() and not is_wreck:
+		model_key = kind
 		scene = _load_actor_scene(kind)
 	if scene == null:
 		return null
 	var actor := Node3D.new()
+	actor.set_meta("catalogue_model_key", model_key)
 	var body := scene.instantiate() as Node3D
 	_environment_view.add_child(actor)
 	actor.add_child(body)
