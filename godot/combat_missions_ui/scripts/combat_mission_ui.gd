@@ -3785,11 +3785,16 @@ func _activate_player_from_portrait(index: int) -> void:
 	_sync_display()
 
 func _pick_map_unit(screen_point: Vector2) -> Node2D:
+	if visual_mode:
+		var native_pick: Node2D = _battlefield.pick_native_combatant(screen_point)
+		if native_pick != null:
+			return native_pick
 	var nearest: Node2D = null
 	var nearest_distance := INF
 	for key: String in _unit_tokens:
 		var token = _unit_tokens[key]
 		if not is_instance_valid(token) or not token.has_method("hit_test_screen"): continue
+		if not token.is_visible_in_tree() or not token.model_body_visible: continue
 		if not token.hit_test_screen(screen_point): continue
 		var center: Vector2 = token.get_global_transform_with_canvas()*Vector2(0,-token._sh*0.5)
 		var distance := center.distance_squared_to(screen_point)

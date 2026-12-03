@@ -415,6 +415,37 @@ func _environment_point_to_world(point: Vector3) -> Vector2:
 	return uv_to_world(projection.affine_inverse() * pixel)
 
 
+func pick_native_combatant(screen_point: Vector2) -> Node2D:
+	if not has_environment_model():
+		return null
+	var world := get_global_transform_with_canvas().affine_inverse() * screen_point
+	var uv := Transform2D(_u_axis, _v_axis, iso_origin).affine_inverse() * world
+	var projection := Transform2D(_environment_uvs[1] - _environment_uvs[0],
+		_environment_uvs[3] - _environment_uvs[0], _environment_uvs[0])
+	var pixel := (projection * uv) * Vector2(_environment_view.size)
+	var camera := _environment_view.get_camera_3d()
+	var start := camera.project_ray_origin(pixel)
+	var end := start + camera.project_ray_normal(pixel) * camera.far
+	var selected: Node2D
+	var distance := INF
+	for entry: Dictionary in _actor_models.values():
+		var token = entry.token
+		var actor: Node3D = entry.model
+		if not is_instance_valid(token) or not is_instance_valid(actor):
+			continue
+		if not token.is_visible_in_tree() or not actor.visible or token.unit_id >= 1000 \
+				or int(token.unit_data.get("hp", 0)) <= 0:
+			continue
+		var bounds: AABB = actor.get_meta("actor_bounds", AABB())
+		var hit: Variant = bounds.intersects_segment(actor.to_local(start), actor.to_local(end))
+		if hit != null:
+			var depth := start.distance_squared_to(actor.to_global(hit))
+			if depth < distance:
+				distance = depth
+				selected = token
+	return selected
+
+
 func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
 	_sync_environment_actors(tokens, active_key)
 
@@ -711,17 +742,17 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		player.animation_finished.connect(_on_actor_clip_finished.bind(actor))
 		_update_actor_clip(actor, "idle")
 	var health_height := 0.0
-	var vehicle_bounds := AABB()
+	var actor_bounds := AABB()
 	var project_vehicle_bounds := model_scale > 1.0
 	for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
 		if mesh.is_visible_in_tree() and mesh.mesh != null:
 			var bounds := (actor.global_transform.affine_inverse() * mesh.global_transform) * mesh.get_aabb()
 			health_height = maxf(health_height, bounds.end.y)
-			if project_vehicle_bounds:
-				vehicle_bounds = vehicle_bounds.merge(bounds)
+			actor_bounds = actor_bounds.merge(bounds) if actor_bounds.has_volume() else bounds
 	actor.set_meta("health_height", health_height)
+	actor.set_meta("actor_bounds", actor_bounds)
 	if project_vehicle_bounds:
-		actor.set_meta("vehicle_bounds", vehicle_bounds)
+		actor.set_meta("vehicle_bounds", actor_bounds.merge(AABB()))
 	return actor
 
 

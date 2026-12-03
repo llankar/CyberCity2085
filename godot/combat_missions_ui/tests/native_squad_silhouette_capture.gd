@@ -54,6 +54,8 @@ func run() -> void:
 		var arrival: Node3D = field._actor_models.get(key, {}).get("model")
 		assert(is_instance_valid(arrival) and not combat._unit_tokens[key].model_body_visible)
 		assert(arrival.get_meta("animation_player").current_animation == "Rotor_Spin")
+	if combat.player_units.size() >= 2:
+		check_native_picking(combat)
 	await RenderingServer.frame_post_draw
 	assert(root.get_texture().get_image().save_png(output.path_join("deployment.png")) == OK)
 	var center := Vector2.ZERO
@@ -85,6 +87,35 @@ func run() -> void:
 		write_cutaway_sweep(field, output)
 	print("NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS")
 	quit()
+
+func check_native_picking(combat) -> void:
+	var field = combat._battlefield
+	var camera: Camera3D = field._environment_view.get_camera_3d()
+	var back: Node3D = field._actor_models.p0.model
+	var front: Node3D = field._actor_models.p1.model
+	var front_position := front.position
+	var hidden: Array[Node3D] = []
+	for entry: Dictionary in field._actor_models.values():
+		var model: Node3D = entry.model
+		if model != back and model != front and model.visible:
+			hidden.append(model)
+			model.hide()
+	var back_bounds: AABB = back.get_meta("actor_bounds")
+	var front_bounds: AABB = front.get_meta("actor_bounds")
+	var point := back.to_global(back_bounds.get_center())
+	var ray := camera.project_ray_normal(camera.unproject_position(point))
+	front.global_position += point - ray * 3.0 - front.to_global(front_bounds.get_center())
+	var world: Vector2 = field._environment_point_to_world(point)
+	var screen: Vector2 = field.get_global_transform_with_canvas() * world
+	assert(combat._pick_map_unit(screen) == field._actor_models.p1.token)
+	field._actor_models.p1.token.hide()
+	assert(combat._pick_map_unit(screen) == field._actor_models.p0.token)
+	field._actor_models.p1.token.show()
+	front.position = front_position
+	for model in hidden:
+		model.show()
+	print("NATIVE_DEPTH_PICK_PASS")
+
 
 func check_robot_cutaway(combat, index: int, output: String) -> bool:
 	var field = combat._battlefield

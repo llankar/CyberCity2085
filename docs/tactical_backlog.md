@@ -2772,3 +2772,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Sons d’impact organique et métallique raccordés aux réactions des cibles. Délais et mouvement réduit vérifiés.
 
 - DONE — Impacts métalliques et organiques distincts dans Godot, calés sur Hit. Captures vérifiées sur Convoy Crossing et Server Room.
+
+- DONE — Sélection 3D par profondeur sur les unités superposées, exclusion des pions cachés vérifiée.

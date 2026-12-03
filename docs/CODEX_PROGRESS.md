@@ -5410,3 +5410,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Les cibles métalliques émettent un bref bouquet d’étincelles, les autres une onde compacte. Le centre de l’effet est dérivé de la hauteur du modèle natif. L’effet démarre avec la réaction Hit et les sons partagent la même classification de la cible.
 - Godot 4.6.3, 1080p : NATIVE_ROBOT_WEAPONS_PASS sur Convoy Crossing et DENSE_PHASE_PASS sur Server Room, avec effet organique pendant Hit de Rook. La réaction apparaît à environ 234 ms dans le scénario de tir. Combat Feedback passe en mode headless.
 - Captures relues dans E:/CyberCity2085-3d-lab/outputs/material-impact-visual. L’effet reste visible dans les deux scènes, mais la silhouette de la cible est partiellement masquée quand les grands robots se superposent. Suite : travailler la lecture des cibles dans les groupes serrés.
+
+### DONE — Sélection des unités 3D qui se superposent
+
+- Sur le plateau natif, le clic intersecte les volumes des modèles depuis la caméra 3D. Si deux volumes se superposent, le premier le long du rayon est sélectionné. Les pions cachés, éliminés et décoratifs sont exclus.
+- Godot 4.6.3, Factory Floor en 1080p : NATIVE_DEPTH_PICK_PASS avec deux modèles exacts alignés dans le scénario contrôlé. Masquer le pion au premier plan rend le pion arrière sélectionnable. La rotation, la découpe et le mouvement du robot passent également. Fog of War passe.
+- Preuve : E:/CyberCity2085-3d-lab/outputs/native-depth-picking. La sélection suit les boîtes englobantes des modèles, avec une tolérance inhérente à la forme de ces volumes. Suite : comparer dans d’autres scènes les clics près des extrémités des grands modèles.
