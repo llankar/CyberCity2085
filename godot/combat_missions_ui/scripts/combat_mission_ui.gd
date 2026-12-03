@@ -399,9 +399,10 @@ func _connect_signals() -> void:
 
 # ─── Display sync ─────────────────────────────────────────────────────────────
 
-func _sync_display() -> void:
+func _sync_display(refresh_visibility: bool = true) -> void:
 	if battle_ended: return
-	_update_player_visibility()
+	if refresh_visibility:
+		_update_player_visibility()
 	if visual_mode:
 		_battlefield.toxin_markers.clear()
 		for index in range(enemy_units.size()):
@@ -2068,7 +2069,8 @@ func _end_player_turn() -> void:
 	_banner.show_banner("enemy", turn_number)
 	CombatSignals.turn_changed.emit("enemy", turn_number)
 	CombatSignals.audio_event.emit("turn_enemy")
-	_sync_display()
+	# Changing phase and clearing suppression do not move units or alter vision.
+	_sync_display(false)
 
 func _resolve_enemy_turn() -> void:
 	if turn_side != "enemy" or _enemy_handoff_pending: return

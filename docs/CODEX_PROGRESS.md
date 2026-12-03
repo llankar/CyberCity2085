@@ -5511,3 +5511,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Le scénario natif ajoute Rook, Longshot, Oracle et Null avec leurs identifiants de production et le drone médical. Trois ennemis mixtes, trois tours par carte. Les deux modes vérifient le chargement exact des cinq alliés, une variation de PV à chaque tour et la concordance des PV tactiques et affichés après chaque phase.
 - Godot 4.6.3, Compatibility, RTX 5070 Ti, 1080p : NATIVE_ENEMY_PHASE_PACING_PASS sur Convoy Crossing et Factory Floor. P95 par phase de 15,90 à 18,14 ms en extérieur, de 17,27 à 17,48 ms en usine. Des pics de 44,90 et 51,31 ms restent observés. Mesure des intervalles de trame dans ce scénario isolé.
 - Journaux et captures : E:/CyberCity2085-3d-lab/outputs/full-squad-performance. Suite : comparer le coût par phase avec davantage d’ennemis visibles, puis isoler les pics d’usine par classe de charge.
+
+### DONE — Recalcul de visibilité évité en début de tour adverse
+
+- Le profil natif sépare désormais l’entrée en phase, la résolution et les animations. Sur Factory Floor avec cinq alliés et trois ennemis, le plus gros pic des trois tours coïncidait avec la première trame après End Turn.
+- L’entrée en phase adverse réutilise la visibilité courante puisque les unités et les obstacles restent en place à ce moment. Godot 4.6.3, Compatibility, 1080p : trois tours réussis sur Factory Floor et Convoy Crossing, avec visibilité identique au changement de phase. La régression ciblée du brouillard passe aussi.
+- Factory Floor : coût CPU du changement de phase de 13,73–15,37 ms avant à 3,65–3,86 ms après. Première trame de 43,11–52,53 ms avant à 24,76–40,41 ms après. Des pics de plus de 33 ms restent pendant les actions. Journaux : E:/CyberCity2085-3d-lab/outputs/full-squad-phase-peaks. Suite : mesurer le coût des animations avec un groupe adverse plus dense.

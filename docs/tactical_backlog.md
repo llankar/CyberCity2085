@@ -2807,3 +2807,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Le verrouillage de précision annonce visuellement le tireur et la case à quitter. Vérifié avec la menace toxique simultanée.
 
 - DONE — Trois tours mesurés en 3D avec cinq alliés exacts et trois ennemis sur Convoy Crossing et Factory Floor. Pics de trame encore ouverts.
+
+- DONE — End Turn réutilise la visibilité existante avant les déplacements ennemis. Gain CPU mesuré sur Factory Floor, pics d’animation encore ouverts.

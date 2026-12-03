@@ -119,6 +119,10 @@ func run() -> void:
 		var start := Time.get_ticks_usec()
 		var last := start
 		var dispatch := 0
+		var intro_peak_ms := 0.0
+		var first_frame_ms := 0.0
+		var dispatch_frame_ms := 0.0
+		var action_peak_ms := 0.0
 		var observed_pending_hp := false
 		var native_draw_calls := 0
 		var native_primitives := 0
@@ -126,12 +130,18 @@ func run() -> void:
 		var robot_effects := {}
 		var turn: int = scene.turn_number
 		var phase_hp: Array = scene.player_units.map(func(unit: Dictionary): return unit.hp)
+		var phase_visibility: Dictionary = scene._player_visible_cells.duplicate()
 		scene._end_player_turn()
+		var end_turn_cpu_ms := (Time.get_ticks_usec() - start) / 1000.0
+		assert(scene._player_visible_cells == phase_visibility)
 		assert(is_equal_approx(scene.enemy_turn_timer, 0.45))
 		while scene.turn_number == turn and Time.get_ticks_usec() - start < 5000000:
 			await RenderingServer.frame_post_draw
 			var now := Time.get_ticks_usec()
-			frames.append((now - last) / 1000.0)
+			var interval_ms := (now - last) / 1000.0
+			if frames.is_empty():
+				first_frame_ms = interval_ms
+			frames.append(interval_ms)
 			last = now
 			native_draw_calls += RenderingServer.viewport_get_render_info(native_viewport_rid,
 				RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME)
@@ -139,8 +149,13 @@ func run() -> void:
 				RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, RenderingServer.VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME)
 			shadow_draw_calls += RenderingServer.viewport_get_render_info(native_viewport_rid,
 				RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME)
-			if dispatch == 0 and scene.enemy_turn_timer <= 0.0:
+			if dispatch > 0:
+				action_peak_ms = maxf(action_peak_ms, interval_ms)
+			elif scene.enemy_turn_timer <= 0.0:
 				dispatch = now
+				dispatch_frame_ms = interval_ms
+			else:
+				intro_peak_ms = maxf(intro_peak_ms, interval_ms)
 			if robot_weapons:
 				for effect: Dictionary in scene._visual_fx.effects:
 					if effect.kind == "impact_metal" and ("hit_metal" not in audio_events or effect.age < 0.04):
@@ -182,6 +197,8 @@ func run() -> void:
 			" mean_visible_draw_calls=", float(native_draw_calls) / frames.size(),
 			" mean_visible_primitives=", float(native_primitives) / frames.size(),
 			" mean_shadow_draw_calls=", float(shadow_draw_calls) / frames.size())
+		print("PHASE_FRAME_PEAKS end_turn_cpu_ms=", end_turn_cpu_ms, " first_frame_ms=", first_frame_ms,
+			" intro_ms=", intro_peak_ms, " dispatch_ms=", dispatch_frame_ms, " actions_ms=", action_peak_ms)
 	if robot_weapons:
 		scene.get_node("/root/CombatSignals").audio_event.disconnect(audio_listener)
 		print("NATIVE_ROBOT_WEAPONS_PASS")
