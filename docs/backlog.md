@@ -1109,3 +1109,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Novatek : six profils de maille séparés de leurs donneurs, comparés et joués sur Convoy Crossing.
 
 - [x] Quatre robots corporatistes spécialistes différenciés des méchas donneurs. Audit de 250 géométries distinctes sur le catalogue actif.
+
+- [x] Candidat Windows portable de décembre : contenu 3D actuel vérifié par SHA-256, chargements natifs et scénarios isolés avec le Godot embarqué.
