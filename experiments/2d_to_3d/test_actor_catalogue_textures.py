@@ -327,6 +327,8 @@ def test_armored_vehicle_release_keeps_textured_paint_and_articulation(key, meta
 @pytest.mark.parametrize("key", [
     "enemy_mutant_04_four_arm_brawler",
     "enemy_starver_20_long_claw",
+    "enemy_starver_14_tech_worker",
+    "enemy_starver_19_corpse_soldier",
     "enemy_mutant_animal_05_six_leg_wolf",
     "enemy_mutant_animal_20_bat_wing_dog",
 ])

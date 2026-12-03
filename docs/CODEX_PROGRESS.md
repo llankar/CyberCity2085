@@ -6610,3 +6610,10 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Six Leg Wolf et Bat Wing Dog se déplacent et jouent la mêlée pendant deux tours ennemis isolés sur Convoy Crossing. Les identifiants GLB exacts et le passage au tour suivant sont vérifiés dans le dépôt et dans le Godot embarqué. Aucun PV perdu par le premier allié dans ces deux tirages. Long Claw passe en régression dans le dépôt.
 - Portable E:/CyberCity2085-builds/cybercity-build-c3e119134527422e90c7d8fae0396007/dist/CyberCity2085. Smoke avec profil et PATH isolés réussi. Parmi les 346 GLB, seules les deux textures approuvées diffèrent du candidat précédent.
 - Preuves : E:/CyberCity2085-3d-lab/outputs/animal-family-tactical-review, animal-actions.png et dossiers packaged-. TODO : revue par identifiant des familles d’unités restantes.
+
+
+### DONE — Revue des 24 Starvers et contraste de deux silhouettes
+
+- Six scènes Full HD sur Convoy Crossing montrent les 24 identifiants Starver exacts au zoom tactique. La planche et la liste par identifiant se trouvent dans E:/CyberCity2085-3d-lab/outputs/starver-tactical-review. Les figurants utilisent des positions alliées pendant cette revue.
+- Le Tech Worker reçoit un éclaircissement gris froid et le Corpse Soldier un contraste plus marqué qui garde son uniforme olive. Les vues avant et après sur Convoy Crossing et Server Room passent. Les maillages, les UV, le rig et les clips sont conservés.
+- Deux exports promus. Les 99 tests Python du catalogue passent. Le test Godot de génération Starver se termine sans erreur. Preuves : starver-review.png et contrast-comparison.png. TODO : vérifier les deux Starvers en déplacement, puis poursuivre les familles Raider et Mutant humanoïde avant un nouveau lot portable.
