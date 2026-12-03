@@ -2859,3 +2859,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-ENEMY-CLIP-DISPATCH — 142 identifiants ennemis vérifiés par le lecteur natif pour cinq actions de rôle chacun.
 - [x] GODOT-LONG-CLAW-CONTACT — Effet, réaction et PV visuels synchronisés à la pose de contact du Long Claw.
 - [x] GODOT-BOAR-MELEE-CONTACT — Contact du Sewer Boar et défaite après le contact létal du Long Claw vérifiés dans Godot.
+- [x] GODOT-ORDERED-NATIVE-MELEE — PV, contact et défaite présentés dans le même ordre pour deux frappes successives.

@@ -135,6 +135,7 @@ var enemy_turn_timer  : float = 0.0
 var _enemy_handoff_pending := false
 var _enemy_feedback_until := 0.0
 var _enemy_ranged_presentations := 0
+var _enemy_melee_queues: Dictionary = {}
 const ENEMY_SHOT_SPACING := 0.13
 const ENEMY_MAX_SHOT_DELAY := 0.52
 const ENEMY_FEEDBACK_BEAT := 0.18
@@ -2144,7 +2145,7 @@ func _resolve_enemy_turn() -> void:
 
 
 func _try_finish_enemy_turn() -> void:
-	if elapsed_time < _enemy_feedback_until:
+	if elapsed_time < _enemy_feedback_until or not _enemy_melee_queues.is_empty():
 		return
 	for key in _unit_tokens:
 		if not str(key).begins_with("e"):
@@ -2775,6 +2776,8 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 						if visual_mode:
 							recipient.show()
 				CombatSignals.audio_event.emit(target_impact_audio if hit else "miss")
+				if native_melee:
+					_finish_enemy_melee_presentation(pkey)
 				if aim_point != Vector2.INF and lethal and pending_damage > 0 \
 						and turn_side == "ended" and _player_alive_count() == 0:
 					create_tween().tween_callback(_end_combat.bind("defeat")).set_delay(FINAL_IMPACT_BEAT)
@@ -2801,13 +2804,22 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 					create_tween().tween_callback(present.bind(source_visible, animate_feedback)).set_delay(delay)
 					return
 			present.call(source_visible, animate_feedback)
-		if is_instance_valid(token) and token.has_method("after_move"):
-			if pending_damage > 0:
-				token.after_move(after_move, release_health)
+		var start_presentation := func():
+			var cancel := func():
+				release_health.call()
+				if native_melee:
+					_finish_enemy_melee_presentation(pkey)
+			if is_instance_valid(token) and token.has_method("after_move"):
+				if native_melee or pending_damage > 0:
+					token.after_move(after_move, cancel)
+				else:
+					token.after_move(after_move)
 			else:
-				token.after_move(after_move)
+				after_move.call()
+		if native_melee:
+			_queue_enemy_melee_presentation(pkey, start_presentation)
 		else:
-			after_move.call()
+			start_presentation.call()
 
 	if randf() * 100.0 >= chance:
 		_log_event("%s misses %s." % [str(enemy.get("name","?")), str(target.get("name","?"))])
@@ -2846,6 +2858,21 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 	CombatSignals.unit_attacked.emit(enemy_index, true, target_index, false, damage, true)
 	if lethal:
 		CombatSignals.unit_died.emit(target_index, false)
+
+func _queue_enemy_melee_presentation(target_key: String, start: Callable) -> void:
+	if _enemy_melee_queues.has(target_key):
+		_enemy_melee_queues[target_key].append(start)
+		return
+	_enemy_melee_queues[target_key] = []
+	start.call()
+
+func _finish_enemy_melee_presentation(target_key: String) -> void:
+	var queued: Array = _enemy_melee_queues[target_key]
+	if queued.is_empty():
+		_enemy_melee_queues.erase(target_key)
+		return
+	var next: Callable = queued.pop_front()
+	next.call_deferred()
 
 func _present_at_melee_contact(key: String, contact: float, impact: Callable) -> void:
 	var player: AnimationPlayer = _battlefield.actor_animation_player(key)
