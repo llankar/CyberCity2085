@@ -250,6 +250,9 @@ func run() -> void:
 					robot_effects["psi"] = true
 					assert(root.get_texture().get_image().save_png(output.path_join("psi-casts.png")) == OK)
 			if recipient.pending_impact_damage > 0:
+				if corporate_psi:
+					assert(scene._visual_fx.effects.any(func(effect: Dictionary):
+						return effect.kind == "psi_strike" and effect.to.is_equal_approx(board.actor_body_center("p0"))))
 				var tactical_hp := int(scene.player_units[0].hp)
 				var displayed_hp: int = scene._hud._displayed_player_hp(0)
 				assert(displayed_hp == tactical_hp + recipient.pending_impact_damage)
@@ -258,7 +261,7 @@ func run() -> void:
 		assert(dispatch > start and scene.turn_number == turn + 1)
 		if not full_squad:
 			assert(scene.player_units[0].hp < 200)
-			assert(observed_pending_hp == (not reduced_motion and not corporate_psi))
+			assert(observed_pending_hp == (not reduced_motion))
 		for index in scene.player_units.size():
 			var token = scene._unit_tokens["p%d" % index]
 			assert(token.pending_impact_damage == 0)

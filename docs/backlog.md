@@ -1065,3 +1065,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] TACTICAL-FINAL-PLAYER-SHOT Show the final ballistic impact and native death before victory while preserving immediate rules and blocking transition snapshots.
 
 - DONE — Appuis sous les tabliers Skybridge et Rooftop Access intégrés au catalogue 3D. TODO — revoir les autres familles au zoom tactique et intégrer les exports au package final.
+
+- [x] TACTICAL-ENEMY-PSI-IMPACT Synchroniser l’onde PSI ennemie et les PV affichés sur le point d’impact du modèle.

@@ -2775,7 +2775,7 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 			and not bool(handoff.get("accessibility", {}).get("reduced_motion", false))
 		var native_melee: bool = melee and can_animate and not token.model_body_visible \
 			and VisualFX.ENEMY_MELEE_CONTACT_TIMES.has(visual_asset)
-		var delayed_attack := attack_type == "FIRE" or native_melee
+		var delayed_attack := attack_type == "FIRE" or is_psi or native_melee
 		# Reserve the first impact too, even when it is a shot and the contact attack comes later.
 		var ordered_impact := native_melee or (turn_side == "enemy" and can_animate and enemy_units.any(
 			func(unit: Dictionary): return VisualFX.ENEMY_MELEE_CONTACT_TIMES.has(str(unit.get("visual_asset", "")))))
@@ -3833,6 +3833,10 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 	if throwing:
 		_visual_fx.burst("throw", a, b, VisualFX.THROW_RELEASE_TIME)
 		return VisualFX.THROW_RELEASE_TIME + VisualFX.THROW_FLIGHT_TIME
+	if kind == "psi" and attacker_key.begins_with("e") \
+			and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
+		_visual_fx.burst("psi_strike", a, b)
+		return VisualFX.PSI_STRIKE_TRAVEL_TIME
 	var shots := 3 if "Burst" in action_name else 1
 	for shot in range(shots): _visual_fx.burst(kind,a,b,float(shot)*0.12)
 	return impact_delay

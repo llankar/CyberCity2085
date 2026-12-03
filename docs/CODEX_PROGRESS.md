@@ -6212,3 +6212,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Deux exports intégrés au catalogue actif sur E:. Sources et versions précédentes conservées. Comparaison visuelle Godot dans E:/CyberCity2085-3d-lab/outputs/tactical-art-review/rooftop-candidates/comparison.png. Les deux captures tactiques Full HD passent. Tests ciblés de géométrie et façades : 16 réussis, 84 hors sélection.
 - Fichiers : experiments/2d_to_3d/blender/billboard_avenues.py et experiments/2d_to_3d/test_rooftop_terrain.py.
 - TODO : poursuivre la revue au zoom tactique sur les autres familles et intégrer ces exports au package final.
+
+### DONE — Impact visuel des attaques PSI ennemies
+
+- Le front de l’onde PSI part du modèle, atteint le corps en 240 ms puis déclenche un anneau d’impact. Les PV affichés et le texte de stress suivent l’impact. Les règles et dégâts restent résolus immédiatement. En mouvement réduit, le retour reste immédiat.
+- Godot 4.6.3, Convoy Crossing, Full HD : trois phases PSI avec contrôle de l’ancrage, des animations et des PV affichés. Trois phases adjacentes en mouvement réduit passent également. Pic ponctuel de 195 ms à la première phase avec capture. Preuves sur E:/CyberCity2085-3d-lab/outputs/enemy-psi-strike.
+- Fichiers : combat_mission_ui.gd, combat_visual_fx.gd et native_enemy_phase_pacing.gd. TODO : poursuivre la revue jouée des réactions et de la lisibilité par famille de terrain.
