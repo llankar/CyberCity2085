@@ -269,6 +269,10 @@ func run() -> void:
 			if not entry.group.visible:
 				medbay_cutaway.append(entry.group)
 		assert(not medbay_cutaway.is_empty(), "Expected an entrance wall cut away for the squad")
+	var settle_ms := clampi(OS.get_environment("CYBERCITY_TEST_PACE_SETTLE_MS").to_int(), 0, 1000)
+	if settle_ms > 0:
+		await create_timer(settle_ms / 1000.0).timeout
+		await RenderingServer.frame_post_draw
 	for sample in 3:
 		audio_events.clear()
 		seed(1)
@@ -439,7 +443,8 @@ func run() -> void:
 	var report := FileAccess.open(output.path_join("phase-report.json"), FileAccess.WRITE)
 	report.store_string(JSON.stringify({"map": map_id, "allies": scene.player_units.size(),
 		"enemies": enemy_count, "adapter": RenderingServer.get_video_adapter_name(),
-		"renderer": RenderingServer.get_current_rendering_method(), "samples": phase_report}, "  "))
+		"renderer": RenderingServer.get_current_rendering_method(), "settle_ms": settle_ms,
+		"samples": phase_report}, "  "))
 	report.close()
 	print("NATIVE_ENEMY_PHASE_PACING_PASS ", map_id, " with ", scene.player_units.size(),
 		" allies and ", enemy_count, " enemies")

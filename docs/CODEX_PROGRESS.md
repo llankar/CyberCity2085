@@ -6888,3 +6888,9 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 - Quatre scénarios isolés passent avec le Godot livré, soit 12 phases ennemies sans capture pendant la mesure. Factory Floor dense (5 alliés / 9 hostiles) : 1,27 à 1,39 s. Convoy Crossing Novatek (5 / 6) : 1,15 à 1,37 s. Spécialistes PSI (1 / 4) : 0,95 à 1,06 s. Armures de précision (1 / 2) : 0,79 à 0,90 s.
 - P95 de 3,55 à 8,88 ms en Full HD sur RTX 5070 Ti. L’introduction de la première phase Novatek présente un pic de 43,89 ms, avec distribution CPU de 4,16 ms. Sa cause reste non vérifiée. Le pic ne correspond pas à une création de PNG pendant la phase. Les mesures d’action indiquent 21,73 ms au maximum pour cette phase.
 - Preuves sur E:/CyberCity2085-3d-lab/outputs/portable-652b9380-tactical-pacing. TODO : observer la reproductibilité du pic Novatek et rapprocher les mesures du bilan tactique. Aucun changement de rythme ou de règle dans ce lot.
+
+### DONE — Reproductibilité de la première phase Novatek
+
+- Trois relances sans capture du même combat isolé reproduisent un premier intervalle de 29,95 à 44,30 ms. Avec un délai de 500 ms et une trame de synchronisation avant la mesure, trois nouvelles relances donnent 11,39 à 14,57 ms pour ce premier intervalle.
+- Les six exécutions passent sur le Godot livré. Les pics pendant les actions de la première phase restent de 19,82 à 21,60 ms. Le résultat isole l’effet du lancement immédiat après la préparation du scénario. Il ne permet pas de départager les contributions de la synchronisation, de la première trame et du GPU.
+- CYBERCITY_TEST_PACE_SETTLE_MS est un réglage du scénario de mesure. Le rythme du jeu est inchangé. Journaux et rapports sur E:/CyberCity2085-3d-lab/outputs/portable-652b9380-tactical-pacing. TODO : consolider l’acceptation artistique et joindre le bilan tactique au livrable.

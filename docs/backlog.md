@@ -1219,4 +1219,4 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] Comparer tir, PSI et soutien dans trois intérieurs avec des murs opaques et un flanc accessible.
 
 - [x] Mesurer 12 phases sur quatre rencontres natives du portable 652b9380 sans capture pendant la mesure.
-- [ ] Vérifier la reproductibilité du pic de la première phase Novatek.
+- [x] Vérifier la reproductibilité du pic de la première phase Novatek avec et sans stabilisation du scénario.
