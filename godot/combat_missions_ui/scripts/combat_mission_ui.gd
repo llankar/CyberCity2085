@@ -1560,28 +1560,21 @@ func _apply_psi_focus() -> void:
 	var active := _current_active_player()
 	if int(active.get("hp", 0)) <= 0 or "Psi Focus" not in active.get("available_actions", []):
 		return
-	var ap := int(active.get("ap", 0))
-	if ap <= 0:
+	var cost := _action_ap_cost("Psi Focus")
+	if int(active.get("ap", 0)) < cost:
 		status_line = "No AP remaining."
 		_sync_display()
 		return
-	var relief: int = int((_ACTION_DEFS.get("Psi Focus", {}) as Dictionary).get("stress_relief", 25))
-	var affected := {}
-	var relieved := 0
-	for index in player_units.size():
-		var unit := player_units[index]
-		if int(unit.get("hp", 0)) <= 0:
-			continue
-		var reduction := mini(relief, maxi(0, int(unit.get("stress", 0))))
-		if reduction > 0:
-			unit["stress"] = int(unit["stress"]) - reduction
-			affected[index] = reduction
-			relieved += reduction
+	var affected := _psi_focus_relief()
 	if affected.is_empty():
 		status_line = "No active allies need stress relief."
 		_sync_display()
 		return
-	_spend_player_ap(active, 1)
+	var relieved := 0
+	for index: int in affected:
+		player_units[index]["stress"] -= affected[index]
+		relieved += int(affected[index])
+	_spend_player_ap(active, cost)
 	player_units[active_player_index] = active
 	_visual_psi_focus(affected)
 	var line := "%s: Psi Focus relieved %d stress across %d active allies." % [_active_unit_name(), relieved, affected.size()]
@@ -1591,6 +1584,16 @@ func _apply_psi_focus() -> void:
 	_sync_display()
 	if int(active.get("ap", 0)) == 0:
 		_auto_advance_unit()
+
+func _psi_focus_relief() -> Dictionary:
+	var limit := int(_ACTION_DEFS["Psi Focus"]["stress_relief"])
+	var affected := {}
+	for index in player_units.size():
+		var unit := player_units[index]
+		var reduction := mini(limit, int(unit.get("stress", 0)))
+		if int(unit.get("hp", 0)) > 0 and reduction > 0:
+			affected[index] = reduction
+	return affected
 
 func _apply_first_aid(target_index: int) -> void:
 	var actor := _current_active_player()
@@ -3375,8 +3378,6 @@ func _configure_visual_hud() -> void:
 	_hud.action_tooltips = {
 		"First Aid": "1 AP. Restore up to 2 HP and stop bleeding on yourself or an adjacent ally.",
 		"Defend": "%d AP ? Gain 3 defense until the next player turn or until you move." % _action_ap_cost("Defend"),
-		"Psi Focus": "%d AP · Relieve up to %d stress per living, standing squad member." % [
-			_action_ap_cost("Psi Focus"), _ACTION_DEFS["Psi Focus"]["stress_relief"]],
 	}
 	for action: String in _ACTION_DEFS:
 		var definition: Dictionary = _ACTION_DEFS[action]
@@ -3486,6 +3487,14 @@ func _update_visual_context() -> void:
 	_battlefield.precision_lock_cells.clear()
 	if not _hud.has_signal("quality_changed"): return
 	_hud.action_tooltips["Move"] = "Move up to %d tiles. Each tile costs 1 AP." % _player_move_budget(active)
+	if "Psi Focus" in active.get("available_actions", []):
+		var affected := _psi_focus_relief()
+		var stress := 0
+		for reduction: int in affected.values():
+			stress += reduction
+		_hud.action_tooltips["Psi Focus"] = "%d AP · Relieve %d total stress · Recipients anywhere on the map: %d." % [
+			_action_ap_cost("Psi Focus"), stress, affected.size()
+		] if not affected.is_empty() else "No active allies need stress relief. No AP spent."
 	if "suppressed" in active.get("status_effects", []):
 		_hud.action_tooltips["Move"] += " Suppressed: movement range reduced by up to 2 tiles."
 	_hud.precision_targets.clear()

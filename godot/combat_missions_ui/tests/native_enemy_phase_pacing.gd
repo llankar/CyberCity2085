@@ -254,6 +254,26 @@ func verify_first_aid_target(scene, origin: Vector2i, occupied: Array, output: S
 	assert(scene.player_units[0].ap == ap - 1 and scene.objective_progress == progress)
 	assert(not scene._unit_tokens.p1.is_targeted)
 	print("NATIVE_FIRST_AID_TARGET_PASS")
+	var oracle: Dictionary = scene.player_units[2]
+	var distant: Dictionary = scene.player_units[3]
+	oracle.stress = 12
+	distant.stress = 32
+	var distance: Vector2i = oracle.position - distant.position
+	assert(absi(distance.x) + absi(distance.y) > 1)
+	scene._on_action_pressed("Move")
+	scene._on_unit_clicked(2, false)
+	await RenderingServer.frame_post_draw
+	assert(scene.active_player_index == 2 and scene._hud._action_btns.has("Psi Focus"),
+		"Expected Oracle's Psi Focus, got active=%d actions=%s" % [scene.active_player_index, str(oracle.available_actions)])
+	assert(scene._hud._action_btns["Psi Focus"].tooltip_text == "1 AP · Relieve 37 total stress · Recipients anywhere on the map: 2.")
+	var focus_ap := int(oracle.ap)
+	scene._on_action_pressed("Psi Focus")
+	assert(oracle.ap == focus_ap - 1 and oracle.stress == 0 and distant.stress == 7)
+	await create_timer(0.20).timeout
+	await RenderingServer.frame_post_draw
+	assert(scene._hud._action_btns["Psi Focus"].tooltip_text == "1 AP · Relieve 7 total stress · Recipients anywhere on the map: 1.")
+	assert(root.get_texture().get_image().save_png(output.path_join("psi-focus.png")) == OK)
+	print("NATIVE_PSI_FOCUS_PREVIEW_PASS")
 
 
 func verify_longshot(scene, occupied: Array, output: String) -> void:
