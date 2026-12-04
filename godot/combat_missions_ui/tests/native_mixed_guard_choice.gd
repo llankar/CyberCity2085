@@ -118,11 +118,18 @@ func measure_cadence(scene, board, hostile_count: int, capture: String, mixed: b
 		frame_times.append((now - last_draw[0]) / 1000.0)
 		last_draw[0] = now
 	RenderingServer.frame_post_draw.connect(record_draw)
+	for frame in range(120):
+		await RenderingServer.frame_post_draw
+	print_render_timing("MIXED_IDLE_RENDER_TIMING", frame_times)
+	frame_times.clear()
+	last_draw[0] = Time.get_ticks_usec()
 	var phase_start := Time.get_ticks_msec()
 	var phase_elapsed: float = scene.elapsed_time
 	scene._end_player_turn()
 	var peak_pending := 0
 	var action_image: Image
+	var saw_action := false
+	var capture_action := not OS.has_environment("CYBERCITY_TEST_TIMING_WITHOUT_CAPTURE")
 	var saw_ordered_bullet := false
 	while scene.turn_number < 2 and not scene.battle_ended and Time.get_ticks_msec() - phase_start < 20000:
 		await process_frame
@@ -131,9 +138,11 @@ func measure_cadence(scene, board, hostile_count: int, capture: String, mixed: b
 		for effect: Dictionary in scene._visual_fx.effects:
 			if effect.kind in ["fire", "precision"] and is_equal_approx(float(effect.flight_time), .17):
 				saw_ordered_bullet = true
-		if action_image == null and not scene._visual_fx.effects.is_empty():
-			await RenderingServer.frame_post_draw
-			action_image = root.get_texture().get_image()
+		if not saw_action and not scene._visual_fx.effects.is_empty():
+			saw_action = true
+			if capture_action:
+				await RenderingServer.frame_post_draw
+				action_image = root.get_texture().get_image()
 	var wall_ms := Time.get_ticks_msec() - phase_start
 	RenderingServer.frame_post_draw.disconnect(record_draw)
 	assert(scene.turn_number == 2 and scene.turn_side == "player" and scene._enemy_impact_queues.is_empty())
@@ -144,19 +153,23 @@ func measure_cadence(scene, board, hostile_count: int, capture: String, mixed: b
 	var moved := 0
 	for index in starts.size():
 		moved += int(scene.enemy_units[index].position != starts[index])
-	assert(attacks >= hostile_count and action_image != null, "All staged hostiles must participate")
-	assert(action_image.save_png(capture.get_basename() + "-action.png") == OK)
+	assert(attacks >= hostile_count and saw_action, "All staged hostiles must participate")
+	if capture_action:
+		assert(action_image != null and action_image.save_png(capture.get_basename() + "-action.png") == OK)
 	assert(not mixed or (moved > 0 and peak_pending > 0),
 		"Expected movement and queued impacts, moved=%d queued=%d" % [moved, peak_pending])
 	assert(saw_ordered_bullet == mixed, "Only mixed ordered fire uses the shorter bullet travel")
 	print("MIXED_CADENCE_PASS allies=5 enemies=", hostile_count, " attack_logs=", attacks, " moved=", moved,
 		" peak_target_queue=", peak_pending, " wall_ms=", wall_ms,
 		" game_ms=", roundi((scene.elapsed_time - phase_elapsed) * 1000))
+	print_render_timing("MIXED_RENDER_TIMING", frame_times)
+
+func print_render_timing(label: String, frame_times: PackedFloat64Array) -> void:
 	assert(frame_times.size() > 2)
 	# Discard the first partial interval before the next completed frame.
 	frame_times.remove_at(0)
 	frame_times.sort()
-	print("MIXED_RENDER_TIMING frames=", frame_times.size(),
+	print(label, " frames=", frame_times.size(),
 		" p95_ms=", frame_times[ceili(frame_times.size() * .95) - 1],
 		" max_ms=", frame_times[-1])
 
