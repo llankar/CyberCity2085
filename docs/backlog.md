@@ -1545,3 +1545,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - DONE — Heavy Breacher : contraste contrôlé en marche dans deux combats natifs. TODO — reprendre le raccord près de la séparation de l’arme et vérifier la pose de tir.
 
 - IN_PROGRESS — Heavy Breacher : la fermeture de deux petits contours ne change pas la lecture au zoom tactique. Reprendre le contour principal dans la source équipée.
+
+- DONE — Quatre livrées de camions de Convoy Crossing comparées à cadrage identique dans Godot.
