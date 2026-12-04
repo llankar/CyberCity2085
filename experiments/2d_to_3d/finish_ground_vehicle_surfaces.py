@@ -15,6 +15,10 @@ VEHICLES = (
     "vehicle_terrestrial_military_01_battle_tank",
     "vehicle_terrestrial_civil_07_cargo_hauler",
 )
+SERVICE_TRUCKS = (
+    "vehicle_terrestrial_military_08_mine_clearer",
+    "vehicle_terrestrial_military_09_anti_air_truck",
+)
 
 
 def surface_map(albedo):
@@ -122,9 +126,11 @@ def finish(source, destination):
     view = document["bufferViews"][image["bufferView"]]
     start = view.get("byteOffset", 0)
     with Image.open(BytesIO(model.bin[start:start + view["byteLength"]])) as albedo:
-        marked = roof_paint(model, albedo, source.stem)
-        store_image(model, marked, "Vehicle identification paint", replace_index=texture["source"])
-        material_image = store_image(model, surface_map(marked), "Weathered vehicle surface")
+        surface = albedo
+        if source.stem in VEHICLES:
+            surface = roof_paint(model, albedo, source.stem)
+            store_image(model, surface, "Vehicle identification paint", replace_index=texture["source"])
+        material_image = store_image(model, surface_map(surface), "Weathered vehicle surface")
     new_texture = {"source": material_image}
     if "sampler" in texture:
         new_texture["sampler"] = texture["sampler"]
@@ -140,10 +146,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("staging", type=Path)
+    parser.add_argument("--service-trucks", action="store_true")
     args = parser.parse_args()
     if args.source.resolve() == args.staging.resolve():
         parser.error("Use a separate staging directory")
     args.staging.mkdir(parents=True, exist_ok=True)
-    for vehicle in VEHICLES:
+    for vehicle in SERVICE_TRUCKS if args.service_trucks else VEHICLES:
         filename = vehicle + ".glb"
         finish(args.source / filename, args.staging / filename)

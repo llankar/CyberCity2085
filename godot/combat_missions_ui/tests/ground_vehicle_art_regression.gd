@@ -74,22 +74,29 @@ func run() -> void:
 
 func verify_native_faction_vehicles(catalogue: String, output: String) -> bool:
 	const MAP_ID := "city_district_civic_center"
-	const MODELS := {
-		"corp_37": "vehicle_terrestrial_military_03_apc",
-		"corp_samurai": "vehicle_terrestrial_military_01_battle_tank",
-		"raider": "vehicle_terrestrial_civil_07_cargo_hauler",
-	}
+	const CASES := [
+		[MAP_ID, "corp_37", 3, "vehicle_terrestrial_military_03_apc"],
+		[MAP_ID, "corp_samurai", 3, "vehicle_terrestrial_military_01_battle_tank"],
+		[MAP_ID, "raider", 3, "vehicle_terrestrial_civil_07_cargo_hauler"],
+		["wasteland_outdoor_08_wrecked_highway", "corp_samurai", 5, "vehicle_terrestrial_military_08_mine_clearer"],
+		["wasteland_outdoor_11_convoy_crossing", "corp_samurai", 5, "vehicle_terrestrial_military_09_anti_air_truck"],
+	]
 	var maps = JSON.parse_string(FileAccess.get_file_as_string(catalogue.path_join("maps_3d.json")))
-	var model_path := catalogue.path_join(str(maps[MAP_ID]))
 	root.size = Vector2i(1920, 1080)
-	for faction: String in MODELS:
-		var handoff := output.path_join(faction + ".json")
+	for row in CASES:
+		var map_id: String = row[0]
+		var faction: String = row[1]
+		var expected: String = row[3]
+		var tag := faction if map_id == MAP_ID else map_id
+		var model_path := catalogue.path_join(str(maps[map_id]))
+		var handoff := output.path_join(tag + ".json")
 		var file := FileAccess.open(handoff, FileAccess.WRITE)
 		file.store_string(JSON.stringify({
 			"asset_base_dir": catalogue,
 			"audio": {"enabled": false},
-			"map": {"path": "assets/maps/%s.png" % MAP_ID, "environment": "city", "model_3d": model_path},
-			"mission": {"title": "Faction vehicle / " + faction, "enemy_theme": faction, "risk_level": 3},
+			"map": {"path": "assets/maps/%s.png" % map_id,
+				"environment": "wasteland" if map_id.begins_with("wasteland_") else "city", "model_3d": model_path},
+			"mission": {"title": "Faction vehicle / " + faction, "enemy_theme": faction, "risk_level": row[2]},
 			"squad": [{"name": "Rook", "role": "samurai", "visual_asset": "agent_samurai",
 				"portrait_path": "assets/ui/portraits/agent_male_14.png", "hp": 56, "max_hp": 56}],
 		}))
@@ -111,8 +118,8 @@ func verify_native_faction_vehicles(catalogue: String, output: String) -> bool:
 		var key := "v%d" % index
 		var actor: Node3D = field._actor_models.get(key, {}).get("model")
 		if not field.has_environment_model() or index < 0 or not is_instance_valid(actor) \
-				or combat.vehicle_units[index].visual_asset != MODELS[faction] \
-				or actor.get_meta("catalogue_model_key") != "individual/" + MODELS[faction] \
+				or combat.vehicle_units[index].visual_asset != expected \
+				or actor.get_meta("catalogue_model_key") != "individual/" + expected \
 				or combat._unit_tokens[key].model_body_visible:
 			push_error("Expected native faction vehicle for %s (map=%s, index=%d, model=%s, vehicles=%s)" % [
 				faction, field.has_environment_model(), index,
@@ -152,7 +159,7 @@ func verify_native_faction_vehicles(catalogue: String, output: String) -> bool:
 			# Let the native viewport settle at the new tactical zoom.
 			await process_frame
 			await RenderingServer.frame_post_draw
-			var capture := output.path_join("%s-%d.png" % [faction, angle])
+			var capture := output.path_join("%s-%d.png" % [tag, angle])
 			if not actor.visible or root.get_texture().get_image().save_png(capture) != OK:
 				push_error("Could not capture faction vehicle for %s at angle %d" % [faction, angle])
 				return false
