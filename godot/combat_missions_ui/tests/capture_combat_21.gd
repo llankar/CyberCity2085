@@ -540,7 +540,7 @@ func verify_tracked_move(visual_id: String, output: String, turn_camera: bool) -
 		assert(uses_treads, "The command half-track needs its tread animation")
 	var observed_walk := false
 	var is_armor := visual_id in ["power_armor", "power_armor_aegis"]
-	var needs_walk := is_armor or visual_id.begins_with("agent_")
+	var needs_walk := is_armor or visual_id.begins_with("agent_") or visual_id.begins_with("enemy_giant_robot_")
 	var captured_movement := false
 	for frame in range(240):
 		await RenderingServer.frame_post_draw
