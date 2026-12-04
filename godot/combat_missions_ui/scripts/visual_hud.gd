@@ -441,6 +441,8 @@ func _ensure_action_buttons(actions: Array[String]) -> void:
 		elif "patch" in name_lower or name_lower == "first aid": key = "heal"
 		elif "overwatch" in name_lower: key = "watch"
 		elif "missile" in name_lower: key = "missile"
+		elif action == "EMP Pulse": key = "emp"
+		elif action == "Sensor Lock": key = "sensor_lock"
 		# Runtime SVG decoding also works on a fresh source checkout, before editor import.
 		var icon := Image.new()
 		if icon.load_svg_from_string(FileAccess.get_file_as_string("res://icons/%s.svg" % key),2.0) == OK:

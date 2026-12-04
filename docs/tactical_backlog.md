@@ -3022,3 +3022,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Vérifier les marqueurs natifs sur deux surfaces intérieures supplémentaires.
 
 - DONE — Couvrir Missile Salvo à longue portée pour Bastion et Sentinel. Le clip Shoot sert pour ces deux châssis.
+
+- DONE — Rendre EMP Pulse et Sensor Lock reconnaissables dans la barre d’action de Phantom.

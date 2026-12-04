@@ -54,6 +54,9 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 	if model_id == "robot_support":
 		var available: Array = scene.player_units[0].available_actions
 		assert("EMP Pulse" in available and "Sensor Lock" in available and "Missile Salvo" not in available)
+		var emp_glyph: TextureRect = scene._hud._action_btns["EMP Pulse"].get_node("Glyph")
+		var lock_glyph: TextureRect = scene._hud._action_btns["Sensor Lock"].get_node("Glyph")
+		assert(emp_glyph.texture.get_image().get_data() != lock_glyph.texture.get_image().get_data())
 	var board = scene._battlefield
 	assert(board.has_environment_model())
 	board._actor_root = catalogue.path_join("actors_3d")
