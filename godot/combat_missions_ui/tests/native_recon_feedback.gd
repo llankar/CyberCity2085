@@ -122,6 +122,8 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 	assert(attacker.ap == ap - expected_cost and enemy.hp < 100 and enemy.hp > 0)
 	if melee:
 		assert(is_instance_valid(scene._unit_tokens.e0._feedback_label))
+		assert(not scene._visual_fx.effects.any(func(effect: Dictionary): return effect.kind == "melee"),
+			"Shield Bash must not draw a blade swing")
 		if DisplayServer.get_name() != "headless":
 			await RenderingServer.frame_post_draw
 			assert(root.get_texture().get_image().save_png(output.path_join("shield-bash.png")) == OK)

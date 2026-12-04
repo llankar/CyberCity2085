@@ -3967,6 +3967,9 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 	if visual_mode and not attacker.model_body_visible:
 		animation_action = _battlefield.weapon_animation_action(attacker_key, action_name, animation_action)
 	attacker.play_action(animation_action, toward)
+	if action_name == "Shield Bash":
+		# The target's regular hit response supplies the contact spark.
+		return 0.0
 	if kind == "psi" and _battlefield.has_method("actor_body_center") and not attacker.model_body_visible:
 		_battlefield.sync_environment_actor(_unit_tokens, attacker_key)
 		var native_origin: Vector2 = _battlefield.actor_body_center(attacker_key)
