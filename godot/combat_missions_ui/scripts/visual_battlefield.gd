@@ -972,6 +972,8 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 			actor.set_meta("throw_equipment", throw_equipment)
 		var player := players[0] as AnimationPlayer
 		actor.set_meta("animation_player", player)
+		if model_key == "individual/agent_diverse_04_trench_sniper":
+			_restore_sniper_walk(player)
 		var carbine := body.find_children("EquipmentCarbine_*", "Node3D", true, false)
 		for part: Node3D in carbine:
 			part.hide()
@@ -1073,6 +1075,38 @@ func _visible_mesh_bounds(meshes: Array[Node]) -> AABB:
 		bounds = bounds.merge(mesh_bounds) if found else mesh_bounds
 		found = true
 	return bounds
+
+
+func _restore_sniper_walk(player: AnimationPlayer) -> void:
+	if not player.has_animation("Walk"):
+		return
+	# The rifle-grip export attenuated the whole gait to 30%, including the legs.
+	# Restore their forward swing while keeping the coat and rifle posture.
+	var walk := player.get_animation("Walk").duplicate() as Animation
+	var animation_root := player.get_node(player.root_node)
+	for track in walk.get_track_count():
+		if walk.track_get_type(track) != Animation.TYPE_ROTATION_3D:
+			continue
+		var path := walk.track_get_path(track)
+		var bone_name := String(path.get_concatenated_subnames())
+		if not bone_name.begins_with("thigh_") and not bone_name.begins_with("calf_") \
+				and not bone_name.begins_with("foot_") and not bone_name.begins_with("ball_"):
+			continue
+		var skeleton := animation_root.get_node_or_null(NodePath(path.get_concatenated_names())) as Skeleton3D
+		if skeleton == null:
+			continue
+		var bone := skeleton.find_bone(bone_name)
+		if bone < 0:
+			continue
+		var rest := skeleton.get_bone_rest(bone).basis.get_rotation_quaternion()
+		for key in walk.track_get_key_count(track):
+			var pose: Quaternion = walk.track_get_key_value(track, key)
+			walk.track_set_key_value(track, key, rest.slerp(pose, 2.5).normalized())
+	var library := player.get_animation_library("").duplicate() as AnimationLibrary
+	library.remove_animation("Walk")
+	library.add_animation("Walk", walk)
+	player.remove_animation_library("")
+	player.add_animation_library("", library)
 
 
 func _keep_scanned_road_wheels_static(player: AnimationPlayer) -> void:
