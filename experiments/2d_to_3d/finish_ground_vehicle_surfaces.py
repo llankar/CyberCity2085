@@ -36,6 +36,14 @@ GLARE_SURFACES = {
     CIVIL_TRANSPORT[0]: ((344, 487, 468, 640), 0.62, 0.64, 0.03),
     CIVIL_TRANSPORT[-1]: ((235, 182, 365, 296), 0.59, 0.83, 0.06),
 }
+MILITARY_GROUND = (
+    "vehicle_terrestrial_military_02_missile_truck",
+    "vehicle_terrestrial_military_04_riot_crawler",
+    "vehicle_terrestrial_military_05_railgun_destroyer",
+    "vehicle_terrestrial_military_06_recon_buggy",
+    "vehicle_terrestrial_military_07_drone_command_halftrack",
+    "vehicle_terrestrial_military_10_shield_generator_carrier",
+)
 
 
 def surface_map(albedo):
@@ -203,6 +211,7 @@ if __name__ == "__main__":
     group.add_argument("--service-trucks", dest="vehicles", action="store_const", const=SERVICE_TRUCKS)
     group.add_argument("--civil-service", dest="vehicles", action="store_const", const=CIVIL_SERVICE)
     group.add_argument("--civil-transport", dest="vehicles", action="store_const", const=CIVIL_TRANSPORT)
+    group.add_argument("--military-ground", dest="vehicles", action="store_const", const=MILITARY_GROUND)
     group.add_argument("--civil-glare", dest="vehicles", action="store_const", const=tuple(GLARE_SURFACES))
     parser.set_defaults(vehicles=VEHICLES)
     args = parser.parse_args()
