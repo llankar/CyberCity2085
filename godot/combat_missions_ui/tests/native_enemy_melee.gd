@@ -22,6 +22,13 @@ func run() -> void:
 	assert(board.has_environment_model())
 	var origin: Vector2i = scene.player_units[0].position
 	var adjacent: Array[Vector2i] = board.reachable_cells(origin, 1)
+	if sequence and adjacent.size() < 2:
+		for cell: Vector2i in board.reachable_cells(origin, 6):
+			var neighbors: Array[Vector2i] = board.reachable_cells(cell, 1)
+			if neighbors.size() >= 2:
+				scene.player_units[0].position = cell
+				adjacent = neighbors
+				break
 	assert(not adjacent.is_empty())
 	if sequence:
 		await check_attack_sequence(scene, adjacent, args[1], mixed, "--mixed-reverse" in args)
@@ -120,6 +127,8 @@ func check_attack_sequence(scene, adjacent: Array[Vector2i], output: String, mix
 	scene._update_player_visibility()
 	var board = scene._battlefield
 	board.sync_environment_actors(scene._unit_tokens, "p0")
+	for key in ["p0", "e0", "e1"]:
+		assert(board._actor_models.has(key) and not scene._unit_tokens[key].model_body_visible)
 	scene._camera.position = scene._unit_tokens.p0.position
 	scene._camera.force_update_scroll()
 	await RenderingServer.frame_post_draw
@@ -139,6 +148,13 @@ func check_attack_sequence(scene, adjacent: Array[Vector2i], output: String, mix
 		var hp: int = recipient.displayed_hp()
 		if hp != observed.back():
 			observed.append(hp)
+			if mixed and ((hp == midpoint) != reverse):
+				var arcs: Array = scene._visual_fx.effects.filter(func(effect: Dictionary): return effect.kind == "melee")
+				var anchor: Vector2 = board.actor_body_center("p0")
+				assert(anchor.is_finite() and arcs.any(func(effect: Dictionary): return effect.to.distance_to(anchor) < 1.0),
+					"The delayed melee arc must meet the native body at contact")
+				await RenderingServer.frame_post_draw
+				assert(root.get_texture().get_image().save_png(output.path_join("melee-anchor.png")) == OK)
 			if hp == midpoint:
 				assert(not recipient._death)
 				await RenderingServer.frame_post_draw

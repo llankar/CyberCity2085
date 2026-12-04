@@ -2872,8 +2872,10 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 			var impact := func():
 				release_health.call()
 				if native_melee and impact_delay > 0.0 and is_instance_valid(token) and is_instance_valid(recipient):
-					_visual_fx.burst("melee", token.position - Vector2(0, token._sh * 0.55),
-						recipient.position - Vector2(0, recipient._sh * 0.5))
+					var contact: Vector2 = _battlefield.actor_body_center(pkey)
+					if not contact.is_finite():
+						contact = recipient.position - Vector2(0, recipient._sh * 0.5)
+					_visual_fx.burst("melee", token.position - Vector2(0, token._sh * 0.55), contact)
 				if explosive_impact and source_visible:
 					CombatSignals.audio_event.emit("explosion_small")
 				if is_instance_valid(recipient):
