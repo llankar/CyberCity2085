@@ -3134,3 +3134,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Temps d’image mesurés dans un combat intérieur dense sur Server Room. TODO — localiser le pic de 29,77 ms observé sans capture en cours de tour.
 
 - DONE — Pic principal de Server Room localisé au retour du joueur, file d’impacts vide dans trois reproductions. TODO — mesurer les coûts de mise à jour dans _try_finish_enemy_turn.
+
+- DONE — Recherche des cases opaques indexée. Mesure et parité LOS sur Server Room et les 122 relevés. Le reste de la finition 3D et la livraison sont ouverts.

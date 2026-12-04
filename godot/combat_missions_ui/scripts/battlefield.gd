@@ -44,7 +44,7 @@ var _elapsed    : float = 0.0
 var _astar      := AStar2D.new()
 var _blocked    : Array[Vector2i] = []
 var _wall_cells : Array[Vector2i] = []
-var _opaque_cells : Array[Vector2i] = []
+var _opaque_cells: Dictionary[Vector2i, bool] = {}
 var _non_cover_cells: Dictionary = {}
 var fog_visible_cells: Dictionary = {}
 var fog_explored_cells: Dictionary = {}
@@ -83,7 +83,7 @@ func configure(vp_size: Vector2, map_tex: Texture2D,
 			var cell := wall["cell"] as Vector2i
 			_wall_cells.append(cell)
 			if bool(wall.get("high", true)):
-				_opaque_cells.append(cell)
+				_opaque_cells[cell] = true
 			elif wall.get("kind", "") in ["water", "void", "unplayable_margin"]:
 				_non_cover_cells[cell] = true
 	_blocked = _wall_cells.duplicate()

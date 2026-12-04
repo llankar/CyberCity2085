@@ -23,7 +23,7 @@ func run() -> void:
 	scene.player_units[1]["position"] = Vector2i(21,5)
 	scene.enemy_units[0]["position"] = Vector2i(20,5)
 	board._opaque_cells.clear()
-	board._opaque_cells.append(Vector2i(6,5))
+	board._opaque_cells[Vector2i(6,5)] = true
 	scene.selected_action = "Pistol Shot"
 	scene.selected_target_index = 0
 	# The squad can see the target through the spotter, although the shooter cannot.

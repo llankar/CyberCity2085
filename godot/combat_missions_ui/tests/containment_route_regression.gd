@@ -17,7 +17,7 @@ func run() -> void:
 	}
 	for row in range(8, 14):
 		battlefield._blocked.append(Vector2i(13, row))
-		battlefield._opaque_cells.append(Vector2i(13, row))
+		battlefield._opaque_cells[Vector2i(13, row)] = true
 	battlefield._rebuild_astar()
 	mission.enemy_units.append({"hp": 10, "ap": 1, "position": Vector2i(15, 10)})
 	for step in range(6):
