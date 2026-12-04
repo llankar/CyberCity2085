@@ -4291,6 +4291,13 @@ func _activate_player_from_portrait(index: int) -> void:
 	_sync_display()
 
 func _pick_map_unit(screen_point: Vector2) -> Node2D:
+	# In Move, a highlighted destination takes priority over a silhouette
+	# extending from another cell. The battlefield handles the ground click.
+	if turn_side == "player" and _action_type(selected_action) == "MOVE":
+		var world_point := get_viewport().get_canvas_transform().affine_inverse() * screen_point
+		var cell: Vector2i = _battlefield.world_to_cell(world_point)
+		if _battlefield.battlefield_rect.has_point(world_point) and cell in _battlefield.move_range_cells:
+			return null
 	if visual_mode:
 		var native_pick: Node2D = _battlefield.pick_native_combatant(screen_point)
 		if native_pick != null:
