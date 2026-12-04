@@ -182,6 +182,28 @@ def restore_metro_kiosk_floor(floor):
     return restore_donor_pavement(floor, floor, survey, {"center_kiosk": (393, 210, 424, 263)}, opacity=1.0)
 
 
+def restore_convoy_truck_paving(floor):
+    """Rebuild the asphalt exposed when one of the five convoy trucks fades."""
+    footprints = {
+        "convoy_w": (62, 245, 194, 279),
+        "convoy_mw": (275, 242, 446, 279),
+        "convoy_me": (455, 244, 564, 279),
+        "convoy_e": (607, 244, 729, 286),
+        "convoy_far_e": (772, 243, 904, 289),
+    }
+    survey = {"canvas_size": (980, 552), "walls": [
+        {"id": name, "rect": bounds} for name, bounds in footprints.items()
+    ]}
+    donors = {
+        "convoy_w": (58, 200, 187, 225),
+        "convoy_mw": (274, 194, 423, 222),
+        "convoy_me": (578, 194, 647, 222),
+        "convoy_e": (660, 195, 790, 221),
+        "convoy_far_e": (813, 196, 958, 223),
+    }
+    return restore_donor_pavement(floor, floor, survey, donors, opacity=1.0)
+
+
 def restore_bunker_sandbag_floor(floor):
     """Put steel floor detail under the bunker sandbag cutaways."""
     survey = {"canvas_size": (980, 552), "walls": [
@@ -607,6 +629,8 @@ def main():
         result = restore_bunker_sandbag_floor(result)
     if args.map == "city_transit_metro_interchange":
         result = restore_metro_kiosk_floor(result)
+    if args.map == "wasteland_outdoor_11_convoy_crossing":
+        result = restore_convoy_truck_paving(result)
     result.save(out/'floor.png')
     Image.fromarray(mask).save(out/'replacement_mask.png')
     assert source.read_bytes()==raw

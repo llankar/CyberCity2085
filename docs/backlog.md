@@ -1547,3 +1547,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - IN_PROGRESS — Heavy Breacher : la fermeture de deux petits contours ne change pas la lecture au zoom tactique. Reprendre le contour principal dans la source équipée.
 
 - DONE — Quatre livrées de camions de Convoy Crossing comparées à cadrage identique dans Godot.
+
+- DONE — Bitume restauré au centre des cinq empreintes de camouflage du convoi. TODO — raccord autour des lignes jaunes et des contours.

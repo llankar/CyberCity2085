@@ -198,3 +198,23 @@ def test_metro_kiosk_repair_preserves_the_adjacent_track():
 
     assert restored.getpixel((480, 233)) == pavement
     assert restored.crop((0, 282, 960, 306)).tobytes() == floor.crop((0, 282, 960, 306)).tobytes()
+
+
+def test_convoy_truck_paving_preserves_road_markings_and_shoulders():
+    from PIL import ImageDraw
+    from prepare_floor248 import restore_convoy_truck_paving
+
+    asphalt = (70, 75, 79)
+    floor = Image.new("RGB", (980, 552), asphalt)
+    draw = ImageDraw.Draw(floor)
+    draw.rectangle((0, 234, 979, 238), fill=(200, 150, 43))
+    draw.rectangle((0, 320, 979, 551), fill=(96, 71, 44))
+    for x in (100, 328, 500, 662, 840):
+        draw.rectangle((x, 250, x + 20, 270), fill=(127, 93, 62))
+
+    repaired = restore_convoy_truck_paving(floor)
+
+    for x in (100, 328, 500, 662, 840):
+        assert repaired.getpixel((x + 10, 260)) == asphalt
+    for bounds in ((0, 234, 980, 239), (0, 320, 980, 552)):
+        assert repaired.crop(bounds).tobytes() == floor.crop(bounds).tobytes()

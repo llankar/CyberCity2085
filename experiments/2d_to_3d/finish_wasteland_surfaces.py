@@ -14,7 +14,7 @@ from glb_document import Glb
 from finish_cafe_floor import replace_floor_image
 from prepare_floor248 import (
     CRATERED_ROAD_WRECK_DONORS, restore_bunker_sandbag_floor, restore_cratered_skiff_water,
-    restore_donor_pavement, restore_metro_kiosk_floor,
+    restore_convoy_truck_paving, restore_donor_pavement, restore_metro_kiosk_floor,
 )
 
 
@@ -515,9 +515,14 @@ if __name__ == "__main__":
     parser.add_argument("--waterfront-enamel-only", action="store_true")
     parser.add_argument("--bunker-sandbag-floor-only", action="store_true")
     parser.add_argument("--metro-kiosk-floor-only", action="store_true")
+    parser.add_argument("--convoy-truck-floor-only", action="store_true")
     args = parser.parse_args()
     model = Glb(args.source)
-    if args.metro_kiosk_floor_only:
+    if args.convoy_truck_floor_only:
+        if args.source.stem != "wasteland_outdoor_11_convoy_crossing":
+            parser.error("--convoy-truck-floor-only is specific to Convoy Crossing")
+        repair_embedded_floor(model, "Original avenue pavement", restore_convoy_truck_paving)
+    elif args.metro_kiosk_floor_only:
         if args.source.stem != "city_transit_metro_interchange":
             parser.error("--metro-kiosk-floor-only is specific to Metro Interchange")
         repair_embedded_floor(model, "Original interior floor", restore_metro_kiosk_floor)

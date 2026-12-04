@@ -30,4 +30,9 @@ def test_grade_changes_only_four_truck_albedo_images():
     for section in original.keys() - {"bufferViews", "images"}:
         assert model.doc[section] == original[section]
     assert bytes(model.bin[:len(binary)]) == binary
-    assert {i for i, image in enumerate(model.doc["images"]) if image != original["images"][i]} == changed
+    before_views = original["bufferViews"]
+    after_views = model.doc["bufferViews"]
+    assert {
+        i for i, image in enumerate(model.doc["images"])
+        if after_views[image["bufferView"]] != before_views[original["images"][i]["bufferView"]]
+    } == changed
