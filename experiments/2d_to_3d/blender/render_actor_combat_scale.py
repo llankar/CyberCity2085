@@ -21,7 +21,7 @@ def main():
     )
     tracks = rig.animation_data.nla_tracks
     actions = tuple(action for action in (
-        "Idle", "Walk", "Shoot", "Melee", "PsiCast", "MedicalAidPrototype", "Hit", "CoverStudy",
+        "Idle", "Walk", "Shoot", "Melee", "PsiCast", "MedicalAidPrototype", "Hit", "CoverStudy", "Death",
     ) if action in tracks)
     for track in tracks:
         track.mute = True

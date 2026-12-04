@@ -201,6 +201,18 @@ func run() -> void:
 					var muzzle: Vector2 = board.weapon_muzzle_position("e0", scene._unit_tokens)
 					assert(muzzle.is_finite() and scene._visual_fx.effects.any(func(effect: Dictionary):
 						return effect.kind == "fire" and muzzle.distance_to(effect.from) < 0.5))
+					var support := model.find_child("RifleSupportWrist", true, false) as Node3D
+					if support != null:
+						while animation.current_animation == "Shoot" and animation.current_animation_position < 0.22:
+							await process_frame
+						assert(animation.current_animation == "Shoot")
+						var skeleton := model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+						var left := skeleton.find_bone("hand_l")
+						assert(left >= 0)
+						var wrist := skeleton.get_bone_global_pose(left).origin
+						var gap := wrist.distance_to(skeleton.to_local(support.global_position))
+						assert(gap < 0.03, "The left wrist must reach the Raider rifle support at contact")
+						print("RAIDER_RIFLE_SUPPORT_GAP ", gap)
 				if generated and args[4] == "raider" and roles[index] in ["sniper", "elite", "commander"]:
 					var key := "e%d" % index
 					var muzzle: Vector2 = board.weapon_muzzle_position(key, scene._unit_tokens)

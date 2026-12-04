@@ -6,11 +6,11 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 from equip_rook_candidate import copy_finish
-from finish_faction_human_snipers import shooting_hand_basis
+from finish_faction_human_snipers import fit_arm, shoot_tracks, shoot_transforms, shooting_hand_basis
 from glb_document import Glb
 
 
-def fit(actor: Glb, donor: Glb) -> None:
+def fit(actor: Glb, donor: Glb, two_handed: bool = False) -> None:
     target, source = actor.doc, donor.doc
     rifle, = [node for node in source["nodes"] if node["name"] == "EquipmentDrawn_RaiderRifle"]
     muzzle, = [node for node in source["nodes"] if node["name"] == "WeaponMuzzle"]
@@ -38,6 +38,22 @@ def fit(actor: Glb, donor: Glb) -> None:
     correction, _ = Rotation.align_vectors([basis.T @ [0, .03, 1]], [barrel])
     points = correction.apply(points)
     tip = correction.apply(tip)
+    if two_handed:
+        # Locate the receiver and underside of the fore-end in the firing pose.
+        aimed = points @ basis.T
+        receiver = aimed[abs(aimed[:, 2] - .10) < .035]
+        fore_end = aimed[abs(aimed[:, 2] - .20) < .035]
+        grip = np.array([np.median(receiver[:, 0]), np.quantile(receiver[:, 1], .23), .10])
+        offset = basis.T @ (np.array([.008, .035, .045]) - grip)
+        points += offset
+        tip += offset
+        socket = basis.T @ np.array([np.quantile(fore_end[:, 0], .78),
+                                      np.quantile(fore_end[:, 1], .15) - .025, .20]) + offset
+        tracks = shoot_tracks(actor)
+        # Bring the trigger hand towards the sternum so the left arm can reach.
+        fit_arm(actor, tracks, "r", lambda world: world(hand_index)[:3, 3] + [.14, -.04, -.07])
+        tracks = shoot_tracks(actor)
+        fit_arm(actor, tracks, "l", lambda world: (world(hand_index) @ np.append(socket, 1))[:3])
     normals = np.frombuffer(donor.values(attrs["NORMAL"]), "<f4").reshape(-1, 3)
     normals = normals @ np.linalg.inv(inverse[:3, :3])
     normals /= np.linalg.norm(normals, axis=1, keepdims=True)
@@ -55,15 +71,19 @@ def fit(actor: Glb, donor: Glb) -> None:
     hand.setdefault("children", []).extend(range(len(target["nodes"]), len(target["nodes"]) + 2))
     target["nodes"].extend([{"name": rifle["name"], "mesh": mesh},
                             {"name": muzzle["name"], "translation": tip.tolist()}])
+    if two_handed:
+        hand["children"].append(len(target["nodes"]))
+        target["nodes"].append({"name": "RifleSupportWrist", "translation": socket.tolist()})
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for path in ("base", "donor", "output"):
         parser.add_argument(path, type=Path)
+    parser.add_argument("--two-handed", action="store_true", help="Fit the clean Raider body's firing grip")
     args = parser.parse_args()
     if args.output.exists() or args.output.resolve().drive.upper() != "E:":
         parser.error("Choose a new export path on E:")
     actor = Glb(args.base)
-    fit(actor, Glb(args.donor))
+    fit(actor, Glb(args.donor), args.two_handed)
     actor.save(args.output)
