@@ -20,3 +20,5 @@
 - DONE — Libellés sur deux lignes inspectés en combat Godot 3D Full HD sur Server Room.
 
 - DONE — Dallage sous la découpe d'Elevated Freeway 08 confirmé sur le GLB actif.
+
+- DONE — Filtrage anisotrope des albédos du décor 3D natif dans Godot.

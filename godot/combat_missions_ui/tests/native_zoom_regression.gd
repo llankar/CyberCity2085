@@ -8,6 +8,25 @@ func run() -> void:
 	var combat = load("res://scripts/combat_mission_ui.gd").new()
 	var field = load("res://scripts/visual_battlefield.gd").new()
 	root.add_child(field)
+	var shared_image := Image.create_empty(16, 16, false, Image.FORMAT_RGBA8)
+	shared_image.fill(Color.WHITE)
+	var shared_atlas := ImageTexture.create_from_image(shared_image)
+	var surfaces: Array[Node] = []
+	for index in range(2):
+		var instance := MeshInstance3D.new()
+		instance.mesh = PlaneMesh.new()
+		var material := StandardMaterial3D.new()
+		material.albedo_texture = shared_atlas
+		instance.set_surface_override_material(0, material)
+		surfaces.append(instance)
+	field._prepare_albedo_sampling(surfaces)
+	var first := (surfaces[0] as MeshInstance3D).get_active_material(0) as BaseMaterial3D
+	var second := (surfaces[1] as MeshInstance3D).get_active_material(0) as BaseMaterial3D
+	assert(first.albedo_texture.get_image().has_mipmaps())
+	assert(first.albedo_texture == second.albedo_texture, "shared textures reuse one mip chain")
+	assert(first.texture_filter == BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC)
+	for instance in surfaces:
+		instance.free()
 	field.set_process(false)
 	field.viewport_size = Vector2(1920, 1080)
 	var viewport := SubViewport.new()

@@ -333,9 +333,11 @@ func load_environment_model(path: String) -> bool:
 	var scene := document.generate_scene(state) as Node3D
 	if scene == null:
 		return false
-	if scene.find_children("*", "MeshInstance3D", true, false).is_empty():
+	var meshes := scene.find_children("*", "MeshInstance3D", true, false)
+	if meshes.is_empty():
 		scene.free()
 		return false
+	_prepare_albedo_sampling(meshes)
 
 	_environment_view = SubViewport.new()
 	_environment_view.own_world_3d = true
@@ -1096,6 +1098,28 @@ func _seek_distance_cycle(actor: Node3D, player: AnimationPlayer, clip: StringNa
 	actor.set_meta(phase_key, phase)
 
 
+func _prepare_albedo_sampling(meshes: Array[Node]) -> void:
+	var sampled_textures: Dictionary = {}
+	var sampled_materials: Dictionary = {}
+	for mesh: MeshInstance3D in meshes:
+		for surface in mesh.get_surface_override_material_count():
+			var material := mesh.get_active_material(surface) as BaseMaterial3D
+			if material == null or sampled_materials.has(material):
+				continue
+			sampled_materials[material] = true
+			material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+			var atlas := material.albedo_texture
+			if atlas == null:
+				continue
+			if not sampled_textures.has(atlas):
+				var pixels := atlas.get_image()
+				sampled_textures[atlas] = atlas
+				if pixels != null and not pixels.is_compressed() and not pixels.has_mipmaps() \
+						and pixels.generate_mipmaps() == OK:
+					sampled_textures[atlas] = ImageTexture.create_from_image(pixels)
+			material.albedo_texture = sampled_textures[atlas]
+
+
 func _load_actor_scene(asset_key: String) -> PackedScene:
 	if not _actor_scenes.has(asset_key):
 		var packed: PackedScene
@@ -1108,21 +1132,7 @@ func _load_actor_scene(asset_key: String) -> PackedScene:
 				if model != null:
 					# Imported samplers can request nearest filtering. Smooth actor
 					# materials before caching so every instance uses the same sampler.
-					var mipmapped_albedos: Dictionary = {}
-					for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
-						for surface in mesh.get_surface_override_material_count():
-							var material := mesh.get_active_material(surface) as BaseMaterial3D
-							if material != null:
-								material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-								var atlas := material.albedo_texture
-								if atlas != null:
-									if not mipmapped_albedos.has(atlas):
-										var pixels := atlas.get_image()
-										mipmapped_albedos[atlas] = atlas
-										if pixels != null and not pixels.is_compressed() and not pixels.has_mipmaps() \
-												and pixels.generate_mipmaps() == OK:
-											mipmapped_albedos[atlas] = ImageTexture.create_from_image(pixels)
-									material.albedo_texture = mipmapped_albedos[atlas]
+					_prepare_albedo_sampling(model.find_children("*", "MeshInstance3D", true, false))
 					packed = PackedScene.new()
 					if packed.pack(model) != OK:
 						packed = null
