@@ -38,3 +38,5 @@
 - DONE — Dernières retouches associées à leurs empreintes dans la sélection des 352 GLB.
 
 - DONE — Matériau du fusil Rail Sniper distinct de l'uniforme, comparé en pose Shoot.
+
+- DONE — Repère de bouche du Rail Sniper vérifié sur un Precision Shot résolu.

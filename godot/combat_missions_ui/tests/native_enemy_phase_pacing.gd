@@ -52,6 +52,8 @@ func run() -> void:
 		]
 		for agent in squad:
 			agent.merge({"hp": 200, "max_hp": 200})
+	if "--longshot" in args and OS.has_environment("CYBERCITY_TEST_RAIL_SNIPER"):
+		squad[1].merge({"name": "Rail Sniper", "visual_asset": "agent_diverse_11_rail_sniper"}, true)
 	if cover_choice or wall_choice:
 		squad[2].merge({"aim": 5, "psi": 5, "available_actions": ["Move", "Defend", "Rifle Burst", "Mind Spike", "Psi Focus"]}, true)
 	if "--first-aid" in args:
@@ -1353,6 +1355,8 @@ func verify_longshot(scene, occupied: Array, output: String) -> void:
 	scene._sync_display()
 	board.sync_environment_actors(scene._unit_tokens, "p1")
 	assert(not scene._unit_tokens.p1.model_body_visible)
+	var model: Node3D = board._actor_models.p1.model
+	assert(model.get_meta("catalogue_model_key") == "individual/" + shooter.visual_asset)
 	var roll_seed := 0
 	while true:
 		seed(roll_seed)

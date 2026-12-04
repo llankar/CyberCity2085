@@ -1,4 +1,4 @@
-"""Place the Longshot muzzle at the visible tip of the integrated rifle."""
+"""Fit animated muzzle sockets to the visible rifle tips."""
 
 import argparse
 from pathlib import Path
@@ -37,6 +37,32 @@ def fit(actor: Glb) -> np.ndarray:
     return local
 
 
+def fit_rail_sniper(actor: Glb) -> np.ndarray:
+    nodes = actor.doc["nodes"]
+    if any(node.get("name") == "WeaponMuzzle" for node in nodes):
+        raise ValueError("Rail Sniper already has a muzzle socket")
+    rifle = next(node for node in nodes if node.get("name") == "RailSniperRifle")
+    attrs = actor.doc["meshes"][rifle["mesh"]]["primitives"][0]["attributes"]
+    skin = actor.doc["skins"][rifle["skin"]]
+    hand = next(index for index, node in enumerate(nodes) if node.get("name") == "hand_r")
+    slot = skin["joints"].index(hand)
+    points = np.frombuffer(actor.values(attrs["POSITION"]), "<f4").reshape(-1, 3)
+    joint_values = actor.values(attrs["JOINTS_0"])
+    joints = np.frombuffer(joint_values, "<u" + str(len(joint_values) // (len(points) * 4))).reshape(-1, 4)
+    weights = np.frombuffer(actor.values(attrs["WEIGHTS_0"]), "<f4").reshape(-1, 4)
+    if not np.allclose((weights * (joints == slot)).sum(axis=1), 1):
+        raise ValueError("Rail Sniper rifle must be rigidly bound to its right hand")
+    inverse_binds = np.frombuffer(actor.values(skin["inverseBindMatrices"]), "<f4").reshape(-1, 4, 4)
+    local_points = np.column_stack((points, np.ones(len(points)))) @ inverse_binds[slot]
+    world = shoot_transforms(actor, shoot_tracks(actor), .22)
+    posed = local_points @ world(hand).T
+    front = posed[:, 2] >= posed[:, 2].max() - .02
+    local = np.unique(local_points[front, :3].round(5), axis=0).mean(axis=0)
+    nodes[hand].setdefault("children", []).append(len(nodes))
+    nodes.append({"name": "WeaponMuzzle", "translation": local.tolist()})
+    return local
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
@@ -45,5 +71,6 @@ if __name__ == "__main__":
     if args.source.resolve() == args.output.resolve():
         parser.error("Choose a separate output path")
     actor = Glb(args.source)
-    print("Longshot hand-local muzzle:", fit(actor))
+    muzzle = fit_rail_sniper(actor) if args.source.stem == "agent_diverse_11_rail_sniper" else fit(actor)
+    print("Hand-local muzzle:", muzzle)
     actor.save(args.output)
