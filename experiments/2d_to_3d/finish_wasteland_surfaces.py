@@ -270,7 +270,7 @@ def finish_freeway_cutaway_floor(model, walls_path):
     walls = json.loads(walls_path.read_text(encoding="utf-8"))["walls"]
     random = np.random.default_rng(2085)
     for wall in walls:
-        if not wall["id"].endswith(("_block", "_corner", "_mid")):
+        if not wall["id"].endswith(("_block", "_corner", "_mid", "_building", "_roof", "_island")):
             continue
         polygon = [(round(u * pavement.width), round(v * pavement.height))
                    for u, v in wall["outline_uv"]]
@@ -306,6 +306,18 @@ def finish_freeway_cutaway_floor(model, walls_path):
     model.bin[start:start + old_length] = encoded.getvalue() + b"\0" * padding
     view["byteLength"] = new_length
     image["mimeType"] = "image/png"
+    islands = [node for node in doc["nodes"] if node["name"].endswith("_ramp_island") and "mesh" in node]
+    if islands:
+        plane, = [node for node in doc["nodes"] if node["name"] == "Plane"]
+        half_width, _, half_depth = plane["scale"]
+        floor_index = doc["materials"].index(floor)
+        for island in islands:
+            for primitive in doc["meshes"][island["mesh"]]["primitives"]:
+                attributes = primitive["attributes"]
+                points = np.frombuffer(model.values(attributes["POSITION"]), "<f4").reshape(-1, 3)
+                uv = points[:, (0, 2)] / (2 * half_width, 2 * half_depth) + .5
+                attributes["TEXCOORD_0"] = model.add_floats(uv.ravel(), len(uv), "VEC2")
+                primitive["material"] = floor_index
 
 
 def finish_surfaces(model, map_id):
