@@ -269,6 +269,22 @@ def restore_factory_equipment_paving(floor):
         {name: sample for name, (_, sample) in repairs.items()}, opacity=.96)
 
 
+def restore_data_vault_rack_floor(floor):
+    """Restore deck detail in the footprints of the eight cutaway server banks."""
+    donor = (142, 120, 157, 167)
+    footprints = {
+        f"rack_{column}_{row}": (left, top, right, bottom)
+        for column, (left, right) in enumerate(((167, 208), (259, 301), (666, 708), (728, 771)))
+        for row, (top, bottom) in enumerate(((94, 221), (289, 449)))
+    }
+    survey = {
+        "canvas_size": (960, 540),
+        "walls": [{"id": name, "rect": bounds} for name, bounds in footprints.items()],
+    }
+    return restore_donor_pavement(floor, floor, survey, dict.fromkeys(footprints, donor),
+                                 opacity=1.0, preserve_lighting=True)
+
+
 def restore_maintenance_conduit_floor(floor):
     # Use the projected pipe and elbow footprints. The strips avoid the
     # detailed cable runs drawn alongside the conduits.
@@ -750,6 +766,8 @@ def main():
         result = restore_inner_warehouse_paving(result)
     if args.map == "cybercity_inner_12_maintenance_tunnel":
         result = restore_maintenance_conduit_floor(result)
+    if args.map == "cybercity_inner_15_data_vault":
+        result = restore_data_vault_rack_floor(result)
     result.save(out/'floor.png')
     Image.fromarray(mask).save(out/'replacement_mask.png')
     assert source.read_bytes()==raw

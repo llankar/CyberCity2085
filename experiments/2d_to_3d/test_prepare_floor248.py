@@ -321,3 +321,20 @@ def test_maintenance_conduit_restores_deck_grain_without_touching_adjacent_paint
     assert ImageStat.Stat(repaired.crop((161, 299, 190, 304))).stddev[0] > 4
     bounds = (428, 284, 434, 472)
     assert repaired.crop(bounds).tobytes() == floor.crop(bounds).tobytes()
+
+
+def test_vault_rack_floor_restores_eight_footprints_and_keeps_central_aisle():
+    from PIL import ImageDraw, ImageStat
+    from prepare_floor248 import restore_data_vault_rack_floor
+
+    floor = Image.new("RGB", (960, 540), (47, 51, 57))
+    draw = ImageDraw.Draw(floor)
+    for x in range(142, 157, 2):
+        draw.line((x, 120, x, 166), fill=(125, 129, 135))
+    repaired = restore_data_vault_rack_floor(floor)
+    for x in (185, 280, 686, 748):
+        for y in (135, 340):
+            grain = ImageStat.Stat(repaired.crop((x - 6, y, x + 6, y + 20)))
+            assert grain.stddev[0] > 4 and abs(grain.mean[0] - 47) < 6
+    aisle = (306, 90, 660, 450)
+    assert repaired.crop(aisle).tobytes() == floor.crop(aisle).tobytes()
