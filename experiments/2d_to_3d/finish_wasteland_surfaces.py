@@ -15,7 +15,7 @@ from finish_cafe_floor import replace_floor_image
 from prepare_floor248 import (
     CRATERED_ROAD_WRECK_DONORS, restore_bunker_sandbag_floor, restore_cratered_skiff_water,
     restore_convoy_truck_paving, restore_donor_pavement, restore_metro_kiosk_floor,
-    restore_server_room_paving,
+    restore_inner_server_room_paving, restore_server_room_paving,
 )
 
 
@@ -521,9 +521,13 @@ if __name__ == "__main__":
     args = parser.parse_args()
     model = Glb(args.source)
     if args.server_room_floor_only:
-        if args.source.stem != "city_interior_server_room":
-            parser.error("--server-room-floor-only is specific to Server Room")
-        repair_embedded_floor(model, "Original interior floor", restore_server_room_paving)
+        floor_repair = {
+            "city_interior_server_room": restore_server_room_paving,
+            "cybercity_inner_05_server_room": restore_inner_server_room_paving,
+        }.get(args.source.stem)
+        if floor_repair is None:
+            parser.error("--server-room-floor-only requires Server Room or Inner 05 Server Room")
+        repair_embedded_floor(model, "Original interior floor", floor_repair)
     elif args.convoy_truck_floor_only:
         if args.source.stem != "wasteland_outdoor_11_convoy_crossing":
             parser.error("--convoy-truck-floor-only is specific to Convoy Crossing")

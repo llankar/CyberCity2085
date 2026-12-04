@@ -230,6 +230,23 @@ def restore_server_room_paving(floor):
     return restore_donor_pavement(floor, floor, survey, donors, opacity=.96)
 
 
+def restore_inner_server_room_paving(floor):
+    """Rebuild the four rows of steel under the eight removable Inner 05 racks."""
+    bays = ((338, 386), (407, 451), (502, 550), (599, 648))
+    sample_columns = ((316, 334), (389, 405), (552, 572), (574, 597))
+    footprints = {}
+    donors = {}
+    for row, (top, bottom) in enumerate(((153, 275), (278, 397))):
+        for column, ((left, right), (sample_left, sample_right)) in enumerate(zip(bays, sample_columns)):
+            name = f"inner_rack_{row}_{column}"
+            footprints[name] = (left, top, right, bottom)
+            donors[name] = (sample_left, top + 8, sample_right, bottom - 8)
+    survey = {"canvas_size": (980, 552), "walls": [
+        {"id": name, "rect": bounds} for name, bounds in footprints.items()
+    ]}
+    return restore_donor_pavement(floor, floor, survey, donors, opacity=.96)
+
+
 def restore_bunker_sandbag_floor(floor):
     """Put steel floor detail under the bunker sandbag cutaways."""
     survey = {"canvas_size": (980, 552), "walls": [
@@ -659,6 +676,8 @@ def main():
         result = restore_convoy_truck_paving(result)
     if args.map == "city_interior_server_room":
         result = restore_server_room_paving(result)
+    if args.map == "cybercity_inner_05_server_room":
+        result = restore_inner_server_room_paving(result)
     result.save(out/'floor.png')
     Image.fromarray(mask).save(out/'replacement_mask.png')
     assert source.read_bytes()==raw

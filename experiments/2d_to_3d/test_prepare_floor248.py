@@ -239,3 +239,23 @@ def test_server_room_cutaway_paving_preserves_service_grilles():
         assert repaired.getpixel(point)[0] >= 67
     bounds = (259, 117, 281, 426)
     assert repaired.crop(bounds).tobytes() == floor.crop(bounds).tobytes()
+
+
+def test_inner_server_room_repairs_rack_bays_without_changing_cable_trunks():
+    from PIL import ImageDraw
+    from prepare_floor248 import restore_inner_server_room_paving
+
+    floor = Image.new("RGB", (980, 552), (70, 75, 80))
+    draw = ImageDraw.Draw(floor)
+    for x in (350, 425, 515, 615):
+        for y in (190, 315):
+            draw.rectangle((x, y, x + 12, y + 15), fill=(24, 27, 35))
+    draw.rectangle((654, 150, 707, 426), fill=(120, 63, 24))
+
+    repaired = restore_inner_server_room_paving(floor)
+
+    for x in (355, 430, 520, 620):
+        for y in (195, 320):
+            assert repaired.getpixel((x, y))[0] >= 67
+    bounds = (653, 149, 708, 427)
+    assert repaired.crop(bounds).tobytes() == floor.crop(bounds).tobytes()
