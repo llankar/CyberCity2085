@@ -3057,3 +3057,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-BURST-LAST-IMPACT — Resolve visible burst feedback and release the enemy phase when the final projectile arrives.
 
 - [x] 3D-PRODUCTION-ROAD-SELECTION — Preserve the approved Freeway and Overpass finishes in Windows staging.
+
+- [x] TACTICAL-SUPPORT-ENERGY-AUDIO — Route Titan Rail Shot and K-9 Shock Burst to the existing energy weapon audio.

@@ -1976,7 +1976,7 @@ func _attack_audio_event(_attacker: Dictionary, action_name: String, attack_type
 		return "fire_sniper"
 	if "pistol" in normalized_action:
 		return "fire_pistol"
-	if "laser" in normalized_action or "plasma" in normalized_action:
+	if "laser" in normalized_action or "plasma" in normalized_action or normalized_action in ["rail shot", "shock burst"]:
 		return "fire_laser"
 	return "fire"
 

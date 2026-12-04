@@ -111,11 +111,18 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 		seed(roll_seed)
 	seed(roll_seed)
 	var area_attack := action == "Grenade"
+	var audio_events: Array[String] = []
+	var audio_signal: Signal = root.get_node("CombatSignals").audio_event
+	var record_audio := func(event: String): audio_events.append(event)
+	audio_signal.connect(record_audio)
 	if area_attack:
 		scene.selected_action = action
 		scene._apply_missile_salvo(cells[0])
 	else:
 		scene._attack_enemy(0, action)
+	audio_signal.disconnect(record_audio)
+	if action in ["Rail Shot", "Shock Burst"]:
+		assert(audio_events.count("fire_laser") == 1 and "fire" not in audio_events, str(audio_events))
 	await process_frame
 	board.sync_environment_actors(scene._unit_tokens, "p0")
 	if animation.current_animation != ("Melee" if melee else "Shoot"):
