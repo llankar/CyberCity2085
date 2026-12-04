@@ -1,5 +1,6 @@
 """Regrade exposed surfaces while retaining the original map geometry and textures."""
 import argparse
+import json
 from copy import deepcopy
 from io import BytesIO
 from pathlib import Path
@@ -255,6 +256,58 @@ def finish_wasteland_partitions(materials, concrete_tint):
         baseColorFactor=[.075, .068, .059, 1], metallicFactor=.12, roughnessFactor=.92)
 
 
+def finish_freeway_cutaway_floor(model, walls_path):
+    """Replace the inpainted building interiors exposed by cutaway."""
+    doc = model.doc
+    floor = next(m for m in doc["materials"] if m["name"] == "Original avenue pavement")
+    color = floor["pbrMetallicRoughness"]["baseColorTexture"]
+    texture = doc["textures"][color["index"]]
+    image = doc["images"][texture["source"]]
+    view = doc["bufferViews"][image["bufferView"]]
+    start = view.get("byteOffset", 0)
+    with Image.open(BytesIO(model.bin[start:start + view["byteLength"]])) as source:
+        pavement = source.convert("RGB")
+    walls = json.loads(walls_path.read_text(encoding="utf-8"))["walls"]
+    random = np.random.default_rng(2085)
+    for wall in walls:
+        if not wall["id"].endswith(("_block", "_corner", "_mid")):
+            continue
+        polygon = [(round(u * pavement.width), round(v * pavement.height))
+                   for u, v in wall["outline_uv"]]
+        left, top = np.min(polygon, axis=0)
+        right, bottom = np.max(polygon, axis=0)
+        width, height = right - left, bottom - top
+        mask = Image.new("L", (width, height))
+        ImageDraw.Draw(mask).polygon([(x - left, y - top) for x, y in polygon], fill=255)
+        mask = mask.filter(ImageFilter.GaussianBlur(8))
+        y, x = np.ogrid[:height, :width]
+        row = (y + top) // 84
+        column = (x + left + (row % 2) * 42) // 84
+        tone = 49 + (row * 13 + column * 7) % 13
+        seam = ((y + top) % 84 < 3) | ((x + left + (row % 2) * 42) % 84 < 3)
+        detail = tone - seam * 18 + random.normal(0, 3.2, (height, width))
+        tile = np.rint(detail[..., None] * [0.95, 1, 1.08]).clip(0, 255).astype(np.uint8)
+        pavement.paste(Image.fromarray(tile), (left, top), mask)
+    # Keep the existing texture index so every road surface retains its UVs.
+    encoded = BytesIO()
+    pavement.save(encoded, "PNG")
+    old_length = view["byteLength"]
+    new_length = encoded.tell()
+    padding = -(new_length - old_length) % 4
+    change = new_length + padding - old_length
+    for other in doc["bufferViews"]:
+        if other is view:
+            continue
+        offset = other.get("byteOffset", 0)
+        if offset >= start + old_length:
+            other["byteOffset"] = offset + change
+        elif offset + other["byteLength"] > start:
+            raise ValueError("Pavement image overlaps another buffer view")
+    model.bin[start:start + old_length] = encoded.getvalue() + b"\0" * padding
+    view["byteLength"] = new_length
+    image["mimeType"] = "image/png"
+
+
 def finish_surfaces(model, map_id):
     materials = {material["name"]: material for material in model.doc["materials"]}
     if map_id == "wasteland_outdoor_02_ashfield_ruins":
@@ -323,7 +376,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--freeway-cutaway-walls", type=Path)
     args = parser.parse_args()
     model = Glb(args.source)
-    finish_surfaces(model, args.source.stem)
+    if args.freeway_cutaway_walls:
+        finish_freeway_cutaway_floor(model, args.freeway_cutaway_walls)
+    else:
+        finish_surfaces(model, args.source.stem)
     model.save(args.output)

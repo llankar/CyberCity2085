@@ -3042,4 +3042,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-OVERPASS-FRACTURES — Weather exposed concrete on Collapsed Overpass and verify the result in native Godot.
 
 - [x] 3D-FREEWAY08-RAIL-WEAR — Finish galvanized guardrail surfaces and verify at tactical zoom.
-- [ ] 3D-FREEWAY08-CENTRAL-ISLAND — Restore readable central island surface detail.
+- [x] 3D-FREEWAY08-CENTRAL-ISLAND — Restore readable central island surface detail.
