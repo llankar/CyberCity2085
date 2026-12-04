@@ -3138,3 +3138,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Recherche des cases opaques indexée. Mesure et parité LOS sur Server Room et les 122 relevés. Le reste de la finition 3D et la livraison sont ouverts.
 
 - DONE — Index et empreintes des ressources 3D sélectionnées pour Windows actualisés. TODO — résoudre l’écart de matériau de sol sur Control Center avant livraison.
+
+- DONE — Finition mate de Control Center rétablie et sélection Windows actualisée. Rapport de préproduction : 58 tests réussis.
