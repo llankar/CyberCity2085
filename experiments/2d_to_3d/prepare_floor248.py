@@ -192,11 +192,17 @@ CAFE_FLOOR_DONORS = {
     "cybercity_inner_11_cyber_cafe": {
         "central_table": (514, 229, 554, 361),
     },
+    "city_interior_penthouse_atrium": {
+        "center_planter_w": (359, 225, 392, 303),
+        "center_planter_e": (565, 225, 600, 305),
+        "table_w": (352, 254, 391, 327),
+        "table_e": (680, 258, 713, 324),
+    },
 }
 
 
 def restore_cafe_gaming_floor(floor, original, survey, repair_mask, map_name="city_interior_cyber_cafe"):
-    """Continue the original aisle tilework under the two gaming rows."""
+    """Continue the original aisle tilework under surveyed furniture."""
     return restore_donor_pavement(floor, original, survey, CAFE_FLOOR_DONORS[map_name],
                                   repair_mask=repair_mask, opacity=1.0)
 
