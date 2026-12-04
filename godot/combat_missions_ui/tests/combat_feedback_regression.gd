@@ -42,6 +42,7 @@ func run() -> void:
 	assert(scene.status_line.begins_with("Shot blocked"), "in-range obstruction uses generic accurate wording")
 	assert(JSON.stringify([scene.player_units,scene.enemy_units])==before)
 	assert(scene._hud.target_info.chance_label=="LINE OF FIRE BLOCKED")
+	assert(not scene._hud.target_info.has("hp_loss_on_hit"))
 	board._opaque_cells.clear()
 	scene.player_units[0].merge({"name": "Phantom", "role": "robot", "aim": 5,
 		"available_actions": ["EMP Pulse", "Sensor Lock"]}, true)
@@ -57,9 +58,11 @@ func run() -> void:
 	assert(caption.position.y + caption.size.y <= lock_button.size.y)
 	scene._update_visual_context()
 	var emp_label: String = scene._hud.target_info.chance_label
+	assert(scene._hud.target_info.hp_loss_on_hit == 5)
 	scene.selected_action = "Sensor Lock"
 	scene._update_visual_context()
 	var lock_label: String = scene._hud.target_info.chance_label
+	assert(scene._hud.target_info.hp_loss_on_hit == 3)
 	assert(emp_label.begins_with("SHOT: ") and lock_label.begins_with("SHOT: "))
 	assert(int(lock_label.get_slice(" ", 1)) - int(emp_label.get_slice(" ", 1)) == 20,
 		"Both previews use the same cover and show Sensor Lock's precision bonus")
@@ -77,11 +80,27 @@ func run() -> void:
 	scene.selected_action = "Mind Spike"
 	scene._update_visual_context()
 	assert(scene._hud.target_info.chance_label == "PSI: 50 %")
+	assert(scene._hud.target_info.hp_loss_on_hit == scene._action_damage("Mind Spike"))
 	scene.player_units[0]["aim"] = 28
 	scene.selected_action = "Rifle Burst"
 	scene._update_visual_context()
 	assert(scene._hud.target_info.chance_label == "SHOT: 81 % · COVER −14")
 	board._blocked.erase(cover_cell)
+	var enemy_hp: int = scene.enemy_units[0].hp
+	scene.enemy_units[0].position = Vector2i(6, 5)
+	scene.player_units[0].melee_power = 15
+	scene.selected_action = "Katana Slash"
+	scene._update_visual_context()
+	assert(scene._hud.target_info.hp_loss_on_hit == scene._action_damage("Katana Slash") + 5)
+	scene.enemy_units[0].hp = 2
+	scene._update_visual_context()
+	assert(scene._hud.target_info.hp_loss_on_hit == 2, "Preview caps HP loss at the target's remaining HP")
+	scene.enemy_units[0].hp = enemy_hp
+	scene.player_units[0].ap = 0
+	scene._update_visual_context()
+	assert(not scene._hud.target_info.has("hp_loss_on_hit"))
+	scene.player_units[0].ap = 4
+	scene.enemy_units[0].position = Vector2i(7, 5)
 	var impacts: Array[String] = []
 	var record_impact := func(event: String):
 		if event.begins_with("hit"):

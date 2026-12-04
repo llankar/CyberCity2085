@@ -2076,10 +2076,7 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 			_auto_advance_unit()
 		return
 
-	var damage: int = _action_damage(action_name)
-	# Melee attacks gain a bonus from the attacker's melee_power (str + close_combat).
-	if _action_type(action_name) == "MELEE":
-		damage += int(attacker.get("melee_power", 0)) / 3
+	var damage := _player_damage_on_hit(attacker, action_name)
 	var hp_before := int(target.get("hp", 0))
 	_apply_hp_damage(target, damage, attacker)
 	enemy_units[target_index] = target
@@ -2380,6 +2377,12 @@ func _action_damage(action: String) -> int:
 func _action_ap_cost(action: String) -> int:
 	var def := _ACTION_DEFS.get(action, {}) as Dictionary
 	return int(def.get("ap", 1))
+
+func _player_damage_on_hit(attacker: Dictionary, action: String) -> int:
+	var damage := _action_damage(action)
+	if _action_type(action) == "MELEE":
+		damage += int(attacker.get("melee_power", 0)) / 3
+	return damage
 
 func _enemy_act(enemy_index: int) -> void:
 	var enemy   := enemy_units[enemy_index] as Dictionary
@@ -3863,6 +3866,8 @@ func _update_visual_context() -> void:
 			if lost_points > 0:
 				shot_label += " · COVER −%d" % lost_points
 		_hud.target_info["chance_label"] = shot_label
+		_hud.target_info["hp_loss_on_hit"] = mini(int(target.get("hp", 0)),
+			_player_damage_on_hit(active, selected_action))
 
 func _on_pointer_cell_hovered(cell: Vector2i) -> void:
 	if _action_type(selected_action) != "FIRE_AOE":

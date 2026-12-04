@@ -391,6 +391,10 @@ func _draw_target() -> void:
 	var shield := PackedVector2Array([Vector2(x+19,y+100),Vector2(x+29,y+97),Vector2(x+39,y+100),Vector2(x+38,y+113),Vector2(x+29,y+119),Vector2(x+20,y+113)])
 	draw_colored_polygon(shield,NEON)
 	_ds("DEFENSE: %d" % int(target_info.get("defense",0)),Vector2(x+53,y+116),18,TEXT)
+	if target_info.has("hp_loss_on_hit"):
+		var damage_label := "ON HIT: −%d HP" % int(target_info["hp_loss_on_hit"])
+		var label_width := ThemeDB.fallback_font.get_string_size(damage_label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
+		_ds(damage_label, Vector2(rect.end.x - 16 - label_width, y + 116), 16, WARN)
 	draw_arc(Vector2(x+29,y+141),10,0,TAU,24,WARN,1.5,true)
 	draw_line(Vector2(x+15,y+141),Vector2(x+43,y+141),WARN,1.5,true)
 	draw_line(Vector2(x+29,y+127),Vector2(x+29,y+155),WARN,1.5,true)

@@ -3206,3 +3206,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Identifier la carte de secours 2,5D dans le HUD et contrôler les deux modes dans Godot.
 
 - DONE — Phase à six robots avec modèles individuels exacts et dégâts identiques en standard et mouvements réduits. Mesures des temps d’image sur quatre cartes natives.
+
+- DONE — Fiche cible : perte de PV conditionnelle au toucher, calcul partagé avec la résolution et revue native en 720p et 1080p.
