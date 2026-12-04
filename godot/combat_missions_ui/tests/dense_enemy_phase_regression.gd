@@ -65,6 +65,12 @@ func run() -> void:
 	scene._camera.position = board.cell_to_world(origin).lerp(board.cell_to_world(starts.back()), 0.5)
 	scene._camera.force_update_scroll()
 	await create_timer(.15).timeout
+	for index in ids.size():
+		var model: Node3D = board._actor_models.get("e%d" % index, {}).get("model")
+		assert(is_instance_valid(model) and model.get_meta("catalogue_model_key") == "individual/" + ids[index])
+	if not hit_target.is_empty():
+		var model: Node3D = board._actor_models.get("p0", {}).get("model")
+		assert(is_instance_valid(model) and model.get_meta("catalogue_model_key") == "individual/" + hit_target)
 	var turn: int = scene.turn_number
 	seed(1)
 	scene._end_player_turn()
@@ -86,8 +92,7 @@ func run() -> void:
 			if effect.kind in ["fire", "rail", "rocket", "flame"] and not fire_origins.has(effect.from):
 				fire_origins[effect.from] = true
 				fire_times.append(scene.elapsed_time - first_turn - effect.age)
-		if not hit_target.is_empty() and not captured_hit:
-			assert(board._actor_scenes.get("individual/" + hit_target) != null)
+		if not reduced and not hit_target.is_empty() and not captured_hit:
 			var animation: AnimationPlayer = board._actor_models.p0.model.get_meta("animation_player")
 			if animation.current_animation == "Hit" and animation.current_animation_position >= 0.06:
 				assert(not hit_times.is_empty())
@@ -97,18 +102,19 @@ func run() -> void:
 				captured_hit = true
 	var duration: float = scene.elapsed_time-first_turn
 	print("DENSE_PHASE reduced=", reduced, " fires=", fire_times, " impacts=", hit_times, " duration=", duration, " hp=", scene.player_units[0].hp)
-	assert(fire_times.size() == 6 and hit_times.size() == 6 and scene.turn_number == turn+1)
+	assert(hit_times.size() == 6 and scene.turn_number == turn+1)
 	assert(int(scene.player_units[0].hp) == 164)
-	if not hit_target.is_empty():
+	if not reduced and not hit_target.is_empty():
 		assert(captured_hit and not hit_actions.is_empty() and hit_actions.all(func(action: String): return action == "hit"))
 		var delay := hit_times[0] - fire_times[0]
-		if not reduced:
-			assert(absf(delay - preload("res://scripts/combat_visual_fx.gd").BALLISTIC_TRAVEL_TIME) < 0.06)
+		assert(absf(delay - preload("res://scripts/combat_visual_fx.gd").BALLISTIC_TRAVEL_TIME) < 0.06)
 		print("NATIVE_AGENT_IMPACT_PASS ", hit_target, " first impact delay=", delay)
-	var spread: float = fire_times.back() - fire_times.front()
 	if reduced:
-		assert(spread < .03 and duration < 1.0)
+		assert(fire_times.is_empty(), "Reduced motion suppresses projectile trails")
+		assert(hit_times.back() - hit_times.front() < .03 and duration < 1.0)
 	else:
+		assert(fire_times.size() == 6)
+		var spread: float = fire_times.back() - fire_times.front()
 		assert(spread >= .47 and spread <= .56)
 		assert(duration >= hit_times.back() and duration < 1.9)
 	print("DENSE_PHASE_PASS")

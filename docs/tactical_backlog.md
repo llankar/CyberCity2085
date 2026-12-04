@@ -3204,3 +3204,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Boîtiers de signalisation Train Tunnel et panneaux Metro Interchange différenciés, sorties des voies vérifiées.
 
 - DONE — Identifier la carte de secours 2,5D dans le HUD et contrôler les deux modes dans Godot.
+
+- DONE — Phase à six robots avec modèles individuels exacts et dégâts identiques en standard et mouvements réduits. Mesures des temps d’image sur quatre cartes natives.
