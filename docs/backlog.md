@@ -1493,3 +1493,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - DONE — Identifier dans le journal Godot le rendu natif ou le repli 2,5D et sa cause. Vérifié sur Subway Platform.
 
 - DONE — Vérifier la référence GLB transmise par le pont sur Grid 7 et inventorier les 122 résolutions de carte pour les sources et le répertoire portable.
+
+- DONE — Identifier la configuration Ctrl+5 et capturer le déploiement natif de Grid 7 en Full HD avec contrôle des six modèles alliés.
