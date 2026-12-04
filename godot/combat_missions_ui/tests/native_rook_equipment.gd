@@ -7,9 +7,10 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 3 or (args.size() == 4 and args[3] in ["--plasma", "--overwatch"]),
-		"Expected handoff, actor directory, output directory and optional plasma or overwatch case")
+	assert(args.size() == 3 or (args.size() == 4 and args[3] in ["--plasma", "--overwatch", "--last-burst"]),
+		"Expected handoff, actor directory, output directory and optional combat case")
 	var reaction := "--overwatch" in args
+	var last_burst := "--last-burst" in args
 	var fire_action := "Plasma Burst" if args.size() == 4 else "Magnum Shot"
 	root.size = Vector2i(1920, 1080)
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
@@ -46,6 +47,10 @@ func run() -> void:
 	assert(not actor.get_meta("drawn_equipment", []).is_empty())
 	assert(not actor.get_meta("melee_equipment", []).is_empty())
 	assert(actor.has_meta("weapon_muzzle_socket") or actor.has_meta("weapon_muzzle_skeleton"))
+	if last_burst:
+		for unit: Dictionary in scene.player_units:
+			unit.ap = 0
+		rook.ap = scene._action_ap_cost(fire_action)
 	var ap: int = rook.ap
 	scene._on_unit_clicked(0, false)
 	if reaction:
@@ -62,6 +67,28 @@ func run() -> void:
 		scene._execute_action(fire_action)
 		scene._on_unit_clicked(0, true)
 	assert(rook.ap == ap - scene._action_ap_cost("Overwatch" if reaction else fire_action))
+	if last_burst:
+		if scene.turn_side == "player":
+			scene._end_player_turn()
+		scene.enemy_turn_timer = 0.0
+		var token = scene._unit_tokens.e0
+		var projectiles: Array = scene._visual_fx.effects.filter(
+			func(effect: Dictionary): return effect.kind == "plasma")
+		assert(projectiles.size() == 3 and scene._pending_player_impacts == 1)
+		assert(projectiles.back().age < projectiles.front().age)
+		assert(scene.turn_side == "enemy")
+		await create_timer(0.30).timeout
+		assert(scene._pending_player_impacts == 1 and not scene._enemy_handoff_pending)
+		assert(not is_instance_valid(token._feedback_label))
+		await RenderingServer.frame_post_draw
+		assert(root.get_texture().get_image().save_png(args[2].path_join("burst-in-flight.png")) == OK)
+		await create_timer(0.23).timeout
+		assert(scene._pending_player_impacts == 0 and is_instance_valid(token._feedback_label))
+		await RenderingServer.frame_post_draw
+		assert(root.get_texture().get_image().save_png(args[2].path_join("burst-result.png")) == OK)
+		print("NATIVE_ROOK_LAST_BURST_PASS")
+		quit()
+		return
 	var player: AnimationPlayer = field.actor_animation_player("p0")
 	var carbine: Array = actor.get_meta("carbine_equipment", [])
 	var uses_carbine := fire_action == "Plasma Burst"

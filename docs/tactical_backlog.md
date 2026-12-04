@@ -3053,3 +3053,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-PLAYER-PSI-IMPACT — Distinguish landed and missed player Mind Spike effects and defer target feedback to contact.
 
 - [x] TACTICAL-BALLISTIC-MISS-FEEDBACK — Offset missed tracers and reserve impact effects for landed attacks.
+
+- [x] TACTICAL-BURST-LAST-IMPACT — Resolve visible burst feedback and release the enemy phase when the final projectile arrives.

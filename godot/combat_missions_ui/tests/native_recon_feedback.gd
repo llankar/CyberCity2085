@@ -154,7 +154,7 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
 		assert(root.get_texture().get_image().save_png(output.path_join(effect_kind + "-flight.png")) == OK)
-	await create_timer(0.22).timeout
+	await create_timer(0.46 if "Burst" in action else 0.22).timeout
 	assert(is_instance_valid(token._feedback_label))
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
