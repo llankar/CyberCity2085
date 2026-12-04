@@ -1535,3 +1535,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - DONE — Afficher le Mono-Knife à la place du katana lors de Silent Kill pour Rook.
 
 - DONE — Faire partir le traceur de Longshot du canon de son fusil 3D intégré.
+
+- DONE — Corriger le pan de manteau de Longshot qui s’étire pendant le tir de précision.

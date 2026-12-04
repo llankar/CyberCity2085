@@ -1344,7 +1344,18 @@ func verify_longshot(scene, occupied: Array, output: String) -> void:
 	await create_timer(0.13).timeout
 	await RenderingServer.frame_post_draw
 	assert(root.get_texture().get_image().save_png(output.path_join("precision-tracer.png")) == OK)
-	await create_timer(0.30).timeout
+	var camera: Camera2D = scene._camera
+	camera.zoom = Vector2.ONE * scene._close_zoom()
+	camera.position = board.actor_body_center("p1")
+	camera.force_update_scroll()
+	var player: AnimationPlayer = board.actor_animation_player("p1")
+	var contact_deadline := Time.get_ticks_msec() + 500
+	while player.current_animation == "Shoot" and player.current_animation_position < 0.22 and Time.get_ticks_msec() < contact_deadline:
+		await process_frame
+	assert(player.current_animation == "Shoot", "Longshot must remain in the firing pose at contact")
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(output.path_join("precision-close.png")) == OK)
+	await create_timer(0.22).timeout
 	assert(scene._unit_tokens.e0.displayed_hp() == 89)
 	assert(audio.has("hit_organic"))
 	print("NATIVE_LONGSHOT_PASS distance=", absi(target_cell.x - origin.x) + absi(target_cell.y - origin.y))
