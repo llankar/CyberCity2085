@@ -70,12 +70,44 @@ func run() -> void:
 	if field.environment_quarter_turns != 3 or field.world_to_cell(field.cell_to_world(Vector2i(8, 10))) != Vector2i(8, 10):
 		push_error("Restored rotation displaced the tactical grid")
 		passed = false
-	checkpoint.restore_camera({"camera": {"position": [250.0, 300.0], "zoom": 3.0}}, combat)
+	checkpoint.restore_camera({"camera": {"position": [250.0, 300.0], "zoom": 3.0,
+		"visual_mode": true, "native_map": true, "top_down": false}}, combat)
 	if not is_equal_approx(combat._camera.zoom.x, combat._close_zoom()):
 		push_error("Restored checkpoint exceeded native 3D zoom cap")
+		passed = false
+	var args := OS.get_cmdline_user_args()
+	if not args.is_empty() and not verify_actor_sampling(field, args[0]):
 		passed = false
 	combat._camera.queue_free()
 	combat.free()
 	if passed:
 		print("Native 3D zoom cap holds across four rotations")
 	quit(0 if passed else 1)
+
+func verify_actor_sampling(field, actor_root: String) -> bool:
+	field._actor_root = actor_root
+	for key in ["agent_samurai", "agent_diverse_16_heavy_breacher",
+			"robot_titan_combat", "enemy_giant_robot_13_salvage_warbot"]:
+		var packed: PackedScene = field._load_actor_scene("individual/" + key)
+		if packed == null:
+			push_error("Missing native actor: " + key)
+			return false
+		var actor := packed.instantiate()
+		var textured := 0
+		var mipmapped := 0
+		for mesh: MeshInstance3D in actor.find_children("*", "MeshInstance3D", true, false):
+			for index in mesh.mesh.get_surface_count():
+				var material := mesh.get_active_material(index) as BaseMaterial3D
+				if material == null or material.albedo_texture == null:
+					continue
+				textured += 1
+				var image := material.albedo_texture.get_image()
+				if material.texture_filter == BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC \
+						and image != null and image.has_mipmaps():
+					mipmapped += 1
+		actor.free()
+		if textured == 0 or mipmapped != textured:
+			push_error("Missing anisotropic mipmaps on %s (%d/%d)" % [key, mipmapped, textured])
+			return false
+		print("NATIVE_ACTOR_SAMPLING ", key, " ", mipmapped, "/", textured)
+	return true

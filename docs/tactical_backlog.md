@@ -3214,3 +3214,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Dernier impact : phase terminale claire, bannière de tour retirée et messages de victoire et d’échec distincts.
 
 - DONE — Reprise des anciens combats en 3D native avec recadrage quand le GLB devient disponible.
+
+- DONE — Contrôle natif du zoom restauré et du filtrage de quatre modèles exacts. La finition artistique reste à traiter par famille.
