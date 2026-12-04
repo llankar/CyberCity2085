@@ -242,5 +242,9 @@
   "maps_3d/cybercity_inner_10_penthouse_atrium.glb": {
     "source": "34c3de5d89a128134babeae25ba3a77bb06cb99ccba26fdf4411ebd628cdfc2e",
     "optimized": "e3cc98fa860f0a55f8db06a6a958ffa1ba046fdc04ebb14f4aa986fa95cb1e1f"
+  },
+  "maps_3d/wasteland_city_11_ruined_transit_plaza.glb": {
+    "source": "f12eb03c0b275e0d9aea094296bd2794e5f000e8c772ae908279436c5f4c1535",
+    "optimized": "07d089538935c0cebac6c1b248b960d6df1b4f3757fceb91e882b86397de6251"
   }
 }

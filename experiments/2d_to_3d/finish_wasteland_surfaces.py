@@ -383,6 +383,15 @@ def finish_surfaces(model, map_id):
         )
     elif map_id == "wasteland_city_03_collapsed_overpass":
         finish_overpass_fractures(model, materials)
+    elif map_id == "wasteland_city_11_ruined_transit_plaza":
+        wear = add_surface_wear(model, "Transit plaza chipped paint", 411, 118, 101, 34)
+        for name, tint in (
+            ("Corroded steel", [.21, .14, .10, 1]),
+            ("Faded blue enamel", [.07, .16, .19, 1]),
+            ("Faded station safety yellow", [.48, .32, .09, 1]),
+        ):
+            materials[name]["pbrMetallicRoughness"].update(
+                baseColorTexture={"index": wear}, baseColorFactor=tint, roughnessFactor=.88)
     elif map_id == "city_exterior_corporate_plaza":
         finish_corporate_plaza(model, materials)
     else:
