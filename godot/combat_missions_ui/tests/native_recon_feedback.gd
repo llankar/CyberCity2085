@@ -65,7 +65,7 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 		var emp_glyph: TextureRect = scene._hud._action_btns["EMP Pulse"].get_node("Glyph")
 		var lock_glyph: TextureRect = scene._hud._action_btns["Sensor Lock"].get_node("Glyph")
 		assert(emp_glyph.texture.get_image().get_data() != lock_glyph.texture.get_image().get_data())
-	var expected_icon: String = {"Grenade": "missile", "Shield Bash": "melee"}.get(action, "")
+	var expected_icon: String = {"Grenade": "missile", "Shield Bash": "shield_bash"}.get(action, "")
 	if not expected_icon.is_empty():
 		var reference := Image.new()
 		assert(reference.load_svg_from_string(FileAccess.get_file_as_string("res://icons/%s.svg" % expected_icon), 2.0) == OK)

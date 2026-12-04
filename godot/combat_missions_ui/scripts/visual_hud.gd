@@ -444,8 +444,10 @@ func _ensure_action_buttons(actions: Array[String]) -> void:
 		if "move" in name_lower: key = "move"
 		elif "defend" in name_lower: key = "defend"
 		elif "psi" in name_lower or action == "Mind Spike": key = "psi"
+		elif action == "Servo Punch": key = "servo_punch"
+		elif action == "Shield Bash": key = "shield_bash"
 		elif "slash" in name_lower or "blade" in name_lower or "punch" in name_lower \
-				or action in ["Silent Kill", "Stun Strike", "Shield Bash"]: key = "melee"
+				or action in ["Silent Kill", "Stun Strike"]: key = "melee"
 		elif "patch" in name_lower or name_lower == "first aid": key = "heal"
 		elif "overwatch" in name_lower: key = "watch"
 		elif "missile" in name_lower or action in ["Rocket Volley", "Grenade"]: key = "missile"

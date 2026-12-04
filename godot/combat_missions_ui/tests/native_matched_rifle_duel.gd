@@ -20,6 +20,11 @@ func run() -> void:
 	assert(board.has_environment_model() and scene.player_units.size() == 1 and scene.enemy_units.size() == 1)
 	var actor: Dictionary = scene.player_units[0]
 	assert(attack in actor.available_actions)
+	if servo:
+		var reference := Image.new()
+		assert(reference.load_svg_from_string(FileAccess.get_file_as_string("res://icons/servo_punch.svg"), 2.0) == OK)
+		var glyph: TextureRect = scene._hud._action_btns[attack].get_node("Glyph")
+		assert(glyph.texture.get_image().get_data() == reference.get_data())
 	var hostile: Dictionary = scene.enemy_units[0]
 	var origin: Vector2i = actor.position
 	var target := Vector2i(-1, -1)
