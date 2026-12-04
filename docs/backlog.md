@@ -1491,3 +1491,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - 3D-PORTABLE-SQUAD-CUTAWAY — DONE pour le candidat autonome Windows. L'assemblage SkipInstaller et SkipTests intègre l'occultation du bas du corps des alliés en cadrage escouade. 352 empreintes et 122 identifiants de carte vérifiés. Smoke intégré et smoke isolé avec sauvegarde relue. Le Godot embarqué passe les contrôles synthétique et sur obstacles natifs, ainsi que les captures de combat, sur Blacksite Lab, Subway Platform et Ruined Clinic 08. Candidat E:/CyberCity2085-builds/cybercity-build-87606d1f283a41579e2b24009b0b803b/dist/CyberCity2085, preuves sur E:/CyberCity2085-3d-lab/outputs/interior-authored-ally-cutaway/portable-proof. Suite : revenir aux familles dont la lisibilité reste insuffisante et aux actions tactiques encore ouvertes.
 
 - DONE — Identifier dans le journal Godot le rendu natif ou le repli 2,5D et sa cause. Vérifié sur Subway Platform.
+
+- DONE — Vérifier la référence GLB transmise par le pont sur Grid 7 et inventorier les 122 résolutions de carte pour les sources et le répertoire portable.
