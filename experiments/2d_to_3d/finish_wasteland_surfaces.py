@@ -403,6 +403,16 @@ def finish_surfaces(model, map_id):
         worktop["normalTexture"] = {**concrete["normalTexture"], "scale": .26}
     elif map_id == "wasteland_inner_06_maintenance_depot":
         finish_wasteland_partitions(materials, [.51, .47, .40, 1])
+    elif map_id == "wasteland_inner_04_bunker_command_post":
+        grain = add_surface_wear(model, "Bunker canvas and equipment wear", 404, 118, 100, 33)
+        for name, tint, metal, roughness in (
+            ("Bunker dark furniture steel", [.15, .16, .14, 1], .30, .88),
+            ("Bunker olive crate enamel", [.19, .23, .12, 1], .27, .86),
+            ("Bunker worn sandbag canvas", [.31, .224, .136, 1], 0, .95),
+        ):
+            materials[name]["pbrMetallicRoughness"].update(
+                baseColorTexture={"index": grain}, baseColorFactor=tint,
+                metallicFactor=metal, roughnessFactor=roughness)
     elif map_id == "wasteland_inner_08_data_relay_room":
         grain = add_surface_wear(model, "Relay room oxidized equipment grain", 248, 111, 117, 24)
         for name, tint, metal in (

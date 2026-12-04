@@ -3196,3 +3196,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Émail bleu patiné sur Cratered Waterfront, comparaison native et sélection Windows actualisée.
 
 - DONE — Patine des armoires et des serveurs Data Relay Room, carte partagée 08/13 vérifiée et retenue par le sélecteur Windows.
+
+- DONE — Patine du mobilier Bunker Command Post 04/09 et cadrage des baies centrales de Data Relay Room.
