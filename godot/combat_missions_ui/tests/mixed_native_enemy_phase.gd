@@ -20,9 +20,13 @@ func run() -> void:
 	if args.size() >= 4:
 		actors["psi"] = args[3]
 	var solo_psi := args.size() >= 5 and args[4] == "--solo-psi"
-	var generated := args.size() >= 5 and not solo_psi
+	var solo_heavy := args.size() >= 5 and args[4] == "--solo-heavy"
+	var solo := solo_psi or solo_heavy
+	var generated := args.size() >= 5 and not solo
 	if solo_psi:
 		actors = {"psi": actors.psi}
+	elif solo_heavy:
+		actors = {"heavy": "enemy_raider_heavy"}
 	var legacy_mutants := generated and args[4] == "mutant" and OS.has_environment("CYBERCITY_TEST_LEGACY_MUTANTS")
 	if generated and args[4] == "raider":
 		actors.erase("heavy")
@@ -34,7 +38,7 @@ func run() -> void:
 		mission.merge({"id": mission_id, "enemy_theme": args[4],
 			"risk_level": 7, "starting_enemy_count": 6}, true)
 	root.size = Vector2i(1920, 1080)
-	var map_id := args[6] if args.size() == 7 else ("city_interior_server_room" if solo_psi
+	var map_id := args[6] if args.size() == 7 else ("city_interior_server_room" if solo
 		else "wasteland_outdoor_11_convoy_crossing")
 	var robot_names := {"robot_k9_breacher": "K-9 Breacher", "robot_titan_combat": "Titan Combat Robot"}
 	var robot_actions := {
@@ -162,7 +166,7 @@ func run() -> void:
 			print("NATIVE_LEGACY_MUTANT ", roles[index], " ", id)
 		if roles[index] == "commander":
 			assert(id == actors.commander, "Raider commander must load its faction model")
-	if not defender_id.is_empty() and not solo_psi:
+	if not defender_id.is_empty() and not solo:
 		if strict_3d and board._actor_models.p0.model.get_meta("catalogue_model_key") != "individual/" + defender_id:
 			push_error("Expected the requested defender model: " + defender_id)
 			quit(1)
@@ -170,12 +174,12 @@ func run() -> void:
 		if not await verify_defend(scene, board, defender_id, output):
 			quit(1)
 			return
-	if solo_psi:
+	if solo:
 		scene._camera.position = board.cell_to_world(origin).lerp(board.cell_to_world(enemies[0].position), .5)
 		scene._camera.zoom = Vector2.ONE * scene._close_zoom()
 		scene._camera.force_update_scroll()
 		await RenderingServer.frame_post_draw
-		assert(root.get_texture().get_image().save_png(output.path_join("psi-idle.png")) == OK)
+		assert(root.get_texture().get_image().save_png(output.path_join(str(roles[0]) + "-idle.png")) == OK)
 	if generated:
 		scene._camera.position = board.cell_to_world(origin).lerp(board.cell_to_world(enemies[1].position), 0.5)
 		scene._camera.zoom = Vector2.ONE * scene._close_zoom()
@@ -209,7 +213,7 @@ func run() -> void:
 						model.to_global(bounds.get_center())))
 					assert(origins.back().from.is_equal_approx(body_center))
 				observed[roles[index]] = expected
-				if solo_psi:
+				if solo:
 					await create_timer(.11).timeout
 				if uses_default_map and generated and args[4] == "raider" and roles[index] in ["sniper", "commander"]:
 					await create_timer(0.10).timeout
@@ -222,6 +226,8 @@ func run() -> void:
 			required.append("commander")
 	assert(scene.turn_number == turn + 1 and observed.has_all(required),
 		str(observed))
+	if solo_heavy:
+		assert(scene.player_units[0].hp < 200, "The Raider Heavy shot must resolve before returning control")
 	if strict_3d and not verify_native_actors(scene, board):
 		return
 	print("MIXED_NATIVE_PHASE_PASS ", map_id, " ", observed, " HP=", scene.player_units[0].hp)
