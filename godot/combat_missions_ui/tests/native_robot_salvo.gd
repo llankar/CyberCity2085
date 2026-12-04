@@ -16,7 +16,8 @@ func run() -> void:
 		"Expected catalogue, evidence directory and optional scenario")
 	var robot := args[3] if args.size() == 4 else "robot_combat"
 	var robot_names := {"robot_combat": "Combat Robot", "robot_k9_breacher": "K-9 Breacher",
-		"robot_titan_combat": "Titan Combat Robot"}
+		"robot_titan_combat": "Titan Combat Robot",
+		"robot_recruit_assault": "Bastion", "robot_recruit_sentinel": "Sentinel"}
 	assert(robot_names.has(robot))
 	var reduced_motion := "--reduced-motion" in args
 	var natural_handoff := "--natural-handoff" in args
@@ -208,7 +209,7 @@ func run() -> void:
 		return
 	var player: AnimationPlayer = launcher.get_meta("animation_player")
 	assert(launcher.get_meta("catalogue_model_key") == "individual/" + robot)
-	if robot != "robot_combat":
+	if robot in ["robot_k9_breacher", "robot_titan_combat"]:
 		assert(player.has_animation("MissileSalvo"))
 	var expected_clip := "MissileSalvo" if player.has_animation("MissileSalvo") else "Shoot"
 	if not reduced_motion:
