@@ -3963,10 +3963,9 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 			return VisualFX.SERVO_PUNCH_CONTACT_TIME
 		attacker.play_action("melee", toward)
 		return 0.0
-	var animation_action := kind
-	if kind in VisualFX.BALLISTIC_KINDS:
-		animation_action = _battlefield.firing_animation_action(attacker_key, action_name) \
-			if visual_mode and not attacker.model_body_visible else "fire"
+	var animation_action := "fire" if kind in VisualFX.BALLISTIC_KINDS else kind
+	if visual_mode and not attacker.model_body_visible:
+		animation_action = _battlefield.weapon_animation_action(attacker_key, action_name, animation_action)
 	attacker.play_action(animation_action, toward)
 	if kind == "psi" and _battlefield.has_method("actor_body_center") and not attacker.model_body_visible:
 		_battlefield.sync_environment_actor(_unit_tokens, attacker_key)

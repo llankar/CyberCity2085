@@ -1531,3 +1531,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - DONE — Sélectionner la carabine ou le pistolet de Rook en fonction de Plasma Burst ou Magnum Shot.
 
 - DONE — Vérifier l’animation et la bouche de la carabine avec les actions de Rook transmises par le pont sur Grid 7.
+
+- DONE — Afficher le Mono-Knife à la place du katana lors de Silent Kill pour Rook.

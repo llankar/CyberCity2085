@@ -4,6 +4,8 @@ import argparse
 from copy import deepcopy
 from pathlib import Path
 
+import numpy as np
+
 from equip_rook_candidate import copy_finish
 from glb_document import Glb
 
@@ -44,6 +46,33 @@ def merge(actor: Glb, candidate: Glb) -> None:
     target["animations"].append(clip)
 
 
+def add_short_blade(actor: Glb) -> None:
+    """Derive a compact mono-blade from the authored katana mesh."""
+    doc = actor.doc
+    katana_index, katana = next(
+        (index, node) for index, node in enumerate(doc["nodes"])
+        if node["name"] == "EquipmentMelee_Katana"
+    )
+    parent = next(node for node in doc["nodes"] if katana_index in node.get("children", []))
+    blade = deepcopy(doc["meshes"][katana["mesh"]]["primitives"][0])
+    attributes = blade["attributes"]
+    points = np.frombuffer(actor.values(attributes["POSITION"]), "<f4").reshape(-1, 3)
+    normals = np.frombuffer(actor.values(attributes["NORMAL"]), "<f4").reshape(-1, 3)
+    axis = np.linalg.svd(points - points.mean(axis=0), full_matrices=False)[2][0]
+    shorten = np.eye(3) - .70 * np.outer(axis, axis)
+    grip = points[np.argsort(np.linalg.norm(points, axis=1))[:24]].mean(axis=0)
+    points = (points - grip) @ shorten.T + grip
+    normals = normals @ np.linalg.inv(shorten)
+    normals /= np.linalg.norm(normals, axis=1, keepdims=True)
+    attributes["POSITION"] = actor.add_floats(points.ravel(), len(points), "VEC3")
+    doc["accessors"][attributes["POSITION"]].update(
+        min=points.min(axis=0).tolist(), max=points.max(axis=0).tolist())
+    attributes["NORMAL"] = actor.add_floats(normals.ravel(), len(normals), "VEC3")
+    parent["children"].append(len(doc["nodes"]))
+    doc["nodes"].append({"name": "EquipmentKnife_MonoKnife", "mesh": len(doc["meshes"])})
+    doc["meshes"].append({"primitives": [blade]})
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for path in ("base", "candidate", "output"):
@@ -53,4 +82,5 @@ if __name__ == "__main__":
         parser.error("Choose a separate output path")
     rook = Glb(args.base)
     merge(rook, Glb(args.candidate))
+    add_short_blade(rook)
     rook.save(args.output)

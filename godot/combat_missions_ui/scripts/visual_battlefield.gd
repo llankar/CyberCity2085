@@ -456,11 +456,14 @@ func _update_environment_uvs(camera: Camera3D) -> void:
 		_environment_uvs.append(camera.unproject_position(corner) / Vector2(_environment_view.size))
 
 
-func firing_animation_action(key: String, action_name: String) -> String:
+func weapon_animation_action(key: String, action_name: String, fallback: String) -> String:
 	var actor: Node3D = _actor_models.get(key, {}).get("model")
-	if action_name == "Plasma Burst" and is_instance_valid(actor) and actor.has_meta("carbine_muzzle"):
-		return "carbine_fire"
-	return "fire"
+	if is_instance_valid(actor):
+		if action_name == "Plasma Burst" and actor.has_meta("carbine_muzzle"):
+			return "carbine_fire"
+		if action_name == "Silent Kill" and actor.has_meta("knife_equipment"):
+			return "knife_melee"
+	return fallback
 
 
 func weapon_muzzle_position(key: String, tokens: Dictionary, sample_time := 0.22) -> Vector2:
@@ -948,6 +951,11 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		actor.set_meta("drawn_equipment", body.find_children("EquipmentDrawn_*", "Node3D", true, false))
 		actor.set_meta("holstered_equipment", body.find_children("EquipmentHolstered_*", "Node3D", true, false))
 		actor.set_meta("melee_equipment", body.find_children("EquipmentMelee_*", "Node3D", true, false))
+		var knife := body.find_children("EquipmentKnife_*", "Node3D", true, false)
+		if not knife.is_empty():
+			for part: Node3D in knife:
+				part.hide()
+			actor.set_meta("knife_equipment", knife)
 		actor.set_meta("heal_equipment", body.find_children("EquipmentHeal_*", "Node3D", true, false))
 		var throw_equipment := body.find_children("EquipmentThrown_*", "Node3D", true, false)
 		if not throw_equipment.is_empty():
@@ -1145,7 +1153,7 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 		"move": ["walk", "wheel_roll"], "fire": ["shootstudy", "pistol_attack", "shoot"],
 		"carbine_fire": ["carbinefire"],
 		"missile_salvo": ["missilesalvo", "shoot"],
-		"melee": ["melee", "attack"], "servo_punch": ["melee", "attack"],
+		"melee": ["melee", "attack"], "knife_melee": ["melee", "attack"], "servo_punch": ["melee", "attack"],
 		"psi": ["psicast"], "heal": ["medicalaid"],
 		"cover": ["coverstudy", "crouch"], "hit": ["hit"], "death": ["death"],
 	}.get(action, [])
@@ -1168,6 +1176,8 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 					prop.visible = not equipment_drawn
 				for prop: Node3D in actor.get_meta("melee_equipment", []):
 					prop.visible = action in ["melee", "servo_punch"] and pattern in patterns
+				for prop: Node3D in actor.get_meta("knife_equipment", []):
+					prop.visible = action == "knife_melee" and pattern in patterns
 				for prop: Node3D in actor.get_meta("heal_equipment", []):
 					prop.visible = action == "heal" and pattern in patterns
 				for prop: Node3D in actor.get_meta("throw_equipment", []):

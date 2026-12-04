@@ -125,7 +125,12 @@ func run() -> void:
 	if not await capture_pose(player, "Melee", 0.5, args[2].path_join(melee_action.to_lower().replace(" ", "-") + ".png")):
 		quit(1)
 		return
-	assert(actor.get_meta("melee_equipment").all(func(part: Node3D): return part.is_visible_in_tree()))
+	var knife: Array = actor.get_meta("knife_equipment", [])
+	var uses_knife := melee_action == "Silent Kill"
+	if uses_knife:
+		assert(not knife.is_empty(), "Silent Kill must draw the Mono-Knife")
+	assert(knife.all(func(part: Node3D): return part.is_visible_in_tree() == uses_knife))
+	assert(actor.get_meta("melee_equipment").all(func(part: Node3D): return part.is_visible_in_tree() != uses_knife))
 	assert(actor.get_meta("drawn_equipment").all(func(part: Node3D): return not part.is_visible_in_tree()))
 	assert(actor.get_meta("carbine_equipment", []).all(func(part: Node3D): return not part.is_visible_in_tree()))
 	await create_timer(0.55).timeout
@@ -138,6 +143,7 @@ func run() -> void:
 		quit(1)
 		return
 	assert(actor.get_meta("melee_equipment").all(func(part: Node3D): return not part.is_visible_in_tree()))
+	assert(knife.all(func(part: Node3D): return not part.is_visible_in_tree()))
 	assert(actor.get_meta("drawn_equipment").all(func(part: Node3D): return not part.is_visible_in_tree()))
 	print("NATIVE_ROOK_EQUIPMENT_PASS action=", fire_action, " overwatch=", reaction,
 		" fire_ap=", fire_ap, " muzzle=", muzzle, " heal=4")
