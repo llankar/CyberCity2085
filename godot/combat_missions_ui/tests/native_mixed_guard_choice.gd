@@ -113,15 +113,25 @@ func measure_cadence(scene, board, hostile_count: int, capture: String, mixed: b
 	seed(1)
 	var frame_times := PackedFloat64Array()
 	var last_draw := [Time.get_ticks_usec()]
+	var slow_frames: Array[Dictionary] = []
 	var record_draw := func() -> void:
 		var now := Time.get_ticks_usec()
-		frame_times.append((now - last_draw[0]) / 1000.0)
+		var interval_ms: float = (now - last_draw[0]) / 1000.0
+		if interval_ms >= 20.0:
+			var pending := 0
+			for queue: Array in scene._enemy_impact_queues.values():
+				pending += queue.size()
+			slow_frames.append({"frame": frame_times.size(), "ms": interval_ms,
+				"side": scene.turn_side, "pending_impacts": pending, "effects": scene._visual_fx.effects.size(),
+				"last_log": scene.combat_log.back() if not scene.combat_log.is_empty() else ""})
+		frame_times.append(interval_ms)
 		last_draw[0] = now
 	RenderingServer.frame_post_draw.connect(record_draw)
 	for frame in range(120):
 		await RenderingServer.frame_post_draw
 	print_render_timing("MIXED_IDLE_RENDER_TIMING", frame_times)
 	frame_times.clear()
+	slow_frames.clear()
 	last_draw[0] = Time.get_ticks_usec()
 	var phase_start := Time.get_ticks_msec()
 	var phase_elapsed: float = scene.elapsed_time
@@ -163,6 +173,9 @@ func measure_cadence(scene, board, hostile_count: int, capture: String, mixed: b
 		" peak_target_queue=", peak_pending, " wall_ms=", wall_ms,
 		" game_ms=", roundi((scene.elapsed_time - phase_elapsed) * 1000))
 	print_render_timing("MIXED_RENDER_TIMING", frame_times)
+	for sample in slow_frames:
+		if sample.frame > 0:
+			print("MIXED_SLOW_FRAME ", JSON.stringify(sample))
 
 func print_render_timing(label: String, frame_times: PackedFloat64Array) -> void:
 	assert(frame_times.size() > 2)
