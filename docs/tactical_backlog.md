@@ -3150,3 +3150,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Candidat Windows portable b3c740d3 : smoke, empreintes et trois démarrages 3D Godot embarqués. TODO — vérifier le package final après clôture des critères artistiques et tactiques.
 
 - DONE — Le candidat portable b3c740d3 passe le contrat des 256 acteurs et les deux scénarios d’action natifs isolés avec son Godot embarqué.
+
+- DONE — Finitions distinctes du Salvage Warbot et du Claw Demolisher au zoom tactique. TODO — comparaison en mouvement en intérieur.

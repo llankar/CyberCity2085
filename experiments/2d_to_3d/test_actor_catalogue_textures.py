@@ -276,9 +276,24 @@ def test_painted_mechanical_actor_has_complete_tactical_clips(key):
     assert row["production_export"] == f"individual/{key}.glb"
     assert row["skins"] and row["embedded_images"]
     assert set(row["clips"]) >= {"Idle", "Walk", "Shoot", "Hit", "Melee", "Death"}
-    model = Glb(portable_actor_exports()[row["production_export"]]).doc
+    glb = Glb(portable_actor_exports()[row["production_export"]])
+    model = glb.doc
     paint = model["materials"][0]
-    assert paint["pbrMetallicRoughness"]["metallicFactor"] == 0.38
+    surface = paint["pbrMetallicRoughness"]
+    if key in {"enemy_giant_robot_13_salvage_warbot", "enemy_giant_robot_08_claw_demolisher"}:
+        from io import BytesIO
+        from PIL import Image
+
+        assert surface["metallicFactor"] == surface["roughnessFactor"] == 1.0
+        texture = model["textures"][surface["metallicRoughnessTexture"]["index"]]
+        view = model["bufferViews"][model["images"][texture["source"]]["bufferView"]]
+        start = view.get("byteOffset", 0)
+        with Image.open(BytesIO(glb.bin[start:start + view["byteLength"]])) as image:
+            for channel in image.convert("RGB").split()[1:]:
+                low, high = channel.getextrema()
+                assert 0 < low < high < 255
+    else:
+        assert surface["metallicFactor"] == 0.38
     assert paint["doubleSided"] is True
     if key == "enemy_giant_robot_03_missile_artillery":
         fire = next(clip for clip in model["animations"] if clip["name"] == "Shoot")
