@@ -63,6 +63,7 @@ parser.add_argument("--magenta-pistol-fit", action="store_true", help="Recenter 
 parser.add_argument("--silver-pistol-fit", action="store_true", help="Fit Silver Pistol's raised arm and bind the original sidearm")
 parser.add_argument("--body-fragment-limit", type=int, default=0, help="Remove detached body components up to this vertex count")
 parser.add_argument("--support-clips", action="store_true", help="Retarget the existing PSI and kneeling medical clips")
+parser.add_argument("--combat-reaction-clips", action="store_true", help="Retarget the existing hit reaction and cover stance")
 parser.add_argument("--acid-psychic-fit", action="store_true", help="Fit Acid Psychic's bent casting arm")
 parser.add_argument("--remove-psi-doctor-orb", action="store_true", help="Remove the baked PSI effect from the normalized Doctor mesh")
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
@@ -866,7 +867,7 @@ source_rest={bone.name:bone.matrix_local.copy() for bone in source.data.bones}
 order=sorted(target.pose.bones,key=lambda bone:len(bone.parent_recursive))
 baked=[]; scene=bpy.context.scene;scene.render.fps=24
 clip_sources = [('Idle','Idle_Loop'),('Walk','Walk_Loop'),('Shoot','Pistol_Shoot'),('Melee','Punch_Cross'),('Death','Death01')]
-if args.samurai_fit:
+if args.samurai_fit or args.combat_reaction_clips:
     clip_sources.extend([("Hit", "Hit_Chest"), ("CoverStudy", "Crouch_Idle_Loop")])
 if args.support_clips or args.dust_preacher_fit:
     clip_sources.append(("PsiCast", "Spell_Simple_Shoot"))

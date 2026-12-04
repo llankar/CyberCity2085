@@ -3220,3 +3220,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Irradiated Basin 05/10 : atténuer la dominante verte du bassin et de ses abords. Comparatif Godot natif et deux tests ciblés consignés dans CODEX_PROGRESS.md.
 
 - DONE — Invalider les captures natives avec handoff lorsque le GLB de carte change au même chemin. Preuves dans CODEX_PROGRESS.md.
+
+- IN_PROGRESS — Raider Heavy : nouveau corps non armé, texture et tir natif vérifiés. Revoir la prise du fusil, les poses de mouvement et la validité du maillage avant promotion.

@@ -2,11 +2,23 @@
 import hashlib
 import importlib.util
 from pathlib import Path
+import subprocess
+import sys
 
 SCRIPT = Path(__file__).resolve().parents[1] / "experiments/2d_to_3d/run_trellis_mesh.py"
 spec = importlib.util.spec_from_file_location("trellis_experiment", SCRIPT)
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
+
+
+def test_raider_heavy_trial_requires_an_explicit_reference_and_output():
+    shape_script = SCRIPT.with_name("run_hunyuan_shape.py")
+    result = subprocess.run(
+        [sys.executable, str(shape_script), "raider_heavy_unarmed"],
+        capture_output=True, text=True, check=False,
+    )
+    assert result.returncode == 2
+    assert "requires --reference and --output" in result.stderr
 
 
 def test_missing_or_crashed_kernel_cannot_authorize_weight_download():

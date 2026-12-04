@@ -35,11 +35,14 @@ def copy_finish(actor, donor, index):
     actor.bin.extend(donor.bin[start:start + view["byteLength"]])
     image["bufferView"] = len(actor.doc["bufferViews"])
     actor.doc["bufferViews"].append(view)
-    color["index"] = len(actor.doc["textures"])
-    actor.doc["textures"].append({"source": len(actor.doc["images"])})
-    actor.doc["images"].append(image)
-    actor.doc["materials"].append(finish)
-    return len(actor.doc["materials"]) - 1
+    textures = actor.doc.setdefault("textures", [])
+    images = actor.doc.setdefault("images", [])
+    materials = actor.doc.setdefault("materials", [])
+    color["index"] = len(textures)
+    textures.append({"source": len(images)})
+    images.append(image)
+    materials.append(finish)
+    return len(materials) - 1
 
 
 def equip(actor: Glb, donor: Glb) -> int:
