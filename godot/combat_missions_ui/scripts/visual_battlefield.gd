@@ -456,6 +456,13 @@ func _update_environment_uvs(camera: Camera3D) -> void:
 		_environment_uvs.append(camera.unproject_position(corner) / Vector2(_environment_view.size))
 
 
+func firing_animation_action(key: String, action_name: String) -> String:
+	var actor: Node3D = _actor_models.get(key, {}).get("model")
+	if action_name == "Plasma Burst" and is_instance_valid(actor) and actor.has_meta("carbine_muzzle"):
+		return "carbine_fire"
+	return "fire"
+
+
 func weapon_muzzle_position(key: String, tokens: Dictionary, sample_time := 0.22) -> Vector2:
 	if not is_instance_valid(tokens.get(key)):
 		return Vector2.INF
@@ -468,8 +475,12 @@ func weapon_muzzle_position(key: String, tokens: Dictionary, sample_time := 0.22
 	if socket == null and skeleton == null:
 		return Vector2.INF
 	var player := actor.get_meta("animation_player") as AnimationPlayer
-	if player == null or player.assigned_animation not in ["Shoot", "MissileSalvo"]:
+	if player == null or player.assigned_animation not in ["Shoot", "MissileSalvo", "CarbineFire"]:
 		return Vector2.INF
+	if player.assigned_animation == "CarbineFire":
+		socket = actor.get_meta("carbine_muzzle", null) as Node3D
+		if socket == null:
+			return Vector2.INF
 	var elapsed := player.current_animation_position
 	player.seek(minf(sample_time, player.current_animation_length), true)
 	var bone := int(actor.get_meta("weapon_muzzle_bone", -1))
@@ -943,6 +954,13 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 			actor.set_meta("throw_equipment", throw_equipment)
 		var player := players[0] as AnimationPlayer
 		actor.set_meta("animation_player", player)
+		var carbine := body.find_children("EquipmentCarbine_*", "Node3D", true, false)
+		for part: Node3D in carbine:
+			part.hide()
+		var carbine_muzzle := body.find_child("CarbineMuzzle", true, false) as Node3D
+		if not carbine.is_empty() and carbine_muzzle != null and player.has_animation("CarbineFire"):
+			actor.set_meta("carbine_equipment", carbine)
+			actor.set_meta("carbine_muzzle", carbine_muzzle)
 		if visual_key in ["vehicle_terrestrial_military_01_battle_tank", "vehicle_terrestrial_military_05_railgun_destroyer"] \
 				and body.find_child("TankTrackShoes", true, false) != null:
 			_keep_scanned_road_wheels_static(player)
@@ -1125,6 +1143,7 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 	var patterns: Array = {
 		"idle": ["idle", "hard stand", "rotor_spin"],
 		"move": ["walk", "wheel_roll"], "fire": ["shootstudy", "pistol_attack", "shoot"],
+		"carbine_fire": ["carbinefire"],
 		"missile_salvo": ["missilesalvo", "shoot"],
 		"melee": ["melee", "attack"], "servo_punch": ["melee", "attack"],
 		"psi": ["psicast"], "heal": ["medicalaid"],
@@ -1143,6 +1162,8 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 				var equipment_drawn := action == "fire" and pattern in patterns
 				for prop: Node3D in actor.get_meta("drawn_equipment", []):
 					prop.visible = equipment_drawn
+				for prop: Node3D in actor.get_meta("carbine_equipment", []):
+					prop.visible = action == "carbine_fire" and pattern in patterns
 				for prop: Node3D in actor.get_meta("holstered_equipment", []):
 					prop.visible = not equipment_drawn
 				for prop: Node3D in actor.get_meta("melee_equipment", []):

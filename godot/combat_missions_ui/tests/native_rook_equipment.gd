@@ -51,19 +51,23 @@ func run() -> void:
 	scene._on_unit_clicked(0, true)
 	assert(rook.ap == ap - scene._action_ap_cost(fire_action))
 	var player: AnimationPlayer = field.actor_animation_player("p0")
+	var carbine: Array = actor.get_meta("carbine_equipment", [])
+	var uses_carbine := fire_action == "Plasma Burst" and not carbine.is_empty()
+	var fire_clip := "CarbineFire" if uses_carbine else "Shoot"
 	var deadline := Time.get_ticks_msec() + 1000
-	while player.assigned_animation != "Shoot" and Time.get_ticks_msec() < deadline:
+	while player.assigned_animation != fire_clip and Time.get_ticks_msec() < deadline:
 		await process_frame
-	assert(player.assigned_animation == "Shoot")
+	assert(player.assigned_animation == fire_clip)
 	var muzzle: Vector2 = field.weapon_muzzle_position("p0", scene._unit_tokens)
 	assert(muzzle.is_finite())
-	assert(actor.get_meta("drawn_equipment").all(func(part: Node3D): return part.is_visible_in_tree()))
+	assert(actor.get_meta("drawn_equipment").all(func(part: Node3D): return part.is_visible_in_tree() != uses_carbine))
+	assert(carbine.all(func(part: Node3D): return part.is_visible_in_tree() == uses_carbine))
 	assert(actor.get_meta("melee_equipment").all(func(part: Node3D): return not part.is_visible_in_tree()))
 	# Let the live firing animation reach its authored contact pose before sampling it.
-	while player.current_animation == "Shoot" and player.current_animation_position < 0.22 \
+	while player.current_animation == fire_clip and player.current_animation_position < 0.22 \
 			and Time.get_ticks_msec() < deadline:
 		await process_frame
-	assert(player.current_animation == "Shoot")
+	assert(player.current_animation == fire_clip)
 	var skeleton := actor.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	var right := skeleton.find_bone("DEF-hand.R")
 	var left := skeleton.find_bone("DEF-hand.L")
@@ -71,7 +75,7 @@ func run() -> void:
 	var hand_distance := skeleton.get_bone_global_pose(right).origin.distance_to(
 		skeleton.get_bone_global_pose(left).origin)
 	var support := actor.find_child("CarbineSupportStudy", true, false) as Node3D
-	if support == null:
+	if support == null or (not uses_carbine and not carbine.is_empty()):
 		assert(hand_distance < 0.12, "The support hand must reach the firing hand at contact")
 	else:
 		var wrist := skeleton.to_global(skeleton.get_bone_global_pose(left).origin)
@@ -103,6 +107,7 @@ func run() -> void:
 		return
 	assert(actor.get_meta("melee_equipment").all(func(part: Node3D): return part.is_visible_in_tree()))
 	assert(actor.get_meta("drawn_equipment").all(func(part: Node3D): return not part.is_visible_in_tree()))
+	assert(actor.get_meta("carbine_equipment", []).all(func(part: Node3D): return not part.is_visible_in_tree()))
 	await create_timer(0.55).timeout
 	rook.hp = int(rook.max_hp) - 4
 	scene._sync_display()

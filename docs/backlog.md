@@ -1527,3 +1527,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - IN_PROGRESS — Carabine de Rook. Main d’appui ajustée et vérifiée dans Godot ; orientation et intégration encore ouvertes.
 
 - IN_PROGRESS — Carabine de Rook. Axe horizontal et appui corrigés dans le candidat ; intégration selon l’arme équipée ouverte.
+
+- DONE — Sélectionner la carabine ou le pistolet de Rook en fonction de Plasma Burst ou Magnum Shot.
