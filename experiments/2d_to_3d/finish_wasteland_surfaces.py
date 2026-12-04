@@ -15,7 +15,8 @@ from finish_cafe_floor import replace_floor_image
 from prepare_floor248 import (
     CRATERED_ROAD_WRECK_DONORS, restore_bunker_sandbag_floor, restore_cratered_skiff_water,
     restore_convoy_truck_paving, restore_donor_pavement, restore_metro_kiosk_floor,
-    restore_factory_equipment_paving, restore_inner_server_room_paving, restore_server_room_paving,
+    restore_factory_equipment_paving, restore_inner_server_room_paving, restore_inner_warehouse_paving,
+    restore_server_room_paving,
 )
 
 
@@ -537,9 +538,14 @@ if __name__ == "__main__":
     parser.add_argument("--convoy-truck-floor-only", action="store_true")
     parser.add_argument("--server-room-floor-only", action="store_true")
     parser.add_argument("--factory-equipment-floor-only", action="store_true")
+    parser.add_argument("--inner-warehouse-floor-only", action="store_true")
     args = parser.parse_args()
     model = Glb(args.source)
-    if args.factory_equipment_floor_only:
+    if args.inner_warehouse_floor_only:
+        if args.source.stem != "cybercity_inner_13_warehouse_floor":
+            parser.error("--inner-warehouse-floor-only is specific to Warehouse Floor 13")
+        repair_embedded_floor(model, "Original interior floor", restore_inner_warehouse_paving)
+    elif args.factory_equipment_floor_only:
         if args.source.stem != "city_industrial_factory_floor":
             parser.error("--factory-equipment-floor-only is specific to Factory Floor")
         repair_embedded_floor(model, "Retained factory floor", restore_factory_equipment_paving)

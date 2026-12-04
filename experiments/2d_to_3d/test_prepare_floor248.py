@@ -278,3 +278,23 @@ def test_factory_equipment_paving_retains_adjacent_safety_markings():
         assert repaired.getpixel((x, y))[0] <= 73
     bounds = (352, 51, 358, 436)
     assert repaired.crop(bounds).tobytes() == floor.crop(bounds).tobytes()
+
+
+def test_inner_warehouse_recovers_grain_without_replacing_light_or_paint():
+    from PIL import ImageDraw, ImageStat
+    from prepare_floor248 import restore_inner_warehouse_paving
+
+    floor = Image.new("RGB", (980, 552), (44, 49, 56))
+    draw = ImageDraw.Draw(floor)
+    draw.rectangle((246, 363, 281, 387), fill=(120, 130, 140))
+    for x in range(246, 282, 4):
+        draw.line((x, 363, x, 387), fill=(150, 160, 170), width=2)
+    draw.rectangle((330, 322, 346, 325), fill=(215, 164, 30))
+
+    repaired = restore_inner_warehouse_paving(floor)
+
+    area = repaired.crop((308, 332, 356, 344))
+    assert ImageStat.Stat(area).stddev[0] > 4
+    assert abs(ImageStat.Stat(area).mean[0] - 44) < 3
+    assert repaired.getpixel((340, 323)) == floor.getpixel((340, 323))
+    assert repaired.crop((0, 0, 210, 550)).tobytes() == floor.crop((0, 0, 210, 550)).tobytes()

@@ -121,7 +121,8 @@ FLOODED_CIVIC_WRECK_ART = (
 )
 
 
-def restore_donor_pavement(floor, original, survey, donors, *, water_only=False, repair_mask=None, opacity=.82):
+def restore_donor_pavement(floor, original, survey, donors, *, water_only=False, repair_mask=None,
+                          opacity=.82, preserve_lighting=False):
     floor = floor.copy()
     original = original.convert("RGB")
     cw, ch = survey["canvas_size"]
@@ -151,6 +152,12 @@ def restore_donor_pavement(floor, original, survey, donors, *, water_only=False,
             for ix,x in enumerate(range(0,patch.width,donor.width)):
                 tile = mirror if ix % 2 else donor
                 patch.paste(ImageOps.flip(tile) if iy % 2 else tile, (x,y))
+        if preserve_lighting:
+            # Transfer only the smaller-scale paving texture, keeping the baked light and shadow.
+            low_frequency = patch.filter(ImageFilter.GaussianBlur(radius=2.2 * min(sx, sy)))
+            recipient = floor.crop((left, top, right, bottom))
+            detail = np.asarray(patch, dtype=np.int16) - np.asarray(low_frequency, dtype=np.int16)
+            patch = Image.fromarray(np.clip(np.asarray(recipient, dtype=np.int16) + detail, 0, 255).astype(np.uint8))
         mask = Image.new("L", patch.size, 255 if points is None else 0)
         if points is not None:
             ImageDraw.Draw(mask).polygon([(x-left,y-top) for x,y in points], fill=255)
@@ -260,6 +267,30 @@ def restore_factory_equipment_paving(floor):
     ]}
     return restore_donor_pavement(floor, floor, survey,
         {name: sample for name, (_, sample) in repairs.items()}, opacity=.96)
+
+
+def restore_inner_warehouse_paving(floor):
+    """Bring back floor detail beneath the central cutaway racks and benches."""
+    repairs = {
+        "north_rack_bank": ((218, 125, 404, 301), (250, 365, 288, 393)),
+        "center_rack": ((403, 161, 435, 303), (204, 148, 218, 192)),
+        "west_bench": ((285, 304, 400, 357), (246, 363, 282, 388)),
+        "middle_bench": ((541, 240, 626, 297), (560, 298, 596, 313)),
+        "southwest_bench": ((307, 387, 401, 453), (261, 405, 292, 442)),
+    }
+    survey = {"canvas_size": (980, 552), "walls": [
+        {"id": name, "rect": bounds} for name, (bounds, _) in repairs.items()
+    ]}
+    hue, saturation, value = floor.convert("HSV").split()
+    paint = ImageChops.multiply(
+        hue.point([255 if 20 <= h <= 46 else 0 for h in range(256)]),
+        ImageChops.multiply(saturation.point([255 if s >= 120 else 0 for s in range(256)]),
+                            value.point([255 if v >= 150 else 0 for v in range(256)])),
+    )
+    return restore_donor_pavement(
+        floor, floor, survey, {name: sample for name, (_, sample) in repairs.items()},
+        repair_mask=ImageOps.invert(paint), opacity=1.0, preserve_lighting=True,
+    )
 
 
 def restore_bunker_sandbag_floor(floor):
@@ -695,6 +726,8 @@ def main():
         result = restore_inner_server_room_paving(result)
     if args.map == "city_industrial_factory_floor":
         result = restore_factory_equipment_paving(result)
+    if args.map == "cybercity_inner_13_warehouse_floor":
+        result = restore_inner_warehouse_paving(result)
     result.save(out/'floor.png')
     Image.fromarray(mask).save(out/'replacement_mask.png')
     assert source.read_bytes()==raw
