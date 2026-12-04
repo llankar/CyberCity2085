@@ -2876,11 +2876,11 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] GODOT-ORGANIC-IMPACT-CONTRAST — Anneau d’impact comparé en Full HD dans Server Room. Animation du Long Claw encore discrète.
 
-- [ ] GODOT-LONG-CLAW-HIT — Variante du recul testée en combat. Comparaison vidéo avant décision de promotion.
+- [x] GODOT-LONG-CLAW-HIT — Variante du recul testée en combat. Comparaison vidéo avant décision de promotion.
 
 - [x] GODOT-LONG-CLAW-HIT-DECISION — Comparaison vidéo exécutée à 30 FPS. Version d’origine conservée après revue.
 
-- [ ] GODOT-HOLO-SQUARE-FACADE — Combat 3D et occultation active vérifiés. Lisibilité du groupe au déploiement et finition des façades à traiter.
+- [x] GODOT-HOLO-SQUARE-FACADE — Combat 3D et occultation active vérifiés. Lisibilité du groupe au déploiement et finition des façades à traiter.
 
 - [x] GODOT-HOLO-SQUARE-SQUAD-CUTAWAY — Façade occultante masquée en vue d’escouade et retour à la cible active vérifiés.
 
@@ -2889,14 +2889,14 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] GODOT-HOLO-SQUARE-FACADE-PANELS — Texture de béton détaillée, comparaison tactique et promotion locale.
 
 - [x] GODOT-SQUAD-ANGLE-REVIEW — Quatre rotations exécutées sur Holo Square et Flooded Civic Square. Positions tactiques vérifiées.
-- [ ] GODOT-FLOODED-CIVIC-WRECK-FLOOR — Aplat flou sous l’épave visible au zoom de combat.
+- [x] GODOT-FLOODED-CIVIC-WRECK-FLOOR — Aplat flou sous l’épave visible au zoom de combat.
 
 - [x] GODOT-FLOODED-CIVIC-WRECK-PAVING — Textures de chaussée restaurées et épave du déploiement vérifiée, avec un raccord encore perceptible.
 
 - [x] GODOT-FLOODED-CIVIC-WRECK-REVIEW — Sept empreintes examinées, donneur du trottoir nord corrigé et vérifié en combat.
 
 - [x] GODOT-TRANSIT-PRODUCTION-REVIEW — Quatre cartes ferroviaires vérifiées en combat. Ouvertures du GLB actif Subway Platform contrôlées directement.
-- [ ] GODOT-FREIGHT-YARD-SURFACE — Raccord de sol étiré près du déploiement, à localiser dans la texture.
+- [x] GODOT-FREIGHT-YARD-SURFACE — Raccord de sol étiré près du déploiement, à localiser dans la texture.
 
 - [x] GODOT-FREIGHT-YARD-CUTAWAY-PAVING — Revêtement restauré sous les bâtiments nord, raccord du déploiement vérifié.
 
