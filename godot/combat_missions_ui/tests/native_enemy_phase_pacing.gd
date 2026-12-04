@@ -1682,6 +1682,8 @@ func verify_toxin(scene, enemy: Dictionary, origin: Vector2i, output: String) ->
 				for effect: Dictionary in scene._visual_fx.effects:
 					if effect.kind == "toxin" and effect.age > 0.08 and effect.age < 0.20:
 						assert(effect.to.is_equal_approx(board.cell_to_world(origin)))
+						assert(effect.from.distance_to(board.actor_body_center("e0")) < 1.0,
+							"Rust Mangler effect must originate on the native model")
 						var model: Node3D = board._actor_models.e0.model
 						var clip: AnimationPlayer = model.get_meta("animation_player")
 						assert(clip.current_animation == "Shoot")

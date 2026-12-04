@@ -2780,7 +2780,8 @@ func _present_toxin_release(enemy_index: int, cell: Vector2i) -> void:
 	var destination: Vector2 = _battlefield.cell_to_world(cell)
 	token.play_action("fire", destination)
 	if _player_visible_cells.has(cell):
-		var origin: Vector2 = token.position - Vector2(0, token._sh * 0.55)
+		_battlefield.sync_environment_actor(_unit_tokens, key)
+		var origin := _actor_effect_anchor(key, token.position - Vector2(0, token._sh * 0.55))
 		_visual_fx.burst("toxin", origin, destination)
 		_enemy_feedback_until = maxf(_enemy_feedback_until, elapsed_time + VisualFX.BALLISTIC_TRAIL_TIME)
 
@@ -4056,7 +4057,7 @@ func _visual_psi_focus(affected: Dictionary) -> void:
 			continue
 		var ally = _unit_tokens.get("p%d" % index)
 		if ally != null:
-			var center := _player_support_anchor(index, ally.position)
+			var center := _actor_effect_anchor("p%d" % index, ally.position)
 			_visual_fx.burst("psi", center, center)
 
 func _visual_player_effect(kind: String, target_index: int) -> void:
@@ -4070,15 +4071,15 @@ func _visual_player_effect(kind: String, target_index: int) -> void:
 	if kind != "cover" and target != null:
 		var destination: Vector2 = target.position
 		if kind in ["heal", "psi"]:
-			destination = _player_support_anchor(target_index, destination)
+			destination = _actor_effect_anchor("p%d" % target_index, destination)
 		var origin := destination
 		if kind == "heal" and target != actor and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
-			origin = _player_support_anchor(active_player_index, actor.position)
+			origin = _actor_effect_anchor("p%d" % active_player_index, actor.position)
 		_visual_fx.burst(kind, origin, destination)
 
-func _player_support_anchor(index: int, fallback: Vector2) -> Vector2:
+func _actor_effect_anchor(key: String, fallback: Vector2) -> Vector2:
 	if _battlefield != null and _battlefield.has_method("actor_body_center"):
-		var center: Vector2 = _battlefield.actor_body_center("p%d" % index)
+		var center: Vector2 = _battlefield.actor_body_center(key)
 		if center.is_finite():
 			return center
 	return fallback
