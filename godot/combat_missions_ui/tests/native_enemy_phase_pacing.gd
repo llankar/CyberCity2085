@@ -1062,6 +1062,13 @@ func verify_suppression_choice(scene, enemy: Dictionary, oracle: Dictionary, out
 	return true
 
 
+func require_native_support_roster(scene) -> void:
+	for key: String in scene._unit_tokens:
+		var token = scene._unit_tokens[key]
+		assert(scene._battlefield._actor_models.has(key) and not token.model_body_visible,
+			"Support scenario fell back to a sprite for %s (%s)" % [token.unit_data.get("name", key), key])
+
+
 func verify_first_aid_target(scene, origin: Vector2i, occupied: Array, output: String) -> void:
 	var board = scene._battlefield
 	var destination := origin
@@ -1076,6 +1083,7 @@ func verify_first_aid_target(scene, origin: Vector2i, occupied: Array, output: S
 	scene._sync_display()
 	scene._on_action_pressed("First Aid")
 	board.sync_environment_actors(scene._unit_tokens, "p0")
+	require_native_support_roster(scene)
 	assert(board._actor_scenes.get("individual/agent_diverse_06_street_medic") != null)
 	await RenderingServer.frame_post_draw
 	assert(scene._unit_tokens.p1.is_targeted)
@@ -1102,6 +1110,19 @@ func verify_first_aid_target(scene, origin: Vector2i, occupied: Array, output: S
 	oracle.stress = 12
 	distant.stress = 32
 	var distance: Vector2i = oracle.position - distant.position
+	if absi(distance.x) + absi(distance.y) <= 1:
+		var squad_cells: Array[Vector2i] = []
+		squad_cells.assign(scene.player_units.map(func(unit: Dictionary): return unit.position))
+		for cell: Vector2i in board.reachable_cells(distant.position, 4):
+			var offset: Vector2i = oracle.position - cell
+			if cell not in squad_cells and absi(offset.x) + absi(offset.y) > 1:
+				distant.position = cell
+				distance = offset
+				scene._spawn_all_tokens()
+				scene._sync_display()
+				board.sync_environment_actors(scene._unit_tokens, "p2")
+				require_native_support_roster(scene)
+				break
 	assert(absi(distance.x) + absi(distance.y) > 1)
 	scene._on_action_pressed("Move")
 	scene._on_unit_clicked(2, false)
@@ -1133,6 +1154,8 @@ func verify_first_aid_target(scene, origin: Vector2i, occupied: Array, output: S
 			break
 	assert(enemy_cell != distant_cell)
 	scene._spawn_all_tokens()
+	board.sync_environment_actors(scene._unit_tokens, "p2")
+	require_native_support_roster(scene)
 	scene._sync_display()
 	var roll_seed := 0
 	while true:

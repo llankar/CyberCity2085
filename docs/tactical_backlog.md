@@ -3160,3 +3160,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Arcs de contact de mêlée ancrés au corps 3D et ordre des impacts validé en intérieur.
 
 - DONE — Impulsions Psi Focus centrées sur les modèles 3D et contrôlées dans Server Room et Civic Center.
+
+- DONE — First Aid et prévisions PSI vérifiés dans Server Room et Convoy Crossing avec un modèle 3D pour chaque unité du scénario.
