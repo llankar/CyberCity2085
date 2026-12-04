@@ -3105,3 +3105,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-MIXED-CONTACT-CADENCE — DONE. Deux phases avec déplacements et impacts ordonnés.
 - [x] TACTICAL-INDOOR-PHASE-CADENCE — DONE. Trois phases natives en intérieur.
 - [x] TACTICAL-ORDERED-BULLET-CADENCE — DONE. Phase mixte accélérée et impacts létaux ordonnés.
+- [x] 3D-CURRENT-PRODUCTION-CATALOGUE — DONE. Préassemblage vérifié et index des captures actualisé.
