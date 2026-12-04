@@ -2,7 +2,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from finish_transit_fittings import CAFE_CABINETS, PENTHOUSE_FITTINGS, finish
+from finish_transit_fittings import CAFE_CABINETS, CONTROL_RACKS, PENTHOUSE_FITTINGS, finish
 from finish_transit_fittings import finish_signal_panels
 
 
@@ -31,6 +31,28 @@ def test_cafe_weathering_only_changes_selected_cabinet_shells(profile, cabinets)
     assert finish(SimpleNamespace(doc=doc), profile) == len(cabinets)
     assert [mesh["primitives"][0]["material"] for mesh in doc["meshes"]] == [3] * len(cabinets) + [1]
     assert all(mesh["primitives"][1]["material"] == 2 for mesh in doc["meshes"])
+    assert materials[3]["pbrMetallicRoughness"]["baseColorTexture"] == {"index": 0}
+
+
+def test_control_rack_material_stays_local_to_the_rack_meshes():
+    materials = [
+        {"name": "Wall269 worn steel PBR", "pbrMetallicRoughness": {
+            "baseColorTexture": {"index": 0}, "metallicRoughnessTexture": {"index": 1}}},
+        {"name": "Equipment enamel", "pbrMetallicRoughness": {"baseColorFactor": [.05, .21, .28, 1]}},
+        {"name": "Interior service steel", "pbrMetallicRoughness": {"baseColorFactor": [.13, .19, .22, 1]}},
+    ]
+    names = [*sorted(CONTROL_RACKS), "Nearby equipment"]
+    doc = {
+        "materials": materials,
+        "nodes": [{"name": name, "mesh": index} for index, name in enumerate(names)],
+        "meshes": [{"primitives": [
+            {"material": slot, "attributes": {"POSITION": 1, "TEXCOORD_0": 2}}
+            for slot in (1, 2)
+        ]} for _ in names],
+    }
+
+    assert finish(SimpleNamespace(doc=doc), "inner-control-racks") == 6
+    assert [[part["material"] for part in mesh["primitives"]] for mesh in doc["meshes"]] == [[3, 4]] * 3 + [[1, 2]]
     assert materials[3]["pbrMetallicRoughness"]["baseColorTexture"] == {"index": 0}
 
 

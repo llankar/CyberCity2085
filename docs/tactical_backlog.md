@@ -3228,3 +3228,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Gasmask Scavenger reconstruit avec fusil séparé. Silhouette et cinq poses inspectées, deux tirs natifs vérifiés, catalogue local actualisé.
 
 - DONE — Nouvelle sélection native après les reconstructions. Corriger la retouche d’albédo du Heavy Breacher pour cibler l’atlas du corps équipé. Rejeu ciblé et import du catalogue consignés dans CODEX_PROGRESS.md.
+
+- DONE — Control Center 01 : trois racks en acier usé, finition locale intégrée et comparatif Godot natif consigné dans CODEX_PROGRESS.md.

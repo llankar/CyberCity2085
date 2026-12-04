@@ -10,6 +10,7 @@ SURFACES = {"Interior service steel", "Partition cap", "Equipment enamel"}
 CAFE_CABINETS = {"west_server", "east_server", "server_s1", "server_s2"}
 PENTHOUSE_FITTINGS = {"sw_cabinet", "se_cabinet", "sofa_n frame", "sofa_e frame",
                       "chair frame", "east_south_chairs frame"}
+CONTROL_RACKS = {"Warehouse pallet rack", "Warehouse pallet rack.001", "Warehouse pallet rack.002"}
 
 
 def finish_signal_panels(glb: Glb, map_id: str) -> int:
@@ -55,15 +56,17 @@ def finish(glb: Glb, profile: str = "transit") -> int:
     elif profile == "industrial":
         surfaces = {"Partition cap", "Interior service steel", "Server bank graphite",
                     "Substation conduit metal", "Substation switchgear casing"}
-    elif profile in {"cafe", "inner-cafe", "inner-penthouse"}:
+    elif profile in {"cafe", "inner-cafe", "inner-penthouse", "inner-control-racks"}:
         expected = {"cafe": CAFE_CABINETS, "inner-cafe": {"north_server"},
-                    "inner-penthouse": PENTHOUSE_FITTINGS}[profile]
+                    "inner-penthouse": PENTHOUSE_FITTINGS, "inner-control-racks": CONTROL_RACKS}[profile]
         fittings = {node["name"]: node["mesh"] for node in glb.doc["nodes"]
                     if node.get("name") in expected}
         if fittings.keys() != expected:
             raise ValueError(f"Missing fittings: {expected - fittings.keys()}")
         mesh_ids = sorted(set(fittings.values()))
         surfaces = {"Cabinet worn enamel", "Interior service steel"}
+        if profile == "inner-control-racks":
+            surfaces = {"Equipment enamel", "Interior service steel"}
     color_texture = steel["baseColorTexture"]
     if profile in {"clinic", "workshop", "platform"}:
         from finish_wasteland_surfaces import add_surface_wear
@@ -91,7 +94,12 @@ def finish(glb: Glb, profile: str = "transit") -> int:
                 worn = deepcopy(material)
                 worn["name"] += " weathered"
                 pbr = worn["pbrMetallicRoughness"]
-                pbr["baseColorFactor"] = [value ** 0.42 for value in pbr["baseColorFactor"][:3]] + [1]
+                if profile == "inner-control-racks":
+                    pbr["baseColorFactor"] = ([.42, .47, .49, 1] if material["name"] == "Equipment enamel"
+                                              else [.21, .26, .29, 1])
+                    pbr["metallicFactor"] = .24
+                else:
+                    pbr["baseColorFactor"] = [value ** 0.42 for value in pbr["baseColorFactor"][:3]] + [1]
                 pbr["baseColorTexture"] = dict(color_texture)
                 pbr["metallicRoughnessTexture"] = dict(steel["metallicRoughnessTexture"])
                 pbr["roughnessFactor"] = 1.0
@@ -117,6 +125,7 @@ if __name__ == "__main__":
     profiles.add_argument("--cafe", dest="profile", action="store_const", const="cafe")
     profiles.add_argument("--inner-cafe", dest="profile", action="store_const", const="inner-cafe")
     profiles.add_argument("--inner-penthouse", dest="profile", action="store_const", const="inner-penthouse")
+    profiles.add_argument("--inner-control-racks", dest="profile", action="store_const", const="inner-control-racks")
     profiles.add_argument("--signal-panels", dest="profile", action="store_const", const="signal-panels")
     parser.set_defaults(profile="transit")
     args = parser.parse_args()

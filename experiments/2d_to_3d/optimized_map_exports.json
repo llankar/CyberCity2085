@@ -254,5 +254,9 @@
   "maps_3d/wasteland_city_11_ruined_transit_plaza.glb": {
     "source": "f12eb03c0b275e0d9aea094296bd2794e5f000e8c772ae908279436c5f4c1535",
     "optimized": "07d089538935c0cebac6c1b248b960d6df1b4f3757fceb91e882b86397de6251"
+  },
+  "maps_3d/cybercity_inner_01_control_center.glb": {
+    "source": "8b62e3c0f57cc04b02389a44101e7cef188e625e6c4ae478ecd8abd5007c168c",
+    "optimized": "5235eb1e00a3c8d4848873d2482322de398e355205a657d0167647e43581f027"
   }
 }
