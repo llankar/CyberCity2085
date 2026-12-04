@@ -3124,3 +3124,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Atténuation localisée du pare-brise du taxi et du toit du rover. Le toit reste clair en plein éclairage. TODO — revue groupée des véhicules militaires.
 
 - DONE — Cartes de rugosité et métal sur les dix châssis terrestres militaires. TODO — comparer le blindage sombre du Railgun Destroyer et le cyan du Shield Generator Carrier en intérieur.
+
+- DONE — Contraste du Railgun Destroyer et du Shield Generator Carrier dans Factory Floor. TODO — vérifier en mouvement et mesurer le coût des scènes mixtes.

@@ -36,6 +36,10 @@ GLARE_SURFACES = {
     CIVIL_TRANSPORT[0]: ((344, 487, 468, 640), 0.62, 0.64, 0.03),
     CIVIL_TRANSPORT[-1]: ((235, 182, 365, 296), 0.59, 0.83, 0.06),
 }
+MILITARY_CONTRAST = {
+    "vehicle_terrestrial_military_05_railgun_destroyer": ("armor", 1.24, 0.67, 0.17),
+    "vehicle_terrestrial_military_10_shield_generator_carrier": ("shield", 0.62, 0.74, 0.03),
+}
 MILITARY_GROUND = (
     "vehicle_terrestrial_military_02_missile_truck",
     "vehicle_terrestrial_military_04_riot_crawler",
@@ -139,11 +143,15 @@ def store_image(model, image, name, replace_index=None):
     return image_index
 
 
-def soften_glare(source, destination):
-    """Reduce glare on the windscreen and roof UV islands, preserving lamps."""
+def tune_contrast(source, destination):
+    """Adjust painted armor or bright surfaces while preserving signal lamps."""
     model = Glb(source)
     paint = model.doc["materials"][0]["pbrMetallicRoughness"]
-    bounds, colour_factor, roughness, metallic = GLARE_SURFACES[source.stem]
+    profile, colour_factor, roughness, metallic = MILITARY_CONTRAST.get(
+        source.stem, ("civil", 1.0, 0.0, 0.0))
+    bounds = (0, 0, 768, 768)
+    if profile == "civil":
+        bounds, colour_factor, roughness, metallic = GLARE_SURFACES[source.stem]
     images = []
     for slot in ("baseColorTexture", "metallicRoughnessTexture"):
         index = model.doc["textures"][paint[slot]["index"]]["source"]
@@ -158,7 +166,12 @@ def soften_glare(source, destination):
                                 for value, axis in zip(bounds, (width, height, width, height)))
     patch = colour[top:bottom, left:right]
     red, green, blue = patch.transpose(2, 0, 1)
-    if source.stem == CIVIL_TRANSPORT[0]:
+    if profile == "armor":
+        saturation = patch.max(axis=2) - patch.min(axis=2)
+        mask = np.clip((patch.min(axis=2) - 16) / 30, 0, 1) * np.clip((35 - saturation) / 24, 0, 1)
+    elif profile == "shield":
+        mask = np.clip((green - blue - 34) / 38, 0, 1) * np.clip((green - red - 52) / 60, 0, 1)
+    elif source.stem == CIVIL_TRANSPORT[0]:
         mask = np.clip((np.minimum(green, blue) - red - 30) / 40, 0, 1)
     else:
         mask = np.clip((patch.min(axis=2) - 145) / 35, 0, 1)
@@ -168,7 +181,7 @@ def soften_glare(source, destination):
     surface = response[top:bottom, left:right, 1:]
     surface += mask[..., None] * (np.array([roughness, metallic]) * 255 - surface)
     for index, pixels in images:
-        store_image(model, Image.fromarray(np.rint(pixels).astype(np.uint8)),
+        store_image(model, Image.fromarray(np.rint(pixels).clip(0, 255).astype(np.uint8)),
                     model.doc["images"][index]["name"], replace_index=index)
     model.save(destination)
     packed, _ = compact(destination.read_bytes())
@@ -213,12 +226,14 @@ if __name__ == "__main__":
     group.add_argument("--civil-transport", dest="vehicles", action="store_const", const=CIVIL_TRANSPORT)
     group.add_argument("--military-ground", dest="vehicles", action="store_const", const=MILITARY_GROUND)
     group.add_argument("--civil-glare", dest="vehicles", action="store_const", const=tuple(GLARE_SURFACES))
+    group.add_argument("--military-contrast", dest="vehicles", action="store_const", const=tuple(MILITARY_CONTRAST))
     parser.set_defaults(vehicles=VEHICLES)
     args = parser.parse_args()
     if args.source.resolve() == args.staging.resolve():
         parser.error("Use a separate staging directory")
     args.staging.mkdir(parents=True, exist_ok=True)
-    process = soften_glare if args.vehicles == tuple(GLARE_SURFACES) else finish
+    contrast_batches = (tuple(GLARE_SURFACES), tuple(MILITARY_CONTRAST))
+    process = tune_contrast if args.vehicles in contrast_batches else finish
     for vehicle in args.vehicles:
         filename = vehicle + ".glb"
         process(args.source / filename, args.staging / filename)
