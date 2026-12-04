@@ -1321,6 +1321,8 @@ func verify_longshot(scene, occupied: Array, output: String) -> void:
 	shooter.position = origin
 	scene._spawn_all_tokens()
 	scene._sync_display()
+	board.sync_environment_actors(scene._unit_tokens, "p1")
+	assert(not scene._unit_tokens.p1.model_body_visible)
 	var roll_seed := 0
 	while true:
 		seed(roll_seed)
@@ -1333,6 +1335,11 @@ func verify_longshot(scene, occupied: Array, output: String) -> void:
 	assert(audio == ["fire_sniper"])
 	var fx: Array = scene._visual_fx.effects.filter(func(effect: Dictionary): return effect.kind == "precision")
 	assert(fx.size() == 1 and scene._unit_tokens.e0.displayed_hp() == 100)
+	var muzzle: Vector2 = board.weapon_muzzle_position("p1", scene._unit_tokens)
+	print("LONGSHOT_NATIVE_MUZZLE ", muzzle, " tracer_origin=", fx[0].from,
+		" clip=", board.actor_animation_player("p1").assigned_animation)
+	assert(muzzle.is_finite() and muzzle.distance_to(fx[0].from) < 0.5,
+		"Precision Shot must originate at Longshot's rifle muzzle")
 	assert(scene._hud.target_info.detail.begins_with("ALLY SPOTTED"))
 	await create_timer(0.13).timeout
 	await RenderingServer.frame_post_draw
