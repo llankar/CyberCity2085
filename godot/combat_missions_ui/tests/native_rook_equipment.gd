@@ -122,6 +122,8 @@ func run() -> void:
 	scene._execute_action(melee_action)
 	scene._on_unit_clicked(0, true)
 	assert(rook.ap == ap - scene._action_ap_cost(melee_action))
+	var melee_effect := "knife" if melee_action == "Silent Kill" else "melee"
+	assert(scene._visual_fx.effects.any(func(effect: Dictionary): return effect.kind == melee_effect))
 	if not await capture_pose(player, "Melee", 0.5, args[2].path_join(melee_action.to_lower().replace(" ", "-") + ".png")):
 		quit(1)
 		return

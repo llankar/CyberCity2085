@@ -3032,3 +3032,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Appliquer le changement de qualité en combat 3D et garder le verrouillage lisible en Low.
 
 - DONE — Couvrir le tir de carabine de Rook en Overwatch, son point de bouche et le déclenchement unique.
+
+- DONE — Distinguer visuellement l’impact de Silent Kill de celui du katana de Rook.

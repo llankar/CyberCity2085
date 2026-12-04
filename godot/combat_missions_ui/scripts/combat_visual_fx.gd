@@ -65,6 +65,7 @@ func burst(kind: String, origin: Vector2, target: Vector2, delay: float = 0.0,
 	elif kind == "plasma": life = 0.85
 	elif kind == "throw": life = THROW_FLIGHT_TIME
 	elif kind == "salvo_rocket": life = flight_time
+	elif kind == "knife": life = 0.56
 	elif kind in ["impact_metal", "impact_organic"]: life = 0.26
 	effects.append({"kind":kind,"from":origin,"to":target,"age":-delay,"life":life})
 	if kind == "explosion" and quality > 0: burst("smoke",target,target,delay)
@@ -191,11 +192,13 @@ func _draw() -> void:
 				draw_circle(a,radius*1.8,Color(col,0.12))
 				draw_circle(a,radius,Color(col,0.7))
 				draw_line(a-Vector2(radius*1.4,0),a+Vector2(radius*1.4,0),Color(1,1,0.8),2*px,true)
-		elif kind == "melee":
-			var radius := (20+t*18)*px
+		elif kind in ["melee", "knife"]:
+			var compact := kind == "knife"
+			var radius := (lerpf(9.0, 17.0, t) if compact else lerpf(20.0, 38.0, t)) * px
 			var start := (b-a).angle()-1.2+t*1.7
-			draw_arc(b,radius,start,start+1.5,24,Color(col,0.2),13*px,true)
-			draw_arc(b,radius,start,start+1.5,24,col,4*px,true)
+			var end := start + (0.95 if compact else 1.5)
+			draw_arc(b,radius,start,end,24,Color(col,0.2),(7.0 if compact else 13.0)*px,true)
+			draw_arc(b,radius,start,end,24,col,(2.5 if compact else 4.0)*px,true)
 		elif kind == "explosion":
 			draw_circle(b,(14+48*t)*px,Color(1,0.2+0.4*t,0.03,(1-t)*0.38))
 			draw_arc(b,(10+58*t)*px,0,TAU,48,col,3*px,true)
