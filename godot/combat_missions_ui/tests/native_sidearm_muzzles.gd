@@ -5,13 +5,20 @@ const SIDEARMS := [
 	"agent_diverse_13_silver_pistol",
 	"agent_diverse_18_red_enforcer",
 ]
+const INCLINED_SIDEARMS := [
+	"agent_diverse_03_magenta_pistol",
+	"agent_diverse_17_yellow_strike",
+	"agent_diverse_25_redline_runner",
+]
 
 func _initialize() -> void:
 	run.call_deferred()
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2, "Expected catalogue and evidence directory")
+	assert(args.size() == 2 or (args.size() == 3 and args[2] == "--inclined"),
+		"Expected catalogue, evidence directory and optional inclined sidearms")
+	var sidearms := INCLINED_SIDEARMS if "--inclined" in args else SIDEARMS
 	root.size = Vector2i(1920, 1080)
 	var handoff := args[1].path_join("handoff.json")
 	var file := FileAccess.open(handoff, FileAccess.WRITE)
@@ -22,7 +29,7 @@ func run() -> void:
 		"map": {"path": "assets/maps/" + MAP + ".png", "environment": "interior",
 			"model_3d": args[0].path_join("maps_3d/" + MAP + ".glb")},
 		"mission": {"title": "Sidearm muzzle review", "starting_enemy_count": 1},
-		"squad": [{"name": "Sidearm operator", "role": "samurai", "visual_asset": SIDEARMS[0],
+		"squad": [{"name": "Sidearm operator", "role": "samurai", "visual_asset": sidearms[0],
 			"available_actions": ["Move", "Pistol Shot"], "aim": 10}],
 	}))
 	file.close()
@@ -44,7 +51,7 @@ func run() -> void:
 	assert(destination != origin)
 	var audio: Array[String] = []
 	scene.get_node("/root/CombatSignals").audio_event.connect(func(event: String): audio.append(event))
-	for key: String in SIDEARMS:
+	for key: String in sidearms:
 		shooter.merge({"ap": 4, "visual_asset": key}, true)
 		target.merge({"position": destination, "hp": 100, "max_hp": 100}, true)
 		scene._spawn_all_tokens()

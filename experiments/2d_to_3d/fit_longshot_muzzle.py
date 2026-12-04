@@ -43,9 +43,14 @@ RIGID_FIREARMS = {
     "agent_diverse_13_silver_pistol": "SilverSidearm",
     "agent_diverse_18_red_enforcer": "RedEnforcerSidearm",
 }
+INCLINED_SIDEARMS = {
+    "agent_diverse_03_magenta_pistol": "MagentaSidearm",
+    "agent_diverse_17_yellow_strike": "YellowStrikeSidearm",
+    "agent_diverse_25_redline_runner": "RedlineSidearm",
+}
 
 
-def fit_rigid_firearm(actor: Glb, firearm: str) -> np.ndarray:
+def fit_rigid_firearm(actor: Glb, firearm: str, *, follow_barrel=False) -> np.ndarray:
     nodes = actor.doc["nodes"]
     if any(node.get("name") == "WeaponMuzzle" for node in nodes):
         raise ValueError("Actor already has a muzzle socket")
@@ -64,7 +69,16 @@ def fit_rigid_firearm(actor: Glb, firearm: str) -> np.ndarray:
     local_points = np.column_stack((points, np.ones(len(points)))) @ inverse_binds[slot]
     world = shoot_transforms(actor, shoot_tracks(actor), .22)
     posed = local_points @ world(hand).T
-    front = posed[:, 2] >= posed[:, 2].max() - .02
+    depth = posed[:, 2]
+    if follow_barrel:
+        # A raised grip can project farther forward than the barrel in Z.
+        # Trace the long axis of the sidearm toward the firing direction.
+        cloud = np.unique(posed[:, :3].round(5), axis=0)
+        axis = np.linalg.svd(cloud - cloud.mean(axis=0), full_matrices=False)[2][0]
+        if abs(axis[2]) < .5:
+            raise ValueError(f"{firearm} does not have a clear forward barrel axis")
+        depth = posed[:, :3] @ (axis if axis[2] > 0 else -axis)
+    front = depth >= depth.max() - .02
     local = np.unique(local_points[front, :3].round(5), axis=0).mean(axis=0)
     nodes[hand].setdefault("children", []).append(len(nodes))
     nodes.append({"name": "WeaponMuzzle", "translation": local.tolist()})
@@ -79,7 +93,8 @@ if __name__ == "__main__":
     if args.source.resolve() == args.output.resolve():
         parser.error("Choose a separate output path")
     actor = Glb(args.source)
-    firearm = RIGID_FIREARMS.get(args.source.stem)
-    muzzle = fit_rigid_firearm(actor, firearm) if firearm else fit(actor)
+    key = args.source.stem
+    firearm = (RIGID_FIREARMS | INCLINED_SIDEARMS).get(key)
+    muzzle = fit_rigid_firearm(actor, firearm, follow_barrel=key in INCLINED_SIDEARMS) if firearm else fit(actor)
     print("Hand-local muzzle:", muzzle)
     actor.save(args.output)

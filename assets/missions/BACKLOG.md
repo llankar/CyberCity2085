@@ -42,3 +42,5 @@
 - DONE — Repère de bouche du Rail Sniper vérifié sur un Precision Shot résolu.
 
 - DONE — Départ de tir sur les canons de Blue Mohawk Scout, Silver Pistol et Red Enforcer.
+
+- DONE — Repères de canon sur les pistolets inclinés de Magenta Pistol, Yellow Strike et Redline Runner.
