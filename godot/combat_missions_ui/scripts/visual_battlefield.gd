@@ -659,7 +659,8 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 		var facing_offset := float(actor.get_meta("facing_offset", 0.0))
 		var already_placed := bool(actor.get_meta("placed", false))
 		var was_moving: bool = actor.get_meta("last_action", "") == "move"
-		if motion.length_squared() > .0001 and already_placed:
+		var travelled: bool = already_placed and (token.model_action == "move" or was_moving)
+		if travelled and motion.length_squared() > .0001:
 			actor.rotation.y = atan2(motion.x, motion.z) + facing_offset
 		actor.position = target
 		actor.set_meta("placed", true)
@@ -714,8 +715,7 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 		if wheel_radius > 0.0 and token.model_action == "move":
 			_sync_wheel_roll(actor, motion.length() if already_placed else 0.0, wheel_radius)
 		var tread_player := actor.get_meta("tread_player") as AnimationPlayer if actor.has_meta("tread_player") else null
-		if tread_player != null and already_placed and (token.model_action == "move" or was_moving) \
-				and motion.length_squared() > 0.0:
+		if tread_player != null and travelled and motion.length_squared() > 0.0:
 			var period := float(actor.get_meta("tread_cycle_distance"))
 			_seek_distance_cycle(actor, tread_player, "Wheel_Roll", "tread_phase", motion.length(), period)
 		var stride := float(actor.get_meta("walk_cycle_distance", 0.0))

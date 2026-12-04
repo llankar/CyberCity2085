@@ -634,6 +634,10 @@ func verify_tracked_move(visual_id: String, output: String, turn_camera: bool) -
 	assert(model.position.distance_to(expected) < 0.001)
 	if turn_camera:
 		assert(board.environment_quarter_turns == posmod(initial_orientation + 1, 4))
+		var final_leg := route[-1] - route[-2]
+		var expected_heading := atan2(final_leg.x, final_leg.y) + float(model.get_meta("facing_offset", 0.0))
+		assert(absf(angle_difference(model.rotation.y, expected_heading)) < 0.01,
+			"Camera rotation must preserve the unit's heading on the final leg")
 		assert(is_equal_approx(scene._camera.zoom.x / scene._close_zoom(), zoom_fraction),
 			"Rotating after a move must preserve the selected native zoom")
 		assert(root.get_texture().get_image().save_png(output.path_join(visual_id + "-rotated.png")) == OK)

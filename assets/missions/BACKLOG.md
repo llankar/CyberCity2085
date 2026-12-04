@@ -30,3 +30,5 @@
 - DONE — Contrastage des livrées Recon Buggy et Riot Crawler sur Convoy Crossing.
 
 - DONE — Phase des chenilles conservée au repositionnement d'un jeton inactif.
+
+- DONE — Orientation des unités 3D vérifiée après un déplacement en L et rotation de caméra.

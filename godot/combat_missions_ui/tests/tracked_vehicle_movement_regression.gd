@@ -90,13 +90,15 @@ func run() -> void:
 			assert(actor.position.is_equal_approx(settled), visual_id)
 			if tread != null:
 				assert(is_equal_approx(tread.current_animation_position, settled_phase))
+		# Repositioning an idle token is not travelled distance or a turn.
+		var settled_heading := actor.basis
+		var settled_phase := tread.current_animation_position if tread != null else 0.0
+		token.position = field.cell_to_world(start + Vector2i(3, 0))
+		field.sync_environment_actors(tokens, "v0")
+		assert(actor.basis.is_equal_approx(settled_heading), "Idle repositioning turned the hull: " + visual_id)
 		if tread != null:
-			# Repositioning an idle token is not travelled distance.
-			var settled_phase := tread.current_animation_position
-			token.position = field.cell_to_world(start + Vector2i(3, 0))
-			field.sync_environment_actors(tokens, "v0")
 			assert(is_equal_approx(tread.current_animation_position, settled_phase), "Idle repositioning spins the tracks: " + visual_id)
-			print("TRACKED_IDLE_REPOSITION_PASS ", visual_id)
+		print("TRACKED_IDLE_REPOSITION_PASS ", visual_id)
 		field.sync_environment_actors({}, "")
 		token.queue_free()
 		print("TRACKED_MOVE_PASS ", visual_id)
