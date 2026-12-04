@@ -5,7 +5,9 @@ func _initialize() -> void:
 
 func run() -> void:
 	var combat = load("res://scenes/combat_mission_ui.tscn").instantiate()
-	combat.handoff_path = OS.get_cmdline_user_args()[0]
+	var args := OS.get_cmdline_user_args()
+	combat.handoff_path = args[0]
+	root.size = Vector2i(1920, 1080)
 	root.add_child(combat)
 	await create_timer(0.20).timeout
 	var field = combat._battlefield
@@ -23,6 +25,7 @@ func run() -> void:
 	player.advance(0)
 	var min_stride := INF
 	var max_stride := -INF
+	var max_width := 0.0
 	for phase in range(16):
 		player.seek(walk.length * phase / 16.0, true)
 		var left_foot := actor.to_local(skeleton.to_global(skeleton.get_bone_global_pose(left).origin))
@@ -30,6 +33,37 @@ func run() -> void:
 		var stride := left_foot.z - right_foot.z
 		min_stride = minf(min_stride, stride)
 		max_stride = maxf(max_stride, stride)
+		max_width = maxf(max_width, absf(left_foot.x - right_foot.x))
 	var span := max_stride - min_stride
-	print("LONGSHOT_STRIDE_TILES ", span)
-	quit(0 if span > 0.65 else 1)
+	print("LONGSHOT_STRIDE_TILES ", span, " STANCE_WIDTH_TILES ", max_width)
+	var passed := span > 0.65 and max_width < 0.36
+	combat.active_player_index = index
+	combat.selected_action = "Move"
+	combat._sync_display()
+	var origin: Vector2i = combat.player_units[index].position
+	var destination := origin
+	for cell: Vector2i in field.move_range_cells:
+		if abs(cell.x - origin.x) + abs(cell.y - origin.y) == 1:
+			destination = cell
+			break
+	if destination == origin:
+		push_error("Longshot needs a reachable adjacent cell")
+		quit(1)
+		return
+	combat._camera.position = field.cell_to_world(origin)
+	combat._camera.zoom = Vector2.ONE * combat._close_zoom()
+	combat._camera.force_update_scroll()
+	var previous := actor.position
+	combat._move_active_unit_to(destination)
+	var followed := false
+	for frame in range(12):
+		await process_frame
+		var travel := actor.position - previous
+		if player.assigned_animation == "Walk" and travel.length_squared() > 0.001:
+			followed = actor.basis.z.normalized().dot(travel.normalized()) > 0.99
+			if followed and args.size() > 1 and DisplayServer.get_name() != "headless":
+				await RenderingServer.frame_post_draw
+				passed = root.get_texture().get_image().save_png(args[1]) == OK and passed
+			break
+	print("LONGSHOT_FOLLOWS_ROUTE ", followed)
+	quit(0 if passed and followed else 1)

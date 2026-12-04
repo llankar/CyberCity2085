@@ -973,7 +973,7 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		var player := players[0] as AnimationPlayer
 		actor.set_meta("animation_player", player)
 		if model_key == "individual/agent_diverse_04_trench_sniper":
-			_restore_sniper_walk(player)
+			_restore_sniper_walk(actor, player)
 		var carbine := body.find_children("EquipmentCarbine_*", "Node3D", true, false)
 		for part: Node3D in carbine:
 			part.hide()
@@ -1077,11 +1077,11 @@ func _visible_mesh_bounds(meshes: Array[Node]) -> AABB:
 	return bounds
 
 
-func _restore_sniper_walk(player: AnimationPlayer) -> void:
+func _restore_sniper_walk(actor: Node3D, player: AnimationPlayer) -> void:
 	if not player.has_animation("Walk"):
 		return
 	# The rifle-grip export attenuated the whole gait to 30%, including the legs.
-	# Restore their forward swing while keeping the coat and rifle posture.
+	# Restore forward swing and bring the planted firing stance inward for walking.
 	var walk := player.get_animation("Walk").duplicate() as Animation
 	var animation_root := player.get_node(player.root_node)
 	for track in walk.get_track_count():
@@ -1099,9 +1099,15 @@ func _restore_sniper_walk(player: AnimationPlayer) -> void:
 		if bone < 0:
 			continue
 		var rest := skeleton.get_bone_rest(bone).basis.get_rotation_quaternion()
+		var stance := Quaternion.IDENTITY
+		if bone_name.begins_with("thigh_"):
+			var parent := skeleton.get_bone_parent(bone)
+			var parent_basis := skeleton.global_basis * skeleton.get_bone_global_rest(parent).basis
+			var forward := (parent_basis.inverse() * actor.global_basis.z).normalized()
+			stance = Quaternion(forward, deg_to_rad(-12.0 if bone_name.ends_with("_l") else 12.0))
 		for key in walk.track_get_key_count(track):
 			var pose: Quaternion = walk.track_get_key_value(track, key)
-			walk.track_set_key_value(track, key, rest.slerp(pose, 2.5).normalized())
+			walk.track_set_key_value(track, key, (stance * rest.slerp(pose, 2.5)).normalized())
 	var library := player.get_animation_library("").duplicate() as AnimationLibrary
 	library.remove_animation("Walk")
 	library.add_animation("Walk", walk)
