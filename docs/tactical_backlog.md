@@ -3059,3 +3059,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-PRODUCTION-ROAD-SELECTION — Preserve the approved Freeway and Overpass finishes in Windows staging.
 
 - [x] TACTICAL-SUPPORT-ENERGY-AUDIO — Route Titan Rail Shot and K-9 Shock Burst to the existing energy weapon audio.
+
+- [x] TACTICAL-ROCKET-NEAR-MISS — Show the missed rocket explosion beside the target at ground level.

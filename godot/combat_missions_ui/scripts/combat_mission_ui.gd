@@ -4001,6 +4001,8 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 	var shots := 3 if "Burst" in action_name else 1
 	var shot_interval := 0.12
 	var effect_kind := "knife" if animation_action == "knife_melee" else kind
+	if kind == "rocket" and not hit:
+		b = toward
 	for shot in range(shots):
 		_visual_fx.burst(effect_kind, a, b, float(shot) * shot_interval, VisualFX.BALLISTIC_TRAVEL_TIME, hit)
 	return impact_delay + (shots - 1) * shot_interval

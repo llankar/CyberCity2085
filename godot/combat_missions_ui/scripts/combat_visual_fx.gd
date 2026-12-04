@@ -92,7 +92,8 @@ func _draw() -> void:
 		var kind: String = e["kind"]
 		var hits_target: bool = e.get("hits_target", true)
 		if not hits_target and kind in BALLISTIC_KINDS:
-			b += (b - a).normalized().orthogonal() * 18.0 * px
+			var miss_offset := Vector2(36.0, 0.0) if kind == "rocket" else (b - a).normalized().orthogonal() * 18.0
+			b += miss_offset * px
 		if kind in ["psi_strike", "psi_fizzle"]:
 			_draw_psi_strike(a, b, age, px)
 			continue
@@ -162,7 +163,7 @@ func _draw() -> void:
 				draw_line(tail,tip,Color(col,0.16),12*px,true)
 				draw_line(tail,tip,col,(4.0 if kind == "plasma" else 2.8)*px,true)
 				draw_circle(tip,(4.5 if kind == "plasma" else 2.5)*px,Color(0.9,1,1,col.a))
-			if hits_target and (quality > 0 or kind == "sensor_lock") and age >= BALLISTIC_TRAVEL_TIME:
+			if (hits_target or kind == "rocket") and (quality > 0 or kind == "sensor_lock") and age >= BALLISTIC_TRAVEL_TIME:
 				var impact_age := age-BALLISTIC_TRAVEL_TIME
 				if kind == "toxin":
 					draw_arc(b, (3.0 + impact_age * 36.0) * px, 0, TAU, 20, col, 2.0 * px, true)
