@@ -56,3 +56,5 @@
 - DONE — Texture du sol sous les baies serveur de Data Vault 15.
 
 - DONE — Texture du sol sous le processeur central de Data Vault 15.
+
+- IN_PROGRESS — Vasque de Blacksite Lab 06 : candidat séparé, revue visuelle à reprendre.
