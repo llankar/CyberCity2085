@@ -44,3 +44,5 @@
 - DONE — Départ de tir sur les canons de Blue Mohawk Scout, Silver Pistol et Red Enforcer.
 
 - DONE — Repères de canon sur les pistolets inclinés de Magenta Pistol, Yellow Strike et Redline Runner.
+
+- DONE — Canon de Yellow Strike aligné sur l'axe de tir dans Shoot.
