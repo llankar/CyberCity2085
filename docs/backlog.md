@@ -1541,3 +1541,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - DONE — Metro Interchange : restaurer le pavage sous la borne occultable et préserver les rails. Revue des autres familles de cartes et livraison finale ouvertes.
 
 - DONE — Heavy Breacher : contraste de la livrée sur Convoy Crossing et Server Room. TODO — revue en mouvement et reprise du grain et de la topologie du corps.
+
+- DONE — Heavy Breacher : contraste contrôlé en marche dans deux combats natifs. TODO — reprendre le raccord près de la séparation de l’arme et vérifier la pose de tir.
