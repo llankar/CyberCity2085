@@ -18,3 +18,5 @@
 - DONE — Libellés de commande Godot à taille normale quand le texte tient sur deux lignes.
 
 - DONE — Libellés sur deux lignes inspectés en combat Godot 3D Full HD sur Server Room.
+
+- DONE — Dallage sous la découpe d'Elevated Freeway 08 confirmé sur le GLB actif.
