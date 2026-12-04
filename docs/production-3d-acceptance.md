@@ -27,3 +27,7 @@ Le registre de ce lot compte trois contrôles effectués sur trois, avec les imp
 Le relevé courant qualifie le catalogue source sélectionné pour le futur portable. Les 352 empreintes concordent avec la sélection et les captures référencées sont présentes pour 122 cartes et 256 modèles individuels. Godot 4.6.3 importe 92 GLB pour les 122 identifiants. Il charge 256 modèles exacts dont 236 animés et vérifie les contrats de clips pour 309 actions agent ou soutien, 800 actions ennemies et 60 véhicules. La première suite ciblée a trouvé une erreur de sélection d’atlas sur le Heavy Breacher. Après correction, 190 tests passent. Journal, manifeste et JUnit sous E:/CyberCity2085-3d-lab/outputs/current-catalogue-after-reconstructions.
 
 Les comptages de finition artistique complète par carte et par unité restent NOT VERIFIED. Les mesures de performances et les vérifications Windows précédentes restent liées à leurs révisions respectives. Le portable final reste à assembler et à vérifier.
+
+## Candidat portable Windows 3345213e
+
+Le dossier portable de cette révision contient les 352 GLB sélectionnés et 122 identifiants de carte. L’EXE démarre avec un profil vierge et le PATH système, et relit sa sauvegarde temporaire. Deux tours ennemis et une salve ont été rejoués dans le Godot embarqué. Une mesure Full HD de Blacksite Inner 06 sur RTX 5070 Ti donne 6,15 ms au 95e centile au repos et 5,11 ms avec effets sur deux fenêtres de 240 images. Preuves sur E:/CyberCity2085-builds/portable-proof-8f3c838d. La revue artistique complète reste NOT VERIFIED.
