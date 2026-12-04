@@ -3148,3 +3148,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Texture du sol reprise sous les trois épaves routières de Cratered Waterfront. Le raccord reste légèrement sombre au zoom maximal.
 
 - DONE — Candidat Windows portable b3c740d3 : smoke, empreintes et trois démarrages 3D Godot embarqués. TODO — vérifier le package final après clôture des critères artistiques et tactiques.
+
+- DONE — Le candidat portable b3c740d3 passe le contrat des 256 acteurs et les deux scénarios d’action natifs isolés avec son Godot embarqué.
