@@ -35,7 +35,7 @@ static func capture(scene: Node) -> Dictionary:
 		"session_id": session.get("session_id", ""), "mission_id": session.get("mission_id", ""),
 		"handoff_fingerprint": session.get("handoff_fingerprint", ""), "state": state,
 		"music_playback": scene._audio.playback_bookmark(), "token_facings": facings,
-		"camera": {"viewport": [scene.size.x, scene.size.y], "visual_mode": scene.visual_mode, "top_down": scene._battlefield.top_down if scene.visual_mode else false, "position": [scene._camera.position.x, scene._camera.position.y], "zoom": scene._camera.zoom.x,
+		"camera": {"viewport": [scene.size.x, scene.size.y], "visual_mode": scene.visual_mode, "native_map": scene.visual_mode and scene._battlefield.has_environment_model(), "top_down": scene._battlefield.top_down if scene.visual_mode else false, "position": [scene._camera.position.x, scene._camera.position.y], "zoom": scene._camera.zoom.x,
 			"quarter_turns": scene._battlefield.environment_quarter_turns if scene.visual_mode else 0}}
 
 static func _integer(value: Variant, minimum: int, maximum: int) -> bool:
@@ -143,7 +143,7 @@ static func validate(snapshot: Dictionary, scene: Node) -> String:
 	if not camera is Dictionary or not camera.get("position") is Array or camera.position.size() != 2: return "Invalid camera"
 	if camera.has("viewport"):
 		if not camera.viewport is Array or camera.viewport.size() != 2 or not _integer(camera.viewport[0], 1, 16384) or not _integer(camera.viewport[1], 1, 16384): return "Invalid reference viewport"
-	if not camera.get("top_down") is bool or not camera.get("visual_mode") is bool or camera.visual_mode != scene.visual_mode: return "Snapshot graphics mode mismatch"
+	if not camera.get("top_down") is bool or not camera.get("visual_mode") is bool or not camera.get("native_map", false) is bool: return "Invalid snapshot graphics mode"
 	for value in camera.position + [camera.get("zoom")]:
 		if not (value is int or value is float) or not is_finite(float(value)): return "Invalid camera coordinate"
 	if camera.zoom < scene._ZOOM_MIN or camera.zoom > scene._ZOOM_MAX: return "Invalid camera zoom"
@@ -153,7 +153,8 @@ static func validate(snapshot: Dictionary, scene: Node) -> String:
 static func restore(snapshot: Dictionary, scene: Node) -> void:
 	# Caller validates the entire snapshot before changing any live tactical field.
 	var state: Dictionary = snapshot.state
-	if scene.visual_mode: scene._battlefield.top_down = bool(snapshot.camera.top_down)
+	if scene.visual_mode and not scene._battlefield.has_environment_model() and snapshot.camera.visual_mode:
+		scene._battlefield.top_down = bool(snapshot.camera.top_down)
 	for field in FIELDS:
 		if field in ["overwatch_indices", "defend_indices"]:
 			var indices: Array[int] = []
@@ -212,6 +213,10 @@ static func restore_camera(snapshot: Dictionary, scene: Node) -> void:
 			scene._unit_tokens[key].facing = int(snapshot.token_facings[key])
 			scene._unit_tokens[key].queue_redraw()
 	var camera: Dictionary = snapshot.camera
+	var native: bool = scene.visual_mode and scene._battlefield.has_environment_model()
+	var saved_native: bool = camera.get("native_map", native and not camera.top_down)
+	if camera.visual_mode != scene.visual_mode or saved_native != native:
+		return  # The saved screen position belongs to a different projection.
 	if camera.has("viewport") and (float(camera.viewport[0]) != scene.size.x or float(camera.viewport[1]) != scene.size.y):
 		return  # _frame_squad already framed the restored units for this new viewport.
 	scene._camera.position = Vector2(float(camera.position[0]), float(camera.position[1]))

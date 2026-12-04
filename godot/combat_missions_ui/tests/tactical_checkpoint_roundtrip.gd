@@ -91,10 +91,12 @@ func run() -> void:
 	var handoff: Dictionary = scene.handoff.duplicate(true)
 	handoff.resume_snapshot = snapshot.duplicate(true)
 	if not resume_model.is_empty():
-		assert(scene._battlefield.has_environment_model() == ("--qa-native-start" in args))
+		assert((scene.visual_mode and scene._battlefield.has_environment_model()) == ("--qa-native-start" in args))
 		handoff["resume_model_3d"] = resume_model
 		handoff["resume_asset_base_dir"] = handoff.asset_base_dir
 		handoff["asset_base_dir"] = path.get_base_dir().path_join("previous-installation")
+		if not scene.visual_mode:
+			handoff.resume_snapshot.camera.erase("native_map") # A pre-upgrade classic checkpoint.
 	handoff.resume_snapshot.state.player_units[0].erase("base_ap")
 	if side == "player":
 		handoff.resume_snapshot.state.erase("heavy_strike_used")
@@ -142,8 +144,12 @@ func run() -> void:
 	if "--qa-resize" in args:
 		assert(after.camera.viewport == [1600.0,900.0])
 		assert(after.camera.zoom >= resumed._ZOOM_MIN and after.camera.zoom <= resumed._ZOOM_MAX)
+	elif normalized.camera.visual_mode != snapshot.camera.visual_mode or normalized.camera.native_map != snapshot.camera.native_map:
+		assert(not resume_model.is_empty() and normalized.camera.native_map and not normalized.camera.top_down)
+		assert(normalized.camera.position != snapshot.camera.position, "Reframe the squad when switching to native 3D")
 	else: assert(normalized.camera == snapshot.camera)
-	assert(normalized.token_facings == snapshot.token_facings)
+	for key in snapshot.token_facings:
+		assert(normalized.token_facings.get(key) == snapshot.token_facings[key])
 	assert(resumed._unit_tokens.p0.position == resumed._battlefield.cell_to_world(resumed._cell_position(resumed.player_units[0])))
 	if side == "player":
 		assert(resumed._hud.status_line.begins_with("Confirm retreat" if spent_strike else "Confirm end turn"))

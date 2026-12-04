@@ -3212,3 +3212,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — PV réellement perdus affichés à l’impact, vérifiés en duel, en zone et sous feu ennemi.
 
 - DONE — Dernier impact : phase terminale claire, bannière de tour retirée et messages de victoire et d’échec distincts.
+
+- DONE — Reprise des anciens combats en 3D native avec recadrage quand le GLB devient disponible.

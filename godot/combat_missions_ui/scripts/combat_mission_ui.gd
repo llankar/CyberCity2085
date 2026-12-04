@@ -196,7 +196,10 @@ func _ready() -> void:
 	_load_handoff()
 	var saved: Variant = handoff.get("resume_snapshot")
 	if saved is Dictionary and saved.get("camera") is Dictionary and saved.camera.get("visual_mode") is bool:
-		visual_mode = saved.camera.visual_mode
+		var native_requested := not str(handoff.get("resume_model_3d", "")).is_empty() \
+			or not str(_map_data().get("model_3d", "")).is_empty()
+		visual_mode = "--legacy-visuals" not in OS.get_cmdline_user_args() \
+			and (saved.camera.visual_mode or native_requested)
 	_load_unit_textures()
 	_load_map_and_portraits()
 	_build_children()

@@ -145,7 +145,8 @@ def validate_tactical_snapshot(snapshot, record):
         raise ValueError('Invalid tactical camera')
     if 'viewport' in camera and (not isinstance(camera['viewport'], list) or len(camera['viewport'])!=2 or any(not whole(v,1,16384) for v in camera['viewport'])):
         raise ValueError('Invalid reference viewport')
-    if any(type(camera.get(key)) is not bool for key in ('visual_mode','top_down')):
+    if (any(type(camera.get(key)) is not bool for key in ('visual_mode', 'top_down'))
+            or type(camera.get('native_map', False)) is not bool):
         raise ValueError('Invalid tactical projection')
     if not whole(camera.get('quarter_turns', 0), 0, 3):
         raise ValueError('Invalid tactical camera rotation')

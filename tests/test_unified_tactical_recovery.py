@@ -135,6 +135,7 @@ def test_legacy_recovery_resolves_3d_without_changing_tactical_identity(tmp_path
  lambda s:s['state'].update(pending_retreat_confirmation=True,pending_end_turn_confirmation=True),
  lambda s:s['camera'].update(zoom=float('nan')),lambda s:s['camera'].update(zoom=8),
  lambda s:s['camera'].update(quarter_turns=4),
+ lambda s:s['camera'].update(native_map="true"),
  lambda s:s['state'].update(enemy_units=[dict(position=[20, 12], hp=20, max_hp=20, ap=1, sludge_cell=[-1, 4])]),
  lambda s:s['state'].update(enemy_units=[dict(position=[20, 12], hp=20, max_hp=20, ap=1, precision_lock=[2, 3, 4])]),
  lambda s:s['state'].update(enemy_units=[dict(position=[20, 12], hp=20, max_hp=20, ap=1, patrol_sector=4)]),
@@ -170,7 +171,8 @@ def test_actual_godot_tactical_checkpoint_roundtrip(tmp_path,side,support):
     _actual_roundtrip(tmp_path,side,support)
 
 
-def test_actual_godot_recovers_a_native_map_for_legacy_checkpoint(tmp_path, monkeypatch):
+@pytest.mark.parametrize("classic", [False, True], ids=["visual-2d", "classic"])
+def test_actual_godot_recovers_a_native_map_for_legacy_checkpoint(tmp_path, monkeypatch, classic):
     from game.combat.godot_bridge import resolve_3d_map
 
     _, _, session, _ = scenario(tmp_path / "source")
@@ -179,7 +181,7 @@ def test_actual_godot_recovers_a_native_map_for_legacy_checkpoint(tmp_path, monk
     if model is None:
         pytest.skip("Native map catalogue unavailable")
     monkeypatch.setenv("CYBERCITY_DEV_3D_CATALOGUE", "")
-    _actual_roundtrip(tmp_path / "recovery", "player", False, resume_model=Path(model).resolve())
+    _actual_roundtrip(tmp_path / "recovery", "player", False, classic=classic, resume_model=Path(model).resolve())
 
 
 def test_actual_godot_keeps_native_map_when_recovery_glb_is_invalid(tmp_path):
@@ -242,7 +244,8 @@ def test_actual_godot_checkpoint_preserves_isometric_projection(tmp_path):
     _actual_roundtrip(tmp_path,'player',False,isometric=True)
 
 
-def test_actual_godot_checkpoint_preserves_legacy_visuals(tmp_path):
+def test_actual_godot_checkpoint_preserves_legacy_visuals_without_a_native_map(tmp_path, monkeypatch):
+    monkeypatch.setenv("CYBERCITY_DEV_3D_CATALOGUE", "")
     _actual_roundtrip(tmp_path,'player',False,classic=True)
 
 
