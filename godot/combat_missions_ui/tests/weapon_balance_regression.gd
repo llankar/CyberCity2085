@@ -58,6 +58,11 @@ func run() -> void:
 		"Use the chassis accuracy supplied by the bridge and keep the legacy fallback")
 	var armor: Dictionary = live.player_units[1]
 	var target := {"position": armor.position + Vector2i(1, 0), "defense": 6}
+	var rifle_operator := {"position": armor.position, "aim": 8}
+	var armor_odds: float = live._player_hit_chance(armor, target, "FIRE", "Rifle Burst")
+	var rifle_odds: float = live._player_hit_chance(rifle_operator, target, "FIRE", "Rifle Burst")
+	assert(is_equal_approx(armor_odds, 44.0) and is_equal_approx(rifle_odds, 54.0))
+	print("MATCHED_RIFLE_ODDS armor=", armor_odds, " infantry=", rifle_odds)
 	var old_armor := armor.duplicate()
 	old_armor.aim = 5
 	assert(is_equal_approx(
@@ -102,8 +107,9 @@ func run() -> void:
 	assert(live.player_units[0].ap==3 and live.enemy_units[0].hp==93,"rifle genuinely hits at 18 cells for its new damage and unchanged AP")
 	assert(impacts.is_empty(), "logical damage precedes the visual impact")
 	await create_timer(0.30).timeout
-	await process_frame
-	assert(impacts.size() == 1, "the target reacts when the ballistic tracer reaches it")
+	assert(impacts.is_empty(), "the first tracer must not resolve the entire burst")
+	await create_timer(0.25).timeout
+	assert(impacts.size() == 1, "the target reacts once when the last tracer reaches it")
 	signals.fx_at.disconnect(record_impact)
 	var recipient = live._unit_tokens["e0"]
 	recipient._spawn_float_text("MISS", Color.WHITE)
@@ -206,7 +212,7 @@ func run() -> void:
 		assert(missed.size() == (1 if reduced else 0))
 		assert(live._visual_fx.effects.is_empty() if reduced else live._visual_fx.effects.size() == 3,
 			"Reduced motion suppresses traveling tracers while normal mode shows the burst")
-		await create_timer(0.30).timeout
+		await create_timer(0.55).timeout
 		assert(missed.size() == 1, "A miss has exactly one audio event in either motion mode")
 	signals.audio_event.disconnect(record_miss)
 	live.handoff["accessibility"]["reduced_motion"] = false
@@ -234,7 +240,7 @@ func run() -> void:
 	assert(live.enemy_units[0].hp == 0 and not moving_target._death)
 	assert(moving_target.displayed_hp() == 1, "The stopped target retains its displayed health until impact")
 	assert(not moving_target.is_moving() and moving_target.position.is_equal_approx(reaction_position))
-	await create_timer(0.30).timeout
+	await create_timer(0.55).timeout
 	assert(moving_target._death and moving_target.displayed_hp() == 0)
 	check_precision_and_salvo(live, hit_seed)
 	DirAccess.remove_absolute(live.handoff_path)
