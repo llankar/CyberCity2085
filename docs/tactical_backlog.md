@@ -3026,3 +3026,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Rendre EMP Pulse et Sensor Lock reconnaissables dans la barre d’action de Phantom.
 
 - DONE — Associer les pictogrammes PSI, mêlée et explosifs aux actions encore identifiées comme tir générique.
+
+- DONE — Renforcer le contraste de Sensor Lock sur les cibles lumineuses.

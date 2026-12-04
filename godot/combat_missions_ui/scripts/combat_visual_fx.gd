@@ -150,6 +150,7 @@ func _draw() -> void:
 					draw_line(trace_start, tip, col, 2.0 * px, true)
 			elif kind == "sensor_lock":
 				if age < BALLISTIC_TRAVEL_TIME and not tip.is_equal_approx(a):
+					draw_dashed_line(a, tip, Color(.08, .02, .10, .80), 4.0 * px, 5.0 * px, true, true)
 					draw_dashed_line(a, tip, Color(col, .85), 1.8 * px, 5.0 * px, true, true)
 					draw_arc(tip, 4.0 * px, 0.0, TAU, 12, col, 1.5 * px, true)
 			elif age < BALLISTIC_TRAIL_TIME:
@@ -168,10 +169,16 @@ func _draw() -> void:
 				elif kind == "sensor_lock":
 					var radius := lerpf(18.0, 12.0, clampf(impact_age / .12, 0.0, 1.0)) * px
 					var lock_color := Color(col, 1.0 - smoothstep(.16, .40, impact_age))
+					var outline_color := Color(.08, .02, .10, lock_color.a)
 					for side: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
 						var corner := b + side * radius
-						draw_line(corner, corner - Vector2(side.x, 0.0) * radius * .55, lock_color, 2.0 * px, true)
-						draw_line(corner, corner - Vector2(0.0, side.y) * radius * .55, lock_color, 2.0 * px, true)
+						var bracket := PackedVector2Array([
+							corner - Vector2(side.x, 0.0) * radius * .55,
+							corner,
+							corner - Vector2(0.0, side.y) * radius * .55,
+						])
+						draw_polyline(bracket, outline_color, 5.0 * px, true)
+						draw_polyline(bracket, lock_color, 2.5 * px, true)
 					continue
 				var sparks := 9 if quality == 2 else 4
 				for index in range(sparks):
