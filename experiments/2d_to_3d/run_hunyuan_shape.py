@@ -14,12 +14,14 @@ _SHAPE_PIPELINE=None
 def main():
     global _SHAPE_PIPELINE
     parser = argparse.ArgumentParser()
-    parser.add_argument("subject", choices=["crate", "robot", "rook", "raider_grunt", "vehicle", "industrial_machine", "rook_unarmed", "stealth_vtol", "raider_heavy_unarmed"])
+    subjects = ["crate", "robot", "rook", "raider_grunt", "vehicle", "industrial_machine", "rook_unarmed", "stealth_vtol"]
+    custom_actors = {"raider_heavy_unarmed", "gasmask_scavenger_unarmed"}
+    parser.add_argument("subject", choices=subjects + sorted(custom_actors))
     parser.add_argument('--reference',type=Path)
     parser.add_argument('--output',type=Path)
     args = parser.parse_args()
-    if args.subject == "raider_heavy_unarmed" and (args.reference is None or args.output is None):
-        parser.error("The Raider Heavy trial requires --reference and --output")
+    if args.subject in custom_actors and (args.reference is None or args.output is None):
+        parser.error(f"{args.subject} requires --reference and --output")
     lab = Path(os.environ["LAB"]).resolve()
     if str(lab) != "/mnt/e/CyberCity2085-3d-lab":
         raise ValueError("Experimental files must remain on E:")

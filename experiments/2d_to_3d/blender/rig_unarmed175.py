@@ -64,6 +64,8 @@ parser.add_argument("--silver-pistol-fit", action="store_true", help="Fit Silver
 parser.add_argument("--body-fragment-limit", type=int, default=0, help="Remove detached body components up to this vertex count")
 parser.add_argument("--support-clips", action="store_true", help="Retarget the existing PSI and kneeling medical clips")
 parser.add_argument("--combat-reaction-clips", action="store_true", help="Retarget the existing hit reaction and cover stance")
+parser.add_argument("--coat-arm-clearance", type=float, default=.40,
+                    help="Maximum half-width of the coat region protected from arm weights")
 parser.add_argument("--acid-psychic-fit", action="store_true", help="Fit Acid Psychic's bent casting arm")
 parser.add_argument("--remove-psi-doctor-orb", action="store_true", help="Remove the baked PSI effect from the normalized Doctor mesh")
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
@@ -700,7 +702,7 @@ arm_names={name for name in target.data.bones.keys() if name.startswith(('uppera
 arm_groups={group.index for group in body.vertex_groups if group.name in arm_names}
 coat_corrected=0
 for vertex in body.data.vertices:
-    z=vertex.co.z;limit=.20+.20*max(0,min(1,(1.35-z)/.5))
+    z=vertex.co.z;limit=min(args.coat_arm_clearance, .20+.20*max(0,min(1,(1.35-z)/.5)))
     if args.split_raider_rifle:
         limit = min(limit, 0.31)
     sniper_coat = rifle_coat_fit and z < 1.00

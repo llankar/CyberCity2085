@@ -20,13 +20,14 @@ func run() -> void:
 	if args.size() >= 4:
 		actors["psi"] = args[3]
 	var solo_psi := args.size() >= 5 and args[4] == "--solo-psi"
-	var solo_heavy := args.size() >= 5 and args[4] == "--solo-heavy"
+	var solo_scavenger := args.size() >= 5 and args[4] == "--solo-scavenger"
+	var solo_heavy := solo_scavenger or (args.size() >= 5 and args[4] == "--solo-heavy")
 	var solo := solo_psi or solo_heavy
 	var generated := args.size() >= 5 and not solo
 	if solo_psi:
 		actors = {"psi": actors.psi}
 	elif solo_heavy:
-		actors = {"heavy": "enemy_raider_heavy"}
+		actors = {"heavy": "enemy_mutant_16_gasmask_scavenger" if solo_scavenger else "enemy_raider_heavy"}
 	var legacy_mutants := generated and args[4] == "mutant" and OS.has_environment("CYBERCITY_TEST_LEGACY_MUTANTS")
 	if generated and args[4] == "raider":
 		actors.erase("heavy")
@@ -196,7 +197,8 @@ func run() -> void:
 			if animation.current_animation == expected and not observed.has(roles[index]):
 				if solo_heavy and OS.has_environment("CYBERCITY_TEST_RAIDER_RIFLE_MOUNT"):
 					var model: Node3D = board._actor_models.e0.model
-					var rifle := model.find_child("EquipmentDrawn_RaiderRifle", true, false) as Node3D
+					var rifle_name := "EquipmentDrawn_ScavengerRifle" if solo_scavenger else "EquipmentDrawn_RaiderRifle"
+					var rifle := model.find_child(rifle_name, true, false) as Node3D
 					assert(rifle != null and rifle.is_visible_in_tree())
 					var muzzle: Vector2 = board.weapon_muzzle_position("e0", scene._unit_tokens)
 					assert(muzzle.is_finite() and scene._visual_fx.effects.any(func(effect: Dictionary):
@@ -211,8 +213,8 @@ func run() -> void:
 						assert(left >= 0)
 						var wrist := skeleton.get_bone_global_pose(left).origin
 						var gap := wrist.distance_to(skeleton.to_local(support.global_position))
-						assert(gap < 0.03, "The left wrist must reach the Raider rifle support at contact")
-						print("RAIDER_RIFLE_SUPPORT_GAP ", gap)
+						assert(gap < 0.03, "The left wrist must reach the rifle support at contact")
+						print("RIFLE_SUPPORT_GAP ", gap)
 				if generated and args[4] == "raider" and roles[index] in ["sniper", "elite", "commander"]:
 					var key := "e%d" % index
 					var muzzle: Vector2 = board.weapon_muzzle_position(key, scene._unit_tokens)

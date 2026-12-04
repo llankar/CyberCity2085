@@ -3224,3 +3224,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — Raider Heavy : nouveau corps non armé, texture et tir natif vérifiés. Revoir la prise du fusil, les poses de mouvement et la validité du maillage avant promotion.
 
 - DONE — Raider Heavy : nouveau corps et fusil séparé promus localement. Appui et bouche vérifiés en deux combats isolés ; poses de mouvement inspectées dans Blender.
+
+- DONE — Gasmask Scavenger reconstruit avec fusil séparé. Silhouette et cinq poses inspectées, deux tirs natifs vérifiés, catalogue local actualisé.

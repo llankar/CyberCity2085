@@ -10,10 +10,10 @@ from finish_faction_human_snipers import fit_arm, shoot_tracks, shoot_transforms
 from glb_document import Glb
 
 
-def fit(actor: Glb, donor: Glb, two_handed: bool = False) -> None:
+def fit(actor: Glb, donor: Glb, two_handed: bool = False, scavenger: bool = False) -> None:
     target, source = actor.doc, donor.doc
-    rifle, = [node for node in source["nodes"] if node["name"] == "EquipmentDrawn_RaiderRifle"]
-    muzzle, = [node for node in source["nodes"] if node["name"] == "WeaponMuzzle"]
+    rifle_name = "ScavengerRifle" if scavenger else "EquipmentDrawn_RaiderRifle"
+    rifle, = [node for node in source["nodes"] if node["name"] == rifle_name]
     donor_hand, = [i for i, node in enumerate(source["nodes"]) if node["name"] == "hand_r"]
     hand_index, = [i for i, node in enumerate(target["nodes"]) if node["name"] == "hand_r"]
     hand = target["nodes"][hand_index]
@@ -29,8 +29,15 @@ def fit(actor: Glb, donor: Glb, two_handed: bool = False) -> None:
     if not np.all(joints[weights > 0] == joint) or not np.allclose(weights.sum(axis=1), 1.0):
         raise ValueError("The donor rifle must be rigidly bound to hand_r")
     points = np.frombuffer(donor.values(attrs["POSITION"]), "<f4").reshape(-1, 3)
+    if scavenger:
+        # The recovered rigid donor was exported with its barrel pointing down.
+        axial = points @ np.array([0, -.82, .57])
+        tip = points[axial >= axial.max() - .02].mean(axis=0)
+        tip = inverse[:3, :3] @ tip + inverse[:3, 3]
+    else:
+        muzzle, = [node for node in source["nodes"] if node["name"] == "WeaponMuzzle"]
+        tip = np.asarray(muzzle["translation"])
     points = points @ inverse[:3, :3].T + inverse[:3, 3]
-    tip = np.asarray(muzzle["translation"])
     center = points.mean(axis=0)
     _, _, axes = np.linalg.svd(points - center, full_matrices=False)
     barrel = axes[0] * np.sign(axes[0] @ (tip - center))
@@ -69,8 +76,9 @@ def fit(actor: Glb, donor: Glb, two_handed: bool = False) -> None:
         "indices": actor.copy_accessor(donor, primitive["indices"]), "material": material,
     }]})
     hand.setdefault("children", []).extend(range(len(target["nodes"]), len(target["nodes"]) + 2))
-    target["nodes"].extend([{"name": rifle["name"], "mesh": mesh},
-                            {"name": muzzle["name"], "translation": tip.tolist()}])
+    mounted_name = "EquipmentDrawn_ScavengerRifle" if scavenger else rifle_name
+    target["nodes"].extend([{"name": mounted_name, "mesh": mesh},
+                            {"name": "WeaponMuzzle", "translation": tip.tolist()}])
     if two_handed:
         hand["children"].append(len(target["nodes"]))
         target["nodes"].append({"name": "RifleSupportWrist", "translation": socket.tolist()})
@@ -81,9 +89,10 @@ if __name__ == "__main__":
     for path in ("base", "donor", "output"):
         parser.add_argument(path, type=Path)
     parser.add_argument("--two-handed", action="store_true", help="Fit the clean Raider body's firing grip")
+    parser.add_argument("--scavenger", action="store_true", help="Use the recovered Scavenger rifle donor")
     args = parser.parse_args()
     if args.output.exists() or args.output.resolve().drive.upper() != "E:":
         parser.error("Choose a new export path on E:")
     actor = Glb(args.base)
-    fit(actor, Glb(args.donor), args.two_handed)
+    fit(actor, Glb(args.donor), args.two_handed, args.scavenger)
     actor.save(args.output)
