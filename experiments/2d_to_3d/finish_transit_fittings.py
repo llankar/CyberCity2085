@@ -54,6 +54,49 @@ def finish_signal_panels(glb: Glb, map_id: str) -> int:
     return len(panels)
 
 
+def finish_warehouse_storage(glb: Glb) -> int:
+    """Distinguish the cargo from its shelves without touching mapped lids."""
+    from finish_wasteland_surfaces import add_surface_wear
+
+    doc = glb.doc
+    materials = doc["materials"]
+    steel = next(m["pbrMetallicRoughness"] for m in materials if m["name"] == "Wall269 worn steel PBR")
+    wear = add_surface_wear(glb, "Warehouse cargo finish grain", 432, 151, 68, 23)
+    palette = {
+        "Rack deck": ((.30, .36, .40), steel["baseColorTexture"], .42),
+        "Rack rail": ((.33, .22, .09), {"index": wear}, .31),
+        "Cargo olive": ((.20, .23, .13), {"index": wear}, .12),
+        "Cargo tan": ((.27, .19, .11), {"index": wear}, .12),
+        "Cargo blue": ((.15, .20, .23), {"index": wear}, .12),
+    }
+    finishes = {}
+    for label, (tint, texture, metallic) in palette.items():
+        finishes[label] = len(materials)
+        materials.append({"name": label, "pbrMetallicRoughness": {
+            "baseColorFactor": [*tint, 1], "baseColorTexture": dict(texture),
+            "metallicFactor": metallic, "roughnessFactor": .86,
+        }})
+    changed = 0
+    for node in doc["nodes"]:
+        name = node.get("name", "")
+        rack = re.fullmatch(r"Warehouse pallet rack(?:\.[0-9]+)?", name)
+        case = re.fullmatch(r"Warehouse rack cargo case(?:\.([0-9]+))?", name)
+        if "mesh" not in node or not (rack or case):
+            continue
+        replacements = {"Partition cap": "Rack deck", "Rail steel": "Rack rail"}
+        if case:
+            order = int(case[1] or "0")
+            replacements = {"Partition cap": ("Cargo olive", "Cargo tan", "Cargo blue")[(order // 3 + order % 3) % 3]}
+        for part in doc["meshes"][node["mesh"]]["primitives"]:
+            label = replacements.get(materials[part["material"]]["name"])
+            if label and "TEXCOORD_0" in part["attributes"]:
+                part["material"] = finishes[label]
+                changed += 1
+    if not changed:
+        raise ValueError("No UV-mapped warehouse racks or cargo found")
+    return changed
+
+
 def finish(glb: Glb, profile: str = "transit", map_id: str = "") -> int:
     materials = glb.doc["materials"]
     steel = next(material["pbrMetallicRoughness"] for material in materials
@@ -154,11 +197,16 @@ if __name__ == "__main__":
     profiles.add_argument("--inner-control-racks", dest="profile", action="store_const", const="inner-control-racks")
     profiles.add_argument("--interior-racks", dest="profile", action="store_const", const="interior-racks")
     profiles.add_argument("--blacksite-worktops", dest="profile", action="store_const", const="blacksite-worktops")
+    profiles.add_argument("--warehouse-storage", dest="profile", action="store_const", const="warehouse-storage")
     profiles.add_argument("--signal-panels", dest="profile", action="store_const", const="signal-panels")
     parser.set_defaults(profile="transit")
     args = parser.parse_args()
     model = Glb(args.source)
-    changed = (finish_signal_panels(model, args.source.stem)
-               if args.profile == "signal-panels" else finish(model, args.profile, args.source.stem))
+    if args.profile == "signal-panels":
+        changed = finish_signal_panels(model, args.source.stem)
+    elif args.profile == "warehouse-storage":
+        changed = finish_warehouse_storage(model)
+    else:
+        changed = finish(model, args.profile, args.source.stem)
     print(f"Finished {changed} service surfaces")
     model.save(args.output)

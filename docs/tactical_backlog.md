@@ -3242,3 +3242,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — PhaseBanner chargé explicitement par Godot au démarrage portable, régression sans cache éditeur vérifiée.
 
 - DONE — Candidat portable 3345213e qualifié sur démarrage isolé, empreintes et trois combats Godot. Revue artistique globale en cours.
+
+- DONE — Warehouse Floor 13 : finitions distinctes sur les racks et les caisses, couvercles illustrés préservés. TODO — corriger la plage de sol floue près des racks.

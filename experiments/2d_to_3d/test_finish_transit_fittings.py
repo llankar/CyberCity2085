@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import pytest
 
 from finish_transit_fittings import CAFE_CABINETS, CONTROL_RACKS, PENTHOUSE_FITTINGS, finish
-from finish_transit_fittings import finish_signal_panels
+from finish_transit_fittings import finish_signal_panels, finish_warehouse_storage
 
 
 @pytest.mark.parametrize(("profile", "cabinets"), [
@@ -84,6 +84,27 @@ def test_blacksite_worktop_finish_preserves_original_artwork(monkeypatch):
     assert worktop == {"material": 3, "attributes": {"POSITION": 1, "TEXCOORD_0": 2}}
     assert artwork["material"] == 2
     assert doc["materials"][3]["pbrMetallicRoughness"]["baseColorTexture"] == {"index": 3}
+
+
+def test_warehouse_storage_separates_rack_and_case_finishes(monkeypatch):
+    import finish_wasteland_surfaces
+
+    monkeypatch.setattr(finish_wasteland_surfaces, "add_surface_wear", lambda *args: 1)
+    names = ["Warehouse pallet rack", "Warehouse rack cargo case.001", "Actual wall cap"]
+    doc = {
+        "nodes": [{"name": name, "mesh": index} for index, name in enumerate(names)],
+        "materials": [
+            {"name": "Wall269 worn steel PBR", "pbrMetallicRoughness": {"baseColorTexture": {"index": 0}}},
+            {"name": "Partition cap"}, {"name": "Rail steel"}, {"name": "Original warehouse worktop artwork"},
+        ],
+        "meshes": [{"primitives": [
+            {"material": slot, "attributes": {"POSITION": 1, "TEXCOORD_0": 2}}
+            for slot in slots
+        ]} for slots in ((1, 2), (1, 3), (1,))],
+    }
+
+    assert finish_warehouse_storage(SimpleNamespace(doc=doc)) == 3
+    assert [[p["material"] for p in mesh["primitives"]] for mesh in doc["meshes"]] == [[4, 5], [7, 3], [1]]
 
 
 @pytest.mark.parametrize(("map_id", "prefix"), [
