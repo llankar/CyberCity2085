@@ -1505,3 +1505,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - DONE — Promouvoir la finition mate des vêtements de Rook après comparaison sur Grid 7.
 
 - DONE — Renforcer le contraste de Bastion et Sentinel face à leurs châssis ennemis sur Convoy Crossing.
+
+- DONE — Rendre reproductibles les deux livrées de recrues et valider leurs animations et actions après promotion.

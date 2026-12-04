@@ -8,21 +8,24 @@ from PIL import Image, ImageChops
 
 from glb_document import Glb
 
-# glTF multipliers are linear. Wraith stays blue-gray and Titan uses darker steel.
+# glTF multipliers are linear.
 LIVERIES = {
     "robot_combat": (0.32, 0.41, 0.63),
     "robot_titan_combat": (0.14, 0.19, 0.38),
+    "robot_recruit_assault": (0.30, 0.51, 0.75),
+    "robot_recruit_sentinel": (0.26, 0.61, 0.61),
 }
+VIOLET_SENSOR_LIVERIES = {"robot_combat", "robot_titan_combat"}
 
 
 def finish(model: Glb, identity: str) -> None:
     body = next(
         material for material in model.doc["materials"]
-        if "baseColorTexture" in material["pbrMetallicRoughness"]
+        if "baseColorTexture" in material.get("pbrMetallicRoughness", {})
     )
     armor = body["pbrMetallicRoughness"]
     armor["baseColorFactor"] = [*LIVERIES[identity], 1]
-    if "emissiveTexture" in body:
+    if identity in VIOLET_SENSOR_LIVERIES and "emissiveTexture" in body:
         texture = model.doc["textures"][body["emissiveTexture"]["index"]]
         image = model.doc["images"][texture["source"]]
         view = model.doc["bufferViews"][image["bufferView"]]
