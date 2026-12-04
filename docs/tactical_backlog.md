@@ -3082,4 +3082,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-INTERIOR-PLANTER-FAMILY — Finish the planters in Cyber Cafe and Penthouse Atrium.
 - [ ] 3D-CYBER-CAFE-CUTAWAY-FLOOR — Restore paving beneath inpainted furniture footprints.
 
-- [ ] 3D-CYBER-CAFE-FLOOR — IN_PROGRESS. Capture native et promotion du carrelage retouché sous les rangées de consoles.
+- [x] 3D-CYBER-CAFE-FLOOR — DONE. Carrelage sous les consoles intégré et comparé dans Godot natif.
+- [ ] 3D-CYBER-CAFE-FIXTURES — TODO. Habiller les façades uniformes des consoles et armoires.
