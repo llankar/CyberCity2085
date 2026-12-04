@@ -3038,3 +3038,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Orienter l’éclair de bouche du tir de précision sur la trajectoire de Longshot.
 
 - [x] 3D-CAPTURE-MODE — Require an explicit legacy mode for 2.5D captures and reject missing native maps in catalogue captures.
+
+- [x] 3D-OVERPASS-FRACTURES — Weather exposed concrete on Collapsed Overpass and verify the result in native Godot.

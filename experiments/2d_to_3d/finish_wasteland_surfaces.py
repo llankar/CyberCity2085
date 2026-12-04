@@ -105,6 +105,30 @@ def weather_convoy_barriers(model):
                 part["material"] = material_index
 
 
+def finish_overpass_fractures(model, materials):
+    """Break up the uniform grey faces along the collapsed road spans."""
+    doc = model.doc
+    for name, seed in (
+        ("Exposed concrete aggregate", 832),
+        ("Overpass exposed fracture concrete", 833),
+        ("Road fracture backing", 834),
+    ):
+        surface = materials[name]["pbrMetallicRoughness"]
+        color = doc["textures"][surface["baseColorTexture"]["index"]]["source"]
+        view = doc["bufferViews"][doc["images"][color]["bufferView"]]
+        start = view.get("byteOffset", 0)
+        with Image.open(BytesIO(model.bin[start:start + view["byteLength"]])) as source:
+            concrete = np.asarray(source.convert("RGB").resize((512, 512)), dtype=np.float32)
+        random = Random(seed)
+        stains = Image.frombytes("L", (32, 8), random.randbytes(32 * 8))
+        stains = np.asarray(stains.resize((512, 512), Image.Resampling.BICUBIC)) / 255
+        shade = (.40 + .60 * stains)[..., None]
+        aged = np.rint(concrete * shade * [1.04, .98, .89]).clip(0, 255).astype(np.uint8)
+        surface["baseColorTexture"] = {
+            "index": embed_surface_image(model, name + " water staining", Image.fromarray(aged))
+        }
+
+
 def finish_burned_market(model, materials):
     doc = model.doc
     texture = add_surface_wear(model, "Burned Market soot and ash", 207, 48, 147, 39)
@@ -281,6 +305,8 @@ def finish_surfaces(model, map_id):
         finish_convoy_barriers(model, materials)
     elif map_id == "wasteland_city_02_burned_market_block":
         finish_burned_market(model, materials)
+    elif map_id == "wasteland_city_03_collapsed_overpass":
+        finish_overpass_fractures(model, materials)
     elif map_id == "city_exterior_corporate_plaza":
         finish_corporate_plaza(model, materials)
     else:
