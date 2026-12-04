@@ -3128,3 +3128,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Contraste du Railgun Destroyer et du Shield Generator Carrier dans Factory Floor. TODO — vérifier en mouvement et mesurer le coût des scènes mixtes.
 
 - DONE — Déplacement des deux châssis et temps de rendu d’une scène mixte sur Factory Floor. TODO — mesurer les images pendant un vrai tour adverse en extérieur.
+
+- DONE — Temps d’image mesurés pendant un tour adverse natif à quatre et huit adversaires sur Convoy Crossing. TODO — reproduire la mesure en intérieur dense.
