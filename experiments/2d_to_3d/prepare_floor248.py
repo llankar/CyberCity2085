@@ -269,6 +269,19 @@ def restore_factory_equipment_paving(floor):
         {name: sample for name, (_, sample) in repairs.items()}, opacity=.96)
 
 
+def restore_maintenance_conduit_floor(floor):
+    # Project the central conduit footprint onto the floor plane at 960 x 540.
+    # The donor is the matching deck immediately east of the conduit.
+    survey = {
+        "canvas_size": (960, 540),
+        "walls": [{"id": "center_pipe", "rect": (434, 284, 462, 472)}],
+    }
+    return restore_donor_pavement(
+        floor, floor, survey, {"center_pipe": (465, 300, 480, 342)},
+        opacity=1.0, preserve_lighting=True,
+    )
+
+
 def restore_inner_warehouse_paving(floor):
     """Bring back floor detail beneath the central cutaway racks and benches."""
     repairs = {
@@ -728,6 +741,8 @@ def main():
         result = restore_factory_equipment_paving(result)
     if args.map == "cybercity_inner_13_warehouse_floor":
         result = restore_inner_warehouse_paving(result)
+    if args.map == "cybercity_inner_12_maintenance_tunnel":
+        result = restore_maintenance_conduit_floor(result)
     result.save(out/'floor.png')
     Image.fromarray(mask).save(out/'replacement_mask.png')
     assert source.read_bytes()==raw

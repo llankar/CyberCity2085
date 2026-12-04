@@ -48,3 +48,5 @@
 - DONE — Canon de Yellow Strike aligné sur l'axe de tir dans Shoot.
 
 - DONE — Acier patiné et colliers ocre des conduites de Maintenance Tunnel 12.
+
+- DONE — Dallage restauré sous la conduite centrale de Maintenance Tunnel 12.

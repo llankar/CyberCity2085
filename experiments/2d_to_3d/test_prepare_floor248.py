@@ -298,3 +298,20 @@ def test_inner_warehouse_recovers_grain_without_replacing_light_or_paint():
     assert abs(ImageStat.Stat(area).mean[0] - 44) < 3
     assert repaired.getpixel((340, 323)) == floor.getpixel((340, 323))
     assert repaired.crop((0, 0, 210, 550)).tobytes() == floor.crop((0, 0, 210, 550)).tobytes()
+
+
+def test_maintenance_conduit_restores_deck_grain_without_touching_adjacent_paint():
+    from PIL import ImageDraw, ImageStat
+    from prepare_floor248 import restore_maintenance_conduit_floor
+
+    floor = Image.new("RGB", (960, 540), (52, 48, 41))
+    draw = ImageDraw.Draw(floor)
+    draw.rectangle((430, 284, 432, 472), fill=(195, 130, 23))
+    for x in range(465, 480, 2):
+        draw.line((x, 300, x, 341), fill=(105, 108, 112))
+    repaired = restore_maintenance_conduit_floor(floor)
+    crop = repaired.crop((443, 308, 454, 350))
+    assert ImageStat.Stat(crop).stddev[0] > 4
+    assert abs(ImageStat.Stat(crop).mean[0] - 52) < 5
+    bounds = (0, 284, 434, 472)
+    assert repaired.crop(bounds).tobytes() == floor.crop(bounds).tobytes()
