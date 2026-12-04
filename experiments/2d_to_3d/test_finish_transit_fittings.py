@@ -2,12 +2,13 @@ from types import SimpleNamespace
 
 import pytest
 
-from finish_transit_fittings import CAFE_CABINETS, finish
+from finish_transit_fittings import CAFE_CABINETS, PENTHOUSE_FITTINGS, finish
 
 
 @pytest.mark.parametrize(("profile", "cabinets"), [
     ("cafe", CAFE_CABINETS),
     ("inner-cafe", {"north_server"}),
+    ("inner-penthouse", PENTHOUSE_FITTINGS),
 ])
 def test_cafe_weathering_only_changes_selected_cabinet_shells(profile, cabinets):
     materials = [

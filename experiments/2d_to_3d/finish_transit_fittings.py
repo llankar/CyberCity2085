@@ -8,6 +8,8 @@ from glb_document import Glb
 
 SURFACES = {"Interior service steel", "Partition cap", "Equipment enamel"}
 CAFE_CABINETS = {"west_server", "east_server", "server_s1", "server_s2"}
+PENTHOUSE_FITTINGS = {"sw_cabinet", "se_cabinet", "sofa_n frame", "sofa_e frame",
+                      "chair frame", "east_south_chairs frame"}
 
 
 def finish(glb: Glb, profile: str = "transit") -> int:
@@ -25,13 +27,14 @@ def finish(glb: Glb, profile: str = "transit") -> int:
     elif profile == "industrial":
         surfaces = {"Partition cap", "Interior service steel", "Server bank graphite",
                     "Substation conduit metal", "Substation switchgear casing"}
-    elif profile in {"cafe", "inner-cafe"}:
-        expected = CAFE_CABINETS if profile == "cafe" else {"north_server"}
-        cabinets = {node["name"]: node["mesh"] for node in glb.doc["nodes"]
-                    if node["name"] in expected}
-        if cabinets.keys() != expected:
-            raise ValueError(f"Missing server cabinets: {expected - cabinets.keys()}")
-        mesh_ids = sorted(set(cabinets.values()))
+    elif profile in {"cafe", "inner-cafe", "inner-penthouse"}:
+        expected = {"cafe": CAFE_CABINETS, "inner-cafe": {"north_server"},
+                    "inner-penthouse": PENTHOUSE_FITTINGS}[profile]
+        fittings = {node["name"]: node["mesh"] for node in glb.doc["nodes"]
+                    if node.get("name") in expected}
+        if fittings.keys() != expected:
+            raise ValueError(f"Missing fittings: {expected - fittings.keys()}")
+        mesh_ids = sorted(set(fittings.values()))
         surfaces = {"Cabinet worn enamel", "Interior service steel"}
     color_texture = steel["baseColorTexture"]
     if profile in {"clinic", "workshop", "platform"}:
@@ -85,6 +88,7 @@ if __name__ == "__main__":
     profiles.add_argument("--platform", dest="profile", action="store_const", const="platform")
     profiles.add_argument("--cafe", dest="profile", action="store_const", const="cafe")
     profiles.add_argument("--inner-cafe", dest="profile", action="store_const", const="inner-cafe")
+    profiles.add_argument("--inner-penthouse", dest="profile", action="store_const", const="inner-penthouse")
     parser.set_defaults(profile="transit")
     args = parser.parse_args()
     model = Glb(args.source)
