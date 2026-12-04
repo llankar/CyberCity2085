@@ -230,5 +230,13 @@
   "maps_3d/city_interior_corporate_lobby.glb": {
     "source": "9cdd4af2f2dbbebb7342fb8f47de1f218b057bc9c796d1caa5db8f325cd080ee",
     "optimized": "e479983d8e3131d4f0fa452b4dbc999efd860ecfdc959b3cfb2cfb92a595a750"
+  },
+  "maps_3d/city_interior_cyber_cafe.glb": {
+    "source": "db3bb624db33575b13e2f70fdcd6ca1cb7bcf78ae4d6549b8335d439de91f648",
+    "optimized": "13549dc093c197555238298a7aab9ccde938f17585a8ad6ff098b27f07f8a2a4"
+  },
+  "maps_3d/city_interior_penthouse_atrium.glb": {
+    "source": "c1e01c17c62ba0ae5a727e4a723846b0fe596b1f177f36e45f276ee894e171d4",
+    "optimized": "80d5205519a998a1697b946dec75807b89951bcfbf136b8bbaea03d81d6f0e1d"
   }
 }

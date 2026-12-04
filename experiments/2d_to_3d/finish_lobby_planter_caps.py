@@ -1,4 +1,4 @@
-"""Project the original planting bed artwork onto the lobby vessel tops."""
+"""Project the original planting bed artwork onto interior vessel tops."""
 
 import argparse
 from copy import deepcopy
@@ -10,15 +10,22 @@ from fit_null_silver_head import add_indices, triangles
 from glb_document import Glb
 
 
-def project_planter_caps(model):
+PROFILES = {
+    "city_interior_corporate_lobby": ("Original corporate lobby worktop artwork", 7),
+    "city_interior_cyber_cafe": ("Original cafe worktop artwork", 2),
+    "city_interior_penthouse_atrium": ("Original penthouse worktop artwork", 6),
+}
+
+
+def project_planter_caps(model, map_id):
     doc = model.doc
     floor, = [node for node in doc["nodes"] if node["name"] == "Plane"]
     half_width, _, half_depth = floor["scale"]
-    artwork, = [i for i, material in enumerate(doc["materials"])
-                if material["name"] == "Original corporate lobby worktop artwork"]
+    material_name, expected_count = PROFILES[map_id]
+    artwork, = [i for i, material in enumerate(doc["materials"]) if material["name"] == material_name]
     vessels = [node for node in doc["nodes"] if node["name"].endswith(" vessel")]
-    if len(vessels) != 7:
-        raise ValueError(f"Expected seven planter vessels, got {len(vessels)}")
+    if len(vessels) != expected_count:
+        raise ValueError(f"Expected {expected_count} planter vessels on {map_id}, got {len(vessels)}")
     for vessel in vessels:
         mesh = doc["meshes"][vessel["mesh"]]
         side, = mesh["primitives"]
@@ -45,5 +52,5 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     model = Glb(args.source)
-    project_planter_caps(model)
+    project_planter_caps(model, args.source.stem)
     model.save(args.output)

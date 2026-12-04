@@ -1,4 +1,4 @@
-"""Reuse Civic Center leaf geometry in the Corporate Lobby planters."""
+"""Reuse Civic Center leaf geometry in surveyed interior planters."""
 
 import argparse
 from copy import deepcopy
@@ -9,8 +9,16 @@ import numpy as np
 from glb_document import Glb
 
 
-def replace_foliage(lobby, civic):
+PROFILES = {
+    "city_interior_corporate_lobby": ("Indoor foliage", 21),
+    "city_interior_cyber_cafe": ("Indoor foliage", 6),
+    "city_interior_penthouse_atrium": ("Atrium deep foliage", 18),
+}
+
+
+def replace_foliage(lobby, civic, map_id):
     doc = lobby.doc
+    old_material, expected_count = PROFILES[map_id]
     donor, = [node for node in civic.doc["nodes"] if node["name"] == "monument_planter foliage"]
     mesh = deepcopy(civic.doc["meshes"][donor["mesh"]])
     patches = []
@@ -46,13 +54,13 @@ def replace_foliage(lobby, civic):
             material["doubleSided"] = True
             primitive["material"] = len(doc["materials"])
             doc["materials"].append(material)
-    mesh["name"] = "Corporate lobby layered foliage"
-    foliage_index = next(i for i, material in enumerate(doc["materials"]) if material["name"] == "Indoor foliage")
+    mesh["name"] = "Corporate lobby layered foliage" if map_id == "city_interior_corporate_lobby" else "Interior layered foliage"
+    foliage_index = next(i for i, material in enumerate(doc["materials"]) if material["name"] == old_material)
     shrub_index = len(doc["meshes"])
     targets = [node for node in doc["nodes"] if "mesh" in node and " foliage" in node["name"]
                and all(part["material"] == foliage_index for part in doc["meshes"][node["mesh"]]["primitives"])]
-    if len(targets) != 21:
-        raise ValueError(f"Expected 21 lobby shrubs, got {len(targets)}")
+    if len(targets) != expected_count:
+        raise ValueError(f"Expected {expected_count} shrubs on {map_id}, got {len(targets)}")
     doc["meshes"].append(mesh)
     for shrub in targets:
         shrub["mesh"] = shrub_index
@@ -65,5 +73,5 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     lobby = Glb(args.lobby)
-    replace_foliage(lobby, Glb(args.civic))
+    replace_foliage(lobby, Glb(args.civic), args.lobby.stem)
     lobby.save(args.output)

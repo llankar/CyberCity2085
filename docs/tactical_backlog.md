@@ -3078,3 +3078,6 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-CORPORATE-LOBBY-FOLIAGE — Replace the blocky lobby shrubs with layered civic foliage.
 
 - [x] 3D-CORPORATE-LOBBY-PLANTER-CAPS — Project the original planting bed artwork onto the seven vessel tops.
+
+- [x] 3D-INTERIOR-PLANTER-FAMILY — Finish the planters in Cyber Cafe and Penthouse Atrium.
+- [ ] 3D-CYBER-CAFE-CUTAWAY-FLOOR — Restore paving beneath inpainted furniture footprints.
