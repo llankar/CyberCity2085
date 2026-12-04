@@ -194,6 +194,13 @@ func run() -> void:
 			var animation: AnimationPlayer = board._actor_models["e%d" % index].model.get_meta("animation_player")
 			var expected := "PsiCast" if roles[index] == "psi" else "Shoot"
 			if animation.current_animation == expected and not observed.has(roles[index]):
+				if solo_heavy and OS.has_environment("CYBERCITY_TEST_RAIDER_RIFLE_MOUNT"):
+					var model: Node3D = board._actor_models.e0.model
+					var rifle := model.find_child("EquipmentDrawn_RaiderRifle", true, false) as Node3D
+					assert(rifle != null and rifle.is_visible_in_tree())
+					var muzzle: Vector2 = board.weapon_muzzle_position("e0", scene._unit_tokens)
+					assert(muzzle.is_finite() and scene._visual_fx.effects.any(func(effect: Dictionary):
+						return effect.kind == "fire" and muzzle.distance_to(effect.from) < 0.5))
 				if generated and args[4] == "raider" and roles[index] in ["sniper", "elite", "commander"]:
 					var key := "e%d" % index
 					var muzzle: Vector2 = board.weapon_muzzle_position(key, scene._unit_tokens)
