@@ -97,6 +97,36 @@ def finish_warehouse_storage(glb: Glb) -> int:
     return changed
 
 
+def finish_maintenance_conduits(glb: Glb) -> int:
+    doc = glb.doc
+    materials = doc["materials"]
+    steel = next(m["pbrMetallicRoughness"] for m in materials if m["name"] == "Wall269 worn steel PBR")
+    profiles = {
+        "Tunnel aged conduit steel": ("Weathered conduit steel", [.24, .28, .30, 1], .45),
+        "Partition cap": ("Oxidized conduit coupling", [.40, .25, .10, 1], .36),
+    }
+    replacements = {}
+    for source, (name, tint, metallic) in profiles.items():
+        replacements[source] = len(materials)
+        materials.append({"name": name, "doubleSided": True, "pbrMetallicRoughness": {
+            "baseColorFactor": tint, "baseColorTexture": dict(steel["baseColorTexture"]),
+            "metallicRoughnessTexture": dict(steel["metallicRoughnessTexture"]),
+            "metallicFactor": metallic, "roughnessFactor": .94,
+        }})
+    mesh_ids = {node["mesh"] for node in doc["nodes"] if "mesh" in node
+                and re.match(r"^(northwest|center|southwest)_pipe(?:[ .]|$)", node.get("name", ""))}
+    changed = 0
+    for mesh in sorted(mesh_ids):
+        for part in doc["meshes"][mesh]["primitives"]:
+            material = materials[part["material"]]["name"]
+            if material in replacements and "TEXCOORD_0" in part["attributes"]:
+                part["material"] = replacements[material]
+                changed += 1
+    if not changed:
+        raise ValueError("No UV-mapped maintenance conduits found")
+    return changed
+
+
 def finish(glb: Glb, profile: str = "transit", map_id: str = "") -> int:
     materials = glb.doc["materials"]
     steel = next(material["pbrMetallicRoughness"] for material in materials
@@ -199,6 +229,7 @@ if __name__ == "__main__":
     profiles.add_argument("--blacksite-worktops", dest="profile", action="store_const", const="blacksite-worktops")
     profiles.add_argument("--warehouse-storage", dest="profile", action="store_const", const="warehouse-storage")
     profiles.add_argument("--signal-panels", dest="profile", action="store_const", const="signal-panels")
+    profiles.add_argument("--maintenance-conduits", dest="profile", action="store_const", const="maintenance-conduits")
     parser.set_defaults(profile="transit")
     args = parser.parse_args()
     model = Glb(args.source)
@@ -206,6 +237,10 @@ if __name__ == "__main__":
         changed = finish_signal_panels(model, args.source.stem)
     elif args.profile == "warehouse-storage":
         changed = finish_warehouse_storage(model)
+    elif args.profile == "maintenance-conduits":
+        if args.source.stem != "cybercity_inner_12_maintenance_tunnel":
+            parser.error("--maintenance-conduits is specific to Maintenance Tunnel 12")
+        changed = finish_maintenance_conduits(model)
     else:
         changed = finish(model, args.profile, args.source.stem)
     print(f"Finished {changed} service surfaces")

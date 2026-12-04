@@ -3,7 +3,26 @@ from types import SimpleNamespace
 import pytest
 
 from finish_transit_fittings import CAFE_CABINETS, CONTROL_RACKS, PENTHOUSE_FITTINGS, finish
-from finish_transit_fittings import finish_signal_panels, finish_warehouse_storage
+from finish_transit_fittings import finish_maintenance_conduits, finish_signal_panels, finish_warehouse_storage
+
+
+def test_maintenance_conduit_material_does_not_change_wall_caps():
+    steel = {"baseColorTexture": {"index": 0}, "metallicRoughnessTexture": {"index": 1}}
+    doc = {
+        "materials": [
+            {"name": "Wall269 worn steel PBR", "pbrMetallicRoughness": steel},
+            {"name": "Tunnel aged conduit steel"},
+            {"name": "Partition cap"},
+        ],
+        "nodes": [{"name": name, "mesh": index} for index, name in enumerate(
+            ("center_pipe", "center_pipe bolted coupling", "unrelated wall cap"))],
+        "meshes": [{"primitives": [{"material": material, "attributes": {"TEXCOORD_0": 0}}]}
+                   for material in (1, 2, 2)],
+    }
+
+    assert finish_maintenance_conduits(SimpleNamespace(doc=doc)) == 2
+    assert [mesh["primitives"][0]["material"] for mesh in doc["meshes"]] == [3, 4, 2]
+    assert doc["materials"][3]["pbrMetallicRoughness"]["baseColorTexture"] == steel["baseColorTexture"]
 
 
 @pytest.mark.parametrize(("profile", "cabinets"), [

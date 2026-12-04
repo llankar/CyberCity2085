@@ -46,3 +46,5 @@
 - DONE — Repères de canon sur les pistolets inclinés de Magenta Pistol, Yellow Strike et Redline Runner.
 
 - DONE — Canon de Yellow Strike aligné sur l'axe de tir dans Shoot.
+
+- DONE — Acier patiné et colliers ocre des conduites de Maintenance Tunnel 12.
