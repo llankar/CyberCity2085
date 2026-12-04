@@ -3118,3 +3118,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Convoy Crossing : comparaison serrée et espacée au même zoom. La séparation des silhouettes améliore la lisibilité de la capture. Aucun réglage de combat modifié.
 
 - DONE — Matières PBR du food truck, de l’ambulance blindée et du bus. TODO — examiner les six autres véhicules civils sans carte de matière au zoom tactique.
+
+- DONE — Cartes de rugosité et métal sur les dix véhicules terrestres civils. TODO — vérifier la luminance du pare-brise du taxi et du toit du rover.

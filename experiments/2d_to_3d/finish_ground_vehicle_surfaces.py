@@ -1,4 +1,4 @@
-"""Stage PBR surface candidates for the three tactical faction vehicles."""
+"""Stage PBR surface candidates for ground vehicles."""
 import argparse
 from io import BytesIO
 from pathlib import Path
@@ -23,6 +23,14 @@ CIVIL_SERVICE = (
     "vehicle_terrestrial_civil_03_street_food_truck",
     "vehicle_terrestrial_civil_04_armored_ambulance",
     "vehicle_terrestrial_civil_10_bus_shuttle",
+)
+CIVIL_TRANSPORT = (
+    "vehicle_terrestrial_civil_01_neon_taxi",
+    "vehicle_terrestrial_civil_02_courier_van",
+    "vehicle_terrestrial_civil_05_executive_sedan",
+    "vehicle_terrestrial_civil_06_utility_crawler",
+    "vehicle_terrestrial_civil_08_family_transport",
+    "vehicle_terrestrial_civil_09_delivery_rover",
 )
 
 
@@ -152,13 +160,14 @@ if __name__ == "__main__":
     parser.add_argument("source", type=Path)
     parser.add_argument("staging", type=Path)
     group = parser.add_mutually_exclusive_group()
-    group.add_argument("--service-trucks", action="store_true")
-    group.add_argument("--civil-service", action="store_true")
+    group.add_argument("--service-trucks", dest="vehicles", action="store_const", const=SERVICE_TRUCKS)
+    group.add_argument("--civil-service", dest="vehicles", action="store_const", const=CIVIL_SERVICE)
+    group.add_argument("--civil-transport", dest="vehicles", action="store_const", const=CIVIL_TRANSPORT)
+    parser.set_defaults(vehicles=VEHICLES)
     args = parser.parse_args()
     if args.source.resolve() == args.staging.resolve():
         parser.error("Use a separate staging directory")
     args.staging.mkdir(parents=True, exist_ok=True)
-    vehicles = CIVIL_SERVICE if args.civil_service else SERVICE_TRUCKS if args.service_trucks else VEHICLES
-    for vehicle in vehicles:
+    for vehicle in args.vehicles:
         filename = vehicle + ".glb"
         finish(args.source / filename, args.staging / filename)
