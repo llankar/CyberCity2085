@@ -536,6 +536,7 @@ def test_neon_market_floor_is_embedded_in_portable_map():
     "city_interior_cyber_cafe",
     "cybercity_inner_11_cyber_cafe",
     "city_interior_penthouse_atrium",
+    "cybercity_inner_10_penthouse_atrium",
     "city_district_civic_center",
     "city_district_riot_square",
     "city_exterior_billboard_avenue",

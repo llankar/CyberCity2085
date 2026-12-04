@@ -238,5 +238,9 @@
   "maps_3d/city_interior_penthouse_atrium.glb": {
     "source": "c1e01c17c62ba0ae5a727e4a723846b0fe596b1f177f36e45f276ee894e171d4",
     "optimized": "313370cd09e7a56da293de74e4d0c33a2bafe127243a318aa37f84596097261c"
+  },
+  "maps_3d/cybercity_inner_10_penthouse_atrium.glb": {
+    "source": "34c3de5d89a128134babeae25ba3a77bb06cb99ccba26fdf4411ebd628cdfc2e",
+    "optimized": "b23b6f0a36deb6eb592e28cfb979fc150fb72833439af2a87a092cc3baf20262"
   }
 }

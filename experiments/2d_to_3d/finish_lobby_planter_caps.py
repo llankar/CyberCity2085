@@ -14,13 +14,22 @@ PROFILES = {
     "city_interior_corporate_lobby": ("Original corporate lobby worktop artwork", 7),
     "city_interior_cyber_cafe": ("Original cafe worktop artwork", 2),
     "city_interior_penthouse_atrium": ("Original penthouse worktop artwork", 6),
+    "cybercity_inner_10_penthouse_atrium": ("Original penthouse worktop artwork", 2),
 }
 
 
 def project_planter_caps(model, map_id):
     doc = model.doc
-    floor, = [node for node in doc["nodes"] if node["name"] == "Plane"]
-    half_width, _, half_depth = floor["scale"]
+    if map_id == "cybercity_inner_10_penthouse_atrium":
+        floor, = [node for node in doc["nodes"] if node["name"] == "Atrium upper floor"]
+        surface, = doc["meshes"][floor["mesh"]]["primitives"]
+        bounds = doc["accessors"][surface["attributes"]["POSITION"]]
+        half_width, _, half_depth = bounds["max"]
+        if bounds["min"][0] != -half_width or bounds["min"][2] != -half_depth:
+            raise ValueError("Expected centered atrium pavement")
+    else:
+        floor, = [node for node in doc["nodes"] if node["name"] == "Plane"]
+        half_width, _, half_depth = floor["scale"]
     material_name, expected_count = PROFILES[map_id]
     artwork, = [i for i, material in enumerate(doc["materials"]) if material["name"] == material_name]
     vessels = [node for node in doc["nodes"] if node["name"].endswith(" vessel")]

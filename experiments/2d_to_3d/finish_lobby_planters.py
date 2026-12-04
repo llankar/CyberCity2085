@@ -13,6 +13,7 @@ PROFILES = {
     "city_interior_corporate_lobby": ("Indoor foliage", 21),
     "city_interior_cyber_cafe": ("Indoor foliage", 6),
     "city_interior_penthouse_atrium": ("Atrium deep foliage", 18),
+    "cybercity_inner_10_penthouse_atrium": ("Atrium deep foliage", 6),
 }
 
 
