@@ -63,9 +63,15 @@ func run() -> void:
 	root.add_child(scene)
 	await create_timer(0.25).timeout
 	var board = scene._battlefield
+	var strict_3d := OS.has_environment("CYBERCITY_TEST_REQUIRE_FULL_3D")
+	if strict_3d and not board.has_environment_model():
+		push_error("Expected a native 3D map for %s" % map_id)
+		quit(1)
+		return
 	assert(board.has_environment_model())
-	board._actor_root = catalogue.path_join("actors_3d")
-	board._actor_scenes.clear()
+	assert(board._actor_root == catalogue.path_join("actors_3d"))
+	if strict_3d and not verify_native_actors(scene, board):
+		return
 	if generated:
 		board.sync_environment_actors(scene._unit_tokens, "p0")
 		var hidden_count := 0
@@ -128,6 +134,8 @@ func run() -> void:
 	scene._frame_squad()
 	scene._camera.force_update_scroll()
 	board.sync_environment_actors(scene._unit_tokens, "p0")
+	if strict_3d and not verify_native_actors(scene, board):
+		return
 	for index in roles.size():
 		var key := "e%d" % index
 		var model: Node3D = board._actor_models[key].model
@@ -196,8 +204,21 @@ func run() -> void:
 			required.append("commander")
 	assert(scene.turn_number == turn + 1 and observed.has_all(required),
 		str(observed))
+	if strict_3d and not verify_native_actors(scene, board):
+		return
 	print("MIXED_NATIVE_PHASE_PASS ", map_id, " ", observed, " HP=", scene.player_units[0].hp)
 	quit(0)
+
+func verify_native_actors(scene, board) -> bool:
+	for key in scene._unit_tokens:
+		var token = scene._unit_tokens[key]
+		var entry: Dictionary = board._actor_models.get(key, {})
+		if not is_instance_valid(entry.get("model")) or entry.get("token") != token or token.model_body_visible:
+			push_error("Expected a native 3D actor for %s (%s)" % [key, token.unit_data.get("name", "")])
+			quit(1)
+			return false
+	print("FULL_NATIVE_ACTORS_PASS ", scene._unit_tokens.size())
+	return true
 
 func verify_defend(scene, board, id: String, output: String) -> void:
 	assert(board._actor_scenes.get("individual/" + id) != null)

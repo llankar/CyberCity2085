@@ -3110,3 +3110,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-HIVE-SCARRED-CAST — DONE. Deux phases ennemies natives, dont un lancer isolé.
 - [x] 3D-HIVE-SCARRED-PSI-ACCENTS — DONE. Rayon vert et arcs vérifiés en combat natif.
 - [x] 3D-HIVE-SCARRED-MATERIAL — DONE. Matières retouchées et comparées au repos et en combat.
+
+- DONE — Server Room : vérifier le chargement 3D de chaque acteur dans le scénario PSI et refuser le rendu sprite en mode strict. TODO — utiliser ce contrôle sur les prochains combats isolés.
