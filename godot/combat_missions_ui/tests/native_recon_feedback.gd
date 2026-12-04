@@ -7,6 +7,8 @@ func run() -> void:
 	var args := Array(OS.get_cmdline_user_args())
 	var low_quality := args.has("--low-quality")
 	args.erase("--low-quality")
+	var expect_hit := not args.has("--miss")
+	args.erase("--miss")
 	var model_id := "robot_support"
 	if args.has("--breacher"): model_id = "robot_k9_breacher"
 	elif args.has("--titan"): model_id = "robot_titan_combat"
@@ -23,13 +25,14 @@ func run() -> void:
 		"robot_support": ["EMP Pulse", "Sensor Lock"],
 	}[model_id]
 	for action: String in actions:
-		if not await check_pulse(catalogue, output, map_id, action, model_id, low_quality):
+		if not await check_pulse(catalogue, output, map_id, action, model_id, low_quality, expect_hit):
 			quit(1)
 			return
 	print("NATIVE_RECON_FEEDBACK_PASS")
 	quit()
 
-func check_pulse(catalogue: String, output: String, map_id: String, action: String, model_id: String, low_quality: bool) -> bool:
+func check_pulse(catalogue: String, output: String, map_id: String, action: String, model_id: String,
+		low_quality: bool, expect_hit: bool) -> bool:
 	root.size = Vector2i(1920, 1080)
 	var actor_name: String = {"robot_k9_breacher": "K-9 Breacher", "robot_titan_combat": "Titan", "robot_support": "Phantom", "power_armor_aegis": "Aegis"}[model_id]
 	var asset_type: String = {"robot_support": "support_robot", "power_armor_aegis": "power_armor"}.get(model_id, "combat_robot")
@@ -99,11 +102,11 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 		assert(model.find_child("AegisShield", true, false) != null)
 		assert(model.has_meta("weapon_muzzle_socket") or model.has_meta("weapon_muzzle_bone"))
 	var ap: int = attacker.ap
-	# Hit chance is capped, so choose a repeatable successful roll.
+	# Reproduce the requested outcome without changing the combat odds.
 	var chance: float = scene._player_hit_chance(attacker, enemy, "MELEE" if melee else "FIRE", action)
 	var roll_seed := 1
 	seed(roll_seed)
-	while roll_seed < 100 and randf() * 100.0 >= chance:
+	while roll_seed < 100 and (randf() * 100.0 < chance) != expect_hit:
 		roll_seed += 1
 		seed(roll_seed)
 	seed(roll_seed)
@@ -119,7 +122,8 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 		push_error("%s played %s: %s" % [action, animation.current_animation, scene.status_line])
 		return false
 	var expected_cost := 2 if action in ["Grenade", "Rail Shot", "Fire Spray"] else 1
-	assert(attacker.ap == ap - expected_cost and enemy.hp < 100 and enemy.hp > 0)
+	assert(attacker.ap == ap - expected_cost and enemy.hp > 0)
+	assert((enemy.hp < 100) == (expect_hit or area_attack))
 	if melee:
 		assert(is_instance_valid(scene._unit_tokens.e0._feedback_label))
 		assert(not scene._visual_fx.effects.any(func(effect: Dictionary): return effect.kind == "melee"),
@@ -134,6 +138,7 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 	var effect_index: int = scene._visual_fx.effects.find_custom(func(effect: Dictionary): return effect.kind == effect_kind)
 	assert(effect_index >= 0)
 	var effect: Dictionary = scene._visual_fx.effects[effect_index]
+	assert(effect.hits_target == (expect_hit or area_attack))
 	var muzzle: Vector2 = board.weapon_muzzle_position("p0", scene._unit_tokens, 0.0 if area_attack else 0.22)
 	assert(muzzle.is_finite() and muzzle.is_equal_approx(effect.from))
 	var target: Vector2 = board.cell_to_world(cells[0]) if area_attack else board.actor_body_center("e0")

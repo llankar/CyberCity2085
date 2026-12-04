@@ -4000,7 +4000,8 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 		return VisualFX.PSI_STRIKE_TRAVEL_TIME
 	var shots := 3 if "Burst" in action_name else 1
 	var effect_kind := "knife" if animation_action == "knife_melee" else kind
-	for shot in range(shots): _visual_fx.burst(effect_kind,a,b,float(shot)*0.12)
+	for shot in range(shots):
+		_visual_fx.burst(effect_kind, a, b, float(shot) * 0.12, VisualFX.BALLISTIC_TRAVEL_TIME, hit)
 	return impact_delay
 
 func _visual_self_effect(kind: String) -> void:

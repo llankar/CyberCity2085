@@ -55,7 +55,7 @@ func _ready() -> void:
 	set_process(false)
 
 func burst(kind: String, origin: Vector2, target: Vector2, delay: float = 0.0,
-		flight_time: float = BALLISTIC_TRAVEL_TIME) -> void:
+		flight_time: float = BALLISTIC_TRAVEL_TIME, hits_target: bool = true) -> void:
 	if effects.size() >= LIMIT: effects.pop_front()
 	var life := 0.65
 	if kind == "smoke": life = 2.4
@@ -67,7 +67,8 @@ func burst(kind: String, origin: Vector2, target: Vector2, delay: float = 0.0,
 	elif kind == "salvo_rocket": life = flight_time
 	elif kind == "knife": life = 0.56
 	elif kind in ["impact_metal", "impact_organic"]: life = 0.26
-	effects.append({"kind":kind,"from":origin,"to":target,"age":-delay,"life":life})
+	effects.append({"kind":kind,"from":origin,"to":target,"age":-delay,"life":life,
+		"hits_target":hits_target})
 	if kind == "explosion" and quality > 0: burst("smoke",target,target,delay)
 	if kind == "throw": burst("explosion", target, target, delay + THROW_FLIGHT_TIME)
 	set_process(true)
@@ -89,6 +90,9 @@ func _draw() -> void:
 		var a: Vector2 = e["from"]
 		var b: Vector2 = e["to"]
 		var kind: String = e["kind"]
+		var hits_target: bool = e.get("hits_target", true)
+		if not hits_target and kind in BALLISTIC_KINDS:
+			b += (b - a).normalized().orthogonal() * 18.0 * px
 		if kind in ["psi_strike", "psi_fizzle"]:
 			_draw_psi_strike(a, b, age, px)
 			continue
@@ -158,7 +162,7 @@ func _draw() -> void:
 				draw_line(tail,tip,Color(col,0.16),12*px,true)
 				draw_line(tail,tip,col,(4.0 if kind == "plasma" else 2.8)*px,true)
 				draw_circle(tip,(4.5 if kind == "plasma" else 2.5)*px,Color(0.9,1,1,col.a))
-			if (quality > 0 or kind == "sensor_lock") and age >= BALLISTIC_TRAVEL_TIME:
+			if hits_target and (quality > 0 or kind == "sensor_lock") and age >= BALLISTIC_TRAVEL_TIME:
 				var impact_age := age-BALLISTIC_TRAVEL_TIME
 				if kind == "toxin":
 					draw_arc(b, (3.0 + impact_age * 36.0) * px, 0, TAU, 20, col, 2.0 * px, true)
