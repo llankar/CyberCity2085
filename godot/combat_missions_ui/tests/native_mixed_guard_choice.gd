@@ -6,13 +6,18 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 3 and args[2] in ["guard", "exposed"])
+	assert((args.size() == 3 and args[2] in ["guard", "exposed"])
+		or (args.size() == 4 and args[2] == "cadence"))
 	root.size = Vector2i(1920, 1080)
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
 	scene.handoff_path = args[0]
 	root.add_child(scene)
 	await create_timer(.25).timeout
 	var board = scene._battlefield
+	if args[2] == "cadence":
+		await measure_cadence(scene, board, int(args[3]), args[1])
+		quit()
+		return
 	assert(board.has_environment_model() and scene.player_units.size() == 2 and scene.enemy_units.size() == 1)
 	var rook: Dictionary = scene.player_units[0]
 	var robot: Dictionary = scene.player_units[1]
@@ -73,3 +78,54 @@ func run() -> void:
 
 func distance(a: Vector2i, b: Vector2i) -> int:
 	return absi(a.x - b.x) + absi(a.y - b.y)
+
+func measure_cadence(scene, board, hostile_count: int, capture: String) -> void:
+	assert(board.has_environment_model() and scene.player_units.size() == 5)
+	var origin: Vector2i = scene.player_units[0].position
+	var occupied := {}
+	for unit: Dictionary in scene.player_units:
+		occupied[unit.position] = true
+	var template: Dictionary = scene.enemy_units[0].duplicate(true)
+	scene.enemy_units.clear()
+	for cell: Vector2i in board.reachable_cells(origin, 9):
+		if distance(origin, cell) < 3 or occupied.has(cell) or not board.has_los(origin, cell, []):
+			continue
+		var hostile := template.duplicate(true)
+		hostile.merge({"name": "Sniper %d" % scene.enemy_units.size(), "position": cell,
+			"enemy_subtype": "sniper", "visual_asset": "enemy_sniper", "hp": 50, "max_hp": 50}, true)
+		scene.enemy_units.append(hostile)
+		if scene.enemy_units.size() == hostile_count:
+			break
+	assert(scene.enemy_units.size() == hostile_count)
+	scene._spawn_all_tokens()
+	scene._update_player_visibility()
+	scene._sync_display()
+	board.sync_environment_actors(scene._unit_tokens, "p0")
+	assert(board._actor_models.size() >= 5 + hostile_count)
+	scene._frame_squad()
+	scene._camera.force_update_scroll()
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(capture) == OK)
+	seed(1)
+	var phase_start := Time.get_ticks_msec()
+	var phase_elapsed: float = scene.elapsed_time
+	scene._end_player_turn()
+	var peak_pending := 0
+	var captured_action := false
+	while scene.turn_number < 2 and not scene.battle_ended and Time.get_ticks_msec() - phase_start < 20000:
+		await process_frame
+		for queue: Array in scene._enemy_impact_queues.values():
+			peak_pending = maxi(peak_pending, queue.size())
+		if not captured_action and not scene._visual_fx.effects.is_empty():
+			await RenderingServer.frame_post_draw
+			assert(root.get_texture().get_image().save_png(capture.get_basename() + "-action.png") == OK)
+			captured_action = true
+	assert(scene.turn_number == 2 and scene.turn_side == "player" and scene._enemy_impact_queues.is_empty())
+	var attacks := 0
+	for line: String in scene.combat_log:
+		if line.begins_with("Sniper "):
+			attacks += 1
+	assert(attacks >= hostile_count and captured_action, "All staged shooters must participate")
+	print("MIXED_CADENCE_PASS allies=5 enemies=", hostile_count, " attack_logs=", attacks,
+		" peak_target_queue=", peak_pending, " wall_ms=", Time.get_ticks_msec() - phase_start,
+		" game_ms=", roundi((scene.elapsed_time - phase_elapsed) * 1000))
