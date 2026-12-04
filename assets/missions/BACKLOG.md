@@ -32,3 +32,5 @@
 - DONE — Phase des chenilles conservée au repositionnement d'un jeton inactif.
 
 - DONE — Orientation des unités 3D vérifiée après un déplacement en L et rotation de caméra.
+
+- DONE — Tons de peau de Hive Scarred affinés et vérifiés au repos et en PsiCast.
