@@ -42,6 +42,9 @@ func run() -> void:
 	scene._update_player_visibility()
 	scene._sync_display()
 	var fire_cost := scene._hud._action_btns[fire_action].get_node("ActionCost") as Label
+	var caption := scene._hud._action_btns[fire_action].get_node("Caption") as Label
+	assert(caption.text == fire_action.to_upper() and caption.get_theme_font_size("font_size") == 18)
+	assert(caption.get_line_count() > 0 and caption.get_visible_line_count() == caption.get_line_count())
 	assert(fire_cost.visible and fire_cost.text == "%d AP" % scene._action_ap_cost(fire_action))
 	assert(not scene._hud._action_btns["Move"].get_node("ActionCost").visible)
 	field.sync_environment_actors(scene._unit_tokens, "p0")

@@ -16,3 +16,5 @@
 - DONE — Texture du sol près des racks de Warehouse Floor 13, intégrée au catalogue 3D.
 
 - DONE — Libellés de commande Godot à taille normale quand le texte tient sur deux lignes.
+
+- DONE — Libellés sur deux lignes inspectés en combat Godot 3D Full HD sur Server Room.

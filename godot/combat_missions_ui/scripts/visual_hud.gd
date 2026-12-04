@@ -128,12 +128,12 @@ func _reposition_buttons() -> void:
 			ammo.size = Vector2(30, 20)
 		if btn.has_node("Glyph"):
 			var glyph := btn.get_node("Glyph") as TextureRect
-			glyph.position = Vector2((width-38.0)*0.5,15)
-			glyph.size = Vector2(38,38)
+			glyph.position = Vector2((width-34.0)*0.5,13)
+			glyph.size = Vector2(34,34)
 			var caption := btn.get_node("Caption") as Label
 			caption.text = str(labels.get(actions[i],actions[i].to_upper()))
-			caption.position = Vector2(3,50)
-			caption.size = Vector2(width-6,44)
+			caption.position = Vector2(3,47)
+			caption.size = Vector2(width-6,48)
 			caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			caption.add_theme_font_size_override("font_size", 18)
 			if caption.get_line_count() > 2 or caption.get_visible_line_count() < caption.get_line_count():
@@ -494,6 +494,7 @@ func _ensure_action_buttons(actions: Array[String]) -> void:
 			caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			caption.max_lines_visible = 2
+			caption.add_theme_constant_override("line_spacing", 0)
 			caption.add_theme_font_size_override("font_size",18)
 			caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			btn.add_child(caption)
