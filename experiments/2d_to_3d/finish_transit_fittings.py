@@ -25,13 +25,18 @@ def finish(glb: Glb, profile: str = "transit") -> int:
         surfaces = {"Partition cap", "Interior service steel", "Server bank graphite",
                     "Substation conduit metal", "Substation switchgear casing"}
     color_texture = steel["baseColorTexture"]
-    if profile == "clinic":
+    if profile in {"clinic", "workshop"}:
         from finish_wasteland_surfaces import add_surface_wear
 
-        surfaces = {"Interior service steel", "Equipment enamel", "Brushed equipment worktop",
-                    "Scanner blue steel enamel", "Cabinet worn enamel"}
-        # Light, neutral grain preserves the clinic's enamel and blue fittings.
-        color_texture = {"index": add_surface_wear(glb, "Clinic enamel grain", 2085, 147, 90, 18)}
+        if profile == "clinic":
+            surfaces = {"Interior service steel", "Equipment enamel", "Brushed equipment worktop",
+                        "Scanner blue steel enamel", "Cabinet worn enamel"}
+            grain = "Clinic enamel grain"
+        else:
+            surfaces = {"Factory pipe support steel", "Factory console steel", "Factory edge enamel",
+                        "Machined steel rollers", "Rail steel", "Brushed equipment worktop"}
+            grain = "Workshop steel grain"
+        color_texture = {"index": add_surface_wear(glb, grain, 2085, 147, 90, 18)}
     for mesh_id in mesh_ids:
         mesh = glb.doc["meshes"][mesh_id]
         for primitive in mesh["primitives"]:
@@ -64,6 +69,7 @@ if __name__ == "__main__":
     profiles.add_argument("--subway-caps", dest="profile", action="store_const", const="subway")
     profiles.add_argument("--industrial", dest="profile", action="store_const", const="industrial")
     profiles.add_argument("--clinic", dest="profile", action="store_const", const="clinic")
+    profiles.add_argument("--workshop", dest="profile", action="store_const", const="workshop")
     parser.set_defaults(profile="transit")
     args = parser.parse_args()
     model = Glb(args.source)
