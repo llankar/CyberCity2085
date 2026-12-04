@@ -2052,6 +2052,7 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 	var akey := "p%d" % attacker_index
 	var feedback_delay := 0.0
 	var travel := 0.0
+	var contact_actor := akey if action_name == "Shield Bash" else ""
 	if _unit_tokens.has(akey) and _unit_tokens.has(ekey):
 		# Reaction fire resolves at the hostile's current tactical cell even
 		# while its token is still animating the preceding movement.
@@ -2067,7 +2068,7 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 		_log_event("%s misses %s. (%d%%)" % [
 				attacker_name, str(target.get("name", "?")), int(chance)])
 		status_line = "Miss!"
-		_present_player_attack_result(ekey, 0, false, false, feedback_delay)
+		_present_player_attack_result(ekey, 0, false, false, feedback_delay, 0, contact_actor)
 		CombatSignals.unit_attacked.emit(
 			attacker_index, false, target_index, true, 0, false)
 		_sync_display()
@@ -2092,7 +2093,7 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 				feedback_delay = travel
 	var victory := _elimination_objective_met()
 	var lethal_hp_before := hp_before if lethal else 0
-	var deferred := _present_player_attack_result(ekey, damage, true, lethal, feedback_delay, lethal_hp_before)
+	var deferred := _present_player_attack_result(ekey, damage, true, lethal, feedback_delay, lethal_hp_before, contact_actor)
 
 	if atype not in ["FIRE", "PSI"]:
 		CombatSignals.audio_event.emit(_attack_audio_event(attacker, action_name, atype))
@@ -2114,7 +2115,10 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 		if deferred and lethal:
 			turn_side = "ended"
 			_sync_display()
-			create_tween().tween_callback(_complete_mission).set_delay(feedback_delay + FINAL_IMPACT_BEAT)
+			if contact_actor.is_empty():
+				create_tween().tween_callback(_complete_mission).set_delay(feedback_delay + FINAL_IMPACT_BEAT)
+			else:
+				_complete_after_player_impacts()
 		else:
 			_complete_mission()
 		return
@@ -2123,7 +2127,7 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 		_auto_advance_unit()
 
 func _present_player_attack_result(key: String, damage: int, hit: bool, lethal: bool, delay: float,
-		lethal_hp_before := 0) -> bool:
+		lethal_hp_before := 0, contact_actor := "") -> bool:
 	var token = _unit_tokens.get(key)
 	var impact_audio := _impact_audio_event(token.unit_data) if hit and is_instance_valid(token) else ""
 	var deferred := delay > 0.0 and (not lethal or lethal_hp_before > 0) and is_inside_tree() and is_instance_valid(token)
@@ -2145,10 +2149,21 @@ func _present_player_attack_result(key: String, damage: int, hit: bool, lethal: 
 		if not hit:
 			CombatSignals.audio_event.emit("miss")
 	if deferred:
-		_schedule_player_impact(delay, present)
+		if contact_actor.is_empty():
+			_schedule_player_impact(delay, present)
+		else:
+			_pending_player_impacts += 1
+			_present_at_melee_contact(contact_actor, delay, func():
+				present.call()
+				_pending_player_impacts -= 1)
 	else:
 		present.call()
 	return deferred
+
+func _complete_after_player_impacts() -> void:
+	while _pending_player_impacts > 0:
+		await get_tree().process_frame
+	create_tween().tween_callback(_complete_mission).set_delay(FINAL_IMPACT_BEAT)
 
 func _schedule_player_impact(delay: float, present: Callable) -> void:
 	_pending_player_impacts += 1
@@ -3998,6 +4013,9 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 	attacker.play_action(animation_action, toward)
 	if action_name == "Shield Bash":
 		# The target's regular hit response supplies the contact spark.
+		if not attacker.model_body_visible and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
+			_battlefield.sync_environment_actor(_unit_tokens, attacker_key)
+			return VisualFX.SHIELD_BASH_CONTACT_TIME
 		return 0.0
 	if kind in ["psi", "melee"] and _battlefield.has_method("actor_body_center") and not attacker.model_body_visible:
 		_battlefield.sync_environment_actor(_unit_tokens, attacker_key)

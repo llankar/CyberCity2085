@@ -132,7 +132,16 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 	assert(attacker.ap == ap - expected_cost and enemy.hp > 0)
 	assert((enemy.hp < 100) == (expect_hit or area_attack))
 	if melee:
-		assert(is_instance_valid(scene._unit_tokens.e0._feedback_label))
+		var recipient = scene._unit_tokens.e0
+		assert(not is_instance_valid(recipient._feedback_label) and recipient.displayed_hp() == 100)
+		var deadline := Time.get_ticks_msec() + 1500
+		while not is_instance_valid(recipient._feedback_label) and Time.get_ticks_msec() < deadline:
+			await process_frame
+		assert(is_instance_valid(recipient._feedback_label))
+		assert(recipient.displayed_hp() == enemy.hp)
+		assert(absf(animation.current_animation_position - 0.60) < 0.10,
+			"Shield Bash contact played at %s %.3f (speed %.2f)" % [
+				animation.current_animation, animation.current_animation_position, animation.get_playing_speed()])
 		assert(not scene._visual_fx.effects.any(func(effect: Dictionary): return effect.kind == "melee"),
 			"Shield Bash must not draw a blade swing")
 		if DisplayServer.get_name() != "headless":
