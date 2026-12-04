@@ -128,6 +128,8 @@ func run() -> void:
 		check_native_picking(combat)
 	if OS.has_environment("CYBERCITY_TEST_ALLY_LOWER_CUTAWAY"):
 		check_ally_lower_cutaway(combat)
+	if OS.has_environment("CYBERCITY_TEST_AUTHORED_LOWER_CUTAWAY"):
+		check_authored_lower_cutaway(combat)
 	await RenderingServer.frame_post_draw
 	assert(root.get_texture().get_image().save_png(output.path_join("deployment.png")) == OK)
 	var center := Vector2.ZERO
@@ -200,6 +202,37 @@ func check_ally_lower_cutaway(combat) -> void:
 	field._occluders.pop_back()
 	blocker.queue_free()
 	print("NATIVE_ALLY_LOWER_CUTAWAY_PASS")
+
+func check_authored_lower_cutaway(combat) -> void:
+	var field = combat._battlefield
+	var camera: Camera3D = field._environment_view.get_camera_3d()
+	for angle in range(4):
+		for row in range(field.GRID_ROWS):
+			for col in range(field.GRID_COLS):
+				var cell := Vector2i(col, row)
+				if field.is_wall(cell):
+					continue
+				var upper := Vector3(col + 0.5 - field.GRID_COLS * 0.5, 0.65,
+					row + 0.5 - field.GRID_ROWS * 0.5)
+				var lower := upper - Vector3.UP * 0.4
+				var upper_origin := camera.project_ray_origin(camera.unproject_position(upper))
+				var lower_origin := camera.project_ray_origin(camera.unproject_position(lower))
+				for entry: Dictionary in field._occluders:
+					if entry.bounds.any(func(box: AABB): return box.intersects_segment(upper_origin, upper) != null):
+						continue
+					if not entry.bounds.any(func(box: AABB): return box.intersects_segment(lower_origin, lower) != null):
+						continue
+					field._update_environment_cutaway(upper)
+					assert(entry.group.visible)
+					var lower_targets: Array[Vector3] = [lower]
+					field._update_environment_cutaway(upper, 0.0, lower_targets)
+					assert(not entry.group.visible)
+					print("NATIVE_AUTHORED_LOWER_CUTAWAY_PASS ", entry.group.name, " ", cell, " angle=", angle)
+					field.rotate_environment(-angle)
+					field.sync_environment_actors(combat._unit_tokens, "p%d" % combat.active_player_index)
+					return
+		field.rotate_environment(1)
+	assert(false, "No authored obstacle intersects only the lower-body sightline")
 
 
 func capture_robot_recruit_actions(combat, output: String) -> bool:
