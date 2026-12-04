@@ -3076,3 +3076,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-ARMOR-MELEE-GLYPHS — Distinguish Servo Punch and Shield Bash in the action bar.
 
 - [x] 3D-CORPORATE-LOBBY-FOLIAGE — Replace the blocky lobby shrubs with layered civic foliage.
+
+- [x] 3D-CORPORATE-LOBBY-PLANTER-CAPS — Project the original planting bed artwork onto the seven vessel tops.
