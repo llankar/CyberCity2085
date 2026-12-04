@@ -151,8 +151,10 @@ func check_attack_sequence(scene, adjacent: Array[Vector2i], output: String, mix
 			if mixed and ((hp == midpoint) != reverse):
 				var arcs: Array = scene._visual_fx.effects.filter(func(effect: Dictionary): return effect.kind == "melee")
 				var anchor: Vector2 = board.actor_body_center("p0")
-				assert(anchor.is_finite() and arcs.any(func(effect: Dictionary): return effect.to.distance_to(anchor) < 1.0),
-					"The delayed melee arc must meet the native body at contact")
+				var source: Vector2 = board.actor_body_center("e1" if reverse else "e0")
+				assert(arcs.any(func(effect: Dictionary):
+					return effect.from.distance_to(source) < 1.0 and effect.to.distance_to(anchor) < 1.0),
+					"The delayed melee arc must connect both native models at contact")
 				await RenderingServer.frame_post_draw
 				assert(root.get_texture().get_image().save_png(output.path_join("melee-anchor.png")) == OK)
 			if hp == midpoint:

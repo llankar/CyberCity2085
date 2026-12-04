@@ -2875,10 +2875,9 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 			var impact := func():
 				release_health.call()
 				if native_melee and impact_delay > 0.0 and is_instance_valid(token) and is_instance_valid(recipient):
-					var contact: Vector2 = _battlefield.actor_body_center(pkey)
-					if not contact.is_finite():
-						contact = recipient.position - Vector2(0, recipient._sh * 0.5)
-					_visual_fx.burst("melee", token.position - Vector2(0, token._sh * 0.55), contact)
+					var contact := _actor_effect_anchor(pkey, recipient.position - Vector2(0, recipient._sh * 0.5))
+					var strike := _actor_effect_anchor(ekey, token.position - Vector2(0, token._sh * 0.55))
+					_visual_fx.burst("melee", strike, contact)
 				if explosive_impact and source_visible:
 					CombatSignals.audio_event.emit("explosion_small")
 				if is_instance_valid(recipient):
@@ -3975,7 +3974,7 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 		kind = VisualFX.ACTOR_FIRE_EFFECTS.get(visual_asset, kind)
 	var a: Vector2 = attacker.position-Vector2(0,attacker._sh*0.55)
 	var b: Vector2 = toward-Vector2(0,target._sh*0.5)
-	if visual_mode and aim_point == Vector2.INF and action_type in ["FIRE", "PSI"] \
+	if visual_mode and aim_point == Vector2.INF and action_type in ["FIRE", "PSI", "MELEE"] \
 			and _battlefield.has_method("actor_body_center") and not target.model_body_visible:
 		var native_center: Vector2 = _battlefield.actor_body_center(target_key)
 		if native_center.is_finite():
@@ -4000,7 +3999,7 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 	if action_name == "Shield Bash":
 		# The target's regular hit response supplies the contact spark.
 		return 0.0
-	if kind == "psi" and _battlefield.has_method("actor_body_center") and not attacker.model_body_visible:
+	if kind in ["psi", "melee"] and _battlefield.has_method("actor_body_center") and not attacker.model_body_visible:
 		_battlefield.sync_environment_actor(_unit_tokens, attacker_key)
 		var native_origin: Vector2 = _battlefield.actor_body_center(attacker_key)
 		if native_origin.is_finite():

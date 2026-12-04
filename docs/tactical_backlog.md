@@ -3166,3 +3166,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Effet de boue du Rust Mangler ancré au modèle 3D sur Convoy Crossing.
 
 - DONE — Alerte de visée ancrée au sniper 3D, évitement vérifié en combat mixte sur Convoy Crossing.
+
+- DONE — Arcs de mêlée ancrés aux deux modèles 3D dans Server Room, katana, couteau et attaques ennemies.

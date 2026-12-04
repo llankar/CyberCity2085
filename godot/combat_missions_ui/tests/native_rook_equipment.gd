@@ -150,7 +150,10 @@ func run() -> void:
 	scene._on_unit_clicked(0, true)
 	assert(rook.ap == ap - scene._action_ap_cost(melee_action))
 	var melee_effect := "knife" if melee_action == "Silent Kill" else "melee"
-	assert(scene._visual_fx.effects.any(func(effect: Dictionary): return effect.kind == melee_effect))
+	var melee_effects: Array = scene._visual_fx.effects.filter(func(effect: Dictionary): return effect.kind == melee_effect)
+	assert(not melee_effects.is_empty())
+	assert(melee_effects.back().from.is_equal_approx(field.actor_body_center("p0")))
+	assert(melee_effects.back().to.is_equal_approx(field.actor_body_center("e0")))
 	if not await capture_pose(player, "Melee", 0.5, args[2].path_join(melee_action.to_lower().replace(" ", "-") + ".png")):
 		quit(1)
 		return
