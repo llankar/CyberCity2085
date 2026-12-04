@@ -3188,3 +3188,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Tir du Raider Heavy en 3D native vérifié dans Server Room et Convoy Crossing. Lisibilité de l’arme encore à reprendre.
 
 - IN_PROGRESS — Fusil détaché du Raider Heavy synchronisé au tir dans Godot, raccord et lisibilité à reprendre.
+
+- IN_PROGRESS — Raider Heavy : coupe de l’ancienne arme viable pour la lecture de profil, raccord cuisse et pose à reprendre avant promotion.
