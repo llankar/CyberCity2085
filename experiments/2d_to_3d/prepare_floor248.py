@@ -184,6 +184,14 @@ def restore_cratered_foundations(floor, original, survey, repair_mask):
     }, repair_mask=repair_mask, opacity=1.0)
 
 
+def restore_cafe_gaming_floor(floor, original, survey, repair_mask):
+    """Continue the original aisle tilework under the two gaming rows."""
+    return restore_donor_pavement(floor, original, survey, {
+        "gaming_row_n": (369, 253, 610, 275),
+        "gaming_row_s": (369, 341, 610, 365),
+    }, repair_mask=repair_mask, opacity=1.0)
+
+
 def restore_cratered_quayside(floor, original, survey, repair_mask):
     """Reconstruct paved ground under the replaced quayside fixtures."""
     return restore_donor_pavement(floor, original, survey, {
@@ -529,6 +537,8 @@ def main():
             blend = np.clip(distance / blend_width, 0, 1)
             covered = Image.fromarray(np.round(255 * blend**.75).astype(np.uint8))
             result = Image.composite(neutral, result, covered)
+    if args.map == "city_interior_cyber_cafe":
+        result = restore_cafe_gaming_floor(result, original, survey, Image.fromarray(mask))
     result.save(out/'floor.png')
     Image.fromarray(mask).save(out/'replacement_mask.png')
     assert source.read_bytes()==raw

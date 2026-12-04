@@ -1,8 +1,28 @@
 from PIL import Image
 
 from prepare_floor248 import (
-    prepare, restore_bridge_access_paving, restore_cratered_foundations, restore_cratered_quayside,
+    prepare, restore_bridge_access_paving, restore_cafe_gaming_floor,
+    restore_cratered_foundations, restore_cratered_quayside,
 )
+
+
+def test_cafe_floor_preserves_aisles_and_unreplaced_furniture():
+    original = Image.new("RGB", (960, 540), "#53504b")
+    floor = Image.new("RGB", original.size, "#8c8275")
+    mask = Image.new("L", original.size, 0)
+    north = (366, 194, 624, 252)
+    south = (360, 278, 623, 337)
+    mask.paste(255, north)
+    survey = {"canvas_size": [960, 540], "walls": [
+        {"id": "gaming_row_n", "rect": north},
+        {"id": "gaming_row_s", "rect": south},
+    ]}
+
+    repaired = restore_cafe_gaming_floor(floor, original, survey, mask)
+
+    assert repaired.getpixel((480, 220)) == original.getpixel((480, 220))
+    assert repaired.getpixel((480, 260)) == floor.getpixel((480, 260))
+    assert repaired.crop(south).tobytes() == floor.crop(south).tobytes()
 
 
 def test_bridge_access_paving_preserves_unmasked_street():
