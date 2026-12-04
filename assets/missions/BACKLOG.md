@@ -22,3 +22,5 @@
 - DONE — Dallage sous la découpe d'Elevated Freeway 08 confirmé sur le GLB actif.
 
 - DONE — Filtrage anisotrope des albédos du décor 3D natif dans Godot.
+
+- DONE — Libération de l'état glTF avant la génération des mipmaps en combat.

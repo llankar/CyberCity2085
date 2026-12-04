@@ -323,14 +323,19 @@ func _sync_native_move_markers() -> void:
 		_environment_view.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
-func load_environment_model(path: String) -> bool:
+func _import_glb_scene(path: String) -> Node3D:
 	if path.is_empty() or not FileAccess.file_exists(path):
-		return false
+		return null
 	var document := GLTFDocument.new()
 	var state := GLTFState.new()
 	if document.append_from_file(path, state) != OK:
-		return false
-	var scene := document.generate_scene(state) as Node3D
+		return null
+	return document.generate_scene(state) as Node3D
+
+
+func load_environment_model(path: String) -> bool:
+	# Release decoded import buffers before preparing the map's mipmaps.
+	var scene := _import_glb_scene(path)
 	if scene == null:
 		return false
 	var meshes := scene.find_children("*", "MeshInstance3D", true, false)
@@ -1123,20 +1128,14 @@ func _prepare_albedo_sampling(meshes: Array[Node]) -> void:
 func _load_actor_scene(asset_key: String) -> PackedScene:
 	if not _actor_scenes.has(asset_key):
 		var packed: PackedScene
-		var path := _actor_root.path_join(asset_key + ".glb")
-		if FileAccess.file_exists(path):
-			var document := GLTFDocument.new()
-			var state := GLTFState.new()
-			if document.append_from_file(path, state) == OK:
-				var model := document.generate_scene(state) as Node3D
-				if model != null:
-					# Imported samplers can request nearest filtering. Smooth actor
-					# materials before caching so every instance uses the same sampler.
-					_prepare_albedo_sampling(model.find_children("*", "MeshInstance3D", true, false))
-					packed = PackedScene.new()
-					if packed.pack(model) != OK:
-						packed = null
-					model.free()
+		var model := _import_glb_scene(_actor_root.path_join(asset_key + ".glb"))
+		if model != null:
+			# Smooth imported actor materials before caching the scene.
+			_prepare_albedo_sampling(model.find_children("*", "MeshInstance3D", true, false))
+			packed = PackedScene.new()
+			if packed.pack(model) != OK:
+				packed = null
+			model.free()
 		_actor_scenes[asset_key] = packed
 	return _actor_scenes[asset_key]
 
