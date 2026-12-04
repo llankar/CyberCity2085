@@ -57,6 +57,12 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 		var emp_glyph: TextureRect = scene._hud._action_btns["EMP Pulse"].get_node("Glyph")
 		var lock_glyph: TextureRect = scene._hud._action_btns["Sensor Lock"].get_node("Glyph")
 		assert(emp_glyph.texture.get_image().get_data() != lock_glyph.texture.get_image().get_data())
+	var expected_icon: String = {"Grenade": "missile", "Shield Bash": "melee"}.get(action, "")
+	if not expected_icon.is_empty():
+		var reference := Image.new()
+		assert(reference.load_svg_from_string(FileAccess.get_file_as_string("res://icons/%s.svg" % expected_icon), 2.0) == OK)
+		var glyph: TextureRect = scene._hud._action_btns[action].get_node("Glyph")
+		assert(glyph.texture.get_image().get_data() == reference.get_data(), action)
 	var board = scene._battlefield
 	assert(board.has_environment_model())
 	board._actor_root = catalogue.path_join("actors_3d")
