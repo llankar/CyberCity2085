@@ -40,3 +40,5 @@
 - DONE — Matériau du fusil Rail Sniper distinct de l'uniforme, comparé en pose Shoot.
 
 - DONE — Repère de bouche du Rail Sniper vérifié sur un Precision Shot résolu.
+
+- DONE — Départ de tir sur les canons de Blue Mohawk Scout, Silver Pistol et Red Enforcer.

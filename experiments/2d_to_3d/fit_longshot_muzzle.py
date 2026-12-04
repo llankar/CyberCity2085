@@ -1,4 +1,4 @@
-"""Fit animated muzzle sockets to the visible rifle tips."""
+"""Fit animated muzzle sockets to the visible barrel tips."""
 
 import argparse
 from pathlib import Path
@@ -37,13 +37,21 @@ def fit(actor: Glb) -> np.ndarray:
     return local
 
 
-def fit_rail_sniper(actor: Glb) -> np.ndarray:
+RIGID_FIREARMS = {
+    "agent_diverse_11_rail_sniper": "RailSniperRifle",
+    "agent_diverse_09_blue_mohawk_scout": "BlueScoutSidearm",
+    "agent_diverse_13_silver_pistol": "SilverSidearm",
+    "agent_diverse_18_red_enforcer": "RedEnforcerSidearm",
+}
+
+
+def fit_rigid_firearm(actor: Glb, firearm: str) -> np.ndarray:
     nodes = actor.doc["nodes"]
     if any(node.get("name") == "WeaponMuzzle" for node in nodes):
-        raise ValueError("Rail Sniper already has a muzzle socket")
-    rifle = next(node for node in nodes if node.get("name") == "RailSniperRifle")
-    attrs = actor.doc["meshes"][rifle["mesh"]]["primitives"][0]["attributes"]
-    skin = actor.doc["skins"][rifle["skin"]]
+        raise ValueError("Actor already has a muzzle socket")
+    weapon = next(node for node in nodes if node.get("name") == firearm)
+    attrs = actor.doc["meshes"][weapon["mesh"]]["primitives"][0]["attributes"]
+    skin = actor.doc["skins"][weapon["skin"]]
     hand = next(index for index, node in enumerate(nodes) if node.get("name") == "hand_r")
     slot = skin["joints"].index(hand)
     points = np.frombuffer(actor.values(attrs["POSITION"]), "<f4").reshape(-1, 3)
@@ -51,7 +59,7 @@ def fit_rail_sniper(actor: Glb) -> np.ndarray:
     joints = np.frombuffer(joint_values, "<u" + str(len(joint_values) // (len(points) * 4))).reshape(-1, 4)
     weights = np.frombuffer(actor.values(attrs["WEIGHTS_0"]), "<f4").reshape(-1, 4)
     if not np.allclose((weights * (joints == slot)).sum(axis=1), 1):
-        raise ValueError("Rail Sniper rifle must be rigidly bound to its right hand")
+        raise ValueError(f"{firearm} must be rigidly bound to the right hand")
     inverse_binds = np.frombuffer(actor.values(skin["inverseBindMatrices"]), "<f4").reshape(-1, 4, 4)
     local_points = np.column_stack((points, np.ones(len(points)))) @ inverse_binds[slot]
     world = shoot_transforms(actor, shoot_tracks(actor), .22)
@@ -71,6 +79,7 @@ if __name__ == "__main__":
     if args.source.resolve() == args.output.resolve():
         parser.error("Choose a separate output path")
     actor = Glb(args.source)
-    muzzle = fit_rail_sniper(actor) if args.source.stem == "agent_diverse_11_rail_sniper" else fit(actor)
+    firearm = RIGID_FIREARMS.get(args.source.stem)
+    muzzle = fit_rigid_firearm(actor, firearm) if firearm else fit(actor)
     print("Hand-local muzzle:", muzzle)
     actor.save(args.output)
