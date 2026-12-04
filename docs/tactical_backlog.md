@@ -3154,3 +3154,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Finitions distinctes du Salvage Warbot et du Claw Demolisher au zoom tactique. TODO — comparaison en mouvement en intérieur.
 
 - DONE — Marche native et comparaison des livrées du Salvage Warbot et du Claw Demolisher en intérieur.
+
+- DONE — Impact métallique Warbot contre Titan ancré au modèle 3D, réaction Hit et reprise de garde validées dans Convoy Crossing.

@@ -167,7 +167,9 @@ func run() -> void:
 			push_error("Expected the requested defender model: " + defender_id)
 			quit(1)
 			return
-		await verify_defend(scene, board, defender_id, output)
+		if not await verify_defend(scene, board, defender_id, output):
+			quit(1)
+			return
 	if solo_psi:
 		scene._camera.position = board.cell_to_world(origin).lerp(board.cell_to_world(enemies[0].position), .5)
 		scene._camera.zoom = Vector2.ONE * scene._close_zoom()
@@ -236,7 +238,7 @@ func verify_native_actors(scene, board) -> bool:
 	print("FULL_NATIVE_ACTORS_PASS ", scene._unit_tokens.size())
 	return true
 
-func verify_defend(scene, board, id: String, output: String) -> void:
+func verify_defend(scene, board, id: String, output: String) -> bool:
 	assert(board._actor_scenes.get("individual/" + id) != null)
 	var unit: Dictionary = scene.player_units[0]
 	var animation: AnimationPlayer = board._actor_models.p0.model.get_meta("animation_player")
@@ -261,8 +263,23 @@ func verify_defend(scene, board, id: String, output: String) -> void:
 		roll_seed += 1
 	seed(roll_seed)
 	scene._enemy_attack(0, 0, "heavy")
-	await create_timer(0.30).timeout
+	var impact_deadline := Time.get_ticks_msec() + 600
+	while (int(unit.hp) == hp or animation.assigned_animation != "Hit") and Time.get_ticks_msec() < impact_deadline:
+		await process_frame
 	assert(int(unit.hp) < hp and animation.assigned_animation == "Hit")
+	var impact: Array = []
+	if id.begins_with("robot_"):
+		while impact.is_empty() and Time.get_ticks_msec() < impact_deadline:
+			impact = scene._visual_fx.effects.filter(func(effect: Dictionary): return effect.kind == "impact_metal")
+			if impact.is_empty():
+				await process_frame
+		assert(not impact.is_empty(), "Robot damage must produce a visible metallic impact")
+		var center: Vector2 = board.actor_body_center("p0")
+		assert(center.is_finite() and impact.back().to.distance_to(center) < 1.0,
+			"Metallic hit must land on the rendered robot body")
+	if not impact.is_empty():
+		await RenderingServer.frame_post_draw
+		assert(root.get_texture().get_image().save_png(output.path_join("defend-impact.png")) == OK)
 	var deadline := Time.get_ticks_msec() + int(animation.get_animation("Hit").length * 1000.0) + 500
 	while animation.assigned_animation != "CoverStudy" and Time.get_ticks_msec() < deadline:
 		await process_frame
@@ -275,3 +292,4 @@ func verify_defend(scene, board, id: String, output: String) -> void:
 	assert(animation.assigned_animation == "Idle" and int(unit.defense) == defense)
 	assert(int(unit.ap) == ap - 1)
 	print("NATIVE_DEFEND_CYCLE_PASS ", id)
+	return true
