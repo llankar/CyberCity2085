@@ -1501,3 +1501,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - DONE — Signaler les unités affichées en sprite dans une carte chargée en 3D native.
 
 - IN_PROGRESS — Finition de Rook. L’essai de métallicité sur les vêtements a été comparé en jeu, avec un effet trop discret pour le retenir.
+
+- DONE — Promouvoir la finition mate des vêtements de Rook après comparaison sur Grid 7.
