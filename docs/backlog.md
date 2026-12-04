@@ -1561,3 +1561,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - DONE — Heavy Breacher : matière du fusil distinguée de la tenue et revue dans deux environnements natifs. TODO — raccord géométrique de la manche.
 
 - DONE — Index de sélection et preuves par identifiant actualisés après les retouches ; package autonome final encore ouvert.
+
+- DONE — Phantom : capteurs cyan et cellule atténuée, actions natives EMP Pulse et Sensor Lock vérifiées sur deux cartes.
