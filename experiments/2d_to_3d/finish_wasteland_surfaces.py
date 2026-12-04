@@ -383,6 +383,24 @@ def finish_surfaces(model, map_id):
         )
     elif map_id == "wasteland_city_03_collapsed_overpass":
         finish_overpass_fractures(model, materials)
+    elif map_id == "wasteland_city_12_cratered_waterfront":
+        doc = model.doc
+        aggregate = materials["Exposed concrete aggregate"]
+        original = doc["materials"].index(aggregate)
+        damp = deepcopy(aggregate)
+        damp["name"] = "Damp fractured quay concrete"
+        damp["pbrMetallicRoughness"].update(baseColorFactor=[.57, .65, .66, 1], roughnessFactor=.83)
+        damp["normalTexture"]["scale"] = .82
+        fractured = len(doc["materials"])
+        doc["materials"].append(damp)
+        block_meshes = {node["mesh"] for node in doc["nodes"]
+                        if node["name"].startswith("Slumped crater quay block")}
+        if not block_meshes:
+            raise ValueError(f"{map_id} has no surveyed crater quay blocks")
+        for mesh in block_meshes:
+            for surface in doc["meshes"][mesh]["primitives"]:
+                if surface["material"] == original:
+                    surface["material"] = fractured
     elif map_id == "wasteland_city_11_ruined_transit_plaza":
         wear = add_surface_wear(model, "Transit plaza chipped paint", 411, 118, 101, 34)
         for name, tint in (

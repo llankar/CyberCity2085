@@ -3142,3 +3142,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Finition mate de Control Center rétablie et sélection Windows actualisée. Rapport de préproduction : 58 tests réussis.
 
 - DONE — Usure des matériaux de Ruined Transit Plaza. TODO — revue visuelle des jonctions de garde-corps et du quai sur les cartes de transit.
+
+- DONE — Revue rapprochée des garde-corps de Transit Plaza et contraste des blocs affaissés de Cratered Waterfront. TODO — sol sous l’épave à l’est du quai.
