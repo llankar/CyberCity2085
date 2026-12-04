@@ -4008,12 +4008,14 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 		attacker.play_action("melee", toward)
 		return 0.0
 	var animation_action := "fire" if kind in VisualFX.BALLISTIC_KINDS else kind
+	if action_name == "Shield Bash" and bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
+		return 0.0
 	if visual_mode and not attacker.model_body_visible:
 		animation_action = _battlefield.weapon_animation_action(attacker_key, action_name, animation_action)
 	attacker.play_action(animation_action, toward)
 	if action_name == "Shield Bash":
 		# The target's regular hit response supplies the contact spark.
-		if not attacker.model_body_visible and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
+		if not attacker.model_body_visible:
 			_battlefield.sync_environment_actor(_unit_tokens, attacker_key)
 			return VisualFX.SHIELD_BASH_CONTACT_TIME
 		return 0.0

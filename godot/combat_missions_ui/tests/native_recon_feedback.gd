@@ -9,6 +9,10 @@ func run() -> void:
 	args.erase("--low-quality")
 	var expect_hit := not args.has("--miss")
 	args.erase("--miss")
+	var shield_final := args.has("--shield-final")
+	args.erase("--shield-final")
+	var reduced := args.has("--reduced-motion")
+	args.erase("--reduced-motion")
 	var model_id := "robot_support"
 	if args.has("--breacher"): model_id = "robot_k9_breacher"
 	elif args.has("--titan"): model_id = "robot_titan_combat"
@@ -24,15 +28,18 @@ func run() -> void:
 		"power_armor_aegis": ["Plasma Shot", "Shield Bash"],
 		"robot_support": ["EMP Pulse", "Sensor Lock"],
 	}[model_id]
+	if shield_final or reduced:
+		assert(model_id == "power_armor_aegis" and expect_hit)
+		actions = ["Shield Bash"]
 	for action: String in actions:
-		if not await check_pulse(catalogue, output, map_id, action, model_id, low_quality, expect_hit):
+		if not await check_pulse(catalogue, output, map_id, action, model_id, low_quality, expect_hit, shield_final, reduced):
 			quit(1)
 			return
 	print("NATIVE_RECON_FEEDBACK_PASS")
 	quit()
 
 func check_pulse(catalogue: String, output: String, map_id: String, action: String, model_id: String,
-		low_quality: bool, expect_hit: bool) -> bool:
+		low_quality: bool, expect_hit: bool, shield_final: bool, reduced: bool) -> bool:
 	root.size = Vector2i(1920, 1080)
 	var actor_name: String = {"robot_k9_breacher": "K-9 Breacher", "robot_titan_combat": "Titan", "robot_support": "Phantom", "power_armor_aegis": "Aegis"}[model_id]
 	var asset_type: String = {"robot_support": "support_robot", "power_armor_aegis": "power_armor"}.get(model_id, "combat_robot")
@@ -45,10 +52,10 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 	file.store_string(JSON.stringify({
 		"asset_base_dir": ProjectSettings.globalize_path("res://../.."),
 		"audio": {"enabled": false},
-		"accessibility": {"reduced_motion": false},
+		"accessibility": {"reduced_motion": reduced},
 		"map": {"path": "assets/maps/%s.png" % map_id, "environment": "city" if map_id.begins_with("city_") else "wasteland",
 			"model_3d": catalogue.path_join("maps_3d/%s.glb" % map_id)},
-		"mission": {"title": actor_name + " combat feedback", "starting_enemy_count": 1, "risk_level": 3},
+		"mission": {"title": actor_name + " combat feedback", "objective_type": "eliminate", "starting_enemy_count": 1, "risk_level": 3},
 		"support_assets": [asset],
 	}))
 	file.close()
@@ -86,7 +93,10 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 		if absi(cell.x - origin.x) + absi(cell.y - origin.y) == distance and board.has_los(origin, cell, []):
 			cells.append(cell)
 	assert(not cells.is_empty(), "Expected an open attack cell at range four")
-	enemy.merge({"position": cells[0], "hp": 100, "max_hp": 100, "visual_asset": "enemy_grunt"}, true)
+	var initial_hp := 3 if shield_final else 100
+	enemy.merge({"position": cells[0], "hp": initial_hp, "max_hp": initial_hp, "visual_asset": "enemy_grunt"}, true)
+	if shield_final:
+		scene.enemy_units.assign([enemy])
 	scene._spawn_all_tokens()
 	scene._update_player_visibility()
 	scene._sync_display()
@@ -125,28 +135,42 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 		assert(audio_events.count("fire_laser") == 1 and "fire" not in audio_events, str(audio_events))
 	await process_frame
 	board.sync_environment_actors(scene._unit_tokens, "p0")
-	if animation.current_animation != ("Melee" if melee else "Shoot"):
+	var expected_clip := "Melee" if melee else "Shoot"
+	if (animation.current_animation == expected_clip) == reduced:
 		push_error("%s played %s: %s" % [action, animation.current_animation, scene.status_line])
 		return false
 	var expected_cost := 2 if action in ["Grenade", "Rail Shot", "Fire Spray"] else 1
-	assert(attacker.ap == ap - expected_cost and enemy.hp > 0)
-	assert((enemy.hp < 100) == (expect_hit or area_attack))
+	assert(attacker.ap == ap - expected_cost and (enemy.hp == 0) == shield_final)
+	assert((enemy.hp < initial_hp) == (expect_hit or area_attack))
 	if melee:
 		var recipient = scene._unit_tokens.e0
-		assert(not is_instance_valid(recipient._feedback_label) and recipient.displayed_hp() == 100)
+		assert(is_instance_valid(recipient._feedback_label) == reduced)
+		assert(recipient.displayed_hp() == (enemy.hp if reduced else initial_hp))
+		if shield_final and not reduced:
+			assert(not scene.battle_ended and not recipient._death)
 		var deadline := Time.get_ticks_msec() + 1500
 		while not is_instance_valid(recipient._feedback_label) and Time.get_ticks_msec() < deadline:
 			await process_frame
 		assert(is_instance_valid(recipient._feedback_label))
 		assert(recipient.displayed_hp() == enemy.hp)
-		assert(absf(animation.current_animation_position - 0.60) < 0.10,
-			"Shield Bash contact played at %s %.3f (speed %.2f)" % [
-				animation.current_animation, animation.current_animation_position, animation.get_playing_speed()])
+		if not reduced:
+			assert(absf(animation.current_animation_position - 0.60) < 0.10,
+				"Shield Bash contact played at %s %.3f (speed %.2f)" % [
+					animation.current_animation, animation.current_animation_position, animation.get_playing_speed()])
 		assert(not scene._visual_fx.effects.any(func(effect: Dictionary): return effect.kind == "melee"),
 			"Shield Bash must not draw a blade swing")
 		if DisplayServer.get_name() != "headless":
 			await RenderingServer.frame_post_draw
 			assert(root.get_texture().get_image().save_png(output.path_join("shield-bash.png")) == OK)
+		if shield_final:
+			assert(recipient._death)
+			deadline = Time.get_ticks_msec() + 1500
+			while not scene.battle_ended and Time.get_ticks_msec() < deadline:
+				await process_frame
+			assert(scene.battle_ended and scene._results.visible)
+			if DisplayServer.get_name() != "headless":
+				await RenderingServer.frame_post_draw
+				assert(root.get_texture().get_image().save_png(output.path_join("shield-bash-result.png")) == OK)
 		scene.queue_free()
 		await process_frame
 		return true

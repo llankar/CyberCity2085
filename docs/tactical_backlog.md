@@ -3180,3 +3180,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Le sélecteur du portable retient la révision Cratered Waterfront avec l’eau corrigée ; inventaire complet contrôlé au SHA-256.
 
 - DONE — Réaction du coup de bouclier Aegis synchronisée avec la pose de contact, touches et ratés non létaux vérifiés sur deux cartes.
+
+- DONE — Dernière élimination par Shield Bash et débrief vérifiés en mode standard et mouvements réduits.
