@@ -7,15 +7,15 @@ func _initialize() -> void:
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	assert((args.size() == 3 and args[2] in ["guard", "exposed"])
-		or (args.size() == 4 and args[2] == "cadence"))
+		or (args.size() == 4 and args[2] in ["cadence", "mixed-cadence"]))
 	root.size = Vector2i(1920, 1080)
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
 	scene.handoff_path = args[0]
 	root.add_child(scene)
 	await create_timer(.25).timeout
 	var board = scene._battlefield
-	if args[2] == "cadence":
-		await measure_cadence(scene, board, int(args[3]), args[1])
+	if args[2] in ["cadence", "mixed-cadence"]:
+		await measure_cadence(scene, board, int(args[3]), args[1], args[2] == "mixed-cadence")
 		quit()
 		return
 	assert(board.has_environment_model() and scene.player_units.size() == 2 and scene.enemy_units.size() == 1)
@@ -79,7 +79,7 @@ func run() -> void:
 func distance(a: Vector2i, b: Vector2i) -> int:
 	return absi(a.x - b.x) + absi(a.y - b.y)
 
-func measure_cadence(scene, board, hostile_count: int, capture: String) -> void:
+func measure_cadence(scene, board, hostile_count: int, capture: String, mixed: bool) -> void:
 	assert(board.has_environment_model() and scene.player_units.size() == 5)
 	var origin: Vector2i = scene.player_units[0].position
 	var occupied := {}
@@ -87,13 +87,19 @@ func measure_cadence(scene, board, hostile_count: int, capture: String) -> void:
 		occupied[unit.position] = true
 	var template: Dictionary = scene.enemy_units[0].duplicate(true)
 	scene.enemy_units.clear()
+	var starts: Array[Vector2i] = []
 	for cell: Vector2i in board.reachable_cells(origin, 9):
-		if distance(origin, cell) < 3 or occupied.has(cell) or not board.has_los(origin, cell, []):
+		var melee: bool = mixed and scene.enemy_units.size() < 2
+		var gap := distance(origin, cell)
+		if (gap != 2 if melee else gap < 3) or occupied.has(cell) or not board.has_los(origin, cell, []):
 			continue
 		var hostile := template.duplicate(true)
-		hostile.merge({"name": "Sniper %d" % scene.enemy_units.size(), "position": cell,
-			"enemy_subtype": "sniper", "visual_asset": "enemy_sniper", "hp": 50, "max_hp": 50}, true)
+		hostile.merge({"name": "Pacing hostile %d" % scene.enemy_units.size(), "position": cell,
+			"enemy_subtype": "grunt" if melee else "sniper", "enemy_theme": "starver" if melee else "",
+			"visual_asset": "enemy_starver_20_long_claw" if melee else "enemy_sniper",
+			"hp": 50, "max_hp": 50}, true)
 		scene.enemy_units.append(hostile)
+		starts.append(cell)
 		if scene.enemy_units.size() == hostile_count:
 			break
 	assert(scene.enemy_units.size() == hostile_count)
@@ -123,9 +129,14 @@ func measure_cadence(scene, board, hostile_count: int, capture: String) -> void:
 	assert(scene.turn_number == 2 and scene.turn_side == "player" and scene._enemy_impact_queues.is_empty())
 	var attacks := 0
 	for line: String in scene.combat_log:
-		if line.begins_with("Sniper "):
+		if line.begins_with("Pacing hostile "):
 			attacks += 1
-	assert(attacks >= hostile_count and captured_action, "All staged shooters must participate")
-	print("MIXED_CADENCE_PASS allies=5 enemies=", hostile_count, " attack_logs=", attacks,
+	var moved := 0
+	for index in starts.size():
+		moved += int(scene.enemy_units[index].position != starts[index])
+	assert(attacks >= hostile_count and captured_action, "All staged hostiles must participate")
+	assert(not mixed or (moved > 0 and peak_pending > 0),
+		"Expected movement and queued impacts, moved=%d queued=%d" % [moved, peak_pending])
+	print("MIXED_CADENCE_PASS allies=5 enemies=", hostile_count, " attack_logs=", attacks, " moved=", moved,
 		" peak_target_queue=", peak_pending, " wall_ms=", Time.get_ticks_msec() - phase_start,
 		" game_ms=", roundi((scene.elapsed_time - phase_elapsed) * 1000))

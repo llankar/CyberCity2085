@@ -3102,3 +3102,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-DISPERSED-K9 — DONE. Douze ouvertures et aperçu des KO visibles.
 - [x] TACTICAL-MIXED-GUARD — DONE. Deux phases ennemies comparées avec et sans garde.
 - [x] TACTICAL-MIXED-PHASE-CADENCE — DONE pour les phases de tir avec 1, 4 et 8 adversaires.
+- [x] TACTICAL-MIXED-CONTACT-CADENCE — DONE. Deux phases avec déplacements et impacts ordonnés.
