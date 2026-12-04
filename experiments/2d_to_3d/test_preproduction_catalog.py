@@ -532,6 +532,7 @@ def test_neon_market_floor_is_embedded_in_portable_map():
 
 @pytest.mark.parametrize("name", [
     "city_district_holo_square",
+    "city_interior_corporate_lobby",
     "city_district_civic_center",
     "city_district_riot_square",
     "city_exterior_billboard_avenue",

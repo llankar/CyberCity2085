@@ -3074,3 +3074,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-MISSILE-STOCK-HUD — Show remaining Missile Salvo ammunition in the action bar and tooltip.
 
 - [x] TACTICAL-ARMOR-MELEE-GLYPHS — Distinguish Servo Punch and Shield Bash in the action bar.
+
+- [x] 3D-CORPORATE-LOBBY-FOLIAGE — Replace the blocky lobby shrubs with layered civic foliage.

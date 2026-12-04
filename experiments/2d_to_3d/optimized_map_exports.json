@@ -226,5 +226,9 @@
   "maps_3d/cybercity_inner_04_medical_clinic.glb": {
     "source": "b83c3301116268555b80d680cee73b9185620dc254d96916bd1d40fee32616c2",
     "optimized": "715c23e17fe8760da9b75f385a4b62675fe2d3dcf95482b7507f5b80951eb60d"
+  },
+  "maps_3d/city_interior_corporate_lobby.glb": {
+    "source": "9cdd4af2f2dbbebb7342fb8f47de1f218b057bc9c796d1caa5db8f325cd080ee",
+    "optimized": "0f83b7a12dd37f472fd88d7af4b40db454c1fcbcd02c3f9ca0dd77ac1cf861e0"
   }
 }
