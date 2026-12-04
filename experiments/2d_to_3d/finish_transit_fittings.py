@@ -7,6 +7,7 @@ from pathlib import Path
 from glb_document import Glb
 
 SURFACES = {"Interior service steel", "Partition cap", "Equipment enamel"}
+CAFE_CABINETS = {"west_server", "east_server", "server_s1", "server_s2"}
 
 
 def finish(glb: Glb, profile: str = "transit") -> int:
@@ -24,6 +25,13 @@ def finish(glb: Glb, profile: str = "transit") -> int:
     elif profile == "industrial":
         surfaces = {"Partition cap", "Interior service steel", "Server bank graphite",
                     "Substation conduit metal", "Substation switchgear casing"}
+    elif profile == "cafe":
+        cabinets = {node["name"]: node["mesh"] for node in glb.doc["nodes"]
+                    if node["name"] in CAFE_CABINETS}
+        if cabinets.keys() != CAFE_CABINETS:
+            raise ValueError("Expected the four Cyber Cafe server cabinets")
+        mesh_ids = sorted(set(cabinets.values()))
+        surfaces = {"Cabinet worn enamel", "Interior service steel"}
     color_texture = steel["baseColorTexture"]
     if profile in {"clinic", "workshop", "platform"}:
         from finish_wasteland_surfaces import add_surface_wear
@@ -74,6 +82,7 @@ if __name__ == "__main__":
     profiles.add_argument("--clinic", dest="profile", action="store_const", const="clinic")
     profiles.add_argument("--workshop", dest="profile", action="store_const", const="workshop")
     profiles.add_argument("--platform", dest="profile", action="store_const", const="platform")
+    profiles.add_argument("--cafe", dest="profile", action="store_const", const="cafe")
     parser.set_defaults(profile="transit")
     args = parser.parse_args()
     model = Glb(args.source)
