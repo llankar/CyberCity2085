@@ -1772,6 +1772,11 @@ func _apply_missile_salvo(center_cell: Vector2i) -> void:
 		return
 	var ap := int(active.get("ap", 0))
 	var action := selected_action if _action_type(selected_action)=="FIRE_AOE" else "Missile Salvo"
+	var limited_salvo := action == "Missile Salvo" and active.has("missiles_remaining")
+	if limited_salvo and int(active.missiles_remaining) <= 0:
+		status_line = "No missiles remaining."
+		_sync_display()
+		return
 	if action == "VTOL Heavy Strike" and (not heavy_strike_available or heavy_strike_used):
 		status_line = "Nighthawk heavy strike already expended."
 		_sync_display()
@@ -1789,6 +1794,11 @@ func _apply_missile_salvo(center_cell: Vector2i) -> void:
 		_sync_display()
 		return
 	_spend_player_ap(active, ap_cost)
+	if limited_salvo:
+		active.missiles_remaining = int(active.missiles_remaining) - 1
+		if active.missiles_remaining == 0:
+			active.available_actions.erase("Missile Salvo")
+			selected_action = "MOVE"
 	player_units[active_player_index] = active
 	if action == "VTOL Heavy Strike":
 		heavy_strike_used = true
@@ -3062,6 +3072,8 @@ func _end_combat(outcome: String, failure_reason: String = "squad_eliminated") -
 				snapshot[metric] = int(unit[metric])
 		if not str(unit.get("asset_id","")).is_empty():
 			snapshot["id"]=unit.asset_id
+			if unit.has("missiles_remaining"):
+				snapshot["missiles_remaining"] = int(unit.missiles_remaining)
 			support.append(snapshot)
 		else:
 			snapshot["name"] = unit.get("campaign_name", unit.name)
@@ -3225,6 +3237,11 @@ func _build_player_units() -> Array[Dictionary]:
 			"available_actions": asset_actions,
 			"size_scale":        (clampf(float(asset.get("size_scale",3.5)),0.5,5.0) if role == "robot" else 1.15),
 		})
+		if asset.has("missile_capacity"):
+			var capacity := maxi(0, int(asset.missile_capacity))
+			units[-1]["missiles_remaining"] = capacity
+			if capacity == 0:
+				asset_actions.erase("Missile Salvo")
 	for unit: Dictionary in units:
 		unit["ap"] = _player_turn_ap(unit)
 		var actions: Array = unit.get("available_actions", [])

@@ -153,6 +153,10 @@ def validate_result(result, record, session_id):
             if type(row.get('max_hp')) is not int or row.get('max_hp')!=expected_hp:raise ValueError('Unit maximum HP changed')
             integer(row.get('hp'),'hp',0,expected_hp)
             if 'stress' in row:integer(row['stress'],'stress',0,100)
+            if 'missiles_remaining' in row:
+                if group != 'support' or 'missile_capacity' not in reference[key]:
+                    raise ValueError('Missile ammunition requires a deployed launcher')
+                integer(row['missiles_remaining'], 'missiles_remaining', 0, reference[key]['missile_capacity'])
             if 'starver_infected' in row and (
                 group != 'agents' or row['starver_infected'] is not True
                 or type(row.get('damage_taken')) is not int or row['damage_taken'] <= 0

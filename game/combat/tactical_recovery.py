@@ -111,6 +111,11 @@ def validate_tactical_snapshot(snapshot, record):
         if (row.get('name') != original.get('name') or row.get('asset_id') != original.get('id')
                 or row['max_hp'] != original['max_hp']):
             raise ValueError('Deployment identity mismatch')
+        if 'missiles_remaining' in row and (
+            'missile_capacity' not in original
+            or not whole(row['missiles_remaining'], 0, original['missile_capacity'])
+        ):
+            raise ValueError('Invalid tactical missile ammunition')
         if index < len(record['expected_agents']) and row.get('role') != str(original['role']).lower():
             raise ValueError('Deployment role mismatch')
     for key, low, high in [('active_player_index', 0, max(0, len(players)-1)),

@@ -59,6 +59,9 @@ def resolve_godot_result(game_state,mission,result,session_id):
     for row in result['support']:
         if row['id'] not in assets:raise ValueError('Deployed support no longer exists')
         asset=assets[row['id']]
+        if 'missiles_remaining' in row:
+            spent = support_deployment[row['id']]['missile_capacity'] - row['missiles_remaining']
+            asset.missile_capacity = max(0, asset.missile_capacity - spent)
         pilot_name = support_deployment[row['id']].get('pilot_agent_name')
         # Older sessions already return a separate agent row for this pilot.
         pilot = None

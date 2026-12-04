@@ -463,17 +463,22 @@ def test_godot_downed_agent_and_witness_remember_a_survived_injury(tmp_path):
 def test_real_support_damage_updates_maintenance_once(tmp_path):
     from game.management.spec_ops_assets import CombatRobot,ArmorRating
     state,mission,_,_=scenario(tmp_path)
-    robot=CombatRobot(id='drone',name='Drone',armor=ArmorRating(),hardpoints=[])
+    robot=CombatRobot(id='drone',name='Drone',armor=ArmorRating(),hardpoints=[],missile_capacity=2)
     state.spec_ops_assets=[robot];state.selected_asset_ids=['drone']
     path=write_godot_combat_handoff(state,mission,handoff_path=tmp_path/'support-handoff.json')
     _,session=create_session(state,mission,path);record=state.combat_sessions[session['session_id']]
     maximum=record['expected_support'][0]['max_hp']
-    result=dict(protocol_version=2,session_id=session['session_id'],mission_id=mission.id,phase='confirmed',outcome='retreat',turn_reached=2,initial_enemy_count=3,enemies_killed=0,agents=[dict(name='Vera',hp=7,max_hp=11)],support=[dict(id='drone',name='Drone',hp=0,max_hp=maximum)])
+    result=dict(protocol_version=2,session_id=session['session_id'],mission_id=mission.id,phase='confirmed',outcome='retreat',turn_reached=2,initial_enemy_count=3,enemies_killed=0,agents=[dict(name='Vera',hp=7,max_hp=11)],support=[dict(id='drone',name='Drone',hp=0,max_hp=maximum,missiles_remaining=3)])
+    with pytest.raises(ValueError, match="missiles_remaining"):
+        resolve_godot_result(state,mission,result,session['session_id'])
+    result['support'][0]['missiles_remaining'] = 1
     resolve_godot_result(state,mission,result,session['session_id'])
     integrity=state.spec_ops_assets[0].maintenance.integrity
+    assert state.spec_ops_assets[0].missile_capacity == 1
     assert integrity==0 and state.latest_spec_ops_outcomes[0]['damage']==100
     assert resolve_godot_result(state,mission,result,session['session_id']) is None
     assert state.spec_ops_assets[0].maintenance.integrity==integrity
+    assert state.spec_ops_assets[0].missile_capacity == 1
 
 
 def test_reinforcement_count_is_bounded_by_actual_spawned_total(tmp_path):

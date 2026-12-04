@@ -202,7 +202,7 @@ def _actual_roundtrip(tmp_path,side,support,isometric=False,classic=False,resize
     if support:
         from game.management.spec_ops_assets import CombatRobot,PowerArmorSuit
         from game.combat.godot_bridge import write_godot_combat_handoff
-        state.spec_ops_assets=[CombatRobot(id='robot',name='Drone'),PowerArmorSuit(id='suit',name='Mantis')]
+        state.spec_ops_assets=[CombatRobot(id='robot',name='Drone',missile_capacity=2),PowerArmorSuit(id='suit',name='Mantis')]
         state.selected_asset_ids=['robot','suit']
         state.vehicle_upgrade_ids.append("heavy_strike")
         path=write_godot_combat_handoff(state,mission,handoff_path=tmp_path/'support.json')

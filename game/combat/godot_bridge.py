@@ -330,6 +330,7 @@ def _asset_payload(asset, deployment_bonuses: dict[str, int]) -> dict[str, Any]:
         "initiative": 14 + stats.agi + deployment_bonuses.get("initiative", 0),
         "action_points": int(getattr(asset, "action_points", 2)),
         "actions": list(asset.combat_actions),
+        "missile_capacity": asset.missile_capacity,
         "size_scale": 3.5 if is_robot else 1.15,
         "portrait_path": portrait_path_for_robot(asset.id, asset_type) if is_robot else portrait_path_for_power_armor(asset.id, asset_type),
         "pilot_agent_name": (asset.pilot_agent_name or "") if asset.pilot_required else "",

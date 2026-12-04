@@ -47,6 +47,7 @@ func run() -> void:
 	var shots := 0
 	var hits := 0
 	var move_ap := 0
+	var checked_empty := false
 	while not scene.battle_ended and scene.turn_number <= 12:
 		if scene.turn_side != "player":
 			await process_frame
@@ -57,6 +58,15 @@ func run() -> void:
 			continue
 		var before_ap: int = actor.ap
 		var before_hp: int = hostile.hp
+		if salvo and actor.get("missiles_remaining", -1) == 0 and not checked_empty:
+			assert("Missile Salvo" not in actor.available_actions)
+			scene.selected_action = "Missile Salvo"
+			scene._apply_missile_salvo(hostile.position)
+			assert(actor.ap == before_ap and hostile.hp == before_hp and scene.status_line == "No missiles remaining.")
+			checked_empty = true
+			salvo = false
+			attack = "Rifle Burst"
+			continue
 		if servo:
 			var offset: Vector2i = hostile.position - actor.position
 			if absi(offset.x) + absi(offset.y) > 1:
@@ -88,5 +98,5 @@ func run() -> void:
 	assert(scene.battle_ended, "Duel exceeded twelve turns")
 	print("MATCHED_DUEL_PASS action=", attack, " turns=", scene.turn_number,
 		" attempts=", shots, " hits=", hits, " move_ap=", move_ap,
-		" player_hp=", actor.hp, " enemy_hp=", hostile.hp)
+		" player_hp=", actor.hp, " enemy_hp=", hostile.hp, " empty_checked=", checked_empty)
 	quit()

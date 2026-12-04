@@ -60,6 +60,10 @@ func run() -> void:
 	scene._camera.zoom = Vector2.ONE * 0.7
 	scene.turn_side = side
 	scene.enemy_turn_timer = 0.8
+	for unit: Dictionary in scene.player_units:
+		if unit.get("missiles_remaining", 0) > 0:
+			unit.missiles_remaining = 0
+			unit.available_actions.erase("Missile Salvo")
 	scene._sync_display()
 	scene.set_process(false)
 	await process_frame

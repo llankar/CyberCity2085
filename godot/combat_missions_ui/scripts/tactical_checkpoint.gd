@@ -110,6 +110,9 @@ static func validate(snapshot: Dictionary, scene: Node) -> String:
 		var row: Dictionary = state.player_units[i]
 		for key in ["name", "asset_id", "max_hp", "role", "kind"]:
 			if row.get(key) != expected.get(key): return "Deployment identity mismatch"
+		if row.has("missiles_remaining") and (not expected.has("missiles_remaining") \
+				or not _integer(row.missiles_remaining, 0, int(expected.missiles_remaining))):
+			return "Invalid missile ammunition"
 	if not _integer(state.active_player_index, 0, maxi(0, state.player_units.size()-1)) or not _integer(state._queued_player_index, -1, state.player_units.size()-1) or not _integer(state.selected_target_index, -1, maxi(0,state.enemy_units.size()-1)): return "Invalid unit selection"
 	for key in ["overwatch_indices", "defend_indices"]:
 		if not state[key] is Array: return "Invalid posture list"
@@ -177,6 +180,10 @@ static func restore(snapshot: Dictionary, scene: Node) -> void:
 				var expected: Dictionary = deployed[units.size()]
 				row["base_ap"] = expected.get("base_ap", 4)
 				var actions: Array = row.get("available_actions", [])
+				if expected.has("missiles_remaining"):
+					row["missiles_remaining"] = int(row.get("missiles_remaining", expected.missiles_remaining))
+					if row.missiles_remaining == 0:
+						actions.erase("Missile Salvo")
 				if "Overwatch" not in expected.get("available_actions", []):
 					actions.erase("Overwatch")
 				elif "Overwatch" not in actions:
