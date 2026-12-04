@@ -48,6 +48,12 @@ MILITARY_GROUND = (
     "vehicle_terrestrial_military_07_drone_command_halftrack",
     "vehicle_terrestrial_military_10_shield_generator_carrier",
 )
+MILITARY_SIGNAL = tuple(MILITARY_CONTRAST)
+CONVOY_CHASSIS = (MILITARY_GROUND[1], MILITARY_GROUND[3])
+MILITARY_CONTRAST.update({
+    CONVOY_CHASSIS[0]: ("armor", 1.24, 0.72, 0.14),
+    CONVOY_CHASSIS[1]: ("olive", 1.33, 0.76, 0.10),
+})
 
 
 def surface_map(albedo):
@@ -171,6 +177,9 @@ def tune_contrast(source, destination):
         mask = np.clip((patch.min(axis=2) - 16) / 30, 0, 1) * np.clip((35 - saturation) / 24, 0, 1)
     elif profile == "shield":
         mask = np.clip((green - blue - 34) / 38, 0, 1) * np.clip((green - red - 52) / 60, 0, 1)
+    elif profile == "olive":
+        mask = np.clip((np.minimum(red, green) - blue - 5) / 20, 0, 1)
+        mask *= np.clip((green - 32) / 35, 0, 1) * np.clip((green + 14 - red) / 14, 0, 1)
     elif source.stem == CIVIL_TRANSPORT[0]:
         mask = np.clip((np.minimum(green, blue) - red - 30) / 40, 0, 1)
     else:
@@ -226,14 +235,14 @@ if __name__ == "__main__":
     group.add_argument("--civil-transport", dest="vehicles", action="store_const", const=CIVIL_TRANSPORT)
     group.add_argument("--military-ground", dest="vehicles", action="store_const", const=MILITARY_GROUND)
     group.add_argument("--civil-glare", dest="vehicles", action="store_const", const=tuple(GLARE_SURFACES))
-    group.add_argument("--military-contrast", dest="vehicles", action="store_const", const=tuple(MILITARY_CONTRAST))
+    group.add_argument("--military-contrast", dest="vehicles", action="store_const", const=MILITARY_SIGNAL)
+    group.add_argument("--convoy-chassis", dest="vehicles", action="store_const", const=CONVOY_CHASSIS)
     parser.set_defaults(vehicles=VEHICLES)
     args = parser.parse_args()
     if args.source.resolve() == args.staging.resolve():
         parser.error("Use a separate staging directory")
     args.staging.mkdir(parents=True, exist_ok=True)
-    contrast_batches = (tuple(GLARE_SURFACES), tuple(MILITARY_CONTRAST))
-    process = tune_contrast if args.vehicles in contrast_batches else finish
+    process = tune_contrast if args.vehicles in (tuple(GLARE_SURFACES), MILITARY_SIGNAL, CONVOY_CHASSIS) else finish
     for vehicle in args.vehicles:
         filename = vehicle + ".glb"
         process(args.source / filename, args.staging / filename)

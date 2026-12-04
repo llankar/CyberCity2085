@@ -26,3 +26,5 @@
 - DONE — Libération de l'état glTF avant la génération des mipmaps en combat.
 
 - DONE — Traits de liaison des impacts créés aussi après rotation de la caméra.
+
+- DONE — Contrastage des livrées Recon Buggy et Riot Crawler sur Convoy Crossing.
