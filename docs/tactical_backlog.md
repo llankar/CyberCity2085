@@ -3097,3 +3097,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-GROUPED-MISSILE-SALVO — DONE. Rayon, dégâts et stock vérifiés sur deux cartes natives.
 - [x] TACTICAL-GROUPED-SUPPORT-COMPARISON — DONE pour le premier tour avec riposte. Six comparaisons natives.
 - [x] TACTICAL-GROUPED-SUPPORT-LOW-HP — DONE. Quatre graines sur Convoy Crossing, douze ouvertures avec riposte.
+- [x] TACTICAL-GROUPED-K9 — DONE. Quatre graines avec le kit de départ réel.
+- [ ] TACTICAL-K9-GRENADE-RANGE — TODO. Vérifier la parité de portée entre le châssis, le pont et Godot.

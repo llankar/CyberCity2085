@@ -11,7 +11,7 @@ func run() -> void:
 	var sample_seed := int(args[3]) if args.size() == 5 else 0
 	var target_hp := int(args[4]) if args.size() == 5 else 50
 	assert(target_hp >= 8)
-	assert(comparison in ["", "Missile Salvo", "Grenade", "Rifle Burst"])
+	assert(comparison in ["", "Missile Salvo", "Grenade", "Rifle Burst", "Shock Burst"])
 	root.size = Vector2i(1920, 1080)
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
 	scene.handoff_path = args[0]
@@ -88,12 +88,12 @@ func run() -> void:
 func compare_opening(scene, actor: Dictionary, target: Vector2i, attack: String,
 		capture: String, sample_seed: int, target_hp: int) -> void:
 	# Give the same chassis access to a grenade only for this comparison.
-	if attack == "Grenade":
+	if attack == "Grenade" and attack not in actor.available_actions:
 		actor.available_actions.append(attack)
 	assert(attack in actor.available_actions and actor.ap == 2)
 	var initial_hp: int = actor.hp
 	seed(sample_seed)
-	if attack == "Rifle Burst":
+	if attack in ["Rifle Burst", "Shock Burst"]:
 		scene._attack_enemy(0, attack)
 		assert(actor.ap == 1, scene.status_line)
 		while scene._pending_player_impacts > 0:
@@ -111,7 +111,7 @@ func compare_opening(scene, actor: Dictionary, target: Vector2i, attack: String,
 			assert(damage == [mini(10, target_hp), mini(9, target_hp), 8, 0] and actor.missiles_remaining == 1)
 		"Grenade":
 			assert(damage == [8, 7, 6, 0] and actor.missiles_remaining == 2)
-		"Rifle Burst":
+		"Rifle Burst", "Shock Burst":
 			assert(damage.slice(1) == [0, 0, 0] and actor.missiles_remaining == 2)
 	if capture != "-":
 		await create_timer(.48).timeout
