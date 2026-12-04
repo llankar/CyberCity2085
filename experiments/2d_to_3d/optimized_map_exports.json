@@ -211,6 +211,18 @@
     "source": "1c376df50f328e8c1e5c5650d270d90035993dfea5e78176e287912dce330b0e",
     "optimized": "09e6e2d4a64384d1f9552e0792d664f187531d92fd2eaf7a8909880335983f7a"
   },
+  "maps_3d/city_exterior_elevated_freeway.glb": {
+    "source": "7093a621da1fcd7f24c79b302985841d5876c3d6e7394b952c0b757230287268",
+    "optimized": "b7aad381270ff0700f3b62b72a0b1579ddb055c3a635775484cd66ac4a212f7e"
+  },
+  "maps_3d/cybercity_street_03_elevated_freeway.glb": {
+    "source": "52413a4e7d4647a59cece32adf850c815807081a35ec9a5c6c674cbf67c2de09",
+    "optimized": "bc68ac5cfd6542709298d8719205244508d41329b0edb01a86e21f752e8b3c11"
+  },
+  "maps_3d/wasteland_city_03_collapsed_overpass.glb": {
+    "source": "4d2a617ff1e5ce6135e84c025734bb76202097fdf7ce4901afa305f70cc702e0",
+    "optimized": "f98ed2067c2e8b1e76ff3228b15ab63ca9a52ecfcd05f84f4f11b738a482028a"
+  },
   "maps_3d/cybercity_inner_04_medical_clinic.glb": {
     "source": "b83c3301116268555b80d680cee73b9185620dc254d96916bd1d40fee32616c2",
     "optimized": "715c23e17fe8760da9b75f385a4b62675fe2d3dcf95482b7507f5b80951eb60d"

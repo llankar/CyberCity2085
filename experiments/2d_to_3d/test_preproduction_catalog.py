@@ -540,6 +540,9 @@ def test_neon_market_floor_is_embedded_in_portable_map():
     "cybercity_street_10_civic_plaza",
     "cybercity_street_15_billboard_avenue",
     "wasteland_city_04_flooded_civic_square",
+    "city_exterior_elevated_freeway",
+    "cybercity_street_03_elevated_freeway",
+    "wasteland_city_03_collapsed_overpass",
 ])
 def test_portable_selects_reviewed_urban_surfaces(name):
     from portable_catalogue import LAB, select_map_exports
