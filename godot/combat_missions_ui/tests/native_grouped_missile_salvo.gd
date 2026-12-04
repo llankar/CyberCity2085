@@ -6,8 +6,11 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() in [2, 3], "Expected handoff, capture path and optional comparison action")
-	var comparison := args[2] if args.size() == 3 else ""
+	assert(args.size() in [2, 3, 5], "Expected handoff, capture path, optional action and seed/HP pair")
+	var comparison := args[2] if args.size() >= 3 else ""
+	var sample_seed := int(args[3]) if args.size() == 5 else 0
+	var target_hp := int(args[4]) if args.size() == 5 else 50
+	assert(target_hp >= 8)
 	assert(comparison in ["", "Missile Salvo", "Grenade", "Rifle Burst"])
 	root.size = Vector2i(1920, 1080)
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
@@ -41,7 +44,7 @@ func run() -> void:
 	scene.enemy_units.clear()
 	for index in range(targets.size()):
 		var hostile := template.duplicate(true)
-		hostile.merge({"position": targets[index], "hp": 50, "max_hp": 50}, true)
+		hostile.merge({"position": targets[index], "hp": target_hp, "max_hp": target_hp}, true)
 		scene.enemy_units.append(hostile)
 	scene._spawn_all_tokens()
 	scene._update_player_visibility()
@@ -55,7 +58,7 @@ func run() -> void:
 	scene._camera.force_update_scroll()
 
 	if not comparison.is_empty():
-		await compare_opening(scene, actor, targets[0], comparison, args[1])
+		await compare_opening(scene, actor, targets[0], comparison, args[1], sample_seed, target_hp)
 		quit()
 		return
 
@@ -82,13 +85,14 @@ func run() -> void:
 	print("GROUPED_MISSILE_SALVO_PASS cells=", targets, " damage_per_salvo=[10, 9, 8, 0] stock=0")
 	quit()
 
-func compare_opening(scene, actor: Dictionary, target: Vector2i, attack: String, capture: String) -> void:
+func compare_opening(scene, actor: Dictionary, target: Vector2i, attack: String,
+		capture: String, sample_seed: int, target_hp: int) -> void:
 	# Give the same chassis access to a grenade only for this comparison.
 	if attack == "Grenade":
 		actor.available_actions.append(attack)
 	assert(attack in actor.available_actions and actor.ap == 2)
 	var initial_hp: int = actor.hp
-	seed(0)
+	seed(sample_seed)
 	if attack == "Rifle Burst":
 		scene._attack_enemy(0, attack)
 		assert(actor.ap == 1, scene.status_line)
@@ -101,17 +105,18 @@ func compare_opening(scene, actor: Dictionary, target: Vector2i, attack: String,
 	assert(actor.ap == 0, scene.status_line)
 	var damage: Array[int] = []
 	for hostile: Dictionary in scene.enemy_units:
-		damage.append(50 - int(hostile.hp))
+		damage.append(target_hp - int(hostile.hp))
 	match attack:
 		"Missile Salvo":
-			assert(damage == [10, 9, 8, 0] and actor.missiles_remaining == 1)
+			assert(damage == [mini(10, target_hp), mini(9, target_hp), 8, 0] and actor.missiles_remaining == 1)
 		"Grenade":
 			assert(damage == [8, 7, 6, 0] and actor.missiles_remaining == 2)
 		"Rifle Burst":
 			assert(damage.slice(1) == [0, 0, 0] and actor.missiles_remaining == 2)
-	await create_timer(.48).timeout
-	await RenderingServer.frame_post_draw
-	assert(root.get_texture().get_image().save_png(capture) == OK)
+	if capture != "-":
+		await create_timer(.48).timeout
+		await RenderingServer.frame_post_draw
+		assert(root.get_texture().get_image().save_png(capture) == OK)
 	var deadline := Time.get_ticks_msec() + 20000
 	while scene.turn_number < 2 and not scene.battle_ended and Time.get_ticks_msec() < deadline:
 		await process_frame
@@ -120,5 +125,6 @@ func compare_opening(scene, actor: Dictionary, target: Vector2i, attack: String,
 	for hostile: Dictionary in scene.enemy_units:
 		enemy_positions.append(hostile.position)
 	print("GROUPED_OPENING_PASS action=", attack, " damage=", damage,
+		" seed=", sample_seed, " kills=", damage.count(target_hp),
 		" hp_lost=", initial_hp - int(actor.hp), " turn=", scene.turn_number,
 		" enemy_positions=", enemy_positions)

@@ -3096,3 +3096,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-INNER-PENTHOUSE-RUG — DONE. Tapis restauré sous la table basse et le fauteuil.
 - [x] TACTICAL-GROUPED-MISSILE-SALVO — DONE. Rayon, dégâts et stock vérifiés sur deux cartes natives.
 - [x] TACTICAL-GROUPED-SUPPORT-COMPARISON — DONE pour le premier tour avec riposte. Six comparaisons natives.
+- [x] TACTICAL-GROUPED-SUPPORT-LOW-HP — DONE. Quatre graines sur Convoy Crossing, douze ouvertures avec riposte.
