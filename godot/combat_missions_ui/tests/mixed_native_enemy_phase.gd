@@ -19,7 +19,10 @@ func run() -> void:
 	var actors := ACTORS.duplicate()
 	if args.size() >= 4:
 		actors["psi"] = args[3]
-	var generated := args.size() >= 5
+	var solo_psi := args.size() >= 5 and args[4] == "--solo-psi"
+	var generated := args.size() >= 5 and not solo_psi
+	if solo_psi:
+		actors = {"psi": actors.psi}
 	var legacy_mutants := generated and args[4] == "mutant" and OS.has_environment("CYBERCITY_TEST_LEGACY_MUTANTS")
 	if generated and args[4] == "raider":
 		actors.erase("heavy")
@@ -31,7 +34,8 @@ func run() -> void:
 		mission.merge({"id": mission_id, "enemy_theme": args[4],
 			"risk_level": 7, "starting_enemy_count": 6}, true)
 	root.size = Vector2i(1920, 1080)
-	var map_id := args[6] if args.size() == 7 else "wasteland_outdoor_11_convoy_crossing"
+	var map_id := args[6] if args.size() == 7 else ("city_interior_server_room" if solo_psi
+		else "wasteland_outdoor_11_convoy_crossing")
 	var robot_names := {"robot_k9_breacher": "K-9 Breacher", "robot_titan_combat": "Titan Combat Robot"}
 	var robot_actions := {
 		"robot_k9_breacher": ["Move", "Defend", "Shock Burst", "Grenade", "Missile Salvo"],
@@ -129,6 +133,8 @@ func run() -> void:
 		var model: Node3D = board._actor_models[key].model
 		var id := str(model.get_meta("catalogue_model_key")).trim_prefix("individual/")
 		assert(not id.is_empty() and board._actor_scenes.get("individual/" + id) != null)
+		if solo_psi:
+			assert(id == actors.psi, "Expected the exact PSI model")
 		assert(not scene._unit_tokens[key].model_body_visible)
 		if legacy_mutants and roles[index] in ["sniper", "psi"]:
 			var expected: String = actors.psi if roles[index] == "psi" else "enemy_mutant_16_gasmask_scavenger"
@@ -136,8 +142,12 @@ func run() -> void:
 			print("NATIVE_LEGACY_MUTANT ", roles[index], " ", id)
 		if roles[index] == "commander":
 			assert(id == actors.commander, "Raider commander must load its faction model")
-	if not defender_id.is_empty():
+	if not defender_id.is_empty() and not solo_psi:
 		await verify_defend(scene, board, defender_id, output)
+	if solo_psi:
+		scene._camera.position = board.cell_to_world(origin).lerp(board.cell_to_world(enemies[0].position), .5)
+		scene._camera.zoom = Vector2.ONE * scene._close_zoom()
+		scene._camera.force_update_scroll()
 	if generated:
 		scene._camera.position = board.cell_to_world(origin).lerp(board.cell_to_world(enemies[1].position), 0.5)
 		scene._camera.zoom = Vector2.ONE * scene._close_zoom()
@@ -170,6 +180,8 @@ func run() -> void:
 						model.to_global(bounds.get_center())))
 					assert(origins.back().from.is_equal_approx(body_center))
 				observed[roles[index]] = expected
+				if solo_psi:
+					await create_timer(.11).timeout
 				if uses_default_map and generated and args[4] == "raider" and roles[index] in ["sniper", "commander"]:
 					await create_timer(0.10).timeout
 				await RenderingServer.frame_post_draw
