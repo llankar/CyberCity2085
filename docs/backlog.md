@@ -1511,3 +1511,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - DONE — Patiner le béton des glissières de Convoy Crossing en préservant leur géométrie.
 
 - DONE — Vérifier l’inclusion des quatre GLB récemment promus dans la sélection du prochain portable.
+
+- DONE — Assembler et vérifier le candidat portable intégrant Rook, Bastion, Sentinel, Convoy Crossing et les nouvelles icônes tactiques.
