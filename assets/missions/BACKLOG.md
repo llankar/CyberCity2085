@@ -14,3 +14,5 @@
 - [ ] Add optional per-mission tags if the mission selection system needs filtering beyond `city` and `wasteland`.
 
 - DONE — Texture du sol près des racks de Warehouse Floor 13, intégrée au catalogue 3D.
+
+- DONE — Libellés de commande Godot à taille normale quand le texte tient sur deux lignes.

@@ -43,7 +43,7 @@ func run() -> void:
 			assert(board._route_preview_geometry().cost==3, "route decoration retains true AP cost")
 			for cell: Vector2i in route: assert(board.world_to_cell(board.cell_to_world(cell))==cell)
 	var hud = load("res://scripts/visual_hud.gd").new()
-	hud.player_units.assign([{"ap": 1, "available_actions": ["Move", "Defend", "Missile Salvo"], "missiles_remaining": 2}])
+	hud.player_units.assign([{"ap": 1, "available_actions": ["Move", "Defend", "Missile Salvo", "Precision Shot", "Arc Discharge"], "missiles_remaining": 2}])
 	hud.action_costs = {"Defend": 0, "Missile Salvo": 2}
 	for viewport in [Vector2(1280,720),Vector2(1920,1080),Vector2(2560,1440)]:
 		hud.fit_viewport(viewport)
@@ -54,6 +54,10 @@ func run() -> void:
 		assert(ammo.visible and not badge.get_rect().intersects(ammo.get_rect()))
 		assert(hud._action_btns["Defend"].get_node("ActionCost").text == "0 AP")
 		assert(not hud._action_btns["Move"].get_node("ActionCost").visible)
+		var precision := hud._action_btns["Precision Shot"].get_node("Caption") as Label
+		assert(precision.get_theme_font_size("font_size") == 18, "two-line action names retain full size")
+		assert(precision.get_line_count() <= 2 and precision.get_visible_line_count() == precision.get_line_count(),
+			"the full action name fits in the command")
 		var fitted: String = hud._fit("LONG AGENT NAME AND EQUIPMENT",90,18)
 		assert(ThemeDB.fallback_font.get_string_size(fitted,HORIZONTAL_ALIGNMENT_LEFT,-1,18).x<=90, "ellipsis fits inside its panel")
 		var panel: Rect2 = hud._target_panel_rect(Vector2(hud.size.x-10,hud.size.y-10))
