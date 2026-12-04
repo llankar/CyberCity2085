@@ -76,6 +76,22 @@ def finish_waterfront_wreck_steel(model):
             metallicFactor=metal, roughnessFactor=roughness)
 
 
+def finish_irradiated_basin_water(model):
+    """Reduce green glare consistently on both sides of the pool mesh edges."""
+    for surface in ("Irradiated basin water", "Original avenue pavement"):
+        repair_embedded_floor(model, surface, grade_basin_contamination)
+    water, = [material for material in model.doc["materials"] if material["name"] == "Irradiated basin water"]
+    water["pbrMetallicRoughness"].update(roughnessFactor=.53, metallicFactor=.04)
+
+
+def grade_basin_contamination(image):
+    rgb = np.asarray(image.convert("RGB"), dtype=np.float32)
+    red, green, blue = rgb.transpose(2, 0, 1)
+    weight = np.clip((green - blue - 35) / 91, 0, 1) * np.clip((green - red + 12) / 43, 0, 1)
+    rgb *= 1 - weight[..., None] * np.array([.14, .21, .03], dtype=np.float32)
+    return Image.fromarray(np.rint(rgb).astype(np.uint8))
+
+
 def repair_embedded_floor(model, material_name, restore):
     doc = model.doc
     material, = [material for material in doc["materials"] if material["name"] == material_name]
@@ -501,6 +517,8 @@ def finish_surfaces(model, map_id):
                 baseColorTexture={"index": wear}, baseColorFactor=tint, roughnessFactor=.88)
     elif map_id == "city_exterior_corporate_plaza":
         finish_corporate_plaza(model, materials)
+    elif map_id == "wasteland_outdoor_05_irradiated_basin":
+        finish_irradiated_basin_water(model)
     else:
         raise ValueError(f"No surface finish for {map_id}")
 
