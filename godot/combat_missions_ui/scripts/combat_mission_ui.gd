@@ -1771,36 +1771,35 @@ func _blast_damage(base_damage: int, radius: int, center: Vector2i, target: Vect
 	var distance := absi(offset.x) + absi(offset.y)
 	return maxi(1, base_damage - distance) if distance <= radius else 0
 
+func _blast_block_reason(active: Dictionary, action: String, center_cell: Vector2i, distance: int, compact := false) -> String:
+	if not _player_visible_cells.has(center_cell):
+		return "FOG OF WAR" if compact else "Target area is hidden by fog of war."
+	if action == "Missile Salvo" and int(active.get("missiles_remaining", 1)) <= 0:
+		return "NO MISSILES" if compact else "No missiles remaining."
+	if action == "VTOL Heavy Strike" and (not heavy_strike_available or heavy_strike_used):
+		return "STRIKE EXPENDED" if compact else "Nighthawk heavy strike already expended."
+	var reach := _action_range(action)
+	if distance > reach:
+		return "OUT OF RANGE %d/%d" % [distance, reach] if compact else \
+			"Target out of range (distance %d / range %d tiles)." % [distance, reach]
+	var cost := _action_ap_cost(action)
+	if int(active.get("ap", 0)) < cost:
+		return "NEEDS %d AP" % cost if compact else "Not enough AP (%s costs %d AP)." % [action, cost]
+	return ""
+
 func _apply_missile_salvo(center_cell: Vector2i) -> void:
 	var active := _current_active_player()
 	if active.is_empty(): return
-	if not _player_visible_cells.has(center_cell):
-		status_line = "Target area is hidden by fog of war."
-		_sync_display()
-		return
-	var ap := int(active.get("ap", 0))
 	var action := selected_action if _action_type(selected_action)=="FIRE_AOE" else "Missile Salvo"
-	var limited_salvo := action == "Missile Salvo" and active.has("missiles_remaining")
-	if limited_salvo and int(active.missiles_remaining) <= 0:
-		status_line = "No missiles remaining."
-		_sync_display()
-		return
-	if action == "VTOL Heavy Strike" and (not heavy_strike_available or heavy_strike_used):
-		status_line = "Nighthawk heavy strike already expended."
-		_sync_display()
-		return
 	var origin := _cell_position(active)
 	var distance := absi(origin.x-center_cell.x)+absi(origin.y-center_cell.y)
-	var reach := _action_range(action)
-	if distance>reach:
-		status_line="Target out of range (distance %d / range %d tiles)."%[distance,reach]
+	var blocked := _blast_block_reason(active, action, center_cell, distance)
+	if not blocked.is_empty():
+		status_line = blocked
 		_sync_display()
 		return
+	var limited_salvo := action == "Missile Salvo" and active.has("missiles_remaining")
 	var ap_cost: int = _action_ap_cost(action)
-	if ap < ap_cost:
-		status_line = "Not enough AP (%s costs %d AP)." % [action,ap_cost]
-		_sync_display()
-		return
 	_spend_player_ap(active, ap_cost)
 	if limited_salvo:
 		active.missiles_remaining = int(active.missiles_remaining) - 1
@@ -3911,34 +3910,31 @@ func _visual_cell_hovered(cell: Vector2i) -> void:
 	if active.is_empty(): return
 	var action_type := _action_type(selected_action)
 	if action_type == "FIRE_AOE":
-		if selected_action == "VTOL Heavy Strike" and (not heavy_strike_available or heavy_strike_used):
-			_battlefield.show_blast_preview(Vector2i(-1, -1), 0)
-			return
 		var offset := cell - _cell_position(active)
-		var in_range := absi(offset.x) + absi(offset.y) <= _action_range(selected_action)
+		var visible_targets: Array[Vector2i] = []
+		var blocked := _blast_block_reason(active, selected_action, cell, absi(offset.x) + absi(offset.y), true)
+		if not blocked.is_empty():
+			_battlefield.show_blast_preview(cell, -1, visible_targets, blocked)
+			return
 		var cost := _action_ap_cost(selected_action)
-		if in_range and _player_visible_cells.has(cell) and int(active.get("ap", 0)) >= cost:
-			var visible_targets: Array[Vector2i] = []
-			var radius := int(_ACTION_DEFS[selected_action].get("aoe_radius", 2))
-			var base_damage := _action_damage(selected_action)
-			var visible_hp_loss := 0
-			var visible_lethal_hits := 0
-			for enemy in _visible_enemy_units_for_hud():
-				if int(enemy.hp) <= 0:
-					continue
-				var target := _cell_position(enemy)
-				var damage := _blast_damage(base_damage, radius, cell, target)
-				if damage > 0:
-					visible_targets.append(target)
-					var hp := int(enemy.hp)
-					visible_hp_loss += mini(damage, hp)
-					visible_lethal_hits += int(damage >= hp)
-			var label := "%d AP  /  %d VISIBLE  /  −%d HP" % [cost, visible_targets.size(), visible_hp_loss]
-			if visible_lethal_hits > 0:
-				label += "  /  KOs: %d" % visible_lethal_hits
-			_battlefield.show_blast_preview(cell, radius, visible_targets, label)
-		else:
-			_battlefield.show_blast_preview(Vector2i(-1, -1), 0)
+		var radius := int(_ACTION_DEFS[selected_action].get("aoe_radius", 2))
+		var base_damage := _action_damage(selected_action)
+		var visible_hp_loss := 0
+		var visible_lethal_hits := 0
+		for enemy in _visible_enemy_units_for_hud():
+			if int(enemy.hp) <= 0:
+				continue
+			var target := _cell_position(enemy)
+			var damage := _blast_damage(base_damage, radius, cell, target)
+			if damage > 0:
+				visible_targets.append(target)
+				var hp := int(enemy.hp)
+				visible_hp_loss += mini(damage, hp)
+				visible_lethal_hits += int(damage >= hp)
+		var label := "%d AP  /  %d VISIBLE  /  −%d HP" % [cost, visible_targets.size(), visible_hp_loss]
+		if visible_lethal_hits > 0:
+			label += "  /  KOs: %d" % visible_lethal_hits
+		_battlefield.show_blast_preview(cell, radius, visible_targets, label)
 		return
 	if action_type != "MOVE": return
 	var route: Array[Vector2i] = _battlefield.find_path(_cell_position(active), cell, _player_known_occupied_cells())

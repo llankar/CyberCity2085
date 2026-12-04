@@ -216,6 +216,7 @@ func show_blast_preview(center: Vector2i, radius: int, visible_targets: Array[Ve
 	_clear_blast_preview()
 	blast_preview_center = center
 	blast_preview_label = label
+	# A negative radius displays a rejection reason without highlighting any cells.
 	for dx in range(-radius, radius + 1):
 		var span := radius - absi(dx)
 		for dy in range(-span, span + 1):

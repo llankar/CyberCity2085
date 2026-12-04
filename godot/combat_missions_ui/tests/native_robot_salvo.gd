@@ -140,6 +140,17 @@ func run() -> void:
 	if final or mixed_lethal:
 		preview += "  /  KOs: %d" % (3 if final else 1)
 	assert(board.blast_preview_label == preview)
+	scene.player_units[0].ap = 0
+	scene._sync_display()
+	scene._visual_cell_hovered(target)
+	assert(board.blast_preview_cells.is_empty() and board.blast_visible_targets.is_empty())
+	assert(board.blast_preview_label == "NEEDS 2 AP")
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(output.path_join("salvo-blocked.png")) == OK)
+	scene.player_units[0].ap = ap_before
+	scene._sync_display()
+	scene._visual_cell_hovered(target)
+	assert(board.blast_preview_label == preview)
 	await RenderingServer.frame_post_draw
 	assert(root.get_texture().get_image().save_png(output.path_join("salvo-preview.png")) == OK)
 	scene._visual_cell_hovered(Vector2i(-1, -1))

@@ -978,6 +978,8 @@ func run() -> void:
 	mission.selected_action = "Missile Salvo"
 	mission._visual_cell_hovered(Vector2i(16, 0))
 	assert(board.blast_preview_cells.is_empty(), "a hidden center has no blast preview")
+	assert(board.blast_visible_targets.is_empty(), "A rejection must never disclose enemy positions")
+	assert(board.blast_preview_label == "FOG OF WAR")
 	mission._apply_missile_salvo(Vector2i(16, 0))
 	assert(mission.player_units[0].ap == 5 and mission.enemy_units[1].hp == 30)
 	assert("hidden by fog" in mission.status_line)
