@@ -4,12 +4,19 @@ var policy := "objective"
 var moves := 0
 var attacks := 0
 var interactions := 0
+var overwatches := 0
+var visible_contact_turns := 0
 var _turn := -1
 var _blocked := {}
 
 func act(scene) -> bool:
 	if _turn!=scene.turn_number:
 		_turn=scene.turn_number;_blocked.clear()
+		if policy == "containment_guard":
+			for index in scene.enemy_units.size():
+				if scene.enemy_units[index].hp > 0 and scene._is_enemy_visible_to_player(index):
+					visible_contact_turns += 1
+					break
 	var active: int = scene.active_player_index
 	if active < 0 or active >= scene.player_units.size(): return false
 	var unit: Dictionary = scene.player_units[active]
@@ -43,6 +50,7 @@ func act(scene) -> bool:
 			for i in range(scene.enemy_units.size()):
 				var enemy: Dictionary = scene.enemy_units[i]
 				if int(enemy.hp) <= 0: continue
+				if policy == "containment_guard" and not scene._is_enemy_visible_to_player(i): continue
 				var cell: Vector2i = scene._cell_position(enemy)
 				if distance(origin,cell) > scene._action_range(action) or not scene._battlefield.has_los(origin,cell,[]): continue
 				var value := float(scene._action_damage(action))/float(maxi(1,cost))
@@ -58,6 +66,31 @@ func act(scene) -> bool:
 				return true
 			_blocked[active]=true
 			return false
+	if policy == "containment_guard":
+		var marker: Vector2i = scene.objective.cell
+		var half_width: int = scene.objective.get("breach_half_width_cells", 3)
+		if abs(origin.x - marker.x) > 2 or abs(origin.y - marker.y) > half_width:
+			var approach := origin
+			var shortest := 100000
+			for row in range(-half_width, half_width + 1):
+				for column in range(-2, 3):
+					var cell := marker + Vector2i(column, row)
+					if scene._is_cell_occupied(cell, active, -1):
+						continue
+					var path: Array[Vector2i] = scene._battlefield.find_path(origin, cell)
+					if not path.is_empty() and path.size() < shortest:
+						approach = cell
+						shortest = path.size()
+			if approach != origin and _move_toward(scene, active, origin, [approach], shortest):
+				return true
+		if "Overwatch" in unit.available_actions and active not in scene.overwatch_indices:
+			var before_ap: int = unit.ap
+			scene._on_action_pressed("Overwatch")
+			if int(unit.ap) < before_ap:
+				overwatches += 1
+				return true
+		_blocked[active] = true
+		return true
 	# Find a legal, unoccupied destination along the shortest reachable route.
 	var targets: Array[Vector2i] = []
 	if priority_target >= 0:
