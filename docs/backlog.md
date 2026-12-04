@@ -1517,3 +1517,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - DONE — Récupérer l’espace des GLB dupliqués entre les deux portables récents et vérifier les empreintes des deux versions.
 
 - DONE — Rapprocher les preuves de capture du catalogue complet avec les empreintes du portable actuel.
+
+- DONE — Rejouer le tir au Magnum, le katana et les soins de Rook avec le Godot et le GLB du portable actuel.
