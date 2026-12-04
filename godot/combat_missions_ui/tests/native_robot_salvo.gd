@@ -136,7 +136,10 @@ func run() -> void:
 		preview_loss += mini(unit.hp, scene._action_damage("Missile Salvo") - absi(offset.x) - absi(offset.y))
 	scene._visual_cell_hovered(target)
 	assert(board.blast_visible_targets.size() == enemies.size())
-	assert(board.blast_preview_label == "%d AP  /  3 VISIBLE  /  −%d HP" % [scene._action_ap_cost("Missile Salvo"), preview_loss])
+	var preview := "%d AP  /  3 VISIBLE  /  −%d HP" % [scene._action_ap_cost("Missile Salvo"), preview_loss]
+	if final or mixed_lethal:
+		preview += "  /  KOs: %d" % (3 if final else 1)
+	assert(board.blast_preview_label == preview)
 	await RenderingServer.frame_post_draw
 	assert(root.get_texture().get_image().save_png(output.path_join("salvo-preview.png")) == OK)
 	scene._visual_cell_hovered(Vector2i(-1, -1))
@@ -247,6 +250,7 @@ func run() -> void:
 		var label: Label = token._feedback_label
 		assert(token.displayed_hp() == enemies[i].hp and token._death == lethal)
 		assert(is_instance_valid(label) and label.is_visible_in_tree())
+		assert(label.text == "-%d" % (hp_before[i] - enemies[i].hp))
 		var rect := label.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, label.get_combined_minimum_size())
 		assert(not bounds.any(func(other: Rect2): return other.intersects(rect)))
 		bounds.append(rect)

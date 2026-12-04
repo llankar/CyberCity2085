@@ -153,6 +153,9 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 			await process_frame
 		assert(is_instance_valid(recipient._feedback_label))
 		assert(recipient.displayed_hp() == enemy.hp)
+		assert(recipient._feedback_label.text == ("-%d" % (initial_hp - enemy.hp) if expect_hit else "MISS"))
+		if shield_final:
+			assert(scene.combat_log.any(func(line: String): return line.ends_with("3 dmg.")))
 		if not reduced:
 			assert(absf(animation.current_animation_position - 0.60) < 0.10,
 				"Shield Bash contact played at %s %.3f (speed %.2f)" % [

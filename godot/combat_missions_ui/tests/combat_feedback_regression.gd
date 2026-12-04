@@ -122,6 +122,14 @@ func run() -> void:
 	assert(impacts == ["hit_metal", "hit_organic"], str(impacts))
 	enemy_token.unit_data = saved_target
 	signals.audio_event.disconnect(record_impact)
+	scene.handoff["accessibility"] = {"reduced_motion": true}
+	scene.player_units[0].hp = 1
+	scene.player_units[0].defense = 0
+	seed(1)
+	scene._enemy_attack(0, 0, "sniper")
+	await process_frame
+	assert(scene.player_units[0].hp == 0)
+	assert(scene._unit_tokens.p0._feedback_label.text == "-1")
 	var vehicles := {"agent_vehicle":{"name":"arrival VTOL"},"enemy_vehicle":{"name":"enemy vehicle"}}
 	for path in ["city_interior_blacksite_lab.png", "cybercity_inner_02_safehouse.png", "wasteland_inner_01_bunker.png", "city_maintenance_tunnel.png"]:
 		scene.handoff = {"map":{"path":"assets/maps/"+path}}

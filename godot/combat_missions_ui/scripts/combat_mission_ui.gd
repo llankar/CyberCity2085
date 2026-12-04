@@ -2100,7 +2100,7 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 		CombatSignals.unit_died.emit(target_index, true)
 		_log_last_stand(attacker)
 
-	var line := "%s: %s → %d dmg." % [attacker_name, action_name, damage]
+	var line := "%s: %s → %d dmg." % [attacker_name, action_name, hp_before - int(target.hp)]
 	_log_event(line)
 	status_line = line
 	if int(target.get("hp", 0)) <= 0:
@@ -2128,14 +2128,15 @@ func _present_player_attack_result(key: String, damage: int, hit: bool, lethal: 
 	var token = _unit_tokens.get(key)
 	var impact_audio := _impact_audio_event(token.unit_data) if hit and is_instance_valid(token) else ""
 	var deferred := delay > 0.0 and (not lethal or lethal_hp_before > 0) and is_inside_tree() and is_instance_valid(token)
-	var pending_damage := (lethal_hp_before if lethal else damage) if deferred and hit else 0
+	var hp_loss := lethal_hp_before if lethal and lethal_hp_before > 0 else damage
+	var pending_damage := hp_loss if deferred and hit else 0
 	if pending_damage > 0 and is_instance_valid(token):
 		token.pending_impact_damage += pending_damage
 	var present := func():
 		if is_instance_valid(token):
 			token.pending_impact_damage -= pending_damage
 			if delay <= 0.0 or not token._death:
-				_play_unit_hit(key, token, damage, hit)
+				_play_unit_hit(key, token, hp_loss, hit)
 				if not impact_audio.is_empty():
 					CombatSignals.audio_event.emit(impact_audio)
 				if lethal:
@@ -2899,7 +2900,7 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 				if explosive_impact and source_visible:
 					CombatSignals.audio_event.emit("explosion_small")
 				if is_instance_valid(recipient):
-					_play_unit_hit(pkey, recipient, amount, hit)
+					_play_unit_hit(pkey, recipient, mini(amount, target_hp_before), hit)
 					if psi_stress > 0 and not lethal:
 						_show_support_feedback(target_index, "+%d STRESS" % psi_stress, Color(0.85, 0.65, 1.0))
 					if lethal:
@@ -2963,6 +2964,7 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 		damage *= 2
 		_log_event("Precision critical hit.")
 	_apply_hp_damage(target, damage)
+	var hp_loss := target_hp_before - int(target.hp)
 	if suppress and int(target.hp) > 0:
 		var statuses: Array = target.get("status_effects", [])
 		if "suppressed" not in statuses:
@@ -2980,12 +2982,12 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 		target["stress"] = mini(100, before + 22)
 		psi_stress = int(target.stress) - before
 		_log_event("%s PSI-blasts %s: -%d HP +%d stress." % [
-				str(enemy.get("name","?")), str(target.get("name","?")), damage, psi_stress])
+				str(enemy.get("name","?")), str(target.get("name","?")), hp_loss, psi_stress])
 	else:
 		target["stress"] = mini(100, int(target.get("stress", 0)) + 5)
 		var attack_message := "%s bites %s for %d." if melee else "%s hits %s for %d."
 		_log_event(attack_message % [
-				str(enemy.get("name","?")), str(target.get("name","?")), damage])
+				str(enemy.get("name","?")), str(target.get("name","?")), hp_loss])
 	player_units[target_index] = target
 
 	var lethal := int(target.get("hp", 0)) <= 0
