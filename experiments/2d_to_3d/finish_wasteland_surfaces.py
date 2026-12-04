@@ -70,6 +70,39 @@ def finish_convoy_barriers(model, materials):
             uv = points[:, (0, 2)] * 0.8
             part["attributes"]["TEXCOORD_0"] = model.add_floats(uv.ravel(), len(uv), "VEC2")
             part["material"] = aggregate_index
+    weather_convoy_barriers(model)
+
+
+def weather_convoy_barriers(model):
+    """Keep the original concrete grain under broad roadside dust stains."""
+    doc = model.doc
+    aggregate_index, aggregate = next(
+        (index, material) for index, material in enumerate(doc["materials"])
+        if material["name"] == "Exposed concrete aggregate"
+    )
+    color = aggregate["pbrMetallicRoughness"]["baseColorTexture"]["index"]
+    image = doc["images"][doc["textures"][color]["source"]]
+    view = doc["bufferViews"][image["bufferView"]]
+    start = view.get("byteOffset", 0)
+    with Image.open(BytesIO(model.bin[start:start + view["byteLength"]])) as source:
+        concrete = np.asarray(source.convert("RGB").resize((256, 256)), dtype=np.float32)
+    random = Random(541)
+    stains = Image.frombytes("L", (8, 8), random.randbytes(64)).resize(
+        (256, 256), Image.Resampling.BICUBIC)
+    shade = .47 + .40 * np.asarray(stains, dtype=np.float32) / 255
+    dusty = Image.fromarray(np.rint(concrete * shade[..., None]).astype(np.uint8))
+    texture = embed_surface_image(model, "Convoy dusty roadside concrete", dusty)
+    material = deepcopy(aggregate)
+    material["name"] = "Convoy dusty roadside concrete"
+    material["pbrMetallicRoughness"]["baseColorTexture"] = {"index": texture}
+    material_index = len(doc["materials"])
+    doc["materials"].append(material)
+    for node in doc["nodes"]:
+        if not node["name"].startswith("Convoy chipped roadside barrier"):
+            continue
+        for part in doc["meshes"][node["mesh"]]["primitives"]:
+            if part["material"] == aggregate_index:
+                part["material"] = material_index
 
 
 def finish_burned_market(model, materials):

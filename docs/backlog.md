@@ -1507,3 +1507,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - DONE — Renforcer le contraste de Bastion et Sentinel face à leurs châssis ennemis sur Convoy Crossing.
 
 - DONE — Rendre reproductibles les deux livrées de recrues et valider leurs animations et actions après promotion.
+
+- DONE — Patiner le béton des glissières de Convoy Crossing en préservant leur géométrie.
