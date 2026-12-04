@@ -96,6 +96,19 @@ def test_staging_uses_only_the_approved_source_and_compact_pair(tmp_path):
     assert select_map_exports(assets, tmp_path, approvals) == assets
 
 
+def test_staging_selects_the_waterfront_skiff_water_revision():
+    from portable_catalogue import LAB, select_map_exports
+
+    name = "wasteland_city_12_cratered_waterfront"
+    source = catalogue_environment(name)
+    if not source.is_file():
+        pytest.skip("Build the experimental catalogue on E: first")
+    key = f"maps_3d/{name}.glb"
+    approvals = json.loads(Path(__file__).with_name("optimized_map_exports.json").read_text())
+    root = LAB / "current-catalogue"
+    assert select_map_exports({key: source}, root, approvals)[key] == root / key
+
+
 def test_windows_payload_audit_rejects_same_size_asset_corruption(tmp_path, monkeypatch):
     import verify_windows_3d_payload as audit
 

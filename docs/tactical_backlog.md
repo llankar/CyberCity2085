@@ -3176,3 +3176,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Patine des coques et cadres de Cratered Waterfront comparée en Godot natif, export promu.
 
 - DONE — Silhouettes plates des skiffs retirées de l’eau de Cratered Waterfront, comparatif au même cadrage.
+
+- DONE — Le sélecteur du portable retient la révision Cratered Waterfront avec l’eau corrigée ; inventaire complet contrôlé au SHA-256.
