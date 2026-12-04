@@ -203,6 +203,7 @@ _ROLE_TACTICAL_APPEARANCES = {
         "agent_diverse_05_psi_doctor", "agent_diverse_08_holo_hacker",
         "agent_diverse_12_violet_fixer", "agent_diverse_24_hooded_psion",
     ),
+    "medic": ("agent_diverse_06_street_medic", "agent_diverse_15_chrome_medic", "agent_diverse_20_cyber_doc"),
     "robot": ("robot_recruit_assault", "robot_recruit_sentinel", "robot_combat"),
 }
 

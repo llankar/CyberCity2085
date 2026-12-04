@@ -74,6 +74,17 @@ def test_robot_recruits_use_distinct_chassis_alongside_wraith():
         }
 
 
+def test_deployed_medics_use_distinct_medical_models():
+    agents = [Character(name, role="medic") for name in ("Echo", "Iris", "Mara")]
+    squad = _squad_payload(agents, {})
+    assert {unit["visual_asset"] for unit in squad} == {
+        "agent_diverse_06_street_medic",
+        "agent_diverse_15_chrome_medic",
+        "agent_diverse_20_cyber_doc",
+    }
+    assert all("First Aid" in unit["available_actions"] for unit in squad)
+
+
 def test_k9_campaign_model_survives_purchase_and_rename():
     assets = {asset.id: asset for asset in asset_catalog()}
     breacher = assets["cat_robot_k9"]
