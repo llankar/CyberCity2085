@@ -1,4 +1,4 @@
-# Combat Visual 2.1
+﻿# Combat Visual 2.1
 
 ## Presentation changes
 
@@ -17,7 +17,7 @@ Local light pools sample bright saturated areas of the actual map, with cached r
 Captured using Godot 4.6.3 OpenGL Compatibility, Mesa llvmpipe, at 1280×720, 1920×1080 and 2560×1440 across urban, industrial, interior and wasteland maps. Full captures can be reproduced with:
 
 ```
-DISPLAY=:103 godot --path godot/combat_missions_ui --rendering-method gl_compatibility --audio-driver Dummy --script tests/capture_combat_21.gd
+DISPLAY=:103 godot --path godot/combat_missions_ui --rendering-method gl_compatibility --audio-driver Dummy --script tests/capture_combat_21.gd -- --legacy-2d
 ```
 
 - [Urban, opening framing, 720p](images/combat-21/urban-720.png)

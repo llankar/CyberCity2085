@@ -50,7 +50,7 @@ Reproduce the main capture set (30 PNGs):
 ```sh
 DISPLAY=:103 godot --path godot/combat_missions_ui \
   --rendering-method gl_compatibility --audio-driver Dummy \
-  --script tests/capture_combat_21.gd -- \
+  --script tests/capture_combat_21.gd -- --legacy-2d \
   --polish --effects-showcase --output /absolute/output/path
 ```
 

@@ -3036,3 +3036,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Distinguer visuellement l’impact de Silent Kill de celui du katana de Rook.
 
 - DONE — Orienter l’éclair de bouche du tir de précision sur la trajectoire de Longshot.
+
+- [x] 3D-CAPTURE-MODE — Require an explicit legacy mode for 2.5D captures and reject missing native maps in catalogue captures.

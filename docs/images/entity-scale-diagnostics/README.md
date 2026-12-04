@@ -31,8 +31,8 @@ Les quatre cas ont passé les contrôles techniques de la fixture (rendu, projec
 Depuis la racine, utiliser la fixture existante, avec `DISPLAY` configuré :
 
 ```sh
-DISPLAY=:107 godot --audio-driver Dummy --path godot/combat_missions_ui --script tests/capture_combat_21.gd -- --all-maps --map city_exterior_downtown_intersection --art-review --entities --scale-comparison --output work/entity-scale/city-current
-DISPLAY=:107 godot --audio-driver Dummy --path godot/combat_missions_ui --script tests/capture_combat_21.gd -- --all-maps --map city_exterior_downtown_intersection --art-review --entities --scale-comparison --human-ratio .015 --output work/entity-scale/city-candidate
+DISPLAY=:107 godot --audio-driver Dummy --path godot/combat_missions_ui --script tests/capture_combat_21.gd -- --legacy-2d --all-maps --map city_exterior_downtown_intersection --art-review --entities --scale-comparison --output work/entity-scale/city-current
+DISPLAY=:107 godot --audio-driver Dummy --path godot/combat_missions_ui --script tests/capture_combat_21.gd -- --legacy-2d --all-maps --map city_exterior_downtown_intersection --art-review --entities --scale-comparison --human-ratio .015 --output work/entity-scale/city-candidate
 ```
 
 Répéter avec `--map cybercity_street_01_downtown_intersection` dans des dossiers distincts. Les chemins absolus d’output sont conseillés pour la reproductibilité indépendante du répertoire de travail Godot.

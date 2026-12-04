@@ -42,6 +42,13 @@ func run() -> void:
 		elif args[i]=="--asset-root":asset_root=args[i+1]
 		elif args[i]=="--tracked-move":tracked_move_actor=args[i+1]
 		elif args[i]=="--handoff":source_handoff=args[i+1]
+	var legacy_capture := "--legacy-2d" in args
+	var native_capture := not source_handoff.is_empty() or not portable_root.is_empty()
+	if legacy_capture == native_capture:
+		push_error("Choose native 3D with --handoff or --portable-root, or explicitly select --legacy-2d.")
+		quit(1)
+		return
+	print("Capture mode: " + ("native 3D required" if native_capture else "legacy 2.5D reference"))
 	DirAccess.make_dir_recursive_absolute(output)
 	var authentic_payload: Dictionary = {}
 	if not source_handoff.is_empty():
@@ -168,8 +175,8 @@ func run() -> void:
 		scene=load("res://scenes/combat_mission_ui.tscn").instantiate()
 		scene.handoff_path=output.path_join("handoff.json")
 		root.add_child(scene)
-		if (not portable_maps.is_empty() or not authentic_payload.is_empty()) and not scene._battlefield.has_environment_model():
-			push_error("Portable capture fell back from native 3D: " + name)
+		if native_capture and not scene._battlefield.has_environment_model():
+			push_error("Capture fell back from native 3D: " + name)
 			quit(1)
 			return
 		# Other runtime tests toggle persistent preferences. Capture fixtures must
@@ -187,7 +194,7 @@ func run() -> void:
 			scene.enemy_units[2]["enemy_theme"]="corp_37_power_armor"
 			scene._spawn_all_tokens()
 		if polish or art_review: stage_polish_scene()
-		if not portable_maps.is_empty() or not authentic_payload.is_empty():
+		if native_capture:
 			await process_frame
 			await RenderingServer.frame_post_draw
 			if not verify_native_combatants():

@@ -72,7 +72,7 @@ Five-map, three-resolution capture set (repeat with `--flat-environment` for the
 ```sh
 DISPLAY=:103 godot --path godot/combat_missions_ui \
   --rendering-method gl_compatibility --audio-driver Dummy \
-  --script tests/capture_combat_21.gd -- \
+  --script tests/capture_combat_21.gd -- --legacy-2d \
   --environment-depth --polish --depth-catalogue --output /absolute/output/path
 ```
 
