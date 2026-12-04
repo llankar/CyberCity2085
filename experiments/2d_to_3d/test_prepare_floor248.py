@@ -259,3 +259,22 @@ def test_inner_server_room_repairs_rack_bays_without_changing_cable_trunks():
             assert repaired.getpixel((x, y))[0] >= 67
     bounds = (653, 149, 708, 427)
     assert repaired.crop(bounds).tobytes() == floor.crop(bounds).tobytes()
+
+
+def test_factory_equipment_paving_retains_adjacent_safety_markings():
+    from PIL import ImageDraw
+    from prepare_floor248 import restore_factory_equipment_paving
+
+    floor = Image.new("RGB", (980, 552), (70, 75, 80))
+    draw = ImageDraw.Draw(floor)
+    centers = ((378, 85), (598, 85), (376, 405), (607, 405))
+    for x, y in centers:
+        draw.rectangle((x - 5, y - 5, x + 5, y + 5), fill=(120, 84, 40))
+    draw.rectangle((352, 51, 357, 435), fill=(188, 130, 25))
+
+    repaired = restore_factory_equipment_paving(floor)
+
+    for x, y in centers:
+        assert repaired.getpixel((x, y))[0] <= 73
+    bounds = (352, 51, 358, 436)
+    assert repaired.crop(bounds).tobytes() == floor.crop(bounds).tobytes()

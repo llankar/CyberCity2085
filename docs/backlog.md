@@ -1555,3 +1555,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - DONE — Server Room : carrelage restauré au centre des empreintes des baies occultables et de la console. TODO — inspecter la variante intérieure 05.
 
 - DONE — Variante Server Room 05 : sol des baies retouché selon son agencement et comparé dans Godot.
+
+- DONE — Factory Floor : tôle restaurée sous deux rayonnages et deux consoles, sans dupliquer les marquages.

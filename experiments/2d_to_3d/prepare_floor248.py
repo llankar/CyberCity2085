@@ -247,6 +247,21 @@ def restore_inner_server_room_paving(floor):
     return restore_donor_pavement(floor, floor, survey, donors, opacity=.96)
 
 
+def restore_factory_equipment_paving(floor):
+    """Continue the floor plates beneath Factory Floor's racks and consoles."""
+    repairs = {
+        "north_left_shelf": ((360, 51, 403, 124), (413, 74, 441, 118)),
+        "north_right_shelf": ((573, 51, 623, 124), (649, 104, 681, 123)),
+        "west_console": ((358, 376, 398, 435), (200, 307, 232, 352)),
+        "east_console": ((590, 376, 626, 434), (637, 382, 672, 428)),
+    }
+    survey = {"canvas_size": (980, 552), "walls": [
+        {"id": name, "rect": bounds} for name, (bounds, _) in repairs.items()
+    ]}
+    return restore_donor_pavement(floor, floor, survey,
+        {name: sample for name, (_, sample) in repairs.items()}, opacity=.96)
+
+
 def restore_bunker_sandbag_floor(floor):
     """Put steel floor detail under the bunker sandbag cutaways."""
     survey = {"canvas_size": (980, 552), "walls": [
@@ -678,6 +693,8 @@ def main():
         result = restore_server_room_paving(result)
     if args.map == "cybercity_inner_05_server_room":
         result = restore_inner_server_room_paving(result)
+    if args.map == "city_industrial_factory_floor":
+        result = restore_factory_equipment_paving(result)
     result.save(out/'floor.png')
     Image.fromarray(mask).save(out/'replacement_mask.png')
     assert source.read_bytes()==raw
