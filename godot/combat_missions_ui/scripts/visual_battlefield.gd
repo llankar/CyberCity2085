@@ -261,6 +261,7 @@ var _environment_uvs := PackedVector2Array()
 var environment_quarter_turns := 0
 var _actor_models: Dictionary = {}
 var _actor_root := ""
+var _reported_sprite_fallbacks: Dictionary = {}
 var _actor_scenes: Dictionary = {}
 var _occluders: Array[Dictionary] = []
 var _cutaway_camera := Vector3.INF
@@ -616,6 +617,10 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 				kind = ""
 			var model := _instantiate_actor_model(kind, visual_key)
 			if model == null:
+				if not _reported_sprite_fallbacks.has(visual_key):
+					_reported_sprite_fallbacks[visual_key] = true
+					push_warning("Native battlefield uses a sprite for %s | model: %s | catalogue: %s" % [
+						token.unit_data.get("name", key), visual_key, _actor_root])
 				continue
 			model.set_meta("combat_token", token)
 			token.model_body_visible = false

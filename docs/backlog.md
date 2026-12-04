@@ -1497,3 +1497,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - DONE — Identifier la configuration Ctrl+5 et capturer le déploiement natif de Grid 7 en Full HD avec contrôle des six modèles alliés.
 
 - DONE — Vérifier Grid 7 via la boîte de commandes du processus Godot persistant.
+
+- DONE — Signaler les unités affichées en sprite dans une carte chargée en 3D native.
