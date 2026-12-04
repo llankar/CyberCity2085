@@ -84,6 +84,25 @@ def finish_waterfront_skiff_water(model):
     replace_floor_image(model, image, restored)
 
 
+def finish_waterfront_enamel(model):
+    """Break up the quay's flat blue paint with runoff and exposed oxide."""
+    paint, = [material["pbrMetallicRoughness"] for material in model.doc["materials"]
+              if material["name"] == "Faded blue enamel"]
+    rng = Random(765)
+    size = 256
+    runoff = Image.frombytes("L", (48, 6), rng.randbytes(48 * 6)).resize(
+        (size, size), Image.Resampling.BICUBIC)
+    field = np.asarray(runoff, dtype=np.float32) / 255
+    grain = np.frombuffer(rng.randbytes(size * size), dtype=np.uint8).reshape(size, size) / 255
+    shade = .66 + .33 * field + .10 * grain
+    oxide = np.clip((field - .74) * 3 + (grain - .75) * .3, 0, .66)[..., None]
+    color = np.array([63, 117, 137]) * shade[..., None]
+    color += oxide * (np.array([105, 68, 46]) - color)
+    image = Image.fromarray(np.rint(color).astype(np.uint8))
+    paint.update(baseColorFactor=[1, 1, 1, 1], roughnessFactor=.87, metallicFactor=.36,
+                 baseColorTexture={"index": embed_surface_image(model, "Waterfront enamel runoff", image)})
+
+
 def finish_convoy_barriers(model, materials):
     """Derive a shallow concrete normal from the existing aggregate artwork."""
     aggregate = materials["Exposed concrete aggregate"]
@@ -445,6 +464,7 @@ def finish_surfaces(model, map_id):
                 if surface["material"] == original:
                     surface["material"] = fractured
         finish_waterfront_wreck_steel(model)
+        finish_waterfront_enamel(model)
     elif map_id == "wasteland_city_11_ruined_transit_plaza":
         wear = add_surface_wear(model, "Transit plaza chipped paint", 411, 118, 101, 34)
         for name, tint in (
@@ -468,9 +488,14 @@ if __name__ == "__main__":
     parser.add_argument("--wreck-paving-survey", type=Path)
     parser.add_argument("--wreck-steel-only", action="store_true")
     parser.add_argument("--skiff-water-only", action="store_true")
+    parser.add_argument("--waterfront-enamel-only", action="store_true")
     args = parser.parse_args()
     model = Glb(args.source)
-    if args.skiff_water_only:
+    if args.waterfront_enamel_only:
+        if args.source.stem != "wasteland_city_12_cratered_waterfront":
+            parser.error("--waterfront-enamel-only is specific to Cratered Waterfront")
+        finish_waterfront_enamel(model)
+    elif args.skiff_water_only:
         if args.source.stem != "wasteland_city_12_cratered_waterfront":
             parser.error("--skiff-water-only is specific to Cratered Waterfront")
         finish_waterfront_skiff_water(model)
