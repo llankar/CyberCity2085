@@ -309,9 +309,15 @@ def test_maintenance_conduit_restores_deck_grain_without_touching_adjacent_paint
     draw.rectangle((430, 284, 432, 472), fill=(195, 130, 23))
     for x in range(465, 480, 2):
         draw.line((x, 300, x, 341), fill=(105, 108, 112))
+    for x in range(190, 234, 2):
+        draw.line((x, 218, x, 238), fill=(98, 102, 106))
+    for x in range(155, 189, 2):
+        draw.line((x, 340, x, 367), fill=(98, 102, 106))
     repaired = restore_maintenance_conduit_floor(floor)
     crop = repaired.crop((443, 308, 454, 350))
     assert ImageStat.Stat(crop).stddev[0] > 4
     assert abs(ImageStat.Stat(crop).mean[0] - 52) < 5
-    bounds = (0, 284, 434, 472)
+    assert ImageStat.Stat(repaired.crop((180, 175, 270, 182))).stddev[0] > 4
+    assert ImageStat.Stat(repaired.crop((161, 299, 190, 304))).stddev[0] > 4
+    bounds = (428, 284, 434, 472)
     assert repaired.crop(bounds).tobytes() == floor.crop(bounds).tobytes()

@@ -270,14 +270,21 @@ def restore_factory_equipment_paving(floor):
 
 
 def restore_maintenance_conduit_floor(floor):
-    # Project the central conduit footprint onto the floor plane at 960 x 540.
-    # The donor is the matching deck immediately east of the conduit.
+    # Use the projected pipe and elbow footprints. The strips avoid the
+    # detailed cable runs drawn alongside the conduits.
+    repairs = {
+        "center_pipe": ((434, 274, 462, 480), (465, 300, 480, 342)),
+        "northwest_pipe": ((153, 171, 334, 185), (190, 218, 234, 239)),
+        "northwest_elbow": ((319, 182, 335, 209), (237, 218, 275, 238)),
+        "southwest_pipe": ((150, 295, 211, 307), (155, 340, 189, 368)),
+        "southwest_elbow": ((195, 307, 211, 336), (155, 340, 189, 368)),
+    }
     survey = {
         "canvas_size": (960, 540),
-        "walls": [{"id": "center_pipe", "rect": (434, 284, 462, 472)}],
+        "walls": [{"id": name, "rect": footprint} for name, (footprint, _) in repairs.items()],
     }
     return restore_donor_pavement(
-        floor, floor, survey, {"center_pipe": (465, 300, 480, 342)},
+        floor, floor, survey, {name: donor for name, (_, donor) in repairs.items()},
         opacity=1.0, preserve_lighting=True,
     )
 

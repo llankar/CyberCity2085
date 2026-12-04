@@ -50,3 +50,5 @@
 - DONE — Acier patiné et colliers ocre des conduites de Maintenance Tunnel 12.
 
 - DONE — Dallage restauré sous la conduite centrale de Maintenance Tunnel 12.
+
+- DONE — Texture du sol sous les deux conduites ouest de Maintenance Tunnel 12.
