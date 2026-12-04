@@ -158,10 +158,18 @@ func _reposition_buttons() -> void:
 	var by    := y0
 	for action: String in visible:
 		var btn := _action_btns[action] as Button
-		btn.tooltip_text = str(action_tooltips.get(action, ""))
+		btn.tooltip_text = _action_tooltip_text(action)
 		btn.position = Vector2(rp_x, by)
 		btn.size     = Vector2(pw, btn_h)
 		by          += step
+
+func _action_tooltip_text(action: String, fallback := "") -> String:
+	var tooltip := str(action_tooltips.get(action, fallback))
+	if action == "Missile Salvo" and active_player_idx >= 0 and active_player_idx < player_units.size():
+		var unit := player_units[active_player_idx]
+		if unit.has("missiles_remaining"):
+			tooltip += "\nMissiles remaining: %d" % int(unit.missiles_remaining)
+	return tooltip
 
 func _style_btn(btn: Button, active: bool, disabled: bool) -> void:
 	var bg  := Color(0.08, 0.22, 0.28, 0.96) if active else Color(0.04, 0.10, 0.14, 0.92)

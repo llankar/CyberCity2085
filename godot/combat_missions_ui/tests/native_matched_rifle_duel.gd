@@ -60,6 +60,7 @@ func run() -> void:
 		var before_hp: int = hostile.hp
 		if salvo and actor.get("missiles_remaining", -1) == 0 and not checked_empty:
 			assert("Missile Salvo" not in actor.available_actions)
+			assert(not scene._hud._action_btns["Missile Salvo"].visible)
 			scene.selected_action = "Missile Salvo"
 			scene._apply_missile_salvo(hostile.position)
 			assert(actor.ap == before_ap and hostile.hp == before_hp and scene.status_line == "No missiles remaining.")
@@ -81,6 +82,14 @@ func run() -> void:
 					await process_frame
 				continue
 		if salvo:
+			if actor.has("missiles_remaining"):
+				var button: Button = scene._hud._action_btns["Missile Salvo"]
+				var ammo := button.get_node("Ammo") as Label
+				var remaining: int = actor.missiles_remaining
+				assert(ammo.visible and ammo.text == "×%d" % remaining)
+				assert(button.tooltip_text.ends_with("Missiles remaining: %d" % remaining))
+				await RenderingServer.frame_post_draw
+				assert(root.get_texture().get_image().save_png(args[1].path_join("salvo-stock-%d.png" % remaining)) == OK)
 			scene._execute_action(attack)
 			scene._on_cell_clicked(hostile.position, true)
 		else:

@@ -111,7 +111,14 @@ func _reposition_buttons() -> void:
 		btn.position = Vector2(left+float(i%columns)*(width+7.0),size.y-116.0-float(i/columns)*104.0)
 		btn.size = Vector2(width,98)
 		btn.text = ""
-		btn.tooltip_text = str(action_tooltips.get(actions[i], actions[i]))
+		btn.tooltip_text = _action_tooltip_text(actions[i], actions[i])
+		var ammo := btn.get_node_or_null("Ammo") as Label
+		if ammo != null:
+			var unit := player_units[active_player_idx] if active_player_idx >= 0 and active_player_idx < player_units.size() else {}
+			ammo.visible = unit.has("missiles_remaining")
+			ammo.text = "×%d" % int(unit.get("missiles_remaining", 0))
+			ammo.position = Vector2(width - 35.0, 4)
+			ammo.size = Vector2(30, 20)
 		if btn.has_node("Glyph"):
 			var glyph := btn.get_node("Glyph") as TextureRect
 			glyph.position = Vector2((width-38.0)*0.5,10)
@@ -463,6 +470,14 @@ func _ensure_action_buttons(actions: Array[String]) -> void:
 			caption.add_theme_font_size_override("font_size",18)
 			caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			btn.add_child(caption)
+			if action == "Missile Salvo":
+				var ammo := Label.new()
+				ammo.name = "Ammo"
+				ammo.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+				ammo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				ammo.add_theme_font_size_override("font_size", 15)
+				ammo.add_theme_color_override("font_color", WARN)
+				btn.add_child(ammo)
 
 func _update_button_styles() -> void:
 	for action: String in _action_btns:
