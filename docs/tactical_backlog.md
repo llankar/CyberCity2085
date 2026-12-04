@@ -3232,3 +3232,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Control Center 01 : trois racks en acier usé, finition locale intégrée et comparatif Godot natif consigné dans CODEX_PROGRESS.md.
 
 - DONE — Finition acier des racks sur dix intérieurs. Contours distants et étiquettes préservés, captures groupées et sélection Windows actualisée.
+
+- DONE — Coûts en PA directement sur les actions Godot. Coût variable du trajet inchangé, coût d’annulation de la garde et d’Overwatch affiché, compteur de missiles lisible.

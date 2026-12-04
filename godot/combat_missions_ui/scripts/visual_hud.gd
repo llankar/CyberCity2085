@@ -107,22 +107,28 @@ func _reposition_buttons() -> void:
 	var width := minf(128.0,(available-float(columns-1)*7.0)/float(columns))
 	if _stacked: _roster_y -= float(_command_rows-1)*104.0
 	var labels := {"Move":"MOVE","Defend":"DEFEND","Rifle Burst":"RIFLE BURST","Pistol Shot":"PISTOL SHOT","Plasma Burst":"PLASMA BURST","Overwatch":"OVERWATCH","Mind Spike":"MIND SPIKE","Psi Focus":"PSI FOCUS","Trauma Patch":"TRAUMA PATCH","Katana Slash":"KATANA SLASH","Blade Strike":"BLADE STRIKE","Servo Punch":"SERVO PUNCH","Missile Salvo":"MISSILE SALVO","Precision Shot":"PRECISION SHOT","Shotgun Blast":"SHOTGUN BLAST","SMG Spray":"SMG SPRAY","Plasma Shot":"PLASMA SHOT","Magnum Shot":"MAGNUM SHOT","Gravity Shot":"GRAVITY SHOT","Arc Discharge":"ARC DISCHARGE","Fire Spray":"FIRE SPRAY","Shock Burst":"SHOCK BURST","Minigun Spray":"MINIGUN SPRAY","Rail Shot":"RAIL SHOT","Rocket Volley":"ROCKET VOLLEY","Grenade":"GRENADE","EMP Pulse":"EMP PULSE","Sensor Lock":"SENSOR LOCK","Stun Strike":"STUN STRIKE","Silent Kill":"SILENT KILL","Shield Bash":"SHIELD BASH"}
+	var unit := player_units[active_player_idx] if active_player_idx >= 0 and active_player_idx < player_units.size() else {}
 	for i in range(actions.size()):
 		var btn := _action_btns[actions[i]] as Button
 		btn.position = Vector2(left+float(i%columns)*(width+7.0),size.y-116.0-float(i/columns)*104.0)
 		btn.size = Vector2(width,98)
 		btn.text = ""
 		btn.tooltip_text = _action_tooltip_text(actions[i], actions[i])
+		var cost := btn.get_node_or_null("ActionCost") as Label
+		if cost != null:
+			var ap := int(action_costs.get(actions[i], -1))
+			cost.visible = ap >= 0
+			cost.text = "%d AP" % ap if cost.visible else ""
+			cost.add_theme_color_override("font_color", WARN if ap > int(unit.get("ap", 0)) else TEXT)
 		var ammo := btn.get_node_or_null("Ammo") as Label
 		if ammo != null:
-			var unit := player_units[active_player_idx] if active_player_idx >= 0 and active_player_idx < player_units.size() else {}
 			ammo.visible = unit.has("missiles_remaining")
 			ammo.text = "×%d" % int(unit.get("missiles_remaining", 0))
 			ammo.position = Vector2(width - 35.0, 4)
 			ammo.size = Vector2(30, 20)
 		if btn.has_node("Glyph"):
 			var glyph := btn.get_node("Glyph") as TextureRect
-			glyph.position = Vector2((width-38.0)*0.5,10)
+			glyph.position = Vector2((width-38.0)*0.5,15)
 			glyph.size = Vector2(38,38)
 			var caption := btn.get_node("Caption") as Label
 			caption.text = str(labels.get(actions[i],actions[i].to_upper()))
@@ -491,6 +497,12 @@ func _ensure_action_buttons(actions: Array[String]) -> void:
 			caption.add_theme_font_size_override("font_size",18)
 			caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			btn.add_child(caption)
+			var cost := Label.new()
+			cost.name = "ActionCost"
+			cost.position = Vector2(6, 3)
+			cost.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			cost.add_theme_font_size_override("font_size", 12)
+			btn.add_child(cost)
 			if action == "Missile Salvo":
 				var ammo := Label.new()
 				ammo.name = "Ammo"

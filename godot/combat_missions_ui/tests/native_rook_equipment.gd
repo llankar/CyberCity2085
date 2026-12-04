@@ -41,6 +41,9 @@ func run() -> void:
 	scene._spawn_all_tokens()
 	scene._update_player_visibility()
 	scene._sync_display()
+	var fire_cost := scene._hud._action_btns[fire_action].get_node("ActionCost") as Label
+	assert(fire_cost.visible and fire_cost.text == "%d AP" % scene._action_ap_cost(fire_action))
+	assert(not scene._hud._action_btns["Move"].get_node("ActionCost").visible)
 	field.sync_environment_actors(scene._unit_tokens, "p0")
 	var actor: Node3D = field._actor_models.p0.model
 	assert(actor.get_meta("catalogue_model_key") == "individual/agent_samurai")
@@ -57,12 +60,16 @@ func run() -> void:
 		assert(scene._overwatch_weapon(rook) == fire_action)
 		scene._execute_action("Overwatch")
 		assert(scene.overwatch_indices == [0])
+		var watch_button := scene._hud._action_btns["Overwatch"] as Button
+		assert(watch_button.get_node("ActionCost").text == "0 AP")
+		assert("Cancel overwatch" in watch_button.tooltip_text)
 		scene._trigger_overwatch(0)
 		assert(scene.overwatch_indices.is_empty())
 		var reaction_events: int = scene.combat_log.count("Rook fires on overwatch.")
 		assert(reaction_events == 1)
 		scene._trigger_overwatch(0)
 		assert(scene.combat_log.count("Rook fires on overwatch.") == reaction_events)
+		assert(watch_button.get_node("ActionCost").text == "1 AP")
 	else:
 		scene._execute_action(fire_action)
 		scene._on_unit_clicked(0, true)

@@ -535,7 +535,9 @@ func _sync_display(refresh_visibility: bool = true) -> void:
 
 	_update_visual_context()
 	var reaction_weapon := _overwatch_weapon(_current_active_player())
-	if not reaction_weapon.is_empty():
+	if active_player_index in overwatch_indices:
+		_hud.action_tooltips["Overwatch"] = "Cancel overwatch without spending AP."
+	elif not reaction_weapon.is_empty():
 		var reach := mini(_action_range(reaction_weapon), _vision_range(_current_active_player()))
 		_hud.action_tooltips["Overwatch"] = "%d AP. Fire %s once when a moving hostile enters this unit's line of sight within %d tiles." % [
 			_action_ap_cost("Overwatch"), reaction_weapon, reach]
@@ -3615,6 +3617,7 @@ func _configure_visual_hud() -> void:
 	if visual_mode and _hud.has_signal("quality_changed"):
 		_hud.native_battlefield = _battlefield
 	_hud.supported_actions = _ACTION_DEFS.keys()
+	_hud.action_costs.clear()
 	_hud.action_tooltips = {
 		"First Aid": "1 AP. Restore up to 2 HP and stop bleeding on yourself or an adjacent ally.",
 		"Psi Focus": "%d AP · Relieve up to %d stress per living squad member." % [
@@ -3622,6 +3625,8 @@ func _configure_visual_hud() -> void:
 	}
 	for action: String in _ACTION_DEFS:
 		var definition: Dictionary = _ACTION_DEFS[action]
+		if definition["type"] not in ["MOVE", "SYSTEM"]:
+			_hud.action_costs[action] = _action_ap_cost(action)
 		if definition["type"] == "HEAL":
 			_hud.action_tooltips[action] = "%d AP · Restore up to %d HP to this agent. Once per turn." % [
 				_action_ap_cost(action), definition["heal"]]
@@ -3729,6 +3734,8 @@ func _update_visual_context() -> void:
 	_battlefield.precision_lock_cells.clear()
 	if not _hud.has_signal("quality_changed"): return
 	_hud.action_tooltips["Move"] = "Move up to %d tiles. Each tile costs 1 AP." % _player_move_budget(active)
+	_hud.action_costs["Defend"] = 0 if active_player_index in defend_indices else _action_ap_cost("Defend")
+	_hud.action_costs["Overwatch"] = 0 if active_player_index in overwatch_indices else _action_ap_cost("Overwatch")
 	_hud.action_tooltips["Defend"] = "Drop guard without spending AP." if active_player_index in defend_indices else \
 		"%d AP · +%d defense, −%d extra points to enemy hit chance, −%d base damage per hit. Ends when you move or at your next turn." % [
 			_action_ap_cost("Defend"), GUARD_DEFENSE_BONUS, GUARD_HIT_PENALTY, GUARD_DAMAGE_REDUCTION,

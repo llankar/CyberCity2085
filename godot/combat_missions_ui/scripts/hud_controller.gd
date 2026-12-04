@@ -41,6 +41,7 @@ var portrait_textures : Dictionary = {}
 var status_line       : String = ""
 var gamepad_action := ""
 var action_tooltips: Dictionary = {}
+var action_costs: Dictionary = {}
 var supported_actions: Array = []
 var gamepad_hints := false
 var _elapsed          : float  = 0.0
