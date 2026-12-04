@@ -3087,3 +3087,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-CYBER-CAFE-STATIONS — DONE. Huit postes individuels intégrés. Les armoires restent suivies sous 3D-CYBER-CAFE-FIXTURES.
 - [x] 3D-INNER-CAFE-CABINET — DONE. Serveur nord intégré.
 - [x] 3D-INNER-CAFE-STATIONS — DONE. Seize postes regroupés, découpe vérifiée dans Godot.
+- [x] 3D-INNER-CAFE-FLOOR — DONE. Empreinte de table centrale retouchée et contrôlée en 3D native.

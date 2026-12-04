@@ -7,10 +7,10 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 from glb_document import Glb
-from prepare_floor248 import restore_cafe_gaming_floor
+from prepare_floor248 import CAFE_FLOOR_DONORS, restore_cafe_gaming_floor
 
 
-def finish_floor(model, original, survey):
+def finish_floor(model, original, survey, map_name="city_interior_cyber_cafe"):
     doc = model.doc
     floor, = [material for material in doc["materials"]
               if material["name"] == "Original interior floor"]
@@ -27,13 +27,13 @@ def finish_floor(model, original, survey):
     draw = ImageDraw.Draw(mask)
     width, height = survey["canvas_size"]
     for row in survey["walls"]:
-        if row["id"] in {"gaming_row_n", "gaming_row_s"}:
+        if row["id"] in CAFE_FLOOR_DONORS[map_name]:
             x1, y1, x2, y2 = row["rect"]
             draw.rectangle((round(x1 * artwork.width / width), round(y1 * artwork.height / height),
                             round(x2 * artwork.width / width) - 1,
                             round(y2 * artwork.height / height) - 1), fill=255)
     encoded = BytesIO()
-    restore_cafe_gaming_floor(artwork, original, survey, mask).save(encoded, "PNG")
+    restore_cafe_gaming_floor(artwork, original, survey, mask, map_name).save(encoded, "PNG")
     data = encoded.getvalue()
     padding = -(len(data) - view["byteLength"]) % 4
     shift = len(data) + padding - view["byteLength"]
@@ -59,5 +59,5 @@ if __name__ == "__main__":
     layout = json.loads(args.artwork.with_suffix(".wall-traces.json").read_text(encoding="utf-8"))
     glb = Glb(args.source)
     with Image.open(args.artwork) as artwork:
-        finish_floor(glb, artwork, layout)
+        finish_floor(glb, artwork, layout, args.artwork.stem)
     glb.save(args.output)

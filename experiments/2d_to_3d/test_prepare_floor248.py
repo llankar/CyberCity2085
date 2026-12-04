@@ -6,6 +6,19 @@ from prepare_floor248 import (
 )
 
 
+def test_inner_cafe_floor_reuses_aisle_art_only_under_central_table():
+    original = Image.new("RGB", (960, 540), "#53504b")
+    floor = Image.new("RGB", original.size, "#8c8275")
+    mask = Image.new("L", original.size, 255)
+    survey = {"canvas_size": [960, 540], "walls": [
+        {"id": "central_table", "rect": [439, 229, 498, 361]},
+    ]}
+    repaired = restore_cafe_gaming_floor(floor, original, survey, mask,
+                                       "cybercity_inner_11_cyber_cafe")
+    assert repaired.getpixel((470, 290)) == original.getpixel((470, 290))
+    assert repaired.getpixel((510, 290)) == floor.getpixel((510, 290))
+
+
 def test_cafe_floor_preserves_aisles_and_unreplaced_furniture():
     original = Image.new("RGB", (960, 540), "#53504b")
     floor = Image.new("RGB", original.size, "#8c8275")
