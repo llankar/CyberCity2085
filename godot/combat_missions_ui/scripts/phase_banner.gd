@@ -40,9 +40,12 @@ func show_banner(side: String, turn_num: int) -> void:
 		_label_col  = ENEMY_COL
 		_bar_col    = ENEMY_COL
 	else:
-		_label_text = "MISSION COMPLETE"
-		_label_col  = WARN
-		_bar_col    = WARN
+		match side:
+			"victory": _label_text = "MISSION COMPLETE"
+			"defeat": _label_text = "MISSION FAILED"
+			_: _label_text = "COMBAT ENDED"
+		_label_col = ENEMY_COL if side == "defeat" else WARN
+		_bar_col = _label_col
 
 	visible   = true
 	if _transition:
@@ -62,6 +65,11 @@ func show_banner(side: String, turn_num: int) -> void:
 func _on_slide_done() -> void:
 	visible = false
 	_active = false
+
+func dismiss() -> void:
+	if _transition:
+		_transition.kill()
+	_on_slide_done()
 
 func _draw() -> void:
 	if not _active:

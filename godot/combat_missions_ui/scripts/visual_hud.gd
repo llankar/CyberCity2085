@@ -165,6 +165,12 @@ func _style_btn(btn: Button, active: bool, disabled: bool) -> void:
 	btn.add_theme_font_size_override("font_size", 22 if btn.text.begins_with("END") else 20)
 	if btn.text.begins_with("END"): btn.add_theme_color_override("font_color",WARN)
 
+func phase_title() -> String:
+	match turn_side:
+		"player": return "PLAYER PHASE"
+		"enemy": return "ENEMY PHASE"
+		_: return "COMBAT ENDED"
+
 func _draw() -> void:
 	var header_w := minf(465,size.x*0.36)
 	var objective_width := maxf(1.0, header_w - 32)
@@ -188,8 +194,12 @@ func _draw() -> void:
 		_ds("2.5D FALLBACK // MAP 3D UNAVAILABLE", Vector2(32, header_bottom - 9.0), 15, WARN)
 	var phase_y := 16.0 if size.x >= 1400 else header_bottom + 14.0
 	var phase_x := size.x*0.5-197.0 if size.x >= 1400 else 16.0
-	_panel(Rect2(phase_x,phase_y,394,46),NEON if turn_side == "player" else ENEMY_COL)
-	_ds("TURN %02d  //  %s" % [turn_number,"PLAYER PHASE" if turn_side == "player" else "ENEMY PHASE"],Vector2(phase_x+15,phase_y+31),22,TEXT)
+	var phase_color := WARN
+	match turn_side:
+		"player": phase_color = NEON
+		"enemy": phase_color = ENEMY_COL
+	_panel(Rect2(phase_x,phase_y,394,46),phase_color)
+	_ds("TURN %02d  //  %s" % [turn_number,phase_title()],Vector2(phase_x+15,phase_y+31),22,TEXT)
 	_draw_footer_backplate()
 	_draw_command_hover()
 	_draw_roster()

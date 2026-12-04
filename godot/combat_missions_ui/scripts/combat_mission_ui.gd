@@ -423,6 +423,8 @@ func _connect_signals() -> void:
 
 func _sync_display(refresh_visibility: bool = true) -> void:
 	if battle_ended: return
+	if turn_side == "ended" and _banner is PhaseBanner:
+		_banner.dismiss()
 	if refresh_visibility:
 		_update_player_visibility()
 	if visual_mode:
@@ -3125,7 +3127,7 @@ func _end_combat(outcome: String, failure_reason: String = "squad_eliminated") -
 	}
 	if outcome == "defeat":
 		result["failure_reason"] = failure_reason
-	_banner.show_banner("ended", turn_number)
+	_banner.show_banner(outcome, turn_number)
 	CombatSignals.combat_ended.emit(outcome, result)
 	_results.show_results(outcome, result, project_root, ipc_pipe_path, _audio)
 	_results.visible = true

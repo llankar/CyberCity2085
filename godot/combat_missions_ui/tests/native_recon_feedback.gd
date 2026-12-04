@@ -148,6 +148,7 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 		assert(recipient.displayed_hp() == (enemy.hp if reduced else initial_hp))
 		if shield_final and not reduced:
 			assert(not scene.battle_ended and not recipient._death)
+			assert(scene._hud.phase_title() == "COMBAT ENDED" and not scene._banner.visible)
 		var deadline := Time.get_ticks_msec() + 1500
 		while not is_instance_valid(recipient._feedback_label) and Time.get_ticks_msec() < deadline:
 			await process_frame
@@ -171,6 +172,7 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 			while not scene.battle_ended and Time.get_ticks_msec() < deadline:
 				await process_frame
 			assert(scene.battle_ended and scene._results.visible)
+			assert(scene._banner._label_text == "MISSION COMPLETE")
 			if DisplayServer.get_name() != "headless":
 				await RenderingServer.frame_post_draw
 				assert(root.get_texture().get_image().save_png(output.path_join("shield-bash-result.png")) == OK)
