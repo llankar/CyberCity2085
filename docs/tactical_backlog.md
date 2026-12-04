@@ -3100,3 +3100,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-GROUPED-K9 — DONE. Quatre graines avec le kit de départ réel.
 - [x] TACTICAL-K9-GRENADE-RANGE — DONE. Portée 2D identifiée et limite Godot vérifiée.
 - [x] TACTICAL-DISPERSED-K9 — DONE. Douze ouvertures et aperçu des KO visibles.
+- [x] TACTICAL-MIXED-GUARD — DONE. Deux phases ennemies comparées avec et sans garde.
