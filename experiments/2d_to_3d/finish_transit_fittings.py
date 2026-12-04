@@ -3,6 +3,7 @@
 import argparse
 from copy import deepcopy
 from pathlib import Path
+import re
 
 from glb_document import Glb
 
@@ -11,6 +12,18 @@ CAFE_CABINETS = {"west_server", "east_server", "server_s1", "server_s2"}
 PENTHOUSE_FITTINGS = {"sw_cabinet", "se_cabinet", "sofa_n frame", "sofa_e frame",
                       "chair frame", "east_south_chairs frame"}
 CONTROL_RACKS = {"Warehouse pallet rack", "Warehouse pallet rack.001", "Warehouse pallet rack.002"}
+RACK_ENAMEL = {
+    "city_interior_control_center": (.42, .47, .49),
+    "city_interior_cyber_cafe": (.30, .42, .46),
+    "city_interior_police_records": (.45, .40, .32),
+    "city_interior_safehouse": (.39, .42, .32),
+    "cybercity_inner_02_safehouse": (.39, .42, .32),
+    "cybercity_inner_06_blacksite_lab": (.37, .44, .45),
+    "cybercity_inner_07_corporate_lobby": (.43, .46, .48),
+    "cybercity_inner_08_police_records": (.45, .40, .32),
+    "cybercity_inner_12_maintenance_tunnel": (.38, .36, .27),
+    "cybercity_inner_14_detention_block": (.39, .42, .43),
+}
 
 
 def finish_signal_panels(glb: Glb, map_id: str) -> int:
@@ -41,7 +54,7 @@ def finish_signal_panels(glb: Glb, map_id: str) -> int:
     return len(panels)
 
 
-def finish(glb: Glb, profile: str = "transit") -> int:
+def finish(glb: Glb, profile: str = "transit", map_id: str = "") -> int:
     materials = glb.doc["materials"]
     steel = next(material["pbrMetallicRoughness"] for material in materials
                  if material["name"] == "Wall269 worn steel PBR")
@@ -67,6 +80,13 @@ def finish(glb: Glb, profile: str = "transit") -> int:
         surfaces = {"Cabinet worn enamel", "Interior service steel"}
         if profile == "inner-control-racks":
             surfaces = {"Equipment enamel", "Interior service steel"}
+    elif profile == "interior-racks":
+        mesh_ids = sorted({
+            node["mesh"] for node in glb.doc["nodes"]
+            if "mesh" in node and re.fullmatch(r"Warehouse pallet rack(?:\.[0-9]+)?", node.get("name", ""))
+        })
+        surfaces = {"Equipment enamel", "Interior service steel"}
+    rack_enamel = RACK_ENAMEL[map_id] if profile == "interior-racks" else (.42, .47, .49)
     color_texture = steel["baseColorTexture"]
     if profile in {"clinic", "workshop", "platform"}:
         from finish_wasteland_surfaces import add_surface_wear
@@ -94,8 +114,8 @@ def finish(glb: Glb, profile: str = "transit") -> int:
                 worn = deepcopy(material)
                 worn["name"] += " weathered"
                 pbr = worn["pbrMetallicRoughness"]
-                if profile == "inner-control-racks":
-                    pbr["baseColorFactor"] = ([.42, .47, .49, 1] if material["name"] == "Equipment enamel"
+                if profile in {"inner-control-racks", "interior-racks"}:
+                    pbr["baseColorFactor"] = ([*rack_enamel, 1] if material["name"] == "Equipment enamel"
                                               else [.21, .26, .29, 1])
                     pbr["metallicFactor"] = .24
                 else:
@@ -126,11 +146,12 @@ if __name__ == "__main__":
     profiles.add_argument("--inner-cafe", dest="profile", action="store_const", const="inner-cafe")
     profiles.add_argument("--inner-penthouse", dest="profile", action="store_const", const="inner-penthouse")
     profiles.add_argument("--inner-control-racks", dest="profile", action="store_const", const="inner-control-racks")
+    profiles.add_argument("--interior-racks", dest="profile", action="store_const", const="interior-racks")
     profiles.add_argument("--signal-panels", dest="profile", action="store_const", const="signal-panels")
     parser.set_defaults(profile="transit")
     args = parser.parse_args()
     model = Glb(args.source)
     changed = (finish_signal_panels(model, args.source.stem)
-               if args.profile == "signal-panels" else finish(model, args.profile))
+               if args.profile == "signal-panels" else finish(model, args.profile, args.source.stem))
     print(f"Finished {changed} service surfaces")
     model.save(args.output)

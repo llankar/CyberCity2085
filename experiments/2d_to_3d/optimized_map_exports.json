@@ -89,7 +89,7 @@
   },
   "maps_3d/city_interior_police_records.glb": {
     "source": "6798d333d75686d3e5bbf7d5e7d886640144ff876a61887c27d0038af423c05d",
-    "optimized": "3b7275bfe9266be94d47431d28647876d0d8f153e1cfdd620396d958004a825e"
+    "optimized": "2a3162da82e95a4482a7a7ea5fbc0e181e14640fcba46765151cd1cb44e1d9f6"
   },
   "maps_3d/city_industrial_data_vault.glb": {
     "source": "cfcd18fd6bc3ab1a6119c151cfb902a6ff51e802cbc5c3d008eae27d0ffc50d5",
@@ -157,7 +157,7 @@
   },
   "maps_3d/city_interior_control_center.glb": {
     "source": "18b5ca7c81c1f9714150b7a26e495c3cb3e27b594ec7d03ce24d6db582ed3693",
-    "optimized": "393674a46ba90654f99ea043179402f06aa863426e24161fce4a406483e425bc"
+    "optimized": "9e040135d6ae953ca72aadb703e5bfb8eeb64a80ffee438c48d36c28b3635bf5"
   },
   "maps_3d/city_interior_medical_clinic.glb": {
     "source": "9f97b615579feeafeb155af9f6d7c670e6b814be6cb0007ea44c8c13975f44dc",
@@ -241,7 +241,7 @@
   },
   "maps_3d/city_interior_cyber_cafe.glb": {
     "source": "db3bb624db33575b13e2f70fdcd6ca1cb7bcf78ae4d6549b8335d439de91f648",
-    "optimized": "43030ffb84eb11bda4404249a91c643d9e85de92f1d64e66ab3e4f2a990ea35c"
+    "optimized": "ce40cc588173bca38a58714c3c4537e5dd010222403a61f13cc68298a2667a0e"
   },
   "maps_3d/city_interior_penthouse_atrium.glb": {
     "source": "c1e01c17c62ba0ae5a727e4a723846b0fe596b1f177f36e45f276ee894e171d4",
@@ -258,5 +258,33 @@
   "maps_3d/cybercity_inner_01_control_center.glb": {
     "source": "8b62e3c0f57cc04b02389a44101e7cef188e625e6c4ae478ecd8abd5007c168c",
     "optimized": "5235eb1e00a3c8d4848873d2482322de398e355205a657d0167647e43581f027"
+  },
+  "maps_3d/city_interior_safehouse.glb": {
+    "source": "1b77aa3f0bb52fad65500df3d42d5321c675f893808f3692099d0d7339f6d8a6",
+    "optimized": "63b1299daa5a6772e87a6c6dbea0543d30776e0e3be08c2c16471809c7d52a52"
+  },
+  "maps_3d/cybercity_inner_02_safehouse.glb": {
+    "source": "2698a424b41b0c111f168657e15d6ad4aaa81eedaf629750a74725898a6875e3",
+    "optimized": "a2eb784e330cbf79cb8880b68718a9f5b43c5a2a8225189ad2db766e797273a9"
+  },
+  "maps_3d/cybercity_inner_06_blacksite_lab.glb": {
+    "source": "31151e50da0644c065cde3fce28919503bc8a250a97ec8675c39485def1f274b",
+    "optimized": "a29294f0a108b34eb9b26701c5eec3f4130a00ffc834710be5edd27bc381538e"
+  },
+  "maps_3d/cybercity_inner_07_corporate_lobby.glb": {
+    "source": "d718bcfcee46a8d86efa140aad6188c3c1eb771157edab007e7b32297d12d8c6",
+    "optimized": "c2060844612c170700a9a980083f7aeab22ba26362a14ab4c31dd964c9a20653"
+  },
+  "maps_3d/cybercity_inner_08_police_records.glb": {
+    "source": "d1a0d8245387d806b2409e578ab107b46c4351e65ea6880ea4946b3ed11efb48",
+    "optimized": "6a2ff9860fa281870292381c97f6652e9250513ea8f467a0ba23cf4bdb393ce6"
+  },
+  "maps_3d/cybercity_inner_12_maintenance_tunnel.glb": {
+    "source": "25454f8c0187a064f20e7b42fb241a18bd446d335d4205ff28da9a67321ed30a",
+    "optimized": "c646623a3ecdfd57eebd7ad8f385197db4c43acebe128e770591aef9b1ec0cc6"
+  },
+  "maps_3d/cybercity_inner_14_detention_block.glb": {
+    "source": "049baca98c703c1abf6041231616319520539cb14471a61e6afcc3e15893308f",
+    "optimized": "4f47c8bbf1cbe518462e71d675bdccb088fe1e0676b148a817b875812f461e55"
   }
 }

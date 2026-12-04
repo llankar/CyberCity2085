@@ -34,12 +34,17 @@ def test_cafe_weathering_only_changes_selected_cabinet_shells(profile, cabinets)
     assert materials[3]["pbrMetallicRoughness"]["baseColorTexture"] == {"index": 0}
 
 
-def test_control_rack_material_stays_local_to_the_rack_meshes():
+@pytest.mark.parametrize(("profile", "map_id", "enamel"), [
+    ("inner-control-racks", "", [.42, .47, .49, 1]),
+    ("interior-racks", "city_interior_police_records", [.45, .40, .32, 1]),
+])
+def test_control_rack_material_stays_local_to_the_rack_meshes(profile, map_id, enamel):
     materials = [
         {"name": "Wall269 worn steel PBR", "pbrMetallicRoughness": {
             "baseColorTexture": {"index": 0}, "metallicRoughnessTexture": {"index": 1}}},
         {"name": "Equipment enamel", "pbrMetallicRoughness": {"baseColorFactor": [.05, .21, .28, 1]}},
         {"name": "Interior service steel", "pbrMetallicRoughness": {"baseColorFactor": [.13, .19, .22, 1]}},
+        {"name": "Archive paper spine label"},
     ]
     names = [*sorted(CONTROL_RACKS), "Nearby equipment"]
     doc = {
@@ -47,13 +52,14 @@ def test_control_rack_material_stays_local_to_the_rack_meshes():
         "nodes": [{"name": name, "mesh": index} for index, name in enumerate(names)],
         "meshes": [{"primitives": [
             {"material": slot, "attributes": {"POSITION": 1, "TEXCOORD_0": 2}}
-            for slot in (1, 2)
+            for slot in (1, 2, 3)
         ]} for _ in names],
     }
 
-    assert finish(SimpleNamespace(doc=doc), "inner-control-racks") == 6
-    assert [[part["material"] for part in mesh["primitives"]] for mesh in doc["meshes"]] == [[3, 4]] * 3 + [[1, 2]]
-    assert materials[3]["pbrMetallicRoughness"]["baseColorTexture"] == {"index": 0}
+    assert finish(SimpleNamespace(doc=doc), profile, map_id) == 6
+    assert [[part["material"] for part in mesh["primitives"]] for mesh in doc["meshes"]] == [[4, 5, 3]] * 3 + [[1, 2, 3]]
+    assert materials[4]["pbrMetallicRoughness"]["baseColorTexture"] == {"index": 0}
+    assert materials[4]["pbrMetallicRoughness"]["baseColorFactor"] == enamel
 
 
 @pytest.mark.parametrize(("map_id", "prefix"), [
