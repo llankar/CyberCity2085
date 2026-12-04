@@ -3631,6 +3631,7 @@ func _configure_visual_hud() -> void:
 	if not _hud.has_signal("quality_changed"): return
 	_hud.unit_visuals = _unit_tokens
 	_hud.mission_title = str(_mission_data().get("title", "TACTICAL INSERTION"))
+	_hud.map_fallback_active = visual_mode and not _battlefield.has_environment_model()
 	_hud.objective_text = str(_mission_data().get("objective_text", "Complete the objective"))
 	_hud.quality = visual_quality
 	_hud._quality_button.text = "QUALITY: " + ["LOW", "MEDIUM", "HIGH"][visual_quality]

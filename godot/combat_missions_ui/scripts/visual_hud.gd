@@ -3,6 +3,7 @@ extends "res://scripts/hud_controller.gd"
 signal quality_changed(level: int)
 var mission_title := "TACTICAL INSERTION"
 var objective_text := ""
+var map_fallback_active := false
 var target_info: Dictionary = {}
 var native_battlefield: Node2D
 var precision_targets: Dictionary = {}
@@ -171,6 +172,8 @@ func _draw() -> void:
 	var objective_height := objective_font.get_multiline_string_size(
 		objective_text, HORIZONTAL_ALIGNMENT_LEFT, objective_width, 18).y
 	var header_bottom := maxf(128.0, 105.0 + objective_height)
+	if map_fallback_active:
+		header_bottom += 24.0
 	_panel(Rect2(16,16,header_w,header_bottom-16.0),NEON)
 	# Skyline mark echoes the reference without taking space from the mission.
 	for i in range(5):
@@ -181,6 +184,8 @@ func _draw() -> void:
 	_ds(_fit(mission_title.to_upper(),header_w-32,title_font),Vector2(32,82),title_font,NEON)
 	draw_multiline_string(objective_font, Vector2(32,112), objective_text,
 		HORIZONTAL_ALIGNMENT_LEFT, objective_width, 18, -1, WARN)
+	if map_fallback_active:
+		_ds("2.5D FALLBACK // MAP 3D UNAVAILABLE", Vector2(32, header_bottom - 9.0), 15, WARN)
 	var phase_y := 16.0 if size.x >= 1400 else header_bottom + 14.0
 	var phase_x := size.x*0.5-197.0 if size.x >= 1400 else 16.0
 	_panel(Rect2(phase_x,phase_y,394,46),NEON if turn_side == "player" else ENEMY_COL)

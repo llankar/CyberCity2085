@@ -179,6 +179,8 @@ func run() -> void:
 		scene=load("res://scenes/combat_mission_ui.tscn").instantiate()
 		scene.handoff_path=output.path_join("handoff.json")
 		root.add_child(scene)
+		assert(scene._hud.map_fallback_active == not scene._battlefield.has_environment_model(),
+			"Combat HUD must identify an unavailable native map")
 		if native_capture and not scene._battlefield.has_environment_model():
 			push_error("Capture fell back from native 3D: " + name)
 			quit(1)
