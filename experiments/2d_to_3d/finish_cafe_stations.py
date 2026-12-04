@@ -6,13 +6,14 @@ from glb_document import Glb
 
 
 ROWS = ("gaming_row_n", "gaming_row_s")
+INNER_ROWS = ("gaming_nw", "gaming_ne", "gaming_sw", "gaming_se")
 COMPONENTS = ("display", "display bezel", "input tray", "monitor foot",
               "monitor stand", "terminal")
 
 
-def split_gaming_rows(doc):
+def split_gaming_rows(doc, rows=ROWS):
     nodes = doc["nodes"]
-    for row in ROWS:
+    for row in rows:
         group, = [node for node in nodes if node["name"] == f"Occludable_{row}"]
         children = group["children"]
         by_name = {nodes[index]["name"]: index for index in children}
@@ -45,9 +46,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--inner-cafe", action="store_true", help="Use the four Inner 11 source rows")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Choose a new candidate output path")
     model = Glb(args.source)
-    split_gaming_rows(model.doc)
+    split_gaming_rows(model.doc, INNER_ROWS if args.inner_cafe else ROWS)
     model.save(args.output)

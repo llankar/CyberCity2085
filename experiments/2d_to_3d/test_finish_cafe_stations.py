@@ -1,11 +1,14 @@
-from finish_cafe_stations import COMPONENTS, ROWS, split_gaming_rows
+import pytest
+
+from finish_cafe_stations import COMPONENTS, INNER_ROWS, ROWS, split_gaming_rows
 
 
-def test_stations_keep_their_occlusion_parent_and_worktop():
+@pytest.mark.parametrize("rows", [ROWS, INNER_ROWS])
+def test_stations_keep_their_occlusion_parent_and_worktop(rows):
     doc = {"nodes": [], "meshes": [{"primitives": [{"attributes": {"POSITION": 0}}]}],
            "accessors": [{"min": [-5, 0, -1], "max": [5, 0, 1]}]}
     groups = []
-    for row in ROWS:
+    for row in rows:
         group = {"name": f"Occludable_{row}", "children": []}
         groups.append(group)
         doc["nodes"].append(group)
@@ -14,9 +17,9 @@ def test_stations_keep_their_occlusion_parent_and_worktop():
             doc["nodes"].append({"name": f"{row} {component}", "mesh": 0,
                                  "translation": [0, 1, 2]})
 
-    split_gaming_rows(doc)
+    split_gaming_rows(doc, rows)
 
-    for row, group in zip(ROWS, groups):
+    for row, group in zip(rows, groups):
         children = [doc["nodes"][index] for index in group["children"]]
         assert len(children) == 1 + 4 * len(COMPONENTS)
         worktop, = [node for node in children if node["name"] == f"{row} worktop"]
