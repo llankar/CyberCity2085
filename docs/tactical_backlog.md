@@ -3065,3 +3065,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-RELOCATED-ASSET-ROOT — Resolve relative tactical assets from the current game directory after resuming a moved installation.
 
 - [x] TACTICAL-BURST-BALANCE-REGRESSION — Verify final-projectile feedback, reduced motion, lethal overwatch and matched armor rifle odds.
+
+- [x] TACTICAL-MATCHED-ARMOR-DUELS — Reproduce matched native rifle duels with Mantis and infantry on Convoy Crossing and Server Room.
