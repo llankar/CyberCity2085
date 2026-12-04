@@ -3114,3 +3114,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Server Room : vérifier le chargement 3D de chaque acteur dans le scénario PSI et refuser le rendu sprite en mode strict. TODO — utiliser ce contrôle sur les prochains combats isolés.
 
 - DONE — Convoy Crossing : vérifier les modèles exacts et la phase ennemie mixte en 3D native. TODO — mesurer la lisibilité des silhouettes lourdes dans une formation moins resserrée.
+
+- DONE — Convoy Crossing : comparaison serrée et espacée au même zoom. La séparation des silhouettes améliore la lisibilité de la capture. Aucun réglage de combat modifié.

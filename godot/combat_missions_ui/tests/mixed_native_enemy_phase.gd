@@ -87,6 +87,7 @@ func run() -> void:
 	var enemies: Array[Dictionary] = []
 	var roles := actors.keys()
 	var uses_default_map := map_id == "wasteland_outdoor_11_convoy_crossing"
+	var spread := uses_default_map and OS.has_environment("CYBERCITY_TEST_SPREAD_CONVOY")
 	var staging_cells: Array[Vector2i] = board.reachable_cells(origin, 6)
 	if not uses_default_map:
 		# Find a room with four clear lanes at equal range before placing the actors.
@@ -116,6 +117,10 @@ func run() -> void:
 		var distance := absi(cell.x - origin.x) + absi(cell.y - origin.y)
 		if distance < 2 or distance > 4 or not board.has_los(origin, cell, []):
 			continue
+		if spread and enemies.any(func(enemy: Dictionary) -> bool:
+			var offset: Vector2i = cell - enemy.position
+			return absi(offset.x) + absi(offset.y) < 3):
+			continue
 		var role: String = roles[enemies.size()]
 		var unit: Dictionary = generated_by_role[role].duplicate(true) if generated else scene.enemy_units[0].duplicate(true)
 		unit.position = cell
@@ -127,6 +132,8 @@ func run() -> void:
 		if enemies.size() == roles.size():
 			break
 	assert(enemies.size() == roles.size())
+	if spread:
+		print("CONVOY_SPREAD ", origin, " ", enemies.map(func(enemy: Dictionary): return enemy.position))
 	scene.enemy_units.assign(enemies)
 	scene._spawn_all_tokens()
 	scene._update_player_visibility()
