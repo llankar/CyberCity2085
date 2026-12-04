@@ -3018,3 +3018,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] Vérifier la reprise naturelle du tour ennemi après une salve à 14 cases consommant les derniers PA, pour K-9 et Titan.
 
 - DONE — Renforcer le contraste des marqueurs de déplacement natifs sur le sol de Grid 7.
+
+- DONE — Vérifier les marqueurs natifs sur deux surfaces intérieures supplémentaires.

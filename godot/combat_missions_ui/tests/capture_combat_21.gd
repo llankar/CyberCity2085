@@ -363,7 +363,7 @@ func run() -> void:
 					"native_model": is_instance_valid(actor),
 					"model_key": str(actor.get_meta("catalogue_model_key", "")) if is_instance_valid(actor) else "",
 				})
-			catalogue_report[-1].merge({"mission": payload.mission.id, "mission_theme": payload.mission.enemy_theme,
+			catalogue_report[-1].merge({"mission": payload.mission.get("id", ""), "mission_theme": payload.mission.get("enemy_theme", ""),
 				"allies": allies, "enemies": enemies})
 		catalogue_report[-1]["native_render"] = scene._battlefield.has_environment_model()
 		if not native_map_digest.is_empty():
