@@ -211,6 +211,13 @@ def restore_cafe_gaming_floor(floor, original, survey, repair_mask, map_name="ci
                                   repair_mask=repair_mask, opacity=1.0)
 
 
+CRATERED_ROAD_WRECK_DONORS = {
+    "wreck_north": (349, 126, 397, 156),
+    "wreck_west": (252, 216, 296, 251),
+    "wreck_middle": (493, 153, 536, 178),
+}
+
+
 def restore_cratered_quayside(floor, original, survey, repair_mask):
     """Reconstruct paved ground under the replaced quayside fixtures."""
     return restore_donor_pavement(floor, original, survey, {
@@ -219,6 +226,7 @@ def restore_cratered_quayside(floor, original, survey, repair_mask):
         "cargo_e2": (533, 262, 565, 293),
         "truck_se": (915, 273, 947, 306),
         "crane_se": (910, 414, 945, 447),
+        **CRATERED_ROAD_WRECK_DONORS,
     }, repair_mask=repair_mask, opacity=1.0)
 
 

@@ -32,8 +32,17 @@ def finish_floor(model, original, survey, map_name="city_interior_cyber_cafe"):
             draw.rectangle((round(x1 * artwork.width / width), round(y1 * artwork.height / height),
                             round(x2 * artwork.width / width) - 1,
                             round(y2 * artwork.height / height) - 1), fill=255)
+    restored = restore_cafe_gaming_floor(artwork, original, survey, mask, map_name)
+    replace_floor_image(model, image, restored)
+
+
+def replace_floor_image(model, image, restored):
+    doc = model.doc
+    view = doc["bufferViews"][image["bufferView"]]
+    start = view.get("byteOffset", 0)
+    stop = start + view["byteLength"]
     encoded = BytesIO()
-    restore_cafe_gaming_floor(artwork, original, survey, mask, map_name).save(encoded, "PNG")
+    restored.save(encoded, "PNG")
     data = encoded.getvalue()
     padding = -(len(data) - view["byteLength"]) % 4
     shift = len(data) + padding - view["byteLength"]

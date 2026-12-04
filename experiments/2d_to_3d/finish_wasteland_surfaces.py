@@ -11,6 +11,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 from glb_document import Glb
+from finish_cafe_floor import replace_floor_image
+from prepare_floor248 import CRATERED_ROAD_WRECK_DONORS, restore_donor_pavement
 
 
 def embed_surface_image(model, name, image):
@@ -39,6 +41,19 @@ def add_surface_wear(model, name, seed, base, mottling_strength, grain_strength)
         for broad, fine in zip(mottling.tobytes(), grain, strict=True)
     ))
     return embed_surface_image(model, name, wear)
+
+
+def restore_waterfront_wreck_paving(model, survey):
+    doc = model.doc
+    floor, = [material for material in doc["materials"] if material["name"] == "Original avenue pavement"]
+    texture = doc["textures"][floor["pbrMetallicRoughness"]["baseColorTexture"]["index"]]
+    image = doc["images"][texture["source"]]
+    view = doc["bufferViews"][image["bufferView"]]
+    start = view.get("byteOffset", 0)
+    with Image.open(BytesIO(model.bin[start:start + view["byteLength"]])) as source:
+        artwork = source.convert("RGB")
+    restored = restore_donor_pavement(artwork, artwork, survey, CRATERED_ROAD_WRECK_DONORS, opacity=1.0)
+    replace_floor_image(model, image, restored)
 
 
 def finish_convoy_barriers(model, materials):
@@ -421,9 +436,15 @@ if __name__ == "__main__":
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--cutaway-walls", "--freeway-cutaway-walls", type=Path)
+    parser.add_argument("--wreck-paving-survey", type=Path)
     args = parser.parse_args()
     model = Glb(args.source)
-    if args.cutaway_walls:
+    if args.wreck_paving_survey:
+        if args.source.stem != "wasteland_city_12_cratered_waterfront":
+            parser.error("--wreck-paving-survey is specific to Cratered Waterfront")
+        survey = json.loads(args.wreck_paving_survey.read_text(encoding="utf-8-sig"))
+        restore_waterfront_wreck_paving(model, survey)
+    elif args.cutaway_walls:
         finish_avenue_cutaway_floor(model, args.cutaway_walls)
     else:
         finish_surfaces(model, args.source.stem)
