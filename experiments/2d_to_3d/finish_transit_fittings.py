@@ -25,11 +25,12 @@ def finish(glb: Glb, profile: str = "transit") -> int:
     elif profile == "industrial":
         surfaces = {"Partition cap", "Interior service steel", "Server bank graphite",
                     "Substation conduit metal", "Substation switchgear casing"}
-    elif profile == "cafe":
+    elif profile in {"cafe", "inner-cafe"}:
+        expected = CAFE_CABINETS if profile == "cafe" else {"north_server"}
         cabinets = {node["name"]: node["mesh"] for node in glb.doc["nodes"]
-                    if node["name"] in CAFE_CABINETS}
-        if cabinets.keys() != CAFE_CABINETS:
-            raise ValueError("Expected the four Cyber Cafe server cabinets")
+                    if node["name"] in expected}
+        if cabinets.keys() != expected:
+            raise ValueError(f"Missing server cabinets: {expected - cabinets.keys()}")
         mesh_ids = sorted(set(cabinets.values()))
         surfaces = {"Cabinet worn enamel", "Interior service steel"}
     color_texture = steel["baseColorTexture"]
@@ -83,6 +84,7 @@ if __name__ == "__main__":
     profiles.add_argument("--workshop", dest="profile", action="store_const", const="workshop")
     profiles.add_argument("--platform", dest="profile", action="store_const", const="platform")
     profiles.add_argument("--cafe", dest="profile", action="store_const", const="cafe")
+    profiles.add_argument("--inner-cafe", dest="profile", action="store_const", const="inner-cafe")
     parser.set_defaults(profile="transit")
     args = parser.parse_args()
     model = Glb(args.source)
