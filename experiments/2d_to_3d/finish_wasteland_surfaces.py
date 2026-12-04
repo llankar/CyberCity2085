@@ -256,8 +256,8 @@ def finish_wasteland_partitions(materials, concrete_tint):
         baseColorFactor=[.075, .068, .059, 1], metallicFactor=.12, roughnessFactor=.92)
 
 
-def finish_freeway_cutaway_floor(model, walls_path):
-    """Replace the inpainted building interiors exposed by cutaway."""
+def finish_avenue_cutaway_floor(model, walls_path):
+    """Replace inpainted surfaces exposed by the tactical cutaway."""
     doc = model.doc
     floor = next(m for m in doc["materials"] if m["name"] == "Original avenue pavement")
     color = floor["pbrMetallicRoughness"]["baseColorTexture"]
@@ -268,9 +268,13 @@ def finish_freeway_cutaway_floor(model, walls_path):
     with Image.open(BytesIO(model.bin[start:start + view["byteLength"]])) as source:
         pavement = source.convert("RGB")
     walls = json.loads(walls_path.read_text(encoding="utf-8"))["walls"]
+    rooftop = walls_path.name.startswith("city_rooftop_skybridge_spine.")
+    suffixes = (("_fans", "_fans_n", "_fans_s", "_box", "_vent") if rooftop
+                else ("_block", "_corner", "_mid", "_building", "_roof", "_island"))
+    panel_size = 56 if rooftop else 84
     random = np.random.default_rng(2085)
     for wall in walls:
-        if not wall["id"].endswith(("_block", "_corner", "_mid", "_building", "_roof", "_island")):
+        if not wall["id"].endswith(suffixes):
             continue
         polygon = [(round(u * pavement.width), round(v * pavement.height))
                    for u, v in wall["outline_uv"]]
@@ -281,10 +285,11 @@ def finish_freeway_cutaway_floor(model, walls_path):
         ImageDraw.Draw(mask).polygon([(x - left, y - top) for x, y in polygon], fill=255)
         mask = mask.filter(ImageFilter.GaussianBlur(8))
         y, x = np.ogrid[:height, :width]
-        row = (y + top) // 84
-        column = (x + left + (row % 2) * 42) // 84
+        row = (y + top) // panel_size
+        shifted_x = x + left + (row % 2) * (panel_size // 2)
+        column = shifted_x // panel_size
         tone = 49 + (row * 13 + column * 7) % 13
-        seam = ((y + top) % 84 < 3) | ((x + left + (row % 2) * 42) % 84 < 3)
+        seam = ((y + top) % panel_size < 3) | (shifted_x % panel_size < 3)
         detail = tone - seam * 18 + random.normal(0, 3.2, (height, width))
         tile = np.rint(detail[..., None] * [0.95, 1, 1.08]).clip(0, 255).astype(np.uint8)
         pavement.paste(Image.fromarray(tile), (left, top), mask)
@@ -388,11 +393,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--freeway-cutaway-walls", type=Path)
+    parser.add_argument("--cutaway-walls", "--freeway-cutaway-walls", type=Path)
     args = parser.parse_args()
     model = Glb(args.source)
-    if args.freeway_cutaway_walls:
-        finish_freeway_cutaway_floor(model, args.freeway_cutaway_walls)
+    if args.cutaway_walls:
+        finish_avenue_cutaway_floor(model, args.cutaway_walls)
     else:
         finish_surfaces(model, args.source.stem)
     model.save(args.output)
