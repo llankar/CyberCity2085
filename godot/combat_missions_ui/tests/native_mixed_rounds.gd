@@ -131,10 +131,26 @@ func run() -> void:
 			var stress_before: Array = scene.player_units.map(func(unit: Dictionary): return unit.stress)
 			var before_ap: int = caster.ap
 			scene._on_unit_clicked(2, false)
+			var effects_before: int = scene._visual_fx.effects.size()
 			scene._execute_action("Psi Focus")
 			assert(caster.ap == before_ap - cost)
 			for index in ATTACKS.size():
 				assert(scene.player_units[index].stress == stress_before[index] - affected.get(index, 0))
+			var pulses: Array = scene._visual_fx.effects.slice(effects_before).filter(
+				func(effect: Dictionary): return effect.kind == "psi")
+			var pulse_targets: Array = affected.keys()
+			if not 2 in pulse_targets:
+				pulse_targets.append(2)
+			for index in pulse_targets:
+				var anchor: Vector2 = board.actor_body_center("p%d" % index)
+				if not anchor.is_finite():
+					assert(actor_root.is_empty(), "Expected an exact native actor for Psi Focus")
+					anchor = scene._unit_tokens["p%d" % index].position
+				assert(pulses.any(func(effect: Dictionary):
+					return effect.from.is_equal_approx(anchor) and effect.to.is_equal_approx(anchor)),
+					"Psi Focus must be centered on each affected 3D model")
+			await RenderingServer.frame_post_draw
+			assert(root.get_texture().get_image().save_png(args[1].path_join("psi-focus.png")) == OK)
 			print("ROUND_PSI_SUPPORT ", turn, " relief_by_index=", affected, " ap=", cost)
 		assert(hostile.hp > 0 and not scene.battle_ended)
 		await RenderingServer.frame_post_draw

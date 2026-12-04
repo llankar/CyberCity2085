@@ -3158,3 +3158,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Impact métallique Warbot contre Titan ancré au modèle 3D, réaction Hit et reprise de garde validées dans Convoy Crossing.
 
 - DONE — Arcs de contact de mêlée ancrés au corps 3D et ordre des impacts validé en intérieur.
+
+- DONE — Impulsions Psi Focus centrées sur les modèles 3D et contrôlées dans Server Room et Civic Center.
