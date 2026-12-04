@@ -74,7 +74,8 @@ func run() -> void:
 	if not reference_catalog.is_empty():fingerprint_parts.append(FileAccess.get_sha256(reference_catalog))
 	if not source_handoff.is_empty():fingerprint_parts.append(FileAccess.get_sha256(source_handoff))
 	fingerprint_parts.append(str([gpu_benchmark, benchmark_frames, "--benchmark-active-effects" in args]))
-	fingerprint_parts.append(str([selected_size,capture_quality,"--entities" in args,art_review,candidate_ratio,scale_comparison,"--isometric" in args,tracked_move_actor,"--tracked-turn" in args,"--armor-pair" in args,"--giant-target" in args,portable_root,asset_root]))
+	var capture_args := Array(args).filter(func(arg): return arg != "--resume")
+	fingerprint_parts.append(str([capture_args, native_capture]))
 	var fingerprint:=str(fingerprint_parts).sha256_text()
 	var four_angles := "--four-angles" in args
 	if four_angles:
@@ -107,12 +108,30 @@ func run() -> void:
 		portable_maps = index
 	if not asset_root.is_empty():
 		base = asset_root
+	var handoff_map_digest := ""
+	if not authentic_payload.is_empty():
+		var handoff_base := str(authentic_payload.get("asset_base_dir", base))
+		var paths := [str(authentic_payload.map.model_3d), str(authentic_payload.get("resume_model_3d", ""))]
+		var digests: Array[String] = []
+		for path: String in paths:
+			if not path.is_empty():
+				digests.append(FileAccess.get_sha256(path if path.is_absolute_path() else handoff_base.path_join(path)))
+		handoff_map_digest = str(digests).sha256_text()
+		fingerprint = (fingerprint + handoff_map_digest).sha256_text()
 	var completed: Dictionary={}
 	if "--resume" in args and FileAccess.file_exists(output.path_join("native-report.json")):
 		var previous: Variant=JSON.parse_string(FileAccess.get_file_as_string(output.path_join("native-report.json")))
 		if previous is Array:
 			for row: Dictionary in previous:
 				var previous_id := str(row.map).trim_suffix(".png")
+				if not selected_map.is_empty() and previous_id != selected_map:
+					continue
+				if native_capture and (not row.get("native_render", false) or row.get("rendered_sprites", -1) != 0):
+					continue
+				if selected_size != Vector2i.ZERO:
+					var capture := "%s-%dx%d%s.png" % [previous_id, selected_size.x, selected_size.y, "-before" if baseline else ""]
+					if not FileAccess.file_exists(output.path_join(capture)):
+						continue
 				var expected := fingerprint
 				if portable_maps.has(previous_id):
 					var model_path := portable_root.path_join(portable_maps[previous_id])

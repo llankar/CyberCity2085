@@ -3218,3 +3218,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Contrôle natif du zoom restauré et du filtrage de quatre modèles exacts. La finition artistique reste à traiter par famille.
 
 - DONE — Irradiated Basin 05/10 : atténuer la dominante verte du bassin et de ses abords. Comparatif Godot natif et deux tests ciblés consignés dans CODEX_PROGRESS.md.
+
+- DONE — Invalider les captures natives avec handoff lorsque le GLB de carte change au même chemin. Preuves dans CODEX_PROGRESS.md.
