@@ -305,6 +305,12 @@ def finish_surfaces(model, map_id):
         finish_convoy_barriers(model, materials)
     elif map_id == "wasteland_city_02_burned_market_block":
         finish_burned_market(model, materials)
+    elif map_id == "cybercity_street_08_elevated_freeway":
+        steel = materials["Galvanized guardrail steel"]["pbrMetallicRoughness"]
+        oxide = add_surface_wear(model, "Freeway guardrail zinc weathering", 208, 112, 120, 23)
+        steel.update(
+            baseColorTexture={"index": oxide}, metallicFactor=.48, roughnessFactor=.73
+        )
     elif map_id == "wasteland_city_03_collapsed_overpass":
         finish_overpass_fractures(model, materials)
     elif map_id == "city_exterior_corporate_plaza":
