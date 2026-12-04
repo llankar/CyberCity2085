@@ -441,6 +441,13 @@ def test_wasteland_surface_finish_preserves_geometry(name):
     if name == "wasteland_inner_03_ruined_clinic":
         grade_floor(expected, name)
     finish_surfaces(expected, name)
+    if name == "wasteland_inner_04_bunker_command_post":
+        from finish_wasteland_surfaces import repair_embedded_floor
+        from prepare_floor248 import restore_bunker_sandbag_floor
+
+        # The retrofit starts from the saved cabinet revision, including GLB padding.
+        expected.bin.extend(b"\0" * (-len(expected.bin) % 4))
+        repair_embedded_floor(expected, "Original interior floor", restore_bunker_sandbag_floor)
     appended_wear = name in {
         "wasteland_inner_11_emergency_medbay", "wasteland_outdoor_01_dust_road_ambush",
         "city_exterior_corporate_plaza", "wasteland_inner_08_data_relay_room",
@@ -460,7 +467,8 @@ def test_wasteland_surface_finish_preserves_geometry(name):
         original = Glb(source)
         for section in ("nodes", "accessors", "scenes"):
             assert actual.doc[section] == original.doc[section]
-        assert actual.bin[:len(original.bin)] == original.bin
+        if name != "wasteland_inner_04_bunker_command_post":
+            assert actual.bin[:len(original.bin)] == original.bin
         assert len(actual.doc["images"]) == len(original.doc["images"]) + 1
         if name == "city_exterior_corporate_plaza":
             changed_meshes = []

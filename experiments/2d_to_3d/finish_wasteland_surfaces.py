@@ -12,7 +12,9 @@ from PIL import Image, ImageDraw, ImageFilter
 
 from glb_document import Glb
 from finish_cafe_floor import replace_floor_image
-from prepare_floor248 import CRATERED_ROAD_WRECK_DONORS, restore_cratered_skiff_water, restore_donor_pavement
+from prepare_floor248 import (
+    CRATERED_ROAD_WRECK_DONORS, restore_bunker_sandbag_floor, restore_cratered_skiff_water, restore_donor_pavement,
+)
 
 
 def embed_surface_image(model, name, image):
@@ -72,15 +74,15 @@ def finish_waterfront_wreck_steel(model):
             metallicFactor=metal, roughnessFactor=roughness)
 
 
-def finish_waterfront_skiff_water(model):
+def repair_embedded_floor(model, material_name, restore):
     doc = model.doc
-    water, = [material for material in doc["materials"] if material["name"] == "Cratered waterfront water"]
-    texture = doc["textures"][water["pbrMetallicRoughness"]["baseColorTexture"]["index"]]
+    material, = [material for material in doc["materials"] if material["name"] == material_name]
+    texture = doc["textures"][material["pbrMetallicRoughness"]["baseColorTexture"]["index"]]
     image = doc["images"][texture["source"]]
     view = doc["bufferViews"][image["bufferView"]]
     start = view.get("byteOffset", 0)
     with Image.open(BytesIO(model.bin[start:start + view["byteLength"]])) as source:
-        restored = restore_cratered_skiff_water(source.convert("RGB"))
+        restored = restore(source.convert("RGB"))
     replace_floor_image(model, image, restored)
 
 
@@ -510,16 +512,21 @@ if __name__ == "__main__":
     parser.add_argument("--wreck-steel-only", action="store_true")
     parser.add_argument("--skiff-water-only", action="store_true")
     parser.add_argument("--waterfront-enamel-only", action="store_true")
+    parser.add_argument("--bunker-sandbag-floor-only", action="store_true")
     args = parser.parse_args()
     model = Glb(args.source)
-    if args.waterfront_enamel_only:
+    if args.bunker_sandbag_floor_only:
+        if args.source.stem != "wasteland_inner_04_bunker_command_post":
+            parser.error("--bunker-sandbag-floor-only is specific to Bunker Command Post")
+        repair_embedded_floor(model, "Original interior floor", restore_bunker_sandbag_floor)
+    elif args.waterfront_enamel_only:
         if args.source.stem != "wasteland_city_12_cratered_waterfront":
             parser.error("--waterfront-enamel-only is specific to Cratered Waterfront")
         finish_waterfront_enamel(model)
     elif args.skiff_water_only:
         if args.source.stem != "wasteland_city_12_cratered_waterfront":
             parser.error("--skiff-water-only is specific to Cratered Waterfront")
-        finish_waterfront_skiff_water(model)
+        repair_embedded_floor(model, "Cratered waterfront water", restore_cratered_skiff_water)
     elif args.wreck_steel_only:
         if args.source.stem != "wasteland_city_12_cratered_waterfront":
             parser.error("--wreck-steel-only is specific to Cratered Waterfront")

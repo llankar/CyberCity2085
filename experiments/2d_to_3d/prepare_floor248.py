@@ -174,6 +174,20 @@ def restore_donor_pavement(floor, original, survey, donors, *, water_only=False,
         floor.paste(patch,(left,top),alpha)
     return floor
 
+def restore_bunker_sandbag_floor(floor):
+    """Put steel floor detail under the bunker sandbag cutaways."""
+    survey = {"canvas_size": (980, 552), "walls": [
+        {"id": "west_flank", "polygon": [(277, 300), (307, 305), (337, 319),
+                                         (381, 322), (378, 347), (329, 344), (289, 328)]},
+        {"id": "east_flank", "polygon": [(600, 324), (647, 321), (677, 309),
+                                         (697, 296), (699, 326), (654, 346), (601, 348)]},
+    ]}
+    return restore_donor_pavement(floor, floor, survey, {
+        "west_flank": (429, 315, 531, 350),
+        "east_flank": (432, 316, 530, 353),
+    }, opacity=1.0)
+
+
 def restore_cratered_skiff_water(floor):
     """Replace the baked skiff silhouettes beneath the four raised hulls."""
     survey = {"canvas_size": (960, 540), "walls": [
@@ -581,6 +595,8 @@ def main():
             result = Image.composite(neutral, result, covered)
     if args.map in CAFE_FLOOR_DONORS:
         result = restore_cafe_gaming_floor(result, original, survey, Image.fromarray(mask), args.map)
+    if args.map in {"wasteland_inner_04_bunker_command_post", "wasteland_inner_09_bunker_command_post"}:
+        result = restore_bunker_sandbag_floor(result)
     result.save(out/'floor.png')
     Image.fromarray(mask).save(out/'replacement_mask.png')
     assert source.read_bytes()==raw
