@@ -43,7 +43,7 @@ func run() -> void:
 		var expected_scanners := 2 if visual_id.ends_with("halftrack") else (1 if visual_id.ends_with("mine_clearer") else 0)
 		assert(scanners.size() == expected_scanners, visual_id)
 		var animation := actor.get_meta("animation_player") as AnimationPlayer
-		var tread := actor.get_meta("tread_player") as AnimationPlayer if args.size() > 1 else null
+		var tread := actor.get_meta("tread_player") as AnimationPlayer if actor.has_meta("tread_player") else null
 		if args.size() > 1:
 			assert(tread != null and not tread.is_playing())
 		for leg in range(1, path.size()):
@@ -90,6 +90,13 @@ func run() -> void:
 			assert(actor.position.is_equal_approx(settled), visual_id)
 			if tread != null:
 				assert(is_equal_approx(tread.current_animation_position, settled_phase))
+		if tread != null:
+			# Repositioning an idle token is not travelled distance.
+			var settled_phase := tread.current_animation_position
+			token.position = field.cell_to_world(start + Vector2i(3, 0))
+			field.sync_environment_actors(tokens, "v0")
+			assert(is_equal_approx(tread.current_animation_position, settled_phase), "Idle repositioning spins the tracks: " + visual_id)
+			print("TRACKED_IDLE_REPOSITION_PASS ", visual_id)
 		field.sync_environment_actors({}, "")
 		token.queue_free()
 		print("TRACKED_MOVE_PASS ", visual_id)

@@ -658,6 +658,7 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 		var wheel_radius := float(actor.get_meta("wheel_radius", 0.0))
 		var facing_offset := float(actor.get_meta("facing_offset", 0.0))
 		var already_placed := bool(actor.get_meta("placed", false))
+		var was_moving: bool = actor.get_meta("last_action", "") == "move"
 		if motion.length_squared() > .0001 and already_placed:
 			actor.rotation.y = atan2(motion.x, motion.z) + facing_offset
 		actor.position = target
@@ -667,7 +668,7 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 			var airframe := actor.get_child(0) as Node3D
 			var base_height := float(actor.get_meta("deployment_hover_base"))
 			airframe.position.y = base_height if token.reduced_motion else base_height + sin(_elapsed * 2.4) * 0.045
-		if wheel_radius > 0.0 and token.model_action != "move" and actor.get_meta("last_action", "") == "move":
+		if wheel_radius > 0.0 and token.model_action != "move" and was_moving:
 			_sync_wheel_roll(actor, motion.length(), wheel_radius)
 		if actor.get_meta("action_sequence", -1) != token.model_action_sequence:
 			actor.set_meta("action_sequence", token.model_action_sequence)
@@ -713,7 +714,8 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 		if wheel_radius > 0.0 and token.model_action == "move":
 			_sync_wheel_roll(actor, motion.length() if already_placed else 0.0, wheel_radius)
 		var tread_player := actor.get_meta("tread_player") as AnimationPlayer if actor.has_meta("tread_player") else null
-		if tread_player != null and already_placed and motion.length_squared() > 0.0:
+		if tread_player != null and already_placed and (token.model_action == "move" or was_moving) \
+				and motion.length_squared() > 0.0:
 			var period := float(actor.get_meta("tread_cycle_distance"))
 			_seek_distance_cycle(actor, tread_player, "Wheel_Roll", "tread_phase", motion.length(), period)
 		var stride := float(actor.get_meta("walk_cycle_distance", 0.0))
