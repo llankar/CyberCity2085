@@ -21,3 +21,9 @@ python -m pytest experiments/2d_to_3d/test_preproduction_catalog.py experiments/
 ```
 
 Le registre de ce lot compte trois contrôles effectués sur trois, avec les imports natifs, l’intégrité des cartes et le lancement isolé. Les 133 tests ciblés passent. L’ensemble du jeu et les scènes de campagne restent hors de ce relevé.
+
+## Catalogue local après les reconstructions Raider Heavy et Gasmask
+
+Le relevé courant qualifie le catalogue source sélectionné pour le futur portable. Les 352 empreintes concordent avec la sélection et les captures référencées sont présentes pour 122 cartes et 256 modèles individuels. Godot 4.6.3 importe 92 GLB pour les 122 identifiants. Il charge 256 modèles exacts dont 236 animés et vérifie les contrats de clips pour 309 actions agent ou soutien, 800 actions ennemies et 60 véhicules. La première suite ciblée a trouvé une erreur de sélection d’atlas sur le Heavy Breacher. Après correction, 190 tests passent. Journal, manifeste et JUnit sous E:/CyberCity2085-3d-lab/outputs/current-catalogue-after-reconstructions.
+
+Les comptages de finition artistique complète par carte et par unité restent NOT VERIFIED. Les mesures de performances et les vérifications Windows précédentes restent liées à leurs révisions respectives. Le portable final reste à assembler et à vérifier.

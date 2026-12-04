@@ -46,9 +46,14 @@ def dark_fabric_mask(albedo):
 def grade_albedo(model, key):
     gamma, gains = PROFILES[key]
     doc = model.doc
+    materials = doc["materials"]
+    if key == "agent_diverse_16_heavy_breacher":
+        # The cloth profile belongs to the body, even when the rifle has its own atlas.
+        body, = [node for node in doc["nodes"] if node.get("name") == "geometry_0" and "skin" in node]
+        materials = [materials[primitive["material"]] for primitive in doc["meshes"][body["mesh"]]["primitives"]]
     primary_texture, = {
         base_color["index"]
-        for material in doc["materials"]
+        for material in materials
         if (base_color := material.get("pbrMetallicRoughness", {}).get("baseColorTexture"))
         and base_color.get("texCoord", 0) == 0
     }

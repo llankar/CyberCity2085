@@ -446,6 +446,13 @@ def test_tactical_albedo_grade_preserves_mesh_and_motion(key):
         assert model.doc.get(section) == original.get(section)
     assert model.bin[:len(binary)] == binary
     assert model.doc["images"] != original["images"]
+    if key == "agent_diverse_16_heavy_breacher":
+        body, = [node for node in original["nodes"] if node.get("name") == "geometry_0" and "skin" in node]
+        primitive, = original["meshes"][body["mesh"]]["primitives"]
+        texture = original["materials"][primitive["material"]]["pbrMetallicRoughness"]["baseColorTexture"]["index"]
+        changed = [index for index, (old, new) in enumerate(zip(original["images"], model.doc["images"], strict=True))
+                   if old != new]
+        assert changed == [original["textures"][texture]["source"]]
 
 
 def test_drone_handler_grade_preserves_cyan_helmet_and_neutral_details():
