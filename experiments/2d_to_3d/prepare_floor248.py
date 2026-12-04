@@ -211,6 +211,25 @@ def restore_convoy_truck_paving(floor):
         floor, floor, survey, donors, repair_mask=ImageOps.invert(marking), opacity=1.0)
 
 
+def restore_server_room_paving(floor):
+    """Continue the service tiles beneath Server Room's cutaway cabinets."""
+    bays = ((208, 256), (287, 351), (648, 698), (723, 768))
+    donor_columns = ((358, 382), (399, 418), (598, 622), (773, 797))
+    footprints = {}
+    donors = {}
+    for row, (top, bottom) in enumerate(((123, 250), (298, 425))):
+        for column, ((left, right), (sample_left, sample_right)) in enumerate(zip(bays, donor_columns)):
+            name = f"server_bay_{row}_{column}"
+            footprints[name] = (left, top, right, bottom)
+            donors[name] = (sample_left, top, sample_right, bottom)
+    footprints["center_console"] = (427, 352, 552, 409)
+    donors["center_console"] = (599, 354, 622, 410)
+    survey = {"canvas_size": (980, 552), "walls": [
+        {"id": name, "rect": bounds} for name, bounds in footprints.items()
+    ]}
+    return restore_donor_pavement(floor, floor, survey, donors, opacity=.96)
+
+
 def restore_bunker_sandbag_floor(floor):
     """Put steel floor detail under the bunker sandbag cutaways."""
     survey = {"canvas_size": (980, 552), "walls": [
@@ -638,6 +657,8 @@ def main():
         result = restore_metro_kiosk_floor(result)
     if args.map == "wasteland_outdoor_11_convoy_crossing":
         result = restore_convoy_truck_paving(result)
+    if args.map == "city_interior_server_room":
+        result = restore_server_room_paving(result)
     result.save(out/'floor.png')
     Image.fromarray(mask).save(out/'replacement_mask.png')
     assert source.read_bytes()==raw

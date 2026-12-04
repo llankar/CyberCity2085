@@ -219,3 +219,23 @@ def test_convoy_truck_paving_preserves_road_markings_and_shoulders():
         assert repaired.getpixel((x + 10, 244)) == asphalt
     for bounds in ((0, 234, 980, 239), (0, 320, 980, 552)):
         assert repaired.crop(bounds).tobytes() == floor.crop(bounds).tobytes()
+
+
+def test_server_room_cutaway_paving_preserves_service_grilles():
+    from PIL import ImageDraw
+    from prepare_floor248 import restore_server_room_paving
+
+    floor = Image.new("RGB", (980, 552), (70, 75, 80))
+    draw = ImageDraw.Draw(floor)
+    for x in (225, 310, 668, 742):
+        for y in (166, 346):
+            draw.rectangle((x, y, x + 12, y + 15), fill=(24, 27, 35))
+    draw.rectangle((259, 117, 280, 425), fill=(12, 27, 42))
+    draw.rectangle((473, 370, 490, 388), fill=(24, 27, 35))
+
+    repaired = restore_server_room_paving(floor)
+
+    for point in [(x + 5, y + 5) for x in (225, 310, 668, 742) for y in (166, 346)] + [(480, 380)]:
+        assert repaired.getpixel(point)[0] >= 67
+    bounds = (259, 117, 281, 426)
+    assert repaired.crop(bounds).tobytes() == floor.crop(bounds).tobytes()
