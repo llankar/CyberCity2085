@@ -139,6 +139,7 @@ var _enemy_ranged_delay := 0.0
 var _enemy_impact_queues: Dictionary = {}
 const ENEMY_SHOT_SPACING := 0.13
 const ENEMY_MAX_SHOT_DELAY := 0.52
+const ORDERED_BULLET_TRAVEL := 0.17
 const ENEMY_FEEDBACK_BEAT := 0.18
 const FINAL_IMPACT_BEAT := 0.32
 const VisualFX = preload("res://scripts/combat_visual_fx.gd")
@@ -2859,7 +2860,7 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 		var present := func(source_visible: bool, animate_feedback: bool):
 			var impact_delay := 0.0
 			if source_visible:
-				impact_delay = _visual_attack(ekey, pkey, attack_type, "", aim_point, hit)
+				impact_delay = _visual_attack(ekey, pkey, attack_type, "", aim_point, hit, ordered_impact)
 			if turn_side == "enemy" and animate_feedback:
 				var beat := impact_delay + (VisualFX.BALLISTIC_TRAIL_TIME - VisualFX.BALLISTIC_TRAVEL_TIME \
 					if attack_type == "FIRE" else ENEMY_FEEDBACK_BEAT)
@@ -3945,7 +3946,7 @@ func _visual_move_token(key: String, route: Array[Vector2i], data: Dictionary) -
 		points.append(_battlefield.cell_to_world(cell))
 	tok.move_route(points,data)
 
-func _visual_attack(attacker_key: String, target_key: String, action_type: String, action_name: String = "", aim_point: Vector2 = Vector2.INF, hit: bool = true) -> float:
+func _visual_attack(attacker_key: String, target_key: String, action_type: String, action_name: String = "", aim_point: Vector2 = Vector2.INF, hit: bool = true, ordered_impact: bool = false) -> float:
 	var impact_delay := VisualFX.BALLISTIC_TRAVEL_TIME if action_type == "FIRE" else 0.0
 	if not _unit_tokens.has(attacker_key) or not _unit_tokens.has(target_key):
 		return impact_delay
@@ -4025,10 +4026,13 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 	var shots := 3 if "Burst" in action_name else 1
 	var shot_interval := 0.12
 	var effect_kind := "knife" if animation_action == "knife_melee" else kind
+	if ordered_impact and action_type == "FIRE" and effect_kind in ["fire", "precision"]:
+		impact_delay = ORDERED_BULLET_TRAVEL
+	var flight_time := impact_delay if action_type == "FIRE" else VisualFX.BALLISTIC_TRAVEL_TIME
 	if kind == "rocket" and not hit:
 		b = toward
 	for shot in range(shots):
-		_visual_fx.burst(effect_kind, a, b, float(shot) * shot_interval, VisualFX.BALLISTIC_TRAVEL_TIME, hit)
+		_visual_fx.burst(effect_kind, a, b, float(shot) * shot_interval, flight_time, hit)
 	return impact_delay + (shots - 1) * shot_interval
 
 func _visual_self_effect(kind: String) -> void:

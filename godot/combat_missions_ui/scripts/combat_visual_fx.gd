@@ -68,7 +68,7 @@ func burst(kind: String, origin: Vector2, target: Vector2, delay: float = 0.0,
 	elif kind == "knife": life = 0.56
 	elif kind in ["impact_metal", "impact_organic"]: life = 0.26
 	effects.append({"kind":kind,"from":origin,"to":target,"age":-delay,"life":life,
-		"hits_target":hits_target})
+		"hits_target":hits_target, "flight_time":flight_time})
 	if kind == "explosion" and quality > 0: burst("smoke",target,target,delay)
 	if kind == "throw": burst("explosion", target, target, delay + THROW_FLIGHT_TIME)
 	set_process(true)
@@ -130,7 +130,9 @@ func _draw() -> void:
 				var flash := 1.0 - age / 0.09
 				draw_circle(a, (3.0 + 5.0 * flash) * px, Color(1.0, 0.58, 0.17, flash), true)
 		elif kind in BALLISTIC_KINDS:
-			var travel := clampf(age/BALLISTIC_TRAVEL_TIME,0,1)
+			var flight: float = e.get("flight_time", BALLISTIC_TRAVEL_TIME)
+			var trail_time := flight + BALLISTIC_TRAIL_TIME - BALLISTIC_TRAVEL_TIME
+			var travel := clampf(age/flight,0,1)
 			var tip := a.lerp(b,travel)
 			var tail := a.lerp(b,maxf(0,travel-0.20))
 			if kind == "harpoon":
@@ -150,7 +152,7 @@ func _draw() -> void:
 				draw_line(a,tip,Color(col,afterglow*0.25),9*px,true)
 				draw_line(a,tip,Color(0.8,0.96,1.0,afterglow),2*px,true)
 			elif kind == "precision":
-				if age < BALLISTIC_TRAVEL_TIME:
+				if age < flight:
 					var trace_start := a.lerp(b, maxf(0.0, travel - 0.42))
 					draw_line(trace_start, tip, Color(0.10, 0.045, 0.015, col.a * 0.75), 4.5 * px, true)
 					draw_line(trace_start, tip, col, 2.0 * px, true)
@@ -159,12 +161,12 @@ func _draw() -> void:
 					draw_dashed_line(a, tip, Color(.08, .02, .10, .80), 4.0 * px, 5.0 * px, true, true)
 					draw_dashed_line(a, tip, Color(col, .85), 1.8 * px, 5.0 * px, true, true)
 					draw_arc(tip, 4.0 * px, 0.0, TAU, 12, col, 1.5 * px, true)
-			elif age < BALLISTIC_TRAIL_TIME:
+			elif age < trail_time:
 				draw_line(tail,tip,Color(col,0.16),12*px,true)
 				draw_line(tail,tip,col,(4.0 if kind == "plasma" else 2.8)*px,true)
 				draw_circle(tip,(4.5 if kind == "plasma" else 2.5)*px,Color(0.9,1,1,col.a))
-			if (hits_target or kind == "rocket") and (quality > 0 or kind == "sensor_lock") and age >= BALLISTIC_TRAVEL_TIME:
-				var impact_age := age-BALLISTIC_TRAVEL_TIME
+			if (hits_target or kind == "rocket") and (quality > 0 or kind == "sensor_lock") and age >= flight:
+				var impact_age := age-flight
 				if kind == "toxin":
 					draw_arc(b, (3.0 + impact_age * 36.0) * px, 0, TAU, 20, col, 2.0 * px, true)
 				elif kind == "rocket":

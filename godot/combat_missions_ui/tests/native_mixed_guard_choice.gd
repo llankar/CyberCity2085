@@ -116,10 +116,14 @@ func measure_cadence(scene, board, hostile_count: int, capture: String, mixed: b
 	scene._end_player_turn()
 	var peak_pending := 0
 	var captured_action := false
+	var saw_ordered_bullet := false
 	while scene.turn_number < 2 and not scene.battle_ended and Time.get_ticks_msec() - phase_start < 20000:
 		await process_frame
 		for queue: Array in scene._enemy_impact_queues.values():
 			peak_pending = maxi(peak_pending, queue.size())
+		for effect: Dictionary in scene._visual_fx.effects:
+			if effect.kind in ["fire", "precision"] and is_equal_approx(float(effect.flight_time), .17):
+				saw_ordered_bullet = true
 		if not captured_action and not scene._visual_fx.effects.is_empty():
 			await RenderingServer.frame_post_draw
 			assert(root.get_texture().get_image().save_png(capture.get_basename() + "-action.png") == OK)
@@ -135,6 +139,7 @@ func measure_cadence(scene, board, hostile_count: int, capture: String, mixed: b
 	assert(attacks >= hostile_count and captured_action, "All staged hostiles must participate")
 	assert(not mixed or (moved > 0 and peak_pending > 0),
 		"Expected movement and queued impacts, moved=%d queued=%d" % [moved, peak_pending])
+	assert(saw_ordered_bullet == mixed, "Only mixed ordered fire uses the shorter bullet travel")
 	print("MIXED_CADENCE_PASS allies=5 enemies=", hostile_count, " attack_logs=", attacks, " moved=", moved,
 		" peak_target_queue=", peak_pending, " wall_ms=", Time.get_ticks_msec() - phase_start,
 		" game_ms=", roundi((scene.elapsed_time - phase_elapsed) * 1000))
