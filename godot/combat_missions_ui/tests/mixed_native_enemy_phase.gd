@@ -141,6 +141,11 @@ func run() -> void:
 		var model: Node3D = board._actor_models[key].model
 		var id := str(model.get_meta("catalogue_model_key")).trim_prefix("individual/")
 		assert(not id.is_empty() and board._actor_scenes.get("individual/" + id) != null)
+		var declared_id := str(enemies[index].get("visual_asset", ""))
+		if strict_3d and not declared_id.is_empty() and id != declared_id:
+			push_error("Expected %s for %s, loaded %s" % [declared_id, key, id])
+			quit(1)
+			return
 		if solo_psi:
 			assert(id == actors.psi, "Expected the exact PSI model")
 		assert(not scene._unit_tokens[key].model_body_visible)
@@ -151,6 +156,10 @@ func run() -> void:
 		if roles[index] == "commander":
 			assert(id == actors.commander, "Raider commander must load its faction model")
 	if not defender_id.is_empty() and not solo_psi:
+		if strict_3d and board._actor_models.p0.model.get_meta("catalogue_model_key") != "individual/" + defender_id:
+			push_error("Expected the requested defender model: " + defender_id)
+			quit(1)
+			return
 		await verify_defend(scene, board, defender_id, output)
 	if solo_psi:
 		scene._camera.position = board.cell_to_world(origin).lerp(board.cell_to_world(enemies[0].position), .5)
