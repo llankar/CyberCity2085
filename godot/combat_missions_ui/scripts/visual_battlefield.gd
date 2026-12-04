@@ -1,6 +1,7 @@
 extends "res://scripts/battlefield.gd"
 ## Original tactical board and geometry APIs; presentation overrides only.
 const ACTOR_LIGHT_LAYER := 1 << 1
+const BIPED_WALK_CYCLE_TILES := 1.0
 const NATIVE_FOG_PRIORITY := 100
 const LEGACY_SPECIALIST_MODELS := {
 	"enemy_corp_37_psi": "enemy_psi",
@@ -993,13 +994,14 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 			var socket := body.find_child("WeaponMuzzle", true, false) as Node3D
 			if socket != null:
 				actor.set_meta("weapon_muzzle_socket", socket)
-		if visual_key in [
-			"robot_k9_breacher",
-			"enemy_giant_robot_02_quadruped_siege",
-			"enemy_giant_robot_07_drone_carrier",
-			"enemy_giant_robot_09_spider_tank",
-		] and player.has_animation("Walk"):
-			actor.set_meta("walk_cycle_distance", 0.40 if visual_key == "robot_k9_breacher" else 0.72)
+		if player.has_animation("Walk") and kind in ["agent", "enemy", "robot"]:
+			var cycle_tiles := BIPED_WALK_CYCLE_TILES
+			if visual_key == "robot_k9_breacher":
+				cycle_tiles = 0.40
+			elif visual_key in ["enemy_giant_robot_02_quadruped_siege",
+					"enemy_giant_robot_07_drone_carrier", "enemy_giant_robot_09_spider_tank"]:
+				cycle_tiles = 0.72
+			actor.set_meta("walk_cycle_distance", cycle_tiles)
 		var wheel := body.find_child("VehicleWheel_*", true, false) as MeshInstance3D
 		if wheel == null:
 			wheel = body.find_child("CargoWheel_*", true, false) as MeshInstance3D

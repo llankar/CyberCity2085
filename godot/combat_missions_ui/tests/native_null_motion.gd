@@ -24,6 +24,8 @@ func run() -> void:
 	var token = combat._unit_tokens[key]
 	var player: AnimationPlayer = field.actor_animation_player(key)
 	assert(is_instance_valid(player) and not token.model_body_visible)
+	var actor: Node3D = field._actor_models[key].model
+	assert(float(actor.get_meta("walk_cycle_distance", 0.0)) > 0.0)
 	var unit: Dictionary = combat.player_units[index]
 	var origin: Vector2i = unit.position
 	combat._camera.position = field.cell_to_world(origin)
@@ -49,7 +51,13 @@ func run() -> void:
 	ap = unit.ap
 	combat._move_active_unit_to(destination)
 	assert(unit.position == destination and unit.ap == ap - 1)
-	await process_frame
+	var gait_advanced := false
+	for _frame in range(12):
+		await process_frame
+		if player.assigned_animation == "Walk" and float(actor.get_meta("walk_phase", 0.0)) > 0.0:
+			gait_advanced = true
+			break
+	assert(gait_advanced, "Walk must advance with movement on the tactical grid")
 	await capture(output, "move")
 	assert(player.assigned_animation == "Walk")
 	await create_timer(0.60).timeout
@@ -63,5 +71,7 @@ func run() -> void:
 	quit()
 
 func capture(output: String, phase: String) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
 	await RenderingServer.frame_post_draw
 	assert(root.get_texture().get_image().save_png(output.path_join(phase + ".png")) == OK)
