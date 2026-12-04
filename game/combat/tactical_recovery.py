@@ -165,6 +165,7 @@ def prepare_resume_payload(game_state, mission, session_id):
     from .godot_bridge import resolve_3d_map
 
     map_path = payload.get('map', {}).get('path')
+    payload['resume_asset_base_dir'] = Path.cwd().resolve().as_posix()
     payload.pop('resume_model_3d', None)
     if map_path and (model := resolve_3d_map(map_path)) is not None:
         payload['resume_model_3d'] = Path(model).resolve().as_posix()

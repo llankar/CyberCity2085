@@ -3061,3 +3061,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-SUPPORT-ENERGY-AUDIO — Route Titan Rail Shot and K-9 Shock Burst to the existing energy weapon audio.
 
 - [x] TACTICAL-ROCKET-NEAR-MISS — Show the missed rocket explosion beside the target at ground level.
+
+- [x] TACTICAL-RELOCATED-ASSET-ROOT — Resolve relative tactical assets from the current game directory after resuming a moved installation.

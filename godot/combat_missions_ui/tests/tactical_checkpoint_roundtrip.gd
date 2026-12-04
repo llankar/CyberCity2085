@@ -89,6 +89,8 @@ func run() -> void:
 	if not resume_model.is_empty():
 		assert(scene._battlefield.has_environment_model() == ("--qa-native-start" in args))
 		handoff["resume_model_3d"] = resume_model
+		handoff["resume_asset_base_dir"] = handoff.asset_base_dir
+		handoff["asset_base_dir"] = path.get_base_dir().path_join("previous-installation")
 	handoff.resume_snapshot.state.player_units[0].erase("base_ap")
 	if side == "player":
 		handoff.resume_snapshot.state.erase("heavy_strike_used")
@@ -119,6 +121,7 @@ func run() -> void:
 	assert(resumed.battle_started)
 	if not resume_model.is_empty():
 		assert(resumed._battlefield.has_environment_model())
+		assert(resumed.project_root == handoff.resume_asset_base_dir)
 	resumed.set_process(false)
 	var after := Checkpoint.capture(resumed)
 	var normalized: Dictionary = JSON.parse_string(JSON.stringify(after))

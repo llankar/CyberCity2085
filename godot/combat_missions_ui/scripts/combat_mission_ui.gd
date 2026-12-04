@@ -685,6 +685,8 @@ func _load_handoff() -> void:
 	handoff = parsed
 	ipc_pipe_path = str(handoff.get("ipc_pipe_path", ipc_pipe_path))
 	var base_from_json := str(handoff.get("asset_base_dir", "")).strip_edges()
+	if handoff.has("resume_snapshot"):
+		base_from_json = str(handoff.get("resume_asset_base_dir", base_from_json)).strip_edges()
 	if base_from_json != "":
 		project_root = base_from_json
 	else:

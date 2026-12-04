@@ -93,13 +93,18 @@ def test_legacy_recovery_resolves_3d_without_changing_tactical_identity(tmp_path
     original = json.loads(snapshot_path.with_name("handoff.json").read_text(encoding="utf-8"))
     assert "model_3d" not in original["map"]
 
+    relocated = tmp_path / "relocated"
+    relocated.mkdir()
+    monkeypatch.chdir(relocated)
     map_id = Path(original["map"]["path"]).stem
-    model = tmp_path / "maps_3d" / "recovered.glb"
+    model = relocated / "maps_3d" / "recovered.glb"
     model.parent.mkdir()
     model.touch()
-    atomic_json(tmp_path / "maps_3d.json", {map_id: "maps_3d/recovered.glb"})
+    atomic_json(relocated / "maps_3d.json", {map_id: "maps_3d/recovered.glb"})
     resume = prepare_resume_payload(state, mission, session_id)
     assert resume["map"] == original["map"]
+    assert resume["asset_base_dir"] == original["asset_base_dir"]
+    assert resume["resume_asset_base_dir"] == relocated.as_posix()
     assert resume["resume_model_3d"] == model.as_posix()
     assert resume["resume_snapshot"] == snapshot
     handoff = tmp_path / "resume.json"
