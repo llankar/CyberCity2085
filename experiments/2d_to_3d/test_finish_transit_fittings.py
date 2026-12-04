@@ -3,6 +3,7 @@ from types import SimpleNamespace
 import pytest
 
 from finish_transit_fittings import CAFE_CABINETS, PENTHOUSE_FITTINGS, finish
+from finish_transit_fittings import finish_signal_panels
 
 
 @pytest.mark.parametrize(("profile", "cabinets"), [
@@ -31,3 +32,25 @@ def test_cafe_weathering_only_changes_selected_cabinet_shells(profile, cabinets)
     assert [mesh["primitives"][0]["material"] for mesh in doc["meshes"]] == [3] * len(cabinets) + [1]
     assert all(mesh["primitives"][1]["material"] == 2 for mesh in doc["meshes"])
     assert materials[3]["pbrMetallicRoughness"]["baseColorTexture"] == {"index": 0}
+
+
+@pytest.mark.parametrize(("map_id", "prefix"), [
+    ("city_transit_train_tunnel", "Trackside signal cabinet"),
+    ("city_transit_metro_interchange", "Metro column maintenance panel"),
+])
+def test_signal_enamel_preserves_displays_and_nearby_geometry(map_id, prefix):
+    doc = {
+        "materials": [{"name": "Partition cap weathered", "pbrMetallicRoughness": {}},
+                      {"name": "Terminal display"}],
+        "nodes": [{"name": prefix, "mesh": 0}, {"name": "Nearby cabinet", "mesh": 1}],
+        "meshes": [{"primitives": [
+            {"material": 0, "attributes": {"POSITION": 1, "TEXCOORD_0": 2}},
+            {"material": 1, "attributes": {"POSITION": 3}},
+        ]} for _ in range(2)],
+        "bufferViews": [], "textures": [], "images": [],
+    }
+    assert finish_signal_panels(SimpleNamespace(doc=doc, bin=bytearray()), map_id) == 1
+    panel, display = doc["meshes"][0]["primitives"]
+    assert panel == {"material": 2, "attributes": {"POSITION": 1, "TEXCOORD_0": 2}}
+    assert display["material"] == 1 and doc["meshes"][1]["primitives"][0]["material"] == 0
+    assert len(doc["images"]) == 1

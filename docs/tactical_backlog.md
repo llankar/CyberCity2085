@@ -3200,3 +3200,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Patine du mobilier Bunker Command Post 04/09 et cadrage des baies centrales de Data Relay Room.
 
 - DONE — Texture du sol restaurée sous les sacs du Bunker Command Post pour la découpe du décor, variantes 04/09 vérifiées.
+
+- DONE — Boîtiers de signalisation Train Tunnel et panneaux Metro Interchange différenciés, sorties des voies vérifiées.

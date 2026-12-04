@@ -12,6 +12,34 @@ PENTHOUSE_FITTINGS = {"sw_cabinet", "se_cabinet", "sofa_n frame", "sofa_e frame"
                       "chair frame", "east_south_chairs frame"}
 
 
+def finish_signal_panels(glb: Glb, map_id: str) -> int:
+    """Distinguish signal and maintenance enclosures from the surrounding walls."""
+    from finish_wasteland_surfaces import add_surface_wear
+
+    prefix, color, seed = {
+        "city_transit_train_tunnel": ("Trackside signal cabinet", [.36, .23, .11, 1], 401),
+        "city_transit_metro_interchange": ("Metro column maintenance panel", [.22, .29, .20, 1], 402),
+    }[map_id]
+    doc = glb.doc
+    mesh_ids = {node["mesh"] for node in doc["nodes"] if node.get("name", "").startswith(prefix)}
+    panels = [part for mesh in sorted(mesh_ids) for part in doc["meshes"][mesh]["primitives"]
+              if doc["materials"][part["material"]]["name"] == "Partition cap weathered"
+              and "TEXCOORD_0" in part["attributes"]]
+    if not panels:
+        raise ValueError(f"No UV-mapped panels found for {prefix}")
+    material = deepcopy(doc["materials"][panels[0]["material"]])
+    material["name"] = f"{prefix} worn enamel"
+    texture = add_surface_wear(glb, material["name"], seed, 104, 119, 27)
+    material["pbrMetallicRoughness"].update(
+        baseColorFactor=color, baseColorTexture={"index": texture},
+        metallicFactor=.25, roughnessFactor=.92)
+    index = len(doc["materials"])
+    doc["materials"].append(material)
+    for part in panels:
+        part["material"] = index
+    return len(panels)
+
+
 def finish(glb: Glb, profile: str = "transit") -> int:
     materials = glb.doc["materials"]
     steel = next(material["pbrMetallicRoughness"] for material in materials
@@ -89,8 +117,11 @@ if __name__ == "__main__":
     profiles.add_argument("--cafe", dest="profile", action="store_const", const="cafe")
     profiles.add_argument("--inner-cafe", dest="profile", action="store_const", const="inner-cafe")
     profiles.add_argument("--inner-penthouse", dest="profile", action="store_const", const="inner-penthouse")
+    profiles.add_argument("--signal-panels", dest="profile", action="store_const", const="signal-panels")
     parser.set_defaults(profile="transit")
     args = parser.parse_args()
     model = Glb(args.source)
-    print(f"Finished {finish(model, args.profile)} service surfaces")
+    changed = (finish_signal_panels(model, args.source.stem)
+               if args.profile == "signal-panels" else finish(model, args.profile))
+    print(f"Finished {changed} service surfaces")
     model.save(args.output)
