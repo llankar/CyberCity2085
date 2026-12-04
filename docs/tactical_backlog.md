@@ -3146,3 +3146,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Revue rapprochée des garde-corps de Transit Plaza et contraste des blocs affaissés de Cratered Waterfront. TODO — sol sous l’épave à l’est du quai.
 
 - DONE — Texture du sol reprise sous les trois épaves routières de Cratered Waterfront. Le raccord reste légèrement sombre au zoom maximal.
+
+- DONE — Candidat Windows portable b3c740d3 : smoke, empreintes et trois démarrages 3D Godot embarqués. TODO — vérifier le package final après clôture des critères artistiques et tactiques.
