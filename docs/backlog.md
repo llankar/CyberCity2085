@@ -1529,3 +1529,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - IN_PROGRESS — Carabine de Rook. Axe horizontal et appui corrigés dans le candidat ; intégration selon l’arme équipée ouverte.
 
 - DONE — Sélectionner la carabine ou le pistolet de Rook en fonction de Plasma Burst ou Magnum Shot.
+
+- DONE — Vérifier l’animation et la bouche de la carabine avec les actions de Rook transmises par le pont sur Grid 7.

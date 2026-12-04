@@ -52,7 +52,9 @@ func run() -> void:
 	assert(rook.ap == ap - scene._action_ap_cost(fire_action))
 	var player: AnimationPlayer = field.actor_animation_player("p0")
 	var carbine: Array = actor.get_meta("carbine_equipment", [])
-	var uses_carbine := fire_action == "Plasma Burst" and not carbine.is_empty()
+	var uses_carbine := fire_action == "Plasma Burst"
+	if uses_carbine:
+		assert(not carbine.is_empty(), "Plasma Burst must use the authored carbine")
 	var fire_clip := "CarbineFire" if uses_carbine else "Shoot"
 	var deadline := Time.get_ticks_msec() + 1000
 	while player.assigned_animation != fire_clip and Time.get_ticks_msec() < deadline:
@@ -60,6 +62,10 @@ func run() -> void:
 	assert(player.assigned_animation == fire_clip)
 	var muzzle: Vector2 = field.weapon_muzzle_position("p0", scene._unit_tokens)
 	assert(muzzle.is_finite())
+	if uses_carbine:
+		var projectile: Dictionary = scene._visual_fx.effects.filter(
+			func(effect: Dictionary): return effect.kind == "plasma").front()
+		assert(muzzle.distance_to(projectile.from) < 0.5, "Effect must start at the carbine muzzle")
 	assert(actor.get_meta("drawn_equipment").all(func(part: Node3D): return part.is_visible_in_tree() != uses_carbine))
 	assert(carbine.all(func(part: Node3D): return part.is_visible_in_tree() == uses_carbine))
 	assert(actor.get_meta("melee_equipment").all(func(part: Node3D): return not part.is_visible_in_tree()))
@@ -99,10 +105,12 @@ func run() -> void:
 		actor = field._actor_models.p0.model
 		player = field.actor_animation_player("p0")
 	ap = rook.ap
-	scene._execute_action("Katana Slash")
+	var melee_action := "Katana Slash" if "Katana Slash" in rook.available_actions else "Silent Kill"
+	assert(melee_action in rook.available_actions)
+	scene._execute_action(melee_action)
 	scene._on_unit_clicked(0, true)
-	assert(rook.ap == ap - scene._action_ap_cost("Katana Slash"))
-	if not await capture_pose(player, "Melee", 0.5, args[2].path_join("katana-slash.png")):
+	assert(rook.ap == ap - scene._action_ap_cost(melee_action))
+	if not await capture_pose(player, "Melee", 0.5, args[2].path_join(melee_action.to_lower().replace(" ", "-") + ".png")):
 		quit(1)
 		return
 	assert(actor.get_meta("melee_equipment").all(func(part: Node3D): return part.is_visible_in_tree()))
