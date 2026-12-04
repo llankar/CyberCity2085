@@ -4018,10 +4018,11 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 		return VisualFX.THROW_RELEASE_TIME + VisualFX.THROW_FLIGHT_TIME
 	if kind == "psi" \
 			and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
+		var hive: bool = attacker.unit_data.get("visual_asset", "") == "enemy_mutant_19_hive_scarred"
 		if hit:
-			_visual_fx.burst("psi_strike", a, b)
+			_visual_fx.burst("hive_strike" if hive else "psi_strike", a, b)
 		else:
-			_visual_fx.burst("psi_fizzle", a, a.lerp(b, 0.72))
+			_visual_fx.burst("hive_fizzle" if hive else "psi_fizzle", a, a.lerp(b, 0.72))
 		return VisualFX.PSI_STRIKE_TRAVEL_TIME
 	var shots := 3 if "Burst" in action_name else 1
 	var shot_interval := 0.12

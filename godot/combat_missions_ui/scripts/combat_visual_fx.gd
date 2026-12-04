@@ -32,23 +32,28 @@ const EXPLOSIVE_THROWER := "enemy_raider_12_explosive_thrower"
 const LIGHTING = preload("res://scripts/visual_lighting.gd")
 var _glow: Texture2D
 
-func _draw_psi_strike(origin: Vector2, target: Vector2, age: float, px: float) -> void:
-	var violet := Color(0.78, 0.42, 1.0)
+func _draw_psi_strike(origin: Vector2, target: Vector2, age: float, px: float, hive: bool) -> void:
+	var color := Color(0.47, 1.0, 0.41) if hive else Color(0.78, 0.42, 1.0)
 	if age >= PSI_STRIKE_TRAVEL_TIME:
 		var phase := (age - PSI_STRIKE_TRAVEL_TIME) / PSI_STRIKE_RING_TIME
 		draw_arc(target, lerpf(5.0, 27.0, phase) * px, 0, TAU, 32,
-			Color(violet, 1.0 - phase), 2.5 * px, true)
+			Color(color, 1.0 - phase), 2.5 * px, true)
 		return
 	var progress := age / PSI_STRIKE_TRAVEL_TIME
+	if hive:
+		var heading := (target - origin).angle()
+		for ring in range(3):
+			draw_arc(origin, (7.0 + ring * 7.0 + progress * 10.0) * px,
+				heading - 1.0, heading + 1.0, 16, Color(color, (1.0 - progress) * .8), 1.5 * px, true)
 	var normal := (target - origin).normalized().orthogonal()
 	var points := PackedVector2Array()
 	for index in range(13):
 		var position := lerpf(maxf(0.0, progress - 0.44), progress, float(index) / 12.0)
 		points.append(origin.lerp(target, position) + normal * sin(position * TAU * 3.0 - age * 22.0)
 			* sin(position * PI) * 6.0 * px)
-	draw_polyline(points, Color(violet, 0.25), 8.0 * px, true)
-	draw_polyline(points, violet, 2.5 * px, true)
-	draw_circle(points[-1], 3.0 * px, Color(0.93, 0.79, 1.0), true)
+	draw_polyline(points, Color(color, 0.25), 8.0 * px, true)
+	draw_polyline(points, color, 2.5 * px, true)
+	draw_circle(points[-1], 3.0 * px, Color(.82, 1.0, .78) if hive else Color(.93, .79, 1.0), true)
 
 func _ready() -> void:
 	_glow = LIGHTING.glow_texture()
@@ -60,8 +65,8 @@ func burst(kind: String, origin: Vector2, target: Vector2, delay: float = 0.0,
 	var life := 0.65
 	if kind == "smoke": life = 2.4
 	elif kind in ["psi","heal","explosion"]: life = 1.15
-	elif kind == "psi_strike": life = PSI_STRIKE_TRAVEL_TIME + PSI_STRIKE_RING_TIME
-	elif kind == "psi_fizzle": life = PSI_STRIKE_TRAVEL_TIME
+	elif kind in ["psi_strike", "hive_strike"]: life = PSI_STRIKE_TRAVEL_TIME + PSI_STRIKE_RING_TIME
+	elif kind in ["psi_fizzle", "hive_fizzle"]: life = PSI_STRIKE_TRAVEL_TIME
 	elif kind == "plasma": life = 0.85
 	elif kind == "throw": life = THROW_FLIGHT_TIME
 	elif kind == "salvo_rocket": life = flight_time
@@ -94,8 +99,8 @@ func _draw() -> void:
 		if not hits_target and kind in BALLISTIC_KINDS:
 			var miss_offset := Vector2(36.0, 0.0) if kind == "rocket" else (b - a).normalized().orthogonal() * 18.0
 			b += miss_offset * px
-		if kind in ["psi_strike", "psi_fizzle"]:
-			_draw_psi_strike(a, b, age, px)
+		if kind in ["psi_strike", "psi_fizzle", "hive_strike", "hive_fizzle"]:
+			_draw_psi_strike(a, b, age, px, kind.begins_with("hive_"))
 			continue
 		if kind == "precision_warning":
 			var warning := Color(1.0, 0.36, 0.29, (1.0 - t) * 0.85)

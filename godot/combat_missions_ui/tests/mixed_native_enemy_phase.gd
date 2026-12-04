@@ -171,8 +171,9 @@ func run() -> void:
 					assert(fire_effects.any(func(effect: Dictionary): return muzzle.distance_to(effect.from) < 0.5),
 						"%s fire must start at its animated muzzle" % roles[index])
 				if roles[index] == "psi":
+					var expected_effects := ["hive_strike", "hive_fizzle"] if actors.psi == "enemy_mutant_19_hive_scarred" else ["psi_strike", "psi_fizzle"]
 					var origins: Array = scene._visual_fx.effects.filter(
-						func(effect: Dictionary): return effect.kind in ["psi_strike", "psi_fizzle"])
+						func(effect: Dictionary): return effect.kind in expected_effects)
 					assert(not origins.is_empty())
 					var model: Node3D = board._actor_models["e%d" % index].model
 					var bounds: AABB = model.get_meta("actor_bounds")
