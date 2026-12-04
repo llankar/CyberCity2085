@@ -658,6 +658,8 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 		var motion := target - actor.position
 		var wheel_radius := float(actor.get_meta("wheel_radius", 0.0))
 		var facing_offset := float(actor.get_meta("facing_offset", 0.0))
+		if token.model_action == "move" or (token.model_action == "idle" and actor.get_meta("last_action", "") == "move"):
+			facing_offset += float(actor.get_meta("walk_facing_offset", 0.0))
 		var already_placed := bool(actor.get_meta("placed", false))
 		var was_moving: bool = actor.get_meta("last_action", "") == "move"
 		var travelled: bool = already_placed and (token.model_action == "move" or was_moving)
@@ -973,6 +975,8 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		var player := players[0] as AnimationPlayer
 		actor.set_meta("animation_player", player)
 		if model_key == "individual/agent_diverse_04_trench_sniper":
+			# The reconstructed coat and face point along +X in this GLB.
+			actor.set_meta("walk_facing_offset", -PI * 0.5)
 			_restore_sniper_walk(actor, player)
 		var carbine := body.find_children("EquipmentCarbine_*", "Node3D", true, false)
 		for part: Node3D in carbine:
@@ -1099,15 +1103,21 @@ func _restore_sniper_walk(actor: Node3D, player: AnimationPlayer) -> void:
 		if bone < 0:
 			continue
 		var rest := skeleton.get_bone_rest(bone).basis.get_rotation_quaternion()
+		var parent := skeleton.get_bone_parent(bone)
+		var parent_basis := skeleton.global_basis * skeleton.get_bone_global_rest(parent).basis
+		var up := (parent_basis.inverse() * actor.global_basis.y).normalized()
+		var gait_yaw := Quaternion(up, PI * 0.5)
 		var stance := Quaternion.IDENTITY
 		if bone_name.begins_with("thigh_"):
-			var parent := skeleton.get_bone_parent(bone)
-			var parent_basis := skeleton.global_basis * skeleton.get_bone_global_rest(parent).basis
-			var forward := (parent_basis.inverse() * actor.global_basis.z).normalized()
-			stance = Quaternion(forward, deg_to_rad(-12.0 if bone_name.ends_with("_l") else 12.0))
+			var old_forward := (parent_basis.inverse() * actor.global_basis.z).normalized()
+			var new_forward := (parent_basis.inverse() * actor.global_basis.x).normalized()
+			var side := 1.0 if bone_name.ends_with("_l") else -1.0
+			stance = Quaternion(new_forward, deg_to_rad(10.0 * side)) \
+				* Quaternion(old_forward, deg_to_rad(-21.0 * side))
 		for key in walk.track_get_key_count(track):
 			var pose: Quaternion = walk.track_get_key_value(track, key)
-			walk.track_set_key_value(track, key, (stance * rest.slerp(pose, 2.5)).normalized())
+			var swing := rest.slerp(pose, 2.0) * rest.inverse()
+			walk.track_set_key_value(track, key, (stance * gait_yaw * swing * gait_yaw.inverse() * rest).normalized())
 	var library := player.get_animation_library("").duplicate() as AnimationLibrary
 	library.remove_animation("Walk")
 	library.add_animation("Walk", walk)
