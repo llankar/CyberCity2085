@@ -470,7 +470,9 @@ func _create_float_text(text: String, color: Color) -> Label:
 	var tween := label.create_tween()
 	tween.tween_property(label,"modulate:a",0.0,0.65).set_delay(0.45)
 	if not is_zero_approx(rise):
-		tween.parallel().tween_property(label,"position:y",start.y-rise,1.1)
+		var motion := label.create_tween()
+		motion.tween_property(label,"position:y",start.y-rise,1.1)
+		label.set_meta("feedback_motion", motion)
 	tween.tween_callback(label.queue_free)
 	return label
 
@@ -485,12 +487,31 @@ func _sync_impact_leader(leader: Line2D) -> void:
 	if leader.get_point_count() != 2 or leader.get_point_position(0) != edge or leader.get_point_position(1) != tip:
 		leader.points = PackedVector2Array([edge, tip])
 
+func reflow_impact(label: Label) -> void:
+	var canvas := get_global_transform_with_canvas()
+	var bar := _health_bar_rect()
+	var view := get_viewport_rect().grow(-6.0)
+	if not view.intersects(canvas * bar):
+		return
+	var motion := label.get_meta("feedback_motion", null) as Tween if label.has_meta("feedback_motion") else null
+	if motion != null:
+		motion.kill()
+	var extent := label.get_combined_minimum_size() * label.scale
+	var gap := 5.0 * label.scale.y
+	var start := Vector2(bar.get_center().x - extent.x * 0.5, bar.position.y - extent.y - gap)
+	var placement := _space_feedback(start, extent, canvas, view, 0.0, label)
+	label.position = Vector2(placement.x, placement.y)
+	label.set_meta("feedback_end_y", label.position.y)
+	var leader := label.get_node_or_null("TargetLeader") as Line2D
+	if leader != null:
+		_sync_impact_leader(leader)
+
 func _space_feedback(start: Vector2, extent: Vector2, canvas: Transform2D, view: Rect2,
-		rise: float) -> Vector3:
+		rise: float, ignored_label: Label = null) -> Vector3:
 	var bounds := canvas * Rect2(start, extent)
 	var neighbors: Array[Rect2] = []
 	for other: Label in get_tree().get_nodes_in_group("combat_impact_labels"):
-		if other.get_viewport() != get_viewport():
+		if other == ignored_label or other.get_viewport() != get_viewport():
 			continue
 		if not other.is_visible_in_tree() or other.modulate.a < 0.1:
 			continue

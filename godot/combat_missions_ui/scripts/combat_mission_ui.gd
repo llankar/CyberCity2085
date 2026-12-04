@@ -552,6 +552,12 @@ func _apply_pending_camera_rotation() -> void:
 	_resize_tokens()
 	_sync_display()
 	_frame_squad(zoom_fraction)
+	_camera.force_update_scroll()
+	if visual_mode:
+		await RenderingServer.frame_post_draw
+		for label: Label in get_tree().get_nodes_in_group("combat_impact_labels"):
+			if label.get_viewport() == get_viewport() and label.is_visible_in_tree() and label.modulate.a >= 0.1:
+				label.get_parent().reflow_impact(label)
 
 func _resize_tokens() -> void:
 	# Called after NOTIFICATION_RESIZED: update every live token's card dimensions

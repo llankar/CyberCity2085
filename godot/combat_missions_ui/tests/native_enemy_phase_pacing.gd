@@ -568,6 +568,17 @@ func check_dense_feedback(scene, output: String) -> bool:
 	if not rotated or not leaders.all(impact_leader_reaches_recipient):
 		push_error("Displaced impact markers lost their targets during camera rotation")
 		return false
+	bars.clear()
+	for token in scene._unit_tokens.values():
+		if token.is_visible_in_tree() and token.unit_id < 1000 and token.displayed_hp() > 0:
+			bars.append(token.get_global_transform_with_canvas() * token._health_bar_rect())
+	label_bounds.clear()
+	for label in labels:
+		var bounds := label.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, label.get_combined_minimum_size())
+		if not view.encloses(bounds) or bars.any(func(bar: Rect2): return bar.intersects(bounds)) or label_bounds.any(func(rect: Rect2): return rect.intersects(bounds)):
+			push_error("Impact text overlaps after camera rotation: " + label.text)
+			return false
+		label_bounds.append(bounds)
 	if root.get_texture().get_image().save_png(output.path_join("dense-feedback-rotated.png")) != OK:
 		return false
 	print("DENSE_IMPACT_TEXT_PASS ", labels.size(), " labels across ", bars.size(),
@@ -581,8 +592,9 @@ func impact_leader_reaches_recipient(leader: Line2D) -> bool:
 	var token = label.get_parent()
 	var bar: Rect2 = token._health_bar_rect()
 	var anchor := label.position + leader.points[1] * label.scale
-	return is_equal_approx(anchor.x, bar.get_center().x) and (
-		is_equal_approx(anchor.y, bar.position.y) or is_equal_approx(anchor.y, bar.end.y))
+	var pixel: Vector2 = token._screen_pixel()
+	return absf(anchor.x - bar.get_center().x) < pixel.x * 0.1 and (
+		minf(absf(anchor.y - bar.position.y), absf(anchor.y - bar.end.y)) < pixel.y * 0.1)
 
 
 func compare_composition_action(scene, origin: Vector2i, occupied: Array, support: bool, output: String) -> void:
