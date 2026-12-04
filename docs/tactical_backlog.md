@@ -3168,3 +3168,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Alerte de visée ancrée au sniper 3D, évitement vérifié en combat mixte sur Convoy Crossing.
 
 - DONE — Arcs de mêlée ancrés aux deux modèles 3D dans Server Room, katana, couteau et attaques ennemies.
+
+- IN_PROGRESS — Gasmask : lissage du raccord testé sous Blender. Le pan de vêtement reste entraîné par le poignet ; une séparation géométrique propre reste nécessaire.
