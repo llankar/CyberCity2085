@@ -7,8 +7,9 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 3 or (args.size() == 4 and args[3] == "--plasma"),
-		"Expected handoff, candidate actor directory, output directory and optional plasma case")
+	assert(args.size() == 3 or (args.size() == 4 and args[3] in ["--plasma", "--overwatch"]),
+		"Expected handoff, actor directory, output directory and optional plasma or overwatch case")
+	var reaction := "--overwatch" in args
 	var fire_action := "Plasma Burst" if args.size() == 4 else "Magnum Shot"
 	root.size = Vector2i(1920, 1080)
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
@@ -47,9 +48,20 @@ func run() -> void:
 	assert(actor.has_meta("weapon_muzzle_socket") or actor.has_meta("weapon_muzzle_skeleton"))
 	var ap: int = rook.ap
 	scene._on_unit_clicked(0, false)
-	scene._execute_action(fire_action)
-	scene._on_unit_clicked(0, true)
-	assert(rook.ap == ap - scene._action_ap_cost(fire_action))
+	if reaction:
+		assert(scene._overwatch_weapon(rook) == fire_action)
+		scene._execute_action("Overwatch")
+		assert(scene.overwatch_indices == [0])
+		scene._trigger_overwatch(0)
+		assert(scene.overwatch_indices.is_empty())
+		var reaction_events: int = scene.combat_log.count("Rook fires on overwatch.")
+		assert(reaction_events == 1)
+		scene._trigger_overwatch(0)
+		assert(scene.combat_log.count("Rook fires on overwatch.") == reaction_events)
+	else:
+		scene._execute_action(fire_action)
+		scene._on_unit_clicked(0, true)
+	assert(rook.ap == ap - scene._action_ap_cost("Overwatch" if reaction else fire_action))
 	var player: AnimationPlayer = field.actor_animation_player("p0")
 	var carbine: Array = actor.get_meta("carbine_equipment", [])
 	var uses_carbine := fire_action == "Plasma Burst"
@@ -127,7 +139,8 @@ func run() -> void:
 		return
 	assert(actor.get_meta("melee_equipment").all(func(part: Node3D): return not part.is_visible_in_tree()))
 	assert(actor.get_meta("drawn_equipment").all(func(part: Node3D): return not part.is_visible_in_tree()))
-	print("NATIVE_ROOK_EQUIPMENT_PASS action=", fire_action, " fire_ap=", fire_ap, " muzzle=", muzzle, " heal=4")
+	print("NATIVE_ROOK_EQUIPMENT_PASS action=", fire_action, " overwatch=", reaction,
+		" fire_ap=", fire_ap, " muzzle=", muzzle, " heal=4")
 	quit()
 
 
