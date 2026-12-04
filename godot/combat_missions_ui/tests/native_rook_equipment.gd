@@ -7,7 +7,9 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 3, "Expected handoff, candidate actor directory and output directory")
+	assert(args.size() == 3 or (args.size() == 4 and args[3] == "--plasma"),
+		"Expected handoff, candidate actor directory, output directory and optional plasma case")
+	var fire_action := "Plasma Burst" if args.size() == 4 else "Magnum Shot"
 	root.size = Vector2i(1920, 1080)
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
 	scene.handoff_path = args[0]
@@ -22,7 +24,7 @@ func run() -> void:
 	for ally: Dictionary in scene.player_units:
 		occupied.append(ally.position)
 	var adjacent: Array[Vector2i] = field.reachable_cells(rook.position, 1, occupied)
-	assert(not adjacent.is_empty() and "Magnum Shot" in rook.available_actions)
+	assert(not adjacent.is_empty() and fire_action in rook.available_actions)
 	var hostile: Dictionary = scene.enemy_units[0]
 	hostile.merge({"position": adjacent[0], "hp": 70, "max_hp": 70}, true)
 	scene._spawn_all_tokens()
@@ -36,9 +38,9 @@ func run() -> void:
 	assert(actor.has_meta("weapon_muzzle_socket") or actor.has_meta("weapon_muzzle_skeleton"))
 	var ap: int = rook.ap
 	scene._on_unit_clicked(0, false)
-	scene._execute_action("Magnum Shot")
+	scene._execute_action(fire_action)
 	scene._on_unit_clicked(0, true)
-	assert(rook.ap == ap - scene._action_ap_cost("Magnum Shot"))
+	assert(rook.ap == ap - scene._action_ap_cost(fire_action))
 	var player: AnimationPlayer = field.actor_animation_player("p0")
 	var deadline := Time.get_ticks_msec() + 1000
 	while player.assigned_animation != "Shoot" and Time.get_ticks_msec() < deadline:
@@ -65,8 +67,8 @@ func run() -> void:
 	scene._camera.position = field.actor_body_center("p0")
 	scene._camera.force_update_scroll()
 	await RenderingServer.frame_post_draw
-	assert(root.get_texture().get_image().save_png(args[2].path_join("magnum-shot.png")) == OK)
-	var magnum_ap: int = ap - rook.ap
+	assert(root.get_texture().get_image().save_png(args[2].path_join(fire_action.to_lower().replace(" ", "-") + ".png")) == OK)
+	var fire_ap: int = ap - rook.ap
 	await create_timer(0.65).timeout
 	ap = rook.ap
 	scene._execute_action("Katana Slash")
@@ -88,7 +90,7 @@ func run() -> void:
 		return
 	assert(actor.get_meta("melee_equipment").all(func(part: Node3D): return not part.is_visible_in_tree()))
 	assert(actor.get_meta("drawn_equipment").all(func(part: Node3D): return not part.is_visible_in_tree()))
-	print("NATIVE_ROOK_EQUIPMENT_PASS magnum_ap=", magnum_ap, " muzzle=", muzzle, " heal=4")
+	print("NATIVE_ROOK_EQUIPMENT_PASS action=", fire_action, " fire_ap=", fire_ap, " muzzle=", muzzle, " heal=4")
 	quit()
 
 

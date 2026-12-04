@@ -1519,3 +1519,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - DONE — Rapprocher les preuves de capture du catalogue complet avec les empreintes du portable actuel.
 
 - DONE — Rejouer le tir au Magnum, le katana et les soins de Rook avec le Godot et le GLB du portable actuel.
+
+- IN_PROGRESS — Carabine de Rook. Montage candidat et déclenchement de Plasma Burst vérifiés, revue du contact et sélection selon l’équipement ouvertes.
