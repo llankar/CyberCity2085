@@ -3170,3 +3170,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Arcs de mêlée ancrés aux deux modèles 3D dans Server Room, katana, couteau et attaques ennemies.
 
 - IN_PROGRESS — Gasmask : lissage du raccord testé sous Blender. Le pan de vêtement reste entraîné par le poignet ; une séparation géométrique propre reste nécessaire.
+
+- IN_PROGRESS — Gasmask : les deux variantes de découpe locale ouvrent le vêtement ou recréent le pont déformant. Repartir d’un corps articulé propre.
