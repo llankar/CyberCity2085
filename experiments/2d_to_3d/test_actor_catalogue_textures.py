@@ -108,11 +108,15 @@ def test_individual_actor_catalogue_has_embedded_colour_textures():
             for primitive in mesh["primitives"]
             if "material" in primitive
         }
-        colour_images = [
-            model["images"][model["textures"][slot["index"]]["source"]]
+        colour_textures = [
+            model["textures"][slot["index"]]
             for material_id in material_ids
             if (slot := model["materials"][material_id].get("pbrMetallicRoughness", {}).get("baseColorTexture"))
         ]
+        colour_images = []
+        for texture in colour_textures:
+            source = texture.get("extensions", {}).get("EXT_texture_webp", texture)["source"]
+            colour_images.append(model["images"][source])
         assert colour_images, key
         assert all(image.get("bufferView") is not None and "uri" not in image for image in colour_images), key
 
@@ -134,7 +138,7 @@ def test_holo_hacker_has_armed_and_cyberpsychic_combat_clips():
     assert any(model.doc["nodes"][index].get("name") == "WeaponMuzzle" for index in hand["children"])
 
 
-def test_samurai_uses_distinct_skinned_melee_and_ranged_equipment():
+def test_samurai_uses_distinct_hand_bound_melee_and_ranged_equipment():
     from glb_document import Glb
     from portable_catalogue import LAB, portable_actor_exports
 
@@ -144,8 +148,10 @@ def test_samurai_uses_distinct_skinned_melee_and_ranged_equipment():
     assert {clip["name"] for clip in model["animations"]} >= {
         "Idle", "Walk", "Shoot", "Melee", "Hit", "CoverStudy", "Death"
     }
-    for name in ("EquipmentMelee_Katana", "EquipmentDrawn_barrel"):
-        assert "skin" in next(node for node in model["nodes"] if node.get("name") == name)
+    hand = next(index for index, node in enumerate(model["nodes"]) if node.get("name") == "DEF-hand.R")
+    assert any(hand in skin["joints"] for skin in model["skins"])
+    equipment = {model["nodes"][index].get("name") for index in model["nodes"][hand]["children"]}
+    assert {"EquipmentMelee_Katana", "EquipmentDrawn_barrel"} <= equipment
     assert any(node.get("name") == "WeaponMuzzle" for node in model["nodes"])
 
 

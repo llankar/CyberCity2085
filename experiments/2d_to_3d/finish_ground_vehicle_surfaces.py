@@ -19,6 +19,11 @@ SERVICE_TRUCKS = (
     "vehicle_terrestrial_military_08_mine_clearer",
     "vehicle_terrestrial_military_09_anti_air_truck",
 )
+CIVIL_SERVICE = (
+    "vehicle_terrestrial_civil_03_street_food_truck",
+    "vehicle_terrestrial_civil_04_armored_ambulance",
+    "vehicle_terrestrial_civil_10_bus_shuttle",
+)
 
 
 def surface_map(albedo):
@@ -146,11 +151,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("staging", type=Path)
-    parser.add_argument("--service-trucks", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--service-trucks", action="store_true")
+    group.add_argument("--civil-service", action="store_true")
     args = parser.parse_args()
     if args.source.resolve() == args.staging.resolve():
         parser.error("Use a separate staging directory")
     args.staging.mkdir(parents=True, exist_ok=True)
-    for vehicle in SERVICE_TRUCKS if args.service_trucks else VEHICLES:
+    vehicles = CIVIL_SERVICE if args.civil_service else SERVICE_TRUCKS if args.service_trucks else VEHICLES
+    for vehicle in vehicles:
         filename = vehicle + ".glb"
         finish(args.source / filename, args.staging / filename)
