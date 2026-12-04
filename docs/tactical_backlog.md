@@ -3084,3 +3084,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 
 - [x] 3D-CYBER-CAFE-FLOOR — DONE. Carrelage sous les consoles intégré et comparé dans Godot natif.
 - [ ] 3D-CYBER-CAFE-FIXTURES — TODO. Habiller les façades uniformes des consoles et armoires.
+- [x] 3D-CYBER-CAFE-STATIONS — DONE. Huit postes individuels intégrés. Les armoires restent suivies sous 3D-CYBER-CAFE-FIXTURES.
