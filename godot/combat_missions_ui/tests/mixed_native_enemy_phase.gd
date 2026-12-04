@@ -148,6 +148,8 @@ func run() -> void:
 		scene._camera.position = board.cell_to_world(origin).lerp(board.cell_to_world(enemies[0].position), .5)
 		scene._camera.zoom = Vector2.ONE * scene._close_zoom()
 		scene._camera.force_update_scroll()
+		await RenderingServer.frame_post_draw
+		assert(root.get_texture().get_image().save_png(output.path_join("psi-idle.png")) == OK)
 	if generated:
 		scene._camera.position = board.cell_to_world(origin).lerp(board.cell_to_world(enemies[1].position), 0.5)
 		scene._camera.zoom = Vector2.ONE * scene._close_zoom()

@@ -3109,3 +3109,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-PRODUCTION-ANIMATION-CONTRACT — DONE. Catalogue exact chargé, cast de Hive Scarred couvert.
 - [x] 3D-HIVE-SCARRED-CAST — DONE. Deux phases ennemies natives, dont un lancer isolé.
 - [x] 3D-HIVE-SCARRED-PSI-ACCENTS — DONE. Rayon vert et arcs vérifiés en combat natif.
+- [x] 3D-HIVE-SCARRED-MATERIAL — DONE. Matières retouchées et comparées au repos et en combat.
