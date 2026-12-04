@@ -34,3 +34,5 @@
 - DONE — Orientation des unités 3D vérifiée après un déplacement en L et rotation de caméra.
 
 - DONE — Tons de peau de Hive Scarred affinés et vérifiés au repos et en PsiCast.
+
+- DONE — Dernières retouches associées à leurs empreintes dans la sélection des 352 GLB.
