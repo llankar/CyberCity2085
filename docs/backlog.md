@@ -1537,3 +1537,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - DONE — Faire partir le traceur de Longshot du canon de son fusil 3D intégré.
 
 - DONE — Corriger le pan de manteau de Longshot qui s’étire pendant le tir de précision.
+
+- DONE — Metro Interchange : restaurer le pavage sous la borne occultable et préserver les rails. Revue des autres familles de cartes et livraison finale ouvertes.

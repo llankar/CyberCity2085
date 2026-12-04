@@ -174,6 +174,14 @@ def restore_donor_pavement(floor, original, survey, donors, *, water_only=False,
         floor.paste(patch,(left,top),alpha)
     return floor
 
+def restore_metro_kiosk_floor(floor):
+    """Continue concourse paving beneath the removable information kiosk."""
+    survey = {"canvas_size": (960, 540), "walls": [
+        {"id": "center_kiosk", "rect": (426, 190, 536, 276)},
+    ]}
+    return restore_donor_pavement(floor, floor, survey, {"center_kiosk": (393, 210, 424, 263)}, opacity=1.0)
+
+
 def restore_bunker_sandbag_floor(floor):
     """Put steel floor detail under the bunker sandbag cutaways."""
     survey = {"canvas_size": (980, 552), "walls": [
@@ -597,6 +605,8 @@ def main():
         result = restore_cafe_gaming_floor(result, original, survey, Image.fromarray(mask), args.map)
     if args.map in {"wasteland_inner_04_bunker_command_post", "wasteland_inner_09_bunker_command_post"}:
         result = restore_bunker_sandbag_floor(result)
+    if args.map == "city_transit_metro_interchange":
+        result = restore_metro_kiosk_floor(result)
     result.save(out/'floor.png')
     Image.fromarray(mask).save(out/'replacement_mask.png')
     assert source.read_bytes()==raw

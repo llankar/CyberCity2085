@@ -13,7 +13,8 @@ from PIL import Image, ImageDraw, ImageFilter
 from glb_document import Glb
 from finish_cafe_floor import replace_floor_image
 from prepare_floor248 import (
-    CRATERED_ROAD_WRECK_DONORS, restore_bunker_sandbag_floor, restore_cratered_skiff_water, restore_donor_pavement,
+    CRATERED_ROAD_WRECK_DONORS, restore_bunker_sandbag_floor, restore_cratered_skiff_water,
+    restore_donor_pavement, restore_metro_kiosk_floor,
 )
 
 
@@ -513,9 +514,14 @@ if __name__ == "__main__":
     parser.add_argument("--skiff-water-only", action="store_true")
     parser.add_argument("--waterfront-enamel-only", action="store_true")
     parser.add_argument("--bunker-sandbag-floor-only", action="store_true")
+    parser.add_argument("--metro-kiosk-floor-only", action="store_true")
     args = parser.parse_args()
     model = Glb(args.source)
-    if args.bunker_sandbag_floor_only:
+    if args.metro_kiosk_floor_only:
+        if args.source.stem != "city_transit_metro_interchange":
+            parser.error("--metro-kiosk-floor-only is specific to Metro Interchange")
+        repair_embedded_floor(model, "Original interior floor", restore_metro_kiosk_floor)
+    elif args.bunker_sandbag_floor_only:
         if args.source.stem != "wasteland_inner_04_bunker_command_post":
             parser.error("--bunker-sandbag-floor-only is specific to Bunker Command Post")
         repair_embedded_floor(model, "Original interior floor", restore_bunker_sandbag_floor)

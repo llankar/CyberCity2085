@@ -183,3 +183,18 @@ def test_skiff_water_repair_preserves_the_surrounding_quay():
     assert restored.getpixel((633, 415)) == water
     assert restored.getpixel((694, 480)) == water
     assert restored.crop((710, 365, 747, 429)).tobytes() == floor.crop((710, 365, 747, 429)).tobytes()
+
+def test_metro_kiosk_repair_preserves_the_adjacent_track():
+    from PIL import ImageDraw
+    from prepare_floor248 import restore_metro_kiosk_floor
+
+    pavement = (85, 95, 105)
+    floor = Image.new("RGB", (960, 540), pavement)
+    draw = ImageDraw.Draw(floor)
+    draw.rectangle((443, 207, 519, 259), fill=(15, 20, 25))
+    draw.rectangle((0, 282, 959, 305), fill=(130, 102, 52))
+
+    restored = restore_metro_kiosk_floor(floor)
+
+    assert restored.getpixel((480, 233)) == pavement
+    assert restored.crop((0, 282, 960, 306)).tobytes() == floor.crop((0, 282, 960, 306)).tobytes()

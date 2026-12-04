@@ -21,6 +21,7 @@ func run() -> void:
 	var reference_catalog := ""
 	var focus_object := ""
 	var native_focus := ""
+	var expose_focus_floor := "--expose-focus-floor" in args
 	var portable_root := ""
 	var asset_root := ""
 	var tracked_move_actor := ""
@@ -80,6 +81,9 @@ func run() -> void:
 		fingerprint = (fingerprint + ":four-angles").sha256_text()
 	if not native_focus.is_empty():
 		fingerprint = (fingerprint + ":native-focus:" + native_focus).sha256_text()
+	if expose_focus_floor:
+		assert(not native_focus.is_empty(), "A floor review needs a focus mesh")
+		fingerprint = (fingerprint + ":expose-focus-floor").sha256_text()
 	if "--check-pod-cutaway" in args:
 		fingerprint = (fingerprint + ":check-pod-cutaway").sha256_text()
 	var focus_art: Dictionary=preload("res://scripts/environment_catalog.gd").art_maps().duplicate(true)
@@ -250,6 +254,7 @@ func run() -> void:
 					scene._camera.position=scene._battlefield.uv_to_world(Vector2((b[0]+b[2])*.5,(b[1]+b[3])*.5))+Vector2(0,scene.size.y*.06/scene._camera.zoom.y)
 					scene._camera.force_update_scroll()
 					break
+			var floor_occluder: Node3D
 			if not native_focus.is_empty():
 				var board = scene._battlefield
 				var mesh := board._environment_view.find_child(native_focus, true, false) as MeshInstance3D
@@ -257,6 +262,9 @@ func run() -> void:
 					push_error("Missing native focus mesh: " + native_focus)
 					quit(1)
 					return
+				if expose_focus_floor:
+					floor_occluder = mesh.get_parent() as Node3D
+					assert(floor_occluder != null and str(floor_occluder.name).begins_with("Occludable_"))
 				var visible_cells := {}
 				for row in board.GRID_ROWS:
 					for column in board.GRID_COLS:
@@ -269,6 +277,13 @@ func run() -> void:
 			await RenderingServer.frame_post_draw
 			var path := output.path_join("%s-%dx%d%s.png"%[name,dimensions.x,dimensions.y,"-before" if baseline else ""])
 			assert(root.get_texture().get_image().save_png(path)==OK)
+			if is_instance_valid(floor_occluder):
+				var was_visible := floor_occluder.visible
+				floor_occluder.hide()
+				await process_frame
+				await RenderingServer.frame_post_draw
+				assert(root.get_texture().get_image().save_png(path.get_basename() + "-floor.png") == OK)
+				floor_occluder.visible = was_visible
 			if "--entities" in args and not scene.vehicle_units.is_empty():
 				var original_position: Vector2=scene._camera.position
 				var original_zoom: Vector2=scene._camera.zoom
