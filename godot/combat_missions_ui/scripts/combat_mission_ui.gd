@@ -3600,7 +3600,7 @@ func _configure_visual_hud() -> void:
 func _set_visual_quality(level: int) -> void:
 	var rebuild_depth := (visual_quality==0)!=(clampi(level,0,2)==0)
 	visual_quality = clampi(level, 0, 2)
-	if rebuild_depth and visual_mode and battle_started:
+	if rebuild_depth and visual_mode and battle_started and not _battlefield.has_environment_model():
 		_build_visual_obstacles()
 		_update_visual_context()
 		return

@@ -5,6 +5,8 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := Array(OS.get_cmdline_user_args())
+	var low_quality := args.has("--low-quality")
+	args.erase("--low-quality")
 	var model_id := "robot_support"
 	if args.has("--breacher"): model_id = "robot_k9_breacher"
 	elif args.has("--titan"): model_id = "robot_titan_combat"
@@ -21,13 +23,13 @@ func run() -> void:
 		"robot_support": ["EMP Pulse", "Sensor Lock"],
 	}[model_id]
 	for action: String in actions:
-		if not await check_pulse(catalogue, output, map_id, action, model_id):
+		if not await check_pulse(catalogue, output, map_id, action, model_id, low_quality):
 			quit(1)
 			return
 	print("NATIVE_RECON_FEEDBACK_PASS")
 	quit()
 
-func check_pulse(catalogue: String, output: String, map_id: String, action: String, model_id: String) -> bool:
+func check_pulse(catalogue: String, output: String, map_id: String, action: String, model_id: String, low_quality: bool) -> bool:
 	root.size = Vector2i(1920, 1080)
 	var actor_name: String = {"robot_k9_breacher": "K-9 Breacher", "robot_titan_combat": "Titan", "robot_support": "Phantom", "power_armor_aegis": "Aegis"}[model_id]
 	var asset_type: String = {"robot_support": "support_robot", "power_armor_aegis": "power_armor"}.get(model_id, "combat_robot")
@@ -51,6 +53,9 @@ func check_pulse(catalogue: String, output: String, map_id: String, action: Stri
 	scene.handoff_path = handoff
 	root.add_child(scene)
 	await create_timer(0.25).timeout
+	if low_quality:
+		scene._set_visual_quality(0)
+		assert(scene._visual_fx.quality == 0)
 	if model_id == "robot_support":
 		var available: Array = scene.player_units[0].available_actions
 		assert("EMP Pulse" in available and "Sensor Lock" in available and "Missile Salvo" not in available)

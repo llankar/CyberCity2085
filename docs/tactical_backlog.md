@@ -3028,3 +3028,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Associer les pictogrammes PSI, mêlée et explosifs aux actions encore identifiées comme tir générique.
 
 - DONE — Renforcer le contraste de Sensor Lock sur les cibles lumineuses.
+
+- DONE — Appliquer le changement de qualité en combat 3D et garder le verrouillage lisible en Low.
