@@ -54,3 +54,5 @@
 - DONE — Texture du sol sous les deux conduites ouest de Maintenance Tunnel 12.
 
 - DONE — Texture du sol sous les baies serveur de Data Vault 15.
+
+- DONE — Texture du sol sous le processeur central de Data Vault 15.

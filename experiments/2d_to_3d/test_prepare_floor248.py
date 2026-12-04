@@ -338,3 +338,19 @@ def test_vault_rack_floor_restores_eight_footprints_and_keeps_central_aisle():
             assert grain.stddev[0] > 4 and abs(grain.mean[0] - 47) < 6
     aisle = (306, 90, 660, 450)
     assert repaired.crop(aisle).tobytes() == floor.crop(aisle).tobytes()
+
+
+def test_vault_core_restores_deck_inside_the_rim_only():
+    from PIL import ImageDraw, ImageStat
+    from prepare_floor248 import restore_data_vault_core_floor
+
+    floor = Image.new("RGB", (960, 540), (33, 54, 91))
+    draw = ImageDraw.Draw(floor)
+    for x in range(402, 425, 2):
+        draw.line((x, 245, x, 284), fill=(84, 105, 142))
+    repaired = restore_data_vault_core_floor(floor)
+    detail = ImageStat.Stat(repaired.crop((461, 247, 501, 278)))
+    assert detail.stddev[2] > 4 and abs(detail.mean[2] - 91) < 5
+    assert repaired.getpixel((437, 224)) == floor.getpixel((437, 224))
+    rim = (525, 222, 537, 307)
+    assert repaired.crop(rim).tobytes() == floor.crop(rim).tobytes()

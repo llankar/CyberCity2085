@@ -285,6 +285,19 @@ def restore_data_vault_rack_floor(floor):
                                  opacity=1.0, preserve_lighting=True)
 
 
+def restore_data_vault_core_floor(floor):
+    """Regrain the exposed octagonal footprint without repainting the rim."""
+    survey = {
+        "canvas_size": (960, 540),
+        "walls": [{"id": "core", "polygon": [
+            (447, 222), (513, 222), (524, 238), (524, 289),
+            (510, 305), (450, 305), (436, 289), (436, 238),
+        ]}],
+    }
+    return restore_donor_pavement(floor, floor, survey, {"core": (402, 245, 425, 285)},
+                                 opacity=1.0, preserve_lighting=True)
+
+
 def restore_maintenance_conduit_floor(floor):
     # Use the projected pipe and elbow footprints. The strips avoid the
     # detailed cable runs drawn alongside the conduits.
@@ -767,7 +780,7 @@ def main():
     if args.map == "cybercity_inner_12_maintenance_tunnel":
         result = restore_maintenance_conduit_floor(result)
     if args.map == "cybercity_inner_15_data_vault":
-        result = restore_data_vault_rack_floor(result)
+        result = restore_data_vault_core_floor(restore_data_vault_rack_floor(result))
     result.save(out/'floor.png')
     Image.fromarray(mask).save(out/'replacement_mask.png')
     assert source.read_bytes()==raw
