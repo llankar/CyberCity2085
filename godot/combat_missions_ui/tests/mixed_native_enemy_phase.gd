@@ -20,6 +20,7 @@ func run() -> void:
 	if args.size() >= 4:
 		actors["psi"] = args[3]
 	var generated := args.size() >= 5
+	var legacy_mutants := generated and args[4] == "mutant" and OS.has_environment("CYBERCITY_TEST_LEGACY_MUTANTS")
 	if generated and args[4] == "raider":
 		actors.erase("heavy")
 		actors["elite"] = "enemy_raider_13_nailgunner"
@@ -108,6 +109,8 @@ func run() -> void:
 		var role: String = roles[enemies.size()]
 		var unit: Dictionary = generated_by_role[role].duplicate(true) if generated else scene.enemy_units[0].duplicate(true)
 		unit.position = cell
+		if legacy_mutants and role in ["sniper", "psi"]:
+			unit.erase("visual_asset")
 		if not generated:
 			unit.merge({"enemy_subtype": role, "enemy_theme": "", "visual_asset": actors[role]}, true)
 		enemies.append(unit)
@@ -122,8 +125,15 @@ func run() -> void:
 	scene._camera.force_update_scroll()
 	board.sync_environment_actors(scene._unit_tokens, "p0")
 	for index in roles.size():
-		var id: String = scene._unit_tokens["e%d" % index].visual_key if generated else actors[roles[index]]
+		var key := "e%d" % index
+		var model: Node3D = board._actor_models[key].model
+		var id := str(model.get_meta("catalogue_model_key")).trim_prefix("individual/")
 		assert(not id.is_empty() and board._actor_scenes.get("individual/" + id) != null)
+		assert(not scene._unit_tokens[key].model_body_visible)
+		if legacy_mutants and roles[index] in ["sniper", "psi"]:
+			var expected: String = actors.psi if roles[index] == "psi" else "enemy_mutant_16_gasmask_scavenger"
+			assert(id == expected, "Legacy mutant must load its specialist native model")
+			print("NATIVE_LEGACY_MUTANT ", roles[index], " ", id)
 		if roles[index] == "commander":
 			assert(id == actors.commander, "Raider commander must load its faction model")
 	if not defender_id.is_empty():
