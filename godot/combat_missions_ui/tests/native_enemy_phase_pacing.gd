@@ -1636,6 +1636,8 @@ func verify_mixed_threats(scene, origin: Vector2i, output: String) -> bool:
 			for effect: Dictionary in scene._visual_fx.effects:
 				if effect.kind == "precision_warning" and effect.age > 0.05:
 					assert(effect.to.is_equal_approx(board.cell_to_world(origin)))
+					assert(effect.from.distance_to(board.actor_body_center("e1")) < 1.0,
+						"Precision warning must connect the native sniper to the marked tile")
 					assert(root.get_texture().get_image().save_png(output.path_join("precision-acquired.png")) == OK)
 					saw_lock = true
 					break

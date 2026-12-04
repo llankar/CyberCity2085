@@ -2414,10 +2414,12 @@ func _enemy_act(enemy_index: int) -> void:
 		if _precision_target_valid(enemy, ti, marked_cell, rng):
 			enemy["precision_lock"] = [ti, marked_cell.x, marked_cell.y]
 			enemy["ap"] = 0
-			var spotter = _unit_tokens.get("e%d" % enemy_index)
+			var spotter_key := "e%d" % enemy_index
+			var spotter = _unit_tokens.get(spotter_key)
 			if visual_mode and is_instance_valid(spotter) \
 					and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
-				var emitter: Vector2 = spotter.position - Vector2(0, spotter._sh * 0.62)
+				_battlefield.sync_environment_actor(_unit_tokens, spotter_key)
+				var emitter := _actor_effect_anchor(spotter_key, spotter.position - Vector2(0, spotter._sh * 0.62))
 				_visual_fx.burst("precision_warning", emitter, _battlefield.cell_to_world(marked_cell))
 				_enemy_feedback_until = maxf(_enemy_feedback_until, elapsed_time + ENEMY_FEEDBACK_BEAT)
 			_log_event("PRECISION LOCK: %s on %s. Move or break sight." % [
