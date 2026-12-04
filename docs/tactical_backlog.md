@@ -3049,3 +3049,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-SKYBRIDGE-CUTAWAY — Restore textured paving around rooftop equipment in Skybridge Spine.
 
 - [x] TACTICAL-AEGIS-BLUNT-FEEDBACK — Keep the target impact and remove the blade arc from Shield Bash.
+
+- [x] TACTICAL-PLAYER-PSI-IMPACT — Distinguish landed and missed player Mind Spike effects and defer target feedback to contact.

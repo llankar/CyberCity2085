@@ -2043,7 +2043,7 @@ func _attack_enemy(target_index: int, action_name: String, watcher_index: int = 
 		# Reaction fire resolves at the hostile's current tactical cell even
 		# while its token is still animating the preceding movement.
 		var aim_point: Vector2 = _battlefield.cell_to_world(tpos) if reaction else Vector2.INF
-		travel = _visual_attack(akey, ekey, atype, action_name, aim_point)
+		travel = _visual_attack(akey, ekey, atype, action_name, aim_point, hit)
 		if visual_mode and not reaction and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
 			feedback_delay = travel
 	# Fire and PSI casting sounds belong to the action, including misses.
@@ -3991,7 +3991,7 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 	if throwing:
 		_visual_fx.burst("throw", a, b, VisualFX.THROW_RELEASE_TIME)
 		return VisualFX.THROW_RELEASE_TIME + VisualFX.THROW_FLIGHT_TIME
-	if kind == "psi" and attacker_key.begins_with("e") \
+	if kind == "psi" \
 			and not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
 		if hit:
 			_visual_fx.burst("psi_strike", a, b)

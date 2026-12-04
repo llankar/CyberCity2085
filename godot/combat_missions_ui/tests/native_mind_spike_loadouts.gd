@@ -44,11 +44,25 @@ func run() -> void:
 		scene._on_unit_clicked(0, true)
 		assert(agent.ap == ap - 1 and enemy.hp == (63 if expect_hit else 70))
 		assert(audio_events.count("psi") == 1, str(audio_events))
+		var token = scene._unit_tokens.e0
+		assert(not is_instance_valid(token._feedback_label))
+		var expected_kind := "psi_strike" if expect_hit else "psi_fizzle"
+		var effect_index: int = scene._visual_fx.effects.find_custom(
+			func(effect: Dictionary): return effect.kind == expected_kind)
+		assert(effect_index >= 0)
+		var effect: Dictionary = scene._visual_fx.effects[effect_index]
+		var center: Vector2 = board.actor_body_center("e0")
+		var end: Vector2 = effect.to
+		assert(end.is_equal_approx(center if expect_hit else effect.from.lerp(center, 0.72)))
 		await create_timer(0.12).timeout
 		await RenderingServer.frame_post_draw
 		assert(board._actor_scenes.has("individual/" + str(agent.visual_asset)))
 		var model: Node3D = board._actor_models["p%d" % index].model
 		assert(model.get_meta("animation_player").current_animation == "PsiCast")
 		assert(root.get_texture().get_image().save_png(args[1].path_join("mind-spike-%d.png" % index)) == OK)
+		await create_timer(0.20).timeout
+		assert(is_instance_valid(token._feedback_label))
+		await RenderingServer.frame_post_draw
+		assert(root.get_texture().get_image().save_png(args[1].path_join("mind-spike-result-%d.png" % index)) == OK)
 	print("NATIVE_MIND_SPIKE_LOADOUTS_PASS")
 	quit()
