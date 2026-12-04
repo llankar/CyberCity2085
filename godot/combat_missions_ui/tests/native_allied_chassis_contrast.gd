@@ -137,6 +137,13 @@ func run() -> void:
 				push_error("Wrong native model for " + key + ": " + str(model.get_meta("catalogue_model_key")))
 				quit(1)
 				return
+		if scenario == "--snipers" and index == 0:
+			scene._unit_tokens.p0.play_action("fire", field.cell_to_world(enemy))
+			field.sync_environment_actor(scene._unit_tokens, "p0")
+			var shot_clip: AnimationPlayer = field.actor_animation_player("p0")
+			assert(shot_clip != null and shot_clip.current_animation == "Shoot")
+			shot_clip.pause()
+			shot_clip.seek(0.22, true)
 		if legacy or faction_psi or faction_snipers:
 			var enemy_key := "e%d" % index
 			var action := "fire" if faction_snipers or (legacy and index == 0) else "psi"
