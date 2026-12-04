@@ -1513,3 +1513,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - DONE — Vérifier l’inclusion des quatre GLB récemment promus dans la sélection du prochain portable.
 
 - DONE — Assembler et vérifier le candidat portable intégrant Rook, Bastion, Sentinel, Convoy Crossing et les nouvelles icônes tactiques.
+
+- DONE — Récupérer l’espace des GLB dupliqués entre les deux portables récents et vérifier les empreintes des deux versions.
