@@ -1495,3 +1495,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - DONE — Vérifier la référence GLB transmise par le pont sur Grid 7 et inventorier les 122 résolutions de carte pour les sources et le répertoire portable.
 
 - DONE — Identifier la configuration Ctrl+5 et capturer le déploiement natif de Grid 7 en Full HD avec contrôle des six modèles alliés.
+
+- DONE — Vérifier Grid 7 via la boîte de commandes du processus Godot persistant.
