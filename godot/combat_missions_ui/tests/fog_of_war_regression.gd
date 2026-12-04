@@ -948,7 +948,7 @@ func run() -> void:
 	assert(mission.overwatch_indices.is_empty(), "unused overwatch expires")
 	mission.enemy_units.assign([
 		{"hp": 30, "position": Vector2i(14, 0)},
-		{"hp": 30, "position": Vector2i(16, 0)},
+		{"hp": 1, "position": Vector2i(16, 0)},
 	])
 	mission.selected_action = "Missile Salvo"
 	mission.visual_mode = false
@@ -962,6 +962,12 @@ func run() -> void:
 	assert(board.blast_preview_label == "%d AP  /  1 VISIBLE  /  −%d HP" % [
 		mission._action_ap_cost("Missile Salvo"), mission._action_damage("Missile Salvo")],
 		"Visible HP estimate excludes a hidden enemy within the blast")
+	mission.enemy_units[0].hp = 5
+	mission._visual_cell_hovered(Vector2i(14, 0))
+	assert(board.blast_preview_label.ends_with("−5 HP  /  KOs: 1"),
+		"Forecast counts only the visible lethal hit")
+	mission.enemy_units[0].hp = 30
+	mission.enemy_units[1].hp = 30
 	mission.selected_action = "VTOL Heavy Strike"
 	mission.heavy_strike_available = true
 	mission.heavy_strike_used = true

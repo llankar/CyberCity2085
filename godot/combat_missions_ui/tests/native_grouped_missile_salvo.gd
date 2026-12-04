@@ -6,10 +6,12 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() in [2, 3, 5], "Expected handoff, capture path, optional action and seed/HP pair")
+	assert(args.size() in [2, 3, 5, 6], "Expected handoff, capture path, optional action, seed/HP and layout")
 	var comparison := args[2] if args.size() >= 3 else ""
-	var sample_seed := int(args[3]) if args.size() == 5 else 0
-	var target_hp := int(args[4]) if args.size() == 5 else 50
+	var sample_seed := int(args[3]) if args.size() >= 5 else 0
+	var target_hp := int(args[4]) if args.size() >= 5 else 50
+	var dispersed := args.size() == 6 and args[5] == "--dispersed"
+	assert(args.size() < 6 or dispersed)
 	assert(target_hp >= 8)
 	assert(comparison in ["", "Missile Salvo", "Grenade", "Rifle Burst", "Shock Burst"])
 	root.size = Vector2i(1920, 1080)
@@ -23,12 +25,22 @@ func run() -> void:
 	assert(actor.missiles_remaining == 2 and "Missile Salvo" in actor.available_actions)
 	var origin: Vector2i = actor.position
 	var cells: Array[Vector2i] = []
-	for cell: Vector2i in board.reachable_cells(origin, 8):
+	for cell: Vector2i in board.reachable_cells(origin, 12 if dispersed else 8):
 		if cell != origin and board.has_los(origin, cell, []):
 			cells.append(cell)
 	var targets: Array[Vector2i] = []
 	for center in cells:
 		if absi(center.x - origin.x) + absi(center.y - origin.y) < 3:
+			continue
+		if dispersed:
+			targets.assign([center])
+			for cell in cells:
+				if targets.all(func(other: Vector2i): return absi(cell.x - other.x) + absi(cell.y - other.y) > 4):
+					targets.append(cell)
+				if targets.size() == 4:
+					break
+			if targets.size() == 4:
+				break
 			continue
 		var rings := {0: center}
 		for cell in cells:
@@ -58,7 +70,7 @@ func run() -> void:
 	scene._camera.force_update_scroll()
 
 	if not comparison.is_empty():
-		await compare_opening(scene, actor, targets[0], comparison, args[1], sample_seed, target_hp)
+		await compare_opening(scene, actor, targets[0], comparison, args[1], sample_seed, target_hp, dispersed)
 		quit()
 		return
 
@@ -86,7 +98,7 @@ func run() -> void:
 	quit()
 
 func compare_opening(scene, actor: Dictionary, target: Vector2i, attack: String,
-		capture: String, sample_seed: int, target_hp: int) -> void:
+		capture: String, sample_seed: int, target_hp: int, dispersed: bool) -> void:
 	# Give the same chassis access to a grenade only for this comparison.
 	if attack == "Grenade" and attack not in actor.available_actions:
 		actor.available_actions.append(attack)
@@ -101,6 +113,13 @@ func compare_opening(scene, actor: Dictionary, target: Vector2i, attack: String,
 		scene._attack_enemy(0, attack)
 	else:
 		scene._execute_action(attack)
+		scene._visual_cell_hovered(target)
+		if attack == "Missile Salvo" and target_hp == 9:
+			var expected_kos := 1 if dispersed else 2
+			assert(scene._battlefield.blast_preview_label.ends_with("KOs: %d" % expected_kos))
+			if capture != "-":
+				await RenderingServer.frame_post_draw
+				assert(root.get_texture().get_image().save_png(capture.get_basename() + "-preview.png") == OK)
 		scene._on_cell_clicked(target, true)
 	assert(actor.ap == 0, scene.status_line)
 	var damage: Array[int] = []
@@ -108,9 +127,10 @@ func compare_opening(scene, actor: Dictionary, target: Vector2i, attack: String,
 		damage.append(target_hp - int(hostile.hp))
 	match attack:
 		"Missile Salvo":
-			assert(damage == [mini(10, target_hp), mini(9, target_hp), 8, 0] and actor.missiles_remaining == 1)
+			var expected := [mini(10, target_hp), 0, 0, 0] if dispersed else [mini(10, target_hp), mini(9, target_hp), 8, 0]
+			assert(damage == expected and actor.missiles_remaining == 1)
 		"Grenade":
-			assert(damage == [8, 7, 6, 0] and actor.missiles_remaining == 2)
+			assert(damage == ([8, 0, 0, 0] if dispersed else [8, 7, 6, 0]) and actor.missiles_remaining == 2)
 		"Rifle Burst", "Shock Burst":
 			assert(damage.slice(1) == [0, 0, 0] and actor.missiles_remaining == 2)
 	if capture != "-":
@@ -125,6 +145,6 @@ func compare_opening(scene, actor: Dictionary, target: Vector2i, attack: String,
 	for hostile: Dictionary in scene.enemy_units:
 		enemy_positions.append(hostile.position)
 	print("GROUPED_OPENING_PASS action=", attack, " damage=", damage,
-		" seed=", sample_seed, " kills=", damage.count(target_hp),
+		" seed=", sample_seed, " dispersed=", dispersed, " kills=", damage.count(target_hp),
 		" hp_lost=", initial_hp - int(actor.hp), " turn=", scene.turn_number,
 		" enemy_positions=", enemy_positions)

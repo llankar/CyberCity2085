@@ -3882,6 +3882,7 @@ func _visual_cell_hovered(cell: Vector2i) -> void:
 			var radius := int(_ACTION_DEFS[selected_action].get("aoe_radius", 2))
 			var base_damage := _action_damage(selected_action)
 			var visible_hp_loss := 0
+			var visible_lethal_hits := 0
 			for enemy in _visible_enemy_units_for_hud():
 				if int(enemy.hp) <= 0:
 					continue
@@ -3889,8 +3890,12 @@ func _visual_cell_hovered(cell: Vector2i) -> void:
 				var damage := _blast_damage(base_damage, radius, cell, target)
 				if damage > 0:
 					visible_targets.append(target)
-					visible_hp_loss += mini(damage, int(enemy.hp))
+					var hp := int(enemy.hp)
+					visible_hp_loss += mini(damage, hp)
+					visible_lethal_hits += int(damage >= hp)
 			var label := "%d AP  /  %d VISIBLE  /  −%d HP" % [cost, visible_targets.size(), visible_hp_loss]
+			if visible_lethal_hits > 0:
+				label += "  /  KOs: %d" % visible_lethal_hits
 			_battlefield.show_blast_preview(cell, radius, visible_targets, label)
 		else:
 			_battlefield.show_blast_preview(Vector2i(-1, -1), 0)
