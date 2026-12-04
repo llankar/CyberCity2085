@@ -40,6 +40,38 @@ def add_surface_wear(model, name, seed, base, mottling_strength, grain_strength)
     return embed_surface_image(model, name, wear)
 
 
+def finish_convoy_barriers(model, materials):
+    """Derive a shallow concrete normal from the existing aggregate artwork."""
+    aggregate = materials["Exposed concrete aggregate"]
+    color = aggregate["pbrMetallicRoughness"]["baseColorTexture"]["index"]
+    image = model.doc["images"][model.doc["textures"][color]["source"]]
+    view = model.doc["bufferViews"][image["bufferView"]]
+    start = view.get("byteOffset", 0)
+    with Image.open(BytesIO(model.bin[start:start + view["byteLength"]])) as source:
+        height = source.convert("L").resize((256, 256), Image.Resampling.LANCZOS)
+    height = np.asarray(height.filter(ImageFilter.GaussianBlur(0.7)), dtype=np.float32) / 255
+    dy, dx = np.gradient(height)
+    normals = np.stack((-dx * 4, dy * 4, np.ones_like(height)), axis=-1)
+    normals /= np.linalg.norm(normals, axis=-1, keepdims=True)
+    normal_map = Image.fromarray(np.rint((normals + 1) * 127.5).astype(np.uint8))
+    texture = embed_surface_image(model, "Convoy concrete aggregate normal", normal_map)
+    aggregate["normalTexture"] = {"index": texture, "scale": 0.6}
+    doc = model.doc
+    aggregate_index = doc["materials"].index(aggregate)
+    terrain_index = doc["materials"].index(materials["Original rooftop artwork"])
+    definitions = {node["mesh"] for node in doc["nodes"]
+                   if node["name"].startswith("Convoy chipped roadside barrier")}
+    for mesh in definitions:
+        for part in doc["meshes"][mesh]["primitives"]:
+            if part["material"] != terrain_index:
+                continue
+            # The former top material projected the road artwork across the whole cap.
+            points = np.frombuffer(model.values(part["attributes"]["POSITION"]), "<f4").reshape(-1, 3)
+            uv = points[:, (0, 2)] * 0.8
+            part["attributes"]["TEXCOORD_0"] = model.add_floats(uv.ravel(), len(uv), "VEC2")
+            part["material"] = aggregate_index
+
+
 def finish_burned_market(model, materials):
     doc = model.doc
     texture = add_surface_wear(model, "Burned Market soot and ash", 207, 48, 147, 39)
@@ -212,6 +244,8 @@ def finish_surfaces(model, map_id):
         ):
             materials[name]["pbrMetallicRoughness"].update(
                 baseColorFactor=color, baseColorTexture={"index": texture}, roughnessFactor=.97)
+    elif map_id == "wasteland_outdoor_11_convoy_crossing":
+        finish_convoy_barriers(model, materials)
     elif map_id == "wasteland_city_02_burned_market_block":
         finish_burned_market(model, materials)
     elif map_id == "city_exterior_corporate_plaza":
