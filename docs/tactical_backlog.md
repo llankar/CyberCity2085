@@ -3172,3 +3172,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — Gasmask : lissage du raccord testé sous Blender. Le pan de vêtement reste entraîné par le poignet ; une séparation géométrique propre reste nécessaire.
 
 - IN_PROGRESS — Gasmask : les deux variantes de découpe locale ouvrent le vêtement ou recréent le pont déformant. Repartir d’un corps articulé propre.
+
+- DONE — Patine des coques et cadres de Cratered Waterfront comparée en Godot natif, export promu.

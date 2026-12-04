@@ -56,6 +56,22 @@ def restore_waterfront_wreck_paving(model, survey):
     replace_floor_image(model, image, restored)
 
 
+def finish_waterfront_wreck_steel(model):
+    """Weather the exposed hulls and frames while keeping their deck artwork."""
+    finishes = {
+        "Waterfront worn steel": ([.32, .19, .13, 1], .45, .85),
+        "Weathered undercarriage": ([.21, .16, .12, 1], .32, .91),
+    }
+    materials = {material["name"]: material for material in model.doc["materials"]}
+    if not finishes.keys() <= materials.keys():
+        raise ValueError("Missing waterfront wreck materials")
+    wear = add_surface_wear(model, "Waterfront oxidized steel grain", 168, 86, 127, 40)
+    for name, (color, metal, roughness) in finishes.items():
+        materials[name]["pbrMetallicRoughness"].update(
+            baseColorTexture={"index": wear}, baseColorFactor=color,
+            metallicFactor=metal, roughnessFactor=roughness)
+
+
 def finish_convoy_barriers(model, materials):
     """Derive a shallow concrete normal from the existing aggregate artwork."""
     aggregate = materials["Exposed concrete aggregate"]
@@ -416,6 +432,7 @@ def finish_surfaces(model, map_id):
             for surface in doc["meshes"][mesh]["primitives"]:
                 if surface["material"] == original:
                     surface["material"] = fractured
+        finish_waterfront_wreck_steel(model)
     elif map_id == "wasteland_city_11_ruined_transit_plaza":
         wear = add_surface_wear(model, "Transit plaza chipped paint", 411, 118, 101, 34)
         for name, tint in (
@@ -437,9 +454,14 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--cutaway-walls", "--freeway-cutaway-walls", type=Path)
     parser.add_argument("--wreck-paving-survey", type=Path)
+    parser.add_argument("--wreck-steel-only", action="store_true")
     args = parser.parse_args()
     model = Glb(args.source)
-    if args.wreck_paving_survey:
+    if args.wreck_steel_only:
+        if args.source.stem != "wasteland_city_12_cratered_waterfront":
+            parser.error("--wreck-steel-only is specific to Cratered Waterfront")
+        finish_waterfront_wreck_steel(model)
+    elif args.wreck_paving_survey:
         if args.source.stem != "wasteland_city_12_cratered_waterfront":
             parser.error("--wreck-paving-survey is specific to Cratered Waterfront")
         survey = json.loads(args.wreck_paving_survey.read_text(encoding="utf-8-sig"))
