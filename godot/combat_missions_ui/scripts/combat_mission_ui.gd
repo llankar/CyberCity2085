@@ -340,11 +340,15 @@ func _build_children() -> void:
 			native_loaded = _battlefield.load_environment_model(_asset_path(resume_model))
 			if not native_loaded:
 				push_warning("Could not load recovery GLB: " + resume_model)
+		var loaded_model := resume_model if native_loaded else model_path
 		if not native_loaded and not model_path.is_empty():
 			native_loaded = _battlefield.load_environment_model(_asset_path(model_path))
-		if not native_loaded:
-			push_warning("Combat uses 2.5D fallback for %s (map GLB: %s)" % [
-				_map_data().get("path", ""), model_path])
+		var map_key := str(_map_data().get("key", _map_data().get("path", "")))
+		if native_loaded:
+			print("Combat renderer: native 3D | map: %s | GLB: %s" % [map_key, loaded_model])
+		else:
+			var reason := "no map GLB in handoff" if model_path.is_empty() else "map GLB could not be loaded: " + model_path
+			push_warning("Combat renderer: 2.5D fallback | map: %s | %s" % [map_key, reason])
 
 	# Units layer: parent for all UnitToken nodes
 	_units_layer = Node2D.new()
