@@ -210,11 +210,12 @@ def test_convoy_truck_paving_preserves_road_markings_and_shoulders():
     draw.rectangle((0, 234, 979, 238), fill=(200, 150, 43))
     draw.rectangle((0, 320, 979, 551), fill=(96, 71, 44))
     for x in (100, 328, 500, 662, 840):
-        draw.rectangle((x, 250, x + 20, 270), fill=(127, 93, 62))
+        draw.rectangle((x, 239, x + 20, 270), fill=(127, 93, 62))
 
     repaired = restore_convoy_truck_paving(floor)
 
     for x in (100, 328, 500, 662, 840):
         assert repaired.getpixel((x + 10, 260)) == asphalt
+        assert repaired.getpixel((x + 10, 244)) == asphalt
     for bounds in ((0, 234, 980, 239), (0, 320, 980, 552)):
         assert repaired.crop(bounds).tobytes() == floor.crop(bounds).tobytes()

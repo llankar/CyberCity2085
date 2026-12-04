@@ -1549,3 +1549,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - DONE — Quatre livrées de camions de Convoy Crossing comparées à cadrage identique dans Godot.
 
 - DONE — Bitume restauré au centre des cinq empreintes de camouflage du convoi. TODO — raccord autour des lignes jaunes et des contours.
+
+- DONE — Halo de bitume réduit autour des marquages jaunes sur Convoy Crossing. Interruption de peinture d’origine encore visible près du cargo.

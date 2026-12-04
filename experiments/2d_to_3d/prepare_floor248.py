@@ -185,11 +185,11 @@ def restore_metro_kiosk_floor(floor):
 def restore_convoy_truck_paving(floor):
     """Rebuild the asphalt exposed when one of the five convoy trucks fades."""
     footprints = {
-        "convoy_w": (62, 245, 194, 279),
-        "convoy_mw": (275, 242, 446, 279),
-        "convoy_me": (455, 244, 564, 279),
-        "convoy_e": (607, 244, 729, 286),
-        "convoy_far_e": (772, 243, 904, 289),
+        "convoy_w": (62, 229, 194, 281),
+        "convoy_mw": (275, 229, 446, 282),
+        "convoy_me": (455, 230, 564, 281),
+        "convoy_e": (607, 230, 729, 286),
+        "convoy_far_e": (772, 230, 904, 289),
     }
     survey = {"canvas_size": (980, 552), "walls": [
         {"id": name, "rect": bounds} for name, bounds in footprints.items()
@@ -201,7 +201,14 @@ def restore_convoy_truck_paving(floor):
         "convoy_e": (660, 195, 790, 221),
         "convoy_far_e": (813, 196, 958, 223),
     }
-    return restore_donor_pavement(floor, floor, survey, donors, opacity=1.0)
+    hue, saturation, value = floor.convert("HSV").split()
+    hue_mask = hue.point([255 if 20 <= h <= 46 else 0 for h in range(256)])
+    bright = value.point([0 if v < 176 else 255 for v in range(256)])
+    vivid = saturation.point([0 if s < 150 else 255 for s in range(256)])
+    marking = ImageChops.multiply(ImageChops.multiply(hue_mask, bright), vivid)
+    # Keep bright, saturated paint pixels while replacing the dull brown halo.
+    return restore_donor_pavement(
+        floor, floor, survey, donors, repair_mask=ImageOps.invert(marking), opacity=1.0)
 
 
 def restore_bunker_sandbag_floor(floor):
