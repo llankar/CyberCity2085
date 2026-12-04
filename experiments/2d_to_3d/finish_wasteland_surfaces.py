@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 from glb_document import Glb
 from finish_cafe_floor import replace_floor_image
-from prepare_floor248 import CRATERED_ROAD_WRECK_DONORS, restore_donor_pavement
+from prepare_floor248 import CRATERED_ROAD_WRECK_DONORS, restore_cratered_skiff_water, restore_donor_pavement
 
 
 def embed_surface_image(model, name, image):
@@ -70,6 +70,18 @@ def finish_waterfront_wreck_steel(model):
         materials[name]["pbrMetallicRoughness"].update(
             baseColorTexture={"index": wear}, baseColorFactor=color,
             metallicFactor=metal, roughnessFactor=roughness)
+
+
+def finish_waterfront_skiff_water(model):
+    doc = model.doc
+    water, = [material for material in doc["materials"] if material["name"] == "Cratered waterfront water"]
+    texture = doc["textures"][water["pbrMetallicRoughness"]["baseColorTexture"]["index"]]
+    image = doc["images"][texture["source"]]
+    view = doc["bufferViews"][image["bufferView"]]
+    start = view.get("byteOffset", 0)
+    with Image.open(BytesIO(model.bin[start:start + view["byteLength"]])) as source:
+        restored = restore_cratered_skiff_water(source.convert("RGB"))
+    replace_floor_image(model, image, restored)
 
 
 def finish_convoy_barriers(model, materials):
@@ -455,9 +467,14 @@ if __name__ == "__main__":
     parser.add_argument("--cutaway-walls", "--freeway-cutaway-walls", type=Path)
     parser.add_argument("--wreck-paving-survey", type=Path)
     parser.add_argument("--wreck-steel-only", action="store_true")
+    parser.add_argument("--skiff-water-only", action="store_true")
     args = parser.parse_args()
     model = Glb(args.source)
-    if args.wreck_steel_only:
+    if args.skiff_water_only:
+        if args.source.stem != "wasteland_city_12_cratered_waterfront":
+            parser.error("--skiff-water-only is specific to Cratered Waterfront")
+        finish_waterfront_skiff_water(model)
+    elif args.wreck_steel_only:
         if args.source.stem != "wasteland_city_12_cratered_waterfront":
             parser.error("--wreck-steel-only is specific to Cratered Waterfront")
         finish_waterfront_wreck_steel(model)

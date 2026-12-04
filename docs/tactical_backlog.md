@@ -3174,3 +3174,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — Gasmask : les deux variantes de découpe locale ouvrent le vêtement ou recréent le pont déformant. Repartir d’un corps articulé propre.
 
 - DONE — Patine des coques et cadres de Cratered Waterfront comparée en Godot natif, export promu.
+
+- DONE — Silhouettes plates des skiffs retirées de l’eau de Cratered Waterfront, comparatif au même cadrage.

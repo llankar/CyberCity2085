@@ -168,3 +168,18 @@ def test_civic_planter_mask_preserves_the_adjacent_diagonal_walkway():
 
     assert mask[25, 25] == 255
     assert mask[55, 55] == 0
+def test_skiff_water_repair_preserves_the_surrounding_quay():
+    from PIL import Image, ImageDraw
+    from prepare_floor248 import restore_cratered_skiff_water
+
+    water = (21, 60, 75)
+    trace = (8, 12, 14)
+    floor = Image.new("RGB", (960, 540), water)
+    draw = ImageDraw.Draw(floor)
+    draw.rectangle((623, 407, 644, 425), fill=trace)
+    draw.rectangle((688, 473, 701, 488), fill=trace)
+    draw.rectangle((710, 365, 746, 428), fill=(120, 110, 97))
+    restored = restore_cratered_skiff_water(floor)
+    assert restored.getpixel((633, 415)) == water
+    assert restored.getpixel((694, 480)) == water
+    assert restored.crop((710, 365, 747, 429)).tobytes() == floor.crop((710, 365, 747, 429)).tobytes()

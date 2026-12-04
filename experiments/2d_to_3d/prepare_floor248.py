@@ -174,6 +174,20 @@ def restore_donor_pavement(floor, original, survey, donors, *, water_only=False,
         floor.paste(patch,(left,top),alpha)
     return floor
 
+def restore_cratered_skiff_water(floor):
+    """Replace the baked skiff silhouettes beneath the four raised hulls."""
+    survey = {"canvas_size": (960, 540), "walls": [
+        {"id": "skiff_moorings", "polygon": [(587, 420), (637, 348), (680, 351),
+                                             (690, 385), (685, 423), (646, 460), (608, 475)]},
+        {"id": "south_skiff", "polygon": [(666, 504), (686, 447), (708, 436),
+                                          (723, 455), (702, 514)]},
+    ]}
+    return restore_donor_pavement(floor, floor, survey, {
+        "skiff_moorings": (529, 365, 568, 432),
+        "south_skiff": (529, 390, 568, 432),
+    }, opacity=1.0)
+
+
 def restore_cratered_foundations(floor, original, survey, repair_mask):
     """Put cracked paving beneath the four ruined structures at the north edge."""
     return restore_donor_pavement(floor, original, survey, {
@@ -526,6 +540,7 @@ def main():
                                         {"crane_dock_paving": (861,145,902,176)})
         result = restore_cratered_foundations(result, original, survey, Image.fromarray(mask))
         result = restore_cratered_quayside(result, original, survey, Image.fromarray(mask))
+        result = restore_cratered_skiff_water(result)
     if args.map == "cybercity_street_14_bridge_access":
         result = restore_bridge_access_paving(result, original, survey, Image.fromarray(mask))
     if args.map == "cybercity_street_04_waterfront_docks":
