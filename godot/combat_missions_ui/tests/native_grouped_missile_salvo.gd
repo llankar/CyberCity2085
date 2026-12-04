@@ -6,7 +6,9 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2, "Expected handoff and capture path")
+	assert(args.size() in [2, 3], "Expected handoff, capture path and optional comparison action")
+	var comparison := args[2] if args.size() == 3 else ""
+	assert(comparison in ["", "Missile Salvo", "Grenade", "Rifle Burst"])
 	root.size = Vector2i(1920, 1080)
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
 	scene.handoff_path = args[0]
@@ -52,6 +54,11 @@ func run() -> void:
 	scene._camera.zoom = Vector2.ONE * scene._close_zoom()
 	scene._camera.force_update_scroll()
 
+	if not comparison.is_empty():
+		await compare_opening(scene, actor, targets[0], comparison, args[1])
+		quit()
+		return
+
 	# Reserve AP after both salvos so the auto-advance cannot move the targets.
 	actor.ap = 6
 	for salvo in range(2):
@@ -74,3 +81,44 @@ func run() -> void:
 	assert(scene.status_line == "No missiles remaining.")
 	print("GROUPED_MISSILE_SALVO_PASS cells=", targets, " damage_per_salvo=[10, 9, 8, 0] stock=0")
 	quit()
+
+func compare_opening(scene, actor: Dictionary, target: Vector2i, attack: String, capture: String) -> void:
+	# Give the same chassis access to a grenade only for this comparison.
+	if attack == "Grenade":
+		actor.available_actions.append(attack)
+	assert(attack in actor.available_actions and actor.ap == 2)
+	var initial_hp: int = actor.hp
+	seed(0)
+	if attack == "Rifle Burst":
+		scene._attack_enemy(0, attack)
+		assert(actor.ap == 1, scene.status_line)
+		while scene._pending_player_impacts > 0:
+			await process_frame
+		scene._attack_enemy(0, attack)
+	else:
+		scene._execute_action(attack)
+		scene._on_cell_clicked(target, true)
+	assert(actor.ap == 0, scene.status_line)
+	var damage: Array[int] = []
+	for hostile: Dictionary in scene.enemy_units:
+		damage.append(50 - int(hostile.hp))
+	match attack:
+		"Missile Salvo":
+			assert(damage == [10, 9, 8, 0] and actor.missiles_remaining == 1)
+		"Grenade":
+			assert(damage == [8, 7, 6, 0] and actor.missiles_remaining == 2)
+		"Rifle Burst":
+			assert(damage.slice(1) == [0, 0, 0] and actor.missiles_remaining == 2)
+	await create_timer(.48).timeout
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(capture) == OK)
+	var deadline := Time.get_ticks_msec() + 20000
+	while scene.turn_number < 2 and not scene.battle_ended and Time.get_ticks_msec() < deadline:
+		await process_frame
+	assert(scene.turn_number == 2 or scene.battle_ended, "Enemy response timed out")
+	var enemy_positions: Array[Vector2i] = []
+	for hostile: Dictionary in scene.enemy_units:
+		enemy_positions.append(hostile.position)
+	print("GROUPED_OPENING_PASS action=", attack, " damage=", damage,
+		" hp_lost=", initial_hp - int(actor.hp), " turn=", scene.turn_number,
+		" enemy_positions=", enemy_positions)
