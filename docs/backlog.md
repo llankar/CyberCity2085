@@ -1525,3 +1525,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - IN_PROGRESS — Carabine de Rook. Le comparatif à distance confirme qu’une pose de carabine dédiée reste nécessaire.
 
 - IN_PROGRESS — Carabine de Rook. Main d’appui ajustée et vérifiée dans Godot ; orientation et intégration encore ouvertes.
+
+- IN_PROGRESS — Carabine de Rook. Axe horizontal et appui corrigés dans le candidat ; intégration selon l’arme équipée ouverte.
