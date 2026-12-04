@@ -1521,3 +1521,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - DONE — Rejouer le tir au Magnum, le katana et les soins de Rook avec le Godot et le GLB du portable actuel.
 
 - IN_PROGRESS — Carabine de Rook. Montage candidat et déclenchement de Plasma Burst vérifiés, revue du contact et sélection selon l’équipement ouvertes.
+
+- IN_PROGRESS — Carabine de Rook. Le comparatif à distance confirme qu’une pose de carabine dédiée reste nécessaire.

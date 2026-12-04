@@ -25,8 +25,17 @@ func run() -> void:
 		occupied.append(ally.position)
 	var adjacent: Array[Vector2i] = field.reachable_cells(rook.position, 1, occupied)
 	assert(not adjacent.is_empty() and fire_action in rook.available_actions)
+	var firing_cell: Vector2i = adjacent[0]
+	if fire_action == "Plasma Burst":
+		var origin: Vector2i = rook.position
+		for cell: Vector2i in field.reachable_cells(origin, 6, occupied):
+			var distance := absi(cell.x - origin.x) + absi(cell.y - origin.y)
+			if distance >= 4 and field.has_los(origin, cell, []):
+				firing_cell = cell
+				break
+		assert(firing_cell != adjacent[0], "Plasma review needs a clear distant target")
 	var hostile: Dictionary = scene.enemy_units[0]
-	hostile.merge({"position": adjacent[0], "hp": 70, "max_hp": 70}, true)
+	hostile.merge({"position": firing_cell, "hp": 70, "max_hp": 70}, true)
 	scene._spawn_all_tokens()
 	scene._update_player_visibility()
 	scene._sync_display()
@@ -70,6 +79,14 @@ func run() -> void:
 	assert(root.get_texture().get_image().save_png(args[2].path_join(fire_action.to_lower().replace(" ", "-") + ".png")) == OK)
 	var fire_ap: int = ap - rook.ap
 	await create_timer(0.65).timeout
+	if firing_cell != adjacent[0]:
+		hostile.position = adjacent[0]
+		scene._spawn_all_tokens()
+		scene._update_player_visibility()
+		scene._sync_display()
+		field.sync_environment_actors(scene._unit_tokens, "p0")
+		actor = field._actor_models.p0.model
+		player = field.actor_animation_player("p0")
 	ap = rook.ap
 	scene._execute_action("Katana Slash")
 	scene._on_unit_clicked(0, true)
