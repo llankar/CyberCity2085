@@ -1557,3 +1557,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - DONE — Variante Server Room 05 : sol des baies retouché selon son agencement et comparé dans Godot.
 
 - DONE — Factory Floor : tôle restaurée sous deux rayonnages et deux consoles, sans dupliquer les marquages.
+
+- DONE — Heavy Breacher : matière du fusil distinguée de la tenue et revue dans deux environnements natifs. TODO — raccord géométrique de la manche.
