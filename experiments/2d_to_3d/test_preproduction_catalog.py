@@ -412,6 +412,7 @@ def test_floor_finish_preserves_walkable_surface(name, floor_node, color, roughn
     "wasteland_inner_06_maintenance_depot",
     "wasteland_inner_01_abandoned_safehouse", "wasteland_inner_10_detention_block",
     "wasteland_inner_09_underground_market", "wasteland_inner_11_emergency_medbay",
+    "wasteland_inner_08_data_relay_room",
     "wasteland_outdoor_01_dust_road_ambush",
     "city_exterior_corporate_plaza",
 ])
@@ -442,7 +443,7 @@ def test_wasteland_surface_finish_preserves_geometry(name):
     finish_surfaces(expected, name)
     appended_wear = name in {
         "wasteland_inner_11_emergency_medbay", "wasteland_outdoor_01_dust_road_ambush",
-        "city_exterior_corporate_plaza",
+        "city_exterior_corporate_plaza", "wasteland_inner_08_data_relay_room",
     }
     if appended_wear:
         expected.doc["buffers"][0]["byteLength"] = len(expected.bin)

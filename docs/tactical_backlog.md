@@ -3194,3 +3194,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - IN_PROGRESS — Pose haute du Raider Heavy rejetée après revue Blender. Préparer une source articulable avant de reprendre l’épaulé.
 
 - DONE — Émail bleu patiné sur Cratered Waterfront, comparaison native et sélection Windows actualisée.
+
+- DONE — Patine des armoires et des serveurs Data Relay Room, carte partagée 08/13 vérifiée et retenue par le sélecteur Windows.

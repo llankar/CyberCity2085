@@ -403,6 +403,17 @@ def finish_surfaces(model, map_id):
         worktop["normalTexture"] = {**concrete["normalTexture"], "scale": .26}
     elif map_id == "wasteland_inner_06_maintenance_depot":
         finish_wasteland_partitions(materials, [.51, .47, .40, 1])
+    elif map_id == "wasteland_inner_08_data_relay_room":
+        grain = add_surface_wear(model, "Relay room oxidized equipment grain", 248, 111, 117, 24)
+        for name, tint, metal in (
+            ("Cabinet worn enamel", [.19, .23, .25, 1], .23),
+            ("Interior service steel", [.33, .39, .42, 1], .38),
+            ("Relay oxidized cabinet frame", [.16, .21, .22, 1], .35),
+            ("Server bank graphite", [.13, .18, .23, 1], .42),
+        ):
+            materials[name]["pbrMetallicRoughness"].update(
+                baseColorTexture={"index": grain}, baseColorFactor=tint,
+                metallicFactor=metal, roughnessFactor=.87)
     elif map_id in {"wasteland_inner_01_abandoned_safehouse", "wasteland_inner_10_detention_block"}:
         concrete_normal = materials["Wasteland aged concrete"]["normalTexture"]
         wall_top = materials["Original Wasteland wall top artwork"]
