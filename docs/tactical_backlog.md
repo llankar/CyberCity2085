@@ -3016,3 +3016,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] TACTICAL-LAST-AP-IMPACT — Attendre l’impact différé avant de lancer les actions ennemies, vérifié avec la dernière salve du K-9.
 
 - [x] Vérifier la reprise naturelle du tour ennemi après une salve à 14 cases consommant les derniers PA, pour K-9 et Titan.
+
+- DONE — Renforcer le contraste des marqueurs de déplacement natifs sur le sol de Grid 7.
