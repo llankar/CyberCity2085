@@ -87,21 +87,19 @@ func measure_cadence(scene, board, hostile_count: int, capture: String, mixed: b
 		occupied[unit.position] = true
 	var template: Dictionary = scene.enemy_units[0].duplicate(true)
 	scene.enemy_units.clear()
-	var starts: Array[Vector2i] = []
-	for cell: Vector2i in board.reachable_cells(origin, 9):
-		var melee: bool = mixed and scene.enemy_units.size() < 2
-		var gap := distance(origin, cell)
-		if (gap != 2 if melee else gap < 3) or occupied.has(cell) or not board.has_los(origin, cell, []):
-			continue
+	occupied.erase(origin)
+	var starts := stage_cadence(board, origin, occupied, hostile_count, mixed)
+	assert(not starts.is_empty(), "No lane fits the requested formation")
+	scene.player_units[0].position = starts.pop_front()
+	for index in starts.size():
+		var cell := starts[index]
+		var melee := mixed and index < 2
 		var hostile := template.duplicate(true)
 		hostile.merge({"name": "Pacing hostile %d" % scene.enemy_units.size(), "position": cell,
 			"enemy_subtype": "grunt" if melee else "sniper", "enemy_theme": "starver" if melee else "",
 			"visual_asset": "enemy_starver_20_long_claw" if melee else "enemy_sniper",
 			"hp": 50, "max_hp": 50}, true)
 		scene.enemy_units.append(hostile)
-		starts.append(cell)
-		if scene.enemy_units.size() == hostile_count:
-			break
 	assert(scene.enemy_units.size() == hostile_count)
 	scene._spawn_all_tokens()
 	scene._update_player_visibility()
@@ -140,3 +138,27 @@ func measure_cadence(scene, board, hostile_count: int, capture: String, mixed: b
 	print("MIXED_CADENCE_PASS allies=5 enemies=", hostile_count, " attack_logs=", attacks, " moved=", moved,
 		" peak_target_queue=", peak_pending, " wall_ms=", Time.get_ticks_msec() - phase_start,
 		" game_ms=", roundi((scene.elapsed_time - phase_elapsed) * 1000))
+
+func stage_cadence(board, initial: Vector2i, occupied: Dictionary, count: int, mixed: bool) -> Array[Vector2i]:
+	var origins: Array[Vector2i] = [initial]
+	origins.append_array(board.reachable_cells(initial, 10))
+	for origin in origins:
+		if occupied.has(origin):
+			continue
+		var contact: Array[Vector2i] = []
+		var ranged: Array[Vector2i] = []
+		for cell: Vector2i in board.reachable_cells(origin, 9):
+			if occupied.has(cell) or not board.has_los(origin, cell, []):
+				continue
+			var gap := distance(origin, cell)
+			if mixed and gap == 2:
+				contact.append(cell)
+			elif gap >= 3:
+				ranged.append(cell)
+		var contact_count := 2 if mixed else 0
+		if contact.size() >= contact_count and ranged.size() >= count - contact_count:
+			var formation: Array[Vector2i] = [origin]
+			formation.append_array(contact.slice(0, contact_count))
+			formation.append_array(ranged.slice(0, count - contact_count))
+			return formation
+	return []
