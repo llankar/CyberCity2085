@@ -3034,3 +3034,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Couvrir le tir de carabine de Rook en Overwatch, son point de bouche et le déclenchement unique.
 
 - DONE — Distinguer visuellement l’impact de Silent Kill de celui du katana de Rook.
+
+- DONE — Orienter l’éclair de bouche du tir de précision sur la trajectoire de Longshot.

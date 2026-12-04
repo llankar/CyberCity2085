@@ -188,10 +188,12 @@ func _draw() -> void:
 					var tip_spark := b+(direction*impact_age*(70+index*9)+Vector2(0,impact_age*impact_age*70))*px
 					draw_line(tip_spark,tip_spark-direction*4*px,Color(col,(1-t)*.8),1.4*px,true)
 			if age < 0.14 and kind not in ["sensor_lock", "harpoon"]:
-				var radius := (14.0 if kind == "plasma" else 11.0)*(1-age/0.14)*px
+				var flash_size := 14.0 if kind == "plasma" else (8.0 if kind == "precision" else 11.0)
+				var radius := flash_size * (1.0 - age / 0.14) * px
+				var axis := (b - a).normalized() if kind == "precision" else Vector2.RIGHT
 				draw_circle(a,radius*1.8,Color(col,0.12))
 				draw_circle(a,radius,Color(col,0.7))
-				draw_line(a-Vector2(radius*1.4,0),a+Vector2(radius*1.4,0),Color(1,1,0.8),2*px,true)
+				draw_line(a-axis*radius*1.4,a+axis*radius*1.4,Color(1,1,0.8),2*px,true)
 		elif kind in ["melee", "knife"]:
 			var compact := kind == "knife"
 			var radius := (lerpf(9.0, 17.0, t) if compact else lerpf(20.0, 38.0, t)) * px
