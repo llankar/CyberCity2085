@@ -3120,3 +3120,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Matières PBR du food truck, de l’ambulance blindée et du bus. TODO — examiner les six autres véhicules civils sans carte de matière au zoom tactique.
 
 - DONE — Cartes de rugosité et métal sur les dix véhicules terrestres civils. TODO — vérifier la luminance du pare-brise du taxi et du toit du rover.
+
+- DONE — Atténuation localisée du pare-brise du taxi et du toit du rover. Le toit reste clair en plein éclairage. TODO — revue groupée des véhicules militaires.

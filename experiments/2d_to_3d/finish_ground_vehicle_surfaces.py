@@ -32,6 +32,10 @@ CIVIL_TRANSPORT = (
     "vehicle_terrestrial_civil_08_family_transport",
     "vehicle_terrestrial_civil_09_delivery_rover",
 )
+GLARE_SURFACES = {
+    CIVIL_TRANSPORT[0]: ((344, 487, 468, 640), 0.62, 0.64, 0.03),
+    CIVIL_TRANSPORT[-1]: ((235, 182, 365, 296), 0.59, 0.83, 0.06),
+}
 
 
 def surface_map(albedo):
@@ -127,6 +131,42 @@ def store_image(model, image, name, replace_index=None):
     return image_index
 
 
+def soften_glare(source, destination):
+    """Reduce glare on the windscreen and roof UV islands, preserving lamps."""
+    model = Glb(source)
+    paint = model.doc["materials"][0]["pbrMetallicRoughness"]
+    bounds, colour_factor, roughness, metallic = GLARE_SURFACES[source.stem]
+    images = []
+    for slot in ("baseColorTexture", "metallicRoughnessTexture"):
+        index = model.doc["textures"][paint[slot]["index"]]["source"]
+        view = model.doc["bufferViews"][model.doc["images"][index]["bufferView"]]
+        start = view.get("byteOffset", 0)
+        with Image.open(BytesIO(model.bin[start:start + view["byteLength"]])) as image:
+            images.append((index, np.array(image.convert("RGB"), dtype=np.float32)))
+    (_, colour), (_, response) = images
+    height, width = colour.shape[:2]
+    assert response.shape == colour.shape
+    left, top, right, bottom = (round(value * axis / 768)
+                                for value, axis in zip(bounds, (width, height, width, height)))
+    patch = colour[top:bottom, left:right]
+    red, green, blue = patch.transpose(2, 0, 1)
+    if source.stem == CIVIL_TRANSPORT[0]:
+        mask = np.clip((np.minimum(green, blue) - red - 30) / 40, 0, 1)
+    else:
+        mask = np.clip((patch.min(axis=2) - 145) / 35, 0, 1)
+    if np.count_nonzero(mask) < 100:
+        raise ValueError(f"Expected a visible UV island in {source.name}")
+    patch *= 1 - mask[..., None] * (1 - colour_factor)
+    surface = response[top:bottom, left:right, 1:]
+    surface += mask[..., None] * (np.array([roughness, metallic]) * 255 - surface)
+    for index, pixels in images:
+        store_image(model, Image.fromarray(np.rint(pixels).astype(np.uint8)),
+                    model.doc["images"][index]["name"], replace_index=index)
+    model.save(destination)
+    packed, _ = compact(destination.read_bytes())
+    destination.write_bytes(packed)
+
+
 def finish(source, destination):
     model = Glb(source)
     document = model.doc
@@ -163,11 +203,13 @@ if __name__ == "__main__":
     group.add_argument("--service-trucks", dest="vehicles", action="store_const", const=SERVICE_TRUCKS)
     group.add_argument("--civil-service", dest="vehicles", action="store_const", const=CIVIL_SERVICE)
     group.add_argument("--civil-transport", dest="vehicles", action="store_const", const=CIVIL_TRANSPORT)
+    group.add_argument("--civil-glare", dest="vehicles", action="store_const", const=tuple(GLARE_SURFACES))
     parser.set_defaults(vehicles=VEHICLES)
     args = parser.parse_args()
     if args.source.resolve() == args.staging.resolve():
         parser.error("Use a separate staging directory")
     args.staging.mkdir(parents=True, exist_ok=True)
+    process = soften_glare if args.vehicles == tuple(GLARE_SURFACES) else finish
     for vehicle in args.vehicles:
         filename = vehicle + ".glb"
-        finish(args.source / filename, args.staging / filename)
+        process(args.source / filename, args.staging / filename)
