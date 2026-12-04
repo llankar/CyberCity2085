@@ -70,7 +70,14 @@ func run() -> void:
 	assert(right >= 0 and left >= 0)
 	var hand_distance := skeleton.get_bone_global_pose(right).origin.distance_to(
 		skeleton.get_bone_global_pose(left).origin)
-	assert(hand_distance < 0.12, "The support hand must reach the firing hand at contact")
+	var support := actor.find_child("CarbineSupportStudy", true, false) as Node3D
+	if support == null:
+		assert(hand_distance < 0.12, "The support hand must reach the firing hand at contact")
+	else:
+		var wrist := skeleton.to_global(skeleton.get_bone_global_pose(left).origin)
+		var support_gap := skeleton.to_local(wrist).distance_to(skeleton.to_local(support.global_position))
+		assert(support_gap < 0.05, "The support hand must reach the carbine grip at contact")
+		print("ROOK_CARBINE_SUPPORT_GAP ", support_gap)
 	print("ROOK_FIRE_POSE time=", player.current_animation_position, " hand_distance=", hand_distance)
 	scene._camera.zoom = Vector2.ONE * scene._close_zoom()
 	scene._camera.position = field.actor_body_center("p0")
