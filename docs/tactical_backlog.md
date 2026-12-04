@@ -3182,3 +3182,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Réaction du coup de bouclier Aegis synchronisée avec la pose de contact, touches et ratés non létaux vérifiés sur deux cartes.
 
 - DONE — Dernière élimination par Shield Bash et débrief vérifiés en mode standard et mouvements réduits.
+
+- DONE — Blindage du Raider Heavy différencié du sol de Convoy Crossing, deux trajets natifs comparés.
