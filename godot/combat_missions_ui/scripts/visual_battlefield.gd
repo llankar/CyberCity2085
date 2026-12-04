@@ -719,6 +719,7 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 			if ally.visible and token.displayed_hp() > 0:
 				var ally_focus: Vector2 = ally.get_meta("cutaway_focus", Vector2(0.65, 0.0))
 				secondary_foci.append(ally.position + Vector3.UP * ally_focus.x)
+				secondary_foci.append(ally.position + Vector3.UP * minf(ally_focus.x * 0.4, 0.25))
 	for key: String in _actor_models:
 		if not key.begins_with("e"):
 			continue

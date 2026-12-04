@@ -126,6 +126,8 @@ func run() -> void:
 		print("NATIVE_VEHICLE_PARKING_PASS ", cell)
 	if combat.player_units.size() >= 2:
 		check_native_picking(combat)
+	if OS.has_environment("CYBERCITY_TEST_ALLY_LOWER_CUTAWAY"):
+		check_ally_lower_cutaway(combat)
 	await RenderingServer.frame_post_draw
 	assert(root.get_texture().get_image().save_png(output.path_join("deployment.png")) == OK)
 	var center := Vector2.ZERO
@@ -175,6 +177,29 @@ func run() -> void:
 		return
 	print("NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS")
 	quit()
+
+func check_ally_lower_cutaway(combat) -> void:
+	var field = combat._battlefield
+	var camera: Camera3D = field._environment_view.get_camera_3d()
+	var active_key := "p%d" % combat.active_player_index
+	var ally_key := "p1" if active_key == "p0" else "p0"
+	var ally: Node3D = field._actor_models[ally_key].model
+	var focus: Vector2 = ally.get_meta("cutaway_focus", Vector2(0.65, 0.0))
+	var lower := ally.position + Vector3.UP * minf(focus.x * 0.4, 0.25)
+	var origin := camera.project_ray_origin(camera.unproject_position(lower))
+	var center := lower.move_toward(origin, 0.6)
+	var blocker := Node3D.new()
+	field._environment_view.add_child(blocker)
+	field._occluders.append({"group": blocker, "bounds": [AABB(center - Vector3.ONE * 0.04, Vector3.ONE * 0.08)]})
+	field.show_squad_cutaway = false
+	field.sync_environment_actors(combat._unit_tokens, active_key)
+	assert(blocker.visible, "Ally-only scenery remains when framing the active unit")
+	field.show_squad_cutaway = true
+	field.sync_environment_actors(combat._unit_tokens, active_key)
+	assert(not blocker.visible, "Squad framing clears scenery hiding an ally's lower body")
+	field._occluders.pop_back()
+	blocker.queue_free()
+	print("NATIVE_ALLY_LOWER_CUTAWAY_PASS")
 
 
 func capture_robot_recruit_actions(combat, output: String) -> bool:
