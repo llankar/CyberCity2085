@@ -25,7 +25,9 @@ def test_tactical_scene_starts_without_godot_editor_cache(tmp_path):
         folder = tmp_path / "godot" / destination
         folder.mkdir(parents=True, exist_ok=True)
         copy2(path, folder)
-    check_bundled_tactical_startup(executable, tmp_path / "godot" / source.name)
+    project = tmp_path / "godot" / source.name
+    assert not (project / ".godot").exists()
+    check_bundled_tactical_startup(executable, project)
 
 
 def test_frozen_game_resolves_its_bundled_godot(tmp_path, monkeypatch):

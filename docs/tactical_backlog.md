@@ -3238,3 +3238,5 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - DONE — Afficher le motif lorsque la zone de tir survolée est inaccessible. Vérification du brouillard et de deux salves natives sur Convoy Crossing.
 
 - DONE — Deux Blacksite Labs : plans de travail en acier texturé, illustrations originales préservées, captures et sélection Windows actualisées.
+
+- DONE — PhaseBanner chargé explicitement par Godot au démarrage portable, régression sans cache éditeur vérifiée.

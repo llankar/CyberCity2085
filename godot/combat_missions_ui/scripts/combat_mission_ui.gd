@@ -426,7 +426,7 @@ func _connect_signals() -> void:
 
 func _sync_display(refresh_visibility: bool = true) -> void:
 	if battle_ended: return
-	if turn_side == "ended" and _banner is PhaseBanner:
+	if turn_side == "ended" and _banner is _BNRScript:
 		_banner.dismiss()
 	if refresh_visibility:
 		_update_player_visibility()
