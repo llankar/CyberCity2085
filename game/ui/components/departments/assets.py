@@ -345,7 +345,7 @@ def profile(k, asset, index, r):
     k.label(k.tr("weapons"), r.left, y, 17, CYAN, bold=True)
     y -= 18 * u
     weapons = "  /  ".join(
-        f"{p.name} · RNG {p.range_cells} · DMG +{p.damage_bonus}"
+        f"{p.name} · 2D RNG {p.range_cells} · DMG +{p.damage_bonus}"
         for p in asset.hardpoints
     ) or k.tr("empty")
     k.paragraph(weapons, Rect(r.left, y - 67 * u, r.right, y), 15)

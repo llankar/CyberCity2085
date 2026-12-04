@@ -1436,7 +1436,7 @@ class ManagementView(GameView):
             if asset.hardpoints:
                 for hp in asset.hardpoints[:4]:
                     arcade.draw_text(
-                        f"• {hp.name}  RNG {hp.range_cells}  DMG+{hp.damage_bonus}",
+                        f"• {hp.name}  2D RNG {hp.range_cells}  DMG+{hp.damage_bonus}",
                         rx0 + 20, dy, palette.TEXT, font_size=10,
                     )
                     dy -= 16

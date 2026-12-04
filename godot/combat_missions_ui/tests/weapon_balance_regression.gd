@@ -34,6 +34,7 @@ func run() -> void:
 	assert(live._hud.action_tooltips["Katana Slash"].ends_with("Adds melee power / 3"))
 	assert(live._hud.action_tooltips["Sensor Lock"].ends_with("+20 percentage points to hit"))
 	assert(live._hud.action_tooltips["Missile Salvo"].contains("Blast radius: 2 tiles. Enemies take 1 less damage per tile from center"))
+	assert(live._hud.action_tooltips["Grenade"].contains("Range: 12 tiles"))
 	assert(is_equal_approx(
 		live._player_hit_chance(recon, hostile, "FIRE", "Sensor Lock") -
 		live._player_hit_chance(recon, hostile, "FIRE", "EMP Pulse"), 20.0))
@@ -184,12 +185,19 @@ func run() -> void:
 	live.selected_action="Missile Salvo"
 	live._apply_missile_salvo(Vector2i(39,27))
 	assert(live.player_units[0].ap==3,"AOE cannot bypass its displayed range or spend AP on an invalid target")
-	live.selected_action="Grenade";live.enemy_units[0].position=Vector2i(10,5);live.enemy_units[0].hp=100
+	var origin: Vector2i = live.player_units[0].position
+	var grenade_limit := origin + Vector2i(12, 0)
+	var past_grenade_limit := origin + Vector2i(13, 0)
+	live.selected_action="Grenade";live.enemy_units[0].position=grenade_limit;live.enemy_units[0].hp=100
 	live._update_player_visibility()
+	assert(live._player_visible_cells.has(grenade_limit) and live._player_visible_cells.has(past_grenade_limit))
+	live._apply_missile_salvo(past_grenade_limit)
+	assert(live.player_units[0].ap == 3 and live.enemy_units[0].hp == 100
+		and live.status_line.begins_with("Target out of range"))
 	live.selected_target_index = 0
 	live._update_visual_context()
 	assert(live._hud.target_info.chance_label == "AREA IMPACT // RADIUS 2")
-	live._apply_missile_salvo(Vector2i(10,5))
+	live._apply_missile_salvo(grenade_limit)
 	assert(live.player_units[0].ap==1 and live.enemy_units[0].hp==92,"AOE uses the selected weapon damage rather than hardcoded missile stats")
 	var missed: Array[String] = []
 	var record_miss := func(event: String):
