@@ -574,6 +574,13 @@ func check_dense_feedback(scene, output: String) -> bool:
 			bars.append(token.get_global_transform_with_canvas() * token._health_bar_rect())
 	label_bounds.clear()
 	for label in labels:
+		var token = label.get_parent()
+		var extent := label.get_combined_minimum_size() * label.scale
+		if token._impact_needs_leader(label.position, extent, token._health_bar_rect(), label.scale.y):
+			var leader := label.get_node_or_null("TargetLeader") as Line2D
+			if not impact_leader_reaches_recipient(leader):
+				push_error("A label displaced by rotation has no marker to its target: " + label.text)
+				return false
 		var bounds := label.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, label.get_combined_minimum_size())
 		if not view.encloses(bounds) or bars.any(func(bar: Rect2): return bar.intersects(bounds)) or label_bounds.any(func(rect: Rect2): return rect.intersects(bounds)):
 			push_error("Impact text overlaps after camera rotation: " + label.text)

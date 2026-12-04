@@ -435,7 +435,7 @@ func _create_float_text(text: String, color: Color) -> Label:
 	var canvas := get_global_transform_with_canvas()
 	var viewport_bounds := get_viewport_rect()
 	var view := viewport_bounds.grow(-6.0 * factor * zoom)
-	var start := Vector2(-extent.x * 0.5, bar.position.y - extent.y - 5.0 * factor)
+	var start := Vector2(bar.get_center().x - extent.x * 0.5, bar.position.y - extent.y - 5.0 * factor)
 	var rise := 0.0 if reduced_motion else 18.0 * factor
 	var tether := false
 	if viewport_bounds.intersects(canvas * bar):
@@ -448,23 +448,12 @@ func _create_float_text(text: String, color: Color) -> Label:
 		var placement := _space_feedback(start, extent, canvas, view, rise)
 		start = Vector2(placement.x, placement.y)
 		rise = placement.z
-		var horizontal_gap := absf(start.x + extent.x * 0.5 - bar.get_center().x)
-		var vertical_gap := minf(absf(start.y + extent.y - bar.position.y), absf(start.y - bar.end.y))
-		tether = horizontal_gap > 14.0 * factor or vertical_gap > 16.0 * factor
+		tether = _impact_needs_leader(start, extent, bar, factor)
 	label.position = start
 	if tether:
 		# Keep the marker fixed to the health bar while the label fades.
 		rise = 0.0
-		var leader := Line2D.new()
-		leader.name = "TargetLeader"
-		leader.width = 1.5
-		leader.default_color = Color(color, 0.6)
-		leader.antialiased = true
-		leader.show_behind_parent = true
-		label.add_child(leader)
-		_impact_leaders.append(leader)
-		leader.tree_exiting.connect(func(): _impact_leaders.erase(leader))
-		_sync_impact_leader(leader)
+		_add_impact_leader(label)
 	label.set_meta("feedback_end_y", start.y - rise)
 	label.add_to_group("combat_impact_labels")
 	var tween := label.create_tween()
@@ -475,6 +464,23 @@ func _create_float_text(text: String, color: Color) -> Label:
 		label.set_meta("feedback_motion", motion)
 	tween.tween_callback(label.queue_free)
 	return label
+
+func _impact_needs_leader(start: Vector2, extent: Vector2, bar: Rect2, factor: float) -> bool:
+	var horizontal_gap := absf(start.x + extent.x * 0.5 - bar.get_center().x)
+	var vertical_gap := minf(absf(start.y + extent.y - bar.position.y), absf(start.y - bar.end.y))
+	return horizontal_gap > 14.0 * factor or vertical_gap > 16.0 * factor
+
+func _add_impact_leader(label: Label) -> void:
+	var leader := Line2D.new()
+	leader.name = "TargetLeader"
+	leader.width = 1.5
+	leader.default_color = Color(label.get_theme_color("font_color"), 0.6)
+	leader.antialiased = true
+	leader.show_behind_parent = true
+	label.add_child(leader)
+	_impact_leaders.append(leader)
+	leader.tree_exiting.connect(func(): _impact_leaders.erase(leader))
+	_sync_impact_leader(leader)
 
 func _sync_impact_leader(leader: Line2D) -> void:
 	var label := leader.get_parent() as Label
@@ -505,6 +511,8 @@ func reflow_impact(label: Label) -> void:
 	var leader := label.get_node_or_null("TargetLeader") as Line2D
 	if leader != null:
 		_sync_impact_leader(leader)
+	elif _impact_needs_leader(label.position, extent, bar, label.scale.y):
+		_add_impact_leader(label)
 
 func _space_feedback(start: Vector2, extent: Vector2, canvas: Transform2D, view: Rect2,
 		rise: float, ignored_label: Label = null) -> Vector3:

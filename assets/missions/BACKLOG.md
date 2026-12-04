@@ -24,3 +24,5 @@
 - DONE — Filtrage anisotrope des albédos du décor 3D natif dans Godot.
 
 - DONE — Libération de l'état glTF avant la génération des mipmaps en combat.
+
+- DONE — Traits de liaison des impacts créés aussi après rotation de la caméra.
