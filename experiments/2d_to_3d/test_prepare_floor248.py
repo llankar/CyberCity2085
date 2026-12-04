@@ -19,6 +19,20 @@ def test_inner_cafe_floor_reuses_aisle_art_only_under_central_table():
     assert repaired.getpixel((510, 290)) == floor.getpixel((510, 290))
 
 
+def test_inner_penthouse_rug_reuses_pattern_inside_table_footprint():
+    original = Image.new("RGB", (960, 540), "#53504b")
+    original.paste("#70543a", (435, 241, 501, 265))
+    floor = Image.new("RGB", original.size, "#222222")
+    survey = {"canvas_size": [960, 540], "walls": [
+        {"id": "coffee_table", "rect": [449, 196, 490, 239]},
+    ]}
+    repaired = restore_cafe_gaming_floor(floor, original, survey,
+                                       Image.new("L", floor.size, 255),
+                                       "cybercity_inner_10_penthouse_atrium")
+    assert repaired.getpixel((470, 218)) == (112, 84, 58)
+    assert repaired.getpixel((470, 242)) == floor.getpixel((470, 242))
+
+
 def test_penthouse_floor_keeps_the_fountain_and_retiles_planter_footprint():
     original = Image.new("RGB", (960, 540), "#53504b")
     floor = Image.new("RGB", original.size, "#8c8275")

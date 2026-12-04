@@ -3093,3 +3093,4 @@ Slice 5 TAC-ENEMY-01 is complete and ready for:
 - [x] 3D-PENTHOUSE-FIXTURES — DONE. Deux lits et deux baignoires avec matériaux dédiés.
 - [x] 3D-INNER-PENTHOUSE-PLANTERS — DONE. Deux bacs et six arbustes intégrés.
 - [x] 3D-INNER-PENTHOUSE-FITTINGS — DONE. Cadres de sièges et armoires patinés.
+- [x] 3D-INNER-PENTHOUSE-RUG — DONE. Tapis restauré sous la table basse et le fauteuil.
