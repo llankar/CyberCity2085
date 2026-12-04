@@ -269,7 +269,7 @@
   },
   "maps_3d/cybercity_inner_06_blacksite_lab.glb": {
     "source": "31151e50da0644c065cde3fce28919503bc8a250a97ec8675c39485def1f274b",
-    "optimized": "a29294f0a108b34eb9b26701c5eec3f4130a00ffc834710be5edd27bc381538e"
+    "optimized": "d78f6cc7ce3702afe30062a628d1662f565124727f3bf2195938b69e791320f2"
   },
   "maps_3d/cybercity_inner_07_corporate_lobby.glb": {
     "source": "d718bcfcee46a8d86efa140aad6188c3c1eb771157edab007e7b32297d12d8c6",
@@ -286,5 +286,9 @@
   "maps_3d/cybercity_inner_14_detention_block.glb": {
     "source": "049baca98c703c1abf6041231616319520539cb14471a61e6afcc3e15893308f",
     "optimized": "4f47c8bbf1cbe518462e71d675bdccb088fe1e0676b148a817b875812f461e55"
+  },
+  "maps_3d/city_interior_blacksite_lab.glb": {
+    "source": "47912ca8a301d89c75e92d6290ce00b4342d527c754029fbf0aa0e07d64297ac",
+    "optimized": "495727f79b0512930f049ee1c9702798cea1a437853a7f535163004855bf90d9"
   }
 }

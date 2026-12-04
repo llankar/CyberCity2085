@@ -86,9 +86,11 @@ def finish(glb: Glb, profile: str = "transit", map_id: str = "") -> int:
             if "mesh" in node and re.fullmatch(r"Warehouse pallet rack(?:\.[0-9]+)?", node.get("name", ""))
         })
         surfaces = {"Equipment enamel", "Interior service steel"}
+    elif profile == "blacksite-worktops":
+        surfaces = {"Brushed equipment worktop"}
     rack_enamel = RACK_ENAMEL[map_id] if profile == "interior-racks" else (.42, .47, .49)
     color_texture = steel["baseColorTexture"]
-    if profile in {"clinic", "workshop", "platform"}:
+    if profile in {"clinic", "workshop", "platform", "blacksite-worktops"}:
         from finish_wasteland_surfaces import add_surface_wear
 
         if profile == "clinic":
@@ -99,9 +101,11 @@ def finish(glb: Glb, profile: str = "transit", map_id: str = "") -> int:
             surfaces = {"Factory pipe support steel", "Factory console steel", "Factory edge enamel",
                         "Machined steel rollers", "Rail steel", "Brushed equipment worktop"}
             grain = "Workshop steel grain"
-        else:
+        elif profile == "platform":
             surfaces = {"Subway blue enamel seating", "Platform brushed handrail", "Brushed stair nosing"}
             grain = "Platform enamel grain"
+        else:
+            grain = "Blacksite brushed worktop grain"
         color_texture = {"index": add_surface_wear(glb, grain, 2085, 147, 90, 18)}
     for mesh_id in mesh_ids:
         mesh = glb.doc["meshes"][mesh_id]
@@ -118,6 +122,8 @@ def finish(glb: Glb, profile: str = "transit", map_id: str = "") -> int:
                     pbr["baseColorFactor"] = ([*rack_enamel, 1] if material["name"] == "Equipment enamel"
                                               else [.21, .26, .29, 1])
                     pbr["metallicFactor"] = .24
+                elif profile == "blacksite-worktops":
+                    pbr["baseColorFactor"] = [.23, .27, .30, 1]
                 else:
                     pbr["baseColorFactor"] = [value ** 0.42 for value in pbr["baseColorFactor"][:3]] + [1]
                 pbr["baseColorTexture"] = dict(color_texture)
@@ -147,6 +153,7 @@ if __name__ == "__main__":
     profiles.add_argument("--inner-penthouse", dest="profile", action="store_const", const="inner-penthouse")
     profiles.add_argument("--inner-control-racks", dest="profile", action="store_const", const="inner-control-racks")
     profiles.add_argument("--interior-racks", dest="profile", action="store_const", const="interior-racks")
+    profiles.add_argument("--blacksite-worktops", dest="profile", action="store_const", const="blacksite-worktops")
     profiles.add_argument("--signal-panels", dest="profile", action="store_const", const="signal-panels")
     parser.set_defaults(profile="transit")
     args = parser.parse_args()

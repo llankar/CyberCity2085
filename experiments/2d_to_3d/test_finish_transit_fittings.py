@@ -62,6 +62,30 @@ def test_control_rack_material_stays_local_to_the_rack_meshes(profile, map_id, e
     assert materials[4]["pbrMetallicRoughness"]["baseColorFactor"] == enamel
 
 
+def test_blacksite_worktop_finish_preserves_original_artwork(monkeypatch):
+    import finish_wasteland_surfaces
+
+    monkeypatch.setattr(finish_wasteland_surfaces, "add_surface_wear", lambda *args: 3)
+    doc = {
+        "materials": [
+            {"name": "Wall269 worn steel PBR", "pbrMetallicRoughness": {
+                "baseColorTexture": {"index": 0}, "metallicRoughnessTexture": {"index": 1}}},
+            {"name": "Brushed equipment worktop", "pbrMetallicRoughness": {"baseColorFactor": [.1, .2, .3, 1]}},
+            {"name": "Original Blacksite worktop artwork"},
+        ],
+        "meshes": [{"primitives": [
+            {"material": 1, "attributes": {"POSITION": 1, "TEXCOORD_0": 2}},
+            {"material": 2, "attributes": {"POSITION": 3, "TEXCOORD_0": 4}},
+        ]}],
+    }
+
+    assert finish(SimpleNamespace(doc=doc), "blacksite-worktops") == 1
+    worktop, artwork = doc["meshes"][0]["primitives"]
+    assert worktop == {"material": 3, "attributes": {"POSITION": 1, "TEXCOORD_0": 2}}
+    assert artwork["material"] == 2
+    assert doc["materials"][3]["pbrMetallicRoughness"]["baseColorTexture"] == {"index": 3}
+
+
 @pytest.mark.parametrize(("map_id", "prefix"), [
     ("city_transit_train_tunnel", "Trackside signal cabinet"),
     ("city_transit_metro_interchange", "Metro column maintenance panel"),
