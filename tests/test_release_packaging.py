@@ -10,6 +10,15 @@ from game import runtime
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_catalogue_source_can_be_relocated(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(ROOT / "experiments" / "2d_to_3d"))
+    from catalogue_test_assets import LEGACY_LAB, catalogue_environment
+
+    original = catalogue_environment("city_interior_server_room")
+    relocated = catalogue_environment("city_interior_server_room", lab_root=tmp_path)
+    assert relocated == tmp_path / original.relative_to(LEGACY_LAB)
+
+
 def test_tactical_scene_starts_without_godot_editor_cache(tmp_path):
     from shutil import copy2
 

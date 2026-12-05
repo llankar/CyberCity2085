@@ -5,6 +5,7 @@ import re
 
 
 GODOT = Path(__file__).resolve().parent / "godot"
+LEGACY_LAB = Path("E:/CyberCity2085-3d-lab")
 
 
 def has_mesh(index, nodes):
@@ -12,7 +13,7 @@ def has_mesh(index, nodes):
     return "mesh" in node or any(has_mesh(child, nodes) for child in node.get("children", []))
 
 
-def catalogue_environment(map_name):
+def catalogue_environment(map_name, *, lab_root=None):
     entries = json.loads((GODOT / "preproduction_catalog.json").read_text())
     scene = next(entry["scene"] for entry in entries if entry["map"] == map_name)
     body = (GODOT / scene.removeprefix("res://")).read_text()
@@ -20,7 +21,10 @@ def catalogue_environment(map_name):
     if folder is None:
         raise ValueError(f"No review folder configured in {scene}")
     model = re.search(r'^review_model_name = "([^"]+)"$', body, re.MULTILINE)
-    return Path(folder[1]) / (model[1] if model else "environment.glb")
+    root = Path(folder[1])
+    if lab_root is not None and root.is_relative_to(LEGACY_LAB):
+        root = lab_root / root.relative_to(LEGACY_LAB)
+    return root / (model[1] if model else "environment.glb")
 
 
 def catalogue_build_maps(map_names, exporter_folder):

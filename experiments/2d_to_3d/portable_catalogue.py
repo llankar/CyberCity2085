@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 from catalogue_test_assets import GODOT, catalogue_environment
 
-LAB = Path("E:/CyberCity2085-3d-lab")
+LAB = Path("E:/CyberCity2085-3d-preserved")
 
 ACTOR_EXPORTS = {
     "agent": "support167/human.glb",
@@ -196,7 +196,7 @@ def portable_catalogue():
         map_name = entry["map"]
         if map_name in maps or Path(map_name).name != map_name:
             raise ValueError(f"Invalid or repeated catalogue map: {map_name}")
-        source = catalogue_environment(map_name).resolve(strict=True)
+        source = catalogue_environment(map_name, lab_root=LAB).resolve(strict=True)
         if source not in destinations:
             destination = f"maps_3d/{map_name}.glb"
             destinations[source] = destination
