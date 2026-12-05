@@ -149,7 +149,7 @@ def _installed_3d_map(root: Path, map_path: str) -> str | None:
     return None
 
 
-_DEFAULT_DEV_3D_CATALOGUE = "E:/CyberCity2085-3d-preserved/current-catalogue"
+_DEFAULT_DEV_3D_CATALOGUE = "E:/CyberCity2085-3d-runtime/current-catalogue"
 
 
 def resolve_3d_map(map_path: str) -> str | None:

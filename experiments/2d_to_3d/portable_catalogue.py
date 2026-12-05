@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 from catalogue_test_assets import GODOT, catalogue_environment
 
-LAB = Path("E:/CyberCity2085-3d-preserved")
+LAB = Path("E:/CyberCity2085-3d-runtime")
 
 ACTOR_EXPORTS = {
     "agent": "support167/human.glb",
