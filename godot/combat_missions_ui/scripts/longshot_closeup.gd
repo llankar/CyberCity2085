@@ -111,7 +111,10 @@ func _pose_actor(delta: float) -> void:
 	var rest := _skeleton.get_bone_global_rest(_head)
 	var motion := _skeleton.global_transform * head_pose * rest.affine_inverse() * _skeleton.global_transform.affine_inverse()
 	_portrait.transform = motion * Transform3D(Basis.from_euler(Vector3(-0.09, -0.20, -0.14)), Vector3(0.052, 1.631, 0.006))
-	_portrait.anchor_neck(Vector3(0.0, 1.414, 0.0))
+	var spine := _skeleton.find_bone("spine_03")
+	var chest := _skeleton.get_bone_global_pose(spine) * _skeleton.get_bone_global_rest(spine).affine_inverse()
+	var torso := _skeleton.global_transform * chest * _skeleton.global_transform.affine_inverse()
+	_portrait.anchor_neck(torso * Vector3(0.004, 1.414, 0.0), torso.basis * Basis(Vector3.UP, 0.27))
 
 func _dress_actor(actor: Node3D) -> void:
 	var image := Image.load_from_file("res://cinematics/longshot_coat.png")
@@ -202,8 +205,18 @@ func _add_light(at: Vector3, color: Color, energy: float) -> void:
 func _capture(path: String) -> void:
 	set_process(false)
 	_elapsed = 0.0
+	var angle := 0.0
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--time="):
+			_elapsed = clampf(arg.trim_prefix("--time=").to_float(), 0.0, SHOT_DURATION)
+		if arg.begins_with("--angle="):
+			angle = deg_to_rad(arg.trim_prefix("--angle=").to_float())
 	_pose_actor(_elapsed)
 	_frame_shot(smoothstep(0.0, SHOT_DURATION, _elapsed))
+	if angle != 0.0:
+		var pivot := Vector3(0.0, 1.5, 0.0)
+		_camera.position = pivot + (_camera.position - pivot).rotated(Vector3.UP, angle)
+		_camera.look_at(pivot)
 	_update_subtitle()
 	await RenderingServer.frame_post_draw
 	var status := get_viewport().get_texture().get_image().save_png(path)

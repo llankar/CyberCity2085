@@ -17,6 +17,9 @@ func _initialize() -> void:
 		head.anchor_neck(shoulder)
 		var offset: Vector3 = head.material_override.get_shader_parameter("neck_offset")
 		var base := Vector3(0, (214.0 - 610.0) * head.SCALE, 0)
-		assert(head.to_global(base + offset).is_equal_approx(shoulder))
+		var frame: Basis = head.material_override.get_shader_parameter("shoulder_frame")
+		for side in [-1, 0, 1]:
+			var lateral := Vector3(0, 0, side * 0.18)
+			assert(head.to_global(frame * (base + lateral) + offset).is_equal_approx(shoulder + lateral))
 	print("LONGSHOT_NECK_ANCHORED")
 	quit()

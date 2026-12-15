@@ -20,10 +20,13 @@ const RINGS := [
 	Vector4(434, 98, 154, -100),
 	Vector4(450, 96, 142, -102),
 	Vector4(464, 90, 103, -106),
-	Vector4(485, 96, 82, -110),
-	Vector4(530, 125, 92, -122),
-	Vector4(585, 165, 111, -139),
-	Vector4(636, 205, 132, -160),
+	Vector4(485, 106, 92, -118),
+	Vector4(520, 122, 107, -143),
+	Vector4(555, 177, 130, -178),
+	Vector4(585, 248, 145, -208),
+	Vector4(610, 270, 120, -230),
+	Vector4(675, 270, 47, -240),
+	Vector4(720, 245, 36, -223),
 ]
 const SEGMENTS := 160
 
@@ -66,7 +69,7 @@ func build(texture: Texture2D) -> void:
 				var sample_y := maxf(1.0, y * 0.86 + 16.0) if y < 114.0 else y
 				var neck := smoothstep(436.0, 475.0, ring.x)
 				var uv := Vector2(250.0 + x, minf(sample_y, 454.0)) / 500.0
-				var anchor := smoothstep(420.0, 610.0, ring.x)
+				var anchor := smoothstep(445.0, 610.0, ring.x)
 				surface.set_uv(uv)
 				surface.set_uv2(Vector2(x, ring.x))
 				surface.set_color(Color(smoothstep(-0.15, 0.32, front), neck, anchor))
@@ -115,6 +118,8 @@ func _add_ear(side: int, material: ShaderMaterial) -> void:
 	instance.material_override = material
 	add_child(instance)
 
-func anchor_neck(target: Vector3) -> void:
+func anchor_neck(target: Vector3, torso_basis := Basis.IDENTITY) -> void:
 	var local_base := Vector3(0, (214.0 - 610.0) * SCALE, 0)
-	material_override.set_shader_parameter("neck_offset", to_local(target) - local_base)
+	var shoulder_frame := global_basis.inverse() * torso_basis
+	material_override.set_shader_parameter("shoulder_frame", shoulder_frame)
+	material_override.set_shader_parameter("neck_offset", to_local(target) - shoulder_frame * local_base)
