@@ -14,7 +14,7 @@
     {
       "id": "CINE-LONGSHOT-CLOSEUP",
       "status": "IN_PROGRESS",
-      "title": "Longshot Godot close-up matched to the Arcade portrait",
+      "title": "Longshot Godot close-up aligned to the Arcade-based facial texture",
       "files": [
         "godot/combat_missions_ui/scenes/longshot_closeup.tscn",
         "godot/combat_missions_ui/scripts/longshot_closeup.gd",
@@ -29,9 +29,9 @@
       ],
       "evidence": [
         "Arcade source: assets/ui/portraits/agent_male_49.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-arcade.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-arcade.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-arcade.log"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-aligned.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-aligned.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-aligned.log"
       ],
       "remaining": [
         "Create the cinematic head and facial rig, animate the line, and review the final shot."

@@ -111,6 +111,8 @@ func _pose_actor(delta: float) -> void:
 	var lift := smoothstep(0.7, 3.2, _elapsed)
 	var lift_axis := (_skeleton.global_basis.inverse() * Vector3.BACK).normalized()
 	head_pose.basis = head_pose.basis.rotated(lift_axis, deg_to_rad(14.0) * lift)
+	var roll_axis := (_skeleton.global_basis.inverse() * Vector3.RIGHT).normalized()
+	head_pose.basis = head_pose.basis.rotated(roll_axis, deg_to_rad(-9.0) * lift)
 	_skeleton.set_bone_global_pose(_head, head_pose)
 
 func _smooth_closeup_mesh(source: ArrayMesh) -> ArrayMesh:
@@ -126,12 +128,25 @@ func _smooth_closeup_mesh(source: ArrayMesh) -> ArrayMesh:
 		var groups := {}
 		for i in vertices.size():
 			var vertex := vertices[i]
-			projection[i] = Vector2(0.5 - vertex.z / 0.40, 0.5 - (vertex.y - 1.625) / 0.40)
-			mask[i] = Color(smoothstep(0.02, 0.085, vertex.x), 0.0, 0.0, 1.0)
+			var pixel := Vector2(300.0 - vertex.z * 1500.0, 300.0 - (vertex.y - 1.625) * 1500.0)
+			var center := lerpf(290.0, 270.0, smoothstep(217.0, 296.0, pixel.y))
+			var radius := lerpf(115.0, 80.0, smoothstep(335.0, 458.0, pixel.y))
+			var face_weight := 1.0 - smoothstep(radius - 28.0, radius, absf(pixel.x - center))
+			face_weight *= smoothstep(192.0, 220.0, pixel.y) * (1.0 - smoothstep(447.0, 470.0, pixel.y))
+			face_weight *= smoothstep(0.02, 0.085, vertex.x)
+			var face_pixel := Vector2(625.0 + (pixel.x - center) * 2.86, _face_texture_y(pixel.y))
+			projection[i] = face_pixel / 1254.0
+			var copper := 1.0 - smoothstep(173.0, 213.0, pixel.y)
+			mask[i] = Color(face_weight, copper, 0.0, 1.0)
 			var key := Vector3i((vertex * 100000.0).round())
 			if not groups.has(key):
 				groups[key] = PackedInt32Array()
 			groups[key].append(i)
+			# Preserve the aspect ratio of the reference in the center of the face.
+			var aligned_y := 1.625 + (4.0 - (face_pixel.y - 549.0) / 2.86) / 1500.0
+			var aligned_z := (30.0 - (face_pixel.x - 625.0) / 2.86) / 1500.0
+			var profile := 0.105 + (vertex.x - 0.105) * 0.45
+			vertices[i] = vertex.lerp(Vector3(profile, aligned_y, aligned_z), face_weight * 0.70)
 		var smoothed := normals.duplicate()
 		for indices: PackedInt32Array in groups.values():
 			for i in indices:
@@ -140,6 +155,7 @@ func _smooth_closeup_mesh(source: ArrayMesh) -> ArrayMesh:
 					if normals[i].dot(normals[other]) > 0.55:
 						average += normals[other]
 				smoothed[i] = average.normalized()
+		arrays[Mesh.ARRAY_VERTEX] = vertices
 		arrays[Mesh.ARRAY_NORMAL] = smoothed
 		arrays[Mesh.ARRAY_TEX_UV2] = projection
 		arrays[Mesh.ARRAY_COLOR] = mask
@@ -148,8 +164,17 @@ func _smooth_closeup_mesh(source: ArrayMesh) -> ArrayMesh:
 	return result
 
 func _frame_shot(weight: float) -> void:
-	_camera.position = Vector3(1.78, 1.65, -0.57).lerp(Vector3(1.28, 1.60, 0.10), weight)
-	_camera.look_at(Vector3(0.0, 1.48, 0.045), Vector3.UP)
+	_camera.position = Vector3(1.92, 1.68, 0.14).lerp(Vector3(1.52, 1.65, 0.49), weight)
+	_camera.look_at(Vector3(0.0, 1.49, 0.035), Vector3.UP)
+
+func _face_texture_y(y: float) -> float:
+	if y < 296.0:
+		return remap(y, 216.0, 296.0, 290.0, 549.0)
+	if y < 365.0:
+		return remap(y, 296.0, 365.0, 549.0, 744.0)
+	if y < 401.0:
+		return remap(y, 365.0, 401.0, 744.0, 905.0)
+	return remap(y, 401.0, 469.0, 905.0, 1165.0)
 
 func _add_light(at: Vector3, color: Color, energy: float) -> void:
 	var light := OmniLight3D.new()

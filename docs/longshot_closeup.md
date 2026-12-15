@@ -23,9 +23,11 @@ reviewed. The preview MP4, PNG and Godot log are under
 The current pass projects a dedicated 1254 by 1254 facial albedo onto the
 rest mesh. The projection is calibrated against an orthographic render and
 stored in the cinematic mesh's second UV channel, so it follows skinning.
-The shader blends the cheeks and forehead back into the tactical atlas. The
-Arcade-matched video and still are named `longshot-arcade.mp4` and
-`longshot-arcade.png`.
+The shader blends the cheeks and forehead back into the tactical atlas. The current pass adjusts front-face vertices toward the texture's proportions,
+reduces the depth exaggeration and uses a frontal framing during the head lift.
+The facial blend also limits the extra shading over the image. Compare
+`longshot-aligned.mp4` and `longshot-aligned.png` with the earlier
+`longshot-arcade` preview.
 The geometry still limits the head silhouette and the painted eyes and lips
 cannot blink or articulate independently. The next asset step is a dedicated high-resolution head with
 independent eyes and eyelids, a fitted facial rig, and a short animation of the
