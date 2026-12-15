@@ -29,3 +29,17 @@ def test_longshot_closeup_loads_native_scene():
     assert result.returncode == 0, output
     assert "LONGSHOT_CLOSEUP_READY" in output
     assert "SCRIPT ERROR" not in output
+
+def test_longshot_neck_anchor():
+    executable = find_godot_executable()
+    if not executable:
+        pytest.skip("Godot required")
+    result = subprocess.run(
+        [executable, "--headless", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
+         "--quit-after", "5", "--script", "res://tests/longshot_head.gd"],
+        capture_output=True, text=True, timeout=30,
+    )
+    output = result.stdout + result.stderr
+    assert result.returncode == 0, output
+    assert "LONGSHOT_NECK_ANCHORED" in output
+    assert "SCRIPT ERROR" not in output

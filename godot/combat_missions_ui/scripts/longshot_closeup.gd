@@ -3,7 +3,7 @@ extends Node3D
 
 const MODEL := "actors_3d/individual/agent_diverse_04_trench_sniper.glb"
 const SHOT_DURATION := 7.0
-const FACE_SHADER := preload("res://shaders/longshot_face.gdshader")
+var _portrait := preload("res://scripts/longshot_head.gd").new()
 const FACE_PATH := "res://cinematics/longshot_face.png"
 
 var _camera := Camera3D.new()
@@ -37,16 +37,26 @@ func _ready() -> void:
 		return
 	face_image.generate_mipmaps()
 	var face_texture := ImageTexture.create_from_image(face_image)
+	add_child(_portrait)
+	_portrait.build(face_texture)
+	var body_shader := Shader.new()
+	body_shader.code = """
+		shader_type spatial;
+		render_mode cull_disabled;
+		uniform sampler2D atlas : source_color, filter_linear_mipmap_anisotropic;
+		void fragment() {
+			if (COLOR.r > 0.5) { discard; }
+			ALBEDO = texture(atlas, UV).rgb * (1.0 - COLOR.g * 0.82);
+			ROUGHNESS = 0.77;
+		}
+	"""
 	for mesh: MeshInstance3D in actor.find_children("*", "MeshInstance3D", true, false):
 		mesh.mesh = _smooth_closeup_mesh(mesh.mesh)
 		for surface in mesh.mesh.get_surface_count():
 			var source := mesh.mesh.surface_get_material(surface) as StandardMaterial3D
-			if source == null:
-				continue
 			var material := ShaderMaterial.new()
-			material.shader = FACE_SHADER
-			material.set_shader_parameter("tactical_atlas", source.albedo_texture)
-			material.set_shader_parameter("face_albedo", face_texture)
+			material.shader = body_shader
+			material.set_shader_parameter("atlas", source.albedo_texture)
 			mesh.set_surface_override_material(surface, material)
 
 	_player = actor.find_children("*", "AnimationPlayer", true, false).front() as AnimationPlayer
@@ -114,6 +124,10 @@ func _pose_actor(delta: float) -> void:
 	var roll_axis := (_skeleton.global_basis.inverse() * Vector3.RIGHT).normalized()
 	head_pose.basis = head_pose.basis.rotated(roll_axis, deg_to_rad(-9.0) * lift)
 	_skeleton.set_bone_global_pose(_head, head_pose)
+	var rest := _skeleton.get_bone_global_rest(_head)
+	var motion := _skeleton.global_transform * head_pose * rest.affine_inverse() * _skeleton.global_transform.affine_inverse()
+	_portrait.transform = motion * Transform3D(Basis.from_euler(Vector3(-0.09, -0.20, -0.14)), Vector3(0.052, 1.631, 0.006))
+	_portrait.anchor_neck(Vector3(0.0, 1.414, 0.0))
 
 func _smooth_closeup_mesh(source: ArrayMesh) -> ArrayMesh:
 	var result := ArrayMesh.new()
@@ -121,32 +135,18 @@ func _smooth_closeup_mesh(source: ArrayMesh) -> ArrayMesh:
 		var arrays := source.surface_get_arrays(surface)
 		var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 		var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
-		var projection := PackedVector2Array()
 		var mask := PackedColorArray()
-		projection.resize(vertices.size())
-		mask.resize(vertices.size())
 		var groups := {}
 		for i in vertices.size():
 			var vertex := vertices[i]
-			var pixel := Vector2(300.0 - vertex.z * 1500.0, 300.0 - (vertex.y - 1.625) * 1500.0)
-			var center := lerpf(290.0, 270.0, smoothstep(217.0, 296.0, pixel.y))
-			var radius := lerpf(115.0, 80.0, smoothstep(335.0, 458.0, pixel.y))
-			var face_weight := 1.0 - smoothstep(radius - 28.0, radius, absf(pixel.x - center))
-			face_weight *= smoothstep(192.0, 220.0, pixel.y) * (1.0 - smoothstep(447.0, 470.0, pixel.y))
-			face_weight *= smoothstep(0.02, 0.085, vertex.x)
-			var face_pixel := Vector2(625.0 + (pixel.x - center) * 2.86, _face_texture_y(pixel.y))
-			projection[i] = face_pixel / 1254.0
-			var copper := 1.0 - smoothstep(173.0, 213.0, pixel.y)
-			mask[i] = Color(face_weight, copper, 0.0, 1.0)
+			var cut := 1.47 + 0.19 * smoothstep(0.074, 0.098, absf(vertex.z))
+			var hide := smoothstep(cut - 0.01, cut + 0.01, vertex.y) * smoothstep(-0.09, -0.035, vertex.x)
+			var shadow := (1.0 - smoothstep(0.077, 0.127, absf(vertex.z))) * smoothstep(1.34, 1.47, vertex.y)
+			mask.append(Color(hide, shadow, 0))
 			var key := Vector3i((vertex * 100000.0).round())
 			if not groups.has(key):
 				groups[key] = PackedInt32Array()
 			groups[key].append(i)
-			# Preserve the aspect ratio of the reference in the center of the face.
-			var aligned_y := 1.625 + (4.0 - (face_pixel.y - 549.0) / 2.86) / 1500.0
-			var aligned_z := (30.0 - (face_pixel.x - 625.0) / 2.86) / 1500.0
-			var profile := 0.105 + (vertex.x - 0.105) * 0.45
-			vertices[i] = vertex.lerp(Vector3(profile, aligned_y, aligned_z), face_weight * 0.70)
 		var smoothed := normals.duplicate()
 		for indices: PackedInt32Array in groups.values():
 			for i in indices:
@@ -157,24 +157,14 @@ func _smooth_closeup_mesh(source: ArrayMesh) -> ArrayMesh:
 				smoothed[i] = average.normalized()
 		arrays[Mesh.ARRAY_VERTEX] = vertices
 		arrays[Mesh.ARRAY_NORMAL] = smoothed
-		arrays[Mesh.ARRAY_TEX_UV2] = projection
 		arrays[Mesh.ARRAY_COLOR] = mask
 		result.add_surface_from_arrays(source.surface_get_primitive_type(surface), arrays)
 		result.surface_set_material(surface, source.surface_get_material(surface))
 	return result
 
 func _frame_shot(weight: float) -> void:
-	_camera.position = Vector3(1.92, 1.68, 0.14).lerp(Vector3(1.52, 1.65, 0.49), weight)
-	_camera.look_at(Vector3(0.0, 1.49, 0.035), Vector3.UP)
-
-func _face_texture_y(y: float) -> float:
-	if y < 296.0:
-		return remap(y, 216.0, 296.0, 290.0, 549.0)
-	if y < 365.0:
-		return remap(y, 296.0, 365.0, 549.0, 744.0)
-	if y < 401.0:
-		return remap(y, 365.0, 401.0, 744.0, 905.0)
-	return remap(y, 401.0, 469.0, 905.0, 1165.0)
+	_camera.position = Vector3(1.65, 1.66, 0.15).lerp(Vector3(1.12, 1.65, 0.36), weight)
+	_camera.look_at(Vector3(0.0, 1.55, 0.035), Vector3.UP)
 
 func _add_light(at: Vector3, color: Color, energy: float) -> void:
 	var light := OmniLight3D.new()

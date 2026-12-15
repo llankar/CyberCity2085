@@ -1,17 +1,33 @@
 shader_type spatial;
 render_mode cull_disabled;
-
-uniform sampler2D tactical_atlas : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D face_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 
+uniform vec3 neck_offset;
+
+void vertex() {
+	VERTEX += neck_offset * COLOR.b;
+}
+
 void fragment() {
-	vec3 atlas = texture(tactical_atlas, UV).rgb;
-	vec3 face = texture(face_albedo, UV2).rgb;
-	float mask = COLOR.r;
-	atlas = mix(atlas, atlas * vec3(1.95, 1.05, 0.66), COLOR.g);
-	// The frontal source already contains subtle facial shading.
-	ALBEDO = mix(atlas, face * 0.38, mask);
-	EMISSION = face * mask * 0.62;
-	ROUGHNESS = mix(0.77, 0.70, mask);
-	METALLIC = 0.02;
+	vec3 base = texture(face_albedo, UV).rgb;
+	vec3 back = mix(vec3(0.15, 0.038, 0.018), vec3(0.38, 0.18, 0.12), smoothstep(0.35, 0.63, UV.y));
+	base = mix(back, base, COLOR.r);
+	float throat = COLOR.g;
+	base = mix(base, vec3(0.28, 0.128, 0.080), throat);
+	float occlusion = 1.0 - 0.49 * smoothstep(0.80, 0.95, UV.y) * throat;
+	ALBEDO = base * mix(0.44, 0.8, throat) * occlusion;
+	EMISSION = base * mix(0.66, 0.17, throat) * occlusion;
+	// Raised ribbed undersuit follows the same continuous neck surface.
+	float collar_y = UV2.y + abs(UV2.x) * 0.24;
+	float fabric = smoothstep(492.0, 497.0, collar_y) * throat;
+	float rib = 0.86 + 0.14 * cos(UV2.x * 1.5);
+	float piping = exp(-pow(abs(collar_y - 501.0) / 3.0, 2.0));
+	vec3 cloth = vec3(0.035, 0.049, 0.075) * rib + vec3(0.05, 0.07, 0.09) * piping;
+	ALBEDO = mix(ALBEDO, cloth, fabric);
+	EMISSION *= 1.0 - fabric;
+	float edge = pow(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 2.0);
+	vec3 rim = mix(vec3(0.03, 0.17, 0.24), vec3(0.23, 0.075, 0.045), smoothstep(-0.2, 0.2, NORMAL.x));
+	EMISSION += edge * rim * (1.0 - fabric);
+	ROUGHNESS = 0.86;
+	SPECULAR = 0.12;
 }
