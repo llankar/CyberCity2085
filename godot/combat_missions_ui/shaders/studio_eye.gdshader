@@ -12,8 +12,8 @@ void fragment() {
 	}
 	if (pupil) { color = vec3(0.009,0.005,0.005); }
 	ALBEDO = color * 0.65;
-	float catchlight = 1.0-smoothstep(0.017,0.086,length(n.xy-vec2(-0.105,0.091)));
-	EMISSION = color * 0.38 + vec3(0.95,0.96,1.0)*catchlight;
+	float catchlight = 1.0-smoothstep(0.012,0.057,length(n.xy-vec2(-0.105,0.091)));
+	EMISSION = color * 0.38 + vec3(0.56,0.59,0.65)*catchlight;
 	ROUGHNESS = 0.26;
-	SPECULAR = 0.09;
+	SPECULAR = 0.045;
 }

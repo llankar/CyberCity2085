@@ -4,6 +4,7 @@
 var camera := Camera3D.new()
 var skeleton: Skeleton3D
 var face: MeshInstance3D
+var skin := ShaderMaterial.new()
 var elapsed := 0.0
 var caption := Label.new()
 
@@ -20,7 +21,6 @@ func _ready() -> void:
 	for model: MeshInstance3D in actor.find_children("*", "MeshInstance3D", true, false):
 		if model.get_blend_shape_count() > 0:
 			face = model
-			var skin := ShaderMaterial.new()
 			skin.shader = preload("res://shaders/studio_skin.gdshader")
 			skin.set_shader_parameter("portrait", model.mesh.surface_get_material(0).albedo_texture)
 			model.material_override = skin
@@ -127,10 +127,10 @@ func pose(t: float) -> void:
 	var glance := lerpf(-0.04, 0.024, smoothstep(0.6,0.8,t))
 	glance += 0.052 * (smoothstep(3.21,3.32,t) - smoothstep(4.91,5.08,t))
 	for eye in ["EyeL", "EyeR"]:
-		turn(eye, Vector3(0.02, glance, 0))
-	var blink := 0.0
+		turn(eye, Vector3(0.047, glance, 0))
+	var blink := 0.12 + 0.065 * smoothstep(3.9,5.3,t)
 	for beat in [1.32, 4.93]:
-		blink = maxf(blink, 1.0-smoothstep(0.02,0.12,absf(t-beat)))
+		blink = maxf(blink, 1.0-smoothstep(0.015,0.085 if t < beat else 0.155,absf(t-beat)))
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Blink"), blink)
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Concern"), lift * (0.41 + 0.45 * smoothstep(3.8, 5.2, t)))
 	var speech := 0.0
@@ -146,6 +146,7 @@ func pose(t: float) -> void:
 		rounded = maxf(rounded, beat.z * strength)
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Round"), rounded)
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Speak"), speech)
+	skin.set_shader_parameter("opening", speech)
 	caption.text = "Longshot  ·  J’ai encore son canal ouvert." if t > 2.2 and t < 4.9 else ""
 	camera.position = Vector3(0.32,1.515,1.32).lerp(Vector3(0.165,1.51,1.025),push)
 	camera.look_at(Vector3(0,lerpf(1.449,1.494,push),0.065),Vector3.UP)

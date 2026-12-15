@@ -10,7 +10,12 @@ void fragment() {
 	float weave = knit ? 0.81 + 0.19*cos(UV.x * 1700.0) : 1.0;
 	float rim = pow(1.0 - abs(dot(VIEW, NORMAL)), 3.0);
 	ALBEDO = dye.rgb * (0.57 + 0.06*grain) * weave;
-	ROUGHNESS = hair ? 0.42 : (knit ? 0.83 : 0.51 + grain*0.09);
-	SPECULAR = hair ? 0.13 : (knit ? 0.12 : 0.29);
+	if (hair) {
+		float angle = UV.x * 37.699 + sin(UV.y * 17.0);
+		float fibers = cos(angle) * (1.0-smoothstep(1.0,3.0,fwidth(angle)));
+		ALBEDO = dye.rgb * (.72 + .19*fibers) * (.67+.33*sin(UV.y*3.14159));
+	}
+	ROUGHNESS = hair ? 0.56 : (knit ? 0.83 : 0.51 + grain*0.09);
+	SPECULAR = hair ? 0.095 : (knit ? 0.12 : 0.29);
 	EMISSION = dye.rgb * rim * (hair ? .39 : .22);
 }

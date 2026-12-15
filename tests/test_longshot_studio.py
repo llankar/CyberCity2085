@@ -8,11 +8,30 @@ import pytest
 from game.combat.godot_bridge import GODOT_COMBAT_PROJECT_DIR, find_godot_executable
 
 
-def test_studio_body_has_blended_neck_and_facial_controls():
+@pytest.fixture(scope="module")
+def studio_document():
     raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics/longshot_studio.glb").read_bytes()
     length, kind = struct.unpack_from("<I4s", raw, 12)
     assert kind == b"JSON"
     doc = json.loads(raw[20:20 + length])
+    return raw, length, doc
+
+
+def test_studio_portrait_geometry(studio_document):
+    _, _, doc = studio_document
+    teeth = [n for n in doc["nodes"] if n["name"].startswith("Incisors")]
+    assert len(teeth) == 6
+    body = next(n for n in doc["nodes"] if n["name"] == "LongshotBody")
+    assert all(n["skin"] == body["skin"] for n in teeth)
+    locks = [n for n in doc["nodes"] if n["name"].startswith("Lock")]
+    assert locks
+    for node in locks:
+        for surface in doc["meshes"][node["mesh"]]["primitives"]:
+            assert "TEXCOORD_0" in surface["attributes"]
+
+
+def test_studio_body_has_blended_neck_and_facial_controls(studio_document):
+    raw, length, doc = studio_document
     nodes = {node["name"]: node for node in doc["nodes"]}
     body = nodes["LongshotBody"]
     joints = [doc["nodes"][j]["name"] for j in doc["skins"][body["skin"]]["joints"]]

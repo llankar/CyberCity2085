@@ -1578,4 +1578,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] CINE-01J Lower the cinematic head while retaining the shoulder anchors.
 - [x] CINE-02a Render standalone Blender/Godot Longshot with shared neck weights, animated eyes, three facial shapes and clay comparison.
 - [x] CINE-02b Render and inspect the neon pass, animated mouth, eye shifts, swept hair and fitted shoulder pads in native 1080p.
+- [x] CINE-02c Compare the Arcade portrait and two renders, inspect blinks and collar, correct tooth silhouette and mouth lighting.
 - [ ] CINE-02 Build and review the dedicated facial model, expressions and dialogue animation.

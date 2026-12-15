@@ -182,7 +182,7 @@ for i, v in enumerate(body.data.vertices):
     brow.data[i].co.z += .004 * bell((y-7.46)/.115) * bell((abs(x)-.17)/.23)
     mouth = bell(x/.231) * bell((y-6.57)/.25)
     speak.data[i].co.z -= .0086 * mouth * smooth(6.616,6.604,y)
-    round_lips.data[i].co.x -= .026 * x * mouth
+    round_lips.data[i].co.x -= .046 * x * mouth
     round_lips.data[i].co.y -= .004 * mouth
 for loop in body.data.loops:
     uv.data[loop.index].uv = coords[loop.vertex_index]
@@ -217,12 +217,16 @@ for sign, side in ((-1,"R"),(1,"L")):
         sphere(label+side,(sign*.31,6.994,depth),(width,width,thick),mat,"Eye"+side)
 
 # A recessed curve occludes the far side of the open mouth.
-for name, top, bottom, depth, material_slot in [
-    ("Mouth",6.334,6.221,1.464,material("Oral shadow",(.037,.007,.012))),
-    ("Incisors",6.318,6.293,1.492,material("Ivory",(.33,.25,.20))),
-]:
-    grid(name, [[(x, y+.21*x*x, depth-1.42*x*x)
-                 for x in np.linspace(-.19,.19,32)] for y in [bottom,top]],material_slot,"Head")
+grid("Mouth", [[(x, y+.21*x*x, 1.475-.78*x*x)
+                for x in np.linspace(-.28,.28,42)] for y in [6.221,6.372]],
+     material("Oral shadow",(.028,.005,.009)), "Head")
+# Separate, rounded upper teeth recede into shadow towards the commissures.
+for i, x in enumerate((.036,-.036,.102,-.102,.157,-.157)):
+    width = (.036,.030,.025)[i//2]
+    ivory = material("Ivory",tuple(c * (1-.32*(i//2)) for c in (.23,.18,.15)))
+    grid("Incisors", [[(x+width*u,6.297+.042*t+.004*u**4+.32*x*x,
+                      1.497-1.8*(x+width*u)**2-.005*u**4-.007*(1-t)**3)
+                      for u in np.linspace(-1,1,11)] for t in np.linspace(0,1,6)],ivory,"Head")
 
 # Fit separate cloth shells to the body, preserving the underlying joint weights.
 def shell(name, condition, mat, thickness):
@@ -258,7 +262,14 @@ def tube(name, path, width, mat, bind="Chest", taper=False):
         radius = width * (max(.02,math.sin(math.pi*i/(len(path)-1)))**.52 if taper else 1)
         rings.append([tuple(Vector(point)+radius*(math.cos(a)*normal+math.sin(a)*cross))
                       for a in np.arange(8)*math.tau/8])
-    return grid(name,rings,mat,bind,True)
+    strand = grid(name,rings,mat,bind,True)
+    if name == "Lock":
+        # Longitude and distance from the root follow each curved lock.
+        layer = strand.data.uv_layers[0]
+        for loop in strand.data.loops:
+            row, col = divmod(loop.vertex_index, 8)
+            layer.data[loop.index].uv = (col / 8, row / (len(path)-1))
+    return strand
 
 
 for side in [-1,1]:
@@ -322,37 +333,37 @@ for i in range(3):
 # Hair cap and swept locks are attached to the same head joint.
 cap = shell("Undercut", lambda x,y,z: y>6.97+.80*smooth(.25,1.41,z), hair[0],.004)
 # A dense hairline follows the forehead and flows towards the crown.
-for i in range(192):
+for i in range(280):
     u = random.uniform(-1,1)
     x = .645*u
     rise = random.uniform(-.06,.08)
     path = []
     for t in np.linspace(0,1,23):
         arch = math.sin(math.pi*t)
-        path.append((x*(1-.16*t)+.22*math.sin(math.tau*t)*arch-.22*t+.055*math.sin(5*t+u*3),7.31+.12*(1-abs(u))+.57*rise+(.704+rise-.13*u*u)*math.sin(t*math.pi)**.8+.11*t,
-                     1.28-.31*u*u-1.55*t+.412*math.sin(math.tau*t)))
-    tube("Lock",path,random.uniform(.012,.036),random.choice(hair),"Head",True)
+        path.append((x*(1-.16*t)+.22*math.sin(math.tau*t)*arch-.22*t+.055*math.sin(5*t+u*3),7.31+.12*(1-abs(u))+.57*rise+(.69+rise-.14*u*u)*math.sin(t*math.pi)**.8+.11*t,
+                     1.285-.40*u*u-1.55*t+.423*math.sin(math.tau*t)))
+    tube("Lock",path,random.uniform(.008,.022),random.choice(hair),"Head",True)
 
 # Sweep out from an off-centre part. Vary crest height and length by bundle.
-for side, count in ((-1, 180), (1, 96)):
+for side, count in ((-1, 255), (1, 135)):
     for i in range(count):
         u = random.random()
         left = side < 0
         high = random.uniform(-.04,.04)
-        loose = i < 9
-        crest = 8.06 + .20*u + high - (.20 if not left else 0)
-        end = 7.04 + .36*u if loose else 7.44 + .34*u
-        start = .16 + side*(.28*u + random.uniform(-.055,.055))
+        loose = i < 15
+        crest = 8.13 + .265*u + high - (.20 if not left else 0)
+        end = 7.04 + .36*u if loose else 7.29 + .55*u
+        start = .15 + side*(.13*u + random.uniform(-.055,.055))
         reach = (.57 if left else .65) + random.uniform(-.06,.06)
-        depth = 1.42-.35*u+random.uniform(-.03,.03)
+        depth = 1.45-.24*u+random.uniform(-.03,.03)
         controls = [
-            (start,7.39+high+.12*u,1.20-.13*u),
-            (start+.03*side,crest,depth+.19),
-            (side*reach,crest-.13,depth),
+            (start,7.42+high+.11*u,1.204-.13*u),
+            (start+.16*side*u,crest,depth+.17),
+            (side*reach,crest-.18,depth),
             (side*(reach+.04),end,depth-.03 if loose else .75-.46*u)]
         path = [tuple(sum(math.comb(3,k)*t**k*(1-t)**(3-k)*np.array(p)
                           for k,p in enumerate(controls))) for t in np.linspace(0,1,24)]
-        tube("Lock",path,random.uniform(.003,.008) if loose else random.uniform(.009,.028),
+        tube("Lock",path,random.uniform(.002,.006) if loose else random.uniform(.005,.019),
              random.choice(hair),"Head",True)
 
 # Keep swept locks together for skinning and draw submission.

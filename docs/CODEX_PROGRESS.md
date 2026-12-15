@@ -2,6 +2,8 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
+- CINE-02c DONE. Revue Arcade, paupieres, raccord du col et 19 poses de bouche. Incisives separees, ombre de bouche animee, reflets attenues. 6 tests passes, aucun echec ni saut. Preuves et fichiers dans CODEX_PROGRESS.json. CINE-02 IN_PROGRESS. Suite : varier les meches, le regard et les voyelles. Voir [le bilan](longshot_closeup.md).
+
 - CINE-02b DONE. Passe artistique Blender/Godot, ville neon, tenue, regard et levres. 5 tests passes, 0 echec, 0 ignore. Deux MP4 1080p de 168 images, 6 poses texturees et 3 sans texture inspectees. Preuves et fichiers dans CODEX_PROGRESS.json. CINE-02 IN_PROGRESS : valider les meches et la diction muette contre la reference Arcade.
 
 - CINE-LONGSHOT-STUDIO - IN_PROGRESS. CINE-02a DONE. Blender, GLB, scene Godot et tests listes dans CODEX_PROGRESS.json. 5 tests reussis. 168 images par film, comparaison aux images 0, 31, 78, 118 et 167. CINE-02 reste ouvert pour cheveux, tempes, epaules, articulation des levres et validation artistique. [Reproduction](longshot_closeup.md).

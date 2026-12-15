@@ -65,6 +65,26 @@ This seven-second study remains silent and separate from the campaign.
 The locks still read as sculpted groups, and the mouth uses an approximate
 rhythm. Review the close-up against the Arcade portrait before approval.
 
+### Artistic review (CINE-02c)
+
+The four panels in longshot-validation-arcade.png show the enlarged Arcade
+portrait, embedded facial texture, CINE-02b and CINE-02c at six seconds.
+The original portrait is 248 pixels square. Use it for identity and silhouette.
+
+* The same rig in colour and clay at frames 0, 40, 89 and 167 shows a
+  continuous neck below the jaw. The high collar differs from the Arcade outfit.
+* Frames 29 through 34 and 116 through 121 show both blinks closing and
+  reopening. The gaze is still more rigid than in the source.
+* Inspect every third frame from 57 through 111 in validation-lips.png.
+  Six individual teeth replace the straight strip. The last material pass
+  ties the inner lip shadow to mouth opening. The red corner highlight is
+  absent in these samples. Vowels still share similar silhouettes.
+
+The eye and collar sheets precede the final lip-only shader adjustment.
+The clay movie uses identical geometry. No audio synchronisation was tested.
+Next vary the crown bundles and gaze, then compare rounded and open vowels
+at frames 74 and 89. Full artistic approval remains open.
+
 ## Earlier tactical prototype
 
 This seven-second Godot study uses Longshot's tactical rig and texture atlas. The
