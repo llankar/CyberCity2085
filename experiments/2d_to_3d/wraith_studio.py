@@ -188,6 +188,61 @@ for r,z,mat in [(5.2,15,"Brass"),(4.5,15.7,"Carbon"),(3.9,16.2,"Titanium"),
                 (3.3,16.7,"Carbon"),(2.65,17,"Brass"),(2.12,17.35,"Reactor")]:
     disc("Core",(0,-25,z),r,.85,mat,body)
 
+# Articulated lower chassis. Pivots remain editable and match the native
+# combat clip channels, while the closeup keeps its original helmet pivot.
+hips = pivot("Pelvis", height=.8)
+disc("Spinal sleeve",(0,23,0),12.5,31,"Carbon",hips,"up",.54)
+for i in range(6):
+    disc("Spinal ring",(0,11+4*i,0),13.9-i*.24,4.2,
+         "Carbon" if i%2 else "Titanium",hips,"up",.54)
+plate("Waist",[(-20,10),(20,10),(17,-3),(7,-11),(-7,-11),(-17,-3)],
+      lambda x,y:10,21,"Aubergine",hips,.9)
+plate("Belt",[(-18,10),(18,10),(16,6),(4,2),(-4,2),(-16,6)],
+      lambda x,y:11.2,3,"Titanium",hips,.5)
+for i in range(4):
+    plate("Abdominal shield",[(-13,15+6*i),(13,15+6*i),(11,11+6*i),
+          (0,8+6*i),(-11,11+6*i)],lambda x,y:14.3,6,"Aubergine",hips,.52)
+
+
+def segment(name, parent, x, y, length, radius, side):
+    part = pivot(name+side,parent)
+    part.location = point(x,y,0)
+    w = radius
+    disc("Axle",(0,0,0),w*.8,2*w,"Carbon",part,"side",.45)
+    disc("Bearing",(0,0,0),w*.58,2*w+.8,"Titanium",part,"side",.28)
+    disc("Housing",(0,-length*.5,0),w*.74,length,"Carbon",part,"up",.6)
+    plate("Shell",[(-w,-5),(-w*.68,-2),(w*.68,-2),(w,-5),
+                   (.78*w,5-length),(0,2-length),(-.78*w,5-length)],
+          lambda x,y:w+.045*y,w*1.6,"Aubergine",part,.71)
+    plate("Chamfer",[(-w*.75,-7),(0,-4),(.75*w,-7),(.56*w,9-length),
+                     (0,5-length),(-.56*w,9-length)],
+          lambda x,y:w+.62+.045*y,1.8,"Violet" if name in ("Arm","Thigh") else "Titanium",part,.34)
+    for h, mat in [(7,"Titanium"),(10,"Brass")]:
+        plate("Chevron",[(-.8*w,-h),(0,-h-2),(.8*w,-h),(.8*w,-h-1.42),
+                         (0,-h-3.42),(-.8*w,-h-1.42)],
+              lambda x,y:w+1.04+.045*y,1.2,mat,part,.14)
+    return part
+
+
+for s, side in [(-1,"R"),(1,"L")]:
+    thigh = segment("Thigh",hips,s*15,0,37.6,9.7,side)
+    shin = segment("Shin",thigh,0,-37.6,36,8.8,side)
+    disc("Kneecap",(0,0,7),7.2,6,"Titanium",shin,"front",.8)
+    disc("Knee inset",(0,0,10),4.8,1,"Carbon",shin)
+    foot = pivot("Foot"+side,shin,-.36)
+    plate("Tread",[(-10,-6.4),(10,-6.4),(10,-3),(-10,-3)],
+          lambda x,y:18,27,"Carbon",foot,.58)
+    plate("Toe cap",[(-10,-3),(10,-3),(7,4),(-7,4)],
+          lambda x,y:16-.48*y,24,"Titanium",foot,.76)
+    arm = segment("Arm",body,s*34,-22,35,7.9,side)
+    forearm = segment("Forearm",arm,0,-35,31,8.5,side)
+    disc("Cuff",(0,-28,0),8.6,5,"Titanium",forearm,"up",.44)
+    disc("Wrist",(0,-32,0),5,7,"Carbon",forearm,"up",.62)
+    plate("Gauntlet",[(-5,-33),(5,-33),(6,-42),(-5,-43)],
+          lambda x,y:5,11,"Aubergine",forearm,.65)
+    for j in range(4):
+        disc("Knuckle",(0,-44,-4.2+2.8*j),1.32,7,"Titanium",forearm,"up",.34)
+
 bpy.ops.wm.save_as_mainfile(filepath=str(studio/"Wraith-7.blend"))
 bpy.ops.export_scene.gltf(filepath=str(output/"wraith_studio.glb"),export_apply=True,
                           export_animations=False,export_yup=True)

@@ -1,6 +1,7 @@
 ﻿extends Node
 ## Map catalogue motion onto the connected studio body. Keep studio bone
 ## lengths, including the neck. Copying joint positions stretches the skin.
+const Legs = preload("res://scripts/studio_stride.gd")
 const Human = preload("res://scripts/studio_human.gd")
 const PROFILES := {
 	"longshot": ["agent_diverse_04_trench_sniper", Vector2(.5,.706), .295],
@@ -102,11 +103,8 @@ func aim(label: String, rest: Vector3, direction: Vector3, motion: Basis) -> voi
 # The battlefield seeks Walk by distance. During stance subtract exactly
 # that distance so the planted boot stays still in world space.
 func stride(side: String, sign_x: float, phase: float) -> void:
-	var t := fposmod(phase/TAU + (0.0 if side == "L" else .5),1.0)
 	var cycle := float(get_parent().get_meta("walk_cycle_distance",1.0))
-	var z := (.25-t+smoothstep(.5,1.0,t))*cycle/BODY_SCALE
-	var lift := .085*pow(sin(TAU*maxf(0.0,t-.5)),2)
-	var ankle := Vector3(.123*sign_x,.071+lift,z)
+	var ankle := Legs.ankle_at(phase,sign_x,cycle/BODY_SCALE,.123,.071)
 	var hip := target.get_bone_global_pose(target.find_bone("Thigh"+side)).origin
 	var thigh := target.get_bone_global_rest(target.find_bone("Thigh"+side)).origin
 	var shin := target.get_bone_global_rest(target.find_bone("Shin"+side)).origin
@@ -114,10 +112,7 @@ func stride(side: String, sign_x: float, phase: float) -> void:
 	var axis := ankle-hip
 	var a := shin.distance_to(thigh)
 	var b := foot.distance_to(shin)
-	var d := axis.length()
-	var along := (a*a-b*b+d*d)/(2.0*d)
-	var pole := Vector3(sign_x*.09,0,1).slide(axis.normalized()).normalized()
-	var knee := axis.normalized()*along + pole*sqrt(maxf(0,a*a-along*along))
+	var knee := Legs.knee_at(axis,a,b,sign_x)
 	aim("Thigh"+side,shin-thigh,knee,Basis.IDENTITY)
 	aim("Shin"+side,foot-shin,axis-knee,Basis.IDENTITY)
 	rotate_joint("Foot"+side,Basis.IDENTITY)

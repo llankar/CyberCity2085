@@ -1,0 +1,89 @@
+﻿extends Node
+## Rigid armour follows the mechanical catalogue rig without skin stretching.
+const Legs = preload("res://scripts/studio_stride.gd")
+const Studio = preload("res://scripts/wraith_studio.gd")
+const SCALE := 1.25
+var player: AnimationPlayer
+var source: Skeleton3D
+var parts := {}
+var joints := {}
+
+func bind(actor: Node3D) -> bool:
+	if actor.get_meta("catalogue_model_key","") != "individual/robot_combat":
+		return false
+	var rigs := actor.find_children("*","Skeleton3D",true,false)
+	if rigs.size() != 1:
+		return false
+	source = rigs[0]
+	player = actor.get_meta("animation_player",null)
+	if not player:
+		return false
+	var state := GLTFState.new()
+	var doc := GLTFDocument.new()
+	if doc.append_from_file(ProjectSettings.globalize_path("res://cinematics/wraith_studio.glb"),state) != OK:
+		return false
+	var model := doc.generate_scene(state) as Node3D
+	if not model:
+		return false
+	var labels := {"Pelvis":"pelvis","Chassis":"chest","Helmet":"head"}
+	for side in ["L","R"]:
+		for part: String in ["Arm","Forearm","Thigh","Shin","Foot"]:
+			labels[part+side] = ("upper_arm" if part=="Arm" else part.to_lower())+"."+side
+	for label: String in labels:
+		var joint := source.find_bone(labels[label])
+		var pivot := model.find_child(label,true,false) as Node3D
+		if joint < 0 or not pivot:
+			model.free()
+			return false
+		joints[label] = joint
+		parts[label] = pivot
+	var optics: Array[StandardMaterial3D] = []
+	var reactor := Studio.coat(model,optics)
+	if reactor:
+		reactor.emission_energy_multiplier = 1.6
+	for optic in optics:
+		optic.emission_energy_multiplier = 3.6
+	for mesh: MeshInstance3D in actor.find_children("*","MeshInstance3D",true,false):
+		if mesh.name == "geometry_0" or mesh.name.begins_with("MechanicalHinge"):
+			mesh.hide()
+	model.scale = Vector3.ONE*SCALE
+	source.add_child(model)
+	process_priority = 10
+	actor.add_child(self)
+	sync_pose()
+	return true
+
+func motion(label: String) -> Transform3D:
+	var i: int = joints[label]
+	return source.get_bone_global_pose(i)*source.get_bone_global_rest(i).affine_inverse()
+
+func sync_pose() -> void:
+	# Two top-level pivots. Children inherit translation down their own
+	# segment chain, and receive the catalogue rotation in model space.
+	parts.Pelvis.position = motion("Pelvis")*Vector3(0,1,0)/SCALE
+	parts.Chassis.position = motion("Chassis")*Vector3(0,1.875,0)/SCALE
+	for label: String in parts:
+		var pivot: Node3D = parts[label]
+		pivot.global_basis = source.global_basis*motion(label).basis.orthonormalized()*SCALE
+
+	if player.assigned_animation == "Walk":
+		walk(TAU*player.current_animation_position/player.get_animation("Walk").length)
+
+func walk(phase: float) -> void:
+	var shift := Vector3(.028*sin(phase),-.037-.022*cos(2*phase),0)
+	parts.Pelvis.position += shift
+	parts.Chassis.position += shift
+	var cycle := float(get_parent().get_meta("walk_cycle_distance",1.0))
+	for side: String in ["L","R"]:
+		var sign_x := 1.0 if side == "L" else -1.0
+		var goal := Legs.ankle_at(phase,sign_x,cycle/SCALE,.15,.064)
+		var hip: Vector3 = parts.Pelvis.position + parts["Thigh"+side].position
+		var axis := goal-hip
+		var knee := Legs.knee_at(axis,.376,.36,sign_x)
+		var frame := source.global_basis*SCALE
+		parts["Thigh"+side].global_basis = frame*Basis(Quaternion(Vector3.DOWN,knee.normalized()))
+		parts["Shin"+side].global_basis = frame*Basis(Quaternion(Vector3.DOWN,(axis-knee).normalized()))
+		parts["Foot"+side].global_basis = frame
+
+func _process(_delta: float) -> void:
+	sync_pose()

@@ -1,4 +1,5 @@
 ﻿extends Node
+const Robot = preload("res://scripts/studio_tactical_robot.gd")
 const Field = preload("res://scripts/visual_battlefield.gd")
 const Adapter = preload("res://scripts/studio_tactical_actor.gd")
 
@@ -20,14 +21,14 @@ func review() -> void:
 		if arg.begins_with("--clip="):
 			clip = arg.trim_prefix("--clip=")
 	var stage := SubViewport.new()
-	stage.size = Vector2i(1600,800)
+	stage.size = Vector2i(2000,800)
 	stage.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	add_child(stage)
 	field._environment_view = stage
 	var camera := Camera3D.new()
 	stage.add_child(camera)
-	camera.position = Vector3(0,1.48,5.9)
-	camera.look_at(Vector3(0,.92,0))
+	camera.position = Vector3(0,1.48,6.6)
+	camera.look_at(Vector3(0,1.04,0))
 	camera.fov = 22
 	var light := DirectionalLight3D.new()
 	stage.add_child(light)
@@ -54,7 +55,7 @@ func review() -> void:
 			actor.rotation.y = .93
 		if "--arrival" in OS.get_cmdline_user_args():
 			driver.set_arrival(true)
-		actor.position.x = (count-1.5)*1.12
+		actor.position.x = (count-2.0)*1.12
 		var player: AnimationPlayer = actor.get_meta("animation_player")
 		if shot.is_empty() and not check_clips(player,driver):
 			push_error("Invalid motion for " + identity)
@@ -66,6 +67,46 @@ func review() -> void:
 		driver.sync_pose()
 		print("RETARGET ",identity," ",clip," ",driver.target.get_bone_count())
 		count += 1
+	var robot := field._instantiate_actor_model("robot","robot_combat")
+	var robot_driver := Robot.new()
+	if not robot or not robot_driver.bind(robot):
+		push_error("Cannot retarget Wraith-7")
+		get_tree().quit(1)
+		return
+	robot.position.x = 2.45
+	if "--quarter" in OS.get_cmdline_user_args():
+		robot.rotation.y = .93
+	var motion: AnimationPlayer = robot.get_meta("animation_player")
+	if shot.is_empty():
+		for action in motion.get_animation_list():
+			motion.stop()
+			robot_driver.source.reset_bone_poses()
+			motion.play(action)
+			motion.pause()
+			var steps := 32 if action == "Walk" else 8
+			for i in steps+1:
+				motion.seek(motion.current_animation_length*i/steps,true)
+				robot_driver.sync_pose()
+				if action == "Walk":
+					for side in ["L","R"]:
+						var foot: Node3D = robot_driver.parts["Foot"+side]
+						var sole := robot_driver.source.to_local(foot.to_global(Vector3(0,-.064,0)))
+						var t := fposmod(float(i)/steps+(.5 if side=="R" else 0.0),1.0)
+						if sole.y < -.002 or (t <= .5 and (absf(sole.y) > .002 or absf(sole.z+t-.25) > .002)):
+							push_error("Mechanical foot contact failed %s %s %s" % [side,t,sole])
+							get_tree().quit(1)
+							return
+				for pivot: Node3D in robot_driver.parts.values():
+					if not pivot.global_transform.is_finite() or not pivot.global_basis.get_scale().is_equal_approx(Vector3.ONE*Robot.SCALE):
+						push_error("Bad robot pivot " + pivot.name)
+						get_tree().quit(1)
+						return
+		print("ROBOT_CLIPS ",motion.get_animation_list().size())
+	motion.play(clip)
+	motion.pause()
+	motion.seek(sample*motion.current_animation_length,true)
+	robot_driver.sync_pose()
+	print("RETARGET wraith-7 ",clip," ",robot_driver.parts.size())
 	if not shot.is_empty():
 		await get_tree().process_frame
 		await RenderingServer.frame_post_draw

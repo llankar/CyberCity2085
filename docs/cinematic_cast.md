@@ -130,3 +130,21 @@ visibility is restored after the shot. Compare `step0-Walk.png` and
 The green coat now continues to the hips. Its lower panel still separates
 slightly and the fingers need work. These are studio captures, with no
 live map or battle changes. Existing MP4 closeups predate the ankles.
+
+### Wraith-7 full chassis
+
+The same editable Blender scene now includes a segmented waist, four
+limbs, articulated feet, and brushed alloy on the armour. The cinematic
+and tactical versions share the optical and alloy materials. The review
+loads all five bodies. Mechanical motion follows 13 catalogue joints.
+The five actors share the stance solver. The robot contributes eight
+clips and 96 samples including the 33 walk phases. Across all agents
+the checks cover 45 clips and 525 poses. They do not grade performance
+or artistic continuity. The isolated review has no terrain or fog.
+
+Inspected five-Idle.png, five-Walk.png and wraith-full-rig.png in the
+preview directory. The waist now connects to the chest. The head and
+shoulders remain framed in the dialogue shot. Reproduce the group walk
+with --quarter --arrival --clip=Walk --sample=0.1. Only Rook uses the
+provisional arrival pose. Next verify native selection and visibility,
+retain equipment on scanned actors and inspect the other actions.

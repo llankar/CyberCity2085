@@ -13,6 +13,18 @@ func _ready() -> void:
 		return
 	helmet = actor.find_child("Helmet",true,false)
 	jaw = actor.find_child("Mandible",true,false)
+	core = coat(actor,lenses)
+	glow.position = Vector3(0,0,.139)
+	glow.light_color = Color("#ff148a")
+	glow.omni_range = .123
+	helmet.add_child(glow)
+	setup_stage()
+	caption.add_theme_constant_override("outline_size", 9)
+	caption.add_theme_color_override("font_outline_color", Color("#090512"))
+	print("WRAITH_READY ",lenses.size()," ",core != null)
+
+static func coat(actor: Node3D, optics: Array[StandardMaterial3D]) -> StandardMaterial3D:
+	var reactor: StandardMaterial3D
 	for model: MeshInstance3D in actor.find_children("*","MeshInstance3D",true,false):
 		var mat := model.mesh.surface_get_material(0) as StandardMaterial3D
 		if "--clay" in OS.get_cmdline_user_args():
@@ -23,25 +35,18 @@ func _ready() -> void:
 		elif model.name.begins_with("Optic"):
 			mat.emission_enabled = true
 			mat.emission = Color("#ff319f")
-			lenses.append(mat)
+			optics.append(mat)
 		elif mat.resource_name == "Reactor":
-			core = mat
-			core.emission_enabled = true
-			core.emission = Color("#ff7912")
+			reactor = mat
+			reactor.emission_enabled = true
+			reactor.emission = Color("#ff7912")
 		else:
 			var shell := ShaderMaterial.new()
 			shell.shader = preload("res://shaders/studio_alloy.gdshader")
 			shell.set_shader_parameter("paint", mat.albedo_color)
 			shell.set_shader_parameter("surface_data", Surfaces.texture_for("alloy"))
 			model.material_override = shell
-	glow.position = Vector3(0,0,.139)
-	glow.light_color = Color("#ff148a")
-	glow.omni_range = .123
-	helmet.add_child(glow)
-	setup_stage()
-	caption.add_theme_constant_override("outline_size", 9)
-	caption.add_theme_color_override("font_outline_color", Color("#090512"))
-	print("WRAITH_READY ",lenses.size()," ",core != null)
+	return reactor
 
 func pose(t: float) -> void:
 	var scan := smoothstep(.5,1.9,t)
