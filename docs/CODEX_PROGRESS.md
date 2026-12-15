@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Huit groupes publies et verifies jusqu'a 3e9082a79. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-INTRO IN_PROGRESS. 366 images GPU examinees, 122 cartes. Galerie arrival-gpu-03/index.html, 5 tests passes. Corriger Tech Market et Emergency Medbay. 0/122 validations artistiques finales.
+
 - CINE-INTRO IN_PROGRESS. Holo Square, Riot Square et Apartment Block. Trois tests passes, horizon et facade corriges. Controle visuel des autres cartes a poursuivre.
 
 - CINE-INTRO IN_PROGRESS. Bord noir corrige sur Apartment Block. 5 cartes examinees a trois instants, 0 validation finale. Restent Holo Square et Riot Square notamment. Huitieme push verifie.
