@@ -15,7 +15,7 @@ func load_actor(filename: String) -> Node3D:
 	add_child(actor)
 	return actor
 
-func setup_stage() -> void:
+func setup_stage(tint := Color.WHITE) -> void:
 	var world := WorldEnvironment.new()
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
@@ -32,13 +32,14 @@ func setup_stage() -> void:
 		city.mesh = plane
 		var lights := ShaderMaterial.new()
 		lights.shader = preload("res://shaders/studio_city.gdshader")
+		lights.set_shader_parameter("tint", tint)
 		city.material_override = lights
-		city.position = Vector3(-0.2, 1.46, -1.05)
+		city.position = Vector3(-0.2 if tint == Color.WHITE else .22, 1.46, -1.05)
 		add_child(city)
 	light(Vector3(0.72,2.08,1.15),Color("#ffe0c4"),1.53)
 	light(Vector3(-1,1.7,1.0),Color("#abcff8"),0.52)
 	light(Vector3(-0.48,1.76,-0.22),Color("#8585ff"),2.1)
-	light(Vector3(0.55,1.64,-0.29),Color("#fa658b"),2.3)
+	light(Vector3(0.55,1.64,-0.29),Color("#fa658b") if tint == Color.WHITE else tint,2.3)
 	add_child(camera)
 	camera.fov = 24
 	get_viewport().msaa_3d = Viewport.MSAA_4X

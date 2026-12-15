@@ -12,6 +12,46 @@
   },
   "tasks": [
     {
+      "id": "CINE-TACTICAL",
+      "status": "TODO",
+      "title": "Use the detailed agents in every tactical battle",
+      "files": [
+        "docs/cinematic_cast.md",
+        "docs/cinematic_maps.csv",
+        "tools/cinematic_map_inventory.py",
+        "tests/test_studio_cast.py"
+      ],
+      "tests": [
+        "Map inventory test passed. Native integration NOT VERIFIED."
+      ],
+      "evidence": [
+        "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred."
+      ],
+      "remaining": [
+        "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths."
+      ]
+    },
+    {
+      "id": "CINE-INTRO",
+      "status": "TODO",
+      "title": "After tactical integration, stage a deployed agent arriving with their weapon already drawn on every map",
+      "files": [
+        "docs/cinematic_cast.md",
+        "docs/cinematic_maps.csv",
+        "tools/cinematic_map_inventory.py",
+        "tests/test_studio_cast.py"
+      ],
+      "tests": [
+        "Map inventory test passed. Native integration NOT VERIFIED."
+      ],
+      "evidence": [
+        "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred."
+      ],
+      "remaining": [
+        "Implement the in-engine arrival shot and review the transition into playable combat on every logical map. No intro validated yet."
+      ]
+    },
+    {
       "id": "CINE-WRAITH-7-STUDIO",
       "title": "Wraith-7 Arcade cinematic close-up",
       "status": "IN_PROGRESS",
@@ -44,18 +84,36 @@
     {
       "id": "CINE-ROOK-STUDIO",
       "title": "Rook Arcade cinematic close-up",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "files": [
         "docs/cinematic_cast.md",
         "tests/test_studio_cast.py",
-        "assets/ui/portraits/agent_male_14.png"
+        "assets/ui/portraits/agent_male_14.png",
+        "experiments/2d_to_3d/longshot_studio.py",
+        "experiments/2d_to_3d/studio_human.py",
+        "experiments/2d_to_3d/rook_studio.py",
+        "godot/combat_missions_ui/cinematics/rook_studio.glb",
+        "godot/combat_missions_ui/cinematics/rook_face.png",
+        "godot/combat_missions_ui/scripts/studio_stage.gd",
+        "godot/combat_missions_ui/scripts/studio_human.gd",
+        "godot/combat_missions_ui/scripts/longshot_studio.gd",
+        "godot/combat_missions_ui/scripts/rook_studio.gd",
+        "godot/combat_missions_ui/shaders/studio_skin.gdshader",
+        "godot/combat_missions_ui/shaders/studio_city.gdshader",
+        "godot/combat_missions_ui/scenes/rook_studio.tscn"
       ],
       "tests": [
-        "Arcade reference resolved. Render not yet tested."
+        "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 16 passed, 0 failed or skipped. Shared Blender rebuild of Longshot produced identical SHA256. Rook colour and clay each 168 frames at 1920x1080. Reviewed frames 0,31,74,89,118,167 and colour/clay at 2.4s."
       ],
-      "evidence": [],
+      "evidence": [
+        "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-portrait.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-portrait-clay.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-portrait-arcade.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-portrait-review.png"
+      ],
       "remaining": [
-        "Build individual face, hair and outfit from the Arcade reference, animate and compare both render passes."
+        "Review jacket seam and hair silhouette during the turn. Artistic acceptance open."
       ]
     },
     {

@@ -10,7 +10,7 @@ assets/ui/portraits. The reference quality is expressive RPG dialogue.
 | --- | --- | --- | --- |
 | Longshot | agent_male_49.png | IN_PROGRESS | See [portrait review](longshot_closeup.md). Hair, gaze and vowel shapes remain open. |
 | Wraith-7 | robot_66.png | IN_PROGRESS | Segmented helmet, alternating violet and steel, hot pink optics, amber reactor. Check optical bloom, wear and the chest silhouette against the reference. |
-| Rook | agent_male_14.png | TODO | Red swept hair, close shave, cheek and neck markings, green jacket. |
+| Rook | agent_male_14.png | IN_PROGRESS | Red swept hair, close shave, cheek and neck markings, green jacket. |
 | Oracle | agent_male_16.png | TODO | Dark cropped hair, beard, facial scar and high olive collar with yellow accents. |
 | Null | agent_female_06.png | TODO | Asymmetric silver hair, gold hoops, cheek markings and black jacket with yellow webbing. |
 
@@ -35,3 +35,32 @@ Keep the shared studio_stage.gd in the scripts folder. Compare the first
 frame, scan, transmission and settling pose against the colour and clay
 recordings. Inspect the neck through the turn and verify subtitle contrast
 against the reactor. Static checks do not establish artistic approval.
+
+## Rook
+
+The derived face texture uses the Arcade portrait as a frontal projection reference. The armature, skin masks and facial controls live in studio_human.py. Use the same Blender command as Longshot with rook_studio.py and the directory containing base.obj. The output is Rook.blend. Render rook_studio.tscn and check the cheek marking, chest opening and chain during the turn. The hair bundles and jacket fit remain under review.
+
+## Active goal extension requested on 2026-12-15
+
+The scope below is part of the active cinematic goal. It remains mandatory
+after the five close-ups. The historical Combat Visual audit remains archived.
+
+1. CINE-TACTICAL. Use the finished detailed models for the five agents in
+   every tactical combat where they appear. Preserve the deployed character,
+   animation, facing, visibility, selection, movement and combat events.
+   Validate the regular campaign and other supported battle entry points.
+   Record the actual models instantiated on the battlefield. A studio bust
+   alone cannot substitute for a complete animated combat character.
+2. CINE-INTRO. After tactical integration, play an in-engine introduction
+   for every map showing a deployed agent arriving with their existing
+   equipment already drawn and ready on screen. Use the map's own terrain,
+   entrance and lighting. Keep the opening separate from player actions.
+   Verify the shot, animation, camera transition and return to the same
+   playable state for every map identity, including shared sets.
+
+The [map inventory](cinematic_maps.csv) comes from the same resolver as
+the campaign. Refresh with `python -m tools.cinematic_map_inventory`.
+The current catalogue has 122 logical maps (77 city, 45 wasteland) backed
+by 92 distinct resolved GLB paths. Resolution only verifies presence.
+Runtime loading, tactical character selection and artistic review of intros
+must be tracked independently for each map. No intro has been approved yet.

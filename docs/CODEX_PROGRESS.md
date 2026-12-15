@@ -2,6 +2,8 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
+- OBJECTIF ETENDU IN_PROGRESS. CINE-CAST : 3/5 etudes 3D, 0/5 validations artistiques finales. Rook, 16 tests passes, aucun echec ni saut. Suite : Oracle puis Null et finition des cinq agents. CINE-TACTICAL TODO : utiliser les modeles detailles dans tous les combats, 0/5 verifies. Ensuite CINE-INTRO TODO : arrivee sur place arme deja sortie pour chaque carte, 0/122 intros validees. 122 chemins resolus sur 92 GLB distincts, chargement natif de cette extension NOT VERIFIED. [Perimetre et preuves](cinematic_cast.md), fichiers dans CODEX_PROGRESS.json.
+
 - CINE-CAST IN_PROGRESS. 5/5 portraits Arcade identifies. 2/5 etudes rendues, 0/5 validations artistiques finales. Wraith-7 et Longshot : 13 tests passes, aucun echec ni saut. Deux exports Wraith de 168 images en 1080p verifies. Rook, Oracle, Null TODO. Suite : visage et tenue de Rook. [Suivi](cinematic_cast.md), fichiers et preuves dans CODEX_PROGRESS.json.
 
 - CINE-02c DONE. Revue Arcade, paupieres, raccord du col et 19 poses de bouche. Incisives separees, ombre de bouche animee, reflets attenues. 6 tests passes, aucun echec ni saut. Preuves et fichiers dans CODEX_PROGRESS.json. CINE-02 IN_PROGRESS. Suite : varier les meches, le regard et les voyelles. Voir [le bilan](longshot_closeup.md).

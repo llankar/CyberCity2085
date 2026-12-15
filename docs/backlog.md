@@ -1580,5 +1580,8 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] CINE-02b Render and inspect the neon pass, animated mouth, eye shifts, swept hair and fitted shoulder pads in native 1080p.
 - [x] CINE-02c Compare the Arcade portrait and two renders, inspect blinks and collar, correct tooth silhouette and mouth lighting.
 - [x] CINE-CAST-01 Verify five Arcade identities and render Wraith-7 in colour and clay.
+- [x] CINE-CAST-ROOK Render the first Rook study with an individual face, outfit and dialogue.
+- [ ] CINE-TACTICAL Use the detailed agent models in all tactical battles and verify the animation sets.
+- [ ] CINE-INTRO Follow tactical integration with a map-specific arrival, weapon already drawn, for every entry in [the inventory](cinematic_maps.csv).
 - [ ] CINE-CAST-02 Produce individual shots for Rook, Oracle and Null. Review all five against their portraits. See [cast](cinematic_cast.md).
 - [ ] CINE-02 Build and review the dedicated facial model, expressions and dialogue animation.

@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled;
+uniform vec4 tint : source_color = vec4(1.0);
 float glow(vec2 p, float r) {
 	float d = length(p)/r;
 	return 0.62*(1.0-smoothstep(0.42,1.4,d)) + 0.38*exp(-d*d*.16);
@@ -28,5 +29,5 @@ void fragment(){
 	col += pink*.24*glow(p-vec2(.62,-.08),.074);
 	col += violet*.44*glow(p-vec2(.27,-.32),.14);
 	col *= 1.0-.57*smoothstep(.22,.71,length(p));
-	ALBEDO = col;
+	ALBEDO = mix(col, col.gbr * tint.rgb + col.r * tint.rgb, 1.0-min(tint.r,tint.b));
 }

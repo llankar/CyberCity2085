@@ -1,0 +1,64 @@
+﻿extends "res://scripts/studio_stage.gd"
+var skeleton: Skeleton3D
+var face: MeshInstance3D
+var skin := ShaderMaterial.new()
+
+func setup_human(filename: String, lip_center := Vector2(.5,.706), span := .295, tint := Color.WHITE) -> void:
+	var actor := load_actor(filename)
+	if not actor:
+		return
+	skeleton = actor.find_children("*", "Skeleton3D", true, false).front()
+	for model: MeshInstance3D in actor.find_children("*", "MeshInstance3D", true, false):
+		if model.get_blend_shape_count() > 0:
+			face = model
+			skin.shader = preload("res://shaders/studio_skin.gdshader")
+			skin.set_shader_parameter("portrait", model.mesh.surface_get_material(0).albedo_texture)
+			skin.set_shader_parameter("lip_center", lip_center)
+			skin.set_shader_parameter("portrait_width", span)
+			model.material_override = skin
+		else:
+			var source := model.mesh.surface_get_material(0) as StandardMaterial3D
+			source.specular_mode = BaseMaterial3D.SPECULAR_SCHLICK_GGX
+			source.metallic_specular = 0.15
+			if model.name.begins_with("Globe") or model.name.begins_with("Iris") or model.name.begins_with("Pupil"):
+				var ocular := ShaderMaterial.new()
+				ocular.shader = preload("res://shaders/studio_eye.gdshader")
+				ocular.set_shader_parameter("iris", model.name.begins_with("Iris"))
+				ocular.set_shader_parameter("pupil", model.name.begins_with("Pupil"))
+				model.material_override = ocular
+			elif not (model.name.begins_with("Stud") or model.name.begins_with("Buckle")):
+				var fabric := ShaderMaterial.new()
+				fabric.shader = preload("res://shaders/studio_fabric.gdshader")
+				fabric.set_shader_parameter("dye", source.albedo_color)
+				fabric.set_shader_parameter("knit", model.name.begins_with("Neck") or model.name.begins_with("Undersuit"))
+				fabric.set_shader_parameter("hair", model.name.begins_with("Lock") or model.name.begins_with("Undercut"))
+				model.material_override = fabric
+		if "--clay" in OS.get_cmdline_user_args():
+			var clay := StandardMaterial3D.new()
+			clay.albedo_color = Color("#898989")
+			clay.roughness = 0.96
+			model.material_override = clay
+	if face == null:
+		push_error("Missing portrait morphs")
+		get_tree().quit(1)
+		return
+	setup_stage(tint)
+	print("STUDIO_READY ", face.name, " ", skeleton.get_bone_count())
+
+func turn(label: String, angles: Vector3) -> void:
+	var index := skeleton.find_bone(label)
+	var rest := skeleton.get_bone_rest(index).basis
+	var axis := skeleton.get_bone_global_rest(index).basis
+	var rotation := axis.inverse() * Basis.from_euler(angles) * axis
+	skeleton.set_bone_pose_rotation(index, (rest * rotation).get_rotation_quaternion())
+
+func articulate(t: float, beats: Array[Vector3]) -> void:
+	var speech := 0.0
+	var rounded := 0.0
+	for beat in beats:
+		var strength := 1.0 - smoothstep(.025, .21, absf(t-beat.x))
+		speech = maxf(speech, beat.y * strength)
+		rounded = maxf(rounded, beat.z * strength)
+	face.set_blend_shape_value(face.find_blend_shape_by_name("Round"), rounded)
+	face.set_blend_shape_value(face.find_blend_shape_by_name("Speak"), speech)
+	skin.set_shader_parameter("opening", speech)
