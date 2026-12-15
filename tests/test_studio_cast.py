@@ -237,7 +237,13 @@ def test_rook_wraps_have_two_dimensional_uv_and_skinned_trim():
     length = struct.unpack_from("<I", raw, 12)[0]
     doc = json.loads(raw[20:20 + length])
     nodes = {node["name"]: node for node in doc["nodes"] if "mesh" in node}
-    for label in ("Jacket saddle", "Jacket epaulette", "Storm collar", "Chain link", "Undercut fade"):
+    for trim, count in (("Storm collar binding", 2), ("Collar seam", 2),
+                        ("Stud", 1), ("Collar stitch", 1)):
+        pieces = [node for name, node in nodes.items() if name.startswith(trim)]
+        assert len(pieces) == count, trim
+        assert all(node["skin"] == nodes["RookBody"]["skin"] for node in pieces)
+    for label in ("Jacket saddle", "Jacket epaulette", "Storm collar", "Storm collar binding",
+                  "Chain link", "Undercut fade"):
         node = nodes[label]
         assert node["skin"] == nodes["RookBody"]["skin"]
         attrs = doc["meshes"][node["mesh"]]["primitives"][0]["attributes"]

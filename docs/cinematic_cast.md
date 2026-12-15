@@ -394,3 +394,7 @@ Run `python -m tools.capture_studio_arrivals E:/CyberCity2085-3d-runtime/preview
 ### Revue des angles en bord de carte
 
 `E:/CyberCity2085-3d-runtime/previews/arrival-gallery/index.html` regroupe 116 bandes de la passe 03 et six de la passe 04. Les six cartes reprises couvrent les deux angles critiques, deux sols sombres, Apartment Block et Neon Market Alley. Emergency Medbay choisit Longshot sur trois cases au lieu de Rook sur une. Les vues montrent encore des raccords de sol et des surfaces uniformes. Les alertes SDL concernent la manette. Les 122 parcours passent le controle du plan de sol avec `--headless --path godot/combat_missions_ui --script res://tests/studio_camera_routes.gd -- E:/CyberCity2085-3d-runtime/previews/arrival-gallery`. Ce test ignore les occultations par les objets. Aucune validation artistique finale.
+
+### Rook v6, storm collar
+
+The raised stand and its separate turned binding use measured UV distances and the existing hide texture. The 68 stitches share one skinned mesh. The paired 1080p renders under E:/CyberCity2085-3d-runtime/previews/longshot-closeup are rook-dialogue-v6.mp4 and rook-dialogue-v6-clay.mp4. Compare frame 68 with Arcade in rook-v6-arcade.png and with v3 in rook-collar-comparison.png. Frames 7, 68 and 151 show the volume during the turn. The shoulder cap still reads as a rigid dome and the lining near the clavicle needs more coverage. The arrival gallery predates this model.

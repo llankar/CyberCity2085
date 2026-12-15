@@ -27,17 +27,33 @@ shell("Jacket",lambda x,y,z: abs(x)>1.59 and y>1.3 and y<5.68,green,.018)
 shell("Trousers",lambda x,y,z: y<.7,cloth,.009)
 for side in [-1,1]:
     jacket(side, green, lapel, ink, amber)
-    def folded(t,h):
-        a = .65 + 2.50*t
-        width = 1.14+.32*h+.14*math.sin(math.pi*h)
-        return (side*width*math.sin(a),4.72+1.29*h+.33*t-.52*h*math.exp(-t*9),
-                .24+(1.22+.26*h)*math.cos(a)+.53*math.exp(-t*8))
-    rows = [[folded(t,h) for t in np.linspace(0,1,55)] for h in np.linspace(0,1,18)]
+    def folded(t, h, lift=0):
+        a = .65 + (math.pi-.65)*t
+        # Bias-cut stand with compression folds below the turned leather edge.
+        crease = h-.65+.15*math.sin(5*t)+.06*side
+        roll = .14*math.sin(math.pi*h)-.072*math.exp(-(crease/.09)**2)
+        roll += .026*math.cos(32*t+6*h)*math.sin(math.pi*t)
+        width = 1.14+.45*h+roll+lift
+        height = 4.72+1.55*h+.33*t-.48*h*math.exp(-t*9)
+        return (side*width*math.sin(a),height+.055*h*math.sin(11*t),
+                .24+(1.22+.31*h+roll+lift)*math.cos(a)+.53*math.exp(-t*8))
+    span = np.linspace(0,1,72)
+    rows = [[folded(t,h) for t in span] for h in np.linspace(0,1,36)]
     collar = grid("Storm collar",rows,lapel,"Chest")
     fabric_uv(collar,rows)
-    apply(collar,"SOLIDIFY",thickness=.009)
-    tube("Piping",rows[-1],.032,green)
-    tube("Facing",[r[0] for r in rows],.029,green)
+    apply(collar,"SOLIDIFY",thickness=.008,offset=0)
+    cuff = [[folded(t,h,.071) for t in span] for h in np.linspace(.76,1,12)]
+    trim = grid("Storm collar binding",cuff,green,"Chest")
+    fabric_uv(trim,cuff)
+    apply(trim,"SOLIDIFY",thickness=.006,offset=0)
+    tube("Piping",[folded(t,1,.034) for t in span],.073,ink)
+    tube("Facing",[folded(0,h,.02) for h in np.linspace(0,1,36)],.071,green)
+    tube("Collar seam",[folded(t,.76,.101) for t in span],.018,ink)
+    for i in range(34):
+        tube("Collar stitch",[folded((i+u)/34,.826,.106) for u in (.1,.42,.76)],
+             .009,steel)
+    for h in (.48,.85):
+        sphere("Stud collar",folded(.025,h,.125),(.048,.048,.048),steel,"Chest")
 
 # Trace the pendant and angular neck implant directly on the sculpt.
 tree = BVHTree.FromPolygons([v.co for v in body.data.vertices],

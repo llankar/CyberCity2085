@@ -477,7 +477,8 @@ def export_actor(locks):
         bpy.ops.object.join()
         bpy.ops.object.select_all(action="DESELECT")
     # Repeated fasteners use a single skinned draw surface per material.
-    for prefix in ("Chain link", "Zip tooth", "Stud", "Rank", "Shoulder stitch", "Welt"):
+    for prefix in ("Chain link", "Zip tooth", "Stud", "Rank", "Shoulder stitch",
+                   "Collar stitch", "Welt"):
         parts = [o for o in bpy.context.scene.objects if o.name.startswith(prefix)]
         if len(parts) < 2 or len({o.active_material for o in parts}) > 1:
             continue

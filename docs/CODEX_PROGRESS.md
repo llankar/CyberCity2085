@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Huit groupes publies et verifies jusqu'a 3e9082a79. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-ROOK-STUDIO IN_PROGRESS. Rook v6. Col en cuir remodele, revers, pressions et surpiqures. 47 tests passes, 20 hors selection. Comparaison Arcade et deux films 1080p controles par sondage. Epaules encore trop rigides.
+
 - CINE-INTRO IN_PROGRESS. 122 parcours controles sur 102 instants. Six nouvelles bandes GPU examinees. Tech Market et Emergency Medbay recadres. Galerie mixte arrival-gallery/index.html. 0/122 validations artistiques finales.
 
 - CINE-INTRO IN_PROGRESS. 366 images GPU examinees, 122 cartes. Galerie arrival-gpu-03/index.html, 5 tests passes. Corriger Tech Market et Emergency Medbay. 0/122 validations artistiques finales.
