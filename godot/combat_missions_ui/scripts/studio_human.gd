@@ -24,6 +24,15 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 			portrait_mesh = model
 			skin_material.shader = preload("res://shaders/studio_skin.gdshader")
 			skin_material.set_shader_parameter("portrait", model.mesh.surface_get_material(0).albedo_texture)
+			if filename == "longshot_studio.glb":
+				var ink := Image.new()
+				var bytes := FileAccess.get_file_as_bytes("res://cinematics/materials/longshot_ink.svg")
+				if ink.load_svg_from_buffer(bytes) == OK:
+					ink.generate_mipmaps()
+					skin_material.set_shader_parameter("shoulder_ink",ImageTexture.create_from_image(ink))
+					skin_material.set_shader_parameter("has_ink",true)
+				else:
+					push_error("Missing Longshot shoulder art")
 			skin_material.set_shader_parameter("lip_center", lip_center)
 			skin_material.set_shader_parameter("portrait_width", span)
 			model.material_override = skin_material

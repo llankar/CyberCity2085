@@ -292,3 +292,15 @@ The earlier jagged armhole is gone. The new cut is also visible in
 vest-final-Walk.png. A single tactical pose does not establish full
 motion coverage. The side view shows hair ends standing away from
 the back of the head. Skin, arm markings and harness contact remain open.
+
+### Longshot hair and skin review
+
+The surface projection shared with Rook removes the projecting rear hair
+ends. A separate Rook rebuild matched both GLB chunks. Longshot's ink
+is a new interpretation of the small right shoulder motif. The portrait,
+earlier shot and new shot at 0.6 seconds appear left to right in
+longshot-arcade-comparison.png. Frames 7, 68 and 151 were inspected in
+colour and clay. arcade-Walk.png shows the right arm in tactical motion.
+The brows and gaze remain stiff, the crest is too regular, the original
+back detail is missing and the ink needs finer lines. GPU capture still
+reports an SDL gamepad initialization issue. No packaged test yet.

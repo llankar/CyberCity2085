@@ -14,6 +14,7 @@ from studio_human import (apply, export_actor, grid, hair, leather,
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from studio_human import body, material, position
+from studio_groom import undercut
 from studio_tailoring import fabric_uv, torso
 
 knit = material("Mulberry jersey", (.105,.033,.122))
@@ -154,18 +155,35 @@ for side in [-1,1]:
                 sphere("Stud",armour(u,v,.072),(.031,.031,.018),steel,torso)
 
 # Hair cap and swept locks are attached to the same head joint.
-cap = shell("Undercut", lambda x,y,z: y>6.97+.80*smooth(.25,1.41,z), hair[0],.004)
-# A dense hairline follows the forehead and flows towards the crown.
-for i in range(280):
+scalp = undercut(tree,hair)
+# Fan out from the part and settle into the back of the skull.
+# The same surface projection controls the crown and each tapered tip.
+for i in range(354):
     u = random.uniform(-1,1)
-    x = .645*u
-    rise = random.uniform(-.06,.08)
+    side = -1 if u < 0 else 1
+    spread = abs(u)
+    rise = random.uniform(.065,.19)
     path = []
-    for t in np.linspace(0,1,23):
-        arch = math.sin(math.pi*t)
-        path.append((x*(1-.16*t)+.22*math.sin(math.tau*t)*arch-.22*t+.055*math.sin(5*t+u*3),7.31+.12*(1-abs(u))+.57*rise+(.69+rise-.14*u*u)*math.sin(t*math.pi)**.8+.11*t,
-                     1.285-.40*u*u-1.55*t+.423*math.sin(math.tau*t)))
-    tube("Lock",path,random.uniform(.008,.022),random.choice(hair),"Head",True)
+    for t in np.linspace(0,1,25):
+        a = side*(.63*spread+(math.pi-1.42*spread)*smooth(.09,.88,t))
+        h = .07+.18*t+(.84-.52*spread)*math.sin(t*math.pi)
+        thickness = .019+rise*math.sin(math.pi*t)**.86
+        x,y,z = scalp(a,h,thickness)
+        path.append((x+.10*(1-t)**3,y+.12*(1-t)*math.sin(math.pi*t),z))
+    tube("Lock",path,random.uniform(.006,.019),random.choice(hair),"Head",True)
+
+# Cross the part with a finer layer. Keep the centre line under the
+# outer sweep at the temples and let short tips break the silhouette.
+for i in range(84):
+    offset = random.uniform(-.23,.19)
+    height = random.uniform(.086,.203)
+    path = []
+    for t in np.linspace(0,1,29):
+        sweep = math.sin(math.pi*t)
+        h = .17+1.53*t
+        x,y,z = scalp(0,h,.024+height*sweep)
+        path.append((x+offset+.12*(1-t)-.15*sweep,y,z))
+    tube("Lock",path,random.uniform(.004,.016),random.choice(hair),"Head",True)
 
 # Sweep out from an off-centre part. Vary crest height and length by bundle.
 for side, count in ((-1, 255), (1, 135)):

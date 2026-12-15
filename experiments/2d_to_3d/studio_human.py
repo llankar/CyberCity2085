@@ -268,7 +268,18 @@ for i, v in enumerate(body.data.vertices):
 for loop in body.data.loops:
     uv.data[loop.index].uv = coords[loop.vertex_index]
     x, z, y = body.data.vertices[loop.vertex_index].co * 10
-    coverage.data[loop.index].uv = (smooth(.79,1.15,-z), 1.0)
+    if actor == "Longshot" and x < -1.42:
+        # Project the ink around the right deltoid in rest space. The
+        # primary UV's negative x excludes this region from the portrait.
+        dy = y-8.1676-5.25
+        along = .57*(-x-1.9)-.82*dy
+        across = .82*(-x-1.9)+.57*dy
+        u = .5-.69*(across-.22)+.27*(-z-.50)
+        v = (along+.36)/1.68
+        coverage.data[loop.index].uv = (u,1-v)
+        uv.data[loop.index].uv = (coords[loop.vertex_index][0],-z)
+    else:
+        coverage.data[loop.index].uv = (smooth(.79,1.15,-z), 1.0)
 node = skin.node_tree.nodes.new('ShaderNodeTexImage')
 node.image = bpy.data.images.load(str(output/f"{actor.lower()}_face.png"))
 node.image.pack()

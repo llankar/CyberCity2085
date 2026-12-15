@@ -1,0 +1,38 @@
+"""Short undercut following the evaluated head surface in the rest pose."""
+import math
+import random
+
+import numpy as np
+from mathutils import Vector
+
+from studio_human import grid, position, smooth, tube
+
+
+def undercut(tree, palette):
+    # Follow the sculpt around the temples and occiput. A varying boundary
+    # avoids selecting whole polygons along the hairline.
+    def scalp(a, t, lift):
+        front = math.cos(a)
+        bottom = -.13+.57*smooth(.28,.92,front)-.46*smooth(.08,-.83,front)
+        bottom += .034*math.sin(5*a)+.014*math.cos(19*a)
+        h = bottom+(1.569-bottom)*t
+        direction = Vector((math.sin(a)*math.cos(h),-front*math.cos(h),math.sin(h)))
+        hit = tree.ray_cast(position(0,7.27,.55)+direction*.18,-direction)[0]
+        p = hit+direction*lift*.1
+        return (p.x*10,p.z*10-8.1676,-p.y*10)
+
+
+    angles = np.arange(144)*math.tau/144
+    crop = grid("Undercut fade",[[scalp(a,t,.008+.055*t) for a in angles]
+                     for t in np.linspace(0,1,25)],palette[0],"Head",True)
+    for loop in crop.data.loops:
+        row, col = divmod(loop.vertex_index, len(angles))
+        crop.data.uv_layers[0].data[loop.index].uv = (col/len(angles),row/24)
+    for i in range(316):
+        a = i*math.tau/316
+        start = random.uniform(-.013,.09)
+        length = random.uniform(.16,.39)
+        path = [scalp(a+.38*math.sin(a)*t,start+t*length,.012+.023*t)
+                for t in np.linspace(0,1,9)]
+        tube("Lock",path,random.uniform(.003,.008),random.choice(palette[:2]),"Head",True)
+    return scalp

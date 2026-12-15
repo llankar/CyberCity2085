@@ -93,6 +93,31 @@ def test_sleeveless_vest_follows_arcade_silhouette(studio_document):
         assert box["min"][0] > -.21 and box["max"][0] < .21
 
 
+def test_right_deltoid_has_ink_coordinates(studio_document):
+    raw, length, doc = studio_document
+    nodes = {node["name"]: node for node in doc["nodes"]}
+    assert nodes["Undercut fade"]["skin"] == nodes["LongshotBody"]["skin"]
+    mesh = doc["meshes"][nodes["LongshotBody"]["mesh"]]
+    attrs = mesh["primitives"][0]["attributes"]
+
+    def values(attribute, fmt):
+        accessor = doc["accessors"][attrs[attribute]]
+        view = doc["bufferViews"][accessor["bufferView"]]
+        start = 28 + length + view.get("byteOffset", 0) + accessor.get("byteOffset", 0)
+        stride = view.get("byteStride", struct.calcsize(fmt))
+        for i in range(accessor["count"]):
+            yield struct.unpack_from(fmt, raw, start + i * stride)
+
+    # The ink must span both axes on the front of the right upper arm.
+    # Its primary UV is outside the face projection.
+    projected = [(u, v) for (x, y, z), (s, _), (u, v) in zip(
+        values("POSITION", "<fff"), values("TEXCOORD_0", "<ff"), values("TEXCOORD_1", "<ff"))
+        if x < -.20 and y > 1.22 and z > .025 and s < -.32 and 0 < u < 1 and 0 < v < 1]
+    assert len(projected) > 20
+    for axis in zip(*projected):
+        assert max(axis) - min(axis) > .5
+
+
 def test_studio_runs_full_shot():
     engine = find_godot_executable()
     if not engine:
@@ -104,4 +129,5 @@ def test_studio_runs_full_shot():
     )
     log = result.stdout + result.stderr
     assert result.returncode == 0 and "STUDIO_READY LongshotBody 17" in log, log
+    assert "Missing Longshot shoulder art" not in log, log
     assert "SCRIPT ERROR" not in log and "SHADER ERROR" not in log, log

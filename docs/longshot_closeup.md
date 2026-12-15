@@ -167,3 +167,13 @@ The cinematic rest origin is 35 mm lower with the shoulder anchors held in place
 The side neckline rises toward the lapels. Compare the old shot on the left
 and the revised shot on the right in head-height-comparison.mp4. The pose
 strip shows frames 0, 78 and 167 of the new shot.
+
+### Sleeveless close-up and shoulder art
+
+The latest Godot films in the longshot-closeup preview folder are
+longshot-arcade.mp4 and longshot-arcade-clay.mp4. For the colour pass
+include cinematics/materials/longshot_ink.svg as a raw file in the project.
+The GLB contains the shoulder coordinates. Godot applies the original ink
+drawing to the right arm using the second UV layer. The full design is
+an interpretation of the part visible in the small Arcade portrait.
+The Blender preview alone does not reproduce the runtime skin shader.
