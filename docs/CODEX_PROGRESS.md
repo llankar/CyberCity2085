@@ -2,6 +2,10 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
+**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Quatre groupes publies et verifies jusqu'a 94f6c1ae8. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+
+- CINE-INTRO IN_PROGRESS. Deux essais de cadrage 3D avec Rook, retour de pose verifie sur Police Records et Ruined Downtown. 0/122 intros validees. Suite : corriger l'accessoire, verifier lecture et saut puis activer le lancement en partie.
+
 - CINE-TACTICAL IN_PROGRESS. 5/5 modeles charges via mission Godot, 2/122 cartes testees, 0/122 intros. 60 tests et 13 sous-tests passes, aucun echec ni saut. Suite : accessoires des scans et premiere arrivee en decor reel. Limites et preuves dans CODEX_PROGRESS.json et [suivi](cinematic_cast.md).
 
 - CINE-TACTICAL IN_PROGRESS. 5/5 modeles en scene de controle. Wraith-7 complet et texture, 13 pivots. 45 clips, 525 poses techniques, 29 tests passes sans echec ni saut. 0/5 en partie, 0/122 intros. Suite : equipement et integration au champ de bataille avec controles de visibilite. Voir CODEX_PROGRESS.json et [preuves](cinematic_cast.md).

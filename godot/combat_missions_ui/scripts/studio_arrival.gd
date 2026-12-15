@@ -1,0 +1,155 @@
+﻿extends CanvasLayer
+## In-engine arrival. Only the presentation nodes move. No token, unit
+## dictionary, turn, AP or tactical camera is advanced by this shot.
+const DURATION := 4.2
+var field
+var mission
+var actor: Node3D
+var driver: Node
+var player: AnimationPlayer
+var camera := Camera3D.new()
+var view := SubViewport.new()
+var fade := ColorRect.new()
+var old_mode: int
+var original: Transform3D
+var hidden: Array[Node3D] = []
+var start: Vector3
+var end: Vector3
+var forward: Vector3
+var side := 1.0
+var elapsed := 0.0
+var finished := false
+var previous_clip: StringName
+var previous_time := 0.0
+
+func begin(scene: Node) -> bool:
+	mission = scene
+	field = scene._battlefield
+	if not scene.visual_mode or not field.has_environment_model():
+		return false
+	field.sync_environment_actors(scene._unit_tokens,"p0")
+	var cell: Vector2i
+	for i in scene.player_units.size():
+		var entry: Dictionary = field._actor_models.get("p%d"%i,{})
+		if not entry.is_empty() and entry.model.visible and entry.model.get_meta("studio_identity","") == "rook":
+			actor = entry.model
+			cell = scene.player_units[i].position
+			break
+	if not actor:
+		return false
+	if scene._map_data().get("environment","") == "wasteland":
+		side = -1.0
+	var available: Array[Vector2i] = field.reachable_cells(cell,3)
+	var distance := 0
+	var direction := Vector2i.ZERO
+	for axis in [Vector2i.RIGHT,Vector2i.DOWN,Vector2i.LEFT,Vector2i.UP]:
+		for step in range(1,4):
+			if cell+axis*step not in available:
+				break
+			if step > distance:
+				distance = step
+				direction = axis
+	if distance == 0:
+		return false
+	driver = actor.get_meta("studio_driver")
+	player = actor.get_meta("animation_player")
+	original = actor.transform
+	forward = -Vector3(direction.x,0,direction.y)
+	# Keep space in front of the performer at a dead-end spawn.
+	end = actor.position-forward*minf(.72,distance*.3)
+	start = actor.position-forward*distance
+	previous_clip = player.assigned_animation
+	previous_time = player.current_animation_position
+	old_mode = scene.process_mode
+	scene.process_mode = Node.PROCESS_MODE_DISABLED
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	layer = 110
+	scene.add_child(self)
+	var stage: SubViewport = field._environment_view
+	for entry: Dictionary in field._actor_models.values():
+		if entry.model != actor:
+			conceal(entry.model)
+	conceal(stage.get_camera_3d().get_node("NativeFogOverlay"))
+	conceal(field._native_move_markers)
+	view.world_3d = stage.find_world_3d()
+	view.size = Vector2i(1920,1080)
+	view.msaa_3d = Viewport.MSAA_2X
+	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(view)
+	view.add_child(camera)
+	camera.near = .045
+	camera.make_current()
+	var panel := TextureRect.new()
+	panel.texture = view.get_texture()
+	panel.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	panel.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	add_child(panel)
+	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(fade)
+	fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var fill := OmniLight3D.new()
+	fill.light_color = Color("#ffcfaa")
+	fill.light_energy = 1.15
+	fill.omni_range = 4
+	fill.light_cull_mask = field.ACTOR_LIGHT_LAYER
+	camera.add_child(fill)
+	fill.position = Vector3(.65,.62,-.48)
+	var lateral := Vector3.UP.cross(forward)*side
+	for entry in field._occluders:
+		for box: AABB in entry.bounds:
+			var focus := end+Vector3.UP*1.25
+			if box.intersects_segment(focus+forward*2.7+lateral*1.5+Vector3.UP, start+Vector3.UP) != null:
+				conceal(entry.group)
+				break
+	player.play("Walk")
+	player.pause()
+	driver.set_arrival(true)
+	pose(0)
+	return true
+
+func conceal(item: Node3D) -> void:
+	if item.visible:
+		hidden.append(item)
+		item.hide()
+
+func pose(time: float) -> void:
+	var t := clampf(time/3.3,0,1)
+	var progress := t*(1.0+t-t*t)
+	actor.position = start.lerp(end,progress)
+	actor.rotation.y = atan2(forward.x,forward.z)
+	var cycle := float(actor.get_meta("walk_cycle_distance",1.0))
+	var phase := fposmod(actor.position.distance_to(start)/cycle+.25,1.0)
+	player.seek(player.current_animation_length*phase,true)
+	driver.sync_pose()
+	var push := smoothstep(.3,4.0,time)
+	var lateral := Vector3.UP.cross(forward)*side
+	var focus := actor.position+Vector3.UP*lerpf(1.02,1.33,push)
+	camera.position = focus+forward*lerpf(1.78,.92,push)+lateral*lerpf(1.42,1.31,push)+Vector3.UP*lerpf(1.35,.58,push)
+	camera.fov = lerpf(43,38,push)
+	camera.look_at(focus)
+	fade.color = Color(0,0,0,maxf(1-smoothstep(0,.35,time),smoothstep(3.84,DURATION,time)))
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("ui_accept"):
+		get_viewport().set_input_as_handled()
+		finish()
+
+func _process(delta: float) -> void:
+	elapsed += delta
+	if elapsed >= DURATION:
+		finish()
+	else:
+		pose(elapsed)
+
+func finish() -> void:
+	if finished:
+		return
+	finished = true
+	actor.transform = original
+	player.play(previous_clip)
+	player.seek(previous_time,true)
+	driver.set_arrival(false)
+	for item in hidden:
+		item.show()
+	mission.process_mode = old_mode
+	queue_free()

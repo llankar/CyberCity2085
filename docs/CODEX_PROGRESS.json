@@ -10,6 +10,7 @@
     "historical_actions_are_archived": true,
     "next_action": "No remaining work in the active Windows release scope."
   },
+  "cinematic_goal_git": {"status": "IN_PROGRESS", "rule": "After each checkpoint push every complete chronological group of five existing commits to origin/main. Keep partial groups local. Never pad a batch.", "verified_batch_heads": ["75a5fe1a0", "dabc50d72", "f718c2853", "94f6c1ae8"]},
   "tasks": [
     {
       "id": "CINE-MATERIALS",
@@ -104,22 +105,26 @@
     },
     {
       "id": "CINE-INTRO",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "title": "After tactical integration, stage a deployed agent arriving with their weapon already drawn on every map",
       "files": [
         "docs/cinematic_cast.md",
         "docs/cinematic_maps.csv",
         "tools/cinematic_map_inventory.py",
-        "tests/test_studio_cast.py"
+        "tests/test_studio_cast.py",
+        "godot/combat_missions_ui/scripts/studio_arrival.gd",
+        "godot/combat_missions_ui/tests/studio_arrival_review.gd"
       ],
       "tests": [
-        "Map inventory test passed. Native integration NOT VERIFIED."
+        "Map inventory test passed. Native integration NOT VERIFIED.",
+        "Two rendered arrival reviews via studio_arrival_review.gd. ARRIVAL_RETURN on Police Records and Ruined Downtown after manual pose sampling. No complete playback or skip check yet."
       ],
       "evidence": [
-        "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred."
+        "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/entry{native,waste}{0.54,2.1,3.7}.png. Provisional camera study only."
       ],
       "remaining": [
-        "Implement the in-engine arrival shot and review the transition into playable combat on every logical map. No intro validated yet."
+        "Resolve the prop and fingers, verify playback and skipping, hook into mission start and cover other deployments. No artistic approvals, 0/122."
       ]
     },
     {

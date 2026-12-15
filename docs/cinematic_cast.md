@@ -1,5 +1,11 @@
 # Arcade cast close-ups
 
+**Standing goal instruction for Git.** After each checkpoint fetch origin
+and publish the oldest five unpublished commits to origin/main in one
+fast-forward push. Repeat for each complete group of five. Keep any
+remainder local until the next group is ready. Verify the remote tip.
+The first four groups ended at 75a5fe1a0, dabc50d72, f718c2853 and 94f6c1ae8.
+
 The five named tactical appearances in game/combat/godot_bridge.py match the
 five characters in the current roster. tests/test_studio_cast.py calls
 portrait_path_for_character with the same name, role and sex fields. Saved
@@ -172,3 +178,16 @@ Longshot), remaining actions and camera angles, 120 more maps, the packaged
 build and all intros. The dummy renderer logged a null material at teardown
 also with legacy models only. GPU tests reported a controller warning and
 an ObjectDB shutdown warning. No script or shader errors in the two runs.
+
+### Arrival camera study
+
+Use the native mission test handoffs and run Godot with the combat
+project and `--script res://tests/studio_arrival_review.gd -- <handoff.json> <prefix>`.
+The separate camera shares the battlefield world. Rook moves along a
+reachable straight approach, stopping before a boundary wall. The test
+samples 0.54, 2.1 and 3.7 seconds then checks squad data, actor transform
+and mission processing on return. Police Records needed a lateral view
+to clear the wall. Ruined Downtown needed the opposite angle to keep the
+map edge out of the centre. Both studies remain provisional. The rigid
+prop looks incomplete, fingers are open and some background edges remain
+visible. Standard missions do not launch the study yet.
