@@ -60,6 +60,8 @@ func run() -> void:
 	var start: Vector3 = actor.position
 	var max_distance := 0.0
 	var grounded := false
+	var planted_heading := Vector3.ZERO
+	var turn_angle := 0.0
 	var frame := 0
 	var record := args.find("--record")
 	var skip := "--skip" in args
@@ -82,17 +84,24 @@ func run() -> void:
 		if intro.elapsed >= 3.35:
 			var left: Vector3
 			var right: Vector3
+			var heading: Vector3
 			if name_tag == "wraith-7":
+				heading = intro.driver.parts.Helmet.global_basis.z.normalized()
 				left = intro.driver.parts.FootL.global_position
 				right = intro.driver.parts.FootR.global_position
 			else:
 				var rig: Skeleton3D = intro.driver.target
+				heading = rig.get_bone_global_pose(rig.find_bone("Head")).basis.z.normalized()
 				left = rig.get_bone_global_pose(rig.find_bone("FootL")).origin
 				right = rig.get_bone_global_pose(rig.find_bone("FootR")).origin
 			if absf(left.y-right.y) > .005 or not actor.position.is_equal_approx(intro.end):
 				push_error("Unbalanced arrival "+str(left)+" "+str(right))
 				quit(1)
 				return
+			if not grounded:
+				planted_heading = heading
+			if intro.elapsed < 3.84:
+				turn_angle = maxf(turn_angle,planted_heading.angle_to(heading))
 			grounded = true
 		if record >= 0:
 			await RenderingServer.frame_post_draw
@@ -127,6 +136,10 @@ func run() -> void:
 			return
 	if not camera.transform.is_equal_approx(framing) or actor.get_meta("studio_driver").arrival:
 		push_error("Framing or pose was not restored")
+		quit(1)
+		return
+	if not skip and (turn_angle < .055 or turn_angle > .35):
+		push_error("Missing or excessive settling turn "+str(turn_angle))
 		quit(1)
 		return
 	if (skip and frame > 13) or (not skip and (frame < 96 or not grounded)) or max_distance < .01:

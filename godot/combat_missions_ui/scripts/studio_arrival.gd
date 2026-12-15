@@ -234,9 +234,26 @@ func pose(time: float) -> void:
 	var phase := fposmod(.5 - actor.position.distance_to(end)/cycle,1.0)
 	player.seek(player.current_animation_length*phase,true)
 	driver.sync_pose()
+	if time > 2.94:
+		settle_gaze(time)
 	if guest_prop:
 		guest_prop.transform = driver.arrival_transform
 	fade.color = Color(0,0,0,maxf(1-smoothstep(0,.35,time),smoothstep(3.84,DURATION,time)))
+
+func settle_gaze(time: float) -> void:
+	# The feet come to rest at 3.3 s. Continue the glance into the
+	# camera-side space, always relative to this frame's source pose.
+	if actor.get_meta("studio_identity") == "wraith-7":
+		var scan := smoothstep(3.19,3.57,time)-.16*smoothstep(3.58,3.76,time)
+		var helmet: Node3D = driver.parts.Helmet
+		helmet.global_basis = Basis(Vector3.UP,side*.38*scan)*helmet.global_basis
+		return
+	var turn := smoothstep(2.94,3.74,time)-.14*smoothstep(3.74,4.14,time)
+	var nod := .066*(smoothstep(3.02,3.36,time)-smoothstep(3.36,3.9,time))
+	var neck := Basis(Vector3.UP,side*.095*turn)*Basis(Vector3.RIGHT,nod*.45)
+	var head := Basis(Vector3.UP,side*.31*turn)*Basis(Vector3.RIGHT,nod)
+	driver.rotate_joint("Neck",neck*driver.delta_basis("Neck"))
+	driver.rotate_joint("Head",head*driver.delta_basis("Head"))
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("ui_accept"):

@@ -416,3 +416,7 @@ Reproduce the sleeve view with the project Godot executable and the following ar
 ### Rook v9, copper sweep
 
 The fringe grows directly from the scalp in 19 families of curls. Blender samples the surrounding locks around each strand ring and stores a visibility factor in the mesh. The shader softens this factor to preserve the copper highlights. The head binding and visibility range are checked in the exported GLB. Under E:/CyberCity2085-3d-runtime/previews/longshot-closeup compare Arcade, v8, v9 and clay in rook-v9-arcade.png. Sampled views at frames 7, 68 and 151 in rook-dialogue-v9-review.png still show stiff tips near the temple. Full motion approval remains open.
+
+### Follow-through at arrival
+
+A human head and neck ease toward the camera side as the feet stop. The helmet pivots later, with a shorter mechanical correction. The playback test now measures head motion between double support and the fade. Under E:/CyberCity2085-3d-runtime/previews/longshot-closeup, rook-v9-arrival.mp4 and wraith-scan.mp4 cover Data Vault and Control Center. Frames 70, 81 and 92 show the turn in the corresponding scan images. The robot prop remains close to the left edge, the ground is blurry and the human temple shows a change in skin detail. SDL reported a controller setup error. Neither shot is approved as final.
