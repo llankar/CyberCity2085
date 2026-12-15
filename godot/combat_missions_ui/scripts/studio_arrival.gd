@@ -15,6 +15,7 @@ var old_update: SubViewport.UpdateMode
 var session_clock := 0.0
 var original: Transform3D
 var hidden: Array[Node3D] = []
+var tactical_cutaways: Array[Node3D] = []
 var start: Vector3
 var end: Vector3
 var forward: Vector3
@@ -118,6 +119,11 @@ func begin(scene: Node) -> bool:
 	fill.light_cull_mask = field.ACTOR_LIGHT_LAYER
 	camera.add_child(fill)
 	fill.position = Vector3(.65,.62,-.48)
+	# Re-evaluate the scenery from the moving camera.
+	for entry in field._occluders:
+		if not entry.group.visible:
+			tactical_cutaways.append(entry.group)
+			entry.group.show()
 	# Sweep the framing once so scenery stays stable during the dolly.
 	for i in range(9):
 		frame_shot(i * .5)
@@ -127,7 +133,10 @@ func begin(scene: Node) -> bool:
 			for box: AABB in entry.bounds:
 				var bounds := box.grow(.19)
 				if bounds.intersects_segment(camera.position, actor.position+Vector3.UP*.48) != null or bounds.intersects_segment(camera.position, actor.position+Vector3.UP*1.72) != null:
-					conceal(entry.group)
+					if entry.group in tactical_cutaways:
+						entry.group.hide()
+					else:
+						conceal(entry.group)
 					break
 	player.play("Walk")
 	player.pause()
@@ -191,7 +200,7 @@ func frame_shot(time: float) -> void:
 	var offset := forward*lerpf(1.98,1.06,push)+lateral*lerpf(1.68,1.22,push)
 	offset = offset.lerp((forward*.31+lateral*.95)*offset.length(),edge)
 	focus.y += edge*lerpf(.14,.04,push)
-	var height := lerpf(1.35,.58,push)+lerpf(.06,.12,push)*edge
+	var height := lerpf(1.35,.86,push)+lerpf(.06,.12,push)*edge
 	camera.position = focus+(offset+Vector3.UP*height)*lerpf(1.0,size,push)
 	camera.fov = lerpf(36,38,push)-edge*lerpf(6,3,push)
 	camera.look_at(focus)
@@ -241,6 +250,8 @@ func finish() -> void:
 	driver.set_arrival(false)
 	for item in hidden:
 		item.show()
+	for item in tactical_cutaways:
+		item.hide()
 	field._environment_view.render_target_update_mode = old_update
 	mission.process_mode = old_mode
 	print("ARRIVAL_FINISHED ",elapsed)

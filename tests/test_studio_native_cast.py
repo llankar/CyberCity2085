@@ -64,6 +64,8 @@ def test_native_studio_cast(tmp_path, filename):
 
 @pytest.mark.parametrize("filename,option,solo", [
     ("city_district_apartment_block.png", "--check-border", None),
+    ("city_district_holo_square.png", "--check-border", None),
+    ("city_district_riot_square.png", "--check-facade", None),
     ("city_exterior_neon_market_alley.png", "", None),
     ("cybercity_inner_08_police_records.png", "", None),
     ("wasteland_city_01_ruined_downtown.png", "--skip", None),
@@ -98,7 +100,10 @@ def test_arrival_returns_to_same_mission(tmp_path, filename, option, solo):
     if solo:
         assert f"ARRIVAL_LEAD {solo.lower()}" in log and "inconsistent" not in log, log
     elif option == "--check-border":
-        assert "ARRIVAL_LEAD wraith-7" in log, log
+        lead = "oracle" if "holo" in filename else "wraith-7"
+        assert f"ARRIVAL_LEAD {lead}" in log, log
+    elif option == "--check-facade":
+        assert "ARRIVAL_LEAD longshot" in log, log
     elif not option:
         expected_lead = "longshot" if "neon_market" in filename else "null"
         assert f"ARRIVAL_LEAD {expected_lead}" in log, log

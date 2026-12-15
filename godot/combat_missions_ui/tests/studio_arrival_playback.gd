@@ -47,6 +47,16 @@ func run() -> void:
 	var camera := scene._camera as Camera2D
 	var framing := camera.transform
 	var replaced: Array = intro.hidden.duplicate()
+	var cutaways: Array = intro.tactical_cutaways.duplicate()
+	if "--check-facade" in args:
+		var facade := false
+		for group: Node3D in cutaways:
+			if group.name == "Occludable_west_north_building" and group.visible:
+				facade = true
+		if not facade:
+			push_error("Riot Square facade missing during arrival")
+			quit(1)
+			return
 	var start: Vector3 = actor.position
 	var max_distance := 0.0
 	var grounded := false
@@ -63,10 +73,10 @@ func run() -> void:
 		max_distance = maxf(max_distance,actor.position.distance_to(start))
 		if "--check-border" in args:
 			var lens: Camera3D = intro.camera
-			for corner in [Vector2(0,1080),Vector2(1920,1080)]:
+			for corner in [Vector2.ZERO,Vector2(1920,0),Vector2(0,1080),Vector2(1920,1080)]:
 				var hit = Plane(Vector3.UP,0).intersects_ray(lens.global_position,lens.project_ray_normal(corner))
 				if hit == null or absf(hit.x) > scene._battlefield.GRID_COLS*.5 or absf(hit.z) > scene._battlefield.GRID_ROWS*.5:
-					push_error("Off-set lower corner "+str(hit)+" at "+str(frame))
+					push_error("Off-set corner "+str(hit)+" at "+str(frame))
 					quit(1)
 					return
 		if intro.elapsed >= 3.35:
@@ -105,6 +115,11 @@ func run() -> void:
 		push_error("Gameplay state changed")
 		quit(1)
 		return
+	for group: Node3D in cutaways:
+		if group.visible:
+			push_error("Tactical cutaway not restored "+group.name)
+			quit(1)
+			return
 	for node: Node3D in replaced:
 		if not node.visible:
 			push_error("Visibility not restored "+node.name)
