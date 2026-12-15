@@ -12,7 +12,7 @@ func _initialize() -> void:
 	assert(weights[-1].b == 1.0)
 	var shoulder := Vector3(0, 1.414, 0)
 	for tilt in [-0.2, 0.0, 0.2]:
-		head.position = Vector3(0.052, 1.631, 0.006)
+		head.position = head.REST_ORIGIN
 		head.rotation.z = tilt
 		var chest := Basis(Vector3.UP, -0.22 + tilt)
 		head.anchor_neck(shoulder, chest)

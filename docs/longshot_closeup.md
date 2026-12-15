@@ -22,8 +22,8 @@ reviewed. The preview MP4, PNG and Godot log are under
 
 The dedicated cinematic mesh follows the Head bone. Its continuous jaw and
 neck use a gradual shoulder anchor. The eye-aligned reference and capture
-are in comparison.png, with the texture on the left. The longshot-knit.mp4 preview
-and longshot-knit-strip.png show the head lift. Eyelids and lips are still painted.
+are in comparison.png, with the texture on the left. The longshot-lower.mp4 preview
+and longshot-lower-poses.png show the head lift. Eyelids and lips are still painted.
 The owner preferred this version on 2026-12-15.
 
 ## Facial albedo source
@@ -71,3 +71,10 @@ The base yaw and setback keep the lower rings behind the chest panel.
 The synchronized neck-before-after.mp4 places the previous version on
 the left. Eight frames at 21-frame intervals were inspected in the final shot.
 The geometry overlaps beneath the lapels and has only been reviewed for this shot.
+
+## Head placement
+
+The cinematic rest origin is 35 mm lower with the shoulder anchors held in place.
+The side neckline rises toward the lapels. Compare the old shot on the left
+and the revised shot on the right in head-height-comparison.mp4. The pose
+strip shows frames 0, 78 and 167 of the new shot.

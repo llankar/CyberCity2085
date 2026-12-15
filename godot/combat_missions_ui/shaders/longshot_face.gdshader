@@ -29,7 +29,7 @@ void fragment() {
 	ALBEDO = base * mix(0.44, 0.8, throat) * occlusion;
 	EMISSION = base * mix(0.66, 0.50, throat) * occlusion;
 	// Raised ribbed undersuit follows the same continuous neck surface.
-	float collar_y = UV2.y + abs(UV2.x) * 0.12;
+	float collar_y = UV2.y + side * 0.12 + 19.0 * smoothstep(65.0, 130.0, side);
 	float fabric = smoothstep(527.0, 531.0, collar_y) * throat;
 	float piping = exp(-pow(abs(collar_y - 536.0) / 3.0, 2.0));
 	vec3 cloth = neck_knit(chest_position) + vec3(0.04, 0.05, 0.07) * piping;

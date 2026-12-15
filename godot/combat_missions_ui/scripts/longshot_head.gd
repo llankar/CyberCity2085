@@ -2,6 +2,7 @@ extends MeshInstance3D
 ## Portrait coordinates use a 500-unit square. Each ring defines height,
 ## half-width, forward depth and rear depth in the head's local frame.
 const SCALE := 0.00057
+const REST_ORIGIN := Vector3(0.052, 1.596, 0.006)
 const RINGS := [
 	Vector4(-48, 1, 0, -5),
 	Vector4(-28, 119, 122, -120),
@@ -69,7 +70,7 @@ func build(texture: Texture2D) -> void:
 				var sample_y := maxf(1.0, y * 0.86 + 16.0) if y < 114.0 else y
 				var neck := smoothstep(436.0, 475.0, ring.x)
 				var uv := Vector2(250.0 + x, minf(sample_y, 454.0)) / 500.0
-				var anchor := smoothstep(445.0, 610.0, ring.x)
+				var anchor := smoothstep(445.0, 586.0, ring.x)
 				surface.set_uv(uv)
 				surface.set_uv2(Vector2(x, ring.x))
 				surface.set_color(Color(smoothstep(-0.15, 0.32, front), neck, anchor))

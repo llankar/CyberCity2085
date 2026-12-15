@@ -111,7 +111,7 @@ func _pose_actor(delta: float) -> void:
 	_skeleton.set_bone_global_pose(_head, head_pose)
 	var rest := _skeleton.get_bone_global_rest(_head)
 	var motion := _skeleton.global_transform * head_pose * rest.affine_inverse() * _skeleton.global_transform.affine_inverse()
-	_portrait.transform = motion * Transform3D(Basis.from_euler(Vector3(-0.09, -0.20, -0.14)), Vector3(0.052, 1.631, 0.006))
+	_portrait.transform = motion * Transform3D(Basis.from_euler(Vector3(-0.09, -0.20, -0.14)), _portrait.REST_ORIGIN)
 	var spine := _skeleton.find_bone("spine_03")
 	var chest := _skeleton.get_bone_global_pose(spine) * _skeleton.get_bone_global_rest(spine).affine_inverse()
 	var torso := _skeleton.global_transform * chest * _skeleton.global_transform.affine_inverse()

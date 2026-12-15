@@ -1575,4 +1575,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] CINE-01G Restore collar lining and knit detail during the head lift.
 - [x] CINE-01H Extend the neck into the upper chest and check both shoulder anchors.
 - [x] CINE-01I Align the moving neckline and chest knit across both surfaces.
+- [x] CINE-01J Lower the cinematic head while retaining the shoulder anchors.
 - [ ] CINE-02 Build and review the dedicated facial model, expressions and dialogue animation.
