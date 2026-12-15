@@ -59,6 +59,7 @@ def test_native_studio_cast(tmp_path, filename):
 
 
 @pytest.mark.parametrize("filename,option", [
+    ("city_exterior_neon_market_alley.png", ""),
     ("cybercity_inner_08_police_records.png", ""),
     ("wasteland_city_01_ruined_downtown.png", "--skip"),
     ("cybercity_inner_08_police_records.png", "--expect-bypass"),

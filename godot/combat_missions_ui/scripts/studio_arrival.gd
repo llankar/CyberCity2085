@@ -41,8 +41,6 @@ func begin(scene: Node) -> bool:
 			break
 	if not actor:
 		return false
-	if scene._map_data().get("environment","") == "wasteland":
-		side = -1.0
 	var available: Array[Vector2i] = field.reachable_cells(cell,3)
 	var distance := 0
 	var direction := Vector2i.ZERO
@@ -59,6 +57,9 @@ func begin(scene: Node) -> bool:
 	player = actor.get_meta("animation_player")
 	original = actor.transform
 	forward = -Vector3(direction.x,0,direction.y)
+	# The native grid is centred at the origin. Put the lens on the
+	# outside of the route so the background extends into the level.
+	side = -1.0 if Vector3.UP.cross(forward).dot(actor.position) < 0 else 1.0
 	# Keep space in front of the performer at a dead-end spawn.
 	end = actor.position-forward*minf(.72,distance*.3)
 	start = actor.position-forward*distance
@@ -114,13 +115,17 @@ func begin(scene: Node) -> bool:
 	fill.light_cull_mask = field.ACTOR_LIGHT_LAYER
 	camera.add_child(fill)
 	fill.position = Vector3(.65,.62,-.48)
-	var lateral := Vector3.UP.cross(forward)*side
-	for entry in field._occluders:
-		for box: AABB in entry.bounds:
-			var focus := end+Vector3.UP*1.25
-			if box.intersects_segment(focus+forward*2.7+lateral*1.5+Vector3.UP, start+Vector3.UP) != null:
-				conceal(entry.group)
-				break
+	# Sweep the framing once so scenery stays stable during the dolly.
+	for i in range(9):
+		frame_shot(i * .5)
+		for entry in field._occluders:
+			if not entry.group.visible:
+				continue
+			for box: AABB in entry.bounds:
+				var bounds := box.grow(.19)
+				if bounds.intersects_segment(camera.position, actor.position+Vector3.UP*.48) != null or bounds.intersects_segment(camera.position, actor.position+Vector3.UP*1.72) != null:
+					conceal(entry.group)
+					break
 	player.play("Walk")
 	player.pause()
 	driver.set_arrival(true)
@@ -132,21 +137,24 @@ func conceal(item: Node3D) -> void:
 		hidden.append(item)
 		item.hide()
 
-func pose(time: float) -> void:
+func frame_shot(time: float) -> void:
 	var t := clampf(time/3.3,0,1)
 	var progress := t*(1.0+t-t*t)
 	actor.position = start.lerp(end,progress)
 	actor.rotation.y = atan2(forward.x,forward.z)
+	var push := smoothstep(.3,4.0,time)
+	var lateral := Vector3.UP.cross(forward)*side
+	var focus := actor.position+Vector3.UP*lerpf(1.02,1.33,push)
+	camera.position = focus+forward*lerpf(1.98,1.06,push)+lateral*lerpf(1.68,1.22,push)+Vector3.UP*lerpf(1.35,.58,push)
+	camera.fov = lerpf(36,38,push)
+	camera.look_at(focus)
+
+func pose(time: float) -> void:
+	frame_shot(time)
 	var cycle := float(actor.get_meta("walk_cycle_distance",1.0))
 	var phase := fposmod(actor.position.distance_to(start)/cycle+.25,1.0)
 	player.seek(player.current_animation_length*phase,true)
 	driver.sync_pose()
-	var push := smoothstep(.3,4.0,time)
-	var lateral := Vector3.UP.cross(forward)*side
-	var focus := actor.position+Vector3.UP*lerpf(1.02,1.33,push)
-	camera.position = focus+forward*lerpf(1.78,.92,push)+lateral*lerpf(1.42,1.31,push)+Vector3.UP*lerpf(1.35,.58,push)
-	camera.fov = lerpf(43,38,push)
-	camera.look_at(focus)
 	fade.color = Color(0,0,0,maxf(1-smoothstep(0,.35,time),smoothstep(3.84,DURATION,time)))
 
 func _input(event: InputEvent) -> void:

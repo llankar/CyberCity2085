@@ -43,6 +43,12 @@ func run() -> void:
 	var record := args.find("--record")
 	var skip := "--skip" in args
 	while is_instance_valid(intro) and not intro.finished:
+		var lateral := Vector3.UP.cross(intro.forward)
+		var offset: Vector3 = intro.camera.position - actor.position
+		if lateral.dot(offset) * lateral.dot(actor.position) < -.001:
+			push_error("Camera points across the route towards the outer map edge")
+			quit(1)
+			return
 		max_distance = maxf(max_distance,actor.position.distance_to(start))
 		if record >= 0:
 			await RenderingServer.frame_post_draw

@@ -261,3 +261,23 @@ sleeve overlap still need refinement against agent_male_14.png.
 The separate three-frame Neon Market Alley GPU trial revealed a black
 map edge behind the actor. The technical matrix predates this model.
 Godot reported a gamepad calibration warning during GPU capture.
+
+### Inward arrival camera and moving cutaway
+
+The initial Neon Market Alley shot showed the outside of the level.
+The camera now tracks on the outer side of the route, looking inward.
+Nine samples check visibility at leg and head height before playback.
+Any intervening cutaway group stays hidden until the return to play.
+The native playback test checks the camera side throughout the shot.
+
+GPU review at 0.54, 2.1 and 3.7 seconds covered Neon Market Alley,
+Police Records and Ruined Downtown. In the first map the exact background
+colour (1,3,6) occupied 28.312%, 35.201% and 49.260% of the original
+PNG frames. The revised samples measured 0.069%, 0% and 0.102%.
+Compare saddle- and edge- PNG files in the longshot-closeup folder.
+The revised Police Records framing also clears the front desk.
+The final six-sample neon-review.png includes the restored UI.
+Gamepad initialization reported an SDL device error on GPU runs.
+The actor still holds the last step, small edge slivers remain and
+floor textures look soft in close-up. No final art approvals.
+Repeat the full matrix with this camera after the next model changes.

@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Cinq groupes publies et verifies jusqu'a 718afb682. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-INTRO IN_PROGRESS. Camera orientee vers le decor, trois cartes examinees, 0/122 validations finales. Film de Neon Market Alley avec retour tactique. 76 tests et 13 sous-tests passes sans echec ni saut. Suite : tenue de Longshot puis pose finale et autres cadrages.
+
 - CINE-MATERIALS IN_PROGRESS. Rook, veste et coiffure reprises. Deux films 1080p controles, 75 tests et 13 sous-tests passes, aucun echec ni saut. 0/5 validations artistiques. Suite : bord noir de Neon Market Alley, peau et raccords.
 
 - CINE-TACTICAL et CINE-INTRO IN_PROGRESS. 122/122 cartes natives (92 GLB) avec les cinq agents, introduction de Rook et retour en 101 images sans rendu. 74 tests et 13 sous-tests passes, aucun echec ni saut. 0/122 validations artistiques. Suite : cadrages GPU et autres equipes. Voir [resultats](cinematic_arrival_checks.csv).
