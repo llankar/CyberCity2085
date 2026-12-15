@@ -13,7 +13,7 @@ output = Path.cwd() / "godot/combat_missions_ui/cinematics"
 bpy.ops.wm.read_factory_settings(use_empty=True)
 entry = Path(sys.argv[sys.argv.index("--python")+1])
 actor = entry.stem.split("_")[0].title()
-random.seed({"Longshot":49, "Rook":14}[actor])
+random.seed({"Longshot":49, "Rook":14, "Oracle":16, "Null":6}[actor])
 
 
 def position(x, y, z):
@@ -72,6 +72,13 @@ def sculpt(x, y, z):
     if actor == "Rook":
         x *= 1 - .073*jaw + .044*bell((y-7.03)/.17)
         z += .052*bell((y-6.28)/.16)*smooth(.9,1.3,z)
+    elif actor == "Oracle":
+        x *= 1 + .046*jaw + .025*shoulder
+        z += .047*bell((y-6.30)/.17)*smooth(.9,1.3,z)
+    elif actor == "Null":
+        x *= 1 - .16*jaw - .095*shoulder - .071*bell((y-6.12)/.37)
+        z -= .065*bell((y-7.44)/.13)*smooth(.9,1.3,z)
+        z -= .043*bell((y-6.94)/.13)*smooth(1.47,1.62,z)
     return (x, y - .29 * smooth(5.42, 6.15, y), z)
 
 
@@ -180,6 +187,12 @@ for i, v in enumerate(body.data.vertices):
     if actor == "Rook":
         u = .512 + x * .49
         t = np.interp(y,[6.06,6.28,6.604,6.89,7.284,7.78,8.49],[0,.077,.242,.371,.60,.857,1])
+    elif actor == "Oracle":
+        u = .5 + x*.505
+        t = np.interp(y,[6.06,6.28,6.604,6.89,7.284,7.78,8.49],[0,.087,.273,.412,.638,.916,1])
+    elif actor == "Null":
+        u = .514 + x*.522
+        t = np.interp(y,[6.06,6.28,6.604,6.89,7.284,7.78,8.49],[0,.06,.22,.355,.596,.91,1])
     coords.append((u,t))
     if z < 1.24 or y < 6.13:
         continue
@@ -226,8 +239,8 @@ for sign, side in ((-1,"R"),(1,"L")):
         sphere(label+side,(sign*.31,6.994,depth),(width,width,thick),mat,"Eye"+side)
 
 # A recessed curve occludes the far side of the open mouth.
-mouth_span = .223 if actor=="Rook" else .28
-grid("Mouth", [[(x, y+.21*x*x, 1.475-(1.64 if actor=="Rook" else .78)*x*x)
+mouth_span = .223 if actor!="Longshot" else .28
+grid("Mouth", [[(x, y+.21*x*x, 1.475-(1.64 if actor!="Longshot" else .78)*x*x)
                 for x in np.linspace(-mouth_span,mouth_span,42)] for y in [6.221,6.372]],
      material("Oral shadow",(.028,.005,.009)), "Head")
 # Separate, rounded upper teeth recede into shadow towards the commissures.

@@ -1,4 +1,5 @@
 ﻿extends "res://scripts/studio_stage.gd"
+const Surfaces = preload("res://scripts/studio_materials.gd")
 var skeleton: Skeleton3D
 var face: MeshInstance3D
 var skin := ShaderMaterial.new()
@@ -23,6 +24,8 @@ func setup_human(filename: String, lip_center := Vector2(.5,.706), span := .295,
 			if model.name.begins_with("Globe") or model.name.begins_with("Iris") or model.name.begins_with("Pupil"):
 				var ocular := ShaderMaterial.new()
 				ocular.shader = preload("res://shaders/studio_eye.gdshader")
+				if filename in ["oracle_studio.glb","null_studio.glb"]:
+					ocular.set_shader_parameter("pigment",Vector3(.21,.125,.061))
 				ocular.set_shader_parameter("iris", model.name.begins_with("Iris"))
 				ocular.set_shader_parameter("pupil", model.name.begins_with("Pupil"))
 				model.material_override = ocular
@@ -30,8 +33,13 @@ func setup_human(filename: String, lip_center := Vector2(.5,.706), span := .295,
 				var fabric := ShaderMaterial.new()
 				fabric.shader = preload("res://shaders/studio_fabric.gdshader")
 				fabric.set_shader_parameter("dye", source.albedo_color)
-				fabric.set_shader_parameter("knit", model.name.begins_with("Neck") or model.name.begins_with("Undersuit"))
-				fabric.set_shader_parameter("hair", model.name.begins_with("Lock") or model.name.begins_with("Undercut"))
+				var hair := model.name.begins_with("Lock") or model.name.begins_with("Undercut")
+				fabric.set_shader_parameter("hair", hair)
+				if not hair:
+					var kind := Surfaces.garment(model.name, filename)
+					fabric.set_shader_parameter("surface_data", Surfaces.texture_for(kind))
+					fabric.set_shader_parameter("plate", kind == "alloy")
+					fabric.set_shader_parameter("density", 3.7 if kind == "knit" else (5.6 if kind == "twill" else 3.5))
 				model.material_override = fabric
 		if "--clay" in OS.get_cmdline_user_args():
 			var clay := StandardMaterial3D.new()
@@ -62,3 +70,10 @@ func articulate(t: float, beats: Array[Vector3]) -> void:
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Round"), rounded)
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Speak"), speech)
 	skin.set_shader_parameter("opening", speech)
+
+func expression(t: float, beats: Array[float], squint: float, concern: float) -> void:
+	var blink := squint
+	for beat in beats:
+		blink = maxf(blink,1.0-smoothstep(.016,.095 if t < beat else .151,absf(t-beat)))
+	face.set_blend_shape_value(face.find_blend_shape_by_name("Blink"),blink)
+	face.set_blend_shape_value(face.find_blend_shape_by_name("Concern"),concern)

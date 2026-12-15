@@ -48,6 +48,7 @@ foreach ($folder in 'scenes','cinematics','scripts','shaders') {
     New-Item -ItemType Directory -Force "$dest/$folder" | Out-Null
     Copy-Item "godot/combat_missions_ui/$folder/*studio*.*" "$dest/$folder/"
 }
+Copy-Item -Recurse godot/combat_missions_ui/cinematics/materials "$dest/cinematics/"
 @'
 config_version=5
 [display]

@@ -34,7 +34,7 @@ func setup_stage(tint := Color.WHITE) -> void:
 		lights.shader = preload("res://shaders/studio_city.gdshader")
 		lights.set_shader_parameter("tint", tint)
 		city.material_override = lights
-		city.position = Vector3(-0.2 if tint == Color.WHITE else .22, 1.46, -1.05)
+		city.position = Vector3(.22 if tint.g > tint.b and tint.g > tint.r else -.2, 1.46, -1.05)
 		add_child(city)
 	light(Vector3(0.72,2.08,1.15),Color("#ffe0c4"),1.53)
 	light(Vector3(-1,1.7,1.0),Color("#abcff8"),0.52)

@@ -40,6 +40,7 @@ def test_wraith_shot(mode, marker):
     log = result.stdout + result.stderr
     assert result.returncode == 0 and marker in log, log
     assert "SCRIPT ERROR" not in log and "SHADER ERROR" not in log, log
+    assert "Missing surface data" not in log, log
 
 
 def test_intro_inventory_keeps_shared_and_unresolved_maps():
@@ -53,16 +54,38 @@ def test_intro_inventory_keeps_shared_and_unresolved_maps():
 
 
 @pytest.mark.parametrize("mode", [[], ["--clay"]])
-def test_rook_shot(mode):
+@pytest.mark.parametrize("agent", ["Rook", "Oracle", "Null"])
+def test_human_shot(mode, agent):
     engine = find_godot_executable()
     if not engine:
         pytest.skip("Godot is required")
     result = subprocess.run(
         [engine, "--headless", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
-         "--fixed-fps", "24", "--quit-after", "168", "res://scenes/rook_studio.tscn",
+         "--fixed-fps", "24", "--quit-after", "168", f"res://scenes/{agent.lower()}_studio.tscn",
          "--", *mode],
         capture_output=True, text=True, timeout=30,
     )
     log = result.stdout + result.stderr
-    assert result.returncode == 0 and "STUDIO_READY RookBody 15" in log, log
+    assert result.returncode == 0 and f"STUDIO_READY {agent}Body 15" in log, log
     assert "SCRIPT ERROR" not in log and "SHADER ERROR" not in log, log
+    assert "Missing surface data" not in log, log
+
+
+@pytest.mark.parametrize("agent", ["longshot", "rook", "oracle", "null"])
+def test_studio_glb_embeds_its_own_portrait(agent):
+    folder = GODOT_COMBAT_PROJECT_DIR / "cinematics"
+    texture = (folder / f"{agent}_face.png").read_bytes()
+    model = (folder / f"{agent}_studio.glb").read_bytes()
+    assert texture.startswith(b"\x89PNG")
+    assert texture in model
+
+
+@pytest.mark.parametrize("kind", ["twill", "hide", "knit", "alloy"])
+def test_surface_data_contains_four_nonconstant_channels(kind):
+    from PIL import Image
+
+    path = GODOT_COMBAT_PROJECT_DIR / "cinematics/materials" / f"studio_{kind}.png"
+    with Image.open(path) as bitmap:
+        assert bitmap.mode == "RGBA"
+        assert bitmap.size == (1024, 1024)
+        assert all(high - low > 20 for low, high in bitmap.getextrema())

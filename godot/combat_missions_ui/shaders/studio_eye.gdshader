@@ -1,4 +1,5 @@
 shader_type spatial;
+uniform vec3 pigment = vec3(.21,.24,.23);
 uniform bool iris;
 uniform bool pupil;
 void fragment() {
@@ -8,7 +9,7 @@ void fragment() {
 	if (iris) {
 		float radial = length(n.xy);
 		float fibers = sin(atan(n.y,n.x)*37.0) * 0.014;
-		color = mix(vec3(0.21,0.24,0.23)+fibers,vec3(0.048,0.03,0.02),smoothstep(0.20,0.53,radial)) * shading;
+		color = mix(pigment+fibers,vec3(0.048,0.03,0.02),smoothstep(0.20,0.53,radial)) * shading;
 	}
 	if (pupil) { color = vec3(0.009,0.005,0.005); }
 	ALBEDO = color * 0.65;

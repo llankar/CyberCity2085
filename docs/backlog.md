@@ -1583,5 +1583,8 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] CINE-CAST-ROOK Render the first Rook study with an individual face, outfit and dialogue.
 - [ ] CINE-TACTICAL Use the detailed agent models in all tactical battles and verify the animation sets.
 - [ ] CINE-INTRO Follow tactical integration with a map-specific arrival, weapon already drawn, for every entry in [the inventory](cinematic_maps.csv).
-- [ ] CINE-CAST-02 Produce individual shots for Rook, Oracle and Null. Review all five against their portraits. See [cast](cinematic_cast.md).
+- [x] CINE-CAST-03 Render Oracle and Null and compare both studies with Arcade.
+- [x] CINE-MATERIALS-01 Apply knit, twill, hide and alloy texture maps to the five recorded close-ups.
+- [ ] CINE-MATERIALS-02 Review garment seams in motion and retain the materials in the tactical cast.
+- [ ] CINE-CAST-02 Finish and approve the five shots against their portraits. See [cast](cinematic_cast.md).
 - [ ] CINE-02 Build and review the dedicated facial model, expressions and dialogue animation.

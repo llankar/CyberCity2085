@@ -1,5 +1,6 @@
 ﻿extends "res://scripts/studio_stage.gd"
 
+const Surfaces = preload("res://scripts/studio_materials.gd")
 var helmet: Node3D
 var jaw: Node3D
 var lenses: Array[StandardMaterial3D] = []
@@ -31,6 +32,7 @@ func _ready() -> void:
 			var shell := ShaderMaterial.new()
 			shell.shader = preload("res://shaders/studio_alloy.gdshader")
 			shell.set_shader_parameter("paint", mat.albedo_color)
+			shell.set_shader_parameter("surface_data", Surfaces.texture_for("alloy"))
 			model.material_override = shell
 	glow.position = Vector3(0,0,.139)
 	glow.light_color = Color("#ff148a")

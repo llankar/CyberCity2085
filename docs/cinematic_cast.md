@@ -11,8 +11,8 @@ assets/ui/portraits. The reference quality is expressive RPG dialogue.
 | Longshot | agent_male_49.png | IN_PROGRESS | See [portrait review](longshot_closeup.md). Hair, gaze and vowel shapes remain open. |
 | Wraith-7 | robot_66.png | IN_PROGRESS | Segmented helmet, alternating violet and steel, hot pink optics, amber reactor. Check optical bloom, wear and the chest silhouette against the reference. |
 | Rook | agent_male_14.png | IN_PROGRESS | Red swept hair, close shave, cheek and neck markings, green jacket. |
-| Oracle | agent_male_16.png | TODO | Dark cropped hair, beard, facial scar and high olive collar with yellow accents. |
-| Null | agent_female_06.png | TODO | Asymmetric silver hair, gold hoops, cheek markings and black jacket with yellow webbing. |
+| Oracle | agent_male_16.png | IN_PROGRESS | Dark cropped hair, beard, facial scar and high olive collar with yellow accents. |
+| Null | agent_female_06.png | IN_PROGRESS | Asymmetric silver hair, gold hoops, cheek markings and black jacket with yellow webbing. |
 
 ## Reproduce
 
@@ -39,6 +39,32 @@ against the reactor. Static checks do not establish artistic approval.
 ## Rook
 
 The derived face texture uses the Arcade portrait as a frontal projection reference. The armature, skin masks and facial controls live in studio_human.py. Use the same Blender command as Longshot with rook_studio.py and the directory containing base.obj. The output is Rook.blend. Render rook_studio.tscn and check the cheek marking, chest opening and chain during the turn. The hair bundles and jacket fit remain under review.
+
+## Oracle and Null
+
+Use the Longshot rebuild procedure with oracle_studio.py or null_studio.py.
+Each generator needs studio_human.py and studio_outerwear.py on disk beside it.
+Oracle.blend and Null.blend are written alongside base.obj. The matching
+Godot scenes are oracle_studio.tscn and null_studio.tscn. The two portrait
+textures were derived from the corresponding Arcade references in neutral
+light. Their eye lines, mouth positions and jaw shapes are fitted separately.
+
+## Clothing and armour
+
+Run `python experiments/2d_to_3d/studio_materials.py` from the repository root
+with NumPy, SciPy and Pillow to rebuild the four 1024 square material maps.
+The PNG channels store brightness, roughness, height and wear in linear space.
+The alpha channel drives scuffs. It never controls transparency. The Godot
+loader reads the PNG data directly and generates mipmaps. Include the whole
+cinematics/materials directory in isolated captures and runtime packaging.
+
+The knit, twill and hide are sampled on the original garment UVs. Oracle's
+olive oilskin uses twill, while the other human jackets use hide. Null and
+Longshot also have painted alloy panels. Wraith uses a three-axis projection
+in each rigid part's local coordinates. The shared shader derives surface
+relief from the height channel. These finishes are applied at Godot runtime.
+Blender files retain editable geometry, base colours and portrait textures.
+Inspect the shoulder seams and surface highlights in movement for each model.
 
 ## Active goal extension requested on 2026-12-15
 
