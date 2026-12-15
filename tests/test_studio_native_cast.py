@@ -73,8 +73,9 @@ def test_native_studio_cast(tmp_path, filename):
     ("wasteland_city_01_ruined_downtown.png", "--skip", None),
     ("cybercity_inner_08_police_records.png", "--expect-bypass", None),
     *(("city_exterior_neon_market_alley.png", "", name)
-      for name in ("Longshot", "Null", "Oracle", "Wraith-7")),
+      for name in ("Longshot", "Rook", "Null", "Oracle", "Wraith-7")),
     ("wasteland_city_01_ruined_downtown.png", "--skip", "Null"),
+    ("city_exterior_neon_market_alley.png", "--skip-glance", "Rook"),
 ])
 def test_arrival_returns_to_same_mission(tmp_path, filename, option, solo):
     engine = find_godot_executable()

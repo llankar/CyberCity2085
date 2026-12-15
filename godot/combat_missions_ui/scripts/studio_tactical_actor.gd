@@ -12,6 +12,7 @@ const PROFILES := {
 var player: AnimationPlayer
 const BODY_SCALE := 1.09
 var studio_model: Node3D
+var face: MeshInstance3D
 var source: Skeleton3D
 var target: Skeleton3D
 var joints := {}
@@ -56,11 +57,12 @@ func bind(actor: Node3D, identity: String) -> bool:
 	if not model:
 		return false
 	var skeletons := model.find_children("*","Skeleton3D",true,false)
-	if skeletons.size() != 1 or not Human.dress(model,filename,ShaderMaterial.new(),profile[1],profile[2]):
+	face = Human.dress(model,filename,ShaderMaterial.new(),profile[1],profile[2])
+	if skeletons.size() != 1 or not face:
 		model.free()
 		return false
 	target = skeletons[0]
-	for label: String in labels:
+	for label: String in labels + ["EyeL","EyeR"]:
 		if not label.begins_with("Hand") and target.find_bone(label) < 0:
 			model.free()
 			return false

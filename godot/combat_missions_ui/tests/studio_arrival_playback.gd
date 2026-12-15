@@ -62,9 +62,17 @@ func run() -> void:
 	var grounded := false
 	var planted_heading := Vector3.ZERO
 	var turn_angle := 0.0
+	var expression = intro.expression
+	var blinked := false
+	var glanced := false
+	if (expression == null) != (name_tag == "wraith-7"):
+		push_error("Wrong arrival expression for "+name_tag)
+		quit(1)
+		return
 	var frame := 0
 	var record := args.find("--record")
-	var skip := "--skip" in args
+	var skip_frame := 72 if "--skip-glance" in args else 10
+	var skip := "--skip" in args or "--skip-glance" in args
 	while is_instance_valid(intro) and not intro.finished:
 		var lateral := Vector3.UP.cross(intro.forward)
 		var offset: Vector3 = intro.camera.position - actor.position
@@ -73,6 +81,16 @@ func run() -> void:
 			quit(1)
 			return
 		max_distance = maxf(max_distance,actor.position.distance_to(start))
+		if expression:
+			if expression.face.get_blend_shape_value(expression.blink) > .95:
+				blinked = true
+			if intro.elapsed > 2.88 and intro.elapsed < 2.94:
+				glanced = true
+				for eye: int in expression.eyes:
+					if expression.rig.get_bone_pose_rotation(eye).angle_to(expression.eyes[eye]) < .12:
+						push_error("Missing eye movement before the turn")
+						quit(1)
+						return
 		if "--check-border" in args:
 			var lens: Camera3D = intro.camera
 			for corner in [Vector2.ZERO,Vector2(1920,0),Vector2(0,1080),Vector2(1920,1080)]:
@@ -108,7 +126,7 @@ func run() -> void:
 			if root.get_texture().get_image().save_png(args[record+1]+("%03d.png"%frame)) != OK:
 				quit(1)
 				return
-		if skip and frame == 10:
+		if skip and frame == skip_frame:
 			var event := InputEventKey.new()
 			event.keycode = KEY_ESCAPE
 			event.pressed = true
@@ -116,6 +134,24 @@ func run() -> void:
 		frame += 1
 		await process_frame
 	await process_frame
+	if expression:
+		if (not skip or skip_frame == 72) and not (blinked and glanced):
+			push_error("Incomplete expression")
+			quit(1)
+			return
+		for eye: int in expression.eyes:
+			if not expression.rig.get_bone_pose_rotation(eye).is_equal_approx(expression.eyes[eye]):
+				push_error("Gaze leaked into the tactical pose")
+				quit(1)
+				return
+		if not is_equal_approx(expression.face.get_blend_shape_value(expression.blink),expression.initial_blink) or not is_equal_approx(expression.face.get_blend_shape_value(expression.concern),expression.initial_concern):
+			push_error("Expression leaked into combat")
+			quit(1)
+			return
+		if expression.skin and expression.skin.get_shader_parameter("lid_closure") != expression.initial_lid:
+			push_error("Lid shader state leaked into combat")
+			quit(1)
+			return
 	if name_tag != "rook" and is_instance_valid(prop):
 		push_error("Cinematic prop leaked into combat")
 		quit(1)
@@ -142,7 +178,7 @@ func run() -> void:
 		push_error("Missing or excessive settling turn "+str(turn_angle))
 		quit(1)
 		return
-	if (skip and frame > 13) or (not skip and (frame < 96 or not grounded)) or max_distance < .01:
+	if (skip and abs(frame-skip_frame) > 3) or (not skip and (frame < 96 or not grounded)) or max_distance < .01:
 		push_error("Unexpected playback "+str(frame))
 		quit(1)
 		return

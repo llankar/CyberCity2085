@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Neuf groupes publies et verifies jusqu'a 2cf6c612a. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-INTRO IN_PROGRESS. Clignement, sourcils et regard des 4 humains avant le mouvement de tete. 115 tests et 13 sous-tests passes puis 5 controles cibles dont interruption du regard. Data Vault en 1080p.
+
 - CINE-INTRO IN_PROGRESS. Les cinq agents tournent la tete en fin de marche. Rotation mecanique distincte de Wraith-7. 114 tests et 13 sous-tests passes. Deux entrees de 101 images revues par sondage.
 
 - CINE-ROOK-STUDIO IN_PROGRESS. Rook v9. Meches implantees sur le crane, ombrage des racines precalcule, films 1080p verifies par sondage. 50 tests passes, 20 hors selection.

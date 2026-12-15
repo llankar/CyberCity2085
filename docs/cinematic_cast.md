@@ -420,3 +420,7 @@ The fringe grows directly from the scalp in 19 families of curls. Blender sample
 ### Follow-through at arrival
 
 A human head and neck ease toward the camera side as the feet stop. The helmet pivots later, with a shorter mechanical correction. The playback test now measures head motion between double support and the fade. Under E:/CyberCity2085-3d-runtime/previews/longshot-closeup, rook-v9-arrival.mp4 and wraith-scan.mp4 cover Data Vault and Control Center. Frames 70, 81 and 92 show the turn in the corresponding scan images. The robot prop remains close to the left edge, the ground is blurry and the human temple shows a change in skin detail. SDL reported a controller setup error. Neither shot is approved as final.
+
+### Gaze and expression during approach
+
+The four human leads blink at 2.64 seconds, shift both eyes from 2.74 to 2.88 seconds and turn their heads after 2.94 seconds. The expression helper restores both eye bones, eyelids, brow and shader override, including an initially unset parameter. The playback probe checks normal completion, early Escape and Rook interrupted at frame 72. Wraith uses the helmet pivot alone. The 720p movie writer preview was superseded by E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-glance-hd.mp4 recorded via the 1080p viewport. See rook-eyes.png for frames 60, 62, 63, 65, 69 and 78. The temple still looks too flat compared with the textured face. The 122-map gallery predates these changes.

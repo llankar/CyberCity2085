@@ -159,7 +159,8 @@
         "tests/test_longshot_studio.py",
         "tests/test_studio_captures.py",
         "tools/capture_studio_arrivals.py",
-        "godot/combat_missions_ui/tests/studio_camera_routes.gd"
+        "godot/combat_missions_ui/tests/studio_camera_routes.gd",
+        "godot/combat_missions_ui/scripts/studio_arrival_expression.gd"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -174,7 +175,8 @@
         "python -m pytest -q tests/test_studio_native_cast.py -k city_district --tb=short (3 passed, 19 deselected after restoring the outer row framing, initial iteration 1 failure).",
         "python -m tools.capture_studio_arrivals E:/CyberCity2085-3d-runtime/previews/arrival-matrix-02 E:/CyberCity2085-3d-runtime/previews/arrival-gpu-03 --workers 3 (122 rendered, three frames each). python -m pytest -q tests/test_studio_captures.py (5 passed). Single-map repeat on Riot Square with temporary output.",
         "Studio and bridge suite 111 passed, 13 subtests passed. Capture tests 6 passed. Six native and GPU reruns passed. Godot studio_camera_routes 122 routes, zero errors.",
-        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py tests/test_studio_captures.py 114 passed, 13 subtests passed. Full Godot 1080p recordings of Data Vault and Control Center both returned to play in 101 frames."
+        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py tests/test_studio_captures.py 114 passed, 13 subtests passed. Full Godot 1080p recordings of Data Vault and Control Center both returned to play in 101 frames.",
+        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py tests/test_studio_captures.py 115 passed, 13 subtests passed. Added late skip and lid restoration checks. python -m pytest -q tests/test_studio_native_cast.py -k 'skip or Rook' 5 passed, 21 deselected. Data Vault 101 frames and gameplay return verified."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -189,7 +191,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/district-comparison.png, setD-* three camera samples per location. Original embedded floor inspected in riot-floor-review.png.",
         "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-03/index.html, captures.csv, 122 logs and 122 verified 1344x252 strips.",
         "E:/CyberCity2085-3d-runtime/previews/arrival-gallery/index.html and E:/CyberCity2085-3d-runtime/previews/longshot-closeup/corners-before-after.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-v9-arrival.mp4, rook-v9-arrival-scan.png, wraith-scan.mp4 and wraith-scan-scan.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-v9-arrival.mp4, rook-v9-arrival-scan.png, wraith-scan.mp4 and wraith-scan-scan.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-glance-hd.mp4 and rook-eyes.png"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -201,7 +204,8 @@
         "Check more maps visually with the restored facades. Review depth and character lighting.",
         "Tech Market and Emergency Medbay require new camera angles. Address dark entry on Street 02 and visible floor patches. No full motion signoffs.",
         "Refresh all 122 shots together after lighting changes. Inspect ground seams and accessory cropping, dynamic teams and packaged game.",
-        "Check eyes and restore facial pose. Wraith equipment cropping, team coverage, lighting and ground texture review remain."
+        "Check eyes and restore facial pose. Wraith equipment cropping, team coverage, lighting and ground texture review remain.",
+        "Run refreshed map captures after skin and accessory changes. Compare all four human faces in motion, review control center robot and packaged missions."
       ]
     },
     {
