@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Six groupes publies et verifies jusqu'a 54446199d. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-WRAITH-7-STUDIO IN_PROGRESS. 5 finitions partagees, verifier la fin de marche ensuite. Montage muet de 35 s et planche cast-five-v2. 85 tests et 13 sous-tests passes sans echec ni saut. 0/5 validations artistiques.
+
 - CINE-WRAITH-7-STUDIO IN_PROGRESS. Wraith-7, jeux de plaques sur les bras, plastron, conduits et axe cervical. Correction des intersections sur les joues. 43 tests passes. Revoir la lumiere et le mouvement.
 
 - CINE-MATERIALS IN_PROGRESS. Quatre humains, 10 clignements examines. 84 tests et 13 sous-tests passes, aucun echec ni saut. Comparatif Arcade et montage de 28 s. Suite : Wraith-7 puis transitions tactiques. 0/5 validations artistiques.

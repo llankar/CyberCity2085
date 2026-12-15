@@ -33,6 +33,7 @@ func run() -> void:
 		var center: Vector2 = field.actor_body_canvas_rect(token).get_center()
 		var picked = field.pick_native_combatant(center)
 		var textured := 0
+		var finishes := {}
 		if not actor.visible or token.model_body_visible or picked != token or actor.get_meta("studio_identity","") != token.unit_data.name.to_lower():
 			push_error("Bad selection or identity "+key)
 			quit(1)
@@ -43,7 +44,18 @@ func run() -> void:
 				if mat.render_priority != field.NATIVE_FOG_PRIORITY+1 or not mesh.layers & field.ACTOR_LIGHT_LAYER:
 					quit(1)
 					return
+				if actor.get_meta("studio_identity") == "wraith-7":
+					var source := mesh.mesh.surface_get_material(0) as StandardMaterial3D
+					if mat.shader.code.count("#define TACTICAL") != 1 or not is_equal_approx(mat.get_shader_parameter("metallic"),source.metallic) or not is_equal_approx(mat.get_shader_parameter("roughness"),source.roughness):
+						push_error("Incorrect tactical alloy "+mesh.name)
+						quit(1)
+						return
+					finishes[mat] = true
 				textured += 1
+		if actor.get_meta("studio_identity") == "wraith-7" and finishes.size() != 5:
+			push_error("Expected five shared armour finishes")
+			quit(1)
+			return
 		if not textured:
 			quit(1)
 			return

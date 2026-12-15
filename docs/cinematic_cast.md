@@ -354,3 +354,7 @@ outside this check. There are no final artistic approvals.
 ### Wraith-7 articulated armour
 
 The shoulder guards belong to ArmL and ArmR, leaving the collar cable bundles on the chassis. The neck inner column bridges the ring stack. The first GPU frame exposed the visor backing through both cheeks. Recessing it removed the two triangular patches at 5.5 s. The Walk still in wraith2-Walk.png records the shoulder pass before the final visor and cable adjustment. Mechanical proportions and finish remain in review.
+
+### Five-agent comparison, second pass
+
+Wraith uses five shared finishes per instance. The tactical test checks one shader substitution and the metallic and roughness values from Blender for each panel. Two native missions passed. The studio adds amber spill around the core and pink light at the visor. The three paired frames in wraith-dialogue-v2-review.png show the chin, cables and pauldrons during the turn. The optics still appear flatter than robot_66. The silent 35-second cast-five-v2.mp4 reel contains Null, Oracle, Longshot, Wraith-7 and Rook. The matching PNG compares each actor at 1.65 s with Arcade and untextured geometry. Human hair still reads as sculpted sections. No final art approvals.

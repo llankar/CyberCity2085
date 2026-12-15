@@ -19,12 +19,20 @@ func _ready() -> void:
 	glow.omni_range = .123
 	helmet.add_child(glow)
 	setup_stage()
+	if core:
+		var bounce := OmniLight3D.new()
+		bounce.position = Vector3(0,-.25,.211)
+		bounce.light_color = Color("#ff8416")
+		bounce.omni_range = .225
+		bounce.light_energy = .42
+		helmet.get_parent().add_child(bounce)
 	caption.add_theme_constant_override("outline_size", 9)
 	caption.add_theme_color_override("font_outline_color", Color("#090512"))
 	print("WRAITH_READY ",lenses.size()," ",core != null)
 
 static func coat(actor: Node3D, optics: Array[StandardMaterial3D]) -> StandardMaterial3D:
 	var reactor: StandardMaterial3D
+	var finishes := {}
 	for model: MeshInstance3D in actor.find_children("*","MeshInstance3D",true,false):
 		var mat := model.mesh.surface_get_material(0) as StandardMaterial3D
 		if "--clay" in OS.get_cmdline_user_args():
@@ -41,9 +49,15 @@ static func coat(actor: Node3D, optics: Array[StandardMaterial3D]) -> StandardMa
 			reactor.emission_enabled = true
 			reactor.emission = Color("#ff7912")
 		else:
+			if finishes.has(mat):
+				model.material_override = finishes[mat]
+				continue
 			var shell := ShaderMaterial.new()
+			finishes[mat] = shell
 			shell.shader = preload("res://shaders/studio_alloy.gdshader")
 			shell.set_shader_parameter("paint", mat.albedo_color)
+			shell.set_shader_parameter("metallic", mat.metallic)
+			shell.set_shader_parameter("roughness", mat.roughness)
 			shell.set_shader_parameter("surface_data", Surfaces.texture_for("alloy"))
 			model.material_override = shell
 	return reactor
@@ -61,7 +75,7 @@ func pose(t: float) -> void:
 	var pulse := 1.0 - .88*(1.0-smoothstep(.018,.11,absf(t-1.42)))
 	for lens in lenses:
 		lens.emission_energy_multiplier = (3.6 + transmission)*pulse
-	glow.light_energy = 0.0 if lenses.is_empty() else (.24+.08*transmission)*pulse
+	glow.light_energy = 0.0 if lenses.is_empty() else (.56+.14*transmission)*pulse
 	if core:
 		core.emission_energy_multiplier = 1.45 + transmission + .28*sin(t*3)
 	camera.position = Vector3(.35,1.46,1.34).lerp(Vector3(.19,1.515,1.01),push)

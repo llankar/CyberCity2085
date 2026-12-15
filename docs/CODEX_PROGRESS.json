@@ -182,11 +182,14 @@
         "godot/combat_missions_ui/scripts/longshot_studio.gd",
         "godot/combat_missions_ui/scripts/wraith_studio.gd",
         "godot/combat_missions_ui/shaders/studio_alloy.gdshader",
-        "godot/combat_missions_ui/scenes/wraith_studio.tscn"
+        "godot/combat_missions_ui/scenes/wraith_studio.tscn",
+        "godot/combat_missions_ui/scripts/studio_battle_cast.gd",
+        "godot/combat_missions_ui/tests/studio_native_cast.gd"
       ],
       "tests": [
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 13 passed, 0 failed or skipped. Both Wraith films 168 decoded frames each at 1920x1080. Reviewed 0,31,74,89,118,167 and colour/clay at 2.4s.",
-        "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py (43 passed, zero failures or skips)."
+        "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py (43 passed, zero failures or skips).",
+        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (85 passed and 13 subtests, no failures or skips)."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend",
@@ -194,11 +197,13 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-dialogue-clay.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-arcade.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-dialogue-review.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith2-Walk.png (shoulder iteration), GPU closeup at 5.5s after visor correction, E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith2-Walk.png (shoulder iteration), GPU closeup at 5.5s after visor correction, E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-dialogue-v2{,-clay}.mp4 and -review.png, cast-five-v2.mp4 (840 frames), cast-five-v2.png"
       ],
       "remaining": [
         "Refine reactor and optics glow, armour details and review silhouette.",
-        "Check painted metal response and moving clay comparison."
+        "Check painted metal response and moving clay comparison.",
+        "Mechanical detail, transmission, human hair and speaking poses still require artistic refinement. Check entry deceleration."
       ]
     },
     {

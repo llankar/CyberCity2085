@@ -23,6 +23,7 @@ static func install(actor: Node3D, unit: Dictionary, layer: int, priority: int) 
 	var model: Node3D = driver.studio_model
 	var meshes := model.find_children("*","MeshInstance3D",true,false)
 	var bounds := AABB()
+	var configured := {}
 	for mesh: MeshInstance3D in meshes:
 		mesh.layers |= layer
 		var local := actor.global_transform.affine_inverse()*mesh.global_transform
@@ -30,6 +31,10 @@ static func install(actor: Node3D, unit: Dictionary, layer: int, priority: int) 
 		bounds = bounds.merge(box) if bounds.has_volume() else box
 		var material := mesh.get_active_material(0)
 		if material is ShaderMaterial:
+			# Several plates can share one finish. Never wrap a variant twice.
+			if configured.has(material):
+				continue
+			configured[material] = true
 			# Retain the uniform values from the cinematic material.
 			var shader: Shader = material.shader
 			if not tactical_shaders.has(shader):

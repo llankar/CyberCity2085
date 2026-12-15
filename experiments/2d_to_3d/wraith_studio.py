@@ -24,11 +24,11 @@ def finish(name, rgb, metal=.75, rough=.36):
     palette[name] = mat
 
 
-finish("Carbon", (.017,.012,.027), .45)
-finish("Titanium", (.24,.22,.33))
-finish("Violet", (.14,.038,.21))
-finish("Aubergine", (.048,.019,.081))
-finish("Brass", (.70,.22,.022))
+finish("Carbon", (.017,.012,.027), .22, .58)
+finish("Titanium", (.24,.22,.33), .79, .29)
+finish("Violet", (.14,.038,.21), .46, .28)
+finish("Aubergine", (.048,.019,.081), .50, .41)
+finish("Brass", (.70,.22,.022), .72, .32)
 finish("Lens", (.92,.012,.25), .05)
 finish("Reactor", (1,.45,.026), .05)
 
