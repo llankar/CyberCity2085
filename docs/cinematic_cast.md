@@ -281,3 +281,14 @@ Gamepad initialization reported an SDL device error on GPU runs.
 The actor still holds the last step, small edge slivers remain and
 floor textures look soft in close-up. No final art approvals.
 Repeat the full matrix with this camera after the next model changes.
+
+### Longshot sleeveless vest
+
+Compared agent_male_49 with the initial longshot-materials shot.
+The updated model has a mulberry jersey, continuous shoulder straps,
+six front plates, side bands, bound armholes and reworked deltoids.
+See longshot-vest-review.png at frames 7, 68 and 151 in colour and clay.
+The earlier jagged armhole is gone. The new cut is also visible in
+vest-final-Walk.png. A single tactical pose does not establish full
+motion coverage. The side view shows hair ends standing away from
+the back of the head. Skin, arm markings and harness contact remain open.

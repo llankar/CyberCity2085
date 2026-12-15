@@ -10,13 +10,14 @@ Append `-- --clay` to inspect the geometry without materials.
 python -m pytest -q tests/test_longshot_closeup.py tests/test_longshot_studio.py
 ```
 
-The studio shot keeps the tactical actor independent. A continuous MakeHuman
+The studio shot and the named tactical actor share longshot_studio.glb. A continuous MakeHuman
 body blends chest, neck and head weights. The embedded longshot_face.png
 comes from the Arcade portrait agent_male_49. Godot uses the second UV set
-to fade the portrait at the temples and shade the area beneath the collar.
+to fade the portrait at the temples. Skin shading continues to the arms.
 The garment meshes follow the same skeleton. Eye joints control gaze.
 Blink, Concern, Round and Speak are relative shape keys. Speech uses silent beats.
-The framing and clothing are designed for this bust shot only.
+The sleeveless vest, mulberry jersey and front plates follow agent_male_49.png.
+The full body also follows tactical movement through the native rig.
 
 ### Rebuild with Blender 4.5.9
 

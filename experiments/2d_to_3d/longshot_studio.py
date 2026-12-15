@@ -7,81 +7,151 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from studio_human import (apply, cloth, export_actor, grid, hair, leather, plum,
-                          shell, smooth, sphere, steel, teal, trim, tube)
+from studio_human import (apply, export_actor, grid, hair, leather,
+                          shell, smooth, sphere, steel, tube)
 
 
-shell("Undersuit", lambda x,y,z: -7.9 < y < 5.53 - .35*(1-smooth(.64,1.05,abs(x))) and abs(x)<4.4, cloth, .004)
-shell("Jacket", lambda x,y,z: 0.1 < y < 5.44 and abs(x)<4.2 and (abs(x)>.83 or z<0), leather, .010)
-# Form a padded sleeve head independent of the tactical body topology.
-for side in [-1, 1]:
-    rows = []
-    for t in np.linspace(-.46, math.pi/2-.001, 26):
-        w = .84*math.cos(t)
-        rows.append([(side*(1.85 + w*math.sin(a)), 5.12+.70*math.sin(t)-.27*w*math.sin(a),
-                      .20+.93*math.cos(t)*math.cos(a)) for a in np.arange(64)*math.tau/64])
-    pad = grid("Shoulder panels",rows,leather,"Chest",True)
-    apply(pad,"SOLIDIFY",thickness=.008)
-shell("Trousers", lambda x,y,z: y<.66, leather, .008)
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from studio_human import body, material, position
+from studio_tailoring import fabric_uv, torso
+
+knit = material("Mulberry jersey", (.105,.033,.122))
+binding = material("Purple binding", (.054,.016,.072))
+web = material("Carbon webbing", (.019,.014,.026))
+edge = material("Graphite edging", (.054,.047,.07))
+violet = material("Violet enamel", (.43,.021,.285))
+plate = material("Blued plate", (.076,.081,.11))
+tree = BVHTree.FromPolygons([v.co for v in body.data.vertices],
+                            [p.vertices[:] for p in body.data.polygons])
+
+
+def front(x, y, lift):
+    hit = tree.ray_cast(position(x,y,3), Vector((0,1,0)))[0]
+    if hit is None:
+        raise ValueError((x,y))
+    return (x,y,-10*hit.y+lift)
+
+
+def panel(name, rows, mat, thickness, bind=torso):
+    obj = grid(name, rows, mat, bind)
+    fabric_uv(obj,rows)
+    apply(obj,"SOLIDIFY",thickness=thickness,offset=0)
+    return obj
+
+
+# The jersey continues underneath both front panels. Its bound edge
+# follows the chest rather than bridging the hollow above the sternum.
+shell("Undersuit",lambda x,y,z: .06<y<3.99 and abs(x)<1.76,knit,.005)
+shell("Trousers",lambda x,y,z: y<.66, leather, .008)
+rows = []
+for t in np.linspace(0,1,32):
+    row = []
+    for x in np.linspace(-1.15,1.15,81):
+        y = 3.42+t*(.92+.45*x*x)
+        row.append(front(x,y,.078+.016*math.sin(11*y+3*x*x)*(1-t)))
+    rows.append(row)
+panel("Neck knit",rows,knit,.004)
+tube("Ribbing",rows[-1],.042,binding,torso)
+tube("Neck stitch",rows[-3],.009,knit,torso)
 
 
 for side in [-1,1]:
+    # Cut a shallow armhole between the two harness ends. The side
+    # panels tuck under the straps and meet at the back seam.
+    def wrap(u,t,lift=0):
+        a = .55+u*(math.pi-.55)
+        s,c = math.sin(a),math.cos(a)
+        y = .32+t*(4.42-.91*math.exp(-((a-1.54)/.54)**2))
+        keys = [.32,1,2,3.3,4,4.74]
+        width = np.interp(y,keys,[1.97,1.88,1.68,1.62,1.82,1.86])
+        front_z = np.interp(y,keys,[1.47,1.52,1.51,1.45,1.52,1.33])
+        back_z = np.interp(y,keys,[-1.11,-.98,-.49,-.41,-.57,-.72])
+        r = lift+.016*math.sin(13*y+3*s)*math.sin(math.pi*t)
+        x = (width+r)*s**.80
+        z = (front_z+back_z)*.5+((front_z-back_z)*.5+r)*math.copysign(abs(c)**.72,c)
+        return side*x,y,z
+
+    body_rows = [[wrap(u,t) for u in np.linspace(0,1,68)] for t in np.linspace(0,1,54)]
+    panel("Jacket",body_rows,leather,.007)
+    for h in (0,1):
+        tube("Armhole binding",[wrap(u,h,.032) for u in np.linspace(0,1,86)],.039,web,torso)
+    tube("Armhole stitch",[wrap(u,.978,.044) for u in np.linspace(0,1,86)],.009,edge,torso)
+    for h in (.18,.44,.69):
+        band = [[wrap(u,t,.072) for u in np.linspace(.075,.72,45)]
+                for t in np.linspace(h,h+.083,8)]
+        panel("Harness band",band,web,.006)
+        for t in (h+.008,h+.075):
+            tube("Side seam",[wrap(u,t,.107) for u in np.linspace(.075,.72,45)],.009,edge,torso)
+
     def lapel(t, f):
-        angle = .82 + t*2.32
-        return (side*(1.0+.27*f)*math.sin(angle), 4.72+1.36*f+.32*t-.31*f*math.exp(-t*16),
-                .15+(1.06+.19*f)*math.cos(angle)+(.62-.25*f)*math.exp(-t*7))
-    rows = [[lapel(t,f) for t in np.linspace(0,1,55)] for f in np.linspace(0,1,18)]
-    collar = grid("Raised lapel",rows,leather,"Chest")
-    apply(collar,"SOLIDIFY",thickness=.004)
-    tube("Edge",rows[-1],.017,trim)
-    tube("Inner piping",rows[-3],.012,plum)
-    tube("Front seam",[r[0] for r in rows],.025,trim)
-    strap = [[(side*(.70+.39*f+.27*t), 3.64+2.01*t, 1.77-.55*max(t,0)**2-.16*f)
-              for f in np.linspace(0,1,7)] for t in np.linspace(-.77,1,49)]
-    panel = grid("Harness",strap,leather,"Chest")
-    apply(panel,"SOLIDIFY",thickness=.007)
-    for i in [0,-1]:
-        tube("Welt",[r[i] for r in strap],.018,plum)
-    for y in (4.38,5.25):
-        sphere("Stud",(side*(.82+.13*(y-3.64)),y,1.80-.14*(y-3.64)**2),(.05,.05,.035),steel,"Chest")
+        angle = .76 + t*(math.pi-.76)
+        return (side*(1.09+.18*f)*math.sin(angle), 4.78+1.24*f+.38*t-.59*f*math.exp(-t*11),
+                .17+(1.11+.12*f)*math.cos(angle)+(.48-.27*f)*math.exp(-t*7))
+    rows = [[lapel(t,f) for t in np.linspace(0,1,60)] for f in np.linspace(0,1,24)]
+    panel("Raised lapel",rows,leather,.009)
+    tube("Edge",rows[-1],.034,edge)
+    tube("Inner piping",rows[-3],.011,web)
+    tube("Front seam",[r[0] for r in rows],.036,web)
+    for t in (.11,.139,.168):
+        tube("Lapel tab",[lapel(t,f) for f in np.linspace(.78,1,9)],.032,violet)
 
-    # Buckle and double rows of inset stitching, fitted to the strap.
-    def strap_point(t, f):
-        return (side*(.70+.39*f+.27*t),3.64+2.01*t,1.83-.55*max(t,0)**2-.16*f)
-    for t in (.49,.56,.67):
-        tube("Buckle",[strap_point(t,f) for f in np.linspace(.035,.965,9)],.026,steel)
-    for f in (.035,.965):
-        tube("Buckle",[strap_point(t,f) for t in np.linspace(.49,.67,9)],.024,steel)
-        tube("Stitch",[strap_point(t,f) for t in np.linspace(-.77,.49,32)],.007,trim)
+    # A continuous path across each shoulder from waist to back.
+    # Dimensions are measured on the sculpt, in decimetres.
+    def strap(t, f, lift=0):
+        a = min(math.pi,max(0,t))
+        rise = math.sin(a)
+        y = 4.99+.86*rise+min(0,t,math.pi-t)
+        x = .86+.18*smooth(3.55,5.25,y)+.26*rise
+        width = .77-.12*rise+.16*smooth(4.5,3.8,y)
+        h = f-.5
+        x += h*width
+        z = .17+(.99-.11*h)*math.cos(a)
+        if t < 0:
+            z += np.interp(y,[.3,1.5,2.7,3.6,4.0,4.45,5],[.32,.28,.27,.25,.24,.135,0])
+            z -= h*h*.09+h*.27
+        if t > math.pi:
+            z += np.interp(y,[.3,2,3.3,5],[-.13,.14,.21,0])
+        pad = .036*math.cos(5*h) + .014*math.sin(13*y+3*f)+lift
+        return (side*x,y+rise*pad,z+math.cos(a)*pad)
 
-# Sweater collar, fitted above the shoulders with a rolled upper edge.
-rows = []
-for t in np.linspace(0, 1, 25):
-    radius = .755 + .83*(1-t)**1.55 + .025*math.cos(10*t)
-    rows.append([(radius*math.sin(a), 4.87+.89*t-.084*math.cos(a),
-                  .14+(radius+.075)*math.cos(a)) for a in np.arange(96)*math.tau/96])
-knit = grid("Neck knit", rows, cloth, None, True)
-apply(knit,"SOLIDIFY",thickness=.003)
-tube("Roll",rows[-1]+[rows[-1][0]],.016,cloth,None)
-for sign in [-1, 1]:
-    # Curved shoulder yokes cover the armhole and terminate beneath the harness.
-    rows = []
-    for h in np.linspace(0,1,18):
-        rows.append([(sign*(1.14+.38*h+.94*t), 5.69-.58*h-.29*t*t,
-                      .86+.42*(1-t*t)+.22*h) for t in np.linspace(0,1,20)])
-    panel = grid("Yoke", rows, plum, "Chest")
-    apply(panel, "SOLIDIFY", thickness=.009)
-    for row in [rows[0],rows[-1]]:
-        tube("Shoulder welt", row, .015, trim)
-    for h in [0.35,0.54]:
-        tube("Chevron",[(sign*(1.14+.38*h+.94*t),5.69-.58*h-.29*t*t-.07*(1-abs(2*t-1)),1.14+.42*(1-t*t)+.22*h)
-                         for t in np.linspace(.24,.62,15)],.024,teal)
-for i in range(3):
-    y = 5.12-i*.46
-    panel = grid("Breastplate", [[(x,y-f*.425-.15*(1-abs(x)),1.59+i*.085-.17*x*x)
-                                 for x in np.linspace(-.9,.9,31)] for f in [0,1]], leather,"Chest")
-    apply(panel,"SOLIDIFY",thickness=.005)
-    tube("Panel edge",[(x,y-.15*(1-abs(x)),1.60+i*.085-.17*x*x) for x in np.linspace(-.9,.9,31)],.014,steel)
+    def cut(t0,t1,f0,f1,lift,n=48,m=15):
+        return [[strap(t,f,lift) for f in np.linspace(f0,f1,m)] for t in np.linspace(t0,t1,n)]
+
+    base = cut(-4.64,7.77,0,1,0,151,23)
+    panel("Yoke",base,leather,.011)
+    for f in (.036,.964):
+        tube("Welt",[strap(t,f,.059) for t in np.linspace(-4.64,7.77,158)],.023,web,torso)
+    webbing = cut(-.61,4.41,.19,.81,.099,84)
+    panel("Harness",webbing,web,.006)
+    for f in (.23,.77):
+        tube("Stitch",[strap(t,f,.132) for t in np.linspace(-.61,4.41,80)],.008,edge)
+    for t in (-.26,-.1,.12):
+        tube("Buckle",[strap(t,f,.158) for f in np.linspace(.15,.85,15)],.033,steel)
+    for f in (.15,.85):
+        tube("Buckle",[strap(t,f,.158) for t in np.linspace(-.26,.12,12)],.034,steel)
+    for t in (.58,1.02):
+        panel("Shoulder panels",cut(t,t+.232,.105,.895,.15,9),plate,.007)
+        tube("Tab",[strap(t+.13,f,.195) for f in np.linspace(.17,.43,9)],.023,violet)
+
+    for index,(top,bottom) in enumerate([(-.38,-1.19),(-1.39,-1.97),(-2.09,-2.61)]):
+        # Clipped corners, raised perimeter, fasteners and recessed centre.
+        def armour(u,v,lift):
+            bevel = max(0, abs(v-.5)-.33)
+            f = .5+(.82-1.6*bevel)*(u-.5)
+            t = top+(bottom-top)*v-.048*(1-abs(2*u-1))*v
+            x,y,_ = strap(t,f)
+            # Rigid face with a shallow rolled bevel over the padded backing.
+            top_z = (1.57,1.64,1.66)[index]
+            return x,y,top_z-.25*(f-.5)+.063*v+lift-.061*(abs(u-.5)*2)**5
+        rows = [[armour(u,v,0) for u in np.linspace(0,1,25)] for v in np.linspace(0,1,25)]
+        panel("Breastplate",rows,plate,.012)
+        for f in [0,1]:
+            tube("Panel edge",[armour(f,v,.056) for v in np.linspace(0,1,25)],.022,edge,torso)
+            tube("Panel edge",[armour(u,f,.056) for u in np.linspace(0,1,25)],.022,edge,torso)
+        for u in [.12,.88]:
+            for v in [.18,.82]:
+                sphere("Stud",armour(u,v,.072),(.031,.031,.018),steel,torso)
 
 # Hair cap and swept locks are attached to the same head joint.
 cap = shell("Undercut", lambda x,y,z: y>6.97+.80*smooth(.25,1.41,z), hair[0],.004)

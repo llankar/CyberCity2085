@@ -70,7 +70,26 @@ def sculpt(x, y, z):
     x *= 1 + 0.14 * shoulder + 0.105 * jaw + 0.07 * bell((y-5.95)/0.31)
     z += 0.055 * bell((y - 7.43) / 0.09) * smooth(1.0, 1.39, z)
     z -= 0.32 * bell((y - 4.45)/0.55) * smooth(0.75, 1.27, z)
-    if actor == "Rook":
+    if actor == "Longshot":
+        # Follow the upper arm in its diagonal rest pose. Preserve the
+        # elbow and blend the shoulder into the clavicle at the armhole.
+        side = 1 if x > 0 else -1
+        u = abs(x)
+        along = .57*(u-1.9)-.82*(y-5.25)
+        across = .82*(u-1.9)+.57*(y-5.25)
+        sleeve = smooth(1.63,2.13,u)*smooth(2.26,1.58,along)
+        delta = sleeve*(.29*bell((along-.15)/.62)+.27*bell((along-1.23)/.55))
+        x += side*(.82*across*delta+.11*sleeve)
+        y += .57*across*delta+.135*bell((u-1.89)/.56)*bell((y-5.6)/.49)
+        z += (z-.14)*(delta+.18*sleeve*bell((along-1.18)/.55))
+        # Smooth the base mesh's lower chest bulge into the rib cage.
+        trunk = smooth(1.98,1.42,u)
+        front = smooth(.35,.94,z)
+        pec = bell((u-.74)/.68)*bell((y-4.47)/.54)
+        x += side*.14*bell((y-3.63)/1.31)*smooth(.45,1.46,u)*trunk
+        z += front*trunk*(.193*pec-.245*bell((y-3.45)/.7)
+                          -.046*bell(u/.1)*bell((y-4.61)/.82))
+    elif actor == "Rook":
         # Athletic rib cage, softer transition from obliques to the pelvis.
         trunk = 1-smooth(1.86, 2.22, abs(x))
         x *= 1 + trunk*(.095*bell((y-3.15)/1.21)-.084*bell((y-.06)/1.25))
@@ -239,12 +258,17 @@ for i, v in enumerate(body.data.vertices):
     neck_shadow = bell((y-5.99)/.46)*smooth(.35,.8,-z)
     falloff = .25*bell((abs(x)-1.12)/.51)*bell((y-5.0)/.71)
     value = 1-.22*notch-.39*neck_shadow-falloff
+    if actor == "Longshot":
+        pec = bell((abs(x)-.79)/.63)*bell((y-4.52)/.51)
+        value += (.19*pec-.12*bell(x/.1)*bell((y-4.65)/.63)
+                  -.24*bell((abs(x)-1.81)/.33)*bell((y-4.44)/.55)
+                  -.18*bell((y-5.10-.26*math.sin(1.82*abs(x)))/.097)
+                  * smooth(.08,.38,abs(x))*smooth(1.7,.95,abs(x)))
     anatomy.data[i].color = (.5+.18*x, .20+.19*(y-4.3), value, 1)
 for loop in body.data.loops:
     uv.data[loop.index].uv = coords[loop.vertex_index]
     x, z, y = body.data.vertices[loop.vertex_index].co * 10
-    shade = smooth(5.42,5.83,y-8.1676) if actor == "Longshot" else 1.0
-    coverage.data[loop.index].uv = (smooth(.79,1.15,-z), shade)
+    coverage.data[loop.index].uv = (smooth(.79,1.15,-z), 1.0)
 node = skin.node_tree.nodes.new('ShaderNodeTexImage')
 node.image = bpy.data.images.load(str(output/f"{actor.lower()}_face.png"))
 node.image.pack()

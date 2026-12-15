@@ -63,6 +63,36 @@ def test_studio_body_has_blended_neck_and_facial_controls(studio_document):
         assert any({"Neck", adjacent} <= bones for bones in blends)
 
 
+def test_sleeveless_vest_follows_arcade_silhouette(studio_document):
+    _, _, doc = studio_document
+    nodes = {node["name"]: node for node in doc["nodes"]}
+
+    def bounds(prefix):
+        boxes = []
+        for name, node in nodes.items():
+            if name.split(".")[0] != prefix:
+                continue
+            assert node["skin"] == nodes["LongshotBody"]["skin"]
+            surface, = doc["meshes"][node["mesh"]]["primitives"]
+            assert {"TEXCOORD_0", "COLOR_0", "JOINTS_0", "WEIGHTS_0"} <= surface["attributes"].keys()
+            boxes.append(doc["accessors"][surface["attributes"]["POSITION"]])
+        assert boxes, prefix
+        return boxes
+
+    # glTF coordinates are in metres. The scoop neck is below the
+    # clavicle, with separate plates on either side of the jersey.
+    jersey, = bounds("Neck knit")
+    assert 1.26 < jersey["max"][1] < 1.33
+    plates = bounds("Breastplate")
+    assert len(plates) == 6
+    assert sum(box["max"][0] < -.025 for box in plates) == 3
+    assert sum(box["min"][0] > .025 for box in plates) == 3
+    assert len(bounds("Armhole binding")) == 4
+    assert len(bounds("Harness band")) == 6
+    for box in bounds("Jacket"):
+        assert box["min"][0] > -.21 and box["max"][0] < .21
+
+
 def test_studio_runs_full_shot():
     engine = find_godot_executable()
     if not engine:
