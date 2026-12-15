@@ -2,36 +2,38 @@
 from pathlib import Path
 import json
 import subprocess
-from unittest.mock import patch
 
 import pytest
 
 from game.battle_maps import build_battle_map_catalog
-from game.character import Character
 from game.combat.godot_bridge import (
     GODOT_COMBAT_PROJECT_DIR, find_godot_executable, resolve_3d_map,
-    write_godot_combat_handoff,
 )
-from game.gamestate import GameState
-from game.mission_templates import MissionTemplate
+from tools.verify_studio_arrivals import assess, prepare
 
 
 def studio_handoff(path: Path, filename: str) -> Path:
     entry = next(m for m in build_battle_map_catalog() if m.filename == filename)
     if not resolve_3d_map(entry.path):
         pytest.skip(f"3D catalogue unavailable for {filename}")
-    squad = [Character(name, role=role) for name, role in (
-        ("Rook", "samurai"), ("Longshot", "sniper"), ("Oracle", "psi"),
-        ("Null", "psi"), ("Wraith-7", "robot"),
-    )]
-    state = GameState(characters=squad, selected_agent_names=[c.name for c in squad])
-    mission = MissionTemplate(
-        id="studio_native", title="Neon Breach", objective_text="Extract the witness.",
-        target_faction="Corp 37", district="Chrome Warrens", district_pressure={},
-        starting_enemy_count=2, risk_level=3, objective_type="extract",
-    )
-    with patch("game.combat.godot_bridge.select_battle_map_entry", return_value=entry):
-        return write_godot_combat_handoff(state, mission, handoff_path=path)
+    return prepare(path, entry)
+
+
+@pytest.mark.parametrize("change,code,native,played", [
+    ("", 0, "PASS", "PASS"),
+    ("CAST_PRESENT 5", 0, "PASS", "FAIL"),
+    ("PLAYBACK_RETURN 101", 0, "PASS", "FAIL"),
+    ("map: records", 0, "FAIL", "FAIL"),
+    ("records.glb", 0, "FAIL", "FAIL"),
+    ("", 1, "PASS", "FAIL"),
+    ("SCRIPT ERROR", 0, "PASS", "FAIL"),
+])
+def test_arrival_evidence(change, code, native, played):
+    log = ("Combat renderer: native 3D | map: records | GLB: E:/maps/records.glb\n"
+           "CAST_PRESENT 5\nPLAYBACK_RETURN 101 2.25\n")
+    if change:
+        log = log + change if change == "SCRIPT ERROR" else log.replace(change, change + "0")
+    assert assess("records", "records.glb", log, code)[2:] == (native, played, "NOT VERIFIED")
 
 
 @pytest.mark.parametrize("filename", [

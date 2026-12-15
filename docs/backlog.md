@@ -1582,8 +1582,8 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] CINE-CAST-01 Verify five Arcade identities and render Wraith-7 in colour and clay.
 - [x] CINE-CAST-ROOK Render the first Rook study with an individual face, outfit and dialogue.
 - [ ] CINE-BODY IN_PROGRESS. Target BG3 quality for all five bodies, garment textures and armour. Four human garments now use contact shading. Check anatomy, hands, seams and silhouette in motion.
-- [ ] CINE-TACTICAL IN_PROGRESS. Five agents integrated on the native battlefield. Selection and movement tested on two maps. Restore equipment, check remaining actions, maps and packaging. Use the detailed agent models in all tactical battles and verify the animation sets.
-- [ ] CINE-INTRO IN_PROGRESS. Rook enabled at native interactive deployment. Playback, skip and reduced motion tested on two maps, zero final approvals. Cover other deployments and review each map. Follow tactical integration with a map-specific arrival, weapon already drawn, for every entry in [the inventory](cinematic_maps.csv).
+- [ ] CINE-TACTICAL IN_PROGRESS. Five agents integrated on the native battlefield. All five present on 122 maps, selection and movement tested on two maps. Restore equipment, check remaining actions, maps and packaging. Use the detailed agent models in all tactical battles and verify the animation sets.
+- [ ] CINE-INTRO IN_PROGRESS. Rook enabled at native interactive deployment. Headless playback and return on 122 maps, skip and reduced motion sampled, zero final approvals. Cover other deployments and review each map. Follow tactical integration with a map-specific arrival, weapon already drawn, for every entry in [the inventory](cinematic_maps.csv).
 - [x] CINE-CAST-03 Render Oracle and Null and compare both studies with Arcade.
 - [x] CINE-MATERIALS-01 Apply knit, twill, hide and alloy texture maps to the five recorded close-ups.
 - [ ] CINE-MATERIALS-02 Review garment seams in motion and retain the materials in the tactical cast.

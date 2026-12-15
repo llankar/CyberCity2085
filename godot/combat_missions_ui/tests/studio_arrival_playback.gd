@@ -24,6 +24,13 @@ func run() -> void:
 		quit(1)
 		return
 	var actor: Node3D = intro.actor
+	if "--check-cast" in args:
+		var count := 0
+		for i in scene.player_units.size():
+			var entry: Dictionary = scene._battlefield._actor_models.get("p%d"%i,{})
+			if not entry.is_empty() and entry.model.get_meta("studio_identity","") == scene.player_units[i].name.to_lower() and not entry.token.model_body_visible:
+				count += 1
+		print("CAST_PRESENT ",count)
 	var before: Transform3D = intro.original
 	var units: Array = scene.player_units.duplicate(true)
 	var enemies: Array = scene.enemy_units.duplicate(true)

@@ -10,7 +10,7 @@ rendered comparison before signing off each agent.
 and publish the oldest five unpublished commits to origin/main in one
 fast-forward push. Repeat for each complete group of five. Keep any
 remainder local until the next group is ready. Verify the remote tip.
-The first four groups ended at 75a5fe1a0, dabc50d72, f718c2853 and 94f6c1ae8.
+The first five groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8 and 718afb682.
 
 The five named tactical appearances in game/combat/godot_bridge.py match the
 five characters in the current roster. tests/test_studio_cast.py calls
@@ -233,3 +233,17 @@ the background viewport optimisation. Ruined Downtown was sampled again
 after that change. Real snapshot recovery and the packaged game remain
 untested here. Hair boundary, shoulder overlap, hand contact, occasional
 map edges and the remaining map and deployment combinations stay open.
+
+### Arrival coverage at 718afb682
+
+Run `python -m tools.verify_studio_arrivals E:/CyberCity2085-3d-runtime/previews/arrival-matrix-01 --workers 3`
+with the native catalogue and Godot 4.6.3. The audit creates fresh test
+handoffs. Only map selection is forced. The review flag activates playback
+in headless mode. Compare results.csv to [the inventory](cinematic_maps.csv).
+
+[All 122 logical maps](cinematic_arrival_checks.csv) loaded their expected
+92 distinct GLBs. Each reported all five named studio models with their
+flat bodies disabled, Rook moving and returning to play after 101 frames
+at 24 fps. This samples one initial squad per map. Camera clearance,
+lighting, continued combat, alternative deployments and packaged operation
+need separate tests. Artistic acceptance remains open on every map.

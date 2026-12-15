@@ -1,0 +1,93 @@
+"""Exercise fresh Godot mission handoffs for each Arcade map, including aliases."""
+import argparse
+import csv
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+import subprocess
+from unittest.mock import patch
+
+from game.battle_maps import build_battle_map_catalog
+from game.character import Character
+from game.combat.godot_bridge import (
+    GODOT_COMBAT_PROJECT_DIR, find_godot_executable, resolve_3d_map,
+    write_godot_combat_handoff,
+)
+from game.gamestate import GameState
+from game.mission_templates import MissionTemplate
+
+
+def prepare(path, entry):
+    squad = [Character(name, role=role) for name, role in (
+        ("Rook", "samurai"), ("Longshot", "sniper"), ("Oracle", "psi"),
+        ("Null", "psi"), ("Wraith-7", "robot"),
+    )]
+    state = GameState(characters=squad, selected_agent_names=[c.name for c in squad])
+    mission = MissionTemplate(
+        id="studio_native", title="Neon Breach", objective_text="Extract the witness.",
+        target_faction="Corp 37", district="Chrome Warrens", district_pressure={},
+        starting_enemy_count=2, risk_level=3, objective_type="extract",
+    )
+    with patch("game.combat.godot_bridge.select_battle_map_entry", return_value=entry):
+        return write_godot_combat_handoff(state, mission, handoff_path=path)
+
+
+def assess(key, model, log, code):
+    native = any(f"Combat renderer: native 3D | map: {key} | GLB: " in line
+                 and line.rstrip().endswith("/" + model) for line in log.splitlines())
+    clean = code == 0 and "SCRIPT ERROR" not in log and "SHADER ERROR" not in log
+    returned = (clean and native and "CAST_PRESENT 5" in log.splitlines()
+                and any(line.startswith("PLAYBACK_RETURN 101 ") for line in log.splitlines()))
+    return (key, model, "PASS" if native else "FAIL",
+            "PASS" if returned else "FAIL", "NOT VERIFIED")
+
+
+def run(engine, directory, entry):
+    path = directory / (entry.key + ".json")
+    model = Path(resolve_3d_map(entry.path) or "").name
+    command = [engine, "--headless", "--audio-driver", "Dummy", "--fixed-fps", "24",
+               "--quit-after", "200", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
+               "--script", "res://tests/studio_arrival_playback.gd", "--",
+               str(path.resolve()), "--review-arrival", "--check-cast"]
+    try:
+        proc = subprocess.run(command, capture_output=True, text=True, errors="replace", timeout=150)
+        log, code = proc.stdout + proc.stderr, proc.returncode
+    except subprocess.TimeoutExpired as exc:
+        log, code = str(exc), 1
+    path.with_suffix(".log").write_text(log, encoding="utf-8")
+    return assess(entry.key, model, log, code)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument("--only", nargs="+")
+    args = parser.parse_args()
+    engine = find_godot_executable()
+    if not engine:
+        parser.error("Godot is required")
+    entries = [e for e in build_battle_map_catalog() if not args.only or e.key in args.only]
+    if not entries or (args.only and len(entries) != len(set(args.only))):
+        parser.error("Unknown map key")
+    directory = args.directory
+    directory.mkdir(exist_ok=True, parents=True)
+    # The resolver patch is process-global. Prepare sequentially before launching workers.
+    for entry in entries:
+        prepare(directory / (entry.key + ".json"), entry)
+    failed = 0
+    with (directory / "results.csv").open("w", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file, lineterminator="\n")
+        writer.writerow(("map_key", "model", "native", "cast_playback_return", "art"))
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            rows = pool.map(lambda e: run(engine, directory, e), entries)
+            for i, row in enumerate(rows, 1):
+                writer.writerow(row)
+                file.flush()
+                if row[3] != "PASS":
+                    failed += 1
+                print(i, row[0], row[2:4], flush=True)
+    return int(failed > 0)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
