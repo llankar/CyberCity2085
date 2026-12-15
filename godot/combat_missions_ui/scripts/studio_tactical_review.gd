@@ -11,7 +11,14 @@ func review() -> void:
 	var shot := ""
 	var clip := "Idle"
 	var sample := .35
+	var tailor := ""
 	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--tailoring="):
+			tailor = arg.trim_prefix("--tailoring=")
+			if not Adapter.PROFILES.has(tailor):
+				push_error("Unknown tailoring subject " + tailor)
+				get_tree().quit(1)
+				return
 		if arg.begins_with("--catalogue="):
 			field._actor_root = arg.trim_prefix("--catalogue=").path_join("actors_3d")
 		if arg.begins_with("--capture="):
@@ -56,6 +63,10 @@ func review() -> void:
 		if "--arrival" in OS.get_cmdline_user_args():
 			driver.set_arrival(true)
 		actor.position.x = (count-2.0)*1.12
+		if identity == tailor:
+			camera.position = Vector3(actor.position.x,1.30,3.8)
+			camera.look_at(Vector3(actor.position.x,1.21,0))
+			camera.fov = 8
 		var player: AnimationPlayer = actor.get_meta("animation_player")
 		if shot.is_empty() and not check_clips(player,driver):
 			push_error("Invalid motion for " + identity)

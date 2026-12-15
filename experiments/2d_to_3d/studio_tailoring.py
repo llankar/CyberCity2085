@@ -34,7 +34,67 @@ def shoulder(x, y, z):
     return {"Chest": 1-arm, "ArmL" if x > 0 else "ArmR": arm}
 
 
+def sleeve(side, green, lapel, ink):
+    root = np.array([1.90,5.25,.10])
+    elbow = np.array([3.13,3.49,.13])
+    wrist = np.array([4.31,2.45,1.76])
+    upper, lower = elbow-root, wrist-elbow
+    axis = (upper+lower)/np.linalg.norm(upper+lower)
+    suffix = "L" if side > 0 else "R"
+
+    def bend(x, y, z):
+        # Blend across a plane bisecting the bent elbow, independent of
+        # the sleeve radius. Chest influence fades at the sleeve head.
+        d = np.dot((abs(x),y,z)-elbow,axis)
+        forearm = smooth(-.78,.78,d)
+        chest = (1-smooth(-2.04,-1.32,d))*.43
+        return {"Chest": chest, "Arm"+suffix: 1-chest-forearm, "Forearm"+suffix: forearm}
+
+    def ring(t, lift=0):
+        # Round the inside of the bend rather than intersecting two cylinders.
+        k = smooth(.68,1.32,t)
+        tangent = upper*(1-k)+lower*k
+        tangent /= np.linalg.norm(tangent)
+        u = np.cross(tangent,[0,0,1])
+        u /= np.linalg.norm(u)
+        v = np.cross(tangent,u)
+        center = elbow+(t-1)*(upper if t<1 else lower)
+        center += (lower-upper)*.06*max(0,1-abs(t-1)/.32)**2
+        center -= .087*v*math.exp(-((t-1)/.35)**2)
+        radius = np.interp(t,[.03,.22,.38,.72,1,1.26,1.65,1.88],
+                           [.38,.64,.676,.62,.575,.56,.45,.36])
+        points = []
+        for a in np.linspace(0,math.tau,48,endpoint=False):
+            wave = 33*t+2.35*math.sin(2*a+3*t)+side*.5
+            stress = math.exp(-((t-1.11)/.34)**2)+.69*math.exp(-((t-1.6)/.13)**2)
+            fold = .035*stress*(math.sin(wave)+.36*math.cos(1.7*wave))
+            r = radius+lift+fold+.016*math.sin(7*a-4*t)
+            p = center+r*(math.cos(a)*u+math.sin(a)*v)
+            points.append((side*p[0],p[1],p[2]))
+        return points
+
+    def wrap(name, rows, mat):
+        # Duplicate the seam vertices to unwrap the entire circumference.
+        panel = [row+[row[0]] for row in rows]
+        if side < 0:
+            panel = [row[::-1] for row in panel]
+        obj = grid(name,panel,mat,bend)
+        fabric_uv(obj,panel)
+        apply(obj,"SOLIDIFY",thickness=.005,offset=0)
+
+    rows = [ring(t) for t in np.linspace(.03,1.87,96)]
+    wrap("Jacket",rows,green)
+    for i in [3,5]:
+        tube("Sleeve seam",[row[i] for row in rows],.019,lapel,bend)
+    cuff = [ring(t,.038) for t in np.linspace(1.69,1.89,14)]
+    wrap("Jacket cuff",cuff+[ring(1.89,-.026),ring(1.85,-.079)],ink)
+    for edge in (cuff[0],cuff[-1]):
+        tube("Cuff edge",edge+[edge[0]],.026,lapel,bend)
+    sphere("Stud cuff",cuff[7][23],(.057,.057,.057),steel,bend)
+
+
 def jacket(side, green, lapel, ink, amber):
+    sleeve(side,green,lapel,ink)
     def cut(t, u, lift=0):
         # The opening gradually widens into the lapels. The outer edge
         # of each half meets the other half along the central back seam.
@@ -106,7 +166,7 @@ def jacket(side, green, lapel, ink, amber):
         roll = smooth(.44,1,f)
         # Tension lines radiate from the neck and settle into the armhole.
         fold = .026*math.sin(13*f+4*a)+.012*math.sin(25*f-2*a)
-        for start, slope, depth in ((.33,.24,.082),(.65,-.42,.067),(.92,-.31,.102)):
+        for start, slope, depth in ((.33,.24,.055),(.65,-.42,.043),(.92,-.31,.066)):
             d = (f-start-slope*(1-t)-.025*side)/.053
             fold += depth*(.65*math.exp(-(d+1.25)**2)-math.exp(-d*d))*smooth(.55,.94,t)
         piping = .033*math.exp(-((f-.72)/.058)**2)

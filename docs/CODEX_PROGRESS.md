@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Neuf groupes publies et verifies jusqu'a 2cf6c612a. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-ROOK-STUDIO IN_PROGRESS. Rook v8. Manches et poignets reconstruits. Quatre poses examinees et deux films 1080p verifies par sondage. 48 tests cibles puis 4 controles dont la nouvelle camera. Revoir mains, bas de veste et cheveux.
+
 - CINE-ROOK-STUDIO IN_PROGRESS. Rook v7. Doublure et epaules liees aux bras. 112 tests et 13 sous-tests passes. Quatre poses Walk, comparaison Arcade, films avec et sans textures. Pincement visible aux coudes. Neuvieme push verifie.
 
 - CINE-ROOK-STUDIO IN_PROGRESS. Rook v6. Col en cuir remodele, revers, pressions et surpiqures. 47 tests passes, 20 hors selection. Comparaison Arcade et deux films 1080p controles par sondage. Epaules encore trop rigides.

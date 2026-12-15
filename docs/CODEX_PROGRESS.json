@@ -263,13 +263,15 @@
         "godot/combat_missions_ui/cinematics/oracle_studio.glb",
         "godot/combat_missions_ui/cinematics/longshot_studio.glb",
         "godot/combat_missions_ui/shaders/studio_eye.gdshader",
-        "experiments/2d_to_3d/studio_tailoring.py"
+        "experiments/2d_to_3d/studio_tailoring.py",
+        "godot/combat_missions_ui/scripts/studio_tactical_review.gd"
       ],
       "tests": [
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 16 passed, 0 failed or skipped. Shared Blender rebuild of Longshot produced identical SHA256. Rook colour and clay each 168 frames at 1920x1080. Reviewed frames 0,31,74,89,118,167 and colour/clay at 2.4s.",
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (84 passed, 13 subtests passed, zero failures or skips). 10 blinks reviewed across four human agents. ffprobe 672 frames, 24 fps, 1080p.",
         "Blender 4.5.9 export. First test wrongly expected separate studs. After checking grouped meshes, python -m pytest -q tests/test_studio_cast.py tests/test_studio_native_cast.py -k 'test_studio_cast or test_native_studio_cast or police_records' 47 passed, 20 deselected. ffprobe 2 x 168 frames at 1920x1080.",
-        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py tests/test_studio_captures.py 112 passed and 13 subtests passed. Two 168 frame 1920x1080 videos and four Walk poses."
+        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py tests/test_studio_captures.py 112 passed and 13 subtests passed. Two 168 frame 1920x1080 videos and four Walk poses.",
+        "python -m pytest -q tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"test_studio_cast or test_native_studio_cast or police_records\" 48 passed, 20 deselected. Four focused tests passed after review camera integration. SHA256 identical for in-repo and lab sleeve views. ffprobe 2 x 168 frames at 1920x1080."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend",
@@ -279,13 +281,15 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-portrait-review.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-dialogue-v2.mp4, cast-dialogue-v2.png, individual -dialogue-v2-blinks.png. Neutral films -gaze-clay for Oracle and Null and -dialogue-v2-clay for Rook and Longshot.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-v6-arcade.png, rook-collar-comparison.png, rook-dialogue-v6.mp4, rook-dialogue-v6-clay.mp4 and rook-dialogue-v6-review.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-v7-arcade.png, rook-v7-walk.png, rook-dialogue-v7.mp4, rook-dialogue-v7-clay.mp4, assess7.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-v7-arcade.png, rook-v7-walk.png, rook-dialogue-v7.mp4, rook-dialogue-v7-clay.mp4, assess7.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-v8-arcade.png, rook-v8-walk.png, rook-dialogue-v8.mp4, rook-dialogue-v8-clay.mp4, rook-sleeves-comparison.png"
       ],
       "remaining": [
         "Review jacket seam and hair silhouette during the turn. Artistic acceptance open.",
         "Brow collapse corrected. Continue eye focus, lashes, mouth contacts, hair and silhouette comparison. Wraith-7 is next. Full map replay after latest GLBs remains open.",
         "Soften the shoulder dome, close the exposed inner edge at the right clavicle and match the swept hair. Review walking and full dialogue.",
-        "Address elbow pinching, regular creases and inner collar edge. Full campaign review still open."
+        "Address elbow pinching, regular creases and inner collar edge. Full campaign review still open.",
+        "Inspect the torso hem, hands and collar during the full arrival. Improve the hair silhouette and contrast against Arcade. Final art approval pending."
       ]
     },
     {

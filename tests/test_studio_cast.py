@@ -34,6 +34,20 @@ def test_tactical_studio_rigs():
     assert log.count("CHECKED_CLIPS 9") == 3 and "CHECKED_CLIPS 10" in log, log
 
 
+def test_tailoring_rejects_an_unknown_actor():
+    engine = find_godot_executable()
+    if not engine:
+        pytest.skip("Godot is required")
+    result = subprocess.run(
+        [engine, "--headless", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
+         "--quit-after", "10", "res://scenes/studio_tactical_review.tscn",
+         "--", "--tailoring=unknown"],
+        capture_output=True, text=True, timeout=30,
+    )
+    assert result.returncode == 1
+    assert "Unknown tailoring subject unknown" in result.stdout + result.stderr
+
+
 @pytest.mark.parametrize("name,role,sex,reference", [
     ("Rook", "samurai", "", "agent_male_14"),
     ("Longshot", "sniper", "", "agent_male_49"),
@@ -242,7 +256,8 @@ def test_rook_wraps_have_two_dimensional_uv_and_skinned_trim():
         pieces = [node for name, node in nodes.items() if name.startswith(trim)]
         assert len(pieces) == count, trim
         assert all(node["skin"] == nodes["RookBody"]["skin"] for node in pieces)
-    for label in ("Jacket saddle", "Jacket epaulette", "Jacket lining", "Storm collar", "Storm collar binding",
+    for label in ("Jacket", "Jacket cuff", "Jacket saddle", "Jacket epaulette",
+                  "Jacket lining", "Storm collar", "Storm collar binding",
                   "Chain link", "Undercut fade"):
         node = nodes[label]
         assert node["skin"] == nodes["RookBody"]["skin"]
@@ -275,10 +290,11 @@ def test_rook_sleeve_roots_blend_into_the_correct_arm():
         for i in range(accessor["count"]):
             yield vector.unpack_from(raw, start + i * view.get("byteStride", vector.size))
 
-    for panel in ("Jacket saddle", "Jacket sleeve cap", "Jacket epaulette", "Jacket lining"):
+    for panel in ("Jacket", "Jacket cuff", "Jacket saddle", "Jacket sleeve cap",
+                  "Jacket epaulette", "Jacket lining"):
         sides = []
         for node in doc["nodes"]:
-            if not node["name"].startswith(panel):
+            if node["name"].split(".")[0] != panel:
                 continue
             attrs = doc["meshes"][node["mesh"]]["primitives"][0]["attributes"]
             names = [doc["nodes"][i]["name"] for i in doc["skins"][node["skin"]]["joints"]]
@@ -290,6 +306,11 @@ def test_rook_sleeve_roots_blend_into_the_correct_arm():
         assert len(sides) == 2
         if panel == "Jacket lining":
             assert sides == [{"Chest"}, {"Chest"}]
+        elif panel == "Jacket cuff":
+            assert {"ForearmL"} in sides and {"ForearmR"} in sides
+        elif panel == "Jacket":
+            for side in ("L", "R"):
+                assert {"Chest", "Arm"+side, "Forearm"+side} in sides
         else:
             assert {"Chest", "ArmL"} in sides and {"Chest", "ArmR"} in sides
 

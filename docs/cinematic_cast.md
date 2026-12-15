@@ -402,3 +402,13 @@ The raised stand and its separate turned binding use measured UV distances and t
 ### Rook v7, sleeve roots
 
 The collar lining stays bound to Chest while both sleeve caps and their trim follow the corresponding upper arm. The new test reads actual glTF skin influences. Under E:/CyberCity2085-3d-runtime/previews/longshot-closeup, rook-v7-arcade.png compares Arcade with v6, v7 and v7 clay. The v7 videos have 168 frames each. The walking samples in rook-v7-walk.png at phases 0.05, 0.31, 0.55 and 0.81 show dark pinches at the elbows. The shoulder folds look too even. Final art review remains open.
+
+### Rook v8, articulated sleeves
+
+The new sleeve follows a curved section through the elbow. Both cuffs remain attached to their own forearm. The first prototype exposed a sharp edge at the shoulder. The revised sleeve tapers under the cap. Under E:/CyberCity2085-3d-runtime/previews/longshot-closeup, rook-sleeves-comparison.png shows v7 above v8, rook-v8-walk.png samples four walking phases, and rook-v8-arcade.png shows Arcade, v6, v8 and untextured v8. The two v8 videos are seven seconds each. The prior elbow pinches disappeared in the sampled views. No full motion approval. SDL reported a controller calibration error during capture.
+
+Reproduce the sleeve view with the project Godot executable and the following arguments.
+
+```text
+--path godot/combat_missions_ui --quit-after 100 res://scenes/studio_tactical_review.tscn -- --catalogue=E:/CyberCity2085-3d-runtime/current-catalogue --capture=E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-sleeves.png --clip=Walk --sample=0.05 --tailoring=rook
+```

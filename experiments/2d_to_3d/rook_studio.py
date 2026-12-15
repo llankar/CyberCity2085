@@ -23,7 +23,6 @@ copper = [material("Copper", (.32*f,.069*f,.008*f)) for f in (.35,.62,.86,1.1,1.
 
 # Open jacket with a ribbed tank top following the actor's chest.
 shell("Undersuit",lambda x,y,z: y < 4.17+.41*smooth(.0,1.0,abs(x)) or z<.1 and y<5.4,cloth,.004)
-shell("Jacket",lambda x,y,z: abs(x)>1.59 and y>1.3 and y<5.68,green,.018)
 shell("Trousers",lambda x,y,z: y<.7,cloth,.009)
 for side in [-1,1]:
     jacket(side, green, lapel, ink, amber)
