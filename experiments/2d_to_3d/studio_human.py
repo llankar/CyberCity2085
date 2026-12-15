@@ -500,6 +500,9 @@ def export_actor(locks):
             part.select_set(True)
         bpy.context.view_layer.objects.active = parts[0]
         bpy.ops.object.join()
+        if actor == "Null":
+            from studio_groom import fringe_motion
+            fringe_motion(parts[0])
         bpy.ops.object.select_all(action="DESELECT")
     # Repeated fasteners use a single skinned draw surface per material.
     for prefix in ("Chain link", "Zip tooth", "Stud", "Rank", "Shoulder stitch",

@@ -30,6 +30,7 @@ def test_tactical_studio_rigs():
     for agent in ("longshot", "rook", "oracle", "null"):
         assert f"RETARGET {agent} Idle 17" in log, log
     assert log.count("STANCE_CHECKED 33") == 4 and "ARRIVAL_RESTORED" in log, log
+    assert log.count("FRINGE_CHECKED 33") == 1, log
     assert "ROBOT_CLIPS 8" in log and "RETARGET wraith-7 Idle 13" in log, log
     assert log.count("CHECKED_CLIPS 9") == 3 and "CHECKED_CLIPS 10" in log, log
 
@@ -185,7 +186,7 @@ def test_projected_hair_is_bound_to_the_head(agent):
         prim, = doc["meshes"][node["mesh"]]["primitives"]
         attrs = prim["attributes"]
         assert "TEXCOORD_0" in attrs
-        if agent == "rook" and label.startswith("Lock"):
+        if agent in ("rook", "null") and label.startswith("Lock"):
             shade = doc["accessors"][attrs["COLOR_0"]]
             assert shade["count"] == doc["accessors"][attrs["POSITION"]]["count"]
             view = doc["bufferViews"][shade["bufferView"]]
@@ -237,6 +238,22 @@ def facial_meshes(agent):
             yield changes.get(i, (0,) * size)
 
     return meshes, vectors
+
+
+def test_null_fringe_moves_only_below_the_hairline():
+    meshes, vectors = facial_meshes("null")
+    locks = [m for name, m in meshes.items() if name.startswith("Lock")]
+    assert locks
+    for mesh in locks:
+        prim, = mesh["primitives"]
+        sway = prim["targets"][mesh["extras"]["targetNames"].index("Sway")]
+        travel = 0
+        for (x, y, z), delta in zip(vectors(prim["attributes"]["POSITION"], 3),
+                                    vectors(sway["POSITION"], 3), strict=True):
+            if y > 1.57 or x > -.035 or z < .08:
+                assert delta == (0., 0., 0.)
+            travel = max(travel, abs(delta[0]))
+        assert .015 < travel < .035
 
 
 @pytest.mark.parametrize("agent", ["longshot", "rook", "null", "oracle"])

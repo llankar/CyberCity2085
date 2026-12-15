@@ -10,6 +10,23 @@ from mathutils.bvhtree import BVHTree
 from studio_human import grid, position, smooth, tube
 
 
+def fringe_motion(obj):
+    # A small pendulum arc around the temple, only below the hairline.
+    # The displacement tapers to zero before the roots and shaved sides.
+    obj.shape_key_add(name="Basis")
+    key = obj.shape_key_add(name="Sway")
+    for v in key.data:
+        x, z, y = v.co*10
+        y -= 8.1676
+        weight = smooth(7.51,6.16,y)*smooth(.81,1.11,-z)*smooth(-.36,-.59,x)
+        if weight:
+            length = 7.51-y
+            angle = weight*(.127+.024*math.cos(15*z))
+            v.co.x -= length*math.sin(angle)*.1
+            v.co.z += length*(1-math.cos(angle))*.1
+            v.co.y += length*angle*.036
+
+
 def shade_locks():
     """Measure how much of each lock is sheltered by neighbouring fibres."""
     locks = [o for o in bpy.context.scene.objects if o.name.startswith("Lock")]

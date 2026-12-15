@@ -13,6 +13,7 @@ var player: AnimationPlayer
 const BODY_SCALE := 1.09
 var studio_model: Node3D
 var face: MeshInstance3D
+var fringe: Array[MeshInstance3D] = []
 var source: Skeleton3D
 var target: Skeleton3D
 var joints := {}
@@ -62,6 +63,7 @@ func bind(actor: Node3D, identity: String) -> bool:
 		model.free()
 		return false
 	target = skeletons[0]
+	fringe = Human.moving_locks(model)
 	for label: String in labels + ["EyeL","EyeR"]:
 		if not label.begins_with("Hand") and target.find_bone(label) < 0:
 			model.free()
@@ -141,6 +143,8 @@ func sync_pose() -> void:
 	if walking:
 		phase = TAU*player.current_animation_position/player.get_animation("Walk").length
 		offset = Vector3(.022*sin(phase),-.037-.022*cos(2*phase),0)
+	if not fringe.is_empty():
+		Human.sway(fringe,.26+.17*sin(phase-.61)+.055*cos(2*phase) if walking else .23)
 	target.set_bone_pose_position(pelvis,target.get_bone_rest(pelvis).origin+offset/BODY_SCALE)
 	for label: String in ["Pelvis","Spine","Chest","Neck","Head"]:
 		rotate_joint(label,delta_basis(label))

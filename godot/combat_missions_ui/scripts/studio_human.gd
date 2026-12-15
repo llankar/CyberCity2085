@@ -2,6 +2,7 @@ extends "res://scripts/studio_stage.gd"
 const Surfaces = preload("res://scripts/studio_materials.gd")
 var skeleton: Skeleton3D
 var face: MeshInstance3D
+var fringe: Array[MeshInstance3D] = []
 var skin := ShaderMaterial.new()
 
 func setup_human(filename: String, lip_center := Vector2(.5,.706), span := .295, tint := Color.WHITE) -> void:
@@ -10,12 +11,24 @@ func setup_human(filename: String, lip_center := Vector2(.5,.706), span := .295,
 		return
 	skeleton = actor.find_children("*", "Skeleton3D", true, false).front()
 	face = dress(actor, filename, skin, lip_center, span)
+	fringe = moving_locks(actor)
 	if face == null:
 		push_error("Missing portrait morphs")
 		get_tree().quit(1)
 		return
 	setup_stage(tint)
 	print("STUDIO_READY ", face.name, " ", skeleton.get_bone_count())
+
+static func moving_locks(actor: Node3D) -> Array[MeshInstance3D]:
+	var locks: Array[MeshInstance3D] = []
+	for strand: MeshInstance3D in actor.find_children("Lock*","MeshInstance3D",true,false):
+		if strand.find_blend_shape_by_name("Sway") >= 0:
+			locks.append(strand)
+	return locks
+
+static func sway(locks: Array[MeshInstance3D], weight: float) -> void:
+	for strand in locks:
+		strand.set_blend_shape_value(strand.find_blend_shape_by_name("Sway"),weight)
 
 static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial, lip_center: Vector2, span: float) -> MeshInstance3D:
 	var portrait_mesh: MeshInstance3D

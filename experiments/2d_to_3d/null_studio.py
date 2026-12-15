@@ -9,7 +9,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from studio_human import export_actor, material, position, sphere, tube
 from mathutils import Vector
-from studio_groom import undercut
+from studio_groom import shade_locks, undercut
 from studio_outerwear import chest, edge, lock, outfit, tree
 
 graphite = material("Satin graphite",(.032,.039,.049))
@@ -40,7 +40,7 @@ for side in (-1,1):
 sphere("Stud pendant",chest(0,4.51,.062),(.064,.091,.031),gold,None)
 sphere("Pendant stone",chest(0,4.51,.087),(.041,.068,.017),edge,None)
 
-silver = [material("Platinum",(.58*f,.505*f,.406*f)) for f in (.22,.48,.82,1.22,1.65)]
+silver = [material("Platinum",(.74*f,.68*f,.57*f)) for f in (.19,.48,.89,1.24,1.35)]
 scalp = undercut(tree,silver)
 # Side part rooted in the crown. Each lock returns to the scalp above
 # the far ear. Use shorter lengths on the exposed temple.
@@ -63,13 +63,14 @@ for i in range(442):
 for i in range(355):
     u = (i%24)/23
     v = random.uniform(-1,1)
-    depth = 1.46-.49*u+.059*v
+    depth = 1.42-.44*u+.052*v
     root = .35-.11*u+.047*v
-    end = 5.53+1.12*u+.17*v+.09*math.sin(i%24)
-    lock([(root,7.53+.33*u,1.21-.49*u),
-          (root-.17,8.56+.105*v,depth+.15),
-          (-.79+.09*v,8.10-.46*u,depth+.23),
-          (-.55-.26*u+.092*v,end,depth-.08)],random.uniform(.005,.019),silver)
+    end = 5.62+1.04*u+.24*v+.14*math.sin(i%24)
+    wave = .065*math.sin(19*u)+.057*v
+    lock([scalp(.23+.62*u,.02+.45*u+.035*v,.004),
+          (root-.11,8.84+.095*v,depth+.18),
+          (-.93+wave,8.06-.51*u,depth+.27),
+          (-.59-.23*u-.83*wave,end,depth-.22+.12*v)],random.uniform(.004,.016),silver)
 for i in range(154):
     u = random.random()
     v = random.uniform(-1,1)
@@ -85,11 +86,28 @@ for i in range(196):
           (-.78+.069*v,7.86-.19*u,1.57-.067*u),
           (-.62-.08*u+.041*v,6.52+.57*u,1.12-.13*u)],
          random.uniform(.004,.016),silver)
-for i in range(142):
+for i in range(164):
     u = random.uniform(0,1)
     v = random.uniform(-1,1)
-    lock([(.14+.08*u,7.52+.29*u,1.21-.37*u),
-          (.64+.07*v,7.87+.28*u,1.36-.41*u),
-          (.80+.05*v,7.59+.47*u,.56),(.51,7.39+.32*u,.12)],
-         random.uniform(.004,.012),silver)
+    a = .28+1.04*u+.045*v
+    lock([scalp(a,.01+.033*v,.004),
+          scalp(a+.24,.18+.07*v,.162),
+          scalp(a+.67,.36+.17*u,.18+.05*v),
+          scalp(a+.98,.65+.067*v,.025)],
+         random.uniform(.004,.013),silver)
+for i in range(138):
+    a = random.uniform(-.54,.26)
+    v = random.uniform(-1,1)
+    x,y,z = scalp(a,.01+.036*v,.006)
+    lock([(x,y,z),(x+.11,y+.30,z+.16),
+          (-.31+.092*v,8.24+.13*v,1.57),(-.67+.04*v,7.41+.24*v,1.37)],
+         random.uniform(.004,.013),silver[:4])
+# Looser outer strands catch the backlight above the part.
+for i in range(42):
+    a = random.uniform(.11,.40)
+    v = random.uniform(-1,1)
+    lock([scalp(a,.09,.007),(.36+.07*v,8.72+.16*v,1.46),
+          (-.88+.06*v,8.48+.12*v,1.66),(-.73+.06*v,6.96+.34*v,1.26)],
+         random.uniform(.002,.006),silver[2:])
+shade_locks()
 export_actor(silver)

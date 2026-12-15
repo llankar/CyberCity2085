@@ -140,6 +140,7 @@ func check_clips(player: AnimationPlayer, driver: Node) -> bool:
 		player.play(clip)
 		player.pause()
 		var start := Vector3.ZERO
+		var sway_range := Vector2(1,0)
 		var samples := 32 if clip == "Walk" else 8
 		for i in samples+1:
 			player.seek(player.get_animation(clip).length*i/samples,true)
@@ -151,6 +152,11 @@ func check_clips(player: AnimationPlayer, driver: Node) -> bool:
 				if bone != rig.find_bone("Pelvis") and not rig.get_bone_pose_position(bone).is_equal_approx(rig.get_bone_rest(bone).origin):
 					return false
 			if clip == "Walk":
+				if not driver.fringe.is_empty():
+					var strand: MeshInstance3D = driver.fringe.front()
+					var sway := strand.get_blend_shape_value(strand.find_blend_shape_by_name("Sway"))
+					sway_range.x = minf(sway_range.x,sway)
+					sway_range.y = maxf(sway_range.y,sway)
 				var phase := float(i)/samples
 				for side in ["L","R"]:
 					var joint := rig.find_bone("Foot"+side)
@@ -167,6 +173,10 @@ func check_clips(player: AnimationPlayer, driver: Node) -> bool:
 					start = knee
 				elif i == samples/2 and start.distance_to(knee) < .05:
 					return false
+		if clip == "Walk" and driver.face.name == "NullBody":
+			if sway_range.y-sway_range.x < .25:
+				return false
+			print("FRINGE_CHECKED 33")
 		count += 1
 	if driver.rigify:
 		var props: Array = driver.get_parent().get_meta("drawn_equipment")

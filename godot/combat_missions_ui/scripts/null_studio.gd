@@ -7,6 +7,10 @@ func pose(t: float) -> void:
 	var push := smoothstep(.1,6.6,t)
 	var lift := smoothstep(.62,1.88,t)
 	var resolve := smoothstep(3.28,4.87,t)
+	# Follow the turn with a delayed swing and a smaller settling arc.
+	var delay := maxf(0,t-.86)
+	var swing := sin(5.1*delay)*exp(-1.64*delay)
+	sway(fringe,.23+.88*swing+.11*sin(3.4*t)*smoothstep(3.34,4.2,t))
 	turn("Chest",Vector3(.01*sin(t*1.82),-.23+.12*lift,0))
 	turn("ArmL",Vector3(-.12,0,-.43))
 	turn("ArmR",Vector3(.07,0,.39))
