@@ -1577,4 +1577,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] CINE-01I Align the moving neckline and chest knit across both surfaces.
 - [x] CINE-01J Lower the cinematic head while retaining the shoulder anchors.
 - [x] CINE-02a Render standalone Blender/Godot Longshot with shared neck weights, animated eyes, three facial shapes and clay comparison.
+- [x] CINE-02b Render and inspect the neon pass, animated mouth, eye shifts, swept hair and fitted shoulder pads in native 1080p.
 - [ ] CINE-02 Build and review the dedicated facial model, expressions and dialogue animation.

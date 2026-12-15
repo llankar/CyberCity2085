@@ -15,7 +15,7 @@ body blends chest, neck and head weights. The embedded longshot_face.png
 comes from the Arcade portrait agent_male_49. Godot uses the second UV set
 to fade the portrait at the temples and shade the area beneath the collar.
 The garment meshes follow the same skeleton. Eye joints control gaze.
-Blink, Concern and Speak are relative shape keys. Speech uses silent beats.
+Blink, Concern, Round and Speak are relative shape keys. Speech uses silent beats.
 The framing and clothing are designed for this bust shot only.
 
 ### Rebuild with Blender 4.5.9
@@ -30,10 +30,40 @@ $studio = 'E:/CyberCity2085-3d-runtime/longshot-studio'
 & "$studio/blender-4.5.9-windows-x64/blender.exe" -b --factory-startup --python-exit-code 1 --python experiments/2d_to_3d/longshot_studio.py -- $studio
 ```
 
-Review frames 0, 31, 78, 118 and 167 in studio-review.png alongside
-studio-comparison.mp4. The neck stays connected in those poses. Next refine
-the stiff hairline, shoulder fit, temple shading and lip articulation before
-artistic approval. No voice recording or campaign integration in this study.
+### Neon lighting and facial pass (CINE-02b)
+
+The hair follows the asymmetric part in the Arcade reference. Independent eye
+joints shift gaze during the line. Eight timed poses combine mouth opening
+and lip rounding over a recessed oral surface. Rest UVs anchor the weave.
+The city lights are a defocused shader on a plane behind the character.
+The clay switch removes this backdrop and the material overrides.
+
+For native 1080p recording use a separate project. Movie Maker took its
+dimensions from the project viewport even with a resolution argument.
+Run from the repository root in PowerShell with the Godot console on PATH.
+
+```powershell
+$dest = Join-Path $env:TEMP ([guid]::NewGuid().ToString())
+foreach ($folder in 'scenes','cinematics','scripts','shaders') {
+    New-Item -ItemType Directory -Force "$dest/$folder" | Out-Null
+    Copy-Item "godot/combat_missions_ui/$folder/*studio*.*" "$dest/$folder/"
+}
+@'
+config_version=5
+[display]
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+[rendering]
+renderer/rendering_method="gl_compatibility"
+'@ | Set-Content "$dest/project.godot" -Encoding ascii
+godot --path $dest --resolution 1920x1080 --fixed-fps 24 --quit-after 168 --write-movie "$dest/shot.avi" res://scenes/longshot_studio.tscn
+ffmpeg -i "$dest/shot.avi" -an -crf 15 -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$dest/shot.mp4"
+ffprobe -v error -count_frames -show_entries stream=width,height,duration,nb_read_frames "$dest/shot.mp4"
+```
+
+This seven-second study remains silent and separate from the campaign.
+The locks still read as sculpted groups, and the mouth uses an approximate
+rhythm. Review the close-up against the Arcade portrait before approval.
 
 ## Earlier tactical prototype
 

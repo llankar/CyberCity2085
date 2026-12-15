@@ -44,8 +44,8 @@ plum = material("Oxblood", (0.106, 0.036, 0.046), 0.52)
 trim = material("Antique copper", (0.42, 0.17, 0.076), 0.38, 0.69)
 steel = material("Brushed titanium", (0.12, 0.15, 0.18), 0.38, 0.72)
 teal = material("Enamel", (0.08, 0.58, 0.61), 0.33)
-hair = [material("Auburn", (0.098 * f, 0.019 * f, 0.006 * f), 0.50)
-        for f in (0.56, 0.85, 1.15, 1.7, 2.4)]
+hair = [material("Auburn", (0.147 * f, 0.029 * f, 0.010 * f), 0.50)
+        for f in (0.38, 0.71, 0.94, 1.32, 1.88)]
 eye = material("Eye", (0.18, 0.135, 0.117), 0.22)
 iris = material("Iris", (0.072, 0.148, 0.165), 0.28)
 black = material("Pupil", (0.004, 0.002, 0.002), 0.2)
@@ -121,6 +121,12 @@ def mesh(name, points, polygons, mat, bind=None):
     data = bpy.data.meshes.new(name)
     data.from_pydata([position(*p) for p in points], [], polygons)
     data.update()
+    if mat != skin:
+        # Rest coordinates keep the weave fixed while the skeleton moves.
+        layer = data.uv_layers.new(name="Grain")
+        for loop in data.loops:
+            x, y, z = points[loop.vertex_index]
+            layer.data[loop.index].uv = (.1*x+.035*z, .1*y)
     obj = bpy.data.objects.new(name, data)
     bpy.context.collection.objects.link(obj)
     data.materials.append(mat)
@@ -156,6 +162,7 @@ uv = body.data.uv_layers[0]
 body.shape_key_add(name="Basis")
 blink = body.shape_key_add(name="Blink")
 brow = body.shape_key_add(name="Concern")
+round_lips = body.shape_key_add(name="Round")
 speak = body.shape_key_add(name="Speak")
 coords = []
 for i, v in enumerate(body.data.vertices):
@@ -174,7 +181,9 @@ for i, v in enumerate(body.data.vertices):
     blink.data[i].co.y -= .0023 * lid
     brow.data[i].co.z += .004 * bell((y-7.46)/.115) * bell((abs(x)-.17)/.23)
     mouth = bell(x/.231) * bell((y-6.57)/.25)
-    speak.data[i].co.z -= .008 * mouth * smooth(6.619,6.597,y)
+    speak.data[i].co.z -= .0086 * mouth * smooth(6.616,6.604,y)
+    round_lips.data[i].co.x -= .026 * x * mouth
+    round_lips.data[i].co.y -= .004 * mouth
 for loop in body.data.loops:
     uv.data[loop.index].uv = coords[loop.vertex_index]
     x, z, y = body.data.vertices[loop.vertex_index].co * 10
@@ -204,8 +213,16 @@ def sphere(name, center, radii, mat, bind):
 
 
 for sign, side in ((-1,"R"),(1,"L")):
-    for label, depth, width, thick, mat in [('Globe',1.245,.151,.146,eye),('Iris',1.380,.063,.014,iris),('Pupil',1.393,.025,.003,black)]:
+    for label, depth, width, thick, mat in [('Globe',1.245,.151,.146,eye),('Iris',1.380,.068,.014,iris),('Pupil',1.393,.028,.003,black)]:
         sphere(label+side,(sign*.31,6.994,depth),(width,width,thick),mat,"Eye"+side)
+
+# A recessed curve occludes the far side of the open mouth.
+for name, top, bottom, depth, material_slot in [
+    ("Mouth",6.334,6.221,1.464,material("Oral shadow",(.037,.007,.012))),
+    ("Incisors",6.318,6.293,1.492,material("Ivory",(.33,.25,.20))),
+]:
+    grid(name, [[(x, y+.21*x*x, depth-1.42*x*x)
+                 for x in np.linspace(-.19,.19,32)] for y in [bottom,top]],material_slot,"Head")
 
 # Fit separate cloth shells to the body, preserving the underlying joint weights.
 def shell(name, condition, mat, thickness):
@@ -218,9 +235,17 @@ def shell(name, condition, mat, thickness):
     return obj
 
 
-shell("Undersuit", lambda x,y,z: -7.9 < y < 5.75 - .35*(1-smooth(.64,1.05,abs(x))) and abs(x)<4.4, cloth, .004)
-shell("Jacket", lambda x,y,z: 0.1 < y < 5.63 and abs(x)<4.2 and (abs(x)>.83 or z<0), leather, .010)
-shell("Shoulder panels", lambda x,y,z: 4.60<y<5.92 and abs(x)>1.55, plum, .015)
+shell("Undersuit", lambda x,y,z: -7.9 < y < 5.53 - .35*(1-smooth(.64,1.05,abs(x))) and abs(x)<4.4, cloth, .004)
+shell("Jacket", lambda x,y,z: 0.1 < y < 5.44 and abs(x)<4.2 and (abs(x)>.83 or z<0), leather, .010)
+# Form a padded sleeve head independent of the tactical body topology.
+for side in [-1, 1]:
+    rows = []
+    for t in np.linspace(-.46, math.pi/2-.001, 26):
+        w = .84*math.cos(t)
+        rows.append([(side*(1.85 + w*math.sin(a)), 5.12+.70*math.sin(t)-.27*w*math.sin(a),
+                      .20+.93*math.cos(t)*math.cos(a)) for a in np.arange(64)*math.tau/64])
+    pad = grid("Shoulder panels",rows,leather,"Chest",True)
+    apply(pad,"SOLIDIFY",thickness=.008)
 shell("Trousers", lambda x,y,z: y<.66, leather, .008)
 
 
@@ -238,23 +263,32 @@ def tube(name, path, width, mat, bind="Chest", taper=False):
 
 for side in [-1,1]:
     def lapel(t, f):
-        angle = .62 + t*2.52
-        return (side*(1.0+.27*f)*math.sin(angle), 4.91+1.17*f+.32*t-.31*f*math.exp(-t*16),
-                .15+(1.06+.19*f)*math.cos(angle))
+        angle = .82 + t*2.32
+        return (side*(1.0+.27*f)*math.sin(angle), 4.72+1.36*f+.32*t-.31*f*math.exp(-t*16),
+                .15+(1.06+.19*f)*math.cos(angle)+(.62-.25*f)*math.exp(-t*7))
     rows = [[lapel(t,f) for t in np.linspace(0,1,55)] for f in np.linspace(0,1,18)]
     collar = grid("Raised lapel",rows,leather,"Chest")
     apply(collar,"SOLIDIFY",thickness=.004)
     tube("Edge",rows[-1],.017,trim)
     tube("Inner piping",rows[-3],.012,plum)
     tube("Front seam",[r[0] for r in rows],.025,trim)
-    strap = [[(side*(.70+.39*f+.27*t), 3.64+2.01*t, 1.77-.55*t*t-.16*f)
-              for f in np.linspace(0,1,7)] for t in np.linspace(0,1,30)]
+    strap = [[(side*(.70+.39*f+.27*t), 3.64+2.01*t, 1.77-.55*max(t,0)**2-.16*f)
+              for f in np.linspace(0,1,7)] for t in np.linspace(-.77,1,49)]
     panel = grid("Harness",strap,leather,"Chest")
     apply(panel,"SOLIDIFY",thickness=.007)
     for i in [0,-1]:
         tube("Welt",[r[i] for r in strap],.018,plum)
-    for y in (4.72,5.25):
+    for y in (4.38,5.25):
         sphere("Stud",(side*(.82+.13*(y-3.64)),y,1.80-.14*(y-3.64)**2),(.05,.05,.035),steel,"Chest")
+
+    # Buckle and double rows of inset stitching, fitted to the strap.
+    def strap_point(t, f):
+        return (side*(.70+.39*f+.27*t),3.64+2.01*t,1.83-.55*max(t,0)**2-.16*f)
+    for t in (.49,.56,.67):
+        tube("Buckle",[strap_point(t,f) for f in np.linspace(.035,.965,9)],.026,steel)
+    for f in (.035,.965):
+        tube("Buckle",[strap_point(t,f) for t in np.linspace(.49,.67,9)],.024,steel)
+        tube("Stitch",[strap_point(t,f) for t in np.linspace(-.77,.49,32)],.007,trim)
 
 # Sweater collar, fitted above the shoulders with a rolled upper edge.
 rows = []
@@ -269,15 +303,15 @@ for sign in [-1, 1]:
     # Curved shoulder yokes cover the armhole and terminate beneath the harness.
     rows = []
     for h in np.linspace(0,1,18):
-        rows.append([(sign*(1.14+.38*h+.94*t), 5.69-.58*h-.20*t*t,
+        rows.append([(sign*(1.14+.38*h+.94*t), 5.69-.58*h-.29*t*t,
                       .86+.42*(1-t*t)+.22*h) for t in np.linspace(0,1,20)])
     panel = grid("Yoke", rows, plum, "Chest")
     apply(panel, "SOLIDIFY", thickness=.009)
     for row in [rows[0],rows[-1]]:
         tube("Shoulder welt", row, .015, trim)
     for h in [0.35,0.54]:
-        tube("Chevron",[(sign*(1.14+.38*h+.94*t),5.69-.58*h-.20*t*t-.07*(1-abs(2*t-1)),1.11+.42*(1-t*t)+.22*h)
-                         for t in np.linspace(.27,.73,15)],.024,teal)
+        tube("Chevron",[(sign*(1.14+.38*h+.94*t),5.69-.58*h-.29*t*t-.07*(1-abs(2*t-1)),1.14+.42*(1-t*t)+.22*h)
+                         for t in np.linspace(.24,.62,15)],.024,teal)
 for i in range(3):
     y = 5.12-i*.46
     panel = grid("Breastplate", [[(x,y-f*.425-.15*(1-abs(x)),1.59+i*.085-.17*x*x)
@@ -288,21 +322,38 @@ for i in range(3):
 # Hair cap and swept locks are attached to the same head joint.
 cap = shell("Undercut", lambda x,y,z: y>6.97+.80*smooth(.25,1.41,z), hair[0],.004)
 # A dense hairline follows the forehead and flows towards the crown.
-for i in range(185):
+for i in range(192):
     u = random.uniform(-1,1)
     x = .645*u
     rise = random.uniform(-.06,.08)
     path = []
     for t in np.linspace(0,1,23):
         arch = math.sin(math.pi*t)
-        path.append((x*(1-.36*t)+.27*math.sin(math.tau*t)*arch-.12*t+.055*math.sin(5*t+u*3),7.17+.22*(1-abs(u))+.57*rise+(.86+rise-.32*u*u)*math.sin(t*math.pi)**.8+.11*t,
-                     1.29-.31*u*u-1.55*t+.413*math.sin(math.tau*t)))
+        path.append((x*(1-.16*t)+.22*math.sin(math.tau*t)*arch-.22*t+.055*math.sin(5*t+u*3),7.31+.12*(1-abs(u))+.57*rise+(.704+rise-.13*u*u)*math.sin(t*math.pi)**.8+.11*t,
+                     1.28-.31*u*u-1.55*t+.412*math.sin(math.tau*t)))
     tube("Lock",path,random.uniform(.012,.036),random.choice(hair),"Head",True)
 
-for i in range(7):
-    offset = random.uniform(-.05,.05)
-    tube("Fringe",[(-.2-.22*math.sin(2.6*t)+offset,8.06-.94*t,1.13+.39*math.sin(2.1*t))
-                   for t in np.linspace(0,1,25)],.009,random.choice(hair),"Head",True)
+# Sweep out from an off-centre part. Vary crest height and length by bundle.
+for side, count in ((-1, 180), (1, 96)):
+    for i in range(count):
+        u = random.random()
+        left = side < 0
+        high = random.uniform(-.04,.04)
+        loose = i < 9
+        crest = 8.06 + .20*u + high - (.20 if not left else 0)
+        end = 7.04 + .36*u if loose else 7.44 + .34*u
+        start = .16 + side*(.28*u + random.uniform(-.055,.055))
+        reach = (.57 if left else .65) + random.uniform(-.06,.06)
+        depth = 1.42-.35*u+random.uniform(-.03,.03)
+        controls = [
+            (start,7.39+high+.12*u,1.20-.13*u),
+            (start+.03*side,crest,depth+.19),
+            (side*reach,crest-.13,depth),
+            (side*(reach+.04),end,depth-.03 if loose else .75-.46*u)]
+        path = [tuple(sum(math.comb(3,k)*t**k*(1-t)**(3-k)*np.array(p)
+                          for k,p in enumerate(controls))) for t in np.linspace(0,1,24)]
+        tube("Lock",path,random.uniform(.003,.008) if loose else random.uniform(.009,.028),
+             random.choice(hair),"Head",True)
 
 # Keep swept locks together for skinning and draw submission.
 bpy.ops.object.select_all(action="DESELECT")

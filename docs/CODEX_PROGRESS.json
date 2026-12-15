@@ -25,20 +25,27 @@
         "godot/combat_missions_ui/scripts/longshot_studio.gd",
         "godot/combat_missions_ui/shaders/studio_eye.gdshader",
         "godot/combat_missions_ui/shaders/studio_fabric.gdshader",
-        "godot/combat_missions_ui/shaders/studio_skin.gdshader"
+        "godot/combat_missions_ui/shaders/studio_skin.gdshader",
+        "godot/combat_missions_ui/shaders/studio_city.gdshader"
       ],
       "tests": [
         "python -m pytest -q tests/test_longshot_closeup.py tests/test_longshot_studio.py - 5 passed",
-        "ffprobe 168 decoded frames per MP4, 7s. Reviewed frames 0,31,78,118,167."
+        "ffprobe 168 decoded frames per MP4, 7s. Reviewed frames 0,31,78,118,167.",
+        "CINE-02b: 5 passed, 0 failed or skipped. ffprobe 1920x1080 168 frames per film. Reviewed 0,31,74,89,118,167 and clay 0,89,167."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-studio.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/studio-clay.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/studio-comparison.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/studio-review.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/studio-review.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-1080p.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-1080p-clay.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-1080p-review.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-clay-check.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-before-after.mp4"
       ],
       "remaining": [
-        "Refine hairline, temple shading, shoulder fit and mouth shapes. Artistic review pending."
+        "Review hair strand definition and silent mouth shapes against Arcade reference for final artistic acceptance."
       ]
     },
     {

@@ -16,12 +16,18 @@ def test_studio_body_has_blended_neck_and_facial_controls():
     nodes = {node["name"]: node for node in doc["nodes"]}
     body = nodes["LongshotBody"]
     joints = [doc["nodes"][j]["name"] for j in doc["skins"][body["skin"]]["joints"]]
-    for part in ("Neck knit", "Yoke", "Jacket"):
+    for part in ("Neck knit", "Yoke", "Jacket", "Buckle", "Mouth", "Incisors"):
         assert nodes[part]["skin"] == body["skin"]
     mesh = doc["meshes"][body["mesh"]]
-    assert set(mesh["extras"]["targetNames"]) == {"Blink", "Concern", "Speak"}
+    assert set(mesh["extras"]["targetNames"]) == {"Blink", "Concern", "Speak", "Round"}
     prim, = mesh["primitives"]
-    assert len(prim["targets"]) == 3
+    assert len(prim["targets"]) == 4
+    for target in prim["targets"]:
+        delta = doc["accessors"][target["POSITION"]]
+        assert max(abs(v) for v in delta["min"] + delta["max"]) > 0.001
+    for part in ("Neck knit", "Harness", "Shoulder panels"):
+        garment = doc["meshes"][nodes[part]["mesh"]]
+        assert "TEXCOORD_0" in garment["primitives"][0]["attributes"]
     assert {"TEXCOORD_0", "TEXCOORD_1"} <= prim["attributes"].keys()
 
     def vectors(name):

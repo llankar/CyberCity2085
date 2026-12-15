@@ -7,6 +7,6 @@ void fragment(){
 	skin = mix(vec3(0.09,0.10,0.13),skin,1.0-UV2.y);
 	ALBEDO = skin * 0.72;
 	EMISSION = skin * 0.28;
-	ROUGHNESS = 0.78;
-	SPECULAR = 0.12;
+	ROUGHNESS = 0.64;
+	SPECULAR = 0.16;
 }

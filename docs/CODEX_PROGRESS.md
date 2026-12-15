@@ -2,6 +2,8 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
+- CINE-02b DONE. Passe artistique Blender/Godot, ville neon, tenue, regard et levres. 5 tests passes, 0 echec, 0 ignore. Deux MP4 1080p de 168 images, 6 poses texturees et 3 sans texture inspectees. Preuves et fichiers dans CODEX_PROGRESS.json. CINE-02 IN_PROGRESS : valider les meches et la diction muette contre la reference Arcade.
+
 - CINE-LONGSHOT-STUDIO - IN_PROGRESS. CINE-02a DONE. Blender, GLB, scene Godot et tests listes dans CODEX_PROGRESS.json. 5 tests reussis. 168 images par film, comparaison aux images 0, 31, 78, 118 et 167. CINE-02 reste ouvert pour cheveux, tempes, epaules, articulation des levres et validation artistique. [Reproduction](longshot_closeup.md).
 
 - CINE-LONGSHOT-CLOSEUP - IN_PROGRESS. Prototype Godot autonome avec texture de visage calquee sur le portrait Arcade, avec relief du visage et cadrage reajustes, 168 images rendues et captures inspectees. Tete et cou continus, comparaison avec la texture et 3 tests reussis. UV de la tenue fixes aux sommets, six images inspectees et comparaison sans texture dans longshot-comparison.mp4. Doublure corrigee, mediane du col gauche 0 puis 42 sur 255 sur les 12 dernieres images. Cou prolonge vers le buste et ancre sur spine_03, trois angles inspectes avec et sans texture. Raccord du col corrige en mouvement, 8 images inspectees et 3 tests reussis. Tete abaissee de 35 mm, images 0, 78 et 167 comparees, 3 tests reussis. Suite : rig facial et animation de dialogue. Voir [le prototype](longshot_closeup.md).
