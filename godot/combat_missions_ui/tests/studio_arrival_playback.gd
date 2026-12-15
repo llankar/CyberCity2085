@@ -24,6 +24,16 @@ func run() -> void:
 		quit(1)
 		return
 	var actor: Node3D = intro.actor
+	var name_tag: String = actor.get_meta("studio_identity")
+	var prop: Node3D = intro.guest_prop if name_tag != "rook" else intro.driver.hand_props
+	if not prop or not intro.driver.arrival or prop.get_child_count() == 0:
+		quit(1)
+		return
+	if name_tag != "wraith-7" and intro.driver.curl_meshes.size() < 2:
+		push_error("Missing glove pose")
+		quit(1)
+		return
+	print("ARRIVAL_LEAD ",name_tag)
 	if "--check-cast" in args:
 		var count := 0
 		for i in scene.player_units.size():
@@ -52,9 +62,15 @@ func run() -> void:
 			return
 		max_distance = maxf(max_distance,actor.position.distance_to(start))
 		if intro.elapsed >= 3.35:
-			var rig: Skeleton3D = intro.driver.target
-			var left := rig.get_bone_global_pose(rig.find_bone("FootL")).origin
-			var right := rig.get_bone_global_pose(rig.find_bone("FootR")).origin
+			var left: Vector3
+			var right: Vector3
+			if name_tag == "wraith-7":
+				left = intro.driver.parts.FootL.global_position
+				right = intro.driver.parts.FootR.global_position
+			else:
+				var rig: Skeleton3D = intro.driver.target
+				left = rig.get_bone_global_pose(rig.find_bone("FootL")).origin
+				right = rig.get_bone_global_pose(rig.find_bone("FootR")).origin
 			if absf(left.y-right.y) > .005 or not actor.position.is_equal_approx(intro.end):
 				push_error("Unbalanced arrival "+str(left)+" "+str(right))
 				quit(1)
@@ -73,6 +89,10 @@ func run() -> void:
 		frame += 1
 		await process_frame
 	await process_frame
+	if name_tag != "rook" and is_instance_valid(prop):
+		push_error("Cinematic prop leaked into combat")
+		quit(1)
+		return
 	if actor.transform != before or scene.player_units != units or scene.enemy_units != enemies or not scene.can_process():
 		push_error("Gameplay state changed")
 		quit(1)

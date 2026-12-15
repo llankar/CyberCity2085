@@ -6,6 +6,8 @@ const SCALE := 1.25
 var player: AnimationPlayer
 var studio_model: Node3D
 var source: Skeleton3D
+var arrival := false
+var arrival_transform := Transform3D.IDENTITY
 var parts := {}
 var joints := {}
 
@@ -70,6 +72,17 @@ func sync_pose() -> void:
 
 	if player.assigned_animation == "Walk":
 		walk(TAU*player.current_animation_position/player.get_animation("Walk").length)
+
+	if arrival:
+		var frame := source.global_basis * SCALE
+		parts.ArmR.global_basis = frame * Basis(Vector3.RIGHT,-.21)
+		parts.ForearmR.global_basis = frame * Basis(Vector3.RIGHT,-1.69)
+		var hand: Vector3 = source.to_local(parts.ForearmR.to_global(Vector3(0,-.415,0)))
+		arrival_transform = Transform3D(preload("res://scripts/studio_materials.gd").arrival_basis(),hand+Vector3(0,.085,0))
+
+func set_arrival(enabled: bool) -> void:
+	arrival = enabled
+	sync_pose()
 
 func walk(phase: float) -> void:
 	var shift := Vector3(.028*sin(phase),-.037-.022*cos(2*phase),0)

@@ -58,17 +58,24 @@ def test_native_studio_cast(tmp_path, filename):
         assert f"CAST p{i} {name} " in log, log
 
 
-@pytest.mark.parametrize("filename,option", [
-    ("city_exterior_neon_market_alley.png", ""),
-    ("cybercity_inner_08_police_records.png", ""),
-    ("wasteland_city_01_ruined_downtown.png", "--skip"),
-    ("cybercity_inner_08_police_records.png", "--expect-bypass"),
+@pytest.mark.parametrize("filename,option,solo", [
+    ("city_exterior_neon_market_alley.png", "", None),
+    ("cybercity_inner_08_police_records.png", "", None),
+    ("wasteland_city_01_ruined_downtown.png", "--skip", None),
+    ("cybercity_inner_08_police_records.png", "--expect-bypass", None),
+    *(("city_exterior_neon_market_alley.png", "", name)
+      for name in ("Longshot", "Null", "Oracle", "Wraith-7")),
+    ("wasteland_city_01_ruined_downtown.png", "--skip", "Null"),
 ])
-def test_arrival_returns_to_same_mission(tmp_path, filename, option):
+def test_arrival_returns_to_same_mission(tmp_path, filename, option, solo):
     engine = find_godot_executable()
     if not engine:
         pytest.skip("Godot is required")
     handoff = studio_handoff(tmp_path / "mission.json", filename)
+    if solo:
+        payload = json.loads(handoff.read_text(encoding="utf-8"))
+        payload["squad"] = [c for c in payload["squad"] if c["name"] == solo]
+        handoff.write_text(json.dumps(payload), encoding="utf-8")
     if option == "--expect-bypass":
         payload = json.loads(handoff.read_text(encoding="utf-8"))
         payload["accessibility"]["reduced_motion"] = True
@@ -83,4 +90,6 @@ def test_arrival_returns_to_same_mission(tmp_path, filename, option):
     log = result.stdout + result.stderr
     expected = "ARRIVAL_BYPASS" if option == "--expect-bypass" else "PLAYBACK_RETURN"
     assert result.returncode == 0 and expected in log, log
+    if solo:
+        assert f"ARRIVAL_LEAD {solo.lower()}" in log and "inconsistent" not in log, log
     assert "SCRIPT ERROR" not in log and "SHADER ERROR" not in log, log

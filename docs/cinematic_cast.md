@@ -157,7 +157,7 @@ or artistic continuity. The isolated review has no terrain or fog.
 Inspected five-Idle.png, five-Walk.png and wraith-full-rig.png in the
 preview directory. The waist now connects to the chest. The head and
 shoulders remain framed in the dialogue shot. Reproduce the group walk
-with --quarter --arrival --clip=Walk --sample=0.1. Only Rook uses the
+with --quarter --arrival --clip=Walk --sample=0.1. In that early study only Rook used the
 provisional arrival pose. Next verify native selection and visibility,
 retain equipment on scanned actors and inspect the other actions.
 
@@ -215,7 +215,7 @@ on the GLB meshes. They cannot establish artistic parity.
 ### Rook deployment playback
 
 New interactive native missions launched via --handoff or a campaign
-session play the 4.2 second arrival when Rook is deployed and has a path.
+session play the 4.2 second arrival when a deployed studio agent has a path.
 The resume branch returns first. Reduced motion bypasses the opening.
 Escape or accept skips the shot. The scene uses a dedicated viewport,
 shares terrain and lights, suspends mission processing and restores hidden
@@ -362,3 +362,7 @@ Wraith uses five shared finishes per instance. The tactical test checks one shad
 ### Entry stop in double support
 
 The remaining distance determines the phase, ending at half a cycle. The test checks the actual FootL and FootR joint heights within 5 mm in rig space after 3.35 s and the final actor position. Neon Market and Police Records passed playback, Ruined Downtown passed skip. Six GPU frames of Neon Market in rook-landing-v2.png show torso and framing during the stop. Feet leave the frame during the push-in. The 122-row historical matrix predates this check. Remote batch seven verified at 820a602ef.
+
+### Solo entries
+
+The shot considers deployed studio agents with a usable path. Longshot, Oracle and Null now have the same continuous hand and glove deformation as Rook. Wraith uses a rigid arm and taller camera rig. Their catalogue bodies do not export separate hand props. The shot temporarily instances the shared visual from the samurai catalogue and frees it on return, including skip. This is a cinematic stand-in and does not reflect individual loadouts. Inventory and campaign data stay unchanged. Solo Neon Market Alley frames at 0.54, 2.1 and 3.7 seconds are in solo-arrivals.png. The corrected robot camera keeps the helmet in frame but reveals the set edge at lower left. The four-target Longshot export assertion failed after adding Curl. The updated exact five-target assertion and all four paired glove checks passed.

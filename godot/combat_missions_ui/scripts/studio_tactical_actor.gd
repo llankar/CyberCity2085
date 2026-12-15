@@ -18,6 +18,7 @@ var joints := {}
 var rigify := false
 var hand_props: Node3D
 var arrival := false
+var arrival_transform := Transform3D.IDENTITY
 var previous_visibility := {}
 var previous_finish := {}
 var curl_meshes: Array[MeshInstance3D] = []
@@ -70,10 +71,10 @@ func bind(actor: Node3D, identity: String) -> bool:
 	actor.set_meta("walk_facing_offset",0.0)
 	studio_model = model
 	source.add_child(model)
+	for part: MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
+		if part.get_blend_shape_count() and part.find_blend_shape_by_name("Curl") >= 0:
+			curl_meshes.append(part)
 	if rigify:
-		for part: MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
-			if part.get_blend_shape_count() and part.find_blend_shape_by_name("Curl") >= 0:
-				curl_meshes.append(part)
 		# Keep the original action visibility switches on the rigid props.
 		hand_props = Node3D.new()
 		hand_props.name = "StudioHandProps"
@@ -145,7 +146,7 @@ func sync_pose() -> void:
 		var sign_x := 1.0 if side == "L" else -1.0
 		if walking:
 			stride(side,sign_x,phase)
-			if not rigify:
+			if not rigify and not (arrival and side == "R"):
 				continue
 		var upper := point("Forearm"+side)-point("Arm"+side)
 		var lower := point("Hand"+side)-point("Forearm"+side)
@@ -155,7 +156,7 @@ func sync_pose() -> void:
 			var folded := smoothstep(.08,.22,-sign_x*(chest.inverse()*upper).x)
 			upper = upper.lerp(chest*Vector3(.06*sign_x,-.23,.06),folded)
 			lower = lower.lerp(chest*Vector3(-.14*sign_x,.035,.23),folded)
-		if arrival and rigify and side == "R":
+		if arrival and side == "R":
 			var chest := delta_basis("Chest")
 			upper = chest*Vector3(.06*sign_x,-.23,.04)
 			lower = chest*Vector3(-.055*sign_x,.055,.24)
@@ -163,7 +164,7 @@ func sync_pose() -> void:
 		var base := delta_basis("Pelvis")
 		aim("Arm"+side,Vector3(.123*sign_x,-.176,.003),upper,torso)
 		aim("Forearm"+side,Vector3(.118*sign_x,-.104,.163),lower,torso)
-		if arrival and rigify and side == "R":
+		if arrival and side == "R":
 			var arm := target.find_bone("ForearmR")
 			var frame := target.get_bone_global_pose(arm).basis * target.get_bone_global_rest(arm).basis.inverse()
 			rotate_joint("ForearmR",Basis(lower.normalized(),1.42)*frame)
@@ -173,33 +174,34 @@ func sync_pose() -> void:
 		aim("Shin"+side,Vector3(.061*sign_x,-.377,-.032),point("Foot"+side)-point("Shin"+side),base)
 		rotate_joint("Foot"+side,delta_basis("Foot"+side))
 
-	if hand_props:
+	if hand_props or arrival:
 		var arm := target.find_bone("ForearmR")
 		var deformation := target.get_bone_global_pose(arm)*target.get_bone_global_rest(arm).affine_inverse()
 		var palm := deformation * Vector3(-.434,1.052,.204)
 		var frame := source.get_bone_global_pose(joints.HandR).basis
 		if arrival:
-			frame = Basis(Vector3.RIGHT,.12)*Basis(Vector3(-.975,.217,.048),Vector3(.158,.523,.837),Vector3(.157,.824,-.544)).orthonormalized()
+			frame = preload("res://scripts/studio_materials.gd").arrival_basis()
 			palm += Vector3(.016,.099,-.005)
-		hand_props.transform = Transform3D(frame,palm*BODY_SCALE)
+		arrival_transform = Transform3D(frame,palm*BODY_SCALE)
+		if hand_props:
+			hand_props.transform = arrival_transform
 
 func set_arrival(enabled: bool) -> void:
-	if arrival == enabled or not hand_props:
+	if arrival == enabled:
 		return
 	arrival = enabled
 	for part in curl_meshes:
 		part.set_blend_shape_value(part.find_blend_shape_by_name("Curl"),1.0 if enabled else 0.0)
+	if not hand_props:
+		sync_pose()
+		return
 	for prop: Node3D in get_parent().get_meta("drawn_equipment",[]):
 		if enabled:
 			previous_visibility[prop] = prop.visible
 			prop.show()
 			if prop is MeshInstance3D:
 				previous_finish[prop] = prop.material_override
-				var finish := ShaderMaterial.new()
-				finish.shader = preload("res://shaders/studio_alloy.gdshader")
-				finish.set_shader_parameter("paint",Color("#485165"))
-				finish.set_shader_parameter("surface_data",preload("res://scripts/studio_materials.gd").texture_for("alloy"))
-				prop.material_override = finish
+				prop.material_override = preload("res://scripts/studio_materials.gd").arrival_finish()
 		else:
 			prop.visible = previous_visibility[prop]
 			if prop is MeshInstance3D:

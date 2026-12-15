@@ -21,6 +21,7 @@ var forward: Vector3
 var side := 1.0
 var elapsed := 0.0
 var finished := false
+var guest_prop: Node3D
 var previous_clip: StringName
 var previous_time := 0.0
 
@@ -32,41 +33,37 @@ func begin(scene: Node) -> bool:
 	if not scene.visual_mode or not field.has_environment_model():
 		return false
 	field.sync_environment_actors(scene._unit_tokens,"p%d"%scene.active_player_index)
-	var cell: Vector2i
 	for i in scene.player_units.size():
 		var entry: Dictionary = field._actor_models.get("p%d"%i,{})
-		if not entry.is_empty() and entry.model.visible and entry.model.get_meta("studio_identity","") == "rook":
+		if entry.is_empty() or not entry.model.visible or not entry.model.has_meta("studio_identity"):
+			continue
+		var candidate: AnimationPlayer = entry.model.get_meta("animation_player")
+		if candidate.assigned_animation.is_empty() or not candidate.has_animation("Walk"):
+			continue
+		var route := entry_route(scene.player_units[i].position)
+		if route != Vector2i.ZERO:
 			actor = entry.model
-			cell = scene.player_units[i].position
+			forward = -Vector3(route.x,0,route.y).normalized()
+			start = actor.position+Vector3(route.x,0,route.y)
 			break
 	if not actor:
 		return false
-	var available: Array[Vector2i] = field.reachable_cells(cell,3)
-	var distance := 0
-	var direction := Vector2i.ZERO
-	for axis in [Vector2i.RIGHT,Vector2i.DOWN,Vector2i.LEFT,Vector2i.UP]:
-		for step in range(1,4):
-			if cell+axis*step not in available:
-				break
-			if step > distance:
-				distance = step
-				direction = axis
-	if distance == 0:
-		return false
+	var distance := start.distance_to(actor.position)
 	driver = actor.get_meta("studio_driver")
 	player = actor.get_meta("animation_player")
 	original = actor.transform
-	forward = -Vector3(direction.x,0,direction.y)
 	# The native grid is centred at the origin. Put the lens on the
 	# outside of the route so the background extends into the level.
 	side = -1.0 if Vector3.UP.cross(forward).dot(actor.position) < 0 else 1.0
 	# Keep space in front of the performer at a dead-end spawn.
 	end = actor.position-forward*minf(.72,distance*.3)
-	start = actor.position-forward*distance
 	previous_clip = player.assigned_animation
 	previous_time = player.current_animation_position
-	if previous_clip.is_empty() or not player.has_animation("Walk"):
-		return false
+	if actor.get_meta("studio_identity") != "rook":
+		guest_prop = borrow_prop()
+		if not guest_prop:
+			return false
+		driver.source.add_child(guest_prop)
 	name = "StudioArrival"
 	camera = Camera3D.new()
 	view = SubViewport.new()
@@ -132,6 +129,40 @@ func begin(scene: Node) -> bool:
 	pose(0)
 	return true
 
+func entry_route(cell: Vector2i) -> Vector2i:
+	var available: Array[Vector2i] = field.reachable_cells(cell,3)
+	var distance := 0
+	var direction := Vector2i.ZERO
+	for axis in [Vector2i.RIGHT,Vector2i.DOWN,Vector2i.LEFT,Vector2i.UP]:
+		for step in range(1,4):
+			if cell+axis*step not in available:
+				break
+			if step > distance:
+				distance = step
+				direction = axis
+	return direction*distance
+
+# The other catalogue bodies bake their accessories into one surface.
+# Use a temporary instance of the squad prop for the shot only.
+func borrow_prop() -> Node3D:
+	var packed: PackedScene = field._load_actor_scene("individual/agent_samurai")
+	if not packed:
+		return null
+	var donor := packed.instantiate()
+	var mount := Node3D.new()
+	mount.name = "ArrivalProp"
+	var finish := preload("res://scripts/studio_materials.gd").arrival_finish()
+	for mesh: MeshInstance3D in donor.find_children("EquipmentDrawn_*","MeshInstance3D",true,false):
+		mesh.owner = null
+		mesh.reparent(mount,false)
+		mesh.material_override = finish
+		mesh.show()
+	donor.free()
+	if mount.get_child_count() == 0:
+		mount.free()
+		return null
+	return mount
+
 func conceal(item: Node3D) -> void:
 	if item.visible:
 		hidden.append(item)
@@ -144,8 +175,9 @@ func frame_shot(time: float) -> void:
 	actor.rotation.y = atan2(forward.x,forward.z)
 	var push := smoothstep(.3,4.0,time)
 	var lateral := Vector3.UP.cross(forward)*side
-	var focus := actor.position+Vector3.UP*lerpf(1.02,1.33,push)
-	camera.position = focus+forward*lerpf(1.98,1.06,push)+lateral*lerpf(1.68,1.22,push)+Vector3.UP*lerpf(1.35,.58,push)
+	var size := 1.18 if actor.get_meta("studio_identity") == "wraith-7" else 1.0
+	var focus := actor.position+Vector3.UP*lerpf(1.02,1.33,push)*size
+	camera.position = focus+(forward*lerpf(1.98,1.06,push)+lateral*lerpf(1.68,1.22,push)+Vector3.UP*lerpf(1.35,.58,push))*size
 	camera.fov = lerpf(36,38,push)
 	camera.look_at(focus)
 
@@ -157,6 +189,8 @@ func pose(time: float) -> void:
 	var phase := fposmod(.5 - actor.position.distance_to(end)/cycle,1.0)
 	player.seek(player.current_animation_length*phase,true)
 	driver.sync_pose()
+	if guest_prop:
+		guest_prop.transform = driver.arrival_transform
 	fade.color = Color(0,0,0,maxf(1-smoothstep(0,.35,time),smoothstep(3.84,DURATION,time)))
 
 func _input(event: InputEvent) -> void:
@@ -187,6 +221,8 @@ func finish() -> void:
 	actor.transform = original
 	player.play(previous_clip)
 	player.seek(previous_time,true)
+	if guest_prop:
+		guest_prop.free()
 	driver.set_arrival(false)
 	for item in hidden:
 		item.show()

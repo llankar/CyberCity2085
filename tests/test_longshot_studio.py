@@ -38,9 +38,9 @@ def test_studio_body_has_blended_neck_and_facial_controls(studio_document):
     for part in ("Neck knit", "Yoke", "Jacket", "Buckle", "Mouth", "Incisors"):
         assert nodes[part]["skin"] == body["skin"]
     mesh = doc["meshes"][body["mesh"]]
-    assert set(mesh["extras"]["targetNames"]) == {"Blink", "Concern", "Speak", "Round"}
+    assert set(mesh["extras"]["targetNames"]) == {"Blink", "Concern", "Speak", "Round", "Curl"}
     prim, = mesh["primitives"]
-    assert len(prim["targets"]) == 4
+    assert len(prim["targets"]) == 5
     for target in prim["targets"]:
         delta = doc["accessors"][target["POSITION"]]
         assert max(abs(v) for v in delta["min"] + delta["max"]) > 0.001

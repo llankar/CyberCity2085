@@ -147,7 +147,13 @@
         "godot/combat_missions_ui/scripts/studio_human.gd",
         "godot/combat_missions_ui/scripts/studio_tactical_actor.gd",
         "tools/verify_studio_arrivals.py",
-        "docs/cinematic_arrival_checks.csv"
+        "docs/cinematic_arrival_checks.csv",
+        "godot/combat_missions_ui/cinematics/longshot_studio.glb",
+        "godot/combat_missions_ui/cinematics/null_studio.glb",
+        "godot/combat_missions_ui/cinematics/oracle_studio.glb",
+        "godot/combat_missions_ui/scripts/studio_materials.gd",
+        "godot/combat_missions_ui/scripts/studio_tactical_robot.gd",
+        "tests/test_longshot_studio.py"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -155,7 +161,8 @@
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (67 passed, 13 subtests passed, 0 failed, 0 skipped). Police Records full playback and reduced motion, Ruined Downtown keyboard skip.",
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (74 passed, 13 subtests passed, 0 failed or skipped). python -m tools.verify_studio_arrivals E:/CyberCity2085-3d-runtime/previews/arrival-matrix-01 --workers 3",
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (76 passed, 13 subtests passed, zero failures or skips). GPU 3 maps x 3 times. Recorded full return on Neon Market Alley.",
-        "python -m pytest -q tests/test_studio_native_cast.py -x (13 passed, zero failures or skips)."
+        "python -m pytest -q tests/test_studio_native_cast.py -x (13 passed, zero failures or skips).",
+        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (89 passed, 13 subtests, one stale four-target assertion failed). Updated exact set and count, pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py -k 'arrival_hand or blended_neck' passed 5, deselected 39."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -163,12 +170,14 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-police-records.mp4 (1920x1080 101 frames 24 fps), rook-insertion-review.png, entrywaste{0.54,2.1,3.7}.png.",
         "docs/cinematic_arrival_checks.csv and per-map logs in E:/CyberCity2085-3d-runtime/previews/arrival-matrix-01. 122/122 map identities, 92 GLBs at 718afb682. Five models, Rook playback 101 frames and state restoration. Headless only.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-neon-market.mp4 (1920x1080 101 frames), neon-review.png, edge-*.png. Small residual background slivers.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-landing-v2.mp4 and .png, Neon Market Alley 101 frames 1080p, CAST_PRESENT 5 and PLAYBACK_RETURN 101"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-landing-v2.mp4 and .png, Neon Market Alley 101 frames 1080p, CAST_PRESENT 5 and PLAYBACK_RETURN 101",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/solo-arrivals.png and review-solo-* on Neon Market Alley"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
         "Check the last walking pose, remaining 119 framings, other deployments and latest assets across the matrix. Next clothing pass on Longshot against agent_male_49.png.",
-        "Rerun all handoffs with final foot pose test. Review other maps and support groups without Rook."
+        "Rerun all handoffs with final foot pose test. Review other maps and support groups without Rook.",
+        "Check per-map lead variation, edge of scenery in wide Wraith shot, common cinematic accessory versus individual equipment."
       ]
     },
     {

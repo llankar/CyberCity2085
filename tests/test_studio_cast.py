@@ -266,3 +266,17 @@ def test_wraith_shoulder_guards_move_with_their_own_arm():
         assert len(left) == len(right) == 1 and left != right
     assert len(attached("Chassis", "Collar loom")) == 6
     assert len(attached("Chassis", "Neck spindle")) == 1
+
+
+@pytest.mark.parametrize("agent", ["rook", "longshot", "oracle", "null"])
+def test_arrival_hand_and_glove_both_deform(agent):
+    raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics" / f"{agent}_studio.glb").read_bytes()
+    length = struct.unpack_from("<I", raw, 12)[0]
+    doc = json.loads(raw[20:20+length])
+    nodes = {node["name"]: node for node in doc["nodes"] if "mesh" in node}
+    for label in (agent.title()+"Body", "Gloves"):
+        mesh = doc["meshes"][nodes[label]["mesh"]]
+        index = mesh["extras"]["targetNames"].index("Curl")
+        part, = mesh["primitives"]
+        delta = doc["accessors"][part["targets"][index]["POSITION"]]
+        assert max(abs(x) for x in delta["min"]+delta["max"]) > .01

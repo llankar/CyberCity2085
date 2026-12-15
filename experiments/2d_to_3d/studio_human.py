@@ -450,9 +450,8 @@ def glove_pose(obj):
 def export_actor(locks):
     boots()
     glove = shell("Gloves", lambda x,y,z: abs(x)>3.38 and z>1.09 and y<3.6, leather, .004)
-    if actor == "Rook":
-        glove_pose(body)
-        glove_pose(glove)
+    glove_pose(body)
+    glove_pose(glove)
     # Keep swept locks together for skinning and draw submission.
     bpy.ops.object.select_all(action="DESELECT")
     for mat in locks:

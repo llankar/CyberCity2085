@@ -1591,6 +1591,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-MATERIALS Check gaze and speech transitions against dialogue-v2, next review Wraith-7.
 - [ ] CINE-WRAITH-7-STUDIO Verifier la lecture des materiaux de Wraith-7 en mouvement.
 - [ ] CINE-WRAITH-7-STUDIO Revoir la mandibule et les optiques en mouvement, cheveux et expressions humaines.
+- [ ] CINE-INTRO Varier le premier role entre les cartes et verifier la limite du decor sur le plan large de Wraith-7.
 - [ ] CINE-INTRO Verifier les autres cartes et les equipes sans Rook apres le raccord de marche.
 - [ ] CINE-INTRO Review the end pose and the other 119 framings after three GPU samples per map on the first three maps.
 - [ ] CINE-INTRO IN_PROGRESS. Rook enabled at native interactive deployment. Headless playback and return on 122 maps, skip and reduced motion sampled, zero final approvals. Cover other deployments and review each map. Follow tactical integration with a map-specific arrival, weapon already drawn, for every entry in [the inventory](cinematic_maps.csv).
