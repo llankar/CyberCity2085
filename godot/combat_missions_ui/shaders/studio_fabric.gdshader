@@ -7,6 +7,7 @@ render_mode cull_disabled;
 uniform vec4 dye : source_color;
 uniform bool hair;
 uniform bool plate;
+uniform bool leather;
 uniform sampler2D surface_data : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float density = 4.0;
 
@@ -24,12 +25,19 @@ void fragment() {
 		EMISSION = dye.rgb*rim*.39;
 	} else {
 		vec4 detail = texture(surface_data, UV*density);
-		float polish = plate ? .55 : .026;
+		float occlusion = clamp(COLOR.r, .25, 1.);
+		float polish = plate ? .55 : (leather ? .072 : .018);
+		float nap = texture(surface_data, UV*.82 + vec2(.31,.67)).r;
+		float grain = mix(.83,1.14,nap);
 		ALBEDO = mix(dye.rgb*(.39+.48*detail.r),vec3(.39,.38,.42),detail.a*polish*.66);
-		ROUGHNESS = .10 + .83*detail.g;
+		ALBEDO *= grain * mix(.18,1.,occlusion);
+		AO = occlusion;
+		ROUGHNESS = clamp(.1 + .83*detail.g + (nap-.5)*.11,.18,.96);
 		METALLIC = plate ? .48+.38*detail.a : 0.;
-		SPECULAR = plate ? .43 : .26;
+		SPECULAR = plate ? .43 : (leather ? .34 : .18);
+		RIM = plate ? .0 : (leather ? .065 : .19);
+		RIM_TINT = .65;
 		NORMAL = studio_bump(VERTEX,NORMAL,detail.b,plate ? .00029 : .00018);
-		EMISSION = dye.rgb*rim*.12;
+		EMISSION = dye.rgb*rim*.054*occlusion;
 	}
 }

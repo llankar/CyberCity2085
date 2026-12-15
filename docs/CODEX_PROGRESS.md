@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Quatre groupes publies et verifies jusqu'a 94f6c1ae8. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-MATERIALS IN_PROGRESS. Objectif etendu : viser la qualite BG3 aussi pour les corps entiers, les textures des vetements et les armures des cinq agents. 4 humains avec plis, renforts et occlusion de contact, veste de Rook reconstruite. 64 tests et 13 sous-tests passes, aucun echec ni saut. 0/5 validations artistiques. Suite : mains et tenue en mouvement, equipement, armures et autres silhouettes. Preuves dans CODEX_PROGRESS.json.
+
 - CINE-INTRO IN_PROGRESS. Deux essais de cadrage 3D avec Rook, retour de pose verifie sur Police Records et Ruined Downtown. 0/122 intros validees. Suite : corriger l'accessoire, verifier lecture et saut puis activer le lancement en partie.
 
 - CINE-TACTICAL IN_PROGRESS. 5/5 modeles charges via mission Godot, 2/122 cartes testees, 0/122 intros. 60 tests et 13 sous-tests passes, aucun echec ni saut. Suite : accessoires des scans et premiere arrivee en decor reel. Limites et preuves dans CODEX_PROGRESS.json et [suivi](cinematic_cast.md).

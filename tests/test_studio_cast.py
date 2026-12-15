@@ -1,6 +1,8 @@
 """Check the cinematic cast against the same selection logic used by Arcade."""
 from pathlib import Path
+import json
 import os
+import struct
 import subprocess
 from types import SimpleNamespace
 
@@ -112,3 +114,32 @@ def test_surface_data_contains_four_nonconstant_channels(kind):
         assert bitmap.mode == "RGBA"
         assert bitmap.size == (1024, 1024)
         assert all(high - low > 20 for low, high in bitmap.getextrema())
+
+
+@pytest.mark.parametrize("agent", ["longshot", "rook", "oracle", "null"])
+def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
+    raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics" / f"{agent}_studio.glb").read_bytes()
+    length = struct.unpack_from("<I", raw, 12)[0]
+    doc = json.loads(raw[20:20 + length])
+    nodes = {node["name"]: node for node in doc["nodes"] if "mesh" in node}
+    body = nodes[agent.title() + "Body"]
+    expected = ["Jacket", "Trousers", "Knee reinforcement", "Leg seam", "Gloves"]
+    if agent == "rook":
+        expected += ["Jacket wrap", "Jacket saddle", "Jacket sleeve cap",
+                     "Jacket epaulette", "Pocket welt", "Zip tooth"]
+    for label in expected + [body["name"]]:
+        node = nodes[label]
+        assert node["skin"] == body["skin"]
+        prim = doc["meshes"][node["mesh"]]["primitives"][0]
+        attrs = prim["attributes"]
+        assert {"COLOR_0", "TEXCOORD_0", "WEIGHTS_0", "JOINTS_0"} <= attrs.keys()
+        if label not in ("Trousers", "Jacket"):
+            continue
+        colour = doc["accessors"][attrs["COLOR_0"]]
+        view = doc["bufferViews"][colour["bufferView"]]
+        start = 28 + length + view.get("byteOffset", 0) + colour.get("byteOffset", 0)
+        channel = struct.Struct("<" + {5121: "B", 5123: "H", 5126: "f"}[colour["componentType"]])
+        channels = {"VEC3": 3, "VEC4": 4}[colour["type"]]
+        stride = view.get("byteStride", channels * channel.size)
+        values = [channel.unpack_from(raw, start + i * stride)[0] for i in range(colour["count"])]
+        assert min(values) < .85 * max(values), label

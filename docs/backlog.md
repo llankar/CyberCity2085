@@ -1581,6 +1581,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] CINE-02c Compare the Arcade portrait and two renders, inspect blinks and collar, correct tooth silhouette and mouth lighting.
 - [x] CINE-CAST-01 Verify five Arcade identities and render Wraith-7 in colour and clay.
 - [x] CINE-CAST-ROOK Render the first Rook study with an individual face, outfit and dialogue.
+- [ ] CINE-BODY IN_PROGRESS. Target BG3 quality for all five bodies, garment textures and armour. Four human garments now use contact shading. Check anatomy, hands, seams and silhouette in motion.
 - [ ] CINE-TACTICAL IN_PROGRESS. Five agents integrated on the native battlefield. Selection and movement tested on two maps. Restore equipment, check remaining actions, maps and packaging. Use the detailed agent models in all tactical battles and verify the animation sets.
 - [ ] CINE-INTRO IN_PROGRESS. Rook camera studies on two maps, zero final approvals. Follow tactical integration with a map-specific arrival, weapon already drawn, for every entry in [the inventory](cinematic_maps.csv).
 - [x] CINE-CAST-03 Render Oracle and Null and compare both studies with Arcade.

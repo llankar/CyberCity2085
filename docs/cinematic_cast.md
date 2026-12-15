@@ -1,5 +1,11 @@
 # Arcade cast close-ups
 
+**Mandatory art direction.** Aim for BG3-level finish across the whole
+body, including clothing textures and armour for all five original agents.
+Review anatomy, hand poses, weight and drape, contact shadows, hardware,
+seams and material response in motion at both camera distances. Require a
+rendered comparison before signing off each agent.
+
 **Standing goal instruction for Git.** After each checkpoint fetch origin
 and publish the oldest five unpublished commits to origin/main in one
 fast-forward push. Repeat for each complete group of five. Keep any
@@ -191,3 +197,17 @@ to clear the wall. Ruined Downtown needed the opposite angle to keep the
 map edge out of the centre. Both studies remain provisional. The rigid
 prop looks incomplete, fingers are open and some background edges remain
 visible. Standard missions do not launch the study yet.
+
+### Full-body tailoring pass
+
+Rebuilt all four human Blender files and GLBs. The rest-pose cloth bake
+casts twelve short rays per vertex. Godot uses the exported colour channel
+to shade contacts. Body colour channels carry skin detail coordinates and
+local neck shading. Rook has an entirely new jacket wrap, collar underlap,
+pockets, zipper, badges and shoulder panels. Reviewed the closeup and the
+Police Records walk. Compare rook-tailoring-comparison.png (before on the
+left), rook-tailored.png and tailored-Walk.png in the preview directory.
+Shoulder seams still show overlap. Fingers, the handheld prop, the hair
+boundary, other agents' coats and armour and refreshed movies remain open.
+The 64 tests verify specific features, including actual colour attributes
+on the GLB meshes. They cannot establish artistic parity.

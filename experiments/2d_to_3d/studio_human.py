@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 import bpy
+from studio_cloth_detail import reinforce, shade_clothing
 import numpy as np
 from mathutils import Vector
 
@@ -70,6 +71,10 @@ def sculpt(x, y, z):
     z += 0.055 * bell((y - 7.43) / 0.09) * smooth(1.0, 1.39, z)
     z -= 0.32 * bell((y - 4.45)/0.55) * smooth(0.75, 1.27, z)
     if actor == "Rook":
+        # Athletic rib cage, softer transition from obliques to the pelvis.
+        trunk = 1-smooth(1.86, 2.22, abs(x))
+        x *= 1 + trunk*(.095*bell((y-3.15)/1.21)-.084*bell((y-.06)/1.25))
+        z -= trunk*.17*bell((y-2.0)/1.64)*smooth(.3,1.3,z)
         x *= 1 - .073*jaw + .044*bell((y-7.03)/.17)
         z += .052*bell((y-6.28)/.16)*smooth(.9,1.3,z)
     elif actor == "Oracle":
@@ -79,6 +84,14 @@ def sculpt(x, y, z):
         x *= 1 - .16*jaw - .095*shoulder - .071*bell((y-6.12)/.37)
         z -= .065*bell((y-7.44)/.13)*smooth(.9,1.3,z)
         z -= .043*bell((y-6.94)/.13)*smooth(1.47,1.62,z)
+    # The clavicle arcs into the shoulder and the two sternomastoid
+    # tendons narrow towards the hollow above the sternum.
+    front = smooth(.18,.67,z)
+    clavicle = 5.19 + .27*math.sin(1.82*abs(x))
+    tendon = .17+.46*(y-5.22)
+    z += front*(.108*bell((y-clavicle)/.14)*smooth(.04,.44,abs(x))*smooth(1.8,1.3,abs(x))
+                + .087*bell((abs(x)-tendon)/.12)*bell((y-5.76)/.63)
+                - .078*bell(x/.19)*bell((y-5.3)/.23))
     # Leave space for the outsole and padded toe box inside the boot.
     if y < -7.1:
         inset = smooth(-7.1, -7.78, y)
@@ -155,7 +168,8 @@ def mesh(name, points, polygons, mat, bind=None):
         poly.use_smooth = True
     groups = {}
     for i, point in enumerate(points):
-        for label, weight in ({bind:1} if bind else weights(*point)).items():
+        influences = bind(*point) if callable(bind) else ({bind:1} if bind else weights(*point))
+        for label, weight in influences.items():
             if weight <= 0:
                 continue
             if label not in groups:
@@ -214,6 +228,18 @@ for i, v in enumerate(body.data.vertices):
     speak.data[i].co.z -= .0086 * mouth * smooth(6.616,6.604,y)
     round_lips.data[i].co.x -= .046 * x * mouth
     round_lips.data[i].co.y -= .004 * mouth
+# Pack a stable rest-space skin coordinate and soft neck occlusion in
+# vertex colours. Hair and animated mouth keep their own portrait UVs.
+anatomy = body.data.color_attributes.new(name="SkinDetail",type="FLOAT_COLOR",domain="POINT")
+body.data.color_attributes.active_color = anatomy
+for i, v in enumerate(body.data.vertices):
+    x, z, y = v.co*10
+    y -= 8.1676
+    notch = bell(x/.22)*bell((y-5.24)/.28)
+    neck_shadow = bell((y-5.99)/.46)*smooth(.35,.8,-z)
+    falloff = .25*bell((abs(x)-1.12)/.51)*bell((y-5.0)/.71)
+    value = 1-.22*notch-.39*neck_shadow-falloff
+    anatomy.data[i].color = (.5+.18*x, .20+.19*(y-4.3), value, 1)
 for loop in body.data.loops:
     uv.data[loop.index].uv = coords[loop.vertex_index]
     x, z, y = body.data.vertices[loop.vertex_index].co * 10
@@ -270,8 +296,31 @@ def shell(name, condition, mat, thickness):
     ids = sorted({i for face in selected for i in face})
     mapping = {old:new for new,old in enumerate(ids)}
     obj = mesh(name, [verts[i] for i in ids], [[mapping[i] for i in f] for f in selected], mat)
+    if name in ("Jacket", "Trousers"):
+        # Model compression folds on the garment before adding the lining.
+        apply(obj, "SUBSURF", levels=1)
+        obj.data.update()
+        shifts = []
+        for v in obj.data.vertices:
+            x, z, y = v.co*10
+            y -= 8.1676
+            if name == "Jacket":
+                stress = bell((abs(x)-3.14)/.68)
+                q = 10*(abs(x)-.53*y-.23*z)+1.68*math.sin(5*z+2*y)
+                ease = smooth(1.75,2.4,abs(x))*(.008+.036*stress)
+            else:
+                stress = bell((y+3.83)/.71)+.64*bell((y+1.45)/.72)
+                q = 15*y+4*abs(x)+3.6*z+1.52*math.sin(3*y+4*abs(x))
+                ease = smooth(-6,-4.8,y)*smooth(.6,-.6,y)*(.013+.046*stress)
+            shifts.append(v.normal.copy()*.1*ease*(1+.6*math.sin(q)+.21*math.cos(1.9*q)))
+        for v, shift in zip(obj.data.vertices, shifts):
+            v.co += shift
+        obj.data.update()
     apply(obj, "SOLIDIFY", thickness=thickness, offset=1.0)
-    apply(obj, "SUBSURF", levels=1)
+    if name not in ("Trousers","Jacket"):
+        apply(obj, "SUBSURF", levels=1)
+    if name == "Trousers":
+        reinforce(obj,grid,tube,apply,material,position)
     return obj
 
 
@@ -334,7 +383,18 @@ def export_actor(locks):
         bpy.context.view_layer.objects.active = parts[0]
         bpy.ops.object.join()
         bpy.ops.object.select_all(action="DESELECT")
+    # Repeated fasteners use a single skinned draw surface per material.
+    for prefix in ("Zip tooth", "Stud", "Rank", "Shoulder stitch", "Welt"):
+        parts = [o for o in bpy.context.scene.objects if o.name.startswith(prefix)]
+        if len(parts) < 2 or len({o.active_material for o in parts}) > 1:
+            continue
+        for part in parts:
+            part.select_set(True)
+        bpy.context.view_layer.objects.active = parts[0]
+        bpy.ops.object.join()
+        bpy.ops.object.select_all(action="DESELECT")
+    shade_clothing(bpy.context.scene)
     bpy.context.view_layer.objects.active = rig
     bpy.ops.wm.save_as_mainfile(filepath=str(studio/f"{actor}.blend"))
     bpy.ops.export_scene.gltf(filepath=str(output/f"{actor.lower()}_studio.glb"), export_animations=False,
-                              export_morph=True, export_skins=True, export_yup=True)
+                              export_vertex_color="ACTIVE", export_morph=True, export_skins=True, export_yup=True)

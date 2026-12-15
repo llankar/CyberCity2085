@@ -12,7 +12,9 @@ from mathutils.bvhtree import BVHTree
 from studio_human import (apply, body, cloth, export_actor, grid, material, position,
                           shell, smooth, sphere, steel, tube)
 
-green = material("Bottle green", (.022,.142,.085))
+from studio_tailoring import jacket
+
+green = material("Bottle green", (.009,.078,.042))
 lapel = material("Dark nylon", (.012,.048,.045))
 amber = material("Woven orange", (.93,.21,.023))
 ink = material("Ink", (.006,.021,.022))
@@ -20,31 +22,13 @@ copper = [material("Copper", (.32*f,.069*f,.008*f)) for f in (.35,.62,.86,1.1,1.
 
 # Open jacket with a ribbed tank top following the actor's chest.
 shell("Undersuit",lambda x,y,z: y < 4.17+.41*smooth(.0,1.0,abs(x)) or z<.1 and y<5.4,cloth,.004)
-shell("Jacket",lambda x,y,z: -.09<y<5.64 and (abs(x)>.54+.11*y or z<.1),green,.016)
+shell("Jacket",lambda x,y,z: abs(x)>1.59 and y>1.3 and y<5.68,green,.018)
 shell("Trousers",lambda x,y,z: y<.7,cloth,.009)
 for side in [-1,1]:
-    # A shaped waistband continues into the open front below the chest flap.
-    def lower_panel(t, f):
-        x = .47+.19*t+.84*f
-        z = 1.08+.68*t-.36*f-.24*f*f+.055*math.sin(9*t+2*f)
-        return (side*x, -.04+2.55*t-.12*f, z)
-    skirt = [[lower_panel(t,f) for f in np.linspace(0,1,18)] for t in np.linspace(0,1,26)]
-    panel = grid("Jacket facing",skirt,green)
-    apply(panel,"SOLIDIFY",thickness=.009)
-    tube("Zip extension",[r[0] for r in skirt],.031,ink,None)
-    tube("Hem",skirt[0],.043,lapel,None)
-    # Curved seam from the base of the storm collar over the sleeve.
-    yoke = []
-    for h in np.linspace(0,1,16):
-        yoke.append([(side*(.72+.31*h+1.54*t),5.79-.81*h-.55*t*t,
-                      1.17-.52*t*t+.49*h+.11*math.sin(math.pi*h))
-                     for t in np.linspace(0,1,22)])
-    patch = grid("Shoulder yoke",yoke,green,"Chest")
-    apply(patch,"SOLIDIFY",thickness=.009)
-    tube("Yoke piping",yoke[1],.017,lapel)
+    jacket(side, green, lapel, ink, amber)
     def folded(t,h):
         a = .65 + 2.50*t
-        width = 1.01+.28*h+.14*math.sin(math.pi*h)
+        width = 1.14+.32*h+.14*math.sin(math.pi*h)
         return (side*width*math.sin(a),4.72+1.29*h+.33*t-.52*h*math.exp(-t*9),
                 .24+(1.22+.26*h)*math.cos(a)+.53*math.exp(-t*8))
     rows = [[folded(t,h) for t in np.linspace(0,1,55)] for h in np.linspace(0,1,18)]
@@ -52,26 +36,6 @@ for side in [-1,1]:
     apply(collar,"SOLIDIFY",thickness=.009)
     tube("Piping",rows[-1],.032,green)
     tube("Facing",[r[0] for r in rows],.029,green)
-
-    def placket(t,f):
-        return (side*(.66+.48*t+.63*f), 2.3+3.09*t-.18*f,
-                1.86-.34*f-.32*t**3+.11*math.sin(11*t+f))
-    rows = [[placket(t,f) for f in np.linspace(0,1,17)] for t in np.linspace(0,1,38)]
-    front = grid("Wind flap",rows,green,"Chest")
-    apply(front,"SOLIDIFY",thickness=.009)
-    tube("Zip",[r[0] for r in rows],.032,ink)
-    tube("Seam",[r[-2] for r in rows],.018,lapel)
-    for t in np.linspace(.15,.95,24):
-        x,y,z = placket(t,0)
-        tube("Zip tooth",[(x-.035,y,z+.017),(x+.035,y,z+.017)],.013,steel)
-    for t in (.37,.72):
-        x,y,z = placket(t,.18)
-        sphere("Stud",(x,y,z+.045),(.049,.049,.027),steel,"Chest")
-    if side < 0:
-        for i in range(6):
-            t = .57-i*.028
-            bar = [placket(t,f) for f in np.linspace(.47,.81,12)]
-            tube("Rank",[(x,y,z+.03) for x,y,z in bar],.026,amber)
 
 # Trace the pendant and angular neck implant directly on the sculpt.
 tree = BVHTree.FromPolygons([v.co for v in body.data.vertices],
