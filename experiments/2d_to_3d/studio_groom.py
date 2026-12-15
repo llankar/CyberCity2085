@@ -3,9 +3,41 @@ import math
 import random
 
 import numpy as np
+import bpy
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 from studio_human import grid, position, smooth, tube
+
+
+def shade_locks():
+    """Measure how much of each lock is sheltered by neighbouring fibres."""
+    locks = [o for o in bpy.context.scene.objects if o.name.startswith("Lock")]
+    vertices, faces = [], []
+    for obj in locks:
+        offset = len(vertices)
+        vertices.extend(v.co.copy() for v in obj.data.vertices)
+        faces.extend(tuple(offset+i for i in p.vertices) for p in obj.data.polygons)
+    tree = BVHTree.FromPolygons(vertices,faces)
+    for obj in locks:
+        mesh = obj.data
+        shade = mesh.color_attributes.new(name="Depth",type="FLOAT_COLOR",domain="POINT")
+        mesh.color_attributes.active_color = shade
+        values = []
+        # Strand rings have eight sides. Cast outwards from opposite pairs,
+        # then share the average around the ring to avoid specular banding.
+        for i in range(0,len(mesh.vertices),8):
+            ring = [mesh.vertices[i+j].co for j in range(8)]
+            center = sum(ring,Vector())/8
+            cover = 0
+            for p in ring:
+                direction = (p-center).normalized()
+                distance = tree.ray_cast(p+.00008*direction,direction,.019)[3]
+                if distance is not None:
+                    cover += 1-distance/.019
+            brightness = (1-.76*cover/8)*(.53+.47*smooth(0,.27,i/len(mesh.vertices)))
+            values.extend((brightness,brightness,brightness,1.)*8)
+        shade.data.foreach_set("color",values)
 
 
 def undercut(tree, palette):

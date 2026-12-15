@@ -1596,6 +1596,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-ROOK-STUDIO Rook v6. Revoir la doublure aux clavicules et les volumes des epaules en marche.
 - [ ] CINE-ROOK-STUDIO Reprendre les coudes et les poignets de Rook en marche.
 - [ ] CINE-ROOK-STUDIO Rook v8. Examiner les mains et les raccords du torse pendant toute la scene.
+- [ ] CINE-ROOK-STUDIO Rook v9. Revoir la rigidite des pointes et les contrastes du visage.
 - [ ] CINE-INTRO Revoir les raccords du sol et le cadrage en mouvement dans la version distribuee.
 - [ ] CINE-INTRO Revoir les coins du plateau et les ombres apres le passage GPU sur 122 cartes.
 - [ ] CINE-INTRO Verifier les autres cartes avec les facades retablies.

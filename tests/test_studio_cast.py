@@ -169,7 +169,7 @@ def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
         assert min(values) < .85 * max(values), label
 
 
-@pytest.mark.parametrize("agent", ["oracle", "null"])
+@pytest.mark.parametrize("agent", ["oracle", "null", "rook"])
 def test_projected_hair_is_bound_to_the_head(agent):
     raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics" / f"{agent}_studio.glb").read_bytes()
     length = struct.unpack_from("<I", raw, 12)[0]
@@ -185,6 +185,15 @@ def test_projected_hair_is_bound_to_the_head(agent):
         prim, = doc["meshes"][node["mesh"]]["primitives"]
         attrs = prim["attributes"]
         assert "TEXCOORD_0" in attrs
+        if agent == "rook" and label.startswith("Lock"):
+            shade = doc["accessors"][attrs["COLOR_0"]]
+            assert shade["count"] == doc["accessors"][attrs["POSITION"]]["count"]
+            view = doc["bufferViews"][shade["bufferView"]]
+            start = 28 + length + view.get("byteOffset", 0) + shade.get("byteOffset", 0)
+            channel = struct.Struct("<"+{5121: "B", 5123: "H", 5126: "f"}[shade["componentType"]])
+            stride = view.get("byteStride", (3 if shade["type"] == "VEC3" else 4)*channel.size)
+            values = [channel.unpack_from(raw, start+i*stride)[0] for i in range(shade["count"])]
+            assert 0 < min(values) < .75*max(values)
         ids = doc["accessors"][attrs["JOINTS_0"]]
         view = doc["bufferViews"][ids["bufferView"]]
         start = 28 + length + view.get("byteOffset", 0) + ids.get("byteOffset", 0)

@@ -27,10 +27,11 @@ void fragment() {
 	} else if (hair) {
 		float angle = UV.x * 37.699 + sin(UV.y * 17.0);
 		float fibers = cos(angle) * (1.0-smoothstep(1.0,3.0,fwidth(angle)));
-		ALBEDO = dye.rgb * (.72 + .19*fibers) * (.67+.33*sin(UV.y*3.14159));
+		float exposure = sqrt(clamp(COLOR.r,.15,1.));
+		ALBEDO = dye.rgb * (.72 + .19*fibers) * (.67+.33*sin(UV.y*3.14159))*exposure;
 		ROUGHNESS = .56;
 		SPECULAR = .095;
-		EMISSION = dye.rgb*rim*.39;
+		EMISSION = dye.rgb*rim*.39*exposure;
 	} else {
 		vec4 detail = texture(surface_data, UV*density);
 		float occlusion = clamp(COLOR.r, .25, 1.);

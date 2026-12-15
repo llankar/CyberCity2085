@@ -412,3 +412,7 @@ Reproduce the sleeve view with the project Godot executable and the following ar
 ```text
 --path godot/combat_missions_ui --quit-after 100 res://scenes/studio_tactical_review.tscn -- --catalogue=E:/CyberCity2085-3d-runtime/current-catalogue --capture=E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-sleeves.png --clip=Walk --sample=0.05 --tailoring=rook
 ```
+
+### Rook v9, copper sweep
+
+The fringe grows directly from the scalp in 19 families of curls. Blender samples the surrounding locks around each strand ring and stores a visibility factor in the mesh. The shader softens this factor to preserve the copper highlights. The head binding and visibility range are checked in the exported GLB. Under E:/CyberCity2085-3d-runtime/previews/longshot-closeup compare Arcade, v8, v9 and clay in rook-v9-arcade.png. Sampled views at frames 7, 68 and 151 in rook-dialogue-v9-review.png still show stiff tips near the temple. Full motion approval remains open.

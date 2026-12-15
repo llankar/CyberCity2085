@@ -12,14 +12,14 @@ from mathutils.bvhtree import BVHTree
 from studio_human import (apply, body, cloth, export_actor, grid, material, position,
                           shell, smooth, sphere, steel, tube)
 
-from studio_groom import undercut
+from studio_groom import shade_locks, undercut
 from studio_tailoring import fabric_uv, jacket
 
 green = material("Bottle green", (.009,.078,.042))
 lapel = material("Dark nylon", (.012,.048,.045))
 amber = material("Woven orange", (.93,.21,.023))
 ink = material("Ink", (.006,.021,.022))
-copper = [material("Copper", (.32*f,.069*f,.008*f)) for f in (.35,.62,.86,1.1,1.5)]
+copper = [material("Copper", (.42*f,.081*f,.006*f)) for f in (.29,.54,.88,1.23,1.69)]
 
 # Open jacket with a ribbed tank top following the actor's chest.
 shell("Undersuit",lambda x,y,z: y < 4.17+.41*smooth(.0,1.0,abs(x)) or z<.1 and y<5.4,cloth,.004)
@@ -121,29 +121,61 @@ for line in [[(.32,5.6),(.45,5.79),(.53,5.58),(.46,5.45),(.52,5.30)],
              [(.32,5.52),(.42,5.63),(.44,5.55),(.39,5.48),(.43,5.37)]]:
     tube("Neck circuit",trace(line,.007),.015,ink,None)
 
-undercut(tree,copper)
+scalp = undercut(tree,copper)
+
+
+def sweep(controls, width, colour):
+    p = np.array(controls)
+    path = [(1-t)**3*p[0]+3*(1-t)**2*t*p[1]+
+            3*(1-t)*t*t*p[2]+t**3*p[3] for t in np.linspace(0,1,23)]
+    tube("Lock",path,width,colour,"Head",True)
+
+
+# Lift the fringe from the actual forehead. Each bundle curls back above
+# the roots, then falls into the next one toward the shaved temple.
+for i in range(226):
+    group = i%19
+    u = group/18
+    v = random.uniform(-1,1)
+    angle = -.84+1.56*u+.079*v
+    root = scalp(angle,.029+.041*v+.078*u+.032*math.sin(13*u),.002)
+    x,y,z = root
+    height = .30+.12*u+.073*math.cos(3*group)+.056*v
+    comb = .14+.062*math.sin(17*u)+.038*v
+    sweep([root,(x+comb,y+.19,z+.096+.04*v),
+           (x-.067,y+height+.23,z+.18+.063*v),
+           (x-.44,y+height-.12,z-.05)],random.uniform(.005,.017),
+          copper[random.choice([0,1,1,2,2,3])])
 
 # Offset families of arcs across the part, from the front curl to the crown.
-for i in range(398):
+for i in range(342):
     group = i%29
     u = group/28
     v = random.uniform(-1,1)
-    loose = group < 2
+    loose = group < 3
     fly = i < 32
-    x = .46-.24*u+.095*v
-    depth = 1.39-1.48*u+.035*v
-    crest = 8.31+.22*math.sin(math.pi*u)+.096*v+.045*math.sin(group*4)
+    x = .51-.24*u+.085*v
+    depth = 1.36-1.48*u+.035*v
+    crest = 8.33+.16*math.sin(math.pi*u)+.065*v+.055*math.sin(group*4)
     if fly:
         crest += random.uniform(.05,.17)
     tip = 7.18+.16*v if loose else 7.47+.40*u+.15*v+.1*math.sin(group)
-    controls = np.array([
-        (x-.26,7.48+.21*u,depth+.025),
-        (x+.28,crest-.11,depth+.24),
-        (-1.31+.13*v+.43*u**3,crest+.14,depth+.10),
-        (-.43+.105*v-.22*u+.32*u**3,tip-.29*u**3,1.33 if loose else depth-.24+.42*u**3)])
-    path = [(1-t)**3*controls[0]+3*(1-t)**2*t*controls[1]+
-            3*(1-t)*t*t*controls[2]+t**3*controls[3] for t in np.linspace(0,1,23)]
+    flick = random.uniform(.014,.11) if fly else 0
+    controls = [
+        scalp(.68+1.42*u,.12+.16*u+.05*v,.003),
+        (x+.12,crest+.22,depth+.07),
+        (-1.43+.13*v+.43*u**3-flick,crest-.04,depth+.17),
+        (-.52+.105*v-.22*u+.32*u**3-flick,tip-.29*u**3,1.39 if loose else depth-.24+.42*u**3)]
     width = random.uniform(.003,.007) if loose or fly else random.uniform(.009,.025)
-    tube("Lock",path,width,random.choice(copper),"Head",True)
+    sweep(controls,width,random.choice(copper))
 
+# Break the silhouette with lighter wisps around the outside of the curl.
+for i in range(74):
+    v = random.uniform(-1,1)
+    root = scalp(-.50+.13*v,.02+.11*random.random(),.005)
+    sweep([root,(-.57,8.15+.09*v,1.68),(-1.07+.12*v,7.81+.14*v,1.54),
+           (-.54+.17*v,7.33+.18*v+random.uniform(-.11,.12),1.39+.08*v)],
+          random.uniform(.003,.012),random.choice(copper))
+
+shade_locks()
 export_actor(copper)
