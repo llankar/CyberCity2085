@@ -218,6 +218,12 @@ def facial_meshes(agent):
 
     def vectors(index, size):
         accessor = doc["accessors"][index]
+        if accessor["componentType"] in (5121, 5123):
+            assert accessor["normalized"]
+            fmt, scale = {5121: ("B", 255), 5123: ("H", 65535)}[accessor["componentType"]]
+            for row in values(accessor, accessor["count"], f"{size}{fmt}"):
+                yield tuple(value / scale for value in row)
+            return
         assert accessor["componentType"] == 5126
         if "sparse" not in accessor:
             yield from values(accessor, accessor["count"], f"{size}f")
@@ -231,6 +237,23 @@ def facial_meshes(agent):
             yield changes.get(i, (0,) * size)
 
     return meshes, vectors
+
+
+@pytest.mark.parametrize("agent", ["longshot", "rook", "null", "oracle"])
+def test_temple_depth_and_ear_shadows_survive_export(agent):
+    meshes, vectors = facial_meshes(agent)
+    attrs = meshes[agent.title() + "Body"]["primitives"][0]["attributes"]
+    shadows = {-1: [], 1: []}
+    for (x, y, z), (_, depth), (_, _, shade, _) in zip(
+        vectors(attrs["POSITION"], 3), vectors(attrs["TEXCOORD_1"], 2),
+        vectors(attrs["COLOR_0"], 4), strict=True,
+    ):
+        if abs(x) > .065 and 1.45 < y < 1.55:
+            assert depth == pytest.approx(.5 + 1.8*z, abs=1e-5)
+            shadows[1 if x > 0 else -1].append(shade)
+    for shell in shadows.values():
+        assert len(shell) > 100
+        assert .28 < min(shell) < .6 and max(shell) > .9
 
 
 @pytest.mark.parametrize("agent", ["longshot", "rook", "null", "oracle"])

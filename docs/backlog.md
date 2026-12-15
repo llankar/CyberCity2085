@@ -1597,6 +1597,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-ROOK-STUDIO Reprendre les coudes et les poignets de Rook en marche.
 - [ ] CINE-ROOK-STUDIO Rook v8. Examiner les mains et les raccords du torse pendant toute la scene.
 - [ ] CINE-ROOK-STUDIO Rook v9. Revoir la rigidite des pointes et les contrastes du visage.
+- [ ] CINE-MATERIALS Revoir les cheveux de Null et les epaules de la veste Oracle puis comparer les raccords en mouvement.
 - [ ] CINE-INTRO Corriger le contraste peau et tempes en lumiere tactique. Verification artistique globale ouverte.
 - [ ] CINE-INTRO Verifier les yeux et le retour des expressions a la pose de combat.
 - [ ] CINE-INTRO Revoir les raccords du sol et le cadrage en mouvement dans la version distribuee.

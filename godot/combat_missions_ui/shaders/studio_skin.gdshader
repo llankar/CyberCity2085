@@ -2,6 +2,7 @@ shader_type spatial;
 #ifdef TACTICAL
 render_mode depth_prepass_alpha;
 #endif
+#include "res://shaders/studio_bump.gdshaderinc"
 uniform sampler2D portrait : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D shoulder_ink : filter_linear_mipmap_anisotropic, repeat_disable;
 uniform bool has_ink;
@@ -12,10 +13,17 @@ uniform float lid_closure;
 uniform float opening = 0.0;
 uniform vec2 lip_center = vec2(.5,.706);
 uniform float portrait_width = .295;
+uniform vec2 jaw_strip;
 float grain(vec2 p) {
 	vec3 v = fract(vec3(p.xyx)*.1031);
 	v += dot(v,v.yzx+33.33);
 	return fract((v.x+v.y)*v.z);
+}
+float skin_noise(vec2 p) {
+	vec2 cell = floor(p);
+	vec2 t = smoothstep(vec2(0.),vec2(1.),fract(p));
+	return mix(mix(grain(cell),grain(cell+vec2(1,0)),t.x),
+		mix(grain(cell+vec2(0,1)),grain(cell+vec2(1)),t.x),t.y)-.5;
 }
 void fragment(){
 #ifdef TACTICAL
@@ -41,11 +49,39 @@ void fragment(){
 		st.x = .5+(UV.x-.5)*(.18/.406);
 		st *= mat2(vec2(.8,.6),vec2(-.6,.8));
 	}
-	float pores = grain(floor(st*830.))-.5;
-	float visible = 1.-smoothstep(.0008,.003,length(fwidth(st)));
-	float freckles = grain(floor(st*212.))-.5;
+	// Unroll the cheek in rest space. UV2.y stores depth on the head
+	// and is reserved for the tattoo on Longshot's outer arm.
+	float side = smoothstep(.055,.122,abs(COLOR.r-.5))*smoothstep(.48,.60,COLOR.g);
+	float depth = .744-UV2.y;
+	st.x += sign(COLOR.r-.5)*side*depth;
+	float footprint = length(fwidth(st));
+	float pores = skin_noise(st*720.);
+	float visible = 1.-smoothstep(.0008,.003,footprint);
+	float freckles = mix(grain(floor(st*212.))-.5,skin_noise(st*332.),side);
+	freckles *= 1.-smoothstep(.002,.006,footprint);
 	vec3 base = complexion * (1.+.14*pores*visible+.042*freckles);
+	float mottling = skin_noise(st*49.)+.55*skin_noise(st*147.);
+	float ear = side*smoothstep(.094,.16,depth)*(1.-smoothstep(.048,.081,abs(COLOR.g-.694)));
+	base *= 1.+side*(.091*mottling+.04*freckles);
+	base *= mix(vec3(1.),vec3(1.065,.94,.93),ear);
 	vec3 skin = mix(base,photo,mask);
+	// Continue the actor's own stubble onto the side of the jaw. Sample
+	// along rest depth where the front projection otherwise folds back.
+	if (jaw_strip.y > 0.) {
+		float along = clamp((depth-.027)/.114,0.,1.);
+		float u = mix(jaw_strip.x,jaw_strip.y,along);
+		float edge = .643-.082*along+.026*mottling;
+		float band = smoothstep(edge,edge+.10,UV.y)*(1.-smoothstep(.799,.914,UV.y));
+		float weight = band*side*smoothstep(.011,.059,depth)*(1.-smoothstep(.126,.177,depth));
+		vec2 jaw_uv = vec2(lip_center.x+sign(UV.x-lip_center.x)*u,UV.y);
+		// Transfer colour at low frequency, then orient the short hairs
+		// down the jaw in physical coordinates instead of elongating pixels.
+		vec2 comb = vec2(depth+COLOR.g*.46,COLOR.g-depth*.46);
+		float tips = smoothstep(.04,.40,skin_noise(comb*vec2(870.,416.)));
+		vec3 beard = textureLod(portrait,jaw_uv,3.8).rgb;
+		beard *= 1.02-.183*tips*visible;
+		skin = mix(skin,beard,.68*weight);
+	}
 	float shadow = mix(COLOR.b,1.,mask);
 	skin *= shadow;
 	AO = shadow;
@@ -68,4 +104,8 @@ void fragment(){
 	EMISSION = skin * mix(has_ink ? .18 : bounce,.28,mask);
 	ROUGHNESS = mix(has_ink ? .68 : .82,.64,mask);
 	SPECULAR = mix(has_ink ? .17 : .055,.16,mask);
+	float temple = side*(1.-mask);
+	ROUGHNESS -= temple*(.105+.065*mottling);
+	SPECULAR += .093*temple;
+	NORMAL = studio_bump(VERTEX,NORMAL,pores*visible,.000062*temple);
 }

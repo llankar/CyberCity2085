@@ -10,7 +10,7 @@ rendered comparison before signing off each agent.
 and publish the oldest five unpublished commits to origin/main in one
 fast-forward push. Repeat for each complete group of five. Keep any
 remainder local until the next group is ready. Verify the remote tip.
-The first nine groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef, 3e9082a79 and 2cf6c612a.
+The first ten groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef, 3e9082a79, 2cf6c612a and 156f89d48.
 
 The five named tactical appearances in game/combat/godot_bridge.py match the
 five characters in the current roster. tests/test_studio_cast.py calls
@@ -424,3 +424,9 @@ A human head and neck ease toward the camera side as the feet stop. The helmet p
 ### Gaze and expression during approach
 
 The four human leads blink at 2.64 seconds, shift both eyes from 2.74 to 2.88 seconds and turn their heads after 2.94 seconds. The expression helper restores both eye bones, eyelids, brow and shader override, including an initially unset parameter. The playback probe checks normal completion, early Escape and Rook interrupted at frame 72. Wraith uses the helmet pivot alone. The 720p movie writer preview was superseded by E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-glance-hd.mp4 recorded via the 1080p viewport. See rook-eyes.png for frames 60, 62, 63, 65, 69 and 78. The temple still looks too flat compared with the textured face. The 122-map gallery predates these changes.
+
+### Human profiles and skin v10
+
+Run Godot with `--path godot/combat_missions_ui --resolution 1280x720 --script res://tests/studio_profiles.gd -- OUTPUT_DIRECTORY` using an existing directory. Both sides use a fixed lens, light positions, head angle and eyelid opening. UV2.y now carries rest depth on the head, keeping grain on the temple as the actor turns. The shoulder tattoo retains its own UVs. Short Blender visibility rays shade the ear cavities. Three jaw strips use low-frequency colour from each individual portrait. Null keeps the unmodified hairless jaw.
+
+Under E:/CyberCity2085-3d-runtime/previews/longshot-closeup, detail-final2.png compares Rook and Longshot with the earlier projection. profiles-final2/faces.jpg includes both sides of all four heads. The Data Vault capture rook-skin-hd.mp4 completed 101 frames and restored gameplay. The v10 reel cast-five-v10.mp4 combines four new seven-second 1080p renders with the existing Wraith v2 clip. The contact sheet samples frames 12, 76 and 153 of each. Wraith and all underlying body shapes are unchanged. Existing untextured references remain applicable. The hairline on the temples and stiff framing locks on Null need more work. GPU runs reported SDL controller initialization errors. The review was sampled and no artistic sign-off is claimed.

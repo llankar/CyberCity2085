@@ -8,6 +8,7 @@ import bpy
 from studio_cloth_detail import reinforce, shade_clothing
 import numpy as np
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 studio = Path(sys.argv[sys.argv.index("--") + 1])
 output = Path.cwd() / "godot/combat_missions_ui/cinematics"
@@ -267,6 +268,25 @@ for i, v in enumerate(body.data.vertices):
 # vertex colours. Hair and animated mouth keep their own portrait UVs.
 anatomy = body.data.color_attributes.new(name="SkinDetail",type="FLOAT_COLOR",domain="POINT")
 body.data.color_attributes.active_color = anatomy
+head_tree = BVHTree.FromPolygons([v.co for v in body.data.vertices],
+                                 [p.vertices[:] for p in body.data.polygons])
+def ear_visibility(vertex):
+    # Short rays retain the concha and helix shadows without baking in
+    # the collar or hair, which can move relative to the head.
+    n = vertex.normal
+    tangent = n.orthogonal().normalized()
+    cross = n.cross(tangent)
+    occlusion = 0.
+    for j in range(32):
+        h = math.sqrt((j+.5)/32)
+        r = math.sqrt(1-h*h)
+        ray = n*h + r*(tangent*math.cos(j*2.4)+cross*math.sin(j*2.4))
+        d = head_tree.ray_cast(vertex.co+n*.00025,ray,.023)[3]
+        if d is not None:
+            occlusion += (1-d/.023)**.55
+    return max(.34,1.-1.6*occlusion/32)
+
+
 for i, v in enumerate(body.data.vertices):
     x, z, y = v.co*10
     y -= 8.1676
@@ -274,6 +294,9 @@ for i, v in enumerate(body.data.vertices):
     neck_shadow = bell((y-5.99)/.46)*smooth(.35,.8,-z)
     falloff = .25*bell((abs(x)-1.12)/.51)*bell((y-5.0)/.71)
     value = 1-.22*notch-.39*neck_shadow-falloff
+    side_skin = smooth(.44,.67,abs(x))*smooth(6.09,6.43,y)*smooth(7.84,7.44,y)
+    if side_skin > 0:
+        value *= 1-side_skin*(1-ear_visibility(v))
     if actor == "Longshot":
         pec = bell((abs(x)-.79)/.63)*bell((y-4.52)/.51)
         value += (.19*pec-.12*bell(x/.1)*bell((y-4.65)/.63)
@@ -295,7 +318,9 @@ for loop in body.data.loops:
         coverage.data[loop.index].uv = (u,1-v)
         uv.data[loop.index].uv = (coords[loop.vertex_index][0],-z)
     else:
-        coverage.data[loop.index].uv = (smooth(.79,1.15,-z), 1.0)
+        # glTF flips V. Retain the rest depth for projecting side skin
+        # without stretching its grain across the ears when the head turns.
+        coverage.data[loop.index].uv = (smooth(.79,1.15,-z), .5+.18*z)
 node = skin.node_tree.nodes.new('ShaderNodeTexImage')
 node.image = bpy.data.images.load(str(output/f"{actor.lower()}_face.png"))
 node.image.pack()

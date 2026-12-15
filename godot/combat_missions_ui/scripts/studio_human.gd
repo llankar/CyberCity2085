@@ -47,6 +47,10 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					push_error("Missing Longshot shoulder art")
 			skin_material.set_shader_parameter("lip_center", lip_center)
 			skin_material.set_shader_parameter("portrait_width", span)
+			# Source strip along the jaw, short of the ears and implants.
+			var jaw_strips := {"longshot_studio.glb":Vector2(.175,.228),
+				"oracle_studio.glb":Vector2(.246,.318),"rook_studio.glb":Vector2(.192,.253)}
+			skin_material.set_shader_parameter("jaw_strip", jaw_strips.get(filename,Vector2.ZERO))
 			model.material_override = skin_material
 		else:
 			var source := model.mesh.surface_get_material(0) as StandardMaterial3D
