@@ -10,7 +10,21 @@ void fragment() {
 	vec2 uv = UV2;
 	vec3 cloth = texture(costume, uv).rgb;
 	float neck = length((uv - vec2(0.474, 0.236)) / vec2(0.061, 0.146));
-	cloth = mix(vec3(0.021, 0.024, 0.032), cloth, smoothstep(1.0, 1.11, neck));
+	// The portrait hides the lining in the opening pose. Reuse the visible
+	// inner lapel as the head lifts, with a soft transition to the knit.
+	vec2 lining_uv = vec2(0.551 + (uv.x - 0.474) * 0.12, 0.217 + (uv.y - 0.25) * 0.22);
+	vec3 lining = texture(costume, lining_uv).rgb * 0.6 + vec3(0.075, 0.106, 0.135);
+	float rib = 0.82 + 0.18 * cos(uv.x * 1260.0 + uv.y * 105.0);
+	vec3 knit = vec3(0.105, 0.130, 0.157) * rib;
+	vec3 interior = mix(lining, knit, smoothstep(0.323, 0.389, uv.y));
+	cloth = mix(interior, cloth, smoothstep(1.0, 1.16, neck));
+	float collar = 1.0 - smoothstep(1.24, 1.72, neck);
+	cloth += vec3(0.025, 0.032, 0.040) * collar;
+	// Continue the knit across the overlap with the animated neckline.
+	float bib = 1.0 - smoothstep(0.032, 0.056, abs(uv.x - 0.478));
+	bib *= smoothstep(0.35, 0.39, uv.y) * (1.0 - smoothstep(0.413, 0.454, uv.y));
+	cloth = mix(cloth, knit, bib);
+	cloth = max(cloth, knit * 0.65 * collar);
 	float blend = 1.0 - smoothstep(1.0, 1.02, uv.y);
 	ALBEDO = mix(base, cloth * 0.58, blend);
 	EMISSION = cloth * 0.45 * blend;

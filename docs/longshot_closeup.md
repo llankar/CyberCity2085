@@ -22,8 +22,8 @@ reviewed. The preview MP4, PNG and Godot log are under
 
 The dedicated cinematic mesh follows the Head bone. Its continuous jaw and
 neck use a gradual shoulder anchor. The eye-aligned reference and capture
-are in comparison.png, with the texture on the left. The longshot-uv.mp4 preview
-and motion.png show the head lift. Eyelids and lips are still painted.
+are in comparison.png, with the texture on the left. The longshot-collar.mp4 preview
+and collar-comparison.png show the head lift. Eyelids and lips are still painted.
 The owner preferred this version on 2026-12-15.
 
 ## Facial albedo source
@@ -46,3 +46,11 @@ after the catalogue argument to inspect the underlying geometry. The synchronize
 `godot/combat_missions_ui/cinematics/longshot_coat.png` from costume-source.png.
 
 > Retexture this exact Godot 3D game frame. Return one identical 16:9 composition. Pixel registration is vital for reprojection. Keep every contour and position, head size and placement, arms, shoulders, garment silhouette, coat collar, pose, hand positions and diagonal alignment of the fictional prop. Preserve the existing face and plain dark background exactly. Only repaint below neck. Upgrade the clothing to beautifully detailed cinematic cyberpunk fashion: a dark graphite technical trench coat with muted plum weathered leather shoulder cap, black sewn panels, substantial folded collar with fine muted copper piping, panel stitching, dark rib knit inner turtleneck, zip tape, matte black graphite breast armor, black gauntlets, restrained turquoise geometric wing insignia stitched on the existing right of image shoulder patch. The blurry diagonal object across his waist should read as a sleek stylized sci-fi rifle prop with a chunky dark angular silhouette, brushed gunmetal finish, subtle worn edges and two thin turquoise lit accents. Correct visual glitches in the gloves and fabric. Detailed yet understated tactile materials, blue and peach rim lighting as in source. No text. Do not zoom, pan, or change any silhouette or proportions.
+
+## Collar regression
+
+The lining reuses the visible lapel where the opening portrait obscured cloth.
+For the 1280 by 720 render, decode the last 12 frames with FFmpeg using
+`crop=62:44:440:350,format=gray`. The median on the left lining rose from
+0 to 42 on an 8-bit scale. Pixels below 8 fell from 89.3% to 0% in this crop.
+The side-by-side still shows the old and revised shots at 6.5 seconds.

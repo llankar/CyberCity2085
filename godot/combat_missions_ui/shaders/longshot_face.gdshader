@@ -21,11 +21,14 @@ void fragment() {
 	// Raised ribbed undersuit follows the same continuous neck surface.
 	float collar_y = UV2.y + abs(UV2.x) * 0.24;
 	float fabric = smoothstep(492.0, 497.0, collar_y) * throat;
-	float rib = 0.86 + 0.14 * cos(UV2.x * 1.5);
+	float rib = 0.9 + 0.1 * cos(UV2.x * 0.62);
 	float piping = exp(-pow(abs(collar_y - 501.0) / 3.0, 2.0));
-	vec3 cloth = vec3(0.035, 0.049, 0.075) * rib + vec3(0.05, 0.07, 0.09) * piping;
+	vec3 cloth = vec3(0.110, 0.143, 0.180) * rib + vec3(0.06, 0.08, 0.10) * piping;
 	ALBEDO = mix(ALBEDO, cloth, fabric);
-	EMISSION *= 1.0 - fabric;
+	EMISSION = mix(EMISSION, cloth * 0.53, fabric);
+	float lower_collar = smoothstep(508.0, 558.0, UV2.y);
+	EMISSION *= 1.0 - 0.65 * lower_collar;
+	ALBEDO *= 1.0 - 0.40 * lower_collar;
 	float edge = pow(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 2.0);
 	vec3 rim = mix(vec3(0.03, 0.17, 0.24), vec3(0.23, 0.075, 0.045), smoothstep(-0.2, 0.2, NORMAL.x));
 	EMISSION += edge * rim * (1.0 - fabric);

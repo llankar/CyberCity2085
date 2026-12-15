@@ -1572,4 +1572,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] CINE-01D Continuous cinematic head and neck, reviewed against the texture.
 - [x] CINE-01E Costume and prop texture for the Longshot shot.
 - [x] CINE-01F Bind costume UVs to the opening pose and verify the clay pass.
+- [x] CINE-01G Restore collar lining and knit detail during the head lift.
 - [ ] CINE-02 Build and review the dedicated facial model, expressions and dialogue animation.
