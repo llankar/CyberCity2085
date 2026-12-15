@@ -1,9 +1,15 @@
 shader_type spatial;
+#ifdef TACTICAL
+render_mode depth_prepass_alpha;
+#endif
 uniform sampler2D portrait : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform float opening = 0.0;
 uniform vec2 lip_center = vec2(.5,.706);
 uniform float portrait_width = .295;
 void fragment(){
+#ifdef TACTICAL
+	ALPHA = 1.0;
+#endif
 	vec3 photo = texture(portrait,UV).rgb;
 	float mask = (1.0 - smoothstep(portrait_width-.095,portrait_width,abs(UV.x-lip_center.x))) * smoothstep(0.05,0.15,UV.y)*(1.0-smoothstep(0.90,0.986,UV.y))*UV2.x;
 	vec3 skin = mix(vec3(0.49,0.276,0.186),photo,mask);

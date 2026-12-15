@@ -148,3 +148,27 @@ shoulders remain framed in the dialogue shot. Reproduce the group walk
 with --quarter --arrival --clip=Walk --sample=0.1. Only Rook uses the
 provisional arrival pose. Next verify native selection and visibility,
 retain equipment on scanned actors and inspect the other actions.
+
+### Native tactical integration
+
+The shared Godot battlefield now installs studio bodies on named player
+units with the matching role and catalogue model. The catalogue retains
+its animation player. Studio materials use a separate depth prepass
+variant with colour priority above the map fog. Picking uses the new
+meshes. Token visibility remains authoritative.
+
+Run `python -m pytest -q tests/test_studio_native_cast.py`. This builds
+temporary handoffs from a fresh squad. Police Records and Ruined Downtown
+loaded the five agents. Each passed texture, fog priority, centre hit,
+hide/show, quarter-cell movement, facing and idle return checks.
+For a rendered capture use Godot with the combat project and
+`--script res://tests/studio_native_cast.gd -- <handoff.json> <capture.png>`.
+Reviewed native.png and waste.png in the preview directory at increased
+zoom. Map visibility and health bars were visible. A control handoff with
+renamed recruits kept the catalogue bodies.
+
+Open issues include missing integrated props on scanned bodies (especially
+Longshot), remaining actions and camera angles, 120 more maps, the packaged
+build and all intros. The dummy renderer logged a null material at teardown
+also with legacy models only. GPU tests reported a controller warning and
+an ObjectDB shutdown warning. No script or shader errors in the two runs.

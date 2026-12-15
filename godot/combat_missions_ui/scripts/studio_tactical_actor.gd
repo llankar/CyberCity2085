@@ -11,6 +11,7 @@ const PROFILES := {
 }
 var player: AnimationPlayer
 const BODY_SCALE := 1.09
+var studio_model: Node3D
 var source: Skeleton3D
 var target: Skeleton3D
 var joints := {}
@@ -65,6 +66,7 @@ func bind(actor: Node3D, identity: String) -> bool:
 			mesh.hide()
 	model.scale = Vector3.ONE * BODY_SCALE
 	actor.set_meta("walk_facing_offset",0.0)
+	studio_model = model
 	source.add_child(model)
 	if rigify:
 		# Keep the original action visibility switches on the rigid props.

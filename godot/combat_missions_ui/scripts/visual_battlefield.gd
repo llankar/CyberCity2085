@@ -644,6 +644,9 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 					push_warning("Native battlefield uses a sprite for %s | model: %s | catalogue: %s" % [
 						token.unit_data.get("name", key), visual_key, _actor_root])
 				continue
+			if key.begins_with("p") and not token.is_enemy:
+				preload("res://scripts/studio_battle_cast.gd").install(
+					model, token.unit_data, ACTOR_LIGHT_LAYER, NATIVE_FOG_PRIORITY + 1)
 			model.set_meta("combat_token", token)
 			token.model_body_visible = false
 			if token.has_defend and int(token.unit_data.get("hp", 0)) > 0:

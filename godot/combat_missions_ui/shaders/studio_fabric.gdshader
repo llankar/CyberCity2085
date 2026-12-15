@@ -1,4 +1,7 @@
 shader_type spatial;
+#ifdef TACTICAL
+render_mode depth_prepass_alpha;
+#endif
 render_mode cull_disabled;
 #include "res://shaders/studio_bump.gdshaderinc"
 uniform vec4 dye : source_color;
@@ -8,6 +11,9 @@ uniform sampler2D surface_data : filter_linear_mipmap_anisotropic, repeat_enable
 uniform float density = 4.0;
 
 void fragment() {
+#ifdef TACTICAL
+	ALPHA = 1.0;
+#endif
 	float rim = pow(1.0 - abs(dot(VIEW, NORMAL)), 3.0);
 	if (hair) {
 		float angle = UV.x * 37.699 + sin(UV.y * 17.0);

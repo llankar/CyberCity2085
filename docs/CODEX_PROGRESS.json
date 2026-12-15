@@ -73,23 +73,33 @@
         "godot/combat_missions_ui/cinematics/wraith_studio.glb",
         "godot/combat_missions_ui/scripts/studio_tactical_robot.gd",
         "godot/combat_missions_ui/scripts/studio_stride.gd",
-        "godot/combat_missions_ui/scripts/wraith_studio.gd"
+        "godot/combat_missions_ui/scripts/wraith_studio.gd",
+        "tests/test_studio_native_cast.py",
+        "godot/combat_missions_ui/tests/studio_native_cast.gd",
+        "godot/combat_missions_ui/scripts/studio_battle_cast.gd",
+        "godot/combat_missions_ui/scripts/visual_battlefield.gd",
+        "godot/combat_missions_ui/shaders/studio_alloy.gdshader",
+        "godot/combat_missions_ui/shaders/studio_fabric.gdshader",
+        "godot/combat_missions_ui/shaders/studio_eye.gdshader",
+        "godot/combat_missions_ui/shaders/studio_skin.gdshader"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py (29 passed, 0 failed, 0 skipped).",
         "17-joint revision: same targeted pytest invocation, 29 passed, 0 failed, 0 skipped. Native Walk 33 samples per human, 9 per other clip, 429 total. Rook prop visibility restored.",
-        "Five-body review, same pytest command. 29 passed, 0 failed, 0 skipped. Godot 45 clips and 525 poses including 8 robot clips with 13 rigid pivots and stance probes."
+        "Five-body review, same pytest command. 29 passed, 0 failed, 0 skipped. Godot 45 clips and 525 poses including 8 robot clips with 13 rigid pivots and stance probes.",
+        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (60 passed, 13 subtests passed, 0 failed, 0 skipped)."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
         "4 human rigs in isolated Godot scene. 37 clips x 9 samples. E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{rig-Idle,rig-Walk,quarter-Walk}.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/entry-Walk.png and step{0,0.75}-Walk.png. Numerical stance check in the rig frame only.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/five-Idle.png, five-Walk.png and wraith-full-rig.png. Editable E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/five-Idle.png, five-Walk.png and wraith-full-rig.png. Editable E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/native.png and waste.png. GPU mission captures with all 5 named agents. Police Records and Ruined Downtown. 2/122 native maps, 0/122 intros."
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
-        "Rook fingers and lower seam, non-walk poses, scanned equipment, live integration 0/5. No map introductions verified."
+        "Rook fingers and lower seam, non-walk poses, scanned equipment, 120 other maps, packaged build. Headless shutdown material warning also reproduced on control. No map introductions verified."
       ]
     },
     {

@@ -2,6 +2,8 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
+- CINE-TACTICAL IN_PROGRESS. 5/5 modeles charges via mission Godot, 2/122 cartes testees, 0/122 intros. 60 tests et 13 sous-tests passes, aucun echec ni saut. Suite : accessoires des scans et premiere arrivee en decor reel. Limites et preuves dans CODEX_PROGRESS.json et [suivi](cinematic_cast.md).
+
 - CINE-TACTICAL IN_PROGRESS. 5/5 modeles en scene de controle. Wraith-7 complet et texture, 13 pivots. 45 clips, 525 poses techniques, 29 tests passes sans echec ni saut. 0/5 en partie, 0/122 intros. Suite : equipement et integration au champ de bataille avec controles de visibilite. Voir CODEX_PROGRESS.json et [preuves](cinematic_cast.md).
 
 - CINE-TACTICAL IN_PROGRESS. 4 humains avec chevilles articulees, 37 clips, 429 poses techniques, 29 tests passes sans echec ni saut. Veste de Rook prolongee, copie flottante masquee, pose d'arrivee en essai. Reste la couture basse et les doigts. Suite : Wraith-7 et integration native. 0/5 en partie, 0/122 intros. Voir CODEX_PROGRESS.json et [preuves](cinematic_cast.md).

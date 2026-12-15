@@ -4,6 +4,7 @@ const Legs = preload("res://scripts/studio_stride.gd")
 const Studio = preload("res://scripts/wraith_studio.gd")
 const SCALE := 1.25
 var player: AnimationPlayer
+var studio_model: Node3D
 var source: Skeleton3D
 var parts := {}
 var joints := {}
@@ -47,6 +48,7 @@ func bind(actor: Node3D) -> bool:
 		if mesh.name == "geometry_0" or mesh.name.begins_with("MechanicalHinge"):
 			mesh.hide()
 	model.scale = Vector3.ONE*SCALE
+	studio_model = model
 	source.add_child(model)
 	process_priority = 10
 	actor.add_child(self)

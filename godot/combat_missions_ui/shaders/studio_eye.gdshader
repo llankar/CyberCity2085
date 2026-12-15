@@ -1,8 +1,14 @@
 shader_type spatial;
+#ifdef TACTICAL
+render_mode depth_prepass_alpha;
+#endif
 uniform vec3 pigment = vec3(.21,.24,.23);
 uniform bool iris;
 uniform bool pupil;
 void fragment() {
+#ifdef TACTICAL
+	ALPHA = 1.0;
+#endif
 	vec3 n = normalize(NORMAL);
 	float shading = 1.0 - 0.63 * smoothstep(-0.2,0.28,n.y);
 	vec3 color = vec3(0.46,0.35,0.29) * shading;
