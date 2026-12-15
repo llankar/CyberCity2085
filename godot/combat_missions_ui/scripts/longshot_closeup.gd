@@ -1,0 +1,153 @@
+extends Node3D
+## Standalone cinematic sketch. The same GLB is shared with tactical combat.
+
+const MODEL := "actors_3d/individual/agent_diverse_04_trench_sniper.glb"
+const SHOT_DURATION := 7.0
+
+var _camera := Camera3D.new()
+var _elapsed := 0.0
+var _subtitle := Label.new()
+var _player: AnimationPlayer
+var _skeleton: Skeleton3D
+var _head := -1
+
+func _ready() -> void:
+	var model_path := ""
+	var capture_path := ""
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--catalogue="):
+			model_path = arg.trim_prefix("--catalogue=").path_join(MODEL)
+		elif arg.begins_with("--capture="):
+			capture_path = arg.trim_prefix("--capture=")
+	var document := GLTFDocument.new()
+	var state := GLTFState.new()
+	if model_path.is_empty() or document.append_from_file(model_path, state) != OK:
+		push_error("Longshot GLB unavailable. Supply --catalogue=<catalogue directory>.")
+		get_tree().quit(1)
+		return
+
+	var actor := document.generate_scene(state) as Node3D
+	add_child(actor)
+	for mesh: MeshInstance3D in actor.find_children("*", "MeshInstance3D", true, false):
+		mesh.mesh = _smooth_closeup_mesh(mesh.mesh)
+		for surface in mesh.mesh.get_surface_count():
+			var source := mesh.mesh.surface_get_material(surface) as StandardMaterial3D
+			if source == null:
+				continue
+			var material := source.duplicate() as StandardMaterial3D
+			# The baked colour atlas describes cloth and skin as well as metal.
+			material.metallic = 0.02
+			material.roughness = 0.77
+			material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+			mesh.set_surface_override_material(surface, material)
+
+	_player = actor.find_children("*", "AnimationPlayer", true, false).front() as AnimationPlayer
+	_skeleton = actor.find_children("*", "Skeleton3D", true, false).front() as Skeleton3D
+	_head = _skeleton.find_bone("Head")
+	_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	_player.get_animation("Idle").loop_mode = Animation.LOOP_LINEAR
+	_player.play("Idle", -1, 0.55)
+	_player.advance(0.0)
+
+	var world := WorldEnvironment.new()
+	world.environment = Environment.new()
+	world.environment.background_mode = Environment.BG_COLOR
+	world.environment.background_color = Color("#0c151d")
+	world.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	world.environment.ambient_light_color = Color("#92abc1")
+	world.environment.ambient_light_energy = 0.42
+	add_child(world)
+
+	_add_light(Vector3(2.0, 2.45, -1.3), Color("#ffd2ad"), 2.5)
+	_add_light(Vector3(1.6, 1.65, 1.7), Color("#80bbff"), 1.0)
+	_add_light(Vector3(-0.85, 2.3, 0.65), Color("#35cfeb"), 4.0)
+	_add_light(Vector3(-0.7, 1.35, -0.85), Color("#ff8c56"), 2.1)
+
+	_camera.fov = 28.0
+	_camera.near = 0.05
+	add_child(_camera)
+	_camera.make_current()
+	var captions := CanvasLayer.new()
+	add_child(captions)
+	captions.add_child(_subtitle)
+	_subtitle.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	_subtitle.offset_top = -89
+	_subtitle.offset_bottom = -42
+	_subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_subtitle.add_theme_font_size_override("font_size", 25)
+	_subtitle.add_theme_color_override("font_shadow_color", Color.BLACK)
+	_subtitle.add_theme_constant_override("shadow_offset_y", 2)
+	_frame_shot(0.0)
+	print("LONGSHOT_CLOSEUP_READY")
+	if not capture_path.is_empty():
+		_capture(capture_path)
+
+func _process(delta: float) -> void:
+	if not _camera.is_inside_tree():
+		return
+	if Input.is_action_just_pressed("ui_cancel"):
+		get_tree().quit()
+	_elapsed = minf(_elapsed + delta, SHOT_DURATION)
+	_pose_actor(delta)
+	_frame_shot(smoothstep(0.0, SHOT_DURATION, _elapsed))
+	_update_subtitle()
+
+func _update_subtitle() -> void:
+	_subtitle.text = "Longshot  ·  J’ai encore son canal ouvert." if _elapsed > 1.0 and _elapsed < 5.5 else ""
+
+func _pose_actor(delta: float) -> void:
+	_player.advance(delta)
+	if _head < 0:
+		return
+	var head_pose := _skeleton.get_bone_global_pose(_head)
+	var lift := smoothstep(0.7, 3.2, _elapsed)
+	var lift_axis := (_skeleton.global_basis.inverse() * Vector3.BACK).normalized()
+	head_pose.basis = head_pose.basis.rotated(lift_axis, deg_to_rad(14.0) * lift)
+	_skeleton.set_bone_global_pose(_head, head_pose)
+
+func _smooth_closeup_mesh(source: ArrayMesh) -> ArrayMesh:
+	var result := ArrayMesh.new()
+	for surface in source.get_surface_count():
+		var arrays := source.surface_get_arrays(surface)
+		var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+		var groups := {}
+		for i in vertices.size():
+			var key := Vector3i((vertices[i] * 100000.0).round())
+			if not groups.has(key):
+				groups[key] = PackedInt32Array()
+			groups[key].append(i)
+		var smoothed := normals.duplicate()
+		for indices: PackedInt32Array in groups.values():
+			for i in indices:
+				var average := Vector3.ZERO
+				for other in indices:
+					if normals[i].dot(normals[other]) > 0.55:
+						average += normals[other]
+				smoothed[i] = average.normalized()
+		arrays[Mesh.ARRAY_NORMAL] = smoothed
+		result.add_surface_from_arrays(source.surface_get_primitive_type(surface), arrays)
+		result.surface_set_material(surface, source.surface_get_material(surface))
+	return result
+
+func _frame_shot(weight: float) -> void:
+	_camera.position = Vector3(1.78, 1.65, -0.57).lerp(Vector3(1.28, 1.60, 0.10), weight)
+	_camera.look_at(Vector3(0.0, 1.48, 0.045), Vector3.UP)
+
+func _add_light(at: Vector3, color: Color, energy: float) -> void:
+	var light := OmniLight3D.new()
+	light.position = at
+	light.light_color = color
+	light.light_energy = energy
+	light.omni_range = 5.0
+	add_child(light)
+
+func _capture(path: String) -> void:
+	set_process(false)
+	_elapsed = 4.6
+	_pose_actor(_elapsed)
+	_frame_shot(smoothstep(0.0, SHOT_DURATION, _elapsed))
+	_update_subtitle()
+	await RenderingServer.frame_post_draw
+	var status := get_viewport().get_texture().get_image().save_png(path)
+	get_tree().quit(0 if status == OK else 1)

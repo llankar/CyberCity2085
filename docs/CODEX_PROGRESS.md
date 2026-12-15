@@ -2,6 +2,8 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
+- CINE-LONGSHOT-CLOSEUP - IN_PROGRESS. Prototype Godot autonome, 168 images rendues et une capture inspectee. Test natif : 1 reussi. Suite : tete haute resolution, rig facial et animation de dialogue. Voir [le prototype](longshot_closeup.md).
+
 - COMBAT-VSCODE-3D-CATALOGUE - DONE. VS Code utilise le catalogue actif du jeu. Reprise isolee de Clan Archives (jour 102) sous Godot headless : chargement natif 3D de City Industrial Security Checkpoint. 69 tests et 13 sous-tests reussis, 11 ignores. Revue en fenetre et suite complete non executees.
 
 - ENEMY-OCCUPIED-ROUTES — DONE. Reprise du correctif Windows mis de côté pendant le lot 3D. Les ennemis contournent les alliés au cours des poursuites et des percées. La recherche avance vers le centre même si la destination est bloquée. Le brouillard de guerre continue de limiter les informations utilisées pour planifier. Sept tests ciblés réussis pour la vision, les trajets et le confinement. Suite : différencier les choix tactiques des factions.

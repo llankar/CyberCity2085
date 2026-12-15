@@ -12,6 +12,29 @@
   },
   "tasks": [
     {
+      "id": "CINE-LONGSHOT-CLOSEUP",
+      "status": "IN_PROGRESS",
+      "title": "Longshot Godot close-up",
+      "files": [
+        "godot/combat_missions_ui/scenes/longshot_closeup.tscn",
+        "godot/combat_missions_ui/scripts/longshot_closeup.gd",
+        "tests/test_longshot_closeup.py",
+        "docs/longshot_closeup.md",
+        "docs/backlog.md"
+      ],
+      "tests": [
+        "python -m pytest -q tests/test_longshot_closeup.py: 1 passed"
+      ],
+      "evidence": [
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/godot.log"
+      ],
+      "remaining": [
+        "Create the cinematic head and facial rig, animate the line, and review the final shot."
+      ]
+    },
+    {
       "id": "COMBAT-VSCODE-3D-CATALOGUE",
       "status": "DONE",
       "title": "Catalogue 3D du lancement VS Code",

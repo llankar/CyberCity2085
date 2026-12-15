@@ -1563,3 +1563,8 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - DONE — Index de sélection et preuves par identifiant actualisés après les retouches ; package autonome final encore ouvert.
 
 - DONE — Phantom : capteurs cyan et cellule atténuée, actions natives EMP Pulse et Sensor Lock vérifiées sur deux cartes.
+
+### Cinematic close-up study
+
+- [x] CINE-01 Render a standalone Longshot close-up using the existing Godot project and tactical rig.
+- [ ] CINE-02 Build and review the dedicated facial model, expressions and dialogue animation.
