@@ -12,6 +12,87 @@
   },
   "tasks": [
     {
+      "id": "CINE-WRAITH-7-STUDIO",
+      "title": "Wraith-7 Arcade cinematic close-up",
+      "status": "IN_PROGRESS",
+      "files": [
+        "docs/cinematic_cast.md",
+        "tests/test_studio_cast.py",
+        "assets/ui/portraits/robot_66.png",
+        "experiments/2d_to_3d/wraith_studio.py",
+        "godot/combat_missions_ui/cinematics/wraith_studio.glb",
+        "godot/combat_missions_ui/scripts/studio_stage.gd",
+        "godot/combat_missions_ui/scripts/longshot_studio.gd",
+        "godot/combat_missions_ui/scripts/wraith_studio.gd",
+        "godot/combat_missions_ui/shaders/studio_alloy.gdshader",
+        "godot/combat_missions_ui/scenes/wraith_studio.tscn"
+      ],
+      "tests": [
+        "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 13 passed, 0 failed or skipped. Both Wraith films 168 decoded frames each at 1920x1080. Reviewed 0,31,74,89,118,167 and colour/clay at 2.4s."
+      ],
+      "evidence": [
+        "E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-dialogue.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-dialogue-clay.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-arcade.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-dialogue-review.png"
+      ],
+      "remaining": [
+        "Refine reactor and optics glow, armour details and review silhouette."
+      ]
+    },
+    {
+      "id": "CINE-ROOK-STUDIO",
+      "title": "Rook Arcade cinematic close-up",
+      "status": "TODO",
+      "files": [
+        "docs/cinematic_cast.md",
+        "tests/test_studio_cast.py",
+        "assets/ui/portraits/agent_male_14.png"
+      ],
+      "tests": [
+        "Arcade reference resolved. Render not yet tested."
+      ],
+      "evidence": [],
+      "remaining": [
+        "Build individual face, hair and outfit from the Arcade reference, animate and compare both render passes."
+      ]
+    },
+    {
+      "id": "CINE-ORACLE-STUDIO",
+      "title": "Oracle Arcade cinematic close-up",
+      "status": "TODO",
+      "files": [
+        "docs/cinematic_cast.md",
+        "tests/test_studio_cast.py",
+        "assets/ui/portraits/agent_male_16.png"
+      ],
+      "tests": [
+        "Arcade reference resolved. Render not yet tested."
+      ],
+      "evidence": [],
+      "remaining": [
+        "Build individual face, hair and outfit from the Arcade reference, animate and compare both render passes."
+      ]
+    },
+    {
+      "id": "CINE-NULL-STUDIO",
+      "title": "Null Arcade cinematic close-up",
+      "status": "TODO",
+      "files": [
+        "docs/cinematic_cast.md",
+        "tests/test_studio_cast.py",
+        "assets/ui/portraits/agent_female_06.png"
+      ],
+      "tests": [
+        "Arcade reference resolved. Render not yet tested."
+      ],
+      "evidence": [],
+      "remaining": [
+        "Build individual face, hair and outfit from the Arcade reference, animate and compare both render passes."
+      ]
+    },
+    {
       "id": "CINE-LONGSHOT-STUDIO",
       "status": "IN_PROGRESS",
       "title": "Longshot standalone cinematic rig and silent shot",

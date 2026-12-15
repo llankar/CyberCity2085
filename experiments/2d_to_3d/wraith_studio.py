@@ -1,0 +1,193 @@
+"""Blender 4.5. Run from repository root with -- <editable output folder>."""
+import math
+import sys
+from pathlib import Path
+
+import bpy
+import bmesh
+from mathutils import Vector
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+studio = Path(sys.argv[sys.argv.index("--") + 1])
+studio.mkdir(parents=True, exist_ok=True)
+output = Path.cwd() / "godot/combat_missions_ui/cinematics"
+palette = {}
+
+
+def finish(name, rgb, metal=.75, rough=.36):
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    inputs = mat.node_tree.nodes["Principled BSDF"].inputs
+    inputs["Base Color"].default_value = (*rgb, 1)
+    inputs["Metallic"].default_value = metal
+    inputs["Roughness"].default_value = rough
+    palette[name] = mat
+
+
+finish("Carbon", (.017,.012,.027), .45)
+finish("Titanium", (.24,.22,.33))
+finish("Violet", (.14,.038,.21))
+finish("Aubergine", (.048,.019,.081))
+finish("Brass", (.70,.22,.022))
+finish("Lens", (.92,.012,.25), .05)
+finish("Reactor", (1,.45,.026), .05)
+
+
+def pivot(name, parent=None, height=0):
+    obj = bpy.data.objects.new(name, None)
+    bpy.context.collection.objects.link(obj)
+    obj.parent = parent
+    obj.location.z = height
+    return obj
+
+
+body = pivot("Chassis", height=1.5)
+head = pivot("Helmet", body)
+jaw = pivot("Mandible", head)
+
+
+def point(x, y, z):
+    return Vector((x,-z,y)) * .01
+
+
+def mount(obj, name, mat, parent, bevel):
+    obj.name = name
+    obj.parent = parent
+    obj.data.materials.append(palette[mat])
+    if bevel:
+        edge = obj.modifiers.new("Machined bevel", "BEVEL")
+        edge.width = bevel * .01
+        edge.segments = 3
+        edge.harden_normals = True
+        obj.modifiers.new("Panel normals", "WEIGHTED_NORMAL")
+    return obj
+
+
+def plate(name, outline, front, depth, mat, parent=head, bevel=.16, side=1):
+    # Each facet follows a sloped plane, mirrored across the centre line.
+    n = len(outline)
+    verts = [point(side*x,y,front(x,y)-d) for d in (0,depth) for x,y in outline]
+    faces = [list(range(n)), list(range(n,2*n))]
+    for i in range(n):
+        j = (i+1) % n
+        faces.append((i,j,n+j,n+i))
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(verts, [], faces)
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    return mount(obj,name,mat,parent,bevel)
+
+
+def disc(name, pos, radius, depth, mat, parent=head, axis="front", bevel=.08):
+    rotation = {"front":(math.pi/2,0,0), "up":(0,0,0), "side":(0,math.pi/2,0)}
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=radius*.01, depth=depth*.01,
+                                        location=point(*pos), rotation=rotation[axis])
+    return mount(bpy.context.object,name,mat,parent,bevel)
+
+
+def screw(x,y,z,parent=head):
+    disc("Rivet",(x,y,z),.32,.15,"Titanium",parent,bevel=.04)
+    disc("Socket",(x,y,z+.08),.17,.06,"Carbon",parent,bevel=.02)
+
+
+# Flexible neck and recessed support structure.
+for i in range(10):
+    disc("Neck ring",(0,-16+i,0),6.1-.18*i,.96,
+         "Carbon" if i%2 else "Titanium", body, "up",.16)
+disc("Swivel",(0,-15,0),8.2,2,"Aubergine",body,"up")
+plate("Skull",[(-9,-1),(-8,8),(-5,12),(5,12),(8,8),(9,-1),(6,-8),
+               (3,-12),(-3,-12),(-6,-8)],lambda x,y:6,13,"Carbon",bevel=1.4)
+plate("Spine",[(-1.5,12.4),(1.5,12.4),(1.1,2),(0,.2),(-1.1,2)],
+      lambda x,y:10.5-.32*y,6,"Carbon")
+for i in range(6):
+    y = 11.6-i*1.52
+    plate("Bridge vent",[(-1,y),(.98,y),(.98,y-.86),(-1,y-.86)],
+          lambda x,y:10.7-.32*y,.65,"Titanium" if i%3==0 else "Aubergine",bevel=.09)
+
+for s in (-1,1):
+    def facet(label, points, z, slope, mat, tilt=0, thickness=.75, parent=head, bevel=.13):
+        return plate(label,points,lambda x,y:z-slope*x-tilt*y,thickness,mat,parent,bevel,s)
+
+    facet("Crown",[(1.48,12.5),(4.5,12.1),(7.7,8),(8.2,4.2),(6.1,1.9),
+                   (1.1,.35)],11.25,.36,"Violet",.30,6)
+    facet("Inlay",[(1.72,12.5),(3,12.4),(2.3,3.8),(1.53,2.1)],
+          11.41,.36,"Titanium",.30,.3,bevel=.055)
+    facet("Brow insert",[(3.2,9.3),(4.33,9.32),(6.44,6.8),(6.5,4.3),(2.74,2.4)],
+          11.46,.36,"Aubergine",.30,.3,bevel=.07)
+    for i in range(3):
+        y = 4.0+.73*i
+        facet("Slat",[(3.1,y),(5.8,y+.88),(5.78,y+1.16),(3.1,y+.28)],
+              11.58,.36,"Violet",.30,.22,bevel=.05)
+    facet("Temple",[(4.9,12.1),(8.1,10),(9.7,4.8),(8.1,2.1),(7.6,8.0)],
+          10.1,.38,"Titanium",.29,6)
+    facet("Visor gasket",[(.25,1.8),(7.2,4.3),(8.1,.4),(5,-4),(1,-3)],
+          11.05,.41,"Carbon",0,6)
+    facet("Eyebrow",[(.38,.83),(6.9,3.85),(7.8,2.6),(1,.07)],
+          11.38,.41,"Aubergine")
+    facet("Optic",[(.82,-.18),(6.65,2.25),(5.45,.31),(1.85,-1.02)],
+          11.42,.41,"Lens",thickness=.4,bevel=.09)
+    facet("Cheek",[(7.9,1.85),(8.05,-2.8),(4,-9.6),(3,-5.7)],
+          10.72,.4,"Titanium",-.12,4)
+    facet("Malar",[(6.71,.55),(4.05,-5.2),(2.8,-8.8),(.2,-8.4),(.2,-2.6)],
+          11.62,.45,"Violet",-.14,4)
+    facet("Jaw rail",[(6.95,-.8),(7.05,-2.5),(3.26,-9.7),(3.61,-6.5)],
+          11.67,.43,"Brass",-.12,.6,jaw)
+    for i in range(4):
+        x,y = 5.85-.62*i,-1.9-1.11*i
+        facet("Cheek vent",[(x,y),(x+.51,y-.27),(x+.24,y-.79),(x-.24,y-.48)],
+              11.92,.43,"Carbon",-.12,.4,jaw,.04)
+    for x,y in [(2.4,9.7),(6.2,6.6),(4.2,2.95)]:
+        screw(x*s,y,11.44-.36*x-.30*y)
+    for x,r,d,mat in [(8.6,5.1,2.2,"Aubergine"),(10,4.7,.9,"Titanium"),
+                      (10.6,4,.8,"Carbon"),(11,3.2,.6,"Violet"),(11.45,1.7,.45,"Titanium")]:
+        disc("Audio",(s*x,2.3,-.4),r,d,mat,head,"side")
+    disc("Aerial",(s*6,11.5,-2),.36,5.3,"Carbon",head,"up")
+    # Collared torso with interlocking armour panels.
+    facet("Shoulder",[(6,-23),(11,-13),(19,-9),(25,-11),(32,-20),(31,-38),
+                      (4,-39)],10.6,.18,"Carbon",.08,18,body,.8)
+    facet("Pauldron",[(14,-17),(18,-10),(24,-11),(31,-19),(27,-23),(20,-23)],
+          11.8,.17,"Titanium",.06,9,body,.46)
+    facet("Shoulder stripe",[(21,-11),(23,-11.3),(30,-19),(28,-20)],
+          12.1,.17,"Brass",.06,1,body)
+    facet("Breastplate",[(.2,-17),(9,-15),(19,-18),(16,-32),(7,-40),(.2,-39)],
+          14.1,.21,"Aubergine",.03,12,body,.45)
+    facet("Mantle",[(4,-25),(11,-13),(18,-10),(14,-20),(7,-29)],
+          16.4,.28,"Titanium",.03,4,body,.33)
+    facet("Strut",[(6,-15),(8,-11),(13,-13),(8,-22),(4,-22)],
+          11.9,.22,"Carbon",.03,9,body)
+    for i in range(6):
+        x,y = 7.6+i*.42,-19+i*.97
+        facet("Strut ribs",[(x-1.6,y+.31),(x+.72,y-.29),(x+.78,y-.78),(x-1.74,y-.21)],
+              12.35,.22,"Titanium",.03,1,body,.08)
+    facet("Gilding",[(7,-29),(13,-25),(12,-29),(6,-33)],
+          16.4,.28,"Brass",.03,3,body)
+    facet("Mantle seam",[(8,-19.6),(10.2,-16),(11,-16),(8.44,-20)],
+          16.61,.28,"Carbon",.03,.4,body,.07)
+    facet("Warning band",[(13,-14),(13.5,-13.7),(14.6,-14.5),(14.4,-15.08)],
+          16.58,.28,"Brass",.03,.32,body,.05)
+    for x,y in [(12,-16),(8,-23),(13,-19)]:
+        screw(x*s,y,16.51-.28*x-.03*y,body)
+    for r,z,mat in [(2,14,"Carbon"),(1.38,14.4,"Titanium"),(.94,14.7,"Carbon")]:
+        disc("Collar pivot",(s*10.6,-19.5,z),r,.6,mat,body)
+
+plate("Nose",[(-1.6,-1.6),(0,.4),(1.6,-1.6),(.98,-6),(-.98,-6)],
+      lambda x,y:11.83+.12*y,2,"Aubergine")
+plate("Chin",[(-3.2,-7.2),(3.2,-7.2),(2.31,-11.2),(0,-12.1),(-2.31,-11.2)],
+      lambda x,y:13+.35*y,5,"Carbon",jaw)
+for y in (-7.7,-8.9,-10.1):
+    plate("Jaw grille",[(-2,y),(2,y),(1.72,y-.61),(-1.72,y-.61)],
+          lambda x,y:13.21+.35*y,.5,"Titanium",jaw,.08)
+plate("Sternum",[(-4,-17),(4,-17),(6,-24),(4,-33),(-4,-33),(-6,-24)],
+      lambda x,y:15,15,"Carbon",body,.5)
+for r,z,mat in [(5.2,15,"Brass"),(4.5,15.7,"Carbon"),(3.9,16.2,"Titanium"),
+                (3.3,16.7,"Carbon"),(2.65,17,"Brass"),(2.12,17.35,"Reactor")]:
+    disc("Core",(0,-25,z),r,.85,mat,body)
+
+bpy.ops.wm.save_as_mainfile(filepath=str(studio/"Wraith-7.blend"))
+bpy.ops.export_scene.gltf(filepath=str(output/"wraith_studio.glb"),export_apply=True,
+                          export_animations=False,export_yup=True)

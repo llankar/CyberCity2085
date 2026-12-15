@@ -2,6 +2,8 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
+- CINE-CAST IN_PROGRESS. 5/5 portraits Arcade identifies. 2/5 etudes rendues, 0/5 validations artistiques finales. Wraith-7 et Longshot : 13 tests passes, aucun echec ni saut. Deux exports Wraith de 168 images en 1080p verifies. Rook, Oracle, Null TODO. Suite : visage et tenue de Rook. [Suivi](cinematic_cast.md), fichiers et preuves dans CODEX_PROGRESS.json.
+
 - CINE-02c DONE. Revue Arcade, paupieres, raccord du col et 19 poses de bouche. Incisives separees, ombre de bouche animee, reflets attenues. 6 tests passes, aucun echec ni saut. Preuves et fichiers dans CODEX_PROGRESS.json. CINE-02 IN_PROGRESS. Suite : varier les meches, le regard et les voyelles. Voir [le bilan](longshot_closeup.md).
 
 - CINE-02b DONE. Passe artistique Blender/Godot, ville neon, tenue, regard et levres. 5 tests passes, 0 echec, 0 ignore. Deux MP4 1080p de 168 images, 6 poses texturees et 3 sans texture inspectees. Preuves et fichiers dans CODEX_PROGRESS.json. CINE-02 IN_PROGRESS : valider les meches et la diction muette contre la reference Arcade.

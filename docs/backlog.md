@@ -1579,4 +1579,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] CINE-02a Render standalone Blender/Godot Longshot with shared neck weights, animated eyes, three facial shapes and clay comparison.
 - [x] CINE-02b Render and inspect the neon pass, animated mouth, eye shifts, swept hair and fitted shoulder pads in native 1080p.
 - [x] CINE-02c Compare the Arcade portrait and two renders, inspect blinks and collar, correct tooth silhouette and mouth lighting.
+- [x] CINE-CAST-01 Verify five Arcade identities and render Wraith-7 in colour and clay.
+- [ ] CINE-CAST-02 Produce individual shots for Rook, Oracle and Null. Review all five against their portraits. See [cast](cinematic_cast.md).
 - [ ] CINE-02 Build and review the dedicated facial model, expressions and dialogue animation.

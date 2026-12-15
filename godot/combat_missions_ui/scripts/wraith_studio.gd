@@ -1,0 +1,62 @@
+﻿extends "res://scripts/studio_stage.gd"
+
+var helmet: Node3D
+var jaw: Node3D
+var lenses: Array[StandardMaterial3D] = []
+var core: StandardMaterial3D
+var glow := OmniLight3D.new()
+
+func _ready() -> void:
+	var actor := load_actor("wraith_studio.glb")
+	if not actor:
+		return
+	helmet = actor.find_child("Helmet",true,false)
+	jaw = actor.find_child("Mandible",true,false)
+	for model: MeshInstance3D in actor.find_children("*","MeshInstance3D",true,false):
+		var mat := model.mesh.surface_get_material(0) as StandardMaterial3D
+		if "--clay" in OS.get_cmdline_user_args():
+			var clay := StandardMaterial3D.new()
+			clay.albedo_color = Color("#898989")
+			clay.roughness = .96
+			model.material_override = clay
+		elif model.name.begins_with("Optic"):
+			mat.emission_enabled = true
+			mat.emission = Color("#ff319f")
+			lenses.append(mat)
+		elif mat.resource_name == "Reactor":
+			core = mat
+			core.emission_enabled = true
+			core.emission = Color("#ff7912")
+		else:
+			var shell := ShaderMaterial.new()
+			shell.shader = preload("res://shaders/studio_alloy.gdshader")
+			shell.set_shader_parameter("paint", mat.albedo_color)
+			model.material_override = shell
+	glow.position = Vector3(0,0,.139)
+	glow.light_color = Color("#ff148a")
+	glow.omni_range = .123
+	helmet.add_child(glow)
+	setup_stage()
+	caption.add_theme_constant_override("outline_size", 9)
+	caption.add_theme_color_override("font_outline_color", Color("#090512"))
+	print("WRAITH_READY ",lenses.size()," ",core != null)
+
+func pose(t: float) -> void:
+	var scan := smoothstep(.5,1.9,t)
+	var settle := smoothstep(4.4,5.75,t)
+	var push := smoothstep(0,7,t)
+	helmet.rotation = Vector3(-.135 + .14*scan - .047*settle,
+		.36 - .52*scan + .24*settle, .046 - .082*scan)
+	var transmission := 0.0
+	for beat in [2.05,2.38,2.7,3.38,3.62,3.98]:
+		transmission = maxf(transmission,1.0-smoothstep(.02,.145,absf(t-beat)))
+	jaw.position.y = -.006*transmission
+	var pulse := 1.0 - .88*(1.0-smoothstep(.018,.11,absf(t-1.42)))
+	for lens in lenses:
+		lens.emission_energy_multiplier = (3.6 + transmission)*pulse
+	glow.light_energy = 0.0 if lenses.is_empty() else (.24+.08*transmission)*pulse
+	if core:
+		core.emission_energy_multiplier = 1.45 + transmission + .28*sin(t*3)
+	camera.position = Vector3(.35,1.46,1.34).lerp(Vector3(.19,1.515,1.01),push)
+	camera.look_at(Vector3(0,lerpf(1.426,1.47,push),.045),Vector3.UP)
+	caption.text = "Wraith-7  ·  Canal rétabli. Je l’entends." if t > 1.92 and t < 4.5 else ""
