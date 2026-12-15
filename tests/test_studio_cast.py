@@ -125,7 +125,7 @@ def test_studio_glb_embeds_its_own_portrait(agent):
     assert texture in model
 
 
-@pytest.mark.parametrize("kind", ["twill", "hide", "knit", "alloy"])
+@pytest.mark.parametrize("kind", ["twill", "hide", "knit", "alloy", "canvas"])
 def test_surface_data_contains_four_nonconstant_channels(kind):
     from PIL import Image
 

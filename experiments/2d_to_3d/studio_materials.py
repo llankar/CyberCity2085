@@ -57,6 +57,16 @@ def generate():
     write("alloy", .49+.035*rolled+.05*clouds+.024*grain+.21*wear,
           .38+.055*clouds+.043*rolled-.21*wear, .54-.41*wear+.018*rolled, wear)
 
+    # Oracle's waxed canvas. Flattened yarns, oil-darkened areas and
+    # fine pale lines where repeated folding has disturbed the finish.
+    fiber = .18*np.cos(153*u+.37*clouds)+.13*np.cos(149*v+.28*clouds)
+    oil = .64*noise(22)+.36*noise(67)
+    crease = np.exp(-8*np.abs(noise(25)+.08*flecks)) * np.clip(.32-.38*oil,0,1)
+    wax = np.clip(.46+.21*oil+.064*flecks-.42*crease,0,1)
+    abrasion = np.clip(.6*crease+.085*flecks+.055*grain,0,1)
+    write("canvas", .55+.17*fiber+.054*grain-.16*wax+.18*abrasion,
+          .78-.38*wax+.14*abrasion, .5+.48*fiber+.065*grain-.17*crease, abrasion)
+
 
 if __name__ == "__main__":
     generate()

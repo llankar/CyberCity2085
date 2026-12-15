@@ -440,3 +440,7 @@ Under E:/CyberCity2085-3d-runtime/previews/longshot-closeup, null-v12-arcade.png
 ### Oracle and Null v15
 
 The sleeves now follow the elbow with distinct cuffs and forearm panels. Hip vertices previously followed an arm on the backs of the jackets. Reviewed four views at eight Walk phases per agent with `--tailoring=null --cycle` or `--tailoring=oracle --cycle` on studio_tactical_review. The visible breakthrough is gone in these samples. See tailoring-comparison.png (baseline left), tailoring-14-15.png and the v15 dialogue and clay contact sheets. The shoulder line remains rigid and Oracle's weave is too regular.
+
+### Oracle v16
+
+The new canvas stores brightness, roughness, height and wear. Oracle's cotton lining and straps retain their original materials. The first crease mask looked cracked, so the final mask interrupts the lines in oiled regions. Compare identical Walk poses in oilskin-v16.png (v15 above v16). Dialogue v16 uses the same geometry as the v15 clay film.

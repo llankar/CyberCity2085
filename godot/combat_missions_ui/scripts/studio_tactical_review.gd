@@ -75,7 +75,7 @@ func review() -> void:
 			camera.look_at(Vector3(actor.position.x,1.21,0))
 			camera.fov = 8
 		var player: AnimationPlayer = actor.get_meta("animation_player")
-		if shot.is_empty() and not check_clips(player,driver):
+		if shot.is_empty() and not check_clips(player,driver,identity):
 			push_error("Invalid motion for " + identity)
 			get_tree().quit(1)
 			return
@@ -160,13 +160,17 @@ func capture_cycle(stage: SubViewport, camera: Camera3D, actor: Node3D,
 			sheet.blit_rect(frame,Rect2i(0,0,480,480),Vector2i(i,row)*480)
 	return sheet.save_png(shot)
 
-func check_clips(player: AnimationPlayer, driver: Node) -> bool:
+func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> bool:
 	var rig: Skeleton3D = driver.target
 	var count := 0
 	for label in ["BootL","BootR","Gloves","Jacket","Trousers"]:
 		var part := rig.get_parent().find_child(label,true,false) as MeshInstance3D
 		if not part or not part.material_override.get_shader_parameter("surface_data"):
 			return false
+		if identity == "oracle" and label == "Jacket":
+			var canvas := preload("res://scripts/studio_materials.gd").texture_for("canvas")
+			if not part.material_override.get_shader_parameter("waxed") or part.material_override.get_shader_parameter("surface_data") != canvas:
+				return false
 	for clip in player.get_animation_list():
 		player.stop()
 		driver.source.reset_bone_poses()

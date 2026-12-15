@@ -101,6 +101,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					fabric.set_shader_parameter("surface_data", Surfaces.texture_for(kind))
 					fabric.set_shader_parameter("plate", kind == "alloy")
 					fabric.set_shader_parameter("leather", kind == "hide")
+					fabric.set_shader_parameter("waxed", kind == "canvas")
 					fabric.set_shader_parameter("density", 3.7 if kind == "knit" else (5.6 if kind == "twill" else 3.5))
 				model.material_override = fabric
 		if "--clay" in OS.get_cmdline_user_args():
