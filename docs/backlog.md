@@ -1593,6 +1593,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-WRAITH-7-STUDIO Revoir la mandibule et les optiques en mouvement, cheveux et expressions humaines.
 - [ ] CINE-MATERIALS Verifications des expressions et de la diction en cours, notamment le regard de Longshot.
 - [ ] CINE-LONGSHOT-STUDIO Continuer les controles visuels de terrain et les finitions des tenues et des coiffures.
+- [ ] CINE-INTRO Revoir les raccords du sol et le cadrage en mouvement dans la version distribuee.
 - [ ] CINE-INTRO Revoir les coins du plateau et les ombres apres le passage GPU sur 122 cartes.
 - [ ] CINE-INTRO Verifier les autres cartes avec les facades retablies.
 - [ ] CINE-INTRO Examiner les autres cadrages et la limite lointaine du decor. Aucune validation artistique acquise.

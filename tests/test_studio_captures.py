@@ -41,3 +41,32 @@ def test_gallery_keeps_failed_attempts_out_of_image_links(tmp_path):
     page = (tmp_path / "index.html").read_text(encoding="utf-8")
     assert page.count("<article>") == 2
     assert "market.png" in page and "clinic.png" not in page
+
+
+
+def test_recorded_camera_paths_stay_over_the_grid(tmp_path):
+    engine = review.find_godot_executable()
+    if not engine:
+        pytest.skip("Godot is required")
+    # Include the inward approach from Tech Market, an outside row and
+    # a lateral shot where the taller robot can see over the far edge.
+    paths = [
+        ("market", "oracle", "(-13.5, 0, -12.5) (-13.5, 0, -10.22)"),
+        ("clinic", "rook", "(-15.5, 0, -13.5) (-17.78, 0, -13.5)"),
+        ("control", "wraith-7", "(-16.5, 0, -0.5) (-16.5, 0, -2.78)"),
+        ("atrium", "wraith-7", "(-10.5, 0, -2.5) (-12.78, 0, -2.5)"),
+        ("medbay", "rook", "(-19.5, 0, -13.5) (-18.8, 0, -13.5)"),
+    ]
+    with (tmp_path / "captures.csv").open("w", encoding="utf-8") as file:
+        file.write("map_key,lead,capture,art\n")
+        for key, lead, route in paths:
+            file.write(f"{key},{lead},CAPTURED,NOT VERIFIED\n")
+            (tmp_path / (key+".log")).write_text("ENTRY_PATH "+route+"\n", encoding="utf-8")
+    result = subprocess.run(
+        [engine, "--headless", "--path", str(review.GODOT_COMBAT_PROJECT_DIR.resolve()),
+         "--quit-after", "10", "--script", "res://tests/studio_camera_routes.gd", "--", str(tmp_path)],
+        capture_output=True, text=True, timeout=30,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "CHECKED 5 ERRORS 0" in log, log
+    assert "ERROR:" not in log, log

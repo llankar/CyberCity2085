@@ -48,11 +48,13 @@ func begin(scene: Node) -> bool:
 		if candidate.assigned_animation.is_empty() or not candidate.has_animation("Walk"):
 			continue
 		var route := entry_route(scene.player_units[i].position)
-		if route != Vector2i.ZERO:
+		if route != Vector2i.ZERO and (not actor or route.length_squared() > 1):
 			actor = entry.model
 			forward = -Vector3(route.x,0,route.y).normalized()
 			start = actor.position+Vector3(route.x,0,route.y)
-			break
+			# Keep a single-cell route only if nobody has a full stride.
+			if route.length_squared() > 1:
+				break
 	if not actor:
 		return false
 	var distance := start.distance_to(actor.position)
@@ -114,11 +116,19 @@ func begin(scene: Node) -> bool:
 	fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var fill := OmniLight3D.new()
 	fill.light_color = Color("#ffcfaa")
-	fill.light_energy = 1.15
+	fill.light_energy = 2.45
+	fill.omni_attenuation = 1.1
 	fill.omni_range = 4
 	fill.light_cull_mask = field.ACTOR_LIGHT_LAYER
 	camera.add_child(fill)
-	fill.position = Vector3(.65,.62,-.48)
+	fill.position = Vector3(.85,.45,-.48)
+	var rim := OmniLight3D.new()
+	rim.light_color = Color("#85bafa")
+	rim.light_energy = 1.25
+	rim.omni_range = 2.8
+	rim.light_cull_mask = field.ACTOR_LIGHT_LAYER
+	camera.add_child(rim)
+	rim.position = Vector3(-1.06,.61,-3.75)
 	# Re-evaluate the scenery from the moving camera.
 	for entry in field._occluders:
 		if not entry.group.visible:
@@ -196,13 +206,24 @@ func frame_shot(time: float) -> void:
 	# three-quarter shot can overshoot the ground. Turn towards the set.
 	var half_span: float = .5*(field.GRID_COLS if absf(lateral.x) > .5 else field.GRID_ROWS)
 	var clearance := half_span - absf(lateral.dot(actor.position))
-	var edge := 1.0-smoothstep(.55,1.65,clearance)
-	var offset := forward*lerpf(1.98,1.06,push)+lateral*lerpf(1.68,1.22,push)
-	offset = offset.lerp((forward*.31+lateral*.95)*offset.length(),edge)
+	var edge := 1.0-smoothstep(.55,2.52,clearance)
+	# Follow an inward crossing from behind to keep the far edge offscreen.
+	var facing := -forward if start.dot(forward) < -4.0 else forward
+	var offset := facing*lerpf(1.98,1.06,push)+lateral*lerpf(1.68,1.22,push)
+	offset = offset.lerp((facing*lerpf(.27,.43,push)+lateral*lerpf(.963,.903,push))*offset.length(),edge)
 	focus.y += edge*lerpf(.14,.04,push)
-	var height := lerpf(1.35,.86,push)+lerpf(.06,.12,push)*edge
+	var height := lerpf(1.41,.92,push)+lerpf(.06,.12,push)*edge
 	camera.position = focus+(offset+Vector3.UP*height)*lerpf(1.0,size,push)
 	camera.fov = lerpf(36,38,push)-edge*lerpf(6,3,push)
+	# In a corner there may be just one reachable cell, with the ground
+	# ending half a cell behind both shoulders. Follow the short crossing.
+	var depth: float = .5*(field.GRID_COLS if absf(forward.x) > .5 else field.GRID_ROWS)
+	if clearance < 1 and depth + start.dot(forward) < 1:
+		focus.y = lerpf(1.43,1.48,push)*size
+		var azimuth := lerpf(.785,1.0,push)
+		var behind := lateral*sin(azimuth)-forward*cos(azimuth)
+		camera.position = focus + size*(behind*lerpf(2.12,1.64,push)+Vector3.UP*lerpf(1.14,.91,push))
+		camera.fov = lerpf(22,28,push)
 	camera.look_at(focus)
 
 func pose(time: float) -> void:
