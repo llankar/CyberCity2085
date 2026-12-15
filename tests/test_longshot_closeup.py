@@ -43,3 +43,10 @@ def test_longshot_neck_anchor():
     assert result.returncode == 0, output
     assert "LONGSHOT_NECK_ANCHORED" in output
     assert "SCRIPT ERROR" not in output
+
+
+def test_costume_samples_bound_uvs():
+    shader = GODOT_COMBAT_PROJECT_DIR / "shaders/longshot_coat.gdshader"
+    source = shader.read_text(encoding="utf-8")
+    assert "vec2 uv = UV2;" in source
+    assert "reference_view" not in source

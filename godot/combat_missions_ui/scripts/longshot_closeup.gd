@@ -39,6 +39,7 @@ func _ready() -> void:
 	var face_texture := ImageTexture.create_from_image(face_image)
 	add_child(_portrait)
 	_portrait.build(face_texture)
+	_portrait.material_override.set_shader_parameter("clay", "--clay" in OS.get_cmdline_user_args())
 	_player = actor.find_children("*", "AnimationPlayer", true, false).front() as AnimationPlayer
 	_skeleton = actor.find_children("*", "Skeleton3D", true, false).front() as Skeleton3D
 	_head = _skeleton.find_bone("Head")
@@ -121,17 +122,28 @@ func _dress_actor(actor: Node3D) -> void:
 	image.generate_mipmaps()
 	var costume := ImageTexture.create_from_image(image)
 	for model: MeshInstance3D in actor.find_children("*", "MeshInstance3D", true, false):
-		model.mesh = _smooth_closeup_mesh(model.mesh)
+		model.mesh = _smooth_closeup_mesh(model.mesh, _reference_transforms(model.skin))
 		for surface in model.mesh.get_surface_count():
 			var source := model.mesh.surface_get_material(surface) as StandardMaterial3D
 			var material := ShaderMaterial.new()
 			material.shader = preload("res://shaders/longshot_coat.gdshader")
-			material.set_shader_parameter("reference_view", _camera.global_transform.affine_inverse())
+			material.set_shader_parameter("clay", "--clay" in OS.get_cmdline_user_args())
 			material.set_shader_parameter("atlas", source.albedo_texture)
 			material.set_shader_parameter("costume", costume)
 			model.set_surface_override_material(surface, material)
 
-func _smooth_closeup_mesh(source: ArrayMesh) -> ArrayMesh:
+# Capture the opening pose once, before the idle animation moves the garment.
+func _reference_transforms(skin: Skin) -> Array[Transform3D]:
+	var transforms: Array[Transform3D] = []
+	for bind in skin.get_bind_count():
+		var bone := skin.get_bind_bone(bind)
+		if bone < 0:
+			bone = _skeleton.find_bone(skin.get_bind_name(bind))
+		var pose := _skeleton.get_bone_global_pose(bone)
+		transforms.append(_skeleton.global_transform * pose * skin.get_bind_pose(bind))
+	return transforms
+
+func _smooth_closeup_mesh(source: ArrayMesh, transforms: Array[Transform3D]) -> ArrayMesh:
 	var result := ArrayMesh.new()
 	for surface in source.get_surface_count():
 		var arrays := source.surface_get_arrays(surface)
@@ -139,8 +151,18 @@ func _smooth_closeup_mesh(source: ArrayMesh) -> ArrayMesh:
 		var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
 		var mask := PackedColorArray()
 		var groups := {}
+		var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+		var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+		var costume_uv := PackedVector2Array()
+		var viewport_size := get_viewport().get_visible_rect().size
+		var influences := bones.size() / vertices.size()
 		for i in vertices.size():
 			var vertex := vertices[i]
+			var point := Vector3.ZERO
+			for slot in influences:
+				var index := i * influences + slot
+				point += (transforms[bones[index]] * vertex) * weights[index]
+			costume_uv.append(_camera.unproject_position(point) / viewport_size)
 			var cut := 1.47 + 0.19 * smoothstep(0.074, 0.098, absf(vertex.z))
 			var hide := smoothstep(cut - 0.01, cut + 0.01, vertex.y) * smoothstep(-0.09, -0.035, vertex.x)
 			var shadow := (1.0 - smoothstep(0.077, 0.127, absf(vertex.z))) * smoothstep(1.34, 1.47, vertex.y)
@@ -160,6 +182,7 @@ func _smooth_closeup_mesh(source: ArrayMesh) -> ArrayMesh:
 		arrays[Mesh.ARRAY_VERTEX] = vertices
 		arrays[Mesh.ARRAY_NORMAL] = smoothed
 		arrays[Mesh.ARRAY_COLOR] = mask
+		arrays[Mesh.ARRAY_TEX_UV2] = costume_uv
 		result.add_surface_from_arrays(source.surface_get_primitive_type(surface), arrays)
 		result.surface_set_material(surface, source.surface_get_material(surface))
 	return result

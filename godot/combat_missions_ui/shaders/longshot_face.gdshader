@@ -8,6 +8,7 @@ void vertex() {
 	VERTEX += neck_offset * COLOR.b;
 }
 
+uniform bool clay = false;
 void fragment() {
 	vec3 base = texture(face_albedo, UV).rgb;
 	vec3 back = mix(vec3(0.15, 0.038, 0.018), vec3(0.38, 0.18, 0.12), smoothstep(0.35, 0.63, UV.y));
@@ -30,4 +31,8 @@ void fragment() {
 	EMISSION += edge * rim * (1.0 - fabric);
 	ROUGHNESS = 0.86;
 	SPECULAR = 0.12;
+	if (clay) {
+		ALBEDO = vec3(0.42);
+		EMISSION = vec3(0.0);
+	}
 }

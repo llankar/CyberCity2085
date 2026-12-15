@@ -22,8 +22,8 @@ reviewed. The preview MP4, PNG and Godot log are under
 
 The dedicated cinematic mesh follows the Head bone. Its continuous jaw and
 neck use a gradual shoulder anchor. The eye-aligned reference and capture
-are in comparison.png, with the texture on the left. The longshot-coat.mp4 preview
-and review.png show the head lift. Eyelids and lips are still painted.
+are in comparison.png, with the texture on the left. The longshot-uv.mp4 preview
+and motion.png show the head lift. Eyelids and lips are still painted.
 The owner preferred this version on 2026-12-15.
 
 ## Facial albedo source
@@ -38,9 +38,11 @@ the existing hair geometry copper. Its silhouette remains the tactical mesh's.
 
 ## Costume study
 
-The opening frame supplies the projection for the animated costume and prop.
-The fixed projection is specific to this limited camera move. Wider rotations
-would require dedicated UVs. The built-in ImageGen tool produced
+The opening pose supplies the costume UVs. Skin weights and bone transforms
+are evaluated once and the UV2 coordinates stay attached during animation.
+The frontal reference limits detail on newly revealed surfaces. Use `--clay`
+after the catalogue argument to inspect the underlying geometry. The synchronized
+`longshot-comparison.mp4` shows that pass on the left and the shaded take on the right. The built-in ImageGen tool produced
 `godot/combat_missions_ui/cinematics/longshot_coat.png` from costume-source.png.
 
 > Retexture this exact Godot 3D game frame. Return one identical 16:9 composition. Pixel registration is vital for reprojection. Keep every contour and position, head size and placement, arms, shoulders, garment silhouette, coat collar, pose, hand positions and diagonal alignment of the fictional prop. Preserve the existing face and plain dark background exactly. Only repaint below neck. Upgrade the clothing to beautifully detailed cinematic cyberpunk fashion: a dark graphite technical trench coat with muted plum weathered leather shoulder cap, black sewn panels, substantial folded collar with fine muted copper piping, panel stitching, dark rib knit inner turtleneck, zip tape, matte black graphite breast armor, black gauntlets, restrained turquoise geometric wing insignia stitched on the existing right of image shoulder patch. The blurry diagonal object across his waist should read as a sleek stylized sci-fi rifle prop with a chunky dark angular silhouette, brushed gunmetal finish, subtle worn edges and two thin turquoise lit accents. Correct visual glitches in the gloves and fabric. Detailed yet understated tactile materials, blue and peach rim lighting as in source. No text. Do not zoom, pan, or change any silhouette or proportions.
