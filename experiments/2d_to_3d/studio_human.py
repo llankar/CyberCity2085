@@ -79,6 +79,12 @@ def sculpt(x, y, z):
         x *= 1 - .16*jaw - .095*shoulder - .071*bell((y-6.12)/.37)
         z -= .065*bell((y-7.44)/.13)*smooth(.9,1.3,z)
         z -= .043*bell((y-6.94)/.13)*smooth(1.47,1.62,z)
+    # Leave space for the outsole and padded toe box inside the boot.
+    if y < -7.1:
+        inset = smooth(-7.1, -7.78, y)
+        x += ((2.22 if x > 0 else -2.22) - x) * .24 * inset
+        z += (.57-z)*.16*inset
+        y += .22*inset
     return (x, y - .29 * smooth(5.42, 6.15, y), z)
 
 
@@ -253,7 +259,11 @@ for i, x in enumerate((.036,-.036,.102,-.102,.157,-.157)):
 
 # Fit separate cloth shells to the body, preserving the underlying joint weights.
 def shell(name, condition, mat, thickness):
-    selected = [f for f in faces if all(condition(*verts[i]) for i in f)]
+    def covered(x, y, z):
+        if name in ("Jacket", "Undersuit") and abs(x) > 3.4 and z > 1.53:
+            return False
+        return condition(x, y, z)
+    selected = [f for f in faces if all(covered(*verts[i]) for i in f)]
     ids = sorted({i for face in selected for i in face})
     mapping = {old:new for new,old in enumerate(ids)}
     obj = mesh(name, [verts[i] for i in ids], [[mapping[i] for i in f] for f in selected], mat)
@@ -282,7 +292,36 @@ def tube(name, path, width, mat, bind="Chest", taper=False):
 
 
 
+def boots():
+    rubber = material("Vulcanised sole", (.009,.012,.017), .84)
+    for sign, side in ((-1,"R"),(1,"L")):
+        def loft(name, sections, mat):
+            rows = []
+            for y, x, z, width, depth in sections:
+                ring = []
+                for t in np.arange(32)*math.tau/32:
+                    u, v = math.sin(t), math.cos(t)
+                    ring.append((sign*x + width*math.copysign(abs(u)**.62,u), y,
+                                 z + depth*math.copysign(abs(v)**.62,v)))
+                rows.append(ring)
+            grid(name+side, rows, mat, "Shin"+side, True)
+
+        loft("Sole", [(-8.16,2.23,.7,.001,.001),(-8.16,2.23,.7,.57,1.34),
+                      (-8.12,2.23,.7,.61,1.38),(-8.00,2.23,.7,.61,1.38),
+                      (-7.97,2.23,.7,.58,1.35)], rubber)
+        loft("Boot", [(-8.00,2.23,.7,.58,1.34),(-7.76,2.23,.7,.58,1.33),
+                      (-7.62,2.23,.68,.56,1.28),(-7.47,2.23,.39,.55,1.01),
+                      (-7.14,2.21,.06,.49,.63),(-6.87,2.16,.0,.48,.56),
+                      (-5.85,1.98,-.04,.59,.65),(-5.78,1.98,-.04,.48,.53)], leather)
+        for y, x, w in [(-7.0,2.19,.53),(-6.63,2.12,.54),(-5.94,1.99,.64)]:
+            loft("Boot strap",[(y+h,x,0,w+r,w+.095+r) for h,r in
+                               [(-.09,-.055),(-.07,0),(.07,0),(.09,-.055)]], rubber)
+        sphere("Buckle"+side,(sign*2.35,-6.62,.59),(.16,.085,.044),steel,"Shin"+side)
+
+
 def export_actor(locks):
+    boots()
+    shell("Gloves", lambda x,y,z: abs(x)>3.38 and z>1.09 and y<3.6, leather, .004)
     # Keep swept locks together for skinning and draw submission.
     bpy.ops.object.select_all(action="DESELECT")
     for mat in locks:

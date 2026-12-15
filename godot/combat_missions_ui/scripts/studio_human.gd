@@ -9,14 +9,24 @@ func setup_human(filename: String, lip_center := Vector2(.5,.706), span := .295,
 	if not actor:
 		return
 	skeleton = actor.find_children("*", "Skeleton3D", true, false).front()
+	face = dress(actor, filename, skin, lip_center, span)
+	if face == null:
+		push_error("Missing portrait morphs")
+		get_tree().quit(1)
+		return
+	setup_stage(tint)
+	print("STUDIO_READY ", face.name, " ", skeleton.get_bone_count())
+
+static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial, lip_center: Vector2, span: float) -> MeshInstance3D:
+	var portrait_mesh: MeshInstance3D
 	for model: MeshInstance3D in actor.find_children("*", "MeshInstance3D", true, false):
 		if model.get_blend_shape_count() > 0:
-			face = model
-			skin.shader = preload("res://shaders/studio_skin.gdshader")
-			skin.set_shader_parameter("portrait", model.mesh.surface_get_material(0).albedo_texture)
-			skin.set_shader_parameter("lip_center", lip_center)
-			skin.set_shader_parameter("portrait_width", span)
-			model.material_override = skin
+			portrait_mesh = model
+			skin_material.shader = preload("res://shaders/studio_skin.gdshader")
+			skin_material.set_shader_parameter("portrait", model.mesh.surface_get_material(0).albedo_texture)
+			skin_material.set_shader_parameter("lip_center", lip_center)
+			skin_material.set_shader_parameter("portrait_width", span)
+			model.material_override = skin_material
 		else:
 			var source := model.mesh.surface_get_material(0) as StandardMaterial3D
 			source.specular_mode = BaseMaterial3D.SPECULAR_SCHLICK_GGX
@@ -46,12 +56,7 @@ func setup_human(filename: String, lip_center := Vector2(.5,.706), span := .295,
 			clay.albedo_color = Color("#898989")
 			clay.roughness = 0.96
 			model.material_override = clay
-	if face == null:
-		push_error("Missing portrait morphs")
-		get_tree().quit(1)
-		return
-	setup_stage(tint)
-	print("STUDIO_READY ", face.name, " ", skeleton.get_bone_count())
+	return portrait_mesh
 
 func turn(label: String, angles: Vector3) -> void:
 	var index := skeleton.find_bone(label)

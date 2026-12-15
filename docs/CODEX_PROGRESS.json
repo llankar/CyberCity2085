@@ -50,22 +50,35 @@
     },
     {
       "id": "CINE-TACTICAL",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "title": "Use the detailed agents in every tactical battle",
       "files": [
         "docs/cinematic_cast.md",
         "docs/cinematic_maps.csv",
         "tools/cinematic_map_inventory.py",
-        "tests/test_studio_cast.py"
+        "tests/test_studio_cast.py",
+        "experiments/2d_to_3d/studio_human.py",
+        "godot/combat_missions_ui/scenes/studio_tactical_review.tscn",
+        "godot/combat_missions_ui/scripts/studio_tactical_review.gd",
+        "godot/combat_missions_ui/scripts/studio_tactical_actor.gd",
+        "godot/combat_missions_ui/scripts/studio_materials.gd",
+        "godot/combat_missions_ui/scripts/studio_human.gd",
+        "godot/combat_missions_ui/cinematics/rook_studio.glb",
+        "godot/combat_missions_ui/cinematics/null_studio.glb",
+        "godot/combat_missions_ui/cinematics/oracle_studio.glb",
+        "godot/combat_missions_ui/cinematics/longshot_studio.glb"
       ],
       "tests": [
-        "Map inventory test passed. Native integration NOT VERIFIED."
+        "Map inventory test passed. Native integration NOT VERIFIED.",
+        "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py (29 passed, 0 failed, 0 skipped)."
       ],
       "evidence": [
-        "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred."
+        "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
+        "4 human rigs in isolated Godot scene. 37 clips x 9 samples. E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{rig-Idle,rig-Walk,quarter-Walk}.png"
       ],
       "remaining": [
-        "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths."
+        "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
+        "Rook jacket and floating prop, hip seams, contact and gait, Wraith-7. Live deployment 0/5."
       ]
     },
     {

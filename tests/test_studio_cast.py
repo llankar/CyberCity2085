@@ -1,5 +1,6 @@
 """Check the cinematic cast against the same selection logic used by Arcade."""
 from pathlib import Path
+import os
 import subprocess
 from types import SimpleNamespace
 
@@ -7,6 +8,26 @@ import pytest
 
 from game.combat.godot_bridge import GODOT_COMBAT_PROJECT_DIR, find_godot_executable
 from game.ui.portraits import portrait_path_for_character
+
+
+def test_tactical_studio_rigs():
+    engine = find_godot_executable()
+    catalogue = Path(os.environ.get(
+        "CYBERCITY_DEV_3D_CATALOGUE", "E:/CyberCity2085-3d-runtime/current-catalogue"
+    ))
+    if not engine or not (catalogue / "actors_3d/individual").is_dir():
+        pytest.skip("Godot and the native actor catalogue are required")
+    result = subprocess.run(
+        [engine, "--headless", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
+         "--quit-after", "80", "res://scenes/studio_tactical_review.tscn",
+         "--", f"--catalogue={catalogue.resolve().as_posix()}"],
+        capture_output=True, text=True, timeout=60,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "ERROR:" not in log, log
+    for agent in ("longshot", "rook", "oracle", "null"):
+        assert f"RETARGET {agent} Idle 15" in log, log
+    assert log.count("CHECKED_CLIPS 9") == 3 and "CHECKED_CLIPS 10" in log, log
 
 
 @pytest.mark.parametrize("name,role,sex,reference", [

@@ -90,3 +90,23 @@ The current catalogue has 122 logical maps (77 city, 45 wasteland) backed
 by 92 distinct resolved GLB paths. Resolution only verifies presence.
 Runtime loading, tactical character selection and artistic review of intros
 must be tracked independently for each map. No intro has been approved yet.
+
+## CINE-TACTICAL | First full-body review
+
+Run Godot with the combat project and scene
+`res://scenes/studio_tactical_review.tscn`, then pass
+`-- --catalogue=E:/CyberCity2085-3d-runtime/current-catalogue --clip=Walk --quarter --capture=E:/CyberCity2085-3d-runtime/previews/longshot-closeup/quarter-Walk.png`.
+Omit `--quarter` for the front view. Without capture the test samples nine
+poses from each of 37 catalogue clips, checks rigid bone frames, preserved
+joint lengths, knee motion and bound garment textures.
+
+The review instantiates native battlefield actors in an isolated viewport.
+The adapter reuses portrait materials, keeps the head connected, transfers
+joint directions and derives a forward stride from the scanned actors'
+walk clock. Blender now includes gloves, boot uppers, straps and soles.
+Inspected rig-Idle.png, rig-Walk.png and quarter-Walk.png in the same folder.
+Rook's green jacket breaks at the waist and the prop misses the hand.
+Hip seams and foot contact still need work. Longshot's old gear was baked
+into the hidden mesh. No live replacement until these issues are corrected.
+Wraith-7 needs a separate mechanical rig. No battle, intro, packaged build
+or final artistic acceptance is inferred from this review.

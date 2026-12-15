@@ -22,6 +22,8 @@ static func garment(part: String, actor: String) -> String:
 			return "alloy"
 	if part.begins_with("Shoulder") and actor == "null_studio.glb":
 		return "alloy"
+	if part.begins_with("Boot") or part.begins_with("Gloves"):
+		return "hide"
 	for prefix in ["Jacket", "Collar", "Raised", "Storm", "Lapel", "Wind flap", "Yoke"]:
 		if part.begins_with(prefix) and actor != "oracle_studio.glb":
 			return "hide"
