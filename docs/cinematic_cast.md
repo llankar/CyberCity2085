@@ -236,14 +236,14 @@ map edges and the remaining map and deployment combinations stay open.
 
 ### Arrival coverage at 718afb682
 
-Run `python -m tools.verify_studio_arrivals E:/CyberCity2085-3d-runtime/previews/arrival-matrix-01 --workers 3`
+Run `python -m tools.verify_studio_arrivals E:/CyberCity2085-3d-runtime/previews/arrival-matrix-02 --workers 3`
 with the native catalogue and Godot 4.6.3. The audit creates fresh test
 handoffs. Only map selection is forced. The review flag activates playback
 in headless mode. Compare results.csv to [the inventory](cinematic_maps.csv).
 
 [All 122 logical maps](cinematic_arrival_checks.csv) loaded their expected
 92 distinct GLBs. Each reported all five named studio models with their
-flat bodies disabled, Rook moving and returning to play after 101 frames
+flat bodies disabled, a deployed lead moving and returning to play after 101 frames
 at 24 fps. This samples one initial squad per map. Camera clearance,
 lighting, continued combat, alternative deployments and packaged operation
 need separate tests. Artistic acceptance remains open on every map.
@@ -366,3 +366,7 @@ The remaining distance determines the phase, ending at half a cycle. The test ch
 ### Solo entries
 
 The shot considers deployed studio agents with a usable path. Longshot, Oracle and Null now have the same continuous hand and glove deformation as Rook. Wraith uses a rigid arm and taller camera rig. Their catalogue bodies do not export separate hand props. The shot temporarily instances the shared visual from the samurai catalogue and frees it on return, including skip. This is a cinematic stand-in and does not reflect individual loadouts. Inventory and campaign data stay unchanged. Solo Neon Market Alley frames at 0.54, 2.1 and 3.7 seconds are in solo-arrivals.png. The corrected robot camera keeps the helmet in frame but reveals the set edge at lower left. The four-target Longshot export assertion failed after adding Curl. The updated exact five-target assertion and all four paired glove checks passed.
+
+### Map-specific lead selection
+
+Use the map key hash to start cycling through deployed slots. Skip hidden, unavailable or blocked performers. No campaign randomness is consumed. For the standard five-agent handoff the second matrix selected Rook 32 times, Oracle 28, Null 23, Longshot 20 and Wraith-7 19. All 122 logs matched the 92 expected GLBs with cast, playback and return. The CSV records each lead. Wraith uses a tighter starting frame before the camera moves back relative to his height. Compare reframe-solo-wraith-7.png against the earlier solo-arrivals.png. This matrix predates the next facial revision and has no visual signoffs.

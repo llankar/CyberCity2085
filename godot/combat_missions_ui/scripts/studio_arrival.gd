@@ -33,7 +33,13 @@ func begin(scene: Node) -> bool:
 	if not scene.visual_mode or not field.has_environment_model():
 		return false
 	field.sync_environment_actors(scene._unit_tokens,"p%d"%scene.active_player_index)
-	for i in scene.player_units.size():
+	# Stable across saves. Scan cyclically when the first slot is unavailable.
+	var count: int = scene.player_units.size()
+	if count == 0:
+		return false
+	var first := str(scene.handoff.get("map",{}).get("key","")).hash() % count
+	for offset in count:
+		var i := (first+offset)%count
 		var entry: Dictionary = field._actor_models.get("p%d"%i,{})
 		if entry.is_empty() or not entry.model.visible or not entry.model.has_meta("studio_identity"):
 			continue
@@ -177,7 +183,7 @@ func frame_shot(time: float) -> void:
 	var lateral := Vector3.UP.cross(forward)*side
 	var size := 1.18 if actor.get_meta("studio_identity") == "wraith-7" else 1.0
 	var focus := actor.position+Vector3.UP*lerpf(1.02,1.33,push)*size
-	camera.position = focus+(forward*lerpf(1.98,1.06,push)+lateral*lerpf(1.68,1.22,push)+Vector3.UP*lerpf(1.35,.58,push))*size
+	camera.position = focus+(forward*lerpf(1.98,1.06,push)+lateral*lerpf(1.68,1.22,push)+Vector3.UP*lerpf(1.35,.58,push))*lerpf(1.0,size,push)
 	camera.fov = lerpf(36,38,push)
 	camera.look_at(focus)
 

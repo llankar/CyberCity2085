@@ -35,10 +35,14 @@ def assess(key, model, log, code):
     native = any(f"Combat renderer: native 3D | map: {key} | GLB: " in line
                  and line.rstrip().endswith("/" + model) for line in log.splitlines())
     clean = code == 0 and "SCRIPT ERROR" not in log and "SHADER ERROR" not in log
+    leads = [line.removeprefix("ARRIVAL_LEAD ") for line in log.splitlines()
+             if line.startswith("ARRIVAL_LEAD ")]
+    lead = leads[0] if len(leads) == 1 else ""
     returned = (clean and native and "CAST_PRESENT 5" in log.splitlines()
+                and lead in {"rook", "longshot", "oracle", "null", "wraith-7"}
                 and any(line.startswith("PLAYBACK_RETURN 101 ") for line in log.splitlines()))
     return (key, model, "PASS" if native else "FAIL",
-            "PASS" if returned else "FAIL", "NOT VERIFIED")
+            "PASS" if returned else "FAIL", "NOT VERIFIED", lead)
 
 
 def run(engine, directory, entry):
@@ -77,7 +81,7 @@ def main():
     failed = 0
     with (directory / "results.csv").open("w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file, lineterminator="\n")
-        writer.writerow(("map_key", "model", "native", "cast_playback_return", "art"))
+        writer.writerow(("map_key", "model", "native", "cast_playback_return", "art", "lead"))
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
             rows = pool.map(lambda e: run(engine, directory, e), entries)
             for i, row in enumerate(rows, 1):

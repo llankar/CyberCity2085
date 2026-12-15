@@ -22,6 +22,7 @@ def studio_handoff(path: Path, filename: str) -> Path:
 @pytest.mark.parametrize("change,code,native,played", [
     ("", 0, "PASS", "PASS"),
     ("CAST_PRESENT 5", 0, "PASS", "FAIL"),
+    ("ARRIVAL_LEAD rook", 0, "PASS", "FAIL"),
     ("PLAYBACK_RETURN 101", 0, "PASS", "FAIL"),
     ("map: records", 0, "FAIL", "FAIL"),
     ("records.glb", 0, "FAIL", "FAIL"),
@@ -30,10 +31,13 @@ def studio_handoff(path: Path, filename: str) -> Path:
 ])
 def test_arrival_evidence(change, code, native, played):
     log = ("Combat renderer: native 3D | map: records | GLB: E:/maps/records.glb\n"
-           "CAST_PRESENT 5\nPLAYBACK_RETURN 101 2.25\n")
+           "ARRIVAL_LEAD rook\nCAST_PRESENT 5\nPLAYBACK_RETURN 101 2.25\n")
     if change:
         log = log + change if change == "SCRIPT ERROR" else log.replace(change, change + "0")
-    assert assess("records", "records.glb", log, code)[2:] == (native, played, "NOT VERIFIED")
+    result = assess("records", "records.glb", log, code)
+    assert result[2:5] == (native, played, "NOT VERIFIED")
+    if played == "PASS":
+        assert result[5] == "rook"
 
 
 @pytest.mark.parametrize("filename", [
@@ -92,4 +96,7 @@ def test_arrival_returns_to_same_mission(tmp_path, filename, option, solo):
     assert result.returncode == 0 and expected in log, log
     if solo:
         assert f"ARRIVAL_LEAD {solo.lower()}" in log and "inconsistent" not in log, log
+    elif not option:
+        expected_lead = "longshot" if "neon_market" in filename else "null"
+        assert f"ARRIVAL_LEAD {expected_lead}" in log, log
     assert "SCRIPT ERROR" not in log and "SHADER ERROR" not in log, log
