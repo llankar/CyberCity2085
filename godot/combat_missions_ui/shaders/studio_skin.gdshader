@@ -5,6 +5,8 @@ render_mode depth_prepass_alpha;
 uniform sampler2D portrait : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D shoulder_ink : filter_linear_mipmap_anisotropic, repeat_disable;
 uniform bool has_ink;
+uniform vec3 complexion = vec3(.51,.305,.212);
+uniform float bounce = .11;
 uniform float opening = 0.0;
 uniform vec2 lip_center = vec2(.5,.706);
 uniform float portrait_width = .295;
@@ -29,7 +31,7 @@ void fragment(){
 	float pores = grain(floor(st*830.))-.5;
 	float visible = 1.-smoothstep(.0008,.003,length(fwidth(st)));
 	float freckles = grain(floor(st*212.))-.5;
-	vec3 base = vec3(.51,.305,.212) * (1.+.14*pores*visible+.042*freckles);
+	vec3 base = complexion * (1.+.14*pores*visible+.042*freckles);
 	vec3 skin = mix(base,photo,mask);
 	float shadow = mix(COLOR.b,1.,mask);
 	skin *= shadow;
@@ -50,7 +52,7 @@ void fragment(){
 	float recess = 1.0-smoothstep(.25,.68,dot(NORMAL,VIEW));
 	skin *= 1.0 - mix(.12,.91,smoothstep(.04,.44,opening))*mouth*recess*UV2.x;
 	ALBEDO = skin * 0.72;
-	EMISSION = skin * mix(has_ink ? .18 : .11,.28,mask);
+	EMISSION = skin * mix(has_ink ? .18 : bounce,.28,mask);
 	ROUGHNESS = mix(has_ink ? .68 : .82,.64,mask);
 	SPECULAR = mix(has_ink ? .17 : .055,.16,mask);
 }

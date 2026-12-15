@@ -155,6 +155,31 @@ def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
         assert min(values) < .85 * max(values), label
 
 
+@pytest.mark.parametrize("agent", ["oracle", "null"])
+def test_projected_hair_is_bound_to_the_head(agent):
+    raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics" / f"{agent}_studio.glb").read_bytes()
+    length = struct.unpack_from("<I", raw, 12)[0]
+    doc = json.loads(raw[20:20 + length])
+    nodes = {node["name"]: node for node in doc["nodes"] if "mesh" in node}
+    skin = nodes[agent.title() + "Body"]["skin"]
+    joints = [doc["nodes"][i]["name"] for i in doc["skins"][skin]["joints"]]
+    locks = [label for label in nodes if label.startswith("Lock")]
+    assert locks
+    for label in ["Undercut fade", *locks]:
+        node = nodes[label]
+        assert node["skin"] == skin
+        prim, = doc["meshes"][node["mesh"]]["primitives"]
+        attrs = prim["attributes"]
+        assert "TEXCOORD_0" in attrs
+        ids = doc["accessors"][attrs["JOINTS_0"]]
+        view = doc["bufferViews"][ids["bufferView"]]
+        start = 28 + length + view.get("byteOffset", 0) + ids.get("byteOffset", 0)
+        joint = struct.Struct("<" + {5121: "B", 5123: "H"}[ids["componentType"]])
+        stride = view.get("byteStride", 4 * joint.size)
+        assert {joint.unpack_from(raw, start + i * stride)[0]
+                for i in range(ids["count"])} == {joints.index("Head")}
+
+
 def test_rook_wraps_have_two_dimensional_uv_and_skinned_trim():
     raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics/rook_studio.glb").read_bytes()
     length = struct.unpack_from("<I", raw, 12)[0]

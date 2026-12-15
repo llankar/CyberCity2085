@@ -7,8 +7,9 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from studio_human import export_actor, material, shell, tube, steel
-from studio_outerwear import lock, outfit
+from studio_human import export_actor, material, tube, steel
+from studio_groom import undercut
+from studio_outerwear import lock, outfit, tree
 
 olive = material("Oilskin",(.116,.115,.065))
 outfit(olive,1.59,.49,material("Lining",(.049,.064,.054)))
@@ -17,24 +18,42 @@ for sign in (-1,1):
                        for a in np.linspace(0,math.tau,36)],.011,steel,"Head")
 
 dark = [material("Charcoal",(.026*f,.021*f,.019*f)) for f in (.38,.65,.95,1.41,2.4)]
-shell("Undercut",lambda x,y,z:y>6.93+.86*max(0,min(1,z-.17)),dark[0],.004)
-for i in range(470):
+scalp = undercut(tree,dark)
+# Short swept bundles, longer at the forehead. Roots and tips follow
+# the sculpt so the cut remains closed during the listening turn.
+for i in range(493):
     u = random.uniform(-1,1)
-    x = .59*u
-    v = random.random()
-    y = 7.38+.10*(1-u*u)+random.uniform(-.05,.05)
-    z = 1.24-.31*u*u-.15*v
-    crest = 8.40+.21*v-.29*u*u
-    lean = random.uniform(-.14,.11)
-    lock([(x,y,z),(x-.31,crest-.03,z+.58),(x+.2,crest+.14, .5),
-          (x+lean,7.51+.42*v,-.33)],random.uniform(.008,.028),dark)
-for i in range(7):
-    x = random.uniform(.18,.22)
-    lock([(x,7.93,1.3),(x+.17,7.81,1.45),(x+.13,7.62,1.54),
-          (x-.04,7.34+random.random()*.08,1.42)],.004,dark)
-for i in range(143):
-    x = random.uniform(.03,.54)
-    u = random.uniform(-.05,.05)
-    lock([(x,7.37+u,1.16), (x-.27,8.12+u,1.57),
-          (x+.27,8.23+u,1.01), (x+.14,7.61+u,.6)],.012,dark)
+    v = random.uniform(-1,1)
+    spread = abs(u)
+    side = -1 if u < 0 else 1
+    tuft = math.sin(17*u)
+    path = []
+    for t in np.linspace(0,1,25):
+        arch = math.sin(math.pi*t)
+        h = .018+.22*t+(.87-.49*spread)*arch
+        a = side*(.53*spread+(math.pi-1.36*spread)*t)
+        x,y,z = scalp(a,h,.012+(.133+.047*v+.05*tuft)*arch*(1-.79*spread))
+        wave = arch*math.sin(math.tau*t+u)
+        path.append((x-.11*wave+.026*v,y+.105*arch*(1-t),z+.066*wave))
+    tube("Lock",path,random.uniform(.006,.018),random.choice(dark),"Head",True)
+
+for i in range(255):
+    u = random.uniform(-1,1)
+    v = random.uniform(-1,1)
+    x = .47*u
+    depth = 1.41-.34*u*u
+    crest = 8.37-.36*u*u+.092*v+.067*math.sin(13*u)
+    lock([(x,7.53+.052*v,depth-.068),
+          (x-.21,crest,depth+.25),
+          (x+.18,crest+.051,.69),
+          (x+.067*v,7.87-.22*u*u,.24)],random.uniform(.005,.017),dark)
+for i in range(72):
+    x = random.uniform(-.53,.49)
+    offset = random.uniform(-.1,.1)
+    lock([(x,7.63,1.3-.46*x*x),(x-.17,8.48+offset,1.6-.41*x*x),
+          (x+.18,8.42+offset,.63),(x,7.91,.37)],.005,dark)
+for i in range(12):
+    x = random.uniform(.13,.21)
+    lock([(x,7.91,1.3),(x+.18,7.81,1.47),(x+.10,7.62,1.56),
+          (x-.06,7.32+random.random()*.15,1.48)],.004,dark)
 export_actor(dark)

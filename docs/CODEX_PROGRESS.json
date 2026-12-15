@@ -250,20 +250,26 @@
         "godot/combat_missions_ui/scripts/studio_human.gd",
         "godot/combat_missions_ui/scripts/oracle_studio.gd",
         "godot/combat_missions_ui/shaders/studio_eye.gdshader",
-        "godot/combat_missions_ui/scenes/oracle_studio.tscn"
+        "godot/combat_missions_ui/scenes/oracle_studio.tscn",
+        "experiments/2d_to_3d/null_studio.py",
+        "godot/combat_missions_ui/cinematics/null_studio.glb",
+        "godot/combat_missions_ui/shaders/studio_skin.gdshader"
       ],
       "tests": [
-        "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 28 passed, 0 failed or skipped. Colour and clay films, 168 frames at 1920x1080. Frames 0,31,74,89,118,167 and colour/clay comparison at 2.4s."
+        "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 28 passed, 0 failed or skipped. Colour and clay films, 168 frames at 1920x1080. Frames 0,31,74,89,118,167 and colour/clay comparison at 2.4s.",
+        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (80 passed, 13 subtests passed, zero failures or skips). Four 1080p movies at 168 frames each."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-materials.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-materials-clay.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-materials-arcade.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-materials-review.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-materials-review.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{null,oracle}-weather{.mp4,-clay.mp4,-identity.png,-review.png,-eyes.png}. Updated Null.blend and Oracle.blend."
       ],
       "remaining": [
-        "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open."
+        "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
+        "Blink distorts the inner brow. Refine flyaways, jewellery and gaze. No final art approvals."
       ]
     },
     {
@@ -283,20 +289,26 @@
         "godot/combat_missions_ui/scripts/studio_human.gd",
         "godot/combat_missions_ui/scripts/null_studio.gd",
         "godot/combat_missions_ui/shaders/studio_eye.gdshader",
-        "godot/combat_missions_ui/scenes/null_studio.tscn"
+        "godot/combat_missions_ui/scenes/null_studio.tscn",
+        "experiments/2d_to_3d/oracle_studio.py",
+        "godot/combat_missions_ui/cinematics/oracle_studio.glb",
+        "godot/combat_missions_ui/shaders/studio_skin.gdshader"
       ],
       "tests": [
-        "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 28 passed, 0 failed or skipped. Colour and clay films, 168 frames at 1920x1080. Frames 0,31,74,89,118,167 and colour/clay comparison at 2.4s."
+        "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 28 passed, 0 failed or skipped. Colour and clay films, 168 frames at 1920x1080. Frames 0,31,74,89,118,167 and colour/clay comparison at 2.4s.",
+        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (80 passed, 13 subtests passed, zero failures or skips). Four 1080p movies at 168 frames each."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Null.blend",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-materials.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-materials-clay.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-materials-arcade.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-materials-review.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-materials-review.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{null,oracle}-weather{.mp4,-clay.mp4,-identity.png,-review.png,-eyes.png}. Updated Null.blend and Oracle.blend."
       ],
       "remaining": [
-        "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open."
+        "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
+        "Blink distorts the inner brow. Refine flyaways, jewellery and gaze. No final art approvals."
       ]
     },
     {

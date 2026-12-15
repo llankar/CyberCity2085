@@ -315,3 +315,14 @@ weather-Walk.png group and null-weather.png and oracle-weather.png
 in the longshot-closeup folder. The three-quarter view shows that the
 necklace still disappears into the shoulder and the hair roots remain
 conspicuous. Review the collar and straps through the entire turn.
+
+### Weather coat dialogue review
+
+For Null and Oracle the -weather-identity.png sheets compare the Arcade
+portrait with 0.6 s and 5.5 s. Review frames 7, 68 and 151 against clay in
+-weather-review.png. The hair now wraps around the skull and the necklace
+continues over the shoulder. The inner brow still collapses into the lid
+during the blink in null-weather-eyes.png (17,18,19,21) and
+oracle-weather-eyes.png (30,31,32,34). The roots and fringe still look
+too regular. The SDL gamepad message persists during GPU captures.
+No packaged verification or final approvals.

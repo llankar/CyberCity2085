@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Six groupes publies et verifies jusqu'a 54446199d. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-NULL-STUDIO / CINE-ORACLE-STUDIO IN_PROGRESS. Cheveux, peau et bijoux ajustes. 80 tests et 13 sous-tests passes sans echec ni saut. 4 films 1080p. Suite : corriger les sourcils au clignement. 0/5 validations artistiques.
+
 - CINE-MATERIALS IN_PROGRESS. Oracle et Null, deux vestes reconstruites avec emmanchures, col et sangles. 36 tests passes sans echec ni saut. Suite : coiffures et eclairage. 0/5 validations artistiques.
 
 - CINE-LONGSHOT-STUDIO IN_PROGRESS. Longshot, coiffure, peau et tatouage revus. Comparaison Arcade et deux rendus 1080p. 78 tests et 13 sous-tests passes sans echec ni saut. Suite : comparer Oracle et Null. 0/5 validations artistiques.

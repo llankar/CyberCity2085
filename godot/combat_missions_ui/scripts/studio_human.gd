@@ -24,6 +24,12 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 			portrait_mesh = model
 			skin_material.shader = preload("res://shaders/studio_skin.gdshader")
 			skin_material.set_shader_parameter("portrait", model.mesh.surface_get_material(0).albedo_texture)
+			if filename == "null_studio.glb":
+				skin_material.set_shader_parameter("complexion", Vector3(.65,.402,.262))
+				skin_material.set_shader_parameter("bounce", .205)
+			if filename == "oracle_studio.glb":
+				skin_material.set_shader_parameter("complexion", Vector3(.565,.345,.216))
+				skin_material.set_shader_parameter("bounce", .153)
 			if filename == "longshot_studio.glb":
 				var ink := Image.new()
 				var bytes := FileAccess.get_file_as_bytes("res://cinematics/materials/longshot_ink.svg")

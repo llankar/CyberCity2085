@@ -1587,6 +1587,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-LONGSHOT-STUDIO Check Longshot's hair, tattoo, arm shading and vest in motion against agent_male_49.
 - [ ] CINE-LONGSHOT-STUDIO Refine hair volume, expression, tattoo and back detail. Check the packaged SVG.
 - [ ] CINE-MATERIALS Check Oracle and Null collar, jewellery, skin and shoulder surfaces during movement.
+- [ ] CINE-NULL-STUDIO / CINE-ORACLE-STUDIO Separate lid closure from the brow and verify eye movement frame by frame.
 - [ ] CINE-INTRO Review the end pose and the other 119 framings after three GPU samples per map on the first three maps.
 - [ ] CINE-INTRO IN_PROGRESS. Rook enabled at native interactive deployment. Headless playback and return on 122 maps, skip and reduced motion sampled, zero final approvals. Cover other deployments and review each map. Follow tactical integration with a map-specific arrival, weapon already drawn, for every entry in [the inventory](cinematic_maps.csv).
 - [x] CINE-CAST-03 Render Oracle and Null and compare both studies with Arcade.
