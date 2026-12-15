@@ -3,6 +3,8 @@ extends Node3D
 
 const MODEL := "actors_3d/individual/agent_diverse_04_trench_sniper.glb"
 const SHOT_DURATION := 7.0
+const FACE_SHADER := preload("res://shaders/longshot_face.gdshader")
+const FACE_PATH := "res://cinematics/longshot_face.png"
 
 var _camera := Camera3D.new()
 var _elapsed := 0.0
@@ -28,17 +30,23 @@ func _ready() -> void:
 
 	var actor := document.generate_scene(state) as Node3D
 	add_child(actor)
+	var face_image := Image.load_from_file(FACE_PATH)
+	if face_image == null or face_image.is_empty():
+		push_error("Longshot cinematic face texture unavailable.")
+		get_tree().quit(1)
+		return
+	face_image.generate_mipmaps()
+	var face_texture := ImageTexture.create_from_image(face_image)
 	for mesh: MeshInstance3D in actor.find_children("*", "MeshInstance3D", true, false):
 		mesh.mesh = _smooth_closeup_mesh(mesh.mesh)
 		for surface in mesh.mesh.get_surface_count():
 			var source := mesh.mesh.surface_get_material(surface) as StandardMaterial3D
 			if source == null:
 				continue
-			var material := source.duplicate() as StandardMaterial3D
-			# The baked colour atlas describes cloth and skin as well as metal.
-			material.metallic = 0.02
-			material.roughness = 0.77
-			material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+			var material := ShaderMaterial.new()
+			material.shader = FACE_SHADER
+			material.set_shader_parameter("tactical_atlas", source.albedo_texture)
+			material.set_shader_parameter("face_albedo", face_texture)
 			mesh.set_surface_override_material(surface, material)
 
 	_player = actor.find_children("*", "AnimationPlayer", true, false).front() as AnimationPlayer
@@ -111,9 +119,16 @@ func _smooth_closeup_mesh(source: ArrayMesh) -> ArrayMesh:
 		var arrays := source.surface_get_arrays(surface)
 		var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 		var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+		var projection := PackedVector2Array()
+		var mask := PackedColorArray()
+		projection.resize(vertices.size())
+		mask.resize(vertices.size())
 		var groups := {}
 		for i in vertices.size():
-			var key := Vector3i((vertices[i] * 100000.0).round())
+			var vertex := vertices[i]
+			projection[i] = Vector2(0.5 - vertex.z / 0.40, 0.5 - (vertex.y - 1.625) / 0.40)
+			mask[i] = Color(smoothstep(0.02, 0.085, vertex.x), 0.0, 0.0, 1.0)
+			var key := Vector3i((vertex * 100000.0).round())
 			if not groups.has(key):
 				groups[key] = PackedInt32Array()
 			groups[key].append(i)
@@ -126,6 +141,8 @@ func _smooth_closeup_mesh(source: ArrayMesh) -> ArrayMesh:
 						average += normals[other]
 				smoothed[i] = average.normalized()
 		arrays[Mesh.ARRAY_NORMAL] = smoothed
+		arrays[Mesh.ARRAY_TEX_UV2] = projection
+		arrays[Mesh.ARRAY_COLOR] = mask
 		result.add_surface_from_arrays(source.surface_get_primitive_type(surface), arrays)
 		result.surface_set_material(surface, source.surface_get_material(surface))
 	return result
