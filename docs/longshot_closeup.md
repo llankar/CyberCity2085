@@ -20,11 +20,12 @@ The native scene rendered 168 frames at 24 FPS and the 1280 by 720 still was
 reviewed. The preview MP4, PNG and Godot log are under
 `E:/CyberCity2085-3d-runtime/previews/longshot-closeup`.
 
-The second pass projects a dedicated 1254 by 1254 facial albedo onto the
+The current pass projects a dedicated 1254 by 1254 facial albedo onto the
 rest mesh. The projection is calibrated against an orthographic render and
 stored in the cinematic mesh's second UV channel, so it follows skinning.
 The shader blends the cheeks and forehead back into the tactical atlas. The
-new video and still are named `longshot-face.mp4` and `longshot-face.png`.
+Arcade-matched video and still are named `longshot-arcade.mp4` and
+`longshot-arcade.png`.
 The geometry still limits the head silhouette and the painted eyes and lips
 cannot blink or articulate independently. The next asset step is a dedicated high-resolution head with
 independent eyes and eyelids, a fitted facial rig, and a short animation of the
@@ -33,8 +34,10 @@ artistic acceptance remain open.
 
 ## Facial albedo source
 
-Generated with the built-in ImageGen tool using the initial Longshot close-up
-as the identity reference. The asset is
-`godot/combat_missions_ui/cinematics/longshot_face.png`.
+The identity reference is the Arcade portrait used for Longshot, a male sniper,
+`assets/ui/portraits/agent_male_49.png`. The built-in ImageGen edit used the
+previous frontal albedo as a projection template. The updated asset is
+`godot/combat_missions_ui/cinematics/longshot_face.png`. The shader also tints
+the existing hair geometry copper. Its silhouette remains the tactical mesh's.
 
-> Produce a production game facial base-color projection texture for the original cyberpunk character in the supplied reference. Square single face, straight-on orthographic from directly in front of face, looking straight at viewer, neutral expression, closed relaxed lips, aligned level eyes, no perspective distortion. Preserve identity: light warm olive skin, stern male mid thirties, short dark brown swept undercut, dark eyebrows, short full dark brown beard trimmed at cheek edges and connected moustache. Brown eyes with clean iris edges, subtle pores. Even diffuse illumination, minimal shadows, absolutely no rim lighting, no neon, no specular reflections, no ambient occlusion. Tight crop geometrically precise: face centered, hairline around y=20%, eye centers around x=37% and 63%, y=41%; nose tip around y=55%; mouth corners around x=40% and 60%, y=67%; chin at y=85%. Reveal ears, neutral flat muted background, no clothes, no captions. This is facial albedo for projecting on separately modeled geometry.
+> Edit the FIRST image, a calibrated front-on facial albedo texture for a game mesh. The SECOND image is the authoritative arcade portrait of the same original game character Longshot, and must determine likeness. Replace the first image's generic man with the second image's exact recognizable identity: vibrant burnt copper-red swept/undercut hair, copper brows, light pale cool skin, narrow intense pale blue-grey eyes, long narrow angular jaw, high cheekbones, sharp straight nose, narrow lips, and short close-cropped copper stubble at jaw and under lip exactly like arcade reference. Remove the dark full beard, remove the invented long cheek scar. Match the arcade character facial proportions as closely as usable within the same landmark alignment. Preserve the first image's exact square composition and positions of landmarks (eyes centers x37/63% y44%, nose tip x50% y60%, lips x50% y72%, chin y93%), vertical centered directly frontal neutral head, ears, diffuse flat skin-color texture, no neon lighting, no accessories, no context. Keep the hair swept high toward screen left as arcade identity allows and turn most of the first image's swept hair region copper-red. Only one face. This is purely an albedo texture to project onto the existing 3D head.

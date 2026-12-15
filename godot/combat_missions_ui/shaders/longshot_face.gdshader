@@ -25,6 +25,9 @@ void fragment() {
 	vec2 face_uv = vec2(625.0 + (pixel.x - center) * 2.86, face_y) / 1254.0;
 	vec3 face = texture(face_albedo, face_uv).rgb;
 	vec3 atlas = texture(tactical_atlas, UV).rgb;
+	// Above the forehead, retain the sculpted hairstyle and carry over its arcade copper.
+	float hair = 1.0 - smoothstep(173.0, 213.0, y);
+	atlas = mix(atlas, atlas * vec3(1.95, 1.05, 0.66), hair);
 	ALBEDO = mix(atlas, face, mask);
 	ROUGHNESS = mix(0.77, 0.66, mask);
 	METALLIC = 0.02;

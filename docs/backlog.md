@@ -1567,5 +1567,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 ### Cinematic close-up study
 
 - [x] CINE-01 Render a standalone Longshot close-up using the existing Godot project and tactical rig.
-- [x] CINE-01B Face texture pass with a calibrated projection on the skinned mesh.
+- [x] CINE-01B Arcade-matched facial texture projected on the skinned mesh for Longshot.
 - [ ] CINE-02 Build and review the dedicated facial model, expressions and dialogue animation.
