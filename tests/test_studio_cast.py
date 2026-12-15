@@ -127,6 +127,16 @@ def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
     if agent == "rook":
         expected += ["Jacket wrap", "Jacket saddle", "Jacket sleeve cap",
                      "Jacket epaulette", "Pocket welt", "Zip tooth"]
+    if agent in ("null", "oracle"):
+        expected += ["Jacket wrap", "Jacket saddle", "Raised collar", "Collar facing",
+                     "Webbing", "Lapel", "Pocket welt", "Zip tooth"]
+        if agent == "null":
+            expected += ["Shoulder shell", "Shoulder inset", "Chevron", "Stud necklace",
+                         "Stud pendant", "Safety stripe"]
+            assert "Rain flap" not in nodes
+        else:
+            expected += ["Rain flap", "Patch", "Rank"]
+            assert "Shoulder shell" not in nodes
     for label in expected + [body["name"]]:
         node = nodes[label]
         assert node["skin"] == body["skin"]

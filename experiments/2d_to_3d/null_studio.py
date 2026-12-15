@@ -8,23 +8,24 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from studio_human import export_actor, material, shell, sphere, tube
-from studio_outerwear import edge, lock, outfit, yellow
+from studio_outerwear import chest, edge, lock, outfit
 
 graphite = material("Satin graphite",(.032,.039,.049))
 gold = material("Gold",(.89,.46,.095),.28,.75)
-outfit(graphite,1.41,.4,edge)
+outfit(graphite,1.41,.4,edge,quilted=True)
 for side in (-1,1):
-    for i in range(4):
-        tube("Safety stripe",[(side*(1.43+.21*t+.045*i),4.58+.76*t,1.75-.32*t)
-                              for t in np.linspace(0,1,22)],.026,yellow)
     for i in range(2):
         r = .127-.042*i
         tube("Stud hoop",[(side*(.784+.042*i+r*math.cos(a)),6.40+r*1.35*math.sin(a),.48+.034*i)
                           for a in np.linspace(0,math.tau,50)],.014,gold,"Head")
     sphere("Stud clasp",(side*.784,6.56,.48),(.037,.045,.04),gold,"Head")
-    tube("Stud necklace",[(side*.76*t,4.96+.59*t,1.71-.85*t*t)
-                          for t in np.linspace(0,1,20)],.009,gold,None)
-sphere("Stud pendant",(0,4.91,1.72),(.052,.09,.024),gold,"Chest")
+    chain = [chest(side*x,4.62+1.12*x**1.3,.033) for x in np.linspace(0,.76,42)]
+    # Turn at the clavicle and follow the neck behind the lapel.
+    x,y,z = chain[-1]
+    chain.extend((side*(.76-.12*t),y+.23*t,z-(z+.11)*t) for t in np.linspace(.025,1,40))
+    chain.extend((side*.64*(1-t),y+.23,-.11) for t in np.linspace(.05,1,20))
+    tube("Stud necklace",chain,.012,gold,None)
+sphere("Stud pendant",chest(0,4.56,.042),(.053,.081,.028),gold,None)
 silver = [material("Platinum",(.61*f,.54*f,.44*f)) for f in (.28,.55,.88,1.13,1.51)]
 shell("Undercut",lambda x,y,z:y>7.06+.70*max(0,min(1,z-.14)),silver[0],.004)
 for i in range(260):

@@ -8,18 +8,11 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from studio_human import export_actor, material, shell, tube, steel
-from studio_outerwear import edge, lock, outfit, yellow
+from studio_outerwear import lock, outfit
 
 olive = material("Oilskin",(.116,.115,.065))
 outfit(olive,1.59,.49,material("Lining",(.049,.064,.054)))
 for sign in (-1,1):
-    for i in range(6):
-        y = 5.27-.06*i
-        tube("Patch",[(sign*(1.72+.35*t),y-.09*t,1.38-.24*t+.018*i)
-                       for t in np.linspace(0,1,9)],.032,yellow)
-    for i in range(2):
-        tube("Cable",[(sign*(1.04+.07*i-.27*t),5.24-1.11*t,1.48+.38*t)
-                       for t in np.linspace(0,1,21)],.044,edge)
     tube("Stud hoop",[(sign*(.762+.058*math.cos(a)),6.52+.079*math.sin(a),.38)
                        for a in np.linspace(0,math.tau,36)],.011,steel,"Head")
 

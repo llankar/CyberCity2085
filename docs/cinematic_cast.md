@@ -10,7 +10,7 @@ rendered comparison before signing off each agent.
 and publish the oldest five unpublished commits to origin/main in one
 fast-forward push. Repeat for each complete group of five. Keep any
 remainder local until the next group is ready. Verify the remote tip.
-The first five groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8 and 718afb682.
+The first six groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682 and 54446199d.
 
 The five named tactical appearances in game/combat/godot_bridge.py match the
 five characters in the current roster. tests/test_studio_cast.py calls
@@ -304,3 +304,14 @@ colour and clay. arcade-Walk.png shows the right arm in tactical motion.
 The brows and gaze remain stiff, the crest is too regular, the original
 back detail is missing and the ink needs finer lines. GPU capture still
 reports an SDL gamepad initialization issue. No packaged test yet.
+
+### Oracle and Null coat fitting
+
+The previous two spherical shoulder caps and separate floating insignia
+used the same cut. The new coat panels meet at the back and the lapel
+starts on the zipper. Oracle has an olive weather flap and sewn rank.
+Null has a quilted front and two stepped shoulder guards. See the
+weather-Walk.png group and null-weather.png and oracle-weather.png
+in the longshot-closeup folder. The three-quarter view shows that the
+necklace still disappears into the shoulder and the hair roots remain
+conspicuous. Review the collar and straps through the entire turn.
