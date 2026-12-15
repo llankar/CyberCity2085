@@ -22,8 +22,8 @@ reviewed. The preview MP4, PNG and Godot log are under
 
 The dedicated cinematic mesh follows the Head bone. Its continuous jaw and
 neck use a gradual shoulder anchor. The eye-aligned reference and capture
-are in comparison.png, with the texture on the left. The longshot-shoulders.mp4 preview
-and shoulders-motion.png show the head lift. Eyelids and lips are still painted.
+are in comparison.png, with the texture on the left. The longshot-knit.mp4 preview
+and longshot-knit-strip.png show the head lift. Eyelids and lips are still painted.
 The owner preferred this version on 2026-12-15.
 
 ## Facial albedo source
@@ -63,3 +63,11 @@ The transition overlaps the tactical jacket and still has an angular side seam.
 For the 6.5 second comparison add `--time=6.5 --angle=38` to a capture,
 then repeat at 0 and -38 degrees. Use `--clay` to inspect the geometry.
 The three views are in volume-neck.png and review-neck.png.
+
+## Moving neckline
+
+Both shaders sample longshot_knit.gdshaderinc in the animated chest frame.
+The base yaw and setback keep the lower rings behind the chest panel.
+The synchronized neck-before-after.mp4 places the previous version on
+the left. Eight frames at 21-frame intervals were inspected in the final shot.
+The geometry overlaps beneath the lapels and has only been reviewed for this shot.

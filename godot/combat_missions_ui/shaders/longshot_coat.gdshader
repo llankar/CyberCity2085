@@ -3,6 +3,12 @@ render_mode cull_disabled;
 uniform sampler2D atlas : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D costume : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 
+#include "res://shaders/longshot_knit.gdshaderinc"
+
+void vertex() {
+	chest_position = (torso_inverse * MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+
 uniform bool clay = false;
 void fragment() {
 	if (COLOR.r > 0.5) { discard; }
@@ -29,6 +35,11 @@ void fragment() {
 	ALBEDO = mix(base, cloth * 0.58, blend);
 	EMISSION = cloth * 0.45 * blend;
 	ROUGHNESS = 0.76;
+	float join = smoothstep(0.28, 0.36, uv.y) * (1.0 - smoothstep(0.41, 0.44, uv.y));
+	join *= 1.0 - smoothstep(0.037, 0.052, abs(uv.x - 0.478));
+	vec3 shared_knit = neck_knit(chest_position);
+	ALBEDO = mix(ALBEDO, shared_knit * 0.26, join);
+	EMISSION = mix(EMISSION, shared_knit * 0.74, join);
 	SPECULAR = 0.025;
 	if (clay) {
 		ALBEDO = vec3(0.42);

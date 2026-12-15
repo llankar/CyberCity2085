@@ -2,11 +2,13 @@ shader_type spatial;
 render_mode cull_disabled;
 uniform sampler2D face_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 
+#include "res://shaders/longshot_knit.gdshaderinc"
 uniform vec3 neck_offset;
 uniform mat3 shoulder_frame;
 
 void vertex() {
 	VERTEX = mix(VERTEX, shoulder_frame * VERTEX + neck_offset, COLOR.b);
+	chest_position = (torso_inverse * MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	NORMAL = normalize(mix(NORMAL, shoulder_frame * NORMAL, COLOR.b));
 }
 
@@ -29,14 +31,10 @@ void fragment() {
 	// Raised ribbed undersuit follows the same continuous neck surface.
 	float collar_y = UV2.y + abs(UV2.x) * 0.12;
 	float fabric = smoothstep(527.0, 531.0, collar_y) * throat;
-	float rib = 0.9 + 0.1 * cos(UV2.x * 0.62);
 	float piping = exp(-pow(abs(collar_y - 536.0) / 3.0, 2.0));
-	vec3 cloth = vec3(0.110, 0.143, 0.180) * rib + vec3(0.06, 0.08, 0.10) * piping;
-	ALBEDO = mix(ALBEDO, cloth, fabric);
-	EMISSION = mix(EMISSION, cloth * 0.53, fabric);
-	float lower_collar = smoothstep(542.0, 602.0, UV2.y);
-	EMISSION *= 1.0 - 0.65 * lower_collar;
-	ALBEDO *= 1.0 - 0.40 * lower_collar;
+	vec3 cloth = neck_knit(chest_position) + vec3(0.04, 0.05, 0.07) * piping;
+	ALBEDO = mix(ALBEDO, cloth * 0.26, fabric);
+	EMISSION = mix(EMISSION, cloth * 0.74, fabric);
 	float edge = pow(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 2.0);
 	vec3 rim = mix(vec3(0.03, 0.17, 0.24), vec3(0.23, 0.075, 0.045), smoothstep(-0.2, 0.2, NORMAL.x));
 	EMISSION += edge * rim * (1.0 - fabric);

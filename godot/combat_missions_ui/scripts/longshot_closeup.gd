@@ -12,6 +12,7 @@ var _subtitle := Label.new()
 var _player: AnimationPlayer
 var _skeleton: Skeleton3D
 var _head := -1
+var _coat_materials: Array[ShaderMaterial] = []
 
 func _ready() -> void:
 	var model_path := ""
@@ -114,7 +115,11 @@ func _pose_actor(delta: float) -> void:
 	var spine := _skeleton.find_bone("spine_03")
 	var chest := _skeleton.get_bone_global_pose(spine) * _skeleton.get_bone_global_rest(spine).affine_inverse()
 	var torso := _skeleton.global_transform * chest * _skeleton.global_transform.affine_inverse()
-	_portrait.anchor_neck(torso * Vector3(0.004, 1.414, 0.0), torso.basis * Basis(Vector3.UP, 0.27))
+	_portrait.anchor_neck(torso * Vector3(-0.006, 1.414, 0.0), torso.basis * Basis(Vector3.UP, -0.22))
+	var torso_inverse := torso.affine_inverse()
+	_portrait.material_override.set_shader_parameter("torso_inverse", torso_inverse)
+	for material in _coat_materials:
+		material.set_shader_parameter("torso_inverse", torso_inverse)
 
 func _dress_actor(actor: Node3D) -> void:
 	var image := Image.load_from_file("res://cinematics/longshot_coat.png")
@@ -133,6 +138,8 @@ func _dress_actor(actor: Node3D) -> void:
 			material.set_shader_parameter("clay", "--clay" in OS.get_cmdline_user_args())
 			material.set_shader_parameter("atlas", source.albedo_texture)
 			material.set_shader_parameter("costume", costume)
+			_coat_materials.append(material)
+			material.set_shader_parameter("torso_inverse", _portrait.material_override.get_shader_parameter("torso_inverse"))
 			model.set_surface_override_material(surface, material)
 
 # Capture the opening pose once, before the idle animation moves the garment.
