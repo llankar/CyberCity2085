@@ -2,7 +2,9 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
-**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Six groupes publies et verifies jusqu'a 54446199d. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Sept groupes publies et verifies jusqu'a 820a602ef. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+
+- CINE-INTRO IN_PROGRESS. Rook termine en double appui. 13 tests passes. Neon Market Alley, 101 images, retour valide. Verifier les autres cartes et les equipes sans Rook. 0/122 validations artistiques.
 
 - CINE-WRAITH-7-STUDIO IN_PROGRESS. 5 finitions partagees, verifier la fin de marche ensuite. Montage muet de 35 s et planche cast-five-v2. 85 tests et 13 sous-tests passes sans echec ni saut. 0/5 validations artistiques.
 

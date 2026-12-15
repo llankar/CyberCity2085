@@ -10,7 +10,7 @@ rendered comparison before signing off each agent.
 and publish the oldest five unpublished commits to origin/main in one
 fast-forward push. Repeat for each complete group of five. Keep any
 remainder local until the next group is ready. Verify the remote tip.
-The first six groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682 and 54446199d.
+The first seven groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d and 820a602ef.
 
 The five named tactical appearances in game/combat/godot_bridge.py match the
 five characters in the current roster. tests/test_studio_cast.py calls
@@ -358,3 +358,7 @@ The shoulder guards belong to ArmL and ArmR, leaving the collar cable bundles on
 ### Five-agent comparison, second pass
 
 Wraith uses five shared finishes per instance. The tactical test checks one shader substitution and the metallic and roughness values from Blender for each panel. Two native missions passed. The studio adds amber spill around the core and pink light at the visor. The three paired frames in wraith-dialogue-v2-review.png show the chin, cables and pauldrons during the turn. The optics still appear flatter than robot_66. The silent 35-second cast-five-v2.mp4 reel contains Null, Oracle, Longshot, Wraith-7 and Rook. The matching PNG compares each actor at 1.65 s with Arcade and untextured geometry. Human hair still reads as sculpted sections. No final art approvals.
+
+### Entry stop in double support
+
+The remaining distance determines the phase, ending at half a cycle. The test checks the actual FootL and FootR joint heights within 5 mm in rig space after 3.35 s and the final actor position. Neon Market and Police Records passed playback, Ruined Downtown passed skip. Six GPU frames of Neon Market in rook-landing-v2.png show torso and framing during the stop. Feet leave the frame during the push-in. The 122-row historical matrix predates this check. Remote batch seven verified at 820a602ef.

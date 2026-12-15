@@ -152,7 +152,9 @@ func frame_shot(time: float) -> void:
 func pose(time: float) -> void:
 	frame_shot(time)
 	var cycle := float(actor.get_meta("walk_cycle_distance",1.0))
-	var phase := fposmod(actor.position.distance_to(start)/cycle+.25,1.0)
+	# Work backwards from double support. This preserves the stride length
+	# even when a short entry route contains only a fraction of a cycle.
+	var phase := fposmod(.5 - actor.position.distance_to(end)/cycle,1.0)
 	player.seek(player.current_animation_length*phase,true)
 	driver.sync_pose()
 	fade.color = Color(0,0,0,maxf(1-smoothstep(0,.35,time),smoothstep(3.84,DURATION,time)))

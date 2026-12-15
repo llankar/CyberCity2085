@@ -39,6 +39,7 @@ func run() -> void:
 	var replaced: Array = intro.hidden.duplicate()
 	var start: Vector3 = actor.position
 	var max_distance := 0.0
+	var grounded := false
 	var frame := 0
 	var record := args.find("--record")
 	var skip := "--skip" in args
@@ -50,6 +51,15 @@ func run() -> void:
 			quit(1)
 			return
 		max_distance = maxf(max_distance,actor.position.distance_to(start))
+		if intro.elapsed >= 3.35:
+			var rig: Skeleton3D = intro.driver.target
+			var left := rig.get_bone_global_pose(rig.find_bone("FootL")).origin
+			var right := rig.get_bone_global_pose(rig.find_bone("FootR")).origin
+			if absf(left.y-right.y) > .005 or not actor.position.is_equal_approx(intro.end):
+				push_error("Unbalanced arrival "+str(left)+" "+str(right))
+				quit(1)
+				return
+			grounded = true
 		if record >= 0:
 			await RenderingServer.frame_post_draw
 			if root.get_texture().get_image().save_png(args[record+1]+("%03d.png"%frame)) != OK:
@@ -76,7 +86,7 @@ func run() -> void:
 		push_error("Framing or pose was not restored")
 		quit(1)
 		return
-	if (skip and frame > 13) or (not skip and frame < 96) or max_distance < .01:
+	if (skip and frame > 13) or (not skip and (frame < 96 or not grounded)) or max_distance < .01:
 		push_error("Unexpected playback "+str(frame))
 		quit(1)
 		return
