@@ -6,7 +6,7 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from studio_human import body, position, apply, cloth, grid, material, shell, sphere, steel, tube, smooth
-from studio_tailoring import fabric_uv, torso
+from studio_tailoring import fabric_uv, torso, shoulder, sleeve
 
 yellow = material("Ochre", (.84,.46,.023))
 edge = material("Waxed trim", (.012,.017,.023))
@@ -24,9 +24,11 @@ def chest(x,y,lift):
     return (x,y,-hit.y*10+lift)
 
 
-def panel(name, rows, fabric, thickness=.006, bind=torso):
+def panel(name, rows, fabric, thickness=.006, bind=torso, reverse=False):
     item = grid(name,rows,fabric,bind)
     fabric_uv(item,rows)
+    if reverse:
+        item.data.flip_normals()
     apply(item,"SOLIDIFY",thickness=thickness,offset=0)
     return rows
 
@@ -34,7 +36,7 @@ def panel(name, rows, fabric, thickness=.006, bind=torso):
 def outfit(fabric, height, width, lining, *, quilted=False):
     neckline = 4.29 if quilted else 4.89
     shell("Undersuit",lambda x,y,z: y<3.45 and abs(x)<1.86,cloth,.005)
-    shell("Jacket",lambda x,y,z: .14<y<5.53 and abs(x)>1.70,fabric,.013)
+    shell("Jacket gusset",lambda x,y,z: 1.53<abs(x)<2.78 and 4.04<y<5.68,lining,.004)
     shell("Trousers",lambda x,y,z: y<.7,cloth,.007)
     neck = [[chest(x,(neckline+.32*x*x)*(1-t)+3.18*t,.094-.04*t) for x in np.linspace(-1.16,1.16,61)]
             for t in np.linspace(0,1,31)]
@@ -42,6 +44,7 @@ def outfit(fabric, height, width, lining, *, quilted=False):
     tube("Roll",neck[0],.032,edge,None)
     tube("Neck seam",neck[1],.009,cloth,None)
     for side in (-1,1):
+        sleeve(side,fabric,lining,edge,cut="quilted" if quilted else "oilskin")
         # Both halves go from the zipper to the centre back. The two
         # padded fabrics use different ease at the waist and shoulder.
         def coat(u,t,lift=0):
@@ -58,16 +61,16 @@ def outfit(fabric, height, width, lining, *, quilted=False):
                 x = 7*u
                 fold = .067*abs(math.sin(math.pi*(x+6*t))*math.sin(math.pi*(x-6*t)))**.58
             else:
-                fold = .026*math.cos(27*a+3*y)+.016*math.sin(13*y+7*a)
-                fold += .068*math.sin(11*y+3*math.sin(4*a))*math.exp(-((y-1.42)/.92)**2)
+                fold = .018*math.cos(18*a+1.6*y)+.009*math.sin(8*y+5*a)
+                fold += .042*math.sin(8*y+1.8*math.sin(4*a))*math.exp(-((y-1.42)/.92)**2)
             r = lift+fold*math.sin(math.pi*t)**.35
             z = (front+back)*.5+((front-back)*.5+r)*math.copysign(abs(c)**.79,c)
             return side*(w+r)*s**.86,y,z
 
         panel("Jacket wrap",[[coat(u,t) for u in np.linspace(0,1,90)]
-                             for t in np.linspace(0,1,94)],fabric,.009)
+                             for t in np.linspace(0,1,94)],fabric,.009,reverse=side < 0)
         panel("Lapel",[[coat(u,t,.075) for u in np.linspace(0,.068,10)]
-                        for t in np.linspace(.015,1,77)],lining)
+                        for t in np.linspace(.015,1,77)],lining,reverse=side < 0)
         for u,r,mat in [(0,.028,steel),(.012,.017,edge),(.062,.009,thread)]:
             tube("Welt",[coat(u,t,.114) for t in np.linspace(.02,.995,90)],r,mat,torso)
         for i in range(50):
@@ -95,7 +98,7 @@ def outfit(fabric, height, width, lining, *, quilted=False):
             return tuple(b+(a-b)*blend for a,b in zip(target,foot))
         def facing(name,t0,t1,lift,mat):
             return panel(name,[[fold(u,t,lift) for u in np.linspace(0,1,72)]
-                         for t in np.linspace(t0,t1,24)],mat,.007)
+                         for t in np.linspace(t0,t1,24)],mat,.007,reverse=side < 0)
         collar = facing("Raised collar",0,1,0,lining)
         facing("Collar facing",.04,.98,.068,fabric)
         tube("Binding",collar[-1],.046,fabric)
@@ -111,23 +114,30 @@ def outfit(fabric, height, width, lining, *, quilted=False):
             x = .86+(1.77 if quilted else 1.94)*u-.15*math.sin(a)**2*u**3
             ridge = .019*math.sin(17*u+3*a)+.014*math.cos(31*u-4*a)
             r = lift+ridge
+            if not quilted:
+                # The flap and patch share the same shoulder ease.
+                r += .075*smooth(.65,.94,u)
             y = 4.87+(1.02+r)*math.cos(a)-.71*roll**2-.12*u**10-.18*roll
             z = .20+(1.26-.64*roll**2-.20*u**8+r)*math.sin(a)
             return side*(x+lift*roll),y,z
         def strip(name,u0,u1,t0,t1,lift,mat,thick=.006):
             return panel(name,[[saddle(u,t,lift) for u in np.linspace(u0,u1,24)]
-                         for t in np.linspace(t0,t1,45)],mat,thick)
+                         for t in np.linspace(t0,t1,45)],mat,thick,shoulder,reverse=side > 0)
         strip("Jacket saddle",0,1,0,1,0,fabric,.012)
         for u in (.63,.992):
-            tube("Welt",[saddle(u,t,.064) for t in np.linspace(0,1,58)],.029,edge)
+            tube("Welt",[saddle(u,t,.064) for t in np.linspace(0,1,58)],.029,edge,shoulder)
         strip("Webbing",.22,.43,.12,.99,.085,edge)
         for u in (.25,.40):
-            tube("Seam",[saddle(u,t,.12) for t in np.linspace(.15,.98,55)],.009,thread)
+            tube("Seam",[saddle(u,t,.12) for t in np.linspace(.15,.98,55)],.009,thread,shoulder)
         for t in (.73,.82):
-            tube("Buckle",[saddle(u,t,.148) for u in np.linspace(.196,.46,13)],.032,steel)
+            tube("Buckle",[saddle(u,t,.148) for u in np.linspace(.196,.46,13)],.032,steel,shoulder)
         for u in (.196,.46):
-            tube("Buckle",[saddle(u,t,.148) for t in np.linspace(.73,.82,13)],.032,steel)
+            tube("Buckle",[saddle(u,t,.148) for t in np.linspace(.73,.82,13)],.032,steel,shoulder)
         if quilted:
+            # Keep the whole hard shell on a common transform, including trim.
+            mount = shoulder(side*2.15,5.25,.2)
+            def plate(x,y,z):
+                return mount
             strip("Safety stripe",.46,.60,.34,.96,.092,yellow)
             strip("Safety inset",.48,.54,.75,.93,.133,edge)
             # Faceted shell with clipped corners and a recessed centre.
@@ -139,21 +149,21 @@ def outfit(fabric, height, width, lining, *, quilted=False):
             for name,d,m,k in [("Shoulder shell",.099,steel,0),("Shoulder inset",.165,fabric,.10)]:
                 rows = [[guard(f,t,d) for f in np.linspace(k,1-k,19)]
                         for t in np.linspace(k,1-k,37)]
-                panel(name,rows,m,.008)
+                panel(name,rows,m,.008,plate,reverse=side > 0)
                 for j in (0,-1):
-                    tube("Panel edge",[row[j] for row in rows],.025,edge)
-                    tube("Panel edge",rows[j],.025,edge)
+                    tube("Panel edge",[row[j] for row in rows],.025,edge,plate)
+                    tube("Panel edge",rows[j],.025,edge,plate)
             for i in range(3):
                 tube("Chevron",[guard(f,.62+i*.079-.046*abs(2*f-1),.229)
-                                for f in np.linspace(.22,.78,15)],.022,yellow)
+                                for f in np.linspace(.22,.78,15)],.022,yellow,plate)
         else:
             strip("Rain flap",.40,.95,.30,.97,.072,lining)
             strip("Patch",.48,.79,.64,.92,.123,yellow)
             for u in (.51,.76):
-                tube("Seam",[saddle(u,t,.159) for t in np.linspace(.66,.91,18)],.009,edge)
+                tube("Seam",[saddle(u,t,.159) for t in np.linspace(.66,.91,18)],.009,edge,shoulder)
             for i in range(3):
-                tube("Rank",[saddle(u,.71+i*.048,.169) for u in np.linspace(.55,.72,12)],.021,edge)
-            sphere("Stud",saddle(.85,.76,.116),(.049,.046,.048),steel,"Chest")
+                tube("Rank",[saddle(u,.71+i*.048,.169) for u in np.linspace(.55,.72,12)],.021,edge,shoulder)
+            sphere("Stud",saddle(.85,.76,.116),(.049,.046,.048),steel,shoulder)
 
 
 def lock(points, radius, colors):

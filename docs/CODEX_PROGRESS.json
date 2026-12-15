@@ -43,7 +43,8 @@
         "experiments/2d_to_3d/studio_outerwear.py",
         "experiments/2d_to_3d/null_studio.py",
         "experiments/2d_to_3d/oracle_studio.py",
-        "godot/combat_missions_ui/tests/studio_profiles.gd"
+        "godot/combat_missions_ui/tests/studio_profiles.gd",
+        "godot/combat_missions_ui/scripts/studio_tactical_review.gd"
       ],
       "tests": [
         "Four 1024 square packed RGBA maps verified. Native Godot shots recorded.",
@@ -52,7 +53,8 @@
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (75 passed, 13 subtests passed, no failures or skips). Two MP4s decoded at 1920x1080, 168 frames each.",
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py (36 passed, zero failures or skips).",
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (99 passed, 13 subtests, no failures or skips).",
-        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py tests/test_studio_captures.py 120 passed including 13 additional subtests reported separately during tuning. Final pytest studio_cast and longshot_studio 56 passed. 8 matched profile renders. 4 Blender builds. Data Vault playback returned at frame 101."
+        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py tests/test_studio_captures.py 120 passed including 13 additional subtests reported separately during tuning. Final pytest studio_cast and longshot_studio 56 passed. 8 matched profile renders. 4 Blender builds. Data Vault playback returned at frame 101.",
+        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py tests/test_studio_captures.py (125 passed, 13 subtests passed)"
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -66,7 +68,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-saddle.mp4, rook-saddle-clay.mp4, rook-saddle-review.png, saddle-city-alley-city-exterior-neon-market-alley.png. Editable E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-weather.png, oracle-weather.png, weather-Walk.png. Compared with null-materials-identity.png and oracle-materials-identity.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/dialogue-v3-lips.png, cast-five-v3.mp4 and four dialogue-v3-review.png sheets, 8 MP4s at 1920x1080x168. Editable Blender models with packed portraits.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/detail-final2.png, profiles-final2/faces.jpg, rook-skin-hd.mp4, rook-skin-hd-scan.png, cast-five-v10.mp4 (1920x1080 840 frames) and cast-five-v10.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/detail-final2.png, profiles-final2/faces.jpg, rook-skin-hd.mp4, rook-skin-hd-scan.png, cast-five-v10.mp4 (1920x1080 840 frames) and cast-five-v10.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/tailoring-comparison.png, tailoring-14-15.png, oracle15Walk.png, null15Walk.png, {oracle,null}-dialogue-v15-review.png"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -74,7 +77,8 @@
         "Check edge void on Neon Market Alley. Refine chest skin, temple and jacket transition in motion. Rerun matrix after final model revisions.",
         "Inspect collar, necklace, shoulder binding and clips during dialogue. Hair and complexion remain open on both actors.",
         "Evaluate gaze and mouth corners on additional frames. Review hair, apparel and actual transitions.",
-        "Review Null fringe and Oracle shoulder fit in motion. Profile angles still show abrupt hairlines. All final approvals open."
+        "Review Null fringe and Oracle shoulder fit in motion. Profile angles still show abrupt hairlines. All final approvals open.",
+        "Refine Oracle oilskin and shoulder stiffness. Other animations need review."
       ]
     },
     {

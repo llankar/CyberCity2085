@@ -1,4 +1,4 @@
-"""Rook's wraparound outer shell, cut in the rest pose and bound to the torso."""
+"""Shared sleeve construction and Rook's wraparound outer shell."""
 import math
 import numpy as np
 from studio_human import apply, grid, smooth, tube, sphere, steel, material
@@ -34,7 +34,7 @@ def shoulder(x, y, z):
     return {"Chest": 1-arm, "ArmL" if x > 0 else "ArmR": arm}
 
 
-def sleeve(side, green, lapel, ink):
+def sleeve(side, fabric, lapel, ink, *, cut="leather"):
     root = np.array([1.90,5.25,.10])
     elbow = np.array([3.13,3.49,.13])
     wrist = np.array([4.31,2.45,1.76])
@@ -63,11 +63,26 @@ def sleeve(side, green, lapel, ink):
         center -= .087*v*math.exp(-((t-1)/.35)**2)
         radius = np.interp(t,[.03,.22,.38,.72,1,1.26,1.65,1.88],
                            [.38,.64,.676,.62,.575,.56,.45,.36])
+        if cut == "quilted":
+            center[0] -= .16*smooth(.91,.18,t)
+            radius *= .94+.06*smooth(.68,1.02,t)
+        elif cut == "oilskin":
+            radius += .047*math.sin(math.pi*t/1.88)
+            # Keep the seam under the rain flap as the elbow swings forward.
+            radius -= .102*math.exp(-((t-.285)/.148)**2)
+            center[0] -= .046*smooth(.52,.12,t)
         points = []
         for a in np.linspace(0,math.tau,48,endpoint=False):
             wave = 33*t+2.35*math.sin(2*a+3*t)+side*.5
             stress = math.exp(-((t-1.11)/.34)**2)+.69*math.exp(-((t-1.6)/.13)**2)
             fold = .035*stress*(math.sin(wave)+.36*math.cos(1.7*wave))
+            if cut == "quilted":
+                fold *= .66
+                fold += .037*abs(math.sin(4*a+11*t)*math.sin(4*a-11*t))**.62
+            elif cut == "oilskin":
+                fold += .034*stress*math.cos(20*t-3*a)+.019*math.sin(11*a+4*t)
+            if cut != "leather":
+                fold *= smooth(1.81,1.63,t)
             r = radius+lift+fold+.016*math.sin(7*a-4*t)
             p = center+r*(math.cos(a)*u+math.sin(a)*v)
             points.append((side*p[0],p[1],p[2]))
@@ -83,7 +98,7 @@ def sleeve(side, green, lapel, ink):
         apply(obj,"SOLIDIFY",thickness=.005,offset=0)
 
     rows = [ring(t) for t in np.linspace(.03,1.87,96)]
-    wrap("Jacket",rows,green)
+    wrap("Jacket",rows,fabric)
     for i in [3,5]:
         tube("Sleeve seam",[row[i] for row in rows],.019,lapel,bend)
     cuff = [ring(t,.038) for t in np.linspace(1.69,1.89,14)]
@@ -91,6 +106,17 @@ def sleeve(side, green, lapel, ink):
     for edge in (cuff[0],cuff[-1]):
         tube("Cuff edge",edge+[edge[0]],.026,lapel,bend)
     sphere("Stud cuff",cuff[7][23],(.057,.057,.057),steel,bend)
+    if cut != "leather":
+        # A separate reinforcement with stitched edges wraps the forearm.
+        patch = [ring(t,.052)[12:36] for t in np.linspace(1.17,1.68,27)]
+        if side < 0:
+            patch = [row[::-1] for row in patch]
+        obj = grid("Sleeve reinforcement",patch,lapel,bend)
+        fabric_uv(obj,patch)
+        apply(obj,"SOLIDIFY",thickness=.006,offset=0)
+        for i in (0,-1):
+            tube("Sleeve binding",[row[i] for row in patch],.021,ink,bend)
+            tube("Sleeve binding",patch[i],.021,ink,bend)
 
 
 def jacket(side, green, lapel, ink, amber):

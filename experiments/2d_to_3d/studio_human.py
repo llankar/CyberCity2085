@@ -159,7 +159,10 @@ def weights(x, y, z):
         ankle = smooth(-6.83, -7.52, y)
         return {"Pelvis": 1-thigh, "Thigh"+side: thigh-knee,
                 "Shin"+side: knee-ankle, "Foot"+side: ankle}
-    if abs(x) > 1.6:
+    # The outer hip extends beyond the armpit line. Keep it with the
+    # pelvis and spine when the arm swings past the coat hem.
+    waist = actor in ("Oracle", "Null") and abs(x) < 2.22 and y < 3.38
+    if abs(x) > 1.6 and not waist:
         arm = smooth(1.60, 2.48, abs(x))
         elbow = smooth(2.94, 3.43, abs(x))
         return {"Chest": 1-arm, "Arm"+side: arm-elbow, "Forearm"+side: elbow}

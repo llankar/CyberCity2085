@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Dix groupes publies et verifies jusqu'a 156f89d48. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-MATERIALS IN_PROGRESS. Oracle et Null v15. Manches articulees et hanches corrigees, 32 poses de marche par agent. 125 tests et 13 sous-tests passes.
+
 - CINE-NULL-STUDIO IN_PROGRESS. Null v12. Raie et meches retravaillees. Deformation pendant le dialogue et la marche, racines fixes. 57 tests passes, 20 hors selection. Montage des cinq agents cast-five-v12.mp4.
 
 - CINE-MATERIALS IN_PROGRESS. Quatre humains reexportes. Profondeur des tempes, ombres des oreilles et barbe. Montage cast-five-v10.mp4 de 35 s. 120 tests et 13 sous-tests puis 56 tests cibles. Data Vault, reprise a 101 images. Dix lots publies.

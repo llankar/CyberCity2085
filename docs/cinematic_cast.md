@@ -436,3 +436,7 @@ Under E:/CyberCity2085-3d-runtime/previews/longshot-closeup, detail-final2.png c
 The side part now follows the head surface and the lower strands use an editable Sway shape key. The 17-bone rig remains unchanged. Godot animates the weight after the head turn and with the walking cycle. The test checks exported root displacements and verifies a changing weight over 33 walk samples. A lighter silver palette and extra fine strands above the part followed the first render.
 
 Under E:/CyberCity2085-3d-runtime/previews/longshot-closeup, null-v12-arcade.png compares Arcade with v10, v12 and clay at frame 132. null-turn-v12.png samples frames 11, 20, 27, 35, 42 and 54. Both v12 clips contain 168 frames. cast-five-v12.mp4 replaces Null in the v10 selection and retains the other four clips. The short side still has a distinct hairline. No final art approval.
+
+### Oracle and Null v15
+
+The sleeves now follow the elbow with distinct cuffs and forearm panels. Hip vertices previously followed an arm on the backs of the jackets. Reviewed four views at eight Walk phases per agent with `--tailoring=null --cycle` or `--tailoring=oracle --cycle` on studio_tactical_review. The visible breakthrough is gone in these samples. See tailoring-comparison.png (baseline left), tailoring-14-15.png and the v15 dialogue and clay contact sheets. The shoulder line remains rigid and Oracle's weave is too regular.

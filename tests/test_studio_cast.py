@@ -35,18 +35,23 @@ def test_tactical_studio_rigs():
     assert log.count("CHECKED_CLIPS 9") == 3 and "CHECKED_CLIPS 10" in log, log
 
 
-def test_tailoring_rejects_an_unknown_actor():
+@pytest.mark.parametrize("arguments,reason", [
+    (["--tailoring=unknown"], "Unknown tailoring subject unknown"),
+    (["--cycle", "--tailoring=oracle"], "A cycle requires"),
+    (["--cycle", "--capture=unused.png"], "A cycle requires"),
+])
+def test_tailoring_rejects_invalid_requests(arguments, reason):
     engine = find_godot_executable()
     if not engine:
         pytest.skip("Godot is required")
     result = subprocess.run(
         [engine, "--headless", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
          "--quit-after", "10", "res://scenes/studio_tactical_review.tscn",
-         "--", "--tailoring=unknown"],
+         "--", *arguments],
         capture_output=True, text=True, timeout=30,
     )
     assert result.returncode == 1
-    assert "Unknown tailoring subject unknown" in result.stdout + result.stderr
+    assert reason in result.stdout + result.stderr
 
 
 @pytest.mark.parametrize("name,role,sex,reference", [
@@ -143,7 +148,7 @@ def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
         expected += ["Jacket wrap", "Jacket saddle", "Jacket sleeve cap",
                      "Jacket epaulette", "Pocket welt", "Zip tooth"]
     if agent in ("null", "oracle"):
-        expected += ["Jacket wrap", "Jacket saddle", "Raised collar", "Collar facing",
+        expected += ["Jacket wrap", "Jacket saddle", "Jacket gusset", "Raised collar", "Collar facing",
                      "Webbing", "Lapel", "Pocket welt", "Zip tooth"]
         if agent == "null":
             expected += ["Shoulder shell", "Shoulder inset", "Chevron", "Stud necklace",
@@ -326,21 +331,37 @@ def test_rook_wraps_have_two_dimensional_uv_and_skinned_trim():
         assert len(u) * len(v) == len(set(coords)), label
 
 
-def test_rook_sleeve_roots_blend_into_the_correct_arm():
-    raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics/rook_studio.glb").read_bytes()
+@pytest.mark.parametrize("agent", ["rook", "oracle", "null"])
+def test_sleeve_roots_blend_into_the_correct_arm(agent):
+    raw = (GODOT_COMBAT_PROJECT_DIR / f"cinematics/{agent}_studio.glb").read_bytes()
     length = struct.unpack_from("<I", raw, 12)[0]
     doc = json.loads(raw[20:20 + length])
 
-    def vectors(index):
+    def vectors(index, size=4):
         accessor = doc["accessors"][index]
         view = doc["bufferViews"][accessor["bufferView"]]
         start = 28 + length + view.get("byteOffset", 0) + accessor.get("byteOffset", 0)
-        vector = struct.Struct("<4" + {5121: "B", 5123: "H", 5126: "f"}[accessor["componentType"]])
+        vector = struct.Struct(f"<{size}" + {5121: "B", 5123: "H", 5126: "f"}[accessor["componentType"]])
         for i in range(accessor["count"]):
             yield vector.unpack_from(raw, start + i * view.get("byteStride", vector.size))
 
-    for panel in ("Jacket", "Jacket cuff", "Jacket saddle", "Jacket sleeve cap",
-                  "Jacket epaulette", "Jacket lining"):
+    if agent in ("oracle", "null"):
+        for label in (agent.title()+"Body", "Undersuit", "Trousers"):
+            node = next(n for n in doc["nodes"] if n["name"] == label)
+            attrs = doc["meshes"][node["mesh"]]["primitives"][0]["attributes"]
+            names = [doc["nodes"][i]["name"] for i in doc["skins"][node["skin"]]["joints"]]
+            hip = set()
+            for (x, y, _), js, ws in zip(vectors(attrs["POSITION"], 3),
+                                          vectors(attrs["JOINTS_0"]),
+                                          vectors(attrs["WEIGHTS_0"]), strict=True):
+                if .16 < abs(x) < .20 and .83 < y < .87:
+                    hip.update(names[j] for j, w in zip(js, ws) if w > .01)
+            assert hip and hip <= {"Pelvis", "Spine"}, (label, hip)
+    trim = {"rook": ("Jacket sleeve cap", "Jacket epaulette", "Jacket lining"),
+            "oracle": ("Rain flap", "Patch", "Sleeve reinforcement"),
+            "null": ("Shoulder shell", "Shoulder inset", "Sleeve reinforcement")}
+    mounts = {}
+    for panel in ("Jacket", "Jacket cuff", "Jacket saddle", *trim[agent]):
         sides = []
         for node in doc["nodes"]:
             if node["name"].split(".")[0] != panel:
@@ -349,14 +370,22 @@ def test_rook_sleeve_roots_blend_into_the_correct_arm():
             names = [doc["nodes"][i]["name"] for i in doc["skins"][node["skin"]]["joints"]]
             joints = vectors(attrs["JOINTS_0"])
             weights = vectors(attrs["WEIGHTS_0"])
-            influences = {names[j] for js, ws in zip(joints, weights, strict=True)
-                          for j, w in zip(js, ws) if w > .01}
+            bindings = {tuple((names[j], round(w, 4)) for j, w in zip(js, ws) if w > .01)
+                        for js, ws in zip(joints, weights, strict=True)}
+            influences = {joint for binding in bindings for joint, _ in binding}
+            if panel.startswith("Shoulder"):
+                assert len(bindings) == 1
+                key = frozenset(influences)
+                assert mounts.setdefault(key, bindings) == bindings
             sides.append(influences)
         assert len(sides) == 2
         if panel == "Jacket lining":
             assert sides == [{"Chest"}, {"Chest"}]
         elif panel == "Jacket cuff":
             assert {"ForearmL"} in sides and {"ForearmR"} in sides
+        elif panel == "Sleeve reinforcement":
+            for side in ("L", "R"):
+                assert {"Arm"+side, "Forearm"+side} in sides
         elif panel == "Jacket":
             for side in ("L", "R"):
                 assert {"Chest", "Arm"+side, "Forearm"+side} in sides

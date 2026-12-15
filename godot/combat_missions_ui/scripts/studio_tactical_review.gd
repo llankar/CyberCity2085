@@ -27,6 +27,11 @@ func review() -> void:
 			sample = clampf(arg.trim_prefix("--sample=").to_float(),0,1)
 		if arg.begins_with("--clip="):
 			clip = arg.trim_prefix("--clip=")
+	var cycle := "--cycle" in OS.get_cmdline_user_args()
+	if cycle and (tailor.is_empty() or shot.is_empty()):
+		push_error("A cycle requires --tailoring and --capture")
+		get_tree().quit(1)
+		return
 	var stage := SubViewport.new()
 	stage.size = Vector2i(2000,800)
 	stage.render_target_update_mode = SubViewport.UPDATE_ALWAYS
@@ -49,6 +54,8 @@ func review() -> void:
 	camera.environment = env
 	var count := 0
 	for identity: String in Adapter.PROFILES:
+		if cycle and identity != tailor:
+			continue
 		var actor := field._instantiate_actor_model("agent",Adapter.PROFILES[identity][0])
 		var driver := Adapter.new()
 		if actor and driver.bind(actor,"unknown"):
@@ -74,6 +81,11 @@ func review() -> void:
 			return
 		player.play(clip)
 		player.pause()
+		if cycle:
+			var result := await capture_cycle(stage,camera,actor,driver,player,shot)
+			field.free()
+			get_tree().quit(result)
+			return
 		player.seek(sample*player.current_animation_length,true)
 		driver.sync_pose()
 		print("RETARGET ",identity," ",clip," ",driver.target.get_bone_count())
@@ -126,6 +138,27 @@ func review() -> void:
 			return
 	field.free()
 	get_tree().quit()
+
+func capture_cycle(stage: SubViewport, camera: Camera3D, actor: Node3D,
+		driver: Node, player: AnimationPlayer, shot: String) -> int:
+	# Match phases across angles so that sleeve intersections on either
+	# side are visible without changing the light or the selected clip.
+	stage.size = Vector2i(640,640)
+	camera.fov = 14
+	var sheet := Image.create_empty(8*480,4*480,false,Image.FORMAT_RGB8)
+	for row in 4:
+		actor.rotation.y = [0.0,.93,-.93,PI][row]
+		for i in 8:
+			player.seek(player.current_animation_length*i/8.0,true)
+			driver.sync_pose()
+			await RenderingServer.frame_post_draw
+			var frame := stage.get_texture().get_image()
+			if not frame or frame.is_empty():
+				return 1
+			frame.convert(Image.FORMAT_RGB8)
+			frame.resize(480,480,Image.INTERPOLATE_LANCZOS)
+			sheet.blit_rect(frame,Rect2i(0,0,480,480),Vector2i(i,row)*480)
+	return sheet.save_png(shot)
 
 func check_clips(player: AnimationPlayer, driver: Node) -> bool:
 	var rig: Skeleton3D = driver.target
