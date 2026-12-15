@@ -10,7 +10,7 @@ rendered comparison before signing off each agent.
 and publish the oldest five unpublished commits to origin/main in one
 fast-forward push. Repeat for each complete group of five. Keep any
 remainder local until the next group is ready. Verify the remote tip.
-The first eight groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef and 3e9082a79.
+The first nine groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef, 3e9082a79 and 2cf6c612a.
 
 The five named tactical appearances in game/combat/godot_bridge.py match the
 five characters in the current roster. tests/test_studio_cast.py calls
@@ -398,3 +398,7 @@ Run `python -m tools.capture_studio_arrivals E:/CyberCity2085-3d-runtime/preview
 ### Rook v6, storm collar
 
 The raised stand and its separate turned binding use measured UV distances and the existing hide texture. The 68 stitches share one skinned mesh. The paired 1080p renders under E:/CyberCity2085-3d-runtime/previews/longshot-closeup are rook-dialogue-v6.mp4 and rook-dialogue-v6-clay.mp4. Compare frame 68 with Arcade in rook-v6-arcade.png and with v3 in rook-collar-comparison.png. Frames 7, 68 and 151 show the volume during the turn. The shoulder cap still reads as a rigid dome and the lining near the clavicle needs more coverage. The arrival gallery predates this model.
+
+### Rook v7, sleeve roots
+
+The collar lining stays bound to Chest while both sleeve caps and their trim follow the corresponding upper arm. The new test reads actual glTF skin influences. Under E:/CyberCity2085-3d-runtime/previews/longshot-closeup, rook-v7-arcade.png compares Arcade with v6, v7 and v7 clay. The v7 videos have 168 frames each. The walking samples in rook-v7-walk.png at phases 0.05, 0.31, 0.55 and 0.81 show dark pinches at the elbows. The shoulder folds look too even. Final art review remains open.

@@ -242,7 +242,7 @@ def test_rook_wraps_have_two_dimensional_uv_and_skinned_trim():
         pieces = [node for name, node in nodes.items() if name.startswith(trim)]
         assert len(pieces) == count, trim
         assert all(node["skin"] == nodes["RookBody"]["skin"] for node in pieces)
-    for label in ("Jacket saddle", "Jacket epaulette", "Storm collar", "Storm collar binding",
+    for label in ("Jacket saddle", "Jacket epaulette", "Jacket lining", "Storm collar", "Storm collar binding",
                   "Chain link", "Undercut fade"):
         node = nodes[label]
         assert node["skin"] == nodes["RookBody"]["skin"]
@@ -260,6 +260,38 @@ def test_rook_wraps_have_two_dimensional_uv_and_skinned_trim():
         u, v = (set(axis) for axis in zip(*coords))
         assert min(len(u), len(v)) >= 10
         assert len(u) * len(v) == len(set(coords)), label
+
+
+def test_rook_sleeve_roots_blend_into_the_correct_arm():
+    raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics/rook_studio.glb").read_bytes()
+    length = struct.unpack_from("<I", raw, 12)[0]
+    doc = json.loads(raw[20:20 + length])
+
+    def vectors(index):
+        accessor = doc["accessors"][index]
+        view = doc["bufferViews"][accessor["bufferView"]]
+        start = 28 + length + view.get("byteOffset", 0) + accessor.get("byteOffset", 0)
+        vector = struct.Struct("<4" + {5121: "B", 5123: "H", 5126: "f"}[accessor["componentType"]])
+        for i in range(accessor["count"]):
+            yield vector.unpack_from(raw, start + i * view.get("byteStride", vector.size))
+
+    for panel in ("Jacket saddle", "Jacket sleeve cap", "Jacket epaulette", "Jacket lining"):
+        sides = []
+        for node in doc["nodes"]:
+            if not node["name"].startswith(panel):
+                continue
+            attrs = doc["meshes"][node["mesh"]]["primitives"][0]["attributes"]
+            names = [doc["nodes"][i]["name"] for i in doc["skins"][node["skin"]]["joints"]]
+            joints = vectors(attrs["JOINTS_0"])
+            weights = vectors(attrs["WEIGHTS_0"])
+            influences = {names[j] for js, ws in zip(joints, weights, strict=True)
+                          for j, w in zip(js, ws) if w > .01}
+            sides.append(influences)
+        assert len(sides) == 2
+        if panel == "Jacket lining":
+            assert sides == [{"Chest"}, {"Chest"}]
+        else:
+            assert {"Chest", "ArmL"} in sides and {"Chest", "ArmR"} in sides
 
 
 def test_wraith_shoulder_guards_move_with_their_own_arm():

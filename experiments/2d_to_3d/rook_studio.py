@@ -54,6 +54,19 @@ for side in [-1,1]:
              .009,steel)
     for h in (.48,.85):
         sphere("Stud collar",folded(.025,h,.125),(.048,.048,.048),steel,"Chest")
+    # Turn the facing back under the collar to meet the shirt. The inner
+    # edge follows the clavicle instead of exposing the sleeve lining.
+    def facing(t, u):
+        a = -.48+3.46*t
+        x = .72+.56*u+.11*math.cos(a)-.11*math.sin(a)
+        y = 4.77+(1.08+.07*u)*math.sin(a)-.09*math.sin(math.pi*u)
+        z = .29+(1.25+.12*u)*math.cos(a)+.03*math.sin(13*u+8*t)
+        return (side*x,y,z)
+    lining = [[facing(t,u) for u in np.linspace(0,1,20)] for t in np.linspace(0,1,48)]
+    facing_mesh = grid("Jacket lining",lining,ink,"Chest")
+    fabric_uv(facing_mesh,lining)
+    apply(facing_mesh,"SOLIDIFY",thickness=.006,offset=0)
+    tube("Lining welt",[row[0] for row in lining],.037,lapel)
 
 # Trace the pendant and angular neck implant directly on the sculpt.
 tree = BVHTree.FromPolygons([v.co for v in body.data.vertices],

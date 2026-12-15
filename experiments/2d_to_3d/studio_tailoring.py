@@ -27,6 +27,13 @@ def fabric_uv(obj, rows):
         layer.data[loop.index].uv = (u[c],v[r])
 
 
+def shoulder(x, y, z):
+    # Soft sleeve root. Keep the collar anchored, with more freedom
+    # at the underarm than along the taped shoulder line.
+    arm = smooth(1.65, 2.76, abs(x)) * (.88-.46*smooth(4.23,5.75,y))
+    return {"Chest": 1-arm, "ArmL" if x > 0 else "ArmR": arm}
+
+
 def jacket(side, green, lapel, ink, amber):
     def cut(t, u, lift=0):
         # The opening gradually widens into the lapels. The outer edge
@@ -88,34 +95,40 @@ def jacket(side, green, lapel, ink, amber):
         rows.append([(side*(1.85+.806*math.cos(h)*math.sin(a)),
                       5.09+.694*math.sin(h)-.245*math.sin(a)*math.cos(h),
                       .17+.97*math.cos(a)*math.cos(h)) for a in np.arange(48)*math.tau/48])
-    cap = grid("Jacket sleeve cap",rows,green,torso,True)
+    cap = grid("Jacket sleeve cap",rows,green,shoulder,True)
     apply(cap,"SOLIDIFY",thickness=.006)
-    tube("Sleeve welt",rows[3]+[rows[3][0]],.023,lapel,torso)
+    tube("Sleeve welt",rows[3]+[rows[3][0]],.023,lapel,shoulder)
 
     # Wrap the sleeve cap in a padded yoke. Welt and topstitching are
     # lifted along the same surface normal as the padding.
     def saddle(f, t, lift=0):
         a = -1.65+3.46*t
         roll = smooth(.44,1,f)
-        fold = .019*math.sin(13*f+4*a)+.012*math.sin(25*f-2*a)
+        # Tension lines radiate from the neck and settle into the armhole.
+        fold = .026*math.sin(13*f+4*a)+.012*math.sin(25*f-2*a)
+        for start, slope, depth in ((.33,.24,.082),(.65,-.42,.067),(.92,-.31,.102)):
+            d = (f-start-slope*(1-t)-.025*side)/.053
+            fold += depth*(.65*math.exp(-(d+1.25)**2)-math.exp(-d*d))*smooth(.55,.94,t)
         piping = .033*math.exp(-((f-.72)/.058)**2)
         r = lift+fold+piping
         x = .87+1.91*f-.17*f**3*math.sin(a)**2+lift*roll
-        y = 4.93+(.99+r)*math.cos(a)-.74*roll**2-.30*f**12-.09*f
+        y = 4.93+(.99+r)*math.cos(a)-.54*roll**2-.30*f**12-.28*f
+        y += .12*(1-f)**3-.19*smooth(.69,1,t)*math.sin(math.pi*f)
         z = .17+(1.36-.61*roll**2-.21*f**12+r)*math.sin(a)
+        z -= .19*(1-f)**2*smooth(.64,1,t)
         return side*x,y,z
     cap = [[saddle(f,t) for f in np.linspace(0,1,55)] for t in np.linspace(0,1,62)]
-    obj = grid("Jacket saddle",cap,green,torso)
+    obj = grid("Jacket saddle",cap,green,shoulder)
     fabric_uv(obj,cap)
     apply(obj,"SOLIDIFY",thickness=.009,offset=0)
     for f, r, mat in [(.72,.035,ink),(.68,.009,thread),(.76,.009,thread),(.99,.035,lapel)]:
-        tube("Yoke piping",[saddle(f,t,.052) for t in np.linspace(.02,.995,64)],r,mat,torso)
-    tube("Shoulder seam",[saddle(f,1,.053) for f in np.linspace(0,1,48)],.033,ink,torso)
-    tube("Shoulder stitch",[saddle(f,.984,.058) for f in np.linspace(0,1,48)],.011,thread,torso)
+        tube("Yoke piping",[saddle(f,t,.052) for t in np.linspace(.02,.995,64)],r,mat,shoulder)
+    tube("Shoulder seam",[saddle(f,1,.053) for f in np.linspace(0,1,48)],.033,ink,shoulder)
+    tube("Shoulder stitch",[saddle(f,.984,.058) for f in np.linspace(0,1,48)],.011,thread,shoulder)
     strap = [[saddle(f,t,.087) for f in np.linspace(.21,.83,26)] for t in np.linspace(.39,.63,14)]
-    obj = grid("Jacket epaulette",strap,lapel,torso)
+    obj = grid("Jacket epaulette",strap,lapel,shoulder)
     fabric_uv(obj,strap)
     apply(obj,"SOLIDIFY",thickness=.006,offset=0)
     for t in [.39,.63]:
-        tube("Piping",[saddle(f,t,.122) for f in np.linspace(.21,.83,26)],.021,ink,torso)
-    sphere("Stud",saddle(.69,.58,.124),(.075,.053,.075),steel,torso)
+        tube("Piping",[saddle(f,t,.122) for f in np.linspace(.21,.83,26)],.021,ink,shoulder)
+    sphere("Stud",saddle(.69,.58,.124),(.075,.053,.075),steel,shoulder)

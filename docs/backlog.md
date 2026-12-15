@@ -1594,6 +1594,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-MATERIALS Verifications des expressions et de la diction en cours, notamment le regard de Longshot.
 - [ ] CINE-LONGSHOT-STUDIO Continuer les controles visuels de terrain et les finitions des tenues et des coiffures.
 - [ ] CINE-ROOK-STUDIO Rook v6. Revoir la doublure aux clavicules et les volumes des epaules en marche.
+- [ ] CINE-ROOK-STUDIO Reprendre les coudes et les poignets de Rook en marche.
 - [ ] CINE-INTRO Revoir les raccords du sol et le cadrage en mouvement dans la version distribuee.
 - [ ] CINE-INTRO Revoir les coins du plateau et les ombres apres le passage GPU sur 122 cartes.
 - [ ] CINE-INTRO Verifier les autres cartes avec les facades retablies.
