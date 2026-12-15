@@ -143,3 +143,27 @@ def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
         stride = view.get("byteStride", channels * channel.size)
         values = [channel.unpack_from(raw, start + i * stride)[0] for i in range(colour["count"])]
         assert min(values) < .85 * max(values), label
+
+
+def test_rook_wraps_have_two_dimensional_uv_and_skinned_trim():
+    raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics/rook_studio.glb").read_bytes()
+    length = struct.unpack_from("<I", raw, 12)[0]
+    doc = json.loads(raw[20:20 + length])
+    nodes = {node["name"]: node for node in doc["nodes"] if "mesh" in node}
+    for label in ("Jacket saddle", "Jacket epaulette", "Storm collar", "Chain link", "Undercut fade"):
+        node = nodes[label]
+        assert node["skin"] == nodes["RookBody"]["skin"]
+        attrs = doc["meshes"][node["mesh"]]["primitives"][0]["attributes"]
+        assert {"TEXCOORD_0", "JOINTS_0", "WEIGHTS_0"} <= attrs.keys()
+        if label == "Chain link":
+            continue
+        uv = doc["accessors"][attrs["TEXCOORD_0"]]
+        view = doc["bufferViews"][uv["bufferView"]]
+        assert uv["componentType"] == 5126
+        start = 28 + length + view.get("byteOffset", 0) + uv.get("byteOffset", 0)
+        coords = [struct.unpack_from("<ff", raw, start + i * view.get("byteStride", 8))
+                  for i in range(uv["count"])]
+        # Panel rows and columns retain their own coordinates through each bend.
+        u, v = (set(axis) for axis in zip(*coords))
+        assert min(len(u), len(v)) >= 10
+        assert len(u) * len(v) == len(set(coords)), label

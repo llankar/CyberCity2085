@@ -44,7 +44,8 @@
       "tests": [
         "Four 1024 square packed RGBA maps verified. Native Godot shots recorded.",
         "ffprobe decoded 840 frames, 35 s at 1920x1080. Compared Wraith-7, Rook and Longshot crop pairs at 2.4 s.",
-        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (64 passed, 13 subtests passed, 0 failed, 0 skipped)."
+        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (64 passed, 13 subtests passed, 0 failed, 0 skipped).",
+        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (75 passed, 13 subtests passed, no failures or skips). Two MP4s decoded at 1920x1080, 168 frames each."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -54,11 +55,13 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-materials.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-materials.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-materials.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-tailored.png, tailored-Walk.png and rook-tailoring-comparison.png. GLB COLOR_0 verified on four humans."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-tailored.png, tailored-Walk.png and rook-tailoring-comparison.png. GLB COLOR_0 verified on four humans.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-saddle.mp4, rook-saddle-clay.mp4, rook-saddle-review.png, saddle-city-alley-city-exterior-neon-market-alley.png. Editable E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
-        "Mandatory goal extension: target BG3-quality full-body anatomy and clothing/armour textures on all five agents. Check folds, tailoring, material response, skin, hands, movement and silhouette from close and tactical cameras. No final art approvals."
+        "Mandatory goal extension: target BG3-quality full-body anatomy and clothing/armour textures on all five agents. Check folds, tailoring, material response, skin, hands, movement and silhouette from close and tactical cameras. No final art approvals.",
+        "Check edge void on Neon Market Alley. Refine chest skin, temple and jacket transition in motion. Rerun matrix after final model revisions."
       ]
     },
     {

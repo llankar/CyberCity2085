@@ -247,3 +247,17 @@ flat bodies disabled, Rook moving and returning to play after 101 frames
 at 24 fps. This samples one initial squad per map. Camera clearance,
 lighting, continued combat, alternative deployments and packaged operation
 need separate tests. Artistic acceptance remains open on every map.
+
+### Rook close-up and shoulder revision
+
+In the longshot-closeup preview folder compare rook-saddle.mp4 and
+rook-saddle-clay.mp4 at frames 7, 68 and 151 in rook-saddle-review.png.
+The initial profile showed an overhanging rear fringe and stretched
+shoulder grain. The new hair follows a projected scalp. Measured distances
+on the jacket panels carry the texture over the shoulder and collar.
+The press studs, trim and necklace links are geometry. Both films are
+seven seconds at 24 fps. The angular hairline, skin below the jaw and
+sleeve overlap still need refinement against agent_male_14.png.
+The separate three-frame Neon Market Alley GPU trial revealed a black
+map edge behind the actor. The technical matrix predates this model.
+Godot reported a gamepad calibration warning during GPU capture.

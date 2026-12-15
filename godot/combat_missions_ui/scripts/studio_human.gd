@@ -1,4 +1,4 @@
-﻿extends "res://scripts/studio_stage.gd"
+extends "res://scripts/studio_stage.gd"
 const Surfaces = preload("res://scripts/studio_materials.gd")
 var skeleton: Skeleton3D
 var face: MeshInstance3D
@@ -45,7 +45,10 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 				fabric.set_shader_parameter("dye", source.albedo_color)
 				var hair := model.name.begins_with("Lock") or model.name.begins_with("Undercut")
 				fabric.set_shader_parameter("hair", hair)
-				if not hair:
+				if model.name.begins_with("Undercut fade"):
+					fabric.set_shader_parameter("cropped",true)
+					fabric.set_shader_parameter("surface_data",Surfaces.texture_for("twill"))
+				elif not hair:
 					var kind := Surfaces.garment(model.name, filename)
 					fabric.set_shader_parameter("surface_data", Surfaces.texture_for(kind))
 					fabric.set_shader_parameter("plate", kind == "alloy")

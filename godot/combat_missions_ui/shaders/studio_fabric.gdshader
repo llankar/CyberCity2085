@@ -6,6 +6,7 @@ render_mode cull_disabled;
 #include "res://shaders/studio_bump.gdshaderinc"
 uniform vec4 dye : source_color;
 uniform bool hair;
+uniform bool cropped;
 uniform bool plate;
 uniform bool leather;
 uniform sampler2D surface_data : filter_linear_mipmap_anisotropic, repeat_enable;
@@ -16,7 +17,14 @@ void fragment() {
 	ALPHA = 1.0;
 #endif
 	float rim = pow(1.0 - abs(dot(VIEW, NORMAL)), 3.0);
-	if (hair) {
+	if (cropped) {
+		vec2 grain_uv = vec2(UV.x * 7.0 - UV.y*.45, UV.y*.65);
+		float stubble = texture(surface_data,grain_uv).r;
+		float fade = smoothstep(.0,.37,UV.y+.16*(stubble-.5));
+		ALBEDO = mix(vec3(.29,.103,.051),dye.rgb*.52,fade)*(.39+1.23*stubble);
+		ROUGHNESS = .78;
+		SPECULAR = .075;
+	} else if (hair) {
 		float angle = UV.x * 37.699 + sin(UV.y * 17.0);
 		float fibers = cos(angle) * (1.0-smoothstep(1.0,3.0,fwidth(angle)));
 		ALBEDO = dye.rgb * (.72 + .19*fibers) * (.67+.33*sin(UV.y*3.14159));

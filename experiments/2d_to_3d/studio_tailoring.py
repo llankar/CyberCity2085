@@ -13,6 +13,20 @@ def torso(x, y, z):
     return {"Pelvis": 1-spine, "Spine": spine-chest, "Chest": chest}
 
 
+def fabric_uv(obj, rows):
+    # Use measured panel distances so the weave continues over the shoulder
+    # instead of collapsing where the cloth turns towards the back.
+    p = np.array(rows)
+    def distance(axis):
+        steps = np.linalg.norm(np.diff(p,axis=axis),axis=2).mean(axis=1-axis)
+        return .1*np.r_[0,np.cumsum(steps)]
+    u,v = distance(1),distance(0)
+    layer = obj.data.uv_layers[0]
+    for loop in obj.data.loops:
+        r,c = divmod(loop.vertex_index,len(u))
+        layer.data[loop.index].uv = (u[c],v[r])
+
+
 def jacket(side, green, lapel, ink, amber):
     def cut(t, u, lift=0):
         # The opening gradually widens into the lapels. The outer edge
@@ -78,31 +92,30 @@ def jacket(side, green, lapel, ink, amber):
     apply(cap,"SOLIDIFY",thickness=.006)
     tube("Sleeve welt",rows[3]+[rows[3][0]],.023,lapel,torso)
 
-    def saddle(f, t):
-        x = .81+1.73*f
-        a = -1.6+3.29*t
-        roll = .68*smooth(.46,1,f)**1.85
-        y = 4.92+1.04*math.cos(a)-roll-.10*f+.07*math.sin(5*f+2*a)
-        z = .21+(1.30-.63*f**2)*math.sin(a)
-        return side*(x-.14*math.cos(a)*f-.23*f**3*math.sin(a)**2),y,z
-    cap = [[saddle(f,t) for f in np.linspace(0,1,44)] for t in np.linspace(0,1,50)]
+    # Wrap the sleeve cap in a padded yoke. Welt and topstitching are
+    # lifted along the same surface normal as the padding.
+    def saddle(f, t, lift=0):
+        a = -1.65+3.46*t
+        roll = smooth(.44,1,f)
+        fold = .019*math.sin(13*f+4*a)+.012*math.sin(25*f-2*a)
+        piping = .033*math.exp(-((f-.72)/.058)**2)
+        r = lift+fold+piping
+        x = .87+1.91*f-.17*f**3*math.sin(a)**2+lift*roll
+        y = 4.93+(.99+r)*math.cos(a)-.74*roll**2-.30*f**12-.09*f
+        z = .17+(1.36-.61*roll**2-.21*f**12+r)*math.sin(a)
+        return side*x,y,z
+    cap = [[saddle(f,t) for f in np.linspace(0,1,55)] for t in np.linspace(0,1,62)]
     obj = grid("Jacket saddle",cap,green,torso)
-    apply(obj,"SOLIDIFY",thickness=.012,offset=0)
-    for f, r, mat in [(.74,.026,lapel),(.715,.008,thread),(.77,.008,thread)]:
-        tube("Yoke piping",[saddle(f,t) for t in np.linspace(.05,.98,44)],r,mat,torso)
-    tube("Yoke outer", [r[-1] for r in cap],.031,lapel,torso)
-    tube("Shoulder seam",cap[-1],.031,ink,torso)
-    tube("Shoulder stitch",cap[-3],.012,thread,torso)
-    # Padded epaulette with two raised welts and a metal press stud.
-    strap = []
-    for t in np.linspace(.40,.59,12):
-        row = []
-        for f in np.linspace(.16,.83,26):
-            x,y,z = saddle(f,t)
-            row.append((x,y+.079,z))
-        strap.append(row)
+    fabric_uv(obj,cap)
+    apply(obj,"SOLIDIFY",thickness=.009,offset=0)
+    for f, r, mat in [(.72,.035,ink),(.68,.009,thread),(.76,.009,thread),(.99,.035,lapel)]:
+        tube("Yoke piping",[saddle(f,t,.052) for t in np.linspace(.02,.995,64)],r,mat,torso)
+    tube("Shoulder seam",[saddle(f,1,.053) for f in np.linspace(0,1,48)],.033,ink,torso)
+    tube("Shoulder stitch",[saddle(f,.984,.058) for f in np.linspace(0,1,48)],.011,thread,torso)
+    strap = [[saddle(f,t,.087) for f in np.linspace(.21,.83,26)] for t in np.linspace(.39,.63,14)]
     obj = grid("Jacket epaulette",strap,lapel,torso)
-    apply(obj,"SOLIDIFY",thickness=.007,offset=0)
-    for path in [strap[0],strap[-1]]:
-        tube("Piping",path,.022,green,torso)
-    sphere("Stud",strap[6][3],(.071,.061,.071),steel,torso)
+    fabric_uv(obj,strap)
+    apply(obj,"SOLIDIFY",thickness=.006,offset=0)
+    for t in [.39,.63]:
+        tube("Piping",[saddle(f,t,.122) for f in np.linspace(.21,.83,26)],.021,ink,torso)
+    sphere("Stud",saddle(.69,.58,.124),(.075,.053,.075),steel,torso)
