@@ -180,8 +180,7 @@ def test_projected_hair_is_bound_to_the_head(agent):
                 for i in range(ids["count"])} == {joints.index("Head")}
 
 
-@pytest.mark.parametrize("agent", ["longshot", "rook", "null", "oracle"])
-def test_blink_preserves_brow_and_iris_coordinates(agent):
+def facial_meshes(agent):
     raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics" / f"{agent}_studio.glb").read_bytes()
     length = struct.unpack_from("<I", raw, 12)[0]
     doc = json.loads(raw[20:20 + length])
@@ -208,6 +207,12 @@ def test_blink_preserves_brow_and_iris_coordinates(agent):
         for i in range(accessor["count"]):
             yield changes.get(i, (0,) * size)
 
+    return meshes, vectors
+
+
+@pytest.mark.parametrize("agent", ["longshot", "rook", "null", "oracle"])
+def test_blink_preserves_brow_and_iris_coordinates(agent):
+    meshes, vectors = facial_meshes(agent)
     body = meshes[agent.title() + "Body"]
     prim, = body["primitives"]
     blink = prim["targets"][body["extras"]["targetNames"].index("Blink")]
@@ -280,3 +285,22 @@ def test_arrival_hand_and_glove_both_deform(agent):
         part, = mesh["primitives"]
         delta = doc["accessors"][part["targets"][index]["POSITION"]]
         assert max(abs(x) for x in delta["min"]+delta["max"]) > .01
+
+
+@pytest.mark.parametrize("agent", ["rook", "longshot", "oracle", "null"])
+def test_speech_moves_chin_below_lower_lip_and_preserves_upper_face(agent):
+    meshes, vectors = facial_meshes(agent)
+    face = meshes[agent.title()+"Body"]
+    surface, = face["primitives"]
+    speak = face["extras"]["targetNames"].index("Speak")
+    rest = vectors(surface["attributes"]["POSITION"], 3)
+    delta = vectors(surface["targets"][speak]["POSITION"], 3)
+    chin = []
+    for (x, y, z), movement in zip(rest, delta):
+        if abs(x) < .02 and 1.399 < y < 1.418 and z > .135:
+            chin.append(movement[1])
+        if y > 1.488:
+            assert max(map(abs, movement)) < .0001
+    assert chin and min(chin) < -.004
+    cavity, = meshes["Mouth"]["primitives"]
+    assert "COLOR_0" in cavity["attributes"]

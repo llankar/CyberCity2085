@@ -236,6 +236,12 @@ for i, v in enumerate(body.data.vertices):
         u = .514 + x*.522
         t = np.interp(y,[6.06,6.28,6.604,6.89,7.284,7.78,8.49],[0,.06,.22,.355,.596,.91,1])
     coords.append((u,t))
+    # Let the chin follow the lower lip. Feather the jaw rotation into
+    # the cheeks and throat while the upper teeth stay on the skull.
+    jaw = smooth(.52,1.42,z)*smooth(5.78,6.18,y)*smooth(6.586,6.407,y)
+    jaw *= smooth(.78,.32,abs(x))
+    speak.data[i].co.z -= .0062 * jaw
+    speak.data[i].co.y += .0028 * jaw
     if z < 1.24 or y < 6.13:
         continue
     dx = abs(x)-.31
@@ -253,8 +259,9 @@ for i, v in enumerate(body.data.vertices):
     blink.data[i].co.y -= .0017*lid
     brow.data[i].co.z += .004 * bell((y-7.46)/.115) * bell((abs(x)-.17)/.23)
     mouth = bell(x/.231) * bell((y-6.57)/.25)
-    speak.data[i].co.z -= .0086 * mouth * smooth(6.616,6.604,y)
-    round_lips.data[i].co.x -= .046 * x * mouth
+    speak.data[i].co.z -= .0091 * mouth * smooth(6.616,6.604,y) * (1-jaw)
+    speak.data[i].co.z += .0013 * mouth * smooth(6.60,6.642,y)
+    round_lips.data[i].co.x -= .034 * x * mouth
     round_lips.data[i].co.y -= .004 * mouth
 # Pack a stable rest-space skin coordinate and soft neck occlusion in
 # vertex colours. Hair and animated mouth keep their own portrait UVs.
@@ -324,16 +331,24 @@ for sign, side in ((-1,"R"),(1,"L")):
             layer.data[loop.index].uv = (.5+(x-sign*.31)/.136, .5+(y-8.1676-6.994)/.136)
 
 # A recessed curve occludes the far side of the open mouth.
-mouth_span = .223 if actor!="Longshot" else .28
-grid("Mouth", [[(x, y+.21*x*x, 1.475-(1.64 if actor!="Longshot" else .78)*x*x)
-                for x in np.linspace(-mouth_span,mouth_span,42)] for y in [6.221,6.372]],
+mouth_span = .295
+curvature = {"Null":1.89, "Rook":1.31, "Oracle":.88, "Longshot":1.04}[actor]
+cavity = grid("Mouth", [[(x, y+.21*x*x, 1.469-curvature*x*x)
+                for x in np.linspace(-mouth_span,mouth_span,42)] for y in np.linspace(6.188,6.382,18)],
      material("Oral shadow",(.028,.005,.009)), "Head")
+# A faint warm bounce below the teeth fades into the corners.
+shade = cavity.data.color_attributes.new(name="Depth",type="FLOAT_COLOR",domain="POINT")
+cavity.data.color_attributes.active_color = shade
+for i, vertex in enumerate(cavity.data.vertices):
+    x, _, y = vertex.co*10
+    bounce = bell(x/.161)*bell((y-8.1676-6.247)/.034)
+    shade.data[i].color = (.083+.17*bounce,.026+.064*bounce,.042+.066*bounce,1)
 # Separate, rounded upper teeth recede into shadow towards the commissures.
 for i, x in enumerate((.036,-.036,.102,-.102,.157,-.157)):
     width = (.036,.030,.025)[i//2]
-    ivory = material("Ivory",tuple(c * (1-.32*(i//2)) for c in (.23,.18,.15)))
-    grid("Incisors", [[(x+width*u,6.297+.042*t+.004*u**4+.32*x*x,
-                      1.497-1.8*(x+width*u)**2-.005*u**4-.007*(1-t)**3)
+    ivory = material("Ivory",tuple(c * (1-.35*(i//2)) for c in (.157,.118,.101)))
+    grid("Incisors", [[(x+width*u,6.293+.046*t+.005*u**4+.24*x*x,
+                      1.502-(1.85 if actor=="Null" else 1.26)*(x+width*u)**2-.006*u**4-.007*(1-t)**3)
                       for u in np.linspace(-1,1,11)] for t in np.linspace(0,1,6)],ivory,"Head")
 
 # Fit separate cloth shells to the body, preserving the underlying joint weights.

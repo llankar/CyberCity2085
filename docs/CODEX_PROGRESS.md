@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Sept groupes publies et verifies jusqu'a 820a602ef. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-MATERIALS IN_PROGRESS. 4 humains, menton et bouche revus. 99 tests et 13 sous-tests passes, 8 rendus 1080p. Reste le regard de Longshot et la revue artistique.
+
 - CINE-INTRO IN_PROGRESS. 122/122 cartes, 92 GLB distincts, 5 agents presents, retour apres 101 images. 95 tests et 13 sous-tests passes. Prochaine etape : controles visuels, 0/122 signes.
 
 - CINE-INTRO IN_PROGRESS. 5 solos examines sur Neon Market Alley. 89 tests passes et 13 sous-tests, 1 assertion obsolete corrigee puis 5 controles passes. Varier le premier role selon la carte et refaire la suite.

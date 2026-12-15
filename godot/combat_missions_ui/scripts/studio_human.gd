@@ -60,6 +60,16 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 				ocular.set_shader_parameter("iris", model.name.begins_with("Iris"))
 				ocular.set_shader_parameter("pupil", model.name.begins_with("Pupil"))
 				model.material_override = ocular
+			elif model.name.begins_with("Mouth") or model.name.begins_with("Incisors"):
+				# Keep oral surfaces free of garment weave and textile rim light.
+				source.cull_mode = BaseMaterial3D.CULL_DISABLED
+				source.roughness = .68
+				source.metallic_specular = .035
+				if model.name.begins_with("Mouth"):
+					source.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+					source.vertex_color_use_as_albedo = true
+					source.vertex_color_is_srgb = false
+					source.albedo_color = Color.WHITE
 			elif not (model.name.begins_with("Stud") or model.name.begins_with("Buckle")):
 				var fabric := ShaderMaterial.new()
 				fabric.shader = preload("res://shaders/studio_fabric.gdshader")

@@ -1591,6 +1591,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-MATERIALS Check gaze and speech transitions against dialogue-v2, next review Wraith-7.
 - [ ] CINE-WRAITH-7-STUDIO Verifier la lecture des materiaux de Wraith-7 en mouvement.
 - [ ] CINE-WRAITH-7-STUDIO Revoir la mandibule et les optiques en mouvement, cheveux et expressions humaines.
+- [ ] CINE-MATERIALS Verifications des expressions et de la diction en cours, notamment le regard de Longshot.
 - [ ] CINE-INTRO Verifier visuellement les cadrages par carte apres le second passage technique complet.
 - [ ] CINE-INTRO Varier le premier role entre les cartes et verifier la limite du decor sur le plan large de Wraith-7.
 - [ ] CINE-INTRO Verifier les autres cartes et les equipes sans Rook apres le raccord de marche.

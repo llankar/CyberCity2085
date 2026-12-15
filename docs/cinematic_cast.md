@@ -370,3 +370,7 @@ The shot considers deployed studio agents with a usable path. Longshot, Oracle a
 ### Map-specific lead selection
 
 Use the map key hash to start cycling through deployed slots. Skip hidden, unavailable or blocked performers. No campaign randomness is consumed. For the standard five-agent handoff the second matrix selected Rook 32 times, Oracle 28, Null 23, Longshot 20 and Wraith-7 19. All 122 logs matched the 92 expected GLBs with cast, playback and return. The CSV records each lead. Wraith uses a tighter starting frame before the camera moves back relative to his height. Compare reframe-solo-wraith-7.png against the earlier solo-arrivals.png. This matrix predates the next facial revision and has no visual signoffs.
+
+### Speaking poses, third pass
+
+The Speak deformation now carries the chin down and slightly back with the lower lip. The upper teeth stay on the skull. The first cavity surface crossed the skin on Null and Rook. The final curvature varies with facial width and the recess uses a vertex colour gradient. Oral surfaces no longer receive fabric lighting. The four body meshes pass the chin movement and upper face checks. Compare dialogue-v2-lips.png and dialogue-v3-lips.png at rest and during two syllables. Each character has paired seven-second 1080p renderings with and without textures. The four updated Blender projects contain their portrait image. Timing remains authored against subtitles, without recorded dialogue.
