@@ -1,0 +1,71 @@
+﻿extends SceneTree
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func run() -> void:
+	var args := OS.get_cmdline_user_args()
+	root.size = Vector2i(1920,1080)
+	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
+	scene.handoff_path = args[0]
+	root.add_child(scene)
+	await process_frame
+	await process_frame
+	var intro = scene.get_node_or_null("StudioArrival")
+	if "--expect-bypass" in args:
+		if intro == null and scene.can_process() and scene.battle_started:
+			print("ARRIVAL_BYPASS")
+			quit()
+		else:
+			quit(1)
+		return
+	if intro == null or scene.can_process():
+		push_error("Missing or non-exclusive arrival")
+		quit(1)
+		return
+	var actor: Node3D = intro.actor
+	var before: Transform3D = intro.original
+	var units: Array = scene.player_units.duplicate(true)
+	var enemies: Array = scene.enemy_units.duplicate(true)
+	var camera := scene._camera as Camera2D
+	var framing := camera.transform
+	var replaced: Array = intro.hidden.duplicate()
+	var start: Vector3 = actor.position
+	var max_distance := 0.0
+	var frame := 0
+	var record := args.find("--record")
+	var skip := "--skip" in args
+	while is_instance_valid(intro) and not intro.finished:
+		max_distance = maxf(max_distance,actor.position.distance_to(start))
+		if record >= 0:
+			await RenderingServer.frame_post_draw
+			if root.get_texture().get_image().save_png(args[record+1]+("%03d.png"%frame)) != OK:
+				quit(1)
+				return
+		if skip and frame == 10:
+			var event := InputEventKey.new()
+			event.keycode = KEY_ESCAPE
+			event.pressed = true
+			root.push_input(event)
+		frame += 1
+		await process_frame
+	await process_frame
+	if actor.transform != before or scene.player_units != units or scene.enemy_units != enemies or not scene.can_process():
+		push_error("Gameplay state changed")
+		quit(1)
+		return
+	for node: Node3D in replaced:
+		if not node.visible:
+			push_error("Visibility not restored "+node.name)
+			quit(1)
+			return
+	if not camera.transform.is_equal_approx(framing) or actor.get_meta("studio_driver").arrival:
+		push_error("Framing or pose was not restored")
+		quit(1)
+		return
+	if (skip and frame > 13) or (not skip and frame < 96) or max_distance < .01:
+		push_error("Unexpected playback "+str(frame))
+		quit(1)
+		return
+	print("PLAYBACK_RETURN ",frame," ",max_distance)
+	quit()

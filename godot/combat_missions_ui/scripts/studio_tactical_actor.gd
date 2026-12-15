@@ -19,6 +19,8 @@ var rigify := false
 var hand_props: Node3D
 var arrival := false
 var previous_visibility := {}
+var previous_finish := {}
+var curl_meshes: Array[MeshInstance3D] = []
 
 func bind(actor: Node3D, identity: String) -> bool:
 	if not PROFILES.has(identity):
@@ -69,6 +71,9 @@ func bind(actor: Node3D, identity: String) -> bool:
 	studio_model = model
 	source.add_child(model)
 	if rigify:
+		for part: MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
+			if part.get_blend_shape_count() and part.find_blend_shape_by_name("Curl") >= 0:
+				curl_meshes.append(part)
 		# Keep the original action visibility switches on the rigid props.
 		hand_props = Node3D.new()
 		hand_props.name = "StudioHandProps"
@@ -174,22 +179,34 @@ func sync_pose() -> void:
 		var palm := deformation * Vector3(-.434,1.052,.204)
 		var frame := source.get_bone_global_pose(joints.HandR).basis
 		if arrival:
-			frame = Basis(Vector3.UP,PI)*Basis(Vector3.RIGHT,-.45)
-			palm += Vector3(.038,.054,.041)
+			frame = Basis(Vector3.RIGHT,.12)*Basis(Vector3(-.975,.217,.048),Vector3(.158,.523,.837),Vector3(.157,.824,-.544)).orthonormalized()
+			palm += Vector3(.016,.099,-.005)
 		hand_props.transform = Transform3D(frame,palm*BODY_SCALE)
 
 func set_arrival(enabled: bool) -> void:
 	if arrival == enabled or not hand_props:
 		return
 	arrival = enabled
+	for part in curl_meshes:
+		part.set_blend_shape_value(part.find_blend_shape_by_name("Curl"),1.0 if enabled else 0.0)
 	for prop: Node3D in get_parent().get_meta("drawn_equipment",[]):
 		if enabled:
 			previous_visibility[prop] = prop.visible
 			prop.show()
+			if prop is MeshInstance3D:
+				previous_finish[prop] = prop.material_override
+				var finish := ShaderMaterial.new()
+				finish.shader = preload("res://shaders/studio_alloy.gdshader")
+				finish.set_shader_parameter("paint",Color("#485165"))
+				finish.set_shader_parameter("surface_data",preload("res://scripts/studio_materials.gd").texture_for("alloy"))
+				prop.material_override = finish
 		else:
 			prop.visible = previous_visibility[prop]
+			if prop is MeshInstance3D:
+				prop.material_override = previous_finish[prop]
 	if not enabled:
 		previous_visibility.clear()
+		previous_finish.clear()
 	sync_pose()
 
 func _process(_delta: float) -> void:

@@ -211,3 +211,25 @@ Shoulder seams still show overlap. Fingers, the handheld prop, the hair
 boundary, other agents' coats and armour and refreshed movies remain open.
 The 64 tests verify specific features, including actual colour attributes
 on the GLB meshes. They cannot establish artistic parity.
+
+### Rook deployment playback
+
+New interactive native missions launched via --handoff or a campaign
+session play the 4.2 second arrival when Rook is deployed and has a path.
+The resume branch returns first. Reduced motion bypasses the opening.
+Escape or accept skips the shot. The scene uses a dedicated viewport,
+shares terrain and lights, suspends mission processing and restores hidden
+visuals, equipment, actor transform and animation. The skin and the
+outer glove now both receive the same Curl morph during arrival.
+
+Run the tests in tests/test_studio_native_cast.py. The playback script uses
+--review-arrival to exercise the interactive branch headlessly. It checks
+the squad, enemies, framing, processing, actor transform and visibility.
+Police Records completed in 101 frames at 24 fps. Ruined Downtown returned
+in 11 frames after Escape. The reduced motion case bypassed the shot.
+The GPU preview rook-police-records.mp4 includes the tactical return.
+Six samples reviewed in rook-insertion-review.png. This recording predates
+the background viewport optimisation. Ruined Downtown was sampled again
+after that change. Real snapshot recovery and the packaged game remain
+untested here. Hair boundary, shoulder overlap, hand contact, occasional
+map edges and the remaining map and deployment combinations stay open.

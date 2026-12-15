@@ -1,5 +1,6 @@
 """Run a real mission handoff without opening a campaign save."""
 from pathlib import Path
+import json
 import subprocess
 from unittest.mock import patch
 
@@ -53,3 +54,30 @@ def test_native_studio_cast(tmp_path, filename):
     assert "MAP true 5" in log and log.count("MOVE_RETURN p") == 5, log
     for i, name in enumerate(("rook", "longshot", "oracle", "null", "wraith-7")):
         assert f"CAST p{i} {name} " in log, log
+
+
+@pytest.mark.parametrize("filename,option", [
+    ("cybercity_inner_08_police_records.png", ""),
+    ("wasteland_city_01_ruined_downtown.png", "--skip"),
+    ("cybercity_inner_08_police_records.png", "--expect-bypass"),
+])
+def test_arrival_returns_to_same_mission(tmp_path, filename, option):
+    engine = find_godot_executable()
+    if not engine:
+        pytest.skip("Godot is required")
+    handoff = studio_handoff(tmp_path / "mission.json", filename)
+    if option == "--expect-bypass":
+        payload = json.loads(handoff.read_text(encoding="utf-8"))
+        payload["accessibility"]["reduced_motion"] = True
+        handoff.write_text(json.dumps(payload), encoding="utf-8")
+    result = subprocess.run(
+        [engine, "--headless", "--quit-after", "200", "--fixed-fps", "24",
+         "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--script",
+         "res://tests/studio_arrival_playback.gd", "--", str(handoff),
+         "--review-arrival", *([option] if option else [])],
+        capture_output=True, text=True, timeout=90,
+    )
+    log = result.stdout + result.stderr
+    expected = "ARRIVAL_BYPASS" if option == "--expect-bypass" else "PLAYBACK_RETURN"
+    assert result.returncode == 0 and expected in log, log
+    assert "SCRIPT ERROR" not in log and "SHADER ERROR" not in log, log

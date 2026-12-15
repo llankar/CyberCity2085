@@ -371,9 +371,38 @@ def boots():
         sphere("Buckle"+side,(sign*2.35,-6.62,.59),(.16,.085,.044),steel,"Shin"+side)
 
 
+def glove_pose(obj):
+    # A continuous bend through the knuckles, evaluated from the same
+    # rest space on both the skin and its outer glove.
+    if not obj.data.shape_keys:
+        obj.shape_key_add(name="Basis")
+    curl = obj.shape_key_add(name="Curl")
+    wrist = Vector((-4.12,2.60,1.56))
+    axis = Vector((-.45,-.58,.68)).normalized()
+    inward = Vector((.66665,-.72417,-.17651)).normalized()
+    across = axis.cross(inward)
+    for vertex, key in zip(obj.data.vertices,curl.data):
+        x,z,y = vertex.co*10
+        if x > -3.55 or -z < 1.31:
+            continue
+        p = Vector((x,y-8.1676,-z))-wrist
+        h, d, w = p.dot(axis), p.dot(inward), p.dot(across)
+        thumb = smooth(.49,.69,w)*smooth(1.69,1.26,h)
+        angle = max(0,h-.84)*2.72
+        radius = .354-(d-.12*max(0,h-1))
+        bend = axis*(.84+radius*math.sin(angle))+inward*(.354-radius*math.cos(angle))
+        curled = bend+across*(w-.12*max(0,h-1))
+        q = p.lerp(curled,smooth(.83,1.15,h)*(1-thumb))
+        q += thumb*smooth(.42,1.2,h)*(inward*.17-across*.33)
+        key.co = position(*(q+wrist))
+
+
 def export_actor(locks):
     boots()
-    shell("Gloves", lambda x,y,z: abs(x)>3.38 and z>1.09 and y<3.6, leather, .004)
+    glove = shell("Gloves", lambda x,y,z: abs(x)>3.38 and z>1.09 and y<3.6, leather, .004)
+    if actor == "Rook":
+        glove_pose(body)
+        glove_pose(glove)
     # Keep swept locks together for skinning and draw submission.
     bpy.ops.object.select_all(action="DESELECT")
     for mat in locks:

@@ -1522,6 +1522,13 @@ func _start_combat(source: String) -> void:
 	print("TACTICAL COMBAT UI READY")
 	print("grid / timeline / action bar / unit panel / log")
 	queue_redraw()
+	var args := OS.get_cmdline_user_args()
+	var review := "--review-arrival" in args
+	var interactive := "--handoff" in args or handoff.has("session")
+	if review or (interactive and DisplayServer.get_name() != "headless"):
+		var arrival := preload("res://scripts/studio_arrival.gd").new()
+		if not arrival.begin(self):
+			arrival.free()
 
 func _execute_action(action_name: String) -> void:
 	if not battle_started or turn_side != "player": return

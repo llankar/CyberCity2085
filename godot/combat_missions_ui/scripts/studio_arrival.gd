@@ -7,10 +7,12 @@ var mission
 var actor: Node3D
 var driver: Node
 var player: AnimationPlayer
-var camera := Camera3D.new()
-var view := SubViewport.new()
-var fade := ColorRect.new()
+var camera: Camera3D
+var view: SubViewport
+var fade: ColorRect
 var old_mode: int
+var old_update: SubViewport.UpdateMode
+var session_clock := 0.0
 var original: Transform3D
 var hidden: Array[Node3D] = []
 var start: Vector3
@@ -24,10 +26,12 @@ var previous_time := 0.0
 
 func begin(scene: Node) -> bool:
 	mission = scene
+	if scene.handoff.has("resume_snapshot") or scene.handoff.get("accessibility",{}).get("reduced_motion",false):
+		return false
 	field = scene._battlefield
 	if not scene.visual_mode or not field.has_environment_model():
 		return false
-	field.sync_environment_actors(scene._unit_tokens,"p0")
+	field.sync_environment_actors(scene._unit_tokens,"p%d"%scene.active_player_index)
 	var cell: Vector2i
 	for i in scene.player_units.size():
 		var entry: Dictionary = field._actor_models.get("p%d"%i,{})
@@ -60,12 +64,20 @@ func begin(scene: Node) -> bool:
 	start = actor.position-forward*distance
 	previous_clip = player.assigned_animation
 	previous_time = player.current_animation_position
+	if previous_clip.is_empty() or not player.has_animation("Walk"):
+		return false
+	name = "StudioArrival"
+	camera = Camera3D.new()
+	view = SubViewport.new()
+	fade = ColorRect.new()
 	old_mode = scene.process_mode
 	scene.process_mode = Node.PROCESS_MODE_DISABLED
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 110
 	scene.add_child(self)
 	var stage: SubViewport = field._environment_view
+	old_update = stage.render_target_update_mode
+	stage.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	for entry: Dictionary in field._actor_models.values():
 		if entry.model != actor:
 			conceal(entry.model)
@@ -85,6 +97,14 @@ func begin(scene: Node) -> bool:
 	panel.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	add_child(panel)
 	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var skip := Label.new()
+	skip.text = "ESC   SKIP"
+	skip.add_theme_color_override("font_color",Color("#bccacb"))
+	skip.add_theme_constant_override("outline_size",5)
+	skip.add_theme_font_size_override("font_size",15)
+	add_child(skip)
+	skip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	skip.position -= Vector2(32,26)
 	add_child(fade)
 	fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var fill := OmniLight3D.new()
@@ -135,6 +155,13 @@ func _input(event: InputEvent) -> void:
 		finish()
 
 func _process(delta: float) -> void:
+	session_clock += delta
+	if session_clock >= .2:
+		session_clock = 0.0
+		if mission._session_superseded():
+			finish()
+			return
+	mission._poll_audio_release(delta)
 	elapsed += delta
 	if elapsed >= DURATION:
 		finish()
@@ -145,11 +172,15 @@ func finish() -> void:
 	if finished:
 		return
 	finished = true
+	set_process(false)
+	set_process_input(false)
 	actor.transform = original
 	player.play(previous_clip)
 	player.seek(previous_time,true)
 	driver.set_arrival(false)
 	for item in hidden:
 		item.show()
+	field._environment_view.render_target_update_mode = old_update
 	mission.process_mode = old_mode
+	print("ARRIVAL_FINISHED ",elapsed)
 	queue_free()

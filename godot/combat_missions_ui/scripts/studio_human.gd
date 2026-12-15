@@ -20,7 +20,7 @@ func setup_human(filename: String, lip_center := Vector2(.5,.706), span := .295,
 static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial, lip_center: Vector2, span: float) -> MeshInstance3D:
 	var portrait_mesh: MeshInstance3D
 	for model: MeshInstance3D in actor.find_children("*", "MeshInstance3D", true, false):
-		if model.get_blend_shape_count() > 0:
+		if model.get_blend_shape_count() > 0 and model.find_blend_shape_by_name("Blink") >= 0:
 			portrait_mesh = model
 			skin_material.shader = preload("res://shaders/studio_skin.gdshader")
 			skin_material.set_shader_parameter("portrait", model.mesh.surface_get_material(0).albedo_texture)
