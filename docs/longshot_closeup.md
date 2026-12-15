@@ -1,5 +1,42 @@
 # Longshot close-up
 
+## Studio character (CINE-02, work in progress)
+
+Run from the repository root with Godot 4.6.3. The GLB is self-contained.
+Append `-- --clay` to inspect the geometry without materials.
+
+```powershell
+& 'E:/Godot/Godot_v4.6.3/Godot_v4.6.3-stable_win64_console.exe' --path godot/combat_missions_ui --resolution 1280x720 --fixed-fps 24 --quit-after 168 res://scenes/longshot_studio.tscn
+python -m pytest -q tests/test_longshot_closeup.py tests/test_longshot_studio.py
+```
+
+The studio shot keeps the tactical actor independent. A continuous MakeHuman
+body blends chest, neck and head weights. The embedded longshot_face.png
+comes from the Arcade portrait agent_male_49. Godot uses the second UV set
+to fade the portrait at the temples and shade the area beneath the collar.
+The garment meshes follow the same skeleton. Eye joints control gaze.
+Blink, Concern and Speak are relative shape keys. Speech uses silent beats.
+The framing and clothing are designed for this bust shot only.
+
+### Rebuild with Blender 4.5.9
+
+Place [MakeHuman base.obj](https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/3dobjs/base.obj)
+(CC0 per file header, SHA256 8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c)
+in the studio folder. Preserve any manual edits separately before rebuilding.
+The command overwrites Longshot.blend there and the GLB in the project.
+
+```powershell
+$studio = 'E:/CyberCity2085-3d-runtime/longshot-studio'
+& "$studio/blender-4.5.9-windows-x64/blender.exe" -b --factory-startup --python-exit-code 1 --python experiments/2d_to_3d/longshot_studio.py -- $studio
+```
+
+Review frames 0, 31, 78, 118 and 167 in studio-review.png alongside
+studio-comparison.mp4. The neck stays connected in those poses. Next refine
+the stiff hairline, shoulder fit, temple shading and lip articulation before
+artistic approval. No voice recording or campaign integration in this study.
+
+## Earlier tactical prototype
+
 This seven-second Godot study uses Longshot's tactical rig and texture atlas. The
 scene smooths normals across split vertices while retaining steep creases, gives
 the shared atlas a less metallic material, and combines a camera push with

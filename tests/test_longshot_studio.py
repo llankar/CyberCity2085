@@ -1,0 +1,52 @@
+"""Regression checks for the standalone cinematic character."""
+import json
+import struct
+import subprocess
+
+import pytest
+
+from game.combat.godot_bridge import GODOT_COMBAT_PROJECT_DIR, find_godot_executable
+
+
+def test_studio_body_has_blended_neck_and_facial_controls():
+    raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics/longshot_studio.glb").read_bytes()
+    length, kind = struct.unpack_from("<I4s", raw, 12)
+    assert kind == b"JSON"
+    doc = json.loads(raw[20:20 + length])
+    nodes = {node["name"]: node for node in doc["nodes"]}
+    body = nodes["LongshotBody"]
+    joints = [doc["nodes"][j]["name"] for j in doc["skins"][body["skin"]]["joints"]]
+    for part in ("Neck knit", "Yoke", "Jacket"):
+        assert nodes[part]["skin"] == body["skin"]
+    mesh = doc["meshes"][body["mesh"]]
+    assert set(mesh["extras"]["targetNames"]) == {"Blink", "Concern", "Speak"}
+    prim, = mesh["primitives"]
+    assert len(prim["targets"]) == 3
+    assert {"TEXCOORD_0", "TEXCOORD_1"} <= prim["attributes"].keys()
+
+    def vectors(name):
+        accessor = doc["accessors"][prim["attributes"][name]]
+        view = doc["bufferViews"][accessor["bufferView"]]
+        start = 28 + length + view.get("byteOffset", 0) + accessor.get("byteOffset", 0)
+        fmt = struct.Struct("<4" + {5121: "B", 5123: "H", 5126: "f"}[accessor["componentType"]])
+        for i in range(accessor["count"]):
+            yield fmt.unpack_from(raw, start + i * view.get("byteStride", fmt.size))
+
+    blends = [set(joints[j] for j, w in zip(ids, weights) if w > 0.01)
+              for ids, weights in zip(vectors("JOINTS_0"), vectors("WEIGHTS_0"))]
+    for adjacent in ("Head", "Chest"):
+        assert any({"Neck", adjacent} <= bones for bones in blends)
+
+
+def test_studio_runs_full_shot():
+    engine = find_godot_executable()
+    if not engine:
+        pytest.skip("Godot is required")
+    result = subprocess.run(
+        [engine, "--headless", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
+         "--fixed-fps", "24", "--quit-after", "168", "res://scenes/longshot_studio.tscn"],
+        capture_output=True, text=True, timeout=30,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "STUDIO_READY LongshotBody 15" in log, log
+    assert "SCRIPT ERROR" not in log and "SHADER ERROR" not in log, log

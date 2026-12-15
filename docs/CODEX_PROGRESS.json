@@ -12,6 +12,36 @@
   },
   "tasks": [
     {
+      "id": "CINE-LONGSHOT-STUDIO",
+      "status": "IN_PROGRESS",
+      "title": "Longshot standalone cinematic rig and silent shot",
+      "files": [
+        "experiments/2d_to_3d/longshot_studio.py",
+        "tests/test_longshot_studio.py",
+        "docs/longshot_closeup.md",
+        "docs/backlog.md",
+        "godot/combat_missions_ui/cinematics/longshot_studio.glb",
+        "godot/combat_missions_ui/scenes/longshot_studio.tscn",
+        "godot/combat_missions_ui/scripts/longshot_studio.gd",
+        "godot/combat_missions_ui/shaders/studio_eye.gdshader",
+        "godot/combat_missions_ui/shaders/studio_fabric.gdshader",
+        "godot/combat_missions_ui/shaders/studio_skin.gdshader"
+      ],
+      "tests": [
+        "python -m pytest -q tests/test_longshot_closeup.py tests/test_longshot_studio.py - 5 passed",
+        "ffprobe 168 decoded frames per MP4, 7s. Reviewed frames 0,31,78,118,167."
+      ],
+      "evidence": [
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-studio.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/studio-clay.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/studio-comparison.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/studio-review.png"
+      ],
+      "remaining": [
+        "Refine hairline, temple shading, shoulder fit and mouth shapes. Artistic review pending."
+      ]
+    },
+    {
       "id": "CINE-LONGSHOT-CLOSEUP",
       "status": "IN_PROGRESS",
       "title": "Longshot Godot close-up aligned to the Arcade-based facial texture",
