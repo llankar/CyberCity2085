@@ -10,7 +10,7 @@
     "historical_actions_are_archived": true,
     "next_action": "No remaining work in the active Windows release scope."
   },
-  "cinematic_goal_git": {"status": "IN_PROGRESS", "rule": "After each checkpoint push every complete chronological group of five existing commits to origin/main. Keep partial groups local. Never pad a batch.", "verified_batch_heads": ["75a5fe1a0", "dabc50d72", "f718c2853", "94f6c1ae8", "718afb682", "54446199d", "820a602ef"]},
+  "cinematic_goal_git": {"status": "IN_PROGRESS", "rule": "After each checkpoint push every complete chronological group of five existing commits to origin/main. Keep partial groups local. Never pad a batch.", "verified_batch_heads": ["75a5fe1a0", "dabc50d72", "f718c2853", "94f6c1ae8", "718afb682", "54446199d", "820a602ef", "3e9082a79"]},
   "tasks": [
     {
       "id": "CINE-MATERIALS",
@@ -166,7 +166,8 @@
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (76 passed, 13 subtests passed, zero failures or skips). GPU 3 maps x 3 times. Recorded full return on Neon Market Alley.",
         "python -m pytest -q tests/test_studio_native_cast.py -x (13 passed, zero failures or skips).",
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (89 passed, 13 subtests, one stale four-target assertion failed). Updated exact set and count, pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py -k 'arrival_hand or blended_neck' passed 5, deselected 39.",
-        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (95 passed, 13 subtests, no failures or skips). python -m tools.verify_studio_arrivals E:/CyberCity2085-3d-runtime/previews/arrival-matrix-02 --workers 3 (122 passed)."
+        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (95 passed, 13 subtests, no failures or skips). python -m tools.verify_studio_arrivals E:/CyberCity2085-3d-runtime/previews/arrival-matrix-02 --workers 3 (122 passed).",
+        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (100 passed, 13 subtests, no failures or skips before camera edit). python -m pytest -q tests/test_studio_native_cast.py -k apartment (1 passed, 19 deselected after edit)."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -176,14 +177,16 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-neon-market.mp4 (1920x1080 101 frames), neon-review.png, edge-*.png. Small residual background slivers.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-landing-v2.mp4 and .png, Neon Market Alley 101 frames 1080p, CAST_PRESENT 5 and PLAYBACK_RETURN 101",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/solo-arrivals.png and review-solo-* on Neon Market Alley",
-        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-02/results.csv and 122 logs, docs/cinematic_arrival_checks.csv. reframe-solo-wraith-7.png."
+        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-02/results.csv and 122 logs, docs/cinematic_arrival_checks.csv. reframe-solo-wraith-7.png.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/five-locations.png and apartment-comparison.png. Remote eighth push verified at 3e9082a79."
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
         "Check the last walking pose, remaining 119 framings, other deployments and latest assets across the matrix. Next clothing pass on Longshot against agent_male_49.png.",
         "Rerun all handoffs with final foot pose test. Review other maps and support groups without Rook.",
         "Check per-map lead variation, edge of scenery in wide Wraith shot, common cinematic accessory versus individual equipment.",
-        "GPU review of maps, other squad formations and packaged campaign runs remain open."
+        "GPU review of maps, other squad formations and packaged campaign runs remain open.",
+        "Review remaining locations, upper horizon on Holo Square, stretched foreground on Riot Square and shutdown warning. Rerun matrix after framing revisions."
       ]
     },
     {

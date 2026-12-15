@@ -183,8 +183,17 @@ func frame_shot(time: float) -> void:
 	var lateral := Vector3.UP.cross(forward)*side
 	var size := 1.18 if actor.get_meta("studio_identity") == "wraith-7" else 1.0
 	var focus := actor.position+Vector3.UP*lerpf(1.02,1.33,push)*size
-	camera.position = focus+(forward*lerpf(1.98,1.06,push)+lateral*lerpf(1.68,1.22,push)+Vector3.UP*lerpf(1.35,.58,push))*lerpf(1.0,size,push)
-	camera.fov = lerpf(36,38,push)
+	# When walking along the outside row the bottom corner of a wide
+	# three-quarter shot can overshoot the ground. Turn towards the set.
+	var half_span: float = .5*(field.GRID_COLS if absf(lateral.x) > .5 else field.GRID_ROWS)
+	var clearance := half_span - absf(lateral.dot(actor.position))
+	var edge := 1.0-smoothstep(.55,1.65,clearance)
+	var offset := forward*lerpf(1.98,1.06,push)+lateral*lerpf(1.68,1.22,push)
+	offset = offset.lerp((forward*.31+lateral*.95)*offset.length(),edge)
+	focus.y += edge*lerpf(.14,.04,push)
+	var height := lerpf(1.35,.58,push)+lerpf(.06,.12,push)*edge
+	camera.position = focus+(offset+Vector3.UP*height)*lerpf(1.0,size,push)
+	camera.fov = lerpf(36,38,push)-edge*lerpf(6,3,push)
 	camera.look_at(focus)
 
 func pose(time: float) -> void:

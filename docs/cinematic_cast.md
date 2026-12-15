@@ -10,7 +10,7 @@ rendered comparison before signing off each agent.
 and publish the oldest five unpublished commits to origin/main in one
 fast-forward push. Repeat for each complete group of five. Keep any
 remainder local until the next group is ready. Verify the remote tip.
-The first seven groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d and 820a602ef.
+The first eight groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef and 3e9082a79.
 
 The five named tactical appearances in game/combat/godot_bridge.py match the
 five characters in the current roster. tests/test_studio_cast.py calls
@@ -378,3 +378,7 @@ The Speak deformation now carries the chin down and slightly back with the lower
 ### Longshot eye contact and fourth reel
 
 Lift the gaze against the head dip and converge both eyes near 1.48 m. The first study hid the catchlights. The second keeps them visible at 1.65 and 5.5 seconds. The regression samples convergence and the angular step in every frame. The 35 s silent cast-five-v4.mp4 compiles Null and Oracle v3, Longshot v4, Wraith-7 v2 and Rook v3. Its comparison sheet uses the corresponding clay clips and actual portrait files. Longshot still has a broad shoulder silhouette, and the human hair silhouettes need breakup. No final art signoff.
+
+### Ground coverage at the outer row
+
+At 3e9082a79 the complete suite passed 100 tests and 13 subtests. The eighth batch was published and its remote tip verified. In three GPU samples per map, Apartment Block showed an empty wedge along the near edge. The revised camera turns further into the stage, lifts its target and tightens the field of view near a parallel boundary. The regression intersects both lower corner rays with the floor throughout the 101-frame Apartment Block arrival. The new GPU samples in apartment-comparison.png remove the wedge at all three times. In five-locations.png the other rows show Holo Square, Riot Square, Billboard Avenue and Data Vault. Holo Square reveals a distant horizon gap. Riot Square shows a stretched foreground surface and one ObjectDB warning on renderer exit. Gamepad setup warnings also appeared during GPU capture. No scene is artistically signed off.

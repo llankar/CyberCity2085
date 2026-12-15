@@ -61,6 +61,14 @@ func run() -> void:
 			quit(1)
 			return
 		max_distance = maxf(max_distance,actor.position.distance_to(start))
+		if "--check-border" in args:
+			var lens: Camera3D = intro.camera
+			for corner in [Vector2(0,1080),Vector2(1920,1080)]:
+				var hit = Plane(Vector3.UP,0).intersects_ray(lens.global_position,lens.project_ray_normal(corner))
+				if hit == null or absf(hit.x) > scene._battlefield.GRID_COLS*.5 or absf(hit.z) > scene._battlefield.GRID_ROWS*.5:
+					push_error("Off-set lower corner "+str(hit)+" at "+str(frame))
+					quit(1)
+					return
 		if intro.elapsed >= 3.35:
 			var left: Vector3
 			var right: Vector3
