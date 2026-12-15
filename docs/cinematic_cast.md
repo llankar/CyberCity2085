@@ -110,3 +110,23 @@ Hip seams and foot contact still need work. Longshot's old gear was baked
 into the hidden mesh. No live replacement until these issues are corrected.
 Wraith-7 needs a separate mechanical rig. No battle, intro, packaged build
 or final artistic acceptance is inferred from this review.
+
+### Ground contact and first arrival pose
+
+All four editable humans now have 17 joints. Independent ankles articulate
+inside the boots. A two-segment leg solve uses the existing distance clock.
+The headless check samples both feet at 33 instants on each walk, including
+the loop boundary. It checks virtual sole and heel points in rig space
+against the ground and a stationary support phase (tolerance 0.002).
+The other 33 clips still receive nine samples each. These checks cover
+429 poses. Actual map contact and transitions remain unverified.
+
+Reproduce the quarter view with the preceding command, adding
+`--sample=0.1 --arrival` and changing the output to `entry-Walk.png`.
+Rook alone switches to the entrance pose. The rigid props now follow a
+studio palm anchor. The legacy skinned duplicate is hidden. The original
+visibility is restored after the shot. Compare `step0-Walk.png` and
+`step0.75-Walk.png` (omit arrival and set the corresponding sample).
+The green coat now continues to the hips. Its lower panel still separates
+slightly and the fingers need work. These are studio captures, with no
+live map or battle changes. Existing MP4 closeups predate the ankles.

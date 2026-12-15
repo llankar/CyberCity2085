@@ -73,5 +73,5 @@ def test_studio_runs_full_shot():
         capture_output=True, text=True, timeout=30,
     )
     log = result.stdout + result.stderr
-    assert result.returncode == 0 and "STUDIO_READY LongshotBody 15" in log, log
+    assert result.returncode == 0 and "STUDIO_READY LongshotBody 17" in log, log
     assert "SCRIPT ERROR" not in log and "SHADER ERROR" not in log, log

@@ -20,9 +20,19 @@ copper = [material("Copper", (.32*f,.069*f,.008*f)) for f in (.35,.62,.86,1.1,1.
 
 # Open jacket with a ribbed tank top following the actor's chest.
 shell("Undersuit",lambda x,y,z: y < 4.17+.41*smooth(.0,1.0,abs(x)) or z<.1 and y<5.4,cloth,.004)
-shell("Jacket",lambda x,y,z: .2<y<5.64 and (abs(x)>1.21 or z<.1),green,.016)
+shell("Jacket",lambda x,y,z: -.09<y<5.64 and (abs(x)>.54+.11*y or z<.1),green,.016)
 shell("Trousers",lambda x,y,z: y<.7,cloth,.009)
 for side in [-1,1]:
+    # A shaped waistband continues into the open front below the chest flap.
+    def lower_panel(t, f):
+        x = .47+.19*t+.84*f
+        z = 1.08+.68*t-.36*f-.24*f*f+.055*math.sin(9*t+2*f)
+        return (side*x, -.04+2.55*t-.12*f, z)
+    skirt = [[lower_panel(t,f) for f in np.linspace(0,1,18)] for t in np.linspace(0,1,26)]
+    panel = grid("Jacket facing",skirt,green)
+    apply(panel,"SOLIDIFY",thickness=.009)
+    tube("Zip extension",[r[0] for r in skirt],.031,ink,None)
+    tube("Hem",skirt[0],.043,lapel,None)
     # Curved seam from the base of the storm collar over the sleeve.
     yoke = []
     for h in np.linspace(0,1,16):

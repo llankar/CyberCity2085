@@ -26,7 +26,8 @@ def test_tactical_studio_rigs():
     log = result.stdout + result.stderr
     assert result.returncode == 0 and "ERROR:" not in log, log
     for agent in ("longshot", "rook", "oracle", "null"):
-        assert f"RETARGET {agent} Idle 15" in log, log
+        assert f"RETARGET {agent} Idle 17" in log, log
+    assert log.count("STANCE_CHECKED 33") == 4 and "ARRIVAL_RESTORED" in log, log
     assert log.count("CHECKED_CLIPS 9") == 3 and "CHECKED_CLIPS 10" in log, log
 
 
@@ -87,7 +88,7 @@ def test_human_shot(mode, agent):
         capture_output=True, text=True, timeout=30,
     )
     log = result.stdout + result.stderr
-    assert result.returncode == 0 and f"STUDIO_READY {agent}Body 15" in log, log
+    assert result.returncode == 0 and f"STUDIO_READY {agent}Body 17" in log, log
     assert "SCRIPT ERROR" not in log and "SHADER ERROR" not in log, log
     assert "Missing surface data" not in log, log
 

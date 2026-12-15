@@ -114,6 +114,7 @@ for sign, side in ((-1,"R"),(1,"L")):
     bone("Forearm"+side, (sign*3.13,3.49,.13), (sign*4.31,2.45,1.76), "Arm"+side)
     bone("Thigh"+side, (sign*.84,.64,0), (sign*1.58,-3.69,.32), "Pelvis")
     bone("Shin"+side, (sign*1.58,-3.69,.32), (sign*2.19,-7.45,0), "Thigh"+side)
+    bone("Foot"+side, (sign*2.19,-7.45,0), (sign*2.19,-7.88,1.53), "Shin"+side)
 bpy.ops.object.mode_set(mode="OBJECT")
 
 
@@ -122,7 +123,9 @@ def weights(x, y, z):
     if y < 0:
         knee = smooth(-3.3, -4.1, y)
         thigh = smooth(0, -1.0, y)
-        return {"Pelvis": 1-thigh, "Thigh"+side: thigh-knee, "Shin"+side: knee}
+        ankle = smooth(-6.83, -7.52, y)
+        return {"Pelvis": 1-thigh, "Thigh"+side: thigh-knee,
+                "Shin"+side: knee-ankle, "Foot"+side: ankle}
     if abs(x) > 1.6:
         arm = smooth(1.60, 2.48, abs(x))
         elbow = smooth(2.94, 3.43, abs(x))
@@ -304,7 +307,7 @@ def boots():
                     ring.append((sign*x + width*math.copysign(abs(u)**.62,u), y,
                                  z + depth*math.copysign(abs(v)**.62,v)))
                 rows.append(ring)
-            grid(name+side, rows, mat, "Shin"+side, True)
+            grid(name+side, rows, mat, None, True)
 
         loft("Sole", [(-8.16,2.23,.7,.001,.001),(-8.16,2.23,.7,.57,1.34),
                       (-8.12,2.23,.7,.61,1.38),(-8.00,2.23,.7,.61,1.38),

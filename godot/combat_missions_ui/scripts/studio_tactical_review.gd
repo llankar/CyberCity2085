@@ -9,11 +9,14 @@ func review() -> void:
 	var field := Field.new()
 	var shot := ""
 	var clip := "Idle"
+	var sample := .35
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--catalogue="):
 			field._actor_root = arg.trim_prefix("--catalogue=").path_join("actors_3d")
 		if arg.begins_with("--capture="):
 			shot = arg.trim_prefix("--capture=")
+		if arg.begins_with("--sample="):
+			sample = clampf(arg.trim_prefix("--sample=").to_float(),0,1)
 		if arg.begins_with("--clip="):
 			clip = arg.trim_prefix("--clip=")
 	var stage := SubViewport.new()
@@ -49,6 +52,8 @@ func review() -> void:
 			return
 		if "--quarter" in OS.get_cmdline_user_args():
 			actor.rotation.y = .93
+		if "--arrival" in OS.get_cmdline_user_args():
+			driver.set_arrival(true)
 		actor.position.x = (count-1.5)*1.12
 		var player: AnimationPlayer = actor.get_meta("animation_player")
 		if shot.is_empty() and not check_clips(player,driver):
@@ -57,7 +62,7 @@ func review() -> void:
 			return
 		player.play(clip)
 		player.pause()
-		player.seek(.35*player.current_animation_length,true)
+		player.seek(sample*player.current_animation_length,true)
 		driver.sync_pose()
 		print("RETARGET ",identity," ",clip," ",driver.target.get_bone_count())
 		count += 1
@@ -83,8 +88,9 @@ func check_clips(player: AnimationPlayer, driver: Node) -> bool:
 		player.play(clip)
 		player.pause()
 		var start := Vector3.ZERO
-		for i in 9:
-			player.seek(player.get_animation(clip).length*i/8.0,true)
+		var samples := 32 if clip == "Walk" else 8
+		for i in samples+1:
+			player.seek(player.get_animation(clip).length*i/samples,true)
 			driver.sync_pose()
 			for bone in rig.get_bone_count():
 				var pose := rig.get_bone_global_pose(bone)
@@ -93,11 +99,36 @@ func check_clips(player: AnimationPlayer, driver: Node) -> bool:
 				if bone != rig.find_bone("Pelvis") and not rig.get_bone_pose_position(bone).is_equal_approx(rig.get_bone_rest(bone).origin):
 					return false
 			if clip == "Walk":
+				var phase := float(i)/samples
+				for side in ["L","R"]:
+					var joint := rig.find_bone("Foot"+side)
+					var foot := rig.get_bone_global_pose(joint)*rig.get_bone_global_rest(joint).affine_inverse()
+					var toe := foot*Vector3(0,.00076,.2)
+					var heel := foot*Vector3(0,.00076,-.063)
+					var t := fposmod(phase+(.5 if side == "R" else 0.0),1.0)
+					var drift := (toe.z-.2)*Adapter.BODY_SCALE+(t-.25)
+					if minf(heel.y,toe.y) < -.001 or (t <= .5 and maxf(absf(drift),maxf(absf(toe.y),absf(heel.y))) > .002):
+						print("CONTACT_ERROR ",side," ",phase," ",drift," ",toe.y," ",heel.y)
+						return false
 				var knee := rig.get_bone_global_pose(rig.find_bone("ShinL")).origin
 				if i == 0:
 					start = knee
-				elif i == 4 and start.distance_to(knee) < .05:
+				elif i == samples/2 and start.distance_to(knee) < .05:
 					return false
 		count += 1
+	if driver.rigify:
+		var props: Array = driver.get_parent().get_meta("drawn_equipment")
+		if props.is_empty():
+			return false
+		driver.set_arrival(true)
+		for prop: Node3D in props:
+			if prop.get_parent() != driver.hand_props or not prop.visible:
+				return false
+		driver.set_arrival(false)
+		for prop: Node3D in props:
+			if prop.visible:
+				return false
+		print("ARRIVAL_RESTORED")
+	print("STANCE_CHECKED 33")
 	print("CHECKED_CLIPS ",count)
 	return true

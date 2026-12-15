@@ -9,10 +9,14 @@ const PROFILES := {
 	"null": ["agent_diverse_24_hooded_psion", Vector2(.514,.78), .385],
 }
 var player: AnimationPlayer
+const BODY_SCALE := 1.09
 var source: Skeleton3D
 var target: Skeleton3D
 var joints := {}
 var rigify := false
+var hand_props: Node3D
+var arrival := false
+var previous_visibility := {}
 
 func bind(actor: Node3D, identity: String) -> bool:
 	if not PROFILES.has(identity):
@@ -52,14 +56,24 @@ func bind(actor: Node3D, identity: String) -> bool:
 		return false
 	target = skeletons[0]
 	for label: String in labels:
-		if not label.begins_with("Hand") and not label.begins_with("Foot") and target.find_bone(label) < 0:
+		if not label.begins_with("Hand") and target.find_bone(label) < 0:
 			model.free()
 			return false
 	for mesh: MeshInstance3D in actor.find_children("*","MeshInstance3D",true,false):
-		if mesh.name in ["geometry_0","Character","ActualCopperQuiff148"]:
+		if mesh.name in ["geometry_0","Character","ActualCopperQuiff148"] or mesh.name.begins_with("EquippedPistol_"):
 			mesh.hide()
-	model.scale = Vector3.ONE * 1.09
+	model.scale = Vector3.ONE * BODY_SCALE
+	actor.set_meta("walk_facing_offset",0.0)
 	source.add_child(model)
+	if rigify:
+		# Keep the original action visibility switches on the rigid props.
+		hand_props = Node3D.new()
+		hand_props.name = "StudioHandProps"
+		source.add_child(hand_props)
+		for group in ["drawn_equipment","carbine_equipment","knife_equipment","melee_equipment"]:
+			for prop: Node3D in actor.get_meta(group,[]):
+				if prop.get_parent() is BoneAttachment3D:
+					prop.reparent(hand_props,false)
 	process_priority = 10
 	actor.add_child(self)
 	sync_pose()
@@ -85,36 +99,52 @@ func aim(label: String, rest: Vector3, direction: Vector3, motion: Basis) -> voi
 		goal = axis
 	rotate_joint(label,Basis(Quaternion(axis,goal))*motion)
 
-# The scanned coat walks along X and the other scans use different arm
-# corrections. Rebuild the stride along studio +Z on the same animation clock.
+# The battlefield seeks Walk by distance. During stance subtract exactly
+# that distance so the planted boot stays still in world space.
 func stride(side: String, sign_x: float, phase: float) -> void:
+	var t := fposmod(phase/TAU + (0.0 if side == "L" else .5),1.0)
+	var cycle := float(get_parent().get_meta("walk_cycle_distance",1.0))
+	var z := (.25-t+smoothstep(.5,1.0,t))*cycle/BODY_SCALE
+	var lift := .085*pow(sin(TAU*maxf(0.0,t-.5)),2)
+	var ankle := Vector3(.123*sign_x,.071+lift,z)
+	var hip := target.get_bone_global_pose(target.find_bone("Thigh"+side)).origin
+	var thigh := target.get_bone_global_rest(target.find_bone("Thigh"+side)).origin
+	var shin := target.get_bone_global_rest(target.find_bone("Shin"+side)).origin
+	var foot := target.get_bone_global_rest(target.find_bone("Foot"+side)).origin
+	var axis := ankle-hip
+	var a := shin.distance_to(thigh)
+	var b := foot.distance_to(shin)
+	var d := axis.length()
+	var along := (a*a-b*b+d*d)/(2.0*d)
+	var pole := Vector3(sign_x*.09,0,1).slide(axis.normalized()).normalized()
+	var knee := axis.normalized()*along + pole*sqrt(maxf(0,a*a-along*along))
+	aim("Thigh"+side,shin-thigh,knee,Basis.IDENTITY)
+	aim("Shin"+side,foot-shin,axis-knee,Basis.IDENTITY)
+	rotate_joint("Foot"+side,Basis.IDENTITY)
+	if rigify:
+		return
 	var swing := sign_x*cos(phase)
-	var lift := maxf(0.0,-sign_x*sin(phase))
-	var knee := .12+.66*lift
-	var hip := .46*swing+knee*.5
-	var pelvis := delta_basis("Pelvis")
 	var chest := delta_basis("Chest")
-	aim("Thigh"+side,Vector3(.074*sign_x,-.433,.032),Vector3(.028*sign_x,-cos(hip),sin(hip)),pelvis)
-	aim("Shin"+side,Vector3(.061*sign_x,-.377,-.032),Vector3(.04*sign_x,-cos(hip-knee),sin(hip-knee)),pelvis)
 	aim("Arm"+side,Vector3(.123*sign_x,-.176,.003),chest*Vector3(.27*sign_x,-1,-.38*swing-.16),chest)
 	aim("Forearm"+side,Vector3(.118*sign_x,-.104,.163),chest*Vector3(-.11*sign_x,-.82,.4-.48*swing),chest)
 
 func sync_pose() -> void:
 	var pelvis := target.find_bone("Pelvis")
 	var offset := point("Pelvis")-source.get_bone_global_rest(joints.Pelvis).origin
-	var walking := not rigify and player.assigned_animation == "Walk"
+	var walking := player.assigned_animation == "Walk"
 	var phase := 0.0
 	if walking:
 		phase = TAU*player.current_animation_position/player.get_animation("Walk").length
-		offset = Vector3(.026*sin(phase),.035+.034*cos(2*phase),0)
-	target.set_bone_pose_position(pelvis,target.get_bone_rest(pelvis).origin+offset/1.09)
+		offset = Vector3(.022*sin(phase),-.037-.022*cos(2*phase),0)
+	target.set_bone_pose_position(pelvis,target.get_bone_rest(pelvis).origin+offset/BODY_SCALE)
 	for label: String in ["Pelvis","Spine","Chest","Neck","Head"]:
 		rotate_joint(label,delta_basis(label))
 	for side: String in ["L","R"]:
 		var sign_x := 1.0 if side == "L" else -1.0
 		if walking:
 			stride(side,sign_x,phase)
-			continue
+			if not rigify:
+				continue
 		var upper := point("Forearm"+side)-point("Arm"+side)
 		var lower := point("Hand"+side)-point("Forearm"+side)
 		# Scanned agents have a crossed-arm bind correction inside their clips.
@@ -123,12 +153,47 @@ func sync_pose() -> void:
 			var folded := smoothstep(.08,.22,-sign_x*(chest.inverse()*upper).x)
 			upper = upper.lerp(chest*Vector3(.06*sign_x,-.23,.06),folded)
 			lower = lower.lerp(chest*Vector3(-.14*sign_x,.035,.23),folded)
+		if arrival and rigify and side == "R":
+			var chest := delta_basis("Chest")
+			upper = chest*Vector3(.06*sign_x,-.23,.04)
+			lower = chest*Vector3(-.055*sign_x,.055,.24)
 		var torso := delta_basis("Chest")
 		var base := delta_basis("Pelvis")
 		aim("Arm"+side,Vector3(.123*sign_x,-.176,.003),upper,torso)
 		aim("Forearm"+side,Vector3(.118*sign_x,-.104,.163),lower,torso)
+		if arrival and rigify and side == "R":
+			var arm := target.find_bone("ForearmR")
+			var frame := target.get_bone_global_pose(arm).basis * target.get_bone_global_rest(arm).basis.inverse()
+			rotate_joint("ForearmR",Basis(lower.normalized(),1.42)*frame)
+		if walking:
+			continue
 		aim("Thigh"+side,Vector3(.074*sign_x,-.433,.032),point("Shin"+side)-point("Thigh"+side),base)
 		aim("Shin"+side,Vector3(.061*sign_x,-.377,-.032),point("Foot"+side)-point("Shin"+side),base)
+		rotate_joint("Foot"+side,delta_basis("Foot"+side))
+
+	if hand_props:
+		var arm := target.find_bone("ForearmR")
+		var deformation := target.get_bone_global_pose(arm)*target.get_bone_global_rest(arm).affine_inverse()
+		var palm := deformation * Vector3(-.434,1.052,.204)
+		var frame := source.get_bone_global_pose(joints.HandR).basis
+		if arrival:
+			frame = Basis(Vector3.UP,PI)*Basis(Vector3.RIGHT,-.45)
+			palm += Vector3(.038,.054,.041)
+		hand_props.transform = Transform3D(frame,palm*BODY_SCALE)
+
+func set_arrival(enabled: bool) -> void:
+	if arrival == enabled or not hand_props:
+		return
+	arrival = enabled
+	for prop: Node3D in get_parent().get_meta("drawn_equipment",[]):
+		if enabled:
+			previous_visibility[prop] = prop.visible
+			prop.show()
+		else:
+			prop.visible = previous_visibility[prop]
+	if not enabled:
+		previous_visibility.clear()
+	sync_pose()
 
 func _process(_delta: float) -> void:
 	sync_pose()

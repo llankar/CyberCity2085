@@ -66,19 +66,23 @@
         "godot/combat_missions_ui/cinematics/rook_studio.glb",
         "godot/combat_missions_ui/cinematics/null_studio.glb",
         "godot/combat_missions_ui/cinematics/oracle_studio.glb",
-        "godot/combat_missions_ui/cinematics/longshot_studio.glb"
+        "godot/combat_missions_ui/cinematics/longshot_studio.glb",
+        "experiments/2d_to_3d/rook_studio.py",
+        "tests/test_longshot_studio.py"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
-        "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py (29 passed, 0 failed, 0 skipped)."
+        "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py (29 passed, 0 failed, 0 skipped).",
+        "17-joint revision: same targeted pytest invocation, 29 passed, 0 failed, 0 skipped. Native Walk 33 samples per human, 9 per other clip, 429 total. Rook prop visibility restored."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
-        "4 human rigs in isolated Godot scene. 37 clips x 9 samples. E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{rig-Idle,rig-Walk,quarter-Walk}.png"
+        "4 human rigs in isolated Godot scene. 37 clips x 9 samples. E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{rig-Idle,rig-Walk,quarter-Walk}.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/entry-Walk.png and step{0,0.75}-Walk.png. Numerical stance check in the rig frame only."
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
-        "Rook jacket and floating prop, hip seams, contact and gait, Wraith-7. Live deployment 0/5."
+        "Rook fingers and lower seam, non-walk poses, scanned equipment, Wraith-7, native integration 0/5. No map introductions verified."
       ]
     },
     {
