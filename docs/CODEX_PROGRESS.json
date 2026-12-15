@@ -12,6 +12,24 @@
   },
   "tasks": [
     {
+      "id": "COMBAT-VSCODE-3D-CATALOGUE",
+      "status": "DONE",
+      "title": "Catalogue 3D du lancement VS Code",
+      "files": [
+        ".vscode/launch.json",
+        "tests/test_godot_combat_bridge.py"
+      ],
+      "tests": [
+        "69 tests et 13 sous-tests réussis, 11 ignorés dans les suites du pont Godot et de la reprise tactique."
+      ],
+      "evidence": [
+        "Ancienne configuration reproduite : aucun GLB résolu. Reprise isolée de Clan Archives (jour 102) sous Godot headless : Combat renderer: native 3D pour City Industrial Security Checkpoint."
+      ],
+      "remaining": [
+        "Rendu en fenêtre et suite complète non vérifiés dans ce lot ciblé."
+      ]
+    },
+    {
       "id": "WINDOWS-CANDIDATE-1E008E1E",
       "status": "DONE",
       "tests": [

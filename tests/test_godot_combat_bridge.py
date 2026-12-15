@@ -175,6 +175,12 @@ def test_source_launch_resolves_the_development_catalogue(tmp_path, monkeypatch)
         assert _map_payload(_mission())["model_3d"] == model.as_posix()
         monkeypatch.delenv("CYBERCITY_DEV_3D_CATALOGUE")
         monkeypatch.setattr("game.combat.godot_bridge._DEFAULT_DEV_3D_CATALOGUE", str(tmp_path))
+        launch_path = Path(__file__).resolve().parents[1] / ".vscode/launch.json"
+        launch = json.loads(launch_path.read_text(encoding="utf-8"))
+        dev_launch = next(config for config in launch["configurations"]
+                          if config["name"] == "RunCyberCity2085")
+        for name, value in dev_launch.get("env", {}).items():
+            monkeypatch.setenv(name, value)
         assert _map_payload(_mission())["model_3d"] == model.as_posix()
         monkeypatch.setenv("CYBERCITY_DEV_3D_CATALOGUE", "")
         assert "model_3d" not in _map_payload(_mission())

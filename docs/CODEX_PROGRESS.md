@@ -2,6 +2,8 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
+- COMBAT-VSCODE-3D-CATALOGUE - DONE. VS Code utilise le catalogue actif du jeu. Reprise isolee de Clan Archives (jour 102) sous Godot headless : chargement natif 3D de City Industrial Security Checkpoint. 69 tests et 13 sous-tests reussis, 11 ignores. Revue en fenetre et suite complete non executees.
+
 - ENEMY-OCCUPIED-ROUTES — DONE. Reprise du correctif Windows mis de côté pendant le lot 3D. Les ennemis contournent les alliés au cours des poursuites et des percées. La recherche avance vers le centre même si la destination est bloquée. Le brouillard de guerre continue de limiter les informations utilisées pour planifier. Sept tests ciblés réussis pour la vision, les trajets et le confinement. Suite : différencier les choix tactiques des factions.
 
 - Reprise du GOAL Windows : les entrées expérimentales de production artistique multicartes, y compris les prochaines actions Convoy Crossing, sont archivées pour le GOAL actif. Les preuves historiques sont conservées. Asset Bay et les infrastructures ont repassé 22 tests ciblés. ENEMY-OCCUPIED-ROUTES DONE : la poursuite et la recherche Godot tiennent compte des alliés vivants sur le trajet, et une unité cachée interrompt physiquement le mouvement sans renseigner la planification. Régression native et vision, 2 tests réussis. ENEMY-TACTICAL-COORDINATION IN_PROGRESS : auditer les chemins spéciaux liés aux objectifs, puis améliorer la coordination des factions.
