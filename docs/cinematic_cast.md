@@ -374,3 +374,7 @@ Use the map key hash to start cycling through deployed slots. Skip hidden, unava
 ### Speaking poses, third pass
 
 The Speak deformation now carries the chin down and slightly back with the lower lip. The upper teeth stay on the skull. The first cavity surface crossed the skin on Null and Rook. The final curvature varies with facial width and the recess uses a vertex colour gradient. Oral surfaces no longer receive fabric lighting. The four body meshes pass the chin movement and upper face checks. Compare dialogue-v2-lips.png and dialogue-v3-lips.png at rest and during two syllables. Each character has paired seven-second 1080p renderings with and without textures. The four updated Blender projects contain their portrait image. Timing remains authored against subtitles, without recorded dialogue.
+
+### Longshot eye contact and fourth reel
+
+Lift the gaze against the head dip and converge both eyes near 1.48 m. The first study hid the catchlights. The second keeps them visible at 1.65 and 5.5 seconds. The regression samples convergence and the angular step in every frame. The 35 s silent cast-five-v4.mp4 compiles Null and Oracle v3, Longshot v4, Wraith-7 v2 and Rook v3. Its comparison sheet uses the corresponding clay clips and actual portrait files. Longshot still has a broad shoulder silhouette, and the human hair silhouettes need breakup. No final art signoff.

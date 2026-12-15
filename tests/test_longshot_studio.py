@@ -131,3 +131,17 @@ def test_studio_runs_full_shot():
     assert result.returncode == 0 and "STUDIO_READY LongshotBody 17" in log, log
     assert "Missing Longshot shoulder art" not in log, log
     assert "SCRIPT ERROR" not in log and "SHADER ERROR" not in log, log
+
+
+def test_longshot_eyes_converge_during_the_whole_dialogue():
+    engine = find_godot_executable()
+    if not engine:
+        pytest.skip("Godot is required")
+    result = subprocess.run(
+        [engine, "--headless", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
+         "--quit-after", "10", "--script", "res://tests/studio_gaze.gd"],
+        capture_output=True, text=True, timeout=30,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "GAZE_CHECKED 168 " in log, log
+    assert "SCRIPT ERROR" not in log and "SHADER ERROR" not in log, log

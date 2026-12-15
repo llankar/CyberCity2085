@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Sept groupes publies et verifies jusqu'a 820a602ef. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-LONGSHOT-STUDIO IN_PROGRESS. Longshot, regard et inclinaison alignes sur le portrait. 6 tests passes. Montage muet de 35 s et planche cast-five-v4. Poursuivre les revues de cartes et de tenues, aucune validation artistique definitive.
+
 - CINE-MATERIALS IN_PROGRESS. 4 humains, menton et bouche revus. 99 tests et 13 sous-tests passes, 8 rendus 1080p. Reste le regard de Longshot et la revue artistique.
 
 - CINE-INTRO IN_PROGRESS. 122/122 cartes, 92 GLB distincts, 5 agents presents, retour apres 101 images. 95 tests et 13 sous-tests passes. Prochaine etape : controles visuels, 0/122 signes.
