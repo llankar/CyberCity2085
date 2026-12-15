@@ -90,12 +90,33 @@ def disc(name, pos, radius, depth, mat, parent=head, axis="front", bevel=.08):
     return mount(bpy.context.object,name,mat,parent,bevel)
 
 
+def conduit(name, points, radius, mat):
+    path = bpy.data.curves.new(name, "CURVE")
+    path.dimensions = "3D"
+    path.resolution_u = 8
+    path.bevel_depth = radius*.01
+    path.bevel_resolution = 2
+    spline = path.splines.new("BEZIER")
+    spline.bezier_points.add(len(points)-1)
+    for knot, pos in zip(spline.bezier_points, points):
+        knot.co = point(*pos)
+        knot.handle_left_type = knot.handle_right_type = "AUTO"
+    obj = bpy.data.objects.new(name, path)
+    bpy.context.collection.objects.link(obj)
+    mount(obj, name, mat, body, 0)
+    bpy.context.view_layer.objects.active = obj
+    obj.select_set(True)
+    bpy.ops.object.convert(target="MESH")
+    obj.select_set(False)
+
+
 def screw(x,y,z,parent=head):
     disc("Rivet",(x,y,z),.32,.15,"Titanium",parent,bevel=.04)
     disc("Socket",(x,y,z+.08),.17,.06,"Carbon",parent,bevel=.02)
 
 
 # Flexible neck and recessed support structure.
+disc("Neck spindle",(0,-11,0),4.6,13,"Carbon",body,"up")
 for i in range(10):
     disc("Neck ring",(0,-16+i,0),6.1-.18*i,.96,
          "Carbon" if i%2 else "Titanium", body, "up",.16)
@@ -126,27 +147,31 @@ for s in (-1,1):
     facet("Temple",[(4.9,12.1),(8.1,10),(9.7,4.8),(8.1,2.1),(7.6,8.0)],
           10.1,.38,"Titanium",.29,6)
     facet("Visor gasket",[(.25,1.8),(7.2,4.3),(8.1,.4),(5,-4),(1,-3)],
-          11.05,.41,"Carbon",0,6)
+          10.35,.41,"Carbon",0,6)
     facet("Eyebrow",[(.38,.83),(6.9,3.85),(7.8,2.6),(1,.07)],
           11.38,.41,"Aubergine")
     facet("Optic",[(.82,-.18),(6.65,2.25),(5.45,.31),(1.85,-1.02)],
           11.42,.41,"Lens",thickness=.4,bevel=.09)
     facet("Cheek",[(7.9,1.85),(8.05,-2.8),(4,-9.6),(3,-5.7)],
           10.72,.4,"Titanium",-.12,4)
-    facet("Malar",[(6.71,.55),(4.05,-5.2),(2.8,-8.8),(.2,-8.4),(.2,-2.6)],
+    facet("Malar",[(6.71,.55),(5.2,-4.8),(2.8,-8.8),(.2,-8.4),(.2,-2.6)],
           11.62,.45,"Violet",-.14,4)
     facet("Jaw rail",[(6.95,-.8),(7.05,-2.5),(3.26,-9.7),(3.61,-6.5)],
           11.67,.43,"Brass",-.12,.6,jaw)
     for i in range(4):
         x,y = 5.85-.62*i,-1.9-1.11*i
         facet("Cheek vent",[(x,y),(x+.51,y-.27),(x+.24,y-.79),(x-.24,y-.48)],
-              11.92,.43,"Carbon",-.12,.4,jaw,.04)
+              12.25,.43,"Carbon",-.12,.4,jaw,.04)
     for x,y in [(2.4,9.7),(6.2,6.6),(4.2,2.95)]:
         screw(x*s,y,11.44-.36*x-.30*y)
     for x,r,d,mat in [(8.6,5.1,2.2,"Aubergine"),(10,4.7,.9,"Titanium"),
                       (10.6,4,.8,"Carbon"),(11,3.2,.6,"Violet"),(11.45,1.7,.45,"Titanium")]:
         disc("Audio",(s*x,2.3,-.4),r,d,mat,head,"side")
     disc("Aerial",(s*6,11.5,-2),.36,5.3,"Carbon",head,"up")
+    for i in range(3):
+        conduit("Collar loom", [(s*(12+i),-18,3),(s*(9+i),-12+i*.45,1),
+                               (s*(6.3+i),-10+i*.52,3),(s*(5.3+i),-13,6),
+                               (s*(4+i),-19,10)], .46, ("Carbon","Brass","Carbon")[i])
     # Collared torso with interlocking armour panels.
     facet("Shoulder",[(6,-23),(11,-13),(19,-9),(25,-11),(32,-20),(31,-38),
                       (4,-39)],10.6,.18,"Carbon",.08,18,body,.8)
@@ -154,8 +179,25 @@ for s in (-1,1):
           11.8,.17,"Titanium",.06,9,body,.46)
     facet("Shoulder stripe",[(21,-11),(23,-11.3),(30,-19),(28,-20)],
           12.1,.17,"Brass",.06,1,body)
+    facet("Yoke",[(17,-11),(22,-9),(30,-12),(33,-17),(29,-21),(23,-15)],
+          12.35,.17,"Aubergine",.06,15,body,.38)
+    facet("Yoke trim",[(18,-11),(22,-9),(30,-12),(29,-13),(22,-10.7)],
+          12.65,.17,"Titanium",.06,1,body,.14)
+    for j in range(4):
+        x = 25+j*1.35
+        y = -12.8-j*.88
+        facet("Yoke louvre",[(x,y),(x+.7,y-.42),(x-.45,y-2.1),(x-1.1,y-1.7)],
+              12.85,.17,"Carbon",.06,1,body,.07)
     facet("Breastplate",[(.2,-17),(9,-15),(19,-18),(16,-32),(7,-40),(.2,-39)],
           14.1,.21,"Aubergine",.03,12,body,.45)
+    facet("Chest tile",[(4.2,-17.4),(9,-16.3),(16,-19),(14,-25),(7,-27)],
+          14.76,.21,"Titanium",.03,1,body,.25)
+    facet("Chest enamel",[(11,-25),(16,-22),(15,-25),(10,-28)],
+          15.1,.21,"Brass",.03,1,body,.13)
+    for i in range(3):
+        x = 1.05+i*.88
+        facet("Collar slot",[(x,-18),(x+.54,-18),(x+.24,-21),(x-.3,-21)],
+              15.4,0,"Brass",0,1,body,.08)
     facet("Mantle",[(4,-25),(11,-13),(18,-10),(14,-20),(7,-29)],
           16.4,.28,"Titanium",.03,4,body,.33)
     facet("Strut",[(6,-15),(8,-11),(13,-13),(8,-22),(4,-22)],
@@ -235,6 +277,15 @@ for s, side in [(-1,"R"),(1,"L")]:
     plate("Toe cap",[(-10,-3),(10,-3),(7,4),(-7,4)],
           lambda x,y:16-.48*y,24,"Titanium",foot,.76)
     arm = segment("Arm",body,s*34,-22,35,7.9,side)
+    # Floating shoulder armour rotates with the upper arm around its axle.
+    plate("Epaulette", [(-6,4),(-2,9),(5,8),(10,3),(9,-7),(4,-11),(-4,-7)],
+          lambda x,y:10-.23*x-.06*y,17,"Aubergine",arm,.74,s)
+    plate("Shoulder guard", [(-5,3),(-1,8),(5,7),(9,2),(8,-5),(3,-8),(-4,-5)],
+          lambda x,y:11-.23*x-.06*y,2,"Brass",arm,.45,s)
+    plate("Shoulder inset", [(-4,3),(-1,7),(3,6),(6,2),(4,1),(1,4)],
+          lambda x,y:11.42-.23*x-.06*y,1,"Titanium",arm,.15,s)
+    for x,y in [(6,-3),(-2,-3)]:
+        screw(x*s,y,11.06-.23*x-.06*y,arm)
     forearm = segment("Forearm",arm,0,-35,31,8.5,side)
     disc("Cuff",(0,-28,0),8.6,5,"Titanium",forearm,"up",.44)
     disc("Wrist",(0,-32,0),5,7,"Carbon",forearm,"up",.62)

@@ -350,3 +350,7 @@ The crease on Oracle remains dark. The glints are stylised, a slight
 lid line persists on Rook and hair still reads as bundles. Wraith-7,
 packaged operation and the full tactical matrix on the new models remain
 outside this check. There are no final artistic approvals.
+
+### Wraith-7 articulated armour
+
+The shoulder guards belong to ArmL and ArmR, leaving the collar cable bundles on the chassis. The neck inner column bridges the ring stack. The first GPU frame exposed the visor backing through both cheeks. Recessing it removed the two triangular patches at 5.5 s. The Walk still in wraith2-Walk.png records the shoulder pass before the final visor and cable adjustment. Mechanical proportions and finish remain in review.

@@ -185,17 +185,20 @@
         "godot/combat_missions_ui/scenes/wraith_studio.tscn"
       ],
       "tests": [
-        "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 13 passed, 0 failed or skipped. Both Wraith films 168 decoded frames each at 1920x1080. Reviewed 0,31,74,89,118,167 and colour/clay at 2.4s."
+        "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 13 passed, 0 failed or skipped. Both Wraith films 168 decoded frames each at 1920x1080. Reviewed 0,31,74,89,118,167 and colour/clay at 2.4s.",
+        "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py (43 passed, zero failures or skips)."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-dialogue.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-dialogue-clay.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-arcade.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-dialogue-review.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-dialogue-review.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith2-Walk.png (shoulder iteration), GPU closeup at 5.5s after visor correction, E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend"
       ],
       "remaining": [
-        "Refine reactor and optics glow, armour details and review silhouette."
+        "Refine reactor and optics glow, armour details and review silhouette.",
+        "Check painted metal response and moving clay comparison."
       ]
     },
     {

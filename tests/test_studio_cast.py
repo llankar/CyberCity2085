@@ -249,3 +249,20 @@ def test_rook_wraps_have_two_dimensional_uv_and_skinned_trim():
         u, v = (set(axis) for axis in zip(*coords))
         assert min(len(u), len(v)) >= 10
         assert len(u) * len(v) == len(set(coords)), label
+
+
+def test_wraith_shoulder_guards_move_with_their_own_arm():
+    raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics/wraith_studio.glb").read_bytes()
+    length = struct.unpack_from("<I", raw, 12)[0]
+    nodes = json.loads(raw[20:20+length])["nodes"]
+
+    def attached(label, prefix):
+        pivot = next(node for node in nodes if node["name"] == label)
+        return [i for i in pivot["children"]
+                if "mesh" in nodes[i] and nodes[i]["name"].startswith(prefix)]
+
+    for part in ("Epaulette", "Shoulder guard", "Shoulder inset"):
+        left, right = (attached("Arm"+side, part) for side in "LR")
+        assert len(left) == len(right) == 1 and left != right
+    assert len(attached("Chassis", "Collar loom")) == 6
+    assert len(attached("Chassis", "Neck spindle")) == 1
