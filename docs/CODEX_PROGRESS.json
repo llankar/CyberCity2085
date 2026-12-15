@@ -19,6 +19,8 @@
         "godot/combat_missions_ui/scenes/longshot_closeup.tscn",
         "godot/combat_missions_ui/scripts/longshot_closeup.gd",
         "godot/combat_missions_ui/scripts/longshot_head.gd",
+        "godot/combat_missions_ui/shaders/longshot_coat.gdshader",
+        "godot/combat_missions_ui/cinematics/longshot_coat.png",
         "godot/combat_missions_ui/tests/longshot_head.gd",
         "tests/test_longshot_closeup.py",
         "docs/longshot_closeup.md",
@@ -31,9 +33,9 @@
       ],
       "evidence": [
         "Arcade source: assets/ui/portraits/agent_male_49.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/portrait.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-coat.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/comparison.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/series.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/review.png"
       ],
       "remaining": [
         "Create the facial rig, animate the line, and review the final shot."

@@ -22,8 +22,8 @@ reviewed. The preview MP4, PNG and Godot log are under
 
 The dedicated cinematic mesh follows the Head bone. Its continuous jaw and
 neck use a gradual shoulder anchor. The eye-aligned reference and capture
-are in comparison.png, with the texture on the left. The portrait.mp4 preview
-and series.png show the head lift. Eyelids and lips are still painted.
+are in comparison.png, with the texture on the left. The longshot-coat.mp4 preview
+and review.png show the head lift. Eyelids and lips are still painted.
 The owner preferred this version on 2026-12-15.
 
 ## Facial albedo source
@@ -35,3 +35,12 @@ previous frontal albedo as a projection template. The updated asset is
 the existing hair geometry copper. Its silhouette remains the tactical mesh's.
 
 > Edit the FIRST image, a calibrated front-on facial albedo texture for a game mesh. The SECOND image is the authoritative arcade portrait of the same original game character Longshot, and must determine likeness. Replace the first image's generic man with the second image's exact recognizable identity: vibrant burnt copper-red swept/undercut hair, copper brows, light pale cool skin, narrow intense pale blue-grey eyes, long narrow angular jaw, high cheekbones, sharp straight nose, narrow lips, and short close-cropped copper stubble at jaw and under lip exactly like arcade reference. Remove the dark full beard, remove the invented long cheek scar. Match the arcade character facial proportions as closely as usable within the same landmark alignment. Preserve the first image's exact square composition and positions of landmarks (eyes centers x37/63% y44%, nose tip x50% y60%, lips x50% y72%, chin y93%), vertical centered directly frontal neutral head, ears, diffuse flat skin-color texture, no neon lighting, no accessories, no context. Keep the hair swept high toward screen left as arcade identity allows and turn most of the first image's swept hair region copper-red. Only one face. This is purely an albedo texture to project onto the existing 3D head.
+
+## Costume study
+
+The opening frame supplies the projection for the animated costume and prop.
+The fixed projection is specific to this limited camera move. Wider rotations
+would require dedicated UVs. The built-in ImageGen tool produced
+`godot/combat_missions_ui/cinematics/longshot_coat.png` from costume-source.png.
+
+> Retexture this exact Godot 3D game frame. Return one identical 16:9 composition. Pixel registration is vital for reprojection. Keep every contour and position, head size and placement, arms, shoulders, garment silhouette, coat collar, pose, hand positions and diagonal alignment of the fictional prop. Preserve the existing face and plain dark background exactly. Only repaint below neck. Upgrade the clothing to beautifully detailed cinematic cyberpunk fashion: a dark graphite technical trench coat with muted plum weathered leather shoulder cap, black sewn panels, substantial folded collar with fine muted copper piping, panel stitching, dark rib knit inner turtleneck, zip tape, matte black graphite breast armor, black gauntlets, restrained turquoise geometric wing insignia stitched on the existing right of image shoulder patch. The blurry diagonal object across his waist should read as a sleek stylized sci-fi rifle prop with a chunky dark angular silhouette, brushed gunmetal finish, subtle worn edges and two thin turquoise lit accents. Correct visual glitches in the gloves and fabric. Detailed yet understated tactile materials, blue and peach rim lighting as in source. No text. Do not zoom, pan, or change any silhouette or proportions.

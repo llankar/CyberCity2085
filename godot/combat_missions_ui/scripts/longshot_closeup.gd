@@ -39,26 +39,6 @@ func _ready() -> void:
 	var face_texture := ImageTexture.create_from_image(face_image)
 	add_child(_portrait)
 	_portrait.build(face_texture)
-	var body_shader := Shader.new()
-	body_shader.code = """
-		shader_type spatial;
-		render_mode cull_disabled;
-		uniform sampler2D atlas : source_color, filter_linear_mipmap_anisotropic;
-		void fragment() {
-			if (COLOR.r > 0.5) { discard; }
-			ALBEDO = texture(atlas, UV).rgb * (1.0 - COLOR.g * 0.82);
-			ROUGHNESS = 0.77;
-		}
-	"""
-	for mesh: MeshInstance3D in actor.find_children("*", "MeshInstance3D", true, false):
-		mesh.mesh = _smooth_closeup_mesh(mesh.mesh)
-		for surface in mesh.mesh.get_surface_count():
-			var source := mesh.mesh.surface_get_material(surface) as StandardMaterial3D
-			var material := ShaderMaterial.new()
-			material.shader = body_shader
-			material.set_shader_parameter("atlas", source.albedo_texture)
-			mesh.set_surface_override_material(surface, material)
-
 	_player = actor.find_children("*", "AnimationPlayer", true, false).front() as AnimationPlayer
 	_skeleton = actor.find_children("*", "Skeleton3D", true, false).front() as Skeleton3D
 	_head = _skeleton.find_bone("Head")
@@ -95,7 +75,10 @@ func _ready() -> void:
 	_subtitle.add_theme_font_size_override("font_size", 25)
 	_subtitle.add_theme_color_override("font_shadow_color", Color.BLACK)
 	_subtitle.add_theme_constant_override("shadow_offset_y", 2)
+	_pose_actor(0.0)
 	_frame_shot(0.0)
+	_skeleton.force_update_all_bone_transforms()
+	_dress_actor(actor)
 	print("LONGSHOT_CLOSEUP_READY")
 	if not capture_path.is_empty():
 		_capture(capture_path)
@@ -128,6 +111,25 @@ func _pose_actor(delta: float) -> void:
 	var motion := _skeleton.global_transform * head_pose * rest.affine_inverse() * _skeleton.global_transform.affine_inverse()
 	_portrait.transform = motion * Transform3D(Basis.from_euler(Vector3(-0.09, -0.20, -0.14)), Vector3(0.052, 1.631, 0.006))
 	_portrait.anchor_neck(Vector3(0.0, 1.414, 0.0))
+
+func _dress_actor(actor: Node3D) -> void:
+	var image := Image.load_from_file("res://cinematics/longshot_coat.png")
+	if image == null or image.is_empty():
+		push_error("Missing Longshot costume texture")
+		get_tree().quit(1)
+		return
+	image.generate_mipmaps()
+	var costume := ImageTexture.create_from_image(image)
+	for model: MeshInstance3D in actor.find_children("*", "MeshInstance3D", true, false):
+		model.mesh = _smooth_closeup_mesh(model.mesh)
+		for surface in model.mesh.get_surface_count():
+			var source := model.mesh.surface_get_material(surface) as StandardMaterial3D
+			var material := ShaderMaterial.new()
+			material.shader = preload("res://shaders/longshot_coat.gdshader")
+			material.set_shader_parameter("reference_view", _camera.global_transform.affine_inverse())
+			material.set_shader_parameter("atlas", source.albedo_texture)
+			material.set_shader_parameter("costume", costume)
+			model.set_surface_override_material(surface, material)
 
 func _smooth_closeup_mesh(source: ArrayMesh) -> ArrayMesh:
 	var result := ArrayMesh.new()
@@ -163,8 +165,8 @@ func _smooth_closeup_mesh(source: ArrayMesh) -> ArrayMesh:
 	return result
 
 func _frame_shot(weight: float) -> void:
-	_camera.position = Vector3(1.65, 1.66, 0.15).lerp(Vector3(1.12, 1.65, 0.36), weight)
-	_camera.look_at(Vector3(0.0, 1.55, 0.035), Vector3.UP)
+	_camera.position = Vector3(2.12, 1.52, 0.20).lerp(Vector3(1.12, 1.65, 0.36), weight)
+	_camera.look_at(Vector3(0.0, lerpf(1.34, 1.55, weight), 0.035), Vector3.UP)
 
 func _add_light(at: Vector3, color: Color, energy: float) -> void:
 	var light := OmniLight3D.new()
@@ -176,7 +178,7 @@ func _add_light(at: Vector3, color: Color, energy: float) -> void:
 
 func _capture(path: String) -> void:
 	set_process(false)
-	_elapsed = 4.6
+	_elapsed = 0.0
 	_pose_actor(_elapsed)
 	_frame_shot(smoothstep(0.0, SHOT_DURATION, _elapsed))
 	_update_subtitle()

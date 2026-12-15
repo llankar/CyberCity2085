@@ -2,7 +2,7 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
-- CINE-LONGSHOT-CLOSEUP - IN_PROGRESS. Prototype Godot autonome avec texture de visage calquee sur le portrait Arcade, avec relief du visage et cadrage reajustes, 168 images rendues et captures inspectees. Tete et cou continus, comparaison avec la texture et 2 tests reussis. Suite : tenue, rig facial et animation de dialogue. Voir [le prototype](longshot_closeup.md).
+- CINE-LONGSHOT-CLOSEUP - IN_PROGRESS. Prototype Godot autonome avec texture de visage calquee sur le portrait Arcade, avec relief du visage et cadrage reajustes, 168 images rendues et captures inspectees. Tete et cou continus, comparaison avec la texture et 2 tests reussis. Tenue et accessoire revus sur trois images du MP4. Suite : rig facial et animation de dialogue. Voir [le prototype](longshot_closeup.md).
 
 - COMBAT-VSCODE-3D-CATALOGUE - DONE. VS Code utilise le catalogue actif du jeu. Reprise isolee de Clan Archives (jour 102) sous Godot headless : chargement natif 3D de City Industrial Security Checkpoint. 69 tests et 13 sous-tests reussis, 11 ignores. Revue en fenetre et suite complete non executees.
 
