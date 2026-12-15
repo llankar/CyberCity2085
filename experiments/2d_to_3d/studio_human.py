@@ -239,9 +239,18 @@ for i, v in enumerate(body.data.vertices):
     if z < 1.24 or y < 6.13:
         continue
     dx = abs(x)-.31
-    lid = math.exp(-(dx/.16)**4) * math.exp(-((y-7.284)/.108)**4)
-    blink.data[i].co.z += (7.269-y) * .121 * lid
-    blink.data[i].co.y -= .0023 * lid
+    # Move the eyelid margins over the globe, preserving the brow.
+    # The upper lid travels further and closes below the iris centre.
+    dy = y-7.284
+    # The lid tapers towards the tear duct. The inner edge of the
+    # eyebrow is closer to the eye there than it is at the centre.
+    inner = smooth(-.015,-.125,dx)
+    span = (.086-.045*inner) if dy > 0 else .094
+    margin = (.046-.032*inner) if dy > 0 else .044
+    lid = smooth(.152,.105,abs(dx))*smooth(span,margin,abs(dy))
+    closure = -.016+.012*(dx/.15)**2
+    blink.data[i].co.z += (closure-dy)*.103*lid
+    blink.data[i].co.y -= .0017*lid
     brow.data[i].co.z += .004 * bell((y-7.46)/.115) * bell((abs(x)-.17)/.23)
     mouth = bell(x/.231) * bell((y-6.57)/.25)
     speak.data[i].co.z -= .0086 * mouth * smooth(6.616,6.604,y)
@@ -306,7 +315,13 @@ def sphere(name, center, radii, mat, bind):
 
 for sign, side in ((-1,"R"),(1,"L")):
     for label, depth, width, thick, mat in [('Globe',1.245,.151,.146,eye),('Iris',1.380,.068,.014,iris),('Pupil',1.393,.028,.003,black)]:
-        sphere(label+side,(sign*.31,6.994,depth),(width,width,thick),mat,"Eye"+side)
+        part = sphere(label+side,(sign*.31,6.994,depth),(width,width,thick),mat,"Eye"+side)
+        # Shared iris-plane coordinates keep the pupil and limbal ring
+        # concentric as the eye joint rotates. glTF flips V on export.
+        layer = part.data.uv_layers[0]
+        for loop in part.data.loops:
+            x, _, y = part.data.vertices[loop.vertex_index].co*10
+            layer.data[loop.index].uv = (.5+(x-sign*.31)/.136, .5+(y-8.1676-6.994)/.136)
 
 # A recessed curve occludes the far side of the open mouth.
 mouth_span = .223 if actor!="Longshot" else .28

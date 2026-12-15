@@ -9,18 +9,30 @@ void fragment() {
 #ifdef TACTICAL
 	ALPHA = 1.0;
 #endif
-	vec3 n = normalize(NORMAL);
-	float shading = 1.0 - 0.63 * smoothstep(-0.2,0.28,n.y);
-	vec3 color = vec3(0.46,0.35,0.29) * shading;
+	// UVs are measured relative to the iris, including on the sclera.
+	vec2 p = (UV-.5)*2.;
+	float radius = length(p);
+	float upper = smoothstep(-.74,.44,p.y);
+	float shading = mix(.36,1.,upper);
+	vec3 color = mix(vec3(.47,.37,.31),vec3(.32,.18,.146),smoothstep(.97,2.,radius));
 	if (iris) {
-		float radial = length(n.xy);
-		float fibers = sin(atan(n.y,n.x)*37.0) * 0.014;
-		color = mix(pigment+fibers,vec3(0.048,0.03,0.02),smoothstep(0.20,0.53,radial)) * shading;
+		float theta = atan(p.y,p.x);
+		float grain = sin(57.*theta+sin(radius*14.+theta*9.));
+		float fibers = .14*grain+.076*cos(29.*theta-3.*radius);
+		vec3 ring = mix(pigment*1.52, vec3(.034,.022,.021),smoothstep(.69,.97,radius));
+		color = ring*(1.+fibers)*(.78+.46*smoothstep(.43,.64,radius));
 	}
-	if (pupil) { color = vec3(0.009,0.005,0.005); }
-	ALBEDO = color * 0.65;
-	float catchlight = 1.0-smoothstep(0.012,0.057,length(n.xy-vec2(-0.105,0.091)));
-	EMISSION = color * 0.38 + vec3(0.56,0.59,0.65)*catchlight;
-	ROUGHNESS = 0.26;
-	SPECULAR = 0.045;
+	if (pupil) {
+		color = vec3(.009,.005,.006);
+	}
+	// A single highlight straddles the pupil and iris. Fade with
+	// distance to avoid a flickering pixel in the tactical camera.
+	float width = max(.022,length(fwidth(p))*.48);
+	float reflected = 1.-smoothstep(.073,.073+width,length(p-vec2(-.29,-.19)));
+	reflected += .32*(1.-smoothstep(.04,.04+width,length(p-vec2(.38,.24))));
+	reflected *= 1.-smoothstep(.085,.36,width);
+	ALBEDO = color*shading*.68;
+	EMISSION = color*shading*.45+vec3(.87,.91,1.)*reflected;
+	ROUGHNESS = .24;
+	SPECULAR = .065;
 }

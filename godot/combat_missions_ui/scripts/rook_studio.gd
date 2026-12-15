@@ -18,8 +18,8 @@ func pose(t: float) -> void:
 		turn(eye,Vector3(.021-.04*nod,glance,0))
 	var blink := .15 + .09*nod
 	for beat in [.86,3.54,5.91]:
-		blink = maxf(blink,1.0-smoothstep(.016,.095 if t < beat else .151,absf(t-beat)))
-	face.set_blend_shape_value(face.find_blend_shape_by_name("Blink"),blink)
+		blink = maxf(blink,1.0-smoothstep(.022,.095 if t < beat else .151,absf(t-beat)))
+	set_blink(blink)
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Concern"),.19+.44*look-.25*nod)
 	articulate(t,[
 		Vector3(2.02,.58,.21),Vector3(2.26,.69,.27),Vector3(2.57,.82,.04),

@@ -24,6 +24,12 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 			portrait_mesh = model
 			skin_material.shader = preload("res://shaders/studio_skin.gdshader")
 			skin_material.set_shader_parameter("portrait", model.mesh.surface_get_material(0).albedo_texture)
+			var lid_centers := {
+				"longshot_studio.glb": Vector3(.5,.427,.126),
+				"rook_studio.glb": Vector3(.512,.400,.152),
+				"oracle_studio.glb": Vector3(.5,.362,.157)
+			}
+			skin_material.set_shader_parameter("lid_center",lid_centers.get(filename,Vector3.ZERO))
 			if filename == "null_studio.glb":
 				skin_material.set_shader_parameter("complexion", Vector3(.65,.402,.262))
 				skin_material.set_shader_parameter("bounce", .205)
@@ -99,5 +105,9 @@ func expression(t: float, beats: Array[float], squint: float, concern: float) ->
 	var blink := squint
 	for beat in beats:
 		blink = maxf(blink,1.0-smoothstep(.016,.095 if t < beat else .151,absf(t-beat)))
-	face.set_blend_shape_value(face.find_blend_shape_by_name("Blink"),blink)
+	set_blink(blink)
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Concern"),concern)
+
+func set_blink(amount: float) -> void:
+	face.set_blend_shape_value(face.find_blend_shape_by_name("Blink"),amount)
+	skin.set_shader_parameter("lid_closure",smoothstep(.17,.96,amount))

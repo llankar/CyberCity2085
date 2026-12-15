@@ -217,20 +217,27 @@
         "godot/combat_missions_ui/scripts/rook_studio.gd",
         "godot/combat_missions_ui/shaders/studio_skin.gdshader",
         "godot/combat_missions_ui/shaders/studio_city.gdshader",
-        "godot/combat_missions_ui/scenes/rook_studio.tscn"
+        "godot/combat_missions_ui/scenes/rook_studio.tscn",
+        "godot/combat_missions_ui/cinematics/null_studio.glb",
+        "godot/combat_missions_ui/cinematics/oracle_studio.glb",
+        "godot/combat_missions_ui/cinematics/longshot_studio.glb",
+        "godot/combat_missions_ui/shaders/studio_eye.gdshader"
       ],
       "tests": [
-        "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 16 passed, 0 failed or skipped. Shared Blender rebuild of Longshot produced identical SHA256. Rook colour and clay each 168 frames at 1920x1080. Reviewed frames 0,31,74,89,118,167 and colour/clay at 2.4s."
+        "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 16 passed, 0 failed or skipped. Shared Blender rebuild of Longshot produced identical SHA256. Rook colour and clay each 168 frames at 1920x1080. Reviewed frames 0,31,74,89,118,167 and colour/clay at 2.4s.",
+        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (84 passed, 13 subtests passed, zero failures or skips). 10 blinks reviewed across four human agents. ffprobe 672 frames, 24 fps, 1080p."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-portrait.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-portrait-clay.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-portrait-arcade.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-portrait-review.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-portrait-review.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-dialogue-v2.mp4, cast-dialogue-v2.png, individual -dialogue-v2-blinks.png. Neutral films -gaze-clay for Oracle and Null and -dialogue-v2-clay for Rook and Longshot."
       ],
       "remaining": [
-        "Review jacket seam and hair silhouette during the turn. Artistic acceptance open."
+        "Review jacket seam and hair silhouette during the turn. Artistic acceptance open.",
+        "Brow collapse corrected. Continue eye focus, lashes, mouth contacts, hair and silhouette comparison. Wraith-7 is next. Full map replay after latest GLBs remains open."
       ]
     },
     {
@@ -253,11 +260,16 @@
         "godot/combat_missions_ui/scenes/oracle_studio.tscn",
         "experiments/2d_to_3d/null_studio.py",
         "godot/combat_missions_ui/cinematics/null_studio.glb",
-        "godot/combat_missions_ui/shaders/studio_skin.gdshader"
+        "godot/combat_missions_ui/shaders/studio_skin.gdshader",
+        "godot/combat_missions_ui/cinematics/longshot_studio.glb",
+        "godot/combat_missions_ui/cinematics/rook_studio.glb",
+        "godot/combat_missions_ui/scripts/longshot_studio.gd",
+        "godot/combat_missions_ui/scripts/rook_studio.gd"
       ],
       "tests": [
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 28 passed, 0 failed or skipped. Colour and clay films, 168 frames at 1920x1080. Frames 0,31,74,89,118,167 and colour/clay comparison at 2.4s.",
-        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (80 passed, 13 subtests passed, zero failures or skips). Four 1080p movies at 168 frames each."
+        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (80 passed, 13 subtests passed, zero failures or skips). Four 1080p movies at 168 frames each.",
+        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (84 passed, 13 subtests passed, zero failures or skips). 10 blinks reviewed across four human agents. ffprobe 672 frames, 24 fps, 1080p."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend",
@@ -265,11 +277,13 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-materials-clay.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-materials-arcade.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-materials-review.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{null,oracle}-weather{.mp4,-clay.mp4,-identity.png,-review.png,-eyes.png}. Updated Null.blend and Oracle.blend."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{null,oracle}-weather{.mp4,-clay.mp4,-identity.png,-review.png,-eyes.png}. Updated Null.blend and Oracle.blend.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-dialogue-v2.mp4, cast-dialogue-v2.png, individual -dialogue-v2-blinks.png. Neutral films -gaze-clay for Oracle and Null and -dialogue-v2-clay for Rook and Longshot."
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
-        "Blink distorts the inner brow. Refine flyaways, jewellery and gaze. No final art approvals."
+        "Blink distorts the inner brow. Refine flyaways, jewellery and gaze. No final art approvals.",
+        "Brow collapse corrected. Continue eye focus, lashes, mouth contacts, hair and silhouette comparison. Wraith-7 is next. Full map replay after latest GLBs remains open."
       ]
     },
     {
@@ -292,11 +306,16 @@
         "godot/combat_missions_ui/scenes/null_studio.tscn",
         "experiments/2d_to_3d/oracle_studio.py",
         "godot/combat_missions_ui/cinematics/oracle_studio.glb",
-        "godot/combat_missions_ui/shaders/studio_skin.gdshader"
+        "godot/combat_missions_ui/shaders/studio_skin.gdshader",
+        "godot/combat_missions_ui/cinematics/longshot_studio.glb",
+        "godot/combat_missions_ui/cinematics/rook_studio.glb",
+        "godot/combat_missions_ui/scripts/longshot_studio.gd",
+        "godot/combat_missions_ui/scripts/rook_studio.gd"
       ],
       "tests": [
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 28 passed, 0 failed or skipped. Colour and clay films, 168 frames at 1920x1080. Frames 0,31,74,89,118,167 and colour/clay comparison at 2.4s.",
-        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (80 passed, 13 subtests passed, zero failures or skips). Four 1080p movies at 168 frames each."
+        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (80 passed, 13 subtests passed, zero failures or skips). Four 1080p movies at 168 frames each.",
+        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (84 passed, 13 subtests passed, zero failures or skips). 10 blinks reviewed across four human agents. ffprobe 672 frames, 24 fps, 1080p."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Null.blend",
@@ -304,11 +323,13 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-materials-clay.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-materials-arcade.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-materials-review.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{null,oracle}-weather{.mp4,-clay.mp4,-identity.png,-review.png,-eyes.png}. Updated Null.blend and Oracle.blend."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{null,oracle}-weather{.mp4,-clay.mp4,-identity.png,-review.png,-eyes.png}. Updated Null.blend and Oracle.blend.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-dialogue-v2.mp4, cast-dialogue-v2.png, individual -dialogue-v2-blinks.png. Neutral films -gaze-clay for Oracle and Null and -dialogue-v2-clay for Rook and Longshot."
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
-        "Blink distorts the inner brow. Refine flyaways, jewellery and gaze. No final art approvals."
+        "Blink distorts the inner brow. Refine flyaways, jewellery and gaze. No final art approvals.",
+        "Brow collapse corrected. Continue eye focus, lashes, mouth contacts, hair and silhouette comparison. Wraith-7 is next. Full map replay after latest GLBs remains open."
       ]
     },
     {
@@ -331,7 +352,12 @@
         "experiments/2d_to_3d/rook_studio.py",
         "experiments/2d_to_3d/studio_groom.py",
         "godot/combat_missions_ui/cinematics/materials/longshot_ink.svg",
-        "godot/combat_missions_ui/scripts/studio_human.gd"
+        "godot/combat_missions_ui/scripts/studio_human.gd",
+        "tests/test_studio_cast.py",
+        "godot/combat_missions_ui/cinematics/null_studio.glb",
+        "godot/combat_missions_ui/cinematics/oracle_studio.glb",
+        "godot/combat_missions_ui/cinematics/rook_studio.glb",
+        "godot/combat_missions_ui/scripts/rook_studio.gd"
       ],
       "tests": [
         "python -m pytest -q tests/test_longshot_closeup.py tests/test_longshot_studio.py - 5 passed",
@@ -339,7 +365,8 @@
         "CINE-02b: 5 passed, 0 failed or skipped. ffprobe 1920x1080 168 frames per film. Reviewed 0,31,74,89,118,167 and clay 0,89,167.",
         "CINE-02c: python -m pytest -q tests/test_longshot_closeup.py tests/test_longshot_studio.py 6 passed, 0 failed or skipped. ffprobe 168 decoded frames each at 1920x1080. See docs/longshot_closeup.md for sampled frames.",
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py (35 passed, 0 failed or skipped). 168 frames decoded per film.",
-        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (78 passed, 13 subtests passed, 0 failed or skipped). Rebuilt Rook in isolation, GLB JSON and binary both identical. ffprobe 168 frames x 2 at 1920x1080."
+        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (78 passed, 13 subtests passed, 0 failed or skipped). Rebuilt Rook in isolation, GLB JSON and binary both identical. ffprobe 168 frames x 2 at 1920x1080.",
+        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (84 passed, 13 subtests passed, zero failures or skips). 10 blinks reviewed across four human agents. ffprobe 672 frames, 24 fps, 1080p."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-studio.mp4",
@@ -359,12 +386,14 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-revue-neck.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-revue-clay-neck.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-vest.mp4, longshot-vest-clay.mp4, longshot-vest-review.png and vest-final-Walk.png. Editable E:/CyberCity2085-3d-runtime/longshot-studio/Longshot.blend",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-arcade.mp4, longshot-arcade-clay.mp4, longshot-arcade-review.png, longshot-arcade-comparison.png, arcade-Walk.png."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-arcade.mp4, longshot-arcade-clay.mp4, longshot-arcade-review.png, longshot-arcade-comparison.png, arcade-Walk.png.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-dialogue-v2.mp4, cast-dialogue-v2.png, individual -dialogue-v2-blinks.png. Neutral films -gaze-clay for Oracle and Null and -dialogue-v2-clay for Rook and Longshot."
       ],
       "remaining": [
         "Break up regular crown locks, vary gaze and develop distinct vowel poses. Recheck against the Arcade reference before artistic acceptance.",
         "Repair projecting hair ends, skin tone and missing shoulder ink. Verify the shoulder and lower vest during turns.",
-        "Check facial animation and eye focus. Refine the hair mass, shoulder ink, skin and missing back detail. Check SVG inclusion in packaged game. Next compare Oracle and Null outfits with Arcade."
+        "Check facial animation and eye focus. Refine the hair mass, shoulder ink, skin and missing back detail. Check SVG inclusion in packaged game. Next compare Oracle and Null outfits with Arcade.",
+        "Brow collapse corrected. Continue eye focus, lashes, mouth contacts, hair and silhouette comparison. Wraith-7 is next. Full map replay after latest GLBs remains open."
       ]
     },
     {

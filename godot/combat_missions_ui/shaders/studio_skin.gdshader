@@ -7,6 +7,8 @@ uniform sampler2D shoulder_ink : filter_linear_mipmap_anisotropic, repeat_disabl
 uniform bool has_ink;
 uniform vec3 complexion = vec3(.51,.305,.212);
 uniform float bounce = .11;
+uniform vec3 lid_center;
+uniform float lid_closure;
 uniform float opening = 0.0;
 uniform vec2 lip_center = vec2(.5,.706);
 uniform float portrait_width = .295;
@@ -20,6 +22,17 @@ void fragment(){
 	ALPHA = 1.0;
 #endif
 	vec3 photo = texture(portrait,UV).rgb;
+	// Project cheek skin onto the exposed upper lid to keep the
+	// portrait's brow hairs off the moving eyelid.
+	if (lid_center.z > .0) {
+		vec2 lid = vec2(abs(UV.x-lid_center.x)-lid_center.z,UV.y-lid_center.y);
+		float span = 1.-smoothstep(.049,.084,abs(lid.x));
+		float brow = smoothstep(-.095,-.049,lid.y)*(1.-smoothstep(-.022,.008,lid.y));
+		photo = mix(photo,texture(portrait,UV+vec2(.0,.012*brow)).rgb,span);
+		float band = smoothstep(-.039,-.026,lid.y)*(1.-smoothstep(-.018,.0,lid.y));
+		vec3 fold = texture(portrait,vec2(UV.x,lid_center.y+.043-.58*lid.y)).rgb;
+		photo = mix(photo,fold*.96,span*band*lid_closure);
+	}
 	float mask = (1.0 - smoothstep(portrait_width-.095,portrait_width,abs(UV.x-lip_center.x))) * smoothstep(0.05,0.15,UV.y)*(1.0-smoothstep(0.90,0.986,UV.y))*UV2.x;
 	vec2 st = COLOR.rg*vec2(1.,.945);
 	// The position stored in red saturates on the outer arms. The

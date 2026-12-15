@@ -180,6 +180,53 @@ def test_projected_hair_is_bound_to_the_head(agent):
                 for i in range(ids["count"])} == {joints.index("Head")}
 
 
+@pytest.mark.parametrize("agent", ["longshot", "rook", "null", "oracle"])
+def test_blink_preserves_brow_and_iris_coordinates(agent):
+    raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics" / f"{agent}_studio.glb").read_bytes()
+    length = struct.unpack_from("<I", raw, 12)[0]
+    doc = json.loads(raw[20:20 + length])
+    meshes = {node["name"]: doc["meshes"][node["mesh"]] for node in doc["nodes"] if "mesh" in node}
+
+    def values(source, count, fmt):
+        view = doc["bufferViews"][source["bufferView"]]
+        start = 28 + length + view.get("byteOffset", 0) + source.get("byteOffset", 0)
+        vec = struct.Struct("<" + fmt)
+        for i in range(count):
+            yield vec.unpack_from(raw, start + i * view.get("byteStride", vec.size))
+
+    def vectors(index, size):
+        accessor = doc["accessors"][index]
+        assert accessor["componentType"] == 5126
+        if "sparse" not in accessor:
+            yield from values(accessor, accessor["count"], f"{size}f")
+            return
+        sparse = accessor["sparse"]
+        ids = sparse["indices"]
+        indices = values(ids, sparse["count"], {5121: "B", 5123: "H", 5125: "I"}[ids["componentType"]])
+        deltas = values(sparse["values"], sparse["count"], f"{size}f")
+        changes = {i: delta for (i,), delta in zip(indices, deltas)}
+        for i in range(accessor["count"]):
+            yield changes.get(i, (0,) * size)
+
+    body = meshes[agent.title() + "Body"]
+    prim, = body["primitives"]
+    blink = prim["targets"][body["extras"]["targetNames"].index("Blink")]
+    closure = []
+    for (x, y, z), delta in zip(vectors(prim["attributes"]["POSITION"], 3), vectors(blink["POSITION"], 3)):
+        if y >= 1.525 or (abs(x) < .021 and y >= 1.522):
+            assert delta == (0, 0, 0)
+        if z > .13 and abs(abs(x) - .031) < .003:
+            closure.append(delta[1])
+    assert min(closure) < -.004 and max(closure) > .001
+    for side in ("L", "R"):
+        for label, radius in (("Iris", .5), ("Pupil", .028 / .136)):
+            part, = meshes[label + side]["primitives"]
+            uv = list(vectors(part["attributes"]["TEXCOORD_0"], 2))
+            for axis in zip(*uv):
+                assert min(axis) == pytest.approx(.5 - radius, abs=.002)
+                assert max(axis) == pytest.approx(.5 + radius, abs=.002)
+
+
 def test_rook_wraps_have_two_dimensional_uv_and_skinned_trim():
     raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics/rook_studio.glb").read_bytes()
     length = struct.unpack_from("<I", raw, 12)[0]

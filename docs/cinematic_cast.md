@@ -326,3 +326,27 @@ during the blink in null-weather-eyes.png (17,18,19,21) and
 oracle-weather-eyes.png (30,31,32,34). The roots and fringe still look
 too regular. The SDL gamepad message persists during GPU captures.
 No packaged verification or final approvals.
+
+### Human eye motion and portrait comparison
+
+The original blink lowered the inner brow and stretched the brow hairs
+over the eyelid. Narrowing the affected band near the tear duct preserves
+the brow. The eye meshes share coordinates centred on the iris. The skin
+shader blends nearby skin from each low-brow portrait over the moving lid.
+
+Review cast-dialogue-v2.png in the longshot-closeup folder. Each row has
+the Arcade portrait, the full shot at 1.65 seconds and the neutral geometry
+at the same point. The 28 second silent review reel cast-dialogue-v2.mp4
+joins Null, Oracle, Longshot and Rook in that order. Each has a separate
+-dialogue-v2.mp4. For clay use -gaze-clay.mp4 for Oracle and Null and
+-dialogue-v2-clay.mp4 for Longshot and Rook. The -dialogue-v2-blinks.png
+sheets show two frames before, the closest frame and three frames after
+each scheduled blink. Reviewed all ten at 24 fps. The new regression
+checks sparse GLB blink deltas and both iris and pupil UV ranges.
+The first test implementation assumed dense morphs and was corrected.
+Old Rook and Longshot GLBs failed the brow check during regeneration.
+
+The crease on Oracle remains dark. The glints are stylised, a slight
+lid line persists on Rook and hair still reads as bundles. Wraith-7,
+packaged operation and the full tactical matrix on the new models remain
+outside this check. There are no final artistic approvals.
