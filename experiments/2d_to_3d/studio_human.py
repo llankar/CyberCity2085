@@ -94,7 +94,12 @@ def sculpt(x, y, z):
         cap = bell((along-.32)/.48)*outer
         insertion = bell((along-tip)/.24)*outer
         ridge = bell((along-.44)/.53)*central*outer
-        offset = sleeve*(-.037*cap+.067*ridge-.027*insertion)
+        # Round the flat lateral shelf. The anterior bundle sweeps
+        # diagonally back to the insertion above the biceps.
+        anterior_head = bell((depth-.31+.19*along)/.19)
+        sweep = bell((along-.32)/.38)*outer
+        offset = sleeve*(-.031*cap+.072*ridge-.027*insertion
+                         +sweep*(.029+.019*anterior_head))
         x += side*.82*offset
         y += .57*offset
         z += sleeve*(anterior*(.064*bell((along-1.27)/.44)
@@ -439,6 +444,13 @@ for i, v in enumerate(body.data.vertices):
             .44*collar+.31*shirt+.17*hollow+.15*bell(x/.115)*bell((y-4.79)/.45))
     if actor == "Longshot":
         pec = bell((abs(x)-.79)/.63)*bell((y-4.52)/.51)
+        # Soft contact at the harness edge follows the undeformed arm,
+        # fading before the biceps. Leave the outer cap exposed.
+        along = .57*(abs(x)-1.9)-.82*(y-5.25)
+        across = .82*(abs(x)-1.9)+.57*(y-5.25)
+        binding = bell((along+.21+.10*across)/.285)
+        fold = bell((along-.64-.25*across)/.155)*smooth(.28,.65,-z)
+        value *= 1-smooth(1.58,1.94,abs(x))*(.32*binding+.105*fold)
         value += (.19*pec-.12*bell(x/.1)*bell((y-4.65)/.63)
                   -.24*bell((abs(x)-1.81)/.33)*bell((y-4.44)/.55)
                   -.18*bell((y-5.10-.26*math.sin(1.82*abs(x)))/.097)

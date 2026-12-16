@@ -686,6 +686,11 @@ def test_longshot_deltoid_tapers_into_the_upper_arm():
             sections.append(tuple(map(max, zip(*ring))))
         cap, junction, biceps = sections
         assert cap[0] > junction[0] > biceps[0]
+        # A monotone but almost flat shelf also passes the taper check.
+        # Require a curved lateral silhouette across the shoulder cap.
+        outer = [max(width for along, width, _ in arm if abs(along-d) < .62)
+                 for d in (2, 4, 8)]
+        assert .28 < outer[1]-max(outer[0], outer[2]) < .85
         assert .5 < min(cap[1], biceps[1])-junction[1] < 1.6
 
 

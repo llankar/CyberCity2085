@@ -160,7 +160,8 @@
         "v172. 67 passed, 230 deselected with GPU. 4 native arrival returns.",
         "v178. Final 3 passed, 299 deselected. Initial bridge arm delta 30 failed, corrected dye with unchanged threshold.",
         "v180. GPU cast and three native cases 188 passed, 116 deselected after fixing missing math import.",
-        "v181. 53 passed, one bad sampling location, 251 deselected. Corrected ribcage probe passed separately."
+        "v181. 53 passed, one bad sampling location, 251 deselected. Corrected ribcage probe passed separately.",
+        "v182. 11 GPU and mesh cases passed, 294 deselected after tactical bounce correction."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -253,7 +254,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-v172b-hd.mp4 and rook-v172b-hd-clay.mp4, rook172b-arcade.png, hair171.png, hair172b.png, beat172b.png, listen172b.png. Rook.blend. previews/arrival-rook-172.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arm178e.mp4, arm178compare.png, arm178motion.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vest180.mp4, vest180motion.png, vest180compare.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/lining181.mp4, lining181compare.png, lining181detail048.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/lining181.mp4, lining181compare.png, lining181detail048.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot182hd-color.mp4, longshot182hd-clay.mp4, arcade182.png, cap182compare.png, lobby182b.png"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -340,7 +342,8 @@
         "Review temple curl from side and crease shadows. Lab tank, safehouse furniture and metro platform still need work.",
         "Review deltoid shadow on other maps, alternate camera and field lighting.",
         "v180. Lower the undersuit at the armhole and inspect the shoulders.",
-        "v181. Art review of shoulder contour, hand silhouette and full cast remains."
+        "v181. Art review of shoulder contour, hand silhouette and full cast remains.",
+        "v182. Hard sun edge and pale chin hair remain. Refresh tactical motion after bounce change."
       ]
     },
     {
@@ -480,7 +483,8 @@
         "v178. Final 3 passed, 299 deselected. Initial bridge arm delta 30 failed, corrected dye with unchanged threshold.",
         "v179. 5 GPU tests passed, 298 deselected. 122 strip hashes checked.",
         "v180. GPU cast and three native cases 188 passed, 116 deselected after fixing missing math import.",
-        "v181. 53 passed, one bad sampling location, 251 deselected. Corrected ribcage probe passed separately."
+        "v181. 53 passed, one bad sampling location, 251 deselected. Corrected ribcage probe passed separately.",
+        "v182. 11 GPU and mesh cases passed, 294 deselected after tactical bounce correction."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -546,7 +550,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arm178e.mp4, arm178compare.png, arm178motion.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/waste179.mp4, waste179-sheet.png, arrival-gpu-31/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vest180.mp4, vest180motion.png, vest180compare.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/lining181.mp4, lining181compare.png, lining181detail048.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/lining181.mp4, lining181compare.png, lining181detail048.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot182hd-color.mp4, longshot182hd-clay.mp4, arcade182.png, cap182compare.png, lobby182b.png"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -608,7 +613,8 @@
         "Review deltoid shadow on other maps, alternate camera and field lighting.",
         "v179. Check seat sharpness, prop visibility and carpet. 28 REWORK and 94 MOTION_PENDING.",
         "v180. Lower the undersuit at the armhole and inspect the shoulders.",
-        "v181. Art review of shoulder contour, hand silhouette and full cast remains."
+        "v181. Art review of shoulder contour, hand silhouette and full cast remains.",
+        "v182. Hard sun edge and pale chin hair remain. Refresh tactical motion after bounce change."
       ]
     },
     {

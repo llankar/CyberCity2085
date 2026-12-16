@@ -171,6 +171,12 @@ void fragment(){
 	ROUGHNESS = max(ROUGHNESS,.76);
 	SPECULAR *= .50;
 	ALBEDO *= .87;
+	// A little diffuse bounce on exposed shoulders softens the transition
+	// below the strap under the directional tactical key.
+	if (has_ink) {
+		float shoulder = smoothstep(.62,.85,abs(UV.x-.5))*smoothstep(.10,.27,COLOR.g);
+		EMISSION += skin * vec3(.031,.027,.023)*shoulder*body;
+	}
 #endif
 	ROUGHNESS = clamp(ROUGHNESS+.06*body*flush,.32,.96);
 	NORMAL = studio_bump(VERTEX,NORMAL,pores*visible*temple+.28*body_grain*body,.000062);

@@ -1131,3 +1131,7 @@ Rebuilt Longshot.blend and the skinned GLB. Three folds per flank, paired seam l
 ### Longshot lining v181
 
 Lowered the sides of the undersuit without moving the centre. Rebuilt Blender and GLB. Compared frames 40, 48, 56, 64 of vest180 and lining181 in Godot. No purple corner remains in the first two views. The shoulder still reads angular in the side light. Checked the reveal in the 111 frame silent 1080p intro. Initial GPU selection 53 passed, one test failed, 251 deselected. At 141 mm the probe sampled the hip flare. At 130 mm both sides reach 1.160 m versus 1.213 m in the centre. Corrected test passed separately. 0/9 tasks, 0/5 agents and 0/122 intros signed off. Last full native matrix 122/122 predates these changes. Recheck full campaign, map coverage, controller and animation sets before acceptance.
+
+### Longshot shoulder v182
+
+Raised the lateral shoulder crest by about 4 mm. Reviewed paired 168 frame 1080p films at six poses and frame 132 against agent_male_49. Used an isolated 1920x1080 project after the first recording was clamped to 720p. cap182.mp4 shows 111 tactical frames before the final indirect light change. Initial lobby mean 104.67 below 105. After shoulder bounce, same tests 11 passed, 294 deselected. The hard sun transition remains visible in lobby182b. SDL calibration unavailable. The chin hair looks lighter than Arcade.
