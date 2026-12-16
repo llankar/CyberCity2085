@@ -161,7 +161,8 @@
         "v178. Final 3 passed, 299 deselected. Initial bridge arm delta 30 failed, corrected dye with unchanged threshold.",
         "v180. GPU cast and three native cases 188 passed, 116 deselected after fixing missing math import.",
         "v181. 53 passed, one bad sampling location, 251 deselected. Corrected ribcage probe passed separately.",
-        "v182. 11 GPU and mesh cases passed, 294 deselected after tactical bounce correction."
+        "v182. 11 GPU and mesh cases passed, 294 deselected after tactical bounce correction.",
+        "v183. 12 passed, 293 deselected. GPU close-up and native checks."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -255,7 +256,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arm178e.mp4, arm178compare.png, arm178motion.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vest180.mp4, vest180motion.png, vest180compare.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/lining181.mp4, lining181compare.png, lining181detail048.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot182hd-color.mp4, longshot182hd-clay.mp4, arcade182.png, cap182compare.png, lobby182b.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot182hd-color.mp4, longshot182hd-clay.mp4, arcade182.png, cap182compare.png, lobby182b.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot183hd-color.mp4, longshot182hd-clay.mp4, arcade183.png, speech183.png"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -343,7 +345,8 @@
         "Review deltoid shadow on other maps, alternate camera and field lighting.",
         "v180. Lower the undersuit at the armhole and inspect the shoulders.",
         "v181. Art review of shoulder contour, hand silhouette and full cast remains.",
-        "v182. Hard sun edge and pale chin hair remain. Refresh tactical motion after bounce change."
+        "v182. Hard sun edge and pale chin hair remain. Refresh tactical motion after bounce change.",
+        "v183. Check gaze, vowels and side light. Other four agents and map review still pending."
       ]
     },
     {
@@ -1404,7 +1407,8 @@
         "v149: 37 passed, 1 skipped, 134 deselected. Native trio on Police Records 08 and Bridge Access 14 passed.",
         "v150: 55 passed including GPU and 168 collar poses, 221 deselected. Trio on Police Records 08 and Bridge Access 14 passed.",
         "v151: 13 passed with GPU, 264 deselected. Both final MP4s decoded at 1920x1080, 168 frames.",
-        "v152: 11 passed with GPU, 93 deselected. Extended portrait test rerun separately: 1 passed. Verified 168 colour frames at 1920x1080."
+        "v152: 11 passed with GPU, 93 deselected. Extended portrait test rerun separately: 1 passed. Verified 168 colour frames at 1920x1080.",
+        "v183. 12 passed, 293 deselected. GPU close-up and native checks."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-studio.mp4",
@@ -1446,7 +1450,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/hem149.png and walk149longshot.png, previews/hem149, Longshot.blend",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arcade150.png, neck150.png, longshot-v150-hd.mp4 and longshot-v150-hd-clay.mp4. Rebuilt Longshot.blend.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-v151f-hd.mp4 and longshot-v151f-hd-clay.mp4, light-comparison151.png, arcade151f.png.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-v152-hd.mp4, longshot-v151f-hd-clay.mp4, arcade152.png, ink-comparison152.png, walk152longshot.png, native152.png and squad152.png."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-v152-hd.mp4, longshot-v151f-hd-clay.mp4, arcade152.png, ink-comparison152.png, walk152longshot.png, native152.png and squad152.png.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot183hd-color.mp4, longshot182hd-clay.mp4, arcade183.png, speech183.png"
       ],
       "remaining": [
         "Break up regular crown locks, vary gaze and develop distinct vowel poses. Recheck against the Arcade reference before artistic acceptance.",
@@ -1473,7 +1478,8 @@
         "Check torso definition under dialogue lighting. Art approval outstanding.",
         "Clavicles read more clearly in clay. Studio fill flattens the chest. Hair remains darker than Arcade. Controller input untested.",
         "The tattoo still differs from Arcade. Hair silhouette is too vertical. Check motion and other agents separately.",
-        "Arm art is an interpretation of the small source. Lobby and bridge show the other shoulder. Fine lines unresolved at board scale."
+        "Arm art is an interpretation of the small source. Lobby and bridge show the other shoulder. Fine lines unresolved at board scale.",
+        "v183. Check gaze, vowels and side light. Other four agents and map review still pending."
       ]
     },
     {

@@ -120,6 +120,20 @@ void fragment(){
 		beard *= 1.02-.183*tips*visible;
 		skin = mix(skin,beard,.68*weight);
 	}
+	// Follow the copper beard in the Arcade portrait. The growth curves
+	// out from the chin and avoids the moving lip seam and nostrils.
+	if (has_ink) {
+		vec2 jaw = UV-lip_center;
+		float flank = smoothstep(.105,.202,abs(jaw.x));
+		float root = mix(.087,-.117,flank);
+		float crop = smoothstep(root-.04,root+.033,jaw.y+.021*mottling);
+		float under_lip = smoothstep(.028,.052,jaw.y)*(1.-smoothstep(.021,.052,abs(jaw.x)));
+		float beard = max(crop,under_lip)*mask;
+		vec2 comb = vec2(jaw.x*(1.-.94*jaw.y),jaw.y);
+		float hairs = skin_noise(comb*vec2(545.,159.));
+		float tips = smoothstep(-.08,.32,hairs)*(1.-smoothstep(.0012,.0038,length(fwidth(jaw))));
+		skin *= mix(vec3(1.),vec3(.85,.68,.57)*(1.08-.54*tips),beard);
+	}
 	float shadow = mix(COLOR.b,1.,mask);
 	skin *= shadow;
 	AO = shadow;

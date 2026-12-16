@@ -1135,3 +1135,7 @@ Lowered the sides of the undersuit without moving the centre. Rebuilt Blender an
 ### Longshot shoulder v182
 
 Raised the lateral shoulder crest by about 4 mm. Reviewed paired 168 frame 1080p films at six poses and frame 132 against agent_male_49. Used an isolated 1920x1080 project after the first recording was clamped to 720p. cap182.mp4 shows 111 tactical frames before the final indirect light change. Initial lobby mean 104.67 below 105. After shoulder bounce, same tests 11 passed, 294 deselected. The hard sun transition remains visible in lobby182b. SDL calibration unavailable. The chin hair looks lighter than Arcade.
+
+### Longshot beard v183
+
+Reviewed the 168 frame 1080p silent colour film at eleven speech samples plus the frame 132 comparison to Arcade and the unchanged v182 clay geometry. Added directional stubble to the portrait shader. No lip tint in sampled frames. Twelve targeted GPU and geometry checks passed, 293 deselected. The studio hair still has a wider crown than Arcade. Controller unavailable. 0/9 tasks signed off, 0/5 approved characters and 0/122 approved intros. Historical 122/122 native loads predate the change. Full gameplay and animation coverage not verified.

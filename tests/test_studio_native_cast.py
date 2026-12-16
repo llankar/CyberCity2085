@@ -542,6 +542,14 @@ def test_longshot_portrait_light(tmp_path):
         crown = image.crop((903, 108, 1060, 195))
         red, green, blue = ImageStat.Stat(crown).mean[:3]
         assert 72 < red < 118 and red > 2 * green > 2 * blue
+        # Copper stubble should remain darker and warmer than the
+        # lower lip during the final close-up, without tinting the lip.
+        chin = ImageStat.Stat(image.crop((951, 689, 990, 709)))
+        lip = ImageStat.Stat(image.crop((951, 642, 990, 654)))
+        r, g, b = chin.mean[:3]
+        assert 110 < r < 155 and r > 1.9*g and g > 1.3*b
+        assert chin.stddev[0] > 9
+        assert lip.mean[2] > lip.mean[1] and lip.mean[0] > r + 20
         # The pink strip belongs on the temple. Avoid a clipped band
         # there and prevent a second pink patch on the sternum.
         temple = image.crop((771, 372, 824, 519))
