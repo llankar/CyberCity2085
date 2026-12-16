@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Cinquante et un groupes publies et verifies jusqu'a 3c5dfd9f3. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v201. 122/122 chemins natifs sur 92 GLB, dont 8 rejoues. 0/122 validations artistiques.
+
 - CINE-STUDIO (5 agents) IN_PROGRESS. v200. Comparatif des cinq agents et dialogue en plein cadre, 840 images conformes aux sources couleur.
 
 - CINE-WRAITH-7-STUDIO / CINE-TACTICAL IN_PROGRESS. v199. Wraith-7, huit finitions verifiees. 23 tests passes et huit cartes rejouees.

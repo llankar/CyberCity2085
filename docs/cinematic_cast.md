@@ -1207,3 +1207,9 @@ The tactical probe rejected the eighth finish on the first eight runs of arrival
 ### Five-agent review v200
 
 [Reel inventory and remaining visual differences](reports/cinematic_cast_200.md). The silent dialogue uses the open channel to link Longshot, Oracle, Null, Wraith-7 and Rook. Independently decoded and compared all 840 frames against their source films. Reviewed each cut, midpoint subtitle and comparison samples. The separate comparison places the Arcade reference beside the colour and clay takes. It crops the sides and labels the actual takes used, including earlier clay for Longshot and Null. This is a local review export, not an in-game sequence. No artistic approval inferred.
+
+### Full native run v201
+
+Ran `python -m tools.verify_studio_arrivals OUTPUT --workers 2` with the full five-agent squad and the Oracle v198 mesh. Original arrival-matrix-24 exited 1 with eight early failures from the obsolete Wraith material check. The corrected probe loaded on subsequent launches. Reran those eight keys via --only into arrival-matrix-24-recheck with exit 0. Retained all initial failures. [Per-map evidence](reports/cinematic_native_201.csv) records the source directory and SHA256 of each accepted log. Rechecked the actual logs using assess against all catalogue keys and resolved model names and rejected errors or warnings.
+
+122/122 native loads across 92 GLBs. 122 board reveals, 610 picks, moves and cover returns, 3660 route stops, 1220 hits and 488 human coat recoveries. Leads Rook 31, Oracle 28, Null 23, Longshot 21 and Wraith-7 19. Headless checks do not establish visual quality, equipment fidelity, all combat animation sets, alternate squads on every map, controller operation or packaged campaign behaviour. 0/122 intros, 0/5 characters and 0/9 tasks signed off. Next inspect the Corporate Lobby counter behind Longshot.
