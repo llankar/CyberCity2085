@@ -238,12 +238,37 @@ for s in (-1,1):
                                (s*(6.3+i),-10+i*.52,3),(s*(5.3+i),-13,6),
                                (s*(4+i),-19,10)], .46, ("Carbon","Brass","Carbon")[i])
     # Collared torso with interlocking armour panels.
-    facet("Shoulder",[(6,-23),(11,-13),(19,-9),(25,-11),(32,-20),(31,-38),
-                      (4,-39)],10.6,.18,"Carbon",.08,18,body,.8)
+    facet("Shoulder",[(6,-23),(11,-13),(19,-9),(25,-11),(32,-20),(29,-26),
+                      (23,-28),(17,-37),(4,-39)],10.6,.18,"Carbon",.08,18,body,.8)
     facet("Pauldron",[(14,-17),(18,-10),(24,-11),(31,-19),(27,-23),(20,-23)],
           11.8,.17,"Titanium",.06,9,body,.46)
     facet("Shoulder stripe",[(21,-11),(23,-11.3),(30,-19),(28,-20)],
           12.1,.17,"Brass",.06,1,body)
+    # Terminate the fixed collar before the separate upper-arm shell.
+    # The return of the plate exposes a ribbed insert below the clavicle.
+    facet("Scapular frame",[(15.7,-16.2),(18.7,-11.6),(26.9,-19.2),
+                            (26.1,-22.3),(19.9,-23.1),(16.4,-20.4)],
+          12.34,.17,"Ceramic",.06,1.4,body,.19)
+    facet("Clavicle ridge",[(16.1,-16.3),(18.8,-12.3),(25.9,-19.1),
+                             (23.9,-19.6),(18.9,-15.4),(17.2,-17.1)],
+          12.69,.17,"Violet" if s < 0 else "Palladium",.06,.76,body,.11)
+    for i in range(4):
+        x = 18.2+i*1.52
+        y = -16.7-i*1.22
+        facet("Clavicle fin",[(x,y),(x+.82,y-.67),(x-.2,-21.6),(x-1,-21.2)],
+              12.66,.17,"Titanium",.06,.8,body,.09)
+    for x,y in [(18.8,-13.6),(24.9,-20.9)]:
+        screw(s*x,y,12.76-.17*x-.06*y,body)
+    for i in range(3):
+        x,y = 25.6-i*1.7,-23.1-i*2.85
+        facet("Flank lamella",[(16,y-.2),(x,y),(x-1.6,y-2.85),(14.6,y-5)],
+              13.82-i*.32,.19,"Aubergine",.035,3.8,body,.18)
+        facet("Flank lip",[(16.5,y-.56),(x-.62,y-.35),(x-1.07,y-1.07),(16.5,y-1.48)],
+              14.06-i*.32,.19,"Titanium",.035,.7,body,.07)
+    for i in range(2):
+        conduit("Thorax braid",[(s*(26+i),-19,7),(s*(26.3+i),-23.4,9),
+                (s*(24.5+i),-27.6,8.5),(s*(20.2+i),-31.3,7.8),
+                (s*17,-34.2+i,6.6)],.39 if i else .55,"Brass" if i else "Carbon")
     facet("Yoke",[(17,-11),(22,-9),(30,-12),(33,-17),(29,-21),(23,-15)],
           12.35,.17,"Aubergine",.06,15,body,.38)
     facet("Yoke trim",[(18,-11),(22,-9),(30,-12),(29,-13),(22,-10.7)],
@@ -389,7 +414,9 @@ def segment(name, parent, x, y, length, radius, side):
     part = pivot(name+side,parent)
     part.location = point(x,y,0)
     w = radius
-    disc("Axle",(0,0,0),w*.8,2*w,"Carbon",part,"side",.45)
+    # The shoulder shell descends along x+y=13. Keep the end of the
+    # cylinder underneath that chamfer even when viewed from above.
+    disc("Axle",(0,0,0),w*.8,(1.55 if name=="Arm" else 2)*w,"Carbon",part,"side",.45)
     disc("Bearing",(0,0,0),w*.58,2*w+.8,"Titanium",part,"side",.28)
     disc("Housing",(0,-length*.5,0),w*.74,length,"Carbon",part,"up",.6)
     if name in ("Arm","Forearm"):
@@ -491,10 +518,39 @@ for s, side in [(-1,"R"),(1,"L")]:
     # Floating shoulder armour rotates with the upper arm around its axle.
     plate("Epaulette", [(-6,4),(-2,9),(5,8),(10,3),(9,-7),(4,-11),(-4,-7)],
           lambda x,y:10-.23*x-.06*y,17,"Aubergine",arm,.74,s)
+    def cap(label, outline, lift, depth, mat):
+        # Bend the facing onto the upper chamfer, in arm-local space.
+        verts = [point(s*(7.5+(u+h)*.7071),5.5+(h-u)*.7071,v)
+                 for h in (lift,lift-depth) for u,v in outline]
+        n = len(outline)
+        faces = [list(range(n)), list(range(n,2*n))]
+        for i in range(n):
+            j = (i+1)%n
+            faces.append((i,j,n+j,n+i))
+        solid(label,verts,faces,mat,arm,.105)
+
+    cap("Cap seal",[(-2.6,-6.8),(2.6,-6.8),(2.6,4.6),(1.2,6.1),(-2.6,6.1)],.32,.68,"Carbon")
+    cap("Cap facing",[(-2.31,-6.4),(2.27,-6.4),(2.27,4.4),(1,5.7),(-2.31,5.7)],.61,.62,"Ceramic")
+    for z in (-4.8,-3.1,-1.4,.3):
+        cap("Cap fin",[(-1.83,z),(1.76,z+.58),(1.76,z+1.23),(-1.83,z+.65)],.83,.41,"Titanium")
+    cap("Cap accent",[(-1.86,3.8),(1.56,4.33),(.78,5.23),(-1.86,5.23)],.78,.44,"Brass")
     plate("Shoulder guard", [(-5,3),(-1,8),(5,7),(9,2),(8,-5),(3,-8),(-4,-5)],
           lambda x,y:11-.23*x-.06*y,2,"Brass",arm,.45,s)
     plate("Shoulder inset", [(-4,3),(-1,7),(3,6),(6,2),(4,1),(1,4)],
           lambda x,y:11.42-.23*x-.06*y,1,"Titanium",arm,.15,s)
+    # Break the ochre shell into a service hatch and an outer return.
+    for label, outline, front, mat in [
+        ("Guard seal", [(-3.3,1.9),(1,3.2),(3.8,.18),(7,1.6),(6.7,-1.7),
+                        (2.1,-3.18),(-3.1,-1.34)],11.24,"Carbon"),
+        ("Guard hatch", [(-2.95,1.5),(.86,2.77),(3.7,-.31),(6.61,1),
+                         (6.28,-1.39),(2.14,-2.74),(-2.78,-1.03)],11.53,"Aubergine"),
+        ("Guard sill", [(-3.7,-3.6),(3,-5.85),(7.5,-4),(3.1,-7.12)],
+         11.31,"Ceramic")]:
+        plate(label,outline,lambda x,y:front-.23*x-.06*y,.72,mat,arm,.105,s)
+    for j in range(3):
+        x = -.96 + j*1.03
+        plate("Guard tally",[(x,1.27),(x+.57,1.07),(x-.03,-.73),(x-.58,-.54)],
+              lambda x,y:11.67-.23*x-.06*y,.28,"Brass" if j == 0 else "Titanium",arm,.052,s)
     for x,y in [(6,-3),(-2,-3)]:
         screw(x*s,y,11.06-.23*x-.06*y,arm)
     forearm = segment("Forearm",arm,0,-35,31,8.5,side)

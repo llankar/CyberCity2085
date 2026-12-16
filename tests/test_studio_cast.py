@@ -796,18 +796,33 @@ def test_wraith_helmet_clears_chassis_rails_during_dialogue():
 
 
 def test_wraith_shoulder_guards_move_with_their_own_arm():
-    raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics/wraith_studio.glb").read_bytes()
-    length = struct.unpack_from("<I", raw, 12)[0]
-    nodes = json.loads(raw[20:20+length])["nodes"]
+    doc, vectors = studio_geometry("wraith")
+    nodes = doc["nodes"]
 
     def attached(label, prefix):
         pivot = next(node for node in nodes if node["name"] == label)
         return [i for i in pivot["children"]
                 if "mesh" in nodes[i] and nodes[i]["name"].startswith(prefix)]
 
-    for part in ("Epaulette", "Shoulder guard", "Shoulder inset"):
+    for part in ("Epaulette", "Shoulder guard", "Shoulder inset",
+                 "Guard seal", "Guard hatch", "Guard sill", "Cap seal", "Cap facing", "Cap accent"):
         left, right = (attached("Arm"+side, part) for side in "LR")
         assert len(left) == len(right) == 1 and left != right
+    for side in "LR":
+        assert len(attached("Arm"+side, "Guard tally")) == 3
+        assert len(attached("Arm"+side, "Cap fin")) == 4
+        # The glTF cylinder rotates -90 degrees about Z. Check clearance
+        # along the 45 degree chamfer rather than its front projection.
+        for label in ("Axle", "Bearing"):
+            index, = attached("Arm"+side, label)
+            node = nodes[index]
+            assert node["rotation"] == pytest.approx([0, 0, -2**-.5, 2**-.5])
+            surface, = doc["meshes"][node["mesh"]]["primitives"]
+            points = vectors(surface["attributes"]["POSITION"], 3)
+            assert max(abs(y)-x for x, y, _ in points) < .129
+    for part, count in (("Scapular frame", 2), ("Clavicle ridge", 2), ("Clavicle fin", 8),
+                        ("Flank lamella", 6), ("Flank lip", 6), ("Thorax braid", 4)):
+        assert len(attached("Chassis", part)) == count, part
     assert len(attached("Chassis", "Collar loom")) == 6
     assert len(attached("Chassis", "Neck spindle")) == 1
     assert len(attached("Pelvis", "Abdominal wrap")) == 4
