@@ -7,14 +7,14 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from studio_human import (apply, export_actor, grid, hair, leather,
+from studio_human import (apply, export_actor, grid, leather,
                           shell, smooth, sphere, steel, tube)
 
 
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from studio_human import body, material, position
-from studio_groom import undercut
+from studio_groom import shade_locks, undercut
 from studio_tailoring import fabric_uv, torso
 
 knit = material("Mulberry jersey", (.105,.033,.122))
@@ -321,7 +321,20 @@ for side in [-1,1]:
                 sphere("Stud",armour(u,v,.072),(.031,.031,.018),steel,torso)
 
 # Hair cap and swept locks are attached to the same head joint.
-scalp = undercut(tree,hair)
+hair = [material("Auburn", (.286*f, .044*f, .012*f), .50)
+        for f in (.24, .56, .94, 1.36, 1.92)]
+scalp = undercut(tree,hair,feather=True)
+
+
+def comb(path):
+    # Relax the abrupt changes of tangent where the scalp rays converge
+    # at the crown. Pin the hairline and the tucked end of the lock.
+    points = np.array(path)
+    for _ in range(3):
+        points[1:-1] = .25*(points[:-2]+2*points[1:-1]+points[2:])
+    return points
+
+
 # Fan out from the part and settle into the back of the skull.
 # The same surface projection controls the crown and each tapered tip.
 for i in range(354):
@@ -335,8 +348,10 @@ for i in range(354):
         h = .07+.18*t+(.84-.52*spread)*math.sin(t*math.pi)
         thickness = .019+rise*math.sin(math.pi*t)**.86
         x,y,z = scalp(a,h,thickness)
-        path.append((x+.10*(1-t)**3,y+.12*(1-t)*math.sin(math.pi*t),z))
-    tube("Lock",path,random.uniform(.006,.019),random.choice(hair),"Head",True)
+        arc = math.sin(math.pi*t)
+        drift = .24*math.sin(1.75*math.pi*t)*arc*(1-spread**2)
+        path.append((x+.10*(1-t)**3-drift,y+.12*(1-t)*arc,z))
+    tube("Lock",comb(path),random.uniform(.005,.016),random.choice(hair),"Head",True)
 
 # Cross the part with a finer layer. Keep the centre line under the
 # outer sweep at the temples and let short tips break the silhouette.
@@ -349,7 +364,22 @@ for i in range(84):
         h = .17+1.53*t
         x,y,z = scalp(0,h,.024+height*sweep)
         path.append((x+offset+.12*(1-t)-.15*sweep,y,z))
-    tube("Lock",path,random.uniform(.004,.016),random.choice(hair),"Head",True)
+    tube("Lock",comb(path),random.uniform(.004,.014),random.choice(hair),"Head",True)
+
+# Bridge the part with continuous arcs. Keep the centre swept to the
+# actor's right, then tuck the ends beneath the hair at the back.
+rng = random.Random(4901)
+for i in range(124):
+    offset = rng.uniform(-.34,.30)
+    rise = rng.uniform(.13,.25)-.60*offset**2+.023*math.cos(27*offset)
+    wave = rng.uniform(.055,.13)
+    path = []
+    for t in np.linspace(0,1,33):
+        arch = math.sin(math.pi*t)
+        x,y,z = scalp(0,.12+1.62*t,.019+rise*arch)
+        curve = .21*math.sin(1.78*math.pi*t+offset)*arch
+        path.append((x+offset+.16*(1-t)-wave*arch-curve,y+.03*arch,z))
+    tube("Lock",comb(path),rng.uniform(.003,.011),rng.choice(hair),"Head",True)
 
 # Sweep out from an off-centre part. Vary crest height and length by bundle.
 for side, count in ((-1, 255), (1, 135)):
@@ -358,19 +388,24 @@ for side, count in ((-1, 255), (1, 135)):
         left = side < 0
         high = random.uniform(-.04,.04)
         loose = i < 15
-        crest = 8.13 + .265*u + high - (.20 if not left else 0)
+        crest = 8.25 + .265*u + high - (.23 if not left else 0)
+        crest += .068*math.sin(18*u)+.11*u
         end = 7.04 + .36*u if loose else 7.29 + .55*u
         start = .15 + side*(.13*u + random.uniform(-.055,.055))
-        reach = (.57 if left else .65) + random.uniform(-.06,.06)
+        reach = (.57 if left else .71) + random.uniform(-.06,.06)
+        if loose and not left:
+            end -= .23
+            reach += .025
         depth = 1.45-.24*u+random.uniform(-.03,.03)
         controls = [
             (start,7.42+high+.11*u,1.204-.13*u),
-            (start+.16*side*u,crest,depth+.17),
+            (start+.16*side*u,crest,depth+.17+.055*math.cos(17*u)),
             (side*reach,crest-.18,depth),
             (side*(reach+.04),end,depth-.03 if loose else .75-.46*u)]
         path = [tuple(sum(math.comb(3,k)*t**k*(1-t)**(3-k)*np.array(p)
                           for k,p in enumerate(controls))) for t in np.linspace(0,1,24)]
-        tube("Lock",path,random.uniform(.002,.006) if loose else random.uniform(.005,.019),
-             random.choice(hair),"Head",True)
+        tube("Lock",path,random.uniform(.002,.006) if loose else random.uniform(.004,.015),
+             random.choice(hair[1:]),"Head",True)
 
+shade_locks()
 export_actor(hair)

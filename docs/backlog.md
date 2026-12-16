@@ -1652,6 +1652,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-TACTICAL Corriger le haut de manche traversant la patte de Rook et examiner les points colores sur cheveux a distance.
 - [ ] CINE-MATERIALS Verifier les coutures sur le mouvement complet, les reflets des cheveux et la ressemblance au portrait Arcade.
 - [ ] CINE-MATERIALS Affiner la ligne des cheveux de Longshot et fermer la separation au sommet.
+- [ ] CINE-LONGSHOT-STUDIO Affiner les pointes des cheveux, le regard et le jeu facial de Longshot. Verifier la version distribuee.
 - [ ] CINE-INTRO Revoir les plans des autres cartes et les accessoires de chaque agent dans le jeu livre.
 - [ ] CINE-INTRO Corriger le sommet roux des cheveux de Null en plongee.
 - [ ] CINE-INTRO Corriger le contraste peau et tempes en lumiere tactique. Verification artistique globale ouverte.

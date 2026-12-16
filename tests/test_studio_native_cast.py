@@ -29,7 +29,7 @@ def closing_frame(tmp_path, filename, actor, *options):
     handoff = studio_handoff(tmp_path / "mission.json", filename)
     result = subprocess.run(
         [engine, "--quit-after", "200", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
-         "--audio-driver", "Dummy", "--resolution", "1920x1080", "--script",
+         "--audio-driver", "Dummy", "--borderless", "--resolution", "1920x1080", "--script",
          "res://tests/studio_arrival_review.gd", "--", str(handoff), str(tmp_path / "shot-"), *options],
         capture_output=True, text=True, timeout=120,
     )
@@ -133,7 +133,7 @@ def test_native_studio_cast(tmp_path, filename, render):
         pytest.skip("Godot is required")
     handoff = studio_handoff(tmp_path / "mission.json", filename)
     capture = tmp_path / "squad.png"
-    display = ["--audio-driver", "Dummy", "--resolution", "1920x1080"] if render else ["--headless"]
+    display = ["--audio-driver", "Dummy", "--borderless", "--resolution", "1920x1080"] if render else ["--headless"]
     result = subprocess.run(
         [engine, *display, "--quit-after", "200", "--path",
          str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--script",
@@ -160,12 +160,12 @@ def test_native_studio_cast(tmp_path, filename, render):
             assert 97 < wall.mean[0] < 122
             # At board scale the copper crowns are only a few pixels wide.
             # Check the interiors so the blue wall cannot trigger the test.
-            for box in ((1110, 279, 1124, 292), (1195, 220, 1211, 232)):
+            for box in ((1110, 281, 1124, 292), (1195, 220, 1211, 232)):
                 crown = shot.crop(box).convert("RGB")
                 red, green, blue = crown.split()
                 assert ImageStat.Stat(red).mean[0] > 45
-                assert sum(max(g, b) > r + 15 for r, g, b in zip(
-                    red.tobytes(), green.tobytes(), blue.tobytes())) <= 1
+                assert all(max(g, b) <= r + 15 for r, g, b in zip(
+                    red.tobytes(), green.tobytes(), blue.tobytes()))
     for i, name in enumerate(("rook", "longshot", "oracle", "null", "wraith-7")):
         assert f"CAST p{i} {name} " in log, log
         assert f"IMPACT p{i} true CoverStudy " in log, log

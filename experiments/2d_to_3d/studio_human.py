@@ -49,8 +49,6 @@ trim = material("Antique copper", (0.42, 0.17, 0.076), 0.38, 0.69)
 steel = material("Brushed titanium", (0.12, 0.15, 0.18), 0.38, 0.72)
 drill, facing, braid = leg_finish(actor, material)
 teal = material("Enamel", (0.08, 0.58, 0.61), 0.33)
-hair = [material("Auburn", (0.147 * f, 0.029 * f, 0.010 * f), 0.50)
-        for f in (0.38, 0.71, 0.94, 1.32, 1.88)]
 eye = material("Eye", (0.18, 0.135, 0.117), 0.22)
 iris = material("Iris", (0.072, 0.148, 0.165), 0.28)
 black = material("Pupil", (0.004, 0.002, 0.002), 0.2)

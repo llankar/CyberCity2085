@@ -666,3 +666,7 @@ At all three Data Vault samples the sleeve cap (red) broke through the epaulette
 ### Coloured flecks at board scale v69
 
 Clamp the input to the cubic rim term before exponentiation. In a frozen Police Records camera, removing the rim and turning off MSAA separately suppressed the speckles. Keep antialiasing and preserve the original highlight at valid angles. Across 16 Idle phases the number of pixel samples with green or blue above red by more than 15 fell from 166 to 5 inside Longshot's crown and from 1 to 0 inside Rook's. The review sheet shows four phases before and after. The test checks the interior only. SDL logged a controller warning.
+
+### Longshot copper sweep v26
+
+Added crown bridges, relaxed the projected arcs and introduced measured strand occlusion. The first shaded pass looked too dark. Adjusted the copper palette in the editable asset and reviewed the new colour and geometry passes alongside Arcade male_49. For 16 identical tactical poses, applying the corrected rim to the new hair reduced green or blue outliers from 265 to zero on Longshot and one to zero on Rook. Exclude the top two rows of the earlier Longshot sample as they catch the wall during the idle motion. The revised test requires zero outliers. The montage is silent and contains 840 frames. Edge locks remain stylised. SDL logged a controller warning.

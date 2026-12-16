@@ -285,7 +285,7 @@ def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
         assert min(values) < .85 * max(values), label
 
 
-@pytest.mark.parametrize("agent", ["oracle", "null", "rook"])
+@pytest.mark.parametrize("agent", ["oracle", "null", "rook", "longshot"])
 def test_projected_hair_is_bound_to_the_head(agent):
     raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics" / f"{agent}_studio.glb").read_bytes()
     length = struct.unpack_from("<I", raw, 12)[0]
@@ -301,7 +301,7 @@ def test_projected_hair_is_bound_to_the_head(agent):
         prim, = doc["meshes"][node["mesh"]]["primitives"]
         attrs = prim["attributes"]
         assert "TEXCOORD_0" in attrs
-        if agent in ("rook", "null") and label.startswith("Lock"):
+        if agent in ("rook", "null", "longshot") and label.startswith("Lock"):
             shade = doc["accessors"][attrs["COLOR_0"]]
             assert shade["count"] == doc["accessors"][attrs["POSITION"]]["count"]
             view = doc["bufferViews"][shade["bufferView"]]

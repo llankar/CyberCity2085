@@ -177,3 +177,12 @@ The GLB contains the shoulder coordinates. Godot applies the original ink
 drawing to the right arm using the second UV layer. The full design is
 an interpretation of the part visible in the small Arcade portrait.
 The Blender preview alone does not reproduce the runtime skin shader.
+
+### Copper sweep v26
+
+The Longshot generator owns the copper palette. The scalp supplies the
+root positions, with bridges across the crown and a longer loose lock at
+the temple. Preserve the Depth vertex colour on the five joined meshes.
+It controls the exposure of the sheltered strands. Inspect the result in
+Godot using longshot-dialogue-v26.mp4 and longshot-dialogue-v26-clay.mp4.
+The silhouette still reads as individual thick locks at very close range.
