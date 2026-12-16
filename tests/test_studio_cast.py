@@ -509,6 +509,9 @@ def test_longshot_collar_returns_under_harness_and_closes_at_nape():
 
     assert len(surfaces("Inner piping")) == 4
     assert len(surfaces("Lapel tab")) == 6
+    thread, = surfaces("Collar stitch")
+    for sign in (-1, 1):
+        assert sum(sign*x > .09 and y > 1.4 for x, y, z in thread) > 80
     left, right = surfaces("Raised lapel")
     for panel in (left, right):
         # At the throat the opening narrows, then the lower tip folds
@@ -517,6 +520,9 @@ def test_longshot_collar_returns_under_harness_and_closes_at_nape():
         assert min(x for x, y, z in front if 1.33 < y < 1.36) < .075
         assert min(x for x, y, z in front if y < 1.30) > .085
         assert 1.44 < max(y for x, y, z in panel) < 1.47
+        # The stand rolls back toward the neck above the shoulder.
+        upper = [abs(x) for x, y, z in panel if y > 1.42 and -.03 < z < .08]
+        assert .105 < max(upper) < .117
     def nape(panel):
         return {(round(y, 4), round(z, 4)) for x, y, z in panel if abs(x) < .001}
     assert len(nape(left) & nape(right)) >= 24
@@ -718,6 +724,7 @@ def test_null_fringe_moves_only_below_the_hairline():
 
 @pytest.mark.parametrize("scene,marker", [
     ("studio_fringe", "FRINGE_DELAY_OK"),
+    ("studio_lapel", "COLLAR_SIDES 168"),
     ("studio_hoops", "HOOP_CLEARANCE 168 frames"),
     ("studio_question", "QUESTION_POSES_OK 168 x 3"),
 ])

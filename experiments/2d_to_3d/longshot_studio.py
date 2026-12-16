@@ -23,6 +23,7 @@ binding = material("Purple binding", (.054,.016,.072))
 web = material("Carbon webbing", (.019,.014,.026))
 edge = material("Graphite edging", (.054,.047,.07))
 violet = material("Violet enamel", (.43,.021,.285))
+lapel_thread = material("Smoked mauve thread", (.225,.105,.17), .85)
 plate = material("Blued plate", (.076,.081,.11))
 tree = BVHTree.FromPolygons([v.co for v in body.data.vertices],
                             [p.vertices[:] for p in body.data.polygons])
@@ -247,6 +248,13 @@ for side in [-1,1]:
         height = 4.78+1.24*f+.38*t-.59*f*math.exp(-t*11)
         height += smooth(.08,1.,f)*(.24*fold-.065*t)*smooth(0,.49,t)
         depth = .17+(1.11+.12*f)*math.cos(angle)+(.46-.29*f)*math.exp(-t*7)
+        # Roll the standing leather back towards the neck above the
+        # harness. The throat, rear join and shoulder anchors stay put.
+        stand = smooth(.22,.96,f)*smooth(.025,.25,t)*smooth(.99,.57,t)
+        radius -= .173*stand
+        radius -= .038*math.exp(-((f-.72)/.18)**2)*fold
+        height += .067*stand*(1.-t)
+        depth += .116*stand*math.sin(3.1*t-1.11)
         return (side*radius*math.sin(angle),height,depth)
     rows = [[lapel(t,f) for t in np.linspace(0,1,60)] for f in np.linspace(0,1,24)]
     panel("Raised lapel",rows,leather,.009)
@@ -273,6 +281,12 @@ for side in [-1,1]:
     for level, width, fabric in [(.889,.021,web),(.847,.008,edge)]:
         tube("Inner piping",[facing(t,level,.047) for t in np.linspace(.01,1,93)],
              width,fabric,torso)
+    # Saddle stitches follow both faces of the turned edge. Leave room
+    # at the front for the three enamel tabs and stop at the nape.
+    for t in np.linspace(.207,.986,33):
+        for lift in (-.046,.046):
+            tube("Collar stitch",[facing(t+dt,.935,lift) for dt in (0,.008,.016)],
+                 .0075,lapel_thread,torso,sides=5)
     for t in (.103,.136,.169):
         tube("Lapel tab",[facing(t,f,.041) for f in np.linspace(.85,1,9)],.036,violet,torso)
 

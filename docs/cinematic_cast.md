@@ -991,3 +991,7 @@ Matched the uncovered side of the head and undercut to the projected cheek. Rest
 ### Auburn fibres v146
 
 Longshot has a finer layer over the crest and shorter loose ends returning to the brow. The first free tips looped too far out. The final set uses a smoother bend and four-sided secondary fibres. GLB size fell from 54884832 to 51349440 bytes versus the dense prototype. Rebuilt Longshot.blend. Reviewed the bridge, the native Arcade portrait and six dialogue phases in colour and clay. First movie writer previews were 720p. Re-recorded both in an isolated 1080p project. Each silent HD MP4 contains 168 frames at 24 fps. Controller warning persists. The head reads darker than Arcade and the collar still flares. No art signoff.
+
+### Longshot collar v147
+
+Reduced the upper half width from 131 to 113 mm and added mauve saddle stitches on both faces. The tighter trial gave 4.49 mm of lateral clearance at frame 67. The final rig measured 7.05 mm on that side and 17.86 mm on the other. The headless check samples posed skin vertices against the side panels in chest space over 168 frames. It does not test all triangle intersections or the open front. Inspected 32 walk views, bridge 15, Arcade and six colour and clay dialogue samples. The matching silent HD renders contain 168 frames each. The old bridge patch included the new binding, so the amended test keeps the original contrast limits on the inner leather and checks the thread separately. Controller warning persists. No art signoff.

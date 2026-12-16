@@ -69,7 +69,8 @@
         "godot/combat_missions_ui/tests/studio_hoops.gd",
         "godot/combat_missions_ui/scripts/studio_stage.gd",
         "godot/combat_missions_ui/shaders/studio_reflections.gdshader",
-        "godot/combat_missions_ui/scripts/studio_stride.gd"
+        "godot/combat_missions_ui/scripts/studio_stride.gd",
+        "godot/combat_missions_ui/tests/studio_lapel.gd"
       ],
       "tests": [
         "Four 1024 square packed RGBA maps verified. Native Godot shots recorded.",
@@ -140,7 +141,8 @@
         "42 passed, 142 deselected. Four editable rigs and GLBs rebuilt. 4 x 8 thumb crops clear. Lobby 111 frames 1920x1080.",
         "10 native and GPU tests passed, 83 deselected. 111 frames at 1920x1080, board restored at frame 101.",
         "15 targeted tests passed, 248 deselected. Bridge, lobby and 5.5 second studio angle inspected.",
-        "34 passed, 230 deselected. Colour and neutral 1920x1080 at 24 fps, 168 frames each. Bridge 15 GPU inspected."
+        "34 passed, 230 deselected. Colour and neutral 1920x1080 at 24 fps, 168 frames each. Bridge 15 GPU inspected.",
+        "52 passed and 1 failed, 212 deselected. Reframed the leather crop to exclude the new binding and checked thread separately. 3 targeted reruns passed including the failure, 262 deselected."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -216,7 +218,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/thumb143.png, cuffs143.png, checked143*.png, bare143rook.png, lobby143motion.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare144.png, lobby144.mp4, sweep144.png, bridge15v144.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/tintcompare145.png and dialogue145.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-v146-hd.mp4, longshot-v146-hd-clay.mp4, arcade146.png, bridge146.png. Editable longshot-studio/Longshot.blend."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-v146-hd.mp4, longshot-v146-hd-clay.mp4, arcade146.png, bridge146.png. Editable longshot-studio/Longshot.blend.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/collar147.png, arcade147.png, walk147longshot.png, longshot-v147-hd.mp4 and longshot-v147-hd-clay.mp4. Rebuilt Longshot.blend."
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -286,7 +289,8 @@
         "Inspect skin under moving light, cuff shadows and finger profiles, especially when obscured by props. Revalidate maps.",
         "Check hair silhouette, underarm shadow and ear-to-cheek transition on the five rigs. Recheck all missions with updated rigs.",
         "Check temple and jaw while turning and soften the uniform clumps above the brow.",
-        "Tactical tips still separate in profile. Darker hair and wider collar than Arcade. Other agents and all map approvals still pending."
+        "Tactical tips still separate in profile. Darker hair and wider collar than Arcade. Other agents and all map approvals still pending.",
+        "The lateral envelope excludes the front and back. Check the stand from below and refine the rigid back panels. Native matrix 23 started."
       ]
     },
     {
@@ -1124,7 +1128,8 @@
         "docs/cinematic_cast.md",
         "experiments/2d_to_3d/studio_outerwear.py",
         "godot/combat_missions_ui/scripts/studio_materials.gd",
-        "godot/combat_missions_ui/tests/studio_fringe.gd"
+        "godot/combat_missions_ui/tests/studio_fringe.gd",
+        "godot/combat_missions_ui/tests/studio_lapel.gd"
       ],
       "tests": [
         "python -m pytest -q tests/test_longshot_closeup.py tests/test_longshot_studio.py - 5 passed",
@@ -1149,7 +1154,8 @@
         "46 selected tests passed with GPU including bridge entry, rig, eye contact and dialogue tests. 209 deselected.",
         "v131 GPU Longshot and motion selection 47 passed 209 deselected. 30 rear samples. Godot 168 frames per pass.",
         "15 targeted tests passed, 248 deselected. Bridge, lobby and 5.5 second studio angle inspected.",
-        "34 passed, 230 deselected. Colour and neutral 1920x1080 at 24 fps, 168 frames each. Bridge 15 GPU inspected."
+        "34 passed, 230 deselected. Colour and neutral 1920x1080 at 24 fps, 168 frames each. Bridge 15 GPU inspected.",
+        "52 passed and 1 failed, 212 deselected. Reframed the leather crop to exclude the new binding and checked thread separately. 3 targeted reruns passed including the failure, 262 deselected."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-studio.mp4",
@@ -1186,7 +1192,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/jersey129.png, knit129.png, knit-cover129.png, longshot-dialogue-v39.mp4 and clay.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/harness131.png, back131.png, back-cover131.png, cast-five-v131.mp4 and arcade-five-v131.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/tintcompare145.png and dialogue145.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-v146-hd.mp4, longshot-v146-hd-clay.mp4, arcade146.png, bridge146.png. Editable longshot-studio/Longshot.blend."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-v146-hd.mp4, longshot-v146-hd-clay.mp4, arcade146.png, bridge146.png. Editable longshot-studio/Longshot.blend.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/collar147.png, arcade147.png, walk147longshot.png, longshot-v147-hd.mp4 and longshot-v147-hd-clay.mp4. Rebuilt Longshot.blend."
       ],
       "remaining": [
         "Break up regular crown locks, vary gaze and develop distinct vowel poses. Recheck against the Arcade reference before artistic acceptance.",
@@ -1208,7 +1215,8 @@
         "Check the rear harness ends and fine rib spacing. Review Null seams and pocket construction next.",
         "Full motion, cloth tension, lighting and final likeness still open.",
         "Check temple and jaw while turning and soften the uniform clumps above the brow.",
-        "Tactical tips still separate in profile. Darker hair and wider collar than Arcade. Other agents and all map approvals still pending."
+        "Tactical tips still separate in profile. Darker hair and wider collar than Arcade. Other agents and all map approvals still pending.",
+        "The lateral envelope excludes the front and back. Check the stand from below and refine the rigid back panels. Native matrix 23 started."
       ]
     },
     {

@@ -185,8 +185,12 @@ def test_longshot_bridge_arm_and_temple_fade(tmp_path):
     ]
     assert hair + 25 < roots < skin - 15, (hair, roots, skin)
     # The inner lapel should retain its pebbled grain away from the piping.
-    lapel = ImageStat.Stat(frame.crop((1039, 487, 1090, 546)))
+    lapel = ImageStat.Stat(frame.crop((1032, 485, 1084, 532)))
     assert 4.5 < lapel.stddev[0] < 12, lapel.stddev
+    # The turned edge sits above the harness. Check the mauve thread
+    # separately so its highlight cannot masquerade as leather grain.
+    seam = frame.crop((1032, 555, 1084, 567))
+    assert 20 < sum(r > 117 and r > g+18 for r, g, b in seam.getdata()) < 90
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
