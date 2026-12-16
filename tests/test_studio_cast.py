@@ -874,6 +874,14 @@ def test_longshot_rear_yoke_stays_outside_the_hip_panels():
         jacket = points("Jacket" + suffix)
         yoke = points("Yoke" + suffix)
         binding = points("Rear binding" + suffix)
+        # The lower edge rises over the hips and at the centre back.
+        # Both strap ends round off before reaching that edge.
+        def hem(lateral):
+            return min(y for x,y,z in jacket if abs(abs(x)-lateral) < .009 and z < 0)
+
+        assert .009 < hem(0) - hem(.085) < .017
+        assert .021 < hem(.19) - hem(.085) < .033
+        assert .009 < max(y for _,y,_ in binding) - min(y for _,y,_ in binding) < .014
         assert all(.86 < y < .88 and z < -.075 for x,y,z in binding)
         for height in (.88, .90, .94, .98, 1.02):
             for lateral in (.06, .085, .11):

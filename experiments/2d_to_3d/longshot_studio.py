@@ -215,8 +215,17 @@ for side in [-1,1]:
         a = .55+u*(math.pi-.55)
         s,c = math.sin(a),math.cos(a)
         y = .32+t*(4.42-.91*math.exp(-((a-1.54)/.54)**2))
+        # Arch over the hip and let the leather hang lower between the
+        # two rear straps. Ease the hem into the first webbing course.
+        hip = math.exp(-((a-1.62)/.43)**2)
+        vent = math.exp(-((a-math.pi)/.114)**2)
+        back = smooth(1.85,2.77,a)
+        y += (.31*hip-.082*back+.13*vent)*smooth(.21,0,t)
         width,front_z,back_z = vest_section(y)
         r = lift+.016*math.sin(13*y+3*s)*math.sin(math.pi*t)
+        # Turn the edge under the binding and bunch it above the hip.
+        r += (.045*math.exp(-((t-.038)/.024)**2)-.041*smooth(.031,0,t))
+        r += hip*.037*math.sin(48*t+5*a)*smooth(.23,.05,t)
         x = (width+r)*s**.80
         z = (front_z+back_z)*.5+((front_z-back_z)*.5+r)*math.copysign(abs(c)**.72,c)
         return side*x,y,z
@@ -226,6 +235,7 @@ for side in [-1,1]:
     for h in (0,1):
         tube("Armhole binding",[wrap(u,h,.032) for u in np.linspace(0,1,86)],.039,web,torso)
     tube("Armhole stitch",[wrap(u,.978,.044) for u in np.linspace(0,1,86)],.009,edge,torso)
+    tube("Side seam",[wrap(u,.034,.045) for u in np.linspace(0,1,122)],.009,edge,torso)
     for h in (.18,.44,.69):
         band = [[wrap(u,t,.072) for u in np.linspace(.075,.72,45)]
                 for t in np.linspace(h,h+.083,8)]
@@ -300,7 +310,10 @@ for side in [-1,1]:
         x += .09*smooth(4.2,5.55,y)
         width = .77-.12*rise+.16*smooth(4.5,3.8,y)
         h = f-.5
-        x += h*width
+        # Round both corners of the strap where it meets the rear hem.
+        heel_roll = smooth(6.91,math.pi+4.46,t)
+        y += heel_roll*(.088*(2*h)**4+.014*h)
+        x += h*width*(1-.12*heel_roll)
         # Blend the chest taper across t=0 instead of stepping at the
         # shoulder. Slope the pad towards the outside of the deltoid.
         taper = smooth(.93,-.33,t)

@@ -999,3 +999,7 @@ Reduced the upper half width from 131 to 113 mm and added mauve saddle stitches 
 ### Native formations v148
 
 Rechecked the v147 collar build against all 122 handoffs (92 environments). The five agents returned from 610 moves, 610 cover changes, 3660 stops and 1220 hits with 488 garment recoveries. All 30 proper nonempty subsets also passed on one map each with 75 further picks and 60 garment recoveries. Selected agents were placed first in reverse roster order with the rest in reserve. Reproduce a duo using `python -m tools.verify_studio_arrivals OUTPUT --squad null oracle --only city-interior-cybercity-inner-08-police-records`. Native logs and CSV under arrival-matrix-23 and arrival-formations-01. No artistic signoff inferred from headless checks.
+
+### Shaped leather hem v149
+
+Cut the side of the vest higher over the hips, eased the rolled edge into the webbing and rounded the two strap ends. Inspected 32 walk views and the matched side and rear crops in hem149.png (new version at right). Tested the exported curves and strap clearance. The rear remains fairly stiff and the hardware and seams still need review in motion. Gamepad calibration warning persists.
