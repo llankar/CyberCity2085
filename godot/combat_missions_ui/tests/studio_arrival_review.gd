@@ -258,10 +258,31 @@ func run() -> void:
 				quit(1)
 				return
 		surfaces[seat] = [side]
-	if "--check-residential" in args or "--check-overpass" in args:
+	if "--check-residential" in args or "--check-overpass" in args or "--check-flood" in args:
 		if not street or not street.material_override or (
 				street.material_override.get_shader_parameter("street") != street.mesh.surface_get_material(0).albedo_texture):
 			push_error("Missing original street artwork")
+			quit(1)
+			return
+	if "--check-flood" in args:
+		var water := 0
+		var panels := 0
+		var hubs := 0
+		for part: MeshInstance3D in intro.dressed_surfaces:
+			var finish := part.get_surface_override_material(0) as ShaderMaterial
+			if not finish:
+				quit(1)
+				return
+			if part.name == &"Flooded civic square water surface":
+				if finish.shader == street.material_override.shader and finish.get_shader_parameter("flooded") and street.material_override.get_shader_parameter("flooded"):
+					water += 1
+			elif part.get_parent().name == &"Occludable_bus_west":
+				panels += 1
+				if finish.get_shader_parameter("hub"):
+					hubs += 1
+			surfaces[part] = [0]
+		if water != 1 or panels != 33 or hubs != 4:
+			push_error("Missing flood or bus finish %d %d %d" % [water,panels,hubs])
 			quit(1)
 			return
 	if "--check-overpass" in args:

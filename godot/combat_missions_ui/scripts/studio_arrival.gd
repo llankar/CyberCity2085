@@ -44,6 +44,7 @@ var previous_time := 0.0
 var opening_scale := 1.
 var freeway := false
 var overpass := false
+var flooded := false
 
 func begin(scene: Node) -> bool:
 	mission = scene
@@ -176,6 +177,7 @@ func begin(scene: Node) -> bool:
 			entry.group.show()
 	freeway = scene.handoff.get("map",{}).get("key","") == "city-exterior-city-exterior-elevated-freeway"
 	overpass = scene.handoff.get("map",{}).get("key","") == "wasteland-waste-wasteland-city-03-collapsed-overpass"
+	flooded = scene.handoff.get("map",{}).get("key","") == "wasteland-waste-wasteland-city-04-flooded-civic-square"
 	fit_opening()
 	var holo_square: bool = scene.handoff.get("map",{}).get("key","") == "city-district-city-district-holo-square"
 	var deck: bool = scene.handoff.get("map",{}).get("key","") == "city-interior-city-interior-command-deck"
@@ -242,6 +244,18 @@ func dress_scenery(stage: SubViewport) -> void:
 		"city-plaza-cybercity-street-11-civic-plaza"]
 	for part: MeshInstance3D in stage.find_children("*","MeshInstance3D",true,false):
 		if not part.is_visible_in_tree() or part.material_override or not part.mesh:
+			continue
+		if flooded and part.get_parent().name == &"Occludable_bus_west":
+			if part.get_surface_override_material(0):
+				continue
+			var panel := ShaderMaterial.new()
+			panel.shader = preload("res://shaders/studio_bus.gdshader")
+			panel.set_shader_parameter("alloy",preload("res://scripts/studio_materials.gd").texture_for("alloy"))
+			panel.set_shader_parameter("hub",part.name.begins_with("Bus wreck hub"))
+			panel.set_shader_parameter("tyre",part.name.begins_with("Bus wreck grounded tire"))
+			panel.set_shader_parameter("painted",part.get_active_material(0).resource_name == "Corroded steel")
+			part.set_surface_override_material(0,panel)
+			dressed_surfaces[part] = 0
 			continue
 		if overpass and part.name.begins_with("Collapsed overpass ramp ") and part.mesh.get_surface_count() == 2:
 			var edge := part.get_active_material(1) as BaseMaterial3D
@@ -424,15 +438,23 @@ func dress_scenery(stage: SubViewport) -> void:
 				shade_foundation(part,0,-.025)
 			continue
 		var residential := map_key == "city-district-city-district-apartment-block" and part.name == "OriginalResidentialStreets"
-		if not street and source and source.albedo_texture and (
+		var water := flooded and part.name == "Flooded civic square water surface"
+		if source and source.albedo_texture and (not street or water) and not part.get_surface_override_material(0) and (
 				(residential and source.resource_name == "Residential original street floor")
-				or (overpass and part.name == "Plane" and source.resource_name == "Original avenue pavement")):
+				or ((overpass or flooded) and part.name == "Plane" and source.resource_name == "Original avenue pavement")
+				or (water and source.resource_name == "Flooded paving under shallow water")):
 			var pavement := ShaderMaterial.new()
-			pavement.shader = preload("res://shaders/studio_rubble.gdshader") if overpass else preload("res://shaders/studio_street.gdshader")
+			pavement.shader = preload("res://shaders/studio_street.gdshader") if residential else preload("res://shaders/studio_rubble.gdshader")
+			if flooded:
+				pavement.set_shader_parameter("flooded",true)
 			pavement.set_shader_parameter("street",source.albedo_texture)
 			pavement.set_shader_parameter("grit",preload("res://scripts/studio_materials.gd").texture_for("hide"))
-			part.material_override = pavement
-			street = part
+			if water:
+				part.set_surface_override_material(0,pavement)
+				dressed_surfaces[part] = 0
+			else:
+				part.material_override = pavement
+				street = part
 			continue
 		if (not apron and source and source.albedo_texture and not part.material_overlay
 				and not floor_name.is_empty() and part.name == "Plane" and source.resource_name == floor_name):
@@ -704,14 +726,16 @@ func frame_shot(time: float) -> void:
 		focus.y = lerpf(.94,1.47,reveal)*size
 		camera.position = focus+size*(direction*lerpf(2.68,1.47,reveal)+Vector3.UP*lerpf(2.08,1.31,reveal))
 		camera.fov = lerpf(31.,23.,reveal)
-	if overpass and facing == forward and not robotic and clearance >= 1.5:
-		# Track across the jacket towards the eyes as the actor comes to rest.
+	# Both exterior shots hold the first footfall before tracking to the eyes.
+	# Swing away from the car as Oracle reaches the far curb.
+	if facing == forward and not robotic and ((overpass and clearance >= 1.5) or (flooded and clearance > 5.)):
 		var approach := smoothstep(.82,3.8,time)
-		var angle := lerpf(1.13,.39,approach)
+		var angle := lerpf(.34,.81,approach) if flooded else lerpf(1.13,.39,approach)
 		var axis := forward*cos(angle)+lateral*sin(angle)
-		focus.y = lerpf(.98,1.49,approach)
-		camera.position = focus+axis*lerpf(2.42,1.59,approach)+Vector3.UP*lerpf(1.89,.83,approach)
-		camera.fov = lerpf(34.,21.,approach)
+		focus.y = lerpf(.89 if flooded else .98,1.49,approach)
+		var radius := lerpf(2.68,1.69,approach) if flooded else lerpf(2.42,1.59,approach)
+		camera.position = focus+axis*radius+Vector3.UP*lerpf(1.89,.83,approach)
+		camera.fov = lerpf(36. if flooded else 34.,21.,approach)
 	camera.look_at(focus)
 
 func pose(time: float) -> void:

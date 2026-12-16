@@ -1375,3 +1375,29 @@ The 122/122 historical native load matrix predates this pass. Artistic
 approval remains 0/122 intros, 0/5 characters and 0/9 tasks. Animation
 coverage unknown. Full suite and packaged campaign not run. SDL gamepad
 warning persists. Next inspect Flooded Civic Square in motion.
+
+### Oracle at Flooded Civic Square v228
+
+The first step was tight at the right toe (1074.71 px at 0.408 s).
+Held the camera wide before rotating towards the final three-quarter view.
+The bus now has a worn stripe, corroded seams, dark rubber and circular
+hub faces cut in the shader. The square source meshes remain unchanged.
+The car stood on a blurred rectangle crossing the water and street meshes.
+Both now share world-space ripples, fading into the original pavement.
+The first regular wave pattern was too conspicuous. Broke up the highlights
+using filtered surface noise. Ripples are static and the distant paving
+remains soft.
+
+Review files under E:/CyberCity2085-3d-runtime/previews/longshot-closeup.
+vs228.png compares both cameras at 0.54 and 3.7 s. Reviewed 20 samples
+from square228final.mp4 in square228final.png. Five agents present, frames
+9-18 in the first-step margin, 404 floor rays, board reveal after frame 101.
+The clip decodes to 111 frames at 1080p24. The GPU check tracks the water
+and 33 bus surfaces including four hubs through the return.
+
+Run tests/test_studio_native_cast.py with CYBERCITY_TEST_STUDIO_GPU=1 and
+-k "flooded_civic_square or overpass or residential". 4 passed (137 deselected), then 3 passed with -k apartment_block (138 deselected). No failures or skips.
+The 122/122 historical native load matrix predates this pass. Artistic
+approval remains 0/122 intros, 0/5 characters and 0/9 tasks. Animation
+coverage unknown. Full suite and packaged campaign not run. SDL gamepad
+warning persists. Reviewed plaza229.png at 0.54, 2.1 and 3.7 s. Next inspect Longshot in motion and the plain stall panels and feet behind him at Scavenger Plaza.

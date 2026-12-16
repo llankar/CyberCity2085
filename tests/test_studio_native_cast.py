@@ -277,6 +277,24 @@ def test_table_bases_and_thresholds(tmp_path, filename, actor, flags, box):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_flooded_civic_square_oracle_and_water_return(tmp_path):
+    from PIL import Image, ImageStat
+
+    frame = closing_frame(tmp_path, "wasteland_city_04_flooded_civic_square.png", "oracle",
+                          "--check-flood", "--return-frame")
+    with Image.open(tmp_path / "shot-0.54.png") as shot:
+        # Inspect the water under the car and past the edge of its contact shadow.
+        for box in [(1170, 550, 1420, 666), (1530, 550, 1640, 635)]:
+            patch = ImageStat.Stat(shot.crop(box).convert("RGB"))
+            r, g, b = patch.mean
+            assert 25 < r < 67 and b > g > r + 12
+            assert 5 < patch.stddev[2] < 23
+    r, g, b = ImageStat.Stat(frame.crop((873, 422, 1047, 550))).mean
+    assert r > 110 and r > g + 30 and g > b + 15
+    assert (tmp_path / "shot-tactical.png").is_file()
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_overpass_dust_and_rook_closeup(tmp_path):
     from PIL import Image, ImageChops, ImageFilter, ImageStat
 
@@ -969,6 +987,7 @@ def test_native_studio_cast(tmp_path, filename, render):
     ("city_district_tech_market.png", "--check-border", None),
     ("wasteland_inner_11_emergency_medbay.png", "--check-border --check-footfall", None),
     ("wasteland_city_03_collapsed_overpass.png", "--check-border --check-footfall", None),
+    ("wasteland_city_04_flooded_civic_square.png", "--check-border --check-footfall", None),
     ("city_district_riot_square.png", "--check-facade", None),
     ("city_exterior_neon_market_alley.png", "", None),
     ("cybercity_inner_08_police_records.png", "", None),

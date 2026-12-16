@@ -856,7 +856,8 @@
         "experiments/2d_to_3d/studio_base_layer.py",
         "godot/combat_missions_ui/shaders/studio_base_layer.gdshader",
         "godot/combat_missions_ui/tests/studio_coverage.gd",
-        "godot/combat_missions_ui/shaders/studio_rubble.gdshader"
+        "godot/combat_missions_ui/shaders/studio_rubble.gdshader",
+        "godot/combat_missions_ui/shaders/studio_bus.gdshader"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -932,7 +933,8 @@
         "v219. GPU warehouse_cases, lab_floor_cutaways and table_bases_and_thresholds in test_studio_native_cast. 5 passed, 0 failed or skipped, 130 deselected. Both native warehouse routes passed.",
         "v220. GPU concrete_returns and table_bases_and_thresholds 4 passed, 133 deselected. Three native routes passed.",
         "v225-226. Initial suite 287 passed, 62 skipped. GPU selection 21 passed. Geometry selection 5 passed. No failures. Separate runs overlap.",
-        "v227. 5 passed, 0 failed or skipped, 134 deselected. Rook full figure frames 9-18, 404 floor rays, board reveal."
+        "v227. 5 passed, 0 failed or skipped, 134 deselected. Rook full figure frames 9-18, 404 floor rays, board reveal.",
+        "v228. 4 passed (137 deselected), then 3 passed with -k apartment_block (138 deselected). No failures or skips. Oracle full figure frames 9-18, 404 floor rays, board reveal."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -1011,7 +1013,10 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/overpass226.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/overpass227.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs227.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/overpass227.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/overpass227.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/square228final.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs228.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/square228final.png"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -1084,7 +1089,8 @@
         "v219. Recheck shelf outlines and wall cutaway in motion. Next Longshot burned market block.",
         "v220. Check soft roof and distant plain blocks. Rook collapsed overpass blurred floor.",
         "v226. Maintain covered arms and torsos. Review cuffs, folds and collar in the remaining map arrivals with current models.",
-        "v227. Review dark ramp edge and next arrival at Flooded Civic Square."
+        "v227. Review dark ramp edge and next arrival at Flooded Civic Square.",
+        "v228. Review static water reflections and next arrival at Scavenger Plaza."
       ]
     },
     {
@@ -1421,7 +1427,11 @@
         "docs/reports/cinematic_cast_200.md",
         "experiments/2d_to_3d/studio_base_layer.py",
         "godot/combat_missions_ui/shaders/studio_base_layer.gdshader",
-        "godot/combat_missions_ui/tests/studio_coverage.gd"
+        "godot/combat_missions_ui/tests/studio_coverage.gd",
+        "godot/combat_missions_ui/scripts/studio_arrival.gd",
+        "godot/combat_missions_ui/shaders/studio_rubble.gdshader",
+        "godot/combat_missions_ui/shaders/studio_bus.gdshader",
+        "godot/combat_missions_ui/tests/studio_arrival_review.gd"
       ],
       "tests": [
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 28 passed, 0 failed or skipped. Colour and clay films, 168 frames at 1920x1080. Frames 0,31,74,89,118,167 and colour/clay comparison at 2.4s.",
@@ -1456,7 +1466,8 @@
         "v198. GPU Oracle plus dialogue_motion 57 passed 259 deselected. ORACLE_HAIR sweep frame 35, curl 37.",
         "v200. Decoded ten 1080p24 films of 168 frames and two 840-frame assemblies. Verified 840/840 full-frame hashes against the five colour sources.",
         "v210. 54 passed 269 deselected with GPU, including both collar masks across 168 frames. Holo Square return passed.",
-        "v225-226. Initial suite 287 passed, 62 skipped. GPU selection 21 passed. Geometry selection 5 passed. No failures. Separate runs overlap."
+        "v225-226. Initial suite 287 passed, 62 skipped. GPU selection 21 passed. Geometry selection 5 passed. No failures. Separate runs overlap.",
+        "v228. 4 passed (137 deselected), then 3 passed with -k apartment_block (138 deselected). No failures or skips. Oracle full figure frames 9-18, 404 floor rays, board reveal."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend",
@@ -1497,7 +1508,10 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle210hd-color.mp4, oracle210hd-clay.mp4, oracle210hd-color-portrait.png, arrival-oracle-210/results.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/turn226.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/humans226.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-dialogue226.mp4"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-dialogue226.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/square228final.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs228.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/square228final.png"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -1532,7 +1546,8 @@
         "v198. Check temple silhouette and complete the ongoing matrix including Wraith enamel.",
         "v200. See docs/reports/cinematic_cast_200.md for remaining actor-specific art checks.",
         "v210. Compare Oracle liner under different key angles, revisit hairline and Rook collar.",
-        "v226. Maintain covered arms and torsos. Review cuffs, folds and collar in the remaining map arrivals with current models."
+        "v226. Maintain covered arms and torsos. Review cuffs, folds and collar in the remaining map arrivals with current models.",
+        "v228. Review static water reflections and next arrival at Scavenger Plaza."
       ]
     },
     {
