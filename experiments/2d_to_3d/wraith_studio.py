@@ -514,6 +514,25 @@ def segment(name, parent, x, y, length, radius, side):
     return part
 
 
+def wrist_trim(forearm):
+    # Keep the moving palm clear of the fixed, fluted cuff. A broken
+    # brushed band catches the light as the hand rises to the receiver.
+    disc("Cuff reveal",(0,-27.12,0),6.99,.74,"Carbon",forearm,"up",.08)
+    disc("Cuff piping",(0,-27.09,0),7.04,.27,"Brass",forearm,"up",.05)
+    disc("Cuff lip",(0,-30.03,0),6.97,.38,"Palladium",forearm,"up",.07)
+    for i in range(12):
+        scale = plate("Cuff scale",[(-1.54,-27.69),(1.05,-27.69),(1.54,-28.18),
+                      (1.54,-29.64),(-1.06,-29.64),(-1.54,-29.16)],
+                      lambda x,y:7.02,.52,"Violet" if i%3==0 else "Ceramic",forearm,.10)
+        scale.rotation_euler.z = i*math.tau/12
+    # Inset and twin slashes follow the existing tapered bracer ridge.
+    plate("Bracer recess",[(-1.57,-13),(0,-11.9),(1.57,-13),(1.25,-20),
+          (0,-21.5),(-1.25,-20)],lambda x,y:10.54+.108*y,.34,"Carbon",forearm,.10)
+    for y in (-14,-16):
+        plate("Bracer flash",[(-1.18,y),(1.18,y-.82),(1.18,y-1.6),(-1.18,y-.78)],
+              lambda x,y:10.65+.108*y,.24,"Brass",forearm,.06)
+
+
 def gauntlet(forearm, side):
     suffix = "L" if side > 0 else "R"
     original = set(forearm.children)
@@ -554,6 +573,22 @@ def gauntlet(forearm, side):
         tip = hinge(f"Tip{j}",point(-side*1.14,y-.58,z),pad)
         tip.parent = root
         tip.location -= root.location
+        # Accent the distal plates in joint space so the narrow inlays
+        # fold with the fingers instead of sliding across the palm.
+        inset = layer("Digit inlay",[(3.18,y-.52),(3.10,y-1.25),(-.58,y-1.88),
+                      (-1.10,y-1.12)],z+1.29,.21,"Palladium",.065)
+        inset.parent = root
+        inset.location -= root.location
+        # The exposed face runs from (.17,.66) to (-1.09,3.46)
+        # in pad space. Leave the contact edge against the receiver bare.
+        rim = [(.40,-.64),(1.98,-.64),(2.32,-.28),(2.32,.64),(.40,.64)]
+        vertices = [point(side*(.17-.45*h+d),y+.66+h,z+w)
+                    for d in (.10,-.18) for h,w in rim]
+        faces = [list(range(5)),list(range(5,10))]
+        faces.extend((k,(k+1)%5,(k+1)%5+5,k+5) for k in range(5))
+        pad_trim = solid("Pad trim",vertices,faces,"Titanium",forearm,.075)
+        pad_trim.parent = tip
+        pad_trim.location -= root.location + tip.location
     layer("Thumb base",[(-.45,-35.8),(-4.54,-36.4),(-6.42,-40.46),
                         (-4.2,-42),(-.28,-39)],5.93,4.52,"Titanium",.51)
     disc("Thumb hinge",(-4.82*side,-40.56,4.1),1.6,3.8,"Carbon",forearm)
@@ -633,6 +668,7 @@ for s, side in [(-1,"R"),(1,"L")]:
     forearm = segment("Forearm",arm,0,-35,31,8.5,side)
     disc("Cuff",(0,-28,0),6.9,5,"Titanium",forearm,"up",.44)
     disc("Wrist",(0,-32,0),5,7,"Carbon",forearm,"up",.62)
+    wrist_trim(forearm)
     gauntlet(forearm,s)
 
 def dorsal_armour():
@@ -700,6 +736,10 @@ def dorsal_armour():
                 plate(label,[(-width,-13),(0,-11),(width,-13),(.65*width,-stop+2),
                              (0,-stop),(-.65*width,-stop+2)],
                       lambda x,y:-reach-.104*y+2.25,2.25,mat,parent,.21,s)
+        forearm = bpy.data.objects["ForearmL" if s>0 else "ForearmR"]
+        for y in (-15,-17,-19):
+            plate("Tendon mark",[(-.68,y),(.68,y-.52),(.68,y-1.19),(-.68,y-.67)],
+                  lambda x,y:-11.06-.104*y+.32,.32,"Brass",forearm,.058,s)
         for j in range(4):
             h = 11+6*j
             back("Lumbar lamella",[(.38,h+4.9),(14+.43*j,h+4.9),(12,h+1.6),(.38,h-.42)],

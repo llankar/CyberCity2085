@@ -193,7 +193,8 @@
         "v223. GPU walking_armour_exposure or sleeve_covers_deltoid 5 passed 196 deselected.",
         "v224. GPU native cast, walking armour, rear yoke, jersey, armhole, portrait, lobby and bridge 12 passed 336 deselected.",
         "v225-226. Initial suite 287 passed, 62 skipped. GPU selection 21 passed. Geometry selection 5 passed. No failures. Separate runs overlap.",
-        "v277. 22 passed plus corrected RoundedOpen inventory rerun passed, 7 reel tests passed. See cinematic_cast.md."
+        "v277. 22 passed plus corrected RoundedOpen inventory rerun passed, 7 reel tests passed. See cinematic_cast.md.",
+        "v284. 29 focused Godot and mesh tests plus 8 edit tests passed."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -311,7 +312,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/turn226.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/humans226.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-dialogue226.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/group277.png, canal277.mp4, cast277.mp4, inspect275.json"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/group277.png, canal277.mp4, cast277.mp4, inspect275.json",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/handpair284.png, wraith284.mp4, wraith284clay.mp4, group284.png, canal284.mp4 and inspect284.json"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -421,7 +423,8 @@
         "v223. Review Longshot lower back sheen and Rook sleeve stiffness in actual map lighting.",
         "v224. Check bright spine edge and arm shadows. Rook sleeve compression on backswing next.",
         "v226. Maintain covered arms and torsos. Review cuffs, folds and collar in the remaining map arrivals with current models.",
-        "v277. Review rear collar, hair silhouette and mechanical shoulder finishes. No additional artistic approvals."
+        "v277. Review rear collar, hair silhouette and mechanical shoulder finishes. No additional artistic approvals.",
+        "v284. Review napes and clothing motion. No new artistic approvals."
       ]
     },
     {
@@ -526,7 +529,8 @@
         "godot/combat_missions_ui/scripts/studio_arrival_prop.gd",
         "godot/combat_missions_ui/shaders/studio_arrival_prop.gdshader",
         "godot/combat_missions_ui/tests/studio_equipment.gd",
-        "tests/test_godot_combat_bridge.py"
+        "tests/test_godot_combat_bridge.py",
+        "tests/test_studio_dialogue_edit.py"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -624,7 +628,8 @@
         "v261. 57 recovery passed. 56 selected bridge, cast and arrival checks passed including 13 additional subtests. Native cast rerun after animation changes 3/3. GPU primary-secondary-primary 5/5, intro return 5/5 in server room.",
         "v262. 122 equipped starter-kit handoffs, native loading, arrival, return and cast checks passed. test_complete_arrival_matrix passed with equipment assertions.",
         "v269. Five targeted native GPU and headless tests passed, gear260 server room native cast passed. Partial formations and all_equipped_visuals passed (5 tests, 156 deselected).",
-        "v273. Native cast 3 passed including interrupted changes, 4 shell playbacks and GPU bridge texture test passed. See cinematic_cast.md for scope."
+        "v273. Native cast 3 passed including interrupted changes, 4 shell playbacks and GPU bridge texture test passed. See cinematic_cast.md for scope.",
+        "v284. 29 focused Godot and mesh tests plus 8 edit tests passed."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -732,7 +737,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/pose257.png",
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-262/results.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare269.mp4, intro269.png, gear269b.log and test269.log",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/bridgepair272.jpg, swap273.mp4, gear273.log, cast273.log, lens273.log, bridgecast272.log"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/bridgepair272.jpg, swap273.mp4, gear273.log, cast273.log, lens273.log, bridgecast272.log",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/handpair284.png, wraith284.mp4, wraith284clay.mp4, group284.png, canal284.mp4 and inspect284.json"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -825,7 +831,8 @@
         "v261. Refresh 122-map evidence for equipped actors. Review long silhouettes at close range and animation transitions across all variants.",
         "v262. Refresh GPU motion reviews of equipped arrivals. Headless results predate new Longshot hair.",
         "v269. Inspect hand transitions when switching equipment. Bridge end crop. Repeat 122-map validation for new poses.",
-        "v273. Check other arrival frames with current poses, remaining clothing and hand motion, dialogue shoulders. No new artistic approval."
+        "v273. Check other arrival frames with current poses, remaining clothing and hand motion, dialogue shoulders. No new artistic approval.",
+        "v284. Review napes and clothing motion. No new artistic approvals."
       ]
     },
     {
@@ -1298,7 +1305,8 @@
         "v243. 18 passed, 192 deselected. Wraith studio and tactical armour, reactor and gesture. See cinematic_cast.md.",
         "v244. 5 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md.",
         "v247. 6 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md.",
-        "v282. 30 samples checked by test_batch_samples_match_individual_takes, passed. Wraith full MP4 identical."
+        "v282. 30 samples checked by test_batch_samples_match_individual_takes, passed. Wraith full MP4 identical.",
+        "v284. 29 focused Godot and mesh tests plus 8 edit tests passed."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend",
@@ -1368,7 +1376,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/radio247.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast247.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/blends247.json",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/proof280 and wraith282/wraith_ssim.txt"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/proof280 and wraith282/wraith_ssim.txt",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/handpair284.png, wraith284.mp4, wraith284clay.mp4, group284.png, canal284.mp4 and inspect284.json"
       ],
       "remaining": [
         "Refine reactor and optics glow, armour details and review silhouette.",
@@ -1407,7 +1416,8 @@
         "v243. Check Wraith in the radio exchange. Review finish on the mantle and forearm.",
         "v244. Preserve Null and Rook. Check Longshot sleeve and collar relief, Oracle hair and Wraith forearm.",
         "v247. Preserve Null and Rook. Check Oracle hair and Wraith forearm, then Longshot gaze.",
-        "v282. Check rear neck seam and Wraith dark wrist finish. Multi-scene resource warning at exit."
+        "v282. Check rear neck seam and Wraith dark wrist finish. Multi-scene resource warning at exit.",
+        "v284. Review napes and clothing motion. No new artistic approvals."
       ]
     },
     {

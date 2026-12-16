@@ -2091,6 +2091,9 @@ def test_wraith_shoulder_guards_move_with_their_own_arm():
         wrist = next(n for n in nodes if n["name"] == "Forearm"+side)
         palm_index, = [i for i in wrist["children"] if nodes[i]["name"] == "Palm"+side]
         assert nodes[palm_index]["translation"] == pytest.approx([0, -.32, 0])
+        for part, count in (("Cuff scale", 12), ("Cuff lip", 1), ("Cuff piping", 1),
+                            ("Bracer recess", 1), ("Bracer flash", 2), ("Tendon mark", 3)):
+            assert len(attached("Forearm"+side, part)) == count, (side, part)
         for i in range(3):
             assert len(attached("Arm"+side, f"Slide{i}{side}")) == 1
         for label, count in (("Gauntlet", 1), ("Hand shield", 1), ("Hand rib", 3),
@@ -2102,6 +2105,8 @@ def test_wraith_shoulder_guards_move_with_their_own_arm():
             root = next(n for n in nodes if n["name"] == f"Digit{i}{side}")
             assert len(attached(root["name"], "Curled digit")) == 1
             assert f"Tip{i}{side}" in [nodes[k]["name"] for k in root["children"]]
+            assert len(attached(root["name"], "Digit inlay")) == 1
+            assert len(attached(f"Tip{i}{side}", "Pad trim")) == 1
             assert len(attached(f"Tip{i}{side}", "Finger pad")) == 1
         for limb, shell in [("Arm", "Upper sleeve"), ("Forearm", "Vambrace")]:
             pivot = limb + side

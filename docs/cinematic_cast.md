@@ -2173,3 +2173,32 @@ though Godot reported studio_materials.gd still referenced at process exit
 and controller initialization warnings. Single Wraith capture had only
 the controller warning. No changes to the game or saves in this batch.
 Approvals unchanged, 2/5 looks, 0/9 tasks, 0/122 intros.
+
+### v284 - Wraith-7 wrist and hand pass
+
+Current reel in E:/CyberCity2085-3d-runtime/previews/longshot-closeup: cast284.mp4,
+cast-dialogue284.mp4 and canal284.mp4. Only Wraith changed since v277.
+See handpair284.png at frame 64 (new right), wraith284.png and cuts284.png.
+Inspected the hand beside the helmet, the lift and return samples and
+four edits. The cuff now has twelve chamfered scales and a brass reveal.
+Both hands have inlays parented to the actual finger segments and the
+reverse forearm carries the three brass marks seen during the gesture.
+The inner wrist remains dark. The receiver contact envelope measured
+2.20 mm and the upper sleeve clearance 3.45 mm in studio_listen.gd.
+These are sampled clearance checks, not a full collision simulation.
+
+Blender 4.5.9 reopened Wraith-7.blend with 818 named meshes matching
+818 exported mesh names, plus nine checked pivots (inspect284.json).
+The Godot study and tactical actor share the replacement GLB.
+wraith284.mp4 and wraith284clay.mp4 each have 168 silent 1080p24 frames.
+Reviewed colour and neutral samples in proof284. All 840 dialogue
+frames matched the five source clips (dialogue284-frames.csv).
+
+With Godot on PATH, set CYBERCITY_TEST_STUDIO_GPU=1 and run pytest on
+tests/test_studio_cast.py and tests/test_studio_native_cast.py -k
+'wraith or reviewed_studio_closeup or test_native_studio_cast'. 29 passed,
+344 deselected. With CYBERCITY_STUDIO_REEL_DIR set to the preview directory
+and CYBERCITY_STUDIO_PROOF_DIR to proof284, tests/test_studio_dialogue_edit.py
+passed 8 cases. No skips. SDL gamepad and grouped material shutdown warnings
+persist. No full campaign or packaged test. 0/9 tasks, 2/5 looks, 0/122
+intros approved. Previous 122-map headless check predates current poses.
