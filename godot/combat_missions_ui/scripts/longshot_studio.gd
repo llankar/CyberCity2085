@@ -1,6 +1,26 @@
 ﻿extends "res://scripts/studio_human.gd"
 
 func _ready() -> void:
+	# Graze the crest from above and let the pink city lights spill
+	# across the shoulder without washing out the middle of the face.
+	# The neutral clay reflects much more light than the dyed leather.
+	var clay := "--clay" in OS.get_cmdline_user_args()
+	var crown := OmniLight3D.new()
+	crown.position = Vector3(.115,1.92,.068)
+	crown.light_color = Color("#ffc295")
+	crown.light_energy = .68 if clay else 5.3
+	crown.omni_range = .42
+	add_child(crown)
+	var rim := SpotLight3D.new()
+	rim.position = Vector3(-.34,1.52,-.26)
+	rim.light_color = Color("#fb83f6")
+	rim.light_energy = .18 if clay else .51
+	rim.spot_range = 1.15
+	rim.spot_angle = 31.
+	rim.spot_angle_attenuation = 1.15
+	add_child(rim)
+	rim.look_at(Vector3(-.19,1.49,.045),Vector3.UP)
+	light(Vector3(.47,1.71,.41),Color("#d3e6ff"),.32 if clay else 1.12)
 	setup_human("longshot_studio.glb")
 
 func pose(t: float) -> void:

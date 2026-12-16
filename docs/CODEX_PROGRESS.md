@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Trente-neuf groupes publies et verifies jusqu'a 822aa84f9. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-MATERIALS / CINE-LONGSHOT-STUDIO IN_PROGRESS. v151. Eclairage dedie au portrait, controle de la tempe et du sternum. 13 tests passes.
+
 - CINE-MATERIALS / CINE-LONGSHOT-STUDIO IN_PROGRESS. v150. Relief des clavicules apres subdivision. Deux videos HD de 168 images verifiees, 55 tests cibles passes.
 
 - CINE-MATERIALS / CINE-LONGSHOT-STUDIO IN_PROGRESS. v149. Ourlet du gilet releve sur les hanches, couture et sangles arrondies. Revue de 32 poses de marche.

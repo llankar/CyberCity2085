@@ -1007,3 +1007,7 @@ Cut the side of the vest higher over the hips, eased the rolled edge into the we
 ### Longshot chest v150
 
 Restored shallow clavicle relief after subdivision, limited to the upper torso of Longshot. Tested the ridge and recess on each side in the exported geometry. Inspected six colour and six clay phases, the matched neck crop and the Arcade comparison. Both 1920x1080 silent clips have 168 frames at 24 fps. The change reads more clearly in clay. Review the studio light on the chest and hair. Controller USB initialization warning persists. The latest trio checks cover two maps only. The 122-map run used v147.
+
+### Longshot portrait light v151
+
+Added a short warm overhead light, a pink spotlight on the far temple and a cool fill. Discarded the broad pink wash and a shadowed variant with a stray patch on the sternum. Lowered the temple light again after reviewing the first movie. Reduced light levels for reflective clay. Reviewed six frames per final clip and the Arcade comparison. The v151f files are the selected silent 24 fps renders. Reclaimed 76958252 bytes of AVI intermediates after decoding the retained MP4s. Controller initialization warning persists. No art signoff.

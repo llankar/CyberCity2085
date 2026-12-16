@@ -320,14 +320,7 @@ def test_holo_square_oracle_crown(tmp_path):
     assert sum(b > r + 22 for r, b in zip(red.tobytes(), blue.tobytes())) < 4
 
 
-@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
-@pytest.mark.parametrize("agent,columns,start,end,contrast,step", [
-    ("null", (880, 898, 928, 950), 236, 285, 35, 28),
-    ("oracle", (801, 826, 869, 893, 961, 982), 264, 344, 65, 55),
-])
-def test_hairline_gradient(tmp_path, agent, columns, start, end, contrast, step):
-    from PIL import Image, ImageStat
-
+def studio_portrait(tmp_path, agent):
     engine = find_godot_executable()
     if not engine:
         pytest.skip("Godot is required")
@@ -342,6 +335,38 @@ def test_hairline_gradient(tmp_path, agent, columns, start, end, contrast, step)
     log = result.stdout + result.stderr
     assert result.returncode == 0 and f"STUDIO_READY {agent.title()}Body" in log, log
     assert "SHADER ERROR" not in log and "SCRIPT ERROR" not in log, log
+    return target
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_longshot_portrait_light(tmp_path):
+    from PIL import Image, ImageStat
+
+    with Image.open(studio_portrait(tmp_path, "longshot")) as image:
+        assert image.size == (1920, 1080)
+        # Preserve the copper highlights at the end of the camera push.
+        crown = image.crop((903, 108, 1060, 195))
+        red, green, blue = ImageStat.Stat(crown).mean[:3]
+        assert 72 < red < 118 and red > 2 * green > 2 * blue
+        # The pink strip belongs on the temple. Avoid a clipped band
+        # there and prevent a second pink patch on the sternum.
+        temple = image.crop((771, 372, 824, 519))
+        assert ImageStat.Stat(temple).mean[2] > 110
+        assert sum(temple.getchannel("R").histogram()[245:]) < 1150
+        chest = image.crop((915, 780, 980, 898)).convert("RGB")
+        assert 100 < ImageStat.Stat(chest).mean[0] < 130
+        assert not any(b > g + 25 for _, g, b in chest.getdata())
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+@pytest.mark.parametrize("agent,columns,start,end,contrast,step", [
+    ("null", (880, 898, 928, 950), 236, 285, 35, 28),
+    ("oracle", (801, 826, 869, 893, 961, 982), 264, 344, 65, 55),
+])
+def test_hairline_gradient(tmp_path, agent, columns, start, end, contrast, step):
+    from PIL import Image, ImageStat
+
+    target = studio_portrait(tmp_path, agent)
     # Sample strips away from the loose curl at 5.5 seconds. The charcoal
     # hair has a larger contrast with the brow than the silver undercut.
     with Image.open(target) as frame:
