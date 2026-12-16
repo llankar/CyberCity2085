@@ -1003,3 +1003,7 @@ Rechecked the v147 collar build against all 122 handoffs (92 environments). The 
 ### Shaped leather hem v149
 
 Cut the side of the vest higher over the hips, eased the rolled edge into the webbing and rounded the two strap ends. Inspected 32 walk views and the matched side and rear crops in hem149.png (new version at right). Tested the exported curves and strap clearance. The rear remains fairly stiff and the hardware and seams still need review in motion. Gamepad calibration warning persists.
+
+### Longshot chest v150
+
+Restored shallow clavicle relief after subdivision, limited to the upper torso of Longshot. Tested the ridge and recess on each side in the exported geometry. Inspected six colour and six clay phases, the matched neck crop and the Arcade comparison. Both 1920x1080 silent clips have 168 frames at 24 fps. The change reads more clearly in clay. Review the studio light on the chest and hair. Controller USB initialization warning persists. The latest trio checks cover two maps only. The 122-map run used v147.

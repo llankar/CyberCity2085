@@ -143,7 +143,8 @@
         "15 targeted tests passed, 248 deselected. Bridge, lobby and 5.5 second studio angle inspected.",
         "34 passed, 230 deselected. Colour and neutral 1920x1080 at 24 fps, 168 frames each. Bridge 15 GPU inspected.",
         "52 passed and 1 failed, 212 deselected. Reframed the leather crop to exclude the new binding and checked thread separately. 3 targeted reruns passed including the failure, 262 deselected.",
-        "v149: 37 passed, 1 skipped, 134 deselected. Native trio on Police Records 08 and Bridge Access 14 passed."
+        "v149: 37 passed, 1 skipped, 134 deselected. Native trio on Police Records 08 and Bridge Access 14 passed.",
+        "v150: 55 passed including GPU and 168 collar poses, 221 deselected. Trio on Police Records 08 and Bridge Access 14 passed."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -221,7 +222,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/tintcompare145.png and dialogue145.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-v146-hd.mp4, longshot-v146-hd-clay.mp4, arcade146.png, bridge146.png. Editable longshot-studio/Longshot.blend.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/collar147.png, arcade147.png, walk147longshot.png, longshot-v147-hd.mp4 and longshot-v147-hd-clay.mp4. Rebuilt Longshot.blend.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/hem149.png and walk149longshot.png, previews/hem149, Longshot.blend"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/hem149.png and walk149longshot.png, previews/hem149, Longshot.blend",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arcade150.png, neck150.png, longshot-v150-hd.mp4 and longshot-v150-hd-clay.mp4. Rebuilt Longshot.blend."
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -293,7 +295,8 @@
         "Check temple and jaw while turning and soften the uniform clumps above the brow.",
         "Tactical tips still separate in profile. Darker hair and wider collar than Arcade. Other agents and all map approvals still pending.",
         "The lateral envelope excludes the front and back. Check the stand from below and refine the rigid back panels. Native matrix 23 started.",
-        "Check torso definition under dialogue lighting. Art approval outstanding."
+        "Check torso definition under dialogue lighting. Art approval outstanding.",
+        "Clavicles read more clearly in clay. Studio fill flattens the chest. Hair remains darker than Arcade. Controller input untested."
       ]
     },
     {
@@ -1165,7 +1168,8 @@
         "15 targeted tests passed, 248 deselected. Bridge, lobby and 5.5 second studio angle inspected.",
         "34 passed, 230 deselected. Colour and neutral 1920x1080 at 24 fps, 168 frames each. Bridge 15 GPU inspected.",
         "52 passed and 1 failed, 212 deselected. Reframed the leather crop to exclude the new binding and checked thread separately. 3 targeted reruns passed including the failure, 262 deselected.",
-        "v149: 37 passed, 1 skipped, 134 deselected. Native trio on Police Records 08 and Bridge Access 14 passed."
+        "v149: 37 passed, 1 skipped, 134 deselected. Native trio on Police Records 08 and Bridge Access 14 passed.",
+        "v150: 55 passed including GPU and 168 collar poses, 221 deselected. Trio on Police Records 08 and Bridge Access 14 passed."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-studio.mp4",
@@ -1204,7 +1208,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/tintcompare145.png and dialogue145.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-v146-hd.mp4, longshot-v146-hd-clay.mp4, arcade146.png, bridge146.png. Editable longshot-studio/Longshot.blend.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/collar147.png, arcade147.png, walk147longshot.png, longshot-v147-hd.mp4 and longshot-v147-hd-clay.mp4. Rebuilt Longshot.blend.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/hem149.png and walk149longshot.png, previews/hem149, Longshot.blend"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/hem149.png and walk149longshot.png, previews/hem149, Longshot.blend",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arcade150.png, neck150.png, longshot-v150-hd.mp4 and longshot-v150-hd-clay.mp4. Rebuilt Longshot.blend."
       ],
       "remaining": [
         "Break up regular crown locks, vary gaze and develop distinct vowel poses. Recheck against the Arcade reference before artistic acceptance.",
@@ -1228,7 +1233,8 @@
         "Check temple and jaw while turning and soften the uniform clumps above the brow.",
         "Tactical tips still separate in profile. Darker hair and wider collar than Arcade. Other agents and all map approvals still pending.",
         "The lateral envelope excludes the front and back. Check the stand from below and refine the rigid back panels. Native matrix 23 started.",
-        "Check torso definition under dialogue lighting. Art approval outstanding."
+        "Check torso definition under dialogue lighting. Art approval outstanding.",
+        "Clavicles read more clearly in clay. Studio fill flattens the chest. Hair remains darker than Arcade. Controller input untested."
       ]
     },
     {

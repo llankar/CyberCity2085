@@ -560,6 +560,25 @@ def test_longshot_gloves_end_inside_both_wrist_guards():
         assert min(guard)+.005 < edge < max(guard)-.015
 
 
+def test_longshot_clavicles_rise_from_the_sternum():
+    from statistics import median
+
+    meshes, vectors = facial_meshes("longshot")
+    attrs = meshes["LongshotBody"]["primitives"][0]["attributes"]
+    skin = [(x,y,z) for x,y,z in vectors(attrs["POSITION"], 3)
+            if 1.32 < y < 1.37 and z > .05]
+    for sign in (-1, 1):
+        def depth(lateral, height):
+            return median(z for x,y,z in skin
+                          if abs(sign*x-lateral) < .01 and abs(y-height) < .005)
+
+        # The ridge rises towards the shoulder with a hollow above it.
+        for lateral, height in ((.03, 1.336), (.05, 1.344), (.07, 1.352)):
+            crest = depth(lateral, height)
+            assert .099 < crest < .108
+            assert .005 < crest-depth(lateral, 1.36) < .024
+
+
 def test_longshot_deltoid_tapers_into_the_upper_arm():
     meshes, vectors = facial_meshes("longshot")
     attrs = meshes["LongshotBody"]["primitives"][0]["attributes"]

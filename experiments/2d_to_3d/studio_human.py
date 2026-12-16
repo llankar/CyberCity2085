@@ -259,6 +259,22 @@ def apply(obj, kind, **settings):
 
 body = mesh(actor+"Body", verts, faces, skin)
 apply(body, "SUBSURF", levels=1)
+if actor == "Longshot":
+    # Subdivision softens the front of the clavicle. Restore its shallow
+    # S curve and the hollow above it before fitting the vest to the skin.
+    for vertex in body.data.vertices:
+        x, depth, h = vertex.co
+        u = abs(x)
+        if not (1.29 < h < 1.395 and depth < -.041 and u < .14):
+            continue
+        crest = 1.333 + .020*math.sin(16*u) - .004*math.sin(41*u)
+        falloff = smooth(.041,.078,-depth)*smooth(.14,.079,u)
+        falloff *= smooth(1.29,1.31,h)*smooth(1.395,1.38,h)
+        bone = .0056*bell((h-crest)/.009) - .0033*bell((h-crest-.015)/.012)
+        sternum = .0038*bell((u-.021-.46*(h-1.339))/.009)*bell((h-1.362)/.029)
+        chest = .0034*bell((h-1.313)/.019)*bell((u-.069)/.041)
+        vertex.co.y -= falloff*(bone*smooth(.005,.021,u) + sternum + chest)
+
 # The shared base mesh leaves just under a millimetre between the
 # lips. Roll the lower margin up to meet the upper lip at rest. Keep
 # the original coordinates for the portrait and speech landmarks.
