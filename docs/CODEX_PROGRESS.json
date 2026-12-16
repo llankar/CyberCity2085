@@ -209,7 +209,8 @@
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py tests/test_studio_captures.py 114 passed, 13 subtests passed. Full Godot 1080p recordings of Data Vault and Control Center both returned to play in 101 frames.",
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py tests/test_studio_captures.py 115 passed, 13 subtests passed. Added late skip and lid restoration checks. python -m pytest -q tests/test_studio_native_cast.py -k 'skip or Rook' 5 passed, 21 deselected. Data Vault 101 frames and gameplay return verified.",
         "python -m pytest -q tests/test_studio_native_cast.py -k 'arrival_returns_to_same_mission and (Null or Rook or police_records)' --tb=short (7 passed). Initial divider check found 0 because the GLB has two surfaces. python -m pytest -q tests/test_studio_native_cast.py -k 'elevated_freeway or billboard_avenue or skip-glance' --tb=short (4 passed, 25 deselected after correction).",
-        "$env:CYBERCITY_TEST_STUDIO_GPU='1'; python -m pytest -q tests/test_studio_captures.py tests/test_studio_native_cast.py -k 'exposure or native_studio_cast or elevated_freeway or billboard_avenue or skip-glance' --tb=short (7 passed, 29 deselected)"
+        "$env:CYBERCITY_TEST_STUDIO_GPU='1'; python -m pytest -q tests/test_studio_captures.py tests/test_studio_native_cast.py -k 'exposure or native_studio_cast or elevated_freeway or billboard_avenue or skip-glance' --tb=short (7 passed, 29 deselected)",
+        "python -m pytest -q tests/test_studio_cast.py tests/test_studio_native_cast.py -k 'wraith or Wraith or apartment_block or tactical_studio_rigs' --tb=short (9 passed, 99 deselected). Command Deck playback 101 frames and five cast members. GPU comparisons at 0.54, 2.1, 3.7 on two sets."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -227,7 +228,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-v9-arrival.mp4, rook-v9-arrival-scan.png, wraith-scan.mp4 and wraith-scan-scan.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-glance-hd.mp4 and rook-eyes.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-freeway-v42.mp4, freeway-compare.png, freeway-focus.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/tactical-lighting-v2.png, null-freeway-v44.mp4, freeway-focus-v44.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/tactical-lighting-v2.png, null-freeway-v44.mp4, freeway-focus-v44.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/prop-wraith19-strip.png, prop-wraith19front-strip.png, prop-wraith19-2.1-zoom.png"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -242,7 +244,8 @@
         "Check eyes and restore facial pose. Wraith equipment cropping, team coverage, lighting and ground texture review remain.",
         "Run refreshed map captures after skin and accessory changes. Compare all four human faces in motion, review control center robot and packaged missions.",
         "Check the exposed copper spot on the crown from the high camera. Review other maps individually.",
-        "Repair the visible gap between locks near Oracle's crown. Check hair all around in the actual intro."
+        "Repair the visible gap between locks near Oracle's crown. Check hair all around in the actual intro.",
+        "Replace the robot's four straight cylindrical fingers and check palm overlap in motion. Prop is still a shared catalogue accessory."
       ]
     },
     {

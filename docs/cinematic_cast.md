@@ -542,3 +542,7 @@ Shortened the old mantle and fitted inclined housings over the cable looms. The 
 ### Wraith-7 v10 helmet
 
 The crown continues over the skull with two arched shells, dorsal vents and a grille on either side. Blender mesh overlap checks verified contact between the new pieces and their supports. Rechecked 22.18 mm separation in dialogue, colour and clay views, and 101 frames on Apartment Block. The robot's borrowed scene prop is almost buried in the gauntlet, most evident in the side view at frame 24. This blocks artistic acceptance.
+
+### Wraith-7 arrival pose
+
+The human-sized accessory was almost entirely obscured by the robot palm in profile. Reframed the attachment in the robot pose and carried the gait through the wrist. The playback probe measures bounds relative to the moving palm and rejects a buried or detached prop. Bounds alone do not prove finger contact. Inspected both camera angles, including close crops. The fingers still look like four rods. This is the shared cinematic prop, not equipment-specific art.

@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Quinze groupes publies et verifies jusqu'a 3bd0e56a8. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-INTRO IN_PROGRESS. Wraith-7. Accessoire visible de profil et de face. 9 tests passes, 99 hors selection. Command Deck 101 images.
+
 - CINE-WRAITH-7-STUDIO IN_PROGRESS. Wraith-7 v10. Calotte bicolore et grilles laterales. 9 tests passes, 99 hors selection. Arrivee 101 images, accessoire presque masque par la main.
 
 - CINE-WRAITH-7-STUDIO IN_PROGRESS. Wraith-7 v9. Supports de col fixes au chassis. Ecart minimal de 22 mm sur 168 poses entre casque et supports. 9 tests passes, 99 hors selection.

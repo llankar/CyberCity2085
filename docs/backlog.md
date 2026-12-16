@@ -1624,6 +1624,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] CINE-WRAITH-7-STUDIO Wraith-7. Revoir la calotte et les disques lateraux du casque en plongee. Wraith v10, wraith-crown-v10.png.
 - [x] CINE-INTRO Finir la coiffure d Oracle en plongee. Oracle v28, Holo Square opening fixed. Other angles still open.
 - [ ] CINE-WRAITH-7-STUDIO Rendre visible le modele accessoire de Wraith-7 dans les introductions.
+- [ ] CINE-INTRO Wraith-7. Articuler la silhouette des doigts et verifier les mains sur Apartment Block et Command Deck.
 - [ ] CINE-INTRO Corriger le sommet roux des cheveux de Null en plongee.
 - [ ] CINE-INTRO Corriger le contraste peau et tempes en lumiere tactique. Verification artistique globale ouverte.
 - [ ] CINE-INTRO Verifier les yeux et le retour des expressions a la pose de combat.

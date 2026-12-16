@@ -76,9 +76,16 @@ func sync_pose() -> void:
 	if arrival:
 		var frame := source.global_basis * SCALE
 		parts.ArmR.global_basis = frame * Basis(Vector3.RIGHT,-.21)
-		parts.ForearmR.global_basis = frame * Basis(Vector3.RIGHT,-1.69)
+		var phase := TAU*player.current_animation_position/player.current_animation_length
+		var lift := .035*sin(phase+.6) if player.assigned_animation == "Walk" else 0.
+		parts.ForearmR.global_basis = frame * Basis(Vector3.RIGHT,-2.21+lift)
 		var hand: Vector3 = source.to_local(parts.ForearmR.to_global(Vector3(0,-.415,0)))
-		arrival_transform = Transform3D(preload("res://scripts/studio_materials.gd").arrival_basis(),hand+Vector3(0,.085,0))
+		var prop_frame := preload("res://scripts/studio_materials.gd").arrival_basis()
+		# The rigid gauntlet is wider and deeper than the human glove.
+		# Use the mechanical palm as the centre of the cinematic mount.
+		var mount := Basis(Vector3.RIGHT,lift)
+		arrival_transform = Transform3D(mount*Basis(Vector3.RIGHT,-.23)*prop_frame*1.58,
+				hand+mount*Vector3(.034,.151,.034))
 
 func set_arrival(enabled: bool) -> void:
 	arrival = enabled

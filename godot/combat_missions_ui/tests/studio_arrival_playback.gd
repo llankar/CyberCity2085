@@ -3,6 +3,14 @@
 func _initialize() -> void:
 	run.call_deferred()
 
+func robot_prop_bounds(prop: Node3D, source: Skeleton3D) -> AABB:
+	var bounds := AABB()
+	for piece: MeshInstance3D in prop.find_children("*","MeshInstance3D",true,false):
+		var pose := source.global_transform.affine_inverse()*piece.global_transform
+		var box := pose*piece.get_aabb()
+		bounds = bounds.merge(box) if bounds.has_volume() else box
+	return bounds
+
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	root.size = Vector2i(1920,1080)
@@ -84,6 +92,16 @@ func run() -> void:
 	var skip_frame := 72 if "--skip-glance" in args else 10
 	var skip := "--skip" in args or "--skip-glance" in args
 	while is_instance_valid(intro) and not intro.finished:
+		if name_tag == "wraith-7":
+			var forearm: Node3D = intro.driver.parts.ForearmR
+			var source: Skeleton3D = intro.driver.source
+			var palm := source.to_local(forearm.to_global(Vector3(0,-.415,0)))
+			var bounds := robot_prop_bounds(prop,source)
+			# Check overlap and enough exposed silhouette for the side shot.
+			if not bounds.has_point(palm) or bounds.end.z-palm.z < .22:
+				push_error("Detached or buried robot prop")
+				quit(1)
+				return
 		var lateral := Vector3.UP.cross(intro.forward)
 		var offset: Vector3 = intro.camera.position - actor.position
 		if lateral.dot(offset) * lateral.dot(actor.position) < -.001:
