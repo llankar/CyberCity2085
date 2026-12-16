@@ -29,6 +29,7 @@ var finished := false
 var guest_prop: Node3D
 var previous_clip: StringName
 var previous_time := 0.0
+var opening_scale := 1.
 
 func begin(scene: Node) -> bool:
 	mission = scene
@@ -159,6 +160,8 @@ func begin(scene: Node) -> bool:
 		if not entry.group.visible:
 			tactical_cutaways.append(entry.group)
 			entry.group.show()
+	if actor.get_meta("studio_identity") != "wraith-7":
+		fit_opening()
 	# Sweep the framing once so scenery stays stable during the dolly.
 	for i in range(9):
 		frame_shot(i * .5)
@@ -222,6 +225,29 @@ func conceal(item: Node3D) -> void:
 		hidden.append(item)
 		item.hide()
 
+func fit_opening() -> void:
+	# Pick one lens adjustment for the entire approach. Clamping individual
+	# frames near a corner would cause visible changes in zoom speed.
+	var limits := Vector2(field.GRID_COLS,field.GRID_ROWS)*.5
+	var floor_plane := Plane(Vector3.UP,0.)
+	var screen := Vector2(view.size)
+	var corners := [Vector2.ZERO,Vector2(screen.x,0),screen,Vector2(0,screen.y)]
+	for strength in [1.,.75,.5,.25]:
+		opening_scale = strength
+		var fits := true
+		for i in 59:
+			frame_shot(i/24.)
+			for corner in corners:
+				var hit = floor_plane.intersects_ray(camera.global_position,camera.project_ray_normal(corner))
+				if hit == null or absf(hit.x) > limits.x-.01 or absf(hit.z) > limits.y-.01:
+					fits = false
+					break
+			if not fits:
+				break
+		if fits:
+			return
+	opening_scale = 0.
+
 func frame_shot(time: float) -> void:
 	var t := clampf(time/3.3,0,1)
 	var progress := t*(1.0+t-t*t)
@@ -260,6 +286,12 @@ func frame_shot(time: float) -> void:
 		camera.position = camera.position.lerp(focus+size*(arc*1.94+Vector3.UP*.86),reveal)
 		camera.fov = lerpf(camera.fov,25.0,reveal)
 	elif not robotic and facing == forward:
+		# Tilt towards the landing foot before pushing in. At the edge,
+		# gain room vertically instead of seeing past the side of the set.
+		var opening := opening_scale*(1.-smoothstep(.62,2.38,time))
+		camera.position.y += lerpf(.19,.62,edge)*opening
+		focus.y -= lerpf(.11,.23,edge)*opening
+		camera.fov += lerpf(3.6,1.8,edge)*opening
 		# Keep the approach wide. Reframe towards the eyes as the step
 		# settles without moving the lens through nearby scenery.
 		var portrait := smoothstep(1.35,3.8,time)

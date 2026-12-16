@@ -288,7 +288,8 @@
         "v103 GPU persistent_studio 1 passed 52 deselected after transient Windows read failure",
         "v108 215 passed studio_cast longshot_studio studio_native_cast with GPU. 2 staged_studio passed 18 deselected. Initial 121/122 full runs, Research Lab p0 failure then 7/7 isolated passes.",
         "v109 before patch 12 parallel Research Lab passes. After 7 maps across 5 leads passed 101 frames and tactical checks. 2 staged tests passed 18 deselected.",
-        "v110 19 Wraith-led missions passed border and tactical. Footfall skip and bypass 8 passed, 9 GPU skipped then 9 passed with GPU enabled."
+        "v110 19 Wraith-led missions passed border and tactical. Footfall skip and bypass 8 passed, 9 GPU skipped then 9 passed with GPU enabled.",
+        "v111 footfall or border 9 passed 58 deselected after initial Emergency Medbay border failure"
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -315,7 +316,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/persistent103.log",
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-08/results.csv and recheck.txt, sibling -lab and -lab1 through -lab6. Six GPU strips set-108-* in longshot-closeup.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/contact109.png and previews/arrival-matrix-09-contact/results.csv, arrival-matrix-08-pressure/*/*.log",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/framing110.png, command-deck110.mp4 and run110.png. previews/arrival-matrix-10-robot/results.csv"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/framing110.png, command-deck110.mp4 and run110.png. previews/arrival-matrix-10-robot/results.csv",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/frame111.png, set-111-fitted-104-edge.png, set-111-fitted-13-edge.png and set-111-fitted-9-edge.png"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -338,7 +340,8 @@
         "Arcade focus, shipping build and cast art review still open",
         "Research Lab intermittent selection cause unknown. Repeat under load. Review full intros and remaining art. No full installed campaign sign-off.",
         "Research Lab initial failure still unexplained. Wraith opening often crops feet. Check a wider shot away from map edges.",
-        "Review near-edge robot crops, human opening shots, prop silhouettes, scene transitions, remaining campaign scope. Research Lab intermittent root cause unknown."
+        "Review near-edge robot crops, human opening shots, prop silhouettes, scene transitions, remaining campaign scope. Research Lab intermittent root cause unknown.",
+        "Tight edge crops remain visible. Smooth the transition out of black. Full cast and campaign acceptance open."
       ]
     },
     {
@@ -408,7 +411,8 @@
         "v103 GPU persistent_studio 1 passed 52 deselected after transient Windows read failure",
         "v108 215 passed studio_cast longshot_studio studio_native_cast with GPU. 2 staged_studio passed 18 deselected. Initial 121/122 full runs, Research Lab p0 failure then 7/7 isolated passes.",
         "v109 before patch 12 parallel Research Lab passes. After 7 maps across 5 leads passed 101 frames and tactical checks. 2 staged tests passed 18 deselected.",
-        "v110 19 Wraith-led missions passed border and tactical. Footfall skip and bypass 8 passed, 9 GPU skipped then 9 passed with GPU enabled."
+        "v110 19 Wraith-led missions passed border and tactical. Footfall skip and bypass 8 passed, 9 GPU skipped then 9 passed with GPU enabled.",
+        "v111 footfall or border 9 passed 58 deselected after initial Emergency Medbay border failure"
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -438,7 +442,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/persistent103.log",
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-08/results.csv and recheck.txt, sibling -lab and -lab1 through -lab6. Six GPU strips set-108-* in longshot-closeup.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/contact109.png and previews/arrival-matrix-09-contact/results.csv, arrival-matrix-08-pressure/*/*.log",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/framing110.png, command-deck110.mp4 and run110.png. previews/arrival-matrix-10-robot/results.csv"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/framing110.png, command-deck110.mp4 and run110.png. previews/arrival-matrix-10-robot/results.csv",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/frame111.png, set-111-fitted-104-edge.png, set-111-fitted-13-edge.png and set-111-fitted-9-edge.png"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -465,7 +470,8 @@
         "Arcade focus, shipping build and cast art review still open",
         "Research Lab intermittent selection cause unknown. Repeat under load. Review full intros and remaining art. No full installed campaign sign-off.",
         "Research Lab initial failure still unexplained. Wraith opening often crops feet. Check a wider shot away from map edges.",
-        "Review near-edge robot crops, human opening shots, prop silhouettes, scene transitions, remaining campaign scope. Research Lab intermittent root cause unknown."
+        "Review near-edge robot crops, human opening shots, prop silhouettes, scene transitions, remaining campaign scope. Research Lab intermittent root cause unknown.",
+        "Tight edge crops remain visible. Smooth the transition out of black. Full cast and campaign acceptance open."
       ]
     },
     {

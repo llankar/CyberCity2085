@@ -825,3 +825,7 @@ Repeated the original Research Lab handoff in 12 directories with three simultan
 ### Mechanical opening v110
 
 The Wraith-7 front shot starts higher and wider with tilt compensation, fading out the adjustment near edges. Command Deck regression checks helmet and both foot assembly bounds inside a 24 pixel margin for the first visible step. 19 Wraith-led default squad maps passed technical return, tactical tests and 404 floor rays each. Native cast pytest footfall, skip and bypass selection passed 8 with 9 GPU skips, reran the latter with GPU enabled and all 9 passed. Compared framing110.png, inspected both Research Lab variants, and sampled every fifth frame of command-deck110.mp4 including the tactical return. Verified 101 frames at 1080p and removed 227800904 bytes of PNG intermediates. Tight edge compositions remain, not all shots are full figure. Other formations and global art not signed off.
+
+### Human opening v111
+
+Compare frame111.png, left before and right after at .54 s. Fixed foot cropping in the four reference shots. A fixed zoom overshot the floor on Emergency Medbay. Sample all four ground corners before shooting and choose a single strength for the approach. Confirmed the more constrained Longshot profile, Rook in Data Vault and Longshot in Neon Market Alley after fitting. Native cast pytest footfall or border 9 passed, 58 deselected. The test projects the transformed sole and hair bounds at .4 to .8 seconds on four maps and keeps the original robot check. Not a guarantee of full body framing on tight maps.

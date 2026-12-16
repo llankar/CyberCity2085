@@ -11,6 +11,25 @@ func robot_prop_bounds(prop: Node3D, source: Skeleton3D) -> AABB:
 		bounds = bounds.merge(box) if bounds.has_volume() else box
 	return bounds
 
+func human_framed(intro, safe: Rect2) -> bool:
+	var rig: Skeleton3D = intro.driver.target
+	for label: String in ["FootL","FootR","Head"]:
+		var bone := rig.find_bone(label)
+		var pose := rig.global_transform*rig.get_bone_global_pose(bone)*rig.get_bone_global_rest(bone).affine_inverse()
+		var pattern := "Lock*" if label == "Head" else "Sole"+label.right(1)
+		var pieces := intro.driver.studio_model.find_children(pattern,"MeshInstance3D",true,false) as Array
+		if pieces.is_empty():
+			push_error("Missing "+pattern)
+			return false
+		for mesh: MeshInstance3D in pieces:
+			for i in 8:
+				var point := pose*mesh.mesh.get_aabb().get_endpoint(i)
+				var pixel: Vector2 = intro.camera.unproject_position(point)
+				if not safe.has_point(pixel):
+					push_error("Cropped "+label+" at "+str(pixel)+" time "+str(intro.elapsed))
+					return false
+	return true
+
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	root.size = Vector2i(1920,1080)
@@ -97,7 +116,10 @@ func run() -> void:
 	while is_instance_valid(intro) and not intro.finished:
 		if "--check-footfall" in args and intro.elapsed >= .4 and intro.elapsed <= .8:
 			var safe := Rect2(24,24,1872,1032)
-			for label in ["FootL","FootR","Helmet"]:
+			if name_tag != "wraith-7" and not human_framed(intro,safe):
+				quit(1)
+				return
+			for label in (["FootL","FootR","Helmet"] if name_tag == "wraith-7" else []):
 				var joint: Node3D = intro.driver.parts[label]
 				for mesh: MeshInstance3D in joint.find_children("*","MeshInstance3D",true,false):
 					for i in 8:

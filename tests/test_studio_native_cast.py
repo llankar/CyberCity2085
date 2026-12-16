@@ -383,6 +383,10 @@ def test_native_studio_cast(tmp_path, filename, render):
 @pytest.mark.parametrize("filename,option,solo", [
     ("city_district_apartment_block.png", "--check-border", None),
     ("city_interior_command_deck.png", "--check-footfall", None),
+    ("city_industrial_data_vault.png", "--check-footfall", None),
+    ("city_exterior_neon_market_alley.png", "--check-footfall", None),
+    ("city_exterior_billboard_avenue.png", "--check-footfall", None),
+    ("city_interior_medical_clinic.png", "--check-footfall", None),
     ("city_district_holo_square.png", "--check-border", None),
     ("city_district_tech_market.png", "--check-border", None),
     ("wasteland_inner_11_emergency_medbay.png", "--check-border", None),
@@ -430,7 +434,12 @@ def test_arrival_returns_to_same_mission(tmp_path, filename, option, solo):
         if solo in ("Null", "Longshot", "Rook", "Oracle") and option != "--skip":
             assert f"ARRIVAL_FOCUS {solo.lower()}" in log, log
     elif option == "--check-footfall":
-        assert "ARRIVAL_LEAD wraith-7" in log and log.count("FULL_FIGURE ") >= 9, log
+        lead = {"city_interior_command_deck.png": "wraith-7",
+                "city_industrial_data_vault.png": "rook",
+                "city_exterior_neon_market_alley.png": "longshot",
+                "city_exterior_billboard_avenue.png": "null",
+                "city_interior_medical_clinic.png": "oracle"}[filename]
+        assert f"ARRIVAL_LEAD {lead}" in log and log.count("FULL_FIGURE ") >= 9, log
     elif option == "--check-divider":
         dividers = 2 if "freeway" in filename else 0
         assert f"FREEWAY_DIVIDERS {dividers}" in log and "ARRIVAL_FOCUS null" in log, log
