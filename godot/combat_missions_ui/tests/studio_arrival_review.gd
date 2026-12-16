@@ -122,7 +122,24 @@ func run() -> void:
 		return
 	var actor: Node3D = intro.actor
 	var before: Transform3D = intro.original
+	var facade: Node3D
+	var board_visible := false
+	if "--check-west" in args:
+		for entry in scene._battlefield._occluders:
+			if entry.group.name == &"Occludable_building_west":
+				facade = entry.group
+		# A tactical cutaway is temporarily shown before the camera sweep.
+		# In that case the correct board state is hidden, too.
+		board_visible = not intro.tactical_cutaways.has(facade)
+		if not facade or facade.visible or (board_visible and not intro.hidden.has(facade)):
+			push_error("West facade was not cut away for the portrait")
+			quit(1)
+			return
 	intro.finish()
+	if facade and facade.visible != board_visible:
+		push_error("West facade did not recover its tactical visibility")
+		quit(1)
+		return
 	for bed in beds:
 		if is_instance_valid(bed):
 			push_error("Plant instances leaked onto the board")

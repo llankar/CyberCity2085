@@ -352,7 +352,10 @@ def test_apartment_block_reveals_wraith_chest_inside_map(tmp_path):
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_holo_square_oracle_crown(tmp_path):
-    frame = closing_frame(tmp_path, "city_district_holo_square.png", "oracle")
+    frame = closing_frame(tmp_path, "city_district_holo_square.png", "oracle", "--check-west")
+    # An intruding facade used to cover the pink pavement strip beside Oracle.
+    street = frame.crop((1400, 170, 1900, 600)).convert("RGB")
+    assert sum(r > 110 and b > 90 and r > g + 55 for r, g, b in street.getdata()) > 3500
     # The final push brings the gold shoulder into the lower left of the
     # portrait. A wide shot put it above and to the right of this patch.
     shoulder = frame.crop((675, 620, 775, 810))

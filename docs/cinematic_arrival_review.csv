@@ -1,7 +1,7 @@
 map_key,lead,strip_sha256,review,note
 city-district-city-district-apartment-block,wraith-7,6ab2df6504184ca7195ba9b47ff5ff77caa7849e25c9180f724057449a49ca55,REWORK,Mur gris très uniforme derrière le bras.
 city-district-city-district-civic-center,wraith-7,d34ef788bead638611366bc6d001d94e460bb0862a91a8209bfe1d67a2448fb5,MOTION_PENDING,Banc et jardiniere en relief. Sol encore flou sous le banc.
-city-district-city-district-holo-square,oracle,67e62fb4a30999ecbf3aaaa61559ef89ce8c839321e28d2e5dbd79dad09f7c50,MOTION_PENDING,Feuillage en volume. Verifier le raccord au sol et le mur a droite.
+city-district-city-district-holo-square,oracle,7170f3fa6f199fdc264a3421edc125a37bad7e8f65a9d53deb168d12371c96f4,MOTION_PENDING,Facade ouest masquee pendant le travelling. Revoir la nettete du sol et le raccord du banc.
 city-district-city-district-riot-square,longshot,385e15e728d214bac1a61bcd8a036fa9327d826481dbf9e039f27113042e26e8,MOTION_PENDING,Harnais dégagé sur le fond gris.
 city-district-city-district-tech-market,oracle,9bfa699294c7c4cbacc6bb6daad75ba3590323b4529d56a2668902ce8c5a71fd,MOTION_PENDING,Dallage visible sous la facade masquee. Verifier le raccord pendant le mouvement.
 city-exterior-city-exterior-billboard-avenue,null,818cb6dab13050071d152142b937b8adc56e2fcf69248ff32cd7358fb0e43437,MOTION_PENDING,Silhouette lisible entre les épaves.

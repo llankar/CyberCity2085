@@ -130,6 +130,13 @@ void fragment() {
 			SPECULAR = .024+.037*sweep;
 			ROUGHNESS = .62;
 			EMISSION = exposure*root*(coal*.084+vec3(.048,.084,.111)*shine*(.035+.965*sweep));
+#ifdef TACTICAL
+			// The cold plaza light doubles the blue on the raised tips.
+			ALBEDO *= vec3(1.,.98,.86);
+			EMISSION *= vec3(.91,.83,.72);
+			ROUGHNESS = .73;
+			SPECULAR = .032;
+#endif
 		}
 		if (auburn) {
 			// A soft highlight crosses a group of locks as the head turns.

@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Quarante et un groupes publies et verifies jusqu'a 9f6a526c9. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v161. Holo Square, facade ouest retiree du champ et retour tactique controle. 5 tests passes.
+
 - CINE-MATERIALS / CINE-ORACLE-STUDIO IN_PROGRESS. v160. Oracle, sommet abaisse de 8 mm, 84 meches courtes, ombre de la machoire. 56 tests passes.
 
 - CINE-MATERIALS / CINE-ORACLE-STUDIO IN_PROGRESS. v159. Oracle, ouverture du col ramenee a 68 mm. 11 tests passes, machoire visible sur 168 images du dialogue.

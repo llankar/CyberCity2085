@@ -1047,3 +1047,7 @@ Shaped a dart in both front facings. The edges approach to 34 mm per side at the
 ### Oracle sweep and throat v160
 
 The v159 collar held in 32 tactical walk views. In v160 the hair rises 15 mm over the fade instead of 23. Added 84 temple strands with roots on the scalp. Baked short-range skin occlusion from 96 rays per affected point on the throat. Compared compare160b.png and arcade160.png and six samples per film in 1080p (168 frames each at 24 fps). 56 tests passed. Thin highlights on the larger locks still read as wires in places. Godot reported gamepad calibration issues. Controller input untested.
+
+### Holo Square v161
+
+The west building was occupying nearly half of the portrait. After testing four alternative camera arcs the local cutaway gave the clearest path. It preserves the board visibility, including pre-hidden groups. Softened tactical-only blue highlights on Oracle. Recorded 111 silent frames at 1080p24 including the board return and reviewed 20 samples. Five selected tests passed, including visibility and neon coverage. Gallery 17 verified against 122 mixed-version strips. Paving and the distant bench remain soft. Controller calibration warning persists.

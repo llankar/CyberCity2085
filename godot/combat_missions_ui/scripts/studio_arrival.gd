@@ -164,6 +164,7 @@ func begin(scene: Node) -> bool:
 			tactical_cutaways.append(entry.group)
 			entry.group.show()
 	fit_opening()
+	var holo_square: bool = scene.handoff.get("map",{}).get("key","") == "city-district-city-district-holo-square"
 	# Sweep the framing once so scenery stays stable during the dolly.
 	for i in range(9):
 		frame_shot(i * .5)
@@ -171,7 +172,10 @@ func begin(scene: Node) -> bool:
 			if not entry.group.visible:
 				continue
 			for box: AABB in entry.bounds:
-				var bounds := box.grow(.19)
+				# At Holo Square the west facade runs alongside the last
+				# step. Keep a shoulder of breathing room in the portrait.
+				var margin := .56 if holo_square and entry.group.name == &"Occludable_building_west" else .19
+				var bounds := box.grow(margin)
 				if bounds.intersects_segment(camera.position, actor.position+Vector3.UP*.48) != null or bounds.intersects_segment(camera.position, actor.position+Vector3.UP*1.72) != null:
 					if entry.group in tactical_cutaways:
 						entry.group.hide()
