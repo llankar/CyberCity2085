@@ -258,7 +258,22 @@ func run() -> void:
 				quit(1)
 				return
 		surfaces[seat] = [side]
-	if "--check-residential" in args or "--check-overpass" in args or "--check-flood" in args:
+	var stalls: Array = intro.stall_parts.duplicate()
+	if "--check-stall" in args:
+		var supports := 0
+		var trays := 0
+		for part: MeshInstance3D in stalls:
+			var finish := part.material_override as ShaderMaterial
+			if finish.get_shader_parameter("support"):
+				supports += 1
+			if finish.get_shader_parameter("tray"):
+				trays += 1
+		print("STALL_FINISH ",stalls.size()," ",supports," ",trays," ",foundations.size())
+		if supports < 6 or trays < 3 or supports != foundations.size():
+			push_error("Missing stall finish or floor contacts")
+			quit(1)
+			return
+	if "--check-residential" in args or "--check-overpass" in args or "--check-flood" in args or "--check-stall" in args:
 		if not street or not street.material_override or (
 				street.material_override.get_shader_parameter("street") != street.mesh.surface_get_material(0).albedo_texture):
 			push_error("Missing original street artwork")
@@ -544,7 +559,7 @@ func run() -> void:
 				if original.save_png(args[1]+"original.png") != OK:
 					quit(1)
 					return
-			if time == .54 and "--check-residential" in args:
+			if time == .54 and ("--check-residential" in args or "--check-stall" in args):
 				for shade in foundations:
 					shade.hide()
 				await process_frame
@@ -607,6 +622,11 @@ func run() -> void:
 		push_error("Market bench geometry leaked onto the board")
 		quit(1)
 		return
+	for part in stalls:
+		if part.material_override:
+			push_error("Stall finish leaked onto the board")
+			quit(1)
+			return
 	if street and street.material_override:
 		push_error("Street detail leaked onto the board")
 		quit(1)

@@ -1401,3 +1401,27 @@ The 122/122 historical native load matrix predates this pass. Artistic
 approval remains 0/122 intros, 0/5 characters and 0/9 tasks. Animation
 coverage unknown. Full suite and packaged campaign not run. SDL gamepad
 warning persists. Reviewed plaza229.png at 0.54, 2.1 and 3.7 s. Next inspect Longshot in motion and the plain stall panels and feet behind him at Scavenger Plaza.
+
+### Longshot at Scavenger Plaza v229
+
+Tracked the first step towards the face using the overpass camera arc.
+Three western stalls received 46 temporary finishes including 9 trays,
+worn counters, vented salvage and 22 supports extended to meet the paving.
+The first shadow planes were below the floor because the measured height
+was rounded to -0.03 m. At the exact -0.025 m floor height, toggling
+the shadows at 0.54 s darkened the trestle and canopy post samples by
+21.97 and 23.01 green levels on average, from zero before. Tray unchanged.
+The tactical return check inspects all dressed parts and contact planes.
+
+See E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs229.png
+for 0.54 and 3.7 s comparisons, plaza229d-frames/shot-bare.png for the
+shadow control and plaza229final.mp4 for 111 frames at 1080p24.
+Reviewed 20 samples in plaza229final.png. Five agents present, frames
+9-18 in the first-step margin, 404 floor rays, board reveal after frame 101.
+
+Run tests/test_studio_native_cast.py with CYBERCITY_TEST_STUDIO_GPU=1 and
+-k "scavenger_plaza or flooded_civic_square or overpass". 6 passed, 0 failed or skipped, 137 deselected.
+The earlier 122/122 native matrix predates this pass. Artistic approval
+remains 0/122 intros, 0/5 characters and 0/9 tasks. Animation coverage
+unknown. Full suite and packaged campaign not run. SDL gamepad warning
+persists. Ground art remains soft. Reviewed eight blink samples in blink229.png. Next review the vehicle behind Oracle in downtown230.png. Ruined Downtown 06 uses the 01 GLB and the source PNG hashes are identical.

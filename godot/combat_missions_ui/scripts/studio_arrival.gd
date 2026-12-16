@@ -45,6 +45,8 @@ var opening_scale := 1.
 var freeway := false
 var overpass := false
 var flooded := false
+var scavenger := false
+var stall_parts: Array[MeshInstance3D] = []
 
 func begin(scene: Node) -> bool:
 	mission = scene
@@ -178,6 +180,7 @@ func begin(scene: Node) -> bool:
 	freeway = scene.handoff.get("map",{}).get("key","") == "city-exterior-city-exterior-elevated-freeway"
 	overpass = scene.handoff.get("map",{}).get("key","") == "wasteland-waste-wasteland-city-03-collapsed-overpass"
 	flooded = scene.handoff.get("map",{}).get("key","") == "wasteland-waste-wasteland-city-04-flooded-civic-square"
+	scavenger = scene.handoff.get("map",{}).get("key","") == "wasteland-waste-wasteland-city-05-scavenger-plaza"
 	fit_opening()
 	var holo_square: bool = scene.handoff.get("map",{}).get("key","") == "city-district-city-district-holo-square"
 	var deck: bool = scene.handoff.get("map",{}).get("key","") == "city-interior-city-interior-command-deck"
@@ -244,6 +247,14 @@ func dress_scenery(stage: SubViewport) -> void:
 		"city-plaza-cybercity-street-11-civic-plaza"]
 	for part: MeshInstance3D in stage.find_children("*","MeshInstance3D",true,false):
 		if not part.is_visible_in_tree() or part.material_override or not part.mesh:
+			continue
+		if scavenger and part.get_parent().name in [&"Occludable_market_w",&"Occludable_market_nw",&"Occludable_market_sw"]:
+			var finish := preload("res://scripts/studio_stall.gd").finish(part)
+			if finish:
+				part.material_override = finish
+				stall_parts.append(part)
+				if finish.get_shader_parameter("support"):
+					shade_foundation(part,0,-.025)
 			continue
 		if flooded and part.get_parent().name == &"Occludable_bus_west":
 			if part.get_surface_override_material(0):
@@ -441,7 +452,7 @@ func dress_scenery(stage: SubViewport) -> void:
 		var water := flooded and part.name == "Flooded civic square water surface"
 		if source and source.albedo_texture and (not street or water) and not part.get_surface_override_material(0) and (
 				(residential and source.resource_name == "Residential original street floor")
-				or ((overpass or flooded) and part.name == "Plane" and source.resource_name == "Original avenue pavement")
+				or ((overpass or flooded or scavenger) and part.name == "Plane" and source.resource_name == "Original avenue pavement")
 				or (water and source.resource_name == "Flooded paving under shallow water")):
 			var pavement := ShaderMaterial.new()
 			pavement.shader = preload("res://shaders/studio_street.gdshader") if residential else preload("res://shaders/studio_rubble.gdshader")
@@ -728,7 +739,7 @@ func frame_shot(time: float) -> void:
 		camera.fov = lerpf(31.,23.,reveal)
 	# Both exterior shots hold the first footfall before tracking to the eyes.
 	# Swing away from the car as Oracle reaches the far curb.
-	if facing == forward and not robotic and ((overpass and clearance >= 1.5) or (flooded and clearance > 5.)):
+	if facing == forward and not robotic and (((overpass or scavenger) and clearance >= 1.5) or (flooded and clearance > 5.)):
 		var approach := smoothstep(.82,3.8,time)
 		var angle := lerpf(.34,.81,approach) if flooded else lerpf(1.13,.39,approach)
 		var axis := forward*cos(angle)+lateral*sin(angle)
@@ -828,6 +839,9 @@ func finish(natural_end := false) -> void:
 	for part in dressed:
 		part.material_override = null
 	dressed.clear()
+	for part in stall_parts:
+		part.material_override = null
+	stall_parts.clear()
 	for part in feeder:
 		part.material_overlay = null
 	feeder.clear()
