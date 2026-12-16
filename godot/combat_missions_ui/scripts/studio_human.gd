@@ -170,6 +170,13 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					fabric.set_shader_parameter("surface_data",Surfaces.texture_for("hide" if short_cut else "twill"))
 				elif not hair:
 					var kind := Surfaces.garment(model.name, filename)
+					if filename == "oracle_studio.glb":
+						var cut := str(model.name).rstrip("0123456789._")
+						fabric.set_shader_parameter("rank_patch",cut == "Patch")
+						fabric.set_shader_parameter("webbing",cut in ["Webbing","Harness tab","Harness sleeve"])
+						fabric.set_shader_parameter("oilskin",kind == "canvas" and cut in [
+							"Jacket","Jacket wrap","Jacket saddle","Rain flap","Rain roll","Rain pocket",
+							"Rain flap back","Raised collar","Lapel","Collar facing","Sleeve reinforcement"])
 					if filename == "null_studio.glb":
 						fabric.set_shader_parameter("ochre_tape",model.name.begins_with("Safety stripe"))
 					if filename == "rook_studio.glb":

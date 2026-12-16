@@ -148,7 +148,8 @@
         "v150: 55 passed including GPU and 168 collar poses, 221 deselected. Trio on Police Records 08 and Bridge Access 14 passed.",
         "v151: 13 passed with GPU, 264 deselected. Both final MP4s decoded at 1920x1080, 168 frames.",
         "v152: 11 passed with GPU, 93 deselected. Extended portrait test rerun separately: 1 passed. Verified 168 colour frames at 1920x1080.",
-        "51 passed, 231 deselected on final Oracle model"
+        "51 passed, 231 deselected on final Oracle model",
+        "44 passed, 239 deselected for Oracle and Holo Square."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -230,7 +231,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arcade150.png, neck150.png, longshot-v150-hd.mp4 and longshot-v150-hd-clay.mp4. Rebuilt Longshot.blend.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-v151f-hd.mp4 and longshot-v151f-hd-clay.mp4, light-comparison151.png, arcade151f.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-v152-hd.mp4, longshot-v151f-hd-clay.mp4, arcade152.png, ink-comparison152.png, walk152longshot.png, native152.png and squad152.png.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v156i-hd.mp4 and oracle-v156i-hd-clay.mp4, crest156i.png, arcade156i.png, fi156.png, rebuilt Oracle.blend"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v156i-hd.mp4 and oracle-v156i-hd-clay.mp4, crest156i.png, arcade156i.png, fi156.png, rebuilt Oracle.blend",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v157-hd.mp4, armor157.png, walk157oracle.png, neck157.png"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -306,7 +308,8 @@
         "Clavicles read more clearly in clay. Studio fill flattens the chest. Hair remains darker than Arcade. Controller input untested.",
         "The tattoo still differs from Arcade. Hair silhouette is too vertical. Check motion and other agents separately.",
         "Arm art is an interpretation of the small source. Lobby and bridge show the other shoulder. Fine lines unresolved at board scale.",
-        "Temple glints remain and hair volume differs from Arcade. Review coat."
+        "Temple glints remain and hair volume differs from Arcade. Review coat.",
+        "Clavicles still flat under key. Check neckline in motion."
       ]
     },
     {
@@ -974,7 +977,8 @@
         "v120: tests/test_studio_cast.py 145 passed plus all four GPU cases passed separately. 149/149. Idle clearance checked on 33 poses per human.",
         "Blender export and 42 focused tests passed incl GPU, 200 deselected. Measured 6 forehead strips, checked Holo Square crown and Null gradient.",
         "29 Oracle tests passed, 125 deselected in isolated Godot project. 32/32 native checks including all 28 Oracle leads.",
-        "51 passed, 231 deselected on final Oracle model"
+        "51 passed, 231 deselected on final Oracle model",
+        "44 passed, 239 deselected for Oracle and Holo Square."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend",
@@ -1000,7 +1004,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/idle120b-oracle-review.png and idle120b-oracle.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/forehead46.png, curl127c.png, oracle-dialogue-v46.mp4 and oracle-dialogue-v46-clay.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cinch133.png, fold-oracle133.png, cast-five-v134.mp4 and arcade-five-v134.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v156i-hd.mp4 and oracle-v156i-hd-clay.mp4, crest156i.png, arcade156i.png, fi156.png, rebuilt Oracle.blend"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v156i-hd.mp4 and oracle-v156i-hd-clay.mp4, crest156i.png, arcade156i.png, fi156.png, rebuilt Oracle.blend",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v157-hd.mp4, armor157.png, walk157oracle.png, neck157.png"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -1022,7 +1027,8 @@
         "Inspect other stances and refresh map coverage with the latest studio models and retargeting. Art remains open.",
         "Inspect dark curls under side light and wet coat silhouette. Rook grazing stitch check next.",
         "Refine biceps, oilskin texture and lower body. No final art approval.",
-        "Temple glints remain and hair volume differs from Arcade. Review coat."
+        "Temple glints remain and hair volume differs from Arcade. Review coat.",
+        "Clavicles still flat under key. Check neckline in motion."
       ]
     },
     {

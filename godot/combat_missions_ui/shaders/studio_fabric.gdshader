@@ -25,6 +25,8 @@ uniform bool leather;
 uniform bool glove;
 uniform vec4 glove_trim : source_color;
 uniform bool waxed;
+uniform bool oilskin;
+uniform bool rank_patch;
 uniform bool rubber;
 uniform bool trousers;
 uniform sampler2D surface_data : filter_linear_mipmap_anisotropic, repeat_enable;
@@ -145,7 +147,7 @@ void fragment() {
 			SPECULAR = .043;
 			EMISSION = chestnut*exposure*(.048+.086*root*sheen+.022*rim);
 		}
-	} else if (ochre_tape) {
+	} else if (ochre_tape || rank_patch) {
 		// Twill ribbon. Fade the exposed shoulder more than the folded ends.
 		vec4 yarn = texture(surface_data,UV*7.5);
 		// Filter out the second set of fibres before sampling broad stains.
@@ -158,6 +160,20 @@ void fragment() {
 		ROUGHNESS = clamp(.41+.34*yarn.g+.16*wear,.42,.9);
 		SPECULAR = .23;
 		AO = contact;
+		if (rank_patch) {
+			// Oracle's embroidered badge, measured in metres on both shoulders.
+			vec2 edge = min(vec2(UV.x,1.-UV.y),vec2(.08879-UV.x,UV.y-.8838));
+			float hem = min(edge.x,edge.y);
+			float aa = max(.00015,fwidth(hem));
+			float binding = 1.-smoothstep(.003-aa,.003+aa,hem);
+			float phase = (UV.x+UV.y)*1150.;
+			float stitch = (1.-smoothstep(.00045,.00075+aa,abs(hem-.0016)))
+				* smoothstep(-.4,.15,cos(phase))*(1.-smoothstep(1.,3.,fwidth(phase)));
+			ALBEDO *= vec3(.71,.81,.94)*(.89+.41*(stain.r-.5)+.22*wear);
+			ALBEDO = mix(ALBEDO,vec3(.058,.046,.023)*contact,binding*.92);
+			ALBEDO += vec3(.34,.24,.1)*stitch*contact;
+			yarn.b += stitch*1.35+.55*binding;
+		}
 		NORMAL = studio_bump(VERTEX,NORMAL,yarn.b,.00016);
 	} else if (webbing) {
 		// Ribbed nylon tape. The fine yarn and the heavier transverse
@@ -291,6 +307,18 @@ void fragment() {
 			ALBEDO *= mix(vec3(.64,.74,.72),vec3(1.09,1.14,1.02),oil);
 			ALBEDO = mix(ALBEDO,vec3(.22,.216,.16),.32*wear);
 			ROUGHNESS = clamp(ROUGHNESS+.21*wear-.13*(1.-oil),.32,.93);
+		}
+		if (oilskin) {
+			// Wax settles between yarns and blooms over broad stress marks.
+			vec2 bias = mat2(vec2(.8,.6),vec2(-.6,.8))*UV;
+			vec4 fibre = texture(surface_data,bias*8.6);
+			vec4 fold = textureLod(surface_data,bias*1.65+vec2(.13,.41),3.);
+			float fade = smoothstep(.40,.64,fold.r+.17*detail.a);
+			float crease = smoothstep(.06,.27,abs(fold.b-.5));
+			ALBEDO *= vec3(.79,.91,.92)*(.92+.67*(fibre.r-.5)+.42*fade-.24*crease);
+			ALBEDO = mix(ALBEDO,vec3(.195,.17,.101)*occlusion,.31*crease);
+			ROUGHNESS = clamp(ROUGHNESS+.21*fade-.18+.63*(fibre.g-.5),.34,.9);
+			detail.b += .81*(fibre.b-.5)+1.62*(fold.b-.5);
 		}
 		METALLIC = plate ? .48+.38*detail.a : 0.;
 		SPECULAR = plate ? .43 : (leather ? .34 : (waxed ? .29 : .18));

@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Quarante groupes publies et verifies jusqu'a a905f6545. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-MATERIALS / CINE-ORACLE-STUDIO IN_PROGRESS. v157. Oracle, toile ciree, sangle et bord brode des deux ecussons. Film 1080p et 32 poses de marche examines.
+
 - CINE-MATERIALS / CINE-ORACLE-STUDIO IN_PROGRESS. v156. Oracle, meche et tempes en volume, 51 tests passes. Comparaison Arcade et argile en 1080p.
 
 - CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v155. Feuillage en volume sur deux places, retrait et retour des materiaux controles. 8 tests passes.

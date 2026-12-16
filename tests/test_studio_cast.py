@@ -479,6 +479,19 @@ def test_studio_crown_has_hair_above_the_zero_v_pole(agent):
     assert coverage > 20, (agent, coverage)
 
 
+def test_oracle_patch_uvs_fit_embroidered_binding():
+    meshes, vectors = facial_meshes("oracle")
+    patches = [mesh for name, mesh in meshes.items() if name.startswith("Patch")]
+    assert len(patches) == 2
+    for patch in patches:
+        attrs = patch["primitives"][0]["attributes"]
+        u, v = zip(*vectors(attrs["TEXCOORD_0"], 2))
+        # A drift of even half a millimetre uncentres the stitches.
+        assert (min(u), max(u), min(v), max(v)) == pytest.approx(
+            (0., .08879, .8838, 1.), abs=.0001
+        )
+
+
 def test_oracle_harness_matches_portrait_sides_and_seal_sits_on_tab():
     meshes, vectors = facial_meshes("oracle")
 

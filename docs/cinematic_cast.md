@@ -1031,3 +1031,7 @@ Distribute instanced curved leaves on top triangles only, with seeded rotation, 
 ### Oracle forelock v156
 
 22 tapered strands trace the Arcade curl with 146 crest and 174 temple strands. Relaxed scalp paths reduce sharp highlights. Reviewed six samples each of oracle-v156i-hd.mp4 and oracle-v156i-hd-clay.mp4 (168 frames each at 24 fps), plus temple detail. Some metallic reflections and extra volume remain. 51 selected tests passed.
+
+### Oracle outerwear v157
+
+Filtered wax bloom, woven straps and bound rank patches follow the measured panel UVs. Compare armor157.png before and after, walk157oracle.png across four views, and oracle-v157-hd.mp4 (1920x1080, 168 frames at 24 fps, silent). Six dialogue samples and the walk sheet retain the markings. Neck relief still reads too softly. 44 passed, 239 deselected for Oracle and Holo Square.
