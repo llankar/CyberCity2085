@@ -237,6 +237,8 @@ func run() -> void:
 	var cushions: Dictionary = intro.cushion_sources.duplicate()
 	if "--check-cushions" in args:
 		var north := 0
+		var salvage := "--salvage" in args
+		var illustrated := 0
 		for part: MeshInstance3D in cushions:
 			if not part.material_override.get_shader_parameter("rounded_pads"):
 				push_error("Missing continuous leather grain on sofa")
@@ -250,7 +252,16 @@ func run() -> void:
 				push_error("Cushions changed the tactical footprint")
 				quit(1)
 				return
-			if part.name.begins_with("sofa_n "):
+			if salvage and source.get_surface_count() == 2:
+				var art := source.surface_get_material(1) as BaseMaterial3D
+				var rect: Vector4 = part.material_override.get_shader_parameter("art_rect")
+				if not art or not art.albedo_texture or rect.z <= 0 or rect.w <= 0 or (
+						part.material_override.get_shader_parameter("artwork") != art.albedo_texture):
+					push_error("Missing shelter upholstery artwork")
+					quit(1)
+					return
+				illustrated += 1
+			if part.name.begins_with("sofa_nw " if salvage else "sofa_n "):
 				north += 1
 				var arrays := part.mesh.surface_get_arrays(0)
 				var curved := 0
@@ -261,7 +272,7 @@ func run() -> void:
 					push_error("Missing rounded edges on north sofa")
 					quit(1)
 					return
-		if north != 2:
+		if north != (8 if salvage else 2) or (salvage and illustrated != 6):
 			push_error("Missing seat or backrest")
 			quit(1)
 			return

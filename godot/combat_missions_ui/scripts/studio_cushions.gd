@@ -1,4 +1,33 @@
 extends RefCounted
+
+static func salvaged(part: MeshInstance3D) -> ArrayMesh:
+	var cloth := part.get_active_material(0) as BaseMaterial3D
+	if not cloth or cloth.resource_name != "Safehouse worn upholstery" or part.get_surface_override_material(0):
+		return null
+	var box := part.get_aabb()
+	var finish := ShaderMaterial.new()
+	finish.shader = preload("res://shaders/studio_furniture.gdshader")
+	finish.set_shader_parameter("centre",box.get_center())
+	finish.set_shader_parameter("extent",box.size*.5)
+	finish.set_shader_parameter("padded",true)
+	finish.set_shader_parameter("rounded_pads",true)
+	finish.set_shader_parameter("dye",cloth.albedo_color)
+	finish.set_shader_parameter("finish_map",preload("res://scripts/studio_materials.gd").texture_for("hide"))
+	if part.mesh.get_surface_count() == 2:
+		var art := part.get_active_material(1) as BaseMaterial3D
+		if not art or not art.albedo_texture or part.get_surface_override_material(1):
+			return null
+		# The original illustrated tops each use a different atlas rectangle.
+		var uv: PackedVector2Array = part.mesh.surface_get_arrays(1)[Mesh.ARRAY_TEX_UV]
+		if uv.size() != 4:
+			return null
+		var rect := Rect2(uv[0],Vector2.ZERO)
+		for corner in uv:
+			rect = rect.expand(corner)
+		finish.set_shader_parameter("art_rect",Vector4(rect.position.x,rect.position.y,rect.size.x,rect.size.y))
+		finish.set_shader_parameter("artwork",art.albedo_texture)
+	part.material_override = finish
+	return build(box)
 ## Split the rectangular catalogue proxy into individually rounded pads.
 ## Keep the seat and backrest inside their shared tactical footprint.
 static func build(box: AABB) -> ArrayMesh:

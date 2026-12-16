@@ -1718,6 +1718,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-MATERIALS / CINE-ROOK-STUDIO Rook. Poursuivre les plis du cuir aux epaules et revoir les revers pendant les rotations.
 - [ ] CINE-MATERIALS / CINE-ROOK-STUDIO Revoir les raccords du revers de Rook en rotation maximale et la tension des vestes Oracle et Null.
 - [ ] CINE-MATERIALS / CINE-ORACLE-STUDIO / CINE-NULL-STUDIO Revoir les raccords aux angles extremes, le dos de la veste Oracle et le reste des missions.
+- [ ] CINE-INTRO / CINE-TACTICAL v179. Verifier assises, tapis et accessoire en mouvement.
 - [ ] CINE-INTRO / CINE-TACTICAL v177. Verifier le grain de peau du bras de Longshot et les plateaux illustres.
 - [ ] CINE-INTRO / CINE-TACTICAL v176. Revoir les motifs au sol et les tables de Command Deck et Corporate Lobby.
 - [ ] CINE-INTRO / CINE-TACTICAL v175. Revoir dallage du quai puis sol de Power Substation.

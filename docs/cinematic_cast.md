@@ -1119,3 +1119,7 @@ Added shot-local bases beneath three tables. Enlarged the Command Deck plate aft
 ### Longshot tactical skin v178
 
 Rest-space volume noise replaces two oblique body projections. Compensated stretch along the upper arm. Lowering bump alone did not help. Directional imbalance of the fine detail fell from .317 to .205 in the lit lobby crop and .089 to .043 in shadow. Corrected red cast and checked the bridge with the original colour tolerance. Reviewed frames 68 to 88 at four-frame intervals and return at 101 in a 111-frame silent 1080p24 clip. Underarm shadow remains pronounced. No controller validation. Standalone lighting is unchanged.
+
+### Abandoned Safehouse v179
+
+Reviewed 20 samples of 111 silent 1080p frames and the enlarged sofa. The threshold covers the west blur. Rounded pads preserve the six illustrated tops but their source remains soft. Table and sofa revert on handoff. Check the lead accessory in framing. SDL gamepad calibration unavailable. No artistic signoff.

@@ -470,7 +470,8 @@
         "v175. 5 GPU tests passed, 294 deselected. 122 gallery hashes checked.",
         "v176. 5 GPU tests passed, 295 deselected. 122 gallery hashes checked.",
         "v177. Final 5 GPU tests passed, 297 deselected. 122 gallery hashes checked.",
-        "v178. Final 3 passed, 299 deselected. Initial bridge arm delta 30 failed, corrected dye with unchanged threshold."
+        "v178. Final 3 passed, 299 deselected. Initial bridge arm delta 30 failed, corrected dye with unchanged threshold.",
+        "v179. 5 GPU tests passed, 298 deselected. 122 strip hashes checked."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -533,7 +534,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/metro175.mp4, metro175-sheet.png, metro175detail.png and arrival-gpu-28/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sub176.mp4, sub176-sheet.png, sub176detail.png and arrival-gpu-29/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cmd177b.mp4, office177.mp4, cmd177bdetail.png, office177detail.png and arrival-gpu-30/index.html",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arm178e.mp4, arm178compare.png, arm178motion.png."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arm178e.mp4, arm178compare.png, arm178motion.png.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/waste179.mp4, waste179-sheet.png, arrival-gpu-31/index.html"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -592,7 +594,8 @@
         "Review paving near feet and junction with the track. 32 rework, 90 motion pending.",
         "Review ground artwork behind Null. 31 rework, 91 motion pending.",
         "Review worktop and Longshot skin grain. 29 rework, 93 motion pending.",
-        "Review deltoid shadow on other maps, alternate camera and field lighting."
+        "Review deltoid shadow on other maps, alternate camera and field lighting.",
+        "v179. Check seat sharpness, prop visibility and carpet. 28 REWORK and 94 MOTION_PENDING."
       ]
     },
     {
@@ -716,7 +719,8 @@
         "v174. 3 GPU tests passed, 295 deselected. 122 gallery hashes checked.",
         "v175. 5 GPU tests passed, 294 deselected. 122 gallery hashes checked.",
         "v176. 5 GPU tests passed, 295 deselected. 122 gallery hashes checked.",
-        "v177. Final 5 GPU tests passed, 297 deselected. 122 gallery hashes checked."
+        "v177. Final 5 GPU tests passed, 297 deselected. 122 gallery hashes checked.",
+        "v179. 5 GPU tests passed, 298 deselected. 122 strip hashes checked."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -775,7 +779,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sofa174b.mp4, sofa174b-sheet.png, sofa174detail.png, sofa174bdetail.png and arrival-gpu-27/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/metro175.mp4, metro175-sheet.png, metro175detail.png and arrival-gpu-28/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sub176.mp4, sub176-sheet.png, sub176detail.png and arrival-gpu-29/index.html",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cmd177b.mp4, office177.mp4, cmd177bdetail.png, office177detail.png and arrival-gpu-30/index.html"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cmd177b.mp4, office177.mp4, cmd177bdetail.png, office177detail.png and arrival-gpu-30/index.html",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/waste179.mp4, waste179-sheet.png, arrival-gpu-31/index.html"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -831,7 +836,8 @@
         "Review shadows under the tables. 33 rework, 89 motion pending.",
         "Review paving near feet and junction with the track. 32 rework, 90 motion pending.",
         "Review ground artwork behind Null. 31 rework, 91 motion pending.",
-        "Review worktop and Longshot skin grain. 29 rework, 93 motion pending."
+        "Review worktop and Longshot skin grain. 29 rework, 93 motion pending.",
+        "v179. Check seat sharpness, prop visibility and carpet. 28 REWORK and 94 MOTION_PENDING."
       ]
     },
     {

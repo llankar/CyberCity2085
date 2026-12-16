@@ -348,6 +348,13 @@ def test_arrival_furniture_is_local_to_the_shot(tmp_path, filename, lead):
     assert (tmp_path / "shot-tactical.png").is_file()
 
 
+def test_abandoned_safehouse_upholstery(tmp_path):
+    closing_frame(tmp_path, "wasteland_inner_06_abandoned_safehouse.png", "longshot",
+                  "--salvage", "--check-cushions", "--check-bases", "--check-apron",
+                  "--check-furniture", "--return-frame")
+    assert (tmp_path / "shot-tactical.png").is_file()
+
+
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_civic_center_bench_has_pressed_channels(tmp_path):
     from PIL import Image, ImageStat

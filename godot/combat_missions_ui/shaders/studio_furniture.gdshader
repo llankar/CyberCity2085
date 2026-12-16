@@ -8,6 +8,8 @@ uniform vec3 centre;
 uniform vec4 dye : source_color;
 uniform bool padded;
 uniform bool rounded_pads;
+uniform sampler2D artwork : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform vec4 art_rect;
 uniform bool support;
 uniform bool enamel;
 varying vec3 point;
@@ -52,6 +54,11 @@ void fragment() {
 		relief += 2.4*cord-7.*dent-1.6*tuft;
 		if (rounded_pads) {
 			relief = finish.b+.46*cord-.82*dent-.48*tuft;
+			if (art_rect.z > 0. && point.y>0.) {
+				vec2 top = art_rect.xy+art_rect.zw*(.5+.5*point.xz/extent.xz);
+				vec3 printed = texture(artwork,top).rgb;
+				hue = mix(hue,printed,smoothstep(.45,.94,face.y)*.86);
+			}
 		}
 		ROUGHNESS = .47+.34*finish.g;
 	} else {
