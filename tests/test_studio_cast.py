@@ -718,6 +718,21 @@ def test_longshot_jersey_is_finer_than_neck_binding(tmp_path):
     assert 2.45 < ImageStat.Stat(ImageChops.difference(current, below)).mean[0] < 3.8
 
 
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_longshot_armhole_silhouette(tmp_path):
+    from PIL import Image
+
+    with Image.open(garment_frame(tmp_path, "--silhouette")) as shot:
+        def background(x, y):
+            area = shot.crop((x, y, x + 100, y + 60)).convert("RGB")
+            return sum(g > 200 and r < 40 and b < 40 for r, g, b in area.getdata())
+
+        for x in (610, 1210):
+            # Narrow crease above the binding, daylight below the upper arm.
+            assert background(x, 745) < 150
+            assert 900 < background(x, 950) < 2400
+
+
 def test_longshot_collar_returns_under_harness_and_closes_at_nape():
     meshes, vectors = facial_meshes("longshot")
 

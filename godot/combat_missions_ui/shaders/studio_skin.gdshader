@@ -200,8 +200,10 @@ void fragment(){
 	// A little diffuse bounce on exposed shoulders softens the transition
 	// below the strap under the directional tactical key.
 	if (has_ink) {
-		float shoulder = smoothstep(.62,.85,abs(UV.x-.5))*smoothstep(.10,.27,COLOR.g);
-		EMISSION += skin * vec3(.031,.027,.023)*shoulder*body;
+		// Keep the reflected light through the axillary fold as the arm
+		// rotates, fading toward the elbow in bind coordinates.
+		float shoulder = smoothstep(.54,.79,abs(UV.x-.5))*smoothstep(.015,.21,COLOR.g);
+		EMISSION += skin * vec3(.099,.086,.073)*shoulder*body;
 	}
 #endif
 	ROUGHNESS = clamp(ROUGHNESS+.06*body*flush,.32,.96);

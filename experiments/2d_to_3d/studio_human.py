@@ -112,6 +112,10 @@ def sculpt(x, y, z):
         extension = (.023*outer*bell((z-.16)/.27)
                      *smooth(.70,.845,axial)*smooth(1.16,.90,axial))
         x += side*.82*extension
+        # Carry the axillary fold down between the upper arm and chest.
+        # Preserve the outer deltoid and the front contour of the harness.
+        fold = bell((abs(x)-1.84)/.31)*bell((y-4.52)/.36)
+        y -= .18*fold*bell((z-.055)/.39)
         y += .57*extension
         # Build out the proximal forearm along its own axis. Taper
         # before the wrist band, keeping the wrist and hand unchanged.

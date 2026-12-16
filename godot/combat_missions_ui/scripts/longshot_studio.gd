@@ -53,8 +53,10 @@ func pose(t: float) -> void:
 	var listen := accent(t,.56,1.58,2.95)
 	var resolve := smoothstep(4.79,5.57,t)
 	turn("Chest", Vector3(0.009 * breath, -0.07, 0))
-	turn("ArmL", Vector3(-.08,0,-.36))
-	turn("ArmR", Vector3(-.10,0,.39))
+	# Relax the elbows toward the vest, then open slightly on the reply.
+	var release := .023*accent(t,1.9,3.54,5.73)
+	turn("ArmL", Vector3(-.08+.014*listen,0,-.42+release))
+	turn("ArmR", Vector3(-.10-.012*resolve,0,.45-.8*release))
 	turn("Neck", Vector3(0.05 * (1-lift), 0.035, 0.012))
 	var nod := .038*sin(PI*smoothstep(3.3,4.7,t))
 	turn("Head", Vector3(.075+.078*(1-lift)+.008*breath+nod-.035*listen+.021*resolve,

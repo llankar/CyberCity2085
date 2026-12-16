@@ -12,6 +12,13 @@ func review() -> void:
 	root.add_child(shot)
 	shot.set_process(false)
 	shot.pose(53./24. if lining else 1./24.)
+	if "--silhouette" in args:
+		for part in shot.get_children():
+			if part is MeshInstance3D and part.mesh is QuadMesh:
+				var key := StandardMaterial3D.new()
+				key.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+				key.albedo_color = Color.GREEN
+				part.material_override = key
 	await process_frame
 	await RenderingServer.frame_post_draw
 	quit(root.get_texture().get_image().save_png(args[0]))

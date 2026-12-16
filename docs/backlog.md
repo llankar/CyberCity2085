@@ -1634,6 +1634,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-MATERIALS / CINE-TACTICAL Controler les raccords a la cheville en mouvement et les entrees restantes.
 - [ ] CINE-MATERIALS / CINE-TACTICAL Differencier les volumes et matieres des bottes, revoir les pas de profil et relancer la matrice complete.
 - [ ] CINE-MATERIALS Review revised Rook shoulder panels and groom in motion. Fix the exposed map edge on Neon Market Alley.
+- [ ] CINE-LONGSHOT-STUDIO v222. Controler le materiau tactique pendant la marche, puis remonter les reflets du col.
 - [ ] CINE-LONGSHOT-STUDIO / CINE-MATERIALS Examiner les matieres en situation et le mouvement des raccords.
 - [ ] CINE-LONGSHOT-STUDIO / CINE-MATERIALS v129. Revoir les poches et le matelassage de Null puis les attaches dorsales de Longshot.
 - [ ] CINE-LONGSHOT-STUDIO / CINE-MATERIALS v98. Verifier les pointes mobiles en marche puis les coiffures de Rook et Oracle.

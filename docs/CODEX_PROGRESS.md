@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Cinquante-six groupes publies et verifies jusqu'a 34a7872c4. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-LONGSHOT-STUDIO IN_PROGRESS. v222. Pli axillaire et pose de Longshot. Hall et pont repasses apres correction de lumiere.
+
 - CINE-MATERIALS IN_PROGRESS. v221. Maille Longshot, 47 tests passes, gros plan 1080p24 de 168 images verifie.
 
 - CINE-INTRO IN_PROGRESS. v220. Marche Longshot et quai Oracle, 4 tests passes. Galerie 45, 11 reprises.
