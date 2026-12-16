@@ -1203,3 +1203,7 @@ The upper locks were rigid. Five colour groups now flex between anchored ends. T
 ### Wraith-7 enamel and editable sources v199
 
 The tactical probe rejected the eighth finish on the first eight runs of arrival-matrix-24. The exported GLB has two ochre chest inserts. Checked the material assignment and metallic and roughness factors in the GLB and the enamel flag on each tactical material. All eight reruns passed in arrival-matrix-24-recheck. The broader run is still in progress. Wraith and native selection 23 passed, 294 deselected. Opened all five .blend sources in Blender 4.5.9 with autoexec disabled. No missing file images or linked libraries, four packed face images and 17 bones per human. Wraith uses a rigid pivot hierarchy. Evidence in check_blends199.json. This does not certify external Godot shader textures or artistic quality.
+
+### Five-agent review v200
+
+[Reel inventory and remaining visual differences](reports/cinematic_cast_200.md). The silent dialogue uses the open channel to link Longshot, Oracle, Null, Wraith-7 and Rook. Independently decoded and compared all 840 frames against their source films. Reviewed each cut, midpoint subtitle and comparison samples. The separate comparison places the Arcade reference beside the colour and clay takes. It crops the sides and labels the actual takes used, including earlier clay for Longshot and Null. This is a local review export, not an in-game sequence. No artistic approval inferred.
