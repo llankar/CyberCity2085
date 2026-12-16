@@ -1059,3 +1059,7 @@ Retained the residential concrete, normal and roughness textures on their own ba
 ### Apartment Block street contact v163
 
 Extended the lower wall vertices by 28 mm during the shot. Built soft shadows from bottom edges of vertical triangles. Comparing paired frames yielded 7.53 mean luminance difference around the corner and zero in a clear street patch. Verified cleanup, 5 selected tests and 20 samples of apt163.mp4 (1080p24, 111 silent frames) including board return. Gallery 19 verified against 122 mixed-version strips. Street artwork remains soft and the controller warning persists. Published batch 42 through c90161b7d.
+
+### Apartment Block walkway v164
+
+Mapped the west walkway pitch and painted lines to the original 7680x4320 artwork. Added antialiased joints, diamond tread, caps and chipped paint. Compared the same view with and without detail, retaining contact shadows. Five selected tests passed. Reviewed 20 samples of apt164.mp4 (1080p24, 111 silent frames) including board return. Service markings remain soft. Gallery 20 covers 122 mixed-version strips. Controller calibration warning persists.

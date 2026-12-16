@@ -315,6 +315,20 @@ def test_apartment_block_bays_and_board_return(tmp_path):
         delta = ImageChops.subtract(bare.convert("L"), lit.convert("L"))
         assert ImageStat.Stat(delta.crop((270, 472, 552, 599))).mean[0] > 4
         assert ImageStat.Stat(delta.crop((320, 760, 540, 860))).mean[0] < .1
+        # Compare the same stretch of pavement, with contacts in both
+        # frames. Retain the painted colours while recovering small detail.
+        with Image.open(tmp_path / "shot-original.png") as original:
+            area = (160, 645, 750, 1010)
+            panels = lit.convert("RGB").crop(area)
+            source = original.convert("RGB").crop(area)
+            for a, b in zip(ImageStat.Stat(panels).mean, ImageStat.Stat(source).mean):
+                assert abs(a - b) < 9
+
+            def detail(image):
+                diff = ImageChops.difference(image, image.filter(ImageFilter.GaussianBlur(2)))
+                return ImageStat.Stat(diff.convert("L")).mean[0]
+
+            assert 2 * detail(source) < detail(panels) < 5
     with Image.open(tmp_path / "shot-2.1.png") as shot:
         # Sample between the corner and the pipe, above the panel joint.
         slab = shot.crop((20, 65, 160, 262)).convert("L")

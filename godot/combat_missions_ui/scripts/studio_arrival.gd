@@ -21,6 +21,7 @@ var original: Transform3D
 var hidden: Array[Node3D] = []
 var planting := preload("res://scripts/studio_planting.gd").new()
 var apron: MeshInstance3D
+var street: MeshInstance3D
 var dressed: Array[MeshInstance3D] = []
 var residential: Dictionary = {}
 var foundations: Array[MeshInstance3D] = []
@@ -233,6 +234,16 @@ func dress_scenery(stage: SubViewport) -> void:
 		if part.mesh.get_surface_count() != 1 or part.get_surface_override_material(0):
 			continue
 		var source := part.get_active_material(0) as BaseMaterial3D
+		if (map_key == "city-district-city-district-apartment-block" and not street
+				and part.name == "OriginalResidentialStreets" and source and source.albedo_texture
+				and source.resource_name == "Residential original street floor"):
+			var pavement := ShaderMaterial.new()
+			pavement.shader = preload("res://shaders/studio_street.gdshader")
+			pavement.set_shader_parameter("street",source.albedo_texture)
+			pavement.set_shader_parameter("grit",preload("res://scripts/studio_materials.gd").texture_for("hide"))
+			part.material_override = pavement
+			street = part
+			continue
 		if (not apron and source and source.albedo_texture and not part.material_overlay
 				and not floor_name.is_empty() and part.name == "Plane" and source.resource_name == floor_name):
 			var tiles := ShaderMaterial.new()
@@ -525,6 +536,9 @@ func finish(natural_end := false) -> void:
 		expression.restore()
 	driver.set_arrival(false)
 	planting.restore()
+	if street:
+		street.material_override = null
+		street = null
 	if apron:
 		apron.material_overlay = null
 		apron = null

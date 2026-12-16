@@ -36,7 +36,13 @@ func run() -> void:
 	var cards: Array = intro.planting.cards.duplicate()
 	var surfaces := {}
 	var foundations: Array = intro.foundations.duplicate()
+	var street: MeshInstance3D = intro.street
 	if "--check-residential" in args:
+		if not street or not street.material_override or (
+				street.material_override.get_shader_parameter("street") != street.mesh.surface_get_material(0).albedo_texture):
+			push_error("Missing residential street artwork")
+			quit(1)
+			return
 		if foundations.is_empty() or foundations.size() != intro.residential.size():
 			push_error("Missing building contacts")
 			quit(1)
@@ -133,6 +139,15 @@ func run() -> void:
 				quit(1)
 				return
 			if time == .54 and "--check-residential" in args:
+				var paving := street.material_override
+				street.material_override = null
+				await process_frame
+				await RenderingServer.frame_post_draw
+				var original := root.get_texture().get_image()
+				street.material_override = paving
+				if original.save_png(args[1]+"original.png") != OK:
+					quit(1)
+					return
 				for shade in foundations:
 					shade.hide()
 				await process_frame
@@ -171,6 +186,10 @@ func run() -> void:
 			quit(1)
 			return
 	intro.finish()
+	if street and street.material_override:
+		push_error("Street detail leaked onto the board")
+		quit(1)
+		return
 	for shade in foundations:
 		if is_instance_valid(shade):
 			push_error("Building shadow leaked onto the board")

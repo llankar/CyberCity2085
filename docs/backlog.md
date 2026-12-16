@@ -1713,6 +1713,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-MATERIALS / CINE-ROOK-STUDIO Rook. Poursuivre les plis du cuir aux epaules et revoir les revers pendant les rotations.
 - [ ] CINE-MATERIALS / CINE-ROOK-STUDIO Revoir les raccords du revers de Rook en rotation maximale et la tension des vestes Oracle et Null.
 - [ ] CINE-MATERIALS / CINE-ORACLE-STUDIO / CINE-NULL-STUDIO Revoir les raccords aux angles extremes, le dos de la veste Oracle et le reste des missions.
+- [ ] CINE-INTRO / CINE-TACTICAL v164. Revoir les marquages secondaires et le banc nord de Neon Market Alley.
 - [ ] CINE-INTRO / CINE-TACTICAL v163. Reprendre le sol de Apartment Block et le comptoir de Neon Market Alley.
 - [ ] CINE-INTRO / CINE-TACTICAL v162. Corriger la jonction au sol des batiments dans Apartment Block.
 - [ ] CINE-INTRO / CINE-TACTICAL v161. Examiner les surfaces de Apartment Block, le sol et le banc de Holo Square.
