@@ -1727,6 +1727,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-MATERIALS / CINE-ROOK-STUDIO Revoir les raccords du revers de Rook en rotation maximale et la tension des vestes Oracle et Null.
 - [ ] CINE-MATERIALS / CINE-ORACLE-STUDIO / CINE-NULL-STUDIO Revoir les raccords aux angles extremes, le dos de la veste Oracle et le reste des missions.
 - [ ] CINE-ORACLE-STUDIO / CINE-TACTICAL v193. Recaler les anneaux sur les lobes puis revoir la peau de profil.
+- [ ] CINE-ORACLE-STUDIO / CINE-TACTICAL v194. Corriger le grain etire derriere la machoire.
 - [ ] CINE-INTRO / CINE-TACTICAL v192. Revoir relief du cou sous la machoire et nettete du tapis.
 - [ ] CINE-INTRO / CINE-TACTICAL v191. Verifier tapis et base du canape puis les autres cartes.
 - [ ] CINE-INTRO / CINE-TACTICAL v190. Verifier reflets des cheveux et les deux refuges.

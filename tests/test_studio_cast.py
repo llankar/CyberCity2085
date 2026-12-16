@@ -539,6 +539,25 @@ def test_oracle_neck_relief_tracks_both_sides_of_the_turn():
             assert .003 < crest - (rear + front) / 2 < .008
 
 
+def test_oracle_hoops_meet_both_lobes_and_hang_free():
+    from math import dist
+
+    meshes, vectors = facial_meshes("oracle")
+
+    def points(name):
+        attrs = meshes[name]["primitives"][0]["attributes"]
+        return list(vectors(attrs["POSITION"], 3))
+
+    skin, metal = points("OracleBody"), points("Stud cuff")
+    for sign in (-1, 1):
+        ear = [p for p in skin if sign*p[0] > .063 and 1.465 < p[1] < 1.49]
+        hoop = [p for p in metal if .063 < sign*p[0] < .085 and 1.45 < p[1] < 1.49]
+        crown = [p for p in hoop if p[1] > 1.476]
+        bottom = [p for p in hoop if p[1] < 1.465]
+        assert min(dist(a, b) for a in crown for b in ear) < .0015
+        assert min(dist(a, b) for a in bottom for b in ear) > .005
+
+
 def test_oracle_sweep_preserves_air_above_the_fade():
     meshes, vectors = facial_meshes("oracle")
 

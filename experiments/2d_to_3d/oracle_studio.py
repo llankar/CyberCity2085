@@ -14,7 +14,9 @@ from studio_outerwear import lock, outfit, tree
 olive = material("Oilskin",(.116,.115,.065))
 outfit(olive,1.59,.49,material("Lining",(.049,.064,.054)))
 for sign in (-1,1):
-    tube("Stud hoop",[(sign*(.762+.058*math.cos(a)),6.52+.079*math.sin(a),.38)
+    # Thread the crown through the lower lobe at 50 mm rest depth.
+    # The old plane at 38 mm missed the ear entirely in profile.
+    tube("Stud hoop",[(sign*(.731+.058*math.cos(a)),6.54+.079*math.sin(a),.50)
                        for a in np.linspace(0,math.tau,36)],.011,steel,"Head")
 
 dark = [material("Charcoal",(.026*f,.021*f,.019*f)) for f in (.38,.65,.95,1.41,2.4)]

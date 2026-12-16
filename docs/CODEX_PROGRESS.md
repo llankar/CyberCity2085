@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Quarante-neuf groupes publies et verifies jusqu'a 1852b81aa. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-ORACLE-STUDIO / CINE-TACTICAL IN_PROGRESS. v194. Deux anneaux replaces sur les lobes, test de contact passe et profils verifies.
+
 - CINE-ORACLE-STUDIO / CINE-TACTICAL IN_PROGRESS. v193. Oracle, relief du cou bilateral. 48 tests passes. Anneaux detaches visibles de profil.
 
 - CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v192. Deux refuges, socles et ombres sous cinq sieges. 5 tests passes.

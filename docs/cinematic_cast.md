@@ -1179,3 +1179,7 @@ Measured a 45 mm gap from floor to frame in the Oracle refuge. Inset the base 32
 ### Oracle neck v193
 
 Resculpted the sides of the neck after subdivision in Oracle.blend and exported the shared studio GLB. Across two sections on each side, the crest projects 4.86 and 6.09 mm above the mean of the flanks. Inspected six colour and six clay frames, three profile pairs with and without the collar, and compared frame 90 of the refuge intro. The change is subtle under the high collar. Profile shows detached hoops and stretched grain behind the jaw. Reviewed the board reveal. 48 passed, 263 deselected. SDL controller unavailable. No new full matrix or artistic approval.
+
+### Oracle earrings v194
+
+The profile camera revealed floating hoops. Moved both forward 12 mm, up 2 mm and inward 3.1 mm. The previous nearest sampled lobe gap was 7.10 mm. The new contact test passes on both sides within 1.5 mm and verifies lower clearance above 5 mm. Reviewed colour and clay at 0, 3.2 and 5.5 seconds from each side. Both hoops track the lobes clear of the collar. Both dialogue movies decode to 168 frames at 1080p24. No artistic signoff yet.
