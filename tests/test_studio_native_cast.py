@@ -200,6 +200,8 @@ def test_tactical_zoom(tmp_path, options):
 
 @pytest.mark.skipif(not os.getenv("CYBERCITY_STUDIO_MATRIX_DIR"), reason="requires full arrival run")
 def test_complete_arrival_matrix():
+    from game.management.equipment import STARTER_LOADOUT_IDS
+
     directory = Path(os.environ["CYBERCITY_STUDIO_MATRIX_DIR"])
     entries = build_battle_map_catalog()
     with (directory / "results.csv").open(encoding="utf-8", newline="") as stream:
@@ -213,6 +215,14 @@ def test_complete_arrival_matrix():
         assert model and row["model"] == model
         assert row["native"] == row["cast_playback_return"] == row["cast_pick_move_return"] == "PASS", row
         log = (directory / (entry.key + ".log")).read_text(encoding="utf-8")
+        # Reject old runs that silently used a shared demonstration prop.
+        fixture = json.loads((directory / (entry.key + ".json")).read_text(encoding="utf-8-sig"))
+        assert len(fixture["squad"]) == 5
+        for member in fixture["squad"]:
+            expected = STARTER_LOADOUT_IDS[member["role"]]
+            assert member["primary_visual"] == expected["primary_weapon"]
+            assert member["sidearm_visual"] == expected["sidearm"]
+            assert member["sidearm_action"] in member["available_actions"]
         # A recorded pass must also have the per-actor evidence for that map.
         assert assess(entry.key, model, log, 0) == (
             entry.key, model, "PASS", "PASS", "NOT VERIFIED", row["lead"], "PASS"

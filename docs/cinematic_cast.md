@@ -2007,3 +2007,15 @@ The catalogue test builds all 15 appearances. It does not approve their art.
 No full campaign or packaged executable test. Prior 122-map gallery and
 matrix predate this change. Refresh with equipped actors before sign-off.
 No additional artistic approvals. Dialogue 2/5, arrivals 0/122, tasks 0/9.
+
+### Equipped entry validation v262
+
+Run python -m tools.verify_studio_arrivals with an output directory and
+--workers 3. E:/CyberCity2085-3d-runtime/previews/arrival-matrix-262/results.csv
+and the 122 fixtures/logs record the v261 build. Set CYBERCITY_STUDIO_MATRIX_DIR
+to that directory and run pytest tests/test_studio_native_cast.py
+-k complete_arrival_matrix. Confirmed 610 starter kit records including
+secondary action labels, native 122/122, playback and tactical return 122/122.
+All five agents were picked and checked on each map. No GPU image or motion
+approval follows from this headless test. 0/122 artistically signed off.
+The existing arrival-gpu-47 gallery shows earlier props. Next refresh captures.

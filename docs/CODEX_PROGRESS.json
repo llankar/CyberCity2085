@@ -616,7 +616,8 @@
         "v248. 122/122 fresh native returns. 42 passed, 116 deselected. Separate projection check NOT VERIFIED.",
         "Manual zoom. 56 recovery tests passed with Godot 4.6.3, native_zoom_regression passed for four rotations, GPU server room Rook pick passed at 4.2167 and zoom out to 0.1.",
         "Close render window. Godot native_zoom_regression passed for four rotations, screen center and allocation. GPU picking 5/5 in server room. Oracle at 3.8, Rook at 4.2167.",
-        "v261. 57 recovery passed. 56 selected bridge, cast and arrival checks passed including 13 additional subtests. Native cast rerun after animation changes 3/3. GPU primary-secondary-primary 5/5, intro return 5/5 in server room."
+        "v261. 57 recovery passed. 56 selected bridge, cast and arrival checks passed including 13 additional subtests. Native cast rerun after animation changes 3/3. GPU primary-secondary-primary 5/5, intro return 5/5 in server room.",
+        "v262. 122 equipped starter-kit handoffs, native loading, arrival, return and cast checks passed. test_complete_arrival_matrix passed with equipment assertions."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -721,7 +722,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/switch260.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/intro259.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/pose257.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/pose257.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/pose257.png",
+        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-262/results.csv"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -811,7 +813,8 @@
         "v246. Inspect arrival-matrix-25 results when complete. Review props occluding subjects at low camera angles.",
         "v248. Recheck collapsed overpass opening and refresh projection evidence independently.",
         "Check close-range scenery texture quality and projection on other maps.",
-        "v261. Refresh 122-map evidence for equipped actors. Review long silhouettes at close range and animation transitions across all variants."
+        "v261. Refresh 122-map evidence for equipped actors. Review long silhouettes at close range and animation transitions across all variants.",
+        "v262. Refresh GPU motion reviews of equipped arrivals. Headless results predate new Longshot hair."
       ]
     },
     {
@@ -993,7 +996,8 @@
         "v248. 122/122 fresh native returns. 42 passed, 116 deselected. Separate projection check NOT VERIFIED.",
         "v249. 6 passed, 166 deselected. Native returns and GPU checks for both overpass entries.",
         "v253. Four native map checks, two GPU deck tests and one frame review test passed. Both retained videos decoded to 111 frames.",
-        "v261. 57 recovery passed. 56 selected bridge, cast and arrival checks passed including 13 additional subtests. Native cast rerun after animation changes 3/3. GPU primary-secondary-primary 5/5, intro return 5/5 in server room."
+        "v261. 57 recovery passed. 56 selected bridge, cast and arrival checks passed including 13 additional subtests. Native cast rerun after animation changes 3/3. GPU primary-secondary-primary 5/5, intro return 5/5 in server room.",
+        "v262. 122 equipped starter-kit handoffs, native loading, arrival, return and cast checks passed. test_complete_arrival_matrix passed with equipment assertions."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -1114,7 +1118,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/switch260.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/intro259.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/pose257.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/pose257.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/pose257.png",
+        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-262/results.csv"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -1199,7 +1204,8 @@
         "v248. Recheck collapsed overpass opening and refresh projection evidence independently.",
         "v249. 10 REWORK, 112 MOTION_PENDING. Review bunker command post 04 next.",
         "v253. 8 REWORK, 114 MOTION_PENDING. Review maintenance depot 06 next.",
-        "v261. Refresh 122-map evidence for equipped actors. Review long silhouettes at close range and animation transitions across all variants."
+        "v261. Refresh 122-map evidence for equipped actors. Review long silhouettes at close range and animation transitions across all variants.",
+        "v262. Refresh GPU motion reviews of equipped arrivals. Headless results predate new Longshot hair."
       ]
     },
     {
