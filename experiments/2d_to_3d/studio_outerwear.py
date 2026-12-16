@@ -168,6 +168,34 @@ def rain_harness(side, saddle, lining):
                                  for u in np.linspace(-1,1,13)],.013,edge,torso)
 
 
+def rain_pocket(coat, side, fabric, lining):
+    """Sloped bellows pocket tucked under a separate weather flap."""
+    def bag(s, v, lift=0):
+        u = .094+.253*s+.015*(1-v)*math.cos(math.pi*s)
+        t = .068+.027*abs(2*s-1)**4+v*(.218+.35*u)
+        loft = math.sin(math.pi*s)**.55*math.sin(math.pi*v)**.44
+        gusset = .064*math.exp(-((s-.8)/.082)**2)
+        crease = .031*math.sin(13*v+5*s+side*.4)*(1-v)
+        return coat(u,t,.058+lift+loft*(.119+crease-gusset))
+
+    def flap(s, v, lift=0):
+        u = .086+.269*s
+        t = .249+.35*u+.075*v+.017*(1-v)*abs(2*s-1)**4
+        roll = .053*math.sin(math.pi*v)
+        return coat(u,t,.081+.13*(1-v)+roll+lift)
+
+    span = np.linspace(0,1,37)
+    for label, surface, dye, rows in (("Rain pocket",bag,fabric,34),("Rain flap pocket",flap,lining,14)):
+        panel(label,[[surface(s,v) for s in span] for v in np.linspace(0,1,rows)],
+              dye,.007,reverse=side < 0)
+    for s in (.035,.965):
+        tube("Rain pocket seam",[bag(s,v,.041) for v in np.linspace(.035,.81,32)],.012,thread,torso)
+    tube("Rain pocket seam",[bag(s,.039,.04) for s in span],.012,thread,torso)
+    tube("Rain pocket lip",[flap(s,0,.026) for s in span],.026,edge,torso)
+    tube("Rain pocket seam",[flap(s,.18,.043) for s in span],.01,thread,torso)
+    sphere("Stud rain pocket",flap(.28,.48,.054),(.046,.046,.039),steel,torso)
+
+
 def outfit(fabric, height, width, lining, *, quilted=False):
     shell("Undersuit",lambda x,y,z: y<3.45 and abs(x)<1.86,cloth,.005)
     # Carry the oilskin underarm facing down into the sleeve. The outer
@@ -207,6 +235,11 @@ def outfit(fabric, height, width, lining, *, quilted=False):
             else:
                 fold = .018*math.cos(18*a+1.6*y)+.009*math.sin(8*y+5*a)
                 fold += .042*math.sin(8*y+1.8*math.sin(4*a))*math.exp(-((y-1.42)/.92)**2)
+                # The straps draw the waxed shell up above the pocket corners.
+                for root, slope, span, weight in ((.458,.52,.028,.096),(.53,-.57,.035,.084),(.62,.95,.021,.058)):
+                    d = (t-root-slope*(u-.213)+.016*math.sin(13*u+side))/span
+                    taper = math.exp(-((u-.223)/.119)**2)*smooth(.066,.123,u)
+                    fold += weight*taper*(math.exp(-d*d)-.57*math.exp(-(d+1.36)**2))
             r = lift+fold*math.sin(math.pi*t)**.35
             z = (front+back)*.5+((front-back)*.5+r)*math.copysign(abs(c)**.79,c)
             if not quilted:
@@ -230,8 +263,11 @@ def outfit(fabric, height, width, lining, *, quilted=False):
             tube("Zip tooth",[coat(u,t,.142) for u in (.001,.018)],.014,steel,torso)
         for t in (.15,.38,.63,.84):
             sphere("Stud",coat(.044,t,.123),(.034,.034,.027),steel,torso)
-        for h in (.28,.297):
-            tube("Pocket welt",[coat(u,h+.35*u,.077) for u in np.linspace(.11,.318,28)],.032,edge,torso)
+        if quilted:
+            for h in (.28,.297):
+                tube("Pocket welt",[coat(u,h+.35*u,.077) for u in np.linspace(.11,.318,28)],.032,edge,torso)
+        else:
+            rain_pocket(coat,side,fabric,lining)
         tube("Hem",[coat(u,.034,.065) for u in np.linspace(.064,1,78)],.032,edge,torso)
 
         # High collar with folded facing, a compressed hinge near the

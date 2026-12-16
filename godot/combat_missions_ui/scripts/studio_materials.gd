@@ -35,6 +35,8 @@ static func garment(part: String, actor: String) -> String:
 	if part.begins_with("Shoulder return"):
 		return "hide"
 	if actor == "oracle_studio.glb":
+		if part == "Rain pocket" or part.begins_with("Rain pocket_") or part.begins_with("Rain pocket."):
+			return "canvas"
 		for prefix in ["Jacket", "Rain flap", "Rain roll", "Raised collar", "Collar facing", "Lapel", "Sleeve reinforcement"]:
 			if part.begins_with(prefix):
 				return "canvas"

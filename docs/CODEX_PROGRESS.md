@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Vingt-huit groupes publies et verifies jusqu'a 96a6ebac0. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-ORACLE-STUDIO / CINE-MATERIALS IN_PROGRESS. v106. Oracle v45. Poches a soufflet, rabats et boutons lies aux plis en position basse. 60 tests passes. Montage v106.
+
 - CINE-ROOK-STUDIO / CINE-MATERIALS IN_PROGRESS. v105. Rook v52. Plis en biais aux poches, renforts cousus aux coudes, brillance du cuir reduite. 31 tests passes. Comparatif marche et montage v105.
 
 - CINE-WRAITH-7-STUDIO / CINE-MATERIALS IN_PROGRESS. v104. Wraith-7 v21. Volumes lateraux et ceinture en relief, marche de face et de trois quarts. 13 tests passes. Montage v104.

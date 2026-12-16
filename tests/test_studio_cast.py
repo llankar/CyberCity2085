@@ -263,9 +263,9 @@ def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
                      "Jacket epaulette", "Pocket welt", "Zip tooth"]
     if agent in ("null", "oracle"):
         expected += ["Jacket wrap", "Jacket saddle", "Jacket gusset", "Raised collar", "Collar facing",
-                     "Webbing", "Lapel", "Pocket welt", "Zip tooth"]
+                     "Webbing", "Lapel", "Zip tooth"]
         if agent == "null":
-            expected += ["Shoulder shell", "Shoulder inset", "Chevron", "Stud necklace",
+            expected += ["Pocket welt", "Shoulder shell", "Shoulder inset", "Chevron", "Stud necklace",
                          "Stud pendant", "Safety stripe", "Jacket quilting"]
             assert sum(n.startswith("Jacket quilting") for n in nodes) == 1
             seams, = doc["meshes"][nodes["Jacket quilting"]["mesh"]]["primitives"]
@@ -277,6 +277,8 @@ def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
             assert "Jacket quilting" not in nodes
             expected += ["Rain flap", "Rain binding", "Rain seam", "Patch", "Rank"]
             for label, count in (("Rain binding", 2), ("Rain seam", 6),
+                                 ("Rain pocket", 2), ("Rain flap pocket", 2),
+                                 ("Rain pocket seam", 8), ("Rain pocket lip", 2), ("Stud rain pocket", 2),
                                  ("Rain roll", 2), ("Rain roll piping", 2),
                                  ("Rain roll return", 2), ("Rain roll stitch", 2),
                                  ("Rain facing tape", 2), ("Rain facing stitch", 2),
@@ -289,6 +291,10 @@ def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
                 for part in parts:
                     attrs = doc["meshes"][part["mesh"]]["primitives"][0]["attributes"]
                     box = doc["accessors"][attrs["POSITION"]]
+                    if label in ("Rain pocket", "Rain flap pocket"):
+                        assert {"TEXCOORD_0", "COLOR_0"} <= attrs.keys()
+                        assert box["max"][0] < -.04 or box["min"][0] > .04
+                        assert box["max"][0] - box["min"][0] > .08
                     if label == "Raised collar":
                         assert 1.50 < box["max"][1] < 1.53
                     if label == "Rain roll":
@@ -913,6 +919,10 @@ def test_cover_fold_moves_coat_and_trim_without_dragging_sleeves(agent):
         assert "Zip tooth" in folded
     if agent == "rook":
         assert folded.count("Storm zip tape") == 2
+    if agent == "oracle":
+        for part in ("Rain pocket", "Rain flap pocket", "Rain pocket lip", "Stud rain pocket"):
+            assert folded.count(part) == 2
+        assert folded.count("Rain pocket seam") == 8
     if agent == "null":
         assert "Jacket quilting" in folded
 
@@ -1085,6 +1095,35 @@ def test_sleeve_roots_blend_into_the_correct_arm(agent):
                 assert {"Chest", "Arm"+side, "Forearm"+side} in sides
         else:
             assert {"Chest", "ArmL"} in sides and {"Chest", "ArmR"} in sides
+
+
+def test_oracle_snaps_track_the_flap_through_cover():
+    from math import dist
+
+    doc, vectors = studio_geometry("oracle")
+
+    def poses(label):
+        for node in doc["nodes"]:
+            if node["name"].split(".")[0] != label:
+                continue
+            mesh = doc["meshes"][node["mesh"]]
+            surface, = mesh["primitives"]
+            index = mesh["extras"]["targetNames"].index("CoverFold")
+            points = list(vectors(surface["attributes"]["POSITION"], 3))
+            offsets = list(vectors(surface["targets"][index]["POSITION"], 3))
+            yield [[(x+t*dx, y+t*dy, z+t*dz)
+                    for (x,y,z),(dx,dy,dz) in zip(points, offsets, strict=True)]
+                   for t in (0, .5, 1)]
+
+    snaps = list(poses("Stud rain pocket"))
+    flaps = list(poses("Rain flap pocket"))
+    assert len(snaps) == len(flaps) == 2
+    for snap in snaps:
+        flap, = [f for f in flaps if f[0][0][0]*snap[0][0][0] > 0]
+        centres = [tuple((min(a)+max(a))/2 for a in zip(*frame)) for frame in snap]
+        assert centres[-1][1] - centres[0][1] > .01
+        for centre, panel in zip(centres, flap, strict=True):
+            assert min(dist(centre,p) for p in panel) < .005
 
 
 def test_wraith_helmet_clears_chassis_rails_during_dialogue():

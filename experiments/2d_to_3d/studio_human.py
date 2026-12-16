@@ -710,7 +710,9 @@ def export_actor(locks):
     # Repeated fasteners use a single skinned draw surface per material.
     for prefix in ("Chain link", "Stud necklace link", "Zip tooth", "Stud", "Rank", "Shoulder stitch",
                    "Collar stitch", "Ribbing stitch", "Jacket quilting", "Welt", "Plate mount"):
-        parts = [o for o in bpy.context.scene.objects if o.name.startswith(prefix)]
+        # Pocket snaps need their own CoverFold keys, unlike rigid hardware.
+        parts = [o for o in bpy.context.scene.objects if o.name.startswith(prefix)
+                 and not o.name.startswith("Stud rain pocket")]
         if len(parts) < 2 or len({o.active_material for o in parts}) > 1:
             continue
         for part in parts:
