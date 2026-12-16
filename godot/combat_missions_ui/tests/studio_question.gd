@@ -31,9 +31,11 @@ func check_shot(actor: String) -> bool:
 	root.add_child(stage)
 	stage.set_process(false)
 	var face: MeshInstance3D = stage.face
-	if actor == "null":
+	if actor in ["null","oracle"]:
 		var lining := stage.find_children("Raised collar*", "MeshInstance3D", true, false) as Array
-		if lining.size() != 2:
+		if actor == "oracle":
+			lining.append_array(stage.find_children("Rain liner*", "MeshInstance3D", true, false))
+		if lining.size() != (4 if actor == "oracle" else 2):
 			return false
 		for panel: MeshInstance3D in lining:
 			var material := panel.material_override as ShaderMaterial

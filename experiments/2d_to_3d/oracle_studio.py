@@ -12,7 +12,7 @@ from studio_groom import shade_locks, undercut
 from studio_outerwear import lock, outfit, tree
 
 olive = material("Oilskin",(.116,.115,.065))
-outfit(olive,1.59,.49,material("Lining",(.049,.064,.054)))
+outfit(olive,1.59,.49,material("Lining",(.024,.031,.029)))
 for sign in (-1,1):
     # Thread the crown through the lower lobe at 50 mm rest depth.
     # The old plane at 38 mm missed the ear entirely in profile.

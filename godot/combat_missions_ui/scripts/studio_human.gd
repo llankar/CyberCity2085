@@ -182,10 +182,11 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					if filename == "oracle_studio.glb":
 						var cut := str(model.name).rstrip("0123456789._")
 						fabric.set_shader_parameter("rank_patch",cut == "Patch")
+						fabric.set_shader_parameter("quilt_lining",cut in ["Raised collar","Rain liner"])
 						fabric.set_shader_parameter("webbing",cut in ["Webbing","Harness tab","Harness sleeve"])
 						fabric.set_shader_parameter("oilskin",kind == "canvas" and cut in [
 							"Jacket","Jacket wrap","Jacket saddle","Rain flap","Rain roll","Rain pocket",
-							"Rain flap back","Raised collar","Lapel","Collar facing","Sleeve reinforcement"])
+							"Rain flap back","Lapel","Collar facing","Sleeve reinforcement"])
 					if filename == "null_studio.glb":
 						fabric.set_shader_parameter("quilt_lining", model.name.begins_with("Raised collar"))
 						fabric.set_shader_parameter("ochre_tape",model.name.begins_with("Safety stripe"))

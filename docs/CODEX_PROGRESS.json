@@ -176,7 +176,8 @@
         "v206. 52 passes, 269 deselected. Native lobby passed. Independent Longshot checks 7 passed and 2 failed on deltoid taper.",
         "v207. Both shoulder failures resolved. 50 targeted tests passed, 280 deselected, native lobby PASS.",
         "v208. 55 passed, 276 deselected. Native lobby PASS. Reopened Blender, checked 168 poses, reviewed lip samples and clay.",
-        "v209. 88 passed, 244 deselected. Native garage PASS after final sheen in arrival-null-209c/results.csv. Both 840-frame reels verified, dialogue hashes match."
+        "v209. 88 passed, 244 deselected. Native garage PASS after final sheen in arrival-null-209c/results.csv. Both 840-frame reels verified, dialogue hashes match.",
+        "v210. 54 passed 269 deselected with GPU, including both collar masks across 168 frames. Holo Square return passed."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -281,7 +282,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/jersey206.png, longshot206hd-color.mp4, longshot206hd-clay.mp4, cast206.mp4, cast-dialogue206.mp4",
         "E:/CyberCity2085-3d-runtime/longshot-studio/Longshot.blend, previews/longshot-closeup/arm207.png, cast207.mp4, cast-dialogue207.mp4 and dialogue207-frames.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot208chd-color.mp4, longshot208chd-clay.mp4, longshot208-compare.mp4, mouth208c.png",
-        "docs/reports/cinematic_cast_209.md, E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast209.mp4 and cast-dialogue209.mp4"
+        "docs/reports/cinematic_cast_209.md, E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast209.mp4 and cast-dialogue209.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle210hd-color.mp4, oracle210hd-clay.mp4, oracle210hd-color-portrait.png, arrival-oracle-210/results.csv"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -380,7 +382,8 @@
         "v206. Correct the 4.896 mm lateral shoulder drop and verify both rest profiles.",
         "v207. Review the harness side panels, lip closure and upper hair silhouette. Refresh tactical validation across all maps.",
         "v208. Recheck rounded vowel against future recording and revisit Null lining and articulation.",
-        "v209. Review Null fringe clearance and Oracle collar. Recheck all maps with updated assets."
+        "v209. Review Null fringe clearance and Oracle collar. Recheck all maps with updated assets.",
+        "v210. Compare Oracle liner under different key angles, revisit hairline and Rook collar."
       ]
     },
     {
@@ -1320,7 +1323,8 @@
         "v196. GPU Oracle 51 passed 263 deselected after correcting dart and jaw overlap. Holo Square 404 rays and board reveal.",
         "v197. 52 Oracle GPU selection tests passed, 263 deselected. Includes 168-frame jaw and collar checks and GLB zip spacing.",
         "v198. GPU Oracle plus dialogue_motion 57 passed 259 deselected. ORACLE_HAIR sweep frame 35, curl 37.",
-        "v200. Decoded ten 1080p24 films of 168 frames and two 840-frame assemblies. Verified 840/840 full-frame hashes against the five colour sources."
+        "v200. Decoded ten 1080p24 films of 168 frames and two 840-frame assemblies. Verified 840/840 full-frame hashes against the five colour sources.",
+        "v210. 54 passed 269 deselected with GPU, including both collar masks across 168 frames. Holo Square return passed."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend",
@@ -1357,7 +1361,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle196hd-color.mp4, oracle196hd-clay.mp4, arcade196.png, zip196.png, holo196.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle197hd-color.mp4, oracle197hd-clay.mp4, arcade197.png, tailoring197.png, zip197b.png, dialogue197.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle198hd-color.mp4, oracle198hd-clay.mp4, arcade198.png, sweep198.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast200.mp4, cast-dialogue200.mp4, dialogue200-frames.csv, cast-dialogue200.png, caption200.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast200.mp4, cast-dialogue200.mp4, dialogue200-frames.csv, cast-dialogue200.png, caption200.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle210hd-color.mp4, oracle210hd-clay.mp4, oracle210hd-color-portrait.png, arrival-oracle-210/results.csv"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -1390,7 +1395,8 @@
         "v196. Refine coarse zip teeth, knit join and fine outlined temple hair.",
         "v197. Check upper zip ends and the thin hair silhouette in side lighting. Repeat full roster and map checks after model revisions.",
         "v198. Check temple silhouette and complete the ongoing matrix including Wraith enamel.",
-        "v200. See docs/reports/cinematic_cast_200.md for remaining actor-specific art checks."
+        "v200. See docs/reports/cinematic_cast_200.md for remaining actor-specific art checks.",
+        "v210. Compare Oracle liner under different key angles, revisit hairline and Rook collar."
       ]
     },
     {

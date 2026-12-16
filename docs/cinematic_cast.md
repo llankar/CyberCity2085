@@ -1245,3 +1245,7 @@ See docs/longshot_closeup.md. Fixed a visible lower lip pinch and discontinuity 
 ### Null lining and gaze v209
 
 See docs/reports/cinematic_cast_209.md. Tested Longshot and Null, dialogue motion and garage with GPU enabled. 88 passed, 0 failed or skipped, 244 deselected. Garage rechecked after final sheen in arrival-null-209c/results.csv. Earlier 122-map matrix predates these materials. 0/9 tasks, 0/5 characters and 0/122 intros signed off. Animation coverage unknown. SDL and packaged campaign not verified.
+
+### Oracle collar v210
+
+Reduced the front-side roll from 150 mm to 138 mm lateral reach and lowered its peak on each side by 12 and 19 mm in the 40 to 120 mm forward band. The nape remains at 1511 mm. Added twill on the stand and lining. Checked six colour and six clay poses, compared with agent_male_16 and reopened Oracle.blend with packed face. Project and review GLB SHA-256 082339d4cec244894cd3118f4e31cfa66c63de4ab5722c5d8116898fbec1f032. Both Godot jaw and back flap masks passed 168 frames, with 54 passes, 0 failures or skips and 269 deselected in the GPU selection. Holo Square native check passed. The amber cast inside the collar and high hairline remain for review. 0/9 tasks, 0/5 characters and 0/122 intros approved. Prior 122-map matrix predates these materials. Full animation count unknown. SDL and packaged campaign not verified.

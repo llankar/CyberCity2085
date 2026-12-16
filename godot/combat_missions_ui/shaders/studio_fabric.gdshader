@@ -199,8 +199,8 @@ void fragment() {
 		}
 		NORMAL = studio_bump(VERTEX,NORMAL,yarn.b,.00016);
 	} else if (quilt_lining) {
-		// Dark woven backing inside Null's quilted collar. Preserve the
-		// stronger cyan reflection on the leather return and metal trim.
+		// Dark woven backing inside the collar. Keep the outer return
+		// and trim on their own materials.
 		vec2 bias = mat2(vec2(.8,.6),vec2(-.6,.8))*UV;
 		vec4 yarn = texture(surface_data,bias*7.);
 		float contact = clamp(COLOR.r,.25,1.);

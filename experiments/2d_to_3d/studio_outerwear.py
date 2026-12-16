@@ -55,9 +55,12 @@ def storm_roll(fold, side, fabric):
                                      (.18,.086,.02),(.266,.042,.016)):
             s = (u-centre-slope*(v-.5)-.007*side)/width
             wrinkles += .046*math.exp(-s*s)-.071*math.exp(-((s-.95)/.64)**2)
-        bulge = amount*(.159+gather+wrinkles)*arc
+        # The front of the rolled edge is crushed under the turned lapel.
+        # Retain the creases and the stand behind the ear.
+        crush = smooth(.015,.16,u)*smooth(.62,.31,u)
+        bulge = amount*(.126-.049*crush+gather+wrinkles)*arc
         return (x+side*math.sin(a)*bulge,
-                y+amount*arc*(.085+gather+.68*wrinkles+.03*math.sin(23*u)),
+                y+amount*arc*(.058+gather+.68*wrinkles+.03*math.sin(23*u)),
                 z+math.cos(a)*bulge)
 
     rows = [[surface(u,v) for u in np.linspace(.002,.68,154)]
@@ -418,6 +421,11 @@ def outfit(fabric, height, width, lining, *, quilted=False):
                 a -= (.206+dart)*throat_dart*smooth(.28,0,u)
                 y += .104*smooth(.45,1,t)*smooth(.32,.02,u)
                 y += .29*smooth(.45,1,t)*smooth(.08,.58,u)
+                # Break the continuous rim at the shoulder. Keep the
+                # throat dart, ear clearance and high nape independently.
+                turnback = smooth(.025,.20,u)*smooth(.61,.32,u)*smooth(.48,.97,t)
+                y -= (.145+.038*side)*turnback
+                radius -= .059*turnback
                 tension = smooth(.39,.8,t)*smooth(.93,.41,u)
                 line = u+.17*(1-t)+.025*math.sin(11*t+side)
                 for root, amplitude in ((.118,.046),(.281,.072),(.468,.035)):

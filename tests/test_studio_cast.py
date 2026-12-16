@@ -374,6 +374,13 @@ def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
                         assert 1.50 < box["max"][1] < 1.53
                     if label == "Rain roll":
                         assert {"TEXCOORD_0", "COLOR_0"} <= attrs.keys()
+                        # The side falls below the ear while the back
+                        # still covers the nape during the head turn.
+                        roll = list(vectors(attrs["POSITION"], 3))
+                        side = [(abs(x), y) for x, y, z in roll if .04 < z < .12]
+                        assert .13 < max(x for x, _ in side) < .142
+                        assert 1.44 < max(y for _, y in side) < 1.46
+                        assert max(y for _, y, z in roll if z < -.08) > 1.48
                         assert box["min"][1] < 1.38 and 1.47 < box["max"][1] < 1.53
                         assert box["min"][2] < -.07 and box["max"][2] > .19
                         assert .041 < max(-box["max"][0], box["min"][0]) < .052
