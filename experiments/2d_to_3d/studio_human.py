@@ -16,8 +16,8 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 entry = Path(sys.argv[sys.argv.index("--python")+1])
 identity = entry.stem.split("_")[0].title()
 # Reuse garment fitting and bone conventions independently of the face.
-actor = {"Male47": "Oracle", "Male07": "Oracle", "Male20": "Oracle", "Male25": "Oracle", "Female08": "Null", "Female29": "Null"}.get(identity, identity)
-random.seed({"Longshot":49, "Rook":14, "Oracle":16, "Null":6, "Male47":47, "Male07":7, "Male20":20, "Male25":25, "Female08":8, "Female29":29}[identity])
+actor = {"Male47": "Oracle", "Male07": "Oracle", "Male20": "Oracle", "Male25": "Oracle", "Female08": "Null", "Female29": "Null", "Female44": "Null"}.get(identity, identity)
+random.seed({"Longshot":49, "Rook":14, "Oracle":16, "Null":6, "Male47":47, "Male07":7, "Male20":20, "Male25":25, "Female08":8, "Female29":29, "Female44":44}[identity])
 
 
 def position(x, y, z):
@@ -179,6 +179,9 @@ def sculpt(x, y, z):
         x *= 1 - .16*jaw - .095*shoulder - .071*bell((y-6.12)/.37)
         z -= .065*bell((y-7.44)/.13)*smooth(.9,1.3,z)
         z -= .043*bell((y-6.94)/.13)*smooth(1.47,1.62,z)
+        if identity == "Female44":
+            x *= 1 + .058*bell((y-6.83)/.18) - .04*bell((y-6.25)/.25)
+            z += .034*bell((y-6.20)/.22)*smooth(.9,1.3,z)
         if identity == "Female29":
             x *= 1 - .029*jaw + .071*bell((y-6.92)/.18)
             z += .047*bell((y-6.16)/.22)*smooth(.9,1.3,z)
@@ -423,6 +426,9 @@ for i, v in enumerate(body.data.vertices):
     elif actor == "Oracle":
         u = .5 + x*.505
         t = np.interp(y,[6.06,6.28,6.604,6.89,7.284,7.78,8.49],[0,.087,.273,.412,.638,.916,1])
+    elif identity == "Female44":
+        u = .5 + x*.53
+        t = np.interp(y,[6.06,6.28,6.604,6.89,7.284,7.78,8.49],[0,.068,.207,.35,.582,.864,1])
     elif identity == "Female29":
         u = .5 + x*.53
         t = np.interp(y,[6.06,6.28,6.604,6.89,7.284,7.78,8.49],[0,.075,.239,.382,.619,.91,1])

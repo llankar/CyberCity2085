@@ -2542,3 +2542,26 @@ tests/studio_takes.gd with the female29 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female29_face.png.
 
 Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of dark amber eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve light olive complexion, angular strong cheekbones, small pointed chin, dark arched eyebrows, smoky black eyeliner and subdued plum lips. Pull all dark hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light, gray background, no clothing.
+
+### v322 - Arcade agent_female_44
+
+Female Kestrel, Wisp and Sniper-13 share one facial reference and retain
+role-specific equipment. Three intertwined bundles wrap around the hair
+tie and cross over a filled center. Face framing strands use green fibres
+and a sway shape. The graphite jacket covers the torso and arms and has
+lime shoulder tape. The bun sits higher than the portrait, the fringe is
+stiffer, and the cheek markings and collar differ. Artistic sign-off
+pending. Reviewed the GPU arrival for Wisp in Police Records and six
+frames of the final 1080p cut. Both color and clay captures contain
+168 frames at 24 fps.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female44_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female44.blend reopened with 458 matching meshes, packed face and 17
+bones. Run res://scenes/female44_studio.tscn or capture via
+tests/studio_takes.gd with the female44 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female44_face.png.
+
+Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of moss green eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve warm medium tan skin, soft oval face, tapered lower jaw, broad cheekbones, small freckles across nose and upper cheeks, delicate dark cybernetic marks under outer eye, dark strong gently angled eyebrows, neutral muted brown rose lips. Pull all dark hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light without green casts, gray background, no clothing.
