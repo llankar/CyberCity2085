@@ -136,19 +136,31 @@ def reinforce(obj, grid, tube, apply, material, position, actor, facing, trim):
         if actor in ("Null","Oracle"):
             for row in rows[5:10:4]:
                 tube("Inset braid",row[1:-1],.017,trim,None)
+        # A cropped quilted pad, an oval patch, a squared apron or a
+        # tapered dart. Keep both windings facing out after mirroring.
+        height, edge, curve, rake, pleats = {
+            "Longshot": (1.22,.39,.09,.07,(5,10,24,29)),
+            "Rook": (1.49,.32,.19,0,(9,14,19,24)),
+            "Oracle": (1.84,.439,.052,0,(4,8,26,30)),
+            "Null": (1.56,.31,.095,-.16,(6,9,12,15)),
+        }[actor]
         def inset(u,v):
-            y = -4.58+1.58*v+.105*u*u*(1-2*v)
-            x = 1.57-.16*(y+3.69)+u*(.42+.062*math.sin(math.pi*v))
-            z = .076+.108*(1-u*u)*math.sin(math.pi*v)
+            y = -3.86+height*(v-.5)+curve*u*u*(1-2*v)+rake*u
+            width = edge+(.48-edge)*math.sin(math.pi*v)
+            if actor == "Null":
+                width *= .72+.28*v
+            x = 1.57-.16*(y+3.69)+u*width
+            z = .075+(.165 if actor == "Oracle" else .095)*(1-u*u)*math.sin(math.pi*v)
             return front(x,y,z)
-        rows = [[inset(u,v) for u in np.linspace(-1,1,22)] for v in np.linspace(0,1,35)]
-        pad = grid("Knee reinforcement",rows,canvas)
+        rows = [[inset(sign*u,v) for u in np.linspace(-1,1,22)] for v in np.linspace(0,1,35)]
+        pad = grid("Knee reinforcement",rows,facing if actor in ("Rook","Oracle") else canvas)
         apply(pad,"SOLIDIFY",thickness=.005,offset=0)
         for i in [1,-2]:
             tube("Knee seam",[r[i] for r in rows],.014,cord,None)
             tube("Knee seam",rows[i],.014,cord,None)
-        for i in [8,13,18,23]:
-            tube("Knee pleat",rows[i],.032,canvas,None)
+        for i in pleats:
+            tube("Knee pleat",rows[i],.026 if actor == "Null" else .036,
+                 facing if actor in ("Null","Longshot") else canvas,None)
         for j in [0,.046]:
             path = []
             for y in np.linspace(-3.17,-.63,43):

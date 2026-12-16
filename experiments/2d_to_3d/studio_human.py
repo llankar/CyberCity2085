@@ -471,6 +471,9 @@ def shell(name, condition, mat, thickness):
                 # Folds fan from the back of the knee and taper up the thigh.
                 q = 13*y+5*abs(x)+3.6*z+1.52*math.sin(3*y+4*abs(x))+.45*x
                 ease = smooth(-6,-4.8,y)*smooth(.6,-.6,y)*(.017+.078*stress)
+                # The stitched pad stretches the front smooth. Blender's
+                # depth axis is negative toward the front of the leg.
+                ease *= 1-.93*smooth(.06,.61,-z)*bell(((y+3.86)/1.07)**2)
             shifts.append(v.normal.copy()*.1*ease*(1+.6*math.sin(q)+.21*math.cos(1.9*q)))
         for v, shift in zip(obj.data.vertices, shifts):
             v.co += shift
@@ -532,8 +535,37 @@ def outsole(sign, side, mat):
         polygon.use_smooth = False
 
 
+def toe_cap(side, rings, toe):
+    # Follow the same cross-sections as the vamp, with a folded return
+    # along the top edge. The cap stops before the ankle blend.
+    reach, height, bevel = {"Oracle": (8,.98,.046), "Null": (5,.30,.022),
+                            "Longshot": (7,.51,.032), "Rook": (6,.74,.025)}[actor]
+    def row(level, offset):
+        points = []
+        for i in range(-reach,reach+1):
+            t = math.tau*i/32
+            k = min(2,int(level))
+            p = Vector(rings[k][i]).lerp(Vector(rings[k+1][i]),level-k)
+            lip = offset*(1-.84*(abs(i)/reach)**6)
+            p.x += lip*math.sin(t)
+            p.z += lip*math.cos(t)
+            p.y += lip*max(0,level-1)*.52
+            points.append(tuple(p))
+        return points
+    top = 2+height
+    rows = [row(level,offset) for level,offset in
+            [(0,-.01),(.12,bevel), (1,bevel), (2,bevel),
+             (top-.09,bevel), (top,.67*bevel), (top,-.012)]]
+    cap = grid("Boot cap"+side,rows,toe,"Foot"+side)
+    apply(cap,"SOLIDIFY",thickness=.0025,offset=-1)
+    tube("Vamp welt"+side,row(top-.16,bevel+.005),.014,
+         braid if actor in ("Rook","Oracle") else leather,"Foot"+side)
+
+
 def boots():
     rubber = material("Vulcanised sole", (.009,.012,.017), .84)
+    toe = material("Burnished toe", {"Oracle":(.032,.035,.026), "Rook":(.016,.039,.037),
+                                    "Longshot":(.04,.023,.036), "Null":(.019,.028,.044)}[actor])
     for sign, side in ((-1,"R"),(1,"L")):
         def loft(name, sections, mat):
             rows = []
@@ -541,10 +573,15 @@ def boots():
                 ring = []
                 for t in np.arange(32)*math.tau/32:
                     u, v = math.sin(t), math.cos(t)
-                    ring.append((sign*x + width*math.copysign(abs(u)**.62,u), y,
+                    power = .62
+                    if name == "Boot" and v > 0 and y < -7.4:
+                        power = {"Oracle":.43, "Longshot":.64, "Null":.95, "Rook":.77}[actor]
+                    ring.append((sign*x + width*math.copysign(abs(u)**power,u), y,
                                  z + depth*math.copysign(abs(v)**.62,v)))
                 rows.append(ring)
             grid(name+side, rows, mat, None, True)
+            if name == "Boot":
+                toe_cap(side,rows,toe)
 
         outsole(sign, side, rubber)
         loft("Sole", [(-8.11,2.23,.7,.001,.001),(-8.11,2.23,.7,.57,1.34),

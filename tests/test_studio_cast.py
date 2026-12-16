@@ -720,6 +720,44 @@ def test_leg_panels_follow_their_own_limb(agent, front):
         assert sides == {"L", "R"}
 
 
+@pytest.mark.parametrize("agent,height", [
+    ("longshot", .122), ("rook", .149), ("oracle", .184), ("null", .169),
+])
+def test_knee_shells_have_matching_fronts(agent, height):
+    doc, vectors = studio_geometry(agent)
+    pads = [n for n in doc["nodes"] if n["name"].startswith("Knee reinforcement")]
+    assert len(pads) == 2
+    for pad in pads:
+        attrs = doc["meshes"][pad["mesh"]]["primitives"][0]["attributes"]
+        ys = [y for _, y, _ in vectors(attrs["POSITION"], 3)]
+        assert max(ys) - min(ys) == pytest.approx(height, abs=.006)
+        # The Blender solidify modifier exports the source grid first,
+        # then its lining. Mirroring must preserve the front winding.
+        normals = list(vectors(attrs["NORMAL"], 3))
+        outer = normals[:len(normals)//2]
+        assert sum(z for _, _, z in outer) > .52 * len(outer)
+
+
+@pytest.mark.parametrize("agent", ["rook", "oracle", "null", "longshot"])
+def test_vamp_follows_foot_and_clears_ground(agent):
+    doc, vectors = studio_geometry(agent)
+    nodes = {node["name"]: node for node in doc["nodes"] if "mesh" in node}
+    for label in ("Boot cap", "Vamp welt"):
+        bounds = []
+        for side in "LR":
+            node = nodes[label + side]
+            attrs = doc["meshes"][node["mesh"]]["primitives"][0]["attributes"]
+            names = [doc["nodes"][i]["name"] for i in doc["skins"][node["skin"]]["joints"]]
+            assert {names[j[0]] for j in vectors(attrs["JOINTS_0"])} == {"Foot"+side}
+            assert {"TEXCOORD_0", "COLOR_0"} <= attrs.keys()
+            points = list(vectors(attrs["POSITION"], 3))
+            assert min(y for _, y, _ in points) > .012
+            assert max(y for _, y, _ in points) < .081
+            assert max(z for _, _, z in points) > .14
+            bounds.append((min(abs(x) for x, _, _ in points), max(abs(x) for x, _, _ in points)))
+        assert bounds[0] == pytest.approx(bounds[1], abs=.0001)
+
+
 @pytest.mark.parametrize("agent", ["rook", "oracle", "null", "longshot"])
 def test_boot_tread_contact_and_grain(agent):
     doc, vectors = studio_geometry(agent)

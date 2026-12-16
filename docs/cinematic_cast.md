@@ -630,3 +630,7 @@ Arcade portraits end at the torso. The four lower outfits extend the visible pal
 ### Wraith-7 v16 subtitle contrast
 
 The chest light passed directly under the first word in frame 50. A soft gradient behind the label fades in and out over 160 ms on each side of the line. The Godot gesture test also checks the cue for all 168 samples. Reviewed encoded frames 50, 72 and 100 side by side with v15, plus all four cuts of cast-five-v56. The montage retains the existing four human close-ups. The films are silent.
+
+### Knee and boot tailoring v58
+
+Four pad cuts and individual toe profiles extend the existing wardrobe. Reversed the winding on the mirrored knee grid and softened the front compression folds after checking v57 at close range. The cap returns into the leather at the rim. Blender detected no skin intersections with boots or toe caps at rest on all eight feet. The mean front normals of the pads point toward the camera on both sides. Inspected Idle and the end of CoverStudy in Godot. This does not certify every intermediate pose. Compare tailoring-v58.png and cover58-legs.png. The three studio suites passed all 152 tests with GPU checks enabled, including the 19 handoff cases. Full campaign and packaged review remain open.

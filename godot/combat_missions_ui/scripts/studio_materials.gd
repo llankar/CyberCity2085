@@ -14,7 +14,7 @@ static func texture_for(kind: String) -> Texture2D:
 	return textures[kind]
 
 static func garment(part: String, actor: String) -> String:
-	if part.begins_with("Shin plate"):
+	if part.begins_with("Shin plate") or (part.begins_with("Boot cap") and actor == "oracle_studio.glb"):
 		return "alloy"
 	if part.begins_with("Thigh inset"):
 		return "canvas" if actor == "oracle_studio.glb" else "hide"

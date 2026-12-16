@@ -383,7 +383,7 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 		return false
 	print("LOWER_GARMENTS ",identity," ",checked)
 	var front: String = {"oracle":"Shin plate","rook":"Boot guard","longshot":"Boot tongue","null":"Boot gaiter"}[identity]
-	for label: String in [front, "Thigh inset"]:
+	for label: String in [front, "Thigh inset", "Boot cap"]:
 		var finish := "hide"
 		if identity == "oracle":
 			finish = "canvas" if label == "Thigh inset" else "alloy"

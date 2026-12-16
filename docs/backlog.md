@@ -1643,6 +1643,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-WRAITH-7-STUDIO Verifier la lisibilite des sous-titres devant le coeur lumineux et la qualite du mouvement en temps reel.
 - [ ] CINE-MATERIALS Differencier les embouts de bottes, les genoux et la coupe arriere des pantalons. Verifier les flexions profondes.
 - [ ] CINE-WRAITH-7-STUDIO Revoir le rythme de la parole mecanique et des regards des cinq agents.
+- [ ] CINE-MATERIALS Redonner du poids aux poses individuelles et differencier les silhouettes de dos. Revoir les tenues en eclairage de mission.
 - [ ] CINE-INTRO Revoir les plans des autres cartes et les accessoires de chaque agent dans le jeu livre.
 - [ ] CINE-INTRO Corriger le sommet roux des cheveux de Null en plongee.
 - [ ] CINE-INTRO Corriger le contraste peau et tempes en lumiere tactique. Verification artistique globale ouverte.
