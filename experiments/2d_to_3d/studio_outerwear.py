@@ -291,6 +291,14 @@ def outfit(fabric, height, width, lining, *, quilted=False):
         # padded fabrics use different ease at the waist and shoulder.
         def coat(u,t,lift=0):
             opening = (.255 if quilted else .065)+(.22 if quilted else .34)*smooth(.38,1,t)
+            if not quilted:
+                # Pull the zip into a narrower V below the sternum. Fade
+                # out before the harness so its attachment stays fixed.
+                # The tape is almost straight while zipped. Transition
+                # smoothly into the original cut at the shoulders.
+                closed = .042+.025*smooth(.46,.65,t)
+                taper = (1.-smooth(.61,.91,t))*smooth(.145,.026,u)
+                opening += (closed-opening)*taper
             a = opening+(math.pi-opening)*u
             s,c = math.sin(a),math.cos(a)
             y = .04+5.48*t-.47*t**6*s*s
@@ -391,7 +399,8 @@ def outfit(fabric, height, width, lining, *, quilted=False):
                 # turn the padded rim out again below the jaw. Keep the
                 # facing, piping and snaps on the same curved pattern.
                 throat_dart = smooth(.16,.53,t)*(1-.83*smooth(.65,.97,t))
-                a -= .206*throat_dart*smooth(.28,0,u)
+                dart = .012*math.exp(-((t-.665)/.095)**2)*smooth(.81,.71,t)
+                a -= (.206+dart)*throat_dart*smooth(.28,0,u)
                 y += .104*smooth(.45,1,t)*smooth(.32,.02,u)
                 y += .29*smooth(.45,1,t)*smooth(.08,.58,u)
                 tension = smooth(.39,.8,t)*smooth(.93,.41,u)

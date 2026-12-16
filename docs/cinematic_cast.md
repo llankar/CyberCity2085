@@ -1187,3 +1187,7 @@ The profile camera revealed floating hoops. Moved both forward 12 mm, up 2 mm an
 ### Oracle neck material v195
 
 Used 3D noise in rest space below the ear. The horizontal to vertical two-pixel luminance difference ratio at 3.2 seconds changed from 0.47 to 1.16. GPU test studio_oracle_neck.gd isolates the same area. Reviewed six dialogue frames, the clay and Arcade comparison, tactical frame 90 and the board reveal. Oracle still has a more compact crest and wider collar opening than male_16. The v194 clay film uses the same geometry. Colour 168 frames and arrival 111 frames, silent 1080p24. GPU selection 50 passed, 263 deselected. Controller USB setup failed. Previous full 122/122 native matrix predates this model, 0/122 intros and 0/5 characters signed off, 0/9 tasks complete. Full animation coverage unverified.
+
+### Oracle lapels and forelock v196
+
+Narrowed the clear opening at 1.20 m from 116 to 53 mm. The first trial flattened the dart. A tighter upper lip hid up to 59 jaw pixels. Restored clearance at chin level and shaped the chest separately. Final GPU selection 51 passed, 263 deselected including zero jaw pixels lost and no back-flap leaks across 168 frames. Added forward volume and 56 short locks under the outer sweep. Compared Arcade male_16, six paired colour and clay samples at 1080p24, front and quarter walk shots and the Holo Square return (111 frames, all five present). Loose outlined hairs remain, coarse zipper spacing and a horizontal knit transition are visible in zip196.png. Controller not verified. No cast or map signoff.

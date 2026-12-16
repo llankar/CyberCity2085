@@ -558,6 +558,23 @@ def test_oracle_hoops_meet_both_lobes_and_hang_free():
         assert min(dist(a, b) for a in bottom for b in ear) > .005
 
 
+def test_oracle_zip_opens_in_a_v_below_the_collar():
+    meshes, vectors = facial_meshes("oracle")
+    halves = [mesh for name, mesh in meshes.items() if name.split(".")[0] == "Lapel"]
+    assert len(halves) == 2
+    for half in halves:
+        attrs = half["primitives"][0]["attributes"]
+        points = list(vectors(attrs["POSITION"], 3))
+        # Half widths of the clear opening from zip to collar, in metres.
+        lower, middle, upper = (
+            min(abs(x) for x, y, z in points if abs(y-height) < .006 and z > .11)
+            for height in (1.15, 1.20, 1.25)
+        )
+        assert .009 < lower < .023
+        assert lower + .008 < middle < .04
+        assert middle + .015 < upper < .072
+
+
 def test_oracle_sweep_preserves_air_above_the_fade():
     meshes, vectors = facial_meshes("oracle")
 
@@ -568,6 +585,13 @@ def test_oracle_sweep_preserves_air_above_the_fade():
     fade = peak(meshes["Undercut fade"])
     crest = max(peak(mesh) for name, mesh in meshes.items() if name.startswith("Lock"))
     assert .010 < crest - fade < .019
+    # Keep a group of locks ahead of the forehead, independent of the
+    # thin loose curl on the other side of the part.
+    forward = [z for name, mesh in meshes.items() if name.startswith("Lock")
+               for prim in mesh["primitives"]
+               for x, y, z in vectors(prim["attributes"]["POSITION"], 3)
+               if -.03 < x < 0 and y > 1.59 and z > .142]
+    assert len(forward) > 100 and max(forward) < .153
 
 
 def test_oracle_patch_uvs_fit_embroidered_binding():

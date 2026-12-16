@@ -1729,6 +1729,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-ORACLE-STUDIO / CINE-TACTICAL v193. Recaler les anneaux sur les lobes puis revoir la peau de profil.
 - [ ] CINE-ORACLE-STUDIO / CINE-TACTICAL v194. Corriger le grain etire derriere la machoire.
 - [ ] CINE-ORACLE-STUDIO / CINE-TACTICAL v195. Revoir volume des cheveux, ouverture du col et favoris avec Arcade.
+- [ ] CINE-ORACLE-STUDIO / CINE-TACTICAL v196. Affiner les dents et le raccord du tricot.
 - [ ] CINE-INTRO / CINE-TACTICAL v192. Revoir relief du cou sous la machoire et nettete du tapis.
 - [ ] CINE-INTRO / CINE-TACTICAL v191. Verifier tapis et base du canape puis les autres cartes.
 - [ ] CINE-INTRO / CINE-TACTICAL v190. Verifier reflets des cheveux et les deux refuges.

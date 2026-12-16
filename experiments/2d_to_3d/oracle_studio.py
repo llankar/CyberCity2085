@@ -55,18 +55,21 @@ for i in range(255):
     depth = 1.41-.34*u*u
     # Offset the roots and sweep each tuft sideways from its own part.
     # The tips return over the crown, away from the single loose curl.
-    bend = .13*math.sin(14*u+.29*v)
-    crest = 8.31-.38*u*u+.092*v+.14*math.sin(17*u)
-    sweep = .12*(1-u*u)
+    bend = .175*math.sin(14*u+.16*v)
+    crest = 8.31-.32*u*u+.068*v+.154*math.sin(17*u)
+    sweep = .175*(1-u*u)
     lock([(x,7.58+.052*v+.03*math.sin(11*u),depth-.068),
-          (x-.24+bend-sweep,crest,depth+.20+.51*bend),
+          (x-.24+bend-sweep,crest,depth+.31+.58*bend),
           (x+.18-bend-sweep,crest+.051,.69),
           (x+.067*v,7.87-.22*u*u,.24)],random.uniform(.005,.017),dark)
 for i in range(72):
     x = random.uniform(-.53,.49)
     offset = random.uniform(-.1,.1)
-    lock([(x,7.63,1.3-.46*x*x),(x-.26,8.38+offset,1.6-.41*x*x),
-          (x+.18,8.34+offset,.63),(x,7.91,.37)],.005,dark)
+    # Break the continuous rim into swept tufts. The lock ends return
+    # into the main mass rather than sticking out above the fade.
+    wave = math.sin(29*x)
+    lock([(x,7.63,1.3-.46*x*x),(x-.32+.12*wave,8.36+offset+.085*wave,1.69-.41*x*x),
+          (x+.18,8.32+offset+.074*wave,.63),(x,7.91,.37)],.005,dark[1:])
 # Follow the fine lock already visible in Oracle's Arcade reference.
 # Keep the short flyaways together at the part, then curve the longer
 # tips inward against the brow instead of ending in parallel wires.
@@ -97,9 +100,9 @@ for i in range(52):
     u = (i%9)/8
     x = -.4+.79*u+offset
     side = math.sin(13*u)
-    height = 8.43+.09*side+offset*2
+    height = 8.41+.125*side+offset*2
     lock([(x,7.7,1.22-.26*u),
-          (x-.31+.15*side,height+.05,1.51-.32*u),
+          (x-.37+.20*side,height+.05,1.66-.32*u),
           (x+.13,height,.49+.15*side),
           (x+.18,7.86,.28)],rng.uniform(.002,.005),dark[1:])
 # Break the silhouette with a curled return at the temple. Keep the
@@ -134,6 +137,15 @@ for _ in range(84):
           (-.69+offset,7.85+offset,1.31+offset),
           (-.54+offset,high,1.38+offset),
           (-.21+offset,7.94,.97)],fill.uniform(.004,.009),dark[:3])
+# A short, dense return behind the flyaways at the outer edge. The
+# broad locks start at the hairline and tuck back into the crown.
+for _ in range(56):
+    spread = fill.uniform(-.075,.075)
+    bias = fill.uniform(-.044,.044)
+    lock([(-.38+spread,7.63+bias,1.22),
+          (-.72+spread,8.12+bias,1.29+spread),
+          (-.38+spread,8.43+bias,.86),
+          (-.18+spread,7.95,.43)],fill.uniform(.007,.013),dark[:4])
 # Smooth the projected temple paths over the individual scalp triangles.
 # The shorter hairs lie flatter and stay dark below the part.
 for i in range(174):
