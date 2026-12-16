@@ -436,6 +436,14 @@ def comb(path):
     points = np.array(path)
     for _ in range(3):
         points[1:-1] = .25*(points[:-2]+2*points[1:-1]+points[2:])
+    # Sweep the exposed crown towards the long fringe. Keep the roots
+    # at the scalp and compress the rear crest more than the front wave.
+    for point in points:
+        x, y, z = point
+        crown = smooth(8.13, 8.55, y)
+        front = smooth(.75, 1.21, z)
+        point[0] -= (.073+.039*front)*crown
+        point[1] -= (.106-.045*front+.031*math.sin(8*x+2*z))*crown
     return points
 
 
@@ -501,8 +509,10 @@ for side, count in ((-1, 255), (1, 135)):
         curl = .072*math.sin(22*u+side)
         reach = (.57 if left else .71) + random.uniform(-.06,.06)
         if loose and not left:
-            end -= .23
-            reach += .025
+            # Tuck the short side behind the temple instead of leaving
+            # a second loose curtain suspended beside the cheek.
+            end += .24
+            reach -= .095
         depth = 1.45-.24*u+random.uniform(-.03,.03)
         controls = [
             (start,7.42+high+.11*u,1.204-.13*u),
@@ -520,7 +530,7 @@ for side, count in ((-1, 255), (1, 135)):
                 bend = smooth(.52,.89,t)
                 tip = smooth(.83,1.,t)
                 x += side*(.037*bend-.092*tip)*flow
-                z += (-(.096 if left else .036)*bend-(.045+.018*math.cos(i))*tip)*flow
+                z += (-(.096 if left else .20)*bend-(.045+.018*math.cos(i)+(.13 if not left else 0))*tip)*flow
                 y += (.075*math.sin(i*2.7)+.072)*tip
                 path[k] = (x,y,z)
             path = comb(path)

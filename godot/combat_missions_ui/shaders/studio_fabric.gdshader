@@ -17,6 +17,7 @@ uniform vec3 scalp_albedo = vec3(.45,.239,.149);
 uniform vec3 scalp_bounce = vec3(.072,.03824,.02384);
 uniform bool vest_hide;
 uniform bool yoke;
+uniform bool lapel;
 uniform bool graphite_hide;
 uniform bool quilt_lining;
 uniform bool bottle_hide;
@@ -68,6 +69,15 @@ void fragment() {
 			// them dark so a skin-coloured line cannot split the layers.
 			float coverage = mix(1.,smoothstep(-.075,.94,edge+.91*(follicles-.5)),
 					smoothstep(.04,.165,distance_from_part));
+#ifndef TACTICAL
+			if (auburn) {
+				// Let the actual temple show between the clipped roots.
+				// Use scalp coordinates so the edge travels with the head.
+				float side = smoothstep(.105,.175,distance_from_part);
+				float growth = texture(surface_data,grain_uv*vec2(4.,2.)).r;
+				if (height < side*(.052+.11*(growth-.5))) discard;
+			}
+#endif
 			if (feathered) {
 				// The short roots on the forehead emerge through the
 				// skin before the longer swept layer starts. Match their
@@ -151,6 +161,14 @@ void fragment() {
 			float sheen = 1.-smoothstep(.08,.51,abs(tilt));
 			float root = smoothstep(.015,.39,1.-UV.y);
 			vec3 chestnut = dye.rgb*vec3(.81,.86,1.08);
+			if (auburn) {
+				// Unify neighbouring strands under a broad copper reflection.
+				// Keep the narrow glint away from both ends of each lock.
+				float body = smoothstep(.04,.31,UV.y)*root;
+				float glint = (1.-smoothstep(.02,.36,abs(tilt)))*body;
+				chestnut = mix(chestnut,vec3(.26,.044,.012),.32)*vec3(1.04,.97,.91);
+				sheen = (.62*sheen+1.54*glint)*exposure;
+			}
 			if (copper) {
 				// Keep the shadowed roots russet and carry the warm highlight
 				// across the swept crest without lighting every loose end.
@@ -167,6 +185,15 @@ void fragment() {
 			ROUGHNESS = .69;
 			SPECULAR = .043;
 			EMISSION = chestnut*exposure*(.048+.086*root*sheen+.022*rim);
+			if (auburn) {
+				// Blend the tube normal with the projected fibre normal to
+				// avoid alternating black and bright edges on fine strands.
+				vec3 fibre = axis/max(length(axis),1e-10);
+				vec3 facing = VIEW-fibre*tilt;
+				NORMAL = normalize(mix(NORMAL,facing,.43));
+				SPECULAR = .022;
+				EMISSION += chestnut*vec3(.042,.083,.05)*exposure*sheen;
+			}
 			if (copper) {
 				EMISSION += chestnut*vec3(.19,.32,.28)*exposure*root*sheen;
 			}
@@ -403,6 +430,13 @@ void fragment() {
 		}
 		METALLIC = plate ? .48+.38*detail.a : 0.;
 		SPECULAR = plate ? .43 : (leather ? .34 : (waxed ? .29 : .18));
+		if (lapel) {
+			// Matte turned leather under the neon rim. Preserve the separate
+			// glossy piping and pick up the grain on the exposed folds.
+			ALBEDO *= vec3(.79,.76,.82);
+			ROUGHNESS = clamp(.42+.49*ROUGHNESS,.51,.86);
+			SPECULAR *= .48;
+		}
 		if (yoke) {
 			// Measured UVs in metres. Below the rear webbing the padded
 			// return has three oblique seams and a more matte grain.

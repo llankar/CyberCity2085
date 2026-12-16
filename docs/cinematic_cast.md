@@ -1596,3 +1596,34 @@ tests/test_studio_cast.py::test_longshot_speech_rolls_lower_lip_and_preserves_ce
 Full suite and packaged campaign not run. Earlier native matrix 122/122.
 Artistic approvals 0/5 characters, 0/122 intros, 0/9 tasks. Animation
 coverage unknown. Next compare the crest and collar in the same light.
+
+### Longshot swept crest and collar v237
+
+Remodelled the crown and short fringe in the Blender generator. The
+highest lock fell from 1.66941 to 1.65853 m. The loose ends on the
+short side now sit above 1.54 m, retaining the brow strand opposite.
+Reopened the delivery in Blender 4.5.9, verified packed longshot_face.png
+and promoted it to E:/CyberCity2085-3d-runtime/longshot-studio/Longshot.blend.
+The GLB serves the dialogue and tactical rig. Projecting the view onto
+the strand normal plane softens individual highlights. Matte leather
+on the turned lapel preserves the separately modelled piping. A first
+pass left a pale seam at the part. Expose skin only at the sides in
+the dialogue shader. Tactical shading retains its filtered temple fade.
+
+Reviewed vs237.png, bridge237.png, arcade237.png, longshot237.png and
+longshot237clay.png in E:/CyberCity2085-3d-runtime/previews/longshot-closeup.
+The three MP4s decode to 168 frames each at 1920x1080 and 24 fps.
+The comparison retains Arcade's original sleeveless reference on the
+left. Both 3D views use the covered costume. The dialogue is silent.
+Strands still read individually in strong rim light. Compare jawline
+and beard density next. Removed 288773636 bytes of duplicate inputs
+and intermediate frames after checking the videos and Blender copy.
+
+```powershell
+$env:CYBERCITY_TEST_STUDIO_GPU="1";python -m pytest -q tests/test_studio_native_cast.py::test_longshot_portrait_light tests/test_studio_native_cast.py::test_longshot_bridge_arm_and_temple_fade tests/test_studio_cast.py::test_studio_crown_has_hair_above_the_zero_v_pole tests/test_studio_cast.py::test_short_curls_pin_roots_and_move_tips tests/test_longshot_studio.py tests/test_studio_cast.py::test_longshot_swept_crown_and_tucked_temple tests/test_studio_cast.py::test_longshot_collar_returns_under_harness_and_closes_at_nape tests/test_studio_cast.py::test_tactical_studio_rigs --tb=short
+```
+
+21 passed, 0 failed or skipped. Full suite and packaged campaign not
+run. SDL gamepad warning persists. Earlier 122/122 native loads predate
+this pass. Artistic approvals 0/5 characters, 0/122 intros, 0/9 tasks.
+Animation coverage unknown.

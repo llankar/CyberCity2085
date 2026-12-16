@@ -835,6 +835,9 @@ def test_longshot_portrait_light(tmp_path):
         assert lip.mean[2] > lip.mean[1] and lip.mean[0] > r + 20
         # The pink strip belongs on the temple. Avoid a clipped band
         # there and prevent a second pink patch on the sternum.
+        # No opaque triangular edge where the undercut meets the lit ear.
+        rim = ImageStat.Stat(image.crop((794, 383, 800, 396))).mean
+        assert rim[0] > 170 and rim[2] > 160 and rim[1] < 165, rim
         temple = image.crop((771, 372, 824, 519))
         assert ImageStat.Stat(temple).mean[2] > 110
         assert sum(temple.getchannel("R").histogram()[245:]) < 1150

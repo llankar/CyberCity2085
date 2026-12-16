@@ -1052,6 +1052,28 @@ def test_short_curls_pin_roots_and_move_tips(agent):
     assert travel and .004 < max(travel) < .02
 
 
+def test_longshot_swept_crown_and_tucked_temple():
+    meshes, vectors = facial_meshes("longshot")
+    crest, curls = [], []
+    for name, mesh in meshes.items():
+        if not name.startswith("Lock"):
+            continue
+        surface, = mesh["primitives"]
+        for x, y, z in vectors(surface["attributes"]["POSITION"], 3):
+            if y > 1.65:
+                crest.append((x, y))
+            if name.startswith("Lock Curl"):
+                curls.append((x, y, z))
+    # Keep the swept crown above the scalp, off centre and below the
+    # previous 1.669 m peak. Preserve the long strand over the right brow.
+    assert len(crest) > 500
+    assert 1.655 < max(y for _, y in crest) < 1.662
+    assert sum(x for x, _ in crest) / len(crest) < -.01
+    assert 1.52 < min(y for x, y, _ in curls if x < 0) < 1.53
+    assert min(y for x, y, _ in curls if x > .04) > 1.54
+    assert max(x for x, _, _ in curls) < .074
+
+
 def test_rook_fixed_locks_turn_in_above_the_temple():
     meshes, vectors = facial_meshes("rook")
     tips = []

@@ -1856,7 +1856,8 @@
         "v225-226. Initial suite 287 passed, 62 skipped. GPU selection 21 passed. Geometry selection 5 passed. No failures. Separate runs overlap.",
         "v229. 6 passed, 0 failed or skipped, 137 deselected. Longshot full figure frames 9-18, 404 floor rays, board reveal.",
         "v232. 6 passed, 0 failed or skipped, 144 deselected. Longshot full figure frames 9-18, 404 floor rays, board reveal.",
-        "v236. 10 passed. 168 poses replayed backwards, peak jaw second difference 0.10632. See cinematic_cast.md."
+        "v236. 10 passed. 168 poses replayed backwards, peak jaw second difference 0.10632. See cinematic_cast.md.",
+        "v237. 21 passed, Blender 4.5.9 packed face verified. See cinematic_cast.md."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-studio.mp4",
@@ -1919,7 +1920,13 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot236.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot236clay.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arcade236.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/lips236.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/lips236.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot237.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot237clay.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arcade237.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs237.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/bridge237.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arcade237.png"
       ],
       "remaining": [
         "Break up regular crown locks, vary gaze and develop distinct vowel poses. Recheck against the Arcade reference before artistic acceptance.",
@@ -1958,7 +1965,8 @@
         "v226. Maintain covered arms and torsos. Review cuffs, folds and collar in the remaining map arrivals with current models.",
         "v229. Review soft paving and next arrival at Ruined Downtown 06.",
         "v232. Inspect paving and Rook in Flooded Civic Square 09.",
-        "v236. Refine hair volume and collar highlights against Arcade."
+        "v236. Refine hair volume and collar highlights against Arcade.",
+        "v237. Compare beard and jawline with Arcade. Review remaining cylindrical highlights."
       ]
     },
     {
