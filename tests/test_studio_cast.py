@@ -262,10 +262,16 @@ def facial_meshes(agent):
 
 def test_null_fringe_moves_only_below_the_hairline():
     meshes, vectors = facial_meshes("null")
-    locks = [m for name, m in meshes.items() if name.startswith("Lock")]
-    assert locks
-    for mesh in locks:
+    groups = set()
+    for name, mesh in meshes.items():
+        if not name.startswith("Lock"):
+            continue
         prim, = mesh["primitives"]
+        group = name.split(".")[0]
+        groups.add(group)
+        if group == "Lock":
+            assert "targets" not in prim
+            continue
         sway = prim["targets"][mesh["extras"]["targetNames"].index("Sway")]
         travel = 0
         for (x, y, z), delta in zip(vectors(prim["attributes"]["POSITION"], 3),
@@ -274,6 +280,21 @@ def test_null_fringe_moves_only_below_the_hairline():
                 assert delta == (0., 0., 0.)
             travel = max(travel, abs(delta[0]))
         assert .015 < travel < .035
+    assert groups == {"Lock", "Lock Veil", "Lock Fringe"}
+
+
+def test_null_outer_locks_follow_turn_with_delay():
+    engine = find_godot_executable()
+    if not engine:
+        pytest.skip("Godot is required")
+    result = subprocess.run(
+        [engine, "--headless", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
+         "--script", "res://tests/studio_fringe.gd"],
+        capture_output=True, text=True, timeout=30,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "FRINGE_DELAY_OK" in log, log
+    assert "SCRIPT ERROR" not in log, log
 
 
 @pytest.mark.parametrize("agent", ["longshot", "rook", "null", "oracle"])

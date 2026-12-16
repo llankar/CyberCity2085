@@ -1612,6 +1612,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-ROOK-STUDIO Revoir la rigidite du col et la hauteur des epaules de profil.
 - [ ] CINE-NULL-STUDIO Verifier les marques en haut de manche et le volume du col de Null.
 - [ ] CINE-NULL-STUDIO Reprendre la frange et la ligne des cheveux de Null en dialogue.
+- [ ] CINE-NULL-STUDIO Reprendre les reflets des cheveux et les expressions de Null. Controler le collier de profil.
 - [ ] CINE-INTRO Corriger le contraste peau et tempes en lumiere tactique. Verification artistique globale ouverte.
 - [ ] CINE-INTRO Verifier les yeux et le retour des expressions a la pose de combat.
 - [ ] CINE-INTRO Revoir les raccords du sol et le cadrage en mouvement dans la version distribuee.

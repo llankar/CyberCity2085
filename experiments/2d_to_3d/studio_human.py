@@ -419,20 +419,24 @@ def shell(name, condition, mat, thickness):
 
 def tube(name, path, width, mat, bind="Chest", taper=False):
     rings = []
+    sides = 8
+    if actor == "Null" and name == "Lock":
+        sides = 5 if width < .009 else 6
     for i, point in enumerate(path):
         tangent = (Vector(path[min(i+1,len(path)-1)]) - Vector(path[max(i-1,0)])).normalized()
         normal = tangent.cross(Vector((0,0,1))).normalized()
         cross = tangent.cross(normal)
         radius = width * (max(.02,math.sin(math.pi*i/(len(path)-1)))**.52 if taper else 1)
         rings.append([tuple(Vector(point)+radius*(math.cos(a)*normal+math.sin(a)*cross))
-                      for a in np.arange(8)*math.tau/8])
+                      for a in np.arange(sides)*math.tau/sides])
     strand = grid(name,rings,mat,bind,True)
     if name == "Lock":
+        strand["ring_size"] = sides
         # Longitude and distance from the root follow each curved lock.
         layer = strand.data.uv_layers[0]
         for loop in strand.data.loops:
-            row, col = divmod(loop.vertex_index, 8)
-            layer.data[loop.index].uv = (col / 8, row / (len(path)-1))
+            row, col = divmod(loop.vertex_index, sides)
+            layer.data[loop.index].uv = (col / sides, row / (len(path)-1))
     return strand
 
 
@@ -512,14 +516,18 @@ def export_actor(locks):
     glove_pose(glove)
     # Keep swept locks together for skinning and draw submission.
     bpy.ops.object.select_all(action="DESELECT")
-    for mat in locks:
-        parts = [o for o in bpy.context.scene.objects if o.name.startswith(("Lock", "Fringe")) and o.active_material == mat]
+    batches = {}
+    for obj in bpy.context.scene.objects:
+        if obj.name.startswith(("Lock", "Fringe")) and obj.active_material in locks:
+            batches.setdefault((obj.active_material, obj.get("motion", "")), []).append(obj)
+    for (mat, motion), parts in batches.items():
         for part in parts:
             part.select_set(True)
         bpy.context.view_layer.objects.active = parts[0]
         bpy.ops.object.join()
-        if actor == "Null":
+        if motion:
             from studio_groom import fringe_motion
+            parts[0].name = "Lock " + motion
             fringe_motion(parts[0])
         bpy.ops.object.select_all(action="DESELECT")
     # Repeated fasteners use a single skinned draw surface per material.

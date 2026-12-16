@@ -10,7 +10,12 @@ func pose(t: float) -> void:
 	# Follow the turn with a delayed swing and a smaller settling arc.
 	var delay := maxf(0,t-.86)
 	var swing := sin(5.1*delay)*exp(-1.64*delay)
-	sway(fringe,.23+.88*swing+.11*sin(3.4*t)*smoothstep(3.34,4.2,t))
+	var trail := maxf(0,t-.97)
+	var settle := maxf(0,t-3.49)
+	var return_arc := sin(4.6*settle)*exp(-1.54*settle)
+	var drift := .041*sin(3.4*t)*smoothstep(3.34,4.2,t)
+	sway(fringe,.23+.88*swing-.19*return_arc+drift,
+			.29+1.04*sin(4.45*trail)*exp(-1.27*trail)-.32*return_arc+drift)
 	turn("Chest",Vector3(.01*sin(t*1.82),-.23+.12*lift,0))
 	turn("ArmL",Vector3(-.12,0,-.43))
 	turn("ArmR",Vector3(.07,0,.39))

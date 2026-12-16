@@ -147,7 +147,8 @@ func sync_pose() -> void:
 		phase = TAU*player.current_animation_position/player.get_animation("Walk").length
 		offset = Vector3(.022*sin(phase),-.037-.022*cos(2*phase),0)
 	if not fringe.is_empty():
-		Human.sway(fringe,.26+.17*sin(phase-.61)+.055*cos(2*phase) if walking else .23)
+		Human.sway(fringe,.26+.17*sin(phase-.61)+.055*cos(2*phase) if walking else .23,
+				.32+.23*sin(phase-1.11)+.046*cos(2*phase-.6) if walking else .29)
 	target.set_bone_pose_position(pelvis,target.get_bone_rest(pelvis).origin+offset/BODY_SCALE)
 	for label: String in ["Pelvis","Spine","Chest","Neck","Head"]:
 		rotate_joint(label,delta_basis(label))

@@ -26,9 +26,10 @@ static func moving_locks(actor: Node3D) -> Array[MeshInstance3D]:
 			locks.append(strand)
 	return locks
 
-static func sway(locks: Array[MeshInstance3D], weight: float) -> void:
+static func sway(locks: Array[MeshInstance3D], weight: float, veil: float) -> void:
 	for strand in locks:
-		strand.set_blend_shape_value(strand.find_blend_shape_by_name("Sway"),weight)
+		var amount := veil if strand.name.begins_with("Lock Veil") else weight
+		strand.set_blend_shape_value(strand.find_blend_shape_by_name("Sway"),clampf(amount,0,1))
 
 static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial, lip_center: Vector2, span: float) -> MeshInstance3D:
 	var portrait_mesh: MeshInstance3D

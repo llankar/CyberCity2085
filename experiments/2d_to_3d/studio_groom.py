@@ -41,29 +41,32 @@ def shade_locks():
         shade = mesh.color_attributes.new(name="Depth",type="FLOAT_COLOR",domain="POINT")
         mesh.color_attributes.active_color = shade
         values = []
-        # Strand rings have eight sides. Cast outwards from opposite pairs,
+        # Cast outwards from opposite pairs of vertices around each strand,
         # then share the average around the ring to avoid specular banding.
-        for i in range(0,len(mesh.vertices),8):
-            ring = [mesh.vertices[i+j].co for j in range(8)]
-            center = sum(ring,Vector())/8
+        sides = obj["ring_size"]
+        for i in range(0,len(mesh.vertices),sides):
+            ring = [mesh.vertices[i+j].co for j in range(sides)]
+            center = sum(ring,Vector())/sides
             cover = 0
             for p in ring:
                 direction = (p-center).normalized()
                 distance = tree.ray_cast(p+.00008*direction,direction,.019)[3]
                 if distance is not None:
                     cover += 1-distance/.019
-            brightness = (1-.76*cover/8)*(.53+.47*smooth(0,.27,i/len(mesh.vertices)))
-            values.extend((brightness,brightness,brightness,1.)*8)
+            brightness = (1-.76*cover/sides)*(.53+.47*smooth(0,.27,i/len(mesh.vertices)))
+            values.extend((brightness,brightness,brightness,1.)*sides)
         shade.data.foreach_set("color",values)
 
 
-def undercut(tree, palette):
+def undercut(tree, palette, *, feather=False):
     # Follow the sculpt around the temples and occiput. A varying boundary
     # avoids selecting whole polygons along the hairline.
     def scalp(a, t, lift):
         front = math.cos(a)
         bottom = -.13+.57*smooth(.28,.92,front)-.46*smooth(.08,-.83,front)
         bottom += .034*math.sin(5*a)+.014*math.cos(19*a)
+        if feather:
+            bottom += .019*math.sin(11*a+.6)+.007*math.sin(37*a)+.004*math.cos(69*a)
         h = bottom+(1.569-bottom)*t
         direction = Vector((math.sin(a)*math.cos(h),-front*math.cos(h),math.sin(h)))
         hit = tree.ray_cast(position(0,7.27,.55)+direction*.18,-direction)[0]
@@ -84,4 +87,14 @@ def undercut(tree, palette):
         path = [scalp(a+.38*math.sin(a)*t,start+t*length,.012+.023*t)
                 for t in np.linspace(0,1,9)]
         tube("Lock",path,random.uniform(.003,.008),random.choice(palette[:2]),"Head",True)
+    if feather:
+        rng = random.Random(603)
+        for _ in range(236):
+            a = rng.uniform(-.62,1.58)
+            start = rng.uniform(-.031,.009)
+            sweep = rng.uniform(.045,.19)*math.tanh(5*(a-.13))
+            height = rng.uniform(.06,.19)
+            path = [scalp(a+sweep*t, start+height*t, .006+.019*math.sin(math.pi*t))
+                    for t in np.linspace(0,1,9)]
+            tube("Lock",path,rng.uniform(.0013,.0032),rng.choice(palette[:3]),"Head",True)
     return scalp

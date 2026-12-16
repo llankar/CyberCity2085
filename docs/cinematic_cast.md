@@ -10,7 +10,7 @@ rendered comparison before signing off each agent.
 and publish the oldest five unpublished commits to origin/main in one
 fast-forward push. Repeat for each complete group of five. Keep any
 remainder local until the next group is ready. Verify the remote tip.
-The first twelve groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef, 3e9082a79, 2cf6c612a, 156f89d48, b16006c24 and acec31d8a.
+The first thirteen groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef, 3e9082a79, 2cf6c612a, 156f89d48, b16006c24, acec31d8a and 58d9ffb9c.
 
 The five named tactical appearances in game/combat/godot_bridge.py match the
 five characters in the current roster. tests/test_studio_cast.py calls
@@ -490,3 +490,7 @@ The shared necklace solver follows the sculpt and holds the bail at the sternum.
 ### Null v32
 
 The yellow diagnostic overlay in null-seam-v32.png identifies the dark spots as the leather welt crossing the sleeve. The right view shows the correction with --tailoring=null --quarter --clip=Walk --sample=0.05. The turned edge bends with the sleeve and uses hide instead of the armour finish. Reviewed 32 Walk samples and six frames of the head turn. The fringe still moves as a group and the hairline looks too regular. Billboard Avenue returned to combat after 101 frames with Null leading all five actors. Cast v42 is 840 frames at 1080p. No final art approval.
+
+### Null v39
+
+Fine hair at the temples and a curved fringe follow the Arcade side part. Grouping by motion and material keeps static hair free of blend shapes. The outer strands peak at frame 30 after the main fringe at 27 in the 24 fps scene. Run Godot headless with --script res://tests/studio_fringe.gd to check. The tactical walk uses a separate phase offset. The GLB shrank from 58,393,852 to 51,702,584 bytes. Reviewed both profiles, six turning poses, the portrait and three colour and clay pairs. The part still has visible parallel bands, and the rear chain needs a closer look in profile. Both movies are 168 frames at 1080p. Cast v43 is 840 frames. Thirteenth push verified at 58d9ffb9c. No final art approval.

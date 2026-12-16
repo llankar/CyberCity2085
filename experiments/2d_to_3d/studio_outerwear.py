@@ -329,8 +329,18 @@ def outfit(fabric, height, width, lining, *, quilted=False):
             sphere("Stud",saddle(.85,.76,.116),(.049,.046,.048),steel,shoulder)
 
 
-def lock(points, radius, colors):
+def lock(points, radius, colors, *, motion=""):
     a,b,c,d = np.asarray(points)
     curve = [(1-t)**3*a+3*(1-t)**2*t*b+3*(1-t)*t*t*c+t**3*d
              for t in np.linspace(0,1,24)]
-    tube("Lock",curve,radius,random.choice(colors),"Head",True)
+    if motion:
+        # A loose bend at the cheek and a smaller return at the tips.
+        # Neighbours at the same depth follow the same curl.
+        phase = 9*d[2]+2*d[1]
+        for p in curve:
+            fall = smooth(7.68,5.63,p[1])
+            p[0] -= (.041+.028*math.sin(phase))*math.sin(4.4*fall)
+            p[2] += (.048+.026*math.cos(phase))*math.sin(4.1*fall)
+    strand = tube("Lock",curve,radius,random.choice(colors),"Head",True)
+    if motion:
+        strand["motion"] = motion
