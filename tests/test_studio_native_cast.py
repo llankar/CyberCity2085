@@ -309,6 +309,12 @@ def test_apartment_block_bays_and_board_return(tmp_path):
     from PIL import Image, ImageChops, ImageFilter, ImageStat
 
     closing_frame(tmp_path, "city_district_apartment_block.png", "wraith-7", "--check-residential")
+    with Image.open(tmp_path / "shot-0.54.png") as lit, Image.open(tmp_path / "shot-bare.png") as bare:
+        # The northwest footprint has a diagonal corner. Shadows should
+        # follow that corner without crossing the open strip of pavement.
+        delta = ImageChops.subtract(bare.convert("L"), lit.convert("L"))
+        assert ImageStat.Stat(delta.crop((270, 472, 552, 599))).mean[0] > 4
+        assert ImageStat.Stat(delta.crop((320, 760, 540, 860))).mean[0] < .1
     with Image.open(tmp_path / "shot-2.1.png") as shot:
         # Sample between the corner and the pipe, above the panel joint.
         slab = shot.crop((20, 65, 160, 262)).convert("L")

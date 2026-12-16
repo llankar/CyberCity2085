@@ -35,7 +35,12 @@ func run() -> void:
 	var beds: Array = intro.planting.beds.duplicate()
 	var cards: Array = intro.planting.cards.duplicate()
 	var surfaces := {}
+	var foundations: Array = intro.foundations.duplicate()
 	if "--check-residential" in args:
+		if foundations.is_empty() or foundations.size() != intro.residential.size():
+			push_error("Missing building contacts")
+			quit(1)
+			return
 		var extension := false
 		for part: MeshInstance3D in intro.residential:
 			var index: int = intro.residential[part]
@@ -127,6 +132,17 @@ func run() -> void:
 			elif shot.save_png(args[1]+str(time)+".png") != OK:
 				quit(1)
 				return
+			if time == .54 and "--check-residential" in args:
+				for shade in foundations:
+					shade.hide()
+				await process_frame
+				await RenderingServer.frame_post_draw
+				var bare := root.get_texture().get_image()
+				for shade in foundations:
+					shade.show()
+				if bare.save_png(args[1]+"bare.png") != OK:
+					quit(1)
+					return
 			if time == .54 and "--clean-plate" in args:
 				intro.actor.hide()
 				await process_frame
@@ -155,6 +171,11 @@ func run() -> void:
 			quit(1)
 			return
 	intro.finish()
+	for shade in foundations:
+		if is_instance_valid(shade):
+			push_error("Building shadow leaked onto the board")
+			quit(1)
+			return
 	if facade and facade.visible != board_visible:
 		push_error("West facade did not recover its tactical visibility")
 		quit(1)

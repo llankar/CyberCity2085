@@ -9,6 +9,11 @@ varying vec3 world;
 
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX,1.)).xyz;
+	// The source walls stop at zero, 25 mm above the street.
+	if (abs(world.y)<.001) {
+		VERTEX.y -= .028;
+		world.y -= .028;
+	}
 }
 
 void fragment() {
@@ -35,6 +40,7 @@ void fragment() {
 	base *= (1.+.49*grit)*(1.-.23*damp);
 	base *= (.83+.33*age)*(.84+1.35*stain);
 	base *= 1.+.45*bevel-.97*joint-.76*recess+.46*plug;
+	base *= .37+.63*smoothstep(-.025,.24,world.y);
 	// Recessed amber wayfinding light above the ceramic plinth.
 	float rail = abs(world.y-.84);
 	float band = 1.-smoothstep(.041,.046,rail);

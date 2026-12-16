@@ -23,6 +23,7 @@ var planting := preload("res://scripts/studio_planting.gd").new()
 var apron: MeshInstance3D
 var dressed: Array[MeshInstance3D] = []
 var residential: Dictionary = {}
+var foundations: Array[MeshInstance3D] = []
 var tactical_cutaways: Array[Node3D] = []
 var start: Vector3
 var end: Vector3
@@ -227,6 +228,7 @@ func dress_scenery(stage: SubViewport) -> void:
 				bays.set_shader_parameter("aggregate",preload("res://scripts/studio_materials.gd").texture_for("hide"))
 				part.set_surface_override_material(i,bays)
 				residential[part] = i
+				shade_foundation(part,i)
 				break
 		if part.mesh.get_surface_count() != 1 or part.get_surface_override_material(0):
 			continue
@@ -299,6 +301,39 @@ func borrow_prop() -> Node3D:
 		mount.free()
 		return null
 	return mount
+
+func shade_foundation(part: MeshInstance3D, surface: int) -> void:
+	# Only vertical triangles contribute. Floor diagonals would draw
+	# shadows through open corners and the apartment alley.
+	var arrays := part.mesh.surface_get_arrays(surface)
+	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var edges := PackedVector4Array()
+	for i in range(0,indices.size(),3):
+		var bottom := PackedVector2Array()
+		for j in 3:
+			var p := part.to_global(points[indices[i+j]])
+			if absf(p.y) < .001:
+				bottom.append(Vector2(p.x,p.z))
+		if bottom.size() == 2:
+			edges.append(Vector4(bottom[0].x,bottom[0].y,bottom[1].x,bottom[1].y))
+	if edges.is_empty() or edges.size() > 12:
+		return
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://shaders/studio_foundation.gdshader")
+	mat.set_shader_parameter("count",edges.size())
+	edges.resize(12)
+	mat.set_shader_parameter("edges",edges)
+	var bounds := (part.global_transform*part.get_aabb()).grow(.6)
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(bounds.size.x,bounds.size.z)
+	var shade := MeshInstance3D.new()
+	shade.mesh = plane
+	shade.material_override = mat
+	shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	shade.position = Vector3(bounds.get_center().x,-.022,bounds.get_center().z)
+	view.add_child(shade)
+	foundations.append(shade)
 
 func conceal(item: Node3D) -> void:
 	if item.visible:
@@ -499,6 +534,9 @@ func finish(natural_end := false) -> void:
 	for wall in residential:
 		wall.set_surface_override_material(residential[wall],null)
 	residential.clear()
+	for shade in foundations:
+		shade.free()
+	foundations.clear()
 	for item in hidden:
 		item.show()
 	for item in tactical_cutaways:

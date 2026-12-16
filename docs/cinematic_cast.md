@@ -1055,3 +1055,7 @@ The west building was occupying nearly half of the portrait. After testing four 
 ### Apartment Block panels v162
 
 Retained the residential concrete, normal and roughness textures on their own batched surfaces. Added panel joints, recessed sockets, aggregate and a low amber light during the arrival only. Verified texture binding, removal, grain and rail pixels. Five selected tests passed. Checked 20 samples of apt162c.mp4 (1080p24, 111 silent frames) including board return. The 25 mm difference between the northwest extension and the street still needs contact shading. Gallery 18 contains 122 verified mixed-version strips. Controller calibration warning persists.
+
+### Apartment Block street contact v163
+
+Extended the lower wall vertices by 28 mm during the shot. Built soft shadows from bottom edges of vertical triangles. Comparing paired frames yielded 7.53 mean luminance difference around the corner and zero in a clear street patch. Verified cleanup, 5 selected tests and 20 samples of apt163.mp4 (1080p24, 111 silent frames) including board return. Gallery 19 verified against 122 mixed-version strips. Street artwork remains soft and the controller warning persists. Published batch 42 through c90161b7d.
