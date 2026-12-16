@@ -430,6 +430,39 @@ def segment(name, parent, x, y, length, radius, side):
     return part
 
 
+def gauntlet(forearm, side):
+    def layer(name, outline, front, depth, material, bevel=.22):
+        plate(name,outline,lambda x,y:front,depth,material,forearm,bevel,side)
+
+    layer("Gauntlet",[(-3,-33),(3,-33),(5.5,-36),(5.4,-42),(3,-44),
+                      (-2,-43),(-4,-39)],5.15,10.6,"Ceramic",.53)
+    shell = plate("Hand shield",[(-4,-34),(3.8,-34),(5.5,-37),(5,-42),
+                                 (0,-44),(-4.8,-42),(-5.3,-37)],
+                  lambda x,y:6.11,2.4,"Aubergine",forearm,.48)
+    shell.rotation_euler.z = side*math.pi/2
+    for i in range(3):
+        y = -36.1-i*1.94
+        trim = plate("Hand rib",[(-3.9,y),(3.9,y),(3.4,y-1),(0,y-1.6),(-3.5,y-1)],
+                     lambda x,y:6.39,.6,"Titanium" if i==0 else "Violet",forearm,.14)
+        trim.rotation_euler.z = side*math.pi/2
+    # Stagger the four knuckles, then fold the plated tips under the palm.
+    for j,length in enumerate((.52,1.35,1.72,1.18)):
+        z = -4.11+j*2.7
+        y = -44.9-length
+        layer("Proximal finger",[(1.7,-41),(4.86,-41),(5.26,y+.6),(3.4,y-.6),
+                                (1.38,y+.8)],z+1.23,2.46,"Titanium",.35)
+        disc("Knuckle",(side*3.13,y,z),1.46,2.56,"Carbon",forearm,"front",.16)
+        layer("Curled digit",[(3.65,y+.32),(3.57,y-1.61),(-.78,y-2.32),
+                              (-2.14,y-.16),(-1.61,y+.86)],z+1.21,2.42,"Aubergine",.31)
+        layer("Finger pad",[(-.78,y-1.92),(-2.51,y-.89),(-3.31,y+2.64),
+                            (-1.09,y+3.46),(.17,y+.66)],z+1.10,2.2,"Ceramic",.24)
+    layer("Thumb base",[(-.45,-35.8),(-4.54,-36.4),(-6.42,-40.46),
+                        (-4.2,-42),(-.28,-39)],5.93,4.52,"Titanium",.51)
+    disc("Thumb hinge",(-4.82*side,-40.56,4.1),1.6,3.8,"Carbon",forearm)
+    layer("Thumb cap",[(-6.29,-40.31),(-3.63,-40.4),(-1.47,-44.12),
+                       (-3.22,-45.63),(-5.76,-44.07)],6.26,3.23,"Violet",.38)
+
+
 for s, side in [(-1,"R"),(1,"L")]:
     thigh = segment("Thigh",hips,s*15,0,37.6,9.7,side)
     shin = segment("Shin",thigh,0,-37.6,36,8.8,side)
@@ -453,10 +486,7 @@ for s, side in [(-1,"R"),(1,"L")]:
     forearm = segment("Forearm",arm,0,-35,31,8.5,side)
     disc("Cuff",(0,-28,0),6.9,5,"Titanium",forearm,"up",.44)
     disc("Wrist",(0,-32,0),5,7,"Carbon",forearm,"up",.62)
-    plate("Gauntlet",[(-5,-33),(5,-33),(6,-42),(-5,-43)],
-          lambda x,y:5,11,"Aubergine",forearm,.65)
-    for j in range(4):
-        disc("Knuckle",(0,-44,-4.2+2.8*j),1.32,7,"Titanium",forearm,"up",.34)
+    gauntlet(forearm,s)
 
 bpy.ops.wm.save_as_mainfile(filepath=str(studio/"Wraith-7.blend"))
 bpy.ops.export_scene.gltf(filepath=str(output/"wraith_studio.glb"),export_apply=True,

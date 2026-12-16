@@ -671,6 +671,11 @@ def test_wraith_shoulder_guards_move_with_their_own_arm():
     assert len(attached("Pelvis", "Abdominal wrap")) == 4
     assert len(attached("Pelvis", "Abdominal shield")) == 8
     for side in "LR":
+        for label, count in (("Gauntlet", 1), ("Hand shield", 1), ("Hand rib", 3),
+                             ("Proximal finger", 4), ("Knuckle", 4), ("Curled digit", 4),
+                             ("Finger pad", 4), ("Thumb base", 1), ("Thumb hinge", 1),
+                             ("Thumb cap", 1)):
+            assert len(attached("Forearm"+side, label)) == count, (side, label)
         for limb, shell in [("Arm", "Upper sleeve"), ("Forearm", "Vambrace")]:
             pivot = limb + side
             assert len(attached(pivot, shell)) == 1

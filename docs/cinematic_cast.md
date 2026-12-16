@@ -546,3 +546,7 @@ The crown continues over the skull with two arched shells, dorsal vents and a gr
 ### Wraith-7 arrival pose
 
 The human-sized accessory was almost entirely obscured by the robot palm in profile. Reframed the attachment in the robot pose and carried the gait through the wrist. The playback probe measures bounds relative to the moving palm and rejects a buried or detached prop. Bounds alone do not prove finger contact. Inspected both camera angles, including close crops. The fingers still look like four rods. This is the shared cinematic prop, not equipment-specific art.
+
+### Wraith-7 v11 hands
+
+Replaced the four straight rods with staggered fingers, folded tips, opposed thumb and a shield with three raised ridges. Both hands follow the forearm with fixed finger poses. Blender overlap checks confirmed mesh contact on eight groups per hand. Reviewed Command Deck and Apartment Block at three times and a 101-frame Apartment Block recording. The new fingers are outside the framing of the dialogue. Use wraith-hands-v11.png for the two detailed camera angles. The cinematic accessory is still shared, and clips on other maps require verification. The 1080p montage v53 runs 35 seconds. No final art approvals.
