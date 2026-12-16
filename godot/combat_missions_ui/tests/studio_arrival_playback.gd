@@ -111,6 +111,8 @@ func run() -> void:
 	var contacts: Array = intro.contacts.patches.duplicate()
 	var lifted := false
 	var record := args.find("--record")
+	var record_reveal := record >= 0 and "--record-reveal" in args
+	var last_draw := -1
 	var skip_frame := 72 if "--skip-glance" in args else 10
 	var skip := "--skip" in args or "--skip-glance" in args
 	while is_instance_valid(intro) and not intro.finished:
@@ -212,6 +214,7 @@ func run() -> void:
 			grounded = true
 		if record >= 0:
 			await RenderingServer.frame_post_draw
+			last_draw = Engine.get_frames_drawn()
 			if root.get_texture().get_image().save_png(args[record+1]+("%03d.png"%frame)) != OK:
 				quit(1)
 				return
@@ -222,7 +225,10 @@ func run() -> void:
 			root.push_input(event)
 		frame += 1
 		await process_frame
-	await process_frame
+	# Recording has already waited for the final draw. A second idle
+	# frame here would drop the first brightening frame from the movie.
+	if not record_reveal:
+		await process_frame
 	if is_instance_valid(contacts[0]) or is_instance_valid(contacts[1]) or (not skip and not lifted):
 		push_error("Contact shadows persisted or never softened on the swing")
 		quit(1)
@@ -282,6 +288,40 @@ func run() -> void:
 	if "--check-border" in args:
 		print("ARRIVAL_FLOOR_RAYS ",floor_rays)
 	print("PLAYBACK_RETURN ",frame," ",max_distance)
+	var overlay = scene.get_node_or_null("ArrivalReveal")
+	if skip and overlay:
+		push_error("Skipped arrival still covers the board")
+		quit(1)
+		return
+	if not skip:
+		var previous_alpha := 1.
+		var visible_frames := 0
+		for i in 10:
+			if is_instance_valid(overlay):
+				var curtain: ColorRect = overlay.get_child(0)
+				if not scene.can_process() or curtain.mouse_filter != Control.MOUSE_FILTER_IGNORE or curtain.color.a > previous_alpha:
+					push_error("Board reveal interrupted gameplay or reversed")
+					quit(1)
+					return
+				previous_alpha = curtain.color.a
+				if previous_alpha > .01 and previous_alpha < .99:
+					visible_frames += 1
+			if record_reveal:
+				await RenderingServer.frame_post_draw
+				if Engine.get_frames_drawn() != last_draw+1:
+					push_error("Missing reveal frame")
+					quit(1)
+					return
+				last_draw += 1
+				if root.get_texture().get_image().save_png(args[record+1]+("%03d.png"%(frame+i))) != OK:
+					quit(1)
+					return
+			await process_frame
+		if is_instance_valid(overlay) or visible_frames < 3 or previous_alpha > .1:
+			push_error("Incomplete board reveal "+str(visible_frames)+" "+str(previous_alpha))
+			quit(1)
+			return
+		print("BOARD_REVEALED")
 	if "--verify-tactical" in args:
 		if not await preload("res://tests/studio_native_cast.gd").verify(scene):
 			quit(1)

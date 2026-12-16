@@ -355,11 +355,25 @@ func _process(delta: float) -> void:
 	mission._poll_audio_release(delta)
 	elapsed += delta
 	if elapsed >= DURATION:
-		finish()
+		finish(true)
 	else:
 		pose(elapsed)
 
-func finish() -> void:
+func reveal_board() -> void:
+	# Only the black curtain survives the last cinematic frame. The board
+	# is live immediately, including pointer input beneath the curtain.
+	var overlay := CanvasLayer.new()
+	overlay.name = "ArrivalReveal"
+	overlay.layer = layer
+	mission.add_child(overlay)
+	fade.reparent(overlay,false)
+	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fade.color = Color.BLACK
+	var sweep := overlay.create_tween()
+	sweep.tween_property(fade,"color:a",0.,.28).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	sweep.tween_callback(overlay.queue_free)
+
+func finish(natural_end := false) -> void:
 	if finished:
 		return
 	finished = true
@@ -381,5 +395,7 @@ func finish() -> void:
 		sun.shadow_opacity = old_opacity
 	field._environment_view.render_target_update_mode = old_update
 	mission.process_mode = old_mode
+	if natural_end:
+		reveal_board()
 	print("ARRIVAL_FINISHED ",elapsed)
 	queue_free()

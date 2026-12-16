@@ -429,6 +429,7 @@ def test_arrival_returns_to_same_mission(tmp_path, filename, option, solo):
     log = result.stdout + result.stderr
     expected = "ARRIVAL_BYPASS" if option == "--expect-bypass" else "PLAYBACK_RETURN"
     assert result.returncode == 0 and expected in log, log
+    assert log.count("BOARD_REVEALED") == int(option not in ("--expect-bypass", "--skip", "--skip-glance")), log
     if solo:
         assert f"ARRIVAL_LEAD {solo.lower()}" in log and "inconsistent" not in log, log
         if solo in ("Null", "Longshot", "Rook", "Oracle") and option != "--skip":
