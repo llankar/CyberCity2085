@@ -240,7 +240,8 @@ def test_wraith_reflections_preserve_crown_detail(tmp_path):
         assert image.size == (1920, 1080)
         # At 5.5 seconds the cool strip catches the right shoulder.
         # Raising the key light instead blew out the brushed crown.
-        shoulder = image.crop((1345, 798, 1515, 932)).convert("L").histogram()
+        # Follow the same diagonal steel insert in the wider listening shot.
+        shoulder = image.crop((1320, 704, 1490, 838)).convert("L").histogram()
         crown = image.crop((990, 140, 1116, 347)).convert("L").histogram()
         assert sum(shoulder[121:240]) > 5000
         assert sum(crown[120:250]) > 10000

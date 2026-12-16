@@ -4,6 +4,8 @@ func _initialize() -> void:
 	review.call_deferred()
 
 func review() -> void:
+	if OS.get_cmdline_user_args().is_empty():
+		root.size = Vector2i(1920,1080)
 	var shot = load("res://scenes/wraith_studio.tscn").instantiate()
 	root.add_child(shot)
 	shot.set_process(false)
@@ -37,6 +39,16 @@ func review() -> void:
 		quit(1)
 		return
 	var shapes := {}
+	var core: MeshInstance3D
+	for part: MeshInstance3D in shot.chassis.find_children("Core*", "MeshInstance3D", true, false):
+		if part.mesh.surface_get_material(0) == shot.core:
+			core = part
+	if not core:
+		push_error("Missing luminous reactor")
+		quit(1)
+		return
+	var emitter: PackedVector3Array = core.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var clearance := INF
 	for mesh: MeshInstance3D in shot.forearm.find_children("*","MeshInstance3D",true,false):
 		shapes[mesh] = mesh.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
 	var peak := 0.
@@ -49,6 +61,14 @@ func review() -> void:
 	for frame in 168:
 		shot.pose(frame/24.)
 		var line_active := frame >= 47 and frame < 108
+		if line_active:
+			for point in emitter:
+				var pixel: Vector2 = shot.camera.unproject_position(core.to_global(point))
+				clearance = minf(clearance,shot.caption.position.y-pixel.y)
+			if clearance < root.get_visible_rect().size.y*.012:
+				push_error("Reactor within caption margin at frame %d: %.2f px" % [frame,clearance])
+				quit(1)
+				return
 		if shot.caption.text.is_empty() == line_active or (line_active and shot.caption_shade.modulate.a < .99):
 			push_error("Missing or mistimed Wraith caption at frame %d" % frame)
 			quit(1)
@@ -97,6 +117,7 @@ func review() -> void:
 				quit(1)
 				return
 	print("TIP_SPEED_MPS ",peak)
+	print("CAPTION_CLEARANCE_PX ",clearance)
 	print("LISTEN_MM ",gap*1000," ",contact*1000," ",sleeve*1000," ",guard*1000)
 	var restored := initial.is_equal_approx(shot.palm.global_transform)
 	quit(0 if gap >= 0 and contact < .003 and sleeve > 0 and guard > 0 and peak < 3. and restored else 1)

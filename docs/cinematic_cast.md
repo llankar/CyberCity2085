@@ -1139,3 +1139,7 @@ Raised the lateral shoulder crest by about 4 mm. Reviewed paired 168 frame 1080p
 ### Longshot beard v183
 
 Reviewed the 168 frame 1080p silent colour film at eleven speech samples plus the frame 132 comparison to Arcade and the unchanged v182 clay geometry. Added directional stubble to the portrait shader. No lip tint in sampled frames. Twelve targeted GPU and geometry checks passed, 293 deselected. The studio hair still has a wider crown than Arcade. Controller unavailable. 0/9 tasks signed off, 0/5 approved characters and 0/122 approved intros. Historical 122/122 native loads predate the change. Full gameplay and animation coverage not verified.
+
+### Wraith-7 framing v184
+
+The reactor crossed the subtitle in v25. Held the wider lens through the listening gesture and moved in for the reaction. Enlarged the backdrop vertically after a 32 mm shortfall. 47.84 mm minimum backdrop margin over 168 poses, 28.54 mm helmet clearance. Shifted the shoulder light sample with the insert at unchanged size and thresholds. Checked six poses in each 168 frame 1080p film and compared frame 99 against Arcade. The chest has less ochre wear than the portrait. SDL calibration unavailable.

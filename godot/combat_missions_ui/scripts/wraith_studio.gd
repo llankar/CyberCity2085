@@ -43,7 +43,7 @@ func _ready() -> void:
 		panels.shader = preload("res://shaders/studio_reflections.gdshader")
 		reflections = Sky.new()
 		reflections.sky_material = panels
-	setup_stage(Color.WHITE, -.39, reflections)
+	setup_stage(Color.WHITE, -.39, reflections, 1.86)
 	if core:
 		# High, cool reflection on the pale side of the crown and collar.
 		light(Vector3(.38,2.24,.39),Color("#c1ddff"),.44)
@@ -53,8 +53,7 @@ func _ready() -> void:
 		bounce.omni_range = .225
 		bounce.light_energy = .42
 		helmet.get_parent().add_child(bounce)
-	# The core crosses the text baseline during the camera push. Feather
-	# the backing around the line, leaving the armour outside it lit.
+	# Keep the backing local to the line so the metal still reads around it.
 	var shadow := GradientTexture2D.new()
 	shadow.width = 512
 	shadow.height = 96
@@ -179,8 +178,12 @@ func pose(t: float) -> void:
 	glow.light_energy = 0.0 if lenses.is_empty() else (.89+.21*transmission)*pulse
 	if core:
 		core.emission_energy_multiplier = 1.45 + transmission + .28*sin(t*3)
-	camera.position = Vector3(.56,1.49,1.23).lerp(Vector3(.36,1.535,.95),push)
+	# Hold the chest and hand in the frame through the transmission.
+	# Move in for the reaction only once the last caption clears.
+	var reaction := smoothstep(4.44,6.83,t)
+	var approach := .16*push+.84*reaction
+	camera.position = Vector3(.56,1.49,1.385).lerp(Vector3(.36,1.535,.95),approach)
 	camera.position.x -= .25*(smoothstep(.15,2.1,t)-smoothstep(3.6,6.32,t))
-	camera.look_at(Vector3(0,lerpf(1.426,1.47,push),.045),Vector3.UP)
+	camera.look_at(Vector3(0,lerpf(1.384,1.47,approach),.045),Vector3.UP)
 	caption.text = "Wraith-7  ·  Canal rétabli. Je l’entends." if t > 1.92 and t < 4.5 else ""
 	caption_shade.modulate.a = smoothstep(1.76,1.92,t)-smoothstep(4.5,4.66,t)

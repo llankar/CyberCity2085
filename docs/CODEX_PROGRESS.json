@@ -162,7 +162,8 @@
         "v180. GPU cast and three native cases 188 passed, 116 deselected after fixing missing math import.",
         "v181. 53 passed, one bad sampling location, 251 deselected. Corrected ribcage probe passed separately.",
         "v182. 11 GPU and mesh cases passed, 294 deselected after tactical bounce correction.",
-        "v183. 12 passed, 293 deselected. GPU close-up and native checks."
+        "v183. 12 passed, 293 deselected. GPU close-up and native checks.",
+        "v184. 21 passed, 165 deselected. Minimum caption clearance 68.75 px at 1080p."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -257,7 +258,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vest180.mp4, vest180motion.png, vest180compare.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/lining181.mp4, lining181compare.png, lining181detail048.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot182hd-color.mp4, longshot182hd-clay.mp4, arcade182.png, cap182compare.png, lobby182b.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot183hd-color.mp4, longshot182hd-clay.mp4, arcade183.png, speech183.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot183hd-color.mp4, longshot182hd-clay.mp4, arcade183.png, speech183.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith184hd-color.mp4, wraith184hd-clay.mp4, wraith184.png"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -346,7 +348,8 @@
         "v180. Lower the undersuit at the armhole and inspect the shoulders.",
         "v181. Art review of shoulder contour, hand silhouette and full cast remains.",
         "v182. Hard sun edge and pale chin hair remain. Refresh tactical motion after bounce change.",
-        "v183. Check gaze, vowels and side light. Other four agents and map review still pending."
+        "v183. Check gaze, vowels and side light. Other four agents and map review still pending.",
+        "v184. Restore worn yellow chest panels and compare with robot_66."
       ]
     },
     {
@@ -915,7 +918,8 @@
         "v100: 202 passed, 0 failed or skipped in three studio modules (185+17). Both new dialogue and clay pairs 168 frames at 1080p. Six necklace samples, four cuts and two tactical strips inspected.",
         "v104 GPU test_studio_cast -k wraith 13 passed 129 deselected. Walk .32 front and .76 quarter. Dual renders 168 frames each.",
         "v107 GPU test_studio_cast -k wraith 14 passed 130 deselected. Measured receiver envelope through 168 poses. Apartment Block ARRIVAL_RETURN.",
-        "19 focused studio tests passed incl GPU (133 deselected), 2 staged Police Records handoff tests passed (18 deselected). Three 168-frame luminance traces."
+        "19 focused studio tests passed incl GPU (133 deselected), 2 staged Police Records handoff tests passed (18 deselected). Three 168-frame luminance traces.",
+        "v184. 21 passed, 165 deselected. Minimum caption clearance 68.75 px at 1080p."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend",
@@ -945,7 +949,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{cast-five-v100.mp4,arcade-five-v100.png,null-detail48.png,null-collar100.png,wraith-detail20.png,set-100-null.png,set-100-wraith-7.png}",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/body104b-Walk.png, side104-Walk.png, cast-five-v104.mp4 and arcade-five-v104.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/listen107.log, wraith-detail23.png, wraith-dialogue-v23.mp4, wraith-dialogue-v23-clay.mp4, arcade-five-v107.png, cast-five-v107.mp4 and set-107-wraith-7.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/metal126.png, wraith-crown126.csv, wraith-dialogue-v25 and clay, cast-five-v126.mp4, arcade-five-v126.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/metal126.png, wraith-crown126.csv, wraith-dialogue-v25 and clay, cast-five-v126.mp4, arcade-five-v126.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith184hd-color.mp4, wraith184hd-clay.mp4, wraith184.png"
       ],
       "remaining": [
         "Refine reactor and optics glow, armour details and review silhouette.",
@@ -971,7 +976,8 @@
         "Review Oracle front locks, Wraith mask proportions and five-agent material consistency. Current full 122 mission matrix and packaged campaign still open.",
         "Review mask width, human garments at mid distance and full range of motion",
         "Less reflective than Arcade. Apartment Block hand silhouette reads open. Check intro composition, other maps, coat shadows and remaining coverage.",
-        "Crown peak at frame 36 remains bright. Inspect Oracle collar and hair, then Null and Longshot in movement. No full post-change campaign review."
+        "Crown peak at frame 36 remains bright. Inspect Oracle collar and hair, then Null and Longshot in movement. No full post-change campaign review.",
+        "v184. Restore worn yellow chest panels and compare with robot_66."
       ]
     },
     {

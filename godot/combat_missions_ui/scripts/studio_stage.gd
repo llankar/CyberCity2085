@@ -15,7 +15,8 @@ func load_actor(filename: String) -> Node3D:
 	add_child(actor)
 	return actor
 
-func setup_stage(tint := Color.WHITE, backdrop_offset := 0., reflections: Sky = null) -> void:
+func setup_stage(tint := Color.WHITE, backdrop_offset := 0., reflections: Sky = null,
+		backdrop_height := 1.7) -> void:
 	var world := WorldEnvironment.new()
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
@@ -31,7 +32,7 @@ func setup_stage(tint := Color.WHITE, backdrop_offset := 0., reflections: Sky = 
 	if "--clay" not in OS.get_cmdline_user_args():
 		var city := MeshInstance3D.new()
 		var plane := QuadMesh.new()
-		plane.size = Vector2(2.6, 1.7)
+		plane.size = Vector2(2.6, backdrop_height)
 		city.mesh = plane
 		var lights := ShaderMaterial.new()
 		lights.shader = preload("res://shaders/studio_city.gdshader")
