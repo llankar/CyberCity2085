@@ -269,10 +269,13 @@ void fragment() {
 		if (bottle_hide) {
 			vec4 pores = texture(surface_data, mat2(vec2(.6,.8),vec2(-.8,.6))*UV*12.7);
 			float worn = smoothstep(.08,.38,detail.a+.32*pores.a)*occlusion;
-			ALBEDO *= .99+.51*(pores.r-.5);
-			ALBEDO = mix(ALBEDO,vec3(.17,.115,.056),.105*worn);
-			detail.b += .58*(pores.b-.5);
-			ROUGHNESS = clamp(ROUGHNESS+.045+.55*(pores.g-.44)+.12*worn,.37,.86);
+			// Cracked dye exposes the backing in the low grain. Break up
+			// the broad neon reflection without flattening the folded hide.
+			float fissure = .36*(1.-smoothstep(.19,.42,detail.b));
+			ALBEDO *= vec3(.82,1.14,.91)*(1.+.93*(pores.r-.5)-.27*fissure);
+			ALBEDO = mix(ALBEDO,vec3(.17,.115,.056),.072*worn);
+			detail.b += .86*(pores.b-.5)-.25*fissure;
+			ROUGHNESS = clamp(ROUGHNESS+.085+.79*(pores.g-.44)+.10*worn+.17*fissure,.41,.88);
 			if (sleeve_hide) {
 				// Turned leather seam across the biceps. Work in metres on
 				// the unrolled sleeve so the thread follows both reach poses.

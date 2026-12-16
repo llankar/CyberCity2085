@@ -153,7 +153,8 @@
         "44 passed, 239 deselected for Oracle and Holo Square.",
         "6 passed, 278 deselected, including bilateral clavicle depth and 168 collar frames",
         "11 passed, 274 deselected. Jaw mask 168 frames at 960x540, rear flap 168 at 1080p.",
-        "56 passed, 231 deselected including hair binding, clavicle lighting and Holo Square."
+        "56 passed, 231 deselected including hair binding, clavicle lighting and Holo Square.",
+        "v169. 45 passed, 247 deselected with GPU. First run 44 passed and one stale lip crop failed. Reviewed frames 49 and 76 and corrected crop positions."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -239,7 +240,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v157-hd.mp4, armor157.png, walk157oracle.png, neck157.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v158-hd.mp4 and oracle-v158-hd-clay.mp4, neckline158.png, arcade158.png, Oracle.blend",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v159i-hd.mp4 and oracle-v159i-hd-clay.mp4, arcade159i.png, start159.png, Oracle.blend",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v160-hd.mp4 and oracle-v160-hd-clay.mp4, arcade160.png, compare160b.png, walk159oracle.png, Oracle.blend"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v160-hd.mp4 and oracle-v160-hd-clay.mp4, arcade160.png, compare160b.png, walk159oracle.png, Oracle.blend",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-v169c-hd.mp4 and rook-v169c-hd-clay.mp4, rook169-arcade.png. Editable longshot-studio/Rook.blend."
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -319,7 +321,8 @@
         "Clavicles still flat under key. Check neckline in motion.",
         "Reduce collar opening, improve neck lighting and reduce forelock mass. Revalidate tactical cast.",
         "Check collar in tactical movement, reduce crest volume and revisit neck shadow.",
-        "Cool strands remain thick, lighting and shoulder garment need full tactical review."
+        "Cool strands remain thick, lighting and shoulder garment need full tactical review.",
+        "Review collar height, shoulder bulk, hair and diagonal jacket opening against Arcade. Refresh motion and tactical captures after changes."
       ]
     },
     {
@@ -943,7 +946,8 @@
         "42 focused tests passed, 108 deselected, GPU enabled. Reviewed two 168-frame 1080p Rook clips, clinic entry and 840-frame edit.",
         "154 passed incl GPU, test_studio_cast.py and test_native_studio_cast. Blender rebuild, 24 bind pose samples and 4 angles of Walk and CoverStudy.",
         "156 studio and native tests with GPU plus 12 Longshot tests passed. 5/5 native and 5/5 GPU samples, one per lead.",
-        "39 targeted GPU tests passed 127 deselected. Matrix 19 five Rook leads passed. Earlier combined run 264 passed 1 failed on the uniform floor assumption, fixed and 12 capture tests passed separately."
+        "39 targeted GPU tests passed 127 deselected. Matrix 19 five Rook leads passed. Earlier combined run 264 passed 1 failed on the uniform floor assumption, fixed and 12 capture tests passed separately.",
+        "v169. 45 passed, 247 deselected with GPU. First run 44 passed and one stale lip crop failed. Reviewed frames 49 and 76 and corrected crop positions."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend",
@@ -969,7 +973,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sleeve124.png, clinic124.mp4, rook-dialogue-v54.mp4 and clay, cast-five-v124.mp4, arcade-five-v124.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sleeve125.png, sleeve-dialogue55.png, welt-walk125.png, welt-cover125.png, clinic125.mp4 and rook-dialogue-v55 with clay.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/stitch128.png, cast-five-v128.mp4, arcade-five-v128.png, arrival-gpu-07/index.html and arrival-matrix-16-cast/results.csv",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/darts137.png, cast-turntable137.mp4, cast-five-v137.mp4, arcade-five-v137.png. Batch 36 verified at 32bbb19ef."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/darts137.png, cast-turntable137.mp4, cast-five-v137.mp4, arcade-five-v137.png. Batch 36 verified at 32bbb19ef.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-v169c-hd.mp4 and rook-v169c-hd-clay.mp4, rook169-arcade.png. Editable longshot-studio/Rook.blend."
       ],
       "remaining": [
         "Review jacket seam and hair silhouette during the turn. Artistic acceptance open.",
@@ -991,7 +996,8 @@
         "Dark fold beneath shoulder remains prominent. Check shoulder overlap and fit on other agents. Full campaign and packaging NOT VERIFIED.",
         "Inspect fine stitching silhouette at glancing angles and the rear yoke. Review Wraith enamel vs robot_66 next.",
         "Recheck Longshot shoulder and tank top vs Arcade. Holo Square planter and scenery still read flat. Full post-change map inventory and campaign NOT VERIFIED.",
-        "Refresh Rook map strips, refine individual leg silhouettes and transitions. Remaining 44 background concerns, full campaign and art validation open."
+        "Refresh Rook map strips, refine individual leg silhouettes and transitions. Remaining 44 background concerns, full campaign and art validation open.",
+        "Review collar height, shoulder bulk, hair and diagonal jacket opening against Arcade. Refresh motion and tactical captures after changes."
       ]
     },
     {

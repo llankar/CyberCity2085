@@ -1079,3 +1079,7 @@ Adapted the freeway finish for the long Z rails and curved guards while keeping 
 ### Industrial service case and dock v168
 
 Reviewed 20 samples per 111-frame 1080p film through board reveal. Lit vents behind Rook are legible, wheels behind Oracle have distinct contact and hubs. Lid remains flat and yellow ground markings are soft. 122 mixed gallery hashes verified, no artistic signoff. Controller calibration unavailable.
+
+### Rook leather and camera v169
+
+Rebuilt both saddle panels in Blender and retained their skinned reach folds. The wider opening keeps both orange markings in frame. Rejected exaggerated ridges and noisy wear after comparison. Reviewed 12 frames per final 168-frame 1080p24 silent film including clay, plus the 1.55s comparison against agent_male_14. Rook still has a more padded silhouette and straighter jacket opening than Arcade. Controller unavailable. Both final films use the separate 1080p project documented in longshot_closeup.md. The first 720p drafts are excluded. GPU tests with -k rook passed after remeasuring lip positions, unchanged colour threshold. Full map replay pending.

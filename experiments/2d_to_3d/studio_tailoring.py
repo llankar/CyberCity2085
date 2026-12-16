@@ -294,10 +294,17 @@ def jacket(side, green, lapel, ink, amber):
         a = -1.65+3.46*t
         roll = smooth(.44,1,f)
         # Tension lines radiate from the neck and settle into the armhole.
-        fold = .026*math.sin(13*f+4*a)+.012*math.sin(25*f-2*a)
+        front = smooth(.64,.73,t)*smooth(.988,.917,t)
+        fold = (.026*math.sin(13*f+4*a)+.012*math.sin(25*f-2*a))*(1-.73*front)
         for start, slope, depth in ((.33,.24,.055),(.65,-.42,.043),(.92,-.31,.066)):
             d = (f-start-slope*(1-t)-.025*side)/.053
             fold += depth*(.65*math.exp(-(d+1.25)**2)-math.exp(-d*d))*smooth(.55,.94,t)
+        # A compressed return under the tab, then a longer diagonal pull
+        # from the armhole. Keep both out of the collar and outer piping.
+        relief = front*smooth(.068,.21,f)*smooth(.677,.56,f)
+        for root, slope, span, height in ((.708,.126,.024,.044),(.969,-.122,.021,.022)):
+            d = (t-root-slope*f-.014*math.sin(8*f+side))/span
+            fold += relief*height*(math.exp(-d*d)-.77*math.exp(-((d-1.17)/.71)**2))
         piping = .033*math.exp(-((f-.72)/.058)**2)
         r = lift+fold+piping
         x = .99+1.79*f-.17*f**3*math.sin(a)**2+lift*roll
@@ -332,7 +339,7 @@ def jacket(side, green, lapel, ink, amber):
 
     pattern = [(f,t) for t in np.linspace(0,1,88) for f in np.linspace(0,1,55)]
     folds = np.array([gather(f,t) for f,t in pattern])
-    resting = np.array([saddle(f,t) for f,t in pattern])+.46*folds
+    resting = np.array([saddle(f,t) for f,t in pattern])+.57*folds
     cap = resting.reshape(88,55,3).tolist()
     obj = grid("Jacket saddle",cap,green,shoulder)
     fabric_uv(obj,cap)

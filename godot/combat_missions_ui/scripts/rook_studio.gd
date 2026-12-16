@@ -37,5 +37,5 @@ func pose(t: float) -> void:
 		Vector3(4.21,.88,.12),Vector3(4.50,.49,.80),Vector3(4.75,.61,.09)
 	])
 	caption.text = "Rook  ·  Garde le canal ouvert. On rentre ensemble." if 1.82<t and t<5.24 else ""
-	camera.position = Vector3(-.36,1.49,1.405).lerp(Vector3(-.17,1.52,1.04),push)
-	camera.look_at(Vector3(0,lerpf(1.421,1.493,push),.062),Vector3.UP)
+	camera.position = Vector3(-.36,1.46,1.57).lerp(Vector3(-.17,1.52,1.04),push)
+	camera.look_at(Vector3(0,lerpf(1.378,1.493,push),.062),Vector3.UP)

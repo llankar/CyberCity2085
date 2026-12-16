@@ -273,7 +273,8 @@ def test_rook_lip_fold_screens_green_light(tmp_path):
     log = result.stdout + result.stderr
     assert result.returncode == 0 and "QUESTION_POSES_OK 168 x 3" in log, log
     assert "SHADER ERROR" not in log and "SCRIPT ERROR" not in log, log
-    for frame, box in [(49, (1005, 519, 1040, 539)), (76, (1016, 552, 1051, 569))]:
+    # Screen-right lip corner during the wider opening camera move.
+    for frame, box in [(49, (1009, 454, 1044, 474)), (76, (1026, 500, 1061, 517))]:
         with Image.open(tmp_path / f"lip-{frame}.png") as shot:
             assert shot.size == (1920, 1080)
             red, green, _ = shot.crop(box).convert("RGB").split()

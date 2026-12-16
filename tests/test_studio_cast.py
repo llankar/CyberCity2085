@@ -922,6 +922,21 @@ def test_sleeve_reach_is_local_and_keeps_hardware_rigid(agent, low, high):
     assert sorted(sides) == ["ReachL", "ReachR"]
 
 
+def test_rook_resting_leather_has_a_turned_fold_without_deep_puckers():
+    meshes, vectors = facial_meshes("rook")
+    for suffix in ("", ".001"):
+        surface, = meshes["Jacket saddle" + suffix]["primitives"]
+        attrs = surface["attributes"]
+        # Front of each shoulder, between collar and outer piping. The upper
+        # return catches light from above, without rolling under like a tube.
+        slopes = [ny for (x, y, z), (_, ny, nz) in zip(
+            vectors(attrs["POSITION"], 3), vectors(attrs["NORMAL"], 3), strict=True
+        ) if .13 < abs(x) < .197 and 1.28 < y < 1.37 and z > .105 and nz > .1]
+        assert len(slopes) > 350
+        assert .11 < sum(n > .7 for n in slopes) / len(slopes) < .29
+        assert sum(n < -.3 for n in slopes) / len(slopes) < .035
+
+
 def test_rook_shoulder_folds_stay_inside_the_front_panels():
     meshes, vectors = facial_meshes("rook")
     sides = set()
