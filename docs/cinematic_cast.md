@@ -2586,3 +2586,24 @@ tests/studio_takes.gd with the female39 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female39_face.png.
 
 Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of muted hazel eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve warm medium bronze skin, oval face with broad upper cheeks, pronounced jaw corners and small rounded chin, dark slightly furrowed straight eyebrows, softly matte brick lips and subtle freckles. Pull all dark hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing.
+
+### v325 - Arcade agent_female_02
+
+Warden, Sniper-19 and Psi-60 use this Arcade face with their equipped
+items. Warden's receiver and microphone are head-bound geometry
+with a cyan inset. The teal jacket covers torso and arms. The haircut
+still has more volume at the exposed temple, the headset has fewer
+details and the separate luminous collar module remains outstanding.
+Artistic sign-off pending. Reviewed Warden's GPU arrival on Police
+Records. Both color and clay captures contain 168 frames at 24 fps.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female02_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female02.blend reopened with 300 matching meshes, packed face and 17
+bones. Run res://scenes/female02_studio.tscn or capture via
+tests/studio_takes.gd with the female02 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female02_face.png.
+
+Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of pale teal eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve cool olive fair skin, narrow chin, angular cheekbones, small freckles over cheeks and nose, slanted brows, softly muted lips. Pull all dark mauve hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing, no headset.
