@@ -1591,6 +1591,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-NULL-STUDIO / CINE-MATERIALS v115. Fermer le jour sous les plaques du col et revoir la silhouette de profil.
 - [ ] CINE-NULL-STUDIO / CINE-MATERIALS v114. Revoir la hauteur du col et les plis en mouvement face au portrait Arcade.
 - [ ] CINE-NULL-STUDIO / CINE-WRAITH-7-STUDIO v100. Poursuivre la finition des meches d'Oracle et de la silhouette du masque de Wraith-7.
+- [ ] CINE-ORACLE-STUDIO / CINE-TACTICAL v120. Verifier les poses de couverture et les cartes avec les dernieres corrections de mouvement.
 - [ ] CINE-ORACLE-STUDIO / CINE-MATERIALS Verifier les plis sous un autre eclairage et revoir les cols face aux portraits Arcade. Rapprocher le masque de Wraith-7 du portrait.
 - [ ] CINE-ORACLE-STUDIO / CINE-MATERIALS v102. Revoir la silhouette de Wraith-7 et les transitions tactiques dans le lancement persistant.
 - [ ] CINE-MATERIALS Review revised Rook shoulder panels and groom in motion. Fix the exposed map edge on Neon Market Alley.

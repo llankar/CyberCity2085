@@ -319,6 +319,9 @@ func catalogue_pose(impact: float) -> void:
 			# Counter the depth change caused by the shoulder turn.
 			var shoulder := target.get_bone_global_pose(target.find_bone("Arm"+side)).origin
 			var reach := clampf(.031-.58*shoulder.z+.22*posture.w,-.036,.084)
+			# Hold Oracle's raised hand just off the raincoat as he breathes.
+			if face.name == "OracleBody" and not relaxed:
+				upper.z += .018*(1.-impact)
 			upper = lean*upper.lerp(Vector3(.085*sign_x,-.23,reach),amount)
 			lower = lean*lower.lerp(Vector3(.024*sign_x,-.23,.12+reach),amount)
 			torso = lean*torso

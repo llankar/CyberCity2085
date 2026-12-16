@@ -307,7 +307,8 @@
         "v111 footfall or border 9 passed 58 deselected after initial Emergency Medbay border failure",
         "v112 GPU persistent and mission playback pytest 27 passed 40 deselected. Staged packaging 2 passed 18 deselected. First run 122/122 intro and tactical pass, 92 GLBs. 5 captures of 111 frames.",
         "v113: 9 passed 58 deselected after fixing Data Vault. 12/12 edge replays and tactical checks passed.",
-        "v119: 13 studio checks and 9 native framing tests passed. 132 paired hand samples across four human agents. Freeway GPU playback and return, 111 frames verified."
+        "v119: 13 studio checks and 9 native framing tests passed. 132 paired hand samples across four human agents. Freeway GPU playback and return, 111 frames verified.",
+        "v120: tests/test_studio_cast.py 145 passed plus all four GPU cases passed separately. 149/149. Idle clearance checked on 33 poses per human."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -338,7 +339,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/frame111.png, set-111-fitted-104-edge.png, set-111-fitted-13-edge.png and set-111-fitted-9-edge.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arrivals112.mp4, handoffs112.png and previews/arrival-matrix-11/results.csv plus recheck.txt",
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-13-edge and longshot-closeup/medbay113.mp4, set-113-104-edge.png and set-113-0-edge.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/hand-clearance119.png, null-walk119.png, walk119b-oracle-review.png, null-freeway119.mp4"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/hand-clearance119.png, null-walk119.png, walk119b-oracle-review.png, null-freeway119.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/idle120b-oracle-review.png and idle120b-oracle.png"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -365,7 +367,8 @@
         "Tight edge crops remain visible. Smooth the transition out of black. Full cast and campaign acceptance open.",
         "Global artistic acceptance still open. Inspect remaining map framing, prop silhouettes, campaign formations and portrait fidelity. Prior Research Lab failure not reproduced.",
         "Review other trajectories, body materials, equipment and campaign builds.",
-        "Inspect tactical movement and apparel in additional stances. Refresh map checks and validate cast art."
+        "Inspect tactical movement and apparel in additional stances. Refresh map checks and validate cast art.",
+        "Inspect other stances and refresh map coverage with the latest studio models and retargeting. Art remains open."
       ]
     },
     {
@@ -751,7 +754,8 @@
         "experiments/2d_to_3d/rook_studio.py",
         "godot/combat_missions_ui/scripts/studio_tactical_review.gd",
         "godot/combat_missions_ui/tests/studio_fringe.gd",
-        "experiments/2d_to_3d/studio_cloth_detail.py"
+        "experiments/2d_to_3d/studio_cloth_detail.py",
+        "godot/combat_missions_ui/scripts/studio_tactical_actor.gd"
       ],
       "tests": [
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 28 passed, 0 failed or skipped. Colour and clay films, 168 frames at 1920x1080. Frames 0,31,74,89,118,167 and colour/clay comparison at 2.4s.",
@@ -769,7 +773,8 @@
         "v92. 97 studio tests during iteration. After final Oracle flap, 22 passed 169 deselected on sleeve, dialogue_motion, oracle_back_flap, holo_square, tactical_studio_rigs, native_studio_cast, cover_fold or oracle_shot. Staged mission 1 passed 18 deselected. No final failures or skips.",
         "v99: 148 passed, none failed or skipped on final GPU run of test_studio_cast and test_longshot_studio after correcting 4 failures due to shader uniform. Includes 33 walk poses for each human. 840 frames verified at 1080p.",
         "v101-102: 41 targeted passes after groom, 27 targeted passes after stage light. No failures or skips in selection. Colour and clay 168 frames each, reel 840 frames at 1080p.",
-        "v106 oracle or tactical_studio_rigs or cover_fold or null 60 passed 83 deselected. Snap test rerun after simplification passed."
+        "v106 oracle or tactical_studio_rigs or cover_fold or null 60 passed 83 deselected. Snap test rerun after simplification passed.",
+        "v120: tests/test_studio_cast.py 145 passed plus all four GPU cases passed separately. 149/149. Idle clearance checked on 33 poses per human."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend",
@@ -791,7 +796,8 @@
         "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend and Null.blend. E:/CyberCity2085-3d-runtime/previews/longshot-closeup/seam96.png, reach96-oracle.png, cycle92-oracle.png, cycle92-null.png, oracle-dialogue-v39.mp4, null-dialogue-v46.mp4 and clay counterparts, cast-five-v92.mp4, cuts92.png and arcade-five-v92.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{rook-hair51.png,oracle-hair42.png,rook-dialogue-v51.mp4,oracle-dialogue-v42.mp4,cast-five-v99.mp4,arcade-five-v99.png,cuts99.png}",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{oracle-hair44.png,oracle-dialogue-v44.mp4,oracle-dialogue-v44-clay.mp4,set-101-oracle.png,cast-five-v102.mp4,arcade-five-v102.png,cuts102.png}",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oil-comparison106.png, oracle-final106-CoverStudy.png, oracle-dialogue-v45.mp4, oracle-dialogue-v45-clay.mp4, arcade-five-v106.png and cast-five-v106.mp4"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oil-comparison106.png, oracle-final106-CoverStudy.png, oracle-dialogue-v45.mp4, oracle-dialogue-v45-clay.mp4, arcade-five-v106.png and cast-five-v106.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/idle120b-oracle-review.png and idle120b-oracle.png"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -809,7 +815,8 @@
         "Check sleeve joins under stronger reach and impact angles. Review rear oilskin detail, current campaign builds and alternative teams. 0 of 5 final artistic approvals.",
         "Front hair bundles and colour on Oracle still need refinement. Revisit fabric wear on Null and Wraith surfaces. Current models need renewed mission and package checks.",
         "Front hairline and curl tips still graphic. Verify remaining map compositions, persistent runtime and packaged game with current assets.",
-        "Inspect chest creases in other light, collar silhouettes and Wraith mask. Refresh map matrix after cast changes."
+        "Inspect chest creases in other light, collar silhouettes and Wraith mask. Refresh map matrix after cast changes.",
+        "Inspect other stances and refresh map coverage with the latest studio models and retargeting. Art remains open."
       ]
     },
     {

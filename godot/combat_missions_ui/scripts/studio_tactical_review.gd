@@ -466,8 +466,10 @@ func capture_cycle(stage: SubViewport, camera: Camera3D, actor: Node3D,
 			sheet.blit_rect(frame,Rect2i(0,0,480,480),Vector2i(i,row)*480)
 	return sheet.save_png(shot)
 
-func check_idle(player: AnimationPlayer, driver: Node, identity: String) -> bool:
+func check_idle(player: AnimationPlayer, driver: Node, identity: String, hem: RefCounted) -> bool:
 	var rig: Skeleton3D = driver.target
+	hem.minimum = INF
+	hem.worst = -1
 	var hips := rig.find_bone("Pelvis")
 	var rest := rig.get_bone_global_rest(hips).origin
 	var first := Vector3.ZERO
@@ -478,6 +480,7 @@ func check_idle(player: AnimationPlayer, driver: Node, identity: String) -> bool
 	for i in 33:
 		player.seek(player.current_animation_length*i/32.,true)
 		driver.sync_pose(.4)
+		hem.sample(rig,i)
 		var shift := rig.get_bone_global_pose(hips).origin-rest
 		if i == 0:
 			first = shift
@@ -493,6 +496,9 @@ func check_idle(player: AnimationPlayer, driver: Node, identity: String) -> bool
 				return false
 		if i == 32 and shift.distance_to(first) > .0001:
 			return false
+	print("IDLE_HEM ",identity," 33 gap ",hem.minimum," phase ",hem.worst)
+	if not is_finite(hem.minimum) or hem.minimum < .004:
+		return false
 	var previous := rig.get_bone_global_pose(hips).origin
 	player.play("CoverStudy")
 	player.pause()
@@ -676,4 +682,4 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 		print("ARRIVAL_RESTORED")
 	print("STANCE_CHECKED 33")
 	print("CHECKED_CLIPS ",count)
-	return check_idle(player,driver,identity)
+	return check_idle(player,driver,identity,hem)

@@ -877,3 +877,9 @@ At quarter stride the hands of Null and Oracle became occluded by the hem. The p
 The review scene projects relaxed gloves and skinned lower jacket vertices onto the horizontal plane. The minimum separating distances in model coordinates over 33 poses are 12.7 mm for Longshot, 8.4 mm for Rook, 7.1 mm for Oracle and 8.9 mm for Null. Negative projection alone would not prove triangle intersection. The test covers the main jacket panels and relaxed walk only, excluding pocket trim and other stances. Reviewed front and quarter views as well as two 32 frame garment sheets before and after.
 
 Run python -m pytest -q tests/test_studio_cast.py -k 'tactical_studio_rigs or relaxed_fingers or arrival_hand or sleeve_roots' and tests/test_studio_native_cast.py -k 'footfall or border'. 13 and 9 passes, zero failures or skips, 195 deselected. Null on Elevated Freeway returned to the board. The 1080p clip decoded to 111 frames, freeing 254576876 bytes of intermediate PNG files. Gamepad setup warning during GPU capture. No full map rerun.
+
+### Raised glove during Oracle's idle breath v120
+
+Extend the hem check to 33 idle poses on each human. The raised hand projected about one millimetre inside the lower coat envelope before adjustment. Move the elbow forward as Oracle breathes, fading that correction on impact. The minimum model-space separating distances across the idle samples were 42.6 mm for Longshot, 47.7 mm for Rook, 7.6 mm for Oracle and 8.0 mm for Null. Reviewed four angles of Oracle over eight phases. This measurement excludes trim and pockets.
+
+python -m pytest -q tests/test_studio_cast.py passed 145 with four GPU skips. With CYBERCITY_TEST_STUDIO_GPU=1, the selection 'oracle_sleeve_covers_deltoid or wraith_walking_armour_exposure or studio_fall_contacts' passed all four remaining tests. No failures or unexecuted tests in this file. No full map or release rerun. Unrelated gamepad warning during capture.
