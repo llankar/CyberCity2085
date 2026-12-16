@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Seize groupes publies et verifies jusqu'a 869f45629. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-MATERIALS IN_PROGRESS. Guetres de Rook ajustees. 32 vues et 100 tests passes, 24 hors selection. Reflets blancs a revoir sur Wraith-7.
+
 - CINE-MATERIALS IN_PROGRESS. Passage du tissu a travers les bottes corrige. 4 exports Blender, 128 vues de marche et 85 tests passes.
 
 - CINE-MATERIALS IN_PROGRESS. Toile ciree des genoux et caoutchouc des bottes corriges sur 72 pieces. 15 tests passes, 63 hors selection. 128 vues de marche. Verifier une tache sombre sur la botte.

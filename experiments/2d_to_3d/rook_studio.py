@@ -25,7 +25,33 @@ copper = [material("Copper", (.42*f,.081*f,.006*f)) for f in (.29,.54,.88,1.23,1
 # Open jacket with a ribbed tank top following the actor's chest.
 shell("Undersuit",lambda x,y,z: y < 4.17+.41*smooth(.0,1.0,abs(x)) or z<.1 and y<5.4,cloth,.004)
 shell("Trousers",lambda x,y,z: y<.7,cloth,.009)
+
+
+def riding_guard(sign):
+    """Folded leather spat secured to the two upper boot straps."""
+    shin = "ShinL" if sign > 0 else "ShinR"
+    def panel(u, v, lift=0):
+        y = -6.79 + 1.18*v + .13*u*u*(1-2*v) - .07*u
+        x = sign*(2.15-.19*(y+6.8)+u*(.365+.125*v))
+        z = .69+.117*v-.092*abs(u)**2.7+.058*(1-abs(u)) + lift
+        return x, y, z
+
+    span = np.linspace(-1,1,25)
+    rows = [[panel(u,v) for u in span] for v in np.linspace(0,1,21)]
+    if sign < 0:
+        rows.reverse()
+    guard = grid("Boot guard",rows,lapel,shin)
+    apply(guard,"SOLIDIFY",thickness=.009,offset=-1)
+    for u in [-.91,.91]:
+        tube("Boot binding",[panel(u,v,.01) for v in np.linspace(.035,.965,22)],.019,ink,shin)
+    for v in [.76,.85]:
+        tube("Spat braid",[panel(u,v,.018) for u in span[15:23]],.018,amber,shin)
+    for u in [-.71,.71]:
+        sphere("Stud spat",panel(u,.16,.012),(.045,.044,.024),steel,shin)
+
+
 for side in [-1,1]:
+    riding_guard(side)
     jacket_cut, saddle = jacket(side, green, lapel, ink, amber)
     def folded(t, h, lift=0):
         a = .65 + (math.pi-.65)*t

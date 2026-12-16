@@ -537,11 +537,22 @@ def test_rook_wraps_have_two_dimensional_uv_and_skinned_trim():
     doc = json.loads(raw[20:20 + length])
     nodes = {node["name"]: node for node in doc["nodes"] if "mesh" in node}
     for trim, count in (("Storm collar binding", 2), ("Collar seam", 2),
+                        ("Boot guard", 2), ("Boot binding", 4), ("Spat braid", 4),
                         ("Stud", 1), ("Collar stitch", 1), ("Lapel stitch", 6),
                         ("Storm gusset", 2), ("Storm back", 2), ("Facing cap", 2)):
         pieces = [node for name, node in nodes.items() if name.startswith(trim)]
         assert len(pieces) == count, trim
         assert all(node["skin"] == nodes["RookBody"]["skin"] for node in pieces)
+    assert not {"BuckleR", "BuckleL"} & nodes.keys()
+    sides = set()
+    for guard in (n for name, n in nodes.items() if name.startswith("Boot guard")):
+        attrs = doc["meshes"][guard["mesh"]]["primitives"][0]["attributes"]
+        assert {"COLOR_0", "TEXCOORD_0", "WEIGHTS_0", "JOINTS_0"} <= attrs.keys()
+        box = doc["accessors"][attrs["POSITION"]]
+        assert .12 < box["min"][1] < .16 and .24 < box["max"][1] < .28
+        assert box["max"][0] < -.13 or box["min"][0] > .13
+        sides.add(box["min"][0] > 0)
+    assert sides == {False, True}
     # Keep the inside edge of the saddle outside the throat opening.
     for node in nodes.values():
         if node["name"].split(".")[0] == "Storm collar":

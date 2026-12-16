@@ -566,3 +566,7 @@ Run the tactical review with --cycle --legs --tailoring=rook --clip=Walk --captu
 ### Cuff fit on four humans
 
 The trouser shell previously covered the entire foot. A dark triangle appeared on the instep at the first Walk sample. Cutting the cloth inside the shaft resolved it in matched GPU captures on all four humans. The undersuit now stops inside the waistband. The GLB checks measure the lowest vertex separately on each leg and the undersuit waist. Compare boot-rook-lining.png, boot-null-lining.png, boot-oracle-lining.png and boot-longshot-hem.png in longshot-closeup. Walk was sampled at eight phases from four angles. The controller warning persisted. Other actions remain unreviewed.
+
+### Rook riding guards
+
+Matched the lapel leather and sleeve braid on two shin-bound guards. Removed the original buckle after spotting overlap with the outer stud. Blender BVH verified that each guard touches two straps, both bindings and both orange braids at rest. Compare boot-rook-spat.png and 32 phases and angles in legs-rook-spat.png. The frontal group frame cast-v54-Walk.png shows white clipping on the robot thigh and feet. The SDL controller calibration warning persists. No campaign or artistic sign-off.

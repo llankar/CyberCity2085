@@ -522,7 +522,8 @@ def boots():
         for y, x, w in [(-7.0,2.19,.53),(-6.63,2.12,.54),(-5.94,1.99,.64)]:
             loft("Boot strap",[(y+h,x,0,w+r,w+.095+r) for h,r in
                                [(-.09,-.055),(-.07,0),(.07,0),(.09,-.055)]], rubber)
-        sphere("Buckle"+side,(sign*2.35,-6.62,.59),(.16,.085,.044),steel,"Shin"+side)
+        if actor != "Rook":  # His spat studs replace the exposed buckle.
+            sphere("Buckle"+side,(sign*2.35,-6.62,.59),(.16,.085,.044),steel,"Shin"+side)
 
 
 def glove_pose(obj):
