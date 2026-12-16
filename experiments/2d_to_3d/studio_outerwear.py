@@ -579,6 +579,14 @@ def outfit(fabric, height, width, lining, *, quilted=False):
                       for v in np.linspace(0,1,21)],steel,.009,plate,reverse=True)
                 for u in (.04,.96):
                     tube("Panel edge",[crest(u,v,.052) for v in np.linspace(.06,.94,16)],.016,edge,plate)
+                # Inlaid border around the four gold bars, on the same
+                # rigid mount as the shield so it cannot drift in a stride.
+                for u in (.10,.90):
+                    tube("Chevron fillet",[crest(u,v,.050) for v in np.linspace(.09,.87,22)],
+                         .008,yellow,plate)
+                for v in (.095,.865):
+                    tube("Chevron fillet",[crest(u,v+.071*(1-abs(2*u-1)),.050)
+                          for u in np.linspace(.10,.90,25)],.008,yellow,plate)
                 for i in range(4):
                     tube("Chevron",[crest(u,.28+i*.16-.32*abs(u-.5),.066)
                                     for u in np.linspace(.15,.85,19)],.018,yellow,plate)

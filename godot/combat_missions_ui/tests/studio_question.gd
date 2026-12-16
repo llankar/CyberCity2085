@@ -31,6 +31,15 @@ func check_shot(actor: String) -> bool:
 	root.add_child(stage)
 	stage.set_process(false)
 	var face: MeshInstance3D = stage.face
+	if actor == "null":
+		var lining := stage.find_children("Raised collar*", "MeshInstance3D", true, false) as Array
+		if lining.size() != 2:
+			return false
+		for panel: MeshInstance3D in lining:
+			var material := panel.material_override as ShaderMaterial
+			if not material or not material.get_shader_parameter("quilt_lining") or (
+					material.get_shader_parameter("surface_data") != preload("res://scripts/studio_materials.gd").texture_for("twill")):
+				return false
 	var poses := {}
 	for frame in range(168):
 		stage.pose(frame/24.0)
@@ -43,20 +52,19 @@ func check_shot(actor: String) -> bool:
 			if not is_finite(weight) or weight < 0 or weight > 1:
 				return false
 			pose[control] = weight
-		if actor != "null":
-			if stage.enamel.size() != 6:
-				return false
-			pose.exposure = stage.enamel[0].albedo_color.r
-			var rig: Skeleton3D = stage.skeleton
-			pose.eye = rig.get_bone_pose_rotation(rig.find_bone("EyeL"))
-			var targets := []
-			for label in ["EyeL","EyeR"]:
-				var i := rig.find_bone(label)
-				var eye := rig.get_bone_global_pose(i)
-				var gaze := (eye.basis*rig.get_bone_global_rest(i).basis.inverse()).z.normalized()
-				targets.append(eye.origin+gaze*1.48)
-			if targets[0].distance_to(targets[1]) > .008:
-				return false
+		if stage.enamel.size() != 6:
+			return false
+		pose.exposure = stage.enamel[0].albedo_color.r
+		var rig: Skeleton3D = stage.skeleton
+		pose.eye = rig.get_bone_pose_rotation(rig.find_bone("EyeL"))
+		var targets := []
+		for label in ["EyeL","EyeR"]:
+			var i := rig.find_bone(label)
+			var eye := rig.get_bone_global_pose(i)
+			var gaze := (eye.basis*rig.get_bone_global_rest(i).basis.inverse()).z.normalized()
+			targets.append(eye.origin+gaze*1.48)
+		if targets[0].distance_to(targets[1]) > .008:
+			return false
 		if actor in ["rook","oracle","null"]:
 			for side in ["L","R"]:
 				if not stage.shoulders.has(side):
@@ -103,7 +111,8 @@ func check_shot(actor: String) -> bool:
 				and poses[150].Focus > .75)
 	return (poses[46].Round > .8 and poses[46].Speak < .35
 			and poses[52].Speak > .75 and poses[52].Round < .1
-			and poses[79].Focus > .5 and poses[79].Speak == 0
+			and poses[52].exposure > .9 and poses[46].exposure < .45
+			and poses[79].Focus > .5 and poses[79].Speak == 0 and poses[79].exposure < .25
 			and poses[81].Blink > .9 and poses[88].Blink < .3
 			and poses[111].Spread > .7 and poses[111].Question > .6
 			and poses[111].Round == 0 and poses[150].Question == 0)

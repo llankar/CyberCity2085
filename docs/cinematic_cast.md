@@ -1241,3 +1241,7 @@ See docs/longshot_closeup.md for the two exports and seven measured sections. Fi
 ### Longshot lip roll and harness v208
 
 See docs/longshot_closeup.md. Fixed a visible lower lip pinch and discontinuity at frame 104. Targeted tests on studio cast, Longshot and native cast with GPU enabled gave 55 passes, 0 failed or skipped, 276 deselected. Lobby recheck passed. Timed silent line only. 0/9 tasks, 0/5 characters and 0/122 intros approved. Previous matrix predates this model. Full animation count unknown. SDL controller and packaged campaign not verified.
+
+### Null lining and gaze v209
+
+See docs/reports/cinematic_cast_209.md. Tested Longshot and Null, dialogue motion and garage with GPU enabled. 88 passed, 0 failed or skipped, 244 deselected. Garage rechecked after final sheen in arrival-null-209c/results.csv. Earlier 122-map matrix predates these materials. 0/9 tasks, 0/5 characters and 0/122 intros signed off. Animation coverage unknown. SDL and packaged campaign not verified.

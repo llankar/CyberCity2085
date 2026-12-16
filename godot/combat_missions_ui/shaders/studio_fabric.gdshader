@@ -17,6 +17,7 @@ uniform vec3 scalp_albedo = vec3(.45,.239,.149);
 uniform vec3 scalp_bounce = vec3(.072,.03824,.02384);
 uniform bool vest_hide;
 uniform bool graphite_hide;
+uniform bool quilt_lining;
 uniform bool bottle_hide;
 uniform bool bracer;
 uniform bool sleeve_hide;
@@ -197,6 +198,18 @@ void fragment() {
 			yarn.b += stitch*1.35+.55*binding;
 		}
 		NORMAL = studio_bump(VERTEX,NORMAL,yarn.b,.00016);
+	} else if (quilt_lining) {
+		// Dark woven backing inside Null's quilted collar. Preserve the
+		// stronger cyan reflection on the leather return and metal trim.
+		vec2 bias = mat2(vec2(.8,.6),vec2(-.6,.8))*UV;
+		vec4 yarn = texture(surface_data,bias*7.);
+		float contact = clamp(COLOR.r,.25,1.);
+		ALBEDO = dye.rgb*vec3(.91,.83,.76)*(.39+.97*yarn.r)*contact;
+		AO = contact;
+		ROUGHNESS = clamp(.48+.22*yarn.g+.27*(yarn.b-.5),.44,.81);
+		SPECULAR = .22;
+		RIM = .046;
+		NORMAL = studio_bump(VERTEX,NORMAL,yarn.b,.00024);
 	} else if (jersey) {
 		// Fine jersey on the torso. Leave the folded neck tape in a heavier rib.
 		vec4 yarn = texture(surface_data,UV*9.4);

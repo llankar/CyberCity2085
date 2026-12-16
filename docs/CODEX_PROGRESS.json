@@ -75,7 +75,8 @@
         "godot/combat_missions_ui/tests/studio_oracle_jaw.gd",
         "docs/reports/cinematic_cast_205.md",
         "godot/combat_missions_ui/tests/studio_jersey.gd",
-        "godot/combat_missions_ui/tests/studio_gaze.gd"
+        "godot/combat_missions_ui/tests/studio_gaze.gd",
+        "docs/reports/cinematic_cast_209.md"
       ],
       "tests": [
         "Four 1024 square packed RGBA maps verified. Native Godot shots recorded.",
@@ -174,7 +175,8 @@
         "v205. 26 passed 294 deselected. Native lab return passed on recheck. 840 dialogue frames verified.",
         "v206. 52 passes, 269 deselected. Native lobby passed. Independent Longshot checks 7 passed and 2 failed on deltoid taper.",
         "v207. Both shoulder failures resolved. 50 targeted tests passed, 280 deselected, native lobby PASS.",
-        "v208. 55 passed, 276 deselected. Native lobby PASS. Reopened Blender, checked 168 poses, reviewed lip samples and clay."
+        "v208. 55 passed, 276 deselected. Native lobby PASS. Reopened Blender, checked 168 poses, reviewed lip samples and clay.",
+        "v209. 88 passed, 244 deselected. Native garage PASS after final sheen in arrival-null-209c/results.csv. Both 840-frame reels verified, dialogue hashes match."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -278,7 +280,8 @@
         "docs/reports/cinematic_cast_205.md, E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith205bhd-color.mp4, shoulder205b-compare.mp4, cast205.mp4, cast-dialogue205.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/jersey206.png, longshot206hd-color.mp4, longshot206hd-clay.mp4, cast206.mp4, cast-dialogue206.mp4",
         "E:/CyberCity2085-3d-runtime/longshot-studio/Longshot.blend, previews/longshot-closeup/arm207.png, cast207.mp4, cast-dialogue207.mp4 and dialogue207-frames.csv",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot208chd-color.mp4, longshot208chd-clay.mp4, longshot208-compare.mp4, mouth208c.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot208chd-color.mp4, longshot208chd-clay.mp4, longshot208-compare.mp4, mouth208c.png",
+        "docs/reports/cinematic_cast_209.md, E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast209.mp4 and cast-dialogue209.mp4"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -376,7 +379,8 @@
         "v205. Review shoulder silhouette, leg motion, Longshot garment and replay native matrix after material changes.",
         "v206. Correct the 4.896 mm lateral shoulder drop and verify both rest profiles.",
         "v207. Review the harness side panels, lip closure and upper hair silhouette. Refresh tactical validation across all maps.",
-        "v208. Recheck rounded vowel against future recording and revisit Null lining and articulation."
+        "v208. Recheck rounded vowel against future recording and revisit Null lining and articulation.",
+        "v209. Review Null fringe clearance and Oracle collar. Recheck all maps with updated assets."
       ]
     },
     {
@@ -1433,7 +1437,9 @@
         "godot/combat_missions_ui/shaders/studio_alloy.gdshader",
         "godot/combat_missions_ui/tests/studio_hoops.gd",
         "experiments/2d_to_3d/studio_cloth_detail.py",
-        "docs/reports/cinematic_cast_200.md"
+        "docs/reports/cinematic_cast_200.md",
+        "docs/reports/cinematic_cast_209.md",
+        "godot/combat_missions_ui/tests/studio_jersey.gd"
       ],
       "tests": [
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 28 passed, 0 failed or skipped. Colour and clay films, 168 frames at 1920x1080. Frames 0,31,74,89,118,167 and colour/clay comparison at 2.4s.",
@@ -1459,7 +1465,8 @@
         "41 selected tests passed with GPU, zero skips or failures, 214 deselected. Inspected Walk and CoverStudy release, four angles each.",
         "v186. 45 passed, 260 deselected. Root highlight count 12 to 0.",
         "v187. 10 passed, 295 deselected after correcting duplicate variable in the probe. 10 upper garment pieces verified.",
-        "v200. Decoded ten 1080p24 films of 168 frames and two 840-frame assemblies. Verified 840/840 full-frame hashes against the five colour sources."
+        "v200. Decoded ten 1080p24 films of 168 frames and two 840-frame assemblies. Verified 840/840 full-frame hashes against the five colour sources.",
+        "v209. 88 passed, 244 deselected. Native garage PASS after final sheen in arrival-null-209c/results.csv. Both 840-frame reels verified, dialogue hashes match."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Null.blend",
@@ -1489,7 +1496,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/pocket130.png, null-walk130.png, null-fold130.png, null-dialogue-v55.mp4 and clay.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null186hd-color.mp4, null186hd-clay.mp4, null186arcade.png, null186b-mini.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null187hd-color.mp4, null186hd-clay.mp4, null187arcade.png, freeway187.mp4, freeway187detail043.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast200.mp4, cast-dialogue200.mp4, dialogue200-frames.csv, cast-dialogue200.png, caption200.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast200.mp4, cast-dialogue200.mp4, dialogue200-frames.csv, cast-dialogue200.png, caption200.png",
+        "docs/reports/cinematic_cast_209.md, E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast209.mp4 and cast-dialogue209.mp4"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -1515,7 +1523,8 @@
         "Check side highlights in missions and rear harness of Longshot. No full post-change campaign review.",
         "v186. Check jacket grain, webbing and neck in the latest pose.",
         "v187. Check the grey platform in the freeway opener, silhouette of the hand and continuity of hair tips.",
-        "v200. See docs/reports/cinematic_cast_200.md for remaining actor-specific art checks."
+        "v200. See docs/reports/cinematic_cast_200.md for remaining actor-specific art checks.",
+        "v209. Review Null fringe clearance and Oracle collar. Recheck all maps with updated assets."
       ]
     },
     {

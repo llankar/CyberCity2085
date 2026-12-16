@@ -29,8 +29,9 @@ func pose(t: float) -> void:
 	var glance := .137*(smoothstep(2.91,3.02,t)-smoothstep(3.35,3.5,t))
 	var refocus := .048*(smoothstep(4.39,4.49,t)-smoothstep(4.72,5.25,t))
 	for eye in ["EyeL","EyeR"]:
+		var converge := -.021 if eye=="EyeL" else .021
 		turn(eye,Vector3(.071-.087*gaze+.05*lift-.024*listen+.028*ask,
-				.051-.15*gaze+.11*lift-glance+refocus,0))
+				.051-.15*gaze+.11*lift-glance+refocus+converge,0))
 	var focus := .63*listen+.51*smoothstep(5.11,5.97,t)
 	var question := .51*accent(t,.63,1.48,2.57)+.73*ask
 	expression(t,[.79,3.38,5.72],.065+.17*focus,.64*lift-.52*resolve)

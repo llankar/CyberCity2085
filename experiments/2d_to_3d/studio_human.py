@@ -561,7 +561,7 @@ for i, x in enumerate((.036,-.036,.102,-.102,.157,-.157)):
     tooth = grid("Incisors", [[(x+width*u,6.293+.046*t+.005*u**4+.24*x*x,
                       1.502-(1.85 if actor=="Null" else 1.26)*(x+width*u)**2-.006*u**4-.007*(1-t)**3)
                       for u in np.linspace(-1,1,11)] for t in np.linspace(0,1,6)],ivory,"Head")
-    if actor in ("Rook", "Oracle", "Longshot"):
+    if actor in ("Rook", "Oracle", "Longshot", "Null"):
         # Side light cannot reach the back of the dental arch. Bake
         # indirect light along the crown, with a warmer gum shadow.
         enamel = tooth.data.color_attributes.new(name="Depth",type="FLOAT_COLOR",domain="POINT")

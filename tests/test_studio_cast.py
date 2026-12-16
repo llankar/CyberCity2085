@@ -657,10 +657,7 @@ def test_oracle_harness_matches_portrait_sides_and_seal_sits_on_tab():
         assert 0 < max(z for _, _, z in outline)-max(z for _, _, z in tab) < .008
 
 
-@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
-def test_longshot_jersey_is_finer_than_neck_binding(tmp_path):
-    from PIL import Image, ImageChops, ImageStat
-
+def garment_frame(tmp_path, *options):
     engine = find_godot_executable()
     if not engine:
         pytest.skip("Godot is required")
@@ -668,12 +665,30 @@ def test_longshot_jersey_is_finer_than_neck_binding(tmp_path):
     result = subprocess.run(
         [engine, "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--audio-driver", "Dummy",
          "--quit-after", "80", "--resolution", "1920x1080", "--fixed-fps", "24",
-         "--script", "res://tests/studio_jersey.gd", "--", frame.as_posix()],
+         "--script", "res://tests/studio_jersey.gd", "--", frame.as_posix(), *options],
         capture_output=True, text=True, timeout=90,
     )
     log = result.stdout + result.stderr
     assert result.returncode == 0 and "SHADER ERROR" not in log and "SCRIPT ERROR" not in log, log
-    with Image.open(frame) as shot:
+    return frame
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_null_collar_lining_retains_folds_under_blue_light(tmp_path):
+    from PIL import Image, ImageStat
+
+    with Image.open(garment_frame(tmp_path, "--lining")) as shot:
+        # Inside the raised collar between the hoop and metal guard.
+        patch = ImageStat.Stat(shot.crop((1120, 462, 1190, 504)).convert("RGB"))
+        assert 60 < patch.mean[2] < 95
+        assert 7 < patch.stddev[2] < 23
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_longshot_jersey_is_finer_than_neck_binding(tmp_path):
+    from PIL import Image, ImageChops, ImageStat
+
+    with Image.open(garment_frame(tmp_path)) as shot:
         assert shot.size == (1920, 1080)
         gray = shot.convert("L")
 
@@ -1642,7 +1657,7 @@ def test_sleeve_roots_blend_into_the_correct_arm(agent):
         assert hip and hip <= {"Pelvis", "Spine"}, (label, hip)
     trim = {"rook": ("Jacket sleeve cap", "Jacket epaulette", "Jacket lining", "Jacket bracer"),
             "oracle": ("Rain flap", "Patch", "Sleeve reinforcement"),
-            "null": ("Shoulder shell", "Shoulder inset", "Shoulder crest",
+            "null": ("Shoulder shell", "Shoulder inset", "Shoulder crest", "Chevron fillet",
                      "Collar guard", "Sleeve reinforcement", "Shoulder return")}
     mounts = {}
     panels = (("Gloves binding", "Wrist band", "Wrist stitch") if agent == "longshot"
@@ -1659,7 +1674,7 @@ def test_sleeve_roots_blend_into_the_correct_arm(agent):
             bindings = {tuple((names[j], round(w, 4)) for j, w in zip(js, ws) if w > .01)
                         for js, ws in zip(joints, weights, strict=True)}
             influences = {joint for binding in bindings for joint, _ in binding}
-            if panel in ("Shoulder crest", "Collar guard"):
+            if panel in ("Shoulder crest", "Collar guard", "Chevron fillet"):
                 assert doc["accessors"][attrs["POSITION"]]["min"][0] > 0
             if panel == "Shoulder return":
                 # The seam turns in under the crown of the rigid plate.
@@ -1667,13 +1682,16 @@ def test_sleeve_roots_blend_into_the_correct_arm(agent):
                 points = list(vectors(attrs["POSITION"], 3))
                 crown = [abs(x) for x, _, z in points if abs(z-.02) < .01]
                 assert crown and max(crown) < .26
-            elif panel.startswith("Shoulder"):
+            elif panel.startswith("Shoulder") or panel == "Chevron fillet":
                 assert len(bindings) == 1
                 key = frozenset(influences)
                 assert mounts.setdefault(key, bindings) == bindings
             sides.append(influences)
         if panel == "Shoulder crest":
             assert sides == [{"Chest", "ArmL"}]
+            continue
+        if panel == "Chevron fillet":
+            assert sides == [{"Chest", "ArmL"}]*4
             continue
         if panel == "Collar guard":
             assert sides == [{"Chest"}]*3
