@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Trente-huit groupes publies et verifies jusqu'a 0de5c44fd. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v148. 122 cartes avec equipe complete et 30 formations partielles verifiees sur une carte chacune. 110 tests cibles passes.
+
 - CINE-MATERIALS / CINE-LONGSHOT-STUDIO IN_PROGRESS. v147. Col redresse et surpique. Marge laterale minimale de 7 mm sur les 168 poses du dialogue. Comparaisons Arcade, neutre et marche.
 
 - CINE-MATERIALS / CINE-LONGSHOT-STUDIO IN_PROGRESS. v146. Pointes de Longshot recourbees, fibres fines et reflets retravailles. 34 tests passes. Deux rendus HD verifies.

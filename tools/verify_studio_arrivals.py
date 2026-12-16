@@ -17,12 +17,25 @@ from game.gamestate import GameState
 from game.mission_templates import MissionTemplate
 
 
-def studio_deployment():
-    squad = [Character(name, role=role) for name, role in (
-        ("Rook", "samurai"), ("Longshot", "sniper"), ("Oracle", "psi"),
-        ("Null", "psi"), ("Wraith-7", "robot"),
-    )]
-    state = GameState(characters=squad, selected_agent_names=[c.name for c in squad])
+ROSTER = {
+    "Rook": "samurai", "Longshot": "sniper", "Oracle": "psi",
+    "Null": "psi", "Wraith-7": "robot",
+}
+DEFAULT_SQUAD = tuple(name.lower() for name in ROSTER)
+
+
+def valid_squad(squad):
+    return bool(squad) and len(set(squad)) == len(squad) and set(squad).issubset(DEFAULT_SQUAD)
+
+
+def studio_deployment(squad=DEFAULT_SQUAD):
+    if not valid_squad(squad):
+        raise ValueError("Expected distinct studio agents")
+    # Deployment follows roster order. Keep unselected agents in reserve.
+    roster = {name.lower(): Character(name, role=role) for name, role in ROSTER.items()}
+    active = [roster[key] for key in squad]
+    reserves = [actor for key, actor in roster.items() if key not in squad]
+    state = GameState(characters=active + reserves, selected_agent_names=[c.name for c in active])
     mission = MissionTemplate(
         id="studio_native", title="Neon Breach", objective_text="Extract the witness.",
         target_faction="Corp 37", district="Chrome Warrens", district_pressure={},
@@ -31,8 +44,8 @@ def studio_deployment():
     return state, mission
 
 
-def prepare(path, entry):
-    state, mission = studio_deployment()
+def prepare(path, entry, squad=DEFAULT_SQUAD):
+    state, mission = studio_deployment(squad)
     with patch("game.combat.godot_bridge.select_battle_map_entry", return_value=entry):
         return write_godot_combat_handoff(state, mission, handoff_path=path)
 
@@ -82,15 +95,20 @@ def motion_complete(actor):
     return True
 
 
-def tactical_complete(lines):
+def tactical_complete(lines, squad=DEFAULT_SQUAD):
     """Keep the per-actor evidence tied to the actual return to play."""
-    if any(lines.count(event) != 1 for event in ("BOARD_REVEALED", "MAP true 5", "NATIVE_CAST_PASS")):
+    board = f"MAP true {len(squad)}"
+    if [line for line in lines if line.startswith("MAP ")] != [board]:
         return False
-    start, end = lines.index("MAP true 5"), lines.index("NATIVE_CAST_PASS")
+    if sum(line.startswith("CAST ") for line in lines) != len(squad):
+        return False
+    if any(lines.count(event) != 1 for event in ("BOARD_REVEALED", "NATIVE_CAST_PASS")):
+        return False
+    start, end = lines.index(board), lines.index("NATIVE_CAST_PASS")
     if not lines.index("BOARD_REVEALED") < start < end:
         return False
     events = [line.split() for line in lines[start+1:end]]
-    for i, name in enumerate(("rook", "longshot", "oracle", "null", "wraith-7")):
+    for i, name in enumerate(squad):
         actor = [e for e in events if len(e) >= 2 and e[1] == f"p{i}"]
         picks = [e for e in actor if e[0] == "CAST"]
         if len(picks) != 1 or picks[0][2:3] != [name] or "pick=true" not in picks[0]:
@@ -104,7 +122,7 @@ def tactical_complete(lines):
     return True
 
 
-def assess(key, model, log, code):
+def assess(key, model, log, code, squad=DEFAULT_SQUAD):
     lines = log.splitlines()
     native = any(f"Combat renderer: native 3D | map: {key} | GLB: " in line
                  and line.rstrip().endswith("/" + model) for line in lines)
@@ -112,16 +130,17 @@ def assess(key, model, log, code):
     leads = [line.removeprefix("ARRIVAL_LEAD ") for line in lines
              if line.startswith("ARRIVAL_LEAD ")]
     lead = leads[0] if len(leads) == 1 else ""
-    returned = (clean and native and "CAST_PRESENT 5" in lines
+    returned = (clean and native and valid_squad(squad)
+                and [l for l in lines if l.startswith("CAST_PRESENT ")] == [f"CAST_PRESENT {len(squad)}"]
                 and lines.count("ARRIVAL_FLOOR_RAYS 404") == 1
-                and lead in {"rook", "longshot", "oracle", "null", "wraith-7"}
+                and lead in squad
                 and playback_complete(lines, key, lead))
-    tactical = returned and tactical_complete(lines)
+    tactical = returned and tactical_complete(lines, squad)
     return (key, model, "PASS" if native else "FAIL",
             "PASS" if returned else "FAIL", "NOT VERIFIED", lead, "PASS" if tactical else "FAIL")
 
 
-def run(engine, directory, entry):
+def run(engine, directory, entry, squad=DEFAULT_SQUAD):
     path = directory / (entry.key + ".json")
     model = Path(resolve_3d_map(entry.path) or "").name
     command = [engine, "--headless", "--audio-driver", "Dummy", "--fixed-fps", "24",
@@ -134,7 +153,7 @@ def run(engine, directory, entry):
     except subprocess.TimeoutExpired as exc:
         log, code = str(exc), 1
     path.with_suffix(".log").write_text(log, encoding="utf-8")
-    return assess(entry.key, model, log, code)
+    return assess(entry.key, model, log, code, squad)
 
 
 def main():
@@ -142,7 +161,10 @@ def main():
     parser.add_argument("directory", type=Path)
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--only", nargs="+")
+    parser.add_argument("--squad", nargs="+", choices=DEFAULT_SQUAD, default=DEFAULT_SQUAD)
     args = parser.parse_args()
+    if not valid_squad(args.squad):
+        parser.error("Duplicate agent in squad")
     engine = find_godot_executable()
     if not engine:
         parser.error("Godot is required")
@@ -153,14 +175,14 @@ def main():
     directory.mkdir(exist_ok=True, parents=True)
     # The resolver patch is process-global. Prepare sequentially before launching workers.
     for entry in entries:
-        prepare(directory / (entry.key + ".json"), entry)
+        prepare(directory / (entry.key + ".json"), entry, args.squad)
     failed = 0
     with (directory / "results.csv").open("w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(("map_key", "model", "native", "cast_playback_return", "art", "lead",
                          "cast_pick_move_return"))
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
-            rows = pool.map(lambda e: run(engine, directory, e), entries)
+            rows = pool.map(lambda e: run(engine, directory, e, args.squad), entries)
             for i, row in enumerate(rows, 1):
                 writer.writerow(row)
                 file.flush()

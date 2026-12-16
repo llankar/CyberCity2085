@@ -995,3 +995,7 @@ Longshot has a finer layer over the crest and shorter loose ends returning to th
 ### Longshot collar v147
 
 Reduced the upper half width from 131 to 113 mm and added mauve saddle stitches on both faces. The tighter trial gave 4.49 mm of lateral clearance at frame 67. The final rig measured 7.05 mm on that side and 17.86 mm on the other. The headless check samples posed skin vertices against the side panels in chest space over 168 frames. It does not test all triangle intersections or the open front. Inspected 32 walk views, bridge 15, Arcade and six colour and clay dialogue samples. The matching silent HD renders contain 168 frames each. The old bridge patch included the new binding, so the amended test keeps the original contrast limits on the inner leather and checks the thread separately. Controller warning persists. No art signoff.
+
+### Native formations v148
+
+Rechecked the v147 collar build against all 122 handoffs (92 environments). The five agents returned from 610 moves, 610 cover changes, 3660 stops and 1220 hits with 488 garment recoveries. All 30 proper nonempty subsets also passed on one map each with 75 further picks and 60 garment recoveries. Selected agents were placed first in reverse roster order with the rest in reserve. Reproduce a duo using `python -m tools.verify_studio_arrivals OUTPUT --squad null oracle --only city-interior-cybercity-inner-08-police-records`. Native logs and CSV under arrival-matrix-23 and arrival-formations-01. No artistic signoff inferred from headless checks.

@@ -10,7 +10,7 @@ from game.battle_maps import build_battle_map_catalog
 from game.combat.godot_bridge import (
     GODOT_COMBAT_PROJECT_DIR, find_godot_executable, resolve_3d_map,
 )
-from tools.verify_studio_arrivals import assess, prepare
+from tools.verify_studio_arrivals import assess, prepare, run, studio_deployment
 
 
 def studio_handoff(path: Path, filename: str) -> Path:
@@ -18,6 +18,34 @@ def studio_handoff(path: Path, filename: str) -> Path:
     if not resolve_3d_map(entry.path):
         pytest.skip(f"3D catalogue unavailable for {filename}")
     return prepare(path, entry)
+
+
+@pytest.mark.parametrize("squad", [(), ("rook", "rook"), ("unknown",)])
+def test_invalid_studio_formation(squad):
+    with pytest.raises(ValueError):
+        studio_deployment(squad)
+
+
+@pytest.mark.parametrize("squad", [
+    ("wraith-7",),
+    ("null", "oracle"),
+    ("wraith-7", "longshot", "rook"),
+    ("oracle", "rook", "null", "longshot"),
+])
+def test_partial_studio_formation(tmp_path, squad):
+    engine = find_godot_executable()
+    entry = next(m for m in build_battle_map_catalog() if m.filename == "cybercity_inner_08_police_records.png")
+    if not engine or not resolve_3d_map(entry.path):
+        pytest.skip("Godot and native catalogue required")
+    path = prepare(tmp_path / (entry.key + ".json"), entry, squad)
+    units = json.loads(path.read_text(encoding="utf-8-sig"))["squad"]
+    assert tuple(unit["name"].lower() for unit in units) == squad
+    result = run(engine, tmp_path, entry, squad)
+    log = path.with_suffix(".log").read_text(encoding="utf-8")
+    assert result[6] == "PASS" and result[5] in squad, log
+    assert assess(entry.key, result[1], log, 0)[6] == "FAIL"
+    if len(squad) > 1:
+        assert assess(entry.key, result[1], log, 0, squad[::-1])[6] == "FAIL"
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
@@ -387,6 +415,9 @@ def test_arrival_evidence(change, code, native, played):
     ("MOVE_RETURN p4", "MOVE_RETURN p4\nMOVE_RETURN p4"),
     ("CAST p0 rook pick=true", "CAST p0 rook pick=false"),
     ("CAST p1 longshot", "CAST p1 oracle"),
+    ("MAP true 5", "MAP true 4\nMAP true 5"),
+    ("CAST_PRESENT 5", "CAST_PRESENT 5\nCAST_PRESENT 4"),
+    ("CAST p1 longshot", "CAST p5 null pick=true\nCAST p1 longshot"),
     ("NATIVE_CAST_PASS", ""),
     ("MAP true 5", ""),
     ("ARRIVAL_STARTED records rook", "ARRIVAL_STARTED records null"),
