@@ -382,6 +382,21 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 		push_error("Expected 20 lower garment parts, found " + str(checked))
 		return false
 	print("LOWER_GARMENTS ",identity," ",checked)
+	var front: String = {"oracle":"Shin plate","rook":"Boot guard","longshot":"Boot tongue","null":"Boot gaiter"}[identity]
+	for label: String in [front, "Thigh inset"]:
+		var finish := "hide"
+		if identity == "oracle":
+			finish = "canvas" if label == "Thigh inset" else "alloy"
+		var panels := rig.get_parent().find_children(label+"*", "MeshInstance3D", true, false)
+		if panels.size() != 2:
+			return false
+		for panel: MeshInstance3D in panels:
+			var shader := panel.material_override as ShaderMaterial
+			if not shader or shader.get_shader_parameter("surface_data") != surfaces.texture_for(finish):
+				return false
+			var flag: String = {"canvas":"waxed","alloy":"plate","hide":"leather"}[finish]
+			if not shader.get_shader_parameter(flag):
+				return false
 	for label in ["BootL","BootR","Gloves","Jacket","Trousers","Field pocket","Pocket flap","Pocket tab"]:
 		var part := rig.get_parent().find_child(label,true,false) as MeshInstance3D
 		if not part or not part.material_override.get_shader_parameter("surface_data"):

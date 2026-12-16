@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 import bpy
-from studio_cloth_detail import reinforce, shade_clothing, trouser_grain
+from studio_cloth_detail import boot_front, leg_finish, reinforce, shade_clothing, trouser_grain
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -47,6 +47,7 @@ leather = material("Graphite", (0.034, 0.041, 0.056), 0.45)
 plum = material("Oxblood", (0.106, 0.036, 0.046), 0.52)
 trim = material("Antique copper", (0.42, 0.17, 0.076), 0.38, 0.69)
 steel = material("Brushed titanium", (0.12, 0.15, 0.18), 0.38, 0.72)
+drill, facing, braid = leg_finish(actor, material)
 teal = material("Enamel", (0.08, 0.58, 0.61), 0.33)
 hair = [material("Auburn", (0.147 * f, 0.029 * f, 0.010 * f), 0.50)
         for f in (0.38, 0.71, 0.94, 1.32, 1.88)]
@@ -451,7 +452,8 @@ def shell(name, condition, mat, thickness):
     selected = [f for f in faces if all(covered(*verts[i]) for i in f)]
     ids = sorted({i for face in selected for i in face})
     mapping = {old:new for new,old in enumerate(ids)}
-    obj = mesh(name, [verts[i] for i in ids], [[mapping[i] for i in f] for f in selected], mat)
+    obj = mesh(name, [verts[i] for i in ids], [[mapping[i] for i in f] for f in selected],
+               drill if name == "Trousers" else mat)
     if name in ("Jacket", "Trousers"):
         # Model compression folds on the garment before adding the lining.
         apply(obj, "SUBSURF", levels=1)
@@ -478,7 +480,7 @@ def shell(name, condition, mat, thickness):
         apply(obj, "SUBSURF", levels=1)
     if name == "Trousers":
         trouser_grain(obj)
-        reinforce(obj,grid,tube,apply,material,position,actor)
+        reinforce(obj,grid,tube,apply,material,position,actor,facing,braid)
     return obj
 
 
@@ -555,8 +557,8 @@ def boots():
         for y, x, w in [(-7.0,2.19,.53),(-6.63,2.12,.54),(-5.94,1.99,.64)]:
             loft("Boot strap",[(y+h,x,0,w+r,w+.095+r) for h,r in
                                [(-.09,-.055),(-.07,0),(.07,0),(.09,-.055)]], rubber)
-        if actor != "Rook":  # His spat studs replace the exposed buckle.
-            sphere("Buckle"+side,(sign*2.35,-6.62,.59),(.16,.085,.044),steel,"Shin"+side)
+        if actor != "Rook":
+            boot_front(actor,sign,side,grid,tube,apply,facing,braid,leather)
 
 
 def glove_pose(obj):

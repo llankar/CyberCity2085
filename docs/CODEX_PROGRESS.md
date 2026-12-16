@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Dix-neuf groupes publies et verifies jusqu'a ef1499543. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-MATERIALS IN_PROGRESS. Tenues v56. Empiecements de cuisse, teintes et bottes individualises. 4 exports Blender et GLB verifies, 128 vues de marche controlees, 125 tests passes et 19 hors selection. Embouts et genoux encore trop semblables.
+
 - CINE-WRAITH-7-STUDIO IN_PROGRESS. Wraith-7 v15. Poignet et coude articules. Ecart au recepteur 0,75 a 0,76 mm sur 31 images. Controle sur Apartment Block et montage v55. 121 tests passes, 19 hors selection.
 
 - CINE-WRAITH-7-STUDIO IN_PROGRESS. Finition Wraith-7 v14. Reflets et usure sur chanfreins, camera recadree. Marges de 22,18 mm au col et 67,06 mm au decor. 120 tests passes, 19 hors selection. Montage v54 de 840 images.

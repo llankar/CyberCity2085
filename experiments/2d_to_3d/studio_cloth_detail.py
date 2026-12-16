@@ -65,7 +65,50 @@ def thigh_pocket(tree, grid, tube, apply, material, position, actor):
         tube("Pocket tack",[flap(u,v,.043) for u in np.linspace(-.14,.14,9)],.012,thread,None)
 
 
-def reinforce(obj, grid, tube, apply, material, position, actor):
+def leg_finish(actor, material):
+    # Continue the palette of the Arcade jacket below the portrait crop.
+    drill, facing, trim = {
+        "Longshot": ((.046,.043,.063),(.079,.029,.064),(.26,.11,.08)),
+        "Rook": ((.022,.038,.041),(.014,.069,.049),(.25,.148,.055)),
+        "Oracle": ((.076,.071,.047),(.038,.042,.024),(.46,.238,.035)),
+        "Null": ((.014,.018,.031),(.047,.063,.091),(.57,.306,.036)),
+    }[actor]
+    return (material("Trouser drill", drill), material("Leg facing", facing),
+            material("Contrast braid", trim))
+
+
+def boot_front(actor, sign, side, grid, tube, apply, facing, trim, leather):
+    # Keep the entire front above the ankle flex zone. Rook has riding spats.
+    shin = "Shin"+side
+    width, rise, rake = {"Oracle": (.49,1.63,.18), "Null": (.33,1.37,-.10),
+                         "Longshot": (.39,1.08,.055)}[actor]
+
+    def panel(u, v, lift=0):
+        y = -6.94+rise*v+.124*u*u*(1-2*v)+rake*u*v
+        x = sign*(2.18-.175*(y+6.94)+u*width*(.79+.21*v))
+        z = .675+.132*min(1,(y+6.94))-.081*u**4+.059*(1-u*u)+lift
+        return x,y,z
+
+    span = np.linspace(-1,1,21)
+    rows = [[panel(sign*u,v) for u in span] for v in np.linspace(0,1,24)]
+    label = {"Oracle":"Shin plate","Null":"Boot gaiter","Longshot":"Boot tongue"}[actor]
+    shell = grid(label+side,rows,leather if actor=="Longshot" else facing,shin)
+    apply(shell,"SOLIDIFY",thickness=.009,offset=-1)
+    for u in (-.87,.87):
+        tube("Boot piping",[panel(u,v,.013) for v in np.linspace(.035,.96,22)],.021,leather,shin)
+    if actor == "Longshot":
+        for i in range(5):
+            for direction in (-1,1):
+                tube("Lacing",[panel(.75*u*direction,.15+.165*i+.08*u,.039+.018*direction)
+                               for u in span],.021,facing,shin)
+    elif actor == "Null":
+        tube("Gaiter zip",[panel(.34-.56*v,v,.018) for v in np.linspace(.06,.97,22)],.023,trim,shin)
+    else:
+        for v in (.73,.82):
+            tube("Rank braid",[panel(.79*u,v+.075*abs(u),.015) for u in span],.031,trim,shin)
+
+
+def reinforce(obj, grid, tube, apply, material, position, actor, facing, trim):
     # Trace the actual outer trousers. Both patches and their stitching
     # inherit the same thigh / shin interpolation as the underlying cloth.
     tree = BVHTree.FromPolygons([v.co for v in obj.data.vertices],
@@ -79,6 +122,20 @@ def reinforce(obj, grid, tube, apply, material, position, actor):
             if hit is None:
                 raise ValueError(f"Unfitted leg at {x},{y}")
             return sign*x,y,-hit.y*10+lift
+        # A shaped outer thigh inset, cut short of the knee flexion zone.
+        width, rake = {"Longshot":(.18,.17), "Null":(.25,-.21),
+                       "Rook":(.12,.06), "Oracle":(.36,.22)}[actor]
+        def thigh(u,v):
+            y = -2.91+1.98*v+rake*u+.09*u*u*(1-2*v)
+            x = 1.55-.145*(y+3.6)+.35-width*(1-u)*(.68+.32*v)
+            return front(x,y,.046+.027*(1-u*u))
+        rows = [[thigh(sign*u,v) for u in np.linspace(-1,1,13)] for v in np.linspace(0,1,37)]
+        panel = grid("Thigh inset",rows,facing)
+        apply(panel,"SOLIDIFY",thickness=.004,offset=-1)
+        tube("Inset welt",[row[1 if sign>0 else -2] for row in rows],.013,cord,None)
+        if actor in ("Null","Oracle"):
+            for row in rows[5:10:4]:
+                tube("Inset braid",row[1:-1],.017,trim,None)
         def inset(u,v):
             y = -4.58+1.58*v+.105*u*u*(1-2*v)
             x = 1.57-.16*(y+3.69)+u*(.42+.062*math.sin(math.pi*v))

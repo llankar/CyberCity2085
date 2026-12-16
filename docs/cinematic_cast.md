@@ -622,3 +622,7 @@ The first offset on the new camera arc missed the backdrop by 8.88 mm. After rep
 ### Wraith-7 v15 listening gesture
 
 Editable palm pivots and telescoping sleeves let Wraith raise a hand to the receiver and lower it while following a signal. The first pose missed by 20 mm. Godot samples all 168 frames. On frames 45 through 75 the fingertip stays 0.753 to 0.756 mm from the receiver envelope. Minimum sleeve and shoulder clearances were 1.42 and 5.60 mm. These envelope checks do not prove full mesh clearance. Inspected the approach and release, Arcade comparison, four cuts in montage v55 and three Apartment Block stills. The core crowds the subtitle. Human bodies and clothing still require separate review.
+
+### Lower-body tailoring v56
+
+Arcade portraits end at the torso. The four lower outfits extend the visible palette by interpretation. Longshot has a crossed lace tongue, Rook retains his green spats, Oracle has a high alloy plate and Null a narrow zipped gaiter. Thigh insets follow the outer cloth via ray casts. Godot checks the material maps and shader flags on both sides. Four editable Blender projects and their tactical GLBs were rebuilt. Compare the earlier outfits above the new ones in tailoring-v56-comparison.png. Inspect leg-cycle56-<agent>.png for eight phases of Walk at four angles per person. No obvious detachment in these samples. Toe boxes, knees and rear silhouettes remain similar. The shared stance also limits character differentiation. No new map-wide or packaged validation in this pass.

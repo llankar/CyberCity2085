@@ -698,6 +698,28 @@ def test_trouser_wrap_and_field_pocket(agent):
             assert all(w[0] > .999 for w in vectors(attrs["WEIGHTS_0"]))
 
 
+@pytest.mark.parametrize("agent,front", [
+    ("longshot", "Boot tongue"), ("rook", "Boot guard"),
+    ("null", "Boot gaiter"), ("oracle", "Shin plate"),
+])
+def test_leg_panels_follow_their_own_limb(agent, front):
+    doc, vectors = studio_geometry(agent)
+    for label, bone in [(front, "Shin"), ("Thigh inset", "Thigh")]:
+        panels = [node for node in doc["nodes"] if node["name"].startswith(label)]
+        assert len(panels) == 2
+        sides = set()
+        for node in panels:
+            attrs = doc["meshes"][node["mesh"]]["primitives"][0]["attributes"]
+            names = [doc["nodes"][i]["name"] for i in doc["skins"][node["skin"]]["joints"]]
+            points = list(vectors(attrs["POSITION"], 3))
+            side = "L" if points[0][0] > 0 else "R"
+            sides.add(side)
+            assert {names[j[0]] for j in vectors(attrs["JOINTS_0"])} == {bone + side}
+            assert max(y for _, y, _ in points) - min(y for _, y, _ in points) > .10
+            assert {"TEXCOORD_0", "COLOR_0"} <= attrs.keys()
+        assert sides == {"L", "R"}
+
+
 @pytest.mark.parametrize("agent", ["rook", "oracle", "null", "longshot"])
 def test_boot_tread_contact_and_grain(agent):
     doc, vectors = studio_geometry(agent)
