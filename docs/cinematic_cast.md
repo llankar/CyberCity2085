@@ -1233,3 +1233,7 @@ Reduced flash while retaining scratched metal. Tested both colour and clay, six 
 ### Longshot fine jersey v206
 
 Compared opening pose and six paired colour and clay frames, main 840-frame edit verified. See docs/longshot_closeup.md. 52 targeted passes with 269 deselected and no skips. Separate tests/test_longshot_studio.py gave 7 passes and 2 failures in the existing shoulder shape. Native lobby return passed. No new approval, 0/9 tasks, 0/5 characters and 0/122 intros, previous native matrix predates these materials. Full animation count unknown. SDL controller and packaged campaign not verified.
+
+### Longshot shoulder profile v207
+
+See docs/longshot_closeup.md for the two exports and seven measured sections. Final GPU-enabled selection covers the Longshot suite, studio cast Longshot and deltoid cases, native lobby arm and portrait light. 50 passed, 0 failed or skipped, 280 deselected. Inspected six colour and clay samples and opening shoulder comparison. Native hall replay passed. Earlier 122/122 native matrix predates this body. 0/9 tasks, 0/5 characters and 0/122 intros approved. Full animation count unknown. SDL controller and packaged campaign not verified.

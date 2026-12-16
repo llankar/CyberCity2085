@@ -106,6 +106,13 @@ def sculpt(x, y, z):
                                -.035*bell((along-.77+.27*across)/.21))
                      -.13*depth*cap
                      +.048*depth*bell((along-.86)/.38))
+        # Carry the middle fibres past the cap before blending into the
+        # insertion. Use the shaped arm axis so the crest stays in place.
+        axial = .57*(abs(x)-1.9)-.82*(y-5.25)
+        extension = (.023*outer*bell((z-.16)/.27)
+                     *smooth(.70,.845,axial)*smooth(1.16,.90,axial))
+        x += side*.82*extension
+        y += .57*extension
         # Build out the proximal forearm along its own axis. Taper
         # before the wrist band, keeping the wrist and hand unchanged.
         if u > 2.45:

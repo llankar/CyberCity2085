@@ -215,3 +215,27 @@ Le montage `cast206.mp4` reprend l'ordre de la revue 205 et remplace les
 deux sources de Longshot. Les 840 images décodées de `cast-dialogue206.mp4`
 correspondent aux sources selon `dialogue206-frames.csv`. Les deux montages
 précèdent la correction anatomique des épaules.
+
+## Transition entre épaule et bras, version 207
+
+Le générateur Blender prolonge les fibres centrales du deltoïde des deux
+côtés. L'écart entre les rayons mesurés à 55 et 85 mm passe de 4,896 mm
+à 4,126 mm au premier essai, puis à 3,794 mm après le second export.
+Le seuil de 4 mm reste inchangé. Le test vérifie aussi la décroissance
+sur sept sections jusqu'à 130 mm. Les rayons en mm sur chaque bras sont
+85,947, 84,387, 82,153, 78,980, 76,320, 73,714 et 68,628.
+
+Blender 4.5.9 a rouvert `Longshot.blend` dans le dossier `longshot-studio`
+du runtime. Le corps éditable contient 53 514 sommets et la texture du
+visage est intégrée. Le GLB de la copie de rendu et celui du dépôt ont
+la même empreinte SHA-256, `a90154c749f0b923537a60bde3fc2125c12b808d3b087a6c9bf336c48d273708`.
+Le changement de contour reste subtil sur `arm207.png`. Les échantillons
+couleur et sans textures conservent le relief de l'épaule. Le tatouage
+reste lisible dans le rendu couleur.
+
+La revue synchronisée `cast207.mp4` et le dialogue `cast-dialogue207.mp4`
+reprennent les sources de la version 205 avec `longshot207hd-color.mp4`
+et `longshot207hd-clay.mp4`. Les 840 images du dialogue correspondent
+aux cinq prises couleur. Voir `dialogue207-frames.csv` et les réserves
+de la [revue 205](reports/cinematic_cast_205.md) pour les autres agents.
+Le hall a été rejoué avec le nouveau corps dans `../arrival-shoulder-207`.

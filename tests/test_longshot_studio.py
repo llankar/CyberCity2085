@@ -178,6 +178,10 @@ def test_deltoid_tapers_below_vest_without_round_cap(studio_document, side):
     assert .07 < upper <= middle + .002
     assert abs(middle-lower) < .004
     assert .005 < lower-insertion < .016
+    # Extending the central fibres must not create a second bulge
+    # or a hollow at the junction with the upper arm.
+    taper = [radius(d) for d in (.055, .07, .085, .095, .10, .11, .13)]
+    assert all(0 < a-b < .006 for a, b in zip(taper, taper[1:]))
 
 
 def test_right_deltoid_has_ink_coordinates(studio_document):
