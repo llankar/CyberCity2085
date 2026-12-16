@@ -931,3 +931,7 @@ Both straps now follow the transverse hip curve with an edge binding and seam. P
 ### Arrival frame review v132
 
 Open arrival-gpu-08/index.html in the previews folder. Filter by map, lead or observation. The gallery reads docs/cinematic_arrival_review.csv and shows a note only on matching map, actor and SHA-256 of a successful strip. Regenerate with python -c 'from tools.capture_studio_arrivals import gallery, Path; gallery(Path(...))' using the captures folder. First 14 maps inspected at 0.54, 2.10 and 3.70 seconds, eight framing or scenery concerns including the rear angle at Tech Market. MOTION_PENDING is only a still review. Neither that nor REWORK changes the art verdict. 11 capture tests passed. Remaining 108 strips and all full motion reviews outstanding.
+
+### Native reference for the wardrobe revisions
+
+Before changing Oracle, python -m tools.verify_studio_arrivals E:/CyberCity2085-3d-runtime/previews/arrival-matrix-17 --workers 3 produced 122 rows matching cinematic_arrival_checks.csv. Audited map names, cast selection, native playback and board return in each log. 92 distinct native models, 610 moves, 610 cover returns, 3660 route stops, 1220 hit responses and 488 coat returns. No ERROR lines. Synthetic team only. The first 67 strips of arrival-gpu-08 were read at three instants, with 29 concerns, including two wall alignments on Civic Plaza. 11 capture tests passed. Remaining 55 strips and full playback pending. All art remains NOT VERIFIED.
