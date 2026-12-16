@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Vingt-sept groupes publies et verifies jusqu'a d22bb1f8b. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-ORACLE-STUDIO / CINE-MATERIALS IN_PROGRESS. v102. Oracle v44. Meches decalees, ombres de contact et reflet froid. 41 tests cibles puis 27 apres eclairage. Montage v102.
+
 - CINE-NULL-STUDIO / CINE-WRAITH-7-STUDIO IN_PROGRESS. v100. Col matelasse et chaine de Null v48, grain et patine par plaque sur Wraith v20. 202 tests passes, deux entrees examinees.
 
 - CINE-ROOK-STUDIO / CINE-ORACLE-STUDIO IN_PROGRESS. v99. Rook v51 et Oracle v42. Franges mobiles en dialogue et en marche. 148 tests passes apres correction du shader, montage v99.

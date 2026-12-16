@@ -1,6 +1,14 @@
 ﻿extends "res://scripts/studio_human.gd"
 
 func _ready() -> void:
+	# Cool overhead spill on the raised tips. Keep the amber key on
+	# the cheek and the jacket below the light's falloff.
+	var rim := OmniLight3D.new()
+	rim.position = Vector3(.13,1.91,-.085)
+	rim.light_color = Color("#98dafa")
+	rim.light_energy = 5.2
+	rim.omni_range = .46
+	add_child(rim)
 	setup_human("oracle_studio.glb", Vector2(.5,.727), .367, Color("#ffb553"))
 
 func pose(t: float) -> void:

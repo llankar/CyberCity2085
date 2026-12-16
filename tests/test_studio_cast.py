@@ -348,7 +348,7 @@ def test_projected_hair_is_bound_to_the_head(agent):
         prim, = doc["meshes"][node["mesh"]]["primitives"]
         attrs = prim["attributes"]
         assert "TEXCOORD_0" in attrs
-        if agent in ("rook", "null", "longshot") and label.startswith("Lock"):
+        if label.startswith("Lock"):
             shade = doc["accessors"][attrs["COLOR_0"]]
             assert shade["count"] == doc["accessors"][attrs["POSITION"]]["count"]
             view = doc["bufferViews"][shade["bufferView"]]

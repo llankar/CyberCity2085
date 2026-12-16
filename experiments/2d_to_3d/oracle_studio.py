@@ -8,7 +8,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from studio_human import export_actor, material, tube, steel
-from studio_groom import undercut
+from studio_groom import shade_locks, undercut
 from studio_outerwear import lock, outfit, tree
 
 olive = material("Oilskin",(.116,.115,.065))
@@ -30,8 +30,9 @@ for i in range(493):
     path = []
     for t in np.linspace(0,1,25):
         arch = math.sin(math.pi*t)
-        h = .018+.22*t+(.87-.49*spread)*arch
+        h = .018+.22*t+(.87-.49*spread+.056*math.sin(26*u+3*t))*arch
         a = side*(.53*spread+(math.pi-1.36*spread)*t)
+        a += .15*math.sin(18*u+5*t)*arch
         x,y,z = scalp(a,h,.012+(.133+.047*v+.05*tuft)*arch*(1-.79*spread))
         wave = arch*math.sin(math.tau*t+u)
         path.append((x-.11*wave+.026*v,y+.105*arch*(1-t),z+.066*wave))
@@ -42,10 +43,13 @@ for i in range(255):
     v = random.uniform(-1,1)
     x = .47*u
     depth = 1.41-.34*u*u
-    crest = 8.37-.36*u*u+.092*v+.091*math.sin(17*u)
-    lock([(x,7.53+.052*v,depth-.068),
-          (x-.21,crest,depth+.25),
-          (x+.18,crest+.051,.69),
+    # Offset the roots and sweep each tuft sideways from its own part.
+    # The tips return over the crown, away from the single loose curl.
+    bend = .13*math.sin(14*u+.29*v)
+    crest = 8.39-.36*u*u+.092*v+.14*math.sin(17*u)
+    lock([(x,7.53+.052*v+.03*math.sin(11*u),depth-.068),
+          (x-.24+bend,crest,depth+.20+.51*bend),
+          (x+.18-bend,crest+.051,.69),
           (x+.067*v,7.87-.22*u*u,.24)],random.uniform(.005,.017),dark)
 for i in range(72):
     x = random.uniform(-.53,.49)
@@ -66,4 +70,17 @@ for i in range(84):
           (x-.145,crest+.092,1.04),
           (x+.18,crest,.36),
           (x+.115,7.89-.08*u*u,.015)],random.uniform(.009,.018),dark[:4])
+# Fine charcoal tufts break the top contour under the cool rim light.
+rng = random.Random(1607)
+for i in range(52):
+    offset = rng.uniform(-.035,.035)
+    u = (i%9)/8
+    x = -.4+.79*u+offset
+    side = math.sin(13*u)
+    height = 8.53+.09*side+offset*2
+    lock([(x,7.7,1.22-.26*u),
+          (x-.31+.15*side,height+.05,1.51-.32*u),
+          (x+.13,height,.49+.15*side),
+          (x+.18,7.86,.28)],rng.uniform(.002,.005),dark[1:])
+shade_locks()
 export_actor(dark)
