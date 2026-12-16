@@ -1769,3 +1769,22 @@ tests/test_studio_native_cast.py tests/test_studio_cast.py -k
 loads 122/122, one repeated here. Appearance approvals 2/5, full tasks
 0/9, approved intros 0/122. Complete animation coverage unknown.
 Next inspect Wraith-7's reactor and rebuild the radio exchange.
+
+### Wraith-7 reactor v243
+
+The radial gradient clipped to white during transmission. Bake an amber
+emission map with a mottled centre and twelve interrupted rim slots in
+wraith_studio.gd. Share it between instances with mipmaps for distant
+tactical cameras. The earlier optical pulse and delayed jaw are unchanged.
+The raised arm still occupies a large portion of the listening shot.
+
+Reviewed wraith243work/bstrip.png, review243.png and arcade243.png in
+E:/CyberCity2085-3d-runtime/previews/longshot-closeup. Decoded wraith243.mp4,
+wraith243clay.mp4 and arcade243.mp4 at 1920x1080, 24 fps, 168 frames each.
+Removed 235786868 bytes of intermediate JPEGs. SDL calibration warning.
+CYBERCITY_TEST_STUDIO_GPU=1 python -m pytest -q tests/test_studio_cast.py
+-k wraith passed 18, failed 0, skipped 0, deselected 192. Includes colour
+and texture-free scene loading and the centre and rim during the push-in.
+Full suite, packaged campaign and fresh map matrix not run. Earlier loads
+122/122. Close-up approvals 2/5, full tasks 0/9, intros approved 0/122.
+Full animation coverage unknown. Next review the five cuts together.

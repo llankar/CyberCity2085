@@ -267,7 +267,7 @@ def test_wraith_shot(mode, marker):
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_wraith_reflections_preserve_crown_detail(tmp_path):
-    from PIL import Image
+    from PIL import Image, ImageStat
 
     engine = find_godot_executable()
     if not engine:
@@ -284,6 +284,13 @@ def test_wraith_reflections_preserve_crown_detail(tmp_path):
     assert "SHADER ERROR" not in log and "SCRIPT ERROR" not in log, log
     with Image.open(frame) as image:
         assert image.size == (1920, 1080)
+        # Check the luminous cells separately from the orange rim.
+        # A clipped white centre loses both the yellow tint and mottling.
+        core = ImageStat.Stat(image.crop((832, 961, 847, 976)))
+        assert min(core.mean[:2]) > 235
+        assert 65 < core.mean[2] < 155 and core.stddev[2] > 6
+        rim = ImageStat.Stat(image.crop((804, 951, 818, 987)))
+        assert 55 < rim.mean[1] < 125 and rim.stddev[1] > 11
         # At 5.5 seconds the cool strip catches the right shoulder.
         # Raising the key light instead blew out the brushed crown.
         # Follow the same diagonal steel insert in the wider listening shot.

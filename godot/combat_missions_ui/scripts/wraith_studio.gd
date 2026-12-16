@@ -1,4 +1,4 @@
-﻿extends "res://scripts/studio_stage.gd"
+extends "res://scripts/studio_stage.gd"
 
 const Surfaces = preload("res://scripts/studio_materials.gd")
 var helmet: Node3D
@@ -85,22 +85,45 @@ func _ready() -> void:
 	caption.add_theme_color_override("font_outline_color", Color("#090512"))
 	print("WRAITH_READY ",lenses.size()," ",core != null)
 
-static func emitter(radial: bool) -> GradientTexture2D:
+static var core_map: ImageTexture
+
+static func reactor_texture() -> ImageTexture:
+	# Bake once per shared studio/battle script. Mipmaps keep the hot
+	# cells from sparkling when the tactical camera pulls away.
+	if core_map:
+		return core_map
+	var image := Image.create(128,128,false,Image.FORMAT_RGB8)
+	var noise := FastNoiseLite.new()
+	noise.seed = 2085
+	noise.frequency = .107
+	noise.fractal_octaves = 3
+	for y in 128:
+		for x in 128:
+			var p := (Vector2(x,y)-Vector2(63.5,63.5))/64.
+			var r := p.length()
+			var n := noise.get_noise_2d(x,y)
+			var heat := 1.-smoothstep(.09,.85,r+.34*n)
+			var light := Color("#d34409").lerp(Color("#ffbe19"),heat)
+			light = light.lerp(Color("#ffeb59"),smoothstep(.48,1.,heat+.55*n))
+			# Interrupted ceramic lip around the hot centre.
+			var rim := smoothstep(.60,.71,r)*(1.-smoothstep(.86,.95,r))
+			var slots := smoothstep(.43,.88,cos(12.*p.angle()+3.*r))
+			light *= 1.+.32*n-rim*(.21+.66*slots)-.48*smoothstep(.88,1.,r)
+			image.set_pixel(x,y,light)
+	image.generate_mipmaps()
+	core_map = ImageTexture.create_from_image(image)
+	return core_map
+
+static func optic_texture() -> GradientTexture2D:
 	var texture := GradientTexture2D.new()
 	texture.width = 128
 	texture.height = 128
-	texture.fill = GradientTexture2D.FILL_RADIAL if radial else GradientTexture2D.FILL_LINEAR
-	texture.fill_from = Vector2(.5,.5) if radial else Vector2(.5,0)
+	texture.fill_from = Vector2(.5,0)
 	texture.fill_to = Vector2(.5,1)
 	var ramp := Gradient.new()
-	if radial:
-		ramp.offsets = PackedFloat32Array([0,.43,.68,.77,.91,1])
-		ramp.colors = PackedColorArray([Color.WHITE,Color("#ffcf66"),Color("#e87123"),
-			Color("#ffba42"),Color("#e65b16"),Color("#551408")])
-	else:
-		ramp.offsets = PackedFloat32Array([0,.23,.414,.586,.77,1])
-		ramp.colors = PackedColorArray([Color("#54033a"),Color("#fc0575"),Color("#ffb4eb"),
-			Color("#ffb4eb"),Color("#fc0575"),Color("#54033a")])
+	ramp.offsets = PackedFloat32Array([0,.23,.414,.586,.77,1])
+	ramp.colors = PackedColorArray([Color("#54033a"),Color("#fc0575"),Color("#ffb4eb"),
+		Color("#ffb4eb"),Color("#fc0575"),Color("#54033a")])
 	texture.gradient = ramp
 	return texture
 
@@ -121,7 +144,7 @@ static func coat(actor: Node3D, optics: Array[StandardMaterial3D], battlefield :
 			mat.albedo_color = Color("#48072c")
 			mat.emission = Color.WHITE
 			mat.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
-			mat.emission_texture = emitter(false)
+			mat.emission_texture = optic_texture()
 			optics.append(mat)
 		elif mat.resource_name == "Reactor":
 			reactor = mat
@@ -129,7 +152,7 @@ static func coat(actor: Node3D, optics: Array[StandardMaterial3D], battlefield :
 			reactor.albedo_color = Color("#521302")
 			reactor.emission = Color.WHITE
 			reactor.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
-			reactor.emission_texture = emitter(true)
+			reactor.emission_texture = reactor_texture()
 		else:
 			# The crown shares the same metal but has no ochre undercoat.
 			var mantle := model.name.begins_with("Mantle shell") or model.name.begins_with("Mantle facing")
