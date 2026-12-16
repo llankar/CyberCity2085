@@ -1,0 +1,50 @@
+extends SceneTree
+
+const Materials = preload("res://scripts/studio_materials.gd")
+## Capture selected standalone studies at their authored 24 fps pose times.
+## Godot --script res://tests/studio_takes.gd -- OUTPUT ACTOR... [--clay] [--proof]
+
+func _initialize() -> void:
+	capture.call_deferred()
+
+func capture() -> void:
+	var args := OS.get_cmdline_user_args()
+	var clay := "--clay" in args
+	var proof := "--proof" in args
+	args.erase("--clay")
+	args.erase("--proof")
+	if args.size() < 2:
+		push_error("Expected output directory and at least one actor")
+		quit(1)
+		return
+	var folder := args[0]
+	if not folder.is_absolute_path() or not DirAccess.dir_exists_absolute(folder):
+		push_error("Provide an existing absolute output directory")
+		quit(1)
+		return
+	root.size = Vector2i(1920,1080)
+	var frames := [24,81,131] if proof else range(168)
+	for actor: String in args.slice(1):
+		var path := folder.path_join(actor+("_clay" if clay else ""))
+		if actor not in ["longshot","oracle","null","rook","wraith"] or DirAccess.dir_exists_absolute(path) or DirAccess.make_dir_absolute(path) != OK:
+			push_error("Unknown actor or unavailable output path "+actor)
+			quit(1)
+			return
+		var shot = load("res://scenes/"+actor+"_studio.tscn").instantiate()
+		root.add_child(shot)
+		shot.set_process(false)
+		for frame: int in frames:
+			shot.pose((frame+1)/24.)
+			await RenderingServer.frame_post_draw
+			var image := root.get_texture().get_image()
+			if image.get_size() != Vector2i(1920,1080) or image.save_jpg(path.path_join("%03d.jpg"%frame),.99) != OK:
+				push_error("Capture failed for %s at frame %d" % [actor,frame])
+				quit(1)
+				return
+		shot.queue_free()
+		await process_frame
+		await process_frame
+		print("TAKE ",actor," ",frames.size())
+	Materials.textures.clear()
+	await process_frame
+	quit()

@@ -2147,3 +2147,29 @@ No skips in final selection. No full suite or campaign run. SDL controller
 warnings remain. Removed 946584029 bytes of duplicate JPEG frames after
 checking retained MP4s. 2/5 accepted looks, 0/9 tasks, 0/122 intros
 approved. The 122 native map checks predate the latest tactical poses.
+
+### v282 - Native batch capture
+
+Create an empty absolute output directory. With Godot on PATH, run from
+the repository root (one line per command). Omit --proof for all frames.
+Use a fresh destination for another run. Actor folders are never reused.
+
+```powershell
+godot --path godot/combat_missions_ui --audio-driver Dummy --fixed-fps 24 --resolution 1920x1080 --script res://tests/studio_takes.gd -- "$out" longshot oracle null wraith rook --proof
+godot --path godot/combat_missions_ui --audio-driver Dummy --fixed-fps 24 --resolution 1920x1080 --script res://tests/studio_takes.gd -- "$out" longshot oracle null wraith rook --proof --clay
+ffmpeg -n -framerate 24 -i "$out/wraith/%03d.jpg" -c:v libx264 -pix_fmt yuv420p -crf 15 -movflags +faststart "$out/wraith.mp4"
+```
+
+The FFmpeg example needs the full sequence. In E:/CyberCity2085-3d-runtime/previews/longshot-closeup,
+set CYBERCITY_STUDIO_REEL_DIR to this directory and CYBERCITY_STUDIO_PROOF_DIR
+to its proof280 subdirectory. pytest tests/test_studio_dialogue_edit.py
+-k batch_samples verified 30 fresh 1080p samples against the 10 encoded
+takes at reduced size (1 pass, 7 deselected). Both modes use frames 24,
+81 and 131 for each agent. Repeated with proof281. Full example in wraith282
+produced a byte-identical copy of wraith243.mp4, 168 frames and SSIM 1.0.
+Reviewed wraith282/wraith.png. The wrist looks dark beside the receiver.
+Casting all five freed the six cached textures after explicit cleanup,
+though Godot reported studio_materials.gd still referenced at process exit
+and controller initialization warnings. Single Wraith capture had only
+the controller warning. No changes to the game or saves in this batch.
+Approvals unchanged, 2/5 looks, 0/9 tasks, 0/122 intros.

@@ -109,3 +109,29 @@ def test_arcade_review_matches_both_godot_passes():
             take = _frames(root / (name+suffix), 168, "crop=1080:1080:420:0,scale=74:74", 74, 74)
             error = np.abs(segment[:, :, left:left+74]-take).mean(axis=(1, 2, 3))
             assert error.max() < 4, (actor, suffix, error.argmax(), error.max())
+
+@pytest.mark.skipif(not all(os.getenv(key) for key in ("CYBERCITY_STUDIO_REEL_DIR", "CYBERCITY_STUDIO_PROOF_DIR")),
+                    reason="requires fresh Godot samples and exported studio reels")
+def test_batch_samples_match_individual_takes():
+    """Catch stale takes, cross-scene state and off-by-one frame selections."""
+    import numpy as np
+    from PIL import Image
+
+    root = Path(os.environ["CYBERCITY_STUDIO_REEL_DIR"])
+    proof = Path(os.environ["CYBERCITY_STUDIO_PROOF_DIR"])
+    for actor, (name, _) in REVIEWED.items():
+        slug = "wraith" if actor == "Wraith-7" else actor.lower()
+        for suffix, folder in [("", slug), ("clay", slug + "_clay")]:
+            video = root / (name + suffix + ".mp4")
+            raw = subprocess.check_output([
+                "ffmpeg", "-v", "error", "-i", str(video), "-vf",
+                "select='eq(n,24)+eq(n,81)+eq(n,131)',scale=240:135", "-fps_mode", "passthrough",
+                "-pix_fmt", "rgb24", "-f", "rawvideo", "-",
+            ])
+            samples = np.frombuffer(raw, dtype=np.uint8).reshape(3, 135, 240, 3)
+            for index, frame in enumerate((24, 81, 131)):
+                with Image.open(proof / folder / f"{frame:03}.jpg") as image:
+                    assert image.size == (1920, 1080)
+                    fresh = np.asarray(image.convert("RGB").resize((240, 135)), dtype=np.int16)
+                error = np.abs(samples[index] - fresh).mean()
+                assert error < 4, (folder, frame, error)
