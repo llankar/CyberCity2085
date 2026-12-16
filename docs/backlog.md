@@ -1602,6 +1602,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-ORACLE-STUDIO / CINE-TACTICAL v120. Verifier les poses de couverture et les cartes avec les dernieres corrections de mouvement.
 - [ ] CINE-ORACLE-STUDIO / CINE-MATERIALS Verifier les plis sous un autre eclairage et revoir les cols face aux portraits Arcade. Rapprocher le masque de Wraith-7 du portrait.
 - [ ] CINE-ORACLE-STUDIO / CINE-MATERIALS v102. Revoir la silhouette de Wraith-7 et les transitions tactiques dans le lancement persistant.
+- [ ] CINE-MATERIALS / CINE-ORACLE-STUDIO v156. Revoir volume des cheveux, reflets et veste Oracle.
 - [ ] CINE-MATERIALS / CINE-LONGSHOT-STUDIO v152. Revoir la posture en introduction et les cadrages des cartes signalees.
 - [ ] CINE-MATERIALS / CINE-LONGSHOT-STUDIO v151. Affiner le dessin du tatouage et revoir la silhouette des cheveux.
 - [ ] CINE-MATERIALS / CINE-LONGSHOT-STUDIO v150. Revoir la lumiere sur le buste et les cheveux en comparaison Arcade.

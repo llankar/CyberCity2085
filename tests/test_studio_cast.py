@@ -667,6 +667,23 @@ def test_short_curls_pin_roots_and_move_tips(agent):
     assert travel and .004 < max(travel) < .02
 
 
+def test_oracle_forelock_returns_to_the_arcade_part():
+    from statistics import mean
+
+    meshes, vectors = facial_meshes("oracle")
+    samples = []
+    for name, mesh in meshes.items():
+        if name.startswith("Lock Curl"):
+            attrs = mesh["primitives"][0]["attributes"]
+            samples.extend(zip(vectors(attrs["POSITION"], 3), vectors(attrs["TEXCOORD_0"], 2), strict=True))
+    tips = [p for p, (_, v) in samples if v < .01]
+    bend = [p for p, (_, v) in samples if .33 < v < .36]
+    # The tips used to fall in a second group near the centre of the brow.
+    assert .024 < mean(x for x, _, _ in tips) < .031
+    assert .01 < mean(x for x, _, _ in bend) - mean(x for x, _, _ in tips) < .017
+    assert .002 < mean(z for _, _, z in bend) - mean(z for _, _, z in tips) < .006
+
+
 def test_longshot_free_ends_turn_back_toward_the_temple():
     from statistics import mean
 

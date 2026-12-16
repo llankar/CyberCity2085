@@ -419,6 +419,14 @@ def test_hairline_gradient(tmp_path, agent, columns, start, end, contrast, step)
     # hair has a larger contrast with the brow than the silver undercut.
     with Image.open(target) as frame:
         assert frame.size == (1920, 1080)
+        if agent == "oracle":
+            # Keep the cool reflected strip and the single loose curl.
+            crown = ImageStat.Stat(frame.crop((793, 137, 1008, 224)))
+            red, green, blue = crown.mean[:3]
+            assert red < green < blue and 6 < blue-red < 24
+            forehead = ImageStat.Stat(frame.crop((880, 339, 921, 379)))
+            curl = ImageStat.Stat(frame.crop((940, 325, 1010, 397)))
+            assert forehead.mean[0] > curl.mean[0] + 8
         for x in columns:
             red = [ImageStat.Stat(frame.crop((x, y, x+22, y+4))).mean[0]
                    for y in range(start, end, 4)]

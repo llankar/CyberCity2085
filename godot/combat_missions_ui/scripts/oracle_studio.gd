@@ -4,11 +4,20 @@ func _ready() -> void:
 	# Cool overhead spill on the raised tips. Keep the amber key on
 	# the cheek and the jacket below the light's falloff.
 	var rim := OmniLight3D.new()
-	rim.position = Vector3(.13,1.91,-.085)
+	rim.position = Vector3(.12,1.907,.048)
 	rim.light_color = Color("#98dafa")
-	rim.light_energy = 5.2
-	rim.omni_range = .46
+	rim.light_energy = 2.4 if "--clay" in OS.get_cmdline_user_args() else 9.4
+	rim.omni_range = .37
 	add_child(rim)
+	var edge := SpotLight3D.new()
+	edge.position = Vector3(-.34,1.754,-.134)
+	edge.light_color = Color("#98e6ff")
+	edge.light_energy = .41 if "--clay" in OS.get_cmdline_user_args() else 5.4
+	edge.spot_range = .84
+	edge.spot_angle = 25.
+	edge.spot_angle_attenuation = .9
+	add_child(edge)
+	edge.look_at(Vector3(-.092,1.65,.116),Vector3.UP)
 	setup_human("oracle_studio.glb", Vector2(.5,.727), .367, Color("#ffb553"))
 
 func pose(t: float) -> void:

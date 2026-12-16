@@ -62,10 +62,19 @@ for i in range(72):
     offset = random.uniform(-.1,.1)
     lock([(x,7.63,1.3-.46*x*x),(x-.29,8.48+offset,1.6-.41*x*x),
           (x+.18,8.42+offset,.63),(x,7.91,.37)],.005,dark)
-for i in range(12):
-    x = random.uniform(.13,.21)
-    lock([(x,7.91,1.3),(x+.18,7.81,1.47),(x+.10,7.62,1.56),
-          (x-.06,7.32+random.random()*.15,1.48)],.004,dark,motion="Curl")
+# Follow the fine lock already visible in Oracle's Arcade reference.
+# Keep the short flyaways together at the part, then curve the longer
+# tips inward against the brow instead of ending in parallel wires.
+curl = random.Random(1606)
+for i in range(22):
+    u = curl.uniform(-1,1)
+    reach = 1.-abs(u)**1.5
+    x = .317+.029*u
+    lock([(x-.064,7.89,1.235),
+          (x+.139+.013*u,7.77,1.42+.023*u),
+          (x+.142+.009*u,7.46-.032*reach,1.511+.015*u),
+          (x+.019-.117*reach,7.39-.117*reach+.014*u,1.407+.019*reach)],
+         curl.uniform(.0011,.0026),dark,motion="Curl")
 # Carry the front sweep back over the crown. The outer locks part on
 # either side of the scalp pole, leaving daylight beneath their arch.
 for i in range(84):
@@ -97,5 +106,28 @@ for _ in range(34):
           (-.74+spread,7.82+spread,1.24),
           (-.57+spread,7.48+rng.uniform(-.09,.18),1.11)],
          rng.uniform(.0016,.0048),dark[1:])
+# Fine secondary hairs catch the cool strip across the upper sweep.
+# Vary the height within each small group and break up the bare temple.
+for i in range(146):
+    u = (i%16)/15.
+    x = -.48+.99*u+rng.uniform(-.031,.031)
+    wave = math.sin(17*u)
+    crest = 8.52+.063*wave+rng.uniform(-.055,.046)
+    lock([(x,7.71,1.26-.26*x*x),
+          (x-.218+.091*wave,crest,1.63-.48*x*x),
+          (x+.13,crest-.065,.63+.084*wave),
+          (x+.04,7.85,.21)],rng.uniform(.0012,.003),dark[1:])
+# Smooth the projected temple paths over the individual scalp triangles.
+# The shorter hairs lie flatter and stay dark below the part.
+for i in range(174):
+    u = rng.uniform(.72,1.66)
+    t0 = rng.uniform(.08,.42)
+    sweep = rng.uniform(.22,.51)
+    arch = rng.uniform(.021,.046)
+    path = np.array([scalp(u+sweep*t,t0+.145*t,.012+arch*math.sin(math.pi*t))
+                     for t in np.linspace(0,1,17)])
+    for _ in range(6):
+        path[1:-1] = .25*path[:-2]+.5*path[1:-1]+.25*path[2:]
+    tube("Lock",path,rng.uniform(.0015,.0044),rng.choice(dark[:3]),"Head",True,sides=5)
 shade_locks()
 export_actor(dark)

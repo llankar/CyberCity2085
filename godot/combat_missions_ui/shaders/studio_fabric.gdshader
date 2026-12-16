@@ -8,6 +8,7 @@ uniform vec4 dye : source_color;
 uniform bool hair;
 uniform bool platinum;
 uniform bool auburn;
+uniform bool charcoal;
 uniform bool cropped;
 uniform bool temple_fade;
 uniform bool feathered;
@@ -112,6 +113,22 @@ void fragment() {
 			EMISSION = silver*exposure*root*(.045+.10*rim+.14*shine)*(.42+.58*lightness);
 		}
 #endif
+		if (charcoal) {
+			// A broad cool reflection crosses Oracle's swept crown.
+			// Keep the narrow backlit fibres from reading as bright wires.
+			vec3 axis = dFdx(VERTEX)*dFdy(UV.x)-dFdy(VERTEX)*dFdx(UV.x);
+			float tilt = dot(VIEW,axis)/max(length(axis),1e-10);
+			float shine = 1.-smoothstep(.055,.54,abs(tilt));
+			float root = smoothstep(.02,.35,1.-UV.y);
+			// Suppress the saturated glint on the short temple stubble.
+			float jacobian = abs(dFdx(UV.x)*dFdy(UV.y)-dFdy(UV.x)*dFdx(UV.y));
+			float sweep = smoothstep(.042,.095,length(axis)/max(jacobian,1e-10));
+			vec3 coal = dye.rgb*vec3(.75,.95,1.22);
+			ALBEDO = coal*(.54+.22*root+.073*fibers)*exposure;
+			SPECULAR = .024+.037*sweep;
+			ROUGHNESS = .62;
+			EMISSION = exposure*root*(coal*.084+vec3(.048,.084,.111)*shine*(.035+.965*sweep));
+		}
 		if (auburn) {
 			// A soft highlight crosses a group of locks as the head turns.
 			// Suppress the bright outline on every individual tube.
