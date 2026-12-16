@@ -252,7 +252,9 @@ func dress_scenery(stage: SubViewport) -> void:
 	var blacksite := map_key == "city-interior-cybercity-inner-06-blacksite-lab"
 	var server := map_key in ["city-interior-city-interior-server-room","city-interior-cybercity-inner-05-server-room"]
 	var threshold := shelter or lobby or research or warehouse
-	var floor_name := "Original interior floor" if threshold or clinic or server or blacksite else ""
+	var vault := map_key == "wasteland-waste-wasteland-inner-05-looted-vault"
+	var deck := vault or map_key == "wasteland-waste-wasteland-inner-04-bunker-command-post"
+	var floor_name := "Original interior floor" if deck or threshold or clinic or server or blacksite else ""
 	match map_key:
 		"city-district-city-district-tech-market":
 			floor_name = "Tech market source ground"
@@ -506,7 +508,11 @@ func dress_scenery(stage: SubViewport) -> void:
 		if (not apron and source and source.albedo_texture and not part.material_overlay
 				and not floor_name.is_empty() and part.name == "Plane" and source.resource_name == floor_name):
 			var tiles := ShaderMaterial.new()
-			if blacksite:
+			if deck:
+				tiles.shader = preload("res://shaders/studio_service_deck.gdshader")
+				tiles.set_shader_parameter("vault",vault)
+				tiles.set_shader_parameter("steel",preload("res://scripts/studio_materials.gd").texture_for("alloy"))
+			elif blacksite:
 				tiles.shader = preload("res://shaders/studio_pod_floor.gdshader")
 				tiles.set_shader_parameter("grain",preload("res://scripts/studio_materials.gd").texture_for("alloy"))
 			elif server:

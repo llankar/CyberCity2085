@@ -1930,3 +1930,21 @@ No motion approvals inferred. Full suite, packaged campaign, controller
 and fresh projection gate not verified. Looks 2/5, approved intros 0/122,
 full tasks 0/9, cinematic animation coverage unknown. Next review the
 red-lit floor at Bunker Command Post 04.
+
+### Null in the bunker and Wraith-7 in the vault v253
+
+Service panels cover the soft strip revealed by the temporary partition
+cutaway. The red floor lamp on 04 is still visible. Reviewed the 20-frame
+sheets for bunker250 and vault253 through the return to tactical view.
+The vault's first capture ended at 1.37 s. The test now ignores physical
+skip input during normal recording only. The cause was not confirmed.
+Both retained 1080p24 clips decode to 111 frames. No change to live skip.
+
+Under E:/CyberCity2085-3d-runtime/previews see longshot-closeup/bunker250.mp4,
+longshot-closeup/vault253.mp4, arrival-matrix-25-deck-b/results.csv (04, 05,
+09 and 10) and arrival-gpu-47/index.html. Checked all 122 strip hashes.
+Run pytest tests/test_studio_native_cast.py -k service_deck_under with
+CYBERCITY_TEST_STUDIO_GPU=1 and pytest tests/test_studio_captures.py
+-k frame_reviews_belong. 3 passed. No full campaign or controller check.
+114 motion reviews pending, eight reworks, zero introductions approved.
+Next inspect the maintenance depot. Dialogue approvals remain 2/5.

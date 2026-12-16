@@ -52,6 +52,7 @@ func run() -> void:
 		return
 	var map_key := str(scene.handoff.get("map",{}).get("key",""))
 	var needs_tiles := map_key in ["city-district-city-district-tech-market","city-plaza-city-exterior-corporate-plaza",
+		"wasteland-waste-wasteland-inner-04-bunker-command-post","wasteland-waste-wasteland-inner-05-looted-vault",
 		"city-interior-city-interior-medical-clinic",
 		"city-interior-cybercity-inner-13-warehouse-floor",
 		"city-interior-cybercity-inner-03-research-lab","city-interior-cybercity-inner-06-blacksite-lab",
@@ -155,6 +156,9 @@ func run() -> void:
 	var last_draw := -1
 	var skip_frame := 72 if "--skip-glance" in args else 10
 	var skip := "--skip" in args or "--skip-glance" in args
+	# Keep physical keyboard/controller input out of unattended recordings.
+	if record >= 0 and not skip:
+		intro.set_process_input(false)
 	while is_instance_valid(intro) and not intro.finished:
 		if not prop.transform.is_equal_approx(intro.driver.arrival_transform) or not prop.basis.is_conformal():
 			push_error("Arrival shell drift or shear")

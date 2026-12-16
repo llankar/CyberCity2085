@@ -455,6 +455,33 @@ def test_overpass_dust_and_rook_closeup(tmp_path):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+@pytest.mark.parametrize("filename,lead", [
+    ("wasteland_inner_04_bunker_command_post.png", "null"),
+    ("wasteland_inner_05_looted_vault.png", "wraith-7"),
+])
+def test_service_deck_under_removed_partition(tmp_path, filename, lead):
+    from PIL import Image, ImageChops, ImageFilter, ImageStat
+
+    closing_frame(tmp_path, filename, lead, "--check-apron", "--bare-duct", "--return-frame")
+    with Image.open(tmp_path / "shot-0.54.png") as shot, Image.open(tmp_path / "shot-bare.png") as bare:
+        # The panel fills the soft strip without repainting the agent.
+        def grain(frame):
+            patch = frame.crop((270, 730, 445, 945)).convert("L")
+            soft = patch.filter(ImageFilter.GaussianBlur(2))
+            return ImageStat.Stat(ImageChops.difference(patch, soft)).mean[0]
+
+        assert grain(bare) + .8 < grain(shot) < 4
+        actor = (850, 220, 1060, 670)
+        # Allow isolated edge pixels to round differently between draws.
+        delta = ImageChops.difference(shot.crop(actor), bare.crop(actor)).convert("RGB")
+        assert max(ImageStat.Stat(delta).mean) < .01
+        if lead == "null":
+            r, g, b = ImageStat.Stat(shot.crop((600, 938, 744, 1040))).mean[:3]
+            assert r > max(g, b) + 22
+    assert (tmp_path / "shot-tactical.png").is_file()
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 @pytest.mark.parametrize("filename,actor,flag", [
     ("wasteland_city_02_burned_market_block.png", "longshot", "--burned"),
     ("wasteland_city_11_ruined_transit_plaza.png", "oracle", "--station-edge"),
