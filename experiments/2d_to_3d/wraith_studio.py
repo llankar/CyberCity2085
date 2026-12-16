@@ -431,8 +431,17 @@ def segment(name, parent, x, y, length, radius, side):
 
 
 def gauntlet(forearm, side):
+    suffix = "L" if side > 0 else "R"
+
     def layer(name, outline, front, depth, material, bevel=.22):
-        plate(name,outline,lambda x,y:front,depth,material,forearm,bevel,side)
+        return plate(name,outline,lambda x,y:front,depth,material,forearm,bevel,side)
+
+    def hinge(name, centre, part):
+        joint = pivot(name+suffix,forearm)
+        joint.location = centre
+        part.parent = joint
+        part.location -= centre
+        return joint
 
     layer("Gauntlet",[(-3,-33),(3,-33),(5.5,-36),(5.4,-42),(3,-44),
                       (-2,-43),(-4,-39)],5.15,10.6,"Ceramic",.53)
@@ -452,15 +461,20 @@ def gauntlet(forearm, side):
         layer("Proximal finger",[(1.7,-41),(4.86,-41),(5.26,y+.6),(3.4,y-.6),
                                 (1.38,y+.8)],z+1.23,2.46,"Titanium",.35)
         disc("Knuckle",(side*3.13,y,z),1.46,2.56,"Carbon",forearm,"front",.16)
-        layer("Curled digit",[(3.65,y+.32),(3.57,y-1.61),(-.78,y-2.32),
+        digit = layer("Curled digit",[(3.65,y+.32),(3.57,y-1.61),(-.78,y-2.32),
                               (-2.14,y-.16),(-1.61,y+.86)],z+1.21,2.42,"Aubergine",.31)
-        layer("Finger pad",[(-.78,y-1.92),(-2.51,y-.89),(-3.31,y+2.64),
+        pad = layer("Finger pad",[(-.78,y-1.92),(-2.51,y-.89),(-3.31,y+2.64),
                             (-1.09,y+3.46),(.17,y+.66)],z+1.10,2.2,"Ceramic",.24)
+        root = hinge(f"Digit{j}",point(side*3.13,y,z),digit)
+        tip = hinge(f"Tip{j}",point(-side*1.14,y-.58,z),pad)
+        tip.parent = root
+        tip.location -= root.location
     layer("Thumb base",[(-.45,-35.8),(-4.54,-36.4),(-6.42,-40.46),
                         (-4.2,-42),(-.28,-39)],5.93,4.52,"Titanium",.51)
     disc("Thumb hinge",(-4.82*side,-40.56,4.1),1.6,3.8,"Carbon",forearm)
-    layer("Thumb cap",[(-6.29,-40.31),(-3.63,-40.4),(-1.47,-44.12),
+    thumb = layer("Thumb cap",[(-6.29,-40.31),(-3.63,-40.4),(-1.47,-44.12),
                        (-3.22,-45.63),(-5.76,-44.07)],6.26,3.23,"Violet",.38)
+    hinge("Thumb",point(-4.82*side,-40.56,4.1),thumb)
 
 
 for s, side in [(-1,"R"),(1,"L")]:

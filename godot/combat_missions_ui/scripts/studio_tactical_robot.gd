@@ -10,6 +10,7 @@ var arrival := false
 var arrival_transform := Transform3D.IDENTITY
 var parts := {}
 var joints := {}
+var hinges := {}
 
 func bind(actor: Node3D) -> bool:
 	if actor.get_meta("catalogue_model_key","") != "individual/robot_combat":
@@ -40,6 +41,13 @@ func bind(actor: Node3D) -> bool:
 			return false
 		joints[label] = joint
 		parts[label] = pivot
+	for side in ["L","R"]:
+		for label in ["Digit0","Digit1","Digit2","Digit3","Tip0","Tip1","Tip2","Tip3","Thumb"]:
+			var hinge := parts["Forearm"+side].find_child(label+side,true,false) as Node3D
+			if not hinge:
+				model.free()
+				return false
+			hinges[label+side] = hinge
 	var optics: Array[StandardMaterial3D] = []
 	var reactor := Studio.coat(model,optics)
 	if reactor:
@@ -70,14 +78,18 @@ func sync_pose() -> void:
 		var pivot: Node3D = parts[label]
 		pivot.global_basis = source.global_basis*motion(label).basis.orthonormalized()*SCALE
 
-	if player.assigned_animation == "Walk":
-		walk(TAU*player.current_animation_position/player.get_animation("Walk").length)
+	var walking := player.assigned_animation == "Walk"
+	var phase := 0.
+	if player.assigned_animation in ["Walk","Idle"]:
+		phase = TAU*player.current_animation_position/player.current_animation_length
+	if walking:
+		walk(phase)
+	pose_hands(phase,walking)
 
 	if arrival:
 		var frame := source.global_basis * SCALE
 		parts.ArmR.global_basis = frame * Basis(Vector3.RIGHT,-.21)
-		var phase := TAU*player.current_animation_position/player.current_animation_length
-		var lift := .035*sin(phase+.6) if player.assigned_animation == "Walk" else 0.
+		var lift := .035*sin(phase+.6) if walking else 0.
 		parts.ForearmR.global_basis = frame * Basis(Vector3.RIGHT,-2.21+lift)
 		var hand: Vector3 = source.to_local(parts.ForearmR.to_global(Vector3(0,-.415,0)))
 		var prop_frame := preload("res://scripts/studio_materials.gd").arrival_basis()
@@ -86,6 +98,25 @@ func sync_pose() -> void:
 		var mount := Basis(Vector3.RIGHT,lift)
 		arrival_transform = Transform3D(mount*Basis(Vector3.RIGHT,-.23)*prop_frame*1.58,
 				hand+mount*Vector3(.034,.151,.034))
+
+func pose_hands(phase: float, walking: bool) -> void:
+	# Resolve each hinge from the sampled clip time so a seek or a skipped
+	# arrival restores the same pose without accumulating rotations.
+	for side: String in ["L","R"]:
+		var sign_x := 1. if side == "L" else -1.
+		var beat := phase + (PI if side == "R" else 0.)
+		var held := arrival and side == "R"
+		var relax := .0
+		if not held:
+			if walking:
+				relax = .68+.16*sin(beat-.35)
+			elif player.assigned_animation == "Idle":
+				relax = .54+.07*sin(beat)
+		for i in 4:
+			var angle := sign_x*relax*(.78+.086*i)
+			hinges["Digit%d%s"%[i,side]].rotation.z = angle
+			hinges["Tip%d%s"%[i,side]].rotation.z = angle*.87
+		hinges["Thumb"+side].rotation.z = -sign_x*.56*relax
 
 func set_arrival(enabled: bool) -> void:
 	arrival = enabled

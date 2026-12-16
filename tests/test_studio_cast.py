@@ -32,12 +32,13 @@ def test_tactical_studio_rigs():
     assert log.count("STANCE_CHECKED 33") == 4 and "ARRIVAL_RESTORED" in log, log
     assert log.count("FRINGE_CHECKED 33") == 1, log
     assert "ROBOT_CLIPS 8" in log and "RETARGET wraith-7 Idle 13" in log, log
+    assert "ROBOT_HANDS 33" in log, log
     assert log.count("CHECKED_CLIPS 9") == 3 and "CHECKED_CLIPS 10" in log, log
 
 
 @pytest.mark.parametrize("arguments,reason", [
     (["--tailoring=unknown"], "Unknown tailoring subject unknown"),
-    (["--cycle", "--tailoring=wraith-7"], "A cycle requires a human rig"),
+    (["--cycle", "--tailoring=wraith-7"], "A cycle requires --tailoring and --capture"),
     (["--cycle", "--tailoring=oracle"], "A cycle requires"),
     (["--cycle", "--capture=unused.png"], "A cycle requires"),
 ])
@@ -672,10 +673,15 @@ def test_wraith_shoulder_guards_move_with_their_own_arm():
     assert len(attached("Pelvis", "Abdominal shield")) == 8
     for side in "LR":
         for label, count in (("Gauntlet", 1), ("Hand shield", 1), ("Hand rib", 3),
-                             ("Proximal finger", 4), ("Knuckle", 4), ("Curled digit", 4),
-                             ("Finger pad", 4), ("Thumb base", 1), ("Thumb hinge", 1),
-                             ("Thumb cap", 1)):
+                             ("Proximal finger", 4), ("Knuckle", 4),
+                             ("Thumb base", 1), ("Thumb hinge", 1)):
             assert len(attached("Forearm"+side, label)) == count, (side, label)
+        assert len(attached("Thumb"+side, "Thumb cap")) == 1
+        for i in range(4):
+            root = next(n for n in nodes if n["name"] == f"Digit{i}{side}")
+            assert len(attached(root["name"], "Curled digit")) == 1
+            assert f"Tip{i}{side}" in [nodes[k]["name"] for k in root["children"]]
+            assert len(attached(f"Tip{i}{side}", "Finger pad")) == 1
         for limb, shell in [("Arm", "Upper sleeve"), ("Forearm", "Vambrace")]:
             pivot = limb + side
             assert len(attached(pivot, shell)) == 1

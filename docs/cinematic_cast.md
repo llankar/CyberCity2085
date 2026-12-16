@@ -10,7 +10,7 @@ rendered comparison before signing off each agent.
 and publish the oldest five unpublished commits to origin/main in one
 fast-forward push. Repeat for each complete group of five. Keep any
 remainder local until the next group is ready. Verify the remote tip.
-The first fifteen groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef, 3e9082a79, 2cf6c612a, 156f89d48, b16006c24, acec31d8a, 58d9ffb9c, 662f13d52 and 3bd0e56a8.
+The first sixteen groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef, 3e9082a79, 2cf6c612a, 156f89d48, b16006c24, acec31d8a, 58d9ffb9c, 662f13d52, 3bd0e56a8 and 869f45629.
 
 The five named tactical appearances in game/combat/godot_bridge.py match the
 five characters in the current roster. tests/test_studio_cast.py calls
@@ -477,7 +477,7 @@ The helmet carries the orbital rims and the lower cheek tiles follow the jaw. Ad
 
 ### Wraith-7 v8
 
-The new shells taper to the original pivots. Four overlapping wraps support the split abdominal plates. Compare wraith-arms-before-after.png at the same Walk pose with --tailoring=wraith-7 --clip=Walk --sample=0.05 --quarter in studio_tactical_review.tscn. Omit --quarter for the front. The full motion cycle review camera still requires a human rig. Reviewed the front, side, six Command Deck frames and three shaded and clay close-up pairs. Command Deck returned after 101 frames with five actors present. Shoulder and pelvis silhouettes remain angular and the purple finish looks mottled. Cast v39 runs 840 frames at 24 fps. No artistic sign-off.
+The new shells taper to the original pivots. Four overlapping wraps support the split abdominal plates. Compare wraith-arms-before-after.png at the same Walk pose with --tailoring=wraith-7 --clip=Walk --sample=0.05 --quarter in studio_tactical_review.tscn. Omit --quarter for the front. At v39 the motion cycle review camera still required a human rig. Reviewed the front, side, six Command Deck frames and three shaded and clay close-up pairs. Command Deck returned after 101 frames with five actors present. Shoulder and pelvis silhouettes remain angular and the purple finish looks mottled. Cast v39 runs 840 frames at 24 fps. No artistic sign-off.
 
 ### Rook v38
 
@@ -550,3 +550,7 @@ The human-sized accessory was almost entirely obscured by the robot palm in prof
 ### Wraith-7 v11 hands
 
 Replaced the four straight rods with staggered fingers, folded tips, opposed thumb and a shield with three raised ridges. Both hands follow the forearm with fixed finger poses. Blender overlap checks confirmed mesh contact on eight groups per hand. Reviewed Command Deck and Apartment Block at three times and a 101-frame Apartment Block recording. The new fingers are outside the framing of the dialogue. Use wraith-hands-v11.png for the two detailed camera angles. The cinematic accessory is still shared, and clips on other maps require verification. The 1080p montage v53 runs 35 seconds. No final art approvals.
+
+### Wraith-7 v12 mechanical hands
+
+Each digit bends at two pivots. The thumb has a separate hinge. Both hands follow the Walk and Idle time, with the right hand held still during the arrival. The review scene now accepts --cycle --tailoring=wraith-7 --clip=Walk --capture=PATH.png for eight samples from four angles. Row three shows the left hand. Blender contact checks covered both extremes, and 33 Godot samples checked restoration after the arrival flag was cleared. Command Deck returned to combat after 101 frames. Six other clips still use a fixed fist. Sixteenth publication verified at 869f45629.

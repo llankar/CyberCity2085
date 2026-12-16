@@ -1626,6 +1626,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] CINE-WRAITH-7-STUDIO Rendre visible le modele accessoire de Wraith-7 dans les introductions. Apartment Block and Command Deck sampled. Other maps pending.
 - [x] CINE-INTRO Wraith-7. Articuler la silhouette des doigts et verifier les mains sur Apartment Block et Command Deck. Wraith v11, wraith-hands-v11.png. Fixed finger pose.
 - [ ] CINE-WRAITH-7-STUDIO Verifier les autres cartes et les transitions des bras de Wraith-7 entre marche et repos.
+- [ ] CINE-WRAITH-7-STUDIO Wraith-7. Revoir les transitions des six autres animations du catalogue apres le controle des cartes.
 - [ ] CINE-INTRO Corriger le sommet roux des cheveux de Null en plongee.
 - [ ] CINE-INTRO Corriger le contraste peau et tempes en lumiere tactique. Verification artistique globale ouverte.
 - [ ] CINE-INTRO Verifier les yeux et le retour des expressions a la pose de combat.

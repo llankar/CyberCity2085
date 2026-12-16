@@ -28,10 +28,6 @@ func review() -> void:
 		if arg.begins_with("--clip="):
 			clip = arg.trim_prefix("--clip=")
 	var cycle := "--cycle" in OS.get_cmdline_user_args()
-	if cycle and tailor == "wraith-7":
-		push_error("A cycle requires a human rig")
-		get_tree().quit(1)
-		return
 	if cycle and (tailor.is_empty() or shot.is_empty()):
 		push_error("A cycle requires --tailoring and --capture")
 		get_tree().quit(1)
@@ -118,10 +114,18 @@ func review() -> void:
 			motion.play(action)
 			motion.pause()
 			var steps := 32 if action == "Walk" else 8
+			var finger_range := Vector2(INF,-INF)
 			for i in steps+1:
 				motion.seek(motion.current_animation_length*i/steps,true)
 				robot_driver.sync_pose()
 				if action == "Walk":
+					if not check_robot_hands(robot_driver):
+						push_error("Mechanical finger pose failed at sample "+str(i))
+						get_tree().quit(1)
+						return
+					var bend: float = robot_driver.hinges.Digit3L.rotation.z
+					finger_range.x = minf(finger_range.x,bend)
+					finger_range.y = maxf(finger_range.y,bend)
 					for side in ["L","R"]:
 						var foot: Node3D = robot_driver.parts["Foot"+side]
 						var sole := robot_driver.source.to_local(foot.to_global(Vector3(0,-.064,0)))
@@ -135,9 +139,16 @@ func review() -> void:
 						push_error("Bad robot pivot " + pivot.name)
 						get_tree().quit(1)
 						return
+			if action == "Walk" and finger_range.y-finger_range.x > .2:
+				print("ROBOT_HANDS ",steps+1)
 		print("ROBOT_CLIPS ",motion.get_animation_list().size())
 	motion.play(clip)
 	motion.pause()
+	if cycle:
+		var result := await capture_cycle(stage,camera,robot,robot_driver,motion,shot)
+		field.free()
+		get_tree().quit(result)
+		return
 	motion.seek(sample*motion.current_animation_length,true)
 	robot_driver.sync_pose()
 	print("RETARGET wraith-7 ",clip," ",robot_driver.parts.size())
@@ -149,6 +160,24 @@ func review() -> void:
 			return
 	field.free()
 	get_tree().quit()
+
+func check_robot_hands(driver: Robot) -> bool:
+	var before := {}
+	for key: String in driver.hinges:
+		var angle: float = driver.hinges[key].rotation.z
+		if absf(angle) < .1 or absf(angle) > 1.:
+			return false
+		before[key] = angle
+	driver.set_arrival(true)
+	for key: String in before:
+		var expected: float = 0. if key.ends_with("R") else before[key]
+		if not is_equal_approx(driver.hinges[key].rotation.z,expected):
+			return false
+	driver.set_arrival(false)
+	for key: String in before:
+		if not is_equal_approx(driver.hinges[key].rotation.z,before[key]):
+			return false
+	return true
 
 func capture_cycle(stage: SubViewport, camera: Camera3D, actor: Node3D,
 		driver: Node, player: AnimationPlayer, shot: String) -> int:
@@ -162,6 +191,11 @@ func capture_cycle(stage: SubViewport, camera: Camera3D, actor: Node3D,
 		for i in 8:
 			player.seek(player.current_animation_length*i/8.0,true)
 			driver.sync_pose()
+			if driver is Robot:
+				var arm: Node3D = driver.parts.ForearmL if row == 2 else driver.parts.ForearmR
+				var palm := arm.to_global(Vector3(0,-.415,0))
+				camera.position = palm + Vector3(0,.22,1.24)
+				camera.look_at(palm)
 			await RenderingServer.frame_post_draw
 			var frame := stage.get_texture().get_image()
 			if not frame or frame.is_empty():
