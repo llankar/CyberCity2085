@@ -170,7 +170,8 @@
         "python -m tools.verify_studio_arrivals E:/CyberCity2085-3d-runtime/previews/arrival-matrix-05 --workers 4 122 PASS. pytest tests/test_studio_native_cast.py -k 'evidence or native_studio_cast or police_records or neon_market' 28 passed, 11 deselected.",
         "python -m pytest -q tests/test_studio_cast.py tests/test_studio_native_cast.py -k 'tactical_studio_rigs or native_studio_cast or police_records or neon_market' --tb=short. 13 passed, 105 deselected. 165 cover pose checks. Police Records GPU --show-cover passed.",
         "python -m pytest -q tests/test_studio_cast.py tests/test_studio_native_cast.py -k 'tactical_studio_rigs or native_studio_cast or tailoring_rejects or police_records' --tb=short 11 passed, 109 deselected. Police Records and Ruined Downtown, 32 samples per actor per stance. GPU 84 frames, ffprobe verified.",
-        "GPU studio cast, longshot studio and native cast except arrival_returns_to_same_mission. 110 passed, 19 deselected. 205 ground samples."
+        "GPU studio cast, longshot studio and native cast except arrival_returns_to_same_mission. 110 passed, 19 deselected. 205 ground samples.",
+        "GPU studio_cast, longshot_studio, studio_native_cast excluding test_arrival_returns_to_same_mission: 133 passed, 19 deselected. Police Records and solo Longshot Neon Market Alley returns: 3 passed, 37 deselected. 16 other return cases not rerun."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -182,7 +183,8 @@
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-05/results.csv and 122 logs, docs/cinematic_arrival_checks.csv. 610 picks and returns. matrix05-Walk.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cover-five-comparison.png, motion04front-CoverStudy.png, cover-native-police.png and cover-native-police-cover.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/impact-five-04.mp4 and impact-five-04.jpg. Earlier diagnostic hit-cover-comparison.png. Impact and return in both stances.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/floor-comparison5.png, fall-front5-Death.png and fall-quarter5-Death.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/floor-comparison5.png, fall-front5-Death.png and fall-quarter5-Death.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ idle61-check.txt, idle61-comparison.png, idle61-side-Idle.png, impact-five-idle61.mp4 (1920x1080 24 fps 84 frames) and impact-five-idle61.jpg."
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -190,7 +192,8 @@
         "Full battles, alternate squads, packaged game and art acceptance stay open.",
         "Other actions, uninterrupted transitions and full campaign turns remain open. Direct dummy engine reported null material on teardown. SDL calibration warning on GPU.",
         "Check other actions, floor contact at death, robot transition on entering cover, full campaign and packaged operation. Dummy renderer null material at teardown and SDL gamepad warning persist.",
-        "Inspect smooth boot bottoms. Verify falls in actual combat, campaign and package."
+        "Inspect smooth boot bottoms. Verify falls in actual combat, campaign and package.",
+        "Review rear silhouette and idle-to-walk timing in missions. Validate other party formations, full campaign and packaged game. Artistic signoff remains open."
       ]
     },
     {

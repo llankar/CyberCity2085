@@ -352,6 +352,42 @@ func capture_cycle(stage: SubViewport, camera: Camera3D, actor: Node3D,
 			sheet.blit_rect(frame,Rect2i(0,0,480,480),Vector2i(i,row)*480)
 	return sheet.save_png(shot)
 
+func check_idle(player: AnimationPlayer, driver: Node, identity: String) -> bool:
+	var rig: Skeleton3D = driver.target
+	var hips := rig.find_bone("Pelvis")
+	var rest := rig.get_bone_global_rest(hips).origin
+	var first := Vector3.ZERO
+	var travel := 0.
+	var peak := 0.
+	player.play("Idle")
+	player.pause()
+	for i in 33:
+		player.seek(player.current_animation_length*i/32.,true)
+		driver.sync_pose(.4)
+		var shift := rig.get_bone_global_pose(hips).origin-rest
+		if i == 0:
+			first = shift
+		travel = maxf(travel,shift.distance_to(first))
+		if absf(shift.x) < .01 or absf(shift.x) > .07 or shift.y >= 0.:
+			return false
+		for side in ["L","R"]:
+			var joint := rig.find_bone("Foot"+side)
+			var ankle := rig.get_bone_global_pose(joint)
+			var goal := Vector3(.202 if side == "L" else -.202,.071,0)
+			peak = maxf(peak,ankle.origin.distance_to(goal))
+			if not ankle.basis.is_equal_approx(rig.get_bone_global_rest(joint).basis):
+				return false
+		if i == 32 and shift.distance_to(first) > .0001:
+			return false
+	var previous := rig.get_bone_global_pose(hips).origin
+	player.play("CoverStudy")
+	player.pause()
+	player.seek(0.,true)
+	driver.sync_pose()
+	var jump := previous.distance_to(rig.get_bone_global_pose(hips).origin)
+	print("IDLE_CHECK ",identity," ",first," ",travel," ",peak," ",jump)
+	return travel > .002 and travel < .009 and peak < .002 and jump < .0001
+
 func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> bool:
 	var rig: Skeleton3D = driver.target
 	if driver.curl_meshes.size() != 2:
@@ -492,4 +528,4 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 		print("ARRIVAL_RESTORED")
 	print("STANCE_CHECKED 33")
 	print("CHECKED_CLIPS ",count)
-	return true
+	return check_idle(player,driver,identity)

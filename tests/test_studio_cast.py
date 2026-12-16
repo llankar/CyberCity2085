@@ -87,6 +87,7 @@ def test_tactical_studio_rigs():
     assert result.returncode == 0 and "ERROR:" not in log, log
     for agent in ("longshot", "rook", "oracle", "null"):
         assert f"RETARGET {agent} Idle 17" in log, log
+        assert f"IDLE_CHECK {agent} " in log, log
         assert f"LOWER_GARMENTS {agent} 20" in log, log
         assert f"COVER_CHECKED {agent} 33" in log, log
     assert "COVER_CHECKED robot 33" in log, log

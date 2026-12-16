@@ -24,6 +24,15 @@ var root_rest: Vector3
 var cover_lead := 1.
 var stance := Legs.new()
 var upright := {}
+# Lateral load, hip drop, shoulder yaw and forward pitch in metres/radians.
+const POSTURES := {
+	"longshot": Vector4(.048,-.018,-.22,.025),
+	"rook": Vector4(-.033,-.032,.16,.074),
+	"oracle": Vector4(.019,-.012,.075,-.036),
+	"null": Vector4(-.058,-.024,-.19,.058),
+}
+var posture: Vector4
+var rest_shift := Vector3.ZERO
 var hand_props: Node3D
 var arrival := false
 var arrival_transform := Transform3D.IDENTITY
@@ -35,6 +44,7 @@ func bind(actor: Node3D, identity: String) -> bool:
 	if not PROFILES.has(identity):
 		return false
 	var profile: Array = PROFILES[identity]
+	posture = POSTURES[identity]
 	if actor.get_meta("catalogue_model_key","") != "individual/" + profile[0]:
 		return false
 	var rigs := actor.find_children("*","Skeleton3D",true,false)
@@ -159,7 +169,7 @@ func cover_pose(t: float, impact: float) -> void:
 	var lead := cover_lead
 	if not fringe.is_empty():
 		Human.sway(fringe,.23+.14*t+.24*impact,.29+.16*t+.17*impact)
-	var shift := Vector3(.064*lead,-.31,-.183)*t
+	var shift := rest_shift.lerp(Vector3(.064*lead,-.31,-.183),t)
 	target.set_bone_pose_position(pelvis,target.get_bone_rest(pelvis).origin+shift)
 	var turn := Basis(Vector3.UP,lead*(-.27*t+.24*impact))
 	var chest := turn*Basis(Vector3.RIGHT,.095+.51*t-.32*impact)
@@ -220,19 +230,36 @@ func catalogue_pose(impact: float) -> void:
 	var offset := point("Pelvis")-source.get_bone_global_rest(joints.Pelvis).origin
 	var walking := player.assigned_animation == "Walk"
 	var planted := not arrival and player.assigned_animation in ["Idle","Hit"]
+	var lean := Basis.IDENTITY
 	var phase := 0.0
 	if walking:
 		phase = TAU*player.current_animation_position/player.get_animation("Walk").length
 		offset = Vector3(.022*sin(phase),-.037-.022*cos(2*phase),0)
 	elif planted:
 		# The donor's stance is much wider on impact than at rest.
-		offset = Vector3(-.018*cover_lead,-.04,-.045)*impact*BODY_SCALE
+		var breath := 0.
+		if player.assigned_animation == "Idle":
+			var cycle := TAU*player.current_animation_position/player.get_animation("Idle").length
+			breath = sin(cycle+posture.z*10.)-sin(posture.z*10.)
+		rest_shift = Vector3(posture.x+.003*breath,posture.y-.002*breath,-.24*posture.w)
+		offset = rest_shift.lerp(Vector3(-.018*cover_lead,-.04,-.045),impact)*BODY_SCALE
+		lean = Basis.from_euler(Vector3(posture.w+.01*breath,posture.z,posture.x*.96)*(1.-impact))
 	if not fringe.is_empty():
 		Human.sway(fringe,.26+.17*sin(phase-.61)+.055*cos(2*phase) if walking else .23,
 				.32+.23*sin(phase-1.11)+.046*cos(2*phase-.6) if walking else .29)
 	target.set_bone_pose_position(pelvis,target.get_bone_rest(pelvis).origin+offset/BODY_SCALE)
 	for label: String in ["Pelvis","Spine","Chest","Neck","Head"]:
-		rotate_joint(label,Basis.IDENTITY if planted and label == "Pelvis" else delta_basis(label))
+		if planted and label == "Pelvis":
+			rotate_joint(label,Basis.IDENTITY)
+		else:
+			var motion := delta_basis(label)
+			if planted:
+				# Counterbalance the loaded hip without turning the gaze away.
+				var amount := 1. if label == "Chest" else (.63 if label == "Spine" else .28)
+				motion = Basis.IDENTITY.slerp(lean,amount)*motion
+				if rigify and label in ["Neck","Head"]:
+					motion = Basis(Vector3.RIGHT,(-.22 if label == "Head" else -.12)*(1.-impact))*motion
+			rotate_joint(label,motion)
 	for side: String in ["L","R"]:
 		var sign_x := 1.0 if side == "L" else -1.0
 		if walking:
@@ -252,6 +279,18 @@ func catalogue_pose(impact: float) -> void:
 			upper = chest*Vector3(.06*sign_x,-.23,.04)
 			lower = chest*Vector3(-.055*sign_x,.055,.24)
 		var torso := delta_basis("Chest")
+		if planted:
+			# Let the hand on the weighted side fall past the coat hem.
+			# Rook keeps both elbows loose, Oracle keeps one hand up.
+			var relaxed := sign_x*posture.x > 0. or rigify
+			var arm_rest := 1. if relaxed else (.22 if face.name == "OracleBody" else .64)
+			var amount := arm_rest*(1.-impact)
+			# Counter the depth change caused by the shoulder turn.
+			var shoulder := target.get_bone_global_pose(target.find_bone("Arm"+side)).origin
+			var reach := clampf(.031-.58*shoulder.z+.22*posture.w,-.036,.084)
+			upper = lean*upper.lerp(Vector3(.085*sign_x,-.23,reach),amount)
+			lower = lean*lower.lerp(Vector3(.024*sign_x,-.23,.12+reach),amount)
+			torso = lean*torso
 		var base := delta_basis("Pelvis")
 		aim("Arm"+side,Vector3(.123*sign_x,-.176,.003),upper,torso)
 		aim("Forearm"+side,Vector3(.118*sign_x,-.104,.163),lower,torso)
