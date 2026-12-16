@@ -178,6 +178,18 @@ def prepare_resume_payload(game_state, mission, session_id):
     if map_path and (model := resolve_3d_map(map_path)) is not None:
         payload['resume_model_3d'] = Path(model).resolve().as_posix()
     payload['resume_snapshot'] = deepcopy(snapshot)
+    # Older deployments predate visual IDs. Keep the signed squad payload
+    # untouched and recover appearances from its original custody record.
+    if any('primary_visual' not in row for row in payload.get('squad', [])):
+        payload['resume_snapshot']['deployed_visuals'] = {
+            entry['agent_name']: {item['slot']: item['id'] for item in entry['items']
+                                  if item['slot'] in ('primary_weapon', 'sidearm')}
+            for entry in record.get('equipment_snapshot') or []
+        }
+        from game.management.equipment import default_equipment_catalog
+        actions = {item.id: item.action_name for item in default_equipment_catalog()["sidearm"]}
+        for slots in payload['resume_snapshot']['deployed_visuals'].values():
+            slots["sidearm_action"] = actions.get(slots.get("sidearm"), "")
     return payload
 
 

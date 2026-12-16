@@ -14,6 +14,24 @@ from game.combat.godot_bridge import (
 from tools.verify_studio_arrivals import assess, prepare, run, studio_deployment
 
 
+def test_all_equipped_visuals_in_godot():
+    from game.management.equipment import default_equipment_catalog
+
+    engine = find_godot_executable()
+    if not engine:
+        pytest.skip("Godot is required")
+    catalog = default_equipment_catalog()
+    items = [item.id for slot in ("primary_weapon", "sidearm") for item in catalog[slot]]
+    result = subprocess.run(
+        [engine, "--headless", "--quit-after", "5", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
+         "--script", "res://tests/studio_equipment.gd", "--", *items],
+        capture_output=True, text=True, timeout=30,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "SCRIPT ERROR" not in log, log
+    assert [line.split()[1] for line in log.splitlines() if line.startswith("ITEM_VISUAL ")] == items
+
+
 def studio_handoff(path: Path, filename: str) -> Path:
     entry = next(m for m in build_battle_map_catalog() if m.filename == filename)
     if not resolve_3d_map(entry.path):

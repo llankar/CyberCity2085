@@ -5,6 +5,21 @@ const Robot = preload("res://scripts/studio_tactical_robot.gd")
 const ROLES := {"rook":"samurai","oracle":"psi","null":"psi","longshot":"sniper","wraith-7":"robot"}
 static var tactical_shaders := {}
 
+static func displayed_item(unit: Dictionary) -> String:
+	var primary := str(unit.get("primary_visual",""))
+	return primary if not primary.is_empty() else str(unit.get("sidearm_visual",""))
+
+static func select_visual(actor: Node3D, selection: String) -> void:
+	var driver: Node = actor.get_meta("studio_driver")
+	if driver.arrival or driver.action_visual:
+		return
+	var use_secondary := not selection.is_empty() and selection == str(actor.get_meta("studio_sidearm_action"))
+	var next: Node3D = actor.get_meta("studio_sidearm" if use_secondary else "studio_primary")
+	if driver.carry != next:
+		driver.carry.hide()
+		driver.carry = next
+		driver.sync_pose()
+
 static func install(actor: Node3D, unit: Dictionary, layer: int, priority: int) -> bool:
 	var identity := str(unit.get("name","")).strip_edges().to_lower()
 	if not ROLES.has(identity) or ROLES[identity] != str(unit.get("role","")).strip_edges().to_lower():
@@ -18,6 +33,26 @@ static func install(actor: Node3D, unit: Dictionary, layer: int, priority: int) 
 	if not bound:
 		driver.free()
 		return false
+	# A visual prop only. Keep the catalogue action nodes and pick bounds intact.
+	var item := displayed_item(unit)
+	actor.set_meta("studio_item",item)
+	var carry := preload("res://scripts/studio_arrival_prop.gd").build(item)
+	if carry:
+		carry.name = "StudioCarry"
+		carry.hide()
+		driver.source.add_child(carry)
+		driver.carry = carry
+		var secondary := str(unit.get("sidearm_visual",""))
+		if not secondary.is_empty() and secondary != item:
+			var other := preload("res://scripts/studio_arrival_prop.gd").build(secondary)
+			if other:
+				other.name = "StudioSidearm"
+				other.hide()
+				driver.source.add_child(other)
+				actor.set_meta("studio_primary",carry)
+				actor.set_meta("studio_sidearm",other)
+				actor.set_meta("studio_sidearm_action",str(unit.get("sidearm_action","")))
+		driver.sync_pose()
 	actor.set_meta("studio_identity",identity)
 	actor.set_meta("studio_driver",driver)
 	var model: Node3D = driver.studio_model

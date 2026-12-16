@@ -95,8 +95,11 @@ func begin(scene: Node) -> bool:
 	end = actor.position-forward*minf(.72,distance*.3)
 	previous_clip = player.assigned_animation
 	previous_time = player.current_animation_position
-	guest_prop = preload("res://scripts/studio_arrival_prop.gd").build()
-	driver.source.add_child(guest_prop)
+	if driver.carry:
+		guest_prop = driver.carry.duplicate() as Node3D
+		guest_prop.name = "ArrivalProp"
+		guest_prop.show()
+		driver.source.add_child(guest_prop)
 	name = "StudioArrival"
 	camera = Camera3D.new()
 	view = SubViewport.new()
@@ -200,7 +203,22 @@ func begin(scene: Node) -> bool:
 		lower_arc = 6.4
 	elif scene.handoff.get("map",{}).get("key","") == "city-exterior-city-exterior-billboard-avenue" and identity == "null":
 		lower_arc = 6.2
+	# Leave more space below the face for long inventory silhouettes.
+	if guest_prop:
+		var mesh := guest_prop.get_child(0) as MeshInstance3D
+		var span := mesh.get_aabb().size.z
+		if lower_arc > 0.:
+			lower_arc += clampf((span-.24) * (31. if identity == "wraith-7" else 23.),0.,13.)
 	fit_opening()
+	if guest_prop and lower_arc == 0.:
+		var shell := guest_prop.get_child(0) as MeshInstance3D
+		var extent := (shell.transform * shell.get_aabb()).end.z
+		var desired := clampf(4. + (extent-.18)*22.,4.,18.)
+		# Use a single continuous camera move that fits the whole route.
+		for fraction in [1.,.75,.5,.25,0.]:
+			lower_arc = desired*fraction
+			if floor_in_frame(101):
+				break
 	var holo_square: bool = scene.handoff.get("map",{}).get("key","") == "city-district-city-district-holo-square"
 	var deck: bool = scene.handoff.get("map",{}).get("key","") == "city-interior-city-interior-command-deck"
 	# Sweep the framing once so scenery stays stable during the dolly.
@@ -682,25 +700,24 @@ func conceal(item: Node3D) -> void:
 func fit_opening() -> void:
 	# Pick one lens adjustment for the entire approach. Clamping individual
 	# frames near a corner would cause visible changes in zoom speed.
+	for strength in [1.,.75,.5,.25]:
+		opening_scale = strength
+		if floor_in_frame(59):
+			return
+	opening_scale = 0.
+
+func floor_in_frame(samples: int) -> bool:
 	var limits := Vector2(field.GRID_COLS,field.GRID_ROWS)*.5
 	var floor_plane := Plane(Vector3.UP,0.)
 	var screen := Vector2(view.size)
 	var corners := [Vector2.ZERO,Vector2(screen.x,0),screen,Vector2(0,screen.y)]
-	for strength in [1.,.75,.5,.25]:
-		opening_scale = strength
-		var fits := true
-		for i in 59:
-			frame_shot(i/24.)
-			for corner in corners:
-				var hit = floor_plane.intersects_ray(camera.global_position,camera.project_ray_normal(corner))
-				if hit == null or absf(hit.x) > limits.x-.01 or absf(hit.z) > limits.y-.01:
-					fits = false
-					break
-			if not fits:
-				break
-		if fits:
-			return
-	opening_scale = 0.
+	for i in samples:
+		frame_shot(i/24.)
+		for corner in corners:
+			var hit = floor_plane.intersects_ray(camera.global_position,camera.project_ray_normal(corner))
+			if hit == null or absf(hit.x) > limits.x-.01 or absf(hit.z) > limits.y-.01:
+				return false
+	return true
 
 func frame_shot(time: float) -> void:
 	var t := clampf(time/3.3,0,1)
@@ -813,7 +830,7 @@ func frame_shot(time: float) -> void:
 		camera.fov = lerpf(36. if wide and not inner_lane else 34.,21.,approach)
 	camera.look_at(focus)
 	if lower_arc > 0.:
-		var extra := lower_arc*smoothstep(1.35,3.8,time)
+		var extra := lower_arc*smoothstep(.72 if robotic else 1.35,3.48 if robotic else 3.8,time)
 		camera.fov += extra
 		camera.rotate_object_local(Vector3.RIGHT,-deg_to_rad(extra*.5))
 

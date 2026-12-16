@@ -90,6 +90,9 @@ func run() -> void:
 	assert(scene._cell_position(scene.player_units[0]) != origin)
 	var handoff: Dictionary = scene.handoff.duplicate(true)
 	handoff.resume_snapshot = snapshot.duplicate(true)
+	# Legacy or stale cosmetic data must give way to the deployed loadout.
+	handoff.resume_snapshot.state.player_units[0].erase("primary_visual")
+	handoff.resume_snapshot.state.player_units[0]["sidearm_visual"] = "obsolete_fixture"
 	if not resume_model.is_empty():
 		assert((scene.visual_mode and scene._battlefield.has_environment_model()) == ("--qa-native-start" in args))
 		handoff["resume_model_3d"] = resume_model

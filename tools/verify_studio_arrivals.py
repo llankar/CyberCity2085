@@ -14,6 +14,7 @@ from game.combat.godot_bridge import (
     write_godot_combat_handoff,
 )
 from game.gamestate import GameState
+from game.management.equipment import equip_starter_loadout
 from game.mission_templates import MissionTemplate
 
 
@@ -33,6 +34,8 @@ def studio_deployment(squad=DEFAULT_SQUAD):
         raise ValueError("Expected distinct studio agents")
     # Deployment follows roster order. Keep unselected agents in reserve.
     roster = {name.lower(): Character(name, role=role) for name, role in ROSTER.items()}
+    for member in roster.values():
+        equip_starter_loadout(member.loadout, member.role)
     active = [roster[key] for key in squad]
     reserves = [actor for key, actor in roster.items() if key not in squad]
     state = GameState(characters=active + reserves, selected_agent_names=[c.name for c in active])

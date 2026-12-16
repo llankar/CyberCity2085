@@ -6,6 +6,9 @@ const SCALE := 1.25
 var player: AnimationPlayer
 var studio_model: Node3D
 var source: Skeleton3D
+var carry: Node3D
+var holding := false
+var action_visual := false
 var arrival := false
 var arrival_transform := Transform3D.IDENTITY
 var parts := {}
@@ -108,6 +111,9 @@ func sync_pose(delta := 0.) -> void:
 	if player.assigned_animation == "CoverStudy" and stance.previous == "Idle":
 		remember_upper_body()
 	var weight := stance.cover_weight(player,delta)
+	if carry:
+		carry.visible = not arrival and (action_visual or player.assigned_animation in ["Idle","Walk","CoverStudy","Hit"])
+	holding = (arrival and (carry != null or not get_parent().has_meta("studio_item"))) or (carry != null and carry.visible)
 	# Two top-level pivots. Children inherit translation down their own
 	# segment chain, and receive the catalogue rotation in model space.
 	parts.Pelvis.position = motion("Pelvis")*Vector3(0,1,0)/SCALE
@@ -156,7 +162,12 @@ func sync_pose(delta := 0.) -> void:
 		parts.Pelvis.position.y += lift
 		parts.Chassis.position.y += maxf(lift,floor_lift(parts.Chassis))
 
-	if arrival:
+	if holding and action_visual:
+		var hand: Vector3 = source.to_local(parts.ForearmR.to_global(Vector3(0,-.415,0)))
+		var pose: Basis = (source.global_basis.inverse()*parts.ForearmR.global_basis).orthonormalized()
+		arrival_transform = Transform3D(pose*Basis(Vector3.RIGHT,2.1)*1.58,hand)
+		carry.transform = arrival_transform
+	elif holding:
 		var frame := source.global_basis * SCALE
 		parts.ArmR.global_basis = frame * Basis(Vector3.RIGHT,-.21)
 		var lift := .035*sin(phase+.6) if walking else 0.
@@ -164,6 +175,8 @@ func sync_pose(delta := 0.) -> void:
 		var hand: Vector3 = source.to_local(parts.ForearmR.to_global(Vector3(0,-.415,0)))
 		var mount := Basis(Vector3.RIGHT,lift)
 		arrival_transform = Transform3D(mount*Basis(Vector3.RIGHT,-.11)*1.58,hand)
+		if carry and carry.visible:
+			carry.transform = arrival_transform
 
 func pose_hands(phase: float, walking: bool, weight: float) -> void:
 	# Resolve each hinge from the sampled clip time so a seek or a skipped
@@ -171,7 +184,7 @@ func pose_hands(phase: float, walking: bool, weight: float) -> void:
 	for side: String in ["L","R"]:
 		var sign_x := 1. if side == "L" else -1.
 		var beat := phase + (PI if side == "R" else 0.)
-		var held := arrival and side == "R"
+		var held := holding and side == "R"
 		var relax := .0
 		if not held:
 			if walking:

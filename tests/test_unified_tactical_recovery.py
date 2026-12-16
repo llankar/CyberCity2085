@@ -28,6 +28,33 @@ def snapshot_for(record):
         player_units=units,enemy_units=[],vehicle_units=[],objective=dict(cell=[5,6])))
 
 
+def test_legacy_loadout_visuals_use_original_manifest_without_changing_squad(tmp_path):
+    state, mission, session, _ = scenario(tmp_path, armed=True)
+    record = state.combat_sessions[session["session_id"]]
+    path = Path(session["snapshot_path"]).with_name("handoff.json")
+    original = json.loads(path.read_text(encoding="utf-8"))
+    for unit in original["squad"]:
+        unit.pop("primary_visual")
+        unit.pop("sidearm_visual")
+        unit.pop("sidearm_action")
+    legacy = tmp_path / "legacy.json"
+    atomic_json(legacy, original)
+    _, old = create_session(state, mission, legacy)
+    archived = state.combat_sessions[old["session_id"]]
+    atomic_json(old["snapshot_path"], snapshot_for(archived))
+    state.characters[0].loadout.equip("primary_weapon", None)
+    payload = prepare_resume_payload(state, mission, old["session_id"])
+    assert payload["squad"] == original["squad"]
+    expected = {item["slot"]: item["id"] for item in record["equipment_snapshot"][0]["items"]
+                if item["slot"] in ("primary_weapon", "sidearm")}
+    expected["sidearm_action"] = state.characters[0].loadout.sidearm.action_name
+    assert payload["resume_snapshot"]["deployed_visuals"]["Vera"] == expected
+    resumed = tmp_path / "legacy-resume.json"
+    atomic_json(resumed, payload)
+    _, new = create_session(state, mission, resumed)
+    assert new["handoff_fingerprint"] == old["handoff_fingerprint"]
+
+
 def test_resumed_session_returns_original_equipment_with_migrated_identity(tmp_path):
     from game.combat.godot_resolution import resolve_godot_result
 

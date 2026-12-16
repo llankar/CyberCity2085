@@ -1968,3 +1968,42 @@ With CYBERCITY_TEST_STUDIO_GPU=1 run pytest tests/test_studio_native_cast.py
 CYBERCITY_STUDIO_REEL_DIR to this directory for pytest
 tests/test_studio_dialogue_edit.py (6 passed). No full campaign test.
 Next review tactical equipment at close zoom across the five actors.
+
+### Deployed equipment in tactical scenes v261
+
+The five studio actors receive primary and secondary catalogue IDs from
+the deployed character, including a separate label for the secondary
+selection. A missing primary falls back to the secondary. Empty or unknown
+catalogue IDs do not invent a carried model. The arrival copies the
+displayed mesh. The board hides that copy during the shot, then displays
+the corresponding tactical model again. Selection, animation, cover and
+return share the visual state. No changes to combat rules or save files.
+Older missions can recover missing IDs from the original equipment record
+without changing the deployment fingerprint. Without a record the visual
+stays absent. Standalone QA characters now start with real starter kits.
+
+Evidence under E:/CyberCity2085-3d-runtime/previews/longshot-closeup.
+Read only the equipment from the current roster for the server room fixture.
+Rook and Wraith-7 shared plasma_carbine, Longshot had sniper_rifle, Oracle
+and Null shared katana. Inspected intro259.png at three times for all five
+solo intros and switch260.png for primary, secondary and restored primary.
+Secondary IDs in row order were mono_knife, shock_pistol, plasma_pistol,
+shock_pistol and plasma_pistol. pose257.mp4 shows 360 sampled tactical poses
+at 720x720, 24 fps. See pose257.png. These are isolated samples of idle,
+walk and cover clips. They do not prove the quality of every transition.
+Shared icon families have distinct finishes. The longest profiles and left
+arm motion still need review. Removed 289987096 bytes of duplicate frames
+after verifying the retained videos. SDL controller warnings and occasional
+ObjectDB exit warnings occurred during standalone capture.
+
+Run pytest tests/test_unified_tactical_recovery.py with Godot on PATH
+(57 passed). With CYBERCITY_TEST_STUDIO_GPU=1 run pytest
+tests/test_godot_combat_bridge.py tests/test_studio_native_cast.py -k
+'test_godot_combat_bridge or test_native_studio_cast or all_equipped_visuals
+or (arrival_returns_to_same_mission and (check-shell or skip-glance or check-footfall))'
+on one line. 56 passed, 135 deselected, 13 subtests passed. The same three
+native cast cases passed again after adding clip checks, 158 deselected.
+The catalogue test builds all 15 appearances. It does not approve their art.
+No full campaign or packaged executable test. Prior 122-map gallery and
+matrix predate this change. Refresh with equipped actors before sign-off.
+No additional artistic approvals. Dialogue 2/5, arrivals 0/122, tasks 0/9.

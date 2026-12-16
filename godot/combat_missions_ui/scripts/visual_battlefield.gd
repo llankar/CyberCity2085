@@ -531,6 +531,8 @@ func _update_environment_uvs(camera: Camera3D) -> void:
 func weapon_animation_action(key: String, action_name: String, fallback: String) -> String:
 	var actor: Node3D = _actor_models.get(key, {}).get("model")
 	if is_instance_valid(actor):
+		if actor.has_meta("studio_sidearm"):
+			preload("res://scripts/studio_battle_cast.gd").select_visual(actor, action_name)
 		if action_name == "Plasma Burst" and actor.has_meta("carbine_muzzle"):
 			return "carbine_fire"
 		if action_name == "Silent Kill" and actor.has_meta("knife_equipment"):
@@ -640,8 +642,8 @@ func pick_native_combatant(screen_point: Vector2) -> Node2D:
 	return selected
 
 
-func sync_environment_actors(tokens: Dictionary, active_key: String) -> void:
-	_sync_environment_actors(tokens, active_key)
+func sync_environment_actors(tokens: Dictionary, active_key: String, selection := "") -> void:
+	_sync_environment_actors(tokens, active_key, "", selection)
 
 func sync_environment_actor(tokens: Dictionary, key: String) -> void:
 	_sync_environment_actors(tokens, "", key)
@@ -651,7 +653,7 @@ func actor_animation_player(key: String) -> AnimationPlayer:
 	return actor.get_meta("animation_player", null) as AnimationPlayer if is_instance_valid(actor) else null
 
 
-func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key := "") -> void:
+func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key := "", selection := "") -> void:
 	if not has_environment_model():
 		return
 	# All actors share the same non-orthogonal projection in this sync.
@@ -718,6 +720,8 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 			token.queue_redraw()
 			_actor_models[key] = {"token": token, "model": model}
 		var actor: Node3D = _actor_models[key].model
+		if sample_key.is_empty() and actor.has_meta("studio_sidearm"):
+			preload("res://scripts/studio_battle_cast.gd").select_visual(actor, selection if key == active_key else "")
 		token.native_health_top = health_height_scale * float(actor.get_meta("health_height", 0.0))
 		var uv := inverse * Vector2(token.position)
 		var target := Vector3(uv.x * GRID_COLS - GRID_COLS * .5, 0,
@@ -1346,17 +1350,21 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 					actor.get_meta("studio_driver").source.reset_bone_poses()
 				if restart and not looped:
 					player.stop()
-				var equipment_drawn := action == "fire" and pattern in patterns
+				# Keep the selected cosmetic on its animated rig through the clip.
+				var custom := actor.has_meta("studio_driver") and action in ["fire","carbine_fire","melee","knife_melee"]
+				if actor.has_meta("studio_driver"):
+					actor.get_meta("studio_driver").action_visual = custom
+				var equipment_drawn := action == "fire" and pattern in patterns and not custom
 				for prop: Node3D in actor.get_meta("drawn_equipment", []):
 					prop.visible = equipment_drawn
 				for prop: Node3D in actor.get_meta("carbine_equipment", []):
-					prop.visible = action == "carbine_fire" and pattern in patterns
+					prop.visible = not custom and action == "carbine_fire" and pattern in patterns
 				for prop: Node3D in actor.get_meta("holstered_equipment", []):
 					prop.visible = not equipment_drawn
 				for prop: Node3D in actor.get_meta("melee_equipment", []):
-					prop.visible = action in ["melee", "servo_punch"] and pattern in patterns
+					prop.visible = not custom and action in ["melee", "servo_punch"] and pattern in patterns
 				for prop: Node3D in actor.get_meta("knife_equipment", []):
-					prop.visible = action == "knife_melee" and pattern in patterns
+					prop.visible = not custom and action == "knife_melee" and pattern in patterns
 				for prop: Node3D in actor.get_meta("heal_equipment", []):
 					prop.visible = action == "heal" and pattern in patterns
 				for prop: Node3D in actor.get_meta("throw_equipment", []):

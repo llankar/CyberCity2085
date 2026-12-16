@@ -47,6 +47,9 @@ var departure_hips := Vector3.ZERO
 var landing_pose := {}
 var landing_hips := Vector3.ZERO
 var hand_props: Node3D
+var carry: Node3D
+var holding := false
+var action_visual := false
 var arrival := false
 var arrival_transform := Transform3D.IDENTITY
 var props_were_visible := false
@@ -197,6 +200,11 @@ func plant(side: String, sign_x: float, ankle: Vector3) -> void:
 	aim("Shin"+side,foot-shin,axis-knee,Basis.IDENTITY)
 	rotate_joint("Foot"+side,stance.foot_frame(sign_x))
 
+func roll_sleeve(lower: Vector3) -> void:
+	var arm := target.find_bone("ForearmR")
+	var frame := target.get_bone_global_pose(arm).basis * target.get_bone_global_rest(arm).basis.inverse()
+	rotate_joint("ForearmR",Basis(lower.normalized(),1.42)*frame)
+
 func cover_pose(t: float, impact: float) -> void:
 	# Keep the fitted sleeves in front of the coat while the hips drop.
 	var pelvis := target.find_bone("Pelvis")
@@ -226,7 +234,11 @@ func cover_pose(t: float, impact: float) -> void:
 		elbow += Vector3(.076*s,.03,.072)*impact
 		wrist += Vector3(.04*s,.085,-.012)*impact
 		aim("Arm"+side,Vector3(.123*s,-.176,.003),turn*elbow,chest)
+		if holding and not action_visual and side == "R":
+			wrist = Vector3(.055,.055,.24)
 		aim("Forearm"+side,Vector3(.118*s,-.104,.163),turn*wrist,chest)
+		if holding and not action_visual and side == "R":
+			roll_sleeve(turn*wrist)
 
 func sync_pose(delta := 0.) -> void:
 	# Rook's catalogue rig additionally translates the entire skeleton.
@@ -235,6 +247,14 @@ func sync_pose(delta := 0.) -> void:
 		catalogue_root.position = root_rest
 	var entering := player.assigned_animation == "CoverStudy" and stance.previous == "Idle"
 	var weight := stance.cover_weight(player,delta)
+	if carry:
+		carry.visible = not arrival and (action_visual or player.assigned_animation in ["Idle","Walk","CoverStudy","Hit"])
+	var was_holding := holding
+	holding = (arrival and (carry != null or not get_parent().has_meta("studio_item"))) or (carry != null and carry.visible)
+	if holding != was_holding:
+		for part in curl_meshes:
+			part.set_blend_shape_value(part.find_blend_shape_by_name("Curl"),float(holding))
+			part.set_blend_shape_value(part.find_blend_shape_by_name("RelaxR"),float(not holding))
 	var fold := 0. if arrival else weight
 	if not is_equal_approx(last_fold,fold):
 		for part in coat_folds:
@@ -260,6 +280,7 @@ func sync_pose(delta := 0.) -> void:
 			for index: int in upright:
 				var start: Quaternion = upright[index]
 				target.set_bone_pose_rotation(index,start.slerp(target.get_bone_pose_rotation(index),weight))
+		sync_hand_prop()
 		return
 	upright.clear()
 	catalogue_pose(impact)
@@ -301,7 +322,7 @@ func catalogue_pose(impact: float) -> void:
 			rotate_joint(label,motion)
 	for side: String in ["L","R"]:
 		var sign_x := 1.0 if side == "L" else -1.0
-		if walking and not rigify and not (arrival and side == "R"):
+		if walking and not rigify and not (holding and side == "R"):
 			swing_arm(side,sign_x,phase)
 			continue
 		var upper := point("Forearm"+side)-point("Arm"+side)
@@ -312,17 +333,17 @@ func catalogue_pose(impact: float) -> void:
 			var folded := smoothstep(.08,.22,-sign_x*(chest.inverse()*upper).x)
 			upper = upper.lerp(chest*Vector3(.06*sign_x,-.23,.06),folded)
 			lower = lower.lerp(chest*Vector3(-.14*sign_x,.035,.23),folded)
-		if walking and rigify and not (arrival and side == "R"):
+		if walking and rigify and not (holding and side == "R"):
 			# Preserve Rook's authored swing, opening the elbow by the hem.
 			var local := delta_basis("Chest")
 			var pass_by := 1.-smoothstep(.42,.91,absf((local.inverse()*lower.normalized()).z))
 			lower = lower.normalized()+local*Vector3.RIGHT*.112*sign_x*pass_by
-		if arrival and side == "R":
+		if holding and not action_visual and side == "R":
 			var chest := delta_basis("Chest")
 			upper = chest*Vector3(.06*sign_x,-.23,.04)
 			lower = chest*Vector3(-.055*sign_x,.055,.24)
 		var torso := delta_basis("Chest")
-		if planted:
+		if planted and not (holding and side == "R"):
 			# Let the hand on the weighted side fall past the coat hem.
 			# Rook keeps both elbows loose, Oracle keeps one hand up.
 			var relaxed := sign_x*posture.x > 0. or rigify
@@ -340,10 +361,8 @@ func catalogue_pose(impact: float) -> void:
 		var base := delta_basis("Pelvis")
 		aim("Arm"+side,Vector3(.123*sign_x,-.176,.003),upper,torso)
 		aim("Forearm"+side,Vector3(.118*sign_x,-.104,.163),lower,torso)
-		if arrival and side == "R":
-			var arm := target.find_bone("ForearmR")
-			var frame := target.get_bone_global_pose(arm).basis * target.get_bone_global_rest(arm).basis.inverse()
-			rotate_joint("ForearmR",Basis(lower.normalized(),1.42)*frame)
+		if holding and not action_visual and side == "R":
+			roll_sleeve(lower)
 		if walking:
 			continue
 		if planted:
@@ -375,14 +394,19 @@ func catalogue_pose(impact: float) -> void:
 		ground_fall()
 
 	Human.gather_shoulders(target,shoulders)
-	if hand_props or arrival:
+	sync_hand_prop()
+
+func sync_hand_prop() -> void:
+	if hand_props or holding:
 		var arm := target.find_bone("ForearmR")
 		var deformation := target.get_bone_global_pose(arm)*target.get_bone_global_rest(arm).affine_inverse()
 		var palm := deformation * Vector3(-.434,1.052,.204)
-		var frame := source.get_bone_global_pose(joints.HandR).basis
-		if arrival:
+		var frame := source.get_bone_global_pose(joints.HandR).basis.orthonormalized()
+		if holding and not action_visual:
 			frame = Basis(Vector3.RIGHT,.08)
 		arrival_transform = Transform3D(frame,palm*BODY_SCALE)
+		if carry and carry.visible:
+			carry.transform = arrival_transform
 		if hand_props:
 			hand_props.transform = arrival_transform
 
@@ -442,9 +466,6 @@ func set_arrival(enabled: bool) -> void:
 	if arrival == enabled:
 		return
 	arrival = enabled
-	for part in curl_meshes:
-		part.set_blend_shape_value(part.find_blend_shape_by_name("Curl"),1.0 if enabled else 0.0)
-		part.set_blend_shape_value(part.find_blend_shape_by_name("RelaxR"),0.0 if enabled else 1.0)
 	if hand_props:
 		if enabled:
 			props_were_visible = hand_props.visible

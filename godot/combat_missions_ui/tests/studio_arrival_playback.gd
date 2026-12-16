@@ -68,8 +68,13 @@ func run() -> void:
 		return
 	var actor: Node3D = intro.actor
 	var name_tag: String = actor.get_meta("studio_identity")
+	var carry: Node3D = intro.driver.carry
+	if not carry or carry.visible:
+		push_error("Tactical accessory must be hidden during the arrival")
+		quit(1)
+		return
 	var prop: Node3D = intro.guest_prop
-	if not prop or not intro.driver.arrival or prop.get_child_count() == 0:
+	if not prop or not intro.driver.arrival or prop.get_child_count() == 0 or prop.get_meta("item_id") != carry.get_meta("item_id"):
 		quit(1)
 		return
 	var shell := prop.get_node_or_null("ArcShell") as MeshInstance3D
@@ -352,6 +357,10 @@ func run() -> void:
 			return
 	if is_instance_valid(wreck):
 		push_error("Cinematic wreck leaked into combat")
+		quit(1)
+		return
+	if not carry.visible or not carry.basis.is_conformal():
+		push_error("Tactical accessory did not replace the arrival mesh")
 		quit(1)
 		return
 	if not camera.transform.is_equal_approx(framing) or actor.get_meta("studio_driver").arrival:

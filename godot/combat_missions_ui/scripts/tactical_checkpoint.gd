@@ -180,6 +180,11 @@ static func restore(snapshot: Dictionary, scene: Node) -> void:
 			if group == "player_units":
 				var expected: Dictionary = deployed[units.size()]
 				row["base_ap"] = expected.get("base_ap", 4)
+				for slot in ["primary_visual", "sidearm_visual", "sidearm_action"]:
+					if expected.has(slot):
+						row[slot] = expected[slot]
+					else:
+						row.erase(slot)
 				var actions: Array = row.get("available_actions", [])
 				if expected.has("missiles_remaining"):
 					row["missiles_remaining"] = int(row.get("missiles_remaining", expected.missiles_remaining))

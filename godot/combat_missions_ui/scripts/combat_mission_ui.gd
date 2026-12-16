@@ -288,7 +288,7 @@ func _process(delta: float) -> void:
 				_resolve_enemy_turn()
 	if visual_mode and _battlefield.has_environment_model():
 		# Enemy movement can reveal units during this frame.
-		_battlefield.sync_environment_actors(_unit_tokens, "p%d" % active_player_index)
+		_battlefield.sync_environment_actors(_unit_tokens, "p%d" % active_player_index, selected_action if turn_side == "player" else "")
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_RESIZED and _battlefield != null and not battle_ended:
@@ -3211,11 +3211,15 @@ func _build_player_units() -> Array[Dictionary]:
 				_:        agent_actions = ["Move", "Defend", "Rifle Burst", "Pistol Shot", "Overwatch"]
 		if heavy_strike_available and not heavy_strike_used:
 			agent_actions.append("VTOL Heavy Strike")
+		var legacy: Dictionary = handoff.get("resume_snapshot", {}).get("deployed_visuals", {}).get(clean, {})
 		units.append({
 			"name":              clean,
 			"campaign_name":     str(raw_n) if raw_n != null else clean,
 			"role":              role,
 			"visual_asset":      str(agent.get("visual_asset", "")),
+			"primary_visual":    str(agent.get("primary_visual", legacy.get("primary_weapon", ""))),
+			"sidearm_visual":    str(agent.get("sidearm_visual", legacy.get("sidearm", ""))),
+			"sidearm_action":    str(agent.get("sidearm_action", legacy.get("sidearm_action", ""))),
 			"hp":                int(agent.get("hp", 30)),
 			"max_hp":            maxi(1, int(agent.get("max_hp", agent.get("hp", 30)))),
 			"stress":            int(agent.get("stress", 0)),

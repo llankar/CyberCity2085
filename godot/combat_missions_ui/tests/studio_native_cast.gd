@@ -36,6 +36,33 @@ static func verify(scene, capture: String = "") -> bool:
 		var token = scene._unit_tokens[key]
 		var actor: Node3D = field._actor_models[key].model
 		var installer = preload("res://scripts/studio_battle_cast.gd")
+		var item := installer.displayed_item(scene.handoff.squad[i])
+		if item.is_empty() or actor.get_meta("studio_item") != item or actor.get_meta("studio_driver").carry.get_meta("item_id") != item:
+			push_error("Equipment does not match deployed unit "+key)
+			return false
+		var sidearm: String = scene.handoff.squad[i].get("sidearm_visual","")
+		if not sidearm.is_empty() and item != sidearm:
+			var first: Node3D = actor.get_meta("studio_driver").carry
+			field.sync_environment_actors(scene._unit_tokens,key,scene.handoff.squad[i].sidearm_action)
+			var second: Node3D = actor.get_meta("studio_driver").carry
+			if first.visible or not second.visible or second.get_meta("item_id") != sidearm:
+				push_error("Wrong secondary on "+key)
+				return false
+			var clip := field.weapon_animation_action(key,scene.handoff.squad[i].sidearm_action,"fire") as String
+			field._update_actor_clip(actor,clip,true)
+			var animator: AnimationPlayer = field.actor_animation_player(key)
+			animator.advance(.02)
+			var owner: Node = actor.get_meta("studio_driver")
+			owner.sync_pose()
+			if not second.visible or first.visible or not check_carry(owner):
+				push_error("Selected equipment lost during clip "+key)
+				return false
+			field._update_actor_clip(actor,"idle",true)
+			animator.advance(0)
+			field.sync_environment_actors(scene._unit_tokens,"p0","Move")
+			if not first.visible or second.visible:
+				push_error("Wrong return to primary on "+key)
+				return false
 		var other: Dictionary = token.unit_data.duplicate()
 		other.name = "Recruit"
 		if installer.install(actor,other,2,101):
@@ -134,6 +161,8 @@ static func verify(scene, capture: String = "") -> bool:
 		var player: AnimationPlayer = field.actor_animation_player(key)
 		var driver: Node = actor.get_meta("studio_driver")
 		driver.sync_pose()
+		if not check_carry(driver):
+			return false
 		var planted := foot_point(driver,"L")
 		var drift := 0.
 		var sleeve := PackedFloat32Array()
@@ -175,6 +204,8 @@ static func verify(scene, capture: String = "") -> bool:
 		print("MOVE_RETURN ",key)
 		player.advance(0)
 		driver.sync_pose()
+		if not check_carry(driver):
+			return false
 		for turn in [1,-1]:
 			for fps in [0,30,60]:
 				if not check_route(scene,key,driver,step,turn,fps):
@@ -204,6 +235,8 @@ static func verify(scene, capture: String = "") -> bool:
 			return false
 		var robot: bool = actor.get_meta("studio_identity") == "wraith-7"
 		var height: float = driver.parts.Pelvis.position.y if robot else driver.target.get_bone_global_pose(driver.target.find_bone("Pelvis")).origin.y
+		if not check_carry(driver):
+			return false
 		if height > .6:
 			push_error("Cover not held "+key+" "+str(height))
 			return false
@@ -278,6 +311,8 @@ static func check_route(scene, key: String, driver: Node, step: Vector2, turn: i
 		field.sync_environment_actor(scene._unit_tokens,key)
 		driver.player.advance(0)
 		driver.sync_pose()
+		if not check_carry(driver):
+			return false
 		if i>0:
 			peak = maxf(peak,absf(angle_difference(heading,actor.rotation.y)))
 		heading = actor.rotation.y
@@ -368,5 +403,23 @@ static func check_impact(scene, key: String, driver: Node, player: AnimationPlay
 	if not robot and driver.face.get_blend_shape_value(driver.blink_index) > .001:
 		return false
 	if robot and absf(driver.hinges.Digit3L.rotation.z-finger) > .1:
+		return false
+	return true
+
+
+static func check_carry(driver: Node) -> bool:
+	var prop: Node3D = driver.carry
+	if not prop or not prop.visible or not prop.transform.is_equal_approx(driver.arrival_transform) or not prop.basis.is_conformal():
+		push_error("Missing or distorted tactical prop")
+		return false
+	var palm: Vector3
+	if driver is Robot:
+		palm = driver.parts.ForearmR.to_global(Vector3(0,-.415,0))
+	else:
+		var arm: int = driver.target.find_bone("ForearmR")
+		var pose: Transform3D = driver.target.get_bone_global_pose(arm)
+		palm = driver.target.to_global(pose * driver.target.get_bone_global_rest(arm).affine_inverse() * Vector3(-.434,1.052,.204))
+	if prop.global_position.distance_to(palm) > .002:
+		push_error("Tactical prop separated from palm "+str(prop.global_position.distance_to(palm)))
 		return false
 	return true

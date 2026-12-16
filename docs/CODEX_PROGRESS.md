@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Soixante-quatre groupes publies et verifies jusqu'a 9d8be90d2. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-TACTICAL IN_PROGRESS. v261. Equipement de la mission dans les intros et sur la carte. 15 apparences, 5 agents verifies. Revoir les poses des bras et les cadrages sur les autres cartes.
+
 - CINE-ORACLE-STUDIO IN_PROGRESS. v254. Trois quarts et montage. 8 tests passes. Revoir la coiffure et les accessoires tactiques.
 
 - CINE-INTRO IN_PROGRESS. v253. Bunker 04 et coffre 05. Sols et retour au combat. Revoir le depot 06.

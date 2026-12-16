@@ -250,6 +250,9 @@ def _agent_payload(character, deployment_bonuses: dict[str, int] | None = None) 
     return {
         "name": character.name,
         "role": character.role,
+        "primary_visual": getattr(character.loadout.primary_weapon, "id", ""),
+        "sidearm_visual": getattr(character.loadout.sidearm, "id", ""),
+        "sidearm_action": getattr(character.loadout.sidearm, "action_name", ""),
         **({"visual_asset": appearance} if appearance else {}),
         "level": stats.level,
         "hp": stats.hp,

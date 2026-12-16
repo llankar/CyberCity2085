@@ -204,6 +204,23 @@ def _mission() -> MissionTemplate:
 
 
 class GodotCombatBridgeTest(unittest.TestCase):
+    def test_equipment_visuals_follow_slots_after_reassignment(self):
+        from game.management.equipment import default_equipment_catalog
+
+        catalog = default_equipment_catalog()
+        agent = Character("Oracle", role="psi")
+        for slot in ("primary_weapon", "sidearm"):
+            for item in catalog[slot]:
+                setattr(agent.loadout, slot, item)
+                payload = _agent_payload(agent)
+                self.assertEqual(payload["primary_visual"], getattr(agent.loadout.primary_weapon, "id", ""))
+                self.assertEqual(payload["sidearm_visual"], getattr(agent.loadout.sidearm, "id", ""))
+                self.assertEqual(payload["sidearm_action"], getattr(agent.loadout.sidearm, "action_name", ""))
+            setattr(agent.loadout, slot, None)
+        empty = _agent_payload(agent)
+        self.assertEqual((empty["primary_visual"], empty["sidearm_visual"]), ("", ""))
+
+
     def test_payload_preserves_authored_encounter_size(self) -> None:
         mission = _mission()
         mission.starting_enemy_count = 8
