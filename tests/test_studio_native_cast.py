@@ -288,7 +288,8 @@ def test_rook_lip_fold_screens_green_light(tmp_path):
     ("cybercity_inner_07_corporate_lobby.png", "longshot"),
 ])
 def test_arrival_furniture_is_local_to_the_shot(tmp_path, filename, lead):
-    closing_frame(tmp_path, filename, lead, "--check-furniture", "--return-frame")
+    options = ["--check-cushions"] if filename == "city_interior_safehouse.png" else []
+    closing_frame(tmp_path, filename, lead, "--check-furniture", "--return-frame", *options)
     assert (tmp_path / "shot-tactical.png").is_file()
 
 

@@ -195,6 +195,37 @@ func run() -> void:
 			quit(1)
 			return
 	var furniture: Array = intro.dressed.duplicate()
+	var cushions: Dictionary = intro.cushion_sources.duplicate()
+	if "--check-cushions" in args:
+		var north := 0
+		for part: MeshInstance3D in cushions:
+			if not part.material_override.get_shader_parameter("rounded_pads"):
+				push_error("Missing continuous leather grain on sofa")
+				quit(1)
+				return
+			var source: Mesh = cushions[part]
+			var box := source.get_aabb()
+			var rounded := part.mesh.get_aabb()
+			if part.mesh == source or (rounded.size-box.size).length() > .009 or (
+					not box.grow(.001).encloses(rounded)):
+				push_error("Cushions changed the tactical footprint")
+				quit(1)
+				return
+			if part.name.begins_with("sofa_n "):
+				north += 1
+				var arrays := part.mesh.surface_get_arrays(0)
+				var curved := 0
+				for n: Vector3 in arrays[Mesh.ARRAY_NORMAL]:
+					if n.abs()[n.abs().max_axis_index()] < .95:
+						curved += 1
+				if curved < 200:
+					push_error("Missing rounded edges on north sofa")
+					quit(1)
+					return
+		if north != 2:
+			push_error("Missing seat or backrest")
+			quit(1)
+			return
 	if "--check-furniture" in args and furniture.is_empty():
 		push_error("Missing furniture")
 		quit(1)
@@ -332,6 +363,11 @@ func run() -> void:
 		push_error("Arrival pavement leaked onto the board")
 		quit(1)
 		return
+	for part in cushions:
+		if part.mesh != cushions[part]:
+			push_error("Safehouse sofa mesh was not restored")
+			quit(1)
+			return
 	for part in furniture:
 		if part.material_override != null or part.get_active_material(0) != part.mesh.surface_get_material(0):
 			push_error("Arrival finish leaked onto the board")

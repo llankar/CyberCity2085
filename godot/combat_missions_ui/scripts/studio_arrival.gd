@@ -24,6 +24,7 @@ var industrial := preload("res://scripts/studio_industrial.gd").new()
 var apron: MeshInstance3D
 var street: MeshInstance3D
 var dressed: Array[MeshInstance3D] = []
+var cushion_sources := {}
 var dressed_surfaces: Dictionary = {}
 var foundations: Array[MeshInstance3D] = []
 var market_deck: MeshInstance3D
@@ -308,6 +309,10 @@ func dress_scenery(stage: SubViewport) -> void:
 		finish.set_shader_parameter("enamel",enamel)
 		finish.set_shader_parameter("dye",source.albedo_color)
 		finish.set_shader_parameter("finish_map",preload("res://scripts/studio_materials.gd").texture_for("hide" if padded else "alloy"))
+		if padded and map_key == "city-interior-city-interior-safehouse" and part.name.begins_with("sofa_"):
+			finish.set_shader_parameter("rounded_pads",true)
+			cushion_sources[part] = part.mesh
+			part.mesh = preload("res://scripts/studio_cushions.gd").build(box)
 		part.material_override = finish
 		dressed.append(part)
 
@@ -578,6 +583,9 @@ func finish(natural_end := false) -> void:
 	for part in dressed:
 		part.material_override = null
 	dressed.clear()
+	for part in cushion_sources:
+		part.mesh = cushion_sources[part]
+	cushion_sources.clear()
 	for wall in dressed_surfaces:
 		wall.set_surface_override_material(dressed_surfaces[wall],null)
 	dressed_surfaces.clear()

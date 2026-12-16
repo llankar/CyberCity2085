@@ -7,6 +7,7 @@ uniform vec3 extent;
 uniform vec3 centre;
 uniform vec4 dye : source_color;
 uniform bool padded;
+uniform bool rounded_pads;
 uniform bool support;
 uniform bool enamel;
 varying vec3 point;
@@ -24,6 +25,18 @@ void fragment() {
 	float margin = min(edge.x,edge.y);
 	float aa = max(fwidth(margin),.001);
 	vec4 finish = texture(finish_map,uv*(padded ? 2.4 : 1.15));
+	if (rounded_pads) {
+		// Blend the three grain projections over the curved returns. A
+		// hard change of UV axis caused glints in the bump derivative.
+		vec3 weight = face*face;
+		weight /= max(dot(weight,vec3(1.)),.001);
+		finish = texture(finish_map,point.zy*2.4)*weight.x
+			+ texture(finish_map,point.xz*2.4)*weight.y
+			+ texture(finish_map,point.xy*2.4)*weight.z;
+		// Distance to the second nearest face, continuous at each edge.
+		margin = max(min(gap.x,gap.y),min(max(gap.x,gap.y),gap.z));
+		aa = max(fwidth(margin),.001);
+	}
 	vec3 hue = dye.rgb;
 	float relief = finish.b;
 	if (padded) {
@@ -37,6 +50,9 @@ void fragment() {
 		float tuft = 1.-smoothstep(.007,.063+aa,abs(fract(along/bay*4.)-.5)*bay*.25);
 		hue *= (.47+.48*finish.r)*(1.-.55*dent+.28*cord-.10*tuft);
 		relief += 2.4*cord-7.*dent-1.6*tuft;
+		if (rounded_pads) {
+			relief = finish.b+.46*cord-.82*dent-.48*tuft;
+		}
 		ROUGHNESS = .47+.34*finish.g;
 	} else {
 		float rim = 1.-smoothstep(.004,.012+aa,margin);

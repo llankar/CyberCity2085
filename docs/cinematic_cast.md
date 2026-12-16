@@ -1099,3 +1099,7 @@ Rebuilt the swept forelock and faded temples. Fixed temple ends now turn back at
 ### Blacksite Lab v173
 
 Replaced the cyan flats during the shot with curved highlights and etched depth scales over frosted liners. The GLB is unchanged. Tested chamber and collar count, texture binding, visible marks and restoration. Inspected 20 samples of the 111-frame 1080p24 silent clip through the board reveal at frame 101. Grey platform sides remain flat. Mixed gallery contains 122 verified hashes, no artistic signoff. Controller not tested.
+
+### Safehouse v174
+
+Split the rectangular proxies into rounded individual pads during arrival. Preserved original meshes for the board. First crop showed sparkling white seams. Blending three grain projections removed them. Reviewed 20 samples of the 111-frame 1080p24 silent film including return at frame 101. Checked both north sofa panels, curved normals, extents and restored mesh identity. Table shadow still blurred. No overall approval or controller validation.

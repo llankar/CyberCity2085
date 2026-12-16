@@ -28,7 +28,7 @@ city-interior-city-interior-medical-clinic,oracle,f46c58540bc19cee0b424d106c701b
 city-interior-city-interior-penthouse-atrium,wraith-7,664c548a86cc74aa3670ae1fd8458ef64865b29eb6b32cf7489ceb7572a912ea,MOTION_PENDING,Épaulières dans le cadre devant la table.
 city-interior-city-interior-police-records,oracle,fd33db53fc731489aa7804c3a7cf3d3210e44b6da59e1b84ca1c317f0eff616a,MOTION_PENDING,Épaule jaune détachée de la cloison.
 city-interior-city-interior-research-lab,wraith-7,0d95551985c7e6ea21feb16cf04ccd914ccc26852be26adff7bcc39a3aa777f8,REWORK,Paillasses trop uniformes au premier plan.
-city-interior-city-interior-safehouse,rook,751ff51b5cb99e571ae4f11f052f32153044fed6f5245d57cbb4b994fa149f89,REWORK,"Coutures visibles près de Rook, angles du dossier trop vifs."
+city-interior-city-interior-safehouse,rook,efd7bc3ee4d7c9e2554da90f1b306280d681ced390d749139f260b8126d71f8e,MOTION_PENDING,Assise et dossier arrondis en volume. Revoir les ombres sous le mobilier.
 city-interior-city-interior-server-room,oracle,eeb8ab48b901be4a81740e9b6dabb17fdbf489ac331fadc287a701cb9aea920e,REWORK,Tache floue au premier plan gauche.
 city-rooftop-city-rooftop-skybridge-spine,oracle,850d66e1e8110f791c5747a70d230dcdc8ddac249ec1cd2cba3ccab9a6b7b41f,MOTION_PENDING,Épaules sur fond de terrasse dégagé.
 city-transit-city-transit-freight-yard,wraith-7,4b8a2696648157de7421727f452e57a8c2fb0dfea28db6d649a672e347f0bb3b,MOTION_PENDING,Visière sur fond de tôle nervurée.
