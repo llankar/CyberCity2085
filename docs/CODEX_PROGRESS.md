@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Vingt-trois groupes publies et verifies jusqu'a 4010798bc. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-MATERIALS / CINE-ORACLE-STUDIO / CINE-LONGSHOT-STUDIO IN_PROGRESS. Col en toile ciree Oracle v36, montage v84. 184 tests studio et une mission isolee passes. Deux intros revues.
+
 - CINE-MATERIALS / CINE-LONGSHOT-STUDIO IN_PROGRESS. Longshot v32. Plaques galbees, fixations et email violet. 31 tests passes.
 
 - CINE-ROOK-STUDIO / CINE-ORACLE-STUDIO / CINE-NULL-STUDIO / CINE-LONGSHOT-STUDIO / CINE-WRAITH-7-STUDIO IN_PROGRESS. Montage v83 et cinq comparaisons Arcade, couleur, volumes. 184 tests studio passes et 19 de distribution. Validation artistique ouverte.

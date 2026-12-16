@@ -716,3 +716,9 @@ All five Godot scene renders used byte-identical copies of the game GLBs. SHA256
 ### Longshot shoulder hardware v32
 
 Replaced the two flat strips per shoulder with crowned scales and rolled corners. Inset pads, violet details and fasteners follow the existing shoulder arc. Checked frames 7, 57 and 146 against v31 and sampled the clay pass. The bright inserts are deliberately legible in a medium shot and should be checked in brighter maps. New lower body and pose changes are unaffected. The previous map sweep predates these plates.
+
+### Oracle oilskin v36 and current edit v84
+
+Built a bias-cut outer roll, turned seam and stitching over the existing collar. The first v35 render looked inflated, so v36 narrows the roll and breaks its surface with short diagonal creases. The lining at the rear still has a hard edge near the base of the neck. Compare oracle-finish-v36.png and longshot-finish-v32.png at frames 7, 57 and 146. The 7-second wardrobe-v84.mp4 compares both earlier takes on the left with the new ones on the right. Reviewed the four cuts, speech crops, material-free renders and arcade-five-v84.png. The silent subtitled 35-second cast-five-v84.mp4 includes Rook v44, Oracle v36, Null v45, Longshot v32 and Wraith v18. SHA256 prefixes match the game files for Oracle C71386D2EBF3, Longshot B08C7FFB77CE and studio_materials.gd B9348CA859AE.
+
+Viewed Holo Square and Riot Square at 0.54, 2.1 and 3.7 seconds. Both handoffs returned. See arrival84.png for the two final crops. The violet accents read strongly at close range. The ground and garden edges remain distracting in the wide shots. GPU captures reported gamepad initialization warnings. The full 122-map check predates these two clothing revisions and the installed campaign remains unverified.

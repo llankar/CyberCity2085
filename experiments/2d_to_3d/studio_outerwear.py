@@ -33,6 +33,41 @@ def panel(name, rows, fabric, thickness=.006, bind=torso, reverse=False):
     return rows
 
 
+def storm_roll(fold, side, fabric):
+    """Turn the oilskin out from the throat and gather it at the shoulder."""
+    def surface(u, v):
+        # A bias-cut roll. The narrow end disappears into the nape binding.
+        amount = smooth(.73,.38,u)*(.72+.28*smooth(0,.12,u))
+        phase = u+.079*v+.012*math.sin(9*v+side)
+        gather = 0.
+        for root, amplitude in ((.075,.068),(.203,.09),(.315,.065),(.46,.052)):
+            d = (phase-root-.012*side)/.036
+            gather += amplitude*(math.exp(-d*d)-.63*math.exp(-(d-1.28)**2))
+        arc = math.sin(math.pi*v)
+        reach = amount*(.27+.042*side+.041*math.cos(17*u))
+        t = .994-reach*v
+        x,y,z = fold(u,t,.024+.055*v)
+        a = .55+(math.pi-.55)*u
+        # Pinch the exposed front into short, oblique creases rather
+        # than inflating the entire rim uniformly.
+        wrinkles = 0.
+        for centre, slope, width in ((.044,.048,.013),(.108,-.038,.017),
+                                     (.18,.086,.02),(.266,.042,.016)):
+            s = (u-centre-slope*(v-.5)-.007*side)/width
+            wrinkles += .046*math.exp(-s*s)-.071*math.exp(-((s-.95)/.64)**2)
+        bulge = amount*(.159+gather+wrinkles)*arc
+        return (x+side*math.sin(a)*bulge,
+                y+amount*arc*(.085+gather+.68*wrinkles+.03*math.sin(23*u)),
+                z+math.cos(a)*bulge)
+
+    rows = [[surface(u,v) for u in np.linspace(.002,.68,154)]
+            for v in np.linspace(0,1,25)]
+    panel("Rain roll",rows,fabric,.005,reverse=side > 0)
+    tube("Rain roll piping",rows[-2],.021,edge,torso)
+    tube("Rain roll stitch",rows[-3],.009,thread,torso)
+    tube("Rain roll return",[row[0] for row in rows],.029,edge,torso)
+
+
 def collar_guard(fold):
     """Null's left collar has a stepped graphite edge above the yellow webbing."""
     graphite = material("Brushed graphite",(.071,.098,.115))
@@ -248,6 +283,7 @@ def outfit(fabric, height, width, lining, *, quilted=False):
             tube("Collar lip",outer[-1],.046,fabric)
         if not quilted:
             # Bind both shells continuously from the zipper to the nape.
+            storm_roll(fold,side,fabric)
             rim = []
             for q in np.linspace(0,1,9):
                 rim.append([tuple(Vector(a).lerp(Vector(b),float(q))+

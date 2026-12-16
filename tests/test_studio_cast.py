@@ -240,6 +240,8 @@ def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
             assert "Jacket quilting" not in nodes
             expected += ["Rain flap", "Rain binding", "Rain seam", "Patch", "Rank"]
             for label, count in (("Rain binding", 2), ("Rain seam", 6),
+                                 ("Rain roll", 2), ("Rain roll piping", 2),
+                                 ("Rain roll return", 2), ("Rain roll stitch", 2),
                                  ("Rain facing tape", 2), ("Rain facing stitch", 2),
                                  ("Rain facing welt", 2), ("Raised collar", 2),
                                  ("Rain liner", 2), ("Rain turnback", 2),
@@ -252,6 +254,11 @@ def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
                     box = doc["accessors"][attrs["POSITION"]]
                     if label == "Raised collar":
                         assert 1.50 < box["max"][1] < 1.53
+                    if label == "Rain roll":
+                        assert {"TEXCOORD_0", "COLOR_0"} <= attrs.keys()
+                        assert box["min"][1] < 1.38 and 1.47 < box["max"][1] < 1.53
+                        assert box["min"][2] < -.07 and box["max"][2] > .19
+                        assert box["max"][0] < -.06 or box["min"][0] > .06
                     if label == "Rain facing tape":
                         assert {"TEXCOORD_0", "COLOR_0"} <= attrs.keys()
                         assert box["min"][1] < 1.21 and box["max"][1] > 1.38
