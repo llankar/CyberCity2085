@@ -151,6 +151,34 @@ def test_persistent_studio_arrivals(tmp_path, monkeypatch):
     assert "SCRIPT ERROR" not in trace() and "SHADER ERROR" not in trace(), trace()
 
 
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+@pytest.mark.parametrize("options", [[], ["--lower"]])
+def test_tactical_zoom(tmp_path, options):
+    from PIL import Image, ImageStat
+
+    engine = find_godot_executable()
+    if not engine:
+        pytest.skip("Godot is required")
+    handoff = studio_handoff(tmp_path / "mission.json", "city_interior_server_room.png")
+    result = subprocess.run(
+        [engine, "--quit-after", "150", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
+         "--audio-driver", "Dummy", "--fixed-fps", "24", "--resolution", "1920x1080",
+         "--script", "res://tests/studio_tactical_zoom.gd", "--", str(handoff),
+         str(tmp_path / "zoom-"), *options], capture_output=True, text=True, timeout=120,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "TACTICAL_ZOOM 5" in log, log
+    assert "SHADER ERROR" not in log and "SCRIPT ERROR" not in log, log
+    views = set()
+    for name in ("rook", "longshot", "oracle", "null", "wraith-7"):
+        with Image.open(tmp_path / f"zoom-{name}.png") as frame:
+            assert frame.size == (1600, 1200)
+            centre = frame.crop((500, 300, 1100, 900)).convert("L")
+            assert ImageStat.Stat(centre).stddev[0] > 12
+            views.add(centre.resize((12, 12)).tobytes())
+    assert len(views) == 5
+
+
 def closing_frame(tmp_path, filename, actor, *options):
     from PIL import Image
 

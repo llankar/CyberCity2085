@@ -1827,3 +1827,35 @@ lobby detail 5.45 to 3.92. Rerun 12 passed, 0 failed or skipped,
 error. Full suite and packaged campaign not run. Prior loads 122/122,
 fresh run pending. Approved looks 2/5, full tasks 0/9, approved intros
 0/122. Complete animation coverage unknown. Next review tactical close-ups.
+
+### Tactical zoom v246
+
+E:/CyberCity2085-3d-runtime/previews/longshot-closeup/tactical-zoom contains
+comparaison.png and CyberCity-zoom-tactique.zip. Verified all ten PNGs at
+1600x1200 and checked ZIP integrity. The first row uses the normal board
+angle and the second uses a lower inspection camera. Both use the live
+orthographic SubViewport without HUD. No model, animation, light or
+gameplay zoom changes. Selected after reviewing map occlusion.
+
+| Actor | Board | Lower |
+|---|---|---|
+| Rook | serverrook | facerook |
+| Null | topnull | avenuenull |
+| Longshot | toplongshot | facelongshot |
+| Oracle | toporacle | detailoracle |
+| Wraith-7 | topwraith-7 | bridgewraith-7 |
+
+Server and face use Server Room, top and detail Corporate Lobby 07,
+avenue Billboard Avenue and bridge Bridge Access 15. The initial wider
+Rook and Oracle studies and reverse angle Null are retained. The final
+test script standardises framing on the closer top and face cameras.
+Run Godot with --path godot/combat_missions_ui --fixed-fps 24 --script
+res://tests/studio_tactical_zoom.gd -- <mission.json> <output-prefix>
+and optionally --lower. Use a fresh prefix in an existing directory.
+Scene neighbours and signs can obscure other agents at the lower angle.
+CYBERCITY_TEST_STUDIO_GPU=1 python -m pytest -q tests/test_studio_native_cast.py
+-k tactical_zoom passed 2, failed 0, skipped 0, deselected 155. Tests check
+distinct non-flat frames on Server Room, not artistic acceptance. SDL
+controller warning. Prior native loads 122/122. New arrival-matrix-25 in
+progress. Approved looks 2/5, full tasks 0/9, approved intros 0/122.
+Full animation coverage unknown. Full suite and packaged campaign not run.
