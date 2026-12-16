@@ -277,6 +277,26 @@ def test_table_bases_and_thresholds(tmp_path, filename, actor, flags, box):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_overpass_dust_and_rook_closeup(tmp_path):
+    from PIL import Image, ImageChops, ImageFilter, ImageStat
+
+    frame = closing_frame(tmp_path, "wasteland_city_03_collapsed_overpass.png", "rook",
+                          "--check-overpass", "--return-frame")
+    # Compare identical pixels with the temporary dust layer toggled.
+    def detail(name):
+        with Image.open(tmp_path / name) as image:
+            patch = image.crop((430, 780, 650, 940)).convert("L")
+        soft = patch.filter(ImageFilter.GaussianBlur(2))
+        return ImageStat.Stat(ImageChops.difference(patch, soft)).mean[0]
+
+    assert detail("shot-original.png") + 1.5 < detail("shot-0.54.png") < 6
+    # Hold the bridge of the nose and both eyes near the centre of the frame.
+    r, g, b = ImageStat.Stat(frame.crop((880, 350, 1040, 480))).mean
+    assert r > 115 and r > g + 35 and g > b + 15
+    assert (tmp_path / "shot-tactical.png").is_file()
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 @pytest.mark.parametrize("filename,actor,flag", [
     ("wasteland_city_02_burned_market_block.png", "longshot", "--burned"),
     ("wasteland_city_11_ruined_transit_plaza.png", "oracle", "--station-edge"),
@@ -948,6 +968,7 @@ def test_native_studio_cast(tmp_path, filename, render):
     ("city_district_holo_square.png", "--check-border", None),
     ("city_district_tech_market.png", "--check-border", None),
     ("wasteland_inner_11_emergency_medbay.png", "--check-border --check-footfall", None),
+    ("wasteland_city_03_collapsed_overpass.png", "--check-border --check-footfall", None),
     ("city_district_riot_square.png", "--check-facade", None),
     ("city_exterior_neon_market_alley.png", "", None),
     ("cybercity_inner_08_police_records.png", "", None),
@@ -1004,6 +1025,7 @@ def test_arrival_returns_to_same_mission(tmp_path, filename, option, solo):
         assert f"FREEWAY_DIVIDERS {dividers}" in log and "ARRIVAL_FOCUS null" in log, log
     elif "--check-border" in option:
         lead = {"city_district_apartment_block.png": "wraith-7",
+                "wasteland_city_03_collapsed_overpass.png": "rook",
                 "cybercity_inner_04_medical_clinic.png": "rook",
                 "cybercity_inner_10_penthouse_atrium.png": "wraith-7",
                 "cybercity_street_10_civic_plaza.png": "rook",

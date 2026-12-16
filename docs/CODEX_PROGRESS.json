@@ -855,7 +855,8 @@
         "godot/combat_missions_ui/shaders/studio_spalled.gdshader",
         "experiments/2d_to_3d/studio_base_layer.py",
         "godot/combat_missions_ui/shaders/studio_base_layer.gdshader",
-        "godot/combat_missions_ui/tests/studio_coverage.gd"
+        "godot/combat_missions_ui/tests/studio_coverage.gd",
+        "godot/combat_missions_ui/shaders/studio_rubble.gdshader"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -930,7 +931,8 @@
         "v218. GPU cafe_terminal, control_center_desk and table_bases_and_thresholds in test_studio_native_cast. 4 passed, 0 failed or skipped, 130 deselected. Both native cafe routes passed.",
         "v219. GPU warehouse_cases, lab_floor_cutaways and table_bases_and_thresholds in test_studio_native_cast. 5 passed, 0 failed or skipped, 130 deselected. Both native warehouse routes passed.",
         "v220. GPU concrete_returns and table_bases_and_thresholds 4 passed, 133 deselected. Three native routes passed.",
-        "v225-226. Initial suite 287 passed, 62 skipped. GPU selection 21 passed. Geometry selection 5 passed. No failures. Separate runs overlap."
+        "v225-226. Initial suite 287 passed, 62 skipped. GPU selection 21 passed. Geometry selection 5 passed. No failures. Separate runs overlap.",
+        "v227. 5 passed, 0 failed or skipped, 134 deselected. Rook full figure frames 9-18, 404 floor rays, board reveal."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -1006,7 +1008,10 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/warehouse219.mp4, warehouse219-sheet.png, arrival-native-219/results.csv, arrival-gpu-44/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/market220.mp4, plaza220.mp4, arrival-native-220/results.csv, arrival-gpu-45/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/market226.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/overpass226.mp4"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/overpass226.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/overpass227.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs227.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/overpass227.png"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -1078,7 +1083,8 @@
         "v218. Recheck dark monitor backs in motion. Next dress cargo cases behind Null.",
         "v219. Recheck shelf outlines and wall cutaway in motion. Next Longshot burned market block.",
         "v220. Check soft roof and distant plain blocks. Rook collapsed overpass blurred floor.",
-        "v226. Maintain covered arms and torsos. Review cuffs, folds and collar in the remaining map arrivals with current models."
+        "v226. Maintain covered arms and torsos. Review cuffs, folds and collar in the remaining map arrivals with current models.",
+        "v227. Review dark ramp edge and next arrival at Flooded Civic Square."
       ]
     },
     {
@@ -1257,7 +1263,10 @@
         "docs/reports/cinematic_cast_211.md",
         "experiments/2d_to_3d/studio_base_layer.py",
         "godot/combat_missions_ui/shaders/studio_base_layer.gdshader",
-        "godot/combat_missions_ui/tests/studio_coverage.gd"
+        "godot/combat_missions_ui/tests/studio_coverage.gd",
+        "godot/combat_missions_ui/scripts/studio_arrival.gd",
+        "godot/combat_missions_ui/shaders/studio_rubble.gdshader",
+        "godot/combat_missions_ui/tests/studio_arrival_review.gd"
       ],
       "tests": [
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 16 passed, 0 failed or skipped. Shared Blender rebuild of Longshot produced identical SHA256. Rook colour and clay each 168 frames at 1920x1080. Reviewed frames 0,31,74,89,118,167 and colour/clay at 2.4s.",
@@ -1289,7 +1298,8 @@
         "v212. GPU selection rook or tactical_studio_rigs in test_studio_cast and test_studio_native_cast. 53 passed, 0 failed or skipped, 271 deselected. Data Vault native pass.",
         "v213. GPU enabled rook or tactical_studio_rigs in test_studio_cast and test_studio_native_cast. 54 passed, 0 failed or skipped, 271 deselected. Data Vault native pass.",
         "v214. GPU selection rook or tactical_studio_rigs in test_studio_cast and test_studio_native_cast. 55 passed, 0 failed or skipped, 271 deselected. Data Vault native pass.",
-        "v225-226. Initial suite 287 passed, 62 skipped. GPU selection 21 passed. Geometry selection 5 passed. No failures. Separate runs overlap."
+        "v225-226. Initial suite 287 passed, 62 skipped. GPU selection 21 passed. Geometry selection 5 passed. No failures. Separate runs overlap.",
+        "v227. 5 passed, 0 failed or skipped, 134 deselected. Rook full figure frames 9-18, 404 floor rays, board reveal."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend",
@@ -1327,7 +1337,10 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook214back.png, rook214after.png, rook214hd-color-portrait.png, rook214hd-clay.mp4, cast214.mp4, cast-dialogue214.mp4, dialogue214-frames.csv, cut214.png, ../arrival-rook-214/results.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/turn226.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/humans226.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-dialogue226.mp4"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-dialogue226.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/overpass227.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs227.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/overpass227.png"
       ],
       "remaining": [
         "Review jacket seam and hair silhouette during the turn. Artistic acceptance open.",
@@ -1359,7 +1372,8 @@
         "v212. Rework Rook shoulder drape in motion, compare full-body and tactical poses.",
         "v213. Review rigid rear shoulder panel edges and broad green mottling under neutral lighting. Full animation matrix outstanding.",
         "v214. Review lower back sheen and shoulder seams under mission lighting. Next intro issue is the grey halo under clinic beds.",
-        "v226. Maintain covered arms and torsos. Review cuffs, folds and collar in the remaining map arrivals with current models."
+        "v226. Maintain covered arms and torsos. Review cuffs, folds and collar in the remaining map arrivals with current models.",
+        "v227. Review dark ramp edge and next arrival at Flooded Civic Square."
       ]
     },
     {

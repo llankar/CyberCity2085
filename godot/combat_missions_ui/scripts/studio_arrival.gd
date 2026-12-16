@@ -43,6 +43,7 @@ var previous_clip: StringName
 var previous_time := 0.0
 var opening_scale := 1.
 var freeway := false
+var overpass := false
 
 func begin(scene: Node) -> bool:
 	mission = scene
@@ -174,6 +175,7 @@ func begin(scene: Node) -> bool:
 			tactical_cutaways.append(entry.group)
 			entry.group.show()
 	freeway = scene.handoff.get("map",{}).get("key","") == "city-exterior-city-exterior-elevated-freeway"
+	overpass = scene.handoff.get("map",{}).get("key","") == "wasteland-waste-wasteland-city-03-collapsed-overpass"
 	fit_opening()
 	var holo_square: bool = scene.handoff.get("map",{}).get("key","") == "city-district-city-district-holo-square"
 	var deck: bool = scene.handoff.get("map",{}).get("key","") == "city-interior-city-interior-command-deck"
@@ -240,6 +242,16 @@ func dress_scenery(stage: SubViewport) -> void:
 		"city-plaza-cybercity-street-11-civic-plaza"]
 	for part: MeshInstance3D in stage.find_children("*","MeshInstance3D",true,false):
 		if not part.is_visible_in_tree() or part.material_override or not part.mesh:
+			continue
+		if overpass and part.name.begins_with("Collapsed overpass ramp ") and part.mesh.get_surface_count() == 2:
+			var edge := part.get_active_material(1) as BaseMaterial3D
+			if edge and edge.resource_name == "Overpass exposed fracture concrete" and edge.albedo_texture and not part.get_surface_override_material(1):
+				var concrete := ShaderMaterial.new()
+				concrete.shader = preload("res://shaders/studio_spalled.gdshader")
+				concrete.set_shader_parameter("concrete",edge.albedo_texture)
+				concrete.set_shader_parameter("grit",preload("res://scripts/studio_materials.gd").texture_for("hide"))
+				part.set_surface_override_material(1,concrete)
+				dressed_surfaces[part] = 1
 			continue
 		if (burned and part.name.begins_with("nw_ruin ")) or (transit and part.name in [&"Station platform deck",&"Station platform track edge"]):
 			if part.mesh.get_surface_count() == 2 and not part.get_surface_override_material(0):
@@ -411,11 +423,12 @@ func dress_scenery(stage: SubViewport) -> void:
 				dressed_surfaces[part] = 0
 				shade_foundation(part,0,-.025)
 			continue
-		if (map_key == "city-district-city-district-apartment-block" and not street
-				and part.name == "OriginalResidentialStreets" and source and source.albedo_texture
-				and source.resource_name == "Residential original street floor"):
+		var residential := map_key == "city-district-city-district-apartment-block" and part.name == "OriginalResidentialStreets"
+		if not street and source and source.albedo_texture and (
+				(residential and source.resource_name == "Residential original street floor")
+				or (overpass and part.name == "Plane" and source.resource_name == "Original avenue pavement")):
 			var pavement := ShaderMaterial.new()
-			pavement.shader = preload("res://shaders/studio_street.gdshader")
+			pavement.shader = preload("res://shaders/studio_rubble.gdshader") if overpass else preload("res://shaders/studio_street.gdshader")
 			pavement.set_shader_parameter("street",source.albedo_texture)
 			pavement.set_shader_parameter("grit",preload("res://scripts/studio_materials.gd").texture_for("hide"))
 			part.material_override = pavement
@@ -691,6 +704,14 @@ func frame_shot(time: float) -> void:
 		focus.y = lerpf(.94,1.47,reveal)*size
 		camera.position = focus+size*(direction*lerpf(2.68,1.47,reveal)+Vector3.UP*lerpf(2.08,1.31,reveal))
 		camera.fov = lerpf(31.,23.,reveal)
+	if overpass and facing == forward and not robotic and clearance >= 1.5:
+		# Track across the jacket towards the eyes as the actor comes to rest.
+		var approach := smoothstep(.82,3.8,time)
+		var angle := lerpf(1.13,.39,approach)
+		var axis := forward*cos(angle)+lateral*sin(angle)
+		focus.y = lerpf(.98,1.49,approach)
+		camera.position = focus+axis*lerpf(2.42,1.59,approach)+Vector3.UP*lerpf(1.89,.83,approach)
+		camera.fov = lerpf(34.,21.,approach)
 	camera.look_at(focus)
 
 func pose(time: float) -> void:

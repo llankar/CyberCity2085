@@ -258,12 +258,24 @@ func run() -> void:
 				quit(1)
 				return
 		surfaces[seat] = [side]
-	if "--check-residential" in args:
+	if "--check-residential" in args or "--check-overpass" in args:
 		if not street or not street.material_override or (
 				street.material_override.get_shader_parameter("street") != street.mesh.surface_get_material(0).albedo_texture):
-			push_error("Missing residential street artwork")
+			push_error("Missing original street artwork")
 			quit(1)
 			return
+	if "--check-overpass" in args:
+		if intro.dressed_surfaces.is_empty():
+			push_error("Missing ramp edge finish")
+			quit(1)
+			return
+		for part: MeshInstance3D in intro.dressed_surfaces:
+			if intro.dressed_surfaces[part] != 1 or not part.get_surface_override_material(1) or part.get_surface_override_material(0):
+				push_error("Overpass finish must stay on the vertical edge")
+				quit(1)
+				return
+			surfaces[part] = [1]
+	if "--check-residential" in args:
 		if foundations.is_empty() or foundations.size() != intro.dressed_surfaces.size():
 			push_error("Missing building contacts")
 			quit(1)
@@ -501,7 +513,7 @@ func run() -> void:
 				if bare_floor.save_png(args[1]+"bare.png") != OK:
 					quit(1)
 					return
-			if time == .54 and "--check-residential" in args:
+			if time == .54 and ("--check-residential" in args or "--check-overpass" in args):
 				var paving := street.material_override
 				street.material_override = null
 				await process_frame
@@ -511,6 +523,7 @@ func run() -> void:
 				if original.save_png(args[1]+"original.png") != OK:
 					quit(1)
 					return
+			if time == .54 and "--check-residential" in args:
 				for shade in foundations:
 					shade.hide()
 				await process_frame

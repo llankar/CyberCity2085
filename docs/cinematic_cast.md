@@ -1353,3 +1353,25 @@ The previous 122/122 native load matrix predates these costumes.
 0/9 tasks, 0/5 characters and 0/122 intros artistically approved.
 Full animation coverage unknown. Next review the overpass framing,
 sleeve shadows and remaining map arrivals with the new wardrobe.
+
+### Collapsed Overpass v227
+
+The approach now holds the first step through 0.82 s, then arcs from
+profile towards Rook's eyes. Earlier trials clipped the foot at 0.74 s,
+crossed the board edge at frame zero or cropped the head at 0.62 s.
+Final native playback kept the figure inside the 24 px margin at frames
+9-18 and all 404 corner rays on the board. The five agents were present.
+The board returned at frame 101. Reviewed 20 samples of 111 frames
+in overpass227.png and compared the closing frames in vs227.png.
+See E:/CyberCity2085-3d-runtime/previews/longshot-closeup/overpass227.mp4.
+
+At 0.54 s, local high-pass contrast in the lower left dust patch rose
+from 0.05 to 3.54 with the same camera. The painted pavement is preserved.
+The temporary ramp and street finishes were removed on return. The ramp
+edge remains dark and the background is still softer than the character.
+Run tests/test_studio_native_cast.py with CYBERCITY_TEST_STUDIO_GPU=1 and
+-k "overpass or apartment_block or residential". 5 passed, 0 failed or skipped, 134 deselected.
+The 122/122 historical native load matrix predates this pass. Artistic
+approval remains 0/122 intros, 0/5 characters and 0/9 tasks. Animation
+coverage unknown. Full suite and packaged campaign not run. SDL gamepad
+warning persists. Next inspect Flooded Civic Square in motion.
