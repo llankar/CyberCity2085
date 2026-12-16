@@ -421,10 +421,31 @@ for i in range(4):
     casing("Abdominal wrap",[(y-1,r-1,12.5),(y+3,r,14),(y+5,r,13.7)],
            "Ceramic",hips)
     for sign in (-1,1):
-        plate("Abdominal shield",[(.16,y+5),(r-1,y+5),(r-3,y+1),(.16,y-1)],
-              lambda x,h:16.5-.36*x+.13*(h-y),4,"Aubergine",hips,.27,sign)
-        plate("Waist piping",[(1,y+4.4),(r-2,y+4.4),(r-3,y+3.45),(1,y+3.45)],
-              lambda x,h:17.3-.36*x,1,"Titanium",hips,.12,sign)
+        # A shallow front facet turns into a steep return over the obliques.
+        def face(x,h):
+            return 16.8-.18*x+.14*(h-y)
+        def flank(x,h):
+            return face(8,h)-.88*(x-8)
+        plate("Abdominal shield",[(.3,y+3.8),(8,y+5),(8,y+.3),(2,y-1),(.3,y)],
+              face,3,"Aubergine",hips,.23,sign)
+        plate("Oblique scale",[(7.94,y+5),(r-2,y+5.5),(r-.75,y+4.4),(r-.9,y+2.7),(r-3,y+.9),(7.94,y+.3)],
+              flank,3,"Ceramic",hips,.24,sign)
+        plate("Waist piping",[(1,y+3.45),(7.4,y+4.43),(7.4,y+3.88),(2,y+2.91)],
+              lambda x,h:face(x,h)+.22,.55,"Titanium",hips,.07,sign)
+        plate("Flank inlay",[(8.6,y+4.5),(r-2,y+4.85),(r-2.6,y+3.9),(8.6,y+3.9)],
+              lambda x,h:flank(x,h)+.3,.7,"Brass" if i==1 else "Titanium",hips,.08,sign)
+
+for sign in (-1,1):
+    plate("Hip guard",[(5,8),(17,9),(15,2),(7,-2),(4,1)],
+          lambda x,h:14.8-.25*x,4,"Ceramic",hips,.36,sign)
+    plate("Hip welt",[(6,7),(16,8),(15,6.6),(6,5.6)],
+          lambda x,h:15.2-.25*x,1,"Violet",hips,.14,sign)
+plate("Buckle surround",[(-6,8),(6,8),(6,2),(3,-1),(-3,-1),(-6,2)],
+      lambda x,h:14+.13*h,5,"Carbon",hips,.48)
+plate("Buckle face",[(-4.9,7),(4.9,7),(4.9,2.4),(2.4,.1),(-2.4,.1),(-4.9,2.4)],
+      lambda x,h:14.8+.13*h,2,"Titanium",hips,.32)
+plate("Buckle chevron",[(-3.6,5),(0,3.8),(3.6,5),(3.6,3.6),(0,2.1),(-3.6,3.6)],
+      lambda x,h:15.15+.13*h,.8,"Brass",hips,.1)
 
 
 def segment(name, parent, x, y, length, radius, side):

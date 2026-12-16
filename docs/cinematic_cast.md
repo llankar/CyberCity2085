@@ -797,3 +797,7 @@ Added offset bends, 52 fine tufts and baked strand occlusion to the editable Ora
 ### Persistent GPU host v103
 
 Run CYBERCITY_TEST_STUDIO_GPU=1 python -m pytest -q tests/test_studio_native_cast.py -k persistent_studio. One pass, 52 deselected. First run read a locked status file. Poll for both decoded acknowledgements now. Synthetic isolated sessions in one production host, real native maps. Wraith-7 apartment and Null freeway played for 4.20 s, Holo Square skipped with reduced motion. Freeway restored turn, side and unit records without replay. Evidence in previews/longshot-closeup/persistent103.log. SDL gamepad warning. Dummy audio and no Arcade owner window. No packaged or artistic sign-off.
+
+### Wraith-7 v21 / v104
+
+Blender Wraith-7.blend and exported model use folded oblique scales, chamfered ends, inlays, hip guards and layered clasp parented to the pelvis. Reviewed body103-waist.png against body104b-waist.png and side104-waist.png. First pass had pointed edges, now trimmed. Dark left flank and broad mask remain. GPU test_studio_cast -k wraith 13 passed, 129 deselected. No full map sweep this revision. Both dialogue v21 captures 1080p 168 frames, cast-five-v104.mp4 840 frames. Checked sample cuts and Arcade sheet, no global approval.

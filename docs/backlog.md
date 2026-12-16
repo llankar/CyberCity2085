@@ -1595,6 +1595,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-MATERIALS Check Oracle and Null collar, jewellery, skin and shoulder surfaces during movement.
 - [ ] CINE-NULL-STUDIO / CINE-ORACLE-STUDIO Separate lid closure from the brow and verify eye movement frame by frame.
 - [ ] CINE-MATERIALS Check gaze and speech transitions against dialogue-v2, next review Wraith-7.
+- [ ] CINE-WRAITH-7-STUDIO / CINE-MATERIALS Comparer ensuite les matieres des tenues humaines a mi-distance et resserrer le masque du robot.
 - [ ] CINE-WRAITH-7-STUDIO Verifier la lecture des materiaux de Wraith-7 en mouvement.
 - [ ] CINE-WRAITH-7-STUDIO Revoir la mandibule et les optiques en mouvement, cheveux et expressions humaines.
 - [ ] CINE-MATERIALS Verifications des expressions et de la diction en cours, notamment le regard de Longshot.

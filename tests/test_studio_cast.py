@@ -1169,6 +1169,26 @@ def test_wraith_shoulder_guards_move_with_their_own_arm():
             assert len(attached(pivot, "Joint hub")) == 3
 
 
+def test_wraith_waist_wraps_around_the_pelvis():
+    doc, vectors = studio_geometry("wraith")
+    nodes = doc["nodes"]
+    hips = next(node for node in nodes if node["name"] == "Pelvis")
+    for label, count in (("Oblique scale", 8), ("Flank inlay", 8), ("Hip guard", 2),
+                         ("Buckle face", 1), ("Buckle chevron", 1)):
+        parts = [nodes[i] for i in hips["children"] if nodes[i]["name"].split(".")[0] == label]
+        assert len(parts) == count, label
+        for part in parts:
+            primitive, = doc["meshes"][part["mesh"]]["primitives"]
+            attrs = primitive["attributes"]
+            assert "COLOR_0" in attrs
+            points = list(vectors(attrs["POSITION"], 3))
+            assert min(z for x, y, z in points) > 0
+            if label == "Oblique scale":
+                inner = [z for x, y, z in points if abs(x) < .085]
+                outer = [z for x, y, z in points if abs(x) > .126]
+                assert max(inner) - max(outer) > .035
+
+
 def test_wraith_back_plates_follow_their_rigid_segments():
     doc, vectors = studio_geometry("wraith")
     nodes = doc["nodes"]
