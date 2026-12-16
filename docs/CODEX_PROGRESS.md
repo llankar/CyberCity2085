@@ -2,7 +2,9 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
-**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Quatorze groupes publies et verifies jusqu'a 662f13d52. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Quinze groupes publies et verifies jusqu'a 3bd0e56a8. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+
+- CINE-ORACLE-STUDIO IN_PROGRESS. Oracle v30. Manchon nervure et patte avec insigne. Usure de la toile ciree. 89 tests passes, 18 hors selection. Montage v50.
 
 - CINE-ORACLE-STUDIO IN_PROGRESS. Oracle v29. Col de pluie releve et resserre, plis et parement cousu. 88 tests passes, 18 hors selection. Montage v49.
 

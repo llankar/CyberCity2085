@@ -10,7 +10,7 @@ rendered comparison before signing off each agent.
 and publish the oldest five unpublished commits to origin/main in one
 fast-forward push. Repeat for each complete group of five. Keep any
 remainder local until the next group is ready. Verify the remote tip.
-The first fourteen groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef, 3e9082a79, 2cf6c612a, 156f89d48, b16006c24, acec31d8a, 58d9ffb9c and 662f13d52.
+The first fifteen groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef, 3e9082a79, 2cf6c612a, 156f89d48, b16006c24, acec31d8a, 58d9ffb9c, 662f13d52 and 3bd0e56a8.
 
 The five named tactical appearances in game/combat/godot_bridge.py match the
 five characters in the current roster. tests/test_studio_cast.py calls
@@ -530,3 +530,7 @@ Weighted the elbow across the bent arm, then rebuilt the proximal forearm and cu
 ### Oracle v29 rain collar
 
 Raised the nape, brought the throat edges in and joined the two front shells with stitched tape. Reduced the sharpness of the first folds after comparing two turns at 1080p. Reviewed collar movement at 1.3 and 5.5 seconds, eight walk poses from four angles, Holo Square and paired colour and clay frames. The fastenings and wear pattern on the front are still simpler than male_16. The GPU-enabled selection covered all studio cast tests, native loading, both closing-frame samples and Holo Square playback. Eighteen other playback cases were not rerun. No final art approvals.
+
+### Oracle v30 harness
+
+Rebuilt the asymmetric sleeve and badge tab from male_16. The seal uses an original pair of chevrons. Wear in the canvas texture now lightens exposed areas and modulates roughness. Reviewed the upper chest at 1.3 seconds, colour and clay frames, Holo Square and 32 walking views. The new test checks both sides and the seal footprint against the exported tab. The arcade coat has more surface wear and a darker collar. Fifteenth push verified at 3bd0e56a8.

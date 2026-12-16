@@ -57,6 +57,16 @@ void fragment() {
 		ALBEDO *= grain * mix(.18,1.,occlusion);
 		AO = occlusion;
 		ROUGHNESS = clamp(.1 + .83*detail.g + (nap-.5)*.11,.18,.96);
+		if (waxed) {
+			// Worn wax goes pale and matte along exposed folds. Preserve
+			// the dark finish beneath the binding and shoulder webbing.
+			vec4 finish = texture(surface_data, UV*1.14 + vec2(.31,.67));
+			float wear = smoothstep(.055,.32,detail.a+.36*finish.a)*occlusion;
+			float oil = smoothstep(.3,.55,finish.g);
+			ALBEDO *= mix(vec3(.64,.74,.72),vec3(1.09,1.14,1.02),oil);
+			ALBEDO = mix(ALBEDO,vec3(.22,.216,.16),.32*wear);
+			ROUGHNESS = clamp(ROUGHNESS+.21*wear-.13*(1.-oil),.32,.93);
+		}
 		METALLIC = plate ? .48+.38*detail.a : 0.;
 		SPECULAR = plate ? .43 : (leather ? .34 : (waxed ? .29 : .18));
 		RIM = plate ? .0 : (leather ? .065 : (waxed ? .105 : .19));

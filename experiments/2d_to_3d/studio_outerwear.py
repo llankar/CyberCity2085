@@ -94,6 +94,45 @@ def scoop_neck():
              .005,thread,torso)
 
 
+def rain_harness(side, saddle, lining):
+    """Asymmetric chest fittings on the oilskin jacket."""
+    if side < 0:
+        # A continuous ribbed sleeve wraps the strap above the slide.
+        rows = []
+        for t in np.linspace(.59,.819,121):
+            phase = (t-.59)/.229
+            ridge = .046*math.sin(11*math.pi*phase)**2
+            rise = .103+(.068+ridge)*smooth(0,.07,phase)*smooth(1,.93,phase)
+            rows.append([saddle(.324+.114*u,t,rise+.048*(1-u*u))
+                         for u in np.linspace(-1,1,19)])
+        panel("Harness sleeve",rows,edge,.006,shoulder)
+        for i in (4,-5):
+            tube("Sleeve lip",rows[i],.023,lining,shoulder)
+        for u in (.213,.435):
+            tube("Sleeve cord",[saddle(u,t,.146) for t in np.linspace(.59,.82,35)],
+                 .026,edge,shoulder)
+    else:
+        # A folded tab carries the round seal on the other strap.
+        def tab(u,t,lift=0):
+            return saddle(.325+.132*u,.823+.163*t-.022*t**5*u**4,
+                          .155+.05*(1-u*u)+.033*math.sin(4*math.pi*t)+lift)
+        pad = [[tab(u,t) for u in np.linspace(-1,1,19)] for t in np.linspace(0,1,33)]
+        panel("Harness tab",pad,lining,.009,shoulder,reverse=True)
+        for t in (.08,.19,.96):
+            tube("Tab return",[tab(u,t,.046) for u in np.linspace(-1,1,25)],.022,edge,shoulder)
+        for u in (-.87,.87):
+            tube("Tab stitch",[tab(u,t,.049) for t in np.linspace(.05,.96,31)],
+                 .009,thread,shoulder)
+        x,y,z = saddle(.325,.925,.264)
+        sphere("Stud seal",(x,y,z),(.181,.181,.045),steel,torso)
+        for radius,depth,mat in ((.172,.023,edge),(.127,.042,lining)):
+            tube("Seal ring",[(x+radius*math.cos(a),y+radius*math.sin(a),z+depth)
+                              for a in np.linspace(0,math.tau,45)],.016,mat,torso)
+        for h in (-.04,.022):
+            tube("Seal chevron",[(x+.085*u,y+h+.044*(1-abs(u)),z+.049)
+                                 for u in np.linspace(-1,1,13)],.013,edge,torso)
+
+
 def outfit(fabric, height, width, lining, *, quilted=False):
     shell("Undersuit",lambda x,y,z: y<3.45 and abs(x)<1.86,cloth,.005)
     shell("Jacket gusset",lambda x,y,z: 1.53<abs(x)<2.78 and 4.04<y<5.68,lining,.004)
@@ -280,6 +319,9 @@ def outfit(fabric, height, width, lining, *, quilted=False):
         for u in (.25,.40):
             tube("Seam",[saddle(u,t,.12) for t in np.linspace(.15,.98,55)],.009,thread,shoulder)
         slider = (.846,.932) if quilted and side > 0 else (.73,.82)
+        if not quilted:
+            rain_harness(side,saddle,lining)
+            slider = (.835,.942) if side < 0 else (.725,.815)
         for t in slider:
             tube("Buckle",[saddle(u,t,.148) for u in np.linspace(.196,.46,13)],.032,steel,shoulder)
         for u in (.196,.46):

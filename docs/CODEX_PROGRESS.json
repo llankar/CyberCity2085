@@ -10,7 +10,7 @@
     "historical_actions_are_archived": true,
     "next_action": "No remaining work in the active Windows release scope."
   },
-  "cinematic_goal_git": {"status": "IN_PROGRESS", "rule": "After each checkpoint push every complete chronological group of five existing commits to origin/main. Keep partial groups local. Never pad a batch.", "verified_batch_heads": ["75a5fe1a0", "dabc50d72", "f718c2853", "94f6c1ae8", "718afb682", "54446199d", "820a602ef", "3e9082a79", "2cf6c612a", "156f89d48", "b16006c24", "acec31d8a", "58d9ffb9c", "662f13d52"]},
+  "cinematic_goal_git": {"status": "IN_PROGRESS", "rule": "After each checkpoint push every complete chronological group of five existing commits to origin/main. Keep partial groups local. Never pad a batch.", "verified_batch_heads": ["75a5fe1a0", "dabc50d72", "f718c2853", "94f6c1ae8", "718afb682", "54446199d", "820a602ef", "3e9082a79", "2cf6c612a", "156f89d48", "b16006c24", "acec31d8a", "58d9ffb9c", "662f13d52", "3bd0e56a8"]},
   "tasks": [
     {
       "id": "CINE-MATERIALS",
@@ -380,7 +380,8 @@
         "godot/combat_missions_ui/cinematics/rook_studio.glb",
         "godot/combat_missions_ui/scripts/longshot_studio.gd",
         "godot/combat_missions_ui/scripts/rook_studio.gd",
-        "tests/test_studio_native_cast.py"
+        "tests/test_studio_native_cast.py",
+        "godot/combat_missions_ui/shaders/studio_fabric.gdshader"
       ],
       "tests": [
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 28 passed, 0 failed or skipped. Colour and clay films, 168 frames at 1920x1080. Frames 0,31,74,89,118,167 and colour/clay comparison at 2.4s.",
@@ -388,7 +389,8 @@
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (84 passed, 13 subtests passed, zero failures or skips). 10 blinks reviewed across four human agents. ffprobe 672 frames, 24 fps, 1080p.",
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py tests/test_studio_captures.py --tb=short (132 passed, 13 subtests passed during revisions). Final exports: python -m pytest -q tests/test_longshot_studio.py tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"longshot or oracle or tactical_studio_rigs or native_studio_cast\" --tb=short (33 passed, 61 deselected)",
         "$env:CYBERCITY_TEST_STUDIO_GPU='1'; python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py -k 'oracle or exposure or holo_square or crown' --tb=short (19 passed, 85 deselected). Holo Square capture. ffprobe 2 x 168 and 840 frames at 1080p.",
-        "$env:CYBERCITY_TEST_STUDIO_GPU='1'; python -m pytest -q tests/test_studio_cast.py tests/test_studio_native_cast.py -k 'not test_arrival_returns_to_same_mission or holo_square' --tb=short (88 passed, 18 deselected). 32 Walk samples, Holo Square, 2 x 168 and 840 frames verified at 1080p."
+        "$env:CYBERCITY_TEST_STUDIO_GPU='1'; python -m pytest -q tests/test_studio_cast.py tests/test_studio_native_cast.py -k 'not test_arrival_returns_to_same_mission or holo_square' --tb=short (88 passed, 18 deselected). 32 Walk samples, Holo Square, 2 x 168 and 840 frames verified at 1080p.",
+        "$env:CYBERCITY_TEST_STUDIO_GPU='1'; python -m pytest -q tests/test_studio_cast.py tests/test_studio_native_cast.py -k 'not test_arrival_returns_to_same_mission or holo_square' --tb=short (89 passed, 18 deselected). 32 walk poses and Holo Square GPU review."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend",
@@ -400,7 +402,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-dialogue-v2.mp4, cast-dialogue-v2.png, individual -dialogue-v2-blinks.png. Neutral films -gaze-clay for Oracle and Null and -dialogue-v2-clay for Rook and Longshot.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/napes.png, tailoring-arcade-v26.png, oracle26Walk.png, oracle-dialogue-v26-review.png, cast-five-v26.mp4 1920x1080 840 frames",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-crown-v28.png, oracle-v28-arcade.png, oracle-dialogue-v28.mp4, oracle-dialogue-v28-clay.mp4, cast-five-v47.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-rain-v29.png, oracle29Walk.png, oracle-v29-arcade.png, oracle-dialogue-v29.mp4, oracle-dialogue-v29-clay.mp4, cast-five-v49.mp4"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-rain-v29.png, oracle29Walk.png, oracle-v29-arcade.png, oracle-dialogue-v29.mp4, oracle-dialogue-v29-clay.mp4, cast-five-v49.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-webbing-v30.png, oracle30Walk.png, oracle-v30-arcade.png, oracle-dialogue-v30.mp4, oracle-dialogue-v30-clay.mp4, cast-five-v50.mp4"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -408,7 +411,8 @@
         "Brow collapse corrected. Continue eye focus, lashes, mouth contacts, hair and silhouette comparison. Wraith-7 is next. Full map replay after latest GLBs remains open.",
         "Refine Oracle chest straps and asymmetry, then review Null shoulder hardware and rigid lapels on Rook. Full campaign and packaged artistic acceptance outstanding.",
         "Review outer wisps and raise the rain collar to follow male_16.",
-        "Bring Oracle's chest hardware and fabric wear closer to male_16. Inspect the remaining cast in motion."
+        "Bring Oracle's chest hardware and fabric wear closer to male_16. Inspect the remaining cast in motion.",
+        "Inspect jacket motion and frayed edges at closer angles. Review Wraith-7 shoulder transition against robot_66."
       ]
     },
     {

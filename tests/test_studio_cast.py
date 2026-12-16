@@ -286,6 +286,27 @@ def test_studio_crown_has_hair_above_the_zero_v_pole(agent):
     assert coverage > 20, (agent, coverage)
 
 
+def test_oracle_harness_matches_portrait_sides_and_seal_sits_on_tab():
+    meshes, vectors = facial_meshes("oracle")
+
+    def points(name):
+        attrs = meshes[name]["primitives"][0]["attributes"]
+        assert {"WEIGHTS_0", "JOINTS_0", "TEXCOORD_0", "COLOR_0"} <= attrs.keys()
+        return list(vectors(attrs["POSITION"], 3))
+
+    sleeve = points("Harness sleeve")
+    tab = points("Harness tab")
+    assert max(x for x, _, _ in sleeve) < -.11
+    assert min(x for x, _, _ in tab) > .11
+    assert max(y for _, y, _ in sleeve) > 1.41
+    for label in ("Seal ring", "Seal ring.001", "Seal chevron", "Seal chevron.001"):
+        outline = points(label)
+        for axis in (0, 1):
+            low, high = min(p[axis] for p in tab), max(p[axis] for p in tab)
+            assert all(low < p[axis] < high for p in outline)
+        assert 0 < max(z for _, _, z in outline)-max(z for _, _, z in tab) < .008
+
+
 def test_longshot_collar_returns_under_harness_and_closes_at_nape():
     meshes, vectors = facial_meshes("longshot")
 
