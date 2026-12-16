@@ -136,12 +136,40 @@ for i in range(6):
     plate("Bridge vent",[(-1,y),(.98,y),(.98,y-.86),(-1,y-.86)],
           lambda x,y:10.7-.32*y,.65,"Titanium" if i%3==0 else "Aubergine",bevel=.09)
 
+def crown_arch(side):
+    # Cross sections from brow to occiput. Return the outside edge
+    # down the temples so the profile also reads from above.
+    stations = [(6.98,12.41,4.35),(5.8,12.92,4.68),(3.1,13.23,5.08),
+                (-.6,13.19,5.27),(-4.3,12.64,5.16),(-6.5,11.73,4.83),
+                (-7.68,9.12,4.07),(-7.93,6.7,3.8)]
+    verts, faces = [], []
+    for i,(z,h,width) in enumerate(stations):
+        for x,y in [(1.48,h),(width-.53,h-.28),(width,h-.94),
+                    (width,h-2.23),(1.48,h-2.23)]:
+            depth = z-.36*(x-1.48)*max(0,1-i/2)
+            verts.append(point(side*x,y,depth))
+        if i:
+            for k in range(5):
+                a,b = 5*i+k,5*i+(k+1)%5
+                faces.append((a-5,b-5,b,a))
+    faces += [list(range(5)),list(range(len(verts)-5,len(verts)))]
+    solid("Crown arch",verts,faces,"Palladium" if side > 0 else "Violet",head,.115)
+
+
+for i,(z,h) in enumerate([(5.97,12.56),(4.34,12.84),(2.71,12.96),(1.08,13.0),
+                          (-.55,12.97),(-2.18,12.8),(-3.81,12.51),(-5.44,12.18)]):
+    plate("Dorsal vent",[(-1.36,h),(1.36,h),(1.36,h-1.45),(-1.36,h-1.45)],
+          lambda x,y:z,1.34,"Titanium" if i%3==0 else "Ceramic",head,.13)
+
 for s in (-1,1):
     def facet(label, points, z, slope, mat, tilt=0, thickness=.75, parent=head, bevel=.13):
         return plate(label,points,lambda x,y:z-slope*x-tilt*y,thickness,mat,parent,bevel,s)
 
     facet("Crown",[(1.48,12.5),(4.5,12.1),(7.7,8),(8.2,4.2),(6.1,1.9),
-                   (1.1,.35)],11.25,.36,"Violet",.30,6)
+                   (1.1,.35)],11.25,.36,"Palladium" if s > 0 else "Violet",.30,6)
+    crown_arch(s)
+    for z in (4.72,-.45):
+        disc("Crown socket",(s*3.86,12.99 if z < 0 else 12.82,z),.265,.23,"Carbon",head,"up",.035)
     facet("Inlay",[(1.72,12.5),(3,12.4),(2.3,3.8),(1.53,2.1)],
           11.41,.36,"Titanium",.30,.3,bevel=.055)
     facet("Brow insert",[(3.2,9.3),(4.33,9.32),(6.44,6.8),(6.5,4.3),(2.74,2.4)],
@@ -197,6 +225,13 @@ for s in (-1,1):
     for x,r,d,mat in [(8.6,5.1,2.2,"Aubergine"),(10,4.7,.9,"Titanium"),
                       (10.6,4,.8,"Carbon"),(11,3.2,.6,"Violet"),(11.45,1.7,.45,"Titanium")]:
         disc("Audio",(s*x,2.3,-.4),r,d,mat,head,"side")
+    for i in range(8):
+        a = i*math.tau/8
+        disc("Audio socket",(s*11.31,2.3+2.55*math.cos(a),-.4+2.55*math.sin(a)),
+             .247,.19,"Titanium" if i%2 else "Carbon",head,"side",.04)
+    disc("Audio grille",(s*11.69,2.3,-.4),1.29,.21,"Carbon",head,"side")
+    for i in range(-2,3):
+        disc("Audio fin",(s*11.81,2.3,-.4+i*.39),.093,2.16-.19*i*i,"Titanium",head,"up",.04)
     disc("Aerial",(s*6,11.5,-2),.36,5.3,"Carbon",head,"up")
     for i in range(3):
         conduit("Collar loom", [(s*(12+i),-18,3),(s*(9+i),-12+i*.45,1),

@@ -1617,12 +1617,13 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-NULL-STUDIO Revoir les reflets des cheveux et de la peau en lumiere tactique.
 - [ ] CINE-MATERIALS Longshot v22. Revoir la hauteur du col et la largeur du buste par rapport au portrait Arcade, puis le coude plie.
 - [ ] CINE-MATERIALS Evaluer le coude et le volume des epaules sur Riot Square avec le nouveau col.
-- [ ] CINE-ORACLE-STUDIO Oracle. Approfondir les plis du col et la texture de la veste selon male_16.
+- [x] CINE-ORACLE-STUDIO Oracle. Approfondir les plis du col et la texture de la veste selon male_16. Oracle v29 and v30, male_16 and Holo Square.
 - [ ] CINE-MATERIALS Verifier les autres animations du coude de Longshot et les plis de la veste Oracle.
-- [ ] CINE-ORACLE-STUDIO Oracle. Poursuivre les attaches du plastron et les traces d usage de la toile ciree selon male_16.
+- [x] CINE-ORACLE-STUDIO Oracle. Poursuivre les attaches du plastron et les traces d usage de la toile ciree selon male_16. Oracle v30, oracle-webbing-v30.png.
 - [ ] CINE-ORACLE-STUDIO Verifier les autres angles du harnais et les fixations de Wraith-7.
-- [ ] CINE-WRAITH-7-STUDIO Wraith-7. Revoir la calotte et les disques lateraux du casque en plongee.
-- [ ] CINE-INTRO Finir la coiffure d Oracle en plongee.
+- [x] CINE-WRAITH-7-STUDIO Wraith-7. Revoir la calotte et les disques lateraux du casque en plongee. Wraith v10, wraith-crown-v10.png.
+- [x] CINE-INTRO Finir la coiffure d Oracle en plongee. Oracle v28, Holo Square opening fixed. Other angles still open.
+- [ ] CINE-WRAITH-7-STUDIO Rendre visible le modele accessoire de Wraith-7 dans les introductions.
 - [ ] CINE-INTRO Corriger le sommet roux des cheveux de Null en plongee.
 - [ ] CINE-INTRO Corriger le contraste peau et tempes en lumiere tactique. Verification artistique globale ouverte.
 - [ ] CINE-INTRO Verifier les yeux et le retour des expressions a la pose de combat.

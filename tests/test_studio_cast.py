@@ -686,6 +686,9 @@ def test_wraith_mask_articulation_and_emitter_coordinates():
     parents = {child: node["name"] for node in nodes for child in node.get("children", [])}
     for label, count, parent in [
         ("Optic", 2, "Helmet"), ("Orbital rim", 2, "Helmet"),
+        ("Crown arch", 2, "Helmet"), ("Crown socket", 4, "Helmet"),
+        ("Dorsal vent", 8, "Helmet"), ("Audio grille", 2, "Helmet"),
+        ("Audio fin", 10, "Helmet"), ("Audio socket", 16, "Helmet"),
         ("Infraorbital", 2, "Helmet"), ("Cheek tile", 2, "Mandible"),
         ("Chin brace", 2, "Mandible"), ("Jaw grille", 3, "Mandible"),
         ("Mantle facing", 2, "Chassis"), ("Core bezel", 12, "Chassis"),
@@ -696,6 +699,15 @@ def test_wraith_mask_articulation_and_emitter_coordinates():
         parts = [i for i,n in enumerate(nodes) if n["name"].split(".")[0] == label]
         assert len(parts) == count
         assert all(parents[i] == parent for i in parts)
+        if label == "Crown arch":
+            finishes = set()
+            for i in parts:
+                surface, = doc["meshes"][nodes[i]["mesh"]]["primitives"]
+                finishes.add(doc["materials"][surface["material"]]["name"])
+                box = doc["accessors"][surface["attributes"]["POSITION"]]
+                assert box["max"][1] > .13
+                assert box["min"][2] < -.07 and box["max"][2] > .06
+            assert finishes == {"Palladium", "Violet"}
     emitters = []
     for mesh in doc["meshes"]:
         for surface in mesh["primitives"]:

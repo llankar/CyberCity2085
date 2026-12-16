@@ -538,3 +538,7 @@ Rebuilt the asymmetric sleeve and badge tab from male_16. The seal uses an origi
 ### Wraith-7 v9 chassis rails
 
 Shortened the old mantle and fitted inclined housings over the cable looms. The Godot collar test projects the animated head vertices and eight groups of collar parts onto two separating axes. The smallest measured gap was 22.18 mm across all 168 poses. This is a conservative lower bound for these parts in the dialogue only. Reviewed Apartment Block, colour and clay frames and robot_66. The helmet crown still looks flat in elevated views. Cast v51 includes Oracle v30 and Wraith v9.
+
+### Wraith-7 v10 helmet
+
+The crown continues over the skull with two arched shells, dorsal vents and a grille on either side. Blender mesh overlap checks verified contact between the new pieces and their supports. Rechecked 22.18 mm separation in dialogue, colour and clay views, and 101 frames on Apartment Block. The robot's borrowed scene prop is almost buried in the gauntlet, most evident in the side view at frame 24. This blocks artistic acceptance.

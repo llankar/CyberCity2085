@@ -272,7 +272,8 @@
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (85 passed and 13 subtests, no failures or skips).",
         "python -m pytest -q tests/test_longshot_studio.py tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"wraith or tactical_studio_rigs or native_studio_cast\" --tb=short (7 passed, two stale finish count checks failed. Updated to verify seven named shared finishes. Rerun 9 passed, 86 deselected.)",
         "python -m pytest -q tests/test_longshot_studio.py tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"wraith or tailoring or tactical_studio_rigs or native_studio_cast\" --tb=short (13 passed, 83 deselected)",
-        "python -m pytest -q tests/test_studio_cast.py tests/test_studio_native_cast.py -k 'wraith or apartment_block or tactical_studio_rigs' --tb=short (9 passed, 99 deselected). 168 dialogue poses, 22.18mm minimum separating-plane gap. Apartment Block GPU return."
+        "python -m pytest -q tests/test_studio_cast.py tests/test_studio_native_cast.py -k 'wraith or apartment_block or tactical_studio_rigs' --tb=short (9 passed, 99 deselected). 168 dialogue poses, 22.18mm minimum separating-plane gap. Apartment Block GPU return.",
+        "python -m pytest -q tests/test_studio_cast.py tests/test_studio_native_cast.py -k 'wraith or apartment_block or tactical_studio_rigs' --tb=short (9 passed, 99 deselected). Blender BVH intersections on 4 sockets, 8 vents, 10 fins and two arches. Apartment Block 101 frames."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend",
@@ -284,7 +285,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-dialogue-v2{,-clay}.mp4 and -review.png, cast-five-v2.mp4 (840 frames), cast-five-v2.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-v7-arcade.png, wraith-transitions-v7.png, wraith-dialogue-v7-review.png, wraith-command-v7.mp4, cast-five-v38.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-arms-before-after.png, wraith-arm-v8.png, wraith-dialogue-v8-review.png, wraith-command-v8.mp4, cast-five-v39.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-v9-arcade.png, wraith-dialogue-v9.mp4, wraith-dialogue-v9-clay.mp4, shine-wraith-79-crop.png, cast-five-v51.mp4"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-v9-arcade.png, wraith-dialogue-v9.mp4, wraith-dialogue-v9-clay.mp4, shine-wraith-79-crop.png, cast-five-v51.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-crown-v10.png, wraith-v10-arcade.png, wraith-dialogue-v10.mp4, wraith-dialogue-v10-clay.mp4, wraith-apartment-v10.mp4, cast-five-v52.mp4"
       ],
       "remaining": [
         "Refine reactor and optics glow, armour details and review silhouette.",
@@ -292,7 +294,8 @@
         "Mechanical detail, transmission, human hair and speaking poses still require artistic refinement. Check entry deceleration.",
         "Improve arm silhouettes and torso articulation visible in the Command Deck arrival. Review at distance.",
         "Refine boxy shoulder and hip silhouettes and purple finish under tactical lights. Inspect human clothing at same scale.",
-        "Inspect helmet top, palladium asymmetry and audio housing from the overhead camera."
+        "Inspect helmet top, palladium asymmetry and audio housing from the overhead camera.",
+        "Fix the arrival prop mostly obscured by the robot gauntlet on Apartment Block."
       ]
     },
     {
