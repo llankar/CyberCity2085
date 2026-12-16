@@ -85,6 +85,16 @@ def test_sleeveless_vest_follows_arcade_silhouette(studio_document):
     # clavicle, with separate plates on either side of the jersey.
     jersey, = bounds("Neck knit")
     assert 1.26 < jersey["max"][1] < 1.33
+    # The visible knit runs down to the belt under both harness ends.
+    # The folded tape and thread should follow the scoop below the neck.
+    assert .83 < jersey["min"][1] < .87
+    tape, = bounds("Ribbing binding")
+    thread, = bounds("Ribbing stitch")
+    assert 1.25 < tape["min"][1] < thread["min"][1] < 1.28
+    assert 1.30 < thread["max"][1] < tape["max"][1] < 1.33
+    for trim in (tape, thread):
+        assert trim["min"][0] < -.105 and trim["max"][0] > .105
+        assert trim["min"][2] > .09
     plates = bounds("Breastplate")
     assert len(plates) == 6
     assert sum(box["max"][0] < -.025 for box in plates) == 3

@@ -41,20 +41,36 @@ def panel(name, rows, mat, thickness, bind=torso):
     return obj
 
 
-# The jersey continues underneath both front panels. Its bound edge
-# follows the chest rather than bridging the hollow above the sternum.
+# The two harness panels tension the jersey across the sternum. Compress
+# diagonal folds under the straps and leave the neckline free of gathers.
 shell("Undersuit",lambda x,y,z: .06<y<3.99 and abs(x)<1.76,knit,.005)
 shell("Trousers",lambda x,y,z: y<.66, leather, .008)
-rows = []
-for t in np.linspace(0,1,32):
-    row = []
-    for x in np.linspace(-1.15,1.15,81):
-        y = 3.42+t*(.92+.45*x*x)
-        row.append(front(x,y,.078+.016*math.sin(11*y+3*x*x)*(1-t)))
-    rows.append(row)
+
+
+def jersey(x, drop, lift=0):
+    y = 4.65+.30*x*x-drop
+    ease = smooth(.18,.52,drop)*smooth(.96,.54,abs(x))
+    folds = .016*math.sin(11*y+3*x*x)
+    for centre, slope, width in ((3.83,.23,.077),(3.10,-.32,.11),(2.32,.42,.134),(1.54,-.22,.14)):
+        d = (y-centre-slope*x-.13*x*x)/width
+        folds += .045*math.exp(-d*d)-.018*math.exp(-((d-1.25)**2))
+    return front(x,y,.101+ease*folds+lift)
+
+
+def jersey_row(drop, lift=0):
+    return [jersey(x,drop,lift) for x in np.linspace(-1.12,1.12,81)]
+
+
+rows = [[jersey(x,(4.32+.30*x*x)*(1-t)) for x in np.linspace(-1.12,1.12,81)]
+        for t in np.linspace(0,1,103)]
 panel("Neck knit",rows,knit,.004)
-tube("Ribbing",rows[-1],.042,binding,torso)
-tube("Neck stitch",rows[-3],.009,knit,torso)
+# Folded rib tape with a raised lip and recessed channel for the seam.
+tape = [jersey_row(d,z) for d,z in ((.157,.016),(.15,.047),(.136,.058),
+        (.111,.049),(.074,.064),(.033,.072),(.009,.058),(-.004,.031),(.001,-.017))]
+panel("Ribbing binding",tape,binding,.003)
+for i in range(0,80,2):
+    tube("Ribbing stitch", [jersey(-1.12+.028*(i+f),.111,.067)
+                            for f in (.1,.7,1.45)], .007,knit,torso)
 
 
 def wrist_guard(side):

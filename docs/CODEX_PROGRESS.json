@@ -127,7 +127,8 @@
         "154 passed incl GPU, test_studio_cast.py and test_native_studio_cast. Blender rebuild, 24 bind pose samples and 4 angles of Walk and CoverStudy.",
         "19 focused studio tests passed incl GPU (133 deselected), 2 staged Police Records handoff tests passed (18 deselected). Three 168-frame luminance traces.",
         "Blender export and 42 focused tests passed incl GPU, 200 deselected. Measured 6 forehead strips, checked Holo Square crown and Null gradient.",
-        "156 studio and native tests with GPU plus 12 Longshot tests passed. 5/5 native and 5/5 GPU samples, one per lead."
+        "156 studio and native tests with GPU plus 12 Longshot tests passed. 5/5 native and 5/5 GPU samples, one per lead.",
+        "46 selected tests passed with GPU including bridge entry, rig, eye contact and dialogue tests. 209 deselected."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -191,7 +192,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sleeve125.png, sleeve-dialogue55.png, welt-walk125.png, welt-cover125.png, clinic125.mp4 and rook-dialogue-v55 with clay.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/metal126.png, wraith-crown126.csv, wraith-dialogue-v25 and clay, cast-five-v126.mp4, arcade-five-v126.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/forehead46.png, curl127c.png, oracle-dialogue-v46.mp4 and oracle-dialogue-v46-clay.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/stitch128.png, cast-five-v128.mp4, arcade-five-v128.png, arrival-gpu-07/index.html and arrival-matrix-16-cast/results.csv"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/stitch128.png, cast-five-v128.mp4, arcade-five-v128.png, arrival-gpu-07/index.html and arrival-matrix-16-cast/results.csv",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/jersey129.png, knit129.png, knit-cover129.png, longshot-dialogue-v39.mp4 and clay."
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -249,7 +251,8 @@
         "Inspect fine stitching silhouette at glancing angles and the rear yoke. Review Wraith enamel vs robot_66 next.",
         "Crown peak at frame 36 remains bright. Inspect Oracle collar and hair, then Null and Longshot in movement. No full post-change campaign review.",
         "Inspect dark curls under side light and wet coat silhouette. Rook grazing stitch check next.",
-        "Recheck Longshot shoulder and tank top vs Arcade. Holo Square planter and scenery still read flat. Full post-change map inventory and campaign NOT VERIFIED."
+        "Recheck Longshot shoulder and tank top vs Arcade. Holo Square planter and scenery still read flat. Full post-change map inventory and campaign NOT VERIFIED.",
+        "Check the rear harness ends and fine rib spacing. Review Null seams and pocket construction next."
       ]
     },
     {
@@ -1040,7 +1043,8 @@
         "184 passed across complementary selections (169 + 15), no failures or skips. Staged Police Records passed separately. 168 frames per 1080p Oracle render and comparison, 840 decoded for cast edit.",
         "v95: 13 Longshot tests passed, 48 deselected, 0 failed or skipped. Both shoulders sampled along rest axis. Dialogue colour and clay 168 frames each, arrival 101 frames and 404 rays. Save hash unchanged.",
         "v97: 42 passed, 155 deselected, 0 failed or skipped in final GPU selection. Corrected initial taper regression. Both 168-frame clips and 101-frame Bridge Access probe verified at 1080p. Save unchanged.",
-        "v98: 45 passed in targeted selection before final shader adjustment, 153 deselected. Bridge arm and fade GPU test rerun after fix passed. 168 frames per final clip."
+        "v98: 45 passed in targeted selection before final shader adjustment, 153 deselected. Bridge arm and fade GPU test rerun after fix passed. 168 frames per final clip.",
+        "46 selected tests passed with GPU including bridge entry, rig, eye contact and dialogue tests. 209 deselected."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-studio.mp4",
@@ -1073,7 +1077,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-five-v84.mp4, oracle-dialogue-v36.mp4, oracle-dialogue-v36-clay.mp4, wardrobe-v84.mp4, arcade-five-v84.png, arrival84.png, cuts84.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{shoulder95.png,arm95.png,longshot-dialogue-v33.mp4,longshot-dialogue-v33-clay.mp4,cast-five-v95.mp4,arcade-five-v95.png,bridge95hd.mp4}",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{fade97.png,vest97.png,arm97.png,bridge97hd.mp4,cast-five-v97.mp4,arcade-five-v97.png,longshot-dialogue-v35.mp4,longshot-dialogue-v35-clay.mp4}",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{longshot-hair38.png,longshot-dialogue-v38.mp4,longshot-dialogue-v38-clay.mp4}"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{longshot-hair38.png,longshot-dialogue-v38.mp4,longshot-dialogue-v38-clay.mp4}",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/jersey129.png, knit129.png, knit-cover129.png, longshot-dialogue-v39.mp4 and clay."
       ],
       "remaining": [
         "Break up regular crown locks, vary gaze and develop distinct vowel poses. Recheck against the Arcade reference before artistic acceptance.",
@@ -1091,7 +1096,8 @@
         "Investigate lining edge at Oracle neck, accent intensity, remaining map art and installed campaign. No final approval.",
         "Review hard hairline, vest surface and anatomy in more lighting. Other missions and final art acceptance open.",
         "Break up uniform top locks and bright frontal roots, review Rook and Oracle against Arcade, check all revised models across missions and packaged runtime.",
-        "Review strand thickness and remaining rigidity across other lighting. Verify tactical curl range and other agents."
+        "Review strand thickness and remaining rigidity across other lighting. Verify tactical curl range and other agents.",
+        "Check the rear harness ends and fine rib spacing. Review Null seams and pocket construction next."
       ]
     },
     {

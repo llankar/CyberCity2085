@@ -42,5 +42,6 @@ func pose(t: float) -> void:
 		Vector3(4.56,.81,.02)
 	])
 	caption.text = "Longshot  ·  J’ai encore son canal ouvert." if t > 2.2 and t < 4.9 else ""
-	camera.position = Vector3(-0.115,1.515,1.32).lerp(Vector3(0.165,1.51,1.025),push)
-	camera.look_at(Vector3(0,lerpf(1.449,1.494,push),0.065),Vector3.UP)
+	# Establish the clasp and jersey before tightening on the reply.
+	camera.position = Vector3(-0.115,1.515,1.49).lerp(Vector3(0.165,1.51,1.07),push)
+	camera.look_at(Vector3(0,lerpf(1.404,1.482,push),0.065),Vector3.UP)

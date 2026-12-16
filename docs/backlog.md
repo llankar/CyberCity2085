@@ -1600,6 +1600,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-ORACLE-STUDIO / CINE-MATERIALS Verifier les plis sous un autre eclairage et revoir les cols face aux portraits Arcade. Rapprocher le masque de Wraith-7 du portrait.
 - [ ] CINE-ORACLE-STUDIO / CINE-MATERIALS v102. Revoir la silhouette de Wraith-7 et les transitions tactiques dans le lancement persistant.
 - [ ] CINE-MATERIALS Review revised Rook shoulder panels and groom in motion. Fix the exposed map edge on Neon Market Alley.
+- [ ] CINE-LONGSHOT-STUDIO / CINE-MATERIALS v129. Revoir les poches et le matelassage de Null puis les attaches dorsales de Longshot.
 - [ ] CINE-LONGSHOT-STUDIO / CINE-MATERIALS v98. Verifier les pointes mobiles en marche puis les coiffures de Rook et Oracle.
 - [ ] CINE-LONGSHOT-STUDIO / CINE-MATERIALS v97. Revoir les meches trop paralleles et les racines frontales, puis la coiffure et les tenues de Rook et Oracle.
 - [ ] CINE-LONGSHOT-STUDIO / CINE-MATERIALS v95. Revoir la ligne de cheveux et le grain du gilet de Longshot apres correction des deux epaules.
