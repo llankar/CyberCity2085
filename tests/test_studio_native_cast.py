@@ -42,6 +42,22 @@ def closing_frame(tmp_path, filename, actor, *options):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_oracle_back_flap_stays_behind_collar():
+    engine = find_godot_executable()
+    if not engine:
+        pytest.skip("Godot is required")
+    result = subprocess.run(
+        [engine, "--audio-driver", "Dummy", "--borderless", "--resolution", "1920x1080",
+         "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--script",
+         "res://tests/studio_oracle_lining.gd", "--", "--clay"],
+        capture_output=True, text=True, timeout=90,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "ORACLE_COLLAR 168 leaks=0" in log, log
+    assert "SHADER ERROR" not in log and "SCRIPT ERROR" not in log, log
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_rook_lip_fold_screens_green_light(tmp_path):
     from PIL import Image
 

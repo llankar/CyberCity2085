@@ -405,8 +405,13 @@ def outfit(fabric, height, width, lining, *, quilted=False):
             def vent(u,t):
                 x = u*(1.72-.37*smooth(.44,.94,t))
                 y = 4.12+.25*u*u+t*(1.64-.24*u*u)
+                # Scoop the upper edge under the nape. The outer ends
+                # still rise to meet the shoulder returns, but the centre
+                # must stay below the visible inside of the raised collar.
+                y -= .44*t*t*(1-smooth(.21,.80,u))
                 z = -.99+.26*u*u+.14*t-.052*math.sin(4*u)*math.sin(4*t)
                 z += .18*smooth(.78,1,t)+.135*smooth(.94,1,u)
+                z -= .255*smooth(.61,1,t)*(1-smooth(.32,.89,u))
                 return side*x,y,z
             rain = [[vent(u,t) for u in np.linspace(0,1,39)]
                     for t in np.linspace(0,1,25)]

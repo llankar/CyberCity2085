@@ -2,7 +2,9 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
-**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Vingt-trois groupes publies et verifies jusqu'a 4010798bc. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Vingt-quatre groupes publies et verifies jusqu'a 5e0a1df27. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+
+- CINE-MATERIALS / CINE-ORACLE-STUDIO IN_PROGRESS. Oracle v37. Rabat dorsal corrige sous la nuque. 0 depassement detecte sur 168 images contre 128 auparavant. 36 tests passes. Montage v85.
 
 - CINE-MATERIALS / CINE-ORACLE-STUDIO / CINE-LONGSHOT-STUDIO IN_PROGRESS. Col en toile ciree Oracle v36, montage v84. 184 tests studio et une mission isolee passes. Deux intros revues.
 
