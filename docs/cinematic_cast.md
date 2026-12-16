@@ -1217,3 +1217,7 @@ Ran `python -m tools.verify_studio_arrivals OUTPUT --workers 2` with the full fi
 ### Longshot corporate lobby v202
 
 The flat blue counter was actually north_west_sofas back. Replaced its two-surface proxy and seat with rounded blue upholstery during the intro. Restored both original mesh surfaces and removed the plinth, contact shadow and floor overlay before the board returned. Measured the cutaway with floor rays and covered the blurred wall imprint with a mitred threshold. 8 GPU checks passed, 118 deselected. Five affected routes passed native playback and movement. Inspected 20 samples of lobby202.mp4 (1080p24 silent, 111 frames), three stills and the wide shot. Middle tiles still soft. Gallery arrival-gpu-37 verifies 122 hashes, 22 REWORK, 100 MOTION_PENDING. No signoff. Controller calibration unavailable.
+
+### West laboratory v203
+
+Reviewed 20 samples of 111 frames including the tactical return and 404 floor rays. Temporary materials on four surfaces. Corrected misplaced test code after a NameError. Final targeted GPU run 3 passed, 0 failed or skipped, 124 deselected. Native laboratory check passed. The 122/122 native matrix predates this pass. Mixed gallery 38 has 101 pending and 21 rework. 0/9 tasks, 0/5 approved characters and 0/122 intros approved. Full animation inventory unknown. Controller not tested after SDL calibration errors. Check the breastplate against robot_66 next.

@@ -441,7 +441,8 @@
         "experiments/2d_to_3d/studio_outerwear.py",
         "experiments/2d_to_3d/studio_groom.py",
         "godot/combat_missions_ui/tests/studio_fringe.gd",
-        "docs/reports/cinematic_native_201.csv"
+        "docs/reports/cinematic_native_201.csv",
+        "godot/combat_missions_ui/shaders/studio_lab_cabinet.gdshader"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -522,7 +523,8 @@
         "v198. GPU Oracle plus dialogue_motion 57 passed 259 deselected. ORACLE_HAIR sweep frame 35, curl 37.",
         "v199. 23 Wraith and native cast tests passed, 294 deselected. First 8 matrix failures reproduced and passed on recheck.",
         "v201. Reassessed all raw logs against the current catalogue. 114 initial PASS and 8 initial failures rerun with 8 PASS. Native, playback and tactical 122/122. Art NOT VERIFIED.",
-        "v202. 8 GPU tests passed 118 deselected. 5/5 native threshold routes passed. 122 gallery hashes checked."
+        "v202. 8 GPU tests passed 118 deselected. 5/5 native threshold routes passed. 122 gallery hashes checked.",
+        "v203. 3 GPU passed, 124 deselected. Native recheck 1/1. 122 strip hashes."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -603,7 +605,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle198hd-color.mp4, oracle198hd-clay.mp4, arcade198.png, sweep198.png",
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-24-recheck/results.csv, longshot-closeup/check_blends199.json",
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-24 and arrival-matrix-24-recheck. docs/reports/cinematic_native_201.csv indexes the 122 log files by SHA256.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/lobby202.mp4, lobby202b.png, arrival-lobby-202-native/results.csv, arrival-gpu-37/index.html"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/lobby202.mp4, lobby202b.png, arrival-lobby-202-native/results.csv, arrival-gpu-37/index.html",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/lab203.mp4, arrival-gpu-38/index.html, arrival-lab-203-native/results.csv"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -680,7 +683,8 @@
         "v198. Check temple silhouette and complete the ongoing matrix including Wraith enamel.",
         "v199. Finish matrix and assess the raw logs separately from artistic reviews.",
         "v201. Review the Corporate Lobby counter behind Longshot. Validate campaign, packaged build, equipment and other squad paths and artistic coverage.",
-        "v202. Check centre tiles, then Wraith laboratory worktops."
+        "v202. Check centre tiles, then Wraith laboratory worktops.",
+        "v203. Floor blur, pale plinths, chest finish and alternate squads remain open."
       ]
     },
     {
@@ -749,7 +753,8 @@
         "godot/combat_missions_ui/shaders/studio_ramp.gdshader",
         "godot/combat_missions_ui/shaders/studio_feeder.gdshader",
         "godot/combat_missions_ui/shaders/studio_civic_glass.gdshader",
-        "docs/reports/cinematic_native_201.csv"
+        "docs/reports/cinematic_native_201.csv",
+        "godot/combat_missions_ui/shaders/studio_lab_cabinet.gdshader"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -816,7 +821,8 @@
         "v191. 5 GPU tests passed, 305 deselected. 122 strip hashes verified.",
         "v192. 5 GPU tests passed, 305 deselected. 122 strip hashes verified. Oracle 404 floor rays and board reveal.",
         "v201. Reassessed all raw logs against the current catalogue. 114 initial PASS and 8 initial failures rerun with 8 PASS. Native, playback and tactical 122/122. Art NOT VERIFIED.",
-        "v202. 8 GPU tests passed 118 deselected. 5/5 native threshold routes passed. 122 gallery hashes checked."
+        "v202. 8 GPU tests passed 118 deselected. 5/5 native threshold routes passed. 122 gallery hashes checked.",
+        "v203. 3 GPU passed, 124 deselected. Native recheck 1/1. 122 strip hashes."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -883,7 +889,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null191.mp4, safe191.mp4, null191detail010.png, safe191detail012.png, arrival-gpu-35/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/safe192c.mp4, safe192cchair.png, safe192bdetail012.png, oracle192coat.png, arrival-gpu-36/index.html",
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-24 and arrival-matrix-24-recheck. docs/reports/cinematic_native_201.csv indexes the 122 log files by SHA256.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/lobby202.mp4, lobby202b.png, arrival-lobby-202-native/results.csv, arrival-gpu-37/index.html"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/lobby202.mp4, lobby202b.png, arrival-lobby-202-native/results.csv, arrival-gpu-37/index.html",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/lab203.mp4, arrival-gpu-38/index.html, arrival-lab-203-native/results.csv"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -947,7 +954,8 @@
         "v191. Review rug and frame contact in the Oracle refuge, further maps.",
         "v192. Improve soft carpet and inspect Oracle neck shading behind jaw.",
         "v201. Review the Corporate Lobby counter behind Longshot. Validate campaign, packaged build, equipment and other squad paths and artistic coverage.",
-        "v202. Check centre tiles, then Wraith laboratory worktops."
+        "v202. Check centre tiles, then Wraith laboratory worktops.",
+        "v203. Floor blur, pale plinths, chest finish and alternate squads remain open."
       ]
     },
     {

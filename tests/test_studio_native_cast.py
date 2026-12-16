@@ -517,6 +517,18 @@ def test_blacksite_chambers_and_return(tmp_path):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_west_lab_benches(tmp_path):
+    from PIL import Image
+
+    closing_frame(tmp_path, "city_interior_research_lab.png", "wraith-7", "--check-lab", "--return-frame")
+    assert (tmp_path / "shot-tactical.png").is_file()
+    with Image.open(tmp_path / "shot-0.54.png") as shot:
+        # Cyan inset on the near cabinet must remain visible against the steel.
+        pixels = shot.crop((156, 650, 290, 740)).convert("RGB")
+        assert sum(g > 45 and b > 48 and g > r+30 for r, g, b in pixels.getdata()) > 80
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_dockside_finish_and_return(tmp_path):
     from PIL import Image, ImageStat
 

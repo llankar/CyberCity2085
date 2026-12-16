@@ -4,6 +4,37 @@ const Surfaces = preload("res://scripts/studio_materials.gd")
 var slots: Dictionary = {}
 var shadows: Array[MeshInstance3D] = []
 
+func dress_lab_desk(part: MeshInstance3D) -> void:
+	var desk := part.get_parent()
+	if desk.name not in [&"Occludable_west_desk1",&"Occludable_west_desk2"]:
+		return
+	if part.mesh.get_surface_count() != 1 or part.get_surface_override_material(0):
+		return
+	var source := part.get_active_material(0) as BaseMaterial3D
+	if not source or source.resource_name not in ["Lab285 powder coated alloy","Lab recessed service panels"]:
+		return
+	var finish := ShaderMaterial.new()
+	if source.resource_name == "Lab285 powder coated alloy":
+		finish.shader = preload("res://shaders/studio_furniture.gdshader")
+		finish.set_shader_parameter("centre",part.get_aabb().get_center())
+		finish.set_shader_parameter("extent",part.get_aabb().size*.5)
+		finish.set_shader_parameter("dye",source.albedo_color)
+		finish.set_shader_parameter("finish_map",Surfaces.texture_for("alloy"))
+	else:
+		# The cabinet and tilted monitor backs share a rotated mesh.
+		# Measure the cabinet from its level worktop instead.
+		var top := desk.find_child("Lab285 solid worktop*",false,false) as MeshInstance3D
+		if not top:
+			return
+		var box := top.global_transform*top.get_aabb()
+		finish.shader = preload("res://shaders/studio_lab_cabinet.gdshader")
+		finish.set_shader_parameter("centre",box.get_center())
+		finish.set_shader_parameter("extent",box.size*.5-Vector3(.12,0.,.12))
+		finish.set_shader_parameter("dye",source.albedo_color)
+		finish.set_shader_parameter("grain",Surfaces.texture_for("alloy"))
+	part.set_surface_override_material(0,finish)
+	slots[part] = 0
+
 func dress_switchgear(part: MeshInstance3D) -> void:
 	if part.name not in [&"Batch_Occludable_west_console",&"Batch_Occludable_west_substation"]:
 		return

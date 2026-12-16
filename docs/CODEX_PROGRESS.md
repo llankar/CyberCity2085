@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Cinquante et un groupes publies et verifies jusqu'a 3c5dfd9f3. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v203. Paillasses ouest de Wraith-7. 3 tests GPU passes et retour natif verifie.
+
 - CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v202. Hall de Longshot, canape nord-ouest et seuil en angle. 8 tests passes, 5 retours natifs.
 
 - CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v201. 122/122 chemins natifs sur 92 GLB, dont 8 rejoues. 0/122 validations artistiques.

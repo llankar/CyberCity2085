@@ -275,6 +275,8 @@ func dress_scenery(stage: SubViewport) -> void:
 			industrial.dress_switchgear(part)
 		if map_key == "city-interior-city-interior-blacksite-lab":
 			industrial.dress_chamber(part,actor.global_position)
+		if map_key == "city-interior-city-interior-research-lab":
+			industrial.dress_lab_desk(part)
 		if map_key in ["city-industrial-city-industrial-data-vault","city-industrial-city-industrial-dockside-terminal"]:
 			industrial.dress(part,actor.global_position,map_key.ends_with("-data-vault"))
 			if part in industrial.slots and map_key.ends_with("-data-vault"):

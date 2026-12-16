@@ -87,6 +87,23 @@ func run() -> void:
 			quit(1)
 			return
 	var contacts: Array = intro.industrial.shadows.duplicate()
+	if "--check-lab" in args:
+		var benches := {}
+		for part: MeshInstance3D in intro.industrial.slots:
+			var finish := part.get_surface_override_material(0) as ShaderMaterial
+			var top := part.name.begins_with("Lab285 solid worktop")
+			var expected := preload("res://shaders/studio_furniture.gdshader") if top else preload("res://shaders/studio_lab_cabinet.gdshader")
+			if not finish or finish.shader != expected or finish.get_shader_parameter(
+					"finish_map" if top else "grain") != preload("res://scripts/studio_materials.gd").texture_for("alloy"):
+				push_error("Missing lab alloy finish")
+				quit(1)
+				return
+			benches[str(part.get_parent().name)] = benches.get(str(part.get_parent().name),0) | (1 if top else 2)
+			surfaces[part] = [0]
+		if surfaces.size() != 4 or benches != {"Occludable_west_desk1":3,"Occludable_west_desk2":3}:
+			push_error("Incomplete west benches " + str(benches))
+			quit(1)
+			return
 	if "--check-switchgear" in args:
 		if intro.industrial.slots.size() != 2:
 			push_error("Missing substation cabinet or console")
