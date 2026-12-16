@@ -11,6 +11,7 @@ const PROFILES := {
 	"male20": ["agent_psi", Vector2(.5,.761), .385],
 	"male07": ["agent_psi", Vector2(.5,.764), .385],
 	"male47": ["agent_psi", Vector2(.5,.744), .385],
+	"female39": ["agent_diverse_24_hooded_psion", Vector2(.5,.763), .385],
 	"female44": ["agent_diverse_24_hooded_psion", Vector2(.5,.762), .385],
 	"female29": ["agent_diverse_24_hooded_psion", Vector2(.5,.759), .385],
 	"female08": ["agent_diverse_24_hooded_psion", Vector2(.5,.768), .385],
@@ -40,6 +41,7 @@ const POSTURES := {
 	"male20": Vector4(-.019,-.026,-.14,.017),
 	"male07": Vector4(.028,-.022,.15,-.015),
 	"male47": Vector4(.022,-.016,.098,-.042),
+	"female39": Vector4(-.04,-.019,-.16,.037),
 	"female44": Vector4(-.033,-.027,-.13,.052),
 	"female29": Vector4(-.036,-.02,-.18,.041),
 	"female08": Vector4(-.042,-.021,-.15,.048),
@@ -55,6 +57,7 @@ const FOOTPRINTS := {
 	"male20": Vector2(.153,.049),
 	"male07": Vector2(.174,-.042),
 	"male47": Vector2(.162,-.061),
+	"female39": Vector2(.14,.078),
 	"female44": Vector2(.153,.076),
 	"female29": Vector2(.147,.082),
 	"female08": Vector2(.148,.072),
@@ -207,7 +210,7 @@ func swing_arm(side: String, sign_x: float, phase: float) -> void:
 	aim("Arm"+side,Vector3(.123*sign_x,-.176,.003),chest*Vector3(.27*sign_x,-1,-.38*swing-.16),chest)
 	# Clear the coat hem on the backswing. Ease the hand back towards
 	# the chest as it comes forward, without changing arm length.
-	var quilted := face.name in ["NullBody","Female08Body","Female29Body","Female44Body"]
+	var quilted := face.name in ["NullBody","Female08Body","Female29Body","Female44Body","Female39Body"]
 	var lateral := lerpf(.23 if quilted else .18,0. if quilted else -.045,smoothstep(.16,1.,-swing))
 	lateral = lerpf(lateral,.115,smoothstep(.55,1.,swing))
 	aim("Forearm"+side,Vector3(.118*sign_x,-.104,.163),chest*Vector3(lateral*sign_x,-.82,.4-.48*swing),chest)

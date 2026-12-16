@@ -90,7 +90,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 	# The raincoat family shares the same cloth layers and seam names.
 	var slate := filename == "male47_studio.glb"
 	var magenta := filename == "female08_studio.glb"
-	var violet := filename == "female29_studio.glb"
+	var violet := filename in ["female29_studio.glb","female39_studio.glb"]
 	var lime := filename == "female44_studio.glb"
 	if magenta or violet or lime:
 		filename = "null_studio.glb"

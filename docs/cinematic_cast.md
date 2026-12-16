@@ -2565,3 +2565,24 @@ tests/studio_takes.gd with the female44 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female44_face.png.
 
 Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of moss green eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve warm medium tan skin, soft oval face, tapered lower jaw, broad cheekbones, small freckles across nose and upper cheeks, delicate dark cybernetic marks under outer eye, dark strong gently angled eyebrows, neutral muted brown rose lips. Pull all dark hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light without green casts, gray background, no clothing.
+
+### v323 - Arcade agent_female_39
+
+Hex, Nova, Samurai-71 and Sniper-49 use this Arcade face with their
+equipped items. Nova has violet shoulder tape. The armored jacket
+covers the torso and arms. The ponytail remains straighter and the
+shoulder armor bulkier than the illustrated reference. Artistic
+sign-off pending. Reviewed Nova's GPU arrival on Police Records
+and six frames of the final 1080p cut. Both color and clay captures
+contain 168 frames at 24 fps.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female39_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female39.blend reopened with 306 matching meshes, packed face and 17
+bones. Run res://scenes/female39_studio.tscn or capture via
+tests/studio_takes.gd with the female39 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female39_face.png.
+
+Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of muted hazel eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve warm medium bronze skin, oval face with broad upper cheeks, pronounced jaw corners and small rounded chin, dark slightly furrowed straight eyebrows, softly matte brick lips and subtle freckles. Pull all dark hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing.

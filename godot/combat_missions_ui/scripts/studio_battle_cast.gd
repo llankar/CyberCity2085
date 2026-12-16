@@ -86,6 +86,8 @@ static func install(actor: Node3D, unit: Dictionary, layer: int, priority: int) 
 		if material is ShaderMaterial:
 			if identity == "female08" and callsign == "lumen" and mesh.name.begins_with("Safety stripe"):
 				material.set_shader_parameter("dye",Color("#f2ba58"))
+			if identity == "female39" and callsign == "nova" and mesh.name.begins_with("Safety stripe"):
+				material.set_shader_parameter("dye",Color("#ba7cf9"))
 			if identity == "male47" and accents.has(callsign) and mesh.name.begins_with("Patch"):
 				material.set_shader_parameter("dye",accents[callsign])
 			# Several plates can share one finish. Never wrap a variant twice.
