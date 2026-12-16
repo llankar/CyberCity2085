@@ -1610,6 +1610,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-WRAITH-7-STUDIO Reprendre la silhouette des bras et les articulations vues sur Command Deck.
 - [ ] CINE-WRAITH-7-STUDIO Affiner les epaulieres, les hanches et les surfaces en vue tactique.
 - [ ] CINE-ROOK-STUDIO Revoir la rigidite du col et la hauteur des epaules de profil.
+- [ ] CINE-NULL-STUDIO Verifier les marques en haut de manche et le volume du col de Null.
 - [ ] CINE-INTRO Corriger le contraste peau et tempes en lumiere tactique. Verification artistique globale ouverte.
 - [ ] CINE-INTRO Verifier les yeux et le retour des expressions a la pose de combat.
 - [ ] CINE-INTRO Revoir les raccords du sol et le cadrage en mouvement dans la version distribuee.

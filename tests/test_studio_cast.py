@@ -153,9 +153,15 @@ def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
                      "Webbing", "Lapel", "Pocket welt", "Zip tooth"]
         if agent == "null":
             expected += ["Shoulder shell", "Shoulder inset", "Chevron", "Stud necklace",
-                         "Stud pendant", "Safety stripe"]
+                         "Stud pendant", "Safety stripe", "Jacket quilting"]
+            assert sum(n.startswith("Jacket quilting") for n in nodes) == 1
+            seams, = doc["meshes"][nodes["Jacket quilting"]["mesh"]]["primitives"]
+            box = doc["accessors"][seams["attributes"]["POSITION"]]
+            assert box["min"][0] < -.17 and box["max"][0] > .17
+            assert box["min"][1] < .87 and box["max"][1] > 1.31
             assert "Rain flap" not in nodes
         else:
+            assert "Jacket quilting" not in nodes
             expected += ["Rain flap", "Rain binding", "Rain seam", "Patch", "Rank"]
             for label, count in (("Rain binding", 2), ("Rain seam", 6),
                                  ("Rain liner", 2), ("Rain turnback", 2),
@@ -309,24 +315,30 @@ def test_blink_preserves_brow_and_iris_coordinates(agent):
                 assert max(axis) == pytest.approx(.5 + radius, abs=.002)
 
 
-def test_rook_knit_reaches_waist_and_necklace_extends_behind_neck():
-    raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics/rook_studio.glb").read_bytes()
+@pytest.mark.parametrize("agent,knit,binding,cord,necklace", [
+    ("rook", "Crew neck", "Ribbing binding", "Ribbing cord", "Chain"),
+    ("null", "Neck knit", "Neck binding", "Neck seam", "Stud necklace"),
+])
+def test_knit_reaches_waist_and_necklace_extends_behind_neck(agent, knit, binding, cord, necklace):
+    raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics" / f"{agent}_studio.glb").read_bytes()
     length = struct.unpack_from("<I", raw, 12)[0]
     doc = json.loads(raw[20:20 + length])
     nodes = {node["name"]: node for node in doc["nodes"] if "mesh" in node}
 
     def bounds(name):
         node = nodes[name]
-        assert node["skin"] == nodes["RookBody"]["skin"]
+        assert node["skin"] == nodes[agent.title() + "Body"]["skin"]
         surface, = doc["meshes"][node["mesh"]]["primitives"]
         return doc["accessors"][surface["attributes"]["POSITION"]]
 
-    shirt = bounds("Crew neck")
-    assert shirt["min"][1] < .82 and shirt["max"][1] > 1.31
-    for trim in ("Ribbing binding", "Ribbing cord", "Ribbing stitch"):
-        assert bounds(trim)["min"][1] > 1.23
+    shirt = bounds(knit)
+    assert shirt["min"][1] < .82
+    assert shirt["max"][1] > (1.31 if agent == "rook" else 1.28)
+    for trim in (binding, cord, "Ribbing stitch"):
+        assert bounds(trim)["min"][1] > (1.23 if agent == "rook" else 1.22)
     assert sum(n.startswith("Ribbing stitch") for n in nodes) == 1
-    for name in ("Chain", "Chain link"):
+    assert sum(n.startswith(necklace + " link") for n in nodes) == 1
+    for name in (necklace, necklace + " link"):
         chain = bounds(name)
         assert chain["min"][2] < -.04 and chain["max"][2] > .1
 

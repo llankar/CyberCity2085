@@ -52,16 +52,60 @@ def collar_guard(fold):
         sphere("Stud",surface(.30,.50,.065),(.029,.029,.029),steel,"Chest")
 
 
+def quilt_seams(coat):
+    # Follow the valleys of the two diagonal families on the padded shell.
+    # Clip at the zipper facing and hem so the thread stays under the trim.
+    for sign in (-1,1):
+        for line in range(-5,13):
+            low,high = sorted(((line-6*sign*.045)/7,(line-6*sign*.934)/7))
+            low,high = max(.068,low),min(1,high)
+            if high-low < .01:
+                continue
+            span = np.linspace(low,high,1+math.ceil((high-low)*168))
+            path = [coat(u,(line-7*u)/(6*sign),.053) for u in span]
+            tube("Jacket quilting",path,.009,edge,torso)
+
+
+def scoop_neck():
+    # Keep one grain direction from the bound edge to the waistband.
+    def row(drop):
+        points = []
+        for x in np.linspace(-1.16,1.16,85):
+            y = 4.29+.32*x*x-drop
+            ease = smooth(.13,.5,drop)*smooth(-.1,.61,y)
+            fold = .0
+            for h,slope,amplitude in [(3.54,.18,.029),(3.25,.25,.037),
+                                      (2.31,-.42,.045),(1.54,.18,.062),(.88,-.22,.051)]:
+                q = (y-h-slope*x+.084*math.cos(3*x+h))/.14
+                fold += amplitude*(math.exp(-q*q)-.46*math.exp(-((q+1.3)**2)))
+            points.append(chest(x,y,.09+ease*(fold+.015*math.cos(8*x+y))))
+        return points
+
+    knit = grid("Neck knit",[row(d) for d in np.linspace(0,4.52,98)],cloth,torso)
+    knit.data.flip_normals()
+    apply(knit,"SOLIDIFY",thickness=.004,offset=-1)
+    band = [[(x,y,z+.025+.021*math.sin(math.pi*t)) for x,y,z in row(.119*t)]
+            for t in np.linspace(0,1,12)]
+    panel("Neck binding",band,cloth,.003,reverse=True)
+    tube("Roll",band[0],.021,edge,torso)
+    tube("Neck seam",band[-1],.012,edge,torso)
+    for i in range(0,84,2):
+        tube("Ribbing stitch",[(x,y,z+.018) for x,y,z in band[8][i:i+2]],
+             .005,thread,torso)
+
+
 def outfit(fabric, height, width, lining, *, quilted=False):
-    neckline = 4.29 if quilted else 5.18
     shell("Undersuit",lambda x,y,z: y<3.45 and abs(x)<1.86,cloth,.005)
     shell("Jacket gusset",lambda x,y,z: 1.53<abs(x)<2.78 and 4.04<y<5.68,lining,.004)
     shell("Trousers",lambda x,y,z: y<.7,cloth,.007)
-    neck = [[chest(x,(neckline+.32*x*x)*(1-t)+3.18*t,.094-.04*t) for x in np.linspace(-1.16,1.16,61)]
-            for t in np.linspace(0,1,31)]
-    panel("Neck knit",neck,cloth,.004)
-    tube("Roll",neck[0],.032,edge,None)
-    tube("Neck seam",neck[1],.009,cloth,None)
+    if quilted:
+        scoop_neck()
+    else:
+        neck = [[chest(x,(5.18+.32*x*x)*(1-t)+3.18*t,.094-.04*t) for x in np.linspace(-1.16,1.16,61)]
+                for t in np.linspace(0,1,31)]
+        panel("Neck knit",neck,cloth,.004)
+        tube("Roll",neck[0],.032,edge,None)
+        tube("Neck seam",neck[1],.009,cloth,None)
     for side in (-1,1):
         sleeve(side,fabric,lining,edge,cut="quilted" if quilted else "oilskin")
         # Both halves go from the zipper to the centre back. The two
@@ -78,7 +122,11 @@ def outfit(fabric, height, width, lining, *, quilted=False):
             back = np.interp(y,keys,[-1.16,-1.13,-.72,-.61,-.77,-.80])
             if quilted:
                 x = 7*u
-                fold = .067*abs(math.sin(math.pi*(x+6*t))*math.sin(math.pi*(x-6*t)))**.58
+                # Align every diagonal with mesh vertices. Flatten the crown
+                # and compress the padding where the thread pulls it down.
+                loft = abs(math.sin(math.pi*(x+6*t))*math.sin(math.pi*(x-6*t)))
+                fold = .097*(1-math.exp(-3.1*loft))
+                fold *= smooth(.058,.096,u)
             else:
                 fold = .018*math.cos(18*a+1.6*y)+.009*math.sin(8*y+5*a)
                 fold += .042*math.sin(8*y+1.8*math.sin(4*a))*math.exp(-((y-1.42)/.92)**2)
@@ -89,8 +137,11 @@ def outfit(fabric, height, width, lining, *, quilted=False):
                 z -= .29*smooth(.85,1,t)*smooth(.12,0,u)
             return side*(w+r)*s**.86,y,z
 
-        panel("Jacket wrap",[[coat(u,t) for u in np.linspace(0,1,90)]
-                             for t in np.linspace(0,1,94)],fabric,.009,reverse=side < 0)
+        cols,rows = (113,97) if quilted else (90,94)
+        panel("Jacket wrap",[[coat(u,t) for u in np.linspace(0,1,cols)]
+                             for t in np.linspace(0,1,rows)],fabric,.009,reverse=side < 0)
+        if quilted:
+            quilt_seams(coat)
         panel("Lapel",[[coat(u,t,.075) for u in np.linspace(0,.068,10)]
                         for t in np.linspace(.015,1,77)],lining,reverse=side < 0)
         for u,r,mat in [(0,.028,steel),(.012,.017,edge),(.062,.009,thread)]:

@@ -7,8 +7,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from studio_human import export_actor, material, position, sphere, tube
-from mathutils import Vector
+from studio_human import export_actor, material, sphere, tube
+from studio_necklace import necklace
 from studio_groom import shade_locks, undercut
 from studio_outerwear import chest, edge, lock, outfit, tree
 
@@ -22,21 +22,10 @@ for side in (-1,1):
                            6.38+.17*math.sin(a),.48+.034*i)
                           for a in np.linspace(0,math.tau,48)],.013,gold,"Head")
     sphere("Stud clasp",(side*.784,6.56,.48),(.037,.045,.04),gold,"Head")
-    # Turn over the clavicle and around the nape, staying clear of
-    # the shirt. The rear arc shares the same skin weights as the neck.
-    chain = [chest(side*x,4.62+1.23*x**1.31,.048) for x in np.linspace(0,.70,45)]
-    x,y,z = chain[-1]
-    # Cast down onto the shoulder at each step from front to back.
-    for depth in np.linspace(z-.018,-.22,54):
-        hit = tree.ray_cast(position(x,6.16,depth),Vector((0,0,-1)))[0]
-        if hit is None:
-            raise ValueError((x,depth))
-        chain.append((x,hit.z*10-8.1676+.032,depth))
-    chain.extend((x*(1-t),chain[-1][1],-.22-.19*math.sin(1.57*t))
-                 for t in np.linspace(.05,1,20))
-    tube("Stud necklace",chain,.012,gold,None)
     tube("Stud bail",[chest(side*.044*math.sin(a),4.61+.054*math.cos(a),.062)
                       for a in np.linspace(0,math.pi,18)],.012,gold,None)
+necklace(tree, gold, label="Stud necklace", height=4.635, width=.78,
+         rise_amount=.68, clearance=.0049, scale=.83)
 sphere("Stud pendant",chest(0,4.51,.062),(.064,.091,.031),gold,None)
 sphere("Pendant stone",chest(0,4.51,.087),(.041,.068,.017),edge,None)
 

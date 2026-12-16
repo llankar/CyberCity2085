@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Douze groupes publies et verifies jusqu'a acec31d8a. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-NULL-STUDIO IN_PROGRESS. Null v31. Maille continue, chaine ajustee et veste matelassee avec coutures. 49 tests passes. 32 poses revues, montage v41.
+
 - CINE-ROOK-STUDIO IN_PROGRESS. Rook v38. Debardeur continu, bordure cousue et chaine ajustee aux clavicules. 20 tests passes, 32 poses revues, montage v40.
 
 - CINE-WRAITH-7-STUDIO IN_PROGRESS. Wraith-7 v8. Bras profiles et abdomen enveloppant. 13 tests passes. Command Deck, 101 images et retour au combat. Montage v39.

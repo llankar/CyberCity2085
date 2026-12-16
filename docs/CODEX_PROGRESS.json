@@ -412,14 +412,17 @@
         "experiments/2d_to_3d/studio_groom.py",
         "godot/combat_missions_ui/scripts/studio_tactical_actor.gd",
         "godot/combat_missions_ui/scripts/studio_tactical_review.gd",
-        "godot/combat_missions_ui/scripts/studio_materials.gd"
+        "godot/combat_missions_ui/scripts/studio_materials.gd",
+        "experiments/2d_to_3d/rook_studio.py",
+        "experiments/2d_to_3d/studio_necklace.py"
       ],
       "tests": [
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 28 passed, 0 failed or skipped. Colour and clay films, 168 frames at 1920x1080. Frames 0,31,74,89,118,167 and colour/clay comparison at 2.4s.",
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (80 passed, 13 subtests passed, zero failures or skips). Four 1080p movies at 168 frames each.",
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (84 passed, 13 subtests passed, zero failures or skips). 10 blinks reviewed across four human agents. ffprobe 672 frames, 24 fps, 1080p.",
         "python -m pytest -q tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"test_studio_cast or test_native_studio_cast or Null or police_records\" 57 passed, 20 deselected on both v11 and v12. 33 walk samples. ffprobe 2 x 168 frames and 840 frame cast montage.",
-        "python -m pytest -q tests/test_longshot_studio.py tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"null or tactical_studio_rigs or native_studio_cast\" --tb=short (18 passed, 76 deselected)"
+        "python -m pytest -q tests/test_longshot_studio.py tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"null or tactical_studio_rigs or native_studio_cast\" --tb=short (18 passed, 76 deselected)",
+        "python -m pytest -q tests/test_longshot_studio.py tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"null or rook or oracle or tactical_studio_rigs or native_studio_cast\" --tb=short (49 passed, 49 deselected). Rook GLB hash identical after shared necklace extraction."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Null.blend",
@@ -430,14 +433,16 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{null,oracle}-weather{.mp4,-clay.mp4,-identity.png,-review.png,-eyes.png}. Updated Null.blend and Oracle.blend.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-dialogue-v2.mp4, cast-dialogue-v2.png, individual -dialogue-v2-blinks.png. Neutral films -gaze-clay for Oracle and Null and -dialogue-v2-clay for Rook and Longshot.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-turn-v12.png, null-dialogue-v12.mp4, null-dialogue-v12-clay.mp4, null-v12-arcade.png, cast-five-v12.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-coat-v29.png, null29Walk.png, null-dialogue-v29-review.png, null-v29-arcade.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-coat-v29.png, null29Walk.png, null-dialogue-v29-review.png, null-v29-arcade.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-quilt-v31.png, null-knit-v31.png, null31Walk.png, null-v31-arcade.png, null-dialogue-v31-review.png, cast-five-v41.mp4"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
         "Blink distorts the inner brow. Refine flyaways, jewellery and gaze. No final art approvals.",
         "Brow collapse corrected. Continue eye focus, lashes, mouth contacts, hair and silhouette comparison. Wraith-7 is next. Full map replay after latest GLBs remains open.",
         "Follow up abrupt hairline on short side, stiff collar and shoulder fit in motion. Check other camera distances before art sign-off.",
-        "Continue reviewing the necklace at the clavicle and the lower shoulder returns."
+        "Continue reviewing the necklace at the clavicle and the lower shoulder returns.",
+        "Inspect dark marks at the sleeve head, collar and shoulder proportions, and stiff fringe in dialogue."
       ]
     },
     {

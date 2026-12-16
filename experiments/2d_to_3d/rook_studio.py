@@ -12,6 +12,7 @@ from mathutils.bvhtree import BVHTree
 from studio_human import (apply, body, cloth, export_actor, grid, material, position,
                           shell, smooth, sphere, steel, tube)
 
+from studio_necklace import necklace
 from studio_groom import shade_locks, undercut
 from studio_tailoring import fabric_uv, jacket, torso
 
@@ -166,49 +167,10 @@ tube("Ribbing cord",band[-1],.012,ink,None)
 for i in range(0,96,2):
     tube("Ribbing stitch",[(x,y,z+.009) for x,y,z in band[8][i:i+2]],
          .006,lapel,None)
-# Project a closed loop onto the clavicles from above and in front
-# instead of sinking a straight return through the trapezius.
-def chain_contact(angle):
-    sn, cs = math.sin(angle), math.cos(angle)
-    x = .91*sn
-    rise = smooth(.0,.86,abs(sn))
-    y = 4.88+.43*abs(sn)**1.4+.19*(1-cs)
-    direction = Vector((.16*sn,-cs,.64*rise)).normalized()
-    start = position(x,y,.23)+direction*.26
-    hit,normal,_,_ = tree.ray_cast(start,-direction)
-    if hit is None:
-        raise ValueError(("Missing clavicle contact",angle))
-    p = (hit+.0033*normal)*10
-    return (p.x,p.z-8.1676,-p.y)
 
 
-# Relax a coarse chain under tension. Keep the pendant at the sternum
-# and project each displaced contact back outside the skin.
-loop = np.array([chain_contact(t) for t in np.arange(128)*math.tau/128])
-for _ in range(105):
-    relaxed = (np.roll(loop,1,axis=0)+2*loop+np.roll(loop,-1,axis=0))*.25
-    for i in range(1,len(loop)):
-        p = position(*relaxed[i])
-        hit,normal,_,_ = tree.find_nearest(p)
-        gap = (p-hit).dot(normal)
-        if gap < .0032:
-            p += normal*(.0032-gap)
-        loop[i] = p.x*10,p.z*10-8.1676,-p.y*10
-loop = np.vstack([loop,loop[0]])
-arc = np.r_[0,np.cumsum(np.linalg.norm(np.diff(loop,axis=0),axis=1))]
-count = 2*round(arc[-1]/.071)
-samples = np.linspace(0,arc[-1],count*4+1)
-chain = np.column_stack([np.interp(samples,arc,axis) for axis in loop.T])
-tube("Chain",chain,.0065,steel,None)
-for i in range(0,len(chain)-1,4):
-    p = Vector(chain[i])
-    along = (Vector(chain[i+2])-Vector(chain[(i-2)%(len(chain)-1)])).normalized()
-    across = along.cross(Vector((0,0,1))).normalized()
-    if i%8 == 0:
-        across = across*.32+along.cross(across)*.947
-    link = [tuple(p+.025*math.cos(a)*along+.014*math.sin(a)*across)
-            for a in np.linspace(0,math.tau,13)]
-    tube("Chain link",link,.0055,steel,None)
+necklace(tree, steel, label="Chain", height=4.88, width=.91,
+         rise_amount=.43, clearance=.0033)
 tube("Tag",trace([(-.093,4.90),(-.042,4.75),(.073,4.78),(.026,4.93),(-.093,4.90)],.034),.027,steel,None)
 for line in [[(.32,5.6),(.45,5.79),(.53,5.58),(.46,5.45),(.52,5.30)],
              [(.32,5.52),(.42,5.63),(.44,5.55),(.39,5.48),(.43,5.37)]]:
