@@ -10,7 +10,7 @@ rendered comparison before signing off each agent.
 and publish the oldest five unpublished commits to origin/main in one
 fast-forward push. Repeat for each complete group of five. Keep any
 remainder local until the next group is ready. Verify the remote tip.
-The first ten groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef, 3e9082a79, 2cf6c612a and 156f89d48.
+The first eleven groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef, 3e9082a79, 2cf6c612a, 156f89d48 and b16006c24.
 
 The five named tactical appearances in game/combat/godot_bridge.py match the
 five characters in the current roster. tests/test_studio_cast.py calls
@@ -448,3 +448,9 @@ The new canvas stores brightness, roughness, height and wear. Oracle's cotton li
 ### Human hands v17
 
 RelaxL and RelaxR are independent controls on skin and gloves. Arrival displaces the right rest pose and restores it afterwards. Tight crops previously dropped cuffs but retained buttons. Compare hand-margin.png using --tailoring=oracle --hands --clip=Walk --sample=0.20. The adjusted swing separates the rear hand from the coat in the sampled three-quarter views at 0.69 (hand-four.png and hand-swing.png). Longshot still has a stepped glove edge. The 35 second cast-five-v17.mp4 includes four new human renders and Wraith v2. Reviewed three frames per dialogue.
+
+### Wrist fitting and cast review v18
+
+The Longshot glove opening had a visible step. Each new cuff follows 48 radial samples of the underlying forearm along 21 sections with independent binding, piping and trim. Check wrists-guard.png and longshot-hands-v18.png using --tailoring=longshot --hands --cycle with Walk. The wrist edge stays covered in the sampled views. Neon Market Alley ran with five agents and returned control after 101 frames. See longshot-market-v18.mp4. The bright rectangular scenery and pavement still distract from the actor.
+
+The 35 second cast-five-v18.mp4 uses Rook, Oracle and Null v17, Longshot v18 and Wraith v2. Each has a matching seven second clay render. In arcade-five-v18.png compare Arcade, shaded and clay at frame 132. Rook needs a less rigid lapel, Oracle needs compressed collar folds, Null needs asymmetric shoulder hardware, Longshot needs shaped harness straps and Wraith needs layered chest and face panels. No artistic sign-off yet. The earlier 122-map run predates these exports. Other deployments and the packaged campaign remain unverified. Eleven five-commit pushes verified through b16006c24.

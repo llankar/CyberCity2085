@@ -10,7 +10,7 @@
     "historical_actions_are_archived": true,
     "next_action": "No remaining work in the active Windows release scope."
   },
-  "cinematic_goal_git": {"status": "IN_PROGRESS", "rule": "After each checkpoint push every complete chronological group of five existing commits to origin/main. Keep partial groups local. Never pad a batch.", "verified_batch_heads": ["75a5fe1a0", "dabc50d72", "f718c2853", "94f6c1ae8", "718afb682", "54446199d", "820a602ef", "3e9082a79", "2cf6c612a", "156f89d48"]},
+  "cinematic_goal_git": {"status": "IN_PROGRESS", "rule": "After each checkpoint push every complete chronological group of five existing commits to origin/main. Keep partial groups local. Never pad a batch.", "verified_batch_heads": ["75a5fe1a0", "dabc50d72", "f718c2853", "94f6c1ae8", "718afb682", "54446199d", "820a602ef", "3e9082a79", "2cf6c612a", "156f89d48", "b16006c24"]},
   "tasks": [
     {
       "id": "CINE-MATERIALS",
@@ -455,7 +455,8 @@
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py (35 passed, 0 failed or skipped). 168 frames decoded per film.",
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (78 passed, 13 subtests passed, 0 failed or skipped). Rebuilt Rook in isolation, GLB JSON and binary both identical. ffprobe 168 frames x 2 at 1920x1080.",
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (84 passed, 13 subtests passed, zero failures or skips). 10 blinks reviewed across four human agents. ffprobe 672 frames, 24 fps, 1080p.",
-        "python -m pytest -q tests/test_longshot_studio.py (6 passed, no failures or skips). 168 gaze samples."
+        "python -m pytest -q tests/test_longshot_studio.py (6 passed, no failures or skips). 168 gaze samples.",
+        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py tests/test_studio_captures.py --tb=short (131 passed, 13 subtests passed, no skips). Neon Market Alley native 101 frames and five agents."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-studio.mp4",
@@ -477,14 +478,16 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-vest.mp4, longshot-vest-clay.mp4, longshot-vest-review.png and vest-final-Walk.png. Editable E:/CyberCity2085-3d-runtime/longshot-studio/Longshot.blend",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-arcade.mp4, longshot-arcade-clay.mp4, longshot-arcade-review.png, longshot-arcade-comparison.png, arcade-Walk.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-dialogue-v2.mp4, cast-dialogue-v2.png, individual -dialogue-v2-blinks.png. Neutral films -gaze-clay for Oracle and Null and -dialogue-v2-clay for Rook and Longshot.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-five-v4.mp4 840 frames 1080p, cast-five-v4.png and longshot-dialogue-v4-review.png."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-five-v4.mp4 840 frames 1080p, cast-five-v4.png and longshot-dialogue-v4-review.png.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wrists-guard.png, longshot-hands-v18.png, longshot-market-v18.mp4, cast-five-v18.mp4, arcade-five-v18.png"
       ],
       "remaining": [
         "Break up regular crown locks, vary gaze and develop distinct vowel poses. Recheck against the Arcade reference before artistic acceptance.",
         "Repair projecting hair ends, skin tone and missing shoulder ink. Verify the shoulder and lower vest during turns.",
         "Check facial animation and eye focus. Refine the hair mass, shoulder ink, skin and missing back detail. Check SVG inclusion in packaged game. Next compare Oracle and Null outfits with Arcade.",
         "Brow collapse corrected. Continue eye focus, lashes, mouth contacts, hair and silhouette comparison. Wraith-7 is next. Full map replay after latest GLBs remains open.",
-        "Assess upper arm and chest silhouette, hairline and garment fit. Review map frames across all five leads."
+        "Assess upper arm and chest silhouette, hairline and garment fit. Review map frames across all five leads.",
+        "Model harness adjusters and contour the shoulder straps to Longshot's collarbone. Further visual review of all five required."
       ]
     },
     {

@@ -331,7 +331,7 @@ def test_rook_wraps_have_two_dimensional_uv_and_skinned_trim():
         assert len(u) * len(v) == len(set(coords)), label
 
 
-@pytest.mark.parametrize("agent", ["rook", "oracle", "null"])
+@pytest.mark.parametrize("agent", ["rook", "oracle", "null", "longshot"])
 def test_sleeve_roots_blend_into_the_correct_arm(agent):
     raw = (GODOT_COMBAT_PROJECT_DIR / f"cinematics/{agent}_studio.glb").read_bytes()
     length = struct.unpack_from("<I", raw, 12)[0]
@@ -361,7 +361,9 @@ def test_sleeve_roots_blend_into_the_correct_arm(agent):
             "oracle": ("Rain flap", "Patch", "Sleeve reinforcement"),
             "null": ("Shoulder shell", "Shoulder inset", "Sleeve reinforcement")}
     mounts = {}
-    for panel in ("Jacket", "Jacket cuff", "Jacket saddle", *trim[agent]):
+    panels = (("Gloves binding", "Wrist band", "Wrist stitch") if agent == "longshot"
+              else ("Jacket", "Jacket cuff", "Jacket saddle", *trim[agent]))
+    for panel in panels:
         sides = []
         for node in doc["nodes"]:
             if node["name"].split(".")[0] != panel:
@@ -381,7 +383,7 @@ def test_sleeve_roots_blend_into_the_correct_arm(agent):
         assert len(sides) == 2
         if panel == "Jacket lining":
             assert sides == [{"Chest"}, {"Chest"}]
-        elif panel == "Jacket cuff":
+        elif panel == "Jacket cuff" or agent == "longshot":
             assert {"ForearmL"} in sides and {"ForearmR"} in sides
         elif panel == "Sleeve reinforcement":
             for side in ("L", "R"):

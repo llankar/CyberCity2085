@@ -57,7 +57,39 @@ tube("Ribbing",rows[-1],.042,binding,torso)
 tube("Neck stitch",rows[-3],.009,knit,torso)
 
 
+def wrist_guard(side):
+    # Project each section onto the forearm so the binding meets the
+    # asymmetric wrist even at the thumb side of the glove.
+    elbow = Vector((side*3.13,3.49,.13))
+    wrist = Vector((side*4.12,2.60,1.56))
+    axis = (wrist-elbow).normalized()
+    u = axis.cross(Vector((0,0,1))).normalized()
+    v = axis.cross(u)
+    bind = "ForearmL" if side > 0 else "ForearmR"
+    rows = []
+    for t in np.linspace(-.71,.19,21):
+        center = wrist+axis*float(t)
+        section = []
+        for a in np.arange(48)*math.tau/48:
+            radial = math.cos(a)*u+math.sin(a)*v
+            ray = Vector((radial.x,-radial.z,radial.y))
+            distance = tree.ray_cast(position(*center),ray,.09)[3]
+            if distance is None:
+                raise ValueError(("Wrist binding",side,t,a))
+            lift = .074+.023*math.cos(3*a)*math.sin(math.pi*(t+.71)/.9)
+            section.append(tuple(center+radial*(10*distance+lift)))
+        rows.append(section+[section[0]])
+    panel("Gloves binding",rows,leather,.007,bind)
+    for i in [0,-1]:
+        tube("Wrist piping",rows[i],.036,edge,bind)
+    tube("Wrist stitch",rows[2],.013,binding,bind)
+    panel("Wrist band",rows[6:13],web,.015,bind)
+    for i in [6,12]:
+        tube("Wrist trim",rows[i],.025,binding,bind)
+
+
 for side in [-1,1]:
+    wrist_guard(side)
     # Cut a shallow armhole between the two harness ends. The side
     # panels tuck under the straps and meet at the back seam.
     def wrap(u,t,lift=0):
