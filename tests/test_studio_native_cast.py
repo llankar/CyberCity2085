@@ -603,6 +603,16 @@ def test_hairline_gradient(tmp_path, agent, columns, start, end, contrast, step)
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_street_08_feeder_deck(tmp_path):
+    frame = closing_frame(tmp_path, "cybercity_street_08_elevated_freeway.png", "oracle",
+                          "--check-feeder", "--return-frame")
+    # Follow the amber lip alongside the formerly blurred outer lane.
+    lane = frame.crop((45, 600, 540, 1040))
+    assert sum(r > 140 and r > 1.65*g and g > 2*b for r, g, b in lane.getdata()) > 1800
+    assert (tmp_path / "shot-tactical.png").is_file()
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_freeway_silver_hair_exposure(tmp_path):
     from PIL import Image, ImageStat
 

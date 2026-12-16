@@ -36,6 +36,22 @@ func run() -> void:
 	var cards: Array = intro.planting.cards.duplicate()
 	var surfaces := {}
 	var foundations: Array = intro.foundations.duplicate()
+	var feeder: Array = intro.feeder.duplicate()
+	if "--check-feeder" in args:
+		if feeder.size() != 2:
+			push_error("Gutter must span street and feeder deck")
+			quit(1)
+			return
+		for part: MeshInstance3D in feeder:
+			var overlay := part.material_overlay as ShaderMaterial
+			if not overlay or overlay.shader != preload("res://shaders/studio_feeder.gdshader"):
+				quit(1)
+				return
+	elif not feeder.is_empty():
+		if scene.handoff.map.key != "city-exterior-cybercity-street-08-elevated-freeway":
+			push_error("Unexpected feeder ramp")
+			quit(1)
+			return
 	if "--check-islands" in args:
 		for part: MeshInstance3D in intro.dressed_surfaces:
 			if not part.name.ends_with("_ramp_island"):
@@ -386,6 +402,11 @@ func run() -> void:
 			quit(1)
 			return
 	intro.finish()
+	for part in feeder:
+		if part.material_overlay:
+			push_error("Feeder finish leaked onto the board")
+			quit(1)
+			return
 	for contact in contacts:
 		if is_instance_valid(contact):
 			push_error("Dock shadow leaked onto the board")

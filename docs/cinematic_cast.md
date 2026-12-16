@@ -1159,3 +1159,7 @@ Changed the dye, relief and roughness of the quilted hide and used woven nylon f
 ### Null on Elevated Freeway v188
 
 A ray from the opening view hit sw_ramp_island. Reused the seven actual base edges on each of four islands for the curb and contact at pavement height. Restored overrides at handoff. Widened the end of the Null approach on this map. Checked the left palm and prop pivot during playback, ten opening poses, 404 floor rays, 20 samples of 111 frames including board reveal. Reviewed opening and end crops. SDL calibration unavailable. Gallery 32 has 94 motion pending, 28 rework and no final approval.
+
+### Street 08 v189
+
+Matched the outside lane from nine samples of the original texture. First render only covered the lower road because the feeder has two materials. Now a continuous gutter follows both surfaces. Reviewed frame 44 at full pixel scale and 20 samples of 111 including board return. A light mark outside the drain and dark window sill remain. Gallery 33 has 95 motion pending and 27 rework. No controller check.

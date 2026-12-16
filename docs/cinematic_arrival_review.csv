@@ -59,7 +59,7 @@ city-exterior-cybercity-street-06-downtown-intersection,wraith-7,5ce3597271071b4
 city-transit-cybercity-street-06-transit-interchange,null,ca2ce317f1421d224462ac8abdfa60b2978b6b20790469ee343229c7377be8a4,MOTION_PENDING,Mèches visibles devant la voiture.
 city-exterior-cybercity-street-07-downtown-intersection,oracle,273c08e0a1fc48863405aed88e0710de9b170e5352d82f88de0f129a124bd98b,MOTION_PENDING,Galons distincts des lignes de la rue.
 city-alley-cybercity-street-07-neon-market-alley,longshot,d3a800329c08067482f516d5da75f402670b3c84fc371ee1413524b2b422cf1a,MOTION_PENDING,Tatouage lisible sur le sol multicolore.
-city-exterior-cybercity-street-08-elevated-freeway,oracle,f80f61649324e0060112381fc4f19e53ffd534f8ebaf12f103c2491ace5d6cfb,REWORK,Traînée grise sur la chaussée côté gauche.
+city-exterior-cybercity-street-08-elevated-freeway,oracle,dc6db432c6576097e533cfdcb67f0ba0913f8283908e7a543131177370ef5467,MOTION_PENDING,Caniveau continu. Revoir appui de fenetre et bord exterieur.
 city-alley-cybercity-street-08-neon-market-alley,oracle,8d7b55eed5bb1199797d30bb498262b2da0ad681475e30fc2b4d053618a8f1fc,MOTION_PENDING,Buste distinct des marquages bleus.
 city-exterior-cybercity-street-09-elevated-freeway,null,be8694dbbf6dd1c62ae337cdd65256ce2b79bcdead0cd44ca2572cf18665e2e1,MOTION_PENDING,Col et boucle détachés de la route.
 city-exterior-cybercity-street-09-waterfront-docks,null,105c19c72a9bb5243925818f81619eaa2ca41af663e5b43fc08754b0e80957b1,MOTION_PENDING,Chevelure nette devant les conteneurs.

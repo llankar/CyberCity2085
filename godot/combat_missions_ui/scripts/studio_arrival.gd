@@ -22,6 +22,7 @@ var hidden: Array[Node3D] = []
 var planting := preload("res://scripts/studio_planting.gd").new()
 var industrial := preload("res://scripts/studio_industrial.gd").new()
 var apron: MeshInstance3D
+var feeder: Array[MeshInstance3D] = []
 var street: MeshInstance3D
 var dressed: Array[MeshInstance3D] = []
 var cushion_sources := {}
@@ -291,9 +292,20 @@ func dress_scenery(stage: SubViewport) -> void:
 				if market_seat:
 					market_deck = preload("res://scripts/studio_market_bench.gd").build(part)
 				break
-		if part.mesh.get_surface_count() != 1 or part.get_surface_override_material(0):
+		if part.mesh.get_surface_count() == 0 or part.get_surface_override_material(0):
 			continue
 		var source := part.get_active_material(0) as BaseMaterial3D
+		if (map_key == "city-exterior-cybercity-street-08-elevated-freeway" and not part.material_overlay
+				and part.name in [&"West feeder ramp deck",&"South avenue pavement"]
+				and source and source.resource_name == "Original avenue pavement"):
+			var gutter := ShaderMaterial.new()
+			gutter.shader = preload("res://shaders/studio_feeder.gdshader")
+			gutter.set_shader_parameter("grain",preload("res://scripts/studio_materials.gd").texture_for("alloy"))
+			part.material_overlay = gutter
+			feeder.append(part)
+			continue
+		if part.mesh.get_surface_count() != 1:
+			continue
 		if freeway and part.name.ends_with("_ramp_island") and source and source.resource_name == "Original avenue pavement":
 			var outline := foundation_edges(part,0,0.)
 			if outline.size() == 7:
@@ -639,6 +651,9 @@ func finish(natural_end := false) -> void:
 	for part in dressed:
 		part.material_override = null
 	dressed.clear()
+	for part in feeder:
+		part.material_overlay = null
+	feeder.clear()
 	for part in cushion_sources:
 		part.mesh = cushion_sources[part]
 	cushion_sources.clear()
