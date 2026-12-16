@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from studio_human import (apply, export_actor, grid, leather,
@@ -376,7 +377,7 @@ for side in [-1,1]:
 
 # Hair cap and swept locks are attached to the same head joint.
 hair = [material("Auburn", (.286*f, .044*f, .012*f), .50)
-        for f in (.24, .56, .94, 1.36, 1.92)]
+        for f in (.32, .62, .89, 1.13, 1.51)]
 scalp = undercut(tree,hair,feather=True,close_sides=True)
 
 
@@ -461,10 +462,42 @@ for side, count in ((-1, 255), (1, 135)):
             (side*(reach+.04)+curl,end+curl,depth-.03 if loose else .75-.46*u)]
         path = [tuple(sum(math.comb(3,k)*t**k*(1-t)**(3-k)*np.array(p)
                           for k,p in enumerate(controls))) for t in np.linspace(0,1,24)]
-        strand = tube("Lock",path,random.uniform(.002,.006) if loose else random.uniform(.004,.015),
+        if loose:
+            # Follow the outer brow, then roll the free tip back toward
+            # the temple. Keep the centre part and the rooted arc fixed.
+            flow = .74+.26*math.sin(1.7*i)
+            for k,(x,y,z) in enumerate(path):
+                t = k/(len(path)-1)
+                bend = smooth(.52,.89,t)
+                tip = smooth(.83,1.,t)
+                x += side*(.037*bend-.092*tip)*flow
+                z += (-(.096 if left else .036)*bend-(.045+.018*math.cos(i))*tip)*flow
+                y += (.075*math.sin(i*2.7)+.072)*tip
+                path[k] = (x,y,z)
+            path = comb(path)
+        strand = tube("Lock",path,random.uniform(.002,.006) if loose else random.uniform(.004,.011),
                       random.choice(hair[1:]),"Head",True)
         if loose:
             strand["motion"] = "Curl"
+
+# Fine stray fibres follow a parent lock and separate near its crest.
+fibres = random.Random(49051)
+for lock in list(bpy.context.scene.objects):
+    if not lock.name.startswith("Lock") or lock.get("motion") or fibres.random() > .31:
+        continue
+    size = lock["ring_size"]
+    vertices = lock.data.vertices
+    phase = fibres.uniform(0,math.tau)
+    drift = fibres.uniform(-.041,.041)
+    lift = fibres.uniform(.011,.042)
+    path = []
+    for j in range(0,len(vertices),size):
+        x,z,y = sum((v.co for v in vertices[j:j+size]),Vector())*(10/size)
+        t = j/(len(vertices)-size)
+        spread = math.sin(math.pi*t)
+        path.append((x+drift*spread,y-8.1676+lift*spread,
+                     -z+.018*math.sin(phase+6*t)*spread))
+    tube("Lock",path,fibres.uniform(.0015,.0035),fibres.choice(hair[1:]),"Head",True,sides=4)
 
 shade_locks()
 export_actor(hair)

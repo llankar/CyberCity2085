@@ -987,3 +987,7 @@ Local projection weights now follow visible skin area. This reduces streaks arou
 ### Longshot cheek v145
 
 Matched the uncovered side of the head and undercut to the projected cheek. Rest depth carries fine grain around the ear. In the street 15 bridge shot, the largest channel gap between the sampled portrait and temple fell from 59 to 23. The first darker trial exposed a bright strip at the roots and was rejected. The studio frame retains the original central portrait. See tintcompare145.png, before on the left. Godot controller initialization warning persists.
+
+### Auburn fibres v146
+
+Longshot has a finer layer over the crest and shorter loose ends returning to the brow. The first free tips looped too far out. The final set uses a smoother bend and four-sided secondary fibres. GLB size fell from 54884832 to 51349440 bytes versus the dense prototype. Rebuilt Longshot.blend. Reviewed the bridge, the native Arcade portrait and six dialogue phases in colour and clay. First movie writer previews were 720p. Re-recorded both in an isolated 1080p project. Each silent HD MP4 contains 168 frames at 24 fps. Controller warning persists. The head reads darker than Arcade and the collar still flares. No art signoff.

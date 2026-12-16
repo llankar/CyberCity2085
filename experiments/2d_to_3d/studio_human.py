@@ -526,9 +526,8 @@ def shell(name, condition, mat, thickness):
     return obj
 
 
-def tube(name, path, width, mat, bind="Chest", taper=False):
+def tube(name, path, width, mat, bind="Chest", taper=False, *, sides=8):
     rings = []
-    sides = 8
     if actor == "Null" and name == "Lock":
         sides = 5 if width < .009 else 6
     for i, point in enumerate(path):

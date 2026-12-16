@@ -7,6 +7,7 @@ render_mode cull_disabled;
 uniform vec4 dye : source_color;
 uniform bool hair;
 uniform bool platinum;
+uniform bool auburn;
 uniform bool cropped;
 uniform bool temple_fade;
 uniform bool feathered;
@@ -111,6 +112,22 @@ void fragment() {
 			EMISSION = silver*exposure*root*(.045+.10*rim+.14*shine)*(.42+.58*lightness);
 		}
 #endif
+		if (auburn) {
+			// A soft highlight crosses a group of locks as the head turns.
+			// Suppress the bright outline on every individual tube.
+			vec3 axis = dFdx(VERTEX)*dFdy(UV.x)-dFdy(VERTEX)*dFdx(UV.x);
+			float tilt = dot(VIEW,axis)/max(length(axis),1e-10);
+			float sheen = 1.-smoothstep(.08,.51,abs(tilt));
+			float root = smoothstep(.015,.39,1.-UV.y);
+			vec3 chestnut = dye.rgb*vec3(.81,.86,1.08);
+#ifdef TACTICAL
+			chestnut *= vec3(.82,.76,.86);
+#endif
+			ALBEDO = chestnut*(.46+.22*root+.06*fibers)*exposure;
+			ROUGHNESS = .69;
+			SPECULAR = .043;
+			EMISSION = chestnut*exposure*(.048+.086*root*sheen+.022*rim);
+		}
 	} else if (ochre_tape) {
 		// Twill ribbon. Fade the exposed shoulder more than the folded ends.
 		vec4 yarn = texture(surface_data,UV*7.5);

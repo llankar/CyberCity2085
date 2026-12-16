@@ -143,6 +143,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 				fabric.set_shader_parameter("dye", source.albedo_color)
 				var hair := model.name.begins_with("Lock") or model.name.begins_with("Undercut")
 				fabric.set_shader_parameter("hair", hair)
+				if hair and filename == "longshot_studio.glb":
+					fabric.set_shader_parameter("auburn",true)
 				if hair and filename == "null_studio.glb":
 					fabric.set_shader_parameter("platinum",true)
 				if model.name.begins_with("Undercut fade"):

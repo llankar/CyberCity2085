@@ -642,6 +642,26 @@ def test_short_curls_pin_roots_and_move_tips(agent):
     assert travel and .004 < max(travel) < .02
 
 
+def test_longshot_free_ends_turn_back_toward_the_temple():
+    from statistics import mean
+
+    meshes, vectors = facial_meshes("longshot")
+    bundles = 0
+    for name, mesh in meshes.items():
+        if not name.startswith("Lock Curl"):
+            continue
+        attrs = mesh["primitives"][0]["attributes"]
+        hair = list(zip(vectors(attrs["POSITION"], 3), vectors(attrs["TEXCOORD_0"], 2), strict=True))
+        # Measure the last eighth of each colour group in rest space.
+        # Straight tips stood away from the brow and formed parallel wires.
+        end = [z for (_, _, z), (_, t) in hair if t < .01]
+        bend = [z for (_, _, z), (_, t) in hair if .12 < t < .14]
+        assert len(bend) == len(end) > 0
+        assert .003 < mean(bend)-mean(end) < .009, name
+        bundles += 1
+    assert bundles >= 3
+
+
 def test_null_outer_locks_turn_back_further_than_inner_fringe():
     from statistics import median
 
