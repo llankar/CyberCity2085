@@ -222,6 +222,10 @@ blink = body.shape_key_add(name="Blink")
 brow = body.shape_key_add(name="Concern")
 round_lips = body.shape_key_add(name="Round")
 speak = body.shape_key_add(name="Speak")
+if actor == "Null":
+    question = body.shape_key_add(name="Question")
+    focus = body.shape_key_add(name="Focus")
+    spread = body.shape_key_add(name="Spread")
 coords = []
 for i, v in enumerate(body.data.vertices):
     x, z, y = v.co * 10
@@ -267,6 +271,24 @@ for i, v in enumerate(body.data.vertices):
     speak.data[i].co.z += .0013 * mouth * smooth(6.60,6.642,y)
     round_lips.data[i].co.x -= .034 * x * mouth
     round_lips.data[i].co.y -= .004 * mouth
+    if actor == "Null":
+        # Lift one outer arch without pulling the lid.
+        front = smooth(1.24,1.35,z)
+        arch = bell((x-.321)/.275)*bell((y-7.456)/.166)*smooth(7.34,7.42,y)*front
+        question.data[i].co.z += .0057*arch
+        question.data[i].co.x += .0013*arch
+        # Draw the inner brows in and raise the cheek under the lower lid.
+        pinch = bell((abs(x)-.163)/.153)*bell((y-7.46)/.108)*smooth(7.35,7.41,y)*front
+        cheek = bell((abs(x)-.349)/.204)*bell((y-7.107)/.122)*smooth(7.26,7.20,y)*front
+        focus.data[i].co.x -= math.copysign(.0023*pinch*smooth(0,.085,abs(x)),x)
+        focus.data[i].co.z += .0028*cheek-.0034*pinch
+        focus.data[i].co.y -= .0016*cheek
+        # Extend the corners for the final /i/ and gather them for /y/.
+        corner = bell((abs(x)-.204)/.117)*bell((y-6.60)/.131)*front*smooth(.018,.11,abs(x))
+        spread.data[i].co.x += math.copysign(.0036*corner,x)
+        spread.data[i].co.z += .0019*corner
+        round_lips.data[i].co.x -= math.copysign(.0032*corner,x)
+        round_lips.data[i].co.y -= .0021*corner
 # Pack a stable rest-space skin coordinate and soft neck occlusion in
 # vertex colours. Hair and animated mouth keep their own portrait UVs.
 anatomy = body.data.color_attributes.new(name="SkinDetail",type="FLOAT_COLOR",domain="POINT")

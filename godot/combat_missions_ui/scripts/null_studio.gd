@@ -3,6 +3,9 @@
 func _ready() -> void:
 	setup_human("null_studio.glb", Vector2(.514,.78), .385, Color("#38d5ff"))
 
+func accent(t: float, start: float, peak: float, end: float) -> float:
+	return smoothstep(start,peak,t)*(1.0-smoothstep(peak,end,t))
+
 func pose(t: float) -> void:
 	var push := smoothstep(.1,6.6,t)
 	var lift := smoothstep(.62,1.88,t)
@@ -20,15 +23,27 @@ func pose(t: float) -> void:
 	turn("ArmL",Vector3(-.12,0,-.43))
 	turn("ArmR",Vector3(.07,0,.39))
 	turn("Neck",Vector3(.021,0,.035))
-	turn("Head",Vector3(.19-.22*lift+.046*resolve,.29-.34*lift+.09*resolve,-.12+.1*resolve))
-	var gaze := smoothstep(.41,.6,t)
+	var listen := accent(t,2.84,3.35,4.2)
+	var ask := accent(t,3.88,4.79,5.84)
+	turn("Head",Vector3(.19-.22*lift+.046*resolve+.031*listen-.041*ask,
+			.29-.34*lift+.09*resolve-.046*listen,-.12+.1*resolve+.039*ask))
+	var gaze := smoothstep(.41,.56,t)
+	var glance := .137*(smoothstep(2.91,3.02,t)-smoothstep(3.35,3.5,t))
+	var refocus := .048*(smoothstep(4.39,4.49,t)-smoothstep(4.72,5.25,t))
 	for eye in ["EyeL","EyeR"]:
-		turn(eye,Vector3(.071-.087*gaze+.05*lift,.051-.15*gaze+.11*lift,0))
-	expression(t,[.79,3.38,5.72],.085+.093*resolve,.73*lift-.58*resolve)
+		turn(eye,Vector3(.071-.087*gaze+.05*lift-.024*listen+.028*ask,
+				.051-.15*gaze+.11*lift-glance+refocus,0))
+	var focus := .63*listen+.51*smoothstep(5.11,5.97,t)
+	var question := .51*accent(t,.63,1.48,2.57)+.73*ask
+	expression(t,[.79,3.38,5.72],.065+.17*focus,.64*lift-.52*resolve)
+	face.set_blend_shape_value(face.find_blend_shape_by_name("Question"),question)
+	face.set_blend_shape_value(face.find_blend_shape_by_name("Focus"),focus)
+	face.set_blend_shape_value(face.find_blend_shape_by_name("Spread"),.78*accent(t,4.19,4.63,5.02))
+	# Tu l'as entendu ... aussi ? Release the rounded /y/ before the pause.
 	articulate(t,[
-		Vector3(1.94,.5,.75),Vector3(2.22,.85,.11),Vector3(2.51,.44,.28),
-		Vector3(2.75,.71,.83),Vector3(3.71,.48,.21),Vector3(4.03,.86,.54),
-		Vector3(4.28,.61,.09),Vector3(4.61,.72,.84)
+		Vector3(1.94,.27,.87),Vector3(2.17,.82,.04),Vector3(2.39,.53,.28),
+		Vector3(2.62,.65,.25),Vector3(2.87,.26,.89),
+		Vector3(4.02,.52,.83),Vector3(4.28,.19,.04),Vector3(4.46,.17,.0),Vector3(4.64,.29,.0)
 	])
 	caption.text = "Null  ·  Tu l’as entendu aussi ?" if 1.77<t and t<5.13 else ""
 	camera.position = Vector3(.35,1.52,1.39).lerp(Vector3(.14,1.494,1.025),push)

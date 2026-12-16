@@ -415,7 +415,8 @@
         "godot/combat_missions_ui/scripts/studio_materials.gd",
         "experiments/2d_to_3d/rook_studio.py",
         "experiments/2d_to_3d/studio_necklace.py",
-        "godot/combat_missions_ui/tests/studio_fringe.gd"
+        "godot/combat_missions_ui/tests/studio_fringe.gd",
+        "godot/combat_missions_ui/tests/studio_question.gd"
       ],
       "tests": [
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 28 passed, 0 failed or skipped. Colour and clay films, 168 frames at 1920x1080. Frames 0,31,74,89,118,167 and colour/clay comparison at 2.4s.",
@@ -425,7 +426,8 @@
         "python -m pytest -q tests/test_longshot_studio.py tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"null or tactical_studio_rigs or native_studio_cast\" --tb=short (18 passed, 76 deselected)",
         "python -m pytest -q tests/test_longshot_studio.py tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"null or rook or oracle or tactical_studio_rigs or native_studio_cast\" --tb=short (49 passed, 49 deselected). Rook GLB hash identical after shared necklace extraction.",
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py tests/test_studio_captures.py --tb=short (136 passed, 13 subtests passed in 190.14s). 4 sleeve tests passed separately.",
-        "python -m pytest -q tests/test_longshot_studio.py tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"null or projected_hair or human_shot or tactical_studio_rigs or native_studio_cast\" --tb=short (26 passed, 73 deselected). Godot studio_fringe.gd peaks at 27 and 30 frames. Profile and movie captures."
+        "python -m pytest -q tests/test_longshot_studio.py tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"null or projected_hair or human_shot or tactical_studio_rigs or native_studio_cast\" --tb=short (26 passed, 73 deselected). Godot studio_fringe.gd peaks at 27 and 30 frames. Profile and movie captures.",
+        "python -m pytest -q tests/test_longshot_studio.py tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"null or speech_moves or human_shot or tactical_studio_rigs or native_studio_cast\" --tb=short (29 passed, 72 deselected). Initial spread test exposed center drift, corrected and rerun. studio_question.gd verified 168 poses."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Null.blend",
@@ -439,7 +441,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-coat-v29.png, null29Walk.png, null-dialogue-v29-review.png, null-v29-arcade.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-quilt-v31.png, null-knit-v31.png, null31Walk.png, null-v31-arcade.png, null-dialogue-v31-review.png, cast-five-v41.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-seam-v32.png, null32Walk.png, null-v32-arcade.png, null-turn-v32.png, null-dialogue-v32-review.png, null-billboard-v32.mp4, cast-five-v42.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-hair-v39.png, null-sway-v39.png, null-v39-arcade.png, profiles-null-v39/pair.png, null-dialogue-v39-review.png, cast-five-v43.mp4"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-hair-v39.png, null-sway-v39.png, null-v39-arcade.png, profiles-null-v39/pair.png, null-dialogue-v39-review.png, cast-five-v43.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-expression-v41.png, null-compare-v41.mp4, null-v41-arcade.png, null-dialogue-v41-review.png, cast-five-v44.mp4"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -449,7 +452,8 @@
         "Continue reviewing the necklace at the clavicle and the lower shoulder returns.",
         "Inspect dark marks at the sleeve head, collar and shoulder proportions, and stiff fringe in dialogue.",
         "Refine fringe movement and break up the artificial hairline. Review collar profile against Arcade.",
-        "Hair still reads as individual stiff strands near the part. Check skin shading, eye focus and mouth shape in dialogue. Review chain from behind the shoulder."
+        "Hair still reads as individual stiff strands near the part. Check skin shading, eye focus and mouth shape in dialogue. Review chain from behind the shoulder.",
+        "Carry the listening expression into the tactical arrival and test restoration. Revisit brow and cheek motion against a recorded voice if available."
       ]
     },
     {

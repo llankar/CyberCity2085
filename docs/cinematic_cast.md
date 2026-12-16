@@ -494,3 +494,7 @@ The yellow diagnostic overlay in null-seam-v32.png identifies the dark spots as 
 ### Null v39
 
 Fine hair at the temples and a curved fringe follow the Arcade side part. Grouping by motion and material keeps static hair free of blend shapes. The outer strands peak at frame 30 after the main fringe at 27 in the 24 fps scene. Run Godot headless with --script res://tests/studio_fringe.gd to check. The tactical walk uses a separate phase offset. The GLB shrank from 58,393,852 to 51,702,584 bytes. Reviewed both profiles, six turning poses, the portrait and three colour and clay pairs. The part still has visible parallel bands, and the rear chain needs a closer look in profile. Both movies are 168 frames at 1080p. Cast v43 is 840 frames. Thirteenth push verified at 58d9ffb9c. No final art approval.
+
+### Null v41
+
+Question lifts one brow, Focus contracts the brow and cheek, and Spread widens the corners of the mouth for the last vowel. The glance interrupts the line during the pause. The first spread test exposed motion across the lip centre. The correction pins the middle and tapers the commissures. Reviewed nine poses, three clay comparisons and matched crops 46, 76 and 111. null-compare-v41.mp4 pairs v39 on the left with v41 on the right. Run Godot headless with --script res://tests/studio_question.gd to sample all 168 poses. The timing follows the written line, without recorded speech. Both films are 1080p and the cast v44 montage runs 35 s. No final art approval.

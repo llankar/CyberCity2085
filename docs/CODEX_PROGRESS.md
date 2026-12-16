@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Treize groupes publies et verifies jusqu'a 58d9ffb9c. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-NULL-STUDIO IN_PROGRESS. Null v41. Sourcil, joues, commissures et regard animes. 29 tests passes. 168 poses controlees, montage v44.
+
 - CINE-NULL-STUDIO IN_PROGRESS. Null v39. Frange en deux groupes decales de 3 images. GLB 49.3 Mio. 26 tests passes. Montage v43. Treizieme push verifie.
 
 - CINE-NULL-STUDIO IN_PROGRESS. Null v32. Passepoil rentre sous la plaque. 136 tests et 13 sous-tests passes. Billboard Avenue, 101 images, retour au combat. Montage v42.

@@ -260,6 +260,31 @@ def facial_meshes(agent):
     return meshes, vectors
 
 
+def test_null_expression_shapes_are_local_and_pull_in_opposite_directions():
+    meshes, vectors = facial_meshes("null")
+    face = meshes["NullBody"]
+    surface, = face["primitives"]
+    rest = list(vectors(surface["attributes"]["POSITION"], 3))
+
+    def movement(name):
+        index = face["extras"]["targetNames"].index(name)
+        delta = vectors(surface["targets"][index]["POSITION"], 3)
+        return [(p, d) for p, d in zip(rest, delta, strict=True) if max(map(abs, d)) > .0001]
+
+    brow = movement("Question")
+    assert all(y > 1.52 and z > .12 for (_, y, z), _ in brow)
+    assert max(d[1] for p, d in brow if p[0] > .02) > .005
+    assert max(d[1] for p, d in brow if p[0] < 0) < .0015
+    focus = movement("Focus")
+    assert min(d[1] for p, d in focus if p[1] > 1.52) < -.002
+    assert max(d[1] for p, d in focus if p[1] < 1.51) > .002
+    spread = movement("Spread")
+    assert all(1.42 < y < 1.48 and x * dx > 0 for (x, y, _), (dx, _, _) in spread)
+    for sign in (-1, 1):
+        assert max(sign*d[0] for _, d in spread) > .003
+        assert min(sign*d[0] for p, d in movement("Round") if sign*p[0] > .015) < -.004
+
+
 def test_null_fringe_moves_only_below_the_hairline():
     meshes, vectors = facial_meshes("null")
     groups = set()
@@ -283,17 +308,21 @@ def test_null_fringe_moves_only_below_the_hairline():
     assert groups == {"Lock", "Lock Veil", "Lock Fringe"}
 
 
-def test_null_outer_locks_follow_turn_with_delay():
+@pytest.mark.parametrize("scene,marker", [
+    ("studio_fringe", "FRINGE_DELAY_OK"),
+    ("studio_question", "QUESTION_POSES_OK 168"),
+])
+def test_null_dialogue_motion(scene, marker):
     engine = find_godot_executable()
     if not engine:
         pytest.skip("Godot is required")
     result = subprocess.run(
         [engine, "--headless", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
-         "--script", "res://tests/studio_fringe.gd"],
+         "--script", f"res://tests/{scene}.gd"],
         capture_output=True, text=True, timeout=30,
     )
     log = result.stdout + result.stderr
-    assert result.returncode == 0 and "FRINGE_DELAY_OK" in log, log
+    assert result.returncode == 0 and marker in log, log
     assert "SCRIPT ERROR" not in log, log
 
 
