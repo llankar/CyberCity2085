@@ -13,6 +13,8 @@ var view: SubViewport
 var fade: ColorRect
 var old_mode: int
 var old_update: SubViewport.UpdateMode
+var sun: DirectionalLight3D
+var old_opacity: float
 var session_clock := 0.0
 var original: Transform3D
 var hidden: Array[Node3D] = []
@@ -86,6 +88,13 @@ func begin(scene: Node) -> bool:
 	var stage: SubViewport = field._environment_view
 	old_update = stage.render_target_update_mode
 	stage.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	# Keep the baked floor pattern readable beneath the moving cast shadow.
+	for light in stage.get_children():
+		if light is DirectionalLight3D and light.shadow_enabled:
+			sun = light
+			old_opacity = sun.shadow_opacity
+			sun.shadow_opacity = minf(.4, old_opacity)
+			break
 	for entry: Dictionary in field._actor_models.values():
 		if entry.model != actor:
 			conceal(entry.model)
@@ -297,6 +306,8 @@ func finish() -> void:
 		item.show()
 	for item in tactical_cutaways:
 		item.hide()
+	if sun:
+		sun.shadow_opacity = old_opacity
 	field._environment_view.render_target_update_mode = old_update
 	mission.process_mode = old_mode
 	print("ARRIVAL_FINISHED ",elapsed)

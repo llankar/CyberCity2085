@@ -20,7 +20,7 @@ def studio_handoff(path: Path, filename: str) -> Path:
     return prepare(path, entry)
 
 
-def closing_frame(tmp_path, filename, actor):
+def closing_frame(tmp_path, filename, actor, *options):
     from PIL import Image
 
     engine = find_godot_executable()
@@ -30,7 +30,7 @@ def closing_frame(tmp_path, filename, actor):
     result = subprocess.run(
         [engine, "--quit-after", "200", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
          "--audio-driver", "Dummy", "--resolution", "1920x1080", "--script",
-         "res://tests/studio_arrival_review.gd", "--", str(handoff), str(tmp_path / "shot-")],
+         "res://tests/studio_arrival_review.gd", "--", str(handoff), str(tmp_path / "shot-"), *options],
         capture_output=True, text=True, timeout=120,
     )
     log = result.stdout + result.stderr
@@ -39,6 +39,23 @@ def closing_frame(tmp_path, filename, actor):
     with Image.open(tmp_path / "shot-3.7.png") as frame:
         assert frame.size == (1920, 1080)
         return frame.convert("RGB")
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_data_vault_shadow_and_tactical_return(tmp_path):
+    from PIL import Image, ImageChops, ImageStat
+
+    closing_frame(tmp_path, "city_industrial_data_vault.png", "rook", "--clean-plate", "--return-frame")
+    with Image.open(tmp_path / "shot-0.54.png") as actor, Image.open(tmp_path / "shot-plate.png") as plate:
+        # Sample the floor between the boots, outside the silhouette.
+        area = (845, 980, 898, 1030)
+        shadow = ImageStat.Stat(actor.crop(area).convert("L")).mean[0]
+        bare = ImageStat.Stat(plate.crop(area).convert("L")).mean[0]
+        assert 0 < .4 * bare < shadow < .93 * bare
+        with Image.open(tmp_path / "shot-tactical.png") as restored:
+            assert restored.size == (1920, 1080)
+            delta = ImageChops.difference(actor.convert("RGB"), restored.convert("RGB"))
+            assert sum(delta.convert("L").histogram()[20:]) > 500000
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")

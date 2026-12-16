@@ -11,6 +11,12 @@ func run() -> void:
 	root.add_child(scene)
 	await create_timer(.25).timeout
 	var squad: Array = scene.player_units.duplicate(true)
+	var stage: SubViewport = scene._battlefield._environment_view
+	var tactical_camera := stage.get_camera_3d()
+	var lighting := {}
+	for light in stage.get_children():
+		if light is DirectionalLight3D:
+			lighting[light] = light.shadow_opacity
 	var intro = load("res://scripts/studio_arrival.gd").new()
 	if not intro.begin(scene):
 		push_error("No arrival")
@@ -35,6 +41,15 @@ func run() -> void:
 			elif shot.save_png(args[1]+str(time)+".png") != OK:
 				quit(1)
 				return
+			if time == .54 and "--clean-plate" in args:
+				intro.actor.hide()
+				await process_frame
+				await RenderingServer.frame_post_draw
+				var plate := root.get_texture().get_image()
+				intro.actor.show()
+				if not plate or plate.is_empty() or plate.save_png(args[1]+"plate.png") != OK:
+					quit(1)
+					return
 	if "--strip" in args and (column != 3 or strip.save_png(args[1]) != OK):
 		quit(1)
 		return
@@ -45,5 +60,22 @@ func run() -> void:
 	if actor.transform != before or scene.player_units != squad or not scene.can_process():
 		quit(1)
 		return
+	for light in lighting:
+		if not is_instance_valid(light) or light.shadow_opacity != lighting[light]:
+			push_error("Arrival altered tactical shadows")
+			quit(1)
+			return
+	if "--return-frame" in args:
+		await RenderingServer.frame_post_draw
+		await process_frame
+		await RenderingServer.frame_post_draw
+		if not tactical_camera or stage.get_camera_3d() != tactical_camera or not actor.is_visible_in_tree():
+			push_error("Missing actor or tactical camera after arrival")
+			quit(1)
+			return
+		var frame := root.get_texture().get_image()
+		if not frame or frame.is_empty() or frame.save_png(args[1]+"tactical.png") != OK:
+			quit(1)
+			return
 	print("ARRIVAL_RETURN")
 	quit()
