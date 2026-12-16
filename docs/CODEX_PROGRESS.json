@@ -10,7 +10,7 @@
     "historical_actions_are_archived": true,
     "next_action": "No remaining work in the active Windows release scope."
   },
-  "cinematic_goal_git": {"status": "IN_PROGRESS", "rule": "After each checkpoint push every complete chronological group of five existing commits to origin/main. Keep partial groups local. Never pad a batch.", "verified_batch_heads": ["75a5fe1a0", "dabc50d72", "f718c2853", "94f6c1ae8", "718afb682", "54446199d", "820a602ef", "3e9082a79", "2cf6c612a", "156f89d48", "b16006c24", "acec31d8a", "58d9ffb9c", "662f13d52", "3bd0e56a8", "869f45629", "50adcff10", "6a5450e21", "ef1499543", "6c9416a9b", "a3fbeca05", "535b8b28c"]},
+  "cinematic_goal_git": {"status": "IN_PROGRESS", "rule": "After each checkpoint push every complete chronological group of five existing commits to origin/main. Keep partial groups local. Never pad a batch.", "verified_batch_heads": ["75a5fe1a0", "dabc50d72", "f718c2853", "94f6c1ae8", "718afb682", "54446199d", "820a602ef", "3e9082a79", "2cf6c612a", "156f89d48", "b16006c24", "acec31d8a", "58d9ffb9c", "662f13d52", "3bd0e56a8", "869f45629", "50adcff10", "6a5450e21", "ef1499543", "6c9416a9b", "a3fbeca05", "535b8b28c", "4010798bc"]},
   "tasks": [
     {
       "id": "CINE-MATERIALS",
@@ -80,7 +80,8 @@
         "GPU studio cast -k wraith or robot or fall_contacts. Initial exposure failure 684 pixels. After material correction 13 passed, 103 deselected, 0 skips.",
         "GPU enabled pytest tests/test_studio_cast.py tests/test_longshot_studio.py 127 passed, zero failed or skipped, including hip weights, knee clearance and material assignment.",
         "GPU studio cast and Longshot 131 passed, 0 failed or skipped. Four GLB checks for shell, trim and sleeve isolation. Godot checks fold weight across 33 cover samples per human.",
-        "131 passed in studio cast and Longshot with GPU, then 10 targeted passes including 2 new invalid request cases and rig release checks. Zero skipped or failed in those runs."
+        "131 passed in studio cast and Longshot with GPU, then 10 targeted passes including 2 new invalid request cases and rig release checks. Zero skipped or failed in those runs.",
+        "GPU studio cast, Longshot and selected native tests 162 passed, 22 deselected, 0 failed or skipped. Includes bilateral seat weighting and panel tests."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -113,7 +114,8 @@
         "E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend and previews/longshot-closeup/wraith-legs74.png, legs74-Idle.png, legs74-Walk.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-tailoring75.png, oracle-flank75.png, {rook,oracle,null,longshot}-Walk-legs75.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-fold77.png and {oracle,rook,null,longshot}-CoverStudy-legs77.png, compare legs75.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-release79.png and {rook,oracle,null,longshot}-CoverStudy-legs79.png. First front standing crop v75 vs v77 channel MAE below 0.00002/255. Cover vs start of release identical."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-release79.png and {rook,oracle,null,longshot}-CoverStudy-legs79.png. First front standing crop v75 vs v77 channel MAE below 0.00002/255. Cover vs start of release identical.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-hips82.png and {rook,oracle,longshot,null}-CoverStudy-legs82.png. Editable Blender projects and GLBs rebuilt."
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -140,7 +142,8 @@
         "Check pelvis and ankle profile during turns, hips and lower garment tailoring on humans. No new map, package or cinematic approvals.",
         "Sampled CoverStudy at 7/8 in {oracle,null,rook,longshot}-CoverStudy-legs75.png. Thigh obscures front jacket hem. Correct hem deformation, rear tailoring, torso silhouettes and campaign playback. Artistic validation open.",
         "Check release from cover and impact, standing render, movement in campaign. Some undershirt visible at the sides, angular hip bend remains.",
-        "Check angular upper thigh and hems in campaign. Production package and overall artistic gate still open."
+        "Check angular upper thigh and hems in campaign. Production package and overall artistic gate still open.",
+        "Upper front thigh still angular, test full map matrix and package."
       ]
     },
     {
@@ -203,7 +206,8 @@
         "GPU studio selection 138 passed and complementary 16 mission returns passed. No failures or skips. Reviewed Police Records, Ruined Downtown and Data Vault.",
         "GPU enabled pytest tests/test_studio_cast.py tests/test_longshot_studio.py 127 passed, zero failed or skipped, including hip weights, knee clearance and material assignment.",
         "GPU studio cast and Longshot 131 passed, 0 failed or skipped. Four GLB checks for shell, trim and sleeve isolation. Godot checks fold weight across 33 cover samples per human.",
-        "131 passed in studio cast and Longshot with GPU, then 10 targeted passes including 2 new invalid request cases and rig release checks. Zero skipped or failed in those runs."
+        "131 passed in studio cast and Longshot with GPU, then 10 targeted passes including 2 new invalid request cases and rig release checks. Zero skipped or failed in those runs.",
+        "GPU studio cast, Longshot and selected native tests 162 passed, 22 deselected, 0 failed or skipped. Includes bilateral seat weighting and panel tests."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -223,7 +227,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ squad67.png, map67-before.png, map67-after.png, map67-ruins-cover.png, prop-rook67-strip.png, rook67-close.png, id67.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-tailoring75.png, oracle-flank75.png, {rook,oracle,null,longshot}-Walk-legs75.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-fold77.png and {oracle,rook,null,longshot}-CoverStudy-legs77.png, compare legs75.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-release79.png and {rook,oracle,null,longshot}-CoverStudy-legs79.png. First front standing crop v75 vs v77 channel MAE below 0.00002/255. Cover vs start of release identical."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-release79.png and {rook,oracle,null,longshot}-CoverStudy-legs79.png. First front standing crop v75 vs v77 channel MAE below 0.00002/255. Cover vs start of release identical.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-hips82.png and {rook,oracle,longshot,null}-CoverStudy-legs82.png. Editable Blender projects and GLBs rebuilt."
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -239,7 +244,8 @@
         "Correct sleeve cap penetrating Rook epaulette. Inspect small colour speckles on copper hair at board scale, interrupted movement and packaged play.",
         "Sampled CoverStudy at 7/8 in {oracle,null,rook,longshot}-CoverStudy-legs75.png. Thigh obscures front jacket hem. Correct hem deformation, rear tailoring, torso silhouettes and campaign playback. Artistic validation open.",
         "Check release from cover and impact, standing render, movement in campaign. Some undershirt visible at the sides, angular hip bend remains.",
-        "Check angular upper thigh and hems in campaign. Production package and overall artistic gate still open."
+        "Check angular upper thigh and hems in campaign. Production package and overall artistic gate still open.",
+        "Upper front thigh still angular, test full map matrix and package."
       ]
     },
     {

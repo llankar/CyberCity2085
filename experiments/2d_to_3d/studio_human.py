@@ -176,9 +176,12 @@ bpy.ops.object.mode_set(mode="OBJECT")
 
 def weights(x, y, z):
     side = "R" if x < 0 else "L"
-    if y < 0:
+    # Spread the bend over the seat, where a sharp thigh boundary pinches
+    # the silhouette in cover. Keep the front crease and pocket anchors.
+    seat = smooth(.06, -.92, z)*smooth(2.0, 1.3, abs(x)) if y < .35 else 0.
+    if y < .32*seat:
         knee = smooth(-3.3, -4.1, y)
-        thigh = smooth(0, -1.0, y)
+        thigh = smooth(.32*seat, -1.0-.98*seat, y)
         ankle = smooth(-6.83, -7.52, y)
         return {"Pelvis": 1-thigh, "Thigh"+side: thigh-knee,
                 "Shin"+side: knee-ankle, "Foot"+side: ankle}

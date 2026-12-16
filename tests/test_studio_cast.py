@@ -739,6 +739,27 @@ def test_trouser_wrap_and_field_pocket(agent):
 
 
 @pytest.mark.parametrize("agent", ["rook", "oracle", "null", "longshot"])
+def test_seat_blends_into_each_thigh_below_the_hip(agent):
+    doc, vectors = studio_geometry(agent)
+    node = next(n for n in doc["nodes"] if n["name"] == "Trousers")
+    attrs = doc["meshes"][node["mesh"]]["primitives"][0]["attributes"]
+    names = [doc["nodes"][i]["name"] for i in doc["skins"][node["skin"]]["joints"]]
+    samples = {"L": [], "R": []}
+    for (x, y, z), joints, weights in zip(vectors(attrs["POSITION"], 3),
+            vectors(attrs["JOINTS_0"]), vectors(attrs["WEIGHTS_0"]), strict=True):
+        if not (.045 < abs(x) < .135 and .67 < y < .72 and z < -.055):
+            continue
+        side = "L" if x > 0 else "R"
+        used = {names[j]: w for j, w in zip(joints, weights) if w > .001}
+        assert set(used) == {"Pelvis", "Thigh"+side}
+        assert sum(used.values()) == pytest.approx(1., abs=.001)
+        samples[side].append(used["Thigh"+side])
+    for values in samples.values():
+        assert len(values) >= 15
+        assert .7 < sum(values)/len(values) < .9
+
+
+@pytest.mark.parametrize("agent", ["rook", "oracle", "null", "longshot"])
 def test_cover_fold_moves_coat_and_trim_without_dragging_sleeves(agent):
     doc, _ = studio_geometry(agent)
     shell = "Jacket" if agent == "longshot" else "Jacket wrap"

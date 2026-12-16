@@ -1660,6 +1660,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-MATERIALS / CINE-TACTICAL Corriger la deformation du bas de veste en couverture, le dos et les silhouettes en campagne.
 - [ ] CINE-MATERIALS / CINE-TACTICAL Verifier retour debout, reaction et transitions des vestes en campagne.
 - [ ] CINE-MATERIALS / CINE-TACTICAL Revoir la forme de la hanche et les transitions en campagne.
+- [ ] CINE-MATERIALS / CINE-TACTICAL Verifier les nouveaux corps sur les 122 cartes et dans le projet distribue.
 - [ ] CINE-INTRO Revoir les plans des autres cartes et les accessoires de chaque agent dans le jeu livre.
 - [ ] CINE-INTRO Corriger le sommet roux des cheveux de Null en plongee.
 - [ ] CINE-INTRO Corriger le contraste peau et tempes en lumiere tactique. Verification artistique globale ouverte.

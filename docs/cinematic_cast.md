@@ -698,3 +698,7 @@ An editable CoverFold on each human coat follows the stance blend. It gathers th
 ### Release from cover v79
 
 Run studio_tactical_review.tscn with --catalogue=<catalogue> --tailoring=oracle --legs --cycle --clip=CoverStudy --release --capture=<output.png>. The 4 by 8 sheet samples the 300 ms rise after a hit in cover, with automatic driver updates disabled while sampling. The rig test also measures 13 fold weights per human. Compared the first 480 by 480 front tile at rest in v75 and v77, mean absolute error below 0.00002 per channel on the 0-255 scale. Fully crouched and release start tiles matched exactly. The last idle pose advances by 300 ms and differs slightly from the initial standing pose. Viewed the side progression for all four. This does not cover every map.
+
+### Hip bend v82
+
+The rear of each trouser leg now shares motion with the pelvis over a longer arc. In a rear sample between 67 and 72 cm the mean influence of the thigh dropped from 99 percent to 81-82 percent. Kept the narrow front crease after the v81 experiment exposed bright specks beside the undershirt. Reviewed profiles, rear view and front of Oracle. In cast-hips82.png each pair is old then new, Rook and Oracle above Null and Longshot. Small sharp folds persist at the top of the thigh and behind the knee. The 23rd five-commit publication was verified at 4010798bc.
