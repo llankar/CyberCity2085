@@ -793,3 +793,7 @@ Null v48 adds inward-facing quilted relief to the actual collar mesh. The hem, c
 ### Oracle crown v101-102
 
 Added offset bends, 52 fine tufts and baked strand occlusion to the editable Oracle model. All four human hair exports now require variable exposure in the vertex colour channel. Reviewed Holo Square at three points and compared frame 132 with v42. The first shaded pass looked dense. A short-range cool light in the dialogue scene lifted mean blue by 6.59 levels on a crown patch at 5.5 seconds versus v43. The cheek and jacket sample means changed by less than 0.1 per channel. Inspected colour, clay, the five Arcade comparisons and four cuts. Oracle still has a uniform frontal hairline. The 41 and 27 test selections overlap. The full suite and the 122 map matrix have not been repeated since this groom.
+
+### Persistent GPU host v103
+
+Run CYBERCITY_TEST_STUDIO_GPU=1 python -m pytest -q tests/test_studio_native_cast.py -k persistent_studio. One pass, 52 deselected. First run read a locked status file. Poll for both decoded acknowledgements now. Synthetic isolated sessions in one production host, real native maps. Wraith-7 apartment and Null freeway played for 4.20 s, Holo Square skipped with reduced motion. Freeway restored turn, side and unit records without replay. Evidence in previews/longshot-closeup/persistent103.log. SDL gamepad warning. Dummy audio and no Arcade owner window. No packaged or artistic sign-off.

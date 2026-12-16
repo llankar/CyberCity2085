@@ -178,6 +178,7 @@ func begin(scene: Node) -> bool:
 	if actor.get_meta("studio_identity") != "wraith-7":
 		expression = preload("res://scripts/studio_arrival_expression.gd").new(driver)
 	pose(0)
+	print("ARRIVAL_STARTED ",scene.handoff.get("map",{}).get("key","")," ",actor.get_meta("studio_identity"))
 	return true
 
 func entry_route(cell: Vector2i) -> Vector2i:

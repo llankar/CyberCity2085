@@ -20,6 +20,109 @@ def studio_handoff(path: Path, filename: str) -> Path:
     return prepare(path, entry)
 
 
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_persistent_studio_arrivals(tmp_path, monkeypatch):
+    """Use the production host and session mailbox without a campaign window."""
+    import time
+    from game.combat.godot_bridge import write_godot_combat_handoff
+    from game.combat.persistent_runtime import CombatRuntime
+    from game.combat.session_protocol import atomic_json, create_session
+    from game.combat.tactical_recovery import prepare_resume_payload
+    from game.ui.screens.settings_screen import SettingsState
+    from tools.verify_studio_arrivals import studio_deployment
+
+    engine = find_godot_executable()
+    if not engine:
+        pytest.skip("Godot is required")
+    maps = {entry.filename: entry for entry in build_battle_map_catalog()}
+    cases = [("city_district_apartment_block.png", "wraith-7"),
+             ("city_district_holo_square.png", None),
+             ("city_exterior_elevated_freeway.png", "null")]
+    if not all(resolve_3d_map(maps[name].path) for name, _ in cases):
+        pytest.skip("3D catalogue unavailable")
+    runtime = CombatRuntime(directory=tmp_path, executable=engine)
+    monkeypatch.setattr("game.combat.godot_bridge.copy_audio_assets", lambda: None)
+    monkeypatch.setattr("game.combat.win32_embed.get_current_process_hwnd", lambda: None)
+    log = tmp_path / "host.log"
+    launch = subprocess.Popen
+
+    def recorded(command, **kwargs):
+        return launch([command[0], "--log-file", str(log), "--audio-driver", "Dummy",
+                       *command[1:]], **kwargs)
+
+    def trace():
+        return log.read_text(encoding="utf-8", errors="replace") if log.exists() else ""
+
+    def wait(state, session_id="", ready=lambda: True):
+        deadline = time.monotonic() + 60
+        while time.monotonic() < deadline:
+            runtime.tick()
+            status = runtime.status()
+            assert status["state"] not in ("stopped", "error"), (status, trace())
+            if status["state"] == state and status["session_id"] == session_id and ready():
+                assert status["pid"] == runtime.process.pid
+                return
+            time.sleep(.05)
+        pytest.fail(f"{runtime.status()} {trace()}")
+
+    try:
+        with monkeypatch.context() as startup:
+            startup.setattr(subprocess, "Popen", recorded)
+            assert runtime.start(), runtime.error
+        wait("idle")
+        def play(path, lead, resume=None):
+            path, session = create_session(state, mission, path)
+            sid = session["session_id"]
+            snapshot = Path(session["snapshot_path"])
+            status = Path(session["status_path"])
+            offset = len(trace())
+
+            def acknowledged():
+                try:
+                    ack = json.loads(status.read_text(encoding="utf-8"))
+                    saved = json.loads(snapshot.read_text(encoding="utf-8"))
+                except (FileNotFoundError, PermissionError, json.JSONDecodeError):
+                    return False
+                return (ack["event"] == "combat_started" and ack["session_id"] == saved["session_id"] == sid
+                        and (not lead or "ARRIVAL_FINISHED " in trace()[offset:]))
+
+            runtime.submit(path, sid, (1280, 720))
+            wait("busy", sid, acknowledged)
+            runtime.park(sid)
+            wait("idle", sid)
+            segment = trace()[offset:]
+            assert f"Combat renderer: native 3D | map: {entry.key} |" in segment, segment
+            assert segment.count("TACTICAL COMBAT UI READY") == int(resume is None)
+            assert segment.count("TACTICAL COMBAT UI RESUMED") == int(resume is not None)
+            assert segment.count("ARRIVAL_STARTED ") == segment.count("ARRIVAL_FINISHED ") == int(bool(lead))
+            if lead:
+                assert f"ARRIVAL_STARTED {entry.key} {lead}" in segment
+                assert float(segment.split("ARRIVAL_FINISHED ")[1].split()[0]) >= 4.2
+            if resume:
+                restored = json.loads(snapshot.read_text(encoding="utf-8"))["state"]
+                for key in ("turn_side", "turn_number", "player_units", "enemy_units"):
+                    assert restored[key] == resume["state"][key]
+            return sid
+
+        for i, (filename, lead) in enumerate(cases):
+            entry = maps[filename]
+            state, mission = studio_deployment()
+            state.active_mission = mission
+            settings = SettingsState(audio_enabled=False, reduced_motion=lead is None)
+            monkeypatch.setattr("game.ui.screens.settings_screen.load_settings", lambda: settings)
+            monkeypatch.setattr("game.combat.godot_bridge.select_battle_map_entry", lambda _: entry)
+            path = write_godot_combat_handoff(state, mission, handoff_path=tmp_path / f"{i}.json")
+            sid = play(path, lead)
+        payload = prepare_resume_payload(state, mission, sid)
+        path = tmp_path / "resume.json"
+        atomic_json(path, payload)
+        play(path, None, payload["resume_snapshot"])
+    finally:
+        runtime.close()
+    assert runtime.process.returncode == 0
+    assert "SCRIPT ERROR" not in trace() and "SHADER ERROR" not in trace(), trace()
+
+
 def closing_frame(tmp_path, filename, actor, *options):
     from PIL import Image
 

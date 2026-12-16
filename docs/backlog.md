@@ -1675,6 +1675,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-MATERIALS / CINE-ROOK-STUDIO Rook. Poursuivre les plis du cuir aux epaules et revoir les revers pendant les rotations.
 - [ ] CINE-MATERIALS / CINE-ROOK-STUDIO Revoir les raccords du revers de Rook en rotation maximale et la tension des vestes Oracle et Null.
 - [ ] CINE-MATERIALS / CINE-ORACLE-STUDIO / CINE-NULL-STUDIO Revoir les raccords aux angles extremes, le dos de la veste Oracle et le reste des missions.
+- [ ] CINE-INTRO / CINE-TACTICAL Verifier ensuite la fenetre Arcade et la version distribuee.
 - [ ] CINE-INTRO / CINE-MATERIALS v94. Reprendre implantation des cheveux et volume du deltoide, controler les vues en interieur.
 - [ ] CINE-INTRO / CINE-TACTICAL v93. Revoir la peau de Longshot puis les formations et le lancement persistant depuis Arcade.
 - [ ] CINE-INTRO / CINE-MATERIALS Verifier le recadrage des accessoires, les autres cartes et les compositions alternatives.

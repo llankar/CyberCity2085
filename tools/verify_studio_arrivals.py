@@ -16,7 +16,7 @@ from game.gamestate import GameState
 from game.mission_templates import MissionTemplate
 
 
-def prepare(path, entry):
+def studio_deployment():
     squad = [Character(name, role=role) for name, role in (
         ("Rook", "samurai"), ("Longshot", "sniper"), ("Oracle", "psi"),
         ("Null", "psi"), ("Wraith-7", "robot"),
@@ -27,6 +27,11 @@ def prepare(path, entry):
         target_faction="Corp 37", district="Chrome Warrens", district_pressure={},
         starting_enemy_count=2, risk_level=3, objective_type="extract",
     )
+    return state, mission
+
+
+def prepare(path, entry):
+    state, mission = studio_deployment()
     with patch("game.combat.godot_bridge.select_battle_map_entry", return_value=entry):
         return write_godot_combat_handoff(state, mission, handoff_path=path)
 
