@@ -470,17 +470,32 @@ def glove_pose(obj):
     if not obj.data.shape_keys:
         obj.shape_key_add(name="Basis")
     curl = obj.shape_key_add(name="Curl")
+    relaxed = {s: obj.shape_key_add(name="Relax"+s) for s in ("L","R")}
     wrist = Vector((-4.12,2.60,1.56))
     axis = Vector((-.45,-.58,.68)).normalized()
     inward = Vector((.66665,-.72417,-.17651)).normalized()
     across = axis.cross(inward)
     for vertex, key in zip(obj.data.vertices,curl.data):
         x,z,y = vertex.co*10
-        if x > -3.55 or -z < 1.31:
+        if abs(x) < 3.55 or -z < 1.31:
             continue
-        p = Vector((x,y-8.1676,-z))-wrist
+        p = Vector((-abs(x),y-8.1676,-z))-wrist
         h, d, w = p.dot(axis), p.dot(inward), p.dot(across)
         thumb = smooth(.49,.69,w)*smooth(1.69,1.26,h)
+        # A gentler arc at rest, increasing from index to little finger.
+        # Keep the palm fixed and preserve the length of the fingers.
+        radius = .80 + .32*smooth(-.52,.47,w)
+        arc = max(0,h-.78)/radius
+        tip = axis*(.78+(radius-d)*math.sin(arc))
+        tip += inward*(radius-(radius-d)*math.cos(arc))+across*w
+        rest = p.lerp(tip,smooth(.78,1.04,h)*(1-thumb))
+        rest += thumb*smooth(.42,1.2,h)*(inward*.09-across*.12)
+        point = position(*(rest+wrist))
+        if x > 0:
+            point.x *= -1
+            relaxed["L"].data[vertex.index].co = point
+            continue
+        relaxed["R"].data[vertex.index].co = point
         angle = max(0,h-.84)*2.72
         radius = .354-(d-.12*max(0,h-1))
         bend = axis*(.84+radius*math.sin(angle))+inward*(.354-radius*math.cos(angle))

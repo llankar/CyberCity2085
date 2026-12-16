@@ -33,6 +33,13 @@ static func sway(locks: Array[MeshInstance3D], weight: float) -> void:
 static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial, lip_center: Vector2, span: float) -> MeshInstance3D:
 	var portrait_mesh: MeshInstance3D
 	for model: MeshInstance3D in actor.find_children("*", "MeshInstance3D", true, false):
+		# The animated sleeve can swing into a tight crop before its rest
+		# bounds do. Keep cuffs and their separate fasteners visible together.
+		if model.skin:
+			model.extra_cull_margin = .5
+		if model.get_blend_shape_count() > 0 and model.find_blend_shape_by_name("RelaxL") >= 0:
+			model.set_blend_shape_value(model.find_blend_shape_by_name("RelaxL"),1.0)
+			model.set_blend_shape_value(model.find_blend_shape_by_name("RelaxR"),1.0)
 		if model.get_blend_shape_count() > 0 and model.find_blend_shape_by_name("Blink") >= 0:
 			portrait_mesh = model
 			skin_material.shader = preload("res://shaders/studio_skin.gdshader")

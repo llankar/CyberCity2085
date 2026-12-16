@@ -425,6 +425,22 @@ def test_arrival_hand_and_glove_both_deform(agent):
 
 
 @pytest.mark.parametrize("agent", ["rook", "longshot", "oracle", "null"])
+def test_relaxed_fingers_leave_the_opposite_hand_and_wrist_fixed(agent):
+    meshes, vectors = facial_meshes(agent)
+    for label in (agent.title()+"Body", "Gloves"):
+        mesh = meshes[label]
+        part, = mesh["primitives"]
+        for side, sign in (("L", 1), ("R", -1)):
+            index = mesh["extras"]["targetNames"].index("Relax"+side)
+            delta = vectors(part["targets"][index]["POSITION"], 3)
+            rest = vectors(part["attributes"]["POSITION"], 3)
+            moved = [(p, d) for p, d in zip(rest, delta) if max(map(abs, d)) > 1e-5]
+            assert len(moved) > 40
+            assert all(x*sign > .355 and y < 1.10 and z > .131 for (x,y,z), _ in moved)
+            assert .015 < max(max(map(abs, d)) for _, d in moved) < .14
+
+
+@pytest.mark.parametrize("agent", ["rook", "longshot", "oracle", "null"])
 def test_speech_moves_chin_below_lower_lip_and_preserves_upper_face(agent):
     meshes, vectors = facial_meshes(agent)
     face = meshes[agent.title()+"Body"]

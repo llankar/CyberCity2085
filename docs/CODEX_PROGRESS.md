@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Dix groupes publies et verifies jusqu'a 156f89d48. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-MATERIALS IN_PROGRESS. Mains v17. Quatre humains reexportes. Poignets visibles en cadrage serre, doigts au repos et balancement ajuste. 129 tests passes et un echec de comptage corrige, 6 tests Longshot passes. Montage 1080p 35 s.
+
 - CINE-MATERIALS IN_PROGRESS. Oracle v16. Toile huilee, usure attenuee apres comparaison. 61 tests cibles puis 5 controles de matiere passes.
 
 - CINE-MATERIALS IN_PROGRESS. Oracle et Null v15. Manches articulees et hanches corrigees, 32 poses de marche par agent. 125 tests et 13 sous-tests passes.

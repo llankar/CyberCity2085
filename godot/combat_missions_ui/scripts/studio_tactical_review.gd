@@ -74,6 +74,9 @@ func review() -> void:
 			camera.position = Vector3(actor.position.x,1.30,3.8)
 			camera.look_at(Vector3(actor.position.x,1.21,0))
 			camera.fov = 8
+			if "--hands" in OS.get_cmdline_user_args():
+				camera.position = Vector3(actor.position.x,1.05,3.8)
+				camera.look_at(Vector3(actor.position.x,.84,0))
 		var player: AnimationPlayer = actor.get_meta("animation_player")
 		if shot.is_empty() and not check_clips(player,driver,identity):
 			push_error("Invalid motion for " + identity)
@@ -162,6 +165,16 @@ func capture_cycle(stage: SubViewport, camera: Camera3D, actor: Node3D,
 
 func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> bool:
 	var rig: Skeleton3D = driver.target
+	if driver.curl_meshes.size() != 2:
+		return false
+	for active in [false,true,false]:
+		driver.set_arrival(active)
+		for hand: MeshInstance3D in driver.curl_meshes:
+			for key in ["RelaxL","RelaxR","Curl"]:
+				var index := hand.find_blend_shape_by_name(key)
+				var expected := 1.0 if key == "RelaxL" or (key == "Curl") == active else 0.0
+				if index < 0 or hand.get_blend_shape_value(index) != expected:
+					return false
 	var count := 0
 	for label in ["BootL","BootR","Gloves","Jacket","Trousers"]:
 		var part := rig.get_parent().find_child(label,true,false) as MeshInstance3D

@@ -444,3 +444,7 @@ The sleeves now follow the elbow with distinct cuffs and forearm panels. Hip ver
 ### Oracle v16
 
 The new canvas stores brightness, roughness, height and wear. Oracle's cotton lining and straps retain their original materials. The first crease mask looked cracked, so the final mask interrupts the lines in oiled regions. Compare identical Walk poses in oilskin-v16.png (v15 above v16). Dialogue v16 uses the same geometry as the v15 clay film.
+
+### Human hands v17
+
+RelaxL and RelaxR are independent controls on skin and gloves. Arrival displaces the right rest pose and restores it afterwards. Tight crops previously dropped cuffs but retained buttons. Compare hand-margin.png using --tailoring=oracle --hands --clip=Walk --sample=0.20. The adjusted swing separates the rear hand from the coat in the sampled three-quarter views at 0.69 (hand-four.png and hand-swing.png). Longshot still has a stepped glove edge. The 35 second cast-five-v17.mp4 includes four new human renders and Wraith v2. Reviewed three frames per dialogue.

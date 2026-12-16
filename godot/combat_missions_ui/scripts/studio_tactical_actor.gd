@@ -133,7 +133,10 @@ func stride(side: String, sign_x: float, phase: float) -> void:
 	var swing := sign_x*cos(phase)
 	var chest := delta_basis("Chest")
 	aim("Arm"+side,Vector3(.123*sign_x,-.176,.003),chest*Vector3(.27*sign_x,-1,-.38*swing-.16),chest)
-	aim("Forearm"+side,Vector3(.118*sign_x,-.104,.163),chest*Vector3(-.11*sign_x,-.82,.4-.48*swing),chest)
+	# Clear the coat hem on the backswing. Ease the hand back towards
+	# the chest as it comes forward, without changing arm length.
+	var lateral := lerpf(.115,-.11,smoothstep(-.35,.17,-swing))
+	aim("Forearm"+side,Vector3(.118*sign_x,-.104,.163),chest*Vector3(lateral*sign_x,-.82,.4-.48*swing),chest)
 
 func sync_pose() -> void:
 	var pelvis := target.find_bone("Pelvis")
@@ -198,6 +201,7 @@ func set_arrival(enabled: bool) -> void:
 	arrival = enabled
 	for part in curl_meshes:
 		part.set_blend_shape_value(part.find_blend_shape_by_name("Curl"),1.0 if enabled else 0.0)
+		part.set_blend_shape_value(part.find_blend_shape_by_name("RelaxR"),0.0 if enabled else 1.0)
 	if not hand_props:
 		sync_pose()
 		return
