@@ -1195,3 +1195,7 @@ Narrowed the clear opening at 1.20 m from 116 to 53 mm. The first trial flattene
 ### Oracle shirt and zipper v197
 
 The shirt stopped across the open jacket. Extended the ribbed panel below the zip and added small folds. The two rows now use alloy with 84 shorter teeth per side, staggered by about 2.35 mm. Compared the same 10 percent walk phase before and after in tailoring197.png, plus 60 percent in zip197b.png. The horizontal line is gone. Check the upper ends against the facing again under side lighting. Reviewed 12 paired dialogue samples and the Arcade comparison. Both silent 1080p24 films decode to 168 frames. GPU selection 52 passed, 263 deselected. SDL controller not verified. The Holo Square clip predates this shirt. Full native matrix last passed on an earlier revision. No artistic approvals, 0/9 tasks, 0/5 characters, 0/122 intros. Complete animation coverage unverified.
+
+### Oracle swept locks v198
+
+The upper locks were rigid. Five colour groups now flex between anchored ends. The 24 fps dialogue peaks at frame 35 for the arch and 37 for the loose curl. The walk uses the existing stride response. Inspected nine paired samples across the two gestures, male_16 comparison and both 168-frame 1080p24 silent outputs. Some loose hairs still stand out in silhouette. 57 passed, 259 deselected. Controller calibration unavailable. The matrix is underway with an outdated expected Wraith material list found on the first eight runs. No signoff.

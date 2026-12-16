@@ -870,6 +870,27 @@ def test_rook_fixed_locks_turn_in_above_the_temple():
     assert -.083 < min(tips) < -.067
 
 
+def test_oracle_sweep_flexes_only_between_anchored_ends():
+    meshes, vectors = facial_meshes("oracle")
+    groups = 0
+    for name, mesh in meshes.items():
+        if not name.startswith("Lock Sweep"):
+            continue
+        prim, = mesh["primitives"]
+        sway = prim["targets"][mesh["extras"]["targetNames"].index("Sway")]
+        uv = vectors(prim["attributes"]["TEXCOORD_0"], 2)
+        deltas = vectors(sway["POSITION"], 3)
+        travel = []
+        for (_, v), delta in zip(uv, deltas, strict=True):
+            if v < .07 or v > .93:
+                assert delta == (0., 0., 0.)
+            if .47 < v < .61:
+                travel.append(math.hypot(*delta))
+        assert travel and .003 < min(travel) <= max(travel) < .0055
+        groups += 1
+    assert groups == 5
+
+
 def test_oracle_forelock_returns_to_the_arcade_part():
     from statistics import mean
 

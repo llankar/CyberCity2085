@@ -61,7 +61,7 @@ for i in range(255):
     lock([(x,7.58+.052*v+.03*math.sin(11*u),depth-.068),
           (x-.24+bend-sweep,crest,depth+.31+.58*bend),
           (x+.18-bend-sweep,crest+.051,.69),
-          (x+.067*v,7.87-.22*u*u,.24)],random.uniform(.005,.017),dark)
+          (x+.067*v,7.87-.22*u*u,.24)],random.uniform(.005,.017),dark,motion="Sweep")
 for i in range(72):
     x = random.uniform(-.53,.49)
     offset = random.uniform(-.1,.1)
@@ -69,7 +69,7 @@ for i in range(72):
     # into the main mass rather than sticking out above the fade.
     wave = math.sin(29*x)
     lock([(x,7.63,1.3-.46*x*x),(x-.32+.12*wave,8.36+offset+.085*wave,1.69-.41*x*x),
-          (x+.18,8.32+offset+.074*wave,.63),(x,7.91,.37)],.005,dark[1:])
+          (x+.18,8.32+offset+.074*wave,.63),(x,7.91,.37)],.005,dark[1:],motion="Sweep")
 # Follow the fine lock already visible in Oracle's Arcade reference.
 # Keep the short flyaways together at the part, then curve the longer
 # tips inward against the brow instead of ending in parallel wires.
@@ -104,7 +104,7 @@ for i in range(52):
     lock([(x,7.7,1.22-.26*u),
           (x-.37+.20*side,height+.05,1.66-.32*u),
           (x+.13,height,.49+.15*side),
-          (x+.18,7.86,.28)],rng.uniform(.002,.005),dark[1:])
+          (x+.18,7.86,.28)],rng.uniform(.002,.005),dark[1:],motion="Sweep")
 # Break the silhouette with a curled return at the temple. Keep the
 # roots in the forelock so the side view never exposes a detached tip.
 for _ in range(34):
@@ -113,7 +113,7 @@ for _ in range(34):
           (-.58+spread,8.20+spread,1.34),
           (-.74+spread,7.82+spread,1.24),
           (-.57+spread,7.48+rng.uniform(-.09,.18),1.11)],
-         rng.uniform(.0016,.0048),dark[1:])
+         rng.uniform(.0016,.0048),dark[1:],motion="Sweep")
 # Fine secondary hairs catch the cool strip across the upper sweep.
 # Vary the height within each small group and break up the bare temple.
 for i in range(146):
@@ -124,7 +124,7 @@ for i in range(146):
     lock([(x,7.71,1.26-.26*x*x),
           (x-.218+.091*wave,crest,1.63-.48*x*x),
           (x+.13,crest-.065,.63+.084*wave),
-          (x+.04,7.85,.21)],rng.uniform(.0012,.003),dark[1:])
+          (x+.04,7.85,.21)],rng.uniform(.0012,.003),dark[1:],motion="Sweep")
 # Fill the inside of the left curl with shorter strands that start
 # on the temple itself. Leave the outside wisps free of the dense core.
 fill = random.Random(1608)
@@ -145,7 +145,7 @@ for _ in range(56):
     lock([(-.38+spread,7.63+bias,1.22),
           (-.72+spread,8.12+bias,1.29+spread),
           (-.38+spread,8.43+bias,.86),
-          (-.18+spread,7.95,.43)],fill.uniform(.007,.013),dark[:4])
+          (-.18+spread,7.95,.43)],fill.uniform(.007,.013),dark[:4],motion="Sweep")
 # Smooth the projected temple paths over the individual scalp triangles.
 # The shorter hairs lie flatter and stay dark below the part.
 for i in range(174):

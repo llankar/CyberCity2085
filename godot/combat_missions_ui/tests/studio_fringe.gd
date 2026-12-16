@@ -16,9 +16,28 @@ func review() -> void:
 			shot.pose(time)
 			for strand: MeshInstance3D in shot.fringe:
 				var amplitude := strand.get_blend_shape_value(strand.find_blend_shape_by_name("Sway"))
-				if not is_finite(amplitude) or (time == peak and amplitude < .68) or (time != peak and absf(amplitude-.3) > .1):
+				var curl := strand.name.begins_with("Lock Curl")
+				if not is_finite(amplitude) or (time == peak and curl and amplitude < .68) or (time != peak and absf(amplitude-.3) > .1):
 					quit(1)
 					return
+		if actor == "oracle":
+			var maxima := {}
+			var times := {}
+			for frame in range(30,49):
+				shot.pose(frame/24.)
+				for lock: MeshInstance3D in shot.fringe:
+					var kind := String(lock.name).split("_")[0]
+					var weight := lock.get_blend_shape_value(lock.find_blend_shape_by_name("Sway"))
+					if weight > maxima.get(kind,0.):
+						maxima[kind] = weight
+						times[kind] = frame
+			print("ORACLE_HAIR ",times)
+			if not times.has_all(["Lock Sweep","Lock Curl"]) or times["Lock Curl"]-times["Lock Sweep"] < 2:
+				quit(1)
+				return
+			if maxima["Lock Sweep"] < .85 or maxima["Lock Sweep"] > .98:
+				quit(1)
+				return
 		print("CURL_SETTLED ",actor)
 		shot.free()
 	var stage = load("res://scenes/null_studio.tscn").instantiate()

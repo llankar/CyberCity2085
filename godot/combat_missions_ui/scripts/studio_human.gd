@@ -66,11 +66,17 @@ func settle_curl(t: float, onset: float, second: float) -> void:
 	var recovery := maxf(0., t-second-.08)
 	var swing := sin(6.7*turn_time)*exp(-2.28*turn_time)
 	var rebound := sin(7.1*recovery)*exp(-2.52*recovery)
-	sway(fringe,.30+.88*swing-.37*rebound,0.)
+	# The short arch responds before the longer loose curl.
+	var lift := maxf(0., t-onset-.045)
+	var back := maxf(0., t-second-.04)
+	var arch := .30+1.04*sin(8.7*lift)*exp(-3.1*lift)-.46*sin(9.*back)*exp(-3.4*back)
+	sway(fringe,.30+.88*swing-.37*rebound,0.,arch)
 
-static func sway(locks: Array[MeshInstance3D], weight: float, veil: float) -> void:
+static func sway(locks: Array[MeshInstance3D], weight: float, veil: float, arch := -1.) -> void:
 	for strand in locks:
 		var amount := veil if strand.name.begins_with("Lock Veil") else weight
+		if arch >= 0. and strand.name.begins_with("Lock Sweep"):
+			amount = arch
 		strand.set_blend_shape_value(strand.find_blend_shape_by_name("Sway"),clampf(amount,0,1))
 
 static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial, lip_center: Vector2, span: float) -> MeshInstance3D:

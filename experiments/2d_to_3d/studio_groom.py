@@ -15,6 +15,18 @@ def fringe_motion(obj):
     # The displacement tapers to zero before the roots and shaved sides.
     obj.shape_key_add(name="Basis")
     key = obj.shape_key_add(name="Sway")
+    if obj["motion"] == "Sweep":
+        # Both ends of the swept locks lie inside the groom. Flex the
+        # exposed arch, keeping the roots and tucked tips still.
+        uv = obj.data.uv_layers[0].data
+        for loop in obj.data.loops:
+            i = loop.vertex_index
+            x, z, y = obj.data.vertices[i].co
+            t = uv[loop.index].uv.y
+            arch = smooth(.08,.43,t)*smooth(.92,.43,t)
+            travel = arch*(.0042+.0008*math.sin(82*x+18*z))
+            key.data[i].co = (x-travel, z-.32*travel, y+.22*travel)
+        return
     if obj["motion"] == "Curl":
         # V is the distance along each lock before glTF flips the axis.
         # Pin the roots and rotate the loose ends about a point above the brow.
