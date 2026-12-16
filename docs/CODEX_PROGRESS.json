@@ -164,7 +164,8 @@
         "v182. 11 GPU and mesh cases passed, 294 deselected after tactical bounce correction.",
         "v183. 12 passed, 293 deselected. GPU close-up and native checks.",
         "v184. 21 passed, 165 deselected. Minimum caption clearance 68.75 px at 1080p.",
-        "v185. 20 passed, 285 deselected. Clay v184 and v185 SHA256 identical."
+        "v185. 20 passed, 285 deselected. Clay v184 and v185 SHA256 identical.",
+        "v186. 45 passed, 260 deselected. Root highlight count 12 to 0."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -261,7 +262,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot182hd-color.mp4, longshot182hd-clay.mp4, arcade182.png, cap182compare.png, lobby182b.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot183hd-color.mp4, longshot182hd-clay.mp4, arcade183.png, speech183.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith184hd-color.mp4, wraith184hd-clay.mp4, wraith184.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith185hd-color.mp4, wraith185hd-clay.mp4, wraith185.png, wraith185apt.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith185hd-color.mp4, wraith185hd-clay.mp4, wraith185.png, wraith185apt.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null186hd-color.mp4, null186hd-clay.mp4, null186arcade.png, null186b-mini.png"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -352,7 +354,8 @@
         "v182. Hard sun edge and pale chin hair remain. Refresh tactical motion after bounce change.",
         "v183. Check gaze, vowels and side light. Other four agents and map review still pending.",
         "v184. Restore worn yellow chest panels and compare with robot_66.",
-        "v185. Check lower armour and reactor bloom across the remaining maps."
+        "v185. Check lower armour and reactor bloom across the remaining maps.",
+        "v186. Check jacket grain, webbing and neck in the latest pose."
       ]
     },
     {
@@ -1300,7 +1303,8 @@
         "v116: 43 cast tests, 3 native checks passed, 169 deselected. Rebuilt Null.blend, GLB and 168 frame 1080p colour and clay clips, 840 frame cast reel.",
         "v117: 50 studio checks plus 3 native checks passed, 163 deselected. Rebuilt Null.blend, GLB and 168 frame 1080p colour and clay clips, 840 frame cast reel.",
         "v118: 50 studio and 4 native tests passed on rerun. 163 deselected. Null.blend, GLB and 168 frame 1080p colour and clay clips, 840 frame cast reel.",
-        "41 selected tests passed with GPU, zero skips or failures, 214 deselected. Inspected Walk and CoverStudy release, four angles each."
+        "41 selected tests passed with GPU, zero skips or failures, 214 deselected. Inspected Walk and CoverStudy release, four angles each.",
+        "v186. 45 passed, 260 deselected. Root highlight count 12 to 0."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Null.blend",
@@ -1327,7 +1331,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-dialogue-v52.mp4, null-detail52.png, profiles116/paired.png, cast-five-v116.mp4 and arcade-five-v116.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-dialogue-v53.mp4, null-hair53.png, profile-117d.png, cast-five-v117.mp4 and arcade-five-v117.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-dialogue-v54.mp4, null-hair54.png, set-118-8-edge.png, cast-five-v118.mp4 and arcade-five-v118.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/pocket130.png, null-walk130.png, null-fold130.png, null-dialogue-v55.mp4 and clay."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/pocket130.png, null-walk130.png, null-fold130.png, null-dialogue-v55.mp4 and clay.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null186hd-color.mp4, null186hd-clay.mp4, null186arcade.png, null186b-mini.png"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -1350,7 +1355,8 @@
         "Soften the silver fringe, check shoulders and garments in motion. Retest mission coverage before approval.",
         "Feather the front hairline and check the crown at gameplay distance and through turns. Continue body and garment work.",
         "Check glove and coat overlap when walking. Revisit individual stiff tips. Full review remains open.",
-        "Check side highlights in missions and rear harness of Longshot. No full post-change campaign review."
+        "Check side highlights in missions and rear harness of Longshot. No full post-change campaign review.",
+        "v186. Check jacket grain, webbing and neck in the latest pose."
       ]
     },
     {

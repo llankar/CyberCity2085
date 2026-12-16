@@ -589,6 +589,12 @@ def test_hairline_gradient(tmp_path, agent, columns, start, end, contrast, step)
             forehead = ImageStat.Stat(frame.crop((880, 339, 921, 379)))
             curl = ImageStat.Stat(frame.crop((940, 325, 1010, 397)))
             assert forehead.mean[0] > curl.mean[0] + 8
+        if agent == "null":
+            # The outer silver locks used to leave a bright pinhole
+            # where they met the darker roots at the top of the part.
+            part = frame.crop((987, 142, 1010, 165)).convert("L")
+            assert 45 < ImageStat.Stat(part).mean[0] < 105
+            assert sum(part.histogram()[165:]) < 4
         for x in columns:
             red = [ImageStat.Stat(frame.crop((x, y, x+22, y+4))).mean[0]
                    for y in range(start, end, 4)]

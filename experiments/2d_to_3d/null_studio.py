@@ -99,7 +99,9 @@ for i in range(138):
     a = random.uniform(-.54,.26)
     v = random.uniform(-1,1)
     x,y,z = scalp(a,.012+.019*v,.006)
-    lock([(x,y,z),(x+.15,y+.43,z+.12),
+    # Turn away from the brow as soon as the roots leave the scalp.
+    # A vertical first tangent made the fringe look cut straight across.
+    lock([(x,y,z),(x-.13+.055*v,y+.38,z+.14),
           (-.31+.092*v,8.39+.13*v,1.57),(-.67+.04*v,7.41+.24*v,1.37)],
          random.uniform(.003,.009),silver[:4])
 # Sweep fine temple strands back over the short crop, converging behind
@@ -153,5 +155,18 @@ for i in range(116):
         x,y,z = scalp(a,.58+.81*t,-.029+.158*arch)
         path.append((x+drift+.041*arch,y-.62*drift*drift,z+.36*drift))
     tube("Lock",path,random.uniform(.004,.008),random.choice(silver[:4]),"Head",True)
+# Overlap the two sweeps at the high end of the part. Shorter, darker
+# fibres underneath keep the bright backdrop out of the root line.
+part = random.Random(1607)
+for i in range(94):
+    a = part.uniform(.15,.55)
+    v = part.uniform(-1,1)
+    # Interpolate the guide, not every scalp triangle. This avoids
+    # sharp turns where the swept locks pass over the temple.
+    lock([scalp(a,.19+.042*v,.009),
+          scalp(a+.24,.49+.062*v,.18),
+          scalp(a+.78,.68+.051*v,.16),
+          scalp(a+1.26,.62+.049*v,.01)],
+         part.uniform(.003,.008),silver[:3])
 shade_locks()
 export_actor(silver)

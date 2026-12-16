@@ -1147,3 +1147,7 @@ The reactor crossed the subtitle in v25. Held the wider lens through the listeni
 ### Wraith-7 chest v185
 
 Rebuilt Wraith-7.blend and GLB. Both inserts now carry ochre enamel with primer and steel wear. Reduced dark scratching after the close inspection. Reviewed six motion samples, frame 99 against Arcade and the apartment approach. Colour and unchanged clay at 168 frames each, silent 1080p24. Sampled paint coverage 85 and 88 percent on the two inserts. No full map sweep or controller check.
+
+### Null part v186
+
+Rebuilt Null.blend and GLB with 94 additional guide locks. Rejected the first attempt because the temple was angular and two gradient limits failed. Curved guides removed the pinhole, now zero pixels above 164 in the sampled part. All four root gradients passed unchanged. Reviewed six poses per 168-frame film and frame 99 against Arcade. The fringe still groups at the tip. No full map sweep or controller check.
