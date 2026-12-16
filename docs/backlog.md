@@ -1657,6 +1657,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-ROOK-STUDIO / CINE-ORACLE-STUDIO / CINE-NULL-STUDIO Verifier les reflets lateraux sur les dents et le jeu facial de Rook et Oracle.
 - [ ] CINE-ROOK-STUDIO / CINE-ORACLE-STUDIO / CINE-NULL-STUDIO / CINE-LONGSHOT-STUDIO Verifier commissures, volumes et tissus en mouvement.
 - [ ] CINE-MATERIALS / CINE-WRAITH-7-STUDIO Verifier bassin et chevilles de profil, reprendre la coupe des pantalons humains.
+- [ ] CINE-MATERIALS / CINE-TACTICAL Corriger la deformation du bas de veste en couverture, le dos et les silhouettes en campagne.
 - [ ] CINE-INTRO Revoir les plans des autres cartes et les accessoires de chaque agent dans le jeu livre.
 - [ ] CINE-INTRO Corriger le sommet roux des cheveux de Null en plongee.
 - [ ] CINE-INTRO Corriger le contraste peau et tempes en lumiere tactique. Verification artistique globale ouverte.

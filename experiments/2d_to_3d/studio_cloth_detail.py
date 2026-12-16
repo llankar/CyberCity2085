@@ -108,6 +108,37 @@ def boot_front(actor, sign, side, grid, tube, apply, facing, trim, leather):
             tube("Rank braid",[panel(.79*u,v+.075*abs(u),.015) for u in span],.031,trim,shin)
 
 
+def front_tailoring(front, sign, actor, grid, tube, apply, canvas, cord, facing, trim):
+    """Bias-cut pocket and articulated dart fitted to the dressed leg."""
+    slope, rise, lip = {"Longshot": (.39,.13,.115), "Rook": (.56,.10,.095),
+                        "Oracle": (.32,.21,.15), "Null": (.65,.16,.085)}[actor]
+
+    def pocket(u,v):
+        x = .58 + u*1.04
+        y = -.29 - slope*u - .095*math.sin(math.pi*u) + lip*v
+        return front(x,y,.036+.031*abs(v)**.6)
+
+    # Stop inside the coloured thigh panel. The braid on Oracle and Null
+    # must stay clear of both the dart and the bottom pocket tack.
+    stop = {"Rook":1.51, "Longshot":1.42, "Oracle":1.14, "Null":1.31}[actor]
+    def dart(u,v):
+        x = .825+(stop-.825)*u
+        y = -2.27-.24*u+rise*v*(.48+.52*u)
+        return front(x,y,.034+.043*math.sin(math.pi*(v+1)*.5))
+
+    for label, fn in [("Slant welt",pocket), ("Flex dart",dart)]:
+        rows = [[fn(u,v) for u in np.linspace(0,1,33)[::sign]]
+                for v in np.linspace(-1,1,11)]
+        panel = grid(label,rows,canvas)
+        apply(panel,"SOLIDIFY",thickness=.004,offset=-1)
+        for i in (1,-2):
+            tube("Welt stitching",rows[i],.011,cord,None)
+    for v in (-.39,.39):
+        tube("Pocket binding",[pocket(u,v) for u in np.linspace(0,1,32)],.019,facing,None)
+    for u in (.04,.96):
+        tube("Welt tack",[pocket(u,v) for v in np.linspace(-.88,.88,13)],.016,trim,None)
+
+
 def reinforce(obj, grid, tube, apply, material, position, actor, facing, trim):
     # Trace the actual outer trousers. Both patches and their stitching
     # inherit the same thigh / shin interpolation as the underlying cloth.
@@ -122,6 +153,7 @@ def reinforce(obj, grid, tube, apply, material, position, actor, facing, trim):
             if hit is None:
                 raise ValueError(f"Unfitted leg at {x},{y}")
             return sign*x,y,-hit.y*10+lift
+        front_tailoring(front,sign,actor,grid,tube,apply,canvas,cord,facing,trim)
         # A shaped outer thigh inset, cut short of the knee flexion zone.
         width, rake = {"Longshot":(.18,.17), "Null":(.25,-.21),
                        "Rook":(.12,.06), "Oracle":(.36,.22)}[actor]

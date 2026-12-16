@@ -735,6 +735,33 @@ def test_trouser_wrap_and_field_pocket(agent):
             assert all(w[0] > .999 for w in vectors(attrs["WEIGHTS_0"]))
 
 
+@pytest.mark.parametrize("agent", ["rook", "oracle", "null", "longshot"])
+def test_front_welts_bend_with_hip_and_darts_clear_knee(agent):
+    doc, vectors = studio_geometry(agent)
+    for label, count in (("Slant welt", 2), ("Flex dart", 2), ("Welt stitching", 8),
+                         ("Pocket binding", 4), ("Welt tack", 4)):
+        pieces = [n for n in doc["nodes"] if n["name"].split(".")[0] == label]
+        assert len(pieces) == count
+        sides = []
+        for node in pieces:
+            attrs = doc["meshes"][node["mesh"]]["primitives"][0]["attributes"]
+            names = [doc["nodes"][i]["name"] for i in doc["skins"][node["skin"]]["joints"]]
+            assert {"TEXCOORD_0", "COLOR_0"} <= attrs.keys()
+            points = list(vectors(attrs["POSITION"], 3))
+            side = "L" if points[0][0] > 0 else "R"
+            sides.append(side)
+            used = {names[j] for joints, weights in zip(vectors(attrs["JOINTS_0"]),
+                    vectors(attrs["WEIGHTS_0"]), strict=True)
+                    for j, w in zip(joints, weights) if w > .001}
+            assert used <= {"Pelvis", "Thigh"+side}
+            if label == "Slant welt":
+                assert used == {"Pelvis", "Thigh"+side}
+            if label == "Flex dart":
+                assert used == {"Thigh"+side}
+                assert min(y for x, y, z in points) > .54
+        assert sides.count("L") == sides.count("R")
+
+
 @pytest.mark.parametrize("agent,front", [
     ("longshot", "Boot tongue"), ("rook", "Boot guard"),
     ("null", "Boot gaiter"), ("oracle", "Shin plate"),

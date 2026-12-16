@@ -515,12 +515,14 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 		return false
 	print("LOWER_GARMENTS ",identity," ",checked)
 	var front: String = {"oracle":"Shin plate","rook":"Boot guard","longshot":"Boot tongue","null":"Boot gaiter"}[identity]
-	for label: String in [front, "Thigh inset", "Boot cap"]:
+	for label: String in [front, "Thigh inset", "Boot cap", "Flex dart", "Slant welt", "Pocket binding"]:
 		var finish := "hide"
-		if identity == "oracle":
+		if label in ["Flex dart","Slant welt"]:
+			finish = "canvas"
+		elif identity == "oracle" and label != "Pocket binding":
 			finish = "canvas" if label == "Thigh inset" else "alloy"
 		var panels := rig.get_parent().find_children(label+"*", "MeshInstance3D", true, false)
-		if panels.size() != 2:
+		if panels.size() != (4 if label == "Pocket binding" else 2):
 			return false
 		for panel: MeshInstance3D in panels:
 			var shader := panel.material_override as ShaderMaterial

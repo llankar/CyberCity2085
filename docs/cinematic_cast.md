@@ -686,3 +686,7 @@ Rook gives a short order and softens his gaze. Oracle pauses and looks aside bef
 ### Wraith-7 lower armour v74
 
 Rebuilt the leg shells with tapered sections, a central break, raised metal ribs and distinct patella and toe guards. Preserved the sole plane at -64 mm relative to the foot pivot. Compared the standing model before and after, then inspected the front walk pose at 10 percent. The thigh and foot exposure windows now contain 1214 and 2448 mid-bright pixels. The thigh passes by a narrow margin. No adjustment to the test threshold. The v73 dialogue edit predates this leg pass. The pelvis remains angular. Continue the BG3 quality target for whole bodies and wardrobe across all five agents.
+
+### Human tailoring v75
+
+Rebuilt the four editable human actors and GLBs. Slanted openings blend from pelvis to thigh, with waxed canvas welts, hide binding and thread in the costume palette. Shortened the first Rook dart where it crossed the thigh inset and adapted the cut to each panel width. Generated four views at eight walk phases per actor, sampled the front views and inspected Oracle from both sides. In cast-tailoring75.png each adjacent pair shows before and after at the same stride. Rook and Oracle above, Null and Longshot below. At phase 7/8 in each CoverStudy sheet, the rising thigh obscures the front hem from the side. Review jacket deformation at the hip before approval. The outer field pocket remains visible on the right. No new approval of cinematic or map coverage.

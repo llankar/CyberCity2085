@@ -18,7 +18,9 @@ static func garment(part: String, actor: String) -> String:
 		return "alloy"
 	if part.begins_with("Thigh inset"):
 		return "canvas" if actor == "oracle_studio.glb" else "hide"
-	if part == "Pocket tab":
+	if part.begins_with("Slant welt") or part.begins_with("Flex dart"):
+		return "canvas"
+	if part == "Pocket tab" or part.begins_with("Pocket binding"):
 		return "hide"
 	if part.begins_with("Sole") or part.begins_with("Boot strap"):
 		return "rubber"
