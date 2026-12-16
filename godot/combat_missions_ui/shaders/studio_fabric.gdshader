@@ -14,6 +14,7 @@ uniform bool vest_hide;
 uniform bool bottle_hide;
 uniform bool bracer;
 uniform bool webbing;
+uniform bool ochre_tape;
 uniform bool plate;
 uniform bool leather;
 uniform bool waxed;
@@ -81,6 +82,20 @@ void fragment() {
 		SPECULAR = .095;
 		EMISSION = dye.rgb*rim*.39*exposure;
 #endif
+	} else if (ochre_tape) {
+		// Twill ribbon. Fade the exposed shoulder more than the folded ends.
+		vec4 yarn = texture(surface_data,UV*7.5);
+		// Filter out the second set of fibres before sampling broad stains.
+		vec4 stain = textureLod(surface_data,UV*vec2(4.,2.)+vec2(.31,.18),4.);
+		float contact = clamp(COLOR.r,.25,1.);
+		float crown = 1.-smoothstep(.015,.092,abs(1.-UV.y-.074));
+		float wear = smoothstep(.47,.78,stain.r+.12*crown+.23*yarn.a)*contact;
+		vec3 ochre = mix(dye.rgb*vec3(.78,.68,.57),vec3(.84,.6,.22),wear*.63);
+		ALBEDO = ochre*contact*(.59+.69*yarn.r+.32*(stain.r-.5));
+		ROUGHNESS = clamp(.41+.34*yarn.g+.16*wear,.42,.9);
+		SPECULAR = .23;
+		AO = contact;
+		NORMAL = studio_bump(VERTEX,NORMAL,yarn.b,.00016);
 	} else if (webbing) {
 		// Ribbed nylon tape. The fine yarn and the heavier transverse
 		// picks share measured panel coordinates and fade at distance.

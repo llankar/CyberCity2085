@@ -196,6 +196,26 @@ def rain_pocket(coat, side, fabric, lining):
     sphere("Stud rain pocket",flap(.28,.48,.054),(.046,.046,.039),steel,torso)
 
 
+def shoulder_tape(saddle, side):
+    """Fold the edges of the ochre ribbon under the two stitch lines."""
+    def tape(u, v, lift=0):
+        margin = min(u, 1-u)
+        crown = .016*math.sin(math.pi*u)**2
+        ripple = .008*math.sin(49*v+side+5*u)*math.sin(math.pi*u)
+        tuck = .027*math.exp(-(margin/.062)**2)
+        trough = .014*math.exp(-((margin-.125)/.044)**2)
+        return saddle(.46+.14*u, .34+.62*v, .098+crown+ripple-tuck-trough+lift)
+
+    panel("Safety stripe", [[tape(u,v) for u in np.linspace(0,1,25)]
+                            for v in np.linspace(0,1,89)], yellow,.003,shoulder,reverse=side > 0)
+    for u in (.125,.875):
+        tube("Tape seam", [tape(u,v,.018) for v in np.linspace(.012,.988,89)],
+             .006,thread,shoulder)
+    # Lock the free end with two short transverse bars.
+    for v in (.953,.973):
+        tube("Tape tack", [tape(u,v,.022) for u in np.linspace(.1,.9,21)],.009,thread,shoulder)
+
+
 def outfit(fabric, height, width, lining, *, quilted=False):
     shell("Undersuit",lambda x,y,z: y<3.45 and abs(x)<1.86,cloth,.005)
     # Carry the oilskin underarm facing down into the sleeve. The outer
@@ -423,8 +443,8 @@ def outfit(fabric, height, width, lining, *, quilted=False):
             mount = shoulder(side*2.15,5.25,.2)
             def plate(x,y,z):
                 return mount
-            strip("Safety stripe",.46,.60,.34,.96,.092,yellow)
-            strip("Safety inset",.48,.54,.75,.93,.133,edge)
+            shoulder_tape(saddle,side)
+            strip("Safety inset",.49,.54,.75,.923,.149,edge,.003)
             # Faceted shell with clipped corners and a recessed centre.
             def guard(f,t,d):
                 clip = max(0,abs(t-.5)-.33)*.46

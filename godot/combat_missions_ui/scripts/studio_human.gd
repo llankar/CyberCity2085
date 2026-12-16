@@ -152,6 +152,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					fabric.set_shader_parameter("surface_data",Surfaces.texture_for("hide" if short_cut else "twill"))
 				elif not hair:
 					var kind := Surfaces.garment(model.name, filename)
+					if filename == "null_studio.glb":
+						fabric.set_shader_parameter("ochre_tape",model.name.begins_with("Safety stripe"))
 					if filename == "rook_studio.glb":
 						var cut := str(model.name).rstrip("0123456789._")
 						fabric.set_shader_parameter("bottle_hide",cut in ["Jacket","Jacket wrap","Jacket saddle","Jacket bracer"])

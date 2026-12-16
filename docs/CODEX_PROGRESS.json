@@ -114,7 +114,8 @@
         "v104 GPU test_studio_cast -k wraith 13 passed 129 deselected. Walk .32 front and .76 quarter. Dual renders 168 frames each.",
         "v105 GPU test_studio_cast -k 'rook or tactical_studio_rigs or sleeve_roots' 31 passed 111 deselected",
         "v106 oracle or tactical_studio_rigs or cover_fold or null 60 passed 83 deselected. Snap test rerun after simplification passed.",
-        "v107 GPU test_studio_cast -k wraith 14 passed 130 deselected. Measured receiver envelope through 168 poses. Apartment Block ARRIVAL_RETURN."
+        "v107 GPU test_studio_cast -k wraith 14 passed 130 deselected. Measured receiver envelope through 168 poses. Apartment Block ARRIVAL_RETURN.",
+        "v114 Blender Null export, 38 cast tests and 3 native checks passed with GPU enabled. 171 deselected. 168 frames per clip, reel 840."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -168,7 +169,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/body104b-Walk.png, side104-Walk.png, cast-five-v104.mp4 and arcade-five-v104.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/leather-comparison105.png, rook105-CoverStudy.png, rook-dialogue-v52.mp4, rook-dialogue-v52-clay.mp4, arcade-five-v105.png and cast-five-v105.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oil-comparison106.png, oracle-final106-CoverStudy.png, oracle-dialogue-v45.mp4, oracle-dialogue-v45-clay.mp4, arcade-five-v106.png and cast-five-v106.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/listen107.log, wraith-detail23.png, wraith-dialogue-v23.mp4, wraith-dialogue-v23-clay.mp4, arcade-five-v107.png, cast-five-v107.mp4 and set-107-wraith-7.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/listen107.log, wraith-detail23.png, wraith-dialogue-v23.mp4, wraith-dialogue-v23-clay.mp4, arcade-five-v107.png, cast-five-v107.mp4 and set-107-wraith-7.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-dialogue-v50.mp4 and -clay.mp4, null-detail50.png, arcade-five-v114.png, cast-five-v114.mp4"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -216,7 +218,8 @@
         "Review mask width, human garments at mid distance and full range of motion",
         "Inspect Oracle pockets and shoulder proportions, Rook collar silhouette, broad mask and new map matrix. No artistic sign-off.",
         "Inspect chest creases in other light, collar silhouettes and Wraith mask. Refresh map matrix after cast changes.",
-        "Less reflective than Arcade. Apartment Block hand silhouette reads open. Check intro composition, other maps, coat shadows and remaining coverage."
+        "Less reflective than Arcade. Apartment Block hand silhouette reads open. Check intro composition, other maps, coat shadows and remaining coverage.",
+        "Inspect coat folds under raised arms, match portrait collar volume, finish full bodies and equipment, review all missions."
       ]
     },
     {
@@ -847,7 +850,8 @@
         "Studio cast, Longshot and native tests including GPU lip captures and interruptions, 150 + 15 passed in complementary selections, zero skipped or failed.",
         "Three studio test files including GPU, complementary selections 162 + 22 = 184 passed. 19 separate packaging passes. Verified SHA256 matches of all five rendered GLBs with project. ffprobe checked 10 individual videos and 840 frame edit.",
         "v92. 97 studio tests during iteration. After final Oracle flap, 22 passed 169 deselected on sleeve, dialogue_motion, oracle_back_flap, holo_square, tactical_studio_rigs, native_studio_cast, cover_fold or oracle_shot. Staged mission 1 passed 18 deselected. No final failures or skips.",
-        "v100: 202 passed, 0 failed or skipped in three studio modules (185+17). Both new dialogue and clay pairs 168 frames at 1080p. Six necklace samples, four cuts and two tactical strips inspected."
+        "v100: 202 passed, 0 failed or skipped in three studio modules (185+17). Both new dialogue and clay pairs 168 frames at 1080p. Six necklace samples, four cuts and two tactical strips inspected.",
+        "v114 Blender Null export, 38 cast tests and 3 native checks passed with GPU enabled. 171 deselected. 168 frames per clip, reel 840."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Null.blend",
@@ -868,7 +872,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-five-v73.mp4, probe73.png, ab73.png, lips73.png, rook-v43-arcade.png, oracle-v33-arcade.png, null-v44-arcade.png, longshot-v30-arcade.png, dress73-Idle.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-five-v83.mp4, arcade-five-v83.png, cuts83.png, lips83.png. Rook v44, Oracle v34, Null v45, Longshot v31, Wraith v18, colour and clay.",
         "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend and Null.blend. E:/CyberCity2085-3d-runtime/previews/longshot-closeup/seam96.png, reach96-oracle.png, cycle92-oracle.png, cycle92-null.png, oracle-dialogue-v39.mp4, null-dialogue-v46.mp4 and clay counterparts, cast-five-v92.mp4, cuts92.png and arcade-five-v92.png.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{cast-five-v100.mp4,arcade-five-v100.png,null-detail48.png,null-collar100.png,wraith-detail20.png,set-100-null.png,set-100-wraith-7.png}"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{cast-five-v100.mp4,arcade-five-v100.png,null-detail48.png,null-collar100.png,wraith-detail20.png,set-100-null.png,set-100-wraith-7.png}",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-dialogue-v50.mp4 and -clay.mp4, null-detail50.png, arcade-five-v114.png, cast-five-v114.mp4"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -885,7 +890,8 @@
         "Review dark lip corners, wardrobe and silhouette in motion, campaign and packaged coverage. Artistic approval pending.",
         "Artistic approval still open. Refine collar folds and shoulder construction against Arcade references. Review dark mouth corners, hair response and campaign intros.",
         "Check sleeve joins under stronger reach and impact angles. Review rear oilskin detail, current campaign builds and alternative teams. 0 of 5 final artistic approvals.",
-        "Review Oracle front locks, Wraith mask proportions and five-agent material consistency. Current full 122 mission matrix and packaged campaign still open."
+        "Review Oracle front locks, Wraith mask proportions and five-agent material consistency. Current full 122 mission matrix and packaged campaign still open.",
+        "Inspect coat folds under raised arms, match portrait collar volume, finish full bodies and equipment, review all missions."
       ]
     },
     {

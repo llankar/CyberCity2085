@@ -1278,6 +1278,40 @@ def test_wraith_leg_armour_tracks_joint_and_preserves_sole_height(side):
                     assert min(y for x, y, z in points) >= -.317
 
 
+def test_null_shoulder_tape_tracks_the_stitches():
+    from math import dist
+
+    doc, vectors = studio_geometry("null")
+    for sign, arm in ((1, "ArmL"), (-1, "ArmR")):
+        panels, stitches = [], []
+        for node in doc["nodes"]:
+            part = node["name"].split(".")[0]
+            if part not in ("Safety stripe", "Tape seam", "Tape tack"):
+                continue
+            attrs = doc["meshes"][node["mesh"]]["primitives"][0]["attributes"]
+            names = [doc["nodes"][i]["name"] for i in doc["skins"][node["skin"]]["joints"]]
+            points = list(vectors(attrs["POSITION"], 3))
+            if points[0][0]*sign < 0:
+                continue
+            weighted = []
+            for point, joints, weights in zip(points, vectors(attrs["JOINTS_0"]),
+                                               vectors(attrs["WEIGHTS_0"]), strict=True):
+                by_name = {names[j]: w for j, w in zip(joints, weights) if w > 0}
+                assert by_name.keys() <= {"Chest", arm}
+                weighted.append((point, by_name.get(arm, 0)))
+            if part == "Safety stripe":
+                panels.append(weighted)
+            else:
+                stitches.append(weighted)
+        panel, = panels
+        assert len(stitches) == 4
+        # Check both physical proximity and the change in arm influence.
+        for thread in stitches:
+            for point, weight in thread[::32]:
+                gap, influence = min((dist(point, p), w) for p, w in panel)
+                assert gap < .004 and abs(influence-weight) < .04, (gap, influence, weight)
+
+
 def test_null_chain_follows_both_clavicles():
     from math import dist
 
