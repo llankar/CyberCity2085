@@ -5,6 +5,7 @@ uniform bool office;
 uniform bool rust;
 uniform bool lobby;
 uniform bool research;
+uniform bool warehouse;
 void fragment() {
 	// West office wall and horizontal command partition after cutaway.
 	vec2 p = (UV-.5)*vec2(40.,28.);
@@ -26,6 +27,11 @@ void fragment() {
 		d = vec2(max(turn.x,turn.y),min(turn.x,turn.y));
 		width = .49;
 		reach = 6.1;
+	}
+	if (warehouse) {
+		d = vec2(p.y+3.1,p.x+18.96);
+		width = .71;
+		reach = 4.2;
 	}
 	float side = width-abs(d.y);
 	if (side < 0. || abs(d.x) > reach) { discard; }

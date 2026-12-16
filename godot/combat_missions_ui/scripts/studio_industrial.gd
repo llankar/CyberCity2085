@@ -4,6 +4,22 @@ const Surfaces = preload("res://scripts/studio_materials.gd")
 var slots: Dictionary = {}
 var shadows: Array[MeshInstance3D] = []
 
+func dress_cargo(part: MeshInstance3D, origin: Vector3) -> void:
+	if not part.name.begins_with("Warehouse rack cargo case") or part.global_position.distance_to(origin) > 4.:
+		return
+	var source := part.get_active_material(0) as BaseMaterial3D
+	if not source or not source.resource_name.begins_with("Cargo ") or part.get_surface_override_material(0):
+		return
+	# Surface 1 on the top tier carries the original tactical artwork.
+	var finish := ShaderMaterial.new()
+	finish.shader = preload("res://shaders/studio_cargo.gdshader")
+	finish.set_shader_parameter("centre",part.get_aabb().get_center())
+	finish.set_shader_parameter("extent",part.get_aabb().size*.5)
+	finish.set_shader_parameter("dye",source.albedo_color)
+	finish.set_shader_parameter("grain",Surfaces.texture_for("alloy"))
+	part.set_surface_override_material(0,finish)
+	slots[part] = 0
+
 func dress_lab_top(part: MeshInstance3D) -> void:
 	if part.mesh.get_surface_count() != 1 or part.get_surface_override_material(0):
 		return

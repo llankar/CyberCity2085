@@ -218,9 +218,11 @@ func dress_scenery(stage: SubViewport) -> void:
 	var lobby := map_key == "city-interior-city-interior-corporate-lobby"
 	var clinic := map_key == "city-interior-city-interior-medical-clinic"
 	var research := map_key == "city-interior-cybercity-inner-03-research-lab"
+	var warehouse := map_key == "city-interior-cybercity-inner-13-warehouse-floor"
 	var blacksite := map_key == "city-interior-cybercity-inner-06-blacksite-lab"
 	var server := map_key in ["city-interior-city-interior-server-room","city-interior-cybercity-inner-05-server-room"]
-	var floor_name := "Original interior floor" if shelter or lobby or clinic or server or research or blacksite else ""
+	var threshold := shelter or lobby or research or warehouse
+	var floor_name := "Original interior floor" if threshold or clinic or server or blacksite else ""
 	match map_key:
 		"city-district-city-district-tech-market":
 			floor_name = "Tech market source ground"
@@ -294,6 +296,12 @@ func dress_scenery(stage: SubViewport) -> void:
 				furniture_bases.append(preload("res://scripts/studio_table_base.gd").build(part,stage))
 		if map_key == "city-industrial-city-industrial-power-substation":
 			industrial.dress_switchgear(part)
+		if warehouse:
+			industrial.dress_cargo(part,actor.global_position)
+			if part.name == &"Warehouse pallet rack_005":
+				var base := preload("res://scripts/studio_table_base.gd").build(part,stage)
+				base.material_override.set_shader_parameter("feet",Vector2(.502,1.14))
+				furniture_bases.append(base)
 		# The west wall cuts across the lens. The rack behind it has
 		# single-sided shelves that appear to float from this direction.
 		if blacksite and part.name in [&"west_partition_n",&"Warehouse pallet rack"]:
@@ -410,8 +418,9 @@ func dress_scenery(stage: SubViewport) -> void:
 			elif clinic:
 				tiles.shader = preload("res://shaders/studio_clinic.gdshader")
 				tiles.set_shader_parameter("grain",preload("res://scripts/studio_materials.gd").texture_for("alloy"))
-			elif research or shelter or lobby or map_key in ["city-interior-city-interior-command-deck","city-interior-cybercity-inner-07-corporate-lobby"]:
+			elif threshold or map_key in ["city-interior-city-interior-command-deck","city-interior-cybercity-inner-07-corporate-lobby"]:
 				tiles.shader = preload("res://shaders/studio_threshold.gdshader")
+				tiles.set_shader_parameter("warehouse",warehouse)
 				tiles.set_shader_parameter("research",research)
 				tiles.set_shader_parameter("lobby",lobby)
 				tiles.set_shader_parameter("office",shelter or map_key.ends_with("-lobby"))

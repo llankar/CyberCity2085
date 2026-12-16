@@ -222,6 +222,20 @@ def test_arrival_pavement_under_cutaway(tmp_path, filename, actor):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_warehouse_cases_and_return(tmp_path):
+    from PIL import Image, ImageStat
+
+    closing_frame(tmp_path, "cybercity_inner_13_warehouse_floor.png", "null",
+                  "--cargo", "--check-apron", "--return-frame")
+    with Image.open(tmp_path / "shot-2.1.png") as shot:
+        # Warning tape, side straps and inset grip on the near blue case.
+        case = shot.crop((225, 125, 744, 334)).convert("RGB")
+        assert sum(r > 100 and r > g+35 and g > b+15 for r, g, b in case.getdata()) > 80
+        assert ImageStat.Stat(case.convert("L")).stddev[0] > 15
+    assert (tmp_path / "shot-tactical.png").is_file()
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_cafe_terminal_backs_and_desk_return(tmp_path):
     from PIL import Image, ImageStat
 

@@ -300,6 +300,21 @@ func run() -> void:
 			return
 	var furniture: Array = intro.dressed.duplicate()
 	var bases: Array = intro.furniture_bases.duplicate()
+	if "--cargo" in args:
+		var tops := 0
+		for part: MeshInstance3D in intro.industrial.slots:
+			var case_finish := part.get_surface_override_material(0) as ShaderMaterial
+			if not case_finish or case_finish.get_shader_parameter("extent") != part.get_aabb().size*.5:
+				push_error("Missing or incorrectly sized case finish")
+				quit(1)
+				return
+			surfaces[part] = [0]
+			if part.mesh.get_surface_count() == 2 and not part.get_surface_override_material(1):
+				tops += 1
+		if surfaces.size() != 9 or tops != 3 or bases.size() != 1:
+			push_error("Warehouse cases=%d original tops=%d bases=%d" % [surfaces.size(),tops,bases.size()])
+			quit(1)
+			return
 	if "--cafe-stations" in args:
 		var desk := stage.find_child("Batch_Occludable_gaming_nw",true,false) as MeshInstance3D
 		if not desk or bases.size() != 1 or not desk.get_surface_override_material(3):
