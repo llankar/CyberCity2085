@@ -2,7 +2,7 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
-**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Trente-sept groupes publies et verifies jusqu'a 4f1e72e27. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Trente-huit groupes publies et verifies jusqu'a 0de5c44fd. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
 - CINE-MATERIALS / CINE-LONGSHOT-STUDIO IN_PROGRESS. v146. Pointes de Longshot recourbees, fibres fines et reflets retravailles. 34 tests passes. Deux rendus HD verifies.
 
