@@ -21,8 +21,11 @@ void fragment() {
 	if (cropped) {
 		vec2 grain_uv = vec2(UV.x * 7.0 - UV.y*.45, UV.y*.65);
 		float stubble = texture(surface_data,grain_uv).r;
-		float fade = smoothstep(.0,.37,UV.y+.16*(stubble-.5));
-		ALBEDO = mix(vec3(.29,.103,.051),dye.rgb*.52,fade)*(.39+1.23*stubble);
+		// glTF flips Blender's V. Zero is the crown, one the shaved edge.
+		float fade = smoothstep(.0,.29,1.-UV.y+.12*(stubble-.5));
+		vec3 roots = dye.rgb*.52;
+		vec3 stubble_color = mix(roots,vec3(.23,.135,.094),.36);
+		ALBEDO = mix(stubble_color,roots,fade)*(.39+1.23*stubble);
 		ROUGHNESS = .78;
 		SPECULAR = .075;
 	} else if (hair) {

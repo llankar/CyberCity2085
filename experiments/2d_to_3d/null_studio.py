@@ -39,7 +39,7 @@ for i in range(442):
     side = 1 if i%3 == 0 else -1
     root = .34-.25*u+.023*v
     path = []
-    for t in np.linspace(0,1,22):
+    for t in np.linspace(0,1,18):
         arch = math.sin(math.pi*t)
         sweep = 1.10+.26*v if side > 0 else .56
         a = side*(.15+2.85*u+sweep*t*(1-u)+.10*arch*(1-u))
@@ -120,5 +120,16 @@ for i in range(42):
     lock([scalp(a,.09,.007),(.36+.07*v,8.59+.12*v,1.46),
           (-.88+.06*v,8.36+.14*v,1.66),(-.73+.06*v,6.96+.34*v,1.26)],
          random.uniform(.002,.006),silver[2:])
+# Cross the pole of the shaved cap. The longer swept strands start to
+# one side of it, leaving the part exposed to elevated tactical cameras.
+for i in range(116):
+    a = -.35+random.uniform(-.17,.17)
+    drift = -.23+.44*i/115
+    path = []
+    for t in np.linspace(0,1,15):
+        arch = math.sin(math.pi*t)
+        x,y,z = scalp(a,.58+.81*t,-.029+.158*arch)
+        path.append((x+drift+.041*arch,y-.62*drift*drift,z+.36*drift))
+    tube("Lock",path,random.uniform(.004,.008),random.choice(silver[:4]),"Head",True)
 shade_locks()
 export_actor(silver)

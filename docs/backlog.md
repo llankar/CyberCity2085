@@ -1614,6 +1614,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-NULL-STUDIO Reprendre la frange et la ligne des cheveux de Null en dialogue.
 - [ ] CINE-NULL-STUDIO Reprendre les reflets des cheveux et les expressions de Null. Controler le collier de profil.
 - [ ] CINE-NULL-STUDIO Utiliser la concentration de Null dans les introductions et verifier le retour au combat.
+- [ ] CINE-NULL-STUDIO Revoir les reflets des cheveux et de la peau en lumiere tactique.
 - [ ] CINE-INTRO Corriger le sommet roux des cheveux de Null en plongee.
 - [ ] CINE-INTRO Corriger le contraste peau et tempes en lumiere tactique. Verification artistique globale ouverte.
 - [ ] CINE-INTRO Verifier les yeux et le retour des expressions a la pose de combat.

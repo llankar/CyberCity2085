@@ -260,6 +260,21 @@ def facial_meshes(agent):
     return meshes, vectors
 
 
+@pytest.mark.parametrize("agent", ["rook", "oracle", "null"])
+def test_studio_crown_has_hair_above_the_zero_v_pole(agent):
+    meshes, vectors = facial_meshes(agent)
+    cap = meshes["Undercut fade"]["primitives"][0]["attributes"]
+    points = list(zip(vectors(cap["POSITION"], 3), vectors(cap["TEXCOORD_0"], 2), strict=True))
+    (x, y, z), (_, pole_v) = max(points, key=lambda pair: pair[0][1])
+    assert pole_v == 0 and min(points, key=lambda pair: pair[0][1])[1][1] == 1
+    coverage = sum(
+        1 for name, mesh in meshes.items() if name.startswith("Lock")
+        for px, py, pz in vectors(mesh["primitives"][0]["attributes"]["POSITION"], 3)
+        if abs(px-x) < .006 and abs(pz-z) < .006 and py > y+.002
+    )
+    assert coverage > 20, (agent, coverage)
+
+
 def test_null_expression_shapes_are_local_and_pull_in_opposite_directions():
     meshes, vectors = facial_meshes("null")
     face = meshes["NullBody"]

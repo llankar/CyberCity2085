@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Treize groupes publies et verifies jusqu'a 58d9ffb9c. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-NULL-STUDIO IN_PROGRESS. Null v42. Degrade inverse corrige, meches au sommet. 31 tests passes. Elevated Freeway 101 images. Montage v45.
+
 - CINE-INTRO IN_PROGRESS. Elevated Freeway. Regard concentre de Null, retour verifie apres saut. Deux glissieres corrigees. 101 images, cinq agents, retour au combat.
 
 - CINE-NULL-STUDIO IN_PROGRESS. Null v41. Sourcil, joues, commissures et regard animes. 29 tests passes. 168 poses controlees, montage v44.
