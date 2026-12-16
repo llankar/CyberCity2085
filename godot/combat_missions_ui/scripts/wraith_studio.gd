@@ -3,6 +3,14 @@
 const Surfaces = preload("res://scripts/studio_materials.gd")
 var helmet: Node3D
 var jaw: Node3D
+var chassis: Node3D
+var arm: Node3D
+var forearm: Node3D
+var palm: Node3D
+var slides: Array[Node3D] = []
+var thumb: Node3D
+var digits: Array[Node3D] = []
+var tips: Array[Node3D] = []
 var lenses: Array[StandardMaterial3D] = []
 var core: StandardMaterial3D
 var glow := OmniLight3D.new()
@@ -13,6 +21,16 @@ func _ready() -> void:
 		return
 	helmet = actor.find_child("Helmet",true,false)
 	jaw = actor.find_child("Mandible",true,false)
+	chassis = helmet.get_parent()
+	arm = chassis.find_child("ArmL",true,false)
+	forearm = arm.find_child("ForearmL",true,false)
+	thumb = forearm.find_child("ThumbL",true,false)
+	for i in 4:
+		digits.append(forearm.find_child("Digit%dL"%i,true,false))
+		tips.append(forearm.find_child("Tip%dL"%i,true,false))
+	palm = forearm.find_child("PalmL",true,false)
+	for i in 3:
+		slides.append(arm.find_child("Slide%dL"%i,true,false))
 	core = coat(actor,lenses)
 	glow.position = Vector3(0,0,.139)
 	glow.light_color = Color("#ff148a")
@@ -92,12 +110,38 @@ static func coat(actor: Node3D, optics: Array[StandardMaterial3D], battlefield :
 			model.material_override = shell
 	return reactor
 
+func listen(t: float) -> void:
+	# Lead with the elbow. Swing the hand past the guard before bringing
+	# it in towards the receiver. Reverse that sequence on release.
+	var lift := smoothstep(.61,1.80,t)-smoothstep(3.13,4.4,t)
+	var fold := smoothstep(.54,1.65,t)-smoothstep(3.28,4.55,t)
+	var reach := smoothstep(1.05,1.80,t)-smoothstep(3.15,4.05,t)
+	var brace := smoothstep(.65,1.66,t)-smoothstep(3.72,5.08,t)
+	var lead := smoothstep(.84,2.1,t)-smoothstep(4.62,6.17,t)
+	chassis.rotation = Vector3(.035*brace,-.095*lead,-.036*brace)
+	arm.basis = Basis(Vector3.RIGHT,-1.2*lift)*Basis(Vector3.BACK,0.32*lift)
+	var wrist := Basis(Vector3.BACK,.862*reach)*Basis(Vector3.RIGHT,-.32-3.436*fold)
+	forearm.position.z = .153*fold
+	for i in slides.size():
+		slides[i].position.z = forearm.position.z*(i+1)/slides.size()
+	forearm.basis = arm.basis.inverse()*wrist
+	var touch := Basis(Vector3.UP,0.623)*Basis(Vector3.RIGHT,-4.676)
+	palm.basis = wrist.inverse()*wrist.slerp(touch,reach)
+	for i in 4:
+		var open := smoothstep(.69+.073*i,1.43+.073*i,t)-smoothstep(3.34,4.21,t)
+		var angle := .34 + open*(.65 if i < 2 else .11)
+		digits[i].rotation.z = angle
+		tips[i].rotation.z = angle*.85
+	thumb.rotation.z = -.23-.34*reach
+
 func pose(t: float) -> void:
+	listen(t)
 	var scan := smoothstep(.5,1.9,t)
 	var settle := smoothstep(4.4,5.75,t)
 	var push := smoothstep(0,7,t)
-	helmet.rotation = Vector3(-.135 + .14*scan - .047*settle,
-		.36 - .52*scan + .24*settle, .046 - .082*scan)
+	var incline := smoothstep(1.38,1.87,t)-smoothstep(3.15,3.62,t)
+	helmet.rotation = Vector3(-.135 + .14*scan - .047*settle - .032*incline,
+		.36 - .44*scan + .16*settle, .046 - .082*scan - .092*incline)
 	var transmission := 0.0
 	for beat in [2.05,2.38,2.7,3.38,3.62,3.98]:
 		transmission = maxf(transmission,1.0-smoothstep(.02,.145,absf(t-beat)))
@@ -109,5 +153,6 @@ func pose(t: float) -> void:
 	if core:
 		core.emission_energy_multiplier = 1.45 + transmission + .28*sin(t*3)
 	camera.position = Vector3(.56,1.49,1.23).lerp(Vector3(.36,1.535,.95),push)
+	camera.position.x -= .25*(smoothstep(.15,2.1,t)-smoothstep(3.6,6.32,t))
 	camera.look_at(Vector3(0,lerpf(1.426,1.47,push),.045),Vector3.UP)
 	caption.text = "Wraith-7  ·  Canal rétabli. Je l’entends." if t > 1.92 and t < 4.5 else ""

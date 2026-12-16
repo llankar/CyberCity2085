@@ -10,7 +10,7 @@ rendered comparison before signing off each agent.
 and publish the oldest five unpublished commits to origin/main in one
 fast-forward push. Repeat for each complete group of five. Keep any
 remainder local until the next group is ready. Verify the remote tip.
-The first eighteen groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef, 3e9082a79, 2cf6c612a, 156f89d48, b16006c24, acec31d8a, 58d9ffb9c, 662f13d52, 3bd0e56a8, 869f45629, 50adcff10 and 6a5450e21.
+The first nineteen groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef, 3e9082a79, 2cf6c612a, 156f89d48, b16006c24, acec31d8a, 58d9ffb9c, 662f13d52, 3bd0e56a8, 869f45629, 50adcff10, 6a5450e21 and ef1499543.
 
 The five named tactical appearances in game/combat/godot_bridge.py match the
 five characters in the current roster. tests/test_studio_cast.py calls
@@ -618,3 +618,7 @@ Taper the fixed thorax towards the waist and keep the overlapping side plates an
 Generate Wraith-7.blend with wraith_studio.py as before. Save the editable bevel stacks before evaluating the glTF meshes. Group the contact bake by rigid parent. Red stores short-range visibility and green marks bevel faces on 561 non-emissive meshes. Three emitters remain unmodified. The new metal response is enabled on Wraith in the cinematic and tactical shaders. Apartment Block views show the top guard and stepped collar under the map light. SDL reported a controller issue.
 
 The first offset on the new camera arc missed the backdrop by 8.88 mm. After repositioning it, the four rays over 168 poses clear the backdrop edges by at least 67.06 mm. Helmet clearance to the collar planes is 22.18 mm. Checked color and clay renders at frames 7, 68 and 151. The reference sheet compares robot_66, v11, v14 and clay at frame 18. Both silent 1080p videos decode to 168 frames at 24 fps. Cast v54 reuses the four existing human closeups and replaces the final clip. Verified 840 decoded frames, 35 seconds, and inspected the adjacent frames at all four cuts. No full campaign or package run in this batch.
+
+### Wraith-7 v15 listening gesture
+
+Editable palm pivots and telescoping sleeves let Wraith raise a hand to the receiver and lower it while following a signal. The first pose missed by 20 mm. Godot samples all 168 frames. On frames 45 through 75 the fingertip stays 0.753 to 0.756 mm from the receiver envelope. Minimum sleeve and shoulder clearances were 1.42 and 5.60 mm. These envelope checks do not prove full mesh clearance. Inspected the approach and release, Arcade comparison, four cuts in montage v55 and three Apartment Block stills. The core crowds the subtitle. Human bodies and clothing still require separate review.

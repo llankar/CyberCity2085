@@ -1,0 +1,78 @@
+﻿extends SceneTree
+
+func _initialize() -> void:
+	review.call_deferred()
+
+func review() -> void:
+	var shot = load("res://scenes/wraith_studio.tscn").instantiate()
+	root.add_child(shot)
+	shot.set_process(false)
+	var args := OS.get_cmdline_user_args()
+	if not args.is_empty():
+		var sheet := Image.create_empty(3*480,4*270,false,Image.FORMAT_RGB8)
+		var times := [.45,.94,1.18,1.4,1.64,1.94,2.52,3.21,3.57,3.88,4.21,5.08]
+		for i in times.size():
+			shot.pose(times[i])
+			await process_frame
+			await RenderingServer.frame_post_draw
+			var image := root.get_texture().get_image()
+			image.convert(Image.FORMAT_RGB8)
+			image.resize(480,270,Image.INTERPOLATE_LANCZOS)
+			sheet.blit_rect(image,Rect2i(0,0,480,270),Vector2i(i%3*480,floori(i/3.)*270))
+		quit(sheet.save_png(args[0]))
+		return
+	var shapes := {}
+	for mesh: MeshInstance3D in shot.forearm.find_children("*","MeshInstance3D",true,false):
+		shapes[mesh] = mesh.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var peak := 0.
+	var last_pos: Vector3 = shot.tips[1].global_position
+	var gap := INF
+	var contact := 0.
+	var sleeve := INF
+	var guard := INF
+	var initial: Transform3D = shot.palm.global_transform
+	for frame in 168:
+		shot.pose(frame/24.)
+		var tip: Vector3 = shot.tips[1].global_position
+		var speed: float = 24.*tip.distance_to(last_pos)
+		peak = maxf(peak,speed)
+		last_pos = tip
+		var nearest := INF
+		var finger := false
+		var last := 0.
+		for slide: Node3D in shot.slides:
+			if slide.position.z < last or slide.position.z-last > .05101:
+				push_error("Elbow sleeve disconnected")
+				quit(1)
+				return
+			last = slide.position.z
+		if not is_equal_approx(last,shot.forearm.position.z):
+			quit(1)
+			return
+		for mesh: MeshInstance3D in shapes:
+			var local: Transform3D = shot.helmet.global_transform.affine_inverse()*mesh.global_transform
+			var upper: Transform3D = shot.arm.global_transform.affine_inverse()*mesh.global_transform
+			for v: Vector3 in shapes[mesh]:
+				var p := local*v
+				var g := upper*v
+				# Check the upper arm barrel and the forward shoulder chamfer.
+				if g.y > -.24 and g.y < -.105:
+					sleeve = minf(sleeve,Vector2(g.x,g.z).length()-.086)
+				if absf(g.x)<.09 and g.y>-.11 and g.y<.09:
+					guard = minf(guard,g.z-(.1142-.23*g.x-.06*g.y))
+				# Two nested envelopes around the grille and outer receiver.
+				var radius := Vector2(p.y-.023,p.z+.004).length()
+				var d := minf(maxf(p.x-.119,radius-.013),maxf(p.x-.113,radius-.032))
+				if d < nearest:
+					nearest = d
+					finger = mesh.name.begins_with("Finger pad")
+		gap = minf(gap,nearest)
+		if frame >= 45 and frame <= 75:
+			contact = maxf(contact,nearest)
+			if not finger:
+				quit(1)
+				return
+	print("TIP_SPEED_MPS ",peak)
+	print("LISTEN_MM ",gap*1000," ",contact*1000," ",sleeve*1000," ",guard*1000)
+	var restored := initial.is_equal_approx(shot.palm.global_transform)
+	quit(0 if gap >= 0 and contact < .003 and sleeve > 0 and guard > 0 and peak < 3. and restored else 1)

@@ -795,6 +795,19 @@ def test_wraith_helmet_clears_chassis_rails_during_dialogue():
     assert "COLLAR_CLEARANCE_MM" in log and "BACKDROP_MARGIN_MM" in log, log
 
 
+def test_wraith_listening_gesture():
+    engine = find_godot_executable()
+    if not engine:
+        pytest.skip("Godot is required")
+    result = subprocess.run(
+        [engine, "--headless", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
+         "--quit-after", "10", "--script", "res://tests/studio_listen.gd"],
+        capture_output=True, text=True, timeout=30,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "ERROR:" not in log and "LISTEN_MM " in log, log
+
+
 def test_wraith_shoulder_guards_move_with_their_own_arm():
     doc, vectors = studio_geometry("wraith")
     nodes = doc["nodes"]
@@ -828,10 +841,15 @@ def test_wraith_shoulder_guards_move_with_their_own_arm():
     assert len(attached("Pelvis", "Abdominal wrap")) == 4
     assert len(attached("Pelvis", "Abdominal shield")) == 8
     for side in "LR":
+        wrist = next(n for n in nodes if n["name"] == "Forearm"+side)
+        palm_index, = [i for i in wrist["children"] if nodes[i]["name"] == "Palm"+side]
+        assert nodes[palm_index]["translation"] == pytest.approx([0, -.32, 0])
+        for i in range(3):
+            assert len(attached("Arm"+side, f"Slide{i}{side}")) == 1
         for label, count in (("Gauntlet", 1), ("Hand shield", 1), ("Hand rib", 3),
                              ("Proximal finger", 4), ("Knuckle", 4),
                              ("Thumb base", 1), ("Thumb hinge", 1)):
-            assert len(attached("Forearm"+side, label)) == count, (side, label)
+            assert len(attached("Palm"+side, label)) == count, (side, label)
         assert len(attached("Thumb"+side, "Thumb cap")) == 1
         for i in range(4):
             root = next(n for n in nodes if n["name"] == f"Digit{i}{side}")

@@ -460,6 +460,7 @@ def segment(name, parent, x, y, length, radius, side):
 
 def gauntlet(forearm, side):
     suffix = "L" if side > 0 else "R"
+    original = set(forearm.children)
 
     def layer(name, outline, front, depth, material, bevel=.22):
         return plate(name,outline,lambda x,y:front,depth,material,forearm,bevel,side)
@@ -503,6 +504,10 @@ def gauntlet(forearm, side):
     thumb = layer("Thumb cap",[(-6.29,-40.31),(-3.63,-40.4),(-1.47,-44.12),
                        (-3.22,-45.63),(-5.76,-44.07)],6.26,3.23,"Violet",.38)
     hinge("Thumb",point(-4.82*side,-40.56,4.1),thumb)
+    palm = pivot("Palm"+suffix,forearm,-.32)
+    for piece in set(forearm.children) - original - {palm}:
+        piece.parent = palm
+        piece.location -= palm.location
 
 
 for s, side in [(-1,"R"),(1,"L")]:
@@ -554,6 +559,11 @@ for s, side in [(-1,"R"),(1,"L")]:
               lambda x,y:11.67-.23*x-.06*y,.28,"Brass" if j == 0 else "Titanium",arm,.052,s)
     for x,y in [(6,-3),(-2,-3)]:
         screw(x*s,y,11.06-.23*x-.06*y,arm)
+    # Nested sleeves carry the elbow beyond the upper shell in a deep
+    # fold. Each extends 51 mm and retains 9 mm of overlap at full travel.
+    disc("Elbow seat",(0,-35,0),4.8,6.6,"Ceramic",arm)
+    for i, mat in enumerate(["Carbon", "Titanium", "Brass"]):
+        disc(f"Slide{i}{side}",(0,-35,0),4.25-.64*i,6,mat,arm)
     forearm = segment("Forearm",arm,0,-35,31,8.5,side)
     disc("Cuff",(0,-28,0),6.9,5,"Titanium",forearm,"up",.44)
     disc("Wrist",(0,-32,0),5,7,"Carbon",forearm,"up",.62)
