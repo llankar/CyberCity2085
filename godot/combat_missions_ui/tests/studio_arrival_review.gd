@@ -37,19 +37,22 @@ func run() -> void:
 	var surfaces := {}
 	var foundations: Array = intro.foundations.duplicate()
 	var windows: Dictionary = intro.window_positions.duplicate()
-	if "--burned" in args or "--station-edge" in args:
+	var downtown := "--check-downtown" in args
+	if "--burned" in args or "--station-edge" in args or downtown:
 		var station := "--station-edge" in args
-		if foundations.size() != 1 or intro.dressed_surfaces.size() != (2 if station else 7):
+		var count := 6 if downtown else (2 if station else 7)
+		if foundations.size() != 1 or intro.dressed_surfaces.size() != count:
 			push_error("Concrete counts %d / %d" % [foundations.size(), intro.dressed_surfaces.size()])
 			quit(1)
 			return
 		for part: MeshInstance3D in intro.dressed_surfaces:
 			var wall := part.get_surface_override_material(0) as ShaderMaterial
-			if not wall or wall.get_shader_parameter("station") != station or not wall.get_shader_parameter("concrete") or part.get_surface_override_material(1):
+			var top := part.get_surface_override_material(1)
+			if not wall or wall.get_shader_parameter("station") != station or not wall.get_shader_parameter("concrete") or top != (wall if downtown else null):
 				push_error("Unexpected concrete or rooftop material " + str(part.name))
 				quit(1)
 				return
-			surfaces[part] = [0]
+			surfaces[part] = [0,1] if downtown else [0]
 	if "--check-civic" in args:
 		if windows.size() != 2 or foundations.size() != 1:
 			push_error("Missing west window pair or building shadow")
@@ -273,7 +276,7 @@ func run() -> void:
 			push_error("Missing stall finish or floor contacts")
 			quit(1)
 			return
-	if "--check-residential" in args or "--check-overpass" in args or "--check-flood" in args or "--check-stall" in args:
+	if downtown or "--check-residential" in args or "--check-overpass" in args or "--check-flood" in args or "--check-stall" in args:
 		if not street or not street.material_override or (
 				street.material_override.get_shader_parameter("street") != street.mesh.surface_get_material(0).albedo_texture):
 			push_error("Missing original street artwork")
@@ -557,6 +560,15 @@ func run() -> void:
 				var original := root.get_texture().get_image()
 				street.material_override = paving
 				if original.save_png(args[1]+"original.png") != OK:
+					quit(1)
+					return
+			if time == .54 and downtown:
+				street.material_override.set_shader_parameter("wreck_shadow",false)
+				await process_frame
+				await RenderingServer.frame_post_draw
+				var unshaded := root.get_texture().get_image()
+				street.material_override.set_shader_parameter("wreck_shadow",true)
+				if unshaded.save_png(args[1]+"bare.png") != OK:
 					quit(1)
 					return
 			if time == .54 and ("--check-residential" in args or "--check-stall" in args):

@@ -1425,3 +1425,30 @@ The earlier 122/122 native matrix predates this pass. Artistic approval
 remains 0/122 intros, 0/5 characters and 0/9 tasks. Animation coverage
 unknown. Full suite and packaged campaign not run. SDL gamepad warning
 persists. Ground art remains soft. Reviewed eight blink samples in blink229.png. Next review the vehicle behind Oracle in downtown230.png. Ruined Downtown 06 uses the 01 GLB and the source PNG hashes are identical.
+
+### Ruined Downtown 01 and 06 v230
+
+The two missions share a GLB but Rook starts closer to the boundary
+than Oracle. The original north-west wreck projected street artwork on
+its deck behind Oracle's head. For the intro, reuse the north car mesh
+from the same scene within the stripped car footprint. Ground its lowest
+point at -0.025 m and darken the street under the wheels. The shadow
+toggle changed the mean level under the car by 12.71 and the opposite
+wall by zero. Continue the concrete finish across the six wall tops.
+The street illustration is still soft and the car roof clips the upper
+frame in the opening. The closing portrait now clears the wreck.
+
+The first camera trial cut into the right foot margin in both missions.
+Adjusted the arc and opening separately for the two clearances. Reviewed
+vs230.png, downtown230oracle.png and downtown230rook.png under
+E:/CyberCity2085-3d-runtime/previews/longshot-closeup. Both matching MP4s
+include the board reveal, 111 frames at 1080p24. Five agents present,
+frames 9-18 in margin, 404 floor rays each. The playback probe checks
+all sixteen original parts restored and the temporary car freed.
+
+Run tests/test_studio_native_cast.py with CYBERCITY_TEST_STUDIO_GPU=1 and
+-k "ruined_downtown or concrete_returns or overpass_dust". 9 passed, 0 failed or skipped, 137 deselected.
+The earlier 122/122 native matrix predates this pass. Artistic approval
+remains 0/122 intros, 0/5 characters and 0/9 tasks. Animation coverage
+unknown. Full suite and packaged campaign not run. SDL gamepad warning
+persists. The three Wraith-7 samples in market231.png show street artwork on the west_mid_ruin surfaces. Review Burned Market Block 07 next.

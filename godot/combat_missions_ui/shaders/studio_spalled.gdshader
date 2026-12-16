@@ -5,9 +5,11 @@ uniform sampler2D concrete : source_color, filter_linear_mipmap_anisotropic, rep
 uniform sampler2D grit : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool station;
 varying vec3 world;
+varying float top;
 
 void vertex() {
 	world = (MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
+	top = abs((MODEL_NORMAL_MATRIX*NORMAL).y);
 	if (abs(world.y)<.001) {
 		VERTEX.y -= .028;
 		world.y -= .028;
@@ -17,6 +19,7 @@ void vertex() {
 void fragment() {
 	// Continue the pour joints around each wall return in world metres.
 	vec2 p = vec2(world.x+world.z,world.y);
+	if (top>.9) { p = world.xz; }
 	vec2 pitch = station ? vec2(1.18,.38) : vec2(1.43,.68);
 	vec2 cell = (p-vec2(.17,station ? .0 : .32))/pitch;
 	vec2 edge = abs(fract(cell+.5)-.5)*pitch;
@@ -39,7 +42,7 @@ void fragment() {
 		base = mix(base,mix(vec3(.038),vec3(.78,.365,.035),stripe),
 				paint*smoothstep(.22,.56,chips.b+.35*(erosion-.5))*(1.-joint));
 	}
-	ALBEDO = base*(.28+.72*smoothstep(-.025,.18,p.y));
+	ALBEDO = base*(.28+.72*smoothstep(-.025,.18,world.y));
 	ROUGHNESS = .65+.29*chips.g;
 	NORMAL = studio_bump(VERTEX,NORMAL,.28*chips.b-.56*chip-.61*joint-.89*tie,.006);
 }

@@ -46,6 +46,8 @@ var freeway := false
 var overpass := false
 var flooded := false
 var scavenger := false
+var downtown := false
+var wreck: MeshInstance3D
 var stall_parts: Array[MeshInstance3D] = []
 
 func begin(scene: Node) -> bool:
@@ -181,6 +183,9 @@ func begin(scene: Node) -> bool:
 	overpass = scene.handoff.get("map",{}).get("key","") == "wasteland-waste-wasteland-city-03-collapsed-overpass"
 	flooded = scene.handoff.get("map",{}).get("key","") == "wasteland-waste-wasteland-city-04-flooded-civic-square"
 	scavenger = scene.handoff.get("map",{}).get("key","") == "wasteland-waste-wasteland-city-05-scavenger-plaza"
+	downtown = scene.handoff.get("map",{}).get("key","") in [
+		"wasteland-waste-wasteland-city-01-ruined-downtown",
+		"wasteland-waste-wasteland-city-06-ruined-downtown"]
 	fit_opening()
 	var holo_square: bool = scene.handoff.get("map",{}).get("key","") == "city-district-city-district-holo-square"
 	var deck: bool = scene.handoff.get("map",{}).get("key","") == "city-interior-city-interior-command-deck"
@@ -217,6 +222,8 @@ func begin(scene: Node) -> bool:
 # Dress the exposed pavement and nearby untextured furniture for this shot.
 # Imported meshes and their shared materials remain untouched.
 func dress_scenery(stage: SubViewport) -> void:
+	if downtown:
+		dress_wreck(stage)
 	# Several unrelated GLBs share the same pavement material name.
 	var map_key := str(mission.handoff.get("map",{}).get("key",""))
 	var shelter := map_key in ["wasteland-waste-wasteland-inner-06-abandoned-safehouse",
@@ -278,7 +285,7 @@ func dress_scenery(stage: SubViewport) -> void:
 				part.set_surface_override_material(1,concrete)
 				dressed_surfaces[part] = 1
 			continue
-		if (burned and part.name.begins_with("nw_ruin ")) or (transit and part.name in [&"Station platform deck",&"Station platform track edge"]):
+		if ((burned or downtown) and part.name.begins_with("nw_ruin ")) or (transit and part.name in [&"Station platform deck",&"Station platform track edge"]):
 			if part.mesh.get_surface_count() == 2 and not part.get_surface_override_material(0):
 				var stone := part.get_active_material(0) as BaseMaterial3D
 				if stone and stone.resource_name == "Exposed concrete aggregate" and stone.albedo_texture:
@@ -288,6 +295,8 @@ func dress_scenery(stage: SubViewport) -> void:
 					cast_wall.set_shader_parameter("concrete",stone.albedo_texture)
 					cast_wall.set_shader_parameter("grit",preload("res://scripts/studio_materials.gd").texture_for("hide"))
 					part.set_surface_override_material(0,cast_wall)
+					if downtown and not part.get_surface_override_material(1):
+						part.set_surface_override_material(1,cast_wall)
 					dressed_surfaces[part] = 0
 					if part.name in [&"nw_ruin rubble base",&"Station platform deck"]:
 						shade_foundation(part,0,-.025)
@@ -452,12 +461,15 @@ func dress_scenery(stage: SubViewport) -> void:
 		var water := flooded and part.name == "Flooded civic square water surface"
 		if source and source.albedo_texture and (not street or water) and not part.get_surface_override_material(0) and (
 				(residential and source.resource_name == "Residential original street floor")
-				or ((overpass or flooded or scavenger) and part.name == "Plane" and source.resource_name == "Original avenue pavement")
+				or ((overpass or flooded or scavenger or downtown) and part.name == "Plane" and source.resource_name == "Original avenue pavement")
 				or (water and source.resource_name == "Flooded paving under shallow water")):
 			var pavement := ShaderMaterial.new()
 			pavement.shader = preload("res://shaders/studio_street.gdshader") if residential else preload("res://shaders/studio_rubble.gdshader")
 			if flooded:
 				pavement.set_shader_parameter("flooded",true)
+			if wreck:
+				pavement.set_shader_parameter("wreck_frame",wreck.get_parent().global_transform.affine_inverse())
+				pavement.set_shader_parameter("wreck_shadow",true)
 			pavement.set_shader_parameter("street",source.albedo_texture)
 			pavement.set_shader_parameter("grit",preload("res://scripts/studio_materials.gd").texture_for("hide"))
 			if water:
@@ -536,6 +548,32 @@ func dress_scenery(stage: SubViewport) -> void:
 
 # The steel rail stops above the illustrated carpet. Recess the kick
 # plate slightly so its contact shadow can be seen below the rail.
+func dress_wreck(stage: SubViewport) -> void:
+	# The top-down car has a road illustration on its deck. Use the other
+	# wreck mesh in this same map for the travelling camera only.
+	var group := stage.find_child("Occludable_wreck_nw",true,false) as Node3D
+	var source := stage.find_child("Occludable_wreck_north geometry_0",true,false) as MeshInstance3D
+	if not group or not group.is_visible_in_tree() or not source or not source.mesh:
+		return
+	var bounds := AABB()
+	var originals: Array[MeshInstance3D] = []
+	for item in group.get_children():
+		if item is MeshInstance3D and item.visible and item.name.begins_with("Stripped car "):
+			bounds = bounds.merge(item.transform*item.get_aabb())
+			originals.append(item)
+	if not bounds.has_volume():
+		return
+	for item in originals:
+		conceal(item)
+	wreck = MeshInstance3D.new()
+	wreck.mesh = source.mesh
+	var box := wreck.get_aabb()
+	var fit := minf(bounds.size.x/box.size.x,bounds.size.z/box.size.z)
+	wreck.scale = Vector3.ONE*fit
+	wreck.position = bounds.get_center()-box.get_center()*fit
+	wreck.position.y = -.025-box.position.y*fit
+	group.add_child(wreck)
+
 func seat_plinth(frame: MeshInstance3D) -> void:
 	const FLOOR := -.025
 	var box := frame.global_transform*frame.get_aabb()
@@ -739,14 +777,18 @@ func frame_shot(time: float) -> void:
 		camera.fov = lerpf(31.,23.,reveal)
 	# Both exterior shots hold the first footfall before tracking to the eyes.
 	# Swing away from the car as Oracle reaches the far curb.
-	if facing == forward and not robotic and (((overpass or scavenger) and clearance >= 1.5) or (flooded and clearance > 5.)):
+	if facing == forward and not robotic and (((overpass or scavenger or downtown) and clearance >= 1.5) or (flooded and clearance > 5.)):
 		var approach := smoothstep(.82,3.8,time)
 		var angle := lerpf(.34,.81,approach) if flooded else lerpf(1.13,.39,approach)
+		var wide := flooded or (downtown and clearance > 3.)
+		if downtown:
+			angle = lerpf(.94,.31,approach) if wide else lerpf(1.23,.39,approach)
 		var axis := forward*cos(angle)+lateral*sin(angle)
-		focus.y = lerpf(.89 if flooded else .98,1.49,approach)
-		var radius := lerpf(2.68,1.69,approach) if flooded else lerpf(2.42,1.59,approach)
+		var opening_focus := .95 if downtown else .98
+		focus.y = lerpf(.89 if wide else opening_focus,1.49,approach)
+		var radius := lerpf(2.68,1.69,approach) if wide else lerpf(2.42,1.59,approach)
 		camera.position = focus+axis*radius+Vector3.UP*lerpf(1.89,.83,approach)
-		camera.fov = lerpf(36. if flooded else 34.,21.,approach)
+		camera.fov = lerpf(36. if wide else 34.,21.,approach)
 	camera.look_at(focus)
 
 func pose(time: float) -> void:
@@ -855,11 +897,16 @@ func finish(natural_end := false) -> void:
 		base.free()
 	furniture_bases.clear()
 	for wall in dressed_surfaces:
+		if downtown and wall.mesh.get_surface_count() == 2 and wall.get_surface_override_material(1) == wall.get_surface_override_material(0):
+			wall.set_surface_override_material(1,null)
 		wall.set_surface_override_material(dressed_surfaces[wall],null)
 	dressed_surfaces.clear()
 	if market_deck:
 		market_deck.free()
 		market_deck = null
+	if wreck:
+		wreck.free()
+		wreck = null
 	for shade in foundations:
 		shade.free()
 	foundations.clear()

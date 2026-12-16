@@ -277,6 +277,20 @@ def test_table_bases_and_thresholds(tmp_path, filename, actor, flags, box):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_ruined_downtown_oracle_car_contact_and_return(tmp_path):
+    from PIL import Image, ImageChops, ImageStat
+
+    closing_frame(tmp_path, "wasteland_city_06_ruined_downtown.png", "oracle",
+                  "--check-downtown", "--return-frame")
+    with Image.open(tmp_path / "shot-0.54.png") as lit, Image.open(tmp_path / "shot-bare.png") as bare:
+        delta = ImageChops.subtract(bare.convert("L"), lit.convert("L"))
+        # Local shadow beneath the car must not darken the opposite facade.
+        assert 6 < ImageStat.Stat(delta.crop((1310, 215, 1550, 295))).mean[0] < 24
+        assert ImageStat.Stat(delta.crop((110, 440, 280, 560))).mean[0] < 1
+    assert (tmp_path / "shot-tactical.png").is_file()
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_scavenger_plaza_stall_contacts_and_return(tmp_path):
     from PIL import Image, ImageChops, ImageStat
 
@@ -1007,6 +1021,8 @@ def test_native_studio_cast(tmp_path, filename, render):
     ("wasteland_city_03_collapsed_overpass.png", "--check-border --check-footfall", None),
     ("wasteland_city_04_flooded_civic_square.png", "--check-border --check-footfall", None),
     ("wasteland_city_05_scavenger_plaza.png", "--check-border --check-footfall", None),
+    ("wasteland_city_01_ruined_downtown.png", "--check-border --check-footfall", None),
+    ("wasteland_city_06_ruined_downtown.png", "--check-border --check-footfall", None),
     ("city_district_riot_square.png", "--check-facade", None),
     ("city_exterior_neon_market_alley.png", "", None),
     ("cybercity_inner_08_police_records.png", "", None),
@@ -1064,6 +1080,7 @@ def test_arrival_returns_to_same_mission(tmp_path, filename, option, solo):
     elif "--check-border" in option:
         lead = {"city_district_apartment_block.png": "wraith-7",
                 "wasteland_city_03_collapsed_overpass.png": "rook",
+                "wasteland_city_01_ruined_downtown.png": "rook",
                 "wasteland_city_05_scavenger_plaza.png": "longshot",
                 "cybercity_inner_04_medical_clinic.png": "rook",
                 "cybercity_inner_10_penthouse_atrium.png": "wraith-7",

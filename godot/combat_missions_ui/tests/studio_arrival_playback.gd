@@ -99,6 +99,18 @@ func run() -> void:
 	var camera := scene._camera as Camera2D
 	var framing := camera.transform
 	var replaced: Array = intro.hidden.duplicate()
+	var wreck: MeshInstance3D = intro.wreck
+	if intro.downtown:
+		var pieces := replaced.filter(func(node): return node.name.begins_with("Stripped car "))
+		if not wreck or pieces.size() != 16 or not intro.street:
+			push_error("Missing downtown car replacement")
+			quit(1)
+			return
+		var bounds: AABB = wreck.global_transform * wreck.get_aabb()
+		if absf(bounds.position.y+.025) > .001:
+			push_error("Floating car")
+			quit(1)
+			return
 	var cutaways: Array = intro.tactical_cutaways.duplicate()
 	if "--check-facade" in args:
 		var facade := false
@@ -303,6 +315,10 @@ func run() -> void:
 			push_error("Visibility not restored "+node.name)
 			quit(1)
 			return
+	if is_instance_valid(wreck):
+		push_error("Cinematic wreck leaked into combat")
+		quit(1)
+		return
 	if not camera.transform.is_equal_approx(framing) or actor.get_meta("studio_driver").arrival:
 		push_error("Framing or pose was not restored")
 		quit(1)

@@ -4,6 +4,8 @@ render_mode cull_disabled;
 uniform sampler2D street : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D grit : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool flooded;
+uniform bool wreck_shadow;
+uniform mat4 wreck_frame;
 varying vec2 world;
 
 void vertex() {
@@ -22,6 +24,13 @@ void fragment() {
 	ALBEDO = base*(.92+.83*grain+.54*(dust.r-.5)+.46*(gravel.r-.5));
 	ROUGHNESS = .69+.26*gravel.g;
 	NORMAL = studio_bump(VERTEX,NORMAL,chip+.26*grain,.002);
+	if (wreck_shadow) {
+		vec2 car = abs((wreck_frame*vec4(world.x,0.,world.y,1.)).xz);
+		vec2 edge = car-vec2(.89,.34);
+		float contact = length(max(edge,vec2(0.)));
+		float wheel = length((car-vec2(.72,.39))*vec2(.8,1.3));
+		ALBEDO *= (1.-.69*exp(-contact*6.))*(1.-.8*exp(-wheel*11.));
+	}
 	if (flooded) {
 		// Blend the two baked repair patches into the surrounding water.
 		vec2 car = abs(world-vec2(-14.71,-5.16));
