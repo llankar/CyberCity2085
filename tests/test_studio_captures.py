@@ -103,7 +103,7 @@ def test_frame_reviews_belong_to_mapped_cast():
     with review.REVIEWS.with_name("cinematic_arrival_checks.csv").open(encoding="utf-8-sig") as file:
         leads = {row["map_key"]: row["lead"] for row in csv.DictReader(file)}
     notes = review.frame_notes(review.REVIEWS)
-    assert notes
+    assert list(notes) == list(leads)
     for key, row in notes.items():
         assert leads[key] == row["lead"]
         assert len(bytes.fromhex(row["strip_sha256"])) == 32

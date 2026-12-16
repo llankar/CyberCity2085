@@ -1,19 +1,19 @@
 map_key,lead,strip_sha256,review,note
 city-district-city-district-apartment-block,wraith-7,6ab2df6504184ca7195ba9b47ff5ff77caa7849e25c9180f724057449a49ca55,REWORK,Mur gris très uniforme derrière le bras.
 city-district-city-district-civic-center,wraith-7,8908414428146cf504e7497b947f7a6793928f9aaa4a4af159148017ea1c276d,REWORK,Banc cyan sans relief derrière Wraith.
-city-district-city-district-holo-square,oracle,5be93ca54cad3f8f0f8faa71523f7f433d8beebfdd7e3effb9cf12a56fe6a1a9,REWORK,Feuillage plat sur le bac derrière Oracle.
+city-district-city-district-holo-square,oracle,78afbc72a7ddecb3a6b3fc4a1ebfd7d6c515890652c940c431f94871dfb7a782,REWORK,Feuillage plat sur le bac derrière Oracle.
 city-district-city-district-riot-square,longshot,385e15e728d214bac1a61bcd8a036fa9327d826481dbf9e039f27113042e26e8,MOTION_PENDING,Harnais dégagé sur le fond gris.
-city-district-city-district-tech-market,oracle,c373e9ed9fc571475033627961d9c6da6b97f3dfccc631aebed365e5028b7a66,REWORK,Dos dominant et aplat gris au bord droit.
+city-district-city-district-tech-market,oracle,8be8ce5b3587b7e0c229f159917625275b7ebc2ac0171e2fd837de2c0f25ecb8,REWORK,Visage révélé en fin de plan. Bande grise à droite au départ.
 city-exterior-city-exterior-billboard-avenue,null,818cb6dab13050071d152142b937b8adc56e2fcf69248ff32cd7358fb0e43437,MOTION_PENDING,Silhouette lisible entre les épaves.
 city-plaza-city-exterior-corporate-plaza,wraith-7,79faf175341bf8e22d96c60e4f2a3b97a4d4e47ae38b629d14e6642740106528,REWORK,Large triangle gris à droite du plan large.
-city-exterior-city-exterior-downtown-intersection,oracle,e3c64faab82fba6068b838be1787522e2c1d03a1e0e192271d63c9e91c639f7d,MOTION_PENDING,Profil du col visible devant la voiture.
+city-exterior-city-exterior-downtown-intersection,oracle,78a0ba24e2569054a6d9f764ad17e6e3e0f4c11e53f72684d72d8049cca842f4,MOTION_PENDING,Profil du col visible devant la voiture.
 city-exterior-city-exterior-elevated-freeway,null,261d0a64a253e1641dd270df93a7243547c07adb3297ee6fb90add97907df131,MOTION_PENDING,Galon et matelassage visibles de profil.
 city-alley-city-exterior-neon-market-alley,longshot,28177c8600b8c39f644876468a86d1a3964227b52a39571ee8040bd7fbf8da47,REWORK,Comptoir blanc trop lisse derrière la tête.
 city-exterior-city-exterior-parking-garage,null,2d987b6c0d64638c03c3ad176239b9a339577163d581f5c131f62342a98b48f6,REWORK,Bande grise uniforme en haut du cadre.
 city-rooftop-city-exterior-rooftop-access,null,54eb2d6422e76522035aded8ec94196df17e2f707a2c0bb3bdb1200e7f866a38,MOTION_PENDING,Profil dégagé contre le béton.
-city-exterior-city-exterior-waterfront-docks,oracle,a3a9ce4b3eecb9a0c91aef56cba579c23fb9eb14a8057180580da634aaa4d054,MOTION_PENDING,Col et sangles visibles sur le quai.
+city-exterior-city-exterior-waterfront-docks,oracle,95a598e164a89ffe297abafe4b2161e5eac865b10f37c653ede6d2e8b573cc4b,MOTION_PENDING,Col et sangles visibles sur le quai.
 city-industrial-city-industrial-data-vault,rook,178066a73d2594e76138d3b37029c2fd1f91e87e52fd2cd336dad1083615ca45,REWORK,Bloc sombre sans détail derrière le col.
-city-industrial-city-industrial-dockside-terminal,oracle,db7b8708fdbf8e4084e673be3f1fe4c481b261673c19d55e605aaa7cbceb7cb7,REWORK,Chariot aux surfaces unies derrière Oracle.
+city-industrial-city-industrial-dockside-terminal,oracle,252204db81548492f20d8c0102f4b540e3d067dde1c61586d0347ce72f7062b3,REWORK,Chariot aux surfaces unies derrière Oracle.
 city-industrial-city-industrial-factory-floor,rook,9ab40feb733c6e6dd0733ef32855563fa63ae2c23efcbf981c8452b80f150948,MOTION_PENDING,Cuir et bordure du col lisibles.
 city-industrial-city-industrial-power-substation,null,0ae5088a08e8197c3877eb7fd0109f7a0ba8c3de21f46168c3d88c25d36eea71,REWORK,Tache floue en bas à droite au départ.
 city-industrial-city-industrial-security-checkpoint,rook,7d6064d890943a6b642072f38e4e09f05f897fed74fec9b4a3c166e1fd2eda5c,MOTION_PENDING,Col vert détaché du sol bleu.
@@ -24,45 +24,100 @@ city-interior-city-interior-command-deck,wraith-7,b7e5306dc01e5d1265ffd15ad5c131
 city-interior-city-interior-control-center,wraith-7,a47c13b4ddcba7494e4a1be8056c01d7acac68d4690866d3863a017082e2a2b2,MOTION_PENDING,Plastron bien lisible sur le sol bleu.
 city-interior-city-interior-corporate-lobby,longshot,b30e9beec217c4ae4a005cdb50868b27ddac166ca0be29768fb31a2d51028613,REWORK,Comptoir gris sans matière derrière Longshot.
 city-interior-city-interior-cyber-cafe,wraith-7,26ce2386049c5ea49fda2a17077463a16176cdcf36299e35089c794d0640849a,MOTION_PENDING,Visière lisible devant le comptoir bleu.
-city-interior-city-interior-medical-clinic,oracle,90f0af2a5de3ff6f587d0fc7a94ec39c7b9a2be60720cda4f3c496b66423530c,REWORK,Halo gris sous les lits et à droite.
+city-interior-city-interior-medical-clinic,oracle,f46c58540bc19cee0b424d106c701b1af66d7acfc939c15791b800bcd9756427,REWORK,Halo gris sous les lits et à droite.
 city-interior-city-interior-penthouse-atrium,wraith-7,664c548a86cc74aa3670ae1fd8458ef64865b29eb6b32cf7489ceb7572a912ea,MOTION_PENDING,Épaulières dans le cadre devant la table.
-city-interior-city-interior-police-records,oracle,9946996ab52de5baa6f19334a9a25dde905d6750ea103305311dc33ab05e768a,MOTION_PENDING,Épaule jaune détachée de la cloison.
+city-interior-city-interior-police-records,oracle,fd33db53fc731489aa7804c3a7cf3d3210e44b6da59e1b84ca1c317f0eff616a,MOTION_PENDING,Épaule jaune détachée de la cloison.
 city-interior-city-interior-research-lab,wraith-7,0d95551985c7e6ea21feb16cf04ccd914ccc26852be26adff7bcc39a3aa777f8,REWORK,Paillasses trop uniformes au premier plan.
 city-interior-city-interior-safehouse,rook,281f3887b2f59be01af7583dcd74e61d8c8f4cafdebaeb7617b0aab6de53f4c3,REWORK,Canapé bleu sans texture près de Rook.
-city-interior-city-interior-server-room,oracle,eaa79ead16ea7c55693700e5f673e1a59d0ad717278567ecce9ab3bd1e4f4e11,REWORK,Tache floue au premier plan gauche.
-city-rooftop-city-rooftop-skybridge-spine,oracle,d7ecaf5ece45f989052a481b0a993f910294fe18ef55109d86336270b3e55d38,MOTION_PENDING,Épaules sur fond de terrasse dégagé.
+city-interior-city-interior-server-room,oracle,eeb8ab48b901be4a81740e9b6dabb17fdbf489ac331fadc287a701cb9aea920e,REWORK,Tache floue au premier plan gauche.
+city-rooftop-city-rooftop-skybridge-spine,oracle,850d66e1e8110f791c5747a70d230dcdc8ddac249ec1cd2cba3ccab9a6b7b41f,MOTION_PENDING,Épaules sur fond de terrasse dégagé.
 city-transit-city-transit-freight-yard,wraith-7,4b8a2696648157de7421727f452e57a8c2fb0dfea28db6d649a672e347f0bb3b,MOTION_PENDING,Visière sur fond de tôle nervurée.
 city-transit-city-transit-metro-interchange,rook,45fadaa0ec968bfe74340fa578161f7828f5f687d579f8d4ef0f3a73e8fa827d,REWORK,Bande floue le long des rails derrière Rook.
 city-subway-city-transit-subway-platform,null,f5fbbf9a57e28cb196ab50430cef0721ef2a9191449297053b5f969dcdcf9ba5,MOTION_PENDING,Galon distinct du marquage jaune du quai.
 city-transit-city-transit-train-tunnel,rook,b3817af931ca38350dfb12c04f7b40fdd6268995c380ce081b14ff27d9a096b2,MOTION_PENDING,Veste lisible devant les rails.
 city-interior-cybercity-inner-01-control-center,longshot,450e59fecaf73d0b680063cbd0f6ca1ca4653babbdabab3ed1ebc2b6b61857c0,REWORK,Aplat gris sous la console à droite.
-city-interior-cybercity-inner-02-safehouse,oracle,ce1344da1acd0ba10259c09bba72893702fa6aafb4a6338de73e6008e876bb65,REWORK,Banquette cyan au bord du plan large.
+city-interior-cybercity-inner-02-safehouse,oracle,d2fc13b3baaea444ab0736e2badfefb3196847e0e6a701bf1eca3eb3e6ced602,REWORK,Banquette cyan au bord du plan large.
 city-interior-cybercity-inner-03-research-lab,wraith-7,671b6842161bb6adb3d6631a8e9648ebf0d6d14f27d9eafcfcbe9abf850dfe54,REWORK,Tache floue au premier plan droit.
 city-interior-cybercity-inner-04-medical-clinic,rook,ca4755942eccbcb8633e10b746a46d3a953bf8ac5fe126637f3ad30f6f71db03,MOTION_PENDING,Départ de profil puis visage dégagé.
 city-interior-cybercity-inner-05-server-room,null,33d285615ee957db4d6da4d00d68a44aa1d46b5e7d990876ff6d2945ed95d9f3,REWORK,Flou bleu à droite au départ.
 city-interior-cybercity-inner-06-blacksite-lab,rook,f971188a358c87edd7e6fda54587b5a7870ee61daf3bd1cfd89f72832f3c6ab3,REWORK,Large marque bleue sous la cuve.
 city-interior-cybercity-inner-07-corporate-lobby,longshot,c3835dd463180abcac758d162247dccc7dc529e179e015861e96f5a044133576,REWORK,Tables sans texture autour de Longshot.
 city-interior-cybercity-inner-08-police-records,null,940e9fa5a1228f151819b25d01a9a621b8a8f2a6c83e2bfb4ea181e623aff366,MOTION_PENDING,Galons lisibles devant les rayons sombres.
-city-interior-cybercity-inner-09-apartment-block,oracle,84937a79a830b13b4b475ee46f2eb44938d1a68d99508774ca6102a1a8a81e0b,MOTION_PENDING,Mur clair derrière la silhouette olive.
+city-interior-cybercity-inner-09-apartment-block,oracle,ae7048b074c52685c171a680fc2a27157a7fbe6408c7a57ecd8b7621c6abfe83,MOTION_PENDING,Mur clair derrière la silhouette olive.
 city-interior-cybercity-inner-10-penthouse-atrium,wraith-7,4d3d1eadf0cf544ffc55ed4ffa0a16d9d3102c87d5665a5e88cd9ee3a78cff9c,MOTION_PENDING,Profil entier puis plastron visible.
 city-interior-cybercity-inner-11-cyber-cafe,wraith-7,0969b990f8c4e7c9869827a17e14a2910668a5d59d0429560c5a9e3532a4d8f5,REWORK,Dos des écrans gris sans matière.
 city-interior-cybercity-inner-12-maintenance-tunnel,longshot,36a1e8d412e887e04ce630e5d84f0d59d3310df56f704781431a5ebba63eaa07,MOTION_PENDING,Tatouage et bord du débardeur visibles.
 city-interior-cybercity-inner-13-warehouse-floor,null,d245d705fa21b651027678d964e46401230dc4f86aeb7af029943948fc45470f,REWORK,Caisses sans détail derrière le profil.
 city-interior-cybercity-inner-14-detention-block,rook,4f567c5620327b65ea969c8f8368ce3ad332406aa0900c012c8f46dc7b7a9e47,MOTION_PENDING,Col dégagé du cou sur fond bleu.
-city-interior-cybercity-inner-15-data-vault,oracle,e66b875e6302cee32e6a43a17c8999824c17943419216b0f22c8eb69e0fab500,MOTION_PENDING,Galon contrasté sur les baies sombres.
+city-interior-cybercity-inner-15-data-vault,oracle,0d4f69b46a52c442f895a7beaf8810d1b24769759142ec6dcd39a21ddb946711,MOTION_PENDING,Galon contrasté sur les baies sombres.
 city-exterior-cybercity-street-01-downtown-intersection,null,9eef07ba01025a7042c8cc029a0f13aa8cdc31d6f71a25439b9f00911d887cf1,MOTION_PENDING,Silhouette dégagée au passage piéton.
 city-alley-cybercity-street-02-neon-market-alley,rook,65c33691664c58e8503ce22c9ae2b83255eed807d2009b0e92c907ea7ed25b4d,MOTION_PENDING,Veste verte lisible sur le sol rose.
-city-exterior-cybercity-street-03-elevated-freeway,oracle,13c88906e144828a2c716c026991ec3686c2f7b9ecf8a0fc4a96970609f27114,MOTION_PENDING,Visage distinct du mur de béton.
-city-exterior-cybercity-street-04-waterfront-docks,oracle,85096ec5a08a4fa3be8ca11f9d0b2bf24d28b6876243e61f03fcb86979075109,MOTION_PENDING,Galon lisible devant les conteneurs.
-city-plaza-cybercity-street-05-civic-plaza,oracle,0f954b2e7f351ba497986015686654a93b197dae7c4a3272b27511e55599f4f9,MOTION_PENDING,Veste détachée du sol lumineux.
+city-exterior-cybercity-street-03-elevated-freeway,oracle,e7f4c2b252e9f08cfe7c2f6f88d9313d5f6a6e55f63ebf303870cfc54b87c9ab,MOTION_PENDING,Visage distinct du mur de béton.
+city-exterior-cybercity-street-04-waterfront-docks,oracle,0531dafb1354a9f1131e5ebba3186fa70ef3299ee54fb169970c400c54d82a12,MOTION_PENDING,Galon lisible devant les conteneurs.
+city-plaza-cybercity-street-05-civic-plaza,oracle,3711098139a8b71b4c462c2836f977d5e32770b853230b0fd83a8c4f0a0580f0,MOTION_PENDING,Veste détachée du sol lumineux.
 city-exterior-cybercity-street-06-downtown-intersection,wraith-7,5ce3597271071b4a1c3f0da1d83177b03ceab4916b2ff71f278b43928476fb1c,MOTION_PENDING,Plastron distinct des marquages roses.
 city-transit-cybercity-street-06-transit-interchange,null,ca2ce317f1421d224462ac8abdfa60b2978b6b20790469ee343229c7377be8a4,MOTION_PENDING,Mèches visibles devant la voiture.
-city-exterior-cybercity-street-07-downtown-intersection,oracle,ad29187460aba5e95a3c0b5562b0235212a539bf8314bd0cf584df9622a7f874,MOTION_PENDING,Galons distincts des lignes de la rue.
+city-exterior-cybercity-street-07-downtown-intersection,oracle,273c08e0a1fc48863405aed88e0710de9b170e5352d82f88de0f129a124bd98b,MOTION_PENDING,Galons distincts des lignes de la rue.
 city-alley-cybercity-street-07-neon-market-alley,longshot,d3a800329c08067482f516d5da75f402670b3c84fc371ee1413524b2b422cf1a,MOTION_PENDING,Tatouage lisible sur le sol multicolore.
-city-exterior-cybercity-street-08-elevated-freeway,oracle,8240144aa1b48a5510f7fa1905f4989a7d5cd0febd9cff471223df6a762bc0ce,REWORK,Traînée grise sur la chaussée côté gauche.
-city-alley-cybercity-street-08-neon-market-alley,oracle,fa18da7a1208b653e07aa491dacb6d7a03a65f764332bf735252c68110b3761b,MOTION_PENDING,Buste distinct des marquages bleus.
+city-exterior-cybercity-street-08-elevated-freeway,oracle,f80f61649324e0060112381fc4f19e53ffd534f8ebaf12f103c2491ace5d6cfb,REWORK,Traînée grise sur la chaussée côté gauche.
+city-alley-cybercity-street-08-neon-market-alley,oracle,8d7b55eed5bb1199797d30bb498262b2da0ad681475e30fc2b4d053618a8f1fc,MOTION_PENDING,Buste distinct des marquages bleus.
 city-exterior-cybercity-street-09-elevated-freeway,null,be8694dbbf6dd1c62ae337cdd65256ce2b79bcdead0cd44ca2572cf18665e2e1,MOTION_PENDING,Col et boucle détachés de la route.
 city-exterior-cybercity-street-09-waterfront-docks,null,105c19c72a9bb5243925818f81619eaa2ca41af663e5b43fc08754b0e80957b1,MOTION_PENDING,Chevelure nette devant les conteneurs.
 city-plaza-cybercity-street-10-civic-plaza,rook,ffdb8994a8e03f4425e6d3e222fb69fb51230b938bd4068f08ca9a5b4d7eae69,REWORK,Barre noire de la façade alignée sur la main.
 city-exterior-cybercity-street-10-waterfront-docks,null,f35b2816f341210ebb5c5e74b09ee3cc449e81c1a2aaa9abb819d8d78a8b81db,MOTION_PENDING,Matelassage lisible au milieu du quai.
 city-plaza-cybercity-street-11-civic-plaza,longshot,51cf70353e087810feed5addb2fd06b6440911d4cd036bc44bd768b81c8de35e,REWORK,Barre noire derrière le coude et la main.
+city-transit-cybercity-street-11-transit-interchange,rook,531886bbfaf0ffdb5885f393de5ae73259f4d200490d1680dee91665176dea58,MOTION_PENDING,Profil puis visage devant la fenêtre.
+city-industrial-cybercity-street-12-industrial-district,null,2d15b847226d1571765d1664065c30b47dc19fd3e633a7bb301b2958ac6194fb,MOTION_PENDING,Épaule dégagée de la porte grise.
+city-transit-cybercity-street-12-transit-interchange,oracle,3684ce310ef0fb4872fd9d0b3fb5765f67c299ded0995ef5b32a3dad5a7d47c7,MOTION_PENDING,Écusson lisible sur le fond rose.
+city-exterior-cybercity-street-13-flood-prone-avenue,wraith-7,045ccaf6adb27e25f54d03740a695476624aacb45c04e3484e9aad91123ead88,MOTION_PENDING,Armure violette distincte des reflets bleus.
+city-industrial-cybercity-street-13-industrial-district,rook,51691c5b4456b17488c0865e051005646516a40dda8b1f4765e23b7cf28f5b79,MOTION_PENDING,Col et cheveux visibles sur béton clair.
+city-transit-cybercity-street-14-bridge-access,rook,24de0b5f23e9d8c19fec2acce1439e42d7a1a2c2a381f0ad90d629060c821fc5,MOTION_PENDING,Épaulière lisible devant le rebord noir.
+city-exterior-cybercity-street-14-flood-prone-avenue,rook,c39470d1d39d33d1393d7257af320ebcb3f794c7546f152487ba27605b154c1d,MOTION_PENDING,Arête du col distincte de la porte.
+city-exterior-cybercity-street-15-billboard-avenue,rook,06f8612d74b7b38f8aafe75e54caa93b7c0d5b99ef48023fda002af6e3eb67b0,MOTION_PENDING,Cuir vert bien séparé des néons.
+city-transit-cybercity-street-15-bridge-access,longshot,3c8e92a537e9f149bf42a8b9966dd440f46ca2aa62977234ba2ee8bf7f2c6fba,MOTION_PENDING,Silhouette visible devant la fenêtre.
+city-exterior-cybercity-street-16-billboard-avenue,longshot,d2f3022ebe093584022a0d49513ee2c2105feab5057a4d162d630a15e16186ff,MOTION_PENDING,Harnais lisible sur les reflets roses.
+wasteland-waste-wasteland-city-01-ruined-downtown,rook,8237b14678444b82158118c0f1b4a340c0184aa15861c129db96e980a8c3a487,MOTION_PENDING,Chevelure nette sur les débris.
+wasteland-waste-wasteland-city-02-burned-market-block,longshot,fa8b995b82093c245f9011b2585dbc977c9d8d63504d91da8e60f2520ce27d0c,REWORK,Long aplat beige derrière le profil.
+wasteland-waste-wasteland-city-03-collapsed-overpass,rook,b7f59dd79595de71cfde09a7aa8a2e70cea047757fc7421678bd5a68c275edae,REWORK,Tache floue près des chaussures au départ.
+wasteland-waste-wasteland-city-04-flooded-civic-square,oracle,1d6430fb9c321bc7812e93dd2dea61887c706658ab3d3a135f900dcaf710aaaf,MOTION_PENDING,Galons distincts de la carcasse.
+wasteland-waste-wasteland-city-05-scavenger-plaza,longshot,53054420853c0cf42ccb201457a6b766e04abf6e76953ffafd5ec5277166ecf0,MOTION_PENDING,Profil dégagé sous le comptoir.
+wasteland-waste-wasteland-city-06-ruined-downtown,oracle,153003bf4e15cbb69b9091dab9ff99019acf9d07248a4d486df5ef265cef32d4,MOTION_PENDING,Épaules lisibles sur fond de ruines.
+wasteland-waste-wasteland-city-07-burned-market-block,wraith-7,be91ad0629a09cda301bf653dcbc6c6d9ab3af91e25877a6f5cfd5917debc959,MOTION_PENDING,Casque dégagé des décombres.
+wasteland-waste-wasteland-city-08-collapsed-overpass,longshot,f157b0e2759e3b8750431bb3e6e1dcb5f0800f9cc11f494462ba9eaab6b223bf,MOTION_PENDING,Tatouage lisible devant le viaduc.
+wasteland-waste-wasteland-city-09-flooded-civic-square,rook,a97f65c17b510ed90297a58ef4324e1b8512cfb0fdcfd0d0770ab5b0707645f9,MOTION_PENDING,La tête se détache de la carcasse en fin de plan.
+wasteland-waste-wasteland-city-10-scavenger-plaza,rook,145b5658ef3893f3e81dd7de90d9d024c1bdbe9bdb19f9b26253a37d2887aa1a,MOTION_PENDING,Veste lisible sur le sol sableux.
+wasteland-waste-wasteland-city-11-ruined-transit-plaza,oracle,4bd41b897e0c8e6a08688107ec397bea6b514cf7b7bb77ac4db68540341ed0dd,REWORK,Bord de quai brun trop uniforme.
+wasteland-waste-wasteland-city-12-cratered-waterfront,null,d9df3a30b997d887f599373364c50cb8071f13cdb214d8335bd490d8becd9879,MOTION_PENDING,Épaulières nettes devant le conteneur.
+wasteland-waste-wasteland-inner-01-abandoned-safehouse,null,a7eff8c782ad80d6e94f7f39d1a1dfaef0b3392dd46d7ba73cec59efe44823e4,REWORK,Bande floue contre le mur de briques.
+wasteland-waste-wasteland-inner-02-collapsed-tunnel,longshot,f95a1a852080e1670e3f2bd416017fd8e52daffc9da1e4a2b42c5852edf5920e,MOTION_PENDING,Tatouage clair devant le mur beige.
+wasteland-waste-wasteland-inner-03-ruined-clinic,longshot,b5eb517159a6368a3629a7d34a83d176be013a2ba8c4d5cd8ecf973f317e2006,MOTION_PENDING,Profil et harnais lisibles devant le muret.
+wasteland-waste-wasteland-inner-04-bunker-command-post,null,11fee1f865a97fc1912fa30951c1b27b4f26d23b281445b156bb1b6d67d4a380,REWORK,Sol flou près de la lumière rouge.
+wasteland-waste-wasteland-inner-05-looted-vault,wraith-7,9a78cbb96a5cd85e304dcee1105af4f10df83e2b0c54d1cd0583fc395a37d12c,REWORK,Large bande floue à gauche au départ.
+wasteland-waste-wasteland-inner-06-abandoned-safehouse,longshot,175b2fe405da537fe1b4fea05cefe0c6ee89420cd09a63f5efcfc47550550b7a,REWORK,Canapé brun anguleux derrière le bras.
+wasteland-waste-wasteland-inner-06-maintenance-depot,rook,ff5014d62d6ffec75e6a8f419d488eb689e4579d0ad46907a225c03bfa864b9a,REWORK,Bureau gris sans relief derrière Rook.
+wasteland-waste-wasteland-inner-07-apartment-shelter,rook,b4d365f353ee81017f5cbec0f436f77f3694ad60b4aea46488156e9ab9497110,MOTION_PENDING,Buste distinct des portes sombres.
+wasteland-waste-wasteland-inner-07-collapsed-tunnel,longshot,d93064dcb8bcac0818b426aa6bb70113d0be8817efc05c2043fc622d0047e863,MOTION_PENDING,Sangles bien visibles sur beige.
+wasteland-waste-wasteland-inner-08-data-relay-room,null,37f64ed193069e4666989f7d1fe185dc01d0244e7908b5610a884d8943fba7f6,REWORK,Tache verte au sol à droite.
+wasteland-waste-wasteland-inner-08-ruined-clinic,oracle,2422af3f37ea963288d3d14964972916582dec0cf0ff0024c770c9db025fbad7,MOTION_PENDING,Col ouvert devant le muret.
+wasteland-waste-wasteland-inner-09-bunker-command-post,longshot,2ad72c7eb72f6e9dc5439b82a6aab8d7deab172b22059f28e390b546d8c5727a,MOTION_PENDING,Profil lisible entre les murs.
+wasteland-waste-wasteland-inner-09-underground-market,longshot,4a6cec0c23b7fe5959544cf879c43009f86d3c91ca94afd66456f249a607e68b,MOTION_PENDING,Harnais dégagé devant les dalles.
+wasteland-waste-wasteland-inner-10-detention-block,rook,4b183d045ad448b6cb42d4367a280507f08e7f39feef359cfc8fd67d96a9c003,MOTION_PENDING,Épaulière verte lisible sur le métal.
+wasteland-waste-wasteland-inner-10-looted-vault,rook,a1695d2c4c5aed29d17c0b4a3bdc46dd0bf9b6689cf1a5bdb0ba3aec777193ca,MOTION_PENDING,Tête visible après le passage de porte.
+wasteland-waste-wasteland-inner-11-emergency-medbay,longshot,da875df46e4c24515e8722d36013df4a95d6bed8ced6bf8311f47a374250881b,MOTION_PENDING,Profil lisible sur le panneau sombre.
+wasteland-waste-wasteland-inner-11-maintenance-depot,null,f44e526d4e11361d154e1bb6d51f8e38cf7f9e876681f82d9436066294c6c835,MOTION_PENDING,Silhouette contrastée avec le dallage.
+wasteland-waste-wasteland-inner-12-apartment-shelter,wraith-7,0717dc7830a5703c010dfd37bf4555c32f19f8e6af85fe93e1202dbae525fa12,MOTION_PENDING,Visière et épaulières distinctes de la porte.
+wasteland-waste-wasteland-inner-13-data-relay-room,oracle,db0fffb345fcbf84dc9547e1c446a66238b45cedc52781903e6c33525e6010a2,REWORK,Bureau brun sans matière derrière Oracle.
+wasteland-waste-wasteland-inner-14-underground-market,oracle,7d4794e51e1642754eef9bdf0c8089bb38a8535a28060daee766787fa9c92810,REWORK,Étal brun sans détail en fin de plan.
+wasteland-waste-wasteland-inner-15-detention-block,oracle,da6d96235760bba50efbb56b8df6ecd261ee0e8cb9e8714dc0e764aa6349a48f,MOTION_PENDING,Veste détachée de la grille.
+wasteland-exterior-wasteland-outdoor-01-dust-road-ambush,rook,ca0cef79ab92e46029113faeb3fc3de3f2505d7e1c544315a5c7b1145cc44231,REWORK,Traînée brune dans le sol à gauche.
+wasteland-waste-wasteland-outdoor-02-ashfield-ruins,null,36055d2f4dc3e4fe1427e228449606ad63408c484bf6de41b1e95fa9b5a86c73,MOTION_PENDING,Cheveux et col visibles sur les gravats.
+wasteland-ruins-wasteland-outdoor-03-wrecked-highway,rook,f1322f630e0d02ab1631d94befd98228a4a898422653d5f496890e03be8d5456,MOTION_PENDING,Veste lisible sur le cratère.
+wasteland-waste-wasteland-outdoor-04-rusted-trainyard,rook,0ab1c0c4aae5fca72f8e3539cd869495e41fafee09330467a147489c7829d64b,MOTION_PENDING,Profil contrasté avec le wagon.
+wasteland-waste-wasteland-outdoor-05-irradiated-basin,wraith-7,cf8ccf0af19c805dfde60edac2472966f0f2ec5dfaec2f4d725e7160b1717775,MOTION_PENDING,Plastron distinct de la nappe verte.
+wasteland-exterior-wasteland-outdoor-06-dust-road-ambush,rook,5fa92bc8e2dfa36abf63382047726df02968963f5501dbb4e4b9df3488c631a1,REWORK,Bande brune floue à gauche au départ.
+wasteland-waste-wasteland-outdoor-07-ashfield-ruins,null,ac10484c8fa3fa6584a2df599f299add5d99484918a4cbf3df952e745293e84a,MOTION_PENDING,La coiffure tranche avec le sol gris.
+wasteland-ruins-wasteland-outdoor-08-wrecked-highway,oracle,500ad4818998c755fa9444d0722684ace40aaaa02932027c120ebcdf41763605,MOTION_PENDING,Épaulières lisibles sur la chaussée.
+wasteland-waste-wasteland-outdoor-09-rusted-trainyard,longshot,776bbe9b00b1e46667e706212013568c97f60b6dcba85a747b0d498d7d0ca8fa,REWORK,Chevelure rousse peu contrastée devant le wagon.
+wasteland-waste-wasteland-outdoor-10-irradiated-basin,wraith-7,63d582079cb21af3bffb9b977fd536485671f87e274725746f5f31439661a073,MOTION_PENDING,Casque dégagé devant la zone verte.
+wasteland-waste-wasteland-outdoor-11-convoy-crossing,oracle,6863651e2f8a8c9a6351f023dcb6e223d97a263736cd1198205ef7bb12827765,REWORK,Barrières très anguleuses au premier plan.
+wasteland-ruins-wasteland-outdoor-12-salt-flat-ambush,rook,b00f4d87fd78b083a326c77dedc2fada31d940f1903fd2c3cdf6d4ee45b22a9a,MOTION_PENDING,Cuir lisible sur le sol pâle.

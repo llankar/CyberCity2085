@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Trente-cinq groupes publies et verifies jusqu'a 1f748ac8a. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v136 122/122 planches examinees a trois instants, 44 reserves, 78 en attente de mouvement. 0/122 validations artistiques finales. 12 tests passes.
+
 - CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v135 Tech Market. Passage du dos au visage. Rotation des cinq corps sous un eclairage commun. 12 tests passes, 2 controles du paquet passes.
 
 - CINE-ORACLE-STUDIO / CINE-MATERIALS IN_PROGRESS. v134 Oracle. Taille cintree et plis obliques suivant les pattes de serrage. 29 tests passes. 32 cartes rejouees dont les 28 entrees Oracle.
