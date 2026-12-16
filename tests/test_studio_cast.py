@@ -297,6 +297,38 @@ def test_longshot_collar_returns_under_harness_and_closes_at_nape():
     assert len(nape(left) & nape(right)) >= 24
 
 
+def test_longshot_elbow_weights_follow_the_bend():
+    meshes, vectors = facial_meshes("longshot")
+    attrs = meshes["LongshotBody"]["primitives"][0]["attributes"]
+    # Sample both sides of the elbow along the rest-pose bisector.
+    for sign in (-1, 1):
+        samples = []
+        for (x, y, z), weights in zip(vectors(attrs["POSITION"], 3),
+                                      vectors(attrs["WEIGHTS_0"], 4), strict=True):
+            if sign*x > .27:
+                distance = .59*(abs(x)-.313)-.69*(y-1.16576)+.41*(z-.013)
+                samples.append((distance, sorted(weights)[-2]))
+        joint = [w for d, w in samples if abs(d) < .01]
+        assert len(joint) > 80 and min(joint) > .25
+        for span in (-.07, .07):
+            shaft = [w for d, w in samples if abs(d-span) < .01]
+            assert len(shaft) > 20 and max(shaft) < .05
+
+
+def test_longshot_gloves_end_inside_both_wrist_guards():
+    meshes, vectors = facial_meshes("longshot")
+
+    def spans(label, side):
+        attrs = meshes[label]["primitives"][0]["attributes"]
+        return [.506*(abs(x)-.412)-.455*(y-1.07676)+.731*(z-.156)
+                for x, y, z in vectors(attrs["POSITION"], 3) if side*x > 0]
+
+    for sign in (-1, 1):
+        guard = spans("Gloves binding", sign) + spans("Gloves binding.001", sign)
+        edge = min(spans("Gloves", sign))
+        assert min(guard)+.005 < edge < max(guard)-.015
+
+
 def test_longshot_deltoid_tapers_into_the_upper_arm():
     meshes, vectors = facial_meshes("longshot")
     attrs = meshes["LongshotBody"]["primitives"][0]["attributes"]

@@ -522,3 +522,7 @@ Rejected a tall trial with loose ends. The lapels now turn under the harness wit
 ### Oracle v28 crown
 
 Added a sweep across the central part. The Holo Square shot at 3.7 seconds showed 56 blue pixels inside the crown, 54 after a first trial and zero after raising the curve. The GPU test samples the same area with the mission camera and checks return to combat. Reviewed frames 7, 68 and 151 in colour and clay and compared to male_16. The hood and front fastening are still simpler than the portrait. The sample does not rule out smaller gaps from other angles.
+
+### Longshot v24 forearm deformation
+
+Weighted the elbow across the bent arm, then rebuilt the proximal forearm and cut the glove opening inside each wrist guard. The first trial exposed two glove fragments. Verified the new cut on frames 70, 77, 85 and 92 of Riot Square and checked the walk from four angles. The mesh checks measure both elbow blends and both glove ends. Playback returned after 101 frames with all five agents present. The elbow crease remains pronounced, and other combat animations need review.

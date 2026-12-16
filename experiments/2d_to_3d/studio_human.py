@@ -95,6 +95,18 @@ def sculpt(x, y, z):
         z += sleeve*anterior*(.064*bell((along-1.27)/.44)
                                -.055*bell((along-.77+.39*across)/.17)
                                +.042*cap)
+        # Build out the proximal forearm along its own axis. Taper
+        # before the wrist band, keeping the wrist and hand unchanged.
+        if u > 2.45:
+            axis = Vector((1.18,-1.04,1.63)).normalized()
+            local = Vector((abs(x)-3.13,y-3.49,z-.13))
+            distance = local.dot(axis)
+            radial = local-axis*distance
+            gain = (.235*bell((distance-.56)/.65)*smooth(-.36,.27,distance)
+                    *smooth(1.48,.96,distance)*smooth(.82,.46,radial.length))
+            x += side*radial.x*gain
+            y += radial.y*gain
+            z += radial.z*gain
         # Smooth the base mesh's lower chest bulge into the rib cage.
         trunk = smooth(1.98,1.42,u)
         front = smooth(.35,.94,z)
@@ -176,7 +188,13 @@ def weights(x, y, z):
     waist = actor in ("Oracle", "Null") and abs(x) < 2.22 and y < 3.38
     if abs(x) > 1.6 and not waist:
         arm = smooth(1.60, 2.48, abs(x))
-        elbow = smooth(2.94, 3.43, abs(x))
+        if actor == "Longshot":
+            # Blend across the bisecting plane of the bent rest pose.
+            # A vertical cut pulls the inside of the forearm up the biceps.
+            bend = .59*(abs(x)-3.13)-.69*(y-3.49)+.41*(z-.13)
+            elbow = arm*smooth(-.52,.52,bend)*smooth(2.45,2.88,abs(x))
+        else:
+            elbow = smooth(2.94, 3.43, abs(x))
         return {"Chest": 1-arm, "Arm"+side: arm-elbow, "Forearm"+side: elbow}
     spine = smooth(.35, 1.9, y)
     chest = smooth(2.3, 4.3, y)
@@ -545,7 +563,15 @@ def glove_pose(obj):
 
 def export_actor(locks):
     boots()
-    glove = shell("Gloves", lambda x,y,z: abs(x)>3.38 and z>1.09 and y<3.6, leather, .004)
+    def inside_glove(x,y,z):
+        if actor == "Longshot":
+            # Cut across the forearm inside the projecting wrist guard.
+            # A depth-only cut can pick up isolated faces near the elbow.
+            along = .506*(abs(x)-4.12)-.455*(y-2.60)+.731*(z-1.56)
+            return abs(x)>3.38 and y<3.6 and along>-.48
+        return abs(x)>3.38 and z>1.09 and y<3.6
+
+    glove = shell("Gloves", inside_glove, leather, .004)
     glove_pose(body)
     glove_pose(glove)
     # Keep swept locks together for skinning and draw submission.
