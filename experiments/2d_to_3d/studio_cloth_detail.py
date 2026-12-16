@@ -201,6 +201,36 @@ def reinforce(obj, grid, tube, apply, material, position, actor, facing, trim):
             tube("Leg seam",path,.014,cord,None)
 
 
+def cover_fold(scene):
+    """Gather the coat above the raised thighs without lifting the back."""
+    pieces = {"Jacket", "Jacket wrap", "Hem", "Lapel", "Welt", "Zip tooth",
+              "Jacket quilting", "Wind flap", "Ribbing hem", "Pocket welt",
+              "Pocket edge", "Side seam", "Yoke", "Armhole binding", "Harness band"}
+    for obj in scene.objects:
+        if obj.type != "MESH" or obj.name.split(".")[0] not in pieces:
+            continue
+        offsets = []
+        for vertex in obj.data.vertices:
+            x, depth, h = vertex.co
+            # "Jacket" is also used for sleeves on the long coats.
+            if h >= 1.10 or depth >= .045 or abs(x) > .27:
+                continue
+            # Use the same continuous displacement for the facing, the
+            # stitches and the shell. Keep some slack near the centre zip.
+            front = min(1., (.045-depth)/.158)
+            front *= front*(3-2*front)
+            lift = front*(.72+.28*math.sin(min(abs(x)/.12,1.)*math.pi/2)**2)
+            t = min(1., (1.10-h)/.30)
+            lift *= t*t*(3-2*t)
+            roll = .024+.012*math.sin(48*(h-.82)+12*abs(x))
+            offsets.append((vertex.index, Vector((0,-roll,.116))*lift))
+        if offsets:
+            obj.shape_key_add(name="Basis")
+            fold = obj.shape_key_add(name="CoverFold")
+            for index, offset in offsets:
+                fold.data[index].co += offset
+
+
 def shade_clothing(scene):
     # A short hemisphere visibility bake in metres. Only outer layers
     # receive the data. A low maximum ray distance avoids lighting changes

@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 import bpy
-from studio_cloth_detail import boot_front, leg_finish, reinforce, shade_clothing, trouser_grain
+from studio_cloth_detail import boot_front, cover_fold, leg_finish, reinforce, shade_clothing, trouser_grain
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -708,6 +708,7 @@ def export_actor(locks):
         bpy.context.view_layer.objects.active = parts[0]
         bpy.ops.object.join()
         bpy.ops.object.select_all(action="DESELECT")
+    cover_fold(bpy.context.scene)
     shade_clothing(bpy.context.scene)
     bpy.context.view_layer.objects.active = rig
     bpy.ops.wm.save_as_mainfile(filepath=str(studio/f"{actor}.blend"))

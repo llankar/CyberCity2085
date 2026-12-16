@@ -78,7 +78,8 @@
         "29 targeted tests passed, 118 deselected in the two selected modules. Rook.blend reopened with Blender 4.5.9, two editable 728 vertex tabs. Data Vault GPU camera and ID passes at 0.54, 2.1, 3.7 seconds. Verified 168 frames per video and 840 montage frames.",
         "7 Godot tests passed with GPU checks, 140 deselected. Shader comparison over 16 idle poses for each copper crown at 1920x1080, 2x MSAA. Dialogue stills inspected for Rook and Longshot.",
         "GPU studio cast -k wraith or robot or fall_contacts. Initial exposure failure 684 pixels. After material correction 13 passed, 103 deselected, 0 skips.",
-        "GPU enabled pytest tests/test_studio_cast.py tests/test_longshot_studio.py 127 passed, zero failed or skipped, including hip weights, knee clearance and material assignment."
+        "GPU enabled pytest tests/test_studio_cast.py tests/test_longshot_studio.py 127 passed, zero failed or skipped, including hip weights, knee clearance and material assignment.",
+        "GPU studio cast and Longshot 131 passed, 0 failed or skipped. Four GLB checks for shell, trim and sleeve isolation. Godot checks fold weight across 33 cover samples per human."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -109,7 +110,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ rook-tab68.png, rook-id68.png, rook-dialogue-v40.mp4, rook-dialogue-v40-clay.mp4, rook-v40-arcade.png, cast-five-v68.mp4, cuts68.png. Git batch 21 confirmed at a3fbeca05.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ hair69c.gd, hair-detail69.png, hair69b-grid.png, longshot-69.png, rook-69.png, crown69.png.",
         "E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend and previews/longshot-closeup/wraith-legs74.png, legs74-Idle.png, legs74-Walk.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-tailoring75.png, oracle-flank75.png, {rook,oracle,null,longshot}-Walk-legs75.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-tailoring75.png, oracle-flank75.png, {rook,oracle,null,longshot}-Walk-legs75.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-fold77.png and {oracle,rook,null,longshot}-CoverStudy-legs77.png, compare legs75."
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -134,7 +136,8 @@
         "Check the cuff and sleeve junction throughout the full motion, small copper hair colour flecks and Arcade likeness. Three ID samples do not certify every pose or global character quality.",
         "A small break in the top of the Longshot silhouette and coarse parallel locks remain visible. Review additional camera scales.",
         "Check pelvis and ankle profile during turns, hips and lower garment tailoring on humans. No new map, package or cinematic approvals.",
-        "Sampled CoverStudy at 7/8 in {oracle,null,rook,longshot}-CoverStudy-legs75.png. Thigh obscures front jacket hem. Correct hem deformation, rear tailoring, torso silhouettes and campaign playback. Artistic validation open."
+        "Sampled CoverStudy at 7/8 in {oracle,null,rook,longshot}-CoverStudy-legs75.png. Thigh obscures front jacket hem. Correct hem deformation, rear tailoring, torso silhouettes and campaign playback. Artistic validation open.",
+        "Check release from cover and impact, standing render, movement in campaign. Some undershirt visible at the sides, angular hip bend remains."
       ]
     },
     {
@@ -195,7 +198,8 @@
         "GPU studio suites with selected mission returns: 137 passed, 16 deselected. Police Records and Ruined Downtown GPU native cast checks passed. Native Null motion initially lacked required stress and Psi Focus. Passed with an isolated handoff containing stress 4 and Psi Focus. No live save changed.",
         "137 passed, 16 deselected with studio GPU selection. Police Records and Ruined Downtown each passed 30 route checks across five actors, both turn directions, 30 and 60 Hz simulation and 32 subdivisions per cell.",
         "GPU studio selection 138 passed and complementary 16 mission returns passed. No failures or skips. Reviewed Police Records, Ruined Downtown and Data Vault.",
-        "GPU enabled pytest tests/test_studio_cast.py tests/test_longshot_studio.py 127 passed, zero failed or skipped, including hip weights, knee clearance and material assignment."
+        "GPU enabled pytest tests/test_studio_cast.py tests/test_longshot_studio.py 127 passed, zero failed or skipped, including hip weights, knee clearance and material assignment.",
+        "GPU studio cast and Longshot 131 passed, 0 failed or skipped. Four GLB checks for shell, trim and sleeve isolation. Godot checks fold weight across 33 cover samples per human."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -213,7 +217,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ route-stop65.txt, route-stop65.mp4 (1920x1080 slow comparison, 49 samples), departure-stand65.jpg, departure-rise65.jpg, route-null65/move.png, route-null65/focus.json.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ turn-before66.txt, turn-after66.txt, turn-ruins66.txt, turn-camera66.txt, turn66.gd and turn66.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ squad67.png, map67-before.png, map67-after.png, map67-ruins-cover.png, prop-rook67-strip.png, rook67-close.png, id67.png.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-tailoring75.png, oracle-flank75.png, {rook,oracle,null,longshot}-Walk-legs75.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-tailoring75.png, oracle-flank75.png, {rook,oracle,null,longshot}-Walk-legs75.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-fold77.png and {oracle,rook,null,longshot}-CoverStudy-legs77.png, compare legs75."
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -227,7 +232,8 @@
         "Check inside-turn foot slip at runtime frame rates and interrupted routes. Turning test covers heading continuity and final support, not all intermediate contacts. New poses still need campaign and packaged review.",
         "Interrupted routes and live frame pacing remain open. Rook fabric is dark in the isolated tactical light. Recheck garment relief in actual map lighting.",
         "Correct sleeve cap penetrating Rook epaulette. Inspect small colour speckles on copper hair at board scale, interrupted movement and packaged play.",
-        "Sampled CoverStudy at 7/8 in {oracle,null,rook,longshot}-CoverStudy-legs75.png. Thigh obscures front jacket hem. Correct hem deformation, rear tailoring, torso silhouettes and campaign playback. Artistic validation open."
+        "Sampled CoverStudy at 7/8 in {oracle,null,rook,longshot}-CoverStudy-legs75.png. Thigh obscures front jacket hem. Correct hem deformation, rear tailoring, torso silhouettes and campaign playback. Artistic validation open.",
+        "Check release from cover and impact, standing render, movement in campaign. Some undershirt visible at the sides, angular hip bend remains."
       ]
     },
     {

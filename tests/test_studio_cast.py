@@ -736,6 +736,39 @@ def test_trouser_wrap_and_field_pocket(agent):
 
 
 @pytest.mark.parametrize("agent", ["rook", "oracle", "null", "longshot"])
+def test_cover_fold_moves_coat_and_trim_without_dragging_sleeves(agent):
+    doc, _ = studio_geometry(agent)
+    shell = "Jacket" if agent == "longshot" else "Jacket wrap"
+    edge = "Armhole binding" if agent == "longshot" else "Hem"
+    folded = []
+    for node in doc["nodes"]:
+        if "mesh" not in node:
+            continue
+        mesh = doc["meshes"][node["mesh"]]
+        names = mesh.get("extras", {}).get("targetNames", [])
+        if "CoverFold" not in names:
+            continue
+        label = node["name"].split(".")[0]
+        folded.append(label)
+        assert label not in ("Trousers", "Gloves", "Undersuit")
+        if agent != "longshot":
+            assert label != "Jacket"
+        surface = mesh["primitives"][0]
+        change = surface["targets"][names.index("CoverFold")]["POSITION"]
+        delta = doc["accessors"][change]
+        assert delta["min"][1] >= 0 and delta["max"][1] <= .117
+        if label in (shell, edge):
+            assert delta["max"][1] > .07
+            assert delta["min"][2] < .001
+            assert delta["max"][2] > .01
+    assert folded.count(shell) == folded.count(edge) == 2
+    if agent != "longshot":
+        assert "Zip tooth" in folded
+    if agent == "null":
+        assert "Jacket quilting" in folded
+
+
+@pytest.mark.parametrize("agent", ["rook", "oracle", "null", "longshot"])
 def test_front_welts_bend_with_hip_and_darts_clear_knee(agent):
     doc, vectors = studio_geometry(agent)
     for label, count in (("Slant welt", 2), ("Flex dart", 2), ("Welt stitching", 8),

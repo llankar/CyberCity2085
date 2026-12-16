@@ -43,6 +43,8 @@ var arrival_transform := Transform3D.IDENTITY
 var previous_visibility := {}
 var previous_finish := {}
 var curl_meshes: Array[MeshInstance3D] = []
+var coat_folds: Dictionary[MeshInstance3D, int] = {}
+var last_fold := 0.
 
 func bind(actor: Node3D, identity: String) -> bool:
 	if not PROFILES.has(identity):
@@ -102,6 +104,9 @@ func bind(actor: Node3D, identity: String) -> bool:
 	studio_model = model
 	source.add_child(model)
 	for part: MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
+		var fold := part.find_blend_shape_by_name("CoverFold") if part.get_blend_shape_count() else -1
+		if fold >= 0:
+			coat_folds[part] = fold
 		if part.get_blend_shape_count() and part.find_blend_shape_by_name("Curl") >= 0:
 			curl_meshes.append(part)
 	if rigify:
@@ -214,6 +219,11 @@ func sync_pose(delta := 0.) -> void:
 		catalogue_root.position = root_rest
 	var entering := player.assigned_animation == "CoverStudy" and stance.previous == "Idle"
 	var weight := stance.cover_weight(player,delta)
+	var fold := 0. if arrival else weight
+	if not is_equal_approx(last_fold,fold):
+		for part in coat_folds:
+			part.set_blend_shape_value(coat_folds[part],fold)
+		last_fold = fold
 	var impact := Legs.impact(player)
 	var blink := smoothstep(.46,.93,impact)
 	if player.assigned_animation == "Death":

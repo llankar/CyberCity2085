@@ -690,3 +690,7 @@ Rebuilt the leg shells with tapered sections, a central break, raised metal ribs
 ### Human tailoring v75
 
 Rebuilt the four editable human actors and GLBs. Slanted openings blend from pelvis to thigh, with waxed canvas welts, hide binding and thread in the costume palette. Shortened the first Rook dart where it crossed the thigh inset and adapted the cut to each panel width. Generated four views at eight walk phases per actor, sampled the front views and inspected Oracle from both sides. In cast-tailoring75.png each adjacent pair shows before and after at the same stride. Rook and Oracle above, Null and Longshot below. At phase 7/8 in each CoverStudy sheet, the rising thigh obscures the front hem from the side. Review jacket deformation at the hip before approval. The outer field pocket remains visible on the right. No new approval of cinematic or map coverage.
+
+### Coat compression v77
+
+An editable CoverFold on each human coat follows the stance blend. It gathers the shell and trim over the thighs and leaves the back down. The first Oracle pass exposed too much lining. Reduced lift and excluded sleeve vertices after detecting shared mesh names. Compared profile, front and reverse angles at 7/8 of CoverStudy. The hem is visible above the thigh on all four profiles, with a strip of shirt visible below. Hip contour still angular. Each pair in cast-fold77.png shows old then new, Rook and Oracle above Null and Longshot. No map approval implied.

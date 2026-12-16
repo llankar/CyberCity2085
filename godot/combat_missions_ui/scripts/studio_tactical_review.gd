@@ -562,6 +562,14 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 			player.seek(player.get_animation(clip).length*i/samples,true)
 			driver.sync_pose()
 			if clip == "CoverStudy":
+				var progress := player.current_animation_position/minf(.42,player.current_animation_length)
+				if driver.coat_folds.is_empty():
+					return false
+				for piece: MeshInstance3D in driver.coat_folds:
+					var fold := piece.get_blend_shape_value(driver.coat_folds[piece])
+					if not is_equal_approx(fold,smoothstep(0.,1.,progress)):
+						push_error("Coat fold drift on "+piece.name)
+						return false
 				for side in ["L","R"]:
 					var ankle := rig.get_bone_global_pose(rig.find_bone("Foot"+side))
 					var goal := Vector3(.202 if side == "L" else -.202,.071,0)
