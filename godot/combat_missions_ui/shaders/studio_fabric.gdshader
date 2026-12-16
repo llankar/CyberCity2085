@@ -216,14 +216,17 @@ void fragment() {
 		vec2 bias = mat2(vec2(.8,.6),vec2(-.6,.8))*UV;
 		float fleck = texture(surface_data,bias*7.1).b-.5;
 		float contact = clamp(COLOR.r,.25,1.);
-		float weave = .31*(yarn.r-.5)+.19*fleck;
+		// Elongated variations in the dyed yarn follow the knit courses.
+		// Use the packed grain independently of the repeating rib height.
+		float slub = texture(surface_data,UV*vec2(.31,1.42)).a-.05;
+		float weave = .27*(yarn.r-.5)+.14*fleck+1.24*slub;
 		ALBEDO = dye.rgb*vec3(.69,.75,.74)*(.92+weave)*contact;
 		AO = contact;
-		ROUGHNESS = clamp(.72+.27*(yarn.g-.5)+.16*fleck,.58,.94);
+		ROUGHNESS = clamp(.72+.27*(yarn.g-.5)+.16*fleck-.94*slub,.58,.94);
 		SPECULAR = .15;
 		RIM = .12;
 		RIM_TINT = .65;
-		NORMAL = studio_bump(VERTEX,NORMAL,yarn.b+.38*fleck,.000065);
+		NORMAL = studio_bump(VERTEX,NORMAL,yarn.b+.38*fleck+1.3*slub,.000065);
 	} else if (webbing) {
 		// Ribbed nylon tape. The fine yarn and the heavier transverse
 		// picks share measured panel coordinates and fade at distance.

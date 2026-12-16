@@ -711,6 +711,11 @@ def test_longshot_jersey_is_finer_than_neck_binding(tmp_path):
     assert contrast(770, 784, 3) > 6
     assert contrast(818, 1000, 3) < 5
     assert contrast(818, 1000, 1) > 1
+    # Across several courses the yarn should break up the repeating ribs
+    # without creating broad bright bands between the harness panels.
+    current = gray.crop((906, 818, 990, 1000))
+    below = gray.crop((906, 824, 990, 1006))
+    assert 2.45 < ImageStat.Stat(ImageChops.difference(current, below)).mean[0] < 3.8
 
 
 def test_longshot_collar_returns_under_harness_and_closes_at_nape():
