@@ -19,6 +19,7 @@ var old_opacity: float
 var session_clock := 0.0
 var original: Transform3D
 var hidden: Array[Node3D] = []
+var dressed: Array[MeshInstance3D] = []
 var tactical_cutaways: Array[Node3D] = []
 var start: Vector3
 var end: Vector3
@@ -175,6 +176,7 @@ func begin(scene: Node) -> bool:
 					else:
 						conceal(entry.group)
 					break
+	dress_furniture(stage)
 	player.play("Walk")
 	player.pause()
 	driver.set_arrival(true)
@@ -184,6 +186,36 @@ func begin(scene: Node) -> bool:
 	pose(0)
 	print("ARRIVAL_STARTED ",scene.handoff.get("map",{}).get("key","")," ",actor.get_meta("studio_identity"))
 	return true
+
+# Only dress untextured, single-piece furniture near the travelling camera.
+# Imported meshes and their shared materials remain untouched.
+func dress_furniture(stage: SubViewport) -> void:
+	for part: MeshInstance3D in stage.find_children("*","MeshInstance3D",true,false):
+		if not part.is_visible_in_tree() or part.material_override or not part.mesh:
+			continue
+		if part.mesh.get_surface_count() != 1 or part.get_surface_override_material(0):
+			continue
+		var source := part.get_active_material(0) as BaseMaterial3D
+		if not source or source.albedo_texture:
+			continue
+		var padded := source.resource_name in ["Lobby upholstery","Corporate lobby blue upholstery"]
+		var support := source.resource_name == "Interior service steel" and (
+			" leg" in str(part.name) or ("sofa" in str(part.name) and part.name.ends_with(" frame")))
+		if not padded and not support and source.resource_name != "Brushed equipment worktop":
+			continue
+		var box := part.get_aabb()
+		if part.to_global(box.get_center()).distance_to(actor.global_position) > 8.:
+			continue
+		var finish := ShaderMaterial.new()
+		finish.shader = preload("res://shaders/studio_furniture.gdshader")
+		finish.set_shader_parameter("centre",box.get_center())
+		finish.set_shader_parameter("extent",box.size*.5)
+		finish.set_shader_parameter("padded",padded)
+		finish.set_shader_parameter("support",support)
+		finish.set_shader_parameter("dye",source.albedo_color)
+		finish.set_shader_parameter("finish_map",preload("res://scripts/studio_materials.gd").texture_for("hide" if padded else "alloy"))
+		part.material_override = finish
+		dressed.append(part)
 
 func entry_route(cell: Vector2i) -> Vector2i:
 	var available: Array[Vector2i] = field.reachable_cells(cell,3)
@@ -408,6 +440,9 @@ func finish(natural_end := false) -> void:
 	if expression:
 		expression.restore()
 	driver.set_arrival(false)
+	for part in dressed:
+		part.material_override = null
+	dressed.clear()
 	for item in hidden:
 		item.show()
 	for item in tactical_cutaways:

@@ -1,0 +1,55 @@
+﻿shader_type spatial;
+#include "res://shaders/studio_bump.gdshaderinc"
+
+// Local metres keep the trim on each face aligned to the adjoining edge.
+uniform sampler2D finish_map : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform vec3 extent;
+uniform vec3 centre;
+uniform vec4 dye : source_color;
+uniform bool padded;
+uniform bool support;
+varying vec3 point;
+varying vec3 face;
+
+void vertex() {
+	point = VERTEX - centre;
+	face = abs(NORMAL);
+}
+
+void fragment() {
+	vec3 gap = max(extent - abs(point),vec3(0.));
+	vec2 uv = face.y > .5 ? point.xz : (face.x > .5 ? point.zy : point.xy);
+	vec2 edge = face.y > .5 ? gap.xz : (face.x > .5 ? gap.zy : gap.xy);
+	float margin = min(edge.x,edge.y);
+	float aa = max(fwidth(margin),.001);
+	vec4 finish = texture(finish_map,uv*(padded ? 2.4 : 1.15));
+	vec3 hue = dye.rgb;
+	float relief = finish.b;
+	if (padded) {
+		// Pressure creases divide a long cushion into matching seat bays.
+		float along = extent.x > extent.z ? point.x : point.z;
+		float span = 2.*max(extent.x,extent.z);
+		float bay = span/max(1.,round(span/1.05));
+		float seam = abs(fract((along+.5*span)/bay+.5)-.5)*bay;
+		float dent = 1.-smoothstep(.004,.043+aa,min(margin,seam));
+		float cord = 1.-smoothstep(.001,.008+aa,abs(margin-.023));
+		float tuft = 1.-smoothstep(.007,.063+aa,abs(fract(along/bay*4.)-.5)*bay*.25);
+		hue *= (.47+.48*finish.r)*(1.-.55*dent+.28*cord-.10*tuft);
+		relief += 2.4*cord-7.*dent-1.6*tuft;
+		ROUGHNESS = .47+.34*finish.g;
+	} else {
+		float rim = 1.-smoothstep(.004,.012+aa,margin);
+		float inset = 1.-smoothstep(.002,.005+aa,abs(margin-(support ? .019 : .035)));
+		float rivet = 1.-smoothstep(.008,.015+aa,length(edge-vec2(.064)));
+		hue *= (.59+.76*finish.r)*(1.-.49*inset);
+		if (support) {
+			hue *= .62+.15*step(.06,gap.y);
+		}
+		hue = mix(hue,vec3(.32,.37,.40),.61*rim+.8*rivet);
+		relief += .9*rim-2.*inset+1.6*rivet;
+		ROUGHNESS = .29+.36*finish.g;
+		METALLIC = .39;
+	}
+	ALBEDO = hue;
+	NORMAL = studio_bump(VERTEX,NORMAL,relief,.0018);
+}

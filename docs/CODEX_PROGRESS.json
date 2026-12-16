@@ -321,7 +321,8 @@
         "tools/capture_studio_arrivals.py",
         "tests/test_studio_captures.py",
         "docs/cinematic_arrival_review.csv",
-        "godot/combat_missions_ui/tests/studio_camera_routes.gd"
+        "godot/combat_missions_ui/tests/studio_camera_routes.gd",
+        "godot/combat_missions_ui/shaders/studio_furniture.gdshader"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -361,7 +362,8 @@
         "12 capture tests passed with GPU after correcting floor gradient test. Staged packaging 2 passed 18 deselected. 122 camera paths checked with zero grid escapes.",
         "12 capture tests passed. 122 notes match map, lead and exact image hashes. Camera rays checked over all routes. 44 rework, 78 motion pending.",
         "GPU stance, floor, cover, rotation selection: 19 passed, 147 deselected. Matrix 20, 10/10 native entries verified, 50 moves, 50 cover returns, 300 route stops.",
-        "38 GPU and geometry tests passed, 132 deselected. Four profile tests cover both legs. Full native matrix started."
+        "38 GPU and geometry tests passed, 132 deselected. Four profile tests cover both legs. Full native matrix started.",
+        "7 native/return and 2 staged tests passed, 103 deselected. Native baseline 122/122, targeted rerun 7/7."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -401,7 +403,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/tech-market133.mp4, sweep133.png and cast-turntable135.mp4",
         "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-10/index.html, 94 baseline strips plus 28 fresh Oracle strips.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/feet138.png, cast-turntable138.mp4 and arrival-matrix-20/results.csv",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/boots139.png, cast-turntable139.mp4 and spin-check139.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/boots139.png, cast-turntable139.mp4 and spin-check139.png",
+        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-21, arrival-matrix-22, arrival-gpu-11"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -437,7 +440,8 @@
         "Grey patch remains in first shot. Individual stance and rear lighting, short corner view and robot still need art review.",
         "44 framing or scenery concerns. All 122 need full motion review, other formations and actual campaign still open.",
         "Refresh full matrix after movement changes. Review lower body fabric and shoe shapes in motion. Wraith stance unchanged. Art open.",
-        "Validate the full tactical matrix and close boot flex under motion. Current dialogue crops predate boots. Controller untested."
+        "Validate the full tactical matrix and close boot flex under motion. Current dialogue crops predate boots. Controller untested.",
+        "Review sharp seats, counter faces and plain desks. No controller validation."
       ]
     },
     {
@@ -480,7 +484,8 @@
         "godot/combat_missions_ui/scripts/studio_foot_contact.gd",
         "godot/combat_missions_ui/scripts/studio_tactical_review.gd",
         "godot/combat_missions_ui/tests/studio_walk_hem.gd",
-        "docs/cinematic_arrival_review.csv"
+        "docs/cinematic_arrival_review.csv",
+        "godot/combat_missions_ui/shaders/studio_furniture.gdshader"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -520,7 +525,8 @@
         "v132 pytest tests/test_studio_captures.py 11 passed. 14 strips inspected at 3 moments each.",
         "matrix-17 rechecked 122/122 PASS with 92 native sets. 11 capture tests passed. 67 strips visually inspected, 29 concerns.",
         "12 capture tests passed with GPU after correcting floor gradient test. Staged packaging 2 passed 18 deselected. 122 camera paths checked with zero grid escapes.",
-        "12 capture tests passed. 122 notes match map, lead and exact image hashes. Camera rays checked over all routes. 44 rework, 78 motion pending."
+        "12 capture tests passed. 122 notes match map, lead and exact image hashes. Camera rays checked over all routes. 44 rework, 78 motion pending.",
+        "7 native/return and 2 staged tests passed, 103 deselected. Native baseline 122/122, targeted rerun 7/7."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -560,7 +566,8 @@
         "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-08/index.html and docs/cinematic_arrival_review.csv",
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-17/results.csv and arrival-gpu-08/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/tech-market133.mp4, sweep133.png and cast-turntable135.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-10/index.html, 94 baseline strips plus 28 fresh Oracle strips."
+        "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-10/index.html, 94 baseline strips plus 28 fresh Oracle strips.",
+        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-21, arrival-matrix-22, arrival-gpu-11"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -597,7 +604,8 @@
         "108 strips remaining, 8 retakes or background concerns. Motion unverified.",
         "55 strips and all full motion reviews open. Rerun after changing Oracle.",
         "Grey patch remains in first shot. Individual stance and rear lighting, short corner view and robot still need art review.",
-        "44 framing or scenery concerns. All 122 need full motion review, other formations and actual campaign still open."
+        "44 framing or scenery concerns. All 122 need full motion review, other formations and actual campaign still open.",
+        "Review sharp seats, counter faces and plain desks. No controller validation."
       ]
     },
     {

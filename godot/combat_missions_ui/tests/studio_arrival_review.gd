@@ -27,6 +27,18 @@ func run() -> void:
 		push_error("No arrival")
 		quit(1)
 		return
+	var furniture: Array = intro.dressed.duplicate()
+	if "--check-furniture" in args and furniture.is_empty():
+		push_error("Missing furniture")
+		quit(1)
+		return
+	for part in furniture:
+		var finish := part.material_override as ShaderMaterial
+		var kind := "hide" if finish.get_shader_parameter("padded") else "alloy"
+		if finish.get_shader_parameter("finish_map") != preload("res://scripts/studio_materials.gd").texture_for(kind):
+			push_error("Missing furniture detail")
+			quit(1)
+			return
 	intro.set_process(false)
 	if key.visible:
 		push_error("Board light leaked into the intro")
@@ -65,6 +77,11 @@ func run() -> void:
 	var actor: Node3D = intro.actor
 	var before: Transform3D = intro.original
 	intro.finish()
+	for part in furniture:
+		if part.material_override != null or part.get_active_material(0) != part.mesh.surface_get_material(0):
+			push_error("Arrival finish leaked onto the board")
+			quit(1)
+			return
 	await process_frame
 	if not key.visible or actor.transform != before or scene.player_units != squad or not scene.can_process():
 		quit(1)

@@ -207,6 +207,16 @@ def test_rook_lip_fold_screens_green_light(tmp_path):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+@pytest.mark.parametrize("filename,lead", [
+    ("city_interior_safehouse.png", "rook"),
+    ("cybercity_inner_07_corporate_lobby.png", "longshot"),
+])
+def test_arrival_furniture_is_local_to_the_shot(tmp_path, filename, lead):
+    closing_frame(tmp_path, filename, lead, "--check-furniture", "--return-frame")
+    assert (tmp_path / "shot-tactical.png").is_file()
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_data_vault_shadow_and_tactical_return(tmp_path):
     from PIL import Image, ImageChops, ImageStat
 

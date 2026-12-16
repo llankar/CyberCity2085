@@ -963,3 +963,7 @@ Added a mirrored support offset per human at idle, under impact and during cover
 ### Four lower-leg silhouettes v139
 
 Replaced the three common straps per boot with calf-specific leather or canvas shafts, rolled rubber rims, side straps, stitched edges and heel counters. The colours extend each jacket palette. Existing sole and foot contacts retained. Checked side views at rest, walking prototype, and current full-cast spin (2560x1080, 192 frames). See boots139.png for before/after, in order Longshot, Rook, Oracle and Null. The toe-to-counter seam is fine and can shimmer at distance. Wraith uses a separate mechanical foot. GPU and geometry selection 38 passed, 132 deselected. Godot controller calibration warning. Native matrix 21 running. No art signoff.
+
+### Arrival furnishings v140
+
+Native baseline across 92 GLBs and 122 missions logged 610 moves, 610 cover returns, 3660 stops, 1220 hits, 488 coat returns and 122 playback returns. The new leather and metal overrides are temporary and restricted to nearby untextured single surfaces. Seven routes reran successfully. Two GPU cases check material identity after return. Three of seven sampled sets had no applicable pieces. Gamepad initialization errors remain separate from image inspection.
