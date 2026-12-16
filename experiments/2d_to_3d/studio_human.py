@@ -249,6 +249,18 @@ def apply(obj, kind, **settings):
 
 body = mesh(actor+"Body", verts, faces, skin)
 apply(body, "SUBSURF", levels=1)
+# The base mesh leaves just under a millimetre between Longshot's
+# lips. Roll the lower margin up to meet the upper lip at rest. Keep
+# the original coordinates for the portrait and speech landmarks.
+lip_seal = {}
+if actor == "Longshot":
+    for v in body.data.vertices:
+        x, z, y = v.co*10
+        y -= 8.1676
+        if abs(x) < .20 and 6.24 < y < 6.322 and -z > 1.47:
+            lift = .00105*smooth(.20,.07,abs(x))*smooth(6.24,6.311,y)*smooth(1.47,1.52,-z)
+            lip_seal[v.index] = lift
+            v.co.z += lift
 uv = body.data.uv_layers.new()
 coverage = body.data.uv_layers.new(name="SkinMask")
 uv = body.data.uv_layers[0]
@@ -257,16 +269,21 @@ blink = body.shape_key_add(name="Blink")
 brow = body.shape_key_add(name="Concern")
 round_lips = body.shape_key_add(name="Round")
 speak = body.shape_key_add(name="Speak")
-if actor == "Null":
+if actor in ("Null", "Longshot"):
     question = body.shape_key_add(name="Question")
     focus = body.shape_key_add(name="Focus")
     spread = body.shape_key_add(name="Spread")
+if actor == "Longshot":
+    press = body.shape_key_add(name="Press")
 coords = []
 for i, v in enumerate(body.data.vertices):
     x, z, y = v.co * 10
     z = -z
     y -= 8.1676
     u = .5 + x * .406
+    if i in lip_seal:
+        y -= lip_seal[i]*10
+        speak.data[i].co.z -= lip_seal[i]
     y += .29
     t = np.interp(y,[5.99,6.28,6.604,6.89,7.284,7.78,8.49],[.0,.14,.29,.403,.573,.789,1])
     if actor == "Rook":
@@ -306,7 +323,7 @@ for i, v in enumerate(body.data.vertices):
     speak.data[i].co.z += .0013 * mouth * smooth(6.60,6.642,y)
     round_lips.data[i].co.x -= .034 * x * mouth
     round_lips.data[i].co.y -= .004 * mouth
-    if actor == "Null":
+    if actor in ("Null", "Longshot"):
         # Lift one outer arch without pulling the lid.
         front = smooth(1.24,1.35,z)
         arch = bell((x-.321)/.275)*bell((y-7.456)/.166)*smooth(7.34,7.42,y)*front
@@ -318,12 +335,19 @@ for i, v in enumerate(body.data.vertices):
         focus.data[i].co.x -= math.copysign(.0023*pinch*smooth(0,.085,abs(x)),x)
         focus.data[i].co.z += .0028*cheek-.0034*pinch
         focus.data[i].co.y -= .0016*cheek
-        # Extend the corners for the final /i/ and gather them for /y/.
+        # Spread the corners for front vowels and gather them for rounded ones.
         corner = bell((abs(x)-.204)/.117)*bell((y-6.60)/.131)*front*smooth(.018,.11,abs(x))
         spread.data[i].co.x += math.copysign(.0036*corner,x)
         spread.data[i].co.z += .0019*corner
         round_lips.data[i].co.x -= math.copysign(.0032*corner,x)
         round_lips.data[i].co.y -= .0021*corner
+        if actor == "Longshot":
+            # Tighten one corner after the last word. Leave the lip seam
+            # intact while drawing the lower cheek back against the jaw.
+            side = smooth(-.06,.16,x)
+            press.data[i].co.x += .0027*corner*side
+            press.data[i].co.z -= .0021*corner*(.4+.6*side)
+            press.data[i].co.y += .0023*front*bell((x-.27)/.16)*bell((y-6.64)/.16)
 # Pack a stable rest-space skin coordinate and soft neck occlusion in
 # vertex colours. Hair and animated mouth keep their own portrait UVs.
 anatomy = body.data.color_attributes.new(name="SkinDetail",type="FLOAT_COLOR",domain="POINT")

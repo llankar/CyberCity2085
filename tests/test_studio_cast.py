@@ -466,9 +466,10 @@ def test_longshot_deltoid_tapers_into_the_upper_arm():
         assert .5 < min(cap[1], biceps[1])-junction[1] < 1.6
 
 
-def test_null_expression_shapes_are_local_and_pull_in_opposite_directions():
-    meshes, vectors = facial_meshes("null")
-    face = meshes["NullBody"]
+@pytest.mark.parametrize("agent", ["null", "longshot"])
+def test_expression_shapes_are_local_and_pull_in_opposite_directions(agent):
+    meshes, vectors = facial_meshes(agent)
+    face = meshes[agent.title() + "Body"]
     surface, = face["primitives"]
     rest = list(vectors(surface["attributes"]["POSITION"], 3))
 
@@ -489,6 +490,27 @@ def test_null_expression_shapes_are_local_and_pull_in_opposite_directions():
     for sign in (-1, 1):
         assert max(sign*d[0] for _, d in spread) > .003
         assert min(sign*d[0] for p, d in movement("Round") if sign*p[0] > .015) < -.004
+    if agent == "longshot":
+        press = movement("Press")
+        assert all(1.40 < y < 1.49 and z > .12 for (_, y, z), _ in press)
+        assert max(d[0] for p, d in press if p[0] > 0) > .002
+        assert max(abs(d[0]) for p, d in press if p[0] < 0) < .0002
+
+
+def test_longshot_centre_lips_touch_then_release():
+    meshes, vectors = facial_meshes("longshot")
+    face = meshes["LongshotBody"]
+    surface, = face["primitives"]
+    index = face["extras"]["targetNames"].index("Speak")
+    rest = vectors(surface["attributes"]["POSITION"], 3)
+    speech = vectors(surface["targets"][index]["POSITION"], 3)
+    # Identify the moving lip by its downward travel, independent of vertex order.
+    seam = [(y, dy) for (x, y, z), (_, dy, _) in zip(rest, speech, strict=True)
+            if abs(x) < .0002 and 1.445 < y < 1.453 and z > .151]
+    for weight, lo, hi in ((0, -.0003, .0001), (1, .007, .011)):
+        upper = min(y + weight * dy for y, dy in seam if dy > -.004)
+        lower = max(y + weight * dy for y, dy in seam if dy < -.004)
+        assert lo < upper - lower < hi
 
 
 def test_null_fringe_moves_only_below_the_hairline():

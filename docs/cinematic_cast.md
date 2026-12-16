@@ -670,3 +670,7 @@ Clamp the input to the cubic rim term before exponentiation. In a frozen Police 
 ### Longshot copper sweep v26
 
 Added crown bridges, relaxed the projected arcs and introduced measured strand occlusion. The first shaded pass looked too dark. Adjusted the copper palette in the editable asset and reviewed the new colour and geometry passes alongside Arcade male_49. For 16 identical tactical poses, applying the corrected rim to the new hair reduced green or blue outliers from 265 to zero on Longshot and one to zero on Rook. Exclude the top two rows of the earlier Longshot sample as they catch the wall during the idle motion. The revised test requires zero outliers. The montage is silent and contains 840 frames. Edge locks remain stylised. SDL logged a controller warning.
+
+### Longshot performance v29
+
+Question, Focus, Spread and Press are editable controls. The listening tilt precedes speech and the final corner tension follows it. The lower lip meets the upper lip at rest while retaining the original open pose. On the centre section the measured 0.846 mm opening became 0.204 mm of overlap and the full opening stayed at 8.567 mm. Compare29 shows v26 above v29. Reviewed samples in colour and clay, Arcade male_49 and four cuts. Silent footage cannot establish audio sync. The first Gaze run caught a conflict in frame 56. The corrected curves passed across 168 poses. SDL logged a controller warning.

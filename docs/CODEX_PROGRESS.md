@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Vingt et un groupes publies et verifies jusqu'a a3fbeca05. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-LONGSHOT-STUDIO IN_PROGRESS. Longshot v29. Ecoute, concentration, articulation et fermeture des levres. 43 tests passes. Montage v71.
+
 - CINE-LONGSHOT-STUDIO IN_PROGRESS. Longshot v26. Coiffure cuivre asymetrique, racines et ombrage. 38 tests passes. Montage v70 et quatre coupes revues.
 
 - CINE-MATERIALS IN_PROGRESS. Cheveux v69. Reflets parasites reduits sur les meches et les tissus. 16 poses pour chaque personnage roux, 7 tests passes.

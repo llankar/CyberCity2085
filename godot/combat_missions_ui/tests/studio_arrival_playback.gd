@@ -114,9 +114,9 @@ func run() -> void:
 				blinked = true
 			if intro.elapsed > 2.88 and intro.elapsed < 2.94:
 				glanced = true
-				if name_tag == "null":
+				if name_tag in ["null","longshot"]:
 					if expression.concentration < 0 or expression.face.get_blend_shape_value(expression.concentration) < .55:
-						push_error("Missing concentration during Null's glance")
+						push_error("Missing concentration during glance for "+name_tag)
 						quit(1)
 						return
 					print("ARRIVAL_FOCUS ",name_tag)
