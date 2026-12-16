@@ -518,3 +518,7 @@ Shaped both deltoids in the diagonal rest pose before fitting the vest. The expo
 ### Longshot v23 collar
 
 Rejected a tall trial with loose ends. The lapels now turn under the harness with a continuous binding and twin inset seams. Tested the throat opening and shared rear seam in the exported GLB. Reviewed 8 walk poses from four angles, the comparison to male_49 and paired colour and clay frames at 7, 68 and 151. No visible detachment on those samples. The torso is still more frontal and broader than the Arcade portrait. Check elbow flexion in the map introduction. Cast v46 runs 35 s at 24 fps.
+
+### Oracle v28 crown
+
+Added a sweep across the central part. The Holo Square shot at 3.7 seconds showed 56 blue pixels inside the crown, 54 after a first trial and zero after raising the curve. The GPU test samples the same area with the mission camera and checks return to combat. Reviewed frames 7, 68 and 151 in colour and clay and compared to male_16. The hood and front fastening are still simpler than the portrait. The sample does not rule out smaller gaps from other angles.

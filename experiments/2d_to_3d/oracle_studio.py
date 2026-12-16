@@ -56,4 +56,14 @@ for i in range(12):
     x = random.uniform(.13,.21)
     lock([(x,7.91,1.3),(x+.18,7.81,1.47),(x+.10,7.62,1.56),
           (x-.06,7.32+random.random()*.15,1.48)],.004,dark)
+# Carry the front sweep back over the crown. The outer locks part on
+# either side of the scalp pole, leaving daylight beneath their arch.
+for i in range(84):
+    u = random.uniform(-1,1)
+    x = .255*u
+    crest = 8.53-.15*u*u+random.uniform(-.118,.046)
+    lock([(x-.05,7.88,1.12-.12*u*u),
+          (x-.145,crest+.092,1.04),
+          (x+.18,crest,.36),
+          (x+.115,7.89-.08*u*u,.015)],random.uniform(.009,.018),dark[:4])
 export_actor(dark)

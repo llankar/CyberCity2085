@@ -20,27 +20,42 @@ def studio_handoff(path: Path, filename: str) -> Path:
     return prepare(path, entry)
 
 
-@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
-def test_freeway_silver_hair_exposure(tmp_path):
-    from PIL import Image, ImageStat
+def closing_frame(tmp_path, filename, actor):
+    from PIL import Image
 
     engine = find_godot_executable()
     if not engine:
         pytest.skip("Godot is required")
-    handoff = studio_handoff(tmp_path / "mission.json", "city_exterior_elevated_freeway.png")
+    handoff = studio_handoff(tmp_path / "mission.json", filename)
     result = subprocess.run(
         [engine, "--quit-after", "200", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
          "--audio-driver", "Dummy", "--resolution", "1920x1080", "--script",
-         "res://tests/studio_arrival_review.gd", "--", str(handoff), str(tmp_path / "freeway-")],
+         "res://tests/studio_arrival_review.gd", "--", str(handoff), str(tmp_path / "shot-")],
         capture_output=True, text=True, timeout=120,
     )
     log = result.stdout + result.stderr
-    assert result.returncode == 0 and "ARRIVAL_LEAD null" in log and "ARRIVAL_RETURN" in log, log
+    assert result.returncode == 0 and f"ARRIVAL_LEAD {actor}" in log and "ARRIVAL_RETURN" in log, log
     assert "SHADER ERROR" not in log and "SCRIPT ERROR" not in log, log
-    # This area stays inside the crown in the closing shot at 1080p.
-    with Image.open(tmp_path / "freeway-3.7.png") as frame:
+    with Image.open(tmp_path / "shot-3.7.png") as frame:
         assert frame.size == (1920, 1080)
-        crown = frame.crop((821, 233, 921, 293)).convert("RGB")
+        return frame.convert("RGB")
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_holo_square_oracle_crown(tmp_path):
+    frame = closing_frame(tmp_path, "city_district_holo_square.png", "oracle")
+    # Blue pavement showed through a split directly under the highest lock.
+    crown = frame.crop((940, 210, 995, 240))
+    red, _, blue = crown.split()
+    assert sum(b > r + 22 for r, b in zip(red.tobytes(), blue.tobytes())) < 4
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_freeway_silver_hair_exposure(tmp_path):
+    from PIL import ImageStat
+
+    frame = closing_frame(tmp_path, "city_exterior_elevated_freeway.png", "null")
+    crown = frame.crop((821, 233, 921, 293))
     red, green, blue = ImageStat.Stat(crown).mean
     assert 95 < green < 175 and blue > red
     assert sum(crown.convert("L").histogram()[240:]) < .03 * crown.width * crown.height
