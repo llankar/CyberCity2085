@@ -59,7 +59,7 @@ void fragment(){
 	float visible = 1.-smoothstep(.0008,.003,footprint);
 	float freckles = mix(grain(floor(st*212.))-.5,skin_noise(st*332.),side);
 	freckles *= 1.-smoothstep(.002,.006,footprint);
-	vec3 base = complexion * (1.+.14*pores*visible+.042*freckles);
+	float detail = .14*pores*visible+.042*freckles;
 	float mottling = skin_noise(st*49.)+.55*skin_noise(st*147.);
 	// Below the neck, use a coarser scale that survives the moving camera.
 	// Rest-space coordinates keep the surface attached during arm swing.
@@ -70,6 +70,20 @@ void fragment(){
 	float grain_fade = 1.-smoothstep(.003,.008,length(fwidth(body_uv)));
 	float body_grain = skin_noise(body_uv*155.)*grain_fade;
 	float flush = skin_noise(body_uv*23.)+.55*body_grain;
+#ifdef TACTICAL
+	if (has_ink) {
+		// Side views collapse the front projection. Sample two oblique
+		// planes in bind space to keep grain round on the moving arms.
+		vec2 arm = vec2(.44335*(UV.x-.5),COLOR.g);
+		vec2 a = arm + vec2(.85,-.54)*rest_z;
+		vec2 b = vec2(arm.y,rest_z) + vec2(.42,.56)*arm.x;
+		float fade = 1.-smoothstep(.004,.012,max(length(fwidth(a)),length(fwidth(b))));
+		body_grain = .48*fade*(skin_noise(a*122.)+skin_noise(b*147.));
+		flush = .72*(skin_noise(a*17.)+skin_noise(b*28.))+.4*body_grain;
+		detail *= 1.-body;
+	}
+#endif
+	vec3 base = complexion * (1.+detail);
 	base *= 1.+body*(vec3(.06,.099,.12)*flush+.065*body_grain);
 	float ear = side*smoothstep(.094,.16,depth)*(1.-smoothstep(.048,.081,abs(COLOR.g-.694)));
 	base *= 1.+side*(.091*mottling+.04*freckles);
@@ -100,6 +114,11 @@ void fragment(){
 		float pigment = grain(floor(st*116.))-.5;
 		float speck = smoothstep(.465,.5,freckles)*(1.-smoothstep(.002,.005,length(fwidth(st))));
 		vec3 tone = vec3(1.24,1.17,1.14)*(1.+.025*pigment-.066*speck);
+#ifdef TACTICAL
+		// The outdoor key already warms exposed skin. Match the arm
+		// to the portrait without changing the face or the ink.
+		tone = mix(tone,vec3(.79,.88,.94),body);
+#endif
 		skin *= mix(tone,vec3(1.),mask);
 		skin = mix(skin,vec3(.092,.113,.176)*shadow,(.77+.076*freckles)*ink);
 	}

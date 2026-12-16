@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Vingt-cinq groupes publies et verifies jusqu'a 5914d3c3e. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-INTRO / CINE-MATERIALS IN_PROGRESS. v94. Peau de Longshot en mission, grain et teinte corriges sur Bridge Access. 22 tests passes. Comparaison image 88 et six temps de marche.
+
 - CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v93. 122 entrees et retours verifies, 49288 rayons aux coins. Police Records en copie isolee et Bridge Access avec soutien. Couleur du bras de Longshot a reprendre.
 
 - CINE-MATERIALS / CINE-ORACLE-STUDIO / CINE-NULL-STUDIO IN_PROGRESS. Oracle v39 et Null v46. Plis des manches selon le coude, raccord du rabat Oracle repris, 32 vues de marche par agent. 22 tests finaux et mission isolee passes. Montage v92.

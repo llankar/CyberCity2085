@@ -98,7 +98,8 @@
         "v89 GPU and headless native selection check-border or holo_square or freeway or check-facade or data_vault 9 passed 40 deselected. Updated Oracle shoulder assertion rerun 1 passed 48 deselected. No failures or skips.",
         "v90. GPU selection rook or human or wardrobe or tactical_studio_rigs or native_studio_cast or data_vault across three studio suites. Final 39 passed, 147 deselected, 0 failed or skipped. Service Tunnel arrival returned. Rook v46 colour and clay each 168 frames at 1080p.",
         "v91. Final GPU selection dialogue_motion or rook or human or wardrobe or tactical_studio_rigs or native_studio_cast or data_vault across three studio suites 42 passed 145 deselected. Staged mission 1 passed 18 deselected. No final failures or skips. Earlier sparse accessor and axial measurement test failures corrected.",
-        "v92. 97 studio tests during iteration. After final Oracle flap, 22 passed 169 deselected on sleeve, dialogue_motion, oracle_back_flap, holo_square, tactical_studio_rigs, native_studio_cast, cover_fold or oracle_shot. Staged mission 1 passed 18 deselected. No final failures or skips."
+        "v92. 97 studio tests during iteration. After final Oracle flap, 22 passed 169 deselected on sleeve, dialogue_motion, oracle_back_flap, holo_square, tactical_studio_rigs, native_studio_cast, cover_fold or oracle_shot. Staged mission 1 passed 18 deselected. No final failures or skips.",
+        "v94: 22 selected tests passed, zero failures or skips, 30 deselected. Bridge Access 101 frames at 1080p, 404 rays, cast 5 plus support in payload, save hash unchanged."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -141,7 +142,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-holo89.mp4 1920x1080 101 frames and oracle-holo89.png. portraits89.png compares set-88 and set-89 for four humans.",
         "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend. E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-dialogue-v46.mp4, rook-dialogue-v46-clay.mp4, final90.png, rook-finish-v46.png, set-91-rook.png, lining90-CoverStudy.png, arcade-five-v90.png, cuts90.png and cast-five-v90.mp4.",
         "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend. E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-dialogue-v48.mp4, rook-dialogue-v48-clay.mp4, rook-finish-v48.png, set-93-rook.png, fold91-CoverStudy.png, arcade-five-v91.png, cuts91.png and cast-five-v91.mp4.",
-        "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend and Null.blend. E:/CyberCity2085-3d-runtime/previews/longshot-closeup/seam96.png, reach96-oracle.png, cycle92-oracle.png, cycle92-null.png, oracle-dialogue-v39.mp4, null-dialogue-v46.mp4 and clay counterparts, cast-five-v92.mp4, cuts92.png and arcade-five-v92.png."
+        "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend and Null.blend. E:/CyberCity2085-3d-runtime/previews/longshot-closeup/seam96.png, reach96-oracle.png, cycle92-oracle.png, cycle92-null.png, oracle-dialogue-v39.mp4, null-dialogue-v46.mp4 and clay counterparts, cast-five-v92.mp4, cuts92.png and arcade-five-v92.png.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/bridge94-comparison.png and bridge94hd.mp4, frame 88 and six stages examined."
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -178,7 +180,8 @@
         "Close crop trims held objects on some final shots. Check all camera paths, alternate teams and package. Review wardrobe, hair and environment details.",
         "Check inner facing edge under extreme rotation. The jacket shoulders still read as rigid compared with Arcade. Other wardrobes and full campaign review remain open.",
         "Check shoulder to lapel overlap in extreme reaches. Review Oracle canvas and Null quilting under arm swing, hair motion and remaining mission coverage.",
-        "Check sleeve joins under stronger reach and impact angles. Review rear oilskin detail, current campaign builds and alternative teams. 0 of 5 final artistic approvals."
+        "Check sleeve joins under stronger reach and impact angles. Review rear oilskin detail, current campaign builds and alternative teams. 0 of 5 final artistic approvals.",
+        "Review Longshot hairline and shoulder volume, darker maps and other formations. No final art approval."
       ]
     },
     {
@@ -351,7 +354,8 @@
         "v87. CYBERCITY_TEST_STUDIO_GPU=1 tests/test_studio_native_cast.py -k apartment_block or arrival_evidence 21 passed 28 deselected, 0 failed or skipped on final arc. All 19 default Wraith leads replayed with --check-cast --check-border --verify-tactical, 19 native returns, 95 move returns.",
         "v88. GPU test_studio_native_cast.py excluding other parametrized returns 29 passed 20 deselected. Staged Godot mission 1 passed 18 deselected. No failures or skips.",
         "v89 GPU and headless native selection check-border or holo_square or freeway or check-facade or data_vault 9 passed 40 deselected. Updated Oracle shoulder assertion rerun 1 passed 48 deselected. No failures or skips.",
-        "v93: 21 arrival evidence tests and 2 staged tests passed, 0 failed or skipped in selection. Revalidated 122/122 handoffs on 92 GLBs against CSV, 49288 corner probes, 610 picks and movements."
+        "v93: 21 arrival evidence tests and 2 staged tests passed, 0 failed or skipped in selection. Revalidated 122/122 handoffs on 92 GLBs against CSV, 49288 corner probes, 610 picks and movements.",
+        "v94: 22 selected tests passed, zero failures or skips, 30 deselected. Bridge Access 101 frames at 1080p, 404 rays, cast 5 plus support in payload, save hash unchanged."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -376,7 +380,8 @@
         "E:/CyberCity2085-3d-runtime/previews/arrival-wraith-87/*.border.log and previews/longshot-closeup/wraith-reveal87.mp4 (1920x1080 101 frames), angle87.png and wraith-reveal87.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/backdrop88.png, prop-raw88-strip.png, prop-grade88-strip.png and set-88-*.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-holo89.mp4 1920x1080 101 frames and oracle-holo89.png. portraits89.png compares set-88 and set-89 for four humans.",
-        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-07 and longshot-closeup/{portable93.png,bridge93.mp4,bridge93hd.mp4}. Save hash unchanged."
+        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-07 and longshot-closeup/{portable93.png,bridge93.mp4,bridge93hd.mp4}. Save hash unchanged.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/bridge94-comparison.png and bridge94hd.mp4, frame 88 and six stages examined."
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -398,7 +403,8 @@
         "Check other formations, glare and props near crop. Review remaining maps visually, recheck campaign package.",
         "Review human composition especially Holo Square, then check more formations and maps. No full packaged campaign or global art approval.",
         "Close crop trims held objects on some final shots. Check all camera paths, alternate teams and package. Review wardrobe, hair and environment details.",
-        "Art 0/122 signed off. Check Longshot arm colour, full campaign and release, more formations, individual props and dialogue."
+        "Art 0/122 signed off. Check Longshot arm colour, full campaign and release, more formations, individual props and dialogue.",
+        "Review Longshot hairline and shoulder volume, darker maps and other formations. No final art approval."
       ]
     },
     {

@@ -42,6 +42,18 @@ def closing_frame(tmp_path, filename, actor, *options):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_longshot_bridge_arm_matches_lit_temple(tmp_path):
+    from PIL import ImageStat
+
+    frame = closing_frame(tmp_path, "cybercity_street_15_bridge_access.png", "longshot")
+    # Compare sunlit skin in the same frame, away from hair and strap shadows.
+    temple = ImageStat.Stat(frame.crop((900, 465, 945, 495))).median
+    arm = ImageStat.Stat(frame.crop((975, 730, 1050, 805))).median
+    assert 135 < temple[0] < 235 and temple[0] > temple[1] > temple[2]
+    assert max(abs(a - b) for a, b in zip(arm, temple)) < 30, (arm, temple)
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_oracle_back_flap_stays_behind_collar():
     engine = find_godot_executable()
     if not engine:
