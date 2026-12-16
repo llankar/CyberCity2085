@@ -534,3 +534,7 @@ Raised the nape, brought the throat edges in and joined the two front shells wit
 ### Oracle v30 harness
 
 Rebuilt the asymmetric sleeve and badge tab from male_16. The seal uses an original pair of chevrons. Wear in the canvas texture now lightens exposed areas and modulates roughness. Reviewed the upper chest at 1.3 seconds, colour and clay frames, Holo Square and 32 walking views. The new test checks both sides and the seal footprint against the exported tab. The arcade coat has more surface wear and a darker collar. Fifteenth push verified at 3bd0e56a8.
+
+### Wraith-7 v9 chassis rails
+
+Shortened the old mantle and fitted inclined housings over the cable looms. The Godot collar test projects the animated head vertices and eight groups of collar parts onto two separating axes. The smallest measured gap was 22.18 mm across all 168 poses. This is a conservative lower bound for these parts in the dialogue only. Reviewed Apartment Block, colour and clay frames and robot_66. The helmet crown still looks flat in elevated views. Cast v51 includes Oracle v30 and Wraith v9.

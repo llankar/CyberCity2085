@@ -1621,6 +1621,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-MATERIALS Verifier les autres animations du coude de Longshot et les plis de la veste Oracle.
 - [ ] CINE-ORACLE-STUDIO Oracle. Poursuivre les attaches du plastron et les traces d usage de la toile ciree selon male_16.
 - [ ] CINE-ORACLE-STUDIO Verifier les autres angles du harnais et les fixations de Wraith-7.
+- [ ] CINE-WRAITH-7-STUDIO Wraith-7. Revoir la calotte et les disques lateraux du casque en plongee.
 - [ ] CINE-INTRO Finir la coiffure d Oracle en plongee.
 - [ ] CINE-INTRO Corriger le sommet roux des cheveux de Null en plongee.
 - [ ] CINE-INTRO Corriger le contraste peau et tempes en lumiere tactique. Verification artistique globale ouverte.

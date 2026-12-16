@@ -639,6 +639,20 @@ def test_sleeve_roots_blend_into_the_correct_arm(agent):
             assert {"Chest", "ArmL"} in sides and {"Chest", "ArmR"} in sides
 
 
+def test_wraith_helmet_clears_chassis_rails_during_dialogue():
+    engine = find_godot_executable()
+    if not engine:
+        pytest.skip("Godot is required")
+    result = subprocess.run(
+        [engine, "--headless", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
+         "--quit-after", "10", "--script", "res://tests/studio_collar.gd"],
+        capture_output=True, text=True, timeout=30,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "ERROR:" not in log, log
+    assert "COLLAR_CLEARANCE_MM" in log, log
+
+
 def test_wraith_shoulder_guards_move_with_their_own_arm():
     raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics/wraith_studio.glb").read_bytes()
     length = struct.unpack_from("<I", raw, 12)[0]
@@ -675,6 +689,9 @@ def test_wraith_mask_articulation_and_emitter_coordinates():
         ("Infraorbital", 2, "Helmet"), ("Cheek tile", 2, "Mandible"),
         ("Chin brace", 2, "Mandible"), ("Jaw grille", 3, "Mandible"),
         ("Mantle facing", 2, "Chassis"), ("Core bezel", 12, "Chassis"),
+        ("Collar rail", 2, "Chassis"), ("Collar runner", 2, "Chassis"),
+        ("Collar ceramic", 2, "Chassis"), ("Collar recess", 6, "Chassis"),
+        ("Collar pivot", 2, "Chassis"), ("Collar cap", 8, "Chassis"),
     ]:
         parts = [i for i,n in enumerate(nodes) if n["name"].split(".")[0] == label]
         assert len(parts) == count
