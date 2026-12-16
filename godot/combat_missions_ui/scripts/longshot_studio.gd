@@ -98,6 +98,8 @@ func pose(t: float) -> void:
 			lerpf(-.04,.22,lift)-.47*lead,-.035+.054*listen-.016*resolve-.28*slope))
 	var glance := lerpf(-0.05, 0.08, smoothstep(0.6,0.8,t)) - .18*lift
 	glance += 0.052 * (smoothstep(3.21,3.32,t) - smoothstep(4.91,5.08,t))
+	# Find Oracle during the blink and hold past the cut.
+	glance += .16*smoothstep(4.84,5.07,t)
 	for eye in ["EyeL", "EyeR"]:
 		var convergence := -.021 if eye == "EyeL" else .021
 		turn(eye, Vector3(-.041-.018*lift+.022*listen-.019*resolve, glance+convergence, 0))

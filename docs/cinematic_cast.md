@@ -2333,3 +2333,27 @@ references. 2/5 looks approved, 0/9 tasks complete. Earlier 122/122
 headless map loads predate current poses, 0/122 intros approved. No
 packaged build, full campaign or map rerun. Next review eye direction
 at cuts and mechanical reactions under the new dialogue timing.
+
+### v303 - Radio eyelines
+
+Longshot picks up Oracle during his blink. Null faces Oracle and turns
+to Wraith during her pause. Wraith holds the incoming direction before
+lifting the hand. Initial Null convergence reached 12 mm. Shifted 65
+milliradians from eyes to head, restoring the 8 mm limit. Measured signed
+angles relative to camera using both eyes or the helmet across all 576
+edited frames. Opposing directions held for five frames on each side
+of four cuts. Reviewed raccord303.png (old left, new right), group303.png.
+All 840 master frames matched the sources. New colour and clay takes:
+longshot302, null303 and wraith302. Retain rook300 and oracle300.
+
+Godot on PATH, CYBERCITY_TEST_STUDIO_GPU=1. Initial focused suite
+24 passed, 1 failed. After correction pytest tests/test_studio_cast.py
+tests/test_studio_native_cast.py tests/test_longshot_studio.py -k
+'opposing_eyelines or test_dialogue_motion or studio_lips_close or
+studio_clothing_covers or (null and reviewed_studio_closeup)' passed 10.
+With CYBERCITY_STUDIO_REEL_DIR set to the preview directory and
+CYBERCITY_STUDIO_PROOF_DIR to proof303, tests/test_studio_dialogue_edit.py
+passed 10. No skips. Shutdown resource warnings persist. No full campaign
+or packaged test. 0/9 tasks, five studies, 2/5 looks approved. 0/122 intros
+approved, previous 122/122 headless map run predates pose changes.
+Owner requests moving on to other agents. Check Arcade roster next.

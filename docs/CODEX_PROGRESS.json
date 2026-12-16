@@ -1273,7 +1273,9 @@
         "godot/combat_missions_ui/tests/studio_arrival_review.gd",
         "tools/cut_studio_dialogue.py",
         "tests/test_studio_dialogue_edit.py",
-        "godot/combat_missions_ui/tests/studio_takes.gd"
+        "godot/combat_missions_ui/tests/studio_takes.gd",
+        "godot/combat_missions_ui/scripts/null_studio.gd",
+        "godot/combat_missions_ui/tests/studio_eyelines.gd"
       ],
       "tests": [
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 13 passed, 0 failed or skipped. Both Wraith films 168 decoded frames each at 1920x1080. Reviewed 0,31,74,89,118,167 and colour/clay at 2.4s.",
@@ -1313,7 +1315,8 @@
         "v244. 5 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md.",
         "v247. 6 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md.",
         "v282. 30 samples checked by test_batch_samples_match_individual_takes, passed. Wraith full MP4 identical.",
-        "v284. 29 focused Godot and mesh tests plus 8 edit tests passed."
+        "v284. 29 focused Godot and mesh tests plus 8 edit tests passed.",
+        "v303. 24 passed and one convergence failure. After fix 10 focused retests and 10 reel tests passed."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend",
@@ -1384,7 +1387,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast247.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/blends247.json",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/proof280 and wraith282/wraith_ssim.txt",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/handpair284.png, wraith284.mp4, wraith284clay.mp4, group284.png, canal284.mp4 and inspect284.json"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/handpair284.png, wraith284.mp4, wraith284clay.mp4, group284.png, canal284.mp4 and inspect284.json",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/raccord303.png, eyelines303.log, final302.log, final303.log, edit303.log, group303.png, cuts303.png, dialogue303-frames.csv, cast303.mp4, canal303.mp4"
       ],
       "remaining": [
         "Refine reactor and optics glow, armour details and review silhouette.",
@@ -1424,7 +1428,8 @@
         "v244. Preserve Null and Rook. Check Longshot sleeve and collar relief, Oracle hair and Wraith forearm.",
         "v247. Preserve Null and Rook. Check Oracle hair and Wraith forearm, then Longshot gaze.",
         "v282. Check rear neck seam and Wraith dark wrist finish. Multi-scene resource warning at exit.",
-        "v284. Review napes and clothing motion. No new artistic approvals."
+        "v284. Review napes and clothing motion. No new artistic approvals.",
+        "v303. Inventory remaining Arcade agents, preserve prior looks. Outstanding final art and intro reviews."
       ]
     },
     {
@@ -1941,7 +1946,9 @@
         "tests/test_studio_dialogue_edit.py",
         "tests/studio_references/null.png",
         "godot/combat_missions_ui/tests/studio_takes.gd",
-        "godot/combat_missions_ui/tests/studio_lips.gd"
+        "godot/combat_missions_ui/tests/studio_lips.gd",
+        "godot/combat_missions_ui/scripts/wraith_studio.gd",
+        "godot/combat_missions_ui/tests/studio_eyelines.gd"
       ],
       "tests": [
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 28 passed, 0 failed or skipped. Colour and clay films, 168 frames at 1920x1080. Frames 0,31,74,89,118,167 and colour/clay comparison at 2.4s.",
@@ -1976,7 +1983,8 @@
         "v247. 6 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md.",
         "v282. 30 samples checked by test_batch_samples_match_individual_takes, passed. Wraith full MP4 identical.",
         "v298. 13 pose and mesh, 7 coverage and 9 dialogue edit tests passed.",
-        "v300. 32 Godot and mesh checks, 9 reel checks and one lip shadow regression passed."
+        "v300. 32 Godot and mesh checks, 9 reel checks and one lip shadow regression passed.",
+        "v303. 24 passed and one convergence failure. After fix 10 focused retests and 10 reel tests passed."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Null.blend",
@@ -2035,7 +2043,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/blends247.json",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/proof280 and wraith282/wraith_ssim.txt",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/speech298.png, rook-seal298.png, speech296.log, speech298.log, lips298.log, final298.log, masks298.log, dialogue298-frames.csv, group298.png, cuts298.png, canal298.mp4, cast298.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/contact300.png, final-lip300.png, before299.log, lips300.log, inspect300.json, group300.png, cuts300.png, canal300.mp4, cast300.mp4, dialogue300-frames.csv, final300.log, edit300.log"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/contact300.png, final-lip300.png, before299.log, lips300.log, inspect300.json, group300.png, cuts300.png, canal300.mp4, cast300.mp4, dialogue300-frames.csv, final300.log, edit300.log",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/raccord303.png, eyelines303.log, final302.log, final303.log, edit303.log, group303.png, cuts303.png, dialogue303-frames.csv, cast303.mp4, canal303.mp4"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -2070,7 +2079,8 @@
         "v247. Preserve Null and Rook. Check Oracle hair and Wraith forearm, then Longshot gaze.",
         "v282. Check rear neck seam and Wraith dark wrist finish. Multi-scene resource warning at exit.",
         "v298. Inspect residual lip corner exposure on the three speaking meshes at rest. No new artistic approval.",
-        "v300. Review gaze direction at dialogue cuts and Wraith response. No new artistic approvals."
+        "v300. Review gaze direction at dialogue cuts and Wraith response. No new artistic approvals.",
+        "v303. Inventory remaining Arcade agents, preserve prior looks. Outstanding final art and intro reviews."
       ]
     },
     {
@@ -2126,7 +2136,9 @@
         "godot/combat_missions_ui/tests/studio_shoulders.gd",
         "godot/combat_missions_ui/tests/studio_takes.gd",
         "godot/combat_missions_ui/tests/studio_nape.gd",
-        "godot/combat_missions_ui/tests/studio_lips.gd"
+        "godot/combat_missions_ui/tests/studio_lips.gd",
+        "godot/combat_missions_ui/scripts/wraith_studio.gd",
+        "godot/combat_missions_ui/tests/studio_eyelines.gd"
       ],
       "tests": [
         "python -m pytest -q tests/test_longshot_closeup.py tests/test_longshot_studio.py - 5 passed",
@@ -2179,7 +2191,8 @@
         "v277. 22 passed plus corrected RoundedOpen inventory rerun passed, 7 reel tests passed. See cinematic_cast.md.",
         "v282. 30 samples checked by test_batch_samples_match_individual_takes, passed. Wraith full MP4 identical.",
         "v290. 24 passed and one silhouette failure, then 2 passed after fixing calibration. 8 edit tests passed.",
-        "v300. 32 Godot and mesh checks, 9 reel checks and one lip shadow regression passed."
+        "v300. 32 Godot and mesh checks, 9 reel checks and one lip shadow regression passed.",
+        "v303. 24 passed and one convergence failure. After fix 10 focused retests and 10 reel tests passed."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-studio.mp4",
@@ -2283,7 +2296,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/group277.png, canal277.mp4, cast277.mp4, inspect275.json",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/proof280 and wraith282/wraith_ssim.txt",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rear285/collar290.png, rear285/before292.log, inspect290.json, proof290, final290.log, trial290/jersey.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/contact300.png, final-lip300.png, before299.log, lips300.log, inspect300.json, group300.png, cuts300.png, canal300.mp4, cast300.mp4, dialogue300-frames.csv, final300.log, edit300.log"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/contact300.png, final-lip300.png, before299.log, lips300.log, inspect300.json, group300.png, cuts300.png, canal300.mp4, cast300.mp4, dialogue300-frames.csv, final300.log, edit300.log",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/raccord303.png, eyelines303.log, final302.log, final303.log, edit303.log, group303.png, cuts303.png, dialogue303-frames.csv, cast303.mp4, canal303.mp4"
       ],
       "remaining": [
         "Break up regular crown locks, vary gaze and develop distinct vowel poses. Recheck against the Arcade reference before artistic acceptance.",
@@ -2333,7 +2347,8 @@
         "v277. Review rear collar, hair silhouette and mechanical shoulder finishes. No additional artistic approvals.",
         "v282. Check rear neck seam and Wraith dark wrist finish. Multi-scene resource warning at exit.",
         "v290. Review hair motion and remaining human and mechanical expressions. No new artistic approval.",
-        "v300. Review gaze direction at dialogue cuts and Wraith response. No new artistic approvals."
+        "v300. Review gaze direction at dialogue cuts and Wraith response. No new artistic approvals.",
+        "v303. Inventory remaining Arcade agents, preserve prior looks. Outstanding final art and intro reviews."
       ]
     },
     {

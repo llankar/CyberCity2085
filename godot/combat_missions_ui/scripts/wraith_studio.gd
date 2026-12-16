@@ -228,8 +228,11 @@ func pose(t: float) -> void:
 	var incline := smoothstep(1.38,1.87,t)-smoothstep(3.15,3.62,t)
 	# Acknowledge the second clause after the fingers clear the receiver.
 	var nod := smoothstep(3.83,4.18,t)-smoothstep(4.18,4.79,t)
-	helmet.rotation = Vector3(-.135 + .14*scan - .047*settle - .032*incline-.068*nod,
-		.36 - .44*scan + .16*settle, .046 - .082*scan - .092*incline)
+	# Hold Null's line of sight until the arm starts to lift. Let
+	# the helmet catch up with the receiver before the fingers land.
+	var acquire := 1.-smoothstep(.72,1.54,t)
+	helmet.rotation = Vector3(-.135 + .14*scan - .047*settle - .032*incline-.068*nod+.091*acquire,
+		.36 - .44*scan + .16*settle+.21*acquire, .046 - .082*scan - .092*incline)
 	var transmission := signal_at(t)
 	# Mechanical travel follows the optical signal, with a damped return.
 	var travel := .7*signal_at(t-.035)+.3*signal_at(t-.088)

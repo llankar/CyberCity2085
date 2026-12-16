@@ -1,4 +1,4 @@
-﻿extends "res://scripts/studio_human.gd"
+extends "res://scripts/studio_human.gd"
 
 func _ready() -> void:
 	setup_human("null_studio.glb", Vector2(.514,.78), .385, Color("#38d5ff"))
@@ -23,10 +23,13 @@ func pose(t: float) -> void:
 	turn("Neck",Vector3(.021,0,.035))
 	var listen := accent(t,2.84,3.35,4.2)
 	var ask := accent(t,3.88,4.79,5.84)
+	# Start on Oracle. The eyes leave him first, then the head and
+	# camera follow the switch to Wraith during the listening pause.
+	var answer := 1.-smoothstep(2.98,3.93,t)
 	turn("Head",Vector3(.19-.22*lift+.046*resolve+.031*listen-.041*ask,
-			.29-.34*lift+.09*resolve-.046*listen,-.12+.1*resolve+.039*ask))
+			.29-.34*lift+.09*resolve-.046*listen+.255*answer,-.12+.1*resolve+.039*ask))
 	var gaze := smoothstep(.41,.56,t)
-	var glance := .137*(smoothstep(2.91,3.02,t)-smoothstep(3.35,3.5,t))
+	var glance := -.08*gaze+.165*smoothstep(2.88,3.08,t)-.085*smoothstep(3.35,3.72,t)
 	var refocus := .048*(smoothstep(4.39,4.49,t)-smoothstep(4.72,5.25,t))
 	for eye in ["EyeL","EyeR"]:
 		var converge := -.021 if eye=="EyeL" else .021
@@ -46,4 +49,5 @@ func pose(t: float) -> void:
 	])
 	caption.text = "Null  ·  Tu l’as entendu aussi ?" if 1.77<t and t<5.13 else ""
 	camera.position = Vector3(.35,1.52,1.39).lerp(Vector3(.14,1.494,1.025),push)
+	camera.position.x -= .30*(1.-smoothstep(2.69,4.35,t))
 	camera.look_at(Vector3(0,lerpf(1.437,1.488,push),.062),Vector3.UP)

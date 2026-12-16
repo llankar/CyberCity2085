@@ -2060,6 +2060,40 @@ def test_wraith_shoulder_keeps_ochre_when_raised(tmp_path):
         assert sum(r > 110 and r > 1.3*g and g > 1.5*b for r, g, b in guard) > 800
 
 
+def test_radio_edit_holds_opposing_eyelines_across_each_cut():
+    from tools.cut_studio_dialogue import TAKES
+
+    engine = find_godot_executable()
+    if not engine:
+        pytest.skip("Godot is required")
+    takes = [(name.lower().split("-")[0], start, stop) for name, start, stop in TAKES]
+    result = subprocess.run(
+        [engine, "--headless", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
+         "--quit-after", "10", "--script", "res://tests/studio_eyelines.gd", "--",
+         *(f"{name}:{start}:{stop}" for name, start, stop in takes)],
+        capture_output=True, text=True, timeout=40,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "SCRIPT ERROR" not in log, log
+    angles = {}
+    for line in log.splitlines():
+        if line.startswith("EYELINE "):
+            _, actor, frame, angle = line.split()
+            angles[actor, int(frame)] = float(angle)
+    outgoing = None
+    for actor, start, stop in takes:
+        track = [angles[actor, i] for i in range(start, stop)]
+        assert all(math.isfinite(a) for a in track)
+        assert max(abs(b-a) for a, b in zip(track, track[1:])) < 5, actor
+        # Hold opposite sides of the lens for five frames on either
+        # side of a cut. A glance straight into camera is ambiguous.
+        if outgoing:
+            incoming = track[:5]
+            assert min(map(abs, outgoing + incoming)) > 6, (actor, outgoing, incoming)
+            assert all(a*b < 0 for a in outgoing for b in incoming), (actor, outgoing, incoming)
+        outgoing = track[-5:]
+
+
 def test_wraith_listening_gesture():
     engine = find_godot_executable()
     if not engine:
