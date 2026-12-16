@@ -37,10 +37,16 @@ func _ready() -> void:
 	glow.light_color = Color("#ff148a")
 	glow.omni_range = .123
 	helmet.add_child(glow)
-	setup_stage(Color.WHITE, -.39)
+	var reflections: Sky
+	if core:
+		var panels := ShaderMaterial.new()
+		panels.shader = preload("res://shaders/studio_reflections.gdshader")
+		reflections = Sky.new()
+		reflections.sky_material = panels
+	setup_stage(Color.WHITE, -.39, reflections)
 	if core:
 		# High, cool reflection on the pale side of the crown and collar.
-		light(Vector3(.38,2.24,.39),Color("#c1ddff"),1.04)
+		light(Vector3(.38,2.24,.39),Color("#c1ddff"),.44)
 		var bounce := OmniLight3D.new()
 		bounce.position = Vector3(0,-.25,.211)
 		bounce.light_color = Color("#ff8416")

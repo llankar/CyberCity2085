@@ -201,6 +201,34 @@ def test_wraith_shot(mode, marker):
     assert "Missing surface data" not in log, log
 
 
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_wraith_reflections_preserve_crown_detail(tmp_path):
+    from PIL import Image
+
+    engine = find_godot_executable()
+    if not engine:
+        pytest.skip("Godot is required")
+    frame = tmp_path / "metal.png"
+    result = subprocess.run(
+        [engine, "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--audio-driver", "Dummy",
+         "--quit-after", "40", "--resolution", "1920x1080", "--fixed-fps", "24",
+         "res://scenes/wraith_studio.tscn", "--", "--capture-1080p", f"--capture={frame.as_posix()}"],
+        capture_output=True, text=True, timeout=90,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "WRAITH_READY 2 true" in log, log
+    assert "SHADER ERROR" not in log and "SCRIPT ERROR" not in log, log
+    with Image.open(frame) as image:
+        assert image.size == (1920, 1080)
+        # At 5.5 seconds the cool strip catches the right shoulder.
+        # Raising the key light instead blew out the brushed crown.
+        shoulder = image.crop((1345, 798, 1515, 932)).convert("L").histogram()
+        crown = image.crop((990, 140, 1116, 347)).convert("L").histogram()
+        assert sum(shoulder[121:240]) > 5000
+        assert sum(crown[120:250]) > 10000
+        assert sum(crown[250:]) < 1800
+
+
 def test_intro_inventory_keeps_shared_and_unresolved_maps():
     from tools.cinematic_map_inventory import inventory
 

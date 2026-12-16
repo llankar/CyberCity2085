@@ -15,14 +15,17 @@ func load_actor(filename: String) -> Node3D:
 	add_child(actor)
 	return actor
 
-func setup_stage(tint := Color.WHITE, backdrop_offset := 0.) -> void:
+func setup_stage(tint := Color.WHITE, backdrop_offset := 0., reflections: Sky = null) -> void:
 	var world := WorldEnvironment.new()
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color("#101a25")
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color("#becbe0")
-	env.ambient_light_energy = 0.42
+	env.ambient_light_energy = .23 if reflections else .42
+	if reflections:
+		env.sky = reflections
+		env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	world.environment = env
 	add_child(world)
 	if "--clay" not in OS.get_cmdline_user_args():
@@ -37,7 +40,8 @@ func setup_stage(tint := Color.WHITE, backdrop_offset := 0.) -> void:
 		var centre := .22 if tint.g > tint.b and tint.g > tint.r else -.2
 		city.position = Vector3(centre + backdrop_offset, 1.46, -1.05)
 		add_child(city)
-	light(Vector3(0.72,2.08,1.15),Color("#ffe0c4"),1.53)
+	# Balance the warm key against the reflected strip on polished panels.
+	light(Vector3(0.72,2.08,1.15),Color("#ffe0c4"),1.03 if reflections else 1.53)
 	light(Vector3(-1,1.7,1.0),Color("#abcff8"),0.52)
 	light(Vector3(-0.48,1.76,-0.22),Color("#8585ff"),2.1)
 	light(Vector3(0.55,1.64,-0.29),Color("#fa658b") if tint == Color.WHITE else tint,2.3)

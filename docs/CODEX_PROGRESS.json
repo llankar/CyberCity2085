@@ -67,7 +67,8 @@
         "experiments/2d_to_3d/studio_necklace.py",
         "godot/combat_missions_ui/tests/studio_listen.gd",
         "godot/combat_missions_ui/tests/studio_hoops.gd",
-        "godot/combat_missions_ui/scripts/studio_stage.gd"
+        "godot/combat_missions_ui/scripts/studio_stage.gd",
+        "godot/combat_missions_ui/shaders/studio_reflections.gdshader"
       ],
       "tests": [
         "Four 1024 square packed RGBA maps verified. Native Godot shots recorded.",
@@ -123,7 +124,8 @@
         "v118: 50 studio and 4 native tests passed on rerun. 163 deselected. Null.blend, GLB and 168 frame 1080p colour and clay clips, 840 frame cast reel.",
         "Blender 4.5.9 export. 153 passed incl GPU, test_studio_cast.py and test_native_studio_cast. Both dialogue and tactical probes require synchronized panels.",
         "42 focused tests passed, 108 deselected, GPU enabled. Reviewed two 168-frame 1080p Rook clips, clinic entry and 840-frame edit.",
-        "154 passed incl GPU, test_studio_cast.py and test_native_studio_cast. Blender rebuild, 24 bind pose samples and 4 angles of Walk and CoverStudy."
+        "154 passed incl GPU, test_studio_cast.py and test_native_studio_cast. Blender rebuild, 24 bind pose samples and 4 angles of Walk and CoverStudy.",
+        "19 focused studio tests passed incl GPU (133 deselected), 2 staged Police Records handoff tests passed (18 deselected). Three 168-frame luminance traces."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -184,7 +186,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-dialogue-v54.mp4, null-hair54.png, set-118-8-edge.png, cast-five-v118.mp4 and arcade-five-v118.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sleeve123.png, clinic123.mp4, rook-dialogue-v53.mp4 and rook-dialogue-v53-clay.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sleeve124.png, clinic124.mp4, rook-dialogue-v54.mp4 and clay, cast-five-v124.mp4, arcade-five-v124.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sleeve125.png, sleeve-dialogue55.png, welt-walk125.png, welt-cover125.png, clinic125.mp4 and rook-dialogue-v55 with clay."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sleeve125.png, sleeve-dialogue55.png, welt-walk125.png, welt-cover125.png, clinic125.mp4 and rook-dialogue-v55 with clay.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/metal126.png, wraith-crown126.csv, wraith-dialogue-v25 and clay, cast-five-v126.mp4, arcade-five-v126.png"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -239,7 +242,8 @@
         "Check glove and coat overlap when walking. Revisit individual stiff tips. Full review remains open.",
         "Inspect upper sleeve grain and finish at the deep crease. No full post-change campaign review.",
         "Dark fold beneath shoulder remains prominent. Check shoulder overlap and fit on other agents. Full campaign and packaging NOT VERIFIED.",
-        "Inspect fine stitching silhouette at glancing angles and the rear yoke. Review Wraith enamel vs robot_66 next."
+        "Inspect fine stitching silhouette at glancing angles and the rear yoke. Review Wraith enamel vs robot_66 next.",
+        "Crown peak at frame 36 remains bright. Inspect Oracle collar and hair, then Null and Longshot in movement. No full post-change campaign review."
       ]
     },
     {
@@ -559,7 +563,8 @@
         "experiments/2d_to_3d/null_studio.py",
         "experiments/2d_to_3d/studio_necklace.py",
         "experiments/2d_to_3d/studio_outerwear.py",
-        "godot/combat_missions_ui/cinematics/null_studio.glb"
+        "godot/combat_missions_ui/cinematics/null_studio.glb",
+        "godot/combat_missions_ui/shaders/studio_reflections.gdshader"
       ],
       "tests": [
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 13 passed, 0 failed or skipped. Both Wraith films 168 decoded frames each at 1920x1080. Reviewed 0,31,74,89,118,167 and colour/clay at 2.4s.",
@@ -584,7 +589,8 @@
         "v87. CYBERCITY_TEST_STUDIO_GPU=1 tests/test_studio_native_cast.py -k apartment_block or arrival_evidence 21 passed 28 deselected, 0 failed or skipped on final arc. All 19 default Wraith leads replayed with --check-cast --check-border --verify-tactical, 19 native returns, 95 move returns.",
         "v100: 202 passed, 0 failed or skipped in three studio modules (185+17). Both new dialogue and clay pairs 168 frames at 1080p. Six necklace samples, four cuts and two tactical strips inspected.",
         "v104 GPU test_studio_cast -k wraith 13 passed 129 deselected. Walk .32 front and .76 quarter. Dual renders 168 frames each.",
-        "v107 GPU test_studio_cast -k wraith 14 passed 130 deselected. Measured receiver envelope through 168 poses. Apartment Block ARRIVAL_RETURN."
+        "v107 GPU test_studio_cast -k wraith 14 passed 130 deselected. Measured receiver envelope through 168 poses. Apartment Block ARRIVAL_RETURN.",
+        "19 focused studio tests passed incl GPU (133 deselected), 2 staged Police Records handoff tests passed (18 deselected). Three 168-frame luminance traces."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend",
@@ -613,7 +619,8 @@
         "E:/CyberCity2085-3d-runtime/previews/arrival-wraith-87/*.border.log and previews/longshot-closeup/wraith-reveal87.mp4 (1920x1080 101 frames), angle87.png and wraith-reveal87.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{cast-five-v100.mp4,arcade-five-v100.png,null-detail48.png,null-collar100.png,wraith-detail20.png,set-100-null.png,set-100-wraith-7.png}",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/body104b-Walk.png, side104-Walk.png, cast-five-v104.mp4 and arcade-five-v104.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/listen107.log, wraith-detail23.png, wraith-dialogue-v23.mp4, wraith-dialogue-v23-clay.mp4, arcade-five-v107.png, cast-five-v107.mp4 and set-107-wraith-7.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/listen107.log, wraith-detail23.png, wraith-dialogue-v23.mp4, wraith-dialogue-v23-clay.mp4, arcade-five-v107.png, cast-five-v107.mp4 and set-107-wraith-7.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/metal126.png, wraith-crown126.csv, wraith-dialogue-v25 and clay, cast-five-v126.mp4, arcade-five-v126.png"
       ],
       "remaining": [
         "Refine reactor and optics glow, armour details and review silhouette.",
@@ -638,7 +645,8 @@
         "Check other formations, glare and props near crop. Review remaining maps visually, recheck campaign package.",
         "Review Oracle front locks, Wraith mask proportions and five-agent material consistency. Current full 122 mission matrix and packaged campaign still open.",
         "Review mask width, human garments at mid distance and full range of motion",
-        "Less reflective than Arcade. Apartment Block hand silhouette reads open. Check intro composition, other maps, coat shadows and remaining coverage."
+        "Less reflective than Arcade. Apartment Block hand silhouette reads open. Check intro composition, other maps, coat shadows and remaining coverage.",
+        "Crown peak at frame 36 remains bright. Inspect Oracle collar and hair, then Null and Longshot in movement. No full post-change campaign review."
       ]
     },
     {
