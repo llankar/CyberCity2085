@@ -344,6 +344,21 @@ func load_environment_model(path: String) -> bool:
 		scene.free()
 		return false
 	_prepare_albedo_sampling(meshes)
+	if path.get_file() == "city_exterior_elevated_freeway.glb":
+		# The original two-surface rails use building trim and a slice of the
+		# rooftop atlas. Leave later dedicated divider materials untouched.
+		for rail: MeshInstance3D in meshes:
+			if rail.name not in ["upper_bridge_west_rail", "lower_bridge_east_rail"]:
+				continue
+			var source := rail.get_active_material(0) as BaseMaterial3D
+			if not source or source.albedo_texture or rail.mesh.get_surface_count() != 2:
+				continue
+			var top := rail.get_active_material(1)
+			if source.resource_name == "Anodized frames" and top and top.resource_name == "Original rooftop artwork":
+				var steel := ShaderMaterial.new()
+				steel.shader = preload("res://shaders/freeway_divider.gdshader")
+				steel.set_shader_parameter("half_size",rail.get_aabb().size*.5)
+				rail.material_override = steel
 
 	_environment_view = SubViewport.new()
 	_environment_view.own_world_3d = true

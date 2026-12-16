@@ -76,6 +76,9 @@ def test_native_studio_cast(tmp_path, filename):
       for name in ("Longshot", "Rook", "Null", "Oracle", "Wraith-7")),
     ("wasteland_city_01_ruined_downtown.png", "--skip", "Null"),
     ("city_exterior_neon_market_alley.png", "--skip-glance", "Rook"),
+    ("city_exterior_neon_market_alley.png", "--skip-glance", "Null"),
+    ("city_exterior_elevated_freeway.png", "--check-divider", None),
+    ("city_exterior_billboard_avenue.png", "--check-divider", None),
 ])
 def test_arrival_returns_to_same_mission(tmp_path, filename, option, solo):
     engine = find_godot_executable()
@@ -102,6 +105,11 @@ def test_arrival_returns_to_same_mission(tmp_path, filename, option, solo):
     assert result.returncode == 0 and expected in log, log
     if solo:
         assert f"ARRIVAL_LEAD {solo.lower()}" in log and "inconsistent" not in log, log
+        if solo == "Null" and option != "--skip":
+            assert "ARRIVAL_FOCUS null" in log, log
+    elif option == "--check-divider":
+        dividers = 2 if "freeway" in filename else 0
+        assert f"FREEWAY_DIVIDERS {dividers}" in log and "ARRIVAL_FOCUS null" in log, log
     elif option == "--check-border":
         lead = {"city_district_apartment_block.png": "wraith-7",
                 "wasteland_inner_11_emergency_medbay.png": "longshot"}.get(filename, "oracle")

@@ -498,3 +498,7 @@ Fine hair at the temples and a curved fringe follow the Arcade side part. Groupi
 ### Null v41
 
 Question lifts one brow, Focus contracts the brow and cheek, and Spread widens the corners of the mouth for the last vowel. The glance interrupts the line during the pause. The first spread test exposed motion across the lip centre. The correction pins the middle and tapers the commissures. Reviewed nine poses, three clay comparisons and matched crops 46, 76 and 111. null-compare-v41.mp4 pairs v39 on the left with v41 on the right. Run Godot headless with --script res://tests/studio_question.gd to sample all 168 poses. The timing follows the written line, without recorded speech. Both films are 1080p and the cast v44 montage runs 35 s. No final art approval.
+
+### Elevated Freeway and Null's glance
+
+Null uses Focus during the approach and restores its starting value on return and skip. The two grey bands were building trim with rooftop atlas caps. Only the original two-material dividers on city_exterior_elevated_freeway receive the jointed metal shader. The test checks two instances and zero on Billboard Avenue. The v42 intro returned after 101 frames and reported all five actors. The expression is subtle at this distance. Crops at 62, 69, 76 and 85 expose an orange patch in the hair at steep angles. No art approval yet.

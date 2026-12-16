@@ -34,6 +34,16 @@ func run() -> void:
 		quit(1)
 		return
 	print("ARRIVAL_LEAD ",name_tag)
+	if "--check-divider" in args:
+		var count := 0
+		for mesh: MeshInstance3D in scene._battlefield._environment_view.find_children("*","MeshInstance3D",true,false):
+			var mat := mesh.material_override as ShaderMaterial
+			if mat and mat.shader == preload("res://shaders/freeway_divider.gdshader"):
+				if mesh.name not in ["upper_bridge_west_rail", "lower_bridge_east_rail"] or mat.get_shader_parameter("half_size") != mesh.get_aabb().size*.5:
+					quit(1)
+					return
+				count += 1
+		print("FREEWAY_DIVIDERS ",count)
 	if "--check-cast" in args:
 		var count := 0
 		for i in scene.player_units.size():
@@ -86,6 +96,12 @@ func run() -> void:
 				blinked = true
 			if intro.elapsed > 2.88 and intro.elapsed < 2.94:
 				glanced = true
+				if name_tag == "null":
+					if expression.concentration < 0 or expression.face.get_blend_shape_value(expression.concentration) < .55:
+						push_error("Missing concentration during Null's glance")
+						quit(1)
+						return
+					print("ARRIVAL_FOCUS ",name_tag)
 				for eye: int in expression.eyes:
 					if expression.rig.get_bone_pose_rotation(eye).angle_to(expression.eyes[eye]) < .12:
 						push_error("Missing eye movement before the turn")
@@ -150,6 +166,10 @@ func run() -> void:
 			return
 		if expression.skin and expression.skin.get_shader_parameter("lid_closure") != expression.initial_lid:
 			push_error("Lid shader state leaked into combat")
+			quit(1)
+			return
+		if expression.concentration >= 0 and not is_equal_approx(expression.face.get_blend_shape_value(expression.concentration),expression.initial_concentration):
+			push_error("Focus leaked into combat")
 			quit(1)
 			return
 	if name_tag != "rook" and is_instance_valid(prop):
