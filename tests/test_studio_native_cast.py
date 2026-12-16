@@ -119,6 +119,11 @@ def test_apartment_block_reveals_wraith_chest_inside_map(tmp_path):
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_holo_square_oracle_crown(tmp_path):
     frame = closing_frame(tmp_path, "city_district_holo_square.png", "oracle")
+    # The final push brings the gold shoulder into the lower left of the
+    # portrait. A wide shot put it above and to the right of this patch.
+    shoulder = frame.crop((675, 620, 775, 810))
+    assert sum(r > 185 and 120 < g < r and b < 85
+               for r, g, b in shoulder.getdata()) > 2500
     # Blue pavement showed through a split directly under the highest lock.
     crown = frame.crop((940, 210, 995, 240))
     red, _, blue = crown.split()

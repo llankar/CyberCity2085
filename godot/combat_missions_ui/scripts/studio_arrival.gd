@@ -250,6 +250,12 @@ func frame_shot(time: float) -> void:
 		var arc := forward*cos(angle)+lateral*sin(angle)
 		camera.position = camera.position.lerp(focus+size*(arc*1.94+Vector3.UP*.86),reveal)
 		camera.fov = lerpf(camera.fov,25.0,reveal)
+	elif not robotic and facing == forward:
+		# Keep the approach wide. Reframe towards the eyes as the step
+		# settles without moving the lens through nearby scenery.
+		var portrait := smoothstep(1.35,3.8,time)
+		focus.y += .12*portrait
+		camera.fov = lerpf(camera.fov,26.0,portrait)
 	# In a corner there may be just one reachable cell, with the ground
 	# ending half a cell behind both shoulders. Follow the short crossing.
 	var depth: float = .5*(field.GRID_COLS if absf(forward.x) > .5 else field.GRID_ROWS)

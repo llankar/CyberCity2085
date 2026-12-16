@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Vingt-quatre groupes publies et verifies jusqu'a 5e0a1df27. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-INTRO / CINE-MATERIALS IN_PROGRESS. Intros v89. Portrait plus serre a la fin des entrees humaines de face. 4 comparaisons, video Oracle 1080p, 9 tests passes et controle epaulette rejoue.
+
 - CINE-INTRO / CINE-MATERIALS IN_PROGRESS. Intros v88. Decor adouci avant rendu des agents. Sol mesure de 99.4 a 74.4 sur Apartment Block, coeur stable. 29 tests et une mission isolee passes.
 
 - CINE-INTRO / CINE-WRAITH-7-STUDIO IN_PROGRESS. Wraith v87. Camera de trois quarts, controle des quatre coins sur 19 missions, 21 tests passes. Apartment Block revu, sol encore lumineux.

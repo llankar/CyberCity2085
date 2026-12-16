@@ -1666,6 +1666,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-MATERIALS / CINE-ORACLE-STUDIO / CINE-LONGSHOT-STUDIO Reprendre la doublure a la nuque et poursuivre les controles artistiques des intros.
 - [ ] CINE-MATERIALS / CINE-ORACLE-STUDIO Revoir la silhouette de Wraith-7 et les matieres en mouvement.
 - [ ] CINE-MATERIALS / CINE-WRAITH-7-STUDIO Revoir usure du metal et contraste en mission, puis drape des vestes en mouvement.
+- [ ] CINE-INTRO / CINE-MATERIALS Verifier le recadrage des accessoires, les autres cartes et les compositions alternatives.
 - [ ] CINE-INTRO / CINE-MATERIALS Revoir la composition des plans humains et les decors proches, notamment Holo Square.
 - [ ] CINE-INTRO / CINE-WRAITH-7-STUDIO Revoir sol et cadrage des accessoires, puis etendre la revue visuelle au reste des cartes et formations.
 - [ ] CINE-INTRO / CINE-TACTICAL Verifier la campagne installee et les autres formations, revoir les plans en contexte.
