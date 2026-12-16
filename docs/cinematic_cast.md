@@ -1071,3 +1071,7 @@ Traced the white background block to the north bench. Isolated the vertical conc
 ### Neon Market Alley top surface v166
 
 Built 28 raised folded strips on seven source cells, preserving the top projection and the L-shaped notch. The normal check caught unwanted smoothing across the bevel. Flat groups fixed it. Three selected tests passed. Reviewed 20 samples of neon166b.mp4 (1080p24, 111 silent frames) including board return. The street needs more detail. Gallery 23 covers 122 mixed-version strips. Controller calibration warning persists.
+
+### Parking Garage dividers v167
+
+Adapted the freeway finish for the long Z rails and curved guards while keeping original top artwork. Added contact shadows on the street. Six selected tests passed including freeway, amber marker placement and board restoration. Reviewed 20 samples of garage167.mp4 (1080p24, 111 silent frames) including board return. The street remains soft. Gallery 24 covers 122 mixed-version strips. Controller calibration warning persists.

@@ -23,7 +23,7 @@ var planting := preload("res://scripts/studio_planting.gd").new()
 var apron: MeshInstance3D
 var street: MeshInstance3D
 var dressed: Array[MeshInstance3D] = []
-var residential: Dictionary = {}
+var dressed_surfaces: Dictionary = {}
 var foundations: Array[MeshInstance3D] = []
 var market_deck: MeshInstance3D
 var tactical_cutaways: Array[Node3D] = []
@@ -213,6 +213,25 @@ func dress_scenery(stage: SubViewport) -> void:
 			continue
 		if map_key in ["city-district-city-district-civic-center","city-district-city-district-holo-square"]:
 			planting.plant(part,actor.global_position)
+		if map_key == "city-exterior-city-exterior-parking-garage" and part.name in [
+				&"west_rail",&"east_rail",&"north_rail",&"west_guard",&"east_guard",&"ramp_guard"]:
+			var curved := part.name.ends_with("_guard")
+			var side_finish := "Industrial weathered concrete" if curved else "Anodized frames"
+			for i in part.mesh.get_surface_count():
+				if part.get_surface_override_material(i) or part.get_active_material(i).resource_name != side_finish:
+					continue
+				var rail := ShaderMaterial.new()
+				var half_size := part.get_aabb().size*.5
+				var along_z := half_size.z > half_size.x
+				rail.shader = preload("res://shaders/freeway_divider.gdshader")
+				rail.set_shader_parameter("along_z",along_z)
+				rail.set_shader_parameter("curved",curved)
+				rail.set_shader_parameter("skirt",.028)
+				rail.set_shader_parameter("half_size",Vector3(half_size.z,half_size.y,half_size.x) if along_z else half_size)
+				part.set_surface_override_material(i,rail)
+				dressed_surfaces[part] = i
+				shade_foundation(part,i,-.025)
+				break
 		var market_seat := map_key == "city-alley-city-exterior-neon-market-alley" and part.name == &"PBR_Facade_north_bench"
 		if market_seat or (map_key == "city-district-city-district-apartment-block" and part.name.begins_with("Batch_Occludable_")):
 			if not (part.global_transform*part.get_aabb()).grow(8.).has_point(actor.global_position):
@@ -232,7 +251,7 @@ func dress_scenery(stage: SubViewport) -> void:
 				bays.set_shader_parameter("finish",wall.roughness_texture)
 				bays.set_shader_parameter("aggregate",preload("res://scripts/studio_materials.gd").texture_for("hide"))
 				part.set_surface_override_material(i,bays)
-				residential[part] = i
+				dressed_surfaces[part] = i
 				shade_foundation(part,i,-.03 if market_seat else -.025)
 				if market_seat:
 					market_deck = preload("res://scripts/studio_market_bench.gd").build(part)
@@ -551,9 +570,9 @@ func finish(natural_end := false) -> void:
 	for part in dressed:
 		part.material_override = null
 	dressed.clear()
-	for wall in residential:
-		wall.set_surface_override_material(residential[wall],null)
-	residential.clear()
+	for wall in dressed_surfaces:
+		wall.set_surface_override_material(dressed_surfaces[wall],null)
+	dressed_surfaces.clear()
 	if market_deck:
 		market_deck.free()
 		market_deck = null

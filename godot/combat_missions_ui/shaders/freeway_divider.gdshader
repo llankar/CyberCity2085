@@ -1,9 +1,20 @@
 shader_type spatial;
 // Local coordinates keep the joints aligned across the top and both sides.
 uniform vec3 half_size;
+uniform bool along_z;
+uniform bool curved;
+uniform float skirt;
 varying vec3 local;
 void vertex() {
-	local = VERTEX;
+	local = along_z ? VERTEX.zyx : VERTEX;
+	// Bent garage guards have their pivot at street height. Their tops
+	// retain the imported material on a separate surface.
+	if (curved) {
+		local = vec3(VERTEX.x+VERTEX.z,VERTEX.y-half_size.y,half_size.z);
+	}
+	if (local.y < -half_size.y+.001) {
+		VERTEX.y -= skirt;
+	}
 }
 void fragment() {
 	vec2 yz = abs(local.yz / half_size.yz);

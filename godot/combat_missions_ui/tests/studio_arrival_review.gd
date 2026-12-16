@@ -38,12 +38,32 @@ func run() -> void:
 	var foundations: Array = intro.foundations.duplicate()
 	var street: MeshInstance3D = intro.street
 	var deck: MeshInstance3D = intro.market_deck
+	if "--check-garage" in args:
+		var west := false
+		for part: MeshInstance3D in intro.dressed_surfaces:
+			var side: int = intro.dressed_surfaces[part]
+			var mat := part.get_surface_override_material(side) as ShaderMaterial
+			var half_size := part.get_aabb().size*.5
+			var along_z := half_size.z > half_size.x
+			var size := Vector3(half_size.z,half_size.y,half_size.x) if along_z else half_size
+			if not mat or mat.get_shader_parameter("half_size") != size or (
+					mat.get_shader_parameter("along_z") != along_z
+					or mat.get_shader_parameter("curved") != part.name.ends_with("_guard")
+					or part.get_surface_override_material(1-side)):
+				push_error("Unexpected parking divider mapping")
+				quit(1)
+				return
+			west = west or part.name == &"west_rail"
+			surfaces[part] = [side]
+		if not west or foundations.is_empty():
+			quit(1)
+			return
 	if "--check-market-seat" in args:
-		if intro.residential.size() != 1 or foundations.size() != 1:
+		if intro.dressed_surfaces.size() != 1 or foundations.size() != 1:
 			push_error("Missing market bench or its contact shadow")
 			quit(1)
 			return
-		var seat: MeshInstance3D = intro.residential.keys()[0]
+		var seat: MeshInstance3D = intro.dressed_surfaces.keys()[0]
 		if not deck or deck.get_parent() != seat:
 			push_error("Missing seat strips")
 			quit(1)
@@ -64,7 +84,7 @@ func run() -> void:
 			push_error("Unexpected raised seat geometry: %d" % caps)
 			quit(1)
 			return
-		var side: int = intro.residential[seat]
+		var side: int = intro.dressed_surfaces[seat]
 		var panel := seat.get_surface_override_material(side) as ShaderMaterial
 		if seat.name != &"PBR_Facade_north_bench" or not panel or not panel.get_shader_parameter("market_seat"):
 			quit(1)
@@ -81,13 +101,13 @@ func run() -> void:
 			push_error("Missing residential street artwork")
 			quit(1)
 			return
-		if foundations.is_empty() or foundations.size() != intro.residential.size():
+		if foundations.is_empty() or foundations.size() != intro.dressed_surfaces.size():
 			push_error("Missing building contacts")
 			quit(1)
 			return
 		var extension := false
-		for part: MeshInstance3D in intro.residential:
-			var index: int = intro.residential[part]
+		for part: MeshInstance3D in intro.dressed_surfaces:
+			var index: int = intro.dressed_surfaces[part]
 			var bays := part.get_surface_override_material(index) as ShaderMaterial
 			var source := part.mesh.surface_get_material(index) as BaseMaterial3D
 			if not bays or not source or not source.albedo_texture or not source.normal_texture or not source.roughness_texture or (

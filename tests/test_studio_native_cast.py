@@ -305,6 +305,18 @@ def test_civic_center_bench_has_pressed_channels(tmp_path):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_garage_rail_along_null_approach(tmp_path):
+    from PIL import Image
+
+    closing_frame(tmp_path, "city_exterior_parking_garage.png", "null", "--check-garage")
+    with Image.open(tmp_path / "shot-0.54.png") as shot:
+        # Two amber markers flank the joint on the long west rail.
+        for box in [(268, 482, 346, 562), (467, 399, 553, 488)]:
+            marker = shot.crop(box).convert("RGB")
+            assert sum(r > 80 and r > 1.8*g and b < 38 for r, g, b in marker.getdata()) > 900
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_neon_market_bench_return(tmp_path):
     frame = closing_frame(tmp_path, "city_exterior_neon_market_alley.png", "longshot", "--check-market-seat")
     # The left two bays were a single bright white area behind the shoulder.
