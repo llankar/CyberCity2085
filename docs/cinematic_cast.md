@@ -466,3 +466,7 @@ The inside of the collar is now padded along the actual surface normals. The bin
 ### Null v29
 
 The left side now has a graphite collar guard in three sections and a four-chevron crest fixed to the shoulder shell. Moved the left buckle below the guard and stopped the zipper before its teeth emerge through the leather. Compare null-coat-v29.png at frame 8, earlier export above the new one. Reviewed null29Walk.png, the shaded and clay dialogue sheet and the Arcade comparison. The chain still bends sharply as it crosses the clavicle. No final art approval.
+
+### Rook v37
+
+The lapels follow the same cut as the zipper, with lower vertices following the torso. Shoulder gussets and a rear yoke close gaps seen in the first close-up and rear Walk pass. Moved the lining beneath the leather and separated fabric end caps from metal studs to restore batching. See rook-coat-v37.png at frame 140, rook-back-v37.png, rook37Walk.png and rook-v37-arcade.png. The necklace still appears discontinuous at the left shoulder. Reviewed three poses per character in cast-five-v37.mp4, containing Rook v37, Oracle v26, Null v29, Longshot v21 and Wraith v2. Further character and map review remains open.

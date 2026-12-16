@@ -13,7 +13,7 @@ from studio_human import (apply, body, cloth, export_actor, grid, material, posi
                           shell, smooth, sphere, steel, tube)
 
 from studio_groom import shade_locks, undercut
-from studio_tailoring import fabric_uv, jacket
+from studio_tailoring import fabric_uv, jacket, torso
 
 green = material("Bottle green", (.009,.078,.042))
 lapel = material("Dark nylon", (.012,.048,.045))
@@ -25,28 +25,72 @@ copper = [material("Copper", (.42*f,.081*f,.006*f)) for f in (.29,.54,.88,1.23,1
 shell("Undersuit",lambda x,y,z: y < 4.17+.41*smooth(.0,1.0,abs(x)) or z<.1 and y<5.4,cloth,.004)
 shell("Trousers",lambda x,y,z: y<.7,cloth,.009)
 for side in [-1,1]:
-    jacket(side, green, lapel, ink, amber)
+    jacket_cut, saddle = jacket(side, green, lapel, ink, amber)
     def folded(t, h, lift=0):
         a = .65 + (math.pi-.65)*t
         # Bias-cut stand with compression folds below the turned leather edge.
         crease = h-.65+.15*math.sin(5*t)+.06*side
         roll = .14*math.sin(math.pi*h)-.072*math.exp(-(crease/.09)**2)
-        roll += .026*math.cos(32*t+6*h)*math.sin(math.pi*t)
-        width = 1.14+.45*h+roll+lift
-        height = 4.72+1.55*h+.33*t-.48*h*math.exp(-t*9)
-        return (side*width*math.sin(a),height+.055*h*math.sin(11*t),
-                .24+(1.22+.31*h+roll+lift)*math.cos(a)+.53*math.exp(-t*8))
+        roll += .022*math.cos(19*t+6*h)*math.sin(math.pi*t)
+        throat = math.exp(-((t-.36)/.27)**2)
+        turn = smooth(.46,1,h)
+        compression = math.sin(math.pi*h)*(.058*math.sin(13*h+7*t+side)
+                       +.043*math.sin(16*t-9*h))
+        width = 1.04+.48*h+roll+lift-.45*throat+compression
+        width += .14*turn*math.exp(-8*t)
+        height = 4.51+1.76*h+.33*t-.42*h*math.exp(-t*9)
+        height += .11*side*h*math.exp(-5*t)-.09*throat*turn
+        target = (side*width*math.sin(a),height+.055*h*math.sin(11*t),
+                  .24+(1.22+.31*h+roll+lift)*math.cos(a)+.53*math.exp(-t*8))
+        # Pin the bottom of the lapel to the same pattern as the zip.
+        blend = smooth(0,.71,h) * smooth(.35,0,t) + smooth(0,.35,t)
+        if blend >= 1:
+            return target
+        foot = jacket_cut(.628+.344*h,.006+.74*t,.097+lift)
+        return tuple(p+(q-p)*blend for p,q in zip(foot,target))
     span = np.linspace(0,1,72)
     rows = [[folded(t,h) for t in span] for h in np.linspace(0,1,36)]
-    collar = grid("Storm collar",rows,lapel,"Chest")
+    collar = grid("Storm collar",rows,lapel,torso)
     fabric_uv(collar,rows)
     apply(collar,"SOLIDIFY",thickness=.008,offset=0)
+    # A bias panel joins the shoulder seam to the stand, including the
+    # hollow that opens over the clavicle when the arm swings back.
+    bridge = []
+    for t in np.linspace(0,1,39):
+        inner = Vector(folded(.08+.51*t,.43+.12*math.sin(math.pi*t),.046))
+        outer = Vector(saddle(.105,.95-.68*t,.028))
+        bridge.append([tuple(inner.lerp(outer,float(u))+
+                      Vector((0,.042*math.sin(math.pi*u),0))) for u in np.linspace(0,1,16)])
+    gusset = grid("Storm gusset",bridge,lapel,"Chest")
+    fabric_uv(gusset,bridge)
+    apply(gusset,"SOLIDIFY",thickness=.006,offset=0)
+    # Carry the rear seam under the shoulder returns up to the collar.
+    back = []
+    for v in np.linspace(0,1,24):
+        row = []
+        for u in np.linspace(0,1,39):
+            x = (1.68-.45*v)*u
+            y = 4.29+.23*u*u+v*(1.46-.18*u*u)
+            z = -.978+.20*u*u+.27*v**4-.057*math.sin(math.pi*v)*math.cos(5*u)
+            row.append((side*x,y,z))
+        back.append(row)
+    yoke = grid("Storm back",back,green,torso)
+    fabric_uv(yoke,back)
+    if side > 0:
+        yoke.data.flip_normals()
+    apply(yoke,"SOLIDIFY",thickness=.007,offset=0)
+    tube("Storm welt",back[0],.033,ink,torso)
+    tube("Storm stitch",back[1],.011,steel,torso)
     cuff = [[folded(t,h,.071) for t in span] for h in np.linspace(.76,1,12)]
     trim = grid("Storm collar binding",cuff,green,"Chest")
     fabric_uv(trim,cuff)
     apply(trim,"SOLIDIFY",thickness=.006,offset=0)
-    tube("Piping",[folded(t,1,.034) for t in span],.073,ink)
-    tube("Facing",[folded(0,h,.02) for h in np.linspace(0,1,36)],.071,green)
+    tube("Piping",[folded(t,1,.034) for t in span],.061,ink)
+    tube("Facing",[folded(0,h,.02) for h in np.linspace(0,1,36)],.064,green,torso)
+    sphere("Facing cap",folded(0,1,.028),(.065,.065,.065),ink,"Chest")
+    # Turn the leather over the zipper side and finish its cut end.
+    for h in np.linspace(.80,.98,3):
+        tube("Lapel stitch",[folded(t,h,.093) for t in np.linspace(.018,.087,12)],.009,ink)
     tube("Collar seam",[folded(t,.76,.101) for t in span],.018,ink)
     for i in range(34):
         tube("Collar stitch",[folded((i+u)/34,.826,.106) for u in (.1,.42,.76)],
@@ -57,15 +101,14 @@ for side in [-1,1]:
     # edge follows the clavicle instead of exposing the sleeve lining.
     def facing(t, u):
         a = -.48+3.46*t
-        x = .72+.56*u+.11*math.cos(a)-.11*math.sin(a)
-        y = 4.77+(1.08+.07*u)*math.sin(a)-.09*math.sin(math.pi*u)
-        z = .29+(1.25+.12*u)*math.cos(a)+.03*math.sin(13*u+8*t)
+        x = 1.22+.24*u+.08*math.cos(a)-.08*math.sin(a)
+        y = 4.64+(.72+.38*u)*math.sin(a)-.09*math.sin(math.pi*u)
+        z = .29+(.91+.08*u)*math.cos(a)+.03*math.sin(13*u+8*t)
         return (side*x,y,z)
     lining = [[facing(t,u) for u in np.linspace(0,1,20)] for t in np.linspace(0,1,48)]
     facing_mesh = grid("Jacket lining",lining,ink,"Chest")
     fabric_uv(facing_mesh,lining)
     apply(facing_mesh,"SOLIDIFY",thickness=.006,offset=0)
-    tube("Lining welt",[row[0] for row in lining],.037,lapel)
 
 # Trace the pendant and angular neck implant directly on the sculpt.
 tree = BVHTree.FromPolygons([v.co for v in body.data.vertices],

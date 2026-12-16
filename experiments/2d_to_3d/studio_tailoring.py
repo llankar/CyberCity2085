@@ -138,6 +138,9 @@ def jacket(side, green, lapel, ink, amber):
         s, c = math.sin(a), math.cos(a)
         x = side*(width+r)*s**.92
         z = (depth-back)*.5+((depth+back)*.5+r)*math.copysign(abs(c)**.81,c)
+        # Tuck the upper tape beneath the shoulder piece so its piping
+        # cannot appear through the leather as a sharp triangular edge.
+        z -= .34*smooth(.762,.89,t)*smooth(.26,0,u)
         return x,y,z
 
     def panel(name, u0, u1, t0, t1, lift, mat, thick, rows=32, cols=15):
@@ -153,15 +156,16 @@ def jacket(side, green, lapel, ink, amber):
         return surface
 
     main = panel("Jacket wrap",0,1,0,1,0,green,.009,92,86)
-    panel("Wind flap",0,.071,.015,.998,.062,lapel,.006,86)
+    panel("Wind flap",0,.071,.015,.729,.062,lapel,.006,86)
     panel("Ribbing hem",.072,.995,0,.074,.054,ink,.006,10,76)
     panel("Yoke",.064,.45,.837,.993,.062,green,.007,18,40)
     for u, radius, mat in [(0,.039,ink),(.064,.021,ink),(.079,.009,thread),(.346,.018,lapel)]:
-        tube("Welt",[cut(t,u,.092) for t in np.linspace(.015,.99,96)],radius,mat,torso)
+        end = .73 if u < .1 else .99
+        tube("Welt",[cut(t,u,.092) for t in np.linspace(.015,end,96)],radius,mat,torso)
     tube("Hem",[cut(.073,u,.081) for u in np.linspace(.076,.99,76)],.018,lapel,torso)
     tube("Shoulder seam", [cut(.838,u,.092) for u in np.linspace(.067,.45,45)],.023,ink,torso)
     tube("Shoulder stitch",[cut(.852,u,.096) for u in np.linspace(.07,.45,45)],.009,thread,torso)
-    for i in range(58):
+    for i in range(48):
         t = .042+i*.016
         tube("Zip tooth",[cut(t,u,.105) for u in [.002,.016]],.016,zipper,torso)
     for t in (.15,.38,.61,.83):
@@ -197,9 +201,10 @@ def jacket(side, green, lapel, ink, amber):
             fold += depth*(.65*math.exp(-(d+1.25)**2)-math.exp(-d*d))*smooth(.55,.94,t)
         piping = .033*math.exp(-((f-.72)/.058)**2)
         r = lift+fold+piping
-        x = .87+1.91*f-.17*f**3*math.sin(a)**2+lift*roll
+        x = .99+1.79*f-.17*f**3*math.sin(a)**2+lift*roll
+        x += .23*smooth(.27,0,f)*smooth(.22,.74,math.cos(a))*smooth(.91,.42,t)
         y = 4.93+(.99+r)*math.cos(a)-.54*roll**2-.30*f**12-.28*f
-        y += .12*(1-f)**3-.19*smooth(.69,1,t)*math.sin(math.pi*f)
+        y -= .115*(1-f)**3+.19*smooth(.69,1,t)*math.sin(math.pi*f)
         z = .17+(1.36-.61*roll**2-.21*f**12+r)*math.sin(a)
         z -= .19*(1-f)**2*smooth(.64,1,t)
         return side*x,y,z
@@ -218,3 +223,4 @@ def jacket(side, green, lapel, ink, amber):
     for t in [.39,.63]:
         tube("Piping",[saddle(f,t,.122) for f in np.linspace(.21,.83,26)],.021,ink,shoulder)
     sphere("Stud",saddle(.69,.58,.124),(.075,.053,.075),steel,shoulder)
+    return cut, saddle

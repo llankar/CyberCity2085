@@ -314,12 +314,26 @@ def test_rook_wraps_have_two_dimensional_uv_and_skinned_trim():
     doc = json.loads(raw[20:20 + length])
     nodes = {node["name"]: node for node in doc["nodes"] if "mesh" in node}
     for trim, count in (("Storm collar binding", 2), ("Collar seam", 2),
-                        ("Stud", 1), ("Collar stitch", 1)):
+                        ("Stud", 1), ("Collar stitch", 1), ("Lapel stitch", 6),
+                        ("Storm gusset", 2), ("Storm back", 2), ("Facing cap", 2)):
         pieces = [node for name, node in nodes.items() if name.startswith(trim)]
         assert len(pieces) == count, trim
         assert all(node["skin"] == nodes["RookBody"]["skin"] for node in pieces)
+    # Keep the inside edge of the saddle outside the throat opening.
+    for node in nodes.values():
+        if node["name"].split(".")[0] == "Storm collar":
+            surface, = doc["meshes"][node["mesh"]]["primitives"]
+            box = doc["accessors"][surface["attributes"]["POSITION"]]
+            assert box["min"][1] < 1.18  # extend to the zip, below the shirt neckline
+    for label in ("Jacket saddle", "Jacket lining"):
+        pair = [n for name, n in nodes.items() if name.split(".")[0] == label]
+        assert len(pair) == 2
+        for node in pair:
+            surface, = doc["meshes"][node["mesh"]]["primitives"]
+            box = doc["accessors"][surface["attributes"]["POSITION"]]
+            assert box["max"][0] < -.085 or box["min"][0] > .085
     for label in ("Jacket", "Jacket cuff", "Jacket saddle", "Jacket epaulette",
-                  "Jacket lining", "Storm collar", "Storm collar binding",
+                  "Jacket lining", "Storm collar", "Storm collar binding", "Storm gusset",
                   "Chain link", "Undercut fade"):
         node = nodes[label]
         assert node["skin"] == nodes["RookBody"]["skin"]
