@@ -432,6 +432,9 @@ def test_native_studio_cast(tmp_path, filename, render):
 
 @pytest.mark.parametrize("filename,option,solo", [
     ("city_district_apartment_block.png", "--check-border --check-footfall", None),
+    ("cybercity_inner_04_medical_clinic.png", "--check-border --check-footfall", None),
+    ("cybercity_inner_10_penthouse_atrium.png", "--check-border --check-footfall", None),
+    ("cybercity_street_10_civic_plaza.png", "--check-border --check-footfall", None),
     ("city_interior_command_deck.png", "--check-footfall", None),
     ("city_industrial_data_vault.png", "--check-footfall", None),
     ("city_exterior_neon_market_alley.png", "--check-footfall", None),
@@ -496,6 +499,9 @@ def test_arrival_returns_to_same_mission(tmp_path, filename, option, solo):
         assert f"FREEWAY_DIVIDERS {dividers}" in log and "ARRIVAL_FOCUS null" in log, log
     elif "--check-border" in option:
         lead = {"city_district_apartment_block.png": "wraith-7",
+                "cybercity_inner_04_medical_clinic.png": "rook",
+                "cybercity_inner_10_penthouse_atrium.png": "wraith-7",
+                "cybercity_street_10_civic_plaza.png": "rook",
                 "wasteland_inner_11_emergency_medbay.png": "longshot"}.get(filename, "oracle")
         assert f"ARRIVAL_LEAD {lead}" in log, log
         if "--check-footfall" in option:

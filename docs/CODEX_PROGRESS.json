@@ -309,7 +309,8 @@
         "v113: 9 passed 58 deselected after fixing Data Vault. 12/12 edge replays and tactical checks passed.",
         "v119: 13 studio checks and 9 native framing tests passed. 132 paired hand samples across four human agents. Freeway GPU playback and return, 111 frames verified.",
         "v120: tests/test_studio_cast.py 145 passed plus all four GPU cases passed separately. 149/149. Idle clearance checked on 33 poses per human.",
-        "48 evidence tests passed, 38 deselected. Reassessed 122/122 native logs with stricter checks."
+        "48 evidence tests passed, 38 deselected. Reassessed 122/122 native logs with stricter checks.",
+        "12 border and footfall tests passed, 77 deselected. 15/15 native edge missions, 6/6 GPU captures."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -342,7 +343,8 @@
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-13-edge and longshot-closeup/medbay113.mp4, set-113-104-edge.png and set-113-0-edge.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/hand-clearance119.png, null-walk119.png, walk119b-oracle-review.png, null-freeway119.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/idle120b-oracle-review.png and idle120b-oracle.png",
-        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-14 and arrival-gpu-05/index.html"
+        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-14 and arrival-gpu-05/index.html",
+        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-15-edge, arrival-gallery-122/index.html and longshot-closeup/clinic122.mp4"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -371,7 +373,8 @@
         "Review other trajectories, body materials, equipment and campaign builds.",
         "Inspect tactical movement and apparel in additional stances. Refresh map checks and validate cast art.",
         "Inspect other stances and refresh map coverage with the latest studio models and retargeting. Art remains open.",
-        "Correct cropped boots on two arrivals and recheck Civic Plaza. Art NOT VERIFIED."
+        "Correct cropped boots on two arrivals and recheck Civic Plaza. Art NOT VERIFIED.",
+        "Rook sleeve intersection visible in profile, revisit upper sleeve. No full post-change campaign review."
       ]
     },
     {
@@ -448,7 +451,8 @@
         "v112 GPU persistent and mission playback pytest 27 passed 40 deselected. Staged packaging 2 passed 18 deselected. First run 122/122 intro and tactical pass, 92 GLBs. 5 captures of 111 frames.",
         "v113: 9 passed 58 deselected after fixing Data Vault. 12/12 edge replays and tactical checks passed.",
         "v119: 13 studio checks and 9 native framing tests passed. 132 paired hand samples across four human agents. Freeway GPU playback and return, 111 frames verified.",
-        "48 evidence tests passed, 38 deselected. Reassessed 122/122 native logs with stricter checks."
+        "48 evidence tests passed, 38 deselected. Reassessed 122/122 native logs with stricter checks.",
+        "12 border and footfall tests passed, 77 deselected. 15/15 native edge missions, 6/6 GPU captures."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -483,7 +487,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arrivals112.mp4, handoffs112.png and previews/arrival-matrix-11/results.csv plus recheck.txt",
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-13-edge and longshot-closeup/medbay113.mp4, set-113-104-edge.png and set-113-0-edge.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/hand-clearance119.png, null-walk119.png, walk119b-oracle-review.png, null-freeway119.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-14 and arrival-gpu-05/index.html"
+        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-14 and arrival-gpu-05/index.html",
+        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-15-edge, arrival-gallery-122/index.html and longshot-closeup/clinic122.mp4"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -515,7 +520,8 @@
         "Global artistic acceptance still open. Inspect remaining map framing, prop silhouettes, campaign formations and portrait fidelity. Prior Research Lab failure not reproduced.",
         "Review other trajectories, body materials, equipment and campaign builds.",
         "Inspect tactical movement and apparel in additional stances. Refresh map checks and validate cast art.",
-        "Correct cropped boots on two arrivals and recheck Civic Plaza. Art NOT VERIFIED."
+        "Correct cropped boots on two arrivals and recheck Civic Plaza. Art NOT VERIFIED.",
+        "Rook sleeve intersection visible in profile, revisit upper sleeve. No full post-change campaign review."
       ]
     },
     {

@@ -887,3 +887,7 @@ python -m pytest -q tests/test_studio_cast.py passed 145 with four GPU skips. Wi
 ### Restored mission evidence v121
 
 Rechecked all 122 native logs after tightening the assessor. Identical handoffs to matrix 11. One board reveal between playback and tactical checks per map, 610 planted movements and cover returns, 3660 stops, 1220 reactions, 488 coat returns. All 48 evidence tests passed, 38 deselected. Native logs and GPU strips under E:/CyberCity2085-3d-runtime/previews/arrival-matrix-14 and arrival-gpu-05/index.html. Reviewed three frames from each of 24 entries. Medical Clinic and Penthouse Atrium crop boots, Civic Plaza has little margin. Inspect Holo Square green patch, soft floor transitions in Power Substation and Command Deck, grey tables in Corporate Lobby. No campaign or package retest. Art 0/122 approved.
+
+### Border framing v122
+
+The three-quarter opening lost a robot foot at frame 9 near the boundary. Start in profile with a narrower lens and a second row of clearance for the chassis. Rechecked 15 native missions, 12 focused tests passed with 77 deselected. Inspected six GPU strips, including boots on Medical Clinic and Penthouse Atrium and the lower margin on Civic Plaza. Combined six new and 18 earlier strips in arrival-gallery-122/index.html. Reviewed the transition to the board in longshot-closeup/clinic122.mp4 (1920x1080, 111 frames). Godot reported a USB gamepad setup error during capture. Controller input untested. Rook has an abrupt sleeve junction below the shoulder tab. No full campaign or package retest. Art remains open.

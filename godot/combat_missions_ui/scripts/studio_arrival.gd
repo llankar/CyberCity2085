@@ -264,7 +264,7 @@ func frame_shot(time: float) -> void:
 	var edge := 1.0-smoothstep(.55,2.52,clearance)
 	# Follow an inward crossing from behind to keep the far edge offscreen.
 	var facing := -forward if start.dot(forward) < -4.0 else forward
-	var profile := clearance < 1 and facing == forward
+	var profile := clearance < (2. if robotic else 1.) and facing == forward
 	var offset := facing*lerpf(1.98,1.06,push)+lateral*lerpf(1.68,1.22,push)
 	offset = offset.lerp((facing*lerpf(.27,.43,push)+lateral*lerpf(.963,.903,push))*offset.length(),edge)
 	focus.y += edge*lerpf(.14,.04,push)
@@ -297,13 +297,13 @@ func frame_shot(time: float) -> void:
 		var portrait := smoothstep(1.35,3.8,time)
 		focus.y += .12*portrait
 		camera.fov = lerpf(camera.fov,26.0,portrait)
-	# Start in profile on the outer row. Point the bottom ray just inside
+	# Allow an extra row for the wider chassis. Point the bottom ray just inside
 	# the floor, then ease back into the three-quarter portrait.
 	if profile:
 		var blend := opening_scale*(1.-smoothstep(.85,2.4,time))
-		var radius := 2.45
-		var elevation := 3.55
-		var lens := 37. if robotic else 34.
+		var radius := 2.1
+		var elevation := 3.45
+		var lens := 36. if robotic else 31.
 		var pitch := atan2(elevation,radius-.405)-deg_to_rad(lens*.5)
 		camera.position = camera.position.lerp(actor.position+lateral*radius+Vector3.UP*elevation,blend)
 		camera.fov = lerpf(camera.fov,lens,blend)
