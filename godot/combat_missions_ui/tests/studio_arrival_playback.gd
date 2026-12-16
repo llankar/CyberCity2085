@@ -52,6 +52,7 @@ func run() -> void:
 		return
 	var map_key := str(scene.handoff.get("map",{}).get("key",""))
 	var needs_tiles := map_key in ["city-district-city-district-tech-market","city-plaza-city-exterior-corporate-plaza",
+		"city-interior-city-interior-medical-clinic",
 		"city-interior-city-interior-corporate-lobby",
 		"city-transit-city-transit-metro-interchange","city-industrial-city-industrial-power-substation",
 		"city-interior-city-interior-command-deck","city-interior-cybercity-inner-07-corporate-lobby",

@@ -282,6 +282,17 @@ func run() -> void:
 			return
 	var furniture: Array = intro.dressed.duplicate()
 	var bases: Array = intro.furniture_bases.duplicate()
+	if "--clinic" in args:
+		if bases.size() != 2 or foundations.size() != 2:
+			push_error("Missing clinic bed platforms")
+			quit(1)
+			return
+		for base: MeshInstance3D in bases:
+			var bounds := base.global_transform*base.get_aabb()
+			if absf(bounds.position.y+.025) > .001 or absf(bounds.end.y) > .001:
+				push_error("Clinic platform detached from floor or feet")
+				quit(1)
+				return
 	if "--check-bases" in args:
 		if bases.size() != (2 if "--office" in args else 1):
 			push_error("Missing table bases")

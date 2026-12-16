@@ -173,6 +173,21 @@ def closing_frame(tmp_path, filename, actor, *options):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_clinic_bed_plates_and_cutaway_drain(tmp_path):
+    from PIL import Image, ImageStat
+
+    closing_frame(tmp_path, "city_interior_medical_clinic.png", "oracle",
+                  "--check-apron", "--clinic", "--return-frame")
+    with Image.open(tmp_path / "shot-0.54.png") as shot:
+        # Dark recessed plate under the near bed and grooves in the west duct.
+        plate = shot.crop((40, 844, 172, 917)).convert("L")
+        duct = shot.crop((1800, 893, 1910, 1020)).convert("L")
+        assert ImageStat.Stat(plate).mean[0] < 65
+        assert ImageStat.Stat(duct).stddev[0] > 6
+    assert (tmp_path / "shot-tactical.png").is_file()
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 @pytest.mark.parametrize("filename,actor", [
     ("city_district_tech_market.png", "oracle"),
     ("city_exterior_corporate_plaza.png", "wraith-7"),

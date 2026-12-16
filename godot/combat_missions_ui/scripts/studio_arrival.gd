@@ -216,7 +216,8 @@ func dress_scenery(stage: SubViewport) -> void:
 		"wasteland-waste-wasteland-inner-01-abandoned-safehouse"]
 	var lounge := map_key in ["city-interior-city-interior-safehouse","city-interior-cybercity-inner-02-safehouse"]
 	var lobby := map_key == "city-interior-city-interior-corporate-lobby"
-	var floor_name := "Original interior floor" if shelter or lobby else ""
+	var clinic := map_key == "city-interior-city-interior-medical-clinic"
+	var floor_name := "Original interior floor" if shelter or lobby or clinic else ""
 	match map_key:
 		"city-district-city-district-tech-market":
 			floor_name = "Tech market source ground"
@@ -233,6 +234,13 @@ func dress_scenery(stage: SubViewport) -> void:
 	for part: MeshInstance3D in stage.find_children("*","MeshInstance3D",true,false):
 		if not part.is_visible_in_tree() or part.material_override or not part.mesh:
 			continue
+		if clinic and part.name in [&"Clinic treatment bed",&"Clinic treatment bed_002"]:
+			# The catalogue feet end 25 mm above the illustrated floor.
+			var plate := preload("res://scripts/studio_table_base.gd").build(part,stage)
+			var feet := Vector2(.465,1.1947) if part.name == &"Clinic treatment bed" else Vector2(1.1467,.7876)
+			plate.material_override.set_shader_parameter("feet",feet)
+			furniture_bases.append(plate)
+			shade_foundation(plate,0,-.025,-.025)
 		if (civic and part.name.begins_with("Occludable_nw_block Urban280 window")
 				and part.global_position.x < -18.7 and part.mesh.get_surface_count() == 3
 				and not part.get_surface_override_material(1)
@@ -369,7 +377,10 @@ func dress_scenery(stage: SubViewport) -> void:
 		if (not apron and source and source.albedo_texture and not part.material_overlay
 				and not floor_name.is_empty() and part.name == "Plane" and source.resource_name == floor_name):
 			var tiles := ShaderMaterial.new()
-			if shelter or lobby or map_key in ["city-interior-city-interior-command-deck","city-interior-cybercity-inner-07-corporate-lobby"]:
+			if clinic:
+				tiles.shader = preload("res://shaders/studio_clinic.gdshader")
+				tiles.set_shader_parameter("grain",preload("res://scripts/studio_materials.gd").texture_for("alloy"))
+			elif shelter or lobby or map_key in ["city-interior-city-interior-command-deck","city-interior-cybercity-inner-07-corporate-lobby"]:
 				tiles.shader = preload("res://shaders/studio_threshold.gdshader")
 				tiles.set_shader_parameter("lobby",lobby)
 				tiles.set_shader_parameter("office",shelter or map_key.ends_with("-lobby"))

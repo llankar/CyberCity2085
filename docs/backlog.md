@@ -1745,6 +1745,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-ROOK-STUDIO / CINE-MATERIALS v212. Assouplir les plis de veste sur les epaules de Rook en marche et en gros plan.
 - [ ] CINE-ROOK-STUDIO / CINE-MATERIALS v213. Revoir les bords des panneaux dorsaux de Rook et le grain du cuir sous lumiere neutre.
 - [ ] CINE-ROOK-STUDIO / CINE-MATERIALS v214. Revoir les reflets lombaires en mission. CINE-INTRO clinique, halo gris sous les lits.
+- [ ] CINE-INTRO v215. Salle des serveurs Oracle, corriger la tache floue a gauche.
 - [ ] CINE-INTRO / CINE-TACTICAL v203. Revoir la patine du plastron et les socles clairs.
 - [ ] CINE-INTRO / CINE-TACTICAL v202. Revoir dalles centrales puis paillasses du laboratoire.
 - [ ] CINE-INTRO / CINE-TACTICAL v201. Revoir le comptoir de Corporate Lobby derriere Longshot, verifier les deploiements et la livraison Windows.
