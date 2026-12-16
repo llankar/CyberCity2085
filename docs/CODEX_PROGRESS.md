@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Vingt-trois groupes publies et verifies jusqu'a 4010798bc. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-ROOK-STUDIO / CINE-ORACLE-STUDIO / CINE-NULL-STUDIO / CINE-LONGSHOT-STUDIO / CINE-WRAITH-7-STUDIO IN_PROGRESS. Montage v83 et cinq comparaisons Arcade, couleur, volumes. 184 tests studio passes et 19 de distribution. Validation artistique ouverte.
+
 - CINE-INTRO / CINE-TACTICAL IN_PROGRESS. 122/122 cartes, 92 GLB, 610 retours de couverture et 488 controles de veste. 19 tests de distribution passes. Police Records isole. Art non valide.
 
 - CINE-MATERIALS / CINE-TACTICAL IN_PROGRESS. V82. Hanches arrondies en flexion sur les quatre humains. 162 tests passes, 22 hors selection.

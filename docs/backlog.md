@@ -1661,6 +1661,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-MATERIALS / CINE-TACTICAL Verifier retour debout, reaction et transitions des vestes en campagne.
 - [ ] CINE-MATERIALS / CINE-TACTICAL Revoir la forme de la hanche et les transitions en campagne.
 - [ ] CINE-MATERIALS / CINE-TACTICAL Verifier les nouveaux corps sur les 122 cartes et dans le projet distribue.
+- [ ] CINE-ROOK-STUDIO / CINE-ORACLE-STUDIO / CINE-NULL-STUDIO / CINE-LONGSHOT-STUDIO / CINE-WRAITH-7-STUDIO Affiner cols, epaules et jeu facial des gros plans. Examiner les intros en campagne.
 - [ ] CINE-INTRO / CINE-TACTICAL Verifier la campagne installee et les autres formations, revoir les plans en contexte.
 - [ ] CINE-INTRO Revoir les plans des autres cartes et les accessoires de chaque agent dans le jeu livre.
 - [ ] CINE-INTRO Corriger le sommet roux des cheveux de Null en plongee.
