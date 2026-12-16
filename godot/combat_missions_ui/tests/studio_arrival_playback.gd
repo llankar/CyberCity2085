@@ -50,6 +50,13 @@ func run() -> void:
 		push_error("Missing or non-exclusive arrival")
 		quit(1)
 		return
+	var map_key := str(scene.handoff.get("map",{}).get("key",""))
+	var needs_tiles := map_key in ["city-district-city-district-tech-market","city-plaza-city-exterior-corporate-plaza"]
+	var pavement: MeshInstance3D = intro.apron
+	if needs_tiles != is_instance_valid(pavement):
+		push_error("Unexpected pavement selection on " + map_key)
+		quit(1)
+		return
 	var actor: Node3D = intro.actor
 	var name_tag: String = actor.get_meta("studio_identity")
 	var prop: Node3D = intro.guest_prop if name_tag != "rook" else intro.driver.hand_props
@@ -257,6 +264,10 @@ func run() -> void:
 			return
 	if name_tag != "rook" and is_instance_valid(prop):
 		push_error("Cinematic prop leaked into combat")
+		quit(1)
+		return
+	if pavement and pavement.material_overlay != null:
+		push_error("Pavement persisted after arrival")
 		quit(1)
 		return
 	if actor.transform != before or scene.player_units != units or scene.enemy_units != enemies or not scene.can_process():

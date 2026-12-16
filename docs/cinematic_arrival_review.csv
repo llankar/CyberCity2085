@@ -3,9 +3,9 @@ city-district-city-district-apartment-block,wraith-7,6ab2df6504184ca7195ba9b47ff
 city-district-city-district-civic-center,wraith-7,8908414428146cf504e7497b947f7a6793928f9aaa4a4af159148017ea1c276d,REWORK,Banc cyan sans relief derrière Wraith.
 city-district-city-district-holo-square,oracle,78afbc72a7ddecb3a6b3fc4a1ebfd7d6c515890652c940c431f94871dfb7a782,REWORK,Feuillage plat sur le bac derrière Oracle.
 city-district-city-district-riot-square,longshot,385e15e728d214bac1a61bcd8a036fa9327d826481dbf9e039f27113042e26e8,MOTION_PENDING,Harnais dégagé sur le fond gris.
-city-district-city-district-tech-market,oracle,8be8ce5b3587b7e0c229f159917625275b7ebc2ac0171e2fd837de2c0f25ecb8,REWORK,Visage révélé en fin de plan. Bande grise à droite au départ.
+city-district-city-district-tech-market,oracle,9bfa699294c7c4cbacc6bb6daad75ba3590323b4529d56a2668902ce8c5a71fd,MOTION_PENDING,Dallage visible sous la facade masquee. Verifier le raccord pendant le mouvement.
 city-exterior-city-exterior-billboard-avenue,null,818cb6dab13050071d152142b937b8adc56e2fcf69248ff32cd7358fb0e43437,MOTION_PENDING,Silhouette lisible entre les épaves.
-city-plaza-city-exterior-corporate-plaza,wraith-7,79faf175341bf8e22d96c60e4f2a3b97a4d4e47ae38b629d14e6642740106528,REWORK,Large triangle gris à droite du plan large.
+city-plaza-city-exterior-corporate-plaza,wraith-7,16dbcf68611a804dd2557afae1509bd153e9b16008d175088a7e313a144b3e20,MOTION_PENDING,Dallage prolonge a droite de Wraith. Revoir la bordure en mouvement.
 city-exterior-city-exterior-downtown-intersection,oracle,78a0ba24e2569054a6d9f764ad17e6e3e0f4c11e53f72684d72d8049cca842f4,MOTION_PENDING,Profil du col visible devant la voiture.
 city-exterior-city-exterior-elevated-freeway,null,261d0a64a253e1641dd270df93a7243547c07adb3297ee6fb90add97907df131,MOTION_PENDING,Galon et matelassage visibles de profil.
 city-alley-city-exterior-neon-market-alley,longshot,28177c8600b8c39f644876468a86d1a3964227b52a39571ee8040bd7fbf8da47,REWORK,Comptoir blanc trop lisse derrière la tête.

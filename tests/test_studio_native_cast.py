@@ -173,6 +173,22 @@ def closing_frame(tmp_path, filename, actor, *options):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+@pytest.mark.parametrize("filename,actor", [
+    ("city_district_tech_market.png", "oracle"),
+    ("city_exterior_corporate_plaza.png", "wraith-7"),
+])
+def test_arrival_pavement_under_cutaway(tmp_path, filename, actor):
+    from PIL import Image, ImageStat
+
+    closing_frame(tmp_path, filename, actor, "--check-apron", "--return-frame")
+    with Image.open(tmp_path / "shot-0.54.png") as shot:
+        # The old hidden building footprint was nearly constant grey.
+        patch = shot.crop((1620, 630, 1850, 840)).convert("L")
+        assert ImageStat.Stat(patch).stddev[0] > 6
+    assert (tmp_path / "shot-tactical.png").is_file()
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_longshot_lobby_arm_keeps_fine_grain_in_light_and_shadow(tmp_path):
     from PIL import ImageChops, ImageFilter, ImageStat
 

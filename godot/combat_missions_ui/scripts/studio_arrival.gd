@@ -19,6 +19,7 @@ var old_opacity: float
 var session_clock := 0.0
 var original: Transform3D
 var hidden: Array[Node3D] = []
+var apron: MeshInstance3D
 var dressed: Array[MeshInstance3D] = []
 var tactical_cutaways: Array[Node3D] = []
 var start: Vector3
@@ -176,7 +177,7 @@ func begin(scene: Node) -> bool:
 					else:
 						conceal(entry.group)
 					break
-	dress_furniture(stage)
+	dress_scenery(stage)
 	player.play("Walk")
 	player.pause()
 	driver.set_arrival(true)
@@ -187,15 +188,30 @@ func begin(scene: Node) -> bool:
 	print("ARRIVAL_STARTED ",scene.handoff.get("map",{}).get("key","")," ",actor.get_meta("studio_identity"))
 	return true
 
-# Only dress untextured, single-piece furniture near the travelling camera.
+# Dress the exposed pavement and nearby untextured furniture for this shot.
 # Imported meshes and their shared materials remain untouched.
-func dress_furniture(stage: SubViewport) -> void:
+func dress_scenery(stage: SubViewport) -> void:
+	# Several unrelated GLBs share the same pavement material name.
+	var floor_name := ""
+	match str(mission.handoff.get("map",{}).get("key","")):
+		"city-district-city-district-tech-market":
+			floor_name = "Tech market source ground"
+		"city-plaza-city-exterior-corporate-plaza":
+			floor_name = "Original avenue pavement"
 	for part: MeshInstance3D in stage.find_children("*","MeshInstance3D",true,false):
 		if not part.is_visible_in_tree() or part.material_override or not part.mesh:
 			continue
 		if part.mesh.get_surface_count() != 1 or part.get_surface_override_material(0):
 			continue
 		var source := part.get_active_material(0) as BaseMaterial3D
+		if (not apron and source and source.albedo_texture and not part.material_overlay
+				and not floor_name.is_empty() and part.name == "Plane" and source.resource_name == floor_name):
+			var tiles := ShaderMaterial.new()
+			tiles.shader = preload("res://shaders/studio_apron.gdshader")
+			tiles.set_shader_parameter("pavement",source.albedo_texture)
+			tiles.set_shader_parameter("market",source.resource_name == "Tech market source ground")
+			part.material_overlay = tiles
+			apron = part
 		if not source or source.albedo_texture:
 			continue
 		var padded := source.resource_name in ["Lobby upholstery","Corporate lobby blue upholstery"]
@@ -440,6 +456,9 @@ func finish(natural_end := false) -> void:
 	if expression:
 		expression.restore()
 	driver.set_arrival(false)
+	if apron:
+		apron.material_overlay = null
+		apron = null
 	for part in dressed:
 		part.material_override = null
 	dressed.clear()

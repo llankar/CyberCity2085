@@ -1708,6 +1708,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-MATERIALS / CINE-ROOK-STUDIO Rook. Poursuivre les plis du cuir aux epaules et revoir les revers pendant les rotations.
 - [ ] CINE-MATERIALS / CINE-ROOK-STUDIO Revoir les raccords du revers de Rook en rotation maximale et la tension des vestes Oracle et Null.
 - [ ] CINE-MATERIALS / CINE-ORACLE-STUDIO / CINE-NULL-STUDIO Revoir les raccords aux angles extremes, le dos de la veste Oracle et le reste des missions.
+- [ ] CINE-INTRO / CINE-TACTICAL v153. Revoir les bancs de Civic Center et la surface des comptoirs.
 - [ ] CINE-INTRO / CINE-TACTICAL v148. Revoir les transitions en mouvement et en version distribuee.
 - [ ] CINE-INTRO / CINE-TACTICAL Retoucher les gants, reprendre les 44 plans et revoir les mouvements complets.
 - [ ] CINE-INTRO / CINE-TACTICAL Reprendre les angles des assises et les bureaux sans relief.

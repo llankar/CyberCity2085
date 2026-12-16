@@ -27,6 +27,11 @@ func run() -> void:
 		push_error("No arrival")
 		quit(1)
 		return
+	var pavement: MeshInstance3D = intro.apron
+	if "--check-apron" in args and (not pavement or not pavement.material_overlay):
+		push_error("Missing pavement below the hidden facade")
+		quit(1)
+		return
 	var furniture: Array = intro.dressed.duplicate()
 	if "--check-furniture" in args and furniture.is_empty():
 		push_error("Missing furniture")
@@ -77,6 +82,10 @@ func run() -> void:
 	var actor: Node3D = intro.actor
 	var before: Transform3D = intro.original
 	intro.finish()
+	if pavement and pavement.material_overlay != null:
+		push_error("Arrival pavement leaked onto the board")
+		quit(1)
+		return
 	for part in furniture:
 		if part.material_override != null or part.get_active_material(0) != part.mesh.surface_get_material(0):
 			push_error("Arrival finish leaked onto the board")
