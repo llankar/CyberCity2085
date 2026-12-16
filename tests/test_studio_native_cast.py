@@ -394,6 +394,19 @@ def test_data_vault_shadow_and_tactical_return(tmp_path):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_blacksite_chambers_and_return(tmp_path):
+    from PIL import Image
+
+    closing_frame(tmp_path, "city_interior_blacksite_lab.png", "rook", "--check-chambers")
+    with Image.open(tmp_path / "shot-0.54.png") as shot:
+        # The near window was a single flat blue panel. Require the pale
+        # scale marks against a still visible teal interior.
+        pixels = shot.crop((0, 205, 220, 515)).convert("RGB")
+        assert sum(g > 125 and b > 140 and g > r+35 for r, g, b in pixels.getdata()) > 120
+        assert sum(30 < g < 110 and b > g and g > r+20 for r, g, b in pixels.getdata()) > 18000
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_dockside_finish_and_return(tmp_path):
     from PIL import Image, ImageStat
 

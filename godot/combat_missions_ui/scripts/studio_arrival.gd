@@ -212,6 +212,8 @@ func dress_scenery(stage: SubViewport) -> void:
 	for part: MeshInstance3D in stage.find_children("*","MeshInstance3D",true,false):
 		if not part.is_visible_in_tree() or part.material_override or not part.mesh:
 			continue
+		if map_key == "city-interior-city-interior-blacksite-lab":
+			industrial.dress_chamber(part,actor.global_position)
 		if map_key in ["city-industrial-city-industrial-data-vault","city-industrial-city-industrial-dockside-terminal"]:
 			industrial.dress(part,actor.global_position,map_key.ends_with("-data-vault"))
 			if part in industrial.slots and map_key.ends_with("-data-vault"):

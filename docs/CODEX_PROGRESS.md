@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Quarante-quatre groupes publies et verifies jusqu'a 8965ae58d. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v173. Blacksite Lab, trois cuves et douze bagues. 4 tests passes.
+
 - CINE-MATERIALS / CINE-ROOK-STUDIO IN_PROGRESS. v172. Rook, meche en diagonale et regard apres la replique. 67 tests passes. Quatre retours sur carte.
 
 - CINE-MATERIALS / CINE-ROOK-STUDIO IN_PROGRESS. v171. Torse sculpte, ombres sous le col et chaine ajustee. 55 tests passes.

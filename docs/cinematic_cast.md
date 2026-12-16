@@ -1095,3 +1095,7 @@ Rebuilt chest, necklace and shirt on the same underlying surface. Mean pectoral 
 ### Rook copper sweep and listening beat v172
 
 Rebuilt the swept forelock and faded temples. Fixed temple ends now turn back at 80 mm from the centre instead of 107 mm. Review of four head angles, six speech samples, six listening samples and 12 samples per 168-frame 1080p24 silent colour and clay film. No rigid spikes at the left temple. Some loose fibres still read separately on the silhouette. Glance after the last word measured in local eye rotation. Data Vault, Blacksite Lab, Safehouse and Metro Interchange each returned to the board. The lamp on the lab cylinder still reads as a solid flat wall, the safehouse couch is angular and the metro apron is blurred. No overall signoff. Controller calibration unavailable.
+
+### Blacksite Lab v173
+
+Replaced the cyan flats during the shot with curved highlights and etched depth scales over frosted liners. The GLB is unchanged. Tested chamber and collar count, texture binding, visible marks and restoration. Inspected 20 samples of the 111-frame 1080p24 silent clip through the board reveal at frame 101. Grey platform sides remain flat. Mixed gallery contains 122 verified hashes, no artistic signoff. Controller not tested.

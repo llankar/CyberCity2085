@@ -4,6 +4,24 @@ const Surfaces = preload("res://scripts/studio_materials.gd")
 var slots: Dictionary = {}
 var shadows: Array[MeshInstance3D] = []
 
+func dress_chamber(part: MeshInstance3D, origin: Vector3) -> void:
+	if "_pods north_pods " not in str(part.name) or part.global_position.distance_to(origin) > 8.:
+		return
+	if part.mesh.get_surface_count() != 1 or part.get_surface_override_material(0):
+		return
+	var source := part.get_active_material(0) as BaseMaterial3D
+	if not source or source.resource_name not in ["Lab containment blue glass","Lab brushed steel"]:
+		return
+	var box := part.get_aabb()
+	var finish := ShaderMaterial.new()
+	finish.shader = preload("res://shaders/studio_chamber.gdshader")
+	finish.set_shader_parameter("glass",source.resource_name == "Lab containment blue glass")
+	finish.set_shader_parameter("centre",box.get_center())
+	finish.set_shader_parameter("extent",box.size*.5)
+	finish.set_shader_parameter("grain",Surfaces.texture_for("alloy"))
+	part.set_surface_override_material(0,finish)
+	slots[part] = 0
+
 func dress(part: MeshInstance3D, origin: Vector3, vault: bool) -> void:
 	var label := str(part.name)
 	if vault:

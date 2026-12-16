@@ -37,6 +37,26 @@ func run() -> void:
 	var surfaces := {}
 	var foundations: Array = intro.foundations.duplicate()
 	var contacts: Array = intro.industrial.shadows.duplicate()
+	if "--check-chambers" in args:
+		var chambers := 0
+		var collars := 0
+		for part: MeshInstance3D in intro.industrial.slots:
+			var finish := part.get_surface_override_material(0) as ShaderMaterial
+			if not finish or not finish.get_shader_parameter("grain") or (
+					finish.get_shader_parameter("extent") != part.get_aabb().size*.5):
+				push_error("Missing or incorrectly scaled chamber material")
+				quit(1)
+				return
+			surfaces[part] = [0]
+			if part.name.begins_with("Occludable_central_nw_pods "):
+				if finish.get_shader_parameter("glass"):
+					chambers += 1
+				elif " collar" in str(part.name):
+					collars += 1
+		if chambers != 3 or collars != 12:
+			push_error("Incomplete lab bank: %d chambers, %d collars" % [chambers,collars])
+			quit(1)
+			return
 	if "--check-industrial" in args:
 		var tires := 0
 		var shell := false
