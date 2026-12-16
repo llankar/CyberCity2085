@@ -927,3 +927,7 @@ Compressed the quilting beside each pocket, modelled two turned leather lips, st
 ### Longshot rear harness v131
 
 Both straps now follow the transverse hip curve with an edge binding and seam. Previously the vest swallowed the lower ends. Checked 30 rest samples (6-12 mm projected clearance) and walking and cover views from four angles. Waist straps remain visible but the rear leather still looks flat in some lighting. GPU Longshot and motion selection 47 passed, 209 deselected. Godot reported stick calibration trouble, no gamepad check. Colour and clay v40, 168 frames each at 24 fps. Reviewed stills at the four cuts of cast-five-v131.mp4 (840 frames 1080p, silent, includes Null v55) and Arcade comparison arcade-five-v131.png. No final art approval.
+
+### Arrival frame review v132
+
+Open arrival-gpu-08/index.html in the previews folder. Filter by map, lead or observation. The gallery reads docs/cinematic_arrival_review.csv and shows a note only on matching map, actor and SHA-256 of a successful strip. Regenerate with python -c 'from tools.capture_studio_arrivals import gallery, Path; gallery(Path(...))' using the captures folder. First 14 maps inspected at 0.54, 2.10 and 3.70 seconds, eight framing or scenery concerns including the rear angle at Tech Market. MOTION_PENDING is only a still review. Neither that nor REWORK changes the art verdict. 11 capture tests passed. Remaining 108 strips and all full motion reviews outstanding.

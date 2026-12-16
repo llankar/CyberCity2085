@@ -1694,6 +1694,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-MATERIALS / CINE-ROOK-STUDIO Rook. Poursuivre les plis du cuir aux epaules et revoir les revers pendant les rotations.
 - [ ] CINE-MATERIALS / CINE-ROOK-STUDIO Revoir les raccords du revers de Rook en rotation maximale et la tension des vestes Oracle et Null.
 - [ ] CINE-MATERIALS / CINE-ORACLE-STUDIO / CINE-NULL-STUDIO Revoir les raccords aux angles extremes, le dos de la veste Oracle et le reste des missions.
+- [ ] CINE-INTRO / CINE-TACTICAL Poursuivre la revue des 108 autres cartes et revoir le dos sur Tech Market.
 - [ ] CINE-INTRO / CINE-TACTICAL v122. Corriger la manche de Rook en mouvement et revoir les transitions en 1080p.
 - [ ] CINE-INTRO / CINE-TACTICAL v121. Revoir Medical Clinic, Penthouse Atrium et Civic Plaza puis controler les textures en mouvement.
 - [ ] CINE-INTRO / CINE-TACTICAL v119. Verifier les autres postures, les transitions et les entrees des cartes avec les dernieres tenues.

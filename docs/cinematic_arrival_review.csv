@@ -1,0 +1,15 @@
+map_key,lead,strip_sha256,review,note
+city-district-city-district-apartment-block,wraith-7,6ab2df6504184ca7195ba9b47ff5ff77caa7849e25c9180f724057449a49ca55,REWORK,Mur gris très uniforme derrière le bras.
+city-district-city-district-civic-center,wraith-7,8908414428146cf504e7497b947f7a6793928f9aaa4a4af159148017ea1c276d,REWORK,Banc cyan sans relief derrière Wraith.
+city-district-city-district-holo-square,oracle,5be93ca54cad3f8f0f8faa71523f7f433d8beebfdd7e3effb9cf12a56fe6a1a9,REWORK,Feuillage plat sur le bac derrière Oracle.
+city-district-city-district-riot-square,longshot,385e15e728d214bac1a61bcd8a036fa9327d826481dbf9e039f27113042e26e8,MOTION_PENDING,Harnais dégagé sur le fond gris.
+city-district-city-district-tech-market,oracle,c373e9ed9fc571475033627961d9c6da6b97f3dfccc631aebed365e5028b7a66,REWORK,Dos dominant et aplat gris au bord droit.
+city-exterior-city-exterior-billboard-avenue,null,818cb6dab13050071d152142b937b8adc56e2fcf69248ff32cd7358fb0e43437,MOTION_PENDING,Silhouette lisible entre les épaves.
+city-plaza-city-exterior-corporate-plaza,wraith-7,79faf175341bf8e22d96c60e4f2a3b97a4d4e47ae38b629d14e6642740106528,REWORK,Large triangle gris à droite du plan large.
+city-exterior-city-exterior-downtown-intersection,oracle,e3c64faab82fba6068b838be1787522e2c1d03a1e0e192271d63c9e91c639f7d,MOTION_PENDING,Profil du col visible devant la voiture.
+city-exterior-city-exterior-elevated-freeway,null,261d0a64a253e1641dd270df93a7243547c07adb3297ee6fb90add97907df131,MOTION_PENDING,Galon et matelassage visibles de profil.
+city-alley-city-exterior-neon-market-alley,longshot,28177c8600b8c39f644876468a86d1a3964227b52a39571ee8040bd7fbf8da47,REWORK,Comptoir blanc trop lisse derrière la tête.
+city-exterior-city-exterior-parking-garage,null,2d987b6c0d64638c03c3ad176239b9a339577163d581f5c131f62342a98b48f6,REWORK,Bande grise uniforme en haut du cadre.
+city-rooftop-city-exterior-rooftop-access,null,54eb2d6422e76522035aded8ec94196df17e2f707a2c0bb3bdb1200e7f866a38,MOTION_PENDING,Profil dégagé contre le béton.
+city-exterior-city-exterior-waterfront-docks,oracle,a3a9ce4b3eecb9a0c91aef56cba579c23fb9eb14a8057180580da634aaa4d054,MOTION_PENDING,Col et sangles visibles sur le quai.
+city-industrial-city-industrial-data-vault,rook,178066a73d2594e76138d3b37029c2fd1f91e87e52fd2cd336dad1083615ca45,REWORK,Bloc sombre sans détail derrière le col.

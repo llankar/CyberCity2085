@@ -70,3 +70,37 @@ def test_recorded_camera_paths_stay_over_the_grid(tmp_path):
     log = result.stdout + result.stderr
     assert result.returncode == 0 and "CHECKED 5 ERRORS 0" in log, log
     assert "ERROR:" not in log, log
+
+@pytest.mark.parametrize("lead,data,result,visible", [
+    ("rook", b"frame", "CAPTURED", True),
+    ("null", b"frame", "CAPTURED", False),
+    ("rook", b"new", "CAPTURED", False),
+    ("rook", b"frame", "FAIL", False),
+])
+def test_review_only_follows_exact_capture(tmp_path, lead, data, result, visible):
+    import hashlib
+
+    digest = hashlib.sha256(b"frame").hexdigest()
+    notes = tmp_path / "notes.csv"
+    notes.write_text("map_key,lead,strip_sha256,review,note\n"
+                     f"market,rook,{digest},REWORK,<edge>\n", encoding="utf-8")
+    (tmp_path / "captures.csv").write_text(
+        f"map_key,lead,capture,art\nmarket,{lead},{result},NOT VERIFIED\n", encoding="utf-8")
+    (tmp_path / "market.png").write_bytes(data)
+    review.gallery(tmp_path, notes)
+    page = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert ("&lt;edge&gt;" in page) is visible
+    assert "<edge>" not in page
+
+
+def test_frame_reviews_belong_to_mapped_cast():
+    import csv
+
+    with review.REVIEWS.with_name("cinematic_arrival_checks.csv").open(encoding="utf-8-sig") as file:
+        leads = {row["map_key"]: row["lead"] for row in csv.DictReader(file)}
+    notes = review.frame_notes(review.REVIEWS)
+    assert notes
+    for key, row in notes.items():
+        assert leads[key] == row["lead"]
+        assert len(bytes.fromhex(row["strip_sha256"])) == 32
+        assert row["note"].strip()

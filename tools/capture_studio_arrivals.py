@@ -1,6 +1,7 @@
 ﻿"""Render three GPU samples per map from the technical arrival matrix."""
 import argparse
 import csv
+import hashlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import subprocess
@@ -39,13 +40,29 @@ def render(engine, handoff, target, lead):
     return ok, log
 
 
-def gallery(output):
+REVIEWS = Path(__file__).resolve().parents[1] / "docs/cinematic_arrival_review.csv"
+
+
+def frame_notes(path):
+    """A still review never grants motion approval."""
+    notes = {}
+    with path.open(encoding="utf-8-sig") as file:
+        for row in csv.DictReader(file):
+            key = row["map_key"]
+            if key in notes or row["review"] not in {"REWORK", "MOTION_PENDING"}:
+                raise ValueError(f"Invalid frame review for {key}")
+            notes[key] = row
+    return notes
+
+
+def gallery(output, reviews=REVIEWS):
     """Keep the contact sheets browsable offline, including failed entries."""
     from html import escape
     from urllib.parse import quote
 
     with (output / "captures.csv").open(encoding="utf-8") as file:
         rows = list(csv.DictReader(file))
+    notes = frame_notes(reviews)
     cards = []
     for number, row in enumerate(rows, 1):
         key = row["map_key"]
@@ -54,8 +71,15 @@ def gallery(output):
         shot = (f'<a href="{link}"><img loading="lazy" alt="{title}" src="{link}" '
                 'width="1344" height="252"></a>' if row["capture"] == "CAPTURED"
                 else "<p>Capture manquante</p>")
+        note = notes.get(key)
+        caption = "Images à examiner"
+        if note and row["capture"] == "CAPTURED" and note["lead"] == row["lead"]:
+            path = output / (key + ".png")
+            if path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == note["strip_sha256"]:
+                label = "À reprendre" if note["review"] == "REWORK" else "Mouvement à examiner"
+                caption = label + " · " + escape(note["note"])
         cards.append(f'<article><h2><i>{number:03}</i> {title} <b>{escape(row["lead"].title())}</b></h2>'
-                     f'{shot}</article>')
+                     f'{shot}<p>{caption}</p></article>')
     page = """<!doctype html><html lang="fr"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CyberCity 2085 · Arrivées</title>
@@ -67,7 +91,7 @@ input{font:inherit;background:#18243a;color:white;border:1px solid #547195;paddi
 h2{font-size:16px;margin:32px 0 10px}i,b{font:14px monospace}b{color:#70edda;float:right}
 img{width:100%;height:auto;display:block}small{margin-left:12px}
 </style><header><h1>CyberCity 2085 · Arrivées</h1>
-<input type="search" aria-label="Filtrer" placeholder="Carte ou agent"><small></small></header>
+<input type="search" aria-label="Filtrer" placeholder="Carte, agent ou observation"><small></small></header>
 <p>Étude de cadrage à 0,54 s, 2,10 s et 3,70 s. Validation artistique en cours.</p>
 """ + "\n".join(cards) + """
 <script>
