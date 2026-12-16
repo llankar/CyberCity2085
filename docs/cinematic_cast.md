@@ -662,3 +662,7 @@ One cool directional light restricted to the actor layer brings out the shoulder
 ### Rook sleeve crown and leather tabs v68
 
 At all three Data Vault samples the sleeve cap (red) broke through the epaulette (blue). Compress the crown by up to 17.5 mm without moving the lower welt. Run individual stitches along both edges and around the end of each tab. The regenerated ID views clear the top of the tabs. Small cap sections remain visible at the lower sleeve junction. The geometry test checks rest heights, not all skinned poses. Reopened the editable file and reviewed colour, clay, Arcade comparison and both sides of the four cuts in the silent montage. Global art approval remains open.
+
+### Coloured flecks at board scale v69
+
+Clamp the input to the cubic rim term before exponentiation. In a frozen Police Records camera, removing the rim and turning off MSAA separately suppressed the speckles. Keep antialiasing and preserve the original highlight at valid angles. Across 16 Idle phases the number of pixel samples with green or blue above red by more than 15 fell from 166 to 5 inside Longshot's crown and from 1 to 0 inside Rook's. The review sheet shows four phases before and after. The test checks the interior only. SDL logged a controller warning.

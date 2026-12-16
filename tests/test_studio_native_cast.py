@@ -158,6 +158,14 @@ def test_native_studio_cast(tmp_path, filename, render):
             wall = ImageStat.Stat(luminance.crop((1140, 199, 1160, 210)))
             assert 46 < sleeve.mean[0] < 80 and sleeve.stddev[0] > 12
             assert 97 < wall.mean[0] < 122
+            # At board scale the copper crowns are only a few pixels wide.
+            # Check the interiors so the blue wall cannot trigger the test.
+            for box in ((1110, 279, 1124, 292), (1195, 220, 1211, 232)):
+                crown = shot.crop(box).convert("RGB")
+                red, green, blue = crown.split()
+                assert ImageStat.Stat(red).mean[0] > 45
+                assert sum(max(g, b) > r + 15 for r, g, b in zip(
+                    red.tobytes(), green.tobytes(), blue.tobytes())) <= 1
     for i, name in enumerate(("rook", "longshot", "oracle", "null", "wraith-7")):
         assert f"CAST p{i} {name} " in log, log
         assert f"IMPACT p{i} true CoverStudy " in log, log

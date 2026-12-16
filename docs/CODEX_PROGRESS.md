@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Vingt et un groupes publies et verifies jusqu'a a3fbeca05. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-MATERIALS IN_PROGRESS. Cheveux v69. Reflets parasites reduits sur les meches et les tissus. 16 poses pour chaque personnage roux, 7 tests passes.
+
 - CINE-MATERIALS IN_PROGRESS. Rook v40. Haut des manches comprime sous les pattes en cuir, surpiqures en relief. Trois poses revues sur Data Vault. 29 tests cibles passes. Montage v68.
 
 - CINE-TACTICAL IN_PROGRESS. Lumiere tactique v67. Meilleure lisibilite des vetements. 154 tests passes, decors temoins stables, retour de la lumiere apres introduction.

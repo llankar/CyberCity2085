@@ -19,7 +19,9 @@ void fragment() {
 #ifdef TACTICAL
 	ALPHA = 1.0;
 #endif
-	float rim = pow(1.0 - abs(dot(VIEW, NORMAL)), 3.0);
+	// At subpixel strand edges MSAA can extrapolate the interpolated
+	// normal. A negative base for pow produces coloured specks.
+	float rim = pow(clamp(1.0 - abs(dot(VIEW, NORMAL)), 0.0, 1.0), 3.0);
 	if (cropped) {
 		vec2 grain_uv = vec2(UV.x * 7.0 - UV.y*.45, UV.y*.65);
 		float stubble = texture(surface_data,grain_uv).r;
