@@ -43,11 +43,29 @@ static func verify(scene, capture: String = "") -> bool:
 		var sidearm: String = scene.handoff.squad[i].get("sidearm_visual","")
 		if not sidearm.is_empty() and item != sidearm:
 			var first: Node3D = actor.get_meta("studio_driver").carry
+			var driver: Node = actor.get_meta("studio_driver")
+			var original := first.transform
 			field.sync_environment_actors(scene._unit_tokens,key,scene.handoff.squad[i].sidearm_action)
 			var second: Node3D = actor.get_meta("studio_driver").carry
 			if first.visible or not second.visible or second.get_meta("item_id") != sidearm:
 				push_error("Wrong secondary on "+key)
 				return false
+			if item in ["sniper_rifle","arc_caster","plasma_carbine"] and not driver is Robot:
+				if not second.transform.is_equal_approx(original) or not is_equal_approx(driver.sleeve_reach,.84):
+					push_error("Jump at start of switch "+key)
+					return false
+				driver.sync_pose(.10)
+				var middle := second.transform
+				if middle.is_equal_approx(original) or not is_equal_approx(driver.sleeve_reach,.605) or not check_carry(driver):
+					return false
+				installer.select_visual(actor,"")
+				if not first.transform.is_equal_approx(middle) or not is_equal_approx(driver.sleeve_reach,.605):
+					push_error("Interrupted switch popped "+key)
+					return false
+				driver.sync_pose(.21)
+				if not first.transform.is_equal_approx(original) or not check_carry(driver):
+					return false
+				installer.select_visual(actor,scene.handoff.squad[i].sidearm_action)
 			var clip := field.weapon_animation_action(key,scene.handoff.squad[i].sidearm_action,"fire") as String
 			field._update_actor_clip(actor,clip,true)
 			var animator: AnimationPlayer = field.actor_animation_player(key)
@@ -62,6 +80,11 @@ static func verify(scene, capture: String = "") -> bool:
 			field.sync_environment_actors(scene._unit_tokens,"p0","Move")
 			if not first.visible or second.visible:
 				push_error("Wrong return to primary on "+key)
+				return false
+			# The harness seeks clips without advancing the process clock.
+			# Finish the return before testing the settled walking pose.
+			owner.sync_pose(.21)
+			if not check_carry(owner):
 				return false
 		var other: Dictionary = token.unit_data.duplicate()
 		other.name = "Recruit"

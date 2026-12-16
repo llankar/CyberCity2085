@@ -2073,3 +2073,36 @@ renderer logged a null material on shutdown and GPU reported controller
 calibration errors. No campaign, packaged build or full suite run.
 Prior 122/122 native result predates these poses. Artistic approvals remain
 2/5 looks, 0/122 intros, 0/9 tasks. Next check switch transitions.
+
+### v273 - Interrupted changes and bridge approach
+
+Human changes between shared and single-hand poses take 0.20 seconds.
+Use local joint rotations from the displayed pose and interpolate the
+cloth response and accessory orientation too. The selected object updates
+immediately. A new selection starts at the displayed pose. Dedicated
+action clips take over immediately. Mechanical poses stay independent.
+
+E:/CyberCity2085-3d-runtime/previews/longshot-closeup/swap273.mp4 shows Rook
+then Longshot at half speed with the saved roster fixture gear260.json.
+The rig transition does not animate storage of the previous prop.
+bridgepair272.jpg shows the earlier bridge crop above the new view.
+Longshot with a long profile now gets a gradual 0.26 radian camera arc
+on bridge 15. The initial angle failed at frame 93. The revised shot
+keeps the full accessory inside 24 px margins across 101 frames and
+all 404 corner rays on the floor. GPU temple, seam and sleeve tests
+were moved with the camera, retaining their tolerances.
+
+With CYBERCITY_TEST_STUDIO_GPU=1 and Godot on PATH, run pytest
+tests/test_studio_native_cast.py -k 'test_native_studio_cast or
+longshot_bridge_arm or (arrival_returns_to_same_mission and check-shell)'
+as one line. The native harness initially sought the walking pose before
+the return transition elapsed. Now it asserts continuity, midpoint,
+reversal and completion before checking walking. Explicit bridge lead is
+Longshot. Reruns in bridgecast272.log
+and lens273.log passed 4 and 4 cases. Final sleeve interpolation checked
+by 3 repeated native cases in cast273.log and gear273.log on server room.
+Eight distinct cases passed, no skips. Controller calibration and dummy
+renderer material warnings remain. No live campaign or packaged test.
+Prior 122-map check predates these poses. 0/122 intros signed off,
+2/5 looks accepted, 0/9 tasks complete. Review other maps and the
+five dialogue shoulder silhouettes together.

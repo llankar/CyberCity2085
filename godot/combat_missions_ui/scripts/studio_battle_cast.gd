@@ -16,6 +16,8 @@ static func select_visual(actor: Node3D, selection: String) -> void:
 	var use_secondary := not selection.is_empty() and selection == str(actor.get_meta("studio_sidearm_action"))
 	var next: Node3D = actor.get_meta("studio_sidearm" if use_secondary else "studio_primary")
 	if driver.carry != next:
+		if driver is Human:
+			driver.begin_swap(next)
 		driver.carry.hide()
 		driver.carry = next
 		driver.sync_pose()

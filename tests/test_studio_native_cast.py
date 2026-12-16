@@ -582,30 +582,30 @@ def test_longshot_bridge_arm_and_temple_fade(tmp_path):
 
     frame = closing_frame(tmp_path, "cybercity_street_15_bridge_access.png", "longshot")
     # The dark sleeve must stay distinct from the temple under the sun.
-    temple = ImageStat.Stat(frame.crop((902, 349, 947, 379))).median
-    arm = ImageStat.Stat(frame.crop((950, 595, 1025, 670))).median
+    temple = ImageStat.Stat(frame.crop((901, 278, 938, 304))).median
+    arm = ImageStat.Stat(frame.crop((904, 470, 968, 531))).median
     assert 135 < temple[0] < 235 and temple[0] > temple[1] > temple[2]
     assert arm[2] > arm[1]+9 and arm[0] < temple[0]-55, (arm, temple)
     # Keep the lateral skin close to the portrait dye across the edge of
     # the projection. A warm orange patch appeared just before the ear.
-    cheek = ImageStat.Stat(frame.crop((876, 374, 898, 397))).median
+    cheek = ImageStat.Stat(frame.crop((877, 300, 897, 320))).median
     assert max(abs(a - b) for a, b in zip(cheek, temple)) < 34, (cheek, temple)
     # Compare the bottom of the undercut with exposed skin above the ear.
-    root, bare = [ImageStat.Stat(frame.crop((950, y, 971, y+5))).median for y in (336, 342)]
+    root, bare = [ImageStat.Stat(frame.crop((938, y, 954, y+5))).median for y in (275, 281)]
     assert max(abs(a - b) for a, b in zip(root, bare)) < 20, (root, bare)
     # Follow the same narrow column from the auburn crop to the temple.
     # An opaque hair cap leaves the middle sample as dark as the crown.
     hair, roots, skin = [
-        ImageStat.Stat(frame.crop((931, y, 942, y+4))).mean[0]
-        for y in (326, 336, 344)
+        ImageStat.Stat(frame.crop((921, y, 932, y+4))).mean[0]
+        for y in (265, 274, 282)
     ]
     assert hair + 25 < roots < skin - 15, (hair, roots, skin)
     # The inner lapel should retain its pebbled grain away from the piping.
-    lapel = ImageStat.Stat(frame.crop((1025, 440, 1070, 469)))
+    lapel = ImageStat.Stat(frame.crop((996, 366, 1039, 389)))
     assert 4.5 < lapel.stddev[0] < 12, lapel.stddev
     # The turned edge sits above the harness. Check the mauve thread
     # separately so its highlight cannot masquerade as leather grain.
-    seam = frame.crop((990, 425, 1058, 440))
+    seam = frame.crop((960, 354, 1030, 365))
     assert 20 < sum(r > 117 and r > g+18 for r, g, b in seam.getdata()) < 90
 
 
@@ -1226,6 +1226,7 @@ def test_native_studio_cast(tmp_path, filename, render):
     ("city_industrial_data_vault.png", "--check-footfall", None),
     ("city_exterior_neon_market_alley.png", "--check-footfall", None),
     ("city_exterior_billboard_avenue.png", "--check-border --check-footfall --check-shell", None),
+    ("cybercity_street_15_bridge_access.png", "--check-border --check-shell", None),
     ("city_interior_medical_clinic.png", "--check-footfall", None),
     ("city_district_holo_square.png", "--check-border", None),
     ("city_district_tech_market.png", "--check-border", None),
@@ -1296,6 +1297,7 @@ def test_arrival_returns_to_same_mission(tmp_path, filename, option, solo):
         assert f"FREEWAY_DIVIDERS {dividers}" in log and "ARRIVAL_FOCUS null" in log, log
     elif "--check-border" in option:
         lead = {"city_district_apartment_block.png": "wraith-7",
+                "cybercity_street_15_bridge_access.png": "longshot",
                 "wasteland_city_03_collapsed_overpass.png": "rook",
                 "wasteland_city_01_ruined_downtown.png": "rook",
                 "city_exterior_billboard_avenue.png": "null",

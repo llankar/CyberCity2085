@@ -48,6 +48,13 @@ var landing_pose := {}
 var landing_hips := Vector3.ZERO
 var hand_props: Node3D
 var carry: Node3D
+const SHARED_ITEMS := ["plasma_carbine","sniper_rifle","gravity_lance","pulse_rifle","arc_caster","flamethrower","combat_shotgun"]
+const SWAP_SECONDS := .20
+var swap_start := {}
+var swap_frame := Basis.IDENTITY
+var sleeve_reach := .37
+var swap_reach := .37
+var swap_time := 0.
 var holding := false
 var action_visual := false
 var arrival := false
@@ -240,6 +247,17 @@ func cover_pose(t: float, impact: float) -> void:
 		if holding and not action_visual and side == "R":
 			roll_sleeve(turn*wrist)
 
+func begin_swap(next: Node3D) -> void:
+	if not holding or (carry.get_meta("item_id") in SHARED_ITEMS) == (next.get_meta("item_id") in SHARED_ITEMS):
+		return
+	# Snapshot the displayed pose, including any interrupted blend.
+	for label in ["ArmL","ForearmL","ArmR","ForearmR"]:
+		var index := target.find_bone(label)
+		swap_start[index] = target.get_bone_pose_rotation(index)
+	swap_frame = arrival_transform.basis
+	swap_reach = sleeve_reach
+	swap_time = 0.
+
 func sync_pose(delta := 0.) -> void:
 	# Rook's catalogue rig additionally translates the entire skeleton.
 	# Only the studio solver should move it during planted actions.
@@ -251,6 +269,10 @@ func sync_pose(delta := 0.) -> void:
 		carry.visible = not arrival and (action_visual or player.assigned_animation in ["Idle","Walk","CoverStudy","Hit"])
 	var was_holding := holding
 	holding = (arrival and (carry != null or not get_parent().has_meta("studio_item"))) or (carry != null and carry.visible)
+	if not swap_start.is_empty():
+		swap_time += delta
+		if arrival or action_visual or not holding or swap_time >= SWAP_SECONDS:
+			swap_start.clear()
 	if holding != was_holding:
 		for part in curl_meshes:
 			part.set_blend_shape_value(part.find_blend_shape_by_name("Curl"),float(holding))
@@ -429,14 +451,21 @@ func shared_pose() -> Basis:
 	return frame
 
 func sync_hand_prop() -> void:
-	var shared := false
+	sleeve_reach = .37
 	if hand_props or holding:
 		var frame := source.get_bone_global_pose(joints.HandR).basis.orthonormalized()
 		if holding and not action_visual:
 			frame = Basis(Vector3.RIGHT,.08)
-			if carry and carry.get_meta("item_id") in ["plasma_carbine","sniper_rifle","gravity_lance","pulse_rifle","arc_caster","flamethrower","combat_shotgun"]:
+			if carry and carry.get_meta("item_id") in SHARED_ITEMS:
 				frame = shared_pose()
-				shared = true
+				sleeve_reach = .84
+			if not swap_start.is_empty():
+				var weight := smoothstep(0.,SWAP_SECONDS,swap_time)
+				for index: int in swap_start:
+					var start: Quaternion = swap_start[index]
+					target.set_bone_pose_rotation(index,start.slerp(target.get_bone_pose_rotation(index),weight))
+				frame = swap_frame.slerp(frame,weight)
+				sleeve_reach = lerpf(swap_reach,sleeve_reach,weight)
 		var arm := target.find_bone("ForearmR")
 		var deformation := target.get_bone_global_pose(arm)*target.get_bone_global_rest(arm).affine_inverse()
 		var palm := deformation * Vector3(-.434,1.052,.204)
@@ -446,7 +475,7 @@ func sync_hand_prop() -> void:
 		if hand_props:
 			hand_props.transform = arrival_transform
 	# Both elbows stay forward. Leave room for the cloth to flex in stride.
-	Human.gather_shoulders(target,shoulders,.84 if shared else .37)
+	Human.gather_shoulders(target,shoulders,sleeve_reach)
 
 func settle(phase: float) -> void:
 	# Retain the donor fall, then let the shoulders and hands come to rest.

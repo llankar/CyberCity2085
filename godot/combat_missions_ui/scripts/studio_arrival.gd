@@ -42,6 +42,7 @@ var guest_prop: Node3D
 var previous_clip: StringName
 var previous_time := 0.0
 var lower_arc := 0.
+var bridge_sweep := false
 var opening_scale := 1.
 var freeway := false
 var overpass := false
@@ -207,6 +208,8 @@ func begin(scene: Node) -> bool:
 	if guest_prop:
 		var mesh := guest_prop.get_child(0) as MeshInstance3D
 		var span := mesh.get_aabb().size.z
+		bridge_sweep = (scene.handoff.get("map",{}).get("key","") == "city-transit-cybercity-street-15-bridge-access"
+				and identity == "longshot" and span > .70)
 		if lower_arc > 0.:
 			lower_arc += clampf((span-.24) * (31. if identity == "wraith-7" else 23.),0.,13.)
 	fit_opening()
@@ -828,6 +831,10 @@ func frame_shot(time: float) -> void:
 		var rise := 2.12 if inner_lane else 1.89
 		camera.position = focus+axis*radius+Vector3.UP*lerpf(rise,.83,approach)
 		camera.fov = lerpf(36. if wide and not inner_lane else 34.,21.,approach)
+	if bridge_sweep:
+		# Swing around the actor before widening the lens, keeping the
+		# outer corner inside the narrow strip of pavement.
+		camera.position = focus+(camera.position-focus).rotated(Vector3.UP,.26*smoothstep(.72,3.55,time))
 	camera.look_at(focus)
 	if lower_arc > 0.:
 		var extra := lower_arc*smoothstep(.72 if robotic else 1.35,3.48 if robotic else 3.8,time)
