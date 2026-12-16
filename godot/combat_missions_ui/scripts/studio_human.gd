@@ -32,7 +32,9 @@ static func shoulder_panels(actor: Node3D) -> Dictionary:
 	for panel: MeshInstance3D in actor.find_children("Jacket*","MeshInstance3D",true,false):
 		for side in ["L","R"]:
 			if panel.get_blend_shape_count() and panel.find_blend_shape_by_name("Reach"+side) >= 0:
-				panels[side] = panel
+				if not panels.has(side):
+					panels[side] = []
+				panels[side].append(panel)
 	return panels
 
 static func gather_shoulders(rig: Skeleton3D, panels: Dictionary) -> void:
@@ -46,8 +48,9 @@ static func gather_shoulders(rig: Skeleton3D, panels: Dictionary) -> void:
 		var arm := rig.get_bone_global_pose(rig.find_bone("Arm"+side)).origin
 		var elbow := rig.get_bone_global_pose(rig.find_bone("Forearm"+side)).origin
 		var reach := (local*(elbow-arm).normalized()).z
-		var panel: MeshInstance3D = panels[side]
-		panel.set_blend_shape_value(panel.find_blend_shape_by_name("Reach"+side),smoothstep(-.13,.37,reach))
+		var amount := smoothstep(-.13,.37,reach)
+		for panel: MeshInstance3D in panels[side]:
+			panel.set_blend_shape_value(panel.find_blend_shape_by_name("Reach"+side),amount)
 
 static func moving_locks(actor: Node3D) -> Array[MeshInstance3D]:
 	var locks: Array[MeshInstance3D] = []

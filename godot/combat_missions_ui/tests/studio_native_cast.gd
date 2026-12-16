@@ -110,8 +110,16 @@ static func verify(scene, capture: String = "") -> bool:
 			if actor.get_meta("studio_identity") in ["rook","oracle","null"]:
 				if not driver.shoulders.has("L"):
 					return false
-				var panel: MeshInstance3D = driver.shoulders.L
-				sleeve.append(panel.get_blend_shape_value(panel.find_blend_shape_by_name("ReachL")))
+				var panels: Array = driver.shoulders.L
+				if panels.size() != (2 if actor.get_meta("studio_identity") == "rook" else 1):
+					return false
+				var value := -1.
+				for panel: MeshInstance3D in panels:
+					var weight := panel.get_blend_shape_value(panel.find_blend_shape_by_name("ReachL"))
+					if not is_finite(weight) or (value != -1. and not is_equal_approx(value,weight)):
+						return false
+					value = weight
+				sleeve.append(value)
 			drift = maxf(drift,planted.distance_to(foot_point(driver,"L")))
 		if not sleeve.is_empty():
 			sleeve.sort()

@@ -891,3 +891,7 @@ Rechecked all 122 native logs after tightening the assessor. Identical handoffs 
 ### Border framing v122
 
 The three-quarter opening lost a robot foot at frame 9 near the boundary. Start in profile with a narrower lens and a second row of clearance for the chassis. Rechecked 15 native missions, 12 focused tests passed with 77 deselected. Inspected six GPU strips, including boots on Medical Clinic and Penthouse Atrium and the lower margin on Civic Plaza. Combined six new and 18 earlier strips in arrival-gallery-122/index.html. Reviewed the transition to the board in longshot-closeup/clinic122.mp4 (1920x1080, 111 frames). Godot reported a USB gamepad setup error during capture. Controller input untested. Rook has an abrupt sleeve junction below the shoulder tab. No full campaign or package retest. Art remains open.
+
+### Rook armhole v123
+
+Rebuilt Rook.blend and the native GLB. The sleeve rolls back underneath the shoulder and deforms together with the existing shoulder folds. Both dialogue and mission probes check that paired panels follow the same arm. All 153 selected tests passed with GPU enabled. Compared frame 70 of the Medical Clinic entry before and after in sleeve123.png. A dark crease remains beneath the tab. Review the leather texture next. Captured clinic123.mp4 (111 frames) and rook-dialogue-v53 with and without textures (168 frames each), all 1080p. Gamepad initialization warning persists. No campaign or package retest. Art open.

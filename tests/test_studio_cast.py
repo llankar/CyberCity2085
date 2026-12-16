@@ -728,11 +728,14 @@ def test_knit_reaches_waist_and_necklace_extends_behind_neck(agent, knit, bindin
         assert chain["min"][2] < -.04 and chain["max"][2] > .1
 
 
-@pytest.mark.parametrize("agent,low,high", [("null", .003, .006), ("oracle", .006, .011)])
+@pytest.mark.parametrize("agent,low,high", [
+    ("null", .003, .006), ("oracle", .006, .011), ("rook", .004, .008)])
 def test_sleeve_reach_is_local_and_keeps_hardware_rigid(agent, low, high):
     meshes, vectors = facial_meshes(agent)
     sides = []
     for name, mesh in meshes.items():
+        if agent == "rook" and name.split(".")[0] == "Jacket saddle":
+            continue  # Separately measured below.
         for i, shape in enumerate(mesh.get("extras", {}).get("targetNames", [])):
             if not shape.startswith("Reach"):
                 continue

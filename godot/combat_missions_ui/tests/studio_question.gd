@@ -60,8 +60,15 @@ func check_shot(actor: String) -> bool:
 			for side in ["L","R"]:
 				if not stage.shoulders.has(side):
 					return false
-				var panel: MeshInstance3D = stage.shoulders[side]
-				var value := panel.get_blend_shape_value(panel.find_blend_shape_by_name("Reach"+side))
+				var panels: Array = stage.shoulders[side]
+				if panels.size() != (2 if actor == "rook" else 1):
+					return false
+				var value := -1.
+				for panel: MeshInstance3D in panels:
+					var weight := panel.get_blend_shape_value(panel.find_blend_shape_by_name("Reach"+side))
+					if value != -1. and not is_equal_approx(value,weight):
+						return false
+					value = weight
 				if not is_finite(value) or value < 0 or value > 1:
 					return false
 				if frame > 0 and absf(poses[frame-1][side]-value) > .12:

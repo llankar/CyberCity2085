@@ -98,6 +98,14 @@ def sleeve(side, fabric, lapel, ink, *, cut="leather"):
                 # Roll the sleeve head over the gusset on the outer arm.
                 # Leave the inner seam flat where it passes the chest.
                 fold += .082*math.exp(-((t-.23)/.17)**2)*max(0,-math.cos(a))**2
+            elif cut == "leather":
+                # Tuck the crown inside the yoke and roll the exposed
+                # hide back over the armhole instead of a hard crossing.
+                line = t-.345-.049*math.sin(2*a+.36*side)
+                fold += max(0,-math.cos(a))**2 * (
+                    .055*math.exp(-(line/.072)**2)
+                    -.072*math.exp(-((line+.122)/.102)**2)
+                    -.033*math.exp(-((line-.085)/.052)**2))
             if cut != "leather":
                 fold *= smooth(1.81,1.63,t)
             if reach:
@@ -114,7 +122,7 @@ def sleeve(side, fabric, lapel, ink, *, cut="leather"):
                     relief = .078*math.exp(-(bend_line/.067)**2)
                     relief -= .042*math.exp(-((bend_line-.078)/.044)**2)
                     relief += .047*math.exp(-((t-.805+.084*math.cos(2*a))/.061)**2)
-                fold += reach*gate*relief
+                fold += reach*gate*relief*(.72 if cut == "leather" else 1.)
             r = radius+lift+fold+.016*math.sin(7*a-4*t)
             p = center+r*(math.cos(a)*u+math.sin(a)*v)
             points.append((side*p[0],p[1],p[2]))
@@ -132,11 +140,10 @@ def sleeve(side, fabric, lapel, ink, *, cut="leather"):
 
     rows = [ring(t) for t in np.linspace(.03,1.87,96)]
     jacket_mesh = wrap("Jacket",rows,fabric)
-    if cut != "leather":
-        reached = [ring(t,reach=1) for t in np.linspace(.03,1.87,96)]
-        folds = np.array(reached)-np.array(rows)
-        folds = np.concatenate((folds,folds[:,:1]),axis=1)
-        reach_shape(jacket_mesh,side,folds if side > 0 else folds[:,::-1])
+    reached = [ring(t,reach=1) for t in np.linspace(.03,1.87,96)]
+    folds = np.array(reached)-np.array(rows)
+    folds = np.concatenate((folds,folds[:,:1]),axis=1)
+    reach_shape(jacket_mesh,side,folds if side > 0 else folds[:,::-1])
     for i in [3,5]:
         tube("Sleeve seam",[row[i] for row in rows],.019,lapel,bend)
     cuff = [ring(t,.038) for t in np.linspace(1.69,1.89,14)]
