@@ -1204,7 +1204,8 @@
         "v231. 6 passed, 0 failed or skipped, 142 deselected. Wraith-7 full figure frames 9-18, 404 floor rays, board reveal.",
         "v239. 18 passed, 192 deselected. Paired light and jaw motion. See cinematic_cast.md.",
         "v240. 4 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md.",
-        "v243. 18 passed, 192 deselected. Wraith studio and tactical armour, reactor and gesture. See cinematic_cast.md."
+        "v243. 18 passed, 192 deselected. Wraith studio and tactical armour, reactor and gesture. See cinematic_cast.md.",
+        "v244. 5 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend",
@@ -1259,7 +1260,13 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith243clay.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arcade243.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/review243.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith243work/bstrip.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith243work/bstrip.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/canal244.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cuts244.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast244.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-dialogue244.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/dialogue244-frames.csv",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/radio244.csv"
       ],
       "remaining": [
         "Refine reactor and optics glow, armour details and review silhouette.",
@@ -1295,7 +1302,8 @@
         "v231. Inspect reactor highlights and Longshot in Collapsed Overpass 08.",
         "v239. Inspect four cuts in the ensemble edit and revisit the reactor surface.",
         "v240. Review Null hair and collar, Oracle garment folds and robot reactor. Preserve Rook likeness.",
-        "v243. Check Wraith in the radio exchange. Review finish on the mantle and forearm."
+        "v243. Check Wraith in the radio exchange. Review finish on the mantle and forearm.",
+        "v244. Preserve Null and Rook. Check Longshot sleeve and collar relief, Oracle hair and Wraith forearm."
       ]
     },
     {
@@ -1387,7 +1395,8 @@
         "v232. 6 passed, 0 failed or skipped, 144 deselected. Longshot full figure frames 9-18, 404 floor rays, board reveal.",
         "v233. 6 passed, 0 failed or skipped, 146 deselected. Rook and Oracle full figure frames 9-18, 404 floor rays, board reveal.",
         "v240. 4 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md.",
-        "v241. 10 passed on retained renders, 354 deselected. See cinematic_cast.md."
+        "v241. 10 passed on retained renders, 354 deselected. See cinematic_cast.md.",
+        "v244. 5 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend",
@@ -1445,7 +1454,13 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/dialogue240-frames.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/radio240.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/canal240.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook226.mp4"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook226.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/canal244.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cuts244.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast244.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-dialogue244.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/dialogue244-frames.csv",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/radio244.csv"
       ],
       "remaining": [
         "Review jacket seam and hair silhouette during the turn. Artistic acceptance open.",
@@ -1483,7 +1498,8 @@
         "v232. Inspect paving and Rook in Flooded Civic Square 09.",
         "v233. Inspect Rook at Scavenger Plaza 10 and collar highlights.",
         "v240. Review Null hair and collar, Oracle garment folds and robot reactor. Preserve Rook likeness.",
-        "v241. Owner accepts Null and Rook close-up appearance. Keep v226. Separate tactical, animation and map reviews remain open."
+        "v241. Owner accepts Null and Rook close-up appearance. Keep v226. Separate tactical, animation and map reviews remain open.",
+        "v244. Preserve Null and Rook. Check Longshot sleeve and collar relief, Oracle hair and Wraith forearm."
       ]
     },
     {
@@ -1578,7 +1594,8 @@
         "v230. 9 passed, 0 failed or skipped, 137 deselected. Rook and Oracle full figure frames 9-18, 404 floor rays each, board reveal.",
         "v233. 6 passed, 0 failed or skipped, 146 deselected. Rook and Oracle full figure frames 9-18, 404 floor rays, board reveal.",
         "v240. 4 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md.",
-        "v242. 12 passed, 353 deselected. Jaw and lining over 168 poses, native server room arrival. See cinematic_cast.md."
+        "v242. 12 passed, 353 deselected. Jaw and lining over 168 poses, native server room arrival. See cinematic_cast.md.",
+        "v244. 5 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend",
@@ -1639,7 +1656,13 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle242clay.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arcade242.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs242.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/server242.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/server242.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/canal244.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cuts244.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast244.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-dialogue244.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/dialogue244-frames.csv",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/radio244.csv"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -1679,7 +1702,8 @@
         "v230. Inspect ground softness and Wraith-7 in Burned Market Block 07.",
         "v233. Inspect Rook at Scavenger Plaza 10 and collar highlights.",
         "v240. Review Null hair and collar, Oracle garment folds and robot reactor. Preserve Rook likeness.",
-        "v242. Review Oracle in the next cast cut. Hair tips and shoulder silhouette still differ from Arcade."
+        "v242. Review Oracle in the next cast cut. Hair tips and shoulder silhouette still differ from Arcade.",
+        "v244. Preserve Null and Rook. Check Longshot sleeve and collar relief, Oracle hair and Wraith forearm."
       ]
     },
     {
@@ -1764,7 +1788,8 @@
         "v209. 88 passed, 244 deselected. Native garage PASS after final sheen in arrival-null-209c/results.csv. Both 840-frame reels verified, dialogue hashes match.",
         "v225-226. Initial suite 287 passed, 62 skipped. GPU selection 21 passed. Geometry selection 5 passed. No failures. Separate runs overlap.",
         "v240. 4 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md.",
-        "v241. 10 passed on retained renders, 354 deselected. See cinematic_cast.md."
+        "v241. 10 passed on retained renders, 354 deselected. See cinematic_cast.md.",
+        "v244. 5 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Null.blend",
@@ -1806,7 +1831,13 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/dialogue240-frames.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/radio240.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/canal240.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null226.mp4"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null226.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/canal244.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cuts244.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast244.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-dialogue244.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/dialogue244-frames.csv",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/radio244.csv"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -1836,7 +1867,8 @@
         "v209. Review Null fringe clearance and Oracle collar. Recheck all maps with updated assets.",
         "v226. Maintain covered arms and torsos. Review cuffs, folds and collar in the remaining map arrivals with current models.",
         "v240. Review Null hair and collar, Oracle garment folds and robot reactor. Preserve Rook likeness.",
-        "v241. Owner accepts Null and Rook close-up appearance. Keep v226. Separate tactical, animation and map reviews remain open."
+        "v241. Owner accepts Null and Rook close-up appearance. Keep v226. Separate tactical, animation and map reviews remain open.",
+        "v244. Preserve Null and Rook. Check Longshot sleeve and collar relief, Oracle hair and Wraith forearm."
       ]
     },
     {
@@ -1933,7 +1965,8 @@
         "v236. 10 passed. 168 poses replayed backwards, peak jaw second difference 0.10632. See cinematic_cast.md.",
         "v237. 21 passed, Blender 4.5.9 packed face verified. See cinematic_cast.md.",
         "v238. 27 passed, Blender 4.5.9 packed face verified. See cinematic_cast.md.",
-        "v240. 4 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md."
+        "v240. 4 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md.",
+        "v244. 5 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-studio.mp4",
@@ -2013,7 +2046,13 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast240.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-dialogue240.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/dialogue240-frames.csv",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/radio240.csv"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/radio240.csv",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/canal244.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cuts244.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast244.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-dialogue244.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/dialogue244-frames.csv",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/radio244.csv"
       ],
       "remaining": [
         "Break up regular crown locks, vary gaze and develop distinct vowel poses. Recheck against the Arcade reference before artistic acceptance.",
@@ -2055,7 +2094,8 @@
         "v236. Refine hair volume and collar highlights against Arcade.",
         "v237. Compare beard and jawline with Arcade. Review remaining cylindrical highlights.",
         "v238. Review jaw and neck on profile shots, then the transition to Wraith-7 and mechanical reply.",
-        "v240. Review Null hair and collar, Oracle garment folds and robot reactor. Preserve Rook likeness."
+        "v240. Review Null hair and collar, Oracle garment folds and robot reactor. Preserve Rook likeness.",
+        "v244. Preserve Null and Rook. Check Longshot sleeve and collar relief, Oracle hair and Wraith forearm."
       ]
     },
     {

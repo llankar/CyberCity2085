@@ -1,5 +1,8 @@
 """Timing checks for the five-agent radio exchange."""
 import json
+import os
+from pathlib import Path
+import subprocess
 from unittest.mock import patch
 
 import pytest
@@ -26,3 +29,31 @@ def test_radio_edit_rejects_mistimed_or_scaled_master(change):
     with patch("subprocess.check_output", return_value=json.dumps({"streams": [stream | change]})):
         with pytest.raises(ValueError):
             verify("study.mp4", 840)
+
+
+@pytest.mark.skipif(not os.getenv("CYBERCITY_STUDIO_REEL_DIR"), reason="requires exported studio reels")
+def test_radio_edit_matches_reviewed_takes():
+    import numpy as np
+
+    root = Path(os.environ["CYBERCITY_STUDIO_REEL_DIR"])
+
+    def decode(name, count):
+        path = root / name
+        verify(path, count)
+        raw = subprocess.check_output([
+            "ffmpeg", "-v", "error", "-i", str(path), "-vf", "scale=240:136",
+            "-pix_fmt", "rgb24", "-f", "rawvideo", "-",
+        ])
+        return np.frombuffer(raw, dtype=np.uint8).reshape(count, 136, 240, 3)
+
+    sources = {"Longshot": "longshot238b", "Oracle": "oracle242", "Null": "null226",
+               "Wraith-7": "wraith243", "Rook": "rook226"}
+    reel = decode("canal244.mp4", 576)
+    offset = 0
+    for actor, start, end in TAKES:
+        take = decode(sources[actor] + ".mp4", 168)[start:end]
+        section = reel[offset:offset+len(take)]
+        error = np.abs(section.astype(np.int16)-take).mean(axis=(1, 2, 3))
+        assert error.max() < 2, (actor, offset + error.argmax(), error.max())
+        offset += len(take)
+    assert offset == len(reel)

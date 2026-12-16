@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Soixante et un groupes publies et verifies jusqu'a 8d9bcb0ce. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-LONGSHOT-STUDIO IN_PROGRESS. v244. Montage des cinq agents en 24 secondes, verification des 576 images. Voir cinematic_cast.md. Revoir le haut des manches de Longshot.
+
 - CINE-WRAITH-7-STUDIO IN_PROGRESS. v243. Reacteur jaune ambre, 18 tests passes. Voir cinematic_cast.md. Verifier les raccords du montage.
 
 - CINE-ORACLE-STUDIO IN_PROGRESS. v242. Plis du col et lumiere froide. 12 tests passes. Voir cinematic_cast.md. Revoir le reacteur de Wraith-7.

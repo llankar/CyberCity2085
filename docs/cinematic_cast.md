@@ -1788,3 +1788,22 @@ and texture-free scene loading and the centre and rim during the push-in.
 Full suite, packaged campaign and fresh map matrix not run. Earlier loads
 122/122. Close-up approvals 2/5, full tasks 0/9, intros approved 0/122.
 Full animation coverage unknown. Next review the five cuts together.
+
+### Radio exchange v244
+
+Updated the v240 edit with oracle242 and wraith243. Kept longshot238b,
+null226 and rook226. Same windows and subtitles. Silent 1080p24 reels
+in E:/CyberCity2085-3d-runtime/previews/longshot-closeup.
+Reviewed cuts244.png on both sides of all four cuts. No partial captions.
+The change from Wraith to Rook widens the shot. Longshot's sleeve still
+reads as smooth across the shoulder. Reviewed cast244.png from cast244.mp4
+(840 frames of Arcade, colour and clay). The 35 second cast-dialogue244.mp4
+matched 840/840 decoded frames (dialogue244-frames.csv). The 24 second
+canal244.mp4 had maximum per-frame mean absolute RGB error 0.314/255 at
+240x136 (radio244.csv). Set CYBERCITY_STUDIO_REEL_DIR to this directory
+and run python -m pytest -q tests/test_studio_dialogue_edit.py to compare
+all 576 frames directly with the individual takes. 5 passed, 0 failed
+or skipped. No full suite, packaged campaign or fresh native matrix.
+Prior map loads 122/122. Approved looks 2/5, approved intros 0/122,
+full tasks 0/9. Full animation coverage unknown. Next review Longshot's
+sleeve cap and collar against Arcade while preserving torso coverage.
