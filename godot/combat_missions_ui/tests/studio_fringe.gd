@@ -4,6 +4,22 @@ func _initialize() -> void:
 	review.call_deferred()
 
 func review() -> void:
+	for actor in ["longshot"]:
+		var shot = load("res://scenes/"+actor+"_studio.tscn").instantiate()
+		root.add_child(shot)
+		shot.set_process(false)
+		if shot.fringe.is_empty():
+			quit(1)
+			return
+		for time in [0.,1.1,2.1,6.9]:
+			shot.pose(time)
+			for strand: MeshInstance3D in shot.fringe:
+				var amplitude := strand.get_blend_shape_value(strand.find_blend_shape_by_name("Sway"))
+				if not is_finite(amplitude) or (time == 1.1 and amplitude < .68) or (time != 1.1 and absf(amplitude-.3) > .1):
+					quit(1)
+					return
+		print("CURL_SETTLED ",actor)
+		shot.free()
 	var stage = load("res://scenes/null_studio.tscn").instantiate()
 	root.add_child(stage)
 	stage.set_process(false)

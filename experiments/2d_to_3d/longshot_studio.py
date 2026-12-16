@@ -369,10 +369,12 @@ for i in range(354):
     path = []
     for t in np.linspace(0,1,25):
         a = side*(.63*spread+(math.pi-1.42*spread)*smooth(.09,.88,t))
-        h = .07+.18*t+(.84-.52*spread)*math.sin(t*math.pi)
-        thickness = .019+rise*math.sin(math.pi*t)**.86
-        x,y,z = scalp(a,h,thickness)
         arc = math.sin(math.pi*t)
+        wave = math.sin(27*u+4*t)
+        h = .07+.18*t+(.84-.52*spread+.049*wave)*arc
+        a += (.1*wave+.069*math.sin(11*u-6*t))*arc
+        thickness = .019+(rise+.034*math.cos(19*u+3*t))*arc**.86
+        x,y,z = scalp(a,h,thickness)
         drift = .24*math.sin(1.75*math.pi*t)*arc*(1-spread**2)
         path.append((x+.10*(1-t)**3-drift,y+.12*(1-t)*arc,z))
     tube("Lock",comb(path),random.uniform(.005,.016),random.choice(hair),"Head",True)
@@ -416,6 +418,7 @@ for side, count in ((-1, 255), (1, 135)):
         crest += .068*math.sin(18*u)+.11*u
         end = 7.04 + .36*u if loose else 7.29 + .55*u
         start = .15 + side*(.13*u + random.uniform(-.055,.055))
+        curl = .072*math.sin(22*u+side)
         reach = (.57 if left else .71) + random.uniform(-.06,.06)
         if loose and not left:
             end -= .23
@@ -423,13 +426,15 @@ for side, count in ((-1, 255), (1, 135)):
         depth = 1.45-.24*u+random.uniform(-.03,.03)
         controls = [
             (start,7.42+high+.11*u,1.204-.13*u),
-            (start+.16*side*u,crest,depth+.17+.055*math.cos(17*u)),
-            (side*reach,crest-.18,depth),
-            (side*(reach+.04),end,depth-.03 if loose else .75-.46*u)]
+            (start+.16*side*u+curl,crest,depth+.17+.055*math.cos(17*u)),
+            (side*reach-curl,crest-.18+curl,depth),
+            (side*(reach+.04)+curl,end+curl,depth-.03 if loose else .75-.46*u)]
         path = [tuple(sum(math.comb(3,k)*t**k*(1-t)**(3-k)*np.array(p)
                           for k,p in enumerate(controls))) for t in np.linspace(0,1,24)]
-        tube("Lock",path,random.uniform(.002,.006) if loose else random.uniform(.004,.015),
-             random.choice(hair[1:]),"Head",True)
+        strand = tube("Lock",path,random.uniform(.002,.006) if loose else random.uniform(.004,.015),
+                      random.choice(hair[1:]),"Head",True)
+        if loose:
+            strand["motion"] = "Curl"
 
 shade_locks()
 export_actor(hair)

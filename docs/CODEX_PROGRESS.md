@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Vingt-six groupes publies et verifies jusqu'a 494819a5d. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-LONGSHOT-STUDIO / CINE-MATERIALS IN_PROGRESS. v98. Longshot v38. Meches animees et raccord frontal corrige. 45 tests puis controle GPU de la tempe passe.
+
 - CINE-LONGSHOT-STUDIO / CINE-MATERIALS IN_PROGRESS. v97. Longshot v35. Coupe en degrade et matieres du gilet, profil du bras corrige apres echec du test transversal. 42 tests passes. Montage v97.
 
 - CINE-LONGSHOT-STUDIO / CINE-MATERIALS IN_PROGRESS. v95. Longshot v33. Deltoides remodeles, 32 vues en marche et comparaison avant/apres. 13 tests passes. Montage 1080p v95.

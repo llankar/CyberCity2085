@@ -17,6 +17,12 @@ uniform bool rubber;
 uniform bool trousers;
 uniform sampler2D surface_data : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float density = 4.0;
+varying float distance_from_part;
+
+void vertex() {
+	// Compute before interpolation across the wrapped U seam at the brow.
+	distance_from_part = min(UV.x,1.-UV.x);
+}
 
 void fragment() {
 #ifdef TACTICAL
@@ -36,10 +42,13 @@ void fragment() {
 			// Filter the shaved roots in scalp coordinates. Avoid alpha
 			// sorting against the locks when the head turns.
 			float height = 1.-UV.y;
-			float sides = smoothstep(.08,.22,min(UV.x,1.-UV.x));
+			float sides = smoothstep(.08,.22,distance_from_part);
 			float edge = height / mix(.058,.184,sides);
 			float follicles = texture(surface_data,grain_uv*vec2(1.75,2.)).b;
-			float coverage = smoothstep(-.075,.94,edge+.91*(follicles-.5));
+			// The frontal roots are underneath the swept fringe. Keep
+			// them dark so a skin-coloured line cannot split the layers.
+			float coverage = mix(1.,smoothstep(-.075,.94,edge+.91*(follicles-.5)),
+					smoothstep(.04,.165,distance_from_part));
 			vec3 scalp = vec3(.45,.239,.149);
 			stubble_color = mix(scalp,roots,coverage);
 			EMISSION = scalp*.16*(1.-coverage);

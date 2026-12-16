@@ -4,6 +4,7 @@ func _ready() -> void:
 	setup_human("longshot_studio.glb")
 
 func pose(t: float) -> void:
+	settle_curl(t,.8,3.3)
 	var push := smoothstep(0.0, 7.0, t)
 	var lift := smoothstep(0.8, 2.6, t)
 	var breath := sin(t * 1.68)

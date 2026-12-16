@@ -15,6 +15,18 @@ def fringe_motion(obj):
     # The displacement tapers to zero before the roots and shaved sides.
     obj.shape_key_add(name="Basis")
     key = obj.shape_key_add(name="Sway")
+    if obj["motion"] == "Curl":
+        # V is the distance along each lock before glTF flips the axis.
+        # Pin the roots and rotate the loose ends about a point above the brow.
+        uv = obj.data.uv_layers[0].data
+        for loop in obj.data.loops:
+            i = loop.vertex_index
+            x, z, y = obj.data.vertices[i].co
+            angle = .152*smooth(.37,1.,uv[loop.index].uv.y)
+            drop = max(0.,1.61-y)
+            key.data[i].co.x = x-drop*math.sin(angle)
+            key.data[i].co.z = y+drop*(1.-math.cos(angle))
+        return
     for v in key.data:
         x, z, y = v.co*10
         y -= 8.1676

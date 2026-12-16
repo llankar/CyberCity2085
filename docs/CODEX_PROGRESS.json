@@ -61,7 +61,9 @@
         "godot/combat_missions_ui/tests/studio_question.gd",
         "godot/combat_missions_ui/scripts/null_studio.gd",
         "godot/combat_missions_ui/scripts/oracle_studio.gd",
-        "experiments/2d_to_3d/studio_groom.py"
+        "experiments/2d_to_3d/studio_groom.py",
+        "godot/combat_missions_ui/scripts/longshot_studio.gd",
+        "godot/combat_missions_ui/tests/studio_fringe.gd"
       ],
       "tests": [
         "Four 1024 square packed RGBA maps verified. Native Godot shots recorded.",
@@ -102,7 +104,8 @@
         "v92. 97 studio tests during iteration. After final Oracle flap, 22 passed 169 deselected on sleeve, dialogue_motion, oracle_back_flap, holo_square, tactical_studio_rigs, native_studio_cast, cover_fold or oracle_shot. Staged mission 1 passed 18 deselected. No final failures or skips.",
         "v94: 22 selected tests passed, zero failures or skips, 30 deselected. Bridge Access 101 frames at 1080p, 404 rays, cast 5 plus support in payload, save hash unchanged.",
         "v95: 13 Longshot tests passed, 48 deselected, 0 failed or skipped. Both shoulders sampled along rest axis. Dialogue colour and clay 168 frames each, arrival 101 frames and 404 rays. Save hash unchanged.",
-        "v97: 42 passed, 155 deselected, 0 failed or skipped in final GPU selection. Corrected initial taper regression. Both 168-frame clips and 101-frame Bridge Access probe verified at 1080p. Save unchanged."
+        "v97: 42 passed, 155 deselected, 0 failed or skipped in final GPU selection. Corrected initial taper regression. Both 168-frame clips and 101-frame Bridge Access probe verified at 1080p. Save unchanged.",
+        "v98: 45 passed in targeted selection before final shader adjustment, 153 deselected. Bridge arm and fade GPU test rerun after fix passed. 168 frames per final clip."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -148,7 +151,8 @@
         "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend and Null.blend. E:/CyberCity2085-3d-runtime/previews/longshot-closeup/seam96.png, reach96-oracle.png, cycle92-oracle.png, cycle92-null.png, oracle-dialogue-v39.mp4, null-dialogue-v46.mp4 and clay counterparts, cast-five-v92.mp4, cuts92.png and arcade-five-v92.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/bridge94-comparison.png and bridge94hd.mp4, frame 88 and six stages examined.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{shoulder95.png,arm95.png,longshot-dialogue-v33.mp4,longshot-dialogue-v33-clay.mp4,cast-five-v95.mp4,arcade-five-v95.png,bridge95hd.mp4}",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{fade97.png,vest97.png,arm97.png,bridge97hd.mp4,cast-five-v97.mp4,arcade-five-v97.png,longshot-dialogue-v35.mp4,longshot-dialogue-v35-clay.mp4}"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{fade97.png,vest97.png,arm97.png,bridge97hd.mp4,cast-five-v97.mp4,arcade-five-v97.png,longshot-dialogue-v35.mp4,longshot-dialogue-v35-clay.mp4}",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{longshot-hair38.png,longshot-dialogue-v38.mp4,longshot-dialogue-v38-clay.mp4}"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -188,7 +192,8 @@
         "Check sleeve joins under stronger reach and impact angles. Review rear oilskin detail, current campaign builds and alternative teams. 0 of 5 final artistic approvals.",
         "Review Longshot hairline and shoulder volume, darker maps and other formations. No final art approval.",
         "Review hard hairline, vest surface and anatomy in more lighting. Other missions and final art acceptance open.",
-        "Break up uniform top locks and bright frontal roots, review Rook and Oracle against Arcade, check all revised models across missions and packaged runtime."
+        "Break up uniform top locks and bright frontal roots, review Rook and Oracle against Arcade, check all revised models across missions and packaged runtime.",
+        "Review strand thickness and remaining rigidity across other lighting. Verify tactical curl range and other agents."
       ]
     },
     {
@@ -809,7 +814,8 @@
         "godot/combat_missions_ui/tests/studio_question.gd",
         "docs/cinematic_cast.md",
         "experiments/2d_to_3d/studio_outerwear.py",
-        "godot/combat_missions_ui/scripts/studio_materials.gd"
+        "godot/combat_missions_ui/scripts/studio_materials.gd",
+        "godot/combat_missions_ui/tests/studio_fringe.gd"
       ],
       "tests": [
         "python -m pytest -q tests/test_longshot_closeup.py tests/test_longshot_studio.py - 5 passed",
@@ -829,7 +835,8 @@
         "31 Longshot tests passed, 106 deselected. Measured bilateral location and depth of shoulder shells. Colour and clay 1920x1080 168 frames at 24 fps each.",
         "184 passed across complementary selections (169 + 15), no failures or skips. Staged Police Records passed separately. 168 frames per 1080p Oracle render and comparison, 840 decoded for cast edit.",
         "v95: 13 Longshot tests passed, 48 deselected, 0 failed or skipped. Both shoulders sampled along rest axis. Dialogue colour and clay 168 frames each, arrival 101 frames and 404 rays. Save hash unchanged.",
-        "v97: 42 passed, 155 deselected, 0 failed or skipped in final GPU selection. Corrected initial taper regression. Both 168-frame clips and 101-frame Bridge Access probe verified at 1080p. Save unchanged."
+        "v97: 42 passed, 155 deselected, 0 failed or skipped in final GPU selection. Corrected initial taper regression. Both 168-frame clips and 101-frame Bridge Access probe verified at 1080p. Save unchanged.",
+        "v98: 45 passed in targeted selection before final shader adjustment, 153 deselected. Bridge arm and fade GPU test rerun after fix passed. 168 frames per final clip."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-studio.mp4",
@@ -861,7 +868,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-finish-v32.png and longshot-dialogue-v32.mp4 with -clay.mp4. Longshot.blend rebuilt.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-five-v84.mp4, oracle-dialogue-v36.mp4, oracle-dialogue-v36-clay.mp4, wardrobe-v84.mp4, arcade-five-v84.png, arrival84.png, cuts84.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{shoulder95.png,arm95.png,longshot-dialogue-v33.mp4,longshot-dialogue-v33-clay.mp4,cast-five-v95.mp4,arcade-five-v95.png,bridge95hd.mp4}",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{fade97.png,vest97.png,arm97.png,bridge97hd.mp4,cast-five-v97.mp4,arcade-five-v97.png,longshot-dialogue-v35.mp4,longshot-dialogue-v35-clay.mp4}"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{fade97.png,vest97.png,arm97.png,bridge97hd.mp4,cast-five-v97.mp4,arcade-five-v97.png,longshot-dialogue-v35.mp4,longshot-dialogue-v35-clay.mp4}",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{longshot-hair38.png,longshot-dialogue-v38.mp4,longshot-dialogue-v38-clay.mp4}"
       ],
       "remaining": [
         "Break up regular crown locks, vary gaze and develop distinct vowel poses. Recheck against the Arcade reference before artistic acceptance.",
@@ -878,7 +886,8 @@
         "Check outer hardware in mission lighting. Enamel is brighter than Arcade, clothing approval pending.",
         "Investigate lining edge at Oracle neck, accent intensity, remaining map art and installed campaign. No final approval.",
         "Review hard hairline, vest surface and anatomy in more lighting. Other missions and final art acceptance open.",
-        "Break up uniform top locks and bright frontal roots, review Rook and Oracle against Arcade, check all revised models across missions and packaged runtime."
+        "Break up uniform top locks and bright frontal roots, review Rook and Oracle against Arcade, check all revised models across missions and packaged runtime.",
+        "Review strand thickness and remaining rigidity across other lighting. Verify tactical curl range and other agents."
       ]
     },
     {

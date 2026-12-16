@@ -56,6 +56,15 @@ static func moving_locks(actor: Node3D) -> Array[MeshInstance3D]:
 			locks.append(strand)
 	return locks
 
+func settle_curl(t: float, onset: float, second: float) -> void:
+	# Evaluate the damped response from shot time so a seek and playback
+	# give the same pose. The smaller return follows the second gesture.
+	var turn_time := maxf(0., t-onset-.10)
+	var recovery := maxf(0., t-second-.08)
+	var swing := sin(6.7*turn_time)*exp(-2.28*turn_time)
+	var rebound := sin(7.1*recovery)*exp(-2.52*recovery)
+	sway(fringe,.30+.88*swing-.37*rebound,0.)
+
 static func sway(locks: Array[MeshInstance3D], weight: float, veil: float) -> void:
 	for strand in locks:
 		var amount := veil if strand.name.begins_with("Lock Veil") else weight

@@ -561,6 +561,25 @@ def test_centre_lips_touch_then_release(agent):
         assert lo < upper - lower < hi
 
 
+@pytest.mark.parametrize("agent", ["longshot"])
+def test_short_curls_pin_roots_and_move_tips(agent):
+    meshes, vectors = facial_meshes(agent)
+    travel = []
+    for name, mesh in meshes.items():
+        if not name.startswith("Lock Curl"):
+            continue
+        prim, = mesh["primitives"]
+        sway = prim["targets"][mesh["extras"]["targetNames"].index("Sway")]
+        uv = vectors(prim["attributes"]["TEXCOORD_0"], 2)
+        deltas = vectors(sway["POSITION"], 3)
+        for (_, v), (dx, dy, dz) in zip(uv, deltas, strict=True):
+            if v > .64:
+                assert (dx, dy, dz) == (0., 0., 0.)
+            if v < .05:
+                travel.append(abs(dx))
+    assert travel and .004 < max(travel) < .02
+
+
 def test_null_fringe_moves_only_below_the_hairline():
     meshes, vectors = facial_meshes("null")
     groups = set()
