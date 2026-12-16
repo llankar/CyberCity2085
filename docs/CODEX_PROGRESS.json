@@ -72,7 +72,8 @@
         "godot/combat_missions_ui/scripts/studio_stride.gd",
         "godot/combat_missions_ui/tests/studio_lapel.gd",
         "godot/combat_missions_ui/cinematics/materials/longshot_ink.svg",
-        "godot/combat_missions_ui/tests/studio_oracle_jaw.gd"
+        "godot/combat_missions_ui/tests/studio_oracle_jaw.gd",
+        "docs/reports/cinematic_cast_205.md"
       ],
       "tests": [
         "Four 1024 square packed RGBA maps verified. Native Godot shots recorded.",
@@ -167,7 +168,8 @@
         "v185. 20 passed, 285 deselected. Clay v184 and v185 SHA256 identical.",
         "v186. 45 passed, 260 deselected. Root highlight count 12 to 0.",
         "v187. 10 passed, 295 deselected after correcting duplicate variable in the probe. 10 upper garment pieces verified.",
-        "v204. 21 Wraith and lab tests passed, 298 deselected. Both HD movies verified 168 frames."
+        "v204. 21 Wraith and lab tests passed, 298 deselected. Both HD movies verified 168 frames.",
+        "v205. 26 passed 294 deselected. Native lab return passed on recheck. 840 dialogue frames verified."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -267,7 +269,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith185hd-color.mp4, wraith185hd-clay.mp4, wraith185.png, wraith185apt.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null186hd-color.mp4, null186hd-clay.mp4, null186arcade.png, null186b-mini.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null187hd-color.mp4, null186hd-clay.mp4, null187arcade.png, freeway187.mp4, freeway187detail043.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare204.png, wraith204hd-color.mp4, wraith204hd-clay.mp4, wraith204-trio.mp4"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare204.png, wraith204hd-color.mp4, wraith204hd-clay.mp4, wraith204-trio.mp4",
+        "docs/reports/cinematic_cast_205.md, E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith205bhd-color.mp4, shoulder205b-compare.mp4, cast205.mp4, cast-dialogue205.mp4"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -361,7 +364,8 @@
         "v185. Check lower armour and reactor bloom across the remaining maps.",
         "v186. Check jacket grain, webbing and neck in the latest pose.",
         "v187. Check the grey platform in the freeway opener, silhouette of the hand and continuity of hair tips.",
-        "v204. Address shoulder glare, reactor halo, lower body and revisit map lighting."
+        "v204. Address shoulder glare, reactor halo, lower body and revisit map lighting.",
+        "v205. Review shoulder silhouette, leg motion, Longshot garment and replay native matrix after material changes."
       ]
     },
     {
@@ -445,7 +449,9 @@
         "experiments/2d_to_3d/studio_groom.py",
         "godot/combat_missions_ui/tests/studio_fringe.gd",
         "docs/reports/cinematic_native_201.csv",
-        "godot/combat_missions_ui/shaders/studio_lab_cabinet.gdshader"
+        "godot/combat_missions_ui/shaders/studio_lab_cabinet.gdshader",
+        "godot/combat_missions_ui/tests/studio_listen.gd",
+        "docs/reports/cinematic_cast_205.md"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -527,7 +533,8 @@
         "v199. 23 Wraith and native cast tests passed, 294 deselected. First 8 matrix failures reproduced and passed on recheck.",
         "v201. Reassessed all raw logs against the current catalogue. 114 initial PASS and 8 initial failures rerun with 8 PASS. Native, playback and tactical 122/122. Art NOT VERIFIED.",
         "v202. 8 GPU tests passed 118 deselected. 5/5 native threshold routes passed. 122 gallery hashes checked.",
-        "v203. 3 GPU passed, 124 deselected. Native recheck 1/1. 122 strip hashes."
+        "v203. 3 GPU passed, 124 deselected. Native recheck 1/1. 122 strip hashes.",
+        "v205. 26 passed 294 deselected. Native lab return passed on recheck. 840 dialogue frames verified."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -609,7 +616,8 @@
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-24-recheck/results.csv, longshot-closeup/check_blends199.json",
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-24 and arrival-matrix-24-recheck. docs/reports/cinematic_native_201.csv indexes the 122 log files by SHA256.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/lobby202.mp4, lobby202b.png, arrival-lobby-202-native/results.csv, arrival-gpu-37/index.html",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/lab203.mp4, arrival-gpu-38/index.html, arrival-lab-203-native/results.csv"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/lab203.mp4, arrival-gpu-38/index.html, arrival-lab-203-native/results.csv",
+        "docs/reports/cinematic_cast_205.md, E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith205bhd-color.mp4, shoulder205b-compare.mp4, cast205.mp4, cast-dialogue205.mp4"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -687,7 +695,8 @@
         "v199. Finish matrix and assess the raw logs separately from artistic reviews.",
         "v201. Review the Corporate Lobby counter behind Longshot. Validate campaign, packaged build, equipment and other squad paths and artistic coverage.",
         "v202. Check centre tiles, then Wraith laboratory worktops.",
-        "v203. Floor blur, pale plinths, chest finish and alternate squads remain open."
+        "v203. Floor blur, pale plinths, chest finish and alternate squads remain open.",
+        "v205. Review shoulder silhouette, leg motion, Longshot garment and replay native matrix after material changes."
       ]
     },
     {
@@ -989,7 +998,8 @@
         "experiments/2d_to_3d/studio_outerwear.py",
         "godot/combat_missions_ui/cinematics/null_studio.glb",
         "godot/combat_missions_ui/shaders/studio_reflections.gdshader",
-        "docs/reports/cinematic_cast_200.md"
+        "docs/reports/cinematic_cast_200.md",
+        "docs/reports/cinematic_cast_205.md"
       ],
       "tests": [
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 13 passed, 0 failed or skipped. Both Wraith films 168 decoded frames each at 1920x1080. Reviewed 0,31,74,89,118,167 and colour/clay at 2.4s.",
@@ -1020,7 +1030,8 @@
         "v185. 20 passed, 285 deselected. Clay v184 and v185 SHA256 identical.",
         "v199. 23 Wraith and native cast tests passed, 294 deselected. First 8 matrix failures reproduced and passed on recheck.",
         "v200. Decoded ten 1080p24 films of 168 frames and two 840-frame assemblies. Verified 840/840 full-frame hashes against the five colour sources.",
-        "v204. 21 Wraith and lab tests passed, 298 deselected. Both HD movies verified 168 frames."
+        "v204. 21 Wraith and lab tests passed, 298 deselected. Both HD movies verified 168 frames.",
+        "v205. 26 passed 294 deselected. Native lab return passed on recheck. 840 dialogue frames verified."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend",
@@ -1055,7 +1066,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith185hd-color.mp4, wraith185hd-clay.mp4, wraith185.png, wraith185apt.png",
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-24-recheck/results.csv, longshot-closeup/check_blends199.json",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast200.mp4, cast-dialogue200.mp4, dialogue200-frames.csv, cast-dialogue200.png, caption200.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare204.png, wraith204hd-color.mp4, wraith204hd-clay.mp4, wraith204-trio.mp4"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare204.png, wraith204hd-color.mp4, wraith204hd-clay.mp4, wraith204-trio.mp4",
+        "docs/reports/cinematic_cast_205.md, E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith205bhd-color.mp4, shoulder205b-compare.mp4, cast205.mp4, cast-dialogue205.mp4"
       ],
       "remaining": [
         "Refine reactor and optics glow, armour details and review silhouette.",
@@ -1086,7 +1098,8 @@
         "v185. Check lower armour and reactor bloom across the remaining maps.",
         "v199. Finish matrix and assess the raw logs separately from artistic reviews.",
         "v200. See docs/reports/cinematic_cast_200.md for remaining actor-specific art checks.",
-        "v204. Address shoulder glare, reactor halo, lower body and revisit map lighting."
+        "v204. Address shoulder glare, reactor halo, lower body and revisit map lighting.",
+        "v205. Review shoulder silhouette, leg motion, Longshot garment and replay native matrix after material changes."
       ]
     },
     {

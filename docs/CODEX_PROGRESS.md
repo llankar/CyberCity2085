@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Cinquante-deux groupes publies et verifies jusqu'a 1c9d418b8. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-WRAITH-7-STUDIO / CINE-MATERIALS IN_PROGRESS. v205. Reflet de l'epaule et lumiere du reacteur. 26 tests passes. Revue des cinq agents synchronisee.
+
 - CINE-WRAITH-7-STUDIO / CINE-MATERIALS IN_PROGRESS. v204. Eclats ocres du plastron, 21 tests passes, couleur et geometrie 1080p comparees au portrait robot_66.
 
 - CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v203. Paillasses ouest de Wraith-7. 3 tests GPU passes et retour natif verifie.

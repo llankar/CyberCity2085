@@ -12,7 +12,7 @@ func review() -> void:
 	var args := OS.get_cmdline_user_args()
 	if not args.is_empty():
 		var sheet := Image.create_empty(3*480,4*270,false,Image.FORMAT_RGB8)
-		var times := [.45,.94,1.18,1.4,1.64,1.94,2.52,3.21,3.57,3.88,4.21,5.08]
+		var times := [.45,25./24.,1.18,1.4,1.64,1.94,2.52,3.21,3.57,3.88,4.21,5.08]
 		for i in times.size():
 			shot.pose(times[i])
 			await process_frame
@@ -60,6 +60,10 @@ func review() -> void:
 	var initial: Transform3D = shot.palm.global_transform
 	for frame in 168:
 		shot.pose(frame/24.)
+		if not shot.spill or not is_equal_approx(shot.spill.light_energy, .62*shot.core.emission_energy_multiplier):
+			push_error("Detached reactor light at frame %d" % frame)
+			quit(1)
+			return
 		var line_active := frame >= 47 and frame < 108
 		if line_active:
 			for point in emitter:

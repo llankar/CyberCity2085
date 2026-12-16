@@ -1225,3 +1225,7 @@ Reviewed 20 samples of 111 frames including the tactical return and 404 floor ra
 ### Wraith-7 mantle v204
 
 The mantle has separate finishes from the helmet. At 5.5 seconds the 60 by 46 patch shows 213 ochre pixels and 71 dark pits, previously zero each. Removed a continuous orange rim after visual comparison. No geometry change. CYBERCITY_TEST_STUDIO_GPU=1 with pytest on test_studio_cast.py and test_studio_native_cast.py filtered by wraith or west_lab_benches gave 21 passes, 0 failures, 0 skips and 298 deselected. The default 720p movie was superseded by two isolated 1920x1080 viewport renders at 24 fps. Inspected six paired samples and compared against robot_66 in the 168-frame trio. A bright shoulder reflection at about one second and weak reactor spill remain. The gallery and native matrix predate this change. 0/9 tasks, 0/5 characters and 0/122 intros signed off. Full animation count unknown. SDL controller and packaged campaign not verified.
+
+### Wraith-7 guard and reactor v205
+
+Reduced flash while retaining scratched metal. Tested both colour and clay, six paired poses in 1080p and a ten-frame shoulder sample. See docs/reports/cinematic_cast_205.md for the failed duplicate check and verified fix. GPU selection wraith or partial_studio_formation or west_lab_benches on both studio test files passed 26 with no failures or skips and 294 deselected. One lab recheck, prior 122/122 matrix predates these materials. 0/9 tasks, 0/5 characters and 0/122 intros approved. Animation coverage unknown. SDL controller and packaged campaign not verified.

@@ -65,13 +65,24 @@ static func verify(scene, capture: String = "") -> bool:
 					if mat.get_shader_parameter("enamel") != (source.resource_name == "Ochre enamel"):
 						push_error("Incorrect enamel mask on "+mesh.name)
 						return false
-					if finishes.get(source.resource_name,mat) != mat:
-						push_error("Duplicate tactical material "+source.resource_name)
+					var mantle := mesh.name.begins_with("Mantle shell") or mesh.name.begins_with("Mantle facing")
+					if mat.get_shader_parameter("mantle") != mantle:
+						push_error("Incorrect mantle patina on "+mesh.name)
 						return false
-					finishes[source.resource_name] = mat
+					var guard := mesh.name.begins_with("Guard ") or mesh.name.begins_with("Shoulder guard") or mesh.name.begins_with("Shoulder inset")
+					if mat.get_shader_parameter("guard") != guard:
+						push_error("Incorrect shoulder finish on "+mesh.name)
+						return false
+					var finish := source.resource_name + (" mantle" if mantle else "") + (" guard" if guard else "")
+					if finishes.get(finish,mat) != mat:
+						push_error("Duplicate tactical material "+finish)
+						return false
+					finishes[finish] = mat
 				textured += 1
 		if actor.get_meta("studio_identity") == "wraith-7":
-			var expected := ["Carbon","Titanium","Violet","Aubergine","Brass","Ceramic","Palladium","Ochre enamel"]
+			var expected := ["Carbon","Titanium","Violet","Aubergine","Brass","Ceramic","Palladium","Ochre enamel",
+				"Palladium mantle","Violet mantle","Carbon guard","Aubergine guard",
+				"Brass guard","Titanium guard","Ceramic guard"]
 			if finishes.size() != expected.size() or not finishes.has_all(expected):
 				push_error("Unexpected armour finishes "+str(finishes.keys()))
 				return false

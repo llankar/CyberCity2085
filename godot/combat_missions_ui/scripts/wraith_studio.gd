@@ -14,6 +14,7 @@ var tips: Array[Node3D] = []
 var lenses: Array[StandardMaterial3D] = []
 var core: StandardMaterial3D
 var glow := OmniLight3D.new()
+var spill: OmniLight3D
 var caption_shade := TextureRect.new()
 
 func _ready() -> void:
@@ -43,16 +44,17 @@ func _ready() -> void:
 		panels.shader = preload("res://shaders/studio_reflections.gdshader")
 		reflections = Sky.new()
 		reflections.sky_material = panels
+		# Follow the emitter on the chest. Keep the warm spill off the collar.
+		spill = OmniLight3D.new()
+		spill.position = Vector3(0,-.25,.202)
+		spill.light_color = Color("#ff790d")
+		spill.omni_range = .113
+		spill.light_specular = .36
+		chassis.add_child(spill)
 	setup_stage(Color.WHITE, -.39, reflections, 1.86)
 	if core:
 		# High, cool reflection on the pale side of the crown and collar.
 		light(Vector3(.38,2.24,.39),Color("#c1ddff"),.44)
-		var bounce := OmniLight3D.new()
-		bounce.position = Vector3(0,-.25,.211)
-		bounce.light_color = Color("#ff8416")
-		bounce.omni_range = .225
-		bounce.light_energy = .42
-		helmet.get_parent().add_child(bounce)
 	# Keep the backing local to the line so the metal still reads around it.
 	var shadow := GradientTexture2D.new()
 	shadow.width = 512
@@ -99,6 +101,7 @@ static func coat(actor: Node3D, optics: Array[StandardMaterial3D], battlefield :
 	var reactor: StandardMaterial3D
 	var finishes := {}
 	var mantle_finishes := {}
+	var guard_finishes := {}
 	for model: MeshInstance3D in actor.find_children("*","MeshInstance3D",true,false):
 		var mat := model.mesh.surface_get_material(0) as StandardMaterial3D
 		if "--clay" in OS.get_cmdline_user_args():
@@ -124,6 +127,10 @@ static func coat(actor: Node3D, optics: Array[StandardMaterial3D], battlefield :
 			# The crown shares the same metal but has no ochre undercoat.
 			var mantle := model.name.begins_with("Mantle shell") or model.name.begins_with("Mantle facing")
 			var cache := mantle_finishes if mantle else finishes
+			var guard := (model.name.begins_with("Guard ")
+				or model.name.begins_with("Shoulder guard") or model.name.begins_with("Shoulder inset"))
+			if guard:
+				cache = guard_finishes
 			if cache.has(mat):
 				model.material_override = cache[mat]
 				continue
@@ -135,6 +142,7 @@ static func coat(actor: Node3D, optics: Array[StandardMaterial3D], battlefield :
 			shell.set_shader_parameter("metallic", mat.metallic)
 			shell.set_shader_parameter("roughness", mat.roughness)
 			shell.set_shader_parameter("satin", battlefield)
+			shell.set_shader_parameter("guard", guard)
 			shell.set_shader_parameter("machined", true)
 			shell.set_shader_parameter("enamel", mat.resource_name == "Ochre enamel")
 			shell.set_shader_parameter("relief", .00021)
@@ -184,6 +192,8 @@ func pose(t: float) -> void:
 	glow.light_energy = 0.0 if lenses.is_empty() else (.89+.21*transmission)*pulse
 	if core:
 		core.emission_energy_multiplier = 1.45 + transmission + .28*sin(t*3)
+		if spill:
+			spill.light_energy = .62*core.emission_energy_multiplier
 	# Hold the chest and hand in the frame through the transmission.
 	# Move in for the reaction only once the last caption clears.
 	var reaction := smoothstep(4.44,6.83,t)

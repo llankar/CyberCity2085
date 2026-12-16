@@ -1671,6 +1671,28 @@ def test_wraith_helmet_clears_chassis_rails_during_dialogue():
     assert "COLLAR_CLEARANCE_MM" in log and "BACKDROP_MARGIN_MM" in log, log
 
 
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_wraith_shoulder_keeps_ochre_when_raised(tmp_path):
+    from PIL import Image
+
+    engine = find_godot_executable()
+    if not engine:
+        pytest.skip("Godot is required")
+    sheet = tmp_path / "lift.png"
+    result = subprocess.run(
+        [engine, "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--audio-driver", "Dummy",
+         "--quit-after", "80", "--resolution", "1920x1080", "--fixed-fps", "24",
+         "--script", "res://tests/studio_listen.gd", "--", sheet.as_posix()],
+        capture_output=True, text=True, timeout=90,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    with Image.open(sheet) as image:
+        # Second pose, 25/24 seconds. The key used to wash out the lower rim.
+        guard = list(image.crop((852, 145, 913, 211)).convert("RGB").getdata())
+        assert sum(r > 240 and g > 210 for r, g, b in guard) < 100
+        assert sum(r > 110 and r > 1.3*g and g > 1.5*b for r, g, b in guard) > 800
+
+
 def test_wraith_listening_gesture():
     engine = find_godot_executable()
     if not engine:

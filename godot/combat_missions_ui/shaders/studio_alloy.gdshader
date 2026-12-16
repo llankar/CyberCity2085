@@ -11,6 +11,7 @@ uniform bool satin;
 uniform bool machined;
 uniform bool enamel;
 uniform bool mantle;
+uniform bool guard;
 uniform float relief = .00057;
 varying vec3 local;
 varying vec3 weights;
@@ -56,6 +57,14 @@ void fragment() {
 		METALLIC = mix(metallic,.9,chip);
 		ROUGHNESS = clamp(ROUGHNESS+.21*(1.-contact)+.19*grit-.13*rub+.13*pit,.17,.94);
 		detail.b = .6*detail.b+.4*scuff.b-.14*pit;
+		if (guard) {
+			// The raised shoulder crosses the key light. Keep fine scratches
+			// visible while spreading the highlight across the brushed finish.
+			float nick = smoothstep(.16,.42,detail.a+.54*scuff.a+.22*rub);
+			ALBEDO = mix(ALBEDO,vec3(.039,.025,.031),nick*.84);
+			ROUGHNESS = sqrt(.15+.85*ROUGHNESS*ROUGHNESS);
+			detail.b -= .23*nick;
+		}
 		if (mantle) {
 			// Broad chips reveal ochre at their lips and oxidised steel below.
 			float abrasion = detail.a+.29*scuff.a+.16*rub+.23*(detail.b-.5);
