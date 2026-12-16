@@ -779,3 +779,9 @@ Run pytest on tests/test_longshot_studio.py tests/test_studio_cast.py tests/test
 ### Longshot fringe v98
 
 Changed the crown paths and bound the loose tips to a UV-weighted Blender shape key. Root vertices remain pinned. Dialogue uses a damped response after the head turn and nod. Compared frame 132 against v35. A light strip between layers and then a triangular spot appeared at the wrapped coordinate. Computing distance to the part before interpolation removed the spot in v38. Checked three colour and clay frames, root pinning, Godot motion and the Bridge Access fade. Hair still reads as thick bundles under strong rim light.
+
+### Rook and Oracle short hair motion v99
+
+Loose locks now follow each head turn with a timed response. Each temple uses the complexion and bounce of its actor. The walk check requires movement in all four human rigs over 33 poses each. A preliminary shader default failed compilation and four GPU tests failed. Replaced the expression with literal defaults and regenerated the affected videos. Final test command with CYBERCITY_TEST_STUDIO_GPU=1 was python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py (148 passed). The native handoff suite and matrix were not rerun here.
+
+Reviewed v51 Rook, v42 Oracle, v38 Longshot colour and clay at three points and compared the temple crops, Arcade references and four cuts. Null v46 and Wraith v19 remain in the 35 second compilation. The controller warning persists. Oracle still has overly regular front locks and a warmer temple than the portrait. Final artistic acceptance is open.

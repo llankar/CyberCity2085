@@ -443,7 +443,7 @@ def lock(points, radius, colors, *, motion=""):
     a,b,c,d = np.asarray(points)
     curve = [(1-t)**3*a+3*(1-t)**2*t*b+3*(1-t)*t*t*c+t**3*d
              for t in np.linspace(0,1,24)]
-    if motion:
+    if motion in ("Veil","Fringe"):
         # A loose bend at the cheek and a smaller return at the tips.
         # Neighbours at the same depth follow the same curl.
         phase = 9*d[2]+2*d[1]

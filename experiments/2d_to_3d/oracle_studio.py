@@ -18,7 +18,7 @@ for sign in (-1,1):
                        for a in np.linspace(0,math.tau,36)],.011,steel,"Head")
 
 dark = [material("Charcoal",(.026*f,.021*f,.019*f)) for f in (.38,.65,.95,1.41,2.4)]
-scalp = undercut(tree,dark)
+scalp = undercut(tree,dark,close_sides=True)
 # Short swept bundles, longer at the forehead. Roots and tips follow
 # the sculpt so the cut remains closed during the listening turn.
 for i in range(493):
@@ -42,7 +42,7 @@ for i in range(255):
     v = random.uniform(-1,1)
     x = .47*u
     depth = 1.41-.34*u*u
-    crest = 8.37-.36*u*u+.092*v+.067*math.sin(13*u)
+    crest = 8.37-.36*u*u+.092*v+.091*math.sin(17*u)
     lock([(x,7.53+.052*v,depth-.068),
           (x-.21,crest,depth+.25),
           (x+.18,crest+.051,.69),
@@ -55,7 +55,7 @@ for i in range(72):
 for i in range(12):
     x = random.uniform(.13,.21)
     lock([(x,7.91,1.3),(x+.18,7.81,1.47),(x+.10,7.62,1.56),
-          (x-.06,7.32+random.random()*.15,1.48)],.004,dark)
+          (x-.06,7.32+random.random()*.15,1.48)],.004,dark,motion="Curl")
 # Carry the front sweep back over the crown. The outer locks part on
 # either side of the scalp pole, leaving daylight beneath their arch.
 for i in range(84):

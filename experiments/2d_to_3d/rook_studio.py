@@ -230,14 +230,16 @@ for line in [[(.32,5.6),(.45,5.79),(.53,5.58),(.46,5.45),(.52,5.30)],
              [(.32,5.52),(.42,5.63),(.44,5.55),(.39,5.48),(.43,5.37)]]:
     tube("Neck circuit",trace(line,.007),.015,ink,None)
 
-scalp = undercut(tree,copper)
+scalp = undercut(tree,copper,close_sides=True)
 
 
-def sweep(controls, width, colour):
+def sweep(controls, width, colour, loose=False):
     p = np.array(controls)
     path = [(1-t)**3*p[0]+3*(1-t)**2*t*p[1]+
             3*(1-t)*t*t*p[2]+t**3*p[3] for t in np.linspace(0,1,23)]
-    tube("Lock",path,width,colour,"Head",True)
+    strand = tube("Lock",path,width,colour,"Head",True)
+    if loose:
+        strand["motion"] = "Curl"
 
 
 # Lift the fringe from the actual forehead. Each bundle curls back above
@@ -276,7 +278,7 @@ for i in range(342):
         (-1.43+.13*v+.43*u**3-flick,crest-.04,depth+.17),
         (-.52+.105*v-.22*u+.32*u**3-flick,tip-.29*u**3,1.39 if loose else depth-.24+.42*u**3)]
     width = random.uniform(.003,.007) if loose or fly else random.uniform(.009,.025)
-    sweep(controls,width,random.choice(copper))
+    sweep(controls,width,random.choice(copper),loose)
 
 # Break the silhouette with lighter wisps around the outside of the curl.
 for i in range(74):
@@ -284,7 +286,7 @@ for i in range(74):
     root = scalp(-.50+.13*v,.02+.11*random.random(),.005)
     sweep([root,(-.57,8.15+.09*v,1.68),(-1.07+.12*v,7.81+.14*v,1.54),
            (-.54+.17*v,7.33+.18*v+random.uniform(-.11,.12),1.39+.08*v)],
-          random.uniform(.003,.012),random.choice(copper))
+          random.uniform(.003,.012),random.choice(copper),loose=True)
 
 shade_locks()
 export_actor(copper)

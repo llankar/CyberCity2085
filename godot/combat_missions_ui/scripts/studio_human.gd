@@ -142,8 +142,14 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 				fabric.set_shader_parameter("hair", hair)
 				if model.name.begins_with("Undercut fade"):
 					fabric.set_shader_parameter("cropped",true)
-					fabric.set_shader_parameter("temple_fade",filename == "longshot_studio.glb")
-					fabric.set_shader_parameter("surface_data",Surfaces.texture_for("hide" if filename == "longshot_studio.glb" else "twill"))
+					var short_cut := filename in ["longshot_studio.glb","rook_studio.glb","oracle_studio.glb"]
+					fabric.set_shader_parameter("temple_fade",short_cut)
+					if filename in ["rook_studio.glb","oracle_studio.glb"]:
+						var oracle := filename == "oracle_studio.glb"
+						var tone := Vector3(.565,.345,.216) if oracle else Vector3(.51,.305,.212)
+						fabric.set_shader_parameter("scalp_albedo",tone*.72)
+						fabric.set_shader_parameter("scalp_bounce",tone*(.153 if oracle else .11))
+					fabric.set_shader_parameter("surface_data",Surfaces.texture_for("hide" if short_cut else "twill"))
 				elif not hair:
 					var kind := Surfaces.garment(model.name, filename)
 					if filename == "longshot_studio.glb":

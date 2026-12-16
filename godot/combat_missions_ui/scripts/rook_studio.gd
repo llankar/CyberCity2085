@@ -4,6 +4,7 @@ func _ready() -> void:
 	setup_human("rook_studio.glb", Vector2(.512,.758), .355, Color("#34ff94"))
 
 func pose(t: float) -> void:
+	settle_curl(t,.78,3.82)
 	var push := smoothstep(.1,6.6,t)
 	var look := smoothstep(.78,1.81,t)
 	var nod := sin(PI*smoothstep(3.82,4.84,t))

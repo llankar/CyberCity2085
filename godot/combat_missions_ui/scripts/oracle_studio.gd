@@ -4,6 +4,7 @@ func _ready() -> void:
 	setup_human("oracle_studio.glb", Vector2(.5,.727), .367, Color("#ffb553"))
 
 func pose(t: float) -> void:
+	settle_curl(t,1.26,4.53)
 	var push := smoothstep(.3,6.8,t)
 	var glance := smoothstep(1.09,1.27,t)
 	var turn_in := smoothstep(1.26,2.38,t)

@@ -129,9 +129,9 @@ def test_tactical_studio_rigs():
         assert f"LOWER_GARMENTS {agent} 20" in log, log
         assert f"COVER_CHECKED {agent} 33" in log, log
         assert f"COAT_RELEASE {agent} 13" in log, log
+        assert f"FRINGE_CHECKED {agent} 33" in log, log
     assert "COVER_CHECKED robot 33" in log, log
     assert log.count("STANCE_CHECKED 33") == 4 and "ARRIVAL_RESTORED" in log, log
-    assert log.count("FRINGE_CHECKED 33") == 1, log
     assert "ROBOT_CLIPS 8" in log and "RETARGET wraith-7 Idle 13" in log, log
     assert "ROBOT_HANDS 33" in log, log
     assert "ROBOT_ENTRY 52" in log, log
@@ -561,7 +561,7 @@ def test_centre_lips_touch_then_release(agent):
         assert lo < upper - lower < hi
 
 
-@pytest.mark.parametrize("agent", ["longshot"])
+@pytest.mark.parametrize("agent", ["longshot", "oracle", "rook"])
 def test_short_curls_pin_roots_and_move_tips(agent):
     meshes, vectors = facial_meshes(agent)
     travel = []

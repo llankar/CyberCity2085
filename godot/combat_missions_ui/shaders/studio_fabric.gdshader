@@ -8,6 +8,8 @@ uniform vec4 dye : source_color;
 uniform bool hair;
 uniform bool cropped;
 uniform bool temple_fade;
+uniform vec3 scalp_albedo = vec3(.45,.239,.149);
+uniform vec3 scalp_bounce = vec3(.072,.03824,.02384);
 uniform bool vest_hide;
 uniform bool webbing;
 uniform bool plate;
@@ -49,9 +51,10 @@ void fragment() {
 			// them dark so a skin-coloured line cannot split the layers.
 			float coverage = mix(1.,smoothstep(-.075,.94,edge+.91*(follicles-.5)),
 					smoothstep(.04,.165,distance_from_part));
-			vec3 scalp = vec3(.45,.239,.149);
-			stubble_color = mix(scalp,roots,coverage);
-			EMISSION = scalp*.16*(1.-coverage);
+			// Match the adjacent skin's diffuse and indirect response
+			// under the tinted lights on each side of the face.
+			stubble_color = mix(scalp_albedo,roots,coverage);
+			EMISSION = scalp_bounce*(1.-coverage);
 			stubble = mix(.5,stubble,.24+.76*coverage);
 		}
 		ALBEDO = mix(stubble_color,roots,fade)*(.39+1.23*stubble);

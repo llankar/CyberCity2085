@@ -642,10 +642,10 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 					return false
 		if clip == "CoverStudy":
 			print("COVER_CHECKED ",identity," ",samples+1)
-		if clip == "Walk" and driver.face.name == "NullBody":
+		if clip == "Walk":
 			if sway_range.y-sway_range.x < .25:
 				return false
-			print("FRINGE_CHECKED 33")
+			print("FRINGE_CHECKED ",identity," 33")
 		count += 1
 	if driver.rigify:
 		var props: Array = driver.get_parent().get_meta("drawn_equipment")
