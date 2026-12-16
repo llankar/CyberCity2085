@@ -49,7 +49,7 @@ func bind(actor: Node3D) -> bool:
 				return false
 			hinges[label+side] = hinge
 	var optics: Array[StandardMaterial3D] = []
-	var reactor := Studio.coat(model,optics)
+	var reactor := Studio.coat(model,optics,true)
 	if reactor:
 		reactor.emission_energy_multiplier = 1.6
 	for optic in optics:

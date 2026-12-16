@@ -52,6 +52,9 @@ static func verify(scene, capture: String = "") -> bool:
 					return false
 				if actor.get_meta("studio_identity") == "wraith-7":
 					var source := mesh.mesh.surface_get_material(0) as StandardMaterial3D
+					if not mat.get_shader_parameter("satin"):
+						push_error("Missing battlefield finish on "+mesh.name)
+						return false
 					if mat.shader.code.count("#define TACTICAL") != 1 or not is_equal_approx(mat.get_shader_parameter("metallic"),source.metallic) or not is_equal_approx(mat.get_shader_parameter("roughness"),source.roughness):
 						push_error("Incorrect tactical alloy "+mesh.name)
 						return false

@@ -10,7 +10,7 @@ rendered comparison before signing off each agent.
 and publish the oldest five unpublished commits to origin/main in one
 fast-forward push. Repeat for each complete group of five. Keep any
 remainder local until the next group is ready. Verify the remote tip.
-The first sixteen groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef, 3e9082a79, 2cf6c612a, 156f89d48, b16006c24, acec31d8a, 58d9ffb9c, 662f13d52, 3bd0e56a8 and 869f45629.
+The first seventeen groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef, 3e9082a79, 2cf6c612a, 156f89d48, b16006c24, acec31d8a, 58d9ffb9c, 662f13d52, 3bd0e56a8, 869f45629 and 50adcff10.
 
 The five named tactical appearances in game/combat/godot_bridge.py match the
 five characters in the current roster. tests/test_studio_cast.py calls
@@ -570,3 +570,7 @@ The trouser shell previously covered the entire foot. A dark triangle appeared o
 ### Rook riding guards
 
 Matched the lapel leather and sleeve braid on two shin-bound guards. Removed the original buckle after spotting overlap with the outer stud. Blender BVH verified that each guard touches two straps, both bindings and both orange braids at rest. Compare boot-rook-spat.png and 32 phases and angles in legs-rook-spat.png. The frontal group frame cast-v54-Walk.png shows white clipping on the robot thigh and feet. The SDL controller calibration warning persists. No campaign or artistic sign-off.
+
+### Wraith-7 battlefield reflections
+
+Front Walk at phase 0.1 exposed flat white footprints and a lost violet thigh panel. Adjusted the tactical robot finish only. The first trial still produced 3077 pixels with luma >= 240 in the foot crop. The second brought both crops to zero from 4746 on the thigh and 3080 on the feet. See wraith-satin.png for the paired views. Run test_wraith_walking_armour_exposure with CYBERCITY_TEST_STUDIO_GPU=1 for the 2000 x 800 frame. The native cast test checks the override on all seven coatings. Checked three GPU frames from Apartment Block and return. SDL reported a controller calibration issue. The shoulder hardware is still bright. Review darker scenes separately. The seventeenth push reached 50adcff10.

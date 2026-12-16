@@ -2,7 +2,9 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
-**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Seize groupes publies et verifies jusqu'a 869f45629. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Dix-sept groupes publies et verifies jusqu'a 50adcff10. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+
+- CINE-WRAITH-7-STUDIO IN_PROGRESS. Reflets de la cuisse et des pieds corriges en tactique. 12 tests passes, 106 hors selection. Groupe Git 17 publie et verifie a 50adcff10.
 
 - CINE-MATERIALS IN_PROGRESS. Guetres de Rook ajustees. 32 vues et 100 tests passes, 24 hors selection. Reflets blancs a revoir sur Wraith-7.
 

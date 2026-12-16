@@ -49,7 +49,7 @@ static func emitter(radial: bool) -> GradientTexture2D:
 	texture.gradient = ramp
 	return texture
 
-static func coat(actor: Node3D, optics: Array[StandardMaterial3D]) -> StandardMaterial3D:
+static func coat(actor: Node3D, optics: Array[StandardMaterial3D], battlefield := false) -> StandardMaterial3D:
 	var reactor: StandardMaterial3D
 	var finishes := {}
 	for model: MeshInstance3D in actor.find_children("*","MeshInstance3D",true,false):
@@ -83,6 +83,7 @@ static func coat(actor: Node3D, optics: Array[StandardMaterial3D]) -> StandardMa
 			shell.set_shader_parameter("paint", mat.albedo_color)
 			shell.set_shader_parameter("metallic", mat.metallic)
 			shell.set_shader_parameter("roughness", mat.roughness)
+			shell.set_shader_parameter("satin", battlefield)
 			shell.set_shader_parameter("relief", .00021)
 			shell.set_shader_parameter("surface_data", Surfaces.texture_for("alloy"))
 			model.material_override = shell

@@ -12,6 +12,34 @@ from game.combat.godot_bridge import GODOT_COMBAT_PROJECT_DIR, find_godot_execut
 from game.ui.portraits import portrait_path_for_character
 
 
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_wraith_walking_armour_exposure(tmp_path):
+    from PIL import Image
+
+    engine = find_godot_executable()
+    catalogue = Path(os.environ.get(
+        "CYBERCITY_DEV_3D_CATALOGUE", "E:/CyberCity2085-3d-runtime/current-catalogue"
+    ))
+    if not engine or not (catalogue / "actors_3d/individual").is_dir():
+        pytest.skip("Godot and the native actor catalogue are required")
+    frame = tmp_path / "front.png"
+    result = subprocess.run(
+        [engine, "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--quit-after", "100",
+         "res://scenes/studio_tactical_review.tscn", "--", f"--catalogue={catalogue.as_posix()}",
+         f"--capture={frame.as_posix()}", "--sample=0.1", "--clip=Walk"],
+        capture_output=True, text=True, timeout=90,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "RETARGET wraith-7 Walk 13" in log, log
+    assert "SHADER ERROR" not in log and "SCRIPT ERROR" not in log, log
+    with Image.open(frame) as image:
+        assert image.size == (2000, 800)
+        for box in [(1800, 420, 1880, 548), (1610, 655, 1910, 745)]:
+            histogram = image.crop(box).convert("L").histogram()
+            assert sum(histogram[110:240]) > 1200
+            assert sum(histogram[240:]) < 100
+
+
 def test_tactical_studio_rigs():
     engine = find_godot_executable()
     catalogue = Path(os.environ.get(
