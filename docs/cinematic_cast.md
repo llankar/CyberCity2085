@@ -1686,3 +1686,36 @@ loads predate current art. Full suite and packaged campaign not run.
 Controller warning persists. No global approval, 0/5 characters, 0/122
 intros, 0/9 tasks. Animation coverage unknown. Next review the five cuts
 of dialogue together, then revisit the more uniform reactor surface.
+
+### Radio exchange v240
+
+The 35 second review master uses the following silent 1080p24 takes.
+The 24 second dialogue edit shortens the holds while preserving every
+subtitle and the end of Rook's reaction. Frame numbers are zero based.
+
+| Agent | Review source | Local frames kept | Edit start |
+| --- | --- | --- | --- |
+| Longshot | longshot238b.mp4 | 0-128 | 0 |
+| Oracle | oracle226.mp4 | 38-128 | 129 |
+| Null | null226.mp4 | 30-131 | 220 |
+| Wraith-7 | wraith239.mp4 | 8-119 | 322 |
+| Rook | rook226.mp4 | 26-167 | 434 |
+
+In E:/CyberCity2085-3d-runtime/previews/longshot-closeup, concatenate
+the five clips in this order with ffmpeg -f concat -safe 1 -i
+cast-dialogue240.txt -c copy -movflags +faststart cast-dialogue240.mp4.
+Run python tools/cut_studio_dialogue.py MASTER OUTPUT from the repository
+with this master and a fresh output filename. The tool assumes this
+ordering. It checks dimensions, rate, count and absence of an audio track.
+
+Reviewed cuts240.png at the four edits and cast240.png from the matching
+840-frame comparison with Arcade and clay. Rook retains the green light,
+facial markings and covered torso. Null's fringe still looks very even.
+The master matches 840/840 decoded source images in dialogue240-frames.csv.
+For canal240.mp4, compared all 576 frames after encoding against selected
+master frames at 240x136. Maximum per-frame mean absolute RGB error was
+0.31/255 (radio240.csv). Run pytest tests/test_studio_dialogue_edit.py.
+4 passed, 0 failed or skipped. Full suite and packaged campaign not run.
+No new native sweep. Earlier loads 122/122. Artistic sign-off still open
+for all five characters and 122 intros. 0/9 tasks complete. Animation
+coverage unknown. Next compare the silver fringe and collar on Null.
