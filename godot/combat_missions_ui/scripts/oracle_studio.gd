@@ -1,4 +1,4 @@
-﻿extends "res://scripts/studio_human.gd"
+extends "res://scripts/studio_human.gd"
 
 func _ready() -> void:
 	# Cool overhead spill on the raised tips. Keep the amber key on
@@ -18,6 +18,17 @@ func _ready() -> void:
 	edge.spot_angle_attenuation = .9
 	add_child(edge)
 	edge.look_at(Vector3(-.092,1.65,.116),Vector3.UP)
+	# A narrow reflection along the waxed collar, below the cheek.
+	if "--clay" not in OS.get_cmdline_user_args():
+		var bounce := SpotLight3D.new()
+		bounce.position = Vector3(.35,1.52,.29)
+		bounce.light_color = Color("#9adbeb")
+		bounce.light_energy = 1.26
+		bounce.spot_range = .48
+		bounce.spot_angle = 20.
+		bounce.spot_angle_attenuation = .86
+		add_child(bounce)
+		bounce.look_at(Vector3(.117,1.394,.129),Vector3.UP)
 	setup_human("oracle_studio.glb", Vector2(.5,.727), .367, Color("#ffb553"))
 
 func pose(t: float) -> void:

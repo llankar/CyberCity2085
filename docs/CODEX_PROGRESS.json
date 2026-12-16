@@ -1570,7 +1570,8 @@
         "v228. 4 passed (137 deselected), then 3 passed with -k apartment_block (138 deselected). No failures or skips. Oracle full figure frames 9-18, 404 floor rays, board reveal.",
         "v230. 9 passed, 0 failed or skipped, 137 deselected. Rook and Oracle full figure frames 9-18, 404 floor rays each, board reveal.",
         "v233. 6 passed, 0 failed or skipped, 146 deselected. Rook and Oracle full figure frames 9-18, 404 floor rays, board reveal.",
-        "v240. 4 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md."
+        "v240. 4 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md.",
+        "v242. 12 passed, 353 deselected. Jaw and lining over 168 poses, native server room arrival. See cinematic_cast.md."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend",
@@ -1626,7 +1627,12 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast240.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-dialogue240.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/dialogue240-frames.csv",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/radio240.csv"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/radio240.csv",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle242.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle242clay.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arcade242.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs242.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/server242.png"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -1665,7 +1671,8 @@
         "v228. Review static water reflections and next arrival at Scavenger Plaza.",
         "v230. Inspect ground softness and Wraith-7 in Burned Market Block 07.",
         "v233. Inspect Rook at Scavenger Plaza 10 and collar highlights.",
-        "v240. Review Null hair and collar, Oracle garment folds and robot reactor. Preserve Rook likeness."
+        "v240. Review Null hair and collar, Oracle garment folds and robot reactor. Preserve Rook likeness.",
+        "v242. Review Oracle in the next cast cut. Hair tips and shoulder silhouette still differ from Arcade."
       ]
     },
     {

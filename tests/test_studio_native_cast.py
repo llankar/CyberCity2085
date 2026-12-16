@@ -816,6 +816,24 @@ def studio_portrait(tmp_path, agent):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_oracle_waxed_facing_holds_cool_rim_and_snap_fold(tmp_path):
+    from PIL import Image, ImageStat
+
+    with Image.open(studio_portrait(tmp_path, "oracle")) as frame:
+        # The raised roll catches the cool light, the cloth just below
+        # the upper snap still picks up the amber key.
+        def sample(x, y):
+            return ImageStat.Stat(frame.crop((x-6, y-5, x+6, y+5))).mean[:3]
+
+        red, green, blue = sample(1165, 740)
+        assert 10 < blue-red < 32 and 0 < green-blue < 15
+        trough = sample(1104, 902)
+        crest = sample(1104, 926)
+        assert 8 < crest[0]-trough[0] < 30
+        assert crest[0] > crest[2]+12
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 @pytest.mark.parametrize("agent", ["null", "rook"])
 def test_reviewed_studio_closeup(tmp_path, agent):
     from PIL import Image, ImageChops, ImageStat

@@ -32,6 +32,7 @@ uniform bool glove;
 uniform vec4 glove_trim : source_color;
 uniform bool waxed;
 uniform bool oilskin;
+uniform bool storm_facing;
 uniform bool rank_patch;
 uniform bool rubber;
 uniform bool trousers;
@@ -423,10 +424,33 @@ void fragment() {
 			vec4 fold = textureLod(surface_data,bias*1.65+vec2(.13,.41),3.);
 			float fade = smoothstep(.40,.64,fold.r+.17*detail.a);
 			float crease = smoothstep(.06,.27,abs(fold.b-.5));
-			ALBEDO *= vec3(.79,.91,.92)*(.92+.67*(fibre.r-.5)+.42*fade-.24*crease);
-			ALBEDO = mix(ALBEDO,vec3(.195,.17,.101)*occlusion,.31*crease);
+			ALBEDO *= vec3(.57,.74,.96)*(.92+.67*(fibre.r-.5)+.42*fade-.24*crease);
+			ALBEDO = mix(ALBEDO,vec3(.132,.14,.112)*occlusion,.31*crease);
 			ROUGHNESS = clamp(ROUGHNESS+.21*fade-.18+.63*(fibre.g-.5),.34,.9);
 			detail.b += .81*(fibre.b-.5)+1.62*(fold.b-.5);
+			if (storm_facing) {
+				// Metres from the bound edge. The facing pulls away from
+				// the two snaps at different angles under the strap.
+				float x = UV.x;
+				float y = 1.-UV.y;
+				float run = x-.021;
+				float pull = smoothstep(.0,.017,x)*(1.-smoothstep(.049,.095,x));
+				float bow = .003*sin(103.*x)+.003*(fold.r-.5);
+				vec3 d = vec3(y-.102-.24*run-bow, y-.098+.32*run+bow,
+						y-.051-.54*run-.006*sin(84.*run));
+				d /= vec3(.005,.0032,.0046)+.053*max(run,0.);
+				vec3 valleys = exp(-d*d);
+				vec3 lip = d-1.42;
+				vec3 ridges = exp(-lip*lip);
+				float valley = dot(valleys,vec3(.72,.58,.77))*pull;
+				float crest = dot(ridges,vec3(.72,.49,.83))*pull;
+				float seam = abs(x-.0045);
+				float thread = (1.-smoothstep(.00035,.00085+fwidth(x),seam))
+						*smoothstep(-.46,.17,cos(1510.*y))*(1.-smoothstep(.001,.002,fwidth(y)));
+				ALBEDO *= 1.-.33*valley+.23*crest+.33*thread;
+				ROUGHNESS = clamp(ROUGHNESS+.12*valley-.15*crest,.39,.89);
+				detail.b += 5.4*crest-8.5*valley+1.6*thread;
+			}
 		}
 		METALLIC = plate ? .48+.38*detail.a : 0.;
 		SPECULAR = plate ? .43 : (leather ? .34 : (waxed ? .29 : .18));

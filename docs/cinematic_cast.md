@@ -1742,3 +1742,30 @@ No full suite or packaged campaign run. Prior native loads 122/122,
 not repeated. Close-up appearance approved 2/5, full tasks 0/9, intros
 approved 0/122. Complete animation coverage unknown. Next review Oracle's
 collar and coat folds against agent_male_16 (oref241.png).
+
+### Oracle oilskin v242
+
+Keep the existing sculpt. The exposed facing between the roll and zip was
+flat under the yellow key. Measured UVs on the rendered mesh with
+oracle242work/probe.gd. The shader adds shallow tension folds and stitching
+using the two visible snaps as anchors. Only Oracle uses this facing.
+A spot in oracle_studio.gd picks out the roll and leaves the clay and
+battle lighting unchanged. The shoulder is still broader and the hair
+more even than agent_male_16. Appearance review remains open.
+
+Evidence in E:/CyberCity2085-3d-runtime/previews/longshot-closeup.
+Reviewed vs242.png, oracle242.png, oracle242clay.png and arcade242.png.
+Each corresponding Oracle colour, clay and comparison MP4 decoded to
+168 frames at 1920x1080, 24 fps. Removed 183488090 bytes of duplicate
+JPEG sequences after decoding. Server room arrival with Oracle reached
+ARRIVAL_RETURN (server242.png). SDL reported controller calibration/USB
+errors. Controller input, packaged campaign and full suite not verified.
+
+Run with CYBERCITY_TEST_STUDIO_GPU=1 and python -m pytest -q
+tests/test_studio_native_cast.py tests/test_studio_cast.py -k
+"oracle_collar_visibility or oracle_waxed or oracle_neck or reviewed_studio_closeup or hairline_gradient or oracle_zip or oracle_shadow or oracle_hoops".
+12 passed, 0 failed or skipped, 353 deselected. Includes 168 jaw poses,
+168 lining poses and the reviewed Rook and Null looks. Prior native
+loads 122/122, one repeated here. Appearance approvals 2/5, full tasks
+0/9, approved intros 0/122. Complete animation coverage unknown.
+Next inspect Wraith-7's reactor and rebuild the radio exchange.
