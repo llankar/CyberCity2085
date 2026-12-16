@@ -1734,6 +1734,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-ORACLE-STUDIO / CINE-TACTICAL v198. Controler le profil en lumiere rasante puis poursuivre les autres agents.
 - [ ] CINE-WRAITH-7-STUDIO / CINE-TACTICAL v199. Consolider les 122 retours de combat et revoir les cinq paires de videos.
 - [ ] CINE-STUDIO (5 agents) v200. Revoir les ecarts de silhouette et de matiere notes dans le rapport par acteur.
+- [ ] CINE-WRAITH-7-STUDIO / CINE-MATERIALS v204. Attenuer le reflet de l'epaule pendant la levee du bras et revoir le halo du reacteur.
 - [ ] CINE-INTRO / CINE-TACTICAL v203. Revoir la patine du plastron et les socles clairs.
 - [ ] CINE-INTRO / CINE-TACTICAL v202. Revoir dalles centrales puis paillasses du laboratoire.
 - [ ] CINE-INTRO / CINE-TACTICAL v201. Revoir le comptoir de Corporate Lobby derriere Longshot, verifier les deploiements et la livraison Windows.

@@ -1221,3 +1221,7 @@ The flat blue counter was actually north_west_sofas back. Replaced its two-surfa
 ### West laboratory v203
 
 Reviewed 20 samples of 111 frames including the tactical return and 404 floor rays. Temporary materials on four surfaces. Corrected misplaced test code after a NameError. Final targeted GPU run 3 passed, 0 failed or skipped, 124 deselected. Native laboratory check passed. The 122/122 native matrix predates this pass. Mixed gallery 38 has 101 pending and 21 rework. 0/9 tasks, 0/5 approved characters and 0/122 intros approved. Full animation inventory unknown. Controller not tested after SDL calibration errors. Check the breastplate against robot_66 next.
+
+### Wraith-7 mantle v204
+
+The mantle has separate finishes from the helmet. At 5.5 seconds the 60 by 46 patch shows 213 ochre pixels and 71 dark pits, previously zero each. Removed a continuous orange rim after visual comparison. No geometry change. CYBERCITY_TEST_STUDIO_GPU=1 with pytest on test_studio_cast.py and test_studio_native_cast.py filtered by wraith or west_lab_benches gave 21 passes, 0 failures, 0 skips and 298 deselected. The default 720p movie was superseded by two isolated 1920x1080 viewport renders at 24 fps. Inspected six paired samples and compared against robot_66 in the 168-frame trio. A bright shoulder reflection at about one second and weak reactor spill remain. The gallery and native matrix predate this change. 0/9 tasks, 0/5 characters and 0/122 intros signed off. Full animation count unknown. SDL controller and packaged campaign not verified.

@@ -166,7 +166,8 @@
         "v184. 21 passed, 165 deselected. Minimum caption clearance 68.75 px at 1080p.",
         "v185. 20 passed, 285 deselected. Clay v184 and v185 SHA256 identical.",
         "v186. 45 passed, 260 deselected. Root highlight count 12 to 0.",
-        "v187. 10 passed, 295 deselected after correcting duplicate variable in the probe. 10 upper garment pieces verified."
+        "v187. 10 passed, 295 deselected after correcting duplicate variable in the probe. 10 upper garment pieces verified.",
+        "v204. 21 Wraith and lab tests passed, 298 deselected. Both HD movies verified 168 frames."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -265,7 +266,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith184hd-color.mp4, wraith184hd-clay.mp4, wraith184.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith185hd-color.mp4, wraith185hd-clay.mp4, wraith185.png, wraith185apt.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null186hd-color.mp4, null186hd-clay.mp4, null186arcade.png, null186b-mini.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null187hd-color.mp4, null186hd-clay.mp4, null187arcade.png, freeway187.mp4, freeway187detail043.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null187hd-color.mp4, null186hd-clay.mp4, null187arcade.png, freeway187.mp4, freeway187detail043.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare204.png, wraith204hd-color.mp4, wraith204hd-clay.mp4, wraith204-trio.mp4"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -358,7 +360,8 @@
         "v184. Restore worn yellow chest panels and compare with robot_66.",
         "v185. Check lower armour and reactor bloom across the remaining maps.",
         "v186. Check jacket grain, webbing and neck in the latest pose.",
-        "v187. Check the grey platform in the freeway opener, silhouette of the hand and continuity of hair tips."
+        "v187. Check the grey platform in the freeway opener, silhouette of the hand and continuity of hair tips.",
+        "v204. Address shoulder glare, reactor halo, lower body and revisit map lighting."
       ]
     },
     {
@@ -1016,7 +1019,8 @@
         "v184. 21 passed, 165 deselected. Minimum caption clearance 68.75 px at 1080p.",
         "v185. 20 passed, 285 deselected. Clay v184 and v185 SHA256 identical.",
         "v199. 23 Wraith and native cast tests passed, 294 deselected. First 8 matrix failures reproduced and passed on recheck.",
-        "v200. Decoded ten 1080p24 films of 168 frames and two 840-frame assemblies. Verified 840/840 full-frame hashes against the five colour sources."
+        "v200. Decoded ten 1080p24 films of 168 frames and two 840-frame assemblies. Verified 840/840 full-frame hashes against the five colour sources.",
+        "v204. 21 Wraith and lab tests passed, 298 deselected. Both HD movies verified 168 frames."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend",
@@ -1050,7 +1054,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith184hd-color.mp4, wraith184hd-clay.mp4, wraith184.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith185hd-color.mp4, wraith185hd-clay.mp4, wraith185.png, wraith185apt.png",
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-24-recheck/results.csv, longshot-closeup/check_blends199.json",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast200.mp4, cast-dialogue200.mp4, dialogue200-frames.csv, cast-dialogue200.png, caption200.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast200.mp4, cast-dialogue200.mp4, dialogue200-frames.csv, cast-dialogue200.png, caption200.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare204.png, wraith204hd-color.mp4, wraith204hd-clay.mp4, wraith204-trio.mp4"
       ],
       "remaining": [
         "Refine reactor and optics glow, armour details and review silhouette.",
@@ -1080,7 +1085,8 @@
         "v184. Restore worn yellow chest panels and compare with robot_66.",
         "v185. Check lower armour and reactor bloom across the remaining maps.",
         "v199. Finish matrix and assess the raw logs separately from artistic reviews.",
-        "v200. See docs/reports/cinematic_cast_200.md for remaining actor-specific art checks."
+        "v200. See docs/reports/cinematic_cast_200.md for remaining actor-specific art checks.",
+        "v204. Address shoulder glare, reactor halo, lower body and revisit map lighting."
       ]
     },
     {

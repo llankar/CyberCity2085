@@ -10,6 +10,7 @@ uniform float roughness = .38;
 uniform bool satin;
 uniform bool machined;
 uniform bool enamel;
+uniform bool mantle;
 uniform float relief = .00057;
 varying vec3 local;
 varying vec3 weights;
@@ -55,6 +56,17 @@ void fragment() {
 		METALLIC = mix(metallic,.9,chip);
 		ROUGHNESS = clamp(ROUGHNESS+.21*(1.-contact)+.19*grit-.13*rub+.13*pit,.17,.94);
 		detail.b = .6*detail.b+.4*scuff.b-.14*pit;
+		if (mantle) {
+			// Broad chips reveal ochre at their lips and oxidised steel below.
+			float abrasion = detail.a+.29*scuff.a+.16*rub+.23*(detail.b-.5);
+			float lip = smoothstep(.06,.14,abrasion);
+			float exposed = smoothstep(.24,.51,abrasion);
+			vec3 substrate = mix(vec3(.56,.215,.024),vec3(.029,.016,.018),exposed);
+			ALBEDO = mix(coat*1.16,substrate,lip)*contact;
+			METALLIC = mix(metallic,.32+.43*exposed,lip);
+			ROUGHNESS = clamp(ROUGHNESS+.27*lip-.1*edge,.21,.9);
+			detail.b -= .24*lip+.26*exposed;
+		}
 		if (enamel) {
 			// Worn ochre exposes dark primer first, then polished steel
 			// on the outer corners. Both layers follow the moving plate.

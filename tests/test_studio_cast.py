@@ -247,6 +247,14 @@ def test_wraith_reflections_preserve_crown_detail(tmp_path):
         assert sum(shoulder[121:240]) > 5000
         assert sum(crown[120:250]) > 10000
         assert sum(crown[250:]) < 1800
+        # On the pale mantle between the fasteners, keep the brushed
+        # finish dominant with ochre chips and smaller dark pits.
+        mantle = list(image.crop((986, 936, 1046, 982)).convert("RGB").getdata())
+        ochre = sum(r > 1.5*g and r > 70 and b < 65 for r, g, b in mantle)
+        pits = sum(max(rgb) < 65 for rgb in mantle)
+        assert 0.025 < ochre / len(mantle) < 0.16
+        assert 0.005 < pits / len(mantle) < 0.07
+        assert sum(min(rgb) > 110 for rgb in mantle) > 0.7 * len(mantle)
         # Both flanks retain ochre paint broken up by the darker primer.
         # Sample between the bolts and the three transverse ribs.
         for box in [(565, 817, 595, 865), (1187, 878, 1234, 912)]:

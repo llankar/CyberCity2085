@@ -98,6 +98,7 @@ static func emitter(radial: bool) -> GradientTexture2D:
 static func coat(actor: Node3D, optics: Array[StandardMaterial3D], battlefield := false) -> StandardMaterial3D:
 	var reactor: StandardMaterial3D
 	var finishes := {}
+	var mantle_finishes := {}
 	for model: MeshInstance3D in actor.find_children("*","MeshInstance3D",true,false):
 		var mat := model.mesh.surface_get_material(0) as StandardMaterial3D
 		if "--clay" in OS.get_cmdline_user_args():
@@ -120,12 +121,16 @@ static func coat(actor: Node3D, optics: Array[StandardMaterial3D], battlefield :
 			reactor.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
 			reactor.emission_texture = emitter(true)
 		else:
-			if finishes.has(mat):
-				model.material_override = finishes[mat]
+			# The crown shares the same metal but has no ochre undercoat.
+			var mantle := model.name.begins_with("Mantle shell") or model.name.begins_with("Mantle facing")
+			var cache := mantle_finishes if mantle else finishes
+			if cache.has(mat):
+				model.material_override = cache[mat]
 				continue
 			var shell := ShaderMaterial.new()
-			finishes[mat] = shell
+			cache[mat] = shell
 			shell.shader = preload("res://shaders/studio_alloy.gdshader")
+			shell.set_shader_parameter("mantle", mantle)
 			shell.set_shader_parameter("paint", mat.albedo_color)
 			shell.set_shader_parameter("metallic", mat.metallic)
 			shell.set_shader_parameter("roughness", mat.roughness)
