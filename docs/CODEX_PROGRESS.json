@@ -310,7 +310,8 @@
         "godot/combat_missions_ui/tests/studio_walk_hem.gd",
         "tools/capture_studio_arrivals.py",
         "tests/test_studio_captures.py",
-        "docs/cinematic_arrival_review.csv"
+        "docs/cinematic_arrival_review.csv",
+        "godot/combat_missions_ui/tests/studio_camera_routes.gd"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -346,7 +347,8 @@
         "48 evidence tests passed, 38 deselected. Reassessed 122/122 native logs with stricter checks.",
         "12 border and footfall tests passed, 77 deselected. 15/15 native edge missions, 6/6 GPU captures.",
         "v132 pytest tests/test_studio_captures.py 11 passed. 14 strips inspected at 3 moments each.",
-        "matrix-17 rechecked 122/122 PASS with 92 native sets. 11 capture tests passed. 67 strips visually inspected, 29 concerns."
+        "matrix-17 rechecked 122/122 PASS with 92 native sets. 11 capture tests passed. 67 strips visually inspected, 29 concerns.",
+        "12 capture tests passed with GPU after correcting floor gradient test. Staged packaging 2 passed 18 deselected. 122 camera paths checked with zero grid escapes."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -382,7 +384,8 @@
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-14 and arrival-gpu-05/index.html",
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-15-edge, arrival-gallery-122/index.html and longshot-closeup/clinic122.mp4",
         "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-08/index.html and docs/cinematic_arrival_review.csv",
-        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-17/results.csv and arrival-gpu-08/index.html"
+        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-17/results.csv and arrival-gpu-08/index.html",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/tech-market133.mp4, sweep133.png and cast-turntable135.mp4"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -414,7 +417,8 @@
         "Correct cropped boots on two arrivals and recheck Civic Plaza. Art NOT VERIFIED.",
         "Rook sleeve intersection visible in profile, revisit upper sleeve. No full post-change campaign review.",
         "108 strips remaining, 8 retakes or background concerns. Motion unverified.",
-        "55 strips and all full motion reviews open. Rerun after changing Oracle."
+        "55 strips and all full motion reviews open. Rerun after changing Oracle.",
+        "Grey patch remains in first shot. Individual stance and rear lighting, short corner view and robot still need art review."
       ]
     },
     {
@@ -495,7 +499,8 @@
         "48 evidence tests passed, 38 deselected. Reassessed 122/122 native logs with stricter checks.",
         "12 border and footfall tests passed, 77 deselected. 15/15 native edge missions, 6/6 GPU captures.",
         "v132 pytest tests/test_studio_captures.py 11 passed. 14 strips inspected at 3 moments each.",
-        "matrix-17 rechecked 122/122 PASS with 92 native sets. 11 capture tests passed. 67 strips visually inspected, 29 concerns."
+        "matrix-17 rechecked 122/122 PASS with 92 native sets. 11 capture tests passed. 67 strips visually inspected, 29 concerns.",
+        "12 capture tests passed with GPU after correcting floor gradient test. Staged packaging 2 passed 18 deselected. 122 camera paths checked with zero grid escapes."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -533,7 +538,8 @@
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-14 and arrival-gpu-05/index.html",
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-15-edge, arrival-gallery-122/index.html and longshot-closeup/clinic122.mp4",
         "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-08/index.html and docs/cinematic_arrival_review.csv",
-        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-17/results.csv and arrival-gpu-08/index.html"
+        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-17/results.csv and arrival-gpu-08/index.html",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/tech-market133.mp4, sweep133.png and cast-turntable135.mp4"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -568,7 +574,8 @@
         "Correct cropped boots on two arrivals and recheck Civic Plaza. Art NOT VERIFIED.",
         "Rook sleeve intersection visible in profile, revisit upper sleeve. No full post-change campaign review.",
         "108 strips remaining, 8 retakes or background concerns. Motion unverified.",
-        "55 strips and all full motion reviews open. Rerun after changing Oracle."
+        "55 strips and all full motion reviews open. Rerun after changing Oracle.",
+        "Grey patch remains in first shot. Individual stance and rear lighting, short corner view and robot still need art review."
       ]
     },
     {

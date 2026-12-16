@@ -317,6 +317,16 @@ func frame_shot(time: float) -> void:
 		var behind := lateral*sin(azimuth)-forward*cos(azimuth)
 		camera.position = focus + size*(behind*lerpf(2.12,1.64,push)+Vector3.UP*lerpf(1.14,.91,push))
 		camera.fov = lerpf(22,28,push)
+	# Start over the shoulder on an inward approach, then reveal the face
+	# once the leading foot has cleared the outer row.
+	if (facing != forward and not robotic and clearance > 5.
+			and depth + start.dot(forward) >= 1.5 and start.distance_to(end) > 2.):
+		var reveal := smoothstep(.34,3.8,time)
+		var arc := lerpf(-1.08,.74,reveal)
+		var direction := lateral*cos(arc)+forward*sin(arc)
+		focus.y = lerpf(.94,1.47,reveal)*size
+		camera.position = focus+size*(direction*lerpf(2.68,1.47,reveal)+Vector3.UP*lerpf(2.08,1.31,reveal))
+		camera.fov = lerpf(31.,23.,reveal)
 	camera.look_at(focus)
 
 func pose(time: float) -> void:

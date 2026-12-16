@@ -1,4 +1,6 @@
 """Receipt checks for arrival GPU captures. Art approval stays manual."""
+import os
+from pathlib import Path
 import subprocess
 
 import pytest
@@ -20,7 +22,6 @@ def test_capture_requires_current_strip_and_matching_actor(tmp_path, monkeypatch
         assert command[-1] == "--strip"
         assert "--headless" not in command
         if image:
-            from pathlib import Path
             Path(command[-2]).write_bytes(b"new")
         log = "ARRIVAL_LEAD "+lead+"\n"
         if returned:
@@ -51,7 +52,10 @@ def test_recorded_camera_paths_stay_over_the_grid(tmp_path):
     # Include the inward approach from Tech Market, an outside row and
     # a lateral shot where the taller robot can see over the far edge.
     paths = [
-        ("market", "oracle", "(-13.5, 0, -12.5) (-13.5, 0, -10.22)"),
+        ("reveal-market", "oracle", "(-13.5, 0, -12.5) (-13.5, 0, -10.22)"),
+        ("reveal-south", "null", "(13.5, 0, 12.5) (13.5, 0, 10.22)"),
+        ("reveal-west", "rook", "(-18.5, 0, 8.5) (-16.22, 0, 8.5)"),
+        ("reveal-east", "longshot", "(18.5, 0, -8.5) (16.22, 0, -8.5)"),
         ("clinic", "rook", "(-15.5, 0, -13.5) (-17.78, 0, -13.5)"),
         ("control", "wraith-7", "(-16.5, 0, -0.5) (-16.5, 0, -2.78)"),
         ("atrium", "wraith-7", "(-10.5, 0, -2.5) (-12.78, 0, -2.5)"),
@@ -68,7 +72,7 @@ def test_recorded_camera_paths_stay_over_the_grid(tmp_path):
         capture_output=True, text=True, timeout=30,
     )
     log = result.stdout + result.stderr
-    assert result.returncode == 0 and "CHECKED 5 ERRORS 0" in log, log
+    assert result.returncode == 0 and "CHECKED 8 ERRORS 0" in log, log
     assert "ERROR:" not in log, log
 
 @pytest.mark.parametrize("lead,data,result,visible", [
@@ -104,3 +108,38 @@ def test_frame_reviews_belong_to_mapped_cast():
         assert leads[key] == row["lead"]
         assert len(bytes.fromhex(row["strip_sha256"])) == 32
         assert row["note"].strip()
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_cast_turntable_renders_four_distinct_full_cast_views(tmp_path):
+    from PIL import Image, ImageChops
+
+    engine = review.find_godot_executable()
+    catalogue = Path(os.environ.get(
+        "CYBERCITY_DEV_3D_CATALOGUE", "E:/CyberCity2085-3d-runtime/current-catalogue"
+    ))
+    if not engine or not (catalogue / "actors_3d/individual").is_dir():
+        pytest.skip("Godot and the native actor catalogue are required")
+    result = subprocess.run(
+        [engine, "--path", str(review.GODOT_COMBAT_PROJECT_DIR.resolve()), "--quit-after", "100",
+         "res://scenes/studio_tactical_review.tscn", "--", f"--catalogue={catalogue.as_posix()}",
+         f"--capture={tmp_path.as_posix()}/view", "--turntable"],
+        capture_output=True, text=True, timeout=100,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "TURNTABLE 5 4" in log, log
+    assert "SHADER ERROR" not in log and "SCRIPT ERROR" not in log
+    views = []
+    for index in range(4):
+        with Image.open(tmp_path / f"view{index:03d}.png") as image:
+            assert image.size == (2560, 1080)
+            frame = image.convert("RGB")
+            assert frame.crop((0, 0, 2560, 24)).getcolors(1)
+            # The lit floor has a small gradient even clear of boots.
+            floor = frame.crop((0, 1056, 2560, 1080))
+            assert all(high - low < 12 for low, high in floor.getextrema())
+            for x in (280, 760, 1230, 1710, 2210):
+                # Each position has garment detail between the collar and waist.
+                assert frame.crop((x-80, 460, x+80, 580)).getcolors(32) is None
+            views.append(frame.resize((256, 108)))
+    assert all(ImageChops.difference(a, b).getbbox() for i, a in enumerate(views) for b in views[:i])

@@ -215,6 +215,12 @@ func review() -> void:
 		field.free()
 		get_tree().quit(result)
 		return
+	if "--turntable" in OS.get_cmdline_user_args() and not shot.is_empty():
+		cast.append(robot_driver)
+		var code := await turntable(stage,camera,cast,shot)
+		field.free()
+		get_tree().quit(code)
+		return
 	if floor_check:
 		cast.append(robot_driver)
 		var code := await floor_sheet(stage,camera,cast,shot)
@@ -705,3 +711,46 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 	print("STANCE_CHECKED 33")
 	print("CHECKED_CLIPS ",count)
 	return check_idle(player,driver,identity,hem)
+func turntable(stage: SubViewport, camera: Camera3D, cast: Array[Node], path: String) -> int:
+	# Orthographic projection keeps the scale identical across the line.
+	stage.size = Vector2i(2560,1080)
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.size = 2.56
+	camera.position = Vector3(.11,1.52,8.)
+	camera.look_at(Vector3(.11,1.07,0.))
+	var floor_mesh := MeshInstance3D.new()
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(14.,9.)
+	floor_mesh.mesh = plane
+	var ground := StandardMaterial3D.new()
+	ground.albedo_color = Color("#222832")
+	ground.roughness = 1.
+	ground.metallic_specular = .0
+	floor_mesh.material_override = ground
+	floor_mesh.position.y = -.008
+	stage.add_child(floor_mesh)
+	for item in stage.get_children():
+		if item is DirectionalLight3D:
+			item.shadow_enabled = true
+			item.directional_shadow_max_distance = 13.
+			item.rotation_degrees = Vector3(-49,26,0)
+	camera.environment.background_color = Color("#202735")
+	var rim := DirectionalLight3D.new()
+	stage.add_child(rim)
+	rim.rotation_degrees = Vector3(-24,-132,0)
+	rim.light_color = Color("#c1ddff")
+	rim.light_energy = 1.65
+	for driver in cast:
+		driver.set_process(false)
+		if driver is Robot:
+			driver.get_parent().position.x = 2.32
+	var frames := 192 if "--spin" in OS.get_cmdline_user_args() else 4
+	for i in frames:
+		for driver in cast:
+			driver.get_parent().rotation.y = TAU*i/frames
+		await RenderingServer.frame_post_draw
+		var frame := stage.get_texture().get_image()
+		if frame.save_png(path+"%03d.png"%i) != OK:
+			return 1
+	print("TURNTABLE ",cast.size()," ",frames)
+	return 0

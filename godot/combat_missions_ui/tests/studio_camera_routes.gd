@@ -50,6 +50,17 @@ func run() -> void:
 			for corner in [Vector2.ZERO,Vector2(1920,0),Vector2(0,1080),Vector2(1920,1080)]:
 				var hit = Plane(Vector3.UP,0).intersects_ray(intro.camera.position,intro.camera.project_ray_normal(corner))
 				worst = maxf(worst,100.0 if hit == null else maxf(absf(hit.x)-intro.field.GRID_COLS*.5,absf(hit.z)-intro.field.GRID_ROWS*.5))
+		# A long inward crossing should end in front of the actor.
+		# The short corner route must keep its safe following view.
+		var camera_offset: Vector3 = intro.camera.position-intro.actor.position
+		camera_offset.y = 0.
+		var forward_view := camera_offset.normalized().dot(intro.forward)
+		if row[0].begins_with("reveal-") and forward_view < .6:
+			print("MISSING REVEAL ",row[0])
+			errors += 1
+		if row[0] == "medbay" and forward_view >= 0.:
+			print("UNSAFE CORNER ",row[0])
+			errors += 1
 		if worst > 0.0:
 			print("BORDER ",row[0]," ",worst)
 			errors += 1
