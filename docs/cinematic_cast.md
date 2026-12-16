@@ -2520,3 +2520,25 @@ with the male25 profile, with --clay for untextured evidence.
 Built-in ImageGen used the original Arcade art for male25_face.png.
 
 Create a square neutral frontal facial albedo of this exact adult fictional man. Face fills image, ears almost at edges, centers of dark brown eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve wide pronounced jaw, strong broad nose, medium warm brown skin, full lips, slight chin crease, sparse short dark stubble, dark strong brows. Pull hair away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light, gray background, no clothing.
+
+### v320 - Arcade agent_female_29
+
+Female Katana, Pulse and Psi-16 share the Arcade 29 facial reference
+and use their role-specific equipment. The high ponytail and asymmetric
+fringe use separate sway shapes. The graphite quilted jacket covers the
+arms and torso and adds cyan plates. The collar is taller than the
+illustration, and the violet cords are much subtler. Artistic sign-off
+pending. Reviewed the GPU arrival for Pulse in Police Records and six
+frames of the final 1080p cut. Both color and clay captures contain
+168 frames at 24 fps.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female29_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female29.blend reopened with 306 matching meshes, packed face and 17
+bones. Run res://scenes/female29_studio.tscn or capture via
+tests/studio_takes.gd with the female29 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female29_face.png.
+
+Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of dark amber eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve light olive complexion, angular strong cheekbones, small pointed chin, dark arched eyebrows, smoky black eyeliner and subdued plum lips. Pull all dark hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light, gray background, no clothing.

@@ -90,7 +90,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 	# The raincoat family shares the same cloth layers and seam names.
 	var slate := filename == "male47_studio.glb"
 	var magenta := filename == "female08_studio.glb"
-	if magenta:
+	var violet := filename == "female29_studio.glb"
+	if magenta or violet:
 		filename = "null_studio.glb"
 	var steel_blue := filename == "male07_studio.glb"
 	var rain := filename == "male20_studio.glb"
@@ -124,7 +125,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 				"oracle_studio.glb": Vector3(.5,.362,.157)
 			}
 			skin_material.set_shader_parameter("lid_center",lid_centers.get(filename,Vector3.ZERO))
-			if magenta:
+			if magenta or violet:
 				skin_material.set_shader_parameter("lid_center",Vector3(.5,.383,.169))
 			if rain or signal_jacket:
 				skin_material.set_shader_parameter("lid_center",Vector3(.5,.369,.165))
@@ -207,7 +208,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					fabric.set_shader_parameter("auburn",true)
 				if hair and filename == "rook_studio.glb":
 					fabric.set_shader_parameter("copper",true)
-				if hair and not magenta and filename == "null_studio.glb":
+				if hair and not (magenta or violet) and filename == "null_studio.glb":
 					fabric.set_shader_parameter("platinum",true)
 				if model.name.begins_with("Undercut fade"):
 					fabric.set_shader_parameter("cropped",true)
@@ -245,9 +246,9 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 						fabric.set_shader_parameter("quilt_lining", model.name.begins_with("Raised collar"))
 						if magenta and model.name.begins_with("Webbing"):
 							fabric.set_shader_parameter("dye",Color("#854c2e"))
-						fabric.set_shader_parameter("ochre_tape",not magenta and model.name.begins_with("Safety stripe"))
+						fabric.set_shader_parameter("ochre_tape",not (magenta or violet) and model.name.begins_with("Safety stripe"))
 						fabric.set_shader_parameter("webbing",model.name.begins_with("Webbing"))
-						fabric.set_shader_parameter("graphite_hide",not magenta and kind == "hide" and
+						fabric.set_shader_parameter("graphite_hide",not (magenta or violet) and kind == "hide" and
 								str(model.name).rstrip("0123456789._") in ["Jacket","Jacket wrap",
 								"Jacket saddle","Collar facing","Collar lip","Collar roll"])
 					if filename == "rook_studio.glb":
