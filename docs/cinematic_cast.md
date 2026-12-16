@@ -1035,3 +1035,7 @@ Distribute instanced curved leaves on top triangles only, with seeded rotation, 
 ### Oracle outerwear v157
 
 Filtered wax bloom, woven straps and bound rank patches follow the measured panel UVs. Compare armor157.png before and after, walk157oracle.png across four views, and oracle-v157-hd.mp4 (1920x1080, 168 frames at 24 fps, silent). Six dialogue samples and the walk sheet retain the markings. Neck relief still reads too softly. 44 passed, 239 deselected for Oracle and Holo Square.
+
+### Oracle clavicles v158
+
+After subdivision restore the S-curve of the clavicles and limit upper chest projection at the ribbed neckline. Both sides measured at three points. Six selected tests passed. Compared six frames each of the 168-frame 1080p clay and shaded renders, neckline158.png and arcade158.png. Relief reads in clay but remains subdued under the portrait light. The collar opens wider and hair is fuller than the Arcade portrait. No sign-off.

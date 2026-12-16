@@ -259,7 +259,7 @@ def apply(obj, kind, **settings):
 
 body = mesh(actor+"Body", verts, faces, skin)
 apply(body, "SUBSURF", levels=1)
-if actor == "Longshot":
+if actor in ("Longshot", "Oracle"):
     # Subdivision softens the front of the clavicle. Restore its shallow
     # S curve and the hollow above it before fitting the vest to the skin.
     for vertex in body.data.vertices:
@@ -273,6 +273,9 @@ if actor == "Longshot":
         bone = .0056*bell((h-crest)/.009) - .0033*bell((h-crest-.015)/.012)
         sternum = .0038*bell((u-.021-.46*(h-1.339))/.009)*bell((h-1.362)/.029)
         chest = .0034*bell((h-1.313)/.019)*bell((u-.069)/.041)
+        if actor == "Oracle":
+            # Keep the shallow scoop of the crew neck clear below the ridge.
+            chest *= smooth(1.315,1.335,h)
         vertex.co.y -= falloff*(bone*smooth(.005,.021,u) + sternum + chest)
 
 # The shared base mesh leaves just under a millimetre between the

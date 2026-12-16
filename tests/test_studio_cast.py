@@ -573,11 +573,12 @@ def test_longshot_gloves_end_inside_both_wrist_guards():
         assert min(guard)+.005 < edge < max(guard)-.015
 
 
-def test_longshot_clavicles_rise_from_the_sternum():
+@pytest.mark.parametrize("agent,outer_height", [("longshot", 1.352), ("oracle", 1.347)])
+def test_clavicles_rise_from_the_sternum(agent, outer_height):
     from statistics import median
 
-    meshes, vectors = facial_meshes("longshot")
-    attrs = meshes["LongshotBody"]["primitives"][0]["attributes"]
+    meshes, vectors = facial_meshes(agent)
+    attrs = meshes[agent.title()+"Body"]["primitives"][0]["attributes"]
     skin = [(x,y,z) for x,y,z in vectors(attrs["POSITION"], 3)
             if 1.32 < y < 1.37 and z > .05]
     for sign in (-1, 1):
@@ -586,7 +587,7 @@ def test_longshot_clavicles_rise_from_the_sternum():
                           if abs(sign*x-lateral) < .01 and abs(y-height) < .005)
 
         # The ridge rises towards the shoulder with a hollow above it.
-        for lateral, height in ((.03, 1.336), (.05, 1.344), (.07, 1.352)):
+        for lateral, height in ((.03, 1.336), (.05, 1.344), (.07, outer_height)):
             crest = depth(lateral, height)
             assert .099 < crest < .108
             assert .005 < crest-depth(lateral, 1.36) < .024
