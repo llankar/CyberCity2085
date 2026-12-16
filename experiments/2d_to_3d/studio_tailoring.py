@@ -115,7 +115,14 @@ def sleeve(side, fabric, lapel, ink, *, cut="leather"):
                 outside = smooth(.79,2.1,a)*smooth(6.14,4.55,a)
                 gate = smooth(.29,.48,t)*smooth(1.03,.86,t)*outside
                 bend_line = t-.59-.138*math.sin(a+.28*side)
-                if cut == "quilted":
+                if reach < 0:
+                    # The rear of Rook's sleeve bunches on the return.
+                    # Taper before the outside seam and the elbow patch.
+                    line = t-.626+.082*math.cos(a-.45)
+                    relief = .044*math.exp(-(line/.087)**2)
+                    relief -= .022*math.exp(-((line-.114)/.078)**2)
+                    fold += gate*relief*smooth(4.41,2.38,a)*smooth(.88,.77,t)
+                elif cut == "quilted":
                     # The batting compresses in broad, shallow rolls.
                     relief = .049*math.exp(-(bend_line/.103)**2)
                     relief -= .032*math.exp(-((bend_line-.138)/.073)**2)
@@ -123,7 +130,8 @@ def sleeve(side, fabric, lapel, ink, *, cut="leather"):
                     relief = .078*math.exp(-(bend_line/.067)**2)
                     relief -= .042*math.exp(-((bend_line-.078)/.044)**2)
                     relief += .047*math.exp(-((t-.805+.084*math.cos(2*a))/.061)**2)
-                fold += reach*gate*relief*(.72 if cut == "leather" else 1.)
+                if reach > 0:
+                    fold += reach*gate*relief*(.72 if cut == "leather" else 1.)
             r = radius+lift+fold+.016*math.sin(7*a-4*t)
             p = center+r*(math.cos(a)*u+math.sin(a)*v)
             if cut == "leather":
@@ -149,6 +157,11 @@ def sleeve(side, fabric, lapel, ink, *, cut="leather"):
     folds = np.array(reached)-np.array(rows)
     folds = np.concatenate((folds,folds[:,:1]),axis=1)
     reach_shape(jacket_mesh,side,folds if side > 0 else folds[:,::-1])
+    if cut == "leather":
+        returned = [ring(t,reach=-1) for t in np.linspace(.03,1.87,96)]
+        reverse = np.array(returned)-np.array(rows)
+        reverse = np.concatenate((reverse,reverse[:,:1]),axis=1)
+        reach_shape(jacket_mesh,side,reverse if side > 0 else reverse[:,::-1],"Backswing")
     for i in [3,5]:
         tube("Sleeve seam",[row[i] for row in rows],.019,lapel,bend)
     cuff = [ring(t,.038) for t in np.linspace(1.69,1.89,14)]
@@ -286,9 +299,17 @@ def jacket(side, green, lapel, ink, amber):
         # Compress the crown under the saddle without pulling the armhole
         # or its welt away from the sleeve during an arm swing.
         tuck = .175*smooth(.06,1.18,h)
-        rows.append([(side*(1.85+.806*math.cos(h)*math.sin(a)),
-                      5.09+.556*math.sin(h)-.27*math.sin(a)*math.cos(h)-tuck,
-                      .17+.97*math.cos(a)*math.cos(h)) for a in np.arange(48)*math.tau/48])
+        row = []
+        for a in np.arange(48)*math.tau/48:
+            lateral = math.cos(h)*math.sin(a)
+            # Keep the outer crown beneath the rolled shoulder in motion.
+            inset = smooth(.53,.87,lateral)*smooth(-.41,-.04,h)
+            # The diagonal seam crosses the front of the cap in backswing.
+            seat = smooth(.08,.51,lateral)*smooth(-.36,.34,h)
+            row.append((side*(1.85+.806*lateral-.079*inset),
+                        5.09+.556*math.sin(h)-.27*lateral-tuck-.06*inset-.087*seat,
+                        .17+.97*math.cos(a)*math.cos(h)))
+        rows.append(row)
     cap = grid("Jacket sleeve cap",rows,green,shoulder,True)
     apply(cap,"SOLIDIFY",thickness=.006)
     tube("Sleeve welt",rows[3]+[rows[3][0]],.023,lapel,shoulder)
@@ -335,6 +356,10 @@ def jacket(side, green, lapel, ink, amber):
         brim = smooth(.78,.97,f)*smooth(.06,.68,math.cos(a))
         x += .218*brim
         y += .055*brim
+        # Turn the leather in behind the outer piping at f=.951.
+        under = smooth(.951,1.,f)*smooth(.08,.72,math.cos(a))
+        x -= .179*under
+        y += .063*under
         return side*x,y,z
     # Gather the front leather diagonally as the elbow comes forward.
     # Pin the perimeter, the leather tab and all three taped seams.

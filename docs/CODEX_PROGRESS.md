@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Cinquante-sept groupes publies et verifies jusqu'a d09f547fc. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-MATERIALS IN_PROGRESS. v225-226. Bras et torses couverts pour les quatre humains en dialogue et en combat. Controle 672 images de dialogue, 4 vues tactiques et deux arrivees. Suite initiale 287 passes, 62 ignores. Selections GPU 21 et geometrie 5 passees. Voir cinematic_cast.md. Revoir les intros avec les tenues actuelles.
+
 - CINE-MATERIALS IN_PROGRESS. v224. Longshot cuir et sangles symetriques, dos matelasse. 12 tests passes.
 
 - CINE-TACTICAL IN_PROGRESS. v223. Controle en marche avec materiaux de combat. Quatre vues des cinq agents, 5 tests passes.

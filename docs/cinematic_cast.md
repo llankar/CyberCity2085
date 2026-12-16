@@ -1,5 +1,10 @@
 # Arcade cast close-ups
 
+**Costume direction from v226.** Cover the torso and arms of every human
+up to the neckline and down to the cuffs in dialogue, map arrivals and
+tactical combat. Keep the original Arcade portraits as identity references.
+Carry Longshot's arm motif onto the sleeve as embroidery.
+
 **Mandatory art direction.** Aim for BG3-level finish across the whole
 body, including clothing textures and armour for all five original agents.
 Review anatomy, hand poses, weight and drape, contact shadows, hardware,
@@ -1305,3 +1310,46 @@ Use res://scenes/studio_tactical_review.tscn with --catalogue=E:/CyberCity2085-3
 ### Longshot rear padding v224
 
 Godot renamed duplicate pieces with underscores. Only three of six hide parts and three of ten woven straps had the intended finish. Checked all sixteen after fixing the suffix match. The rear highlight persisted. Added three oblique compression seams and reduced reflected intensity on the rear pad. Under the fixed turntable light the right sample dropped from 87.75 to 55.13 mean grey and retained 13.48 standard deviation. Left mean 47.83. Check the bright spine and underarm shadows in other locations. GPU selection 12 passed, 0 failed or skipped, 336 deselected. Native cast at Police Records and ruined downtown. Market playback 404 rays and board reveal, 20 samples of 111 frames reviewed. Six colour samples and cut to Oracle reviewed. Both silent 1080p24 reels 840 frames, decoded dialogue matches sources. Reused v222 clay as geometry is unchanged. Earlier 122/122 native matrix predates these changes. 0/9 tasks, 0/5 characters and 0/122 intros approved. Animation coverage unknown. SDL controller and packaged campaign not verified.
+
+### Covered torsos and sleeves v225-226
+
+Rook's sleeve cap intersected the saddle on the backswing. Lowered the cap,
+rolled the edge inward and added bilateral corrective folds. At phase 0.5
+the marked overlap fell from 5035 to 1225 to zero pixels in the diagnostic
+crop. Reviewed 32 walk samples before fitting the new crew necks.
+
+The four human models now use fitted geometry bound to their own skeletons.
+Longshot has charcoal and plum sleeves folded at the elbows. The other three
+retain their long jackets over a fitted insert. Reopened Longshot, Rook,
+Null and Oracle in Blender 4.5.9 under E:/CyberCity2085-3d-runtime/longshot-studio.
+Their layers have 7173, 4241, 4375 and 4157 vertices respectively, two UV
+sets and armature weights. Wraith-7 retains the existing plated body.
+
+Run Godot with --path godot/combat_missions_ui --audio-driver Dummy
+--fixed-fps 24 --script res://tests/studio_coverage.gd on a GPU.
+At 960x540 the marker detected 48126, 6298, 8147 and 135 pixels with the
+layers hidden in the same order. No marked pixels were visible across
+168 frames per actor with clothing. This checks selected body regions in
+dialogue. The sleeve now uses three projections to remove rings under lobby
+lighting. Local high-pass contrast fell from 4.93 to 2.85.
+
+Evidence under E:/CyberCity2085-3d-runtime/previews/longshot-closeup.
+Reviewed humans226.png, turn226.png, cast226.mp4 samples and the transitions
+in cast-dialogue226.mp4. Both silent 1080p24 reels decode to 840 frames.
+All five dialogue segments match the individual decoded clips
+(dialogue226-frames.csv). Use rook226.mp4 for Rook. The superseded v225
+preview is damaged. Reviewed market226.mp4 with Longshot and overpass226.mp4
+with Rook. The ground patch at the start of the overpass remains blurred.
+
+Initial pytest run of test_studio_cast, test_longshot_studio and
+test_studio_native_cast collected before adding the last checks had 287
+passes and 62 skips. Separate GPU selection with CYBERCITY_TEST_STUDIO_GPU=1
+had 21 passes and 329 deselections. Final fitted_layer or backswing_folds_stop
+selection had 5 passes and 203 deselections. No failures. Runs overlap.
+See checks226.txt and gpu226.txt. Full GPU suite and packaged campaign
+not verified. SDL controller calibration warning persists.
+
+The previous 122/122 native load matrix predates these costumes.
+0/9 tasks, 0/5 characters and 0/122 intros artistically approved.
+Full animation coverage unknown. Next review the overpass framing,
+sleeve shadows and remaining map arrivals with the new wardrobe.

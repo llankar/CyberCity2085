@@ -77,11 +77,13 @@ func check_shot(actor: String) -> bool:
 					return false
 				var value := -1.
 				for panel: MeshInstance3D in panels:
-					if actor == "rook" and panel.name.begins_with("Jacket saddle"):
+					if actor == "rook":
 						var back := panel.find_blend_shape_by_name("Backswing"+side)
 						if back < 0:
 							return false
 						var load_back := panel.get_blend_shape_value(back)
+						if pose.has("back"+side) and not is_equal_approx(pose["back"+side],load_back):
+							return false
 						if not is_finite(load_back) or load_back < 0 or load_back > 1:
 							return false
 						if frame > 0 and absf(poses[frame-1]["back"+side]-load_back) > .12:

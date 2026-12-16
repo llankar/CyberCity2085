@@ -83,9 +83,9 @@ def test_wraith_walking_armour_exposure(tmp_path, battle):
     with Image.open(frame) as image:
         assert image.size == (2000, 800)
         if battle:
-            # Longshot's exposed arm and the three jacket fronts under a common key.
+            # Longshot's sleeve and the three jacket fronts under a common key.
             for box, low, high in [
-                ((205, 301, 226, 327), 45, 80), ((570, 310, 602, 360), 28, 54),
+                ((205, 301, 226, 327), 25, 82), ((570, 310, 602, 360), 28, 54),
                 ((935, 303, 978, 376), 42, 72), ((1288, 320, 1326, 394), 18, 40),
             ]:
                 light = ImageStat.Stat(image.crop(box).convert("L"))
@@ -760,6 +760,44 @@ def test_longshot_jersey_is_finer_than_neck_binding(tmp_path):
     assert 2.45 < ImageStat.Stat(ImageChops.difference(current, below)).mean[0] < 3.8
 
 
+@pytest.mark.parametrize("agent", ["longshot", "rook", "oracle", "null"])
+def test_fitted_layer_keeps_neck_and_sleeve_weights(agent):
+    doc, vectors = studio_geometry(agent)
+    layer, = (n for n in doc["nodes"] if n["name"] == "Base layer")
+    surface, = doc["meshes"][layer["mesh"]]["primitives"]
+    attrs = surface["attributes"]
+    assert {"POSITION", "TEXCOORD_0", "TEXCOORD_1", "COLOR_0"} <= attrs.keys()
+    bones = [doc["nodes"][i]["name"] for i in doc["skins"][layer["skin"]]["joints"]]
+    active = {bones[j] for js, ws in zip(vectors(attrs["JOINTS_0"]), vectors(attrs["WEIGHTS_0"]), strict=True)
+              for j, weight in zip(js, ws) if weight > .01}
+    assert {"Chest", "Neck", "ArmL", "ArmR"} <= active
+    assert "Head" not in active
+    points = list(vectors(attrs["POSITION"], 3))
+    assert 1.35 < max(y for x, y, z in points if abs(x) < .02 and z > .05) < 1.38
+    if agent == "longshot":
+        assert {"ForearmL", "ForearmR"} <= active
+        for sign in (-1, 1):
+            cuff = [z for x, y, z in points if sign*x > .39 and y < 1.14]
+            assert cuff and max(cuff) > .13
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_studio_clothing_covers_the_four_humans_through_dialogue():
+    engine = find_godot_executable()
+    if not engine:
+        pytest.skip("Godot is required")
+    result = subprocess.run(
+        [engine, "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--audio-driver", "Dummy",
+         "--quit-after", "800", "--fixed-fps", "24", "--script", "res://tests/studio_coverage.gd"],
+        capture_output=True, text=True, timeout=120,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "SCRIPT ERROR" not in log and "SHADER ERROR" not in log, log
+    assert log.count(" peak=0") == 4, log
+    for actor in ("longshot", "rook", "oracle", "null"):
+        assert f"COVERAGE {actor} control=" in log, log
+
+
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_longshot_armhole_silhouette(tmp_path):
     from PIL import Image
@@ -1325,6 +1363,34 @@ def test_rook_rear_welts_curve_into_the_armholes():
         assert .002 < welt[-2]-welt[-1] < .007
         for stitch, rim in zip(edge("Rear stitch"), welt, strict=True):
             assert .002 < stitch-rim < .006
+
+
+def test_rook_backswing_folds_stop_above_the_elbow_and_under_the_saddle():
+    meshes, vectors = facial_meshes("rook")
+    for suffix in ("", ".001"):
+        sleeve = meshes["Jacket"+suffix]
+        surface, = sleeve["primitives"]
+        xyz = surface["attributes"]["POSITION"]
+        sign = 1 if next(vectors(xyz, 3))[0] > 0 else -1
+        key = "BackswingL" if sign > 0 else "BackswingR"
+        delta = surface["targets"][sleeve["extras"]["targetNames"].index(key)]["POSITION"]
+        relief = []
+        for (x, y, _), change in zip(vectors(xyz, 3), vectors(delta, 3), strict=True):
+            if math.hypot(*change) > .00001:
+                assert 1.18 < y < 1.31 and sign*x > .18
+                relief.append(math.hypot(*change))
+        assert .003 < max(relief) < .005
+
+        def crown(name, lateral, depth):
+            part, = meshes[name+suffix]["primitives"]
+            return max(y for x, y, z in vectors(part["attributes"]["POSITION"], 3)
+                       if abs(sign*x-lateral) < .006 and abs(z-depth) < .009)
+
+        # A patch of the sleeve cap used to emerge beside the epaulette.
+        for lateral in (.24, .25, .26):
+            for depth in (0, .03, .06):
+                clearance = crown("Jacket saddle", lateral, depth) - crown("Jacket sleeve cap", lateral, depth)
+                assert .003 < clearance < .04, (suffix, lateral, depth, clearance)
 
 
 def test_rook_backswing_gathers_the_back_and_releases_the_front():

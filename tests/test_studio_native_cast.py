@@ -326,29 +326,21 @@ def test_longshot_lobby_arm_keeps_fine_grain_in_light_and_shadow(tmp_path):
     from PIL import ImageChops, ImageFilter, ImageStat
 
     frame = closing_frame(tmp_path, "cybercity_inner_07_corporate_lobby.png", "longshot")
-    # Measure fine contrast independently of the broad deltoid shadow.
-    for box, low, high in [
-        ((1090, 672, 1158, 718), 105, 135),
-        ((1056, 837, 1124, 905), 65, 90),
+    # Sample the plum sleeve on both sides of the deltoid shadow.
+    # The lower window includes the double stripe. The upper window
+    # rejects the concentric ridges from a single planar projection.
+    for box, low, high, contrast in [
+        ((1090, 672, 1158, 718), 48, 71, 4.1),
+        ((1056, 837, 1124, 905), 26, 48, 6.5),
     ]:
-        patch = frame.crop(box).convert("L")
+        fabric = frame.crop(box)
+        r, g, b = ImageStat.Stat(fabric).mean
+        assert b > g + 9 and b > r - 4
+        patch = fabric.convert("L")
         assert low < ImageStat.Stat(patch).mean[0] < high
         blurred = patch.filter(ImageFilter.GaussianBlur(2))
         detail = ImageChops.difference(patch, blurred)
-        assert .45 < ImageStat.Stat(detail).mean[0] < 2.2
-        # A contrast check alone accepted parallel streaks. Measure the
-        # directional imbalance of high-pass gradients on the skin.
-        pixels = [a-b for a, b in zip(patch.tobytes(), blurred.tobytes())]
-        w, h = patch.size
-        xx = yy = xy = 0
-        for y in range(1, h-1):
-            for i in range(y*w+1, y*w+w-1):
-                dx = pixels[i+1]-pixels[i-1]
-                dy = pixels[i+w]-pixels[i-w]
-                xx += dx*dx
-                yy += dy*dy
-                xy += dx*dy
-        assert ((xx-yy)**2 + 4*xy**2)**.5 < .25*(xx+yy)
+        assert 1.2 < ImageStat.Stat(detail).mean[0] < contrast
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
@@ -356,11 +348,11 @@ def test_longshot_bridge_arm_and_temple_fade(tmp_path):
     from PIL import ImageStat
 
     frame = closing_frame(tmp_path, "cybercity_street_15_bridge_access.png", "longshot")
-    # Compare sunlit skin in the same frame, away from hair and strap shadows.
+    # The dark sleeve must stay distinct from the temple under the sun.
     temple = ImageStat.Stat(frame.crop((900, 465, 945, 495))).median
     arm = ImageStat.Stat(frame.crop((975, 730, 1050, 805))).median
     assert 135 < temple[0] < 235 and temple[0] > temple[1] > temple[2]
-    assert max(abs(a - b) for a, b in zip(arm, temple)) < 30, (arm, temple)
+    assert arm[2] > arm[1]+9 and arm[0] < temple[0]-55, (arm, temple)
     # Keep the lateral skin close to the portrait dye across the edge of
     # the projection. A warm orange patch appeared just before the ear.
     cheek = ImageStat.Stat(frame.crop((824, 483, 846, 506))).median
@@ -725,8 +717,9 @@ def test_longshot_portrait_light(tmp_path):
         assert ImageStat.Stat(temple).mean[2] > 110
         assert sum(temple.getchannel("R").histogram()[245:]) < 1150
         chest = image.crop((915, 780, 980, 898)).convert("RGB")
-        assert 100 < ImageStat.Stat(chest).mean[0] < 130
-        assert not any(b > g + 25 for _, g, b in chest.getdata())
+        # Ribbed crew neck below the exposed neck.
+        assert 36 < ImageStat.Stat(chest).mean[0] < 77
+        assert ImageStat.Stat(chest.crop((0, 80, 65, 118))).mean[2] > 28
         # Scan the right deltoid. The fine pinions should stay separate
         # through mip filtering instead of merging into a solid patch.
         arm = image.getchannel("R")

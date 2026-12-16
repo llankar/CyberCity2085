@@ -808,6 +808,8 @@ def glove_pose(obj):
 
 
 def export_actor(locks):
+    from studio_base_layer import fit_base_layer
+    fit_base_layer(body,actor,cloth,smooth)
     boots()
     def inside_glove(x,y,z):
         if actor == "Longshot":

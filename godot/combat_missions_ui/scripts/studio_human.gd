@@ -84,6 +84,14 @@ static func sway(locks: Array[MeshInstance3D], weight: float, veil: float, arch 
 
 static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial, lip_center: Vector2, span: float) -> MeshInstance3D:
 	var portrait_mesh: MeshInstance3D
+	var insignia: ImageTexture
+	if filename == "longshot_studio.glb":
+		var ink := Image.new()
+		if ink.load_svg_from_buffer(FileAccess.get_file_as_bytes("res://cinematics/materials/longshot_ink.svg")) == OK:
+			ink.generate_mipmaps()
+			insignia = ImageTexture.create_from_image(ink)
+		else:
+			push_error("Missing Longshot shoulder art")
 	for model: MeshInstance3D in actor.find_children("*", "MeshInstance3D", true, false):
 		# The animated sleeve can swing into a tight crop before its rest
 		# bounds do. Keep cuffs and their separate fasteners visible together.
@@ -109,15 +117,9 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 				skin_material.set_shader_parameter("neck_grain",true)
 				skin_material.set_shader_parameter("complexion", Vector3(.565,.345,.216))
 				skin_material.set_shader_parameter("bounce", .153)
-			if filename == "longshot_studio.glb":
-				var ink := Image.new()
-				var bytes := FileAccess.get_file_as_bytes("res://cinematics/materials/longshot_ink.svg")
-				if ink.load_svg_from_buffer(bytes) == OK:
-					ink.generate_mipmaps()
-					skin_material.set_shader_parameter("shoulder_ink",ImageTexture.create_from_image(ink))
-					skin_material.set_shader_parameter("has_ink",true)
-				else:
-					push_error("Missing Longshot shoulder art")
+			if insignia:
+				skin_material.set_shader_parameter("shoulder_ink",insignia)
+				skin_material.set_shader_parameter("has_ink",true)
 			skin_material.set_shader_parameter("lip_center", lip_center)
 			skin_material.set_shader_parameter("portrait_width", span)
 			# Source strip along the jaw, short of the ears and implants.
@@ -147,6 +149,17 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					source.vertex_color_use_as_albedo = true
 					source.vertex_color_is_srgb = false
 					source.albedo_color = Color.WHITE if model.name.begins_with("Mouth") else Color(.23,.18,.17)
+			elif model.name == "Base layer":
+				var knit := ShaderMaterial.new()
+				knit.shader = preload("res://shaders/studio_base_layer.gdshader")
+				knit.set_shader_parameter("surface_data",Surfaces.texture_for("knit"))
+				knit.set_shader_parameter("long_sleeves",filename == "longshot_studio.glb")
+				if insignia:
+					knit.set_shader_parameter("insignia",insignia)
+				var trim := {"longshot_studio.glb":Color("#a36692"),"rook_studio.glb":Color("#598577"),
+						"oracle_studio.glb":Color("#bb9254"),"null_studio.glb":Color("#548498")}
+				knit.set_shader_parameter("trim",trim[filename])
+				model.material_override = knit
 			elif not (model.name.begins_with("Stud") or model.name.begins_with("Buckle")):
 				var fabric := ShaderMaterial.new()
 				fabric.shader = preload("res://shaders/studio_fabric.gdshader")
