@@ -70,7 +70,8 @@
         "godot/combat_missions_ui/scripts/studio_stage.gd",
         "godot/combat_missions_ui/shaders/studio_reflections.gdshader",
         "godot/combat_missions_ui/scripts/studio_stride.gd",
-        "godot/combat_missions_ui/tests/studio_lapel.gd"
+        "godot/combat_missions_ui/tests/studio_lapel.gd",
+        "godot/combat_missions_ui/cinematics/materials/longshot_ink.svg"
       ],
       "tests": [
         "Four 1024 square packed RGBA maps verified. Native Godot shots recorded.",
@@ -145,7 +146,8 @@
         "52 passed and 1 failed, 212 deselected. Reframed the leather crop to exclude the new binding and checked thread separately. 3 targeted reruns passed including the failure, 262 deselected.",
         "v149: 37 passed, 1 skipped, 134 deselected. Native trio on Police Records 08 and Bridge Access 14 passed.",
         "v150: 55 passed including GPU and 168 collar poses, 221 deselected. Trio on Police Records 08 and Bridge Access 14 passed.",
-        "v151: 13 passed with GPU, 264 deselected. Both final MP4s decoded at 1920x1080, 168 frames."
+        "v151: 13 passed with GPU, 264 deselected. Both final MP4s decoded at 1920x1080, 168 frames.",
+        "v152: 11 passed with GPU, 93 deselected. Extended portrait test rerun separately: 1 passed. Verified 168 colour frames at 1920x1080."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -225,7 +227,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/collar147.png, arcade147.png, walk147longshot.png, longshot-v147-hd.mp4 and longshot-v147-hd-clay.mp4. Rebuilt Longshot.blend.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/hem149.png and walk149longshot.png, previews/hem149, Longshot.blend",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arcade150.png, neck150.png, longshot-v150-hd.mp4 and longshot-v150-hd-clay.mp4. Rebuilt Longshot.blend.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-v151f-hd.mp4 and longshot-v151f-hd-clay.mp4, light-comparison151.png, arcade151f.png."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-v151f-hd.mp4 and longshot-v151f-hd-clay.mp4, light-comparison151.png, arcade151f.png.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-v152-hd.mp4, longshot-v151f-hd-clay.mp4, arcade152.png, ink-comparison152.png, walk152longshot.png, native152.png and squad152.png."
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -299,7 +302,8 @@
         "The lateral envelope excludes the front and back. Check the stand from below and refine the rigid back panels. Native matrix 23 started.",
         "Check torso definition under dialogue lighting. Art approval outstanding.",
         "Clavicles read more clearly in clay. Studio fill flattens the chest. Hair remains darker than Arcade. Controller input untested.",
-        "The tattoo still differs from Arcade. Hair silhouette is too vertical. Check motion and other agents separately."
+        "The tattoo still differs from Arcade. Hair silhouette is too vertical. Check motion and other agents separately.",
+        "Arm art is an interpretation of the small source. Lobby and bridge show the other shoulder. Fine lines unresolved at board scale."
       ]
     },
     {
@@ -1173,7 +1177,8 @@
         "52 passed and 1 failed, 212 deselected. Reframed the leather crop to exclude the new binding and checked thread separately. 3 targeted reruns passed including the failure, 262 deselected.",
         "v149: 37 passed, 1 skipped, 134 deselected. Native trio on Police Records 08 and Bridge Access 14 passed.",
         "v150: 55 passed including GPU and 168 collar poses, 221 deselected. Trio on Police Records 08 and Bridge Access 14 passed.",
-        "v151: 13 passed with GPU, 264 deselected. Both final MP4s decoded at 1920x1080, 168 frames."
+        "v151: 13 passed with GPU, 264 deselected. Both final MP4s decoded at 1920x1080, 168 frames.",
+        "v152: 11 passed with GPU, 93 deselected. Extended portrait test rerun separately: 1 passed. Verified 168 colour frames at 1920x1080."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-studio.mp4",
@@ -1214,7 +1219,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/collar147.png, arcade147.png, walk147longshot.png, longshot-v147-hd.mp4 and longshot-v147-hd-clay.mp4. Rebuilt Longshot.blend.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/hem149.png and walk149longshot.png, previews/hem149, Longshot.blend",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arcade150.png, neck150.png, longshot-v150-hd.mp4 and longshot-v150-hd-clay.mp4. Rebuilt Longshot.blend.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-v151f-hd.mp4 and longshot-v151f-hd-clay.mp4, light-comparison151.png, arcade151f.png."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-v151f-hd.mp4 and longshot-v151f-hd-clay.mp4, light-comparison151.png, arcade151f.png.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-v152-hd.mp4, longshot-v151f-hd-clay.mp4, arcade152.png, ink-comparison152.png, walk152longshot.png, native152.png and squad152.png."
       ],
       "remaining": [
         "Break up regular crown locks, vary gaze and develop distinct vowel poses. Recheck against the Arcade reference before artistic acceptance.",
@@ -1240,7 +1246,8 @@
         "The lateral envelope excludes the front and back. Check the stand from below and refine the rigid back panels. Native matrix 23 started.",
         "Check torso definition under dialogue lighting. Art approval outstanding.",
         "Clavicles read more clearly in clay. Studio fill flattens the chest. Hair remains darker than Arcade. Controller input untested.",
-        "The tattoo still differs from Arcade. Hair silhouette is too vertical. Check motion and other agents separately."
+        "The tattoo still differs from Arcade. Hair silhouette is too vertical. Check motion and other agents separately.",
+        "Arm art is an interpretation of the small source. Lobby and bridge show the other shoulder. Fine lines unresolved at board scale."
       ]
     },
     {

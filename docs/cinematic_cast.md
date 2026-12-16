@@ -1011,3 +1011,7 @@ Restored shallow clavicle relief after subdivision, limited to the upper torso o
 ### Longshot portrait light v151
 
 Added a short warm overhead light, a pink spotlight on the far temple and a cool fill. Discarded the broad pink wash and a shadowed variant with a stray patch on the sternum. Lowered the temple light again after reviewing the first movie. Reduced light levels for reflective clay. Reviewed six frames per final clip and the Arcade comparison. The v151f files are the selected silent 24 fps renders. Reclaimed 76958252 bytes of AVI intermediates after decoding the retained MP4s. Controller initialization warning persists. No art signoff.
+
+### Longshot shoulder art v152
+
+Redrew the shoulder motif as an engraved spiral with fine swept pinions and a translucent wash from the small Arcade reference. This is an interpretation. Verified separate edges on the GPU at 5.5 seconds, compared the opening frames and inspected 32 walk views. Lobby and bridge favour the opposite arm. At Police Records board distance the fine detail is unresolved. The v152 colour clip pairs with the v151f clay clip because only the ink changed. Six colour samples inspected. Removed the verified AVI intermediate (21336914 bytes). Controller initialization warning persists. No art signoff.

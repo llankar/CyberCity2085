@@ -356,6 +356,14 @@ def test_longshot_portrait_light(tmp_path):
         chest = image.crop((915, 780, 980, 898)).convert("RGB")
         assert 100 < ImageStat.Stat(chest).mean[0] < 130
         assert not any(b > g + 25 for _, g, b in chest.getdata())
+        # Scan the right deltoid. The fine pinions should stay separate
+        # through mip filtering instead of merging into a solid patch.
+        arm = image.getchannel("R")
+        edges = []
+        for y in range(810, 961, 30):
+            row = [arm.getpixel((x, y)) for x in range(405, 520)]
+            edges.append(sum(a < 62 <= b for a, b in zip(row, row[1:])))
+        assert sum(count >= 3 for count in edges) >= 5, edges
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
