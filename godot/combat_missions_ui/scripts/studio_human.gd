@@ -264,14 +264,21 @@ func turn(label: String, angles: Vector3) -> void:
 func accent(t: float, start: float, peak: float, end: float) -> float:
 	return smoothstep(start,peak,t)*(1.-smoothstep(peak,end,t))
 
-func articulate(t: float, beats: Array[Vector3]) -> void:
+func articulate(t: float, beats: Array[Vector3], release := 0.) -> void:
+	# Blend through the crossing of adjacent vowels. The lips change
+	# shape faster than the jaw. Sampling in seconds also supports seeks.
+	var centre := articulation_at(t, beats)
+	var sides := articulation_at(t-.05, beats) + articulation_at(t+.05, beats)
+	apply_speech(.40*centre.x+.30*sides.x+release, .64*centre.y+.18*sides.y)
+
+static func articulation_at(t: float, beats: Array[Vector3]) -> Vector2:
 	var speech := 0.0
 	var rounded := 0.0
 	for beat in beats:
 		var strength := 1.0 - smoothstep(.025, .21, absf(t-beat.x))
 		speech = maxf(speech, beat.y * strength)
 		rounded = maxf(rounded, beat.z * strength)
-	apply_speech(speech,rounded)
+	return Vector2(speech,rounded)
 
 func apply_speech(speech: float, rounded: float) -> void:
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Round"), rounded)

@@ -790,9 +790,7 @@ def test_fitted_layer_keeps_neck_and_sleeve_weights(agent):
             assert cuff and max(cuff) > .13
 
 
-@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
-@pytest.mark.parametrize("view", ["coverage", "nape"])
-def test_studio_clothing_covers_the_four_humans_through_dialogue(view):
+def studio_mask_log(view):
     engine = find_godot_executable()
     if not engine:
         pytest.skip("Godot is required")
@@ -804,6 +802,19 @@ def test_studio_clothing_covers_the_four_humans_through_dialogue(view):
     )
     log = result.stdout + result.stderr
     assert result.returncode == 0 and "SCRIPT ERROR" not in log and "SHADER ERROR" not in log, log
+    return log
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_studio_lips_close_during_dialogue_pauses():
+    log = studio_mask_log("lips")
+    assert "LIP_PAUSES_OK" in log and log.count("LIPS ") == 13, log
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+@pytest.mark.parametrize("view", ["coverage", "nape"])
+def test_studio_clothing_covers_the_four_humans_through_dialogue(view):
+    log = studio_mask_log(view)
     if view == "coverage":
         assert log.count(" peak=0") == 4, log
     for actor in ("longshot", "rook", "oracle", "null"):

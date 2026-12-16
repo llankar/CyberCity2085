@@ -35,11 +35,13 @@ func pose(t: float) -> void:
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Question"),.48*accent(t,.43,1.06,1.76)+.57*reassure)
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Focus"),.95*command+.77*watch)
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Spread"),.68*accent(t,3.01,3.17,3.38)+.48*accent(t,4.61,4.76,5.12))
+	# Let the lips meet on the /b/ of "ensemble", then release the /l/.
+	var release := .14*accent(t,5.,5.12,5.24)
 	articulate(t,[
 		Vector3(2.02,.58,.21),Vector3(2.26,.69,.27),Vector3(2.57,.82,.04),
 		Vector3(2.86,.34,.92),Vector3(3.16,.57,.03),Vector3(3.89,.48,.95),
 		Vector3(4.21,.88,.12),Vector3(4.50,.49,.80),Vector3(4.75,.61,.09)
-	])
+	],release)
 	caption.text = "Rook  ·  Garde le canal ouvert. On rentre ensemble." if 1.82<t and t<5.24 else ""
 	camera.position = Vector3(-.36,1.46,1.57).lerp(Vector3(-.17,1.52,1.04),push)
 	camera.look_at(Vector3(0,lerpf(1.378,1.493,push),.062),Vector3.UP)

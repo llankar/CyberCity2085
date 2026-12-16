@@ -2262,3 +2262,37 @@ models and five animated studies with clay and portrait comparisons.
 2/5 looks approved, 0/9 tasks complete. Previous 122/122 headless map
 loads predate pose changes. 0/122 intros approved. No packaged or live
 campaign run. Next inspect mouth closures and reactions across cuts.
+
+### v298 - Speech transitions across the cast
+
+In Godot, sample adjacent vowels at +/-50 ms with a stronger filter
+on the jaw than on rounding. Retain the original beats and silent
+listening intervals. Rook releases the final consonant after closing
+on the b in ensemble. No change to physical appearance or equipment.
+Largest absolute second difference of Speak at 24 fps before and after:
+Oracle .433 to .119, Null .370 to .112, Rook .440 to .160. Longshot
+uses his own curve (.107) and Wraith his mechanical signal (.308).
+The five-actor probe logs shutdown resource warnings. Actual shots
+are silent. Timing follows subtitles, no recorded voice alignment.
+
+Reviewed speech298.png, rook-seal298.png, cuts298.png and group298.png.
+Oracle, Null and Rook have fresh 168-frame 1080p24 colour and clay takes
+with suffix 298. Longshot277 and Wraith284 retained. All 840 frames of
+cast-dialogue298.mp4 match the sources. The open vowel mask checks for
+both teeth and cavity. Paused samples must expose under 10 percent of
+the corresponding open area. This is not a watertight seal. Rook still
+shows 87 marked pixels at frame 126 versus 1235 open. Inspect lateral
+contact on the shared Blender mesh next, keeping the approved faces.
+
+With Godot on PATH, CYBERCITY_TEST_STUDIO_GPU=1, run pytest on
+tests/test_longshot_studio.py tests/test_studio_cast.py and
+tests/test_studio_native_cast.py -k 'test_dialogue_motion or test_speech_moves
+or reviewed_studio_closeup or test_longshot_speech or test_wraith_mask_articulation'
+(13 passed), then -k 'studio_lips_close or studio_clothing_covers or
+centre_lips_touch' (7 passed). tests/test_studio_dialogue_edit.py with
+CYBERCITY_STUDIO_REEL_DIR set to the preview directory and
+CYBERCITY_STUDIO_PROOF_DIR to proof298 passed 9. No failures or skips.
+No full campaign, packaged build or map rerun. Earlier 122/122 headless
+loads predate current poses, 0/122 intros approved. Five editable models
+and five animation studies with clay and portrait comparisons, 2/5
+looks approved, 0/9 global tasks complete.

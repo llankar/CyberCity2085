@@ -58,6 +58,13 @@ func check_shot(actor: String) -> bool:
 		if stage.enamel.size() != 6:
 			return false
 		pose.exposure = stage.enamel[0].albedo_color.r
+		# A hard switch between neighbouring vowel peaks reversed jaw
+		# velocity by up to 0.44 in a single frame at 24 fps.
+		if frame >= 2:
+			var change: float = pose.Speak - 2.*poses[frame-1].Speak + poses[frame-2].Speak
+			if absf(change) > .18:
+				push_error("Abrupt jaw motion on %s at frame %d" % [actor, frame-1])
+				return false
 		var rig: Skeleton3D = stage.skeleton
 		pose.eye = rig.get_bone_pose_rotation(rig.find_bone("EyeL"))
 		var targets := []
@@ -105,6 +112,8 @@ func check_shot(actor: String) -> bool:
 	if actor == "null" and (poses[48].L-poses[0].L < .18 or poses[119].R-poses[0].R < .18):
 		return false
 	if actor == "rook":
+		if poses[120].Speak > .005 or poses[123].Speak < .12 or poses[126].Speak > .005:
+			return false
 		if poses[0].backR-poses[49].backR < .3 or poses[0].backL > .01:
 			return false
 		# Measure the glance relative to the head, not the camera push.
