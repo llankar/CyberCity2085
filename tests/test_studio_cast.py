@@ -584,6 +584,18 @@ def test_longshot_collar_returns_under_harness_and_closes_at_nape():
     assert len(nape(left) & nape(right)) >= 24
 
 
+def test_longshot_lining_dips_below_both_armholes():
+    meshes, vectors = facial_meshes("longshot")
+    attrs = meshes["Undersuit"]["primitives"][0]["attributes"]
+    lining = list(vectors(attrs["POSITION"], 3))
+    assert max(y for x, y, z in lining if abs(x) < .1) > 1.20
+    for sign in (-1, 1):
+        # Sample across the ribcage. At 14 cm the torso narrows and
+        # a horizontal cut would only measure the flare at the hip.
+        highest = max(y for x, y, z in lining if sign*x > .130)
+        assert 1.135 < highest < 1.17
+
+
 def test_longshot_side_stitches_follow_both_vest_panels():
     meshes, vectors = facial_meshes("longshot")
 

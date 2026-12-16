@@ -45,7 +45,13 @@ def panel(name, rows, mat, thickness, bind=torso):
 
 # The two harness panels tension the jersey across the sternum. Compress
 # diagonal folds under the straps and leave the neckline free of gathers.
-shell("Undersuit",lambda x,y,z: .06<y<3.99 and abs(x)<1.76,knit,.005)
+def inside_vest(x, y, z):
+    # Keep the lining inside the curved armhole during shoulder swing.
+    top = 3.99-.53*smooth(1.02,1.43,abs(x))
+    return .06 < y < top and abs(x) < 1.76
+
+
+shell("Undersuit",inside_vest,knit,.005)
 shell("Trousers",lambda x,y,z: y<.66, leather, .008)
 
 

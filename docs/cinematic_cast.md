@@ -1127,3 +1127,7 @@ Reviewed 20 samples of 111 silent 1080p frames and the enlarged sofa. The thresh
 ### Longshot vest v180
 
 Rebuilt Longshot.blend and the skinned GLB. Three folds per flank, paired seam lines and worn raised grain. Inspected matched frame 40 and six motion crops of the 111 frame silent 1080p shelter intro. The purple undersuit edge is visible below the arm. Check that join next. The stitched panels add 1465616 bytes to the model. GPU cast plus three native cases passed 188, 116 deselected. No campaign, gamepad or full map rerun. No artistic signoff.
+
+### Longshot lining v181
+
+Lowered the sides of the undersuit without moving the centre. Rebuilt Blender and GLB. Compared frames 40, 48, 56, 64 of vest180 and lining181 in Godot. No purple corner remains in the first two views. The shoulder still reads angular in the side light. Checked the reveal in the 111 frame silent 1080p intro. Initial GPU selection 53 passed, one test failed, 251 deselected. At 141 mm the probe sampled the hip flare. At 130 mm both sides reach 1.160 m versus 1.213 m in the centre. Corrected test passed separately. 0/9 tasks, 0/5 agents and 0/122 intros signed off. Last full native matrix 122/122 predates these changes. Recheck full campaign, map coverage, controller and animation sets before acceptance.
