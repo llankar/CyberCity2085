@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Vingt-neuf groupes publies et verifies jusqu'a 0bdc1026b. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v109. Douze reprises Research Lab en charge sans echec. Ombres de contact sous les pieds en intro. Sept cartes passees et deux tests de distribution.
+
 - CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v108. 122/122 decors natifs, 121/122 passages complets au premier essai. Echec p0 Research Lab puis sept reprises reussies. 215 tests et deux tests de distribution passes. Six entrees echantillonnees.
 
 - CINE-WRAITH-7-STUDIO / CINE-MATERIALS IN_PROGRESS. v107. Wraith-7 v23. Masque affine et optiques raccourcies. Ecart des doigts avec le volume de contact de 2.2 mm. 14 tests passes, trois images Apartment Block et montage v107.

@@ -10,6 +10,7 @@ var expression: RefCounted
 var player: AnimationPlayer
 var camera: Camera3D
 var view: SubViewport
+var contacts: RefCounted
 var fade: ColorRect
 var old_mode: int
 var old_update: SubViewport.UpdateMode
@@ -175,6 +176,7 @@ func begin(scene: Node) -> bool:
 	player.play("Walk")
 	player.pause()
 	driver.set_arrival(true)
+	contacts = preload("res://scripts/studio_foot_contact.gd").new(view,driver)
 	if actor.get_meta("studio_identity") != "wraith-7":
 		expression = preload("res://scripts/studio_arrival_expression.gd").new(driver)
 	pose(0)
@@ -276,6 +278,7 @@ func pose(time: float) -> void:
 	var phase := fposmod(.5 - actor.position.distance_to(end)/cycle,1.0)
 	player.seek(player.current_animation_length*phase,true)
 	driver.sync_pose()
+	contacts.update(actor)
 	if expression:
 		expression.pose(time,side)
 	if time > 2.94:

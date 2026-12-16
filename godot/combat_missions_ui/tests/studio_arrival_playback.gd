@@ -89,10 +89,29 @@ func run() -> void:
 		return
 	var frame := 0
 	var floor_rays := 0
+	var contacts: Array = intro.contacts.patches.duplicate()
+	var lifted := false
 	var record := args.find("--record")
 	var skip_frame := 72 if "--skip-glance" in args else 10
 	var skip := "--skip" in args or "--skip-glance" in args
 	while is_instance_valid(intro) and not intro.finished:
+		if contacts.size() != 2:
+			push_error("Missing foot contacts")
+			quit(1)
+			return
+		for patch: MeshInstance3D in contacts:
+			var alpha: float = patch.material_override.albedo_color.a
+			var gap := patch.global_position.y - actor.global_position.y
+			if absf(gap-.006) > .001 or patch.global_position.distance_to(actor.global_position) > .82:
+				push_error("Foot contact detached from performer")
+				quit(1)
+				return
+			if intro.elapsed > 3.35 and alpha < .65:
+				push_error("Weak contact after settling "+str(alpha))
+				quit(1)
+				return
+			if alpha < .45:
+				lifted = true
 		if name_tag == "wraith-7":
 			var forearm: Node3D = intro.driver.parts.ForearmR
 			var source: Skeleton3D = intro.driver.source
@@ -170,6 +189,10 @@ func run() -> void:
 		frame += 1
 		await process_frame
 	await process_frame
+	if is_instance_valid(contacts[0]) or is_instance_valid(contacts[1]) or (not skip and not lifted):
+		push_error("Contact shadows persisted or never softened on the swing")
+		quit(1)
+		return
 	if expression:
 		if (not skip or skip_frame == 72) and not (blinked and glanced):
 			push_error("Incomplete expression")
