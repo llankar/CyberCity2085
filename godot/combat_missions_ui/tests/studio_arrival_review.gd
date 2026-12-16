@@ -36,6 +36,25 @@ func run() -> void:
 	var cards: Array = intro.planting.cards.duplicate()
 	var surfaces := {}
 	var foundations: Array = intro.foundations.duplicate()
+	var windows: Dictionary = intro.window_positions.duplicate()
+	if "--check-civic" in args:
+		if windows.size() != 2 or foundations.size() != 1:
+			push_error("Missing west window pair or building shadow")
+			quit(1)
+			return
+		for part: MeshInstance3D in intro.dressed_surfaces:
+			surfaces[part] = [intro.dressed_surfaces[part]]
+		for window: MeshInstance3D in windows:
+			var bounds := window.global_transform*window.get_aabb()
+			if absf(bounds.end.x+18.75) > .002 or absf(bounds.position.y-.7) > .002:
+				push_error("Frame outside wall " + str(bounds))
+				quit(1)
+				return
+			for point in window.mesh.surface_get_arrays(1)[Mesh.ARRAY_VERTEX]:
+				if window.to_global(point).x > -18.78:
+					push_error("Glazing buried in concrete")
+					quit(1)
+					return
 	var feeder: Array = intro.feeder.duplicate()
 	if "--check-feeder" in args:
 		if feeder.size() != 2:
@@ -402,6 +421,11 @@ func run() -> void:
 			quit(1)
 			return
 	intro.finish()
+	for window in windows:
+		if not window.position.is_equal_approx(windows[window]):
+			push_error("Civic window kept its intro transform")
+			quit(1)
+			return
 	for part in feeder:
 		if part.material_overlay:
 			push_error("Feeder finish leaked onto the board")

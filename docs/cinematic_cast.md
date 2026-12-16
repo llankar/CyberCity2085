@@ -1163,3 +1163,7 @@ A ray from the opening view hit sw_ramp_island. Reused the seven actual base edg
 ### Street 08 v189
 
 Matched the outside lane from nine samples of the original texture. First render only covered the lower road because the feeder has two materials. Now a continuous gutter follows both surfaces. Reviewed frame 44 at full pixel scale and 20 samples of 111 including board return. A light mark outside the drain and dark window sill remain. Gallery 33 has 95 motion pending and 27 rework. No controller check.
+
+### Civic Plaza v190
+
+West glazing sat behind the concrete, exposing only a floating black sill. Shifted both windows outward 102 mm and lowered them 180 mm in these shots only. Checked glazing in front of wall, contact, restoration and board return. Reviewed two 111 frame clips at 20 samples each and two native crops. Bright orange hair on Rook still needs review. Gallery 34 has 97 motion pending and 25 rework. SDL calibration unavailable.

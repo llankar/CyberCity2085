@@ -23,6 +23,7 @@ var planting := preload("res://scripts/studio_planting.gd").new()
 var industrial := preload("res://scripts/studio_industrial.gd").new()
 var apron: MeshInstance3D
 var feeder: Array[MeshInstance3D] = []
+var window_positions := {}
 var street: MeshInstance3D
 var dressed: Array[MeshInstance3D] = []
 var cushion_sources := {}
@@ -224,9 +225,37 @@ func dress_scenery(stage: SubViewport) -> void:
 		"city-interior-city-interior-command-deck","city-interior-cybercity-inner-07-corporate-lobby","wasteland-waste-wasteland-inner-06-abandoned-safehouse":
 			floor_name = "Original interior floor"
 	var shelter := map_key == "wasteland-waste-wasteland-inner-06-abandoned-safehouse"
+	var civic := map_key in ["city-plaza-cybercity-street-10-civic-plaza",
+		"city-plaza-cybercity-street-11-civic-plaza"]
 	for part: MeshInstance3D in stage.find_children("*","MeshInstance3D",true,false):
 		if not part.is_visible_in_tree() or part.material_override or not part.mesh:
 			continue
+		if (civic and part.name.begins_with("Occludable_nw_block Urban280 window")
+				and part.global_position.x < -18.7 and part.mesh.get_surface_count() == 3
+				and not part.get_surface_override_material(1)
+				and part.get_active_material(1).resource_name.contains("facade_glass")):
+			# The inset glazing was behind the west wall, leaving just the sill.
+			window_positions[part] = part.position
+			# Bury the back of the 137.5 mm frame by half a millimetre.
+			# Lower the sill so the hands read against the lit panes.
+			part.global_position += Vector3(-.102,-.18,0.)
+			var glass := ShaderMaterial.new()
+			glass.shader = preload("res://shaders/studio_civic_glass.gdshader")
+			glass.set_shader_parameter("grain",preload("res://scripts/studio_materials.gd").texture_for("alloy"))
+			part.set_surface_override_material(1,glass)
+			dressed_surfaces[part] = 1
+		if civic and part.name == &"nw_block" and not part.get_surface_override_material(0):
+			var concrete := part.get_active_material(0) as BaseMaterial3D
+			if concrete and concrete.resource_name == "Civic weathered concrete" and concrete.albedo_texture and concrete.normal_texture:
+				var bays := ShaderMaterial.new()
+				bays.shader = preload("res://shaders/studio_residential.gdshader")
+				bays.set_shader_parameter("civic",true)
+				bays.set_shader_parameter("concrete",concrete.albedo_texture)
+				bays.set_shader_parameter("relief",concrete.normal_texture)
+				bays.set_shader_parameter("aggregate",preload("res://scripts/studio_materials.gd").texture_for("hide"))
+				part.set_surface_override_material(0,bays)
+				dressed_surfaces[part] = 0
+				shade_foundation(part,0,-.025)
 		if shelter and part.name.begins_with("sofa_nw "):
 			var padding := preload("res://scripts/studio_cushions.gd").salvaged(part)
 			if padding:
@@ -654,6 +683,9 @@ func finish(natural_end := false) -> void:
 	for part in feeder:
 		part.material_overlay = null
 	feeder.clear()
+	for window in window_positions:
+		window.position = window_positions[window]
+	window_positions.clear()
 	for part in cushion_sources:
 		part.mesh = cushion_sources[part]
 	cushion_sources.clear()

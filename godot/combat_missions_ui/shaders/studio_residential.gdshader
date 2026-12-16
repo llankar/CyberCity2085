@@ -6,6 +6,7 @@ uniform sampler2D relief : hint_normal, filter_linear_mipmap_anisotropic, repeat
 uniform sampler2D finish : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D aggregate : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool market_seat;
+uniform bool civic;
 varying vec3 world;
 
 void vertex() {
@@ -54,6 +55,16 @@ void fragment() {
 	NORMAL_MAP_DEPTH = .57*(1.-band);
 	ROUGHNESS = mix(texture(finish,UV).g,.39,band);
 	METALLIC = mix(.15,.64,band);
+	if (civic) {
+		// Darken the reveal underneath the two projecting west sills.
+		float bay = abs(abs(world.z+11.174)-1.526);
+		float shadow = (1.-smoothstep(.76,.97,bay))*exp(-abs(world.y-.71)*14.);
+		ALBEDO = base*vec3(.39,.47,.51)*(1.-.78*shadow);
+		EMISSION = vec3(0.);
+		ROUGHNESS = .78;
+		METALLIC = .05;
+		NORMAL_MAP_DEPTH = .46;
+	}
 	if (market_seat) {
 		// Dark vented bays below the original painted market seat.
 		vec2 grille = abs(vec2(edge.x-.34,world.y-.31));

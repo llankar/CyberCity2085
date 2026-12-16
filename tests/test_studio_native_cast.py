@@ -603,6 +603,14 @@ def test_hairline_gradient(tmp_path, agent, columns, start, end, contrast, step)
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+@pytest.mark.parametrize("street,lead", [(10, "rook"), (11, "longshot")])
+def test_civic_glazing_returns_to_board(tmp_path, street, lead):
+    closing_frame(tmp_path, f"cybercity_street_{street}_civic_plaza.png", lead,
+                  "--check-civic", "--return-frame")
+    assert (tmp_path / "shot-tactical.png").is_file()
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_street_08_feeder_deck(tmp_path):
     frame = closing_frame(tmp_path, "cybercity_street_08_elevated_freeway.png", "oracle",
                           "--check-feeder", "--return-frame")

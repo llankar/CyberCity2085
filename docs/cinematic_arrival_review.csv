@@ -63,9 +63,9 @@ city-exterior-cybercity-street-08-elevated-freeway,oracle,dc6db432c6576097e533cf
 city-alley-cybercity-street-08-neon-market-alley,oracle,8d7b55eed5bb1199797d30bb498262b2da0ad681475e30fc2b4d053618a8f1fc,MOTION_PENDING,Buste distinct des marquages bleus.
 city-exterior-cybercity-street-09-elevated-freeway,null,be8694dbbf6dd1c62ae337cdd65256ce2b79bcdead0cd44ca2572cf18665e2e1,MOTION_PENDING,Col et boucle détachés de la route.
 city-exterior-cybercity-street-09-waterfront-docks,null,105c19c72a9bb5243925818f81619eaa2ca41af663e5b43fc08754b0e80957b1,MOTION_PENDING,Chevelure nette devant les conteneurs.
-city-plaza-cybercity-street-10-civic-plaza,rook,ffdb8994a8e03f4425e6d3e222fb69fb51230b938bd4068f08ca9a5b4d7eae69,REWORK,Barre noire de la façade alignée sur la main.
+city-plaza-cybercity-street-10-civic-plaza,rook,ad6e8c3808d7df7e0fb78162b1e7c1d09e9aae15bc2c0e450db04c3734e372d5,MOTION_PENDING,Vitrage replace et appuis abaisses. Revoir la couleur sous le soleil.
 city-exterior-cybercity-street-10-waterfront-docks,null,f35b2816f341210ebb5c5e74b09ee3cc449e81c1a2aaa9abb819d8d78a8b81db,MOTION_PENDING,Matelassage lisible au milieu du quai.
-city-plaza-cybercity-street-11-civic-plaza,longshot,51cf70353e087810feed5addb2fd06b6440911d4cd036bc44bd768b81c8de35e,REWORK,Barre noire derrière le coude et la main.
+city-plaza-cybercity-street-11-civic-plaza,longshot,a89c29c9d164968bd2b679f36506a06d914c9862a9d29b9a512e370dd93d0542,MOTION_PENDING,Vitrage replace et appuis abaisses. Revoir la couleur sous le soleil.
 city-transit-cybercity-street-11-transit-interchange,rook,531886bbfaf0ffdb5885f393de5ae73259f4d200490d1680dee91665176dea58,MOTION_PENDING,Profil puis visage devant la fenêtre.
 city-industrial-cybercity-street-12-industrial-district,null,2d15b847226d1571765d1664065c30b47dc19fd3e633a7bb301b2958ac6194fb,MOTION_PENDING,Épaule dégagée de la porte grise.
 city-transit-cybercity-street-12-transit-interchange,oracle,3684ce310ef0fb4872fd9d0b3fb5765f67c299ded0995ef5b32a3dad5a7d47c7,MOTION_PENDING,Écusson lisible sur le fond rose.
