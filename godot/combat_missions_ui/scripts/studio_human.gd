@@ -37,7 +37,7 @@ static func shoulder_panels(actor: Node3D) -> Dictionary:
 				panels[side].append(panel)
 	return panels
 
-static func gather_shoulders(rig: Skeleton3D, panels: Dictionary) -> void:
+static func gather_shoulders(rig: Skeleton3D, panels: Dictionary, full_reach := .37) -> void:
 	if panels.is_empty():
 		return
 	# Measure the elbow in chest space so leaning or turning does not
@@ -48,7 +48,7 @@ static func gather_shoulders(rig: Skeleton3D, panels: Dictionary) -> void:
 		var arm := rig.get_bone_global_pose(rig.find_bone("Arm"+side)).origin
 		var elbow := rig.get_bone_global_pose(rig.find_bone("Forearm"+side)).origin
 		var reach := (local*(elbow-arm).normalized()).z
-		var amount := smoothstep(-.13,.37,reach)
+		var amount := smoothstep(-.13,full_reach,reach)
 		for panel: MeshInstance3D in panels[side]:
 			panel.set_blend_shape_value(panel.find_blend_shape_by_name("Reach"+side),amount)
 			var back := panel.find_blend_shape_by_name("Backswing"+side)

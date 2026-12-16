@@ -419,6 +419,13 @@ static func check_carry(driver: Node) -> bool:
 		var arm: int = driver.target.find_bone("ForearmR")
 		var pose: Transform3D = driver.target.get_bone_global_pose(arm)
 		palm = driver.target.to_global(pose * driver.target.get_bone_global_rest(arm).affine_inverse() * Vector3(-.434,1.052,.204))
+		if not driver.action_visual and prop.get_meta("item_id") in ["plasma_carbine","sniper_rifle","gravity_lance","pulse_rifle","arc_caster","flamethrower","combat_shotgun"]:
+			var left: int = driver.target.find_bone("ForearmL")
+			var skin: Transform3D = driver.target.get_bone_global_pose(left)*driver.target.get_bone_global_rest(left).affine_inverse()
+			var support: Vector3 = driver.target.to_global(skin*Vector3(.434,1.052,.204))
+			if support.distance_to(prop.to_global(Vector3(0,0,.225))) > .002:
+				push_error("Free hand drifted from "+str(prop.get_meta("item_id")))
+				return false
 	if prop.global_position.distance_to(palm) > .002:
 		push_error("Tactical prop separated from palm "+str(prop.global_position.distance_to(palm)))
 		return false

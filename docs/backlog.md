@@ -1603,6 +1603,8 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-ORACLE-STUDIO / CINE-TACTICAL v120. Verifier les poses de couverture et les cartes avec les dernieres corrections de mouvement.
 - [ ] CINE-ORACLE-STUDIO / CINE-MATERIALS Verifier les plis sous un autre eclairage et revoir les cols face aux portraits Arcade. Rapprocher le masque de Wraith-7 du portrait.
 - [ ] CINE-ORACLE-STUDIO / CINE-MATERIALS v102. Revoir la silhouette de Wraith-7 et les transitions tactiques dans le lancement persistant.
+- [ ] CINE-TACTICAL v269. Pose a deux mains sur sept accessoires longs. Revoir les transitions et le cadrage du pont.
+
 - [ ] CINE-LONGSHOT-STUDIO v266. Revue groupee des cinq agents en 0,88 s depuis le montage. Longshot ajuste. Revoir les poses en mouvement.
 
 - [ ] CINE-TACTICAL v262. 122/122 cartes avec kits de depart, retour et selection. 0/122 validations artistiques. Refaire les captures.

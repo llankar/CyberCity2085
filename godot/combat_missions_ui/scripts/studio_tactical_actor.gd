@@ -393,22 +393,60 @@ func catalogue_pose(impact: float) -> void:
 		settle(player.current_animation_position/player.get_animation("Death").length)
 		ground_fall()
 
-	Human.gather_shoulders(target,shoulders)
 	sync_hand_prop()
 
+# Solve in studio space after the stance blend so both palms follow the
+# same rigid accessory, including on the first and last step.
+func pose_arm(side: String, palm: Vector3, pole: Vector3, torso: Basis) -> void:
+	var arm := target.find_bone("Arm"+side)
+	var elbow := target.find_bone("Forearm"+side)
+	var shoulder := target.get_bone_global_pose(arm).origin
+	var rest := target.get_bone_global_rest(elbow).origin
+	var upper := rest - target.get_bone_global_rest(arm).origin
+	var lower := Vector3(.434 if side == "L" else -.434,1.052,.204) - rest
+	var ray := palm - shoulder
+	var length := clampf(ray.length(),absf(upper.length()-lower.length())+.001,upper.length()+lower.length()-.001)
+	var along := (upper.length_squared()-lower.length_squared()+length*length)/(2.*length)
+	var axis := ray.normalized()
+	var bend := pole.slide(axis).normalized()*sqrt(maxf(0.,upper.length_squared()-along*along))
+	var joint := axis*along+bend
+	aim("Arm"+side,upper,joint,torso)
+	aim("Forearm"+side,lower,axis*length-joint,torso)
+	if side == "R":
+		roll_sleeve(axis*length-joint)
+
+func shared_pose() -> Basis:
+	var left := target.get_bone_global_pose(target.find_bone("ArmL")).origin
+	var right := target.get_bone_global_pose(target.find_bone("ArmR")).origin
+	var torso := Basis(Vector3.UP,atan2(right.z-left.z,left.x-right.x))
+	var frame := torso*Basis(Vector3.UP,1.12)*Basis(Vector3.RIGHT,.16)
+	var palm := (left+right)*.5+torso*Vector3(-.095,-.214,.245)
+	if player.assigned_animation == "Walk":
+		var phase := TAU*player.current_animation_position/player.get_animation("Walk").length
+		palm += torso*Vector3(.012*sin(phase),.009*sin(2.*phase),.012*sin(phase))
+	pose_arm("R",palm,torso*Vector3(-.65,-1.,0.),torso)
+	pose_arm("L",palm+frame.z*.225/BODY_SCALE,torso*Vector3(.65,-1.,0.),torso)
+	return frame
+
 func sync_hand_prop() -> void:
+	var shared := false
 	if hand_props or holding:
-		var arm := target.find_bone("ForearmR")
-		var deformation := target.get_bone_global_pose(arm)*target.get_bone_global_rest(arm).affine_inverse()
-		var palm := deformation * Vector3(-.434,1.052,.204)
 		var frame := source.get_bone_global_pose(joints.HandR).basis.orthonormalized()
 		if holding and not action_visual:
 			frame = Basis(Vector3.RIGHT,.08)
+			if carry and carry.get_meta("item_id") in ["plasma_carbine","sniper_rifle","gravity_lance","pulse_rifle","arc_caster","flamethrower","combat_shotgun"]:
+				frame = shared_pose()
+				shared = true
+		var arm := target.find_bone("ForearmR")
+		var deformation := target.get_bone_global_pose(arm)*target.get_bone_global_rest(arm).affine_inverse()
+		var palm := deformation * Vector3(-.434,1.052,.204)
 		arrival_transform = Transform3D(frame,palm*BODY_SCALE)
 		if carry and carry.visible:
 			carry.transform = arrival_transform
 		if hand_props:
 			hand_props.transform = arrival_transform
+	# Both elbows stay forward. Leave room for the cloth to flex in stride.
+	Human.gather_shoulders(target,shoulders,.84 if shared else .37)
 
 func settle(phase: float) -> void:
 	# Retain the donor fall, then let the shoulders and hands come to rest.

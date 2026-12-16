@@ -563,8 +563,8 @@ def test_longshot_lobby_arm_keeps_fine_grain_in_light_and_shadow(tmp_path):
     # The lower window includes the double stripe. The upper window
     # rejects the concentric ridges from a single planar projection.
     for box, low, high, contrast in [
-        ((1016, 435, 1084, 481), 48, 71, 4.1),
-        ((998, 520, 1066, 588), 26, 48, 6.5),
+        ((1001, 442, 1069, 488), 48, 71, 4.1),
+        ((950, 490, 1018, 558), 26, 48, 6.5),
     ]:
         fabric = frame.crop(box)
         r, g, b = ImageStat.Stat(fabric).mean

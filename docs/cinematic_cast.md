@@ -2046,3 +2046,30 @@ Arrival-gpu-48/overview.jpg (lowercase arrival) shows the eight prior
 REWORK maps with starter gear. Background smears, flat props and trainyard
 hair contrast still need review. 0/122 intros approved. Next check shared
 arm animation across the team before individual lighting refinements.
+
+### v269 - Shared two-hand animation
+
+Seven long silhouettes on the four human rigs now use the same two-bone
+arm solve after stance blending. Shoulder line drives the pose, the elbows
+bend within the rest lengths and the cloth follows the final pose. Keep
+the original short item, action and mechanical animation paths.
+
+Evidence in E:/CyberCity2085-3d-runtime/previews/longshot-closeup. compare269.mp4 pairs v257 and v269 at 24 fps, 144 frames,
+Rook then Longshot. Sampled idle, walk and cover separately, not continuous
+gameplay. See intro269.png at 0.54, 2.1 and 3.7 seconds. Both hands now
+read together. The long silhouette still exits the bridge frame at the end.
+Finger contact, switching and shoulder motion need further review.
+
+With CYBERCITY_TEST_STUDIO_GPU=1 run pytest tests/test_studio_native_cast.py
+-k 'test_native_studio_cast or longshot_bridge_arm or longshot_lobby_arm'.
+First pass 3 passed and 2 failed. Moved lobby patches to the bent sleeve
+without changing thresholds and restored Oracle sleeve variation by
+measuring final elbow reach over the extended range. Rerun 5 passed,
+156 deselected. Partial formations and all_equipped_visuals passed (5 tests, 156 deselected).
+The server room native cast test needs gear260.json with action labels.
+Older gear256.json lacks them and failed in the harness. Same primary IDs.
+gear269b.log confirms all five returns and exit 0 with gear260. Dummy
+renderer logged a null material on shutdown and GPU reported controller
+calibration errors. No campaign, packaged build or full suite run.
+Prior 122/122 native result predates these poses. Artistic approvals remain
+2/5 looks, 0/122 intros, 0/9 tasks. Next check switch transitions.
