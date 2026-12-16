@@ -250,7 +250,14 @@ def outfit(fabric, height, width, lining, *, quilted=False):
                          for t in np.linspace(t0,t1,45)],mat,thick,shoulder,reverse=side > 0)
         strip("Jacket saddle",0,1,0,1,0,fabric,.012)
         for u in (.63,.992):
-            tube("Welt",[saddle(u,t,.064) for t in np.linspace(0,1,58)],.029,edge,shoulder)
+            if quilted and u > .98:
+                # Roll the outer seam under the rigid guard where the
+                # saddle flexes into the sleeve during the forward swing.
+                path = [saddle(u-.083*smooth(.16,.33,min(t,1-t)),t,.064)
+                        for t in np.linspace(0,1,58)]
+                tube("Shoulder return",path,.025,edge,shoulder)
+            else:
+                tube("Welt",[saddle(u,t,.064) for t in np.linspace(0,1,58)],.029,edge,shoulder)
         strip("Webbing",.22,.43,.12,.99,.085,edge)
         for u in (.25,.40):
             tube("Seam",[saddle(u,t,.12) for t in np.linspace(.15,.98,55)],.009,thread,shoulder)

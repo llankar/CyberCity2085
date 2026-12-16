@@ -417,7 +417,7 @@ def test_sleeve_roots_blend_into_the_correct_arm(agent):
     trim = {"rook": ("Jacket sleeve cap", "Jacket epaulette", "Jacket lining"),
             "oracle": ("Rain flap", "Patch", "Sleeve reinforcement"),
             "null": ("Shoulder shell", "Shoulder inset", "Shoulder crest",
-                     "Collar guard", "Sleeve reinforcement")}
+                     "Collar guard", "Sleeve reinforcement", "Shoulder return")}
     mounts = {}
     panels = (("Gloves binding", "Wrist band", "Wrist stitch") if agent == "longshot"
               else ("Jacket", "Jacket cuff", "Jacket saddle", *trim[agent]))
@@ -435,7 +435,13 @@ def test_sleeve_roots_blend_into_the_correct_arm(agent):
             influences = {joint for binding in bindings for joint, _ in binding}
             if panel in ("Shoulder crest", "Collar guard"):
                 assert doc["accessors"][attrs["POSITION"]]["min"][0] > 0
-            if panel.startswith("Shoulder"):
+            if panel == "Shoulder return":
+                # The seam turns in under the crown of the rigid plate.
+                assert len(bindings) > 1
+                points = list(vectors(attrs["POSITION"], 3))
+                crown = [abs(x) for x, _, z in points if abs(z-.02) < .01]
+                assert crown and max(crown) < .26
+            elif panel.startswith("Shoulder"):
                 assert len(bindings) == 1
                 key = frozenset(influences)
                 assert mounts.setdefault(key, bindings) == bindings

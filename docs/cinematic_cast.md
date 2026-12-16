@@ -486,3 +486,7 @@ The knit now extends to the waist with side tension folds, a turned binding and 
 ### Null v31
 
 The shared necklace solver follows the sculpt and holds the bail at the sternum. Rook exported byte-identically after extraction. Null uses finer gold links. Compare frames 7 and 34 in null-knit-v31.png with v29 on the left. The sharp angle on the clavicle has softened. The knit extends to the waist. The quilting thread follows the valleys between padded diamonds and uses one skinned draw surface. See null-quilt-v31.png before and after the padding change. Reviewed 32 Walk samples and three dialogue and clay pairs. Small dark marks near the upper sleeve and stiff fringe remain. Each dialogue is 168 frames at 1080p. Cast v41 is 840 frames. No final art approval.
+
+### Null v32
+
+The yellow diagnostic overlay in null-seam-v32.png identifies the dark spots as the leather welt crossing the sleeve. The right view shows the correction with --tailoring=null --quarter --clip=Walk --sample=0.05. The turned edge bends with the sleeve and uses hide instead of the armour finish. Reviewed 32 Walk samples and six frames of the head turn. The fringe still moves as a group and the hairline looks too regular. Billboard Avenue returned to combat after 101 frames with Null leading all five actors. Cast v42 is 840 frames at 1080p. No final art approval.

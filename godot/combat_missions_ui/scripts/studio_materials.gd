@@ -14,6 +14,8 @@ static func texture_for(kind: String) -> Texture2D:
 	return textures[kind]
 
 static func garment(part: String, actor: String) -> String:
+	if part.begins_with("Shoulder return"):
+		return "hide"
 	if actor == "oracle_studio.glb":
 		for prefix in ["Jacket", "Rain flap", "Raised collar", "Collar facing", "Lapel", "Sleeve reinforcement"]:
 			if part.begins_with(prefix):
