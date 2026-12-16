@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Quarante et un groupes publies et verifies jusqu'a 9f6a526c9. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-MATERIALS / CINE-ORACLE-STUDIO IN_PROGRESS. v159. Oracle, ouverture du col ramenee a 68 mm. 11 tests passes, machoire visible sur 168 images du dialogue.
+
 - CINE-MATERIALS / CINE-ORACLE-STUDIO IN_PROGRESS. v158. Oracle, clavicules sculptees et creux du cou. 6 tests passes. Relief trop discret en lumiere.
 
 - CINE-MATERIALS / CINE-ORACLE-STUDIO IN_PROGRESS. v157. Oracle, toile ciree, sangle et bord brode des deux ecussons. Film 1080p et 32 poses de marche examines.

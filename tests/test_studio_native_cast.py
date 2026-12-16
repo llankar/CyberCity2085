@@ -238,18 +238,22 @@ def test_longshot_bridge_arm_and_temple_fade(tmp_path):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
-def test_oracle_back_flap_stays_behind_collar():
+@pytest.mark.parametrize("script, marker, size", [
+    ("studio_oracle_lining", "ORACLE_COLLAR 168 leaks=0", "1920x1080"),
+    ("studio_oracle_jaw", "ORACLE_JAW 168 lost=0", "960x540"),
+])
+def test_oracle_collar_visibility(script, marker, size):
     engine = find_godot_executable()
     if not engine:
         pytest.skip("Godot is required")
     result = subprocess.run(
-        [engine, "--audio-driver", "Dummy", "--borderless", "--resolution", "1920x1080",
+        [engine, "--audio-driver", "Dummy", "--borderless", "--resolution", size,
          "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--script",
-         "res://tests/studio_oracle_lining.gd", "--", "--clay"],
+         f"res://tests/{script}.gd", "--", "--clay"],
         capture_output=True, text=True, timeout=90,
     )
     log = result.stdout + result.stderr
-    assert result.returncode == 0 and "ORACLE_COLLAR 168 leaks=0" in log, log
+    assert result.returncode == 0 and marker in log, log
     assert "SHADER ERROR" not in log and "SCRIPT ERROR" not in log, log
 
 

@@ -387,6 +387,12 @@ def outfit(fabric, height, width, lining, *, quilted=False):
                 # The wet shell gathers above the shoulder straps. Draw
                 # the ends in and leave extra height behind the ears.
                 a -= .166*smooth(.28,.92,t)*math.exp(-u*6)
+                # Bring the zip ends together over the sternum, then
+                # turn the padded rim out again below the jaw. Keep the
+                # facing, piping and snaps on the same curved pattern.
+                throat_dart = smooth(.16,.53,t)*(1-.83*smooth(.65,.97,t))
+                a -= .206*throat_dart*smooth(.28,0,u)
+                y += .104*smooth(.45,1,t)*smooth(.32,.02,u)
                 y += .29*smooth(.45,1,t)*smooth(.08,.58,u)
                 tension = smooth(.39,.8,t)*smooth(.93,.41,u)
                 line = u+.17*(1-t)+.025*math.sin(11*t+side)

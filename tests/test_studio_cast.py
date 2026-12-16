@@ -319,6 +319,7 @@ def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
         else:
             assert "Jacket quilting" not in nodes
             expected += ["Rain flap", "Rain binding", "Rain seam", "Patch", "Rank"]
+            _, vectors = facial_meshes(agent)
             for label, count in (("Rain binding", 2), ("Rain seam", 6),
                                  ("Waist tab", 2), ("Tab seam", 4), ("Tab binding", 2),
                                  ("Rain pocket", 2), ("Rain flap pocket", 2),
@@ -350,11 +351,17 @@ def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
                         assert {"TEXCOORD_0", "COLOR_0"} <= attrs.keys()
                         assert box["min"][1] < 1.38 and 1.47 < box["max"][1] < 1.53
                         assert box["min"][2] < -.07 and box["max"][2] > .19
-                        assert box["max"][0] < -.06 or box["min"][0] > .06
+                        assert .041 < max(-box["max"][0], box["min"][0]) < .052
                     if label == "Rain facing tape":
                         assert {"TEXCOORD_0", "COLOR_0"} <= attrs.keys()
                         assert box["min"][1] < 1.21 and box["max"][1] > 1.38
-                        assert box["max"][0] < -.04 or box["min"][0] > .04
+                        assert .031 < max(-box["max"][0], box["min"][0]) < .038
+                        # The dart narrows at the sternum, then flares below the jaw.
+                        points = list(vectors(attrs["POSITION"], 3))
+                        narrow = min(abs(x) for x, y, z in points if 1.34 < y < 1.38)
+                        for height in (1.33, 1.39):
+                            edge = min(abs(x) for x, y, z in points if abs(y-height) < .006)
+                            assert .006 < edge - narrow < .024
             neck = doc["meshes"][nodes["Neck knit"]["mesh"]]["primitives"][0]
             assert doc["accessors"][neck["attributes"]["POSITION"]]["max"][1] > 1.37
             assert "Shoulder shell" not in nodes

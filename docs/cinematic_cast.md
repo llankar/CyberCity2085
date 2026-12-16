@@ -1039,3 +1039,7 @@ Filtered wax bloom, woven straps and bound rank patches follow the measured pane
 ### Oracle clavicles v158
 
 After subdivision restore the S-curve of the clavicles and limit upper chest projection at the ribbed neckline. Both sides measured at three points. Six selected tests passed. Compared six frames each of the 168-frame 1080p clay and shaded renders, neckline158.png and arcade158.png. Relief reads in clay but remains subdued under the portrait light. The collar opens wider and hair is fuller than the Arcade portrait. No sign-off.
+
+### Oracle storm collar v159
+
+Shaped a dart in both front facings. The edges approach to 34 mm per side at the throat before turning out. Checked six samples per 1080p film and compared against agent_male_16 in arcade159i.png. The initial height mask also picked up neck skin behind the collar. The final paired pass uses rest depth to isolate the forward lower face and detects zero covered pixels there across 168 dialogue frames. This is a camera visibility test, not a physical collision check. 11 targeted tests passed. Use the v159i MP4s for 1080p, v159 without i is 720p.
