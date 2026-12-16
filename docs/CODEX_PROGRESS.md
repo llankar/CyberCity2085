@@ -2,7 +2,7 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
-**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Trente-neuf groupes publies et verifies jusqu'a 822aa84f9. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Quarante groupes publies et verifies jusqu'a a905f6545. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
 - CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v154. Bancs de Civic Center avec rainures et fixations. 5 tests GPU passes et 122 empreintes verifiees.
 
