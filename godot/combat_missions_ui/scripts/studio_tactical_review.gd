@@ -566,6 +566,16 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 			if not shader.get_shader_parameter(flag):
 				return false
 	if identity == "rook":
+		var sleeves := 0
+		for panel: MeshInstance3D in rig.get_parent().find_children("Jacket*", "MeshInstance3D", true, false):
+			var upper := str(panel.name).rstrip("0123456789._") == "Jacket"
+			if panel.material_override.get_shader_parameter("sleeve_hide") != upper:
+				push_error("Unexpected sleeve finish on "+str(panel.name))
+				return false
+			if upper:
+				sleeves += 1
+		if sleeves != 2:
+			return false
 		var guards := rig.get_parent().find_children("Jacket bracer*", "MeshInstance3D", true, false)
 		if guards.size() != 2:
 			return false

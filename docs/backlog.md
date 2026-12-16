@@ -1583,6 +1583,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] CINE-CAST-ROOK Render the first Rook study with an individual face, outfit and dialogue.
 - [ ] CINE-BODY IN_PROGRESS. Target BG3 quality for all five bodies, garment textures and armour. Four human garments now use contact shading. Check anatomy, hands, seams and silhouette in motion.
 - [ ] CINE-TACTICAL IN_PROGRESS. All five agents selected and moved after arrival on 122 maps. Restore equipment, check other actions, campaign entry points and packaging.
+- [ ] CINE-ROOK-STUDIO / CINE-MATERIALS v124. Revoir la profondeur de l emmanchure et les tenues des autres agents a la lumiere du terrain.
 - [ ] CINE-ROOK-STUDIO / CINE-MATERIALS v123. Affiner les coutures et le grain du cuir de Rook en marche.
 - [ ] CINE-ROOK-STUDIO / CINE-MATERIALS Revoir les poches et le col de la veste Oracle a mi-distance. Verifier ensuite la silhouette du col de Rook.
 - [ ] CINE-ROOK-STUDIO / CINE-ORACLE-STUDIO v99. Revoir la coiffure et les couleurs d'Oracle, le matelassage de Null et la patine de Wraith-7.

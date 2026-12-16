@@ -14,6 +14,7 @@ uniform vec3 scalp_bounce = vec3(.072,.03824,.02384);
 uniform bool vest_hide;
 uniform bool bottle_hide;
 uniform bool bracer;
+uniform bool sleeve_hide;
 uniform bool webbing;
 uniform bool ochre_tape;
 uniform bool plate;
@@ -169,17 +170,38 @@ void fragment() {
 			detail.g += .24*crease+.57*(pores.g-.44);
 			detail.b += .71*(pores.b-.5);
 		}
-		ALBEDO = mix(dye.rgb*(.39+.48*detail.r),vec3(.39,.38,.42),detail.a*polish*.66);
+		// Keep the coarse leather grain in the reflections and finer pores in the dye.
+		float pigment = bottle_hide ? mix(.5,detail.r,.32) : detail.r;
+		ALBEDO = mix(dye.rgb*(.39+.48*pigment),vec3(.39,.38,.42),detail.a*polish*.66);
 		ALBEDO *= grain * mix(.18,1.,occlusion);
 		AO = occlusion;
 		ROUGHNESS = clamp(.1 + .83*detail.g + (nap-.5)*.11,.18,.96);
 		if (bottle_hide) {
 			vec4 pores = texture(surface_data, mat2(vec2(.6,.8),vec2(-.8,.6))*UV*12.7);
 			float worn = smoothstep(.08,.38,detail.a+.32*pores.a)*occlusion;
-			ALBEDO *= .98+.92*(pores.r-.5);
-			ALBEDO = mix(ALBEDO,vec3(.17,.115,.056),.21*worn);
+			ALBEDO *= .99+.51*(pores.r-.5);
+			ALBEDO = mix(ALBEDO,vec3(.17,.115,.056),.105*worn);
 			detail.b += .58*(pores.b-.5);
-			ROUGHNESS = clamp(ROUGHNESS+.065+.48*(pores.g-.44)+.12*worn,.37,.86);
+			ROUGHNESS = clamp(ROUGHNESS+.045+.55*(pores.g-.44)+.12*worn,.37,.86);
+			if (sleeve_hide) {
+				// Turned leather seam across the biceps. Work in metres on
+				// the unrolled sleeve so the thread follows both reach poses.
+				float along = 1.-UV.y;
+				float line = along-.103-.009*sin(35.68*UV.x+.22);
+				float aa = max(fwidth(line),.0001);
+				float channel = 1.-smoothstep(.0008,.0023+aa,abs(line));
+				float rim_width = abs(abs(line)-.0048);
+				float roll = 1.-smoothstep(.001,.006+aa,rim_width);
+				float thread = 1.-smoothstep(.00042,.001+aa,rim_width);
+				thread *= smoothstep(-.46,.13,cos(785.4*UV.x));
+				float visible = 1.-smoothstep(.0014,.0055,max(aa,fwidth(UV.x)));
+				thread *= visible;
+				// Burnished high points frame a recessed, darker seam.
+				ALBEDO *= 1.+(.21*roll-.59*channel)*visible;
+				ALBEDO = mix(ALBEDO,vec3(.23,.27,.19)*sqrt(occlusion),.86*thread);
+				ROUGHNESS = clamp(ROUGHNESS+.11*channel-.09*roll+.24*thread,.34,.92);
+				detail.b += visible*(.28*roll-.46*channel+.42*thread);
+			}
 			if (bracer) {
 				// Measured UVs in metres. Two rows of saddle stitching
 				// run along the rolled edge nearest the elbow.

@@ -895,3 +895,7 @@ The three-quarter opening lost a robot foot at frame 9 near the boundary. Start 
 ### Rook armhole v123
 
 Rebuilt Rook.blend and the native GLB. The sleeve rolls back underneath the shoulder and deforms together with the existing shoulder folds. Both dialogue and mission probes check that paired panels follow the same arm. All 153 selected tests passed with GPU enabled. Compared frame 70 of the Medical Clinic entry before and after in sleeve123.png. A dark crease remains beneath the tab. Review the leather texture next. Captured clinic123.mp4 (111 frames) and rook-dialogue-v53 with and without textures (168 frames each), all 1080p. Gamepad initialization warning persists. No campaign or package retest. Art open.
+
+### Rook leather and sleeve seams v124
+
+Retained the granular reflections and reduced marbling in the green dye. Double stitching across both upper sleeves follows the reach shapes and fades at distance. The rig check restricts this finish to the two upper sleeves. 42 focused tests passed, 108 deselected. Compared frame 70 of clinic122.mp4 and clinic124.mp4 in sleeve124.png, and dialogue frame 10 in leather-dialogue54.png. Cleaner highlights, but the armhole still reads as a deep crease. Reviewed Rook v54 in colour and clay, the 35 second cast-five-v124.mp4 edit and arcade-five-v124.png in E:/CyberCity2085-3d-runtime/previews/longshot-closeup. The other four dialogue clips are unchanged. Godot reported a gamepad calibration warning. No packaged campaign run or artistic signoff.

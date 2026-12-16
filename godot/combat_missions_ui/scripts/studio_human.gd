@@ -167,6 +167,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 						var cut := str(model.name).rstrip("0123456789._")
 						fabric.set_shader_parameter("bottle_hide",cut in ["Jacket","Jacket wrap","Jacket saddle","Jacket bracer"])
 						fabric.set_shader_parameter("bracer",cut == "Jacket bracer")
+						fabric.set_shader_parameter("sleeve_hide",cut == "Jacket")
 					if filename == "longshot_studio.glb":
 						var panel := model.name.get_slice(".",0)
 						fabric.set_shader_parameter("vest_hide",panel in ["Jacket","Yoke","Raised lapel"])

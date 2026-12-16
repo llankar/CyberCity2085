@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Trente-deux groupes publies et verifies jusqu'a ce51e83a4. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-ROOK-STUDIO / CINE-MATERIALS IN_PROGRESS. v124. Cuir et double couture des manches de Rook en 3D, 42 tests passes. Comparaison des cinq agents aux portraits Arcade et aux volumes nus. 0/5 validations artistiques.
+
 - CINE-ROOK-STUDIO / CINE-MATERIALS IN_PROGRESS. v123. Rook, plis du haut de manche synchronises avec les deux empiecements des epaules. 153 tests passes dont GPU. Texture a affiner.
 
 - CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v122. Ouverture en pied corrigee pour Rook et Wraith-7. 15 missions rejouees, six captures controlees, 12 tests passes. Raccord de manche a revoir.
