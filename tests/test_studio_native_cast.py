@@ -124,6 +124,8 @@ def test_native_studio_cast(tmp_path, filename):
     assert log.count("COVER_RETURN p") == 5, log
     for i, name in enumerate(("rook", "longshot", "oracle", "null", "wraith-7")):
         assert f"CAST p{i} {name} " in log, log
+        assert f"IMPACT p{i} true CoverStudy " in log, log
+        assert f"IMPACT p{i} false Idle " in log, log
 
 
 @pytest.mark.parametrize("filename,option,solo", [

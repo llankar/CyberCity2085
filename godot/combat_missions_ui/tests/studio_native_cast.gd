@@ -1,5 +1,7 @@
 ﻿extends SceneTree
 
+const Robot = preload("res://scripts/studio_tactical_robot.gd")
+
 func _initialize() -> void:
 	run.call_deferred()
 
@@ -106,11 +108,26 @@ static func verify(scene, capture: String = "") -> bool:
 		if actor.position.distance_to(start_3d) > .001 or player.assigned_animation != "Idle":
 			return false
 		print("MOVE_RETURN ",key)
-		token.play_action("cover")
+		player.advance(0)
+		driver.sync_pose()
+		var rest := {}
+		if not driver is Robot:
+			for label in ["Head","ForearmL","ForearmR"]:
+				var index: int = driver.target.find_bone(label)
+				rest[index] = driver.target.get_bone_global_pose(index)
+		token.sync_defend_pose(true)
 		field.sync_environment_actor(scene._unit_tokens,key)
 		if player.assigned_animation != "CoverStudy":
 			push_error("Missing cover clip "+key+" "+player.assigned_animation)
 			return false
+		player.advance(0)
+		driver.sync_pose()
+		for index: int in rest:
+			var start_pose: Transform3D = rest[index]
+			var first_pose: Transform3D = driver.target.get_bone_global_pose(index)
+			if first_pose.origin.distance_to(start_pose.origin) > .001 or not first_pose.basis.is_equal_approx(start_pose.basis):
+				push_error("Cover entry jump "+key+" "+driver.target.get_bone_name(index))
+				return false
 		player.advance(player.current_animation_length+.05)
 		driver.sync_pose()
 		if player.assigned_animation != "CoverStudy" or player.is_playing():
@@ -121,7 +138,9 @@ static func verify(scene, capture: String = "") -> bool:
 		if height > .6:
 			push_error("Cover not held "+key+" "+str(height))
 			return false
-		token.play_action("idle")
+		if not check_impact(scene,key,driver,player,true):
+			return false
+		token.sync_defend_pose(false)
 		field.sync_environment_actor(scene._unit_tokens,key)
 		var standing := height
 		for i in 7:
@@ -136,6 +155,8 @@ static func verify(scene, capture: String = "") -> bool:
 			push_error("Cover recovery "+key+" "+player.assigned_animation+" height="+str(standing)+" from="+str(height))
 			return false
 		print("COVER_RETURN ",key)
+		if not check_impact(scene,key,driver,player,false):
+			return false
 	if show_cover:
 		await RenderingServer.frame_post_draw
 		if scene.get_tree().root.get_texture().get_image().save_png(capture) != OK:
@@ -151,4 +172,61 @@ static func verify(scene, capture: String = "") -> bool:
 		if scene.get_tree().root.get_texture().get_image().save_png(capture.get_basename()+"-cover.png") != OK:
 			return false
 	print("NATIVE_CAST_PASS")
+	return true
+
+static func foot_point(driver: Node, side: String) -> Vector3:
+	if driver is Robot:
+		return driver.parts["Foot"+side].to_global(Vector3(0,-.064,0))
+	var index: int = driver.target.find_bone("Foot"+side)
+	var pose: Transform3D = driver.target.get_bone_global_pose(index)
+	return driver.target.to_global(pose.origin - pose.basis*driver.target.get_bone_global_rest(index).basis.inverse()*Vector3(0,.071,0))
+
+static func check_impact(scene, key: String, driver: Node, player: AnimationPlayer, defended: bool) -> bool:
+	var token = scene._unit_tokens[key]
+	var field = scene._battlefield
+	var robot := driver is Robot
+	var pelvis: float = driver.parts.Pelvis.position.y if robot else driver.target.get_bone_global_pose(driver.target.find_bone("Pelvis")).origin.y
+	var head: Node3D = driver.parts.Helmet if robot else null
+	var start: Vector3 = head.global_position if robot else driver.target.get_bone_global_pose(driver.target.find_bone("Head")).origin
+	var feet := {"L":foot_point(driver,"L"),"R":foot_point(driver,"R")}
+	var finger: float = driver.hinges.Digit3L.rotation.z if robot else 0.
+	var drift := 0.
+	token.play_action("hit")
+	field.sync_environment_actor(scene._unit_tokens,key)
+	if player.assigned_animation != "Hit":
+		return false
+	var length := player.current_animation_length
+	var excursion := 0.
+	for i in 32:
+		player.advance(length/32. if i else 0.)
+		driver.sync_pose()
+		var current: Vector3 = head.global_position if robot else driver.target.get_bone_global_pose(driver.target.find_bone("Head")).origin
+		excursion = maxf(excursion,current.distance_to(start))
+		for side in feet:
+			drift = maxf(drift,foot_point(driver,side).distance_to(feet[side]))
+		if defended:
+			var y: float = driver.parts.Pelvis.position.y if robot else driver.target.get_bone_global_pose(driver.target.find_bone("Pelvis")).origin.y
+			if absf(y-pelvis) > .002:
+				push_error("Lost cover during impact "+key)
+				return false
+		if i == 7 and not robot and driver.face.get_blend_shape_value(driver.blink_index) < .95:
+			return false
+		if i == 7 and robot and absf(driver.hinges.Digit3L.rotation.z) > .01:
+			return false
+	player.advance(length/32.+.01)
+	field.sync_environment_actor(scene._unit_tokens,key)
+	player.advance(0)
+	driver.sync_pose()
+	var restored: Vector3 = head.global_position if robot else driver.target.get_bone_global_pose(driver.target.find_bone("Head")).origin
+	print("IMPACT ",key," ",defended," ",player.assigned_animation," ",excursion," ",restored.distance_to(start))
+	var floor_y: float = driver.get_parent().global_position.y
+	if drift > .002 or absf(feet.L.y-floor_y) > .002 or absf(feet.R.y-floor_y) > .002:
+		push_error("Impact foot contact "+key+" "+str(feet)+" drift="+str(drift))
+		return false
+	if player.assigned_animation != ("CoverStudy" if defended else "Idle") or excursion < .025 or restored.distance_to(start) > .04:
+		return false
+	if not robot and driver.face.get_blend_shape_value(driver.blink_index) > .001:
+		return false
+	if robot and absf(driver.hinges.Digit3L.rotation.z-finger) > .1:
+		return false
 	return true

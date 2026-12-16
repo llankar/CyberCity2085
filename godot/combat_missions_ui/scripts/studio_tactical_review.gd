@@ -6,6 +6,15 @@ const Adapter = preload("res://scripts/studio_tactical_actor.gd")
 func _ready() -> void:
 	call_deferred("review")
 
+func prepare_clip(player: AnimationPlayer, driver: Node, clip: String) -> void:
+	if clip == "Hit" and "--from-cover" in OS.get_cmdline_user_args():
+		player.play("CoverStudy")
+		player.pause()
+		player.seek(player.current_animation_length,true)
+		driver.sync_pose()
+	player.play(clip)
+	player.pause()
+
 func review() -> void:
 	var field := Field.new()
 	var shot := ""
@@ -28,6 +37,12 @@ func review() -> void:
 		if arg.begins_with("--clip="):
 			clip = arg.trim_prefix("--clip=")
 	var cycle := "--cycle" in OS.get_cmdline_user_args()
+	var reel := "--impact-reel" in OS.get_cmdline_user_args()
+	if reel and (shot.is_empty() or cycle or not tailor.is_empty() or "--arrival" in OS.get_cmdline_user_args()):
+		push_error("An impact reel requires --capture and the full tactical cast")
+		get_tree().quit(1)
+		return
+	var cast: Array[Node] = []
 	if cycle and (tailor.is_empty() or shot.is_empty()):
 		push_error("A cycle requires --tailoring and --capture")
 		get_tree().quit(1)
@@ -82,12 +97,12 @@ func review() -> void:
 				camera.look_at(Vector3(actor.position.x,.415,0))
 				camera.fov = 14
 		var player: AnimationPlayer = actor.get_meta("animation_player")
+		cast.append(driver)
 		if shot.is_empty() and not check_clips(player,driver,identity):
 			push_error("Invalid motion for " + identity)
 			get_tree().quit(1)
 			return
-		player.play(clip)
-		player.pause()
+		prepare_clip(player,driver,clip)
 		if cycle:
 			var result := await capture_cycle(stage,camera,actor,driver,player,shot)
 			field.free()
@@ -111,6 +126,12 @@ func review() -> void:
 	if "--quarter" in OS.get_cmdline_user_args():
 		robot.rotation.y = .93
 	var motion: AnimationPlayer = robot.get_meta("animation_player")
+	if reel:
+		cast.append(robot_driver)
+		var code := await impact_reel(stage,camera,cast,shot)
+		field.free()
+		get_tree().quit(code)
+		return
 	if shot.is_empty():
 		for action in motion.get_animation_list():
 			motion.stop()
@@ -159,8 +180,7 @@ func review() -> void:
 			if action == "CoverStudy":
 				print("COVER_CHECKED robot ",steps+1)
 		print("ROBOT_CLIPS ",motion.get_animation_list().size())
-	motion.play(clip)
-	motion.pause()
+	prepare_clip(motion,robot_driver,clip)
 	if cycle:
 		var result := await capture_cycle(stage,camera,robot,robot_driver,motion,shot)
 		field.free()
@@ -177,6 +197,34 @@ func review() -> void:
 			return
 	field.free()
 	get_tree().quit()
+
+func impact_reel(stage: SubViewport, camera: Camera3D, cast: Array[Node], prefix: String) -> int:
+	stage.size = Vector2i(1920,1080)
+	stage.msaa_3d = Viewport.MSAA_4X
+	camera.fov = 32
+	for driver in cast:
+		driver.set_process(false)
+	var frame := 0
+	for segment in [["Idle",12],["CoverStudy",24],["Hit",20],["CoverStudy",12],["Idle",16]]:
+		for driver in cast:
+			driver.source.reset_bone_poses()
+			driver.player.play(segment[0])
+			driver.player.pause()
+		for i in segment[1]:
+			for driver in cast:
+				var player: AnimationPlayer = driver.player
+				var time := float(i)/24.
+				if segment[0] == "Hit":
+					time = player.current_animation_length*i/(segment[1]-1.)
+				player.seek(minf(player.current_animation_length,time),true)
+				driver.sync_pose(1./24.)
+			await RenderingServer.frame_post_draw
+			var image := stage.get_texture().get_image()
+			if not image or image.is_empty() or image.save_png(prefix+"%03d.png"%frame) != OK:
+				return 1
+			frame += 1
+	print("IMPACT_FRAMES ",frame)
+	return 0
 
 func check_robot_hands(driver: Robot) -> bool:
 	var before := {}
@@ -263,6 +311,10 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 	for clip in player.get_animation_list():
 		player.stop()
 		driver.source.reset_bone_poses()
+		if clip == "CoverStudy":
+			player.play("Idle")
+			player.advance(0)
+			driver.sync_pose()
 		player.play(clip)
 		player.pause()
 		var start := Vector3.ZERO

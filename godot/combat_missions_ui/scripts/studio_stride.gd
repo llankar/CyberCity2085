@@ -1,15 +1,26 @@
 ﻿extends RefCounted
 
 var crouch := 0.
+var cover_start := 0.
+var previous: StringName
+
+static func impact(player: AnimationPlayer) -> float:
+	if player.assigned_animation != "Hit":
+		return 0.
+	var t := player.current_animation_position/player.get_animation("Hit").length
+	return smoothstep(0.,.21,t)*(1.-smoothstep(.21,.89,t))
 
 func cover_weight(player: AnimationPlayer, delta: float) -> float:
 	if player.assigned_animation == "CoverStudy":
+		if previous != "CoverStudy":
+			cover_start = crouch if previous == "Hit" else 0.
 		var length := player.get_animation("CoverStudy").length
-		crouch = minf(1.,player.current_animation_position/minf(.42,length))
+		crouch = lerpf(cover_start,1.,minf(1.,player.current_animation_position/minf(.42,length)))
 	elif player.assigned_animation == "Idle":
 		crouch = maxf(0.,crouch-delta/.3)
-	else:
+	elif player.assigned_animation != "Hit":
 		crouch = 0.
+	previous = player.assigned_animation
 	return smoothstep(0.,1.,crouch)
 
 static func ankle_at(phase: float, sign_x: float, distance: float, width: float, height: float) -> Vector3:

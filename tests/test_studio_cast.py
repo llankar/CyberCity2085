@@ -72,6 +72,8 @@ def test_tactical_studio_rigs():
     (["--cycle", "--tailoring=wraith-7"], "A cycle requires --tailoring and --capture"),
     (["--cycle", "--tailoring=oracle"], "A cycle requires"),
     (["--cycle", "--capture=unused.png"], "A cycle requires"),
+    (["--impact-reel"], "An impact reel requires"),
+    (["--impact-reel", "--tailoring=rook", "--capture=unused"], "An impact reel requires"),
 ])
 def test_tailoring_rejects_invalid_requests(arguments, reason):
     engine = find_godot_executable()

@@ -1633,6 +1633,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-MATERIALS Control highlights on the robot legs under the frontal review light.
 - [ ] CINE-WRAITH-7-STUDIO Review armour contrast on darker maps and check the remaining robot actions.
 - [ ] CINE-TACTICAL Review hit recovery and terminal poses, then other actions and full campaign turns.
+- [ ] CINE-TACTICAL Review terminal pose, upper-body transitions and remaining actions in real missions.
 - [ ] CINE-INTRO Corriger le sommet roux des cheveux de Null en plongee.
 - [ ] CINE-INTRO Corriger le contraste peau et tempes en lumiere tactique. Verification artistique globale ouverte.
 - [ ] CINE-INTRO Verifier les yeux et le retour des expressions a la pose de combat.

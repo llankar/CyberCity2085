@@ -13,13 +13,17 @@ var player: AnimationPlayer
 const BODY_SCALE := 1.09
 var studio_model: Node3D
 var face: MeshInstance3D
+var blink_index := -1
 var fringe: Array[MeshInstance3D] = []
 var source: Skeleton3D
 var target: Skeleton3D
 var joints := {}
 var rigify := false
+var catalogue_root: Node3D
+var root_rest: Vector3
 var cover_lead := 1.
 var stance := Legs.new()
+var upright := {}
 var hand_props: Node3D
 var arrival := false
 var arrival_transform := Transform3D.IDENTITY
@@ -41,6 +45,10 @@ func bind(actor: Node3D, identity: String) -> bool:
 	if not player:
 		return false
 	rigify = identity == "rook"
+	if rigify:
+		catalogue_root = actor.find_child("rig",true,false) as Node3D
+		if catalogue_root:
+			root_rest = catalogue_root.position
 	cover_lead = -1. if identity in ["rook","null"] else 1.
 	var names := ["DEF-spine","DEF-spine.001","DEF-spine.003","DEF-spine.004","DEF-spine.006"] if rigify else ["pelvis","spine_01","spine_03","neck_01","Head"]
 	for side: String in ["L","R"]:
@@ -65,6 +73,7 @@ func bind(actor: Node3D, identity: String) -> bool:
 	if skeletons.size() != 1 or not face:
 		model.free()
 		return false
+	blink_index = face.find_blend_shape_by_name("Blink")
 	target = skeletons[0]
 	fringe = Human.moving_locks(model)
 	for label: String in labels + ["EyeL","EyeR"]:
@@ -144,21 +153,21 @@ func plant(side: String, sign_x: float, ankle: Vector3) -> void:
 	aim("Shin"+side,foot-shin,axis-knee,Basis.IDENTITY)
 	rotate_joint("Foot"+side,Basis.IDENTITY)
 
-func cover_pose(t: float) -> void:
+func cover_pose(t: float, impact: float) -> void:
 	# Keep the fitted sleeves in front of the coat while the hips drop.
 	var pelvis := target.find_bone("Pelvis")
 	var lead := cover_lead
 	if not fringe.is_empty():
-		Human.sway(fringe,.23+.14*t,.29+.16*t)
+		Human.sway(fringe,.23+.14*t+.24*impact,.29+.16*t+.17*impact)
 	var shift := Vector3(.064*lead,-.31,-.183)*t
 	target.set_bone_pose_position(pelvis,target.get_bone_rest(pelvis).origin+shift)
-	var turn := Basis(Vector3.UP,-.27*lead*t)
-	var chest := turn*Basis(Vector3.RIGHT,.095+.51*t)
+	var turn := Basis(Vector3.UP,lead*(-.27*t+.24*impact))
+	var chest := turn*Basis(Vector3.RIGHT,.095+.51*t-.32*impact)
 	rotate_joint("Pelvis",Basis(Vector3.RIGHT,.12*t))
-	rotate_joint("Spine",Basis(Vector3.UP,-.14*lead*t)*Basis(Vector3.RIGHT,.065+.33*t))
+	rotate_joint("Spine",Basis(Vector3.UP,lead*(-.14*t+.12*impact))*Basis(Vector3.RIGHT,.065+.33*t-.19*impact))
 	rotate_joint("Chest",chest)
-	rotate_joint("Neck",Basis(Vector3.RIGHT,.09+.21*t))
-	rotate_joint("Head",Basis(Vector3.RIGHT,.08+.08*t))
+	rotate_joint("Neck",Basis(Vector3.RIGHT,.09+.21*t-.35*impact))
+	rotate_joint("Head",Basis(Vector3.UP,.27*impact*lead)*Basis(Vector3.RIGHT,.08+.08*t-.32*impact))
 	for side: String in ["L","R"]:
 		var s := 1. if side == "L" else -1.
 		plant(side,s,Vector3(.202*s,.071,0))
@@ -170,27 +179,58 @@ func cover_pose(t: float) -> void:
 		else:
 			elbow = elbow.lerp(Vector3(.09*s,-.23,.035),t)
 			wrist = wrist.lerp(Vector3(-.17*s,.096,.186),t)
+		elbow += Vector3(.076*s,.03,.072)*impact
+		wrist += Vector3(.04*s,.085,-.012)*impact
 		aim("Arm"+side,Vector3(.123*s,-.176,.003),turn*elbow,chest)
 		aim("Forearm"+side,Vector3(.118*s,-.104,.163),turn*wrist,chest)
 
 func sync_pose(delta := 0.) -> void:
+	# Rook's catalogue rig additionally translates the entire skeleton.
+	# Only the studio solver should move it during planted actions.
+	if catalogue_root and player.assigned_animation in ["Idle","CoverStudy","Walk","Hit"]:
+		catalogue_root.position = root_rest
+	var entering := player.assigned_animation == "CoverStudy" and stance.previous == "Idle"
 	var weight := stance.cover_weight(player,delta)
+	var impact := Legs.impact(player)
+	var blink := smoothstep(.46,.93,impact)
+	if blink_index >= 0 and not is_equal_approx(face.get_blend_shape_value(blink_index),blink):
+		face.set_blend_shape_value(blink_index,blink)
 	if (weight > 0. or player.assigned_animation == "CoverStudy") and not arrival:
-		cover_pose(weight)
+		# Keep the actual resting arm and head angles through the transition.
+		# The legs stay under the foot solver and never interpolate off the floor.
+		if player.assigned_animation == "Idle":
+			catalogue_pose(impact)
+		if entering or player.assigned_animation == "Idle":
+			for label in ["Spine","Chest","Neck","Head","ArmL","ArmR","ForearmL","ForearmR"]:
+				var index := target.find_bone(label)
+				upright[index] = target.get_bone_pose_rotation(index)
+		cover_pose(weight,impact)
+		if weight < 1.:
+			for index: int in upright:
+				var start: Quaternion = upright[index]
+				target.set_bone_pose_rotation(index,start.slerp(target.get_bone_pose_rotation(index),weight))
 		return
+	upright.clear()
+	catalogue_pose(impact)
+
+func catalogue_pose(impact: float) -> void:
 	var pelvis := target.find_bone("Pelvis")
 	var offset := point("Pelvis")-source.get_bone_global_rest(joints.Pelvis).origin
 	var walking := player.assigned_animation == "Walk"
+	var planted := not arrival and player.assigned_animation in ["Idle","Hit"]
 	var phase := 0.0
 	if walking:
 		phase = TAU*player.current_animation_position/player.get_animation("Walk").length
 		offset = Vector3(.022*sin(phase),-.037-.022*cos(2*phase),0)
+	elif planted:
+		# The donor's stance is much wider on impact than at rest.
+		offset = Vector3(-.018*cover_lead,-.04,-.045)*impact*BODY_SCALE
 	if not fringe.is_empty():
 		Human.sway(fringe,.26+.17*sin(phase-.61)+.055*cos(2*phase) if walking else .23,
 				.32+.23*sin(phase-1.11)+.046*cos(2*phase-.6) if walking else .29)
 	target.set_bone_pose_position(pelvis,target.get_bone_rest(pelvis).origin+offset/BODY_SCALE)
 	for label: String in ["Pelvis","Spine","Chest","Neck","Head"]:
-		rotate_joint(label,delta_basis(label))
+		rotate_joint(label,Basis.IDENTITY if planted and label == "Pelvis" else delta_basis(label))
 	for side: String in ["L","R"]:
 		var sign_x := 1.0 if side == "L" else -1.0
 		if walking:
@@ -218,6 +258,9 @@ func sync_pose(delta := 0.) -> void:
 			var frame := target.get_bone_global_pose(arm).basis * target.get_bone_global_rest(arm).basis.inverse()
 			rotate_joint("ForearmR",Basis(lower.normalized(),1.42)*frame)
 		if walking:
+			continue
+		if planted:
+			plant(side,sign_x,Vector3(.202*sign_x,.071,0))
 			continue
 		aim("Thigh"+side,Vector3(.074*sign_x,-.433,.032),point("Shin"+side)-point("Thigh"+side),base)
 		aim("Shin"+side,Vector3(.061*sign_x,-.377,-.032),point("Foot"+side)-point("Shin"+side),base)

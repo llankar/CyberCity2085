@@ -12,6 +12,7 @@ var parts := {}
 var joints := {}
 var hinges := {}
 var stance := Legs.new()
+var rest_phase := 0.
 
 func bind(actor: Node3D) -> bool:
 	if actor.get_meta("catalogue_model_key","") != "individual/robot_combat":
@@ -87,8 +88,10 @@ func sync_pose(delta := 0.) -> void:
 	if walking:
 		walk(phase)
 	elif (weight > 0. or player.assigned_animation == "CoverStudy") and not arrival:
-		cover_pose(weight)
-	pose_hands(phase,walking)
+		cover_pose(weight,Legs.impact(player))
+	if player.assigned_animation == "Idle":
+		rest_phase = phase
+	pose_hands(phase,walking,weight)
 
 	if arrival:
 		var frame := source.global_basis * SCALE
@@ -103,7 +106,7 @@ func sync_pose(delta := 0.) -> void:
 		arrival_transform = Transform3D(mount*Basis(Vector3.RIGHT,-.23)*prop_frame*1.58,
 				hand+mount*Vector3(.034,.151,.034))
 
-func pose_hands(phase: float, walking: bool) -> void:
+func pose_hands(phase: float, walking: bool, weight: float) -> void:
 	# Resolve each hinge from the sampled clip time so a seek or a skipped
 	# arrival restores the same pose without accumulating rotations.
 	for side: String in ["L","R"]:
@@ -114,8 +117,10 @@ func pose_hands(phase: float, walking: bool) -> void:
 		if not held:
 			if walking:
 				relax = .68+.16*sin(beat-.35)
-			elif player.assigned_animation == "Idle":
-				relax = .54+.07*sin(beat)
+			elif player.assigned_animation in ["Idle","CoverStudy"]:
+				relax = (.54+sign_x*.07*sin(rest_phase))*(1.-weight)
+			elif player.assigned_animation == "Hit":
+				relax = (.54+sign_x*.07*sin(rest_phase))*(1.-weight)*(1.-Legs.impact(player))
 		for i in 4:
 			var angle := sign_x*relax*(.78+.086*i)
 			hinges["Digit%d%s"%[i,side]].rotation.z = angle
@@ -126,14 +131,15 @@ func set_arrival(enabled: bool) -> void:
 	arrival = enabled
 	sync_pose()
 
-func cover_pose(t: float) -> void:
+func cover_pose(t: float, impact: float) -> void:
 	var shift := Vector3(0,-.235*t,-.12*t)
 	var frame := source.global_basis*SCALE
 	parts.Pelvis.position = Vector3(0,.8,0)+shift
-	parts.Chassis.position = Vector3(0,1.5,0)+shift+Vector3(0,-.042*t,.18*t)
+	var pitch := .31*t-.21*impact
+	parts.Chassis.position = parts.Pelvis.position+Basis(Vector3.RIGHT,pitch)*Vector3(0,.70,0)
 	parts.Pelvis.global_basis = frame
-	parts.Chassis.global_basis = frame*Basis(Vector3.RIGHT,.31*t)
-	parts.Helmet.global_basis = frame*Basis(Vector3.RIGHT,.08*t)
+	parts.Chassis.global_basis = frame*Basis(Vector3.RIGHT,pitch)*Basis(Vector3.UP,.17*impact)
+	parts.Helmet.global_basis = frame*Basis(Vector3.UP,.29*impact)*Basis(Vector3.RIGHT,.08*t-.16*impact)
 	for side: String in ["L","R"]:
 		var s := 1. if side == "L" else -1.
 		var axis := Vector3(0,-.736,0)-shift
@@ -141,8 +147,8 @@ func cover_pose(t: float) -> void:
 		parts["Thigh"+side].global_basis = frame*Basis(Quaternion(Vector3.DOWN,knee.normalized()))
 		parts["Shin"+side].global_basis = frame*Basis(Quaternion(Vector3.DOWN,(axis-knee).normalized()))
 		parts["Foot"+side].global_basis = frame
-		parts["Arm"+side].global_basis = frame*Basis(Vector3.RIGHT,-(.18-.19*s)*t)
-		parts["Forearm"+side].global_basis = frame*Basis(Vector3.UP,-.32*s*t)*Basis(Vector3.RIGHT,-(1.44-.49*s)*t)
+		parts["Arm"+side].global_basis = frame*Basis(Vector3.BACK,.24*s*impact)*Basis(Vector3.RIGHT,-(.18-.19*s)*t)
+		parts["Forearm"+side].global_basis = frame*Basis(Vector3.UP,-.32*s*t)*Basis(Vector3.RIGHT,-(1.44-.49*s)*t-.32*impact)
 
 func walk(phase: float) -> void:
 	var shift := Vector3(.028*sin(phase),-.037-.022*cos(2*phase),0)
