@@ -8,6 +8,7 @@ uniform vec4 dye : source_color;
 uniform bool hair;
 uniform bool platinum;
 uniform bool auburn;
+uniform bool copper;
 uniform bool charcoal;
 uniform bool cropped;
 uniform bool temple_fade;
@@ -138,7 +139,7 @@ void fragment() {
 			SPECULAR = .032;
 #endif
 		}
-		if (auburn) {
+		if (auburn || copper) {
 			// A soft highlight crosses a group of locks as the head turns.
 			// Suppress the bright outline on every individual tube.
 			vec3 axis = dFdx(VERTEX)*dFdy(UV.x)-dFdy(VERTEX)*dFdx(UV.x);
@@ -146,6 +147,15 @@ void fragment() {
 			float sheen = 1.-smoothstep(.08,.51,abs(tilt));
 			float root = smoothstep(.015,.39,1.-UV.y);
 			vec3 chestnut = dye.rgb*vec3(.81,.86,1.08);
+			if (copper) {
+				// Keep the shadowed roots russet and carry the warm highlight
+				// across the swept crest without lighting every loose end.
+				chestnut = mix(dye.rgb,vec3(.39,.066,.015),.21)*vec3(1.09,.98,.85);
+				float tip = smoothstep(.0,.21,UV.y);
+				float ribbon = 1.-smoothstep(.04,.31,abs(tilt));
+				sheen = (.33*sheen+.95*ribbon)*tip*exposure;
+				chestnut *= .70+.44*root;
+			}
 #ifdef TACTICAL
 			chestnut *= vec3(.82,.76,.86);
 #endif
@@ -153,6 +163,9 @@ void fragment() {
 			ROUGHNESS = .69;
 			SPECULAR = .043;
 			EMISSION = chestnut*exposure*(.048+.086*root*sheen+.022*rim);
+			if (copper) {
+				EMISSION += chestnut*vec3(.19,.32,.28)*exposure*root*sheen;
+			}
 		}
 	} else if (ochre_tape || rank_patch) {
 		// Twill ribbon. Fade the exposed shoulder more than the folded ends.

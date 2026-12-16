@@ -1091,3 +1091,7 @@ Shortened the stand 23 mm, widened its turned ends, reduced front padding and tu
 ### Rook clavicle contact v171
 
 Rebuilt chest, necklace and shirt on the same underlying surface. Mean pectoral relief above the sternum grew from 2.7 to 11.1 mm. Reduced the chain stand-off at the shoulders while preserving the pendant anchor. Approximate cord clearance in the bind pose is 0.78 to 2.96 mm across 594 points. Reviewed 12 frames each in colour and clay (168 frames each at 1080p24), the 1.55 s Arcade comparison and 5.52 s detail before and after. The neck shadow is stronger, chain follows the turn. No claim of full link collision coverage. Silent renders. Controller calibration unavailable. No full map replay.
+
+### Rook copper sweep and listening beat v172
+
+Rebuilt the swept forelock and faded temples. Fixed temple ends now turn back at 80 mm from the centre instead of 107 mm. Review of four head angles, six speech samples, six listening samples and 12 samples per 168-frame 1080p24 silent colour and clay film. No rigid spikes at the left temple. Some loose fibres still read separately on the silhouette. Glance after the last word measured in local eye rotation. Data Vault, Blacksite Lab, Safehouse and Metro Interchange each returned to the board. The lamp on the lab cylinder still reads as a solid flat wall, the safehouse couch is angular and the metro apron is blurred. No overall signoff. Controller calibration unavailable.

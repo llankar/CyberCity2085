@@ -20,16 +20,20 @@ func pose(t: float) -> void:
 	turn("Head",Vector3(-.01+.08*nod+.016*breath+.031*command,.26-.46*look+.08*push,
 			.056-.075*look-.043*reassure))
 	var glance := .08-.19*smoothstep(.57,.74,t)+.07*smoothstep(1.4,1.72,t)
+	# Check the other speaker's reaction after the last word. The eyes
+	# return before the brow tightens and the head settles.
+	var listen := accent(t,5.16,5.31,5.82)
+	glance -= .074*listen
 	for eye in ["EyeL","EyeR"]:
 		var converge := -.021 if eye=="EyeL" else .021
 		turn(eye,Vector3(.021-.04*nod-.023*command,glance+converge+.046*accent(t,3.22,3.42,3.78),0))
-	var blink := .14+.105*command-.045*reassure+.09*watch
+	var blink := .19+.145*command-.045*reassure+.12*watch+.066*listen
 	for beat in [.86,3.54,5.91]:
 		blink = maxf(blink,1.0-smoothstep(.022,.095 if t < beat else .151,absf(t-beat)))
 	set_blink(blink)
-	face.set_blend_shape_value(face.find_blend_shape_by_name("Concern"),.15+.61*reassure)
+	face.set_blend_shape_value(face.find_blend_shape_by_name("Concern"),.09+.68*reassure+.17*listen)
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Question"),.48*accent(t,.43,1.06,1.76)+.57*reassure)
-	face.set_blend_shape_value(face.find_blend_shape_by_name("Focus"),.82*command+.55*watch)
+	face.set_blend_shape_value(face.find_blend_shape_by_name("Focus"),.95*command+.77*watch)
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Spread"),.68*accent(t,3.01,3.17,3.38)+.48*accent(t,4.61,4.76,5.12))
 	articulate(t,[
 		Vector3(2.02,.58,.21),Vector3(2.26,.69,.27),Vector3(2.57,.82,.04),

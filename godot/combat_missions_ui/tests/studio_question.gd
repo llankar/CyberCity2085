@@ -48,6 +48,7 @@ func check_shot(actor: String) -> bool:
 				return false
 			pose.exposure = stage.enamel[0].albedo_color.r
 			var rig: Skeleton3D = stage.skeleton
+			pose.eye = rig.get_bone_pose_rotation(rig.find_bone("EyeL"))
 			var targets := []
 			for label in ["EyeL","EyeR"]:
 				var i := rig.find_bone(label)
@@ -81,6 +82,12 @@ func check_shot(actor: String) -> bool:
 	if actor == "null" and (poses[48].L-poses[0].L < .18 or poses[119].R-poses[0].R < .18):
 		return false
 	if actor == "rook":
+		# Measure the glance relative to the head, not the camera push.
+		var before: Quaternion = poses[123].eye
+		if before.angle_to(poses[128].eye) < .06 or before.angle_to(poses[140].eye) > .005:
+			return false
+		if poses[128].Speak > .01 or poses[128].Blink > .31 or poses[155].Focus < .7:
+			return false
 		if poses[49].R-poses[0].R < .3 or poses[97].L-poses[0].L < .18:
 			return false
 		if absf(poses[49].L-poses[0].L) > .01 or absf(poses[97].R-poses[0].R) > .01:

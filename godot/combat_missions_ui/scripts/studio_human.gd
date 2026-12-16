@@ -147,11 +147,13 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					fabric.set_shader_parameter("charcoal",true)
 				if hair and filename == "longshot_studio.glb":
 					fabric.set_shader_parameter("auburn",true)
+				if hair and filename == "rook_studio.glb":
+					fabric.set_shader_parameter("copper",true)
 				if hair and filename == "null_studio.glb":
 					fabric.set_shader_parameter("platinum",true)
 				if model.name.begins_with("Undercut fade"):
 					fabric.set_shader_parameter("cropped",true)
-					fabric.set_shader_parameter("feathered",filename in ["null_studio.glb","oracle_studio.glb"])
+					fabric.set_shader_parameter("feathered",filename in ["null_studio.glb","oracle_studio.glb","rook_studio.glb"])
 					var short_cut := filename in ["longshot_studio.glb","rook_studio.glb","oracle_studio.glb","null_studio.glb"]
 					fabric.set_shader_parameter("temple_fade",short_cut)
 					if filename == "longshot_studio.glb":

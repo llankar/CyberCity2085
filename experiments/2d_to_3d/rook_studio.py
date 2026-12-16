@@ -233,7 +233,7 @@ for line in [[(.32,5.6),(.45,5.79),(.53,5.58),(.46,5.45),(.52,5.30)],
              [(.32,5.52),(.42,5.63),(.44,5.55),(.39,5.48),(.43,5.37)]]:
     tube("Neck circuit",trace(line,.007),.015,ink,None)
 
-scalp = undercut(tree,copper,close_sides=True)
+scalp = undercut(tree,copper,feather=True,close_sides=True)
 
 
 def sweep(controls, width, colour, loose=False):
@@ -254,11 +254,15 @@ for i in range(226):
     angle = -.84+1.56*u+.079*v
     root = scalp(angle,.029+.041*v+.078*u+.032*math.sin(13*u),.002)
     x,y,z = root
-    height = .30+.12*u+.073*math.cos(3*group)+.056*v
+    height = .19+.34*u+.073*math.cos(3*group)+.056*v
     comb = .14+.062*math.sin(17*u)+.038*v
+    # Turn the temple ends into the crest. Extending every tip by the
+    # same amount left a comb of horizontal spikes in front view.
+    temple = smooth(.38,0,u)
     sweep([root,(x+comb,y+.19,z+.096+.04*v),
            (x-.067,y+height+.23,z+.18+.063*v),
-           (x-.44,y+height-.12,z-.05)],random.uniform(.005,.017),
+           (x-.44+.38*temple+.037*v,y+height-.12+.08*temple,z-.12-.13*temple)],
+          random.uniform(.004,.014),
           copper[random.choice([0,1,1,2,2,3])])
 
 # Offset families of arcs across the part, from the front curl to the crown.
@@ -270,26 +274,26 @@ for i in range(342):
     fly = i < 32
     x = .51-.24*u+.085*v
     depth = 1.36-1.48*u+.035*v
-    crest = 8.33+.16*math.sin(math.pi*u)+.065*v+.055*math.sin(group*4)
+    crest = 8.28+.16*math.sin(math.pi*u)+.065*v+.055*math.sin(group*4)
     if fly:
-        crest += random.uniform(.05,.17)
+        crest += random.uniform(.014,.092)
     tip = 7.18+.16*v if loose else 7.47+.40*u+.15*v+.1*math.sin(group)
     flick = random.uniform(.014,.11) if fly else 0
     controls = [
         scalp(.68+1.42*u,.12+.16*u+.05*v,.003),
-        (x+.12,crest+.22,depth+.07),
-        (-1.43+.13*v+.43*u**3-flick,crest-.04,depth+.17),
+        (x+.32,crest+.64,depth+.07),
+        (-1.53+.13*v+.43*u**3-flick,crest-.36,depth+.17),
         (-.52+.105*v-.22*u+.32*u**3-flick,tip-.29*u**3,1.39 if loose else depth-.24+.42*u**3)]
-    width = random.uniform(.003,.007) if loose or fly else random.uniform(.009,.025)
+    width = random.uniform(.002,.005) if loose or fly else random.uniform(.007,.021)
     sweep(controls,width,random.choice(copper),loose)
 
 # Break the silhouette with lighter wisps around the outside of the curl.
 for i in range(74):
     v = random.uniform(-1,1)
     root = scalp(-.50+.13*v,.02+.11*random.random(),.005)
-    sweep([root,(-.57,8.15+.09*v,1.68),(-1.07+.12*v,7.81+.14*v,1.54),
-           (-.54+.17*v,7.33+.18*v+random.uniform(-.11,.12),1.39+.08*v)],
-          random.uniform(.003,.012),random.choice(copper),loose=True)
+    sweep([root,(-.57,8.03+.09*v,1.68),(-1.12+.12*v,7.71+.14*v,1.54),
+           (-.48+.085*v,7.33+.18*v+random.uniform(-.11,.12),1.36+.056*v)],
+          random.uniform(.002,.008),random.choice(copper),loose=True)
 
 shade_locks()
 export_actor(copper)

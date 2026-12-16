@@ -723,6 +723,22 @@ def test_short_curls_pin_roots_and_move_tips(agent):
     assert travel and .004 < max(travel) < .02
 
 
+def test_rook_fixed_locks_turn_in_above_the_temple():
+    meshes, vectors = facial_meshes("rook")
+    tips = []
+    for name, mesh in meshes.items():
+        if not name.startswith("Lock") or "Curl" in name:
+            continue
+        attrs = mesh["primitives"][0]["attributes"]
+        tips.extend(x for (x, y, z), (_, t) in zip(
+            vectors(attrs["POSITION"], 3), vectors(attrs["TEXCOORD_0"], 2), strict=True
+        ) if t < .01 and y > 1.55 and z > .08)
+    # The loose curl can swing past the temple. Fixed ends should tuck
+    # behind it, not extend 107 mm from the centre of the forehead.
+    assert len(tips) > 2000
+    assert -.083 < min(tips) < -.067
+
+
 def test_oracle_forelock_returns_to_the_arcade_part():
     from statistics import mean
 
