@@ -13,6 +13,11 @@ func run() -> void:
 	var squad: Array = scene.player_units.duplicate(true)
 	var stage: SubViewport = scene._battlefield._environment_view
 	var tactical_camera := stage.get_camera_3d()
+	var key := stage.get_node_or_null("TacticalKey") as DirectionalLight3D
+	if not key or not key.visible or key.light_cull_mask != scene._battlefield.ACTOR_LIGHT_LAYER:
+		push_error("Missing actor-only tactical light")
+		quit(1)
+		return
 	var lighting := {}
 	for light in stage.get_children():
 		if light is DirectionalLight3D:
@@ -23,6 +28,10 @@ func run() -> void:
 		quit(1)
 		return
 	intro.set_process(false)
+	if key.visible:
+		push_error("Board light leaked into the intro")
+		quit(1)
+		return
 	print("ENTRY_PATH ",intro.start," ",intro.end)
 	print("ARRIVAL_LEAD ",intro.actor.get_meta("studio_identity"))
 	var strip := Image.create_empty(1344,252,false,Image.FORMAT_RGB8)
@@ -57,7 +66,7 @@ func run() -> void:
 	var before: Transform3D = intro.original
 	intro.finish()
 	await process_frame
-	if actor.transform != before or scene.player_units != squad or not scene.can_process():
+	if not key.visible or actor.transform != before or scene.player_units != squad or not scene.can_process():
 		quit(1)
 		return
 	for light in lighting:

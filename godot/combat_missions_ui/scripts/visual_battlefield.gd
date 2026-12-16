@@ -407,6 +407,15 @@ func load_environment_model(path: String) -> bool:
 	actor_fill.light_energy = 0.45
 	actor_fill.light_cull_mask = ACTOR_LIGHT_LAYER
 	_environment_view.add_child(actor_fill)
+	# Rake across the camera-facing folds. The map sun and the existing
+	# fill both graze the sides of a figure facing the board camera.
+	var key := DirectionalLight3D.new()
+	key.name = "TacticalKey"
+	key.rotation_degrees = Vector3(-24, 72, 0)
+	key.light_color = Color("#d0e6ff")
+	key.light_energy = 1.65
+	key.light_cull_mask = ACTOR_LIGHT_LAYER
+	_environment_view.add_child(key)
 	return true
 
 

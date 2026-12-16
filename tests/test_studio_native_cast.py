@@ -120,18 +120,24 @@ def test_post_arrival_evidence(old, new):
     assert result[6] == ("FAIL" if old else "PASS")
 
 
-@pytest.mark.parametrize("filename", [
-    "cybercity_inner_08_police_records.png", "wasteland_city_01_ruined_downtown.png",
+@pytest.mark.parametrize("filename,render", [
+    ("cybercity_inner_08_police_records.png", False),
+    ("wasteland_city_01_ruined_downtown.png", False),
+    pytest.param("cybercity_inner_08_police_records.png", True,
+                 marks=pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1",
+                                          reason="requires GPU display")),
 ])
-def test_native_studio_cast(tmp_path, filename):
+def test_native_studio_cast(tmp_path, filename, render):
     engine = find_godot_executable()
     if not engine:
         pytest.skip("Godot is required")
     handoff = studio_handoff(tmp_path / "mission.json", filename)
+    capture = tmp_path / "squad.png"
+    display = ["--audio-driver", "Dummy", "--resolution", "1920x1080"] if render else ["--headless"]
     result = subprocess.run(
-        [engine, "--headless", "--quit-after", "200", "--path",
+        [engine, *display, "--quit-after", "200", "--path",
          str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--script",
-         "res://tests/studio_native_cast.gd", "--", str(handoff)],
+         "res://tests/studio_native_cast.gd", "--", str(handoff), *([str(capture)] if render else [])],
         capture_output=True, text=True, timeout=90,
     )
     log = result.stdout + result.stderr
@@ -141,6 +147,17 @@ def test_native_studio_cast(tmp_path, filename):
     assert log.count("COVER_RETURN p") == 5, log
     assert log.count("PLANTED p") == 5, log
     assert log.count("ROUTE_STOP p") == 30, log
+    if render:
+        from PIL import Image, ImageStat
+        # Fixed squad framing at Police Records. Retain the folds on Rook's
+        # lit sleeve without lifting the adjacent strip of baked wall.
+        with Image.open(capture) as shot:
+            assert shot.size == (1920, 1080)
+            luminance = shot.convert("L")
+            sleeve = ImageStat.Stat(luminance.crop((1214, 259, 1234, 301)))
+            wall = ImageStat.Stat(luminance.crop((1140, 199, 1160, 210)))
+            assert 46 < sleeve.mean[0] < 80 and sleeve.stddev[0] > 12
+            assert 97 < wall.mean[0] < 122
     for i, name in enumerate(("rook", "longshot", "oracle", "null", "wraith-7")):
         assert f"CAST p{i} {name} " in log, log
         assert f"IMPACT p{i} true CoverStudy " in log, log

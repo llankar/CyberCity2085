@@ -654,3 +654,7 @@ Each route step exposes its neighbours and endpoint for studio actors. Ease the 
 ### Foot contact through corners v66
 
 On Police Records the previous left support moved up to 0.2714 tile. Resolve that foot relative to the corner bisector, the opposite foot relative to each straight track, and compensate for the offset of the rig pivot. Sample phase from each single-cell leg so that a frame crossing a junction cannot shorten the stride. Tests follow ankle projections and forward reference points 0.18 units away across three support intervals. Peak drift below 0.000034 tile on both GPU missions. The fixed camera sheet shows Rook above Wraith-7 at five samples with map and other units excluded. The support remains aligned. Rook fabric still reads dark. The simulated 30 and 60 Hz steps do not measure display throughput. SDL emitted a controller warning.
+
+### Tactical garment lighting v67
+
+One cool directional light restricted to the actor layer brings out the shoulder volume. Hide it during the introduction and restore on return. On Police Records at the review zoom the sleeve patch went from 37.89 to 57.64 mean luma with standard deviation up from 14.06 to 17.49. The wall sample held at 110.90. Top row of squad67.png is the baseline. Rear and cover review on Ruined Downtown. The Data Vault close-up disclosed a separate overlap confirmed in the material ID pass. SDL reported a controller warning.

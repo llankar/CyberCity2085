@@ -99,6 +99,8 @@ func begin(scene: Node) -> bool:
 		if entry.model != actor:
 			conceal(entry.model)
 	conceal(stage.get_camera_3d().get_node("NativeFogOverlay"))
+	# The travelling camera carries its own close-up lighting.
+	conceal(stage.get_node("TacticalKey"))
 	conceal(field._native_move_markers)
 	view.world_3d = stage.find_world_3d()
 	view.size = Vector2i(1920,1080)

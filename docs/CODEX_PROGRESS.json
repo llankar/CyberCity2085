@@ -159,7 +159,9 @@
         "tools/verify_studio_arrivals.py",
         "docs/cinematic_arrival_checks.csv",
         "godot/combat_missions_ui/tests/studio_arrival_playback.gd",
-        "godot/combat_missions_ui/scripts/unit_visual.gd"
+        "godot/combat_missions_ui/scripts/unit_visual.gd",
+        "godot/combat_missions_ui/scripts/studio_arrival.gd",
+        "godot/combat_missions_ui/tests/studio_arrival_review.gd"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -175,7 +177,8 @@
         "GPU studio_cast, longshot_studio, studio_native_cast excluding test_arrival_returns_to_same_mission: 133 passed, 19 deselected. Police Records and solo Longshot Neon Market Alley returns: 3 passed, 37 deselected. 16 other return cases not rerun.",
         "Studio suites with GPU: 136 passed, 16 deselected. Strengthened mission contact assertions rerun: 4 passed, 36 deselected (overlap). Godot direct verification in Police Records and Ruined Downtown passed headless and GPU, largest planted drift 0.000016981 game units. Headless dummy renderer reported one null material message, not reproduced on GPU. Controller setup warnings during display runs.",
         "GPU studio suites with selected mission returns: 137 passed, 16 deselected. Police Records and Ruined Downtown GPU native cast checks passed. Native Null motion initially lacked required stress and Psi Focus. Passed with an isolated handoff containing stress 4 and Psi Focus. No live save changed.",
-        "137 passed, 16 deselected with studio GPU selection. Police Records and Ruined Downtown each passed 30 route checks across five actors, both turn directions, 30 and 60 Hz simulation and 32 subdivisions per cell."
+        "137 passed, 16 deselected with studio GPU selection. Police Records and Ruined Downtown each passed 30 route checks across five actors, both turn directions, 30 and 60 Hz simulation and 32 subdivisions per cell.",
+        "GPU studio selection 138 passed and complementary 16 mission returns passed. No failures or skips. Reviewed Police Records, Ruined Downtown and Data Vault."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -191,7 +194,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ idle61-check.txt, idle61-comparison.png, idle61-side-Idle.png, impact-five-idle61.mp4 (1920x1080 24 fps 84 frames) and impact-five-idle61.jpg.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ departure-62.txt, departure-gpu-62.txt, departure-side62.mp4, departure-rear62.mp4 and first-step-62.mp4 (1920x1080 slow comparison, 49 frames).",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ route-stop65.txt, route-stop65.mp4 (1920x1080 slow comparison, 49 samples), departure-stand65.jpg, departure-rise65.jpg, route-null65/move.png, route-null65/focus.json.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ turn-before66.txt, turn-after66.txt, turn-ruins66.txt, turn-camera66.txt, turn66.gd and turn66.png."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ turn-before66.txt, turn-after66.txt, turn-ruins66.txt, turn-camera66.txt, turn66.gd and turn66.png.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ squad67.png, map67-before.png, map67-after.png, map67-ruins-cover.png, prop-rook67-strip.png, rook67-close.png, id67.png."
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -203,7 +207,8 @@
         "Review rear silhouette and idle-to-walk timing in missions. Validate other party formations, full campaign and packaged game. Artistic signoff remains open.",
         "Inspect walk to idle settling and turns on short routes, Wraith rear armour and campaign lighting. Full party formations, all updated maps and packaged testing remain open.",
         "Check inside-turn foot slip at runtime frame rates and interrupted routes. Turning test covers heading continuity and final support, not all intermediate contacts. New poses still need campaign and packaged review.",
-        "Interrupted routes and live frame pacing remain open. Rook fabric is dark in the isolated tactical light. Recheck garment relief in actual map lighting."
+        "Interrupted routes and live frame pacing remain open. Rook fabric is dark in the isolated tactical light. Recheck garment relief in actual map lighting.",
+        "Correct sleeve cap penetrating Rook epaulette. Inspect small colour speckles on copper hair at board scale, interrupted movement and packaged play."
       ]
     },
     {
