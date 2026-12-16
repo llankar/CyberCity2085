@@ -149,6 +149,9 @@ func run() -> void:
 	var lifted := false
 	var record := args.find("--record")
 	var record_reveal := record >= 0 and "--record-reveal" in args
+	var geometry: PackedVector3Array = shell.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var area := Rect2()
+	var shell_frames := 0
 	var last_draw := -1
 	var skip_frame := 72 if "--skip-glance" in args else 10
 	var skip := "--skip" in args or "--skip-glance" in args
@@ -233,6 +236,18 @@ func run() -> void:
 						push_error("Missing eye movement before the turn")
 						quit(1)
 						return
+		if "--check-shell" in args:
+			if geometry.is_empty():
+				quit(1)
+				return
+			for vertex in geometry:
+				var pixel: Vector2 = intro.camera.unproject_position(shell.to_global(vertex))
+				if not Rect2(24,24,1872,1032).has_point(pixel):
+					push_error("Cropped accessory at %d, pixel %s" % [frame,pixel])
+					quit(1)
+					return
+				area = area.expand(pixel) if area.position != Vector2.ZERO else Rect2(pixel,Vector2.ZERO)
+			shell_frames += 1
 		if "--check-border" in args:
 			var lens: Camera3D = intro.camera
 			for corner in [Vector2.ZERO,Vector2(1920,0),Vector2(0,1080),Vector2(1920,1080)]:
@@ -307,6 +322,8 @@ func run() -> void:
 			push_error("Focus leaked into combat")
 			quit(1)
 			return
+	if "--check-shell" in args:
+		print("SHELL_AREA ",shell_frames," ",area," ",area.end)
 	if is_instance_valid(prop):
 		push_error("Cinematic prop leaked into combat")
 		quit(1)

@@ -1548,3 +1548,28 @@ skip and return. Full suite and packaged campaign not run. SDL gamepad
 warning persists. Earlier 122/122 native loads predate the change.
 Artistic approval remains 0/122 intros, 0/5 characters and 0/9 tasks.
 Animation coverage unknown.
+
+### Arrival framing v235
+
+The earlier portrait push cropped the rigid prop by 165 px on Wraith-7
+at Burned Market Block 07, 285 px on Oracle at Flooded Civic Square 04
+and 206 px on Null at Billboard Avenue. Extend the lower edge gradually
+between 1.35 and 3.8 seconds and preserve the top ray. This avoids
+per-frame corrections that would track the hand oscillation.
+
+At 1920x1080, the lowest projected vertex across 101 frames per agent was
+at y=1030.8, 1035.6 and 1027.3 respectively. All vertices remain inside
+a 24 px margin. Checked 404 board rays per take and the first footfall.
+Reviewed portraits235.png at 3.7 s, robot235final.mp4 and its contact
+sheet under E:/CyberCity2085-3d-runtime/previews/longshot-closeup.
+The clip has 111 frames at 1080p24 including the return to play.
+Oracle's eye and cheek sample moved up after reframing. The previous
+crop included his collar and failed the skin colour test. Kept its
+thresholds and moved the sample using oface235.png.
+
+Run tests/test_studio_native_cast.py with CYBERCITY_TEST_STUDIO_GPU=1
+-k "west_market_robot or burned_market_block and returns_to_same or flooded_civic_square or billboard_avenue".
+8 passed after one targeted rerun, 0 skipped, 144 deselected. Full suite and packaged campaign not run. SDL gamepad warning
+persists. Earlier 122/122 native loads predate the change. Artistic
+approval remains 0/122 intros, 0/5 characters and 0/9 tasks. Animation
+coverage unknown. Next review Longshot's vowel transitions.

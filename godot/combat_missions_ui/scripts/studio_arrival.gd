@@ -41,6 +41,7 @@ var finished := false
 var guest_prop: Node3D
 var previous_clip: StringName
 var previous_time := 0.0
+var lower_arc := 0.
 var opening_scale := 1.
 var freeway := false
 var overpass := false
@@ -190,6 +191,15 @@ func begin(scene: Node) -> bool:
 	downtown = scene.handoff.get("map",{}).get("key","") in [
 		"wasteland-waste-wasteland-city-01-ruined-downtown",
 		"wasteland-waste-wasteland-city-06-ruined-downtown"]
+	# Extra vertical field below the portrait in degrees. Keep the
+	# upper ray on the same line so the head retains its breathing room.
+	var identity: String = actor.get_meta("studio_identity")
+	if west_market and identity == "wraith-7":
+		lower_arc = 4.4
+	elif flooded and identity == "oracle":
+		lower_arc = 6.4
+	elif scene.handoff.get("map",{}).get("key","") == "city-exterior-city-exterior-billboard-avenue" and identity == "null":
+		lower_arc = 6.2
 	fit_opening()
 	var holo_square: bool = scene.handoff.get("map",{}).get("key","") == "city-district-city-district-holo-square"
 	var deck: bool = scene.handoff.get("map",{}).get("key","") == "city-interior-city-interior-command-deck"
@@ -794,6 +804,10 @@ func frame_shot(time: float) -> void:
 		camera.position = focus+axis*radius+Vector3.UP*lerpf(rise,.83,approach)
 		camera.fov = lerpf(36. if wide and not inner_lane else 34.,21.,approach)
 	camera.look_at(focus)
+	if lower_arc > 0.:
+		var extra := lower_arc*smoothstep(1.35,3.8,time)
+		camera.fov += extra
+		camera.rotate_object_local(Vector3.RIGHT,-deg_to_rad(extra*.5))
 
 func pose(time: float) -> void:
 	frame_shot(time)

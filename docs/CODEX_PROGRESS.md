@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Cinquante-neuf groupes publies et verifies jusqu'a 33cf9e892. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-INTRO IN_PROGRESS. v235. Wraith-7, Oracle et Null. Accessoire entier dans le cadre sur 303 images, 8 tests passes. Voir cinematic_cast.md. Revoir la diction de Longshot.
+
 - CINE-INTRO IN_PROGRESS. v234. Accessoire 3D rigide partage par les cinq introductions. 14 tests passes. Voir cinematic_cast.md. Revoir les plans serres et la place 10.
 
 - CINE-INTRO IN_PROGRESS. v233. Place inondee 04 et 09, Rook et Oracle. Reflets animes. 404 rayons par plan, 6 tests passes. Voir cinematic_cast.md. Revoir Rook au marche 10.

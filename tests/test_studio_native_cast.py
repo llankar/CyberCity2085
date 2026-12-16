@@ -356,7 +356,8 @@ def test_flooded_civic_square_oracle_and_water_return(tmp_path):
             r, g, b = patch.mean
             assert 25 < r < 67 and b > g > r + 12
             assert 5 < patch.stddev[2] < 23
-    r, g, b = ImageStat.Stat(frame.crop((873, 422, 1047, 550))).mean
+    # Sample the eyes and cheek above the raised collar in the wider shot.
+    r, g, b = ImageStat.Stat(frame.crop((900, 335, 1040, 445))).mean
     assert r > 110 and r > g + 30 and g > b + 15
     assert (tmp_path / "shot-tactical.png").is_file()
 
@@ -1064,17 +1065,17 @@ def test_native_studio_cast(tmp_path, filename, render):
     ("city_interior_command_deck.png", "--check-footfall", None),
     ("city_industrial_data_vault.png", "--check-footfall", None),
     ("city_exterior_neon_market_alley.png", "--check-footfall", None),
-    ("city_exterior_billboard_avenue.png", "--check-footfall", None),
+    ("city_exterior_billboard_avenue.png", "--check-border --check-footfall --check-shell", None),
     ("city_interior_medical_clinic.png", "--check-footfall", None),
     ("city_district_holo_square.png", "--check-border", None),
     ("city_district_tech_market.png", "--check-border", None),
     ("wasteland_inner_11_emergency_medbay.png", "--check-border --check-footfall", None),
     ("wasteland_city_03_collapsed_overpass.png", "--check-border --check-footfall", None),
-    ("wasteland_city_04_flooded_civic_square.png", "--check-border --check-footfall", None),
+    ("wasteland_city_04_flooded_civic_square.png", "--check-border --check-footfall --check-shell", None),
     ("wasteland_city_05_scavenger_plaza.png", "--check-border --check-footfall", None),
     ("wasteland_city_01_ruined_downtown.png", "--check-border --check-footfall", None),
     ("wasteland_city_06_ruined_downtown.png", "--check-border --check-footfall", None),
-    ("wasteland_city_07_burned_market_block.png", "--check-border --check-footfall", None),
+    ("wasteland_city_07_burned_market_block.png", "--check-border --check-footfall --check-shell", None),
     ("wasteland_city_08_collapsed_overpass.png", "--check-border --check-footfall", None),
     ("wasteland_city_09_flooded_civic_square.png", "--check-border --check-footfall", None),
     ("city_district_riot_square.png", "--check-facade", None),
@@ -1117,6 +1118,8 @@ def test_arrival_returns_to_same_mission(tmp_path, filename, option, solo):
     expected = "ARRIVAL_BYPASS" if option == "--expect-bypass" else "PLAYBACK_RETURN"
     assert result.returncode == 0 and expected in log, log
     assert log.count("BOARD_REVEALED") == int(option not in ("--expect-bypass", "--skip", "--skip-glance")), log
+    if "--check-shell" in option:
+        assert "SHELL_AREA 101 " in log and "ARRIVAL_FLOOR_RAYS 404" in log, log
     assert log.count("ARRIVAL_SHELL ") == int(option != "--expect-bypass"), log
     if solo:
         assert f"ARRIVAL_LEAD {solo.lower()}" in log and "inconsistent" not in log, log
@@ -1126,7 +1129,6 @@ def test_arrival_returns_to_same_mission(tmp_path, filename, option, solo):
         lead = {"city_interior_command_deck.png": "wraith-7",
                 "city_industrial_data_vault.png": "rook",
                 "city_exterior_neon_market_alley.png": "longshot",
-                "city_exterior_billboard_avenue.png": "null",
                 "city_interior_medical_clinic.png": "oracle"}[filename]
         assert f"ARRIVAL_LEAD {lead}" in log and log.count("FULL_FIGURE ") >= 9, log
     elif option == "--check-divider":
@@ -1136,6 +1138,7 @@ def test_arrival_returns_to_same_mission(tmp_path, filename, option, solo):
         lead = {"city_district_apartment_block.png": "wraith-7",
                 "wasteland_city_03_collapsed_overpass.png": "rook",
                 "wasteland_city_01_ruined_downtown.png": "rook",
+                "city_exterior_billboard_avenue.png": "null",
                 "wasteland_city_07_burned_market_block.png": "wraith-7",
                 "wasteland_city_08_collapsed_overpass.png": "longshot",
                 "wasteland_city_09_flooded_civic_square.png": "rook",

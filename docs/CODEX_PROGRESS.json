@@ -944,7 +944,8 @@
         "v231. 6 passed, 0 failed or skipped, 142 deselected. Wraith-7 full figure frames 9-18, 404 floor rays, board reveal.",
         "v232. 6 passed, 0 failed or skipped, 144 deselected. Longshot full figure frames 9-18, 404 floor rays, board reveal.",
         "v233. 6 passed, 0 failed or skipped, 146 deselected. Rook and Oracle full figure frames 9-18, 404 floor rays, board reveal.",
-        "v234. 14 passed. Rigid arrival prop, skip, bypass, rig and mission return. See cinematic_cast.md."
+        "v234. 14 passed. Rigid arrival prop, skip, bypass, rig and mission return. See cinematic_cast.md.",
+        "v235. 8 passed after one targeted rerun, 0 skipped, 144 deselected. 303 frames, 1212 floor rays. See cinematic_cast.md."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -1047,7 +1048,10 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/robot234b.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle234.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot234.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null234.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null234.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/portraits235.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/robot235final.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/robot235final.png"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -1127,7 +1131,8 @@
         "v231. Inspect reactor highlights and Longshot in Collapsed Overpass 08.",
         "v232. Inspect paving and Rook in Flooded Civic Square 09.",
         "v233. Inspect Rook at Scavenger Plaza 10 and collar highlights.",
-        "v234. Review tight end frames and Scavenger Plaza 10 stalls."
+        "v234. Review tight end frames and Scavenger Plaza 10 stalls.",
+        "v235. Review Longshot vowel transitions and Scavenger Plaza 10 stalls."
       ]
     },
     {
