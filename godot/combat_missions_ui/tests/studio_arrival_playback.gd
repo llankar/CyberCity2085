@@ -88,6 +88,7 @@ func run() -> void:
 		quit(1)
 		return
 	var frame := 0
+	var floor_rays := 0
 	var record := args.find("--record")
 	var skip_frame := 72 if "--skip-glance" in args else 10
 	var skip := "--skip" in args or "--skip-glance" in args
@@ -133,6 +134,7 @@ func run() -> void:
 					push_error("Off-set corner "+str(hit)+" at "+str(frame))
 					quit(1)
 					return
+				floor_rays += 1
 		if intro.elapsed >= 3.35:
 			var left: Vector3
 			var right: Vector3
@@ -220,6 +222,8 @@ func run() -> void:
 		push_error("Unexpected playback "+str(frame))
 		quit(1)
 		return
+	if "--check-border" in args:
+		print("ARRIVAL_FLOOR_RAYS ",floor_rays)
 	print("PLAYBACK_RETURN ",frame," ",max_distance)
 	if "--verify-tactical" in args:
 		if not await preload("res://tests/studio_native_cast.gd").verify(scene):

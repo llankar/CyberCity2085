@@ -39,19 +39,22 @@ def test_tactical_scene_starts_without_godot_editor_cache(tmp_path):
     check_bundled_tactical_startup(executable, project)
 
 
-def test_staged_studio_handoff(monkeypatch):
+@pytest.mark.parametrize("interactive", [False, True], ids=["headless", "production-gpu"])
+def test_staged_studio_handoff(monkeypatch, tmp_path, interactive):
     """Exercise a portable scene, installed map and cast without the editor cache."""
     import os
     from shutil import copy2
     from tempfile import TemporaryDirectory
 
     from game.battle_maps import build_battle_map_catalog
-    from game.combat.godot_bridge import resolve_3d_map
+    from game.combat.godot_bridge import build_godot_combat_command, resolve_3d_map
     from tools.packaging_helpers import godot_executable_data, godot_runtime_data
     from tools.verify_studio_arrivals import assess, prepare
 
     if not os.environ.get("CYBERCITY_PACKAGE_GODOT"):
         pytest.skip("Set CYBERCITY_PACKAGE_GODOT to test the standalone Windows runtime")
+    if interactive and os.environ.get("CYBERCITY_TEST_STUDIO_GPU") != "1":
+        pytest.skip("requires GPU display")
     monkeypatch.syspath_prepend(str(ROOT / "experiments" / "2d_to_3d"))
     import portable_catalogue as catalogue
 
@@ -74,10 +77,6 @@ def test_staged_studio_handoff(monkeypatch):
             copy2(path, target)
         project = stage / "godot" / source.name
         assert not (project / ".godot").exists() and not (project / "tests").exists()
-        # Add only the two probes to the otherwise production-only project.
-        (project / "tests").mkdir()
-        for probe in ("studio_arrival_playback.gd", "studio_native_cast.gd"):
-            copy2(source / "tests" / probe, project / "tests")
         for asset in (Path(entry.path), Path(entry.path).with_suffix(".walls.json")):
             (stage / asset.parent).mkdir(parents=True, exist_ok=True)
             copy2(ROOT / asset, stage / asset)
@@ -97,11 +96,40 @@ def test_staged_studio_handoff(monkeypatch):
             copy2(ROOT / portrait, stage / portrait)
         handoff.write_text(json.dumps(data), encoding="utf-8")
         log_file = stage / "godot.log"
+        if interactive:
+            from PIL import Image, ImageChops
+
+            # Run the shipped main scene through the campaign command line.
+            # Only the clock, recorder, log and exit are controlled by the test.
+            command = build_godot_combat_command(handoff, executable=str(engine), project_dir=project)
+            command[1:1] = ["--fixed-fps", "24", "--quit-after", "116",
+                            "--write-movie", str(stage / "film.png"), "--log-file", str(log_file)]
+            result = subprocess.run(command, cwd=stage, capture_output=True, timeout=240)
+            log = log_file.read_text(encoding="utf-8", errors="replace")
+            copy2(log_file, tmp_path / "production.log")
+            assert result.returncode == 0 and "SCRIPT ERROR" not in log and "SHADER ERROR" not in log, log
+            assert f"Combat renderer: native 3D | map: {entry.key} | GLB: {model}" in log.splitlines(), log
+            assert log.count("ARRIVAL_FINISHED ") == 1 and "TACTICAL COMBAT UI READY" in log, log
+            frames = sorted(stage.glob("film*.png"))
+            assert len(frames) == 116
+            samples = []
+            for number in (16, 82, 112):
+                copy2(frames[number], tmp_path / f"production-{number}.png")
+                with Image.open(frames[number]) as frame:
+                    assert frame.size == (1280, 720)
+                    samples.append(frame.convert("RGB"))
+            for first, last in zip(samples, samples[1:]):
+                delta = ImageChops.difference(first, last).convert("L")
+                assert sum(delta.histogram()[20:]) > 120000
+            return
+        (project / "tests").mkdir()
+        for probe in ("studio_arrival_playback.gd", "studio_native_cast.gd"):
+            copy2(source / "tests" / probe, project / "tests")
         result = subprocess.run(
             [engine, "--headless", "--audio-driver", "Dummy", "--fixed-fps", "24",
              "--path", str(project), "--quit-after", "200", "--log-file", str(log_file),
              "--script", "res://tests/studio_arrival_playback.gd", "--", str(handoff),
-             "--review-arrival", "--check-cast", "--verify-tactical"],
+             "--review-arrival", "--check-cast", "--check-border", "--verify-tactical"],
             cwd=stage, capture_output=True, timeout=150,
         )
         log = log_file.read_text(encoding="utf-8", errors="replace")

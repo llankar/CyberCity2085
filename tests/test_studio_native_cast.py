@@ -146,6 +146,7 @@ def test_freeway_silver_hair_exposure(tmp_path):
     ("CAST_PRESENT 5", 0, "PASS", "FAIL"),
     ("ARRIVAL_LEAD rook", 0, "PASS", "FAIL"),
     ("PLAYBACK_RETURN 101", 0, "PASS", "FAIL"),
+    ("ARRIVAL_FLOOR_RAYS 404", 0, "PASS", "FAIL"),
     ("map: records", 0, "FAIL", "FAIL"),
     ("records.glb", 0, "FAIL", "FAIL"),
     ("", 1, "PASS", "FAIL"),
@@ -153,7 +154,7 @@ def test_freeway_silver_hair_exposure(tmp_path):
 ])
 def test_arrival_evidence(change, code, native, played):
     log = ("Combat renderer: native 3D | map: records | GLB: E:/maps/records.glb\n"
-           "ARRIVAL_LEAD rook\nCAST_PRESENT 5\nPLAYBACK_RETURN 101 2.25\n")
+           "ARRIVAL_LEAD rook\nCAST_PRESENT 5\nARRIVAL_FLOOR_RAYS 404\nPLAYBACK_RETURN 101 2.25\n")
     if change:
         log = log + change if change == "SCRIPT ERROR" else log.replace(change, change + "0")
     result = assess("records", "records.glb", log, code)
@@ -174,11 +175,12 @@ def test_arrival_evidence(change, code, native, played):
     ("CAST p1 longshot", "CAST p1 oracle"),
     ("NATIVE_CAST_PASS", ""),
     ("MAP true 5", ""),
+    ("ARRIVAL_FLOOR_RAYS 404", ""),
     ("NATIVE_CAST_PASS", "NATIVE_CAST_PASS\nSCRIPT ERROR"),
 ])
 def test_post_arrival_evidence(old, new):
     log = ("Combat renderer: native 3D | map: records | GLB: E:/maps/records.glb\n"
-           "ARRIVAL_LEAD rook\nCAST_PRESENT 5\nPLAYBACK_RETURN 101 2.25\nMAP true 5\n")
+           "ARRIVAL_LEAD rook\nCAST_PRESENT 5\nARRIVAL_FLOOR_RAYS 404\nPLAYBACK_RETURN 101 2.25\nMAP true 5\n")
     for i, name in enumerate(("rook", "longshot", "oracle", "null", "wraith-7")):
         log += f"CAST p{i} {name} pick=true tex=3\nMOVE_RETURN p{i}\n"
         log += f"COVER_RETURN p{i}\n"

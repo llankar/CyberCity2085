@@ -39,6 +39,7 @@ def assess(key, model, log, code):
              if line.startswith("ARRIVAL_LEAD ")]
     lead = leads[0] if len(leads) == 1 else ""
     returned = (clean and native and "CAST_PRESENT 5" in log.splitlines()
+                and log.splitlines().count("ARRIVAL_FLOOR_RAYS 404") == 1
                 and lead in {"rook", "longshot", "oracle", "null", "wraith-7"}
                 and any(line.startswith("PLAYBACK_RETURN 101 ") for line in log.splitlines()))
     lines = log.splitlines()
@@ -59,7 +60,7 @@ def run(engine, directory, entry):
     command = [engine, "--headless", "--audio-driver", "Dummy", "--fixed-fps", "24",
                "--quit-after", "200", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
                "--script", "res://tests/studio_arrival_playback.gd", "--",
-               str(path.resolve()), "--review-arrival", "--check-cast", "--verify-tactical"]
+               str(path.resolve()), "--review-arrival", "--check-cast", "--check-border", "--verify-tactical"]
     try:
         proc = subprocess.run(command, capture_output=True, text=True, errors="replace", timeout=150)
         log, code = proc.stdout + proc.stderr, proc.returncode

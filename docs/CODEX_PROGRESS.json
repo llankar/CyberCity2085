@@ -244,7 +244,8 @@
         "GPU studio cast and Longshot 131 passed, 0 failed or skipped. Four GLB checks for shell, trim and sleeve isolation. Godot checks fold weight across 33 cover samples per human.",
         "131 passed in studio cast and Longshot with GPU, then 10 targeted passes including 2 new invalid request cases and rig release checks. Zero skipped or failed in those runs.",
         "GPU studio cast, Longshot and selected native tests 162 passed, 22 deselected, 0 failed or skipped. Includes bilateral seat weighting and panel tests.",
-        "122/122 map handoffs passed after the v82 exports. Reviewed every log for native model, cast, cover, impact and release. 19 packaging tests passed including standalone staged Police Records with production catalogue. Native suite selected in v82."
+        "122/122 map handoffs passed after the v82 exports. Reviewed every log for native model, cast, cover, impact and release. 19 packaging tests passed including standalone staged Police Records with production catalogue. Native suite selected in v82.",
+        "v93: 21 arrival evidence tests and 2 staged tests passed, 0 failed or skipped in selection. Revalidated 122/122 handoffs on 92 GLBs against CSV, 49288 corner probes, 610 picks and movements."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -266,7 +267,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-fold77.png and {oracle,rook,null,longshot}-CoverStudy-legs77.png, compare legs75.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-release79.png and {rook,oracle,null,longshot}-CoverStudy-legs79.png. First front standing crop v75 vs v77 channel MAE below 0.00002/255. Cover vs start of release identical.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-hips82.png and {rook,oracle,longshot,null}-CoverStudy-legs82.png. Editable Blender projects and GLBs rebuilt.",
-        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-06/results.csv and 122 logs. CSV identical to docs/cinematic_arrival_checks.csv. SHA256 eefd2ae1204f9a044c71a470796626ec21ab913728167e646228f46c83e113e9."
+        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-06/results.csv and 122 logs. CSV identical to docs/cinematic_arrival_checks.csv. SHA256 eefd2ae1204f9a044c71a470796626ec21ab913728167e646228f46c83e113e9.",
+        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-07 and longshot-closeup/{portable93.png,bridge93.mp4,bridge93hd.mp4}. Save hash unchanged."
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -284,7 +286,8 @@
         "Check release from cover and impact, standing render, movement in campaign. Some undershirt visible at the sides, angular hip bend remains.",
         "Check angular upper thigh and hems in campaign. Production package and overall artistic gate still open.",
         "Upper front thigh still angular, test full map matrix and package.",
-        "Art 0/122 verified on this revision. Full installer, real campaign turns and other deployments unverified."
+        "Art 0/122 verified on this revision. Full installer, real campaign turns and other deployments unverified.",
+        "Art 0/122 signed off. Check Longshot arm colour, full campaign and release, more formations, individual props and dialogue."
       ]
     },
     {
@@ -347,7 +350,8 @@
         "122/122 map handoffs passed after the v82 exports. Reviewed every log for native model, cast, cover, impact and release. 19 packaging tests passed including standalone staged Police Records with production catalogue. Native suite selected in v82.",
         "v87. CYBERCITY_TEST_STUDIO_GPU=1 tests/test_studio_native_cast.py -k apartment_block or arrival_evidence 21 passed 28 deselected, 0 failed or skipped on final arc. All 19 default Wraith leads replayed with --check-cast --check-border --verify-tactical, 19 native returns, 95 move returns.",
         "v88. GPU test_studio_native_cast.py excluding other parametrized returns 29 passed 20 deselected. Staged Godot mission 1 passed 18 deselected. No failures or skips.",
-        "v89 GPU and headless native selection check-border or holo_square or freeway or check-facade or data_vault 9 passed 40 deselected. Updated Oracle shoulder assertion rerun 1 passed 48 deselected. No failures or skips."
+        "v89 GPU and headless native selection check-border or holo_square or freeway or check-facade or data_vault 9 passed 40 deselected. Updated Oracle shoulder assertion rerun 1 passed 48 deselected. No failures or skips.",
+        "v93: 21 arrival evidence tests and 2 staged tests passed, 0 failed or skipped in selection. Revalidated 122/122 handoffs on 92 GLBs against CSV, 49288 corner probes, 610 picks and movements."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -371,7 +375,8 @@
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-06/results.csv and 122 logs. CSV identical to docs/cinematic_arrival_checks.csv. SHA256 eefd2ae1204f9a044c71a470796626ec21ab913728167e646228f46c83e113e9.",
         "E:/CyberCity2085-3d-runtime/previews/arrival-wraith-87/*.border.log and previews/longshot-closeup/wraith-reveal87.mp4 (1920x1080 101 frames), angle87.png and wraith-reveal87.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/backdrop88.png, prop-raw88-strip.png, prop-grade88-strip.png and set-88-*.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-holo89.mp4 1920x1080 101 frames and oracle-holo89.png. portraits89.png compares set-88 and set-89 for four humans."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-holo89.mp4 1920x1080 101 frames and oracle-holo89.png. portraits89.png compares set-88 and set-89 for four humans.",
+        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-07 and longshot-closeup/{portable93.png,bridge93.mp4,bridge93hd.mp4}. Save hash unchanged."
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -392,7 +397,8 @@
         "Art 0/122 verified on this revision. Full installer, real campaign turns and other deployments unverified.",
         "Check other formations, glare and props near crop. Review remaining maps visually, recheck campaign package.",
         "Review human composition especially Holo Square, then check more formations and maps. No full packaged campaign or global art approval.",
-        "Close crop trims held objects on some final shots. Check all camera paths, alternate teams and package. Review wardrobe, hair and environment details."
+        "Close crop trims held objects on some final shots. Check all camera paths, alternate teams and package. Review wardrobe, hair and environment details.",
+        "Art 0/122 signed off. Check Longshot arm colour, full campaign and release, more formations, individual props and dialogue."
       ]
     },
     {
