@@ -1229,3 +1229,7 @@ The mantle has separate finishes from the helmet. At 5.5 seconds the 60 by 46 pa
 ### Wraith-7 guard and reactor v205
 
 Reduced flash while retaining scratched metal. Tested both colour and clay, six paired poses in 1080p and a ten-frame shoulder sample. See docs/reports/cinematic_cast_205.md for the failed duplicate check and verified fix. GPU selection wraith or partial_studio_formation or west_lab_benches on both studio test files passed 26 with no failures or skips and 294 deselected. One lab recheck, prior 122/122 matrix predates these materials. 0/9 tasks, 0/5 characters and 0/122 intros approved. Animation coverage unknown. SDL controller and packaged campaign not verified.
+
+### Longshot fine jersey v206
+
+Compared opening pose and six paired colour and clay frames, main 840-frame edit verified. See docs/longshot_closeup.md. 52 targeted passes with 269 deselected and no skips. Separate tests/test_longshot_studio.py gave 7 passes and 2 failures in the existing shoulder shape. Native lobby return passed. No new approval, 0/9 tasks, 0/5 characters and 0/122 intros, previous native matrix predates these materials. Full animation count unknown. SDL controller and packaged campaign not verified.

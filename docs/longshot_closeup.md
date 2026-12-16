@@ -186,3 +186,32 @@ the temple. Preserve the Depth vertex colour on the five joined meshes.
 It controls the exposure of the sheltered strands. Inspect the result in
 Godot using longshot-dialogue-v26.mp4 and longshot-dialogue-v26-clay.mp4.
 The silhouette still reads as individual thick locks at very close range.
+
+## Revue du débardeur en mouvement, version 206
+
+Le portrait Arcade `agent_male_49.png` présente une maille violette
+discrète sous un harnais sombre. Dans la prise 183, les côtes de la
+bordure continuaient sur tout le torse. Le matériau des pièces
+`Neck knit` et `Undersuit` de Longshot utilise désormais une maille
+plus fine avec un second grain en biais. La bordure et ses coutures
+gardent leur relief. La scène de dialogue et l'acteur tactique appellent
+tous deux `Human.dress` ou sa méthode héritée. Le maillage reste inchangé.
+
+Dans la pose à 1/24 s, le contraste moyen entre les pixels distants
+de trois colonnes au centre du torse passe de 13,46 à 2,73 sur 255.
+Il reste à 8,94 sur le col. Le test GPU
+`test_longshot_jersey_is_finer_than_neck_binding` contrôle également
+le détail résiduel à un pixel. Ces mesures décrivent la maille,
+sans valider la silhouette ni les mouvements de parole.
+
+Dans `E:/CyberCity2085-3d-runtime/previews/longshot-closeup`,
+`jersey206.png` montre les captures avant et après. Les vidéos
+`longshot206hd-color.mp4` et `longshot206hd-clay.mp4` utilisent la même
+scène à 1920 × 1080 et 24 images/s. Le contrôle natif du hall est dans
+`../arrival-jersey-206/results.csv`. Revoir le volume du harnais sur
+les côtés, la forme des cheveux et la transition des lèvres sur les voyelles.
+
+Le montage `cast206.mp4` reprend l'ordre de la revue 205 et remplace les
+deux sources de Longshot. Les 840 images décodées de `cast-dialogue206.mp4`
+correspondent aux sources selon `dialogue206-frames.csv`. Les deux montages
+précèdent la correction anatomique des épaules.

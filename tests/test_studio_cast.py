@@ -657,6 +657,37 @@ def test_oracle_harness_matches_portrait_sides_and_seal_sits_on_tab():
         assert 0 < max(z for _, _, z in outline)-max(z for _, _, z in tab) < .008
 
 
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_longshot_jersey_is_finer_than_neck_binding(tmp_path):
+    from PIL import Image, ImageChops, ImageStat
+
+    engine = find_godot_executable()
+    if not engine:
+        pytest.skip("Godot is required")
+    frame = tmp_path / "jersey.png"
+    result = subprocess.run(
+        [engine, "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--audio-driver", "Dummy",
+         "--quit-after", "80", "--resolution", "1920x1080", "--fixed-fps", "24",
+         "--script", "res://tests/studio_jersey.gd", "--", frame.as_posix()],
+        capture_output=True, text=True, timeout=90,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "SHADER ERROR" not in log and "SCRIPT ERROR" not in log, log
+    with Image.open(frame) as shot:
+        assert shot.size == (1920, 1080)
+        gray = shot.convert("L")
+
+    def contrast(top, bottom, shift):
+        area = gray.crop((906, top, 990, bottom))
+        other = gray.crop((906 + shift, top, 990 + shift, bottom))
+        return ImageStat.Stat(ImageChops.difference(area, other)).mean[0]
+
+    # Three pixels span half a coarse rib in the opening pose.
+    assert contrast(770, 784, 3) > 6
+    assert contrast(818, 1000, 3) < 5
+    assert contrast(818, 1000, 1) > 1
+
+
 def test_longshot_collar_returns_under_harness_and_closes_at_nape():
     meshes, vectors = facial_meshes("longshot")
 

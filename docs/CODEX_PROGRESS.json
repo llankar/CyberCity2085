@@ -73,7 +73,8 @@
         "godot/combat_missions_ui/tests/studio_lapel.gd",
         "godot/combat_missions_ui/cinematics/materials/longshot_ink.svg",
         "godot/combat_missions_ui/tests/studio_oracle_jaw.gd",
-        "docs/reports/cinematic_cast_205.md"
+        "docs/reports/cinematic_cast_205.md",
+        "godot/combat_missions_ui/tests/studio_jersey.gd"
       ],
       "tests": [
         "Four 1024 square packed RGBA maps verified. Native Godot shots recorded.",
@@ -169,7 +170,8 @@
         "v186. 45 passed, 260 deselected. Root highlight count 12 to 0.",
         "v187. 10 passed, 295 deselected after correcting duplicate variable in the probe. 10 upper garment pieces verified.",
         "v204. 21 Wraith and lab tests passed, 298 deselected. Both HD movies verified 168 frames.",
-        "v205. 26 passed 294 deselected. Native lab return passed on recheck. 840 dialogue frames verified."
+        "v205. 26 passed 294 deselected. Native lab return passed on recheck. 840 dialogue frames verified.",
+        "v206. 52 passes, 269 deselected. Native lobby passed. Independent Longshot checks 7 passed and 2 failed on deltoid taper."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -270,7 +272,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null186hd-color.mp4, null186hd-clay.mp4, null186arcade.png, null186b-mini.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null187hd-color.mp4, null186hd-clay.mp4, null187arcade.png, freeway187.mp4, freeway187detail043.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare204.png, wraith204hd-color.mp4, wraith204hd-clay.mp4, wraith204-trio.mp4",
-        "docs/reports/cinematic_cast_205.md, E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith205bhd-color.mp4, shoulder205b-compare.mp4, cast205.mp4, cast-dialogue205.mp4"
+        "docs/reports/cinematic_cast_205.md, E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith205bhd-color.mp4, shoulder205b-compare.mp4, cast205.mp4, cast-dialogue205.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/jersey206.png, longshot206hd-color.mp4, longshot206hd-clay.mp4, cast206.mp4, cast-dialogue206.mp4"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -365,7 +368,8 @@
         "v186. Check jacket grain, webbing and neck in the latest pose.",
         "v187. Check the grey platform in the freeway opener, silhouette of the hand and continuity of hair tips.",
         "v204. Address shoulder glare, reactor halo, lower body and revisit map lighting.",
-        "v205. Review shoulder silhouette, leg motion, Longshot garment and replay native matrix after material changes."
+        "v205. Review shoulder silhouette, leg motion, Longshot garment and replay native matrix after material changes.",
+        "v206. Correct the 4.896 mm lateral shoulder drop and verify both rest profiles."
       ]
     },
     {
@@ -1544,7 +1548,8 @@
         "godot/combat_missions_ui/scripts/studio_materials.gd",
         "godot/combat_missions_ui/tests/studio_fringe.gd",
         "godot/combat_missions_ui/tests/studio_lapel.gd",
-        "docs/reports/cinematic_cast_200.md"
+        "docs/reports/cinematic_cast_200.md",
+        "godot/combat_missions_ui/tests/studio_jersey.gd"
       ],
       "tests": [
         "python -m pytest -q tests/test_longshot_closeup.py tests/test_longshot_studio.py - 5 passed",
@@ -1576,7 +1581,8 @@
         "v151: 13 passed with GPU, 264 deselected. Both final MP4s decoded at 1920x1080, 168 frames.",
         "v152: 11 passed with GPU, 93 deselected. Extended portrait test rerun separately: 1 passed. Verified 168 colour frames at 1920x1080.",
         "v183. 12 passed, 293 deselected. GPU close-up and native checks.",
-        "v200. Decoded ten 1080p24 films of 168 frames and two 840-frame assemblies. Verified 840/840 full-frame hashes against the five colour sources."
+        "v200. Decoded ten 1080p24 films of 168 frames and two 840-frame assemblies. Verified 840/840 full-frame hashes against the five colour sources.",
+        "v206. 52 passes, 269 deselected. Native lobby passed. Independent Longshot checks 7 passed and 2 failed on deltoid taper."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-studio.mp4",
@@ -1620,7 +1626,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-v151f-hd.mp4 and longshot-v151f-hd-clay.mp4, light-comparison151.png, arcade151f.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-v152-hd.mp4, longshot-v151f-hd-clay.mp4, arcade152.png, ink-comparison152.png, walk152longshot.png, native152.png and squad152.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot183hd-color.mp4, longshot182hd-clay.mp4, arcade183.png, speech183.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast200.mp4, cast-dialogue200.mp4, dialogue200-frames.csv, cast-dialogue200.png, caption200.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast200.mp4, cast-dialogue200.mp4, dialogue200-frames.csv, cast-dialogue200.png, caption200.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/jersey206.png, longshot206hd-color.mp4, longshot206hd-clay.mp4, cast206.mp4, cast-dialogue206.mp4"
       ],
       "remaining": [
         "Break up regular crown locks, vary gaze and develop distinct vowel poses. Recheck against the Arcade reference before artistic acceptance.",
@@ -1649,7 +1656,8 @@
         "The tattoo still differs from Arcade. Hair silhouette is too vertical. Check motion and other agents separately.",
         "Arm art is an interpretation of the small source. Lobby and bridge show the other shoulder. Fine lines unresolved at board scale.",
         "v183. Check gaze, vowels and side light. Other four agents and map review still pending.",
-        "v200. See docs/reports/cinematic_cast_200.md for remaining actor-specific art checks."
+        "v200. See docs/reports/cinematic_cast_200.md for remaining actor-specific art checks.",
+        "v206. Correct the 4.896 mm lateral shoulder drop and verify both rest profiles."
       ]
     },
     {

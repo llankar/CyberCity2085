@@ -21,6 +21,7 @@ uniform bool bottle_hide;
 uniform bool bracer;
 uniform bool sleeve_hide;
 uniform bool webbing;
+uniform bool jersey;
 uniform bool ochre_tape;
 uniform bool plate;
 uniform bool leather;
@@ -196,6 +197,20 @@ void fragment() {
 			yarn.b += stitch*1.35+.55*binding;
 		}
 		NORMAL = studio_bump(VERTEX,NORMAL,yarn.b,.00016);
+	} else if (jersey) {
+		// Fine jersey on the torso. Leave the folded neck tape in a heavier rib.
+		vec4 yarn = texture(surface_data,UV*9.4);
+		vec2 bias = mat2(vec2(.8,.6),vec2(-.6,.8))*UV;
+		float fleck = texture(surface_data,bias*7.1).b-.5;
+		float contact = clamp(COLOR.r,.25,1.);
+		float weave = .31*(yarn.r-.5)+.19*fleck;
+		ALBEDO = dye.rgb*vec3(.69,.75,.74)*(.92+weave)*contact;
+		AO = contact;
+		ROUGHNESS = clamp(.72+.27*(yarn.g-.5)+.16*fleck,.58,.94);
+		SPECULAR = .15;
+		RIM = .12;
+		RIM_TINT = .65;
+		NORMAL = studio_bump(VERTEX,NORMAL,yarn.b+.38*fleck,.000065);
 	} else if (webbing) {
 		// Ribbed nylon tape. The fine yarn and the heavier transverse
 		// picks share measured panel coordinates and fade at distance.

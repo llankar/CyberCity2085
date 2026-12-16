@@ -1736,6 +1736,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-STUDIO (5 agents) v200. Revoir les ecarts de silhouette et de matiere notes dans le rapport par acteur.
 - [ ] CINE-WRAITH-7-STUDIO / CINE-MATERIALS v204. Attenuer le reflet de l'epaule pendant la levee du bras et revoir le halo du reacteur.
 - [ ] CINE-WRAITH-7-STUDIO / CINE-MATERIALS v205. Revoir la silhouette de Wraith-7 en marche et les cotes du debardeur de Longshot.
+- [ ] CINE-LONGSHOT-STUDIO / CINE-MATERIALS v206. Corriger la transition du deltoide sans aplatir le haut du bras.
 - [ ] CINE-INTRO / CINE-TACTICAL v203. Revoir la patine du plastron et les socles clairs.
 - [ ] CINE-INTRO / CINE-TACTICAL v202. Revoir dalles centrales puis paillasses du laboratoire.
 - [ ] CINE-INTRO / CINE-TACTICAL v201. Revoir le comptoir de Corporate Lobby derriere Longshot, verifier les deploiements et la livraison Windows.
