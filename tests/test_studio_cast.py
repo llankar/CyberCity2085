@@ -1136,6 +1136,9 @@ def test_wraith_mask_articulation_and_emitter_coordinates():
         ("Infraorbital", 2, "Helmet"), ("Cheek tile", 2, "Mandible"),
         ("Chin brace", 2, "Mandible"), ("Jaw grille", 3, "Mandible"),
         ("Mantle facing", 2, "Chassis"), ("Core bezel", 12, "Chassis"),
+        ("Mantle seal", 2, "Chassis"), ("Mantle shell", 2, "Chassis"),
+        ("Mantle fold", 2, "Chassis"), ("Mantle border", 2, "Chassis"),
+        ("Mantle rib", 6, "Chassis"),
         ("Collar rail", 2, "Chassis"), ("Collar runner", 2, "Chassis"),
         ("Collar ceramic", 2, "Chassis"), ("Collar recess", 6, "Chassis"),
         ("Collar pivot", 2, "Chassis"), ("Collar cap", 8, "Chassis"),
@@ -1143,14 +1146,19 @@ def test_wraith_mask_articulation_and_emitter_coordinates():
         parts = [i for i,n in enumerate(nodes) if n["name"].split(".")[0] == label]
         assert len(parts) == count
         assert all(parents[i] == parent for i in parts)
-        if label == "Crown arch":
+        if label in ("Crown arch", "Mantle shell"):
             finishes = set()
             for i in parts:
                 surface, = doc["meshes"][nodes[i]["mesh"]]["primitives"]
                 finishes.add(doc["materials"][surface["material"]]["name"])
                 box = doc["accessors"][surface["attributes"]["POSITION"]]
-                assert box["max"][1] > .13
-                assert box["min"][2] < -.07 and box["max"][2] > .06
+                if label == "Crown arch":
+                    assert box["max"][1] > .13
+                    assert box["min"][2] < -.07 and box["max"][2] > .06
+                else:
+                    # Preserve the 52 mm bezel radius and stand proud of the chest.
+                    assert box["min"][0] > .052 or box["max"][0] < -.052
+                    assert box["max"][2] > .19
             assert finishes == {"Palladium", "Violet"}
     emitters = []
     for mesh in doc["meshes"]:

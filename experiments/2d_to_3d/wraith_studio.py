@@ -300,10 +300,25 @@ for s in (-1,1):
                             (11.5,-20.1)],16.75,.28,"Palladium",.03,.74,body,.18)
     facet("Mantle clevis",[(4.2,-24.7),(8.05,-18.9),(10.14,-21.85),(7.7,-27.12),
                             (5.4,-27.7)],16.95,.28,"Ceramic",.03,1.3,body,.18)
+    # Keep a dark reveal around the reactor. The upper faces lean out
+    # towards the viewer, then the lower returns fold back into the chest.
+    facet("Mantle seal",[(5.33,-23.24),(8.44,-19.35),(12.48,-20.4),
+                         (9.17,-26.91),(5.48,-27.42)],
+          18.21,.23,"Carbon",.05,3,body,.16)
+    facet("Mantle shell",[(5.65,-23.52),(8.6,-19.89),(12.06,-20.76),
+                          (9.03,-26.45),(5.79,-26.91)],
+          14.67,.23,"Violet" if s < 0 else "Palladium",.24,2,body,.17)
+    facet("Mantle fold",[(5.79,-26.91),(9.03,-26.45),(9.76,-28.76),
+                         (6.34,-32.04),(5.86,-31.08)],
+          36.30,.341,"Aubergine",-.54,3.8,body,.16)
+    facet("Mantle border",[(6.02,-27.25),(8.92,-26.84),(9.06,-27.41),(6.1,-27.83)],
+          36.49,.341,"Titanium",-.54,.55,body,.06)
+    for x,y in [(7.01,-25.87),(9.37,-21.94)]:
+        screw(s*x,y,14.74-.23*x-.24*y,body)
     for j in range(3):
-        x,y = 5.45+.53*j,-24.8+.97*j
+        x,y = 12.72+.41*j,-24.79+.96*j
         facet("Mantle rib",[(x,y),(x+.2,y+.46),(x+1.94,y-.40),(x+1.71,y-.89)],
-              17.17,.28,"Titanium",.03,.44,body,.06)
+              16.03,.21,"Carbon",.03,.48,body,.06)
     facet("Strut",[(6,-15),(8,-11),(13,-13),(8,-22),(4,-22)],
           11.9,.22,"Carbon",.03,9,body)
     for i in range(6):
