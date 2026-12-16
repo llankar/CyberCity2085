@@ -2,7 +2,7 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
-**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Soixante et deux groupes publies et verifies jusqu'a 5baa7b8b8. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Soixante-trois groupes publies et verifies jusqu'a 2bfce7dc1. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
 - CINE-TACTICAL IN_PROGRESS. v248. 122/122 arrivees natives avec retour, 610 acteurs. Voir cinematic_cast.md. Revoir le depart sous le viaduc.
 
