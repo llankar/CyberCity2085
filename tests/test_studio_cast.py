@@ -604,6 +604,16 @@ def test_rook_wraps_have_two_dimensional_uv_and_skinned_trim():
     length = struct.unpack_from("<I", raw, 12)[0]
     doc = json.loads(raw[20:20 + length])
     nodes = {node["name"]: node for node in doc["nodes"] if "mesh" in node}
+    # Keep both sleeve crowns below the leather tab in the bind pose.
+    # The single combined seam mesh must also reach the top of the tabs.
+    def peak(label):
+        primitive, = doc["meshes"][nodes[label]["mesh"]]["primitives"]
+        return doc["accessors"][primitive["attributes"]["POSITION"]]["max"][1]
+
+    for suffix in ("", ".001"):
+        tab = peak("Jacket epaulette" + suffix)
+        assert .018 < tab - peak("Jacket sleeve cap" + suffix) < .035
+        assert abs(peak("Shoulder stitch") - tab) < .002
     for trim, count in (("Storm collar binding", 2), ("Collar seam", 2),
                         ("Boot guard", 2), ("Boot binding", 4), ("Spat braid", 4),
                         ("Stud", 1), ("Collar stitch", 1), ("Lapel stitch", 6),

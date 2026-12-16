@@ -182,8 +182,11 @@ def jacket(side, green, lapel, ink, amber):
     # Underlap keeps the sleeve root covered as the upper arm rotates.
     rows = []
     for h in np.linspace(-.71,1.56,24):
+        # Compress the crown under the saddle without pulling the armhole
+        # or its welt away from the sleeve during an arm swing.
+        tuck = .175*smooth(.06,1.18,h)
         rows.append([(side*(1.85+.806*math.cos(h)*math.sin(a)),
-                      5.09+.694*math.sin(h)-.245*math.sin(a)*math.cos(h),
+                      5.09+.694*math.sin(h)-.245*math.sin(a)*math.cos(h)-tuck,
                       .17+.97*math.cos(a)*math.cos(h)) for a in np.arange(48)*math.tau/48])
     cap = grid("Jacket sleeve cap",rows,green,shoulder,True)
     apply(cap,"SOLIDIFY",thickness=.006)
@@ -222,5 +225,11 @@ def jacket(side, green, lapel, ink, amber):
     apply(obj,"SOLIDIFY",thickness=.006,offset=0)
     for t in [.39,.63]:
         tube("Piping",[saddle(f,t,.122) for f in np.linspace(.21,.83,26)],.021,ink,shoulder)
+    # Short saddle stitches return across the free end of the leather tab.
+    for t in (.414,.606):
+        for f in np.linspace(.239,.766,16):
+            tube("Shoulder stitch",[saddle(u,t,.125) for u in (f,f+.021)],.008,thread,shoulder)
+    for t in np.linspace(.417,.587,9):
+        tube("Shoulder stitch",[saddle(.795,v,.125) for v in (t,t+.012)],.008,thread,shoulder)
     sphere("Stud",saddle(.69,.58,.124),(.075,.053,.075),steel,shoulder)
     return cut, saddle

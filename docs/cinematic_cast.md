@@ -658,3 +658,7 @@ On Police Records the previous left support moved up to 0.2714 tile. Resolve tha
 ### Tactical garment lighting v67
 
 One cool directional light restricted to the actor layer brings out the shoulder volume. Hide it during the introduction and restore on return. On Police Records at the review zoom the sleeve patch went from 37.89 to 57.64 mean luma with standard deviation up from 14.06 to 17.49. The wall sample held at 110.90. Top row of squad67.png is the baseline. Rear and cover review on Ruined Downtown. The Data Vault close-up disclosed a separate overlap confirmed in the material ID pass. SDL reported a controller warning.
+
+### Rook sleeve crown and leather tabs v68
+
+At all three Data Vault samples the sleeve cap (red) broke through the epaulette (blue). Compress the crown by up to 17.5 mm without moving the lower welt. Run individual stitches along both edges and around the end of each tab. The regenerated ID views clear the top of the tabs. Small cap sections remain visible at the lower sleeve junction. The geometry test checks rest heights, not all skinned poses. Reopened the editable file and reviewed colour, clay, Arcade comparison and both sides of the four cuts in the silent montage. Global art approval remains open.
