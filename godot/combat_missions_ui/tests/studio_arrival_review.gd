@@ -37,6 +37,19 @@ func run() -> void:
 	var surfaces := {}
 	var foundations: Array = intro.foundations.duplicate()
 	var windows: Dictionary = intro.window_positions.duplicate()
+	if "--burned" in args or "--station-edge" in args:
+		var station := "--station-edge" in args
+		if foundations.size() != 1 or intro.dressed_surfaces.size() != (2 if station else 7):
+			push_error("Concrete counts %d / %d" % [foundations.size(), intro.dressed_surfaces.size()])
+			quit(1)
+			return
+		for part: MeshInstance3D in intro.dressed_surfaces:
+			var wall := part.get_surface_override_material(0) as ShaderMaterial
+			if not wall or wall.get_shader_parameter("station") != station or not wall.get_shader_parameter("concrete") or part.get_surface_override_material(1):
+				push_error("Unexpected concrete or rooftop material " + str(part.name))
+				quit(1)
+				return
+			surfaces[part] = [0]
 	if "--check-civic" in args:
 		if windows.size() != 2 or foundations.size() != 1:
 			push_error("Missing west window pair or building shadow")

@@ -219,6 +219,8 @@ func dress_scenery(stage: SubViewport) -> void:
 	var clinic := map_key == "city-interior-city-interior-medical-clinic"
 	var research := map_key == "city-interior-cybercity-inner-03-research-lab"
 	var warehouse := map_key == "city-interior-cybercity-inner-13-warehouse-floor"
+	var burned := map_key == "wasteland-waste-wasteland-city-02-burned-market-block"
+	var transit := map_key == "wasteland-waste-wasteland-city-11-ruined-transit-plaza"
 	var blacksite := map_key == "city-interior-cybercity-inner-06-blacksite-lab"
 	var server := map_key in ["city-interior-city-interior-server-room","city-interior-cybercity-inner-05-server-room"]
 	var threshold := shelter or lobby or research or warehouse
@@ -238,6 +240,20 @@ func dress_scenery(stage: SubViewport) -> void:
 		"city-plaza-cybercity-street-11-civic-plaza"]
 	for part: MeshInstance3D in stage.find_children("*","MeshInstance3D",true,false):
 		if not part.is_visible_in_tree() or part.material_override or not part.mesh:
+			continue
+		if (burned and part.name.begins_with("nw_ruin ")) or (transit and part.name in [&"Station platform deck",&"Station platform track edge"]):
+			if part.mesh.get_surface_count() == 2 and not part.get_surface_override_material(0):
+				var stone := part.get_active_material(0) as BaseMaterial3D
+				if stone and stone.resource_name == "Exposed concrete aggregate" and stone.albedo_texture:
+					var cast_wall := ShaderMaterial.new()
+					cast_wall.shader = preload("res://shaders/studio_spalled.gdshader")
+					cast_wall.set_shader_parameter("station",transit)
+					cast_wall.set_shader_parameter("concrete",stone.albedo_texture)
+					cast_wall.set_shader_parameter("grit",preload("res://scripts/studio_materials.gd").texture_for("hide"))
+					part.set_surface_override_material(0,cast_wall)
+					dressed_surfaces[part] = 0
+					if part.name in [&"nw_ruin rubble base",&"Station platform deck"]:
+						shade_foundation(part,0,-.025)
 			continue
 		if clinic and part.name in [&"Clinic treatment bed",&"Clinic treatment bed_002"]:
 			# The catalogue feet end 25 mm above the illustrated floor.

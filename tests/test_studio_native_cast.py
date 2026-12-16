@@ -277,6 +277,24 @@ def test_table_bases_and_thresholds(tmp_path, filename, actor, flags, box):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+@pytest.mark.parametrize("filename,actor,flag", [
+    ("wasteland_city_02_burned_market_block.png", "longshot", "--burned"),
+    ("wasteland_city_11_ruined_transit_plaza.png", "oracle", "--station-edge"),
+])
+def test_concrete_returns(tmp_path, filename, actor, flag):
+    from PIL import Image, ImageStat
+
+    closing_frame(tmp_path, filename, actor, flag, "--return-frame")
+    with Image.open(tmp_path / "shot-0.54.png") as shot:
+        if flag == "--burned":
+            assert ImageStat.Stat(shot.crop((86, 322, 710, 471)).convert("L")).stddev[0] > 6
+        else:
+            edge = shot.crop((1243, 407, 1693, 733)).convert("RGB")
+            assert sum(r > 85 and g > 35 and r > g+35 and g > b+15
+                       for r, g, b in edge.getdata()) > 200
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_substation_arrival_grating_and_cabinet_return(tmp_path):
     from PIL import Image, ImageStat
 

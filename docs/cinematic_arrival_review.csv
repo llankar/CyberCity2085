@@ -77,7 +77,7 @@ city-exterior-cybercity-street-15-billboard-avenue,rook,06f8612d74b7b38f8aafe75e
 city-transit-cybercity-street-15-bridge-access,longshot,3c8e92a537e9f149bf42a8b9966dd440f46ca2aa62977234ba2ee8bf7f2c6fba,MOTION_PENDING,Silhouette visible devant la fenêtre.
 city-exterior-cybercity-street-16-billboard-avenue,longshot,d2f3022ebe093584022a0d49513ee2c2105feab5057a4d162d630a15e16186ff,MOTION_PENDING,Harnais lisible sur les reflets roses.
 wasteland-waste-wasteland-city-01-ruined-downtown,rook,8237b14678444b82158118c0f1b4a340c0184aa15861c129db96e980a8c3a487,MOTION_PENDING,Chevelure nette sur les débris.
-wasteland-waste-wasteland-city-02-burned-market-block,longshot,fa8b995b82093c245f9011b2585dbc977c9d8d63504d91da8e60f2520ce27d0c,REWORK,Long aplat beige derrière le profil.
+wasteland-waste-wasteland-city-02-burned-market-block,longshot,82b572440699830a8f7935f0c378188ef85a7b0098434b0b1c3d5ba34a9462ed,MOTION_PENDING,Beton tache et joints. Revoir la toiture et le sol flous.
 wasteland-waste-wasteland-city-03-collapsed-overpass,rook,b7f59dd79595de71cfde09a7aa8a2e70cea047757fc7421678bd5a68c275edae,REWORK,Tache floue près des chaussures au départ.
 wasteland-waste-wasteland-city-04-flooded-civic-square,oracle,1d6430fb9c321bc7812e93dd2dea61887c706658ab3d3a135f900dcaf710aaaf,MOTION_PENDING,Galons distincts de la carcasse.
 wasteland-waste-wasteland-city-05-scavenger-plaza,longshot,53054420853c0cf42ccb201457a6b766e04abf6e76953ffafd5ec5277166ecf0,MOTION_PENDING,Profil dégagé sous le comptoir.
@@ -86,7 +86,7 @@ wasteland-waste-wasteland-city-07-burned-market-block,wraith-7,be91ad0629a09cda3
 wasteland-waste-wasteland-city-08-collapsed-overpass,longshot,f157b0e2759e3b8750431bb3e6e1dcb5f0800f9cc11f494462ba9eaab6b223bf,MOTION_PENDING,Tatouage lisible devant le viaduc.
 wasteland-waste-wasteland-city-09-flooded-civic-square,rook,a97f65c17b510ed90297a58ef4324e1b8512cfb0fdcfd0d0770ab5b0707645f9,MOTION_PENDING,La tête se détache de la carcasse en fin de plan.
 wasteland-waste-wasteland-city-10-scavenger-plaza,rook,145b5658ef3893f3e81dd7de90d9d024c1bdbe9bdb19f9b26253a37d2887aa1a,MOTION_PENDING,Veste lisible sur le sol sableux.
-wasteland-waste-wasteland-city-11-ruined-transit-plaza,oracle,4bd41b897e0c8e6a08688107ec397bea6b514cf7b7bb77ac4db68540341ed0dd,REWORK,Bord de quai brun trop uniforme.
+wasteland-waste-wasteland-city-11-ruined-transit-plaza,oracle,cea4aefe19080c96ce7ea4c05c305ac089fafc8fbd54d5e915a01330cf608fae,MOTION_PENDING,Quai balise. Revoir les volumes bruns en arriere-plan.
 wasteland-waste-wasteland-city-12-cratered-waterfront,null,d9df3a30b997d887f599373364c50cb8071f13cdb214d8335bd490d8becd9879,MOTION_PENDING,Épaulières nettes devant le conteneur.
 wasteland-waste-wasteland-inner-01-abandoned-safehouse,null,c802748608a8b1ff3b8d54fed33b7e8429c36cfe59f39bf449b9957ccfda889d,MOTION_PENDING,Seuil ouest prolonge. Revoir la nettete du tapis.
 wasteland-waste-wasteland-inner-02-collapsed-tunnel,longshot,f95a1a852080e1670e3f2bd416017fd8e52daffc9da1e4a2b42c5852edf5920e,MOTION_PENDING,Tatouage clair devant le mur beige.

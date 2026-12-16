@@ -817,7 +817,8 @@
         "godot/combat_missions_ui/shaders/studio_server_duct.gdshader",
         "godot/combat_missions_ui/shaders/studio_pod_floor.gdshader",
         "godot/combat_missions_ui/shaders/studio_terminal.gdshader",
-        "godot/combat_missions_ui/shaders/studio_cargo.gdshader"
+        "godot/combat_missions_ui/shaders/studio_cargo.gdshader",
+        "godot/combat_missions_ui/shaders/studio_spalled.gdshader"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -890,7 +891,8 @@
         "v216. GPU server_duct or clinic_bed or control_center_desk or table_bases_and_thresholds in test_studio_native_cast. 6 passed, 0 failed or skipped, 125 deselected. All three native handoffs and 1212 floor rays passed.",
         "v217. GPU lab_floor_cutaways, blacksite_chambers, west_lab_benches and table_bases_and_thresholds in test_studio_native_cast. 6 passed, 0 failed or skipped, 127 deselected. Four native lab routes passed.",
         "v218. GPU cafe_terminal, control_center_desk and table_bases_and_thresholds in test_studio_native_cast. 4 passed, 0 failed or skipped, 130 deselected. Both native cafe routes passed.",
-        "v219. GPU warehouse_cases, lab_floor_cutaways and table_bases_and_thresholds in test_studio_native_cast. 5 passed, 0 failed or skipped, 130 deselected. Both native warehouse routes passed."
+        "v219. GPU warehouse_cases, lab_floor_cutaways and table_bases_and_thresholds in test_studio_native_cast. 5 passed, 0 failed or skipped, 130 deselected. Both native warehouse routes passed.",
+        "v220. GPU concrete_returns and table_bases_and_thresholds 4 passed, 133 deselected. Three native routes passed."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -963,7 +965,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle216.mp4, null216.mp4, control216.mp4, arrival-native-216all/results.csv, arrival-gpu-40/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith217.mp4, rook217d.mp4, arrival-native-217d/results.csv, arrival-gpu-42/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cafe218.mp4, cafe218-sheet.png, arrival-native-218/results.csv, arrival-gpu-43/index.html",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/warehouse219.mp4, warehouse219-sheet.png, arrival-native-219/results.csv, arrival-gpu-44/index.html"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/warehouse219.mp4, warehouse219-sheet.png, arrival-native-219/results.csv, arrival-gpu-44/index.html",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/market220.mp4, plaza220.mp4, arrival-native-220/results.csv, arrival-gpu-45/index.html"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -1033,7 +1036,8 @@
         "v216. Review grille motion, floor motif and console detail. Next remove the blurred foreground in Wraith research lab.",
         "v217. Review floor reflections and plate edge. Next address the monitor backs and desk footprint in Wraith cyber cafe.",
         "v218. Recheck dark monitor backs in motion. Next dress cargo cases behind Null.",
-        "v219. Recheck shelf outlines and wall cutaway in motion. Next Longshot burned market block."
+        "v219. Recheck shelf outlines and wall cutaway in motion. Next Longshot burned market block.",
+        "v220. Check soft roof and distant plain blocks. Rook collapsed overpass blurred floor."
       ]
     },
     {
