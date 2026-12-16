@@ -15,6 +15,7 @@ func run() -> void:
 	var closed := 0
 	var last := {}
 	var peaks := {}
+	var spoken := PackedVector2Array()
 	if shot.enamel.size() != 6:
 		push_error("Missing shaded upper teeth")
 		quit(1)
@@ -31,6 +32,7 @@ func run() -> void:
 			if value > peaks.get(label,-1.):
 				peaks[label] = value
 				peaks[label+"Frame"] = frame
+		spoken.append(Vector2(last.Speak,last.Round))
 		if frame == 105 and (last.Labial < .9 or last.Speak > .27 or last.Round > .1):
 			push_error("Lower lip missed V in ouvert")
 			quit(1)
@@ -57,6 +59,28 @@ func run() -> void:
 		previous = gaze_l
 		if shot.face.get_blend_shape_value(blink) > .98:
 			closed += 1
+	# Check the lead into "ouvert" and verify that the temporal blend
+	# does not depend on frame order or carry over across a seek.
+	if spoken[97].y < .47 or spoken[90].x < .79:
+		push_error("Missing lip preparation or stressed vowel")
+		quit(1)
+		return
+	var peak_change := 0.
+	for i in range(1,spoken.size()-1):
+		peak_change = maxf(peak_change,absf(spoken[i-1].x-2.*spoken[i].x+spoken[i+1].x))
+	print("JAW_CHANGE ",peak_change)
+	if peak_change > .11:
+		push_error("Abrupt change in jaw speed")
+		quit(1)
+		return
+	for i in range(167,-1,-1):
+		shot.speak_line(i/24.)
+		var speak: float = shot.face.get_blend_shape_value(shot.face.find_blend_shape_by_name("Speak"))
+		var rounded: float = shot.face.get_blend_shape_value(shot.face.find_blend_shape_by_name("Round"))
+		if not Vector2(speak,rounded).is_equal_approx(spoken[i]):
+			quit(1)
+			return
+	print("SPEECH_REPLAY ",spoken.size())
 	print("GAZE_CHECKED 168 ",closed)
 	print("EXPRESSION_PEAKS ",peaks)
 	var timed: bool = peaks.QuestionFrame < peaks.SpreadFrame and peaks.SpreadFrame < peaks.FocusFrame \

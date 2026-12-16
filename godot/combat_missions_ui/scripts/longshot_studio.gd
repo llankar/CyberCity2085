@@ -11,15 +11,25 @@ const LINE := [
 	Vector3(4.78,0,0)
 ]
 
-func speak_line(t: float) -> void:
-	var lips := Vector3.ZERO
+func vowel(t: float) -> Vector2:
 	for i in range(1,LINE.size()):
 		var a: Vector3 = LINE[i-1]
 		var b: Vector3 = LINE[i]
 		if t >= a.x and t <= b.x:
-			lips = a.lerp(b, smoothstep(a.x,b.x,t))
-			break
-	apply_speech(lips.y,lips.z)
+			var shape := a.lerp(b,smoothstep(a.x,b.x,t))
+			return Vector2(shape.y,shape.z)
+	return Vector2.ZERO
+
+func speak_line(t: float) -> void:
+	# Spread the jaw load over adjacent frames. Sample the curve in time
+	# so seeking, the 24 fps movie and live playback give the same pose.
+	var lips := vowel(t)
+	var jaw := .56*lips.x+.22*(vowel(t-.055).x+vowel(t+.055).x)
+	# Anticipate the rounded vowels in "son" and "ouvert". Release the
+	# rounding ahead of the V, leaving the labial contact on its beat.
+	var lead := .048*accent(t,2.59,3.24,3.64)+.054*accent(t,3.8,4.075,4.29)
+	var rounded := .25*lips.y+.75*vowel(t+lead).y
+	apply_speech(jaw,rounded)
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Labial"),accent(t,4.22,4.385,4.55))
 
 func _ready() -> void:

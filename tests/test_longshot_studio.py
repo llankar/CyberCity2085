@@ -235,4 +235,5 @@ def test_longshot_eyes_converge_during_the_whole_dialogue():
     )
     log = result.stdout + result.stderr
     assert result.returncode == 0 and "GAZE_CHECKED 168 " in log, log
+    assert "SPEECH_REPLAY 168" in log, log
     assert "SCRIPT ERROR" not in log and "SHADER ERROR" not in log, log

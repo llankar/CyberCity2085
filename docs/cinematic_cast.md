@@ -1573,3 +1573,26 @@ Run tests/test_studio_native_cast.py with CYBERCITY_TEST_STUDIO_GPU=1
 persists. Earlier 122/122 native loads predate the change. Artistic
 approval remains 0/122 intros, 0/5 characters and 0/9 tasks. Animation
 coverage unknown. Next review Longshot's vowel transitions.
+
+### Longshot vowel timing v236
+
+The lip rounding for son and ouvert now begins ahead of the jaw.
+A symmetric time filter softens changes of direction without making
+the result depend on playback order. At 24 fps the largest absolute
+second difference of the Speak morph fell from 0.15215 to 0.10632.
+The labial contact at frame 105 and peak stress are still tested.
+
+Reviewed longshot236.png, longshot236clay.png, lips236.png (nine
+before/after pairs), arcade236.png under the external preview root.
+The corresponding colour, clay and Arcade comparison MP4s each decode
+to 168 frames at 1920x1080, 24 fps. The left panel is the unmodified
+agent_male_49 portrait. The updated model keeps the embroidered sleeve.
+The reply remains silent with subtitles. The timing change is subtle.
+The high crest and bright collar still differ from the reference.
+
+Run pytest tests/test_longshot_studio.py
+tests/test_studio_cast.py::test_longshot_speech_rolls_lower_lip_and_preserves_centre_width.
+10 passed, 0 failed or skipped, including reverse seek over 168 poses.
+Full suite and packaged campaign not run. Earlier native matrix 122/122.
+Artistic approvals 0/5 characters, 0/122 intros, 0/9 tasks. Animation
+coverage unknown. Next compare the crest and collar in the same light.
