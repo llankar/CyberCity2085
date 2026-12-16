@@ -553,6 +553,16 @@ func run() -> void:
 	var column := 0
 	for time in [.54,2.1,3.7]:
 		intro.pose(time)
+		if "--check-flood" in args:
+			if intro.wet_surfaces.size() != 2:
+				push_error("Missing shore or water")
+				quit(1)
+				return
+			for surface: ShaderMaterial in intro.wet_surfaces:
+				if not is_equal_approx(surface.get_shader_parameter("water_time"),time):
+					push_error("Water timing diverged from shot")
+					quit(1)
+					return
 		if args.size()>1:
 			await process_frame
 			await RenderingServer.frame_post_draw
@@ -565,6 +575,15 @@ func run() -> void:
 			elif shot.save_png(args[1]+str(time)+".png") != OK:
 				quit(1)
 				return
+			if time == .54 and "--check-flood" in args:
+				# Advance only the water, leaving the actor and camera fixed.
+				for surface: ShaderMaterial in intro.wet_surfaces:
+					surface.set_shader_parameter("water_time",time+.5)
+				await process_frame
+				await RenderingServer.frame_post_draw
+				if root.get_texture().get_image().save_png(args[1]+"current.png") != OK:
+					quit(1)
+					return
 			if time == .54 and "--bare-duct" in args:
 				var duct := pavement.material_overlay
 				pavement.material_overlay = null

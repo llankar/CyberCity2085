@@ -45,6 +45,7 @@ var opening_scale := 1.
 var freeway := false
 var overpass := false
 var flooded := false
+var wet_surfaces: Array[ShaderMaterial] = []
 var scavenger := false
 var downtown := false
 var west_market := false
@@ -184,7 +185,9 @@ func begin(scene: Node) -> bool:
 	overpass = scene.handoff.get("map",{}).get("key","") in [
 		"wasteland-waste-wasteland-city-03-collapsed-overpass",
 		"wasteland-waste-wasteland-city-08-collapsed-overpass"]
-	flooded = scene.handoff.get("map",{}).get("key","") == "wasteland-waste-wasteland-city-04-flooded-civic-square"
+	flooded = scene.handoff.get("map",{}).get("key","") in [
+		"wasteland-waste-wasteland-city-04-flooded-civic-square",
+		"wasteland-waste-wasteland-city-09-flooded-civic-square"]
 	scavenger = scene.handoff.get("map",{}).get("key","") == "wasteland-waste-wasteland-city-05-scavenger-plaza"
 	west_market = scene.handoff.get("map",{}).get("key","") == "wasteland-waste-wasteland-city-07-burned-market-block"
 	downtown = scene.handoff.get("map",{}).get("key","") in [
@@ -478,6 +481,7 @@ func dress_scenery(stage: SubViewport) -> void:
 			pavement.shader = preload("res://shaders/studio_street.gdshader") if residential else preload("res://shaders/studio_rubble.gdshader")
 			if flooded:
 				pavement.set_shader_parameter("flooded",true)
+				wet_surfaces.append(pavement)
 			if wreck:
 				pavement.set_shader_parameter("wreck_frame",wreck.get_parent().global_transform.affine_inverse())
 				pavement.set_shader_parameter("wreck_shadow",true)
@@ -796,6 +800,10 @@ func frame_shot(time: float) -> void:
 	if facing == forward and not robotic and (((overpass or scavenger or downtown) and clearance >= 1.5) or (flooded and clearance > 5.)):
 		var approach := smoothstep(.82,3.8,time)
 		var angle := lerpf(.34,.81,approach) if flooded else lerpf(1.13,.39,approach)
+		# From the inner lane keep the wreck to the left of the silhouette.
+		var inner_lane := flooded and clearance < 7.
+		if inner_lane:
+			angle = lerpf(1.37,.99,approach)
 		var wide := flooded or ((downtown or overpass) and clearance > 3.)
 		if downtown:
 			angle = lerpf(.94,.31,approach) if wide else lerpf(1.23,.39,approach)
@@ -805,12 +813,16 @@ func frame_shot(time: float) -> void:
 		var opening_focus := .95 if downtown else .98
 		focus.y = lerpf(.89 if wide else opening_focus,1.49,approach)
 		var radius := lerpf(2.68,1.69,approach) if wide else lerpf(2.42,1.59,approach)
-		camera.position = focus+axis*radius+Vector3.UP*lerpf(1.89,.83,approach)
-		camera.fov = lerpf(36. if wide else 34.,21.,approach)
+		var rise := 2.12 if inner_lane else 1.89
+		camera.position = focus+axis*radius+Vector3.UP*lerpf(rise,.83,approach)
+		camera.fov = lerpf(36. if wide and not inner_lane else 34.,21.,approach)
 	camera.look_at(focus)
 
 func pose(time: float) -> void:
 	frame_shot(time)
+	# Both sides of the pavement seam follow the shot, including seeks.
+	for surface in wet_surfaces:
+		surface.set_shader_parameter("water_time",time)
 	var cycle := float(actor.get_meta("walk_cycle_distance",1.0))
 	# Work backwards from double support. This preserves the stride length
 	# even when a short entry route contains only a fraction of a cycle.
@@ -890,6 +902,7 @@ func finish(natural_end := false) -> void:
 	driver.set_arrival(false)
 	planting.restore()
 	industrial.restore()
+	wet_surfaces.clear()
 	if street:
 		street.material_override = null
 		street = null

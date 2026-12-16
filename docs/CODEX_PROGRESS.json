@@ -940,7 +940,8 @@
         "v229. 6 passed, 0 failed or skipped, 137 deselected. Longshot full figure frames 9-18, 404 floor rays, board reveal.",
         "v230. 9 passed, 0 failed or skipped, 137 deselected. Rook and Oracle full figure frames 9-18, 404 floor rays each, board reveal.",
         "v231. 6 passed, 0 failed or skipped, 142 deselected. Wraith-7 full figure frames 9-18, 404 floor rays, board reveal.",
-        "v232. 6 passed, 0 failed or skipped, 144 deselected. Longshot full figure frames 9-18, 404 floor rays, board reveal."
+        "v232. 6 passed, 0 failed or skipped, 144 deselected. Longshot full figure frames 9-18, 404 floor rays, board reveal.",
+        "v233. 6 passed, 0 failed or skipped, 146 deselected. Rook and Oracle full figure frames 9-18, 404 floor rays, board reveal."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -1033,7 +1034,10 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs231final.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/bridge232final.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs232.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook232.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook232.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/flood233rook.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs233.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/flood233oracle.mp4"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -1111,7 +1115,8 @@
         "v229. Review soft paving and next arrival at Ruined Downtown 06.",
         "v230. Inspect ground softness and Wraith-7 in Burned Market Block 07.",
         "v231. Inspect reactor highlights and Longshot in Collapsed Overpass 08.",
-        "v232. Inspect paving and Rook in Flooded Civic Square 09."
+        "v232. Inspect paving and Rook in Flooded Civic Square 09.",
+        "v233. Inspect Rook at Scavenger Plaza 10 and collar highlights."
       ]
     },
     {
@@ -1335,7 +1340,8 @@
         "v225-226. Initial suite 287 passed, 62 skipped. GPU selection 21 passed. Geometry selection 5 passed. No failures. Separate runs overlap.",
         "v227. 5 passed, 0 failed or skipped, 134 deselected. Rook full figure frames 9-18, 404 floor rays, board reveal.",
         "v230. 9 passed, 0 failed or skipped, 137 deselected. Rook and Oracle full figure frames 9-18, 404 floor rays each, board reveal.",
-        "v232. 6 passed, 0 failed or skipped, 144 deselected. Longshot full figure frames 9-18, 404 floor rays, board reveal."
+        "v232. 6 passed, 0 failed or skipped, 144 deselected. Longshot full figure frames 9-18, 404 floor rays, board reveal.",
+        "v233. 6 passed, 0 failed or skipped, 146 deselected. Rook and Oracle full figure frames 9-18, 404 floor rays, board reveal."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend",
@@ -1382,7 +1388,10 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs230.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/bridge232final.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs232.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook232.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook232.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/flood233rook.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs233.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/flood233oracle.mp4"
       ],
       "remaining": [
         "Review jacket seam and hair silhouette during the turn. Artistic acceptance open.",
@@ -1417,7 +1426,8 @@
         "v226. Maintain covered arms and torsos. Review cuffs, folds and collar in the remaining map arrivals with current models.",
         "v227. Review dark ramp edge and next arrival at Flooded Civic Square.",
         "v230. Inspect ground softness and Wraith-7 in Burned Market Block 07.",
-        "v232. Inspect paving and Rook in Flooded Civic Square 09."
+        "v232. Inspect paving and Rook in Flooded Civic Square 09.",
+        "v233. Inspect Rook at Scavenger Plaza 10 and collar highlights."
       ]
     },
     {
@@ -1507,7 +1517,8 @@
         "v210. 54 passed 269 deselected with GPU, including both collar masks across 168 frames. Holo Square return passed.",
         "v225-226. Initial suite 287 passed, 62 skipped. GPU selection 21 passed. Geometry selection 5 passed. No failures. Separate runs overlap.",
         "v228. 4 passed (137 deselected), then 3 passed with -k apartment_block (138 deselected). No failures or skips. Oracle full figure frames 9-18, 404 floor rays, board reveal.",
-        "v230. 9 passed, 0 failed or skipped, 137 deselected. Rook and Oracle full figure frames 9-18, 404 floor rays each, board reveal."
+        "v230. 9 passed, 0 failed or skipped, 137 deselected. Rook and Oracle full figure frames 9-18, 404 floor rays each, board reveal.",
+        "v233. 6 passed, 0 failed or skipped, 146 deselected. Rook and Oracle full figure frames 9-18, 404 floor rays, board reveal."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend",
@@ -1554,7 +1565,10 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/square228final.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/downtown230oracle.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/downtown230rook.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs230.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs230.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/flood233rook.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs233.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/flood233oracle.mp4"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -1591,7 +1605,8 @@
         "v210. Compare Oracle liner under different key angles, revisit hairline and Rook collar.",
         "v226. Maintain covered arms and torsos. Review cuffs, folds and collar in the remaining map arrivals with current models.",
         "v228. Review static water reflections and next arrival at Scavenger Plaza.",
-        "v230. Inspect ground softness and Wraith-7 in Burned Market Block 07."
+        "v230. Inspect ground softness and Wraith-7 in Burned Market Block 07.",
+        "v233. Inspect Rook at Scavenger Plaza 10 and collar highlights."
       ]
     },
     {

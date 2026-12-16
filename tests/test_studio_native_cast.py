@@ -324,6 +324,26 @@ def test_scavenger_plaza_stall_contacts_and_return(tmp_path):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_flooded_civic_square_rook_current_and_dry_paving(tmp_path):
+    from PIL import Image, ImageChops, ImageFilter, ImageStat
+
+    closing_frame(tmp_path, "wasteland_city_09_flooded_civic_square.png", "rook",
+                  "--check-flood", "--return-frame")
+    with Image.open(tmp_path / "shot-0.54.png") as shot, Image.open(tmp_path / "shot-current.png") as later:
+        # Half a second of current with a locked camera and actor.
+        delta = ImageChops.difference(shot.convert("L"), later.convert("L"))
+        pool = (1250, 220, 1550, 400)
+        assert 2 < ImageStat.Stat(delta.crop(pool)).mean[0] < 9
+        for box in [(890, 260, 1000, 510), (1550, 720, 1770, 860)]:
+            assert ImageStat.Stat(delta.crop(box)).mean[0] < .15
+        # Mixing height fields instead of normals caused thousands of bright specks.
+        water = shot.crop(pool).convert("L")
+        detail = ImageChops.difference(water, water.filter(ImageFilter.GaussianBlur(1)))
+        assert sum(detail.histogram()[12:]) < 100
+    assert (tmp_path / "shot-tactical.png").is_file()
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_flooded_civic_square_oracle_and_water_return(tmp_path):
     from PIL import Image, ImageStat
 
@@ -1056,6 +1076,7 @@ def test_native_studio_cast(tmp_path, filename, render):
     ("wasteland_city_06_ruined_downtown.png", "--check-border --check-footfall", None),
     ("wasteland_city_07_burned_market_block.png", "--check-border --check-footfall", None),
     ("wasteland_city_08_collapsed_overpass.png", "--check-border --check-footfall", None),
+    ("wasteland_city_09_flooded_civic_square.png", "--check-border --check-footfall", None),
     ("city_district_riot_square.png", "--check-facade", None),
     ("city_exterior_neon_market_alley.png", "", None),
     ("cybercity_inner_08_police_records.png", "", None),
@@ -1116,6 +1137,7 @@ def test_arrival_returns_to_same_mission(tmp_path, filename, option, solo):
                 "wasteland_city_01_ruined_downtown.png": "rook",
                 "wasteland_city_07_burned_market_block.png": "wraith-7",
                 "wasteland_city_08_collapsed_overpass.png": "longshot",
+                "wasteland_city_09_flooded_civic_square.png": "rook",
                 "wasteland_city_05_scavenger_plaza.png": "longshot",
                 "cybercity_inner_04_medical_clinic.png": "rook",
                 "cybercity_inner_10_penthouse_atrium.png": "wraith-7",

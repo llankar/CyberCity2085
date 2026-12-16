@@ -1495,3 +1495,30 @@ Run tests/test_studio_native_cast.py with CYBERCITY_TEST_STUDIO_GPU=1 and
 persists. The earlier 122/122 native matrix predates this pass. Artistic
 approval remains 0/122 intros, 0/5 characters and 0/9 tasks. Animation
 coverage unknown. The silent arrivals232.mp4 reel concatenates the four v230-232 clips including tactical returns. Verified 444 decoded frames in 18.5 s and reviewed joins232.png. The next Rook shot in flood233.png shows the 09 variant still needs the water treatment.
+
+### Animated water at Flooded Civic Square 04 and 09 v233
+
+Reused the shared bus and street finishes in 09. Rook now takes a profile
+approach to keep the car away from his face. An earlier trial missed the
+board by 97 mm. The final shot rises higher and narrows the opening lens.
+Oracle retains the wider angle. Both shaders sample the same shot time
+so seeking restores the wave phase. The moving ripples and glints are
+procedural. The silhouettes of the wreck and its shadow stay stationary.
+
+At 0.54 s, freeze the pose and camera and advance the water by 0.5 s using
+--check-flood. Mean absolute grey changes were 4.71 in water, 0.0002 on
+the actor and 0.004 on dry paving. Filtering the wet area and blending
+normals separately reduced high-pass outliers from 2573 to 2 out of
+54000 pixels. See flood233e-frames and flood233f-frames for both passes.
+
+Evidence under E:/CyberCity2085-3d-runtime/previews/longshot-closeup.
+Reviewed vs233.png and samples from flood233rook.mp4 and flood233oracle.mp4.
+The combined silent arrivals233.mp4 decodes to 222 frames. Both individual 1080p24 clips have 111 frames, full first step in frames 9-18,
+404 corner rays and board reveal after frame 101. The paving is still
+soft in the foreground. Run tests/test_studio_native_cast.py with
+CYBERCITY_TEST_STUDIO_GPU=1 and
+-k "flooded_civic_square or overpass_longshot or downtown_oracle".
+6 passed, 0 failed or skipped, 146 deselected. Full suite and packaged campaign not run. SDL gamepad warning
+persists. The earlier 122/122 native matrix predates this pass. Artistic
+approval remains 0/122 intros, 0/5 characters and 0/9 tasks. Animation
+coverage unknown. The plaza234.png preview shows Rook between unfinished counters on Scavenger Plaza 10. Review the collar and market contacts next.
