@@ -306,7 +306,11 @@ void fragment() {
 			detail.b += .71*(pores.b-.5);
 		}
 		// Keep the coarse leather grain in the reflections and finer pores in the dye.
-		float pigment = bottle_hide ? mix(.5,detail.r,.32) : detail.r;
+		float pigment = bottle_hide ? mix(.5,detail.r,.19) : detail.r;
+		if (bottle_hide) {
+			grain = mix(1.,grain,.31);
+			polish *= .44;
+		}
 		ALBEDO = mix(dye.rgb*(.39+.48*pigment),vec3(.39,.38,.42),detail.a*polish*.66);
 		ALBEDO *= grain * mix(.18,1.,occlusion);
 		AO = occlusion;
@@ -331,10 +335,14 @@ void fragment() {
 			// Cracked dye exposes the backing in the low grain. Break up
 			// the broad neon reflection without flattening the folded hide.
 			float fissure = .36*(1.-smoothstep(.19,.42,detail.b));
-			ALBEDO *= vec3(.82,1.14,.91)*(1.+.93*(pores.r-.5)-.27*fissure);
-			ALBEDO = mix(ALBEDO,vec3(.17,.115,.056),.072*worn);
+			// Keep broad panels evenly dyed. Put most of the variation
+			// in the gloss and only expose tan backing on worn crests.
+			float crest = smoothstep(.49,.72,pores.b+.19*(detail.b-.5));
+			ALBEDO *= vec3(.79,1.08,.90)*(1.+.52*(pores.r-.5)-.21*fissure);
+			ALBEDO = mix(ALBEDO,vec3(.17,.115,.056),.041*worn*crest);
 			detail.b += .86*(pores.b-.5)-.25*fissure;
-			ROUGHNESS = clamp(ROUGHNESS+.085+.79*(pores.g-.44)+.10*worn+.17*fissure,.41,.88);
+			ROUGHNESS = clamp(.56+.37*(detail.g-.5)+.57*(pores.g-.44)
+					+.087*worn+.17*fissure-.065*crest,.39,.82);
 			if (sleeve_hide) {
 				// Turned leather seam across the biceps. Work in metres on
 				// the unrolled sleeve so the thread follows both reach poses.

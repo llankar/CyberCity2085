@@ -330,7 +330,7 @@ def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
     if agent == "rook":
         expected += ["Jacket wrap", "Jacket saddle", "Jacket sleeve cap",
                      "Jacket epaulette", "Pocket welt", "Zip tooth"]
-        for label in ("Back dart", "Dart seam"):
+        for label in ("Back dart", "Dart seam", "Rear welt", "Rear stitch"):
             expected.extend([label, label + ".001"])
     if agent in ("null", "oracle"):
         expected += ["Jacket wrap", "Jacket saddle", "Jacket gusset", "Raised collar", "Collar facing",
@@ -1245,6 +1245,24 @@ def test_rook_shoulder_folds_stay_inside_the_front_panels():
             moved.append((dy*dy+dz*dz)**.5 * (-1 if dz < 0 else 1))
         assert -.009 < min(moved) < -.002 and .005 < max(moved) < .012
     assert sides == {"L", "R"}
+
+
+def test_rook_rear_welts_curve_into_the_armholes():
+    meshes, vectors = facial_meshes("rook")
+    for suffix in ("", ".001"):
+        def edge(label):
+            surface, = meshes[label + suffix]["primitives"]
+            points = list(vectors(surface["attributes"]["POSITION"], 3))
+            assert all(z < -.09 for _, _, z in points)
+            return [min(y for x, y, _ in points if abs(abs(x)-radius) < .003)
+                    for radius in (.12, .14, .16, .18, .20)]
+
+        welt = edge("Rear welt")
+        # A steep return below the collar flattens near the outer piping.
+        assert .013 < welt[0]-welt[1] < .022
+        assert .002 < welt[-2]-welt[-1] < .007
+        for stitch, rim in zip(edge("Rear stitch"), welt, strict=True):
+            assert .002 < stitch-rim < .006
 
 
 def test_rook_backswing_gathers_the_back_and_releases_the_front():

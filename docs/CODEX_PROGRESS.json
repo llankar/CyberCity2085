@@ -181,7 +181,8 @@
         "v210. 54 passed 269 deselected with GPU, including both collar masks across 168 frames. Holo Square return passed.",
         "v211. GPU enabled 208 passed, 0 failed or skipped, 124 deselected. Data Vault native pass.",
         "v212. GPU selection rook or tactical_studio_rigs in test_studio_cast and test_studio_native_cast. 53 passed, 0 failed or skipped, 271 deselected. Data Vault native pass.",
-        "v213. GPU enabled rook or tactical_studio_rigs in test_studio_cast and test_studio_native_cast. 54 passed, 0 failed or skipped, 271 deselected. Data Vault native pass."
+        "v213. GPU enabled rook or tactical_studio_rigs in test_studio_cast and test_studio_native_cast. 54 passed, 0 failed or skipped, 271 deselected. Data Vault native pass.",
+        "v214. GPU selection rook or tactical_studio_rigs in test_studio_cast and test_studio_native_cast. 55 passed, 0 failed or skipped, 271 deselected. Data Vault native pass."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -290,7 +291,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle210hd-color.mp4, oracle210hd-clay.mp4, oracle210hd-color-portrait.png, arrival-oracle-210/results.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook211bhd-color.mp4, cast211.mp4, cast-dialogue211.mp4, arrival-rook-211b/results.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook212bhd-color-portrait.png, rook212bhd-clay.mp4, cast212.mp4, cast-dialogue212.mp4, dialogue212-frames.csv, cut212.png, ../arrival-rook-212b/results.csv",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook213back.png, rook213before.png, rook213after.png, rook213hd-color-portrait.png, rook213hd-clay.mp4, cast213.mp4, cast-dialogue213.mp4, dialogue213-frames.csv, cut213.png, ../arrival-rook-213/results.csv"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook213back.png, rook213before.png, rook213after.png, rook213hd-color-portrait.png, rook213hd-clay.mp4, cast213.mp4, cast-dialogue213.mp4, dialogue213-frames.csv, cut213.png, ../arrival-rook-213/results.csv",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook214back.png, rook214after.png, rook214hd-color-portrait.png, rook214hd-clay.mp4, cast214.mp4, cast-dialogue214.mp4, dialogue214-frames.csv, cut214.png, ../arrival-rook-214/results.csv"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -393,7 +395,8 @@
         "v210. Compare Oracle liner under different key angles, revisit hairline and Rook collar.",
         "v211. Recheck collar edge over clavicle and hair mass, full body motion, rerun tactical matrix.",
         "v212. Rework Rook shoulder drape in motion, compare full-body and tactical poses.",
-        "v213. Review rigid rear shoulder panel edges and broad green mottling under neutral lighting. Full animation matrix outstanding."
+        "v213. Review rigid rear shoulder panel edges and broad green mottling under neutral lighting. Full animation matrix outstanding.",
+        "v214. Review lower back sheen and shoulder seams under mission lighting. Next intro issue is the grey halo under clinic beds."
       ]
     },
     {
@@ -568,7 +571,8 @@
         "v205. 26 passed 294 deselected. Native lab return passed on recheck. 840 dialogue frames verified.",
         "v211. GPU enabled 208 passed, 0 failed or skipped, 124 deselected. Data Vault native pass.",
         "v212. GPU selection rook or tactical_studio_rigs in test_studio_cast and test_studio_native_cast. 53 passed, 0 failed or skipped, 271 deselected. Data Vault native pass.",
-        "v213. GPU enabled rook or tactical_studio_rigs in test_studio_cast and test_studio_native_cast. 54 passed, 0 failed or skipped, 271 deselected. Data Vault native pass."
+        "v213. GPU enabled rook or tactical_studio_rigs in test_studio_cast and test_studio_native_cast. 54 passed, 0 failed or skipped, 271 deselected. Data Vault native pass.",
+        "v214. GPU selection rook or tactical_studio_rigs in test_studio_cast and test_studio_native_cast. 55 passed, 0 failed or skipped, 271 deselected. Data Vault native pass."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -654,7 +658,8 @@
         "docs/reports/cinematic_cast_205.md, E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith205bhd-color.mp4, shoulder205b-compare.mp4, cast205.mp4, cast-dialogue205.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook211bhd-color.mp4, cast211.mp4, cast-dialogue211.mp4, arrival-rook-211b/results.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook212bhd-color-portrait.png, rook212bhd-clay.mp4, cast212.mp4, cast-dialogue212.mp4, dialogue212-frames.csv, cut212.png, ../arrival-rook-212b/results.csv",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook213back.png, rook213before.png, rook213after.png, rook213hd-color-portrait.png, rook213hd-clay.mp4, cast213.mp4, cast-dialogue213.mp4, dialogue213-frames.csv, cut213.png, ../arrival-rook-213/results.csv"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook213back.png, rook213before.png, rook213after.png, rook213hd-color-portrait.png, rook213hd-clay.mp4, cast213.mp4, cast-dialogue213.mp4, dialogue213-frames.csv, cut213.png, ../arrival-rook-213/results.csv",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook214back.png, rook214after.png, rook214hd-color-portrait.png, rook214hd-clay.mp4, cast214.mp4, cast-dialogue214.mp4, dialogue214-frames.csv, cut214.png, ../arrival-rook-214/results.csv"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -736,7 +741,8 @@
         "v205. Review shoulder silhouette, leg motion, Longshot garment and replay native matrix after material changes.",
         "v211. Recheck collar edge over clavicle and hair mass, full body motion, rerun tactical matrix.",
         "v212. Rework Rook shoulder drape in motion, compare full-body and tactical poses.",
-        "v213. Review rigid rear shoulder panel edges and broad green mottling under neutral lighting. Full animation matrix outstanding."
+        "v213. Review rigid rear shoulder panel edges and broad green mottling under neutral lighting. Full animation matrix outstanding.",
+        "v214. Review lower back sheen and shoulder seams under mission lighting. Next intro issue is the grey halo under clinic beds."
       ]
     },
     {
@@ -1213,7 +1219,8 @@
         "v200. Decoded ten 1080p24 films of 168 frames and two 840-frame assemblies. Verified 840/840 full-frame hashes against the five colour sources.",
         "v211. GPU enabled 208 passed, 0 failed or skipped, 124 deselected. Data Vault native pass.",
         "v212. GPU selection rook or tactical_studio_rigs in test_studio_cast and test_studio_native_cast. 53 passed, 0 failed or skipped, 271 deselected. Data Vault native pass.",
-        "v213. GPU enabled rook or tactical_studio_rigs in test_studio_cast and test_studio_native_cast. 54 passed, 0 failed or skipped, 271 deselected. Data Vault native pass."
+        "v213. GPU enabled rook or tactical_studio_rigs in test_studio_cast and test_studio_native_cast. 54 passed, 0 failed or skipped, 271 deselected. Data Vault native pass.",
+        "v214. GPU selection rook or tactical_studio_rigs in test_studio_cast and test_studio_native_cast. 55 passed, 0 failed or skipped, 271 deselected. Data Vault native pass."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend",
@@ -1247,7 +1254,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast200.mp4, cast-dialogue200.mp4, dialogue200-frames.csv, cast-dialogue200.png, caption200.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook211bhd-color.mp4, cast211.mp4, cast-dialogue211.mp4, arrival-rook-211b/results.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook212bhd-color-portrait.png, rook212bhd-clay.mp4, cast212.mp4, cast-dialogue212.mp4, dialogue212-frames.csv, cut212.png, ../arrival-rook-212b/results.csv",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook213back.png, rook213before.png, rook213after.png, rook213hd-color-portrait.png, rook213hd-clay.mp4, cast213.mp4, cast-dialogue213.mp4, dialogue213-frames.csv, cut213.png, ../arrival-rook-213/results.csv"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook213back.png, rook213before.png, rook213after.png, rook213hd-color-portrait.png, rook213hd-clay.mp4, cast213.mp4, cast-dialogue213.mp4, dialogue213-frames.csv, cut213.png, ../arrival-rook-213/results.csv",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook214back.png, rook214after.png, rook214hd-color-portrait.png, rook214hd-clay.mp4, cast214.mp4, cast-dialogue214.mp4, dialogue214-frames.csv, cut214.png, ../arrival-rook-214/results.csv"
       ],
       "remaining": [
         "Review jacket seam and hair silhouette during the turn. Artistic acceptance open.",
@@ -1277,7 +1285,8 @@
         "v200. See docs/reports/cinematic_cast_200.md for remaining actor-specific art checks.",
         "v211. Recheck collar edge over clavicle and hair mass, full body motion, rerun tactical matrix.",
         "v212. Rework Rook shoulder drape in motion, compare full-body and tactical poses.",
-        "v213. Review rigid rear shoulder panel edges and broad green mottling under neutral lighting. Full animation matrix outstanding."
+        "v213. Review rigid rear shoulder panel edges and broad green mottling under neutral lighting. Full animation matrix outstanding.",
+        "v214. Review lower back sheen and shoulder seams under mission lighting. Next intro issue is the grey halo under clinic beds."
       ]
     },
     {

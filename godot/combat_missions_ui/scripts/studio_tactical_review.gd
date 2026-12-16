@@ -647,6 +647,16 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 			if not shader.get_shader_parameter(flag):
 				return false
 	if identity == "rook":
+		for label in ["Storm back","Jacket sleeve cap","Jacket saddle"]:
+			var sections := rig.get_parent().find_children(label+"*", "MeshInstance3D", true, false)
+			if sections.size() != 2:
+				return false
+			for section: MeshInstance3D in sections:
+				var hide := section.material_override as ShaderMaterial
+				if not hide or not hide.get_shader_parameter("bottle_hide") or (
+						hide.get_shader_parameter("surface_data") != surfaces.texture_for("hide")):
+					push_error("Missing green leather on "+str(section.name))
+					return false
 		var sleeves := 0
 		for panel: MeshInstance3D in rig.get_parent().find_children("Jacket*", "MeshInstance3D", true, false):
 			var upper := str(panel.name).rstrip("0123456789._") == "Jacket"

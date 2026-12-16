@@ -296,6 +296,11 @@ def jacket(side, green, lapel, ink, amber):
     # Wrap the sleeve cap in a padded yoke. Welt and topstitching are
     # lifted along the same surface normal as the padding.
     def saddle(f, t, lift=0):
+        # Round the inner rear corner into the armhole. Offset both
+        # pattern axes together, keeping the cap and top tab unchanged.
+        corner = max(0.,1-f/.235-t/.109)**2
+        f += .053*corner
+        t += .024*corner
         a = -1.65+3.46*t
         roll = smooth(.44,1,f)
         # Tension lines radiate from the neck and settle into the armhole.
@@ -320,6 +325,9 @@ def jacket(side, green, lapel, ink, amber):
         y -= (.052+.187*f)*smooth(.07,.82,math.cos(a))
         z_relief = .13*smooth(.58,.88,t)*smooth(.86,.64,f)*smooth(.04,.31,f)
         y -= .115*(1-f)**3+.19*smooth(.69,1,t)*math.sin(math.pi*f)
+        rear_edge = smooth(.22,0,t)
+        y += rear_edge*(.238*smooth(.49,0,f)-.094*math.sin(math.pi*f))
+        x += .138*rear_edge*smooth(.45,0,f)
         z = .17+(1.36-.61*roll**2-.21*f**12+r)*math.sin(a)
         z -= .19*(1-f)**2*smooth(.64,1,t)+z_relief
         # Carry the outer welt past the sleeve crown. Ease the extra
@@ -384,6 +392,13 @@ def jacket(side, green, lapel, ink, amber):
     tube("Yoke topstitch",seam,.008,thread,shoulder)
     tube("Shoulder seam",[saddle(f,1,.053) for f in np.linspace(0,1,48)],.033,ink,shoulder)
     tube("Shoulder stitch",[saddle(f,.984,.058) for f in np.linspace(0,1,48)],.011,thread,shoulder)
+    # Bind the curved edge where the two shoulder pieces overlap the
+    # centre back. End the welt under the longitudinal piping.
+    for inset, radius, label, finish in (
+            (.0,.023,"Rear welt",ink),(.014,.007,"Rear stitch",thread)):
+        edge = [saddle(inset,t,.024) for t in np.linspace(.212,inset*.48,24)]
+        edge += [saddle(f,inset*.48,.024) for f in np.linspace(inset,.72,46)[1:]]
+        tube(label,edge,radius,finish,shoulder)
     strap = [[saddle(f,t,.087) for f in np.linspace(.21,.83,26)] for t in np.linspace(.39,.63,14)]
     obj = grid("Jacket epaulette",strap,lapel,shoulder)
     fabric_uv(obj,strap)
