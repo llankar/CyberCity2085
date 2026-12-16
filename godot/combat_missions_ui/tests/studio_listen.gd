@@ -57,6 +57,12 @@ func review() -> void:
 	var contact := 0.
 	var sleeve := INF
 	var guard := INF
+	if shot.glints.size() != 2 or shot.glints[0].get_parent() == shot.glints[1].get_parent():
+		push_error("Missing paired optical reflections")
+		quit(1)
+		return
+	var light_track := PackedFloat32Array()
+	var travel_track := PackedFloat32Array()
 	var initial: Transform3D = shot.palm.global_transform
 	for frame in 168:
 		shot.pose(frame/24.)
@@ -64,6 +70,13 @@ func review() -> void:
 			push_error("Detached reactor light at frame %d" % frame)
 			quit(1)
 			return
+		light_track.append(shot.glints[0].light_energy)
+		travel_track.append(-shot.jaw.position.y)
+		for glow in shot.glints:
+			if not glow.get_parent().name.begins_with("Optic") or not is_equal_approx(glow.light_energy,light_track[frame]):
+				push_error("Asymmetric visor reflection")
+				quit(1)
+				return
 		var line_active := frame >= 47 and frame < 108
 		if line_active:
 			for point in emitter:
@@ -120,8 +133,30 @@ func review() -> void:
 			if not finger:
 				quit(1)
 				return
+	var flashes := maxima(light_track)
+	var strokes := maxima(travel_track)
+	print("REPLY_TIMING ",flashes," ",strokes)
+	if flashes.size() != 8 or strokes.size() != 8 or light_track[34] > .1:
+		quit(1)
+		return
+	for i in flashes.size():
+		if strokes[i]-flashes[i] not in [1,2]:
+			push_error("Mandible out of sync")
+			quit(1)
+			return
+	if travel_track[77] > .00001 or travel_track[55] >= travel_track[56] or travel_track[56] < .005:
+		push_error("Missing inter-clause pause or emphasis")
+		quit(1)
+		return
 	print("TIP_SPEED_MPS ",peak)
 	print("CAPTION_CLEARANCE_PX ",clearance)
 	print("LISTEN_MM ",gap*1000," ",contact*1000," ",sleeve*1000," ",guard*1000)
 	var restored := initial.is_equal_approx(shot.palm.global_transform)
 	quit(0 if gap >= 0 and contact < .003 and sleeve > 0 and guard > 0 and peak < 3. and restored else 1)
+
+func maxima(values: PackedFloat32Array) -> Array[int]:
+	var frames: Array[int] = []
+	for i in range(46,108):
+		if values[i-1] < values[i] and values[i] >= values[i+1]:
+			frames.append(i)
+	return frames

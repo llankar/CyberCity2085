@@ -13,7 +13,7 @@ var digits: Array[Node3D] = []
 var tips: Array[Node3D] = []
 var lenses: Array[StandardMaterial3D] = []
 var core: StandardMaterial3D
-var glow := OmniLight3D.new()
+var glints: Array[OmniLight3D] = []
 var spill: OmniLight3D
 var caption_shade := TextureRect.new()
 
@@ -34,10 +34,17 @@ func _ready() -> void:
 	for i in 3:
 		slides.append(arm.find_child("Slide%dL"%i,true,false))
 	core = coat(actor,lenses)
-	glow.position = Vector3(0,0,.139)
-	glow.light_color = Color("#ff148a")
-	glow.omni_range = .123
-	helmet.add_child(glow)
+	if core:
+		# Reflect each slit in its own brow and cheek as the head turns.
+		for slit: MeshInstance3D in helmet.find_children("Optic*","MeshInstance3D",true,false):
+			var glow := OmniLight3D.new()
+			var center := slit.get_aabb().get_center()
+			glow.position = center+Vector3(signf(center.x)*.006,0,.026)
+			glow.light_color = Color("#f511c8")
+			glow.omni_range = .072
+			glow.light_specular = .38
+			slit.add_child(glow)
+			glints.append(glow)
 	var reflections: Sky
 	if core:
 		var panels := ShaderMaterial.new()
@@ -174,22 +181,41 @@ func listen(t: float) -> void:
 		tips[i].rotation.z = angle*.85
 	thumb.rotation.z = -.23-.34*reach
 
+# Onset, emphasis, release and travel for each syllable. The receiver
+# falls silent between the confirmation and the quieter second clause.
+const REPLY := [
+	Vector4(1.95,2.06,2.22,.71), Vector4(2.15,2.29,2.48,1.),
+	Vector4(2.44,2.53,2.66,.47), Vector4(2.60,2.75,2.88,.84),
+	Vector4(2.83,2.96,3.10,.51), Vector4(3.30,3.38,3.53,.39),
+	Vector4(3.47,3.64,3.87,.79), Vector4(3.78,4.01,4.33,.93)
+]
+
+static func signal_at(t: float) -> float:
+	var energy := 0.
+	for beat: Vector4 in REPLY:
+		var attack := smoothstep(beat.x,beat.y,t)
+		energy += beat.w*attack*(1.-smoothstep(beat.y,beat.z,t))
+	return minf(1.,energy)
+
 func pose(t: float) -> void:
 	listen(t)
 	var scan := smoothstep(.5,1.9,t)
 	var settle := smoothstep(4.4,5.75,t)
 	var push := smoothstep(0,7,t)
 	var incline := smoothstep(1.38,1.87,t)-smoothstep(3.15,3.62,t)
-	helmet.rotation = Vector3(-.135 + .14*scan - .047*settle - .032*incline,
+	# Acknowledge the second clause after the fingers clear the receiver.
+	var nod := smoothstep(3.83,4.18,t)-smoothstep(4.18,4.79,t)
+	helmet.rotation = Vector3(-.135 + .14*scan - .047*settle - .032*incline-.068*nod,
 		.36 - .44*scan + .16*settle, .046 - .082*scan - .092*incline)
-	var transmission := 0.0
-	for beat in [2.05,2.38,2.7,3.38,3.62,3.98]:
-		transmission = maxf(transmission,1.0-smoothstep(.02,.145,absf(t-beat)))
-	jaw.position.y = -.006*transmission
+	var transmission := signal_at(t)
+	# Mechanical travel follows the optical signal, with a damped return.
+	var travel := .7*signal_at(t-.035)+.3*signal_at(t-.088)
+	jaw.position.y = -.006*travel
 	var pulse := 1.0 - .88*(1.0-smoothstep(.018,.11,absf(t-1.42)))
 	for lens in lenses:
-		lens.emission_energy_multiplier = (1.55 + .66*transmission)*pulse
-	glow.light_energy = 0.0 if lenses.is_empty() else (.89+.21*transmission)*pulse
+		lens.emission_energy_multiplier = (1.42 + .61*transmission)*pulse
+	for glow in glints:
+		glow.light_energy = (.51+.42*transmission)*pulse
 	if core:
 		core.emission_energy_multiplier = 1.45 + transmission + .28*sin(t*3)
 		if spill:

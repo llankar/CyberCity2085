@@ -1199,7 +1199,8 @@
         "v200. Decoded ten 1080p24 films of 168 frames and two 840-frame assemblies. Verified 840/840 full-frame hashes against the five colour sources.",
         "v204. 21 Wraith and lab tests passed, 298 deselected. Both HD movies verified 168 frames.",
         "v205. 26 passed 294 deselected. Native lab return passed on recheck. 840 dialogue frames verified.",
-        "v231. 6 passed, 0 failed or skipped, 142 deselected. Wraith-7 full figure frames 9-18, 404 floor rays, board reveal."
+        "v231. 6 passed, 0 failed or skipped, 142 deselected. Wraith-7 full figure frames 9-18, 404 floor rays, board reveal.",
+        "v239. 18 passed, 192 deselected. Paired light and jaw motion. See cinematic_cast.md."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend",
@@ -1237,7 +1238,13 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare204.png, wraith204hd-color.mp4, wraith204hd-clay.mp4, wraith204-trio.mp4",
         "docs/reports/cinematic_cast_205.md, E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith205bhd-color.mp4, shoulder205b-compare.mp4, cast205.mp4, cast-dialogue205.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/market231final.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs231final.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs231final.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith239.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith239clay.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arcade239.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/reply239.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cut239.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/profile239.png"
       ],
       "remaining": [
         "Refine reactor and optics glow, armour details and review silhouette.",
@@ -1270,7 +1277,8 @@
         "v200. See docs/reports/cinematic_cast_200.md for remaining actor-specific art checks.",
         "v204. Address shoulder glare, reactor halo, lower body and revisit map lighting.",
         "v205. Review shoulder silhouette, leg motion, Longshot garment and replay native matrix after material changes.",
-        "v231. Inspect reactor highlights and Longshot in Collapsed Overpass 08."
+        "v231. Inspect reactor highlights and Longshot in Collapsed Overpass 08.",
+        "v239. Inspect four cuts in the ensemble edit and revisit the reactor surface."
       ]
     },
     {

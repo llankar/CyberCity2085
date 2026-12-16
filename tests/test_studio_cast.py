@@ -2030,6 +2030,7 @@ def test_wraith_listening_gesture():
     )
     log = result.stdout + result.stderr
     assert result.returncode == 0 and "ERROR:" not in log and "LISTEN_MM " in log, log
+    assert "REPLY_TIMING " in log, log
 
 
 def test_wraith_shoulder_guards_move_with_their_own_arm():

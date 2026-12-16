@@ -1659,3 +1659,30 @@ $env:CYBERCITY_TEST_STUDIO_GPU="1";python -m pytest -q tests/test_studio_native_
 run. SDL gamepad warning persists. Earlier 122/122 native loads predate
 this pass. Artistic approvals 0/5 characters, 0/122 intros, 0/9 tasks.
 Animation coverage unknown.
+
+### Wraith-7 response and Longshot profiles v239
+
+Keep Rook's copper wave, facial markings, green backdrop and covered
+costume. See rook239.png for the earlier and current costume at frame 66.
+The six off-axis Longshot views in profile239.png show a continuous
+chin and collar during the reply. The lateral views fall outside the
+dialogue backdrop and are for geometry review only.
+
+Two lights now follow the optical meshes. The mandible follows eight
+uneven accents by one or two frames with a rest between the clauses.
+A nod begins after the contact with the receiver. Blender 4.5.9 reopened
+E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend and confirmed
+the helmet parents both optics and the mandible. The timing lives in
+Godot. Checked 28.54 mm minimum rail clearance, 2.20 mm fingertip gap
+and 68.75 px minimum caption clearance at 1080p.
+
+Under E:/CyberCity2085-3d-runtime/previews/longshot-closeup, reviewed
+wraith239.png, arcade239.png and cut239.png. Colour, clay and comparison
+clips each decode to 168 frames at 1080p24. reply239.mp4 is a separate
+336-frame cut with Longshot. Removed 235749330 bytes of interim frames.
+Run pytest tests/test_studio_cast.py -k wraith with CYBERCITY_TEST_STUDIO_GPU=1.
+18 passed, 0 failed or skipped, 192 deselected. Earlier 122/122 native
+loads predate current art. Full suite and packaged campaign not run.
+Controller warning persists. No global approval, 0/5 characters, 0/122
+intros, 0/9 tasks. Animation coverage unknown. Next review the five cuts
+of dialogue together, then revisit the more uniform reactor surface.
