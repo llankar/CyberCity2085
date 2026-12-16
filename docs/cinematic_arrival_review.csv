@@ -32,7 +32,7 @@ city-interior-city-interior-safehouse,rook,efd7bc3ee4d7c9e2554da90f1b306280d681c
 city-interior-city-interior-server-room,oracle,eeb8ab48b901be4a81740e9b6dabb17fdbf489ac331fadc287a701cb9aea920e,REWORK,Tache floue au premier plan gauche.
 city-rooftop-city-rooftop-skybridge-spine,oracle,850d66e1e8110f791c5747a70d230dcdc8ddac249ec1cd2cba3ccab9a6b7b41f,MOTION_PENDING,Épaules sur fond de terrasse dégagé.
 city-transit-city-transit-freight-yard,wraith-7,4b8a2696648157de7421727f452e57a8c2fb0dfea28db6d649a672e347f0bb3b,MOTION_PENDING,Visière sur fond de tôle nervurée.
-city-transit-city-transit-metro-interchange,rook,45fadaa0ec968bfe74340fa578161f7828f5f687d579f8d4ef0f3a73e8fa827d,REWORK,Bande floue le long des rails derrière Rook.
+city-transit-city-transit-metro-interchange,rook,f236363712aeb96955544ee433aacbb1e149d3450ab802d41e1dc4378d285553,MOTION_PENDING,Bordure de quai et dalles podotactiles. Revoir la nettete du dallage sous les pieds.
 city-subway-city-transit-subway-platform,null,f5fbbf9a57e28cb196ab50430cef0721ef2a9191449297053b5f969dcdcf9ba5,MOTION_PENDING,Galon distinct du marquage jaune du quai.
 city-transit-city-transit-train-tunnel,rook,b3817af931ca38350dfb12c04f7b40fdd6268995c380ce081b14ff27d9a096b2,MOTION_PENDING,Veste lisible devant les rails.
 city-interior-cybercity-inner-01-control-center,longshot,450e59fecaf73d0b680063cbd0f6ca1ca4653babbdabab3ed1ebc2b6b61857c0,REWORK,Aplat gris sous la console à droite.

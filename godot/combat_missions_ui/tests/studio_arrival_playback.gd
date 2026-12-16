@@ -51,7 +51,8 @@ func run() -> void:
 		quit(1)
 		return
 	var map_key := str(scene.handoff.get("map",{}).get("key",""))
-	var needs_tiles := map_key in ["city-district-city-district-tech-market","city-plaza-city-exterior-corporate-plaza"]
+	var needs_tiles := map_key in ["city-district-city-district-tech-market","city-plaza-city-exterior-corporate-plaza",
+		"city-transit-city-transit-metro-interchange"]
 	var pavement: MeshInstance3D = intro.apron
 	if needs_tiles != is_instance_valid(pavement):
 		push_error("Unexpected pavement selection on " + map_key)

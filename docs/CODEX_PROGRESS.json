@@ -398,7 +398,8 @@
         "godot/combat_missions_ui/shaders/studio_dock.gdshader",
         "godot/combat_missions_ui/shaders/studio_dock_contact.gdshader",
         "godot/combat_missions_ui/shaders/studio_chamber.gdshader",
-        "godot/combat_missions_ui/scripts/studio_cushions.gd"
+        "godot/combat_missions_ui/scripts/studio_cushions.gd",
+        "godot/combat_missions_ui/shaders/studio_platform.gdshader"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -457,7 +458,8 @@
         "6 passed, 284 deselected. Garage marker positions and cleanup, freeway and neighbouring shots. 122 gallery hashes checked.",
         "v168. 5 GPU tests passed, 286 deselected. 122 gallery hashes checked.",
         "v173. 4 GPU tests passed, 294 deselected. 122 gallery hashes checked.",
-        "v174. 3 GPU tests passed, 295 deselected. 122 gallery hashes checked."
+        "v174. 3 GPU tests passed, 295 deselected. 122 gallery hashes checked.",
+        "v175. 5 GPU tests passed, 294 deselected. 122 gallery hashes checked."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -516,7 +518,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/garage167.mp4, garage167-sheet.png and arrival-gpu-24/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vault168.mp4 and dock168.mp4, vault168-sheet.png, dock168-sheet.png, arrival-gpu-25/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/lab173.mp4, lab173-sheet.png, lab173crop.png and arrival-gpu-26/index.html",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sofa174b.mp4, sofa174b-sheet.png, sofa174detail.png, sofa174bdetail.png and arrival-gpu-27/index.html"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sofa174b.mp4, sofa174b-sheet.png, sofa174detail.png, sofa174bdetail.png and arrival-gpu-27/index.html",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/metro175.mp4, metro175-sheet.png, metro175detail.png and arrival-gpu-28/index.html"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -571,7 +574,8 @@
         "Review paving behind Null and next Data Vault block. 37 REWORK, 85 MOTION_PENDING.",
         "Review lid and yellow floor marks. 35 rework, 87 motion pending.",
         "Review grey platform behind Rook. 34 rework, 88 motion pending.",
-        "Review shadows under the tables. 33 rework, 89 motion pending."
+        "Review shadows under the tables. 33 rework, 89 motion pending.",
+        "Review paving near feet and junction with the track. 32 rework, 90 motion pending."
       ]
     },
     {
@@ -630,7 +634,8 @@
         "godot/combat_missions_ui/shaders/studio_dock.gdshader",
         "godot/combat_missions_ui/shaders/studio_dock_contact.gdshader",
         "godot/combat_missions_ui/shaders/studio_chamber.gdshader",
-        "godot/combat_missions_ui/scripts/studio_cushions.gd"
+        "godot/combat_missions_ui/scripts/studio_cushions.gd",
+        "godot/combat_missions_ui/shaders/studio_platform.gdshader"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -686,7 +691,8 @@
         "6 passed, 284 deselected. Garage marker positions and cleanup, freeway and neighbouring shots. 122 gallery hashes checked.",
         "v168. 5 GPU tests passed, 286 deselected. 122 gallery hashes checked.",
         "v173. 4 GPU tests passed, 294 deselected. 122 gallery hashes checked.",
-        "v174. 3 GPU tests passed, 295 deselected. 122 gallery hashes checked."
+        "v174. 3 GPU tests passed, 295 deselected. 122 gallery hashes checked.",
+        "v175. 5 GPU tests passed, 294 deselected. 122 gallery hashes checked."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -742,7 +748,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/garage167.mp4, garage167-sheet.png and arrival-gpu-24/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vault168.mp4 and dock168.mp4, vault168-sheet.png, dock168-sheet.png, arrival-gpu-25/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/lab173.mp4, lab173-sheet.png, lab173crop.png and arrival-gpu-26/index.html",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sofa174b.mp4, sofa174b-sheet.png, sofa174detail.png, sofa174bdetail.png and arrival-gpu-27/index.html"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sofa174b.mp4, sofa174b-sheet.png, sofa174detail.png, sofa174bdetail.png and arrival-gpu-27/index.html",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/metro175.mp4, metro175-sheet.png, metro175detail.png and arrival-gpu-28/index.html"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -795,7 +802,8 @@
         "Review paving behind Null and next Data Vault block. 37 REWORK, 85 MOTION_PENDING.",
         "Review lid and yellow floor marks. 35 rework, 87 motion pending.",
         "Review grey platform behind Rook. 34 rework, 88 motion pending.",
-        "Review shadows under the tables. 33 rework, 89 motion pending."
+        "Review shadows under the tables. 33 rework, 89 motion pending.",
+        "Review paving near feet and junction with the track. 32 rework, 90 motion pending."
       ]
     },
     {

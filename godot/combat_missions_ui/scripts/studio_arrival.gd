@@ -210,6 +210,8 @@ func dress_scenery(stage: SubViewport) -> void:
 			floor_name = "Tech market source ground"
 		"city-plaza-city-exterior-corporate-plaza":
 			floor_name = "Original avenue pavement"
+		"city-transit-city-transit-metro-interchange":
+			floor_name = "Original interior floor"
 	for part: MeshInstance3D in stage.find_children("*","MeshInstance3D",true,false):
 		if not part.is_visible_in_tree() or part.material_override or not part.mesh:
 			continue
@@ -280,9 +282,13 @@ func dress_scenery(stage: SubViewport) -> void:
 		if (not apron and source and source.albedo_texture and not part.material_overlay
 				and not floor_name.is_empty() and part.name == "Plane" and source.resource_name == floor_name):
 			var tiles := ShaderMaterial.new()
-			tiles.shader = preload("res://shaders/studio_apron.gdshader")
-			tiles.set_shader_parameter("pavement",source.albedo_texture)
-			tiles.set_shader_parameter("market",source.resource_name == "Tech market source ground")
+			if map_key == "city-transit-city-transit-metro-interchange":
+				tiles.shader = preload("res://shaders/studio_platform.gdshader")
+				tiles.set_shader_parameter("steel",preload("res://scripts/studio_materials.gd").texture_for("alloy"))
+			else:
+				tiles.shader = preload("res://shaders/studio_apron.gdshader")
+				tiles.set_shader_parameter("pavement",source.albedo_texture)
+				tiles.set_shader_parameter("market",source.resource_name == "Tech market source ground")
 			part.material_overlay = tiles
 			apron = part
 		if not source or source.albedo_texture:

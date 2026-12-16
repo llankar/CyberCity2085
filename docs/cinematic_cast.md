@@ -1103,3 +1103,7 @@ Replaced the cyan flats during the shot with curved highlights and etched depth 
 ### Safehouse v174
 
 Split the rectangular proxies into rounded individual pads during arrival. Preserved original meshes for the board. First crop showed sparkling white seams. Blending three grain projections removed them. Reviewed 20 samples of the 111-frame 1080p24 silent film including return at frame 101. Checked both north sofa panels, curved normals, extents and restored mesh identity. Table shadow still blurred. No overall approval or controller validation.
+
+### Metro Interchange v175
+
+Traced the blur to the north edge of the west track bed. Limited a worn platform overlay to the affected footprint. Checked the painted edge and studs in the entry frame and the overlay removal on return. Reviewed 20 samples of the 111-frame 1080p24 silent film including reveal after frame 101. Adjacent paving still soft. Gallery hashes verified across 122 entries, no full campaign run or artistic signoff. Controller calibration unavailable.

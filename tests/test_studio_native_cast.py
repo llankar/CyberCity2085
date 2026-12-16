@@ -189,6 +189,19 @@ def test_arrival_pavement_under_cutaway(tmp_path, filename, actor):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_metro_arrival_platform_and_return(tmp_path):
+    from PIL import Image, ImageStat
+
+    closing_frame(tmp_path, "city_transit_metro_interchange.png", "rook", "--check-apron")
+    with Image.open(tmp_path / "shot-0.54.png") as shot:
+        # Painted edge and studded strip below the west track bed.
+        coping = shot.crop((465, 45, 645, 221)).convert("RGB")
+        assert sum(r > g+35 and g > b+22 for r, g, b in coping.getdata()) > 800
+        studs = shot.crop((513, 157, 611, 195)).convert("L")
+        assert ImageStat.Stat(studs).stddev[0] > 4
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_longshot_lobby_arm_keeps_fine_grain_in_light_and_shadow(tmp_path):
     from PIL import ImageChops, ImageFilter, ImageStat
 
