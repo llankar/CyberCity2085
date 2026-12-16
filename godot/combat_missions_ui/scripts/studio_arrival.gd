@@ -215,7 +215,8 @@ func dress_scenery(stage: SubViewport) -> void:
 	var shelter := map_key in ["wasteland-waste-wasteland-inner-06-abandoned-safehouse",
 		"wasteland-waste-wasteland-inner-01-abandoned-safehouse"]
 	var lounge := map_key in ["city-interior-city-interior-safehouse","city-interior-cybercity-inner-02-safehouse"]
-	var floor_name := "Original interior floor" if shelter else ""
+	var lobby := map_key == "city-interior-city-interior-corporate-lobby"
+	var floor_name := "Original interior floor" if shelter or lobby else ""
 	match map_key:
 		"city-district-city-district-tech-market":
 			floor_name = "Tech market source ground"
@@ -335,7 +336,12 @@ func dress_scenery(stage: SubViewport) -> void:
 			part.material_overlay = gutter
 			feeder.append(part)
 			continue
-		if part.mesh.get_surface_count() != 1:
+		# The catalogue overlays the lobby floor illustration on the tops
+		# of the two padded pieces. Keep it for the overhead view only.
+		var lobby_sofa := lobby and part.name.begins_with("north_west_sofas ")
+		var lobby_pad := (lobby_sofa and part.mesh.get_surface_count() == 2
+				and source and source.resource_name == "Corporate lobby blue upholstery")
+		if part.mesh.get_surface_count() != 1 and not lobby_pad:
 			continue
 		if freeway and part.name.ends_with("_ramp_island") and source and source.resource_name == "Original avenue pavement":
 			var outline := foundation_edges(part,0,0.)
@@ -361,8 +367,9 @@ func dress_scenery(stage: SubViewport) -> void:
 		if (not apron and source and source.albedo_texture and not part.material_overlay
 				and not floor_name.is_empty() and part.name == "Plane" and source.resource_name == floor_name):
 			var tiles := ShaderMaterial.new()
-			if shelter or map_key in ["city-interior-city-interior-command-deck","city-interior-cybercity-inner-07-corporate-lobby"]:
+			if shelter or lobby or map_key in ["city-interior-city-interior-command-deck","city-interior-cybercity-inner-07-corporate-lobby"]:
 				tiles.shader = preload("res://shaders/studio_threshold.gdshader")
+				tiles.set_shader_parameter("lobby",lobby)
 				tiles.set_shader_parameter("office",shelter or map_key.ends_with("-lobby"))
 				tiles.set_shader_parameter("rust",shelter)
 				tiles.set_shader_parameter("grain",preload("res://scripts/studio_materials.gd").texture_for("alloy"))
@@ -379,7 +386,7 @@ func dress_scenery(stage: SubViewport) -> void:
 		if not source or source.albedo_texture:
 			continue
 		var padded := source.resource_name in ["Lobby upholstery","Corporate lobby blue upholstery"]
-		var lounge_seat := lounge and (part.name.begins_with("sofa_") or part.name.begins_with("chair "))
+		var lounge_seat := lobby_sofa or (lounge and (part.name.begins_with("sofa_") or part.name.begins_with("chair ")))
 		var support := source.resource_name == "Interior service steel" and (
 			" leg" in str(part.name) or (("sofa" in str(part.name) or lounge_seat) and part.name.ends_with(" frame")))
 		support = support or (shelter and source.resource_name == "Safehouse oxidized seat frame")

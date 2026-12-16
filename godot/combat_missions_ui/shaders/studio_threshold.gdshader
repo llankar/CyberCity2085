@@ -3,14 +3,24 @@ render_mode cull_disabled, depth_draw_never, blend_mix;
 uniform sampler2D grain : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool office;
 uniform bool rust;
+uniform bool lobby;
 void fragment() {
 	// West office wall and horizontal command partition after cutaway.
 	vec2 p = (UV-.5)*vec2(40.,28.);
 	vec2 d = office ? vec2(p.y+8.9,p.x+19.08) : vec2(p.x+15.99,p.y+6.32);
 	// The two shelter entry routes expose different parts of the west wall.
 	if (rust) { d = vec2(p.y+.56,p.x+18.31); }
-	float side = (office ? .51 : .46)-abs(d.y);
-	if (side < 0. || abs(d.x) > (rust ? 11.52 : (office ? 3.66 : 3.46))) { discard; }
+	float width = office ? .51 : .46;
+	float reach = rust ? 11.52 : (office ? 3.66 : 3.46);
+	if (lobby) {
+		// Mitre the two runs around the northwest seating recess.
+		vec2 corner = vec2(-11.35-p.x,p.y+11.12);
+		d = vec2(max(corner.x,corner.y),min(corner.x,corner.y));
+		width = .63;
+		reach = corner.x > corner.y ? 6.65 : 3.82;
+	}
+	float side = width-abs(d.y);
+	if (side < 0. || abs(d.x) > reach) { discard; }
 	float edge = min(side,abs(fract(d.x+.5)-.5));
 	float aa = max(.001,fwidth(edge));
 	float joint = 1.-smoothstep(.005,.012+aa,edge);

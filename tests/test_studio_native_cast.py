@@ -370,13 +370,28 @@ def test_rook_lip_fold_screens_green_light(tmp_path):
     ("city_interior_safehouse.png", "rook"),
     ("cybercity_inner_02_safehouse.png", "oracle"),
     ("cybercity_inner_07_corporate_lobby.png", "longshot"),
+    ("city_interior_corporate_lobby.png", "longshot"),
 ])
 def test_arrival_furniture_is_local_to_the_shot(tmp_path, filename, lead):
     options = ["--check-cushions"] if filename.endswith("safehouse.png") else []
     if filename == "cybercity_inner_02_safehouse.png":
         options.append("--armchair")
+    if filename == "city_interior_corporate_lobby.png":
+        options.extend(["--lobby-sofa", "--check-cushions", "--check-apron"])
     closing_frame(tmp_path, filename, lead, "--check-furniture", "--return-frame", *options)
     assert (tmp_path / "shot-tactical.png").is_file()
+    if "--lobby-sofa" in options:
+        from PIL import Image, ImageStat
+
+        with Image.open(tmp_path / "shot-0.54.png") as shot:
+            # Sample both runs of the threshold where the blurred blue
+            # floor atlas was exposed by the camera cutaway.
+            for box in ((72, 809, 192, 1030), (220, 613, 272, 631)):
+                steel = ImageStat.Stat(shot.crop(box).convert("RGB"))
+                assert 30 < steel.mean[2] < 80
+                assert steel.stddev[2] > 2
+            back = ImageStat.Stat(shot.crop((1310, 434, 1380, 486)).convert("RGB"))
+            assert back.mean[2] > 2 * back.mean[0] and back.stddev[2] > 2
 
 
 @pytest.mark.parametrize("number,lead", [("06", "longshot"), ("01", "null")])

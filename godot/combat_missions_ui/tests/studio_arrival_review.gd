@@ -288,8 +288,9 @@ func run() -> void:
 	if "--check-cushions" in args:
 		var north := 0
 		var salvage := "--salvage" in args
+		var lobby := "--lobby-sofa" in args
 		if not salvage:
-			var seats := 3 if args.has("--armchair") else 2
+			var seats := 1 if lobby else (3 if args.has("--armchair") else 2)
 			if bases.size() != seats or cushions.size() != seats*2 or bases.size() != foundations.size():
 				push_error("Missing seat contact shadows")
 				quit(1)
@@ -323,7 +324,12 @@ func run() -> void:
 					quit(1)
 					return
 				illustrated += 1
-			if part.name.begins_with("sofa_nw " if salvage else "sofa_n "):
+			if lobby and (source.get_surface_count() != 2 or part.mesh.get_surface_count() != 1):
+				push_error("Lobby cushion must replace both proxy surfaces during the shot")
+				quit(1)
+				return
+			var prefix := "north_west_sofas " if lobby else ("sofa_nw " if salvage else "sofa_n ")
+			if part.name.begins_with(prefix):
 				north += 1
 				var arrays := part.mesh.surface_get_arrays(0)
 				var curved := 0
