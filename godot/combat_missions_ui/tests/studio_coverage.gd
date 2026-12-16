@@ -25,7 +25,7 @@ func review() -> void:
 	black.cull_mode = BaseMaterial3D.CULL_DISABLED
 	black.albedo_color = Color.BLACK
 	var failed := false
-	for name in ["longshot","rook","null","oracle"]:
+	for name in ["longshot","rook","null","oracle","male47"]:
 		var shot = load("res://scenes/"+name+"_studio.tscn").instantiate()
 		root.add_child(shot)
 		shot.set_process(false)
@@ -40,6 +40,13 @@ func review() -> void:
 			part.material_override = mask if part == shot.face else black
 		layer.hide()
 		var control := await visible_pixels()
+		# High collars can obscure the scoop at the opening angle.
+		# Find an exposed control in the actual take before restoring the knit.
+		for sample in [48,84,120,168]:
+			if control >= 100:
+				break
+			shot.pose(sample/24.)
+			control = maxi(control,await visible_pixels())
 		layer.show()
 		var peak := 0
 		for frame in 168:

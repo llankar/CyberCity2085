@@ -2390,3 +2390,45 @@ No new sculpt in this batch. Next build agent_male_47 shared by the male
 Vanta, Iris, Null and Siren variants. Then cover the other shared portraits
 and the rest of the 170 outstanding designs. Keep the original five
 artistic approvals, individual dialogue studies and map review open.
+
+### v311 - Arcade agent_male_47
+
+Male Vanta, Iris, Null and Siren share one actual Arcade image. Their
+combat roles, distinct role sprites and equipment remain independent of
+the new 17-bone sculpt. The male47 profile selects an animation source
+only for the native actor. Jacket tabs distinguish the named variants.
+No changes to the original female Null. The shared raincoat pattern has
+a taller collar, petrol fabric, graphite lining and slate insignia. The
+new short groom, jaw, brow, plugs and face projection are portrait-specific.
+The reference has a more crumpled hood and stronger cyan reflections.
+The short hair still needs a more irregular silhouette. Not approved.
+
+Rebuild from the repository root with Blender 4.5 in background mode,
+--python experiments/2d_to_3d/male47_studio.py -- E:/CyberCity2085-3d-runtime/longshot-studio
+(base.obj required). Male47.blend reopened with all 282 exported mesh
+names and packed face. Run res://scenes/male47_studio.tscn or capture
+with studio_takes.gd and an absolute output folder followed by male47
+and optionally --clay. Both silent 1080p24 videos have 168 frames.
+Reviewed compare310.png, colour and clay sheets, and Vanta's native
+arrival on Police Records. SDL and shutdown resource warnings persist.
+
+Godot on PATH, CYBERCITY_TEST_STUDIO_GPU=1. Initial bridge run 39 passed
+and one shared sprite failure. Separate animation source from sprites.
+pytest tests/test_godot_combat_bridge.py tests/test_studio_native_cast.py
+-k 'renamed_recruit or test_godot_combat_bridge or partial_studio_formation'
+passed 40 plus 13 subtests. The 4 male47 arrivals include native picking,
+equipment and return. Pose, lip and eye checks passed 7. Both clothing
+masks exceeded the old 800-frame limit. Raised to 950 for 840 poses.
+Nape passed. The taller collar obscured the exposed-skin positive control
+in the first frame. Sampling further poses with the base layer hidden
+restored the control. Coverage passed with the original zero visible
+pixel threshold. The male47 geometry test passed. No skips in these runs.
+No packaged or campaign run. Earlier 122/122 map loads predate profile
+routing. 0/122 new intros approved. 6/175 studies, 2/5 original looks
+approved, 0/10 scope tasks complete. Next agent_female_08.
+
+Face texture source assets/ui/portraits/agent_male_47.png. Built-in
+image_gen edit saved to godot/combat_missions_ui/cinematics/male47_face.png.
+Final prompt
+
+Game asset, 1:1 square facial albedo reference for a 3D RPG character. Reconstruct the exact fictional adult man's identity in this uploaded Arcade portrait as a perfectly frontal orthographic neutral expression face, nose dead center, eyes level looking straight at viewer, relaxed closed lips. Preserve his angular narrow cheekbones, strong jaw, warm medium tan complexion, short dark stubble and small pointed dark goatee, dark brown eyes, the thin forked cybernetic seam running down his right cheek (viewer LEFT) just like the reference, shaved temples and very short black swept back hair. Realistic fine skin pores and beard hairs, high fidelity. Flat neutral diffuse studio lighting without shadows or colored lights. Tight crop to the face, tips of both ears almost touching left and right edges, top hair cropped off, pupils at 34% and 66% width and 36% height, lips line at 73% height, bottom of chin near bottom edge. Plain warm gray background. No shoulders, no clothes, no graphic design, no lettering. No other scars.

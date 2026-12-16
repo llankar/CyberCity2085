@@ -5,6 +5,12 @@ const Robot = preload("res://scripts/studio_tactical_robot.gd")
 const ROLES := {"rook":"samurai","oracle":"psi","null":"psi","longshot":"sniper","wraith-7":"robot"}
 static var tactical_shaders := {}
 
+static func animation_source(unit: Dictionary, fallback: String) -> String:
+	var profile := str(unit.get("studio_profile",""))
+	if Human.PROFILES.has(profile) and FileAccess.file_exists("res://cinematics/"+profile+"_studio.glb"):
+		return Human.PROFILES[profile][0]
+	return fallback
+
 static func displayed_item(unit: Dictionary) -> String:
 	var primary := str(unit.get("primary_visual",""))
 	return primary if not primary.is_empty() else str(unit.get("sidearm_visual",""))
@@ -31,7 +37,7 @@ static func install(actor: Node3D, unit: Dictionary, layer: int, priority: int) 
 		identity = str(unit.get("name","")).strip_edges().to_lower()
 		if ROLES.get(identity,"") != str(unit.get("role","")).strip_edges().to_lower():
 			return false
-	if not ROLES.has(identity):
+	if identity != "wraith-7" and not Human.PROFILES.has(identity):
 		return false
 	var robot := identity == "wraith-7"
 	var filename := "wraith" if robot else identity
@@ -66,6 +72,9 @@ static func install(actor: Node3D, unit: Dictionary, layer: int, priority: int) 
 	actor.set_meta("studio_driver",driver)
 	var model: Node3D = driver.studio_model
 	var meshes := model.find_children("*","MeshInstance3D",true,false)
+	# Separate recruits sharing the same Arcade face by their jacket tabs.
+	var accents := {"iris":Color("#ae83cf"),"null":Color("#56c4bd"),"siren":Color("#df774e")}
+	var callsign := str(unit.get("name","")).to_lower()
 	var bounds := AABB()
 	var configured := {}
 	for mesh: MeshInstance3D in meshes:
@@ -75,6 +84,8 @@ static func install(actor: Node3D, unit: Dictionary, layer: int, priority: int) 
 		bounds = bounds.merge(box) if bounds.has_volume() else box
 		var material := mesh.get_active_material(0)
 		if material is ShaderMaterial:
+			if identity == "male47" and accents.has(callsign) and mesh.name.begins_with("Patch"):
+				material.set_shader_parameter("dye",accents[callsign])
 			# Several plates can share one finish. Never wrap a variant twice.
 			if configured.has(material):
 				continue

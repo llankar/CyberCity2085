@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Soixante-sept groupes publies et verifies jusqu'a 24752e1ff. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-ROSTER IN_PROGRESS. v311. Portrait 47 en studio et en combat pour quatre variantes masculines. 6/175. Prochain groupe Ash et Lumen.
+
 - CINE-ROSTER IN_PROGRESS. v308. Tous les recrutements Arcade. 175 portraits recenses, 5 modeles studio. Prochain groupe agent_male_47 et variantes partagees.
 
 - CINE-NULL-STUDIO IN_PROGRESS. v303. Regards aux quatre raccords et reaction du casque. Recenser les autres agents Arcade.

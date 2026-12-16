@@ -25,16 +25,33 @@
         "tests/test_godot_combat_bridge.py",
         "tests/test_studio_native_cast.py",
         "tools/studio_portrait_coverage.py",
-        "docs/cinematic_cast.md"
+        "docs/cinematic_cast.md",
+        "experiments/2d_to_3d/studio_human.py",
+        "experiments/2d_to_3d/male47_studio.py",
+        "godot/combat_missions_ui/cinematics/male47_face.png",
+        "godot/combat_missions_ui/cinematics/male47_studio.glb",
+        "godot/combat_missions_ui/scenes/male47_studio.tscn",
+        "godot/combat_missions_ui/scripts/male47_studio.gd",
+        "godot/combat_missions_ui/scripts/studio_human.gd",
+        "godot/combat_missions_ui/scripts/studio_tactical_actor.gd",
+        "godot/combat_missions_ui/scripts/visual_battlefield.gd",
+        "godot/combat_missions_ui/tests/studio_coverage.gd",
+        "godot/combat_missions_ui/tests/studio_lips.gd",
+        "godot/combat_missions_ui/tests/studio_nape.gd",
+        "godot/combat_missions_ui/tests/studio_takes.gd",
+        "tests/test_studio_cast.py"
       ],
       "tests": [
-        "v308. 36 tests and 13 subtests passed after resolving handoff propagation and medical model selection."
+        "v308. 36 tests and 13 subtests passed after resolving handoff propagation and medical model selection.",
+        "v311. 40 bridge and mission cases plus 13 subtests, 9 pose and mask cases and 1 geometry case passed across focused runs."
       ],
       "evidence": [
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/roster304/profiles.csv, roster304/portraits.html, cast308.log"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/roster304/profiles.csv, roster304/portraits.html, cast308.log",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare310.png, male47-310.mp4, male47-310clay.mp4, inspect310.json, cast311.log, mask310.log, mask311.log, mask312.log, arrival311/shot-3.7.png, roster310/portraits.html"
       ],
       "remaining": [
-        "v308. Build distinct studio appearances for remaining 170 recruitment portraits. Begin with agent_male_47. Keep specialist medical rigs until compatible versions exist."
+        "v308. Build distinct studio appearances for remaining 170 recruitment portraits. Begin with agent_male_47. Keep specialist medical rigs until compatible versions exist.",
+        "v311. 169 recruitment portraits outstanding. Next agent_female_08 for Ash and Lumen. Refine hood, raised tips and jacket highlights."
       ]
     },
     {
@@ -563,7 +580,15 @@
         "godot/combat_missions_ui/tests/studio_equipment.gd",
         "tests/test_godot_combat_bridge.py",
         "tests/test_studio_dialogue_edit.py",
-        "tools/studio_portrait_coverage.py"
+        "tools/studio_portrait_coverage.py",
+        "experiments/2d_to_3d/male47_studio.py",
+        "godot/combat_missions_ui/cinematics/male47_face.png",
+        "godot/combat_missions_ui/cinematics/male47_studio.glb",
+        "godot/combat_missions_ui/scenes/male47_studio.tscn",
+        "godot/combat_missions_ui/scripts/male47_studio.gd",
+        "godot/combat_missions_ui/tests/studio_lips.gd",
+        "godot/combat_missions_ui/tests/studio_nape.gd",
+        "godot/combat_missions_ui/tests/studio_takes.gd"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -663,7 +688,8 @@
         "v269. Five targeted native GPU and headless tests passed, gear260 server room native cast passed. Partial formations and all_equipped_visuals passed (5 tests, 156 deselected).",
         "v273. Native cast 3 passed including interrupted changes, 4 shell playbacks and GPU bridge texture test passed. See cinematic_cast.md for scope.",
         "v284. 29 focused Godot and mesh tests plus 8 edit tests passed.",
-        "v308. 36 tests and 13 subtests passed after resolving handoff propagation and medical model selection."
+        "v308. 36 tests and 13 subtests passed after resolving handoff propagation and medical model selection.",
+        "v311. 40 bridge and mission cases plus 13 subtests, 9 pose and mask cases and 1 geometry case passed across focused runs."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -773,7 +799,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare269.mp4, intro269.png, gear269b.log and test269.log",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/bridgepair272.jpg, swap273.mp4, gear273.log, cast273.log, lens273.log, bridgecast272.log",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/handpair284.png, wraith284.mp4, wraith284clay.mp4, group284.png, canal284.mp4 and inspect284.json",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/roster304/profiles.csv, roster304/portraits.html, cast308.log"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/roster304/profiles.csv, roster304/portraits.html, cast308.log",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare310.png, male47-310.mp4, male47-310clay.mp4, inspect310.json, cast311.log, mask310.log, mask311.log, mask312.log, arrival311/shot-3.7.png, roster310/portraits.html"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -868,7 +895,8 @@
         "v269. Inspect hand transitions when switching equipment. Bridge end crop. Repeat 122-map validation for new poses.",
         "v273. Check other arrival frames with current poses, remaining clothing and hand motion, dialogue shoulders. No new artistic approval.",
         "v284. Review napes and clothing motion. No new artistic approvals.",
-        "v308. Build distinct studio appearances for remaining 170 recruitment portraits. Begin with agent_male_47. Keep specialist medical rigs until compatible versions exist."
+        "v308. Build distinct studio appearances for remaining 170 recruitment portraits. Begin with agent_male_47. Keep specialist medical rigs until compatible versions exist.",
+        "v311. 169 recruitment portraits outstanding. Next agent_female_08 for Ash and Lumen. Refine hood, raised tips and jacket highlights."
       ]
     },
     {

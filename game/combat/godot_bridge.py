@@ -189,6 +189,8 @@ STUDIO_PORTRAITS = {
     "agent_male_14": ("rook", "agent_samurai"),
     "agent_male_49": ("longshot", "agent_diverse_04_trench_sniper"),
     "agent_male_16": ("oracle", "agent_psi"),
+    # Keep distinct role sprites for recruits who share this face.
+    "agent_male_47": ("male47", None),
     "agent_female_06": ("null", "agent_diverse_24_hooded_psion"),
     "robot_66": ("wraith-7", "robot_combat"),
 }

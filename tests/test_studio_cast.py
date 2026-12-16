@@ -665,6 +665,22 @@ def test_oracle_knit_reaches_below_staggered_zip():
         assert .002 < right-left < .0026
 
 
+def test_male47_has_independent_jaw_groom_and_ear_plugs():
+    def jaw_width(actor):
+        meshes, vectors = facial_meshes(actor)
+        body = meshes[actor.title()+"Body"]
+        assert {"Speak", "Round", "Blink", "Focus"} <= set(body["extras"]["targetNames"])
+        points = vectors(body["primitives"][0]["attributes"]["POSITION"], 3)
+        return max(abs(x) for x, y, z in points if 1.425 < y < 1.445 and z > .11)
+
+    assert jaw_width("male47") < jaw_width("oracle") - .003
+    meshes, _ = facial_meshes("male47")
+    assert sum(k.startswith("Ear plug") for k in meshes) == 2
+    assert sum(k.startswith("Titanium rim") for k in meshes) == 2
+    assert any(k.startswith("Lock") for k in meshes)
+    assert not any(k.startswith(("Lock Curl", "Lock Sweep")) for k in meshes)
+
+
 def test_oracle_sweep_preserves_air_above_the_fade():
     meshes, vectors = facial_meshes("oracle")
 
@@ -796,7 +812,7 @@ def studio_mask_log(view):
         pytest.skip("Godot is required")
     result = subprocess.run(
         [engine, "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--audio-driver", "Dummy",
-         "--quit-after", "800", "--fixed-fps", "24",
+         "--quit-after", "950", "--fixed-fps", "24",
          "--script", f"res://tests/studio_{view}.gd"],
         capture_output=True, text=True, timeout=120,
     )
@@ -808,18 +824,19 @@ def studio_mask_log(view):
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_studio_lips_close_during_dialogue_pauses():
     log = studio_mask_log("lips")
-    assert "LIP_PAUSES_OK" in log and log.count("LIPS ") == 4, log
+    assert "LIP_PAUSES_OK" in log and log.count("LIPS ") == 5, log
+    assert "PAUSES male47 " in log, log
     for actor, count in {"longshot": 105, "oracle": 102, "null": 108, "rook": 92}.items():
         assert f"PAUSES {actor} {count} max=" in log, log
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 @pytest.mark.parametrize("view", ["coverage", "nape"])
-def test_studio_clothing_covers_the_four_humans_through_dialogue(view):
+def test_studio_clothing_covers_humans_through_dialogue(view):
     log = studio_mask_log(view)
     if view == "coverage":
-        assert log.count(" peak=0") == 4, log
-    for actor in ("longshot", "rook", "oracle", "null"):
+        assert log.count(" peak=0") == 5, log
+    for actor in ("longshot", "rook", "oracle", "null", "male47"):
         expected = f"COVERAGE {actor} control=" if view == "coverage" else f"NAPE {actor} 168"
         assert expected in log, log
 

@@ -14,8 +14,10 @@ studio = Path(sys.argv[sys.argv.index("--") + 1])
 output = Path.cwd() / "godot/combat_missions_ui/cinematics"
 bpy.ops.wm.read_factory_settings(use_empty=True)
 entry = Path(sys.argv[sys.argv.index("--python")+1])
-actor = entry.stem.split("_")[0].title()
-random.seed({"Longshot":49, "Rook":14, "Oracle":16, "Null":6}[actor])
+identity = entry.stem.split("_")[0].title()
+# Reuse garment fitting and bone conventions independently of the face.
+actor = {"Male47": "Oracle"}.get(identity, identity)
+random.seed({"Longshot":49, "Rook":14, "Oracle":16, "Null":6, "Male47":47}[identity])
 
 
 def position(x, y, z):
@@ -157,6 +159,10 @@ def sculpt(x, y, z):
                     -.052*bell(u/.19)*bell((y-5.22)/.17))
         x *= 1 - .073*jaw + .044*bell((y-7.03)/.17)
         z += .052*bell((y-6.28)/.16)*smooth(.9,1.3,z)
+    elif identity == "Male47":
+        x *= 1 - .053*jaw + .025*shoulder
+        z += .059*bell((y-6.12)/.19)*smooth(.9,1.3,z)
+        z += .024*bell((y-7.39)/.14)*smooth(.9,1.3,z)
     elif actor == "Oracle":
         x *= 1 + .046*jaw + .025*shoulder
         z += .047*bell((y-6.30)/.17)*smooth(.9,1.3,z)
@@ -184,7 +190,7 @@ def sculpt(x, y, z):
 verts = [sculpt(*v) for v in verts]
 bpy.ops.object.armature_add(enter_editmode=True)
 rig = bpy.context.object
-rig.name = actor
+rig.name = identity
 bones = rig.data.edit_bones
 bones.remove(bones[0])
 
@@ -287,7 +293,7 @@ def apply(obj, kind, **settings):
     bpy.ops.object.modifier_apply(modifier=mod.name)
 
 
-body = mesh(actor+"Body", verts, faces, skin)
+body = mesh(identity+"Body", verts, faces, skin)
 apply(body, "SUBSURF", levels=1)
 if actor == "Longshot":
     # Sculpt the angle of the mandible after subdivision, before the rig
@@ -387,6 +393,9 @@ for i, v in enumerate(body.data.vertices):
     if actor == "Rook":
         u = .512 + x * .49
         t = np.interp(y,[6.06,6.28,6.604,6.89,7.284,7.78,8.49],[0,.077,.242,.371,.60,.857,1])
+    elif identity == "Male47":
+        u = .5 + x*.53
+        t = np.interp(y,[6.06,6.28,6.604,6.89,7.284,7.78,8.49],[0,.075,.256,.396,.628,.91,1])
     elif actor == "Oracle":
         u = .5 + x*.505
         t = np.interp(y,[6.06,6.28,6.604,6.89,7.284,7.78,8.49],[0,.087,.273,.412,.638,.916,1])
@@ -547,7 +556,7 @@ for loop in body.data.loops:
         # without stretching its grain across the ears when the head turns.
         coverage.data[loop.index].uv = (smooth(.79,1.15,-z), .5+.18*z)
 node = skin.node_tree.nodes.new('ShaderNodeTexImage')
-node.image = bpy.data.images.load(str(output/f"{actor.lower()}_face.png"))
+node.image = bpy.data.images.load(str(output/f"{identity.lower()}_face.png"))
 node.image.pack()
 skin.node_tree.links.new(node.outputs["Color"], skin.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
 
@@ -889,6 +898,6 @@ def export_actor(locks):
     cover_fold(bpy.context.scene)
     shade_clothing(bpy.context.scene)
     bpy.context.view_layer.objects.active = rig
-    bpy.ops.wm.save_as_mainfile(filepath=str(studio/f"{actor}.blend"))
-    bpy.ops.export_scene.gltf(filepath=str(output/f"{actor.lower()}_studio.glb"), export_animations=False,
+    bpy.ops.wm.save_as_mainfile(filepath=str(studio/f"{identity}.blend"))
+    bpy.ops.export_scene.gltf(filepath=str(output/f"{identity.lower()}_studio.glb"), export_animations=False,
                               export_vertex_color="ACTIVE", export_morph=True, export_skins=True, export_yup=True)

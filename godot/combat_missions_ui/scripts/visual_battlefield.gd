@@ -678,6 +678,8 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 			var asset_type := str(token.unit_data.get("asset_type", "")).to_lower()
 			var visual_key := str(token.visual_key)
 			var declared_key := str(token.unit_data.get("visual_asset", ""))
+			if key.begins_with("p") and not token.is_enemy:
+				declared_key = preload("res://scripts/studio_battle_cast.gd").animation_source(token.unit_data, declared_key)
 			if declared_key.is_empty() and key.begins_with("e") and role != "vehicle":
 				var theme := str(token.unit_data.get("enemy_theme", "")).to_lower().replace(" ", "_")
 				var subtype := str(token.unit_data.get("enemy_subtype", "grunt")).to_lower()

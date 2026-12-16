@@ -14,7 +14,14 @@ from game.combat.godot_bridge import (
 from tools.verify_studio_arrivals import assess, prepare, run, studio_deployment
 
 
-def test_renamed_recruit_keeps_arcade_face_in_arrival(tmp_path):
+@pytest.mark.parametrize("name,role,sex,profile", [
+    ("Agent 4", "samurai", "", "oracle"),
+    ("Vanta", "sniper", "male", "male47"),
+    ("Iris", "sniper", "male", "male47"),
+    ("Null", "psi", "male", "male47"),
+    ("Siren", "psi", "male", "male47"),
+])
+def test_renamed_recruit_keeps_arcade_face_in_arrival(tmp_path, name, role, sex, profile):
     from unittest.mock import patch
     from game.character import Character
     from game.combat.godot_bridge import write_godot_combat_handoff
@@ -24,8 +31,7 @@ def test_renamed_recruit_keeps_arcade_face_in_arrival(tmp_path):
     entry = next(m for m in build_battle_map_catalog() if m.filename == "cybercity_inner_08_police_records.png")
     if not engine or not resolve_3d_map(entry.path):
         pytest.skip("Godot and native catalogue required")
-    # This samurai shares Oracle's portrait but retains his own role and kit.
-    member = Character("Agent 4", role="samurai")
+    member = Character(name, role=role, sex=sex)
     equip_starter_loadout(member.loadout, member.role)
     state, mission = studio_deployment(("oracle",))
     state.characters = [member]
@@ -41,8 +47,8 @@ def test_renamed_recruit_keeps_arcade_face_in_arrival(tmp_path):
     )
     log = result.stdout + result.stderr
     assert result.returncode == 0 and "SCRIPT ERROR" not in log, log
-    assert "ARRIVAL_LEAD oracle" in log and "CAST_PRESENT 1" in log and "MAP true 1" in log, log
-    assert "CAST p0 oracle samurai true pick=true" in log and "BOARD_REVEALED" in log, log
+    assert f"ARRIVAL_LEAD {profile}" in log and "CAST_PRESENT 1" in log and "MAP true 1" in log, log
+    assert f"CAST p0 {profile} {role} true pick=true" in log and "BOARD_REVEALED" in log, log
 
 
 def test_all_equipped_visuals_in_godot():

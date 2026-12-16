@@ -87,6 +87,10 @@ static func sway(locks: Array[MeshInstance3D], weight: float, veil: float) -> vo
 		strand.set_blend_shape_value(strand.find_blend_shape_by_name("Sway"),clampf(amount,0,1))
 
 static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial, lip_center: Vector2, span: float) -> MeshInstance3D:
+	# The raincoat family shares the same cloth layers and seam names.
+	var slate := filename == "male47_studio.glb"
+	if slate:
+		filename = "oracle_studio.glb"
 	var portrait_mesh: MeshInstance3D
 	var insignia: ImageTexture
 	if filename == "longshot_studio.glb":
@@ -114,6 +118,10 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 				"oracle_studio.glb": Vector3(.5,.362,.157)
 			}
 			skin_material.set_shader_parameter("lid_center",lid_centers.get(filename,Vector3.ZERO))
+			if slate:
+				skin_material.set_shader_parameter("lid_center",Vector3(.5,.372,.165))
+				skin_material.set_shader_parameter("socket_shade",1.)
+				skin_material.set_shader_parameter("lip_shadow_span",Vector2(.14,.014))
 			if filename == "null_studio.glb":
 				skin_material.set_shader_parameter("complexion", Vector3(.65,.402,.262))
 				skin_material.set_shader_parameter("bounce", .205)
@@ -162,7 +170,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					knit.set_shader_parameter("insignia",insignia)
 				var trim := {"longshot_studio.glb":Color("#a36692"),"rook_studio.glb":Color("#598577"),
 						"oracle_studio.glb":Color("#bb9254"),"null_studio.glb":Color("#548498")}
-				knit.set_shader_parameter("trim",trim[filename])
+				knit.set_shader_parameter("trim",Color("#40879a") if slate else trim[filename])
 				model.material_override = knit
 			elif not (model.name.begins_with("Stud") or model.name.begins_with("Buckle")):
 				var fabric := ShaderMaterial.new()
@@ -201,7 +209,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					var kind := Surfaces.garment(model.name, filename)
 					if filename == "oracle_studio.glb":
 						var cut := str(model.name).rstrip("0123456789._")
-						fabric.set_shader_parameter("rank_patch",cut == "Patch")
+						fabric.set_shader_parameter("rank_patch",cut == "Patch" and not slate)
 						fabric.set_shader_parameter("storm_facing",cut == "Collar facing")
 						fabric.set_shader_parameter("quilt_lining",cut in ["Raised collar","Rain liner"])
 						fabric.set_shader_parameter("webbing",cut in ["Webbing","Harness tab","Harness sleeve"])
@@ -241,7 +249,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 							"oracle_studio.glb": Color("#a59a63"),
 							"null_studio.glb": Color("#c69246"),
 						}
-						fabric.set_shader_parameter("glove_trim",trims[filename])
+						fabric.set_shader_parameter("glove_trim",Color("#40879a") if slate else trims[filename])
 					fabric.set_shader_parameter("waxed", kind == "canvas")
 					fabric.set_shader_parameter("rubber", kind == "rubber")
 					fabric.set_shader_parameter("trousers", model.name in ["Trousers","Field pocket","Pocket flap"])

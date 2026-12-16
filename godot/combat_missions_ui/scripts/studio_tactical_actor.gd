@@ -7,6 +7,7 @@ const PROFILES := {
 	"longshot": ["agent_diverse_04_trench_sniper", Vector2(.5,.706), .295],
 	"rook": ["agent_samurai", Vector2(.512,.758), .355],
 	"oracle": ["agent_psi", Vector2(.5,.727), .367],
+	"male47": ["agent_psi", Vector2(.5,.744), .385],
 	"null": ["agent_diverse_24_hooded_psion", Vector2(.514,.78), .385],
 }
 var player: AnimationPlayer
@@ -29,6 +30,7 @@ const POSTURES := {
 	"longshot": Vector4(.048,-.018,-.22,.025),
 	"rook": Vector4(-.033,-.032,.16,.074),
 	"oracle": Vector4(.019,-.012,.075,-.036),
+	"male47": Vector4(.022,-.016,.098,-.042),
 	"null": Vector4(-.058,-.024,-.19,.058),
 }
 # Lateral and fore-aft offset of the left boot from the support centre.
@@ -37,6 +39,7 @@ const FOOTPRINTS := {
 	"longshot": Vector2(.198,.074),
 	"rook": Vector2(.226,-.036),
 	"oracle": Vector2(.157,-.059),
+	"male47": Vector2(.162,-.061),
 	"null": Vector2(.139,.086),
 }
 var footprint: Vector2
