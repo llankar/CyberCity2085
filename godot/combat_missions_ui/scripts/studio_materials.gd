@@ -33,8 +33,10 @@ static func garment(part: String, actor: String) -> String:
 		return "canvas"
 	if part == "Pocket tab" or part.begins_with("Pocket binding"):
 		return "hide"
-	if part.begins_with("Sole") or part.begins_with("Boot strap"):
+	if part.begins_with("Sole") or part.begins_with("Boot rim"):
 		return "rubber"
+	if part.begins_with("Boot shaft") and actor in ["null_studio.glb","oracle_studio.glb"]:
+		return "canvas"
 	if part.begins_with("Knee reinforcement") or part.begins_with("Knee pleat"):
 		return "canvas"
 	if part.begins_with("Shoulder return"):

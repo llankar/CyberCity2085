@@ -77,6 +77,101 @@ def leg_finish(actor, material):
             material("Contrast braid", trim))
 
 
+def heel_counter(actor, side, rings, grid, tube, apply, facing, leather):
+    """Turn a heel counter around the back of the last, below ankle flexion."""
+    reach, height = {"Longshot": (10,2.77), "Rook": (11,3.04),
+                     "Oracle": (12,2.94), "Null": (9,2.62)}[actor]
+    def section(i, v, lift=0):
+        edge = abs(i-16)/reach
+        top = height-(height-1.08)*edge**2.5
+        level = .11+v*(top-.11)
+        k = int(level)
+        x,y,z = Vector(rings[k][i]).lerp(Vector(rings[k+1][i]),level-k)
+        angle = math.tau*i/32
+        lip = .046+.013*math.sin(math.pi*v)+lift
+        return x+lip*math.sin(angle),y,z+lip*math.cos(angle)
+
+    columns = range(16-reach,17+reach)
+    rows = [[section(i,v) for i in columns] for v in np.linspace(0,1,16)]
+    counter = grid("Boot counter"+side,rows,facing,None)
+    for loop in counter.data.loops:
+        r,c = divmod(loop.vertex_index,len(columns))
+        counter.data.uv_layers[0].data[loop.index].uv = (.016*c,.003*r)
+    apply(counter,"SOLIDIFY",thickness=.005,offset=-1)
+    tube("Boot heel welt"+side,[section(i,.94,.008) for i in columns],.016,leather,None)
+    # Leave the outsole untouched. Follow its top bevel with a separate welt.
+    edge = [(x+.018*math.sin(i*math.tau/32),y+.015,z+.018*math.cos(i*math.tau/32))
+            for i,(x,y,z) in enumerate(rings[0])]
+    tube("Boot sole welt"+side,edge+[edge[0]],.021,leather,"Foot"+side)
+
+
+def boot_shaft(actor, sign, side, grid, tube, apply, facing, trim, leather):
+    """Wrap the instep and calf behind the tongue, with a rolled opening."""
+    # Height at the back, rise at the front, roll and taper in decimetres.
+    height, rise, roll, ease = {
+        "Longshot": (1.13, .07, .067, .015),
+        "Rook": (1.77, -.23, .052, .037),
+        "Oracle": (1.34, .29, .094, .066),
+        "Null": (1.98, -.36, .041, .003),
+    }[actor]
+    shin = "Shin"+side
+
+    def surface(a, t, lift=0):
+        s, c = math.sin(a), math.cos(a)
+        front = max(c, 0.)**3
+        y = -6.99 + t*(height+rise*front+.06*s*sign)
+        h = y+6.99
+        # Gather the soft quarter across the bend. The fitted riding
+        # leather and the ribbed textile gaiter have different ease.
+        bias = h+.083*math.sin(2*a+.5*sign)
+        ripple = (.046 if actor == "Null" else .029)*math.sin(19*bias)
+        bulge = ripple*math.exp(-((h-.38)/.31)**2)*(1-front)
+        if actor == "Oracle":
+            bulge += .043*math.exp(-((t-.52)/.052)**2)
+        elif actor == "Null":
+            bulge += .023*math.sin(27*t+1.6*math.cos(3*a))**2
+        radius = .537+.121*h+ease*t+bulge+lift
+        x = sign*(2.19-.168*h)+radius*math.copysign(abs(s)**.82,s)
+        z = -.044*h+(radius+.093)*math.copysign(abs(c)**.82,c)
+        # Fill the gap to the rigid front without covering its trim.
+        target = .653+.132*min(1.,h)+.044*(1-s*s)
+        z += front*(target-(.63+.077*h+ease*t))
+        return x, y, z
+
+    angles = np.linspace(-math.pi,math.pi,49)
+    def wrap(name, levels, material):
+        rows = [[surface(a,t,d) for a in angles] for t,d in levels]
+        obj = grid(name+side, rows, material, shin)
+        # Measured lengths keep grain continuous on the rolled edge.
+        p = np.array(rows)
+        v = .1*np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=2).mean(axis=1))]
+        for loop in obj.data.loops:
+            i,j = divmod(loop.vertex_index,len(angles))
+            obj.data.uv_layers[0].data[loop.index].uv = (.065*angles[j],v[i])
+        return obj
+
+    shell = wrap("Boot shaft", [(t,0) for t in np.linspace(0,1,39)], facing)
+    apply(shell,"SOLIDIFY",thickness=.004,offset=-1)
+    wrap("Boot rim",[(.89,-.035),(.906,.016),(.95,roll),(1.,roll),
+                     (1.019,.008),(1.,-.095),(.94,-.11)],leather)
+    # A bias-cut strap crosses the instep, disappearing beneath the tongue.
+    def band(u, v, lift=0):
+        a = sign*(.41+2.49*u)
+        level = .15+.11*v+(.29 if actor=="Rook" else .14)*u
+        if actor == "Null":
+            level = .78-.17*u+.072*v
+        tuck = .083*math.exp(-(min(u,1-u)/.043)**2)
+        return surface(a,level,.052+.021*math.sin(math.pi*v)-tuck+lift)
+    span = np.linspace(0,1,45)
+    rows = [[band(u,v) for u in span] for v in np.linspace(0,1,9)]
+    strap = grid("Boot belt"+side, rows if sign>0 else rows[::-1],leather,shin)
+    for loop in strap.data.loops:
+        i,j = divmod(loop.vertex_index,len(span))
+        strap.data.uv_layers[0].data[loop.index].uv = (.004*j,.0019*i)
+    apply(strap,"SOLIDIFY",thickness=.006,offset=0)
+    tube("Quarter stitch"+side,[band(u,.82,.032) for u in span],.011,trim,shin)
+
+
 def boot_front(actor, sign, side, grid, tube, apply, facing, trim, leather):
     # Keep the entire front above the ankle flex zone. Rook has riding spats.
     shin = "Shin"+side

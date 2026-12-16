@@ -542,7 +542,7 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 	var count := 0
 	var surfaces := preload("res://scripts/studio_materials.gd")
 	var checked := 0
-	for prefix in ["Sole", "Boot strap", "Knee reinforcement", "Knee pleat"]:
+	for prefix in ["Sole", "Boot rim", "Knee reinforcement", "Knee pleat"]:
 		var canvas_part: bool = prefix.begins_with("Knee")
 		var texture := surfaces.texture_for("canvas" if canvas_part else "rubber")
 		for mesh: MeshInstance3D in rig.get_parent().find_children(prefix+"*", "MeshInstance3D", true, false):
@@ -551,6 +551,19 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 				push_error("Wrong material on " + mesh.name)
 				return false
 			if mat.get_shader_parameter("waxed") != canvas_part or mat.get_shader_parameter("rubber") == canvas_part:
+				return false
+			checked += 1
+	for prefix: String in ["Boot shaft", "Boot belt"]:
+		var canvas_part := prefix == "Boot shaft" and identity in ["null","oracle"]
+		var texture := surfaces.texture_for("canvas" if canvas_part else "hide")
+		var parts := rig.get_parent().find_children(prefix+"*", "MeshInstance3D", true, false)
+		if parts.size() != 2:
+			return false
+		for part: MeshInstance3D in parts:
+			var mat := part.material_override as ShaderMaterial
+			if not mat or mat.get_shader_parameter("surface_data") != texture:
+				return false
+			if not mat.get_shader_parameter("waxed" if canvas_part else "leather"):
 				return false
 			checked += 1
 	if checked != 20:

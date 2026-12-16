@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 import bpy
-from studio_cloth_detail import boot_front, cover_fold, leg_finish, reinforce, shade_clothing, trouser_grain
+from studio_cloth_detail import boot_front, boot_shaft, cover_fold, heel_counter, leg_finish, reinforce, shade_clothing, trouser_grain
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -621,6 +621,7 @@ def boots():
             grid(name+side, rows, mat, None, True)
             if name == "Boot":
                 toe_cap(side,rows,toe)
+                heel_counter(actor,side,rows,grid,tube,apply,toe,leather)
 
         outsole(sign, side, rubber)
         loft("Sole", [(-8.11,2.23,.7,.001,.001),(-8.11,2.23,.7,.57,1.34),
@@ -630,9 +631,7 @@ def boots():
                       (-7.62,2.23,.68,.56,1.28),(-7.47,2.23,.39,.55,1.01),
                       (-7.14,2.21,.06,.49,.63),(-6.87,2.16,.0,.48,.56),
                       (-5.85,1.98,-.04,.59,.65),(-5.78,1.98,-.04,.48,.53)], leather)
-        for y, x, w in [(-7.0,2.19,.53),(-6.63,2.12,.54),(-5.94,1.99,.64)]:
-            loft("Boot strap",[(y+h,x,0,w+r,w+.095+r) for h,r in
-                               [(-.09,-.055),(-.07,0),(.07,0),(.09,-.055)]], rubber)
+        boot_shaft(actor,sign,side,grid,tube,apply,facing,braid,leather)
         if actor != "Rook":
             boot_front(actor,sign,side,grid,tube,apply,facing,braid,leather)
 

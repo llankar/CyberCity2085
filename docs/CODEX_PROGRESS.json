@@ -134,7 +134,8 @@
         "v131 GPU Longshot and motion selection 47 passed 209 deselected. 30 rear samples. Godot 168 frames per pass.",
         "29 Oracle tests passed, 125 deselected in isolated Godot project. 32/32 native checks including all 28 Oracle leads.",
         "39 targeted GPU tests passed 127 deselected. Matrix 19 five Rook leads passed. Earlier combined run 264 passed 1 failed on the uniform floor assumption, fixed and 12 capture tests passed separately.",
-        "GPU stance, floor, cover, rotation selection: 19 passed, 147 deselected. Matrix 20, 10/10 native entries verified, 50 moves, 50 cover returns, 300 route stops."
+        "GPU stance, floor, cover, rotation selection: 19 passed, 147 deselected. Matrix 20, 10/10 native entries verified, 50 moves, 50 cover returns, 300 route stops.",
+        "38 GPU and geometry tests passed, 132 deselected. Four profile tests cover both legs. Full native matrix started."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -204,7 +205,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/harness131.png, back131.png, back-cover131.png, cast-five-v131.mp4 and arcade-five-v131.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cinch133.png, fold-oracle133.png, cast-five-v134.mp4 and arcade-five-v134.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/darts137.png, cast-turntable137.mp4, cast-five-v137.mp4, arcade-five-v137.png. Batch 36 verified at 32bbb19ef.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/feet138.png, cast-turntable138.mp4 and arrival-matrix-20/results.csv"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/feet138.png, cast-turntable138.mp4 and arrival-matrix-20/results.csv",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/boots139.png, cast-turntable139.mp4 and spin-check139.png"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -268,7 +270,8 @@
         "Full motion, cloth tension, lighting and final likeness still open.",
         "Refine biceps, oilskin texture and lower body. No final art approval.",
         "Refresh Rook map strips, refine individual leg silhouettes and transitions. Remaining 44 background concerns, full campaign and art validation open.",
-        "Refresh full matrix after movement changes. Review lower body fabric and shoe shapes in motion. Wraith stance unchanged. Art open."
+        "Refresh full matrix after movement changes. Review lower body fabric and shoe shapes in motion. Wraith stance unchanged. Art open.",
+        "Validate the full tactical matrix and close boot flex under motion. Current dialogue crops predate boots. Controller untested."
       ]
     },
     {
@@ -357,7 +360,8 @@
         "matrix-17 rechecked 122/122 PASS with 92 native sets. 11 capture tests passed. 67 strips visually inspected, 29 concerns.",
         "12 capture tests passed with GPU after correcting floor gradient test. Staged packaging 2 passed 18 deselected. 122 camera paths checked with zero grid escapes.",
         "12 capture tests passed. 122 notes match map, lead and exact image hashes. Camera rays checked over all routes. 44 rework, 78 motion pending.",
-        "GPU stance, floor, cover, rotation selection: 19 passed, 147 deselected. Matrix 20, 10/10 native entries verified, 50 moves, 50 cover returns, 300 route stops."
+        "GPU stance, floor, cover, rotation selection: 19 passed, 147 deselected. Matrix 20, 10/10 native entries verified, 50 moves, 50 cover returns, 300 route stops.",
+        "38 GPU and geometry tests passed, 132 deselected. Four profile tests cover both legs. Full native matrix started."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -396,7 +400,8 @@
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-17/results.csv and arrival-gpu-08/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/tech-market133.mp4, sweep133.png and cast-turntable135.mp4",
         "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-10/index.html, 94 baseline strips plus 28 fresh Oracle strips.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/feet138.png, cast-turntable138.mp4 and arrival-matrix-20/results.csv"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/feet138.png, cast-turntable138.mp4 and arrival-matrix-20/results.csv",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/boots139.png, cast-turntable139.mp4 and spin-check139.png"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -431,7 +436,8 @@
         "55 strips and all full motion reviews open. Rerun after changing Oracle.",
         "Grey patch remains in first shot. Individual stance and rear lighting, short corner view and robot still need art review.",
         "44 framing or scenery concerns. All 122 need full motion review, other formations and actual campaign still open.",
-        "Refresh full matrix after movement changes. Review lower body fabric and shoe shapes in motion. Wraith stance unchanged. Art open."
+        "Refresh full matrix after movement changes. Review lower body fabric and shoe shapes in motion. Wraith stance unchanged. Art open.",
+        "Validate the full tactical matrix and close boot flex under motion. Current dialogue crops predate boots. Controller untested."
       ]
     },
     {

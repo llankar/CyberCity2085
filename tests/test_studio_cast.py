@@ -1191,6 +1191,38 @@ def test_boot_tread_contact_and_grain(agent):
         assert max(v for _, v in contacts)-min(v for _, v in contacts) > .21
 
 
+@pytest.mark.parametrize("agent,back,front", [
+    ("longshot", .231, .238), ("rook", .295, .272),
+    ("oracle", .252, .281), ("null", .316, .280),
+])
+def test_shaft_profile_and_quarter_follow_the_shin(agent, back, front):
+    doc, vectors = studio_geometry(agent)
+    nodes = {node["name"]: node for node in doc["nodes"] if "mesh" in node}
+    for side in "LR":
+        for label in ("Boot shaft", "Boot belt", "Boot rim", "Quarter stitch"):
+            node = nodes[label+side]
+            attrs = doc["meshes"][node["mesh"]]["primitives"][0]["attributes"]
+            assert {"TEXCOORD_0", "COLOR_0"} <= attrs.keys()
+            names = [doc["nodes"][i]["name"] for i in doc["skins"][node["skin"]]["joints"]]
+            assert {names[j[0]] for j in vectors(attrs["JOINTS_0"])} == {"Shin"+side}
+            points = list(vectors(attrs["POSITION"], 3))
+            assert min(y for x,y,z in points) > .11
+            if label == "Boot shaft":
+                # Sample the sagittal section along the sloping shin.
+                centre = [(y,z) for x,y,z in points
+                          if abs(abs(x)-(.219-.168*(y-.11776))) < .004]
+                assert max(y for y,z in centre if z < -.06) == pytest.approx(back, abs=.004)
+                assert max(y for y,z in centre if z > .065) == pytest.approx(front, abs=.004)
+                uv = list(vectors(attrs["TEXCOORD_0"], 2))
+                assert max(u for u,v in uv)-min(u for u,v in uv) > .39
+        for label in ("Boot counter", "Boot heel welt", "Boot sole welt"):
+            node = nodes[label+side]
+            attrs = doc["meshes"][node["mesh"]]["primitives"][0]["attributes"]
+            names = [doc["nodes"][i]["name"] for i in doc["skins"][node["skin"]]["joints"]]
+            assert {names[j[0]] for j in vectors(attrs["JOINTS_0"])} == {"Foot"+side}
+            assert all(.012 < y < .08 for x,y,z in vectors(attrs["POSITION"], 3))
+
+
 @pytest.mark.parametrize("agent", ["rook", "oracle", "null", "longshot"])
 def test_sleeve_roots_blend_into_the_correct_arm(agent):
     doc, vectors = studio_geometry(agent)
