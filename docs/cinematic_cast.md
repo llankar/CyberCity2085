@@ -10,7 +10,7 @@ rendered comparison before signing off each agent.
 and publish the oldest five unpublished commits to origin/main in one
 fast-forward push. Repeat for each complete group of five. Keep any
 remainder local until the next group is ready. Verify the remote tip.
-The first thirteen groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef, 3e9082a79, 2cf6c612a, 156f89d48, b16006c24, acec31d8a and 58d9ffb9c.
+The first fourteen groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef, 3e9082a79, 2cf6c612a, 156f89d48, b16006c24, acec31d8a, 58d9ffb9c and 662f13d52.
 
 The five named tactical appearances in game/combat/godot_bridge.py match the
 five characters in the current roster. tests/test_studio_cast.py calls
@@ -510,3 +510,7 @@ The GLB stores the crown at V=0, so the former fade put warm stubble on top. Cor
 ### Tactical highlights and silver hair
 
 Compared Elevated Freeway, Riot Square, Data Vault and Holo Square at 3.7s. The tactical shader controls the combined highlights of sun and fill. With 4x MSAA, Null's crown sample at (821,233) covering 100 by 60 pixels went from 19.32% to 0.30% luminance at least 240. The opt-in GPU test checks this shot and the silver hue. Inspected frames 62, 69, 76 and 85 of null-freeway-v44.mp4. Oracle still has an opening between raised locks. Longshot needs more surface detail on his shoulders.
+
+### Longshot v22 upper body
+
+Shaped both deltoids in the diagonal rest pose before fitting the vest. The exported mesh test measures taper and the change in depth along both arms. Skin now uses a second grain scale in rest space below the neck. Discarded the first noisy pass after checking Riot Square. Compared the tattoo and armholes in longshot-arms-v22.png, then frames 7, 68 and 151 in colour and clay and the male_49 portrait. The collar still sits low against the reference and the bent elbow needs further work. Fourteenth group pushed and verified at 662f13d52.

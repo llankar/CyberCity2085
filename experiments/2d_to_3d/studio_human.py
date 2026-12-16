@@ -83,6 +83,18 @@ def sculpt(x, y, z):
         x += side*(.82*across*delta+.11*sleeve)
         y += .57*across*delta+.135*bell((u-1.89)/.56)*bell((y-5.6)/.49)
         z += (z-.14)*(delta+.18*sleeve*bell((along-1.18)/.55))
+        # Taper the outer deltoid into its insertion, letting the biceps
+        # peak further down the front. Keep the armpit and cuff fixed.
+        outer = smooth(-.12,.36,across)
+        anterior = smooth(.08,.47,z)
+        cap = bell((along-.32)/.48)*outer
+        insertion = bell((along-.87+.33*across)/.19)*outer
+        offset = sleeve*(.065*cap-.048*insertion)
+        x += side*.82*offset
+        y += .57*offset
+        z += sleeve*anterior*(.064*bell((along-1.27)/.44)
+                               -.055*bell((along-.77+.39*across)/.17)
+                               +.042*cap)
         # Smooth the base mesh's lower chest bulge into the rib cage.
         trunk = smooth(1.98,1.42,u)
         front = smooth(.35,.94,z)

@@ -61,6 +61,16 @@ void fragment(){
 	freckles *= 1.-smoothstep(.002,.006,footprint);
 	vec3 base = complexion * (1.+.14*pores*visible+.042*freckles);
 	float mottling = skin_noise(st*49.)+.55*skin_noise(st*147.);
+	// Below the neck, use a coarser scale that survives the moving camera.
+	// Rest-space coordinates keep the surface attached during arm swing.
+	float body = (1.-smoothstep(.41,.54,COLOR.g))*(1.-mask);
+	vec2 body_uv = vec2(.44335*(UV.x-.5),COLOR.g);
+	float rest_z = has_ink && UV.x < -.077 ? .18*UV.y : UV2.y-.5;
+	body_uv.x += sign(UV.x-.5)*smoothstep(.35,.8,abs(UV.x-.5))*rest_z*.72;
+	float grain_fade = 1.-smoothstep(.003,.008,length(fwidth(body_uv)));
+	float body_grain = skin_noise(body_uv*155.)*grain_fade;
+	float flush = skin_noise(body_uv*23.)+.55*body_grain;
+	base *= 1.+body*(vec3(.06,.099,.12)*flush+.065*body_grain);
 	float ear = side*smoothstep(.094,.16,depth)*(1.-smoothstep(.048,.081,abs(COLOR.g-.694)));
 	base *= 1.+side*(.091*mottling+.04*freckles);
 	base *= mix(vec3(1.),vec3(1.065,.94,.93),ear);
@@ -113,5 +123,6 @@ void fragment(){
 	SPECULAR *= .50;
 	ALBEDO *= .87;
 #endif
-	NORMAL = studio_bump(VERTEX,NORMAL,pores*visible,.000062*temple);
+	ROUGHNESS = clamp(ROUGHNESS+.06*body*flush,.32,.96);
+	NORMAL = studio_bump(VERTEX,NORMAL,pores*visible*temple+.28*body_grain*body,.000062);
 }

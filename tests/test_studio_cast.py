@@ -275,6 +275,27 @@ def test_studio_crown_has_hair_above_the_zero_v_pole(agent):
     assert coverage > 20, (agent, coverage)
 
 
+def test_longshot_deltoid_tapers_into_the_upper_arm():
+    meshes, vectors = facial_meshes("longshot")
+    attrs = meshes["LongshotBody"]["primitives"][0]["attributes"]
+    for sign in (-1, 1):
+        # Cross sections in centimetres along the diagonal rest pose.
+        arm = []
+        for x, y, z in vectors(attrs["POSITION"], 3):
+            if sign*x <= .17:
+                continue
+            dx, dy = sign*x*100-19, y*100-134.176
+            arm.append((.57*dx-.82*dy, .82*dx+.57*dy, z*100))
+        sections = []
+        for distance in (4.5, 7, 12):
+            ring = [(width, depth) for along, width, depth in arm if abs(along-distance) < .9]
+            assert len(ring) > 40
+            sections.append(tuple(map(max, zip(*ring))))
+        cap, junction, biceps = sections
+        assert cap[0] > junction[0] > biceps[0]
+        assert .5 < min(cap[1], biceps[1])-junction[1] < 1.6
+
+
 def test_null_expression_shapes_are_local_and_pull_in_opposite_directions():
     meshes, vectors = facial_meshes("null")
     face = meshes["NullBody"]
