@@ -851,3 +851,9 @@ Run python -m pytest -q tests/test_studio_cast.py -k 'null or studio_clothing or
 Raised and flared the padded stand around the ear and joined both cut edges with a rounded leather return. Frame 132 in null-detail51.png shows the v50 and v51 differences. Billboard Avenue returned to the board and the three frames in set-115-5-edge.png show the coat on approach. A visible gap remains under the outer guard.
 
 Run python -m pytest -q tests/test_studio_cast.py -k 'dialogue_motion or null or studio_clothing or surface_data'. 42 passed, zero failed or skipped, 105 deselected. An initial assertion identified the flexible lapel below 1.2464 m. The revised check verifies rigid weights above 1.26 m, with all hoop samples above 1.30 m. Head and chest transforms over 168 poses keep sampled hoop and upper collar vertices at least 8 mm apart. This does not measure continuous surface distance. Colour and clay captures both decoded to 168 frames at 1080p. Unrelated gamepad warning during capture.
+
+### Null collar supports v116
+
+Three individually fitted leather pads close the separation between the metal plates and their facing. The tips now sit below the rolled top. The new proximity check samples each third of each pad against the matching plate and facing, plus the 168 pose check now includes pads and rebates. 43 passed with the v115 command. CYBERCITY_TEST_STUDIO_GPU=1 and python -m pytest -q tests/test_studio_native_cast.py -k 'freeway_silver or billboard' added three passes. Zero failures or skips, 169 deselected across both selections.
+
+Reviewed profiles116/paired.png, null-detail52.png, null-dialogue-v52-review.png, cuts116.png and arcade-five-v116.png. The crown and fringe still read as parallel strands, particularly in profile. The 35 second compilation is silent. The latest full tactical inventory is still v112, not a validation of these changes on all maps. GPU reported an unrelated gamepad warning.

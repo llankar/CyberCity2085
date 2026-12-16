@@ -17,9 +17,11 @@ func review() -> void:
 	var chest := rig.find_bone("Chest")
 	var bins := {}
 	var hoops := PackedVector3Array()
-	for label in ["Raised collar","Collar roll","Collar guard","Collar facing","Collar lip","Collar cord","Stud hoop"]:
+	var counts := {"Stud hoop":4, "Collar pad":3, "Collar guard":3, "Collar rebate":6}
+	for label in ["Raised collar","Collar roll","Collar guard","Collar pad","Collar rebate",
+			"Collar facing","Collar lip","Collar cord","Stud hoop"]:
 		var parts: Array[Node] = shot.find_children(label+"*", "MeshInstance3D", true, false)
-		if parts.size() != (4 if label == "Stud hoop" else (3 if label == "Collar guard" else 2)):
+		if parts.size() != counts.get(label,2):
 			push_error("Missing trim "+label+" found "+str(parts.size()))
 			quit(1)
 			return

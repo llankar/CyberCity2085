@@ -71,14 +71,23 @@ def storm_roll(fold, side, fabric):
 def collar_guard(fold):
     """Null's left collar has a stepped graphite edge above the yellow webbing."""
     graphite = material("Brushed graphite",(.071,.098,.115))
+    gasket = material("Compressed leather",(.019,.023,.032))
     for i,(start,end) in enumerate(((.009,.12),(.133,.256),(.269,.43))):
         # Clip the corners and roll the metal back towards the leather.
-        def surface(u,v,lift):
+        def surface(u,v,lift,backing=False):
             corner = .19*smooth(.28,0,min(v,1-v))
             a = start+(end-start)*(corner+u*(1-2*corner))
-            h = .60+.085*i+(.39-.067*i)*v+.044*(u-.5)
+            # Keep each tip under the turned lip, including the rear plate.
+            h = .60+.085*i+(.35-.085*i)*v+.038*(u-.5)
+            if backing:
+                return fold(a,h,.096+lift)
             bevel = smooth(0,.14,min(u,v,1-u,1-v))
             return fold(a,h,.153+.057*bevel+lift)
+        # A separate compressible layer bridges the facing and each plate.
+        # Leave a narrow reveal at the bevel without a line of daylight.
+        pad = [[surface(u,v,0,True) for u in np.linspace(.035,.965,17)]
+               for v in np.linspace(.045,.955,19)]
+        panel("Collar pad",pad,gasket,.012,"Chest")
         rows = [[surface(u,v,0) for u in np.linspace(0,1,18)]
                 for v in np.linspace(0,1,19)]
         panel("Collar guard",rows,graphite,.012,"Chest")

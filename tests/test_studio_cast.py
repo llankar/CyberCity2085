@@ -1340,7 +1340,7 @@ def test_null_collar_and_earrings_use_the_rigid_frames_in_the_motion_check():
     for node in doc["nodes"]:
         part = node["name"].split(".")[0]
         if part not in ("Raised collar", "Collar roll", "Collar facing", "Collar lip",
-                        "Collar cord", "Collar guard", "Stud hoop"):
+                        "Collar cord", "Collar guard", "Collar pad", "Collar rebate", "Stud hoop"):
             continue
         attrs = doc["meshes"][node["mesh"]]["primitives"][0]["attributes"]
         names = [doc["nodes"][i]["name"] for i in doc["skins"][node["skin"]]["joints"]]
@@ -1352,6 +1352,28 @@ def test_null_collar_and_earrings_use_the_rigid_frames_in_the_motion_check():
         if part == "Collar roll":
             heights.append(max(y for x, y, z in vectors(attrs["POSITION"], 3)))
     assert len(heights) == 2 and all(1.51 < y < 1.53 for y in heights)
+
+
+def test_null_collar_pads_bridge_the_facing_and_all_three_plates():
+    from math import dist
+
+    meshes, vectors = facial_meshes("null")
+
+    def points(name):
+        attrs = meshes[name]["primitives"][0]["attributes"]
+        return list(vectors(attrs["POSITION"], 3))
+
+    facing = [p for name in meshes if name.startswith("Collar facing")
+              for p in points(name) if p[0] > 0 and p[1] > 1.32]
+    for suffix in ("", ".001", ".002"):
+        pad = points("Collar pad"+suffix)
+        plate = points("Collar guard"+suffix)
+        # Compare over the pad height so a single touching corner cannot pass.
+        lo, hi = min(p[1] for p in pad), max(p[1] for p in pad)
+        for band in range(3):
+            samples = [p for p in pad if band <= 3*(p[1]-lo)/(hi-lo) < band+1]
+            for layer in (plate, facing):
+                assert min(dist(p,q) for p in samples for q in layer) < .003
 
 
 def test_null_collar_has_recessed_cross_stitching_on_both_sides():

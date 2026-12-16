@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Trente groupes publies et verifies jusqu'a d82aeaa6d. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-NULL-STUDIO / CINE-MATERIALS IN_PROGRESS. v116. Supports en cuir sous les trois plaques du col de Null. 46 tests passes. Profils et montage 1080p compares.
+
 - CINE-NULL-STUDIO / CINE-MATERIALS IN_PROGRESS. v115. Col de Null rehausse et borde. Controle des creoles sur 168 images. 42 tests passes.
 
 - CINE-NULL-STUDIO / CINE-MATERIALS IN_PROGRESS. v114. Null, galons ocre en relief avec surpiqures et usure filtree. 41 tests passes. Cinq portraits compares, validation artistique ouverte.

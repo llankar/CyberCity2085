@@ -117,7 +117,8 @@
         "v106 oracle or tactical_studio_rigs or cover_fold or null 60 passed 83 deselected. Snap test rerun after simplification passed.",
         "v107 GPU test_studio_cast -k wraith 14 passed 130 deselected. Measured receiver envelope through 168 poses. Apartment Block ARRIVAL_RETURN.",
         "v114 Blender Null export, 38 cast tests and 3 native checks passed with GPU enabled. 171 deselected. 168 frames per clip, reel 840.",
-        "v115: 42 passed, 105 deselected. GPU Billboard Avenue return. Both 168 frame 1080p movies decoded."
+        "v115: 42 passed, 105 deselected. GPU Billboard Avenue return. Both 168 frame 1080p movies decoded.",
+        "v116: 43 cast tests, 3 native checks passed, 169 deselected. Rebuilt Null.blend, GLB and 168 frame 1080p colour and clay clips, 840 frame cast reel."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -173,7 +174,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oil-comparison106.png, oracle-final106-CoverStudy.png, oracle-dialogue-v45.mp4, oracle-dialogue-v45-clay.mp4, arcade-five-v106.png and cast-five-v106.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/listen107.log, wraith-detail23.png, wraith-dialogue-v23.mp4, wraith-dialogue-v23-clay.mp4, arcade-five-v107.png, cast-five-v107.mp4 and set-107-wraith-7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-dialogue-v50.mp4 and -clay.mp4, null-detail50.png, arcade-five-v114.png, cast-five-v114.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-dialogue-v51.mp4, null-dialogue-v51-clay.mp4, null-detail51.png, set-115-5-edge.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-dialogue-v51.mp4, null-dialogue-v51-clay.mp4, null-detail51.png, set-115-5-edge.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-dialogue-v52.mp4, null-detail52.png, profiles116/paired.png, cast-five-v116.mp4 and arcade-five-v116.png"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -223,7 +225,8 @@
         "Inspect chest creases in other light, collar silhouettes and Wraith mask. Refresh map matrix after cast changes.",
         "Less reflective than Arcade. Apartment Block hand silhouette reads open. Check intro composition, other maps, coat shadows and remaining coverage.",
         "Inspect coat folds under raised arms, match portrait collar volume, finish full bodies and equipment, review all missions.",
-        "Fit backing under the stepped collar guard. Continue tactical and cast reviews."
+        "Fit backing under the stepped collar guard. Continue tactical and cast reviews.",
+        "Soften the silver fringe, check shoulders and garments in motion. Retest mission coverage before approval."
       ]
     },
     {
@@ -857,7 +860,8 @@
         "v92. 97 studio tests during iteration. After final Oracle flap, 22 passed 169 deselected on sleeve, dialogue_motion, oracle_back_flap, holo_square, tactical_studio_rigs, native_studio_cast, cover_fold or oracle_shot. Staged mission 1 passed 18 deselected. No final failures or skips.",
         "v100: 202 passed, 0 failed or skipped in three studio modules (185+17). Both new dialogue and clay pairs 168 frames at 1080p. Six necklace samples, four cuts and two tactical strips inspected.",
         "v114 Blender Null export, 38 cast tests and 3 native checks passed with GPU enabled. 171 deselected. 168 frames per clip, reel 840.",
-        "v115: 42 passed, 105 deselected. GPU Billboard Avenue return. Both 168 frame 1080p movies decoded."
+        "v115: 42 passed, 105 deselected. GPU Billboard Avenue return. Both 168 frame 1080p movies decoded.",
+        "v116: 43 cast tests, 3 native checks passed, 169 deselected. Rebuilt Null.blend, GLB and 168 frame 1080p colour and clay clips, 840 frame cast reel."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Null.blend",
@@ -880,7 +884,8 @@
         "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend and Null.blend. E:/CyberCity2085-3d-runtime/previews/longshot-closeup/seam96.png, reach96-oracle.png, cycle92-oracle.png, cycle92-null.png, oracle-dialogue-v39.mp4, null-dialogue-v46.mp4 and clay counterparts, cast-five-v92.mp4, cuts92.png and arcade-five-v92.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{cast-five-v100.mp4,arcade-five-v100.png,null-detail48.png,null-collar100.png,wraith-detail20.png,set-100-null.png,set-100-wraith-7.png}",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-dialogue-v50.mp4 and -clay.mp4, null-detail50.png, arcade-five-v114.png, cast-five-v114.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-dialogue-v51.mp4, null-dialogue-v51-clay.mp4, null-detail51.png, set-115-5-edge.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-dialogue-v51.mp4, null-dialogue-v51-clay.mp4, null-detail51.png, set-115-5-edge.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-dialogue-v52.mp4, null-detail52.png, profiles116/paired.png, cast-five-v116.mp4 and arcade-five-v116.png"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -899,7 +904,8 @@
         "Check sleeve joins under stronger reach and impact angles. Review rear oilskin detail, current campaign builds and alternative teams. 0 of 5 final artistic approvals.",
         "Review Oracle front locks, Wraith mask proportions and five-agent material consistency. Current full 122 mission matrix and packaged campaign still open.",
         "Inspect coat folds under raised arms, match portrait collar volume, finish full bodies and equipment, review all missions.",
-        "Fit backing under the stepped collar guard. Continue tactical and cast reviews."
+        "Fit backing under the stepped collar guard. Continue tactical and cast reviews.",
+        "Soften the silver fringe, check shoulders and garments in motion. Retest mission coverage before approval."
       ]
     },
     {
