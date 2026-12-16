@@ -114,6 +114,32 @@ def shoulder_lining(side, strap):
         tube("Yoke piping",[row[2] for row in edge_rows],.012,edge)
 
 
+def shoulder_scales(strap):
+    """Two chamfered scales following the rolled leather shoulder."""
+    for start, span in ((.53,.32),(.965,.34)):
+        def surface(u, v, lift=0):
+            corner = max(0.,abs(v-.5)-.28)
+            f = .5+(u-.5)*(.88-1.10*corner)
+            t = start+span*v+.068*(u-.5)
+            # Crown the metal over the webbing and turn down all four edges.
+            bevel = smooth(0,.12,min(u,1-u,v,1-v))
+            crown = .038*math.sin(math.pi*u)
+            return strap(t,f,.159+.047*bevel+crown+lift)
+
+        rows = [[surface(u,v) for u in np.linspace(0,1,29)]
+                for v in np.linspace(0,1,21)]
+        panel("Shoulder panels",rows,plate,.008)
+        # A recessed dark bed gives the enamel its own silhouette.
+        for label,margin,lift,dye in [("Scale recess",0,.048,web),
+                                      ("Scale enamel",.045,.076,violet)]:
+            stripe = [[surface(u,v,lift) for u in np.linspace(.18+margin,.62-margin,13)]
+                      for v in np.linspace(.27+margin*2,.73-margin*2,9)]
+            panel(label,stripe,dye,.003)
+        sphere("Stud shoulder",surface(.785,.5,.047),(.036,.035,.036),steel,torso)
+        tube("Scale notch",[surface(.785,v,.082) for v in np.linspace(.44,.56,6)],
+             .008,web,torso)
+
+
 def harness_slider(side, strap):
     # Keep the metal planar in the local tangent frame, even where the
     # webbing rolls around the clavicle. All dimensions in decimetres.
@@ -271,9 +297,7 @@ for side in [-1,1]:
              zip(np.linspace(3.92,4.35,20),np.linspace(a,b,20))],.012,edge,torso)
     for t in (3.92,4.35):
         tube("Harness bartack",[strap(t,f,.134) for f in np.linspace(.24,.76,19)],.012,edge,torso)
-    for t in (.58,1.02):
-        panel("Shoulder panels",cut(t,t+.232,.105,.895,.15,9),plate,.007)
-        tube("Tab",[strap(t+.13,f,.195) for f in np.linspace(.17,.43,9)],.023,violet)
+    shoulder_scales(strap)
 
     for index,(top,bottom) in enumerate([(-.38,-1.19),(-1.39,-1.97),(-2.09,-2.61)]):
         # Clipped corners, raised perimeter, fasteners and recessed centre.

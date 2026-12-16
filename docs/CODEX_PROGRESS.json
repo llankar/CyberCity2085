@@ -81,7 +81,8 @@
         "GPU enabled pytest tests/test_studio_cast.py tests/test_longshot_studio.py 127 passed, zero failed or skipped, including hip weights, knee clearance and material assignment.",
         "GPU studio cast and Longshot 131 passed, 0 failed or skipped. Four GLB checks for shell, trim and sleeve isolation. Godot checks fold weight across 33 cover samples per human.",
         "131 passed in studio cast and Longshot with GPU, then 10 targeted passes including 2 new invalid request cases and rig release checks. Zero skipped or failed in those runs.",
-        "GPU studio cast, Longshot and selected native tests 162 passed, 22 deselected, 0 failed or skipped. Includes bilateral seat weighting and panel tests."
+        "GPU studio cast, Longshot and selected native tests 162 passed, 22 deselected, 0 failed or skipped. Includes bilateral seat weighting and panel tests.",
+        "31 Longshot tests passed, 106 deselected. Measured bilateral location and depth of shoulder shells. Colour and clay 1920x1080 168 frames at 24 fps each."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -115,7 +116,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-tailoring75.png, oracle-flank75.png, {rook,oracle,null,longshot}-Walk-legs75.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-fold77.png and {oracle,rook,null,longshot}-CoverStudy-legs77.png, compare legs75.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-release79.png and {rook,oracle,null,longshot}-CoverStudy-legs79.png. First front standing crop v75 vs v77 channel MAE below 0.00002/255. Cover vs start of release identical.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-hips82.png and {rook,oracle,longshot,null}-CoverStudy-legs82.png. Editable Blender projects and GLBs rebuilt."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-hips82.png and {rook,oracle,longshot,null}-CoverStudy-legs82.png. Editable Blender projects and GLBs rebuilt.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-finish-v32.png and longshot-dialogue-v32.mp4 with -clay.mp4. Longshot.blend rebuilt."
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -143,7 +145,8 @@
         "Sampled CoverStudy at 7/8 in {oracle,null,rook,longshot}-CoverStudy-legs75.png. Thigh obscures front jacket hem. Correct hem deformation, rear tailoring, torso silhouettes and campaign playback. Artistic validation open.",
         "Check release from cover and impact, standing render, movement in campaign. Some undershirt visible at the sides, angular hip bend remains.",
         "Check angular upper thigh and hems in campaign. Production package and overall artistic gate still open.",
-        "Upper front thigh still angular, test full map matrix and package."
+        "Upper front thigh still angular, test full map matrix and package.",
+        "Check outer hardware in mission lighting. Enamel is brighter than Arcade, clothing approval pending."
       ]
     },
     {
@@ -723,7 +726,8 @@
         "38 passed, 117 deselected. Initial windowed GPU tests failed twice at 1920x1057. Borderless rerun passed at 1920x1080. Reopened Longshot.blend and checked five Depth meshes with 237648 vertices. Reviewed 168 frames per film by sampling and the four montage cuts.",
         "43 passed, 115 deselected. Initial conflicting lip controls on frame 56 resolved before the first syllable. Reopened Blender shape keys. 168 gaze samples, arrival focus and skip. 168 frames per film, reviewed cuts of 840 frame compilation.",
         "Studio cast, Longshot and native tests including GPU lip captures and interruptions, 150 + 15 passed in complementary selections, zero skipped or failed.",
-        "Three studio test files including GPU, complementary selections 162 + 22 = 184 passed. 19 separate packaging passes. Verified SHA256 matches of all five rendered GLBs with project. ffprobe checked 10 individual videos and 840 frame edit."
+        "Three studio test files including GPU, complementary selections 162 + 22 = 184 passed. 19 separate packaging passes. Verified SHA256 matches of all five rendered GLBs with project. ffprobe checked 10 individual videos and 840 frame edit.",
+        "31 Longshot tests passed, 106 deselected. Measured bilateral location and depth of shoulder shells. Colour and clay 1920x1080 168 frames at 24 fps each."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-studio.mp4",
@@ -751,7 +755,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ sweep70.png, longshot-dialogue-v26.mp4, longshot-dialogue-v26-clay.mp4, longshot-v26-arcade.png, cast-five-v70.mp4, cuts70.png, hair70c.gd, hair-detail70c.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ gaze71.txt, compare29.png, mouths28.png, mouths29.png, longshot-dialogue-v29.mp4, longshot-dialogue-v29-clay.mp4, longshot-v29-arcade.png, cast-five-v71.mp4, cuts71.png, prop-longshot71-strip.png (before lip adjustment).",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-five-v73.mp4, probe73.png, ab73.png, lips73.png, rook-v43-arcade.png, oracle-v33-arcade.png, null-v44-arcade.png, longshot-v30-arcade.png, dress73-Idle.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-five-v83.mp4, arcade-five-v83.png, cuts83.png, lips83.png. Rook v44, Oracle v34, Null v45, Longshot v31, Wraith v18, colour and clay."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-five-v83.mp4, arcade-five-v83.png, cuts83.png, lips83.png. Rook v44, Oracle v34, Null v45, Longshot v31, Wraith v18, colour and clay.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-finish-v32.png and longshot-dialogue-v32.mp4 with -clay.mp4. Longshot.blend rebuilt."
       ],
       "remaining": [
         "Break up regular crown locks, vary gaze and develop distinct vowel poses. Recheck against the Arcade reference before artistic acceptance.",
@@ -764,7 +769,8 @@
         "Locks still visibly tubular at macro scale. Review softer tips and expression asymmetry against the actual portrait. Check additional camera distances and packaged build.",
         "Correct residual tooth line on other human faces. Longshot still has a strongly furrowed painted brow, and rounded vowels need further visual review.",
         "Review dark lip corners, wardrobe and silhouette in motion, campaign and packaged coverage. Artistic approval pending.",
-        "Artistic approval still open. Refine collar folds and shoulder construction against Arcade references. Review dark mouth corners, hair response and campaign intros."
+        "Artistic approval still open. Refine collar folds and shoulder construction against Arcade references. Review dark mouth corners, hair response and campaign intros.",
+        "Check outer hardware in mission lighting. Enamel is brighter than Arcade, clothing approval pending."
       ]
     },
     {

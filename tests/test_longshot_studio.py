@@ -92,6 +92,14 @@ def test_sleeveless_vest_follows_arcade_silhouette(studio_document):
     assert len(bounds("Armhole binding")) == 4
     assert len(bounds("Harness band")) == 6
     assert len(bounds("Yoke padding")) == 2
+    for label in ("Shoulder panels", "Scale recess", "Scale enamel", "Scale notch"):
+        parts = bounds(label)
+        assert len(parts) == 4
+        assert sum(b["max"][0] < -.09 for b in parts) == 2
+        assert sum(b["min"][0] > .09 for b in parts) == 2
+        assert all(1.35 < b["min"][1] < b["max"][1] < 1.45 for b in parts)
+        if label == "Shoulder panels":
+            assert all(b["max"][2]-b["min"][2] > .04 for b in parts)
     assert len(bounds("Yoke gusset")) == 4
     lining = bounds("Yoke lining")
     assert len(lining) == 2
