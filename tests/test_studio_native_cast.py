@@ -189,6 +189,20 @@ def test_arrival_pavement_under_cutaway(tmp_path, filename, actor):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+@pytest.mark.parametrize("filename,actor,flags,box", [
+    ("city_interior_command_deck.png", "wraith-7", [], (1590, 715, 1770, 820)),
+    ("cybercity_inner_07_corporate_lobby.png", "longshot", ["--office"], (409, 560, 544, 642)),
+])
+def test_table_bases_and_thresholds(tmp_path, filename, actor, flags, box):
+    from PIL import Image, ImageStat
+
+    closing_frame(tmp_path, filename, actor, "--check-bases", "--check-apron", *flags)
+    with Image.open(tmp_path / "shot-0.54.png") as shot:
+        patch = shot.crop(box).convert("L")
+        assert ImageStat.Stat(patch).stddev[0] > 4
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_substation_arrival_grating_and_cabinet_return(tmp_path):
     from PIL import Image, ImageStat
 

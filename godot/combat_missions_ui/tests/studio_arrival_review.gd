@@ -214,6 +214,26 @@ func run() -> void:
 			quit(1)
 			return
 	var furniture: Array = intro.dressed.duplicate()
+	var bases: Array = intro.table_bases.duplicate()
+	if "--check-bases" in args:
+		if bases.size() != (2 if "--office" in args else 1):
+			push_error("Missing table bases")
+			quit(1)
+			return
+		var legs := stage.find_children("* leg*","MeshInstance3D",true,false)
+		for base: MeshInstance3D in bases:
+			var plate := base.global_transform*base.get_aabb()
+			var feet: Vector2 = base.material_override.get_shader_parameter("feet")
+			var contacts_found := 0
+			for leg: MeshInstance3D in legs:
+				var box := leg.global_transform*leg.get_aabb()
+				var delta := (box.get_center()-plate.get_center()).abs()
+				if Vector2(delta.x,delta.z).distance_to(feet) < .02 and absf(plate.end.y-box.position.y)<.001:
+					contacts_found += 1
+			if contacts_found != 4 or absf(plate.position.y+.025) > .001:
+				push_error("Table contact mismatch: %d feet" % contacts_found)
+				quit(1)
+				return
 	var cushions: Dictionary = intro.cushion_sources.duplicate()
 	if "--check-cushions" in args:
 		var north := 0
@@ -382,6 +402,11 @@ func run() -> void:
 		push_error("Arrival pavement leaked onto the board")
 		quit(1)
 		return
+	for base in bases:
+		if is_instance_valid(base):
+			push_error("Table base remained on the board")
+			quit(1)
+			return
 	for part in cushions:
 		if part.mesh != cushions[part]:
 			push_error("Safehouse sofa mesh was not restored")

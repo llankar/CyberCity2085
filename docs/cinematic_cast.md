@@ -1111,3 +1111,7 @@ Traced the blur to the north edge of the west track bed. Limited a worn platform
 ### Power Substation v176
 
 Ray at 90 percent width and 77 percent height hit the blurred west wall footprint. Installed a local grating and console trim. Lit the two casing surfaces and left the original top artwork untouched. Reviewed 20 samples of the 111-frame 1080p24 silent film including return and checked removal of overrides. Ground artwork still soft. Gallery hashes verified across 122 entries, no full campaign run or artistic signoff. Controller calibration unavailable.
+
+### Command Deck and Corporate Lobby v177
+
+Added shot-local bases beneath three tables. Enlarged the Command Deck plate after the initial crop exposed a brown blur. Checked twelve contacts, threshold removal and base disposal. Removed a near partition from the opening view of Wraith-7. Reviewed 20 samples per 111-frame silent 1080p24 clip through board reveal. The illustrated top and Longshot arm grain still merit a close look. Mixed gallery contains 122 verified hashes. No controller validation or full campaign replay.

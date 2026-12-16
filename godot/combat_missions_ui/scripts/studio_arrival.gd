@@ -25,6 +25,7 @@ var apron: MeshInstance3D
 var street: MeshInstance3D
 var dressed: Array[MeshInstance3D] = []
 var cushion_sources := {}
+var table_bases: Array[MeshInstance3D] = []
 var dressed_surfaces: Dictionary = {}
 var foundations: Array[MeshInstance3D] = []
 var market_deck: MeshInstance3D
@@ -171,6 +172,7 @@ func begin(scene: Node) -> bool:
 			entry.group.show()
 	fit_opening()
 	var holo_square: bool = scene.handoff.get("map",{}).get("key","") == "city-district-city-district-holo-square"
+	var deck: bool = scene.handoff.get("map",{}).get("key","") == "city-interior-city-interior-command-deck"
 	# Sweep the framing once so scenery stays stable during the dolly.
 	for i in range(9):
 		frame_shot(i * .5)
@@ -181,6 +183,8 @@ func begin(scene: Node) -> bool:
 				# At Holo Square the west facade runs alongside the last
 				# step. Keep a shoulder of breathing room in the portrait.
 				var margin := .56 if holo_square and entry.group.name == &"Occludable_building_west" else .19
+				if deck and entry.group.name == &"Occludable_west_bays":
+					margin = .78
 				var bounds := box.grow(margin)
 				if bounds.intersects_segment(camera.position, actor.position+Vector3.UP*.48) != null or bounds.intersects_segment(camera.position, actor.position+Vector3.UP*1.72) != null:
 					if entry.group in tactical_cutaways:
@@ -214,9 +218,15 @@ func dress_scenery(stage: SubViewport) -> void:
 			floor_name = "Original interior floor"
 		"city-industrial-city-industrial-power-substation":
 			floor_name = "Substation source ground"
+		"city-interior-city-interior-command-deck","city-interior-cybercity-inner-07-corporate-lobby":
+			floor_name = "Original interior floor"
 	for part: MeshInstance3D in stage.find_children("*","MeshInstance3D",true,false):
 		if not part.is_visible_in_tree() or part.material_override or not part.mesh:
 			continue
+		if ((map_key == "city-interior-city-interior-command-deck" and part.name == &"west_middle_table worktop")
+				or (map_key == "city-interior-cybercity-inner-07-corporate-lobby"
+				and part.name in [&"office_nw_table worktop",&"office_nw_desk worktop"])):
+			table_bases.append(preload("res://scripts/studio_table_base.gd").build(part,stage))
 		if map_key == "city-industrial-city-industrial-power-substation":
 			industrial.dress_switchgear(part)
 		if map_key == "city-interior-city-interior-blacksite-lab":
@@ -286,7 +296,11 @@ func dress_scenery(stage: SubViewport) -> void:
 		if (not apron and source and source.albedo_texture and not part.material_overlay
 				and not floor_name.is_empty() and part.name == "Plane" and source.resource_name == floor_name):
 			var tiles := ShaderMaterial.new()
-			if floor_name in ["Original interior floor","Substation source ground"]:
+			if map_key in ["city-interior-city-interior-command-deck","city-interior-cybercity-inner-07-corporate-lobby"]:
+				tiles.shader = preload("res://shaders/studio_threshold.gdshader")
+				tiles.set_shader_parameter("office",map_key.ends_with("-lobby"))
+				tiles.set_shader_parameter("grain",preload("res://scripts/studio_materials.gd").texture_for("alloy"))
+			elif floor_name in ["Original interior floor","Substation source ground"]:
 				tiles.shader = (preload("res://shaders/studio_substation.gdshader") if floor_name == "Substation source ground"
 					else preload("res://shaders/studio_platform.gdshader"))
 				tiles.set_shader_parameter("steel",preload("res://scripts/studio_materials.gd").texture_for("alloy"))
@@ -597,6 +611,9 @@ func finish(natural_end := false) -> void:
 	for part in cushion_sources:
 		part.mesh = cushion_sources[part]
 	cushion_sources.clear()
+	for base in table_bases:
+		base.free()
+	table_bases.clear()
 	for wall in dressed_surfaces:
 		wall.set_surface_override_material(dressed_surfaces[wall],null)
 	dressed_surfaces.clear()
