@@ -1031,6 +1031,9 @@ def test_cover_fold_moves_coat_and_trim_without_dragging_sleeves(agent):
         assert folded.count("Rain pocket seam") == 8
     if agent == "null":
         assert "Jacket quilting" in folded
+        for label in ("Pocket facing", "Pocket slider", "Pocket pull", "Pocket tab stitch"):
+            assert folded.count(label) == 2, label
+        assert folded.count("Pocket welt") == folded.count("Pocket topstitch") == 4
 
 
 @pytest.mark.parametrize("agent", ["rook", "oracle", "null", "longshot"])

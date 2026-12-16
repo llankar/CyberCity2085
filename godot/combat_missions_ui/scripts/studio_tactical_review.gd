@@ -548,6 +548,18 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 		push_error("Expected 20 lower garment parts, found " + str(checked))
 		return false
 	print("LOWER_GARMENTS ",identity," ",checked)
+	if identity == "null":
+		for label: String in ["Pocket slider", "Pocket pull", "Pocket welt", "Zip tooth"]:
+			var pieces := rig.get_parent().find_children(label+"*", "MeshInstance3D", true, false)
+			var finish := "alloy" if label in ["Pocket slider","Zip tooth"] else "hide"
+			var expected := 1 if label == "Zip tooth" else (4 if label == "Pocket welt" else 2)
+			if pieces.size() != expected:
+				return false
+			for piece: MeshInstance3D in pieces:
+				if piece.material_override.get_shader_parameter("surface_data") != surfaces.texture_for(finish):
+					return false
+				if piece.find_blend_shape_by_name("CoverFold") < 0:
+					return false
 	var front: String = {"oracle":"Shin plate","rook":"Boot guard","longshot":"Boot tongue","null":"Boot gaiter"}[identity]
 	for label: String in [front, "Thigh inset", "Boot cap", "Flex dart", "Slant welt", "Pocket binding"]:
 		var finish := "hide"

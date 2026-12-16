@@ -14,6 +14,11 @@ static func texture_for(kind: String) -> Texture2D:
 	return textures[kind]
 
 static func garment(part: String, actor: String) -> String:
+	if actor == "null_studio.glb":
+		if part.begins_with("Pocket slider") or part.begins_with("Zip tooth"):
+			return "alloy"
+		if part.begins_with("Pocket welt") or part.begins_with("Pocket pull"):
+			return "hide"
 	if part.begins_with("Zip tooth") and actor == "rook_studio.glb":
 		return "alloy"
 	if part.begins_with("Storm padding"):

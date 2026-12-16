@@ -206,6 +206,7 @@ def cover_fold(scene):
     pieces = {"Jacket", "Jacket wrap", "Hem", "Lapel", "Welt", "Zip tooth", "Storm zip tape",
               "Jacket quilting", "Wind flap", "Ribbing hem", "Pocket welt",
               "Rain pocket", "Rain flap pocket", "Rain pocket seam", "Rain pocket lip", "Stud rain pocket",
+              "Pocket facing", "Pocket topstitch", "Pocket slider", "Pocket pull", "Pocket tab stitch",
               "Pocket edge", "Side seam", "Yoke", "Armhole binding", "Harness band"}
     for obj in scene.objects:
         if obj.type != "MESH" or obj.name.split(".")[0] not in pieces:

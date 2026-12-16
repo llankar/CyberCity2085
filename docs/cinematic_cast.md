@@ -919,3 +919,7 @@ Anchored the outer topstitch to the solidified leather on both shoulders. Compar
 ### Longshot jersey v129
 
 The upper panel ended at chest level and the dialogue push cropped the neckline. Extended the fitted knit to the belt with directional compression folds and a turned rib tape. The opening now shows both metal sliders and the clasp before the close-up. Reviewed frames 7 and 132 against v38 in jersey129.png and Walk and CoverStudy from four angles in knit129.png and knit-cover129.png. The cover cycle holds its crouch for much of the clip. Generated updated Longshot.blend and 168-frame 1080p v39 colour and clay videos. 46 tests passed, zero skips or failures, 209 deselected. Gamepad calibration warning during render. Rear harness ends and rib density still need review.
+
+### Null quilt pockets v130
+
+Compressed the quilting beside each pocket, modelled two turned leather lips, stitching, metal sliders and leather pulls. Added the pieces to the same cover movement as the coat and checked material assignments on the Godot rigs. Compared matching poses in pocket130.png. Reviewed the four angles of the walk and the release from cover in null-walk130.png and null-fold130.png. Rebuilt Null.blend, GLB and 168-frame 1080p v55 dialogue in colour and clay. 41 tests passed, zero failures or skips, 214 deselected. Controller calibration warning during rendering. Art review remains open.

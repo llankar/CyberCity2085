@@ -110,6 +110,34 @@ def quilt_seams(coat):
             tube("Jacket quilting",path,.009,edge,torso)
 
 
+def quilt_pocket(coat, side, lining):
+    # Bind the cut through the batting before turning back the welt.
+    # The facing stays on the same pattern as the compressed diamonds.
+    def point(u, offset, lift):
+        return coat(u, .288+.35*u+offset, lift)
+
+    def facing(name, profile, cloth, start=.092, end=.354):
+        panel(name, [[point(u,d,h) for u in np.linspace(start,end,46)]
+                     for d,h in profile],cloth,.003,reverse=side < 0)
+
+    facing("Pocket facing", [(-.036,.058),(-.029,.081),(0,.084),
+                             (.029,.081),(.036,.058)],edge)
+    facing("Pocket welt", [(-.031,.083),(-.024,.118),(-.011,.124),
+                           (-.007,.102)],lining,.097,.349)
+    facing("Pocket welt", [(.007,.102),(.011,.124),(.024,.118),
+                           (.031,.083)],lining,.097,.349)
+    for sign in (-1,1):
+        tube("Pocket topstitch",[point(u,sign*.025,.131)
+             for u in np.linspace(.102,.344,52)],.007,thread,torso)
+    for u in np.linspace(.115,.333,23):
+        tube("Zip tooth",[point(u,-.008,.106),point(u,.008,.106)],.013,steel,torso)
+    facing("Pocket slider",[(-.015,.147),(0,.164),(.015,.147)],steel,.103,.129)
+    facing("Pocket pull",[(-.072,.152),(-.055,.186),(-.012,.194),
+                          (.004,.169)],lining,.107,.125)
+    tube("Pocket tab stitch",[point(u,-.058,.206) for u in np.linspace(.107,.125,7)],
+         .013,yellow,torso)
+
+
 def scoop_neck():
     # Keep one grain direction from the bound edge to the waistband.
     def row(drop):
@@ -261,6 +289,8 @@ def outfit(fabric, height, width, lining, *, quilted=False):
                 loft = abs(math.sin(math.pi*(x+6*t))*math.sin(math.pi*(x-6*t)))
                 fold = .097*(1-math.exp(-3.1*loft))
                 fold *= smooth(.058,.096,u)
+                pocket = smooth(.072,.103,u)*smooth(.375,.343,u)
+                fold *= 1.-.91*pocket*smooth(.063,.031,abs(t-.288-.35*u))
             else:
                 fold = .018*math.cos(18*a+1.6*y)+.009*math.sin(8*y+5*a)
                 fold += .042*math.sin(8*y+1.8*math.sin(4*a))*math.exp(-((y-1.42)/.92)**2)
@@ -293,8 +323,7 @@ def outfit(fabric, height, width, lining, *, quilted=False):
         for t in (.15,.38,.63,.84):
             sphere("Stud",coat(.044,t,.123),(.034,.034,.027),steel,torso)
         if quilted:
-            for h in (.28,.297):
-                tube("Pocket welt",[coat(u,h+.35*u,.077) for u in np.linspace(.11,.318,28)],.032,edge,torso)
+            quilt_pocket(coat,side,lining)
         else:
             rain_pocket(coat,side,fabric,lining)
         tube("Hem",[coat(u,.034,.065) for u in np.linspace(.064,1,78)],.032,edge,torso)

@@ -1589,6 +1589,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-ROOK-STUDIO / CINE-MATERIALS v123. Affiner les coutures et le grain du cuir de Rook en marche.
 - [ ] CINE-ROOK-STUDIO / CINE-MATERIALS Revoir les poches et le col de la veste Oracle a mi-distance. Verifier ensuite la silhouette du col de Rook.
 - [ ] CINE-ROOK-STUDIO / CINE-ORACLE-STUDIO v99. Revoir la coiffure et les couleurs d'Oracle, le matelassage de Null et la patine de Wraith-7.
+- [ ] CINE-NULL-STUDIO / CINE-MATERIALS v130. Verifier les reflets en mission puis les sangles dorsales de Longshot.
 - [ ] CINE-NULL-STUDIO / CINE-MATERIALS v118. Examiner les mains pres des vestes pendant la marche et poursuivre la validation des corps.
 - [ ] CINE-NULL-STUDIO / CINE-MATERIALS v117. Affiner les racines au front et la transition vers la raie de Null. Revoir les volumes des corps en mouvement.
 - [ ] CINE-NULL-STUDIO / CINE-MATERIALS v116. Assouplir les meches trop paralleles sur le profil de Null.
