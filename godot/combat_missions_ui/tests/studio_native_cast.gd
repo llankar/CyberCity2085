@@ -44,6 +44,8 @@ static func verify(scene, capture: String = "") -> bool:
 		var picked = field.pick_native_combatant(center)
 		var textured := 0
 		var finishes := {}
+		var leather_panels := 0
+		var straps := 0
 		if not actor.visible or token.model_body_visible or picked != token or actor.get_meta("studio_identity","") != token.unit_data.name.to_lower():
 			var chosen := "none" if picked == null else str(picked.unit_data.name)
 			push_error("Bad selection or identity %s at %s picked %s, expected %s, model %s, visible %s, sprite %s" % [
@@ -51,6 +53,21 @@ static func verify(scene, capture: String = "") -> bool:
 			return false
 		for mesh: MeshInstance3D in actor.get_meta("pick_meshes",[]):
 			var mat := mesh.get_active_material(0) as ShaderMaterial
+			if actor.get_meta("studio_identity") == "longshot":
+				var panel := str(mesh.name).rstrip("0123456789._")
+				if panel in ["Jacket","Raised lapel","Yoke"]:
+					if not mat or not mat.get_shader_parameter("vest_hide") or not mat.get_shader_parameter("leather"):
+						push_error("Missing vest leather on "+mesh.name)
+						return false
+					if mat.get_shader_parameter("yoke") != (panel == "Yoke"):
+						push_error("Incorrect rear padding on "+mesh.name)
+						return false
+					leather_panels += 1
+				if panel in ["Harness","Harness band","Harness fold"]:
+					if not mat or not mat.get_shader_parameter("webbing"):
+						push_error("Missing webbing on "+mesh.name)
+						return false
+					straps += 1
 			if mat and mat.get_shader_parameter("surface_data") != null:
 				if mat.render_priority != field.NATIVE_FOG_PRIORITY+1 or not mesh.layers & field.ACTOR_LIGHT_LAYER:
 					return false
@@ -79,6 +96,9 @@ static func verify(scene, capture: String = "") -> bool:
 						return false
 					finishes[finish] = mat
 				textured += 1
+		if actor.get_meta("studio_identity") == "longshot" and (leather_panels != 6 or straps != 10):
+			push_error("Incomplete vest or harness: %d / %d" % [leather_panels,straps])
+			return false
 		if actor.get_meta("studio_identity") == "wraith-7":
 			var expected := ["Carbon","Titanium","Violet","Aubergine","Brass","Ceramic","Palladium","Ochre enamel",
 				"Palladium mantle","Violet mantle","Carbon guard","Aubergine guard",

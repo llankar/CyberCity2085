@@ -97,6 +97,36 @@ def test_wraith_walking_armour_exposure(tmp_path, battle):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_longshot_rear_yoke_retains_grain_under_rim_light(tmp_path):
+    from PIL import Image, ImageStat
+
+    engine = find_godot_executable()
+    catalogue = Path(os.environ.get(
+        "CYBERCITY_DEV_3D_CATALOGUE", "E:/CyberCity2085-3d-runtime/current-catalogue"
+    ))
+    if not engine or not (catalogue / "actors_3d/individual").is_dir():
+        pytest.skip("Godot and the native actor catalogue are required")
+    result = subprocess.run(
+        [engine, "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--quit-after", "120",
+         "res://scenes/studio_tactical_review.tscn", "--", f"--catalogue={catalogue.as_posix()}",
+         f"--capture={tmp_path.as_posix()}/turn", "--sample=0.1", "--clip=Walk",
+         "--battle-materials", "--turntable"],
+        capture_output=True, text=True, timeout=100,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "TURNTABLE 5 4" in log, log
+    assert "SHADER ERROR" not in log and "SCRIPT ERROR" not in log, log
+    with Image.open(tmp_path / "turn002.png") as image:
+        assert image.size == (2560, 1080)
+        for x in (228, 307):
+            # Below the crossed stitching, clear of the straps and hem.
+            leather = image.crop((x, 533, x + 32, 595)).convert("L")
+            stats = ImageStat.Stat(leather)
+            assert 36 < stats.mean[0] < 70 and stats.stddev[0] > 7
+            assert sum(leather.histogram()[100:]) < 100
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_studio_fall_contacts(tmp_path):
     from PIL import Image
 

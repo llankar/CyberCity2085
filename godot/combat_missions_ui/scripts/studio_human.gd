@@ -205,9 +205,11 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 						fabric.set_shader_parameter("bracer",cut == "Jacket bracer")
 						fabric.set_shader_parameter("sleeve_hide",cut == "Jacket")
 					if filename == "longshot_studio.glb":
-						var panel := model.name.get_slice(".",0)
+						# Imported Blender duplicates may end in .001 or _001.
+						var panel := str(model.name).rstrip("0123456789._")
 						fabric.set_shader_parameter("jersey",panel in ["Neck knit","Undersuit"])
 						fabric.set_shader_parameter("vest_hide",panel in ["Jacket","Yoke","Raised lapel"])
+						fabric.set_shader_parameter("yoke",panel == "Yoke")
 						fabric.set_shader_parameter("webbing",panel in ["Harness","Harness band","Harness fold"])
 					fabric.set_shader_parameter("surface_data", Surfaces.texture_for(kind))
 					fabric.set_shader_parameter("plate", kind == "alloy")

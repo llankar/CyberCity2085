@@ -1603,6 +1603,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-ORACLE-STUDIO / CINE-TACTICAL v120. Verifier les poses de couverture et les cartes avec les dernieres corrections de mouvement.
 - [ ] CINE-ORACLE-STUDIO / CINE-MATERIALS Verifier les plis sous un autre eclairage et revoir les cols face aux portraits Arcade. Rapprocher le masque de Wraith-7 du portrait.
 - [ ] CINE-ORACLE-STUDIO / CINE-MATERIALS v102. Revoir la silhouette de Wraith-7 et les transitions tactiques dans le lancement persistant.
+- [ ] CINE-MATERIALS v224. Controler le pli des manches de Rook en retour de bras.
 - [ ] CINE-MATERIALS v221. Revoir la doublure aux emmanchures de Longshot en mouvement.
 - [ ] CINE-MATERIALS / CINE-NULL-STUDIO v187. Verifier acces autoroute, silhouette de la main et pointes de la frange.
 - [ ] CINE-MATERIALS / CINE-NULL-STUDIO v186. Revoir relief du cuir et tissage des bretelles.

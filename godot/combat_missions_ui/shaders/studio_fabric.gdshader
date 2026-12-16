@@ -16,6 +16,7 @@ uniform bool feathered;
 uniform vec3 scalp_albedo = vec3(.45,.239,.149);
 uniform vec3 scalp_bounce = vec3(.072,.03824,.02384);
 uniform bool vest_hide;
+uniform bool yoke;
 uniform bool graphite_hide;
 uniform bool quilt_lining;
 uniform bool bottle_hide;
@@ -402,6 +403,25 @@ void fragment() {
 		}
 		METALLIC = plate ? .48+.38*detail.a : 0.;
 		SPECULAR = plate ? .43 : (leather ? .34 : (waxed ? .29 : .18));
+		if (yoke) {
+			// Measured UVs in metres. Below the rear webbing the padded
+			// return has three oblique seams and a more matte grain.
+			float back = 1.-smoothstep(.056,.097,UV.y);
+			float across = UV.x-.045;
+			float course = UV.y-.24*across;
+			float seam = abs(mod(course+.032,.078)-.039);
+			float aa = max(fwidth(course),.0001);
+			float inset = 1.-smoothstep(.001,.0035+aa,seam);
+			float roll = 1.-smoothstep(.003,.012+aa,seam);
+			float panel = back*smoothstep(-.216,-.19,UV.y)*(1.-smoothstep(.014,.047,UV.y));
+			float stitch = 1.-smoothstep(.00045,.0011+aa,abs(seam-.004));
+			stitch *= smoothstep(-.55,.18,cos(785.4*UV.x))*(1.-smoothstep(.001,.004,aa));
+			ALBEDO *= 1.-panel*(.46*inset+.14*roll);
+			ALBEDO = mix(ALBEDO,vec3(.17,.129,.15)*occlusion,.68*stitch*panel);
+			ROUGHNESS = mix(ROUGHNESS,clamp(.65+.48*(detail.g-.5)+.1*roll,.48,.89),back);
+			SPECULAR *= 1.-back*(.45+.22*roll);
+			detail.b += panel*(.42*stitch-1.6*inset-4.8*roll);
+		}
 		RIM = plate ? .0 : (leather ? .065 : (waxed ? .105 : .19));
 		RIM_TINT = .65;
 		if (rubber) {
