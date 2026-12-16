@@ -86,14 +86,21 @@ def sculpt(x, y, z):
         # peak further down the front. Keep the armpit and cuff fixed.
         outer = smooth(-.12,.36,across)
         anterior = smooth(.08,.47,z)
+        # The central fibres reach farther down the arm than the front
+        # and rear heads. A transverse groove here reads as a ball joint.
+        depth = z-.14
+        central = bell((depth+.035)/.265)
+        tip = .68+.36*central-.12*depth
         cap = bell((along-.32)/.48)*outer
-        insertion = bell((along-.87+.33*across)/.19)*outer
-        offset = sleeve*(.065*cap-.048*insertion)
+        insertion = bell((along-tip)/.24)*outer
+        ridge = bell((along-.65)/.48)*central*outer
+        offset = sleeve*(-.067*cap+.067*ridge-.027*insertion)
         x += side*.82*offset
         y += .57*offset
-        z += sleeve*anterior*(.064*bell((along-1.27)/.44)
-                               -.055*bell((along-.77+.39*across)/.17)
-                               +.042*cap)
+        z += sleeve*(anterior*(.064*bell((along-1.27)/.44)
+                               -.035*bell((along-.77+.27*across)/.21))
+                     -.13*depth*cap
+                     +.048*depth*bell((along-.86)/.38))
         # Build out the proximal forearm along its own axis. Taper
         # before the wrist band, keeping the wrist and hand unchanged.
         if u > 2.45:

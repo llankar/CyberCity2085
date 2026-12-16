@@ -765,3 +765,7 @@ With CYBERCITY_PACKAGE_GODOT set and CYBERCITY_TEST_STUDIO_GPU=1, run pytest on 
 ### Longshot tactical skin v94
 
 The side view stretched the frontal skin grain, and outdoor light amplified the warm tint. Two oblique rest projections now supply the arm detail in the tactical variant. The dialogue shader keeps the original response. On Bridge Access the lit temple and shoulder measured RGB (185,97,61) and (169,102,70). Run test_longshot_bridge_arm_matches_lit_temple with CYBERCITY_TEST_STUDIO_GPU=1. The frame comparison in bridge94-comparison.png shows v93 left, v94 right. The arm is still rounded and the hairline too sharp. The v93 matrix predates this shader adjustment. Rechecked Bridge Access alone in the 1080p playback harness, including 404 corner probes. The controller warning persists.
+
+### Longshot shoulder study v95
+
+The previous spherical cap pinched across the entire upper arm. Tapered the front and back sooner and continued the middle fibres farther down the side in the shared Blender source, scoped to Longshot. The rest-pose test measures the exported profile on both sides. Run pytest on tests/test_longshot_studio.py and tests/test_studio_native_cast.py -k longshot with CYBERCITY_TEST_STUDIO_GPU=1. Inspected 32 samples (Walk at eight phases from four angles), the Bridge Access crop at 3.7 seconds, three dialogue and clay samples and four reel cuts. The vest border stays continuous in these views. The undercut still ends abruptly above the ear. The new reel is 840 frames at 24 fps. No full matrix rerun for this sculpt.

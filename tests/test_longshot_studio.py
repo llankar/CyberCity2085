@@ -143,6 +143,33 @@ def test_harness_sliders_move_as_rigid_units_with_the_chest(studio_document):
         assert sides == {True, False}
 
 
+@pytest.mark.parametrize("side", [-1, 1])
+def test_deltoid_tapers_below_vest_without_round_cap(studio_document, side):
+    raw, length, doc = studio_document
+    body = next(n for n in doc["nodes"] if n["name"] == "LongshotBody")
+    surface, = doc["meshes"][body["mesh"]]["primitives"]
+    accessor = doc["accessors"][surface["attributes"]["POSITION"]]
+    view = doc["bufferViews"][accessor["bufferView"]]
+    start = 28 + length + view.get("byteOffset", 0) + accessor.get("byteOffset", 0)
+    # Measure the lateral outline in metres along the diagonal rest arm.
+    profile = []
+    for i in range(accessor["count"]):
+        x, y, z = struct.unpack_from("<3f", raw, start + i * view.get("byteStride", 12))
+        if side*x < .18 or not -.013 < z < .040:
+            continue
+        dx, dy = side*x-.19, y-1.34176
+        profile.append((.57*dx-.82*dy, .82*dx+.57*dy))
+
+    def radius(distance):
+        return max(r for d, r in profile if abs(d-distance) < .008)
+
+    # The middle head runs down the arm before narrowing into the biceps.
+    upper, middle, lower, insertion = map(radius, (.04, .055, .085, .13))
+    assert .07 < upper <= middle + .002
+    assert abs(middle-lower) < .004
+    assert .005 < lower-insertion < .016
+
+
 def test_right_deltoid_has_ink_coordinates(studio_document):
     raw, length, doc = studio_document
     nodes = {node["name"]: node for node in doc["nodes"]}

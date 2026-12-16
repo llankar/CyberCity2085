@@ -1584,6 +1584,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-BODY IN_PROGRESS. Target BG3 quality for all five bodies, garment textures and armour. Four human garments now use contact shading. Check anatomy, hands, seams and silhouette in motion.
 - [ ] CINE-TACTICAL IN_PROGRESS. All five agents selected and moved after arrival on 122 maps. Restore equipment, check other actions, campaign entry points and packaging.
 - [ ] CINE-MATERIALS Review revised Rook shoulder panels and groom in motion. Fix the exposed map edge on Neon Market Alley.
+- [ ] CINE-LONGSHOT-STUDIO / CINE-MATERIALS v95. Revoir la ligne de cheveux et le grain du gilet de Longshot apres correction des deux epaules.
 - [ ] CINE-LONGSHOT-STUDIO Check Longshot's hair, tattoo, arm shading and vest in motion against agent_male_49.
 - [ ] CINE-LONGSHOT-STUDIO Refine hair volume, expression, tattoo and back detail. Check the packaged SVG.
 - [ ] CINE-MATERIALS Check Oracle and Null collar, jewellery, skin and shoulder surfaces during movement.
