@@ -78,8 +78,18 @@ void fragment(){
 		vec2 a = arm + vec2(.85,-.54)*rest_z;
 		vec2 b = vec2(arm.y,rest_z) + vec2(.42,.56)*arm.x;
 		float fade = 1.-smoothstep(.004,.012,max(length(fwidth(a)),length(fwidth(b))));
-		body_grain = .48*fade*(skin_noise(a*122.)+skin_noise(b*147.));
-		flush = .72*(skin_noise(a*17.)+skin_noise(b*28.))+.4*body_grain;
+		// Blend projections by screen coverage so edge-on noise cannot
+		// stretch into lines around the moving deltoid.
+		vec2 c = vec2(arm.x,rest_z);
+		vec3 area = abs(cross(dFdx(vec3(arm,rest_z)),dFdy(vec3(arm,rest_z))));
+		vec3 weights = area*area;
+		weights /= max(dot(weights,vec3(1.)),1.e-19);
+		vec2 yz = vec2(arm.y,rest_z);
+		float fine = dot(weights,vec3(skin_noise(yz*345.),skin_noise(c*345.),skin_noise(arm*345.)));
+		float speckles = dot(weights,vec3(skin_noise(yz*63.),skin_noise(c*63.),skin_noise(arm*63.)));
+		float pore_fade = 1.-smoothstep(.0012,.0038,sqrt(length(area)));
+		body_grain = .24*fade*(skin_noise(a*122.)+skin_noise(b*147.))+.97*fine*pore_fade;
+		flush = .55*(skin_noise(a*17.)+skin_noise(b*28.))+.56*body_grain-.97*smoothstep(.22,.47,speckles);
 		detail *= 1.-body;
 	}
 #endif

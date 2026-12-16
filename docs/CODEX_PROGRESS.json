@@ -137,7 +137,8 @@
         "GPU stance, floor, cover, rotation selection: 19 passed, 147 deselected. Matrix 20, 10/10 native entries verified, 50 moves, 50 cover returns, 300 route stops.",
         "38 GPU and geometry tests passed, 132 deselected. Four profile tests cover both legs. Full native matrix started.",
         "15 tests passed, 157 deselected. Rig checks for four glove surfaces, blend shapes and GPU rotation. Latest lobby GPU return logged.",
-        "42 passed, 142 deselected. Four editable rigs and GLBs rebuilt. 4 x 8 thumb crops clear. Lobby 111 frames 1920x1080."
+        "42 passed, 142 deselected. Four editable rigs and GLBs rebuilt. 4 x 8 thumb crops clear. Lobby 111 frames 1920x1080.",
+        "10 native and GPU tests passed, 83 deselected. 111 frames at 1920x1080, board restored at frame 101."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -210,7 +211,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/feet138.png, cast-turntable138.mp4 and arrival-matrix-20/results.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/boots139.png, cast-turntable139.mp4 and spin-check139.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/gloves142.png and final142-3.7.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/thumb143.png, cuffs143.png, checked143*.png, bare143rook.png, lobby143motion.mp4"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/thumb143.png, cuffs143.png, checked143*.png, bare143rook.png, lobby143motion.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare144.png, lobby144.mp4, sweep144.png, bridge15v144.png"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -277,7 +279,8 @@
         "Refresh full matrix after movement changes. Review lower body fabric and shoe shapes in motion. Wraith stance unchanged. Art open.",
         "Validate the full tactical matrix and close boot flex under motion. Current dialogue crops predate boots. Controller untested.",
         "Check individual fingers in motion and cuff transition on all four humans. Wraith uses his own mechanical material.",
-        "Inspect skin under moving light, cuff shadows and finger profiles, especially when obscured by props. Revalidate maps."
+        "Inspect skin under moving light, cuff shadows and finger profiles, especially when obscured by props. Revalidate maps.",
+        "Check hair silhouette, underarm shadow and ear-to-cheek transition on the five rigs. Recheck all missions with updated rigs."
       ]
     },
     {
@@ -372,7 +375,8 @@
         "7 native/return and 2 staged tests passed, 103 deselected. Native baseline 122/122, targeted rerun 7/7.",
         "14 capture tests passed. 122 camera routes, 0 errors. 122 matching still hashes. Two 111 frame returns checked by sampling.",
         "15 tests passed, 157 deselected. Rig checks for four glove surfaces, blend shapes and GPU rotation. Latest lobby GPU return logged.",
-        "42 passed, 142 deselected. Four editable rigs and GLBs rebuilt. 4 x 8 thumb crops clear. Lobby 111 frames 1920x1080."
+        "42 passed, 142 deselected. Four editable rigs and GLBs rebuilt. 4 x 8 thumb crops clear. Lobby 111 frames 1920x1080.",
+        "10 native and GPU tests passed, 83 deselected. 111 frames at 1920x1080, board restored at frame 101."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -416,7 +420,8 @@
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-21, arrival-matrix-22, arrival-gpu-11",
         "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-12/index.html and longshot-closeup/safehouse141.mp4, lobby141.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/gloves142.png and final142-3.7.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/thumb143.png, cuffs143.png, checked143*.png, bare143rook.png, lobby143motion.mp4"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/thumb143.png, cuffs143.png, checked143*.png, bare143rook.png, lobby143motion.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare144.png, lobby144.mp4, sweep144.png, bridge15v144.png"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -456,7 +461,8 @@
         "Review sharp seats, counter faces and plain desks. No controller validation.",
         "44 rework, 78 motion pending. Check gloves and retest latest rigs across the gallery.",
         "Check individual fingers in motion and cuff transition on all four humans. Wraith uses his own mechanical material.",
-        "Inspect skin under moving light, cuff shadows and finger profiles, especially when obscured by props. Revalidate maps."
+        "Inspect skin under moving light, cuff shadows and finger profiles, especially when obscured by props. Revalidate maps.",
+        "Check hair silhouette, underarm shadow and ear-to-cheek transition on the five rigs. Recheck all missions with updated rigs."
       ]
     },
     {

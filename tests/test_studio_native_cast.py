@@ -145,6 +145,22 @@ def closing_frame(tmp_path, filename, actor, *options):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_longshot_lobby_arm_keeps_fine_grain_in_light_and_shadow(tmp_path):
+    from PIL import ImageChops, ImageFilter, ImageStat
+
+    frame = closing_frame(tmp_path, "cybercity_inner_07_corporate_lobby.png", "longshot")
+    # Measure fine contrast independently of the broad deltoid shadow.
+    for box, low, high in [
+        ((1090, 672, 1158, 718), 105, 135),
+        ((1056, 837, 1124, 905), 65, 90),
+    ]:
+        patch = frame.crop(box).convert("L")
+        assert low < ImageStat.Stat(patch).mean[0] < high
+        detail = ImageChops.difference(patch, patch.filter(ImageFilter.GaussianBlur(2)))
+        assert .45 < ImageStat.Stat(detail).mean[0] < 2.2
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_longshot_bridge_arm_and_temple_fade(tmp_path):
     from PIL import ImageStat
 

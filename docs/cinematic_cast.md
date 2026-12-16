@@ -979,3 +979,7 @@ The four human rigs retain their rest-space UVs under Curl and Relax. The glove 
 ### Hand tailoring v143
 
 Each glove has a raised back insert cut on a separate UV layer and stitching matched to the coat. A 33 mm thumb displacement over a 20 mm transition inverted the web. Widening the transition preserved both inner and outer edges of skin and glove. The temporary skin mask was removed. Original thumb crops on three visible hands had 79-184 warm pixels per phase. Corrected crops have zero across eight phases on all four humans, with props hidden only for inspection of Rook. The review camera now follows the forearm for --cycle --hands. See thumb143.png (before and after), cuffs143.png and lobby143motion.mp4. The lobby returned at frame 101. Controller calibration warning persists. Shadows remain strong at the wrist and the upper arm shows directional streaks.
+
+### Longshot tactical skin v144
+
+Local projection weights now follow visible skin area. This reduces streaks around the outside of the shoulder while the arm swings. The same lobby crops showed mean luminance changes below 0.1 on a 255 scale. Mean absolute fine contrast rose from 0.35 to 1.30 and 0.02 to 0.71. Checked six motion samples, the fade, the tactical return and the street 15 bridge in Godot. Hair clumps still look stiff, and the cheek texture fades abruptly near the ear. Gamepad calibration was unavailable. The new rehearsal is lobby144.mp4. The full mission gallery predates the new gloves and skin.
