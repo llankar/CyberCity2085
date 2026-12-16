@@ -1143,3 +1143,7 @@ Reviewed the 168 frame 1080p silent colour film at eleven speech samples plus th
 ### Wraith-7 framing v184
 
 The reactor crossed the subtitle in v25. Held the wider lens through the listening gesture and moved in for the reaction. Enlarged the backdrop vertically after a 32 mm shortfall. 47.84 mm minimum backdrop margin over 168 poses, 28.54 mm helmet clearance. Shifted the shoulder light sample with the insert at unchanged size and thresholds. Checked six poses in each 168 frame 1080p film and compared frame 99 against Arcade. The chest has less ochre wear than the portrait. SDL calibration unavailable.
+
+### Wraith-7 chest v185
+
+Rebuilt Wraith-7.blend and GLB. Both inserts now carry ochre enamel with primer and steel wear. Reduced dark scratching after the close inspection. Reviewed six motion samples, frame 99 against Arcade and the apartment approach. Colour and unchanged clay at 168 frames each, silent 1080p24. Sampled paint coverage 85 and 88 percent on the two inserts. No full map sweep or controller check.

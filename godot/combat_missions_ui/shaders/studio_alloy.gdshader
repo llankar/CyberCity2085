@@ -9,6 +9,7 @@ uniform float metallic = .67;
 uniform float roughness = .38;
 uniform bool satin;
 uniform bool machined;
+uniform bool enamel;
 uniform float relief = .00057;
 varying vec3 local;
 varying vec3 weights;
@@ -54,6 +55,18 @@ void fragment() {
 		METALLIC = mix(metallic,.9,chip);
 		ROUGHNESS = clamp(ROUGHNESS+.21*(1.-contact)+.19*grit-.13*rub+.13*pit,.17,.94);
 		detail.b = .6*detail.b+.4*scuff.b-.14*pit;
+		if (enamel) {
+			// Worn ochre exposes dark primer first, then polished steel
+			// on the outer corners. Both layers follow the moving plate.
+			float wear = scuff.a+.67*detail.a+.27*edge+.23*(detail.b-.5);
+			float primer = smoothstep(.085,.29,wear);
+			float steel = smoothstep(.27,.53,wear);
+			vec3 chipped = mix(vec3(.073,.038,.034),vec3(.37,.33,.31),steel);
+			ALBEDO = mix(coat,chipped,primer)*contact;
+			METALLIC = mix(metallic,.88,steel);
+			ROUGHNESS = clamp(ROUGHNESS+.19*primer-.34*steel,.24,.89);
+			detail.b -= .33*primer;
+		}
 	}
 	if (satin) {
 		// Broaden the specular lobe on broad panels under the map sun.

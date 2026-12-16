@@ -246,6 +246,14 @@ def test_wraith_reflections_preserve_crown_detail(tmp_path):
         assert sum(shoulder[121:240]) > 5000
         assert sum(crown[120:250]) > 10000
         assert sum(crown[250:]) < 1800
+        # Both flanks retain ochre paint broken up by the darker primer.
+        # Sample between the bolts and the three transverse ribs.
+        for box in [(565, 817, 595, 865), (1187, 878, 1234, 912)]:
+            samples = list(image.crop(box).convert("RGB").getdata())
+            paint = sum(r > 130 and r > 1.45*g and g > 2*b for r, g, b in samples)
+            primer = sum(r < 105 and g < 70 for r, g, b in samples)
+            assert paint > .72*len(samples)
+            assert .055 < primer/len(samples) < .20
 
 
 def test_intro_inventory_keeps_shared_and_unresolved_maps():

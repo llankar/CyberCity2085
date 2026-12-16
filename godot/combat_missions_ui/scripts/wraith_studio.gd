@@ -131,6 +131,7 @@ static func coat(actor: Node3D, optics: Array[StandardMaterial3D], battlefield :
 			shell.set_shader_parameter("roughness", mat.roughness)
 			shell.set_shader_parameter("satin", battlefield)
 			shell.set_shader_parameter("machined", true)
+			shell.set_shader_parameter("enamel", mat.resource_name == "Ochre enamel")
 			shell.set_shader_parameter("relief", .00021)
 			shell.set_shader_parameter("surface_data", Surfaces.texture_for("alloy"))
 			model.material_override = shell
