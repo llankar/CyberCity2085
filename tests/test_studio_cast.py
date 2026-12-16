@@ -37,6 +37,7 @@ def test_tactical_studio_rigs():
 
 @pytest.mark.parametrize("arguments,reason", [
     (["--tailoring=unknown"], "Unknown tailoring subject unknown"),
+    (["--cycle", "--tailoring=wraith-7"], "A cycle requires a human rig"),
     (["--cycle", "--tailoring=oracle"], "A cycle requires"),
     (["--cycle", "--capture=unused.png"], "A cycle requires"),
 ])
@@ -441,6 +442,14 @@ def test_wraith_shoulder_guards_move_with_their_own_arm():
         assert len(left) == len(right) == 1 and left != right
     assert len(attached("Chassis", "Collar loom")) == 6
     assert len(attached("Chassis", "Neck spindle")) == 1
+    assert len(attached("Pelvis", "Abdominal wrap")) == 4
+    assert len(attached("Pelvis", "Abdominal shield")) == 8
+    for side in "LR":
+        for limb, shell in [("Arm", "Upper sleeve"), ("Forearm", "Vambrace")]:
+            pivot = limb + side
+            assert len(attached(pivot, shell)) == 1
+            assert len(attached(pivot, "Sleeve vent")) == 3
+            assert len(attached(pivot, "Joint hub")) == 3
 
 
 def test_wraith_mask_articulation_and_emitter_coordinates():

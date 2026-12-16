@@ -474,3 +474,7 @@ The lapels follow the same cut as the zipper, with lower vertices following the 
 ### Wraith-7 v7
 
 The helmet carries the orbital rims and the lower cheek tiles follow the jaw. Added a layered chest with a twelve-piece bezel. The optical slit and reactor use separate UV projections for luminous gradients. Frames 30, 34, 37, 46, 49 and 52 in wraith-transitions-v7.png show the dimming and jaw movement. Compare wraith-v7-arcade.png and the shaded and clay films. Command Deck returned to combat with all five actors after 101 frames. Arm and abdomen shapes are still blocky. Cast v38 replaces the robot in v37. Twelfth five-commit push verified through acec31d8a.
+
+### Wraith-7 v8
+
+The new shells taper to the original pivots. Four overlapping wraps support the split abdominal plates. Compare wraith-arms-before-after.png at the same Walk pose with --tailoring=wraith-7 --clip=Walk --sample=0.05 --quarter in studio_tactical_review.tscn. Omit --quarter for the front. The full motion cycle review camera still requires a human rig. Reviewed the front, side, six Command Deck frames and three shaded and clay close-up pairs. Command Deck returned after 101 frames with five actors present. Shoulder and pelvis silhouettes remain angular and the purple finish looks mottled. Cast v39 runs 840 frames at 24 fps. No artistic sign-off.

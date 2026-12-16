@@ -15,7 +15,7 @@ func review() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--tailoring="):
 			tailor = arg.trim_prefix("--tailoring=")
-			if not Adapter.PROFILES.has(tailor):
+			if tailor != "wraith-7" and not Adapter.PROFILES.has(tailor):
 				push_error("Unknown tailoring subject " + tailor)
 				get_tree().quit(1)
 				return
@@ -28,6 +28,10 @@ func review() -> void:
 		if arg.begins_with("--clip="):
 			clip = arg.trim_prefix("--clip=")
 	var cycle := "--cycle" in OS.get_cmdline_user_args()
+	if cycle and tailor == "wraith-7":
+		push_error("A cycle requires a human rig")
+		get_tree().quit(1)
+		return
 	if cycle and (tailor.is_empty() or shot.is_empty()):
 		push_error("A cycle requires --tailoring and --capture")
 		get_tree().quit(1)
@@ -100,6 +104,10 @@ func review() -> void:
 		get_tree().quit(1)
 		return
 	robot.position.x = 2.45
+	if tailor == "wraith-7":
+		camera.position = Vector3(robot.position.x,1.35,3.8)
+		camera.look_at(Vector3(robot.position.x,1.14,0))
+		camera.fov = 14
 	if "--quarter" in OS.get_cmdline_user_args():
 		robot.rotation.y = .93
 	var motion: AnimationPlayer = robot.get_meta("animation_player")

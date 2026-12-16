@@ -73,6 +73,10 @@ def plate(name, outline, front, depth, mat, parent=head, bevel=.16, side=1):
     for i in range(n):
         j = (i+1) % n
         faces.append((i,j,n+j,n+i))
+    return solid(name, verts, faces, mat, parent, bevel)
+
+
+def solid(name, verts, faces, mat, parent, bevel):
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(verts, [], faces)
     bm = bmesh.new()
@@ -297,9 +301,30 @@ plate("Waist",[(-20,10),(20,10),(17,-3),(7,-11),(-7,-11),(-17,-3)],
       lambda x,y:10,21,"Aubergine",hips,.9)
 plate("Belt",[(-18,10),(18,10),(16,6),(4,2),(-4,2),(-16,6)],
       lambda x,y:11.2,3,"Titanium",hips,.5)
+def casing(name, rings, mat, parent, bevel=.25):
+    # Rounded octagonal profile. Each ring specifies height and two radii.
+    profile = [(.43,1),(.85,.76),(1,.38),(1,-.38),(.85,-.76),(.43,-1),
+               (-.43,-1),(-.85,-.76),(-1,-.38),(-1,.38),(-.85,.76),(-.43,1)]
+    verts = [point(x*rx,y,z*rz) for y,rx,rz in rings for x,z in profile]
+    n = len(profile)
+    faces = [list(range(n)), list(range(len(verts)-n,len(verts)))]
+    for start in range(0,len(verts)-n,n):
+        for i in range(n):
+            a,b = start+i,start+(i+1)%n
+            faces.append((a,b,b+n,a+n))
+    return solid(name,verts,faces,mat,parent,bevel)
+
+
 for i in range(4):
-    plate("Abdominal shield",[(-13,15+6*i),(13,15+6*i),(11,11+6*i),
-          (0,8+6*i),(-11,11+6*i)],lambda x,y:14.3,6,"Aubergine",hips,.52)
+    y = 11+6*i
+    r = 14.3+.64*i
+    casing("Abdominal wrap",[(y-1,r-1,12.5),(y+3,r,14),(y+5,r,13.7)],
+           "Ceramic",hips)
+    for sign in (-1,1):
+        plate("Abdominal shield",[(.16,y+5),(r-1,y+5),(r-3,y+1),(.16,y-1)],
+              lambda x,h:16.5-.36*x+.13*(h-y),4,"Aubergine",hips,.27,sign)
+        plate("Waist piping",[(1,y+4.4),(r-2,y+4.4),(r-3,y+3.45),(1,y+3.45)],
+              lambda x,h:17.3-.36*x,1,"Titanium",hips,.12,sign)
 
 
 def segment(name, parent, x, y, length, radius, side):
@@ -309,6 +334,31 @@ def segment(name, parent, x, y, length, radius, side):
     disc("Axle",(0,0,0),w*.8,2*w,"Carbon",part,"side",.45)
     disc("Bearing",(0,0,0),w*.58,2*w+.8,"Titanium",part,"side",.28)
     disc("Housing",(0,-length*.5,0),w*.74,length,"Carbon",part,"up",.6)
+    if name in ("Arm","Forearm"):
+        end = length-6
+        casing("Vambrace" if name=="Forearm" else "Upper sleeve",
+               [(-4,.85*w,.8*w),(-8,1.08*w,1.06*w),(-13,w,w),
+                (-end,.78*w,.84*w)],"Aubergine",part,.42)
+        casing("End seal",[(-end+2,.84*w,.9*w),(-end,.82*w,.87*w),
+                           (-end-1,.76*w,.78*w)],"Titanium",part,.21)
+        casing("Inlaid band",[(-9,1.09*w,1.08*w),(-10,1.08*w,1.07*w)],
+               "Brass",part,.12)
+        sign = 1 if side=="L" else -1
+        for radius,offset,finish in [(.48, .55,"Ceramic"),(.32,.92,"Brass"),
+                                      (.23,1.24,"Palladium")]:
+            disc("Joint hub",(sign*(w+offset),0,0),radius*w,.55,finish,part,"side")
+        for flank in (-1,1):
+            panel = plate("Fluted rail",[(-3,-8),(0,-5),(3,-8),(2,-end+4),
+                          (0,-end+1),(-2,-end+4)],lambda x,y:w+2.55+.136*y,
+                          2.4,"Ceramic" if flank<0 else "Titanium",part,.32)
+            panel.rotation_euler.z = flank*sign*math.pi/2
+        for h in (12,14,16):
+            vent = plate("Sleeve vent",[(-2,-h),(2,-h-1),(2,-h-2),(-2,-h-1)],
+                         lambda x,y:w+2.88+.136*y,.64,"Carbon",part,.12)
+            vent.rotation_euler.z = sign*math.pi/2
+        plate("Bracer ridge",[(-3,-12),(0,-10),(3,-12),(2,-end+3),(0,-end+1),
+              (-2,-end+3)],lambda x,y:w+1.93+.108*y,1.6,"Titanium",part,.24)
+        return part
     plate("Shell",[(-w,-5),(-w*.68,-2),(w*.68,-2),(w,-5),
                    (.78*w,5-length),(0,2-length),(-.78*w,5-length)],
           lambda x,y:w+.045*y,w*1.6,"Aubergine",part,.71)
@@ -343,7 +393,7 @@ for s, side in [(-1,"R"),(1,"L")]:
     for x,y in [(6,-3),(-2,-3)]:
         screw(x*s,y,11.06-.23*x-.06*y,arm)
     forearm = segment("Forearm",arm,0,-35,31,8.5,side)
-    disc("Cuff",(0,-28,0),8.6,5,"Titanium",forearm,"up",.44)
+    disc("Cuff",(0,-28,0),6.9,5,"Titanium",forearm,"up",.44)
     disc("Wrist",(0,-32,0),5,7,"Carbon",forearm,"up",.62)
     plate("Gauntlet",[(-5,-33),(5,-33),(6,-42),(-5,-43)],
           lambda x,y:5,11,"Aubergine",forearm,.65)
