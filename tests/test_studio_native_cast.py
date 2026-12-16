@@ -170,6 +170,13 @@ def test_longshot_bridge_arm_and_temple_fade(tmp_path):
     arm = ImageStat.Stat(frame.crop((975, 730, 1050, 805))).median
     assert 135 < temple[0] < 235 and temple[0] > temple[1] > temple[2]
     assert max(abs(a - b) for a, b in zip(arm, temple)) < 30, (arm, temple)
+    # Keep the lateral skin close to the portrait dye across the edge of
+    # the projection. A warm orange patch appeared just before the ear.
+    cheek = ImageStat.Stat(frame.crop((824, 483, 846, 506))).median
+    assert max(abs(a - b) for a, b in zip(cheek, temple)) < 34, (cheek, temple)
+    # Compare the bottom of the undercut with exposed skin above the ear.
+    root, bare = [ImageStat.Stat(frame.crop((950, y, 971, y+5))).median for y in (434, 440)]
+    assert max(abs(a - b) for a, b in zip(root, bare)) < 20, (root, bare)
     # Follow the same narrow column from the auburn crop to the temple.
     # An opaque hair cap leaves the middle sample as dark as the crown.
     hair, roots, skin = [

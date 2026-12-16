@@ -150,6 +150,10 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					fabric.set_shader_parameter("feathered",filename in ["null_studio.glb","oracle_studio.glb"])
 					var short_cut := filename in ["longshot_studio.glb","rook_studio.glb","oracle_studio.glb","null_studio.glb"]
 					fabric.set_shader_parameter("temple_fade",short_cut)
+					if filename == "longshot_studio.glb":
+						var tone := Vector3(.51,.305,.212)*Vector3(.905,1.015,1.08)
+						fabric.set_shader_parameter("scalp_albedo",tone*.72)
+						fabric.set_shader_parameter("scalp_bounce",tone*.18)
 					if filename == "null_studio.glb":
 						var tone := Vector3(.65,.402,.262)
 						fabric.set_shader_parameter("scalp_albedo",tone*.72)

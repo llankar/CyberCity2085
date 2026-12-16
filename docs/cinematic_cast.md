@@ -983,3 +983,7 @@ Each glove has a raised back insert cut on a separate UV layer and stitching mat
 ### Longshot tactical skin v144
 
 Local projection weights now follow visible skin area. This reduces streaks around the outside of the shoulder while the arm swings. The same lobby crops showed mean luminance changes below 0.1 on a 255 scale. Mean absolute fine contrast rose from 0.35 to 1.30 and 0.02 to 0.71. Checked six motion samples, the fade, the tactical return and the street 15 bridge in Godot. Hair clumps still look stiff, and the cheek texture fades abruptly near the ear. Gamepad calibration was unavailable. The new rehearsal is lobby144.mp4. The full mission gallery predates the new gloves and skin.
+
+### Longshot cheek v145
+
+Matched the uncovered side of the head and undercut to the projected cheek. Rest depth carries fine grain around the ear. In the street 15 bridge shot, the largest channel gap between the sampled portrait and temple fell from 59 to 23. The first darker trial exposed a bright strip at the roots and was rejected. The studio frame retains the original central portrait. See tintcompare145.png, before on the left. Godot controller initialization warning persists.

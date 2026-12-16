@@ -129,6 +129,15 @@ void fragment(){
 		// to the portrait without changing the face or the ink.
 		tone = mix(tone,vec3(.79,.88,.94),body);
 #endif
+		// Match the unprojected temple and neck to the cooler portrait.
+		// Sample in rest depth so the grain follows the jaw.
+		float head = smoothstep(.29,.57,COLOR.g);
+		tone = mix(tone,vec3(.994,1.08,1.11),head);
+		vec2 temple_uv = vec2(depth,COLOR.g);
+		float grain_coverage = 1.-smoothstep(.0012,.0038,length(fwidth(temple_uv)));
+		float stipple = skin_noise(temple_uv*421.)*grain_coverage;
+		float complexion_shift = .65*skin_noise(temple_uv*67.)+.35*skin_noise(temple_uv*123.);
+		tone *= 1.+head*side*(.14*stipple+.038*complexion_shift);
 		skin *= mix(tone,vec3(1.),mask);
 		skin = mix(skin,vec3(.092,.113,.176)*shadow,(.77+.076*freckles)*ink);
 	}
