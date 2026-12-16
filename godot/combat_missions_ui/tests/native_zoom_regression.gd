@@ -60,8 +60,8 @@ func run() -> void:
 	combat._refresh_native_camera_resolution()
 	var starting_resolution := viewport.size
 	for turn in range(4):
-		for step in range(40):
-			combat._zoom_at(Vector2(900, 500), 1.12)
+		var reference: float = combat._close_zoom()
+		combat._camera.zoom = Vector2.ONE * reference
 		var corners: PackedVector2Array = field._iso_corners_inner(Vector2i.ZERO, field.MOVE_MARKER_SCALE)
 		var bounds := Rect2(corners[0], Vector2.ZERO)
 		for corner in corners:
@@ -70,7 +70,25 @@ func run() -> void:
 		if absf(width - 64.0) > 1.0:
 			push_error("Unexpected move marker width at rotation %d: %f" % [turn, width])
 			passed = false
+		var cursor := Vector2(900, 500)
+		var offset: Vector2 = cursor - combat.size * 0.5
+		var anchor: Vector2 = combat._camera.position + offset / reference
+		for step in range(40):
+			combat._zoom_at(cursor, 1.12)
+		var ratio: float = combat._camera.zoom.x / reference
+		if not is_equal_approx(ratio, pow(1.12, 40)) or anchor.distance_to(combat._camera.position + offset / combat._camera.zoom.x) > .01:
+			push_error("Manual zoom stopped or lost cursor anchor")
+			passed = false
 		field.rotate_environment(1)
+		combat._frame_squad(ratio)
+		if not is_equal_approx(combat._camera.zoom.x, ratio * combat._close_zoom()):
+			push_error("Rotation reset manual zoom")
+			passed = false
+		for step in range(40):
+			combat._zoom_at(cursor, 1.0 / 1.12)
+		if not is_equal_approx(combat._camera.zoom.x, combat._close_zoom()):
+			push_error("Zoom did not return to the reference scale")
+			passed = false
 	if viewport.size.x <= starting_resolution.x:
 		push_error("Close zoom must increase viewport resolution before the next process tick")
 		passed = false
@@ -89,10 +107,15 @@ func run() -> void:
 	if field.environment_quarter_turns != 3 or field.world_to_cell(field.cell_to_world(Vector2i(8, 10))) != Vector2i(8, 10):
 		push_error("Restored rotation displaced the tactical grid")
 		passed = false
-	checkpoint.restore_camera({"camera": {"position": [250.0, 300.0], "zoom": 3.0,
+	checkpoint.restore_camera({"camera": {"position": [250.0, 300.0], "zoom": 8.0,
 		"visual_mode": true, "native_map": true, "top_down": false}}, combat)
-	if not is_equal_approx(combat._camera.zoom.x, combat._close_zoom()):
-		push_error("Restored checkpoint exceeded native 3D zoom cap")
+	if not is_equal_approx(combat._camera.zoom.x, 8.0):
+		push_error("Restored checkpoint lost manual zoom")
+		passed = false
+	combat._camera.zoom = Vector2.ONE * 0.10018
+	combat._zoom_at(Vector2(900, 500), 1.0 / 1.12)
+	if not is_equal_approx(combat._camera.zoom.x, combat._ZOOM_MIN):
+		push_error("Zoom out stopped above the minimum")
 		passed = false
 	var args := OS.get_cmdline_user_args()
 	if not args.is_empty() and not verify_actor_sampling(field, args[0]):
@@ -100,7 +123,7 @@ func run() -> void:
 	combat._camera.queue_free()
 	combat.free()
 	if passed:
-		print("Native 3D zoom cap holds across four rotations")
+		print("Manual native 3D zoom preserved across four rotations")
 	quit(0 if passed else 1)
 
 func verify_actor_sampling(field, actor_root: String) -> bool:

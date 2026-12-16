@@ -57,7 +57,7 @@ func run() -> void:
 	scene.pending_end_turn_confirmation = not spent_strike
 	scene.selected_action = "Pistol Shot"
 	scene._camera.position = Vector2(93, 171)
-	scene._camera.zoom = Vector2.ONE * 0.7
+	scene._camera.zoom = Vector2.ONE * 8.0
 	scene.turn_side = side
 	scene.enemy_turn_timer = 0.8
 	for unit: Dictionary in scene.player_units:
@@ -143,7 +143,7 @@ func run() -> void:
 	assert(resumed.overwatch_indices == [0] and resumed.player_units[0].ap == ap_before_overwatch - 1)
 	if "--qa-resize" in args:
 		assert(after.camera.viewport == [1600.0,900.0])
-		assert(after.camera.zoom >= resumed._ZOOM_MIN and after.camera.zoom <= resumed._ZOOM_MAX)
+		assert(after.camera.zoom >= resumed._ZOOM_MIN and after.camera.zoom <= resumed._AUTO_FRAME_MAX)
 	elif normalized.camera.visual_mode != snapshot.camera.visual_mode or normalized.camera.native_map != snapshot.camera.native_map:
 		assert(not resume_model.is_empty() and normalized.camera.native_map and not normalized.camera.top_down)
 		assert(normalized.camera.position != snapshot.camera.position, "Reframe the squad when switching to native 3D")

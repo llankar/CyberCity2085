@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Soixante-trois groupes publies et verifies jusqu'a 2bfce7dc1. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-TACTICAL IN_PROGRESS. Zoom manuel. Molette sans plafond, reprise et rotation verifiees. Ameliorer la nettete au gros plan.
+
 - CINE-INTRO IN_PROGRESS. v249. Viaduc 03, sol et retour au combat. 6 tests passes. Voir cinematic_cast.md. Revoir le bunker 04.
 
 - CINE-TACTICAL IN_PROGRESS. v248. 122/122 arrivees natives avec retour, 610 acteurs. Voir cinematic_cast.md. Revoir le depart sous le viaduc.

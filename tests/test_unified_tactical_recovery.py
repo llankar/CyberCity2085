@@ -133,7 +133,8 @@ def test_legacy_recovery_resolves_3d_without_changing_tactical_identity(tmp_path
  lambda s:s['state'].update(pending_retreat_confirmation='false'),
  lambda s:s['state'].update(heavy_strike_used=1),
  lambda s:s['state'].update(pending_retreat_confirmation=True,pending_end_turn_confirmation=True),
- lambda s:s['camera'].update(zoom=float('nan')),lambda s:s['camera'].update(zoom=8),
+ lambda s:s['camera'].update(zoom=float('nan')),lambda s:s['camera'].update(zoom=float('inf')),
+ lambda s:s['camera'].update(zoom=.09),lambda s:s['camera'].update(zoom=1e40),
  lambda s:s['camera'].update(quarter_turns=4),
  lambda s:s['camera'].update(native_map="true"),
  lambda s:s['state'].update(enemy_units=[dict(position=[20, 12], hp=20, max_hp=20, ap=1, sludge_cell=[-1, 4])]),
@@ -145,6 +146,15 @@ def test_invalid_snapshot_never_mutates_campaign(tmp_path,mutate):
     snapshot=snapshot_for(gs.combat_sessions[session['session_id']]);mutate(snapshot)
     with pytest.raises(ValueError):validate_tactical_snapshot(snapshot,gs.combat_sessions[session['session_id']])
     assert gs.__dict__==before
+
+
+@pytest.mark.parametrize("zoom", [8, 64.5, 500.0])
+def test_manual_zoom_survives_tactical_validation(tmp_path, zoom):
+    gs, _, session, _ = scenario(tmp_path)
+    record = gs.combat_sessions[session["session_id"]]
+    snapshot = snapshot_for(record)
+    snapshot["camera"]["zoom"] = zoom
+    assert validate_tactical_snapshot(snapshot, record)["camera"]["zoom"] == zoom
 
 
 def test_existing_result_cannot_be_bypassed_by_resume(tmp_path):

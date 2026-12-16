@@ -296,6 +296,8 @@ func _update_environment_resolution() -> void:
 		# Keep extra samples at close zoom so the canvas does not soften actor edges.
 		pixels_per_cell *= ENVIRONMENT_HIGH_QUALITY_SAMPLE_SCALE
 		max_pixels_per_cell = ENVIRONMENT_HIGH_MAX_PIXELS_PER_CELL
+	# Keep render allocation bounded even at extreme manual magnification.
+	pixels_per_cell = minf(pixels_per_cell, max_pixels_per_cell)
 	var rounded := ceili(pixels_per_cell / ENVIRONMENT_RESOLUTION_STEP) * ENVIRONMENT_RESOLUTION_STEP
 	var target := Vector2i(GRID_COLS, GRID_ROWS) * clampi(
 		rounded, ENVIRONMENT_MIN_PIXELS_PER_CELL, max_pixels_per_cell)

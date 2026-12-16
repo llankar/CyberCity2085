@@ -150,7 +150,9 @@ def validate_tactical_snapshot(snapshot, record):
         raise ValueError('Invalid tactical projection')
     if not whole(camera.get('quarter_turns', 0), 0, 3):
         raise ValueError('Invalid tactical camera rotation')
-    if any(type(v) not in (int, float) for v in camera['position']+[camera.get('zoom')]) or not .1 <= camera['zoom'] <= 3:
+    # Godot stores Camera2D position and zoom in single-precision vectors.
+    if (any(type(v) not in (int, float) or not abs(v) <= 3.4028234663852886e38
+            for v in camera['position'] + [camera.get('zoom')]) or camera['zoom'] < .1):
         raise ValueError('Invalid tactical camera')
     return snapshot
 

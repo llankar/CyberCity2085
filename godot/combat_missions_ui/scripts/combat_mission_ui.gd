@@ -165,7 +165,8 @@ var ipc_pipe_path  : String = ""   # Unix pipe path for IPC signal to Python
 
 # ─── Camera / zoom / pan ──────────────────────────────────────────────────────
 const _ZOOM_MIN        := 0.10
-const _ZOOM_MAX        := 3.0
+# Only automatic framing uses this ceiling. Manual zoom is cursor anchored.
+const _AUTO_FRAME_MAX := 3.0
 const _NATIVE_3D_CLOSE_TILE_WIDTH := 152.0
 const _NATIVE_3D_START_TILE_WIDTH := 69.0
 const _REFERENCE_TILE_WIDTH := 280.0
@@ -1123,8 +1124,11 @@ func _input(event: InputEvent) -> void:
 
 func _zoom_at(cursor_screen: Vector2, factor: float) -> void:
 	var old_zoom := _camera.zoom.x
-	var new_zoom := clampf(old_zoom * factor, _ZOOM_MIN, _close_zoom())
-	if absf(new_zoom - old_zoom) < 0.001: return
+	var new_zoom := maxf(old_zoom * factor, _ZOOM_MIN)
+	# Camera2D stores the zoom in a Vector2 (single precision).
+	if not (Vector2.ONE * new_zoom).is_finite():
+		return
+	if is_equal_approx(new_zoom, old_zoom): return
 	var vp_center   := size * 0.5
 	# World point that must stay under the cursor before and after the zoom.
 	var world_under := _camera.position + (cursor_screen - vp_center) / old_zoom
@@ -1399,23 +1403,23 @@ func _seed_combat_state() -> void:
 
 func _overview_zoom() -> float:
 	if visual_mode and _battlefield.top_down:
-		return clampf(minf(size.x*.94/_battlefield.source_rect.size.x,size.y*.72/_battlefield.source_rect.size.y),_ZOOM_MIN,_ZOOM_MAX)
+		return clampf(minf(size.x*.94/_battlefield.source_rect.size.x,size.y*.72/_battlefield.source_rect.size.y),_ZOOM_MIN,_AUTO_FRAME_MAX)
 	var tile_width := maxf(1.0,_battlefield.iso_tw*2.0) if _battlefield != null else 280.0
 	var target := 200.0*clampf(size.y/941.0,.75,1.7) if visual_mode else _REFERENCE_TILE_WIDTH
-	return clampf(target/tile_width,_ZOOM_MIN,_ZOOM_MAX)
+	return clampf(target/tile_width,_ZOOM_MIN,_AUTO_FRAME_MAX)
 
 func _native_zoom_for_tile_width(width: float) -> float:
 	var corners := _battlefield._iso_corners(Vector2i.ZERO) as PackedVector2Array
 	var bounds := Rect2(corners[0], Vector2.ZERO)
 	for corner in corners:
 		bounds = bounds.expand(corner)
-	return clampf(width / maxf(1.0, bounds.size.x), _ZOOM_MIN, _ZOOM_MAX)
+	return clampf(width / maxf(1.0, bounds.size.x), _ZOOM_MIN, _AUTO_FRAME_MAX)
 
 
 func _close_zoom() -> float:
 	if visual_mode and _battlefield.has_environment_model():
 		return _native_zoom_for_tile_width(_NATIVE_3D_CLOSE_TILE_WIDTH)
-	return minf(_ZOOM_MAX,_overview_zoom()*(3.0 if _battlefield.top_down else 1.65)) if visual_mode else _overview_zoom()
+	return minf(_AUTO_FRAME_MAX,_overview_zoom()*(3.0 if _battlefield.top_down else 1.65)) if visual_mode else _overview_zoom()
 
 func _clear_squad_cutaway() -> void:
 	if is_instance_valid(_battlefield) and "show_squad_cutaway" in _battlefield:
@@ -1430,7 +1434,7 @@ func _frame_squad(native_zoom_fraction := 0.0) -> void:
 		_battlefield.show_squad_cutaway = true
 		var zoom := _native_zoom_for_tile_width(_NATIVE_3D_START_TILE_WIDTH)
 		if native_zoom_fraction > 0.0:
-			zoom = clampf(native_zoom_fraction * _close_zoom(), _ZOOM_MIN, _close_zoom())
+			zoom = maxf(native_zoom_fraction * _close_zoom(), _ZOOM_MIN)
 		_camera.zoom = Vector2.ONE * zoom
 		_camera.position = bounds.get_center() + Vector2(0, size.y * .07 / _camera.zoom.y)
 		_refresh_native_camera_resolution()

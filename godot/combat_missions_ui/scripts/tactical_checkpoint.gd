@@ -146,7 +146,7 @@ static func validate(snapshot: Dictionary, scene: Node) -> String:
 	if not camera.get("top_down") is bool or not camera.get("visual_mode") is bool or not camera.get("native_map", false) is bool: return "Invalid snapshot graphics mode"
 	for value in camera.position + [camera.get("zoom")]:
 		if not (value is int or value is float) or not is_finite(float(value)): return "Invalid camera coordinate"
-	if camera.zoom < scene._ZOOM_MIN or camera.zoom > scene._ZOOM_MAX: return "Invalid camera zoom"
+	if camera.zoom < scene._ZOOM_MIN or not (Vector2.ONE * float(camera.zoom)).is_finite(): return "Invalid camera zoom"
 	if not _integer(camera.get("quarter_turns", 0), 0, 3): return "Invalid camera rotation"
 	return ""
 
@@ -220,8 +220,5 @@ static func restore_camera(snapshot: Dictionary, scene: Node) -> void:
 	if camera.has("viewport") and (float(camera.viewport[0]) != scene.size.x or float(camera.viewport[1]) != scene.size.y):
 		return  # _frame_squad already framed the restored units for this new viewport.
 	scene._camera.position = Vector2(float(camera.position[0]), float(camera.position[1]))
-	var zoom := float(camera.zoom)
-	if scene.visual_mode and scene._battlefield.has_environment_model():
-		zoom = minf(zoom, scene._close_zoom())
-	scene._camera.zoom = Vector2.ONE * zoom
+	scene._camera.zoom = Vector2.ONE * float(camera.zoom)
 	scene._refresh_native_camera_resolution()

@@ -13,7 +13,7 @@ Cette passe ajoute une bibliothèque de véritables objets séparés et étend l
 - Placement uniforme sans déformation : l’objet est ajusté à son cadre visuel ; une incompatibilité de proportions fait conserver le dessin d’origine. Les contours alpha réels servent aux ombres et à l’occultation des sprites.
 - Séparation des plans pour les éléments conservés : leurs régions de dessin source sont remises au premier plan selon la profondeur des unités, sans leur inventer une catégorie, une hauteur ou un modèle. Il s’agit d’un fallback 2D multicouche, pas d’une reconstruction 3D.
 - Lumières localisées existantes conservées, adaptation de luminosité des sprites au matériau source, ombres de contact et atténuation des éléments masquant les unités.
-- Cadrage initial plus proche de l’escouade, visant une silhouette de 96 pixels à 1080p lorsque la disposition permet de conserver les agents dans le cadre. Perspective de haut, proportions, zoom maximum et HUD préservés. F10 bascule les décors 2.5D ; F11 conserve l’ancienne projection.
+- Cadrage initial plus proche de l’escouade, visant une silhouette de 96 pixels à 1080p lorsque la disposition permet de conserver les agents dans le cadre. Perspective de haut, proportions et HUD préservés. Zoom manuel sans plafond avec la molette. La rotation 3D et la reprise avec le même cadrage conservent le grossissement. F10 bascule les décors 2.5D ; F11 conserve l’ancienne projection.
 
 Les fichiers `environment_catalog.gd`, `environment_depth.gd` et `visual_obstacle.gd` portent l’intégration. Les composants 2.4, matériaux et formes sont réutilisés ; aucun deuxième moteur de décor n’a été créé.
 
