@@ -1473,3 +1473,25 @@ Run tests/test_studio_native_cast.py with CYBERCITY_TEST_STUDIO_GPU=1 and
 persists. The earlier 122/122 native matrix predates this pass. Artistic
 approval remains 0/122 intros, 0/5 characters and 0/9 tasks. Animation
 coverage unknown. Next review Longshot at Collapsed Overpass 08.
+
+### Longshot at Collapsed Overpass 08 v232
+
+Both overpass missions use the same ramp. Applied the concrete finish
+to 08 and chose a wider approach for the added clearance along this route.
+The former x+z projection nearly cancelled across the diagonal edge.
+Projecting onto the dominant horizontal extent restored the grain.
+Added a height-dependent approximation of sky bounce and a worn ochre
+band to the kerb. At 0.54 s the mean greys in the two diagonal samples
+rose from 6.44 and 7.10 to 31.55 and 36.81. The ground remains soft.
+
+Evidence under E:/CyberCity2085-3d-runtime/previews/longshot-closeup.
+Reviewed vs232.png, rook232.png for the other approach and 20 samples
+in bridge232final.png. The 111-frame bridge232final.mp4 shows five agents
+present in the mission, frames 9-18 in margin, 404 floor rays and board
+reveal after frame 101 at 1080p24.
+Run tests/test_studio_native_cast.py with CYBERCITY_TEST_STUDIO_GPU=1 and
+-k "overpass or west_market_robot or downtown_oracle".
+6 passed, 0 failed or skipped, 144 deselected. Full suite and packaged campaign not run. SDL gamepad warning
+persists. The earlier 122/122 native matrix predates this pass. Artistic
+approval remains 0/122 intros, 0/5 characters and 0/9 tasks. Animation
+coverage unknown. The silent arrivals232.mp4 reel concatenates the four v230-232 clips including tactical returns. Verified 444 decoded frames in 18.5 s and reviewed joins232.png. The next Rook shot in flood233.png shows the 09 variant still needs the water treatment.

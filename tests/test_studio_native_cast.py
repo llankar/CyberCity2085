@@ -342,6 +342,22 @@ def test_flooded_civic_square_oracle_and_water_return(tmp_path):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_overpass_longshot_diagonal_kerb(tmp_path):
+    from PIL import Image, ImageStat
+
+    closing_frame(tmp_path, "wasteland_city_08_collapsed_overpass.png", "longshot",
+                  "--check-overpass", "--return-frame")
+    with Image.open(tmp_path / "shot-0.54.png") as shot:
+        # A diagonal projection flattened the concrete into a near-black strip.
+        for box in [(170, 485, 300, 514), (560, 514, 755, 542)]:
+            patch = shot.crop(box).convert("RGB")
+            levels = ImageStat.Stat(patch.convert("L"))
+            assert 20 < levels.mean[0] < 55 and levels.stddev[0] > 8
+            assert sum(r > g+18 and g > b+12 for r, g, b in patch.getdata()) > 150
+    assert (tmp_path / "shot-tactical.png").is_file()
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_overpass_dust_and_rook_closeup(tmp_path):
     from PIL import Image, ImageChops, ImageFilter, ImageStat
 
@@ -1039,6 +1055,7 @@ def test_native_studio_cast(tmp_path, filename, render):
     ("wasteland_city_01_ruined_downtown.png", "--check-border --check-footfall", None),
     ("wasteland_city_06_ruined_downtown.png", "--check-border --check-footfall", None),
     ("wasteland_city_07_burned_market_block.png", "--check-border --check-footfall", None),
+    ("wasteland_city_08_collapsed_overpass.png", "--check-border --check-footfall", None),
     ("city_district_riot_square.png", "--check-facade", None),
     ("city_exterior_neon_market_alley.png", "", None),
     ("cybercity_inner_08_police_records.png", "", None),
@@ -1098,6 +1115,7 @@ def test_arrival_returns_to_same_mission(tmp_path, filename, option, solo):
                 "wasteland_city_03_collapsed_overpass.png": "rook",
                 "wasteland_city_01_ruined_downtown.png": "rook",
                 "wasteland_city_07_burned_market_block.png": "wraith-7",
+                "wasteland_city_08_collapsed_overpass.png": "longshot",
                 "wasteland_city_05_scavenger_plaza.png": "longshot",
                 "cybercity_inner_04_medical_clinic.png": "rook",
                 "cybercity_inner_10_penthouse_atrium.png": "wraith-7",

@@ -181,7 +181,9 @@ func begin(scene: Node) -> bool:
 			tactical_cutaways.append(entry.group)
 			entry.group.show()
 	freeway = scene.handoff.get("map",{}).get("key","") == "city-exterior-city-exterior-elevated-freeway"
-	overpass = scene.handoff.get("map",{}).get("key","") == "wasteland-waste-wasteland-city-03-collapsed-overpass"
+	overpass = scene.handoff.get("map",{}).get("key","") in [
+		"wasteland-waste-wasteland-city-03-collapsed-overpass",
+		"wasteland-waste-wasteland-city-08-collapsed-overpass"]
 	flooded = scene.handoff.get("map",{}).get("key","") == "wasteland-waste-wasteland-city-04-flooded-civic-square"
 	scavenger = scene.handoff.get("map",{}).get("key","") == "wasteland-waste-wasteland-city-05-scavenger-plaza"
 	west_market = scene.handoff.get("map",{}).get("key","") == "wasteland-waste-wasteland-city-07-burned-market-block"
@@ -288,6 +290,7 @@ func dress_scenery(stage: SubViewport) -> void:
 			if edge and edge.resource_name == "Overpass exposed fracture concrete" and edge.albedo_texture and not part.get_surface_override_material(1):
 				var concrete := ShaderMaterial.new()
 				concrete.shader = preload("res://shaders/studio_spalled.gdshader")
+				concrete.set_shader_parameter("ramp",true)
 				concrete.set_shader_parameter("concrete",edge.albedo_texture)
 				concrete.set_shader_parameter("grit",preload("res://scripts/studio_materials.gd").texture_for("hide"))
 				part.set_surface_override_material(1,concrete)
@@ -788,14 +791,16 @@ func frame_shot(time: float) -> void:
 		focus.y = lerpf(.94,1.47,reveal)*size
 		camera.position = focus+size*(direction*lerpf(2.68,1.47,reveal)+Vector3.UP*lerpf(2.08,1.31,reveal))
 		camera.fov = lerpf(31.,23.,reveal)
-	# Both exterior shots hold the first footfall before tracking to the eyes.
+	# Hold the first footfall before tracking to the eyes.
 	# Swing away from the car as Oracle reaches the far curb.
 	if facing == forward and not robotic and (((overpass or scavenger or downtown) and clearance >= 1.5) or (flooded and clearance > 5.)):
 		var approach := smoothstep(.82,3.8,time)
 		var angle := lerpf(.34,.81,approach) if flooded else lerpf(1.13,.39,approach)
-		var wide := flooded or (downtown and clearance > 3.)
+		var wide := flooded or ((downtown or overpass) and clearance > 3.)
 		if downtown:
 			angle = lerpf(.94,.31,approach) if wide else lerpf(1.23,.39,approach)
+		elif overpass and wide:
+			angle = lerpf(.69,.46,approach)
 		var axis := forward*cos(angle)+lateral*sin(angle)
 		var opening_focus := .95 if downtown else .98
 		focus.y = lerpf(.89 if wide else opening_focus,1.49,approach)
