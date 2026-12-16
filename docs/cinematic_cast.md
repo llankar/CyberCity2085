@@ -923,3 +923,7 @@ The upper panel ended at chest level and the dialogue push cropped the neckline.
 ### Null quilt pockets v130
 
 Compressed the quilting beside each pocket, modelled two turned leather lips, stitching, metal sliders and leather pulls. Added the pieces to the same cover movement as the coat and checked material assignments on the Godot rigs. Compared matching poses in pocket130.png. Reviewed the four angles of the walk and the release from cover in null-walk130.png and null-fold130.png. Rebuilt Null.blend, GLB and 168-frame 1080p v55 dialogue in colour and clay. 41 tests passed, zero failures or skips, 214 deselected. Controller calibration warning during rendering. Art review remains open.
+
+### Longshot rear harness v131
+
+Both straps now follow the transverse hip curve with an edge binding and seam. Previously the vest swallowed the lower ends. Checked 30 rest samples (6-12 mm projected clearance) and walking and cover views from four angles. Waist straps remain visible but the rear leather still looks flat in some lighting. GPU Longshot and motion selection 47 passed, 209 deselected. Godot reported stick calibration trouble, no gamepad check. Colour and clay v40, 168 frames each at 24 fps. Reviewed stills at the four cuts of cast-five-v131.mp4 (840 frames 1080p, silent, includes Null v55) and Arcade comparison arcade-five-v131.png. No final art approval.

@@ -808,6 +808,30 @@ def test_rook_shoulder_folds_stay_inside_the_front_panels():
     assert sides == {"L", "R"}
 
 
+def test_longshot_rear_yoke_stays_outside_the_hip_panels():
+    meshes, vectors = facial_meshes("longshot")
+
+    def points(name):
+        primitive, = meshes[name]["primitives"]
+        return list(vectors(primitive["attributes"]["POSITION"], 3))
+
+    # Measure the rear surface at the waistband and up the lumbar curve.
+    # A straight strap previously crossed through the shell near 0.94 m.
+    for suffix in ("", ".001"):
+        jacket = points("Jacket" + suffix)
+        yoke = points("Yoke" + suffix)
+        binding = points("Rear binding" + suffix)
+        assert all(.86 < y < .88 and z < -.075 for x,y,z in binding)
+        for height in (.88, .90, .94, .98, 1.02):
+            for lateral in (.06, .085, .11):
+                def back(vertices):
+                    return min(z for x,y,z in vertices if abs(abs(x)-lateral) < .012
+                               and abs(y-height) < .008)
+
+                gap = back(jacket) - back(yoke)
+                assert .002 < gap < .018, (suffix, height, lateral, gap)
+
+
 def test_rook_sleeve_crowns_stay_under_the_padded_shoulders():
     meshes, vectors = facial_meshes("rook")
 

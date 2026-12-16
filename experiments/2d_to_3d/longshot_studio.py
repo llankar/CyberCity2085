@@ -198,6 +198,13 @@ def harness_slider(side, strap):
         sphere("Stud pivot",local(x,0,.051),(.024,.024,.016),steel,"Chest")
 
 
+def vest_section(y):
+    keys = [.32,1,2,3.3,4,4.74]
+    return (np.interp(y,keys,[1.97,1.88,1.68,1.62,1.82,1.86]),
+            np.interp(y,keys,[1.47,1.52,1.51,1.45,1.52,1.33]),
+            np.interp(y,keys,[-1.11,-.98,-.49,-.41,-.57,-.72]))
+
+
 for side in [-1,1]:
     wrist_guard(side)
     # Cut a shallow armhole between the two harness ends. The side
@@ -206,10 +213,7 @@ for side in [-1,1]:
         a = .55+u*(math.pi-.55)
         s,c = math.sin(a),math.cos(a)
         y = .32+t*(4.42-.91*math.exp(-((a-1.54)/.54)**2))
-        keys = [.32,1,2,3.3,4,4.74]
-        width = np.interp(y,keys,[1.97,1.88,1.68,1.62,1.82,1.86])
-        front_z = np.interp(y,keys,[1.47,1.52,1.51,1.45,1.52,1.33])
-        back_z = np.interp(y,keys,[-1.11,-.98,-.49,-.41,-.57,-.72])
+        width,front_z,back_z = vest_section(y)
         r = lift+.016*math.sin(13*y+3*s)*math.sin(math.pi*t)
         x = (width+r)*s**.80
         z = (front_z+back_z)*.5+((front_z-back_z)*.5+r)*math.copysign(abs(c)**.72,c)
@@ -291,17 +295,27 @@ for side in [-1,1]:
             z += np.interp(y,[.3,1.5,2.7,3.6,4.0,4.45,5],[.32,.28,.27,.25,.24,.135,0])
         if t > math.pi:
             z += np.interp(y,[.3,2,3.3,5],[-.13,.14,.21,0])
+            # Match the back panel's transverse curvature. A single
+            # depth for the whole strap buries its inner edge at the hip.
+            width,front_z,back_z = vest_section(y)
+            sin_a = (x/width)**1.25
+            back = .5*(front_z+back_z)-.5*(front_z-back_z)*(1-sin_a*sin_a)**.36
+            z += smooth(3.75,2.44,y)*(back-.073-z)
         pad = .036*math.cos(5*h) + .014*math.sin(13*y+3*f)+lift
         return (side*x,y+rise*pad,z+math.cos(a)*pad)
 
     def cut(t0,t1,f0,f1,lift,n=48,m=15):
         return [[strap(t,f,lift) for f in np.linspace(f0,f1,m)] for t in np.linspace(t0,t1,n)]
 
-    base = cut(-4.64,7.77,0,1,0,151,23)
+    heel = math.pi+4.46
+    base = cut(-4.64,heel,0,1,0,151,23)
     panel("Yoke",base,leather,.011)
     shoulder_lining(side,strap)
     for f in (.036,.964):
-        tube("Welt",[strap(t,f,.059) for t in np.linspace(-4.64,7.77,158)],.023,web,torso)
+        tube("Welt",[strap(t,f,.059) for t in np.linspace(-4.64,heel,158)],.023,web,torso)
+    tube("Rear binding",[strap(heel,f,.052) for f in np.linspace(.035,.965,32)],.024,web,torso)
+    for t in (heel-.09,heel-.15):
+        tube("Rear seam",[strap(t,f,.063) for f in np.linspace(.09,.91,28)],.009,edge,torso)
     webbing = cut(-.61,4.41,.19,.81,.099,84)
     panel("Harness",webbing,web,.006)
     for f in (.23,.77):

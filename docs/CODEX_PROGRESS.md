@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Trente-quatre groupes publies et verifies jusqu'a 99e8e65b1. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-LONGSHOT-STUDIO / CINE-MATERIALS IN_PROGRESS. v131 Longshot. Sangles dorsales recalees sur les hanches, 30 mesures et vues marche et couverture. 47 tests OK. Montage cinq agents 35 s.
+
 - CINE-NULL-STUDIO / CINE-MATERIALS IN_PROGRESS. v130. Poches de Null integrees au matelassage, tirettes et fermetures animees. 41 tests passes.
 
 - CINE-LONGSHOT-STUDIO / CINE-MATERIALS IN_PROGRESS. v129. Debardeur de Longshot refait de la taille au col avec bord replie. Cadrage du harnais revu. 46 tests passes.
