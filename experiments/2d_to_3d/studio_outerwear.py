@@ -180,6 +180,16 @@ def outfit(fabric, height, width, lining, *, quilted=False):
                                   -.077*math.exp(-(bend/.064)**2))
                 y -= .115*throat*math.sin(math.pi*t)
                 y += .065*side*math.cos(5*u)*t*t*smooth(1,.70,u)
+                # The wet shell gathers above the shoulder straps. Draw
+                # the ends in and leave extra height behind the ears.
+                a -= .166*smooth(.28,.92,t)*math.exp(-u*6)
+                y += .29*smooth(.45,1,t)*smooth(.08,.58,u)
+                tension = smooth(.39,.8,t)*smooth(.93,.41,u)
+                line = u+.17*(1-t)+.025*math.sin(11*t+side)
+                for root, amplitude in ((.118,.046),(.281,.072),(.468,.035)):
+                    d = (line-root-.019*side)/.052
+                    radius += tension*amplitude*(math.exp(-d*d)-.73*math.exp(-(d-1.08)**2))
+                y += tension*.031*math.sin(31*line+side)
             target = (side*radius*math.sin(a),y,
                       .21+radius*math.cos(a)+.54*(1-.46*t)*math.exp(-8*u))
             blend = smooth(0,.64,t)*smooth(.28,0,u) + smooth(0,.28,u)
@@ -226,6 +236,14 @@ def outfit(fabric, height, width, lining, *, quilted=False):
         tube("Binding",collar[-1],.046,fabric)
         tube("Seam",collar[-3],.009,thread)
         tube("Closure",[r[0] for r in collar],.035,edge)
+        if not quilted:
+            # Join both front edges with a turned strip over the raw cut.
+            turn = [[tuple(Vector(inner[0]).lerp(Vector(outside[0]),float(q))+
+                           Vector((-side*.046,.0,.024))*math.sin(math.pi*q))
+                     for q in np.linspace(0,1,11)] for inner,outside in zip(collar,outer)]
+            panel("Rain facing tape",turn,edge,.004,reverse=side < 0)
+            tube("Rain facing welt",turn[-1],.04,edge,torso)
+            tube("Rain facing stitch",[r[6] for r in turn],.012,thread,torso)
         for t in (.15,.38,.60):
             sphere("Stud",fold(.035,t,.117),(.042,.042,.026),steel,"Chest")
         # One continuous saddle from the chest over the shoulder. Keep

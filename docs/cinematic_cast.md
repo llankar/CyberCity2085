@@ -526,3 +526,7 @@ Added a sweep across the central part. The Holo Square shot at 3.7 seconds showe
 ### Longshot v24 forearm deformation
 
 Weighted the elbow across the bent arm, then rebuilt the proximal forearm and cut the glove opening inside each wrist guard. The first trial exposed two glove fragments. Verified the new cut on frames 70, 77, 85 and 92 of Riot Square and checked the walk from four angles. The mesh checks measure both elbow blends and both glove ends. Playback returned after 101 frames with all five agents present. The elbow crease remains pronounced, and other combat animations need review.
+
+### Oracle v29 rain collar
+
+Raised the nape, brought the throat edges in and joined the two front shells with stitched tape. Reduced the sharpness of the first folds after comparing two turns at 1080p. Reviewed collar movement at 1.3 and 5.5 seconds, eight walk poses from four angles, Holo Square and paired colour and clay frames. The fastenings and wear pattern on the front are still simpler than male_16. The GPU-enabled selection covered all studio cast tests, native loading, both closing-frame samples and Holo Square playback. Eighteen other playback cases were not rerun. No final art approvals.

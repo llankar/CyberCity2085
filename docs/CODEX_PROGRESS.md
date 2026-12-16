@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Quatorze groupes publies et verifies jusqu'a 662f13d52. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-ORACLE-STUDIO IN_PROGRESS. Oracle v29. Col de pluie releve et resserre, plis et parement cousu. 88 tests passes, 18 hors selection. Montage v49.
+
 - CINE-MATERIALS IN_PROGRESS. Longshot v24. Flexion des coudes et volume des avant-bras. Gants recoupes sous les bracelets. 75 tests passes, Riot Square 101 images, montage v48.
 
 - CINE-ORACLE-STUDIO IN_PROGRESS. Oracle v28. Ouverture au sommet fermee sur Holo Square, 56 pixels bleus avant, 0 apres. 19 tests passes, montage v47.

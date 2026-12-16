@@ -387,7 +387,8 @@
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (80 passed, 13 subtests passed, zero failures or skips). Four 1080p movies at 168 frames each.",
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (84 passed, 13 subtests passed, zero failures or skips). 10 blinks reviewed across four human agents. ffprobe 672 frames, 24 fps, 1080p.",
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py tests/test_studio_captures.py --tb=short (132 passed, 13 subtests passed during revisions). Final exports: python -m pytest -q tests/test_longshot_studio.py tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"longshot or oracle or tactical_studio_rigs or native_studio_cast\" --tb=short (33 passed, 61 deselected)",
-        "$env:CYBERCITY_TEST_STUDIO_GPU='1'; python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py -k 'oracle or exposure or holo_square or crown' --tb=short (19 passed, 85 deselected). Holo Square capture. ffprobe 2 x 168 and 840 frames at 1080p."
+        "$env:CYBERCITY_TEST_STUDIO_GPU='1'; python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py -k 'oracle or exposure or holo_square or crown' --tb=short (19 passed, 85 deselected). Holo Square capture. ffprobe 2 x 168 and 840 frames at 1080p.",
+        "$env:CYBERCITY_TEST_STUDIO_GPU='1'; python -m pytest -q tests/test_studio_cast.py tests/test_studio_native_cast.py -k 'not test_arrival_returns_to_same_mission or holo_square' --tb=short (88 passed, 18 deselected). 32 Walk samples, Holo Square, 2 x 168 and 840 frames verified at 1080p."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend",
@@ -398,14 +399,16 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{null,oracle}-weather{.mp4,-clay.mp4,-identity.png,-review.png,-eyes.png}. Updated Null.blend and Oracle.blend.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-dialogue-v2.mp4, cast-dialogue-v2.png, individual -dialogue-v2-blinks.png. Neutral films -gaze-clay for Oracle and Null and -dialogue-v2-clay for Rook and Longshot.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/napes.png, tailoring-arcade-v26.png, oracle26Walk.png, oracle-dialogue-v26-review.png, cast-five-v26.mp4 1920x1080 840 frames",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-crown-v28.png, oracle-v28-arcade.png, oracle-dialogue-v28.mp4, oracle-dialogue-v28-clay.mp4, cast-five-v47.mp4"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-crown-v28.png, oracle-v28-arcade.png, oracle-dialogue-v28.mp4, oracle-dialogue-v28-clay.mp4, cast-five-v47.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-rain-v29.png, oracle29Walk.png, oracle-v29-arcade.png, oracle-dialogue-v29.mp4, oracle-dialogue-v29-clay.mp4, cast-five-v49.mp4"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
         "Blink distorts the inner brow. Refine flyaways, jewellery and gaze. No final art approvals.",
         "Brow collapse corrected. Continue eye focus, lashes, mouth contacts, hair and silhouette comparison. Wraith-7 is next. Full map replay after latest GLBs remains open.",
         "Refine Oracle chest straps and asymmetry, then review Null shoulder hardware and rigid lapels on Rook. Full campaign and packaged artistic acceptance outstanding.",
-        "Review outer wisps and raise the rain collar to follow male_16."
+        "Review outer wisps and raise the rain collar to follow male_16.",
+        "Bring Oracle's chest hardware and fabric wear closer to male_16. Inspect the remaining cast in motion."
       ]
     },
     {

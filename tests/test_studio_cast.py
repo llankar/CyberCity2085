@@ -164,11 +164,22 @@ def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
             assert "Jacket quilting" not in nodes
             expected += ["Rain flap", "Rain binding", "Rain seam", "Patch", "Rank"]
             for label, count in (("Rain binding", 2), ("Rain seam", 6),
+                                 ("Rain facing tape", 2), ("Rain facing stitch", 2),
+                                 ("Rain facing welt", 2), ("Raised collar", 2),
                                  ("Rain liner", 2), ("Rain turnback", 2),
                                  ("Rain flap back", 2), ("Vent tack", 4)):
                 parts = [n for name, n in nodes.items() if name.split(".")[0] == label]
                 assert len(parts) == count
                 assert all(n["skin"] == body["skin"] for n in parts)
+                for part in parts:
+                    attrs = doc["meshes"][part["mesh"]]["primitives"][0]["attributes"]
+                    box = doc["accessors"][attrs["POSITION"]]
+                    if label == "Raised collar":
+                        assert 1.50 < box["max"][1] < 1.53
+                    if label == "Rain facing tape":
+                        assert {"TEXCOORD_0", "COLOR_0"} <= attrs.keys()
+                        assert box["min"][1] < 1.21 and box["max"][1] > 1.38
+                        assert box["max"][0] < -.04 or box["min"][0] > .04
             neck = doc["meshes"][nodes["Neck knit"]["mesh"]]["primitives"][0]
             assert doc["accessors"][neck["attributes"]["POSITION"]]["max"][1] > 1.37
             assert "Shoulder shell" not in nodes
