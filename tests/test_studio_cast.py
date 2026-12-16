@@ -1247,6 +1247,33 @@ def test_rook_shoulder_folds_stay_inside_the_front_panels():
     assert sides == {"L", "R"}
 
 
+def test_rook_backswing_gathers_the_back_and_releases_the_front():
+    meshes, vectors = facial_meshes("rook")
+    for suffix in ("", ".001"):
+        mesh = meshes["Jacket saddle"+suffix]
+        surface, = mesh["primitives"]
+        xyz = surface["attributes"]["POSITION"]
+        side = "L" if next(vectors(xyz, 3))[0] > 0 else "R"
+        names = mesh["extras"]["targetNames"]
+        front, back = [surface["targets"][names.index(key+side)]["POSITION"]
+                       for key in ("Reach", "Backswing")]
+        rear, released = [], []
+        for (x, _, z), reach, reverse in zip(
+                vectors(xyz, 3), vectors(front, 3), vectors(back, 3), strict=True):
+            distance = sum(d*d for d in reverse)**.5
+            if distance < .00001:
+                continue
+            assert .11 < abs(x) < .22
+            if z > .06:
+                assert reverse == pytest.approx(tuple(-.49*d for d in reach), abs=1e-6)
+                released.append(distance)
+            else:
+                assert z < 0 and max(map(abs, reach)) < .00001
+                rear.append(distance)
+        assert .006 < max(rear) < .009
+        assert .002 < max(released) < .005
+
+
 def test_longshot_rear_yoke_stays_outside_the_hip_panels():
     meshes, vectors = facial_meshes("longshot")
 

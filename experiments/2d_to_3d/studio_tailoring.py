@@ -34,13 +34,14 @@ def shoulder(x, y, z):
     return {"Chest": 1-arm, "ArmL" if x > 0 else "ArmR": arm}
 
 
-def reach_shape(obj, side, folds):
+def reach_shape(obj, side, folds, name="Reach"):
     # Solidify duplicates the pattern for the lining. Both faces need
     # identical displacements or they split when the arm swings.
     folds = np.asarray(folds).reshape(-1,3)
     assert len(obj.data.vertices) == 2*len(folds)
-    obj.shape_key_add(name="Basis")
-    reach = obj.shape_key_add(name="Reach"+("L" if side > 0 else "R"))
+    if not obj.data.shape_keys:
+        obj.shape_key_add(name="Basis")
+    reach = obj.shape_key_add(name=name+("L" if side > 0 else "R"), from_mix=False)
     for i, vertex in enumerate(reach.data):
         dx,dy,dz = folds[i % len(folds)]*.1
         vertex.co.x += dx
@@ -345,14 +346,27 @@ def jacket(side, green, lapel, ink, amber):
         a = -1.65+3.46*t
         return (0., amount*gate*math.cos(a), amount*gate*math.sin(a))
 
+    def backswing(f, t):
+        # The arm pulls the front taut and gathers the leather behind
+        # the deltoid. Leave the epaulette, hem and piping stationary.
+        gate = smooth(.105,.29,f)*smooth(.67,.54,f)
+        gate *= smooth(.025,.11,t)*smooth(.38,.29,t)
+        line = t-.105-.27*f-.013*math.sin(9*f+side)
+        roll = .074*math.exp(-(line/.042)**2)-.041*math.exp(-((line+.05)/.029)**2)
+        roll += .039*math.exp(-((t-.302+.09*f)/.031)**2)*smooth(.43,.2,f)
+        a = -1.65+3.46*t
+        return (0., gate*roll*math.cos(a), gate*roll*math.sin(a))
+
     pattern = [(f,t) for t in np.linspace(0,1,88) for f in np.linspace(0,1,55)]
     folds = np.array([gather(f,t) for f,t in pattern])
-    resting = np.array([saddle(f,t) for f,t in pattern])+.57*folds
+    reverse = np.array([backswing(f,t) for f,t in pattern])
+    resting = np.array([saddle(f,t) for f,t in pattern])+.57*folds+.36*reverse
     cap = resting.reshape(88,55,3).tolist()
     obj = grid("Jacket saddle",cap,green,shoulder)
     fabric_uv(obj,cap)
     apply(obj,"SOLIDIFY",thickness=.009,offset=0)
     reach_shape(obj,side,folds)
+    reach_shape(obj,side,reverse-.49*folds,"Backswing")
     # Bind the outer piping to the broad face, clear of the return.
     for f, r, mat in [(.72,.035,ink),(.68,.009,thread),(.76,.009,thread),(.951,.031,lapel)]:
         tube("Yoke piping",[saddle(f,t,.052) for t in np.linspace(.02,.995,64)],r,mat,shoulder)

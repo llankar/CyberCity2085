@@ -51,6 +51,9 @@ static func gather_shoulders(rig: Skeleton3D, panels: Dictionary) -> void:
 		var amount := smoothstep(-.13,.37,reach)
 		for panel: MeshInstance3D in panels[side]:
 			panel.set_blend_shape_value(panel.find_blend_shape_by_name("Reach"+side),amount)
+			var back := panel.find_blend_shape_by_name("Backswing"+side)
+			if back >= 0:
+				panel.set_blend_shape_value(back,1.0-smoothstep(-.26,.17,reach))
 
 static func moving_locks(actor: Node3D) -> Array[MeshInstance3D]:
 	var locks: Array[MeshInstance3D] = []

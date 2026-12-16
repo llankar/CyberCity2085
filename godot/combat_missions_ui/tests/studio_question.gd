@@ -77,6 +77,16 @@ func check_shot(actor: String) -> bool:
 					return false
 				var value := -1.
 				for panel: MeshInstance3D in panels:
+					if actor == "rook" and panel.name.begins_with("Jacket saddle"):
+						var back := panel.find_blend_shape_by_name("Backswing"+side)
+						if back < 0:
+							return false
+						var load_back := panel.get_blend_shape_value(back)
+						if not is_finite(load_back) or load_back < 0 or load_back > 1:
+							return false
+						if frame > 0 and absf(poses[frame-1]["back"+side]-load_back) > .12:
+							return false
+						pose["back"+side] = load_back
 					var weight := panel.get_blend_shape_value(panel.find_blend_shape_by_name("Reach"+side))
 					if value != -1. and not is_equal_approx(value,weight):
 						return false
@@ -93,6 +103,8 @@ func check_shot(actor: String) -> bool:
 	if actor == "null" and (poses[48].L-poses[0].L < .18 or poses[119].R-poses[0].R < .18):
 		return false
 	if actor == "rook":
+		if poses[0].backR-poses[49].backR < .3 or poses[0].backL > .01:
+			return false
 		# Measure the glance relative to the head, not the camera push.
 		var before: Quaternion = poses[123].eye
 		if before.angle_to(poses[128].eye) < .06 or before.angle_to(poses[140].eye) > .005:
