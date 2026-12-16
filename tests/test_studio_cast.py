@@ -789,20 +789,24 @@ def test_fitted_layer_keeps_neck_and_sleeve_weights(agent):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
-def test_studio_clothing_covers_the_four_humans_through_dialogue():
+@pytest.mark.parametrize("view", ["coverage", "nape"])
+def test_studio_clothing_covers_the_four_humans_through_dialogue(view):
     engine = find_godot_executable()
     if not engine:
         pytest.skip("Godot is required")
     result = subprocess.run(
         [engine, "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--audio-driver", "Dummy",
-         "--quit-after", "800", "--fixed-fps", "24", "--script", "res://tests/studio_coverage.gd"],
+         "--quit-after", "800", "--fixed-fps", "24",
+         "--script", f"res://tests/studio_{view}.gd"],
         capture_output=True, text=True, timeout=120,
     )
     log = result.stdout + result.stderr
     assert result.returncode == 0 and "SCRIPT ERROR" not in log and "SHADER ERROR" not in log, log
-    assert log.count(" peak=0") == 4, log
+    if view == "coverage":
+        assert log.count(" peak=0") == 4, log
     for actor in ("longshot", "rook", "oracle", "null"):
-        assert f"COVERAGE {actor} control=" in log, log
+        expected = f"COVERAGE {actor} control=" if view == "coverage" else f"NAPE {actor} 168"
+        assert expected in log, log
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")

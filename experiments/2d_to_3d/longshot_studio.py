@@ -281,6 +281,10 @@ for side in [-1,1]:
         radius -= .038*math.exp(-((f-.72)/.18)**2)*fold
         height += .067*stand*(1.-t)
         depth += .116*stand*math.sin(3.1*t-1.11)
+        # Both halves share the same centre line. The exponential
+        # falloff otherwise leaves a narrow slit at the back.
+        if t == 1:
+            return (0.,height,depth)
         return (side*radius*math.sin(angle),height,depth)
     rows = [[lapel(t,f) for t in np.linspace(0,1,60)] for f in np.linspace(0,1,24)]
     panel("Raised lapel",rows,leather,.009)
@@ -299,7 +303,11 @@ for side in [-1,1]:
     tube("Yoke stitch",bridge[7],.011,edge)
     # One uninterrupted binding around the front corner. Offset the
     # inset seam along the inside normal of the rolled leather.
-    tube("Edge",[r[0] for r in rows[:-1]]+rows[-1],.048,edge,torso)
+    # Match the end tangents of the open piping tubes. Without a short
+    # straight run the two angled end rings form a V-shaped gap.
+    _, top, back = rows[-1][-1]
+    piping = rows[-1][:-1] + [(side*.016,top,back),rows[-1][-1]]
+    tube("Edge",[r[0] for r in rows[:-1]]+piping,.048,edge,torso)
     def facing(t,f,lift):
         tangent = Vector(lapel(t+.001,f))-Vector(lapel(t-.001,f))
         rise = Vector(lapel(t,f+.001))-Vector(lapel(t,f-.001))

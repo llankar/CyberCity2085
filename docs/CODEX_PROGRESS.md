@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Soixante-six groupes publies et verifies jusqu'a 5feda3502. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-LONGSHOT-STUDIO IN_PROGRESS. v290. Col de Longshot referme. Controle groupe des quatre nuques. Revoir les cheveux en mouvement.
+
 - CINE-WRAITH-7-STUDIO IN_PROGRESS. v284. Poignets et doigts articules, prise actualisee. Verifier le mouvement des autres tenues.
 
 - CINE-WRAITH-7-STUDIO IN_PROGRESS. v282. Capture groupee de cinq agents en couleur et sans textures. 30 echantillons compares. Revoir les finitions.

@@ -13,6 +13,9 @@ func review() -> void:
 	shot.set_process(false)
 	shot.pose(53./24. if lining else 1./24.)
 	if "--silhouette" in args:
+		# Keep the armhole measurement in its original calibration pose.
+		# The dialogue shoulder turn shifts the gap outside the fixed crops.
+		shot.turn("Chest", Vector3(0, -.07, 0))
 		for part in shot.get_children():
 			if part is MeshInstance3D and part.mesh is QuadMesh:
 				var key := StandardMaterial3D.new()

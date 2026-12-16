@@ -2202,3 +2202,30 @@ and CYBERCITY_STUDIO_PROOF_DIR to proof284, tests/test_studio_dialogue_edit.py
 passed 8 cases. No skips. SDL gamepad and grouped material shutdown warnings
 persist. No full campaign or packaged test. 0/9 tasks, 2/5 looks, 0/122
 intros approved. Previous 122-map headless check predates current poses.
+
+### v290 - Nape and shared checks
+
+Longshot now has aligned ends on the raised lapel and piping. See
+rear285/collar290.png (before on left). The original GLB fails at frame
+6, x321 y216. A tracking camera hid this defect, so the low view stays
+fixed for Longshot with a central 25-pixel strip clear of the moving
+outer silhouette. The other three use a higher chest-relative view over
+49 columns. This checks only the central seam without hair. The isolated
+initial detail render lacked shoulder ink, restored before mask testing.
+
+Set CYBERCITY_TEST_STUDIO_GPU=1 with Godot on PATH. Run pytest
+tests/test_studio_cast.py -k studio_clothing_covers for both views.
+672 rear poses passed. The wider selection in final290.log had 24 passes,
+358 deselections and one failed armhole crop. The newer shoulder motion
+displaced the daylight gap (trial290/jersey.png). Restored the original
+chest angle for that measurement only. Retest -k 'longshot_armhole or
+longshot_collar_returns' passed 2 with unchanged thresholds. No skips.
+Blender and GLB names agree for 1978 meshes (inspect290.json). Both
+168-frame 1080p Longshot renders match v277 by SHA256, so keep v284 edits.
+The grouped capture wrapper returned 1 after writing all 30 samples.
+Separate edit suite with proof290 and v284 reels passed 8/8. SDL and
+shutdown resource warnings persist. No packaged or live campaign run.
+0/9 tasks, 2/5 looks approved, 5/5 technical studies and editable models,
+0/122 intros approved. Earlier 122/122 headless map run predates pose
+changes. Next review hair in turns, then outstanding expression and
+intro reviews. No change to Rook or Null.
