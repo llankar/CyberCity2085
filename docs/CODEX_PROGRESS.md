@@ -2,7 +2,7 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
-**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Cinquante groupes publies et verifies jusqu'a a2aa81f50. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Cinquante et un groupes publies et verifies jusqu'a 3c5dfd9f3. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
 - CINE-WRAITH-7-STUDIO / CINE-TACTICAL IN_PROGRESS. v199. Wraith-7, huit finitions verifiees. 23 tests passes et huit cartes rejouees.
 
