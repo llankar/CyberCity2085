@@ -1603,6 +1603,8 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-ORACLE-STUDIO / CINE-TACTICAL v120. Verifier les poses de couverture et les cartes avec les dernieres corrections de mouvement.
 - [ ] CINE-ORACLE-STUDIO / CINE-MATERIALS Verifier les plis sous un autre eclairage et revoir les cols face aux portraits Arcade. Rapprocher le masque de Wraith-7 du portrait.
 - [ ] CINE-ORACLE-STUDIO / CINE-MATERIALS v102. Revoir la silhouette de Wraith-7 et les transitions tactiques dans le lancement persistant.
+- [ ] CINE-INTRO v231. Examiner Longshot au viaduc 08 et les reflets du reacteur de Wraith-7.
+
 - [ ] CINE-INTRO v230. Examiner Wraith-7 au marche 07 et comparer le beton avec la variante 02.
 
 - [ ] CINE-INTRO v229. Examiner Ruined Downtown 06 puis les raccords du sol au marche.

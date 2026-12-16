@@ -47,6 +47,7 @@ var overpass := false
 var flooded := false
 var scavenger := false
 var downtown := false
+var west_market := false
 var wreck: MeshInstance3D
 var stall_parts: Array[MeshInstance3D] = []
 
@@ -183,6 +184,7 @@ func begin(scene: Node) -> bool:
 	overpass = scene.handoff.get("map",{}).get("key","") == "wasteland-waste-wasteland-city-03-collapsed-overpass"
 	flooded = scene.handoff.get("map",{}).get("key","") == "wasteland-waste-wasteland-city-04-flooded-civic-square"
 	scavenger = scene.handoff.get("map",{}).get("key","") == "wasteland-waste-wasteland-city-05-scavenger-plaza"
+	west_market = scene.handoff.get("map",{}).get("key","") == "wasteland-waste-wasteland-city-07-burned-market-block"
 	downtown = scene.handoff.get("map",{}).get("key","") in [
 		"wasteland-waste-wasteland-city-01-ruined-downtown",
 		"wasteland-waste-wasteland-city-06-ruined-downtown"]
@@ -263,7 +265,10 @@ func dress_scenery(stage: SubViewport) -> void:
 				if finish.get_shader_parameter("support"):
 					shade_foundation(part,0,-.025)
 			continue
-		if flooded and part.get_parent().name == &"Occludable_bus_west":
+		var west_slab := west_market and part.get_parent().name == &"Occludable_west_mid_ruin"
+		var steel := west_slab and part.get_active_material(0).resource_name in [
+			"Weathered blue corrugated steel","Weathered undercarriage","Corroded steel"]
+		if steel or (flooded and part.get_parent().name == &"Occludable_bus_west"):
 			if part.get_surface_override_material(0):
 				continue
 			var panel := ShaderMaterial.new()
@@ -272,7 +277,10 @@ func dress_scenery(stage: SubViewport) -> void:
 			panel.set_shader_parameter("hub",part.name.begins_with("Bus wreck hub"))
 			panel.set_shader_parameter("tyre",part.name.begins_with("Bus wreck grounded tire"))
 			panel.set_shader_parameter("painted",part.get_active_material(0).resource_name == "Corroded steel")
+			panel.set_shader_parameter("shutter",part.name.begins_with("Buckled market storefront shutter"))
 			part.set_surface_override_material(0,panel)
+			if steel and part.mesh.get_surface_count() == 2 and not part.get_surface_override_material(1):
+				part.set_surface_override_material(1,panel)
 			dressed_surfaces[part] = 0
 			continue
 		if overpass and part.name.begins_with("Collapsed overpass ramp ") and part.mesh.get_surface_count() == 2:
@@ -285,7 +293,7 @@ func dress_scenery(stage: SubViewport) -> void:
 				part.set_surface_override_material(1,concrete)
 				dressed_surfaces[part] = 1
 			continue
-		if ((burned or downtown) and part.name.begins_with("nw_ruin ")) or (transit and part.name in [&"Station platform deck",&"Station platform track edge"]):
+		if west_slab or ((burned or downtown) and part.name.begins_with("nw_ruin ")) or (transit and part.name in [&"Station platform deck",&"Station platform track edge"]):
 			if part.mesh.get_surface_count() == 2 and not part.get_surface_override_material(0):
 				var stone := part.get_active_material(0) as BaseMaterial3D
 				if stone and stone.resource_name == "Exposed concrete aggregate" and stone.albedo_texture:
@@ -295,10 +303,10 @@ func dress_scenery(stage: SubViewport) -> void:
 					cast_wall.set_shader_parameter("concrete",stone.albedo_texture)
 					cast_wall.set_shader_parameter("grit",preload("res://scripts/studio_materials.gd").texture_for("hide"))
 					part.set_surface_override_material(0,cast_wall)
-					if downtown and not part.get_surface_override_material(1):
+					if (downtown or west_slab) and not part.get_surface_override_material(1):
 						part.set_surface_override_material(1,cast_wall)
 					dressed_surfaces[part] = 0
-					if part.name in [&"nw_ruin rubble base",&"Station platform deck"]:
+					if part.name in [&"nw_ruin rubble base",&"west_mid_ruin rubble base",&"Station platform deck"]:
 						shade_foundation(part,0,-.025)
 			continue
 		if clinic and part.name in [&"Clinic treatment bed",&"Clinic treatment bed_002"]:
@@ -461,7 +469,7 @@ func dress_scenery(stage: SubViewport) -> void:
 		var water := flooded and part.name == "Flooded civic square water surface"
 		if source and source.albedo_texture and (not street or water) and not part.get_surface_override_material(0) and (
 				(residential and source.resource_name == "Residential original street floor")
-				or ((overpass or flooded or scavenger or downtown) and part.name == "Plane" and source.resource_name == "Original avenue pavement")
+				or ((overpass or flooded or scavenger or downtown or west_market) and part.name == "Plane" and source.resource_name == "Original avenue pavement")
 				or (water and source.resource_name == "Flooded paving under shallow water")):
 			var pavement := ShaderMaterial.new()
 			pavement.shader = preload("res://shaders/studio_street.gdshader") if residential else preload("res://shaders/studio_rubble.gdshader")
@@ -727,9 +735,14 @@ func frame_shot(time: float) -> void:
 		focus.y -= .21*opening
 		camera.fov += 6.*opening
 		var angle := lerpf(.55,.76,edge)
+		if west_market:
+			angle = .095
 		var arc := forward*cos(angle)+lateral*sin(angle)
 		camera.position = camera.position.lerp(focus+size*(arc*1.94+Vector3.UP*.86),reveal)
 		camera.fov = lerpf(camera.fov,25.0,reveal)
+		if west_market:
+			focus.y += .08*reveal
+			camera.fov -= 3.*reveal
 	elif not robotic and facing == forward:
 		# Tilt towards the landing foot before pushing in. At the edge,
 		# gain room vertically instead of seeing past the side of the set.
@@ -897,7 +910,7 @@ func finish(natural_end := false) -> void:
 		base.free()
 	furniture_bases.clear()
 	for wall in dressed_surfaces:
-		if downtown and wall.mesh.get_surface_count() == 2 and wall.get_surface_override_material(1) == wall.get_surface_override_material(0):
+		if (downtown or west_market) and wall.mesh.get_surface_count() == 2 and wall.get_surface_override_material(1) == wall.get_surface_override_material(0):
 			wall.set_surface_override_material(1,null)
 		wall.set_surface_override_material(dressed_surfaces[wall],null)
 	dressed_surfaces.clear()

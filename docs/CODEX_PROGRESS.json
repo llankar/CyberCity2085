@@ -938,7 +938,8 @@
         "v227. 5 passed, 0 failed or skipped, 134 deselected. Rook full figure frames 9-18, 404 floor rays, board reveal.",
         "v228. 4 passed (137 deselected), then 3 passed with -k apartment_block (138 deselected). No failures or skips. Oracle full figure frames 9-18, 404 floor rays, board reveal.",
         "v229. 6 passed, 0 failed or skipped, 137 deselected. Longshot full figure frames 9-18, 404 floor rays, board reveal.",
-        "v230. 9 passed, 0 failed or skipped, 137 deselected. Rook and Oracle full figure frames 9-18, 404 floor rays each, board reveal."
+        "v230. 9 passed, 0 failed or skipped, 137 deselected. Rook and Oracle full figure frames 9-18, 404 floor rays each, board reveal.",
+        "v231. 6 passed, 0 failed or skipped, 142 deselected. Wraith-7 full figure frames 9-18, 404 floor rays, board reveal."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -1026,7 +1027,9 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/plaza229final.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/downtown230oracle.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/downtown230rook.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs230.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs230.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/market231final.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs231final.png"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -1102,7 +1105,8 @@
         "v227. Review dark ramp edge and next arrival at Flooded Civic Square.",
         "v228. Review static water reflections and next arrival at Scavenger Plaza.",
         "v229. Review soft paving and next arrival at Ruined Downtown 06.",
-        "v230. Inspect ground softness and Wraith-7 in Burned Market Block 07."
+        "v230. Inspect ground softness and Wraith-7 in Burned Market Block 07.",
+        "v231. Inspect reactor highlights and Longshot in Collapsed Overpass 08."
       ]
     },
     {
@@ -1134,7 +1138,9 @@
         "godot/combat_missions_ui/cinematics/null_studio.glb",
         "godot/combat_missions_ui/shaders/studio_reflections.gdshader",
         "docs/reports/cinematic_cast_200.md",
-        "docs/reports/cinematic_cast_205.md"
+        "docs/reports/cinematic_cast_205.md",
+        "godot/combat_missions_ui/shaders/studio_bus.gdshader",
+        "godot/combat_missions_ui/tests/studio_arrival_review.gd"
       ],
       "tests": [
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 13 passed, 0 failed or skipped. Both Wraith films 168 decoded frames each at 1920x1080. Reviewed 0,31,74,89,118,167 and colour/clay at 2.4s.",
@@ -1166,7 +1172,8 @@
         "v199. 23 Wraith and native cast tests passed, 294 deselected. First 8 matrix failures reproduced and passed on recheck.",
         "v200. Decoded ten 1080p24 films of 168 frames and two 840-frame assemblies. Verified 840/840 full-frame hashes against the five colour sources.",
         "v204. 21 Wraith and lab tests passed, 298 deselected. Both HD movies verified 168 frames.",
-        "v205. 26 passed 294 deselected. Native lab return passed on recheck. 840 dialogue frames verified."
+        "v205. 26 passed 294 deselected. Native lab return passed on recheck. 840 dialogue frames verified.",
+        "v231. 6 passed, 0 failed or skipped, 142 deselected. Wraith-7 full figure frames 9-18, 404 floor rays, board reveal."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend",
@@ -1202,7 +1209,9 @@
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-24-recheck/results.csv, longshot-closeup/check_blends199.json",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast200.mp4, cast-dialogue200.mp4, dialogue200-frames.csv, cast-dialogue200.png, caption200.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare204.png, wraith204hd-color.mp4, wraith204hd-clay.mp4, wraith204-trio.mp4",
-        "docs/reports/cinematic_cast_205.md, E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith205bhd-color.mp4, shoulder205b-compare.mp4, cast205.mp4, cast-dialogue205.mp4"
+        "docs/reports/cinematic_cast_205.md, E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith205bhd-color.mp4, shoulder205b-compare.mp4, cast205.mp4, cast-dialogue205.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/market231final.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs231final.png"
       ],
       "remaining": [
         "Refine reactor and optics glow, armour details and review silhouette.",
@@ -1234,7 +1243,8 @@
         "v199. Finish matrix and assess the raw logs separately from artistic reviews.",
         "v200. See docs/reports/cinematic_cast_200.md for remaining actor-specific art checks.",
         "v204. Address shoulder glare, reactor halo, lower body and revisit map lighting.",
-        "v205. Review shoulder silhouette, leg motion, Longshot garment and replay native matrix after material changes."
+        "v205. Review shoulder silhouette, leg motion, Longshot garment and replay native matrix after material changes.",
+        "v231. Inspect reactor highlights and Longshot in Collapsed Overpass 08."
       ]
     },
     {

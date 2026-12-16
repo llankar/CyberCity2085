@@ -1452,3 +1452,24 @@ The earlier 122/122 native matrix predates this pass. Artistic approval
 remains 0/122 intros, 0/5 characters and 0/9 tasks. Animation coverage
 unknown. Full suite and packaged campaign not run. SDL gamepad warning
 persists. The three Wraith-7 samples in market231.png show street artwork on the west_mid_ruin surfaces. Review Burned Market Block 07 next.
+
+### Wraith-7 in Burned Market Block 07 v231
+
+This variant uses the same base mesh as 02 but approaches a different
+ruin. Replaced the street projection over ten concrete parts and the
+roof remnant during the intro. Applied rust to the steel and corrugation
+to the shutter. The 19 west ruin meshes and ground contact are checked
+on return. Reduced the final angle to clear the edge of the wall behind
+the helmet. The closing eye crops contained 617 and 440 bright magenta
+pixels. Check the right harness reflection and reactor highlights again.
+
+Evidence under E:/CyberCity2085-3d-runtime/previews/longshot-closeup.
+Reviewed vs231final.png and 20 samples in market231final.png.
+market231final.mp4 includes 111 frames at 1080p24, five agents present,
+frames 9-18 in margin, 404 floor rays and board reveal after frame 101.
+Run tests/test_studio_native_cast.py with CYBERCITY_TEST_STUDIO_GPU=1 and
+-k "west_market_robot or burned_market_block or flooded_civic_square or downtown_oracle".
+6 passed, 0 failed or skipped, 142 deselected. Full suite and packaged campaign not run. SDL gamepad warning
+persists. The earlier 122/122 native matrix predates this pass. Artistic
+approval remains 0/122 intros, 0/5 characters and 0/9 tasks. Animation
+coverage unknown. Next review Longshot at Collapsed Overpass 08.

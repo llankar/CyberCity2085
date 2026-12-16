@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Cinquante-huit groupes publies et verifies jusqu'a f7167a103. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-INTRO IN_PROGRESS. v231. Wraith-7 au marche 07, cadrage et restauration de 19 elements. 404 rayons, 6 tests passes. Voir cinematic_cast.md. Revoir Longshot au viaduc 08.
+
 - CINE-INTRO IN_PROGRESS. v230. Ruined Downtown 01 et 06. Rook et Oracle, epave, beton et retour tactique. 404 rayons par plan, 9 tests passes. Voir cinematic_cast.md. Revoir Wraith-7 au marche 07.
 
 - CINE-INTRO IN_PROGRESS. v229. Longshot a Scavenger Plaza. 46 finitions, 22 appuis et gros plan. 404 rayons, 6 tests passes. Voir cinematic_cast.md. Revoir Ruined Downtown 06.

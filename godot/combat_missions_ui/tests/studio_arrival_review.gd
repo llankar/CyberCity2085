@@ -38,6 +38,29 @@ func run() -> void:
 	var foundations: Array = intro.foundations.duplicate()
 	var windows: Dictionary = intro.window_positions.duplicate()
 	var downtown := "--check-downtown" in args
+	if "--west-market" in args:
+		var concrete := 0
+		var shutters := 0
+		for part: MeshInstance3D in intro.dressed_surfaces:
+			var finish := part.get_surface_override_material(0) as ShaderMaterial
+			if not finish:
+				quit(1)
+				return
+			if finish.shader == preload("res://shaders/studio_spalled.gdshader"):
+				concrete += 1
+			elif finish.get_shader_parameter("shutter"):
+				shutters += 1
+			surfaces[part] = [0]
+			if part.mesh.get_surface_count() == 2:
+				if part.get_surface_override_material(1) != finish:
+					push_error("Street artwork left on top of "+str(part.name))
+					quit(1)
+					return
+				surfaces[part].append(1)
+		if foundations.size() != 1 or concrete != 10 or shutters != 1 or surfaces.size() != 19:
+			push_error("Unexpected west market surfaces %d concrete %d shutters %d" % [surfaces.size(),concrete,shutters])
+			quit(1)
+			return
 	if "--burned" in args or "--station-edge" in args or downtown:
 		var station := "--station-edge" in args
 		var count := 6 if downtown else (2 if station else 7)

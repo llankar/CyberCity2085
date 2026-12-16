@@ -4,6 +4,7 @@ uniform sampler2D alloy : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool tyre;
 uniform bool hub;
 uniform bool painted;
+uniform bool shutter;
 varying vec3 local;
 varying vec3 world;
 
@@ -25,7 +26,13 @@ void fragment() {
 	vec3 enamel = mix(vec3(.073,.123,.132),vec3(.65,.39,.118),stripe);
 	vec3 steel = mix(painted ? enamel : vec3(.047,.048,.052),vec3(.234,.089,.03),rust);
 	steel *= (.53+.83*metal.r)*(1.-.64*seam);
-	if (tyre) {
+	float rib = 0.;
+	if (shutter) {
+		float roll = fract(local.y/.083);
+		rib = smoothstep(.02,.18,roll)*(1.-smoothstep(.72,.99,roll));
+		steel = mix(vec3(.036,.103,.155),vec3(.31,.107,.041),rust*.65);
+		steel *= (.53+.73*metal.r)*(.37+.72*rib);
+	} else if (tyre) {
 		float ring = smoothstep(.128,.15,length(local.xz));
 		steel = vec3(.014,.015,.017)*(.46+ring)*(.6+metal.r);
 	} else if (hub) {
@@ -34,5 +41,5 @@ void fragment() {
 	}
 	ALBEDO = steel*(.3+.7*smoothstep(0.,.46,p.y));
 	ROUGHNESS = .65+.29*metal.g;
-	NORMAL = studio_bump(VERTEX,NORMAL,metal.b-.45*seam,.003);
+	NORMAL = studio_bump(VERTEX,NORMAL,metal.b-.45*seam+1.6*rib,.003);
 }
