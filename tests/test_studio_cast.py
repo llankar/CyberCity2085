@@ -792,7 +792,7 @@ def test_wraith_helmet_clears_chassis_rails_during_dialogue():
     )
     log = result.stdout + result.stderr
     assert result.returncode == 0 and "ERROR:" not in log, log
-    assert "COLLAR_CLEARANCE_MM" in log, log
+    assert "COLLAR_CLEARANCE_MM" in log and "BACKDROP_MARGIN_MM" in log, log
 
 
 def test_wraith_shoulder_guards_move_with_their_own_arm():
@@ -843,6 +843,27 @@ def test_wraith_shoulder_guards_move_with_their_own_arm():
             assert len(attached(pivot, shell)) == 1
             assert len(attached(pivot, "Sleeve vent")) == 3
             assert len(attached(pivot, "Joint hub")) == 3
+
+
+def test_wraith_contact_and_bevel_channels():
+    doc, vectors = studio_geometry("wraith")
+    for node in doc["nodes"]:
+        if "mesh" not in node:
+            continue
+        surface, = doc["meshes"][node["mesh"]]["primitives"]
+        attrs = surface["attributes"]
+        if doc["materials"][surface["material"]]["name"] in ("Lens", "Reactor"):
+            assert "COLOR_0" not in attrs
+            continue
+        colour = doc["accessors"][attrs["COLOR_0"]]
+        assert colour["count"] == doc["accessors"][attrs["POSITION"]]["count"]
+        if node["name"].split(".")[0] in ("Crown", "Collar rail", "Epaulette", "Cap facing"):
+            assert colour["normalized"]
+            peak = {5121: 255, 5123: 65535}[colour["componentType"]]
+            colors = list(vectors(attrs["COLOR_0"]))
+            assert {c[1] for c in colors} == {0, peak}
+            assert min(c[0] for c in colors) < .6 * peak
+            assert max(c[0] for c in colors) > .95 * peak
 
 
 def test_wraith_mask_articulation_and_emitter_coordinates():

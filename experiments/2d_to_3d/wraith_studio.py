@@ -6,6 +6,7 @@ from pathlib import Path
 import bpy
 import bmesh
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 studio = Path(sys.argv[sys.argv.index("--") + 1])
@@ -558,6 +559,62 @@ for s, side in [(-1,"R"),(1,"L")]:
     disc("Wrist",(0,-32,0),5,7,"Carbon",forearm,"up",.62)
     gauntlet(forearm,s)
 
+def bake_finish():
+    # Work on the evaluated export only. Keep the bevel stacks editable
+    # in the saved Blender source. A temporary second slot tags the bevels.
+    groups = {}
+    for obj in bpy.context.scene.objects:
+        if obj.type != "MESH" or obj.data.materials[0].name in ("Reactor", "Lens"):
+            continue
+        edge = obj.modifiers.get("Machined bevel")
+        if edge:
+            obj.data.materials.append(palette["Carbon"])
+            edge.material = 1
+        groups.setdefault(obj.parent, []).append(obj)
+    graph = bpy.context.evaluated_depsgraph_get()
+    for pieces in groups.values():
+        # Only siblings share a rigid transform. Never bake the moving
+        # shadow of the jaw into the helmet, or the arm into the torso.
+        points, polygons = [], []
+        for obj in pieces:
+            evaluated = obj.evaluated_get(graph)
+            mesh = bpy.data.meshes.new_from_object(evaluated, depsgraph=graph)
+            obj.modifiers.clear()
+            obj.data = mesh
+            offset = len(points)
+            points.extend(obj.matrix_local @ v.co for v in mesh.vertices)
+            polygons.extend(tuple(offset+i for i in p.vertices) for p in mesh.polygons)
+        tree = BVHTree.FromPolygons(points, polygons)
+        for obj in pieces:
+            mesh = obj.data
+            transform = obj.matrix_local
+            rotation = transform.to_3x3()
+            light = []
+            for v in mesh.vertices:
+                n = (rotation @ v.normal).normalized()
+                u = n.orthogonal().normalized()
+                w = n.cross(u)
+                start = transform @ v.co + .00035*n
+                blocked = 0.
+                for i in range(8):
+                    h = math.sqrt((i+.5)/8)
+                    d = h*n + math.sqrt(1-h*h)*(math.cos(2.4*i)*u+math.sin(2.4*i)*w)
+                    distance = tree.ray_cast(start,d,.024)[3]
+                    if distance is not None:
+                        blocked += 1-distance/.024
+                light.append(1-.8*blocked/8)
+            data = mesh.color_attributes.new(name="Exposure", type="BYTE_COLOR", domain="CORNER")
+            mesh.color_attributes.active_color = data
+            for poly in mesh.polygons:
+                bevel = float(poly.material_index == 1)
+                for i in poly.loop_indices:
+                    data.data[i].color = (light[mesh.loops[i].vertex_index],bevel,0,1)
+                poly.material_index = 0
+            if len(mesh.materials) > 1:
+                mesh.materials.pop(index=1)
+
+
 bpy.ops.wm.save_as_mainfile(filepath=str(studio/"Wraith-7.blend"))
+bake_finish()
 bpy.ops.export_scene.gltf(filepath=str(output/"wraith_studio.glb"),export_apply=True,
-                          export_animations=False,export_yup=True)
+                          export_vertex_color="ACTIVE",export_animations=False,export_yup=True)

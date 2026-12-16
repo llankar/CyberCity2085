@@ -612,3 +612,9 @@ On Data Vault at 0.54 s, a 53 by 50 pixel patch of pavement averaged 0 under Roo
 ### Wraith-7 shoulder contour
 
 Taper the fixed thorax towards the waist and keep the overlapping side plates and looms on the chassis. The articulated shoulder guards, hatches and cap vents follow the arm. Apartment Block at 3.7 seconds exposed a crescent of axle through the upper shoulder face. Shortened the two axles and verified the glTF vertices against the chamfer in arm space. Compare wraith-cap-pair.png at the same camera pose. Checked the three map frames and return. The flat coating on top of the shoulders remains conspicuous. SDL reported a controller warning.
+
+### Wraith-7 v14 and cast v54
+
+Generate Wraith-7.blend with wraith_studio.py as before. Save the editable bevel stacks before evaluating the glTF meshes. Group the contact bake by rigid parent. Red stores short-range visibility and green marks bevel faces on 561 non-emissive meshes. Three emitters remain unmodified. The new metal response is enabled on Wraith in the cinematic and tactical shaders. Apartment Block views show the top guard and stepped collar under the map light. SDL reported a controller issue.
+
+The first offset on the new camera arc missed the backdrop by 8.88 mm. After repositioning it, the four rays over 168 poses clear the backdrop edges by at least 67.06 mm. Helmet clearance to the collar planes is 22.18 mm. Checked color and clay renders at frames 7, 68 and 151. The reference sheet compares robot_66, v11, v14 and clay at frame 18. Both silent 1080p videos decode to 168 frames at 24 fps. Cast v54 reuses the four existing human closeups and replaces the final clip. Verified 840 decoded frames, 35 seconds, and inspected the adjacent frames at all four cuts. No full campaign or package run in this batch.

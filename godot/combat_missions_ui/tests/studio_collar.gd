@@ -5,8 +5,13 @@ func _initialize() -> void:
 	call_deferred("review")
 
 func review() -> void:
+	root.size = Vector2i(1920,1080)
 	var shot = load("res://scenes/wraith_studio.tscn").instantiate()
 	root.add_child(shot)
+	var city: MeshInstance3D = shot.find_children("*","MeshInstance3D",false,false).front()
+	var bounds := city.get_aabb()
+	var camera: Camera3D = shot.camera
+	var margin := INF
 	var helmet: Node3D = shot.helmet
 	var chassis := helmet.get_parent() as Node3D
 	var limit := INF
@@ -29,10 +34,20 @@ func review() -> void:
 	var gap := INF
 	for frame in 168:
 		shot.pose(frame/24.0)
+		var size := camera.get_viewport().get_visible_rect().size
+		for corner in [Vector2.ZERO, Vector2(size.x,0), Vector2(0,size.y), size]:
+			var ray := camera.project_ray_normal(corner)
+			var hit = Plane(Vector3.BACK,city.global_position.z).intersects_ray(camera.global_position,ray)
+			if hit == null:
+				quit(1)
+				return
+			var p := city.to_local(hit)
+			margin = minf(margin,minf(bounds.size.x*.5-absf(p.x),bounds.size.y*.5-absf(p.y)))
 		for part: MeshInstance3D in shapes:
 			var local := chassis.global_transform.affine_inverse()*part.global_transform
 			for v: Vector3 in shapes[part]:
 				var p := local*v
 				gap = minf(gap,limit-axis.x*absf(p.x)-axis.y*p.y)
 	print("COLLAR_CLEARANCE_MM ",gap*1000.)
-	quit(0 if is_finite(gap) and gap > .002 else 1)
+	print("BACKDROP_MARGIN_MM ",margin*1000.)
+	quit(0 if is_finite(gap) and gap > .002 and is_finite(margin) and margin > .01 else 1)

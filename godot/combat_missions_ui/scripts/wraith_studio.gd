@@ -18,8 +18,10 @@ func _ready() -> void:
 	glow.light_color = Color("#ff148a")
 	glow.omni_range = .123
 	helmet.add_child(glow)
-	setup_stage()
+	setup_stage(Color.WHITE, -.39)
 	if core:
+		# High, cool reflection on the pale side of the crown and collar.
+		light(Vector3(.38,2.24,.39),Color("#c1ddff"),1.04)
 		var bounce := OmniLight3D.new()
 		bounce.position = Vector3(0,-.25,.211)
 		bounce.light_color = Color("#ff8416")
@@ -84,6 +86,7 @@ static func coat(actor: Node3D, optics: Array[StandardMaterial3D], battlefield :
 			shell.set_shader_parameter("metallic", mat.metallic)
 			shell.set_shader_parameter("roughness", mat.roughness)
 			shell.set_shader_parameter("satin", battlefield)
+			shell.set_shader_parameter("machined", true)
 			shell.set_shader_parameter("relief", .00021)
 			shell.set_shader_parameter("surface_data", Surfaces.texture_for("alloy"))
 			model.material_override = shell
@@ -105,6 +108,6 @@ func pose(t: float) -> void:
 	glow.light_energy = 0.0 if lenses.is_empty() else (.56+.14*transmission)*pulse
 	if core:
 		core.emission_energy_multiplier = 1.45 + transmission + .28*sin(t*3)
-	camera.position = Vector3(.35,1.46,1.34).lerp(Vector3(.19,1.515,1.01),push)
+	camera.position = Vector3(.56,1.49,1.23).lerp(Vector3(.36,1.535,.95),push)
 	camera.look_at(Vector3(0,lerpf(1.426,1.47,push),.045),Vector3.UP)
 	caption.text = "Wraith-7  ·  Canal rétabli. Je l’entends." if t > 1.92 and t < 4.5 else ""

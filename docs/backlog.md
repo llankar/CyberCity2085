@@ -1639,6 +1639,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-MATERIALS Revoir la maille des pantalons au genou en mouvement et en gros plan.
 - [ ] CINE-MATERIALS Verifier la vue tactique au retour et les ombres sur Data Vault.
 - [ ] CINE-WRAITH-7-STUDIO Verifier les reflets et l'usure de Wraith-7 au gros plan.
+- [ ] CINE-WRAITH-7-STUDIO Approfondir la gestuelle de Wraith-7 et les differences entre les silhouettes humaines.
 - [ ] CINE-INTRO Revoir les plans des autres cartes et les accessoires de chaque agent dans le jeu livre.
 - [ ] CINE-INTRO Corriger le sommet roux des cheveux de Null en plongee.
 - [ ] CINE-INTRO Corriger le contraste peau et tempes en lumiere tactique. Verification artistique globale ouverte.

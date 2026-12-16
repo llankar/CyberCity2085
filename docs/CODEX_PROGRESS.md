@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Dix-huit groupes publies et verifies jusqu'a 6a5450e21. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-WRAITH-7-STUDIO IN_PROGRESS. Finition Wraith-7 v14. Reflets et usure sur chanfreins, camera recadree. Marges de 22,18 mm au col et 67,06 mm au decor. 120 tests passes, 19 hors selection. Montage v54 de 840 images.
+
 - CINE-WRAITH-7-STUDIO IN_PROGRESS. Wraith-7. Flancs et epaulieres remodeles, penetration de la coque corrigee. 9 tests passes, 82 hors selection.
 
 - CINE-INTRO IN_PROGRESS. Ombre de Rook adoucie pendant les introductions, camera et lumiere restaurees. 3 tests GPU et 19 tests de retour passes. Video Data Vault 1080p.
