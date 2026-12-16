@@ -279,7 +279,8 @@ def test_freeway_silver_hair_exposure(tmp_path):
 ])
 def test_arrival_evidence(change, code, native, played):
     log = ("Combat renderer: native 3D | map: records | GLB: E:/maps/records.glb\n"
-           "ARRIVAL_LEAD rook\nCAST_PRESENT 5\nARRIVAL_FLOOR_RAYS 404\nPLAYBACK_RETURN 101 2.25\n")
+           "ARRIVAL_STARTED records rook\nARRIVAL_LEAD rook\nCAST_PRESENT 5\n"
+           "ARRIVAL_FINISHED 4.24166666\nARRIVAL_FLOOR_RAYS 404\nPLAYBACK_RETURN 101 2.25\n")
     if change:
         log = log + change if change == "SCRIPT ERROR" else log.replace(change, change + "0")
     result = assess("records", "records.glb", log, code)
@@ -300,12 +301,22 @@ def test_arrival_evidence(change, code, native, played):
     ("CAST p1 longshot", "CAST p1 oracle"),
     ("NATIVE_CAST_PASS", ""),
     ("MAP true 5", ""),
+    ("ARRIVAL_STARTED records rook", "ARRIVAL_STARTED records null"),
+    ("ARRIVAL_STARTED records rook", "ARRIVAL_STARTED freeway rook"),
+    ("ARRIVAL_STARTED records rook", ""),
+    ("ARRIVAL_FINISHED 4.24166666", ""),
+    ("ARRIVAL_FINISHED 4.24166666", "ARRIVAL_FINISHED 4.2\nARRIVAL_FINISHED 4.2"),
+    ("ARRIVAL_FINISHED 4.24166666", "ARRIVAL_FINISHED 3.9"),
+    ("ARRIVAL_FINISHED 4.24166666", "ARRIVAL_FINISHED 4.5"),
+    ("ARRIVAL_FINISHED 4.24166666", "ARRIVAL_FINISHED malformed"),
+    ("ARRIVAL_STARTED records rook\nARRIVAL_LEAD rook", "ARRIVAL_LEAD rook\nARRIVAL_STARTED records rook"),
     ("ARRIVAL_FLOOR_RAYS 404", ""),
     ("NATIVE_CAST_PASS", "NATIVE_CAST_PASS\nSCRIPT ERROR"),
 ])
 def test_post_arrival_evidence(old, new):
     log = ("Combat renderer: native 3D | map: records | GLB: E:/maps/records.glb\n"
-           "ARRIVAL_LEAD rook\nCAST_PRESENT 5\nARRIVAL_FLOOR_RAYS 404\nPLAYBACK_RETURN 101 2.25\nMAP true 5\n")
+           "ARRIVAL_STARTED records rook\nARRIVAL_LEAD rook\nCAST_PRESENT 5\n"
+           "ARRIVAL_FINISHED 4.24166666\nARRIVAL_FLOOR_RAYS 404\nPLAYBACK_RETURN 101 2.25\nMAP true 5\n")
     for i, name in enumerate(("rook", "longshot", "oracle", "null", "wraith-7")):
         log += f"CAST p{i} {name} pick=true tex=3\nMOVE_RETURN p{i}\n"
         log += f"COVER_RETURN p{i}\n"

@@ -45,7 +45,9 @@ static func verify(scene, capture: String = "") -> bool:
 		var textured := 0
 		var finishes := {}
 		if not actor.visible or token.model_body_visible or picked != token or actor.get_meta("studio_identity","") != token.unit_data.name.to_lower():
-			push_error("Bad selection or identity "+key)
+			var chosen := "none" if picked == null else str(picked.unit_data.name)
+			push_error("Bad selection or identity %s at %s picked %s, expected %s, model %s, visible %s, sprite %s" % [
+				key, center, chosen, token.unit_data.name, actor.get_meta("studio_identity",""), actor.visible, token.model_body_visible])
 			return false
 		for mesh: MeshInstance3D in actor.get_meta("pick_meshes",[]):
 			var mat := mesh.get_active_material(0) as ShaderMaterial

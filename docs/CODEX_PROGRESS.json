@@ -284,7 +284,8 @@
         "GPU studio cast, Longshot and selected native tests 162 passed, 22 deselected, 0 failed or skipped. Includes bilateral seat weighting and panel tests.",
         "122/122 map handoffs passed after the v82 exports. Reviewed every log for native model, cast, cover, impact and release. 19 packaging tests passed including standalone staged Police Records with production catalogue. Native suite selected in v82.",
         "v93: 21 arrival evidence tests and 2 staged tests passed, 0 failed or skipped in selection. Revalidated 122/122 handoffs on 92 GLBs against CSV, 49288 corner probes, 610 picks and movements.",
-        "v103 GPU persistent_studio 1 passed 52 deselected after transient Windows read failure"
+        "v103 GPU persistent_studio 1 passed 52 deselected after transient Windows read failure",
+        "v108 215 passed studio_cast longshot_studio studio_native_cast with GPU. 2 staged_studio passed 18 deselected. Initial 121/122 full runs, Research Lab p0 failure then 7/7 isolated passes."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -308,7 +309,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-hips82.png and {rook,oracle,longshot,null}-CoverStudy-legs82.png. Editable Blender projects and GLBs rebuilt.",
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-06/results.csv and 122 logs. CSV identical to docs/cinematic_arrival_checks.csv. SHA256 eefd2ae1204f9a044c71a470796626ec21ab913728167e646228f46c83e113e9.",
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-07 and longshot-closeup/{portable93.png,bridge93.mp4,bridge93hd.mp4}. Save hash unchanged.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/persistent103.log"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/persistent103.log",
+        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-08/results.csv and recheck.txt, sibling -lab and -lab1 through -lab6. Six GPU strips set-108-* in longshot-closeup."
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -328,7 +330,8 @@
         "Upper front thigh still angular, test full map matrix and package.",
         "Art 0/122 verified on this revision. Full installer, real campaign turns and other deployments unverified.",
         "Art 0/122 signed off. Check Longshot arm colour, full campaign and release, more formations, individual props and dialogue.",
-        "Arcade focus, shipping build and cast art review still open"
+        "Arcade focus, shipping build and cast art review still open",
+        "Research Lab intermittent selection cause unknown. Repeat under load. Review full intros and remaining art. No full installed campaign sign-off."
       ]
     },
     {
@@ -394,7 +397,8 @@
         "v89 GPU and headless native selection check-border or holo_square or freeway or check-facade or data_vault 9 passed 40 deselected. Updated Oracle shoulder assertion rerun 1 passed 48 deselected. No failures or skips.",
         "v93: 21 arrival evidence tests and 2 staged tests passed, 0 failed or skipped in selection. Revalidated 122/122 handoffs on 92 GLBs against CSV, 49288 corner probes, 610 picks and movements.",
         "v94: 22 selected tests passed, zero failures or skips, 30 deselected. Bridge Access 101 frames at 1080p, 404 rays, cast 5 plus support in payload, save hash unchanged.",
-        "v103 GPU persistent_studio 1 passed 52 deselected after transient Windows read failure"
+        "v103 GPU persistent_studio 1 passed 52 deselected after transient Windows read failure",
+        "v108 215 passed studio_cast longshot_studio studio_native_cast with GPU. 2 staged_studio passed 18 deselected. Initial 121/122 full runs, Research Lab p0 failure then 7/7 isolated passes."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -421,7 +425,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-holo89.mp4 1920x1080 101 frames and oracle-holo89.png. portraits89.png compares set-88 and set-89 for four humans.",
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-07 and longshot-closeup/{portable93.png,bridge93.mp4,bridge93hd.mp4}. Save hash unchanged.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/bridge94-comparison.png and bridge94hd.mp4, frame 88 and six stages examined.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/persistent103.log"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/persistent103.log",
+        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-08/results.csv and recheck.txt, sibling -lab and -lab1 through -lab6. Six GPU strips set-108-* in longshot-closeup."
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -445,7 +450,8 @@
         "Close crop trims held objects on some final shots. Check all camera paths, alternate teams and package. Review wardrobe, hair and environment details.",
         "Art 0/122 signed off. Check Longshot arm colour, full campaign and release, more formations, individual props and dialogue.",
         "Review Longshot hairline and shoulder volume, darker maps and other formations. No final art approval.",
-        "Arcade focus, shipping build and cast art review still open"
+        "Arcade focus, shipping build and cast art review still open",
+        "Research Lab intermittent selection cause unknown. Repeat under load. Review full intros and remaining art. No full installed campaign sign-off."
       ]
     },
     {

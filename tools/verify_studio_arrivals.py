@@ -36,18 +36,36 @@ def prepare(path, entry):
         return write_godot_combat_handoff(state, mission, handoff_path=path)
 
 
+def playback_complete(lines, key, lead):
+    """Match the real scene lifecycle to the probe's actor and return."""
+    events = [line for line in lines if line.startswith(
+        ("ARRIVAL_STARTED ", "ARRIVAL_LEAD ", "ARRIVAL_FINISHED ", "PLAYBACK_RETURN "))]
+    if len(events) != 4:
+        return False
+    start, actor, finish, end = events
+    if start != f"ARRIVAL_STARTED {key} {lead}" or actor != f"ARRIVAL_LEAD {lead}":
+        return False
+    if not finish.startswith("ARRIVAL_FINISHED ") or not end.startswith("PLAYBACK_RETURN 101 "):
+        return False
+    try:
+        # 4.2 seconds with one 24 Hz tick of slack at the transition.
+        return 4.2 <= float(finish.split(" ", 1)[1]) <= 4.2 + 1/24 + 1e-6
+    except ValueError:
+        return False
+
+
 def assess(key, model, log, code):
+    lines = log.splitlines()
     native = any(f"Combat renderer: native 3D | map: {key} | GLB: " in line
-                 and line.rstrip().endswith("/" + model) for line in log.splitlines())
+                 and line.rstrip().endswith("/" + model) for line in lines)
     clean = code == 0 and "SCRIPT ERROR" not in log and "SHADER ERROR" not in log
-    leads = [line.removeprefix("ARRIVAL_LEAD ") for line in log.splitlines()
+    leads = [line.removeprefix("ARRIVAL_LEAD ") for line in lines
              if line.startswith("ARRIVAL_LEAD ")]
     lead = leads[0] if len(leads) == 1 else ""
-    returned = (clean and native and "CAST_PRESENT 5" in log.splitlines()
-                and log.splitlines().count("ARRIVAL_FLOOR_RAYS 404") == 1
+    returned = (clean and native and "CAST_PRESENT 5" in lines
+                and lines.count("ARRIVAL_FLOOR_RAYS 404") == 1
                 and lead in {"rook", "longshot", "oracle", "null", "wraith-7"}
-                and any(line.startswith("PLAYBACK_RETURN 101 ") for line in log.splitlines()))
-    lines = log.splitlines()
+                and playback_complete(lines, key, lead))
     tactical = (returned and "NATIVE_CAST_PASS" in lines and "MAP true 5" in lines
                 and all(lines.count(f"MOVE_RETURN p{i}") == 1
                         and lines.count(f"COVER_RETURN p{i}") == 1
