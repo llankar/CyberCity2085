@@ -1859,3 +1859,31 @@ distinct non-flat frames on Server Room, not artistic acceptance. SDL
 controller warning. Prior native loads 122/122. New arrival-matrix-25 in
 progress. Approved looks 2/5, full tasks 0/9, approved intros 0/122.
 Full animation coverage unknown. Full suite and packaged campaign not run.
+
+### Radio exchange and editable sources v247
+
+In E:/CyberCity2085-3d-runtime/previews/longshot-closeup, the current silent
+1080p24 reels are canal247.mp4 (24 seconds), cast-dialogue247.mp4 and
+cast247.mp4 (35 seconds each). Longshot now uses longshot245. The other
+four retain the v244 takes. Inspected cuts247.png and cast247.png.
+All four cuts fall between captions. Wraith's forearm fills much of the
+listening shot. Oracle still has an even arc of hair above the forehead.
+The crew neck and sleeve seam are visible on Longshot.
+
+Set CYBERCITY_STUDIO_REEL_DIR to this directory. Run python -m pytest -q
+tests/test_studio_dialogue_edit.py. 6 passed, 0 failed or skipped.
+Compared 576 frames against the selected takes at 240x136. Maximum
+per-frame mean absolute error 0.314/255 (radio247.csv). Also compared
+all 840 frames of the three-column reel at reduced resolution with the
+Arcade portraits and individual colour and clay takes. The uncut dialogue
+master matches 840/840 decoded frames (dialogue247-frames.csv).
+
+Reopened all five sources using Blender 4.5.9 and inspect247.py. See
+blends247.json for file paths, mesh counts and packed images. Longshot,
+Rook, Oracle and Null each have a named rig, fitted base layer, packed
+face and 13/11/11/11 keys on their most expressive mesh. Wraith uses
+separate helmet, mandible and optics. No missing file images detected.
+The timing and runtime materials are in Godot. This does not establish
+artistic approval. Looks 2/5, full tasks 0/9, intros 0/122. Prior native
+loads 122/122. Full animation coverage unknown. Full suite and packaged
+campaign not run. Next verify the fresh native matrix.

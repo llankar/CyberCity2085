@@ -31,29 +31,59 @@ def test_radio_edit_rejects_mistimed_or_scaled_master(change):
             verify("study.mp4", 840)
 
 
+REVIEWED = {
+    "Longshot": ("longshot245", "agent_male_49"),
+    "Oracle": ("oracle242", "agent_male_16"),
+    "Null": ("null226", "agent_female_06"),
+    "Wraith-7": ("wraith243", "robot_66"),
+    "Rook": ("rook226", "agent_male_14"),
+}
+
+
+def _frames(path, count, filters, width, height):
+    import numpy as np
+
+    verify(path, count)
+    raw = subprocess.check_output([
+        "ffmpeg", "-v", "error", "-i", str(path), "-vf", filters,
+        "-pix_fmt", "rgb24", "-f", "rawvideo", "-",
+    ])
+    return np.frombuffer(raw, dtype=np.uint8).reshape(count, height, width, 3)
+
+
 @pytest.mark.skipif(not os.getenv("CYBERCITY_STUDIO_REEL_DIR"), reason="requires exported studio reels")
 def test_radio_edit_matches_reviewed_takes():
     import numpy as np
 
     root = Path(os.environ["CYBERCITY_STUDIO_REEL_DIR"])
-
-    def decode(name, count):
-        path = root / name
-        verify(path, count)
-        raw = subprocess.check_output([
-            "ffmpeg", "-v", "error", "-i", str(path), "-vf", "scale=240:136",
-            "-pix_fmt", "rgb24", "-f", "rawvideo", "-",
-        ])
-        return np.frombuffer(raw, dtype=np.uint8).reshape(count, 136, 240, 3)
-
-    sources = {"Longshot": "longshot238b", "Oracle": "oracle242", "Null": "null226",
-               "Wraith-7": "wraith243", "Rook": "rook226"}
-    reel = decode("canal244.mp4", 576)
+    reel = _frames(root / "canal247.mp4", 576, "scale=240:136", 240, 136)
     offset = 0
     for actor, start, end in TAKES:
-        take = decode(sources[actor] + ".mp4", 168)[start:end]
+        path = root / (REVIEWED[actor][0] + ".mp4")
+        take = _frames(path, 168, "scale=240:136", 240, 136)[start:end]
         section = reel[offset:offset+len(take)]
         error = np.abs(section.astype(np.int16)-take).mean(axis=(1, 2, 3))
         assert error.max() < 2, (actor, offset + error.argmax(), error.max())
         offset += len(take)
     assert offset == len(reel)
+
+
+@pytest.mark.skipif(not os.getenv("CYBERCITY_STUDIO_REEL_DIR"), reason="requires exported studio reels")
+def test_arcade_review_matches_both_godot_passes():
+    import numpy as np
+    from PIL import Image
+
+    root = Path(os.environ["CYBERCITY_STUDIO_REEL_DIR"])
+    portraits = Path(__file__).resolve().parents[1] / "assets/ui/portraits"
+    # The panels are 592 pixels square with a 24 pixel gutter.
+    reel = _frames(root / "cast247.mp4", 840, "crop=1824:592:48:260,scale=228:74", 228, 74)
+    for i, (actor, _, _) in enumerate(TAKES):
+        name, portrait = REVIEWED[actor]
+        segment = reel[i*168:(i+1)*168].astype(np.int16)
+        with Image.open(portraits / (portrait+".png")) as image:
+            reference = np.asarray(image.convert("RGB").resize((74, 74)))
+        assert np.abs(segment[:, :, :74]-reference).mean(axis=(1, 2, 3)).max() < 6, actor
+        for suffix, left in [(".mp4", 77), ("clay.mp4", 154)]:
+            take = _frames(root / (name+suffix), 168, "crop=1080:1080:420:0,scale=74:74", 74, 74)
+            error = np.abs(segment[:, :, left:left+74]-take).mean(axis=(1, 2, 3))
+            assert error.max() < 4, (actor, suffix, error.argmax(), error.max())
