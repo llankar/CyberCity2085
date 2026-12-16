@@ -119,8 +119,10 @@ static func verify(scene, capture: String = "") -> bool:
 		print("MOVE_RETURN ",key)
 		player.advance(0)
 		driver.sync_pose()
-		if not check_route(scene,key,driver,step):
-			return false
+		for turn in [1,-1]:
+			for fps in [0,30,60]:
+				if not check_route(scene,key,driver,step,turn,fps):
+					return false
 		var rest := {}
 		if not driver is Robot:
 			for label in ["Head","ForearmL","ForearmR"]:
@@ -185,13 +187,13 @@ static func verify(scene, capture: String = "") -> bool:
 	print("NATIVE_CAST_PASS")
 	return true
 
-static func check_route(scene, key: String, driver: Node, step: Vector2) -> bool:
+static func check_route(scene, key: String, driver: Node, step: Vector2, turn: int, fps: int) -> bool:
 	var field = scene._battlefield
 	var token = scene._unit_tokens[key]
 	var actor := driver.get_parent()
 	var start: Vector2 = token.position
 	var across: Vector2 = field.cell_to_world(Vector2i(0,1))-field.cell_to_world(Vector2i.ZERO)
-	var route: Array[Vector2] = [start+step,start+step+across]
+	var route: Array[Vector2] = [start+step,start+step+across*turn]
 	token.move_route(route,token.unit_data)
 	var tween: Tween = token._moving
 	tween.pause()
@@ -199,24 +201,46 @@ static func check_route(scene, key: String, driver: Node, step: Vector2) -> bool
 	var slip := 0.
 	var anchor := Vector3.ZERO
 	var heading := 0.
-	for i in 65:
-		tween.custom_step(.000001 if i==0 else .13/32.)
+	var dt := .13/32. if fps == 0 else 1./fps
+	var contacts := {}
+	var drift := 0.
+	for i in range(ceili(.26/dt)+1):
+		tween.custom_step(.000001 if i==0 else dt)
 		field.sync_environment_actor(scene._unit_tokens,key)
 		driver.player.advance(0)
 		driver.sync_pose()
 		if i>0:
 			peak = maxf(peak,absf(angle_difference(heading,actor.rotation.y)))
 		heading = actor.rotation.y
-		if i == 56:
+		var progress := i*dt/.13
+		if progress >= .25 and progress <= 1.75:
+			for contact in [0,1,2]:
+				if absf(progress-(.5+contact*.5)) > .250001:
+					continue
+				var side := "L" if contact == 1 else "R"
+				var heel := foot_point(driver,side)
+				var toe := heel+foot_forward(driver,side)*.18
+				if not contacts.has(contact):
+					contacts[contact] = [heel,toe]
+				drift = maxf(drift,heel.distance_to(contacts[contact][0]))
+				drift = maxf(drift,toe.distance_to(contacts[contact][1]))
+		if progress >= 1.75 and anchor == Vector3.ZERO:
 			anchor = foot_point(driver,"L")
-		if i > 56:
+		if progress >= 1.75:
 			slip = maxf(slip,anchor.distance_to(foot_point(driver,"L")))
-	print("ROUTE_STOP ",key," ",peak," ",slip," ",heading," ",driver.player.assigned_animation)
-	if peak > .14 or slip > .002 or actor.basis.z.dot(Vector3.BACK)<.999 or driver.player.assigned_animation != "Idle":
+	print("ROUTE_STOP ",key," ",turn," ",fps," ",drift," ",peak," ",slip," ",heading," ",driver.player.assigned_animation)
+	if drift > .002 or peak > .14*dt*32./.13 or slip > .002 or actor.basis.z.dot(Vector3.BACK)*turn<.999 or driver.player.assigned_animation != "Idle":
 		return false
 	token.position = start
 	field.sync_environment_actor(scene._unit_tokens,key)
 	return true
+
+static func foot_forward(driver: Node, side: String) -> Vector3:
+	if driver is Robot:
+		return driver.parts["Foot"+side].global_basis.z.normalized()
+	var index: int = driver.target.find_bone("Foot"+side)
+	var frame: Basis = driver.target.get_bone_global_pose(index).basis*driver.target.get_bone_global_rest(index).basis.inverse()
+	return (driver.target.global_basis*frame).z.normalized()
 
 static func foot_point(driver: Node, side: String) -> Vector3:
 	if driver is Robot:

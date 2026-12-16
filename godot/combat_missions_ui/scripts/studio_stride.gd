@@ -5,6 +5,14 @@ var cover_start := 0.
 var previous: StringName
 var departure := INF
 var remaining := INF
+var route_phase := INF
+var corner_offset := Vector3.ZERO
+var corner_yaw := 0.
+var corner_weight := 0.
+var track_yaw := 0.
+
+func foot_frame(sign_x: float) -> Basis:
+	return Basis(Vector3.UP,corner_yaw*corner_weight if sign_x > 0. else track_yaw)
 
 func walk_weight() -> float:
 	return smoothstep(0.,.25,minf(departure,remaining))
@@ -12,7 +20,7 @@ func walk_weight() -> float:
 # Enter the distance-driven cycle at mid-stance. The left foot stays
 # planted until the right lands. Only change track width in the air.
 func first_step(phase: float, sign_x: float, distance: float, width: float,
-		height: float, standing_width: float) -> Vector3:
+		height: float, standing_width: float, pivot := Vector3.ZERO) -> Vector3:
 	var foot := ankle_at(phase,sign_x,distance,width,height)
 	if sign_x > 0. and departure < .75:
 		foot.x = lerpf(standing_width,width,smoothstep(.25,.75,departure))
@@ -31,6 +39,15 @@ func first_step(phase: float, sign_x: float, distance: float, width: float,
 		foot.x = -lerpf(standing_width,width,smoothstep(0.,1.,fall))
 		foot.z = distance*(remaining-.5*smoothstep(0.,1.,fall))
 		foot.y = height+.068*pow(sin(PI*fall),2)
+	# Resolve the ankle and toe direction in the corner's fixed frame.
+	# Enter and leave the constraint during swing, before load transfer.
+	if sign_x > 0. and corner_weight > 0.:
+		var lock := corner_offset*distance + Basis(Vector3.UP,corner_yaw)*Vector3.RIGHT*width
+		lock += Basis(Vector3.UP,corner_yaw)*pivot-pivot
+		lock.y = foot.y
+		foot = foot.lerp(lock,corner_weight)
+	elif sign_x < 0. and track_yaw != 0.:
+		foot = foot_frame(sign_x)*(foot+pivot)-pivot
 	return foot
 
 static func impact(player: AnimationPlayer) -> float:
@@ -43,6 +60,9 @@ func cover_weight(player: AnimationPlayer, delta: float) -> float:
 	if player.assigned_animation != "Walk":
 		departure = INF
 		remaining = INF
+		route_phase = INF
+		corner_weight = 0.
+		track_yaw = 0.
 	if player.assigned_animation == "CoverStudy":
 		if previous != "CoverStudy":
 			cover_start = crouch if previous == "Hit" else 0.

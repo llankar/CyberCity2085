@@ -174,7 +174,7 @@ func plant(side: String, sign_x: float, ankle: Vector3) -> void:
 	var knee := Legs.knee_at(axis,a,b,sign_x)
 	aim("Thigh"+side,shin-thigh,knee,Basis.IDENTITY)
 	aim("Shin"+side,foot-shin,axis-knee,Basis.IDENTITY)
-	rotate_joint("Foot"+side,Basis.IDENTITY)
+	rotate_joint("Foot"+side,stance.foot_frame(sign_x))
 
 func cover_pose(t: float, impact: float) -> void:
 	# Keep the fitted sleeves in front of the coat while the hips drop.
@@ -332,7 +332,9 @@ func catalogue_pose(impact: float) -> void:
 		var cycle := float(get_parent().get_meta("walk_cycle_distance",1.0))
 		for side in ["L","R"]:
 			var s := 1. if side == "L" else -1.
-			plant(side,s,stance.first_step(phase,s,cycle/BODY_SCALE,.123,.071,.202))
+			# Rook's rig is offset from the tile rotation pivot.
+			var pivot: Vector3 = get_parent().to_local(target.global_position)/BODY_SCALE
+			plant(side,s,stance.first_step(phase,s,cycle/BODY_SCALE,.123,.071,.202,pivot))
 
 	if player.assigned_animation == "Death":
 		settle(player.current_animation_position/player.get_animation("Death").length)

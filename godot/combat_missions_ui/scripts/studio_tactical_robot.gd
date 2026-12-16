@@ -233,7 +233,7 @@ func walk(phase: float) -> void:
 		var frame := source.global_basis*SCALE
 		parts["Thigh"+side].global_basis = frame*Basis(Quaternion(Vector3.DOWN,knee.normalized()))
 		parts["Shin"+side].global_basis = frame*Basis(Quaternion(Vector3.DOWN,(axis-knee).normalized()))
-		parts["Foot"+side].global_basis = frame
+		parts["Foot"+side].global_basis = frame*stance.foot_frame(sign_x)
 
 func _process(delta: float) -> void:
 	sync_pose(delta)

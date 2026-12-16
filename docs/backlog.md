@@ -1648,6 +1648,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-TACTICAL Verifier les arrets, changements de direction et petits trajets. Travailler le dos de Wraith-7 encore tres uniforme.
 - [ ] CINE-WRAITH-7-STUDIO Revoir les jambes et les changements de direction en mission, ainsi que le rythme de la parole mecanique.
 - [ ] CINE-TACTICAL Verifier les appuis au milieu du virage a cadence reelle et les interruptions de trajet. Poursuivre la validation en campagne et en version distribuee.
+- [ ] CINE-TACTICAL Verifier les trajets interrompus et la lisibilite des tissus de Rook en combat.
 - [ ] CINE-INTRO Revoir les plans des autres cartes et les accessoires de chaque agent dans le jeu livre.
 - [ ] CINE-INTRO Corriger le sommet roux des cheveux de Null en plongee.
 - [ ] CINE-INTRO Corriger le contraste peau et tempes en lumiere tactique. Verification artistique globale ouverte.

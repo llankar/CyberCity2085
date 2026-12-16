@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Vingt groupes publies et verifies jusqu'a 6c9416a9b. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-TACTICAL IN_PROGRESS. Virages v66. Appuis et orientation des pieds corriges pour les cinq agents. 60 trajets sur deux cartes, derive sous 0,000034 case. 137 tests passes, 16 hors selection.
+
 - CINE-TACTICAL IN_PROGRESS. Trajets v65. Dernier pas raccourci et virages anticipes. Depart debout et accroupi, retour sans saut des pieds sur une case. Deux missions GPU. 137 tests passes, 16 hors selection.
 
 - CINE-WRAITH-7-STUDIO IN_PROGRESS. Wraith-7 v17. Plaques dorsales articulees, nuque et bras. Appuis corriges apres echec de chute. Ecart maximum de 2 pixels sur 41 positions, dos et talons a zero en fin de chute. 12 tests cibles passes. Montage v57.

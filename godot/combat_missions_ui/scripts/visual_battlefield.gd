@@ -1169,6 +1169,12 @@ func _sync_wheel_roll(actor: Node3D, distance: float, radius: float) -> void:
 
 func _align_route_step(actor: Node3D, token: Node2D, inverse: Transform2D, offset: float) -> void:
 	var segment: Dictionary = token.get_meta("route_segment")
+	var driver: Node = actor.get_meta("studio_driver")
+	var stance = driver.stance
+	stance.corner_weight = 0.
+	stance.track_yaw = 0.
+	stance.route_phase = INF
+	stance.remaining = INF
 	var size := Vector2(GRID_COLS,GRID_ROWS)
 	var direction := inverse.basis_xform(segment.end-segment.start)*size
 	# Only standard single-cell route legs have a known landing phase.
@@ -1180,10 +1186,17 @@ func _align_route_step(actor: Node3D, token: Node2D, inverse: Transform2D, offse
 	if not neighbour.is_zero_approx():
 		var adjacent := inverse.basis_xform(neighbour)*size
 		var mix_weight := .5*smoothstep(.15,.5,absf(left-.5))
-		heading = lerp_angle(heading,atan2(adjacent.x,adjacent.y),mix_weight)
+		var angle := angle_difference(heading,atan2(adjacent.x,adjacent.y))
+		heading += angle*mix_weight
+		if absf(absf(angle)-PI/2.) < .001:
+			var along := left if left <= .5 else left-1.
+			stance.corner_weight = 1.-smoothstep(.25,.46,absf(along))
+			stance.corner_yaw = angle*(.5-mix_weight)
+			stance.track_yaw = -angle*mix_weight*smoothstep(0.,.25,absf(along))
+			stance.corner_offset = Vector3(direction.x,0,direction.y).rotated(Vector3.UP,-heading)*along
 	actor.rotation.y = heading+offset
-	var driver: Node = actor.get_meta("studio_driver")
-	driver.stance.remaining = left if segment.after == Vector2.ZERO else INF
+	stance.route_phase = 1.-left
+	stance.remaining = left if segment.after == Vector2.ZERO else INF
 
 func _seek_distance_cycle(actor: Node3D, player: AnimationPlayer, clip: StringName,
 		phase_key: StringName, distance: float, period: float) -> void:
@@ -1198,10 +1211,10 @@ func _seek_distance_cycle(actor: Node3D, player: AnimationPlayer, clip: StringNa
 			if is_inf(driver.stance.departure):
 				driver.start_walk()
 			driver.stance.departure = minf(.75,driver.stance.departure+distance/period)
-			if is_finite(driver.stance.remaining):
+			if is_finite(driver.stance.route_phase):
 				# A frame spanning a corner cuts across the two segments.
 				# Re-anchor to the actual endpoint instead of that chord.
-				phase = (1.-driver.stance.remaining)*length
+				phase = driver.stance.route_phase*length
 			sample = fposmod(phase+.25*length,length)
 	player.seek(sample, true)
 	actor.set_meta(phase_key, phase)
