@@ -44,6 +44,8 @@ def assess(key, model, log, code):
     lines = log.splitlines()
     tactical = (returned and "NATIVE_CAST_PASS" in lines and "MAP true 5" in lines
                 and all(lines.count(f"MOVE_RETURN p{i}") == 1
+                        and lines.count(f"COVER_RETURN p{i}") == 1
+                        and lines.count(f"COAT_RETURN p{i}") == int(name != "wraith-7")
                         and any(line.startswith(f"CAST p{i} {name} ") and " pick=true " in line
                                 for line in lines)
                         for i, name in enumerate(("rook", "longshot", "oracle", "null", "wraith-7"))))

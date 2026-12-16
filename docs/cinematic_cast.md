@@ -702,3 +702,9 @@ Run studio_tactical_review.tscn with --catalogue=<catalogue> --tailoring=oracle 
 ### Hip bend v82
 
 The rear of each trouser leg now shares motion with the pelvis over a longer arc. In a rear sample between 67 and 72 cm the mean influence of the thigh dropped from 99 percent to 81-82 percent. Kept the narrow front crease after the v81 experiment exposed bright specks beside the undershirt. Reviewed profiles, rear view and front of Oracle. In cast-hips82.png each pair is old then new, Rook and Oracle above Null and Longshot. Small sharp folds persist at the top of the thigh and behind the knee. The 23rd five-commit publication was verified at 4010798bc.
+
+### Native cast and distribution checks after v82
+
+Run python -m tools.verify_studio_arrivals E:/CyberCity2085-3d-runtime/previews/arrival-matrix-06 --workers 3. All 122 keys and 92 distinct models matched the resolver. Every log recorded 101 playback frames and a return to the same scene. Counted 610 movement returns, 3660 turn and stop cases, 610 cover returns, 1220 impacts and 488 human coat recoveries. Maximum measured planted foot drift was 0.000029 world units rounded up. The CSV matches the existing inventory byte for byte. All art entries remain NOT VERIFIED. One standard five-agent deployment per map.
+
+Set CYBERCITY_PACKAGE_GODOT to the standalone Windows 4.6.3 executable and run python -m pytest -q tests/test_release_packaging.py. The new test stages Police Records, the release actors, portraits, Godot runtime files and two QA probes in a temporary directory on E. The bridge generates its own relative map path with frozen resolution enabled. The initial assertion incorrectly expected an absolute path in the renderer log. Fixed the test to check the relative path and the installed base directory. Audio disabled. This did not build a Windows installer or open a player save.

@@ -127,6 +127,9 @@ def test_arrival_evidence(change, code, native, played):
 @pytest.mark.parametrize("old,new", [
     ("", ""),
     ("MOVE_RETURN p3", ""),
+    ("COVER_RETURN p4", ""),
+    ("COAT_RETURN p1", ""),
+    ("COAT_RETURN p3", "COAT_RETURN p3\nCOAT_RETURN p4"),
     ("MOVE_RETURN p4", "MOVE_RETURN p4\nMOVE_RETURN p4"),
     ("CAST p0 rook pick=true", "CAST p0 rook pick=false"),
     ("CAST p1 longshot", "CAST p1 oracle"),
@@ -139,6 +142,9 @@ def test_post_arrival_evidence(old, new):
            "ARRIVAL_LEAD rook\nCAST_PRESENT 5\nPLAYBACK_RETURN 101 2.25\nMAP true 5\n")
     for i, name in enumerate(("rook", "longshot", "oracle", "null", "wraith-7")):
         log += f"CAST p{i} {name} pick=true tex=3\nMOVE_RETURN p{i}\n"
+        log += f"COVER_RETURN p{i}\n"
+        if name != "wraith-7":
+            log += f"COAT_RETURN p{i}\n"
     log += "NATIVE_CAST_PASS\n"
     result = assess("records", "records.glb", log.replace(old, new), 0)
     assert result[6] == ("FAIL" if old else "PASS")
@@ -169,6 +175,7 @@ def test_native_studio_cast(tmp_path, filename, render):
     assert "SCRIPT ERROR" not in log and "SHADER ERROR" not in log, log
     assert "MAP true 5" in log and log.count("MOVE_RETURN p") == 5, log
     assert log.count("COVER_RETURN p") == 5, log
+    assert log.count("COAT_RETURN p") == 4, log
     assert log.count("PLANTED p") == 5, log
     assert log.count("ROUTE_STOP p") == 30, log
     if render:

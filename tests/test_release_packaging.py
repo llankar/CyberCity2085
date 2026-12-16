@@ -39,6 +39,76 @@ def test_tactical_scene_starts_without_godot_editor_cache(tmp_path):
     check_bundled_tactical_startup(executable, project)
 
 
+def test_staged_studio_handoff(monkeypatch):
+    """Exercise a portable scene, installed map and cast without the editor cache."""
+    import os
+    from shutil import copy2
+    from tempfile import TemporaryDirectory
+
+    from game.battle_maps import build_battle_map_catalog
+    from game.combat.godot_bridge import resolve_3d_map
+    from tools.packaging_helpers import godot_executable_data, godot_runtime_data
+    from tools.verify_studio_arrivals import assess, prepare
+
+    if not os.environ.get("CYBERCITY_PACKAGE_GODOT"):
+        pytest.skip("Set CYBERCITY_PACKAGE_GODOT to test the standalone Windows runtime")
+    monkeypatch.syspath_prepend(str(ROOT / "experiments" / "2d_to_3d"))
+    import portable_catalogue as catalogue
+
+    if not catalogue.LAB.is_dir():
+        pytest.skip("Portable catalogue sources unavailable")
+    entry = next(e for e in build_battle_map_catalog() if e.filename == "cybercity_inner_08_police_records.png")
+    stem = Path(entry.filename).stem
+    maps, assets = catalogue.portable_catalogue()
+    model = maps[stem]
+    source = ROOT / "godot" / "combat_missions_ui"
+    with TemporaryDirectory(dir=catalogue.LAB, prefix="cast-smoke-") as directory:
+        stage = Path(directory) / "game"
+        catalogue.stage_portable_catalogue(stage, {stem: model}, {model: assets[model]})
+        (binary, folder), = godot_executable_data()
+        (stage / folder).mkdir(parents=True)
+        engine = copy2(binary, stage / folder)
+        for path, dest in godot_runtime_data(source):
+            target = stage / "godot" / dest
+            target.mkdir(parents=True, exist_ok=True)
+            copy2(path, target)
+        project = stage / "godot" / source.name
+        assert not (project / ".godot").exists() and not (project / "tests").exists()
+        # Add only the two probes to the otherwise production-only project.
+        (project / "tests").mkdir()
+        for probe in ("studio_arrival_playback.gd", "studio_native_cast.gd"):
+            copy2(source / "tests" / probe, project / "tests")
+        for asset in (Path(entry.path), Path(entry.path).with_suffix(".walls.json")):
+            (stage / asset.parent).mkdir(parents=True, exist_ok=True)
+            copy2(ROOT / asset, stage / asset)
+        with monkeypatch.context() as installed:
+            installed.chdir(stage)
+            installed.setattr(sys, "frozen", True, raising=False)
+            assert resolve_3d_map(entry.path) == model
+            handoff = prepare(stage / "mission.json", entry)
+        data = json.loads(handoff.read_text(encoding="utf-8"))
+        assert data["map"]["model_3d"] == model and data["map"]["geometry"]
+        assert Path(data["asset_base_dir"]) == stage
+        data["audio"] = {"enabled": False}
+        for agent in data["squad"]:
+            portrait = Path(agent["portrait_path"])
+            assert not portrait.is_absolute() and ".." not in portrait.parts
+            (stage / portrait.parent).mkdir(parents=True, exist_ok=True)
+            copy2(ROOT / portrait, stage / portrait)
+        handoff.write_text(json.dumps(data), encoding="utf-8")
+        log_file = stage / "godot.log"
+        result = subprocess.run(
+            [engine, "--headless", "--audio-driver", "Dummy", "--fixed-fps", "24",
+             "--path", str(project), "--quit-after", "200", "--log-file", str(log_file),
+             "--script", "res://tests/studio_arrival_playback.gd", "--", str(handoff),
+             "--review-arrival", "--check-cast", "--verify-tactical"],
+            cwd=stage, capture_output=True, timeout=150,
+        )
+        log = log_file.read_text(encoding="utf-8", errors="replace")
+        assert f"Combat renderer: native 3D | map: {entry.key} | GLB: {model}" in log.splitlines(), log
+        assert assess(entry.key, Path(model).name, log, result.returncode)[6] == "PASS", log
+
+
 def test_frozen_game_resolves_its_bundled_godot(tmp_path, monkeypatch):
     from game.combat import godot_bridge
     from tools.packaging_helpers import godot_executable_data

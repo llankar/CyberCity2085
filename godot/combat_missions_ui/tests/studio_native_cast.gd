@@ -159,6 +159,9 @@ static func verify(scene, capture: String = "") -> bool:
 		for i in 7:
 			player.advance(.05)
 			driver.sync_pose(.05)
+			if not robot and not check_fold(driver,1.-smoothstep(0.,.3,(i+1)*.05)):
+				push_error("Coat recovery failed "+key)
+				return false
 			var previous := standing
 			standing = driver.parts.Pelvis.position.y if robot else driver.target.get_bone_global_pose(driver.target.find_bone("Pelvis")).origin.y
 			if standing-previous > .09 or standing-previous < -.02:
@@ -170,6 +173,8 @@ static func verify(scene, capture: String = "") -> bool:
 		print("COVER_RETURN ",key)
 		if not check_impact(scene,key,driver,player,false):
 			return false
+		if not robot:
+			print("COAT_RETURN ",key)
 	if show_cover:
 		await RenderingServer.frame_post_draw
 		if scene.get_tree().root.get_texture().get_image().save_png(capture) != OK:
@@ -185,6 +190,14 @@ static func verify(scene, capture: String = "") -> bool:
 		if scene.get_tree().root.get_texture().get_image().save_png(capture.get_basename()+"-cover.png") != OK:
 			return false
 	print("NATIVE_CAST_PASS")
+	return true
+
+static func check_fold(driver: Node, expected: float) -> bool:
+	if driver.coat_folds.is_empty():
+		return false
+	for part: MeshInstance3D in driver.coat_folds:
+		if absf(part.get_blend_shape_value(driver.coat_folds[part])-expected) > .0001:
+			return false
 	return true
 
 static func check_route(scene, key: String, driver: Node, step: Vector2, turn: int, fps: int) -> bool:
@@ -268,6 +281,9 @@ static func check_impact(scene, key: String, driver: Node, player: AnimationPlay
 	for i in 32:
 		player.advance(length/32. if i else 0.)
 		driver.sync_pose()
+		if not robot and not check_fold(driver,1. if defended else 0.):
+			push_error("Coat moved during impact "+key)
+			return false
 		var current: Vector3 = head.global_position if robot else driver.target.get_bone_global_pose(driver.target.find_bone("Head")).origin
 		excursion = maxf(excursion,current.distance_to(start))
 		for side in feet:
