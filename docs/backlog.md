@@ -1603,6 +1603,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-MATERIALS Verifier la toile v16 dans les eclairages des cartes et reprendre les mains.
 - [ ] CINE-MATERIALS Corriger le bord du gant de Longshot et revoir le passage des doigts pres des hanches.
 - [ ] CINE-LONGSHOT-STUDIO Affiner les sangles et les boucles de Longshot apres les manchettes v18. Revoir les cols et les plaques des autres agents.
+- [ ] CINE-LONGSHOT-STUDIO Verifier les flancs du gilet et la forme des deltoides apres le harnais v21.
 - [ ] CINE-INTRO Corriger le contraste peau et tempes en lumiere tactique. Verification artistique globale ouverte.
 - [ ] CINE-INTRO Verifier les yeux et le retour des expressions a la pose de combat.
 - [ ] CINE-INTRO Revoir les raccords du sol et le cadrage en mouvement dans la version distribuee.

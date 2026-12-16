@@ -88,6 +88,74 @@ def wrist_guard(side):
         tube("Wrist trim",rows[i],.025,binding,bind)
 
 
+def shoulder_lining(side, strap):
+    # Fit the foam underside to the clavicle. Sample before adding any
+    # hardware, from above the sculpt, and close both edges of the pad.
+    rows = []
+    for t in np.linspace(.46,2.65,60):
+        row = []
+        for f in np.linspace(.045,.955,19):
+            x,y,z = strap(t,f,-.044)
+            hit = tree.ray_cast(position(x,6.65,z),Vector((0,0,-1)),.22)[0]
+            depth = .07 if hit is None else y-(10*hit.z-8.1676)+.012
+            roll = smooth(.46,.93,t)*smooth(2.65,2.18,t)
+            row.append((x,y-.025-roll*max(0,min(.38,depth)-.025),z))
+        rows.append(row)
+    panel("Yoke padding",rows,web,.006,"Chest")
+    for j,f in [(0,.045),(-1,.955)]:
+        edge_rows = []
+        for t,row in zip(np.linspace(.46,2.65,60),rows):
+            upper = Vector(strap(t,f,-.025))
+            lower = Vector(row[j])
+            edge_rows.append([tuple(lower.lerp(upper,float(q))+
+                                    Vector((side*(2*f-1)*.025*math.sin(math.pi*q),0,0)))
+                              for q in np.linspace(0,1,7)])
+        panel("Yoke gusset",edge_rows,leather,.004,"Chest")
+        tube("Yoke piping",[row[2] for row in edge_rows],.012,edge)
+
+
+def harness_slider(side, strap):
+    # Keep the metal planar in the local tangent frame, even where the
+    # webbing rolls around the clavicle. All dimensions in decimetres.
+    t = .16 if side < 0 else .085
+    center = Vector(strap(t,.5,.176))
+    u = (Vector(strap(t,.8))-Vector(strap(t,.2))).normalized()
+    along = Vector(strap(t+.08,.5))-Vector(strap(t-.08,.5))
+    normal = u.cross(along).normalized()*side
+    v = normal.cross(u)*side
+
+    def local(x,y,z):
+        return tuple(center + u*float(x) + v*float(y) + normal*float(z))
+
+    def frame(width,height,radius,z):
+        points = []
+        for i,(sx,sy) in enumerate(((1,1),(-1,1),(-1,-1),(1,-1))):
+            for a in np.linspace(i*math.pi/2,(i+1)*math.pi/2,7):
+                points.append(local(sx*(width-radius)+radius*math.cos(a),
+                                    sy*(height-radius)+radius*math.sin(a),z))
+        return points[::side]
+
+    # Rolled outer lip, brushed face, bevel and inner return.
+    rings = [frame(*p) for p in [
+        (.300,.253,.057,-.033),(.316,.269,.073,-.015),
+        (.316,.269,.073,.028),(.300,.253,.057,.046),
+        (.261,.214,.036,.046),(.247,.200,.022,.028),
+        (.247,.200,.022,-.018),(.261,.214,.036,-.033)]]
+    grid("Buckle",rings+[rings[0]],steel,"Chest",True)
+    tube("Buckle bridge",[local(x,0,0) for x in np.linspace(-.27,.27,20)],.045,steel)
+    # Fold the free end over the central bar. The short tail returns
+    # underneath the upper edge, leaving the two metal rails exposed.
+    profile = [(-.22,-.088),(-.15,-.065),(-.09,.025),(-.05,.076),
+               (0,.092),(.05,.076),(.09,.025),(.15,-.065),(.22,-.088)]
+    fold = [[local(x,y,z-.016*(x/.204)**2) for x in np.linspace(-.204,.204,21)]
+            for y,z in profile]
+    panel("Harness fold",fold,web,.004,"Chest")
+    for i in [1,-2]:
+        tube("Fold seam",[row[i] for row in fold],.009,edge)
+    for x in [-.28,.28]:
+        sphere("Stud pivot",local(x,0,.051),(.024,.024,.016),steel,"Chest")
+
+
 for side in [-1,1]:
     wrist_guard(side)
     # Cut a shallow armhole between the two harness ends. The side
@@ -119,10 +187,28 @@ for side in [-1,1]:
 
     def lapel(t, f):
         angle = .76 + t*(math.pi-.76)
-        return (side*(1.09+.18*f)*math.sin(angle), 4.78+1.24*f+.38*t-.59*f*math.exp(-t*11),
+        # Tuck the collar inside the padding instead of intersecting it
+        # along the top of the shoulder.
+        fold = math.exp(-((t-.35)/.26)**2)
+        radius = 1.09+.18*f-fold*(.165+.063*f)
+        radius += .028*math.sin(13*f+4*t)*math.sin(math.pi*f)
+        return (side*radius*math.sin(angle), 4.78+1.24*f+.38*t-.59*f*math.exp(-t*11),
                 .17+(1.11+.12*f)*math.cos(angle)+(.48-.27*f)*math.exp(-t*7))
     rows = [[lapel(t,f) for t in np.linspace(0,1,60)] for f in np.linspace(0,1,24)]
     panel("Raised lapel",rows,leather,.009)
+    # Continuous leather bridge from the arched base of the collar to
+    # the rear panel. The sides tuck underneath the two rear straps.
+    def nape(u,v):
+        lower = Vector(wrap(1-.243*u,.974,.07))
+        upper = Vector(lapel(1-.432*u,.064))
+        upper.z += .036
+        p = lower.lerp(upper,float(v))
+        p.z -= (.092+.017*math.cos(10*u))*math.sin(math.pi*v)
+        return tuple(p)
+    bridge = [[nape(u,v) for u in np.linspace(0,1,36)] for v in np.linspace(0,1,18)]
+    panel("Yoke lining",bridge,leather,.007,"Chest")
+    tube("Yoke binding",bridge[5],.024,binding)
+    tube("Yoke stitch",bridge[7],.011,edge)
     tube("Edge",rows[-1],.034,edge)
     tube("Inner piping",rows[-3],.011,web)
     tube("Front seam",[r[0] for r in rows],.036,web)
@@ -135,14 +221,18 @@ for side in [-1,1]:
         a = min(math.pi,max(0,t))
         rise = math.sin(a)
         y = 4.99+.86*rise+min(0,t,math.pi-t)
-        x = .86+.18*smooth(3.55,5.25,y)+.26*rise
+        x = .86+.18*smooth(3.55,5.25,y)+.31*rise
+        x += .09*smooth(4.2,5.55,y)
         width = .77-.12*rise+.16*smooth(4.5,3.8,y)
         h = f-.5
         x += h*width
-        z = .17+(.99-.11*h)*math.cos(a)
+        # Blend the chest taper across t=0 instead of stepping at the
+        # shoulder. Slope the pad towards the outside of the deltoid.
+        taper = smooth(.93,-.33,t)
+        z = .17+(.99-.11*h)*math.cos(a)-taper*(h*h*.09+h*.27)
+        y -= .18*rise*h
         if t < 0:
             z += np.interp(y,[.3,1.5,2.7,3.6,4.0,4.45,5],[.32,.28,.27,.25,.24,.135,0])
-            z -= h*h*.09+h*.27
         if t > math.pi:
             z += np.interp(y,[.3,2,3.3,5],[-.13,.14,.21,0])
         pad = .036*math.cos(5*h) + .014*math.sin(13*y+3*f)+lift
@@ -153,16 +243,20 @@ for side in [-1,1]:
 
     base = cut(-4.64,7.77,0,1,0,151,23)
     panel("Yoke",base,leather,.011)
+    shoulder_lining(side,strap)
     for f in (.036,.964):
         tube("Welt",[strap(t,f,.059) for t in np.linspace(-4.64,7.77,158)],.023,web,torso)
     webbing = cut(-.61,4.41,.19,.81,.099,84)
     panel("Harness",webbing,web,.006)
     for f in (.23,.77):
         tube("Stitch",[strap(t,f,.132) for t in np.linspace(-.61,4.41,80)],.008,edge)
-    for t in (-.26,-.1,.12):
-        tube("Buckle",[strap(t,f,.158) for f in np.linspace(.15,.85,15)],.033,steel)
-    for f in (.15,.85):
-        tube("Buckle",[strap(t,f,.158) for t in np.linspace(-.26,.12,12)],.034,steel)
+    harness_slider(side,strap)
+    # Reinforce the return of the webbing on the back of each shoulder.
+    for a,b in [(.24,.76),(.76,.24)]:
+        tube("Harness bartack",[strap(t,f,.134) for t,f in
+             zip(np.linspace(3.92,4.35,20),np.linspace(a,b,20))],.012,edge,torso)
+    for t in (3.92,4.35):
+        tube("Harness bartack",[strap(t,f,.134) for f in np.linspace(.24,.76,19)],.012,edge,torso)
     for t in (.58,1.02):
         panel("Shoulder panels",cut(t,t+.232,.105,.895,.15,9),plate,.007)
         tube("Tab",[strap(t+.13,f,.195) for f in np.linspace(.17,.43,9)],.023,violet)
@@ -177,8 +271,34 @@ for side in [-1,1]:
             # Rigid face with a shallow rolled bevel over the padded backing.
             top_z = (1.57,1.64,1.66)[index]
             return x,y,top_z-.25*(f-.5)+.063*v+lift-.061*(abs(u-.5)*2)**5
+        # A recessed dark mounting pad fills the space behind each plate.
+        def backing(u,v,q):
+            x,y,z = armour(u,v,-.043)
+            return (x,y,z-q*.19)
+        for edge_coord in (.03,.97):
+            for vertical in [True,False]:
+                wall = [[backing(edge_coord,s,q) if vertical else backing(s,edge_coord,q)
+                         for s in np.linspace(.03,.97,24)] for q in np.linspace(0,1,6)]
+                panel("Plate mount",wall,web,.004)
         rows = [[armour(u,v,0) for u in np.linspace(0,1,25)] for v in np.linspace(0,1,25)]
         panel("Breastplate",rows,plate,.012)
+        if side > 0 and index == 0:
+            # The Arcade portrait has a stepped clasp on the left chest.
+            def shield(u,v,lift):
+                width = .61-.15*smooth(.56,.81,v)-.11*smooth(.25,.04,v)
+                return armour(.52+width*(u-.5),.107+.71*v,
+                              lift+.12+.033*math.sin(math.pi*u))
+            shield_rows = [[shield(u,v,0) for u in np.linspace(0,1,16)]
+                           for v in np.linspace(0,1,23)]
+            panel("Breastplate clasp",shield_rows,steel,.013)
+            for h in (.18,.29,.40):
+                tube("Clasp groove",[shield(u,h,.068) for u in np.linspace(.21,.79,9)],.012,web,torso)
+            panel("Clasp tongue",[[armour(u,v,.12) for u in np.linspace(.42,.60,8)]
+                                   for v in np.linspace(.76,1.04,9)],edge,.008)
+        if side < 0 and index == 1:
+            for off,mat in [(0,web),(.026,violet)]:
+                tube("Harness insignia",[armour(u,v,.079+off) for u,v in
+                     [(.38,.37),(.50,.55),(.62,.37)]],.039-off,mat,torso)
         for f in [0,1]:
             tube("Panel edge",[armour(f,v,.056) for v in np.linspace(0,1,25)],.022,edge,torso)
             tube("Panel edge",[armour(u,f,.056) for u in np.linspace(0,1,25)],.022,edge,torso)

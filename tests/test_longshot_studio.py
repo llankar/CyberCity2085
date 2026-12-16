@@ -90,8 +90,48 @@ def test_sleeveless_vest_follows_arcade_silhouette(studio_document):
     assert sum(box["min"][0] > .025 for box in plates) == 3
     assert len(bounds("Armhole binding")) == 4
     assert len(bounds("Harness band")) == 6
+    assert len(bounds("Yoke padding")) == 2
+    assert len(bounds("Yoke gusset")) == 4
+    lining = bounds("Yoke lining")
+    assert len(lining) == 2
+    for box in lining:
+        assert box["min"][1] < 1.29 and box["max"][1] > 1.33
+        assert box["max"][2] < 0
+        assert box["min"][0] <= .001 and box["max"][0] >= -.001
+    clasp, = bounds("Breastplate clasp")
+    assert clasp["min"][0] > 0
+    mount, = bounds("Plate mount")
+    assert mount["min"][0] < -.09 and mount["max"][0] > .09
     for box in bounds("Jacket"):
         assert box["min"][0] > -.21 and box["max"][0] < .21
+
+
+def test_harness_sliders_move_as_rigid_units_with_the_chest(studio_document):
+    raw, length, doc = studio_document
+
+    def values(index):
+        accessor = doc["accessors"][index]
+        view = doc["bufferViews"][accessor["bufferView"]]
+        start = 28 + length + view.get("byteOffset", 0) + accessor.get("byteOffset", 0)
+        vector = struct.Struct("<4" + {5121: "B", 5123: "H", 5126: "f"}[accessor["componentType"]])
+        for i in range(accessor["count"]):
+            yield vector.unpack_from(raw, start + i * view.get("byteStride", vector.size))
+
+    for label in ("Buckle", "Buckle bridge", "Harness fold"):
+        parts = [n for n in doc["nodes"] if n["name"].split(".")[0] == label]
+        assert len(parts) == 2
+        sides = set()
+        for node in parts:
+            joints = [doc["nodes"][j]["name"] for j in doc["skins"][node["skin"]]["joints"]]
+            surface, = doc["meshes"][node["mesh"]]["primitives"]
+            attrs = surface["attributes"]
+            pos = doc["accessors"][attrs["POSITION"]]
+            assert pos["min"][0] * pos["max"][0] > 0
+            sides.add(pos["min"][0] > 0)
+            assert "COLOR_0" in attrs and "TEXCOORD_0" in attrs
+            for ids, weights in zip(values(attrs["JOINTS_0"]), values(attrs["WEIGHTS_0"]), strict=True):
+                assert [joints[j] for j, w in zip(ids, weights) if w] == ["Chest"]
+        assert sides == {True, False}
 
 
 def test_right_deltoid_has_ink_coordinates(studio_document):
