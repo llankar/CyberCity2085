@@ -7,6 +7,9 @@ render_mode cull_disabled;
 uniform vec4 dye : source_color;
 uniform bool hair;
 uniform bool cropped;
+uniform bool temple_fade;
+uniform bool vest_hide;
+uniform bool webbing;
 uniform bool plate;
 uniform bool leather;
 uniform bool waxed;
@@ -29,6 +32,19 @@ void fragment() {
 		float fade = smoothstep(.0,.29,1.-UV.y+.12*(stubble-.5));
 		vec3 roots = dye.rgb*.52;
 		vec3 stubble_color = mix(roots,vec3(.23,.135,.094),.36);
+		if (temple_fade) {
+			// Filter the shaved roots in scalp coordinates. Avoid alpha
+			// sorting against the locks when the head turns.
+			float height = 1.-UV.y;
+			float sides = smoothstep(.08,.22,min(UV.x,1.-UV.x));
+			float edge = height / mix(.058,.184,sides);
+			float follicles = texture(surface_data,grain_uv*vec2(1.75,2.)).b;
+			float coverage = smoothstep(-.075,.94,edge+.91*(follicles-.5));
+			vec3 scalp = vec3(.45,.239,.149);
+			stubble_color = mix(scalp,roots,coverage);
+			EMISSION = scalp*.16*(1.-coverage);
+			stubble = mix(.5,stubble,.24+.76*coverage);
+		}
 		ALBEDO = mix(stubble_color,roots,fade)*(.39+1.23*stubble);
 		ROUGHNESS = .78;
 		SPECULAR = .075;
@@ -51,6 +67,20 @@ void fragment() {
 		SPECULAR = .095;
 		EMISSION = dye.rgb*rim*.39*exposure;
 #endif
+	} else if (webbing) {
+		// Ribbed nylon tape. The fine yarn and the heavier transverse
+		// picks share measured panel coordinates and fade at distance.
+		vec4 yarn = texture(surface_data, UV*6.4);
+		float phase = UV.y*2840.;
+		float ridge = cos(phase)*(1.-smoothstep(1.,3.,fwidth(phase)));
+		float contact = clamp(COLOR.r,.25,1.);
+		float weave = yarn.b-.5+.16*ridge;
+		ALBEDO = dye.rgb*(.85+.56*weave)*contact;
+		ROUGHNESS = clamp(.68-.16*weave,.48,.88);
+		AO = contact;
+		SPECULAR = .22;
+		RIM = .12;
+		NORMAL = studio_bump(VERTEX,NORMAL,weave,.00021);
 	} else if (trousers) {
 		// Unrolled legs use metres. Filter out the individual strands in
 		// the broad dye layer so they don't form a second, oversized weave.
@@ -75,6 +105,16 @@ void fragment() {
 		float polish = plate ? .55 : (leather ? .072 : (waxed ? .10 : .018));
 		float nap = waxed ? textureLod(surface_data, UV*1.14 + vec2(.31,.67),3.).r : texture(surface_data, UV*.82 + vec2(.31,.67)).r;
 		float grain = mix(.83,1.14,nap);
+		if (vest_hide) {
+			// Creased hide over a roll of padding. Retain the broad
+			// pressure marks while breaking the gloss into smaller pores.
+			vec2 pores_uv = mat2(vec2(.8,.6),vec2(-.6,.8))*UV*10.4;
+			vec4 pores = texture(surface_data,pores_uv);
+			float crease = smoothstep(.10,.36,.53-detail.b);
+			grain *= 1.06+.82*(pores.r-.5)-.26*crease;
+			detail.g += .24*crease+.57*(pores.g-.44);
+			detail.b += .71*(pores.b-.5);
+		}
 		ALBEDO = mix(dye.rgb*(.39+.48*detail.r),vec3(.39,.38,.42),detail.a*polish*.66);
 		ALBEDO *= grain * mix(.18,1.,occlusion);
 		AO = occlusion;

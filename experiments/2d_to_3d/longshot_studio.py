@@ -347,7 +347,7 @@ for side in [-1,1]:
 # Hair cap and swept locks are attached to the same head joint.
 hair = [material("Auburn", (.286*f, .044*f, .012*f), .50)
         for f in (.24, .56, .94, 1.36, 1.92)]
-scalp = undercut(tree,hair,feather=True)
+scalp = undercut(tree,hair,feather=True,close_sides=True)
 
 
 def comb(path):

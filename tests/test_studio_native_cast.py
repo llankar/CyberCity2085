@@ -42,7 +42,7 @@ def closing_frame(tmp_path, filename, actor, *options):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
-def test_longshot_bridge_arm_matches_lit_temple(tmp_path):
+def test_longshot_bridge_arm_and_temple_fade(tmp_path):
     from PIL import ImageStat
 
     frame = closing_frame(tmp_path, "cybercity_street_15_bridge_access.png", "longshot")
@@ -51,6 +51,16 @@ def test_longshot_bridge_arm_matches_lit_temple(tmp_path):
     arm = ImageStat.Stat(frame.crop((975, 730, 1050, 805))).median
     assert 135 < temple[0] < 235 and temple[0] > temple[1] > temple[2]
     assert max(abs(a - b) for a, b in zip(arm, temple)) < 30, (arm, temple)
+    # Follow the same narrow column from the auburn crop to the temple.
+    # An opaque hair cap leaves the middle sample as dark as the crown.
+    hair, roots, skin = [
+        ImageStat.Stat(frame.crop((931, y, 942, y+4))).mean[0]
+        for y in (425, 434, 448)
+    ]
+    assert hair + 25 < roots < skin - 15, (hair, roots, skin)
+    # The inner lapel should retain its pebbled grain away from the piping.
+    lapel = ImageStat.Stat(frame.crop((1039, 487, 1090, 546)))
+    assert 4.5 < lapel.stddev[0] < 12, lapel.stddev
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")

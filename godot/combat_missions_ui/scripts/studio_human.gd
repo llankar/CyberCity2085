@@ -133,9 +133,14 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 				fabric.set_shader_parameter("hair", hair)
 				if model.name.begins_with("Undercut fade"):
 					fabric.set_shader_parameter("cropped",true)
-					fabric.set_shader_parameter("surface_data",Surfaces.texture_for("twill"))
+					fabric.set_shader_parameter("temple_fade",filename == "longshot_studio.glb")
+					fabric.set_shader_parameter("surface_data",Surfaces.texture_for("hide" if filename == "longshot_studio.glb" else "twill"))
 				elif not hair:
 					var kind := Surfaces.garment(model.name, filename)
+					if filename == "longshot_studio.glb":
+						var panel := model.name.get_slice(".",0)
+						fabric.set_shader_parameter("vest_hide",panel in ["Jacket","Yoke","Raised lapel"])
+						fabric.set_shader_parameter("webbing",panel in ["Harness","Harness band","Harness fold"])
 					fabric.set_shader_parameter("surface_data", Surfaces.texture_for(kind))
 					fabric.set_shader_parameter("plate", kind == "alloy")
 					fabric.set_shader_parameter("leather", kind == "hide")

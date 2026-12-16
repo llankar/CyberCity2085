@@ -402,7 +402,7 @@ def facial_meshes(agent):
     return meshes, vectors
 
 
-@pytest.mark.parametrize("agent", ["rook", "oracle", "null"])
+@pytest.mark.parametrize("agent", ["rook", "oracle", "null", "longshot"])
 def test_studio_crown_has_hair_above_the_zero_v_pole(agent):
     meshes, vectors = facial_meshes(agent)
     cap = meshes["Undercut fade"]["primitives"][0]["attributes"]

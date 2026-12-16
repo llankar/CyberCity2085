@@ -58,7 +58,7 @@ def shade_locks():
         shade.data.foreach_set("color",values)
 
 
-def undercut(tree, palette, *, feather=False):
+def undercut(tree, palette, *, feather=False, close_sides=False):
     # Follow the sculpt around the temples and occiput. A varying boundary
     # avoids selecting whole polygons along the hairline.
     def scalp(a, t, lift):
@@ -84,14 +84,21 @@ def undercut(tree, palette, *, feather=False):
         a = i*math.tau/316
         start = random.uniform(-.013,.09)
         length = random.uniform(.16,.39)
+        # Leave space for the shaved roots above both ears. Preserve the
+        # hairline at the forehead and the length of the swept crown.
+        blend = smooth(.82,.19,math.cos(a)) if close_sides else 0.
+        start += .074*blend
+        length *= 1.-.26*blend
         path = [scalp(a+.38*math.sin(a)*t,start+t*length,.012+.023*t)
                 for t in np.linspace(0,1,9)]
-        tube("Lock",path,random.uniform(.003,.008),random.choice(palette[:2]),"Head",True)
+        tube("Lock",path,random.uniform(.003,.008)*(1.-.56*blend),random.choice(palette[:2]),"Head",True)
     if feather:
         rng = random.Random(603)
         for _ in range(236):
             a = rng.uniform(-.62,1.58)
             start = rng.uniform(-.031,.009)
+            if close_sides:
+                start += .085*smooth(.82,.19,math.cos(a))
             sweep = rng.uniform(.045,.19)*math.tanh(5*(a-.13))
             height = rng.uniform(.06,.19)
             path = [scalp(a+sweep*t, start+height*t, .006+.019*math.sin(math.pi*t))
