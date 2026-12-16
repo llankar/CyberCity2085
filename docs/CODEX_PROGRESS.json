@@ -507,7 +507,8 @@
         "v189. 3 passed, 303 deselected, 122 strip hashes. Native playback returned.",
         "v190. 4 GPU tests passed, 304 deselected. 122 gallery hashes checked.",
         "v191. 5 GPU tests passed, 305 deselected. 122 strip hashes verified.",
-        "v192. 5 GPU tests passed, 305 deselected. 122 strip hashes verified. Oracle 404 floor rays and board reveal."
+        "v192. 5 GPU tests passed, 305 deselected. 122 strip hashes verified. Oracle 404 floor rays and board reveal.",
+        "v193. 48 Oracle tests passed, 263 deselected. Colour and clay 168 frames each. Tactical 111 frames."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -579,7 +580,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle189.mp4, oracle189detail044.png, arrival-gpu-33/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook190.mp4, longshot190.mp4, arrival-gpu-34/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null191.mp4, safe191.mp4, null191detail010.png, safe191detail012.png, arrival-gpu-35/index.html",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/safe192c.mp4, safe192cchair.png, safe192bdetail012.png, oracle192coat.png, arrival-gpu-36/index.html"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/safe192c.mp4, safe192cchair.png, safe192bdetail012.png, oracle192coat.png, arrival-gpu-36/index.html",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle193hd-color.mp4, oracle193hd-clay.mp4, bare193.png, sides193.png, safe193.mp4, turn193.png"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -647,7 +649,8 @@
         "v189. Check west sill and outer drain edge.",
         "v190. Revisit highlights in Rook hair, review both shelter variants.",
         "v191. Review rug and frame contact in the Oracle refuge, further maps.",
-        "v192. Improve soft carpet and inspect Oracle neck shading behind jaw."
+        "v192. Improve soft carpet and inspect Oracle neck shading behind jaw.",
+        "v193. Attach the floating hoops to the lobes and soften stretched skin grain."
       ]
     },
     {
@@ -1217,7 +1220,8 @@
         "44 passed, 239 deselected for Oracle and Holo Square.",
         "6 passed, 278 deselected, including bilateral clavicle depth and 168 collar frames",
         "11 passed, 274 deselected. Jaw mask 168 frames at 960x540, rear flap 168 at 1080p.",
-        "56 passed, 231 deselected including hair binding, clavicle lighting and Holo Square."
+        "56 passed, 231 deselected including hair binding, clavicle lighting and Holo Square.",
+        "v193. 48 Oracle tests passed, 263 deselected. Colour and clay 168 frames each. Tactical 111 frames."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend",
@@ -1247,7 +1251,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v157-hd.mp4, armor157.png, walk157oracle.png, neck157.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v158-hd.mp4 and oracle-v158-hd-clay.mp4, neckline158.png, arcade158.png, Oracle.blend",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v159i-hd.mp4 and oracle-v159i-hd-clay.mp4, arcade159i.png, start159.png, Oracle.blend",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v160-hd.mp4 and oracle-v160-hd-clay.mp4, arcade160.png, compare160b.png, walk159oracle.png, Oracle.blend"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v160-hd.mp4 and oracle-v160-hd-clay.mp4, arcade160.png, compare160b.png, walk159oracle.png, Oracle.blend",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle193hd-color.mp4, oracle193hd-clay.mp4, bare193.png, sides193.png, safe193.mp4, turn193.png"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -1273,7 +1278,8 @@
         "Clavicles still flat under key. Check neckline in motion.",
         "Reduce collar opening, improve neck lighting and reduce forelock mass. Revalidate tactical cast.",
         "Check collar in tactical movement, reduce crest volume and revisit neck shadow.",
-        "Cool strands remain thick, lighting and shoulder garment need full tactical review."
+        "Cool strands remain thick, lighting and shoulder garment need full tactical review.",
+        "v193. Attach the floating hoops to the lobes and soften stretched skin grain."
       ]
     },
     {

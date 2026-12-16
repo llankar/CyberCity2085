@@ -297,6 +297,21 @@ if actor in ("Longshot", "Oracle"):
             chest *= smooth(1.315,1.335,h)
         vertex.co.y -= falloff*(bone*smooth(.005,.021,u) + sternum + chest)
 
+if actor == "Oracle":
+    # Carry the front tendon around the side towards the mastoid.
+    # Work in rest space after subdivision so the head turn and the
+    # clay pass share the same relief. Stop below the ear and jaw.
+    for vertex in body.data.vertices:
+        x, depth, h = vertex.co
+        if not (1.354 < h < 1.455 and abs(x) > .027):
+            continue
+        along = (h-1.354)/.101
+        offset = -depth-(.083-.062*along)
+        weight = smooth(.027,.047,abs(x))*smooth(.096,.071,abs(x))
+        weight *= smooth(0.,.29,along)*smooth(1.,.72,along)
+        ridge = .0037*bell(offset/.013)-.0018*bell((offset+.019)/.014)
+        vertex.co.x += math.copysign(1.,x)*weight*ridge
+
 # The shared base mesh leaves just under a millimetre between the
 # lips. Roll the lower margin up to meet the upper lip at rest. Keep
 # the original coordinates for the portrait and speech landmarks.

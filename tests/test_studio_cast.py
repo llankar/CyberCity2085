@@ -520,6 +520,25 @@ def test_oracle_shadow_preserves_light_on_the_clavicles():
     assert light(.04, 1.34) - light(0., 1.34) > .2
 
 
+def test_oracle_neck_relief_tracks_both_sides_of_the_turn():
+    from statistics import median
+
+    meshes, vectors = facial_meshes("oracle")
+    attrs = meshes["OracleBody"]["primitives"][0]["attributes"]
+    # Two sections below the jaw, perpendicular to the rising ridge.
+    points = [(x, y, z - (.083 - .062 * (y - 1.354) / .101))
+              for x, y, z in vectors(attrs["POSITION"], 3) if 1.398 < y < 1.427]
+    for sign in (-1, 1):
+        for height in (1.405, 1.420):
+            rear, crest, front = (
+                median(sign*x for x, y, offset in points if sign*x > .03
+                       and abs(y-height) < .006 and abs(offset-band) < .006)
+                for band in (-.019, 0., .019)
+            )
+            # The ridge stands proud of its flanks without a sharp spike.
+            assert .003 < crest - (rear + front) / 2 < .008
+
+
 def test_oracle_sweep_preserves_air_above_the_fade():
     meshes, vectors = facial_meshes("oracle")
 
