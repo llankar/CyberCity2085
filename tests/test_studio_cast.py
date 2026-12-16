@@ -830,6 +830,25 @@ def test_rook_sleeve_crowns_stay_under_the_padded_shoulders():
                 assert .012 < gap < .05, (suffix, height, depth, gap)
 
 
+def test_rook_topstitch_follows_both_leather_surfaces():
+    meshes, vectors = facial_meshes("rook")
+
+    def points(name):
+        primitive, = meshes[name]["primitives"]
+        return list(vectors(primitive["attributes"]["POSITION"], 3))
+
+    # Each ring of the 0.8 mm thread is centred at a vertex of the
+    # finished panel. Check both shoulders, including the grazing view.
+    for suffix in ("", ".001"):
+        panel = points("Jacket saddle" + suffix)
+        seam = points("Yoke topstitch" + suffix)
+        assert len(seam) >= 80*8
+        edge = [(x,y,z) for x,y,z in panel if abs(x) > .23]
+        for x, y, z in seam:
+            assert any(abs(px-x) < .0009 and abs(py-y) < .0009 and abs(pz-z) < .0009
+                       for px, py, pz in edge), (x,y,z)
+
+
 def test_rook_wraps_have_two_dimensional_uv_and_skinned_trim():
     raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics/rook_studio.glb").read_bytes()
     length = struct.unpack_from("<I", raw, 12)[0]

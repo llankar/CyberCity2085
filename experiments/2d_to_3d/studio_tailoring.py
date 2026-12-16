@@ -317,8 +317,20 @@ def jacket(side, green, lapel, ink, amber):
     apply(obj,"SOLIDIFY",thickness=.009,offset=0)
     reach_shape(obj,side,folds)
     # Bind the outer piping to the broad face, clear of the return.
-    for f, r, mat in [(.72,.035,ink),(.68,.009,thread),(.76,.009,thread),(.951,.031,lapel),(.926,.008,thread)]:
+    for f, r, mat in [(.72,.035,ink),(.68,.009,thread),(.76,.009,thread),(.951,.031,lapel)]:
         tube("Yoke piping",[saddle(f,t,.052) for t in np.linspace(.02,.995,64)],r,mat,shoulder)
+    # Run the thread directly through the outer layer of the solidified
+    # panel. Offsetting the pattern in X and Y left a loop in silhouette.
+    seam = []
+    width = len(cap[0])
+    column = round(.926*(width-1))
+    for row in range(2,len(cap)-1):
+        i = row*width+column
+        faces = [obj.data.vertices[j].co for j in (i,i+len(pattern))]
+        # The two mirrored panels have opposite winding.
+        x, z, y = max(faces,key=lambda p: side*p.x)
+        seam.append((x*10,y*10-8.1676,-z*10))
+    tube("Yoke topstitch",seam,.008,thread,shoulder)
     tube("Shoulder seam",[saddle(f,1,.053) for f in np.linspace(0,1,48)],.033,ink,shoulder)
     tube("Shoulder stitch",[saddle(f,.984,.058) for f in np.linspace(0,1,48)],.011,thread,shoulder)
     strap = [[saddle(f,t,.087) for f in np.linspace(.21,.83,26)] for t in np.linspace(.39,.63,14)]
