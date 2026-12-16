@@ -2,7 +2,7 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
-**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Trente-deux groupes publies et verifies jusqu'a ce51e83a4. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Trente-trois groupes publies et verifies jusqu'a f2ceccd0b. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
 - CINE-ROOK-STUDIO / CINE-MATERIALS IN_PROGRESS. v124. Cuir et double couture des manches de Rook en 3D, 42 tests passes. Comparaison des cinq agents aux portraits Arcade et aux volumes nus. 0/5 validations artistiques.
 
