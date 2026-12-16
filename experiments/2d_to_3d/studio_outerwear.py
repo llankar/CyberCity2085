@@ -273,7 +273,7 @@ def shoulder_tape(saddle, side):
         tube("Tape tack", [tape(u,v,.022) for u in np.linspace(.1,.9,21)],.009,thread,shoulder)
 
 
-def outfit(fabric, height, width, lining, *, quilted=False):
+def outfit(fabric, height, width, lining, *, quilted=False, signal_stripes=False):
     shell("Undersuit",lambda x,y,z: y<3.45 and abs(x)<1.86,cloth,.005)
     # Carry the oilskin underarm facing down into the sleeve. The outer
     # deltoid rolls beyond the short gusset during the backward stride.
@@ -625,6 +625,8 @@ def outfit(fabric, height, width, lining, *, quilted=False):
                 tube("Vent tack",[saddle(u,t,.119) for t,u in
                      zip(np.linspace(.138,.205,16),np.linspace(a,b,16))],.011,thread,shoulder)
             strip("Rain flap",.40,.95,.30,.97,.072,lining)
+            if signal_stripes:
+                strip("Signal stripe",.52,.59,.39,.91,.154,yellow,.004)
             strip("Patch",.48,.79,.64,.92,.123,yellow)
             for u in (.51,.76):
                 tube("Seam",[saddle(u,t,.159) for t in np.linspace(.66,.91,18)],.009,edge,shoulder)

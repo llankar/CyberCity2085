@@ -191,6 +191,7 @@ STUDIO_PORTRAITS = {
     "agent_male_16": ("oracle", "agent_psi"),
     # Keep distinct role sprites for recruits who share this face.
     "agent_female_08": ("female08", None),
+    "agent_male_25": ("male25", None),
     "agent_male_20": ("male20", None),
     "agent_male_07": ("male07", None),
     "agent_male_47": ("male47", None),

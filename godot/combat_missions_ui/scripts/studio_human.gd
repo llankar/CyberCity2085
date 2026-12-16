@@ -94,7 +94,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 		filename = "null_studio.glb"
 	var steel_blue := filename == "male07_studio.glb"
 	var rain := filename == "male20_studio.glb"
-	if slate or steel_blue or rain:
+	var signal_jacket := filename == "male25_studio.glb"
+	if slate or steel_blue or rain or signal_jacket:
 		filename = "oracle_studio.glb"
 	var portrait_mesh: MeshInstance3D
 	var insignia: ImageTexture
@@ -125,7 +126,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 			skin_material.set_shader_parameter("lid_center",lid_centers.get(filename,Vector3.ZERO))
 			if magenta:
 				skin_material.set_shader_parameter("lid_center",Vector3(.5,.383,.169))
-			if rain:
+			if rain or signal_jacket:
 				skin_material.set_shader_parameter("lid_center",Vector3(.5,.369,.165))
 			if steel_blue:
 				skin_material.set_shader_parameter("lid_center",Vector3(.5,.375,.164))
@@ -148,7 +149,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 			# Source strip along the jaw, short of the ears and implants.
 			var jaw_strips := {"longshot_studio.glb":Vector2(.175,.228),
 				"oracle_studio.glb":Vector2(.246,.318),"rook_studio.glb":Vector2(.192,.253)}
-			skin_material.set_shader_parameter("jaw_strip", Vector2.ZERO if steel_blue or rain else jaw_strips.get(filename,Vector2.ZERO))
+			skin_material.set_shader_parameter("jaw_strip", Vector2.ZERO if steel_blue or rain or signal_jacket else jaw_strips.get(filename,Vector2.ZERO))
 			model.material_override = skin_material
 		else:
 			var source := model.mesh.surface_get_material(0) as StandardMaterial3D
@@ -187,6 +188,13 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 						"oracle_studio.glb":Color("#bb9254"),"null_studio.glb":Color("#548498")}
 				knit.set_shader_parameter("trim",Color("#40879a") if slate else trim[filename])
 				model.material_override = knit
+			elif signal_jacket and model.name.begins_with("Signal stripe"):
+				var strip := StandardMaterial3D.new()
+				strip.albedo_color = Color("#d83829")
+				strip.emission_enabled = true
+				strip.emission = Color("#ff2211")
+				strip.emission_energy_multiplier = .9
+				model.material_override = strip
 			elif not (model.name.begins_with("Stud") or model.name.begins_with("Buckle")):
 				var fabric := ShaderMaterial.new()
 				fabric.shader = preload("res://shaders/studio_fabric.gdshader")
@@ -224,9 +232,9 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					var kind := Surfaces.garment(model.name, filename)
 					if filename == "oracle_studio.glb":
 						var cut := str(model.name).rstrip("0123456789._")
-						if (steel_blue or rain) and cut == "Patch":
-							fabric.set_shader_parameter("dye",Color("#34776e") if rain else Color("#327083"))
-						fabric.set_shader_parameter("rank_patch",cut == "Patch" and not (slate or steel_blue or rain))
+						if (steel_blue or rain or signal_jacket) and cut == "Patch":
+							fabric.set_shader_parameter("dye",Color("#a63b34") if signal_jacket else (Color("#34776e") if rain else Color("#327083")))
+						fabric.set_shader_parameter("rank_patch",cut == "Patch" and not (slate or steel_blue or rain or signal_jacket))
 						fabric.set_shader_parameter("storm_facing",cut == "Collar facing")
 						fabric.set_shader_parameter("quilt_lining",cut in ["Raised collar","Rain liner"])
 						fabric.set_shader_parameter("webbing",cut in ["Webbing","Harness tab","Harness sleeve"])

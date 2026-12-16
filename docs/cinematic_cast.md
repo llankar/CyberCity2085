@@ -2500,3 +2500,23 @@ and the male20 profile, with --clay for untextured evidence.
 Built-in ImageGen used the original Arcade art for male20_face.png.
 
 Create a square neutral frontal facial albedo of the exact adult fictional man in this Arcade game art. Face fills image, ears almost at edges, centers of dark brown eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve lean angular cheekbones, defined jaw, warm medium tan skin, subtly uneven dark stubble, straight dark brows and his distinctive narrow eyes. Pull his wet-looking black hair entirely away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light, gray background, no clothing.
+
+### v319 - Arcade agent_male_25
+
+Static, Morrow and Samurai-9 share the Arcade face, with their own
+equipment. Added red emissive strips on the jacket and a split fringe.
+The shoulders are more structured than the painted coat, and the fringe
+is still straighter. Artistic sign-off pending. Reviewed the GPU arrival
+for Static in Police Records, and both 168-frame 1080p takes at 24 fps.
+Final camera framing passes the closed-lip mask after a small pullback.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/male25_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Male25.blend reopened with 290 matching meshes, packed face and 17 bones.
+Run res://scenes/male25_studio.tscn or capture via tests/studio_takes.gd
+with the male25 profile, with --clay for untextured evidence.
+
+Built-in ImageGen used the original Arcade art for male25_face.png.
+
+Create a square neutral frontal facial albedo of this exact adult fictional man. Face fills image, ears almost at edges, centers of dark brown eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve wide pronounced jaw, strong broad nose, medium warm brown skin, full lips, slight chin crease, sparse short dark stubble, dark strong brows. Pull hair away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light, gray background, no clothing.
