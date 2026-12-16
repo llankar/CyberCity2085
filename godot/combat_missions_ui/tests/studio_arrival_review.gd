@@ -36,6 +36,21 @@ func run() -> void:
 	var cards: Array = intro.planting.cards.duplicate()
 	var surfaces := {}
 	var foundations: Array = intro.foundations.duplicate()
+	if "--check-islands" in args:
+		for part: MeshInstance3D in intro.dressed_surfaces:
+			if not part.name.ends_with("_ramp_island"):
+				continue
+			var top := part.get_surface_override_material(0) as ShaderMaterial
+			if not top or top.shader != preload("res://shaders/studio_ramp.gdshader") or (
+					top.get_shader_parameter("edges").size() != 7 or not top.get_shader_parameter("grain")):
+				push_error("Missing island edge or surface detail")
+				quit(1)
+				return
+			surfaces[part] = [0]
+		if surfaces.size() != 4 or foundations.size() != 4:
+			push_error("Incomplete freeway ramp contacts")
+			quit(1)
+			return
 	var contacts: Array = intro.industrial.shadows.duplicate()
 	if "--check-switchgear" in args:
 		if intro.industrial.slots.size() != 2:

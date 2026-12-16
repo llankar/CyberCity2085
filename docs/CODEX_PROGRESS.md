@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Quarante-huit groupes publies et verifies jusqu'a 4ab74e3ae. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v188. Null sur autoroute, quatre ilots et mains dans le cadre. 7 tests passes.
+
 - CINE-MATERIALS / CINE-NULL-STUDIO IN_PROGRESS. v187. Null, cuir graine et sangles tissees. 10 tests passes.
 
 - CINE-MATERIALS / CINE-NULL-STUDIO IN_PROGRESS. v186. Null, implantation oblique et raie couverte. 45 tests passes.

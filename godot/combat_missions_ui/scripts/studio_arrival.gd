@@ -40,6 +40,7 @@ var guest_prop: Node3D
 var previous_clip: StringName
 var previous_time := 0.0
 var opening_scale := 1.
+var freeway := false
 
 func begin(scene: Node) -> bool:
 	mission = scene
@@ -170,6 +171,7 @@ func begin(scene: Node) -> bool:
 		if not entry.group.visible:
 			tactical_cutaways.append(entry.group)
 			entry.group.show()
+	freeway = scene.handoff.get("map",{}).get("key","") == "city-exterior-city-exterior-elevated-freeway"
 	fit_opening()
 	var holo_square: bool = scene.handoff.get("map",{}).get("key","") == "city-district-city-district-holo-square"
 	var deck: bool = scene.handoff.get("map",{}).get("key","") == "city-interior-city-interior-command-deck"
@@ -292,6 +294,17 @@ func dress_scenery(stage: SubViewport) -> void:
 		if part.mesh.get_surface_count() != 1 or part.get_surface_override_material(0):
 			continue
 		var source := part.get_active_material(0) as BaseMaterial3D
+		if freeway and part.name.ends_with("_ramp_island") and source and source.resource_name == "Original avenue pavement":
+			var outline := foundation_edges(part,0,0.)
+			if outline.size() == 7:
+				var island := ShaderMaterial.new()
+				island.shader = preload("res://shaders/studio_ramp.gdshader")
+				island.set_shader_parameter("edges",outline)
+				island.set_shader_parameter("grain",preload("res://scripts/studio_materials.gd").texture_for("alloy"))
+				part.set_surface_override_material(0,island)
+				dressed_surfaces[part] = 0
+				shade_foundation(part,0,-.025)
+			continue
 		if (map_key == "city-district-city-district-apartment-block" and not street
 				and part.name == "OriginalResidentialStreets" and source and source.albedo_texture
 				and source.resource_name == "Residential original street floor"):
@@ -386,7 +399,7 @@ func borrow_prop() -> Node3D:
 		return null
 	return mount
 
-func shade_foundation(part: MeshInstance3D, surface: int, floor_y: float, base_y := 0.) -> void:
+func foundation_edges(part: MeshInstance3D, surface: int, base_y: float) -> PackedVector4Array:
 	# Only vertical triangles contribute. Floor diagonals would draw
 	# shadows through open corners and the apartment alley.
 	var arrays := part.mesh.surface_get_arrays(surface)
@@ -401,6 +414,10 @@ func shade_foundation(part: MeshInstance3D, surface: int, floor_y: float, base_y
 				bottom.append(Vector2(p.x,p.z))
 		if bottom.size() == 2:
 			edges.append(Vector4(bottom[0].x,bottom[0].y,bottom[1].x,bottom[1].y))
+	return edges
+
+func shade_foundation(part: MeshInstance3D, surface: int, floor_y: float, base_y := 0.) -> void:
+	var edges := foundation_edges(part,surface,base_y)
 	if edges.is_empty() or edges.size() > 12:
 		return
 	var mat := ShaderMaterial.new()
@@ -497,6 +514,9 @@ func frame_shot(time: float) -> void:
 		var portrait := smoothstep(1.35,3.8,time)
 		focus.y += .12*portrait
 		camera.fov = lerpf(camera.fov,26.0,portrait)
+		if freeway and actor.get_meta("studio_identity") == "null":
+			focus.y -= .18*portrait
+			camera.fov += 10.*portrait
 	# Allow an extra row for the wider chassis. Point the bottom ray just inside
 	# the floor, then ease back into the three-quarter portrait.
 	if profile:

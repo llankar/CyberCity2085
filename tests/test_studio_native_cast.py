@@ -604,9 +604,13 @@ def test_hairline_gradient(tmp_path, agent, columns, start, end, contrast, step)
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_freeway_silver_hair_exposure(tmp_path):
-    from PIL import ImageStat
+    from PIL import Image, ImageStat
 
-    frame = closing_frame(tmp_path, "city_exterior_elevated_freeway.png", "null")
+    frame = closing_frame(tmp_path, "city_exterior_elevated_freeway.png", "null",
+                          "--check-islands", "--return-frame")
+    with Image.open(tmp_path / "shot-0.54.png") as opening:
+        curb = opening.crop((1230, 0, 1920, 360)).convert("RGB")
+        assert sum(r > 95 and r > 1.8*g and g > 1.5*b for r, g, b in curb.getdata()) > 18000
     crown = frame.crop((821, 233, 921, 293))
     red, green, blue = ImageStat.Stat(crown).mean
     assert 95 < green < 175 and blue > red

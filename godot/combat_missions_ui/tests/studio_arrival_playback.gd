@@ -126,6 +126,17 @@ func run() -> void:
 	var skip_frame := 72 if "--skip-glance" in args else 10
 	var skip := "--skip" in args or "--skip-glance" in args
 	while is_instance_valid(intro) and not intro.finished:
+		if "--check-divider" in args and intro.freeway and name_tag == "null":
+			var skeleton: Skeleton3D = intro.driver.target
+			var bone := skeleton.find_bone("ForearmL")
+			var skin := skeleton.get_bone_global_pose(bone)*skeleton.get_bone_global_rest(bone).affine_inverse()
+			var palm := skeleton.to_global(skin*Vector3(.434,1.052,.204))
+			var frame_area := Rect2(24,24,1872,1032)
+			for point in [palm,prop.global_position]:
+				if not frame_area.has_point(intro.camera.unproject_position(point)):
+					push_error("Freeway hand outside shot at "+str(frame))
+					quit(1)
+					return
 		if "--check-footfall" in args and intro.elapsed >= .4 and intro.elapsed <= .8:
 			var safe := Rect2(24,24,1872,1032)
 			if name_tag != "wraith-7" and not human_framed(intro,safe):
