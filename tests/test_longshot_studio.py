@@ -39,7 +39,7 @@ def test_studio_body_has_blended_neck_and_facial_controls(studio_document):
         assert nodes[part]["skin"] == body["skin"]
     mesh = doc["meshes"][body["mesh"]]
     controls = {"Blink", "Concern", "Speak", "Round", "Curl", "RelaxL", "RelaxR"}
-    controls.update(("Question", "Focus", "Spread", "Press"))
+    controls.update(("Question", "Focus", "Spread", "Press", "Labial"))
     assert set(mesh["extras"]["targetNames"]) == controls
     prim, = mesh["primitives"]
     assert len(prim["targets"]) == len(controls)

@@ -737,6 +737,14 @@ def test_longshot_side_stitches_follow_both_vest_panels():
         return list(vectors(attrs["POSITION"], 3))
 
     panels = [surface(name) for name in meshes if name.split(".")[0] == "Jacket"]
+    # Both rows below both buckles share one skinned draw surface.
+    assert [name for name in meshes if name.startswith("Slider stitch")] == ["Slider stitch"]
+    stitches = surface("Slider stitch")
+    for sign in (-1, 1):
+        for height in (1.28456, 1.28926):
+            row = [sign*x for x, y, z in stitches if sign*x > 0 and abs(y-height) < .001]
+            assert .035 < max(row)-min(row) < .041
+            assert all(.08 < x < .124 for x in row)
     threads = [surface(name) for name in meshes if name.startswith("Dart stitch")]
     assert len(panels) == 2 and len(threads) == 4
     for panel in panels:
@@ -798,6 +806,32 @@ def test_clavicles_rise_from_the_sternum(agent, outer_height):
             crest = depth(lateral, height)
             assert .099 < crest < .108
             assert .005 < crest-depth(lateral, 1.36) < .024
+
+
+def test_longshot_speech_rolls_lower_lip_and_preserves_centre_width():
+    meshes, vectors = facial_meshes("longshot")
+    face = meshes["LongshotBody"]
+    surface, = face["primitives"]
+    rest = vectors(surface["attributes"]["POSITION"], 3)
+
+    def movement(name):
+        i = face["extras"]["targetNames"].index(name)
+        return vectors(surface["targets"][i]["POSITION"], 3)
+
+    lower = []
+    gathered = []
+    for (x, y, z), (dx, dy, dz), (pull, _, _) in zip(
+            rest, movement("Labial"), movement("Round"), strict=True):
+        if dy > .00001:
+            assert 1.43 < y < 1.45 and z > .128
+            assert dx == 0 and dz < 0
+            lower.append((dy, dz))
+        if .003 < abs(x) < .016 and 1.445 < y < 1.451 and z > .15:
+            gathered.append((x + pull) / x)
+    assert len(lower) > 100 and max(lower)[0] > .0014
+    assert min(dz for _, dz in lower) < -.0025
+    # No pinched vertical seam through the lower lip on "son" and "ou".
+    assert len(gathered) > 20 and .62 < min(gathered) <= max(gathered) < .69
 
 
 def test_longshot_deltoid_tapers_into_the_upper_arm():

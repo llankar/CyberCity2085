@@ -239,3 +239,27 @@ et `longshot207hd-clay.mp4`. Les 840 images du dialogue correspondent
 aux cinq prises couleur. Voir `dialogue207-frames.csv` et les réserves
 de la [revue 205](reports/cinematic_cast_205.md) pour les autres agents.
 Le hall a été rejoué avec le nouveau corps dans `../arrival-shoulder-207`.
+
+## Dialogue et sangles, version 208
+
+La réplique muette « J’ai encore son canal ouvert » suit une courbe
+continue d'ouverture et d'arrondi. La forme Blender `Labial` fait
+remonter et reculer la lèvre inférieure pendant le « v ». Le maximum
+est à l'image 105 sur 168. Les six incisives reçoivent une ombre
+graduelle qui dépend de l'ouverture. Une première déformation trop
+localisée pinçait la lèvre sur « son ». La compression est désormais
+répartie sur toute sa largeur. Le geste reste à comparer à une voix
+enregistrée et l'arrondi du « ou » paraît encore discret.
+
+Les quatre rangées de surpiqûres sous les boucles du harnais forment
+un seul maillage de 1 440 sommets dans `Longshot.blend`. La forme
+`Labial` et le portrait intégré sont présents à la réouverture.
+L'empreinte SHA-256 du GLB de travail et de sa copie de rendu est
+`2c0b12a14fe1b8abe95925f8302f474002967da4fc88eb3b46fe4c5aa06b589e`.
+
+Dans le dossier des prises, `longshot208chd-color.mp4` et
+`longshot208chd-clay.mp4` sont les versions retenues en 1080p.
+`longshot208-compare.mp4` juxtapose la version 207 à gauche et la
+nouvelle prise à droite. Les planches `mouth208c.png` et `detail208c.png`
+montrent l'articulation, dont les images 81, 82, 100, 101, 104 et 105.
+Le retour tactique est consigné dans `../arrival-voice-208/results.csv`.

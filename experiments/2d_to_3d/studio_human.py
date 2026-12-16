@@ -343,6 +343,7 @@ focus = body.shape_key_add(name="Focus")
 spread = body.shape_key_add(name="Spread")
 if actor == "Longshot":
     press = body.shape_key_add(name="Press")
+    labial = body.shape_key_add(name="Labial")
 coords = []
 for i, v in enumerate(body.data.vertices):
     x, z, y = v.co * 10
@@ -409,6 +410,17 @@ for i, v in enumerate(body.data.vertices):
     round_lips.data[i].co.x -= math.copysign(.0032*corner,x)
     round_lips.data[i].co.y -= .0021*corner
     if actor == "Longshot":
+        # Roll the lower lip in against the upper teeth for the V in
+        # "ouvert". The jaw and upper lip stay independently animated.
+        lower = (front*bell(x/.176)*bell((y-6.57)/.066)
+                 *smooth(6.615,6.604,y))
+        labial.data[i].co.y += .0028*lower
+        labial.data[i].co.z += .00155*lower
+        # Compress the entire vermilion evenly. A second pull just on
+        # the corners folds the inner edge back across itself.
+        gather = front*bell((y-6.60)/.19)*smooth(.43,.19,abs(x))
+        round_lips.data[i].co.x = v.co.x*(1-.36*gather)
+        round_lips.data[i].co.y = v.co.y-.0046*gather
         # Tighten one corner after the last word. Leave the lip seam
         # intact while drawing the lower cheek back against the jaw.
         side = smooth(-.06,.16,x)
@@ -549,7 +561,7 @@ for i, x in enumerate((.036,-.036,.102,-.102,.157,-.157)):
     tooth = grid("Incisors", [[(x+width*u,6.293+.046*t+.005*u**4+.24*x*x,
                       1.502-(1.85 if actor=="Null" else 1.26)*(x+width*u)**2-.006*u**4-.007*(1-t)**3)
                       for u in np.linspace(-1,1,11)] for t in np.linspace(0,1,6)],ivory,"Head")
-    if actor in ("Rook", "Oracle"):
+    if actor in ("Rook", "Oracle", "Longshot"):
         # Side light cannot reach the back of the dental arch. Bake
         # indirect light along the crown, with a warmer gum shadow.
         enamel = tooth.data.color_attributes.new(name="Depth",type="FLOAT_COLOR",domain="POINT")
@@ -822,7 +834,7 @@ def export_actor(locks):
         bpy.ops.object.select_all(action="DESELECT")
     # Repeated fasteners use a single skinned draw surface per material.
     for prefix in ("Chain link", "Stud necklace link", "Zip tooth", "Stud", "Rank", "Shoulder stitch",
-                   "Collar stitch", "Ribbing stitch", "Jacket quilting", "Welt", "Plate mount"):
+                   "Collar stitch", "Ribbing stitch", "Slider stitch", "Jacket quilting", "Welt", "Plate mount"):
         # Pocket snaps need their own CoverFold keys, unlike rigid hardware.
         parts = [o for o in bpy.context.scene.objects if o.name.startswith(prefix)
                  and not o.name.startswith("Stud rain pocket")]

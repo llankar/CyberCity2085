@@ -365,6 +365,12 @@ for side in [-1,1]:
     for f in (.23,.77):
         tube("Stitch",[strap(t,f,.132) for t in np.linspace(-.61,4.41,80)],.008,edge)
     harness_slider(side,strap)
+    # Two short rows of contrasting lockstitch below each front slider.
+    # Sink the thread at the needle holes and lift it over the woven tape.
+    for t in (-.312, -.265):
+        for i in range(9):
+            tube("Slider stitch", [strap(t,.253+.055*(i+f),.119+.017*math.sin(math.pi*f))
+                                   for f in (.04,.28,.5,.72,.96)],.006,lapel_thread,torso)
     # Reinforce the return of the webbing on the back of each shoulder.
     for a,b in [(.24,.76),(.76,.24)]:
         tube("Harness bartack",[strap(t,f,.134) for t,f in

@@ -243,6 +243,9 @@ func articulate(t: float, beats: Array[Vector3]) -> void:
 		var strength := 1.0 - smoothstep(.025, .21, absf(t-beat.x))
 		speech = maxf(speech, beat.y * strength)
 		rounded = maxf(rounded, beat.z * strength)
+	apply_speech(speech,rounded)
+
+func apply_speech(speech: float, rounded: float) -> void:
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Round"), rounded)
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Speak"), speech)
 	skin.set_shader_parameter("opening", speech)

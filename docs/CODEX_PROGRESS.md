@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Cinquante-trois groupes publies et verifies jusqu'a cba4cc9e8. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-LONGSHOT-STUDIO / CINE-MATERIALS IN_PROGRESS. v208. Articulation continue, forme Labial, surpiqures des sangles. 55 tests passes et retour au combat dans le hall.
+
 - CINE-LONGSHOT-STUDIO / CINE-MATERIALS IN_PROGRESS. v207. Deltoides corriges, 3.794 mm sur chaque bras. 50 tests passes. Nouveau montage de 840 images.
 
 - CINE-LONGSHOT-STUDIO / CINE-MATERIALS IN_PROGRESS. v206. Maille du debardeur et bordure distinctes. 52 tests passes. Deux echecs anatomiques sur neuf controles dedies.

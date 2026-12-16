@@ -1237,3 +1237,7 @@ Compared opening pose and six paired colour and clay frames, main 840-frame edit
 ### Longshot shoulder profile v207
 
 See docs/longshot_closeup.md for the two exports and seven measured sections. Final GPU-enabled selection covers the Longshot suite, studio cast Longshot and deltoid cases, native lobby arm and portrait light. 50 passed, 0 failed or skipped, 280 deselected. Inspected six colour and clay samples and opening shoulder comparison. Native hall replay passed. Earlier 122/122 native matrix predates this body. 0/9 tasks, 0/5 characters and 0/122 intros approved. Full animation count unknown. SDL controller and packaged campaign not verified.
+
+### Longshot lip roll and harness v208
+
+See docs/longshot_closeup.md. Fixed a visible lower lip pinch and discontinuity at frame 104. Targeted tests on studio cast, Longshot and native cast with GPU enabled gave 55 passes, 0 failed or skipped, 276 deselected. Lobby recheck passed. Timed silent line only. 0/9 tasks, 0/5 characters and 0/122 intros approved. Previous matrix predates this model. Full animation count unknown. SDL controller and packaged campaign not verified.

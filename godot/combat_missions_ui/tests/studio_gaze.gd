@@ -15,9 +15,13 @@ func run() -> void:
 	var closed := 0
 	var last := {}
 	var peaks := {}
+	if shot.enamel.size() != 6:
+		push_error("Missing shaded upper teeth")
+		quit(1)
+		return
 	for frame in 168:
 		shot.pose(frame/24.0)
-		for label in ["Question","Focus","Press","Spread","Round","Speak"]:
+		for label in ["Question","Focus","Press","Spread","Round","Speak","Labial"]:
 			var value: float = shot.face.get_blend_shape_value(shot.face.find_blend_shape_by_name(label))
 			if value < 0. or value > 1. or absf(value-last.get(label,value)) > .38:
 				push_error("Discontinuous %s at frame %d" % [label,frame])
@@ -27,6 +31,14 @@ func run() -> void:
 			if value > peaks.get(label,-1.):
 				peaks[label] = value
 				peaks[label+"Frame"] = frame
+		if frame == 105 and (last.Labial < .9 or last.Speak > .27 or last.Round > .1):
+			push_error("Lower lip missed V in ouvert")
+			quit(1)
+			return
+		if frame >= 58 and frame <= 109 and last.Speak < .14:
+			push_error("Jaw snapped shut between vowels")
+			quit(1)
+			return
 		if last.Press*last.Speak > .01 or last.Spread*last.Round > .08:
 			push_error("Conflicting lip shapes at frame %d" % frame)
 			quit(1)

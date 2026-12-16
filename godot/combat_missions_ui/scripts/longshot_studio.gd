@@ -1,5 +1,27 @@
 ﻿extends "res://scripts/studio_human.gd"
 
+# Time, jaw opening and lip rounding. Connected vowels share a continuous
+# transition so the jaw does not snap back to rest between syllables.
+const LINE := [
+	Vector3(2.22,0,0), Vector3(2.42,.51,0), Vector3(2.59,.32,.06),
+	Vector3(2.76,.78,.14), Vector3(2.93,.26,.35), Vector3(3.10,.66,.67),
+	Vector3(3.26,.17,.35), Vector3(3.43,.41,.92), Vector3(3.59,.19,.26),
+	Vector3(3.76,.88,.05), Vector3(3.96,.68,.12), Vector3(4.10,.33,.52),
+	Vector3(4.23,.29,.99), Vector3(4.385,.23,.04), Vector3(4.56,.74,.02),
+	Vector3(4.78,0,0)
+]
+
+func speak_line(t: float) -> void:
+	var lips := Vector3.ZERO
+	for i in range(1,LINE.size()):
+		var a: Vector3 = LINE[i-1]
+		var b: Vector3 = LINE[i]
+		if t >= a.x and t <= b.x:
+			lips = a.lerp(b, smoothstep(a.x,b.x,t))
+			break
+	apply_speech(lips.y,lips.z)
+	face.set_blend_shape_value(face.find_blend_shape_by_name("Labial"),accent(t,4.22,4.385,4.55))
+
 func _ready() -> void:
 	# Graze the crest from above and let the pink city lights spill
 	# across the shoulder without washing out the middle of the face.
@@ -52,15 +74,7 @@ func pose(t: float) -> void:
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Focus"),focus)
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Press"),.51*(1.-smoothstep(.72,2.18,t))+.83*accent(t,4.78,5.45,6.94))
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Spread"),.72*accent(t,2.26,2.43,2.68)+.66*accent(t,4.36,4.56,4.82))
-	# Keep the jaw moving through connected vowels. Narrow for "son" and
-	# "ou", close briefly for the V before releasing the final syllable.
-	articulate(t, [
-		Vector3(2.42,.51,0), Vector3(2.6,.31,.06), Vector3(2.76,.83,.14),
-		Vector3(2.96,.21,.35), Vector3(3.08,.67,.67), Vector3(3.26,.16,.29),
-		Vector3(3.43,.41,.92), Vector3(3.6,.23,.26), Vector3(3.74,.94,.05),
-		Vector3(3.96,.72,.12), Vector3(4.12,.31,.48), Vector3(4.23,.29,.99),
-		Vector3(4.56,.81,.02)
-	])
+	speak_line(t)
 	caption.text = "Longshot  ·  J’ai encore son canal ouvert." if t > 2.2 and t < 4.9 else ""
 	# Establish the clasp and jersey before tightening on the reply.
 	camera.position = Vector3(-0.115,1.515,1.49).lerp(Vector3(0.165,1.51,1.07),push)
