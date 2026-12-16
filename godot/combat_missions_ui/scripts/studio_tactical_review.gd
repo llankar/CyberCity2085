@@ -130,6 +130,12 @@ func review() -> void:
 		camera.fov = 14
 	if "--quarter" in OS.get_cmdline_user_args():
 		robot.rotation.y = .93
+	if "--rear" in OS.get_cmdline_user_args():
+		robot.rotation.y += PI
+		if tailor == "wraith-7":
+			camera.position = Vector3(robot.position.x,1.66,3.8)
+			camera.look_at(Vector3(robot.position.x,1.50,0))
+			camera.fov = 23
 	var motion: AnimationPlayer = robot.get_meta("animation_player")
 	if reel:
 		cast.append(robot_driver)
@@ -306,6 +312,14 @@ func floor_sheet(stage: SubViewport, camera: Camera3D, cast: Array[Node], path: 
 		var frame := stage.get_texture().get_image()
 		if not frame or frame.is_empty():
 			return 1
+		if driver is Robot and player.assigned_animation == "Death" and is_equal_approx(time,player.current_animation_length):
+			# Check both ends independently. The rear plates alone can
+			# touch the ground while the heels visibly float above it.
+			for region in [Rect2i(190,0,180,400),Rect2i(820,0,125,400)]:
+				var depth := frame.get_region(region).get_used_rect().end.y-300
+				print("ROBOT_CONTACT ",region.position.x," ",depth)
+				if absi(depth)>4:
+					return 1
 		frame.convert(Image.FORMAT_RGB8)
 		sheet.blit_rect(frame,Rect2i(0,0,1280,400),Vector2i(0,400*i))
 		actor.hide()

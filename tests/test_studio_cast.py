@@ -61,6 +61,7 @@ def test_studio_fall_contacts(tmp_path):
     assert result.returncode == 0 and "SCRIPT ERROR" not in log and "SHADER ERROR" not in log, log
     rows = [line.split(" ", 2) for line in log.splitlines() if line.startswith("GROUND ")]
     assert [row[1] for row in rows] == list("01234"), log
+    assert log.count("ROBOT_CONTACT ") == 2, log
     for _, actor, samples in rows:
         depths = json.loads(samples)
         # 400 pixels per metre. Allow 2 cm in motion and 1 cm once settled.
@@ -923,6 +924,32 @@ def test_wraith_shoulder_guards_move_with_their_own_arm():
             assert len(attached(pivot, shell)) == 1
             assert len(attached(pivot, "Sleeve vent")) == 3
             assert len(attached(pivot, "Joint hub")) == 3
+
+
+def test_wraith_back_plates_follow_their_rigid_segments():
+    doc, vectors = studio_geometry("wraith")
+    nodes = doc["nodes"]
+    groups = {
+        "Chassis": {"Dorsal keel": 1, "Keel scale": 4, "Scapula shell": 2,
+                    "Dorsal louvre": 10, "Scapula rim": 2},
+        "Helmet": {"Occipital panel": 2, "Occipital stripe": 2, "Nape slot": 6},
+        "Pelvis": {"Lumbar lamella": 8, "Lumbar edge": 8, "Sacral plate": 2},
+    }
+    for side in "LR":
+        groups["Arm"+side] = {"Rear shoulder plate": 1, "Rear shoulder rib": 3,
+                              "Rear sleeve": 1, "Rear tendon": 1}
+        groups["Forearm"+side] = {"Rear sleeve": 1, "Rear tendon": 1}
+    for pivot, panels in groups.items():
+        parent = next(n for n in nodes if n["name"] == pivot)
+        for label, count in panels.items():
+            parts = [nodes[i] for i in parent["children"] if nodes[i]["name"].split(".")[0] == label]
+            assert len(parts) == count, (pivot, label)
+            for part in parts:
+                surface, = doc["meshes"][part["mesh"]]["primitives"]
+                attrs = surface["attributes"]
+                depth = [z for x, y, z in vectors(attrs["POSITION"], 3)]
+                assert min(depth) < -.05 and max(depth) <= .006
+                assert "COLOR_0" in attrs
 
 
 def test_wraith_contact_and_bevel_channels():

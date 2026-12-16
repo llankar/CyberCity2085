@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Vingt groupes publies et verifies jusqu'a 6c9416a9b. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-WRAITH-7-STUDIO IN_PROGRESS. Wraith-7 v17. Plaques dorsales articulees, nuque et bras. Appuis corriges apres echec de chute. Ecart maximum de 2 pixels sur 41 positions, dos et talons a zero en fin de chute. 12 tests cibles passes. Montage v57.
+
 - CINE-TACTICAL IN_PROGRESS. Depart de marche v62. Les cinq agents quittent leur pose avec un premier appui fixe. Derive sous 0,02 mm sur Police Records et Ruined Downtown. Vues de dos et trois quarts. 136 tests passes, 16 hors selection.
 
 - CINE-TACTICAL IN_PROGRESS. Postures tactiques v61. Appuis et respiration des quatre humains. 33 positions par agent, derive de cheville sous 1 mm et aucun saut du bassin en entree de flexion. 133 tests et 3 retours en mission passes.

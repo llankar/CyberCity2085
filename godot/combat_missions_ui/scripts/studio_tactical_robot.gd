@@ -15,6 +15,22 @@ var stance := Legs.new()
 var rest_phase := 0.
 var upright := {}
 var departure_pose := {}
+var back_support := {}
+
+func floor_lift(pivot: Node3D) -> float:
+	# Only rigid, rear-facing plates can touch the ground in this clip.
+	# Cache their vertices on first use and project onto local vertical.
+	if not back_support.has(pivot):
+		var points := PackedVector3Array()
+		for panel: MeshInstance3D in pivot.find_children("*","MeshInstance3D",false,false):
+			if panel.name.begins_with("Lumbar") or panel.name.begins_with("Sacral") or panel.name.begins_with("Dorsal") or panel.name.begins_with("Scapula"):
+				points.append_array(panel.transform * panel.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX])
+		back_support[pivot] = points
+	var vertical := pivot.transform.basis.transposed()*Vector3.UP
+	var bottom := 0.
+	for p: Vector3 in back_support[pivot]:
+		bottom = minf(bottom,vertical.dot(p))
+	return -bottom-pivot.position.y
 
 func start_walk() -> void:
 	stance.departure = 0.
@@ -124,17 +140,16 @@ func sync_pose(delta := 0.) -> void:
 		var pitch := clampf(-motion("Pelvis").basis.y.z,0.,1.)
 		# Heel, rear chassis and tread bear the weight in turn.
 		var settle := smoothstep(.91,1.,pitch)
-		parts.Chassis.position.y -= .025*settle
 		for side in ["L","R"]:
 			var shin: Node3D = parts["Shin"+side]
 			var foot: Node3D = parts["Foot"+side]
 			var flat := foot.global_basis
-			shin.rotate_object_local(Vector3.RIGHT,.12*settle)
+			shin.rotate_object_local(Vector3.RIGHT,.193*settle)
 			foot.global_basis = flat
 		var heel: Vector3 = studio_model.to_local(parts.FootL.to_global(Vector3(0,-.064,-.09)))
-		var lift := maxf(-heel.y,.14-parts.Pelvis.position.y)
+		var lift := maxf(-heel.y,floor_lift(parts.Pelvis))
 		parts.Pelvis.position.y += lift
-		parts.Chassis.position.y += lift
+		parts.Chassis.position.y += maxf(lift,floor_lift(parts.Chassis))
 
 	if arrival:
 		var frame := source.global_basis * SCALE

@@ -329,7 +329,8 @@
         "9 passed, 82 deselected with CYBERCITY_TEST_STUDIO_GPU=1 and pytest tests/test_studio_cast.py -k 'wraith or tactical_studio_rigs or studio_fall_contacts'. Apartment Block return verified.",
         "120 passed, 19 deselected with CYBERCITY_TEST_STUDIO_GPU=1 on studio_cast, longshot_studio and studio_native_cast excluding arrival_returns_to_same_mission. 168 collar and backdrop checks. Three Apartment Block shots and return.",
         "GPU studio_cast, longshot_studio, studio_native_cast excluding test_arrival_returns_to_same_mission: 121 passed, 19 deselected. Final speed guard rerun 3 passed, 90 deselected. Godot studio_collar and studio_listen passed.",
-        "Wraith selection 8 passed, 1 GPU skipped, 96 deselected. GPU enabled rerun 9 passed, 96 deselected. All 168 cue states checked."
+        "Wraith selection 8 passed, 1 GPU skipped, 96 deselected. GPU enabled rerun 9 passed, 96 deselected. All 168 cue states checked.",
+        "GPU studio suites with selected mission returns: initial 136 passed, 1 failed, 16 deselected. After correcting the fall and adding separate heel and back checks: 12 passed, 94 deselected (test_studio_cast -k 'wraith or fall_contacts or tactical_studio_rigs'). No full rerun. Ground sweep max 2 px of 41 frames and two final contacts at 0 px."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend",
@@ -350,7 +351,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-cap-pair.png, prop-wraith-flank3-strip.png, wraith-flank2.png (intermediate clay), weave-wraith-shell.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-dialogue-v14.mp4, wraith-dialogue-v14-clay.mp4, wraith-v14-arcade.png, wraith-finish14-pair.png, cast-five-v54.mp4 and cast-five-v54-cuts.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ wraith-dialogue-v15.mp4 and -clay.mp4 (168 frames each), wraith-v15-arcade.png, listen-final15.png, listen-v15-edges.png, prop-wraith-listen15-strip.png and cast-five-v55.mp4 (840 frames), cast-five-v55-cuts.png.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ wraith-caption-review.png, wraith-dialogue-v16.mp4 and -clay.mp4 (1920x1080, 168 frames each), cast-five-v56.mp4 (840 frames), cast-five-v56-cuts.png."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ wraith-caption-review.png, wraith-dialogue-v16.mp4 and -clay.mp4 (1920x1080, 168 frames each), cast-five-v56.mp4 (840 frames), cast-five-v56-cuts.png.",
+        "E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend and previews/longshot-closeup/ dorsal-comparison63.png, departure-dorsal63.mp4, dorsal-walk63-crop.png, dorsal-flex63-crop.png, contact-comparison63.png, ground63.txt, wraith-dialogue-v17.mp4, wraith-dialogue-v17-clay.mp4, wraith-v17-arcade.png, cast-five-v57.mp4 and cast-five-v57-cuts.png."
       ],
       "remaining": [
         "Refine reactor and optics glow, armour details and review silhouette.",
@@ -367,7 +369,8 @@
         "Improve light response and weathering of Wraith plating. Check moving closeup and clay after the cap change.",
         "Review expression and motion beyond helmet swivel, remaining silhouette differences, human tailoring, packaged and campaign playback. No final artistic approvals.",
         "Review subtitle contrast against core, human anatomy, fabric, animation, full campaign and packaged build. Artistic acceptance pending.",
-        "Review mechanical speech timing, expression and consistency of all five dialogue shots. Silent studies, no final artistic signoff."
+        "Review mechanical speech timing, expression and consistency of all five dialogue shots. Silent studies, no final artistic signoff.",
+        "Review stopping and turning, lower body details on Wraith, packaged mission lighting and performance. Artistic acceptance remains open."
       ]
     },
     {

@@ -569,6 +569,87 @@ for s, side in [(-1,"R"),(1,"L")]:
     disc("Wrist",(0,-32,0),5,7,"Carbon",forearm,"up",.62)
     gauntlet(forearm,s)
 
+def dorsal_armour():
+    # Reverse the extrusion so the exposed face is on the back of the
+    # local chassis. All dimensions below are in centimetres.
+    def back(label, shape, z, depth, mat, parent, side=1, bevel=.16, slope=0):
+        plate(label,shape,lambda x,y:-z+slope*x+depth,depth,mat,parent,bevel,side)
+
+    back("Dorsal keel",[(-5,-17),(5,-17),(7,-23),(4,-33),(0,-35),(-4,-33),(-7,-23)],
+         13.9,14.4,"Carbon",body,bevel=.58)
+    for i in range(4):
+        y = -17.3-3.98*i
+        w = 4.45-.36*i
+        back("Keel scale",[(-w,y),(w,y),(w-.6,y-2.7),(0,y-3.8),(.6-w,y-2.7)],
+             15.1-.19*i,1.8,"Titanium",body,bevel=.25)
+        back("Keel inlay",[(-w+.55,y-.5),(w-.55,y-.5),(0,y-2.54)],
+             15.34-.19*i,.58,"Brass" if i==0 else "Ceramic",body,bevel=.09)
+    for s in (-1,1):
+        # A stepped intake follows the trapezius, clear of the arm swing.
+        back("Scapula gasket",[(5,-19),(11,-13),(19,-10),(24,-13),(26,-19),
+             (20,-23),(15,-32),(7,-34)],15.8,9.4,"Carbon",body,s,.46,.115)
+        back("Scapula shell",[(6,-19),(11,-13.6),(18.7,-10.8),(23.6,-13.6),
+             (25,-18.5),(19,-22.3),(14.6,-31.2),(8,-33)],16.65,2.1,"Aubergine",body,s,.38,.115)
+        back("Scapula rim",[(7,-19),(11.6,-14),(18.8,-11.3),(23,-14),
+             (24,-17),(18.7,-14.5),(12,-17),(8,-23)],17.3,1.35,
+             "Violet" if s<0 else "Palladium",body,s,.2,.115)
+        back("Dorsal recess",[(9,-21),(12,-17.8),(18.8,-15.3),(21,-17.2),
+             (14,-27.5),(9,-29)],17.12,1.1,"Carbon",body,s,.19,.115)
+        for i in range(5):
+            x,y = 19.8-1.42*i,-16.3-2.1*i
+            back("Dorsal louvre",[(10,y-4),(x,y),(x-.8,y-1.48),(10,y-5.22)],
+                 17.86,1.28,"Titanium" if i != 3 else "Brass",body,s,.13,.115)
+        for x,y in [(18.4,-12.86),(11.7,-15.7),(11.6,-30)]:
+            disc("Dorsal bolt",(s*x,y,-17.36+.115*x),.57,.55,"Ceramic",body)
+            disc("Dorsal stud",(s*x,y,-17.68+.115*x),.28,.21,"Palladium",body)
+        back("Occipital panel",[(.36,8.2),(4,7.8),(7.7,5.3),(7.8,-.4),
+             (4,-7.2),(.36,-8.7)],9,2.9,"Ceramic",head,s,.31,.12)
+        back("Occipital stripe",[(1.26,7.3),(3.75,7.3),(3.36,.1),(1.2,-2.5)],
+             9.43,1.3,"Violet" if s<0 else "Palladium",head,s,.12,.12)
+        for i in range(3):
+            y = -2.7-1.27*i
+            back("Nape slot",[(1,y),(5.4-.54*i,y+1.6),(5-.54*i,y+.67),(1,y-.74)],
+                 9.32,.71,"Carbon",head,s,.075,.12)
+        # Back of the moving shoulder. Follow the same oblique plane
+        # as the epaulette so the rim remains seated at both ends.
+        arm = bpy.data.objects["ArmL" if s>0 else "ArmR"]
+        def shoulder(label, outline, lift, mat):
+            plate(label,outline,lambda x,y:-7-.23*x-.06*y-lift+1.23,
+                  1.23,mat,arm,.145,s)
+        shoulder("Rear shoulder seal",[(-4,3),(-1,7.8),(4.5,6.8),(9,2.4),
+                 (8.4,-5.7),(4.8,-7),(-2.2,-4)],.78,"Carbon")
+        shoulder("Rear shoulder plate",[(-3.3,2.9),(-.7,7),(4.3,6.1),(8.3,2.1),
+                 (7.7,-5.2),(5,-6.2),(-1.6,-3.6)],1.35,"Violet")
+        shoulder("Rear shoulder chevron",[(-1,4.7),(.1,6.1),(4.1,5.3),(7.7,1.8),
+                 (7.5,-.4),(3.4,3.8)],1.81,"Brass")
+        shoulder("Rear shoulder recess",[(.16,2.1),(3.2,2.7),(6.56,-.63),
+                 (6.14,-4.59),(.41,-2.36)],1.62,"Ceramic")
+        for i in range(3):
+            x = 1.03+1.52*i
+            shoulder("Rear shoulder rib",[(x,1.3-.45*i),(x+.84,.96-.45*i),
+                     (x+1.33,-2.15-.48*i),(x+.53,-1.85-.48*i)],1.94,"Titanium")
+        for parent, stop in [(arm,28),(bpy.data.objects["ForearmL" if s>0 else "ForearmR"],24)]:
+            for label, width, reach, mat in [("Rear sleeve",3.3,10.48,"Ceramic"),
+                                             ("Rear tendon",1.24,10.93,"Titanium")]:
+                plate(label,[(-width,-13),(0,-11),(width,-13),(.65*width,-stop+2),
+                             (0,-stop),(-.65*width,-stop+2)],
+                      lambda x,y:-reach-.104*y+2.25,2.25,mat,parent,.21,s)
+        for j in range(4):
+            h = 11+6*j
+            back("Lumbar lamella",[(.38,h+4.9),(14+.43*j,h+4.9),(12,h+1.6),(.38,h-.42)],
+                 16.4,5.6,"Aubergine",hips,s,.25,.23)
+            back("Lumbar edge",[(.9,h+1.55),(12,h+3.1),(11.45,h+2.2),(.9,h+.5)],
+                 16.83,1,"Titanium",hips,s,.1,.23)
+        back("Sacral plate",[(.4,8.9),(17,8.9),(15,-2),(6,-9),(.4,-8)],
+             14.6,4.3,"Ceramic",hips,s,.43,.135)
+        back("Sacral return",[(1.2,6.6),(15,6.6),(13.2,1.2),(6.1,-5.7),(1.2,-4.7)],
+             15.18,1.45,"Violet",hips,s,.21,.135)
+        back("Belt clasp",[(2,5),(12,5),(10,3),(2,3)],15.64,.95,"Brass",hips,s,.12,.135)
+
+
+dorsal_armour()
+
+
 def bake_finish():
     # Work on the evaluated export only. Keep the bevel stacks editable
     # in the saved Blender source. A temporary second slot tags the bevels.
