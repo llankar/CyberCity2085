@@ -177,6 +177,14 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					fabric.set_shader_parameter("plate", kind == "alloy")
 					fabric.set_shader_parameter("leather", kind == "hide")
 					fabric.set_shader_parameter("glove",model.name == "Gloves")
+					if model.name == "Gloves":
+						var trims := {
+							"longshot_studio.glb": Color("#a26795"),
+							"rook_studio.glb": Color("#498774"),
+							"oracle_studio.glb": Color("#a59a63"),
+							"null_studio.glb": Color("#c69246"),
+						}
+						fabric.set_shader_parameter("glove_trim",trims[filename])
 					fabric.set_shader_parameter("waxed", kind == "canvas")
 					fabric.set_shader_parameter("rubber", kind == "rubber")
 					fabric.set_shader_parameter("trousers", model.name in ["Trousers","Field pocket","Pocket flap"])

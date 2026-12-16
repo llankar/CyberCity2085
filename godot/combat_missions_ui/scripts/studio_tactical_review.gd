@@ -447,6 +447,9 @@ func capture_cycle(stage: SubViewport, camera: Camera3D, actor: Node3D,
 	camera.fov = 14
 	var sheet := Image.create_empty(8*480,4*480,false,Image.FORMAT_RGB8)
 	var release := "--release" in OS.get_cmdline_user_args()
+	var hands := "--hands" in OS.get_cmdline_user_args()
+	if hands and driver is Adapter and "--hide-props" in OS.get_cmdline_user_args() and driver.hand_props:
+		driver.hand_props.hide()
 	if release:
 		# Offscreen samples advance on the review clock only. The driver
 		# is discarded with the stage immediately after the final frame.
@@ -463,6 +466,17 @@ func capture_cycle(stage: SubViewport, camera: Camera3D, actor: Node3D,
 				var palm := arm.to_global(Vector3(0,-.415,0))
 				camera.position = palm + Vector3(0,.22,1.24)
 				camera.look_at(palm)
+			elif hands:
+				# Track the wrist in rest space, just as the glove is skinned.
+				# Each side gets an outside and a rear three-quarter view.
+				var rig: Skeleton3D = driver.target
+				var left := row >= 2
+				var arm := rig.find_bone("ForearmL" if left else "ForearmR")
+				var delta := rig.get_bone_global_pose(arm)*rig.get_bone_global_rest(arm).affine_inverse()
+				var side := 1. if left else -1.
+				var wrist := rig.to_global(delta*Vector3(.434*side,1.048,.19))
+				camera.position = wrist + actor.global_basis*Vector3(1.23*side,.15,.79 if row%2 == 0 else -.79)
+				camera.look_at(wrist)
 			await RenderingServer.frame_post_draw
 			var frame := stage.get_texture().get_image()
 			if not frame or frame.is_empty():

@@ -1688,6 +1688,85 @@ def test_wraith_mask_articulation_and_emitter_coordinates():
     assert sorted(emitters) == ["Lens", "Lens", "Reactor"]
 
 
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+@pytest.mark.parametrize("agent", ["longshot", "oracle", "null", "rook"])
+def test_arrival_glove_covers_thumb_web(tmp_path, agent):
+    from PIL import Image, ImageChops
+
+    engine = find_godot_executable()
+    catalogue = Path(os.environ.get(
+        "CYBERCITY_DEV_3D_CATALOGUE", "E:/CyberCity2085-3d-runtime/current-catalogue"
+    ))
+    if not engine or not (catalogue / "actors_3d/individual").is_dir():
+        pytest.skip("Godot and the native actor catalogue are required")
+    frame = tmp_path / "hands.png"
+    result = subprocess.run(
+        [engine, "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--quit-after", "150",
+         "res://scenes/studio_tactical_review.tscn", "--", f"--catalogue={catalogue.as_posix()}",
+         f"--capture={frame.as_posix()}", f"--tailoring={agent}", "--clip=Walk",
+         "--arrival", "--hands", "--cycle", "--hide-props"],
+        capture_output=True, text=True, timeout=100,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "SHADER ERROR" not in log and "SCRIPT ERROR" not in log, log
+    with Image.open(frame) as sheet:
+        assert sheet.size == (3840, 1920)
+        assert ImageChops.difference(sheet.crop((0, 960, 480, 1440)),
+                                     sheet.crop((1920, 960, 2400, 1440))).getbbox()
+        # Isolate the right thumb even when Rook's prop normally occludes it.
+        for x in range(0, 3840, 480):
+            patch = sheet.crop((x+220, 132, x+296, 191)).convert("RGB")
+            assert patch.getcolors(32) is None
+            assert sum(r > 85 and r > 1.35*g and g > 1.15*b for r, g, b in patch.getdata()) < 8
+
+
+@pytest.mark.parametrize("agent", ["rook", "longshot", "oracle", "null"])
+def test_glove_padding_follows_the_back_of_each_hand(agent):
+    meshes, vectors = facial_meshes(agent)
+    attrs = meshes["Gloves"]["primitives"][0]["attributes"]
+    points = list(zip(vectors(attrs["POSITION"], 3), vectors(attrs["TEXCOORD_1"], 2), strict=True))
+    for sign in (-1, 1):
+        # UV2 is unrolled in metres. Check both the sculpted centre and
+        # the falloff at the wrist and the roots of the fingers.
+        def depth(height):
+            return max(
+                .66665*(abs(x)-.412)+.72417*(y-1.07676)+.17651*(z-.156)
+                for (x,y,z), (u,v) in points
+                if sign*x > 0 and abs(u-.0024) < .014 and abs(1-v-height) < .006
+            )
+        assert .023 < depth(.05) < .03
+        assert depth(.05) > max(depth(.02), depth(.099)) + .002
+
+
+@pytest.mark.parametrize("agent", ["rook", "longshot", "oracle", "null"])
+def test_closed_thumb_web_keeps_inner_and_outer_edges_in_order(agent):
+    from statistics import mean
+
+    meshes, vectors = facial_meshes(agent)
+    for label in (agent.title()+"Body", "Gloves"):
+        mesh = meshes[label]
+        part, = mesh["primitives"]
+        curl = part["targets"][mesh["extras"]["targetNames"].index("Curl")]
+        points = vectors(part["attributes"]["POSITION"], 3)
+        offsets = vectors(curl["POSITION"], 3)
+        inner, outer = [], []
+        for (x, y, z), (dx, dy, dz) in zip(points, offsets, strict=True):
+            if x > -.355:
+                continue
+            # Project into the right hand's rest frame at the thumb web.
+            x, y, z = x+.412, y-1.07676, z-.156
+            if abs(-.44971*x-.57962*y+.67956*z-.10) > .005:
+                continue
+            width = .59443*x+.37365*y+.71207*z
+            bent = width+.59443*dx+.37365*dy+.71207*dz
+            if abs(width-.045) < .0025:
+                inner.append(bent)
+            if abs(width-.065) < .0025:
+                outer.append(bent)
+        assert inner and outer
+        assert mean(outer) > mean(inner)+.002, label
+
+
 @pytest.mark.parametrize("agent", ["rook", "longshot", "oracle", "null"])
 def test_arrival_hand_and_glove_both_deform(agent):
     raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics" / f"{agent}_studio.glb").read_bytes()

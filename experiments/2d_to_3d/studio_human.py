@@ -647,6 +647,35 @@ def glove_pose(obj):
     axis = Vector((-.45,-.58,.68)).normalized()
     inward = Vector((.66665,-.72417,-.17651)).normalized()
     across = axis.cross(inward)
+    if obj.name == "Gloves":
+        # A second chart follows each hand from wrist to fingertips.
+        # Split the angular seam on the palm, away from the back insert.
+        chart = obj.data.uv_layers.new(name="Glove cut")
+        coords = []
+        for vertex in obj.data.vertices:
+            x,z,y = vertex.co*10
+            p = Vector((-abs(x),y-8.1676,-z))-wrist
+            h,d,w = p.dot(axis),p.dot(inward),p.dot(across)
+            angle = math.atan2(w,-d)
+            coords.append((angle,h))
+            edge = max(abs(angle-.08)/.98,abs(h-.59)/.34)
+            loft = .036*smooth(1.13,.77,edge)
+            loft *= 1-.39*bell((h-.69-.06*w)/.055)
+            offset = position(*(-inward*loft))-position(0,0,0)
+            if x > 0:
+                offset.x *= -1
+            vertex.co += offset
+            for key in obj.data.shape_keys.key_blocks:
+                key.data[vertex.index].co = vertex.co
+        for face in obj.data.polygons:
+            angles = [coords[i][0] for i in face.vertices]
+            split = max(angles)-min(angles)>math.pi
+            for i in face.loop_indices:
+                angle,h = coords[obj.data.loops[i].vertex_index]
+                if split and angle<0:
+                    angle += math.tau
+                chart.data[i].uv = (.03*angle,.1*h)
+        obj.data.update()
     for vertex, key in zip(obj.data.vertices,curl.data):
         x,z,y = vertex.co*10
         if abs(x) < 3.55 or -z < 1.31:
@@ -673,7 +702,10 @@ def glove_pose(obj):
         bend = axis*(.84+radius*math.sin(angle))+inward*(.354-radius*math.cos(angle))
         curled = bend+across*(w-.12*max(0,h-1))
         q = p.lerp(curled,smooth(.83,1.15,h)*(1-thumb))
-        q += thumb*smooth(.42,1.2,h)*(inward*.17-across*.33)
+        # Spread the thumb displacement over the web. Moving 33 mm
+        # across a 20 mm blend zone previously folded it inside out.
+        web = smooth(.23,.89,w)*smooth(.49,1.18,h)*smooth(1.43,1.21,h)
+        q += web*(inward*.17-across*.33)
         key.co = position(*(q+wrist))
 
 

@@ -975,3 +975,7 @@ Seven new three-frame sheets join 115 earlier ones. This mixed gallery does not 
 ### Glove leather v142
 
 The four human rigs retain their rest-space UVs under Curl and Relax. The glove shader uses two scales of leather and a softer specular response than the adjacent guard. The first relief setting looked deeply cracked, so the final height scale is 0.000038. Compare Longshot before (left) and after (right) in gloves142.png at the same lobby pose. Both v141 videos predate the change. The 37th batch was confirmed at 4f1e72e27. GitHub accepted the 54.90 MB Null asset with a size warning.
+
+### Hand tailoring v143
+
+Each glove has a raised back insert cut on a separate UV layer and stitching matched to the coat. A 33 mm thumb displacement over a 20 mm transition inverted the web. Widening the transition preserved both inner and outer edges of skin and glove. The temporary skin mask was removed. Original thumb crops on three visible hands had 79-184 warm pixels per phase. Corrected crops have zero across eight phases on all four humans, with props hidden only for inspection of Rook. The review camera now follows the forearm for --cycle --hands. See thumb143.png (before and after), cuffs143.png and lobby143motion.mp4. The lobby returned at frame 101. Controller calibration warning persists. Shadows remain strong at the wrist and the upper arm shows directional streaks.

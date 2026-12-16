@@ -21,6 +21,7 @@ uniform bool ochre_tape;
 uniform bool plate;
 uniform bool leather;
 uniform bool glove;
+uniform vec4 glove_trim : source_color;
 uniform bool waxed;
 uniform bool rubber;
 uniform bool trousers;
@@ -141,7 +142,17 @@ void fragment() {
 	} else if (glove) {
 		// Inherited rest UVs are in metres. Cross the two scales so that
 		// finer pores stay attached through the hand's curl blend shape.
-		vec4 grain = texture(surface_data,UV*13.);
+		vec2 cut = vec2(UV2.x-.0024,1.-UV2.y-.059);
+		vec2 box = abs(cut)-vec2(.0214,.026);
+		float border = length(max(box,vec2(0.)))+min(max(box.x,box.y),0.)-.008;
+		float aa = max(fwidth(border),.00015);
+		float insert = 1.-smoothstep(-aa,aa,border);
+		float welt = 1.-smoothstep(.00045,.0018+aa,abs(border));
+		float groove = abs(cut.y-.010-.055*cut.x);
+		float fold = insert*(1.-smoothstep(.0005,.0029+aa,groove));
+		float stitch = 1.-smoothstep(.00023,.00076+aa,abs(border+.0032));
+		stitch *= smoothstep(-.45,.17,cos((cut.x+cut.y)*1280.))*(1.-smoothstep(.00085,.0024,aa));
+		vec4 grain = mix(texture(surface_data,UV*13.),texture(surface_data,cut*13.),insert);
 		vec4 pores = texture(surface_data,mat2(vec2(.6,.8),vec2(-.8,.6))*UV*26.);
 		float contact = clamp(COLOR.r,.25,1.);
 		float crease = 1.-smoothstep(.17,.48,grain.b);
@@ -152,7 +163,12 @@ void fragment() {
 		ROUGHNESS = clamp(.50+.32*(grain.g-.44)+.28*(pores.g-.44)+.1*crease-.17*wear,.39,.87);
 		SPECULAR = .29;
 		AO = contact;
-		NORMAL = studio_bump(VERTEX,NORMAL,grain_height,.000038);
+		vec3 trim = glove_trim.rgb;
+		ALBEDO *= 1.+insert*(.26+1.23*trim)-.52*welt-.48*fold;
+		ALBEDO = mix(ALBEDO,(.05+trim)*contact,.87*stitch);
+		ROUGHNESS = clamp(ROUGHNESS+.08*insert+.13*fold-.10*welt,.32,.88);
+		float height = .000038*grain_height+.00062*(.45*insert-welt-fold+.48*stitch);
+		NORMAL = studio_bump(VERTEX,NORMAL,height,1.);
 	} else if (trousers) {
 		// Unrolled legs use metres. Filter out the individual strands in
 		// the broad dye layer so they don't form a second, oversized weave.
