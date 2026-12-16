@@ -1629,6 +1629,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-WRAITH-7-STUDIO Wraith-7. Revoir les transitions des six autres animations du catalogue apres le controle des cartes.
 - [ ] CINE-TACTICAL Check tactical actions and alternate squads in the campaign after playback.
 - [ ] CINE-MATERIALS Inspect instep under flexion. Differentiate lower silhouettes between roles.
+- [ ] CINE-MATERIALS Verify instep on other actions and differentiate footwear.
 - [ ] CINE-INTRO Corriger le sommet roux des cheveux de Null en plongee.
 - [ ] CINE-INTRO Corriger le contraste peau et tempes en lumiere tactique. Verification artistique globale ouverte.
 - [ ] CINE-INTRO Verifier les yeux et le retour des expressions a la pose de combat.

@@ -434,6 +434,11 @@ for i, x in enumerate((.036,-.036,.102,-.102,.157,-.157)):
 # Fit separate cloth shells to the body, preserving the underlying joint weights.
 def shell(name, condition, mat, thickness):
     def covered(x, y, z):
+        # End the lining inside the boot shaft, above the ankle bend.
+        if name == "Trousers" and y < -6.73:
+            return False
+        if name == "Undersuit" and y < -.32:
+            return False
         if name in ("Jacket", "Undersuit") and abs(x) > 3.4 and z > 1.53:
             return False
         return condition(x, y, z)

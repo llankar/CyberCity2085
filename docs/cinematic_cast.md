@@ -562,3 +562,7 @@ Run `python -m tools.verify_studio_arrivals E:/CyberCity2085-3d-runtime/previews
 ### Lower garment materials
 
 Run the tactical review with --cycle --legs --tailoring=rook --clip=Walk --capture=PATH.png and the native catalogue. The left column of legs-rook-compare.png shows the previous twill knee patches and glossy straps. The right shows waxed pleats and a moulded rubber material shared by the straps and soles. The new packed map comes from studio_materials.py. Rook, Longshot, Oracle and Null each passed 18 material assignments. Checked 8 poses at four angles per human. The SDL controller calibration warning persisted. A dark patch remains below the lowest strap on the lifted boot. Trousers and boot shapes still look too similar between agents. No finished art approvals.
+
+### Cuff fit on four humans
+
+The trouser shell previously covered the entire foot. A dark triangle appeared on the instep at the first Walk sample. Cutting the cloth inside the shaft resolved it in matched GPU captures on all four humans. The undersuit now stops inside the waistband. The GLB checks measure the lowest vertex separately on each leg and the undersuit waist. Compare boot-rook-lining.png, boot-null-lining.png, boot-oracle-lining.png and boot-longshot-hem.png in longshot-closeup. Walk was sampled at eight phases from four angles. The controller warning persisted. Other actions remain unreviewed.

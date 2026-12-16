@@ -146,6 +146,9 @@ def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
     doc = json.loads(raw[20:20 + length])
     nodes = {node["name"]: node for node in doc["nodes"] if "mesh" in node}
     body = nodes[agent.title() + "Body"]
+    lining = doc["meshes"][nodes["Undersuit"]["mesh"]]["primitives"][0]
+    waist = doc["accessors"][lining["attributes"]["POSITION"]]["min"][1]
+    assert .77 < waist < .88
     expected = ["Jacket", "Trousers", "Knee reinforcement", "Leg seam", "Gloves"]
     if agent == "rook":
         expected += ["Jacket wrap", "Jacket saddle", "Jacket sleeve cap",
@@ -191,6 +194,17 @@ def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
         prim = doc["meshes"][node["mesh"]]["primitives"][0]
         attrs = prim["attributes"]
         assert {"COLOR_0", "TEXCOORD_0", "WEIGHTS_0", "JOINTS_0"} <= attrs.keys()
+        if label == "Trousers":
+            # Keep both cuffs above the ankle blend and inside the boot shafts.
+            positions = doc["accessors"][attrs["POSITION"]]
+            view = doc["bufferViews"][positions["bufferView"]]
+            start = 28 + length + view.get("byteOffset", 0) + positions.get("byteOffset", 0)
+            hems = {-1: float("inf"), 1: float("inf")}
+            for i in range(positions["count"]):
+                x, y, _ = struct.unpack_from("<fff", raw, start + i * view.get("byteStride", 12))
+                side = -1 if x < 0 else 1
+                hems[side] = min(hems[side], y)
+            assert all(.134 < y < .20 for y in hems.values()), hems
         if label not in ("Trousers", "Jacket"):
             continue
         colour = doc["accessors"][attrs["COLOR_0"]]

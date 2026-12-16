@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Seize groupes publies et verifies jusqu'a 869f45629. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-MATERIALS IN_PROGRESS. Passage du tissu a travers les bottes corrige. 4 exports Blender, 128 vues de marche et 85 tests passes.
+
 - CINE-MATERIALS IN_PROGRESS. Toile ciree des genoux et caoutchouc des bottes corriges sur 72 pieces. 15 tests passes, 63 hors selection. 128 vues de marche. Verifier une tache sombre sur la botte.
 
 - CINE-TACTICAL IN_PROGRESS. 122/122 cartes, 92 GLB, 610 selections et retours au repos apres intro. 28 tests passes, 11 hors selection. 0/122 validations artistiques.
