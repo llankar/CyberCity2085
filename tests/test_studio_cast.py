@@ -57,8 +57,9 @@ def test_sleeve_covers_deltoid(tmp_path, actor, phase, box):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
-def test_wraith_walking_armour_exposure(tmp_path):
-    from PIL import Image
+@pytest.mark.parametrize("battle", [False, True])
+def test_wraith_walking_armour_exposure(tmp_path, battle):
+    from PIL import Image, ImageStat
 
     engine = find_godot_executable()
     catalogue = Path(os.environ.get(
@@ -70,14 +71,25 @@ def test_wraith_walking_armour_exposure(tmp_path):
     result = subprocess.run(
         [engine, "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--quit-after", "100",
          "res://scenes/studio_tactical_review.tscn", "--", f"--catalogue={catalogue.as_posix()}",
-         f"--capture={frame.as_posix()}", "--sample=0.1", "--clip=Walk"],
+         f"--capture={frame.as_posix()}", "--sample=0.1", "--clip=Walk",
+         *(["--battle-materials"] if battle else [])],
         capture_output=True, text=True, timeout=90,
     )
     log = result.stdout + result.stderr
     assert result.returncode == 0 and "RETARGET wraith-7 Walk 13" in log, log
     assert "SHADER ERROR" not in log and "SCRIPT ERROR" not in log, log
+    expected = {"longshot", "rook", "oracle", "null", "wraith-7"} if battle else set()
+    assert {line.split()[-1] for line in log.splitlines() if line.startswith("BATTLE_MATERIALS ")} == expected
     with Image.open(frame) as image:
         assert image.size == (2000, 800)
+        if battle:
+            # Longshot's exposed arm and the three jacket fronts under a common key.
+            for box, low, high in [
+                ((205, 301, 226, 327), 45, 80), ((570, 310, 602, 360), 28, 54),
+                ((935, 303, 978, 376), 42, 72), ((1288, 320, 1326, 394), 18, 40),
+            ]:
+                light = ImageStat.Stat(image.crop(box).convert("L"))
+                assert low < light.mean[0] < high and light.stddev[0] > 6, box
         for box in [(1800, 420, 1880, 548), (1610, 655, 1910, 745)]:
             histogram = image.crop(box).convert("L").histogram()
             assert sum(histogram[110:240]) > 1200

@@ -184,7 +184,8 @@
         "v213. GPU enabled rook or tactical_studio_rigs in test_studio_cast and test_studio_native_cast. 54 passed, 0 failed or skipped, 271 deselected. Data Vault native pass.",
         "v214. GPU selection rook or tactical_studio_rigs in test_studio_cast and test_studio_native_cast. 55 passed, 0 failed or skipped, 271 deselected. Data Vault native pass.",
         "v221. GPU enabled studio_cast and longshot_studio selection longshot or collar_lining. 47 passed, 161 deselected.",
-        "v222. GPU longshot or armhole 60 passed 1 failed 285 deselected. After tactical bounce correction 2 passed 135 deselected including prior failure."
+        "v222. GPU longshot or armhole 60 passed 1 failed 285 deselected. After tactical bounce correction 2 passed 135 deselected including prior failure.",
+        "v223. GPU walking_armour_exposure or sleeve_covers_deltoid 5 passed 196 deselected."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -296,7 +297,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook213back.png, rook213before.png, rook213after.png, rook213hd-color-portrait.png, rook213hd-clay.mp4, cast213.mp4, cast-dialogue213.mp4, dialogue213-frames.csv, cut213.png, ../arrival-rook-213/results.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook214back.png, rook214after.png, rook214hd-color-portrait.png, rook214hd-clay.mp4, cast214.mp4, cast-dialogue214.mp4, dialogue214-frames.csv, cut214.png, ../arrival-rook-214/results.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/jersey221-comparison.png, jersey221b.png, longshot221hd.mp4, longshot221hd.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arms222.png, cast222.mp4, cast-dialogue222.mp4, dialogue222-frames.csv, walk222b.png, arm222gpu, arrival-native-222/results.csv"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arms222.png, cast222.mp4, cast-dialogue222.mp4, dialogue222-frames.csv, walk222b.png, arm222gpu, arrival-native-222/results.csv",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/team223.png, turn223.png, walk222d.png"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -402,7 +404,8 @@
         "v213. Review rigid rear shoulder panel edges and broad green mottling under neutral lighting. Full animation matrix outstanding.",
         "v214. Review lower back sheen and shoulder seams under mission lighting. Next intro issue is the grey halo under clinic beds.",
         "v221. Check dark lining at armholes during shoulder swing and on tactical walk.",
-        "v222. Review walking shadows with tactical shader variant, compare copper hair and collar to portrait."
+        "v222. Review walking shadows with tactical shader variant, compare copper hair and collar to portrait.",
+        "v223. Review Longshot lower back sheen and Rook sleeve stiffness in actual map lighting."
       ]
     },
     {
@@ -578,7 +581,8 @@
         "v211. GPU enabled 208 passed, 0 failed or skipped, 124 deselected. Data Vault native pass.",
         "v212. GPU selection rook or tactical_studio_rigs in test_studio_cast and test_studio_native_cast. 53 passed, 0 failed or skipped, 271 deselected. Data Vault native pass.",
         "v213. GPU enabled rook or tactical_studio_rigs in test_studio_cast and test_studio_native_cast. 54 passed, 0 failed or skipped, 271 deselected. Data Vault native pass.",
-        "v214. GPU selection rook or tactical_studio_rigs in test_studio_cast and test_studio_native_cast. 55 passed, 0 failed or skipped, 271 deselected. Data Vault native pass."
+        "v214. GPU selection rook or tactical_studio_rigs in test_studio_cast and test_studio_native_cast. 55 passed, 0 failed or skipped, 271 deselected. Data Vault native pass.",
+        "v223. GPU walking_armour_exposure or sleeve_covers_deltoid 5 passed 196 deselected."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -665,7 +669,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook211bhd-color.mp4, cast211.mp4, cast-dialogue211.mp4, arrival-rook-211b/results.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook212bhd-color-portrait.png, rook212bhd-clay.mp4, cast212.mp4, cast-dialogue212.mp4, dialogue212-frames.csv, cut212.png, ../arrival-rook-212b/results.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook213back.png, rook213before.png, rook213after.png, rook213hd-color-portrait.png, rook213hd-clay.mp4, cast213.mp4, cast-dialogue213.mp4, dialogue213-frames.csv, cut213.png, ../arrival-rook-213/results.csv",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook214back.png, rook214after.png, rook214hd-color-portrait.png, rook214hd-clay.mp4, cast214.mp4, cast-dialogue214.mp4, dialogue214-frames.csv, cut214.png, ../arrival-rook-214/results.csv"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook214back.png, rook214after.png, rook214hd-color-portrait.png, rook214hd-clay.mp4, cast214.mp4, cast-dialogue214.mp4, dialogue214-frames.csv, cut214.png, ../arrival-rook-214/results.csv",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/team223.png, turn223.png, walk222d.png"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -748,7 +753,8 @@
         "v211. Recheck collar edge over clavicle and hair mass, full body motion, rerun tactical matrix.",
         "v212. Rework Rook shoulder drape in motion, compare full-body and tactical poses.",
         "v213. Review rigid rear shoulder panel edges and broad green mottling under neutral lighting. Full animation matrix outstanding.",
-        "v214. Review lower back sheen and shoulder seams under mission lighting. Next intro issue is the grey halo under clinic beds."
+        "v214. Review lower back sheen and shoulder seams under mission lighting. Next intro issue is the grey halo under clinic beds.",
+        "v223. Review Longshot lower back sheen and Rook sleeve stiffness in actual map lighting."
       ]
     },
     {

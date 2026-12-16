@@ -1582,6 +1582,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] CINE-CAST-01 Verify five Arcade identities and render Wraith-7 in colour and clay.
 - [x] CINE-CAST-ROOK Render the first Rook study with an individual face, outfit and dialogue.
 - [ ] CINE-BODY IN_PROGRESS. Target BG3 quality for all five bodies, garment textures and armour. Four human garments now use contact shading. Check anatomy, hands, seams and silhouette in motion.
+- [ ] CINE-TACTICAL v223. Revoir reflets du dos Longshot et pli des manches Rook en combat.
 - [ ] CINE-TACTICAL IN_PROGRESS. All five agents selected and moved after arrival on 122 maps. Restore equipment, check other actions, campaign entry points and packaging.
 - [ ] CINE-ROOK-STUDIO / CINE-MATERIALS Reprendre les jambes et appuis des quatre humains, actualiser les plans de Rook et revoir les reflets des manches.
 - [ ] CINE-ROOK-STUDIO / CINE-MATERIALS v128. Revoir Longshot au niveau du debardeur et du harnais. Poursuivre la validation en mission.

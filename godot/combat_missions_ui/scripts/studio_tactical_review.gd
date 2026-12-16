@@ -2,6 +2,14 @@
 const Robot = preload("res://scripts/studio_tactical_robot.gd")
 const Field = preload("res://scripts/visual_battlefield.gd")
 const Adapter = preload("res://scripts/studio_tactical_actor.gd")
+const BattleCast = preload("res://scripts/studio_battle_cast.gd")
+
+func battle_driver(actor: Node3D, identity: String) -> Node:
+	var unit := {"name":identity, "role":BattleCast.ROLES[identity]}
+	if not actor or not BattleCast.install(actor,unit,Field.ACTOR_LIGHT_LAYER,Field.NATIVE_FOG_PRIORITY+1):
+		return null
+	print("BATTLE_MATERIALS ",identity)
+	return actor.get_meta("studio_driver")
 
 func _ready() -> void:
 	call_deferred("review")
@@ -37,6 +45,7 @@ func review() -> void:
 		if arg.begins_with("--clip="):
 			clip = arg.trim_prefix("--clip=")
 	var cycle := "--cycle" in OS.get_cmdline_user_args()
+	var battle := "--battle-materials" in OS.get_cmdline_user_args()
 	if "--release" in OS.get_cmdline_user_args() and (not cycle or tailor == "wraith-7" or clip != "CoverStudy"):
 		push_error("Coat release requires a human CoverStudy cycle")
 		get_tree().quit(1)
@@ -81,11 +90,11 @@ func review() -> void:
 		if cycle and identity != tailor:
 			continue
 		var actor := field._instantiate_actor_model("agent",Adapter.PROFILES[identity][0])
-		var driver := Adapter.new()
-		if actor and driver.bind(actor,"unknown"):
+		var driver := (battle_driver(actor,identity) as Adapter) if battle else Adapter.new()
+		if not battle and actor and driver.bind(actor,"unknown"):
 			get_tree().quit(1)
 			return
-		if not actor or not driver.bind(actor,identity):
+		if not actor or not driver or (not battle and not driver.bind(actor,identity)):
 			push_error("Cannot retarget " + identity)
 			get_tree().quit(1)
 			return
@@ -122,8 +131,8 @@ func review() -> void:
 		print("RETARGET ",identity," ",clip," ",driver.target.get_bone_count())
 		count += 1
 	var robot := field._instantiate_actor_model("robot","robot_combat")
-	var robot_driver := Robot.new()
-	if not robot or not robot_driver.bind(robot):
+	var robot_driver := (battle_driver(robot,"wraith-7") as Robot) if battle else Robot.new()
+	if not robot or not robot_driver or (not battle and not robot_driver.bind(robot)):
 		push_error("Cannot retarget Wraith-7")
 		get_tree().quit(1)
 		return
