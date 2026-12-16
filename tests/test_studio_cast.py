@@ -130,6 +130,7 @@ def test_tactical_studio_rigs():
         assert f"COVER_CHECKED {agent} 33" in log, log
         assert f"COAT_RELEASE {agent} 13" in log, log
         assert f"FRINGE_CHECKED {agent} 33" in log, log
+        assert f"WALK_HEM {agent} 33 gap " in log, log
     assert "COVER_CHECKED robot 33" in log, log
     assert log.count("STANCE_CHECKED 33") == 4 and "ARRIVAL_RESTORED" in log, log
     assert "ROBOT_CLIPS 8" in log and "RETARGET wraith-7 Idle 13" in log, log

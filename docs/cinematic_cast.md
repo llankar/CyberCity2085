@@ -869,3 +869,11 @@ Run python -m pytest -q tests/test_studio_cast.py -k 'hair or fringe or dialogue
 252 short hairs emerge across the front of the scalp with varying angle and depth. The material blends the roots into the skin. Reworked the first spiky pass, fixed a shader naming collision, then added --capture-1080p to set the window size after startup because Windows had shortened stills to 1061 lines. The final GPU check measures four strips from crown to skin at 5.5 seconds. The steepest red channel step between four pixel bands was 25.3 out of 255. No final failures or skips in the v117 selection plus null_hairline. GPU calibration warning unrelated to rendering.
 
 Reviewed the freeway approach and return, frame 132 before and after, three colour and clay frames, four cuts and all five Arcade comparisons. Some tips still look wiry. The full inventory has not been rerun. Frontal walk samples cast118-0.25-review.png and cast118-0.5-review.png warrant checking hand placement alongside the coats.
+
+### Walking past the coat hem v119
+
+At quarter stride the hands of Null and Oracle became occluded by the hem. The projected envelopes also overlapped for Rook and Longshot. Delay the inward swing until the glove passes the hip. Preserve the upper arm motion and ease the forearm outward on the original Rook track. The arrival changes affect the free arm only.
+
+The review scene projects relaxed gloves and skinned lower jacket vertices onto the horizontal plane. The minimum separating distances in model coordinates over 33 poses are 12.7 mm for Longshot, 8.4 mm for Rook, 7.1 mm for Oracle and 8.9 mm for Null. Negative projection alone would not prove triangle intersection. The test covers the main jacket panels and relaxed walk only, excluding pocket trim and other stances. Reviewed front and quarter views as well as two 32 frame garment sheets before and after.
+
+Run python -m pytest -q tests/test_studio_cast.py -k 'tactical_studio_rigs or relaxed_fingers or arrival_hand or sleeve_roots' and tests/test_studio_native_cast.py -k 'footfall or border'. 13 and 9 passes, zero failures or skips, 195 deselected. Null on Elevated Freeway returned to the board. The 1080p clip decoded to 111 frames, freeing 254576876 bytes of intermediate PNG files. Gamepad setup warning during GPU capture. No full map rerun.

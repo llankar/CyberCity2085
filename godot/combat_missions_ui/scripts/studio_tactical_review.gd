@@ -583,6 +583,7 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 			var canvas := preload("res://scripts/studio_materials.gd").texture_for("canvas")
 			if not part.material_override.get_shader_parameter("waxed") or part.material_override.get_shader_parameter("surface_data") != canvas:
 				return false
+	var hem = load("res://tests/studio_walk_hem.gd").new(rig,identity)
 	for clip in player.get_animation_list():
 		player.stop()
 		driver.source.reset_bone_poses()
@@ -628,6 +629,7 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 				if bone != rig.find_bone("Pelvis") and not rig.get_bone_pose_position(bone).is_equal_approx(rig.get_bone_rest(bone).origin):
 					return false
 			if clip == "Walk":
+				hem.sample(rig,i)
 				if not driver.fringe.is_empty():
 					var strand: MeshInstance3D = driver.fringe.front()
 					var sway := strand.get_blend_shape_value(strand.find_blend_shape_by_name("Sway"))
@@ -652,6 +654,9 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 		if clip == "CoverStudy":
 			print("COVER_CHECKED ",identity," ",samples+1)
 		if clip == "Walk":
+			print("WALK_HEM ",identity," ",samples+1," gap ",hem.minimum," phase ",hem.worst)
+			if not is_finite(hem.minimum) or hem.minimum < .004:
+				return false
 			if sway_range.y-sway_range.x < .25:
 				return false
 			print("FRINGE_CHECKED ",identity," 33")

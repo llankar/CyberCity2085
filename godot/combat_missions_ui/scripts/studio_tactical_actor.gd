@@ -167,7 +167,9 @@ func swing_arm(side: String, sign_x: float, phase: float) -> void:
 	aim("Arm"+side,Vector3(.123*sign_x,-.176,.003),chest*Vector3(.27*sign_x,-1,-.38*swing-.16),chest)
 	# Clear the coat hem on the backswing. Ease the hand back towards
 	# the chest as it comes forward, without changing arm length.
-	var lateral := lerpf(.115,-.11,smoothstep(-.35,.17,-swing))
+	var quilted := face.name == "NullBody"
+	var lateral := lerpf(.23 if quilted else .18,0. if quilted else -.045,smoothstep(.16,1.,-swing))
+	lateral = lerpf(lateral,.115,smoothstep(.55,1.,swing))
 	aim("Forearm"+side,Vector3(.118*sign_x,-.104,.163),chest*Vector3(lateral*sign_x,-.82,.4-.48*swing),chest)
 
 func plant(side: String, sign_x: float, ankle: Vector3) -> void:
@@ -298,6 +300,11 @@ func catalogue_pose(impact: float) -> void:
 			var folded := smoothstep(.08,.22,-sign_x*(chest.inverse()*upper).x)
 			upper = upper.lerp(chest*Vector3(.06*sign_x,-.23,.06),folded)
 			lower = lower.lerp(chest*Vector3(-.14*sign_x,.035,.23),folded)
+		if walking and rigify and not (arrival and side == "R"):
+			# Preserve Rook's authored swing, opening the elbow by the hem.
+			var local := delta_basis("Chest")
+			var pass_by := 1.-smoothstep(.42,.91,absf((local.inverse()*lower.normalized()).z))
+			lower = lower.normalized()+local*Vector3.RIGHT*.112*sign_x*pass_by
 		if arrival and side == "R":
 			var chest := delta_basis("Chest")
 			upper = chest*Vector3(.06*sign_x,-.23,.04)
