@@ -65,13 +65,3 @@ static func garment(part: String, actor: String) -> String:
 		if part.begins_with(prefix) and actor != "oracle_studio.glb":
 			return "hide"
 	return "twill"
-
-static func arrival_basis() -> Basis:
-	return Basis(Vector3.RIGHT,.12)*Basis(Vector3(-.975,.217,.048),Vector3(.158,.523,.837),Vector3(.157,.824,-.544)).orthonormalized()
-
-static func arrival_finish() -> ShaderMaterial:
-	var finish := ShaderMaterial.new()
-	finish.shader = preload("res://shaders/studio_alloy.gdshader")
-	finish.set_shader_parameter("paint",Color("#485165"))
-	finish.set_shader_parameter("surface_data",texture_for("alloy"))
-	return finish

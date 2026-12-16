@@ -1522,3 +1522,29 @@ CYBERCITY_TEST_STUDIO_GPU=1 and
 persists. The earlier 122/122 native matrix predates this pass. Artistic
 approval remains 0/122 intros, 0/5 characters and 0/9 tasks. Animation
 coverage unknown. The plaza234.png preview shows Rook between unfinished counters on Scavenger Plaza 10. Review the collar and market contacts next.
+
+### Rigid cinematic accessory v234
+
+The borrowed catalogue assembly showed separated surfaces above Rook's
+glove. All five arrivals and the studio arrival review now share one
+original rigid prop with chamfered panels, worn alloy and amber accents.
+Rook's catalogue group stays hidden in the shot and recovers its prior
+visibility afterwards. Combat equipment and dialogue assets are unchanged.
+
+Evidence under E:/CyberCity2085-3d-runtime/previews/longshot-closeup.
+Compare vs234.png at 3.7 s, same camera. Reviewed line234.png, robot234b.png,
+longshot234.png, oracle234.png, null234.png and samples from plaza234final.mp4
+(1920x1080, 24 fps, 111 frames, board reveal after frame 101, five present).
+The final portrait crops the prop on Wraith-7, Oracle and Null. Revisit
+these frames and the stalls on Plaza 10. Retained the MP4 and removed
+240183382 bytes of regenerable frame files.
+
+Run pytest tests/test_studio_native_cast.py -k "returns_to_same and
+(neon_market_alley or 07_burned_market_block or expect-bypass)" and
+pytest tests/test_studio_cast.py::test_tactical_studio_rigs.
+14 passed, 0 failed, 0 skipped, 139 deselected in the first module.
+Checks include a single visible mesh, rigid transform throughout playback,
+skip and return. Full suite and packaged campaign not run. SDL gamepad
+warning persists. Earlier 122/122 native loads predate the change.
+Artistic approval remains 0/122 intros, 0/5 characters and 0/9 tasks.
+Animation coverage unknown.

@@ -128,6 +128,7 @@ func review() -> void:
 			return
 		player.seek(sample*player.current_animation_length,true)
 		driver.sync_pose()
+		show_arrival_prop(driver)
 		print("RETARGET ",identity," ",clip," ",driver.target.get_bone_count())
 		count += 1
 	var robot := field._instantiate_actor_model("robot","robot_combat")
@@ -208,6 +209,8 @@ func review() -> void:
 				print("COVER_CHECKED robot ",steps+1)
 		print("ROBOT_CLIPS ",motion.get_animation_list().size())
 	prepare_clip(motion,robot_driver,clip)
+	if "--arrival" in OS.get_cmdline_user_args():
+		robot_driver.set_arrival(true)
 	if cycle:
 		var result := await capture_cycle(stage,camera,robot,robot_driver,motion,shot)
 		field.free()
@@ -215,6 +218,7 @@ func review() -> void:
 		return
 	motion.seek(sample*motion.current_animation_length,true)
 	robot_driver.sync_pose()
+	show_arrival_prop(robot_driver)
 	print("RETARGET wraith-7 ",clip," ",robot_driver.parts.size())
 	if shot.is_empty() or "--departure" in OS.get_cmdline_user_args():
 		cast.append(robot_driver)
@@ -448,6 +452,15 @@ func prepare_release(player: AnimationPlayer, driver: Node) -> void:
 		player.seek(0. if clip == "Idle" else player.current_animation_length,true)
 		driver.sync_pose()
 
+func show_arrival_prop(driver: Node) -> void:
+	if not driver.arrival or "--hide-props" in OS.get_cmdline_user_args():
+		return
+	var mount: Node3D = driver.source.get_node_or_null("ArrivalProp")
+	if not mount:
+		mount = preload("res://scripts/studio_arrival_prop.gd").build()
+		driver.source.add_child(mount)
+	mount.transform = driver.arrival_transform
+
 func capture_cycle(stage: SubViewport, camera: Camera3D, actor: Node3D,
 		driver: Node, player: AnimationPlayer, shot: String) -> int:
 	# Match phases across angles so that sleeve intersections on either
@@ -470,6 +483,7 @@ func capture_cycle(stage: SubViewport, camera: Camera3D, actor: Node3D,
 		for i in 8:
 			player.seek(.3*i/7. if release else player.current_animation_length*i/8.0,true)
 			driver.sync_pose(.3/7. if release and i > 0 else 0.)
+			show_arrival_prop(driver)
 			if driver is Robot:
 				var arm: Node3D = driver.parts.ForearmL if row == 2 else driver.parts.ForearmR
 				var palm := arm.to_global(Vector3(0,-.415,0))
@@ -788,10 +802,11 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 		if props.is_empty():
 			return false
 		driver.set_arrival(true)
-		for prop: Node3D in props:
-			if prop.get_parent() != driver.hand_props or not prop.visible:
-				return false
+		if driver.hand_props.visible:
+			return false
 		driver.set_arrival(false)
+		if not driver.hand_props.visible:
+			return false
 		for prop: Node3D in props:
 			if prop.visible:
 				return false

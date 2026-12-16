@@ -67,10 +67,20 @@ func run() -> void:
 		return
 	var actor: Node3D = intro.actor
 	var name_tag: String = actor.get_meta("studio_identity")
-	var prop: Node3D = intro.guest_prop if name_tag != "rook" else intro.driver.hand_props
+	var prop: Node3D = intro.guest_prop
 	if not prop or not intro.driver.arrival or prop.get_child_count() == 0:
 		quit(1)
 		return
+	var shell := prop.get_node_or_null("ArcShell") as MeshInstance3D
+	if not shell or not shell.is_visible_in_tree() or prop.get_child_count() != 1 or shell.mesh.get_surface_count() != 1:
+		push_error("Missing rigid arrival silhouette")
+		quit(1)
+		return
+	if name_tag == "rook" and intro.driver.hand_props.visible:
+		push_error("Overlapping catalogue and arrival props")
+		quit(1)
+		return
+	print("ARRIVAL_SHELL ",name_tag)
 	if name_tag != "wraith-7" and intro.driver.curl_meshes.size() < 2:
 		push_error("Missing glove pose")
 		quit(1)
@@ -143,6 +153,10 @@ func run() -> void:
 	var skip_frame := 72 if "--skip-glance" in args else 10
 	var skip := "--skip" in args or "--skip-glance" in args
 	while is_instance_valid(intro) and not intro.finished:
+		if not prop.transform.is_equal_approx(intro.driver.arrival_transform) or not prop.basis.is_conformal():
+			push_error("Arrival shell drift or shear")
+			quit(1)
+			return
 		if "--check-divider" in args and intro.freeway and name_tag == "null":
 			var skeleton: Skeleton3D = intro.driver.target
 			var bone := skeleton.find_bone("ForearmL")
@@ -293,7 +307,7 @@ func run() -> void:
 			push_error("Focus leaked into combat")
 			quit(1)
 			return
-	if name_tag != "rook" and is_instance_valid(prop):
+	if is_instance_valid(prop):
 		push_error("Cinematic prop leaked into combat")
 		quit(1)
 		return

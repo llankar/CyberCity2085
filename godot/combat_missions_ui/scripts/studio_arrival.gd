@@ -94,11 +94,8 @@ func begin(scene: Node) -> bool:
 	end = actor.position-forward*minf(.72,distance*.3)
 	previous_clip = player.assigned_animation
 	previous_time = player.current_animation_position
-	if actor.get_meta("studio_identity") != "rook":
-		guest_prop = borrow_prop()
-		if not guest_prop:
-			return false
-		driver.source.add_child(guest_prop)
+	guest_prop = preload("res://scripts/studio_arrival_prop.gd").build()
+	driver.source.add_child(guest_prop)
 	name = "StudioArrival"
 	camera = Camera3D.new()
 	view = SubViewport.new()
@@ -622,26 +619,6 @@ func entry_route(cell: Vector2i) -> Vector2i:
 	return direction*distance
 
 # The other catalogue bodies bake their accessories into one surface.
-# Use a temporary instance of the squad prop for the shot only.
-func borrow_prop() -> Node3D:
-	var packed: PackedScene = field._load_actor_scene("individual/agent_samurai")
-	if not packed:
-		return null
-	var donor := packed.instantiate()
-	var mount := Node3D.new()
-	mount.name = "ArrivalProp"
-	var finish := preload("res://scripts/studio_materials.gd").arrival_finish()
-	for mesh: MeshInstance3D in donor.find_children("EquipmentDrawn_*","MeshInstance3D",true,false):
-		mesh.owner = null
-		mesh.reparent(mount,false)
-		mesh.material_override = finish
-		mesh.show()
-	donor.free()
-	if mount.get_child_count() == 0:
-		mount.free()
-		return null
-	return mount
-
 func foundation_edges(part: MeshInstance3D, surface: int, base_y: float) -> PackedVector4Array:
 	# Only vertical triangles contribute. Floor diagonals would draw
 	# shadows through open corners and the apartment alley.

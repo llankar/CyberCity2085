@@ -49,8 +49,7 @@ var landing_hips := Vector3.ZERO
 var hand_props: Node3D
 var arrival := false
 var arrival_transform := Transform3D.IDENTITY
-var previous_visibility := {}
-var previous_finish := {}
+var props_were_visible := false
 var curl_meshes: Array[MeshInstance3D] = []
 var coat_folds: Dictionary[MeshInstance3D, int] = {}
 var shoulders := {}
@@ -382,8 +381,7 @@ func catalogue_pose(impact: float) -> void:
 		var palm := deformation * Vector3(-.434,1.052,.204)
 		var frame := source.get_bone_global_pose(joints.HandR).basis
 		if arrival:
-			frame = preload("res://scripts/studio_materials.gd").arrival_basis()
-			palm += Vector3(.016,.099,-.005)
+			frame = Basis(Vector3.RIGHT,.08)
 		arrival_transform = Transform3D(frame,palm*BODY_SCALE)
 		if hand_props:
 			hand_props.transform = arrival_transform
@@ -447,23 +445,12 @@ func set_arrival(enabled: bool) -> void:
 	for part in curl_meshes:
 		part.set_blend_shape_value(part.find_blend_shape_by_name("Curl"),1.0 if enabled else 0.0)
 		part.set_blend_shape_value(part.find_blend_shape_by_name("RelaxR"),0.0 if enabled else 1.0)
-	if not hand_props:
-		sync_pose()
-		return
-	for prop: Node3D in get_parent().get_meta("drawn_equipment",[]):
+	if hand_props:
 		if enabled:
-			previous_visibility[prop] = prop.visible
-			prop.show()
-			if prop is MeshInstance3D:
-				previous_finish[prop] = prop.material_override
-				prop.material_override = preload("res://scripts/studio_materials.gd").arrival_finish()
+			props_were_visible = hand_props.visible
+			hand_props.hide()
 		else:
-			prop.visible = previous_visibility[prop]
-			if prop is MeshInstance3D:
-				prop.material_override = previous_finish[prop]
-	if not enabled:
-		previous_visibility.clear()
-		previous_finish.clear()
+			hand_props.visible = props_were_visible
 	sync_pose()
 
 func _process(delta: float) -> void:

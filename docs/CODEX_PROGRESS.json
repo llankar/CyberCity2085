@@ -859,7 +859,9 @@
         "godot/combat_missions_ui/shaders/studio_rubble.gdshader",
         "godot/combat_missions_ui/shaders/studio_bus.gdshader",
         "godot/combat_missions_ui/scripts/studio_stall.gd",
-        "godot/combat_missions_ui/shaders/studio_stall.gdshader"
+        "godot/combat_missions_ui/shaders/studio_stall.gdshader",
+        "godot/combat_missions_ui/scripts/studio_arrival_prop.gd",
+        "godot/combat_missions_ui/shaders/studio_arrival_prop.gdshader"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -941,7 +943,8 @@
         "v230. 9 passed, 0 failed or skipped, 137 deselected. Rook and Oracle full figure frames 9-18, 404 floor rays each, board reveal.",
         "v231. 6 passed, 0 failed or skipped, 142 deselected. Wraith-7 full figure frames 9-18, 404 floor rays, board reveal.",
         "v232. 6 passed, 0 failed or skipped, 144 deselected. Longshot full figure frames 9-18, 404 floor rays, board reveal.",
-        "v233. 6 passed, 0 failed or skipped, 146 deselected. Rook and Oracle full figure frames 9-18, 404 floor rays, board reveal."
+        "v233. 6 passed, 0 failed or skipped, 146 deselected. Rook and Oracle full figure frames 9-18, 404 floor rays, board reveal.",
+        "v234. 14 passed. Rigid arrival prop, skip, bypass, rig and mission return. See cinematic_cast.md."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -1037,7 +1040,14 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook232.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/flood233rook.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs233.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/flood233oracle.mp4"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/flood233oracle.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/plaza234final.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs234.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/line234.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/robot234b.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle234.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot234.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null234.png"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -1116,7 +1126,8 @@
         "v230. Inspect ground softness and Wraith-7 in Burned Market Block 07.",
         "v231. Inspect reactor highlights and Longshot in Collapsed Overpass 08.",
         "v232. Inspect paving and Rook in Flooded Civic Square 09.",
-        "v233. Inspect Rook at Scavenger Plaza 10 and collar highlights."
+        "v233. Inspect Rook at Scavenger Plaza 10 and collar highlights.",
+        "v234. Review tight end frames and Scavenger Plaza 10 stalls."
       ]
     },
     {

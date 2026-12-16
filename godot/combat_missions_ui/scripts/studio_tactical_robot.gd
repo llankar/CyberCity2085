@@ -162,12 +162,8 @@ func sync_pose(delta := 0.) -> void:
 		var lift := .035*sin(phase+.6) if walking else 0.
 		parts.ForearmR.global_basis = frame * Basis(Vector3.RIGHT,-2.21+lift)
 		var hand: Vector3 = source.to_local(parts.ForearmR.to_global(Vector3(0,-.415,0)))
-		var prop_frame := preload("res://scripts/studio_materials.gd").arrival_basis()
-		# The rigid gauntlet is wider and deeper than the human glove.
-		# Use the mechanical palm as the centre of the cinematic mount.
 		var mount := Basis(Vector3.RIGHT,lift)
-		arrival_transform = Transform3D(mount*Basis(Vector3.RIGHT,-.23)*prop_frame*1.58,
-				hand+mount*Vector3(.034,.151,.034))
+		arrival_transform = Transform3D(mount*Basis(Vector3.RIGHT,-.11)*1.58,hand)
 
 func pose_hands(phase: float, walking: bool, weight: float) -> void:
 	# Resolve each hinge from the sampled clip time so a seek or a skipped
