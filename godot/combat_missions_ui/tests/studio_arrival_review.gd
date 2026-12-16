@@ -37,6 +37,25 @@ func run() -> void:
 	var surfaces := {}
 	var foundations: Array = intro.foundations.duplicate()
 	var contacts: Array = intro.industrial.shadows.duplicate()
+	if "--check-switchgear" in args:
+		if intro.industrial.slots.size() != 2:
+			push_error("Missing substation cabinet or console")
+			quit(1)
+			return
+		for part: MeshInstance3D in intro.industrial.slots:
+			var side: int = intro.industrial.slots[part]
+			var finish := part.get_surface_override_material(side) as ShaderMaterial
+			if not finish or not finish.get_shader_parameter("grain") or (
+					finish.get_shader_parameter("cabinet") != part.name.ends_with("_console")):
+				push_error("Invalid substation finish")
+				quit(1)
+				return
+			for i in part.mesh.get_surface_count():
+				if i != side and part.get_surface_override_material(i):
+					push_error("Substation artwork replaced")
+					quit(1)
+					return
+			surfaces[part] = [side]
 	if "--check-chambers" in args:
 		var chambers := 0
 		var collars := 0

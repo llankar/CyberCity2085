@@ -189,6 +189,20 @@ def test_arrival_pavement_under_cutaway(tmp_path, filename, actor):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_substation_arrival_grating_and_cabinet_return(tmp_path):
+    from PIL import Image, ImageStat
+
+    frame = closing_frame(tmp_path, "city_industrial_power_substation.png", "null",
+                          "--check-apron", "--check-switchgear")
+    with Image.open(tmp_path / "shot-0.54.png") as shot:
+        # Inside the former wall footprint, clear of the red ground lights.
+        grate = shot.crop((1660, 770, 1730, 850)).convert("L")
+        assert ImageStat.Stat(grate).stddev[0] > 6
+    front = frame.crop((205, 274, 480, 442))
+    assert sum(b > 100 and g > r+30 for r, g, b in front.getdata()) > 60
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_metro_arrival_platform_and_return(tmp_path):
     from PIL import Image, ImageStat
 

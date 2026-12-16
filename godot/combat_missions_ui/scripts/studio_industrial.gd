@@ -4,6 +4,25 @@ const Surfaces = preload("res://scripts/studio_materials.gd")
 var slots: Dictionary = {}
 var shadows: Array[MeshInstance3D] = []
 
+func dress_switchgear(part: MeshInstance3D) -> void:
+	if part.name not in [&"Batch_Occludable_west_console",&"Batch_Occludable_west_substation"]:
+		return
+	for i in part.mesh.get_surface_count():
+		var source := part.get_active_material(i) as BaseMaterial3D
+		if not source or source.resource_name != "Substation switchgear casing weathered":
+			continue
+		if part.get_surface_override_material(i):
+			return
+		var finish := ShaderMaterial.new()
+		finish.shader = preload("res://shaders/studio_switchgear.gdshader")
+		finish.set_shader_parameter("grain",Surfaces.texture_for("alloy"))
+		finish.set_shader_parameter("cabinet",part.name.ends_with("_console"))
+		finish.set_shader_parameter("centre",part.get_aabb().get_center())
+		finish.set_shader_parameter("extent",part.get_aabb().size*.5)
+		part.set_surface_override_material(i,finish)
+		slots[part] = i
+		return
+
 func dress_chamber(part: MeshInstance3D, origin: Vector3) -> void:
 	if "_pods north_pods " not in str(part.name) or part.global_position.distance_to(origin) > 8.:
 		return

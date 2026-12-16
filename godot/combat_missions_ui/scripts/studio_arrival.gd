@@ -212,9 +212,13 @@ func dress_scenery(stage: SubViewport) -> void:
 			floor_name = "Original avenue pavement"
 		"city-transit-city-transit-metro-interchange":
 			floor_name = "Original interior floor"
+		"city-industrial-city-industrial-power-substation":
+			floor_name = "Substation source ground"
 	for part: MeshInstance3D in stage.find_children("*","MeshInstance3D",true,false):
 		if not part.is_visible_in_tree() or part.material_override or not part.mesh:
 			continue
+		if map_key == "city-industrial-city-industrial-power-substation":
+			industrial.dress_switchgear(part)
 		if map_key == "city-interior-city-interior-blacksite-lab":
 			industrial.dress_chamber(part,actor.global_position)
 		if map_key in ["city-industrial-city-industrial-data-vault","city-industrial-city-industrial-dockside-terminal"]:
@@ -282,8 +286,9 @@ func dress_scenery(stage: SubViewport) -> void:
 		if (not apron and source and source.albedo_texture and not part.material_overlay
 				and not floor_name.is_empty() and part.name == "Plane" and source.resource_name == floor_name):
 			var tiles := ShaderMaterial.new()
-			if map_key == "city-transit-city-transit-metro-interchange":
-				tiles.shader = preload("res://shaders/studio_platform.gdshader")
+			if floor_name in ["Original interior floor","Substation source ground"]:
+				tiles.shader = (preload("res://shaders/studio_substation.gdshader") if floor_name == "Substation source ground"
+					else preload("res://shaders/studio_platform.gdshader"))
 				tiles.set_shader_parameter("steel",preload("res://scripts/studio_materials.gd").texture_for("alloy"))
 			else:
 				tiles.shader = preload("res://shaders/studio_apron.gdshader")

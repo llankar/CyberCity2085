@@ -1107,3 +1107,7 @@ Split the rectangular proxies into rounded individual pads during arrival. Prese
 ### Metro Interchange v175
 
 Traced the blur to the north edge of the west track bed. Limited a worn platform overlay to the affected footprint. Checked the painted edge and studs in the entry frame and the overlay removal on return. Reviewed 20 samples of the 111-frame 1080p24 silent film including reveal after frame 101. Adjacent paving still soft. Gallery hashes verified across 122 entries, no full campaign run or artistic signoff. Controller calibration unavailable.
+
+### Power Substation v176
+
+Ray at 90 percent width and 77 percent height hit the blurred west wall footprint. Installed a local grating and console trim. Lit the two casing surfaces and left the original top artwork untouched. Reviewed 20 samples of the 111-frame 1080p24 silent film including return and checked removal of overrides. Ground artwork still soft. Gallery hashes verified across 122 entries, no full campaign run or artistic signoff. Controller calibration unavailable.

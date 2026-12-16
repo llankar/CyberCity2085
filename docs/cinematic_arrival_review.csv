@@ -15,7 +15,7 @@ city-exterior-city-exterior-waterfront-docks,oracle,95a598e164a89ffe297abafe4b21
 city-industrial-city-industrial-data-vault,rook,c6329271f7e7d779c78488e48e4477842b5b11427167eeee421f88e655665c70,MOTION_PENDING,Caisse ventilee et eclairage bleu. Verifier le dessus du coffre.
 city-industrial-city-industrial-dockside-terminal,oracle,b7a94e38454a4d4a3f4e9f2d05aa651f061ff3452676e269c2da4596be165b46,MOTION_PENDING,Chariot peint et ombres des roues. Marques jaunes au sol encore floues.
 city-industrial-city-industrial-factory-floor,rook,9ab40feb733c6e6dd0733ef32855563fa63ae2c23efcbf981c8452b80f150948,MOTION_PENDING,Cuir et bordure du col lisibles.
-city-industrial-city-industrial-power-substation,null,0ae5088a08e8197c3877eb7fd0109f7a0ba8c3de21f46168c3d88c25d36eea71,REWORK,Tache floue en bas à droite au départ.
+city-industrial-city-industrial-power-substation,null,42955dee319ce99613af6637c8a5140bac42c4c2b569c32ac005e46a161e4e14,MOTION_PENDING,Grille ouest et coffrets eclaires. Revoir la nettete des motifs au sol.
 city-industrial-city-industrial-security-checkpoint,rook,7d6064d890943a6b642072f38e4e09f05f897fed74fec9b4a3c166e1fd2eda5c,MOTION_PENDING,Col vert détaché du sol bleu.
 city-industrial-city-industrial-service-tunnel,rook,12fa37235a4c8608ffce230c2b1fac115aaf4eca9961f0fcd1f5bb9bf01386f2,MOTION_PENDING,Vert bien détaché des murs bleus.
 city-industrial-city-industrial-warehouse-floor,null,9671ef519992d4714d1a3f066665047975ccd1c9b0582acf724013ab147e4a25,MOTION_PENDING,Galons distincts des lignes au sol.
