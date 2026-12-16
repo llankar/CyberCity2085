@@ -92,7 +92,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 	var magenta := filename == "female08_studio.glb"
 	var violet := filename in ["female29_studio.glb","female39_studio.glb"]
 	var receiver := filename == "female02_studio.glb"
-	var lime := filename == "female44_studio.glb"
+	var lime := filename in ["female44_studio.glb","female04_studio.glb"]
+	var tag := filename == "female04_studio.glb"
 	if magenta or violet or lime or receiver:
 		filename = "null_studio.glb"
 	var steel_blue := filename == "male07_studio.glb"
@@ -195,6 +196,13 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 						"oracle_studio.glb":Color("#bb9254"),"null_studio.glb":Color("#548498")}
 				knit.set_shader_parameter("trim",Color("#40879a") if slate else trim[filename])
 				model.material_override = knit
+			elif tag and model.name == "Stud tag lens":
+				var lens := StandardMaterial3D.new()
+				lens.albedo_color = Color("#99f01e")
+				lens.emission_enabled = true
+				lens.emission = Color("#8dff11")
+				lens.emission_energy_multiplier = .8
+				model.material_override = lens
 			elif receiver and model.name == "Stud receiver inset":
 				var led := StandardMaterial3D.new()
 				led.albedo_color = Color("#20ddc6")

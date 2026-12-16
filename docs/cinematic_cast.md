@@ -2607,3 +2607,25 @@ tests/studio_takes.gd with the female02 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female02_face.png.
 
 Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of pale teal eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve cool olive fair skin, narrow chin, angular cheekbones, small freckles over cheeks and nose, slanted brows, softly muted lips. Pull all dark mauve hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing, no headset.
+
+### v327 - Arcade agent_female_04
+
+Female Static, Samurai-25 and Psi-17 use this Arcade face with their
+equipped items. The bright chest tag is fitted over the knitted base
+layer. The ponytail and face framing strands sway across the turn.
+The paneling around the collar is bulkier than the drawing and the
+hair ends still need softer shapes. Artistic sign-off pending.
+Reviewed the GPU arrival for Static in Police Records. Both captures
+contain 168 frames at 24 fps and 1920x1080. The subtitles sit below the
+pendant in the final capture.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female04_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female04.blend reopened with 302 matching meshes, packed face and 17
+bones. Run res://scenes/female04_studio.tscn or capture via
+tests/studio_takes.gd with the female04 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female04_face.png.
+
+Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of pine green eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve light olive complexion, oval silhouette, gently broad cheekbones, small rounded chin, defined nose, dark subtle eyebrows and neutral brick pink lips. Pull all dark hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing.
