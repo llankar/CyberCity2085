@@ -97,6 +97,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 				skin_material.set_shader_parameter("complexion", Vector3(.65,.402,.262))
 				skin_material.set_shader_parameter("bounce", .205)
 			if filename == "oracle_studio.glb":
+				skin_material.set_shader_parameter("neck_grain",true)
 				skin_material.set_shader_parameter("complexion", Vector3(.565,.345,.216))
 				skin_material.set_shader_parameter("bounce", .153)
 			if filename == "longshot_studio.glb":

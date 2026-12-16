@@ -293,6 +293,34 @@ def test_longshot_bridge_arm_and_temple_fade(tmp_path):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_oracle_neck_grain_is_not_streaked(tmp_path):
+    from PIL import Image, ImageChops, ImageStat
+
+    engine = find_godot_executable()
+    if not engine:
+        pytest.skip("Godot is required")
+    frame = tmp_path / "profile.png"
+    result = subprocess.run(
+        [engine, "--audio-driver", "Dummy", "--resolution", "960x540",
+         "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--script",
+         "res://tests/studio_oracle_neck.gd", "--", str(frame)],
+        capture_output=True, text=True, timeout=90,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "SHADER ERROR" not in log and "SCRIPT ERROR" not in log, log
+    with Image.open(frame) as shot:
+        grey = shot.convert("L")
+        # Compare two-pixel differences below the ear, clear of the beard.
+        horizontal, vertical = (
+            ImageStat.Stat(ImageChops.difference(grey, ImageChops.offset(grey, dx, dy))
+                           .crop((260, 225, 336, 313))).mean[0]
+            for dx, dy in ((2, 0), (0, 2))
+        )
+        assert .7 < vertical < 2.8
+        assert .7 < horizontal / vertical < 1.5
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 @pytest.mark.parametrize("script, marker, size", [
     ("studio_oracle_lining", "ORACLE_COLLAR 168 leaks=0", "1920x1080"),
     ("studio_oracle_jaw", "ORACLE_JAW 168 lost=0", "960x540"),

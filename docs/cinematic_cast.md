@@ -1183,3 +1183,7 @@ Resculpted the sides of the neck after subdivision in Oracle.blend and exported 
 ### Oracle earrings v194
 
 The profile camera revealed floating hoops. Moved both forward 12 mm, up 2 mm and inward 3.1 mm. The previous nearest sampled lobe gap was 7.10 mm. The new contact test passes on both sides within 1.5 mm and verifies lower clearance above 5 mm. Reviewed colour and clay at 0, 3.2 and 5.5 seconds from each side. Both hoops track the lobes clear of the collar. Both dialogue movies decode to 168 frames at 1080p24. No artistic signoff yet.
+
+### Oracle neck material v195
+
+Used 3D noise in rest space below the ear. The horizontal to vertical two-pixel luminance difference ratio at 3.2 seconds changed from 0.47 to 1.16. GPU test studio_oracle_neck.gd isolates the same area. Reviewed six dialogue frames, the clay and Arcade comparison, tactical frame 90 and the board reveal. Oracle still has a more compact crest and wider collar opening than male_16. The v194 clay film uses the same geometry. Colour 168 frames and arrival 111 frames, silent 1080p24. GPU selection 50 passed, 263 deselected. Controller USB setup failed. Previous full 122/122 native matrix predates this model, 0/122 intros and 0/5 characters signed off, 0/9 tasks complete. Full animation coverage unverified.

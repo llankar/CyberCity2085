@@ -436,7 +436,8 @@
         "godot/combat_missions_ui/shaders/studio_ramp.gdshader",
         "godot/combat_missions_ui/shaders/studio_feeder.gdshader",
         "godot/combat_missions_ui/shaders/studio_civic_glass.gdshader",
-        "experiments/2d_to_3d/oracle_studio.py"
+        "experiments/2d_to_3d/oracle_studio.py",
+        "godot/combat_missions_ui/tests/studio_oracle_neck.gd"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -510,7 +511,8 @@
         "v191. 5 GPU tests passed, 305 deselected. 122 strip hashes verified.",
         "v192. 5 GPU tests passed, 305 deselected. 122 strip hashes verified. Oracle 404 floor rays and board reveal.",
         "v193. 48 Oracle tests passed, 263 deselected. Colour and clay 168 frames each. Tactical 111 frames.",
-        "v194. Hoop contact test failed on old GLB at 7.10 mm, passed on new GLB, 187 deselected. Two profiles at three poses each in colour and clay."
+        "v194. Hoop contact test failed on old GLB at 7.10 mm, passed on new GLB, 187 deselected. Two profiles at three poses each in colour and clay.",
+        "v195. GPU Oracle selection 50 passed, 263 deselected. 404 floor rays and board reveal."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -584,7 +586,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null191.mp4, safe191.mp4, null191detail010.png, safe191detail012.png, arrival-gpu-35/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/safe192c.mp4, safe192cchair.png, safe192bdetail012.png, oracle192coat.png, arrival-gpu-36/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle193hd-color.mp4, oracle193hd-clay.mp4, bare193.png, sides193.png, safe193.mp4, turn193.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle194hd-color.mp4, oracle194hd-clay.mp4, sides194.png, others194.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle194hd-color.mp4, oracle194hd-clay.mp4, sides194.png, others194.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle195hd-color.mp4, oracle194hd-clay.mp4, arcade195.png, grain195b.png, turn195.png, safe195.mp4"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -654,7 +657,8 @@
         "v191. Review rug and frame contact in the Oracle refuge, further maps.",
         "v192. Improve soft carpet and inspect Oracle neck shading behind jaw.",
         "v193. Attach the floating hoops to the lobes and soften stretched skin grain.",
-        "v194. Inspect skin grain in lateral motion."
+        "v194. Inspect skin grain in lateral motion.",
+        "v195. Revisit the compact crest, collar opening and temple hairs against Arcade."
       ]
     },
     {
@@ -1198,7 +1202,8 @@
         "godot/combat_missions_ui/tests/studio_fringe.gd",
         "experiments/2d_to_3d/studio_cloth_detail.py",
         "godot/combat_missions_ui/scripts/studio_tactical_actor.gd",
-        "godot/combat_missions_ui/tests/studio_oracle_jaw.gd"
+        "godot/combat_missions_ui/tests/studio_oracle_jaw.gd",
+        "godot/combat_missions_ui/tests/studio_oracle_neck.gd"
       ],
       "tests": [
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 28 passed, 0 failed or skipped. Colour and clay films, 168 frames at 1920x1080. Frames 0,31,74,89,118,167 and colour/clay comparison at 2.4s.",
@@ -1226,7 +1231,8 @@
         "11 passed, 274 deselected. Jaw mask 168 frames at 960x540, rear flap 168 at 1080p.",
         "56 passed, 231 deselected including hair binding, clavicle lighting and Holo Square.",
         "v193. 48 Oracle tests passed, 263 deselected. Colour and clay 168 frames each. Tactical 111 frames.",
-        "v194. Hoop contact test failed on old GLB at 7.10 mm, passed on new GLB, 187 deselected. Two profiles at three poses each in colour and clay."
+        "v194. Hoop contact test failed on old GLB at 7.10 mm, passed on new GLB, 187 deselected. Two profiles at three poses each in colour and clay.",
+        "v195. GPU Oracle selection 50 passed, 263 deselected. 404 floor rays and board reveal."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend",
@@ -1258,7 +1264,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v159i-hd.mp4 and oracle-v159i-hd-clay.mp4, arcade159i.png, start159.png, Oracle.blend",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v160-hd.mp4 and oracle-v160-hd-clay.mp4, arcade160.png, compare160b.png, walk159oracle.png, Oracle.blend",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle193hd-color.mp4, oracle193hd-clay.mp4, bare193.png, sides193.png, safe193.mp4, turn193.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle194hd-color.mp4, oracle194hd-clay.mp4, sides194.png, others194.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle194hd-color.mp4, oracle194hd-clay.mp4, sides194.png, others194.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle195hd-color.mp4, oracle194hd-clay.mp4, arcade195.png, grain195b.png, turn195.png, safe195.mp4"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -1286,7 +1293,8 @@
         "Check collar in tactical movement, reduce crest volume and revisit neck shadow.",
         "Cool strands remain thick, lighting and shoulder garment need full tactical review.",
         "v193. Attach the floating hoops to the lobes and soften stretched skin grain.",
-        "v194. Inspect skin grain in lateral motion."
+        "v194. Inspect skin grain in lateral motion.",
+        "v195. Revisit the compact crest, collar opening and temple hairs against Arcade."
       ]
     },
     {

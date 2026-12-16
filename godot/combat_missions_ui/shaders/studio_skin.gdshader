@@ -6,6 +6,7 @@ render_mode depth_prepass_alpha;
 uniform sampler2D portrait : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D shoulder_ink : filter_linear_mipmap_anisotropic, repeat_disable;
 uniform bool has_ink;
+uniform bool neck_grain;
 uniform vec3 complexion = vec3(.51,.305,.212);
 uniform float bounce = .11;
 uniform vec3 lid_center;
@@ -25,7 +26,6 @@ float skin_noise(vec2 p) {
 	return mix(mix(grain(cell),grain(cell+vec2(1,0)),t.x),
 		mix(grain(cell+vec2(0,1)),grain(cell+vec2(1)),t.x),t.y)-.5;
 }
-#ifdef TACTICAL
 // Interpolate adjacent noise slices in rest space. The surface can turn
 // through the field without changing projection at the shoulder ridge.
 float dermis(vec3 p) {
@@ -34,7 +34,6 @@ float dermis(vec3 p) {
 	return mix(skin_noise(p.xy+offset*z),skin_noise(p.xy+offset*(z+1.)),
 		smoothstep(0.,1.,fract(p.z)));
 }
-#endif
 void fragment(){
 #ifdef TACTICAL
 	ALPHA = 1.0;
@@ -80,6 +79,19 @@ void fragment(){
 	float grain_fade = 1.-smoothstep(.003,.008,length(fwidth(body_uv)));
 	float body_grain = skin_noise(body_uv*155.)*grain_fade;
 	float flush = skin_noise(body_uv*23.)+.55*body_grain;
+	// A frontal projection stretches sideways under the ear. Wrap the
+	// grain through the neck in the same rest coordinates as the sculpt.
+	if (neck_grain) {
+		vec3 neck = vec3(COLOR.r-.5,(COLOR.g-.2)*(.18/.19),rest_z);
+		float wrap = smoothstep(.034,.079,abs(neck.x))*(1.-smoothstep(.143,.24,abs(neck.x)));
+		wrap *= smoothstep(.32,.405,COLOR.g)*(1.-smoothstep(.615,.68,COLOR.g))*(1.-mask);
+		float pixel = max(length(dFdx(neck)),length(dFdy(neck)));
+		float stipple = dermis(neck*513.)*(1.-smoothstep(.001,.0035,pixel));
+		float fleck = dermis(neck.zxy*182.)*(1.-smoothstep(.003,.008,pixel));
+		detail = mix(detail,.125*stipple+.05*fleck,wrap);
+		body_grain = mix(body_grain,.65*fleck,wrap);
+		flush = mix(flush,.7*dermis(neck*36.)+.31*fleck,wrap);
+	}
 #ifdef TACTICAL
 	if (has_ink) {
 		vec3 arm = vec3(.44335*(UV.x-.5),COLOR.g*(.18/.19),rest_z);
