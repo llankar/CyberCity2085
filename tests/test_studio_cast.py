@@ -13,6 +13,43 @@ from game.ui.portraits import portrait_path_for_character
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+@pytest.mark.parametrize("phase,box", [
+    (.1, (765, 120, 854, 192)), (.6, (645, 113, 745, 211)),
+])
+def test_oracle_sleeve_covers_deltoid(tmp_path, phase, box):
+    from PIL import Image
+
+    engine = find_godot_executable()
+    catalogue = Path(os.environ.get(
+        "CYBERCITY_DEV_3D_CATALOGUE", "E:/CyberCity2085-3d-runtime/current-catalogue"
+    ))
+    if not engine or not (catalogue / "actors_3d/individual").is_dir():
+        pytest.skip("Godot and the native actor catalogue are required")
+    frame = tmp_path / "shoulder.png"
+    result = subprocess.run(
+        [engine, "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--quit-after", "100",
+         "res://scenes/studio_tactical_review.tscn", "--", f"--catalogue={catalogue.as_posix()}",
+         f"--capture={frame.as_posix()}", f"--sample={phase}", "--clip=Walk",
+         "--quarter", "--tailoring=oracle"],
+        capture_output=True, text=True, timeout=90,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "RETARGET oracle Walk 17" in log, log
+    assert "SHADER ERROR" not in log and "SCRIPT ERROR" not in log, log
+    with Image.open(frame) as image:
+        assert image.size == (2000, 800)
+        patch = image.crop(box).convert("RGB")
+        # A strip of warm skin appeared between olive canvas and dark piping.
+        assert sum(r > g+12 and g > b+4 and 45 < r < 165 and g < 95 and b < 68
+                   for r, g, b in patch.getdata()) < 8
+        assert sum(g > b+8 and abs(r-g) < 12 for r, g, b in patch.getdata()) > 500
+        if phase == .6:
+            # Enlarging the sleeve alone pushed it through the flap above.
+            flap = image.crop((678, 85, 716, 110)).convert("RGB")
+            assert sum(g-b > 15 for _, g, b in flap.getdata()) < 5
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_wraith_walking_armour_exposure(tmp_path):
     from PIL import Image
 
@@ -630,6 +667,30 @@ def test_knit_reaches_waist_and_necklace_extends_behind_neck(agent, knit, bindin
     for name in (necklace, necklace + " link"):
         chain = bounds(name)
         assert chain["min"][2] < -.04 and chain["max"][2] > .1
+
+
+@pytest.mark.parametrize("agent,low,high", [("null", .003, .006), ("oracle", .006, .011)])
+def test_sleeve_reach_is_local_and_keeps_hardware_rigid(agent, low, high):
+    meshes, vectors = facial_meshes(agent)
+    sides = []
+    for name, mesh in meshes.items():
+        for i, shape in enumerate(mesh.get("extras", {}).get("targetNames", [])):
+            if not shape.startswith("Reach"):
+                continue
+            assert name.split(".")[0] == "Jacket"
+            surface, = mesh["primitives"]
+            positions = vectors(surface["attributes"]["POSITION"], 3)
+            changes = vectors(surface["targets"][i]["POSITION"], 3)
+            sizes = []
+            for (x, y, _), (dx, dy, dz) in zip(positions, changes, strict=True):
+                length = (dx*dx + dy*dy + dz*dz)**.5
+                if length > .00001:
+                    assert 1.13 < y < 1.33
+                    assert shape == ("ReachL" if x > 0 else "ReachR")
+                    sizes.append(length)
+            assert low < max(sizes) < high
+            sides.append(shape)
+    assert sorted(sides) == ["ReachL", "ReachR"]
 
 
 def test_rook_shoulder_folds_stay_inside_the_front_panels():

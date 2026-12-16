@@ -56,7 +56,7 @@ func check_shot(actor: String) -> bool:
 				targets.append(eye.origin+gaze*1.48)
 			if targets[0].distance_to(targets[1]) > .008:
 				return false
-		if actor == "rook":
+		if actor in ["rook","oracle","null"]:
 			for side in ["L","R"]:
 				if not stage.shoulders.has(side):
 					return false
@@ -69,6 +69,10 @@ func check_shot(actor: String) -> bool:
 				pose[side] = value
 		poses[frame] = pose
 	stage.free()
+	if actor == "oracle" and (poses[75].L-poses[0].L < .18 or poses[0].R-poses[107].R < .18):
+		return false
+	if actor == "null" and (poses[48].L-poses[0].L < .18 or poses[119].R-poses[0].R < .18):
+		return false
 	if actor == "rook":
 		if poses[49].R-poses[0].R < .3 or poses[97].L-poses[0].L < .18:
 			return false

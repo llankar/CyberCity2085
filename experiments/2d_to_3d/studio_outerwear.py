@@ -170,7 +170,10 @@ def rain_harness(side, saddle, lining):
 
 def outfit(fabric, height, width, lining, *, quilted=False):
     shell("Undersuit",lambda x,y,z: y<3.45 and abs(x)<1.86,cloth,.005)
-    shell("Jacket gusset",lambda x,y,z: 1.53<abs(x)<2.78 and 4.04<y<5.68,lining,.004)
+    # Carry the oilskin underarm facing down into the sleeve. The outer
+    # deltoid rolls beyond the short gusset during the backward stride.
+    limit = 2.78 if quilted else 3.24
+    shell("Jacket gusset",lambda x,y,z: 1.53<abs(x)<limit and 4.04<y<5.68,lining,.004)
     shell("Trousers",lambda x,y,z: y<.7,cloth,.007)
     if quilted:
         scoop_neck()
@@ -332,6 +335,7 @@ def outfit(fabric, height, width, lining, *, quilted=False):
             if not quilted:
                 # The flap and patch share the same shoulder ease.
                 r += .075*smooth(.65,.94,u)
+                x += .098*smooth(.77,.94,u)*math.exp(-((t-.56)/.17)**2)
             y = 4.87+(1.02+r)*math.cos(a)-.71*roll**2-.12*u**10-.18*roll
             inside = smooth(.25,0,u)
             x += (.235 if quilted else .265)*inside
@@ -349,6 +353,11 @@ def outfit(fabric, height, width, lining, *, quilted=False):
                 path = [saddle(u-.083*smooth(.16,.33,min(t,1-t)),t,.064)
                         for t in np.linspace(0,1,58)]
                 tube("Shoulder return",path,.025,edge,shoulder)
+            elif u > .98:
+                # Bind the actual flap edge instead of the narrower shell
+                # beneath it. Follow the return down into the underarm.
+                path = [saddle(.95,t,.125) for t in np.linspace(.30,.97,58)]
+                tube("Welt",path,.029,edge,shoulder)
             else:
                 tube("Welt",[saddle(u,t,.064) for t in np.linspace(0,1,58)],.029,edge,shoulder)
         strip("Webbing",.22,.43,.12,.99,.085,edge)

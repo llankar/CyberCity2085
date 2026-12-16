@@ -1,10 +1,7 @@
 ﻿extends "res://scripts/studio_human.gd"
 
-var shoulders := {}
-
 func _ready() -> void:
 	setup_human("rook_studio.glb", Vector2(.512,.758), .355, Color("#34ff94"))
-	shoulders = shoulder_panels(self)
 
 func pose(t: float) -> void:
 	var push := smoothstep(.1,6.6,t)

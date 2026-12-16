@@ -12,8 +12,9 @@ func pose(t: float) -> void:
 	var recognise := accent(t,3.6,4.45,5.35)
 	var breath := sin(t*1.52)
 	turn("Chest",Vector3(.013*breath,-.11+.073*turn_in,0))
-	turn("ArmL",Vector3(-.12,0,-.44))
-	turn("ArmR",Vector3(-.21,0,.4))
+	turn("ArmL",Vector3(-.12-.14*hearing,0,-.44))
+	turn("ArmR",Vector3(-.21+.15*recognise,0,.4))
+	gather_shoulders(skeleton,shoulders)
 	turn("Neck",Vector3(.04*listen,-.038,.017))
 	turn("Head",Vector3(.09-.08*turn_in+.02*breath-.044*hearing,
 			-.23+.36*turn_in-.12*listen-.04*hearing,.056*listen+.07*hearing))

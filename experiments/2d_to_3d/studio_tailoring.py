@@ -34,6 +34,20 @@ def shoulder(x, y, z):
     return {"Chest": 1-arm, "ArmL" if x > 0 else "ArmR": arm}
 
 
+def reach_shape(obj, side, folds):
+    # Solidify duplicates the pattern for the lining. Both faces need
+    # identical displacements or they split when the arm swings.
+    folds = np.asarray(folds).reshape(-1,3)
+    assert len(obj.data.vertices) == 2*len(folds)
+    obj.shape_key_add(name="Basis")
+    reach = obj.shape_key_add(name="Reach"+("L" if side > 0 else "R"))
+    for i, vertex in enumerate(reach.data):
+        dx,dy,dz = folds[i % len(folds)]*.1
+        vertex.co.x += dx
+        vertex.co.y -= dz
+        vertex.co.z += dy
+
+
 def sleeve(side, fabric, lapel, ink, *, cut="leather"):
     root = np.array([1.90,5.25,.10])
     elbow = np.array([3.13,3.49,.13])
@@ -50,7 +64,7 @@ def sleeve(side, fabric, lapel, ink, *, cut="leather"):
         chest = (1-smooth(-2.04,-1.32,d))*.43
         return {"Chest": chest, "Arm"+suffix: 1-chest-forearm, "Forearm"+suffix: forearm}
 
-    def ring(t, lift=0):
+    def ring(t, lift=0, reach=0):
         # Round the inside of the bend rather than intersecting two cylinders.
         k = smooth(.68,1.32,t)
         tangent = upper*(1-k)+lower*k
@@ -81,8 +95,26 @@ def sleeve(side, fabric, lapel, ink, *, cut="leather"):
                 fold += .037*abs(math.sin(4*a+11*t)*math.sin(4*a-11*t))**.62
             elif cut == "oilskin":
                 fold += .034*stress*math.cos(20*t-3*a)+.019*math.sin(11*a+4*t)
+                # Roll the sleeve head over the gusset on the outer arm.
+                # Leave the inner seam flat where it passes the chest.
+                fold += .082*math.exp(-((t-.23)/.17)**2)*max(0,-math.cos(a))**2
             if cut != "leather":
                 fold *= smooth(1.81,1.63,t)
+            if reach:
+                # Pin the root, elbow patch and both longitudinal seams.
+                # Draw fabric diagonally across the outside of the biceps.
+                outside = smooth(.79,2.1,a)*smooth(6.14,4.55,a)
+                gate = smooth(.29,.48,t)*smooth(1.03,.86,t)*outside
+                bend_line = t-.59-.138*math.sin(a+.28*side)
+                if cut == "quilted":
+                    # The batting compresses in broad, shallow rolls.
+                    relief = .049*math.exp(-(bend_line/.103)**2)
+                    relief -= .032*math.exp(-((bend_line-.138)/.073)**2)
+                else:
+                    relief = .078*math.exp(-(bend_line/.067)**2)
+                    relief -= .042*math.exp(-((bend_line-.078)/.044)**2)
+                    relief += .047*math.exp(-((t-.805+.084*math.cos(2*a))/.061)**2)
+                fold += reach*gate*relief
             r = radius+lift+fold+.016*math.sin(7*a-4*t)
             p = center+r*(math.cos(a)*u+math.sin(a)*v)
             points.append((side*p[0],p[1],p[2]))
@@ -96,9 +128,15 @@ def sleeve(side, fabric, lapel, ink, *, cut="leather"):
         obj = grid(name,panel,mat,bend)
         fabric_uv(obj,panel)
         apply(obj,"SOLIDIFY",thickness=.005,offset=0)
+        return obj
 
     rows = [ring(t) for t in np.linspace(.03,1.87,96)]
-    wrap("Jacket",rows,fabric)
+    jacket_mesh = wrap("Jacket",rows,fabric)
+    if cut != "leather":
+        reached = [ring(t,reach=1) for t in np.linspace(.03,1.87,96)]
+        folds = np.array(reached)-np.array(rows)
+        folds = np.concatenate((folds,folds[:,:1]),axis=1)
+        reach_shape(jacket_mesh,side,folds if side > 0 else folds[:,::-1])
     for i in [3,5]:
         tube("Sleeve seam",[row[i] for row in rows],.019,lapel,bend)
     cuff = [ring(t,.038) for t in np.linspace(1.69,1.89,14)]
@@ -233,16 +271,7 @@ def jacket(side, green, lapel, ink, amber):
     obj = grid("Jacket saddle",cap,green,shoulder)
     fabric_uv(obj,cap)
     apply(obj,"SOLIDIFY",thickness=.009,offset=0)
-    # Solidify duplicates the pattern for the lining. Both faces need
-    # identical displacements or they split when the arm swings.
-    assert len(obj.data.vertices) == 2*len(pattern)
-    obj.shape_key_add(name="Basis")
-    reach = obj.shape_key_add(name="Reach"+("L" if side > 0 else "R"))
-    for i, vertex in enumerate(reach.data):
-        dx,dy,dz = folds[i % len(pattern)]*.1
-        vertex.co.x += dx
-        vertex.co.y -= dz
-        vertex.co.z += dy
+    reach_shape(obj,side,folds)
     for f, r, mat in [(.72,.035,ink),(.68,.009,thread),(.76,.009,thread),(.99,.035,lapel)]:
         tube("Yoke piping",[saddle(f,t,.052) for t in np.linspace(.02,.995,64)],r,mat,shoulder)
     tube("Shoulder seam",[saddle(f,1,.053) for f in np.linspace(0,1,48)],.033,ink,shoulder)

@@ -3,6 +3,7 @@ const Surfaces = preload("res://scripts/studio_materials.gd")
 var skeleton: Skeleton3D
 var face: MeshInstance3D
 var fringe: Array[MeshInstance3D] = []
+var shoulders := {}
 var skin := ShaderMaterial.new()
 var enamel: Array[StandardMaterial3D] = []
 
@@ -18,6 +19,7 @@ func setup_human(filename: String, lip_center := Vector2(.5,.706), span := .295,
 			if finish and finish.vertex_color_use_as_albedo:
 				enamel.append(finish)
 	fringe = moving_locks(actor)
+	shoulders = shoulder_panels(actor)
 	if face == null:
 		push_error("Missing portrait morphs")
 		get_tree().quit(1)
@@ -27,7 +29,7 @@ func setup_human(filename: String, lip_center := Vector2(.5,.706), span := .295,
 
 static func shoulder_panels(actor: Node3D) -> Dictionary:
 	var panels := {}
-	for panel: MeshInstance3D in actor.find_children("Jacket saddle*","MeshInstance3D",true,false):
+	for panel: MeshInstance3D in actor.find_children("Jacket*","MeshInstance3D",true,false):
 		for side in ["L","R"]:
 			if panel.get_blend_shape_count() and panel.find_blend_shape_by_name("Reach"+side) >= 0:
 				panels[side] = panel

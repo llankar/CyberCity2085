@@ -17,8 +17,9 @@ func pose(t: float) -> void:
 	sway(fringe,.23+.88*swing-.19*return_arc+drift,
 			.29+1.04*sin(4.45*trail)*exp(-1.27*trail)-.32*return_arc+drift)
 	turn("Chest",Vector3(.01*sin(t*1.82),-.23+.12*lift,0))
-	turn("ArmL",Vector3(-.12,0,-.43))
-	turn("ArmR",Vector3(.07,0,.39))
+	turn("ArmL",Vector3(-.12-.13*lift,0,-.43))
+	turn("ArmR",Vector3(.07-.18*resolve,0,.39))
+	gather_shoulders(skeleton,shoulders)
 	turn("Neck",Vector3(.021,0,.035))
 	var listen := accent(t,2.84,3.35,4.2)
 	var ask := accent(t,3.88,4.79,5.84)
