@@ -2,7 +2,7 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
-**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Quarante groupes publies et verifies jusqu'a a905f6545. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Quarante et un groupes publies et verifies jusqu'a 9f6a526c9. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
 - CINE-MATERIALS / CINE-ORACLE-STUDIO IN_PROGRESS. v158. Oracle, clavicules sculptees et creux du cou. 6 tests passes. Relief trop discret en lumiere.
 
