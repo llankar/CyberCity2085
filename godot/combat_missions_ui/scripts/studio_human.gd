@@ -25,6 +25,28 @@ func setup_human(filename: String, lip_center := Vector2(.5,.706), span := .295,
 	setup_stage(tint)
 	print("STUDIO_READY ", face.name, " ", skeleton.get_bone_count())
 
+static func shoulder_panels(actor: Node3D) -> Dictionary:
+	var panels := {}
+	for panel: MeshInstance3D in actor.find_children("Jacket saddle*","MeshInstance3D",true,false):
+		for side in ["L","R"]:
+			if panel.get_blend_shape_count() and panel.find_blend_shape_by_name("Reach"+side) >= 0:
+				panels[side] = panel
+	return panels
+
+static func gather_shoulders(rig: Skeleton3D, panels: Dictionary) -> void:
+	if panels.is_empty():
+		return
+	# Measure the elbow in chest space so leaning or turning does not
+	# compress both sleeves. Use the final pose, including blended stops.
+	var chest := rig.find_bone("Chest")
+	var local := rig.get_bone_global_rest(chest).basis * rig.get_bone_global_pose(chest).basis.inverse()
+	for side: String in panels:
+		var arm := rig.get_bone_global_pose(rig.find_bone("Arm"+side)).origin
+		var elbow := rig.get_bone_global_pose(rig.find_bone("Forearm"+side)).origin
+		var reach := (local*(elbow-arm).normalized()).z
+		var panel: MeshInstance3D = panels[side]
+		panel.set_blend_shape_value(panel.find_blend_shape_by_name("Reach"+side),smoothstep(-.13,.37,reach))
+
 static func moving_locks(actor: Node3D) -> Array[MeshInstance3D]:
 	var locks: Array[MeshInstance3D] = []
 	for strand: MeshInstance3D in actor.find_children("Lock*","MeshInstance3D",true,false):

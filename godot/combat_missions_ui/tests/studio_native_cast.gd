@@ -100,11 +100,23 @@ static func verify(scene, capture: String = "") -> bool:
 		driver.sync_pose()
 		var planted := foot_point(driver,"L")
 		var drift := 0.
+		var sleeve := PackedFloat32Array()
 		for i in range(1,9):
 			token.position = start+step*(i/32.)
 			field.sync_environment_actor(scene._unit_tokens,key)
 			driver.sync_pose()
+			if actor.get_meta("studio_identity") == "rook":
+				if not driver.shoulders.has("L"):
+					return false
+				var panel: MeshInstance3D = driver.shoulders.L
+				sleeve.append(panel.get_blend_shape_value(panel.find_blend_shape_by_name("ReachL")))
 			drift = maxf(drift,planted.distance_to(foot_point(driver,"L")))
+		if not sleeve.is_empty():
+			sleeve.sort()
+			print("ROOK_SLEEVE_RANGE ",sleeve[0]," ",sleeve[-1])
+			if sleeve[-1]-sleeve[0] < .01:
+				push_error("Static shoulder during Rook stride")
+				return false
 		print("PLANTED ",key," ",drift)
 		if drift > .002:
 			return false

@@ -1,7 +1,10 @@
 ﻿extends "res://scripts/studio_human.gd"
 
+var shoulders := {}
+
 func _ready() -> void:
 	setup_human("rook_studio.glb", Vector2(.512,.758), .355, Color("#34ff94"))
+	shoulders = shoulder_panels(self)
 
 func pose(t: float) -> void:
 	var push := smoothstep(.1,6.6,t)
@@ -12,8 +15,9 @@ func pose(t: float) -> void:
 	var watch := smoothstep(5.58,6.42,t)
 	var breath := sin(t*1.93)
 	turn("Chest",Vector3(.013*breath,.19-.12*look,0))
-	turn("ArmL",Vector3(-.18,0,-.48))
-	turn("ArmR",Vector3(.04,0,.42))
+	turn("ArmL",Vector3(-.18-.13*reassure,0,-.48))
+	turn("ArmR",Vector3(.04-.17*command,0,.42))
+	gather_shoulders(skeleton,shoulders)
 	turn("Neck",Vector3(.04*nod,.025,-.03))
 	turn("Head",Vector3(-.01+.08*nod+.016*breath+.031*command,.26-.46*look+.08*push,
 			.056-.075*look-.043*reassure))

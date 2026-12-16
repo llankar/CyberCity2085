@@ -55,7 +55,10 @@
         "godot/combat_missions_ui/cinematics/wraith_studio.glb",
         "godot/combat_missions_ui/tests/studio_oracle_lining.gd",
         "godot/combat_missions_ui/scripts/studio_arrival.gd",
-        "godot/combat_missions_ui/shaders/studio_backdrop.gdshader"
+        "godot/combat_missions_ui/shaders/studio_backdrop.gdshader",
+        "godot/combat_missions_ui/scripts/rook_studio.gd",
+        "godot/combat_missions_ui/tests/studio_native_cast.gd",
+        "godot/combat_missions_ui/tests/studio_question.gd"
       ],
       "tests": [
         "Four 1024 square packed RGBA maps verified. Native Godot shots recorded.",
@@ -91,7 +94,8 @@
         "v86. GPU studio selection 20 passed 165 deselected during iteration. Final shifted ribs test_studio_cast.py -k wraith or robot or fall_contacts 13 passed 117 deselected, 0 failed or skipped. No full map sweep.",
         "v88. GPU test_studio_native_cast.py excluding other parametrized returns 29 passed 20 deselected. Staged Godot mission 1 passed 18 deselected. No failures or skips.",
         "v89 GPU and headless native selection check-border or holo_square or freeway or check-facade or data_vault 9 passed 40 deselected. Updated Oracle shoulder assertion rerun 1 passed 48 deselected. No failures or skips.",
-        "v90. GPU selection rook or human or wardrobe or tactical_studio_rigs or native_studio_cast or data_vault across three studio suites. Final 39 passed, 147 deselected, 0 failed or skipped. Service Tunnel arrival returned. Rook v46 colour and clay each 168 frames at 1080p."
+        "v90. GPU selection rook or human or wardrobe or tactical_studio_rigs or native_studio_cast or data_vault across three studio suites. Final 39 passed, 147 deselected, 0 failed or skipped. Service Tunnel arrival returned. Rook v46 colour and clay each 168 frames at 1080p.",
+        "v91. Final GPU selection dialogue_motion or rook or human or wardrobe or tactical_studio_rigs or native_studio_cast or data_vault across three studio suites 42 passed 145 deselected. Staged mission 1 passed 18 deselected. No final failures or skips. Earlier sparse accessor and axial measurement test failures corrected."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -132,7 +136,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/armour86.png, prop-wraith86-strip.png (Apartment Block native return verified), wraith-dialogue-v19.mp4 and -clay.mp4 168 frames each, arcade-five-v86.png, cuts86.png and cast-five-v86.mp4 840 frames.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/backdrop88.png, prop-raw88-strip.png, prop-grade88-strip.png and set-88-*.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-holo89.mp4 1920x1080 101 frames and oracle-holo89.png. portraits89.png compares set-88 and set-89 for four humans.",
-        "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend. E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-dialogue-v46.mp4, rook-dialogue-v46-clay.mp4, final90.png, rook-finish-v46.png, set-91-rook.png, lining90-CoverStudy.png, arcade-five-v90.png, cuts90.png and cast-five-v90.mp4."
+        "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend. E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-dialogue-v46.mp4, rook-dialogue-v46-clay.mp4, final90.png, rook-finish-v46.png, set-91-rook.png, lining90-CoverStudy.png, arcade-five-v90.png, cuts90.png and cast-five-v90.mp4.",
+        "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend. E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-dialogue-v48.mp4, rook-dialogue-v48-clay.mp4, rook-finish-v48.png, set-93-rook.png, fold91-CoverStudy.png, arcade-five-v91.png, cuts91.png and cast-five-v91.mp4."
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -167,7 +172,8 @@
         "Apartment Block v86 side angle hides chest behind shoulder. Check front three-quarter framing, metal wear, floor glare, cloth, body motion, all maps and packaged campaign outstanding. No final art approvals.",
         "Review human composition especially Holo Square, then check more formations and maps. No full packaged campaign or global art approval.",
         "Close crop trims held objects on some final shots. Check all camera paths, alternate teams and package. Review wardrobe, hair and environment details.",
-        "Check inner facing edge under extreme rotation. The jacket shoulders still read as rigid compared with Arcade. Other wardrobes and full campaign review remain open."
+        "Check inner facing edge under extreme rotation. The jacket shoulders still read as rigid compared with Arcade. Other wardrobes and full campaign review remain open.",
+        "Check shoulder to lapel overlap in extreme reaches. Review Oracle canvas and Null quilting under arm swing, hair motion and remaining mission coverage."
       ]
     },
     {
@@ -513,7 +519,9 @@
         "godot/combat_missions_ui/tests/studio_question.gd",
         "tests/test_studio_native_cast.py",
         "experiments/2d_to_3d/studio_cloth_detail.py",
-        "godot/combat_missions_ui/scripts/studio_materials.gd"
+        "godot/combat_missions_ui/scripts/studio_materials.gd",
+        "godot/combat_missions_ui/scripts/studio_tactical_actor.gd",
+        "godot/combat_missions_ui/tests/studio_native_cast.gd"
       ],
       "tests": [
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 16 passed, 0 failed or skipped. Shared Blender rebuild of Longshot produced identical SHA256. Rook colour and clay each 168 frames at 1920x1080. Reviewed frames 0,31,74,89,118,167 and colour/clay at 2.4s.",
@@ -527,7 +535,8 @@
         "Studio modules in two complementary runs. 146 and 15 passed, 161 total with no failures or skips. Reopened three Blender files, verified lip controls, 168 frames per colour and clay clip. Compared Arcade portraits and inspected all four cuts.",
         "Studio cast, Longshot and native tests including GPU lip captures and interruptions, 150 + 15 passed in complementary selections, zero skipped or failed.",
         "Three studio test files including GPU, complementary selections 162 + 22 = 184 passed. 19 separate packaging passes. Verified SHA256 matches of all five rendered GLBs with project. ffprobe checked 10 individual videos and 840 frame edit.",
-        "v90. GPU selection rook or human or wardrobe or tactical_studio_rigs or native_studio_cast or data_vault across three studio suites. Final 39 passed, 147 deselected, 0 failed or skipped. Service Tunnel arrival returned. Rook v46 colour and clay each 168 frames at 1080p."
+        "v90. GPU selection rook or human or wardrobe or tactical_studio_rigs or native_studio_cast or data_vault across three studio suites. Final 39 passed, 147 deselected, 0 failed or skipped. Service Tunnel arrival returned. Rook v46 colour and clay each 168 frames at 1080p.",
+        "v91. Final GPU selection dialogue_motion or rook or human or wardrobe or tactical_studio_rigs or native_studio_cast or data_vault across three studio suites 42 passed 145 deselected. Staged mission 1 passed 18 deselected. No final failures or skips. Earlier sparse accessor and axial measurement test failures corrected."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend",
@@ -545,7 +554,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ seal72.txt, lips72.png, release72.png, cuts72.png, cast-five-v72.mp4. Rook v41, Oracle v31, Null v43 dialogue, clay and Arcade comparison files.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-five-v73.mp4, probe73.png, ab73.png, lips73.png, rook-v43-arcade.png, oracle-v33-arcade.png, null-v44-arcade.png, longshot-v30-arcade.png, dress73-Idle.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-five-v83.mp4, arcade-five-v83.png, cuts83.png, lips83.png. Rook v44, Oracle v34, Null v45, Longshot v31, Wraith v18, colour and clay.",
-        "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend. E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-dialogue-v46.mp4, rook-dialogue-v46-clay.mp4, final90.png, rook-finish-v46.png, set-91-rook.png, lining90-CoverStudy.png, arcade-five-v90.png, cuts90.png and cast-five-v90.mp4."
+        "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend. E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-dialogue-v46.mp4, rook-dialogue-v46-clay.mp4, final90.png, rook-finish-v46.png, set-91-rook.png, lining90-CoverStudy.png, arcade-five-v90.png, cuts90.png and cast-five-v90.mp4.",
+        "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend. E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-dialogue-v48.mp4, rook-dialogue-v48-clay.mp4, rook-finish-v48.png, set-93-rook.png, fold91-CoverStudy.png, arcade-five-v91.png, cuts91.png and cast-five-v91.mp4."
       ],
       "remaining": [
         "Review jacket seam and hair silhouette during the turn. Artistic acceptance open.",
@@ -559,7 +569,8 @@
         "Inspect reflected light on lateral teeth at oblique angles. Refine conversational expression on Rook and Oracle. Full campaign and packaged review still open.",
         "Review dark lip corners, wardrobe and silhouette in motion, campaign and packaged coverage. Artistic approval pending.",
         "Artistic approval still open. Refine collar folds and shoulder construction against Arcade references. Review dark mouth corners, hair response and campaign intros.",
-        "Check inner facing edge under extreme rotation. The jacket shoulders still read as rigid compared with Arcade. Other wardrobes and full campaign review remain open."
+        "Check inner facing edge under extreme rotation. The jacket shoulders still read as rigid compared with Arcade. Other wardrobes and full campaign review remain open.",
+        "Check shoulder to lapel overlap in extreme reaches. Review Oracle canvas and Null quilting under arm swing, hair motion and remaining mission coverage."
       ]
     },
     {

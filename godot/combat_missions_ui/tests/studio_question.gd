@@ -56,9 +56,24 @@ func check_shot(actor: String) -> bool:
 				targets.append(eye.origin+gaze*1.48)
 			if targets[0].distance_to(targets[1]) > .008:
 				return false
+		if actor == "rook":
+			for side in ["L","R"]:
+				if not stage.shoulders.has(side):
+					return false
+				var panel: MeshInstance3D = stage.shoulders[side]
+				var value := panel.get_blend_shape_value(panel.find_blend_shape_by_name("Reach"+side))
+				if not is_finite(value) or value < 0 or value > 1:
+					return false
+				if frame > 0 and absf(poses[frame-1][side]-value) > .12:
+					return false
+				pose[side] = value
 		poses[frame] = pose
 	stage.free()
 	if actor == "rook":
+		if poses[49].R-poses[0].R < .3 or poses[97].L-poses[0].L < .18:
+			return false
+		if absf(poses[49].L-poses[0].L) > .01 or absf(poses[97].R-poses[0].R) > .01:
+			return false
 		return (poses[49].Focus > .8 and poses[76].Spread > .6
 				and poses[85].Speak == 0 and poses[85].exposure < .25
 				and poses[97].Question > .5 and poses[101].exposure > .8

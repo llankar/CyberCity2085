@@ -632,6 +632,31 @@ def test_knit_reaches_waist_and_necklace_extends_behind_neck(agent, knit, bindin
         assert chain["min"][2] < -.04 and chain["max"][2] > .1
 
 
+def test_rook_shoulder_folds_stay_inside_the_front_panels():
+    meshes, vectors = facial_meshes("rook")
+    sides = set()
+    for name, mesh in meshes.items():
+        if name.split(".")[0] != "Jacket saddle":
+            continue
+        surface, = mesh["primitives"]
+        xyz = surface["attributes"]["POSITION"]
+        side = "L" if next(vectors(xyz, 3))[0] > 0 else "R"
+        sides.add(side)
+        index = mesh["extras"]["targetNames"].index("Reach"+side)
+        delta = surface["targets"][index]["POSITION"]
+        moved = []
+        for (x, y, z), (dx, dy, dz) in zip(vectors(xyz, 3), vectors(delta, 3)):
+            if abs(dy)+abs(dz) < .00001:
+                continue
+            assert .10 < abs(x) < .22 and z > .06
+            assert abs(dx) < .00001
+            # The panel curves up over the shoulder. Measure full relief
+            # along the fold, including its vertical component.
+            moved.append((dy*dy+dz*dz)**.5 * (-1 if dz < 0 else 1))
+        assert -.009 < min(moved) < -.002 and .005 < max(moved) < .012
+    assert sides == {"L", "R"}
+
+
 def test_rook_wraps_have_two_dimensional_uv_and_skinned_trim():
     raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics/rook_studio.glb").read_bytes()
     length = struct.unpack_from("<I", raw, 12)[0]

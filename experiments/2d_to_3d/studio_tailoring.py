@@ -208,10 +208,41 @@ def jacket(side, green, lapel, ink, amber):
         z = .17+(1.36-.61*roll**2-.21*f**12+r)*math.sin(a)
         z -= .19*(1-f)**2*smooth(.64,1,t)
         return side*x,y,z
-    cap = [[saddle(f,t) for f in np.linspace(0,1,55)] for t in np.linspace(0,1,62)]
+    # Gather the front leather diagonally as the elbow comes forward.
+    # Pin the perimeter, the leather tab and all three taped seams.
+    def gather(f, t):
+        gate = smooth(.045,.22,f)*smooth(.665,.55,f)
+        gate *= smooth(.635,.74,t)*smooth(.98,.89,t)
+        amount = 0.
+        # A long bias fold fans out from the collar. The two shorter
+        # creases taper before meeting it instead of forming parallel ribs.
+        for root, slope, width, height, centre, span in (
+                (.659,.327,.041,.078,.38,.31),
+                (.894,-.094,.027,.049,.245,.14),
+                (.979,-.194,.021,.036,.51,.122)):
+            u = (t-root-slope*f-.009*side-.011*math.sin(9*f+side))/width
+            taper = math.exp(-((f-centre)/span)**2)
+            amount += taper*height*(math.exp(-u*u)-.57*math.exp(-((u-.97)/.74)**2))
+        a = -1.65+3.46*t
+        return (0., amount*gate*math.cos(a), amount*gate*math.sin(a))
+
+    pattern = [(f,t) for t in np.linspace(0,1,88) for f in np.linspace(0,1,55)]
+    folds = np.array([gather(f,t) for f,t in pattern])
+    resting = np.array([saddle(f,t) for f,t in pattern])+.46*folds
+    cap = resting.reshape(88,55,3).tolist()
     obj = grid("Jacket saddle",cap,green,shoulder)
     fabric_uv(obj,cap)
     apply(obj,"SOLIDIFY",thickness=.009,offset=0)
+    # Solidify duplicates the pattern for the lining. Both faces need
+    # identical displacements or they split when the arm swings.
+    assert len(obj.data.vertices) == 2*len(pattern)
+    obj.shape_key_add(name="Basis")
+    reach = obj.shape_key_add(name="Reach"+("L" if side > 0 else "R"))
+    for i, vertex in enumerate(reach.data):
+        dx,dy,dz = folds[i % len(pattern)]*.1
+        vertex.co.x += dx
+        vertex.co.y -= dz
+        vertex.co.z += dy
     for f, r, mat in [(.72,.035,ink),(.68,.009,thread),(.76,.009,thread),(.99,.035,lapel)]:
         tube("Yoke piping",[saddle(f,t,.052) for t in np.linspace(.02,.995,64)],r,mat,shoulder)
     tube("Shoulder seam",[saddle(f,1,.053) for f in np.linspace(0,1,48)],.033,ink,shoulder)

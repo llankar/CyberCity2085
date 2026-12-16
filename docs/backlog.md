@@ -1667,6 +1667,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-MATERIALS / CINE-ORACLE-STUDIO Revoir la silhouette de Wraith-7 et les matieres en mouvement.
 - [ ] CINE-MATERIALS / CINE-WRAITH-7-STUDIO Revoir usure du metal et contraste en mission, puis drape des vestes en mouvement.
 - [ ] CINE-MATERIALS / CINE-ROOK-STUDIO Rook. Poursuivre les plis du cuir aux epaules et revoir les revers pendant les rotations.
+- [ ] CINE-MATERIALS / CINE-ROOK-STUDIO Revoir les raccords du revers de Rook en rotation maximale et la tension des vestes Oracle et Null.
 - [ ] CINE-INTRO / CINE-MATERIALS Verifier le recadrage des accessoires, les autres cartes et les compositions alternatives.
 - [ ] CINE-INTRO / CINE-MATERIALS Revoir la composition des plans humains et les decors proches, notamment Holo Square.
 - [ ] CINE-INTRO / CINE-WRAITH-7-STUDIO Revoir sol et cadrage des accessoires, puis etendre la revue visuelle au reste des cartes et formations.

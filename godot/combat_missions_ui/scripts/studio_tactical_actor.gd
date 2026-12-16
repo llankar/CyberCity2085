@@ -44,6 +44,7 @@ var previous_visibility := {}
 var previous_finish := {}
 var curl_meshes: Array[MeshInstance3D] = []
 var coat_folds: Dictionary[MeshInstance3D, int] = {}
+var shoulders := {}
 var last_fold := 0.
 
 func bind(actor: Node3D, identity: String) -> bool:
@@ -92,6 +93,7 @@ func bind(actor: Node3D, identity: String) -> bool:
 	blink_index = face.find_blend_shape_by_name("Blink")
 	target = skeletons[0]
 	fringe = Human.moving_locks(model)
+	shoulders = Human.shoulder_panels(model)
 	for label: String in labels + ["EyeL","EyeR"]:
 		if not label.begins_with("Hand") and target.find_bone(label) < 0:
 			model.free()
@@ -350,6 +352,7 @@ func catalogue_pose(impact: float) -> void:
 		settle(player.current_animation_position/player.get_animation("Death").length)
 		ground_fall()
 
+	Human.gather_shoulders(target,shoulders)
 	if hand_props or arrival:
 		var arm := target.find_bone("ForearmR")
 		var deformation := target.get_bone_global_pose(arm)*target.get_bone_global_rest(arm).affine_inverse()
