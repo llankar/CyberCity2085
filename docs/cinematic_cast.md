@@ -1083,3 +1083,7 @@ Reviewed 20 samples per 111-frame 1080p film through board reveal. Lit vents beh
 ### Rook leather and camera v169
 
 Rebuilt both saddle panels in Blender and retained their skinned reach folds. The wider opening keeps both orange markings in frame. Rejected exaggerated ridges and noisy wear after comparison. Reviewed 12 frames per final 168-frame 1080p24 silent film including clay, plus the 1.55s comparison against agent_male_14. Rook still has a more padded silhouette and straighter jacket opening than Arcade. Controller unavailable. Both final films use the separate 1080p project documented in longshot_closeup.md. The first 720p drafts are excluded. GPU tests with -k rook passed after remeasuring lip positions, unchanged colour threshold. Full map replay pending.
+
+### Rook jacket fit v170
+
+Shortened the stand 23 mm, widened its turned ends, reduced front padding and tucked the sleeve crowns. The first sleeve gap reached -0.21 mm, now 19.29 to 35.9 mm across 24 samples. Test fasteners relative to their own tape on both sides. Walking at phase .1 exposed skin despite passing geometry tests. Reshaped the deltoid and rechecked the same crop, from 2369 warm pixels to zero. Also inspected frontal .6 and 12 samples per 1080p24 film, 168 frames each. Neckline follows the reference better. Upper chest remains flat. No map replay or controller validation.

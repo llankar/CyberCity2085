@@ -13,10 +13,11 @@ from game.ui.portraits import portrait_path_for_character
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
-@pytest.mark.parametrize("phase,box", [
-    (.1, (765, 120, 854, 192)), (.6, (645, 113, 745, 211)),
+@pytest.mark.parametrize("actor,phase,box", [
+    ("oracle", .1, (765, 120, 854, 192)), ("oracle", .6, (645, 113, 745, 211)),
+    ("rook", .1, (710, 44, 890, 164)),
 ])
-def test_oracle_sleeve_covers_deltoid(tmp_path, phase, box):
+def test_sleeve_covers_deltoid(tmp_path, actor, phase, box):
     from PIL import Image
 
     engine = find_godot_executable()
@@ -30,15 +31,20 @@ def test_oracle_sleeve_covers_deltoid(tmp_path, phase, box):
         [engine, "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--quit-after", "100",
          "res://scenes/studio_tactical_review.tscn", "--", f"--catalogue={catalogue.as_posix()}",
          f"--capture={frame.as_posix()}", f"--sample={phase}", "--clip=Walk",
-         "--quarter", "--tailoring=oracle"],
+         "--quarter", f"--tailoring={actor}"],
         capture_output=True, text=True, timeout=90,
     )
     log = result.stdout + result.stderr
-    assert result.returncode == 0 and "RETARGET oracle Walk 17" in log, log
+    assert result.returncode == 0 and f"RETARGET {actor} Walk 17" in log, log
     assert "SHADER ERROR" not in log and "SCRIPT ERROR" not in log, log
     with Image.open(frame) as image:
         assert image.size == (2000, 800)
         patch = image.crop(box).convert("RGB")
+        if actor == "rook":
+            # Lowering the shoulder exposed 2,369 skin pixels below the tab.
+            assert sum(r > g+18 and g > b+8 for r, g, b in patch.getdata()) < 8
+            assert sum(g > r+12 and g > b+5 for r, g, b in patch.getdata()) > 9000
+            return
         # A strip of warm skin appeared between olive canvas and dark piping.
         assert sum(r > g+12 and g > b+4 and 45 < r < 165 and g < 95 and b < 68
                    for r, g, b in patch.getdata()) < 8
@@ -1035,6 +1041,23 @@ def test_rook_topstitch_follows_both_leather_surfaces():
                        for px, py, pz in edge), (x,y,z)
 
 
+def test_rook_lapels_open_above_the_chest_and_clear_the_jaw():
+    meshes, vectors = facial_meshes("rook")
+    for suffix in ("", ".001"):
+        def coords(label):
+            surface, = meshes[label + suffix]["primitives"]
+            return list(vectors(surface["attributes"]["POSITION"], 3))
+
+        rail = coords("Storm zip tape")
+        # Compare the lower fastening to the splayed ends, independently
+        # on each side so a straight or one-sided closure is caught.
+        chest = max(abs(x) for x, y, z in rail if 1.17 < y < 1.19)
+        end = max(abs(x) for x, y, z in rail if y > 1.35)
+        assert .088 < chest < .098
+        assert .023 < end - chest < .035
+        assert 1.435 < max(y for _, y, _ in coords("Storm collar")) < 1.46
+
+
 def test_rook_wraps_have_two_dimensional_uv_and_skinned_trim():
     raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics/rook_studio.glb").read_bytes()
     length = struct.unpack_from("<I", raw, 12)[0]
@@ -1064,7 +1087,10 @@ def test_rook_wraps_have_two_dimensional_uv_and_skinned_trim():
     # A second row from the old body panel used to project past the lapels.
     surface, = doc["meshes"][nodes["Zip tooth"]["mesh"]]["primitives"]
     teeth = doc["accessors"][surface["attributes"]["POSITION"]]
-    assert -.1 < teeth["min"][0] < -.085 and .085 < teeth["max"][0] < .1
+    for side, bound, suffix in [(-1, "min", ""), (1, "max", ".001")]:
+        tape, = doc["meshes"][nodes["Storm zip tape"+suffix]["mesh"]]["primitives"]
+        edge = doc["accessors"][tape["attributes"]["POSITION"]][bound][0]
+        assert 0 < side*(edge - teeth[bound][0]) < .006
     assert teeth["min"][1] < .84
     for suffix in ("", ".001"):
         assert abs(peak("Storm padding"+suffix) - peak("Inner braid"+suffix)) < .003

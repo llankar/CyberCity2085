@@ -54,7 +54,10 @@ for side in [-1,1]:
     riding_guard(side)
     jacket_cut, saddle = jacket(side, green, lapel, ink, amber)
     def folded(t, h, lift=0):
-        a = .65 + (math.pi-.65)*t
+        # Roll the front edge out over the clavicle. Keep the centre back
+        # and padded neck facing fixed while the two lapels open into a V.
+        flare = smooth(.18,1,h)*smooth(.28,0,t)
+        a = .65 + (math.pi-.65)*t + .238*flare
         # Bias-cut stand with compression folds below the turned leather edge.
         crease = h-.65+.15*math.sin(5*t)+.06*side
         roll = .14*math.sin(math.pi*h)-.072*math.exp(-(crease/.09)**2)
@@ -65,10 +68,10 @@ for side in [-1,1]:
                        +.043*math.sin(16*t-9*h))
         width = 1.04+.48*h+roll+lift-.45*throat+compression
         width += .14*turn*math.exp(-8*t)
-        height = 4.51+1.76*h+.33*t-.42*h*math.exp(-t*9)
+        height = 4.51+1.53*h+.33*t-.42*h*math.exp(-t*9)
         height += .11*side*h*math.exp(-5*t)-.09*throat*turn
         target = (side*width*math.sin(a),height+.055*h*math.sin(11*t),
-                  .24+(1.22+.31*h+roll+lift)*math.cos(a)+.53*math.exp(-t*8))
+                  .24+(1.22+.31*h+roll+lift)*math.cos(a)+.53*math.exp(-t*8)+.145*flare)
         # Pin the bottom of the lapel to the same pattern as the zip.
         blend = smooth(0,.71,h) * smooth(.35,0,t) + smooth(0,.35,t)
         if blend >= 1:

@@ -121,6 +121,11 @@ def sculpt(x, y, z):
         z += front*trunk*(.193*pec-.245*bell((y-3.45)/.7)
                           -.046*bell(u/.1)*bell((y-4.61)/.82))
     elif actor == "Rook":
+        # Fit the sloping deltoid beneath the tailored shoulder. Feather
+        # towards the clavicle and along the arm without moving the neck.
+        cap = smooth(1.38,1.99,abs(x))*smooth(4.44,5.36,y)
+        y -= .174*cap
+        x *= 1-.048*cap
         # Athletic rib cage, softer transition from obliques to the pelvis.
         trunk = 1-smooth(1.86, 2.22, abs(x))
         x *= 1 + trunk*(.095*bell((y-3.15)/1.21)-.084*bell((y-.06)/1.25))

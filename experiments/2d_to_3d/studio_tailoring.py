@@ -125,6 +125,10 @@ def sleeve(side, fabric, lapel, ink, *, cut="leather"):
                 fold += reach*gate*relief*(.72 if cut == "leather" else 1.)
             r = radius+lift+fold+.016*math.sin(7*a-4*t)
             p = center+r*(math.cos(a)*u+math.sin(a)*v)
+            if cut == "leather":
+                # The lowered saddle leaves less room for the sleeve head.
+                # Tuck only the outer crown, clear of the armpit and elbow.
+                p[0] -= .195*smooth(4.53,4.94,p[1])*smooth(1.86,2.25,p[0])
             points.append((side*p[0],p[1],p[2]))
         return points
 
@@ -282,7 +286,7 @@ def jacket(side, green, lapel, ink, amber):
         # or its welt away from the sleeve during an arm swing.
         tuck = .175*smooth(.06,1.18,h)
         rows.append([(side*(1.85+.806*math.cos(h)*math.sin(a)),
-                      5.09+.694*math.sin(h)-.245*math.sin(a)*math.cos(h)-tuck,
+                      5.09+.556*math.sin(h)-.27*math.sin(a)*math.cos(h)-tuck,
                       .17+.97*math.cos(a)*math.cos(h)) for a in np.arange(48)*math.tau/48])
     cap = grid("Jacket sleeve cap",rows,green,shoulder,True)
     apply(cap,"SOLIDIFY",thickness=.006)
@@ -310,9 +314,13 @@ def jacket(side, green, lapel, ink, amber):
         x = .99+1.79*f-.17*f**3*math.sin(a)**2+lift*roll
         x += .23*smooth(.27,0,f)*smooth(.22,.74,math.cos(a))*smooth(.91,.42,t)
         y = 4.93+(.99+r)*math.cos(a)-.54*roll**2-.30*f**12-.28*f
+        # Slope the leather over the deltoid instead of padding it level
+        # with the collar. The tab and stitching use this same surface.
+        y -= (.052+.187*f)*smooth(.07,.82,math.cos(a))
+        z_relief = .13*smooth(.58,.88,t)*smooth(.86,.64,f)*smooth(.04,.31,f)
         y -= .115*(1-f)**3+.19*smooth(.69,1,t)*math.sin(math.pi*f)
         z = .17+(1.36-.61*roll**2-.21*f**12+r)*math.sin(a)
-        z -= .19*(1-f)**2*smooth(.64,1,t)
+        z -= .19*(1-f)**2*smooth(.64,1,t)+z_relief
         # Carry the outer welt past the sleeve crown. Ease the extra
         # leather out before the tab and the front and back armholes.
         brim = smooth(.78,.97,f)*smooth(.06,.68,math.cos(a))

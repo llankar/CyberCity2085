@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Quarante-trois groupes publies et verifies jusqu'a 860f9e584. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-MATERIALS / CINE-ROOK-STUDIO IN_PROGRESS. v170. Col abaisse, revers ouverts, manches et deltoides ajustes. 49 tests passes.
+
 - CINE-MATERIALS / CINE-ROOK-STUDIO IN_PROGRESS. v169. Rook, plis des epaules en volume et grain du cuir. 45 tests passes. Revoir volume du col et des epaules.
 
 - CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v168. Data Vault et Dockside Terminal, 5 tests GPU passes.
