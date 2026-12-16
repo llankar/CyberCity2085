@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Vingt-quatre groupes publies et verifies jusqu'a 5e0a1df27. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-INTRO / CINE-WRAITH-7-STUDIO IN_PROGRESS. Wraith v87. Camera de trois quarts, controle des quatre coins sur 19 missions, 21 tests passes. Apartment Block revu, sol encore lumineux.
+
 - CINE-MATERIALS / CINE-WRAITH-7-STUDIO IN_PROGRESS. Wraith v19. Plastron en relief autour du coeur, nervures decalees pour degager les rivets. 13 tests finaux passes, montage v86. Validation artistique 0/5.
 
 - CINE-MATERIALS / CINE-ORACLE-STUDIO IN_PROGRESS. Oracle v37. Rabat dorsal corrige sous la nuque. 0 depassement detecte sur 168 images contre 128 auparavant. 36 tests passes. Montage v85.

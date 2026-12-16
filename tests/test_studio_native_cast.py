@@ -99,6 +99,18 @@ def test_data_vault_shadow_and_tactical_return(tmp_path):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_apartment_block_reveals_wraith_chest_inside_map(tmp_path):
+    frame = closing_frame(tmp_path, "city_district_apartment_block.png", "wraith-7")
+    # The amber core was hidden behind the near shoulder in profile.
+    core = frame.crop((760, 650, 850, 752))
+    assert sum(r > 230 and g > 125 and b < 100
+               for r, g, b in core.getdata()) > 350
+    # A wider arc exposed the unrendered exterior at lower right.
+    floor = frame.crop((1820, 960, 1900, 1010))
+    assert sum(max(pixel) < 15 for pixel in floor.getdata()) < 50
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_holo_square_oracle_crown(tmp_path):
     frame = closing_frame(tmp_path, "city_district_holo_square.png", "oracle")
     # Blue pavement showed through a split directly under the highest lock.

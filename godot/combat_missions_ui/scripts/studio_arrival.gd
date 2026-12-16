@@ -214,7 +214,8 @@ func frame_shot(time: float) -> void:
 	actor.rotation.y = atan2(forward.x,forward.z)
 	var push := smoothstep(.3,4.0,time)
 	var lateral := Vector3.UP.cross(forward)*side
-	var size := 1.18 if actor.get_meta("studio_identity") == "wraith-7" else 1.0
+	var robotic: bool = actor.get_meta("studio_identity") == "wraith-7"
+	var size := 1.18 if robotic else 1.0
 	var focus := actor.position+Vector3.UP*lerpf(1.02,1.33,push)*size
 	# When walking along the outside row the bottom corner of a wide
 	# three-quarter shot can overshoot the ground. Turn towards the set.
@@ -229,6 +230,14 @@ func frame_shot(time: float) -> void:
 	var height := lerpf(1.41,.92,push)+lerpf(.06,.12,push)*edge
 	camera.position = focus+(offset+Vector3.UP*height)*lerpf(1.0,size,push)
 	camera.fov = lerpf(36,38,push)-edge*lerpf(6,3,push)
+	# Swing past the wide shoulder guard as the chassis comes to rest.
+	# Narrow the lens to keep the outside edge of the floor out of frame.
+	if robotic and facing == forward:
+		var reveal := smoothstep(.5,3.8,time)
+		var angle := lerpf(.55,.76,edge)
+		var arc := forward*cos(angle)+lateral*sin(angle)
+		camera.position = camera.position.lerp(focus+size*(arc*1.94+Vector3.UP*.86),reveal)
+		camera.fov = lerpf(camera.fov,25.0,reveal)
 	# In a corner there may be just one reachable cell, with the ground
 	# ending half a cell behind both shoulders. Follow the short crossing.
 	var depth: float = .5*(field.GRID_COLS if absf(forward.x) > .5 else field.GRID_ROWS)
