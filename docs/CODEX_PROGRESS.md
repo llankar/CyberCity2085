@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Vingt et un groupes publies et verifies jusqu'a a3fbeca05. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-ROOK-STUDIO / CINE-ORACLE-STUDIO / CINE-NULL-STUDIO IN_PROGRESS. Levres au repos et parole de Rook v41, Oracle v31 et Null v43. Montage v72. 161 tests passes.
+
 - CINE-LONGSHOT-STUDIO IN_PROGRESS. Longshot v29. Ecoute, concentration, articulation et fermeture des levres. 43 tests passes. Montage v71.
 
 - CINE-LONGSHOT-STUDIO IN_PROGRESS. Longshot v26. Coiffure cuivre asymetrique, racines et ombrage. 38 tests passes. Montage v70 et quatre coupes revues.

@@ -497,9 +497,10 @@ def test_expression_shapes_are_local_and_pull_in_opposite_directions(agent):
         assert max(abs(d[0]) for p, d in press if p[0] < 0) < .0002
 
 
-def test_longshot_centre_lips_touch_then_release():
-    meshes, vectors = facial_meshes("longshot")
-    face = meshes["LongshotBody"]
+@pytest.mark.parametrize("agent", ["rook", "oracle", "null", "longshot"])
+def test_centre_lips_touch_then_release(agent):
+    meshes, vectors = facial_meshes(agent)
+    face = meshes[agent.title() + "Body"]
     surface, = face["primitives"]
     index = face["extras"]["targetNames"].index("Speak")
     rest = vectors(surface["attributes"]["POSITION"], 3)

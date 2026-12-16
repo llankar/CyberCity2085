@@ -249,18 +249,17 @@ def apply(obj, kind, **settings):
 
 body = mesh(actor+"Body", verts, faces, skin)
 apply(body, "SUBSURF", levels=1)
-# The base mesh leaves just under a millimetre between Longshot's
+# The shared base mesh leaves just under a millimetre between the
 # lips. Roll the lower margin up to meet the upper lip at rest. Keep
 # the original coordinates for the portrait and speech landmarks.
 lip_seal = {}
-if actor == "Longshot":
-    for v in body.data.vertices:
-        x, z, y = v.co*10
-        y -= 8.1676
-        if abs(x) < .20 and 6.24 < y < 6.322 and -z > 1.47:
-            lift = .00105*smooth(.20,.07,abs(x))*smooth(6.24,6.311,y)*smooth(1.47,1.52,-z)
-            lip_seal[v.index] = lift
-            v.co.z += lift
+for v in body.data.vertices:
+    x, z, y = v.co*10
+    y -= 8.1676
+    if abs(x) < .20 and 6.24 < y < 6.322 and -z > 1.47:
+        lift = .00105*smooth(.20,.07,abs(x))*smooth(6.24,6.311,y)*smooth(1.47,1.52,-z)
+        lip_seal[v.index] = lift
+        v.co.z += lift
 uv = body.data.uv_layers.new()
 coverage = body.data.uv_layers.new(name="SkinMask")
 uv = body.data.uv_layers[0]

@@ -674,3 +674,7 @@ Added crown bridges, relaxed the projected arcs and introduced measured strand o
 ### Longshot performance v29
 
 Question, Focus, Spread and Press are editable controls. The listening tilt precedes speech and the final corner tension follows it. The lower lip meets the upper lip at rest while retaining the original open pose. On the centre section the measured 0.846 mm opening became 0.204 mm of overlap and the full opening stayed at 8.567 mm. Compare29 shows v26 above v29. Reviewed samples in colour and clay, Arcade male_49 and four cuts. Silent footage cannot establish audio sync. The first Gaze run caught a conflict in frame 56. The corrected curves passed across 168 poses. SDL logged a controller warning.
+
+### Rest pose and speech v72
+
+All four human exports share the same rest seam and opening at the centre. Reopened the editable scenes. Inspected lips72.png with v70 above v72 at frame 130 and release72.png during speech. The thin line across the centre has gone. A green glint remains near the corner of Rook's mouth. The silent 35 second compilation uses Rook v41, Oracle v31, Null v43, Longshot v29 and Wraith v17. Separate colour and clay MP4 files and portrait comparisons remain available. Longshot-side-by-side72.mp4 compares v26 and v29. The two test selections jointly cover the three studio modules, including the 20 mission returns. GPU captures reported the SDL gamepad warning.
