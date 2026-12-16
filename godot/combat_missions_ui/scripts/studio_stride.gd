@@ -1,5 +1,17 @@
 ﻿extends RefCounted
 
+var crouch := 0.
+
+func cover_weight(player: AnimationPlayer, delta: float) -> float:
+	if player.assigned_animation == "CoverStudy":
+		var length := player.get_animation("CoverStudy").length
+		crouch = minf(1.,player.current_animation_position/minf(.42,length))
+	elif player.assigned_animation == "Idle":
+		crouch = maxf(0.,crouch-delta/.3)
+	else:
+		crouch = 0.
+	return smoothstep(0.,1.,crouch)
+
 static func ankle_at(phase: float, sign_x: float, distance: float, width: float, height: float) -> Vector3:
 	var t := fposmod(phase/TAU + (0.0 if sign_x > 0 else .5),1.0)
 	var z := (.25-t+smoothstep(.5,1.0,t))*distance

@@ -574,3 +574,11 @@ Matched the lapel leather and sleeve braid on two shin-bound guards. Removed the
 ### Wraith-7 battlefield reflections
 
 Front Walk at phase 0.1 exposed flat white footprints and a lost violet thigh panel. Adjusted the tactical robot finish only. The first trial still produced 3077 pixels with luma >= 240 in the foot crop. The second brought both crops to zero from 4746 on the thigh and 3080 on the feet. See wraith-satin.png for the paired views. Run test_wraith_walking_armour_exposure with CYBERCITY_TEST_STUDIO_GPU=1 for the 2000 x 800 frame. The native cast test checks the override on all seven coatings. Checked three GPU frames from Apartment Block and return. SDL reported a controller calibration issue. The shoulder hardware is still bright. Review darker scenes separately. The seventeenth push reached 50adcff10.
+
+### Cover pose and return to idle
+
+CoverStudy folded three agents' arms behind the torso and barely lowered Wraith-7. The detailed models now solve the leg angles with planted feet, lower the pelvis and turn the shoulders. The robot bends at both articulated knees. Compared the same 55% clip phase in cover-five-comparison.png and checked the front view. Two mirrored human poses share the same movement timing.
+
+In a Police Records handoff Longshot stayed at pelvis height 0.406 after returning to Idle. Resetting the catalogue skeleton when leaving cover restored 0.817. Recovery from the studio pose runs over 0.3 seconds. Studio checks sample 33 times per agent. Two native missions exercised the token action, held end frame and seven recovery steps per agent. The existing 122-map results precede this cover test.
+
+Run Godot with --script res://tests/studio_native_cast.gd -- HANDOFF.json OUTPUT.png --show-cover to capture the same five agents standing and crouched after movement. Reviewed Police Records in 1080p. The headless dummy renderer reported a null material after NATIVE_CAST_PASS. The GPU run produced no such error but SDL failed controller calibration. Other actions and full-turn gameplay remain open.

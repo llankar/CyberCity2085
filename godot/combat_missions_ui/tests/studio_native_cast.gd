@@ -71,7 +71,8 @@ static func verify(scene, capture: String = "") -> bool:
 		if not textured:
 			return false
 		print("CAST ",key," ",actor.get_meta("studio_identity","missing")," ",token.unit_data.get("role")," ",actor.visible," pick=",picked==token," tex=",textured," center=",center)
-	if not capture.is_empty():
+	var show_cover := not capture.is_empty() and "--show-cover" in OS.get_cmdline_user_args()
+	if not capture.is_empty() and not show_cover:
 		await RenderingServer.frame_post_draw
 		if scene.get_tree().root.get_texture().get_image().save_png(capture) != OK:
 			return false
@@ -105,5 +106,49 @@ static func verify(scene, capture: String = "") -> bool:
 		if actor.position.distance_to(start_3d) > .001 or player.assigned_animation != "Idle":
 			return false
 		print("MOVE_RETURN ",key)
+		token.play_action("cover")
+		field.sync_environment_actor(scene._unit_tokens,key)
+		if player.assigned_animation != "CoverStudy":
+			push_error("Missing cover clip "+key+" "+player.assigned_animation)
+			return false
+		player.advance(player.current_animation_length+.05)
+		driver.sync_pose()
+		if player.assigned_animation != "CoverStudy" or player.is_playing():
+			push_error("Cover playback "+key+" "+player.assigned_animation+" playing="+str(player.is_playing()))
+			return false
+		var robot: bool = actor.get_meta("studio_identity") == "wraith-7"
+		var height: float = driver.parts.Pelvis.position.y if robot else driver.target.get_bone_global_pose(driver.target.find_bone("Pelvis")).origin.y
+		if height > .6:
+			push_error("Cover not held "+key+" "+str(height))
+			return false
+		token.play_action("idle")
+		field.sync_environment_actor(scene._unit_tokens,key)
+		var standing := height
+		for i in 7:
+			player.advance(.05)
+			driver.sync_pose(.05)
+			var previous := standing
+			standing = driver.parts.Pelvis.position.y if robot else driver.target.get_bone_global_pose(driver.target.find_bone("Pelvis")).origin.y
+			if standing-previous > .09 or standing-previous < -.02:
+				push_error("Abrupt cover recovery "+key)
+				return false
+		if player.assigned_animation != "Idle" or standing-height < .15:
+			push_error("Cover recovery "+key+" "+player.assigned_animation+" height="+str(standing)+" from="+str(height))
+			return false
+		print("COVER_RETURN ",key)
+	if show_cover:
+		await RenderingServer.frame_post_draw
+		if scene.get_tree().root.get_texture().get_image().save_png(capture) != OK:
+			return false
+		for i in scene.player_units.size():
+			var key := "p%d"%i
+			scene._unit_tokens[key].play_action("cover")
+			field.sync_environment_actor(scene._unit_tokens,key)
+			var clip: AnimationPlayer = field.actor_animation_player(key)
+			clip.advance(clip.current_animation_length+.05)
+			field._actor_models[key].model.get_meta("studio_driver").sync_pose()
+		await RenderingServer.frame_post_draw
+		if scene.get_tree().root.get_texture().get_image().save_png(capture.get_basename()+"-cover.png") != OK:
+			return false
 	print("NATIVE_CAST_PASS")
 	return true

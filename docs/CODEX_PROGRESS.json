@@ -155,7 +155,8 @@
         "Five-body review, same pytest command. 29 passed, 0 failed, 0 skipped. Godot 45 clips and 525 poses including 8 robot clips with 13 rigid pivots and stance probes.",
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (60 passed, 13 subtests passed, 0 failed, 0 skipped).",
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (74 passed, 13 subtests passed, 0 failed or skipped). python -m tools.verify_studio_arrivals E:/CyberCity2085-3d-runtime/previews/arrival-matrix-01 --workers 3",
-        "python -m tools.verify_studio_arrivals E:/CyberCity2085-3d-runtime/previews/arrival-matrix-05 --workers 4 122 PASS. pytest tests/test_studio_native_cast.py -k 'evidence or native_studio_cast or police_records or neon_market' 28 passed, 11 deselected."
+        "python -m tools.verify_studio_arrivals E:/CyberCity2085-3d-runtime/previews/arrival-matrix-05 --workers 4 122 PASS. pytest tests/test_studio_native_cast.py -k 'evidence or native_studio_cast or police_records or neon_market' 28 passed, 11 deselected.",
+        "python -m pytest -q tests/test_studio_cast.py tests/test_studio_native_cast.py -k 'tactical_studio_rigs or native_studio_cast or police_records or neon_market' --tb=short. 13 passed, 105 deselected. 165 cover pose checks. Police Records GPU --show-cover passed."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -164,12 +165,14 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/five-Idle.png, five-Walk.png and wraith-full-rig.png. Editable E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/native.png and waste.png. GPU mission captures with all 5 named agents. Police Records and Ruined Downtown. 2/122 native maps, 0/122 intros.",
         "docs/cinematic_arrival_checks.csv and per-map logs in E:/CyberCity2085-3d-runtime/previews/arrival-matrix-01. 122/122 map identities, 92 GLBs at 718afb682. Five models, Rook playback 101 frames and state restoration. Headless only.",
-        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-05/results.csv and 122 logs, docs/cinematic_arrival_checks.csv. 610 picks and returns. matrix05-Walk.png."
+        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-05/results.csv and 122 logs, docs/cinematic_arrival_checks.csv. 610 picks and returns. matrix05-Walk.png.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cover-five-comparison.png, motion04front-CoverStudy.png, cover-native-police.png and cover-native-police-cover.png."
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
-        "Full battles, alternate squads, packaged game and art acceptance stay open."
+        "Full battles, alternate squads, packaged game and art acceptance stay open.",
+        "Other actions, uninterrupted transitions and full campaign turns remain open. Direct dummy engine reported null material on teardown. SDL calibration warning on GPU."
       ]
     },
     {

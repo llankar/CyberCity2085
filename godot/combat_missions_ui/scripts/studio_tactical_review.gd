@@ -117,11 +117,22 @@ func review() -> void:
 			robot_driver.source.reset_bone_poses()
 			motion.play(action)
 			motion.pause()
-			var steps := 32 if action == "Walk" else 8
+			var steps := 32 if action in ["Walk","CoverStudy"] else 8
 			var finger_range := Vector2(INF,-INF)
 			for i in steps+1:
 				motion.seek(motion.current_animation_length*i/steps,true)
 				robot_driver.sync_pose()
+				if action == "CoverStudy":
+					for side in ["L","R"]:
+						var foot: Node3D = robot_driver.parts["Foot"+side]
+						var sole := robot_driver.source.to_local(foot.to_global(Vector3(0,-.064,0)))
+						if sole.distance_to(Vector3(.1875 if side=="L" else -.1875,0,0)) > .002:
+							push_error("Mechanical cover drift "+str(sole))
+							get_tree().quit(1)
+							return
+					if i == steps and robot_driver.parts.Pelvis.position.y > .6:
+						get_tree().quit(1)
+						return
 				if action == "Walk":
 					if not check_robot_hands(robot_driver):
 						push_error("Mechanical finger pose failed at sample "+str(i))
@@ -145,6 +156,8 @@ func review() -> void:
 						return
 			if action == "Walk" and finger_range.y-finger_range.x > .2:
 				print("ROBOT_HANDS ",steps+1)
+			if action == "CoverStudy":
+				print("COVER_CHECKED robot ",steps+1)
 		print("ROBOT_CLIPS ",motion.get_animation_list().size())
 	motion.play(clip)
 	motion.pause()
@@ -254,10 +267,25 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 		player.pause()
 		var start := Vector3.ZERO
 		var sway_range := Vector2(1,0)
-		var samples := 32 if clip == "Walk" else 8
+		var samples := 32 if clip in ["Walk","CoverStudy"] else 8
 		for i in samples+1:
 			player.seek(player.get_animation(clip).length*i/samples,true)
 			driver.sync_pose()
+			if clip == "CoverStudy":
+				for side in ["L","R"]:
+					var ankle := rig.get_bone_global_pose(rig.find_bone("Foot"+side))
+					var goal := Vector3(.202 if side == "L" else -.202,.071,0)
+					if ankle.origin.distance_to(goal) > .002 or not ankle.basis.is_equal_approx(rig.get_bone_global_rest(rig.find_bone("Foot"+side)).basis):
+						push_error("Cover ankle drift "+str(ankle.origin))
+						return false
+					var arm := rig.find_bone("Forearm"+side)
+					var delta := rig.get_bone_global_pose(arm)*rig.get_bone_global_rest(arm).affine_inverse()
+					var palm := delta*Vector3(.434 if side == "L" else -.434,1.052,.204)
+					if palm.z < .13:
+						push_error("Hand behind torso "+str(palm))
+						return false
+				if i == samples and rig.get_bone_global_pose(rig.find_bone("Pelvis")).origin.y > .55:
+					return false
 			for bone in rig.get_bone_count():
 				var pose := rig.get_bone_global_pose(bone)
 				if not pose.is_finite() or not is_equal_approx(pose.basis.determinant(),1.0):
@@ -286,6 +314,8 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 					start = knee
 				elif i == samples/2 and start.distance_to(knee) < .05:
 					return false
+		if clip == "CoverStudy":
+			print("COVER_CHECKED ",identity," ",samples+1)
 		if clip == "Walk" and driver.face.name == "NullBody":
 			if sway_range.y-sway_range.x < .25:
 				return false

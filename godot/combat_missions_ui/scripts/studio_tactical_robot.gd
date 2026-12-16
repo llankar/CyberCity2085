@@ -11,6 +11,7 @@ var arrival_transform := Transform3D.IDENTITY
 var parts := {}
 var joints := {}
 var hinges := {}
+var stance := Legs.new()
 
 func bind(actor: Node3D) -> bool:
 	if actor.get_meta("catalogue_model_key","") != "individual/robot_combat":
@@ -69,7 +70,8 @@ func motion(label: String) -> Transform3D:
 	var i: int = joints[label]
 	return source.get_bone_global_pose(i)*source.get_bone_global_rest(i).affine_inverse()
 
-func sync_pose() -> void:
+func sync_pose(delta := 0.) -> void:
+	var weight := stance.cover_weight(player,delta)
 	# Two top-level pivots. Children inherit translation down their own
 	# segment chain, and receive the catalogue rotation in model space.
 	parts.Pelvis.position = motion("Pelvis")*Vector3(0,1,0)/SCALE
@@ -84,6 +86,8 @@ func sync_pose() -> void:
 		phase = TAU*player.current_animation_position/player.current_animation_length
 	if walking:
 		walk(phase)
+	elif (weight > 0. or player.assigned_animation == "CoverStudy") and not arrival:
+		cover_pose(weight)
 	pose_hands(phase,walking)
 
 	if arrival:
@@ -122,6 +126,24 @@ func set_arrival(enabled: bool) -> void:
 	arrival = enabled
 	sync_pose()
 
+func cover_pose(t: float) -> void:
+	var shift := Vector3(0,-.235*t,-.12*t)
+	var frame := source.global_basis*SCALE
+	parts.Pelvis.position = Vector3(0,.8,0)+shift
+	parts.Chassis.position = Vector3(0,1.5,0)+shift+Vector3(0,-.042*t,.18*t)
+	parts.Pelvis.global_basis = frame
+	parts.Chassis.global_basis = frame*Basis(Vector3.RIGHT,.31*t)
+	parts.Helmet.global_basis = frame*Basis(Vector3.RIGHT,.08*t)
+	for side: String in ["L","R"]:
+		var s := 1. if side == "L" else -1.
+		var axis := Vector3(0,-.736,0)-shift
+		var knee := Legs.knee_at(axis,.376,.36,s)
+		parts["Thigh"+side].global_basis = frame*Basis(Quaternion(Vector3.DOWN,knee.normalized()))
+		parts["Shin"+side].global_basis = frame*Basis(Quaternion(Vector3.DOWN,(axis-knee).normalized()))
+		parts["Foot"+side].global_basis = frame
+		parts["Arm"+side].global_basis = frame*Basis(Vector3.RIGHT,-(.18-.19*s)*t)
+		parts["Forearm"+side].global_basis = frame*Basis(Vector3.UP,-.32*s*t)*Basis(Vector3.RIGHT,-(1.44-.49*s)*t)
+
 func walk(phase: float) -> void:
 	var shift := Vector3(.028*sin(phase),-.037-.022*cos(2*phase),0)
 	parts.Pelvis.position += shift
@@ -138,5 +160,5 @@ func walk(phase: float) -> void:
 		parts["Shin"+side].global_basis = frame*Basis(Quaternion(Vector3.DOWN,(axis-knee).normalized()))
 		parts["Foot"+side].global_basis = frame
 
-func _process(_delta: float) -> void:
-	sync_pose()
+func _process(delta: float) -> void:
+	sync_pose(delta)

@@ -121,6 +121,7 @@ def test_native_studio_cast(tmp_path, filename):
     assert result.returncode == 0 and "NATIVE_CAST_PASS" in log, log
     assert "SCRIPT ERROR" not in log and "SHADER ERROR" not in log, log
     assert "MAP true 5" in log and log.count("MOVE_RETURN p") == 5, log
+    assert log.count("COVER_RETURN p") == 5, log
     for i, name in enumerate(("rook", "longshot", "oracle", "null", "wraith-7")):
         assert f"CAST p{i} {name} " in log, log
 

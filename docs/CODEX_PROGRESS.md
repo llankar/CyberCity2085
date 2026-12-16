@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Dix-sept groupes publies et verifies jusqu'a 50adcff10. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-TACTICAL IN_PROGRESS. Couverture des cinq agents. 165 poses, maintien et retour au repos testes. Police Records verifie sur GPU. 13 tests passes, 105 hors selection.
+
 - CINE-WRAITH-7-STUDIO IN_PROGRESS. Reflets de la cuisse et des pieds corriges en tactique. 12 tests passes, 106 hors selection. Groupe Git 17 publie et verifie a 50adcff10.
 
 - CINE-MATERIALS IN_PROGRESS. Guetres de Rook ajustees. 32 vues et 100 tests passes, 24 hors selection. Reflets blancs a revoir sur Wraith-7.

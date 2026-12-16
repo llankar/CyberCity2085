@@ -58,6 +58,8 @@ def test_tactical_studio_rigs():
     for agent in ("longshot", "rook", "oracle", "null"):
         assert f"RETARGET {agent} Idle 17" in log, log
         assert f"LOWER_GARMENTS {agent} 18" in log, log
+        assert f"COVER_CHECKED {agent} 33" in log, log
+    assert "COVER_CHECKED robot 33" in log, log
     assert log.count("STANCE_CHECKED 33") == 4 and "ARRIVAL_RESTORED" in log, log
     assert log.count("FRINGE_CHECKED 33") == 1, log
     assert "ROBOT_CLIPS 8" in log and "RETARGET wraith-7 Idle 13" in log, log

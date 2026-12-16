@@ -18,6 +18,8 @@ var source: Skeleton3D
 var target: Skeleton3D
 var joints := {}
 var rigify := false
+var cover_lead := 1.
+var stance := Legs.new()
 var hand_props: Node3D
 var arrival := false
 var arrival_transform := Transform3D.IDENTITY
@@ -39,6 +41,7 @@ func bind(actor: Node3D, identity: String) -> bool:
 	if not player:
 		return false
 	rigify = identity == "rook"
+	cover_lead = -1. if identity in ["rook","null"] else 1.
 	var names := ["DEF-spine","DEF-spine.001","DEF-spine.003","DEF-spine.004","DEF-spine.006"] if rigify else ["pelvis","spine_01","spine_03","neck_01","Head"]
 	for side: String in ["L","R"]:
 		for part: String in (["DEF-upper_arm.","DEF-forearm.","DEF-hand.","DEF-thigh.","DEF-shin.","DEF-foot."] if rigify else ["upperarm_","lowerarm_","hand_","thigh_","calf_","foot_"]):
@@ -117,6 +120,18 @@ func aim(label: String, rest: Vector3, direction: Vector3, motion: Basis) -> voi
 func stride(side: String, sign_x: float, phase: float) -> void:
 	var cycle := float(get_parent().get_meta("walk_cycle_distance",1.0))
 	var ankle := Legs.ankle_at(phase,sign_x,cycle/BODY_SCALE,.123,.071)
+	plant(side,sign_x,ankle)
+	if rigify:
+		return
+	var swing := sign_x*cos(phase)
+	var chest := delta_basis("Chest")
+	aim("Arm"+side,Vector3(.123*sign_x,-.176,.003),chest*Vector3(.27*sign_x,-1,-.38*swing-.16),chest)
+	# Clear the coat hem on the backswing. Ease the hand back towards
+	# the chest as it comes forward, without changing arm length.
+	var lateral := lerpf(.115,-.11,smoothstep(-.35,.17,-swing))
+	aim("Forearm"+side,Vector3(.118*sign_x,-.104,.163),chest*Vector3(lateral*sign_x,-.82,.4-.48*swing),chest)
+
+func plant(side: String, sign_x: float, ankle: Vector3) -> void:
 	var hip := target.get_bone_global_pose(target.find_bone("Thigh"+side)).origin
 	var thigh := target.get_bone_global_rest(target.find_bone("Thigh"+side)).origin
 	var shin := target.get_bone_global_rest(target.find_bone("Shin"+side)).origin
@@ -128,17 +143,41 @@ func stride(side: String, sign_x: float, phase: float) -> void:
 	aim("Thigh"+side,shin-thigh,knee,Basis.IDENTITY)
 	aim("Shin"+side,foot-shin,axis-knee,Basis.IDENTITY)
 	rotate_joint("Foot"+side,Basis.IDENTITY)
-	if rigify:
-		return
-	var swing := sign_x*cos(phase)
-	var chest := delta_basis("Chest")
-	aim("Arm"+side,Vector3(.123*sign_x,-.176,.003),chest*Vector3(.27*sign_x,-1,-.38*swing-.16),chest)
-	# Clear the coat hem on the backswing. Ease the hand back towards
-	# the chest as it comes forward, without changing arm length.
-	var lateral := lerpf(.115,-.11,smoothstep(-.35,.17,-swing))
-	aim("Forearm"+side,Vector3(.118*sign_x,-.104,.163),chest*Vector3(lateral*sign_x,-.82,.4-.48*swing),chest)
 
-func sync_pose() -> void:
+func cover_pose(t: float) -> void:
+	# Keep the fitted sleeves in front of the coat while the hips drop.
+	var pelvis := target.find_bone("Pelvis")
+	var lead := cover_lead
+	if not fringe.is_empty():
+		Human.sway(fringe,.23+.14*t,.29+.16*t)
+	var shift := Vector3(.064*lead,-.31,-.183)*t
+	target.set_bone_pose_position(pelvis,target.get_bone_rest(pelvis).origin+shift)
+	var turn := Basis(Vector3.UP,-.27*lead*t)
+	var chest := turn*Basis(Vector3.RIGHT,.095+.51*t)
+	rotate_joint("Pelvis",Basis(Vector3.RIGHT,.12*t))
+	rotate_joint("Spine",Basis(Vector3.UP,-.14*lead*t)*Basis(Vector3.RIGHT,.065+.33*t))
+	rotate_joint("Chest",chest)
+	rotate_joint("Neck",Basis(Vector3.RIGHT,.09+.21*t))
+	rotate_joint("Head",Basis(Vector3.RIGHT,.08+.08*t))
+	for side: String in ["L","R"]:
+		var s := 1. if side == "L" else -1.
+		plant(side,s,Vector3(.202*s,.071,0))
+		var elbow := Vector3(.065*s,-.21,.06)
+		var wrist := Vector3(-.14*s,.035,.23)
+		if s == lead:
+			elbow = elbow.lerp(Vector3(.10*s,-.23,-.063),t)
+			wrist = wrist.lerp(Vector3(-.08*s,-.118,.22),t)
+		else:
+			elbow = elbow.lerp(Vector3(.09*s,-.23,.035),t)
+			wrist = wrist.lerp(Vector3(-.17*s,.096,.186),t)
+		aim("Arm"+side,Vector3(.123*s,-.176,.003),turn*elbow,chest)
+		aim("Forearm"+side,Vector3(.118*s,-.104,.163),turn*wrist,chest)
+
+func sync_pose(delta := 0.) -> void:
+	var weight := stance.cover_weight(player,delta)
+	if (weight > 0. or player.assigned_animation == "CoverStudy") and not arrival:
+		cover_pose(weight)
+		return
 	var pelvis := target.find_bone("Pelvis")
 	var offset := point("Pelvis")-source.get_bone_global_rest(joints.Pelvis).origin
 	var walking := player.assigned_animation == "Walk"
@@ -222,5 +261,5 @@ func set_arrival(enabled: bool) -> void:
 		previous_finish.clear()
 	sync_pose()
 
-func _process(_delta: float) -> void:
-	sync_pose()
+func _process(delta: float) -> void:
+	sync_pose(delta)
