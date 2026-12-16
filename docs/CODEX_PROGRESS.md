@@ -2,7 +2,7 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
-**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Cinquante-deux groupes publies et verifies jusqu'a 1c9d418b8. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Cinquante-trois groupes publies et verifies jusqu'a cba4cc9e8. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
 - CINE-LONGSHOT-STUDIO / CINE-MATERIALS IN_PROGRESS. v207. Deltoides corriges, 3.794 mm sur chaque bras. 50 tests passes. Nouveau montage de 840 images.
 
