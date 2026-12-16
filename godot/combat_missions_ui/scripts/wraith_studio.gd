@@ -30,6 +30,25 @@ func _ready() -> void:
 	caption.add_theme_color_override("font_outline_color", Color("#090512"))
 	print("WRAITH_READY ",lenses.size()," ",core != null)
 
+static func emitter(radial: bool) -> GradientTexture2D:
+	var texture := GradientTexture2D.new()
+	texture.width = 128
+	texture.height = 128
+	texture.fill = GradientTexture2D.FILL_RADIAL if radial else GradientTexture2D.FILL_LINEAR
+	texture.fill_from = Vector2(.5,.5) if radial else Vector2(.5,0)
+	texture.fill_to = Vector2(.5,1)
+	var ramp := Gradient.new()
+	if radial:
+		ramp.offsets = PackedFloat32Array([0,.43,.68,.77,.91,1])
+		ramp.colors = PackedColorArray([Color.WHITE,Color("#ffcf66"),Color("#e87123"),
+			Color("#ffba42"),Color("#e65b16"),Color("#551408")])
+	else:
+		ramp.offsets = PackedFloat32Array([0,.32,.475,.525,.68,1])
+		ramp.colors = PackedColorArray([Color("#54033a"),Color("#fc0575"),Color("#ffb4eb"),
+			Color("#ffb4eb"),Color("#fc0575"),Color("#54033a")])
+	texture.gradient = ramp
+	return texture
+
 static func coat(actor: Node3D, optics: Array[StandardMaterial3D]) -> StandardMaterial3D:
 	var reactor: StandardMaterial3D
 	var finishes := {}
@@ -42,12 +61,18 @@ static func coat(actor: Node3D, optics: Array[StandardMaterial3D]) -> StandardMa
 			model.material_override = clay
 		elif model.name.begins_with("Optic"):
 			mat.emission_enabled = true
-			mat.emission = Color("#ff319f")
+			mat.albedo_color = Color("#48072c")
+			mat.emission = Color.WHITE
+			mat.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
+			mat.emission_texture = emitter(false)
 			optics.append(mat)
 		elif mat.resource_name == "Reactor":
 			reactor = mat
 			reactor.emission_enabled = true
-			reactor.emission = Color("#ff7912")
+			reactor.albedo_color = Color("#521302")
+			reactor.emission = Color.WHITE
+			reactor.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
+			reactor.emission_texture = emitter(true)
 		else:
 			if finishes.has(mat):
 				model.material_override = finishes[mat]
@@ -58,6 +83,7 @@ static func coat(actor: Node3D, optics: Array[StandardMaterial3D]) -> StandardMa
 			shell.set_shader_parameter("paint", mat.albedo_color)
 			shell.set_shader_parameter("metallic", mat.metallic)
 			shell.set_shader_parameter("roughness", mat.roughness)
+			shell.set_shader_parameter("relief", .00021)
 			shell.set_shader_parameter("surface_data", Surfaces.texture_for("alloy"))
 			model.material_override = shell
 	return reactor
@@ -74,7 +100,7 @@ func pose(t: float) -> void:
 	jaw.position.y = -.006*transmission
 	var pulse := 1.0 - .88*(1.0-smoothstep(.018,.11,absf(t-1.42)))
 	for lens in lenses:
-		lens.emission_energy_multiplier = (3.6 + transmission)*pulse
+		lens.emission_energy_multiplier = (1.55 + .66*transmission)*pulse
 	glow.light_energy = 0.0 if lenses.is_empty() else (.56+.14*transmission)*pulse
 	if core:
 		core.emission_energy_multiplier = 1.45 + transmission + .28*sin(t*3)

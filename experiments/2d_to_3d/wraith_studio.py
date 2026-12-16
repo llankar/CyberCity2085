@@ -31,6 +31,8 @@ finish("Aubergine", (.048,.019,.081), .50, .41)
 finish("Brass", (.70,.22,.022), .72, .32)
 finish("Lens", (.92,.012,.25), .05)
 finish("Reactor", (1,.45,.026), .05)
+finish("Ceramic", (.039,.032,.053), .38, .32)
+finish("Palladium", (.42,.415,.46), .81, .25)
 
 
 def pivot(name, parent=None, height=0):
@@ -150,18 +152,42 @@ for s in (-1,1):
           10.35,.41,"Carbon",0,6)
     facet("Eyebrow",[(.38,.83),(6.9,3.85),(7.8,2.6),(1,.07)],
           11.38,.41,"Aubergine")
-    facet("Optic",[(.82,-.18),(6.65,2.25),(5.45,.31),(1.85,-1.02)],
-          11.42,.41,"Lens",thickness=.4,bevel=.09)
+    facet("Orbital rim",[(.38,.03),(6.73,2.79),(7.27,2.25),(5.78,-.13),
+                         (1.72,-1.72),(.56,-.88)],11.92,.41,"Ceramic",thickness=1.35)
+    eye = facet("Optic",[(1.12,-.32),(6.35,1.98),(6.18,1.36),(5.27,.48),(1.99,-.92)],
+                12.02,.41,"Lens",thickness=.4,bevel=.075)
+    # Measure distance across the sloped slit for the luminous centre.
+    slit = eye.data.uv_layers.new(name="Emitter")
+    for loop in eye.data.loops:
+        p = eye.data.vertices[loop.vertex_index].co
+        slit.data[loop.index].uv = (abs(p.x)*15, .5+(p.z-.44*abs(p.x)+.013)*80)
+    facet("Lid",[(.66,.47),(6.89,3.33),(7.38,2.94),(6.92,2.45),(1.02,-.04)],
+          12.19,.41,"Violet",thickness=.82)
     facet("Cheek",[(7.9,1.85),(8.05,-2.8),(4,-9.6),(3,-5.7)],
           10.72,.4,"Titanium",-.12,4)
-    facet("Malar",[(6.71,.55),(5.2,-4.8),(2.8,-8.8),(.2,-8.4),(.2,-2.6)],
+    facet("Malar",[(6.71,.55),(5.2,-4.8),(2.8,-8.8),(2.1,-7.0),(.2,-6.6),(.2,-2.6)],
           11.62,.45,"Violet",-.14,4)
+    # The outer mask stays with the skull. The recessed lower cheek
+    # belongs to the moving mandible and passes behind the orbital rim.
+    facet("Infraorbital",[(1.36,-1.54),(5.55,.02),(7.24,1.77),(7.53,.61),
+                          (5.8,-1.18),(2.06,-3.13)],
+          12.47,.43,"Palladium",-.13,1.13)
+    facet("Cheek gasket",[(2,-3.14),(6.91,-.44),(6.31,-3.07),(3.13,-8.17),(1.88,-6.8)],
+          12.44,.45,"Carbon",-.14,1.04,jaw)
+    facet("Cheek tile",[(2.34,-3.73),(5.89,-1.68),(5.34,-3.46),(3.16,-6.95),(2.43,-6.31)],
+          12.68,.45,"Ceramic",-.14,.58,jaw)
+    facet("Cheek piping",[(1.91,-2.84),(6.65,-.37),(6.57,-.88),(2.19,-3.54)],
+          12.73,.45,"Brass",-.14,.56,bevel=.055)
+    facet("Nasal flange",[(.13,-1.08),(1.63,-1.61),(2.31,-3.69),(1.56,-6.91),(.68,-6.63)],
+          12.48,.46,"Aubergine",-.14,1.46)
+    facet("Chin brace",[(1.91,-6.44),(2.99,-7.08),(3.09,-8.45),(2.17,-10.7),(2.15,-8.14)],
+          12.84,.37,"Titanium",-.16,1.2,jaw)
     facet("Jaw rail",[(6.95,-.8),(7.05,-2.5),(3.26,-9.7),(3.61,-6.5)],
           11.67,.43,"Brass",-.12,.6,jaw)
     for i in range(4):
         x,y = 5.85-.62*i,-1.9-1.11*i
         facet("Cheek vent",[(x,y),(x+.51,y-.27),(x+.24,y-.79),(x-.24,y-.48)],
-              12.25,.43,"Carbon",-.12,.4,jaw,.04)
+              12.95,.43,"Titanium",-.12,.72,jaw,.04)
     for x,y in [(2.4,9.7),(6.2,6.6),(4.2,2.95)]:
         screw(x*s,y,11.44-.36*x-.30*y)
     for x,r,d,mat in [(8.6,5.1,2.2,"Aubergine"),(10,4.7,.9,"Titanium"),
@@ -194,12 +220,25 @@ for s in (-1,1):
           14.76,.21,"Titanium",.03,1,body,.25)
     facet("Chest enamel",[(11,-25),(16,-22),(15,-25),(10,-28)],
           15.1,.21,"Brass",.03,1,body,.13)
-    for i in range(3):
-        x = 1.05+i*.88
-        facet("Collar slot",[(x,-18),(x+.54,-18),(x+.24,-21),(x-.3,-21)],
-              15.4,0,"Brass",0,1,body,.08)
+    facet("Chest reveal",[(12,-17.2),(16.4,-18.8),(18.1,-21.5),(16.7,-26.4),
+                           (9.1,-28.3),(9.6,-24)],15.46,.21,"Carbon",.03,1.6,body)
+    facet("Chest enamel inset",[(12.6,-17.9),(16.1,-19.2),(17.65,-21.7),
+                               (16.15,-25.9),(10.1,-27.5),(10.3,-24.3)],
+          15.79,.21,"Brass" if s < 0 else "Palladium",.03,.86,body,.18)
+    facet("Chest return",[(10,-28.1),(16.8,-26.36),(18.2,-23),(17.4,-28.8),
+                          (9.45,-32.2)],15.9,.21,"Violet",.03,2,body,.21)
+    for x,y in [(15.5,-20.3),(15.8,-24.8),(12.2,-26.1)]:
+        screw(s*x,y,15.87-.21*x-.03*y,body)
     facet("Mantle",[(4,-25),(11,-13),(18,-10),(14,-20),(7,-29)],
           16.4,.28,"Titanium",.03,4,body,.33)
+    facet("Mantle facing",[(8.42,-18.6),(11.3,-13.36),(17.28,-10.85),(14.6,-16.3),
+                            (11.5,-20.1)],16.75,.28,"Palladium",.03,.74,body,.18)
+    facet("Mantle clevis",[(4.2,-24.7),(8.05,-18.9),(10.14,-21.85),(7.7,-27.12),
+                            (5.4,-27.7)],16.95,.28,"Ceramic",.03,1.3,body,.18)
+    for j in range(3):
+        x,y = 5.45+.53*j,-24.8+.97*j
+        facet("Mantle rib",[(x,y),(x+.2,y+.46),(x+1.94,y-.40),(x+1.71,y-.89)],
+              17.17,.28,"Titanium",.03,.44,body,.06)
     facet("Strut",[(6,-15),(8,-11),(13,-13),(8,-22),(4,-22)],
           11.9,.22,"Carbon",.03,9,body)
     for i in range(6):
@@ -214,21 +253,38 @@ for s in (-1,1):
           16.58,.28,"Brass",.03,.32,body,.05)
     for x,y in [(12,-16),(8,-23),(13,-19)]:
         screw(x*s,y,16.51-.28*x-.03*y,body)
-    for r,z,mat in [(2,14,"Carbon"),(1.38,14.4,"Titanium"),(.94,14.7,"Carbon")]:
+    for r,z,mat in [(1.96,14.65,"Carbon"),(1.48,15.06,"Titanium"),(1.09,15.32,"Ceramic"),(.46,15.5,"Carbon")]:
         disc("Collar pivot",(s*10.6,-19.5,z),r,.6,mat,body)
 
 plate("Nose",[(-1.6,-1.6),(0,.4),(1.6,-1.6),(.98,-6),(-.98,-6)],
-      lambda x,y:11.83+.12*y,2,"Aubergine")
-plate("Chin",[(-3.2,-7.2),(3.2,-7.2),(2.31,-11.2),(0,-12.1),(-2.31,-11.2)],
+      lambda x,y:12.68+.12*y,2,"Ceramic")
+plate("Chin",[(-2.8,-6.1),(2.8,-6.1),(2.31,-11.2),(0,-12.1),(-2.31,-11.2)],
       lambda x,y:13+.35*y,5,"Carbon",jaw)
-for y in (-7.7,-8.9,-10.1):
+for y in (-7.45,-8.68,-9.91):
     plate("Jaw grille",[(-2,y),(2,y),(1.72,y-.61),(-1.72,y-.61)],
           lambda x,y:13.21+.35*y,.5,"Titanium",jaw,.08)
 plate("Sternum",[(-4,-17),(4,-17),(6,-24),(4,-33),(-4,-33),(-6,-24)],
       lambda x,y:15,15,"Carbon",body,.5)
-for r,z,mat in [(5.2,15,"Brass"),(4.5,15.7,"Carbon"),(3.9,16.2,"Titanium"),
-                (3.3,16.7,"Carbon"),(2.65,17,"Brass"),(2.12,17.35,"Reactor")]:
-    disc("Core",(0,-25,z),r,.85,mat,body)
+plate("Sternal bridge",[(-4.2,-17.2),(4.2,-17.2),(3.2,-20.1),(-3.2,-20.1)],
+      lambda x,y:15.64,.95,"Brass",body,.16)
+for x in (-2.85,2.85):
+    screw(x,-18.46,15.7,body)
+for r,z,mat in [(5.2,15,"Ceramic"),(4.5,15.7,"Carbon"),(3.9,16.2,"Titanium"),
+                (3.3,16.7,"Carbon"),(2.65,17,"Brass"),(1.82,17.35,"Reactor")]:
+    ring = disc("Core",(0,-25,z),r,.85,mat,body)
+    if mat == "Reactor":
+        disk = ring.data.uv_layers.active
+        for loop in ring.data.loops:
+            p = ring.data.vertices[loop.vertex_index].co
+            disk.data[loop.index].uv = (.5+p.x*50/r,.5+p.y*50/r)
+for i in range(12):
+    sector = math.tau*i/12
+    points = [(r*math.cos(sector+a),-25+r*math.sin(sector+a))
+              for a,r in ((.02,3.55),(.09,4.52),(.42,4.52),(.50,3.55),(.29,3.31))]
+    plate("Core bezel",points,lambda x,y:16.91,.96,
+          "Brass" if i%3==1 else "Ceramic",body,.07)
+    if i%3 != 1:
+        screw(3.98*math.cos(sector+.26),-25+3.98*math.sin(sector+.26),16.96,body)
 
 # Articulated lower chassis. Pivots remain editable and match the native
 # combat clip channels, while the closeup keeps its original helmet pivot.

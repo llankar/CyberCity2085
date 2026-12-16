@@ -7,6 +7,7 @@ uniform vec4 paint : source_color;
 uniform sampler2D surface_data : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float metallic = .67;
 uniform float roughness = .38;
+uniform float relief = .00057;
 varying vec3 local;
 varying vec3 weights;
 void vertex() {
@@ -24,5 +25,5 @@ void fragment() {
 	METALLIC = mix(metallic,.89,detail.a);
 	ROUGHNESS = clamp(roughness + detail.g - .38,.14,.95);
 	SPECULAR = .46;
-	NORMAL = studio_bump(VERTEX,NORMAL,detail.b,.00057);
+	NORMAL = studio_bump(VERTEX,NORMAL,detail.b,relief);
 }

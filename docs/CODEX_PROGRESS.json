@@ -10,7 +10,7 @@
     "historical_actions_are_archived": true,
     "next_action": "No remaining work in the active Windows release scope."
   },
-  "cinematic_goal_git": {"status": "IN_PROGRESS", "rule": "After each checkpoint push every complete chronological group of five existing commits to origin/main. Keep partial groups local. Never pad a batch.", "verified_batch_heads": ["75a5fe1a0", "dabc50d72", "f718c2853", "94f6c1ae8", "718afb682", "54446199d", "820a602ef", "3e9082a79", "2cf6c612a", "156f89d48", "b16006c24"]},
+  "cinematic_goal_git": {"status": "IN_PROGRESS", "rule": "After each checkpoint push every complete chronological group of five existing commits to origin/main. Keep partial groups local. Never pad a batch.", "verified_batch_heads": ["75a5fe1a0", "dabc50d72", "f718c2853", "94f6c1ae8", "718afb682", "54446199d", "820a602ef", "3e9082a79", "2cf6c612a", "156f89d48", "b16006c24", "acec31d8a"]},
   "tasks": [
     {
       "id": "CINE-MATERIALS",
@@ -241,12 +241,14 @@
         "godot/combat_missions_ui/shaders/studio_alloy.gdshader",
         "godot/combat_missions_ui/scenes/wraith_studio.tscn",
         "godot/combat_missions_ui/scripts/studio_battle_cast.gd",
-        "godot/combat_missions_ui/tests/studio_native_cast.gd"
+        "godot/combat_missions_ui/tests/studio_native_cast.gd",
+        "godot/combat_missions_ui/scripts/studio_tactical_robot.gd"
       ],
       "tests": [
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 13 passed, 0 failed or skipped. Both Wraith films 168 decoded frames each at 1920x1080. Reviewed 0,31,74,89,118,167 and colour/clay at 2.4s.",
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py (43 passed, zero failures or skips).",
-        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (85 passed and 13 subtests, no failures or skips)."
+        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py (85 passed and 13 subtests, no failures or skips).",
+        "python -m pytest -q tests/test_longshot_studio.py tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"wraith or tactical_studio_rigs or native_studio_cast\" --tb=short (7 passed, two stale finish count checks failed. Updated to verify seven named shared finishes. Rerun 9 passed, 86 deselected.)"
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend",
@@ -255,12 +257,14 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-arcade.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-dialogue-review.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith2-Walk.png (shoulder iteration), GPU closeup at 5.5s after visor correction, E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-dialogue-v2{,-clay}.mp4 and -review.png, cast-five-v2.mp4 (840 frames), cast-five-v2.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-dialogue-v2{,-clay}.mp4 and -review.png, cast-five-v2.mp4 (840 frames), cast-five-v2.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-v7-arcade.png, wraith-transitions-v7.png, wraith-dialogue-v7-review.png, wraith-command-v7.mp4, cast-five-v38.mp4"
       ],
       "remaining": [
         "Refine reactor and optics glow, armour details and review silhouette.",
         "Check painted metal response and moving clay comparison.",
-        "Mechanical detail, transmission, human hair and speaking poses still require artistic refinement. Check entry deceleration."
+        "Mechanical detail, transmission, human hair and speaking poses still require artistic refinement. Check entry deceleration.",
+        "Improve arm silhouettes and torso articulation visible in the Command Deck arrival. Review at distance."
       ]
     },
     {

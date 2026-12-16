@@ -45,7 +45,7 @@ func bind(actor: Node3D) -> bool:
 	if reactor:
 		reactor.emission_energy_multiplier = 1.6
 	for optic in optics:
-		optic.emission_energy_multiplier = 3.6
+		optic.emission_energy_multiplier = 1.55
 	for mesh: MeshInstance3D in actor.find_children("*","MeshInstance3D",true,false):
 		if mesh.name == "geometry_0" or mesh.name.begins_with("MechanicalHinge"):
 			mesh.hide()

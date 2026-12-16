@@ -10,7 +10,7 @@ rendered comparison before signing off each agent.
 and publish the oldest five unpublished commits to origin/main in one
 fast-forward push. Repeat for each complete group of five. Keep any
 remainder local until the next group is ready. Verify the remote tip.
-The first eleven groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef, 3e9082a79, 2cf6c612a, 156f89d48 and b16006c24.
+The first twelve groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef, 3e9082a79, 2cf6c612a, 156f89d48, b16006c24 and acec31d8a.
 
 The five named tactical appearances in game/combat/godot_bridge.py match the
 five characters in the current roster. tests/test_studio_cast.py calls
@@ -470,3 +470,7 @@ The left side now has a graphite collar guard in three sections and a four-chevr
 ### Rook v37
 
 The lapels follow the same cut as the zipper, with lower vertices following the torso. Shoulder gussets and a rear yoke close gaps seen in the first close-up and rear Walk pass. Moved the lining beneath the leather and separated fabric end caps from metal studs to restore batching. See rook-coat-v37.png at frame 140, rook-back-v37.png, rook37Walk.png and rook-v37-arcade.png. The necklace still appears discontinuous at the left shoulder. Reviewed three poses per character in cast-five-v37.mp4, containing Rook v37, Oracle v26, Null v29, Longshot v21 and Wraith v2. Further character and map review remains open.
+
+### Wraith-7 v7
+
+The helmet carries the orbital rims and the lower cheek tiles follow the jaw. Added a layered chest with a twelve-piece bezel. The optical slit and reactor use separate UV projections for luminous gradients. Frames 30, 34, 37, 46, 49 and 52 in wraith-transitions-v7.png show the dimming and jaw movement. Compare wraith-v7-arcade.png and the shaded and clay films. Command Deck returned to combat with all five actors after 101 frames. Arm and abdomen shapes are still blocky. Cast v38 replaces the robot in v37. Twelfth five-commit push verified through acec31d8a.

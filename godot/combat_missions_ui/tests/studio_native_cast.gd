@@ -50,12 +50,18 @@ func run() -> void:
 						push_error("Incorrect tactical alloy "+mesh.name)
 						quit(1)
 						return
-					finishes[mat] = true
+					if finishes.get(source.resource_name,mat) != mat:
+						push_error("Duplicate tactical material "+source.resource_name)
+						quit(1)
+						return
+					finishes[source.resource_name] = mat
 				textured += 1
-		if actor.get_meta("studio_identity") == "wraith-7" and finishes.size() != 5:
-			push_error("Expected five shared armour finishes")
-			quit(1)
-			return
+		if actor.get_meta("studio_identity") == "wraith-7":
+			var expected := ["Carbon","Titanium","Violet","Aubergine","Brass","Ceramic","Palladium"]
+			if finishes.size() != expected.size() or not finishes.has_all(expected):
+				push_error("Unexpected armour finishes "+str(finishes.keys()))
+				quit(1)
+				return
 		if not textured:
 			quit(1)
 			return

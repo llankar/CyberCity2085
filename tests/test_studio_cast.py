@@ -443,6 +443,32 @@ def test_wraith_shoulder_guards_move_with_their_own_arm():
     assert len(attached("Chassis", "Neck spindle")) == 1
 
 
+def test_wraith_mask_articulation_and_emitter_coordinates():
+    raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics/wraith_studio.glb").read_bytes()
+    length = struct.unpack_from("<I", raw, 12)[0]
+    doc = json.loads(raw[20:20+length])
+    nodes = doc["nodes"]
+    parents = {child: node["name"] for node in nodes for child in node.get("children", [])}
+    for label, count, parent in [
+        ("Optic", 2, "Helmet"), ("Orbital rim", 2, "Helmet"),
+        ("Infraorbital", 2, "Helmet"), ("Cheek tile", 2, "Mandible"),
+        ("Chin brace", 2, "Mandible"), ("Jaw grille", 3, "Mandible"),
+        ("Mantle facing", 2, "Chassis"), ("Core bezel", 12, "Chassis"),
+    ]:
+        parts = [i for i,n in enumerate(nodes) if n["name"].split(".")[0] == label]
+        assert len(parts) == count
+        assert all(parents[i] == parent for i in parts)
+    emitters = []
+    for mesh in doc["meshes"]:
+        for surface in mesh["primitives"]:
+            name = doc["materials"][surface["material"]]["name"]
+            if name in ("Lens", "Reactor"):
+                emitters.append(name)
+                uv = doc["accessors"][surface["attributes"]["TEXCOORD_0"]]
+                assert uv["count"] == doc["accessors"][surface["attributes"]["POSITION"]]["count"]
+    assert sorted(emitters) == ["Lens", "Lens", "Reactor"]
+
+
 @pytest.mark.parametrize("agent", ["rook", "longshot", "oracle", "null"])
 def test_arrival_hand_and_glove_both_deform(agent):
     raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics" / f"{agent}_studio.glb").read_bytes()

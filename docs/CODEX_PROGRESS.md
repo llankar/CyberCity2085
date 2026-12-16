@@ -2,7 +2,9 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
-**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Onze groupes publies et verifies jusqu'a b16006c24. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Douze groupes publies et verifies jusqu'a acec31d8a. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+
+- CINE-WRAITH-7-STUDIO IN_PROGRESS. Wraith-7 v7. Masque articule, couronne de 12 segments, optiques et coeur lumineux. 9 tests cibles passes. Command Deck, 101 images. Montage v38 35 s. Douzieme groupe de commits verifie.
 
 - CINE-ROOK-STUDIO IN_PROGRESS. Rook v37. Revers relies a la fermeture, doublure rentree, dos ferme. 132 tests et 13 sous-tests pendant les retouches puis 34 tests cibles passes. Montage 35 secondes.
 
