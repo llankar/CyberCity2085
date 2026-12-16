@@ -14,6 +14,7 @@ var tips: Array[Node3D] = []
 var lenses: Array[StandardMaterial3D] = []
 var core: StandardMaterial3D
 var glow := OmniLight3D.new()
+var caption_shade := TextureRect.new()
 
 func _ready() -> void:
 	var actor := load_actor("wraith_studio.glb")
@@ -46,7 +47,27 @@ func _ready() -> void:
 		bounce.omni_range = .225
 		bounce.light_energy = .42
 		helmet.get_parent().add_child(bounce)
-	caption.add_theme_constant_override("outline_size", 9)
+	# The core crosses the text baseline during the camera push. Feather
+	# the backing around the line, leaving the armour outside it lit.
+	var shadow := GradientTexture2D.new()
+	shadow.width = 512
+	shadow.height = 96
+	shadow.fill = GradientTexture2D.FILL_RADIAL
+	shadow.fill_from = Vector2(.5,.5)
+	shadow.fill_to = Vector2(1,.5)
+	shadow.gradient = Gradient.new()
+	shadow.gradient.offsets = PackedFloat32Array([0.,.61,1.])
+	shadow.gradient.colors = PackedColorArray([Color("#090512dd"),Color("#090512bb"),Color("#09051200")])
+	caption_shade.texture = shadow
+	caption_shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	caption_shade.show_behind_parent = true
+	caption_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	caption.add_child(caption_shade)
+	caption_shade.anchor_left = .19
+	caption_shade.anchor_right = .81
+	caption_shade.anchor_top = -.95
+	caption_shade.anchor_bottom = 1.55
+	caption.add_theme_constant_override("outline_size", 5)
 	caption.add_theme_color_override("font_outline_color", Color("#090512"))
 	print("WRAITH_READY ",lenses.size()," ",core != null)
 
@@ -156,3 +177,4 @@ func pose(t: float) -> void:
 	camera.position.x -= .25*(smoothstep(.15,2.1,t)-smoothstep(3.6,6.32,t))
 	camera.look_at(Vector3(0,lerpf(1.426,1.47,push),.045),Vector3.UP)
 	caption.text = "Wraith-7  ·  Canal rétabli. Je l’entends." if t > 1.92 and t < 4.5 else ""
+	caption_shade.modulate.a = smoothstep(1.76,1.92,t)-smoothstep(4.5,4.66,t)

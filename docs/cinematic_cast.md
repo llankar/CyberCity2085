@@ -626,3 +626,7 @@ Editable palm pivots and telescoping sleeves let Wraith raise a hand to the rece
 ### Lower-body tailoring v56
 
 Arcade portraits end at the torso. The four lower outfits extend the visible palette by interpretation. Longshot has a crossed lace tongue, Rook retains his green spats, Oracle has a high alloy plate and Null a narrow zipped gaiter. Thigh insets follow the outer cloth via ray casts. Godot checks the material maps and shader flags on both sides. Four editable Blender projects and their tactical GLBs were rebuilt. Compare the earlier outfits above the new ones in tailoring-v56-comparison.png. Inspect leg-cycle56-<agent>.png for eight phases of Walk at four angles per person. No obvious detachment in these samples. Toe boxes, knees and rear silhouettes remain similar. The shared stance also limits character differentiation. No new map-wide or packaged validation in this pass.
+
+### Wraith-7 v16 subtitle contrast
+
+The chest light passed directly under the first word in frame 50. A soft gradient behind the label fades in and out over 160 ms on each side of the line. The Godot gesture test also checks the cue for all 168 samples. Reviewed encoded frames 50, 72 and 100 side by side with v15, plus all four cuts of cast-five-v56. The montage retains the existing four human close-ups. The films are silent.

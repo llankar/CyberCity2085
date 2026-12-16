@@ -33,6 +33,15 @@ func review() -> void:
 	var initial: Transform3D = shot.palm.global_transform
 	for frame in 168:
 		shot.pose(frame/24.)
+		var line_active := frame >= 47 and frame < 108
+		if shot.caption.text.is_empty() == line_active or (line_active and shot.caption_shade.modulate.a < .99):
+			push_error("Missing or mistimed Wraith caption at frame %d" % frame)
+			quit(1)
+			return
+		if (frame < 43 or frame >= 112) and shot.caption_shade.modulate.a > .001:
+			push_error("Caption shadow remained on armour")
+			quit(1)
+			return
 		var tip: Vector3 = shot.tips[1].global_position
 		var speed: float = 24.*tip.distance_to(last_pos)
 		peak = maxf(peak,speed)
