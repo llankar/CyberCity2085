@@ -289,6 +289,27 @@ def apply(obj, kind, **settings):
 
 body = mesh(actor+"Body", verts, faces, skin)
 apply(body, "SUBSURF", levels=1)
+if actor == "Longshot":
+    # Sculpt the angle of the mandible after subdivision, before the rig
+    # captures its neutral pose. Preserve the throat, lips and ear roots.
+    for vertex in body.data.vertices:
+        x, depth, h = vertex.co
+        u, front = abs(x), -depth
+        if not (1.393 < h < 1.49 and front > .057 and u < .085):
+            continue
+        side = 1 if x > 0 else -1
+        face = smooth(.057,.085,front)*smooth(.085,.074,u)
+        face *= smooth(1.393,1.406,h)*smooth(1.49,1.47,h)
+        angle = bell((h-1.433)/.020)*bell((front-.098)/.041)
+        hollow = bell((h-1.464)/.014)*bell((front-.119)/.023)
+        vertex.co.x += side*face*smooth(.036,.054,u)*(.0037*angle-.0018*hollow)
+        # Broaden the chin pads on either side of the centre. Blend the
+        # lower edge into the jaw, clear of the moving lip at 1.448 m.
+        chin = face*smooth(.102,.14,front)*smooth(1.436,1.422,h)
+        pad = bell((u-.019)/.014)
+        vertex.co.z += chin*(.00045*bell(u/.012)-.00195*pad)*smooth(1.423,1.408,h)
+        vertex.co.y -= chin*(.0028*pad-.0007*bell(u/.006))*bell((h-1.414)/.014)
+
 if actor in ("Longshot", "Oracle"):
     # Subdivision softens the front of the clavicle. Restore its shallow
     # S curve and the hollow above it before fitting the vest to the skin.

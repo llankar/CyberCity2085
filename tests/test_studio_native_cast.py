@@ -831,7 +831,8 @@ def test_longshot_portrait_light(tmp_path):
         lip = ImageStat.Stat(image.crop((951, 642, 990, 654)))
         r, g, b = chin.mean[:3]
         assert 110 < r < 155 and r > 1.9*g and g > 1.3*b
-        assert chin.stddev[0] > 9
+        # Keep the copper grain without the black specks of the first pass.
+        assert 9 < chin.stddev[0] < 19
         assert lip.mean[2] > lip.mean[1] and lip.mean[0] > r + 20
         # The pink strip belongs on the temple. Avoid a clipped band
         # there and prevent a second pink patch on the sternum.

@@ -1857,7 +1857,8 @@
         "v229. 6 passed, 0 failed or skipped, 137 deselected. Longshot full figure frames 9-18, 404 floor rays, board reveal.",
         "v232. 6 passed, 0 failed or skipped, 144 deselected. Longshot full figure frames 9-18, 404 floor rays, board reveal.",
         "v236. 10 passed. 168 poses replayed backwards, peak jaw second difference 0.10632. See cinematic_cast.md.",
-        "v237. 21 passed, Blender 4.5.9 packed face verified. See cinematic_cast.md."
+        "v237. 21 passed, Blender 4.5.9 packed face verified. See cinematic_cast.md.",
+        "v238. 27 passed, Blender 4.5.9 packed face verified. See cinematic_cast.md."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-studio.mp4",
@@ -1926,7 +1927,12 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arcade237.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs237.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/bridge237.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arcade237.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arcade237.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot238b.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot238bclay.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arcade238b.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vs238b.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arcade238b.png"
       ],
       "remaining": [
         "Break up regular crown locks, vary gaze and develop distinct vowel poses. Recheck against the Arcade reference before artistic acceptance.",
@@ -1966,7 +1972,8 @@
         "v229. Review soft paving and next arrival at Ruined Downtown 06.",
         "v232. Inspect paving and Rook in Flooded Civic Square 09.",
         "v236. Refine hair volume and collar highlights against Arcade.",
-        "v237. Compare beard and jawline with Arcade. Review remaining cylindrical highlights."
+        "v237. Compare beard and jawline with Arcade. Review remaining cylindrical highlights.",
+        "v238. Review jaw and neck on profile shots, then the transition to Wraith-7 and mechanical reply."
       ]
     },
     {

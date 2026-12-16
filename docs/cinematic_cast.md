@@ -1627,3 +1627,35 @@ $env:CYBERCITY_TEST_STUDIO_GPU="1";python -m pytest -q tests/test_studio_native_
 run. SDL gamepad warning persists. Earlier 122/122 native loads predate
 this pass. Artistic approvals 0/5 characters, 0/122 intros, 0/9 tasks.
 Animation coverage unknown.
+
+### Longshot jaw and copper stubble v238
+
+The first sculpt left a small cleft. The final 238b pass has a softer
+centre and broader masseter falloff. At height 1.433 m the lateral
+extent of the jaw sample increased from 56.4 to 59.9 mm per side.
+The chin now rises 1.26 mm from the centre to the lateral pad instead
+of 2.88 mm. Compared 53514 body vertices to v237. 1426 changed by over
+one micrometre, none in the sampled central lip or lower neck regions.
+Checked sculpted pads at neutral, half and full speech deformation.
+The shader turns the grain from chin to cheek and filters high frequencies
+on the moving face. The initial heavy black flecks failed visual review.
+The revised shader retains skin detail under the stubble. Blender 4.5.9
+reopened the final packed Longshot.blend and confirmed jaw width before
+promotion in E:/CyberCity2085-3d-runtime/longshot-studio.
+
+Under E:/CyberCity2085-3d-runtime/previews/longshot-closeup, compare
+vs238b.png (v237 left, 238b right, clay below), arcade238b.png and
+longshot238b.png. The colour, clay and Arcade comparison MP4s with
+suffix 238b each decode to 168 frames at 1080p24. Dialogue remains
+silent. Retained both MP4 iterations and reclaimed 577573375 bytes of
+intermediate data. Profile angles still need inspection. Next check
+the cut into Wraith-7's mechanical reply and optical highlights.
+
+```powershell
+$env:CYBERCITY_TEST_STUDIO_GPU="1";python -m pytest -q tests/test_studio_native_cast.py::test_longshot_portrait_light tests/test_studio_native_cast.py::test_longshot_bridge_arm_and_temple_fade tests/test_studio_cast.py::test_studio_crown_has_hair_above_the_zero_v_pole tests/test_studio_cast.py::test_short_curls_pin_roots_and_move_tips tests/test_longshot_studio.py tests/test_studio_cast.py::test_longshot_swept_crown_and_tucked_temple tests/test_studio_cast.py::test_longshot_collar_returns_under_harness_and_closes_at_nape tests/test_studio_cast.py::test_tactical_studio_rigs tests/test_studio_cast.py::test_speech_moves_chin_below_lower_lip_and_preserves_upper_face tests/test_studio_cast.py::test_longshot_jaw_angle_and_chin_pads tests/test_studio_cast.py::test_longshot_speech_rolls_lower_lip_and_preserves_centre_width --tb=short
+```
+
+27 passed, 0 failed or skipped. Full suite and packaged campaign not
+run. SDL gamepad warning persists. Earlier 122/122 native loads predate
+this pass. Artistic approvals 0/5 characters, 0/122 intros, 0/9 tasks.
+Animation coverage unknown.

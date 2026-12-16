@@ -933,6 +933,27 @@ def test_clavicles_rise_from_the_sternum(agent, outer_height):
             assert .005 < crest-depth(lateral, 1.36) < .024
 
 
+def test_longshot_jaw_angle_and_chin_pads():
+    meshes, vectors = facial_meshes("longshot")
+    face = meshes["LongshotBody"]
+    surface, = face["primitives"]
+    rest = list(vectors(surface["attributes"]["POSITION"], 3))
+    speak = face["extras"]["targetNames"].index("Speak")
+    offsets = list(vectors(surface["targets"][speak]["POSITION"], 3))
+    for sign in (-1, 1):
+        angle = max(sign*x for x, y, z in rest if abs(y-1.433) < .004 and .085 < z < .115)
+        assert .059 < angle < .062
+        for amount in (0., .5, 1.):
+            chin = [(sign*x, y+amount*dy) for (x, y, z), (_, dy, _) in zip(rest, offsets, strict=True)
+                    if 1.38 < y < 1.43 and z > .126]
+            centre = min(h for x, h in chin if abs(x) < .006)
+            pad = min(h for x, h in chin if .016 < x < .022)
+            slope = min(h for x, h in chin if .028 < x < .032)
+            # The earlier pointed chin climbed 2.9 mm within the first
+            # 16 mm. Keep a flatter centre and the turn up into the jaw.
+            assert abs(pad-centre) < .0015 and .004 < slope-pad < .011
+
+
 def test_longshot_speech_rolls_lower_lip_and_preserves_centre_width():
     meshes, vectors = facial_meshes("longshot")
     face = meshes["LongshotBody"]

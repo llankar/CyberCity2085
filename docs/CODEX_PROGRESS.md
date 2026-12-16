@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Soixante groupes publies et verifies jusqu'a c0c8d43fa. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-LONGSHOT-STUDIO IN_PROGRESS. v238. Machoire sculptee et barbe. 27 tests passes. Voir cinematic_cast.md. Revoir la reponse de Wraith-7.
+
 - CINE-LONGSHOT-STUDIO IN_PROGRESS. v237. Crete abaissee et decalee, tempe et cuir du col. 21 tests passes, trois videos. Revoir la barbe et la ligne de la machoire.
 
 - CINE-LONGSHOT-STUDIO IN_PROGRESS. v236. Diction, test inverse de 168 poses, 10 tests passes. Voir cinematic_cast.md. Revoir la coiffure et les reflets du col.

@@ -115,6 +115,7 @@ void fragment(){
 	base *= 1.+side*(.091*mottling+.04*freckles);
 	base *= mix(vec3(1.),vec3(1.065,.94,.93),ear);
 	vec3 skin = mix(base,photo,mask);
+	float stubble_height = 0.;
 	// Continue the actor's own stubble onto the side of the jaw. Sample
 	// along rest depth where the front projection otherwise folds back.
 	if (jaw_strip.y > 0.) {
@@ -131,20 +132,33 @@ void fragment(){
 		vec3 beard = textureLod(portrait,jaw_uv,3.8).rgb;
 		beard *= 1.02-.183*tips*visible;
 		skin = mix(skin,beard,.68*weight);
+		if (has_ink) {
+			stubble_height = tips*visible*weight;
+		}
 	}
 	// Follow the copper beard in the Arcade portrait. The growth curves
 	// out from the chin and avoids the moving lip seam and nostrils.
 	if (has_ink) {
 		vec2 jaw = UV-lip_center;
 		float flank = smoothstep(.105,.202,abs(jaw.x));
-		float root = mix(.087,-.117,flank);
-		float crop = smoothstep(root-.04,root+.033,jaw.y+.021*mottling);
+		float root = mix(.080,-.10,flank);
+		float crop = smoothstep(root-.05,root+.045,jaw.y+.021*mottling);
 		float under_lip = smoothstep(.028,.052,jaw.y)*(1.-smoothstep(.021,.052,abs(jaw.x)));
 		float beard = max(crop,under_lip)*mask;
-		vec2 comb = vec2(jaw.x*(1.-.94*jaw.y),jaw.y);
-		float hairs = skin_noise(comb*vec2(545.,159.));
-		float tips = smoothstep(-.08,.32,hairs)*(1.-smoothstep(.0012,.0038,length(fwidth(jaw))));
-		skin *= mix(vec3(1.),vec3(.85,.68,.57)*(1.08-.54*tips),beard);
+		// In the portrait the beard fans out over the chin and grows
+		// more vertically near the ears. Bend the grain with the jaw.
+		float flow = .83-1.24*flank;
+		vec2 comb = vec2(jaw.x*(1.-flow*jaw.y),jaw.y);
+		comb.x += .0013*skin_noise(comb*55.);
+		vec2 strand = comb*vec2(545.,159.);
+		float hairs = skin_noise(strand);
+		float fine = 1.-smoothstep(.72,1.67,length(fwidth(strand)));
+		float tips = smoothstep(-.095,.32,hairs);
+		float density = mix(.36,tips,.51*fine);
+		float variation = skin_noise(comb*vec2(71.,47.));
+		vec3 copper = vec3(.89,.76,.68)*(1.05-.49*density+.11*variation);
+		skin *= mix(vec3(1.),copper,beard);
+		stubble_height = mix(stubble_height,tips*fine,beard);
 	}
 	float shadow = mix(COLOR.b,1.,mask);
 	skin *= shadow;
@@ -207,5 +221,5 @@ void fragment(){
 	}
 #endif
 	ROUGHNESS = clamp(ROUGHNESS+.06*body*flush,.32,.96);
-	NORMAL = studio_bump(VERTEX,NORMAL,pores*visible*temple+.28*body_grain*body,.000062);
+	NORMAL = studio_bump(VERTEX,NORMAL,pores*visible*temple+.28*body_grain*body+.085*stubble_height,.000062);
 }
