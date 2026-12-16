@@ -264,7 +264,7 @@ func run() -> void:
 			quit(1)
 			return
 	var furniture: Array = intro.dressed.duplicate()
-	var bases: Array = intro.table_bases.duplicate()
+	var bases: Array = intro.furniture_bases.duplicate()
 	if "--check-bases" in args:
 		if bases.size() != (2 if "--office" in args else 1):
 			push_error("Missing table bases")
@@ -288,6 +288,18 @@ func run() -> void:
 	if "--check-cushions" in args:
 		var north := 0
 		var salvage := "--salvage" in args
+		if not salvage:
+			var seats := 3 if args.has("--armchair") else 2
+			if bases.size() != seats or cushions.size() != seats*2 or bases.size() != foundations.size():
+				push_error("Missing seat contact shadows")
+				quit(1)
+				return
+			for base: MeshInstance3D in bases:
+				var footprint := base.global_transform*base.get_aabb()
+				if absf(footprint.position.y+.025) > .001 or absf(footprint.end.y-.02) > .001:
+					push_error("Seat plinth does not span carpet to frame")
+					quit(1)
+					return
 		var illustrated := 0
 		for part: MeshInstance3D in cushions:
 			if not part.material_override.get_shader_parameter("rounded_pads"):
@@ -475,7 +487,7 @@ func run() -> void:
 		return
 	for base in bases:
 		if is_instance_valid(base):
-			push_error("Table base remained on the board")
+			push_error("Furniture base remained on the board")
 			quit(1)
 			return
 	for part in cushions:

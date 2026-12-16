@@ -345,6 +345,8 @@ def test_rook_lip_fold_screens_green_light(tmp_path):
 ])
 def test_arrival_furniture_is_local_to_the_shot(tmp_path, filename, lead):
     options = ["--check-cushions"] if filename.endswith("safehouse.png") else []
+    if filename == "cybercity_inner_02_safehouse.png":
+        options.append("--armchair")
     closing_frame(tmp_path, filename, lead, "--check-furniture", "--return-frame", *options)
     assert (tmp_path / "shot-tactical.png").is_file()
 

@@ -27,7 +27,7 @@ var window_positions := {}
 var street: MeshInstance3D
 var dressed: Array[MeshInstance3D] = []
 var cushion_sources := {}
-var table_bases: Array[MeshInstance3D] = []
+var furniture_bases: Array[MeshInstance3D] = []
 var dressed_surfaces: Dictionary = {}
 var foundations: Array[MeshInstance3D] = []
 var market_deck: MeshInstance3D
@@ -214,6 +214,7 @@ func dress_scenery(stage: SubViewport) -> void:
 	var map_key := str(mission.handoff.get("map",{}).get("key",""))
 	var shelter := map_key in ["wasteland-waste-wasteland-inner-06-abandoned-safehouse",
 		"wasteland-waste-wasteland-inner-01-abandoned-safehouse"]
+	var lounge := map_key in ["city-interior-city-interior-safehouse","city-interior-cybercity-inner-02-safehouse"]
 	var floor_name := "Original interior floor" if shelter else ""
 	match map_key:
 		"city-district-city-district-tech-market":
@@ -268,7 +269,7 @@ func dress_scenery(stage: SubViewport) -> void:
 				or (shelter and part.name == &"table_nw worktop")
 				or (map_key == "city-interior-cybercity-inner-07-corporate-lobby"
 				and part.name in [&"office_nw_table worktop",&"office_nw_desk worktop"])):
-			table_bases.append(preload("res://scripts/studio_table_base.gd").build(part,stage))
+			furniture_bases.append(preload("res://scripts/studio_table_base.gd").build(part,stage))
 		if map_key == "city-industrial-city-industrial-power-substation":
 			industrial.dress_switchgear(part)
 		if map_key == "city-interior-city-interior-blacksite-lab":
@@ -378,8 +379,9 @@ func dress_scenery(stage: SubViewport) -> void:
 		if not source or source.albedo_texture:
 			continue
 		var padded := source.resource_name in ["Lobby upholstery","Corporate lobby blue upholstery"]
+		var lounge_seat := lounge and (part.name.begins_with("sofa_") or part.name.begins_with("chair "))
 		var support := source.resource_name == "Interior service steel" and (
-			" leg" in str(part.name) or ("sofa" in str(part.name) and part.name.ends_with(" frame")))
+			" leg" in str(part.name) or (("sofa" in str(part.name) or lounge_seat) and part.name.ends_with(" frame")))
 		support = support or (shelter and source.resource_name == "Safehouse oxidized seat frame")
 		var bench := map_key == "city-district-city-district-civic-center" and "_bench" in str(part.name)
 		var enamel := bench and source.resource_name == "Blue enamel seating"
@@ -389,7 +391,8 @@ func dress_scenery(stage: SubViewport) -> void:
 		var box := part.get_aabb()
 		# Use the assembly pivot so the far foot and the seat always match.
 		var anchor := part.get_parent_node_3d().global_position if bench else part.to_global(box.get_center())
-		if anchor.distance_to(actor.global_position) > 8.:
+		# Keep the entire seating group consistent across the wide shot.
+		if not lounge_seat and anchor.distance_to(actor.global_position) > 8.:
 			continue
 		var finish := ShaderMaterial.new()
 		finish.shader = preload("res://shaders/studio_furniture.gdshader")
@@ -400,13 +403,35 @@ func dress_scenery(stage: SubViewport) -> void:
 		finish.set_shader_parameter("enamel",enamel)
 		finish.set_shader_parameter("dye",source.albedo_color)
 		finish.set_shader_parameter("finish_map",preload("res://scripts/studio_materials.gd").texture_for("hide" if padded else "alloy"))
-		if padded and map_key in ["city-interior-city-interior-safehouse",
-				"city-interior-cybercity-inner-02-safehouse"] and part.name.begins_with("sofa_"):
+		if lounge_seat and support and part.name.ends_with(" frame"):
+			seat_plinth(part)
+		if padded and lounge_seat:
 			finish.set_shader_parameter("rounded_pads",true)
 			cushion_sources[part] = part.mesh
 			part.mesh = preload("res://scripts/studio_cushions.gd").build(box)
 		part.material_override = finish
 		dressed.append(part)
+
+# The steel rail stops above the illustrated carpet. Recess the kick
+# plate slightly so its contact shadow can be seen below the rail.
+func seat_plinth(frame: MeshInstance3D) -> void:
+	const FLOOR := -.025
+	var box := frame.global_transform*frame.get_aabb()
+	var height := box.position.y-FLOOR
+	if height <= 0. or minf(box.size.x,box.size.z) <= .064:
+		return
+	var block := BoxMesh.new()
+	block.size = Vector3(box.size.x-.064,height,box.size.z-.064)
+	var rubber := StandardMaterial3D.new()
+	rubber.albedo_color = Color("#20232b")
+	rubber.roughness = .87
+	block.material = rubber
+	var base := MeshInstance3D.new()
+	base.mesh = block
+	view.add_child(base)
+	base.global_position = Vector3(box.get_center().x,FLOOR+height*.5,box.get_center().z)
+	furniture_bases.append(base)
+	shade_foundation(base,0,FLOOR,FLOOR)
 
 func entry_route(cell: Vector2i) -> Vector2i:
 	var available: Array[Vector2i] = field.reachable_cells(cell,3)
@@ -691,9 +716,9 @@ func finish(natural_end := false) -> void:
 	for part in cushion_sources:
 		part.mesh = cushion_sources[part]
 	cushion_sources.clear()
-	for base in table_bases:
+	for base in furniture_bases:
 		base.free()
-	table_bases.clear()
+	furniture_bases.clear()
 	for wall in dressed_surfaces:
 		wall.set_surface_override_material(dressed_surfaces[wall],null)
 	dressed_surfaces.clear()
