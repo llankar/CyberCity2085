@@ -193,6 +193,8 @@ func sync_pose(delta := 0.) -> void:
 	var weight := stance.cover_weight(player,delta)
 	var impact := Legs.impact(player)
 	var blink := smoothstep(.46,.93,impact)
+	if player.assigned_animation == "Death":
+		blink = smoothstep(.24,.49,player.current_animation_position/player.get_animation("Death").length)
 	if blink_index >= 0 and not is_equal_approx(face.get_blend_shape_value(blink_index),blink):
 		face.set_blend_shape_value(blink_index,blink)
 	if (weight > 0. or player.assigned_animation == "CoverStudy") and not arrival:
@@ -266,6 +268,10 @@ func catalogue_pose(impact: float) -> void:
 		aim("Shin"+side,Vector3(.061*sign_x,-.377,-.032),point("Foot"+side)-point("Shin"+side),base)
 		rotate_joint("Foot"+side,delta_basis("Foot"+side))
 
+	if player.assigned_animation == "Death":
+		settle(player.current_animation_position/player.get_animation("Death").length)
+		ground_fall()
+
 	if hand_props or arrival:
 		var arm := target.find_bone("ForearmR")
 		var deformation := target.get_bone_global_pose(arm)*target.get_bone_global_rest(arm).affine_inverse()
@@ -277,6 +283,58 @@ func catalogue_pose(impact: float) -> void:
 		arrival_transform = Transform3D(frame,palm*BODY_SCALE)
 		if hand_props:
 			hand_props.transform = arrival_transform
+
+func settle(phase: float) -> void:
+	# Retain the donor fall, then let the shoulders and hands come to rest.
+	var t := smoothstep(.28,.65,phase)
+	var pelvis := target.find_bone("Pelvis")
+	if t <= 0.:
+		return
+	var original: Array[Quaternion] = []
+	if t < 1.:
+		for index in target.get_bone_count():
+			original.append(target.get_bone_pose_rotation(index))
+	var point_now := target.get_bone_pose_position(pelvis)
+	var rest_height := .143 if not rigify else .088
+	point_now.y = lerpf(point_now.y,rest_height,t)
+	target.set_bone_pose_position(pelvis,point_now)
+	var back := Basis(Vector3.RIGHT,-PI*.5)
+	rotate_joint("Pelvis",back)
+	var slope := -.064 if face.name == "LongshotBody" else (.03 if face.name == "OracleBody" else .0)
+	for label in ["Spine","Chest"]:
+		rotate_joint(label,back*Basis(Vector3.RIGHT,slope))
+	rotate_joint("Neck",back*Basis(Vector3.RIGHT,-.24 if slope < 0. else -.51))
+	rotate_joint("Head",back*Basis(Vector3.RIGHT,-.35)*Basis(Vector3.UP,.52*cover_lead))
+	for side in ["L","R"]:
+		var s := 1. if side == "L" else -1.
+		var spread := .13 if s == cover_lead else .065
+		aim("Arm"+side,Vector3(.123*s,-.176,.003),Vector3(spread*s,-.067-.425*slope,.18),back)
+		aim("Forearm"+side,Vector3(.118*s,-.104,.163),Vector3(.04*s,-.005,.22),back)
+		var bend := .13 if s == cover_lead else .045
+		aim("Thigh"+side,Vector3(.074*s,-.433,.032),Vector3(.102*s,bend,.41),back)
+		aim("Shin"+side,Vector3(.061*s,-.377,-.032),Vector3(.05*s,-bend-.073,.36),back)
+		rotate_joint("Foot"+side,back*Basis(Vector3.UP,.38*s))
+	for index in original.size():
+		var from: Quaternion = original[index]
+		target.set_bone_pose_rotation(index,from.slerp(target.get_bone_pose_rotation(index),t))
+
+func ground_fall() -> void:
+	# Plant the shoes after blending. As the legs lift, support the back of
+	# the padded coat instead. All sample points are in studio bind space.
+	var pelvis := target.find_bone("Pelvis")
+	var back := target.get_bone_global_pose(pelvis)*target.get_bone_global_rest(pelvis).affine_inverse()
+	var padding := .132 if rigify else (.118 if face.name == "LongshotBody" else .127)
+	var lowest := (back*Vector3(0,.82,-padding)).y
+	for side in ["L","R"]:
+		var index := target.find_bone("Foot"+side)
+		var shoe := target.get_bone_global_pose(index)*target.get_bone_global_rest(index).affine_inverse()
+		var x := .223 if side == "L" else -.223
+		for edge in [-.029,.029]:
+			for depth in [-.063,.202]:
+				lowest = minf(lowest,(shoe*Vector3(x+edge,.00076,depth)).y)
+	var p := target.get_bone_pose_position(pelvis)
+	p.y -= get_parent().to_local(target.to_global(Vector3.UP*lowest)).y/BODY_SCALE
+	target.set_bone_pose_position(pelvis,p)
 
 func set_arrival(enabled: bool) -> void:
 	if arrival == enabled:

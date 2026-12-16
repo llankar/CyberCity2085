@@ -592,3 +592,7 @@ Render studio_tactical_review.tscn at fixed 24 fps with --catalogue=PATH --quart
 ### Wraith-7 cover entry
 
 At quarter and three-quarter idle phases, starting cover displaced the helmet and chassis by 10.08 and 10.11 mm respectively. Preserve six local transforms from the breathing pose and blend into the crouch. The review now samples all 13 pivots at four entry phases with 1 mm and .002 rad tolerances. Between frames 11 and 12 of impact-five-05.mp4 the count of robot pixels changing by over 30 levels in the source PNGs dropped from 8196 to zero. Verified all 84 encoded frames before removing 46881322 bytes of intermediate PNGs. SDL still reported controller calibration failure.
+
+### Contact during falls
+
+Rebuilt Longshot and Rook after restricting hip influences to the pelvis and spine. Blend the donor fall into a resting pose, with the ground determined from shoe and coat samples. Wraith uses his own heel and chassis. Run the tactical review with --clip=Death --sample=1 --floor-review --sweep --capture=PATH.png and --catalogue=PATH. The GPU check samples the bottom of the visible silhouette 41 times at 400 px/m per actor. Peak error reached 8 px in motion and 1 px at rest. This measures the lowest visible point only. In floor-comparison5.png the reference on the left has a cropped robot, the right uses horizontal recentering at the same scale. Reviewed front and quarter frames at 40 and 50 percent. Smooth outsole needs work. SDL reported a controller calibration issue.

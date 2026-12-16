@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Dix-sept groupes publies et verifies jusqu'a 50adcff10. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-TACTICAL IN_PROGRESS. Chutes de cinq agents, correction du tissu aux hanches de Longshot et Rook. 205 poses mesurees. Ecart final maximal 2,5 mm. 110 tests passes, 19 hors selection.
+
 - CINE-WRAITH-7-STUDIO IN_PROGRESS. Wraith-7. Saut du torse et du casque corrige. 52 comparaisons de pivots, 11 tests passes et un test GPU passe apres relance.
 
 - CINE-TACTICAL IN_PROGRESS. Impacts en couverture et debout. 11 tests passes, 109 hors selection. Glissement de Rook corrige dans le repere de la carte. Video 1080p de 84 images.

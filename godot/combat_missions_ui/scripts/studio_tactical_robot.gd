@@ -108,6 +108,21 @@ func sync_pose(delta := 0.) -> void:
 	if player.assigned_animation == "Idle":
 		rest_phase = phase
 	pose_hands(phase,walking,weight)
+	if player.assigned_animation == "Death":
+		var pitch := clampf(-motion("Pelvis").basis.y.z,0.,1.)
+		# Heel, rear chassis and tread bear the weight in turn.
+		var settle := smoothstep(.91,1.,pitch)
+		parts.Chassis.position.y -= .025*settle
+		for side in ["L","R"]:
+			var shin: Node3D = parts["Shin"+side]
+			var foot: Node3D = parts["Foot"+side]
+			var flat := foot.global_basis
+			shin.rotate_object_local(Vector3.RIGHT,.12*settle)
+			foot.global_basis = flat
+		var heel: Vector3 = studio_model.to_local(parts.FootL.to_global(Vector3(0,-.064,-.09)))
+		var lift := maxf(-heel.y,.14-parts.Pelvis.position.y)
+		parts.Pelvis.position.y += lift
+		parts.Chassis.position.y += lift
 
 	if arrival:
 		var frame := source.global_basis * SCALE

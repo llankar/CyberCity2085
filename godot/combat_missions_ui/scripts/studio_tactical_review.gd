@@ -38,6 +38,11 @@ func review() -> void:
 			clip = arg.trim_prefix("--clip=")
 	var cycle := "--cycle" in OS.get_cmdline_user_args()
 	var reel := "--impact-reel" in OS.get_cmdline_user_args()
+	var floor_check := "--floor-review" in OS.get_cmdline_user_args()
+	if floor_check and (shot.is_empty() or cycle or reel or not tailor.is_empty()):
+		push_error("Floor review requires --capture and all five agents")
+		get_tree().quit(1)
+		return
 	if reel and (shot.is_empty() or cycle or not tailor.is_empty() or "--arrival" in OS.get_cmdline_user_args()):
 		push_error("An impact reel requires --capture and the full tactical cast")
 		get_tree().quit(1)
@@ -192,6 +197,12 @@ func review() -> void:
 	motion.seek(sample*motion.current_animation_length,true)
 	robot_driver.sync_pose()
 	print("RETARGET wraith-7 ",clip," ",robot_driver.parts.size())
+	if floor_check:
+		cast.append(robot_driver)
+		var code := await floor_sheet(stage,camera,cast,shot)
+		field.free()
+		get_tree().quit(code)
+		return
 	if not shot.is_empty():
 		await get_tree().process_frame
 		await RenderingServer.frame_post_draw
@@ -200,6 +211,48 @@ func review() -> void:
 			return
 	field.free()
 	get_tree().quit()
+
+func floor_sheet(stage: SubViewport, camera: Camera3D, cast: Array[Node], path: String) -> int:
+	# Side elevation at 400 px per metre. Local ground is row 300 in each strip.
+	stage.size = Vector2i(1280,400)
+	stage.transparent_bg = true
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.size = 1.
+	camera.position = Vector3(0,.25,5)
+	camera.rotation = Vector3.ZERO
+	var sheet := Image.create_empty(1280,400*cast.size(),false,Image.FORMAT_RGB8)
+	for driver in cast:
+		driver.get_parent().hide()
+	for i in cast.size():
+		var actor: Node3D = cast[i].get_parent()
+		actor.position = Vector3(.66 if i == 4 else .18,0,0)
+		actor.rotation.y = PI*.5
+		actor.show()
+		var driver := cast[i]
+		driver.set_process(false)
+		var player: AnimationPlayer = driver.player
+		var time := player.current_animation_position
+		if "--sweep" in OS.get_cmdline_user_args():
+			var depths: Array[int] = []
+			for j in 41:
+				player.seek(player.current_animation_length*j/40.,true)
+				driver.sync_pose()
+				await RenderingServer.frame_post_draw
+				var sample := stage.get_texture().get_image()
+				if not sample or sample.is_empty() or sample.get_used_rect().size.x == 0:
+					return 1
+				depths.append(sample.get_used_rect().end.y-300)
+			print("GROUND ",i," ",depths)
+			player.seek(time,true)
+		driver.sync_pose()
+		await RenderingServer.frame_post_draw
+		var frame := stage.get_texture().get_image()
+		if not frame or frame.is_empty():
+			return 1
+		frame.convert(Image.FORMAT_RGB8)
+		sheet.blit_rect(frame,Rect2i(0,0,1280,400),Vector2i(0,400*i))
+		actor.hide()
+	return sheet.save_png(path)
 
 func impact_reel(stage: SubViewport, camera: Camera3D, cast: Array[Node], prefix: String) -> int:
 	stage.size = Vector2i(1920,1080)

@@ -40,6 +40,36 @@ def test_wraith_walking_armour_exposure(tmp_path):
             assert sum(histogram[240:]) < 100
 
 
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_studio_fall_contacts(tmp_path):
+    from PIL import Image
+
+    engine = find_godot_executable()
+    catalogue = Path(os.environ.get(
+        "CYBERCITY_DEV_3D_CATALOGUE", "E:/CyberCity2085-3d-runtime/current-catalogue"
+    ))
+    if not engine or not (catalogue / "actors_3d/individual").is_dir():
+        pytest.skip("Godot and the native actor catalogue are required")
+    frame = tmp_path / "contacts.png"
+    result = subprocess.run(
+        [engine, "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--quit-after", "350",
+         "res://scenes/studio_tactical_review.tscn", "--", f"--catalogue={catalogue.as_posix()}",
+         f"--capture={frame.as_posix()}", "--sample=1", "--clip=Death", "--floor-review", "--sweep"],
+        capture_output=True, text=True, timeout=120,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "SCRIPT ERROR" not in log and "SHADER ERROR" not in log, log
+    rows = [line.split(" ", 2) for line in log.splitlines() if line.startswith("GROUND ")]
+    assert [row[1] for row in rows] == list("01234"), log
+    for _, actor, samples in rows:
+        depths = json.loads(samples)
+        # 400 pixels per metre. Allow 2 cm in motion and 1 cm once settled.
+        assert len(depths) == 41 and max(map(abs, depths)) <= 8, (actor, depths)
+        assert abs(depths[-1]) <= 4, (actor, depths)
+    with Image.open(frame) as image:
+        assert image.size == (1280, 2000)
+
+
 def test_tactical_studio_rigs():
     engine = find_godot_executable()
     catalogue = Path(os.environ.get(
@@ -74,6 +104,7 @@ def test_tactical_studio_rigs():
     (["--cycle", "--tailoring=oracle"], "A cycle requires"),
     (["--cycle", "--capture=unused.png"], "A cycle requires"),
     (["--impact-reel"], "An impact reel requires"),
+    (["--floor-review"], "Floor review requires"),
     (["--impact-reel", "--tailoring=rook", "--capture=unused"], "An impact reel requires"),
 ])
 def test_tailoring_rejects_invalid_requests(arguments, reason):
@@ -634,18 +665,17 @@ def test_sleeve_roots_blend_into_the_correct_arm(agent):
         for i in range(accessor["count"]):
             yield vector.unpack_from(raw, start + i * view.get("byteStride", vector.size))
 
-    if agent in ("oracle", "null"):
-        for label in (agent.title()+"Body", "Undersuit", "Trousers"):
-            node = next(n for n in doc["nodes"] if n["name"] == label)
-            attrs = doc["meshes"][node["mesh"]]["primitives"][0]["attributes"]
-            names = [doc["nodes"][i]["name"] for i in doc["skins"][node["skin"]]["joints"]]
-            hip = set()
-            for (x, y, _), js, ws in zip(vectors(attrs["POSITION"], 3),
-                                          vectors(attrs["JOINTS_0"]),
-                                          vectors(attrs["WEIGHTS_0"]), strict=True):
-                if .16 < abs(x) < .20 and .83 < y < .87:
-                    hip.update(names[j] for j, w in zip(js, ws) if w > .01)
-            assert hip and hip <= {"Pelvis", "Spine"}, (label, hip)
+    for label in (agent.title()+"Body", "Undersuit", "Trousers"):
+        node = next(n for n in doc["nodes"] if n["name"] == label)
+        attrs = doc["meshes"][node["mesh"]]["primitives"][0]["attributes"]
+        names = [doc["nodes"][i]["name"] for i in doc["skins"][node["skin"]]["joints"]]
+        hip = set()
+        for (x, y, _), js, ws in zip(vectors(attrs["POSITION"], 3),
+                                      vectors(attrs["JOINTS_0"]),
+                                      vectors(attrs["WEIGHTS_0"]), strict=True):
+            if .16 < abs(x) < .20 and .83 < y < .87:
+                hip.update(names[j] for j, w in zip(js, ws) if w > .01)
+        assert hip and hip <= {"Pelvis", "Spine"}, (label, hip)
     trim = {"rook": ("Jacket sleeve cap", "Jacket epaulette", "Jacket lining"),
             "oracle": ("Rain flap", "Patch", "Sleeve reinforcement"),
             "null": ("Shoulder shell", "Shoulder inset", "Shoulder crest",
