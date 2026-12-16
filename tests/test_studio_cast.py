@@ -1262,6 +1262,7 @@ def test_null_fringe_moves_only_below_the_hairline():
     ("studio_lapel", "COLLAR_SIDES 168"),
     ("studio_hoops", "HOOP_CLEARANCE 168 frames"),
     ("studio_question", "QUESTION_POSES_OK 168 x 3"),
+    ("studio_shoulders", "SHOULDERS_OK 168 x 2"),
 ])
 def test_dialogue_motion(scene, marker):
     engine = find_godot_executable()

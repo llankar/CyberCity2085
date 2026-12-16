@@ -40,13 +40,16 @@ func pose(t: float) -> void:
 	var hearing := accent(t,2.57,3.14,3.76)
 	var recognise := accent(t,3.6,4.45,5.35)
 	var breath := sin(t*1.52)
-	turn("Chest",Vector3(.013*breath,-.11+.073*turn_in,0))
+	# The raised collar follows the listening shoulder a beat after the gaze.
+	var recoil := accent(t,1.58,2.95,4.98)
+	var lead := -.112*recoil+.012*recognise
+	turn("Chest",Vector3(.013*breath-.024*recoil,-.11+.073*turn_in-lead,-.051*recoil))
 	turn("ArmL",Vector3(-.12-.14*hearing,0,-.44))
 	turn("ArmR",Vector3(-.21+.15*recognise,0,.4))
 	gather_shoulders(skeleton,shoulders)
-	turn("Neck",Vector3(.04*listen,-.038,.017))
+	turn("Neck",Vector3(.04*listen,-.038+.48*lead,.017+.024*recoil))
 	turn("Head",Vector3(.09-.08*turn_in+.02*breath-.044*hearing,
-			-.23+.36*turn_in-.12*listen-.04*hearing,.056*listen+.07*hearing))
+			-.23+.36*turn_in-.12*listen-.04*hearing+.4*lead,.056*listen+.07*hearing+.018*recoil))
 	var dart := accent(t,2.73,2.89,3.54)
 	for eye in ["EyeL","EyeR"]:
 		var converge := -.021 if eye=="EyeL" else .021

@@ -1,4 +1,4 @@
-﻿extends "res://scripts/studio_human.gd"
+extends "res://scripts/studio_human.gd"
 
 # Time, jaw opening and lip rounding. Connected vowels share a continuous
 # transition so the jaw does not snap back to rest between syllables.
@@ -7,7 +7,7 @@ const LINE := [
 	Vector3(2.76,.78,.14), Vector3(2.93,.26,.35), Vector3(3.10,.66,.67),
 	Vector3(3.26,.17,.35), Vector3(3.43,.41,.92), Vector3(3.59,.19,.26),
 	Vector3(3.76,.88,.05), Vector3(3.96,.68,.12), Vector3(4.10,.33,.52),
-	Vector3(4.23,.29,.99), Vector3(4.385,.23,.04), Vector3(4.56,.74,.02),
+	Vector3(4.215,.29,.99), Vector3(4.385,.23,.04), Vector3(4.56,.74,.02),
 	Vector3(4.78,0,0)
 ]
 
@@ -30,9 +30,9 @@ func speak_line(t: float) -> void:
 	var lead := .048*accent(t,2.59,3.24,3.64)+.054*accent(t,3.8,4.075,4.29)
 	var rounded := .25*lips.y+.75*vowel(t+lead).y
 	# Keep the aperture through the nasal vowel and release it before V.
-	var vowel_peak := accent(t,3.25,3.43,3.57)+accent(t,4.05,4.21,4.33)
+	var vowel_peak := accent(t,3.25,3.43,3.57)+accent(t,4.05,4.20,4.32)
 	jaw += .105*vowel_peak
-	rounded = minf(1.,rounded+.10*vowel_peak)
+	rounded = minf(1.,rounded+(.065 if t < 3.8 else .10)*vowel_peak)
 	apply_speech(jaw,rounded)
 	face.set_blend_shape_value(face.find_blend_shape_by_name("RoundedOpen"),jaw*rounded)
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Labial"),accent(t,4.22,4.385,4.55))
@@ -83,15 +83,19 @@ func pose(t: float) -> void:
 	var breath := sin(t * 1.68)
 	var listen := accent(t,.56,1.58,2.95)
 	var resolve := smoothstep(4.79,5.57,t)
-	turn("Chest", Vector3(0.009 * breath, -0.07, 0))
+	# The tattooed shoulder leads. The eyes pick up the caller first,
+	# then the harness settles towards them as the line ends.
+	var lead := .265*(1.-smoothstep(1.81,5.55,t))+.044*listen
+	var slope := -.067*(1.-smoothstep(1.1,4.87,t))-.024*accent(t,3.54,4.23,5.55)
+	turn("Chest", Vector3(.009*breath+.021*listen,-.07+lead,slope))
 	# Relax the elbows toward the vest, then open slightly on the reply.
 	var release := .023*accent(t,1.9,3.54,5.73)
 	turn("ArmL", Vector3(-.08+.014*listen,0,-.42+release))
 	turn("ArmR", Vector3(-.10-.012*resolve,0,.45-.8*release))
-	turn("Neck", Vector3(0.05 * (1-lift), 0.035, 0.012))
+	turn("Neck", Vector3(.05*(1.-lift),.035-.38*lead,.012+.9*slope))
 	var nod := .038*sin(PI*smoothstep(3.3,4.7,t))
 	turn("Head", Vector3(.075+.078*(1-lift)+.008*breath+nod-.035*listen+.021*resolve,
-			lerpf(-.04,.22,lift),-.035+.054*listen-.016*resolve))
+			lerpf(-.04,.22,lift)-.47*lead,-.035+.054*listen-.016*resolve-.28*slope))
 	var glance := lerpf(-0.05, 0.08, smoothstep(0.6,0.8,t)) - .18*lift
 	glance += 0.052 * (smoothstep(3.21,3.32,t) - smoothstep(4.91,5.08,t))
 	for eye in ["EyeL", "EyeR"]:

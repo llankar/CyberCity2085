@@ -2106,3 +2106,44 @@ renderer material warnings remain. No live campaign or packaged test.
 Prior 122-map check predates these poses. 0/122 intros signed off,
 2/5 looks accepted, 0/9 tasks complete. Review other maps and the
 five dialogue shoulder silhouettes together.
+
+### v277 - Dialogue shoulders and articulation
+
+In E:/CyberCity2085-3d-runtime/previews/longshot-closeup, group277.png compares the Arcade
+portraits with three colour poses and clay. Watch canal277.mp4 (24 s)
+or cast277.mp4 (35 s). Inspected four edits in cuts276.png, prior to
+Longshot's final lip timing change within the line. dialogue277-frames.csv
+confirms 840/840 matching decoded frames in cast-dialogue277.mp4.
+All individual studies are silent 1080p24, 168 frames, with matching
+clay clips named by adding clay before the extension.
+
+* Longshot277 (lowercase file prefix) leads with the embroidered shoulder,
+  then settles into the line. Previous clearance 3.6 mm, failed lean trial
+  -1.8 mm. Final sampled side gaps 10.3 and 7.37 mm. Back still untested.
+  Moved the round release earlier to avoid a step at frame 104. See
+  release277.png. More loose hair at the temple remains an option.
+* oracle276 opens his coat as he listens. Rejected oracle275 for 277
+  missing lower-face pixels and an inadequate coverage control. New
+  jaw mask lost zero pixels through the shot and rest pose. Check the
+  even silhouette of the hair. Repositioned cloth samples for the
+  scar-side camera after inspecting oracle-finish276.png, same tolerances.
+* null226 and rook226 retain the accepted likenesses. wraith243 keeps
+  the receiver gesture. Inspect the mechanical shoulder finish in motion.
+* Blender 4.5.9 reopened all five editable files. inspect275.json records
+  paths and hashes. All 1920 exported mesh names matched source meshes,
+  four 17-bone rigs with packed facial art and nine checked robot parts.
+  This comparison does not establish vertex equality or animation quality.
+
+With Godot on PATH and CYBERCITY_TEST_STUDIO_GPU=1 run pytest on
+tests/test_longshot_studio.py tests/test_studio_cast.py and
+tests/test_studio_native_cast.py with -k 'test_longshot_studio or
+test_dialogue_motion or test_oracle_collar_visibility or
+reviewed_studio_closeup or longshot_portrait_light or oracle_neck_grain
+or oracle_waxed or wraith_listening or studio_clothing_covers' on one line.
+22 passed, 1 stale control list failed, 359 deselected. Added RoundedOpen
+to the exact list, targeted blended_neck rerun passed. Seven tests passed
+in test_studio_dialogue_edit.py with CYBERCITY_STUDIO_REEL_DIR set.
+No skips in final selection. No full suite or campaign run. SDL controller
+warnings remain. Removed 946584029 bytes of duplicate JPEG frames after
+checking retained MP4s. 2/5 accepted looks, 0/9 tasks, 0/122 intros
+approved. The 122 native map checks predate the latest tactical poses.
