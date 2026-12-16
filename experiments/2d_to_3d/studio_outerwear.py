@@ -34,7 +34,7 @@ def panel(name, rows, fabric, thickness=.006, bind=torso, reverse=False):
 
 
 def outfit(fabric, height, width, lining, *, quilted=False):
-    neckline = 4.29 if quilted else 4.89
+    neckline = 4.29 if quilted else 5.18
     shell("Undersuit",lambda x,y,z: y<3.45 and abs(x)<1.86,cloth,.005)
     shell("Jacket gusset",lambda x,y,z: 1.53<abs(x)<2.78 and 4.04<y<5.68,lining,.004)
     shell("Trousers",lambda x,y,z: y<.7,cloth,.007)
@@ -65,6 +65,9 @@ def outfit(fabric, height, width, lining, *, quilted=False):
                 fold += .042*math.sin(8*y+1.8*math.sin(4*a))*math.exp(-((y-1.42)/.92)**2)
             r = lift+fold*math.sin(math.pi*t)**.35
             z = (front+back)*.5+((front-back)*.5+r)*math.copysign(abs(c)**.79,c)
+            if not quilted:
+                # Sink the end of the zip under the folded facing.
+                z -= .29*smooth(.85,1,t)*smooth(.12,0,u)
             return side*(w+r)*s**.86,y,z
 
         panel("Jacket wrap",[[coat(u,t) for u in np.linspace(0,1,90)]
@@ -73,7 +76,7 @@ def outfit(fabric, height, width, lining, *, quilted=False):
                         for t in np.linspace(.015,1,77)],lining,reverse=side < 0)
         for u,r,mat in [(0,.028,steel),(.012,.017,edge),(.062,.009,thread)]:
             tube("Welt",[coat(u,t,.114) for t in np.linspace(.02,.995,90)],r,mat,torso)
-        for i in range(50):
+        for i in range(50 if quilted else 40):
             t = .027+.0187*i
             tube("Zip tooth",[coat(u,t,.142) for u in (.001,.018)],.014,steel,torso)
         for t in (.15,.38,.63,.84):
@@ -86,9 +89,20 @@ def outfit(fabric, height, width, lining, *, quilted=False):
         # jaw and a wider weatherproof lip across the back.
         def fold(u,t,lift=0):
             a = .60+(math.pi-.60)*u
-            crease = (.021 if quilted else .049)*math.sin(31*u+4*t)*t
+            crease = (.021*math.sin(31*u+4*t) if quilted else
+                      .028*math.sin(13*u+2*t+side*.4)*smooth(1,.83,u))*t
             radius = 1.16+width*t+crease+lift
             y = 4.62+height*t+.43*u-.43*t*math.exp(-12*u)+crease
+            if not quilted:
+                # Compressed roll at the shoulder and a flared lip above
+                # it. The two sides break at slightly different heights.
+                throat = math.exp(-((u-.35)/.31)**2)
+                bend = t-.53-.11*math.sin(9*u+.38*side)*smooth(1,.8,u)
+                radius -= throat*(.30+.19*math.sin(math.pi*t))
+                radius += throat*(.093*math.exp(-((bend-.11)/.081)**2)
+                                  -.077*math.exp(-(bend/.064)**2))
+                y -= .115*throat*math.sin(math.pi*t)
+                y += .065*side*math.cos(5*u)*t*t*smooth(1,.70,u)
             target = (side*radius*math.sin(a),y,
                       .21+radius*math.cos(a)+.54*(1-.46*t)*math.exp(-8*u))
             blend = smooth(0,.64,t)*smooth(.28,0,u) + smooth(0,.28,u)
@@ -100,7 +114,33 @@ def outfit(fabric, height, width, lining, *, quilted=False):
             return panel(name,[[fold(u,t,lift) for u in np.linspace(0,1,72)]
                          for t in np.linspace(t0,t1,24)],mat,.007,reverse=side < 0)
         collar = facing("Raised collar",0,1,0,lining)
-        facing("Collar facing",.04,.98,.068,fabric)
+        outer = facing("Collar facing",.04,.98,.068,fabric)
+        if not quilted:
+            # Bind both shells continuously from the zipper to the nape.
+            rim = []
+            for q in np.linspace(0,1,9):
+                rim.append([tuple(Vector(a).lerp(Vector(b),float(q))+
+                                  Vector((0,.042*math.sin(math.pi*q),0)))
+                            for a,b in zip(collar[-1],outer[-1])])
+            panel("Rain binding",rim,edge,.004,reverse=side > 0)
+            tube("Rain seam",rim[4],.011,thread)
+            # Use the actual facing normals so the stitching stays on
+            # the inside of the rolled lip even where the fabric doubles.
+            lining_rows = []
+            for i in range(9,22):
+                row = []
+                for j in range(2,len(collar[i])):
+                    following = min(j+1,len(collar[i])-1)
+                    tangent = Vector(collar[i][following])-Vector(collar[i][j-1])
+                    rise = Vector(collar[i+1][j])-Vector(collar[i-1][j])
+                    inward = tangent.cross(rise).normalized()*(-side)
+                    puff = .044+.042*math.sin(math.pi*(i-9)/6)**2
+                    row.append(tuple(Vector(collar[i][j])+inward*puff))
+                lining_rows.append(row)
+            panel("Rain liner",lining_rows,lining,.004,reverse=side > 0)
+            for row in (lining_rows[6],lining_rows[-1]):
+                tube("Rain seam",row,.024,edge)
+            tube("Rain turnback",[row[0] for row in lining_rows],.024,lining)
         tube("Binding",collar[-1],.046,fabric)
         tube("Seam",collar[-3],.009,thread)
         tube("Closure",[r[0] for r in collar],.035,edge)
@@ -118,6 +158,10 @@ def outfit(fabric, height, width, lining, *, quilted=False):
                 # The flap and patch share the same shoulder ease.
                 r += .075*smooth(.65,.94,u)
             y = 4.87+(1.02+r)*math.cos(a)-.71*roll**2-.12*u**10-.18*roll
+            if not quilted:
+                inside = smooth(.25,0,u)
+                x += .265*inside
+                y -= .22*inside*math.cos(a)
             z = .20+(1.26-.64*roll**2-.20*u**8+r)*math.sin(a)
             return side*(x+lift*roll),y,z
         def strip(name,u0,u1,t0,t1,lift,mat,thick=.006):
@@ -157,6 +201,22 @@ def outfit(fabric, height, width, lining, *, quilted=False):
                 tube("Chevron",[guard(f,.62+i*.079-.046*abs(2*f-1),.229)
                                 for f in np.linspace(.22,.78,15)],.022,yellow,plate)
         else:
+            # Overlap the back shell and both shoulder returns. The low
+            # edge sheds water outwards and the top hides under the collar.
+            def vent(u,t):
+                x = u*(1.72-.37*smooth(.44,.94,t))
+                y = 4.12+.25*u*u+t*(1.64-.24*u*u)
+                z = -.99+.26*u*u+.14*t-.052*math.sin(4*u)*math.sin(4*t)
+                z += .18*smooth(.78,1,t)+.135*smooth(.94,1,u)
+                return side*x,y,z
+            rain = [[vent(u,t) for u in np.linspace(0,1,39)]
+                    for t in np.linspace(0,1,25)]
+            panel("Rain flap back",rain,fabric,.009,reverse=side > 0)
+            tube("Vent piping",rain[0],.033,edge,torso)
+            tube("Vent seam",rain[1],.011,thread,torso)
+            for a,b in [(.25,.40),(.40,.25)]:
+                tube("Vent tack",[saddle(u,t,.119) for t,u in
+                     zip(np.linspace(.138,.205,16),np.linspace(a,b,16))],.011,thread,shoulder)
             strip("Rain flap",.40,.95,.30,.97,.072,lining)
             strip("Patch",.48,.79,.64,.92,.123,yellow)
             for u in (.51,.76):

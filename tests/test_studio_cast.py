@@ -155,7 +155,15 @@ def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
                          "Stud pendant", "Safety stripe"]
             assert "Rain flap" not in nodes
         else:
-            expected += ["Rain flap", "Patch", "Rank"]
+            expected += ["Rain flap", "Rain binding", "Rain seam", "Patch", "Rank"]
+            for label, count in (("Rain binding", 2), ("Rain seam", 6),
+                                 ("Rain liner", 2), ("Rain turnback", 2),
+                                 ("Rain flap back", 2), ("Vent tack", 4)):
+                parts = [n for name, n in nodes.items() if name.split(".")[0] == label]
+                assert len(parts) == count
+                assert all(n["skin"] == body["skin"] for n in parts)
+            neck = doc["meshes"][nodes["Neck knit"]["mesh"]]["primitives"][0]
+            assert doc["accessors"][neck["attributes"]["POSITION"]]["max"][1] > 1.37
             assert "Shoulder shell" not in nodes
     for label in expected + [body["name"]]:
         node = nodes[label]
