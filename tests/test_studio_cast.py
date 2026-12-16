@@ -87,7 +87,7 @@ def test_tactical_studio_rigs():
     assert result.returncode == 0 and "ERROR:" not in log, log
     for agent in ("longshot", "rook", "oracle", "null"):
         assert f"RETARGET {agent} Idle 17" in log, log
-        assert f"LOWER_GARMENTS {agent} 18" in log, log
+        assert f"LOWER_GARMENTS {agent} 20" in log, log
         assert f"COVER_CHECKED {agent} 33" in log, log
     assert "COVER_CHECKED robot 33" in log, log
     assert log.count("STANCE_CHECKED 33") == 4 and "ARRIVAL_RESTORED" in log, log
@@ -651,8 +651,7 @@ def test_rook_wraps_have_two_dimensional_uv_and_skinned_trim():
         assert len(u) * len(v) == len(set(coords)), label
 
 
-@pytest.mark.parametrize("agent", ["rook", "oracle", "null", "longshot"])
-def test_sleeve_roots_blend_into_the_correct_arm(agent):
+def studio_geometry(agent):
     raw = (GODOT_COMBAT_PROJECT_DIR / f"cinematics/{agent}_studio.glb").read_bytes()
     length = struct.unpack_from("<I", raw, 12)[0]
     doc = json.loads(raw[20:20 + length])
@@ -665,6 +664,28 @@ def test_sleeve_roots_blend_into_the_correct_arm(agent):
         for i in range(accessor["count"]):
             yield vector.unpack_from(raw, start + i * view.get("byteStride", vector.size))
 
+    return doc, vectors
+
+
+@pytest.mark.parametrize("agent", ["rook", "oracle", "null", "longshot"])
+def test_boot_tread_contact_and_grain(agent):
+    doc, vectors = studio_geometry(agent)
+    for side in "LR":
+        node = next(n for n in doc["nodes"] if n["name"] == "Sole tread"+side)
+        attrs = doc["meshes"][node["mesh"]]["primitives"][0]["attributes"]
+        names = [doc["nodes"][i]["name"] for i in doc["skins"][node["skin"]]["joints"]]
+        points = list(vectors(attrs["POSITION"], 3))
+        assert min(y for _, y, _ in points) == pytest.approx(.00076, abs=.0001)
+        assert {names[js[0]] for js in vectors(attrs["JOINTS_0"])} == {"Foot"+side}
+        contacts = [(z, v) for (_, y, z), (_, v) in zip(points, vectors(attrs["TEXCOORD_0"], 2), strict=True)
+                    if y < .001]
+        assert len(contacts) >= 72
+        assert max(v for _, v in contacts)-min(v for _, v in contacts) > .21
+
+
+@pytest.mark.parametrize("agent", ["rook", "oracle", "null", "longshot"])
+def test_sleeve_roots_blend_into_the_correct_arm(agent):
+    doc, vectors = studio_geometry(agent)
     for label in (agent.title()+"Body", "Undersuit", "Trousers"):
         node = next(n for n in doc["nodes"] if n["name"] == label)
         attrs = doc["meshes"][node["mesh"]]["primitives"][0]["attributes"]

@@ -378,8 +378,8 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 			if mat.get_shader_parameter("waxed") != canvas_part or mat.get_shader_parameter("rubber") == canvas_part:
 				return false
 			checked += 1
-	if checked != 18:
-		push_error("Expected 18 lower garment parts, found " + str(checked))
+	if checked != 20:
+		push_error("Expected 20 lower garment parts, found " + str(checked))
 		return false
 	print("LOWER_GARMENTS ",identity," ",checked)
 	for label in ["BootL","BootR","Gloves","Jacket","Trousers"]:

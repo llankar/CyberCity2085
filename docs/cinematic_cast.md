@@ -10,7 +10,7 @@ rendered comparison before signing off each agent.
 and publish the oldest five unpublished commits to origin/main in one
 fast-forward push. Repeat for each complete group of five. Keep any
 remainder local until the next group is ready. Verify the remote tip.
-The first seventeen groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef, 3e9082a79, 2cf6c612a, 156f89d48, b16006c24, acec31d8a, 58d9ffb9c, 662f13d52, 3bd0e56a8, 869f45629 and 50adcff10.
+The first eighteen groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef, 3e9082a79, 2cf6c612a, 156f89d48, b16006c24, acec31d8a, 58d9ffb9c, 662f13d52, 3bd0e56a8, 869f45629, 50adcff10 and 6a5450e21.
 
 The five named tactical appearances in game/combat/godot_bridge.py match the
 five characters in the current roster. tests/test_studio_cast.py calls
@@ -596,3 +596,7 @@ At quarter and three-quarter idle phases, starting cover displaced the helmet an
 ### Contact during falls
 
 Rebuilt Longshot and Rook after restricting hip influences to the pelvis and spine. Blend the donor fall into a resting pose, with the ground determined from shoe and coat samples. Wraith uses his own heel and chassis. Run the tactical review with --clip=Death --sample=1 --floor-review --sweep --capture=PATH.png and --catalogue=PATH. The GPU check samples the bottom of the visible silhouette 41 times at 400 px/m per actor. Peak error reached 8 px in motion and 1 px at rest. This measures the lowest visible point only. In floor-comparison5.png the reference on the left has a cropped robot, the right uses horizontal recentering at the same scale. Reviewed front and quarter frames at 40 and 50 percent. Smooth outsole needs work. SDL reported a controller calibration issue.
+
+### Boot contact surfaces
+
+The sole used the garment projection, which collapses a horizontal surface to a line in UV space. Project the underside across both axes. Eighteen bevelled rubber lugs per foot share the previous ground plane, with the outsole recessed by 5 mm. The runtime verifies 20 lower garment parts per human. The export tests check attachment, ground and texture extent. Compare boot-pair5.png at phase 0.4 with the same frontal camera. The two --legs --tailoring views also show all four actors. The new GPU sweep measured at most 8 pixels of contact error in motion and 1 pixel at rest across 205 samples. Controller calibration still logged an SDL error. The trousers share a conspicuous repeated weave and need another close review. The previous five commits were published up to 6a5450e21.

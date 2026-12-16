@@ -214,6 +214,12 @@ def mesh(name, points, polygons, mat, bind=None):
         for loop in data.loops:
             x, y, z = points[loop.vertex_index]
             layer.data[loop.index].uv = (.1*x+.035*z, .1*y)
+        if name.startswith("Sole"):
+            for polygon in data.polygons:
+                if abs(polygon.normal.z) > .6:
+                    for i in polygon.loop_indices:
+                        x, _, z = points[data.loops[i].vertex_index]
+                        layer.data[i].uv = (.1*x, .1*z)
     obj = bpy.data.objects.new(name, data)
     bpy.context.collection.objects.link(obj)
     data.materials.append(mat)
@@ -498,6 +504,30 @@ def tube(name, path, width, mat, bind="Chest", taper=False):
 
 
 
+def outsole(sign, side, mat):
+    # Split chevrons, a recessed arch and a separate heel strike. The bevel
+    # and road surface share the same ground plane as the original boot.
+    points, faces = [], []
+    for z, width in [(-.45,.41),(-.21,.52),(.03,.54),(.55,.54),(.79,.54),
+                     (1.03,.54),(1.27,.52),(1.51,.49),(1.75,.39)]:
+        pitch = -.24 if z < .3 else .24
+        for half in (-1, 1):
+            start = len(points)
+            for y, inset in [(-8.09,0),(-8.145,.009),(-8.16,.024)]:
+                left, right = sorted((half*(.035+inset), half*(width-inset)))
+                for x, dz in [(left,-.09+inset),(right,-.09+inset),
+                              (right,.09-inset),(left,.09-inset)]:
+                    points.append((sign*2.23+x, y, z+dz+pitch*(abs(x)-.27)))
+            for ring in (start, start+4):
+                for j in range(4):
+                    a, b = ring+j, ring+(j+1)%4
+                    faces.append((a,b,b+4,a+4))
+            faces.append(tuple(range(start+8,start+12)))
+    tread = mesh("Sole tread"+side, points, faces, mat, "Foot"+side)
+    for polygon in tread.data.polygons:
+        polygon.use_smooth = False
+
+
 def boots():
     rubber = material("Vulcanised sole", (.009,.012,.017), .84)
     for sign, side in ((-1,"R"),(1,"L")):
@@ -512,8 +542,9 @@ def boots():
                 rows.append(ring)
             grid(name+side, rows, mat, None, True)
 
-        loft("Sole", [(-8.16,2.23,.7,.001,.001),(-8.16,2.23,.7,.57,1.34),
-                      (-8.12,2.23,.7,.61,1.38),(-8.00,2.23,.7,.61,1.38),
+        outsole(sign, side, rubber)
+        loft("Sole", [(-8.11,2.23,.7,.001,.001),(-8.11,2.23,.7,.57,1.34),
+                      (-8.08,2.23,.7,.61,1.38),(-8.00,2.23,.7,.61,1.38),
                       (-7.97,2.23,.7,.58,1.35)], rubber)
         loft("Boot", [(-8.00,2.23,.7,.58,1.34),(-7.76,2.23,.7,.58,1.33),
                       (-7.62,2.23,.68,.56,1.28),(-7.47,2.23,.39,.55,1.01),

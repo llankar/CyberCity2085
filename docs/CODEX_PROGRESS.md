@@ -2,7 +2,9 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
-**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Dix-sept groupes publies et verifies jusqu'a 50adcff10. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Dix-huit groupes publies et verifies jusqu'a 6a5450e21. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+
+- CINE-MATERIALS IN_PROGRESS. Quatre humains reexportes. Semelles en relief avec UV corriges, 114 tests passes et 19 hors selection. 18e push verifie sur 6a5450e21.
 
 - CINE-TACTICAL IN_PROGRESS. Chutes de cinq agents, correction du tissu aux hanches de Longshot et Rook. 205 poses mesurees. Ecart final maximal 2,5 mm. 110 tests passes, 19 hors selection.
 
