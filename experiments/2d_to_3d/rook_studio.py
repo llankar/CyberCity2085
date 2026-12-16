@@ -75,6 +75,10 @@ for side in [-1,1]:
         fold = smooth(.025,.16,t)*smooth(.58,.26,t)*smooth(.36,.98,h)
         height -= (.142-.026*side)*fold
         width += .087*fold
+        # Give the trapezius room below the padded ribs. Taper to zero
+        # before the zip, back seam and top edge of the stand.
+        shoulder = smooth(.12,.27,t)*smooth(.60,.40,t)
+        width += .028*shoulder*smooth(.28,.48,h)*smooth(.84,.59,h)
         target = (side*width*math.sin(a),height+.055*h*math.sin(11*t),
                   .24+(1.22+.31*h+roll+lift)*math.cos(a)+.53*math.exp(-t*8)+.145*flare)
         # Pin the bottom of the lapel to the same pattern as the zip.
@@ -98,7 +102,10 @@ for side in [-1,1]:
         # Feather the quilt into the stand at the clavicle. Otherwise
         # the lower ends of the padded ribs clip the shoulder and chain.
         relief = smooth(.46,.79,h)
-        inset = .016+relief*(.036+loft*smooth(0,.1,u))
+        # A plain lower band continues behind the shoulder. Keep the
+        # deep quilting above the shoulder line as the camera turns.
+        rib = smooth(.74-.24*smooth(.36,.6,t),.91,h)
+        inset = .018+.031*relief+loft*rib*smooth(0,.1,u)
         return folded(t,h,-inset)
     padded = [[lining_pad(u,v) for u in np.linspace(0,1,109)]
               for v in np.linspace(0,1,26)]
@@ -290,15 +297,19 @@ for i in range(342):
     fly = i < 32
     x = .51-.24*u+.085*v
     depth = 1.36-1.48*u+.035*v
-    crest = 8.28+.16*math.sin(math.pi*u)+.065*v+.055*math.sin(group*4)
+    crest = 8.25+.11*math.sin(math.pi*u)+.065*v+.055*math.sin(group*4)
+    # Sweep the front bundles across the brow. Expose the clipped
+    # temple on the part side and let fine hairs escape the outer arc.
+    front = smooth(.59,.05,u)
+    drift = front*(.16+.056*math.cos(group*1.7))
     if fly:
-        crest += random.uniform(.014,.092)
-    tip = 7.18+.16*v if loose else 7.47+.40*u+.15*v+.1*math.sin(group)
+        crest += random.uniform(.04,.135)
+    tip = 7.22+.16*v if loose else 7.47+.40*u+.15*v+.1*math.sin(group)
     flick = random.uniform(.014,.11) if fly else 0
     controls = [
         scalp(.68+1.42*u,.12+.16*u+.05*v,.003),
-        (x+.32,crest+.64,depth+.07),
-        (-1.53+.13*v+.43*u**3-flick,crest-.36,depth+.17),
+        (x+.21-drift,crest+.64,depth+.07),
+        (-1.53+.13*v+.43*u**3-flick-drift,crest-.31,depth+.17),
         (-.52+.105*v-.22*u+.32*u**3-flick,tip-.29*u**3,1.39 if loose else depth-.24+.42*u**3)]
     width = random.uniform(.002,.005) if loose or fly else random.uniform(.007,.021)
     sweep(controls,width,random.choice(copper),loose)
@@ -308,8 +319,8 @@ for i in range(74):
     v = random.uniform(-1,1)
     root = scalp(-.50+.13*v,.02+.11*random.random(),.005)
     sweep([root,(-.57,8.03+.09*v,1.68),(-1.12+.12*v,7.71+.14*v,1.54),
-           (-.48+.085*v,7.33+.18*v+random.uniform(-.11,.12),1.36+.056*v)],
-          random.uniform(.002,.008),random.choice(copper),loose=True)
+           (-.56+.085*v,7.42+.18*v+random.uniform(-.11,.12),1.36+.056*v)],
+          random.uniform(.002,.005),random.choice(copper),loose=True)
 
 shade_locks()
 export_actor(copper)

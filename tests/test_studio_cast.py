@@ -968,6 +968,19 @@ def test_rook_fixed_locks_turn_in_above_the_temple():
     assert -.083 < min(tips) < -.067
 
 
+def test_rook_front_crest_sweeps_away_from_the_part():
+    meshes, vectors = facial_meshes("rook")
+    # Measure the bulk of the upper fringe. A handful of longer flyaway
+    # strands should not count as a swept silhouette.
+    xs = sorted(x for name, mesh in meshes.items() if name.startswith("Lock")
+                for surface in mesh["primitives"]
+                for x, y, z in vectors(surface["attributes"]["POSITION"], 3)
+                if y > 1.63 and z > .10)
+    assert len(xs) > 10000
+    assert -.062 < xs[len(xs) // 20] < -.048
+    assert .030 < xs[19 * len(xs) // 20] < .040
+
+
 def test_oracle_sweep_flexes_only_between_anchored_ends():
     meshes, vectors = facial_meshes("oracle")
     groups = 0
