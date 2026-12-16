@@ -106,7 +106,8 @@ func run() -> void:
 		var count := 0
 		for i in scene.player_units.size():
 			var entry: Dictionary = scene._battlefield._actor_models.get("p%d"%i,{})
-			if not entry.is_empty() and entry.model.get_meta("studio_identity","") == scene.player_units[i].name.to_lower() and not entry.token.model_body_visible:
+			var profile: String = scene.player_units[i].get("studio_profile",scene.player_units[i].name.to_lower())
+			if not profile.is_empty() and not entry.is_empty() and entry.model.get_meta("studio_identity","") == profile and not entry.token.model_body_visible:
 				count += 1
 		print("CAST_PRESENT ",count)
 	var before: Transform3D = intro.original

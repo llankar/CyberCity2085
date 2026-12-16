@@ -23,8 +23,15 @@ static func select_visual(actor: Node3D, selection: String) -> void:
 		driver.sync_pose()
 
 static func install(actor: Node3D, unit: Dictionary, layer: int, priority: int) -> bool:
-	var identity := str(unit.get("name","")).strip_edges().to_lower()
-	if not ROLES.has(identity) or ROLES[identity] != str(unit.get("role","")).strip_edges().to_lower():
+	if actor.has_meta("studio_driver"):
+		return false
+	var identity := str(unit.get("studio_profile",""))
+	# Pre-profile handoffs and standalone studio previews use the original cast.
+	if not unit.has("studio_profile"):
+		identity = str(unit.get("name","")).strip_edges().to_lower()
+		if ROLES.get(identity,"") != str(unit.get("role","")).strip_edges().to_lower():
+			return false
+	if not ROLES.has(identity):
 		return false
 	var robot := identity == "wraith-7"
 	var filename := "wraith" if robot else identity

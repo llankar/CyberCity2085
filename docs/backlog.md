@@ -1603,6 +1603,8 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-ORACLE-STUDIO / CINE-TACTICAL v120. Verifier les poses de couverture et les cartes avec les dernieres corrections de mouvement.
 - [ ] CINE-ORACLE-STUDIO / CINE-MATERIALS Verifier les plis sous un autre eclairage et revoir les cols face aux portraits Arcade. Rapprocher le masque de Wraith-7 du portrait.
 - [ ] CINE-ORACLE-STUDIO / CINE-MATERIALS v102. Revoir la silhouette de Wraith-7 et les transitions tactiques dans le lancement persistant.
+- [ ] CINE-ROSTER v308. Tous les recrutements Arcade. 175 portraits recenses, 5 modeles studio. Prochain groupe agent_male_47 et variantes partagees.
+
 - [ ] CINE-NULL-STUDIO v303. Regards aux quatre raccords et reaction du casque. Recenser les autres agents Arcade.
 
 - [ ] CINE-ROOK-STUDIO v300. Contact des levres des quatre humains, 407 pauses controlees. Revoir les regards aux raccords et la reponse de Wraith-7.

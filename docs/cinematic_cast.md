@@ -2357,3 +2357,36 @@ passed 10. No skips. Shutdown resource warnings persist. No full campaign
 or packaged test. 0/9 tasks, five studies, 2/5 looks approved. 0/122 intros
 approved, previous 122/122 headless map run predates pose changes.
 Owner requests moving on to other agents. Check Arcade roster next.
+
+### v308 - All possible recruits
+
+Owner expanded coverage beyond the five original studies. Rebuild the
+inventory from the repository root with python -m tools.studio_portrait_coverage
+followed by an output folder. portraits.html references local Arcade art.
+profiles.csv covers 378 combinations: all 56 named variants of the four
+recruitment roles, plus examples of generated callsigns for remaining
+role and portrait pairs. The 100 human and 75 robotic portraits include
+46 distinct portraits reachable from named pools. Reuse an appearance
+only when the Arcade portrait matches. Names alone are ambiguous.
+
+The handoff now carries studio_profile into the Godot unit. An empty
+profile preserves the usual catalogue actor. Old handoffs without this
+field retain name and role selection. Five studio assets currently cover
+13 example combinations. Agent 4 from slot 3 shares Oracle's face and
+retains the samurai role. The native test recreates this character in
+memory and exercises arrival, return, picking and equipment. No live
+campaign read by the test. The opposite-sex Rook no longer inherits an
+unrelated studio face. Medics keep their three specialist catalogues.
+
+Initial probes exposed missing field propagation, duplicate installation
+and a medical model regression. With Godot on PATH, python -m pytest -q
+tests/test_godot_combat_bridge.py tests/test_studio_native_cast.py -k
+'renamed_recruit or test_godot_combat_bridge or partial_studio_formation'
+passed 36 tests plus 13 subtests, 158 deselected, no failures or skips.
+No packaged or full map rerun. Earlier headless 122/122 map loads predate
+the changes, 0/122 new introductions approved. Five editable models and
+animation studies, 2/5 original looks approved. 0/10 scope tasks complete.
+No new sculpt in this batch. Next build agent_male_47 shared by the male
+Vanta, Iris, Null and Siren variants. Then cover the other shared portraits
+and the rest of the 170 outstanding designs. Keep the original five
+artistic approvals, individual dialogue studies and map review open.

@@ -182,12 +182,15 @@ def _map_payload(mission: MissionTemplate) -> dict[str, Any]:
     return payload
 
 
-_NAMED_TACTICAL_APPEARANCES = {
-    ("rook", "samurai"): "agent_samurai",
-    ("longshot", "sniper"): "agent_diverse_04_trench_sniper",
-    ("oracle", "psi"): "agent_psi",
-    ("null", "psi"): "agent_diverse_24_hooded_psion",
-    ("wraith-7", "robot"): "robot_combat",
+# The recruitment pool can reuse a callsign with another portrait, or
+# assign a familiar portrait to a newly generated name. Keep the rig
+# paired with the sculpt, independent of the agent's combat role.
+STUDIO_PORTRAITS = {
+    "agent_male_14": ("rook", "agent_samurai"),
+    "agent_male_49": ("longshot", "agent_diverse_04_trench_sniper"),
+    "agent_male_16": ("oracle", "agent_psi"),
+    "agent_female_06": ("null", "agent_diverse_24_hooded_psion"),
+    "robot_66": ("wraith-7", "robot_combat"),
 }
 _ROLE_TACTICAL_APPEARANCES = {
     "samurai": (
@@ -244,15 +247,17 @@ def _agent_payload(character, deployment_bonuses: dict[str, int] | None = None) 
         actions.append("Mind Spike")
     if character_can_first_aid(character):
         actions.append("First Aid")
-    appearance = _NAMED_TACTICAL_APPEARANCES.get(
-        (character.name.strip().casefold(), character.role.strip().casefold())
-    )
+    # Specialist medical rigs and support units have dedicated animations.
+    profile, appearance = "", ""
+    if character.role.strip().casefold() in {"samurai", "sniper", "psi", "robot"}:
+        profile, appearance = STUDIO_PORTRAITS.get(Path(portrait_path).stem, ("", ""))
     return {
         "name": character.name,
         "role": character.role,
         "primary_visual": getattr(character.loadout.primary_weapon, "id", ""),
         "sidearm_visual": getattr(character.loadout.sidearm, "id", ""),
         "sidearm_action": getattr(character.loadout.sidearm, "action_name", ""),
+        "studio_profile": profile,
         **({"visual_asset": appearance} if appearance else {}),
         "level": stats.level,
         "hp": stats.hp,

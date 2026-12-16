@@ -31,6 +31,28 @@ from game.mission_templates import MissionTemplate
 from game.ui.screens import settings_screen
 
 
+def test_studio_profiles_follow_arcade_for_all_recruits():
+    from game.combat.godot_bridge import STUDIO_PORTRAITS
+    from game.recruitment import ROLE_NAME_POOLS
+    from tools.studio_portrait_coverage import portrait_groups
+
+    groups = portrait_groups()
+    assert len(groups) == 175
+    assert STUDIO_PORTRAITS.keys() <= groups.keys()
+    named = set()
+    for key, members in groups.items():
+        expected, asset = STUDIO_PORTRAITS.get(key, ("", None))
+        for member in members:
+            if member.name in ROLE_NAME_POOLS[member.role]:
+                named.add((member.name, member.role, member.sex))
+            unit = _agent_payload(Character(member.name, role=member.role, sex=member.sex))
+            assert Path(unit["portrait_path"]).stem == key
+            assert unit["studio_profile"] == expected
+            assert unit.get("visual_asset") == asset
+    assert len(named) == 56
+    assert not _agent_payload(Character("Rook", role="samurai", sex="female"))["studio_profile"]
+
+
 def test_named_squad_uses_distinct_staged_tactical_appearances():
     agents = [
         ("Rook", "samurai", "agent_samurai"),

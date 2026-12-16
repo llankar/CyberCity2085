@@ -3237,6 +3237,8 @@ func _build_player_units() -> Array[Dictionary]:
 			"last_stand_dialogue": str(agent.get("last_stand_dialogue", "")),
 			"size_scale":        clampf(float(agent.get("size_scale", 1.0)), 0.5, 5.0),
 		})
+		if agent.has("studio_profile"):
+			units.back()["studio_profile"] = str(agent["studio_profile"])
 	for j in range(support_assets.size()):
 		var raw_asset: Variant = support_assets[j]
 		if typeof(raw_asset) != TYPE_DICTIONARY: continue

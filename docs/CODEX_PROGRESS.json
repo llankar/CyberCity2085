@@ -13,6 +13,31 @@
   "cinematic_goal_git": {"status": "IN_PROGRESS", "rule": "After each checkpoint push every complete chronological group of five existing commits to origin/main. Keep partial groups local. Never pad a batch.", "verified_batch_heads": ["75a5fe1a0", "dabc50d72", "f718c2853", "94f6c1ae8", "718afb682", "54446199d", "820a602ef", "3e9082a79", "2cf6c612a", "156f89d48", "b16006c24", "acec31d8a", "58d9ffb9c", "662f13d52", "3bd0e56a8", "869f45629", "50adcff10", "6a5450e21", "ef1499543", "6c9416a9b", "a3fbeca05", "535b8b28c", "4010798bc", "5e0a1df27", "5914d3c3e", "494819a5d", "d22bb1f8b", "96a6ebac0", "0bdc1026b", "d82aeaa6d", "e6774ea24", "ce51e83a4", "f2ceccd0b", "99e8e65b1", "1f748ac8a", "32bbb19ef", "4f1e72e27", "0de5c44fd", "822aa84f9", "a905f6545", "9f6a526c9", "c90161b7d", "860f9e584", "8965ae58d", "1dcba6c28", "b0813c954", "35711e868", "4ab74e3ae", "1852b81aa", "a2aa81f50", "3c5dfd9f3", "1c9d418b8", "cba4cc9e8", "41ba3f4f5", "21eb9af19", "34a7872c4", "d09f547fc", "f7167a103", "33cf9e892", "c0c8d43fa", "8d9bcb0ce", "5baa7b8b8", "2bfce7dc1", "9d8be90d2", "af513a95b", "5feda3502", "24752e1ff"]},
   "tasks": [
     {
+      "id": "CINE-ROSTER",
+      "status": "IN_PROGRESS",
+      "title": "Studio appearances for all possible Arcade recruits",
+      "files": [
+        "game/combat/godot_bridge.py",
+        "godot/combat_missions_ui/scripts/combat_mission_ui.gd",
+        "godot/combat_missions_ui/scripts/studio_battle_cast.gd",
+        "godot/combat_missions_ui/tests/studio_arrival_playback.gd",
+        "godot/combat_missions_ui/tests/studio_native_cast.gd",
+        "tests/test_godot_combat_bridge.py",
+        "tests/test_studio_native_cast.py",
+        "tools/studio_portrait_coverage.py",
+        "docs/cinematic_cast.md"
+      ],
+      "tests": [
+        "v308. 36 tests and 13 subtests passed after resolving handoff propagation and medical model selection."
+      ],
+      "evidence": [
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/roster304/profiles.csv, roster304/portraits.html, cast308.log"
+      ],
+      "remaining": [
+        "v308. Build distinct studio appearances for remaining 170 recruitment portraits. Begin with agent_male_47. Keep specialist medical rigs until compatible versions exist."
+      ]
+    },
+    {
       "id": "CINE-MATERIALS",
       "status": "IN_PROGRESS",
       "title": "Clothing and armour textures across the five agents",
@@ -537,7 +562,8 @@
         "godot/combat_missions_ui/shaders/studio_arrival_prop.gdshader",
         "godot/combat_missions_ui/tests/studio_equipment.gd",
         "tests/test_godot_combat_bridge.py",
-        "tests/test_studio_dialogue_edit.py"
+        "tests/test_studio_dialogue_edit.py",
+        "tools/studio_portrait_coverage.py"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -636,7 +662,8 @@
         "v262. 122 equipped starter-kit handoffs, native loading, arrival, return and cast checks passed. test_complete_arrival_matrix passed with equipment assertions.",
         "v269. Five targeted native GPU and headless tests passed, gear260 server room native cast passed. Partial formations and all_equipped_visuals passed (5 tests, 156 deselected).",
         "v273. Native cast 3 passed including interrupted changes, 4 shell playbacks and GPU bridge texture test passed. See cinematic_cast.md for scope.",
-        "v284. 29 focused Godot and mesh tests plus 8 edit tests passed."
+        "v284. 29 focused Godot and mesh tests plus 8 edit tests passed.",
+        "v308. 36 tests and 13 subtests passed after resolving handoff propagation and medical model selection."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -745,7 +772,8 @@
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-262/results.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare269.mp4, intro269.png, gear269b.log and test269.log",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/bridgepair272.jpg, swap273.mp4, gear273.log, cast273.log, lens273.log, bridgecast272.log",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/handpair284.png, wraith284.mp4, wraith284clay.mp4, group284.png, canal284.mp4 and inspect284.json"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/handpair284.png, wraith284.mp4, wraith284clay.mp4, group284.png, canal284.mp4 and inspect284.json",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/roster304/profiles.csv, roster304/portraits.html, cast308.log"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -839,7 +867,8 @@
         "v262. Refresh GPU motion reviews of equipped arrivals. Headless results predate new Longshot hair.",
         "v269. Inspect hand transitions when switching equipment. Bridge end crop. Repeat 122-map validation for new poses.",
         "v273. Check other arrival frames with current poses, remaining clothing and hand motion, dialogue shoulders. No new artistic approval.",
-        "v284. Review napes and clothing motion. No new artistic approvals."
+        "v284. Review napes and clothing motion. No new artistic approvals.",
+        "v308. Build distinct studio appearances for remaining 170 recruitment portraits. Begin with agent_male_47. Keep specialist medical rigs until compatible versions exist."
       ]
     },
     {

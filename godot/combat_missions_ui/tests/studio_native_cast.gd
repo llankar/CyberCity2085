@@ -88,6 +88,7 @@ static func verify(scene, capture: String = "") -> bool:
 				return false
 		var other: Dictionary = token.unit_data.duplicate()
 		other.name = "Recruit"
+		other.studio_profile = ""
 		if installer.install(actor,other,2,101):
 			return false
 		var center: Vector2 = field.actor_body_canvas_rect(token).get_center()
@@ -96,7 +97,8 @@ static func verify(scene, capture: String = "") -> bool:
 		var finishes := {}
 		var leather_panels := 0
 		var straps := 0
-		if not actor.visible or token.model_body_visible or picked != token or actor.get_meta("studio_identity","") != token.unit_data.name.to_lower():
+		var profile: String = token.unit_data.get("studio_profile",token.unit_data.name.to_lower())
+		if not actor.visible or token.model_body_visible or picked != token or actor.get_meta("studio_identity","") != profile:
 			var chosen := "none" if picked == null else str(picked.unit_data.name)
 			push_error("Bad selection or identity %s at %s picked %s, expected %s, model %s, visible %s, sprite %s" % [
 				key, center, chosen, token.unit_data.name, actor.get_meta("studio_identity",""), actor.visible, token.model_body_visible])
