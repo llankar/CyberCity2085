@@ -2,7 +2,7 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
-**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Soixante-six groupes publies et verifies jusqu'a 5feda3502. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Soixante-sept groupes publies et verifies jusqu'a 24752e1ff. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
 - CINE-ROOK-STUDIO IN_PROGRESS. v298. Diction des trois humains, pauses et montage controles. Revoir la jointure laterale des levres.
 
