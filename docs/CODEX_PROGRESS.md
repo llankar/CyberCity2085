@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Cinquante-cinq groupes publies et verifies jusqu'a 21eb9af19. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-INTRO IN_PROGRESS. v216. Grilles Oracle et Null, socle Longshot, 6 tests passes. Galerie 40, 17 reprises.
+
 - CINE-INTRO IN_PROGRESS. v215. Clinique Oracle, 2 socles et grille ouest, 5 tests passes. Galerie 39, 20 reprises.
 
 - CINE-ROOK-STUDIO / CINE-MATERIALS IN_PROGRESS. v214. Rook, panneaux dorsaux arrondis et cuir vert, 55 tests passes. Suite CINE-INTRO clinique.

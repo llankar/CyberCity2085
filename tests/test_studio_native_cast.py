@@ -173,6 +173,24 @@ def closing_frame(tmp_path, filename, actor, *options):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+@pytest.mark.parametrize("filename,actor,footprint", [
+    ("city_interior_server_room.png", "oracle", (100, 755, 485, 844)),
+    ("cybercity_inner_05_server_room.png", "null", (1700, 770, 1900, 1010)),
+])
+def test_server_duct_covers_cutaway_only(tmp_path, filename, actor, footprint):
+    from PIL import Image, ImageChops, ImageStat
+
+    closing_frame(tmp_path, filename, actor, "--check-apron", "--bare-duct", "--return-frame")
+    with Image.open(tmp_path / "shot-0.54.png") as shot, Image.open(tmp_path / "shot-bare.png") as bare:
+        delta = ImageChops.difference(shot.convert("RGB"), bare.convert("RGB")).convert("L")
+        # Replace the blurred wall imprint without painting across the aisle.
+        patch = delta.crop(footprint)
+        assert sum(patch.histogram()[6:]) > .65 * patch.width * patch.height
+        assert ImageStat.Stat(delta.crop((1140, 450, 1380, 660))).mean[0] < 1
+    assert (tmp_path / "shot-tactical.png").is_file()
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_clinic_bed_plates_and_cutaway_drain(tmp_path):
     from PIL import Image, ImageStat
 
@@ -200,6 +218,19 @@ def test_arrival_pavement_under_cutaway(tmp_path, filename, actor):
         # The old hidden building footprint was nearly constant grey.
         patch = shot.crop((1620, 630, 1850, 840)).convert("L")
         assert ImageStat.Stat(patch).stddev[0] > 6
+    assert (tmp_path / "shot-tactical.png").is_file()
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_control_center_desk_contacts_and_return(tmp_path):
+    from PIL import Image, ImageStat
+
+    closing_frame(tmp_path, "cybercity_inner_01_control_center.png", "longshot",
+                  "--check-bases", "--return-frame")
+    with Image.open(tmp_path / "shot-0.54.png") as shot:
+        # The blue-grey patch below the desk is now a recessed steel plate.
+        plate = shot.crop((1550, 736, 1760, 798)).convert("L")
+        assert ImageStat.Stat(plate).mean[0] < 60
     assert (tmp_path / "shot-tactical.png").is_file()
 
 

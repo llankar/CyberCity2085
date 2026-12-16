@@ -419,6 +419,16 @@ func run() -> void:
 			elif shot.save_png(args[1]+str(time)+".png") != OK:
 				quit(1)
 				return
+			if time == .54 and "--bare-duct" in args:
+				var duct := pavement.material_overlay
+				pavement.material_overlay = null
+				await process_frame
+				await RenderingServer.frame_post_draw
+				var bare_floor := root.get_texture().get_image()
+				pavement.material_overlay = duct
+				if bare_floor.save_png(args[1]+"bare.png") != OK:
+					quit(1)
+					return
 			if time == .54 and "--check-residential" in args:
 				var paving := street.material_override
 				street.material_override = null

@@ -217,7 +217,8 @@ func dress_scenery(stage: SubViewport) -> void:
 	var lounge := map_key in ["city-interior-city-interior-safehouse","city-interior-cybercity-inner-02-safehouse"]
 	var lobby := map_key == "city-interior-city-interior-corporate-lobby"
 	var clinic := map_key == "city-interior-city-interior-medical-clinic"
-	var floor_name := "Original interior floor" if shelter or lobby or clinic else ""
+	var server := map_key in ["city-interior-city-interior-server-room","city-interior-cybercity-inner-05-server-room"]
+	var floor_name := "Original interior floor" if shelter or lobby or clinic or server else ""
 	match map_key:
 		"city-district-city-district-tech-market":
 			floor_name = "Tech market source ground"
@@ -275,6 +276,7 @@ func dress_scenery(stage: SubViewport) -> void:
 				dressed.append(part)
 				continue
 		if ((map_key == "city-interior-city-interior-command-deck" and part.name == &"west_middle_table worktop")
+				or (map_key == "city-interior-cybercity-inner-01-control-center" and part.name == &"nw_desk worktop")
 				or (shelter and part.name == &"table_nw worktop")
 				or (map_key == "city-interior-cybercity-inner-07-corporate-lobby"
 				and part.name in [&"office_nw_table worktop",&"office_nw_desk worktop"])):
@@ -377,7 +379,11 @@ func dress_scenery(stage: SubViewport) -> void:
 		if (not apron and source and source.albedo_texture and not part.material_overlay
 				and not floor_name.is_empty() and part.name == "Plane" and source.resource_name == floor_name):
 			var tiles := ShaderMaterial.new()
-			if clinic:
+			if server:
+				tiles.shader = preload("res://shaders/studio_server_duct.gdshader")
+				tiles.set_shader_parameter("corner",map_key == "city-interior-city-interior-server-room")
+				tiles.set_shader_parameter("grain",preload("res://scripts/studio_materials.gd").texture_for("alloy"))
+			elif clinic:
 				tiles.shader = preload("res://shaders/studio_clinic.gdshader")
 				tiles.set_shader_parameter("grain",preload("res://scripts/studio_materials.gd").texture_for("alloy"))
 			elif shelter or lobby or map_key in ["city-interior-city-interior-command-deck","city-interior-cybercity-inner-07-corporate-lobby"]:
