@@ -514,7 +514,8 @@
         "v193. 48 Oracle tests passed, 263 deselected. Colour and clay 168 frames each. Tactical 111 frames.",
         "v194. Hoop contact test failed on old GLB at 7.10 mm, passed on new GLB, 187 deselected. Two profiles at three poses each in colour and clay.",
         "v195. GPU Oracle selection 50 passed, 263 deselected. 404 floor rays and board reveal.",
-        "v196. GPU Oracle 51 passed 263 deselected after correcting dart and jaw overlap. Holo Square 404 rays and board reveal."
+        "v196. GPU Oracle 51 passed 263 deselected after correcting dart and jaw overlap. Holo Square 404 rays and board reveal.",
+        "v197. 52 Oracle GPU selection tests passed, 263 deselected. Includes 168-frame jaw and collar checks and GLB zip spacing."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -590,7 +591,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle193hd-color.mp4, oracle193hd-clay.mp4, bare193.png, sides193.png, safe193.mp4, turn193.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle194hd-color.mp4, oracle194hd-clay.mp4, sides194.png, others194.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle195hd-color.mp4, oracle194hd-clay.mp4, arcade195.png, grain195b.png, turn195.png, safe195.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle196hd-color.mp4, oracle196hd-clay.mp4, arcade196.png, zip196.png, holo196.mp4"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle196hd-color.mp4, oracle196hd-clay.mp4, arcade196.png, zip196.png, holo196.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle197hd-color.mp4, oracle197hd-clay.mp4, arcade197.png, tailoring197.png, zip197b.png, dialogue197.png"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -662,7 +664,8 @@
         "v193. Attach the floating hoops to the lobes and soften stretched skin grain.",
         "v194. Inspect skin grain in lateral motion.",
         "v195. Revisit the compact crest, collar opening and temple hairs against Arcade.",
-        "v196. Refine coarse zip teeth, knit join and fine outlined temple hair."
+        "v196. Refine coarse zip teeth, knit join and fine outlined temple hair.",
+        "v197. Check upper zip ends and the thin hair silhouette in side lighting. Repeat full roster and map checks after model revisions."
       ]
     },
     {
@@ -1237,7 +1240,8 @@
         "v193. 48 Oracle tests passed, 263 deselected. Colour and clay 168 frames each. Tactical 111 frames.",
         "v194. Hoop contact test failed on old GLB at 7.10 mm, passed on new GLB, 187 deselected. Two profiles at three poses each in colour and clay.",
         "v195. GPU Oracle selection 50 passed, 263 deselected. 404 floor rays and board reveal.",
-        "v196. GPU Oracle 51 passed 263 deselected after correcting dart and jaw overlap. Holo Square 404 rays and board reveal."
+        "v196. GPU Oracle 51 passed 263 deselected after correcting dart and jaw overlap. Holo Square 404 rays and board reveal.",
+        "v197. 52 Oracle GPU selection tests passed, 263 deselected. Includes 168-frame jaw and collar checks and GLB zip spacing."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend",
@@ -1271,7 +1275,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle193hd-color.mp4, oracle193hd-clay.mp4, bare193.png, sides193.png, safe193.mp4, turn193.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle194hd-color.mp4, oracle194hd-clay.mp4, sides194.png, others194.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle195hd-color.mp4, oracle194hd-clay.mp4, arcade195.png, grain195b.png, turn195.png, safe195.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle196hd-color.mp4, oracle196hd-clay.mp4, arcade196.png, zip196.png, holo196.mp4"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle196hd-color.mp4, oracle196hd-clay.mp4, arcade196.png, zip196.png, holo196.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle197hd-color.mp4, oracle197hd-clay.mp4, arcade197.png, tailoring197.png, zip197b.png, dialogue197.png"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -1301,7 +1306,8 @@
         "v193. Attach the floating hoops to the lobes and soften stretched skin grain.",
         "v194. Inspect skin grain in lateral motion.",
         "v195. Revisit the compact crest, collar opening and temple hairs against Arcade.",
-        "v196. Refine coarse zip teeth, knit join and fine outlined temple hair."
+        "v196. Refine coarse zip teeth, knit join and fine outlined temple hair.",
+        "v197. Check upper zip ends and the thin hair silhouette in side lighting. Repeat full roster and map checks after model revisions."
       ]
     },
     {

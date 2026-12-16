@@ -575,6 +575,27 @@ def test_oracle_zip_opens_in_a_v_below_the_collar():
         assert middle + .015 < upper < .072
 
 
+def test_oracle_knit_reaches_below_staggered_zip():
+    meshes, vectors = facial_meshes("oracle")
+
+    def points(name):
+        attrs = meshes[name]["primitives"][0]["attributes"]
+        return list(vectors(attrs["POSITION"], 3))
+
+    teeth = points("Zip tooth")
+    hem = min(y for x, y, _ in points("Neck knit") if abs(x) < .02)
+    assert hem < min(y for _, y, _ in teeth)
+    # Each metal tooth has a round section. Only gaps between teeth
+    # exceed 1.5 mm, the facets of a single tooth stay closer together.
+    starts = []
+    for sign in (-1, 1):
+        heights = sorted(y for x, y, _ in teeth if sign*x > 0)
+        starts.append([heights[0]] + [b for a, b in zip(heights, heights[1:]) if b-a > .0015])
+    assert len(starts[0]) == len(starts[1]) == 84
+    for left, right in zip(*starts):
+        assert .002 < right-left < .0026
+
+
 def test_oracle_sweep_preserves_air_above_the_fade():
     meshes, vectors = facial_meshes("oracle")
 

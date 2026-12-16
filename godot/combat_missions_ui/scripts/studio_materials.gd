@@ -19,7 +19,7 @@ static func garment(part: String, actor: String) -> String:
 			return "alloy"
 		if part.begins_with("Pocket welt") or part.begins_with("Pocket pull"):
 			return "hide"
-	if part.begins_with("Zip tooth") and actor == "rook_studio.glb":
+	if part.begins_with("Zip tooth") and actor in ["rook_studio.glb","oracle_studio.glb"]:
 		return "alloy"
 	if part.begins_with("Storm padding"):
 		return "canvas"

@@ -280,8 +280,17 @@ def outfit(fabric, height, width, lining, *, quilted=False):
     if quilted:
         scoop_neck()
     else:
-        neck = [[chest(x,(5.18+.32*x*x)*(1-t)+3.18*t,.094-.04*t) for x in np.linspace(-1.16,1.16,61)]
-                for t in np.linspace(0,1,31)]
+        # A continuous ribbed panel behind the open zip. The old hem
+        # crossed the visible centre of the shirt just below the chest.
+        neck = []
+        for drop in np.linspace(0,5.48,83):
+            row = []
+            for x in np.linspace(-1.16,1.16,61):
+                y = 5.18+.32*x*x-drop
+                ease = smooth(.28,.92,drop)*smooth(.12,.75,y)
+                ripple = math.sin(9*y+2.7*x)*math.exp(-((y-2.95)/1.07)**2)
+                row.append(chest(x,y,.094+ease*(.017*ripple-.008)))
+            neck.append(row)
         panel("Neck knit",neck,cloth,.004)
         tube("Roll",neck[0],.032,edge,None)
         tube("Neck seam",neck[1],.009,cloth,None)
@@ -350,9 +359,15 @@ def outfit(fabric, height, width, lining, *, quilted=False):
             tube("Welt",[coat(u,t,.114) for t in np.linspace(.02,.995,90)],r,mat,torso)
         # Stop at the turn of the lapel, before the zip tape disappears
         # into the shoulder. Teeth beyond this point pierce the facing.
-        for i in range(37 if quilted else 40):
-            t = .027+.0187*i
-            tube("Zip tooth",[coat(u,t,.142) for u in (.001,.018)],.014,steel,torso)
+        for i in range(37 if quilted else 84):
+            if quilted:
+                t = .027+.0187*i
+                points = [coat(u,t,.142) for u in (.001,.018)]
+            else:
+                # Stagger the short teeth by half a pitch across the tape.
+                t = .027+.0086*(i+(.5 if side > 0 else 0))
+                points = [coat(u,t,.142) for u in (.001,.009)]
+            tube("Zip tooth",points,.014 if quilted else .011,steel,torso)
         for t in (.15,.38,.63,.84):
             sphere("Stud",coat(.044,t,.123),(.034,.034,.027),steel,torso)
         if quilted:
