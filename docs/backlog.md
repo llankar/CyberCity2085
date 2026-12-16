@@ -1732,6 +1732,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-ORACLE-STUDIO / CINE-TACTICAL v196. Affiner les dents et le raccord du tricot.
 - [ ] CINE-ORACLE-STUDIO / CINE-TACTICAL v197. Revoir extremites de la fermeture et contour des tempes.
 - [ ] CINE-ORACLE-STUDIO / CINE-TACTICAL v198. Controler le profil en lumiere rasante puis poursuivre les autres agents.
+- [ ] CINE-WRAITH-7-STUDIO / CINE-TACTICAL v199. Consolider les 122 retours de combat et revoir les cinq paires de videos.
 - [ ] CINE-INTRO / CINE-TACTICAL v192. Revoir relief du cou sous la machoire et nettete du tapis.
 - [ ] CINE-INTRO / CINE-TACTICAL v191. Verifier tapis et base du canape puis les autres cartes.
 - [ ] CINE-INTRO / CINE-TACTICAL v190. Verifier reflets des cheveux et les deux refuges.

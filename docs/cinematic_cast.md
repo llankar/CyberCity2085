@@ -1199,3 +1199,7 @@ The shirt stopped across the open jacket. Extended the ribbed panel below the zi
 ### Oracle swept locks v198
 
 The upper locks were rigid. Five colour groups now flex between anchored ends. The 24 fps dialogue peaks at frame 35 for the arch and 37 for the loose curl. The walk uses the existing stride response. Inspected nine paired samples across the two gestures, male_16 comparison and both 168-frame 1080p24 silent outputs. Some loose hairs still stand out in silhouette. 57 passed, 259 deselected. Controller calibration unavailable. The matrix is underway with an outdated expected Wraith material list found on the first eight runs. No signoff.
+
+### Wraith-7 enamel and editable sources v199
+
+The tactical probe rejected the eighth finish on the first eight runs of arrival-matrix-24. The exported GLB has two ochre chest inserts. Checked the material assignment and metallic and roughness factors in the GLB and the enamel flag on each tactical material. All eight reruns passed in arrival-matrix-24-recheck. The broader run is still in progress. Wraith and native selection 23 passed, 294 deselected. Opened all five .blend sources in Blender 4.5.9 with autoexec disabled. No missing file images or linked libraries, four packed face images and 17 bones per human. Wraith uses a rigid pivot hierarchy. Evidence in check_blends199.json. This does not certify external Godot shader textures or artistic quality.

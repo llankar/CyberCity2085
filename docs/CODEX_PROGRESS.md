@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Cinquante groupes publies et verifies jusqu'a a2aa81f50. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-WRAITH-7-STUDIO / CINE-TACTICAL IN_PROGRESS. v199. Wraith-7, huit finitions verifiees. 23 tests passes et huit cartes rejouees.
+
 - CINE-ORACLE-STUDIO / CINE-TACTICAL IN_PROGRESS. v198. Oracle, mouvement des meches aux images 35 et 37. 57 tests passes.
 
 - CINE-ORACLE-STUDIO / CINE-TACTICAL IN_PROGRESS. v197. Oracle, tricot continu et fermeture metallique decalee. 52 tests passes.

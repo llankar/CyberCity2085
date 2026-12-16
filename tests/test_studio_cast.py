@@ -1939,6 +1939,23 @@ def test_null_collar_has_recessed_cross_stitching_on_both_sides():
             assert .002 < radius[us[i*step]]-neighbours < .008
 
 
+def test_wraith_enamel_is_confined_to_paired_chest_insets():
+    doc, _ = studio_geometry("wraith")
+    insets = []
+    for node in doc["nodes"]:
+        if "mesh" not in node:
+            continue
+        for surface in doc["meshes"][node["mesh"]]["primitives"]:
+            material = doc["materials"][surface["material"]]
+            if material["name"] != "Ochre enamel":
+                continue
+            insets.append(node["name"])
+            finish = material["pbrMetallicRoughness"]
+            assert finish["metallicFactor"] == pytest.approx(.32)
+            assert finish["roughnessFactor"] == pytest.approx(.44)
+    assert sorted(insets) == ["Chest enamel inset", "Chest enamel inset.001"]
+
+
 def test_wraith_contact_and_bevel_channels():
     doc, vectors = studio_geometry("wraith")
     grains = set()

@@ -62,13 +62,16 @@ static func verify(scene, capture: String = "") -> bool:
 					if mat.shader.code.count("#define TACTICAL") != 1 or not is_equal_approx(mat.get_shader_parameter("metallic"),source.metallic) or not is_equal_approx(mat.get_shader_parameter("roughness"),source.roughness):
 						push_error("Incorrect tactical alloy "+mesh.name)
 						return false
+					if mat.get_shader_parameter("enamel") != (source.resource_name == "Ochre enamel"):
+						push_error("Incorrect enamel mask on "+mesh.name)
+						return false
 					if finishes.get(source.resource_name,mat) != mat:
 						push_error("Duplicate tactical material "+source.resource_name)
 						return false
 					finishes[source.resource_name] = mat
 				textured += 1
 		if actor.get_meta("studio_identity") == "wraith-7":
-			var expected := ["Carbon","Titanium","Violet","Aubergine","Brass","Ceramic","Palladium"]
+			var expected := ["Carbon","Titanium","Violet","Aubergine","Brass","Ceramic","Palladium","Ochre enamel"]
 			if finishes.size() != expected.size() or not finishes.has_all(expected):
 				push_error("Unexpected armour finishes "+str(finishes.keys()))
 				return false
