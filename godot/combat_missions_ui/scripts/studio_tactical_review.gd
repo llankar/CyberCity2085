@@ -559,6 +559,15 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 			var flag: String = {"canvas":"waxed","alloy":"plate","hide":"leather"}[finish]
 			if not shader.get_shader_parameter(flag):
 				return false
+	if identity == "rook":
+		var guards := rig.get_parent().find_children("Jacket bracer*", "MeshInstance3D", true, false)
+		if guards.size() != 2:
+			return false
+		for guard: MeshInstance3D in guards:
+			for flag in ["bottle_hide","bracer","leather"]:
+				if not guard.material_override.get_shader_parameter(flag):
+					push_error(str(guard.name)+" missing "+flag)
+					return false
 	for label in ["BootL","BootR","Gloves","Jacket","Trousers","Field pocket","Pocket flap","Pocket tab"]:
 		var part := rig.get_parent().find_child(label,true,false) as MeshInstance3D
 		if not part or not part.material_override.get_shader_parameter("surface_data"):

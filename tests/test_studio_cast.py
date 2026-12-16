@@ -1034,7 +1034,7 @@ def test_sleeve_roots_blend_into_the_correct_arm(agent):
             if .16 < abs(x) < .20 and .83 < y < .87:
                 hip.update(names[j] for j, w in zip(js, ws) if w > .01)
         assert hip and hip <= {"Pelvis", "Spine"}, (label, hip)
-    trim = {"rook": ("Jacket sleeve cap", "Jacket epaulette", "Jacket lining"),
+    trim = {"rook": ("Jacket sleeve cap", "Jacket epaulette", "Jacket lining", "Jacket bracer"),
             "oracle": ("Rain flap", "Patch", "Sleeve reinforcement"),
             "null": ("Shoulder shell", "Shoulder inset", "Shoulder crest",
                      "Collar guard", "Sleeve reinforcement", "Shoulder return")}
@@ -1077,7 +1077,7 @@ def test_sleeve_roots_blend_into_the_correct_arm(agent):
             assert sides == [{"Chest"}, {"Chest"}]
         elif panel == "Jacket cuff" or agent == "longshot":
             assert {"ForearmL"} in sides and {"ForearmR"} in sides
-        elif panel == "Sleeve reinforcement":
+        elif panel in ("Sleeve reinforcement", "Jacket bracer"):
             for side in ("L", "R"):
                 assert {"Arm"+side, "Forearm"+side} in sides
         elif panel == "Jacket":

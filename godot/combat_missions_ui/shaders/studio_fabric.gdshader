@@ -11,6 +11,8 @@ uniform bool temple_fade;
 uniform vec3 scalp_albedo = vec3(.45,.239,.149);
 uniform vec3 scalp_bounce = vec3(.072,.03824,.02384);
 uniform bool vest_hide;
+uniform bool bottle_hide;
+uniform bool bracer;
 uniform bool webbing;
 uniform bool plate;
 uniform bool leather;
@@ -131,6 +133,26 @@ void fragment() {
 		ALBEDO *= grain * mix(.18,1.,occlusion);
 		AO = occlusion;
 		ROUGHNESS = clamp(.1 + .83*detail.g + (nap-.5)*.11,.18,.96);
+		if (bottle_hide) {
+			vec4 pores = texture(surface_data, mat2(vec2(.6,.8),vec2(-.8,.6))*UV*12.7);
+			float worn = smoothstep(.08,.38,detail.a+.32*pores.a)*occlusion;
+			ALBEDO *= .98+.92*(pores.r-.5);
+			ALBEDO = mix(ALBEDO,vec3(.17,.115,.056),.21*worn);
+			detail.b += .58*(pores.b-.5);
+			ROUGHNESS = clamp(ROUGHNESS+.065+.48*(pores.g-.44)+.12*worn,.37,.86);
+			if (bracer) {
+				// Measured UVs in metres. Two rows of saddle stitching
+				// run along the rolled edge nearest the elbow.
+				float hem = 1.-UV.y;
+				float edge = min(abs(hem-.009),abs(hem-.014));
+				float aa = max(fwidth(hem),.0001);
+				float stitch = 1.-smoothstep(.00045,.00115+aa,edge);
+				stitch *= smoothstep(-.55,.18,cos(785.4*UV.x))*(1.-smoothstep(.002,.006,fwidth(UV.x)));
+				ALBEDO = mix(ALBEDO,vec3(.25,.17,.078)*occlusion,stitch*.85);
+				ROUGHNESS = min(.91,ROUGHNESS+.081+.16*stitch);
+				detail.b += .38*stitch;
+			}
+		}
 		if (waxed) {
 			// Worn wax goes pale and matte along exposed folds. Preserve
 			// the dark finish beneath the binding and shoulder webbing.

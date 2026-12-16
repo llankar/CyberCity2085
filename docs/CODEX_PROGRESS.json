@@ -110,7 +110,8 @@
         "v99: 148 passed, none failed or skipped on final GPU run of test_studio_cast and test_longshot_studio after correcting 4 failures due to shader uniform. Includes 33 walk poses for each human. 840 frames verified at 1080p.",
         "v100: 202 passed, 0 failed or skipped in three studio modules (185+17). Both new dialogue and clay pairs 168 frames at 1080p. Six necklace samples, four cuts and two tactical strips inspected.",
         "v101-102: 41 targeted passes after groom, 27 targeted passes after stage light. No failures or skips in selection. Colour and clay 168 frames each, reel 840 frames at 1080p.",
-        "v104 GPU test_studio_cast -k wraith 13 passed 129 deselected. Walk .32 front and .76 quarter. Dual renders 168 frames each."
+        "v104 GPU test_studio_cast -k wraith 13 passed 129 deselected. Walk .32 front and .76 quarter. Dual renders 168 frames each.",
+        "v105 GPU test_studio_cast -k 'rook or tactical_studio_rigs or sleeve_roots' 31 passed 111 deselected"
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -161,7 +162,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{rook-hair51.png,oracle-hair42.png,rook-dialogue-v51.mp4,oracle-dialogue-v42.mp4,cast-five-v99.mp4,arcade-five-v99.png,cuts99.png}",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{cast-five-v100.mp4,arcade-five-v100.png,null-detail48.png,null-collar100.png,wraith-detail20.png,set-100-null.png,set-100-wraith-7.png}",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{oracle-hair44.png,oracle-dialogue-v44.mp4,oracle-dialogue-v44-clay.mp4,set-101-oracle.png,cast-five-v102.mp4,arcade-five-v102.png,cuts102.png}",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/body104b-Walk.png, side104-Walk.png, cast-five-v104.mp4 and arcade-five-v104.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/body104b-Walk.png, side104-Walk.png, cast-five-v104.mp4 and arcade-five-v104.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/leather-comparison105.png, rook105-CoverStudy.png, rook-dialogue-v52.mp4, rook-dialogue-v52-clay.mp4, arcade-five-v105.png and cast-five-v105.mp4"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -206,7 +208,8 @@
         "Front hair bundles and colour on Oracle still need refinement. Revisit fabric wear on Null and Wraith surfaces. Current models need renewed mission and package checks.",
         "Review Oracle front locks, Wraith mask proportions and five-agent material consistency. Current full 122 mission matrix and packaged campaign still open.",
         "Front hairline and curl tips still graphic. Verify remaining map compositions, persistent runtime and packaged game with current assets.",
-        "Review mask width, human garments at mid distance and full range of motion"
+        "Review mask width, human garments at mid distance and full range of motion",
+        "Inspect Oracle pockets and shoulder proportions, Rook collar silhouette, broad mask and new map matrix. No artistic sign-off."
       ]
     },
     {
@@ -598,7 +601,8 @@
         "Three studio test files including GPU, complementary selections 162 + 22 = 184 passed. 19 separate packaging passes. Verified SHA256 matches of all five rendered GLBs with project. ffprobe checked 10 individual videos and 840 frame edit.",
         "v90. GPU selection rook or human or wardrobe or tactical_studio_rigs or native_studio_cast or data_vault across three studio suites. Final 39 passed, 147 deselected, 0 failed or skipped. Service Tunnel arrival returned. Rook v46 colour and clay each 168 frames at 1080p.",
         "v91. Final GPU selection dialogue_motion or rook or human or wardrobe or tactical_studio_rigs or native_studio_cast or data_vault across three studio suites 42 passed 145 deselected. Staged mission 1 passed 18 deselected. No final failures or skips. Earlier sparse accessor and axial measurement test failures corrected.",
-        "v99: 148 passed, none failed or skipped on final GPU run of test_studio_cast and test_longshot_studio after correcting 4 failures due to shader uniform. Includes 33 walk poses for each human. 840 frames verified at 1080p."
+        "v99: 148 passed, none failed or skipped on final GPU run of test_studio_cast and test_longshot_studio after correcting 4 failures due to shader uniform. Includes 33 walk poses for each human. 840 frames verified at 1080p.",
+        "v105 GPU test_studio_cast -k 'rook or tactical_studio_rigs or sleeve_roots' 31 passed 111 deselected"
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend",
@@ -618,7 +622,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-five-v83.mp4, arcade-five-v83.png, cuts83.png, lips83.png. Rook v44, Oracle v34, Null v45, Longshot v31, Wraith v18, colour and clay.",
         "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend. E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-dialogue-v46.mp4, rook-dialogue-v46-clay.mp4, final90.png, rook-finish-v46.png, set-91-rook.png, lining90-CoverStudy.png, arcade-five-v90.png, cuts90.png and cast-five-v90.mp4.",
         "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend. E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-dialogue-v48.mp4, rook-dialogue-v48-clay.mp4, rook-finish-v48.png, set-93-rook.png, fold91-CoverStudy.png, arcade-five-v91.png, cuts91.png and cast-five-v91.mp4.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{rook-hair51.png,oracle-hair42.png,rook-dialogue-v51.mp4,oracle-dialogue-v42.mp4,cast-five-v99.mp4,arcade-five-v99.png,cuts99.png}"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{rook-hair51.png,oracle-hair42.png,rook-dialogue-v51.mp4,oracle-dialogue-v42.mp4,cast-five-v99.mp4,arcade-five-v99.png,cuts99.png}",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/leather-comparison105.png, rook105-CoverStudy.png, rook-dialogue-v52.mp4, rook-dialogue-v52-clay.mp4, arcade-five-v105.png and cast-five-v105.mp4"
       ],
       "remaining": [
         "Review jacket seam and hair silhouette during the turn. Artistic acceptance open.",
@@ -634,7 +639,8 @@
         "Artistic approval still open. Refine collar folds and shoulder construction against Arcade references. Review dark mouth corners, hair response and campaign intros.",
         "Check inner facing edge under extreme rotation. The jacket shoulders still read as rigid compared with Arcade. Other wardrobes and full campaign review remain open.",
         "Check shoulder to lapel overlap in extreme reaches. Review Oracle canvas and Null quilting under arm swing, hair motion and remaining mission coverage.",
-        "Front hair bundles and colour on Oracle still need refinement. Revisit fabric wear on Null and Wraith surfaces. Current models need renewed mission and package checks."
+        "Front hair bundles and colour on Oracle still need refinement. Revisit fabric wear on Null and Wraith surfaces. Current models need renewed mission and package checks.",
+        "Inspect Oracle pockets and shoulder proportions, Rook collar silhouette, broad mask and new map matrix. No artistic sign-off."
       ]
     },
     {

@@ -144,7 +144,30 @@ def sleeve(side, fabric, lapel, ink, *, cut="leather"):
     for edge in (cuff[0],cuff[-1]):
         tube("Cuff edge",edge+[edge[0]],.026,lapel,bend)
     sphere("Stud cuff",cuff[7][23],(.057,.057,.057),steel,bend)
-    if cut != "leather":
+    if cut == "leather":
+        # A padded inset cut on the bias. Sample the same compressed leather
+        # as the sleeve so the welt follows the creases and the bent wrist.
+        patch = []
+        for t in np.linspace(1.19,1.658,49):
+            row = []
+            base, raised = np.array(ring(t)), np.array(ring(t,1))
+            for j in range(20,41):
+                u = (j-20)/20
+                v = (t-1.19)/.468
+                d = 3.25*v+.47*u+.09*math.sin(math.pi*u)
+                pillow = math.sin(math.pi*u)*math.sin(math.pi*v)
+                lift = .052+pillow*(.025+.058*math.sin(math.pi*d)**2)
+                row.append(tuple(base[j]+lift*(raised[j]-base[j])))
+            patch.append(row if side > 0 else row[::-1])
+        obj = grid("Jacket bracer",patch,lapel,bend)
+        fabric_uv(obj,patch)
+        apply(obj,"SOLIDIFY",thickness=.006,offset=0)
+        for i in (0,-1):
+            tube("Bracer welt",[row[i] for row in patch],.022,ink,bend)
+            tube("Bracer welt",patch[i],.022,ink,bend)
+        for i in (1,-2):
+            tube("Bracer stitch",[row[i] for row in patch[2:-2]],.009,thread,bend)
+    else:
         # A separate reinforcement with stitched edges wraps the forearm.
         patch = [ring(t,.052)[12:36] for t in np.linspace(1.17,1.68,27)]
         if side < 0:
@@ -172,6 +195,15 @@ def jacket(side, green, lapel, ink, amber):
         fold = math.sin(10*y+2*math.sin(4*a)+side*.4)
         drape = .036*math.sin(15*a+.65*math.sin(2*y))+.023*math.cos(27*a-2*y)
         drape += .059*fold*math.exp(-((y-1.19)/.96)**2)
+        # Tension fans out from the pocket ends. Taper each ridge before
+        # reaching the storm flap, insignia or side seam.
+        for origin, slope, span, strength in ((.196,.87,.023,.088),
+                                              (.325,-.62,.032,.109),
+                                              (.556,-.98,.024,.069)):
+            line = origin+slope*(u-.168)+.014*side+.012*math.sin(18*u)
+            d = (t-line)/span
+            taper = math.exp(-((u-.203)/.104)**2)*smooth(.076,.13,u)
+            drape += strength*taper*(math.exp(-d*d)-.56*math.exp(-(d-1.41)**2))
         r = drape*math.sin(math.pi*t)**.5 + lift
         s, c = math.sin(a), math.cos(a)
         x = side*(width+r)*s**.92

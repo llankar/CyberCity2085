@@ -801,3 +801,7 @@ Run CYBERCITY_TEST_STUDIO_GPU=1 python -m pytest -q tests/test_studio_native_cas
 ### Wraith-7 v21 / v104
 
 Blender Wraith-7.blend and exported model use folded oblique scales, chamfered ends, inlays, hip guards and layered clasp parented to the pelvis. Reviewed body103-waist.png against body104b-waist.png and side104-waist.png. First pass had pointed edges, now trimmed. Dark left flank and broad mask remain. GPU test_studio_cast -k wraith 13 passed, 129 deselected. No full map sweep this revision. Both dialogue v21 captures 1080p 168 frames, cast-five-v104.mp4 840 frames. Checked sample cuts and Arcade sheet, no global approval.
+
+### Rook v52 / v105
+
+Blender Rook.blend exported with bias folds around both pockets and padded, skinned forearm panels. Leather pores and wear break up the highlights. Double stitching uses measured UV distances. First preview showed only one sleeve stitched because Godot changed the imported suffix. Normalized both names and verified both shader assignments in the tactical rig test. GPU test_studio_cast -k 'rook or tactical_studio_rigs or sleeve_roots' 31 passed, 111 deselected. Reviewed leather-comparison105.png (before above, after below, Walk .36), rook105-CoverStudy.png (.98), shoulder close-up and sampled cuts. Both v52 videos 168 frames at 1080p, v105 reel 840 frames. The collar is still rounder than Arcade. No full map sweep or artistic acceptance this revision.
