@@ -5,7 +5,29 @@ func _initialize() -> void:
 	review.call_deferred()
 
 func review() -> void:
-	var stage = load("res://scenes/null_studio.tscn").instantiate()
+	var args := OS.get_cmdline_user_args()
+	if not args.is_empty():
+		root.size = Vector2i(1920,1080)
+		var rook = load("res://scenes/rook_studio.tscn").instantiate()
+		root.add_child(rook)
+		rook.set_process(false)
+		for frame in [49,76]:
+			rook.pose(frame/24.)
+			await RenderingServer.frame_post_draw
+			if root.get_texture().get_image().save_png(args[0]+str(frame)+".png") != OK:
+				quit(1)
+				return
+		rook.free()
+	for actor in ["null","rook","oracle"]:
+		if not check_shot(actor):
+			push_error("Unexpected expression for "+actor)
+			quit(1)
+			return
+	print("QUESTION_POSES_OK 168 x 3")
+	quit()
+
+func check_shot(actor: String) -> bool:
+	var stage = load("res://scenes/"+actor+"_studio.tscn").instantiate()
 	root.add_child(stage)
 	stage.set_process(false)
 	var face: MeshInstance3D = stage.face
@@ -16,22 +38,39 @@ func review() -> void:
 		for control in ["Speak", "Round", "Spread", "Question", "Focus", "Blink"]:
 			var index := face.find_blend_shape_by_name(control)
 			if index < 0:
-				quit(1)
-				return
+				return false
 			var weight := face.get_blend_shape_value(index)
 			if not is_finite(weight) or weight < 0 or weight > 1:
-				quit(1)
-				return
+				return false
 			pose[control] = weight
+		if actor != "null":
+			if stage.enamel.size() != 6:
+				return false
+			pose.exposure = stage.enamel[0].albedo_color.r
+			var rig: Skeleton3D = stage.skeleton
+			var targets := []
+			for label in ["EyeL","EyeR"]:
+				var i := rig.find_bone(label)
+				var eye := rig.get_bone_global_pose(i)
+				var gaze := (eye.basis*rig.get_bone_global_rest(i).basis.inverse()).z.normalized()
+				targets.append(eye.origin+gaze*1.48)
+			if targets[0].distance_to(targets[1]) > .008:
+				return false
 		poses[frame] = pose
-	if not (poses[46].Round > .8 and poses[46].Speak < .35
+	stage.free()
+	if actor == "rook":
+		return (poses[49].Focus > .8 and poses[76].Spread > .6
+				and poses[85].Speak == 0 and poses[85].exposure < .25
+				and poses[97].Question > .5 and poses[101].exposure > .8
+				and poses[160].Focus > .5)
+	if actor == "oracle":
+		return (poses[46].Focus > .6 and poses[75].Question > .8 and poses[75].Speak == 0
+				and poses[75].exposure < .25 and poses[95].Spread > .5
+				and poses[105].Round > .9 and poses[110].exposure > .85
+				and poses[150].Focus > .75)
+	return (poses[46].Round > .8 and poses[46].Speak < .35
 			and poses[52].Speak > .75 and poses[52].Round < .1
 			and poses[79].Focus > .5 and poses[79].Speak == 0
 			and poses[81].Blink > .9 and poses[88].Blink < .3
 			and poses[111].Spread > .7 and poses[111].Question > .6
-			and poses[111].Round == 0 and poses[150].Question == 0):
-		push_error("Unexpected expression during Null's question")
-		quit(1)
-		return
-	print("QUESTION_POSES_OK ", poses.size())
-	quit()
+			and poses[111].Round == 0 and poses[150].Question == 0)

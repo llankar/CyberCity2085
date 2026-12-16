@@ -7,24 +7,32 @@ func pose(t: float) -> void:
 	var push := smoothstep(.1,6.6,t)
 	var look := smoothstep(.78,1.81,t)
 	var nod := sin(PI*smoothstep(3.82,4.84,t))
+	var command := accent(t,1.31,2.06,3.37)
+	var reassure := accent(t,3.38,4.03,5.62)
+	var watch := smoothstep(5.58,6.42,t)
 	var breath := sin(t*1.93)
 	turn("Chest",Vector3(.013*breath,.19-.12*look,0))
 	turn("ArmL",Vector3(-.18,0,-.48))
 	turn("ArmR",Vector3(.04,0,.42))
 	turn("Neck",Vector3(.04*nod,.025,-.03))
-	turn("Head",Vector3(-.01+.08*nod+.016*breath,.26-.46*look+.08*push,.056-.075*look))
+	turn("Head",Vector3(-.01+.08*nod+.016*breath+.031*command,.26-.46*look+.08*push,
+			.056-.075*look-.043*reassure))
 	var glance := .08-.19*smoothstep(.57,.74,t)+.07*smoothstep(1.4,1.72,t)
 	for eye in ["EyeL","EyeR"]:
-		turn(eye,Vector3(.021-.04*nod,glance,0))
-	var blink := .15 + .09*nod
+		var converge := -.021 if eye=="EyeL" else .021
+		turn(eye,Vector3(.021-.04*nod-.023*command,glance+converge+.046*accent(t,3.22,3.42,3.78),0))
+	var blink := .14+.105*command-.045*reassure+.09*watch
 	for beat in [.86,3.54,5.91]:
 		blink = maxf(blink,1.0-smoothstep(.022,.095 if t < beat else .151,absf(t-beat)))
 	set_blink(blink)
-	face.set_blend_shape_value(face.find_blend_shape_by_name("Concern"),.19+.44*look-.25*nod)
+	face.set_blend_shape_value(face.find_blend_shape_by_name("Concern"),.15+.61*reassure)
+	face.set_blend_shape_value(face.find_blend_shape_by_name("Question"),.48*accent(t,.43,1.06,1.76)+.57*reassure)
+	face.set_blend_shape_value(face.find_blend_shape_by_name("Focus"),.82*command+.55*watch)
+	face.set_blend_shape_value(face.find_blend_shape_by_name("Spread"),.68*accent(t,3.01,3.17,3.38)+.48*accent(t,4.61,4.76,5.12))
 	articulate(t,[
 		Vector3(2.02,.58,.21),Vector3(2.26,.69,.27),Vector3(2.57,.82,.04),
-		Vector3(2.86,.47,.70),Vector3(3.16,.52,.16),Vector3(3.89,.63,.95),
-		Vector3(4.21,.88,.12),Vector3(4.50,.49,.80),Vector3(4.75,.71,.24)
+		Vector3(2.86,.34,.92),Vector3(3.16,.57,.03),Vector3(3.89,.48,.95),
+		Vector3(4.21,.88,.12),Vector3(4.50,.49,.80),Vector3(4.75,.61,.09)
 	])
 	caption.text = "Rook  ·  Garde le canal ouvert. On rentre ensemble." if 1.82<t and t<5.24 else ""
 	camera.position = Vector3(-.36,1.49,1.405).lerp(Vector3(-.17,1.52,1.04),push)

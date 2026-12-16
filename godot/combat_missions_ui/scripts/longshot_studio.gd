@@ -3,9 +3,6 @@
 func _ready() -> void:
 	setup_human("longshot_studio.glb")
 
-func accent(t: float, start: float, peak: float, end: float) -> float:
-	return smoothstep(start,peak,t)*(1.-smoothstep(peak,end,t))
-
 func pose(t: float) -> void:
 	var push := smoothstep(0.0, 7.0, t)
 	var lift := smoothstep(0.8, 2.6, t)

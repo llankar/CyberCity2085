@@ -42,6 +42,30 @@ def closing_frame(tmp_path, filename, actor, *options):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_rook_lip_fold_screens_green_light(tmp_path):
+    from PIL import Image
+
+    engine = find_godot_executable()
+    if not engine:
+        pytest.skip("Godot is required")
+    result = subprocess.run(
+        [engine, "--audio-driver", "Dummy", "--borderless", "--resolution", "1920x1080",
+         "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--script",
+         "res://tests/studio_question.gd", "--", str(tmp_path / "lip-")],
+        capture_output=True, text=True, timeout=90,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "QUESTION_POSES_OK 168 x 3" in log, log
+    assert "SHADER ERROR" not in log and "SCRIPT ERROR" not in log, log
+    for frame, box in [(49, (1005, 519, 1040, 539)), (76, (1016, 552, 1051, 569))]:
+        with Image.open(tmp_path / f"lip-{frame}.png") as shot:
+            assert shot.size == (1920, 1080)
+            red, green, _ = shot.crop(box).convert("RGB").split()
+            assert max(red.tobytes()) > 75
+            assert max(g-r for g, r in zip(green.tobytes(), red.tobytes())) < 10
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_data_vault_shadow_and_tactical_return(tmp_path):
     from PIL import Image, ImageChops, ImageStat
 
@@ -188,6 +212,7 @@ def test_native_studio_cast(tmp_path, filename, render):
     ("city_exterior_neon_market_alley.png", "--skip-glance", "Rook"),
     ("city_exterior_neon_market_alley.png", "--skip-glance", "Null"),
     ("city_exterior_neon_market_alley.png", "--skip-glance", "Longshot"),
+    ("city_exterior_neon_market_alley.png", "--skip-glance", "Oracle"),
     ("city_exterior_elevated_freeway.png", "--check-divider", None),
     ("city_exterior_billboard_avenue.png", "--check-divider", None),
 ])
@@ -217,7 +242,7 @@ def test_arrival_returns_to_same_mission(tmp_path, filename, option, solo):
     assert result.returncode == 0 and expected in log, log
     if solo:
         assert f"ARRIVAL_LEAD {solo.lower()}" in log and "inconsistent" not in log, log
-        if solo in ("Null", "Longshot") and option != "--skip":
+        if solo in ("Null", "Longshot", "Rook", "Oracle") and option != "--skip":
             assert f"ARRIVAL_FOCUS {solo.lower()}" in log, log
     elif option == "--check-divider":
         dividers = 2 if "freeway" in filename else 0

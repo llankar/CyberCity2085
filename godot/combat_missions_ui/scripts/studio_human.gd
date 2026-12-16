@@ -4,6 +4,7 @@ var skeleton: Skeleton3D
 var face: MeshInstance3D
 var fringe: Array[MeshInstance3D] = []
 var skin := ShaderMaterial.new()
+var enamel: Array[StandardMaterial3D] = []
 
 func setup_human(filename: String, lip_center := Vector2(.5,.706), span := .295, tint := Color.WHITE) -> void:
 	var actor := load_actor(filename)
@@ -11,6 +12,11 @@ func setup_human(filename: String, lip_center := Vector2(.5,.706), span := .295,
 		return
 	skeleton = actor.find_children("*", "Skeleton3D", true, false).front()
 	face = dress(actor, filename, skin, lip_center, span)
+	if "--clay" not in OS.get_cmdline_user_args():
+		for tooth: MeshInstance3D in actor.find_children("Incisors*","MeshInstance3D",true,false):
+			var finish := tooth.get_active_material(0) as StandardMaterial3D
+			if finish and finish.vertex_color_use_as_albedo:
+				enamel.append(finish)
 	fringe = moving_locks(actor)
 	if face == null:
 		push_error("Missing portrait morphs")
@@ -90,11 +96,11 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 				source.cull_mode = BaseMaterial3D.CULL_DISABLED
 				source.roughness = .68
 				source.metallic_specular = .035
-				if model.name.begins_with("Mouth"):
+				if model.mesh.surface_get_format(0) & Mesh.ARRAY_FORMAT_COLOR:
 					source.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 					source.vertex_color_use_as_albedo = true
 					source.vertex_color_is_srgb = false
-					source.albedo_color = Color.WHITE
+					source.albedo_color = Color.WHITE if model.name.begins_with("Mouth") else Color(.23,.18,.17)
 			elif not (model.name.begins_with("Stud") or model.name.begins_with("Buckle")):
 				var fabric := ShaderMaterial.new()
 				fabric.shader = preload("res://shaders/studio_fabric.gdshader")
@@ -128,6 +134,9 @@ func turn(label: String, angles: Vector3) -> void:
 	var rotation := axis.inverse() * Basis.from_euler(angles) * axis
 	skeleton.set_bone_pose_rotation(index, (rest * rotation).get_rotation_quaternion())
 
+func accent(t: float, start: float, peak: float, end: float) -> float:
+	return smoothstep(start,peak,t)*(1.-smoothstep(peak,end,t))
+
 func articulate(t: float, beats: Array[Vector3]) -> void:
 	var speech := 0.0
 	var rounded := 0.0
@@ -138,6 +147,10 @@ func articulate(t: float, beats: Array[Vector3]) -> void:
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Round"), rounded)
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Speak"), speech)
 	skin.set_shader_parameter("opening", speech)
+	# The lips screen the indirect light during rounded vowels.
+	var exposure := smoothstep(.02,.62,speech)*(1.-.52*rounded)
+	for finish in enamel:
+		finish.albedo_color = Color(.23,.18,.17).lerp(Color.WHITE,exposure)
 
 func expression(t: float, beats: Array[float], squint: float, concern: float) -> void:
 	var blink := squint

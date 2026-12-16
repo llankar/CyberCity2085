@@ -10,7 +10,7 @@
     "historical_actions_are_archived": true,
     "next_action": "No remaining work in the active Windows release scope."
   },
-  "cinematic_goal_git": {"status": "IN_PROGRESS", "rule": "After each checkpoint push every complete chronological group of five existing commits to origin/main. Keep partial groups local. Never pad a batch.", "verified_batch_heads": ["75a5fe1a0", "dabc50d72", "f718c2853", "94f6c1ae8", "718afb682", "54446199d", "820a602ef", "3e9082a79", "2cf6c612a", "156f89d48", "b16006c24", "acec31d8a", "58d9ffb9c", "662f13d52", "3bd0e56a8", "869f45629", "50adcff10", "6a5450e21", "ef1499543", "6c9416a9b", "a3fbeca05"]},
+  "cinematic_goal_git": {"status": "IN_PROGRESS", "rule": "After each checkpoint push every complete chronological group of five existing commits to origin/main. Keep partial groups local. Never pad a batch.", "verified_batch_heads": ["75a5fe1a0", "dabc50d72", "f718c2853", "94f6c1ae8", "718afb682", "54446199d", "820a602ef", "3e9082a79", "2cf6c612a", "156f89d48", "b16006c24", "acec31d8a", "58d9ffb9c", "662f13d52", "3bd0e56a8", "869f45629", "50adcff10", "6a5450e21", "ef1499543", "6c9416a9b", "a3fbeca05", "535b8b28c"]},
   "tasks": [
     {
       "id": "CINE-MATERIALS",
@@ -419,7 +419,12 @@
         "experiments/2d_to_3d/studio_tailoring.py",
         "godot/combat_missions_ui/scripts/studio_tactical_review.gd",
         "experiments/2d_to_3d/studio_groom.py",
-        "godot/combat_missions_ui/shaders/studio_fabric.gdshader"
+        "godot/combat_missions_ui/shaders/studio_fabric.gdshader",
+        "godot/combat_missions_ui/scripts/null_studio.gd",
+        "godot/combat_missions_ui/scripts/oracle_studio.gd",
+        "godot/combat_missions_ui/tests/studio_arrival_playback.gd",
+        "godot/combat_missions_ui/tests/studio_question.gd",
+        "tests/test_studio_native_cast.py"
       ],
       "tests": [
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 16 passed, 0 failed or skipped. Shared Blender rebuild of Longshot produced identical SHA256. Rook colour and clay each 168 frames at 1920x1080. Reviewed frames 0,31,74,89,118,167 and colour/clay at 2.4s.",
@@ -430,7 +435,8 @@
         "python -m pytest -q tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"test_studio_cast or test_native_studio_cast or police_records\" 50 passed, 20 deselected. Checked Blender export and both 168-frame 1080p streams.",
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py tests/test_studio_captures.py --tb=short (132 passed, 13 subtests during revisions). Standalone rook_wraps failed on mixed studs at v36, corrected and rerun successfully. Final python -m pytest -q tests/test_longshot_studio.py tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"rook or null or tactical_studio_rigs or native_studio_cast\" --tb=short (34 passed, 60 deselected)",
         "python -m pytest -q tests/test_longshot_studio.py tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"rook or tactical_studio_rigs or native_studio_cast\" --tb=short (20 passed, 77 deselected). Verified identical 128 angles after removing redundant samples and repeated rook_knit (1 passed).",
-        "Studio modules in two complementary runs. 146 and 15 passed, 161 total with no failures or skips. Reopened three Blender files, verified lip controls, 168 frames per colour and clay clip. Compared Arcade portraits and inspected all four cuts."
+        "Studio modules in two complementary runs. 146 and 15 passed, 161 total with no failures or skips. Reopened three Blender files, verified lip controls, 168 frames per colour and clay clip. Compared Arcade portraits and inspected all four cuts.",
+        "Studio cast, Longshot and native tests including GPU lip captures and interruptions, 150 + 15 passed in complementary selections, zero skipped or failed."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend",
@@ -445,7 +451,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-v9-arcade.png, rook-dialogue-v9.mp4, rook-dialogue-v9-clay.mp4 and rook-dialogue-v9-review.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-coat-v37.png, rook-back-v37.png, rook37Walk.png, rook-dialogue-v37-review.png, rook-v37-arcade.png, cast-five-v37.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-knit-v38.png, rook38Walk.png, rook-v38-arcade.png, rook-dialogue-v38-review.png, cast-five-v40.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ seal72.txt, lips72.png, release72.png, cuts72.png, cast-five-v72.mp4. Rook v41, Oracle v31, Null v43 dialogue, clay and Arcade comparison files."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ seal72.txt, lips72.png, release72.png, cuts72.png, cast-five-v72.mp4. Rook v41, Oracle v31, Null v43 dialogue, clay and Arcade comparison files.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-five-v73.mp4, probe73.png, ab73.png, lips73.png, rook-v43-arcade.png, oracle-v33-arcade.png, null-v44-arcade.png, longshot-v30-arcade.png, dress73-Idle.png"
       ],
       "remaining": [
         "Review jacket seam and hair silhouette during the turn. Artistic acceptance open.",
@@ -456,7 +463,8 @@
         "The hair still reads as individual stiff strands at the temple. Check moving face, eyelids and jaw in the final lighting.",
         "Refine chain contact and shoulder tension. Review Wraith face and chest layering next.",
         "Inspect rigid collar and raised shoulders against Arcade. Check Null necklace contact next.",
-        "Inspect reflected light on lateral teeth at oblique angles. Refine conversational expression on Rook and Oracle. Full campaign and packaged review still open."
+        "Inspect reflected light on lateral teeth at oblique angles. Refine conversational expression on Rook and Oracle. Full campaign and packaged review still open.",
+        "Review dark lip corners, wardrobe and silhouette in motion, campaign and packaged coverage. Artistic approval pending."
       ]
     },
     {
@@ -485,7 +493,10 @@
         "godot/combat_missions_ui/scripts/longshot_studio.gd",
         "godot/combat_missions_ui/scripts/rook_studio.gd",
         "tests/test_studio_native_cast.py",
-        "godot/combat_missions_ui/shaders/studio_fabric.gdshader"
+        "godot/combat_missions_ui/shaders/studio_fabric.gdshader",
+        "godot/combat_missions_ui/scripts/null_studio.gd",
+        "godot/combat_missions_ui/tests/studio_arrival_playback.gd",
+        "godot/combat_missions_ui/tests/studio_question.gd"
       ],
       "tests": [
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 28 passed, 0 failed or skipped. Colour and clay films, 168 frames at 1920x1080. Frames 0,31,74,89,118,167 and colour/clay comparison at 2.4s.",
@@ -495,7 +506,8 @@
         "$env:CYBERCITY_TEST_STUDIO_GPU='1'; python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py -k 'oracle or exposure or holo_square or crown' --tb=short (19 passed, 85 deselected). Holo Square capture. ffprobe 2 x 168 and 840 frames at 1080p.",
         "$env:CYBERCITY_TEST_STUDIO_GPU='1'; python -m pytest -q tests/test_studio_cast.py tests/test_studio_native_cast.py -k 'not test_arrival_returns_to_same_mission or holo_square' --tb=short (88 passed, 18 deselected). 32 Walk samples, Holo Square, 2 x 168 and 840 frames verified at 1080p.",
         "$env:CYBERCITY_TEST_STUDIO_GPU='1'; python -m pytest -q tests/test_studio_cast.py tests/test_studio_native_cast.py -k 'not test_arrival_returns_to_same_mission or holo_square' --tb=short (89 passed, 18 deselected). 32 walk poses and Holo Square GPU review.",
-        "Studio modules in two complementary runs. 146 and 15 passed, 161 total with no failures or skips. Reopened three Blender files, verified lip controls, 168 frames per colour and clay clip. Compared Arcade portraits and inspected all four cuts."
+        "Studio modules in two complementary runs. 146 and 15 passed, 161 total with no failures or skips. Reopened three Blender files, verified lip controls, 168 frames per colour and clay clip. Compared Arcade portraits and inspected all four cuts.",
+        "Studio cast, Longshot and native tests including GPU lip captures and interruptions, 150 + 15 passed in complementary selections, zero skipped or failed."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend",
@@ -509,7 +521,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-crown-v28.png, oracle-v28-arcade.png, oracle-dialogue-v28.mp4, oracle-dialogue-v28-clay.mp4, cast-five-v47.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-rain-v29.png, oracle29Walk.png, oracle-v29-arcade.png, oracle-dialogue-v29.mp4, oracle-dialogue-v29-clay.mp4, cast-five-v49.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-webbing-v30.png, oracle30Walk.png, oracle-v30-arcade.png, oracle-dialogue-v30.mp4, oracle-dialogue-v30-clay.mp4, cast-five-v50.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ seal72.txt, lips72.png, release72.png, cuts72.png, cast-five-v72.mp4. Rook v41, Oracle v31, Null v43 dialogue, clay and Arcade comparison files."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ seal72.txt, lips72.png, release72.png, cuts72.png, cast-five-v72.mp4. Rook v41, Oracle v31, Null v43 dialogue, clay and Arcade comparison files.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-five-v73.mp4, probe73.png, ab73.png, lips73.png, rook-v43-arcade.png, oracle-v33-arcade.png, null-v44-arcade.png, longshot-v30-arcade.png, dress73-Idle.png"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -519,7 +532,8 @@
         "Review outer wisps and raise the rain collar to follow male_16.",
         "Bring Oracle's chest hardware and fabric wear closer to male_16. Inspect the remaining cast in motion.",
         "Inspect jacket motion and frayed edges at closer angles. Review Wraith-7 shoulder transition against robot_66.",
-        "Inspect reflected light on lateral teeth at oblique angles. Refine conversational expression on Rook and Oracle. Full campaign and packaged review still open."
+        "Inspect reflected light on lateral teeth at oblique angles. Refine conversational expression on Rook and Oracle. Full campaign and packaged review still open.",
+        "Review dark lip corners, wardrobe and silhouette in motion, campaign and packaged coverage. Artistic approval pending."
       ]
     },
     {
@@ -555,7 +569,10 @@
         "experiments/2d_to_3d/studio_necklace.py",
         "godot/combat_missions_ui/tests/studio_fringe.gd",
         "godot/combat_missions_ui/tests/studio_question.gd",
-        "godot/combat_missions_ui/shaders/studio_fabric.gdshader"
+        "godot/combat_missions_ui/shaders/studio_fabric.gdshader",
+        "godot/combat_missions_ui/scripts/oracle_studio.gd",
+        "godot/combat_missions_ui/tests/studio_arrival_playback.gd",
+        "tests/test_studio_native_cast.py"
       ],
       "tests": [
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 28 passed, 0 failed or skipped. Colour and clay films, 168 frames at 1920x1080. Frames 0,31,74,89,118,167 and colour/clay comparison at 2.4s.",
@@ -568,7 +585,8 @@
         "python -m pytest -q tests/test_longshot_studio.py tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"null or projected_hair or human_shot or tactical_studio_rigs or native_studio_cast\" --tb=short (26 passed, 73 deselected). Godot studio_fringe.gd peaks at 27 and 30 frames. Profile and movie captures.",
         "python -m pytest -q tests/test_longshot_studio.py tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"null or speech_moves or human_shot or tactical_studio_rigs or native_studio_cast\" --tb=short (29 passed, 72 deselected). Initial spread test exposed center drift, corrected and rerun. studio_question.gd verified 168 poses.",
         "python -m pytest -q tests/test_longshot_studio.py tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"studio_crown or null or elevated_freeway or human_shot or tactical_studio_rigs or native_studio_cast\" --tb=short (31 passed, 76 deselected). Elevated Freeway 101 frames and five actors.",
-        "Studio modules in two complementary runs. 146 and 15 passed, 161 total with no failures or skips. Reopened three Blender files, verified lip controls, 168 frames per colour and clay clip. Compared Arcade portraits and inspected all four cuts."
+        "Studio modules in two complementary runs. 146 and 15 passed, 161 total with no failures or skips. Reopened three Blender files, verified lip controls, 168 frames per colour and clay clip. Compared Arcade portraits and inspected all four cuts.",
+        "Studio cast, Longshot and native tests including GPU lip captures and interruptions, 150 + 15 passed in complementary selections, zero skipped or failed."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Null.blend",
@@ -585,7 +603,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-hair-v39.png, null-sway-v39.png, null-v39-arcade.png, profiles-null-v39/pair.png, null-dialogue-v39-review.png, cast-five-v43.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-expression-v41.png, null-compare-v41.mp4, null-v41-arcade.png, null-dialogue-v41-review.png, cast-five-v44.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/freeway-focus-v43.png, freeway-final.png, null-freeway-v43.mp4, null-v42-arcade.png, null-dialogue-v42-review.png, cast-five-v45.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ seal72.txt, lips72.png, release72.png, cuts72.png, cast-five-v72.mp4. Rook v41, Oracle v31, Null v43 dialogue, clay and Arcade comparison files."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ seal72.txt, lips72.png, release72.png, cuts72.png, cast-five-v72.mp4. Rook v41, Oracle v31, Null v43 dialogue, clay and Arcade comparison files.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-five-v73.mp4, probe73.png, ab73.png, lips73.png, rook-v43-arcade.png, oracle-v33-arcade.png, null-v44-arcade.png, longshot-v30-arcade.png, dress73-Idle.png"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -598,7 +617,8 @@
         "Hair still reads as individual stiff strands near the part. Check skin shading, eye focus and mouth shape in dialogue. Review chain from behind the shoulder.",
         "Carry the listening expression into the tactical arrival and test restoration. Revisit brow and cheek motion against a recorded voice if available.",
         "Tactical lighting gives the hair strong highlights. Inspect the part and directional reflections in other lighting and compare skin tones across scenes.",
-        "Inspect reflected light on lateral teeth at oblique angles. Refine conversational expression on Rook and Oracle. Full campaign and packaged review still open."
+        "Inspect reflected light on lateral teeth at oblique angles. Refine conversational expression on Rook and Oracle. Full campaign and packaged review still open.",
+        "Review dark lip corners, wardrobe and silhouette in motion, campaign and packaged coverage. Artistic approval pending."
       ]
     },
     {
@@ -629,7 +649,10 @@
         "godot/combat_missions_ui/scripts/rook_studio.gd",
         "godot/combat_missions_ui/tests/studio_gaze.gd",
         "tests/test_studio_native_cast.py",
-        "godot/combat_missions_ui/tests/studio_arrival_playback.gd"
+        "godot/combat_missions_ui/tests/studio_arrival_playback.gd",
+        "godot/combat_missions_ui/scripts/null_studio.gd",
+        "godot/combat_missions_ui/scripts/oracle_studio.gd",
+        "godot/combat_missions_ui/tests/studio_question.gd"
       ],
       "tests": [
         "python -m pytest -q tests/test_longshot_closeup.py tests/test_longshot_studio.py - 5 passed",
@@ -643,7 +666,8 @@
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py tests/test_studio_captures.py --tb=short (131 passed, 13 subtests passed, no skips). Neon Market Alley native 101 frames and five agents.",
         "python -m pytest -q tests/test_longshot_studio.py tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"longshot or tactical_studio_rigs or native_studio_cast\" --tb=short (20 passed, 74 deselected)",
         "38 passed, 117 deselected. Initial windowed GPU tests failed twice at 1920x1057. Borderless rerun passed at 1920x1080. Reopened Longshot.blend and checked five Depth meshes with 237648 vertices. Reviewed 168 frames per film by sampling and the four montage cuts.",
-        "43 passed, 115 deselected. Initial conflicting lip controls on frame 56 resolved before the first syllable. Reopened Blender shape keys. 168 gaze samples, arrival focus and skip. 168 frames per film, reviewed cuts of 840 frame compilation."
+        "43 passed, 115 deselected. Initial conflicting lip controls on frame 56 resolved before the first syllable. Reopened Blender shape keys. 168 gaze samples, arrival focus and skip. 168 frames per film, reviewed cuts of 840 frame compilation.",
+        "Studio cast, Longshot and native tests including GPU lip captures and interruptions, 150 + 15 passed in complementary selections, zero skipped or failed."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-studio.mp4",
@@ -669,7 +693,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wrists-guard.png, longshot-hands-v18.png, longshot-market-v18.mp4, cast-five-v18.mp4, arcade-five-v18.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/harness-18-21.png, nape-20-21.png, longshot21Walk.png, longshot-v21-arcade.png, longshot-dialogue-v21-review.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ sweep70.png, longshot-dialogue-v26.mp4, longshot-dialogue-v26-clay.mp4, longshot-v26-arcade.png, cast-five-v70.mp4, cuts70.png, hair70c.gd, hair-detail70c.png.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ gaze71.txt, compare29.png, mouths28.png, mouths29.png, longshot-dialogue-v29.mp4, longshot-dialogue-v29-clay.mp4, longshot-v29-arcade.png, cast-five-v71.mp4, cuts71.png, prop-longshot71-strip.png (before lip adjustment)."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ gaze71.txt, compare29.png, mouths28.png, mouths29.png, longshot-dialogue-v29.mp4, longshot-dialogue-v29-clay.mp4, longshot-v29-arcade.png, cast-five-v71.mp4, cuts71.png, prop-longshot71-strip.png (before lip adjustment).",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-five-v73.mp4, probe73.png, ab73.png, lips73.png, rook-v43-arcade.png, oracle-v33-arcade.png, null-v44-arcade.png, longshot-v30-arcade.png, dress73-Idle.png"
       ],
       "remaining": [
         "Break up regular crown locks, vary gaze and develop distinct vowel poses. Recheck against the Arcade reference before artistic acceptance.",
@@ -680,7 +705,8 @@
         "Model harness adjusters and contour the shoulder straps to Longshot's collarbone. Further visual review of all five required.",
         "Continue with Oracle collar. Review Longshot vest side tension, shoulder shape and head turn against Arcade.",
         "Locks still visibly tubular at macro scale. Review softer tips and expression asymmetry against the actual portrait. Check additional camera distances and packaged build.",
-        "Correct residual tooth line on other human faces. Longshot still has a strongly furrowed painted brow, and rounded vowels need further visual review."
+        "Correct residual tooth line on other human faces. Longshot still has a strongly furrowed painted brow, and rounded vowels need further visual review.",
+        "Review dark lip corners, wardrobe and silhouette in motion, campaign and packaged coverage. Artistic approval pending."
       ]
     },
     {

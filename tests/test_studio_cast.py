@@ -466,7 +466,7 @@ def test_longshot_deltoid_tapers_into_the_upper_arm():
         assert .5 < min(cap[1], biceps[1])-junction[1] < 1.6
 
 
-@pytest.mark.parametrize("agent", ["null", "longshot"])
+@pytest.mark.parametrize("agent", ["null", "longshot", "rook", "oracle"])
 def test_expression_shapes_are_local_and_pull_in_opposite_directions(agent):
     meshes, vectors = facial_meshes(agent)
     face = meshes[agent.title() + "Body"]
@@ -539,9 +539,9 @@ def test_null_fringe_moves_only_below_the_hairline():
 
 @pytest.mark.parametrize("scene,marker", [
     ("studio_fringe", "FRINGE_DELAY_OK"),
-    ("studio_question", "QUESTION_POSES_OK 168"),
+    ("studio_question", "QUESTION_POSES_OK 168 x 3"),
 ])
-def test_null_dialogue_motion(scene, marker):
+def test_dialogue_motion(scene, marker):
     engine = find_godot_executable()
     if not engine:
         pytest.skip("Godot is required")

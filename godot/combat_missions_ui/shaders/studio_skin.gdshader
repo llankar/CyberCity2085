@@ -109,6 +109,11 @@ void fragment(){
 	// Shield the inward-facing lip surfaces from the coloured rim lights.
 	float mouth = 1.0-smoothstep(.90,1.0,length((UV-lip_center)*vec2(8.7,21.0)));
 	float recess = 1.0-smoothstep(.25,.68,dot(NORMAL,VIEW));
+	// Occlude the edge light under the upper lip, including the corners
+	// where a closed mouth still exposes a sliver of inner skin.
+	float seam = (1.0-smoothstep(.006,.019,abs(UV.y-lip_center.y)))
+			*(1.0-smoothstep(.096,.126,abs(UV.x-lip_center.x)))*UV2.x;
+	float sheltered = seam*(1.-smoothstep(.26,.86,dot(NORMAL,VIEW)));
 	skin *= 1.0 - mix(.12,.91,smoothstep(.04,.44,opening))*mouth*recess*UV2.x;
 	ALBEDO = skin * 0.72;
 	EMISSION = skin * mix(has_ink ? .18 : bounce,.28,mask);
@@ -117,6 +122,8 @@ void fragment(){
 	float temple = side*(1.-mask);
 	ROUGHNESS -= temple*(.105+.065*mottling);
 	SPECULAR += .093*temple;
+	ALBEDO *= 1.-.94*sheltered;
+	SPECULAR *= 1.-sheltered;
 #ifdef TACTICAL
 	// Broaden highlights under the overhead sun, especially on the brow.
 	ROUGHNESS = max(ROUGHNESS,.76);

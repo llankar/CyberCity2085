@@ -3,9 +3,6 @@
 func _ready() -> void:
 	setup_human("null_studio.glb", Vector2(.514,.78), .385, Color("#38d5ff"))
 
-func accent(t: float, start: float, peak: float, end: float) -> float:
-	return smoothstep(start,peak,t)*(1.0-smoothstep(peak,end,t))
-
 func pose(t: float) -> void:
 	var push := smoothstep(.1,6.6,t)
 	var lift := smoothstep(.62,1.88,t)

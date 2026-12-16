@@ -678,3 +678,7 @@ Question, Focus, Spread and Press are editable controls. The listening tilt prec
 ### Rest pose and speech v72
 
 All four human exports share the same rest seam and opening at the centre. Reopened the editable scenes. Inspected lips72.png with v70 above v72 at frame 130 and release72.png during speech. The thin line across the centre has gone. A green glint remains near the corner of Rook's mouth. The silent 35 second compilation uses Rook v41, Oracle v31, Null v43, Longshot v29 and Wraith v17. Separate colour and clay MP4 files and portrait comparisons remain available. Longshot-side-by-side72.mp4 compares v26 and v29. The two test selections jointly cover the three studio modules, including the 20 mission returns. GPU captures reported the SDL gamepad warning.
+
+### Dialogue v73 and wardrobe review
+
+Rook gives a short order and softens his gaze. Oracle pauses and looks aside before the last phrase. Both editable meshes now include local brow and lip controls and six shaded incisors. The inner lip caught green light on Rook. The two measured crops fell from 27 and 28 green pixels to zero. The corners still look dark in some poses. Four human colour and clay pairs each measured 168 frames at 1920x1080. The silent 35 second edit retains Wraith v17. Reviewed all four Arcade comparisons, the cuts and the standing cast. Lower body panels and Wraith legs still need work. No new artistic approvals.

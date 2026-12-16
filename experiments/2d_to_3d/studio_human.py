@@ -268,10 +268,9 @@ blink = body.shape_key_add(name="Blink")
 brow = body.shape_key_add(name="Concern")
 round_lips = body.shape_key_add(name="Round")
 speak = body.shape_key_add(name="Speak")
-if actor in ("Null", "Longshot"):
-    question = body.shape_key_add(name="Question")
-    focus = body.shape_key_add(name="Focus")
-    spread = body.shape_key_add(name="Spread")
+question = body.shape_key_add(name="Question")
+focus = body.shape_key_add(name="Focus")
+spread = body.shape_key_add(name="Spread")
 if actor == "Longshot":
     press = body.shape_key_add(name="Press")
 coords = []
@@ -322,31 +321,30 @@ for i, v in enumerate(body.data.vertices):
     speak.data[i].co.z += .0013 * mouth * smooth(6.60,6.642,y)
     round_lips.data[i].co.x -= .034 * x * mouth
     round_lips.data[i].co.y -= .004 * mouth
-    if actor in ("Null", "Longshot"):
-        # Lift one outer arch without pulling the lid.
-        front = smooth(1.24,1.35,z)
-        arch = bell((x-.321)/.275)*bell((y-7.456)/.166)*smooth(7.34,7.42,y)*front
-        question.data[i].co.z += .0057*arch
-        question.data[i].co.x += .0013*arch
-        # Draw the inner brows in and raise the cheek under the lower lid.
-        pinch = bell((abs(x)-.163)/.153)*bell((y-7.46)/.108)*smooth(7.35,7.41,y)*front
-        cheek = bell((abs(x)-.349)/.204)*bell((y-7.107)/.122)*smooth(7.26,7.20,y)*front
-        focus.data[i].co.x -= math.copysign(.0023*pinch*smooth(0,.085,abs(x)),x)
-        focus.data[i].co.z += .0028*cheek-.0034*pinch
-        focus.data[i].co.y -= .0016*cheek
-        # Spread the corners for front vowels and gather them for rounded ones.
-        corner = bell((abs(x)-.204)/.117)*bell((y-6.60)/.131)*front*smooth(.018,.11,abs(x))
-        spread.data[i].co.x += math.copysign(.0036*corner,x)
-        spread.data[i].co.z += .0019*corner
-        round_lips.data[i].co.x -= math.copysign(.0032*corner,x)
-        round_lips.data[i].co.y -= .0021*corner
-        if actor == "Longshot":
-            # Tighten one corner after the last word. Leave the lip seam
-            # intact while drawing the lower cheek back against the jaw.
-            side = smooth(-.06,.16,x)
-            press.data[i].co.x += .0027*corner*side
-            press.data[i].co.z -= .0021*corner*(.4+.6*side)
-            press.data[i].co.y += .0023*front*bell((x-.27)/.16)*bell((y-6.64)/.16)
+    # Lift one outer arch without pulling the lid.
+    front = smooth(1.24,1.35,z)
+    arch = bell((x-.321)/.275)*bell((y-7.456)/.166)*smooth(7.34,7.42,y)*front
+    question.data[i].co.z += .0057*arch
+    question.data[i].co.x += .0013*arch
+    # Draw the inner brows in and raise the cheek under the lower lid.
+    pinch = bell((abs(x)-.163)/.153)*bell((y-7.46)/.108)*smooth(7.35,7.41,y)*front
+    cheek = bell((abs(x)-.349)/.204)*bell((y-7.107)/.122)*smooth(7.26,7.20,y)*front
+    focus.data[i].co.x -= math.copysign(.0023*pinch*smooth(0,.085,abs(x)),x)
+    focus.data[i].co.z += .0028*cheek-.0034*pinch
+    focus.data[i].co.y -= .0016*cheek
+    # Spread the corners for front vowels and gather them for rounded ones.
+    corner = bell((abs(x)-.204)/.117)*bell((y-6.60)/.131)*front*smooth(.018,.11,abs(x))
+    spread.data[i].co.x += math.copysign(.0036*corner,x)
+    spread.data[i].co.z += .0019*corner
+    round_lips.data[i].co.x -= math.copysign(.0032*corner,x)
+    round_lips.data[i].co.y -= .0021*corner
+    if actor == "Longshot":
+        # Tighten one corner after the last word. Leave the lip seam
+        # intact while drawing the lower cheek back against the jaw.
+        side = smooth(-.06,.16,x)
+        press.data[i].co.x += .0027*corner*side
+        press.data[i].co.z -= .0021*corner*(.4+.6*side)
+        press.data[i].co.y += .0023*front*bell((x-.27)/.16)*bell((y-6.64)/.16)
 # Pack a stable rest-space skin coordinate and soft neck occlusion in
 # vertex colours. Hair and animated mouth keep their own portrait UVs.
 anatomy = body.data.color_attributes.new(name="SkinDetail",type="FLOAT_COLOR",domain="POINT")
@@ -455,9 +453,19 @@ for i, vertex in enumerate(cavity.data.vertices):
 for i, x in enumerate((.036,-.036,.102,-.102,.157,-.157)):
     width = (.036,.030,.025)[i//2]
     ivory = material("Ivory",tuple(c * (1-.35*(i//2)) for c in (.157,.118,.101)))
-    grid("Incisors", [[(x+width*u,6.293+.046*t+.005*u**4+.24*x*x,
+    tooth = grid("Incisors", [[(x+width*u,6.293+.046*t+.005*u**4+.24*x*x,
                       1.502-(1.85 if actor=="Null" else 1.26)*(x+width*u)**2-.006*u**4-.007*(1-t)**3)
                       for u in np.linspace(-1,1,11)] for t in np.linspace(0,1,6)],ivory,"Head")
+    if actor in ("Rook", "Oracle"):
+        # Side light cannot reach the back of the dental arch. Bake
+        # indirect light along the crown, with a warmer gum shadow.
+        enamel = tooth.data.color_attributes.new(name="Depth",type="FLOAT_COLOR",domain="POINT")
+        tooth.data.color_attributes.active_color = enamel
+        for vertex in tooth.data.vertices:
+            row, col = divmod(vertex.index, 11)
+            shade = (1-.32*(i//2))*(1-.23*abs(col/5-1)**3)
+            shade *= 1-.64*smooth(.28,1,row/5)
+            enamel.data[vertex.index].color = (.49*shade,.418*shade,.39*shade,1)
 
 # Fit separate cloth shells to the body, preserving the underlying joint weights.
 def shell(name, condition, mat, thickness):
