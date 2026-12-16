@@ -442,6 +442,12 @@ def test_overpass_dust_and_rook_closeup(tmp_path):
         return ImageStat.Stat(ImageChops.difference(patch, soft)).mean[0]
 
     assert detail("shot-original.png") + 1.5 < detail("shot-0.54.png") < 6
+    # Small pieces of aggregate should break up the soft patch near
+    # the boots, without covering it with a uniform dotted pattern.
+    with Image.open(tmp_path / "shot-0.54.png") as shot:
+        ground = shot.crop((430, 780, 650, 940)).convert("L")
+        texture = ImageChops.difference(ground, ground.filter(ImageFilter.GaussianBlur(2)))
+        assert 60 < sum(texture.histogram()[20:]) < 220
     # Hold the bridge of the nose and both eyes near the centre of the frame.
     r, g, b = ImageStat.Stat(frame.crop((880, 350, 1040, 480))).mean
     assert r > 115 and r > g + 35 and g > b + 15

@@ -486,6 +486,8 @@ func dress_scenery(stage: SubViewport) -> void:
 				or (water and source.resource_name == "Flooded paving under shallow water")):
 			var pavement := ShaderMaterial.new()
 			pavement.shader = preload("res://shaders/studio_street.gdshader") if residential else preload("res://shaders/studio_rubble.gdshader")
+			if map_key == "wasteland-waste-wasteland-city-03-collapsed-overpass":
+				pavement.set_shader_parameter("loose_stone",true)
 			if flooded:
 				pavement.set_shader_parameter("flooded",true)
 				wet_surfaces.append(pavement)

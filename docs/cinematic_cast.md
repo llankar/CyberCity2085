@@ -1908,3 +1908,25 @@ separate from the 122/122 headless loads. Registry 110/126 DONE, cinema
 The global animation inventory counts 233/233. Complete cinematic motion
 and art resource expectations remain unknown. Full suite and packaged
 campaign not run. Next inspect the opening of Collapsed Overpass 03.
+
+### Rook on Collapsed Overpass 03 v249
+
+Restricted the aggregate pass to entry 03. The first attempt produced
+regular dots. Rotating and varying the grains in world space left 111
+high contrast pixels in the boot-side sample, against 20 before and 384
+in the discarded attempt. The original slab edge is still soft.
+Reviewed dust249.png (six consecutive crops) and 20 samples of rook249.mp4
+including the board reveal in E:/CyberCity2085-3d-runtime/previews/longshot-closeup.
+111 frames, silent 1080p24, 404 floor rays. Removed 324838300 bytes of
+intermediate PNGs after decoding. Both 03 and 08 returned to play in
+arrival-matrix-25-recheck. The previous full matrix loaded 122/122.
+
+CYBERCITY_TEST_STUDIO_GPU=1 python -m pytest -q tests/test_studio_native_cast.py
+tests/test_studio_captures.py -k "overpass or frame_review or gallery"
+passed 6, failed 0, skipped 0, deselected 166. Rechecked the review
+table test after updating the note. Verified all 122 hashes in
+arrival-gpu-46, including 121 retained strips. 10 REWORK, 112 MOTION_PENDING.
+No motion approvals inferred. Full suite, packaged campaign, controller
+and fresh projection gate not verified. Looks 2/5, approved intros 0/122,
+full tasks 0/9, cinematic animation coverage unknown. Next review the
+red-lit floor at Bunker Command Post 04.

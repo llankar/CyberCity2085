@@ -4,6 +4,7 @@ render_mode cull_disabled;
 uniform sampler2D street : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D grit : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool flooded;
+uniform bool loose_stone;
 uniform float water_time;
 uniform bool wreck_shadow;
 uniform mat4 wreck_frame;
@@ -25,6 +26,29 @@ void fragment() {
 	ALBEDO = base*(.92+.83*grain+.54*(dust.r-.5)+.46*(gravel.r-.5));
 	ROUGHNESS = .69+.26*gravel.g;
 	vec3 paving_normal = studio_bump(VERTEX,NORMAL,chip+.26*grain,.002);
+	if (loose_stone) {
+		// Broken aggregate in the dusty apron. Keep the stones fixed
+		// in world space as the camera travels past the kerb.
+		vec2 q = mat2(vec2(.8,.6),vec2(-.6,.8))*world*28.;
+		vec2 cell = floor(q);
+		vec3 seed = fract(vec3(cell.xyx)*vec3(.1031,.1030,.0973));
+		seed += dot(seed,seed.yzx+33.33);
+		seed = fract((seed.xxy+seed.yzz)*seed.zyx);
+		vec2 xy = fract(q)-.5-.55*(seed.xy-.5);
+		vec2 tilt = normalize(vec2(seed.y-.5,.49-seed.x)+.0001);
+		xy = mat2(tilt,vec2(-tilt.y,tilt.x))*xy;
+		vec2 edge = abs(xy)*vec2(.89,1.13+.84*seed.y);
+		float radius = max(max(edge.x,edge.y),.69*(edge.x+edge.y));
+		float size = .057+.151*seed.x*seed.x+.067*grain;
+		float aa = max(.018,length(fwidth(q))*.52);
+		float drift = texture(grit,world*.041).b;
+		float field = smoothstep(.31,.79,seed.z+1.5*(drift-.5)+.78*(dust.r-.5))*(1.-smoothstep(.15,.55,aa));
+		float stone = field*(1.-smoothstep(size-aa,size+aa,radius));
+		float rim = field*(1.-smoothstep(size,size+.06+aa,radius));
+		ALBEDO *= 1.-.4*rim+.39*(drift-.5);
+		ALBEDO += vec3(.24,.203,.16)*stone*(.18+.92*seed.y);
+		paving_normal = studio_bump(VERTEX,NORMAL,chip+.26*grain+1.1*stone+.17*rim,.002);
+	}
 	if (wreck_shadow) {
 		vec2 car = abs((wreck_frame*vec4(world.x,0.,world.y,1.)).xz);
 		vec2 edge = car-vec2(.89,.34);
