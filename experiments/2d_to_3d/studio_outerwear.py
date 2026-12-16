@@ -33,6 +33,25 @@ def panel(name, rows, fabric, thickness=.006, bind=torso, reverse=False):
     return rows
 
 
+def collar_guard(fold):
+    """Null's left collar has a stepped graphite edge above the yellow webbing."""
+    graphite = material("Brushed graphite",(.071,.098,.115))
+    for i,(start,end) in enumerate(((.009,.12),(.133,.256),(.269,.43))):
+        # Clip the corners and roll the metal back towards the leather.
+        def surface(u,v,lift):
+            corner = .19*smooth(.28,0,min(v,1-v))
+            a = start+(end-start)*(corner+u*(1-2*corner))
+            h = .60+.085*i+(.39-.067*i)*v+.044*(u-.5)
+            bevel = smooth(0,.14,min(u,v,1-u,1-v))
+            return fold(a,h,.153+.057*bevel+lift)
+        rows = [[surface(u,v,0) for u in np.linspace(0,1,18)]
+                for v in np.linspace(0,1,19)]
+        panel("Collar guard",rows,graphite,.012,"Chest")
+        for v in (.23,.80):
+            tube("Collar rebate",[surface(u,v,.058) for u in np.linspace(.19,.81,12)],.013,edge)
+        sphere("Stud",surface(.30,.50,.065),(.029,.029,.029),steel,"Chest")
+
+
 def outfit(fabric, height, width, lining, *, quilted=False):
     neckline = 4.29 if quilted else 5.18
     shell("Undersuit",lambda x,y,z: y<3.45 and abs(x)<1.86,cloth,.005)
@@ -76,7 +95,9 @@ def outfit(fabric, height, width, lining, *, quilted=False):
                         for t in np.linspace(.015,1,77)],lining,reverse=side < 0)
         for u,r,mat in [(0,.028,steel),(.012,.017,edge),(.062,.009,thread)]:
             tube("Welt",[coat(u,t,.114) for t in np.linspace(.02,.995,90)],r,mat,torso)
-        for i in range(50 if quilted else 40):
+        # Stop at the turn of the lapel, before the zip tape disappears
+        # into the shoulder. Teeth beyond this point pierce the facing.
+        for i in range(37 if quilted else 40):
             t = .027+.0187*i
             tube("Zip tooth",[coat(u,t,.142) for u in (.001,.018)],.014,steel,torso)
         for t in (.15,.38,.63,.84):
@@ -93,7 +114,12 @@ def outfit(fabric, height, width, lining, *, quilted=False):
                       .028*math.sin(13*u+2*t+side*.4)*smooth(1,.83,u))*t
             radius = 1.16+width*t+crease+lift
             y = 4.62+height*t+.43*u-.43*t*math.exp(-12*u)+crease
-            if not quilted:
+            if quilted:
+                # The rolled inner edge stays inside the shoulder strap.
+                throat = math.exp(-((u-.35)/.31)**2)
+                radius -= throat*(.31+.12*math.sin(math.pi*t))
+                y -= .08*throat*math.sin(math.pi*t)
+            else:
                 # Compressed roll at the shoulder and a flared lip above
                 # it. The two sides break at slightly different heights.
                 throat = math.exp(-((u-.35)/.31)**2)
@@ -115,6 +141,11 @@ def outfit(fabric, height, width, lining, *, quilted=False):
                          for t in np.linspace(t0,t1,24)],mat,.007,reverse=side < 0)
         collar = facing("Raised collar",0,1,0,lining)
         outer = facing("Collar facing",.04,.98,.068,fabric)
+        if quilted and side > 0:
+            collar_guard(fold)
+        if quilted:
+            tube("Collar cord",[fold(u,.92,-.031) for u in np.linspace(.015,1,86)],.019,edge)
+            tube("Collar lip",outer[-1],.046,fabric)
         if not quilted:
             # Bind both shells continuously from the zipper to the nape.
             rim = []
@@ -158,10 +189,9 @@ def outfit(fabric, height, width, lining, *, quilted=False):
                 # The flap and patch share the same shoulder ease.
                 r += .075*smooth(.65,.94,u)
             y = 4.87+(1.02+r)*math.cos(a)-.71*roll**2-.12*u**10-.18*roll
-            if not quilted:
-                inside = smooth(.25,0,u)
-                x += .265*inside
-                y -= .22*inside*math.cos(a)
+            inside = smooth(.25,0,u)
+            x += (.235 if quilted else .265)*inside
+            y -= (.235 if quilted else .22)*inside*math.cos(a)
             z = .20+(1.26-.64*roll**2-.20*u**8+r)*math.sin(a)
             return side*(x+lift*roll),y,z
         def strip(name,u0,u1,t0,t1,lift,mat,thick=.006):
@@ -173,10 +203,11 @@ def outfit(fabric, height, width, lining, *, quilted=False):
         strip("Webbing",.22,.43,.12,.99,.085,edge)
         for u in (.25,.40):
             tube("Seam",[saddle(u,t,.12) for t in np.linspace(.15,.98,55)],.009,thread,shoulder)
-        for t in (.73,.82):
+        slider = (.846,.932) if quilted and side > 0 else (.73,.82)
+        for t in slider:
             tube("Buckle",[saddle(u,t,.148) for u in np.linspace(.196,.46,13)],.032,steel,shoulder)
         for u in (.196,.46):
-            tube("Buckle",[saddle(u,t,.148) for t in np.linspace(.73,.82,13)],.032,steel,shoulder)
+            tube("Buckle",[saddle(u,t,.148) for t in np.linspace(*slider,13)],.032,steel,shoulder)
         if quilted:
             # Keep the whole hard shell on a common transform, including trim.
             mount = shoulder(side*2.15,5.25,.2)
@@ -197,9 +228,23 @@ def outfit(fabric, height, width, lining, *, quilted=False):
                 for j in (0,-1):
                     tube("Panel edge",[row[j] for row in rows],.025,edge,plate)
                     tube("Panel edge",rows[j],.025,edge,plate)
-            for i in range(3):
-                tube("Chevron",[guard(f,.62+i*.079-.046*abs(2*f-1),.229)
-                                for f in np.linspace(.22,.78,15)],.022,yellow,plate)
+            if side > 0:
+                # Raised escutcheon on the same rigid mount as the shell.
+                def crest(u,v,lift):
+                    width = .54-.22*smooth(.55,1,v)
+                    return guard(.50+width*(u-.5),.49+.43*v,
+                                 .246+.038*math.sin(math.pi*u)+lift)
+                panel("Shoulder crest",[[crest(u,v,0) for u in np.linspace(0,1,16)]
+                      for v in np.linspace(0,1,21)],steel,.009,plate,reverse=True)
+                for u in (.04,.96):
+                    tube("Panel edge",[crest(u,v,.052) for v in np.linspace(.06,.94,16)],.016,edge,plate)
+                for i in range(4):
+                    tube("Chevron",[crest(u,.28+i*.16-.32*abs(u-.5),.066)
+                                    for u in np.linspace(.15,.85,19)],.018,yellow,plate)
+            else:
+                for i in range(3):
+                    tube("Chevron",[guard(f,.62+i*.079-.046*abs(2*f-1),.229)
+                                    for f in np.linspace(.22,.78,15)],.022,yellow,plate)
         else:
             # Overlap the back shell and both shoulder returns. The low
             # edge sheds water outwards and the top hides under the collar.

@@ -462,3 +462,7 @@ Compare harness-18-21.png at the same Walk phase. Each frame has a planar bevell
 ### Oracle v26 and paired review
 
 The inside of the collar is now padded along the actual surface normals. The binding connects both shells, the knit sits higher and the end of the zip tucks underneath. The back view exposed skin beside the collar. The final storm flap narrows underneath the straps. Compare napes.png, left to right, and oracle26Walk.png (eight phases from four angles). The separate 168-frame dialogue and clay movies were sampled at frames 7, 68 and 151. See tailoring-arcade-v26.png for Arcade, previous render, current render and clay. The collar now covers the shoulder opening. The silhouette and chest straps still lack the asymmetry in the portrait. The 35 second cast-five-v26.mp4 combines Rook v17, Oracle v26, Null v17, Longshot v21 and Wraith v2. No final art approvals. The six-file suite ran during the rear panel changes, followed by 33 focused tests with the final exports.
+
+### Null v29
+
+The left side now has a graphite collar guard in three sections and a four-chevron crest fixed to the shoulder shell. Moved the left buckle below the guard and stopped the zipper before its teeth emerge through the leather. Compare null-coat-v29.png at frame 8, earlier export above the new one. Reviewed null29Walk.png, the shaded and clay dialogue sheet and the Arcade comparison. The chain still bends sharply as it crosses the clavicle. No final art approval.

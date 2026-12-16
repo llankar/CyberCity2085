@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Onze groupes publies et verifies jusqu'a b16006c24. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-NULL-STUDIO IN_PROGRESS. Null v29. Ecusson et plaques laterales asymetriques, col et fermeture ajustes. 32 poses revues, 18 tests passes et 76 hors selection.
+
 - CINE-ORACLE-STUDIO IN_PROGRESS. Oracle v26. Col double et empiecement dorsal. 32 poses revues. 132 tests et 13 sous-tests passes pendant les retouches puis 33 tests cibles sur les exports retenus. Montage cast-five-v26.mp4.
 
 - CINE-LONGSHOT-STUDIO IN_PROGRESS. Longshot v21. Sangles et boucles rigides, renforts sous les plaques, col relie au dos. 32 poses revues et 2 films de 168 images. 20 tests passes, 74 hors selection.

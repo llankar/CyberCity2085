@@ -367,7 +367,8 @@ def test_sleeve_roots_blend_into_the_correct_arm(agent):
             assert hip and hip <= {"Pelvis", "Spine"}, (label, hip)
     trim = {"rook": ("Jacket sleeve cap", "Jacket epaulette", "Jacket lining"),
             "oracle": ("Rain flap", "Patch", "Sleeve reinforcement"),
-            "null": ("Shoulder shell", "Shoulder inset", "Sleeve reinforcement")}
+            "null": ("Shoulder shell", "Shoulder inset", "Shoulder crest",
+                     "Collar guard", "Sleeve reinforcement")}
     mounts = {}
     panels = (("Gloves binding", "Wrist band", "Wrist stitch") if agent == "longshot"
               else ("Jacket", "Jacket cuff", "Jacket saddle", *trim[agent]))
@@ -383,11 +384,19 @@ def test_sleeve_roots_blend_into_the_correct_arm(agent):
             bindings = {tuple((names[j], round(w, 4)) for j, w in zip(js, ws) if w > .01)
                         for js, ws in zip(joints, weights, strict=True)}
             influences = {joint for binding in bindings for joint, _ in binding}
+            if panel in ("Shoulder crest", "Collar guard"):
+                assert doc["accessors"][attrs["POSITION"]]["min"][0] > 0
             if panel.startswith("Shoulder"):
                 assert len(bindings) == 1
                 key = frozenset(influences)
                 assert mounts.setdefault(key, bindings) == bindings
             sides.append(influences)
+        if panel == "Shoulder crest":
+            assert sides == [{"Chest", "ArmL"}]
+            continue
+        if panel == "Collar guard":
+            assert sides == [{"Chest"}]*3
+            continue
         assert len(sides) == 2
         if panel == "Jacket lining":
             assert sides == [{"Chest"}, {"Chest"}]
