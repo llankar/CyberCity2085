@@ -18,7 +18,7 @@ for sign in (-1,1):
                        for a in np.linspace(0,math.tau,36)],.011,steel,"Head")
 
 dark = [material("Charcoal",(.026*f,.021*f,.019*f)) for f in (.38,.65,.95,1.41,2.4)]
-scalp = undercut(tree,dark,close_sides=True)
+scalp = undercut(tree,dark,close_sides=True,feather=True)
 # Short swept bundles, longer at the forehead. Roots and tips follow
 # the sculpt so the cut remains closed during the listening turn.
 for i in range(493):
@@ -30,13 +30,18 @@ for i in range(493):
     path = []
     for t in np.linspace(0,1,25):
         arch = math.sin(math.pi*t)
-        h = .018+.22*t+(.87-.49*spread+.056*math.sin(26*u+3*t))*arch
+        h = .033+.021*v+.22*t+(.87-.49*spread+.056*math.sin(26*u+3*t))*arch
         a = side*(.53*spread+(math.pi-1.36*spread)*t)
         a += .15*math.sin(18*u+5*t)*arch
         x,y,z = scalp(a,h,.012+(.133+.047*v+.05*tuft)*arch*(1-.79*spread))
         wave = arch*math.sin(math.tau*t+u)
         path.append((x-.11*wave+.026*v,y+.105*arch*(1-t),z+.066*wave))
-    tube("Lock",path,random.uniform(.006,.018),random.choice(dark),"Head",True)
+    # The projected paths inherit small changes of slope from the scalp
+    # triangles. Relax only the exposed lengths, keeping both ends fixed.
+    strand = np.asarray(path)
+    for _ in range(3):
+        strand[2:-2] = .25*strand[1:-3]+.5*strand[2:-2]+.25*strand[3:-1]
+    tube("Lock",strand,random.uniform(.006,.018),random.choice(dark),"Head",True)
 
 for i in range(255):
     u = random.uniform(-1,1)
@@ -47,14 +52,15 @@ for i in range(255):
     # The tips return over the crown, away from the single loose curl.
     bend = .13*math.sin(14*u+.29*v)
     crest = 8.39-.36*u*u+.092*v+.14*math.sin(17*u)
-    lock([(x,7.53+.052*v+.03*math.sin(11*u),depth-.068),
-          (x-.24+bend,crest,depth+.20+.51*bend),
-          (x+.18-bend,crest+.051,.69),
+    sweep = .12*(1-u*u)
+    lock([(x,7.58+.052*v+.03*math.sin(11*u),depth-.068),
+          (x-.24+bend-sweep,crest,depth+.20+.51*bend),
+          (x+.18-bend-sweep,crest+.051,.69),
           (x+.067*v,7.87-.22*u*u,.24)],random.uniform(.005,.017),dark)
 for i in range(72):
     x = random.uniform(-.53,.49)
     offset = random.uniform(-.1,.1)
-    lock([(x,7.63,1.3-.46*x*x),(x-.17,8.48+offset,1.6-.41*x*x),
+    lock([(x,7.63,1.3-.46*x*x),(x-.29,8.48+offset,1.6-.41*x*x),
           (x+.18,8.42+offset,.63),(x,7.91,.37)],.005,dark)
 for i in range(12):
     x = random.uniform(.13,.21)
@@ -82,5 +88,14 @@ for i in range(52):
           (x-.31+.15*side,height+.05,1.51-.32*u),
           (x+.13,height,.49+.15*side),
           (x+.18,7.86,.28)],rng.uniform(.002,.005),dark[1:])
+# Break the silhouette with a curled return at the temple. Keep the
+# roots in the forelock so the side view never exposes a detached tip.
+for _ in range(34):
+    spread = rng.uniform(-.053,.053)
+    lock([(-.22+spread,7.97,1.23),
+          (-.58+spread,8.20+spread,1.34),
+          (-.74+spread,7.82+spread,1.24),
+          (-.57+spread,7.48+rng.uniform(-.09,.18),1.11)],
+         rng.uniform(.0016,.0048),dark[1:])
 shade_locks()
 export_actor(dark)

@@ -125,7 +125,8 @@
         "Blender 4.5.9 export. 153 passed incl GPU, test_studio_cast.py and test_native_studio_cast. Both dialogue and tactical probes require synchronized panels.",
         "42 focused tests passed, 108 deselected, GPU enabled. Reviewed two 168-frame 1080p Rook clips, clinic entry and 840-frame edit.",
         "154 passed incl GPU, test_studio_cast.py and test_native_studio_cast. Blender rebuild, 24 bind pose samples and 4 angles of Walk and CoverStudy.",
-        "19 focused studio tests passed incl GPU (133 deselected), 2 staged Police Records handoff tests passed (18 deselected). Three 168-frame luminance traces."
+        "19 focused studio tests passed incl GPU (133 deselected), 2 staged Police Records handoff tests passed (18 deselected). Three 168-frame luminance traces.",
+        "Blender export and 42 focused tests passed incl GPU, 200 deselected. Measured 6 forehead strips, checked Holo Square crown and Null gradient."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -187,7 +188,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sleeve123.png, clinic123.mp4, rook-dialogue-v53.mp4 and rook-dialogue-v53-clay.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sleeve124.png, clinic124.mp4, rook-dialogue-v54.mp4 and clay, cast-five-v124.mp4, arcade-five-v124.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sleeve125.png, sleeve-dialogue55.png, welt-walk125.png, welt-cover125.png, clinic125.mp4 and rook-dialogue-v55 with clay.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/metal126.png, wraith-crown126.csv, wraith-dialogue-v25 and clay, cast-five-v126.mp4, arcade-five-v126.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/metal126.png, wraith-crown126.csv, wraith-dialogue-v25 and clay, cast-five-v126.mp4, arcade-five-v126.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/forehead46.png, curl127c.png, oracle-dialogue-v46.mp4 and oracle-dialogue-v46-clay.mp4"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -243,7 +245,8 @@
         "Inspect upper sleeve grain and finish at the deep crease. No full post-change campaign review.",
         "Dark fold beneath shoulder remains prominent. Check shoulder overlap and fit on other agents. Full campaign and packaging NOT VERIFIED.",
         "Inspect fine stitching silhouette at glancing angles and the rear yoke. Review Wraith enamel vs robot_66 next.",
-        "Crown peak at frame 36 remains bright. Inspect Oracle collar and hair, then Null and Longshot in movement. No full post-change campaign review."
+        "Crown peak at frame 36 remains bright. Inspect Oracle collar and hair, then Null and Longshot in movement. No full post-change campaign review.",
+        "Inspect dark curls under side light and wet coat silhouette. Rook grazing stitch check next."
       ]
     },
     {
@@ -812,7 +815,8 @@
         "v99: 148 passed, none failed or skipped on final GPU run of test_studio_cast and test_longshot_studio after correcting 4 failures due to shader uniform. Includes 33 walk poses for each human. 840 frames verified at 1080p.",
         "v101-102: 41 targeted passes after groom, 27 targeted passes after stage light. No failures or skips in selection. Colour and clay 168 frames each, reel 840 frames at 1080p.",
         "v106 oracle or tactical_studio_rigs or cover_fold or null 60 passed 83 deselected. Snap test rerun after simplification passed.",
-        "v120: tests/test_studio_cast.py 145 passed plus all four GPU cases passed separately. 149/149. Idle clearance checked on 33 poses per human."
+        "v120: tests/test_studio_cast.py 145 passed plus all four GPU cases passed separately. 149/149. Idle clearance checked on 33 poses per human.",
+        "Blender export and 42 focused tests passed incl GPU, 200 deselected. Measured 6 forehead strips, checked Holo Square crown and Null gradient."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend",
@@ -835,7 +839,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{rook-hair51.png,oracle-hair42.png,rook-dialogue-v51.mp4,oracle-dialogue-v42.mp4,cast-five-v99.mp4,arcade-five-v99.png,cuts99.png}",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{oracle-hair44.png,oracle-dialogue-v44.mp4,oracle-dialogue-v44-clay.mp4,set-101-oracle.png,cast-five-v102.mp4,arcade-five-v102.png,cuts102.png}",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oil-comparison106.png, oracle-final106-CoverStudy.png, oracle-dialogue-v45.mp4, oracle-dialogue-v45-clay.mp4, arcade-five-v106.png and cast-five-v106.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/idle120b-oracle-review.png and idle120b-oracle.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/idle120b-oracle-review.png and idle120b-oracle.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/forehead46.png, curl127c.png, oracle-dialogue-v46.mp4 and oracle-dialogue-v46-clay.mp4"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -854,7 +859,8 @@
         "Front hair bundles and colour on Oracle still need refinement. Revisit fabric wear on Null and Wraith surfaces. Current models need renewed mission and package checks.",
         "Front hairline and curl tips still graphic. Verify remaining map compositions, persistent runtime and packaged game with current assets.",
         "Inspect chest creases in other light, collar silhouettes and Wraith mask. Refresh map matrix after cast changes.",
-        "Inspect other stances and refresh map coverage with the latest studio models and retargeting. Art remains open."
+        "Inspect other stances and refresh map coverage with the latest studio models and retargeting. Art remains open.",
+        "Inspect dark curls under side light and wet coat silhouette. Rook grazing stitch check next."
       ]
     },
     {

@@ -9,6 +9,7 @@ uniform bool hair;
 uniform bool platinum;
 uniform bool cropped;
 uniform bool temple_fade;
+uniform bool feathered;
 uniform vec3 scalp_albedo = vec3(.45,.239,.149);
 uniform vec3 scalp_bounce = vec3(.072,.03824,.02384);
 uniform bool vest_hide;
@@ -56,8 +57,8 @@ void fragment() {
 			// them dark so a skin-coloured line cannot split the layers.
 			float coverage = mix(1.,smoothstep(-.075,.94,edge+.91*(follicles-.5)),
 					smoothstep(.04,.165,distance_from_part));
-			if (platinum) {
-				// The short roots on Null's forehead emerge through the
+			if (feathered) {
+				// The short roots on the forehead emerge through the
 				// skin before the longer swept layer starts. Match their
 				// density at the brow and taper into the shaved temples.
 				float front = 1.-smoothstep(.085,.18,distance_from_part);
