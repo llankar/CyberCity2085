@@ -84,7 +84,7 @@ static func emitter(radial: bool) -> GradientTexture2D:
 		ramp.colors = PackedColorArray([Color.WHITE,Color("#ffcf66"),Color("#e87123"),
 			Color("#ffba42"),Color("#e65b16"),Color("#551408")])
 	else:
-		ramp.offsets = PackedFloat32Array([0,.32,.475,.525,.68,1])
+		ramp.offsets = PackedFloat32Array([0,.23,.414,.586,.77,1])
 		ramp.colors = PackedColorArray([Color("#54033a"),Color("#fc0575"),Color("#ffb4eb"),
 			Color("#ffb4eb"),Color("#fc0575"),Color("#54033a")])
 	texture.gradient = ramp
@@ -140,13 +140,13 @@ func listen(t: float) -> void:
 	var brace := smoothstep(.65,1.66,t)-smoothstep(3.72,5.08,t)
 	var lead := smoothstep(.84,2.1,t)-smoothstep(4.62,6.17,t)
 	chassis.rotation = Vector3(.035*brace,-.095*lead,-.036*brace)
-	arm.basis = Basis(Vector3.RIGHT,-1.2*lift)*Basis(Vector3.BACK,0.32*lift)
+	arm.basis = Basis(Vector3.RIGHT,-1.225*lift)*Basis(Vector3.BACK,.32*lift-.025*reach)
 	var wrist := Basis(Vector3.BACK,.862*reach)*Basis(Vector3.RIGHT,-.32-3.436*fold)
 	forearm.position.z = .153*fold
 	for i in slides.size():
 		slides[i].position.z = forearm.position.z*(i+1)/slides.size()
 	forearm.basis = arm.basis.inverse()*wrist
-	var touch := Basis(Vector3.UP,0.623)*Basis(Vector3.RIGHT,-4.676)
+	var touch := Basis(Vector3.UP,.623)*Basis(Vector3.RIGHT,-4.676)
 	palm.basis = wrist.inverse()*wrist.slerp(touch,reach)
 	for i in 4:
 		var open := smoothstep(.69+.073*i,1.43+.073*i,t)-smoothstep(3.34,4.21,t)
@@ -170,7 +170,7 @@ func pose(t: float) -> void:
 	var pulse := 1.0 - .88*(1.0-smoothstep(.018,.11,absf(t-1.42)))
 	for lens in lenses:
 		lens.emission_energy_multiplier = (1.55 + .66*transmission)*pulse
-	glow.light_energy = 0.0 if lenses.is_empty() else (.56+.14*transmission)*pulse
+	glow.light_energy = 0.0 if lenses.is_empty() else (.89+.21*transmission)*pulse
 	if core:
 		core.emission_energy_multiplier = 1.45 + transmission + .28*sin(t*3)
 	camera.position = Vector3(.56,1.49,1.23).lerp(Vector3(.36,1.535,.95),push)

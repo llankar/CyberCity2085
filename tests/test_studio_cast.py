@@ -1348,6 +1348,27 @@ def test_wraith_contact_and_bevel_channels():
     assert len(grains) == 8
 
 
+def test_wraith_mask_tapers_below_paired_optics():
+    doc, vectors = studio_geometry("wraith")
+
+    def bounds(name):
+        node = next(n for n in doc["nodes"] if n["name"] == name)
+        surface, = doc["meshes"][node["mesh"]]["primitives"]
+        xyz = list(vectors(surface["attributes"]["POSITION"], 3))
+        return [(min(axis), max(axis)) for axis in zip(*xyz)]
+
+    left, right = sorted([bounds("Optic")[0], bounds("Optic.001")[0]])
+    assert left == pytest.approx((-right[1], -right[0]), abs=.0003)
+    assert .039 < right[1]-right[0] < .044
+    assert .023 < right[0]-left[1] < .028
+    chin, skull = bounds("Chin")[0], bounds("Skull")[0]
+    assert .045 < chin[1]-chin[0] < .049
+    assert .159 < skull[1]-skull[0] < .166
+    # Keep the backing recessed below the central ridge.
+    for suffix in ("", ".001"):
+        assert bounds("Nasal flange"+suffix)[2][1] - bounds("Nose")[2][1] > .01
+
+
 def test_wraith_mask_articulation_and_emitter_coordinates():
     raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics/wraith_studio.glb").read_bytes()
     length = struct.unpack_from("<I", raw, 12)[0]
@@ -1356,6 +1377,7 @@ def test_wraith_mask_articulation_and_emitter_coordinates():
     parents = {child: node["name"] for node in nodes for child in node.get("children", [])}
     for label, count, parent in [
         ("Optic", 2, "Helmet"), ("Orbital rim", 2, "Helmet"),
+        ("Bridge fillet", 2, "Helmet"), ("Brow clasp", 2, "Helmet"),
         ("Crown arch", 2, "Helmet"), ("Crown socket", 4, "Helmet"),
         ("Dorsal vent", 8, "Helmet"), ("Audio grille", 2, "Helmet"),
         ("Audio fin", 10, "Helmet"), ("Audio socket", 16, "Helmet"),

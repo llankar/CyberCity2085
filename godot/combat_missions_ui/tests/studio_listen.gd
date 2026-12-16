@@ -21,6 +21,21 @@ func review() -> void:
 			sheet.blit_rect(image,Rect2i(0,0,480,270),Vector2i(i%3*480,floori(i/3.)*270))
 		quit(sheet.save_png(args[0]))
 		return
+	# Measure the positive-X receiver from the imported helmet at rest.
+	var grille := 0.
+	var receiver := 0.
+	for part: MeshInstance3D in shot.helmet.find_children("Audio*", "MeshInstance3D", true, false):
+		var bounds: AABB = part.transform * part.get_aabb()
+		if bounds.position.x <= 0.:
+			continue
+		if part.name.begins_with("Audio fin"):
+			grille = maxf(grille,bounds.end.x)
+		elif bounds.size.y >= .063:
+			receiver = maxf(receiver,bounds.end.x)
+	if grille <= receiver or receiver <= 0.:
+		push_error("Missing earpiece")
+		quit(1)
+		return
 	var shapes := {}
 	for mesh: MeshInstance3D in shot.forearm.find_children("*","MeshInstance3D",true,false):
 		shapes[mesh] = mesh.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
@@ -71,7 +86,7 @@ func review() -> void:
 					guard = minf(guard,g.z-(.1142-.23*g.x-.06*g.y))
 				# Two nested envelopes around the grille and outer receiver.
 				var radius := Vector2(p.y-.023,p.z+.004).length()
-				var d := minf(maxf(p.x-.119,radius-.013),maxf(p.x-.113,radius-.032))
+				var d := minf(maxf(p.x-grille,radius-.013),maxf(p.x-receiver,radius-.032))
 				if d < nearest:
 					nearest = d
 					finger = mesh.name.begins_with("Finger pad")

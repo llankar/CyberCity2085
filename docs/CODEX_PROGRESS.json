@@ -64,7 +64,8 @@
         "experiments/2d_to_3d/studio_groom.py",
         "godot/combat_missions_ui/scripts/longshot_studio.gd",
         "godot/combat_missions_ui/tests/studio_fringe.gd",
-        "experiments/2d_to_3d/studio_necklace.py"
+        "experiments/2d_to_3d/studio_necklace.py",
+        "godot/combat_missions_ui/tests/studio_listen.gd"
       ],
       "tests": [
         "Four 1024 square packed RGBA maps verified. Native Godot shots recorded.",
@@ -112,7 +113,8 @@
         "v101-102: 41 targeted passes after groom, 27 targeted passes after stage light. No failures or skips in selection. Colour and clay 168 frames each, reel 840 frames at 1080p.",
         "v104 GPU test_studio_cast -k wraith 13 passed 129 deselected. Walk .32 front and .76 quarter. Dual renders 168 frames each.",
         "v105 GPU test_studio_cast -k 'rook or tactical_studio_rigs or sleeve_roots' 31 passed 111 deselected",
-        "v106 oracle or tactical_studio_rigs or cover_fold or null 60 passed 83 deselected. Snap test rerun after simplification passed."
+        "v106 oracle or tactical_studio_rigs or cover_fold or null 60 passed 83 deselected. Snap test rerun after simplification passed.",
+        "v107 GPU test_studio_cast -k wraith 14 passed 130 deselected. Measured receiver envelope through 168 poses. Apartment Block ARRIVAL_RETURN."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -165,7 +167,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{oracle-hair44.png,oracle-dialogue-v44.mp4,oracle-dialogue-v44-clay.mp4,set-101-oracle.png,cast-five-v102.mp4,arcade-five-v102.png,cuts102.png}",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/body104b-Walk.png, side104-Walk.png, cast-five-v104.mp4 and arcade-five-v104.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/leather-comparison105.png, rook105-CoverStudy.png, rook-dialogue-v52.mp4, rook-dialogue-v52-clay.mp4, arcade-five-v105.png and cast-five-v105.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oil-comparison106.png, oracle-final106-CoverStudy.png, oracle-dialogue-v45.mp4, oracle-dialogue-v45-clay.mp4, arcade-five-v106.png and cast-five-v106.mp4"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oil-comparison106.png, oracle-final106-CoverStudy.png, oracle-dialogue-v45.mp4, oracle-dialogue-v45-clay.mp4, arcade-five-v106.png and cast-five-v106.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/listen107.log, wraith-detail23.png, wraith-dialogue-v23.mp4, wraith-dialogue-v23-clay.mp4, arcade-five-v107.png, cast-five-v107.mp4 and set-107-wraith-7.png"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -212,7 +215,8 @@
         "Front hairline and curl tips still graphic. Verify remaining map compositions, persistent runtime and packaged game with current assets.",
         "Review mask width, human garments at mid distance and full range of motion",
         "Inspect Oracle pockets and shoulder proportions, Rook collar silhouette, broad mask and new map matrix. No artistic sign-off.",
-        "Inspect chest creases in other light, collar silhouettes and Wraith mask. Refresh map matrix after cast changes."
+        "Inspect chest creases in other light, collar silhouettes and Wraith mask. Refresh map matrix after cast changes.",
+        "Less reflective than Arcade. Apartment Block hand silhouette reads open. Check intro composition, other maps, coat shadows and remaining coverage."
       ]
     },
     {
@@ -494,7 +498,8 @@
         "v86. GPU studio selection 20 passed 165 deselected during iteration. Final shifted ribs test_studio_cast.py -k wraith or robot or fall_contacts 13 passed 117 deselected, 0 failed or skipped. No full map sweep.",
         "v87. CYBERCITY_TEST_STUDIO_GPU=1 tests/test_studio_native_cast.py -k apartment_block or arrival_evidence 21 passed 28 deselected, 0 failed or skipped on final arc. All 19 default Wraith leads replayed with --check-cast --check-border --verify-tactical, 19 native returns, 95 move returns.",
         "v100: 202 passed, 0 failed or skipped in three studio modules (185+17). Both new dialogue and clay pairs 168 frames at 1080p. Six necklace samples, four cuts and two tactical strips inspected.",
-        "v104 GPU test_studio_cast -k wraith 13 passed 129 deselected. Walk .32 front and .76 quarter. Dual renders 168 frames each."
+        "v104 GPU test_studio_cast -k wraith 13 passed 129 deselected. Walk .32 front and .76 quarter. Dual renders 168 frames each.",
+        "v107 GPU test_studio_cast -k wraith 14 passed 130 deselected. Measured receiver envelope through 168 poses. Apartment Block ARRIVAL_RETURN."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend",
@@ -522,7 +527,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/armour86.png, prop-wraith86-strip.png (Apartment Block native return verified), wraith-dialogue-v19.mp4 and -clay.mp4 168 frames each, arcade-five-v86.png, cuts86.png and cast-five-v86.mp4 840 frames.",
         "E:/CyberCity2085-3d-runtime/previews/arrival-wraith-87/*.border.log and previews/longshot-closeup/wraith-reveal87.mp4 (1920x1080 101 frames), angle87.png and wraith-reveal87.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{cast-five-v100.mp4,arcade-five-v100.png,null-detail48.png,null-collar100.png,wraith-detail20.png,set-100-null.png,set-100-wraith-7.png}",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/body104b-Walk.png, side104-Walk.png, cast-five-v104.mp4 and arcade-five-v104.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/body104b-Walk.png, side104-Walk.png, cast-five-v104.mp4 and arcade-five-v104.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/listen107.log, wraith-detail23.png, wraith-dialogue-v23.mp4, wraith-dialogue-v23-clay.mp4, arcade-five-v107.png, cast-five-v107.mp4 and set-107-wraith-7.png"
       ],
       "remaining": [
         "Refine reactor and optics glow, armour details and review silhouette.",
@@ -546,7 +552,8 @@
         "Apartment Block v86 side angle hides chest behind shoulder. Check front three-quarter framing, metal wear, floor glare, cloth, body motion, all maps and packaged campaign outstanding. No final art approvals.",
         "Check other formations, glare and props near crop. Review remaining maps visually, recheck campaign package.",
         "Review Oracle front locks, Wraith mask proportions and five-agent material consistency. Current full 122 mission matrix and packaged campaign still open.",
-        "Review mask width, human garments at mid distance and full range of motion"
+        "Review mask width, human garments at mid distance and full range of motion",
+        "Less reflective than Arcade. Apartment Block hand silhouette reads open. Check intro composition, other maps, coat shadows and remaining coverage."
       ]
     },
     {

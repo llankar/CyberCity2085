@@ -174,11 +174,11 @@ for s in (-1,1):
         disc("Crown socket",(s*3.86,12.99 if z < 0 else 12.82,z),.265,.23,"Carbon",head,"up",.035)
     facet("Inlay",[(1.72,12.5),(3,12.4),(2.3,3.8),(1.53,2.1)],
           11.41,.36,"Titanium",.30,.3,bevel=.055)
-    facet("Brow insert",[(3.2,9.3),(4.33,9.32),(6.44,6.8),(6.5,4.3),(2.74,2.4)],
+    facet("Brow insert",[(5.07,8.35),(5.5,8.13),(6.94,6.8),(6.5,4.3),(3.24,2.42)],
           11.46,.36,"Aubergine",.30,.3,bevel=.07)
     for i in range(3):
-        y = 4.0+.73*i
-        facet("Slat",[(3.1,y),(5.8,y+.88),(5.78,y+1.16),(3.1,y+.28)],
+        y = 3.34+.66*i
+        facet("Slat",[(3.94+.39*i,y),(6.04,y+1.07),(6.02,y+1.33),(3.94+.39*i,y+.28)],
               11.58,.36,"Violet",.30,.22,bevel=.05)
     facet("Temple",[(4.9,12.1),(8.1,10),(9.7,4.8),(8.1,2.1),(7.6,8.0)],
           10.1,.38,"Titanium",.29,6)
@@ -188,13 +188,13 @@ for s in (-1,1):
           11.38,.41,"Aubergine")
     facet("Orbital rim",[(.38,.03),(6.73,2.79),(7.27,2.25),(5.78,-.13),
                          (1.72,-1.72),(.56,-.88)],11.92,.41,"Ceramic",thickness=1.35)
-    eye = facet("Optic",[(1.12,-.32),(6.35,1.98),(6.18,1.36),(5.27,.48),(1.99,-.92)],
+    eye = facet("Optic",[(1.32,-.24),(5.91,1.85),(5.75,1.04),(5.07,.27),(2.06,-1.09)],
                 12.02,.41,"Lens",thickness=.4,bevel=.075)
     # Measure distance across the sloped slit for the luminous centre.
     slit = eye.data.uv_layers.new(name="Emitter")
     for loop in eye.data.loops:
         p = eye.data.vertices[loop.vertex_index].co
-        slit.data[loop.index].uv = (abs(p.x)*15, .5+(p.z-.44*abs(p.x)+.013)*80)
+        slit.data[loop.index].uv = (abs(p.x)*15, .5+(p.z-.45*abs(p.x)+.0146)*67)
     facet("Lid",[(.66,.47),(6.89,3.33),(7.38,2.94),(6.92,2.45),(1.02,-.04)],
           12.19,.41,"Violet",thickness=.82)
     facet("Cheek",[(7.9,1.85),(8.05,-2.8),(4,-9.6),(3,-5.7)],
@@ -212,8 +212,13 @@ for s in (-1,1):
           12.68,.45,"Ceramic",-.14,.58,jaw)
     facet("Cheek piping",[(1.91,-2.84),(6.65,-.37),(6.57,-.88),(2.19,-3.54)],
           12.73,.45,"Brass",-.14,.56,bevel=.055)
-    facet("Nasal flange",[(.13,-1.08),(1.63,-1.61),(2.31,-3.69),(1.56,-6.91),(.68,-6.63)],
-          12.48,.46,"Aubergine",-.14,1.46)
+    facet("Nasal flange",[(.05,-1.08),(1.63,-1.61),(2.14,-3.69),(1.56,-6.91),(.05,-6.63)],
+          12.7,.79,"Aubergine",-.14,1.46)
+    facet("Bridge fillet",[(.14,-1.55),(.45,-1.86),(.57,-5.93),(.18,-6.31)],
+          12.89,.79,"Violet",-.14,.51,bevel=.04)
+    facet("Brow clasp",[(.02,.58),(1.61,.91),(1.19,-.38),(.03,-1.31)],
+          12.83,.56,"Ceramic",-.14,1.65,bevel=.08)
+    screw(s*.72,.14,12.46)
     facet("Chin brace",[(1.91,-6.44),(2.99,-7.08),(3.09,-8.45),(2.17,-10.7),(2.15,-8.14)],
           12.84,.37,"Titanium",-.16,1.2,jaw)
     facet("Jaw rail",[(6.95,-.8),(7.05,-2.5),(3.26,-9.7),(3.61,-6.5)],
@@ -360,8 +365,9 @@ for s in (-1,1):
                     (.98,17.22,"Brass"),(.72,17.40,"Ceramic")]:
         disc("Collar cap",(s*10.6,-19.5,z),r,.55,mat,body)
 
+# Recess the central backing behind both sloped flanges.
 plate("Nose",[(-1.6,-1.6),(0,.4),(1.6,-1.6),(.98,-6),(-.98,-6)],
-      lambda x,y:12.68+.12*y,2,"Ceramic")
+      lambda x,y:11.21+.14*y,2,"Ceramic")
 plate("Chin",[(-2.8,-6.1),(2.8,-6.1),(2.31,-11.2),(0,-12.1),(-2.31,-11.2)],
       lambda x,y:13+.35*y,5,"Carbon",jaw)
 for y in (-7.45,-8.68,-9.91):
@@ -707,6 +713,23 @@ def dorsal_armour():
 
 
 dorsal_armour()
+
+
+def fit_mask():
+    # Apply the same temple width to the shell and the centres of the
+    # circular fittings. Narrow the jaw further, keeping its sliding pivot.
+    for obj in bpy.context.scene.objects:
+        if obj.type != "MESH" or obj.parent not in (head, jaw):
+            continue
+        if obj.location.length > .00001:
+            obj.location.x *= .92
+            continue
+        for vertex in obj.data.vertices:
+            cheek = max(0., min(1., (-vertex.co.z-.015)/.08))
+            vertex.co.x *= .92-.109*cheek*cheek*(3-2*cheek)
+
+
+fit_mask()
 
 
 def bake_finish():
