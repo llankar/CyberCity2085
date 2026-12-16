@@ -93,7 +93,7 @@ func begin(scene: Node) -> bool:
 	conceal(field._native_move_markers)
 	view.world_3d = stage.find_world_3d()
 	view.size = Vector2i(1920,1080)
-	view.msaa_3d = Viewport.MSAA_2X
+	view.msaa_3d = Viewport.MSAA_4X
 	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	add_child(view)
 	view.add_child(camera)
@@ -116,7 +116,7 @@ func begin(scene: Node) -> bool:
 	add_child(fade)
 	fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var fill := OmniLight3D.new()
-	fill.light_color = Color("#ffcfaa")
+	fill.light_color = Color("#ffdfcb")
 	fill.light_energy = 2.45
 	fill.omni_attenuation = 1.1
 	fill.omni_range = 4

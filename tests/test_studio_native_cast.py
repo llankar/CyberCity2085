@@ -1,6 +1,7 @@
 """Run a real mission handoff without opening a campaign save."""
 from pathlib import Path
 import json
+import os
 import subprocess
 
 import pytest
@@ -17,6 +18,32 @@ def studio_handoff(path: Path, filename: str) -> Path:
     if not resolve_3d_map(entry.path):
         pytest.skip(f"3D catalogue unavailable for {filename}")
     return prepare(path, entry)
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_freeway_silver_hair_exposure(tmp_path):
+    from PIL import Image, ImageStat
+
+    engine = find_godot_executable()
+    if not engine:
+        pytest.skip("Godot is required")
+    handoff = studio_handoff(tmp_path / "mission.json", "city_exterior_elevated_freeway.png")
+    result = subprocess.run(
+        [engine, "--quit-after", "200", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
+         "--audio-driver", "Dummy", "--resolution", "1920x1080", "--script",
+         "res://tests/studio_arrival_review.gd", "--", str(handoff), str(tmp_path / "freeway-")],
+        capture_output=True, text=True, timeout=120,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "ARRIVAL_LEAD null" in log and "ARRIVAL_RETURN" in log, log
+    assert "SHADER ERROR" not in log and "SCRIPT ERROR" not in log, log
+    # This area stays inside the crown in the closing shot at 1080p.
+    with Image.open(tmp_path / "freeway-3.7.png") as frame:
+        assert frame.size == (1920, 1080)
+        crown = frame.crop((821, 233, 921, 293)).convert("RGB")
+    red, green, blue = ImageStat.Stat(crown).mean
+    assert 95 < green < 175 and blue > red
+    assert sum(crown.convert("L").histogram()[240:]) < .03 * crown.width * crown.height
 
 
 @pytest.mark.parametrize("change,code,native,played", [

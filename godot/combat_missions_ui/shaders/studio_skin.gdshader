@@ -107,5 +107,11 @@ void fragment(){
 	float temple = side*(1.-mask);
 	ROUGHNESS -= temple*(.105+.065*mottling);
 	SPECULAR += .093*temple;
+#ifdef TACTICAL
+	// Broaden highlights under the overhead sun, especially on the brow.
+	ROUGHNESS = max(ROUGHNESS,.76);
+	SPECULAR *= .50;
+	ALBEDO *= .87;
+#endif
 	NORMAL = studio_bump(VERTEX,NORMAL,pores*visible,.000062*temple);
 }

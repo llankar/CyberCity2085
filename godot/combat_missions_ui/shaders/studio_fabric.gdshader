@@ -33,9 +33,20 @@ void fragment() {
 		float fibers = cos(angle) * (1.0-smoothstep(1.0,3.0,fwidth(angle)));
 		float exposure = sqrt(clamp(COLOR.r,.15,1.));
 		ALBEDO = dye.rgb * (.72 + .19*fibers) * (.67+.33*sin(UV.y*3.14159))*exposure;
+#ifdef TACTICAL
+		// The map sun and the travelling light both reach the same strand.
+		// Compress bright dyes without losing the depth of darker roots.
+		float peak = max(dye.r,max(dye.g,dye.b));
+		float silver = smoothstep(.16,.65,min(dye.r,min(dye.g,dye.b)));
+		ALBEDO *= mix(vec3(1.),vec3(.92,1.05,1.19),silver) / (1.0 + .55*peak);
+		ROUGHNESS = .81;
+		SPECULAR = .026;
+		EMISSION = dye.rgb*exposure*(.062+.09*rim+silver*vec3(.038,.085,.15));
+#else
 		ROUGHNESS = .56;
 		SPECULAR = .095;
 		EMISSION = dye.rgb*rim*.39*exposure;
+#endif
 	} else {
 		vec4 detail = texture(surface_data, UV*density);
 		float occlusion = clamp(COLOR.r, .25, 1.);

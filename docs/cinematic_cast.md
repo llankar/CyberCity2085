@@ -506,3 +506,7 @@ Null uses Focus during the approach and restores its starting value on return an
 ### Null v42 and undercut shading
 
 The GLB stores the crown at V=0, so the former fade put warm stubble on top. Corrected the shared fade and added 116 strands to cover the exposed part on Null. Compare freeway-focus.png with freeway-focus-v43.png at frames 62, 69, 76 and 85. Elevated Freeway v43 reported all five actors and returned after frame 101. Hair highlights remain strong. The Null GLB is 52,313,168 bytes. Re-rendered Rook v39 and Oracle v27 in colour and retained their unchanged clay footage. Null v42 is newly rendered in both modes. Cast v45 is 840 frames at 1080p. No final art approval.
+
+### Tactical highlights and silver hair
+
+Compared Elevated Freeway, Riot Square, Data Vault and Holo Square at 3.7s. The tactical shader controls the combined highlights of sun and fill. With 4x MSAA, Null's crown sample at (821,233) covering 100 by 60 pixels went from 19.32% to 0.30% luminance at least 240. The opt-in GPU test checks this shot and the silver hue. Inspected frames 62, 69, 76 and 85 of null-freeway-v44.mp4. Oracle still has an opening between raised locks. Longshot needs more surface detail on his shoulders.
