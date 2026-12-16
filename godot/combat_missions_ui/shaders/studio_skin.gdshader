@@ -25,6 +25,16 @@ float skin_noise(vec2 p) {
 	return mix(mix(grain(cell),grain(cell+vec2(1,0)),t.x),
 		mix(grain(cell+vec2(0,1)),grain(cell+vec2(1)),t.x),t.y)-.5;
 }
+#ifdef TACTICAL
+// Interpolate adjacent noise slices in rest space. The surface can turn
+// through the field without changing projection at the shoulder ridge.
+float dermis(vec3 p) {
+	float z = floor(p.z);
+	vec2 offset = vec2(37.,113.);
+	return mix(skin_noise(p.xy+offset*z),skin_noise(p.xy+offset*(z+1.)),
+		smoothstep(0.,1.,fract(p.z)));
+}
+#endif
 void fragment(){
 #ifdef TACTICAL
 	ALPHA = 1.0;
@@ -72,24 +82,18 @@ void fragment(){
 	float flush = skin_noise(body_uv*23.)+.55*body_grain;
 #ifdef TACTICAL
 	if (has_ink) {
-		// Side views collapse the front projection. Sample two oblique
-		// planes in bind space to keep grain round on the moving arms.
-		vec2 arm = vec2(.44335*(UV.x-.5),COLOR.g);
-		vec2 a = arm + vec2(.85,-.54)*rest_z;
-		vec2 b = vec2(arm.y,rest_z) + vec2(.42,.56)*arm.x;
-		float fade = 1.-smoothstep(.004,.012,max(length(fwidth(a)),length(fwidth(b))));
-		// Blend projections by screen coverage so edge-on noise cannot
-		// stretch into lines around the moving deltoid.
-		vec2 c = vec2(arm.x,rest_z);
-		vec3 area = abs(cross(dFdx(vec3(arm,rest_z)),dFdy(vec3(arm,rest_z))));
-		vec3 weights = area*area;
-		weights /= max(dot(weights,vec3(1.)),1.e-19);
-		vec2 yz = vec2(arm.y,rest_z);
-		float fine = dot(weights,vec3(skin_noise(yz*345.),skin_noise(c*345.),skin_noise(arm*345.)));
-		float speckles = dot(weights,vec3(skin_noise(yz*63.),skin_noise(c*63.),skin_noise(arm*63.)));
-		float pore_fade = 1.-smoothstep(.0012,.0038,sqrt(length(area)));
-		body_grain = .24*fade*(skin_noise(a*122.)+skin_noise(b*147.))+.97*fine*pore_fade;
-		flush = .55*(skin_noise(a*17.)+skin_noise(b*28.))+.56*body_grain-.97*smoothstep(.22,.47,speckles);
+		vec3 arm = vec3(.44335*(UV.x-.5),COLOR.g*(.18/.19),rest_z);
+		// Compensate for longitudinal stretch where the upper arm swings
+		// away from the torso. Keep the neck and forearm unchanged.
+		vec2 axis = vec2(.57*sign(arm.x),-.82);
+		float upper = smoothstep(.27,.37,abs(arm.x))*(1.-smoothstep(.48,.6,abs(arm.x)));
+		arm.xy += axis*dot(arm.xy-vec2(.342*sign(arm.x),.171),axis)*(.48*upper);
+		float pixel = max(length(dFdx(arm)),length(dFdy(arm)));
+		float fine = dermis(arm*375.)*(1.-smoothstep(.0014,.0042,pixel));
+		float medium = dermis(arm.zxy*157.)*(1.-smoothstep(.003,.009,pixel));
+		float speckles = dermis(arm.yzx*63.);
+		body_grain = .34*medium+1.08*fine;
+		flush = .74*dermis(arm*23.)+.56*body_grain-.97*smoothstep(.22,.47,speckles);
 		detail *= 1.-body;
 	}
 #endif
@@ -127,7 +131,7 @@ void fragment(){
 #ifdef TACTICAL
 		// The outdoor key already warms exposed skin. Match the arm
 		// to the portrait without changing the face or the ink.
-		tone = mix(tone,vec3(.79,.88,.94),body);
+		tone = mix(tone,vec3(.775,.88,.94),body);
 #endif
 		// Match the unprojected temple and neck to the cooler portrait.
 		// Sample in rest depth so the grain follows the jaw.

@@ -1115,3 +1115,7 @@ Ray at 90 percent width and 77 percent height hit the blurred west wall footprin
 ### Command Deck and Corporate Lobby v177
 
 Added shot-local bases beneath three tables. Enlarged the Command Deck plate after the initial crop exposed a brown blur. Checked twelve contacts, threshold removal and base disposal. Removed a near partition from the opening view of Wraith-7. Reviewed 20 samples per 111-frame silent 1080p24 clip through board reveal. The illustrated top and Longshot arm grain still merit a close look. Mixed gallery contains 122 verified hashes. No controller validation or full campaign replay.
+
+### Longshot tactical skin v178
+
+Rest-space volume noise replaces two oblique body projections. Compensated stretch along the upper arm. Lowering bump alone did not help. Directional imbalance of the fine detail fell from .317 to .205 in the lit lobby crop and .089 to .043 in shadow. Corrected red cast and checked the bridge with the original colour tolerance. Reviewed frames 68 to 88 at four-frame intervals and return at 101 in a 111-frame silent 1080p24 clip. Underarm shadow remains pronounced. No controller validation. Standalone lighting is unchanged.

@@ -1602,6 +1602,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-ORACLE-STUDIO / CINE-TACTICAL v120. Verifier les poses de couverture et les cartes avec les dernieres corrections de mouvement.
 - [ ] CINE-ORACLE-STUDIO / CINE-MATERIALS Verifier les plis sous un autre eclairage et revoir les cols face aux portraits Arcade. Rapprocher le masque de Wraith-7 du portrait.
 - [ ] CINE-ORACLE-STUDIO / CINE-MATERIALS v102. Revoir la silhouette de Wraith-7 et les transitions tactiques dans le lancement persistant.
+- [ ] CINE-MATERIALS / CINE-TACTICAL v178. Revoir ombre sous le bras et refuge abandonne.
 - [ ] CINE-MATERIALS / CINE-ROOK-STUDIO v172. Rook, verifier la boucle de profil et les ombres. Revoir la cuve de Blacksite Lab.
 - [ ] CINE-MATERIALS / CINE-ROOK-STUDIO v171. Revoir coiffure, eclairage du cou et expression de Rook en mouvement.
 - [ ] CINE-MATERIALS / CINE-ROOK-STUDIO v170. Relief des clavicules et contact du pendentif a revoir.

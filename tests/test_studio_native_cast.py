@@ -241,8 +241,22 @@ def test_longshot_lobby_arm_keeps_fine_grain_in_light_and_shadow(tmp_path):
     ]:
         patch = frame.crop(box).convert("L")
         assert low < ImageStat.Stat(patch).mean[0] < high
-        detail = ImageChops.difference(patch, patch.filter(ImageFilter.GaussianBlur(2)))
+        blurred = patch.filter(ImageFilter.GaussianBlur(2))
+        detail = ImageChops.difference(patch, blurred)
         assert .45 < ImageStat.Stat(detail).mean[0] < 2.2
+        # A contrast check alone accepted parallel streaks. Measure the
+        # directional imbalance of high-pass gradients on the skin.
+        pixels = [a-b for a, b in zip(patch.tobytes(), blurred.tobytes())]
+        w, h = patch.size
+        xx = yy = xy = 0
+        for y in range(1, h-1):
+            for i in range(y*w+1, y*w+w-1):
+                dx = pixels[i+1]-pixels[i-1]
+                dy = pixels[i+w]-pixels[i-w]
+                xx += dx*dx
+                yy += dy*dy
+                xy += dx*dy
+        assert ((xx-yy)**2 + 4*xy**2)**.5 < .25*(xx+yy)
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
