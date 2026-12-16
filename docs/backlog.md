@@ -1679,6 +1679,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-MATERIALS / CINE-ROOK-STUDIO Rook. Poursuivre les plis du cuir aux epaules et revoir les revers pendant les rotations.
 - [ ] CINE-MATERIALS / CINE-ROOK-STUDIO Revoir les raccords du revers de Rook en rotation maximale et la tension des vestes Oracle et Null.
 - [ ] CINE-MATERIALS / CINE-ORACLE-STUDIO / CINE-NULL-STUDIO Revoir les raccords aux angles extremes, le dos de la veste Oracle et le reste des missions.
+- [ ] CINE-INTRO / CINE-TACTICAL Verifier les plans en bordure de carte et les transitions vers les combats pour les cinq agents. Pas de validation artistique globale.
 - [ ] CINE-INTRO / CINE-TACTICAL Revoir le cadrage initial de Wraith-7 en fonction de la distance au bord du decor. Cause de la selection intermittente encore inconnue.
 - [ ] CINE-INTRO / CINE-TACTICAL Reproduire la selection intermittente de Research Lab en charge avec le diagnostic enrichi. Revoir la mise en scene des entrees.
 - [ ] CINE-INTRO / CINE-TACTICAL Verifier ensuite la fenetre Arcade et la version distribuee.

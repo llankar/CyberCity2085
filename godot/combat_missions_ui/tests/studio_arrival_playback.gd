@@ -95,6 +95,18 @@ func run() -> void:
 	var skip_frame := 72 if "--skip-glance" in args else 10
 	var skip := "--skip" in args or "--skip-glance" in args
 	while is_instance_valid(intro) and not intro.finished:
+		if "--check-footfall" in args and intro.elapsed >= .4 and intro.elapsed <= .8:
+			var safe := Rect2(24,24,1872,1032)
+			for label in ["FootL","FootR","Helmet"]:
+				var joint: Node3D = intro.driver.parts[label]
+				for mesh: MeshInstance3D in joint.find_children("*","MeshInstance3D",true,false):
+					for i in 8:
+						var vertex := mesh.to_global(mesh.get_aabb().get_endpoint(i))
+						if not safe.has_point(intro.camera.unproject_position(vertex)):
+							push_error("Cropped robot opening "+label+" at "+str(frame))
+							quit(1)
+							return
+			print("FULL_FIGURE ",frame)
 		if contacts.size() != 2:
 			push_error("Missing foot contacts")
 			quit(1)

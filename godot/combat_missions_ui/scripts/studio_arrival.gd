@@ -249,6 +249,12 @@ func frame_shot(time: float) -> void:
 	# Narrow the lens to keep the outside edge of the floor out of frame.
 	if robotic and facing == forward:
 		var reveal := smoothstep(.5,3.8,time)
+		# Start above the chassis to include the first footfall. A shallow
+		# lens at the rim would expose the void beyond the floor.
+		var opening := (1.-smoothstep(.48,2.52,time))*smoothstep(1.,3.,clearance)
+		camera.position.y += .44*opening
+		focus.y -= .21*opening
+		camera.fov += 6.*opening
 		var angle := lerpf(.55,.76,edge)
 		var arc := forward*cos(angle)+lateral*sin(angle)
 		camera.position = camera.position.lerp(focus+size*(arc*1.94+Vector3.UP*.86),reveal)

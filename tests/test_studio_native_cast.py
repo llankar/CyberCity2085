@@ -382,6 +382,7 @@ def test_native_studio_cast(tmp_path, filename, render):
 
 @pytest.mark.parametrize("filename,option,solo", [
     ("city_district_apartment_block.png", "--check-border", None),
+    ("city_interior_command_deck.png", "--check-footfall", None),
     ("city_district_holo_square.png", "--check-border", None),
     ("city_district_tech_market.png", "--check-border", None),
     ("wasteland_inner_11_emergency_medbay.png", "--check-border", None),
@@ -428,6 +429,8 @@ def test_arrival_returns_to_same_mission(tmp_path, filename, option, solo):
         assert f"ARRIVAL_LEAD {solo.lower()}" in log and "inconsistent" not in log, log
         if solo in ("Null", "Longshot", "Rook", "Oracle") and option != "--skip":
             assert f"ARRIVAL_FOCUS {solo.lower()}" in log, log
+    elif option == "--check-footfall":
+        assert "ARRIVAL_LEAD wraith-7" in log and log.count("FULL_FIGURE ") >= 9, log
     elif option == "--check-divider":
         dividers = 2 if "freeway" in filename else 0
         assert f"FREEWAY_DIVIDERS {dividers}" in log and "ARRIVAL_FOCUS null" in log, log
