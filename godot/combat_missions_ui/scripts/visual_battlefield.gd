@@ -742,6 +742,8 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 		var stride := float(actor.get_meta("walk_cycle_distance", 0.0))
 		if stride > 0.0:
 			if token.model_action == "move":
+				if actor.has_meta("studio_driver") and token.has_meta("route_segment"):
+					_align_route_step(actor,token,inverse,facing_offset)
 				_seek_distance_cycle(actor, actor.get_meta("animation_player"), "Walk", "walk_phase",
 					motion.length() if already_placed else 0.0, stride)
 			else:
@@ -1165,6 +1167,24 @@ func _sync_wheel_roll(actor: Node3D, distance: float, radius: float) -> void:
 	_seek_distance_cycle(actor, actor.get_meta("animation_player"), "Wheel_Roll", "wheel_phase", distance, TAU * radius)
 
 
+func _align_route_step(actor: Node3D, token: Node2D, inverse: Transform2D, offset: float) -> void:
+	var segment: Dictionary = token.get_meta("route_segment")
+	var size := Vector2(GRID_COLS,GRID_ROWS)
+	var direction := inverse.basis_xform(segment.end-segment.start)*size
+	# Only standard single-cell route legs have a known landing phase.
+	if absf(direction.length()-1.) > .001:
+		return
+	var left := clampf((inverse.basis_xform(segment.end-token.position)*size).length(),0.,1.)
+	var heading := atan2(direction.x,direction.y)
+	var neighbour: Vector2 = segment.before if left > .5 else segment.after
+	if not neighbour.is_zero_approx():
+		var adjacent := inverse.basis_xform(neighbour)*size
+		var mix_weight := .5*smoothstep(.15,.5,absf(left-.5))
+		heading = lerp_angle(heading,atan2(adjacent.x,adjacent.y),mix_weight)
+	actor.rotation.y = heading+offset
+	var driver: Node = actor.get_meta("studio_driver")
+	driver.stance.remaining = left if segment.after == Vector2.ZERO else INF
+
 func _seek_distance_cycle(actor: Node3D, player: AnimationPlayer, clip: StringName,
 		phase_key: StringName, distance: float, period: float) -> void:
 	var length := player.get_animation(clip).length
@@ -1178,6 +1198,10 @@ func _seek_distance_cycle(actor: Node3D, player: AnimationPlayer, clip: StringNa
 			if is_inf(driver.stance.departure):
 				driver.start_walk()
 			driver.stance.departure = minf(.75,driver.stance.departure+distance/period)
+			if is_finite(driver.stance.remaining):
+				# A frame spanning a corner cuts across the two segments.
+				# Re-anchor to the actual endpoint instead of that chord.
+				phase = (1.-driver.stance.remaining)*length
 			sample = fposmod(phase+.25*length,length)
 	player.seek(sample, true)
 	actor.set_meta(phase_key, phase)
@@ -1254,8 +1278,9 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 				var looped := pattern in ["idle", "hard stand", "rotor_spin", "walk", "wheel_roll"] \
 					or clip_name == "CoverStudyRotor"
 				player.get_animation(clip_name).loop_mode = Animation.LOOP_LINEAR if looped else Animation.LOOP_NONE
-				if actor.has_meta("studio_driver") and player.assigned_animation == "CoverStudy" and clip_name != "CoverStudy":
-					# Imported clips can omit constant tracks and retain the lowered pelvis.
+				if actor.has_meta("studio_driver") and player.assigned_animation in ["CoverStudy","Walk"] and clip_name != player.assigned_animation:
+					# Some clips omit constant tracks. Discard the previous
+					# crouch and walk rotations before sampling the next clip.
 					actor.get_meta("studio_driver").source.reset_bone_poses()
 				if restart and not looped:
 					player.stop()

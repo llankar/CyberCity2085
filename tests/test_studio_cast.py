@@ -98,6 +98,7 @@ def test_tactical_studio_rigs():
     assert "ROBOT_HANDS 33" in log, log
     assert "ROBOT_ENTRY 52" in log, log
     assert "FIRST_STEP 5 " in log, log
+    assert "LAST_STEP 5 false " in log and "LAST_STEP 5 true " in log, log
     assert log.count("CHECKED_CLIPS 9") == 3 and "CHECKED_CLIPS 10" in log, log
 
 

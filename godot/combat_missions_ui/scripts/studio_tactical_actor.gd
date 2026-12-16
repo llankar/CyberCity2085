@@ -35,6 +35,8 @@ var posture: Vector4
 var rest_shift := Vector3.ZERO
 var departure_pose := {}
 var departure_hips := Vector3.ZERO
+var landing_pose := {}
+var landing_hips := Vector3.ZERO
 var hand_props: Node3D
 var arrival := false
 var arrival_transform := Transform3D.IDENTITY
@@ -140,10 +142,17 @@ func aim(label: String, rest: Vector3, direction: Vector3, motion: Basis) -> voi
 # that distance so the planted boot stays still in world space.
 func start_walk() -> void:
 	stance.departure = 0.
-	departure_hips = target.get_bone_pose_position(target.find_bone("Pelvis"))
+	var pelvis := target.find_bone("Pelvis")
+	departure_hips = target.get_bone_pose_position(pelvis)
 	for label in ["Pelvis","Spine","Chest","Neck","Head","ArmL","ArmR","ForearmL","ForearmR"]:
 		var index := target.find_bone(label)
 		departure_pose[index] = target.get_bone_pose_rotation(index)
+	landing_pose = departure_pose.duplicate()
+	landing_hips = departure_hips
+	if stance.crouch > 0.:
+		landing_pose.merge(upright,true)
+		landing_pose[pelvis] = target.get_bone_rest(pelvis).basis.get_rotation_quaternion()
+		landing_hips = target.get_bone_rest(pelvis).origin+rest_shift
 
 func swing_arm(side: String, sign_x: float, phase: float) -> void:
 	var swing := sign_x*cos(phase)
@@ -310,11 +319,14 @@ func catalogue_pose(impact: float) -> void:
 		aim("Shin"+side,Vector3(.061*sign_x,-.377,-.032),point("Foot"+side)-point("Shin"+side),base)
 		rotate_joint("Foot"+side,delta_basis("Foot"+side))
 
-	if walking and stance.departure < .25 and not arrival:
-		var mix_weight := smoothstep(0.,.25,stance.departure)
-		target.set_bone_pose_position(pelvis,departure_hips.lerp(target.get_bone_pose_position(pelvis),mix_weight))
-		for index: int in departure_pose:
-			var start: Quaternion = departure_pose[index]
+	if walking and stance.walk_weight() < 1. and not arrival:
+		var mix_weight := stance.walk_weight()
+		var ending := stance.remaining < stance.departure
+		var hips := landing_hips if ending else departure_hips
+		var snapshot := landing_pose if ending else departure_pose
+		target.set_bone_pose_position(pelvis,hips.lerp(target.get_bone_pose_position(pelvis),mix_weight))
+		for index: int in snapshot:
+			var start: Quaternion = snapshot[index]
 			target.set_bone_pose_rotation(index,start.slerp(target.get_bone_pose_rotation(index),mix_weight))
 	if walking:
 		var cycle := float(get_parent().get_meta("walk_cycle_distance",1.0))

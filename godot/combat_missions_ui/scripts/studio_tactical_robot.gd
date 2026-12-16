@@ -15,6 +15,7 @@ var stance := Legs.new()
 var rest_phase := 0.
 var upright := {}
 var departure_pose := {}
+var landing_pose := {}
 var back_support := {}
 
 func floor_lift(pivot: Node3D) -> float:
@@ -36,6 +37,10 @@ func start_walk() -> void:
 	stance.departure = 0.
 	for key in ["Pelvis","Chassis","Helmet","ArmL","ArmR","ForearmL","ForearmR"]:
 		departure_pose[key] = parts[key].transform
+	landing_pose = departure_pose.duplicate()
+	if stance.crouch > 0.:
+		landing_pose.merge(upright,true)
+		landing_pose.Pelvis = Transform3D(Basis.IDENTITY,Vector3(0,.8,0))
 
 func remember_upper_body() -> void:
 	for key in ["Chassis","Helmet","ArmL","ArmR","ForearmL","ForearmR"]:
@@ -212,10 +217,11 @@ func walk(phase: float) -> void:
 	var shift := Vector3(.028*sin(phase),-.037-.022*cos(2*phase),0)
 	parts.Pelvis.position += shift
 	parts.Chassis.position += shift
-	if stance.departure < .25 and not arrival:
-		var mix_weight := smoothstep(0.,.25,stance.departure)
-		for key: String in departure_pose:
-			var start: Transform3D = departure_pose[key]
+	if stance.walk_weight() < 1. and not arrival:
+		var mix_weight := stance.walk_weight()
+		var snapshot := landing_pose if stance.remaining < stance.departure else departure_pose
+		for key: String in snapshot:
+			var start: Transform3D = snapshot[key]
 			parts[key].transform = start.interpolate_with(parts[key].transform,mix_weight)
 	var cycle := float(get_parent().get_meta("walk_cycle_distance",1.0))
 	for side: String in ["L","R"]:

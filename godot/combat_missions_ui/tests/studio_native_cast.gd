@@ -119,6 +119,8 @@ static func verify(scene, capture: String = "") -> bool:
 		print("MOVE_RETURN ",key)
 		player.advance(0)
 		driver.sync_pose()
+		if not check_route(scene,key,driver,step):
+			return false
 		var rest := {}
 		if not driver is Robot:
 			for label in ["Head","ForearmL","ForearmR"]:
@@ -181,6 +183,39 @@ static func verify(scene, capture: String = "") -> bool:
 		if scene.get_tree().root.get_texture().get_image().save_png(capture.get_basename()+"-cover.png") != OK:
 			return false
 	print("NATIVE_CAST_PASS")
+	return true
+
+static func check_route(scene, key: String, driver: Node, step: Vector2) -> bool:
+	var field = scene._battlefield
+	var token = scene._unit_tokens[key]
+	var actor := driver.get_parent()
+	var start: Vector2 = token.position
+	var across: Vector2 = field.cell_to_world(Vector2i(0,1))-field.cell_to_world(Vector2i.ZERO)
+	var route: Array[Vector2] = [start+step,start+step+across]
+	token.move_route(route,token.unit_data)
+	var tween: Tween = token._moving
+	tween.pause()
+	var peak := 0.
+	var slip := 0.
+	var anchor := Vector3.ZERO
+	var heading := 0.
+	for i in 65:
+		tween.custom_step(.000001 if i==0 else .13/32.)
+		field.sync_environment_actor(scene._unit_tokens,key)
+		driver.player.advance(0)
+		driver.sync_pose()
+		if i>0:
+			peak = maxf(peak,absf(angle_difference(heading,actor.rotation.y)))
+		heading = actor.rotation.y
+		if i == 56:
+			anchor = foot_point(driver,"L")
+		if i > 56:
+			slip = maxf(slip,anchor.distance_to(foot_point(driver,"L")))
+	print("ROUTE_STOP ",key," ",peak," ",slip," ",heading," ",driver.player.assigned_animation)
+	if peak > .14 or slip > .002 or actor.basis.z.dot(Vector3.BACK)<.999 or driver.player.assigned_animation != "Idle":
+		return false
+	token.position = start
+	field.sync_environment_actor(scene._unit_tokens,key)
 	return true
 
 static func foot_point(driver: Node, side: String) -> Vector3:

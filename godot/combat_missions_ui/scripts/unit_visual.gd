@@ -92,6 +92,8 @@ func configure_animation(key: String, root: String) -> void:
 	_atlas_cache[path] = {"manifest": manifest, "atlas": atlas, "frame_bounds": _frame_bounds}
 
 func play_action(action: String, toward: Vector2 = Vector2.ZERO) -> bool:
+	if action != "move" and has_meta("route_segment"):
+		remove_meta("route_segment")
 	if not model_body_visible and (action != model_action or action not in ["idle", "move"]):
 		model_action = action
 		model_action_direction = toward - position if toward != Vector2.ZERO else Vector2.ZERO
@@ -193,9 +195,9 @@ func withdraw_route(points: Array[Vector2], updated_data: Dictionary) -> void:
 
 
 func _append_route(points: Array[Vector2]) -> void:
-	for p: Vector2 in points:
-		_moving.tween_callback(_play_route_step.bind(p))
-		_moving.tween_property(self, "position", p, 0.13)
+	for i in points.size():
+		_moving.tween_callback(_play_route_step.bind(points,i))
+		_moving.tween_property(self, "position", points[i], 0.13)
 	_moving.tween_callback(play_action.bind("idle"))
 	_moving.tween_callback(_flush_move_followups.bind("action"))
 	var moving_role := str(unit_data.get("role", "")).to_lower()
@@ -205,7 +207,12 @@ func _append_route(points: Array[Vector2]) -> void:
 	else:
 		CombatSignals.audio_event.emit("move")
 
-func _play_route_step(target: Vector2) -> void:
+func _play_route_step(points: Array[Vector2], i: int) -> void:
+	var target := points[i]
+	if not model_body_visible:
+		var before: Vector2 = position-get_meta("route_segment").start if i>0 and has_meta("route_segment") else Vector2.ZERO
+		var after := points[i+1]-target if i+1<points.size() else Vector2.ZERO
+		set_meta("route_segment",{"start":position,"end":target,"before":before,"after":after})
 	if not play_action("move", target):
 		# An incomplete atlas uses the static portrait between cells.
 		clip = "move"
