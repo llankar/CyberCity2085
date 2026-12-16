@@ -351,8 +351,11 @@ lip_seal = {}
 for v in body.data.vertices:
     x, z, y = v.co*10
     y -= 8.1676
-    if abs(x) < .20 and 6.24 < y < 6.322 and -z > 1.47:
-        lift = .00105*smooth(.20,.07,abs(x))*smooth(6.24,6.311,y)*smooth(1.47,1.52,-z)
+    if abs(x) < .265 and 6.24 < y < 6.322 and -z > 1.365:
+        # The seam curves back into the cheeks. Follow it past the
+        # incisors, preserving the existing contact at the centre.
+        height = .00105 + .00019*smooth(.025,.105,abs(x))
+        lift = height*smooth(.265,.194,abs(x))*smooth(6.24,6.311,y)*smooth(1.365,1.425,-z)
         lip_seal[v.index] = lift
         v.co.z += lift
 uv = body.data.uv_layers.new()

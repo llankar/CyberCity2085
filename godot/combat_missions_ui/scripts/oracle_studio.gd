@@ -31,6 +31,8 @@ func _ready() -> void:
 		bounce.look_at(Vector3(.117,1.394,.129),Vector3.UP)
 	setup_human("oracle_studio.glb", Vector2(.5,.727), .367, Color("#ffb553"))
 	skin.set_shader_parameter("socket_shade",1.)
+	# The wider portrait UVs put the lip corners beyond the default shadow.
+	skin.set_shader_parameter("lip_shadow_span",Vector2(.14,.014))
 
 func pose(t: float) -> void:
 	settle_curl(t,1.26,4.53)

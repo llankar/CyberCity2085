@@ -2296,3 +2296,40 @@ No full campaign, packaged build or map rerun. Earlier 122/122 headless
 loads predate current poses, 0/122 intros approved. Five editable models
 and five animation studies with clay and portrait comparisons, 2/5
 looks approved, 0/9 global tasks complete.
+
+### v300 - Lateral lip contact
+
+Rebuilt four packed Blender sources in parallel and exported their skinned
+GLBs. Rest contact follows the curved lip margin back towards the cheeks.
+Full opening still subtracts the lift. The correction stays within 27 mm
+either side of centre. Oracle has wider portrait UVs. Adjusted his lip
+shadow span to remove the blue highlight at the outer edge. Compare each
+adjacent pair in contact300.png (before, after) and inspect final-lip300.png.
+Source and runtime mesh names matched for all 1978 meshes in inspect300.json.
+
+Godot studio_lips.gd now inspects every pause (Speak <= .005) in frames
+1 to 168. Red teeth and green cavity are counted against black skin at
+1080p. Peak fully saturated pixels before and after, same mask and poses:
+Longshot 9 to 0 (105), Oracle 55 to 4 (102), Null 76 to 0 (108), Rook 111
+to 1 (92). Partial edge coverage is excluded. Four open vowel controls
+show both surfaces. This measures camera visibility, not watertightness.
+
+Godot on PATH, CYBERCITY_TEST_STUDIO_GPU=1. Pytest on tests/test_longshot_studio.py,
+tests/test_studio_cast.py and tests/test_studio_native_cast.py -k
+'test_dialogue_motion or test_speech_moves or reviewed_studio_closeup or
+test_longshot_speech or test_wraith_mask_articulation or studio_lips_close or
+centre_lips_touch or studio_clothing_covers or test_longshot_studio or
+hairline_gradient or test_oracle_waxed' passed 32 (352 deselected).
+With CYBERCITY_STUDIO_REEL_DIR pointing to the preview directory and
+CYBERCITY_STUDIO_PROOF_DIR to proof300, tests/test_studio_dialogue_edit.py
+passed 9, then the added -k mouth_corner passed separately. No failures
+or skips. Controller calibration and grouped capture shutdown warnings persist.
+
+All four human takes and clay versions are now suffix 300, 168 frames
+each at 1080p24. Wraith284 retained. Reviewed group300.png and cuts300.png.
+840/840 frames matched cast-dialogue300.mp4. The 24 s cut is silent.
+Five editable models and five animated studies with clay and portrait
+references. 2/5 looks approved, 0/9 tasks complete. Earlier 122/122
+headless map loads predate current poses, 0/122 intros approved. No
+packaged build, full campaign or map rerun. Next review eye direction
+at cuts and mechanical reactions under the new dialogue timing.

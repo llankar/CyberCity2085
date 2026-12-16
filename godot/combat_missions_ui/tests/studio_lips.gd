@@ -15,13 +15,10 @@ func review() -> void:
 	var teeth := marker(Color.RED)
 	var mouth := marker(Color.GREEN)
 	var skin := marker(Color.BLACK)
-	# Each shot has a different camera distance. Compare the paused
-	# silhouette to an open vowel in the same take, at 24 fps.
-	var samples := {
-		"longshot": [90,45,125], "oracle": [100,75,130],
-		"null": [52,79,129], "rook": [101,85,120,126],
-	}
-	for actor in samples:
+	# Check the open vowel as a positive control before testing every
+	# resting pose, including the /b/ of Rook's final word.
+	var vowels := {"longshot":90, "oracle":100, "null":52, "rook":101}
+	for actor in vowels:
 		var shot = load("res://scenes/"+actor+"_studio.tscn").instantiate()
 		root.add_child(shot)
 		shot.set_process(false)
@@ -33,11 +30,27 @@ func review() -> void:
 				part.material_override = mouth
 			else:
 				part.material_override = skin
-		var open_area := 0
-		for frame in samples[actor]:
+		var speak: int = shot.face.find_blend_shape_by_name("Speak")
+		var pauses := 0
+		var peak := 0
+		for frame in range(1,169):
 			shot.pose(frame/24.)
+			if frame != vowels[actor] and shot.face.get_blend_shape_value(speak) > .005:
+				continue
 			await RenderingServer.frame_post_draw
 			var image := root.get_texture().get_image().get_region(Rect2i(640,420,660,360))
+			if frame != vowels[actor]:
+				# Only the two oral materials have a saturated channel.
+				# Removing alpha excludes the opaque background.
+				image.convert(Image.FORMAT_RGB8)
+				var visible := image.get_data().count(255)
+				pauses += 1
+				peak = maxi(peak,visible)
+				if visible > 6:
+					push_error("Exposed mouth on %s at frame %d: %d pixels" % [actor,frame,visible])
+					quit(1)
+					return
+				continue
 			var enamel := 0
 			var inside := 0
 			for i in image.get_width():
@@ -48,16 +61,11 @@ func review() -> void:
 					if c.g > .8:
 						inside += 1
 			print("LIPS ",actor," ",frame," ",enamel," ",inside)
-			if frame == samples[actor][0]:
-				open_area = enamel + inside
-				if enamel < 200 or inside < 350:
-					push_error("Missing open vowel on "+actor)
-					quit(1)
-					return
-			elif (enamel+inside)*10 > open_area:
-				push_error("Exposed mouth on %s at frame %d" % [actor,frame])
+			if enamel < 200 or inside < 350:
+				push_error("Missing open vowel on "+actor)
 				quit(1)
 				return
+		print("PAUSES ",actor," ",pauses," max=",peak)
 		shot.queue_free()
 		await process_frame
 	print("LIP_PAUSES_OK")

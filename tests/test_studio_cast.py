@@ -808,7 +808,9 @@ def studio_mask_log(view):
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_studio_lips_close_during_dialogue_pauses():
     log = studio_mask_log("lips")
-    assert "LIP_PAUSES_OK" in log and log.count("LIPS ") == 13, log
+    assert "LIP_PAUSES_OK" in log and log.count("LIPS ") == 4, log
+    for actor, count in {"longshot": 105, "oracle": 102, "null": 108, "rook": 92}.items():
+        assert f"PAUSES {actor} {count} max=" in log, log
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")

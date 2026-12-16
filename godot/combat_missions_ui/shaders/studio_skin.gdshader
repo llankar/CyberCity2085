@@ -14,6 +14,7 @@ uniform float lid_closure;
 uniform float socket_shade = 0.;
 uniform float opening = 0.0;
 uniform vec2 lip_center = vec2(.5,.706);
+uniform vec2 lip_shadow_span = vec2(.096,.006);
 uniform float portrait_width = .295;
 uniform vec2 jaw_strip;
 float grain(vec2 p) {
@@ -194,8 +195,8 @@ void fragment(){
 	float recess = 1.0-smoothstep(.25,.68,dot(NORMAL,VIEW));
 	// Occlude the edge light under the upper lip, including the corners
 	// where a closed mouth still exposes a sliver of inner skin.
-	float seam = (1.0-smoothstep(.006,.019,abs(UV.y-lip_center.y)))
-			*(1.0-smoothstep(.096,.126,abs(UV.x-lip_center.x)))*UV2.x;
+	vec2 seam_edge = smoothstep(lip_shadow_span,lip_shadow_span+vec2(.030,.013),abs(UV-lip_center));
+	float seam = (1.-seam_edge.x)*(1.-seam_edge.y)*UV2.x;
 	float sheltered = seam*(1.-smoothstep(.26,.86,dot(NORMAL,VIEW)));
 	skin *= 1.0 - mix(.12,.91,smoothstep(.04,.44,opening))*mouth*recess*UV2.x;
 	ALBEDO = skin * 0.72;
