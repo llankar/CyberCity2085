@@ -1966,7 +1966,8 @@
         "v237. 21 passed, Blender 4.5.9 packed face verified. See cinematic_cast.md.",
         "v238. 27 passed, Blender 4.5.9 packed face verified. See cinematic_cast.md.",
         "v240. 4 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md.",
-        "v244. 5 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md."
+        "v244. 5 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md.",
+        "v245. 12 passed after tactical seam adjustment, 353 deselected. See cinematic_cast.md."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-studio.mp4",
@@ -2052,7 +2053,12 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast244.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-dialogue244.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/dialogue244-frames.csv",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/radio244.csv"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/radio244.csv",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot245.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot245clay.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arcade245.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/review245.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/tactical245b.png"
       ],
       "remaining": [
         "Break up regular crown locks, vary gaze and develop distinct vowel poses. Recheck against the Arcade reference before artistic acceptance.",
@@ -2095,7 +2101,8 @@
         "v237. Compare beard and jawline with Arcade. Review remaining cylindrical highlights.",
         "v238. Review jaw and neck on profile shots, then the transition to Wraith-7 and mechanical reply.",
         "v240. Review Null hair and collar, Oracle garment folds and robot reactor. Preserve Rook likeness.",
-        "v244. Preserve Null and Rook. Check Longshot sleeve and collar relief, Oracle hair and Wraith forearm."
+        "v244. Preserve Null and Rook. Check Longshot sleeve and collar relief, Oracle hair and Wraith forearm.",
+        "v245. Review close tactical framing and include latest Longshot in next reel."
       ]
     },
     {

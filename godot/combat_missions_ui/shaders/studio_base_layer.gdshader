@@ -57,11 +57,50 @@ void fragment() {
 	base *= (1.+.58*(grain-.5)+2.5*(yarn.a-.05))*(1.-.33*rib-.22*tape-.48*line-.24*gusset);
 	base = mix(base,trim.rgb,.38*max(piping,border));
 	base = mix(base,vec3(.41,.34,.39)*(.67+.7*yarn.r),.64*badge);
+	float relief = grain+.65*piping+.6*border-2.8*line+1.6*badge;
+	if (long_sleeves) {
+		// Shape the cap seam over the crown, returning under the strap.
+		// Work in the same bind frame as the printed insignia.
+		float cap = arm*smoothstep(-.062,-.026,along)*(1.-smoothstep(.102,.143,along));
+		float cut = across-.051+.52*along-.017*sin(28.*along+.25);
+		// Keep the printed sleeve in one piece across the crest.
+		float seam = UV.x > 0. ? cap : 0.;
+		float gap = abs(cut);
+		float width = max(.0001,fwidth(cut));
+#ifdef TACTICAL
+		// Subpixel thread and groove merge under the map sun. Keep
+		// the broad panel visible without a sparkling broken outline.
+		seam *= .26+.32*(1.-smoothstep(.00045,.0011,width));
+#endif
+		float channel = 1.-smoothstep(.0008,.0023+width,gap);
+		float facing = smoothstep(-.002,.003,cut);
+		float foot = 1.-smoothstep(.00032,.00089+width,abs(gap-.0038));
+		float step_along = along+.14*depth;
+		float thread = foot*smoothstep(-.65,.04,cos(step_along*1590.))
+				*(1.-smoothstep(.001,.002,fwidth(step_along)));
+		// Fan shallow folds out from the compressed fabric under the arm.
+		float stretch = cap*(1.-smoothstep(.001,.053,across));
+		float bias = .003*sin(91.*across+sign(UV.x));
+		vec3 d = vec3(along-.043+.51*across-bias,along-.064+.19*across+bias,
+				along-.089-.36*across-bias)/vec3(.006,.0048,.007);
+		vec3 lip = d-1.42;
+		float trough = dot(exp(-d*d),vec3(.83,.74,.58))*stretch;
+		float ridge = dot(exp(-lip*lip),vec3(.66,.65,.52))*stretch;
+		base *= 1.+seam*(.19*facing-.53*channel)-.35*trough+.22*ridge;
+		base = mix(base,trim.rgb,.17*seam*thread);
+		relief += seam*(1.5*thread-5.3*channel+2.7*facing)+6.1*ridge-8.6*trough;
+		// A doubled binding and fine ribs across the crew neck.
+		float course = UV.x-.49*sign(UV.x)*(depth-.09);
+		float ribs = cos(2190.*course)*(1.-smoothstep(.0006,.0014,fwidth(course)));
+		float hem = 1.-smoothstep(.00036,.00088+aa,abs(drop-.008));
+		base *= 1.+rib*(.09*ribs-.35*hem);
+		relief += rib*(.36*ribs-1.7*hem);
+	}
 	ALBEDO = base*COLOR.r;
 	AO = COLOR.r;
 	ROUGHNESS = clamp(.72+.24*(yarn.g-.65)-.13*tape,.48,.93);
 	SPECULAR = .17;
 	RIM = .12;
 	RIM_TINT = .65;
-	NORMAL = studio_bump(VERTEX,NORMAL,grain+.65*piping+.6*border-2.8*line+1.6*badge,.0002);
+	NORMAL = studio_bump(VERTEX,NORMAL,relief,.0002);
 }

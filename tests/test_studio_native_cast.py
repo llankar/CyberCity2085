@@ -882,6 +882,15 @@ def test_longshot_portrait_light(tmp_path):
         # Ribbed crew neck below the exposed neck.
         assert 36 < ImageStat.Stat(chest).mean[0] < 77
         assert ImageStat.Stat(chest.crop((0, 80, 65, 118))).mean[2] > 28
+        # Follow the curved seam on the opposite sleeve. At each
+        # height the recessed channel lies between two brighter edges.
+        shoulder = image.convert("L")
+        for x, y in [(1555, 865), (1554, 894), (1549, 928), (1540, 960), (1522, 999)]:
+            left, groove, right = [
+                ImageStat.Stat(shoulder.crop((u-2, y-3, u+2, y+3))).mean[0]
+                for u in (x-10, x, x+12)
+            ]
+            assert min(left, right) > groove+6, (x, y, left, groove, right)
         # Scan the right deltoid. The fine pinions should stay separate
         # through mip filtering instead of merging into a solid patch.
         arm = image.getchannel("R")

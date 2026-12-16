@@ -1807,3 +1807,23 @@ or skipped. No full suite, packaged campaign or fresh native matrix.
 Prior map loads 122/122. Approved looks 2/5, approved intros 0/122,
 full tasks 0/9. Full animation coverage unknown. Next review Longshot's
 sleeve cap and collar against Arcade while preserving torso coverage.
+
+### Longshot crew neck and sleeve v245
+
+New bind-space normal and dye detail on the existing fitted layer.
+Keep the printed sleeve uninterrupted. Only the plain side gets a curved
+double seam. Checked long245work/vs.png, review245.png, arcade245.png and
+tactical245b.png under E:/CyberCity2085-3d-runtime/previews/longshot-closeup.
+The three 1080p24 clips longshot245, longshot245clay and arcade245 each
+decoded to 168 frames. Removed 163440229 bytes of duplicate JPEGs.
+The previous five-agent montage still uses longshot238b.
+
+With CYBERCITY_TEST_STUDIO_GPU=1 run python -m pytest -q
+tests/test_studio_native_cast.py tests/test_studio_cast.py -k
+"longshot_portrait_light or longshot_lobby_arm or longshot_bridge_arm or studio_clothing_covers or fitted_layer_keeps or longshot_collar or reviewed_studio_closeup or oracle_waxed".
+First 11 passed, 1 failed. Lowered tactical seam contrast by footprint,
+lobby detail 5.45 to 3.92. Rerun 12 passed, 0 failed or skipped,
+353 deselected. Coverage checked 168 poses per human. SDL controller
+error. Full suite and packaged campaign not run. Prior loads 122/122,
+fresh run pending. Approved looks 2/5, full tasks 0/9, approved intros
+0/122. Complete animation coverage unknown. Next review tactical close-ups.
