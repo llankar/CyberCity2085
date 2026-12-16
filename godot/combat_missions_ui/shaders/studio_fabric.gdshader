@@ -187,7 +187,7 @@ void fragment() {
 				// Turned leather seam across the biceps. Work in metres on
 				// the unrolled sleeve so the thread follows both reach poses.
 				float along = 1.-UV.y;
-				float line = along-.103-.009*sin(35.68*UV.x+.22);
+				float line = along-.139-.009*sin(35.68*UV.x+.22);
 				float aa = max(fwidth(line),.0001);
 				float channel = 1.-smoothstep(.0008,.0023+aa,abs(line));
 				float rim_width = abs(abs(line)-.0048);

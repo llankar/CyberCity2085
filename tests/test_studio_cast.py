@@ -780,6 +780,28 @@ def test_rook_shoulder_folds_stay_inside_the_front_panels():
     assert sides == {"L", "R"}
 
 
+def test_rook_sleeve_crowns_stay_under_the_padded_shoulders():
+    meshes, vectors = facial_meshes("rook")
+
+    def points(name):
+        surface, = meshes[name]["primitives"]
+        return list(vectors(surface["attributes"]["POSITION"], 3))
+
+    # Compare the outer envelopes across the armhole in the bind pose.
+    # The old sleeve protruded up to 26 mm through the green leather.
+    for suffix in ("", ".001"):
+        sleeve = points("Jacket" + suffix)
+        saddle = points("Jacket saddle" + suffix)
+        for height in (1.315, 1.325, 1.335, 1.345):
+            for depth in (-.012, .017, .046):
+                def extent(vertices):
+                    return max(abs(x) for x, y, z in vertices
+                               if abs(y-height) < .004 and abs(z-depth) < .01)
+
+                gap = extent(saddle) - extent(sleeve)
+                assert .012 < gap < .05, (suffix, height, depth, gap)
+
+
 def test_rook_wraps_have_two_dimensional_uv_and_skinned_trim():
     raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics/rook_studio.glb").read_bytes()
     length = struct.unpack_from("<I", raw, 12)[0]

@@ -101,10 +101,10 @@ def sleeve(side, fabric, lapel, ink, *, cut="leather"):
             elif cut == "leather":
                 # Tuck the crown inside the yoke and roll the exposed
                 # hide back over the armhole instead of a hard crossing.
-                line = t-.345-.049*math.sin(2*a+.36*side)
-                fold += max(0,-math.cos(a))**2 * (
-                    .055*math.exp(-(line/.072)**2)
-                    -.072*math.exp(-((line+.122)/.102)**2)
+                line = t-.49-.026*math.sin(2*a+.36*side)
+                fold += max(0,-math.cos(a))**1.5 * (
+                    .028*math.exp(-(line/.062)**2)
+                    -.215*smooth(.01,.14,t)*smooth(.49,.32,t)
                     -.033*math.exp(-((line-.085)/.052)**2))
             if cut != "leather":
                 fold *= smooth(1.81,1.63,t)
@@ -284,6 +284,11 @@ def jacket(side, green, lapel, ink, amber):
         y -= .115*(1-f)**3+.19*smooth(.69,1,t)*math.sin(math.pi*f)
         z = .17+(1.36-.61*roll**2-.21*f**12+r)*math.sin(a)
         z -= .19*(1-f)**2*smooth(.64,1,t)
+        # Carry the outer welt past the sleeve crown. Ease the extra
+        # leather out before the tab and the front and back armholes.
+        brim = smooth(.78,.97,f)*smooth(.06,.68,math.cos(a))
+        x += .218*brim
+        y += .055*brim
         return side*x,y,z
     # Gather the front leather diagonally as the elbow comes forward.
     # Pin the perimeter, the leather tab and all three taped seams.
@@ -311,7 +316,8 @@ def jacket(side, green, lapel, ink, amber):
     fabric_uv(obj,cap)
     apply(obj,"SOLIDIFY",thickness=.009,offset=0)
     reach_shape(obj,side,folds)
-    for f, r, mat in [(.72,.035,ink),(.68,.009,thread),(.76,.009,thread),(.99,.035,lapel)]:
+    # Bind the outer piping to the broad face, clear of the return.
+    for f, r, mat in [(.72,.035,ink),(.68,.009,thread),(.76,.009,thread),(.951,.031,lapel),(.926,.008,thread)]:
         tube("Yoke piping",[saddle(f,t,.052) for t in np.linspace(.02,.995,64)],r,mat,shoulder)
     tube("Shoulder seam",[saddle(f,1,.053) for f in np.linspace(0,1,48)],.033,ink,shoulder)
     tube("Shoulder stitch",[saddle(f,.984,.058) for f in np.linspace(0,1,48)],.011,thread,shoulder)

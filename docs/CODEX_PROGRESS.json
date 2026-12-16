@@ -122,7 +122,8 @@
         "v116: 43 cast tests, 3 native checks passed, 169 deselected. Rebuilt Null.blend, GLB and 168 frame 1080p colour and clay clips, 840 frame cast reel.",
         "v118: 50 studio and 4 native tests passed on rerun. 163 deselected. Null.blend, GLB and 168 frame 1080p colour and clay clips, 840 frame cast reel.",
         "Blender 4.5.9 export. 153 passed incl GPU, test_studio_cast.py and test_native_studio_cast. Both dialogue and tactical probes require synchronized panels.",
-        "42 focused tests passed, 108 deselected, GPU enabled. Reviewed two 168-frame 1080p Rook clips, clinic entry and 840-frame edit."
+        "42 focused tests passed, 108 deselected, GPU enabled. Reviewed two 168-frame 1080p Rook clips, clinic entry and 840-frame edit.",
+        "154 passed incl GPU, test_studio_cast.py and test_native_studio_cast. Blender rebuild, 24 bind pose samples and 4 angles of Walk and CoverStudy."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -182,7 +183,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-dialogue-v52.mp4, null-detail52.png, profiles116/paired.png, cast-five-v116.mp4 and arcade-five-v116.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null-dialogue-v54.mp4, null-hair54.png, set-118-8-edge.png, cast-five-v118.mp4 and arcade-five-v118.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sleeve123.png, clinic123.mp4, rook-dialogue-v53.mp4 and rook-dialogue-v53-clay.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sleeve124.png, clinic124.mp4, rook-dialogue-v54.mp4 and clay, cast-five-v124.mp4, arcade-five-v124.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sleeve124.png, clinic124.mp4, rook-dialogue-v54.mp4 and clay, cast-five-v124.mp4, arcade-five-v124.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sleeve125.png, sleeve-dialogue55.png, welt-walk125.png, welt-cover125.png, clinic125.mp4 and rook-dialogue-v55 with clay."
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -236,7 +238,8 @@
         "Soften the silver fringe, check shoulders and garments in motion. Retest mission coverage before approval.",
         "Check glove and coat overlap when walking. Revisit individual stiff tips. Full review remains open.",
         "Inspect upper sleeve grain and finish at the deep crease. No full post-change campaign review.",
-        "Dark fold beneath shoulder remains prominent. Check shoulder overlap and fit on other agents. Full campaign and packaging NOT VERIFIED."
+        "Dark fold beneath shoulder remains prominent. Check shoulder overlap and fit on other agents. Full campaign and packaging NOT VERIFIED.",
+        "Inspect fine stitching silhouette at glancing angles and the rear yoke. Review Wraith enamel vs robot_66 next."
       ]
     },
     {
@@ -696,7 +699,8 @@
         "v99: 148 passed, none failed or skipped on final GPU run of test_studio_cast and test_longshot_studio after correcting 4 failures due to shader uniform. Includes 33 walk poses for each human. 840 frames verified at 1080p.",
         "v105 GPU test_studio_cast -k 'rook or tactical_studio_rigs or sleeve_roots' 31 passed 111 deselected",
         "Blender 4.5.9 export. 153 passed incl GPU, test_studio_cast.py and test_native_studio_cast. Both dialogue and tactical probes require synchronized panels.",
-        "42 focused tests passed, 108 deselected, GPU enabled. Reviewed two 168-frame 1080p Rook clips, clinic entry and 840-frame edit."
+        "42 focused tests passed, 108 deselected, GPU enabled. Reviewed two 168-frame 1080p Rook clips, clinic entry and 840-frame edit.",
+        "154 passed incl GPU, test_studio_cast.py and test_native_studio_cast. Blender rebuild, 24 bind pose samples and 4 angles of Walk and CoverStudy."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend",
@@ -719,7 +723,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{rook-hair51.png,oracle-hair42.png,rook-dialogue-v51.mp4,oracle-dialogue-v42.mp4,cast-five-v99.mp4,arcade-five-v99.png,cuts99.png}",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/leather-comparison105.png, rook105-CoverStudy.png, rook-dialogue-v52.mp4, rook-dialogue-v52-clay.mp4, arcade-five-v105.png and cast-five-v105.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sleeve123.png, clinic123.mp4, rook-dialogue-v53.mp4 and rook-dialogue-v53-clay.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sleeve124.png, clinic124.mp4, rook-dialogue-v54.mp4 and clay, cast-five-v124.mp4, arcade-five-v124.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sleeve124.png, clinic124.mp4, rook-dialogue-v54.mp4 and clay, cast-five-v124.mp4, arcade-five-v124.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sleeve125.png, sleeve-dialogue55.png, welt-walk125.png, welt-cover125.png, clinic125.mp4 and rook-dialogue-v55 with clay."
       ],
       "remaining": [
         "Review jacket seam and hair silhouette during the turn. Artistic acceptance open.",
@@ -738,7 +743,8 @@
         "Front hair bundles and colour on Oracle still need refinement. Revisit fabric wear on Null and Wraith surfaces. Current models need renewed mission and package checks.",
         "Inspect Oracle pockets and shoulder proportions, Rook collar silhouette, broad mask and new map matrix. No artistic sign-off.",
         "Inspect upper sleeve grain and finish at the deep crease. No full post-change campaign review.",
-        "Dark fold beneath shoulder remains prominent. Check shoulder overlap and fit on other agents. Full campaign and packaging NOT VERIFIED."
+        "Dark fold beneath shoulder remains prominent. Check shoulder overlap and fit on other agents. Full campaign and packaging NOT VERIFIED.",
+        "Inspect fine stitching silhouette at glancing angles and the rear yoke. Review Wraith enamel vs robot_66 next."
       ]
     },
     {
