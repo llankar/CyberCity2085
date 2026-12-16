@@ -2,7 +2,7 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
-**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Soixante groupes publies et verifies jusqu'a c0c8d43fa. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Soixante et un groupes publies et verifies jusqu'a 8d9bcb0ce. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
 - CINE-NULL-STUDIO IN_PROGRESS. v240. Montage des cinq agents en 24 secondes, verification des 576 images. Voir cinematic_cast.md. Revoir la coiffure et le col de Null.
 
