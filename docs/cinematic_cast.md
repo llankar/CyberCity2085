@@ -1887,3 +1887,24 @@ The timing and runtime materials are in Godot. This does not establish
 artistic approval. Looks 2/5, full tasks 0/9, intros 0/122. Prior native
 loads 122/122. Full animation coverage unknown. Full suite and packaged
 campaign not run. Next verify the fresh native matrix.
+
+### Native mission returns v248
+
+Ran python -m tools.verify_studio_arrivals E:/CyberCity2085-3d-runtime/previews/arrival-matrix-25 --workers 3.
+All 122 native loads, arrivals and returns passed, including 404 floor
+probes per map. Rook led 31, Oracle 28, Null 23, Longshot 21 and Wraith-7
+19. Reconciled results.csv with the current catalogue and individual logs.
+610 selections, 3660 route stops and 1220 impact responses. These are
+headless checks. Every art field remains NOT VERIFIED.
+Set CYBERCITY_STUDIO_MATRIX_DIR to the run directory and use python -m
+pytest -q tests/test_studio_native_cast.py -k "complete_arrival_matrix or post_arrival_evidence".
+42 passed, 0 failed or skipped, 116 deselected.
+
+The independent python -m tools.check_combat_visual_acceptance report
+remains incomplete. Its projection and zoom gate requires matching
+catalogue evidence for the current renderer and credits 0/122. Keep that
+separate from the 122/122 headless loads. Registry 110/126 DONE, cinema
+0/9, looks 2/5, approved intros 0/122, artistically verified maps 0/122.
+The global animation inventory counts 233/233. Complete cinematic motion
+and art resource expectations remain unknown. Full suite and packaged
+campaign not run. Next inspect the opening of Collapsed Overpass 03.

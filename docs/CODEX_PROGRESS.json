@@ -600,7 +600,8 @@
         "v223. GPU walking_armour_exposure or sleeve_covers_deltoid 5 passed 196 deselected.",
         "v224. GPU native cast, walking armour, rear yoke, jersey, armhole, portrait, lobby and bridge 12 passed 336 deselected.",
         "v225-226. Initial suite 287 passed, 62 skipped. GPU selection 21 passed. Geometry selection 5 passed. No failures. Separate runs overlap.",
-        "v246. Tactical zoom, 2 passed, 155 deselected. Ten PNGs verified in ZIP. See cinematic_cast.md."
+        "v246. Tactical zoom, 2 passed, 155 deselected. Ten PNGs verified in ZIP. See cinematic_cast.md.",
+        "v248. 122/122 fresh native returns. 42 passed, 116 deselected. Separate projection check NOT VERIFIED."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -694,7 +695,9 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/humans226.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-dialogue226.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/tactical-zoom/comparaison.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/tactical-zoom/CyberCity-zoom-tactique.zip"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/tactical-zoom/CyberCity-zoom-tactique.zip",
+        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-25/results.csv",
+        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-25/run.log"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -781,7 +784,8 @@
         "v223. Review Longshot lower back sheen and Rook sleeve stiffness in actual map lighting.",
         "v224. Check bright spine edge and arm shadows. Rook sleeve compression on backswing next.",
         "v226. Maintain covered arms and torsos. Review cuffs, folds and collar in the remaining map arrivals with current models.",
-        "v246. Inspect arrival-matrix-25 results when complete. Review props occluding subjects at low camera angles."
+        "v246. Inspect arrival-matrix-25 results when complete. Review props occluding subjects at low camera angles.",
+        "v248. Recheck collapsed overpass opening and refresh projection evidence independently."
       ]
     },
     {
@@ -950,7 +954,8 @@
         "v232. 6 passed, 0 failed or skipped, 144 deselected. Longshot full figure frames 9-18, 404 floor rays, board reveal.",
         "v233. 6 passed, 0 failed or skipped, 146 deselected. Rook and Oracle full figure frames 9-18, 404 floor rays, board reveal.",
         "v234. 14 passed. Rigid arrival prop, skip, bypass, rig and mission return. See cinematic_cast.md.",
-        "v235. 8 passed after one targeted rerun, 0 skipped, 144 deselected. 303 frames, 1212 floor rays. See cinematic_cast.md."
+        "v235. 8 passed after one targeted rerun, 0 skipped, 144 deselected. 303 frames, 1212 floor rays. See cinematic_cast.md.",
+        "v248. 122/122 fresh native returns. 42 passed, 116 deselected. Separate projection check NOT VERIFIED."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -1056,7 +1061,9 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null234.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/portraits235.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/robot235final.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/robot235final.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/robot235final.png",
+        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-25/results.csv",
+        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-25/run.log"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -1137,7 +1144,8 @@
         "v232. Inspect paving and Rook in Flooded Civic Square 09.",
         "v233. Inspect Rook at Scavenger Plaza 10 and collar highlights.",
         "v234. Review tight end frames and Scavenger Plaza 10 stalls.",
-        "v235. Review Longshot vowel transitions and Scavenger Plaza 10 stalls."
+        "v235. Review Longshot vowel transitions and Scavenger Plaza 10 stalls.",
+        "v248. Recheck collapsed overpass opening and refresh projection evidence independently."
       ]
     },
     {

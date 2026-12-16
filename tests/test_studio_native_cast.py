@@ -1,5 +1,6 @@
 """Run a real mission handoff without opening a campaign save."""
 from pathlib import Path
+import csv
 import json
 import os
 import subprocess
@@ -177,6 +178,27 @@ def test_tactical_zoom(tmp_path, options):
             assert ImageStat.Stat(centre).stddev[0] > 12
             views.add(centre.resize((12, 12)).tobytes())
     assert len(views) == 5
+
+
+@pytest.mark.skipif(not os.getenv("CYBERCITY_STUDIO_MATRIX_DIR"), reason="requires full arrival run")
+def test_complete_arrival_matrix():
+    directory = Path(os.environ["CYBERCITY_STUDIO_MATRIX_DIR"])
+    entries = build_battle_map_catalog()
+    with (directory / "results.csv").open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == len(entries) == len({row["map_key"] for row in rows})
+    by_key = {row["map_key"]: row for row in rows}
+    assert {row["lead"] for row in rows} == {"rook", "longshot", "oracle", "null", "wraith-7"}
+    for entry in entries:
+        row = by_key[entry.key]
+        model = Path(resolve_3d_map(entry.path) or "").name
+        assert model and row["model"] == model
+        assert row["native"] == row["cast_playback_return"] == row["cast_pick_move_return"] == "PASS", row
+        log = (directory / (entry.key + ".log")).read_text(encoding="utf-8")
+        # A recorded pass must also have the per-actor evidence for that map.
+        assert assess(entry.key, model, log, 0) == (
+            entry.key, model, "PASS", "PASS", "NOT VERIFIED", row["lead"], "PASS"
+        ), entry.key
 
 
 def closing_frame(tmp_path, filename, actor, *options):

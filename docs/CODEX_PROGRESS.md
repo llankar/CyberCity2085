@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Soixante et deux groupes publies et verifies jusqu'a 5baa7b8b8. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-TACTICAL IN_PROGRESS. v248. 122/122 arrivees natives avec retour, 610 acteurs. Voir cinematic_cast.md. Revoir le depart sous le viaduc.
+
 - CINE-LONGSHOT-STUDIO IN_PROGRESS. v247. Montage des cinq agents en 24 secondes, verification des 576 images. Voir cinematic_cast.md. Cinq sources Blender relues. Suivre arrival-matrix-25.
 
 - CINE-TACTICAL IN_PROGRESS. v246. Dix captures tactiques, deux angles, deux tests GPU passes. Voir cinematic_cast.md. Suivre arrival-matrix-25.
