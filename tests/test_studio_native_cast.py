@@ -108,6 +108,12 @@ def test_apartment_block_reveals_wraith_chest_inside_map(tmp_path):
     # A wider arc exposed the unrendered exterior at lower right.
     floor = frame.crop((1820, 960, 1900, 1010))
     assert sum(max(pixel) < 15 for pixel in floor.getdata()) < 50
+    # Keep detail in the blue paving behind the shoulder without letting
+    # its baked highlights compete with the emissive core above.
+    paving = frame.crop((1490, 600, 1750, 870))
+    assert sum(max(pixel) > 190 for pixel in paving.getdata()) < 100
+    low, high = paving.convert("L").getextrema()
+    assert high - low > 45
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")

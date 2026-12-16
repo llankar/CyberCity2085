@@ -53,7 +53,9 @@
         "tests/test_studio_native_cast.py",
         "experiments/2d_to_3d/wraith_studio.py",
         "godot/combat_missions_ui/cinematics/wraith_studio.glb",
-        "godot/combat_missions_ui/tests/studio_oracle_lining.gd"
+        "godot/combat_missions_ui/tests/studio_oracle_lining.gd",
+        "godot/combat_missions_ui/scripts/studio_arrival.gd",
+        "godot/combat_missions_ui/shaders/studio_backdrop.gdshader"
       ],
       "tests": [
         "Four 1024 square packed RGBA maps verified. Native Godot shots recorded.",
@@ -86,7 +88,8 @@
         "31 Longshot tests passed, 106 deselected. Measured bilateral location and depth of shoulder shells. Colour and clay 1920x1080 168 frames at 24 fps each.",
         "184 passed across complementary selections (169 + 15), no failures or skips. Staged Police Records passed separately. 168 frames per 1080p Oracle render and comparison, 840 decoded for cast edit.",
         "GPU enabled selection oracle or tactical_studio_rigs or native_studio_cast or wraith_helmet or dialogue_motion or question, 36 passed and 149 deselected. The same back flap marker failed on 128/168 old frames and passed all 168 new frames.",
-        "v86. GPU studio selection 20 passed 165 deselected during iteration. Final shifted ribs test_studio_cast.py -k wraith or robot or fall_contacts 13 passed 117 deselected, 0 failed or skipped. No full map sweep."
+        "v86. GPU studio selection 20 passed 165 deselected during iteration. Final shifted ribs test_studio_cast.py -k wraith or robot or fall_contacts 13 passed 117 deselected, 0 failed or skipped. No full map sweep.",
+        "v88. GPU test_studio_native_cast.py excluding other parametrized returns 29 passed 20 deselected. Staged Godot mission 1 passed 18 deselected. No failures or skips."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -124,7 +127,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-finish-v32.png and longshot-dialogue-v32.mp4 with -clay.mp4. Longshot.blend rebuilt.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ cast-five-v84.mp4, oracle-dialogue-v36.mp4, oracle-dialogue-v36-clay.mp4, wardrobe-v84.mp4, arcade-five-v84.png, arrival84.png, cuts84.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ oracle-collar85.png, back85.png, oracle-dialogue-v37.mp4 and -clay.mp4, cast-five-v85.mp4, cuts85.png, arcade-five-v85.png.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/armour86.png, prop-wraith86-strip.png (Apartment Block native return verified), wraith-dialogue-v19.mp4 and -clay.mp4 168 frames each, arcade-five-v86.png, cuts86.png and cast-five-v86.mp4 840 frames."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/armour86.png, prop-wraith86-strip.png (Apartment Block native return verified), wraith-dialogue-v19.mp4 and -clay.mp4 168 frames each, arcade-five-v86.png, cuts86.png and cast-five-v86.mp4 840 frames.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/backdrop88.png, prop-raw88-strip.png, prop-grade88-strip.png and set-88-*.png"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -156,7 +160,8 @@
         "Check outer hardware in mission lighting. Enamel is brighter than Arcade, clothing approval pending.",
         "Investigate lining edge at Oracle neck, accent intensity, remaining map art and installed campaign. No final approval.",
         "Review Wraith silhouette and remaining skin and fabric detail. New vent not reviewed on every map. No final art sign-off.",
-        "Apartment Block v86 side angle hides chest behind shoulder. Check front three-quarter framing, metal wear, floor glare, cloth, body motion, all maps and packaged campaign outstanding. No final art approvals."
+        "Apartment Block v86 side angle hides chest behind shoulder. Check front three-quarter framing, metal wear, floor glare, cloth, body motion, all maps and packaged campaign outstanding. No final art approvals.",
+        "Review human composition especially Holo Square, then check more formations and maps. No full packaged campaign or global art approval."
       ]
     },
     {
@@ -300,7 +305,8 @@
         "godot/combat_missions_ui/shaders/studio_fabric.gdshader",
         "godot/combat_missions_ui/shaders/studio_skin.gdshader",
         "godot/combat_missions_ui/tests/studio_native_cast.gd",
-        "tests/test_release_packaging.py"
+        "tests/test_release_packaging.py",
+        "godot/combat_missions_ui/shaders/studio_backdrop.gdshader"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -322,7 +328,8 @@
         "python -m pytest -q tests/test_studio_cast.py tests/test_studio_native_cast.py -k 'wraith or Wraith or apartment_block or tactical_studio_rigs' --tb=short (9 passed, 99 deselected). Command Deck playback 101 frames and five cast members. GPU comparisons at 0.54, 2.1, 3.7 on two sets.",
         "GPU Data Vault shadow, Oracle crown and silver hair 3 passed 37 deselected. Native arrival_returns_to_same_mission 19 passed 21 deselected including single actors, bypass and skips.",
         "122/122 map handoffs passed after the v82 exports. Reviewed every log for native model, cast, cover, impact and release. 19 packaging tests passed including standalone staged Police Records with production catalogue. Native suite selected in v82.",
-        "v87. CYBERCITY_TEST_STUDIO_GPU=1 tests/test_studio_native_cast.py -k apartment_block or arrival_evidence 21 passed 28 deselected, 0 failed or skipped on final arc. All 19 default Wraith leads replayed with --check-cast --check-border --verify-tactical, 19 native returns, 95 move returns."
+        "v87. CYBERCITY_TEST_STUDIO_GPU=1 tests/test_studio_native_cast.py -k apartment_block or arrival_evidence 21 passed 28 deselected, 0 failed or skipped on final arc. All 19 default Wraith leads replayed with --check-cast --check-border --verify-tactical, 19 native returns, 95 move returns.",
+        "v88. GPU test_studio_native_cast.py excluding other parametrized returns 29 passed 20 deselected. Staged Godot mission 1 passed 18 deselected. No failures or skips."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -344,7 +351,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/prop-wraith19-strip.png, prop-wraith19front-strip.png, prop-wraith19-2.1-zoom.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-light13.png, prop-light13-tactical.png, rook-weave-hd3.mp4, rook-weave-edges.png",
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-06/results.csv and 122 logs. CSV identical to docs/cinematic_arrival_checks.csv. SHA256 eefd2ae1204f9a044c71a470796626ec21ab913728167e646228f46c83e113e9.",
-        "E:/CyberCity2085-3d-runtime/previews/arrival-wraith-87/*.border.log and previews/longshot-closeup/wraith-reveal87.mp4 (1920x1080 101 frames), angle87.png and wraith-reveal87.png."
+        "E:/CyberCity2085-3d-runtime/previews/arrival-wraith-87/*.border.log and previews/longshot-closeup/wraith-reveal87.mp4 (1920x1080 101 frames), angle87.png and wraith-reveal87.png.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/backdrop88.png, prop-raw88-strip.png, prop-grade88-strip.png and set-88-*.png"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -363,7 +371,8 @@
         "Replace the robot's four straight cylindrical fingers and check palm overlap in motion. Prop is still a shared catalogue accessory.",
         "Check additional environments, match equipment art to actual loadouts and verify campaign and bundled game. Global artistic validation still open.",
         "Art 0/122 verified on this revision. Full installer, real campaign turns and other deployments unverified.",
-        "Check other formations, glare and props near crop. Review remaining maps visually, recheck campaign package."
+        "Check other formations, glare and props near crop. Review remaining maps visually, recheck campaign package.",
+        "Review human composition especially Holo Square, then check more formations and maps. No full packaged campaign or global art approval."
       ]
     },
     {

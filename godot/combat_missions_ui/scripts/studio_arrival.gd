@@ -110,6 +110,18 @@ func begin(scene: Node) -> bool:
 	view.add_child(camera)
 	camera.near = .045
 	camera.make_current()
+	# Keep the backdrop pass local to the travelling camera.
+	var backdrop := MeshInstance3D.new()
+	var screen := QuadMesh.new()
+	screen.size = Vector2(2,2)
+	backdrop.mesh = screen
+	backdrop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	backdrop.extra_cull_margin = 100
+	var grade := ShaderMaterial.new()
+	grade.shader = preload("res://shaders/studio_backdrop.gdshader")
+	grade.render_priority = -100
+	backdrop.material_override = grade
+	camera.add_child(backdrop)
 	var panel := TextureRect.new()
 	panel.texture = view.get_texture()
 	panel.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
