@@ -2432,3 +2432,30 @@ image_gen edit saved to godot/combat_missions_ui/cinematics/male47_face.png.
 Final prompt
 
 Game asset, 1:1 square facial albedo reference for a 3D RPG character. Reconstruct the exact fictional adult man's identity in this uploaded Arcade portrait as a perfectly frontal orthographic neutral expression face, nose dead center, eyes level looking straight at viewer, relaxed closed lips. Preserve his angular narrow cheekbones, strong jaw, warm medium tan complexion, short dark stubble and small pointed dark goatee, dark brown eyes, the thin forked cybernetic seam running down his right cheek (viewer LEFT) just like the reference, shaved temples and very short black swept back hair. Realistic fine skin pores and beard hairs, high fidelity. Flat neutral diffuse studio lighting without shadows or colored lights. Tight crop to the face, tips of both ears almost touching left and right edges, top hair cropped off, pupils at 34% and 66% width and 36% height, lips line at 73% height, bottom of chin near bottom edge. Plain warm gray background. No shoulders, no clothes, no graphic design, no lettering. No other scars.
+
+### v313 - Arcade agent_female_08
+
+Ash (samurai), Lumen (sniper) and generated Psi-30 share one face, while
+their combat equipment and sprite remain role-specific. Lumen has amber
+shoulder tape. The magenta ponytail and veil respond separately to the
+turn. The ponytail uses the curl deformation because the short fringe
+mask left its ends static behind the ear. The new mesh test measures
+tip travel and root pinning on the exported GLB.
+
+Use Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female08_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio (requires base.obj).
+Reopened Female08.blend, packed face, 17 bones and 300/300 meshes.
+Play res://scenes/female08_studio.tscn or use tests/studio_takes.gd
+with an empty output folder and female08, then repeat with --clay.
+Both silent takes verified at 168 frames, 24 fps and 1920x1080.
+Reviewed six frames per take and compared against the Arcade portrait.
+Police Records arrival and tactical return inspected on GPU for Lumen.
+The collar is higher than the illustration, ponytail strands remain
+too regular and the carried prop is angular. No artistic sign-off.
+Godot reported controller warnings. No campaign save used.
+
+Built-in ImageGen prompt with assets/ui/portraits/agent_female_08.png
+as reference for godot/combat_missions_ui/cinematics/female08_face.png
+
+Game asset, 1:1 square facial albedo reference for a 3D RPG character. Reconstruct the exact fictional adult woman's identity in this uploaded Arcade portrait as a perfectly frontal orthographic neutral expression face, nose dead center, eyes level looking straight at viewer, relaxed closed lips. Preserve her narrow tapered chin, high cheekbones, almond-shaped olive green eyes, dark winged eyeliner, arched chestnut eyebrows, warm fair skin, small beauty mark under viewer-right eye, sculpted deep rose lips. Keep all her fuchsia hair pulled tightly back off the face, no fringe over skin, the 3D groom is separate. Realistic fine skin pores. Flat neutral diffuse studio lighting without shadows or colored lights. Tight crop to the face, tips of both ears almost touching left and right edges, top hair cropped off, pupils at 34% and 66% width and 36% height, lips line at 73% height, bottom of chin near bottom edge. Plain warm gray background. No shoulders, no clothes, no graphic design, no lettering. No other scars.

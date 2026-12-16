@@ -16,6 +16,9 @@ from tools.verify_studio_arrivals import assess, prepare, run, studio_deployment
 
 @pytest.mark.parametrize("name,role,sex,profile", [
     ("Agent 4", "samurai", "", "oracle"),
+    ("Ash", "samurai", "female", "female08"),
+    ("Lumen", "sniper", "female", "female08"),
+    ("Psi-30", "psi", "female", "female08"),
     ("Vanta", "sniper", "male", "male47"),
     ("Iris", "sniper", "male", "male47"),
     ("Null", "psi", "male", "male47"),

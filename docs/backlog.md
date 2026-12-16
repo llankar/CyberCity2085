@@ -1603,6 +1603,8 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-ORACLE-STUDIO / CINE-TACTICAL v120. Verifier les poses de couverture et les cartes avec les dernieres corrections de mouvement.
 - [ ] CINE-ORACLE-STUDIO / CINE-MATERIALS Verifier les plis sous un autre eclairage et revoir les cols face aux portraits Arcade. Rapprocher le masque de Wraith-7 du portrait.
 - [ ] CINE-ORACLE-STUDIO / CINE-MATERIALS v102. Revoir la silhouette de Wraith-7 et les transitions tactiques dans le lancement persistant.
+- [ ] CINE-ROSTER v313. Portrait 08 pour Ash, Lumen et Psi-30. 7/175. Prochain groupe Katana et Wisp (agent_male_07).
+
 - [ ] CINE-ROSTER v311. Portrait 47 en studio et en combat pour quatre variantes masculines. 6/175. Prochain groupe Ash et Lumen.
 
 - [ ] CINE-ROSTER v308. Tous les recrutements Arcade. 175 portraits recenses, 5 modeles studio. Prochain groupe agent_male_47 et variantes partagees.

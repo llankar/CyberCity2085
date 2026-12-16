@@ -89,6 +89,9 @@ static func sway(locks: Array[MeshInstance3D], weight: float, veil: float) -> vo
 static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial, lip_center: Vector2, span: float) -> MeshInstance3D:
 	# The raincoat family shares the same cloth layers and seam names.
 	var slate := filename == "male47_studio.glb"
+	var magenta := filename == "female08_studio.glb"
+	if magenta:
+		filename = "null_studio.glb"
 	if slate:
 		filename = "oracle_studio.glb"
 	var portrait_mesh: MeshInstance3D
@@ -118,6 +121,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 				"oracle_studio.glb": Vector3(.5,.362,.157)
 			}
 			skin_material.set_shader_parameter("lid_center",lid_centers.get(filename,Vector3.ZERO))
+			if magenta:
+				skin_material.set_shader_parameter("lid_center",Vector3(.5,.383,.169))
 			if slate:
 				skin_material.set_shader_parameter("lid_center",Vector3(.5,.372,.165))
 				skin_material.set_shader_parameter("socket_shade",1.)
@@ -146,7 +151,9 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 			if model.name.begins_with("Globe") or model.name.begins_with("Iris") or model.name.begins_with("Pupil"):
 				var ocular := ShaderMaterial.new()
 				ocular.shader = preload("res://shaders/studio_eye.gdshader")
-				if filename in ["oracle_studio.glb","null_studio.glb"]:
+				if magenta:
+					ocular.set_shader_parameter("pigment",Vector3(.24,.23,.073))
+				elif filename in ["oracle_studio.glb","null_studio.glb"]:
 					ocular.set_shader_parameter("pigment",Vector3(.21,.125,.061))
 				ocular.set_shader_parameter("iris", model.name.begins_with("Iris"))
 				ocular.set_shader_parameter("pupil", model.name.begins_with("Pupil"))
@@ -184,7 +191,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					fabric.set_shader_parameter("auburn",true)
 				if hair and filename == "rook_studio.glb":
 					fabric.set_shader_parameter("copper",true)
-				if hair and filename == "null_studio.glb":
+				if hair and not magenta and filename == "null_studio.glb":
 					fabric.set_shader_parameter("platinum",true)
 				if model.name.begins_with("Undercut fade"):
 					fabric.set_shader_parameter("cropped",true)
@@ -218,9 +225,11 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 							"Rain flap back","Lapel","Collar facing","Sleeve reinforcement"])
 					if filename == "null_studio.glb":
 						fabric.set_shader_parameter("quilt_lining", model.name.begins_with("Raised collar"))
-						fabric.set_shader_parameter("ochre_tape",model.name.begins_with("Safety stripe"))
+						if magenta and model.name.begins_with("Webbing"):
+							fabric.set_shader_parameter("dye",Color("#854c2e"))
+						fabric.set_shader_parameter("ochre_tape",not magenta and model.name.begins_with("Safety stripe"))
 						fabric.set_shader_parameter("webbing",model.name.begins_with("Webbing"))
-						fabric.set_shader_parameter("graphite_hide",kind == "hide" and
+						fabric.set_shader_parameter("graphite_hide",not magenta and kind == "hide" and
 								str(model.name).rstrip("0123456789._") in ["Jacket","Jacket wrap",
 								"Jacket saddle","Collar facing","Collar lip","Collar roll"])
 					if filename == "rook_studio.glb":

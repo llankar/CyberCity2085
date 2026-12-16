@@ -25,7 +25,7 @@ func review() -> void:
 	black.cull_mode = BaseMaterial3D.CULL_DISABLED
 	black.albedo_color = Color.BLACK
 	var failed := false
-	for name in ["longshot","rook","null","oracle","male47"]:
+	for name in ["longshot","rook","null","oracle","male47","female08"]:
 		var shot = load("res://scenes/"+name+"_studio.tscn").instantiate()
 		root.add_child(shot)
 		shot.set_process(false)

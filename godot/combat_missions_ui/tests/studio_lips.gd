@@ -17,7 +17,7 @@ func review() -> void:
 	var skin := marker(Color.BLACK)
 	# Check the open vowel as a positive control before testing every
 	# resting pose, including the /b/ of Rook's final word.
-	var vowels := {"longshot":90, "oracle":100, "null":52, "rook":101, "male47":104}
+	var vowels := {"longshot":90, "oracle":100, "null":52, "rook":101, "male47":104, "female08":104}
 	for actor in vowels:
 		var shot = load("res://scenes/"+actor+"_studio.tscn").instantiate()
 		root.add_child(shot)

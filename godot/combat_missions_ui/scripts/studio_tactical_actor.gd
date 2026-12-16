@@ -8,6 +8,7 @@ const PROFILES := {
 	"rook": ["agent_samurai", Vector2(.512,.758), .355],
 	"oracle": ["agent_psi", Vector2(.5,.727), .367],
 	"male47": ["agent_psi", Vector2(.5,.744), .385],
+	"female08": ["agent_diverse_24_hooded_psion", Vector2(.5,.768), .385],
 	"null": ["agent_diverse_24_hooded_psion", Vector2(.514,.78), .385],
 }
 var player: AnimationPlayer
@@ -31,6 +32,7 @@ const POSTURES := {
 	"rook": Vector4(-.033,-.032,.16,.074),
 	"oracle": Vector4(.019,-.012,.075,-.036),
 	"male47": Vector4(.022,-.016,.098,-.042),
+	"female08": Vector4(-.042,-.021,-.15,.048),
 	"null": Vector4(-.058,-.024,-.19,.058),
 }
 # Lateral and fore-aft offset of the left boot from the support centre.
@@ -40,6 +42,7 @@ const FOOTPRINTS := {
 	"rook": Vector2(.226,-.036),
 	"oracle": Vector2(.157,-.059),
 	"male47": Vector2(.162,-.061),
+	"female08": Vector2(.148,.072),
 	"null": Vector2(.139,.086),
 }
 var footprint: Vector2
@@ -88,7 +91,7 @@ func bind(actor: Node3D, identity: String) -> bool:
 		catalogue_root = actor.find_child("rig",true,false) as Node3D
 		if catalogue_root:
 			root_rest = catalogue_root.position
-	cover_lead = -1. if identity in ["rook","null"] else 1.
+	cover_lead = -1. if identity in ["rook","null","female08"] else 1.
 	var names := ["DEF-spine","DEF-spine.001","DEF-spine.003","DEF-spine.004","DEF-spine.006"] if rigify else ["pelvis","spine_01","spine_03","neck_01","Head"]
 	for side: String in ["L","R"]:
 		for part: String in (["DEF-upper_arm.","DEF-forearm.","DEF-hand.","DEF-thigh.","DEF-shin.","DEF-foot."] if rigify else ["upperarm_","lowerarm_","hand_","thigh_","calf_","foot_"]):
@@ -189,7 +192,7 @@ func swing_arm(side: String, sign_x: float, phase: float) -> void:
 	aim("Arm"+side,Vector3(.123*sign_x,-.176,.003),chest*Vector3(.27*sign_x,-1,-.38*swing-.16),chest)
 	# Clear the coat hem on the backswing. Ease the hand back towards
 	# the chest as it comes forward, without changing arm length.
-	var quilted := face.name == "NullBody"
+	var quilted := face.name in ["NullBody","Female08Body"]
 	var lateral := lerpf(.23 if quilted else .18,0. if quilted else -.045,smoothstep(.16,1.,-swing))
 	lateral = lerpf(lateral,.115,smoothstep(.55,1.,swing))
 	aim("Forearm"+side,Vector3(.118*sign_x,-.104,.163),chest*Vector3(lateral*sign_x,-.82,.4-.48*swing),chest)

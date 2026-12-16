@@ -84,6 +84,8 @@ static func install(actor: Node3D, unit: Dictionary, layer: int, priority: int) 
 		bounds = bounds.merge(box) if bounds.has_volume() else box
 		var material := mesh.get_active_material(0)
 		if material is ShaderMaterial:
+			if identity == "female08" and callsign == "lumen" and mesh.name.begins_with("Safety stripe"):
+				material.set_shader_parameter("dye",Color("#f2ba58"))
 			if identity == "male47" and accents.has(callsign) and mesh.name.begins_with("Patch"):
 				material.set_shader_parameter("dye",accents[callsign])
 			# Several plates can share one finish. Never wrap a variant twice.
