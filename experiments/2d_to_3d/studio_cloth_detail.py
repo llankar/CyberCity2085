@@ -203,7 +203,7 @@ def reinforce(obj, grid, tube, apply, material, position, actor, facing, trim):
 
 def cover_fold(scene):
     """Gather the coat above the raised thighs without lifting the back."""
-    pieces = {"Jacket", "Jacket wrap", "Hem", "Lapel", "Welt", "Zip tooth",
+    pieces = {"Jacket", "Jacket wrap", "Hem", "Lapel", "Welt", "Zip tooth", "Storm zip tape",
               "Jacket quilting", "Wind flap", "Ribbing hem", "Pocket welt",
               "Pocket edge", "Side seam", "Yoke", "Armhole binding", "Harness band"}
     for obj in scene.objects:

@@ -165,9 +165,6 @@ def jacket(side, green, lapel, ink, amber):
     tube("Hem",[cut(.073,u,.081) for u in np.linspace(.076,.99,76)],.018,lapel,torso)
     tube("Shoulder seam", [cut(.838,u,.092) for u in np.linspace(.067,.45,45)],.023,ink,torso)
     tube("Shoulder stitch",[cut(.852,u,.096) for u in np.linspace(.07,.45,45)],.009,thread,torso)
-    for i in range(48):
-        t = .042+i*.016
-        tube("Zip tooth",[cut(t,u,.105) for u in [.002,.016]],.016,zipper,torso)
     for t in (.15,.38,.61,.83):
         sphere("Stud",cut(t,.042,.116),(.043,.043,.038),steel,torso)
     for t in (.22,.24):

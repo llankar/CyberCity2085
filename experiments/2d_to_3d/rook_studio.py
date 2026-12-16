@@ -14,7 +14,7 @@ from studio_human import (apply, body, cloth, export_actor, grid, material, posi
 
 from studio_necklace import necklace
 from studio_groom import shade_locks, undercut
-from studio_tailoring import fabric_uv, jacket, torso
+from studio_tailoring import fabric_uv, jacket, torso, zipper
 
 green = material("Bottle green", (.009,.078,.042))
 lapel = material("Dark nylon", (.012,.048,.045))
@@ -80,6 +80,24 @@ for side in [-1,1]:
     collar = grid("Storm collar",rows,lapel,torso)
     fabric_uv(collar,rows)
     apply(collar,"SOLIDIFY",thickness=.008,offset=0)
+    # Turn the lining inwards under the rolled top. Compress each pad
+    # along the diagonal stitch channels and taper it at both ends.
+    def lining_pad(u, v):
+        t = .19+.81*u
+        h = .46+.506*v
+        channel = math.sin(math.pi*(9*u-.81*v))**2
+        loft = .082*channel**.48*math.sin(math.pi*v)**.55
+        inset = .052+loft*smooth(0,.1,u)
+        return folded(t,h,-inset)
+    padded = [[lining_pad(u,v) for u in np.linspace(0,1,109)]
+              for v in np.linspace(0,1,26)]
+    if side > 0:
+        padded.reverse()
+    insert = grid("Storm padding",padded,ink,"Chest")
+    fabric_uv(insert,padded)
+    apply(insert,"SOLIDIFY",thickness=.003,offset=-1)
+    tube("Inner braid",[folded(t,.956,-.074) for t in np.linspace(.19,1,72)],
+         .018,lapel,"Chest")
     # A bias panel joins the shoulder seam to the stand, including the
     # hollow that opens over the clavicle when the arm swings back.
     bridge = []
@@ -114,6 +132,16 @@ for side in [-1,1]:
     apply(trim,"SOLIDIFY",thickness=.006,offset=0)
     tube("Piping",[folded(t,1,.034) for t in span],.061,ink)
     tube("Facing",[folded(0,h,.02) for h in np.linspace(0,1,36)],.064,green,torso)
+    # Space the teeth by distance along the turned facing, not row index.
+    # One uninterrupted track from the hem through the lapel. A separate
+    # lower row would poke through the facing where the patterns overlap.
+    rail = np.array([jacket_cut(t,.006,.117) for t in np.linspace(.04,.628,116)[:-1]]
+                    +[folded(0,h,.02) for h in np.linspace(0,.956,96)])
+    length = np.r_[0,np.cumsum(np.linalg.norm(np.diff(rail,axis=0),axis=1))]
+    tube("Storm zip tape",rail+(-side*.028,0,.051),.03,ink,torso)
+    for d in np.arange(.024,length[-1],.062):
+        p = np.array([np.interp(d,length,axis) for axis in rail.T])
+        tube("Zip tooth",[p+(side*x,0,.074) for x in (-.068,-.014)],.016,zipper,torso)
     sphere("Facing cap",folded(0,1,.028),(.065,.065,.065),ink,"Chest")
     # Turn the leather over the zipper side and finish its cut end.
     for h in np.linspace(.80,.98,3):

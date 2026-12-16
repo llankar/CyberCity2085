@@ -2,7 +2,9 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
-**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Vingt-quatre groupes publies et verifies jusqu'a 5e0a1df27. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Vingt-cinq groupes publies et verifies jusqu'a 5914d3c3e. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+
+- CINE-MATERIALS / CINE-ROOK-STUDIO IN_PROGRESS. Rook v46. Doublure matelassee, fermeture continue avec ruban articule. 39 tests passes. Vue accroupie et Service Tunnel revus, montage v90.
 
 - CINE-INTRO / CINE-MATERIALS IN_PROGRESS. Intros v89. Portrait plus serre a la fin des entrees humaines de face. 4 comparaisons, video Oracle 1080p, 9 tests passes et controle epaulette rejoue.
 

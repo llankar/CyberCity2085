@@ -648,12 +648,23 @@ def test_rook_wraps_have_two_dimensional_uv_and_skinned_trim():
         assert .018 < tab - peak("Jacket sleeve cap" + suffix) < .035
         assert abs(peak("Shoulder stitch") - tab) < .002
     for trim, count in (("Storm collar binding", 2), ("Collar seam", 2),
+                        ("Storm padding", 2), ("Inner braid", 2),
+                        ("Storm zip tape", 2), ("Zip tooth", 1),
                         ("Boot guard", 2), ("Boot binding", 4), ("Spat braid", 4),
                         ("Stud", 1), ("Collar stitch", 1), ("Lapel stitch", 6),
                         ("Storm gusset", 2), ("Storm back", 2), ("Facing cap", 2)):
         pieces = [node for name, node in nodes.items() if name.startswith(trim)]
         assert len(pieces) == count, trim
         assert all(node["skin"] == nodes["RookBody"]["skin"] for node in pieces)
+    # The combined teeth must reach the top of the taller facing.
+    assert abs(peak("Zip tooth") - max(peak("Storm zip tape"+s) for s in ("", ".001"))) < .004
+    # A second row from the old body panel used to project past the lapels.
+    surface, = doc["meshes"][nodes["Zip tooth"]["mesh"]]["primitives"]
+    teeth = doc["accessors"][surface["attributes"]["POSITION"]]
+    assert -.1 < teeth["min"][0] < -.085 and .085 < teeth["max"][0] < .1
+    assert teeth["min"][1] < .84
+    for suffix in ("", ".001"):
+        assert abs(peak("Storm padding"+suffix) - peak("Inner braid"+suffix)) < .003
     assert not {"BuckleR", "BuckleL"} & nodes.keys()
     sides = set()
     for guard in (n for name, n in nodes.items() if name.startswith("Boot guard")):
@@ -679,7 +690,7 @@ def test_rook_wraps_have_two_dimensional_uv_and_skinned_trim():
             assert box["max"][0] < -.085 or box["min"][0] > .085
     for label in ("Jacket", "Jacket cuff", "Jacket saddle", "Jacket epaulette",
                   "Jacket lining", "Storm collar", "Storm collar binding", "Storm gusset",
-                  "Chain link", "Undercut fade"):
+                  "Storm padding", "Storm padding.001", "Chain link", "Undercut fade"):
         node = nodes[label]
         assert node["skin"] == nodes["RookBody"]["skin"]
         attrs = doc["meshes"][node["mesh"]]["primitives"][0]["attributes"]
@@ -795,6 +806,8 @@ def test_cover_fold_moves_coat_and_trim_without_dragging_sleeves(agent):
     assert folded.count(shell) == folded.count(edge) == 2
     if agent != "longshot":
         assert "Zip tooth" in folded
+    if agent == "rook":
+        assert folded.count("Storm zip tape") == 2
     if agent == "null":
         assert "Jacket quilting" in folded
 
