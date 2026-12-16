@@ -127,36 +127,86 @@ def trace(points, lift):
     return path
 
 
-# A continuous neckline bridges the coarse boundaries of the underlying shell.
-rows = []
-for t in np.linspace(0,1,18):
+# Carry the knit down to the belt without a cut across the pectorals.
+# Bias folds fan out from the side seam and compress above the waist.
+def knit_row(drop):
     row = []
-    for x in np.linspace(-1.16,1.16,65):
-        y = 4.41+.51*x*x-t*.73
+    for x in np.linspace(-1.16,1.16,97):
+        neckline = 4.41+.51*x*x
+        y = neckline-drop
         hit = tree.ray_cast(position(x,y,3),Vector((0,1,0)))[0]
-        row.append((x,y,-hit.y*10+.08))
-    rows.append(row)
+        if hit is None:
+            raise ValueError(("Missing shirt support",x,y))
+        ease = smooth(.11,.46,drop)*smooth(.0,.48,y)
+        fold = .0
+        for anchor, slope, width, height in [(3.94,.37,.09,.036),
+                (3.77,.27,.12,.028),(2.83,-.25,.12,.049),(1.72,.35,.15,.062),
+                (1.38,.22,.11,.056),(.91,-.26,.14,.075),(.56,-.11,.1,.049)]:
+            q = (y-anchor-slope*x-.09*math.cos(3*x+anchor*4))/width
+            fold += height*(math.exp(-q*q)-.46*math.exp(-((q+1.4)**2)))
+        offset = .078 + ease*(.032+fold+.012*math.sin(11*x+2*y))
+        row.append((x,y,-hit.y*10+offset))
+    return row
+
+
+rows = [knit_row(d) for d in np.linspace(0,4.7,112)]
 shirt = grid("Crew neck",rows,cloth)
-apply(shirt,"SOLIDIFY",thickness=.004)
-tube("Ribbing",rows[0],.024,cloth,None)
-chain = trace([(x,4.88+.78*abs(x)**1.4) for x in np.linspace(-.75,.75,25)],.026)
-# Continue behind the collar, keeping the visible ends under tension.
-for side in [-1,1]:
-    a = Vector(chain[0 if side < 0 else -1])
-    b = Vector((side*.83,5.55,.54))
-    c = Vector((side*.65,5.68,-.08))
-    back = [tuple(a*(1-t)**2+b*(2*t*(1-t))+c*t*t) for t in np.linspace(.01,1,80)]
-    chain = back[::-1]+chain if side < 0 else chain+back
-chain += [(x,5.68,-.08) for x in np.linspace(.65,-.65,120)]
-tube("Chain",chain,.009,steel,None)
-# Alternating links follow the hollow above the sternum.
-for i in range(3,len(chain)-4,4):
+shirt.data.flip_normals()
+apply(shirt,"SOLIDIFY",thickness=.004,offset=-1)
+# The folded binding sits outside the panel and turns with the neckline.
+band = []
+for t in np.linspace(0,1,12):
+    roll = .025+.023*math.sin(math.pi*t)
+    band.append([(x,y,z+roll) for x,y,z in knit_row(.155*t)])
+binding = grid("Ribbing binding",band,cloth)
+binding.data.flip_normals()
+apply(binding,"SOLIDIFY",thickness=.003,offset=-1)
+tube("Ribbing",band[0],.024,cloth,None)
+tube("Ribbing cord",band[-1],.012,ink,None)
+for i in range(0,96,2):
+    tube("Ribbing stitch",[(x,y,z+.009) for x,y,z in band[8][i:i+2]],
+         .006,lapel,None)
+# Project a closed loop onto the clavicles from above and in front
+# instead of sinking a straight return through the trapezius.
+def chain_contact(angle):
+    sn, cs = math.sin(angle), math.cos(angle)
+    x = .91*sn
+    rise = smooth(.0,.86,abs(sn))
+    y = 4.88+.43*abs(sn)**1.4+.19*(1-cs)
+    direction = Vector((.16*sn,-cs,.64*rise)).normalized()
+    start = position(x,y,.23)+direction*.26
+    hit,normal,_,_ = tree.ray_cast(start,-direction)
+    if hit is None:
+        raise ValueError(("Missing clavicle contact",angle))
+    p = (hit+.0033*normal)*10
+    return (p.x,p.z-8.1676,-p.y)
+
+
+# Relax a coarse chain under tension. Keep the pendant at the sternum
+# and project each displaced contact back outside the skin.
+loop = np.array([chain_contact(t) for t in np.arange(128)*math.tau/128])
+for _ in range(105):
+    relaxed = (np.roll(loop,1,axis=0)+2*loop+np.roll(loop,-1,axis=0))*.25
+    for i in range(1,len(loop)):
+        p = position(*relaxed[i])
+        hit,normal,_,_ = tree.find_nearest(p)
+        gap = (p-hit).dot(normal)
+        if gap < .0032:
+            p += normal*(.0032-gap)
+        loop[i] = p.x*10,p.z*10-8.1676,-p.y*10
+loop = np.vstack([loop,loop[0]])
+arc = np.r_[0,np.cumsum(np.linalg.norm(np.diff(loop,axis=0),axis=1))]
+count = 2*round(arc[-1]/.071)
+samples = np.linspace(0,arc[-1],count*4+1)
+chain = np.column_stack([np.interp(samples,arc,axis) for axis in loop.T])
+tube("Chain",chain,.0065,steel,None)
+for i in range(0,len(chain)-1,4):
     p = Vector(chain[i])
-    along = (Vector(chain[i+2])-Vector(chain[i-2])).normalized()
+    along = (Vector(chain[i+2])-Vector(chain[(i-2)%(len(chain)-1)])).normalized()
     across = along.cross(Vector((0,0,1))).normalized()
-    if i%8 == 3:
-        across = (across*.42+Vector((0,0,.91))).normalized()
-    link = [tuple(p+.024*math.cos(a)*along+.013*math.sin(a)*across)
+    if i%8 == 0:
+        across = across*.32+along.cross(across)*.947
+    link = [tuple(p+.025*math.cos(a)*along+.014*math.sin(a)*across)
             for a in np.linspace(0,math.tau,13)]
     tube("Chain link",link,.0055,steel,None)
 tube("Tag",trace([(-.093,4.90),(-.042,4.75),(.073,4.78),(.026,4.93),(-.093,4.90)],.034),.027,steel,None)

@@ -478,3 +478,7 @@ The helmet carries the orbital rims and the lower cheek tiles follow the jaw. Ad
 ### Wraith-7 v8
 
 The new shells taper to the original pivots. Four overlapping wraps support the split abdominal plates. Compare wraith-arms-before-after.png at the same Walk pose with --tailoring=wraith-7 --clip=Walk --sample=0.05 --quarter in studio_tactical_review.tscn. Omit --quarter for the front. The full motion cycle review camera still requires a human rig. Reviewed the front, side, six Command Deck frames and three shaded and clay close-up pairs. Command Deck returned after 101 frames with five actors present. Shoulder and pelvis silhouettes remain angular and the purple finish looks mottled. Cast v39 runs 840 frames at 24 fps. No artistic sign-off.
+
+### Rook v38
+
+The knit now extends to the waist with side tension folds, a turned binding and batched stitching. The chain rests on the sculpt with even link spacing. Compare frames 7 and 19 in rook-knit-v38.png, previous version on the left. The curved cut across the chest is gone. Reviewed 32 Walk samples and three dialogue pairs in colour and clay. Both videos contain 168 frames at 1080p. The shoulders remain high and the collar stiff in profile compared with agent_male_14. The necklace still bends tightly over the clavicle. Cast v40 contains 840 frames. No final art approval.

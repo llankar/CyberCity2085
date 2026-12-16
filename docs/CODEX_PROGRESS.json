@@ -307,7 +307,8 @@
         "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py tests/test_studio_captures.py 112 passed and 13 subtests passed. Two 168 frame 1920x1080 videos and four Walk poses.",
         "python -m pytest -q tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"test_studio_cast or test_native_studio_cast or police_records\" 48 passed, 20 deselected. Four focused tests passed after review camera integration. SHA256 identical for in-repo and lab sleeve views. ffprobe 2 x 168 frames at 1920x1080.",
         "python -m pytest -q tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"test_studio_cast or test_native_studio_cast or police_records\" 50 passed, 20 deselected. Checked Blender export and both 168-frame 1080p streams.",
-        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py tests/test_studio_captures.py --tb=short (132 passed, 13 subtests during revisions). Standalone rook_wraps failed on mixed studs at v36, corrected and rerun successfully. Final python -m pytest -q tests/test_longshot_studio.py tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"rook or null or tactical_studio_rigs or native_studio_cast\" --tb=short (34 passed, 60 deselected)"
+        "python -m pytest -q tests/test_studio_native_cast.py tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py tests/test_godot_combat_bridge.py tests/test_studio_captures.py --tb=short (132 passed, 13 subtests during revisions). Standalone rook_wraps failed on mixed studs at v36, corrected and rerun successfully. Final python -m pytest -q tests/test_longshot_studio.py tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"rook or null or tactical_studio_rigs or native_studio_cast\" --tb=short (34 passed, 60 deselected)",
+        "python -m pytest -q tests/test_longshot_studio.py tests/test_studio_cast.py tests/test_studio_native_cast.py -k \"rook or tactical_studio_rigs or native_studio_cast\" --tb=short (20 passed, 77 deselected). Verified identical 128 angles after removing redundant samples and repeated rook_knit (1 passed)."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend",
@@ -320,7 +321,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-v7-arcade.png, rook-v7-walk.png, rook-dialogue-v7.mp4, rook-dialogue-v7-clay.mp4, assess7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-v8-arcade.png, rook-v8-walk.png, rook-dialogue-v8.mp4, rook-dialogue-v8-clay.mp4, rook-sleeves-comparison.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-v9-arcade.png, rook-dialogue-v9.mp4, rook-dialogue-v9-clay.mp4 and rook-dialogue-v9-review.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-coat-v37.png, rook-back-v37.png, rook37Walk.png, rook-dialogue-v37-review.png, rook-v37-arcade.png, cast-five-v37.mp4"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-coat-v37.png, rook-back-v37.png, rook37Walk.png, rook-dialogue-v37-review.png, rook-v37-arcade.png, cast-five-v37.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-knit-v38.png, rook38Walk.png, rook-v38-arcade.png, rook-dialogue-v38-review.png, cast-five-v40.mp4"
       ],
       "remaining": [
         "Review jacket seam and hair silhouette during the turn. Artistic acceptance open.",
@@ -329,7 +331,8 @@
         "Address elbow pinching, regular creases and inner collar edge. Full campaign review still open.",
         "Inspect the torso hem, hands and collar during the full arrival. Improve the hair silhouette and contrast against Arcade. Final art approval pending.",
         "The hair still reads as individual stiff strands at the temple. Check moving face, eyelids and jaw in the final lighting.",
-        "Refine chain contact and shoulder tension. Review Wraith face and chest layering next."
+        "Refine chain contact and shoulder tension. Review Wraith face and chest layering next.",
+        "Inspect rigid collar and raised shoulders against Arcade. Check Null necklace contact next."
       ]
     },
     {

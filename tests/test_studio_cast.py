@@ -309,6 +309,28 @@ def test_blink_preserves_brow_and_iris_coordinates(agent):
                 assert max(axis) == pytest.approx(.5 + radius, abs=.002)
 
 
+def test_rook_knit_reaches_waist_and_necklace_extends_behind_neck():
+    raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics/rook_studio.glb").read_bytes()
+    length = struct.unpack_from("<I", raw, 12)[0]
+    doc = json.loads(raw[20:20 + length])
+    nodes = {node["name"]: node for node in doc["nodes"] if "mesh" in node}
+
+    def bounds(name):
+        node = nodes[name]
+        assert node["skin"] == nodes["RookBody"]["skin"]
+        surface, = doc["meshes"][node["mesh"]]["primitives"]
+        return doc["accessors"][surface["attributes"]["POSITION"]]
+
+    shirt = bounds("Crew neck")
+    assert shirt["min"][1] < .82 and shirt["max"][1] > 1.31
+    for trim in ("Ribbing binding", "Ribbing cord", "Ribbing stitch"):
+        assert bounds(trim)["min"][1] > 1.23
+    assert sum(n.startswith("Ribbing stitch") for n in nodes) == 1
+    for name in ("Chain", "Chain link"):
+        chain = bounds(name)
+        assert chain["min"][2] < -.04 and chain["max"][2] > .1
+
+
 def test_rook_wraps_have_two_dimensional_uv_and_skinned_trim():
     raw = (GODOT_COMBAT_PROJECT_DIR / "cinematics/rook_studio.glb").read_bytes()
     length = struct.unpack_from("<I", raw, 12)[0]
