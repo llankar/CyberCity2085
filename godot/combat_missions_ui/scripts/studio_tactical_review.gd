@@ -37,6 +37,10 @@ func review() -> void:
 		if arg.begins_with("--clip="):
 			clip = arg.trim_prefix("--clip=")
 	var cycle := "--cycle" in OS.get_cmdline_user_args()
+	if "--release" in OS.get_cmdline_user_args() and (not cycle or tailor == "wraith-7" or clip != "CoverStudy"):
+		push_error("Coat release requires a human CoverStudy cycle")
+		get_tree().quit(1)
+		return
 	var reel := "--impact-reel" in OS.get_cmdline_user_args()
 	var floor_check := "--floor-review" in OS.get_cmdline_user_args()
 	if floor_check and (shot.is_empty() or cycle or reel or not tailor.is_empty()):
@@ -422,6 +426,13 @@ func check_robot_hands(driver: Robot) -> bool:
 			return false
 	return true
 
+func prepare_release(player: AnimationPlayer, driver: Node) -> void:
+	for clip in ["CoverStudy", "Hit", "Idle"]:
+		player.play(clip)
+		player.pause()
+		player.seek(0. if clip == "Idle" else player.current_animation_length,true)
+		driver.sync_pose()
+
 func capture_cycle(stage: SubViewport, camera: Camera3D, actor: Node3D,
 		driver: Node, player: AnimationPlayer, shot: String) -> int:
 	# Match phases across angles so that sleeve intersections on either
@@ -429,11 +440,18 @@ func capture_cycle(stage: SubViewport, camera: Camera3D, actor: Node3D,
 	stage.size = Vector2i(640,640)
 	camera.fov = 14
 	var sheet := Image.create_empty(8*480,4*480,false,Image.FORMAT_RGB8)
+	var release := "--release" in OS.get_cmdline_user_args()
+	if release:
+		# Offscreen samples advance on the review clock only. The driver
+		# is discarded with the stage immediately after the final frame.
+		driver.set_process(false)
 	for row in 4:
 		actor.rotation.y = [0.0,.93,-.93,PI][row]
+		if release:
+			prepare_release(player,driver)
 		for i in 8:
-			player.seek(player.current_animation_length*i/8.0,true)
-			driver.sync_pose()
+			player.seek(.3*i/7. if release else player.current_animation_length*i/8.0,true)
+			driver.sync_pose(.3/7. if release and i > 0 else 0.)
 			if driver is Robot:
 				var arm: Node3D = driver.parts.ForearmL if row == 2 else driver.parts.ForearmR
 				var palm := arm.to_global(Vector3(0,-.415,0))
@@ -481,6 +499,16 @@ func check_idle(player: AnimationPlayer, driver: Node, identity: String) -> bool
 	player.seek(0.,true)
 	driver.sync_pose()
 	var jump := previous.distance_to(rig.get_bone_global_pose(hips).origin)
+	prepare_release(player,driver)
+	for step in 13:
+		player.seek(.025*step,true)
+		driver.sync_pose(.025 if step else 0.)
+		var expected := 1.-smoothstep(0.,1.,step/12.)
+		for piece: MeshInstance3D in driver.coat_folds:
+			if absf(piece.get_blend_shape_value(driver.coat_folds[piece])-expected) > .0001:
+				push_error("Coat release failed on "+piece.name)
+				return false
+	print("COAT_RELEASE ",identity," 13")
 	print("IDLE_CHECK ",identity," ",first," ",travel," ",peak," ",jump)
 	return travel > .002 and travel < .009 and peak < .002 and jump < .0001
 

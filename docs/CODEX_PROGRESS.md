@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Vingt-deux groupes publies et verifies jusqu'a 535b8b28c. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-MATERIALS / CINE-TACTICAL IN_PROGRESS. Retour debout apres impact a couvert. 13 mesures par humain, 4 angles en rendu. 131 tests puis 10 controles cibles passes.
+
 - CINE-MATERIALS / CINE-TACTICAL IN_PROGRESS. Pli des vestes v77. Ourlets, fermetures et coutures accompagnent la flexion des quatre humains. 131 tests passes.
 
 - CINE-MATERIALS / CINE-TACTICAL IN_PROGRESS. Coupe des pantalons v75. Quatre humains, poches en biais et pinces adaptees a chaque empiecement. 127 tests passes. En couverture la cuisse masque le bas de veste. Reprendre le pli de hanche.

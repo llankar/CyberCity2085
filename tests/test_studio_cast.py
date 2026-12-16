@@ -91,6 +91,7 @@ def test_tactical_studio_rigs():
         assert f"IDLE_CHECK {agent} " in log, log
         assert f"LOWER_GARMENTS {agent} 20" in log, log
         assert f"COVER_CHECKED {agent} 33" in log, log
+        assert f"COAT_RELEASE {agent} 13" in log, log
     assert "COVER_CHECKED robot 33" in log, log
     assert log.count("STANCE_CHECKED 33") == 4 and "ARRIVAL_RESTORED" in log, log
     assert log.count("FRINGE_CHECKED 33") == 1, log
@@ -104,6 +105,8 @@ def test_tactical_studio_rigs():
 
 @pytest.mark.parametrize("arguments,reason", [
     (["--tailoring=unknown"], "Unknown tailoring subject unknown"),
+    (["--release", "--cycle", "--tailoring=rook"], "Coat release requires"),
+    (["--release", "--cycle", "--tailoring=wraith-7", "--clip=CoverStudy"], "Coat release requires"),
     (["--cycle", "--tailoring=wraith-7"], "A cycle requires --tailoring and --capture"),
     (["--cycle", "--tailoring=oracle"], "A cycle requires"),
     (["--cycle", "--capture=unused.png"], "A cycle requires"),
