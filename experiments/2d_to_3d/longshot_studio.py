@@ -226,12 +226,22 @@ for side in [-1,1]:
         # Turn the edge under the binding and bunch it above the hip.
         r += (.045*math.exp(-((t-.038)/.024)**2)-.041*smooth(.031,0,t))
         r += hip*.037*math.sin(48*t+5*a)*smooth(.23,.05,t)
+        # Tension runs obliquely from the harness towards the side seam.
+        # Keep the straps smooth and let the leather gather between them.
+        side_panel = smooth(.07,.24,u)*smooth(.69,.44,u)
+        for start, slope in ((.346,.21),(.607,-.16),(.853,.19)):
+            crease = t-start-slope*(u-.34)-.012*side
+            r += side_panel*(.038*math.exp(-((crease+.030)/.030)**2)
+                             -.031*math.exp(-(crease/.019)**2))
         x = (width+r)*s**.80
         z = (front_z+back_z)*.5+((front_z-back_z)*.5+r)*math.copysign(abs(c)**.72,c)
         return side*x,y,z
 
-    body_rows = [[wrap(u,t) for u in np.linspace(0,1,68)] for t in np.linspace(0,1,54)]
+    body_rows = [[wrap(u,t) for u in np.linspace(0,1,68)] for t in np.linspace(0,1,103)]
     panel("Jacket",body_rows,leather,.007)
+    for offset in (-.009,.009):
+        tube("Dart stitch",[wrap(.394+offset+.033*math.sin(3*t),t,.022)
+                            for t in np.linspace(.035,.977,108)],.008,edge,torso)
     for h in (0,1):
         tube("Armhole binding",[wrap(u,h,.032) for u in np.linspace(0,1,86)],.039,web,torso)
     tube("Armhole stitch",[wrap(u,.978,.044) for u in np.linspace(0,1,86)],.009,edge,torso)

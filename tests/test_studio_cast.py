@@ -1,6 +1,7 @@
 """Check the cinematic cast against the same selection logic used by Arcade."""
 from pathlib import Path
 import json
+import math
 import os
 import struct
 import subprocess
@@ -581,6 +582,26 @@ def test_longshot_collar_returns_under_harness_and_closes_at_nape():
     def nape(panel):
         return {(round(y, 4), round(z, 4)) for x, y, z in panel if abs(x) < .001}
     assert len(nape(left) & nape(right)) >= 24
+
+
+def test_longshot_side_stitches_follow_both_vest_panels():
+    meshes, vectors = facial_meshes("longshot")
+
+    def surface(name):
+        attrs = meshes[name]["primitives"][0]["attributes"]
+        assert {"WEIGHTS_0", "JOINTS_0", "TEXCOORD_0", "COLOR_0"} <= attrs.keys()
+        return list(vectors(attrs["POSITION"], 3))
+
+    panels = [surface(name) for name in meshes if name.split(".")[0] == "Jacket"]
+    threads = [surface(name) for name in meshes if name.startswith("Dart stitch")]
+    assert len(panels) == 2 and len(threads) == 4
+    for panel in panels:
+        side = [line for line in threads if line[0][0]*sum(p[0] for p in panel) > 0]
+        assert len(side) == 2
+        for line in side:
+            assert max(p[1] for p in line) - min(p[1] for p in line) > .29
+            for point in line[::64]:
+                assert min(math.dist(point, p) for p in panel) < .007
 
 
 def test_longshot_elbow_weights_follow_the_bend():

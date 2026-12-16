@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Quarante-six groupes publies et verifies jusqu'a b0813c954. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-MATERIALS / CINE-TACTICAL IN_PROGRESS. v180. Longshot, plis sous les sangles et patine du cuir. 188 tests passes.
+
 - CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v179. Abri abandonne, huit coussins arrondis dont six illustres. 5 tests passes.
 
 - CINE-MATERIALS / CINE-TACTICAL IN_PROGRESS. v178. Longshot, grain volumetrique et teinte du bras en tactique. 3 tests passes.

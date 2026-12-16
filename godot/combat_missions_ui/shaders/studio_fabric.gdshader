@@ -269,8 +269,11 @@ void fragment() {
 			vec2 pores_uv = mat2(vec2(.8,.6),vec2(-.6,.8))*UV*10.4;
 			vec4 pores = texture(surface_data,pores_uv);
 			float crease = smoothstep(.10,.36,.53-detail.b);
-			grain *= 1.06+.82*(pores.r-.5)-.26*crease;
-			detail.g += .24*crease+.57*(pores.g-.44);
+			// Worn raised grain catches light while dye remains in the grooves.
+			float rub = smoothstep(.46,.79,detail.b+.35*(pores.r-.5))*detail.a;
+			grain *= 1.06+.93*(pores.r-.5)-.32*crease+.34*rub;
+			detail.g += .24*crease+.57*(pores.g-.44)-.16*rub;
+			detail.a += .42*rub;
 			detail.b += .71*(pores.b-.5);
 		}
 		// Keep the coarse leather grain in the reflections and finer pores in the dye.

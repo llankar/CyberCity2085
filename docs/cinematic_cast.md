@@ -1123,3 +1123,7 @@ Rest-space volume noise replaces two oblique body projections. Compensated stret
 ### Abandoned Safehouse v179
 
 Reviewed 20 samples of 111 silent 1080p frames and the enlarged sofa. The threshold covers the west blur. Rounded pads preserve the six illustrated tops but their source remains soft. Table and sofa revert on handoff. Check the lead accessory in framing. SDL gamepad calibration unavailable. No artistic signoff.
+
+### Longshot vest v180
+
+Rebuilt Longshot.blend and the skinned GLB. Three folds per flank, paired seam lines and worn raised grain. Inspected matched frame 40 and six motion crops of the 111 frame silent 1080p shelter intro. The purple undersuit edge is visible below the arm. Check that join next. The stitched panels add 1465616 bytes to the model. GPU cast plus three native cases passed 188, 116 deselected. No campaign, gamepad or full map rerun. No artistic signoff.

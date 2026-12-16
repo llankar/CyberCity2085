@@ -158,7 +158,8 @@
         "v170. 49 passed, 245 deselected. GPU enabled. Two initial failures on sleeve envelope and old zip width resolved.",
         "v171. GPU enabled, 55 passed, 241 deselected. Two-sided clavicle clearance and sternum tests.",
         "v172. 67 passed, 230 deselected with GPU. 4 native arrival returns.",
-        "v178. Final 3 passed, 299 deselected. Initial bridge arm delta 30 failed, corrected dye with unchanged threshold."
+        "v178. Final 3 passed, 299 deselected. Initial bridge arm delta 30 failed, corrected dye with unchanged threshold.",
+        "v180. GPU cast and three native cases 188 passed, 116 deselected after fixing missing math import."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -249,7 +250,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-v170c-hd.mp4 and rook-v170c-hd-clay.mp4, rook170c-arcade.png, rook170walkA/C/D.png. Rook.blend.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-v171-hd.mp4 and rook-v171-hd-clay.mp4, rook171-arcade.png, rook171compare.png. Rook.blend.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-v172b-hd.mp4 and rook-v172b-hd-clay.mp4, rook172b-arcade.png, hair171.png, hair172b.png, beat172b.png, listen172b.png. Rook.blend. previews/arrival-rook-172.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arm178e.mp4, arm178compare.png, arm178motion.png."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arm178e.mp4, arm178compare.png, arm178motion.png.",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vest180.mp4, vest180motion.png, vest180compare.png"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -334,7 +336,8 @@
         "Review exposed upper chest shading and chain. Refresh tactical motion beyond these two phases.",
         "Review hair stiffness, light below the jaw and acting. Refresh map renders after final cast changes.",
         "Review temple curl from side and crease shadows. Lab tank, safehouse furniture and metro platform still need work.",
-        "Review deltoid shadow on other maps, alternate camera and field lighting."
+        "Review deltoid shadow on other maps, alternate camera and field lighting.",
+        "v180. Lower the undersuit at the armhole and inspect the shoulders."
       ]
     },
     {
@@ -407,7 +410,8 @@
         "godot/combat_missions_ui/shaders/studio_substation.gdshader",
         "godot/combat_missions_ui/scripts/studio_table_base.gd",
         "godot/combat_missions_ui/shaders/studio_table_base.gdshader",
-        "godot/combat_missions_ui/shaders/studio_threshold.gdshader"
+        "godot/combat_missions_ui/shaders/studio_threshold.gdshader",
+        "experiments/2d_to_3d/longshot_studio.py"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -471,7 +475,8 @@
         "v176. 5 GPU tests passed, 295 deselected. 122 gallery hashes checked.",
         "v177. Final 5 GPU tests passed, 297 deselected. 122 gallery hashes checked.",
         "v178. Final 3 passed, 299 deselected. Initial bridge arm delta 30 failed, corrected dye with unchanged threshold.",
-        "v179. 5 GPU tests passed, 298 deselected. 122 strip hashes checked."
+        "v179. 5 GPU tests passed, 298 deselected. 122 strip hashes checked.",
+        "v180. GPU cast and three native cases 188 passed, 116 deselected after fixing missing math import."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -535,7 +540,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sub176.mp4, sub176-sheet.png, sub176detail.png and arrival-gpu-29/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cmd177b.mp4, office177.mp4, cmd177bdetail.png, office177detail.png and arrival-gpu-30/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arm178e.mp4, arm178compare.png, arm178motion.png.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/waste179.mp4, waste179-sheet.png, arrival-gpu-31/index.html"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/waste179.mp4, waste179-sheet.png, arrival-gpu-31/index.html",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vest180.mp4, vest180motion.png, vest180compare.png"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -595,7 +601,8 @@
         "Review ground artwork behind Null. 31 rework, 91 motion pending.",
         "Review worktop and Longshot skin grain. 29 rework, 93 motion pending.",
         "Review deltoid shadow on other maps, alternate camera and field lighting.",
-        "v179. Check seat sharpness, prop visibility and carpet. 28 REWORK and 94 MOTION_PENDING."
+        "v179. Check seat sharpness, prop visibility and carpet. 28 REWORK and 94 MOTION_PENDING.",
+        "v180. Lower the undersuit at the armhole and inspect the shoulders."
       ]
     },
     {
