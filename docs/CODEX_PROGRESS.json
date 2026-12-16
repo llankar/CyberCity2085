@@ -10,7 +10,7 @@
     "historical_actions_are_archived": true,
     "next_action": "No remaining work in the active Windows release scope."
   },
-  "cinematic_goal_git": {"status": "IN_PROGRESS", "rule": "After each checkpoint push every complete chronological group of five existing commits to origin/main. Keep partial groups local. Never pad a batch.", "verified_batch_heads": ["75a5fe1a0", "dabc50d72", "f718c2853", "94f6c1ae8", "718afb682", "54446199d", "820a602ef", "3e9082a79", "2cf6c612a", "156f89d48", "b16006c24", "acec31d8a", "58d9ffb9c", "662f13d52", "3bd0e56a8", "869f45629", "50adcff10", "6a5450e21", "ef1499543", "6c9416a9b", "a3fbeca05", "535b8b28c", "4010798bc", "5e0a1df27", "5914d3c3e", "494819a5d", "d22bb1f8b", "96a6ebac0", "0bdc1026b", "d82aeaa6d", "e6774ea24", "ce51e83a4", "f2ceccd0b", "99e8e65b1", "1f748ac8a"]},
+  "cinematic_goal_git": {"status": "IN_PROGRESS", "rule": "After each checkpoint push every complete chronological group of five existing commits to origin/main. Keep partial groups local. Never pad a batch.", "verified_batch_heads": ["75a5fe1a0", "dabc50d72", "f718c2853", "94f6c1ae8", "718afb682", "54446199d", "820a602ef", "3e9082a79", "2cf6c612a", "156f89d48", "b16006c24", "acec31d8a", "58d9ffb9c", "662f13d52", "3bd0e56a8", "869f45629", "50adcff10", "6a5450e21", "ef1499543", "6c9416a9b", "a3fbeca05", "535b8b28c", "4010798bc", "5e0a1df27", "5914d3c3e", "494819a5d", "d22bb1f8b", "96a6ebac0", "0bdc1026b", "d82aeaa6d", "e6774ea24", "ce51e83a4", "f2ceccd0b", "99e8e65b1", "1f748ac8a", "32bbb19ef"]},
   "tasks": [
     {
       "id": "CINE-MATERIALS",
@@ -131,7 +131,8 @@
         "46 selected tests passed with GPU including bridge entry, rig, eye contact and dialogue tests. 209 deselected.",
         "41 selected tests passed with GPU, zero skips or failures, 214 deselected. Inspected Walk and CoverStudy release, four angles each.",
         "v131 GPU Longshot and motion selection 47 passed 209 deselected. 30 rear samples. Godot 168 frames per pass.",
-        "29 Oracle tests passed, 125 deselected in isolated Godot project. 32/32 native checks including all 28 Oracle leads."
+        "29 Oracle tests passed, 125 deselected in isolated Godot project. 32/32 native checks including all 28 Oracle leads.",
+        "39 targeted GPU tests passed 127 deselected. Matrix 19 five Rook leads passed. Earlier combined run 264 passed 1 failed on the uniform floor assumption, fixed and 12 capture tests passed separately."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -199,7 +200,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/jersey129.png, knit129.png, knit-cover129.png, longshot-dialogue-v39.mp4 and clay.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/pocket130.png, null-walk130.png, null-fold130.png, null-dialogue-v55.mp4 and clay.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/harness131.png, back131.png, back-cover131.png, cast-five-v131.mp4 and arcade-five-v131.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cinch133.png, fold-oracle133.png, cast-five-v134.mp4 and arcade-five-v134.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cinch133.png, fold-oracle133.png, cast-five-v134.mp4 and arcade-five-v134.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/darts137.png, cast-turntable137.mp4, cast-five-v137.mp4, arcade-five-v137.png. Batch 36 verified at 32bbb19ef."
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -261,7 +263,8 @@
         "Check the rear harness ends and fine rib spacing. Review Null seams and pocket construction next.",
         "Check side highlights in missions and rear harness of Longshot. No full post-change campaign review.",
         "Full motion, cloth tension, lighting and final likeness still open.",
-        "Refine biceps, oilskin texture and lower body. No final art approval."
+        "Refine biceps, oilskin texture and lower body. No final art approval.",
+        "Refresh Rook map strips, refine individual leg silhouettes and transitions. Remaining 44 background concerns, full campaign and art validation open."
       ]
     },
     {
@@ -756,7 +759,8 @@
         "Blender 4.5.9 export. 153 passed incl GPU, test_studio_cast.py and test_native_studio_cast. Both dialogue and tactical probes require synchronized panels.",
         "42 focused tests passed, 108 deselected, GPU enabled. Reviewed two 168-frame 1080p Rook clips, clinic entry and 840-frame edit.",
         "154 passed incl GPU, test_studio_cast.py and test_native_studio_cast. Blender rebuild, 24 bind pose samples and 4 angles of Walk and CoverStudy.",
-        "156 studio and native tests with GPU plus 12 Longshot tests passed. 5/5 native and 5/5 GPU samples, one per lead."
+        "156 studio and native tests with GPU plus 12 Longshot tests passed. 5/5 native and 5/5 GPU samples, one per lead.",
+        "39 targeted GPU tests passed 127 deselected. Matrix 19 five Rook leads passed. Earlier combined run 264 passed 1 failed on the uniform floor assumption, fixed and 12 capture tests passed separately."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend",
@@ -781,7 +785,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sleeve123.png, clinic123.mp4, rook-dialogue-v53.mp4 and rook-dialogue-v53-clay.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sleeve124.png, clinic124.mp4, rook-dialogue-v54.mp4 and clay, cast-five-v124.mp4, arcade-five-v124.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/sleeve125.png, sleeve-dialogue55.png, welt-walk125.png, welt-cover125.png, clinic125.mp4 and rook-dialogue-v55 with clay.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/stitch128.png, cast-five-v128.mp4, arcade-five-v128.png, arrival-gpu-07/index.html and arrival-matrix-16-cast/results.csv"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/stitch128.png, cast-five-v128.mp4, arcade-five-v128.png, arrival-gpu-07/index.html and arrival-matrix-16-cast/results.csv",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/darts137.png, cast-turntable137.mp4, cast-five-v137.mp4, arcade-five-v137.png. Batch 36 verified at 32bbb19ef."
       ],
       "remaining": [
         "Review jacket seam and hair silhouette during the turn. Artistic acceptance open.",
@@ -802,7 +807,8 @@
         "Inspect upper sleeve grain and finish at the deep crease. No full post-change campaign review.",
         "Dark fold beneath shoulder remains prominent. Check shoulder overlap and fit on other agents. Full campaign and packaging NOT VERIFIED.",
         "Inspect fine stitching silhouette at glancing angles and the rear yoke. Review Wraith enamel vs robot_66 next.",
-        "Recheck Longshot shoulder and tank top vs Arcade. Holo Square planter and scenery still read flat. Full post-change map inventory and campaign NOT VERIFIED."
+        "Recheck Longshot shoulder and tank top vs Arcade. Holo Square planter and scenery still read flat. Full post-change map inventory and campaign NOT VERIFIED.",
+        "Refresh Rook map strips, refine individual leg silhouettes and transitions. Remaining 44 background concerns, full campaign and art validation open."
       ]
     },
     {

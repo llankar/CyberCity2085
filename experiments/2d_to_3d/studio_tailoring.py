@@ -202,6 +202,25 @@ def jacket(side, green, lapel, ink, amber):
         fold = math.sin(10*y+2*math.sin(4*a)+side*.4)
         drape = .036*math.sin(15*a+.65*math.sin(2*y))+.023*math.cos(27*a-2*y)
         drape += .059*fold*math.exp(-((y-1.19)/.96)**2)
+        # Ease the hide into the rear armhole. Keep the centre back on
+        # grain rather than carrying the periodic front ripples around it.
+        rear = smooth(.46,.61,u)
+        drape *= 1.-.86*rear
+        back_tension = 0.
+        for anchor, slope, span, height, centre, spread in (
+                (.67,.48,.034,.084,.701,.137),
+                (.52,.26,.025,.048,.66,.102),
+                (.26,-.32,.052,.098,.78,.207),
+                (.172,-.15,.027,.058,.727,.181)):
+            line = anchor+slope*(.72-u)+.022*math.sin(13*u+side)+side*.012
+            d = (t-line)/span
+            back_tension += height*math.exp(-((u-centre)/spread)**2)*(
+                math.exp(-d*d)-.57*math.exp(-((d-1.29)/.88)**2))
+        # Two long darts shape the waist. End both above the hem band.
+        dart = (u-.726-.043*smooth(.25,.78,t))/.029
+        length = smooth(.077,.16,t)*smooth(.728,.49,t)
+        back_tension += length*(.061*math.exp(-(dart+1.11)**2)-.046*math.exp(-dart*dart))
+        drape += rear*back_tension*smooth(1.,.876,u)*smooth(.074,.131,t)
         # Tension fans out from the pocket ends. Taper each ridge before
         # reaching the storm flap, insignia or side seam.
         for origin, slope, span, strength in ((.196,.87,.023,.088),
@@ -233,6 +252,9 @@ def jacket(side, green, lapel, ink, amber):
         return surface
 
     main = panel("Jacket wrap",0,1,0,1,0,green,.009,92,86)
+    for offset, label, r, dye in [(0., "Back dart", .019, lapel), (.011, "Dart seam", .008, thread)]:
+        path = [cut(t,.726+.043*smooth(.25,.78,t)+offset,.071) for t in np.linspace(.072,.813,89)]
+        tube(label,path,r,dye,torso)
     panel("Wind flap",0,.071,.015,.729,.062,lapel,.006,86)
     panel("Ribbing hem",.072,.995,0,.074,.054,ink,.006,10,76)
     panel("Yoke",.064,.45,.837,.993,.062,green,.007,18,40)

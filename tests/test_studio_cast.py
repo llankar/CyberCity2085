@@ -291,6 +291,8 @@ def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
     if agent == "rook":
         expected += ["Jacket wrap", "Jacket saddle", "Jacket sleeve cap",
                      "Jacket epaulette", "Pocket welt", "Zip tooth"]
+        for label in ("Back dart", "Dart seam"):
+            expected.extend([label, label + ".001"])
     if agent in ("null", "oracle"):
         expected += ["Jacket wrap", "Jacket saddle", "Jacket gusset", "Raised collar", "Collar facing",
                      "Webbing", "Lapel", "Zip tooth"]
@@ -351,6 +353,13 @@ def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
         prim = doc["meshes"][node["mesh"]]["primitives"][0]
         attrs = prim["attributes"]
         assert {"COLOR_0", "TEXCOORD_0", "WEIGHTS_0", "JOINTS_0"} <= attrs.keys()
+        if label.startswith(("Back dart", "Dart seam")):
+            # Follow the full back from the hem to underneath the storm yoke.
+            box = doc["accessors"][attrs["POSITION"]]
+            assert .835 < box["min"][1] < .85
+            assert 1.25 < box["max"][1] < 1.28
+            assert box["max"][2] < -.025
+            assert box["max"][0] < -.11 or box["min"][0] > .11
         if label == "Trousers":
             # Keep both cuffs above the ankle blend and inside the boot shafts.
             positions = doc["accessors"][attrs["POSITION"]]
