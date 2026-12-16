@@ -31,6 +31,15 @@ const POSTURES := {
 	"oracle": Vector4(.019,-.012,.075,-.036),
 	"null": Vector4(-.058,-.024,-.19,.058),
 }
+# Lateral and fore-aft offset of the left boot from the support centre.
+# Mirror on the other side so the centre of support stays on the cell.
+const FOOTPRINTS := {
+	"longshot": Vector2(.198,.074),
+	"rook": Vector2(.226,-.036),
+	"oracle": Vector2(.157,-.059),
+	"null": Vector2(.139,.086),
+}
+var footprint: Vector2
 var posture: Vector4
 var rest_shift := Vector3.ZERO
 var departure_pose := {}
@@ -52,6 +61,7 @@ func bind(actor: Node3D, identity: String) -> bool:
 		return false
 	var profile: Array = PROFILES[identity]
 	posture = POSTURES[identity]
+	footprint = FOOTPRINTS[identity]
 	if actor.get_meta("catalogue_model_key","") != "individual/" + profile[0]:
 		return false
 	var rigs := actor.find_children("*","Skeleton3D",true,false)
@@ -172,6 +182,9 @@ func swing_arm(side: String, sign_x: float, phase: float) -> void:
 	lateral = lerpf(lateral,.115,smoothstep(.55,1.,swing))
 	aim("Forearm"+side,Vector3(.118*sign_x,-.104,.163),chest*Vector3(lateral*sign_x,-.82,.4-.48*swing),chest)
 
+func standing_ankle(s: float) -> Vector3:
+	return Vector3(footprint.x*s,.071,footprint.y*s)
+
 func plant(side: String, sign_x: float, ankle: Vector3) -> void:
 	var hip := target.get_bone_global_pose(target.find_bone("Thigh"+side)).origin
 	var thigh := target.get_bone_global_rest(target.find_bone("Thigh"+side)).origin
@@ -202,7 +215,7 @@ func cover_pose(t: float, impact: float) -> void:
 	rotate_joint("Head",Basis(Vector3.UP,.27*impact*lead)*Basis(Vector3.RIGHT,.08+.08*t-.32*impact))
 	for side: String in ["L","R"]:
 		var s := 1. if side == "L" else -1.
-		plant(side,s,Vector3(.202*s,.071,0))
+		plant(side,s,standing_ankle(s))
 		var elbow := Vector3(.065*s,-.21,.06)
 		var wrist := Vector3(-.14*s,.035,.23)
 		if s == lead:
@@ -335,7 +348,7 @@ func catalogue_pose(impact: float) -> void:
 		if walking:
 			continue
 		if planted:
-			plant(side,sign_x,Vector3(.202*sign_x,.071,0))
+			plant(side,sign_x,standing_ankle(sign_x))
 			continue
 		aim("Thigh"+side,Vector3(.074*sign_x,-.433,.032),point("Shin"+side)-point("Thigh"+side),base)
 		aim("Shin"+side,Vector3(.061*sign_x,-.377,-.032),point("Foot"+side)-point("Shin"+side),base)
@@ -356,7 +369,7 @@ func catalogue_pose(impact: float) -> void:
 			var s := 1. if side == "L" else -1.
 			# Rook's rig is offset from the tile rotation pivot.
 			var pivot: Vector3 = get_parent().to_local(target.global_position)/BODY_SCALE
-			plant(side,s,stance.first_step(phase,s,cycle/BODY_SCALE,.123,.071,.202,pivot))
+			plant(side,s,stance.first_step(phase,s,cycle/BODY_SCALE,.123,.071,footprint.x,pivot,footprint.y))
 
 	if player.assigned_animation == "Death":
 		settle(player.current_animation_position/player.get_animation("Death").length)

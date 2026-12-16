@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Trente-six groupes publies et verifies jusqu'a 32bbb19ef. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-MATERIALS / CINE-TACTICAL IN_PROGRESS. v138 Appuis individualises au repos et a couvert pour les humains. 19 tests passes, 10 cartes rejouees. 0/5 agents et 0/122 cartes approuves artistiquement.
+
 - CINE-ROOK-STUDIO / CINE-MATERIALS IN_PROGRESS. v137 Cuir de Rook. Pinces du dos et plis sous les emmanchures. 39 tests passes et cinq cartes rejouees. 0/5 agents et 0/122 cartes approuves artistiquement.
 
 - CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v136 122/122 planches examinees a trois instants, 44 reserves, 78 en attente de mouvement. 0/122 validations artistiques finales. 12 tests passes.

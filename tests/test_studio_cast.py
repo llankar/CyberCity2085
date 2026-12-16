@@ -132,6 +132,17 @@ def test_tactical_studio_rigs():
         assert f"FRINGE_CHECKED {agent} 33" in log, log
         assert f"WALK_HEM {agent} 33 gap " in log, log
         assert f"IDLE_HEM {agent} 33 gap " in log, log
+    # Compare measured ankle positions, independent of the runtime targets.
+    spans = {}
+    for line in log.splitlines():
+        if line.startswith("BOOT_SPAN "):
+            _, name, width, lead = line.split()
+            spans[name] = (float(width), float(lead))
+    for name, measured in {
+        "longshot": (.396, .148), "rook": (.452, -.072),
+        "oracle": (.314, -.118), "null": (.278, .172),
+    }.items():
+        assert spans[name] == pytest.approx(measured, abs=.002)
     assert "COVER_CHECKED robot 33" in log, log
     assert log.count("STANCE_CHECKED 33") == 4 and "ARRIVAL_RESTORED" in log, log
     assert "ROBOT_CLIPS 8" in log and "RETARGET wraith-7 Idle 13" in log, log

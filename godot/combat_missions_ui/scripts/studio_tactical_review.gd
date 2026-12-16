@@ -496,12 +496,15 @@ func check_idle(player: AnimationPlayer, driver: Node, identity: String, hem: Re
 		for side in ["L","R"]:
 			var joint := rig.find_bone("Foot"+side)
 			var ankle := rig.get_bone_global_pose(joint)
-			var goal := Vector3(.202 if side == "L" else -.202,.071,0)
+			var goal: Vector3 = driver.standing_ankle(1. if side == "L" else -1.)
 			peak = maxf(peak,ankle.origin.distance_to(goal))
 			if not ankle.basis.is_equal_approx(rig.get_bone_global_rest(joint).basis):
 				return false
 		if i == 32 and shift.distance_to(first) > .0001:
 			return false
+	var left := rig.get_bone_global_pose(rig.find_bone("FootL")).origin
+	var right := rig.get_bone_global_pose(rig.find_bone("FootR")).origin
+	print("BOOT_SPAN ",identity," ",left.x-right.x," ",left.z-right.z)
 	print("IDLE_HEM ",identity," 33 gap ",hem.minimum," phase ",hem.worst)
 	if not is_finite(hem.minimum) or hem.minimum < .004:
 		return false
@@ -644,7 +647,7 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 						return false
 				for side in ["L","R"]:
 					var ankle := rig.get_bone_global_pose(rig.find_bone("Foot"+side))
-					var goal := Vector3(.202 if side == "L" else -.202,.071,0)
+					var goal: Vector3 = driver.standing_ankle(1. if side == "L" else -1.)
 					if ankle.origin.distance_to(goal) > .002 or not ankle.basis.is_equal_approx(rig.get_bone_global_rest(rig.find_bone("Foot"+side)).basis):
 						push_error("Cover ankle drift "+str(ankle.origin))
 						return false

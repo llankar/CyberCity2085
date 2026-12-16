@@ -20,7 +20,7 @@ func walk_weight() -> float:
 # Enter the distance-driven cycle at mid-stance. The left foot stays
 # planted until the right lands. Only change track width in the air.
 func first_step(phase: float, sign_x: float, distance: float, width: float,
-		height: float, standing_width: float, pivot := Vector3.ZERO) -> Vector3:
+		height: float, standing_width: float, pivot := Vector3.ZERO, stagger := 0.) -> Vector3:
 	var foot := ankle_at(phase,sign_x,distance,width,height)
 	if sign_x > 0. and departure < .75:
 		foot.x = lerpf(standing_width,width,smoothstep(.25,.75,departure))
@@ -39,6 +39,13 @@ func first_step(phase: float, sign_x: float, distance: float, width: float,
 		foot.x = -lerpf(standing_width,width,smoothstep(0.,1.,fall))
 		foot.z = distance*(remaining-.5*smoothstep(0.,1.,fall))
 		foot.y = height+.068*pow(sin(PI*fall),2)
+	# Keep the standing lead throughout support, releasing it only in
+	# swing. Reapply on the final swing before the last plant.
+	if stagger != 0.:
+		var lift_at := .25 if sign_x > 0. else 0.
+		var land_at := .75 if sign_x > 0. else .25
+		var centred := minf(1.,minf(departure,remaining))
+		foot.z += sign_x*stagger*(1.-smoothstep(lift_at,land_at,centred))
 	# Resolve the ankle and toe direction in the corner's fixed frame.
 	# Enter and leave the constraint during swing, before load transfer.
 	if sign_x > 0. and corner_weight > 0.:
