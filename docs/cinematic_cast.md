@@ -1167,3 +1167,7 @@ Matched the outside lane from nine samples of the original texture. First render
 ### Civic Plaza v190
 
 West glazing sat behind the concrete, exposing only a floating black sill. Shifted both windows outward 102 mm and lowered them 180 mm in these shots only. Checked glazing in front of wall, contact, restoration and board return. Reviewed two 111 frame clips at 20 samples each and two native crops. Bright orange hair on Rook still needs review. Gallery 34 has 97 motion pending and 25 rework. SDL calibration unavailable.
+
+### Two shelter routes v191
+
+Extended west threshold behind Null and rounded the sofa cushions behind Oracle. Reviewed detail stills, three strips and 20 samples of each silent 1080p24 clip through the board transition. Both decode to 111 frames. The rug remains soft beside the sofa. Five GPU tests passed, 305 deselected. Mixed gallery arrival-gpu-35 has 122 verified strip hashes, 23 REWORK and 99 MOTION_PENDING. SDL device errors prevent controller validation. The 122/122 native matrix predates these edits. No complete animation inventory, 0/9 tasks signed off, 0/5 characters and 0/122 intros artistically approved.

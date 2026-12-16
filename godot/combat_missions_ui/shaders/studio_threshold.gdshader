@@ -7,9 +7,10 @@ void fragment() {
 	// West office wall and horizontal command partition after cutaway.
 	vec2 p = (UV-.5)*vec2(40.,28.);
 	vec2 d = office ? vec2(p.y+8.9,p.x+19.08) : vec2(p.x+15.99,p.y+6.32);
-	if (rust) { d.y = p.x+18.31; }
+	// The two shelter entry routes expose different parts of the west wall.
+	if (rust) { d = vec2(p.y+.56,p.x+18.31); }
 	float side = (office ? .51 : .46)-abs(d.y);
-	if (side < 0. || abs(d.x) > (rust ? 5. : (office ? 3.66 : 3.46))) { discard; }
+	if (side < 0. || abs(d.x) > (rust ? 11.52 : (office ? 3.66 : 3.46))) { discard; }
 	float edge = min(side,abs(fract(d.x+.5)-.5));
 	float aa = max(.001,fwidth(edge));
 	float joint = 1.-smoothstep(.005,.012+aa,edge);

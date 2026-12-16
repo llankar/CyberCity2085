@@ -36,7 +36,7 @@ city-transit-city-transit-metro-interchange,rook,f236363712aeb96955544ee433aacbb
 city-subway-city-transit-subway-platform,null,f5fbbf9a57e28cb196ab50430cef0721ef2a9191449297053b5f969dcdcf9ba5,MOTION_PENDING,Galon distinct du marquage jaune du quai.
 city-transit-city-transit-train-tunnel,rook,b3817af931ca38350dfb12c04f7b40fdd6268995c380ce081b14ff27d9a096b2,MOTION_PENDING,Veste lisible devant les rails.
 city-interior-cybercity-inner-01-control-center,longshot,450e59fecaf73d0b680063cbd0f6ca1ca4653babbdabab3ed1ebc2b6b61857c0,REWORK,Aplat gris sous la console à droite.
-city-interior-cybercity-inner-02-safehouse,oracle,ee5a80dc8a30ad11a9792bd13700d8658e26f703d64b40b9a801666b2260e160,REWORK,"Grain visible au plan large, assise et dossier encore cubiques."
+city-interior-cybercity-inner-02-safehouse,oracle,bea166d42568a6cf0f03fbd7bca3880960d28f3506709717dfe8aa1d7453bdbe,MOTION_PENDING,Coussins arrondis. Revoir contact du cadre avec le tapis.
 city-interior-cybercity-inner-03-research-lab,wraith-7,671b6842161bb6adb3d6631a8e9648ebf0d6d14f27d9eafcfcbe9abf850dfe54,REWORK,Tache floue au premier plan droit.
 city-interior-cybercity-inner-04-medical-clinic,rook,ca4755942eccbcb8633e10b746a46d3a953bf8ac5fe126637f3ad30f6f71db03,MOTION_PENDING,Départ de profil puis visage dégagé.
 city-interior-cybercity-inner-05-server-room,null,33d285615ee957db4d6da4d00d68a44aa1d46b5e7d990876ff6d2945ed95d9f3,REWORK,Flou bleu à droite au départ.
@@ -88,12 +88,12 @@ wasteland-waste-wasteland-city-09-flooded-civic-square,rook,a97f65c17b510ed90297
 wasteland-waste-wasteland-city-10-scavenger-plaza,rook,145b5658ef3893f3e81dd7de90d9d024c1bdbe9bdb19f9b26253a37d2887aa1a,MOTION_PENDING,Veste lisible sur le sol sableux.
 wasteland-waste-wasteland-city-11-ruined-transit-plaza,oracle,4bd41b897e0c8e6a08688107ec397bea6b514cf7b7bb77ac4db68540341ed0dd,REWORK,Bord de quai brun trop uniforme.
 wasteland-waste-wasteland-city-12-cratered-waterfront,null,d9df3a30b997d887f599373364c50cb8071f13cdb214d8335bd490d8becd9879,MOTION_PENDING,Épaulières nettes devant le conteneur.
-wasteland-waste-wasteland-inner-01-abandoned-safehouse,null,a7eff8c782ad80d6e94f7f39d1a1dfaef0b3392dd46d7ba73cec59efe44823e4,REWORK,Bande floue contre le mur de briques.
+wasteland-waste-wasteland-inner-01-abandoned-safehouse,null,c802748608a8b1ff3b8d54fed33b7e8429c36cfe59f39bf449b9957ccfda889d,MOTION_PENDING,Seuil ouest prolonge. Revoir la nettete du tapis.
 wasteland-waste-wasteland-inner-02-collapsed-tunnel,longshot,f95a1a852080e1670e3f2bd416017fd8e52daffc9da1e4a2b42c5852edf5920e,MOTION_PENDING,Tatouage clair devant le mur beige.
 wasteland-waste-wasteland-inner-03-ruined-clinic,longshot,b5eb517159a6368a3629a7d34a83d176be013a2ba8c4d5cd8ecf973f317e2006,MOTION_PENDING,Profil et harnais lisibles devant le muret.
 wasteland-waste-wasteland-inner-04-bunker-command-post,null,11fee1f865a97fc1912fa30951c1b27b4f26d23b281445b156bb1b6d67d4a380,REWORK,Sol flou près de la lumière rouge.
 wasteland-waste-wasteland-inner-05-looted-vault,wraith-7,9a78cbb96a5cd85e304dcee1105af4f10df83e2b0c54d1cd0583fc395a37d12c,REWORK,Large bande floue à gauche au départ.
-wasteland-waste-wasteland-inner-06-abandoned-safehouse,longshot,5579c0685fdf0f05f92513184b2562531ec71a8e2ec6170f429346b74771ff31,MOTION_PENDING,Canape arrondi et tissu use. Revoir la nettete des assises et du tapis.
+wasteland-waste-wasteland-inner-06-abandoned-safehouse,longshot,4b34893f5fdb46c31c0454a123ae98bfd09b0f6492ff311bb589797cd7714aca,MOTION_PENDING,Seuil ouest prolonge. Revoir la nettete du tapis.
 wasteland-waste-wasteland-inner-06-maintenance-depot,rook,17af5edb916223a7edefaa2519b78f948625d7e246a7ef775c7d54c0e168bb53,REWORK,Façade du bureau encore grise et sans relief derrière Rook.
 wasteland-waste-wasteland-inner-07-apartment-shelter,rook,b4d365f353ee81017f5cbec0f436f77f3694ad60b4aea46488156e9ab9497110,MOTION_PENDING,Buste distinct des portes sombres.
 wasteland-waste-wasteland-inner-07-collapsed-tunnel,longshot,d93064dcb8bcac0818b426aa6bb70113d0be8817efc05c2043fc622d0047e863,MOTION_PENDING,Sangles bien visibles sur beige.

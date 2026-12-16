@@ -340,16 +340,18 @@ def test_rook_lip_fold_screens_green_light(tmp_path):
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 @pytest.mark.parametrize("filename,lead", [
     ("city_interior_safehouse.png", "rook"),
+    ("cybercity_inner_02_safehouse.png", "oracle"),
     ("cybercity_inner_07_corporate_lobby.png", "longshot"),
 ])
 def test_arrival_furniture_is_local_to_the_shot(tmp_path, filename, lead):
-    options = ["--check-cushions"] if filename == "city_interior_safehouse.png" else []
+    options = ["--check-cushions"] if filename.endswith("safehouse.png") else []
     closing_frame(tmp_path, filename, lead, "--check-furniture", "--return-frame", *options)
     assert (tmp_path / "shot-tactical.png").is_file()
 
 
-def test_abandoned_safehouse_upholstery(tmp_path):
-    closing_frame(tmp_path, "wasteland_inner_06_abandoned_safehouse.png", "longshot",
+@pytest.mark.parametrize("number,lead", [("06", "longshot"), ("01", "null")])
+def test_abandoned_safehouse_upholstery(tmp_path, number, lead):
+    closing_frame(tmp_path, f"wasteland_inner_{number}_abandoned_safehouse.png", lead,
                   "--salvage", "--check-cushions", "--check-bases", "--check-apron",
                   "--check-furniture", "--return-frame")
     assert (tmp_path / "shot-tactical.png").is_file()

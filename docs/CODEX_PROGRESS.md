@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Quarante-huit groupes publies et verifies jusqu'a 4ab74e3ae. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v191. Seuil ouest prolonge et canape arrondi dans deux autres refuges. 5 tests passes.
+
 - CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v190. Civic Plaza 10 et 11, deux fenetres degagees par plan. 4 tests passes.
 
 - CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v189. Oracle sur Street 08, caniveau sur deux surfaces. 3 tests passes.

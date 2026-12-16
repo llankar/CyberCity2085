@@ -505,7 +505,8 @@
         "v182. 11 GPU and mesh cases passed, 294 deselected after tactical bounce correction.",
         "v188. 7 passed, 298 deselected. 404 floor rays, entry and board reveal, 122 strip hashes.",
         "v189. 3 passed, 303 deselected, 122 strip hashes. Native playback returned.",
-        "v190. 4 GPU tests passed, 304 deselected. 122 gallery hashes checked."
+        "v190. 4 GPU tests passed, 304 deselected. 122 gallery hashes checked.",
+        "v191. 5 GPU tests passed, 305 deselected. 122 strip hashes verified."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -575,7 +576,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot182hd-color.mp4, longshot182hd-clay.mp4, arcade182.png, cap182compare.png, lobby182b.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/freeway188.mp4, end188.png, opening188.png, arrival-gpu-32/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle189.mp4, oracle189detail044.png, arrival-gpu-33/index.html",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook190.mp4, longshot190.mp4, arrival-gpu-34/index.html"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook190.mp4, longshot190.mp4, arrival-gpu-34/index.html",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null191.mp4, safe191.mp4, null191detail010.png, safe191detail012.png, arrival-gpu-35/index.html"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -641,7 +643,8 @@
         "v182. Hard sun edge and pale chin hair remain. Refresh tactical motion after bounce change.",
         "v188. Check stripe contrast and Street 08 grey streak.",
         "v189. Check west sill and outer drain edge.",
-        "v190. Revisit highlights in Rook hair, review both shelter variants."
+        "v190. Revisit highlights in Rook hair, review both shelter variants.",
+        "v191. Review rug and frame contact in the Oracle refuge, further maps."
       ]
     },
     {
@@ -772,7 +775,8 @@
         "v179. 5 GPU tests passed, 298 deselected. 122 strip hashes checked.",
         "v188. 7 passed, 298 deselected. 404 floor rays, entry and board reveal, 122 strip hashes.",
         "v189. 3 passed, 303 deselected, 122 strip hashes. Native playback returned.",
-        "v190. 4 GPU tests passed, 304 deselected. 122 gallery hashes checked."
+        "v190. 4 GPU tests passed, 304 deselected. 122 gallery hashes checked.",
+        "v191. 5 GPU tests passed, 305 deselected. 122 strip hashes verified."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -835,7 +839,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/waste179.mp4, waste179-sheet.png, arrival-gpu-31/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/freeway188.mp4, end188.png, opening188.png, arrival-gpu-32/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle189.mp4, oracle189detail044.png, arrival-gpu-33/index.html",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook190.mp4, longshot190.mp4, arrival-gpu-34/index.html"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook190.mp4, longshot190.mp4, arrival-gpu-34/index.html",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/null191.mp4, safe191.mp4, null191detail010.png, safe191detail012.png, arrival-gpu-35/index.html"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -895,7 +900,8 @@
         "v179. Check seat sharpness, prop visibility and carpet. 28 REWORK and 94 MOTION_PENDING.",
         "v188. Check stripe contrast and Street 08 grey streak.",
         "v189. Check west sill and outer drain edge.",
-        "v190. Revisit highlights in Rook hair, review both shelter variants."
+        "v190. Revisit highlights in Rook hair, review both shelter variants.",
+        "v191. Review rug and frame contact in the Oracle refuge, further maps."
       ]
     },
     {

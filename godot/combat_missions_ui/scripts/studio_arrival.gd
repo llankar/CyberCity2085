@@ -211,8 +211,10 @@ func begin(scene: Node) -> bool:
 # Imported meshes and their shared materials remain untouched.
 func dress_scenery(stage: SubViewport) -> void:
 	# Several unrelated GLBs share the same pavement material name.
-	var floor_name := ""
 	var map_key := str(mission.handoff.get("map",{}).get("key",""))
+	var shelter := map_key in ["wasteland-waste-wasteland-inner-06-abandoned-safehouse",
+		"wasteland-waste-wasteland-inner-01-abandoned-safehouse"]
+	var floor_name := "Original interior floor" if shelter else ""
 	match map_key:
 		"city-district-city-district-tech-market":
 			floor_name = "Tech market source ground"
@@ -222,9 +224,8 @@ func dress_scenery(stage: SubViewport) -> void:
 			floor_name = "Original interior floor"
 		"city-industrial-city-industrial-power-substation":
 			floor_name = "Substation source ground"
-		"city-interior-city-interior-command-deck","city-interior-cybercity-inner-07-corporate-lobby","wasteland-waste-wasteland-inner-06-abandoned-safehouse":
+		"city-interior-city-interior-command-deck","city-interior-cybercity-inner-07-corporate-lobby":
 			floor_name = "Original interior floor"
-	var shelter := map_key == "wasteland-waste-wasteland-inner-06-abandoned-safehouse"
 	var civic := map_key in ["city-plaza-cybercity-street-10-civic-plaza",
 		"city-plaza-cybercity-street-11-civic-plaza"]
 	for part: MeshInstance3D in stage.find_children("*","MeshInstance3D",true,false):
@@ -399,7 +400,8 @@ func dress_scenery(stage: SubViewport) -> void:
 		finish.set_shader_parameter("enamel",enamel)
 		finish.set_shader_parameter("dye",source.albedo_color)
 		finish.set_shader_parameter("finish_map",preload("res://scripts/studio_materials.gd").texture_for("hide" if padded else "alloy"))
-		if padded and map_key == "city-interior-city-interior-safehouse" and part.name.begins_with("sofa_"):
+		if padded and map_key in ["city-interior-city-interior-safehouse",
+				"city-interior-cybercity-inner-02-safehouse"] and part.name.begins_with("sofa_"):
 			finish.set_shader_parameter("rounded_pads",true)
 			cushion_sources[part] = part.mesh
 			part.mesh = preload("res://scripts/studio_cushions.gd").build(box)

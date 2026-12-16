@@ -54,7 +54,7 @@ func run() -> void:
 	var needs_tiles := map_key in ["city-district-city-district-tech-market","city-plaza-city-exterior-corporate-plaza",
 		"city-transit-city-transit-metro-interchange","city-industrial-city-industrial-power-substation",
 		"city-interior-city-interior-command-deck","city-interior-cybercity-inner-07-corporate-lobby",
-		"wasteland-waste-wasteland-inner-06-abandoned-safehouse"]
+		"wasteland-waste-wasteland-inner-06-abandoned-safehouse","wasteland-waste-wasteland-inner-01-abandoned-safehouse"]
 	var pavement: MeshInstance3D = intro.apron
 	if needs_tiles != is_instance_valid(pavement):
 		push_error("Unexpected pavement selection on " + map_key)
