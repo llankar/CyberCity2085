@@ -275,6 +275,28 @@ def test_studio_crown_has_hair_above_the_zero_v_pole(agent):
     assert coverage > 20, (agent, coverage)
 
 
+def test_longshot_collar_returns_under_harness_and_closes_at_nape():
+    meshes, vectors = facial_meshes("longshot")
+
+    def surfaces(label):
+        return [list(vectors(mesh["primitives"][0]["attributes"]["POSITION"], 3))
+                for name, mesh in meshes.items() if name.split(".")[0] == label]
+
+    assert len(surfaces("Inner piping")) == 4
+    assert len(surfaces("Lapel tab")) == 6
+    left, right = surfaces("Raised lapel")
+    for panel in (left, right):
+        # At the throat the opening narrows, then the lower tip folds
+        # outwards under the webbing instead of hanging over bare skin.
+        front = [(abs(x), y, z) for x, y, z in panel if z > .11]
+        assert min(x for x, y, z in front if 1.33 < y < 1.36) < .075
+        assert min(x for x, y, z in front if y < 1.30) > .085
+        assert 1.44 < max(y for x, y, z in panel) < 1.47
+    def nape(panel):
+        return {(round(y, 4), round(z, 4)) for x, y, z in panel if abs(x) < .001}
+    assert len(nape(left) & nape(right)) >= 24
+
+
 def test_longshot_deltoid_tapers_into_the_upper_arm():
     meshes, vectors = facial_meshes("longshot")
     attrs = meshes["LongshotBody"]["primitives"][0]["attributes"]

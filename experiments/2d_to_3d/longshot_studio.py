@@ -186,14 +186,21 @@ for side in [-1,1]:
             tube("Side seam",[wrap(u,t,.107) for u in np.linspace(.075,.72,45)],.009,edge,torso)
 
     def lapel(t, f):
-        angle = .76 + t*(math.pi-.76)
+        # Sweep the leading edge in towards the sternum, then flare
+        # over the harness. Preserve the existing join at the nape.
+        tuck = (1-smooth(.03,.78,f))*math.exp(-t*9)
+        angle = .76 + t*(math.pi-.76) - .20*math.exp(-t*9)+.43*tuck
         # Tuck the collar inside the padding instead of intersecting it
         # along the top of the shoulder.
         fold = math.exp(-((t-.35)/.26)**2)
         radius = 1.09+.18*f-fold*(.165+.063*f)
         radius += .028*math.sin(13*f+4*t)*math.sin(math.pi*f)
-        return (side*radius*math.sin(angle), 4.78+1.24*f+.38*t-.59*f*math.exp(-t*11),
-                .17+(1.11+.12*f)*math.cos(angle)+(.48-.27*f)*math.exp(-t*7))
+        roll = smooth(.44,1.,f)
+        radius += roll*(.068+.155*fold)+.094*tuck
+        height = 4.78+1.24*f+.38*t-.59*f*math.exp(-t*11)
+        height += smooth(.08,1.,f)*(.24*fold-.065*t)*smooth(0,.49,t)
+        depth = .17+(1.11+.12*f)*math.cos(angle)+(.46-.29*f)*math.exp(-t*7)
+        return (side*radius*math.sin(angle),height,depth)
     rows = [[lapel(t,f) for t in np.linspace(0,1,60)] for f in np.linspace(0,1,24)]
     panel("Raised lapel",rows,leather,.009)
     # Continuous leather bridge from the arched base of the collar to
@@ -209,11 +216,18 @@ for side in [-1,1]:
     panel("Yoke lining",bridge,leather,.007,"Chest")
     tube("Yoke binding",bridge[5],.024,binding)
     tube("Yoke stitch",bridge[7],.011,edge)
-    tube("Edge",rows[-1],.034,edge)
-    tube("Inner piping",rows[-3],.011,web)
-    tube("Front seam",[r[0] for r in rows],.036,web)
-    for t in (.11,.139,.168):
-        tube("Lapel tab",[lapel(t,f) for f in np.linspace(.78,1,9)],.032,violet)
+    # One uninterrupted binding around the front corner. Offset the
+    # inset seam along the inside normal of the rolled leather.
+    tube("Edge",[r[0] for r in rows[:-1]]+rows[-1],.048,edge,torso)
+    def facing(t,f,lift):
+        tangent = Vector(lapel(t+.001,f))-Vector(lapel(t-.001,f))
+        rise = Vector(lapel(t,f+.001))-Vector(lapel(t,f-.001))
+        return tuple(Vector(lapel(t,f))-side*lift*tangent.cross(rise).normalized())
+    for level, width, fabric in [(.889,.021,web),(.847,.008,edge)]:
+        tube("Inner piping",[facing(t,level,.047) for t in np.linspace(.01,1,93)],
+             width,fabric,torso)
+    for t in (.103,.136,.169):
+        tube("Lapel tab",[facing(t,f,.041) for f in np.linspace(.85,1,9)],.036,violet,torso)
 
     # A continuous path across each shoulder from waist to back.
     # Dimensions are measured on the sculpt, in decimetres.

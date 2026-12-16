@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Quatorze groupes publies et verifies jusqu'a 662f13d52. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-MATERIALS IN_PROGRESS. Longshot v23. Revers rentres sous les sangles, bordure continue. 73 tests passes, 32 poses de marche. Montage v46. Validation artistique ouverte.
+
 - CINE-MATERIALS IN_PROGRESS. Longshot v22. Deltoides remodeles et grain de peau sous le cou. 27 tests passes. Comparaison Arcade et deux films 1080p verifies. Aucune validation artistique finale.
 
 - CINE-INTRO IN_PROGRESS. Eclairage tactique. Quatre agents compares, 7 tests passes. Null v44, 101 images, retour au combat.

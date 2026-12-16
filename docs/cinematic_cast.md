@@ -514,3 +514,7 @@ Compared Elevated Freeway, Riot Square, Data Vault and Holo Square at 3.7s. The 
 ### Longshot v22 upper body
 
 Shaped both deltoids in the diagonal rest pose before fitting the vest. The exported mesh test measures taper and the change in depth along both arms. Skin now uses a second grain scale in rest space below the neck. Discarded the first noisy pass after checking Riot Square. Compared the tattoo and armholes in longshot-arms-v22.png, then frames 7, 68 and 151 in colour and clay and the male_49 portrait. The collar still sits low against the reference and the bent elbow needs further work. Fourteenth group pushed and verified at 662f13d52.
+
+### Longshot v23 collar
+
+Rejected a tall trial with loose ends. The lapels now turn under the harness with a continuous binding and twin inset seams. Tested the throat opening and shared rear seam in the exported GLB. Reviewed 8 walk poses from four angles, the comparison to male_49 and paired colour and clay frames at 7, 68 and 151. No visible detachment on those samples. The torso is still more frontal and broader than the Arcade portrait. Check elbow flexion in the map introduction. Cast v46 runs 35 s at 24 fps.
