@@ -36,6 +36,32 @@ func run() -> void:
 	var cards: Array = intro.planting.cards.duplicate()
 	var surfaces := {}
 	var foundations: Array = intro.foundations.duplicate()
+	var contacts: Array = intro.industrial.shadows.duplicate()
+	if "--check-industrial" in args:
+		var tires := 0
+		var shell := false
+		var cabinet := false
+		for part: MeshInstance3D in intro.industrial.slots:
+			var index: int = intro.industrial.slots[part]
+			var material := part.get_surface_override_material(index) as ShaderMaterial
+			if not material or not material.get_shader_parameter("grain"):
+				quit(1)
+				return
+			if part.name.begins_with("west_mid_forklift"):
+				tires += int(material.get_shader_parameter("tire"))
+				shell = shell or part.name.ends_with("counterweight")
+			if part.name == &"Vault service case":
+				cabinet = part.mesh.surface_get_material(index).resource_name == "Server bank graphite weathered"
+			surfaces[part] = [index]
+		if "--dock" in args:
+			if tires != 4 or not shell or contacts.size() < 5:
+				push_error("Missing dockside assembly: %d tires, %d contacts" % [tires,contacts.size()])
+				quit(1)
+				return
+		elif not cabinet or foundations.is_empty():
+			push_error("Missing service case or footprint")
+			quit(1)
+			return
 	var street: MeshInstance3D = intro.street
 	var deck: MeshInstance3D = intro.market_deck
 	if "--check-garage" in args:
@@ -244,6 +270,11 @@ func run() -> void:
 			quit(1)
 			return
 	intro.finish()
+	for contact in contacts:
+		if is_instance_valid(contact):
+			push_error("Dock shadow leaked onto the board")
+			quit(1)
+			return
 	if is_instance_valid(deck):
 		push_error("Market bench geometry leaked onto the board")
 		quit(1)

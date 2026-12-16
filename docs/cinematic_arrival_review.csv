@@ -12,8 +12,8 @@ city-alley-city-exterior-neon-market-alley,longshot,f9cf94d72b4caad7f08b66a4b5ea
 city-exterior-city-exterior-parking-garage,null,1d4a3887cc577e8eeac902a16835be4c2c773f120f499b35bac1d5f5fa530ebb,MOTION_PENDING,Glissieres marquees et ombres de contact. Revoir la lisibilite du sol.
 city-rooftop-city-exterior-rooftop-access,null,54eb2d6422e76522035aded8ec94196df17e2f707a2c0bb3bdb1200e7f866a38,MOTION_PENDING,Profil dégagé contre le béton.
 city-exterior-city-exterior-waterfront-docks,oracle,95a598e164a89ffe297abafe4b2161e5eac865b10f37c653ede6d2e8b573cc4b,MOTION_PENDING,Col et sangles visibles sur le quai.
-city-industrial-city-industrial-data-vault,rook,178066a73d2594e76138d3b37029c2fd1f91e87e52fd2cd336dad1083615ca45,REWORK,Bloc sombre sans détail derrière le col.
-city-industrial-city-industrial-dockside-terminal,oracle,252204db81548492f20d8c0102f4b540e3d067dde1c61586d0347ce72f7062b3,REWORK,Chariot aux surfaces unies derrière Oracle.
+city-industrial-city-industrial-data-vault,rook,c6329271f7e7d779c78488e48e4477842b5b11427167eeee421f88e655665c70,MOTION_PENDING,Caisse ventilee et eclairage bleu. Verifier le dessus du coffre.
+city-industrial-city-industrial-dockside-terminal,oracle,b7a94e38454a4d4a3f4e9f2d05aa651f061ff3452676e269c2da4596be165b46,MOTION_PENDING,Chariot peint et ombres des roues. Marques jaunes au sol encore floues.
 city-industrial-city-industrial-factory-floor,rook,9ab40feb733c6e6dd0733ef32855563fa63ae2c23efcbf981c8452b80f150948,MOTION_PENDING,Cuir et bordure du col lisibles.
 city-industrial-city-industrial-power-substation,null,0ae5088a08e8197c3877eb7fd0109f7a0ba8c3de21f46168c3d88c25d36eea71,REWORK,Tache floue en bas à droite au départ.
 city-industrial-city-industrial-security-checkpoint,rook,7d6064d890943a6b642072f38e4e09f05f897fed74fec9b4a3c166e1fd2eda5c,MOTION_PENDING,Col vert détaché du sol bleu.

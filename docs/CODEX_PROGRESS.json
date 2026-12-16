@@ -380,7 +380,11 @@
         "godot/combat_missions_ui/shaders/studio_street.gdshader",
         "godot/combat_missions_ui/scripts/studio_market_bench.gd",
         "godot/combat_missions_ui/shaders/studio_market_seat.gdshader",
-        "godot/combat_missions_ui/shaders/freeway_divider.gdshader"
+        "godot/combat_missions_ui/shaders/freeway_divider.gdshader",
+        "godot/combat_missions_ui/scripts/studio_industrial.gd",
+        "godot/combat_missions_ui/shaders/studio_vault_case.gdshader",
+        "godot/combat_missions_ui/shaders/studio_dock.gdshader",
+        "godot/combat_missions_ui/shaders/studio_dock_contact.gdshader"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -436,7 +440,8 @@
         "5 passed, 283 deselected. Paired surface contrast and colour, tactical restoration, 122 gallery hashes checked.",
         "3 passed, 286 deselected including bench restoration, Apartment Block and footfall. 122 gallery hashes checked.",
         "3 passed, 286 deselected. North bench coverage, normals, cleanup, Apartment Block and footfall. 122 gallery hashes checked.",
-        "6 passed, 284 deselected. Garage marker positions and cleanup, freeway and neighbouring shots. 122 gallery hashes checked."
+        "6 passed, 284 deselected. Garage marker positions and cleanup, freeway and neighbouring shots. 122 gallery hashes checked.",
+        "v168. 5 GPU tests passed, 286 deselected. 122 gallery hashes checked."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -492,7 +497,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/apt164.mp4, apt164compare.png, apt164-sheet.png and arrival-gpu-20/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/neon165.mp4, neon165-sheet.png and arrival-gpu-21/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/neon166b.mp4, neon166bcompare.png, neon166b-sheet.png and arrival-gpu-23/index.html",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/garage167.mp4, garage167-sheet.png and arrival-gpu-24/index.html"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/garage167.mp4, garage167-sheet.png and arrival-gpu-24/index.html",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vault168.mp4 and dock168.mp4, vault168-sheet.png, dock168-sheet.png, arrival-gpu-25/index.html"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -544,7 +550,8 @@
         "Review service markings and remaining maps. 39 REWORK, 83 MOTION_PENDING.",
         "North bench upper surface needs relief. 39 REWORK, 83 MOTION_PENDING.",
         "Review paving behind Longshot and Parking Garage rail. 38 REWORK, 84 MOTION_PENDING.",
-        "Review paving behind Null and next Data Vault block. 37 REWORK, 85 MOTION_PENDING."
+        "Review paving behind Null and next Data Vault block. 37 REWORK, 85 MOTION_PENDING.",
+        "Review lid and yellow floor marks. 35 rework, 87 motion pending."
       ]
     },
     {
@@ -597,7 +604,11 @@
         "godot/combat_missions_ui/shaders/studio_foundation.gdshader",
         "godot/combat_missions_ui/shaders/studio_street.gdshader",
         "godot/combat_missions_ui/scripts/studio_market_bench.gd",
-        "godot/combat_missions_ui/shaders/studio_market_seat.gdshader"
+        "godot/combat_missions_ui/shaders/studio_market_seat.gdshader",
+        "godot/combat_missions_ui/scripts/studio_industrial.gd",
+        "godot/combat_missions_ui/shaders/studio_vault_case.gdshader",
+        "godot/combat_missions_ui/shaders/studio_dock.gdshader",
+        "godot/combat_missions_ui/shaders/studio_dock_contact.gdshader"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -650,7 +661,8 @@
         "5 passed, 283 deselected. Paired surface contrast and colour, tactical restoration, 122 gallery hashes checked.",
         "3 passed, 286 deselected including bench restoration, Apartment Block and footfall. 122 gallery hashes checked.",
         "3 passed, 286 deselected. North bench coverage, normals, cleanup, Apartment Block and footfall. 122 gallery hashes checked.",
-        "6 passed, 284 deselected. Garage marker positions and cleanup, freeway and neighbouring shots. 122 gallery hashes checked."
+        "6 passed, 284 deselected. Garage marker positions and cleanup, freeway and neighbouring shots. 122 gallery hashes checked.",
+        "v168. 5 GPU tests passed, 286 deselected. 122 gallery hashes checked."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -703,7 +715,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/apt164.mp4, apt164compare.png, apt164-sheet.png and arrival-gpu-20/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/neon165.mp4, neon165-sheet.png and arrival-gpu-21/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/neon166b.mp4, neon166bcompare.png, neon166b-sheet.png and arrival-gpu-23/index.html",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/garage167.mp4, garage167-sheet.png and arrival-gpu-24/index.html"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/garage167.mp4, garage167-sheet.png and arrival-gpu-24/index.html",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/vault168.mp4 and dock168.mp4, vault168-sheet.png, dock168-sheet.png, arrival-gpu-25/index.html"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -753,7 +766,8 @@
         "Review service markings and remaining maps. 39 REWORK, 83 MOTION_PENDING.",
         "North bench upper surface needs relief. 39 REWORK, 83 MOTION_PENDING.",
         "Review paving behind Longshot and Parking Garage rail. 38 REWORK, 84 MOTION_PENDING.",
-        "Review paving behind Null and next Data Vault block. 37 REWORK, 85 MOTION_PENDING."
+        "Review paving behind Null and next Data Vault block. 37 REWORK, 85 MOTION_PENDING.",
+        "Review lid and yellow floor marks. 35 rework, 87 motion pending."
       ]
     },
     {

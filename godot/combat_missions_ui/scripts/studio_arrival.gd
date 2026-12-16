@@ -20,6 +20,7 @@ var session_clock := 0.0
 var original: Transform3D
 var hidden: Array[Node3D] = []
 var planting := preload("res://scripts/studio_planting.gd").new()
+var industrial := preload("res://scripts/studio_industrial.gd").new()
 var apron: MeshInstance3D
 var street: MeshInstance3D
 var dressed: Array[MeshInstance3D] = []
@@ -211,6 +212,10 @@ func dress_scenery(stage: SubViewport) -> void:
 	for part: MeshInstance3D in stage.find_children("*","MeshInstance3D",true,false):
 		if not part.is_visible_in_tree() or part.material_override or not part.mesh:
 			continue
+		if map_key in ["city-industrial-city-industrial-data-vault","city-industrial-city-industrial-dockside-terminal"]:
+			industrial.dress(part,actor.global_position,map_key.ends_with("-data-vault"))
+			if part in industrial.slots and map_key.ends_with("-data-vault"):
+				shade_foundation(part,industrial.slots[part],-.025,.02)
 		if map_key in ["city-district-city-district-civic-center","city-district-city-district-holo-square"]:
 			planting.plant(part,actor.global_position)
 		if map_key == "city-exterior-city-exterior-parking-garage" and part.name in [
@@ -338,7 +343,7 @@ func borrow_prop() -> Node3D:
 		return null
 	return mount
 
-func shade_foundation(part: MeshInstance3D, surface: int, floor_y: float) -> void:
+func shade_foundation(part: MeshInstance3D, surface: int, floor_y: float, base_y := 0.) -> void:
 	# Only vertical triangles contribute. Floor diagonals would draw
 	# shadows through open corners and the apartment alley.
 	var arrays := part.mesh.surface_get_arrays(surface)
@@ -349,7 +354,7 @@ func shade_foundation(part: MeshInstance3D, surface: int, floor_y: float) -> voi
 		var bottom := PackedVector2Array()
 		for j in 3:
 			var p := part.to_global(points[indices[i+j]])
-			if absf(p.y) < .001:
+			if absf(p.y-base_y) < .001:
 				bottom.append(Vector2(p.x,p.z))
 		if bottom.size() == 2:
 			edges.append(Vector4(bottom[0].x,bottom[0].y,bottom[1].x,bottom[1].y))
@@ -561,6 +566,7 @@ func finish(natural_end := false) -> void:
 		expression.restore()
 	driver.set_arrival(false)
 	planting.restore()
+	industrial.restore()
 	if street:
 		street.material_override = null
 		street = null

@@ -375,8 +375,12 @@ def test_holo_square_leaves_above_original_flat_bed(tmp_path):
 def test_data_vault_shadow_and_tactical_return(tmp_path):
     from PIL import Image, ImageChops, ImageStat
 
-    closing_frame(tmp_path, "city_industrial_data_vault.png", "rook", "--clean-plate", "--return-frame")
+    closing_frame(tmp_path, "city_industrial_data_vault.png", "rook", "--clean-plate", "--return-frame",
+                  "--check-industrial")
     with Image.open(tmp_path / "shot-0.54.png") as actor, Image.open(tmp_path / "shot-plate.png") as plate:
+        # The grille behind Rook should have lit steel between the slots.
+        grille = actor.crop((1260, 331, 1450, 409)).convert("L")
+        assert ImageStat.Stat(grille).stddev[0] > 9
         # Sample the floor between the boots, outside the silhouette.
         area = (845, 980, 898, 1030)
         shadow = ImageStat.Stat(actor.crop(area).convert("L")).mean[0]
@@ -386,6 +390,16 @@ def test_data_vault_shadow_and_tactical_return(tmp_path):
             assert restored.size == (1920, 1080)
             delta = ImageChops.difference(actor.convert("RGB"), restored.convert("RGB"))
             assert sum(delta.convert("L").histogram()[20:]) > 500000
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_dockside_finish_and_return(tmp_path):
+    from PIL import Image, ImageStat
+
+    closing_frame(tmp_path, "city_industrial_dockside_terminal.png", "oracle", "--check-industrial", "--dock")
+    with Image.open(tmp_path / "shot-0.54.png") as shot:
+        tread = shot.crop((1326, 355, 1370, 410)).convert("L")
+        assert ImageStat.Stat(tread).stddev[0] > 3
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")

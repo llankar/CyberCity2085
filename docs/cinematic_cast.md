@@ -1075,3 +1075,7 @@ Built 28 raised folded strips on seven source cells, preserving the top projecti
 ### Parking Garage dividers v167
 
 Adapted the freeway finish for the long Z rails and curved guards while keeping original top artwork. Added contact shadows on the street. Six selected tests passed including freeway, amber marker placement and board restoration. Reviewed 20 samples of garage167.mp4 (1080p24, 111 silent frames) including board return. The street remains soft. Gallery 24 covers 122 mixed-version strips. Controller calibration warning persists.
+
+### Industrial service case and dock v168
+
+Reviewed 20 samples per 111-frame 1080p film through board reveal. Lit vents behind Rook are legible, wheels behind Oracle have distinct contact and hubs. Lid remains flat and yellow ground markings are soft. 122 mixed gallery hashes verified, no artistic signoff. Controller calibration unavailable.
