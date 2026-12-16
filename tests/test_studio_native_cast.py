@@ -305,6 +305,15 @@ def test_civic_center_bench_has_pressed_channels(tmp_path):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_neon_market_bench_return(tmp_path):
+    frame = closing_frame(tmp_path, "city_exterior_neon_market_alley.png", "longshot", "--check-market-seat")
+    # The left two bays were a single bright white area behind the shoulder.
+    panel = frame.crop((110, 340, 400, 540))
+    assert sum(b > r + 16 and b > 49 for r, g, b in panel.getdata()) > 12000
+    assert sum(r > 104 and r > g + 46 and b > g + 20 for r, g, b in panel.getdata()) > 350
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_apartment_block_bays_and_board_return(tmp_path):
     from PIL import Image, ImageChops, ImageFilter, ImageStat
 

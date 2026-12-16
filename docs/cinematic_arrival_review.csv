@@ -8,7 +8,7 @@ city-exterior-city-exterior-billboard-avenue,null,818cb6dab13050071d152142b937b8
 city-plaza-city-exterior-corporate-plaza,wraith-7,16dbcf68611a804dd2557afae1509bd153e9b16008d175088a7e313a144b3e20,MOTION_PENDING,Dallage prolonge a droite de Wraith. Revoir la bordure en mouvement.
 city-exterior-city-exterior-downtown-intersection,oracle,78a0ba24e2569054a6d9f764ad17e6e3e0f4c11e53f72684d72d8049cca842f4,MOTION_PENDING,Profil du col visible devant la voiture.
 city-exterior-city-exterior-elevated-freeway,null,261d0a64a253e1641dd270df93a7243547c07adb3297ee6fb90add97907df131,MOTION_PENDING,Galon et matelassage visibles de profil.
-city-alley-city-exterior-neon-market-alley,longshot,28177c8600b8c39f644876468a86d1a3964227b52a39571ee8040bd7fbf8da47,REWORK,Comptoir blanc trop lisse derrière la tête.
+city-alley-city-exterior-neon-market-alley,longshot,b75291c467b410b4d1577289ebcc65beeb232c7e50433a0aa7e6e395c99246b4,REWORK,"Banc nord, parement bleu et liseres roses. Reprendre le plateau flou."
 city-exterior-city-exterior-parking-garage,null,2d987b6c0d64638c03c3ad176239b9a339577163d581f5c131f62342a98b48f6,REWORK,Bande grise uniforme en haut du cadre.
 city-rooftop-city-exterior-rooftop-access,null,54eb2d6422e76522035aded8ec94196df17e2f707a2c0bb3bdb1200e7f866a38,MOTION_PENDING,Profil dégagé contre le béton.
 city-exterior-city-exterior-waterfront-docks,oracle,95a598e164a89ffe297abafe4b2161e5eac865b10f37c653ede6d2e8b573cc4b,MOTION_PENDING,Col et sangles visibles sur le quai.

@@ -37,6 +37,23 @@ func run() -> void:
 	var surfaces := {}
 	var foundations: Array = intro.foundations.duplicate()
 	var street: MeshInstance3D = intro.street
+	if "--check-market-seat" in args:
+		if intro.residential.size() != 1 or foundations.size() != 1:
+			push_error("Missing market bench or its contact shadow")
+			quit(1)
+			return
+		var seat: MeshInstance3D = intro.residential.keys()[0]
+		var side: int = intro.residential[seat]
+		var panel := seat.get_surface_override_material(side) as ShaderMaterial
+		if seat.name != &"PBR_Facade_north_bench" or not panel or not panel.get_shader_parameter("market_seat"):
+			quit(1)
+			return
+		for i in seat.mesh.get_surface_count():
+			if i != side and seat.get_surface_override_material(i):
+				push_error("Bench finish applied outside the side walls")
+				quit(1)
+				return
+		surfaces[seat] = [side]
 	if "--check-residential" in args:
 		if not street or not street.material_override or (
 				street.material_override.get_shader_parameter("street") != street.mesh.surface_get_material(0).albedo_texture):

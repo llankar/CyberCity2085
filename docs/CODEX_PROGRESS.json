@@ -430,7 +430,8 @@
         "5 passed, 282 deselected. Reviewed 20 frames. 122 gallery hashes checked.",
         "5 passed, 283 deselected. Reviewed 20 frames. 122 gallery hashes checked.",
         "5 passed, 283 deselected. Reviewed 20 frames. 122 gallery hashes checked.",
-        "5 passed, 283 deselected. Paired surface contrast and colour, tactical restoration, 122 gallery hashes checked."
+        "5 passed, 283 deselected. Paired surface contrast and colour, tactical restoration, 122 gallery hashes checked.",
+        "3 passed, 286 deselected including bench restoration, Apartment Block and footfall. 122 gallery hashes checked."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -483,7 +484,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/holo161c.mp4 and holo161c-sheet.png, arrival-gpu-17/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/apt162c.mp4 and apt162c-sheet.png, arrival-gpu-18/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/apt163.mp4, apt163compare.png and apt163-sheet.png, arrival-gpu-19/index.html",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/apt164.mp4, apt164compare.png, apt164-sheet.png and arrival-gpu-20/index.html"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/apt164.mp4, apt164compare.png, apt164-sheet.png and arrival-gpu-20/index.html",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/neon165.mp4, neon165-sheet.png and arrival-gpu-21/index.html"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -532,7 +534,8 @@
         "Soft paving, plain bench and Apartment Block wall need material work. 40 REWORK, 82 MOTION_PENDING.",
         "Apartment Block wall contact with the street needs work. 40 REWORK, 82 MOTION_PENDING.",
         "Apartment Block paving remains soft. 39 REWORK, 83 MOTION_PENDING.",
-        "Review service markings and remaining maps. 39 REWORK, 83 MOTION_PENDING."
+        "Review service markings and remaining maps. 39 REWORK, 83 MOTION_PENDING.",
+        "North bench upper surface needs relief. 39 REWORK, 83 MOTION_PENDING."
       ]
     },
     {
@@ -633,7 +636,8 @@
         "5 passed, 282 deselected. Reviewed 20 frames. 122 gallery hashes checked.",
         "5 passed, 283 deselected. Reviewed 20 frames. 122 gallery hashes checked.",
         "5 passed, 283 deselected. Reviewed 20 frames. 122 gallery hashes checked.",
-        "5 passed, 283 deselected. Paired surface contrast and colour, tactical restoration, 122 gallery hashes checked."
+        "5 passed, 283 deselected. Paired surface contrast and colour, tactical restoration, 122 gallery hashes checked.",
+        "3 passed, 286 deselected including bench restoration, Apartment Block and footfall. 122 gallery hashes checked."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -683,7 +687,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/holo161c.mp4 and holo161c-sheet.png, arrival-gpu-17/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/apt162c.mp4 and apt162c-sheet.png, arrival-gpu-18/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/apt163.mp4, apt163compare.png and apt163-sheet.png, arrival-gpu-19/index.html",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/apt164.mp4, apt164compare.png, apt164-sheet.png and arrival-gpu-20/index.html"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/apt164.mp4, apt164compare.png, apt164-sheet.png and arrival-gpu-20/index.html",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/neon165.mp4, neon165-sheet.png and arrival-gpu-21/index.html"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -730,7 +735,8 @@
         "Soft paving, plain bench and Apartment Block wall need material work. 40 REWORK, 82 MOTION_PENDING.",
         "Apartment Block wall contact with the street needs work. 40 REWORK, 82 MOTION_PENDING.",
         "Apartment Block paving remains soft. 39 REWORK, 83 MOTION_PENDING.",
-        "Review service markings and remaining maps. 39 REWORK, 83 MOTION_PENDING."
+        "Review service markings and remaining maps. 39 REWORK, 83 MOTION_PENDING.",
+        "North bench upper surface needs relief. 39 REWORK, 83 MOTION_PENDING."
       ]
     },
     {

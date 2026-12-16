@@ -212,24 +212,27 @@ func dress_scenery(stage: SubViewport) -> void:
 			continue
 		if map_key in ["city-district-city-district-civic-center","city-district-city-district-holo-square"]:
 			planting.plant(part,actor.global_position)
-		if map_key == "city-district-city-district-apartment-block" and part.name.begins_with("Batch_Occludable_"):
+		var market_seat := map_key == "city-alley-city-exterior-neon-market-alley" and part.name == &"PBR_Facade_north_bench"
+		if market_seat or (map_key == "city-district-city-district-apartment-block" and part.name.begins_with("Batch_Occludable_")):
 			if not (part.global_transform*part.get_aabb()).grow(8.).has_point(actor.global_position):
 				continue
 			for i in part.mesh.get_surface_count():
 				var wall := part.get_active_material(i) as BaseMaterial3D
-				if not wall or wall.resource_name != "Residential weathered concrete" or part.get_surface_override_material(i):
+				var finish_name := "concrete_wall_001_District183_2" if market_seat else "Residential weathered concrete"
+				if not wall or wall.resource_name != finish_name or part.get_surface_override_material(i):
 					continue
 				if not wall.albedo_texture or not wall.normal_texture or not wall.roughness_texture:
 					continue
 				var bays := ShaderMaterial.new()
 				bays.shader = preload("res://shaders/studio_residential.gdshader")
+				bays.set_shader_parameter("market_seat",market_seat)
 				bays.set_shader_parameter("concrete",wall.albedo_texture)
 				bays.set_shader_parameter("relief",wall.normal_texture)
 				bays.set_shader_parameter("finish",wall.roughness_texture)
 				bays.set_shader_parameter("aggregate",preload("res://scripts/studio_materials.gd").texture_for("hide"))
 				part.set_surface_override_material(i,bays)
 				residential[part] = i
-				shade_foundation(part,i)
+				shade_foundation(part,i,-.03 if market_seat else -.025)
 				break
 		if part.mesh.get_surface_count() != 1 or part.get_surface_override_material(0):
 			continue
@@ -313,7 +316,7 @@ func borrow_prop() -> Node3D:
 		return null
 	return mount
 
-func shade_foundation(part: MeshInstance3D, surface: int) -> void:
+func shade_foundation(part: MeshInstance3D, surface: int, floor_y: float) -> void:
 	# Only vertical triangles contribute. Floor diagonals would draw
 	# shadows through open corners and the apartment alley.
 	var arrays := part.mesh.surface_get_arrays(surface)
@@ -342,7 +345,7 @@ func shade_foundation(part: MeshInstance3D, surface: int) -> void:
 	shade.mesh = plane
 	shade.material_override = mat
 	shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	shade.position = Vector3(bounds.get_center().x,-.022,bounds.get_center().z)
+	shade.position = Vector3(bounds.get_center().x,floor_y+.003,bounds.get_center().z)
 	view.add_child(shade)
 	foundations.append(shade)
 
