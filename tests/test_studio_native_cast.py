@@ -288,6 +288,19 @@ def test_arrival_furniture_is_local_to_the_shot(tmp_path, filename, lead):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_civic_center_bench_has_pressed_channels(tmp_path):
+    from PIL import Image, ImageStat
+
+    closing_frame(tmp_path, "city_district_civic_center.png", "wraith-7", "--check-bench")
+    with Image.open(tmp_path / "shot-0.54.png") as shot:
+        # Inside the nearest seat, away from the border and fasteners.
+        panel = shot.crop((675, 168, 723, 211))
+        red, green, blue = ImageStat.Stat(panel).mean[:3]
+        assert blue > green > red
+        assert ImageStat.Stat(panel.convert("L")).stddev[0] > 4
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_data_vault_shadow_and_tactical_return(tmp_path):
     from PIL import Image, ImageChops, ImageStat
 

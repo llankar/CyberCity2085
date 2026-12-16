@@ -37,6 +37,19 @@ func run() -> void:
 		push_error("Missing furniture")
 		quit(1)
 		return
+	if "--check-bench" in args:
+		var panels := 0
+		var supports := 0
+		for part in furniture:
+			if not str(part.name).begins_with("west_bench_north "):
+				continue
+			var mat := part.material_override as ShaderMaterial
+			panels += int(mat.get_shader_parameter("enamel"))
+			supports += int(mat.get_shader_parameter("support"))
+		if panels != 6 or supports != 5:
+			push_error("Incomplete Civic Center bench %d / %d" % [panels,supports])
+			quit(1)
+			return
 	for part in furniture:
 		var finish := part.material_override as ShaderMaterial
 		var kind := "hide" if finish.get_shader_parameter("padded") else "alloy"

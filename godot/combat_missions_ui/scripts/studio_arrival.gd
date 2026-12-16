@@ -193,7 +193,8 @@ func begin(scene: Node) -> bool:
 func dress_scenery(stage: SubViewport) -> void:
 	# Several unrelated GLBs share the same pavement material name.
 	var floor_name := ""
-	match str(mission.handoff.get("map",{}).get("key","")):
+	var map_key := str(mission.handoff.get("map",{}).get("key",""))
+	match map_key:
 		"city-district-city-district-tech-market":
 			floor_name = "Tech market source ground"
 		"city-plaza-city-exterior-corporate-plaza":
@@ -217,10 +218,15 @@ func dress_scenery(stage: SubViewport) -> void:
 		var padded := source.resource_name in ["Lobby upholstery","Corporate lobby blue upholstery"]
 		var support := source.resource_name == "Interior service steel" and (
 			" leg" in str(part.name) or ("sofa" in str(part.name) and part.name.ends_with(" frame")))
-		if not padded and not support and source.resource_name != "Brushed equipment worktop":
+		var bench := map_key == "city-district-city-district-civic-center" and "_bench" in str(part.name)
+		var enamel := bench and source.resource_name == "Blue enamel seating"
+		support = support or (bench and source.resource_name == "Anodized frames")
+		if not enamel and not padded and not support and source.resource_name != "Brushed equipment worktop":
 			continue
 		var box := part.get_aabb()
-		if part.to_global(box.get_center()).distance_to(actor.global_position) > 8.:
+		# Use the assembly pivot so the far foot and the seat always match.
+		var anchor := part.get_parent_node_3d().global_position if bench else part.to_global(box.get_center())
+		if anchor.distance_to(actor.global_position) > 8.:
 			continue
 		var finish := ShaderMaterial.new()
 		finish.shader = preload("res://shaders/studio_furniture.gdshader")
@@ -228,6 +234,7 @@ func dress_scenery(stage: SubViewport) -> void:
 		finish.set_shader_parameter("extent",box.size*.5)
 		finish.set_shader_parameter("padded",padded)
 		finish.set_shader_parameter("support",support)
+		finish.set_shader_parameter("enamel",enamel)
 		finish.set_shader_parameter("dye",source.albedo_color)
 		finish.set_shader_parameter("finish_map",preload("res://scripts/studio_materials.gd").texture_for("hide" if padded else "alloy"))
 		part.material_override = finish

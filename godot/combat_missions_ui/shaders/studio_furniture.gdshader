@@ -8,6 +8,7 @@ uniform vec3 centre;
 uniform vec4 dye : source_color;
 uniform bool padded;
 uniform bool support;
+uniform bool enamel;
 varying vec3 point;
 varying vec3 face;
 
@@ -42,6 +43,19 @@ void fragment() {
 		float inset = 1.-smoothstep(.002,.005+aa,abs(margin-(support ? .019 : .035)));
 		float rivet = 1.-smoothstep(.008,.015+aa,length(edge-vec2(.064)));
 		hue *= (.59+.76*finish.r)*(1.-.49*inset);
+		if (enamel) {
+			// A pressed aluminium seat with shallow drainage grooves.
+			float pitch = .088;
+			float band = abs(fract(uv.y/pitch+.5)-.5)*pitch;
+			float fade = 1.-smoothstep(.004,.023,fwidth(uv.y));
+			float field = smoothstep(.074,.10,margin)*fade;
+			float groove = (1.-smoothstep(.002,.009+aa,band))*field;
+			float lip = (1.-smoothstep(.001,.005+aa,abs(band-.012)))*field;
+			float wear = smoothstep(.48,.81,finish.r);
+			hue *= .83+.38*wear+.31*lip-.61*groove;
+			hue = mix(hue,vec3(.30,.34,.36),wear*rim);
+			relief += .7*lip-2.6*groove;
+		}
 		if (support) {
 			hue *= .62+.15*step(.06,gap.y);
 		}

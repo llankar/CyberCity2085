@@ -402,7 +402,8 @@
         "42 passed, 142 deselected. Four editable rigs and GLBs rebuilt. 4 x 8 thumb crops clear. Lobby 111 frames 1920x1080.",
         "10 native and GPU tests passed, 83 deselected. 111 frames at 1920x1080, board restored at frame 101.",
         "v148: 110 passed, 165 deselected with GPU, all 122 full teams and 30 subsets passed Godot checks.",
-        "v153: 5 GPU/route tests, 6 gallery tests, 3 final selected tests passed. Four native checks including two controls passed after restricting the maps."
+        "v153: 5 GPU/route tests, 6 gallery tests, 3 final selected tests passed. Four native checks including two controls passed after restricting the maps.",
+        "v154: 5 GPU tests passed, 102 deselected. Native Civic Center and Holo Square passed. All 122 gallery hashes checked."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -449,7 +450,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/thumb143.png, cuffs143.png, checked143*.png, bare143rook.png, lobby143motion.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare144.png, lobby144.mp4, sweep144.png, bridge15v144.png",
         "E:/CyberCity2085-3d-runtime/previews/arrival-formations-01 and arrival-matrix-23, logs, handoffs and results.csv. 92 native environments. 685 picks and movement returns.",
-        "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-13/index.html, arrival-apron-verify-02 and longshot-closeup/market153.mp4, plaza153.mp4."
+        "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-13/index.html, arrival-apron-verify-02 and longshot-closeup/market153.mp4, plaza153.mp4.",
+        "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-14/index.html, arrival-bench-verify-01 and longshot-closeup/sets154.png."
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -492,7 +494,8 @@
         "Inspect skin under moving light, cuff shadows and finger profiles, especially when obscured by props. Revalidate maps.",
         "Check hair silhouette, underarm shadow and ear-to-cheek transition on the five rigs. Recheck all missions with updated rigs.",
         "Partial squads sampled once per combination. Full motion art and packaged gameplay pending.",
-        "42 strips need rework, 80 pending motion review. Check the benches and market tables next. No global art approval."
+        "42 strips need rework, 80 pending motion review. Check the benches and market tables next. No global art approval.",
+        "41 rework, 81 motion pending. Check soft planter bases and ground contact. Full campaign and packaged review pending."
       ]
     },
     {
@@ -581,7 +584,8 @@
         "7 native/return and 2 staged tests passed, 103 deselected. Native baseline 122/122, targeted rerun 7/7.",
         "14 capture tests passed. 122 camera routes, 0 errors. 122 matching still hashes. Two 111 frame returns checked by sampling.",
         "v148: 110 passed, 165 deselected with GPU, all 122 full teams and 30 subsets passed Godot checks.",
-        "v153: 5 GPU/route tests, 6 gallery tests, 3 final selected tests passed. Four native checks including two controls passed after restricting the maps."
+        "v153: 5 GPU/route tests, 6 gallery tests, 3 final selected tests passed. Four native checks including two controls passed after restricting the maps.",
+        "v154: 5 GPU tests passed, 102 deselected. Native Civic Center and Holo Square passed. All 122 gallery hashes checked."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -625,7 +629,8 @@
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-21, arrival-matrix-22, arrival-gpu-11",
         "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-12/index.html and longshot-closeup/safehouse141.mp4, lobby141.mp4",
         "E:/CyberCity2085-3d-runtime/previews/arrival-formations-01 and arrival-matrix-23, logs, handoffs and results.csv. 92 native environments. 685 picks and movement returns.",
-        "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-13/index.html, arrival-apron-verify-02 and longshot-closeup/market153.mp4, plaza153.mp4."
+        "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-13/index.html, arrival-apron-verify-02 and longshot-closeup/market153.mp4, plaza153.mp4.",
+        "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-14/index.html, arrival-bench-verify-01 and longshot-closeup/sets154.png."
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -666,7 +671,8 @@
         "Review sharp seats, counter faces and plain desks. No controller validation.",
         "44 rework, 78 motion pending. Check gloves and retest latest rigs across the gallery.",
         "Partial squads sampled once per combination. Full motion art and packaged gameplay pending.",
-        "42 strips need rework, 80 pending motion review. Check the benches and market tables next. No global art approval."
+        "42 strips need rework, 80 pending motion review. Check the benches and market tables next. No global art approval.",
+        "41 rework, 81 motion pending. Check soft planter bases and ground contact. Full campaign and packaged review pending."
       ]
     },
     {
