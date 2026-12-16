@@ -2479,3 +2479,24 @@ with the male07 profile. Both takes are 1920x1080, 24 fps and 168 frames.
 Built-in ImageGen used the original Arcade art for male07_face.png.
 
 Create a square neutral frontal facial albedo of the exact adult fictional man in this Arcade game art. Face fills image, ears almost at edges, centers of pale blue eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve lean angular cheeks, rugged square jaw, warm olive complexion, dark uneven stubble, angular cuts on cheeks, short dark cropped sides. Pull hair away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light, gray background, no clothing.
+
+### v317 - Arcade agent_male_20
+
+Kestrel, Echo and Psi-197 use the same face with separate equipment.
+The rain jacket and asymmetrical fringe follow the Arcade reference.
+The hair remains more upright and the jacket less glossy than the
+illustration. No artistic sign-off. Reviewed the GPU arrival for Echo
+and the 24 fps dialogue with and without textures. Each 1080p take
+has 168 frames. The lips check initially failed on the closing push.
+The final camera now sits a little higher and farther back and passes.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/male20_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Male20.blend reopened with 288 matching meshes and 17 bones.
+Run res://scenes/male20_studio.tscn. Capture with tests/studio_takes.gd
+and the male20 profile, with --clay for untextured evidence.
+
+Built-in ImageGen used the original Arcade art for male20_face.png.
+
+Create a square neutral frontal facial albedo of the exact adult fictional man in this Arcade game art. Face fills image, ears almost at edges, centers of dark brown eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve lean angular cheekbones, defined jaw, warm medium tan skin, subtly uneven dark stubble, straight dark brows and his distinctive narrow eyes. Pull his wet-looking black hair entirely away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light, gray background, no clothing.
