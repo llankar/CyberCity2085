@@ -35,8 +35,22 @@ void fragment() { ALBEDO = vec3(step(1.403,height) * step(height,1.485) * step(.
 		quit(1)
 		return
 	var worst := 0
-	for frame in 168:
+	var rig: Skeleton3D = actor.skeleton
+	var previous := Vector2.ZERO
+	# Include the rest pose and all 168 recorded samples, through t = 7 s.
+	for frame in 169:
 		actor.pose(frame/24.)
+		var eyes := PackedVector2Array()
+		for eye in ["EyeL", "EyeR"]:
+			var pivot := rig.to_global(rig.get_bone_global_pose(rig.find_bone(eye)).origin)
+			eyes.append(actor.camera.unproject_position(pivot))
+		var midpoint := (eyes[0] + eyes[1]) * .5
+		if not Rect2(400, 180, 90, 90).has_point(midpoint) or eyes[0].x - eyes[1].x < 44.0 \
+				or (frame > 0 and previous.distance_to(midpoint) > 5.0):
+			push_error("Oracle eye framing or camera jump at frame %s" % frame)
+			quit(1)
+			return
+		previous = midpoint
 		var counts := []
 		for show_trim in [true,false]:
 			for part in trim:
@@ -50,5 +64,5 @@ void fragment() { ALBEDO = vec3(step(1.403,height) * step(height,1.485) * step(.
 			quit(1)
 			return
 		worst = maxi(worst,counts[1]-counts[0])
-	print("ORACLE_JAW 168 lost=",worst)
+	print("ORACLE_JAW 168 lost=",worst," plus rest pose")
 	quit(1 if worst > 0 else 0)

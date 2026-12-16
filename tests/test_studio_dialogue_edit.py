@@ -33,7 +33,7 @@ def test_radio_edit_rejects_mistimed_or_scaled_master(change):
 
 REVIEWED = {
     "Longshot": ("longshot245", "agent_male_49"),
-    "Oracle": ("oracle242", "agent_male_16"),
+    "Oracle": ("oracle254", "agent_male_16"),
     "Null": ("null226", "agent_female_06"),
     "Wraith-7": ("wraith243", "robot_66"),
     "Rook": ("rook226", "agent_male_14"),
@@ -56,7 +56,7 @@ def test_radio_edit_matches_reviewed_takes():
     import numpy as np
 
     root = Path(os.environ["CYBERCITY_STUDIO_REEL_DIR"])
-    reel = _frames(root / "canal247.mp4", 576, "scale=240:136", 240, 136)
+    reel = _frames(root / "canal254.mp4", 576, "scale=240:136", 240, 136)
     offset = 0
     for actor, start, end in TAKES:
         path = root / (REVIEWED[actor][0] + ".mp4")
@@ -76,7 +76,7 @@ def test_arcade_review_matches_both_godot_passes():
     root = Path(os.environ["CYBERCITY_STUDIO_REEL_DIR"])
     portraits = Path(__file__).resolve().parents[1] / "assets/ui/portraits"
     # The panels are 592 pixels square with a 24 pixel gutter.
-    reel = _frames(root / "cast247.mp4", 840, "crop=1824:592:48:260,scale=228:74", 228, 74)
+    reel = _frames(root / "cast254.mp4", 840, "crop=1824:592:48:260,scale=228:74", 228, 74)
     for i, (actor, _, _) in enumerate(TAKES):
         name, portrait = REVIEWED[actor]
         segment = reel[i*168:(i+1)*168].astype(np.int16)

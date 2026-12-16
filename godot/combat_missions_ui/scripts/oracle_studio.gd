@@ -61,5 +61,6 @@ func pose(t: float) -> void:
 		Vector3(4.18,.88,.06),Vector3(4.39,.26,.95),Vector3(4.59,.78,.09)
 	])
 	caption.text = "Oracle  ·  Attends… J’entends sa voix." if 2.03<t and t<4.96 else ""
-	camera.position = Vector3(.22,1.5,1.36).lerp(Vector3(.11,1.53,1.032),push)
+	# Approach from the scar side, keeping the far eye visible as he turns.
+	camera.position = Vector3(.365,1.625,1.319).lerp(Vector3(.326,1.636,.982),push)
 	camera.look_at(Vector3(0,lerpf(1.435,1.49,push),.062),Vector3.UP)

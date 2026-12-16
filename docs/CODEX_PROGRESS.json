@@ -1656,7 +1656,8 @@
         "v240. 4 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md.",
         "v242. 12 passed, 353 deselected. Jaw and lining over 168 poses, native server room arrival. See cinematic_cast.md.",
         "v244. 5 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md.",
-        "v247. 6 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md."
+        "v247. 6 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md.",
+        "v254. Oracle GPU collar and jaw 2 passed. Dialogue edit 6 passed. All 840 master frames match."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend",
@@ -1731,7 +1732,15 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/dialogue247-frames.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/radio247.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast247.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/blends247.json"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/blends247.json",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle254.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle254clay.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arcade254.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/study254-2.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/canal254.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast254.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cuts254.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/dialogue254-frames.csv"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -1773,7 +1782,8 @@
         "v240. Review Null hair and collar, Oracle garment folds and robot reactor. Preserve Rook likeness.",
         "v242. Review Oracle in the next cast cut. Hair tips and shoulder silhouette still differ from Arcade.",
         "v244. Preserve Null and Rook. Check Longshot sleeve and collar relief, Oracle hair and Wraith forearm.",
-        "v247. Preserve Null and Rook. Check Oracle hair and Wraith forearm, then Longshot gaze."
+        "v247. Preserve Null and Rook. Check Oracle hair and Wraith forearm, then Longshot gaze.",
+        "v254. Hair sweep regular against agent_male_16. Review shoulder width and hair silhouette."
       ]
     },
     {

@@ -1948,3 +1948,23 @@ CYBERCITY_TEST_STUDIO_GPU=1 and pytest tests/test_studio_captures.py
 -k frame_reviews_belong. 3 passed. No full campaign or controller check.
 114 motion reviews pending, eight reworks, zero introductions approved.
 Next inspect the maintenance depot. Dialogue approvals remain 2/5.
+
+### Oracle camera and five dialogue cuts v254
+
+Compared three angles in views254.png. Moved the camera towards the
+scar. The first low orbit clipped the jaw against the raincoat. The
+higher angle keeps both eye pivots framed with no masked jaw loss at
+rest and over the 168 recorded poses. Reviewed oracle254.png,
+oracle254clay.png, arcade254.png and all four cuts in cuts254.png.
+The scar reads better. The hair crest is still too even and the
+shoulder broad compared with agent_male_16. No new artistic approval.
+
+Under E:/CyberCity2085-3d-runtime/previews/longshot-closeup use
+oracle254.mp4, oracle254clay.mp4 and study254-2.mp4 (7 seconds each),
+canal254.mp4 (24 seconds) and cast254.mp4 (35 seconds). Silent 1080p24.
+dialogue254-frames.csv verifies 840 decoded frames of cast-dialogue254.mp4.
+With CYBERCITY_TEST_STUDIO_GPU=1 run pytest tests/test_studio_native_cast.py
+-k oracle_collar_visibility (2 passed, 158 deselected). Set
+CYBERCITY_STUDIO_REEL_DIR to this directory for pytest
+tests/test_studio_dialogue_edit.py (6 passed). No full campaign test.
+Next review tactical equipment at close zoom across the five actors.
