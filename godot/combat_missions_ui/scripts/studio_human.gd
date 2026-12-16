@@ -140,10 +140,16 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 				fabric.set_shader_parameter("dye", source.albedo_color)
 				var hair := model.name.begins_with("Lock") or model.name.begins_with("Undercut")
 				fabric.set_shader_parameter("hair", hair)
+				if hair and filename == "null_studio.glb":
+					fabric.set_shader_parameter("platinum",true)
 				if model.name.begins_with("Undercut fade"):
 					fabric.set_shader_parameter("cropped",true)
-					var short_cut := filename in ["longshot_studio.glb","rook_studio.glb","oracle_studio.glb"]
+					var short_cut := filename in ["longshot_studio.glb","rook_studio.glb","oracle_studio.glb","null_studio.glb"]
 					fabric.set_shader_parameter("temple_fade",short_cut)
+					if filename == "null_studio.glb":
+						var tone := Vector3(.65,.402,.262)
+						fabric.set_shader_parameter("scalp_albedo",tone*.72)
+						fabric.set_shader_parameter("scalp_bounce",tone*.205)
 					if filename in ["rook_studio.glb","oracle_studio.glb"]:
 						var oracle := filename == "oracle_studio.glb"
 						var tone := Vector3(.565,.345,.216) if oracle else Vector3(.51,.305,.212)

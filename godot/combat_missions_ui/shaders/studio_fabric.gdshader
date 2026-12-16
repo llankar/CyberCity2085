@@ -6,6 +6,7 @@ render_mode cull_disabled;
 #include "res://shaders/studio_bump.gdshaderinc"
 uniform vec4 dye : source_color;
 uniform bool hair;
+uniform bool platinum;
 uniform bool cropped;
 uniform bool temple_fade;
 uniform vec3 scalp_albedo = vec3(.45,.239,.149);
@@ -81,6 +82,20 @@ void fragment() {
 		ROUGHNESS = .56;
 		SPECULAR = .095;
 		EMISSION = dye.rgb*rim*.39*exposure;
+		if (platinum) {
+			// A broad sheen follows the bend of the fibres instead of
+			// outlining every strand from root to tip.
+			float root = smoothstep(.015,.32,1.-UV.y);
+			vec3 along = dFdx(VERTEX)*dFdy(UV.x)-dFdy(VERTEX)*dFdx(UV.x);
+			float tilt = dot(VIEW,along)/max(length(along),1e-10);
+			float shine = 1.-smoothstep(.06,.48,abs(tilt));
+			float lightness = smoothstep(.16,.55,dye.r);
+			vec3 silver = mix(dye.rgb,vec3(.69,.61,.52),.22*lightness);
+			ALBEDO = silver*(.45+.40*root+.08*fibers)*exposure;
+			ROUGHNESS = .64;
+			SPECULAR = .052;
+			EMISSION = silver*exposure*root*(.045+.10*rim+.14*shine)*(.42+.58*lightness);
+		}
 #endif
 	} else if (ochre_tape) {
 		// Twill ribbon. Fade the exposed shoulder more than the folded ends.

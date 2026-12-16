@@ -30,7 +30,7 @@ sphere("Stud pendant",chest(0,4.51,.062),(.064,.091,.031),gold,None)
 sphere("Pendant stone",chest(0,4.51,.087),(.041,.068,.017),edge,None)
 
 silver = [material("Platinum",(.76*f,.72*f,.65*f)) for f in (.29,.56,.89,1.18,1.29)]
-scalp = undercut(tree,silver,feather=True)
+scalp = undercut(tree,silver,feather=True,close_sides=True)
 # Side part rooted in the crown. Each lock returns to the scalp above
 # the far ear. Use shorter lengths on the exposed temple.
 for i in range(442):
@@ -43,7 +43,8 @@ for i in range(442):
         arch = math.sin(math.pi*t)
         sweep = 1.10+.26*v if side > 0 else .56
         a = side*(.15+2.85*u+sweep*t*(1-u)+.10*arch*(1-u))
-        h = .95-(.86-.35*u)*t
+        # Feather the transition into the short crop above the ear.
+        h = .95-(.86-.35*u)*t+.067*v*t*t
         tuck = (.082 if side > 0 else .069)*max(0,t-.43)/.57
         x,y,z = scalp(a,h,.037+(.076+.052*v)*arch-tuck)
         path.append((x+root*(1-t)**3,y+.049*arch,z))
@@ -52,17 +53,24 @@ for i in range(442):
 # Framing locks taper past the cheek. Vary tips and highlights by
 # bundle, keeping the near eye visible even at the low opening angle.
 for i in range(355):
-    u = (i%24)/23
+    bundle = i%24
+    u = bundle/23
     v = random.uniform(-1,1)
-    depth = 1.42-.44*u+.052*v
+    # Break the curtain into overlapping locks. Fine hairs separate at
+    # the tip but stay together where the hair sweeps over the brow.
+    arc = math.sin(2.4*bundle+.6)
+    depth = 1.40-.44*u+.044*v+.052*arc
     root = .35-.11*u+.047*v
-    end = 5.62+1.04*u+.29*v+.19*math.sin(i%24)
-    wave = .065*math.sin(19*u)+.057*v
+    end = 5.98+.84*u+.153*v+.198*math.sin(1.7*bundle)
+    wave = .072*math.sin(19*u)+.043*v
+    veil = bundle in (0,3,4,10,11,16,20)
+    tone = silver[1:] if veil else silver[:4]
     lock([scalp(.23+.62*u,.02+.45*u+.035*v,.004),
-          (root-.11,8.84+.095*v,depth+.18),
+          (root-.11,8.87+.075*v+.063*arc,depth+.18),
           (-.93+wave,8.06-.51*u,depth+.27),
-          (-.59-.23*u-.83*wave,end,depth-.22+.12*v)],random.uniform(.004,.014),silver,
-         motion="Veil" if i%24 in (0,3,4,10,11,16,20) else "Fringe")
+          (-.57-.23*u-.83*wave,end,depth-.30+.062*v+.085*arc+.18*u**3)],
+         random.uniform(.003,.011 if veil else .014),tone,
+         motion="Veil" if veil else "Fringe")
 for i in range(154):
     u = random.random()
     v = random.uniform(-1,1)

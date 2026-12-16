@@ -27,13 +27,16 @@ def fringe_motion(obj):
             key.data[i].co.x = x-drop*math.sin(angle)
             key.data[i].co.z = y+drop*(1.-math.cos(angle))
         return
+    # The shorter inner fringe clears the cheek on the first beat,
+    # followed by the longer, heavier veil on its delayed curve.
+    swing = .149 if obj["motion"] == "Fringe" else .127
     for v in key.data:
         x, z, y = v.co*10
         y -= 8.1676
         weight = smooth(7.51,6.16,y)*smooth(.81,1.11,-z)*smooth(-.36,-.59,x)
         if weight:
             length = 7.51-y
-            angle = weight*(.127+.024*math.cos(15*z))
+            angle = weight*(swing+.024*math.cos(15*z))
             v.co.x -= length*math.sin(angle)*.1
             v.co.z += length*(1-math.cos(angle))*.1
             v.co.y += length*angle*.036

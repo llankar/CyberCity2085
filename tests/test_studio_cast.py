@@ -586,6 +586,37 @@ def test_short_curls_pin_roots_and_move_tips(agent):
     assert travel and .004 < max(travel) < .02
 
 
+def test_null_outer_locks_turn_back_further_than_inner_fringe():
+    from statistics import median
+
+    meshes, vectors = facial_meshes("null")
+    bends = {"Lock Veil": [], "Lock Fringe": []}
+    for name, mesh in meshes.items():
+        group = name.split(".")[0]
+        if group not in bends:
+            continue
+        attrs = mesh["primitives"][0]["attributes"]
+        # Follow a single longitude on each strand. Compare its cheek bend
+        # with the chord between the lower third and the free end.
+        strand = []
+        for point, (u, t) in zip(vectors(attrs["POSITION"], 3),
+                                 vectors(attrs["TEXCOORD_0"], 2), strict=True):
+            if u != 0:
+                continue
+            strand.append(point)
+            if t == 0:
+                _, y, z = point
+                if y < 1.45:
+                    _, h, b = strand[-1-round((len(strand)-1)/6)]
+                    _, k, c = strand[-1-round((len(strand)-1)/3)]
+                    assert k > h > y
+                    bends[group].append(z+(c-z)*(h-y)/(k-y)-b)
+                strand.clear()
+        assert not strand
+    assert min(map(len, bends.values())) >= 40
+    assert .006 < median(bends["Lock Veil"])-median(bends["Lock Fringe"]) < .016
+
+
 def test_null_fringe_moves_only_below_the_hairline():
     meshes, vectors = facial_meshes("null")
     groups = set()

@@ -539,11 +539,18 @@ def lock(points, radius, colors, *, motion=""):
     if motion in ("Veil","Fringe"):
         # A loose bend at the cheek and a smaller return at the tips.
         # Neighbours at the same depth follow the same curl.
-        phase = 9*d[2]+2*d[1]
-        for p in curve:
-            fall = smooth(7.68,5.63,p[1])
-            p[0] -= (.041+.028*math.sin(phase))*math.sin(4.4*fall)
-            p[2] += (.048+.026*math.cos(phase))*math.sin(4.1*fall)
+        phase = 8*c[2]+4*c[0]
+        for k,p in enumerate(curve):
+            fall = max(0.,(k/(len(curve)-1)-.37)/.63)
+            # Ease in at the part, then keep a free tangent at the ends.
+            turn = math.pi*fall*fall*(2-fall)
+            roll = math.sin(phase+2*d[1])
+            p[0] -= (.043+.034*math.sin(phase))*math.sin(1.16*turn)
+            p[2] += (.078+.045*roll)*math.sin(1.58*turn)
+            # Reverse the outer tips after the cheek, away from the jaw.
+            if motion == "Veil":
+                p[2] += .076*math.sin(2.32*turn+.52*roll)*fall
+            p[2] += (.062+.092*roll)*fall**4
     strand = tube("Lock",curve,radius,random.choice(colors),"Head",True)
     if motion:
         strand["motion"] = motion

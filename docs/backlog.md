@@ -1585,6 +1585,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-TACTICAL IN_PROGRESS. All five agents selected and moved after arrival on 122 maps. Restore equipment, check other actions, campaign entry points and packaging.
 - [ ] CINE-ROOK-STUDIO / CINE-MATERIALS Revoir les poches et le col de la veste Oracle a mi-distance. Verifier ensuite la silhouette du col de Rook.
 - [ ] CINE-ROOK-STUDIO / CINE-ORACLE-STUDIO v99. Revoir la coiffure et les couleurs d'Oracle, le matelassage de Null et la patine de Wraith-7.
+- [ ] CINE-NULL-STUDIO / CINE-MATERIALS v117. Affiner les racines au front et la transition vers la raie de Null. Revoir les volumes des corps en mouvement.
 - [ ] CINE-NULL-STUDIO / CINE-MATERIALS v116. Assouplir les meches trop paralleles sur le profil de Null.
 - [ ] CINE-NULL-STUDIO / CINE-MATERIALS v115. Fermer le jour sous les plaques du col et revoir la silhouette de profil.
 - [ ] CINE-NULL-STUDIO / CINE-MATERIALS v114. Revoir la hauteur du col et les plis en mouvement face au portrait Arcade.
