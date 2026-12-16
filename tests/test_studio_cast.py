@@ -611,6 +611,7 @@ def test_null_fringe_moves_only_below_the_hairline():
 
 @pytest.mark.parametrize("scene,marker", [
     ("studio_fringe", "FRINGE_DELAY_OK"),
+    ("studio_hoops", "HOOP_CLEARANCE 168 frames"),
     ("studio_question", "QUESTION_POSES_OK 168 x 3"),
 ])
 def test_dialogue_motion(scene, marker):
@@ -1331,6 +1332,26 @@ def test_null_chain_follows_both_clavicles():
                 contact, normal = min(skin, key=lambda pair: dist(pair[0], point))
                 gaps.append(sum((a-b)*n for a, b, n in zip(point, contact, normal)))
         assert gaps and 0 < min(gaps) <= max(gaps) < .003
+
+
+def test_null_collar_and_earrings_use_the_rigid_frames_in_the_motion_check():
+    doc, vectors = studio_geometry("null")
+    heights = []
+    for node in doc["nodes"]:
+        part = node["name"].split(".")[0]
+        if part not in ("Raised collar", "Collar roll", "Collar facing", "Collar lip",
+                        "Collar cord", "Collar guard", "Stud hoop"):
+            continue
+        attrs = doc["meshes"][node["mesh"]]["primitives"][0]["attributes"]
+        names = [doc["nodes"][i]["name"] for i in doc["skins"][node["skin"]]["joints"]]
+        # The bottom of the lapel follows the spine below the rigid collar.
+        bones = {names[j] for (_, y, _), js, ws in zip(vectors(attrs["POSITION"], 3),
+                 vectors(attrs["JOINTS_0"]), vectors(attrs["WEIGHTS_0"]), strict=True)
+                 if y >= 1.26 for j, w in zip(js, ws) if w > 0}
+        assert bones == ({"Head"} if part == "Stud hoop" else {"Chest"}), part
+        if part == "Collar roll":
+            heights.append(max(y for x, y, z in vectors(attrs["POSITION"], 3)))
+    assert len(heights) == 2 and all(1.51 < y < 1.53 for y in heights)
 
 
 def test_null_collar_has_recessed_cross_stitching_on_both_sides():

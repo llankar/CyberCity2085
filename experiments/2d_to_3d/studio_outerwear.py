@@ -294,7 +294,7 @@ def outfit(fabric, height, width, lining, *, quilted=False):
         # jaw and a wider weatherproof lip across the back.
         def fold(u,t,lift=0):
             a = .60+(math.pi-.60)*u
-            crease = (.021*math.sin(31*u+4*t) if quilted else
+            crease = (.021*math.sin(31*u+4*t)*smooth(1,.82,u) if quilted else
                       .028*math.sin(13*u+2*t+side*.4)*smooth(1,.83,u))*t
             radius = 1.16+width*t+crease+lift
             y = 4.62+height*t+.43*u-.43*t*math.exp(-12*u)+crease
@@ -303,6 +303,13 @@ def outfit(fabric, height, width, lining, *, quilted=False):
                 throat = math.exp(-((u-.35)/.31)**2)
                 radius -= throat*(.31+.12*math.sin(math.pi*t))
                 y -= .08*throat*math.sin(math.pi*t)
+                # Flare away from the earrings above the shoulder. The
+                # armoured side stands higher, tapering to a common nape.
+                turn = smooth(.36,.96,t)
+                stand = smooth(.035,.57,u)
+                y += turn*(.12+.365*stand+.078*side*smooth(.88,.31,u))
+                radius += throat*.182*smooth(.57,.98,t)
+                a -= .074*turn*math.exp(-u*7)
             else:
                 # Compressed roll at the shoulder and a flared lip above
                 # it. The two sides break at slightly different heights.
@@ -349,6 +356,16 @@ def outfit(fabric, height, width, lining, *, quilted=False):
         if quilted and side > 0:
             collar_guard(fold)
         if quilted:
+            # Wrap the binding over both cut edges and tuck the seam below
+            # the lip. The inside and outside have different tessellation.
+            rim = []
+            for f in np.linspace(0,1,11):
+                row = []
+                for u in np.linspace(0,1,121):
+                    x,y,z = fold(u,1-.02*f,.068*f)
+                    row.append((x,y+.063*math.sin(math.pi*f),z))
+                rim.append(row)
+            panel("Collar roll",rim,fabric,.004,reverse=side > 0)
             tube("Collar cord",[fold(u,.92,-.031) for u in np.linspace(.015,1,86)],.019,edge)
             tube("Collar lip",outer[-1],.046,fabric)
         if not quilted:
