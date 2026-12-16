@@ -585,6 +585,24 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 		return false
 	print("LOWER_GARMENTS ",identity," ",checked)
 	if identity == "null":
+		var jacket := {"Jacket":"graphite_hide", "Jacket saddle":"graphite_hide",
+			"Raised collar":"graphite_hide", "Webbing":"webbing", "Safety stripe":"ochre_tape"}
+		for label: String in jacket:
+			var matched := 0
+			for piece: MeshInstance3D in rig.get_parent().find_children(label+"*", "MeshInstance3D", true, false):
+				if str(piece.name).rstrip("0123456789._") != label:
+					continue
+				var finish := piece.material_override as ShaderMaterial
+				var kind := "hide" if jacket[label] == "graphite_hide" else "twill"
+				if not finish or not finish.get_shader_parameter(jacket[label]) or (
+						finish.get_shader_parameter("surface_data") != surfaces.texture_for(kind)):
+					push_error("Wrong Null fabric on " + str(piece.name))
+					return false
+				matched += 1
+			if matched != 2:
+				push_error("Expected paired Null garment: " + label + " got " + str(matched))
+				return false
+		print("NULL_UPPER_GARMENTS ",jacket.size()*2)
 		for label: String in ["Pocket slider", "Pocket pull", "Pocket welt", "Zip tooth"]:
 			var pieces := rig.get_parent().find_children(label+"*", "MeshInstance3D", true, false)
 			var finish := "alloy" if label in ["Pocket slider","Zip tooth"] else "hide"

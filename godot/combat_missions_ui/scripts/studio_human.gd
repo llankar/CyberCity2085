@@ -181,6 +181,10 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 							"Rain flap back","Raised collar","Lapel","Collar facing","Sleeve reinforcement"])
 					if filename == "null_studio.glb":
 						fabric.set_shader_parameter("ochre_tape",model.name.begins_with("Safety stripe"))
+						fabric.set_shader_parameter("webbing",model.name.begins_with("Webbing"))
+						fabric.set_shader_parameter("graphite_hide",kind == "hide" and
+								str(model.name).rstrip("0123456789._") in ["Jacket","Jacket wrap",
+								"Jacket saddle","Collar facing","Collar lip","Collar roll","Raised collar"])
 					if filename == "rook_studio.glb":
 						var cut := str(model.name).rstrip("0123456789._")
 						fabric.set_shader_parameter("bottle_hide",cut in ["Jacket","Jacket wrap","Jacket saddle","Jacket bracer"])

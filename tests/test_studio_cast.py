@@ -130,6 +130,7 @@ def test_tactical_studio_rigs():
     )
     log = result.stdout + result.stderr
     assert result.returncode == 0 and "ERROR:" not in log, log
+    assert "NULL_UPPER_GARMENTS 10" in log, log
     for agent in ("longshot", "rook", "oracle", "null"):
         assert f"RETARGET {agent} Idle 17" in log, log
         assert f"IDLE_CHECK {agent} " in log, log

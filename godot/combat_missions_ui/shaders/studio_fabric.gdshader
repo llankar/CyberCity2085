@@ -16,6 +16,7 @@ uniform bool feathered;
 uniform vec3 scalp_albedo = vec3(.45,.239,.149);
 uniform vec3 scalp_bounce = vec3(.072,.03824,.02384);
 uniform bool vest_hide;
+uniform bool graphite_hide;
 uniform bool bottle_hide;
 uniform bool bracer;
 uniform bool sleeve_hide;
@@ -282,6 +283,20 @@ void fragment() {
 		ALBEDO *= grain * mix(.18,1.,occlusion);
 		AO = occlusion;
 		ROUGHNESS = clamp(.1 + .83*detail.g + (nap-.5)*.11,.18,.96);
+		if (graphite_hide) {
+			// Null's coated hide has a fine pebbled finish. The crests
+			// catch the cyan strip, the valleys retain a darker matte dye.
+			vec2 bias = mat2(vec2(.8,-.6),vec2(.6,.8))*UV;
+			vec4 pores = texture(surface_data,bias*15.3);
+			float grain_tip = smoothstep(.34,.72,pores.b+.34*(detail.b-.5));
+			float cracked = 1.-smoothstep(.20,.42,detail.b+.23*(pores.r-.5));
+			float rubbed = grain_tip*smoothstep(.04,.31,detail.a+.4*pores.a)*occlusion;
+			ALBEDO *= vec3(.90,.97,.94)*(.89+.25*grain_tip-.26*cracked);
+			ALBEDO = mix(ALBEDO,vec3(.16,.134,.108),.18*rubbed);
+			ROUGHNESS = clamp(.49+.52*(detail.g-.5)+.57*(pores.g-.5)
+					+.18*cracked-.096*grain_tip+.14*(1.-occlusion),.32,.82);
+			detail.b += .71*(pores.b-.5)+.14*grain_tip-.24*cracked;
+		}
 		if (bottle_hide) {
 			vec4 pores = texture(surface_data, mat2(vec2(.6,.8),vec2(-.8,.6))*UV*12.7);
 			float worn = smoothstep(.08,.38,detail.a+.32*pores.a)*occlusion;
