@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Cinquante-cinq groupes publies et verifies jusqu'a 21eb9af19. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-INTRO IN_PROGRESS. v218. Cybercafe Wraith-7, 4 tests passes. Galerie 43, 14 reprises.
+
 - CINE-INTRO IN_PROGRESS. v217. Laboratoires Wraith-7 et Rook, 6 tests passes. Galerie 42, 15 reprises.
 
 - CINE-INTRO IN_PROGRESS. v216. Grilles Oracle et Null, socle Longshot, 6 tests passes. Galerie 40, 17 reprises.

@@ -300,6 +300,32 @@ func run() -> void:
 			return
 	var furniture: Array = intro.dressed.duplicate()
 	var bases: Array = intro.furniture_bases.duplicate()
+	if "--cafe-stations" in args:
+		var desk := stage.find_child("Batch_Occludable_gaming_nw",true,false) as MeshInstance3D
+		if not desk or bases.size() != 1 or not desk.get_surface_override_material(3):
+			push_error("Missing cafe housings or base")
+			quit(1)
+			return
+		surfaces[desk] = [3]
+		# The legs share the terminal surface. Measure their bottom corners
+		# in world space, including the nonuniform import scale.
+		var plate := bases[0] as MeshInstance3D
+		var box := plate.global_transform*plate.get_aabb()
+		var feet: Vector2 = plate.material_override.get_shader_parameter("feet")
+		var contacts_found := {}
+		for vertex: Vector3 in desk.mesh.surface_get_arrays(3)[Mesh.ARRAY_VERTEX]:
+			var point := desk.to_global(vertex)
+			if absf(point.y-box.end.y) > .001:
+				continue
+			var offset := point-box.get_center()
+			var corner := Vector2(offset.x,offset.z)
+			var gap := (corner.abs()-feet).abs()
+			if gap.x < .065 and gap.y < .065:
+				contacts_found[corner.sign()] = true
+		if contacts_found.size() != 4 or absf(box.position.y+.025) > .001:
+			push_error("Cafe desk feet outside the four contact shadows")
+			quit(1)
+			return
 	if "--clinic" in args:
 		if bases.size() != 2 or foundations.size() != 2:
 			push_error("Missing clinic bed platforms")

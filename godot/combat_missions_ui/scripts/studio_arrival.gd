@@ -283,6 +283,15 @@ func dress_scenery(stage: SubViewport) -> void:
 				or (map_key == "city-interior-cybercity-inner-07-corporate-lobby"
 				and part.name in [&"office_nw_table worktop",&"office_nw_desk worktop"])):
 			furniture_bases.append(preload("res://scripts/studio_table_base.gd").build(part,stage))
+		if map_key == "city-interior-cybercity-inner-11-cyber-cafe" and part.name == &"Batch_Occludable_gaming_nw":
+			# This batch contains the four stations and the shared desk.
+			if part.mesh.get_surface_count() == 6 and not part.get_surface_override_material(3) and part.get_active_material(3).resource_name == "Interior service steel":
+				var housing := ShaderMaterial.new()
+				housing.shader = preload("res://shaders/studio_terminal.gdshader")
+				housing.set_shader_parameter("grain",preload("res://scripts/studio_materials.gd").texture_for("alloy"))
+				part.set_surface_override_material(3,housing)
+				dressed_surfaces[part] = 3
+				furniture_bases.append(preload("res://scripts/studio_table_base.gd").build(part,stage))
 		if map_key == "city-industrial-city-industrial-power-substation":
 			industrial.dress_switchgear(part)
 		# The west wall cuts across the lens. The rack behind it has

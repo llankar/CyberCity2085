@@ -222,6 +222,20 @@ def test_arrival_pavement_under_cutaway(tmp_path, filename, actor):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_cafe_terminal_backs_and_desk_return(tmp_path):
+    from PIL import Image, ImageStat
+
+    closing_frame(tmp_path, "cybercity_inner_11_cyber_cafe.png", "wraith-7",
+                  "--cafe-stations", "--return-frame")
+    with Image.open(tmp_path / "shot-2.1.png") as shot:
+        # Rear face of the screen immediately to the right of Wraith.
+        panel = shot.crop((1470, 210, 1690, 334)).convert("RGB")
+        assert sum(b > 95 and g > r+38 and b > g for r, g, b in panel.getdata()) > 90
+        assert ImageStat.Stat(panel.convert("L")).stddev[0] > 7
+    assert (tmp_path / "shot-tactical.png").is_file()
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_control_center_desk_contacts_and_return(tmp_path):
     from PIL import Image, ImageStat
 
