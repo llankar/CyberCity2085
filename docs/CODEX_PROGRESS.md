@@ -2,7 +2,7 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
-**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Cinquante-huit groupes publies et verifies jusqu'a f7167a103. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Cinquante-neuf groupes publies et verifies jusqu'a 33cf9e892. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
 - CINE-INTRO IN_PROGRESS. v232. Longshot au viaduc 08, bordure en beton et cadrage. 404 rayons, 6 tests passes. Voir cinematic_cast.md. Revoir Rook sur la place inondee 09.
 
