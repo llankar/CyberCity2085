@@ -623,6 +623,12 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 		if not part or not part.material_override.get_shader_parameter("surface_data"):
 			return false
 		var drill: bool = label in ["Trousers","Field pocket","Pocket flap"]
+		if part.material_override.get_shader_parameter("glove") != (label == "Gloves"):
+			push_error(identity+" incorrect glove finish on "+label)
+			return false
+		if label == "Gloves" and part.material_override.get_shader_parameter("surface_data") != surfaces.texture_for("hide"):
+			push_error(identity+" missing glove leather")
+			return false
 		if part.material_override.get_shader_parameter("trousers") != drill:
 			return false
 		if drill and part.material_override.get_shader_parameter("surface_data") != surfaces.texture_for("twill"):

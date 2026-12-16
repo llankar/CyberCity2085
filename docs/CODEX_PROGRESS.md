@@ -2,7 +2,9 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
-**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Trente-six groupes publies et verifies jusqu'a 32bbb19ef. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Trente-sept groupes publies et verifies jusqu'a 4f1e72e27. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+
+- CINE-MATERIALS / CINE-TACTICAL IN_PROGRESS. v142. Grain du cuir des gants sur quatre humains. Comparatif de Longshot a 3,7 s. 15 tests passes.
 
 - CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v141. Sept planches remplacees. Deux fondus controles par echantillonnage, 0/122 validations artistiques finales.
 

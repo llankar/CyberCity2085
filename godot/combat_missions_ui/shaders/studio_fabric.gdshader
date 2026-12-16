@@ -20,6 +20,7 @@ uniform bool webbing;
 uniform bool ochre_tape;
 uniform bool plate;
 uniform bool leather;
+uniform bool glove;
 uniform bool waxed;
 uniform bool rubber;
 uniform bool trousers;
@@ -137,6 +138,21 @@ void fragment() {
 		SPECULAR = .22;
 		RIM = .12;
 		NORMAL = studio_bump(VERTEX,NORMAL,weave,.00021);
+	} else if (glove) {
+		// Inherited rest UVs are in metres. Cross the two scales so that
+		// finer pores stay attached through the hand's curl blend shape.
+		vec4 grain = texture(surface_data,UV*13.);
+		vec4 pores = texture(surface_data,mat2(vec2(.6,.8),vec2(-.8,.6))*UV*26.);
+		float contact = clamp(COLOR.r,.25,1.);
+		float crease = 1.-smoothstep(.17,.48,grain.b);
+		float wear = smoothstep(.08,.38,grain.a+.24*pores.a)*contact;
+		float grain_height = grain.b+.37*(pores.b-.5)-.14*crease;
+		vec3 hide = dye.rgb*(.41+.43*grain.r+.32*(pores.r-.5));
+		ALBEDO = mix(hide,vec3(.17,.13,.115),.13*wear)*contact*(1.-.22*crease);
+		ROUGHNESS = clamp(.50+.32*(grain.g-.44)+.28*(pores.g-.44)+.1*crease-.17*wear,.39,.87);
+		SPECULAR = .29;
+		AO = contact;
+		NORMAL = studio_bump(VERTEX,NORMAL,grain_height,.000038);
 	} else if (trousers) {
 		// Unrolled legs use metres. Filter out the individual strands in
 		// the broad dye layer so they don't form a second, oversized weave.

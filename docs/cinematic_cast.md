@@ -971,3 +971,7 @@ Native baseline across 92 GLBs and 122 missions logged 610 moves, 610 cover retu
 ### Arrival gallery v141
 
 Seven new three-frame sheets join 115 earlier ones. This mixed gallery does not certify the latest cast across the entire campaign. Inspected every sixth frame and the fade boundary in both new 1920x1080 24 fps captures. Rook and Longshot remain visible through the approach, with the board restored at frame 101. Gloves look smooth. Safehouse cushions have sharp corners and the lobby floor blurs below the tables. The controller warning persists. No artistic sign-off.
+
+### Glove leather v142
+
+The four human rigs retain their rest-space UVs under Curl and Relax. The glove shader uses two scales of leather and a softer specular response than the adjacent guard. The first relief setting looked deeply cracked, so the final height scale is 0.000038. Compare Longshot before (left) and after (right) in gloves142.png at the same lobby pose. Both v141 videos predate the change. The 37th batch was confirmed at 4f1e72e27. GitHub accepted the 54.90 MB Null asset with a size warning.

@@ -10,7 +10,7 @@
     "historical_actions_are_archived": true,
     "next_action": "No remaining work in the active Windows release scope."
   },
-  "cinematic_goal_git": {"status": "IN_PROGRESS", "rule": "After each checkpoint push every complete chronological group of five existing commits to origin/main. Keep partial groups local. Never pad a batch.", "verified_batch_heads": ["75a5fe1a0", "dabc50d72", "f718c2853", "94f6c1ae8", "718afb682", "54446199d", "820a602ef", "3e9082a79", "2cf6c612a", "156f89d48", "b16006c24", "acec31d8a", "58d9ffb9c", "662f13d52", "3bd0e56a8", "869f45629", "50adcff10", "6a5450e21", "ef1499543", "6c9416a9b", "a3fbeca05", "535b8b28c", "4010798bc", "5e0a1df27", "5914d3c3e", "494819a5d", "d22bb1f8b", "96a6ebac0", "0bdc1026b", "d82aeaa6d", "e6774ea24", "ce51e83a4", "f2ceccd0b", "99e8e65b1", "1f748ac8a", "32bbb19ef"]},
+  "cinematic_goal_git": {"status": "IN_PROGRESS", "rule": "After each checkpoint push every complete chronological group of five existing commits to origin/main. Keep partial groups local. Never pad a batch.", "verified_batch_heads": ["75a5fe1a0", "dabc50d72", "f718c2853", "94f6c1ae8", "718afb682", "54446199d", "820a602ef", "3e9082a79", "2cf6c612a", "156f89d48", "b16006c24", "acec31d8a", "58d9ffb9c", "662f13d52", "3bd0e56a8", "869f45629", "50adcff10", "6a5450e21", "ef1499543", "6c9416a9b", "a3fbeca05", "535b8b28c", "4010798bc", "5e0a1df27", "5914d3c3e", "494819a5d", "d22bb1f8b", "96a6ebac0", "0bdc1026b", "d82aeaa6d", "e6774ea24", "ce51e83a4", "f2ceccd0b", "99e8e65b1", "1f748ac8a", "32bbb19ef", "4f1e72e27"]},
   "tasks": [
     {
       "id": "CINE-MATERIALS",
@@ -135,7 +135,8 @@
         "29 Oracle tests passed, 125 deselected in isolated Godot project. 32/32 native checks including all 28 Oracle leads.",
         "39 targeted GPU tests passed 127 deselected. Matrix 19 five Rook leads passed. Earlier combined run 264 passed 1 failed on the uniform floor assumption, fixed and 12 capture tests passed separately.",
         "GPU stance, floor, cover, rotation selection: 19 passed, 147 deselected. Matrix 20, 10/10 native entries verified, 50 moves, 50 cover returns, 300 route stops.",
-        "38 GPU and geometry tests passed, 132 deselected. Four profile tests cover both legs. Full native matrix started."
+        "38 GPU and geometry tests passed, 132 deselected. Four profile tests cover both legs. Full native matrix started.",
+        "15 tests passed, 157 deselected. Rig checks for four glove surfaces, blend shapes and GPU rotation. Latest lobby GPU return logged."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -206,7 +207,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cinch133.png, fold-oracle133.png, cast-five-v134.mp4 and arcade-five-v134.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/darts137.png, cast-turntable137.mp4, cast-five-v137.mp4, arcade-five-v137.png. Batch 36 verified at 32bbb19ef.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/feet138.png, cast-turntable138.mp4 and arrival-matrix-20/results.csv",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/boots139.png, cast-turntable139.mp4 and spin-check139.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/boots139.png, cast-turntable139.mp4 and spin-check139.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/gloves142.png and final142-3.7.png"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -271,7 +273,8 @@
         "Refine biceps, oilskin texture and lower body. No final art approval.",
         "Refresh Rook map strips, refine individual leg silhouettes and transitions. Remaining 44 background concerns, full campaign and art validation open.",
         "Refresh full matrix after movement changes. Review lower body fabric and shoe shapes in motion. Wraith stance unchanged. Art open.",
-        "Validate the full tactical matrix and close boot flex under motion. Current dialogue crops predate boots. Controller untested."
+        "Validate the full tactical matrix and close boot flex under motion. Current dialogue crops predate boots. Controller untested.",
+        "Check individual fingers in motion and cuff transition on all four humans. Wraith uses his own mechanical material."
       ]
     },
     {
@@ -364,7 +367,8 @@
         "GPU stance, floor, cover, rotation selection: 19 passed, 147 deselected. Matrix 20, 10/10 native entries verified, 50 moves, 50 cover returns, 300 route stops.",
         "38 GPU and geometry tests passed, 132 deselected. Four profile tests cover both legs. Full native matrix started.",
         "7 native/return and 2 staged tests passed, 103 deselected. Native baseline 122/122, targeted rerun 7/7.",
-        "14 capture tests passed. 122 camera routes, 0 errors. 122 matching still hashes. Two 111 frame returns checked by sampling."
+        "14 capture tests passed. 122 camera routes, 0 errors. 122 matching still hashes. Two 111 frame returns checked by sampling.",
+        "15 tests passed, 157 deselected. Rig checks for four glove surfaces, blend shapes and GPU rotation. Latest lobby GPU return logged."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -406,7 +410,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/feet138.png, cast-turntable138.mp4 and arrival-matrix-20/results.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/boots139.png, cast-turntable139.mp4 and spin-check139.png",
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-21, arrival-matrix-22, arrival-gpu-11",
-        "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-12/index.html and longshot-closeup/safehouse141.mp4, lobby141.mp4"
+        "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-12/index.html and longshot-closeup/safehouse141.mp4, lobby141.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/gloves142.png and final142-3.7.png"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -444,7 +449,8 @@
         "Refresh full matrix after movement changes. Review lower body fabric and shoe shapes in motion. Wraith stance unchanged. Art open.",
         "Validate the full tactical matrix and close boot flex under motion. Current dialogue crops predate boots. Controller untested.",
         "Review sharp seats, counter faces and plain desks. No controller validation.",
-        "44 rework, 78 motion pending. Check gloves and retest latest rigs across the gallery."
+        "44 rework, 78 motion pending. Check gloves and retest latest rigs across the gallery.",
+        "Check individual fingers in motion and cuff transition on all four humans. Wraith uses his own mechanical material."
       ]
     },
     {
