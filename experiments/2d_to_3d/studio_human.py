@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 import bpy
-from studio_cloth_detail import reinforce, shade_clothing
+from studio_cloth_detail import reinforce, shade_clothing, trouser_grain
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -466,8 +466,9 @@ def shell(name, condition, mat, thickness):
                 ease = smooth(1.75,2.4,abs(x))*(.008+.036*stress)
             else:
                 stress = bell((y+3.83)/.71)+.64*bell((y+1.45)/.72)
-                q = 15*y+4*abs(x)+3.6*z+1.52*math.sin(3*y+4*abs(x))
-                ease = smooth(-6,-4.8,y)*smooth(.6,-.6,y)*(.013+.046*stress)
+                # Folds fan from the back of the knee and taper up the thigh.
+                q = 13*y+5*abs(x)+3.6*z+1.52*math.sin(3*y+4*abs(x))+.45*x
+                ease = smooth(-6,-4.8,y)*smooth(.6,-.6,y)*(.017+.078*stress)
             shifts.append(v.normal.copy()*.1*ease*(1+.6*math.sin(q)+.21*math.cos(1.9*q)))
         for v, shift in zip(obj.data.vertices, shifts):
             v.co += shift
@@ -476,7 +477,8 @@ def shell(name, condition, mat, thickness):
     if name not in ("Trousers","Jacket"):
         apply(obj, "SUBSURF", levels=1)
     if name == "Trousers":
-        reinforce(obj,grid,tube,apply,material,position)
+        trouser_grain(obj)
+        reinforce(obj,grid,tube,apply,material,position,actor)
     return obj
 
 

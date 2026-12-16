@@ -5,11 +5,72 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 
-def reinforce(obj, grid, tube, apply, material, position):
+def trouser_grain(obj):
+    """Unroll each leg around the bind-pose centreline, cutting at the inseam."""
+    data = obj.data
+    layer = data.uv_layers.active.data
+    for face in data.polygons:
+        sign = 1 if face.center.x > 0 else -1
+        angles = []
+        for i in face.loop_indices:
+            x, depth, h = data.vertices[data.loops[i].vertex_index].co
+            # The knee is forward of the ankle and hip in the relaxed stance.
+            centre = .158 - .164*(h-.44776)
+            forward = .032*max(0., 1-abs(h-.44776)/.40)
+            a = math.atan2(-depth-forward, sign*x-centre)
+            angles.append((i, a, h))
+        # Unwrap the handful of triangles spanning the angular discontinuity.
+        origin = angles[0][1]
+        for i, a, h in angles:
+            angle = origin + math.remainder(a-origin, math.tau)
+            layer[i].uv = (.083*angle + .21*sign, h)
+
+
+def thigh_pocket(tree, grid, tube, apply, material, position, actor):
+    """Fit the field pocket to the outer right thigh, clear of the hip bend."""
+    flap_color = {"Rook": (.012,.054,.041), "Longshot": (.052,.026,.067),
+                  "Null": (.023,.028,.043), "Oracle": (.071,.071,.036)}
+    fabric = material("Pocket drill", (.024,.03,.044))
+    trim = material("Pocket facing", flap_color[actor])
+    thread = material("Saddle thread", (.13,.128,.116))
+
+    def surface(u, v, lift=0):
+        y = -2.72 + 1.53*v + .11*u**4*(1-2*v) - .08*u
+        z = .17 - .11*v + .56*u
+        hit = tree.ray_cast(position(-4,y,z), Vector((1,0,0)))[0]
+        if hit is None or hit.x > -.12:
+            raise ValueError(f"Unfitted pocket at {y},{z}")
+        belly = (1-u**4)*math.sin(math.pi*v)
+        fold = .023*math.sin(11*v+3*u+.8*math.sin(6*u))
+        return hit.x*10 - .038 - belly*(.094+fold) - lift, y, z
+
+    def flap(u, v, lift=0):
+        return surface(u, .7 + .32*v + .088*u*u*(1-v), .058+lift+.025*(1-v))
+
+    for label, fn, dye in [("Field pocket",surface,fabric), ("Pocket flap",flap,trim)]:
+        rows = [[fn(u,v) for u in np.linspace(-1,1,25)] for v in np.linspace(0,1,21)]
+        panel = grid(label,rows,dye)
+        layer = panel.data.uv_layers.active.data
+        for loop in panel.data.loops:
+            p = panel.data.vertices[loop.vertex_index].co
+            layer[loop.index].uv = (-p.y,p.z)
+        apply(panel,"SOLIDIFY",thickness=.005,offset=-1)
+        for u in (-.91,.91):
+            tube("Field welt",[fn(u,v,.009) for v in np.linspace(.055,.945,25)],.012,thread,None)
+        tube("Field welt",[fn(u,.07,.009) for u in np.linspace(-.92,.92,32)],.012,thread,None)
+    tab = grid("Pocket tab",[[flap(u,v,.036) for u in np.linspace(-.16,.16,7)]
+                             for v in np.linspace(-.29,.87,17)],fabric)
+    apply(tab,"SOLIDIFY",thickness=.004,offset=-1)
+    for v in (.54,.69):
+        tube("Pocket tack",[flap(u,v,.043) for u in np.linspace(-.14,.14,9)],.012,thread,None)
+
+
+def reinforce(obj, grid, tube, apply, material, position, actor):
     # Trace the actual outer trousers. Both patches and their stitching
     # inherit the same thigh / shin interpolation as the underlying cloth.
     tree = BVHTree.FromPolygons([v.co for v in obj.data.vertices],
                                 [p.vertices[:] for p in obj.data.polygons])
+    thigh_pocket(tree,grid,tube,apply,material,position,actor)
     canvas = material("Waxed canvas", (.016,.023,.032))
     cord = material("Gunmetal thread", (.086,.094,.102))
     for sign in (-1,1):

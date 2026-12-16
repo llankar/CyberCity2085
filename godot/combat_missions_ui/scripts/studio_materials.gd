@@ -14,6 +14,8 @@ static func texture_for(kind: String) -> Texture2D:
 	return textures[kind]
 
 static func garment(part: String, actor: String) -> String:
+	if part == "Pocket tab":
+		return "hide"
 	if part.begins_with("Sole") or part.begins_with("Boot strap"):
 		return "rubber"
 	if part.begins_with("Knee reinforcement") or part.begins_with("Knee pleat"):

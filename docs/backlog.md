@@ -1637,6 +1637,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-WRAITH-7-STUDIO Review the robot's final ground contact and other transitions.
 - [ ] CINE-TACTICAL Verifier les chutes en mission et detailler les semelles visibles de face.
 - [ ] CINE-MATERIALS Revoir la maille des pantalons au genou en mouvement et en gros plan.
+- [ ] CINE-MATERIALS Verifier la vue tactique au retour et les ombres sur Data Vault.
 - [ ] CINE-INTRO Corriger le sommet roux des cheveux de Null en plongee.
 - [ ] CINE-INTRO Corriger le contraste peau et tempes en lumiere tactique. Verification artistique globale ouverte.
 - [ ] CINE-INTRO Verifier les yeux et le retour des expressions a la pose de combat.

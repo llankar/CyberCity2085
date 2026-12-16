@@ -668,6 +668,37 @@ def studio_geometry(agent):
 
 
 @pytest.mark.parametrize("agent", ["rook", "oracle", "null", "longshot"])
+def test_trouser_wrap_and_field_pocket(agent):
+    doc, vectors = studio_geometry(agent)
+    nodes = {n["name"]: n for n in doc["nodes"] if "mesh" in n}
+
+    def attributes(node):
+        return doc["meshes"][node["mesh"]]["primitives"][0]["attributes"]
+
+    attrs = attributes(nodes["Trousers"])
+    # Godot reads one minus the Blender V coordinate. The wear gradient
+    # must stay centred on the knee, even on the inside of a bent leg.
+    rings = {-1: [], 1: []}
+    for (x, y, _), (u, v) in zip(vectors(attrs["POSITION"], 3),
+                                  vectors(attrs["TEXCOORD_0"], 2), strict=True):
+        assert abs(v + y - 1) < 1e-5
+        if abs(y - .58) < .035:
+            rings[-1 if x < 0 else 1].append(u)
+    for ring in rings.values():
+        assert .48 < max(ring) - min(ring) < .62
+
+    for label, count in (("Field pocket", 1), ("Pocket flap", 1), ("Field welt", 6),
+                         ("Pocket tab", 1), ("Pocket tack", 2)):
+        pieces = [n for name, n in nodes.items() if name.split(".")[0] == label]
+        assert len(pieces) == count
+        for node in pieces:
+            attrs = attributes(node)
+            bones = [doc["nodes"][i]["name"] for i in doc["skins"][node["skin"]]["joints"]]
+            assert {bones[j[0]] for j in vectors(attrs["JOINTS_0"])} == {"ThighR"}
+            assert all(w[0] > .999 for w in vectors(attrs["WEIGHTS_0"]))
+
+
+@pytest.mark.parametrize("agent", ["rook", "oracle", "null", "longshot"])
 def test_boot_tread_contact_and_grain(agent):
     doc, vectors = studio_geometry(agent)
     for side in "LR":

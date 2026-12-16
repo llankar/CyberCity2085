@@ -11,6 +11,7 @@ uniform bool plate;
 uniform bool leather;
 uniform bool waxed;
 uniform bool rubber;
+uniform bool trousers;
 uniform sampler2D surface_data : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float density = 4.0;
 
@@ -48,6 +49,24 @@ void fragment() {
 		SPECULAR = .095;
 		EMISSION = dye.rgb*rim*.39*exposure;
 #endif
+	} else if (trousers) {
+		// Unrolled legs use metres. Filter out the individual strands in
+		// the broad dye layer so they don't form a second, oversized weave.
+		vec4 yarn = texture(surface_data, UV*density);
+		vec2 worn_uv = mat2(vec2(.8,.6),vec2(-.6,.8))*UV;
+		float mottling = textureLod(surface_data,worn_uv*1.72,4.).r-.5;
+		float contact = clamp(COLOR.r,.25,1.);
+		float knee = 1.-smoothstep(.04,.18,abs(UV.y-.552));
+		float wear = clamp(.18 + .44*knee + 1.4*mottling,0.,1.)*contact;
+		float shade = .64 + .53*(yarn.r-.5) + .55*mottling;
+		ALBEDO = dye.rgb*shade*mix(.24,1.,contact)*mix(vec3(1.),vec3(1.38,1.29,1.18),wear);
+		AO = contact;
+		ROUGHNESS = clamp(yarn.g-.14*wear+.44*mottling,.45,.96);
+		SPECULAR = .19;
+		RIM = .12;
+		RIM_TINT = .65;
+		NORMAL = studio_bump(VERTEX,NORMAL,yarn.b,.00016);
+		EMISSION = dye.rgb*rim*.04*contact;
 	} else {
 		vec4 detail = texture(surface_data, UV*density);
 		float occlusion = clamp(COLOR.r, .25, 1.);

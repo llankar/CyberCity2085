@@ -382,9 +382,16 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 		push_error("Expected 20 lower garment parts, found " + str(checked))
 		return false
 	print("LOWER_GARMENTS ",identity," ",checked)
-	for label in ["BootL","BootR","Gloves","Jacket","Trousers"]:
+	for label in ["BootL","BootR","Gloves","Jacket","Trousers","Field pocket","Pocket flap","Pocket tab"]:
 		var part := rig.get_parent().find_child(label,true,false) as MeshInstance3D
 		if not part or not part.material_override.get_shader_parameter("surface_data"):
+			return false
+		var drill: bool = label in ["Trousers","Field pocket","Pocket flap"]
+		if part.material_override.get_shader_parameter("trousers") != drill:
+			return false
+		if drill and part.material_override.get_shader_parameter("surface_data") != surfaces.texture_for("twill"):
+			return false
+		if label == "Pocket tab" and not part.material_override.get_shader_parameter("leather"):
 			return false
 		if identity == "oracle" and label == "Jacket":
 			var canvas := preload("res://scripts/studio_materials.gd").texture_for("canvas")
