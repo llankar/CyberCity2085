@@ -33,6 +33,8 @@ const POSTURES := {
 }
 var posture: Vector4
 var rest_shift := Vector3.ZERO
+var departure_pose := {}
+var departure_hips := Vector3.ZERO
 var hand_props: Node3D
 var arrival := false
 var arrival_transform := Transform3D.IDENTITY
@@ -136,12 +138,14 @@ func aim(label: String, rest: Vector3, direction: Vector3, motion: Basis) -> voi
 
 # The battlefield seeks Walk by distance. During stance subtract exactly
 # that distance so the planted boot stays still in world space.
-func stride(side: String, sign_x: float, phase: float) -> void:
-	var cycle := float(get_parent().get_meta("walk_cycle_distance",1.0))
-	var ankle := Legs.ankle_at(phase,sign_x,cycle/BODY_SCALE,.123,.071)
-	plant(side,sign_x,ankle)
-	if rigify:
-		return
+func start_walk() -> void:
+	stance.departure = 0.
+	departure_hips = target.get_bone_pose_position(target.find_bone("Pelvis"))
+	for label in ["Pelvis","Spine","Chest","Neck","Head","ArmL","ArmR","ForearmL","ForearmR"]:
+		var index := target.find_bone(label)
+		departure_pose[index] = target.get_bone_pose_rotation(index)
+
+func swing_arm(side: String, sign_x: float, phase: float) -> void:
 	var swing := sign_x*cos(phase)
 	var chest := delta_basis("Chest")
 	aim("Arm"+side,Vector3(.123*sign_x,-.176,.003),chest*Vector3(.27*sign_x,-1,-.38*swing-.16),chest)
@@ -262,10 +266,9 @@ func catalogue_pose(impact: float) -> void:
 			rotate_joint(label,motion)
 	for side: String in ["L","R"]:
 		var sign_x := 1.0 if side == "L" else -1.0
-		if walking:
-			stride(side,sign_x,phase)
-			if not rigify and not (arrival and side == "R"):
-				continue
+		if walking and not rigify and not (arrival and side == "R"):
+			swing_arm(side,sign_x,phase)
+			continue
 		var upper := point("Forearm"+side)-point("Arm"+side)
 		var lower := point("Hand"+side)-point("Forearm"+side)
 		# Scanned agents have a crossed-arm bind correction inside their clips.
@@ -306,6 +309,18 @@ func catalogue_pose(impact: float) -> void:
 		aim("Thigh"+side,Vector3(.074*sign_x,-.433,.032),point("Shin"+side)-point("Thigh"+side),base)
 		aim("Shin"+side,Vector3(.061*sign_x,-.377,-.032),point("Foot"+side)-point("Shin"+side),base)
 		rotate_joint("Foot"+side,delta_basis("Foot"+side))
+
+	if walking and stance.departure < .25 and not arrival:
+		var mix_weight := smoothstep(0.,.25,stance.departure)
+		target.set_bone_pose_position(pelvis,departure_hips.lerp(target.get_bone_pose_position(pelvis),mix_weight))
+		for index: int in departure_pose:
+			var start: Quaternion = departure_pose[index]
+			target.set_bone_pose_rotation(index,start.slerp(target.get_bone_pose_rotation(index),mix_weight))
+	if walking:
+		var cycle := float(get_parent().get_meta("walk_cycle_distance",1.0))
+		for side in ["L","R"]:
+			var s := 1. if side == "L" else -1.
+			plant(side,s,stance.first_step(phase,s,cycle/BODY_SCALE,.123,.071,.202))
 
 	if player.assigned_animation == "Death":
 		settle(player.current_animation_position/player.get_animation("Death").length)

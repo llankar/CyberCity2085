@@ -197,6 +197,12 @@ func review() -> void:
 	motion.seek(sample*motion.current_animation_length,true)
 	robot_driver.sync_pose()
 	print("RETARGET wraith-7 ",clip," ",robot_driver.parts.size())
+	if shot.is_empty() or "--departure" in OS.get_cmdline_user_args():
+		cast.append(robot_driver)
+		var result := await departure(field,stage,cast,shot)
+		field.free()
+		get_tree().quit(result)
+		return
 	if floor_check:
 		cast.append(robot_driver)
 		var code := await floor_sheet(stage,camera,cast,shot)
@@ -211,6 +217,57 @@ func review() -> void:
 			return
 	field.free()
 	get_tree().quit()
+
+func contact_point(driver: Node, side: String) -> Vector3:
+	if driver is Robot:
+		return driver.source.to_local(driver.parts["Foot"+side].to_global(Vector3(0,-.064,0)))
+	var index: int = driver.target.find_bone("Foot"+side)
+	var delta: Transform3D = driver.target.get_bone_global_pose(index)*driver.target.get_bone_global_rest(index).affine_inverse()
+	return (delta*Vector3(.219 if side=="L" else -.219,.00076,0))*Adapter.BODY_SCALE
+
+func departure(field: Node, stage: SubViewport, cast: Array[Node], path: String) -> int:
+	var points := {}
+	var peak := 0.
+	var jump := 0.
+	for driver in cast:
+		driver.set_process(false)
+		var actor := driver.get_parent()
+		if "--rear" in OS.get_cmdline_user_args():
+			actor.rotation.y = PI
+		actor.set_meta("studio_driver",driver)
+		actor.set_meta("walk_phase",0.)
+		driver.player.play("Idle")
+		driver.player.pause()
+		driver.player.seek(.1,true)
+		driver.sync_pose(.4)
+		points[driver] = [contact_point(driver,"L"),contact_point(driver,"R")]
+		driver.player.play("Walk")
+	for i in 49:
+		for driver in cast:
+			field._seek_distance_cycle(driver.get_parent(),driver.player,"Walk","walk_phase",0. if i==0 else 1./48.,1.)
+			driver.sync_pose()
+			var left := contact_point(driver,"L")+Vector3.BACK*(i/48.)
+			var right := contact_point(driver,"R")+Vector3.BACK*(i/48.)
+			if i==0:
+				jump = maxf(jump,left.distance_to(points[driver][0]))
+				jump = maxf(jump,right.distance_to(points[driver][1]))
+			if i == 12:
+				points[driver][1] = right
+			if i == 36:
+				points[driver][0] = left
+			if i <= 12 or i >= 36:
+				peak = maxf(peak,left.distance_to(points[driver][0]))
+			if i >= 12 and i <= 36:
+				peak = maxf(peak,right.distance_to(points[driver][1]))
+			if minf(left.y,right.y) < -.002 or (i == 6 and right.y < .05):
+				print("STEP_HEIGHT ",i," ",left," ",right)
+				return 1
+		if not path.is_empty():
+			await RenderingServer.frame_post_draw
+			if stage.get_texture().get_image().save_png(path+"%03d.png"%i) != OK:
+				return 1
+	print("FIRST_STEP ",cast.size()," ",jump," ",peak)
+	return 0 if cast.size()==5 and jump<.002 and peak<.002 else 1
 
 func floor_sheet(stage: SubViewport, camera: Camera3D, cast: Array[Node], path: String) -> int:
 	# Side elevation at 400 px per metre. Local ground is row 300 in each strip.

@@ -2,7 +2,9 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
-**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Dix-neuf groupes publies et verifies jusqu'a ef1499543. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Vingt groupes publies et verifies jusqu'a 6c9416a9b. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+
+- CINE-TACTICAL IN_PROGRESS. Depart de marche v62. Les cinq agents quittent leur pose avec un premier appui fixe. Derive sous 0,02 mm sur Police Records et Ruined Downtown. Vues de dos et trois quarts. 136 tests passes, 16 hors selection.
 
 - CINE-TACTICAL IN_PROGRESS. Postures tactiques v61. Appuis et respiration des quatre humains. 33 positions par agent, derive de cheville sous 1 mm et aucun saut du bassin en entree de flexion. 133 tests et 3 retours en mission passes.
 

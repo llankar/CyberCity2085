@@ -3,6 +3,23 @@
 var crouch := 0.
 var cover_start := 0.
 var previous: StringName
+var departure := INF
+
+# Enter the distance-driven cycle at mid-stance. The left foot stays
+# planted until the right lands. Only change track width in the air.
+func first_step(phase: float, sign_x: float, distance: float, width: float,
+		height: float, standing_width: float) -> Vector3:
+	var foot := ankle_at(phase,sign_x,distance,width,height)
+	if departure >= .75:
+		return foot
+	if sign_x > 0.:
+		foot.x = lerpf(standing_width,width,smoothstep(.25,.75,departure))
+	elif departure < .25:
+		var rise := departure*4.
+		foot.x = -lerpf(standing_width,width,smoothstep(0.,1.,rise))
+		foot.z = distance*(.5*smoothstep(0.,1.,rise)-departure)
+		foot.y = height+.068*pow(sin(PI*rise),2)
+	return foot
 
 static func impact(player: AnimationPlayer) -> float:
 	if player.assigned_animation != "Hit":
@@ -11,6 +28,8 @@ static func impact(player: AnimationPlayer) -> float:
 	return smoothstep(0.,.21,t)*(1.-smoothstep(.21,.89,t))
 
 func cover_weight(player: AnimationPlayer, delta: float) -> float:
+	if player.assigned_animation != "Walk":
+		departure = INF
 	if player.assigned_animation == "CoverStudy":
 		if previous != "CoverStudy":
 			cover_start = crouch if previous == "Hit" else 0.

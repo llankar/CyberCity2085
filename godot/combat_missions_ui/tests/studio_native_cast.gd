@@ -94,11 +94,20 @@ static func verify(scene, capture: String = "") -> bool:
 		var start_3d := actor.position
 		var step: Vector2 = field.cell_to_world(Vector2i(1,0))-field.cell_to_world(Vector2i.ZERO)
 		token.play_action("move",start+step)
-		token.position += step*.25
 		field.sync_environment_actor(scene._unit_tokens,key)
 		var player: AnimationPlayer = field.actor_animation_player(key)
 		var driver: Node = actor.get_meta("studio_driver")
 		driver.sync_pose()
+		var planted := foot_point(driver,"L")
+		var drift := 0.
+		for i in range(1,9):
+			token.position = start+step*(i/32.)
+			field.sync_environment_actor(scene._unit_tokens,key)
+			driver.sync_pose()
+			drift = maxf(drift,planted.distance_to(foot_point(driver,"L")))
+		print("PLANTED ",key," ",drift)
+		if drift > .002:
+			return false
 		if not actor.visible or player.assigned_animation != "Walk" or not actor.position.is_equal_approx(start_3d+Vector3.RIGHT*.25) or actor.basis.z.dot(Vector3.RIGHT) < .99:
 			push_error("Wrong stride "+key+" "+str(actor.position-start_3d)+" "+str(actor.basis.z))
 			return false

@@ -10,7 +10,7 @@ rendered comparison before signing off each agent.
 and publish the oldest five unpublished commits to origin/main in one
 fast-forward push. Repeat for each complete group of five. Keep any
 remainder local until the next group is ready. Verify the remote tip.
-The first nineteen groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef, 3e9082a79, 2cf6c612a, 156f89d48, b16006c24, acec31d8a, 58d9ffb9c, 662f13d52, 3bd0e56a8, 869f45629, 50adcff10, 6a5450e21 and ef1499543.
+The first twenty groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef, 3e9082a79, 2cf6c612a, 156f89d48, b16006c24, acec31d8a, 58d9ffb9c, 662f13d52, 3bd0e56a8, 869f45629, 50adcff10, 6a5450e21, ef1499543 and 6c9416a9b.
 
 The five named tactical appearances in game/combat/godot_bridge.py match the
 five characters in the current roster. tests/test_studio_cast.py calls
@@ -638,3 +638,7 @@ Four pad cuts and individual toe profiles extend the existing wardrobe. Reversed
 ### Individual tactical resting poses v61
 
 Longshot and Null lean on opposite legs. Rook lowers his centre of gravity and raises his gaze. Oracle keeps one hand up. The shoulder position sets the reach of the relaxed elbow. A previous attempt put the hand too close to the coat at cover entry. Preserve the last hip offset into the crouch and solve both feet at their original targets. Arrival staging retains the catalogue pose. The review scene samples 33 phases per human, checking loop closure, hip motion, ankle position and orientation, and continuity at cover entry. Maximum measured ankle error was under 0.001 mm in rig space. Reviewed front and quarter views and sampled the 84-frame transition reel. Walk departure still needs separate review. The standalone display reported a controller calibration warning during capture.
+
+### Tactical first step v62
+
+The regular cycle began with a quarter-cell lead and trailing offset. Start studio actors at mid-stance, use a short first swing and narrow the stance only when each foot is airborne. Blend the upper body from the previous pose. Wraith now rests with both feet level. Arrival playback retains its own distance sampling. The cast review uses 49 distance samples across one cycle. The mission test measures the supporting foot in world space at eight increments over the first quarter cell. Police Records and Ruined Downtown each passed with five agents under both renderers. Maximum measured drift was 0.017 mm. One dummy-renderer material error did not reproduce on GPU. Review the two angles at half speed in first-step-62.mp4. The rear view still shows flat, uniform panels on Wraith. Stopping and turning require separate work.

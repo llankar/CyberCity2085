@@ -1171,7 +1171,15 @@ func _seek_distance_cycle(actor: Node3D, player: AnimationPlayer, clip: StringNa
 	var phase := float(actor.get_meta(phase_key, 0.0))
 	phase = fposmod(phase + distance / period * length, length)
 	player.pause()
-	player.seek(phase, true)
+	var sample := phase
+	if clip == "Walk" and actor.has_meta("studio_driver"):
+		var driver: Node = actor.get_meta("studio_driver")
+		if not driver.arrival:
+			if is_inf(driver.stance.departure):
+				driver.start_walk()
+			driver.stance.departure = minf(.75,driver.stance.departure+distance/period)
+			sample = fposmod(phase+.25*length,length)
+	player.seek(sample, true)
 	actor.set_meta(phase_key, phase)
 
 
