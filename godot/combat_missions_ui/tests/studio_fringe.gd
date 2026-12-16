@@ -21,6 +21,23 @@ func review() -> void:
 					quit(1)
 					return
 		if actor == "oracle":
+			# Check both reversals and seek backwards into the first.
+			var first : Array[float] = []
+			for time in [1.38,4.64,1.38]:
+				shot.pose(time)
+				var weights : Array[float] = []
+				for lock: MeshInstance3D in shot.fringe:
+					if lock.name.begins_with("Lock Sweep"):
+						weights.append(lock.get_blend_shape_value(lock.find_blend_shape_by_name("Sway")))
+				print("ORACLE_SWEEP ",time," ",weights)
+				if weights.size() != 5 or weights.max()-weights.min() < .05:
+					quit(1)
+					return
+				if time == 1.38:
+					if not first.is_empty() and first != weights:
+						quit(1)
+						return
+					first = weights
 			var maxima := {}
 			var times := {}
 			for frame in range(30,49):

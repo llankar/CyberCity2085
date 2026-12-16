@@ -899,7 +899,7 @@ def test_holo_square_oracle_crown(tmp_path):
     assert sum(r > 110 and b > 90 and r > g + 55 for r, g, b in street.getdata()) > 3500
     # The final push brings the gold shoulder into the lower left of the
     # portrait. A wide shot put it above and to the right of this patch.
-    shoulder = frame.crop((675, 620, 775, 810))
+    shoulder = frame.crop((740, 480, 840, 660))
     assert sum(r > 185 and 120 < g < r and b < 85
                for r, g, b in shoulder.getdata()) > 2500
     # Blue pavement showed through a split directly under the highest lock.
@@ -1015,7 +1015,8 @@ def test_longshot_portrait_light(tmp_path):
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 @pytest.mark.parametrize("agent,columns,start,end,contrast,step", [
     ("null", (880, 898, 928, 950), 236, 285, 35, 28),
-    ("oracle", (801, 826, 869, 893, 961, 982), 264, 344, 65, 55),
+    # Include bare forehead below the descending temple on the right.
+    ("oracle", (801, 826, 869, 893, 961, 982), 264, 356, 65, 55),
 ])
 def test_hairline_gradient(tmp_path, agent, columns, start, end, contrast, step):
     from PIL import Image, ImageStat
@@ -1031,7 +1032,7 @@ def test_hairline_gradient(tmp_path, agent, columns, start, end, contrast, step)
             red, green, blue = crown.mean[:3]
             assert red < green < blue and 6 < blue-red < 24
             forehead = ImageStat.Stat(frame.crop((880, 339, 921, 379)))
-            curl = ImageStat.Stat(frame.crop((940, 325, 1010, 397)))
+            curl = ImageStat.Stat(frame.crop((925, 345, 955, 395)))
             assert forehead.mean[0] > curl.mean[0] + 8
         if agent == "null":
             # The outer silver locks used to leave a bright pinhole

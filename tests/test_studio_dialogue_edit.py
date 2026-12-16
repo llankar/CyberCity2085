@@ -33,7 +33,7 @@ def test_radio_edit_rejects_mistimed_or_scaled_master(change):
 
 REVIEWED = {
     "Longshot": ("longshot277", "agent_male_49"),
-    "Oracle": ("oracle276", "agent_male_16"),
+    "Oracle": ("oracle295", "agent_male_16"),
     "Null": ("null226", "agent_female_06"),
     "Wraith-7": ("wraith284", "robot_66"),
     "Rook": ("rook226", "agent_male_14"),
@@ -49,8 +49,8 @@ def test_review_sheet(tmp_path):
     root = Path(os.environ["CYBERCITY_STUDIO_REEL_DIR"])
     output = tmp_path / "cast.png"
     with pytest.raises(ValueError):
-        review_sheet(root / "canal284.mp4", output)
-    review_sheet(root / "cast284.mp4", output)
+        review_sheet(root / "canal295.mp4", output)
+    review_sheet(root / "cast295.mp4", output)
     with Image.open(output) as sheet:
         assert sheet.size == (1480, 1480)
         grid = np.asarray(sheet.convert("RGB"), dtype=float)
@@ -74,11 +74,22 @@ def _frames(path, count, filters, width, height):
 
 
 @pytest.mark.skipif(not os.getenv("CYBERCITY_STUDIO_REEL_DIR"), reason="requires exported studio reels")
+def test_oracle_blink_shades_lid_without_losing_catchlight():
+    root = Path(os.environ["CYBERCITY_STUDIO_REEL_DIR"])
+    path = root / (REVIEWED["Oracle"][0] + ".mp4")
+    eye = _frames(path, 168, "crop=80:30:840:410", 80, 30)
+    # Cool rim light formed a white line below the near eye during closure.
+    assert (eye[30:34, :, :, 2] > 100).sum() < 5
+    for frame in (28, 35):
+        assert eye[frame, :, :, 2].max() > 200
+
+
+@pytest.mark.skipif(not os.getenv("CYBERCITY_STUDIO_REEL_DIR"), reason="requires exported studio reels")
 def test_radio_edit_matches_reviewed_takes():
     import numpy as np
 
     root = Path(os.environ["CYBERCITY_STUDIO_REEL_DIR"])
-    reel = _frames(root / "canal284.mp4", 576, "scale=240:136", 240, 136)
+    reel = _frames(root / "canal295.mp4", 576, "scale=240:136", 240, 136)
     offset = 0
     for actor, start, end in TAKES:
         path = root / (REVIEWED[actor][0] + ".mp4")
@@ -98,7 +109,7 @@ def test_arcade_review_matches_both_godot_passes():
     root = Path(os.environ["CYBERCITY_STUDIO_REEL_DIR"])
     portraits = Path(__file__).resolve().parents[1] / "assets/ui/portraits"
     # The panels are 592 pixels square with a 24 pixel gutter.
-    reel = _frames(root / "cast284.mp4", 840, "crop=1824:592:48:260,scale=228:74", 228, 74)
+    reel = _frames(root / "cast295.mp4", 840, "crop=1824:592:48:260,scale=228:74", 228, 74)
     for i, (actor, _, _) in enumerate(TAKES):
         name, portrait = REVIEWED[actor]
         segment = reel[i*168:(i+1)*168].astype(np.int16)

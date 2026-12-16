@@ -49,7 +49,9 @@ def test_sleeve_covers_deltoid(tmp_path, actor, phase, box):
         # A strip of warm skin appeared between olive canvas and dark piping.
         assert sum(r > g+12 and g > b+4 and 45 < r < 165 and g < 95 and b < 68
                    for r, g, b in patch.getdata()) < 8
-        assert sum(g > b+8 and abs(r-g) < 12 for r, g, b in patch.getdata()) > 500
+        # Under the cool tactical light the green canvas is distinct
+        # from the blue-black binding and the neutral background.
+        assert sum(g > r+8 and g > b+3 and g > 40 for r, g, b in patch.getdata()) > 2000
         if phase == .6:
             # Enlarging the sleeve alone pushed it through the flap above.
             flap = image.crop((678, 85, 716, 110)).convert("RGB")

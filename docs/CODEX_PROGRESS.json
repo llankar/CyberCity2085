@@ -196,7 +196,8 @@
         "v225-226. Initial suite 287 passed, 62 skipped. GPU selection 21 passed. Geometry selection 5 passed. No failures. Separate runs overlap.",
         "v277. 22 passed plus corrected RoundedOpen inventory rerun passed, 7 reel tests passed. See cinematic_cast.md.",
         "v284. 29 focused Godot and mesh tests plus 8 edit tests passed.",
-        "v290. 24 passed and one silhouette failure, then 2 passed after fixing calibration. 8 edit tests passed."
+        "v290. 24 passed and one silhouette failure, then 2 passed after fixing calibration. 8 edit tests passed.",
+        "v295. 64 passed 4 failed then 6 passed 1 failed then 1 passed. 9 edit tests passed."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -316,7 +317,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast-dialogue226.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/group277.png, canal277.mp4, cast277.mp4, inspect275.json",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/handpair284.png, wraith284.mp4, wraith284clay.mp4, group284.png, canal284.mp4 and inspect284.json",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rear285/collar290.png, rear285/before292.log, inspect290.json, proof290, final290.log, trial290/jersey.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rear285/collar290.png, rear285/before292.log, inspect290.json, proof290, final290.log, trial290/jersey.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/turn291.png, blink295.png, group295.png, cuts295.png, canal295.mp4, oracle295.mp4, oracle295clay.mp4, dialogue295-frames.csv, edit295.log, final291.log, final295.log, gradient295.log"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -428,7 +430,8 @@
         "v226. Maintain covered arms and torsos. Review cuffs, folds and collar in the remaining map arrivals with current models.",
         "v277. Review rear collar, hair silhouette and mechanical shoulder finishes. No additional artistic approvals.",
         "v284. Review napes and clothing motion. No new artistic approvals.",
-        "v290. Review hair motion and remaining human and mechanical expressions. No new artistic approval."
+        "v290. Review hair motion and remaining human and mechanical expressions. No new artistic approval.",
+        "v295. Review speech and reactions on the five-agent cut. No new artistic approvals."
       ]
     },
     {
@@ -1734,7 +1737,8 @@
         "v247. 6 passed, 840 decoded full-length frames matched. 576 short cut frames compared. See cinematic_cast.md.",
         "v254. Oracle GPU collar and jaw 2 passed. Dialogue edit 6 passed. All 840 master frames match.",
         "v277. 22 passed plus corrected RoundedOpen inventory rerun passed, 7 reel tests passed. See cinematic_cast.md.",
-        "v282. 30 samples checked by test_batch_samples_match_individual_takes, passed. Wraith full MP4 identical."
+        "v282. 30 samples checked by test_batch_samples_match_individual_takes, passed. Wraith full MP4 identical.",
+        "v295. 64 passed 4 failed then 6 passed 1 failed then 1 passed. 9 edit tests passed."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend",
@@ -1819,7 +1823,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cuts254.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/dialogue254-frames.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/group277.png, canal277.mp4, cast277.mp4, inspect275.json",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/proof280 and wraith282/wraith_ssim.txt"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/proof280 and wraith282/wraith_ssim.txt",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/turn291.png, blink295.png, group295.png, cuts295.png, canal295.mp4, oracle295.mp4, oracle295clay.mp4, dialogue295-frames.csv, edit295.log, final291.log, final295.log, gradient295.log"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -1864,7 +1869,8 @@
         "v247. Preserve Null and Rook. Check Oracle hair and Wraith forearm, then Longshot gaze.",
         "v254. Hair sweep regular against agent_male_16. Review shoulder width and hair silhouette.",
         "v277. Review rear collar, hair silhouette and mechanical shoulder finishes. No additional artistic approvals.",
-        "v282. Check rear neck seam and Wraith dark wrist finish. Multi-scene resource warning at exit."
+        "v282. Check rear neck seam and Wraith dark wrist finish. Multi-scene resource warning at exit.",
+        "v295. Review speech and reactions on the five-agent cut. No new artistic approvals."
       ]
     },
     {

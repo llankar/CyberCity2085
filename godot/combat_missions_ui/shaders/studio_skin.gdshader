@@ -11,6 +11,7 @@ uniform vec3 complexion = vec3(.51,.305,.212);
 uniform float bounce = .11;
 uniform vec3 lid_center;
 uniform float lid_closure;
+uniform float socket_shade = 0.;
 uniform float opening = 0.0;
 uniform vec2 lip_center = vec2(.5,.706);
 uniform float portrait_width = .295;
@@ -206,6 +207,18 @@ void fragment(){
 	SPECULAR += .093*temple;
 	ALBEDO *= 1.-.94*sheltered;
 	SPECULAR *= 1.-sheltered;
+#ifndef TACTICAL
+	// Occlusion on the inward-facing lip of the eyelid. The eyeball
+	// has a separate material so the catchlight stays visible.
+	if (socket_shade > 0.) {
+		vec2 lid = vec2(abs(UV.x-lid_center.x)-lid_center.z,UV.y-lid_center.y);
+		float waterline = (1.-smoothstep(.055,.105,abs(lid.x)))*(1.-smoothstep(.023,.055,abs(lid.y-.012)));
+		float socket = socket_shade*waterline*(1.-smoothstep(.21,.76,dot(NORMAL,VIEW)));
+		ALBEDO *= 1.-.64*socket;
+		EMISSION *= 1.-.58*socket;
+		SPECULAR *= 1.-.92*socket;
+	}
+#endif
 #ifdef TACTICAL
 	// Broaden highlights under the overhead sun, especially on the brow.
 	ROUGHNESS = max(ROUGHNESS,.76);

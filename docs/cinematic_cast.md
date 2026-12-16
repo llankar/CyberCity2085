@@ -2229,3 +2229,36 @@ shutdown resource warnings persist. No packaged or live campaign run.
 0/122 intros approved. Earlier 122/122 headless map run predates pose
 changes. Next review hair in turns, then outstanding expression and
 intro reviews. No change to Rook or Null.
+
+### v295 - Oracle sweep and eyelid shading
+
+Godot offsets Oracle's swept locks by rest height (up to 55 ms). The
+first peak precedes the curl by two frames. Seeking back to 1.38 s
+reproduces all five weights exactly (fringe291.log). The head turn in
+turn291.png exposed a bright stripe during blinks. The globe mask and
+flat face in eyes292.png and skin292.png located it on the lid. Occlude
+grazing surfaces locally in Oracle's dialogue skin only. blink295.png
+compares before and after. The iris catchlight remains at frames 28/35.
+The v291 clay take is unchanged by skin shading and linked as v295.
+
+With Godot on PATH and CYBERCITY_TEST_STUDIO_GPU=1, pytest on
+tests/test_longshot_studio.py tests/test_studio_cast.py and
+tests/test_studio_native_cast.py -k 'test_dialogue_motion or oracle or
+reviewed_studio_closeup or studio_clothing_covers' gave 64 passes and
+4 failures (315 deselected). Inspected arm2950.png and arm2951.png:
+the canvas is greener than red and blue under tactical light. Kept the
+skin check and replaced the old olive sample with a green canvas check.
+Moved the gold tab and curl samples onto the visible details in
+holo295.png and curl295.png. Focused rerun 6 passed, 1 failed at the
+right temple. Extended the strip 12 px down to reach forehead, keeping
+the contrast and step limits. Last hairline retest passed. No skips.
+No full rerun after these changes. SDL gamepad warnings persist.
+
+Set CYBERCITY_STUDIO_REEL_DIR to the preview directory and
+CYBERCITY_STUDIO_PROOF_DIR to proof295. All 9 tests in
+tests/test_studio_dialogue_edit.py passed. Reviewed group295.png and
+cuts295.png, 840/840 frames matched cast-dialogue295.mp4. Five editable
+models and five animated studies with clay and portrait comparisons.
+2/5 looks approved, 0/9 tasks complete. Previous 122/122 headless map
+loads predate pose changes. 0/122 intros approved. No packaged or live
+campaign run. Next inspect mouth closures and reactions across cuts.

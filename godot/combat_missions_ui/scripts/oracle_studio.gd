@@ -30,6 +30,7 @@ func _ready() -> void:
 		add_child(bounce)
 		bounce.look_at(Vector3(.117,1.394,.129),Vector3.UP)
 	setup_human("oracle_studio.glb", Vector2(.5,.727), .367, Color("#ffb553"))
+	skin.set_shader_parameter("socket_shade",1.)
 
 func pose(t: float) -> void:
 	settle_curl(t,1.26,4.53)
