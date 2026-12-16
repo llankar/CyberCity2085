@@ -259,6 +259,9 @@ var _native_fog: ImageTexture
 var _native_move_markers: MultiMeshInstance3D
 var _native_marker_cells: Array[Vector2i] = []
 var _environment_uvs := PackedVector2Array()
+var _render_window := Rect2(Vector2.ZERO, Vector2.ONE)
+var _full_camera_position := Vector3.ZERO
+var _full_camera_size := 52.0
 var environment_quarter_turns := 0
 var _actor_models: Dictionary = {}
 var _actor_root := ""
@@ -275,6 +278,36 @@ const ENVIRONMENT_STANDARD_MAX_PIXELS_PER_CELL := 80
 const ENVIRONMENT_HIGH_MAX_PIXELS_PER_CELL := 128
 const ENVIRONMENT_HIGH_QUALITY_SAMPLE_SCALE := 1.6
 const ENVIRONMENT_RESOLUTION_STEP := 8
+
+
+# Keep the grid in full-map UVs. Only the orthographic render and its
+# matching draw/pick coordinates move into the visible window.
+func _update_render_window(magnification: float, budget: Vector2) -> void:
+	var camera := _environment_view.get_camera_3d()
+	if camera == null or camera.projection != Camera3D.PROJECTION_ORTHOGONAL:
+		return
+	var screen := get_viewport_rect().size
+	# Keep a margin for panning and cover the entire display even at 4K.
+	var coverage := maxf(1.0, maxf(screen.x / budget.x, screen.y / budget.y) * (1.8 if quality >= 2 else 1.15))
+	var span := 1.0 / clampf(magnification / coverage, 1.0, 512.0)
+	var center := Vector2(.5, .5)
+	if span < 1.0:
+		var focus := get_global_transform_with_canvas().affine_inverse() * (screen * .5)
+		var grid := Transform2D(_u_axis, _v_axis, iso_origin)
+		var projection := Transform2D(_environment_uvs[1] - _environment_uvs[0],
+			_environment_uvs[3] - _environment_uvs[0], _environment_uvs[0])
+		center = projection * (grid.affine_inverse() * focus)
+	var window := Rect2(center - Vector2.ONE * span * .5, Vector2.ONE * span)
+	if window == _render_window:
+		return
+	_render_window = window
+	var offset := center - Vector2(.5, .5)
+	var aspect := float(GRID_COLS) / GRID_ROWS
+	camera.size = _full_camera_size * span
+	camera.position = _full_camera_position + camera.basis * Vector3(offset.x * aspect, -offset.y, 0) * _full_camera_size
+	if _actor_models.is_empty():
+		_environment_view.render_target_update_mode = SubViewport.UPDATE_ONCE
+	queue_redraw()
 
 
 func _update_environment_resolution() -> void:
@@ -296,6 +329,8 @@ func _update_environment_resolution() -> void:
 		# Keep extra samples at close zoom so the canvas does not soften actor edges.
 		pixels_per_cell *= ENVIRONMENT_HIGH_QUALITY_SAMPLE_SCALE
 		max_pixels_per_cell = ENVIRONMENT_HIGH_MAX_PIXELS_PER_CELL
+	var budget := Vector2(GRID_COLS, GRID_ROWS) * max_pixels_per_cell
+	_update_render_window(pixels_per_cell / max_pixels_per_cell, budget)
 	# Keep render allocation bounded even at extreme manual magnification.
 	pixels_per_cell = minf(pixels_per_cell, max_pixels_per_cell)
 	var rounded := ceili(pixels_per_cell / ENVIRONMENT_RESOLUTION_STEP) * ENVIRONMENT_RESOLUTION_STEP
@@ -468,6 +503,7 @@ func _draw_fog_of_war() -> void:
 func rotate_environment(steps: int) -> void:
 	environment_quarter_turns = posmod(environment_quarter_turns + steps, 4)
 	var camera := _environment_view.get_camera_3d()
+	_update_render_window(1.0, Vector2(_environment_view.size))
 	camera.position = camera.position.rotated(Vector3.UP, steps * PI * .5)
 	camera.look_at(Vector3.ZERO)
 	_update_environment_uvs(camera)
@@ -478,6 +514,8 @@ func rotate_environment(steps: int) -> void:
 
 
 func _update_environment_uvs(camera: Camera3D) -> void:
+	_full_camera_position = camera.position
+	_full_camera_size = camera.size
 	_environment_uvs.clear()
 	# Sample the projected ground rectangle so elevated objects gain depth
 	# while ground positions still match the existing tactical grid.
@@ -538,7 +576,7 @@ func weapon_muzzle_position(key: String, tokens: Dictionary, sample_time := 0.22
 
 func _environment_point_to_world(point: Vector3) -> Vector2:
 	var camera := _environment_view.get_camera_3d()
-	var pixel := camera.unproject_position(point) / Vector2(_environment_view.size)
+	var pixel := _render_window.position + _render_window.size * (camera.unproject_position(point) / Vector2(_environment_view.size))
 	var projection := Transform2D(_environment_uvs[1] - _environment_uvs[0],
 		_environment_uvs[3] - _environment_uvs[0], _environment_uvs[0])
 	return uv_to_world(projection.affine_inverse() * pixel)
@@ -574,7 +612,7 @@ func pick_native_combatant(screen_point: Vector2) -> Node2D:
 	var uv := Transform2D(_u_axis, _v_axis, iso_origin).affine_inverse() * world
 	var projection := Transform2D(_environment_uvs[1] - _environment_uvs[0],
 		_environment_uvs[3] - _environment_uvs[0], _environment_uvs[0])
-	var pixel := (projection * uv) * Vector2(_environment_view.size)
+	var pixel := ((projection * uv) - _render_window.position) / _render_window.size * Vector2(_environment_view.size)
 	var camera := _environment_view.get_camera_3d()
 	var start := camera.project_ray_origin(pixel)
 	var end := start + camera.project_ray_normal(pixel) * camera.far
@@ -1339,11 +1377,11 @@ func _draw_map() -> void:
 	var texture_corners := PackedVector2Array([Vector2.ZERO, Vector2.RIGHT, Vector2.ONE, Vector2.DOWN])
 	var quad := PackedVector2Array()
 	if _environment_view != null:
-		# Draw the full orthographic image so geometry can rise above the projected ground border.
+		# Map the cropped camera image back onto the full tactical grid.
 		var projection := Transform2D(_environment_uvs[1] - _environment_uvs[0],
 			_environment_uvs[3] - _environment_uvs[0], _environment_uvs[0]).affine_inverse()
 		for corner in texture_corners:
-			quad.append(uv_to_world(projection * corner))
+			quad.append(uv_to_world(projection * (_render_window.position + corner * _render_window.size)))
 		draw_polygon(quad, PackedColorArray([Color.WHITE]), texture_corners, _environment_view.get_texture())
 		return
 	for corner in texture_corners:

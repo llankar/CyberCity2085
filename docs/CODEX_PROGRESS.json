@@ -609,7 +609,8 @@
         "v225-226. Initial suite 287 passed, 62 skipped. GPU selection 21 passed. Geometry selection 5 passed. No failures. Separate runs overlap.",
         "v246. Tactical zoom, 2 passed, 155 deselected. Ten PNGs verified in ZIP. See cinematic_cast.md.",
         "v248. 122/122 fresh native returns. 42 passed, 116 deselected. Separate projection check NOT VERIFIED.",
-        "Manual zoom. 56 recovery tests passed with Godot 4.6.3, native_zoom_regression passed for four rotations, GPU server room Rook pick passed at 4.2167 and zoom out to 0.1."
+        "Manual zoom. 56 recovery tests passed with Godot 4.6.3, native_zoom_regression passed for four rotations, GPU server room Rook pick passed at 4.2167 and zoom out to 0.1.",
+        "Close render window. Godot native_zoom_regression passed for four rotations, screen center and allocation. GPU picking 5/5 in server room. Oracle at 3.8, Rook at 4.2167."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -706,7 +707,10 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/tactical-zoom/CyberCity-zoom-tactique.zip",
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-25/results.csv",
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-25/run.log",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/zoom251.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/zoom251.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare252.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/detail-oracle.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/team252.png"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -795,7 +799,7 @@
         "v226. Maintain covered arms and torsos. Review cuffs, folds and collar in the remaining map arrivals with current models.",
         "v246. Inspect arrival-matrix-25 results when complete. Review props occluding subjects at low camera angles.",
         "v248. Recheck collapsed overpass opening and refresh projection evidence independently.",
-        "Improve pixelated close views without increasing render allocation."
+        "Check close-range scenery texture quality and projection on other maps."
       ]
     },
     {

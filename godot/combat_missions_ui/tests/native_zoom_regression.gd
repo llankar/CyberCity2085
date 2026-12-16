@@ -75,6 +75,16 @@ func run() -> void:
 		var anchor: Vector2 = combat._camera.position + offset / reference
 		for step in range(40):
 			combat._zoom_at(cursor, 1.12)
+		# The internal board can be much larger than the actual display.
+		var screen_center: Vector2 = field.get_viewport_rect().size * .5
+		var focus: Vector2 = field.get_global_transform_with_canvas().affine_inverse() * screen_center
+		var center_3d := camera.project_position(Vector2(viewport.size) * .5, 10.0)
+		if camera.size >= 52.0 or field._environment_point_to_world(center_3d).distance_to(focus) > .05:
+			push_error("Close orthographic window missed the screen center")
+			passed = false
+		if viewport.size.x > field.GRID_COLS * field.ENVIRONMENT_HIGH_MAX_PIXELS_PER_CELL:
+			push_error("Close render exceeded the viewport budget")
+			passed = false
 		var ratio: float = combat._camera.zoom.x / reference
 		if not is_equal_approx(ratio, pow(1.12, 40)) or anchor.distance_to(combat._camera.position + offset / combat._camera.zoom.x) > .01:
 			push_error("Manual zoom stopped or lost cursor anchor")

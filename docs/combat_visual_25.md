@@ -121,3 +121,12 @@ L’audit des ressources recense 251 références disposant d’une version haut
 ## Passe suivante : animations directionnelles partielles
 
 Les constats précédents sur l’absence d’atlas décrivent la passe historique. Quatre atlas réels sont maintenant intégrés : agent en manteau, ennemi standard, power armor et robot de combat ; 192 frames pour l’attente et la marche dans huit directions. Les autres actions, références et véhicules restent à compléter. Le prototype procédural rejeté n’est pas utilisé. Voir [couverture et preuves natives](combat_directional_animation.md).
+
+### Gros plan tactique 3D
+
+Quand la carte entiere depasse la resolution disponible, la camera
+orthographique recadre le rendu autour de la zone visible. Le dessin
+et la selection appliquent la meme transformation. Le budget de rendu
+reste fixe au maximum de chaque niveau de qualite. Le test Godot
+`tests/native_zoom_regression.gd` controle le centre, les rotations,
+la taille du rendu et le retour au zoom de reference.
