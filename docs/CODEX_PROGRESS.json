@@ -355,7 +355,10 @@
         "docs/cinematic_arrival_review.csv",
         "godot/combat_missions_ui/tests/studio_camera_routes.gd",
         "godot/combat_missions_ui/shaders/studio_furniture.gdshader",
-        "godot/combat_missions_ui/shaders/studio_apron.gdshader"
+        "godot/combat_missions_ui/shaders/studio_apron.gdshader",
+        "godot/combat_missions_ui/scripts/studio_planting.gd",
+        "godot/combat_missions_ui/shaders/studio_planter.gdshader",
+        "godot/combat_missions_ui/shaders/studio_soil.gdshader"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -403,7 +406,8 @@
         "10 native and GPU tests passed, 83 deselected. 111 frames at 1920x1080, board restored at frame 101.",
         "v148: 110 passed, 165 deselected with GPU, all 122 full teams and 30 subsets passed Godot checks.",
         "v153: 5 GPU/route tests, 6 gallery tests, 3 final selected tests passed. Four native checks including two controls passed after restricting the maps.",
-        "v154: 5 GPU tests passed, 102 deselected. Native Civic Center and Holo Square passed. All 122 gallery hashes checked."
+        "v154: 5 GPU tests passed, 102 deselected. Native Civic Center and Holo Square passed. All 122 gallery hashes checked.",
+        "v155: 8 passed with GPU, 100 deselected. Four native map checks passed. Verified 122 gallery hashes."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -451,7 +455,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare144.png, lobby144.mp4, sweep144.png, bridge15v144.png",
         "E:/CyberCity2085-3d-runtime/previews/arrival-formations-01 and arrival-matrix-23, logs, handoffs and results.csv. 92 native environments. 685 picks and movement returns.",
         "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-13/index.html, arrival-apron-verify-02 and longshot-closeup/market153.mp4, plaza153.mp4.",
-        "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-14/index.html, arrival-bench-verify-01 and longshot-closeup/sets154.png."
+        "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-14/index.html, arrival-bench-verify-01 and longshot-closeup/sets154.png.",
+        "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-15/index.html, arrival-planting-verify-01, longshot-closeup/holo155.mp4 and civic155.mp4."
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -495,7 +500,8 @@
         "Check hair silhouette, underarm shadow and ear-to-cheek transition on the five rigs. Recheck all missions with updated rigs.",
         "Partial squads sampled once per combination. Full motion art and packaged gameplay pending.",
         "42 strips need rework, 80 pending motion review. Check the benches and market tables next. No global art approval.",
-        "41 rework, 81 motion pending. Check soft planter bases and ground contact. Full campaign and packaged review pending."
+        "41 rework, 81 motion pending. Check soft planter bases and ground contact. Full campaign and packaged review pending.",
+        "Holo Square wall and Civic Center soft paving remain visible. 40 rework, 82 pending motion review. No artistic signoff."
       ]
     },
     {
@@ -540,7 +546,10 @@
         "godot/combat_missions_ui/tests/studio_walk_hem.gd",
         "docs/cinematic_arrival_review.csv",
         "godot/combat_missions_ui/shaders/studio_furniture.gdshader",
-        "godot/combat_missions_ui/shaders/studio_apron.gdshader"
+        "godot/combat_missions_ui/shaders/studio_apron.gdshader",
+        "godot/combat_missions_ui/scripts/studio_planting.gd",
+        "godot/combat_missions_ui/shaders/studio_planter.gdshader",
+        "godot/combat_missions_ui/shaders/studio_soil.gdshader"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -585,7 +594,8 @@
         "14 capture tests passed. 122 camera routes, 0 errors. 122 matching still hashes. Two 111 frame returns checked by sampling.",
         "v148: 110 passed, 165 deselected with GPU, all 122 full teams and 30 subsets passed Godot checks.",
         "v153: 5 GPU/route tests, 6 gallery tests, 3 final selected tests passed. Four native checks including two controls passed after restricting the maps.",
-        "v154: 5 GPU tests passed, 102 deselected. Native Civic Center and Holo Square passed. All 122 gallery hashes checked."
+        "v154: 5 GPU tests passed, 102 deselected. Native Civic Center and Holo Square passed. All 122 gallery hashes checked.",
+        "v155: 8 passed with GPU, 100 deselected. Four native map checks passed. Verified 122 gallery hashes."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -630,7 +640,8 @@
         "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-12/index.html and longshot-closeup/safehouse141.mp4, lobby141.mp4",
         "E:/CyberCity2085-3d-runtime/previews/arrival-formations-01 and arrival-matrix-23, logs, handoffs and results.csv. 92 native environments. 685 picks and movement returns.",
         "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-13/index.html, arrival-apron-verify-02 and longshot-closeup/market153.mp4, plaza153.mp4.",
-        "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-14/index.html, arrival-bench-verify-01 and longshot-closeup/sets154.png."
+        "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-14/index.html, arrival-bench-verify-01 and longshot-closeup/sets154.png.",
+        "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-15/index.html, arrival-planting-verify-01, longshot-closeup/holo155.mp4 and civic155.mp4."
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -672,7 +683,8 @@
         "44 rework, 78 motion pending. Check gloves and retest latest rigs across the gallery.",
         "Partial squads sampled once per combination. Full motion art and packaged gameplay pending.",
         "42 strips need rework, 80 pending motion review. Check the benches and market tables next. No global art approval.",
-        "41 rework, 81 motion pending. Check soft planter bases and ground contact. Full campaign and packaged review pending."
+        "41 rework, 81 motion pending. Check soft planter bases and ground contact. Full campaign and packaged review pending.",
+        "Holo Square wall and Civic Center soft paving remain visible. 40 rework, 82 pending motion review. No artistic signoff."
       ]
     },
     {

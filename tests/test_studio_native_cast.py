@@ -291,13 +291,24 @@ def test_arrival_furniture_is_local_to_the_shot(tmp_path, filename, lead):
 def test_civic_center_bench_has_pressed_channels(tmp_path):
     from PIL import Image, ImageStat
 
-    closing_frame(tmp_path, "city_district_civic_center.png", "wraith-7", "--check-bench")
+    closing_frame(tmp_path, "city_district_civic_center.png", "wraith-7", "--check-bench", "--check-plants")
     with Image.open(tmp_path / "shot-0.54.png") as shot:
         # Inside the nearest seat, away from the border and fasteners.
         panel = shot.crop((675, 168, 723, 211))
         red, green, blue = ImageStat.Stat(panel).mean[:3]
         assert blue > green > red
         assert ImageStat.Stat(panel.convert("L")).stddev[0] > 4
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_holo_square_leaves_above_original_flat_bed(tmp_path):
+    from PIL import Image
+
+    closing_frame(tmp_path, "city_district_holo_square.png", "oracle", "--check-plants")
+    with Image.open(tmp_path / "shot-0.54.png") as shot:
+        # Count green tips against the blue paving above the old top edge.
+        canopy = shot.crop((771, 100, 896, 157)).convert("RGB")
+        assert sum(g > b + 22 and g > r and g > 65 for r, g, b in canopy.getdata()) > 260
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")

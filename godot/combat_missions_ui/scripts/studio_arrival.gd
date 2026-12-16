@@ -19,6 +19,7 @@ var old_opacity: float
 var session_clock := 0.0
 var original: Transform3D
 var hidden: Array[Node3D] = []
+var planting := preload("res://scripts/studio_planting.gd").new()
 var apron: MeshInstance3D
 var dressed: Array[MeshInstance3D] = []
 var tactical_cutaways: Array[Node3D] = []
@@ -202,6 +203,8 @@ func dress_scenery(stage: SubViewport) -> void:
 	for part: MeshInstance3D in stage.find_children("*","MeshInstance3D",true,false):
 		if not part.is_visible_in_tree() or part.material_override or not part.mesh:
 			continue
+		if map_key in ["city-district-city-district-civic-center","city-district-city-district-holo-square"]:
+			planting.plant(part,actor.global_position)
 		if part.mesh.get_surface_count() != 1 or part.get_surface_override_material(0):
 			continue
 		var source := part.get_active_material(0) as BaseMaterial3D
@@ -463,6 +466,7 @@ func finish(natural_end := false) -> void:
 	if expression:
 		expression.restore()
 	driver.set_arrival(false)
+	planting.restore()
 	if apron:
 		apron.material_overlay = null
 		apron = null

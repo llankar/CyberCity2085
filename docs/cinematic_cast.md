@@ -1023,3 +1023,7 @@ The source floors have grey cutouts under two hidden buildings. Apply a temporar
 ### Civic Center seating v154
 
 The untextured bench now uses enamel and alloy with pressed channels and exposed fasteners during the arrival. Selecting pieces independently left a flat support on the far side. Select by assembly pivot and check six panels plus five supports on the west bench. The GPU test also checks channel contrast and restoration. Compared three stills and the before and after sheet. The paving below the bench is soft and the foliage is flat. Gallery 14 has 41 rework and 81 motion pending. The controller warning persists. No art signoff.
+
+### District planting v155
+
+Distribute instanced curved leaves on top triangles only, with seeded rotation, tint and height. Hide original leaf cards for the shot and restore their visibility and the original surface materials on return. Reviewed three GPU samples per map and every sixth frame plus the transition in the two silent 1080p clips. Each decoded to 111 frames at 24 fps. Removed 533324171 bytes of intermediate PNGs. The gallery and Holo Square clip predate the next Oracle hair revision. The wall at right and blur below the bench remain visible. Controller warning persists. No campaign or package run.

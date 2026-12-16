@@ -32,6 +32,34 @@ func run() -> void:
 		push_error("Missing pavement below the hidden facade")
 		quit(1)
 		return
+	var beds: Array = intro.planting.beds.duplicate()
+	var cards: Array = intro.planting.cards.duplicate()
+	var surfaces := {}
+	var root_count := 0
+	for bed: MultiMeshInstance3D in beds:
+		var parent := bed.get_parent() as MeshInstance3D
+		surfaces[parent] = []
+		for key_name in ["surface","wall"]:
+			if bed.has_meta(key_name):
+				var index: int = bed.get_meta(key_name)
+				if not parent.get_surface_override_material(index):
+					quit(1)
+					return
+				surfaces[parent].append(index)
+		var batch := bed.multimesh
+		root_count += batch.instance_count
+		var height := parent.get_aabb().end.y
+		for i in batch.instance_count:
+			var root_pos := batch.get_instance_transform(i).origin
+			if not root_pos.is_finite() or absf(root_pos.y-height) > .01:
+				push_error("Detached plant")
+				quit(1)
+				return
+	if "--check-plants" in args:
+		print("PLANTED_BEDS ",surfaces.size()," ",root_count," ",cards.size())
+		if root_count < 60 or beds.is_empty() or ("--check-bench" in args and cards.is_empty()):
+			quit(1)
+			return
 	var furniture: Array = intro.dressed.duplicate()
 	if "--check-furniture" in args and furniture.is_empty():
 		push_error("Missing furniture")
@@ -95,6 +123,22 @@ func run() -> void:
 	var actor: Node3D = intro.actor
 	var before: Transform3D = intro.original
 	intro.finish()
+	for bed in beds:
+		if is_instance_valid(bed):
+			push_error("Plant instances leaked onto the board")
+			quit(1)
+			return
+	for card in cards:
+		if not card.visible:
+			push_error("Foliage visibility not restored")
+			quit(1)
+			return
+	for parent in surfaces:
+		for index in surfaces[parent]:
+			if parent.get_surface_override_material(index) != null:
+				push_error("Planter finish leaked onto the board")
+				quit(1)
+				return
 	if pavement and pavement.material_overlay != null:
 		push_error("Arrival pavement leaked onto the board")
 		quit(1)
