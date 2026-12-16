@@ -29,7 +29,12 @@ func speak_line(t: float) -> void:
 	# rounding ahead of the V, leaving the labial contact on its beat.
 	var lead := .048*accent(t,2.59,3.24,3.64)+.054*accent(t,3.8,4.075,4.29)
 	var rounded := .25*lips.y+.75*vowel(t+lead).y
+	# Keep the aperture through the nasal vowel and release it before V.
+	var vowel_peak := accent(t,3.25,3.43,3.57)+accent(t,4.05,4.21,4.33)
+	jaw += .105*vowel_peak
+	rounded = minf(1.,rounded+.10*vowel_peak)
 	apply_speech(jaw,rounded)
+	face.set_blend_shape_value(face.find_blend_shape_by_name("RoundedOpen"),jaw*rounded)
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Labial"),accent(t,4.22,4.385,4.55))
 
 func _ready() -> void:
@@ -54,6 +59,22 @@ func _ready() -> void:
 	rim.look_at(Vector3(-.19,1.49,.045),Vector3.UP)
 	light(Vector3(.47,1.71,.41),Color("#d3e6ff"),.32 if clay else 1.12)
 	setup_human("longshot_studio.glb")
+	if not clay:
+		# Two small reflections on the swept locks only. Wider lights also
+		# colour the ears and flatten the dark band at the temples.
+		for lock in find_children("Lock*","MeshInstance3D",true,false):
+			lock.layers |= 128
+		hair_light(Vector3(-.174,1.687,-.023), Color("#ff668a"), 2.8, .37)
+		hair_light(Vector3(.138,1.775,.24), Color("#ffbb79"), 2.55, .34)
+
+func hair_light(at: Vector3, tint: Color, energy: float, reach: float) -> void:
+	var reflection := OmniLight3D.new()
+	reflection.position = at
+	reflection.light_color = tint
+	reflection.light_energy = energy
+	reflection.omni_range = reach
+	reflection.light_cull_mask = 128
+	add_child(reflection)
 
 func pose(t: float) -> void:
 	settle_curl(t,.8,3.3)

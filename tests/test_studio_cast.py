@@ -965,7 +965,7 @@ def test_longshot_speech_rolls_lower_lip_and_preserves_centre_width():
     meshes, vectors = facial_meshes("longshot")
     face = meshes["LongshotBody"]
     surface, = face["primitives"]
-    rest = vectors(surface["attributes"]["POSITION"], 3)
+    rest = list(vectors(surface["attributes"]["POSITION"], 3))
 
     def movement(name):
         i = face["extras"]["targetNames"].index(name)
@@ -983,6 +983,20 @@ def test_longshot_speech_rolls_lower_lip_and_preserves_centre_width():
             gathered.append((x + pull) / x)
     assert len(lower) > 100 and max(lower)[0] > .0014
     assert min(dz for _, dz in lower) < -.0025
+    # The combined open/round correction moves the lip margins in opposite
+    # directions at the centre and the sides, without shifting the chin.
+    correction = movement("RoundedOpen")
+    middle, sides = [], []
+    for (x, y, z), (dx, dy, dz) in zip(rest, correction, strict=True):
+        assert dx == 0 and dz == 0
+        if y < 1.41 or y > 1.49:
+            assert abs(dy) < .000001
+        if 1.441 < y < 1.447 and z > .14:
+            if abs(x) < .005:
+                middle.append(dy)
+            if .016 < abs(x) < .023:
+                sides.append(dy)
+    assert min(middle) < -.001 and max(sides) > .001
     # No pinched vertical seam through the lower lip on "son" and "ou".
     assert len(gathered) > 20 and .62 < min(gathered) <= max(gathered) < .69
 

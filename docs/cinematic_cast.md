@@ -2019,3 +2019,30 @@ secondary action labels, native 122/122, playback and tactical return 122/122.
 All five agents were picked and checked on each map. No GPU image or motion
 approval follows from this headless test. 0/122 artistically signed off.
 The existing arrival-gpu-47 gallery shows earlier props. Next refresh captures.
+
+### v266 - Group review first
+
+From E:/CyberCity2085-3d-runtime/previews/longshot-closeup use cast266.mp4 as input.
+Run from the repo: python -m tools.cut_studio_dialogue --review-sheet
+<path/to/cast266.mp4> <new.png> (one line). group266.png took 0.88 s
+from the existing reel. Each row shows Arcade, poses 24/81/131 and clay.
+Review the five rows together, then canal266.mp4 for motion. Render only
+changed agents. This check cannot approve motion or detect stale sources.
+
+Longshot.blend reopened with 307 meshes and 14 keys. New temple lock,
+hair lighting and rounded vowels limited to lips to avoid beard creases.
+longshot266.mp4 and longshot266clay.mp4 are silent 1080p24, 168 frames
+each. See arcade266.png, changes266.png, study266-1.mp4 and cuts266.png.
+All 840 source frames checked in cast-dialogue266.mp4. Shoulders still
+square. Group inspection leaves 2/5 accepted looks, 0/9 tasks complete.
+GPU pytest test_studio_cast and test_studio_native_cast with -k
+'longshot or reviewed_studio_closeup or native_studio_cast' gave 59 passes,
+2 failures, 310 deselected. Inspected bridge-266.png and lobby-266.png.
+Repositioned crops for equipped camera without changing quality thresholds.
+Both passed on targeted rerun. test_studio_dialogue_edit 6 passed plus
+test_review_sheet passed separately with CYBERCITY_STUDIO_REEL_DIR set.
+No skips in selected tests. Full suite and live campaign not run.
+Arrival-gpu-48/overview.jpg (lowercase arrival) shows the eight prior
+REWORK maps with starter gear. Background smears, flat props and trainyard
+hair contrast still need review. 0/122 intros approved. Next check shared
+arm animation across the team before individual lighting refinements.

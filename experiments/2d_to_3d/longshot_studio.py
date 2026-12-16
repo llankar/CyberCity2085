@@ -508,31 +508,33 @@ for side, count in ((-1, 255), (1, 135)):
         start = .15 + side*(.13*u + random.uniform(-.055,.055))
         curl = .072*math.sin(22*u+side)
         reach = (.57 if left else .71) + random.uniform(-.06,.06)
-        if loose and not left:
-            # Tuck the short side behind the temple instead of leaving
-            # a second loose curtain suspended beside the cheek.
-            end += .24
-            reach -= .095
         depth = 1.45-.24*u+random.uniform(-.03,.03)
         controls = [
             (start,7.42+high+.11*u,1.204-.13*u),
             (start+.16*side*u+curl,crest,depth+.17+.055*math.cos(17*u)),
             (side*reach-curl,crest-.18+curl,depth),
             (side*(reach+.04)+curl,end+curl,depth-.03 if loose else .75-.46*u)]
+        if loose and not left:
+            # One fine curl separates from the short side of the part.
+            # Only its tapered end crosses the outer edge of the brow.
+            fan = (i - 7) / 7
+            controls[1:] = [
+                (.39+.035*fan, 8.32+.045*fan, 1.53),
+                (.79+.022*fan, 8.03+.032*fan, 1.52+.03*fan),
+                (.465+.011*fan+.026*fan*fan, 7.28+.17*abs(fan)+.029*math.sin(4*i), 1.39+.019*fan)]
         path = [tuple(sum(math.comb(3,k)*t**k*(1-t)**(3-k)*np.array(p)
                           for k,p in enumerate(controls))) for t in np.linspace(0,1,24)]
-        if loose:
-            # Follow the outer brow, then roll the free tip back toward
-            # the temple. Keep the centre part and the rooted arc fixed.
+        if loose and left:
             flow = .74+.26*math.sin(1.7*i)
             for k,(x,y,z) in enumerate(path):
                 t = k/(len(path)-1)
                 bend = smooth(.52,.89,t)
                 tip = smooth(.83,1.,t)
                 x += side*(.037*bend-.092*tip)*flow
-                z += (-(.096 if left else .20)*bend-(.045+.018*math.cos(i)+(.13 if not left else 0))*tip)*flow
+                z += (-.096*bend-(.045+.018*math.cos(i))*tip)*flow
                 y += (.075*math.sin(i*2.7)+.072)*tip
                 path[k] = (x,y,z)
+        if loose:
             path = comb(path)
         strand = tube("Lock",path,random.uniform(.002,.006) if loose else random.uniform(.004,.011),
                       random.choice(hair[1:]),"Head",True)

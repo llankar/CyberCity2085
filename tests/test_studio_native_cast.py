@@ -563,8 +563,8 @@ def test_longshot_lobby_arm_keeps_fine_grain_in_light_and_shadow(tmp_path):
     # The lower window includes the double stripe. The upper window
     # rejects the concentric ridges from a single planar projection.
     for box, low, high, contrast in [
-        ((1090, 672, 1158, 718), 48, 71, 4.1),
-        ((1056, 837, 1124, 905), 26, 48, 6.5),
+        ((1016, 435, 1084, 481), 48, 71, 4.1),
+        ((998, 520, 1066, 588), 26, 48, 6.5),
     ]:
         fabric = frame.crop(box)
         r, g, b = ImageStat.Stat(fabric).mean
@@ -582,30 +582,30 @@ def test_longshot_bridge_arm_and_temple_fade(tmp_path):
 
     frame = closing_frame(tmp_path, "cybercity_street_15_bridge_access.png", "longshot")
     # The dark sleeve must stay distinct from the temple under the sun.
-    temple = ImageStat.Stat(frame.crop((900, 465, 945, 495))).median
-    arm = ImageStat.Stat(frame.crop((975, 730, 1050, 805))).median
+    temple = ImageStat.Stat(frame.crop((902, 349, 947, 379))).median
+    arm = ImageStat.Stat(frame.crop((950, 595, 1025, 670))).median
     assert 135 < temple[0] < 235 and temple[0] > temple[1] > temple[2]
     assert arm[2] > arm[1]+9 and arm[0] < temple[0]-55, (arm, temple)
     # Keep the lateral skin close to the portrait dye across the edge of
     # the projection. A warm orange patch appeared just before the ear.
-    cheek = ImageStat.Stat(frame.crop((824, 483, 846, 506))).median
+    cheek = ImageStat.Stat(frame.crop((876, 374, 898, 397))).median
     assert max(abs(a - b) for a, b in zip(cheek, temple)) < 34, (cheek, temple)
     # Compare the bottom of the undercut with exposed skin above the ear.
-    root, bare = [ImageStat.Stat(frame.crop((950, y, 971, y+5))).median for y in (434, 440)]
+    root, bare = [ImageStat.Stat(frame.crop((950, y, 971, y+5))).median for y in (336, 342)]
     assert max(abs(a - b) for a, b in zip(root, bare)) < 20, (root, bare)
     # Follow the same narrow column from the auburn crop to the temple.
     # An opaque hair cap leaves the middle sample as dark as the crown.
     hair, roots, skin = [
         ImageStat.Stat(frame.crop((931, y, 942, y+4))).mean[0]
-        for y in (425, 434, 448)
+        for y in (326, 336, 344)
     ]
     assert hair + 25 < roots < skin - 15, (hair, roots, skin)
     # The inner lapel should retain its pebbled grain away from the piping.
-    lapel = ImageStat.Stat(frame.crop((1032, 485, 1084, 532)))
+    lapel = ImageStat.Stat(frame.crop((1025, 440, 1070, 469)))
     assert 4.5 < lapel.stddev[0] < 12, lapel.stddev
     # The turned edge sits above the harness. Check the mauve thread
     # separately so its highlight cannot masquerade as leather grain.
-    seam = frame.crop((1032, 555, 1084, 567))
+    seam = frame.crop((990, 425, 1058, 440))
     assert 20 < sum(r > 117 and r > g+18 for r, g, b in seam.getdata()) < 90
 
 

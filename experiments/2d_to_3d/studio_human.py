@@ -369,6 +369,7 @@ spread = body.shape_key_add(name="Spread")
 if actor == "Longshot":
     press = body.shape_key_add(name="Press")
     labial = body.shape_key_add(name="Labial")
+    rounded_open = body.shape_key_add(name="RoundedOpen")
 coords = []
 for i, v in enumerate(body.data.vertices):
     x, z, y = v.co * 10
@@ -446,6 +447,16 @@ for i, v in enumerate(body.data.vertices):
         gather = front*bell((y-6.60)/.19)*smooth(.43,.19,abs(x))
         round_lips.data[i].co.x = v.co.x*(1-.36*gather)
         round_lips.data[i].co.y = v.co.y-.0046*gather
+        # Correct the open jaw only while the lips are rounded. Keep
+        # the corners close together and let the middle open vertically.
+        centre = bell(x/.12)
+        margin = front*bell((y-6.605)/.084)
+        lift = smooth(6.616,6.604,y)
+        # Fade before the cheek. Extending the compression past the
+        # lip corners creates a crease across the beard.
+        corners = smooth(.075,.154,abs(x))*smooth(.252,.151,abs(x))
+        aperture = .0032*centre - .0041*corners
+        rounded_open.data[i].co.z += margin*aperture*(.35-lift)
         # Tighten one corner after the last word. Leave the lip seam
         # intact while drawing the lower cheek back against the jaw.
         side = smooth(-.06,.16,x)
