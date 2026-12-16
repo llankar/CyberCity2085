@@ -2,7 +2,7 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
-**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Cinquante-quatre groupes publies et verifies jusqu'a 41ba3f4f5. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Cinquante-cinq groupes publies et verifies jusqu'a 21eb9af19. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
 - CINE-INTRO IN_PROGRESS. v215. Clinique Oracle, 2 socles et grille ouest, 5 tests passes. Galerie 39, 20 reprises.
 
