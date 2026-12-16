@@ -1719,3 +1719,26 @@ master frames at 240x136. Maximum per-frame mean absolute RGB error was
 No new native sweep. Earlier loads 122/122. Artistic sign-off still open
 for all five characters and 122 intros. 0/9 tasks complete. Animation
 coverage unknown. Next compare the silver fringe and collar on Null.
+
+### Null and Rook close-up review v241
+
+The owner approves the look of Null and Rook. Preserve null226.mp4 and
+rook226.mp4 from the v240 montage in E:/CyberCity2085-3d-runtime/previews/longshot-closeup.
+Keep the covered torsos, hair, lighting and facial markings. The alternate
+Null groom is isolated under null241work and was reverted before acceptance.
+Its GPU selection had 49 passes, one failed Null hairline gradient (32.89
+against a limit of 28), zero skipped and 313 deselected.
+
+For the approved pair, extract frame 131 from each clip with ffmpeg
+-vf "select=eq(n\,131),crop=1080:1080,scale=144:144:flags=area,format=rgb24"
+-frames:v 1 into tests/studio_references/<agent>.png. The GPU test compares
+three regions against Godot at 5.5 seconds. This detects shifts in the
+composition and palette, not motion or subtle changes in expression.
+Set CYBERCITY_TEST_STUDIO_GPU=1 and run python -m pytest -q
+tests/test_studio_native_cast.py tests/test_studio_cast.py -k
+"reviewed_studio_closeup or cinematic_identity or hairline_gradient or null_fringe_moves".
+Retained version 10 passed, 0 failed or skipped, 354 deselected.
+No full suite or packaged campaign run. Prior native loads 122/122,
+not repeated. Close-up appearance approved 2/5, full tasks 0/9, intros
+approved 0/122. Complete animation coverage unknown. Next review Oracle's
+collar and coat folds against agent_male_16 (oref241.png).

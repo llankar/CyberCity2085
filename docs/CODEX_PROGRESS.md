@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Soixante et un groupes publies et verifies jusqu'a 8d9bcb0ce. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-NULL-STUDIO IN_PROGRESS. v241. CINE-ROOK-STUDIO et Null. Apparences validees par le joueur, references v226 conservees. Voir cinematic_cast.md. Suite Oracle.
+
 - CINE-NULL-STUDIO IN_PROGRESS. v240. Montage des cinq agents en 24 secondes, verification des 576 images. Voir cinematic_cast.md. Revoir la coiffure et le col de Null.
 
 - CINE-WRAITH-7-STUDIO IN_PROGRESS. v239. Reponse mecanique, deux reflets et huit accents. 18 tests passes. Verifier le montage des cinq agents.

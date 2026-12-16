@@ -816,6 +816,24 @@ def studio_portrait(tmp_path, agent):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+@pytest.mark.parametrize("agent", ["null", "rook"])
+def test_reviewed_studio_closeup(tmp_path, agent):
+    from PIL import Image, ImageChops, ImageStat
+
+    # Frame 131 of each 24 fps take uses pose((131+1)/24), like studio_portrait.
+    # Average over small areas to tolerate codec noise and GPU edge differences.
+    reference = Path(__file__).with_name("studio_references") / f"{agent}.png"
+    with Image.open(reference) as expected, Image.open(studio_portrait(tmp_path, agent)) as shot:
+        assert shot.size == (1920, 1080)
+        crop = shot.crop((420, 0, 1500, 1080)).convert("RGB")
+        actual = crop.resize(expected.size, Image.Resampling.BOX)
+        diff = ImageChops.difference(actual, expected)
+        for region in [(36, 8, 102, 52), (40, 52, 100, 96), (0, 96, 144, 144)]:
+            error = ImageStat.Stat(diff.crop(region)).mean
+            assert max(error) < 6, (agent, region, error)
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_longshot_portrait_light(tmp_path):
     from PIL import Image, ImageStat
 
