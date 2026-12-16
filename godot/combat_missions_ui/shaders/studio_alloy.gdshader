@@ -12,8 +12,15 @@ uniform bool machined;
 uniform float relief = .00057;
 varying vec3 local;
 varying vec3 weights;
+varying vec2 grain_direction;
 void vertex() {
 	local = VERTEX * 4.5;
+	if (machined) {
+		local += COLOR.b*vec3(3.7,5.3,1.9);
+		// Different rolling directions on separately cut panels.
+		float angle = COLOR.b*6.283185;
+		grain_direction = vec2(cos(angle),sin(angle));
+	}
 	weights = pow(abs(NORMAL), vec3(5.0));
 }
 void fragment() {
@@ -31,13 +38,22 @@ void fragment() {
 		// faces. Keep the paint intact inside recesses.
 		float contact = clamp(COLOR.r,.2,1.);
 		float edge = COLOR.g*smoothstep(.55,.93,contact);
-		float rub = edge*smoothstep(.38,.64,detail.r+.3*detail.a);
-		float chip = clamp(detail.a*(.37+.52*edge)+.68*rub,0.,1.);
-		vec3 coat = paint.rgb*(.25+1.10*detail.r);
+		mat2 grain = mat2(grain_direction,vec2(-grain_direction.y,grain_direction.x));
+		vec3 coord = local*2.35;
+		vec4 scuff = texture(surface_data,grain*coord.yz)*w.x
+			+ texture(surface_data,grain*coord.xz)*w.y
+			+ texture(surface_data,grain*coord.xy)*w.z;
+		float rub = edge*smoothstep(.38,.64,scuff.r+.3*detail.a);
+		float pit = smoothstep(.18,.62,scuff.a+.46*detail.a);
+		float chip = clamp(detail.a*(.37+.52*edge)+.73*rub+.49*pit*contact,0.,1.);
+		float grit = (1.-smoothstep(.42,.93,contact))*smoothstep(.32,.55,scuff.r);
+		vec3 coat = paint.rgb*(.32+.71*detail.r+.38*scuff.r);
+		coat = mix(coat,vec3(.039,.021,.015),.58*grit);
 		ALBEDO = mix(coat,vec3(.36,.33,.41),chip)*contact;
 		AO = contact;
 		METALLIC = mix(metallic,.9,chip);
-		ROUGHNESS = clamp(ROUGHNESS+.21*(1.-contact)-.13*rub,.17,.94);
+		ROUGHNESS = clamp(ROUGHNESS+.21*(1.-contact)+.19*grit-.13*rub+.13*pit,.17,.94);
+		detail.b = .6*detail.b+.4*scuff.b-.14*pit;
 	}
 	if (satin) {
 		// Broaden the specular lobe on broad panels under the map sun.

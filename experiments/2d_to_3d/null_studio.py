@@ -25,7 +25,7 @@ for side in (-1,1):
     tube("Stud bail",[chest(side*.044*math.sin(a),4.61+.054*math.cos(a),.062)
                       for a in np.linspace(0,math.pi,18)],.012,gold,None)
 necklace(tree, gold, label="Stud necklace", height=4.635, width=.78,
-         rise_amount=.68, clearance=.0049, scale=.83)
+         rise_amount=.68, clearance=.0049, scale=.83, shoulder_gap=.00165)
 sphere("Stud pendant",chest(0,4.51,.062),(.064,.091,.031),gold,None)
 sphere("Pendant stone",chest(0,4.51,.087),(.041,.068,.017),edge,None)
 

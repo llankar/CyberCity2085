@@ -1219,8 +1219,53 @@ def test_wraith_leg_armour_tracks_joint_and_preserves_sole_height(side):
                     assert min(y for x, y, z in points) >= -.317
 
 
+def test_null_chain_follows_both_clavicles():
+    from math import dist
+
+    meshes, vectors = facial_meshes("null")
+
+    def samples(name, attribute="POSITION"):
+        return vectors(meshes[name]["primitives"][0]["attributes"][attribute], 3)
+
+    # Approximate signed clearance with the closest skin tangent plane.
+    skin = [(p, n) for p, n in zip(samples("NullBody"), samples("NullBody", "NORMAL"), strict=True)
+            if 1.29 < p[1] < 1.44 and abs(p[0]) < .115]
+    cord = list(samples("Stud necklace"))[::4]
+    for side in (-1, 1):
+        gaps = []
+        for point in cord:
+            if side*point[0] > .057 and point[1] > 1.344:
+                contact, normal = min(skin, key=lambda pair: dist(pair[0], point))
+                gaps.append(sum((a-b)*n for a, b, n in zip(point, contact, normal)))
+        assert gaps and 0 < min(gaps) <= max(gaps) < .003
+
+
+def test_null_collar_has_recessed_cross_stitching_on_both_sides():
+    from math import hypot
+
+    meshes, vectors = facial_meshes("null")
+    halves = [mesh for name, mesh in meshes.items() if name.split(".")[0] == "Raised collar"]
+    assert len(halves) == 2
+    for mesh in halves:
+        attrs = mesh["primitives"][0]["attributes"]
+        uv = list(vectors(attrs["TEXCOORD_0"], 2))
+        us = sorted({u for u, _ in uv})
+        ts = sorted({t for _, t in uv}, reverse=True)
+        # Sample the inside surface. At five eighths of the collar height,
+        # the two stitch families alternate with the raised padding.
+        radius = {}
+        for (u, t), (x, _, z) in zip(uv, vectors(attrs["POSITION"], 3), strict=True):
+            if t == ts[5*(len(ts)-1)//8]:
+                radius[u] = min(radius.get(u, 1.), hypot(x, z-.021))
+        step = (len(us)-1)//20
+        for i in (11, 13, 15):
+            neighbours = (radius[us[(i-1)*step]] + radius[us[(i+1)*step]])/2
+            assert .002 < radius[us[i*step]]-neighbours < .008
+
+
 def test_wraith_contact_and_bevel_channels():
     doc, vectors = studio_geometry("wraith")
+    grains = set()
     for node in doc["nodes"]:
         if "mesh" not in node:
             continue
@@ -1238,6 +1283,10 @@ def test_wraith_contact_and_bevel_channels():
             assert {c[1] for c in colors} == {0, peak}
             assert min(c[0] for c in colors) < .6 * peak
             assert max(c[0] for c in colors) > .95 * peak
+            grain, = {c[2] for c in colors}
+            assert 0 < grain < peak
+            grains.add(grain)
+    assert len(grains) == 8
 
 
 def test_wraith_mask_articulation_and_emitter_coordinates():

@@ -275,6 +275,17 @@ def outfit(fabric, height, width, lining, *, quilted=False):
             foot = coat(.015+.72*u,.692+.19*t,.137+lift)
             return tuple(b+(a-b)*blend for a,b in zip(target,foot))
         def facing(name,t0,t1,lift,mat):
+            if quilted and name == "Raised collar":
+                # The lining faces the neck. Push its loft inward only,
+                # leaving the outer guard, top cord and hinge in place.
+                def lining_point(u,t):
+                    border = smooth(.04,.12,min(u,1-u))*smooth(.32,.54,t)*smooth(.91,.82,t)
+                    across, up = 5*u, 2*t
+                    valley = abs(math.sin(math.pi*(across+up))*math.sin(math.pi*(across-up)))
+                    loft = .056*border*(1-math.exp(-3.2*valley))
+                    return fold(u,t,lift-loft)
+                return panel(name,[[lining_point(u,t) for u in np.linspace(0,1,121)]
+                             for t in np.linspace(0,1,49)],mat,.007,reverse=side < 0)
             return panel(name,[[fold(u,t,lift) for u in np.linspace(0,1,72)]
                          for t in np.linspace(t0,t1,24)],mat,.007,reverse=side < 0)
         collar = facing("Raised collar",0,1,0,lining)

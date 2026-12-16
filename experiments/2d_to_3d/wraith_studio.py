@@ -1,5 +1,6 @@
 """Blender 4.5. Run from repository root with -- <editable output folder>."""
 import math
+import zlib
 import sys
 from pathlib import Path
 
@@ -733,10 +734,13 @@ def bake_finish():
                 light.append(1-.8*blocked/8)
             data = mesh.color_attributes.new(name="Exposure", type="BYTE_COLOR", domain="CORNER")
             mesh.color_attributes.active_color = data
+            # Keep each piece's brushed grain and pitting attached to it
+            # across animation, camera cuts and changes in draw order.
+            grain = (zlib.crc32(obj.name.encode("utf8")) % 251 + 2)/255
             for poly in mesh.polygons:
                 bevel = float(poly.material_index == 1)
                 for i in poly.loop_indices:
-                    data.data[i].color = (light[mesh.loops[i].vertex_index],bevel,0,1)
+                    data.data[i].color = (light[mesh.loops[i].vertex_index],bevel,grain,1)
                 poly.material_index = 0
             if len(mesh.materials) > 1:
                 mesh.materials.pop(index=1)

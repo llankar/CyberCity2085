@@ -6,7 +6,15 @@ from mathutils import Vector
 from studio_human import position, smooth, tube
 
 
-def necklace(tree, metal, *, label, height, width, rise_amount, clearance, scale=1):
+def necklace(tree, metal, *, label, height, width, rise_amount, clearance, scale=1,
+             shoulder_gap=None):
+    def gap_at(y):
+        if shoulder_gap is None:
+            return clearance
+        # Preserve the bail contact at the sternum. Let the narrower
+        # links rest directly on the clavicles as they wrap behind the neck.
+        return clearance+(shoulder_gap-clearance)*smooth(height+.12,height+.55,y)
+
     # Project a closed loop onto the clavicles from above and in front
     # instead of sinking a straight return through the trapezius.
     def chain_contact(angle):
@@ -19,7 +27,7 @@ def necklace(tree, metal, *, label, height, width, rise_amount, clearance, scale
         hit,normal,_,_ = tree.ray_cast(start,-direction)
         if hit is None:
             raise ValueError(("Missing clavicle contact",angle))
-        p = (hit+clearance*normal)*10
+        p = (hit+gap_at(hit.z*10-8.1676)*normal)*10
         return (p.x,p.z-8.1676,-p.y)
 
 
@@ -32,8 +40,9 @@ def necklace(tree, metal, *, label, height, width, rise_amount, clearance, scale
             p = position(*relaxed[i])
             hit,normal,_,_ = tree.find_nearest(p)
             gap = (p-hit).dot(normal)
-            if gap < clearance-.0001:
-                p += normal*(clearance-.0001-gap)
+            minimum = gap_at(hit.z*10-8.1676)-.0001
+            if gap < minimum:
+                p += normal*(minimum-gap)
             loop[i] = p.x*10,p.z*10-8.1676,-p.y*10
     loop = np.vstack([loop,loop[0]])
     arc = np.r_[0,np.cumsum(np.linalg.norm(np.diff(loop,axis=0),axis=1))]
