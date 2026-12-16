@@ -986,6 +986,30 @@ def test_wraith_back_plates_follow_their_rigid_segments():
                 assert "COLOR_0" in attrs
 
 
+@pytest.mark.parametrize("side", ["L", "R"])
+def test_wraith_leg_armour_tracks_joint_and_preserves_sole_height(side):
+    doc, vectors = studio_geometry("wraith")
+    nodes = doc["nodes"]
+    panels = {"Leg wrap": 1, "Leg facet": 2, "Leg rail": 2, "Leg chevron": 4,
+              "Inset rib": 2, "Leg seal": 1}
+    for joint, counts in [("Thigh", panels), ("Shin", {**panels, "Patella guard": 1}),
+                          ("Foot", {"Sole tooth": 4, "Toe guard": 2, "Tread": 1})]:
+        parent = next(n for n in nodes if n["name"] == joint + side)
+        for label, count in counts.items():
+            parts = [nodes[i] for i in parent["children"] if nodes[i]["name"].split(".")[0] == label]
+            assert len(parts) == count, (joint, side, label)
+            for part in parts:
+                surface, = doc["meshes"][part["mesh"]]["primitives"]
+                attrs = surface["attributes"]
+                assert "COLOR_0" in attrs
+                points = list(vectors(attrs["POSITION"], 3))
+                if label in ("Tread", "Sole tooth"):
+                    assert min(y for x, y, z in points) == pytest.approx(-.064, abs=.0001)
+                if label == "Leg facet":
+                    assert min(z for x, y, z in points) > 0
+                    assert min(y for x, y, z in points) >= -.317
+
+
 def test_wraith_contact_and_bevel_channels():
     doc, vectors = studio_geometry("wraith")
     for node in doc["nodes"]:

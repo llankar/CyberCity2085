@@ -682,3 +682,7 @@ All four human exports share the same rest seam and opening at the centre. Reope
 ### Dialogue v73 and wardrobe review
 
 Rook gives a short order and softens his gaze. Oracle pauses and looks aside before the last phrase. Both editable meshes now include local brow and lip controls and six shaded incisors. The inner lip caught green light on Rook. The two measured crops fell from 27 and 28 green pixels to zero. The corners still look dark in some poses. Four human colour and clay pairs each measured 168 frames at 1920x1080. The silent 35 second edit retains Wraith v17. Reviewed all four Arcade comparisons, the cuts and the standing cast. Lower body panels and Wraith legs still need work. No new artistic approvals.
+
+### Wraith-7 lower armour v74
+
+Rebuilt the leg shells with tapered sections, a central break, raised metal ribs and distinct patella and toe guards. Preserved the sole plane at -64 mm relative to the foot pivot. Compared the standing model before and after, then inspected the front walk pose at 10 percent. The thigh and foot exposure windows now contain 1214 and 2448 mid-bright pixels. The thigh passes by a narrow margin. No adjustment to the test threshold. The v73 dialogue edit predates this leg pass. The pelvis remains angular. Continue the BG3 quality target for whole bodies and wardrobe across all five agents.

@@ -50,7 +50,9 @@
         "tests/test_longshot_studio.py",
         "experiments/2d_to_3d/longshot_studio.py",
         "godot/combat_missions_ui/cinematics/materials/studio_rubber.png",
-        "tests/test_studio_native_cast.py"
+        "tests/test_studio_native_cast.py",
+        "experiments/2d_to_3d/wraith_studio.py",
+        "godot/combat_missions_ui/cinematics/wraith_studio.glb"
       ],
       "tests": [
         "Four 1024 square packed RGBA maps verified. Native Godot shots recorded.",
@@ -74,7 +76,8 @@
         "Four Blender exports verified. GPU studio_cast, longshot_studio and studio_native_cast excluding test_arrival_returns_to_same_mission: 125 passed, 19 deselected. Additional Godot material assertions: tactical_studio_rigs passed, 96 deselected.",
         "CYBERCITY_TEST_STUDIO_GPU=1 python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_studio_native_cast.py --tb=short: 152 passed, 0 failed or skipped, including 19 arrival return cases. Blender bind pose overlap check on all eight boots.",
         "29 targeted tests passed, 118 deselected in the two selected modules. Rook.blend reopened with Blender 4.5.9, two editable 728 vertex tabs. Data Vault GPU camera and ID passes at 0.54, 2.1, 3.7 seconds. Verified 168 frames per video and 840 montage frames.",
-        "7 Godot tests passed with GPU checks, 140 deselected. Shader comparison over 16 idle poses for each copper crown at 1920x1080, 2x MSAA. Dialogue stills inspected for Rook and Longshot."
+        "7 Godot tests passed with GPU checks, 140 deselected. Shader comparison over 16 idle poses for each copper crown at 1920x1080, 2x MSAA. Dialogue stills inspected for Rook and Longshot.",
+        "GPU studio cast -k wraith or robot or fall_contacts. Initial exposure failure 684 pixels. After material correction 13 passed, 103 deselected, 0 skips."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -103,7 +106,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ tailoring-v56-comparison.png, leg56-legs.png, stride56-legs.png, body-v56-Walk.png and leg-cycle56-{longshot,rook,oracle,null}.png. Reviewed 8 phases from 4 angles per human.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ fit58.txt, tailoring-v58.png (v56 above v58), body-v58-Idle.png, cover58-legs.png, knees57.png (intermediate crease issue). Four updated editable blend files in longshot-studio and GLBs in cinematics.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ rook-tab68.png, rook-id68.png, rook-dialogue-v40.mp4, rook-dialogue-v40-clay.mp4, rook-v40-arcade.png, cast-five-v68.mp4, cuts68.png. Git batch 21 confirmed at a3fbeca05.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ hair69c.gd, hair-detail69.png, hair69b-grid.png, longshot-69.png, rook-69.png, crown69.png."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ hair69c.gd, hair-detail69.png, hair69b-grid.png, longshot-69.png, rook-69.png, crown69.png.",
+        "E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend and previews/longshot-closeup/wraith-legs74.png, legs74-Idle.png, legs74-Walk.png"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -126,7 +130,8 @@
         "Differentiate boot toe boxes, rear silhouette, knee profiles and trouser fit. Check campaign lighting and extreme bends. No full artistic approval.",
         "Shared stance and rear silhouette remain. Review boots and knee pads under varied map light and in the packaged game. The 19 return cases do not cover all 122 missions.",
         "Check the cuff and sleeve junction throughout the full motion, small copper hair colour flecks and Arcade likeness. Three ID samples do not certify every pose or global character quality.",
-        "A small break in the top of the Longshot silhouette and coarse parallel locks remain visible. Review additional camera scales."
+        "A small break in the top of the Longshot silhouette and coarse parallel locks remain visible. Review additional camera scales.",
+        "Check pelvis and ankle profile during turns, hips and lower garment tailoring on humans. No new map, package or cinematic approvals."
       ]
     },
     {
@@ -349,7 +354,8 @@
         "120 passed, 19 deselected with CYBERCITY_TEST_STUDIO_GPU=1 on studio_cast, longshot_studio and studio_native_cast excluding arrival_returns_to_same_mission. 168 collar and backdrop checks. Three Apartment Block shots and return.",
         "GPU studio_cast, longshot_studio, studio_native_cast excluding test_arrival_returns_to_same_mission: 121 passed, 19 deselected. Final speed guard rerun 3 passed, 90 deselected. Godot studio_collar and studio_listen passed.",
         "Wraith selection 8 passed, 1 GPU skipped, 96 deselected. GPU enabled rerun 9 passed, 96 deselected. All 168 cue states checked.",
-        "GPU studio suites with selected mission returns: initial 136 passed, 1 failed, 16 deselected. After correcting the fall and adding separate heel and back checks: 12 passed, 94 deselected (test_studio_cast -k 'wraith or fall_contacts or tactical_studio_rigs'). No full rerun. Ground sweep max 2 px of 41 frames and two final contacts at 0 px."
+        "GPU studio suites with selected mission returns: initial 136 passed, 1 failed, 16 deselected. After correcting the fall and adding separate heel and back checks: 12 passed, 94 deselected (test_studio_cast -k 'wraith or fall_contacts or tactical_studio_rigs'). No full rerun. Ground sweep max 2 px of 41 frames and two final contacts at 0 px.",
+        "GPU studio cast -k wraith or robot or fall_contacts. Initial exposure failure 684 pixels. After material correction 13 passed, 103 deselected, 0 skips."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend",
@@ -371,7 +377,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith-dialogue-v14.mp4, wraith-dialogue-v14-clay.mp4, wraith-v14-arcade.png, wraith-finish14-pair.png, cast-five-v54.mp4 and cast-five-v54-cuts.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ wraith-dialogue-v15.mp4 and -clay.mp4 (168 frames each), wraith-v15-arcade.png, listen-final15.png, listen-v15-edges.png, prop-wraith-listen15-strip.png and cast-five-v55.mp4 (840 frames), cast-five-v55-cuts.png.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/ wraith-caption-review.png, wraith-dialogue-v16.mp4 and -clay.mp4 (1920x1080, 168 frames each), cast-five-v56.mp4 (840 frames), cast-five-v56-cuts.png.",
-        "E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend and previews/longshot-closeup/ dorsal-comparison63.png, departure-dorsal63.mp4, dorsal-walk63-crop.png, dorsal-flex63-crop.png, contact-comparison63.png, ground63.txt, wraith-dialogue-v17.mp4, wraith-dialogue-v17-clay.mp4, wraith-v17-arcade.png, cast-five-v57.mp4 and cast-five-v57-cuts.png."
+        "E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend and previews/longshot-closeup/ dorsal-comparison63.png, departure-dorsal63.mp4, dorsal-walk63-crop.png, dorsal-flex63-crop.png, contact-comparison63.png, ground63.txt, wraith-dialogue-v17.mp4, wraith-dialogue-v17-clay.mp4, wraith-v17-arcade.png, cast-five-v57.mp4 and cast-five-v57-cuts.png.",
+        "E:/CyberCity2085-3d-runtime/studio-cast/Wraith-7.blend and previews/longshot-closeup/wraith-legs74.png, legs74-Idle.png, legs74-Walk.png"
       ],
       "remaining": [
         "Refine reactor and optics glow, armour details and review silhouette.",
@@ -389,7 +396,8 @@
         "Review expression and motion beyond helmet swivel, remaining silhouette differences, human tailoring, packaged and campaign playback. No final artistic approvals.",
         "Review subtitle contrast against core, human anatomy, fabric, animation, full campaign and packaged build. Artistic acceptance pending.",
         "Review mechanical speech timing, expression and consistency of all five dialogue shots. Silent studies, no final artistic signoff.",
-        "Review stopping and turning, lower body details on Wraith, packaged mission lighting and performance. Artistic acceptance remains open."
+        "Review stopping and turning, lower body details on Wraith, packaged mission lighting and performance. Artistic acceptance remains open.",
+        "Check pelvis and ankle profile during turns, hips and lower garment tailoring on humans. No new map, package or cinematic approvals."
       ]
     },
     {

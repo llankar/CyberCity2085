@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Vingt-deux groupes publies et verifies jusqu'a 535b8b28c. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-MATERIALS / CINE-WRAITH-7-STUDIO IN_PROGRESS. Wraith-7 v74. Jambes articulees, genouilleres et pieds. 13 tests passes apres correction de contraste.
+
 - CINE-ROOK-STUDIO / CINE-ORACLE-STUDIO / CINE-NULL-STUDIO / CINE-LONGSHOT-STUDIO IN_PROGRESS. Jeu facial de Rook v43 et Oracle v33, ombres de bouche partagees avec Null v44 et Longshot v30. Montage v73. 165 tests passes.
 
 - CINE-ROOK-STUDIO / CINE-ORACLE-STUDIO / CINE-NULL-STUDIO IN_PROGRESS. Levres au repos et parole de Rook v41, Oracle v31 et Null v43. Montage v72. 161 tests passes.

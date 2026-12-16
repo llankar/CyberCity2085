@@ -445,16 +445,28 @@ def segment(name, parent, x, y, length, radius, side):
         plate("Bracer ridge",[(-3,-12),(0,-10),(3,-12),(2,-end+3),(0,-end+1),
               (-2,-end+3)],lambda x,y:w+1.93+.108*y,1.6,"Titanium",part,.24)
         return part
-    plate("Shell",[(-w,-5),(-w*.68,-2),(w*.68,-2),(w,-5),
-                   (.78*w,5-length),(0,2-length),(-.78*w,5-length)],
-          lambda x,y:w+.045*y,w*1.6,"Aubergine",part,.71)
-    plate("Chamfer",[(-w*.75,-7),(0,-4),(.75*w,-7),(.56*w,9-length),
-                     (0,5-length),(-.56*w,9-length)],
-          lambda x,y:w+.62+.045*y,1.8,"Violet" if name in ("Arm","Thigh") else "Titanium",part,.34)
-    for h, mat in [(7,"Titanium"),(10,"Brass")]:
-        plate("Chevron",[(-.8*w,-h),(0,-h-2),(.8*w,-h),(.8*w,-h-1.42),
-                         (0,-h-3.42),(-.8*w,-h-1.42)],
-              lambda x,y:w+1.04+.045*y,1.2,mat,part,.14)
+    # A tapered wrap leaves the knee free to rotate. The split front
+    # follows the ridge, with a dark channel showing between the faces.
+    upper = name == "Thigh"
+    end = length-6
+    casing("Leg wrap",[(-3,.77*w,.8*w),(-9,1.05*w,w),(-15,w,.96*w),
+                       (-end,.79*w,.78*w)],"Aubergine",part,.38)
+    casing("Leg seal",[(-end+2,.84*w,.84*w),(-end,.82*w,.81*w),
+                       (-end-1,.76*w,.75*w)],"Ceramic",part,.18)
+    for flank in (-1,1):
+        plate("Leg facet",[(.24,-6),(.72*w,-9),(.54*w,3-end),(.24,-end)],
+              lambda x,y:w+2.25+.068*y-.39*x,3.2,
+              "Violet" if upper else "Titanium",part,.25,flank)
+        plate("Inset rib",[(1.15,-16),(3.25,-17),(2.6,5-end),(1.15,4-end)],
+              lambda x,y:w+2.56+.068*y-.39*x,.64,
+              "Palladium" if upper else "Ceramic",part,.11,flank)
+        rail = plate("Leg rail",[(-3,-10),(0,-7),(3,-10),(2,4-end),(0,1-end),(-2,4-end)],
+                     lambda x,y:w+2.06+.106*y,2.4,"Ceramic",part,.26)
+        rail.rotation_euler.z = flank*math.pi/2
+    for h, mat in [(9,"Palladium"),(12,"Brass")]:
+        for flank in (-1,1):
+            plate("Leg chevron",[(.12,-h-2),(.8*w,-h),(.8*w,-h-1.42),(.12,-h-3.42)],
+                  lambda x,y:w+2.54+.068*y-.39*x,1.6,mat,part,.14,flank)
     return part
 
 
@@ -515,11 +527,21 @@ for s, side in [(-1,"R"),(1,"L")]:
     shin = segment("Shin",thigh,0,-37.6,36,8.8,side)
     disc("Kneecap",(0,0,7),7.2,6,"Titanium",shin,"front",.8)
     disc("Knee inset",(0,0,10),4.8,1,"Carbon",shin)
+    plate("Patella guard",[(-5,2),(0,4),(5,2),(4,-2),(0,-5),(-4,-2)],
+          lambda x,y:11.5+.09*y,2,"Aubergine",shin,.36)
+    plate("Patella mark",[(-3,1),(0,0),(3,1),(3,-.25),(0,-1.45),(-3,-.25)],
+          lambda x,y:11.86+.09*y,.86,"Brass",shin,.1)
     foot = pivot("Foot"+side,shin,-.36)
     plate("Tread",[(-10,-6.4),(10,-6.4),(10,-3),(-10,-3)],
           lambda x,y:18,27,"Carbon",foot,.58)
-    plate("Toe cap",[(-10,-3),(10,-3),(7,4),(-7,4)],
-          lambda x,y:16-.48*y,24,"Titanium",foot,.76)
+    plate("Boot shell",[(-10,-3),(10,-3),(7,4),(-7,4)],
+          lambda x,y:16-.48*y,24,"Ceramic",foot,.76)
+    for flank in (-1,1):
+        plate("Toe guard",[(.2,-3),(9.7,-3),(8,1),(5,2),(.2,2)],
+              lambda x,y:18-.48*y-.21*x,5,"Titanium",foot,.38,flank)
+    for x in (-7.5,-2.5,2.5,7.5):
+        plate("Sole tooth",[(x-2,-6.4),(x+2,-6.4),(x+2,-4),(x-2,-4)],
+              lambda x,y:18.65,1.4,"Ceramic",foot,.18)
     arm = segment("Arm",body,s*34,-22,35,7.9,side)
     # Floating shoulder armour rotates with the upper arm around its axle.
     plate("Epaulette", [(-6,4),(-2,9),(5,8),(10,3),(9,-7),(4,-11),(-4,-7)],
