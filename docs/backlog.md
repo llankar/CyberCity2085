@@ -1679,6 +1679,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-MATERIALS / CINE-ROOK-STUDIO Rook. Poursuivre les plis du cuir aux epaules et revoir les revers pendant les rotations.
 - [ ] CINE-MATERIALS / CINE-ROOK-STUDIO Revoir les raccords du revers de Rook en rotation maximale et la tension des vestes Oracle et Null.
 - [ ] CINE-MATERIALS / CINE-ORACLE-STUDIO / CINE-NULL-STUDIO Revoir les raccords aux angles extremes, le dos de la veste Oracle et le reste des missions.
+- [ ] CINE-INTRO / CINE-TACTICAL v113. Examiner les autres trajectoires et les textiles des agents en mouvement.
 - [ ] CINE-INTRO / CINE-TACTICAL Revoir les plans restants sur les cartes et les formations de campagne. Ne pas confondre la matrice technique avec une validation artistique.
 - [ ] CINE-INTRO / CINE-TACTICAL Adoucir le retour de la carte apres le noir sans ralentir la commande de saut.
 - [ ] CINE-INTRO / CINE-TACTICAL Verifier les plans en bordure de carte et les transitions vers les combats pour les cinq agents. Pas de validation artistique globale.

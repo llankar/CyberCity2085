@@ -160,8 +160,7 @@ func begin(scene: Node) -> bool:
 		if not entry.group.visible:
 			tactical_cutaways.append(entry.group)
 			entry.group.show()
-	if actor.get_meta("studio_identity") != "wraith-7":
-		fit_opening()
+	fit_opening()
 	# Sweep the framing once so scenery stays stable during the dolly.
 	for i in range(9):
 		frame_shot(i * .5)
@@ -265,6 +264,7 @@ func frame_shot(time: float) -> void:
 	var edge := 1.0-smoothstep(.55,2.52,clearance)
 	# Follow an inward crossing from behind to keep the far edge offscreen.
 	var facing := -forward if start.dot(forward) < -4.0 else forward
+	var profile := clearance < 1 and facing == forward
 	var offset := facing*lerpf(1.98,1.06,push)+lateral*lerpf(1.68,1.22,push)
 	offset = offset.lerp((facing*lerpf(.27,.43,push)+lateral*lerpf(.963,.903,push))*offset.length(),edge)
 	focus.y += edge*lerpf(.14,.04,push)
@@ -288,7 +288,7 @@ func frame_shot(time: float) -> void:
 	elif not robotic and facing == forward:
 		# Tilt towards the landing foot before pushing in. At the edge,
 		# gain room vertically instead of seeing past the side of the set.
-		var opening := opening_scale*(1.-smoothstep(.62,2.38,time))
+		var opening := 0. if profile else opening_scale*(1.-smoothstep(.62,2.38,time))
 		camera.position.y += lerpf(.19,.62,edge)*opening
 		focus.y -= lerpf(.11,.23,edge)*opening
 		camera.fov += lerpf(3.6,1.8,edge)*opening
@@ -297,6 +297,17 @@ func frame_shot(time: float) -> void:
 		var portrait := smoothstep(1.35,3.8,time)
 		focus.y += .12*portrait
 		camera.fov = lerpf(camera.fov,26.0,portrait)
+	# Start in profile on the outer row. Point the bottom ray just inside
+	# the floor, then ease back into the three-quarter portrait.
+	if profile:
+		var blend := opening_scale*(1.-smoothstep(.85,2.4,time))
+		var radius := 2.45
+		var elevation := 3.55
+		var lens := 37. if robotic else 34.
+		var pitch := atan2(elevation,radius-.405)-deg_to_rad(lens*.5)
+		camera.position = camera.position.lerp(actor.position+lateral*radius+Vector3.UP*elevation,blend)
+		camera.fov = lerpf(camera.fov,lens,blend)
+		focus.y = lerpf(focus.y,elevation-radius*tan(pitch),blend)
 	# In a corner there may be just one reachable cell, with the ground
 	# ending half a cell behind both shoulders. Follow the short crossing.
 	var depth: float = .5*(field.GRID_COLS if absf(forward.x) > .5 else field.GRID_ROWS)

@@ -290,7 +290,8 @@
         "v109 before patch 12 parallel Research Lab passes. After 7 maps across 5 leads passed 101 frames and tactical checks. 2 staged tests passed 18 deselected.",
         "v110 19 Wraith-led missions passed border and tactical. Footfall skip and bypass 8 passed, 9 GPU skipped then 9 passed with GPU enabled.",
         "v111 footfall or border 9 passed 58 deselected after initial Emergency Medbay border failure",
-        "v112 GPU persistent and mission playback pytest 27 passed 40 deselected. Staged packaging 2 passed 18 deselected. First run 122/122 intro and tactical pass, 92 GLBs. 5 captures of 111 frames."
+        "v112 GPU persistent and mission playback pytest 27 passed 40 deselected. Staged packaging 2 passed 18 deselected. First run 122/122 intro and tactical pass, 92 GLBs. 5 captures of 111 frames.",
+        "v113: 9 passed 58 deselected after fixing Data Vault. 12/12 edge replays and tactical checks passed."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -319,7 +320,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/contact109.png and previews/arrival-matrix-09-contact/results.csv, arrival-matrix-08-pressure/*/*.log",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/framing110.png, command-deck110.mp4 and run110.png. previews/arrival-matrix-10-robot/results.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/frame111.png, set-111-fitted-104-edge.png, set-111-fitted-13-edge.png and set-111-fitted-9-edge.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arrivals112.mp4, handoffs112.png and previews/arrival-matrix-11/results.csv plus recheck.txt"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arrivals112.mp4, handoffs112.png and previews/arrival-matrix-11/results.csv plus recheck.txt",
+        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-13-edge and longshot-closeup/medbay113.mp4, set-113-104-edge.png and set-113-0-edge.png"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -344,7 +346,8 @@
         "Research Lab initial failure still unexplained. Wraith opening often crops feet. Check a wider shot away from map edges.",
         "Review near-edge robot crops, human opening shots, prop silhouettes, scene transitions, remaining campaign scope. Research Lab intermittent root cause unknown.",
         "Tight edge crops remain visible. Smooth the transition out of black. Full cast and campaign acceptance open.",
-        "Global artistic acceptance still open. Inspect remaining map framing, prop silhouettes, campaign formations and portrait fidelity. Prior Research Lab failure not reproduced."
+        "Global artistic acceptance still open. Inspect remaining map framing, prop silhouettes, campaign formations and portrait fidelity. Prior Research Lab failure not reproduced.",
+        "Review other trajectories, body materials, equipment and campaign builds."
       ]
     },
     {
@@ -416,7 +419,8 @@
         "v109 before patch 12 parallel Research Lab passes. After 7 maps across 5 leads passed 101 frames and tactical checks. 2 staged tests passed 18 deselected.",
         "v110 19 Wraith-led missions passed border and tactical. Footfall skip and bypass 8 passed, 9 GPU skipped then 9 passed with GPU enabled.",
         "v111 footfall or border 9 passed 58 deselected after initial Emergency Medbay border failure",
-        "v112 GPU persistent and mission playback pytest 27 passed 40 deselected. Staged packaging 2 passed 18 deselected. First run 122/122 intro and tactical pass, 92 GLBs. 5 captures of 111 frames."
+        "v112 GPU persistent and mission playback pytest 27 passed 40 deselected. Staged packaging 2 passed 18 deselected. First run 122/122 intro and tactical pass, 92 GLBs. 5 captures of 111 frames.",
+        "v113: 9 passed 58 deselected after fixing Data Vault. 12/12 edge replays and tactical checks passed."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -448,7 +452,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/contact109.png and previews/arrival-matrix-09-contact/results.csv, arrival-matrix-08-pressure/*/*.log",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/framing110.png, command-deck110.mp4 and run110.png. previews/arrival-matrix-10-robot/results.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/frame111.png, set-111-fitted-104-edge.png, set-111-fitted-13-edge.png and set-111-fitted-9-edge.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arrivals112.mp4, handoffs112.png and previews/arrival-matrix-11/results.csv plus recheck.txt"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/arrivals112.mp4, handoffs112.png and previews/arrival-matrix-11/results.csv plus recheck.txt",
+        "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-13-edge and longshot-closeup/medbay113.mp4, set-113-104-edge.png and set-113-0-edge.png"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -477,7 +482,8 @@
         "Research Lab initial failure still unexplained. Wraith opening often crops feet. Check a wider shot away from map edges.",
         "Review near-edge robot crops, human opening shots, prop silhouettes, scene transitions, remaining campaign scope. Research Lab intermittent root cause unknown.",
         "Tight edge crops remain visible. Smooth the transition out of black. Full cast and campaign acceptance open.",
-        "Global artistic acceptance still open. Inspect remaining map framing, prop silhouettes, campaign formations and portrait fidelity. Prior Research Lab failure not reproduced."
+        "Global artistic acceptance still open. Inspect remaining map framing, prop silhouettes, campaign formations and portrait fidelity. Prior Research Lab failure not reproduced.",
+        "Review other trajectories, body materials, equipment and campaign builds."
       ]
     },
     {

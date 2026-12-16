@@ -381,7 +381,7 @@ def test_native_studio_cast(tmp_path, filename, render):
 
 
 @pytest.mark.parametrize("filename,option,solo", [
-    ("city_district_apartment_block.png", "--check-border", None),
+    ("city_district_apartment_block.png", "--check-border --check-footfall", None),
     ("city_interior_command_deck.png", "--check-footfall", None),
     ("city_industrial_data_vault.png", "--check-footfall", None),
     ("city_exterior_neon_market_alley.png", "--check-footfall", None),
@@ -389,7 +389,7 @@ def test_native_studio_cast(tmp_path, filename, render):
     ("city_interior_medical_clinic.png", "--check-footfall", None),
     ("city_district_holo_square.png", "--check-border", None),
     ("city_district_tech_market.png", "--check-border", None),
-    ("wasteland_inner_11_emergency_medbay.png", "--check-border", None),
+    ("wasteland_inner_11_emergency_medbay.png", "--check-border --check-footfall", None),
     ("city_district_riot_square.png", "--check-facade", None),
     ("city_exterior_neon_market_alley.png", "", None),
     ("cybercity_inner_08_police_records.png", "", None),
@@ -422,7 +422,7 @@ def test_arrival_returns_to_same_mission(tmp_path, filename, option, solo):
         [engine, "--headless", "--quit-after", "200", "--fixed-fps", "24",
          "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--script",
          "res://tests/studio_arrival_playback.gd", "--", str(handoff),
-         "--review-arrival", *([option] if option else []),
+         "--review-arrival", *option.split(),
          *(["--check-cast", "--verify-tactical"] if not solo and not option else [])],
         capture_output=True, text=True, timeout=90,
     )
@@ -444,10 +444,12 @@ def test_arrival_returns_to_same_mission(tmp_path, filename, option, solo):
     elif option == "--check-divider":
         dividers = 2 if "freeway" in filename else 0
         assert f"FREEWAY_DIVIDERS {dividers}" in log and "ARRIVAL_FOCUS null" in log, log
-    elif option == "--check-border":
+    elif "--check-border" in option:
         lead = {"city_district_apartment_block.png": "wraith-7",
                 "wasteland_inner_11_emergency_medbay.png": "longshot"}.get(filename, "oracle")
         assert f"ARRIVAL_LEAD {lead}" in log, log
+        if "--check-footfall" in option:
+            assert log.count("FULL_FIGURE ") >= 9, log
     elif option == "--check-facade":
         assert "ARRIVAL_LEAD longshot" in log, log
     elif not option:
