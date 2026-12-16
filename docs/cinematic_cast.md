@@ -1043,3 +1043,7 @@ After subdivision restore the S-curve of the clavicles and limit upper chest pro
 ### Oracle storm collar v159
 
 Shaped a dart in both front facings. The edges approach to 34 mm per side at the throat before turning out. Checked six samples per 1080p film and compared against agent_male_16 in arcade159i.png. The initial height mask also picked up neck skin behind the collar. The final paired pass uses rest depth to isolate the forward lower face and detects zero covered pixels there across 168 dialogue frames. This is a camera visibility test, not a physical collision check. 11 targeted tests passed. Use the v159i MP4s for 1080p, v159 without i is 720p.
+
+### Oracle sweep and throat v160
+
+The v159 collar held in 32 tactical walk views. In v160 the hair rises 15 mm over the fade instead of 23. Added 84 temple strands with roots on the scalp. Baked short-range skin occlusion from 96 rays per affected point on the throat. Compared compare160b.png and arcade160.png and six samples per film in 1080p (168 frames each at 24 fps). 56 tests passed. Thin highlights on the larger locks still read as wires in places. Godot reported gamepad calibration issues. Controller input untested.

@@ -152,7 +152,8 @@
         "51 passed, 231 deselected on final Oracle model",
         "44 passed, 239 deselected for Oracle and Holo Square.",
         "6 passed, 278 deselected, including bilateral clavicle depth and 168 collar frames",
-        "11 passed, 274 deselected. Jaw mask 168 frames at 960x540, rear flap 168 at 1080p."
+        "11 passed, 274 deselected. Jaw mask 168 frames at 960x540, rear flap 168 at 1080p.",
+        "56 passed, 231 deselected including hair binding, clavicle lighting and Holo Square."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -237,7 +238,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v156i-hd.mp4 and oracle-v156i-hd-clay.mp4, crest156i.png, arcade156i.png, fi156.png, rebuilt Oracle.blend",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v157-hd.mp4, armor157.png, walk157oracle.png, neck157.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v158-hd.mp4 and oracle-v158-hd-clay.mp4, neckline158.png, arcade158.png, Oracle.blend",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v159i-hd.mp4 and oracle-v159i-hd-clay.mp4, arcade159i.png, start159.png, Oracle.blend"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v159i-hd.mp4 and oracle-v159i-hd-clay.mp4, arcade159i.png, start159.png, Oracle.blend",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v160-hd.mp4 and oracle-v160-hd-clay.mp4, arcade160.png, compare160b.png, walk159oracle.png, Oracle.blend"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -316,7 +318,8 @@
         "Temple glints remain and hair volume differs from Arcade. Review coat.",
         "Clavicles still flat under key. Check neckline in motion.",
         "Reduce collar opening, improve neck lighting and reduce forelock mass. Revalidate tactical cast.",
-        "Check collar in tactical movement, reduce crest volume and revisit neck shadow."
+        "Check collar in tactical movement, reduce crest volume and revisit neck shadow.",
+        "Cool strands remain thick, lighting and shoulder garment need full tactical review."
       ]
     },
     {
@@ -988,7 +991,8 @@
         "51 passed, 231 deselected on final Oracle model",
         "44 passed, 239 deselected for Oracle and Holo Square.",
         "6 passed, 278 deselected, including bilateral clavicle depth and 168 collar frames",
-        "11 passed, 274 deselected. Jaw mask 168 frames at 960x540, rear flap 168 at 1080p."
+        "11 passed, 274 deselected. Jaw mask 168 frames at 960x540, rear flap 168 at 1080p.",
+        "56 passed, 231 deselected including hair binding, clavicle lighting and Holo Square."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend",
@@ -1017,7 +1021,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v156i-hd.mp4 and oracle-v156i-hd-clay.mp4, crest156i.png, arcade156i.png, fi156.png, rebuilt Oracle.blend",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v157-hd.mp4, armor157.png, walk157oracle.png, neck157.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v158-hd.mp4 and oracle-v158-hd-clay.mp4, neckline158.png, arcade158.png, Oracle.blend",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v159i-hd.mp4 and oracle-v159i-hd-clay.mp4, arcade159i.png, start159.png, Oracle.blend"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v159i-hd.mp4 and oracle-v159i-hd-clay.mp4, arcade159i.png, start159.png, Oracle.blend",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle-v160-hd.mp4 and oracle-v160-hd-clay.mp4, arcade160.png, compare160b.png, walk159oracle.png, Oracle.blend"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -1042,7 +1047,8 @@
         "Temple glints remain and hair volume differs from Arcade. Review coat.",
         "Clavicles still flat under key. Check neckline in motion.",
         "Reduce collar opening, improve neck lighting and reduce forelock mass. Revalidate tactical cast.",
-        "Check collar in tactical movement, reduce crest volume and revisit neck shadow."
+        "Check collar in tactical movement, reduce crest volume and revisit neck shadow.",
+        "Cool strands remain thick, lighting and shoulder garment need full tactical review."
       ]
     },
     {

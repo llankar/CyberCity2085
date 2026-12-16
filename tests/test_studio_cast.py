@@ -486,6 +486,35 @@ def test_studio_crown_has_hair_above_the_zero_v_pole(agent):
     assert coverage > 20, (agent, coverage)
 
 
+def test_oracle_shadow_preserves_light_on_the_clavicles():
+    from statistics import median
+
+    meshes, vectors = facial_meshes("oracle")
+    attrs = meshes["OracleBody"]["primitives"][0]["attributes"]
+    samples = [(abs(x), y, colour[2]) for (x, y, z), colour in zip(
+        vectors(attrs["POSITION"], 3), vectors(attrs["COLOR_0"], 4), strict=True
+    ) if z > .05]
+
+    def light(u, h):
+        return median(c for x, y, c in samples if abs(x-u) < .009 and abs(y-h) < .008)
+
+    assert .35 < light(.02, 1.38) < .65
+    assert light(.04, 1.34) > .82
+    assert light(.04, 1.34) - light(0., 1.34) > .2
+
+
+def test_oracle_sweep_preserves_air_above_the_fade():
+    meshes, vectors = facial_meshes("oracle")
+
+    def peak(mesh):
+        attrs = mesh["primitives"][0]["attributes"]
+        return max(y for _, y, _ in vectors(attrs["POSITION"], 3))
+
+    fade = peak(meshes["Undercut fade"])
+    crest = max(peak(mesh) for name, mesh in meshes.items() if name.startswith("Lock"))
+    assert .010 < crest - fade < .019
+
+
 def test_oracle_patch_uvs_fit_embroidered_binding():
     meshes, vectors = facial_meshes("oracle")
     patches = [mesh for name, mesh in meshes.items() if name.startswith("Patch")]

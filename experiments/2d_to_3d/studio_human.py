@@ -380,21 +380,21 @@ anatomy = body.data.color_attributes.new(name="SkinDetail",type="FLOAT_COLOR",do
 body.data.color_attributes.active_color = anatomy
 head_tree = BVHTree.FromPolygons([v.co for v in body.data.vertices],
                                  [p.vertices[:] for p in body.data.polygons])
-def ear_visibility(vertex):
+def skin_visibility(vertex, reach=.023, samples=32):
     # Short rays retain the concha and helix shadows without baking in
     # the collar or hair, which can move relative to the head.
     n = vertex.normal
     tangent = n.orthogonal().normalized()
     cross = n.cross(tangent)
     occlusion = 0.
-    for j in range(32):
-        h = math.sqrt((j+.5)/32)
+    for j in range(samples):
+        h = math.sqrt((j+.5)/samples)
         r = math.sqrt(1-h*h)
         ray = n*h + r*(tangent*math.cos(j*2.4)+cross*math.sin(j*2.4))
-        d = head_tree.ray_cast(vertex.co+n*.00025,ray,.023)[3]
+        d = head_tree.ray_cast(vertex.co+n*.00025,ray,reach)[3]
         if d is not None:
-            occlusion += (1-d/.023)**.55
-    return max(.34,1.-1.6*occlusion/32)
+            occlusion += (1-d/reach)**.55
+    return max(.34,1.-1.6*occlusion/samples)
 
 
 for i, v in enumerate(body.data.vertices):
@@ -406,7 +406,13 @@ for i, v in enumerate(body.data.vertices):
     value = 1-.22*notch-.39*neck_shadow-falloff
     side_skin = smooth(.44,.67,abs(x))*smooth(6.09,6.43,y)*smooth(7.84,7.44,y)
     if side_skin > 0:
-        value *= 1-side_skin*(1-ear_visibility(v))
+        value *= 1-side_skin*(1-skin_visibility(v))
+    if actor == "Oracle" and 4.9 < y < 5.96:
+        # Catch the hollow above the clavicles and the underside of
+        # the jaw. Fade before the moving chin and the portrait border.
+        blend = smooth(4.9,5.25,y)*smooth(5.96,5.72,y)*smooth(.18,.58,-z)
+        if blend > 0:
+            value *= 1-blend*(1-skin_visibility(v,.078,96))
     if actor == "Longshot":
         pec = bell((abs(x)-.79)/.63)*bell((y-4.52)/.51)
         value += (.19*pec-.12*bell(x/.1)*bell((y-4.65)/.63)
