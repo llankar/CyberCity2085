@@ -4,6 +4,21 @@ const Surfaces = preload("res://scripts/studio_materials.gd")
 var slots: Dictionary = {}
 var shadows: Array[MeshInstance3D] = []
 
+func dress_lab_top(part: MeshInstance3D) -> void:
+	if part.mesh.get_surface_count() != 1 or part.get_surface_override_material(0):
+		return
+	var source := part.get_active_material(0) as BaseMaterial3D
+	if not source or source.resource_name != "Brushed equipment worktop weathered":
+		return
+	var finish := ShaderMaterial.new()
+	finish.shader = preload("res://shaders/studio_furniture.gdshader")
+	finish.set_shader_parameter("centre",part.get_aabb().get_center())
+	finish.set_shader_parameter("extent",part.get_aabb().size*.5)
+	finish.set_shader_parameter("dye",Color("#395068"))
+	finish.set_shader_parameter("finish_map",Surfaces.texture_for("alloy"))
+	part.set_surface_override_material(0,finish)
+	slots[part] = 0
+
 func dress_lab_desk(part: MeshInstance3D) -> void:
 	var desk := part.get_parent()
 	if desk.name not in [&"Occludable_west_desk1",&"Occludable_west_desk2"]:
@@ -55,7 +70,10 @@ func dress_switchgear(part: MeshInstance3D) -> void:
 		return
 
 func dress_chamber(part: MeshInstance3D, origin: Vector3) -> void:
-	if "_pods north_pods " not in str(part.name) or part.global_position.distance_to(origin) > 8.:
+	# Keep the west bank together. Its far cylinder is just over eight
+	# metres from Rook's stop, while the other two are within range.
+	var reach := 9. if part.name.begins_with("Occludable_west_pods ") else 8.
+	if "_pods north_pods " not in str(part.name) or part.global_position.distance_to(origin) > reach:
 		return
 	if part.mesh.get_surface_count() != 1 or part.get_surface_override_material(0):
 		return

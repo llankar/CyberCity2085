@@ -550,6 +550,24 @@ def test_data_vault_shadow_and_tactical_return(tmp_path):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+@pytest.mark.parametrize("filename,actor,region,options", [
+    ("cybercity_inner_03_research_lab.png", "wraith-7", (1130, 939, 1370, 1060), []),
+    ("cybercity_inner_06_blacksite_lab.png", "rook", (1220, 545, 1410, 626),
+     ["--west-pods", "--check-bases"]),
+])
+def test_lab_floor_cutaways_and_return(tmp_path, filename, actor, region, options):
+    from PIL import Image, ImageChops
+
+    closing_frame(tmp_path, filename, actor, "--check-apron", "--bare-duct", "--return-frame", *options)
+    with Image.open(tmp_path / "shot-0.54.png") as shot, Image.open(tmp_path / "shot-bare.png") as bare:
+        delta = ImageChops.difference(shot.convert("RGB"), bare.convert("RGB")).convert("L")
+        patch = delta.crop(region)
+        assert sum(patch.histogram()[6:]) > .64 * patch.width * patch.height
+        assert delta.crop((870, 300, 970, 440)).getextrema()[1] < 5
+    assert (tmp_path / "shot-tactical.png").is_file()
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_blacksite_chambers_and_return(tmp_path):
     from PIL import Image
 

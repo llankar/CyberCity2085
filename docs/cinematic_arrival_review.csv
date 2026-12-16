@@ -37,10 +37,10 @@ city-subway-city-transit-subway-platform,null,f5fbbf9a57e28cb196ab50430cef0721ef
 city-transit-city-transit-train-tunnel,rook,b3817af931ca38350dfb12c04f7b40fdd6268995c380ce081b14ff27d9a096b2,MOTION_PENDING,Veste lisible devant les rails.
 city-interior-cybercity-inner-01-control-center,longshot,ab46bd50c52538ad96401c675b1d1943cc439c610023dbd3fd44f0035ef6f652,MOTION_PENDING,Socle acier sous les quatre pieds du bureau. Revoir la definition du plateau.
 city-interior-cybercity-inner-02-safehouse,oracle,be1e16f41e44bbedb94f37b4abf69613f0c40720f9d8cc6f1d621daa39f17de4,MOTION_PENDING,Socle encastre et ombre de contact sous le cadre. Motif du tapis encore flou.
-city-interior-cybercity-inner-03-research-lab,wraith-7,671b6842161bb6adb3d6631a8e9648ebf0d6d14f27d9eafcfcbe9abf850dfe54,REWORK,Tache floue au premier plan droit.
+city-interior-cybercity-inner-03-research-lab,wraith-7,846680858059d92a443256ae6b39dfc2e873c6e95d955303a198a1cfe0a10687,MOTION_PENDING,Seuil de sas en angle. Revoir les reflets des dalles dans le travelling.
 city-interior-cybercity-inner-04-medical-clinic,rook,ca4755942eccbcb8633e10b746a46d3a953bf8ac5fe126637f3ad30f6f71db03,MOTION_PENDING,Départ de profil puis visage dégagé.
 city-interior-cybercity-inner-05-server-room,null,10b2cdf876b6eaf8c7c60fc2613862a372e3e64a760fb0088631047500684f03,MOTION_PENDING,Grille le long des baies. Revoir la finesse des barreaux en mouvement.
-city-interior-cybercity-inner-06-blacksite-lab,rook,f971188a358c87edd7e6fda54587b5a7870ee61daf3bd1cfd89f72832f3c6ab3,REWORK,Large marque bleue sous la cuve.
+city-interior-cybercity-inner-06-blacksite-lab,rook,8304920c9864ff89be0c96742701b611ec9eb233ec0469bc8948f56880f73a8e,MOTION_PENDING,"Cuves, socle et decoupe ouest. Revoir la jonction au bord de la voie."
 city-interior-cybercity-inner-07-corporate-lobby,longshot,ca487f5e4cfd741cf2eb1549d08bd51896c37c7f833bd4dc0159dab3be647632,MOTION_PENDING,Deux socles de table et seuil ouest. Revoir le bras de Longshot.
 city-interior-cybercity-inner-08-police-records,null,940e9fa5a1228f151819b25d01a9a621b8a8f2a6c83e2bfb4ea181e623aff366,MOTION_PENDING,Galons lisibles devant les rayons sombres.
 city-interior-cybercity-inner-09-apartment-block,oracle,ae7048b074c52685c171a680fc2a27157a7fbe6408c7a57ecd8b7621c6abfe83,MOTION_PENDING,Mur clair derrière la silhouette olive.

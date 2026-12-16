@@ -123,6 +123,24 @@ func run() -> void:
 					quit(1)
 					return
 			surfaces[part] = [side]
+	var lab_cutaways: Array[Node3D] = []
+	if "--west-pods" in args:
+		for item in intro.hidden:
+			if item.name in [&"west_partition_n",&"Warehouse pallet rack"] and not item.visible:
+				lab_cutaways.append(item)
+		var glass := 0
+		var top := false
+		for part: MeshInstance3D in intro.industrial.slots:
+			surfaces[part] = [0]
+			var material := part.get_surface_override_material(0) as ShaderMaterial
+			if part.name == &"north_console worktop":
+				top = material != null and material.get_shader_parameter("finish_map") != null
+			elif part.name.begins_with("Occludable_west_pods north_pods chamber") and material and material.get_shader_parameter("glass"):
+				glass += 1
+		if not top or glass != 3 or lab_cutaways.size() != 2:
+			push_error("West lab top=%s glass=%d cutaways=%d" % [top,glass,lab_cutaways.size()])
+			quit(1)
+			return
 	if "--check-chambers" in args:
 		var chambers := 0
 		var collars := 0
@@ -309,7 +327,7 @@ func run() -> void:
 				if Vector2(delta.x,delta.z).distance_to(feet) < .02 and absf(plate.end.y-box.position.y)<.001:
 					contacts_found += 1
 			if contacts_found != 4 or absf(plate.position.y+.025) > .001:
-				push_error("Table contact mismatch: %d feet" % contacts_found)
+				push_error("Table contact mismatch: %d feet at %s" % [contacts_found,plate])
 				quit(1)
 				return
 	var cushions: Dictionary = intro.cushion_sources.duplicate()
@@ -477,6 +495,11 @@ func run() -> void:
 			quit(1)
 			return
 	intro.finish()
+	for item in lab_cutaways:
+		if not item.visible:
+			push_error("West lab mesh not restored on return")
+			quit(1)
+			return
 	for window in windows:
 		if not window.position.is_equal_approx(windows[window]):
 			push_error("Civic window kept its intro transform")

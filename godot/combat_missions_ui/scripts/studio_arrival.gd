@@ -217,8 +217,10 @@ func dress_scenery(stage: SubViewport) -> void:
 	var lounge := map_key in ["city-interior-city-interior-safehouse","city-interior-cybercity-inner-02-safehouse"]
 	var lobby := map_key == "city-interior-city-interior-corporate-lobby"
 	var clinic := map_key == "city-interior-city-interior-medical-clinic"
+	var research := map_key == "city-interior-cybercity-inner-03-research-lab"
+	var blacksite := map_key == "city-interior-cybercity-inner-06-blacksite-lab"
 	var server := map_key in ["city-interior-city-interior-server-room","city-interior-cybercity-inner-05-server-room"]
-	var floor_name := "Original interior floor" if shelter or lobby or clinic or server else ""
+	var floor_name := "Original interior floor" if shelter or lobby or clinic or server or research or blacksite else ""
 	match map_key:
 		"city-district-city-district-tech-market":
 			floor_name = "Tech market source ground"
@@ -283,7 +285,17 @@ func dress_scenery(stage: SubViewport) -> void:
 			furniture_bases.append(preload("res://scripts/studio_table_base.gd").build(part,stage))
 		if map_key == "city-industrial-city-industrial-power-substation":
 			industrial.dress_switchgear(part)
-		if map_key == "city-interior-city-interior-blacksite-lab":
+		# The west wall cuts across the lens. The rack behind it has
+		# single-sided shelves that appear to float from this direction.
+		if blacksite and part.name in [&"west_partition_n",&"Warehouse pallet rack"]:
+			conceal(part)
+			continue
+		if blacksite and part.name == &"north_console worktop":
+			var plate := preload("res://scripts/studio_table_base.gd").build(part,stage)
+			plate.material_override.set_shader_parameter("feet",Vector2(4.21,.96))
+			furniture_bases.append(plate)
+			industrial.dress_lab_top(part)
+		if blacksite or map_key == "city-interior-city-interior-blacksite-lab":
 			industrial.dress_chamber(part,actor.global_position)
 		if map_key == "city-interior-city-interior-research-lab":
 			industrial.dress_lab_desk(part)
@@ -379,15 +391,19 @@ func dress_scenery(stage: SubViewport) -> void:
 		if (not apron and source and source.albedo_texture and not part.material_overlay
 				and not floor_name.is_empty() and part.name == "Plane" and source.resource_name == floor_name):
 			var tiles := ShaderMaterial.new()
-			if server:
+			if blacksite:
+				tiles.shader = preload("res://shaders/studio_pod_floor.gdshader")
+				tiles.set_shader_parameter("grain",preload("res://scripts/studio_materials.gd").texture_for("alloy"))
+			elif server:
 				tiles.shader = preload("res://shaders/studio_server_duct.gdshader")
 				tiles.set_shader_parameter("corner",map_key == "city-interior-city-interior-server-room")
 				tiles.set_shader_parameter("grain",preload("res://scripts/studio_materials.gd").texture_for("alloy"))
 			elif clinic:
 				tiles.shader = preload("res://shaders/studio_clinic.gdshader")
 				tiles.set_shader_parameter("grain",preload("res://scripts/studio_materials.gd").texture_for("alloy"))
-			elif shelter or lobby or map_key in ["city-interior-city-interior-command-deck","city-interior-cybercity-inner-07-corporate-lobby"]:
+			elif research or shelter or lobby or map_key in ["city-interior-city-interior-command-deck","city-interior-cybercity-inner-07-corporate-lobby"]:
 				tiles.shader = preload("res://shaders/studio_threshold.gdshader")
+				tiles.set_shader_parameter("research",research)
 				tiles.set_shader_parameter("lobby",lobby)
 				tiles.set_shader_parameter("office",shelter or map_key.ends_with("-lobby"))
 				tiles.set_shader_parameter("rust",shelter)

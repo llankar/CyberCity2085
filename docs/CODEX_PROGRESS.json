@@ -814,7 +814,8 @@
         "docs/reports/cinematic_native_201.csv",
         "godot/combat_missions_ui/shaders/studio_lab_cabinet.gdshader",
         "godot/combat_missions_ui/shaders/studio_clinic.gdshader",
-        "godot/combat_missions_ui/shaders/studio_server_duct.gdshader"
+        "godot/combat_missions_ui/shaders/studio_server_duct.gdshader",
+        "godot/combat_missions_ui/shaders/studio_pod_floor.gdshader"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -884,7 +885,8 @@
         "v202. 8 GPU tests passed 118 deselected. 5/5 native threshold routes passed. 122 gallery hashes checked.",
         "v203. 3 GPU passed, 124 deselected. Native recheck 1/1. 122 strip hashes.",
         "v215. GPU clinic or pavement_under_cutaway in test_studio_native_cast. 5 passed, 0 failed or skipped, 123 deselected. Both clinic routes passed native playback, selection and movement. 404 floor rays.",
-        "v216. GPU server_duct or clinic_bed or control_center_desk or table_bases_and_thresholds in test_studio_native_cast. 6 passed, 0 failed or skipped, 125 deselected. All three native handoffs and 1212 floor rays passed."
+        "v216. GPU server_duct or clinic_bed or control_center_desk or table_bases_and_thresholds in test_studio_native_cast. 6 passed, 0 failed or skipped, 125 deselected. All three native handoffs and 1212 floor rays passed.",
+        "v217. GPU lab_floor_cutaways, blacksite_chambers, west_lab_benches and table_bases_and_thresholds in test_studio_native_cast. 6 passed, 0 failed or skipped, 127 deselected. Four native lab routes passed."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -954,7 +956,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/lobby202.mp4, lobby202b.png, arrival-lobby-202-native/results.csv, arrival-gpu-37/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/lab203.mp4, arrival-gpu-38/index.html, arrival-lab-203-native/results.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/clinic215c.mp4, clinic215c-sheet.png, arrival-native-215/results.csv, arrival-gpu-39/index.html",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle216.mp4, null216.mp4, control216.mp4, arrival-native-216all/results.csv, arrival-gpu-40/index.html"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle216.mp4, null216.mp4, control216.mp4, arrival-native-216all/results.csv, arrival-gpu-40/index.html",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith217.mp4, rook217d.mp4, arrival-native-217d/results.csv, arrival-gpu-42/index.html"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -1021,7 +1024,8 @@
         "v202. Check centre tiles, then Wraith laboratory worktops.",
         "v203. Floor blur, pale plinths, chest finish and alternate squads remain open.",
         "v215. Clinic bedding remains flat. Next address the blurred foreground in Oracle server room.",
-        "v216. Review grille motion, floor motif and console detail. Next remove the blurred foreground in Wraith research lab."
+        "v216. Review grille motion, floor motif and console detail. Next remove the blurred foreground in Wraith research lab.",
+        "v217. Review floor reflections and plate edge. Next address the monitor backs and desk footprint in Wraith cyber cafe."
       ]
     },
     {

@@ -4,6 +4,7 @@ uniform sampler2D grain : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool office;
 uniform bool rust;
 uniform bool lobby;
+uniform bool research;
 void fragment() {
 	// West office wall and horizontal command partition after cutaway.
 	vec2 p = (UV-.5)*vec2(40.,28.);
@@ -19,6 +20,13 @@ void fragment() {
 		width = .63;
 		reach = corner.x > corner.y ? 6.65 : 3.82;
 	}
+	if (research) {
+		// Follow the offset partition through both bends of the airlock.
+		vec2 turn = p.x < -11.12 ? vec2(p.x+12.14,p.y+1.79) : vec2(-10.22-p.x,-1.79-p.y);
+		d = vec2(max(turn.x,turn.y),min(turn.x,turn.y));
+		width = .49;
+		reach = 6.1;
+	}
 	float side = width-abs(d.y);
 	if (side < 0. || abs(d.x) > reach) { discard; }
 	float edge = min(side,abs(fract(d.x+.5)-.5));
@@ -26,6 +34,7 @@ void fragment() {
 	float joint = 1.-smoothstep(.005,.012+aa,edge);
 	float border = 1.-smoothstep(.007,.013+aa,abs(side-.063));
 	float strip = 1.-smoothstep(.012,.017+aa,abs(d.y+.128));
+	if (research) { strip *= smoothstep(.08,.26,d.x); }
 	vec4 metal = texture(grain,d*1.7);
 	ALBEDO = vec3(.103,.134,.161)*(.51+metal.r)*(1.-.85*joint+.47*border);
 	EMISSION = vec3(.012,.195,.305)*strip*smoothstep(.04,.12,edge);
