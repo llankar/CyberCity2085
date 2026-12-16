@@ -558,3 +558,7 @@ Each digit bends at two pivots. The thumb has a separate hinge. Both hands follo
 ### Post-arrival selection on 122 maps
 
 Run `python -m tools.verify_studio_arrivals E:/CyberCity2085-3d-runtime/previews/arrival-matrix-05 --workers 4` with Godot 4.6.3 and the native catalogue. The [updated inventory](cinematic_arrival_checks.csv) matches all 122 map keys and 92 expected GLBs. Leads were Rook 31, Oracle 28, Null 23, Longshot 21 and Wraith-7 19. After playback in the same scene the probe reframed the squad, checked picking at each body centre, verified hiding and material priority, simulated a quarter-cell stride and restored Idle. The 610 checks use one five-agent deployment per map. This headless run preceded the boot and knee finish revision. No campaign save was opened. Full turns and artistic approval remain open.
+
+### Lower garment materials
+
+Run the tactical review with --cycle --legs --tailoring=rook --clip=Walk --capture=PATH.png and the native catalogue. The left column of legs-rook-compare.png shows the previous twill knee patches and glossy straps. The right shows waxed pleats and a moulded rubber material shared by the straps and soles. The new packed map comes from studio_materials.py. Rook, Longshot, Oracle and Null each passed 18 material assignments. Checked 8 poses at four angles per human. The SDL controller calibration warning persisted. A dark patch remains below the lowest strap on the lifted boot. Trousers and boot shapes still look too similar between agents. No finished art approvals.

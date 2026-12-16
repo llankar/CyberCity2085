@@ -10,6 +10,7 @@ uniform bool cropped;
 uniform bool plate;
 uniform bool leather;
 uniform bool waxed;
+uniform bool rubber;
 uniform sampler2D surface_data : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float density = 4.0;
 
@@ -71,6 +72,12 @@ void fragment() {
 		SPECULAR = plate ? .43 : (leather ? .34 : (waxed ? .29 : .18));
 		RIM = plate ? .0 : (leather ? .065 : (waxed ? .105 : .19));
 		RIM_TINT = .65;
+		if (rubber) {
+			// Compression polishes the moulding without a textile rim.
+			ALBEDO = dye.rgb*(.62+.63*detail.r+.29*detail.a)*occlusion;
+			SPECULAR = .21;
+			RIM = 0.;
+		}
 		NORMAL = studio_bump(VERTEX,NORMAL,detail.b,plate ? .00029 : .00018);
 		EMISSION = dye.rgb*rim*.054*occlusion;
 	}

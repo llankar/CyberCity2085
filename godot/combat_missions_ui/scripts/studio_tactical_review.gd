@@ -77,6 +77,10 @@ func review() -> void:
 			if "--hands" in OS.get_cmdline_user_args():
 				camera.position = Vector3(actor.position.x,1.05,3.8)
 				camera.look_at(Vector3(actor.position.x,.84,0))
+			if "--legs" in OS.get_cmdline_user_args():
+				camera.position = Vector3(actor.position.x,.61,3.8)
+				camera.look_at(Vector3(actor.position.x,.415,0))
+				camera.fov = 14
 		var player: AnimationPlayer = actor.get_meta("animation_player")
 		if shot.is_empty() and not check_clips(player,driver,identity):
 			push_error("Invalid motion for " + identity)
@@ -218,6 +222,23 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 				if index < 0 or hand.get_blend_shape_value(index) != expected:
 					return false
 	var count := 0
+	var surfaces := preload("res://scripts/studio_materials.gd")
+	var checked := 0
+	for prefix in ["Sole", "Boot strap", "Knee reinforcement", "Knee pleat"]:
+		var canvas_part: bool = prefix.begins_with("Knee")
+		var texture := surfaces.texture_for("canvas" if canvas_part else "rubber")
+		for mesh: MeshInstance3D in rig.get_parent().find_children(prefix+"*", "MeshInstance3D", true, false):
+			var mat := mesh.material_override as ShaderMaterial
+			if not mat or mat.get_shader_parameter("surface_data") != texture:
+				push_error("Wrong material on " + mesh.name)
+				return false
+			if mat.get_shader_parameter("waxed") != canvas_part or mat.get_shader_parameter("rubber") == canvas_part:
+				return false
+			checked += 1
+	if checked != 18:
+		push_error("Expected 18 lower garment parts, found " + str(checked))
+		return false
+	print("LOWER_GARMENTS ",identity," ",checked)
 	for label in ["BootL","BootR","Gloves","Jacket","Trousers"]:
 		var part := rig.get_parent().find_child(label,true,false) as MeshInstance3D
 		if not part or not part.material_override.get_shader_parameter("surface_data"):

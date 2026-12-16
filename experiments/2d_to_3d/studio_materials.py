@@ -67,6 +67,12 @@ def generate():
     write("canvas", .55+.17*fiber+.054*grain-.16*wax+.18*abrasion,
           .78-.38*wax+.14*abrasion, .5+.48*fiber+.065*grain-.17*crease, abrasion)
 
+    # Moulded boot rubber has tiny pits and broad rubbed patches, no yarn.
+    pores = np.clip(-1.35-flecks-.3*grain, 0, 1)
+    rubbed = np.clip(.34*clouds+.14*flecks+.23, 0, 1)
+    write("rubber", .47+.048*grain-.14*pores+.12*rubbed,
+          .83-.23*rubbed+.034*grain, .53+.042*grain-.31*pores, rubbed)
+
 
 if __name__ == "__main__":
     generate()

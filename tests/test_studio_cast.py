@@ -29,6 +29,7 @@ def test_tactical_studio_rigs():
     assert result.returncode == 0 and "ERROR:" not in log, log
     for agent in ("longshot", "rook", "oracle", "null"):
         assert f"RETARGET {agent} Idle 17" in log, log
+        assert f"LOWER_GARMENTS {agent} 18" in log, log
     assert log.count("STANCE_CHECKED 33") == 4 and "ARRIVAL_RESTORED" in log, log
     assert log.count("FRINGE_CHECKED 33") == 1, log
     assert "ROBOT_CLIPS 8" in log and "RETARGET wraith-7 Idle 13" in log, log
@@ -127,7 +128,7 @@ def test_studio_glb_embeds_its_own_portrait(agent):
     assert texture in model
 
 
-@pytest.mark.parametrize("kind", ["twill", "hide", "knit", "alloy", "canvas"])
+@pytest.mark.parametrize("kind", ["twill", "hide", "knit", "alloy", "canvas", "rubber"])
 def test_surface_data_contains_four_nonconstant_channels(kind):
     from PIL import Image
 
