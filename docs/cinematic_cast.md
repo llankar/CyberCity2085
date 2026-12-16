@@ -554,3 +554,7 @@ Replaced the four straight rods with staggered fingers, folded tips, opposed thu
 ### Wraith-7 v12 mechanical hands
 
 Each digit bends at two pivots. The thumb has a separate hinge. Both hands follow the Walk and Idle time, with the right hand held still during the arrival. The review scene now accepts --cycle --tailoring=wraith-7 --clip=Walk --capture=PATH.png for eight samples from four angles. Row three shows the left hand. Blender contact checks covered both extremes, and 33 Godot samples checked restoration after the arrival flag was cleared. Command Deck returned to combat after 101 frames. Six other clips still use a fixed fist. Sixteenth publication verified at 869f45629.
+
+### Post-arrival selection on 122 maps
+
+Run `python -m tools.verify_studio_arrivals E:/CyberCity2085-3d-runtime/previews/arrival-matrix-05 --workers 4` with Godot 4.6.3 and the native catalogue. The [updated inventory](cinematic_arrival_checks.csv) matches all 122 map keys and 92 expected GLBs. Leads were Rook 31, Oracle 28, Null 23, Longshot 21 and Wraith-7 19. After playback in the same scene the probe reframed the squad, checked picking at each body centre, verified hiding and material priority, simulated a quarter-cell stride and restored Idle. The 610 checks use one five-agent deployment per map. This headless run preceded the boot and knee finish revision. No campaign save was opened. Full turns and artistic approval remain open.

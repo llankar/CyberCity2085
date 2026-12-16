@@ -78,8 +78,29 @@ def test_arrival_evidence(change, code, native, played):
         log = log + change if change == "SCRIPT ERROR" else log.replace(change, change + "0")
     result = assess("records", "records.glb", log, code)
     assert result[2:5] == (native, played, "NOT VERIFIED")
+    assert result[6] == "FAIL"
     if played == "PASS":
         assert result[5] == "rook"
+
+
+@pytest.mark.parametrize("old,new", [
+    ("", ""),
+    ("MOVE_RETURN p3", ""),
+    ("MOVE_RETURN p4", "MOVE_RETURN p4\nMOVE_RETURN p4"),
+    ("CAST p0 rook pick=true", "CAST p0 rook pick=false"),
+    ("CAST p1 longshot", "CAST p1 oracle"),
+    ("NATIVE_CAST_PASS", ""),
+    ("MAP true 5", ""),
+    ("NATIVE_CAST_PASS", "NATIVE_CAST_PASS\nSCRIPT ERROR"),
+])
+def test_post_arrival_evidence(old, new):
+    log = ("Combat renderer: native 3D | map: records | GLB: E:/maps/records.glb\n"
+           "ARRIVAL_LEAD rook\nCAST_PRESENT 5\nPLAYBACK_RETURN 101 2.25\nMAP true 5\n")
+    for i, name in enumerate(("rook", "longshot", "oracle", "null", "wraith-7")):
+        log += f"CAST p{i} {name} pick=true tex=3\nMOVE_RETURN p{i}\n"
+    log += "NATIVE_CAST_PASS\n"
+    result = assess("records", "records.glb", log.replace(old, new), 0)
+    assert result[6] == ("FAIL" if old else "PASS")
 
 
 @pytest.mark.parametrize("filename", [
@@ -139,7 +160,8 @@ def test_arrival_returns_to_same_mission(tmp_path, filename, option, solo):
         [engine, "--headless", "--quit-after", "200", "--fixed-fps", "24",
          "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--script",
          "res://tests/studio_arrival_playback.gd", "--", str(handoff),
-         "--review-arrival", *([option] if option else [])],
+         "--review-arrival", *([option] if option else []),
+         *(["--check-cast", "--verify-tactical"] if not solo and not option else [])],
         capture_output=True, text=True, timeout=90,
     )
     log = result.stdout + result.stderr
@@ -159,6 +181,7 @@ def test_arrival_returns_to_same_mission(tmp_path, filename, option, solo):
     elif option == "--check-facade":
         assert "ARRIVAL_LEAD longshot" in log, log
     elif not option:
+        assert "NATIVE_CAST_PASS" in log and log.count("MOVE_RETURN p") == 5, log
         expected_lead = "longshot" if "neon_market" in filename else "null"
         assert f"ARRIVAL_LEAD {expected_lead}" in log, log
     assert "SCRIPT ERROR" not in log and "SHADER ERROR" not in log, log

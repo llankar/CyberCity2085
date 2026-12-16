@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Seize groupes publies et verifies jusqu'a 869f45629. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-TACTICAL IN_PROGRESS. 122/122 cartes, 92 GLB, 610 selections et retours au repos apres intro. 28 tests passes, 11 hors selection. 0/122 validations artistiques.
+
 - CINE-WRAITH-7-STUDIO IN_PROGRESS. Wraith-7 v12. 18 pivots. Marche et repos verifies sous quatre angles, 33 retours de pose, 13 tests passes. Command Deck 101 images.
 
 - CINE-WRAITH-7-STUDIO IN_PROGRESS. Wraith-7 v11. Deux mains remodelees. 89 tests passes et 2 tests GPU passes apres relance. 17 hors selection. Apartment Block 101 images, montage v53.

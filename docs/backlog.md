@@ -1582,7 +1582,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] CINE-CAST-01 Verify five Arcade identities and render Wraith-7 in colour and clay.
 - [x] CINE-CAST-ROOK Render the first Rook study with an individual face, outfit and dialogue.
 - [ ] CINE-BODY IN_PROGRESS. Target BG3 quality for all five bodies, garment textures and armour. Four human garments now use contact shading. Check anatomy, hands, seams and silhouette in motion.
-- [ ] CINE-TACTICAL IN_PROGRESS. Five agents integrated on the native battlefield. All five present on 122 maps, selection and movement tested on two maps. Restore equipment, check remaining actions, maps and packaging. Use the detailed agent models in all tactical battles and verify the animation sets.
+- [ ] CINE-TACTICAL IN_PROGRESS. All five agents selected and moved after arrival on 122 maps. Restore equipment, check other actions, campaign entry points and packaging.
 - [ ] CINE-MATERIALS Review revised Rook shoulder panels and groom in motion. Fix the exposed map edge on Neon Market Alley.
 - [ ] CINE-LONGSHOT-STUDIO Check Longshot's hair, tattoo, arm shading and vest in motion against agent_male_49.
 - [ ] CINE-LONGSHOT-STUDIO Refine hair volume, expression, tattoo and back detail. Check the packaged SVG.
@@ -1627,6 +1627,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] CINE-INTRO Wraith-7. Articuler la silhouette des doigts et verifier les mains sur Apartment Block et Command Deck. Wraith v11, wraith-hands-v11.png. Fixed finger pose.
 - [ ] CINE-WRAITH-7-STUDIO Verifier les autres cartes et les transitions des bras de Wraith-7 entre marche et repos.
 - [ ] CINE-WRAITH-7-STUDIO Wraith-7. Revoir les transitions des six autres animations du catalogue apres le controle des cartes.
+- [ ] CINE-TACTICAL Check tactical actions and alternate squads in the campaign after playback.
 - [ ] CINE-INTRO Corriger le sommet roux des cheveux de Null en plongee.
 - [ ] CINE-INTRO Corriger le contraste peau et tempes en lumiere tactique. Verification artistique globale ouverte.
 - [ ] CINE-INTRO Verifier les yeux et le retour des expressions a la pose de combat.

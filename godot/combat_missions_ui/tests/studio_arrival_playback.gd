@@ -221,4 +221,8 @@ func run() -> void:
 		quit(1)
 		return
 	print("PLAYBACK_RETURN ",frame," ",max_distance)
+	if "--verify-tactical" in args:
+		if not await preload("res://tests/studio_native_cast.gd").verify(scene):
+			quit(1)
+			return
 	quit()

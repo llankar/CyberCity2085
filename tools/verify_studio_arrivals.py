@@ -41,8 +41,14 @@ def assess(key, model, log, code):
     returned = (clean and native and "CAST_PRESENT 5" in log.splitlines()
                 and lead in {"rook", "longshot", "oracle", "null", "wraith-7"}
                 and any(line.startswith("PLAYBACK_RETURN 101 ") for line in log.splitlines()))
+    lines = log.splitlines()
+    tactical = (returned and "NATIVE_CAST_PASS" in lines and "MAP true 5" in lines
+                and all(lines.count(f"MOVE_RETURN p{i}") == 1
+                        and any(line.startswith(f"CAST p{i} {name} ") and " pick=true " in line
+                                for line in lines)
+                        for i, name in enumerate(("rook", "longshot", "oracle", "null", "wraith-7"))))
     return (key, model, "PASS" if native else "FAIL",
-            "PASS" if returned else "FAIL", "NOT VERIFIED", lead)
+            "PASS" if returned else "FAIL", "NOT VERIFIED", lead, "PASS" if tactical else "FAIL")
 
 
 def run(engine, directory, entry):
@@ -51,7 +57,7 @@ def run(engine, directory, entry):
     command = [engine, "--headless", "--audio-driver", "Dummy", "--fixed-fps", "24",
                "--quit-after", "200", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
                "--script", "res://tests/studio_arrival_playback.gd", "--",
-               str(path.resolve()), "--review-arrival", "--check-cast"]
+               str(path.resolve()), "--review-arrival", "--check-cast", "--verify-tactical"]
     try:
         proc = subprocess.run(command, capture_output=True, text=True, errors="replace", timeout=150)
         log, code = proc.stdout + proc.stderr, proc.returncode
@@ -81,15 +87,16 @@ def main():
     failed = 0
     with (directory / "results.csv").open("w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file, lineterminator="\n")
-        writer.writerow(("map_key", "model", "native", "cast_playback_return", "art", "lead"))
+        writer.writerow(("map_key", "model", "native", "cast_playback_return", "art", "lead",
+                         "cast_pick_move_return"))
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
             rows = pool.map(lambda e: run(engine, directory, e), entries)
             for i, row in enumerate(rows, 1):
                 writer.writerow(row)
                 file.flush()
-                if row[3] != "PASS":
+                if row[6] != "PASS":
                     failed += 1
-                print(i, row[0], row[2:4], flush=True)
+                print(i, row[0], row[2:4], row[6], flush=True)
     return int(failed > 0)
 
 
