@@ -37,12 +37,33 @@ func run() -> void:
 	var surfaces := {}
 	var foundations: Array = intro.foundations.duplicate()
 	var street: MeshInstance3D = intro.street
+	var deck: MeshInstance3D = intro.market_deck
 	if "--check-market-seat" in args:
 		if intro.residential.size() != 1 or foundations.size() != 1:
 			push_error("Missing market bench or its contact shadow")
 			quit(1)
 			return
 		var seat: MeshInstance3D = intro.residential.keys()[0]
+		if not deck or deck.get_parent() != seat:
+			push_error("Missing seat strips")
+			quit(1)
+			return
+		var data := deck.mesh.surface_get_arrays(0)
+		var vertices: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+		var normals: PackedVector3Array = data[Mesh.ARRAY_NORMAL]
+		var caps := 0
+		for i in vertices.size():
+			var p := vertices[i]
+			if not seat.get_aabb().grow(.05).has_point(p) or (p.x > -12. and p.z < -7.):
+				push_error("Seat extends outside the L-shaped footprint")
+				quit(1)
+				return
+			if normals[i].y > .99 and absf(p.y-.747) < .001:
+				caps += 1
+		if caps != 7*4*6 or absf(deck.get_aabb().position.y-.698) > .001:
+			push_error("Unexpected raised seat geometry: %d" % caps)
+			quit(1)
+			return
 		var side: int = intro.residential[seat]
 		var panel := seat.get_surface_override_material(side) as ShaderMaterial
 		if seat.name != &"PBR_Facade_north_bench" or not panel or not panel.get_shader_parameter("market_seat"):
@@ -203,6 +224,10 @@ func run() -> void:
 			quit(1)
 			return
 	intro.finish()
+	if is_instance_valid(deck):
+		push_error("Market bench geometry leaked onto the board")
+		quit(1)
+		return
 	if street and street.material_override:
 		push_error("Street detail leaked onto the board")
 		quit(1)

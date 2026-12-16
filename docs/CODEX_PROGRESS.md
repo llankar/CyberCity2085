@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Quarante-deux groupes publies et verifies jusqu'a c90161b7d. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v166. Neon Market Alley, 28 lames en volume sur le banc. 3 tests passes.
+
 - CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v165. Neon Market Alley, parement du banc nord et ombres. 3 tests passes.
 
 - CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v164. Dalles en relief et lignes peintes de Apartment Block. 5 tests passes et controle des 122 empreintes.

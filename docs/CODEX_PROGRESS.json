@@ -377,7 +377,9 @@
         "godot/combat_missions_ui/shaders/studio_soil.gdshader",
         "godot/combat_missions_ui/shaders/studio_residential.gdshader",
         "godot/combat_missions_ui/shaders/studio_foundation.gdshader",
-        "godot/combat_missions_ui/shaders/studio_street.gdshader"
+        "godot/combat_missions_ui/shaders/studio_street.gdshader",
+        "godot/combat_missions_ui/scripts/studio_market_bench.gd",
+        "godot/combat_missions_ui/shaders/studio_market_seat.gdshader"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -431,7 +433,8 @@
         "5 passed, 283 deselected. Reviewed 20 frames. 122 gallery hashes checked.",
         "5 passed, 283 deselected. Reviewed 20 frames. 122 gallery hashes checked.",
         "5 passed, 283 deselected. Paired surface contrast and colour, tactical restoration, 122 gallery hashes checked.",
-        "3 passed, 286 deselected including bench restoration, Apartment Block and footfall. 122 gallery hashes checked."
+        "3 passed, 286 deselected including bench restoration, Apartment Block and footfall. 122 gallery hashes checked.",
+        "3 passed, 286 deselected. North bench coverage, normals, cleanup, Apartment Block and footfall. 122 gallery hashes checked."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -485,7 +488,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/apt162c.mp4 and apt162c-sheet.png, arrival-gpu-18/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/apt163.mp4, apt163compare.png and apt163-sheet.png, arrival-gpu-19/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/apt164.mp4, apt164compare.png, apt164-sheet.png and arrival-gpu-20/index.html",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/neon165.mp4, neon165-sheet.png and arrival-gpu-21/index.html"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/neon165.mp4, neon165-sheet.png and arrival-gpu-21/index.html",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/neon166b.mp4, neon166bcompare.png, neon166b-sheet.png and arrival-gpu-23/index.html"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -535,7 +539,8 @@
         "Apartment Block wall contact with the street needs work. 40 REWORK, 82 MOTION_PENDING.",
         "Apartment Block paving remains soft. 39 REWORK, 83 MOTION_PENDING.",
         "Review service markings and remaining maps. 39 REWORK, 83 MOTION_PENDING.",
-        "North bench upper surface needs relief. 39 REWORK, 83 MOTION_PENDING."
+        "North bench upper surface needs relief. 39 REWORK, 83 MOTION_PENDING.",
+        "Review paving behind Longshot and Parking Garage rail. 38 REWORK, 84 MOTION_PENDING."
       ]
     },
     {
@@ -586,7 +591,9 @@
         "godot/combat_missions_ui/shaders/studio_soil.gdshader",
         "godot/combat_missions_ui/shaders/studio_residential.gdshader",
         "godot/combat_missions_ui/shaders/studio_foundation.gdshader",
-        "godot/combat_missions_ui/shaders/studio_street.gdshader"
+        "godot/combat_missions_ui/shaders/studio_street.gdshader",
+        "godot/combat_missions_ui/scripts/studio_market_bench.gd",
+        "godot/combat_missions_ui/shaders/studio_market_seat.gdshader"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -637,7 +644,8 @@
         "5 passed, 283 deselected. Reviewed 20 frames. 122 gallery hashes checked.",
         "5 passed, 283 deselected. Reviewed 20 frames. 122 gallery hashes checked.",
         "5 passed, 283 deselected. Paired surface contrast and colour, tactical restoration, 122 gallery hashes checked.",
-        "3 passed, 286 deselected including bench restoration, Apartment Block and footfall. 122 gallery hashes checked."
+        "3 passed, 286 deselected including bench restoration, Apartment Block and footfall. 122 gallery hashes checked.",
+        "3 passed, 286 deselected. North bench coverage, normals, cleanup, Apartment Block and footfall. 122 gallery hashes checked."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -688,7 +696,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/apt162c.mp4 and apt162c-sheet.png, arrival-gpu-18/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/apt163.mp4, apt163compare.png and apt163-sheet.png, arrival-gpu-19/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/apt164.mp4, apt164compare.png, apt164-sheet.png and arrival-gpu-20/index.html",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/neon165.mp4, neon165-sheet.png and arrival-gpu-21/index.html"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/neon165.mp4, neon165-sheet.png and arrival-gpu-21/index.html",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/neon166b.mp4, neon166bcompare.png, neon166b-sheet.png and arrival-gpu-23/index.html"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -736,7 +745,8 @@
         "Apartment Block wall contact with the street needs work. 40 REWORK, 82 MOTION_PENDING.",
         "Apartment Block paving remains soft. 39 REWORK, 83 MOTION_PENDING.",
         "Review service markings and remaining maps. 39 REWORK, 83 MOTION_PENDING.",
-        "North bench upper surface needs relief. 39 REWORK, 83 MOTION_PENDING."
+        "North bench upper surface needs relief. 39 REWORK, 83 MOTION_PENDING.",
+        "Review paving behind Longshot and Parking Garage rail. 38 REWORK, 84 MOTION_PENDING."
       ]
     },
     {

@@ -25,6 +25,7 @@ var street: MeshInstance3D
 var dressed: Array[MeshInstance3D] = []
 var residential: Dictionary = {}
 var foundations: Array[MeshInstance3D] = []
+var market_deck: MeshInstance3D
 var tactical_cutaways: Array[Node3D] = []
 var start: Vector3
 var end: Vector3
@@ -233,6 +234,8 @@ func dress_scenery(stage: SubViewport) -> void:
 				part.set_surface_override_material(i,bays)
 				residential[part] = i
 				shade_foundation(part,i,-.03 if market_seat else -.025)
+				if market_seat:
+					market_deck = preload("res://scripts/studio_market_bench.gd").build(part)
 				break
 		if part.mesh.get_surface_count() != 1 or part.get_surface_override_material(0):
 			continue
@@ -551,6 +554,9 @@ func finish(natural_end := false) -> void:
 	for wall in residential:
 		wall.set_surface_override_material(residential[wall],null)
 	residential.clear()
+	if market_deck:
+		market_deck.free()
+		market_deck = null
 	for shade in foundations:
 		shade.free()
 	foundations.clear()

@@ -1067,3 +1067,7 @@ Mapped the west walkway pitch and painted lines to the original 7680x4320 artwor
 ### Neon Market Alley bench v165
 
 Traced the white background block to the north bench. Isolated the vertical concrete surface in its batch. Kept the upper artwork and added vented panels and a magenta strip beside Longshot. The contact plane follows the local street at -30 mm. Three selected tests passed. Reviewed 20 samples of neon165.mp4 (1080p24, 111 silent frames) including board return. The top still reads flat. Gallery 21 covers 122 mixed-version strips. Controller calibration warning persists.
+
+### Neon Market Alley top surface v166
+
+Built 28 raised folded strips on seven source cells, preserving the top projection and the L-shaped notch. The normal check caught unwanted smoothing across the bevel. Flat groups fixed it. Three selected tests passed. Reviewed 20 samples of neon166b.mp4 (1080p24, 111 silent frames) including board return. The street needs more detail. Gallery 23 covers 122 mixed-version strips. Controller calibration warning persists.
