@@ -55,6 +55,16 @@ void fragment() {
 			// them dark so a skin-coloured line cannot split the layers.
 			float coverage = mix(1.,smoothstep(-.075,.94,edge+.91*(follicles-.5)),
 					smoothstep(.04,.165,distance_from_part));
+			if (platinum) {
+				// The short roots on Null's forehead emerge through the
+				// skin before the longer swept layer starts. Match their
+				// density at the brow and taper into the shaved temples.
+				float front = 1.-smoothstep(.085,.18,distance_from_part);
+				float grain = texture(surface_data,grain_uv*vec2(4.,1.4)).r;
+				float root_cover = smoothstep(.02,.94,height/.094+.62*(grain-.5)+.37*(follicles-.5));
+				coverage = mix(coverage,root_cover,front);
+				fade *= coverage;
+			}
 			// Match the adjacent skin's diffuse and indirect response
 			// under the tinted lights on each side of the face.
 			stubble_color = mix(scalp_albedo,roots,coverage);

@@ -128,6 +128,20 @@ for i in range(42):
     lock([scalp(a,.09,.007),(.36+.07*v,8.59+.12*v,1.46),
           (-.88+.06*v,8.36+.14*v,1.66),(-.73+.06*v,6.96+.34*v,1.26)],
          random.uniform(.002,.006),silver[2:])
+# Stagger the short hairs across the forehead. Start just under the skin
+# and lift into the part, with a shallower angle over the temples.
+roots = random.Random(1606)
+for i in range(252):
+    a = roots.uniform(-.61,.83)
+    start = roots.uniform(-.043,.021)+.009*math.sin(21*a)
+    sweep = math.tanh(6*(a-.27))*roots.uniform(.08,.31)
+    height = roots.uniform(.10,.24)
+    path = []
+    for t in np.linspace(0,1,11):
+        rise = -.008+.037*math.sin(2.6*t)
+        path.append(scalp(a+sweep*t*(.62+.38*t),start+height*t,rise))
+    tube("Lock",path,roots.uniform(.0009,.0022),roots.choice(silver[:2]),"Head",True)
+
 # Cross the pole of the shaved cap. The longer swept strands start to
 # one side of it, leaving the part exposed to elevated tactical cameras.
 for i in range(116):

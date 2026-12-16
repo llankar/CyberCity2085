@@ -60,6 +60,9 @@ func setup_stage(tint := Color.WHITE, backdrop_offset := 0.) -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--capture="):
 			set_process(false)
+			# Windows may clamp the initial window to the work area.
+			if "--capture-1080p" in OS.get_cmdline_user_args():
+				get_window().size = Vector2i(1920,1080)
 			pose(5.5)
 			await RenderingServer.frame_post_draw
 			var status := get_viewport().get_texture().get_image().save_png(arg.trim_prefix("--capture="))

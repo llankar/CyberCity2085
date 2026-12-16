@@ -256,6 +256,35 @@ def test_holo_square_oracle_crown(tmp_path):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_null_hairline_gradient(tmp_path):
+    from PIL import Image, ImageStat
+
+    engine = find_godot_executable()
+    if not engine:
+        pytest.skip("Godot is required")
+    target = tmp_path / "null.png"
+    result = subprocess.run(
+        [engine, "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--quit-after", "10",
+         "--borderless", "--audio-driver", "Dummy", "--resolution", "1920x1080",
+         "res://scenes/null_studio.tscn",
+         "--", "--capture-1080p", f"--capture={target.as_posix()}"],
+        capture_output=True, text=True, timeout=60,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "STUDIO_READY NullBody" in log, log
+    assert "SHADER ERROR" not in log and "SCRIPT ERROR" not in log, log
+    # At 5.5 seconds the fringe clears the brow. Follow four vertical
+    # strips from the dark roots to skin, averaging across fine hairs.
+    with Image.open(target) as frame:
+        assert frame.size == (1920, 1080)
+        for x in (880, 898, 928, 950):
+            red = [ImageStat.Stat(frame.crop((x, y, x+22, y+4))).mean[0]
+                   for y in range(236, 285, 4)]
+            assert red[-1]-red[0] > 35, (x, red)
+            assert max(abs(a-b) for a,b in zip(red, red[1:])) < 28, (x, red)
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_freeway_silver_hair_exposure(tmp_path):
     from PIL import ImageStat
 
