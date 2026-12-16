@@ -1,6 +1,7 @@
 """Exercise fresh Godot mission handoffs for each Arcade map, including aliases."""
 import argparse
 import csv
+import math
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import subprocess
@@ -39,19 +40,68 @@ def prepare(path, entry):
 def playback_complete(lines, key, lead):
     """Match the real scene lifecycle to the probe's actor and return."""
     events = [line for line in lines if line.startswith(
-        ("ARRIVAL_STARTED ", "ARRIVAL_LEAD ", "ARRIVAL_FINISHED ", "PLAYBACK_RETURN "))]
-    if len(events) != 4:
+        ("ARRIVAL_STARTED ", "ARRIVAL_LEAD ", "ARRIVAL_FINISHED ", "PLAYBACK_RETURN ", "BOARD_REVEALED"))]
+    if len(events) != 5 or events[-1] != "BOARD_REVEALED":
         return False
-    start, actor, finish, end = events
+    start, actor, finish, end = events[:4]
     if start != f"ARRIVAL_STARTED {key} {lead}" or actor != f"ARRIVAL_LEAD {lead}":
         return False
     if not finish.startswith("ARRIVAL_FINISHED ") or not end.startswith("PLAYBACK_RETURN 101 "):
         return False
     try:
         # 4.2 seconds with one 24 Hz tick of slack at the transition.
-        return 4.2 <= float(finish.split(" ", 1)[1]) <= 4.2 + 1/24 + 1e-6
+        distance = float(end.removeprefix("PLAYBACK_RETURN 101 "))
+        return (math.isfinite(distance) and distance > 0
+                and 4.2 <= float(finish.split(" ", 1)[1]) <= 4.2 + 1/24 + 1e-6)
     except ValueError:
         return False
+
+
+def motion_complete(actor):
+    """Check the six stops and both impact recoveries emitted by studio_native_cast.gd."""
+    planted = [e[2:] for e in actor if e[0] == "PLANTED"]
+    stops = [e[2:] for e in actor if e[0] == "ROUTE_STOP"]
+    impacts = [e[2:] for e in actor if e[0] == "IMPACT"]
+    try:
+        if len(planted) != 1 or len(planted[0]) != 1 or not 0 <= float(planted[0][0]) <= .002:
+            return False
+        if [s[:2] for s in stops] != [[turn, fps] for turn in ("1", "-1") for fps in ("0", "30", "60")]:
+            return False
+        for _, _, drift, peak, slip, heading, state in stops:
+            if state != "Idle" or not all(0 <= float(v) <= .002 for v in (drift, slip)):
+                return False
+            if not all(math.isfinite(float(v)) for v in (peak, heading)):
+                return False
+        if [e[:2] for e in impacts] != [["true", "CoverStudy"], ["false", "Idle"]]:
+            return False
+        for _, _, excursion, residual in impacts:
+            if not .025 <= float(excursion) < math.inf or not 0 <= float(residual) <= .04:
+                return False
+    except ValueError:
+        return False
+    return True
+
+
+def tactical_complete(lines):
+    """Keep the per-actor evidence tied to the actual return to play."""
+    if any(lines.count(event) != 1 for event in ("BOARD_REVEALED", "MAP true 5", "NATIVE_CAST_PASS")):
+        return False
+    start, end = lines.index("MAP true 5"), lines.index("NATIVE_CAST_PASS")
+    if not lines.index("BOARD_REVEALED") < start < end:
+        return False
+    events = [line.split() for line in lines[start+1:end]]
+    for i, name in enumerate(("rook", "longshot", "oracle", "null", "wraith-7")):
+        actor = [e for e in events if len(e) >= 2 and e[1] == f"p{i}"]
+        picks = [e for e in actor if e[0] == "CAST"]
+        if len(picks) != 1 or picks[0][2:3] != [name] or "pick=true" not in picks[0]:
+            return False
+        if not motion_complete(actor):
+            return False
+        if any(actor.count([event, f"p{i}"]) != 1 for event in ("MOVE_RETURN", "COVER_RETURN")):
+            return False
+        if actor.count(["COAT_RETURN", f"p{i}"]) != int(name != "wraith-7"):
+            return False
+    return True
 
 
 def assess(key, model, log, code):
@@ -66,13 +116,7 @@ def assess(key, model, log, code):
                 and lines.count("ARRIVAL_FLOOR_RAYS 404") == 1
                 and lead in {"rook", "longshot", "oracle", "null", "wraith-7"}
                 and playback_complete(lines, key, lead))
-    tactical = (returned and "NATIVE_CAST_PASS" in lines and "MAP true 5" in lines
-                and all(lines.count(f"MOVE_RETURN p{i}") == 1
-                        and lines.count(f"COVER_RETURN p{i}") == 1
-                        and lines.count(f"COAT_RETURN p{i}") == int(name != "wraith-7")
-                        and any(line.startswith(f"CAST p{i} {name} ") and " pick=true " in line
-                                for line in lines)
-                        for i, name in enumerate(("rook", "longshot", "oracle", "null", "wraith-7"))))
+    tactical = returned and tactical_complete(lines)
     return (key, model, "PASS" if native else "FAIL",
             "PASS" if returned else "FAIL", "NOT VERIFIED", lead, "PASS" if tactical else "FAIL")
 

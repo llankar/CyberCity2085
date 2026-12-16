@@ -300,6 +300,7 @@ def test_freeway_silver_hair_exposure(tmp_path):
     ("CAST_PRESENT 5", 0, "PASS", "FAIL"),
     ("ARRIVAL_LEAD rook", 0, "PASS", "FAIL"),
     ("PLAYBACK_RETURN 101", 0, "PASS", "FAIL"),
+    ("BOARD_REVEALED", 0, "PASS", "FAIL"),
     ("ARRIVAL_FLOOR_RAYS 404", 0, "PASS", "FAIL"),
     ("map: records", 0, "FAIL", "FAIL"),
     ("records.glb", 0, "FAIL", "FAIL"),
@@ -309,7 +310,7 @@ def test_freeway_silver_hair_exposure(tmp_path):
 def test_arrival_evidence(change, code, native, played):
     log = ("Combat renderer: native 3D | map: records | GLB: E:/maps/records.glb\n"
            "ARRIVAL_STARTED records rook\nARRIVAL_LEAD rook\nCAST_PRESENT 5\n"
-           "ARRIVAL_FINISHED 4.24166666\nARRIVAL_FLOOR_RAYS 404\nPLAYBACK_RETURN 101 2.25\n")
+           "ARRIVAL_FINISHED 4.24166666\nARRIVAL_FLOOR_RAYS 404\nPLAYBACK_RETURN 101 2.25\nBOARD_REVEALED\n")
     if change:
         log = log + change if change == "SCRIPT ERROR" else log.replace(change, change + "0")
     result = assess("records", "records.glb", log, code)
@@ -322,6 +323,23 @@ def test_arrival_evidence(change, code, native, played):
 @pytest.mark.parametrize("old,new", [
     ("", ""),
     ("MOVE_RETURN p3", ""),
+    ("BOARD_REVEALED", ""),
+    ("BOARD_REVEALED", "BOARD_REVEALED\nBOARD_REVEALED"),
+    ("BOARD_REVEALED\nMAP true 5", "MAP true 5\nBOARD_REVEALED"),
+    ("PLAYBACK_RETURN 101 2.25", "PLAYBACK_RETURN 101 nan"),
+    ("PLAYBACK_RETURN 101 2.25", "PLAYBACK_RETURN 101 0"),
+    ("PLANTED p0 0.00001", "PLANTED p0 0.003"),
+    ("PLANTED p2 0.00001", "PLANTED p2 nan"),
+    ("PLANTED p4 0.00001", ""),
+    ("ROUTE_STOP p2 -1 30", "ROUTE_STOP p2 -1 60"),
+    ("ROUTE_STOP p1 1 60", "ROUTE_STOP p3 1 60"),
+    ("ROUTE_STOP p0 1 30 0 0.1 0 0 Idle", "ROUTE_STOP p0 1 30 Idle"),
+    ("ROUTE_STOP p2 1 60 0 0.1 0", "ROUTE_STOP p2 1 60 0 0.1 0.02"),
+    ("ROUTE_STOP p3 1 30 0 0.1", "ROUTE_STOP p3 1 30 0 inf"),
+    ("IMPACT p2 false Idle 0.2 0", "IMPACT p2 false Idle 0.2 0.05"),
+    ("IMPACT p1 true CoverStudy 0.15 0", "IMPACT p1 true CoverStudy nan 0"),
+    ("IMPACT p4 true CoverStudy", "IMPACT p4 true Idle"),
+    ("IMPACT p2 false Idle", ""),
     ("COVER_RETURN p4", ""),
     ("COAT_RETURN p1", ""),
     ("COAT_RETURN p3", "COAT_RETURN p3\nCOAT_RETURN p4"),
@@ -345,10 +363,13 @@ def test_arrival_evidence(change, code, native, played):
 def test_post_arrival_evidence(old, new):
     log = ("Combat renderer: native 3D | map: records | GLB: E:/maps/records.glb\n"
            "ARRIVAL_STARTED records rook\nARRIVAL_LEAD rook\nCAST_PRESENT 5\n"
-           "ARRIVAL_FINISHED 4.24166666\nARRIVAL_FLOOR_RAYS 404\nPLAYBACK_RETURN 101 2.25\nMAP true 5\n")
+           "ARRIVAL_FINISHED 4.24166666\nARRIVAL_FLOOR_RAYS 404\nPLAYBACK_RETURN 101 2.25\nBOARD_REVEALED\nMAP true 5\n")
     for i, name in enumerate(("rook", "longshot", "oracle", "null", "wraith-7")):
-        log += f"CAST p{i} {name} pick=true tex=3\nMOVE_RETURN p{i}\n"
-        log += f"COVER_RETURN p{i}\n"
+        log += f"CAST p{i} {name} pick=true tex=3\nPLANTED p{i} 0.00001\nMOVE_RETURN p{i}\n"
+        for turn in (1, -1):
+            for fps in (0, 30, 60):
+                log += f"ROUTE_STOP p{i} {turn} {fps} 0 0.1 0 0 Idle\n"
+        log += f"IMPACT p{i} true CoverStudy 0.15 0\nCOVER_RETURN p{i}\nIMPACT p{i} false Idle 0.2 0\n"
         if name != "wraith-7":
             log += f"COAT_RETURN p{i}\n"
     log += "NATIVE_CAST_PASS\n"
