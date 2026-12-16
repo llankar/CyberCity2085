@@ -2459,3 +2459,23 @@ Built-in ImageGen prompt with assets/ui/portraits/agent_female_08.png
 as reference for godot/combat_missions_ui/cinematics/female08_face.png
 
 Game asset, 1:1 square facial albedo reference for a 3D RPG character. Reconstruct the exact fictional adult woman's identity in this uploaded Arcade portrait as a perfectly frontal orthographic neutral expression face, nose dead center, eyes level looking straight at viewer, relaxed closed lips. Preserve her narrow tapered chin, high cheekbones, almond-shaped olive green eyes, dark winged eyeliner, arched chestnut eyebrows, warm fair skin, small beauty mark under viewer-right eye, sculpted deep rose lips. Keep all her fuchsia hair pulled tightly back off the face, no fringe over skin, the 3D groom is separate. Realistic fine skin pores. Flat neutral diffuse studio lighting without shadows or colored lights. Tight crop to the face, tips of both ears almost touching left and right edges, top hair cropped off, pupils at 34% and 66% width and 36% height, lips line at 73% height, bottom of chin near bottom edge. Plain warm gray background. No shoulders, no clothes, no graphic design, no lettering. No other scars.
+
+### v314 - Arcade agent_male_07
+
+Katana, Wisp and Sniper-22 share the male Arcade 07 portrait. The actor
+uses a square jaw, two loose forehead curls, faded temples, slate patches
+and a dark storm jacket with a fitted knit. The original cheeks and the
+fit through the neck are visible in compare314.png. The quiff is more
+upright than on the painting and the jacket silhouette is bulkier.
+Inspected the GPU arrival for Wisp in Police Records. Artistic sign-off pending.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/male07_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Male07.blend reopened with packed face, 17 bones and 288 matching meshes.
+Play res://scenes/male07_studio.tscn or capture via tests/studio_takes.gd
+with the male07 profile. Both takes are 1920x1080, 24 fps and 168 frames.
+
+Built-in ImageGen used the original Arcade art for male07_face.png.
+
+Create a square neutral frontal facial albedo of the exact adult fictional man in this Arcade game art. Face fills image, ears almost at edges, centers of pale blue eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve lean angular cheeks, rugged square jaw, warm olive complexion, dark uneven stubble, angular cuts on cheeks, short dark cropped sides. Pull hair away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light, gray background, no clothing.

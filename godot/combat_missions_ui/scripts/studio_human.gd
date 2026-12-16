@@ -92,7 +92,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 	var magenta := filename == "female08_studio.glb"
 	if magenta:
 		filename = "null_studio.glb"
-	if slate:
+	var steel_blue := filename == "male07_studio.glb"
+	if slate or steel_blue:
 		filename = "oracle_studio.glb"
 	var portrait_mesh: MeshInstance3D
 	var insignia: ImageTexture
@@ -123,6 +124,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 			skin_material.set_shader_parameter("lid_center",lid_centers.get(filename,Vector3.ZERO))
 			if magenta:
 				skin_material.set_shader_parameter("lid_center",Vector3(.5,.383,.169))
+			if steel_blue:
+				skin_material.set_shader_parameter("lid_center",Vector3(.5,.375,.164))
 			if slate:
 				skin_material.set_shader_parameter("lid_center",Vector3(.5,.372,.165))
 				skin_material.set_shader_parameter("socket_shade",1.)
@@ -142,7 +145,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 			# Source strip along the jaw, short of the ears and implants.
 			var jaw_strips := {"longshot_studio.glb":Vector2(.175,.228),
 				"oracle_studio.glb":Vector2(.246,.318),"rook_studio.glb":Vector2(.192,.253)}
-			skin_material.set_shader_parameter("jaw_strip", jaw_strips.get(filename,Vector2.ZERO))
+			skin_material.set_shader_parameter("jaw_strip", Vector2.ZERO if steel_blue else jaw_strips.get(filename,Vector2.ZERO))
 			model.material_override = skin_material
 		else:
 			var source := model.mesh.surface_get_material(0) as StandardMaterial3D
@@ -153,6 +156,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 				ocular.shader = preload("res://shaders/studio_eye.gdshader")
 				if magenta:
 					ocular.set_shader_parameter("pigment",Vector3(.24,.23,.073))
+				elif steel_blue:
+					ocular.set_shader_parameter("pigment",Vector3(.19,.28,.36))
 				elif filename in ["oracle_studio.glb","null_studio.glb"]:
 					ocular.set_shader_parameter("pigment",Vector3(.21,.125,.061))
 				ocular.set_shader_parameter("iris", model.name.begins_with("Iris"))
@@ -216,7 +221,9 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					var kind := Surfaces.garment(model.name, filename)
 					if filename == "oracle_studio.glb":
 						var cut := str(model.name).rstrip("0123456789._")
-						fabric.set_shader_parameter("rank_patch",cut == "Patch" and not slate)
+						if steel_blue and cut == "Patch":
+							fabric.set_shader_parameter("dye",Color("#327083"))
+						fabric.set_shader_parameter("rank_patch",cut == "Patch" and not (slate or steel_blue))
 						fabric.set_shader_parameter("storm_facing",cut == "Collar facing")
 						fabric.set_shader_parameter("quilt_lining",cut in ["Raised collar","Rain liner"])
 						fabric.set_shader_parameter("webbing",cut in ["Webbing","Harness tab","Harness sleeve"])
