@@ -1249,3 +1249,7 @@ See docs/reports/cinematic_cast_209.md. Tested Longshot and Null, dialogue motio
 ### Oracle collar v210
 
 Reduced the front-side roll from 150 mm to 138 mm lateral reach and lowered its peak on each side by 12 and 19 mm in the 40 to 120 mm forward band. The nape remains at 1511 mm. Added twill on the stand and lining. Checked six colour and six clay poses, compared with agent_male_16 and reopened Oracle.blend with packed face. Project and review GLB SHA-256 082339d4cec244894cd3118f4e31cfa66c63de4ab5722c5d8116898fbec1f032. Both Godot jaw and back flap masks passed 168 frames, with 54 passes, 0 failures or skips and 269 deselected in the GPU selection. Holo Square native check passed. The amber cast inside the collar and high hairline remain for review. 0/9 tasks, 0/5 characters and 0/122 intros approved. Prior 122-map matrix predates these materials. Full animation count unknown. SDL and packaged campaign not verified.
+
+### Rook stand v211
+
+See docs/reports/cinematic_cast_211.md for the collar masks, packed Blender check and two 840-frame reels. GPU selection across studio cast, Longshot and native lip and collar checks passed 208 tests with 0 failures or skips and 124 deselected. Data Vault passed with Rook. The 122/122 native matrix predates these edits. 0/9 tasks, 0/5 characters and 0/122 intros approved. Full animation count unknown. SDL controller and packaged campaign not verified.

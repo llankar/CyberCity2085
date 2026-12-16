@@ -14,6 +14,8 @@ static func texture_for(kind: String) -> Texture2D:
 	return textures[kind]
 
 static func garment(part: String, actor: String) -> String:
+	if actor == "rook_studio.glb" and part.rstrip("0123456789._") in ["Storm padding","Storm collar","Jacket lining"]:
+		return "twill"
 	if actor == "null_studio.glb":
 		if part.begins_with("Raised collar"):
 			return "twill"

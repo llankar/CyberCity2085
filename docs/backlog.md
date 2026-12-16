@@ -1741,6 +1741,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-LONGSHOT-STUDIO / CINE-MATERIALS v208. Revoir la doublure et les dents de Null, puis comparer les deux prises au portrait.
 - [ ] CINE-NULL-STUDIO / CINE-MATERIALS v209. Comparer le col et la nuque d'Oracle au portrait. Verifier la meche de Null en rotation.
 - [ ] CINE-ORACLE-STUDIO / CINE-MATERIALS v210. Revoir la brillance du col de Rook et le raccord avec les epaules.
+- [ ] CINE-ROOK-STUDIO / CINE-MATERIALS v211. Lisser le bord du col sur la clavicule en mouvement et revoir le volume des cheveux de Rook.
 - [ ] CINE-INTRO / CINE-TACTICAL v203. Revoir la patine du plastron et les socles clairs.
 - [ ] CINE-INTRO / CINE-TACTICAL v202. Revoir dalles centrales puis paillasses du laboratoire.
 - [ ] CINE-INTRO / CINE-TACTICAL v201. Revoir le comptoir de Corporate Lobby derriere Longshot, verifier les deploiements et la livraison Windows.

@@ -76,7 +76,8 @@
         "docs/reports/cinematic_cast_205.md",
         "godot/combat_missions_ui/tests/studio_jersey.gd",
         "godot/combat_missions_ui/tests/studio_gaze.gd",
-        "docs/reports/cinematic_cast_209.md"
+        "docs/reports/cinematic_cast_209.md",
+        "docs/reports/cinematic_cast_211.md"
       ],
       "tests": [
         "Four 1024 square packed RGBA maps verified. Native Godot shots recorded.",
@@ -177,7 +178,8 @@
         "v207. Both shoulder failures resolved. 50 targeted tests passed, 280 deselected, native lobby PASS.",
         "v208. 55 passed, 276 deselected. Native lobby PASS. Reopened Blender, checked 168 poses, reviewed lip samples and clay.",
         "v209. 88 passed, 244 deselected. Native garage PASS after final sheen in arrival-null-209c/results.csv. Both 840-frame reels verified, dialogue hashes match.",
-        "v210. 54 passed 269 deselected with GPU, including both collar masks across 168 frames. Holo Square return passed."
+        "v210. 54 passed 269 deselected with GPU, including both collar masks across 168 frames. Holo Square return passed.",
+        "v211. GPU enabled 208 passed, 0 failed or skipped, 124 deselected. Data Vault native pass."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -283,7 +285,8 @@
         "E:/CyberCity2085-3d-runtime/longshot-studio/Longshot.blend, previews/longshot-closeup/arm207.png, cast207.mp4, cast-dialogue207.mp4 and dialogue207-frames.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot208chd-color.mp4, longshot208chd-clay.mp4, longshot208-compare.mp4, mouth208c.png",
         "docs/reports/cinematic_cast_209.md, E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast209.mp4 and cast-dialogue209.mp4",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle210hd-color.mp4, oracle210hd-clay.mp4, oracle210hd-color-portrait.png, arrival-oracle-210/results.csv"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oracle210hd-color.mp4, oracle210hd-clay.mp4, oracle210hd-color-portrait.png, arrival-oracle-210/results.csv",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook211bhd-color.mp4, cast211.mp4, cast-dialogue211.mp4, arrival-rook-211b/results.csv"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -383,7 +386,8 @@
         "v207. Review the harness side panels, lip closure and upper hair silhouette. Refresh tactical validation across all maps.",
         "v208. Recheck rounded vowel against future recording and revisit Null lining and articulation.",
         "v209. Review Null fringe clearance and Oracle collar. Recheck all maps with updated assets.",
-        "v210. Compare Oracle liner under different key angles, revisit hairline and Rook collar."
+        "v210. Compare Oracle liner under different key angles, revisit hairline and Rook collar.",
+        "v211. Recheck collar edge over clavicle and hair mass, full body motion, rerun tactical matrix."
       ]
     },
     {
@@ -469,7 +473,9 @@
         "docs/reports/cinematic_native_201.csv",
         "godot/combat_missions_ui/shaders/studio_lab_cabinet.gdshader",
         "godot/combat_missions_ui/tests/studio_listen.gd",
-        "docs/reports/cinematic_cast_205.md"
+        "docs/reports/cinematic_cast_205.md",
+        "godot/combat_missions_ui/tests/studio_question.gd",
+        "docs/reports/cinematic_cast_211.md"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -552,7 +558,8 @@
         "v201. Reassessed all raw logs against the current catalogue. 114 initial PASS and 8 initial failures rerun with 8 PASS. Native, playback and tactical 122/122. Art NOT VERIFIED.",
         "v202. 8 GPU tests passed 118 deselected. 5/5 native threshold routes passed. 122 gallery hashes checked.",
         "v203. 3 GPU passed, 124 deselected. Native recheck 1/1. 122 strip hashes.",
-        "v205. 26 passed 294 deselected. Native lab return passed on recheck. 840 dialogue frames verified."
+        "v205. 26 passed 294 deselected. Native lab return passed on recheck. 840 dialogue frames verified.",
+        "v211. GPU enabled 208 passed, 0 failed or skipped, 124 deselected. Data Vault native pass."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -635,7 +642,8 @@
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-24 and arrival-matrix-24-recheck. docs/reports/cinematic_native_201.csv indexes the 122 log files by SHA256.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/lobby202.mp4, lobby202b.png, arrival-lobby-202-native/results.csv, arrival-gpu-37/index.html",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/lab203.mp4, arrival-gpu-38/index.html, arrival-lab-203-native/results.csv",
-        "docs/reports/cinematic_cast_205.md, E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith205bhd-color.mp4, shoulder205b-compare.mp4, cast205.mp4, cast-dialogue205.mp4"
+        "docs/reports/cinematic_cast_205.md, E:/CyberCity2085-3d-runtime/previews/longshot-closeup/wraith205bhd-color.mp4, shoulder205b-compare.mp4, cast205.mp4, cast-dialogue205.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook211bhd-color.mp4, cast211.mp4, cast-dialogue211.mp4, arrival-rook-211b/results.csv"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -714,7 +722,8 @@
         "v201. Review the Corporate Lobby counter behind Longshot. Validate campaign, packaged build, equipment and other squad paths and artistic coverage.",
         "v202. Check centre tiles, then Wraith laboratory worktops.",
         "v203. Floor blur, pale plinths, chest finish and alternate squads remain open.",
-        "v205. Review shoulder silhouette, leg motion, Longshot garment and replay native matrix after material changes."
+        "v205. Review shoulder silhouette, leg motion, Longshot garment and replay native matrix after material changes.",
+        "v211. Recheck collar edge over clavicle and hair mass, full body motion, rerun tactical matrix."
       ]
     },
     {
@@ -1160,7 +1169,8 @@
         "experiments/2d_to_3d/oracle_studio.py",
         "experiments/2d_to_3d/studio_outerwear.py",
         "godot/combat_missions_ui/tests/studio_fringe.gd",
-        "docs/reports/cinematic_cast_200.md"
+        "docs/reports/cinematic_cast_200.md",
+        "docs/reports/cinematic_cast_211.md"
       ],
       "tests": [
         "python -m pytest -q tests/test_studio_cast.py tests/test_longshot_studio.py tests/test_longshot_closeup.py: 16 passed, 0 failed or skipped. Shared Blender rebuild of Longshot produced identical SHA256. Rook colour and clay each 168 frames at 1920x1080. Reviewed frames 0,31,74,89,118,167 and colour/clay at 2.4s.",
@@ -1187,7 +1197,8 @@
         "v170. 49 passed, 245 deselected. GPU enabled. Two initial failures on sleeve envelope and old zip width resolved.",
         "v171. GPU enabled, 55 passed, 241 deselected. Two-sided clavicle clearance and sternum tests.",
         "v172. 67 passed, 230 deselected with GPU. 4 native arrival returns.",
-        "v200. Decoded ten 1080p24 films of 168 frames and two 840-frame assemblies. Verified 840/840 full-frame hashes against the five colour sources."
+        "v200. Decoded ten 1080p24 films of 168 frames and two 840-frame assemblies. Verified 840/840 full-frame hashes against the five colour sources.",
+        "v211. GPU enabled 208 passed, 0 failed or skipped, 124 deselected. Data Vault native pass."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Rook.blend",
@@ -1218,7 +1229,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-v170c-hd.mp4 and rook-v170c-hd-clay.mp4, rook170c-arcade.png, rook170walkA/C/D.png. Rook.blend.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-v171-hd.mp4 and rook-v171-hd-clay.mp4, rook171-arcade.png, rook171compare.png. Rook.blend.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook-v172b-hd.mp4 and rook-v172b-hd-clay.mp4, rook172b-arcade.png, hair171.png, hair172b.png, beat172b.png, listen172b.png. Rook.blend. previews/arrival-rook-172.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast200.mp4, cast-dialogue200.mp4, dialogue200-frames.csv, cast-dialogue200.png, caption200.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cast200.mp4, cast-dialogue200.mp4, dialogue200-frames.csv, cast-dialogue200.png, caption200.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/rook211bhd-color.mp4, cast211.mp4, cast-dialogue211.mp4, arrival-rook-211b/results.csv"
       ],
       "remaining": [
         "Review jacket seam and hair silhouette during the turn. Artistic acceptance open.",
@@ -1245,7 +1257,8 @@
         "Review exposed upper chest shading and chain. Refresh tactical motion beyond these two phases.",
         "Review hair stiffness, light below the jaw and acting. Refresh map renders after final cast changes.",
         "Review temple curl from side and crease shadows. Lab tank, safehouse furniture and metro platform still need work.",
-        "v200. See docs/reports/cinematic_cast_200.md for remaining actor-specific art checks."
+        "v200. See docs/reports/cinematic_cast_200.md for remaining actor-specific art checks.",
+        "v211. Recheck collar edge over clavicle and hair mass, full body motion, rerun tactical matrix."
       ]
     },
     {

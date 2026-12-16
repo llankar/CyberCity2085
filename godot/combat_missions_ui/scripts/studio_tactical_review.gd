@@ -584,9 +584,24 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 		push_error("Expected 20 lower garment parts, found " + str(checked))
 		return false
 	print("LOWER_GARMENTS ",identity," ",checked)
+	var linings := {"oracle":["Raised collar","Rain liner"], "rook":["Storm padding","Storm collar","Jacket lining"]}
+	for label: String in linings.get(identity, []):
+		var paired := 0
+		for panel: MeshInstance3D in rig.get_parent().find_children(label+"*", "MeshInstance3D", true, false):
+			if str(panel.name).rstrip("0123456789._") != label:
+				continue
+			var fabric := panel.material_override as ShaderMaterial
+			if not fabric or not fabric.get_shader_parameter("quilt_lining") or (
+					fabric.get_shader_parameter("surface_data") != surfaces.texture_for("twill")):
+				push_error("Wrong lining on "+identity+" "+str(panel.name))
+				return false
+			paired += 1
+		if paired != 2:
+			return false
+		print("PAIRED_LINING ",identity," ",label)
 	if identity == "null":
 		var jacket := {"Jacket":"graphite_hide", "Jacket saddle":"graphite_hide",
-			"Raised collar":"graphite_hide", "Webbing":"webbing", "Safety stripe":"ochre_tape"}
+			"Raised collar":"quilt_lining", "Webbing":"webbing", "Safety stripe":"ochre_tape"}
 		for label: String in jacket:
 			var matched := 0
 			for piece: MeshInstance3D in rig.get_parent().find_children(label+"*", "MeshInstance3D", true, false):

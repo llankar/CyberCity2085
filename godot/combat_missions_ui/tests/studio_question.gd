@@ -31,11 +31,12 @@ func check_shot(actor: String) -> bool:
 	root.add_child(stage)
 	stage.set_process(false)
 	var face: MeshInstance3D = stage.face
-	if actor in ["null","oracle"]:
-		var lining := stage.find_children("Raised collar*", "MeshInstance3D", true, false) as Array
-		if actor == "oracle":
-			lining.append_array(stage.find_children("Rain liner*", "MeshInstance3D", true, false))
-		if lining.size() != (4 if actor == "oracle" else 2):
+	var panels_by_actor := {"null":["Raised collar"], "oracle":["Raised collar","Rain liner"],
+			"rook":["Storm padding","Storm collar","Jacket lining"]}
+	for label: String in panels_by_actor[actor]:
+		var lining: Array = stage.find_children(label+"*", "MeshInstance3D", true, false).filter(
+			func(piece): return str(piece.name).rstrip("0123456789._") == label)
+		if lining.size() != 2:
 			return false
 		for panel: MeshInstance3D in lining:
 			var material := panel.material_override as ShaderMaterial

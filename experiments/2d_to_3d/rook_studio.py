@@ -70,6 +70,11 @@ for side in [-1,1]:
         width += .14*turn*math.exp(-8*t)
         height = 4.51+1.53*h+.33*t-.42*h*math.exp(-t*9)
         height += .11*side*h*math.exp(-5*t)-.09*throat*turn
+        # Fold the stand out over the shoulder. The front point and
+        # the high back stay put while the side dips away from the jaw.
+        fold = smooth(.025,.16,t)*smooth(.58,.26,t)*smooth(.36,.98,h)
+        height -= (.142-.026*side)*fold
+        width += .087*fold
         target = (side*width*math.sin(a),height+.055*h*math.sin(11*t),
                   .24+(1.22+.31*h+roll+lift)*math.cos(a)+.53*math.exp(-t*8)+.145*flare)
         # Pin the bottom of the lapel to the same pattern as the zip.
@@ -90,7 +95,10 @@ for side in [-1,1]:
         h = .46+.506*v
         channel = math.sin(math.pi*(9*u-.81*v))**2
         loft = .082*channel**.48*math.sin(math.pi*v)**.55
-        inset = .052+loft*smooth(0,.1,u)
+        # Feather the quilt into the stand at the clavicle. Otherwise
+        # the lower ends of the padded ribs clip the shoulder and chain.
+        relief = smooth(.46,.79,h)
+        inset = .016+relief*(.036+loft*smooth(0,.1,u))
         return folded(t,h,-inset)
     padded = [[lining_pad(u,v) for u in np.linspace(0,1,109)]
               for v in np.linspace(0,1,26)]
@@ -101,6 +109,14 @@ for side in [-1,1]:
     apply(insert,"SOLIDIFY",thickness=.003,offset=-1)
     tube("Inner braid",[folded(t,.956,-.074) for t in np.linspace(.19,1,72)],
          .018,lapel,"Chest")
+    # Bind the raw end of the quilt and run two rows of saddle stitches
+    # down the turnback, following the opening rather than the neck.
+    tube("Inner return",[lining_pad(0,v) for v in np.linspace(0,1,37)],
+         .023,ink,"Chest")
+    for t in (.144,.166):
+        for i in range(14):
+            tube("Collar stitch",[folded(t,.47+.034*(i+u),-.046)
+                                  for u in (.08,.41,.76)],.007,steel,"Chest")
     # A bias panel joins the shoulder seam to the stand, including the
     # hollow that opens over the clavicle when the arm swings back.
     bridge = []

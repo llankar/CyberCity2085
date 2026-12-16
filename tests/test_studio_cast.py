@@ -131,6 +131,9 @@ def test_tactical_studio_rigs():
     log = result.stdout + result.stderr
     assert result.returncode == 0 and "ERROR:" not in log, log
     assert "NULL_UPPER_GARMENTS 10" in log, log
+    for panel in ("oracle Raised collar", "oracle Rain liner", "rook Storm padding",
+                  "rook Storm collar", "rook Jacket lining"):
+        assert f"PAIRED_LINING {panel}" in log, log
     for agent in ("longshot", "rook", "oracle", "null"):
         assert f"RETARGET {agent} Idle 17" in log, log
         assert f"IDLE_CHECK {agent} " in log, log
@@ -1319,6 +1322,10 @@ def test_rook_lapels_open_above_the_chest_and_clear_the_jaw():
         assert .088 < chest < .098
         assert .023 < end - chest < .035
         assert 1.435 < max(y for _, y, _ in coords("Storm collar")) < 1.46
+        # The turnback spreads out over each clavicle below the high nape.
+        fold = [(abs(x), y) for x, y, z in coords("Storm collar") if .04 < z < .12]
+        assert .128 < max(x for x, _ in fold) < .135
+        assert 1.395 < max(y for _, y in fold) < 1.414
 
 
 def test_rook_wraps_have_two_dimensional_uv_and_skinned_trim():
@@ -1337,7 +1344,7 @@ def test_rook_wraps_have_two_dimensional_uv_and_skinned_trim():
         assert .018 < tab - peak("Jacket sleeve cap" + suffix) < .035
         assert abs(peak("Shoulder stitch") - tab) < .002
     for trim, count in (("Storm collar binding", 2), ("Collar seam", 2),
-                        ("Storm padding", 2), ("Inner braid", 2),
+                        ("Storm padding", 2), ("Inner braid", 2), ("Inner return", 2),
                         ("Storm zip tape", 2), ("Zip tooth", 1),
                         ("Boot guard", 2), ("Boot binding", 4), ("Spat braid", 4),
                         ("Stud", 1), ("Collar stitch", 1), ("Lapel stitch", 6),
