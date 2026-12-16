@@ -133,6 +133,9 @@ func review() -> void:
 		get_tree().quit(code)
 		return
 	if shot.is_empty():
+		if not check_robot_entry(robot_driver,motion):
+			get_tree().quit(1)
+			return
 		for action in motion.get_animation_list():
 			motion.stop()
 			robot_driver.source.reset_bone_poses()
@@ -225,6 +228,32 @@ func impact_reel(stage: SubViewport, camera: Camera3D, cast: Array[Node], prefix
 			frame += 1
 	print("IMPACT_FRAMES ",frame)
 	return 0
+
+func check_robot_entry(driver: Robot, player: AnimationPlayer) -> bool:
+	var passed := true
+	for phase in [.0,.25,.5,.75]:
+		player.play("Idle")
+		player.pause()
+		player.seek(phase*player.current_animation_length,true)
+		driver.sync_pose(.4)
+		var before := {}
+		for key: String in driver.parts:
+			before[key] = driver.parts[key].global_transform
+		player.play("CoverStudy")
+		player.pause()
+		player.seek(0.,true)
+		driver.sync_pose()
+		for key: String in before:
+			var a: Transform3D = before[key]
+			var b: Transform3D = driver.parts[key].global_transform
+			var drift := a.origin.distance_to(b.origin)
+			var angle := a.basis.get_rotation_quaternion().angle_to(b.basis.get_rotation_quaternion())
+			if drift > .001 or angle > .002:
+				print("ENTRY_DRIFT ",phase," ",key," ",drift," ",angle)
+				passed = false
+	if passed:
+		print("ROBOT_ENTRY 52")
+	return passed
 
 func check_robot_hands(driver: Robot) -> bool:
 	var before := {}

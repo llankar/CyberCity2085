@@ -13,6 +13,11 @@ var joints := {}
 var hinges := {}
 var stance := Legs.new()
 var rest_phase := 0.
+var upright := {}
+
+func remember_upper_body() -> void:
+	for key in ["Chassis","Helmet","ArmL","ArmR","ForearmL","ForearmR"]:
+		upright[key] = parts[key].transform
 
 func bind(actor: Node3D) -> bool:
 	if actor.get_meta("catalogue_model_key","") != "individual/robot_combat":
@@ -72,6 +77,9 @@ func motion(label: String) -> Transform3D:
 	return source.get_bone_global_pose(i)*source.get_bone_global_rest(i).affine_inverse()
 
 func sync_pose(delta := 0.) -> void:
+	# Preserve the breathing pose before the catalogue player replaces it.
+	if player.assigned_animation == "CoverStudy" and stance.previous == "Idle":
+		remember_upper_body()
 	var weight := stance.cover_weight(player,delta)
 	# Two top-level pivots. Children inherit translation down their own
 	# segment chain, and receive the catalogue rotation in model space.
@@ -88,7 +96,15 @@ func sync_pose(delta := 0.) -> void:
 	if walking:
 		walk(phase)
 	elif (weight > 0. or player.assigned_animation == "CoverStudy") and not arrival:
+		if player.assigned_animation == "Idle":
+			remember_upper_body()
 		cover_pose(weight,Legs.impact(player))
+		if weight < 1.:
+			for key: String in upright:
+				var rest: Transform3D = upright[key]
+				parts[key].transform = rest.interpolate_with(parts[key].transform,weight)
+	else:
+		upright.clear()
 	if player.assigned_animation == "Idle":
 		rest_phase = phase
 	pose_hands(phase,walking,weight)

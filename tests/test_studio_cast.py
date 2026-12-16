@@ -64,6 +64,7 @@ def test_tactical_studio_rigs():
     assert log.count("FRINGE_CHECKED 33") == 1, log
     assert "ROBOT_CLIPS 8" in log and "RETARGET wraith-7 Idle 13" in log, log
     assert "ROBOT_HANDS 33" in log, log
+    assert "ROBOT_ENTRY 52" in log, log
     assert log.count("CHECKED_CLIPS 9") == 3 and "CHECKED_CLIPS 10" in log, log
 
 
