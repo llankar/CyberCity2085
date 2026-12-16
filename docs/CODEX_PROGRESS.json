@@ -130,7 +130,8 @@
         "156 studio and native tests with GPU plus 12 Longshot tests passed. 5/5 native and 5/5 GPU samples, one per lead.",
         "46 selected tests passed with GPU including bridge entry, rig, eye contact and dialogue tests. 209 deselected.",
         "41 selected tests passed with GPU, zero skips or failures, 214 deselected. Inspected Walk and CoverStudy release, four angles each.",
-        "v131 GPU Longshot and motion selection 47 passed 209 deselected. 30 rear samples. Godot 168 frames per pass."
+        "v131 GPU Longshot and motion selection 47 passed 209 deselected. 30 rear samples. Godot 168 frames per pass.",
+        "29 Oracle tests passed, 125 deselected in isolated Godot project. 32/32 native checks including all 28 Oracle leads."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/longshot-materials.mp4",
@@ -197,7 +198,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/stitch128.png, cast-five-v128.mp4, arcade-five-v128.png, arrival-gpu-07/index.html and arrival-matrix-16-cast/results.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/jersey129.png, knit129.png, knit-cover129.png, longshot-dialogue-v39.mp4 and clay.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/pocket130.png, null-walk130.png, null-fold130.png, null-dialogue-v55.mp4 and clay.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/harness131.png, back131.png, back-cover131.png, cast-five-v131.mp4 and arcade-five-v131.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/harness131.png, back131.png, back-cover131.png, cast-five-v131.mp4 and arcade-five-v131.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cinch133.png, fold-oracle133.png, cast-five-v134.mp4 and arcade-five-v134.png"
       ],
       "remaining": [
         "Review seam placement and garment details in the final shots and carry the surface data into tactical models.",
@@ -258,7 +260,8 @@
         "Recheck Longshot shoulder and tank top vs Arcade. Holo Square planter and scenery still read flat. Full post-change map inventory and campaign NOT VERIFIED.",
         "Check the rear harness ends and fine rib spacing. Review Null seams and pocket construction next.",
         "Check side highlights in missions and rear harness of Longshot. No full post-change campaign review.",
-        "Full motion, cloth tension, lighting and final likeness still open."
+        "Full motion, cloth tension, lighting and final likeness still open.",
+        "Refine biceps, oilskin texture and lower body. No final art approval."
       ]
     },
     {
@@ -847,7 +850,8 @@
         "v101-102: 41 targeted passes after groom, 27 targeted passes after stage light. No failures or skips in selection. Colour and clay 168 frames each, reel 840 frames at 1080p.",
         "v106 oracle or tactical_studio_rigs or cover_fold or null 60 passed 83 deselected. Snap test rerun after simplification passed.",
         "v120: tests/test_studio_cast.py 145 passed plus all four GPU cases passed separately. 149/149. Idle clearance checked on 33 poses per human.",
-        "Blender export and 42 focused tests passed incl GPU, 200 deselected. Measured 6 forehead strips, checked Holo Square crown and Null gradient."
+        "Blender export and 42 focused tests passed incl GPU, 200 deselected. Measured 6 forehead strips, checked Holo Square crown and Null gradient.",
+        "29 Oracle tests passed, 125 deselected in isolated Godot project. 32/32 native checks including all 28 Oracle leads."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/longshot-studio/Oracle.blend",
@@ -871,7 +875,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/{oracle-hair44.png,oracle-dialogue-v44.mp4,oracle-dialogue-v44-clay.mp4,set-101-oracle.png,cast-five-v102.mp4,arcade-five-v102.png,cuts102.png}",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/oil-comparison106.png, oracle-final106-CoverStudy.png, oracle-dialogue-v45.mp4, oracle-dialogue-v45-clay.mp4, arcade-five-v106.png and cast-five-v106.mp4",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/idle120b-oracle-review.png and idle120b-oracle.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/forehead46.png, curl127c.png, oracle-dialogue-v46.mp4 and oracle-dialogue-v46-clay.mp4"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/forehead46.png, curl127c.png, oracle-dialogue-v46.mp4 and oracle-dialogue-v46-clay.mp4",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/cinch133.png, fold-oracle133.png, cast-five-v134.mp4 and arcade-five-v134.png"
       ],
       "remaining": [
         "Review hairline, shoulder panels, costume fidelity and syllable articulation. Final artistic acceptance open.",
@@ -891,7 +896,8 @@
         "Front hairline and curl tips still graphic. Verify remaining map compositions, persistent runtime and packaged game with current assets.",
         "Inspect chest creases in other light, collar silhouettes and Wraith mask. Refresh map matrix after cast changes.",
         "Inspect other stances and refresh map coverage with the latest studio models and retargeting. Art remains open.",
-        "Inspect dark curls under side light and wet coat silhouette. Rook grazing stitch check next."
+        "Inspect dark curls under side light and wet coat silhouette. Rook grazing stitch check next.",
+        "Refine biceps, oilskin texture and lower body. No final art approval."
       ]
     },
     {

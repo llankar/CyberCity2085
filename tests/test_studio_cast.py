@@ -307,6 +307,7 @@ def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
             assert "Jacket quilting" not in nodes
             expected += ["Rain flap", "Rain binding", "Rain seam", "Patch", "Rank"]
             for label, count in (("Rain binding", 2), ("Rain seam", 6),
+                                 ("Waist tab", 2), ("Tab seam", 4), ("Tab binding", 2),
                                  ("Rain pocket", 2), ("Rain flap pocket", 2),
                                  ("Rain pocket seam", 8), ("Rain pocket lip", 2), ("Stud rain pocket", 2),
                                  ("Rain roll", 2), ("Rain roll piping", 2),
@@ -321,6 +322,11 @@ def test_studio_clothing_has_bound_detail_and_contact_shading(agent):
                 for part in parts:
                     attrs = doc["meshes"][part["mesh"]]["primitives"][0]["attributes"]
                     box = doc["accessors"][attrs["POSITION"]]
+                    if label == "Waist tab":
+                        assert {"TEXCOORD_0", "COLOR_0"} <= attrs.keys()
+                        assert box["min"][2] < -.045 and box["max"][2] < .025
+                        assert .97 < box["min"][1] < box["max"][1] < 1.07
+                        assert box["max"][0] - box["min"][0] > .085
                     if label in ("Rain pocket", "Rain flap pocket"):
                         assert {"TEXCOORD_0", "COLOR_0"} <= attrs.keys()
                         assert box["max"][0] < -.04 or box["min"][0] > .04
@@ -1053,6 +1059,8 @@ def test_cover_fold_moves_coat_and_trim_without_dragging_sleeves(agent):
         for part in ("Rain pocket", "Rain flap pocket", "Rain pocket lip", "Stud rain pocket"):
             assert folded.count(part) == 2
         assert folded.count("Rain pocket seam") == 8
+        assert folded.count("Waist tab") == 2
+        assert folded.count("Tab seam") == 4
     if agent == "null":
         assert "Jacket quilting" in folded
         for label in ("Pocket facing", "Pocket slider", "Pocket pull", "Pocket tab stitch"):

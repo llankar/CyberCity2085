@@ -205,6 +205,23 @@ def rain_harness(side, saddle, lining):
                                  for u in np.linspace(-1,1,13)],.013,edge,torso)
 
 
+def waist_tab(coat, side, lining):
+    """Fold a pair of adjustment tabs into the gathered back waist."""
+    def tab(s, v, lift=0):
+        u = .548+.279*s-.016*s**5*abs(2*v-1)**3
+        t = .293+.053*s+.074*v
+        roll = .028*math.sin(math.pi*v)-.02*math.exp(-((s-.81)/.1)**2)
+        return coat(u,t,.073+roll+lift)
+
+    span = np.linspace(0,1,49)
+    panel("Waist tab",[[tab(s,v) for s in span] for v in np.linspace(0,1,13)],
+          lining,.006,reverse=side < 0)
+    for v in (.14,.86):
+        tube("Tab seam",[tab(s,v,.038) for s in span],.009,thread,torso)
+    tube("Tab binding",[tab(1,v,.036) for v in np.linspace(0,1,21)],.018,edge,torso)
+    sphere("Stud waist",tab(.805,.5,.056),(.056,.056,.046),steel,torso)
+
+
 def rain_pocket(coat, side, fabric, lining):
     """Sloped bellows pocket tucked under a separate weather flap."""
     def bag(s, v, lift=0):
@@ -299,6 +316,14 @@ def outfit(fabric, height, width, lining, *, quilted=False):
                     d = (t-root-slope*(u-.213)+.016*math.sin(13*u+side))/span
                     taper = math.exp(-((u-.223)/.119)**2)*smooth(.066,.123,u)
                     fold += weight*taper*(math.exp(-d*d)-.57*math.exp(-(d+1.36)**2))
+                # Tension runs diagonally from the cinch into the back.
+                # Fade out before the centre seam and the front pockets.
+                rear = smooth(.46,.61,u)*smooth(1.,.89,u)
+                waist = t-.33-.24*(u-.548)
+                fold -= rear*.096*math.exp(-(waist/.087)**2)
+                for slope, offset, amplitude in ((.49,.082,.107),(-.58,-.071,.085),(.87,.158,.068)):
+                    d = (waist-offset-slope*(u-.735)+.013*math.sin(19*u+side))/.042
+                    fold += rear*amplitude*(math.exp(-d*d)-.56*math.exp(-(d+1.23)**2))
             r = lift+fold*math.sin(math.pi*t)**.35
             z = (front+back)*.5+((front-back)*.5+r)*math.copysign(abs(c)**.79,c)
             if not quilted:
@@ -326,6 +351,7 @@ def outfit(fabric, height, width, lining, *, quilted=False):
             quilt_pocket(coat,side,lining)
         else:
             rain_pocket(coat,side,fabric,lining)
+            waist_tab(coat,side,lining)
         tube("Hem",[coat(u,.034,.065) for u in np.linspace(.064,1,78)],.032,edge,torso)
 
         # High collar with folded facing, a compressed hinge near the

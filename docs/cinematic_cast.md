@@ -935,3 +935,7 @@ Open arrival-gpu-08/index.html in the previews folder. Filter by map, lead or ob
 ### Native reference for the wardrobe revisions
 
 Before changing Oracle, python -m tools.verify_studio_arrivals E:/CyberCity2085-3d-runtime/previews/arrival-matrix-17 --workers 3 produced 122 rows matching cinematic_arrival_checks.csv. Audited map names, cast selection, native playback and board return in each log. 92 distinct native models, 610 moves, 610 cover returns, 3660 route stops, 1220 hit responses and 488 coat returns. No ERROR lines. Synthetic team only. The first 67 strips of arrival-gpu-08 were read at three instants, with 29 concerns, including two wall alignments on Civic Plaza. 11 capture tests passed. Remaining 55 strips and full playback pending. All art remains NOT VERIFIED.
+
+### Oracle back waist v134
+
+The coat had an almost rectangular back. Shaped the oilskin on the waist, with opposed tension folds from two sewn adjustment tabs. The front ends and stitch lines follow CoverFold. Inspected eight phases of walking and cover recovery from four views. cinch133.png compares the old and new back. The lower body still needs a more individual stance. Oracle.blend has the face packed. Both v47 dialogue passes have 168 frames at 1080p. Reviewed the four cuts and portrait comparisons for cast-five-v134.mp4 (840 frames at 24 fps, silent). GPU Oracle selection in the isolated scene passed 29 tests, 125 deselected. The same GLB was promoted by SHA-256 match. Matrix 18 checked 32 native entries, including the 28 Oracle leads. No final art signoff.
