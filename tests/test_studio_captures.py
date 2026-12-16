@@ -97,6 +97,18 @@ def test_review_only_follows_exact_capture(tmp_path, lead, data, result, visible
     assert "<edge>" not in page
 
 
+@pytest.mark.parametrize("states", [("PASS",), ("REWORK", "MOTION_PENDING")])
+def test_stills_cannot_approve_motion_or_replace_a_duplicate(tmp_path, states):
+    notes = tmp_path / "reviews.csv"
+    notes.write_text(
+        "map_key,lead,strip_sha256,review,note\n"
+        + "".join(f"market,rook,{'0' * 64},{state},edge\n" for state in states),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="Invalid frame review for market"):
+        review.frame_notes(notes)
+
+
 def test_frame_reviews_belong_to_mapped_cast():
     import csv
 

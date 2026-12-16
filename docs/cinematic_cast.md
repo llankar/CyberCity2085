@@ -967,3 +967,7 @@ Replaced the three common straps per boot with calf-specific leather or canvas s
 ### Arrival furnishings v140
 
 Native baseline across 92 GLBs and 122 missions logged 610 moves, 610 cover returns, 3660 stops, 1220 hits, 488 coat returns and 122 playback returns. The new leather and metal overrides are temporary and restricted to nearby untextured single surfaces. Seven routes reran successfully. Two GPU cases check material identity after return. Three of seven sampled sets had no applicable pieces. Gamepad initialization errors remain separate from image inspection.
+
+### Arrival gallery v141
+
+Seven new three-frame sheets join 115 earlier ones. This mixed gallery does not certify the latest cast across the entire campaign. Inspected every sixth frame and the fade boundary in both new 1920x1080 24 fps captures. Rook and Longshot remain visible through the approach, with the board restored at frame 101. Gloves look smooth. Safehouse cushions have sharp corners and the lobby floor blurs below the tables. The controller warning persists. No artistic sign-off.

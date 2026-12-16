@@ -22,13 +22,13 @@ city-industrial-city-industrial-warehouse-floor,null,9671ef519992d4714d1a3f06666
 city-interior-city-interior-blacksite-lab,rook,34b834967836b14744a7f1eb12b1907ebff9c5ad0bc4a4cfc8407fda54ea3344,REWORK,Cuves cyan aux surfaces uniformes.
 city-interior-city-interior-command-deck,wraith-7,b7e5306dc01e5d1265ffd15ad5c1313fde73f97570364fd2a2f7867a5c7f584d,REWORK,Sol flou sous la table à droite.
 city-interior-city-interior-control-center,wraith-7,a47c13b4ddcba7494e4a1be8056c01d7acac68d4690866d3863a017082e2a2b2,MOTION_PENDING,Plastron bien lisible sur le sol bleu.
-city-interior-city-interior-corporate-lobby,longshot,b30e9beec217c4ae4a005cdb50868b27ddac166ca0be29768fb31a2d51028613,REWORK,Comptoir gris sans matière derrière Longshot.
+city-interior-city-interior-corporate-lobby,longshot,576fe9a63e11bed02d86a5140a2b74a9fdbcb4efae81e45cad0f99f891963600,REWORK,Façade du comptoir encore unie derrière Longshot.
 city-interior-city-interior-cyber-cafe,wraith-7,26ce2386049c5ea49fda2a17077463a16176cdcf36299e35089c794d0640849a,MOTION_PENDING,Visière lisible devant le comptoir bleu.
 city-interior-city-interior-medical-clinic,oracle,f46c58540bc19cee0b424d106c701b1af66d7acfc939c15791b800bcd9756427,REWORK,Halo gris sous les lits et à droite.
 city-interior-city-interior-penthouse-atrium,wraith-7,664c548a86cc74aa3670ae1fd8458ef64865b29eb6b32cf7489ceb7572a912ea,MOTION_PENDING,Épaulières dans le cadre devant la table.
 city-interior-city-interior-police-records,oracle,fd33db53fc731489aa7804c3a7cf3d3210e44b6da59e1b84ca1c317f0eff616a,MOTION_PENDING,Épaule jaune détachée de la cloison.
 city-interior-city-interior-research-lab,wraith-7,0d95551985c7e6ea21feb16cf04ccd914ccc26852be26adff7bcc39a3aa777f8,REWORK,Paillasses trop uniformes au premier plan.
-city-interior-city-interior-safehouse,rook,281f3887b2f59be01af7583dcd74e61d8c8f4cafdebaeb7617b0aab6de53f4c3,REWORK,Canapé bleu sans texture près de Rook.
+city-interior-city-interior-safehouse,rook,751ff51b5cb99e571ae4f11f052f32153044fed6f5245d57cbb4b994fa149f89,REWORK,"Coutures visibles près de Rook, angles du dossier trop vifs."
 city-interior-city-interior-server-room,oracle,eeb8ab48b901be4a81740e9b6dabb17fdbf489ac331fadc287a701cb9aea920e,REWORK,Tache floue au premier plan gauche.
 city-rooftop-city-rooftop-skybridge-spine,oracle,850d66e1e8110f791c5747a70d230dcdc8ddac249ec1cd2cba3ccab9a6b7b41f,MOTION_PENDING,Épaules sur fond de terrasse dégagé.
 city-transit-city-transit-freight-yard,wraith-7,4b8a2696648157de7421727f452e57a8c2fb0dfea28db6d649a672e347f0bb3b,MOTION_PENDING,Visière sur fond de tôle nervurée.
@@ -36,16 +36,16 @@ city-transit-city-transit-metro-interchange,rook,45fadaa0ec968bfe74340fa578161f7
 city-subway-city-transit-subway-platform,null,f5fbbf9a57e28cb196ab50430cef0721ef2a9191449297053b5f969dcdcf9ba5,MOTION_PENDING,Galon distinct du marquage jaune du quai.
 city-transit-city-transit-train-tunnel,rook,b3817af931ca38350dfb12c04f7b40fdd6268995c380ce081b14ff27d9a096b2,MOTION_PENDING,Veste lisible devant les rails.
 city-interior-cybercity-inner-01-control-center,longshot,450e59fecaf73d0b680063cbd0f6ca1ca4653babbdabab3ed1ebc2b6b61857c0,REWORK,Aplat gris sous la console à droite.
-city-interior-cybercity-inner-02-safehouse,oracle,d2fc13b3baaea444ab0736e2badfefb3196847e0e6a701bf1eca3eb3e6ced602,REWORK,Banquette cyan au bord du plan large.
+city-interior-cybercity-inner-02-safehouse,oracle,ee5a80dc8a30ad11a9792bd13700d8658e26f703d64b40b9a801666b2260e160,REWORK,"Grain visible au plan large, assise et dossier encore cubiques."
 city-interior-cybercity-inner-03-research-lab,wraith-7,671b6842161bb6adb3d6631a8e9648ebf0d6d14f27d9eafcfcbe9abf850dfe54,REWORK,Tache floue au premier plan droit.
 city-interior-cybercity-inner-04-medical-clinic,rook,ca4755942eccbcb8633e10b746a46d3a953bf8ac5fe126637f3ad30f6f71db03,MOTION_PENDING,Départ de profil puis visage dégagé.
 city-interior-cybercity-inner-05-server-room,null,33d285615ee957db4d6da4d00d68a44aa1d46b5e7d990876ff6d2945ed95d9f3,REWORK,Flou bleu à droite au départ.
 city-interior-cybercity-inner-06-blacksite-lab,rook,f971188a358c87edd7e6fda54587b5a7870ee61daf3bd1cfd89f72832f3c6ab3,REWORK,Large marque bleue sous la cuve.
-city-interior-cybercity-inner-07-corporate-lobby,longshot,c3835dd463180abcac758d162247dccc7dc529e179e015861e96f5a044133576,REWORK,Tables sans texture autour de Longshot.
+city-interior-cybercity-inner-07-corporate-lobby,longshot,26bf0928e4ac220fdbd951a35d0ac17c392b89b504ea00c396114a7b71c3441c,REWORK,"Plateau et pieds métalliques lisibles, zone floue sous la table à reprendre."
 city-interior-cybercity-inner-08-police-records,null,940e9fa5a1228f151819b25d01a9a621b8a8f2a6c83e2bfb4ea181e623aff366,MOTION_PENDING,Galons lisibles devant les rayons sombres.
 city-interior-cybercity-inner-09-apartment-block,oracle,ae7048b074c52685c171a680fc2a27157a7fbe6408c7a57ecd8b7621c6abfe83,MOTION_PENDING,Mur clair derrière la silhouette olive.
 city-interior-cybercity-inner-10-penthouse-atrium,wraith-7,4d3d1eadf0cf544ffc55ed4ffa0a16d9d3102c87d5665a5e88cd9ee3a78cff9c,MOTION_PENDING,Profil entier puis plastron visible.
-city-interior-cybercity-inner-11-cyber-cafe,wraith-7,0969b990f8c4e7c9869827a17e14a2910668a5d59d0429560c5a9e3532a4d8f5,REWORK,Dos des écrans gris sans matière.
+city-interior-cybercity-inner-11-cyber-cafe,wraith-7,63c8d1481f65c95426115c5e98e17d330cb80a293e5a6b4f19d3b0bc0b6d3ac5,REWORK,Dos gris des écrans toujours uniformes derrière Wraith-7.
 city-interior-cybercity-inner-12-maintenance-tunnel,longshot,36a1e8d412e887e04ce630e5d84f0d59d3310df56f704781431a5ebba63eaa07,MOTION_PENDING,Tatouage et bord du débardeur visibles.
 city-interior-cybercity-inner-13-warehouse-floor,null,d245d705fa21b651027678d964e46401230dc4f86aeb7af029943948fc45470f,REWORK,Caisses sans détail derrière le profil.
 city-interior-cybercity-inner-14-detention-block,rook,4f567c5620327b65ea969c8f8368ce3ad332406aa0900c012c8f46dc7b7a9e47,MOTION_PENDING,Col dégagé du cou sur fond bleu.
@@ -94,7 +94,7 @@ wasteland-waste-wasteland-inner-03-ruined-clinic,longshot,b5eb517159a6368a3629a7
 wasteland-waste-wasteland-inner-04-bunker-command-post,null,11fee1f865a97fc1912fa30951c1b27b4f26d23b281445b156bb1b6d67d4a380,REWORK,Sol flou près de la lumière rouge.
 wasteland-waste-wasteland-inner-05-looted-vault,wraith-7,9a78cbb96a5cd85e304dcee1105af4f10df83e2b0c54d1cd0583fc395a37d12c,REWORK,Large bande floue à gauche au départ.
 wasteland-waste-wasteland-inner-06-abandoned-safehouse,longshot,175b2fe405da537fe1b4fea05cefe0c6ee89420cd09a63f5efcfc47550550b7a,REWORK,Canapé brun anguleux derrière le bras.
-wasteland-waste-wasteland-inner-06-maintenance-depot,rook,ff5014d62d6ffec75e6a8f419d488eb689e4579d0ad46907a225c03bfa864b9a,REWORK,Bureau gris sans relief derrière Rook.
+wasteland-waste-wasteland-inner-06-maintenance-depot,rook,17af5edb916223a7edefaa2519b78f948625d7e246a7ef775c7d54c0e168bb53,REWORK,Façade du bureau encore grise et sans relief derrière Rook.
 wasteland-waste-wasteland-inner-07-apartment-shelter,rook,b4d365f353ee81017f5cbec0f436f77f3694ad60b4aea46488156e9ab9497110,MOTION_PENDING,Buste distinct des portes sombres.
 wasteland-waste-wasteland-inner-07-collapsed-tunnel,longshot,d93064dcb8bcac0818b426aa6bb70113d0be8817efc05c2043fc622d0047e863,MOTION_PENDING,Sangles bien visibles sur beige.
 wasteland-waste-wasteland-inner-08-data-relay-room,null,37f64ed193069e4666989f7d1fe185dc01d0244e7908b5610a884d8943fba7f6,REWORK,Tache verte au sol à droite.
@@ -106,7 +106,7 @@ wasteland-waste-wasteland-inner-10-looted-vault,rook,a1695d2c4c5aed29d17c0b4a3bd
 wasteland-waste-wasteland-inner-11-emergency-medbay,longshot,da875df46e4c24515e8722d36013df4a95d6bed8ced6bf8311f47a374250881b,MOTION_PENDING,Profil lisible sur le panneau sombre.
 wasteland-waste-wasteland-inner-11-maintenance-depot,null,f44e526d4e11361d154e1bb6d51f8e38cf7f9e876681f82d9436066294c6c835,MOTION_PENDING,Silhouette contrastée avec le dallage.
 wasteland-waste-wasteland-inner-12-apartment-shelter,wraith-7,0717dc7830a5703c010dfd37bf4555c32f19f8e6af85fe93e1202dbae525fa12,MOTION_PENDING,Visière et épaulières distinctes de la porte.
-wasteland-waste-wasteland-inner-13-data-relay-room,oracle,db0fffb345fcbf84dc9547e1c446a66238b45cedc52781903e6c33525e6010a2,REWORK,Bureau brun sans matière derrière Oracle.
+wasteland-waste-wasteland-inner-13-data-relay-room,oracle,f2f1ce8adf9f01b482f56bd4d06f372260099e8a0309c5b8eaf20a1c52c0fbf1,REWORK,Bureau brun et écrans unis derrière Oracle.
 wasteland-waste-wasteland-inner-14-underground-market,oracle,7d4794e51e1642754eef9bdf0c8089bb38a8535a28060daee766787fa9c92810,REWORK,Étal brun sans détail en fin de plan.
 wasteland-waste-wasteland-inner-15-detention-block,oracle,da6d96235760bba50efbb56b8df6ecd261ee0e8cb9e8714dc0e764aa6349a48f,MOTION_PENDING,Veste détachée de la grille.
 wasteland-exterior-wasteland-outdoor-01-dust-road-ambush,rook,ca0cef79ab92e46029113faeb3fc3de3f2505d7e1c544315a5c7b1145cc44231,REWORK,Traînée brune dans le sol à gauche.

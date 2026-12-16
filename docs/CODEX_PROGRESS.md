@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Trente-six groupes publies et verifies jusqu'a 32bbb19ef. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v141. Sept planches remplacees. Deux fondus controles par echantillonnage, 0/122 validations artistiques finales.
+
 - CINE-INTRO / CINE-TACTICAL IN_PROGRESS. v140. Retours tactiques valides sur 122 cartes avant finition, 7 retestees apres. Assises et tables proches texturees pendant le plan.
 
 - CINE-MATERIALS / CINE-TACTICAL IN_PROGRESS. v139 Bottes des quatre humains. Tiges profilees, contreforts et passepoils, appuis conserves. 38 tests passes.
