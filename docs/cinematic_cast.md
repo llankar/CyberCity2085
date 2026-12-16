@@ -1051,3 +1051,7 @@ The v159 collar held in 32 tactical walk views. In v160 the hair rises 15 mm ove
 ### Holo Square v161
 
 The west building was occupying nearly half of the portrait. After testing four alternative camera arcs the local cutaway gave the clearest path. It preserves the board visibility, including pre-hidden groups. Softened tactical-only blue highlights on Oracle. Recorded 111 silent frames at 1080p24 including the board return and reviewed 20 samples. Five selected tests passed, including visibility and neon coverage. Gallery 17 verified against 122 mixed-version strips. Paving and the distant bench remain soft. Controller calibration warning persists.
+
+### Apartment Block panels v162
+
+Retained the residential concrete, normal and roughness textures on their own batched surfaces. Added panel joints, recessed sockets, aggregate and a low amber light during the arrival only. Verified texture binding, removal, grain and rail pixels. Five selected tests passed. Checked 20 samples of apt162c.mp4 (1080p24, 111 silent frames) including board return. The 25 mm difference between the northwest extension and the street still needs contact shading. Gallery 18 contains 122 verified mixed-version strips. Controller calibration warning persists.

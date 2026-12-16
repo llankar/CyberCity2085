@@ -22,6 +22,7 @@ var hidden: Array[Node3D] = []
 var planting := preload("res://scripts/studio_planting.gd").new()
 var apron: MeshInstance3D
 var dressed: Array[MeshInstance3D] = []
+var residential: Dictionary = {}
 var tactical_cutaways: Array[Node3D] = []
 var start: Vector3
 var end: Vector3
@@ -209,6 +210,24 @@ func dress_scenery(stage: SubViewport) -> void:
 			continue
 		if map_key in ["city-district-city-district-civic-center","city-district-city-district-holo-square"]:
 			planting.plant(part,actor.global_position)
+		if map_key == "city-district-city-district-apartment-block" and part.name.begins_with("Batch_Occludable_"):
+			if not (part.global_transform*part.get_aabb()).grow(8.).has_point(actor.global_position):
+				continue
+			for i in part.mesh.get_surface_count():
+				var wall := part.get_active_material(i) as BaseMaterial3D
+				if not wall or wall.resource_name != "Residential weathered concrete" or part.get_surface_override_material(i):
+					continue
+				if not wall.albedo_texture or not wall.normal_texture or not wall.roughness_texture:
+					continue
+				var bays := ShaderMaterial.new()
+				bays.shader = preload("res://shaders/studio_residential.gdshader")
+				bays.set_shader_parameter("concrete",wall.albedo_texture)
+				bays.set_shader_parameter("relief",wall.normal_texture)
+				bays.set_shader_parameter("finish",wall.roughness_texture)
+				bays.set_shader_parameter("aggregate",preload("res://scripts/studio_materials.gd").texture_for("hide"))
+				part.set_surface_override_material(i,bays)
+				residential[part] = i
+				break
 		if part.mesh.get_surface_count() != 1 or part.get_surface_override_material(0):
 			continue
 		var source := part.get_active_material(0) as BaseMaterial3D
@@ -477,6 +496,9 @@ func finish(natural_end := false) -> void:
 	for part in dressed:
 		part.material_override = null
 	dressed.clear()
+	for wall in residential:
+		wall.set_surface_override_material(residential[wall],null)
+	residential.clear()
 	for item in hidden:
 		item.show()
 	for item in tactical_cutaways:

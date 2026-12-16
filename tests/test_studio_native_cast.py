@@ -305,6 +305,21 @@ def test_civic_center_bench_has_pressed_channels(tmp_path):
 
 
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
+def test_apartment_block_bays_and_board_return(tmp_path):
+    from PIL import Image, ImageChops, ImageFilter, ImageStat
+
+    closing_frame(tmp_path, "city_district_apartment_block.png", "wraith-7", "--check-residential")
+    with Image.open(tmp_path / "shot-2.1.png") as shot:
+        # Sample between the corner and the pipe, above the panel joint.
+        slab = shot.crop((20, 65, 160, 262)).convert("L")
+        grain = ImageChops.difference(slab, slab.filter(ImageFilter.GaussianBlur(3)))
+        assert 1.1 < ImageStat.Stat(grain).mean[0] < 3.2
+        rail = shot.crop((52, 560, 270, 677)).convert("RGB")
+        assert 1300 < sum(r > 125 and r > g + 40 and g > b + 20
+                          for r, g, b in rail.getdata()) < 3000
+
+
+@pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_holo_square_leaves_above_original_flat_bed(tmp_path):
     from PIL import Image
 

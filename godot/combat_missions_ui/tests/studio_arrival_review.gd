@@ -35,6 +35,25 @@ func run() -> void:
 	var beds: Array = intro.planting.beds.duplicate()
 	var cards: Array = intro.planting.cards.duplicate()
 	var surfaces := {}
+	if "--check-residential" in args:
+		var extension := false
+		for part: MeshInstance3D in intro.residential:
+			var index: int = intro.residential[part]
+			var bays := part.get_surface_override_material(index) as ShaderMaterial
+			var source := part.mesh.surface_get_material(index) as BaseMaterial3D
+			if not bays or not source or not source.albedo_texture or not source.normal_texture or not source.roughness_texture or (
+					bays.get_shader_parameter("concrete") != source.albedo_texture
+					or bays.get_shader_parameter("relief") != source.normal_texture
+					or bays.get_shader_parameter("finish") != source.roughness_texture):
+				push_error("Missing residential surface data")
+				quit(1)
+				return
+			extension = extension or part.name == &"Batch_Occludable_northwest_south_extension"
+			surfaces[part] = [index]
+		if not extension:
+			push_error("Missing northwest apartment facade")
+			quit(1)
+			return
 	var root_count := 0
 	for bed: MultiMeshInstance3D in beds:
 		var parent := bed.get_parent() as MeshInstance3D
@@ -153,7 +172,7 @@ func run() -> void:
 	for parent in surfaces:
 		for index in surfaces[parent]:
 			if parent.get_surface_override_material(index) != null:
-				push_error("Planter finish leaked onto the board")
+				push_error("Arrival surface finish leaked onto the board")
 				quit(1)
 				return
 	if pavement and pavement.material_overlay != null:

@@ -374,7 +374,8 @@
         "godot/combat_missions_ui/shaders/studio_apron.gdshader",
         "godot/combat_missions_ui/scripts/studio_planting.gd",
         "godot/combat_missions_ui/shaders/studio_planter.gdshader",
-        "godot/combat_missions_ui/shaders/studio_soil.gdshader"
+        "godot/combat_missions_ui/shaders/studio_soil.gdshader",
+        "godot/combat_missions_ui/shaders/studio_residential.gdshader"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -424,7 +425,8 @@
         "v153: 5 GPU/route tests, 6 gallery tests, 3 final selected tests passed. Four native checks including two controls passed after restricting the maps.",
         "v154: 5 GPU tests passed, 102 deselected. Native Civic Center and Holo Square passed. All 122 gallery hashes checked.",
         "v155: 8 passed with GPU, 100 deselected. Four native map checks passed. Verified 122 gallery hashes.",
-        "5 passed, 282 deselected. Reviewed 20 frames. 122 gallery hashes checked."
+        "5 passed, 282 deselected. Reviewed 20 frames. 122 gallery hashes checked.",
+        "5 passed, 283 deselected. Reviewed 20 frames. 122 gallery hashes checked."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -474,7 +476,8 @@
         "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-13/index.html, arrival-apron-verify-02 and longshot-closeup/market153.mp4, plaza153.mp4.",
         "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-14/index.html, arrival-bench-verify-01 and longshot-closeup/sets154.png.",
         "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-15/index.html, arrival-planting-verify-01, longshot-closeup/holo155.mp4 and civic155.mp4.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/holo161c.mp4 and holo161c-sheet.png, arrival-gpu-17/index.html"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/holo161c.mp4 and holo161c-sheet.png, arrival-gpu-17/index.html",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/apt162c.mp4 and apt162c-sheet.png, arrival-gpu-18/index.html"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -520,7 +523,8 @@
         "42 strips need rework, 80 pending motion review. Check the benches and market tables next. No global art approval.",
         "41 rework, 81 motion pending. Check soft planter bases and ground contact. Full campaign and packaged review pending.",
         "Holo Square wall and Civic Center soft paving remain visible. 40 rework, 82 pending motion review. No artistic signoff.",
-        "Soft paving, plain bench and Apartment Block wall need material work. 40 REWORK, 82 MOTION_PENDING."
+        "Soft paving, plain bench and Apartment Block wall need material work. 40 REWORK, 82 MOTION_PENDING.",
+        "Apartment Block wall contact with the street needs work. 40 REWORK, 82 MOTION_PENDING."
       ]
     },
     {
@@ -568,7 +572,8 @@
         "godot/combat_missions_ui/shaders/studio_apron.gdshader",
         "godot/combat_missions_ui/scripts/studio_planting.gd",
         "godot/combat_missions_ui/shaders/studio_planter.gdshader",
-        "godot/combat_missions_ui/shaders/studio_soil.gdshader"
+        "godot/combat_missions_ui/shaders/studio_soil.gdshader",
+        "godot/combat_missions_ui/shaders/studio_residential.gdshader"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -615,7 +620,8 @@
         "v153: 5 GPU/route tests, 6 gallery tests, 3 final selected tests passed. Four native checks including two controls passed after restricting the maps.",
         "v154: 5 GPU tests passed, 102 deselected. Native Civic Center and Holo Square passed. All 122 gallery hashes checked.",
         "v155: 8 passed with GPU, 100 deselected. Four native map checks passed. Verified 122 gallery hashes.",
-        "5 passed, 282 deselected. Reviewed 20 frames. 122 gallery hashes checked."
+        "5 passed, 282 deselected. Reviewed 20 frames. 122 gallery hashes checked.",
+        "5 passed, 283 deselected. Reviewed 20 frames. 122 gallery hashes checked."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -662,7 +668,8 @@
         "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-13/index.html, arrival-apron-verify-02 and longshot-closeup/market153.mp4, plaza153.mp4.",
         "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-14/index.html, arrival-bench-verify-01 and longshot-closeup/sets154.png.",
         "E:/CyberCity2085-3d-runtime/previews/arrival-gpu-15/index.html, arrival-planting-verify-01, longshot-closeup/holo155.mp4 and civic155.mp4.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/holo161c.mp4 and holo161c-sheet.png, arrival-gpu-17/index.html"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/holo161c.mp4 and holo161c-sheet.png, arrival-gpu-17/index.html",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/apt162c.mp4 and apt162c-sheet.png, arrival-gpu-18/index.html"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -706,7 +713,8 @@
         "42 strips need rework, 80 pending motion review. Check the benches and market tables next. No global art approval.",
         "41 rework, 81 motion pending. Check soft planter bases and ground contact. Full campaign and packaged review pending.",
         "Holo Square wall and Civic Center soft paving remain visible. 40 rework, 82 pending motion review. No artistic signoff.",
-        "Soft paving, plain bench and Apartment Block wall need material work. 40 REWORK, 82 MOTION_PENDING."
+        "Soft paving, plain bench and Apartment Block wall need material work. 40 REWORK, 82 MOTION_PENDING.",
+        "Apartment Block wall contact with the street needs work. 40 REWORK, 82 MOTION_PENDING."
       ]
     },
     {
