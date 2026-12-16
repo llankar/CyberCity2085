@@ -227,7 +227,7 @@ for i in range(0,96,2):
 
 
 necklace(tree, steel, label="Chain", height=4.88, width=.91,
-         rise_amount=.43, clearance=.0033)
+         rise_amount=.43, clearance=.0033, shoulder_gap=.00165)
 tube("Tag",trace([(-.093,4.90),(-.042,4.75),(.073,4.78),(.026,4.93),(-.093,4.90)],.034),.027,steel,None)
 for line in [[(.32,5.6),(.45,5.79),(.53,5.58),(.46,5.45),(.52,5.30)],
              [(.32,5.52),(.42,5.63),(.44,5.55),(.39,5.48),(.43,5.37)]]:

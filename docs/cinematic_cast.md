@@ -1087,3 +1087,7 @@ Rebuilt both saddle panels in Blender and retained their skinned reach folds. Th
 ### Rook jacket fit v170
 
 Shortened the stand 23 mm, widened its turned ends, reduced front padding and tucked the sleeve crowns. The first sleeve gap reached -0.21 mm, now 19.29 to 35.9 mm across 24 samples. Test fasteners relative to their own tape on both sides. Walking at phase .1 exposed skin despite passing geometry tests. Reshaped the deltoid and rechecked the same crop, from 2369 warm pixels to zero. Also inspected frontal .6 and 12 samples per 1080p24 film, 168 frames each. Neckline follows the reference better. Upper chest remains flat. No map replay or controller validation.
+
+### Rook clavicle contact v171
+
+Rebuilt chest, necklace and shirt on the same underlying surface. Mean pectoral relief above the sternum grew from 2.7 to 11.1 mm. Reduced the chain stand-off at the shoulders while preserving the pendant anchor. Approximate cord clearance in the bind pose is 0.78 to 2.96 mm across 594 points. Reviewed 12 frames each in colour and clay (168 frames each at 1080p24), the 1.55 s Arcade comparison and 5.52 s detail before and after. The neck shadow is stronger, chain follows the turn. No claim of full link collision coverage. Silent renders. Controller calibration unavailable. No full map replay.

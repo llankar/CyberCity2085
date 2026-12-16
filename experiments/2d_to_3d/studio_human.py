@@ -130,6 +130,15 @@ def sculpt(x, y, z):
         trunk = 1-smooth(1.86, 2.22, abs(x))
         x *= 1 + trunk*(.095*bell((y-3.15)/1.21)-.084*bell((y-.06)/1.25))
         z -= trunk*.17*bell((y-2.0)/1.64)*smooth(.3,1.3,z)
+        # The open tank exposes the upper pectorals and sternal notch.
+        # Sculpt before draping the knit and projecting the necklace.
+        u = abs(x)
+        front = smooth(.35,.91,z)*smooth(1.42,.84,u)
+        ridge = 5.19+.27*math.sin(1.82*u)
+        z += front*(.102*bell((u-.61)/.51)*bell((y-4.68)/.41)
+                    -.061*bell(u/.135)*bell((y-4.77)/.49)
+                    -.046*bell((y-ridge+.14)/.115)*smooth(.14,.39,u)
+                    -.052*bell(u/.19)*bell((y-5.22)/.17))
         x *= 1 - .073*jaw + .044*bell((y-7.03)/.17)
         z += .052*bell((y-6.28)/.16)*smooth(.9,1.3,z)
     elif actor == "Oracle":
@@ -412,12 +421,22 @@ for i, v in enumerate(body.data.vertices):
     side_skin = smooth(.44,.67,abs(x))*smooth(6.09,6.43,y)*smooth(7.84,7.44,y)
     if side_skin > 0:
         value *= 1-side_skin*(1-skin_visibility(v))
-    if actor == "Oracle" and 4.9 < y < 5.96:
+    if actor in ("Rook", "Oracle") and 4.9 < y < 5.96:
         # Catch the hollow above the clavicles and the underside of
         # the jaw. Fade before the moving chin and the portrait border.
         blend = smooth(4.9,5.25,y)*smooth(5.96,5.72,y)*smooth(.18,.58,-z)
         if blend > 0:
             value *= 1-blend*(1-skin_visibility(v,.078,96))
+    if actor == "Rook":
+        # Contact under the turned lapels and the ribbed neckline. Keep
+        # the central ridge clear of the shadow cast by the two facings.
+        u = abs(x)
+        edge = .86+.29*smooth(4.91,5.62,y)
+        collar = smooth(edge-.34,edge+.09,u)*smooth(5.85,5.33,y)
+        shirt = bell((y-4.41-.51*u*u)/.104)
+        hollow = bell((y-5.04-.27*math.sin(1.82*u))/.112)*smooth(.11,.38,u)
+        value *= 1-smooth(.22,.71,-z)*smooth(4.08,4.36,y)*(
+            .44*collar+.31*shirt+.17*hollow+.15*bell(x/.115)*bell((y-4.79)/.45))
     if actor == "Longshot":
         pec = bell((abs(x)-.79)/.63)*bell((y-4.52)/.51)
         value += (.19*pec-.12*bell(x/.1)*bell((y-4.65)/.63)

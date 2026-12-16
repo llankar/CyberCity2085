@@ -1667,18 +1667,36 @@ def test_null_shoulder_tape_tracks_the_stitches():
                 assert gap < .004 and abs(influence-weight) < .04, (gap, influence, weight)
 
 
-def test_null_chain_follows_both_clavicles():
+def test_rook_sternum_relief_and_lapel_shadows():
+    from statistics import mean
+
+    meshes, vectors = facial_meshes("rook")
+    attrs = meshes["RookBody"]["primitives"][0]["attributes"]
+    chest = [(abs(x), z, b) for (x, y, z), (_, _, b, _) in zip(
+        vectors(attrs["POSITION"], 3), vectors(attrs["COLOR_0"], 4), strict=True
+    ) if 1.26 < y < 1.31 and z > .058]
+    middle = mean(z for u, z, _ in chest if u < .012)
+    muscle = mean(z for u, z, _ in chest if .036 <= u < .054)
+    exposed = mean(b for u, _, b in chest if .036 <= u < .054)
+    under_lapel = mean(b for u, _, b in chest if .078 <= u < .095)
+    assert .007 < muscle - middle < .016
+    assert .32 < under_lapel < exposed - .25
+
+
+@pytest.mark.parametrize("agent,chain", [("null", "Stud necklace"), ("rook", "Chain")])
+def test_chain_follows_both_clavicles(agent, chain):
     from math import dist
 
-    meshes, vectors = facial_meshes("null")
+    meshes, vectors = facial_meshes(agent)
 
     def samples(name, attribute="POSITION"):
         return vectors(meshes[name]["primitives"][0]["attributes"][attribute], 3)
 
     # Approximate signed clearance with the closest skin tangent plane.
-    skin = [(p, n) for p, n in zip(samples("NullBody"), samples("NullBody", "NORMAL"), strict=True)
+    body = agent.title()+"Body"
+    skin = [(p, n) for p, n in zip(samples(body), samples(body, "NORMAL"), strict=True)
             if 1.29 < p[1] < 1.44 and abs(p[0]) < .115]
-    cord = list(samples("Stud necklace"))[::4]
+    cord = list(samples(chain))[::4]
     for side in (-1, 1):
         gaps = []
         for point in cord:
