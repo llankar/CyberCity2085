@@ -4467,3 +4467,43 @@ Gamepad calibration warnings and three ObjectDB teardown warnings persist.
 Full tactical review still fails at male25 before the lower garment check.
 The 43 lapel remains rounder than Arcade, the 44 front wave needs refinement
 and the Pulse jacket/eyeliner and supporting hands still need art review.
+
+### v429 - Arcade agent_male_45
+
+LAB is E:/CyberCity2085-3d-runtime/studio-tools. Use Blender 4.5.9
+--background --python-exit-code 1 --python experiments/2d_to_3d/male45_studio.py
+-- E:/CyberCity2085-3d-runtime/longshot-studio for the base master.
+Run LAB/measure45.py and LAB/fit429.py with Blender from the repository root
+using the local solved head. The second pass is required before promotion.
+LAB/pilot429/Male45.blend and its cinematics/male45_studio.glb are the
+fitted master and export. The radial error against the single-view estimate
+fell from 2.508 to 1.358 mm. This metric cannot establish likeness.
+The face texture is a generated frontal interpretation of the Arcade portrait.
+No KeenTools scene or reference geometry is part of the game.
+
+Open scenes/male45_studio.tscn or run tests/studio_takes.gd -- OUTPUT male45
+at fixed 24 fps. For the three angles repeat with --angles, then --angles
+--clay. LAB/validation429/final contains matched.png, motion.jpg, male45.mp4
+(168 frames, silent), tactical.jpg and logs. Lip test 253/525, pause peak 2,
+coverage peak 0, nape 168. The initial camera exposed the edge of the set.
+Reframed and repeated the take. The harness is now black. The front lock
+still reads as a ribbon, the collar is too regular and the sleeve seams
+and supporting hand need closer inspection. No artistic sign-off.
+
+Run python -m pytest -q tests/test_studio_cast.py -k "tactical_studio_rigs or tactical_recruit_rig".
+The five-reference scene had been checking every numbered recruit against
+the historical wardrobe rules and scene count. Each numbered profile now
+gets its own run of the same nine clips. Early run 91/93 passed. The male20
+glove envelope overlapped the jacket at rest and the short male47 ridge
+had no animated fringe. Changed the resting weight distribution and checked
+all five rigid locks against Head. Targeted rerun including both and male45
+passed (19 passed, 743 deselected, see final/tests.log). Full rerun pending.
+Male45 uses the compatible catalogue motion skeleton shared by male44.
+The first Samurai skeleton failed retargeting. The corrected handoff passed
+Samurai-26, Sniper-41 and Psi-60 in Police Records with katana, sniper rifle
+and arc caster. Run studio_native_cast.gd with each recruit.json from
+tests/test_studio_native_cast.py -k "male45 and not female45", output PNG
+and --full-body --show-cover --show-stride. Three passes, 24 walk frames.
+Gamepad calibration errors and one ObjectDB warning on exit remain.
+Full-body zoom only. No new packaged test or artistic acceptance.
+Initial single-view solves for male46, 48, 50 available in LAB (19/19/25 pins).

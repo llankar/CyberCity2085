@@ -159,6 +159,36 @@ def test_studio_fall_contacts(tmp_path):
         assert image.size == (1280, 2000)
 
 
+def numbered_recruits():
+    from game.combat.godot_bridge import STUDIO_PORTRAITS
+
+    return sorted({profile for profile, _ in STUDIO_PORTRAITS.values()
+                   if profile.startswith(("male", "female"))})
+
+
+@pytest.mark.parametrize("profile", numbered_recruits())
+def test_tactical_recruit_rig(profile):
+    engine = find_godot_executable()
+    catalogue = Path(os.environ.get(
+        "CYBERCITY_DEV_3D_CATALOGUE", "E:/CyberCity2085-3d-runtime/current-catalogue"
+    ))
+    if not engine or not (catalogue / "actors_3d/individual").is_dir():
+        pytest.skip("Godot and the native actor catalogue are required")
+    result = subprocess.run(
+        [engine, "--headless", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
+         "--quit-after", "80", "res://scenes/studio_tactical_review.tscn",
+         "--", f"--catalogue={catalogue.resolve().as_posix()}", f"--check-profile={profile}"],
+        capture_output=True, text=True, timeout=60,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "ERROR:" not in log, log
+    for marker in (f"PROFILE_CHECKED {profile}", f"LOWER_GARMENTS {profile} 20",
+                   f"COVER_CHECKED {profile} 33",
+                   "CROPPED_HAIR_CHECKED male47 5" if profile == "male47" else f"FRINGE_CHECKED {profile} 33",
+                   f"IDLE_CHECK {profile} ", "STANCE_CHECKED 33", "CHECKED_CLIPS 9"):
+        assert marker in log, log
+
+
 def test_tactical_studio_rigs():
     engine = find_godot_executable()
     catalogue = Path(os.environ.get(
@@ -836,7 +866,7 @@ def studio_mask_log(view):
     engine = find_godot_executable()
     if not engine:
         pytest.skip("Godot is required")
-    frame_budget = 17340
+    frame_budget = 17520
     result = subprocess.run(
         [engine, "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--audio-driver", "Dummy",
          "--quit-after", str(frame_budget), "--fixed-fps", "24",
@@ -851,7 +881,7 @@ def studio_mask_log(view):
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_studio_lips_close_during_dialogue_pauses():
     log = studio_mask_log("lips")
-    assert "LIP_PAUSES_OK" in log and log.count("LIPS ") == 96, log
+    assert "LIP_PAUSES_OK" in log and log.count("LIPS ") == 97, log
     assert "PAUSES female08 " in log and "PAUSES male47 " in log, log
     for actor, count in {"longshot": 105, "oracle": 102, "null": 108, "rook": 92}.items():
         assert f"PAUSES {actor} {count} max=" in log, log
@@ -862,8 +892,8 @@ def test_studio_lips_close_during_dialogue_pauses():
 def test_studio_clothing_covers_humans_through_dialogue(view):
     log = studio_mask_log(view)
     if view == "coverage":
-        assert log.count(" peak=0") == 96, log
-    for actor in ("longshot", "rook", "oracle", "null", "male47", "female08", "male07", "male20", "male25", "female29", "female44", "female39", "female02", "female04", "female07", "female10", "female01", "female03", "female05", "female09", "female11", "female12", "female13", "female14", "female15", "female16", "female17", "female18", "female19", "female20", "female21", "female22", "female23", "female24", "female25", "female26", "female27", "female28", "female30", "female31", "female32", "female33", "female34", "female35", "female36", "female37", "female38", "female40", "female41", "female42", "female43", "female45", "female46", "female47", "female48", "female49", "female50", "male01", "male02", "male03", "male04", "male05", "male06", "male08", "male09", "male10", "male11", "male12", "male13", "male15", "male17", "male18", "male19", "male21", "male22", "male23", "male24", "male26", "male27", "male28", "male29", "male30", "male31", "male32", "male33", "male34", "male35", "male36", "male37", "male38", "male39", "male40", "male41", "male42", "male43", "male44"):
+        assert log.count(" peak=0") == 97, log
+    for actor in ("longshot", "rook", "oracle", "null", "male47", "female08", "male07", "male20", "male25", "female29", "female44", "female39", "female02", "female04", "female07", "female10", "female01", "female03", "female05", "female09", "female11", "female12", "female13", "female14", "female15", "female16", "female17", "female18", "female19", "female20", "female21", "female22", "female23", "female24", "female25", "female26", "female27", "female28", "female30", "female31", "female32", "female33", "female34", "female35", "female36", "female37", "female38", "female40", "female41", "female42", "female43", "female45", "female46", "female47", "female48", "female49", "female50", "male01", "male02", "male03", "male04", "male05", "male06", "male08", "male09", "male10", "male11", "male12", "male13", "male15", "male17", "male18", "male19", "male21", "male22", "male23", "male24", "male26", "male27", "male28", "male29", "male30", "male31", "male32", "male33", "male34", "male35", "male36", "male37", "male38", "male39", "male40", "male41", "male42", "male43", "male44", "male45"):
         expected = f"COVERAGE {actor} control=" if view == "coverage" else f"NAPE {actor} 168"
         assert expected in log, log
 

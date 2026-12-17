@@ -10,7 +10,9 @@ from tools.studio_portrait_coverage import portrait_groups
 
 
 def blender_master(studio_root, profile):
-    if profile in {"male43", "male44", "female29"}:
+    if profile == "male45":
+        folder = studio_root / "studio-tools" / "pilot429"
+    elif profile in {"male43", "male44", "female29"}:
         folder = studio_root / "studio-tools" / "pilot428"
     else:
         folder = studio_root / ("studio-cast" if profile == "wraith-7" else "longshot-studio")

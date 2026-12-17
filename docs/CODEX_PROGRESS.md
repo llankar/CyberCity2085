@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique v423**. Checkpoints locaux uniquement, sans push. Historique conserve dans cinematic_goal_git.
 
+- CINE-ROSTER IN_PROGRESS. v429. 98/175 models, 295/378 role examples. New male45 Blender, Godot dialogue and tactical rig. Fixed recruit checks and male20 idle clearance. 91/93 initially, 19 targeted passes after fixes, three map variants. See cinematic_cast.md v429 and LAB validation429/final. Review jacket, fringe and grips. Next male46.
+
 - CINE-ROSTER IN_PROGRESS. v428. Applied fitted game rigs and revised hair for male43, male44 and Pulse locally. Nine loadouts verified in Police Records. No artistic sign-off. Next diagnose the older male25 invalid motion review, then male45. See cinematic_cast.md and validation428/final.
 
 - CINE-ROSTER IN_PROGRESS. v426. Three local surface transfers and nine native walk studies. Same-camera comparisons show only subtle improvement. Keep v424 game assets. Next correct the brow and side profile on 43, hair and jaw on 44, fringe and gaze on Pulse. See cinematic_cast.md and validation426/final/matched.png.

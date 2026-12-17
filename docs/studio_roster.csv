@@ -132,9 +132,9 @@ agent_female_43,psi,Psi-70,arc_caster,shock_pistol,female43,DONE,DONE,TODO,TODO
 agent_female_44,samurai,Kestrel,katana,heavy_pistol,female44,DONE,DONE,TODO,TODO
 agent_female_44,sniper,Sniper-13,sniper_rifle,shock_pistol,female44,DONE,DONE,TODO,TODO
 agent_female_44,psi,Wisp,arc_caster,shock_pistol,female44,DONE,DONE,TODO,TODO
-agent_female_45,samurai,Samurai-10,katana,heavy_pistol,female45,DONE,DONE,TODO,TODO
-agent_female_45,sniper,Sniper-147,sniper_rifle,shock_pistol,female45,DONE,DONE,TODO,TODO
-agent_female_45,psi,Psi-102,arc_caster,shock_pistol,female45,DONE,DONE,TODO,TODO
+agent_female_45,samurai,Samurai-10,katana,heavy_pistol,female45,DONE,DONE,IN_PROGRESS,IN_PROGRESS
+agent_female_45,sniper,Sniper-147,sniper_rifle,shock_pistol,female45,DONE,DONE,IN_PROGRESS,IN_PROGRESS
+agent_female_45,psi,Psi-102,arc_caster,shock_pistol,female45,DONE,DONE,IN_PROGRESS,IN_PROGRESS
 agent_female_46,samurai,Samurai-45,katana,heavy_pistol,female46,DONE,DONE,TODO,TODO
 agent_female_46,sniper,Sniper-16,sniper_rifle,shock_pistol,female46,DONE,DONE,TODO,TODO
 agent_female_46,psi,Psi-23,arc_caster,shock_pistol,female46,DONE,DONE,TODO,TODO
@@ -282,9 +282,9 @@ agent_male_43,psi,Psi-51,arc_caster,shock_pistol,male43,DONE,DONE,IN_PROGRESS,IN
 agent_male_44,samurai,Samurai-12,katana,heavy_pistol,male44,DONE,DONE,IN_PROGRESS,IN_PROGRESS
 agent_male_44,sniper,Sniper-12,sniper_rifle,shock_pistol,male44,DONE,DONE,IN_PROGRESS,IN_PROGRESS
 agent_male_44,psi,Psi-16,arc_caster,shock_pistol,male44,DONE,DONE,IN_PROGRESS,IN_PROGRESS
-agent_male_45,samurai,Samurai-26,katana,heavy_pistol,fallback,DONE,TODO,TODO,TODO
-agent_male_45,sniper,Sniper-41,sniper_rifle,shock_pistol,fallback,DONE,TODO,TODO,TODO
-agent_male_45,psi,Psi-60,arc_caster,shock_pistol,fallback,DONE,TODO,TODO,TODO
+agent_male_45,samurai,Samurai-26,katana,heavy_pistol,male45,DONE,DONE,IN_PROGRESS,IN_PROGRESS
+agent_male_45,sniper,Sniper-41,sniper_rifle,shock_pistol,male45,DONE,DONE,IN_PROGRESS,IN_PROGRESS
+agent_male_45,psi,Psi-60,arc_caster,shock_pistol,male45,DONE,DONE,IN_PROGRESS,IN_PROGRESS
 agent_male_46,samurai,Warden,katana,heavy_pistol,fallback,DONE,TODO,TODO,TODO
 agent_male_46,sniper,Sniper-29,sniper_rifle,shock_pistol,fallback,DONE,TODO,TODO,TODO
 agent_male_46,psi,Psi-15,arc_caster,shock_pistol,fallback,DONE,TODO,TODO,TODO

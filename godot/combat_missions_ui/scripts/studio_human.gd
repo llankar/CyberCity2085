@@ -160,7 +160,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 	var violet_visor := filename == "male39_studio.glb"
 	var teal_hardware := filename == "male40_studio.glb"
 	var bronze_guard := filename == "male41_studio.glb"
-	var plum_or_teal_coat := filename in ["male42_studio.glb","male43_studio.glb","male44_studio.glb"]
+	var plum_or_teal_coat := filename in ["male42_studio.glb","male43_studio.glb","male44_studio.glb","male45_studio.glb"]
 	var steel_blue := filename == "male07_studio.glb"
 	var rain := filename == "male20_studio.glb"
 	var signal_jacket := filename == "male25_studio.glb"
@@ -469,6 +469,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					ocular.set_shader_parameter("pigment",Vector3(.20,.117,.052))
 				elif bronze_guard:
 					ocular.set_shader_parameter("pigment",Vector3(.24,.114,.044))
+				elif identity == "male45":
+					ocular.set_shader_parameter("pigment",Vector3(.113,.046,.017))
 				elif identity == "male44":
 					ocular.set_shader_parameter("pigment",Vector3(.16,.33,.41))
 				elif plum_or_teal_coat:

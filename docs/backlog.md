@@ -2104,3 +2104,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - [x] CINE-ROSTER v428 Transfer three corrected head and hair studies into existing game rigs. Check 9 handoffs, walk and cover.
 - [ ] CINE-ROSTER Investigate male25 review failure, compare 43 collar and beard, 44 forelock and Pulse cheek and gear in motion. Next missing male45.
+
+- [x] CINE-ROSTER v429 Connect male45, verify three loadouts, isolate the five reference rigs and test each recruit. Fix male20 glove clearance and check the cropped male47 ridge.
+- [ ] CINE-ROSTER Review male45 shoulder seams, forelock, hands and extreme zoom. Build Warden from male46, then male48 and male50. Recheck full cast and robots.

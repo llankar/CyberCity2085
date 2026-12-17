@@ -513,7 +513,11 @@
         "experiments/2d_to_3d/studio_surface_fit.py",
         "tests/test_studio_surface_fit.py",
         "godot/combat_missions_ui/tests/studio_squad_timing.gd",
-        "experiments/2d_to_3d/studio_pilot_groom.py"
+        "experiments/2d_to_3d/studio_pilot_groom.py",
+        "experiments/2d_to_3d/male45_studio.py",
+        "godot/combat_missions_ui/scripts/studio_tactical_review.gd",
+        "godot/combat_missions_ui/scripts/male45_studio.gd",
+        "godot/combat_missions_ui/cinematics/male45_studio.glb"
       ],
       "tests": [
         "v308. 36 tests and 13 subtests passed after resolving handoff propagation and medical model selection.",
@@ -613,7 +617,8 @@
         "v424 male43 or male44 or cinematic_identity or test_studio_face_fit 21 passed, 641 deselected. Initial wrong mapping fixed. First lip test failed at frame 158, final 114 pauses max 5, vowel 206/559. Coverage 191 peak 0, nape 168. Police Records three NATIVE_CAST_PASS at zoom 2.306.",
         "v425 FaceBuilder head creation 18024 vertices. Reopened three fitted rigs. Godot fit 3/3, nape 168 each, clothing peak 0 each, resting lip peaks 6/5/0. Three 1080p24 clips confirmed with ffprobe. Gamepad warning.",
         "v426 2 unit and 9 handoff tests passed. 3/3 Blender and Godot checks, final lips, coverage, nape passed. 9 native cover and 9 approach runs. 4 zoom timings x 240 frames.",
-        "v428 pytest 20 passed plus 3 GLB tests passed. Blender 3/3 rigs, nape and coverage 3/3, lip maxima 6/5/0. Nine native passes, 72 walk captures. Studio tactical review FAIL male25."
+        "v428 pytest 20 passed plus 3 GLB tests passed. Blender 3/3 rigs, nape and coverage 3/3, lip maxima 6/5/0. Nine native passes, 72 walk captures. Studio tactical review FAIL male25.",
+        "v429 Initial 91/93 tactical passes. Final targeted 19 passed including male20, male47 and male45, three arrivals, face fit and asset integrity. Godot masks and 3 native missions passed."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/roster304/profiles.csv, roster304/portraits.html, cast308.log",
@@ -713,7 +718,8 @@
         "v424 E:/CyberCity2085-3d-runtime/previews/longshot-closeup/male44-424/verified-takes, inspect.json, tests2.log, lips3.log, coverage-final.log, nape-final.log, tactical0-2 and cover captures.",
         "v425 E:/CyberCity2085-3d-runtime/studio-tools/smoke.log, pilot.png, pilot425 and validation425/pilot.png, motion.jpg, clips and logs. Prior checkpoint fa3071d4d.",
         "v426 E:/CyberCity2085-3d-runtime/studio-tools/validation426/final/matched.png, views.png, stride.jpg, tactical.jpg, zoom logs. Prior checkpoint 64b148c51.",
-        "v428 LAB studio-tools/validation428/final/matched.png, views.png, motion.jpg, tactical.jpg, parent logs and clips. Previous checkpoint 8930aaac9."
+        "v428 LAB studio-tools/validation428/final/matched.png, views.png, motion.jpg, tactical.jpg, parent logs and clips. Previous checkpoint 8930aaac9.",
+        "v429 LAB studio-tools/validation428/all-rigs.log, validation429/final/{tests.log,matched.png,motion.jpg,male45.mp4,tactical.jpg}, pilot429/Male45.blend. Previous f8484e78a."
       ],
       "remaining": [
         "v308. Build distinct studio appearances for remaining 170 recruitment portraits. Begin with agent_male_47. Keep specialist medical rigs until compatible versions exist.",
@@ -813,7 +819,8 @@
         "v424 97/175, 78 missing. Compare FaceBuilder/Core on male43, male44, Pulse before scaling. Review neckline, loose hair strand and grips. Five regressions, squad timing and both artistic reviews open. Next missing male45.",
         "v425 Retain v424 game assets. Next improve landmark alignment, especially orbital and jaw areas. Then check redistribution, motion and tactical use. No licensed lab files in Git. 97/175 available, no pilot sign-off.",
         "v426 97/175 available. No pilot promoted. Improve hair and brow and review grip. See cinematic_cast.md. Both artistic reviews remain open.",
-        "v428 97/175, three runtime updates, no artistic sign-off. Diagnose male25, review grips and likeness, next male45."
+        "v428 97/175, three runtime updates, no artistic sign-off. Diagnose male25, review grips and likeness, next male45.",
+        "v429 98/175 present. Finish review of hair, jacket, hands, extreme zoom, animation and equipment. male46,48,50 initial solves only. Next Warden. 74 robot portraits without studio master."
       ]
     },
     {

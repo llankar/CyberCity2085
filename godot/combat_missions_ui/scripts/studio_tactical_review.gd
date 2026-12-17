@@ -29,7 +29,14 @@ func review() -> void:
 	var clip := "Idle"
 	var sample := .35
 	var tailor := ""
+	var check_profile := ""
 	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--check-profile="):
+			check_profile = arg.trim_prefix("--check-profile=")
+			if not Adapter.PROFILES.has(check_profile):
+				push_error("Unknown review profile "+check_profile)
+				get_tree().quit(1)
+				return
 		if arg.begins_with("--tailoring="):
 			tailor = arg.trim_prefix("--tailoring=")
 			if tailor != "wraith-7" and not Adapter.PROFILES.has(tailor):
@@ -86,7 +93,18 @@ func review() -> void:
 	env.ambient_light_energy = .64
 	camera.environment = env
 	var count := 0
-	for identity: String in Adapter.PROFILES:
+	# The departure, floor and impact reviews are staged for exactly
+	# four named humans and Wraith. Recruits have their own clip review.
+	var subjects := ["longshot", "rook", "oracle", "null"]
+	if not check_profile.is_empty():
+		if not shot.is_empty() or battle or not tailor.is_empty():
+			push_error("Use --check-profile alone with the catalogue")
+			get_tree().quit(1)
+			return
+		subjects = [check_profile]
+	elif not tailor.is_empty() and tailor != "wraith-7" and not subjects.has(tailor):
+		subjects = [tailor]
+	for identity: String in subjects:
 		if cycle and identity != tailor:
 			continue
 		var actor := field._instantiate_actor_model("agent",Adapter.PROFILES[identity][0])
@@ -119,6 +137,11 @@ func review() -> void:
 		if shot.is_empty() and not check_clips(player,driver,identity):
 			push_error("Invalid motion for " + identity)
 			get_tree().quit(1)
+			return
+		if not check_profile.is_empty():
+			print("PROFILE_CHECKED ",identity)
+			field.free()
+			get_tree().quit()
 			return
 		prepare_clip(player,driver,clip)
 		if cycle:
@@ -566,6 +589,12 @@ func check_idle(player: AnimationPlayer, driver: Node, identity: String, hem: Re
 
 func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> bool:
 	var rig: Skeleton3D = driver.target
+	# Recruits inherit the boot construction of their garment family.
+	var family := identity
+	if identity.begins_with("male"):
+		family = "oracle"
+	elif identity.begins_with("female"):
+		family = "null"
 	if driver.curl_meshes.size() != 2:
 		return false
 	for active in [false,true,false]:
@@ -591,7 +620,7 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 				return false
 			checked += 1
 	for prefix: String in ["Boot shaft", "Boot belt"]:
-		var canvas_part := prefix == "Boot shaft" and identity in ["null","oracle"]
+		var canvas_part := prefix == "Boot shaft" and family in ["null","oracle"]
 		var texture := surfaces.texture_for("canvas" if canvas_part else "hide")
 		var parts := rig.get_parent().find_children(prefix+"*", "MeshInstance3D", true, false)
 		if parts.size() != 2:
@@ -652,12 +681,12 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 					return false
 				if piece.find_blend_shape_by_name("CoverFold") < 0:
 					return false
-	var front: String = {"oracle":"Shin plate","rook":"Boot guard","longshot":"Boot tongue","null":"Boot gaiter"}[identity]
+	var front: String = {"oracle":"Shin plate","rook":"Boot guard","longshot":"Boot tongue","null":"Boot gaiter"}[family]
 	for label: String in [front, "Thigh inset", "Boot cap", "Flex dart", "Slant welt", "Pocket binding"]:
 		var finish := "hide"
 		if label in ["Flex dart","Slant welt"]:
 			finish = "canvas"
-		elif identity == "oracle" and label != "Pocket binding":
+		elif family == "oracle" and label != "Pocket binding":
 			finish = "canvas" if label == "Thigh inset" else "alloy"
 		var panels := rig.get_parent().find_children(label+"*", "MeshInstance3D", true, false)
 		if panels.size() != (4 if label == "Pocket binding" else 2):
@@ -793,9 +822,28 @@ func check_clips(player: AnimationPlayer, driver: Node, identity: String) -> boo
 			print("WALK_HEM ",identity," ",samples+1," gap ",hem.minimum," phase ",hem.worst)
 			if not is_finite(hem.minimum) or hem.minimum < .004:
 				return false
-			if sway_range.y-sway_range.x < .25:
+			if identity == "male47":
+				# Clipped ridge. Every strand must follow Head rigidly.
+				var locks := rig.get_parent().find_children("Lock*","MeshInstance3D",true,false)
+				if locks.is_empty() or not driver.fringe.is_empty():
+					return false
+				for lock: MeshInstance3D in locks:
+					if not lock.skin or lock.get_node(lock.skeleton) != rig:
+						return false
+					var arrays := lock.mesh.surface_get_arrays(0)
+					var joints: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+					var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+					if weights.is_empty() or weights.size() != joints.size():
+						return false
+					for j in range(0,weights.size(),4):
+						var bone := rig.get_bone_name(lock.skin.get_bind_bone(joints[j]))
+						if bone != &"Head" or weights[j] < .999:
+							return false
+				print("CROPPED_HAIR_CHECKED ",identity," ",locks.size())
+			elif sway_range.y-sway_range.x < .25:
 				return false
-			print("FRINGE_CHECKED ",identity," 33")
+			else:
+				print("FRINGE_CHECKED ",identity," 33")
 		count += 1
 	if driver.rigify:
 		var props: Array = driver.get_parent().get_meta("drawn_equipment")
