@@ -4031,3 +4031,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade armor carries broader and brighter gold panels. The Godot closeup shows the narrower amber lines and the headset reads better from the side.
 Source Godot tested for this profile. Next is portrait 32.
+
+### v410 - Arcade agent_male_32
+
+Samurai-38, Sniper-11 and Psi-101 share the Arcade portrait. Teal-facing storm collar, short dark undercut, red cheek trace and a modeled gunmetal ear hoop carry the Arcade identity.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male32_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-11 with the mission loadout through the tactical return.
+
+Editable Male32.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male32_studio.py and the inputs in trial410.
+290 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Square orthographic frontal photographic face texture of the exact fictional adult cyberpunk game character in the supplied Arcade portrait. Retain the warm olive complexion, angular cheekbones, strong jaw, close dark beard, blue gray eyes and the small red cheek trace and dark fine neck circuit. Retain very closely shaved sides with short black brushed top. Remove the ear jewelry temporarily for modeling as a separate mesh. Soft neutral white lighting, neutral gray background, symmetrical frontal gaze and closed relaxed lips. Full crown through fully closed fitted charcoal combat shirt covering shoulders and chest, no lettering.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade side view shows a taller fold and more of the neck circuit. The frontal Godot take shows the teal insert, while the earring is clearer from the side.
+Source Godot tested for this profile. Next is portrait 33.
