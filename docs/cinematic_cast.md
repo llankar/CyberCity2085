@@ -2936,3 +2936,25 @@ tests/studio_takes.gd with the female18 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female18_face.png.
 
 Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of storm blue eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve fair warm complexion, angular oval, pronounced cheekbones, small pointed chin, dark shaped eyebrows, blue-gray eyeliner and neutral brick lips. Pull all vivid crimson hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing, no headset or jewelry.
+
+### v348 - Arcade agent_female_19
+
+Samurai-24, Sniper-114 and Psi-169 use the Arcade 19 face with their
+equipped items. The violet braid has a curl deformation and the neck
+band sits over a covered base layer with olive straps. The camera moves
+around the braid side to keep it visible through the turn. The collar
+still partly hides the braid and the fringe remains stiffer than the
+illustration. Artistic sign-off pending. Reviewed the GPU arrival for
+Sniper-114 in Police Records and six frames of the final 1080p cut.
+Both color and clay captures contain 168 frames at 24 fps.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female19_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female19.blend reopened with 306 matching meshes, packed face and 17
+bones. Run res://scenes/female19_studio.tscn or capture via
+tests/studio_takes.gd with the female19 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female19_face.png.
+
+Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of hazel amber eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve warm medium tan skin, lean face with high cheekbones and softly pointed chin, dark raised brows, dramatic eyeliner and soft muted lips. Pull violet hair tightly away from forehead and cheek as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing, no headset or metallic face parts.

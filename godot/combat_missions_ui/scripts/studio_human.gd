@@ -91,7 +91,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 	var slate := filename == "male47_studio.glb"
 	var magenta := filename in ["female08_studio.glb","female03_studio.glb","female13_studio.glb","female18_studio.glb"]
 	var fuchsia := filename in ["female03_studio.glb","female13_studio.glb"]
-	var violet := filename in ["female29_studio.glb","female39_studio.glb","female07_studio.glb","female09_studio.glb","female17_studio.glb"]
+	var violet := filename in ["female29_studio.glb","female39_studio.glb","female07_studio.glb","female09_studio.glb","female17_studio.glb","female19_studio.glb"]
 	var receiver := filename in ["female02_studio.glb","female10_studio.glb","female01_studio.glb","female11_studio.glb","female12_studio.glb","female13_studio.glb","female16_studio.glb"]
 	var platinum := filename in ["female01_studio.glb","female05_studio.glb","female11_studio.glb","female16_studio.glb"]
 	var ash := filename in ["female05_studio.glb","female15_studio.glb"]
