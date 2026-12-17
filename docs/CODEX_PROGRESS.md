@@ -6,6 +6,8 @@
 
 - CINE-TACTICAL / CINE-INTRO IN_PROGRESS. v389. Le test Windows assemble restaure les cinq profils en copiant les portraits avant le transfert. Deux tests passes, version distribuee a verifier.
 
+- CINE-ROSTER IN_PROGRESS. v391. Portrait 09 masculin pour Samurai-11, Sniper-37 et Psi-140. 66/175. Prochain groupe (agent_male_10).
+
 - CINE-ROSTER IN_PROGRESS. v390. Portrait 08 masculin pour Samurai-85, Sniper-42 et Psi-129. 65/175. Prochain groupe (agent_male_09).
 
 - CINE-ROSTER IN_PROGRESS. v389. Portrait 06 masculin pour Samurai-24, Sniper-32 et Psi-41. 64/175. Prochain groupe (agent_male_08).

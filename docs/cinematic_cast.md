@@ -3689,3 +3689,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and nine full-cast dialogue and GPU mask checks passed.
 The full regression also covered the two preceding male portraits. The jacket remains heavier around the shoulders and the quiff smoother than Arcade.
 The staged Windows original cast passed headless and GPU smoke after the portrait fixture fix. The released installer remains unverified. Next is portrait 09. Isolated Blender exports for male portraits 09 through 13 are available in trial391 through trial395.
+
+### v391 - Arcade agent_male_09
+
+Samurai-11, Sniper-37 and Psi-140 share the Arcade portrait. The model adds a scarlet side sweep, violet facial circuitry, a modeled ear radio and a covered violet field jacket with colored yoke inlay.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male09_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-37 with the mission loadout through the tactical return.
+
+Editable Male09.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male09_studio.py and the inputs in trial391.
+289 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Orthographic square front-facing realistic face texture reference for the exact adult fictional cyberpunk soldier in the provided Arcade portrait. Preserve pale warm skin, ice-blue eyes, red eyebrows, cropped red beard, determined mouth softly closed and the angular thin violet circuit markings over the temple and forehead. Keep his scarlet asymmetric shaved hairline but sweep the long side fringe back away from the face and both ears temporarily. Ear hardware is modeled separately, omit it here. Head straight toward camera, neutral expression, white diffuse balanced illumination, plain gray backdrop, no lettering. Frame from crown down to fully closed high-neck field shirt which covers neck, chest and body. Eyes near 43 percent of frame, lip seam around 67 percent and chin around 78 percent.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The loose fringe is more rigid than in Arcade and the shoulder silhouette is broader.
+The earlier staged Windows smoke passed after the fixture fix. This portrait was tested in the source Godot project. Next is portrait 10. Isolated Blender exports for male portraits 10 through 13 are available in trial392 through trial395.
