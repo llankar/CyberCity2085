@@ -6,6 +6,8 @@
 
 - CINE-TACTICAL / CINE-INTRO IN_PROGRESS. v389. Le test Windows assemble restaure les cinq profils en copiant les portraits avant le transfert. Deux tests passes, version distribuee a verifier.
 
+- CINE-ROSTER IN_PROGRESS. v421. Reprise des visages depuis Pulse, 85 profils sur 85 recales dans Godot. Morphs et videos controles, revue artistique en mouvement ouverte. Voir cinematic_cast.md et portrait-fit-421/videos/index.html. Echec tactique male25 reproduit avant correction. Couverture inchangee de 95/175. Comparer les expressions a Arcade avant toute nouvelle serie.
+
 - CINE-ROSTER IN_PROGRESS. v420. Portrait 42 masculin pour Samurai-102, Sniper-14 et Psi-53. 95/175. Prochain groupe (agent_male_43).
 
 - CINE-ROSTER IN_PROGRESS. v419. Portrait 41 masculin pour Samurai-88, Sniper-10 et Psi-82. 94/175. Prochain groupe (agent_male_42).

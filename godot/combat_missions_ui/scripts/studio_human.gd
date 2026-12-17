@@ -88,6 +88,7 @@ static func sway(locks: Array[MeshInstance3D], weight: float, veil: float) -> vo
 
 static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial, lip_center: Vector2, span: float) -> MeshInstance3D:
 	# The raincoat family shares the same cloth layers and seam names.
+	var identity := filename.trim_suffix("_studio.glb")
 	var slate := filename == "male47_studio.glb"
 	var magenta := filename in ["female08_studio.glb","female03_studio.glb","female13_studio.glb","female18_studio.glb","female23_studio.glb"]
 	var brushed_audio := filename == "female23_studio.glb"
@@ -331,6 +332,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 			var jaw_strips := {"longshot_studio.glb":Vector2(.175,.228),
 				"oracle_studio.glb":Vector2(.246,.318),"rook_studio.glb":Vector2(.192,.253)}
 			skin_material.set_shader_parameter("jaw_strip", Vector2.ZERO if steel_blue or rain or signal_jacket or amber_armor or teal_oilskin or rose_glasses or copper_green or scarlet_collar or ochre_pockets or lime_regulator or violet_circuit or wet_curls or ochre_curls or teal_storm or magenta_crest or lime_warnings or wired_comms or amber_coil or violet_markers or bronze_latches or petrol_glasses or neon_lapel or green_optics or olive_radio or cyan_buckles or acid_facing or copper_scars or black_oilskin or amber_shells or teal_earring or pink_seams or copper_optics or lime_shoulders or ochre_harness or ash_sidecut or gold_buckles or violet_visor or teal_hardware or bronze_guard or smoked_lenses else jaw_strips.get(filename,Vector2.ZERO))
+			preload("res://scripts/studio_face_fit.gd").fit(model, skin_material, identity)
 			model.material_override = skin_material
 		else:
 			var source := model.mesh.surface_get_material(0) as StandardMaterial3D

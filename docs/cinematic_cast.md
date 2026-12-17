@@ -4229,3 +4229,39 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade glasses are more angular and the collar flares farther out. Godot retains the tinted lenses with a rounder outline and subtler teal trim.
 Source Godot tested for this profile. Next is portrait 43.
+
+### v421 - Face and portrait correction from Pulse through male42
+
+The 85 numbered faces introduced from v320 to v420 now use individual iris,
+nose, lip, temple and chin landmarks from their embedded portrait sources.
+Run python experiments/2d_to_3d/studio_landmarks.py with MediaPipe 0.10.21
+to regenerate the Godot table offline. The shared Godot dressing step fits
+the mesh in its rest pose and applies the same displacement to every absolute
+expression target. This prevents the cheek displacement from reversing when
+multiple expression weights add up to more than one. The lower-face mask
+tapers to avoid projecting the gray background on the jaw.
+
+Reproduce with Godot 4.6.3 in godot/combat_missions_ui using
+--headless --script res://tests/studio_face_fit.gd for all profiles, or
+--rendering-method gl_compatibility --script res://tests/studio_takes.gd -- OUTPUT female44 female29 male42
+for three color takes into an existing empty absolute output directory.
+Editable Blender files and raw GLBs remain unchanged. The packaged game
+and tactical rendering of these changes have not been verified.
+
+Evidence in E:/CyberCity2085-3d-runtime/previews/longshot-closeup/portrait-fit-421/
+includes videos/index.html with 85 replacement color takes and Arcade references.
+Use videos/ for the latest versions. comparaison-44.jpg compares the rejected
+first correction with the final frame 131 at the same pose. All 85 videos
+decoded at 1920x1080 and 24 fps with 168 frames each. Face tracking covered
+14,280 frames. The largest jaw-to-cheek ratio step was 0.0195 at the beginning
+of female33. Inspection of those four frames showed no visible contour jump.
+Sampled every profile in color and reviewed speech, pause and blink samples
+on female44. Some agents still share similar facial silhouettes and timing.
+Full artistic review in motion and updated clay takes remain open.
+
+All 85 imported meshes preserved morph offsets. Both tests in
+tests/test_studio_face_fit.py passed. GPU studio_lips.gd passed for female44,
+female29, female30, male34 and male42. The studio cast suite reported
+197 passed, 19 skipped and one failure in test_tactical_studio_rigs.
+The same Invalid motion for male25 was reproduced using the pre-change
+studio_human.gd and studio_skin.gdshader from 4cbd9a723.

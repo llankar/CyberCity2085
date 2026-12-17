@@ -10,6 +10,8 @@ uniform bool neck_grain;
 uniform vec3 complexion = vec3(.51,.305,.212);
 uniform float bounce = .11;
 uniform vec3 lid_center;
+uniform vec3 fit_bounds;
+uniform bool guard_jaw;
 uniform float lid_closure;
 uniform float socket_shade = 0.;
 uniform float opening = 0.0;
@@ -55,6 +57,19 @@ void fragment(){
 		photo = mix(photo,fold*.96,span*band*lid_closure);
 	}
 	float mask = (1.0 - smoothstep(portrait_width-.095,portrait_width,abs(UV.x-lip_center.x))) * smoothstep(0.05,0.15,UV.y)*(1.0-smoothstep(0.90,0.986,UV.y))*UV2.x;
+	if (fit_bounds.z > 0.) {
+		float fade = .31*fit_bounds.z;
+		mask = (1.-smoothstep(portrait_width-fade,portrait_width,abs(UV.x-lid_center.x)))
+			* smoothstep(fit_bounds.x,fit_bounds.x+fade,UV.y)
+			* (1.-smoothstep(fit_bounds.y-fade,fit_bounds.y,UV.y))*UV2.x;
+	}
+	if (guard_jaw) {
+		// Follow the taper towards the chin before the gray backdrop.
+		float lower = smoothstep(lid_center.y+.22*fit_bounds.z,lip_center.y,UV.y);
+		float chin = smoothstep(lip_center.y,fit_bounds.y,UV.y);
+		float limit = 1.-.27*lower-.25*chin;
+		mask *= 1.-smoothstep(limit-.25,limit,abs(UV.x-lip_center.x)/fit_bounds.z);
+	}
 	if (reject_gray_backdrop) {
 		mask *= smoothstep(.015,.062,photo.r-photo.b);
 	}
