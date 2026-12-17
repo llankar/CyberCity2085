@@ -2979,3 +2979,25 @@ tests/studio_takes.gd with the female20 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female20_face.png.
 
 Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of storm teal eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve light warm olive skin, broad upper cheeks narrowing to a soft chin, dark shaped eyebrows, smoky eyeliner and neutral brick rose lips. Pull all dark petrol hair away from forehead and cheek as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing or jewelry.
+
+### v350 - Arcade agent_female_21
+
+Samurai-19, Sniper-192 and Psi-129 use the Arcade 21 face with their
+equipped items. The blonde ponytail and fringe move separately from
+the stereo headset, and the high collar frames a covered jacket with
+gold shoulder straps. The ear cups are lighter and smaller than the
+illustration, while the yellow trim and hair silhouette need refinement.
+Artistic sign-off pending. Reviewed the GPU arrival for Sniper-192 in
+Police Records and six frames of the final 1080p cut. Both color and
+clay captures contain 168 frames at 24 fps.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female21_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female21.blend reopened with 310 matching meshes, packed face and 17
+bones. Run res://scenes/female21_studio.tscn or capture via
+tests/studio_takes.gd with the female21 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female21_face.png.
+
+Create a square face-only texture for this adult videogame character. Use neutral frontal orthographic diffuse lighting, level gray-blue eyes, relaxed closed mouth, dark blonde hair slicked off forehead. Preserve bronze complexion and strong cheekbones. Crop strictly from hairline to chin, no neck or shoulders visible. Matte gray background at the sides. Skin pores and realistic facial shading.
