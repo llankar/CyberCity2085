@@ -16,8 +16,8 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 entry = Path(sys.argv[sys.argv.index("--python")+1])
 identity = entry.stem.split("_")[0].title()
 # Reuse garment fitting and bone conventions independently of the face.
-actor = {"Male47": "Oracle", "Male01": "Oracle", "Male07": "Oracle", "Male20": "Oracle", "Male25": "Oracle", "Female08": "Null", "Female29": "Null", "Female44": "Null", "Female39": "Null", "Female02": "Null", "Female07": "Null", "Female10": "Null", "Female01": "Null", "Female03": "Null", "Female05": "Null", "Female09": "Null", "Female11": "Null", "Female12": "Null", "Female13": "Null", "Female15": "Null", "Female16": "Null", "Female17": "Null", "Female18": "Null", "Female19": "Null", "Female21": "Null", "Female22": "Null", "Female23": "Null", "Female24": "Null", "Female25": "Null", "Female26": "Null", "Female27": "Null", "Female50": "Null", "Female49": "Null", "Female48": "Null", "Female47": "Null", "Female46": "Null", "Female45": "Null", "Female43": "Null", "Female42": "Null", "Female41": "Null", "Female40": "Null", "Female38": "Null", "Female37": "Null", "Female36": "Null", "Female35": "Null", "Female34": "Null", "Female33": "Null", "Female32": "Null", "Female31": "Null", "Female30": "Null", "Female28": "Null", "Female20": "Null", "Female14": "Null", "Female04": "Null"}.get(identity, identity)
-random.seed({"Longshot":49, "Rook":14, "Oracle":16, "Null":6, "Male47":47, "Male01":1, "Male07":7, "Male20":20, "Male25":25, "Female08":8, "Female29":29, "Female44":44, "Female39":39, "Female02":2, "Female07":7, "Female10":10, "Female01":1, "Female03":3, "Female05":5, "Female09":9, "Female11":11, "Female12":12, "Female13":13, "Female15":15, "Female16":16, "Female17":17, "Female18":18, "Female19":19, "Female21":21, "Female22":22, "Female23":23, "Female24":24, "Female25":25, "Female26":26, "Female27":27, "Female50":50, "Female49":49, "Female48":48, "Female47":47, "Female46":46, "Female45":45, "Female43":43, "Female42":42, "Female41":41, "Female40":40, "Female38":38, "Female37":37, "Female36":36, "Female35":35, "Female34":34, "Female33":33, "Female32":32, "Female31":31, "Female30":30, "Female28":28, "Female20":20, "Female14":14, "Female04":4}[identity])
+actor = {"Male47": "Oracle", "Male02": "Oracle", "Male01": "Oracle", "Male07": "Oracle", "Male20": "Oracle", "Male25": "Oracle", "Female08": "Null", "Female29": "Null", "Female44": "Null", "Female39": "Null", "Female02": "Null", "Female07": "Null", "Female10": "Null", "Female01": "Null", "Female03": "Null", "Female05": "Null", "Female09": "Null", "Female11": "Null", "Female12": "Null", "Female13": "Null", "Female15": "Null", "Female16": "Null", "Female17": "Null", "Female18": "Null", "Female19": "Null", "Female21": "Null", "Female22": "Null", "Female23": "Null", "Female24": "Null", "Female25": "Null", "Female26": "Null", "Female27": "Null", "Female50": "Null", "Female49": "Null", "Female48": "Null", "Female47": "Null", "Female46": "Null", "Female45": "Null", "Female43": "Null", "Female42": "Null", "Female41": "Null", "Female40": "Null", "Female38": "Null", "Female37": "Null", "Female36": "Null", "Female35": "Null", "Female34": "Null", "Female33": "Null", "Female32": "Null", "Female31": "Null", "Female30": "Null", "Female28": "Null", "Female20": "Null", "Female14": "Null", "Female04": "Null"}.get(identity, identity)
+random.seed({"Longshot":49, "Rook":14, "Oracle":16, "Null":6, "Male47":47, "Male02":2, "Male01":1, "Male07":7, "Male20":20, "Male25":25, "Female08":8, "Female29":29, "Female44":44, "Female39":39, "Female02":2, "Female07":7, "Female10":10, "Female01":1, "Female03":3, "Female05":5, "Female09":9, "Female11":11, "Female12":12, "Female13":13, "Female15":15, "Female16":16, "Female17":17, "Female18":18, "Female19":19, "Female21":21, "Female22":22, "Female23":23, "Female24":24, "Female25":25, "Female26":26, "Female27":27, "Female50":50, "Female49":49, "Female48":48, "Female47":47, "Female46":46, "Female45":45, "Female43":43, "Female42":42, "Female41":41, "Female40":40, "Female38":38, "Female37":37, "Female36":36, "Female35":35, "Female34":34, "Female33":33, "Female32":32, "Female31":31, "Female30":30, "Female28":28, "Female20":20, "Female14":14, "Female04":4}[identity])
 
 
 def position(x, y, z):
@@ -159,6 +159,9 @@ def sculpt(x, y, z):
                     -.052*bell(u/.19)*bell((y-5.22)/.17))
         x *= 1 - .073*jaw + .044*bell((y-7.03)/.17)
         z += .052*bell((y-6.28)/.16)*smooth(.9,1.3,z)
+    elif identity == "Male02":
+        x *= 1 + .071*jaw + .013*shoulder + .024*bell((y-6.92)/.20)
+        z += .051*bell((y-6.22)/.23)*smooth(.9,1.3,z)
     elif identity == "Male01":
         x *= 1 + .098*jaw + .027*shoulder - .025*bell((y-6.83)/.18)
         z += .051*bell((y-6.21)/.23)*smooth(.9,1.3,z)
@@ -552,6 +555,9 @@ for i, v in enumerate(body.data.vertices):
     if actor == "Rook":
         u = .512 + x * .49
         t = np.interp(y,[6.06,6.28,6.604,6.89,7.284,7.78,8.49],[0,.077,.242,.371,.60,.857,1])
+    elif identity == "Male02":
+        u = .502 + x*.371
+        t = np.interp(y,[6.06,6.28,6.604,6.89,7.284,7.78,8.49],[.215,.229,.368,.495,.595,.799,.948])
     elif identity == "Male01":
         u = .502 + x*.381
         t = np.interp(y,[6.06,6.28,6.604,6.89,7.284,7.78,8.49],[.166,.177,.310,.444,.552,.744,.948])
