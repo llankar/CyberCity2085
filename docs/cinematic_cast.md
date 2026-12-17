@@ -2892,3 +2892,25 @@ tests/studio_takes.gd with the female16 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female16_face.png.
 
 Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of storm gray eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve light olive complexion, angular cheeks, softly pointed chin, dark shaped eyebrows, smoky eyeliner and subdued pink lips with the thin angular black cheek traces on her left (viewer right). Pull all platinum hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing, no headset.
+
+### v345 - Arcade agent_female_17
+
+Samurai-42, Sniper-116 and Psi-48 use the Arcade 17 face with their
+equipped items. Two slim braid guides and loose strands frame the face.
+The blue necklace rests over a fitted undershirt and a separate fabric
+band circles the throat. The iris shader carries the portrait's blue.
+The loose hair is still straighter and the jacket less glossy than the
+illustration. Artistic sign-off pending. Reviewed the GPU arrival for
+Sniper-116 in Police Records and six frames of the final 1080p cut.
+Both color and clay captures contain 168 frames at 24 fps.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female17_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female17.blend reopened with 305 matching meshes, packed face and 17
+bones. Run res://scenes/female17_studio.tscn or capture via
+tests/studio_takes.gd with the female17 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female17_face.png.
+
+Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of storm blue eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve light tan complexion, long angular oval, pronounced cheekbones, small pointed chin, dark shaped eyebrows, blue-gray eyeliner and neutral brick lips. Pull all dark ash blonde hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing or jewelry.
