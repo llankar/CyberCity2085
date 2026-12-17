@@ -421,7 +421,12 @@
         "godot/combat_missions_ui/cinematics/male29_face.png",
         "godot/combat_missions_ui/cinematics/male29_studio.glb",
         "godot/combat_missions_ui/scenes/male29_studio.tscn",
-        "godot/combat_missions_ui/scripts/male29_studio.gd"
+        "godot/combat_missions_ui/scripts/male29_studio.gd",
+        "experiments/2d_to_3d/male30_studio.py",
+        "godot/combat_missions_ui/cinematics/male30_face.png",
+        "godot/combat_missions_ui/cinematics/male30_studio.glb",
+        "godot/combat_missions_ui/scenes/male30_studio.tscn",
+        "godot/combat_missions_ui/scripts/male30_studio.gd"
       ],
       "tests": [
         "v308. 36 tests and 13 subtests passed after resolving handoff propagation and medical model selection.",
@@ -501,7 +506,8 @@
         "v404. 3 mission handoffs and 3 targeted GPU checks passed. 311 matching meshes, 17 bones and 168 frames per take.",
         "v405. 3 mission handoffs and 3 targeted GPU checks passed. 317 matching meshes, 17 bones and 168 frames per take.",
         "v406. 3 mission handoffs and 3 targeted GPU checks passed. 316 matching meshes, 17 bones and 168 frames per take.",
-        "v407. 3 mission handoffs and 3 targeted GPU checks passed. 313 matching meshes, 17 bones and 168 frames per take."
+        "v407. 3 mission handoffs and 3 targeted GPU checks passed. 313 matching meshes, 17 bones and 168 frames per take.",
+        "v408. 3 mission handoffs and 3 targeted GPU checks passed. 289 matching meshes, 17 bones and 168 frames per take."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/roster304/profiles.csv, roster304/portraits.html, cast308.log",
@@ -581,7 +587,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare404.png, male26-404.mp4, male26-404clay.mp4, cast404.log, inspect404.json, mask404-lips.log, mask404-coverage.log, mask404-nape.log, arrival404/shot-3.7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare405.png, male27-405.mp4, male27-405clay.mp4, cast405.log, inspect405.json, mask405-lips.log, mask405-coverage.log, mask405-nape.log, arrival405/shot-3.7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare406.png, male28-406.mp4, male28-406clay.mp4, cast406.log, inspect406.json, mask406-lips.log, mask406-coverage.log, mask406-nape.log, arrival406/shot-3.7.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare407.png, male29-407.mp4, male29-407clay.mp4, cast407.log, inspect407.json, mask407-lips.log, mask407-coverage.log, mask407-nape.log, arrival407/shot-3.7.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare407.png, male29-407.mp4, male29-407clay.mp4, cast407.log, inspect407.json, mask407-lips.log, mask407-coverage.log, mask407-nape.log, arrival407/shot-3.7.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare408.png, male30-408.mp4, male30-408clay.mp4, cast408.log, inspect408.json, mask408-lips.log, mask408-coverage.log, mask408-nape.log, arrival408/shot-3.7.png"
       ],
       "remaining": [
         "v308. Build distinct studio appearances for remaining 170 recruitment portraits. Begin with agent_male_47. Keep specialist medical rigs until compatible versions exist.",
@@ -661,7 +668,8 @@
         "v404. 96 portraits outstanding. Next agent_male_27. The Arcade fringe is broader with more stray strands. The blue indicator sits higher in the portrait than in the Godot model. Source Godot tested for this profile.",
         "v405. 95 portraits outstanding. Next agent_male_28. The Arcade collar flares farther and its cyan edge is brighter. Godot uses a heavier shoulder silhouette and a longer visible fringe. Source Godot tested for this profile.",
         "v406. 94 portraits outstanding. Next agent_male_29. The Arcade collar is greener and more open. The Godot scene emphasizes gold-green under warm light and covers more of the neck markings. Source Godot tested for this profile.",
-        "v407. 93 portraits outstanding. Next agent_male_30. The Arcade fringe extends farther sideways and the dark vest exposes skin. Godot preserves the face cues with covered arms and a more upright crest. Source Godot tested for this profile."
+        "v407. 93 portraits outstanding. Next agent_male_30. The Arcade fringe extends farther sideways and the dark vest exposes skin. Godot preserves the face cues with covered arms and a more upright crest. Source Godot tested for this profile.",
+        "v408. 92 portraits outstanding. Next agent_male_31. The Arcade oilskin has larger shiny folds. The Godot jacket is more structured and the fringe separates into longer strands at center. Source Godot tested for this profile."
       ]
     },
     {
@@ -1578,7 +1586,12 @@
         "godot/combat_missions_ui/cinematics/male29_face.png",
         "godot/combat_missions_ui/cinematics/male29_studio.glb",
         "godot/combat_missions_ui/scenes/male29_studio.tscn",
-        "godot/combat_missions_ui/scripts/male29_studio.gd"
+        "godot/combat_missions_ui/scripts/male29_studio.gd",
+        "experiments/2d_to_3d/male30_studio.py",
+        "godot/combat_missions_ui/cinematics/male30_face.png",
+        "godot/combat_missions_ui/cinematics/male30_studio.glb",
+        "godot/combat_missions_ui/scenes/male30_studio.tscn",
+        "godot/combat_missions_ui/scripts/male30_studio.gd"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -1756,7 +1769,8 @@
         "v404. 3 mission handoffs and 3 targeted GPU checks passed. 311 matching meshes, 17 bones and 168 frames per take.",
         "v405. 3 mission handoffs and 3 targeted GPU checks passed. 317 matching meshes, 17 bones and 168 frames per take.",
         "v406. 3 mission handoffs and 3 targeted GPU checks passed. 316 matching meshes, 17 bones and 168 frames per take.",
-        "v407. 3 mission handoffs and 3 targeted GPU checks passed. 313 matching meshes, 17 bones and 168 frames per take."
+        "v407. 3 mission handoffs and 3 targeted GPU checks passed. 313 matching meshes, 17 bones and 168 frames per take.",
+        "v408. 3 mission handoffs and 3 targeted GPU checks passed. 289 matching meshes, 17 bones and 168 frames per take."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -1944,7 +1958,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare404.png, male26-404.mp4, male26-404clay.mp4, cast404.log, inspect404.json, mask404-lips.log, mask404-coverage.log, mask404-nape.log, arrival404/shot-3.7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare405.png, male27-405.mp4, male27-405clay.mp4, cast405.log, inspect405.json, mask405-lips.log, mask405-coverage.log, mask405-nape.log, arrival405/shot-3.7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare406.png, male28-406.mp4, male28-406clay.mp4, cast406.log, inspect406.json, mask406-lips.log, mask406-coverage.log, mask406-nape.log, arrival406/shot-3.7.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare407.png, male29-407.mp4, male29-407clay.mp4, cast407.log, inspect407.json, mask407-lips.log, mask407-coverage.log, mask407-nape.log, arrival407/shot-3.7.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare407.png, male29-407.mp4, male29-407clay.mp4, cast407.log, inspect407.json, mask407-lips.log, mask407-coverage.log, mask407-nape.log, arrival407/shot-3.7.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare408.png, male30-408.mp4, male30-408clay.mp4, cast408.log, inspect408.json, mask408-lips.log, mask408-coverage.log, mask408-nape.log, arrival408/shot-3.7.png"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -2117,7 +2132,8 @@
         "v404. 96 portraits outstanding. Next agent_male_27. The Arcade fringe is broader with more stray strands. The blue indicator sits higher in the portrait than in the Godot model. Source Godot tested for this profile.",
         "v405. 95 portraits outstanding. Next agent_male_28. The Arcade collar flares farther and its cyan edge is brighter. Godot uses a heavier shoulder silhouette and a longer visible fringe. Source Godot tested for this profile.",
         "v406. 94 portraits outstanding. Next agent_male_29. The Arcade collar is greener and more open. The Godot scene emphasizes gold-green under warm light and covers more of the neck markings. Source Godot tested for this profile.",
-        "v407. 93 portraits outstanding. Next agent_male_30. The Arcade fringe extends farther sideways and the dark vest exposes skin. Godot preserves the face cues with covered arms and a more upright crest. Source Godot tested for this profile."
+        "v407. 93 portraits outstanding. Next agent_male_30. The Arcade fringe extends farther sideways and the dark vest exposes skin. Godot preserves the face cues with covered arms and a more upright crest. Source Godot tested for this profile.",
+        "v408. 92 portraits outstanding. Next agent_male_31. The Arcade oilskin has larger shiny folds. The Godot jacket is more structured and the fringe separates into longer strands at center. Source Godot tested for this profile."
       ]
     },
     {

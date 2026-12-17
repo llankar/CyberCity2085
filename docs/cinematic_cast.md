@@ -3995,3 +3995,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade fringe extends farther sideways and the dark vest exposes skin. Godot preserves the face cues with covered arms and a more upright crest.
 Source Godot tested for this profile. Next is portrait 30.
+
+### v408 - Arcade agent_male_30
+
+Samurai-30, Sniper-24 and Psi-17 share the Arcade portrait. Bronze skin, dark brows, sparse stubble and modeled damp fringe carry the portrait. Covered oilskin armor uses teal collar binding and reinforced storm strap stitching.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male30_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-24 with the mission loadout through the tactical return.
+
+Editable Male30.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male30_studio.py and the inputs in trial408.
+289 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Square orthographic frontal photographic face texture of exactly the fictional adult cyberpunk game character in the supplied Arcade portrait. Retain the warm bronze complexion, full cheekbones, strong jaw, dark brown eyes framed by heavy brows, straight broad nose, and sparse dark stubble. Keep damp dark hair combed away from the forehead, and retain the shape of the short cut. Soft neutral white lighting without colored gels, neutral gray background, symmetrical frontal gaze and closed relaxed lips. Full crown through fully closed fitted charcoal combat shirt covering shoulders and chest, no lettering. Eye line near 43 percent, lip seam near 65 percent, chin near 78 percent.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade oilskin has larger shiny folds. The Godot jacket is more structured and the fringe separates into longer strands at center.
+Source Godot tested for this profile. Next is portrait 31.
