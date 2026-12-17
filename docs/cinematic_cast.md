@@ -3150,3 +3150,27 @@ tests/studio_takes.gd with the female28 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female28_face.png.
 
 Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of storm-teal eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve light tan warm skin, softly angular jaw, high cheekbones, thick dark gently arched brows, subtle brown eyeliner, scattered freckles, and muted coral lips. Pull all vivid red hair tightly away from forehead and cheek as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, matte gray background, tightly framed above fabric collar, remove jewelry.
+
+### v365 - Arcade agent_female_30
+
+Samurai-16, Sniper-12 and Psi-11 share the Arcade portrait. The connected
+Blender character has a low swept bun, two loose temple locks, a ceramic
+ear implant, a petrol field jacket, covered sleeves and olive webbing.
+The color take is reproducible with res://scenes/female30_studio.tscn and
+res://tests/studio_takes.gd. Pass --clay for geometry. Both takes are
+1920x1080, 24 fps and 168 frames. The native Police Records capture shows
+Sniper-12 with the mission loadout and the return to tactical view.
+
+Source: E:/CyberCity2085-3d-runtime/longshot-studio/Female30.blend.
+Rebuild with Blender 4.5.9 using experiments/2d_to_3d/female30_studio.py,
+the base.obj and the packed face source in trial365. 277/277 GLB mesh names
+match the editable source, with one 17-bone rig. The facial projection was
+generated from the actual Arcade portrait with this ImageGen prompt:
+
+> Create a square front-facing neutral facial skin texture reference for the exact adult fictional cyberpunk woman in the supplied Arcade portrait. Preserve her narrow dark brows, gray-green eyes, high cheekbones, straight narrow nose, angular jaw and neutral natural lips. Face looks straight at camera, orthographic, symmetrical lighting, mouth closed, head upright, ears visible, dark hair pulled back away from all facial features. Forehead starts at approximately 13% from top, pupils at 39%, closed lip seam at 72%, chin at 90%. Full head centered on medium gray background. Even diffuse light, realistic skin texture, no strong cyan or pink scene lighting, no clothing in the face area, no lettering. This will be projected onto a 3D face.
+
+The review compared the reference, two color shots, the clay shot and the
+equipped arrival. The revised bun sits lower. The fringe is still
+heavier and the collar and glossy trim differ from the Arcade reference.
+Tests covered three native recruit handoffs and nine dialogue/mask checks.
+The shipped build was not exercised. The next profile is Arcade portrait 31.
