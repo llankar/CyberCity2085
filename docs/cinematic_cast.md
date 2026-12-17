@@ -4067,3 +4067,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade traces are thicker and run higher on the shoulders. The Godot closeup uses shorter lines and a more structured collar.
 Source Godot tested for this profile. The native capture logged an ObjectDB cleanup warning after the tactical return. Next is portrait 34.
+
+### v412 - Arcade agent_male_34
+
+Samurai-7, Sniper-74 and Psi-21 share the Arcade portrait. Wire-frame green lenses, forehead circuitry, copper and magenta locks and a diamond chest patch identify the profile over fully covered armor.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male34_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-74 with the mission loadout through the tactical return.
+
+Editable Male34.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male34_studio.py and the inputs in trial412.
+421 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Square orthographic frontal photographic face texture of the exact fictional adult cyberpunk game character in the supplied Arcade portrait. Retain the warm complexion, angular cheekbones, narrow jaw, small copper goatee, eye shape, and thin angular blue cybernetic traces across the forehead and cheek. Retain copper undercut with asymmetric pink-red long side sweep but move the long hair off the face temporarily. Remove the glasses temporarily to expose eyes and both ears. Even neutral white lighting, plain gray background, symmetrical frontal gaze and closed relaxed lips. Full crown through fully closed fitted charcoal combat shirt covering shoulders and chest, no lettering.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade sweep blends copper into red more gradually, and the Godot frames look rounder. The Godot fringe keeps a stronger magenta edge.
+Source Godot tested for this profile. Next is portrait 35.
