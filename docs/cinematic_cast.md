@@ -3941,3 +3941,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade fringe is broader with more stray strands. The blue indicator sits higher in the portrait than in the Godot model.
 Source Godot tested for this profile. Next is portrait 27.
+
+### v405 - Arcade agent_male_27
+
+Samurai-5, Sniper-2 and Psi-37 share the Arcade portrait. Short black crop, blue-gray eyes and temple circuitry carry the Arcade identity. Armored charcoal sleeves cover the exposed upper arms in the reference.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male27_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-2 with the mission loadout through the tactical return.
+
+Editable Male27.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male27_studio.py and the inputs in trial405.
+317 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Square orthographic frontal face texture reference of exactly the fictional adult cyberpunk game character in the provided portrait. Preserve angular cheekbones, strong jaw, short dark stubble, warm brown olive skin, cropped dark black textured undercut, tight sides, blue gray eyes and the thin black cybernetic traces beside the eye and across the temple. Soft neutral white lighting without colored gels, neutral gray background, symmetrical frontal gaze and closed relaxed lips. Full crown through fully closed fitted charcoal combat shirt, shoulders and chest covered, no lettering. Eye line near 43 percent, lip seam near 65 percent, chin near 78 percent.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade collar flares farther and its cyan edge is brighter. Godot uses a heavier shoulder silhouette and a longer visible fringe.
+Source Godot tested for this profile. Next is portrait 28.
