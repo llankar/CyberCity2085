@@ -3382,3 +3382,26 @@ the names uses the complete cast as before. Full GPU regression is
 scheduled before publishing the group. The collar light is less bright
 and the fringe is shorter and heavier near the temple than Arcade.
 Packaged build untested. Next is portrait 41 in trial375.
+
+### v375 - Arcade agent_female_41
+
+Samurai-32, Sniper-55 and Psi-96 share the Arcade portrait. The model
+adds a lilac ponytail, a modeled radio headset, golden cheek markings
+and yellow ceramic shoulder plating over a fully covered field outfit.
+Color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in
+Godot with res://scenes/female41_studio.tscn and res://tests/studio_takes.gd.
+Native Police Records footage shows Sniper-55 with the assigned equipment
+and the native return to the tactical board.
+
+Editable Female41.blend is in longshot-studio. Rebuild with Blender
+4.5.9, experiments/2d_to_3d/female41_studio.py and the inputs in trial375.
+280 source mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Orthographic square headshot for a 3D game face texture, exact adult fictional cyberpunk soldier from the provided Arcade game portrait. Warm tan complexion, amber-brown eyes, rich dark brows, rounded lip shape and tiny rectangular yellow markings below her right eye. Preserve the pale purple-pink hairline and dark roots but secure long strands away from her eyes and cheeks, both ears visible. Head straight toward the camera, lips together, neutral expression. Exclude the headset because it is modeled separately. Tight crop to the top of a fully closed high-neck field shirt which covers her neck and body. Eyes near 43 percent of frame, lip seam around 67 percent and chin around 78 percent. Even neutral white light, realistic skin, solid medium gray background.
+
+Three mission handoffs and nine full dialogue/mask checks passed, also
+covering the portrait 40 with the default unfiltered suite. The layered
+breastplate and ponytail still differ from the Arcade reference.
+Packaged build untested. Next is portrait 42, whose Blender source and
+inputs are in trial376. A separate export for portrait 43 is in trial377.

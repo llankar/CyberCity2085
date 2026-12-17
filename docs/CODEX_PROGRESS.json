@@ -256,7 +256,12 @@
         "godot/combat_missions_ui/cinematics/female40_face.png",
         "godot/combat_missions_ui/cinematics/female40_studio.glb",
         "godot/combat_missions_ui/scenes/female40_studio.tscn",
-        "godot/combat_missions_ui/scripts/female40_studio.gd"
+        "godot/combat_missions_ui/scripts/female40_studio.gd",
+        "experiments/2d_to_3d/female41_studio.py",
+        "godot/combat_missions_ui/cinematics/female41_face.png",
+        "godot/combat_missions_ui/cinematics/female41_studio.glb",
+        "godot/combat_missions_ui/scenes/female41_studio.tscn",
+        "godot/combat_missions_ui/scripts/female41_studio.gd"
       ],
       "tests": [
         "v308. 36 tests and 13 subtests passed after resolving handoff propagation and medical model selection.",
@@ -303,7 +308,8 @@
         "v371. 3 mission handoffs and 9 dialogue and GPU mask checks passed. 478 matching meshes, 17 bones and 168 frames per take.",
         "v372. 3 mission handoffs and 9 dialogue and GPU mask checks passed. 499 matching meshes, 17 bones and 168 frames per take.",
         "v373. 3 mission handoffs and 9 dialogue and GPU mask checks passed. 300 matching meshes, 17 bones and 168 frames per take.",
-        "v374. 3 mission handoffs and 3 targeted GPU checks passed. Three unknown-profile checks reject invalid input. 299 matching meshes, 17 bones and 168 frames per take."
+        "v374. 3 mission handoffs and 3 targeted GPU checks passed. Three unknown-profile checks reject invalid input. 299 matching meshes, 17 bones and 168 frames per take.",
+        "v375. 3 mission handoffs and 9 full-cast dialogue and GPU mask checks passed, also covering v374. 280 matching meshes, 17 bones and 168 frames per take."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/roster304/profiles.csv, roster304/portraits.html, cast308.log",
@@ -350,7 +356,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare371.png, female36-371.mp4, female36-371clay.mp4, cast371.log, inspect371.json, mask371.log, arrival371/shot-3.7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare372.png, female37-372.mp4, female37-372clay.mp4, cast372.log, inspect372.json, mask372.log, arrival372/shot-3.7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare373.png, female38-373.mp4, female38-373clay.mp4, cast373.log, inspect373.json, mask373.log, arrival373/shot-3.7.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare374.png, female40-374.mp4, female40-374clay.mp4, cast374.log, inspect374.json, mask374-lips.log, mask374-coverage.log, mask374-nape.log, arrival374/shot-3.7.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare374.png, female40-374.mp4, female40-374clay.mp4, cast374.log, inspect374.json, mask374-lips.log, mask374-coverage.log, mask374-nape.log, arrival374/shot-3.7.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare375.png, female41-375.mp4, female41-375clay.mp4, cast375.log, inspect375.json, mask375.log, arrival375/shot-3.7.png"
       ],
       "remaining": [
         "v308. Build distinct studio appearances for remaining 170 recruitment portraits. Begin with agent_male_47. Keep specialist medical rigs until compatible versions exist.",
@@ -397,7 +404,8 @@
         "v371. 129 portraits outstanding. Next agent_female_37. Refine the platinum silhouette and jacket. Packaged build untested.",
         "v372. 128 portraits outstanding. Next agent_female_38. Refine hairstyle and comms details. Packaged build untested.",
         "v373. 127 portraits outstanding. Next agent_female_40. Refine fringe and ponytail silhouette. Packaged build untested.",
-        "v374. 126 portraits outstanding. Next agent_female_41 and full regression. Revisit collar light and fringe. Packaged build untested."
+        "v374. 126 portraits outstanding. Next agent_female_41 and full regression. Revisit collar light and fringe. Packaged build untested.",
+        "v375. 125 portraits outstanding. Next agent_female_42. Differentiate the breastplate and ponytail. Packaged build untested."
       ]
     },
     {
@@ -1149,7 +1157,12 @@
         "godot/combat_missions_ui/cinematics/female40_face.png",
         "godot/combat_missions_ui/cinematics/female40_studio.glb",
         "godot/combat_missions_ui/scenes/female40_studio.tscn",
-        "godot/combat_missions_ui/scripts/female40_studio.gd"
+        "godot/combat_missions_ui/scripts/female40_studio.gd",
+        "experiments/2d_to_3d/female41_studio.py",
+        "godot/combat_missions_ui/cinematics/female41_face.png",
+        "godot/combat_missions_ui/cinematics/female41_studio.glb",
+        "godot/combat_missions_ui/scenes/female41_studio.tscn",
+        "godot/combat_missions_ui/scripts/female41_studio.gd"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -1293,7 +1306,8 @@
         "v371. 3 mission handoffs and 9 dialogue and GPU mask checks passed. 478 matching meshes, 17 bones and 168 frames per take.",
         "v372. 3 mission handoffs and 9 dialogue and GPU mask checks passed. 499 matching meshes, 17 bones and 168 frames per take.",
         "v373. 3 mission handoffs and 9 dialogue and GPU mask checks passed. 300 matching meshes, 17 bones and 168 frames per take.",
-        "v374. 3 mission handoffs and 3 targeted GPU checks passed. Three unknown-profile checks reject invalid input. 299 matching meshes, 17 bones and 168 frames per take."
+        "v374. 3 mission handoffs and 3 targeted GPU checks passed. Three unknown-profile checks reject invalid input. 299 matching meshes, 17 bones and 168 frames per take.",
+        "v375. 3 mission handoffs and 9 full-cast dialogue and GPU mask checks passed, also covering v374. 280 matching meshes, 17 bones and 168 frames per take."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -1447,7 +1461,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare371.png, female36-371.mp4, female36-371clay.mp4, cast371.log, inspect371.json, mask371.log, arrival371/shot-3.7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare372.png, female37-372.mp4, female37-372clay.mp4, cast372.log, inspect372.json, mask372.log, arrival372/shot-3.7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare373.png, female38-373.mp4, female38-373clay.mp4, cast373.log, inspect373.json, mask373.log, arrival373/shot-3.7.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare374.png, female40-374.mp4, female40-374clay.mp4, cast374.log, inspect374.json, mask374-lips.log, mask374-coverage.log, mask374-nape.log, arrival374/shot-3.7.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare374.png, female40-374.mp4, female40-374clay.mp4, cast374.log, inspect374.json, mask374-lips.log, mask374-coverage.log, mask374-nape.log, arrival374/shot-3.7.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare375.png, female41-375.mp4, female41-375clay.mp4, cast375.log, inspect375.json, mask375.log, arrival375/shot-3.7.png"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -1586,7 +1601,8 @@
         "v371. 129 portraits outstanding. Next agent_female_37. Refine the platinum silhouette and jacket. Packaged build untested.",
         "v372. 128 portraits outstanding. Next agent_female_38. Refine hairstyle and comms details. Packaged build untested.",
         "v373. 127 portraits outstanding. Next agent_female_40. Refine fringe and ponytail silhouette. Packaged build untested.",
-        "v374. 126 portraits outstanding. Next agent_female_41 and full regression. Revisit collar light and fringe. Packaged build untested."
+        "v374. 126 portraits outstanding. Next agent_female_41 and full regression. Revisit collar light and fringe. Packaged build untested.",
+        "v375. 125 portraits outstanding. Next agent_female_42. Differentiate the breastplate and ponytail. Packaged build untested."
       ]
     },
     {
