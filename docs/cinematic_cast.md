@@ -3869,3 +3869,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade portrait has brighter gold hardware, more angular chest plating and a longer fringe. The capture shows the stitched shoulder lining and continuous neck.
 Source Godot tested for this profile. Next is portrait 22. Initial handoff and lips registration errors were corrected. The repeated runtime results are in arrival400b and mask400b logs.
+
+### v401 - Arcade agent_male_22
+
+Samurai-34, Sniper-62 and Psi-86 share the Arcade portrait. Modelled petrol lenses and hinged temples follow the head rig. A second fit raised the frames and reduced opacity to keep eyes visible. The dark goatee and forehead trace identify the Arcade reference.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male22_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-62 with the mission loadout through the tactical return.
+
+Editable Male22.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male22_studio.py and the inputs in trial401.
+312 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Frontal orthographic square realistic face texture reference of the exact adult fictional cyberpunk agent in the supplied Arcade portrait. Retain the angular face, broad temples, short dark stubble and narrow goatee, dark brown eyes, brow geometry, warm olive complexion and swept black undercut. Remove eyewear to expose both eyes and temples. Neutral gaze and lips closed, uniform neutral lighting without the Arcade green cast, gray background, square portrait from full crown down to a fully closed dark field jacket that covers neck and shoulders. No lettering. Eye line near 43 percent, lip seam near 67 percent, chin near 78 percent.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade frames are squarer. The Godot oilskin is less reflective, with heavier shoulder overlays and muted teal.
+Source Godot tested for this profile. The native capture logged an ObjectDB cleanup warning after the tactical return. Next is portrait 23.
