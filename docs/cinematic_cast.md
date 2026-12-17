@@ -3761,3 +3761,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and nine full-cast dialogue and GPU mask checks passed.
 The full regression also covered male portraits 09 through 11. The jacket is less glossy and the crop more vertical than in the Arcade artwork.
 The staged Windows original cast passed headless and GPU smoke. The manifest includes all nine Godot resources for the three new profiles. The released installer remains unverified. Next is portrait 13. The three new profiles were also tested together in the native Police Records scene, with selection and move/cover returns for each actor. The full-cast test now allows the longer run an expanding roster requires while preserving the original per-profile checks.
+
+### v395 - Arcade agent_male_13
+
+Samurai-47, Sniper-54 and Psi-35 share the Arcade portrait. The swept crest, cheek circuit and raised magenta emblems identify the portrait. The shoulder flaps and collar use modeled geometry.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male13_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-54 with the mission loadout through the tactical return.
+
+Editable Male13.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male13_studio.py and the inputs in trial395.
+311 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Frontal orthographic square realistic albedo headshot of the exact adult fictional cyberpunk soldier in the provided Arcade game portrait. Warm medium skin, deep brown eyes, prominent dark brows, very short angular beard, violet-magenta thin angular markings by the temple and high cheek, and firmly closed lips. Dark aubergine short quiff with shaved sides, eyes and ears exposed, no accessories. Head straight toward camera, neutral expression, white diffuse balanced light, plain gray backdrop, no lettering. Frame from crown down to fully closed high-neck field shirt which covers neck, chest and body. Eyes near 43 percent of frame, lip seam around 67 percent and chin around 78 percent.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The hair crest and collar read in both takes. The Arcade jacket uses brighter and larger magenta graphics, and the Godot jaw appears softer.
+The staged Windows original cast passed in v394. This portrait was tested in the source Godot project. Next is portrait 15. Male portrait 14 is already covered. Isolated Blender exports for male portraits 15, 17, 18 and 19 are available in trial396 through trial399.
