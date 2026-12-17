@@ -3923,3 +3923,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade image has a stronger copper fringe, a larger cheek actuator and brighter red lining. The Godot scene retains them with more muted contrast.
 Source Godot tested for this profile. Next is portrait 26. Male portrait 25 is already covered.
+
+### v404 - Arcade agent_male_26
+
+Samurai-29, Sniper-109 and Psi-36 share the Arcade portrait. Facial circuits, dark stubble and a luminous blue radio mark identify the profile. Olive laminate, webbing and fitted sleeves cover the torso and arms.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male26_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-109 with the mission loadout through the tactical return.
+
+Editable Male26.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male26_studio.py and the inputs in trial404.
+311 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Square orthographic frontal photographic face texture reference for the same fictional adult cyberpunk game character in the supplied Arcade portrait. Preserve full black stubble beard, heavy eyebrows, olive complexion, dark brown eyes, prominent chin, cybernetic etched marks on forehead, cheek and nose. Comb thick dark wet fringe back temporarily so all forehead and eyes are visible for texturing. Soft neutral white lighting, gray background, symmetrical frontal gaze and closed relaxed lips. Full crown through fully closed olive high-neck shirt, shoulders and chest covered, no lettering. Eye line near 43 percent, lip seam near 65 percent, chin near 78 percent.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade fringe is broader with more stray strands. The blue indicator sits higher in the portrait than in the Godot model.
+Source Godot tested for this profile. Next is portrait 27.
