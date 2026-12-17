@@ -2,7 +2,7 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
-**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Quatre-vingt-un groupes publies et verifies jusqu'a 25e13d4bb. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Quatre-vingt-deux groupes publies et verifies jusqu'a 5f62f1bf9. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
 - CINE-ROSTER IN_PROGRESS. v387. Portrait 04 masculin pour Samurai-56, Sniper-5 et Psi-12. 62/175. Prochain groupe (agent_male_05).
 
