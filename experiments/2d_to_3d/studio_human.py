@@ -16,8 +16,8 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 entry = Path(sys.argv[sys.argv.index("--python")+1])
 identity = entry.stem.split("_")[0].title()
 # Reuse garment fitting and bone conventions independently of the face.
-actor = {"Male47": "Oracle", "Male07": "Oracle", "Male20": "Oracle", "Male25": "Oracle", "Female08": "Null", "Female29": "Null", "Female44": "Null", "Female39": "Null", "Female02": "Null", "Female07": "Null", "Female10": "Null", "Female01": "Null", "Female03": "Null", "Female05": "Null", "Female09": "Null", "Female11": "Null", "Female12": "Null", "Female13": "Null", "Female15": "Null", "Female16": "Null", "Female17": "Null", "Female18": "Null", "Female19": "Null", "Female21": "Null", "Female22": "Null", "Female23": "Null", "Female24": "Null", "Female25": "Null", "Female26": "Null", "Female27": "Null", "Female36": "Null", "Female35": "Null", "Female34": "Null", "Female33": "Null", "Female32": "Null", "Female31": "Null", "Female30": "Null", "Female28": "Null", "Female20": "Null", "Female14": "Null", "Female04": "Null"}.get(identity, identity)
-random.seed({"Longshot":49, "Rook":14, "Oracle":16, "Null":6, "Male47":47, "Male07":7, "Male20":20, "Male25":25, "Female08":8, "Female29":29, "Female44":44, "Female39":39, "Female02":2, "Female07":7, "Female10":10, "Female01":1, "Female03":3, "Female05":5, "Female09":9, "Female11":11, "Female12":12, "Female13":13, "Female15":15, "Female16":16, "Female17":17, "Female18":18, "Female19":19, "Female21":21, "Female22":22, "Female23":23, "Female24":24, "Female25":25, "Female26":26, "Female27":27, "Female36":36, "Female35":35, "Female34":34, "Female33":33, "Female32":32, "Female31":31, "Female30":30, "Female28":28, "Female20":20, "Female14":14, "Female04":4}[identity])
+actor = {"Male47": "Oracle", "Male07": "Oracle", "Male20": "Oracle", "Male25": "Oracle", "Female08": "Null", "Female29": "Null", "Female44": "Null", "Female39": "Null", "Female02": "Null", "Female07": "Null", "Female10": "Null", "Female01": "Null", "Female03": "Null", "Female05": "Null", "Female09": "Null", "Female11": "Null", "Female12": "Null", "Female13": "Null", "Female15": "Null", "Female16": "Null", "Female17": "Null", "Female18": "Null", "Female19": "Null", "Female21": "Null", "Female22": "Null", "Female23": "Null", "Female24": "Null", "Female25": "Null", "Female26": "Null", "Female27": "Null", "Female37": "Null", "Female36": "Null", "Female35": "Null", "Female34": "Null", "Female33": "Null", "Female32": "Null", "Female31": "Null", "Female30": "Null", "Female28": "Null", "Female20": "Null", "Female14": "Null", "Female04": "Null"}.get(identity, identity)
+random.seed({"Longshot":49, "Rook":14, "Oracle":16, "Null":6, "Male47":47, "Male07":7, "Male20":20, "Male25":25, "Female08":8, "Female29":29, "Female44":44, "Female39":39, "Female02":2, "Female07":7, "Female10":10, "Female01":1, "Female03":3, "Female05":5, "Female09":9, "Female11":11, "Female12":12, "Female13":13, "Female15":15, "Female16":16, "Female17":17, "Female18":18, "Female19":19, "Female21":21, "Female22":22, "Female23":23, "Female24":24, "Female25":25, "Female26":26, "Female27":27, "Female37":37, "Female36":36, "Female35":35, "Female34":34, "Female33":33, "Female32":32, "Female31":31, "Female30":30, "Female28":28, "Female20":20, "Female14":14, "Female04":4}[identity])
 
 
 def position(x, y, z):
@@ -188,6 +188,9 @@ def sculpt(x, y, z):
         if identity == "Female20":
             x *= 1 + .071*bell((y-6.89)/.18) - .037*jaw
             z += .039*bell((y-6.24)/.19)*smooth(.9,1.3,z)
+        if identity == "Female37":
+            x *= 1 + .083*bell((y-6.92)/.17) - .064*jaw
+            z += .047*bell((y-6.23)/.17)*smooth(.9,1.3,z)
         if identity == "Female36":
             x *= 1 + .072*bell((y-6.92)/.17) - .056*jaw
             z += .049*bell((y-6.23)/.17)*smooth(.9,1.3,z)
@@ -537,6 +540,9 @@ for i, v in enumerate(body.data.vertices):
     elif identity == "Female20":
         u = .5 + x*.53
         t = np.interp(y,[6.06,6.28,6.604,6.89,7.284,7.78,8.49],[0,.075,.221,.371,.613,.90,1])
+    elif identity == "Female37":
+        u = .502 + x*.363
+        t = np.interp(y,[6.06,6.28,6.604,6.89,7.284,7.78,8.49],[.251,.273,.369,.477,.595,.791,.945])
     elif identity == "Female36":
         u = .502 + x*.333
         t = np.interp(y,[6.06,6.28,6.604,6.89,7.284,7.78,8.49],[.292,.310,.402,.506,.604,.795,.951])

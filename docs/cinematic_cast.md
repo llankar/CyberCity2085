@@ -3310,3 +3310,26 @@ shows the continuous neckline and visible accessories, with a more
 compact platinum sweep and bulkier jacket than the reference. The
 packaged build was not exercised. Portrait 37 is next; the isolated
 Blender model, GLB and inputs are available in trial372.
+
+### v372 - Arcade agent_female_37
+
+Samurai-15, Sniper-15 and Psi-5 share this Arcade face. The model
+adds swept scalp braids, a side headset, cyan collar details and
+a fully covered field outfit. Both takes are 1920x1080, 24 fps and 168
+frames. Reproduce in Godot with res://scenes/female37_studio.tscn and
+res://tests/studio_takes.gd. The native Police Records capture follows
+Sniper-15 with the mission loadout through the tactical return.
+
+Editable Female37.blend is in longshot-studio. Rebuild with Blender
+4.5.9, experiments/2d_to_3d/female37_studio.py and the inputs in trial372.
+499 source mesh names match the runtime GLB, and the rig has 17 bones.
+The texture was generated from the real Arcade portrait with this prompt:
+
+> Orthographic headshot of the exact fictional adult cyberpunk soldier from the supplied Arcade portrait, to fit a 3D game character's face texture. Face straight ahead with neutral expression, level eyebrows, warm olive complexion, sharp nose and angular cheeks, dark hazel eyes and lightly touching lips. Preserve dark braided hairline swept back, with both brows, ears and cheeks fully exposed. Her dark cyan headset is modeled separately, omit it here. Frame tightly around her head down to a fully closed high-neck field shirt which covers neck, chest and shoulders. Eyes around 43 percent of frame, closed lip seam around 70 percent, chin around 79 percent. Even diffuse soft white light, neutral gray background, no lettering.
+
+Three mission handoffs and nine dialogue/mask checks passed. The framing
+was tightened to keep the stage boundary out of the color capture.
+The forehead braids, high plait and cyan collar are present, although
+the coat silhouette and headset still differ from the Arcade portrait.
+Packaged build untested. Next is portrait 38 with the Blender source and
+inputs in trial373.
