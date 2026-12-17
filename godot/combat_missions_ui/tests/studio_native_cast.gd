@@ -171,7 +171,7 @@ static func verify(scene, capture: String = "") -> bool:
 				"Palladium mantle","Violet mantle","Carbon guard","Aubergine guard",
 				"Brass guard","Titanium guard","Ceramic guard"]
 			# The new shoulder shell carries the primary paint of the helmet.
-			if actor.get_meta("studio_identity") in ["robot02","robot03","robot04","robot05","robot06","robot07","robot08","robot09","robot10","robot11","robot12","robot13"]:
+			if actor.get_meta("studio_identity") not in ["wraith-7","robot01"]:
 				expected.append("Violet guard")
 			if finishes.size() != expected.size() or not finishes.has_all(expected):
 				push_error("Unexpected armour finishes "+str(finishes.keys()))

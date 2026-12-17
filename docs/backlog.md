@@ -2131,3 +2131,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - [x] CINE-ROSTER v438 Align the plasma carbine and its effect origin through the shooting clip.
 - [ ] CINE-ROSTER Next robot_14 Robot-31. Inspect stock and finger clearance and moving squad timing.
+
+- [x] CINE-ROSTER v439 Fit Arcade sentries 14 to 19 and measure moving squads.
+- [ ] CINE-ROSTER 120/175 models, 323/378 starter handoffs. Check stock and distal finger overlap before robot_20 Robot-101.

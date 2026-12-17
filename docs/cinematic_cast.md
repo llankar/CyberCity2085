@@ -4756,3 +4756,37 @@ No full suite, packaged build or final artistic acceptance.
 7 pytest passes, 461 deselected. Four native firing studies.
 LAB/validation435/volley/{robots.mp4,fire.jpg,robot10.log through robot13.log}, fire-tests.log. Previous be47a1105.
 Next robot_14 Robot-31. Inspect stock and finger clearance and moving squad timing.
+
+### v439 - Fit Arcade sentries 14 to 19 and measure moving squads
+
+Use the v432 command for robot14 through robot19. Editable Robot14.blend to
+Robot19.blend in longshot-studio share their scene GLB with combat. Each
+uses the plasma carbine and heavy pistol. The entries are in review.
+
+| Arcade | Handoff | Fittings |
+| --- | --- | --- |
+| robot_14 | Robot-31 | gold visor and horns, split grille |
+| robot_15 | Robot-51 | round red sensors, recessed brow, red collar |
+| robot_16 | Robot-43 | amber crown, intake flanges and respirator |
+| robot_17 | Robot-15 | orchid armour, gold crown rail and cheek pivots |
+| robot_18 | Robot-113 | cyan brow, four ruby strips with separate reflections |
+| robot_19 | Robot-65 | jade prow, green cheek supports and harness |
+
+The first 15 had exposed sensors, then too much brow. Use refit/ for its
+final source frames, final/ for compiled views. Silent 1080p24 dialogue
+montage 1008 frames in table order. 96 stride samples on Police Records
+including cover and detail at three times body zoom. Controller warnings
+and six ObjectDB exits. Ear hardware and shoulder silhouette still similar.
+Run v434 tests extending the robot filter through robot19 and adding
+all_equipped_visuals, robot_panels and squad_probe. 771 deselected.
+For movement call prepare_pair(output, ("Robot-31","Robot-113")) from
+tools.studio_squad_probe. Use v435 probe with --walk. Five simultaneous
+walk clips verified each frame, scripted displacement per frame and
+fixed seed. Same RTX 5070 Ti at 1080p, repeated in reverse order after
+60 warmup frames and 240 samples. Generic median 15.342 / 15.165 ms
+and p95 18.773 / 17.567. Detailed median 21.267 / 20.029 and p95
+27.820 / 30.752. Performance gap remains. Exclude pilot due to other jobs.
+No full suite, package or artistic sign-off.
+103 targeted tests passed plus 12 after reshaping 15 and verifying 18. 12 native runs.
+LAB/validation439/final/{matched.png,tactical.jpg,robots.mp4}, squad/*.log, regression.log and refit.log. Previous c4ea4c3fd.
+120/175 models, 323/378 starter handoffs. Check stock and distal finger overlap before robot_20 Robot-101.

@@ -81,11 +81,26 @@ func review() -> void:
 		if shields.is_empty():
 			quit(1)
 			return
-	var expected: int = {"robot02":6,"robot04":4,"robot05":6,"robot09":4}.get(model,2)
+	var expected: int = {"robot02":6,"robot04":4,"robot05":6,"robot09":4,"robot18":6}.get(model,2)
 	if shot.glints.size() != expected or shot.glints[0].get_parent() == shot.glints[1].get_parent():
 		push_error("Missing paired optical reflections")
 		quit(1)
 		return
+	if model == "robot18":
+		var ruby := 0
+		for glow: OmniLight3D in shot.glints:
+			var red := glow.get_parent().name.begins_with("Optic ruby")
+			var lens := glow.get_parent() as MeshInstance3D
+			var ramp: GradientTexture2D = lens.material_override.emission_texture
+			if red:
+				ruby += 1
+			if (glow.light_color.r > glow.light_color.b) != red or (ramp.gradient.colors[1].r > ramp.gradient.colors[1].b) != red:
+				push_error("Polar reflection and lens mismatch")
+				quit(1)
+				return
+		if ruby != 4:
+			quit(1)
+			return
 	var light_track := PackedFloat32Array()
 	var travel_track := PackedFloat32Array()
 	var initial: Transform3D = shot.palm.global_transform

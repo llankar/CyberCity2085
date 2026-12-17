@@ -318,6 +318,12 @@ from tools.verify_studio_arrivals import assess, prepare, run, studio_deployment
     ("Robot-16", "robot", "", "robot11"),
     ("Robot-64", "robot", "", "robot12"),
     ("Robot-11", "robot", "", "robot13"),
+    ("Robot-31", "robot", "", "robot14"),
+    ("Robot-51", "robot", "", "robot15"),
+    ("Robot-43", "robot", "", "robot16"),
+    ("Robot-15", "robot", "", "robot17"),
+    ("Robot-113", "robot", "", "robot18"),
+    ("Robot-65", "robot", "", "robot19"),
     ("Robot-30", "robot", "", "robot01"),
 ])
 def test_renamed_recruit_keeps_arcade_face_in_arrival(tmp_path, name, role, sex, profile):

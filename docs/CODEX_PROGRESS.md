@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique v423**. Checkpoints locaux uniquement, sans push. Historique conserve dans cinematic_goal_git.
 
+- CINE-ROSTER IN_PROGRESS. v439. 103 targeted tests passed plus 12 after reshaping 15 and verifying 18. 12 native runs. See cinematic_cast.md v439. 120/175 models, 323/378 starter handoffs. Check stock and distal finger overlap before robot_20 Robot-101.
+
 - CINE-ROSTER IN_PROGRESS. v438. 7 pytest passes, 461 deselected. Four native firing studies. See cinematic_cast.md v438. Next robot_14 Robot-31. Inspect stock and finger clearance and moving squad timing.
 
 - CINE-ROSTER IN_PROGRESS. v437. 26 tests passed, 807 deselected. Eight native runs passed. See cinematic_cast.md v437. Check firing pose and visual origin then robot_14.

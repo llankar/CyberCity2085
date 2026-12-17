@@ -2098,7 +2098,7 @@ def test_oracle_snaps_track_the_flap_through_cover():
             assert min(dist(centre,p) for p in panel) < .005
 
 
-@pytest.mark.parametrize("model", ["wraith", "robot01", "robot02", "robot03", "robot04", "robot05", "robot06", "robot07", "robot08", "robot09", "robot10", "robot11", "robot12", "robot13"])
+@pytest.mark.parametrize("model", ["wraith", "robot01", "robot02", "robot03", "robot04", "robot05", "robot06", "robot07", "robot08", "robot09", "robot10", "robot11", "robot12", "robot13", "robot14", "robot15", "robot16", "robot17", "robot18", "robot19"])
 def test_wraith_helmet_clears_chassis_rails_during_dialogue(model):
     engine = find_godot_executable()
     if not engine:
@@ -2169,7 +2169,7 @@ def test_radio_edit_holds_opposing_eyelines_across_each_cut():
         outgoing = track[-5:]
 
 
-@pytest.mark.parametrize("model", ["wraith", "robot01", "robot02", "robot03", "robot04", "robot05", "robot06", "robot07", "robot08", "robot09", "robot10", "robot11", "robot12", "robot13"])
+@pytest.mark.parametrize("model", ["wraith", "robot01", "robot02", "robot03", "robot04", "robot05", "robot06", "robot07", "robot08", "robot09", "robot10", "robot11", "robot12", "robot13", "robot14", "robot15", "robot16", "robot17", "robot18", "robot19"])
 def test_wraith_listening_gesture(model):
     engine = find_godot_executable()
     if not engine:
@@ -2197,6 +2197,12 @@ def test_wraith_listening_gesture(model):
     ("robot11", "Optic aqua", "Orange spar"),
     ("robot12", "Optic fuchsia", "Lilac shell"),
     ("robot13", "Optic horizon", "Teal hood"),
+    ("robot14", "Optic orchid", "Gilt casque"),
+    ("robot15", "Optic iris", "Ceramic mask"),
+    ("robot16", "Optic topaz", "Ochre arch"),
+    ("robot17", "Optic violet", "Orchid crown"),
+    ("robot18", "Optic polar", "Polar crest"),
+    ("robot19", "Optic acid", "Jade scale"),
 ])
 def test_recruit_helmet_fittings(model, emitter, plate):
     doc, vectors = studio_geometry(model)
@@ -2235,7 +2241,7 @@ def test_robot01_optics_and_chin_are_on_separate_pivots():
             assert min(axis) < .04 and max(axis) > .96
 
 
-@pytest.mark.parametrize("model", ["wraith", "robot01", "robot02", "robot03", "robot04", "robot05", "robot06", "robot07", "robot08", "robot09", "robot10", "robot11", "robot12", "robot13"])
+@pytest.mark.parametrize("model", ["wraith", "robot01", "robot02", "robot03", "robot04", "robot05", "robot06", "robot07", "robot08", "robot09", "robot10", "robot11", "robot12", "robot13", "robot14", "robot15", "robot16", "robot17", "robot18", "robot19"])
 def test_wraith_shoulder_guards_move_with_their_own_arm(model):
     doc, vectors = studio_geometry(model)
     nodes = doc["nodes"]
@@ -2252,7 +2258,13 @@ def test_wraith_shoulder_guards_move_with_their_own_arm(model):
               "robot10": ("Red ramp", "Red mantle"),
               "robot11": ("Amber dome", "Orange sash"),
               "robot12": ("Iris plate", "Lilac yoke"),
-              "robot13": ("Jade wing", "Teal breastplate")}
+              "robot13": ("Jade wing", "Teal breastplate"),
+              "robot14": ("Split epaulet", "Gold sash"),
+              "robot15": ("Sentinel arc", "Red crossbar"),
+              "robot16": ("Foundry shell", "Amber cuirass"),
+              "robot17": ("Royal arch", "Purple baldric"),
+              "robot18": ("Arctic shell", "Polar breastplate"),
+              "robot19": ("Chartreuse guard", "Green harness")}
     if model in armour:
         shoulder, breast = armour[model]
         assert len(attached("Chassis", breast)) == 2

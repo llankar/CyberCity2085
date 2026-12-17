@@ -18,10 +18,14 @@ var spill: OmniLight3D
 var caption_shade := TextureRect.new()
 
 @export var chassis_id := "wraith"
+const AMBER_CORES := ["wraith","robot01","robot02","robot03","robot04","robot05","robot06","robot07"]
+const RUBY := "#ff1030"
 const EMITTERS := {"robot01":"#00efff","robot02":"#f511fe","robot03":"#00ffc2",
 	"robot04":"#529aff","robot05":"#ff2209","robot06":"#ffb500",
 	"robot07":"#ff1168","robot08":"#00e9ff","robot09":"#52ff05",
-	"robot10":"#ff1803","robot11":"#00ebff","robot12":"#ff009b","robot13":"#ffa400"}
+	"robot10":"#ff1803","robot11":"#00ebff","robot12":"#ff009b","robot13":"#ffa400",
+	"robot14":"#ff06fd","robot15":"#ff1803","robot16":"#ffa300",
+	"robot17":"#ff009b","robot18":"#00ebff","robot19":"#42ff00"}
 
 func _ready() -> void:
 	var actor := load_actor(chassis_id+"_studio.glb")
@@ -46,7 +50,7 @@ func _ready() -> void:
 			var glow := OmniLight3D.new()
 			var center := slit.get_aabb().get_center()
 			glow.position = Vector3(0,0,.023) if slit.name.begins_with("Optic iris") else center+Vector3(signf(center.x)*.006,0,.026)
-			glow.light_color = Color(EMITTERS.get(chassis_id,"#f511c8"))
+			glow.light_color = Color(RUBY if slit.name.begins_with("Optic ruby") else EMITTERS.get(chassis_id,"#f511c8"))
 			glow.omni_range = .072
 			glow.light_specular = .38
 			slit.add_child(glow)
@@ -60,7 +64,7 @@ func _ready() -> void:
 		# Follow the emitter on the chest. Keep the warm spill off the collar.
 		spill = OmniLight3D.new()
 		spill.position = Vector3(0,-.25,.202)
-		spill.light_color = Color(EMITTERS[chassis_id]) if chassis_id in ["robot08","robot09","robot10","robot11","robot12","robot13"] else Color("#ff790d")
+		spill.light_color = Color("#ff790d" if chassis_id in AMBER_CORES else EMITTERS[chassis_id])
 		spill.omni_range = .113
 		spill.light_specular = .36
 		chassis.add_child(spill)
@@ -96,7 +100,7 @@ static var core_maps := {}
 static func reactor_texture(profile := "wraith") -> ImageTexture:
 	# Bake once per shared studio/battle script. Mipmaps keep the hot
 	# cells from sparkling when the tactical camera pulls away.
-	var key := profile if profile in ["robot08","robot09","robot10","robot11","robot12","robot13"] else "amber"
+	var key := "amber" if profile in AMBER_CORES else profile
 	if core_maps.has(key):
 		return core_maps[key]
 	var image := Image.create(128,128,false,Image.FORMAT_RGB8)
@@ -124,7 +128,7 @@ static func reactor_texture(profile := "wraith") -> ImageTexture:
 	core_maps[key] = ImageTexture.create_from_image(image)
 	return core_maps[key]
 
-static func optic_texture(profile := "wraith", iris := false) -> GradientTexture2D:
+static func optic_texture(profile := "wraith", iris := false, ruby := false) -> GradientTexture2D:
 	var texture := GradientTexture2D.new()
 	texture.width = 128
 	texture.height = 128
@@ -141,7 +145,7 @@ static func optic_texture(profile := "wraith", iris := false) -> GradientTexture
 		ramp.colors = PackedColorArray([Color("#abffff"),Color("#47ffff"),Color("#00c7cb"),
 			Color("#009aab"),Color("#00575b"),Color("#00191d")])
 	if profile != "wraith" and profile != "robot01":
-		var tint := Color(EMITTERS[profile])
+		var tint := Color(RUBY if ruby else EMITTERS[profile])
 		var peak := tint.lerp(Color.WHITE,.74)
 		var shade := tint.darkened(.78)
 		ramp.colors = PackedColorArray([peak,peak,tint,tint,shade,shade] if iris else [
@@ -165,10 +169,11 @@ static func coat(actor: Node3D, optics: Array[StandardMaterial3D], battlefield :
 			mat = mat.duplicate()
 			model.material_override = mat
 			mat.emission_enabled = true
-			mat.albedo_color = Color(EMITTERS[profile]).darkened(.72) if profile != "wraith" else Color("#48072c")
+			var ruby := model.name.begins_with("Optic ruby")
+			mat.albedo_color = Color(RUBY if ruby else EMITTERS.get(profile,"#f511c8")).darkened(.72) if profile != "wraith" else Color("#48072c")
 			mat.emission = Color.WHITE
 			mat.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
-			mat.emission_texture = optic_texture(profile,model.name.begins_with("Optic iris"))
+			mat.emission_texture = optic_texture(profile,model.name.begins_with("Optic iris"),ruby)
 			optics.append(mat)
 		elif mat.resource_name == "Reactor":
 			reactor = mat

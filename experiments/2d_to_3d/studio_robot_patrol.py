@@ -5,6 +5,12 @@ import bpy
 def shape_skull(profile, head, jaw):
     # Width, height and sweep above the receiver. Leave the rig and grille fixed.
     width, height, sweep, chin = {
+        "robot14": (1.12, .98, -.08, 1.12),
+        "robot15": (.89, 1.13, .12, .82),
+        "robot16": (1.08, 1.16, .025, 1.15),
+        "robot17": (1.02, .94, .16, .924),
+        "robot18": (.957, 1.12, -.125, .87),
+        "robot19": (.91, 1.01, -.17, .831),
         "robot10": (1.11, 1.07, .04, 1.17),
         "robot11": (.96, .91, -.13, .85),
         "robot12": (1.02, 1.17, .095, .94),

@@ -1,10 +1,16 @@
-"""Arcade 02-13. Replace the combat chassis face, receiver and armour panels."""
+"""Arcade 02-19. Replace the combat chassis face, receiver and armour panels."""
 import math
 import bpy
 
 
 # Primary paint, second paint, bare alloy, coloured trim.
 FINISHES = {
+    "robot14": ((.55,.29,.012),(.38,.022,.212),(.143,.086,.038),(.91,.466,.033)),
+    "robot15": ((.068,.12,.143),(.47,.012,.006),(.161,.197,.193),(.74,.023,.009)),
+    "robot16": ((.055,.052,.044),(.77,.316,.003),(.14,.11,.056),(.91,.427,.005)),
+    "robot17": ((.117,.06,.152),(.31,.074,.411),(.175,.105,.067),(.87,.341,.015)),
+    "robot18": ((.025,.263,.386),(.121,.345,.441),(.128,.218,.236),(.731,.258,.019)),
+    "robot19": ((.092,.228,.009),(.364,.558,.009),(.074,.118,.053),(.739,.589,.021)),
     "robot10": ((.084,.095,.102),(.42,.012,.006),(.14,.155,.16),(.61,.013,.008)),
     "robot11": ((.34,.32,.249),(.81,.256,.013),(.162,.16,.13),(.91,.303,.009)),
     "robot12": ((.186,.099,.27),(.29,.145,.32),(.096,.057,.127),(.57,.214,.39)),
@@ -22,7 +28,8 @@ FINISHES = {
 
 def build(profile, head, jaw, body, palette, plate, disc):
     violet, jade, gold, ash = (profile == key for key in ("robot02","robot03","robot04","robot05"))
-    patrol = profile in {"robot10","robot11","robot12","robot13"}
+    sentry = profile in {"robot14","robot15","robot16","robot17","robot18","robot19"}
+    patrol = sentry or profile in {"robot10","robot11","robot12","robot13"}
     series = patrol or profile in {"robot06","robot07","robot08","robot09"}
     primary, second, metal, trim = FINISHES[profile]
     for key, rgb in {"Violet":primary, "Palladium":second, "Titanium":metal,
@@ -59,7 +66,10 @@ def build(profile, head, jaw, body, palette, plate, disc):
 
         panel("Visor bed",[(0,1.9),(6.92,3.8),(7.7,1.77),(5.4,-1.7),(1,-2.3),(0,-1.7)],
               "Carbon",12.19,depth=1.84)
-        if patrol:
+        if sentry:
+            from studio_robot_sentries import fit_sentry
+            fit_sentry(profile,side,head,jaw,body,panel,light_strip,disc)
+        elif patrol:
             from studio_robot_patrol import fit_patrol
             fit_patrol(profile,side,head,jaw,body,panel,light_strip,disc)
         elif series:
