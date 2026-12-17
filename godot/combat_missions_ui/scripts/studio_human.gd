@@ -92,7 +92,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 	var magenta := filename in ["female08_studio.glb","female03_studio.glb","female13_studio.glb","female18_studio.glb","female23_studio.glb"]
 	var brushed_audio := filename == "female23_studio.glb"
 	var fuchsia := filename in ["female03_studio.glb","female13_studio.glb"]
-	var violet := filename in ["female29_studio.glb","female39_studio.glb","female07_studio.glb","female09_studio.glb","female17_studio.glb","female19_studio.glb","female20_studio.glb","female21_studio.glb","female22_studio.glb","female26_studio.glb","female27_studio.glb","female28_studio.glb","female30_studio.glb","female31_studio.glb","female32_studio.glb","female33_studio.glb","female34_studio.glb"]
+	var violet := filename in ["female29_studio.glb","female39_studio.glb","female07_studio.glb","female09_studio.glb","female17_studio.glb","female19_studio.glb","female20_studio.glb","female21_studio.glb","female22_studio.glb","female26_studio.glb","female27_studio.glb","female28_studio.glb","female30_studio.glb","female31_studio.glb","female32_studio.glb","female33_studio.glb","female34_studio.glb","female35_studio.glb"]
 	var receiver := filename in ["female02_studio.glb","female10_studio.glb","female01_studio.glb","female11_studio.glb","female12_studio.glb","female13_studio.glb","female16_studio.glb"]
 	var platinum := filename in ["female01_studio.glb","female05_studio.glb","female11_studio.glb","female16_studio.glb"]
 	var ash := filename in ["female05_studio.glb","female15_studio.glb","female25_studio.glb"]
@@ -103,6 +103,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 	var cyan_sweep := filename == "female32_studio.glb"
 	var magenta_sweep := filename == "female33_studio.glb"
 	var jade_braid := filename == "female34_studio.glb"
+	var dark_bob := filename == "female35_studio.glb"
 	var silver_headset := filename == "female16_studio.glb"
 	var burgundy := filename == "female15_studio.glb"
 	var lime := filename in ["female44_studio.glb","female04_studio.glb","female14_studio.glb","female24_studio.glb"]
@@ -144,6 +145,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 			skin_material.set_shader_parameter("lid_center",lid_centers.get(filename,Vector3.ZERO))
 			if magenta or violet or lime or receiver or ash:
 				skin_material.set_shader_parameter("lid_center",Vector3(.5,.383,.169))
+			if dark_bob:
+				skin_material.set_shader_parameter("lid_center",Vector3(.502,.420,.117))
 			if jade_braid:
 				skin_material.set_shader_parameter("lid_center",Vector3(.502,.390,.095))
 			if magenta_sweep:
@@ -196,6 +199,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					ocular.set_shader_parameter("pigment",Vector3(.17,.22,.28))
 				elif receiver and not fuchsia:
 					ocular.set_shader_parameter("pigment",Vector3(.09,.33,.31))
+				elif dark_bob:
+					ocular.set_shader_parameter("pigment",Vector3(.25,.112,.062))
 				elif jade_braid:
 					ocular.set_shader_parameter("pigment",Vector3(.32,.159,.079))
 				elif magenta_sweep:

@@ -3264,3 +3264,26 @@ Three mission handoffs and nine dialogue/mask checks passed. The loose
 temple strands are denser and the green scene tint is weaker than in
 Arcade. Sleeves and chest remain covered as requested. Packaged build
 untested. Next is Arcade portrait 35 with an isolated Blender export in trial370.
+
+### v370 - Arcade agent_female_35
+
+Samurai-49, Sniper-11 and Psi-104 share the Arcade portrait. The model
+adds a split black bob, brushed steel necklace and a red-trimmed field
+jacket with covered shoulders and sleeves. The chin projection was
+adjusted after the first Godot preview to keep the photographic collar
+out of the rendered facial area. Both takes are 1920x1080, 24 fps and 168
+frames. Reproduce in Godot with res://scenes/female35_studio.tscn and
+res://tests/studio_takes.gd. Sniper-11's equipped Police Records arrival
+and tactical return were captured.
+
+Female35.blend is in longshot-studio. Rebuild with Blender 4.5.9,
+experiments/2d_to_3d/female35_studio.py and the texture and base in
+trial370. 475 source mesh names match the runtime GLB, and the rig has
+17 bones. ImageGen prompt used with the Arcade portrait:
+
+> Portrait for 3D game character facial texture fitting. Match the adult fictional cyberpunk woman's face from the provided Arcade game portrait. Orthographic camera straight on. Frame tightly around her head from crown down to a fully closed high-neck military shirt covering neck, torso and shoulders. Preserve her warm skin tone, striking dark eyes, straight defined brows, sharp angled cheekbones and softly closed full lips. Match her dark cropped layered hairstyle at the hairline, with fringes temporarily tucked behind both ears so cheeks and brows show. Eyes at 43 percent of frame, closed lip seam at 72 percent. Even diffuse white illumination and plain medium-gray backdrop, realistic skin, no lettering.
+
+Three mission handoffs and nine dialogue/mask checks passed. The
+artistic review shows that the bob has a more rigid center part and the
+jacket is bulkier than Arcade. Packaged build untested. Next is portrait
+36, with the Blender source and prepared projection in trial371.
