@@ -3815,3 +3815,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade side view has a looser fringe and a thinner collar. The Godot shoulders are bulkier and the ear module is clearer in profile.
 Source Godot tested for this profile. The native capture logged an ObjectDB cleanup warning after the tactical return. Next is portrait 18.
+
+### v398 - Arcade agent_male_18
+
+Samurai-35, Sniper-77 and Psi-139 share the Arcade portrait. The portrait's short beard, pressed-back dark hair and coiled amber shoulder cable carry into the fully sleeved armor.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male18_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-77 with the mission loadout through the tactical return.
+
+Editable Male18.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male18_studio.py and the inputs in trial398.
+311 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Frontal orthographic square realistic face texture reference for the exact adult fictional cyberpunk soldier in the supplied Arcade portrait. Match his golden olive skin, hazel-brown eyes, squared brows, mature short dark beard, pronounced jaw and neutral lips lightly touching. Preserve dark brushed quiff and high clipped temples, eyes and ears exposed; omit small radio and accessories because they are modeled separately. Front facing straight at camera, even soft white illumination, neutral plain gray background, no lettering. Frame from crown down to fully closed high-neck field shirt which covers neck, chest and body. Eyes near 43 percent of frame, lip seam around 67 percent and chin around 78 percent.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade portrait has a thicker beard and the amber cable runs higher on the shoulder. The Godot closeup retains those cues with less contrast.
+Source Godot tested for this profile. Next is portrait 19.
