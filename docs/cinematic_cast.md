@@ -4157,3 +4157,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade buckles are larger and brighter. The Godot hairstyle is narrower with less visible ash contrast under the shot lighting.
 Source Godot tested for this profile. Next is portrait 39.
+
+### v417 - Arcade agent_male_39
+
+Samurai-97, Sniper-46 and Psi-74 share the Arcade portrait. Scarlet side fringe, violet lenses, forehead circuitry and graphite harness carry the Arcade identity. Sleeves and a base layer cover the arms and torso.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male39_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-46 with the mission loadout through the tactical return.
+
+Editable Male39.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male39_studio.py and the inputs in trial417.
+314 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Square orthographic frontal photographic face texture of the exact fictional adult cyberpunk game character in the supplied Arcade portrait. Retain the angular chin, fair warm complexion, scarlet close beard, narrow eyes and the thin black forehead and neck circuitry. Retain scarlet red undercut with an asymmetrical long fringe, held off the face for texturing. Remove purple visor so both eyes and ears are clearly visible, as it will be modeled separately. Balanced neutral white lighting, gray background, symmetrical frontal gaze and closed relaxed lips. Full crown through fully closed fitted charcoal combat shirt covering shoulders and chest, no lettering.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade visor is a wider single silhouette with longer side housings. The Godot lenses read as two framed optics and the jacket adds covered shoulders.
+Source Godot tested for this profile. The native capture logged an ObjectDB cleanup warning after the tactical return. Next is portrait 40.
