@@ -3725,3 +3725,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade locks are finer and curl nearer the temple. The shaded oilskin is less reflective than the portrait.
 Packaged build untested. Next is portrait 11.
+
+### v393 - Arcade agent_male_11
+
+Samurai-57, Sniper-1 and Psi-85 share the Arcade portrait. The model adds swept wet hair, reduced temple locks, worn gold shoulder shells and a lined olive field jacket. The narrower fringe leaves the eye clear under the closer camera.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male11_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-1 with the mission loadout through the tactical return.
+
+Editable Male11.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male11_studio.py and the inputs in trial393.
+302 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Frontal orthographic square realistic face texture reference for the exact adult fictional cyberpunk soldier in the provided Arcade game portrait. Warm golden skin, brown eyes, intense straight dark brows, short rugged beard, high cheekbones and firmly closed lips. Preserve dark wet side-swept hairline with the curls temporarily held away from the face and both ears. Head straight toward camera, neutral expression, white diffuse balanced light, plain gray backdrop, no lettering. Frame from crown down to fully closed high-neck field shirt which covers neck, chest and body. Eyes near 43 percent of frame, lip seam around 67 percent and chin around 78 percent.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade piece has more irregular curls and deeper panel relief in the gold shoulder shell.
+Packaged build untested. Next is portrait 12.
