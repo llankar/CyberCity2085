@@ -3887,3 +3887,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade frames are squarer. The Godot oilskin is less reflective, with heavier shoulder overlays and muted teal.
 Source Godot tested for this profile. The native capture logged an ObjectDB cleanup warning after the tactical return. Next is portrait 23.
+
+### v402 - Arcade agent_male_23
+
+Samurai-13, Sniper-78 and Psi-3 share the Arcade portrait. Dark swept undercut, cheek marks and modeled neon piping on the raised lapel carry the Arcade details into fully covered armor.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male23_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-78 with the mission loadout through the tactical return.
+
+Editable Male23.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male23_studio.py and the inputs in trial402.
+286 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Create a square orthographic frontal texture reference of exactly the fictional adult cyberpunk game character in the provided portrait. Preserve face identity: narrow angular jaw, close dark stubble, warm olive complexion, brown eyes, angled brows, faint marks on cheeks, undercut with thick dark swept-back top. Neutral balanced light, neutral gray background, symmetrical frontal gaze and closed relaxed lips. Full crown through fully closed fitted high-neck shirt, no exposed shoulders or chest. Avoid colored rim light and lettering. Eye line near 43%, lip seam near 67%, chin near 78%.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade neon is wider and brighter and the original hair is swept back more evenly. The armor has broader shoulder overlays in Godot.
+Source Godot tested for this profile. The native capture logged an ObjectDB cleanup warning after the tactical return. Next is portrait 24.
