@@ -49,7 +49,8 @@ func remember_upper_body() -> void:
 	for key in ["Chassis","Helmet","ArmL","ArmR","ForearmL","ForearmR"]:
 		upright[key] = parts[key].transform
 
-const MODELS := {"wraith-7":"wraith","robot01":"robot01"}
+const MODELS := {"wraith-7":"wraith","robot01":"robot01","robot02":"robot02",
+	"robot03":"robot03","robot04":"robot04","robot05":"robot05"}
 
 func bind(actor: Node3D, profile := "wraith-7") -> bool:
 	if actor.get_meta("catalogue_model_key","") != "individual/robot_combat":
@@ -90,7 +91,7 @@ func bind(actor: Node3D, profile := "wraith-7") -> bool:
 				return false
 			hinges[label+side] = hinge
 	var optics: Array[StandardMaterial3D] = []
-	var reactor := Studio.coat(model,optics,true,profile=="robot01")
+	var reactor := Studio.coat(model,optics,true,MODELS[profile])
 	if reactor:
 		reactor.emission_energy_multiplier = 1.6
 	for optic in optics:

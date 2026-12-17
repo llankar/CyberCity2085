@@ -303,10 +303,10 @@ agent_male_50,samurai,Samurai-14,katana,heavy_pistol,male50,DONE,DONE,IN_PROGRES
 agent_male_50,sniper,Sniper-58,sniper_rifle,shock_pistol,male50,DONE,DONE,IN_PROGRESS,IN_PROGRESS
 agent_male_50,psi,Psi-28,arc_caster,shock_pistol,male50,DONE,DONE,IN_PROGRESS,IN_PROGRESS
 robot_01,robot,Robot-30,plasma_carbine,heavy_pistol,robot01,DONE,DONE,IN_PROGRESS,IN_PROGRESS
-robot_02,robot,Robot-133,plasma_carbine,heavy_pistol,fallback,DONE,TODO,TODO,TODO
-robot_03,robot,Robot-26,plasma_carbine,heavy_pistol,fallback,DONE,TODO,TODO,TODO
-robot_04,robot,Robot-90,plasma_carbine,heavy_pistol,fallback,DONE,TODO,TODO,TODO
-robot_05,robot,Robot-32,plasma_carbine,heavy_pistol,fallback,DONE,TODO,TODO,TODO
+robot_02,robot,Robot-133,plasma_carbine,heavy_pistol,robot02,DONE,DONE,IN_PROGRESS,IN_PROGRESS
+robot_03,robot,Robot-26,plasma_carbine,heavy_pistol,robot03,DONE,DONE,IN_PROGRESS,IN_PROGRESS
+robot_04,robot,Robot-90,plasma_carbine,heavy_pistol,robot04,DONE,DONE,IN_PROGRESS,IN_PROGRESS
+robot_05,robot,Robot-32,plasma_carbine,heavy_pistol,robot05,DONE,DONE,IN_PROGRESS,IN_PROGRESS
 robot_06,robot,Robot-37,plasma_carbine,heavy_pistol,fallback,DONE,TODO,TODO,TODO
 robot_07,robot,Robot-33,plasma_carbine,heavy_pistol,fallback,DONE,TODO,TODO,TODO
 robot_08,robot,Robot-97,plasma_carbine,heavy_pistol,fallback,DONE,TODO,TODO,TODO

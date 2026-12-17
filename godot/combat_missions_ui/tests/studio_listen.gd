@@ -4,12 +4,19 @@ func _initialize() -> void:
 	review.call_deferred()
 
 func review() -> void:
-	if OS.get_cmdline_user_args().is_empty():
+	var args := OS.get_cmdline_user_args()
+	var model := "wraith"
+	if not args.is_empty() and args[0].begins_with("--model="):
+		model = args[0].trim_prefix("--model=")
+		args.remove_at(0)
+	if model not in preload("res://scripts/studio_tactical_robot.gd").MODELS.values():
+		quit(1)
+		return
+	if args.is_empty():
 		root.size = Vector2i(1920,1080)
-	var shot = load("res://scenes/wraith_studio.tscn").instantiate()
+	var shot = load("res://scenes/%s_studio.tscn"%model).instantiate()
 	root.add_child(shot)
 	shot.set_process(false)
-	var args := OS.get_cmdline_user_args()
 	if not args.is_empty():
 		var sheet := Image.create_empty(3*480,4*270,false,Image.FORMAT_RGB8)
 		var times := [.45,25./24.,1.18,1.4,1.64,1.94,2.52,3.21,3.57,3.88,4.21,5.08]
@@ -26,13 +33,21 @@ func review() -> void:
 	# Measure the positive-X receiver from the imported helmet at rest.
 	var grille := 0.
 	var receiver := 0.
+	var grille_radius := .013 * (.83 if model == "robot01" else 1.)
+	var receiver_radius := .032 * (.83 if model == "robot01" else 1.)
+	for part: MeshInstance3D in shot.helmet.find_children("Ear plate*", "MeshInstance3D", true, false):
+		var bounds: AABB = part.transform * part.get_aabb()
+		if bounds.position.x > 0.:
+			grille = bounds.end.x+.0005
+			grille_radius = bounds.size.y*.5
+			receiver_radius = .025 if model == "robot03" else .032
 	for part: MeshInstance3D in shot.helmet.find_children("Audio*", "MeshInstance3D", true, false):
 		var bounds: AABB = part.transform * part.get_aabb()
 		if bounds.position.x <= 0.:
 			continue
 		if part.name.begins_with("Audio fin"):
 			grille = maxf(grille,bounds.end.x)
-		elif bounds.size.y >= .063:
+		elif bounds.size.y >= 1.96*receiver_radius:
 			receiver = maxf(receiver,bounds.end.x)
 	if grille <= receiver or receiver <= 0.:
 		push_error("Missing earpiece")
@@ -57,7 +72,8 @@ func review() -> void:
 	var contact := 0.
 	var sleeve := INF
 	var guard := INF
-	if shot.glints.size() != 2 or shot.glints[0].get_parent() == shot.glints[1].get_parent():
+	var expected: int = {"robot02":6,"robot04":4,"robot05":6}.get(model,2)
+	if shot.glints.size() != expected or shot.glints[0].get_parent() == shot.glints[1].get_parent():
 		push_error("Missing paired optical reflections")
 		quit(1)
 		return
@@ -123,7 +139,7 @@ func review() -> void:
 					guard = minf(guard,g.z-(.1142-.23*g.x-.06*g.y))
 				# Two nested envelopes around the grille and outer receiver.
 				var radius := Vector2(p.y-.023,p.z+.004).length()
-				var d := minf(maxf(p.x-grille,radius-.013),maxf(p.x-receiver,radius-.032))
+				var d := minf(maxf(p.x-grille,radius-grille_radius),maxf(p.x-receiver,radius-receiver_radius))
 				if d < nearest:
 					nearest = d
 					finger = mesh.name.begins_with("Finger pad")
@@ -131,6 +147,7 @@ func review() -> void:
 		if frame >= 45 and frame <= 75:
 			contact = maxf(contact,nearest)
 			if not finger:
+				push_error("Missed finger contact at %d" % frame)
 				quit(1)
 				return
 	var flashes := maxima(light_track)

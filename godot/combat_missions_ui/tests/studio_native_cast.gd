@@ -170,6 +170,9 @@ static func verify(scene, capture: String = "") -> bool:
 			var expected := ["Carbon","Titanium","Violet","Aubergine","Brass","Ceramic","Palladium","Ochre enamel",
 				"Palladium mantle","Violet mantle","Carbon guard","Aubergine guard",
 				"Brass guard","Titanium guard","Ceramic guard"]
+			# The new shoulder shell carries the primary paint of the helmet.
+			if actor.get_meta("studio_identity") in ["robot02","robot03","robot04","robot05"]:
+				expected.append("Violet guard")
 			if finishes.size() != expected.size() or not finishes.has_all(expected):
 				push_error("Unexpected armour finishes "+str(finishes.keys()))
 				return false

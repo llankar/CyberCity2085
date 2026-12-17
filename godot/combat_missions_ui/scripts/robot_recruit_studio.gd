@@ -1,0 +1,26 @@
+extends "res://scripts/wraith_studio.gd"
+
+# Initial scan, final yaw, acknowledgement pitch, focus distance.
+const MOTION := {
+    "robot02": Vector4(.09,-.22,.04,.86),
+    "robot03": Vector4(-.18,-.07,-.045,.92),
+    "robot04": Vector4(.13,.06,.062,.89),
+    "robot05": Vector4(-.27,-.18,.023,.82),
+}
+const LINES := {
+    "robot02": "Transmission reçue. Je prends le relais.",
+    "robot03": "Accès ouvert. Avancez.",
+    "robot04": "Contact en approche. À couvert.",
+    "robot05": "Cible localisée. Je verrouille.",
+}
+
+func pose(t: float) -> void:
+    super.pose(t)
+    var motion: Vector4 = MOTION[chassis_id]
+    var focus := smoothstep(4.44,6.65,t)
+    var check := smoothstep(.47,1.21,t)-smoothstep(1.21,1.77,t)
+    helmet.rotation.y += motion.x*check + motion.y*focus
+    helmet.rotation.x += motion.z*(check-focus)
+    camera.position = camera.position.lerp(Vector3(.19,1.52,motion.w),focus)
+    camera.look_at(Vector3(0,lerpf(1.384,1.49,focus),.045),Vector3.UP)
+    caption.text = LINES[chassis_id] if t > 1.92 and t < 4.5 else ""

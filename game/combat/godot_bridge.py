@@ -288,6 +288,10 @@ STUDIO_PORTRAITS = {
     "agent_male_47": ("male47", None),
     "agent_female_06": ("null", "agent_diverse_24_hooded_psion"),
     "robot_01": ("robot01", "robot_combat"),
+    "robot_02": ("robot02", "robot_combat"),
+    "robot_03": ("robot03", "robot_combat"),
+    "robot_04": ("robot04", "robot_combat"),
+    "robot_05": ("robot05", "robot_combat"),
     "robot_66": ("wraith-7", "robot_combat"),
 }
 _ROLE_TACTICAL_APPEARANCES = {

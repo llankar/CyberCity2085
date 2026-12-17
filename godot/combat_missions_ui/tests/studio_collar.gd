@@ -6,7 +6,11 @@ func _initialize() -> void:
 
 func review() -> void:
 	root.size = Vector2i(1920,1080)
-	var model := "robot01" if "robot01" in OS.get_cmdline_user_args() else "wraith"
+	var args := OS.get_cmdline_user_args()
+	var model := "wraith" if args.is_empty() else args[0]
+	if model not in preload("res://scripts/studio_tactical_robot.gd").MODELS.values():
+		quit(1)
+		return
 	var shot = load("res://scenes/%s_studio.tscn"%model).instantiate()
 	root.add_child(shot)
 	var city: MeshInstance3D = shot.find_children("*","MeshInstance3D",false,false).front()

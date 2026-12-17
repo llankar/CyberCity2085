@@ -2113,3 +2113,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - [x] CINE-ROSTER v432 Connect robot_01. Check optics, clearances, arrival, equipment, movement and Wraith compatibility.
 - [ ] CINE-ROSTER Build robot_02 with joined violet visor and perforated ear covers. Compare robot01 jaw, neck cables and grip to Arcade.
+
+- [x] CINE-ROSTER v433 Build and connect robot_02 to robot_05. Measure receiver contact for 01 to 05 and compare dialogue, clay and tactical zoom.
+- [ ] CINE-ROSTER Next robot_06. Refine chest, shoulder silhouettes, carbine support and contact during firing. Revisit full cast art, squad timings and equipment variants.

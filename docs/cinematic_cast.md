@@ -4586,3 +4586,42 @@ CYBERCITY_TEST_STUDIO_GPU=1 (plaza.log). asset.log records 3 passes including
 the new emitter UV and pivot test. No new packaged build or full suite.
 Review the lower mask and exposed neck loom against the source. The large
 carbine is carried one-handed in motion. Grip and full art review remain open.
+
+### v433 - Arcade robot_02 through robot_05
+
+Build with the v432 command replacing the last argument with the profile.
+The separate editable masters are Robot02.blend through Robot05.blend in
+longshot-studio. Each paired scene and GLB uses its lowercase profile.
+All four use the plasma carbine and heavy pistol from the live starter kit.
+
+| Arcade | Handoff | Profile | Helmet fittings | Receiver gap during hold |
+| --- | --- | --- | --- | --- |
+| robot_02 | Robot-133 | robot02 | violet bridge and hook, dual temple lights | 0.78-0.79 mm |
+| robot_03 | Robot-26 | robot03 | green blades, narrow receiver and respirator | 1.20-1.22 mm |
+| robot_04 | Robot-90 | robot04 | gold crest, pink cheeks and blue arcs | 0.78-0.79 mm |
+| robot_05 | Robot-32 | robot05 | red circular emitters and steel louvers | 0.78-0.79 mm |
+
+The base rig is shared. Each helmet uses a different face assembly. Custom
+wrist angles and earlier head settling avoid clipping the perforated grille
+or leaving a gap. Robot01 also needed a small head turn. Its final contact
+envelope is 2.19 mm from the fingertips. These checks use nested cylindrical
+bounds and do not prove triangle-level clearance. Run studio_listen.gd
+with -- --model=robot03, studio_collar.gd with -- robot03, and the same
+take and mission commands as v432 for each profile. Include --detail for
+a second walk with three times the full-body zoom.
+
+LAB/validation433/final holds matched.png, tactical.jpg, original frames
+and logs. The opening captures for 05 before its export were discarded
+from review. The extra primary-paint guard on these models was missing
+from the test expectations. The 02/03 retests and 04/05 tests passed.
+Eight native runs passed including cover, equipment swap and 64 walk
+frames at 1.96-1.97 and 5.89-5.91. Three ObjectDB shutdown warnings and
+controller calibration errors remain. LAB/validation433/review/robots.mp4
+is the corrected silent 1080p24 sequence of 672 frames in portrait order.
+Review robot01.mp4 in the same folder for the corrected hand contact.
+The 25 regression passes include new arrivals, collar, guard, historical
+rig and gesture checks. Six follow-up passes cover the new fittings and
+the updated robot01 gesture and clearance. See regression.log and fittings.log.
+No packaged build, full suite, squad timing or artistic sign-off this batch.
+The chassis silhouettes are still too similar. Review the support hand and
+the visibility of the crest markings at mission distance. Next robot_06.

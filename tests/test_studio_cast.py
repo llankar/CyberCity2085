@@ -2098,7 +2098,7 @@ def test_oracle_snaps_track_the_flap_through_cover():
             assert min(dist(centre,p) for p in panel) < .005
 
 
-@pytest.mark.parametrize("model", ["wraith","robot01"])
+@pytest.mark.parametrize("model", ["wraith", "robot01", "robot02", "robot03", "robot04", "robot05"])
 def test_wraith_helmet_clears_chassis_rails_during_dialogue(model):
     engine = find_godot_executable()
     if not engine:
@@ -2169,18 +2169,40 @@ def test_radio_edit_holds_opposing_eyelines_across_each_cut():
         outgoing = track[-5:]
 
 
-def test_wraith_listening_gesture():
+@pytest.mark.parametrize("model", ["wraith", "robot01", "robot02", "robot03", "robot04", "robot05"])
+def test_wraith_listening_gesture(model):
     engine = find_godot_executable()
     if not engine:
         pytest.skip("Godot is required")
     result = subprocess.run(
         [engine, "--headless", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
-         "--quit-after", "10", "--script", "res://tests/studio_listen.gd"],
+         "--quit-after", "10", "--script", "res://tests/studio_listen.gd", "--", f"--model={model}"],
         capture_output=True, text=True, timeout=30,
     )
     log = result.stdout + result.stderr
     assert result.returncode == 0 and "ERROR:" not in log and "LISTEN_MM " in log, log
     assert "REPLY_TIMING " in log, log
+
+
+@pytest.mark.parametrize("model,emitter,plate", [
+    ("robot02", "Optic bridge", "Forehead shutter"),
+    ("robot03", "Optic blade", "Respirator"),
+    ("robot04", "Optic arc", "Sun crest"),
+    ("robot05", "Optic iris", "Steel brow"),
+])
+def test_recruit_helmet_fittings(model, emitter, plate):
+    doc, vectors = studio_geometry(model)
+    nodes = doc["nodes"]
+    helmet = next(n for n in nodes if n["name"] == "Helmet")
+    pieces = [nodes[i] for i in helmet["children"]]
+    for prefix, count in [(emitter, 2), (plate, 2), ("Acoustic port", 38)]:
+        assert sum(p["name"].startswith(prefix) for p in pieces) == count
+    for part in pieces:
+        if part["name"].startswith(emitter):
+            surface, = doc["meshes"][part["mesh"]]["primitives"]
+            assert doc["materials"][surface["material"]]["name"] == "Lens"
+            coords = list(vectors(surface["attributes"]["TEXCOORD_0"], 2))
+            assert max(y for _, y in coords) - min(y for _, y in coords) > .95
 
 
 def test_robot01_optics_and_chin_are_on_separate_pivots():
@@ -2205,7 +2227,7 @@ def test_robot01_optics_and_chin_are_on_separate_pivots():
             assert min(axis) < .04 and max(axis) > .96
 
 
-@pytest.mark.parametrize("model", ["wraith","robot01"])
+@pytest.mark.parametrize("model", ["wraith", "robot01", "robot02", "robot03", "robot04", "robot05"])
 def test_wraith_shoulder_guards_move_with_their_own_arm(model):
     doc, vectors = studio_geometry(model)
     nodes = doc["nodes"]

@@ -12,7 +12,7 @@ from mathutils.bvhtree import BVHTree
 bpy.ops.wm.read_factory_settings(use_empty=True)
 studio = Path(sys.argv[sys.argv.index("--") + 1])
 variant = sys.argv[sys.argv.index("--") + 2:]
-if variant not in ([], ["robot01"]):
+if variant and (len(variant) != 1 or variant[0] not in {"robot01","robot02","robot03","robot04","robot05"}):
     raise ValueError(variant)
 studio.mkdir(parents=True, exist_ok=True)
 output = Path.cwd() / "godot/combat_missions_ui/cinematics"
@@ -831,8 +831,12 @@ def foundry_shell():
           lambda x,y:13.1+.19*y,.84,"Ochre enamel",jaw,.21)
 
 
-if variant:
+if variant == ["robot01"]:
     foundry_shell()
+elif variant:
+    sys.path.insert(0,str(Path(__file__).parent))
+    from studio_robot_shells import build
+    build(variant[0],head,jaw,body,palette,plate,disc)
 fit_mask()
 
 
@@ -894,7 +898,7 @@ def bake_finish():
                 mesh.materials.pop(index=1)
 
 
-bpy.ops.wm.save_as_mainfile(filepath=str(studio/("Robot01.blend" if variant else "Wraith-7.blend")))
+bpy.ops.wm.save_as_mainfile(filepath=str(studio/(variant[0].capitalize()+".blend" if variant else "Wraith-7.blend")))
 bake_finish()
-bpy.ops.export_scene.gltf(filepath=str(output/("robot01_studio.glb" if variant else "wraith_studio.glb")),export_apply=True,
+bpy.ops.export_scene.gltf(filepath=str(output/(variant[0]+"_studio.glb" if variant else "wraith_studio.glb")),export_apply=True,
                           export_vertex_color="ACTIVE",export_animations=False,export_yup=True)

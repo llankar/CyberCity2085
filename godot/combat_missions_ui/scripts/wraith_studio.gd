@@ -17,10 +17,12 @@ var glints: Array[OmniLight3D] = []
 var spill: OmniLight3D
 var caption_shade := TextureRect.new()
 
-var foundry := false
+@export var chassis_id := "wraith"
+const EMITTERS := {"robot01":"#00efff","robot02":"#f511fe","robot03":"#00ffc2",
+	"robot04":"#529aff","robot05":"#ff2209"}
 
 func _ready() -> void:
-	var actor := load_actor("robot01_studio.glb" if foundry else "wraith_studio.glb")
+	var actor := load_actor(chassis_id+"_studio.glb")
 	if not actor:
 		return
 	helmet = actor.find_child("Helmet",true,false)
@@ -35,14 +37,14 @@ func _ready() -> void:
 	palm = forearm.find_child("PalmL",true,false)
 	for i in 3:
 		slides.append(arm.find_child("Slide%dL"%i,true,false))
-	core = coat(actor,lenses,false,foundry)
+	core = coat(actor,lenses,false,chassis_id)
 	if core:
 		# Reflect each slit in its own brow and cheek as the head turns.
 		for slit: MeshInstance3D in helmet.find_children("Optic*","MeshInstance3D",true,false):
 			var glow := OmniLight3D.new()
 			var center := slit.get_aabb().get_center()
-			glow.position = center+Vector3(signf(center.x)*.006,0,.026)
-			glow.light_color = Color("#00efff") if foundry else Color("#f511c8")
+			glow.position = Vector3(0,0,.023) if slit.name.begins_with("Optic iris") else center+Vector3(signf(center.x)*.006,0,.026)
+			glow.light_color = Color(EMITTERS.get(chassis_id,"#f511c8"))
 			glow.omni_range = .072
 			glow.light_specular = .38
 			slit.add_child(glow)
@@ -116,7 +118,7 @@ static func reactor_texture() -> ImageTexture:
 	core_map = ImageTexture.create_from_image(image)
 	return core_map
 
-static func optic_texture(cyan := false) -> GradientTexture2D:
+static func optic_texture(profile := "wraith", iris := false) -> GradientTexture2D:
 	var texture := GradientTexture2D.new()
 	texture.width = 128
 	texture.height = 128
@@ -126,16 +128,22 @@ static func optic_texture(cyan := false) -> GradientTexture2D:
 	ramp.offsets = PackedFloat32Array([0,.23,.414,.586,.77,1])
 	ramp.colors = PackedColorArray([Color("#54033a"),Color("#fc0575"),Color("#ffb4eb"),
 		Color("#ffb4eb"),Color("#fc0575"),Color("#54033a")])
-	if cyan:
+	if profile == "robot01" or iris:
 		texture.fill = GradientTexture2D.FILL_RADIAL
 		texture.fill_from = Vector2(.5,.5)
 		texture.fill_to = Vector2(1.,.5)
 		ramp.colors = PackedColorArray([Color("#abffff"),Color("#47ffff"),Color("#00c7cb"),
 			Color("#009aab"),Color("#00575b"),Color("#00191d")])
+	if profile != "wraith" and profile != "robot01":
+		var tint := Color(EMITTERS[profile])
+		var peak := tint.lerp(Color.WHITE,.74)
+		var shade := tint.darkened(.78)
+		ramp.colors = PackedColorArray([peak,peak,tint,tint,shade,shade] if iris else [
+			shade,tint,peak,peak,tint,shade])
 	texture.gradient = ramp
 	return texture
 
-static func coat(actor: Node3D, optics: Array[StandardMaterial3D], battlefield := false, cyan := false) -> StandardMaterial3D:
+static func coat(actor: Node3D, optics: Array[StandardMaterial3D], battlefield := false, profile := "wraith") -> StandardMaterial3D:
 	var reactor: StandardMaterial3D
 	var finishes := {}
 	var mantle_finishes := {}
@@ -148,11 +156,13 @@ static func coat(actor: Node3D, optics: Array[StandardMaterial3D], battlefield :
 			clay.roughness = .96
 			model.material_override = clay
 		elif model.name.begins_with("Optic"):
+			mat = mat.duplicate()
+			model.material_override = mat
 			mat.emission_enabled = true
-			mat.albedo_color = Color("#004952") if cyan else Color("#48072c")
+			mat.albedo_color = Color(EMITTERS[profile]).darkened(.72) if profile != "wraith" else Color("#48072c")
 			mat.emission = Color.WHITE
 			mat.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
-			mat.emission_texture = optic_texture(cyan)
+			mat.emission_texture = optic_texture(profile,model.name.begins_with("Optic iris"))
 			optics.append(mat)
 		elif mat.resource_name == "Reactor":
 			reactor = mat
@@ -198,7 +208,9 @@ func listen(t: float) -> void:
 	var lead := smoothstep(.84,2.1,t)-smoothstep(4.62,6.17,t)
 	chassis.rotation = Vector3(.035*brace,-.095*lead,-.036*brace)
 	arm.basis = Basis(Vector3.RIGHT,-1.225*lift)*Basis(Vector3.BACK,.32*lift-.025*reach)
-	var wrist := Basis(Vector3.BACK,.862*reach)*Basis(Vector3.RIGHT,-.32-3.436*fold)
+	# Match the fingertip to the grille without shifting the wrist joint.
+	var curl: float = {"robot01":.889,"robot02":.85,"robot03":.905,"robot04":.85,"robot05":.85}.get(chassis_id,.862)
+	var wrist := Basis(Vector3.BACK,curl*reach)*Basis(Vector3.RIGHT,-.32-3.436*fold)
 	forearm.position.z = .153*fold
 	for i in slides.size():
 		slides[i].position.z = forearm.position.z*(i+1)/slides.size()
@@ -249,7 +261,7 @@ func pose(t: float) -> void:
 	for lens in lenses:
 		lens.emission_energy_multiplier = (1.42 + .61*transmission)*pulse
 	for glow in glints:
-		glow.light_energy = (.51+.42*transmission)*pulse*(.32 if foundry else 1.)
+		glow.light_energy = (.51+.42*transmission)*pulse*(.32 if chassis_id != "wraith" else 1.)
 	if core:
 		core.emission_energy_multiplier = 1.45 + transmission + .28*sin(t*3)
 		if spill:
