@@ -3199,3 +3199,26 @@ Ponytail fiber separation, color contrast and the collar shape still
 differ from the reference. The packaged build was not exercised.
 Arcade portrait 32 is next. Its unvalidated Blender and GLB export,
 build log and inputs are available in trial367.
+
+### v367 - Arcade agent_female_32
+
+Samurai-44, Sniper-108 and Psi-12 use Arcade portrait 32. The character
+has a swept cyan undercut, green irises and a segmented graphite gorget
+with cyan inlay above a fully covered field outfit. The color and clay
+takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot with
+res://scenes/female32_studio.tscn and res://tests/studio_takes.gd.
+Police Records playback was captured with Sniper-108's mission equipment
+and the native tactical return.
+
+Source: E:/CyberCity2085-3d-runtime/longshot-studio/Female32.blend.
+Build with Blender 4.5.9, experiments/2d_to_3d/female32_studio.py and the
+base.obj and face file in trial367. 288 editable mesh names match the
+GLB export and the rig has 17 bones. ImageGen prompt used with Arcade:
+
+> Create a square orthographic front-facing facial texture portrait of the exact adult fictional cyberpunk woman in the supplied Arcade portrait. Preserve her olive complexion, strong dense black eyebrows, pale green irises, rounded full lips, slight freckles on cheekbones and asymmetric dark-rooted cyan hairline. Pull all long fringe away from eyebrows, eyes and cheeks so the entire skin area is visible for projecting onto a separate 3D model. Keep the shaved temple and subtle tiny facial piercing details visible. Neutral face with lips lightly touching. Align eye centers at 43 percent and mouth seam at 72 percent from the top. Symmetric diffuse soft white light, neutral medium gray background, realistic fine skin texture without dramatic scene lighting. No text or accessories covering the face.
+
+Three mission handoffs and nine dialogue/mask checks passed. The side by
+side shows the integrated neck plate, layered hair and green eyes. The
+cyan sweep is darker and less broad than the Arcade reference, and the
+jacket retains more of the shared field tailoring. The packaged build
+was not exercised. Next is Arcade portrait 33. Its Blender and GLB export are prepared in trial368 and await Godot review.

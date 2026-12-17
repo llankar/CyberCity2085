@@ -17,7 +17,7 @@ func review() -> void:
 	var skin := marker(Color.BLACK)
 	# Check the open vowel as a positive control before testing every
 	# resting pose, including the /b/ of Rook's final word.
-	var vowels := {"longshot":90, "oracle":100, "null":52, "rook":101, "male47":104, "female08":104, "male07":104, "male20":104, "male25":104, "female29":104, "female44":104, "female39":104, "female02":104, "female04":104, "female07":104, "female10":104, "female01":104, "female03":104, "female05":104, "female09":104, "female11":104, "female12":104, "female13":104, "female14":104, "female15":104, "female16":104, "female17":104, "female18":104, "female19":104, "female20":104, "female21":104, "female22":104, "female23":104, "female24":104, "female25":104, "female26":104, "female27":104, "female28":104, "female30":104, "female31":104}
+	var vowels := {"longshot":90, "oracle":100, "null":52, "rook":101, "male47":104, "female08":104, "male07":104, "male20":104, "male25":104, "female29":104, "female44":104, "female39":104, "female02":104, "female04":104, "female07":104, "female10":104, "female01":104, "female03":104, "female05":104, "female09":104, "female11":104, "female12":104, "female13":104, "female14":104, "female15":104, "female16":104, "female17":104, "female18":104, "female19":104, "female20":104, "female21":104, "female22":104, "female23":104, "female24":104, "female25":104, "female26":104, "female27":104, "female28":104, "female30":104, "female31":104, "female32":104}
 	for actor in vowels:
 		var shot = load("res://scenes/"+actor+"_studio.tscn").instantiate()
 		root.add_child(shot)
