@@ -2673,3 +2673,25 @@ tests/studio_takes.gd with the female10 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female10_face.png.
 
 Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of deep teal eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve pale olive skin, oval face, tapered lower jaw with small round chin, blue-green eyes with faint dark eyeliner, straight brows, muted peach lips, and thin angular mark on cheek. Pull all dark hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing, no headset.
+
+### v332 - Arcade agent_female_01
+
+Samurai-33, Sniper-119 and Psi-20 use this Arcade face and their own
+equipped items. The mono headset and collar marker have cyan insets,
+and the covered jacket uses gold shoulder stripes and armor stitching.
+The headset is smaller than the illustration, the cheek device remains
+missing and the fringe is more regular. Artistic sign-off pending.
+Reviewed the GPU arrival for Samurai-33 in Police Records and six
+frames of the final 1080p cut. Both color and clay captures contain
+168 frames at 24 fps.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female01_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female01.blend reopened with 302 matching meshes, packed face and 17
+bones. Run res://scenes/female01_studio.tscn or capture via
+tests/studio_takes.gd with the female01 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female01_face.png.
+
+Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of storm gray eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve light warm skin, angular broad cheekbones, small rounded jaw, brown defined brows, muted peach lips and fine freckles. Pull pale platinum hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing, no headset or metallic face parts.
