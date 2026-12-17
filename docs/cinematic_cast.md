@@ -3639,3 +3639,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The coat remains bulkier than Arcade and the loose curl falls on the opposite side in the rendered view. The staged picking issue with the original five-agent cast remains open.
 Packaged build untested. Next is portrait 06.
+
+### v389 - Arcade agent_male_06
+
+Samurai-24, Sniper-32 and Psi-41 share the Arcade portrait. The model adds a close ash quiff and an ochre jacket with modeled bellows pockets, snaps and dark pack straps, with the torso and sleeves covered.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male06_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-32 with the mission loadout through the tactical return.
+
+Editable Male06.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male06_studio.py and the inputs in trial389.
+313 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Frontal orthographic square realistic face texture reference for the exact adult fictional soldier in the supplied Arcade portrait. Preserve golden tan skin, dark brown eyes, short dark stubble, angular jaw and neutral softly closed lips. Match his dark brown short brushed quiff and undercut temples. Head straight toward camera, brows and ears visible, diffuse neutral white light, neutral plain gray background. Tight framing from crown to fully closed high-neck field shirt which covers neck, chest and body. Eyes near 43 percent of frame, lip seam around 67 percent and chin around 78 percent. No lettering.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade pocket flaps project farther beyond the chest and the collar has a more angular fold.
+Packaged build untested. Next is portrait 08. Male portrait 07 is already covered.
