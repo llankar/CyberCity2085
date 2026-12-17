@@ -3477,3 +3477,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and nine full-cast dialogue and GPU mask checks passed.
 The full regression also covered portraits 42, 43 and 45. The ponytail still sits higher and the jacket is bulkier than Arcade.
 Packaged build untested. Next is portrait 47. Isolated Blender exports for profiles 47, 48 and 49 are available in trial380 through trial382.
+
+### v380 - Arcade agent_female_47
+
+Samurai-30, Sniper-35 and Psi-61 share the Arcade portrait. The model adds a tied black crop, rainproof jacket, cyan seam accents and a chest radio over a fully covered torso.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/female47_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-35 with the mission loadout through the tactical return.
+
+Editable Female47.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/female47_studio.py and the inputs in trial380.
+298 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Orthographic square headshot for a realistic 3D face texture, exact adult fictional cyberpunk soldier from supplied Arcade portrait. Match neutral stern expression, strong straight dark eyebrows, blue-gray eyes, dark hair pulled to a tight high tie, high cheekbones, defined jaw and closed muted lips. Show the real hairline, unobstructed eyebrows and both ears. Portrait straight toward camera, even soft white light, neutral gray background, no markings or lettering. Frame tightly from crown down to fully closed high-neck field shirt which covers neck, chest and body. Eyes near 43 percent of frame, lip seam around 67 percent and chin around 78 percent.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The loose temple locks are denser and the hood and sleeves are bulkier than Arcade.
+Packaged build untested. Next is portrait 48.
