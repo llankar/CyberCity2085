@@ -91,7 +91,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 	var slate := filename == "male47_studio.glb"
 	var magenta := filename == "female08_studio.glb"
 	var violet := filename in ["female29_studio.glb","female39_studio.glb","female07_studio.glb"]
-	var receiver := filename == "female02_studio.glb"
+	var receiver := filename in ["female02_studio.glb","female10_studio.glb"]
 	var lime := filename in ["female44_studio.glb","female04_studio.glb"]
 	var tag := filename == "female04_studio.glb"
 	if magenta or violet or lime or receiver:
@@ -203,7 +203,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 				lens.emission = Color("#8dff11")
 				lens.emission_energy_multiplier = .8
 				model.material_override = lens
-			elif receiver and model.name == "Stud receiver inset":
+			elif receiver and (model.name == "Stud receiver inset" or model.name.begins_with("Stud headphone trim")):
 				var led := StandardMaterial3D.new()
 				led.albedo_color = Color("#20ddc6")
 				led.emission_enabled = true

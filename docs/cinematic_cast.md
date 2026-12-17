@@ -2652,3 +2652,24 @@ tests/studio_takes.gd with the female07 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female07_face.png.
 
 Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of storm gray eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve fair warm olive complexion, angular cheeks, softly tapered chin, dark smoky eye makeup, defined straight bridge and neutral dusty rose lips. Pull all dark ash brown hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing, no hood.
+
+### v331 - Arcade agent_female_10
+
+Viper, Sniper-9 and Psi-15 use the Arcade 10 face and their own equipped
+items. The headset has separate pads, cups, cyan rings and a crown band.
+The sweeps are less layered than the portrait, the cups sit low, and the
+raised collar differs from the original folded collar. Artistic sign-off
+pending. Reviewed the GPU arrival for Viper in Police Records and six
+frames of the final 1080p cut. Both color and clay captures contain
+168 frames at 24 fps.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female10_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female10.blend reopened with 303 matching meshes, packed face and 17
+bones. Run res://scenes/female10_studio.tscn or capture via
+tests/studio_takes.gd with the female10 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female10_face.png.
+
+Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of deep teal eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve pale olive skin, oval face, tapered lower jaw with small round chin, blue-green eyes with faint dark eyeliner, straight brows, muted peach lips, and thin angular mark on cheek. Pull all dark hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing, no headset.
