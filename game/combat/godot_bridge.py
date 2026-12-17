@@ -247,6 +247,7 @@ STUDIO_PORTRAITS = {
     "agent_male_04": ("male04", None),
     "agent_male_05": ("male05", None),
     "agent_male_06": ("male06", None),
+    "agent_male_08": ("male08", None),
     "agent_male_07": ("male07", None),
     "agent_male_47": ("male47", None),
     "agent_female_06": ("null", "agent_diverse_24_hooded_psion"),

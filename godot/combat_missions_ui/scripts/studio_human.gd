@@ -129,10 +129,11 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 	var copper_green := filename == "male04_studio.glb"
 	var scarlet_collar := filename == "male05_studio.glb"
 	var ochre_pockets := filename == "male06_studio.glb"
+	var lime_regulator := filename == "male08_studio.glb"
 	var steel_blue := filename == "male07_studio.glb"
 	var rain := filename == "male20_studio.glb"
 	var signal_jacket := filename == "male25_studio.glb"
-	if slate or steel_blue or rain or signal_jacket or amber_armor or teal_oilskin or rose_glasses or copper_green or scarlet_collar or ochre_pockets:
+	if slate or steel_blue or rain or signal_jacket or amber_armor or teal_oilskin or rose_glasses or copper_green or scarlet_collar or ochre_pockets or lime_regulator:
 		filename = "oracle_studio.glb"
 	var portrait_mesh: MeshInstance3D
 	var insignia: ImageTexture
@@ -216,6 +217,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 				skin_material.set_shader_parameter("lid_center",Vector3(.502,.413,.108))
 			if ochre_pockets:
 				skin_material.set_shader_parameter("lid_center",Vector3(.502,.413,.108))
+			if lime_regulator:
+				skin_material.set_shader_parameter("lid_center",Vector3(.502,.413,.108))
 			if steel_blue:
 				skin_material.set_shader_parameter("lid_center",Vector3(.5,.375,.164))
 			if slate:
@@ -237,7 +240,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 			# Source strip along the jaw, short of the ears and implants.
 			var jaw_strips := {"longshot_studio.glb":Vector2(.175,.228),
 				"oracle_studio.glb":Vector2(.246,.318),"rook_studio.glb":Vector2(.192,.253)}
-			skin_material.set_shader_parameter("jaw_strip", Vector2.ZERO if steel_blue or rain or signal_jacket or amber_armor or teal_oilskin or rose_glasses or copper_green or scarlet_collar or ochre_pockets else jaw_strips.get(filename,Vector2.ZERO))
+			skin_material.set_shader_parameter("jaw_strip", Vector2.ZERO if steel_blue or rain or signal_jacket or amber_armor or teal_oilskin or rose_glasses or copper_green or scarlet_collar or ochre_pockets or lime_regulator else jaw_strips.get(filename,Vector2.ZERO))
 			model.material_override = skin_material
 		else:
 			var source := model.mesh.surface_get_material(0) as StandardMaterial3D
@@ -311,6 +314,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 				elif scarlet_collar:
 					ocular.set_shader_parameter("pigment",Vector3(.34,.182,.080))
 				elif ochre_pockets:
+					ocular.set_shader_parameter("pigment",Vector3(.34,.182,.080))
+				elif lime_regulator:
 					ocular.set_shader_parameter("pigment",Vector3(.34,.182,.080))
 				elif steel_blue:
 					ocular.set_shader_parameter("pigment",Vector3(.19,.28,.36))

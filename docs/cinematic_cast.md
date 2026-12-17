@@ -3671,3 +3671,21 @@ five resolved identities. Headless picking/return and production-GPU
 playback both passed on the corrected staging fixture. Logs are
 staged-pickdiag388.log and staged389-fixed.log under the preview root.
 The production installer and full installed catalogue remain untested.
+
+### v390 - Arcade agent_male_08
+
+Samurai-85, Sniper-42 and Psi-129 share the Arcade portrait. The model adds a gray swept quiff, covered olive rain gear and a raised radio with two green indicators. The radio was moved onto the visible strap for the final captures.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male08_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-42 with the mission loadout through the tactical return.
+
+Editable Male08.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male08_studio.py and the inputs in trial390.
+317 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Frontal orthographic square realistic face texture reference of exactly the fictional adult CyberCity soldier in the supplied Arcade portrait. Match his golden-tan skin, brown eyes, prominent jawline, very short neat beard, defined nose and firm, closed lips. Dark brushed short quiff with subtle gray highlights, unobstructed eyebrows and both ears visible. Head straight toward camera, neutral expression, white diffuse balanced illumination, neutral plain gray background. Frame from crown down to fully closed high-neck field shirt which covers neck, chest and body. Eyes near 43 percent of frame, lip seam around 67 percent and chin around 78 percent. No lettering.
+
+Three mission handoffs and nine full-cast dialogue and GPU mask checks passed.
+The full regression also covered the two preceding male portraits. The jacket remains heavier around the shoulders and the quiff smoother than Arcade.
+The staged Windows original cast passed headless and GPU smoke after the portrait fixture fix. The released installer remains unverified. Next is portrait 09. Isolated Blender exports for male portraits 09 through 13 are available in trial391 through trial395.
