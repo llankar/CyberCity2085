@@ -3109,3 +3109,23 @@ tests/studio_takes.gd with the female26 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female26_face.png.
 
 Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of storm-gray eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve warm fair skin, defined chin, high cheeks, thick dark gently arched brows, soft orange-brown eyeliner and muted peach lips. Pull all dark blonde hair tightly away from forehead and cheek as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, matte gray background, tightly framed above fabric collar, remove jewelry.
+
+### v363 - Arcade agent_female_27
+
+Female Vanta, Samurai-43 and Psi-40 use the Arcade 27 face with their
+equipped items. The long blue strands sway around the face. The dark
+jacket retains covered arms and torso. The strands remain grouped and
+the reference jacket is glossier. Artistic sign-off pending. Reviewed
+the GPU arrival for Vanta in Police Records and six frames of the final
+1080p cut. Both color and clay captures contain 168 frames at 24 fps.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female27_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female27.blend reopened with 300 matching meshes, packed face and 17
+bones. Run res://scenes/female27_studio.tscn or capture via
+tests/studio_takes.gd with the female27 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female27_face.png.
+
+Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of storm-blue eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve warm medium tan skin, lean face with high cheekbones and softly pointed chin, dark raised brows, dramatic eyeliner and soft muted lips. Pull all dark ash hair away from forehead and cheek as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, matte gray background, tightly framed above fabric collar, remove jewelry.
