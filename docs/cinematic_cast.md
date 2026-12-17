@@ -2717,3 +2717,25 @@ tests/studio_takes.gd with the female03 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female03_face.png.
 
 Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of hazel amber eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve warm fair skin, defined jaw and chin, high angular cheekbones, strong brown sculpted brows, slight dark eyeliner, rose lips, and the short diagonal cybernetic seam under her left cheekbone (viewer right). Pull pink hair tightly away from forehead and cheek as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing or jewelry.
+
+### v334 - Arcade agent_female_05
+
+Samurai-46, Sniper-88 and Psi-14 use the Arcade 05 face with their
+equipped items. The ash-silver fringe moves during the turn, the cheek
+stripe tracks the face and the covered jacket has oxblood lining and
+red topstitching. The fringe is more regular than the illustration,
+with bulkier armor and brighter red straps. Artistic sign-off pending.
+Reviewed the GPU arrival for Sniper-88 in Police Records and six
+frames of the final 1080p cut. Both color and clay captures contain
+168 frames at 24 fps.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female05_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female05.blend reopened with 308 matching meshes, packed face and 17
+bones. Run res://scenes/female05_studio.tscn or capture via
+tests/studio_takes.gd with the female05 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female05_face.png.
+
+Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of storm gray eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve fair warm skin, narrow chin, shaped red lips, angular cheekbones, dark brows, gray eyeliner and single fine RED diagonal cosmetic mark under her left cheekbone (viewer right). Pull silver hair tightly away from forehead and cheek as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing or jewelry.
