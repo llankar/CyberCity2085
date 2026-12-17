@@ -4353,3 +4353,43 @@ and the final captures passed. Gamepad calibration warning during rendering.
 Next compare KeenTools FaceBuilder with the current heads and original
 Arcade portraits for male43, male44 and Pulse. Check permitted uses before
 incorporating any licensed geometry. No Character Creator or Headshot required.
+
+### v425 - FaceBuilder pilot, local only
+
+KeenTools Blender extension and Core 2026.4.0 installed for Blender 4.5.9
+in the Windows user profile. The official extension registers FaceBuilder,
+FaceTracker and GeoTracker together. No Reallusion installer launched.
+The approved trial is for evaluation here. Verify distribution rights for
+the resulting game assets before promotion. No vendor data in the checkout.
+
+E:/CyberCity2085-3d-runtime/studio-tools contains the lab scripts and logs.
+Run Blender -b --python-exit-code 1 --python LAB/solve.py -- male_43
+from the checkout and repeat for male_44 and female_29. Use a fresh lab
+for another experiment. The solver reads the Arcade image at 992 square.
+Pulse failed detection at 248. At 992 it placed 19 pins, versus 26 and 23
+on 43 and 44. Solving took about 1.5 s per head excluding application startup.
+Reopen the three *-fit.blend files. LAB/review.py produces raw face and
+three-quarter colour and clay views. LAB/pilot.png reveals unmapped skin,
+projected hair and a hole on the nose of Pulse. Do not use the raw bakes.
+
+LAB/measure.py samples neutral and fitted coordinates. LAB/transfer.py applies
+bounded offsets to every expression on the original bodies, retaining the
+game textures, teeth, eyes and neck. The Male43 master is under
+longshot-studio/portrait-sculpts-423. The two other masters are in
+longshot-studio. The separate lab project pilot425 contains project.godot,
+scripts (studio modules, three actor scripts and combat_signals.gd), tests,
+shaders, three scenes and cinematics/materials from v424 plus trial exports.
+Run Blender -b --python-exit-code 1 --python experiments/2d_to_3d/check_facebuilder_transfer.py
+-- MASTERS LAB/pilot425. This checks 17 bones, 12/11/11 targets, expression
+offsets and stationary lower body. 6743/6320/6479 vertices changed by more
+than 0.1 mm, with peak displacement 5.2/3.028/5.2 mm respectively.
+
+Run the v423 tests with --path LAB/pilot425 for male43 male44 female29.
+LAB/validation425 includes rig.log, fit.log, takes.log, lips.log, nape.log,
+coverage.log, pilot.png, motion.jpg and three silent 168-frame 1080p24 MP4s.
+The pilot columns are Arcade, current game, transferred pose, second pose
+and clay. The projected nose, brow and eyes remain too similar to the
+current game versions. The masks protect the existing mouth and eye rig
+but also constrain likeness. Next fit corresponding surface landmarks
+before transfer, verify the gaze and hair silhouette, then test in combat.
+No artistic approvals or changes to the runtime roster from this pilot.

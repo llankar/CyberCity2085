@@ -2095,3 +2095,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - [x] CINE-ROSTER v424 Male44 full rig and dialogue, three Police Records handoffs and native checks.
 - [ ] CINE-ROSTER Compare FaceBuilder and Core with the v423/424 heads for male43, male44 and Pulse. Check licensing, export, expressions, neck continuity and simultaneous squad timing. No Reallusion dependency. Next absent male45.
+
+- [x] CINE-ROSTER v425 FaceBuilder + Core installation and three local rig transfers, head and dialogue tests.
+- [ ] CINE-ROSTER Improve surface alignment on male43, male44 and Pulse before approval. Review licensing before promotion. Repeat tactical captures with candidate heads.
