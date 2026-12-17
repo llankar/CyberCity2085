@@ -2849,3 +2849,24 @@ tests/studio_takes.gd with the female14 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female14_face.png.
 
 Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of pine green eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve light olive complexion, oval silhouette, gently broad cheekbones, small rounded chin, defined nose, dark subtle eyebrows and neutral brick pink lips. Include the two fine geometric green stripes on each upper cheek, as in the actual portrait. Pull all dark hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light, gray background, no clothing.
+
+### v343 - Arcade agent_female_15
+
+Female Oracle, Samurai-31 and Sniper-156 use the Arcade 15 face with
+their equipped items. The burgundy fringe, black studs and red harness
+lead distinguish the portrait. The exposed temple has more volume
+than the image, the harness lead is more vertical and the jacket collar
+is taller. Artistic sign-off pending. Reviewed the GPU arrival for the
+female Oracle in Police Records and six frames of the final 1080p cut.
+Both color and clay captures contain 168 frames at 24 fps.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female15_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female15.blend reopened with 301 matching meshes, packed face and 17
+bones. Run res://scenes/female15_studio.tscn or capture via
+tests/studio_takes.gd with the female15 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female15_face.png.
+
+Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of hazel brown eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve light tan warm skin, angular short jaw, defined broad cheekbones, strong dark straight eyebrows, smoky wine colored eyeshadow, warm rose lips. Pull all dark burgundy hair away from forehead and cheek as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing or jewelry.

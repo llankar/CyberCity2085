@@ -94,7 +94,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 	var violet := filename in ["female29_studio.glb","female39_studio.glb","female07_studio.glb","female09_studio.glb"]
 	var receiver := filename in ["female02_studio.glb","female10_studio.glb","female01_studio.glb","female11_studio.glb","female12_studio.glb","female13_studio.glb"]
 	var platinum := filename in ["female01_studio.glb","female05_studio.glb","female11_studio.glb"]
-	var ash := filename == "female05_studio.glb"
+	var ash := filename in ["female05_studio.glb","female15_studio.glb"]
+	var burgundy := filename == "female15_studio.glb"
 	var lime := filename in ["female44_studio.glb","female04_studio.glb","female14_studio.glb"]
 	var tag := filename == "female04_studio.glb"
 	if magenta or violet or lime or receiver or ash:
@@ -165,7 +166,9 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 			if model.name.begins_with("Globe") or model.name.begins_with("Iris") or model.name.begins_with("Pupil"):
 				var ocular := ShaderMaterial.new()
 				ocular.shader = preload("res://shaders/studio_eye.gdshader")
-				if ash:
+				if burgundy:
+					ocular.set_shader_parameter("pigment",Vector3(.24,.16,.086))
+				elif ash:
 					ocular.set_shader_parameter("pigment",Vector3(.19,.23,.27))
 				elif receiver and not fuchsia:
 					ocular.set_shader_parameter("pigment",Vector3(.09,.33,.31))
@@ -250,7 +253,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					fabric.set_shader_parameter("auburn",true)
 				if hair and filename == "rook_studio.glb":
 					fabric.set_shader_parameter("copper",true)
-				if hair and (platinum or (not (magenta or violet or lime or receiver) and filename == "null_studio.glb")):
+				if hair and (platinum or (not (magenta or violet or lime or receiver or burgundy) and filename == "null_studio.glb")):
 					fabric.set_shader_parameter("platinum",true)
 				if model.name.begins_with("Undercut fade"):
 					fabric.set_shader_parameter("cropped",true)
