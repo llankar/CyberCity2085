@@ -25,6 +25,12 @@ void vertex() {
 		grain_direction = vec2(cos(angle),sin(angle));
 	}
 	weights = pow(abs(NORMAL), vec3(5.0));
+#ifdef TACTICAL
+	if (dot(CUSTOM1.xyz,CUSTOM1.xyz) > .5) {
+		local = CUSTOM0.xyz * 4.5 + COLOR.b*vec3(3.7,5.3,1.9);
+		weights = pow(abs(CUSTOM1.xyz), vec3(5.0));
+	}
+#endif
 }
 void fragment() {
 #ifdef TACTICAL

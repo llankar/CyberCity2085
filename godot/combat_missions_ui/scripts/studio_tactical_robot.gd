@@ -98,6 +98,7 @@ func bind(actor: Node3D, profile := "wraith-7") -> bool:
 		reactor.emission_energy_multiplier = 1.6
 	for optic in optics:
 		optic.emission_energy_multiplier = 1.55
+	preload("res://scripts/studio_robot_panels.gd").combine(model)
 	for mesh: MeshInstance3D in actor.find_children("*","MeshInstance3D",true,false):
 		if mesh.name == "geometry_0" or mesh.name.begins_with("MechanicalHinge"):
 			mesh.hide()

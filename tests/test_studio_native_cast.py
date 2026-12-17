@@ -364,6 +364,21 @@ def test_squad_probe_changes_only_two_robot_visuals(tmp_path):
     assert after == before
 
 
+def test_robot_panels_keep_geometry_and_paint_per_joint():
+    engine = find_godot_executable()
+    if not engine:
+        pytest.skip("Godot is required")
+    result = subprocess.run(
+        [engine, "--headless", "--quit-after", "10",
+         "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
+         "--script", "res://tests/studio_robot_panels.gd"],
+        capture_output=True, text=True, timeout=90,
+    )
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "ERROR:" not in log, log
+    assert "PLATES wraith " in log and "PLATES robot13 " in log, log
+
+
 def test_all_equipped_visuals_in_godot():
     from game.management.equipment import default_equipment_catalog
 

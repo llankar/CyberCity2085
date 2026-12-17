@@ -532,7 +532,10 @@
         "godot/combat_missions_ui/scripts/wraith_studio.gd",
         "experiments/2d_to_3d/studio_robot_patrol.py",
         "tools/studio_squad_probe.py",
-        "godot/combat_missions_ui/tests/studio_squad_probe.gd"
+        "godot/combat_missions_ui/tests/studio_squad_probe.gd",
+        "godot/combat_missions_ui/scripts/studio_robot_panels.gd",
+        "godot/combat_missions_ui/tests/studio_robot_panels.gd",
+        "godot/combat_missions_ui/shaders/studio_alloy.gdshader"
       ],
       "tests": [
         "v308. 36 tests and 13 subtests passed after resolving handoff propagation and medical model selection.",
@@ -638,7 +641,8 @@
         "v432 11 regression passes, one GPU skip rerun successfully. Three robot01 asset and clearance checks passed. Police Records full and detail walks passed.",
         "v433 25 targeted regression passes then 6 fitting and contact checks. Eight native walks with robot02-05 including detail. Avatar selection and primary/secondary switch verified.",
         "v434 50 targeted passes after repairing robot08 glove clearance. Eight native Police Records captures, two zooms per recruit.",
-        "v435 71 targeted passes plus paired squad test. 8 native Police Records captures. Idle frame cost regressed."
+        "v435 71 targeted passes plus paired squad test. 8 native Police Records captures. Idle frame cost regressed.",
+        "v436 27 pytest passes, 14 robot geometry comparisons, 8 Police Records captures, two paired squad samples."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/roster304/profiles.csv, roster304/portraits.html, cast308.log",
@@ -744,7 +748,8 @@
         "v432 LAB studio-tools/validation432/final/{robot01-matched.png,tactical.jpg}, reframe/final/robot01.mp4 and collar.log. Previous 7d53bd5c4.",
         "v433 LAB studio-tools/validation433/final/{matched.png,tactical.jpg}, review/{robots.mp4,motion.jpg,robot01.mp4}, regression.log, fittings.log. Previous 9a19451ec.",
         "v434 LAB studio-tools/validation434/final/{matched.png,tactical.jpg,robots.mp4,clearance.jpg}, review/robot08, regression.log. Previous f02ed90cb.",
-        "v435 LAB studio-tools/validation435/final/{matched.png,tactical.jpg,robots.mp4}, review/robot11, squad/{prior2,current2}.log, regression.log. Previous 726cafe61."
+        "v435 LAB studio-tools/validation435/final/{matched.png,tactical.jpg,robots.mp4}, review/robot11, squad/{prior2,current2}.log, regression.log. Previous 726cafe61.",
+        "v436 LAB studio-tools/validation435/combined/compare.jpg, panels.log, batch-tests.log, squad/{prior3,current3,current4,prior4}.log. Previous ddf991925."
       ],
       "remaining": [
         "v308. Build distinct studio appearances for remaining 170 recruitment portraits. Begin with agent_male_47. Keep specialist medical rigs until compatible versions exist.",
@@ -850,7 +855,8 @@
         "v432 102/175 models, 305/378 examples. Next robot_02. Check robot01 lower face, cables and weapon grip. No global art approval.",
         "v433 106/175 models, 309/378 examples. Next robot_06. Distinguish torso and shoulder armour further, inspect two-hand grip, verify squad performance and both artistic reviews.",
         "v434 110/175 identities, 313/378 starters. Next robot_10 Rampart. Refine helmet silhouettes, verify grips, squad performance and both artistic reviews.",
-        "v435 114/175 identities, 317/378 starters. Reduce tactical robot overhead. Next robot_14. Review grips, silhouettes and movement."
+        "v435 114/175 identities, 317/378 starters. Reduce tactical robot overhead. Next robot_14. Review grips, silhouettes and movement.",
+        "v436 114/175. Idle 16.86-16.91 ms vs 13.62-13.72 generic. Verify moving squad and robot left hand. Next robot_14."
       ]
     },
     {

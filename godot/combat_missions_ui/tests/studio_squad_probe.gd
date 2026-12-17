@@ -10,6 +10,7 @@ func run() -> void:
 		quit(1)
 		return
 	root.size = Vector2i(1920,1080)
+	seed(2085)
 	var scene = load("res://scenes/combat_mission_ui.tscn").instantiate()
 	scene.handoff_path = args[0]
 	root.add_child(scene)

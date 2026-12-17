@@ -4696,3 +4696,25 @@ for prior.json. The two handoffs differ only in robot visuals. On the RTX
 and p95 14.819 versus current2.log 22.535 and 26.009. Discard the first
 pair due to concurrent tests. This is a regression. Next optimize the rigid
 panels and retest, then robot_14 Robot-31. Moving squad cost still open.
+
+### v436 - Tactical rigid panel batching
+
+At bind time, pack plates by parent and shader override. Preserve rotating
+hinges, rear contact patches, original vertex colours and local projection
+coordinates in CUSTOM0 and CUSTOM1. The source GLBs and dialogue are unchanged.
+LAB/validation435/panels.log records all 14 profiles, e.g. 862 to 208
+mesh nodes on Rampart. Run pytest tests/test_studio_native_cast.py
+tests/test_studio_cast.py -k 'robot_panels or squad_probe or robot10 or
+robot11 or robot12 or robot13 or tactical_studio_rigs or partial_studio_formation'
+(27 passed, 806 deselected, batch-tests.log). Eight native passes in
+combined/ cover 10-13 at both zooms. Compare combined/compare.jpg, before
+left, after right. Small framing differences due to merged bounds. Gamepad
+errors and five ObjectDB shutdown warnings remain.
+
+Repeat v435 with seed 2085. Same 1080p idle framing. In squad/ the generic
+pair prior3 and prior4 measured 13.722 and 13.620 ms median, p95 15.633
+and 15.153. The optimized detailed pair current3 and current4 measured
+16.910 and 16.861 ms median, p95 19.979 and 24.741. The pre-batching
+22.535 ms sample predates the fixed seed. The improvement is indicative
+and does not close the gap to the generic rigs. Verify motion, support
+hand, and extended reviews. Full suite and packaged build not run.

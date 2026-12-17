@@ -2122,3 +2122,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - [x] CINE-ROSTER v435 Build robot_10 to robot_13 and compare paired five-member squads on Police Records.
 - [ ] CINE-ROSTER Reduce robot draw overhead, check the hand supporting the rifle, then robot_14 and remaining reviews.
+
+- [x] CINE-ROSTER v436 Combine rigid armour by joint and finish. Check shape, shader coordinates and idle frame cost.
+- [ ] CINE-ROSTER Verify two-hand robot carry, moving squad cost, robot_14 and remaining reviews.
