@@ -3585,3 +3585,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The jacket shoulder lining is warmer and the quiff more vertical than in the Arcade portrait.
 Packaged build untested. Next is portrait 03.
+
+### v386 - Arcade agent_male_03
+
+Samurai-20, Sniper-18 and Psi-44 share the Arcade portrait. The model adds a shaved temple, swept crop, wire glasses with transparent rose lenses and a fuchsia oilskin jacket. The rims were lowered after the initial Godot preview, and lens materials now retain the glTF transparency.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male03_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-18 with the mission loadout through the tactical return.
+
+Editable Male03.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male03_studio.py and the inputs in trial386.
+312 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Frontal orthographic square realistic face texture headshot for the exact adult fictional cyberpunk soldier in the supplied Arcade portrait. Preserve his warm brown complexion, light angular goatee and neat mustache, strong dark eyebrows, greenish hazel eyes, small marks by the eye and serious lips softly together. Match the dark swept-back top with shaved temples, keep eyes and ears visible. Remove glasses because these are modeled separately. Front facing straight at camera, diffuse evenly balanced white light, neutral gray background, no lettering. Frame tightly from crown down to fully closed high-neck field shirt which covers neck, chest and body. Eyes near 43 percent of frame, lip seam around 67 percent and chin around 78 percent.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The eyeglasses are rounder and the coat shoulder blocks broader than the Arcade artwork.
+Packaged build untested. Next is portrait 04.

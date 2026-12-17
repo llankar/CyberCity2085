@@ -26,7 +26,7 @@ func capture() -> void:
 	var frames := [24,81,131] if proof else range(168)
 	for actor: String in args.slice(1):
 		var path := folder.path_join(actor+("_clay" if clay else ""))
-		if actor not in ["longshot","oracle","null","rook","wraith","male47","female08","male07","male20","male25","female29","female44","female39","female02","female04","female07","female10","female01","female03","female05","female09","female11","female12","female13","female14","female15","female16","female17","female18","female19","female20","female21","female22","female23","female24","female25","female26","female27","female28","female30","female31","female32","female33","female34","female35","female36","female37","female38","female40","female41","female42","female43","female45","female46","female47","female48","female49","female50","male01","male02"] or DirAccess.dir_exists_absolute(path) or DirAccess.make_dir_absolute(path) != OK:
+		if actor not in ["longshot","oracle","null","rook","wraith","male47","female08","male07","male20","male25","female29","female44","female39","female02","female04","female07","female10","female01","female03","female05","female09","female11","female12","female13","female14","female15","female16","female17","female18","female19","female20","female21","female22","female23","female24","female25","female26","female27","female28","female30","female31","female32","female33","female34","female35","female36","female37","female38","female40","female41","female42","female43","female45","female46","female47","female48","female49","female50","male01","male02","male03"] or DirAccess.dir_exists_absolute(path) or DirAccess.make_dir_absolute(path) != OK:
 			push_error("Unknown actor or unavailable output path "+actor)
 			quit(1)
 			return
