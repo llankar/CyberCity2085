@@ -4103,3 +4103,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade shoulder colors and bright collar lamp are more pronounced. Godot retains the facial traces, with subtler lime edges and thicker shoulder straps.
 Source Godot tested for this profile. Next is portrait 36.
+
+### v414 - Arcade agent_male_36
+
+Samurai-76, Sniper-33 and Psi-130 share the Arcade portrait. Asymmetric dark fringe, fine temple traces, olive collar and ochre harness seams carry the Arcade identity into covered storm armor.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male36_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-33 with the mission loadout through the tactical return.
+
+Editable Male36.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male36_studio.py and the inputs in trial414.
+315 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Square orthographic frontal photographic face texture of the exact fictional adult cyberpunk game character in the supplied Arcade portrait. Retain the warm bronze complexion, square jaw, dark stubble, dark brown eyes, and fine vertical dark traces at temple and neck. Keep dark undercut with asymmetric wet side fringe, eyes clearly visible. Balanced neutral white lighting, plain gray background, symmetrical frontal gaze and closed relaxed lips. Frame full crown through fully closed fitted charcoal combat shirt covering shoulders and chest, no lettering.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade collar has larger wrinkles and the hair fans to the side. The Godot collar is more structured and the fringe hangs slightly lower.
+Source Godot tested for this profile. Next is portrait 37.
