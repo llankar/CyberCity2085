@@ -3222,3 +3222,23 @@ side shows the integrated neck plate, layered hair and green eyes. The
 cyan sweep is darker and less broad than the Arcade reference, and the
 jacket retains more of the shared field tailoring. The packaged build
 was not exercised. Next is Arcade portrait 33. Its Blender and GLB export are prepared in trial368 and await Godot review.
+
+### v368 - Arcade agent_female_33
+
+Samurai-256, Sniper-33 and Psi-101 use this shared Arcade portrait.
+The connected mesh carries a long magenta side fringe, one-ear headset,
+cheek markings and wine-lined field jacket with covered arms and chest.
+Two 1080p takes at 24 fps and 168 frames are reproducible through
+res://scenes/female33_studio.tscn and res://tests/studio_takes.gd.
+Sniper-33's Police Records arrival used the assigned mission equipment
+and returned to tactical play. Source Female33.blend is in longshot-studio;
+trial368 holds the inputs and build log. Use Blender 4.5.9 with
+experiments/2d_to_3d/female33_studio.py. 299 matching meshes, 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Create a square orthographic front-facing facial texture portrait for the same fictional adult woman in the supplied Arcade portrait. Preserve her facial identity, warm medium skin, subtle freckles, rust-brown eyes, firm angled eyebrows, narrow nose, shaped closed lips, and thin angular scar or cybernetic cut on her right cheek on the viewer's left. Retain the saturated electric magenta hairline, but pull the fringe and all hair away from the face and both ears. The headset is modeled separately, omit it. Center the facial landmarks symmetrically, head upright, eyes at about 43 percent from the top, mouth seam at 72 percent and chin at 90 percent. Neutral mouth and expression, soft even white light, realistic detailed face, no scene lighting, medium gray background.
+
+Three native handoffs and nine dialogue/mask checks passed. The visible
+neck-to-jacket transition is continuous in the reviewed frames. Fringe
+separation and pink highlights differ from Arcade. Packaged build untested.
+Next is Arcade 34, with Blender export and inputs in trial369.
