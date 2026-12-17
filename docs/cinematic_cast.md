@@ -4121,3 +4121,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade collar has larger wrinkles and the hair fans to the side. The Godot collar is more structured and the fringe hangs slightly lower.
 Source Godot tested for this profile. Next is portrait 37.
+
+### v415 - Arcade agent_male_37
+
+Samurai-187, Sniper-9 and Psi-67 share the Arcade portrait. Ash swept undercut, dark temple mark and modeled gunmetal ear hoop carry the portrait into a matte slate jacket with geometric strap inserts.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male37_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-9 with the mission loadout through the tactical return.
+
+Editable Male37.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male37_studio.py and the inputs in trial415.
+292 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Square orthographic frontal photographic face texture of the exact fictional adult cyberpunk game character in the supplied Arcade portrait. Retain the warm bronze complexion, angular chin, blue gray eyes, dark stubble, dark ash quiff with blond highlights, dark temple blade mark and angular navy neck circuit. Expose both ears and remove the earring temporarily so it can be modeled as geometry. Balanced neutral white lighting with no blue cast, gray background, symmetrical frontal gaze and closed relaxed lips. Frame the full crown through fully closed fitted charcoal combat shirt covering shoulders and chest, no lettering.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade side view shows more of the angled neck circuit and has finer contrast in the hair. The Godot collar covers the lower neck and the frontal take downplays the ear hoop.
+Source Godot tested for this profile. The native capture logged an ObjectDB cleanup warning after the tactical return. Next is portrait 38.
