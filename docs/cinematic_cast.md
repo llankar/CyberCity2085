@@ -3001,3 +3001,25 @@ tests/studio_takes.gd with the female21 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female21_face.png.
 
 Create a square face-only texture for this adult videogame character. Use neutral frontal orthographic diffuse lighting, level gray-blue eyes, relaxed closed mouth, dark blonde hair slicked off forehead. Preserve bronze complexion and strong cheekbones. Crop strictly from hairline to chin, no neck or shoulders visible. Matte gray background at the sides. Skin pores and realistic facial shading.
+
+### v354 - Arcade agent_female_22
+
+Samurai-258, Sniper-56 and Psi-97 use the Arcade 22 face with their
+equipped items. A separately dyed pink tail animates behind a dark
+ear cup. The cyan bar assembly sits over the covered neck and remains
+visible in the game. The collar segment is smaller than the Arcade
+reference and the ponytail needs a softer curve. Artistic sign-off
+pending. Reviewed the GPU arrival for Sniper-56 in Police Records
+and six frames of the final 1080p cut. Both color and clay captures
+contain 168 frames at 24 fps. The nape mask hides the cropped hair mesh as well as the strands to inspect the seam beneath the hair. The original mask failed at frame 42 with seven visible skin rows, one fewer than its valid sample requires.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female22_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female22.blend reopened with 308 matching meshes, packed face and 17
+bones. Run res://scenes/female22_studio.tscn or capture via
+tests/studio_takes.gd with the female22 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female22_face.png.
+
+Square face-only texture of the exact adult fictional woman in this original Arcade game art. Perfect frontal orthographic neutral pose. Preserve cool olive fair complexion, defined cheekbones, angular narrow jaw, dark angled eyebrows, smoky eyeliner and muted neutral lips. Gray teal eyes, very small dark geometric mark beneath viewer-right eye. Pull light platinum hair off the face. Crop from hairline to chin, no neck, no shoulders, no headset. Flat diffuse neutral lighting and gray background, photorealistic skin.

@@ -15,7 +15,7 @@ func review() -> void:
 	root.size = Vector2i(640,360)
 	var skin := marker(Color.RED)
 	var cloth := marker(Color.BLUE)
-	for name in ["longshot","oracle","null","rook","male47","female08","male07","male20","male25","female29","female44","female39","female02","female04","female07","female10","female01","female03","female05","female09","female11","female12","female13","female14","female15","female16","female17","female18","female19","female20","female21"]:
+	for name in ["longshot","oracle","null","rook","male47","female08","male07","male20","male25","female29","female44","female39","female02","female04","female07","female10","female01","female03","female05","female09","female11","female12","female13","female14","female15","female16","female17","female18","female19","female20","female21","female22"]:
 		var shot = load("res://scenes/"+name+"_studio.tscn").instantiate()
 		root.add_child(shot)
 		shot.set_process(false)
@@ -25,7 +25,7 @@ func review() -> void:
 		for part: MeshInstance3D in shot.find_children("*","MeshInstance3D",true,false):
 			# Inspect the neck under removable garments that cover the entire nape.
 			var covers_nape := part.name in ["Rain hood","Hood binding","Hood top seam"]
-			if not part.skin or "Lock" in part.name or "Hair" in part.name or covers_nape:
+			if not part.skin or "Lock" in part.name or "Hair" in part.name or part.name.begins_with("Undercut") or covers_nape:
 				part.hide()
 			else:
 				part.material_override = skin if part == shot.face else cloth
