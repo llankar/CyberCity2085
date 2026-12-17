@@ -731,10 +731,14 @@ def test_west_market_robot_optics_and_ruins(tmp_path):
 
     frame = closing_frame(tmp_path, "wasteland_city_07_burned_market_block.png", "wraith-7",
                           "--west-market", "--return-frame")
-    # Keep both magenta strips readable as the head turns.
-    for x in (750, 960):
-        eye = frame.crop((x, 300, x + 210, 480))
-        assert sum(r > 185 and b > 115 and g < 160 for r, g, b in eye.getdata()) > 260
+    # The wider arrival shot puts both strips above the collar. Check
+    # their length and white core separately so armour glints cannot pass.
+    for left, right in ((875, 936), (943, 1005)):
+        eye = frame.crop((left, 230, right, 280))
+        magenta = [i % eye.width for i, (r, g, b) in enumerate(eye.getdata())
+                   if r > 185 and b > 115 and g < 160]
+        assert len(set(magenta)) >= 25 and len(magenta) >= 120
+        assert sum(min(rgb) > 185 for rgb in eye.getdata()) >= 80
     cap = frame.crop((1430, 200, 1760, 409)).convert("L")
     assert 8 < ImageStat.Stat(cap).stddev[0] < 28
     assert (tmp_path / "shot-tactical.png").is_file()

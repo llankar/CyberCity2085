@@ -4790,3 +4790,34 @@ No full suite, package or artistic sign-off.
 103 targeted tests passed plus 12 after reshaping 15 and verifying 18. 12 native runs.
 LAB/validation439/final/{matched.png,tactical.jpg,robots.mp4}, squad/*.log, regression.log and refit.log. Previous c4ea4c3fd.
 120/175 models, 323/378 starter handoffs. Check stock and distal finger overlap before robot_20 Robot-101.
+
+### v440 - Robot two-hand carbine clearance and recoil
+
+Reposition the robot two-hand grip, change wrist rotation, reduce recoil
+travel and retract the shared plasma carbine stock (including human use).
+Free fists retain the impact test. A supported left hand must now stay on
+the grip during impacts. Check both palms on arrival and during the stride.
+Initial cast check rejected held fingers. Seven arrival cases failed while
+the old palm offset was in use. Replayed all affected cases.
+Use tests/test_studio_native_cast.py -k 'robot or wraith or partial_studio_formation or all_equipped_visuals'.
+441 deselected. Rook passed ten clips via studio_tactical_review.tscn
+--check-profile=rook with --catalogue pointing to current-catalogue.
+Standalone check-only lacks CombatSignals and omitting the catalogue fails.
+Use GPU for studio_robot_fire (dummy renderer material error headless).
+Police Records robot14 through robot19, six Shoot sessions, 30 samples
+each. Minimum stock to chassis plane clearance 11.29 mm in chassis space,
+sampled vertices of 16 finger parts clear handle cores by 1.68 mm in
+prop space. These proxies cannot exclude all triangle intersections.
+Palm drift below 0.000026 and muzzle error 0.001245 in game coordinates.
+Twelve native cast passes including detail, 96 stride samples. Reviewed
+montage and selected shot frames. Stride is eight poses per second,
+volley is half speed, both 1080p24. USB controller and ObjectDB exit
+warnings remain. Full suite, human stock visual regression, role variants,
+performance gap and final artistic acceptance remain open.
+GPU run with CYBERCITY_TEST_STUDIO_GPU=1 on six skipped cases gave
+five passes and a West Market failure. The old crop at y=300 missed the
+eyes at y=240 in the wider shot. Inspected full frame and head. Check
+each strip for length, magenta area and bright core. Fresh retest passed.
+27 passed plus all 6 GPU skips replayed successfully after West Market test repair. 12 native runs and 6 fire checks.
+LAB/validation439/volley/{robots.mp4,fire.jpg}, grip/{tactical.jpg,stride.mp4}, carry-final.log, gpu440.log, west440.log, market.png, west.png, review440b.log. Previous e9d16eed2.
+120/175 models. Next robot_20 Robot-101 and human carbine stock review.

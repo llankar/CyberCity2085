@@ -32,6 +32,25 @@ func run() -> void:
 		for i in 3:
 			await RenderingServer.frame_post_draw
 	var worst := 0.
+	var chassis: Node3D = driver.parts.Chassis
+	var breast := -INF
+	for panel: MeshInstance3D in chassis.find_children("*","MeshInstance3D",false,false):
+		for p: Vector3 in panel.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+			breast = maxf(breast,(panel.transform*p).z)
+	var stock := PackedVector3Array()
+	for p: Vector3 in driver.carry.get_node("ArcShell").mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+		if p.z < -.08:
+			stock.append(p)
+	# Conservative separating plane in the chassis frame. This covers the
+	# rear pad against the torso, not the independently rotating arms.
+	var stock_gap := INF
+	var finger_gap := INF
+	var pads := {}
+	for side in ["L","R"]:
+		for i in 4:
+			var tip: Node3D = driver.hinges["Tip%d%s"%[i,side]]
+			for pad: MeshInstance3D in tip.find_children("*","MeshInstance3D",false,false):
+				pads[pad] = [side,pad.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]]
 	var times := [0.,.05,.10,.15,.20,.22,.26,.30,.39,.45,.50,player.current_animation_length]
 	if "--film" in args:
 		times.clear()
@@ -47,11 +66,23 @@ func run() -> void:
 			quit(1)
 			return
 		var prop: Node3D = driver.carry
+		var local := chassis.global_transform.affine_inverse()*prop.global_transform
+		for p in stock:
+			stock_gap = minf(stock_gap,(local*p).z-breast)
+		for pad: MeshInstance3D in pads:
+			var relative := prop.global_transform.affine_inverse()*pad.global_transform
+			for p: Vector3 in pads[pad][1]:
+				var q := relative*p
+				# Sample the interior of each handle in prop space, in metres.
+				var gap := maxf(absf(q.x)-.017,absf(q.z-.225)-.014)
+				if pads[pad][0] == "R":
+					gap = maxf(absf(q.x)-.016,absf(q.z-.344*q.y)-.016)
+				finger_gap = minf(finger_gap,maxf(gap,absf(q.y)-.029))
 		if not prop.visible or prop.get_meta("item_id") != "plasma_carbine":
 			quit(1)
 			return
-		var left: Vector3 = driver.parts.ForearmL.to_global(Vector3(0,-.415,0))
-		var right: Vector3 = driver.parts.ForearmR.to_global(Vector3(0,-.415,0))
+		var left: Vector3 = driver.parts.ForearmL.to_global(Vector3(0,-driver.GRIP_REACH,0))
+		var right: Vector3 = driver.parts.ForearmR.to_global(Vector3(0,-driver.GRIP_REACH,0))
 		worst = maxf(worst,maxf(left.distance_to(prop.to_global(Vector3(0,0,.225))),right.distance_to(prop.global_position)))
 		if t == .22:
 			var tip: Vector3 = prop.to_global(Vector3(0,.065,.426))
@@ -71,7 +102,9 @@ func run() -> void:
 				return
 			frame += 1
 	print("PALM_DRIFT ",worst)
+	print("CLEARANCE_MM ",stock_gap*1000," ",finger_gap*1000," ",pads.size())
+	var clear := is_finite(stock_gap) and stock_gap > .002 and is_finite(finger_gap) and finger_gap > 0. and pads.size() >= 8
 	scene.queue_free()
 	await process_frame
 	await process_frame
-	quit(0 if worst < .002 else 1)
+	quit(0 if worst < .002 and clear else 1)

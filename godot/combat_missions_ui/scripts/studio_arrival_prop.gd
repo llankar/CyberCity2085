@@ -101,7 +101,7 @@ static func crest(tool: SurfaceTool, item: String, accent: Color) -> void:
 	for i in 3:
 		var x := span-16.-16.*i
 		panel(tool,[Vector2(x,61-h),Vector2(x+7,61-h),Vector2(x+7,71+h),Vector2(x,71+h)],25,accent if i==1 else steel)
-	if item in ["sniper_rifle","pulse_rifle","plasma_carbine","combat_shotgun"]:
+	if item in ["sniper_rifle","pulse_rifle","combat_shotgun"]:
 		panel(tool,[Vector2(-174,16),Vector2(-29,55),Vector2(-22,95),Vector2(-146,95),Vector2(-174,77)],22,dark)
 		panel(tool,[Vector2(-151,51),Vector2(-73,72),Vector2(-59,88),Vector2(-144,88)],24,steel)
 	if item == "sniper_rifle":
@@ -115,8 +115,10 @@ static func plasma_housing(tool: SurfaceTool, glow: Color) -> void:
 	var casing := Color("#374757")
 	var alloy := Color("#8295a1")
 	# Raised cheek pad, stepped charge indicator and a recessed power cell.
-	panel(tool,[Vector2(-176,16),Vector2(-160,22),Vector2(-160,94),Vector2(-176,87)],26,carbon)
-	panel(tool,[Vector2(-149,96),Vector2(-126,107),Vector2(-59,107),Vector2(-47,94)],21,casing)
+	panel(tool,[Vector2(-136,16),Vector2(-29,55),Vector2(-22,95),Vector2(-116,95),Vector2(-136,77)],22,carbon)
+	panel(tool,[Vector2(-124,51),Vector2(-73,72),Vector2(-59,88),Vector2(-119,88)],24,alloy)
+	panel(tool,[Vector2(-141,16),Vector2(-126,22),Vector2(-126,94),Vector2(-141,87)],26,carbon)
+	panel(tool,[Vector2(-122,96),Vector2(-105,107),Vector2(-59,107),Vector2(-47,94)],21,casing)
 	panel(tool,[Vector2(-34,105),Vector2(84,105),Vector2(74,114),Vector2(-26,114)],14,carbon)
 	for i in 5:
 		var z := -22.+i*17.

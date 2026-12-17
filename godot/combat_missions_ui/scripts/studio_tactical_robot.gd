@@ -4,6 +4,7 @@ const Legs = preload("res://scripts/studio_stride.gd")
 const Studio = preload("res://scripts/wraith_studio.gd")
 const SHARED_ITEMS = preload("res://scripts/studio_arrival_prop.gd").SHARED_ITEMS
 const SCALE := 1.25
+const GRIP_REACH := .452
 var player: AnimationPlayer
 var studio_model: Node3D
 var source: Skeleton3D
@@ -201,7 +202,7 @@ func brace_rifle(phase: float, walking: bool) -> void:
 	# when the body leans into cover or the walking clip is sampled directly.
 	var chassis: Node3D = parts.Chassis
 	var frame := Basis(Vector3.UP,1.29)*Basis(Vector3.RIGHT,.22)
-	var palm := Vector3(-.133,-.46,.329)
+	var palm := Vector3(-.133,-.46,.368)
 	if action_visual:
 		# Match the clip's release at 0.22 seconds. Leave the torso and
 		# lower-body animation on the original catalogue tracks.
@@ -211,7 +212,7 @@ func brace_rifle(phase: float, walking: bool) -> void:
 		var kick := smoothstep(.22,.26,t)-smoothstep(.26,.39,t)
 		var forward := (chassis.global_basis.inverse()*source.global_basis).orthonormalized()
 		frame = frame.slerp(forward*Basis(Vector3.RIGHT,-.062*kick),aim)
-		palm = palm.lerp(Vector3(-.062,-.27,.344-.032*kick),aim)
+		palm = palm.lerp(Vector3(-.017,-.29,.418-.018*kick),aim)
 	if walking:
 		palm += Vector3(.012*sin(phase),.009*sin(2.*phase),.012*cos(phase))
 	var size := 1.58
@@ -223,11 +224,13 @@ func brace_rifle(phase: float, walking: bool) -> void:
 		var ray := goal-arm.position
 		var axis := ray.normalized()
 		var upper := forearm.position.length()
-		var along := (upper*upper-.415*.415+ray.length_squared())/(2.*ray.length())
+		var along := (upper*upper-GRIP_REACH*GRIP_REACH+ray.length_squared())/(2.*ray.length())
 		var pole := Vector3(.7 if left else -.7,-1.,-.12)
 		var elbow := axis*along+pole.slide(axis).normalized()*sqrt(maxf(0.,upper*upper-along*along))
 		arm.global_basis = chassis.global_basis*Basis(Quaternion(Vector3.DOWN,elbow.normalized()))
-		forearm.global_basis = chassis.global_basis*Basis(Quaternion(Vector3.DOWN,(ray-elbow).normalized()))
+		var wrist_y := (elbow-ray).normalized()
+		var wrist_x := wrist_y.cross(frame.y).normalized()
+		forearm.global_basis = chassis.global_basis*Basis(wrist_x,wrist_y,wrist_x.cross(wrist_y))
 	var local := source.global_transform.affine_inverse()*chassis.global_transform
 	arrival_transform = Transform3D(local.basis.orthonormalized()*frame*size,local*palm)
 
@@ -239,6 +242,8 @@ func pose_hands(phase: float, walking: bool, weight: float) -> void:
 		var beat := phase + (PI if side == "R" else 0.)
 		var held := holding and (side == "R" or shared_grip())
 		var relax := .0
+		if shared_grip():
+			relax = 1.22
 		if not held:
 			if walking:
 				relax = .68+.16*sin(beat-.35)

@@ -432,8 +432,15 @@ static func check_impact(scene, key: String, driver: Node, player: AnimationPlay
 				return false
 		if i == 7 and not robot and driver.face.get_blend_shape_value(driver.blink_index) < .95:
 			return false
-		if i == 7 and robot and absf(driver.hinges.Digit3L.rotation.z) > .01:
-			return false
+		if robot:
+			# A free fist closes on impact. A hand around the carbine must
+			# maintain the original bend and both weapon contacts instead.
+			if driver.shared_grip():
+				if finger < 1. or absf(driver.hinges.Digit3L.rotation.z-finger) > .01 or not check_carry(driver):
+					push_error("Lost two-hand grip during impact "+key)
+					return false
+			elif i == 7 and absf(driver.hinges.Digit3L.rotation.z) > .01:
+				return false
 	player.advance(length/32.+.01)
 	field.sync_environment_actor(scene._unit_tokens,key)
 	player.advance(0)
@@ -460,9 +467,10 @@ static func check_carry(driver: Node) -> bool:
 		return false
 	var palm: Vector3
 	if driver is Robot:
-		palm = driver.parts.ForearmR.to_global(Vector3(0,-.415,0))
-		if not driver.action_visual and prop.get_meta("item_id") in Robot.SHARED_ITEMS:
-			var support: Vector3 = driver.parts.ForearmL.to_global(Vector3(0,-.415,0))
+		var anchor := Vector3(0,-Robot.GRIP_REACH if driver.shared_grip() else -.415,0)
+		palm = driver.parts.ForearmR.to_global(anchor)
+		if driver.shared_grip():
+			var support: Vector3 = driver.parts.ForearmL.to_global(anchor)
 			if support.distance_to(prop.to_global(Vector3(0,0,.225))) > .002:
 				push_error("Robot support hand drifted from carbine")
 				return false

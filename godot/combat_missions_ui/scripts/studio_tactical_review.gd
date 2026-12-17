@@ -509,7 +509,8 @@ func capture_cycle(stage: SubViewport, camera: Camera3D, actor: Node3D,
 			show_arrival_prop(driver)
 			if driver is Robot:
 				var arm: Node3D = driver.parts.ForearmL if row == 2 else driver.parts.ForearmR
-				var palm := arm.to_global(Vector3(0,-.415,0))
+				var reach := Robot.GRIP_REACH if driver.shared_grip() else .415
+				var palm := arm.to_global(Vector3(0,-reach,0))
 				camera.position = palm + Vector3(0,.22,1.24)
 				camera.look_at(palm)
 			elif hands:

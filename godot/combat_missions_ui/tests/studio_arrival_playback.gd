@@ -218,7 +218,14 @@ func run() -> void:
 		if RobotProfiles.MODELS.has(name_tag):
 			var forearm: Node3D = intro.driver.parts.ForearmR
 			var source: Skeleton3D = intro.driver.source
-			var palm := source.to_local(forearm.to_global(Vector3(0,-.415,0)))
+			var reach := RobotProfiles.GRIP_REACH if intro.driver.shared_grip() else .415
+			var palm := source.to_local(forearm.to_global(Vector3(0,-reach,0)))
+			if intro.driver.shared_grip():
+				var hand: Vector3 = intro.driver.parts.ForearmL.to_global(Vector3(0,-reach,0))
+				if hand.distance_to(prop.to_global(Vector3(0,0,.225))) > .002:
+					push_error("Detached support hand in robot arrival")
+					quit(1)
+					return
 			var bounds := robot_prop_bounds(prop,source)
 			# Check overlap and enough exposed silhouette for the side shot.
 			if not bounds.has_point(palm) or bounds.end.z-palm.z < .22:
