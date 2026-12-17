@@ -2629,3 +2629,26 @@ tests/studio_takes.gd with the female04 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female04_face.png.
 
 Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of pine green eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve light olive complexion, oval silhouette, gently broad cheekbones, small rounded chin, defined nose, dark subtle eyebrows and neutral brick pink lips. Pull all dark hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing.
+
+### v330 - Arcade agent_female_07
+
+Female Echo, Samurai-92 and Psi-62 use this Arcade face with their
+equipped items. The hood is a solid shell with sewn binding and a top
+seam. It follows the head. The strands use two merged hair batches with
+sway shapes. The hood stands more upright than the portrait and has
+fewer folds. Artistic sign-off pending. Reviewed the GPU arrival for
+Echo in Police Records. Both captures contain 168 frames at 24 fps and
+1920x1080. The rear nape test excludes the hood to expose the underlying
+transition, with separate geometry and published visual evidence of the
+hood itself.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female07_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female07.blend reopened with 275 matching meshes, packed face and 17
+bones. Run res://scenes/female07_studio.tscn or capture via
+tests/studio_takes.gd with the female07 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female07_face.png.
+
+Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of storm gray eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve fair warm olive complexion, angular cheeks, softly tapered chin, dark smoky eye makeup, defined straight bridge and neutral dusty rose lips. Pull all dark ash brown hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing, no hood.
