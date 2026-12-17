@@ -3405,3 +3405,21 @@ covering the portrait 40 with the default unfiltered suite. The layered
 breastplate and ponytail still differ from the Arcade reference.
 Packaged build untested. Next is portrait 42, whose Blender source and
 inputs are in trial376. A separate export for portrait 43 is in trial377.
+
+### v376 - Arcade agent_female_42
+
+Samurai-26, Sniper-76 and Psi-13 share the Arcade portrait. The model adds a draped teal scarf, paired radio cups and a two-tone crop over covered field armor.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/female42_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-76 with the mission loadout through the tactical return.
+
+Editable Female42.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/female42_studio.py and the inputs in trial376.
+292 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Square neutral frontal orthographic headshot to fit a 3D face texture, exact adult fictional cyberpunk soldier from the supplied Arcade portrait. Preserve pale warm skin, green-blue irises, dark ambitious brows, small freckles on the high cheekbones and softly closed lips. Show short hair with teal and pink dye only at the hairline, held away from both eyes and cheeks, ears visible with no headphones because those are separately modeled. Eyes at about 43 percent of frame, closed lip seam around 67 percent and chin around 78 percent. Crop tightly at the top of a fully closed high-neck field shirt which covers her neck and body. Ordinary diffuse white studio light, plain medium-gray ground, no text.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The hair crest has a sharper silhouette than Arcade and the scarf is less voluminous.
+Packaged build untested. Next is portrait 43.
