@@ -2914,3 +2914,25 @@ tests/studio_takes.gd with the female17 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female17_face.png.
 
 Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of storm blue eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve light tan complexion, long angular oval, pronounced cheekbones, small pointed chin, dark shaped eyebrows, blue-gray eyeliner and neutral brick lips. Pull all dark ash blonde hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing or jewelry.
+
+### v346 - Arcade agent_female_18
+
+Samurai-12, Sniper-46 and Psi-25 use the Arcade 18 face with their
+equipped items. The brushed metal ear cup is attached to the head,
+with a separate pivot and a crimson ponytail that sways during turns.
+The covered jacket retains the warm brown straps. The ponytail remains
+less irregular than the illustration and the collar is high. Artistic
+sign-off pending. Reviewed the GPU arrival for Sniper-46 in Police
+Records and six frames of the final 1080p cut. Both color and clay
+captures contain 168 frames at 24 fps.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female18_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female18.blend reopened with 306 matching meshes, packed face and 17
+bones. Run res://scenes/female18_studio.tscn or capture via
+tests/studio_takes.gd with the female18 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female18_face.png.
+
+Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of storm blue eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve fair warm complexion, angular oval, pronounced cheekbones, small pointed chin, dark shaped eyebrows, blue-gray eyeliner and neutral brick lips. Pull all vivid crimson hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing, no headset or jewelry.

@@ -89,13 +89,13 @@ static func sway(locks: Array[MeshInstance3D], weight: float, veil: float) -> vo
 static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial, lip_center: Vector2, span: float) -> MeshInstance3D:
 	# The raincoat family shares the same cloth layers and seam names.
 	var slate := filename == "male47_studio.glb"
-	var magenta := filename in ["female08_studio.glb","female03_studio.glb","female13_studio.glb"]
+	var magenta := filename in ["female08_studio.glb","female03_studio.glb","female13_studio.glb","female18_studio.glb"]
 	var fuchsia := filename in ["female03_studio.glb","female13_studio.glb"]
 	var violet := filename in ["female29_studio.glb","female39_studio.glb","female07_studio.glb","female09_studio.glb","female17_studio.glb"]
 	var receiver := filename in ["female02_studio.glb","female10_studio.glb","female01_studio.glb","female11_studio.glb","female12_studio.glb","female13_studio.glb","female16_studio.glb"]
 	var platinum := filename in ["female01_studio.glb","female05_studio.glb","female11_studio.glb","female16_studio.glb"]
 	var ash := filename in ["female05_studio.glb","female15_studio.glb"]
-	var twin_braids := filename == "female17_studio.glb"
+	var cool_iris := filename in ["female17_studio.glb","female18_studio.glb"]
 	var silver_headset := filename == "female16_studio.glb"
 	var burgundy := filename == "female15_studio.glb"
 	var lime := filename in ["female44_studio.glb","female04_studio.glb","female14_studio.glb"]
@@ -176,6 +176,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					ocular.set_shader_parameter("pigment",Vector3(.17,.22,.28))
 				elif receiver and not fuchsia:
 					ocular.set_shader_parameter("pigment",Vector3(.09,.33,.31))
+				elif cool_iris:
+					ocular.set_shader_parameter("pigment",Vector3(.12,.25,.35))
 				elif lime:
 					ocular.set_shader_parameter("pigment",Vector3(.14,.28,.049))
 				elif fuchsia:

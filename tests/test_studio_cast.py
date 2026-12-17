@@ -838,7 +838,7 @@ def studio_mask_log(view):
         pytest.skip("Godot is required")
     result = subprocess.run(
         [engine, "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()), "--audio-driver", "Dummy",
-         "--quit-after", "4910", "--fixed-fps", "24",
+         "--quit-after", "5090", "--fixed-fps", "24",
          "--script", f"res://tests/studio_{view}.gd"],
         capture_output=True, text=True, timeout=120,
     )
@@ -850,7 +850,7 @@ def studio_mask_log(view):
 @pytest.mark.skipif(os.getenv("CYBERCITY_TEST_STUDIO_GPU") != "1", reason="requires GPU display")
 def test_studio_lips_close_during_dialogue_pauses():
     log = studio_mask_log("lips")
-    assert "LIP_PAUSES_OK" in log and log.count("LIPS ") == 27, log
+    assert "LIP_PAUSES_OK" in log and log.count("LIPS ") == 28, log
     assert "PAUSES female08 " in log and "PAUSES male47 " in log, log
     for actor, count in {"longshot": 105, "oracle": 102, "null": 108, "rook": 92}.items():
         assert f"PAUSES {actor} {count} max=" in log, log
@@ -861,8 +861,8 @@ def test_studio_lips_close_during_dialogue_pauses():
 def test_studio_clothing_covers_humans_through_dialogue(view):
     log = studio_mask_log(view)
     if view == "coverage":
-        assert log.count(" peak=0") == 27, log
-    for actor in ("longshot", "rook", "oracle", "null", "male47", "female08", "male07", "male20", "male25", "female29", "female44", "female39", "female02", "female04", "female07", "female10", "female01", "female03", "female05", "female09", "female11", "female12", "female13", "female14", "female15", "female16", "female17"):
+        assert log.count(" peak=0") == 28, log
+    for actor in ("longshot", "rook", "oracle", "null", "male47", "female08", "male07", "male20", "male25", "female29", "female44", "female39", "female02", "female04", "female07", "female10", "female01", "female03", "female05", "female09", "female11", "female12", "female13", "female14", "female15", "female16", "female17", "female18"):
         expected = f"COVERAGE {actor} control=" if view == "coverage" else f"NAPE {actor} 168"
         assert expected in log, log
 
