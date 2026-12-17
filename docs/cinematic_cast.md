@@ -3441,3 +3441,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The ponytail and headset remain more compact than the Arcade silhouettes.
 Packaged build untested. Next is portrait 45. Portrait 44 is already covered.
+
+### v378 - Arcade agent_female_45
+
+Samurai-4, Sniper-147 and Psi-102 share the Arcade portrait. The model adds an ash side sweep, crimson cheek markings, ear studs and layered red-trimmed field gear.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/female45_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-147 with the mission loadout through the tactical return.
+
+Editable Female45.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/female45_studio.py and the inputs in trial378.
+298 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Frontal orthographic square face texture headshot for the exact adult fictional CyberCity arcade soldier in the provided portrait. Match the warm complexion, freckles, hazel-brown eyes, firm angled eyebrows, thin red angular cheek stripes and defined softly closed red-brown lips. Preserve pale ash-brown short sweep at the hairline, with the longer fringe temporarily swept away so the forehead, eyes, ears and cheeks are clear. Head upright and facing camera, neutral expression, white diffuse balanced light, plain medium gray background. Tight crop to the top of a fully closed high-neck field shirt covering neck and body. Eyes near 43 percent of frame, lip seam around 67 percent and chin around 78 percent. No text.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade fringe is fuller and the jacket has a sharper collar break. The new outfit covers the arms and torso.
+Packaged build untested. Next is portrait 46.
