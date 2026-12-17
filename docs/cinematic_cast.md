@@ -3356,3 +3356,29 @@ shows the neckline and jacket layering. The fringe is still less fine
 and the ponytail more upright than Arcade. Packaged build untested.
 Portrait 39 is already covered. Next is portrait 40 with the Blender
 export and inputs in trial374.
+
+### v374 - Arcade agent_female_40
+
+Samurai-48, Sniper-5 and Psi-36 share the Arcade portrait. The model
+adds a short indigo sweep, slim earrings, cyan collar inlays and a
+fully covered quilted field jacket. The two takes are 1920x1080, 24 fps
+and 168 frames. Reproduce in Godot with res://scenes/female40_studio.tscn
+and res://tests/studio_takes.gd. The native Police Records capture shows
+Sniper-5 with the assigned equipment and the return to tactical view.
+
+Editable Female40.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/female40_studio.py and the inputs in trial374. 299
+mesh names match the runtime GLB, and the rig has 17 bones. ImageGen prompt
+used with the real Arcade portrait:
+
+> Orthographic square headshot texture reference for the exact fictional adult cyberpunk soldier in the provided Arcade game portrait. Warm skin, serious blue-gray eyes, lower tapered jaw, full lips lightly touching, fine freckles, small mole by the cheek, short dark blue hair swept right with all strands held back so both ears and the full forehead and face are visible. Tight crop from crown to the top of a fully closed high-neck field shirt covering her neck and body. Orthographic camera straight on, head upright, eyes at about 43 percent of frame, lip seam around 67 percent and chin around 78 percent. Soft balanced white lighting, plain medium gray background, realistic fine skin, no text.
+
+All three native handoffs and the three targeted mask checks passed.
+For a focused check, run Godot with --path godot/combat_missions_ui
+--fixed-fps 24 --quit-after 200 --script res://tests/studio_lips.gd --
+female40. Substitute studio_coverage.gd or studio_nape.gd for clothing
+and neck checks. All three scripts rejected an unknown name. Omitting
+the names uses the complete cast as before. Full GPU regression is
+scheduled before publishing the group. The collar light is less bright
+and the fringe is shorter and heavier near the temple than Arcade.
+Packaged build untested. Next is portrait 41 in trial375.
