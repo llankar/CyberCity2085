@@ -128,7 +128,7 @@ def test_cast_turntable_renders_four_distinct_full_cast_views(tmp_path):
 
     engine = review.find_godot_executable()
     catalogue = Path(os.environ.get(
-        "CYBERCITY_DEV_3D_CATALOGUE", "E:/CyberCity2085-3d-runtime/current-catalogue"
+        "CYBERCITY_DEV_3D_CATALOGUE", "E:/CyberCity2085/3D/current-catalogue"
     ))
     if not engine or not (catalogue / "actors_3d/individual").is_dir():
         pytest.skip("Godot and the native actor catalogue are required")

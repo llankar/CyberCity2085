@@ -1,5 +1,5 @@
 param(
-    [string]$Godot = 'E:\Godot\Godot_v4.6.3\Godot_v4.6.3-stable_win64_console.exe',
+    [string]$Godot = 'E:\CyberCity2085\Outils\Godot_v4.6.3\Godot_v4.6.3-stable_win64_console.exe',
     [string]$Map = 'wasteland_outdoor_01_dust_road_ambush',
     [string]$Size = '2560x1440',
     [int]$Frames = 2400,

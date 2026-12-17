@@ -11,7 +11,7 @@ def test_longshot_closeup_loads_native_scene():
     executable = find_godot_executable()
     catalogue = Path(os.environ.get(
         "CYBERCITY_DEV_3D_CATALOGUE",
-        "E:/CyberCity2085-3d-runtime/current-catalogue",
+        "E:/CyberCity2085/3D/current-catalogue",
     ))
     model = catalogue / "actors_3d/individual/agent_diverse_04_trench_sniper.glb"
     if not executable or not model.is_file():

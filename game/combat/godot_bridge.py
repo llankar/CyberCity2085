@@ -149,7 +149,7 @@ def _installed_3d_map(root: Path, map_path: str) -> str | None:
     return None
 
 
-_DEFAULT_DEV_3D_CATALOGUE = "E:/CyberCity2085-3d-runtime/current-catalogue"
+_DEFAULT_DEV_3D_CATALOGUE = "E:/CyberCity2085/3D/current-catalogue"
 
 
 def resolve_3d_map(map_path: str) -> str | None:
@@ -666,6 +666,9 @@ def _godot_installation_roots() -> list[Path]:
     """Bounded portable-install locations; never recursively scan user disks."""
     roots = [Path("tools/godot"), Path("bin/godot")]
     if os.name == "nt":
+        local = Path("E:/CyberCity2085/Outils/Godot_v4.6.3")
+        if (local / "Godot_v4.6.3-stable_win64.exe").is_file():
+            return [local]
         roots.extend(Path(f"{drive}:/Godot") for drive in string.ascii_uppercase)
         for key in ("PROGRAMFILES", "LOCALAPPDATA"):
             if os.environ.get(key):

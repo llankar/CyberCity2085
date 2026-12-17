@@ -1,5 +1,9 @@
 # CODEX — registre persistant
 
+- STORAGE DONE 2026-12-17. E:/CyberCity2085 contains 3D, Atelier (linked Git worktree), Outils, References and Builds. Main checkout, saves and SourceAssets remain on D:. Old runtime and worktree paths are compatibility junctions. Never recursively clear those paths. See E:/CyberCity2085/LISEZ-MOI.txt.
+- Updated portable_catalogue.py, godot_bridge.py, launch_windows.bat, Windows build and benchmark, roster audit, studio test defaults and the Atelier M43 runner. Retained the historical 3d-lab input mapping. Tests and evidence under E:/CyberCity2085/Inventaire. Run verifier.py, portable_catalogue.py --check (122 IDs, 92 files, 260 actors), pytest tests/test_local_studio_paths.py tests/test_release_packaging.py tests/test_godot_combat_bridge.py (49 passed, 2 skipped, 1 failed). Atelier pytest tests/test_local_studio_paths.py tests/test_m43_portrait.py with M43_FORMS and M43_REFINEMENT set to 3D/studio-tools/validation441/m43-fresh/a2-baseline and a2 respectively (8 passed). Blender 4.5.9 opened Female07.blend (277 objects). Godot 4.6.3 detected. No new build, gameplay or artistic validation.
+- TODO. test_studio_profiles_follow_arcade_for_all_recruits fails with female31 for female Rook on the original main bridge at a73d995f4 too. Check intended profile selection before changing it. Portrait goal remains paused.
+
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
 **Goal cinema et tactique v423**. Checkpoints locaux uniquement, sans push. Historique conserve dans cinematic_goal_git.

@@ -66,6 +66,6 @@ def write_inventory(path, studio_root):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('path', type=Path)
-    parser.add_argument('--studio-root', type=Path, default=Path('E:/CyberCity2085-3d-runtime'))
+    parser.add_argument('--studio-root', type=Path, default=Path('E:/CyberCity2085/3D'))
     args = parser.parse_args()
     write_inventory(args.path, args.studio_root)

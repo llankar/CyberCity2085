@@ -9,9 +9,12 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+if (-not $GodotExecutable) {
+    $GodotExecutable = "E:\CyberCity2085\Outils\Godot_v4.6.3\Godot_v4.6.3-stable_win64.exe"
+}
 $ProjectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 if (-not $Skip3DMaps -and -not $ScratchRoot) {
-    $ScratchRoot = "E:\CyberCity2085-builds"
+    $ScratchRoot = "E:\CyberCity2085\Builds"
     New-Item -Path $ScratchRoot -ItemType Directory -Force | Out-Null
 }
 $BuildOutput = [System.IO.Path]::GetFullPath((Join-Path $ProjectRoot $OutputDirectory))

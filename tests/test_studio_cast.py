@@ -23,7 +23,7 @@ def test_sleeve_covers_deltoid(tmp_path, actor, phase, box):
 
     engine = find_godot_executable()
     catalogue = Path(os.environ.get(
-        "CYBERCITY_DEV_3D_CATALOGUE", "E:/CyberCity2085-3d-runtime/current-catalogue"
+        "CYBERCITY_DEV_3D_CATALOGUE", "E:/CyberCity2085/3D/current-catalogue"
     ))
     if not engine or not (catalogue / "actors_3d/individual").is_dir():
         pytest.skip("Godot and the native actor catalogue are required")
@@ -65,7 +65,7 @@ def test_wraith_walking_armour_exposure(tmp_path, battle):
 
     engine = find_godot_executable()
     catalogue = Path(os.environ.get(
-        "CYBERCITY_DEV_3D_CATALOGUE", "E:/CyberCity2085-3d-runtime/current-catalogue"
+        "CYBERCITY_DEV_3D_CATALOGUE", "E:/CyberCity2085/3D/current-catalogue"
     ))
     if not engine or not (catalogue / "actors_3d/individual").is_dir():
         pytest.skip("Godot and the native actor catalogue are required")
@@ -104,7 +104,7 @@ def test_longshot_rear_yoke_retains_grain_under_rim_light(tmp_path):
 
     engine = find_godot_executable()
     catalogue = Path(os.environ.get(
-        "CYBERCITY_DEV_3D_CATALOGUE", "E:/CyberCity2085-3d-runtime/current-catalogue"
+        "CYBERCITY_DEV_3D_CATALOGUE", "E:/CyberCity2085/3D/current-catalogue"
     ))
     if not engine or not (catalogue / "actors_3d/individual").is_dir():
         pytest.skip("Godot and the native actor catalogue are required")
@@ -134,7 +134,7 @@ def test_studio_fall_contacts(tmp_path):
 
     engine = find_godot_executable()
     catalogue = Path(os.environ.get(
-        "CYBERCITY_DEV_3D_CATALOGUE", "E:/CyberCity2085-3d-runtime/current-catalogue"
+        "CYBERCITY_DEV_3D_CATALOGUE", "E:/CyberCity2085/3D/current-catalogue"
     ))
     if not engine or not (catalogue / "actors_3d/individual").is_dir():
         pytest.skip("Godot and the native actor catalogue are required")
@@ -170,7 +170,7 @@ def numbered_recruits():
 def test_tactical_recruit_rig(profile):
     engine = find_godot_executable()
     catalogue = Path(os.environ.get(
-        "CYBERCITY_DEV_3D_CATALOGUE", "E:/CyberCity2085-3d-runtime/current-catalogue"
+        "CYBERCITY_DEV_3D_CATALOGUE", "E:/CyberCity2085/3D/current-catalogue"
     ))
     if not engine or not (catalogue / "actors_3d/individual").is_dir():
         pytest.skip("Godot and the native actor catalogue are required")
@@ -192,7 +192,7 @@ def test_tactical_recruit_rig(profile):
 def test_tactical_studio_rigs():
     engine = find_godot_executable()
     catalogue = Path(os.environ.get(
-        "CYBERCITY_DEV_3D_CATALOGUE", "E:/CyberCity2085-3d-runtime/current-catalogue"
+        "CYBERCITY_DEV_3D_CATALOGUE", "E:/CyberCity2085/3D/current-catalogue"
     ))
     if not engine or not (catalogue / "actors_3d/individual").is_dir():
         pytest.skip("Godot and the native actor catalogue are required")
@@ -2650,7 +2650,7 @@ def test_arrival_glove_covers_thumb_web(tmp_path, agent):
 
     engine = find_godot_executable()
     catalogue = Path(os.environ.get(
-        "CYBERCITY_DEV_3D_CATALOGUE", "E:/CyberCity2085-3d-runtime/current-catalogue"
+        "CYBERCITY_DEV_3D_CATALOGUE", "E:/CyberCity2085/3D/current-catalogue"
     ))
     if not engine or not (catalogue / "actors_3d/individual").is_dir():
         pytest.skip("Godot and the native actor catalogue are required")
