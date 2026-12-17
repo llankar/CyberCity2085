@@ -4139,3 +4139,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade side view shows more of the angled neck circuit and has finer contrast in the hair. The Godot collar covers the lower neck and the frontal take downplays the ear hoop.
 Source Godot tested for this profile. The native capture logged an ObjectDB cleanup warning after the tactical return. Next is portrait 38.
+
+### v416 - Arcade agent_male_38
+
+Samurai-176, Sniper-45 and Psi-27 share the Arcade portrait. Ash swept pompadour, cheek scars, ceramic ear plug and ribbed gold buckles carry the Arcade identity in fully covered armor.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male38_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-45 with the mission loadout through the tactical return.
+
+Editable Male38.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male38_studio.py and the inputs in trial416.
+296 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Square orthographic frontal photographic face texture of the exact fictional adult cyberpunk game character in the supplied Arcade portrait. Retain the warm complexion, angular chin, blue-gray eyes, fine cheek scars, dark short stubble and ash brown swept pompadour with lighter tips. Remove the ear plug temporarily to expose both ears for modeling. Balanced neutral white lighting, gray background, symmetrical frontal gaze and closed relaxed lips. Frame the full crown through fully closed fitted charcoal combat shirt covering shoulders and chest, no lettering.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade buckles are larger and brighter. The Godot hairstyle is narrower with less visible ash contrast under the shot lighting.
+Source Godot tested for this profile. Next is portrait 39.
