@@ -3959,3 +3959,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade collar flares farther and its cyan edge is brighter. Godot uses a heavier shoulder silhouette and a longer visible fringe.
 Source Godot tested for this profile. Next is portrait 28.
+
+### v406 - Arcade agent_male_28
+
+Samurai-6, Sniper-6 and Psi-328 share the Arcade portrait. The lime collar, dark swept quiff, goatee, face circuitry and status lights carry the Arcade identity into covered tactical armor.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male28_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-6 with the mission loadout through the tactical return.
+
+Editable Male28.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male28_studio.py and the inputs in trial406.
+316 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Square orthographic frontal photographic face texture of exactly the fictional adult cyberpunk game character in the supplied Arcade portrait. Retain the broad temples, dark beard and goatee, warm olive complexion, brown eyes, brow shape and sparse dark facial and neck circuitry. Retain the short dark blue-black thick combed-back undercut. Soft neutral white lighting without colored gels, neutral gray background, symmetrical frontal gaze and closed relaxed lips. Full crown through fully closed fitted graphite combat shirt covering shoulders and chest, no lettering. Eye line near 43 percent, lip seam near 65 percent, chin near 78 percent.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade collar is greener and more open. The Godot scene emphasizes gold-green under warm light and covers more of the neck markings.
+Source Godot tested for this profile. Next is portrait 29.
