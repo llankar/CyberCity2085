@@ -4211,3 +4211,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade armor has heavier plating and more prominent amber light. The Godot closeup uses narrower bronze accents and a flexible textile base.
 Source Godot tested. The native capture logged an ObjectDB cleanup warning after return. Next is portrait 42.
+
+### v420 - Arcade agent_male_42
+
+Samurai-102, Sniper-14 and Psi-53 share the Arcade portrait. Smoked lenses, ear cuff, cheek markings and teal shoulder trim carry the Arcade identity into fully covered oilskin armor.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male42_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-14 with the mission loadout through the tactical return.
+
+Editable Male42.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male42_studio.py and the inputs in trial420.
+314 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Frontal square orthographic realistic face texture reference matching this fictional male Arcade agent. Preserve angular jaw, close dark beard, olive complexion, trimmed swept undercut, small cheek markings and neutral expression. Remove glasses and earrings to expose eyes and ears for separate 3D geometry. Neutral gray background and soft white light, no teal cast. Closed lips, straight gaze, full crown to closed charcoal field shirt with covered shoulders. No text.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade glasses are more angular and the collar flares farther out. Godot retains the tinted lenses with a rounder outline and subtler teal trim.
+Source Godot tested for this profile. Next is portrait 43.
