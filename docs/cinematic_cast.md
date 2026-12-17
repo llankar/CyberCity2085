@@ -3459,3 +3459,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade fringe is fuller and the jacket has a sharper collar break. The new outfit covers the arms and torso.
 Packaged build untested. Next is portrait 46.
+
+### v379 - Arcade agent_female_46
+
+Samurai-45, Sniper-16 and Psi-23 share the Arcade portrait. The model adds a platinum ponytail with rose ends, modeled hair clips, crimson face markings and amber field hardware over a covered jacket.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/female46_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-16 with the mission loadout through the tactical return.
+
+Editable Female46.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/female46_studio.py and the inputs in trial379.
+306 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Exact adult CyberCity fictional soldier from provided Arcade portrait as a frontal orthographic face texture headshot. Warm natural skin, visible freckles and small red angular marks, green hazel eyes, dark brows, copper lips lightly touching. Platinum blonde hair with pink tips held away from face and ears; leave her true hairline visible. Neutral face straight to camera, no hardware because it is modeled separately. Crop at fully closed high-neck field shirt which covers neck, chest and shoulders. Eyes near 43 percent of frame, lip seam around 67 percent and chin around 78 percent. Soft even white light, neutral medium-gray background, realistic skin, no text.
+
+Three mission handoffs and nine full-cast dialogue and GPU mask checks passed.
+The full regression also covered portraits 42, 43 and 45. The ponytail still sits higher and the jacket is bulkier than Arcade.
+Packaged build untested. Next is portrait 47. Isolated Blender exports for profiles 47, 48 and 49 are available in trial380 through trial382.
