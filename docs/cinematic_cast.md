@@ -2695,3 +2695,25 @@ tests/studio_takes.gd with the female01 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female01_face.png.
 
 Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of storm gray eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve light warm skin, angular broad cheekbones, small rounded jaw, brown defined brows, muted peach lips and fine freckles. Pull pale platinum hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing, no headset or metallic face parts.
+
+### v333 - Arcade agent_female_03
+
+Samurai-76, Sniper-102 and Psi-18 use the Arcade 03 face with their
+equipped items. The right-facing magenta veil sways, the amber irises
+match the illustration and the dark jacket has fuchsia webbing and
+silver hoops. The base layer is darker than the reference and the
+long veil remains stiff at the tips. Artistic sign-off pending.
+Reviewed the GPU arrival for Sniper-102 in Police Records and six
+frames of the final 1080p cut. Both color and clay captures contain
+168 frames at 24 fps.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female03_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female03.blend reopened with 305 matching meshes, packed face and 17
+bones. Run res://scenes/female03_studio.tscn or capture via
+tests/studio_takes.gd with the female03 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female03_face.png.
+
+Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of hazel amber eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve warm fair skin, defined jaw and chin, high angular cheekbones, strong brown sculpted brows, slight dark eyeliner, rose lips, and the short diagonal cybernetic seam under her left cheekbone (viewer right). Pull pink hair tightly away from forehead and cheek as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing or jewelry.

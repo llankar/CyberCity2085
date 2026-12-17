@@ -89,7 +89,8 @@ static func sway(locks: Array[MeshInstance3D], weight: float, veil: float) -> vo
 static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial, lip_center: Vector2, span: float) -> MeshInstance3D:
 	# The raincoat family shares the same cloth layers and seam names.
 	var slate := filename == "male47_studio.glb"
-	var magenta := filename == "female08_studio.glb"
+	var magenta := filename in ["female08_studio.glb","female03_studio.glb"]
+	var fuchsia := filename == "female03_studio.glb"
 	var violet := filename in ["female29_studio.glb","female39_studio.glb","female07_studio.glb"]
 	var receiver := filename in ["female02_studio.glb","female10_studio.glb","female01_studio.glb"]
 	var platinum := filename == "female01_studio.glb"
@@ -167,6 +168,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					ocular.set_shader_parameter("pigment",Vector3(.09,.33,.31))
 				elif lime:
 					ocular.set_shader_parameter("pigment",Vector3(.14,.28,.049))
+				elif fuchsia:
+					ocular.set_shader_parameter("pigment",Vector3(.32,.23,.062))
 				elif magenta:
 					ocular.set_shader_parameter("pigment",Vector3(.24,.23,.073))
 				elif steel_blue:
@@ -267,7 +270,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					if filename == "null_studio.glb":
 						fabric.set_shader_parameter("quilt_lining", model.name.begins_with("Raised collar"))
 						if magenta and model.name.begins_with("Webbing"):
-							fabric.set_shader_parameter("dye",Color("#854c2e"))
+							fabric.set_shader_parameter("dye",Color("#a3265b") if fuchsia else Color("#854c2e"))
 						fabric.set_shader_parameter("ochre_tape",not (magenta or violet or lime or receiver) and model.name.begins_with("Safety stripe"))
 						fabric.set_shader_parameter("webbing",model.name.begins_with("Webbing"))
 						fabric.set_shader_parameter("graphite_hide",not (magenta or violet or lime or receiver) and kind == "hide" and
