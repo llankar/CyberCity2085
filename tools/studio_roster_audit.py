@@ -9,6 +9,14 @@ from game.management.equipment import equip_starter_loadout
 from tools.studio_portrait_coverage import portrait_groups
 
 
+def blender_master(studio_root, profile):
+    if profile in {"male43", "male44", "female29"}:
+        folder = studio_root / "studio-tools" / "pilot428"
+    else:
+        folder = studio_root / ("studio-cast" if profile == "wraith-7" else "longshot-studio")
+    return folder / (profile.capitalize() + ".blend")
+
+
 def inventory(studio_root):
     for portrait, members in sorted(portrait_groups().items()):
         for member in members:
@@ -21,8 +29,7 @@ def inventory(studio_root):
             slug = 'wraith' if profile == 'wraith-7' else profile
             assets = []
             if profile:
-                folder = 'studio-cast' if profile == 'wraith-7' else 'longshot-studio'
-                assets = [studio_root / folder / (profile.capitalize()+'.blend'),
+                assets = [blender_master(studio_root, profile),
                           GODOT_COMBAT_PROJECT_DIR / 'cinematics' / (slug+'_studio.glb'),
                           GODOT_COMBAT_PROJECT_DIR / 'scenes' / (slug+'_studio.tscn')]
             present = bool(assets) and all(f.is_file() and f.stat().st_size for f in assets)

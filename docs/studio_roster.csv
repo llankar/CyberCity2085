@@ -83,9 +83,9 @@ agent_female_27,psi,Psi-40,arc_caster,shock_pistol,female27,DONE,DONE,TODO,TODO
 agent_female_28,samurai,Samurai-9,katana,heavy_pistol,female28,DONE,DONE,TODO,TODO
 agent_female_28,sniper,Sniper-36,sniper_rifle,shock_pistol,female28,DONE,DONE,TODO,TODO
 agent_female_28,psi,Psi-31,arc_caster,shock_pistol,female28,DONE,DONE,TODO,TODO
-agent_female_29,samurai,Katana,katana,heavy_pistol,female29,DONE,DONE,TODO,TODO
-agent_female_29,sniper,Pulse,sniper_rifle,shock_pistol,female29,DONE,DONE,TODO,TODO
-agent_female_29,psi,Psi-16,arc_caster,shock_pistol,female29,DONE,DONE,TODO,TODO
+agent_female_29,samurai,Katana,katana,heavy_pistol,female29,DONE,DONE,IN_PROGRESS,IN_PROGRESS
+agent_female_29,sniper,Pulse,sniper_rifle,shock_pistol,female29,DONE,DONE,IN_PROGRESS,IN_PROGRESS
+agent_female_29,psi,Psi-16,arc_caster,shock_pistol,female29,DONE,DONE,IN_PROGRESS,IN_PROGRESS
 agent_female_30,samurai,Samurai-16,katana,heavy_pistol,female30,DONE,DONE,TODO,TODO
 agent_female_30,sniper,Sniper-12,sniper_rifle,shock_pistol,female30,DONE,DONE,TODO,TODO
 agent_female_30,psi,Psi-11,arc_caster,shock_pistol,female30,DONE,DONE,TODO,TODO

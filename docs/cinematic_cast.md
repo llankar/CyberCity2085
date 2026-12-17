@@ -4441,3 +4441,29 @@ Police Records, Samurai-23, male Psi-16 and Pulse, zoom 1.26583, 60 warmup
 frames then 240 frames alternating idle and cover. Game medians 12.064 and
 12.091 ms, p95 14.017 and 14.103 ms. Pilot medians 11.858 and 11.951 ms,
 p95 13.064 and 13.427 ms. This short comparison shows no clear regression.
+
+### v428 - Three local runtime updates
+
+The v427 study had a flat crest, a detached forelock and an obscured eye.
+v428 curves each lock around the temple, retaining the Sway offsets. Pulse
+now looks back toward the same side as the Arcade illustration. Male43
+has a lower outer brow and male44 a lighter copper beard. The body and
+expressions use v426. Only the original game topology, material and bone
+sets are exported. No FaceBuilder objects, libraries or source arrays
+in the game. Masters are LAB/pilot428 with LAB as in v425. The roster audit
+now reads these three masters. Earlier source studies remain unchanged.
+
+To reproduce, provide a new OUTPUT with an empty cinematics directory and
+run Blender 4.5.9 -b --python-exit-code 1 --python
+experiments/2d_to_3d/studio_pilot_groom.py -- LAB/pilot426 OUTPUT Female29 Male44 Male43.
+Compare with the runtime exports in godot/combat_missions_ui/cinematics.
+Use the v426 angles, masks and native tests on the three identities.
+LAB/validation428/final has matched.png (Arcade, v424, v428, clay), views.png,
+motion.jpg and tactical.jpg. The three MP4s in validation428 are silent
+168-frame 1080p24 Godot takes. Reopened all three rigs. The main project
+ran nine Police Records handoffs with --full-body --show-cover --show-stride.
+All nine picked the intended actor and produced eight approach frames each.
+Gamepad calibration warnings and three ObjectDB teardown warnings persist.
+Full tactical review still fails at male25 before the lower garment check.
+The 43 lapel remains rounder than Arcade, the 44 front wave needs refinement
+and the Pulse jacket/eyeliner and supporting hands still need art review.

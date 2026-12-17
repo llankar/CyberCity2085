@@ -2101,3 +2101,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - [x] CINE-ROSTER v426 Measure pilot facial surface fit, verify nine equipment handoffs and compare squad timings in Police Records.
 - [ ] CINE-ROSTER Correct persistent brow, hair and jaw differences in the three matched views. Review weapon grip in close motion, retest male25, five reference regressions and full roster. Next missing male45.
+
+- [x] CINE-ROSTER v428 Transfer three corrected head and hair studies into existing game rigs. Check 9 handoffs, walk and cover.
+- [ ] CINE-ROSTER Investigate male25 review failure, compare 43 collar and beard, 44 forelock and Pulse cheek and gear in motion. Next missing male45.

@@ -542,6 +542,10 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 				fabric.set_shader_parameter("dye", source.albedo_color)
 				var hair := model.name.begins_with("Lock") or model.name.begins_with("Undercut")
 				fabric.set_shader_parameter("hair", hair)
+				if hair and identity == "female29" and model.name.begins_with("Lock Veil"):
+					fabric.set_shader_parameter("dye", Color("#26143a"))
+				if hair and identity == "male44":
+					fabric.set_shader_parameter("copper",true)
 				if hair and filename == "oracle_studio.glb" and identity not in ["male43","male44"]:
 					fabric.set_shader_parameter("charcoal",true)
 				if hair and filename == "longshot_studio.glb":

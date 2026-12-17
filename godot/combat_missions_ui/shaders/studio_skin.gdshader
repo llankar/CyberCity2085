@@ -53,7 +53,8 @@ void fragment(){
 		vec2 lid = vec2(abs(UV.x-lid_center.x)-lid_center.z,UV.y-lid_center.y);
 		float span = 1.-smoothstep(.049,.084,abs(lid.x));
 		float brow = smoothstep(-.095,-.049,lid.y)*(1.-smoothstep(-.022,.008,lid.y));
-		photo = mix(photo,texture(portrait,UV+vec2(.0,.012*brow)).rgb,span);
+		float arch = trimmed_beard ? .001+.008*(1.-smoothstep(-.032,.03,lid.x)) : .012;
+		photo = mix(photo,texture(portrait,UV+vec2(.0,arch*brow)).rgb,span);
 		float band = smoothstep(-.039,-.026,lid.y)*(1.-smoothstep(-.018,.0,lid.y));
 		vec3 fold = texture(portrait,vec2(UV.x,lid_center.y+.043-.58*lid.y)).rgb;
 		photo = mix(photo,fold*.96,span*band*lid_closure);
@@ -177,6 +178,7 @@ void fragment(){
 		float crop = smoothstep(root-.05,root+.045,jaw.y+.021*mottling);
 		float under_lip = smoothstep(.028,.052,jaw.y)*(1.-smoothstep(.021,.052,abs(jaw.x)));
 		float beard = max(crop,under_lip)*mask;
+		if (copper_stubble) beard *= .60;
 		// In the portrait the beard fans out over the chin and grows
 		// more vertically near the ears. Bend the grain with the jaw.
 		float flow = .83-1.24*flank;

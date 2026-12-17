@@ -71,3 +71,32 @@ def test_roster_tracks_arcade_equipment_and_fallbacks(tmp_path):
     for row in rows:
         if row["profile"].startswith(("male", "female")):
             assert row["profile"] == row["portrait"].removeprefix("agent_").replace("_", "")
+
+
+@pytest.mark.parametrize("profile,lock", [
+    ("male43", "Lock Sweep"), ("male44", "Lock Sweep"), ("female29", "Lock Veil")
+])
+def test_pilot_head_preserves_animation_and_embedded_portrait(profile, lock):
+    from tools.studio_roster_audit import blender_master
+
+    path = Path(GODOT_COMBAT_PROJECT_DIR) / "cinematics" / f"{profile}_studio.glb"
+    with path.open("rb") as stream:
+        assert stream.read(4) == b"glTF"
+        stream.seek(12)
+        length = int.from_bytes(stream.read(4), "little")
+        assert stream.read(4) == b"JSON"
+        data = json.loads(stream.read(length))
+
+    assert len(data["skins"]) == 1 and len(data["skins"][0]["joints"]) == 17
+    assert [image["name"] for image in data["images"]] == [profile+"_face"]
+    assert "bufferView" in data["images"][0]
+    meshes = {n["name"]: data["meshes"][n["mesh"]] for n in data["nodes"] if "mesh" in n}
+    assert not any(name.startswith("FBHead") for name in meshes)
+    body = meshes[profile.capitalize()+"Body"]
+    assert {"Blink", "Speak", "Focus", "Round"} <= set(body["extras"]["targetNames"])
+    locks = [mesh for name, mesh in meshes.items() if name.startswith(lock)]
+    assert len(locks) >= 3
+    for mesh in locks:
+        assert "Sway" in mesh["extras"]["targetNames"]
+        assert all("JOINTS_0" in p["attributes"] and p["targets"] for p in mesh["primitives"])
+    assert blender_master(Path("lab"), profile).name == profile.capitalize()+".blend"

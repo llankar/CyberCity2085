@@ -19,19 +19,19 @@ func pose(t: float) -> void:
 	var decision := smoothstep(4.38,5.69,t)
 	var breath := sin(t*1.6)
 	var nod := accent(t,4.47,4.87,5.41)
-	turn("Chest",Vector3(.024*breath,-.18+.12*lift,.061*listen))
+	turn("Chest",Vector3(.024*breath,.18-.12*lift,.061*listen))
 	turn("ArmL",Vector3(-.18-.08*listen,0,-.42))
 	turn("ArmR",Vector3(-.10-.09*decision,0,.43))
 	gather_shoulders(skeleton,shoulders)
 	turn("Neck",Vector3(.06*(1.-lift),.036,-.018*decision))
 	turn("Head",Vector3(.145-.133*lift+.018*breath+.071*nod,
-			.23-.41*lift+.10*listen+.08*decision,-.05+.087*listen))
+			-.18+.66*lift-.13*listen+.09*decision,-.05+.087*listen))
 	var look := smoothstep(.27,.42,t)
 	var check := accent(t,2.62,2.78,3.18)
 	for eye in ["EyeL","EyeR"]:
 		var converge := -.021 if eye=="EyeL" else .021
 		turn(eye,Vector3(.068-.12*look+.068*lift-.045*nod,
-				.025+.14*look-.20*lift-.12*check+converge,0))
+				.06-.23*look-.09*lift+.11*check+converge,0))
 	expression(t,[.46,2.88,5.22],.15+.12*decision,.1+.62*listen)
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Question"),.39*listen)
 	face.set_blend_shape_value(face.find_blend_shape_by_name("Focus"),.66*decision+.45*(1.-lift))
@@ -43,5 +43,5 @@ func pose(t: float) -> void:
 	])
 	caption.text = "Je prends le relais." if 1.45<t and t<4.75 else ""
 	var push := smoothstep(.2,6.6,t)
-	camera.position = Vector3(.47,1.58,1.51).lerp(Vector3(.12,1.56,1.16),push)
+	camera.position = Vector3(.47,1.58,1.51).lerp(Vector3(.032,1.56,1.16),push)
 	camera.look_at(Vector3(0,1.436+.063*push,.056),Vector3.UP)
