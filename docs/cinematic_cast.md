@@ -3531,3 +3531,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The braid and collar geometry read in clay. The shoulders and neckline are more covered than the Arcade artwork, and the cheek locks are heavier.
 Packaged build untested. Next is portrait 50.
+
+### v383 - Arcade agent_female_50
+
+Samurai-6, Sniper-57 and Psi-135 share the Arcade portrait. The model adds a blue-trimmed headset with microphone boom, a short side sweep and a dark rainproof field jacket with the arms and torso covered.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/female50_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-57 with the mission loadout through the tactical return.
+
+Editable Female50.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/female50_studio.py and the inputs in trial383.
+299 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Frontal orthographic square face texture headshot for a 3D game character, preserve the identity of the exact adult fictional cyberpunk soldier in the provided Arcade portrait. Match her dark blue-gray eyes, lower tapered jaw, slightly parted-looking but closed muted lips, small freckles and the real asymmetrical short brown hairline with blue sheen. Temporarily brush the fringe away from forehead and cheeks and omit the headset because it is modeled separately. Head straight toward the camera, neutral expression, ears visible, soft even white light, neutral gray backdrop, no lettering. Frame from crown down to fully closed high-neck field shirt which covers neck, chest and body. Eyes near 43 percent of frame, lip seam around 67 percent and chin around 78 percent.
+
+Three mission handoffs and nine full-cast dialogue and GPU mask checks passed.
+The full regression also covered portraits 47 through 49. The side fringe is flatter than Arcade and the chest badge is less prominent.
+Packaged build untested. Next is portrait 01. Isolated Blender exports for male portraits 01 through 04 are available in trial384 through trial387.

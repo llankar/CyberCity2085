@@ -296,7 +296,12 @@
         "godot/combat_missions_ui/cinematics/female49_face.png",
         "godot/combat_missions_ui/cinematics/female49_studio.glb",
         "godot/combat_missions_ui/scenes/female49_studio.tscn",
-        "godot/combat_missions_ui/scripts/female49_studio.gd"
+        "godot/combat_missions_ui/scripts/female49_studio.gd",
+        "experiments/2d_to_3d/female50_studio.py",
+        "godot/combat_missions_ui/cinematics/female50_face.png",
+        "godot/combat_missions_ui/cinematics/female50_studio.glb",
+        "godot/combat_missions_ui/scenes/female50_studio.tscn",
+        "godot/combat_missions_ui/scripts/female50_studio.gd"
       ],
       "tests": [
         "v308. 36 tests and 13 subtests passed after resolving handoff propagation and medical model selection.",
@@ -351,7 +356,8 @@
         "v379. 3 mission handoffs and 9 full-cast dialogue and GPU mask checks passed. 306 matching meshes, 17 bones and 168 frames per take.",
         "v380. 3 mission handoffs and 3 targeted GPU checks passed. 298 matching meshes, 17 bones and 168 frames per take.",
         "v381. 3 mission handoffs and 3 targeted GPU checks passed. 302 matching meshes, 17 bones and 168 frames per take.",
-        "v382. 3 mission handoffs and 3 targeted GPU checks passed. 502 matching meshes, 17 bones and 168 frames per take."
+        "v382. 3 mission handoffs and 3 targeted GPU checks passed. 502 matching meshes, 17 bones and 168 frames per take.",
+        "v383. 3 mission handoffs and 9 full-cast dialogue and GPU mask checks passed. 299 matching meshes, 17 bones and 168 frames per take."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/roster304/profiles.csv, roster304/portraits.html, cast308.log",
@@ -406,7 +412,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare379.png, female46-379.mp4, female46-379clay.mp4, cast379.log, inspect379.json, mask379.log, arrival379/shot-3.7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare380.png, female47-380.mp4, female47-380clay.mp4, cast380.log, inspect380.json, mask380-lips.log, mask380-coverage.log, mask380-nape.log, arrival380/shot-3.7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare381.png, female48-381.mp4, female48-381clay.mp4, cast381.log, inspect381.json, mask381-lips.log, mask381-coverage.log, mask381-nape.log, arrival381/shot-3.7.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare382.png, female49-382.mp4, female49-382clay.mp4, cast382.log, inspect382.json, mask382-lips.log, mask382-coverage.log, mask382-nape.log, arrival382/shot-3.7.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare382.png, female49-382.mp4, female49-382clay.mp4, cast382.log, inspect382.json, mask382-lips.log, mask382-coverage.log, mask382-nape.log, arrival382/shot-3.7.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare383.png, female50-383.mp4, female50-383clay.mp4, cast383.log, inspect383.json, mask383.log, arrival383/shot-3.7.png"
       ],
       "remaining": [
         "v308. Build distinct studio appearances for remaining 170 recruitment portraits. Begin with agent_male_47. Keep specialist medical rigs until compatible versions exist.",
@@ -461,7 +468,8 @@
         "v379. 121 portraits outstanding. Next agent_female_47. The full regression also covered portraits 42, 43 and 45. The ponytail still sits higher and the jacket is bulkier than Arcade. Packaged build untested.",
         "v380. 120 portraits outstanding. Next agent_female_48. The loose temple locks are denser and the hood and sleeves are bulkier than Arcade. Packaged build untested.",
         "v381. 119 portraits outstanding. Next agent_female_49. The Arcade sweep is fuller at the crown and its luminous collar rim is brighter. Packaged build untested.",
-        "v382. 118 portraits outstanding. Next agent_female_50. The braid and collar geometry read in clay. The shoulders and neckline are more covered than the Arcade artwork, and the cheek locks are heavier. Packaged build untested."
+        "v382. 118 portraits outstanding. Next agent_female_50. The braid and collar geometry read in clay. The shoulders and neckline are more covered than the Arcade artwork, and the cheek locks are heavier. Packaged build untested.",
+        "v383. 117 portraits outstanding. Next agent_male_01. The full regression also covered portraits 47 through 49. The side fringe is flatter than Arcade and the chest badge is less prominent. Packaged build untested."
       ]
     },
     {
@@ -1253,7 +1261,12 @@
         "godot/combat_missions_ui/cinematics/female49_face.png",
         "godot/combat_missions_ui/cinematics/female49_studio.glb",
         "godot/combat_missions_ui/scenes/female49_studio.tscn",
-        "godot/combat_missions_ui/scripts/female49_studio.gd"
+        "godot/combat_missions_ui/scripts/female49_studio.gd",
+        "experiments/2d_to_3d/female50_studio.py",
+        "godot/combat_missions_ui/cinematics/female50_face.png",
+        "godot/combat_missions_ui/cinematics/female50_studio.glb",
+        "godot/combat_missions_ui/scenes/female50_studio.tscn",
+        "godot/combat_missions_ui/scripts/female50_studio.gd"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -1405,7 +1418,8 @@
         "v379. 3 mission handoffs and 9 full-cast dialogue and GPU mask checks passed. 306 matching meshes, 17 bones and 168 frames per take.",
         "v380. 3 mission handoffs and 3 targeted GPU checks passed. 298 matching meshes, 17 bones and 168 frames per take.",
         "v381. 3 mission handoffs and 3 targeted GPU checks passed. 302 matching meshes, 17 bones and 168 frames per take.",
-        "v382. 3 mission handoffs and 3 targeted GPU checks passed. 502 matching meshes, 17 bones and 168 frames per take."
+        "v382. 3 mission handoffs and 3 targeted GPU checks passed. 502 matching meshes, 17 bones and 168 frames per take.",
+        "v383. 3 mission handoffs and 9 full-cast dialogue and GPU mask checks passed. 299 matching meshes, 17 bones and 168 frames per take."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -1567,7 +1581,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare379.png, female46-379.mp4, female46-379clay.mp4, cast379.log, inspect379.json, mask379.log, arrival379/shot-3.7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare380.png, female47-380.mp4, female47-380clay.mp4, cast380.log, inspect380.json, mask380-lips.log, mask380-coverage.log, mask380-nape.log, arrival380/shot-3.7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare381.png, female48-381.mp4, female48-381clay.mp4, cast381.log, inspect381.json, mask381-lips.log, mask381-coverage.log, mask381-nape.log, arrival381/shot-3.7.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare382.png, female49-382.mp4, female49-382clay.mp4, cast382.log, inspect382.json, mask382-lips.log, mask382-coverage.log, mask382-nape.log, arrival382/shot-3.7.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare382.png, female49-382.mp4, female49-382clay.mp4, cast382.log, inspect382.json, mask382-lips.log, mask382-coverage.log, mask382-nape.log, arrival382/shot-3.7.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare383.png, female50-383.mp4, female50-383clay.mp4, cast383.log, inspect383.json, mask383.log, arrival383/shot-3.7.png"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -1714,7 +1729,8 @@
         "v379. 121 portraits outstanding. Next agent_female_47. The full regression also covered portraits 42, 43 and 45. The ponytail still sits higher and the jacket is bulkier than Arcade. Packaged build untested.",
         "v380. 120 portraits outstanding. Next agent_female_48. The loose temple locks are denser and the hood and sleeves are bulkier than Arcade. Packaged build untested.",
         "v381. 119 portraits outstanding. Next agent_female_49. The Arcade sweep is fuller at the crown and its luminous collar rim is brighter. Packaged build untested.",
-        "v382. 118 portraits outstanding. Next agent_female_50. The braid and collar geometry read in clay. The shoulders and neckline are more covered than the Arcade artwork, and the cheek locks are heavier. Packaged build untested."
+        "v382. 118 portraits outstanding. Next agent_female_50. The braid and collar geometry read in clay. The shoulders and neckline are more covered than the Arcade artwork, and the cheek locks are heavier. Packaged build untested.",
+        "v383. 117 portraits outstanding. Next agent_male_01. The full regression also covered portraits 47 through 49. The side fringe is flatter than Arcade and the chest badge is less prominent. Packaged build untested."
       ]
     },
     {
