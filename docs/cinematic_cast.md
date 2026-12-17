@@ -3707,3 +3707,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The loose fringe is more rigid than in Arcade and the shoulder silhouette is broader.
 The earlier staged Windows smoke passed after the fixture fix. This portrait was tested in the source Godot project. Next is portrait 10. Isolated Blender exports for male portraits 10 through 13 are available in trial392 through trial395.
+
+### v392 - Arcade agent_male_10
+
+Samurai-10, Sniper-7 and Psi-22 share the Arcade portrait. The model adds individual wet fringe groups, storm oilskin and dark bronze lapel fittings over covered field gear.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male10_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-7 with the mission loadout through the tactical return.
+
+Editable Male10.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male10_studio.py and the inputs in trial392.
+310 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Frontal orthographic square realistic face texture reference for the exact adult fictional cyberpunk soldier in the provided Arcade game portrait. Warm medium skin, deep brown eyes, clean shaven jaw, full brow and realistic freckles, neutral serious expression with closed lips. Reproduce his black wavy swept hairline but hold the wet curls off the forehead and away from the eyes for texture fitting. Head straight toward camera, ears visible, diffuse neutral white light, neutral gray background, no lettering. Frame from crown down to fully closed high-neck field shirt which covers neck, chest and body. Eyes near 43 percent of frame, lip seam around 67 percent and chin around 78 percent.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade locks are finer and curl nearer the temple. The shaded oilskin is less reflective than the portrait.
+Packaged build untested. Next is portrait 11.
