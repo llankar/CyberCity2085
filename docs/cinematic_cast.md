@@ -4013,3 +4013,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade oilskin has larger shiny folds. The Godot jacket is more structured and the fringe separates into longer strands at center.
 Source Godot tested for this profile. Next is portrait 31.
+
+### v409 - Arcade agent_male_31
+
+Samurai-63, Sniper-8 and Psi-7 share the Arcade portrait. Modeled ear cup and cable, cheek trace, damp locks and amber shoulder markers identify the Arcade character in fully covered armor.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male31_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-8 with the mission loadout through the tactical return.
+
+Editable Male31.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male31_studio.py and the inputs in trial409.
+312 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Square orthographic frontal photographic face texture of the exact fictional adult cyberpunk game character in the supplied Arcade portrait. Retain the warm olive complexion, angular cheeks, dark eyes, narrow brow and sparse dark stubble. Preserve the slim dark cheek trace and small temple marks. Keep short dark undercut with damp swept locks. Remove the headset temporarily to expose both eyes and ears, to be modeled independently. Soft neutral white lighting, neutral gray background, symmetrical frontal gaze and closed relaxed lips. Full crown through fully closed fitted charcoal combat shirt covering shoulders and chest, no lettering. Eye line near 43 percent, lip seam near 65 percent, chin near 78 percent.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade armor carries broader and brighter gold panels. The Godot closeup shows the narrower amber lines and the headset reads better from the side.
+Source Godot tested for this profile. Next is portrait 32.
