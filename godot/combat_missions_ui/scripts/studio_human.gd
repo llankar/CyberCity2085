@@ -157,10 +157,11 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 	var ash_sidecut := filename == "male37_studio.glb"
 	var gold_buckles := filename == "male38_studio.glb"
 	var violet_visor := filename == "male39_studio.glb"
+	var teal_hardware := filename == "male40_studio.glb"
 	var steel_blue := filename == "male07_studio.glb"
 	var rain := filename == "male20_studio.glb"
 	var signal_jacket := filename == "male25_studio.glb"
-	if slate or steel_blue or rain or signal_jacket or amber_armor or teal_oilskin or rose_glasses or copper_green or scarlet_collar or ochre_pockets or lime_regulator or violet_circuit or wet_curls or ochre_curls or teal_storm or magenta_crest or lime_warnings or wired_comms or amber_coil or violet_markers or bronze_latches or petrol_glasses or neon_lapel or green_optics or olive_radio or cyan_buckles or acid_facing or copper_scars or black_oilskin or amber_shells or teal_earring or pink_seams or copper_optics or lime_shoulders or ochre_harness or ash_sidecut or gold_buckles or violet_visor:
+	if slate or steel_blue or rain or signal_jacket or amber_armor or teal_oilskin or rose_glasses or copper_green or scarlet_collar or ochre_pockets or lime_regulator or violet_circuit or wet_curls or ochre_curls or teal_storm or magenta_crest or lime_warnings or wired_comms or amber_coil or violet_markers or bronze_latches or petrol_glasses or neon_lapel or green_optics or olive_radio or cyan_buckles or acid_facing or copper_scars or black_oilskin or amber_shells or teal_earring or pink_seams or copper_optics or lime_shoulders or ochre_harness or ash_sidecut or gold_buckles or violet_visor or teal_hardware:
 		filename = "oracle_studio.glb"
 	var portrait_mesh: MeshInstance3D
 	var insignia: ImageTexture
@@ -300,6 +301,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 				skin_material.set_shader_parameter("lid_center",Vector3(.504,.362,.109))
 			if violet_visor:
 				skin_material.set_shader_parameter("lid_center",Vector3(.504,.386,.109))
+			if teal_hardware:
+				skin_material.set_shader_parameter("lid_center",Vector3(.504,.368,.109))
 			if steel_blue:
 				skin_material.set_shader_parameter("lid_center",Vector3(.5,.375,.164))
 			if slate:
@@ -321,7 +324,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 			# Source strip along the jaw, short of the ears and implants.
 			var jaw_strips := {"longshot_studio.glb":Vector2(.175,.228),
 				"oracle_studio.glb":Vector2(.246,.318),"rook_studio.glb":Vector2(.192,.253)}
-			skin_material.set_shader_parameter("jaw_strip", Vector2.ZERO if steel_blue or rain or signal_jacket or amber_armor or teal_oilskin or rose_glasses or copper_green or scarlet_collar or ochre_pockets or lime_regulator or violet_circuit or wet_curls or ochre_curls or teal_storm or magenta_crest or lime_warnings or wired_comms or amber_coil or violet_markers or bronze_latches or petrol_glasses or neon_lapel or green_optics or olive_radio or cyan_buckles or acid_facing or copper_scars or black_oilskin or amber_shells or teal_earring or pink_seams or copper_optics or lime_shoulders or ochre_harness or ash_sidecut or gold_buckles or violet_visor else jaw_strips.get(filename,Vector2.ZERO))
+			skin_material.set_shader_parameter("jaw_strip", Vector2.ZERO if steel_blue or rain or signal_jacket or amber_armor or teal_oilskin or rose_glasses or copper_green or scarlet_collar or ochre_pockets or lime_regulator or violet_circuit or wet_curls or ochre_curls or teal_storm or magenta_crest or lime_warnings or wired_comms or amber_coil or violet_markers or bronze_latches or petrol_glasses or neon_lapel or green_optics or olive_radio or cyan_buckles or acid_facing or copper_scars or black_oilskin or amber_shells or teal_earring or pink_seams or copper_optics or lime_shoulders or ochre_harness or ash_sidecut or gold_buckles or violet_visor or teal_hardware else jaw_strips.get(filename,Vector2.ZERO))
 			model.material_override = skin_material
 		else:
 			var source := model.mesh.surface_get_material(0) as StandardMaterial3D
@@ -452,6 +455,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					ocular.set_shader_parameter("pigment",Vector3(.18,.20,.27))
 				elif violet_visor:
 					ocular.set_shader_parameter("pigment",Vector3(.19,.16,.28))
+				elif teal_hardware:
+					ocular.set_shader_parameter("pigment",Vector3(.20,.117,.052))
 				elif steel_blue:
 					ocular.set_shader_parameter("pigment",Vector3(.19,.28,.36))
 				elif filename in ["oracle_studio.glb","null_studio.glb"]:
