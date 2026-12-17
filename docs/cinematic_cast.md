@@ -3287,3 +3287,26 @@ Three mission handoffs and nine dialogue/mask checks passed. The
 artistic review shows that the bob has a more rigid center part and the
 jacket is bulkier than Arcade. Packaged build untested. Next is portrait
 36, with the Blender source and prepared projection in trial371.
+
+### v371 - Arcade agent_female_36
+
+Samurai-154, Sniper-22 and Psi-29 share the Arcade portrait. The model
+adds a platinum sweep, side comms hardware, the cheek implant markings
+and an amber-trimmed long-sleeved field jacket. The two takes are
+1920x1080, 24 fps and 168 frames. Reproduce in Godot with
+res://scenes/female36_studio.tscn and res://tests/studio_takes.gd.
+Sniper-22's native Police Records arrival used the current mission
+loadout and completed the handoff to the tactical board.
+
+Editable Female36.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/female36_studio.py and the inputs in trial371. There
+are 478 matching mesh names and 17 rig bones. The facial projection was
+generated with the following ImageGen prompt and the Arcade portrait:
+
+> Create a square orthographic reference headshot for fitting a 3D game face texture. Match the exact fictional adult cyberpunk soldier in the provided Arcade game portrait. Show her dark intense eyes, strong straight brows, angular cheeks, warm olive complexion, softly closed lips and three short metallic diagonal cybernetic strips high on her left cheek. Her platinum blonde hair is swept back away from the face, with close-cropped side visible. Face front, ears visible, neutral expression, white diffuse balanced illumination and plain gray backdrop. Frame tight around the head to the top of a fully closed high-neck field shirt which covers neck, chest and shoulders. Eyes around 43 percent of frame, closed lip seam around 70 percent. No text.
+
+Three mission handoffs and nine dialogue/mask checks passed. The review
+shows the continuous neckline and visible accessories, with a more
+compact platinum sweep and bulkier jacket than the reference. The
+packaged build was not exercised. Portrait 37 is next; the isolated
+Blender model, GLB and inputs are available in trial372.
