@@ -16,8 +16,8 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 entry = Path(sys.argv[sys.argv.index("--python")+1])
 identity = entry.stem.split("_")[0].title()
 # Reuse garment fitting and bone conventions independently of the face.
-actor = {"Male47": "Oracle", "Male07": "Oracle", "Male20": "Oracle", "Male25": "Oracle", "Female08": "Null", "Female29": "Null", "Female44": "Null", "Female39": "Null", "Female02": "Null", "Female07": "Null", "Female10": "Null", "Female01": "Null", "Female03": "Null", "Female05": "Null", "Female09": "Null", "Female04": "Null"}.get(identity, identity)
-random.seed({"Longshot":49, "Rook":14, "Oracle":16, "Null":6, "Male47":47, "Male07":7, "Male20":20, "Male25":25, "Female08":8, "Female29":29, "Female44":44, "Female39":39, "Female02":2, "Female07":7, "Female10":10, "Female01":1, "Female03":3, "Female05":5, "Female09":9, "Female04":4}[identity])
+actor = {"Male47": "Oracle", "Male07": "Oracle", "Male20": "Oracle", "Male25": "Oracle", "Female08": "Null", "Female29": "Null", "Female44": "Null", "Female39": "Null", "Female02": "Null", "Female07": "Null", "Female10": "Null", "Female01": "Null", "Female03": "Null", "Female05": "Null", "Female09": "Null", "Female11": "Null", "Female04": "Null"}.get(identity, identity)
+random.seed({"Longshot":49, "Rook":14, "Oracle":16, "Null":6, "Male47":47, "Male07":7, "Male20":20, "Male25":25, "Female08":8, "Female29":29, "Female44":44, "Female39":39, "Female02":2, "Female07":7, "Female10":10, "Female01":1, "Female03":3, "Female05":5, "Female09":9, "Female11":11, "Female04":4}[identity])
 
 
 def position(x, y, z):
@@ -182,6 +182,9 @@ def sculpt(x, y, z):
         if identity == "Female04":
             x *= 1 + .041*jaw + .038*bell((y-6.89)/.18)
             z += .032*bell((y-6.26)/.19)*smooth(.9,1.3,z)
+        if identity == "Female11":
+            x *= 1 + .051*bell((y-6.86)/.20) + .022*jaw
+            z += .047*bell((y-6.27)/.19)*smooth(.9,1.3,z)
         if identity == "Female09":
             x *= 1 + .064*bell((y-6.92)/.17) - .042*jaw
             z += .035*bell((y-6.18)/.21)*smooth(.9,1.3,z)
@@ -456,6 +459,9 @@ for i, v in enumerate(body.data.vertices):
     elif identity == "Female04":
         u = .5 + x*.53
         t = np.interp(y,[6.06,6.28,6.604,6.89,7.284,7.78,8.49],[0,.068,.207,.35,.582,.864,1])
+    elif identity == "Female11":
+        u = .5 + x*.53
+        t = np.interp(y,[6.06,6.28,6.604,6.89,7.284,7.78,8.49],[0,.075,.237,.385,.625,.91,1])
     elif identity == "Female09":
         u = .5 + x*.53
         t = np.interp(y,[6.06,6.28,6.604,6.89,7.284,7.78,8.49],[0,.075,.22,.37,.599,.882,1])

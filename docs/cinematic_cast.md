@@ -2761,3 +2761,25 @@ tests/studio_takes.gd with the female09 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female09_face.png.
 
 Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of cool blue eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve fair warm skin, a triangular face with full high cheeks, narrow chin, gently arched dark brows, subtly dark eyeliner and desaturated mauve lips. Pull dark purple hair tightly away from forehead and cheek as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing or jewelry.
+
+### v337 - Arcade agent_female_11
+
+Samurai-23, Sniper-51 and Psi-37 use the Arcade 11 face with their
+equipped items. The covered jacket uses yellow shoulder markings
+and metal catches. The long fringe blends into the short blond bob.
+The headset is smaller and lower than the reference. The fringe is
+straighter and the lips need texture refinement in the opening angle.
+Artistic sign-off pending. Reviewed the GPU arrival for Psi-37 in
+Police Records and six frames of the final 1080p cut. Both color and
+clay captures contain 168 frames at 24 fps.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female11_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female11.blend reopened with 309 matching meshes, packed face and 17
+bones. Run res://scenes/female11_studio.tscn or capture via
+tests/studio_takes.gd with the female11 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female11_face.png.
+
+Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of storm blue eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve fair warm olive skin, full upper cheeks, soft angular jaw, defined dark eyebrows, smoky eyeliner and thin pink lips. Pull pale ash blonde hair tightly away from forehead and cheek as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing, no headset.
