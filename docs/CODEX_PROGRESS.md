@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Quatre-vingt-deux groupes publies et verifies jusqu'a 5f62f1bf9. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-TACTICAL / CINE-INTRO IN_PROGRESS. v389. Le test Windows assemble restaure les cinq profils en copiant les portraits avant le transfert. Deux tests passes, version distribuee a verifier.
+
 - CINE-ROSTER IN_PROGRESS. v389. Portrait 06 masculin pour Samurai-24, Sniper-32 et Psi-41. 64/175. Prochain groupe (agent_male_08).
 
 - CINE-ROSTER IN_PROGRESS. v388. Portrait 05 masculin pour Samurai-16, Sniper-103 et Psi-14. 63/175. Prochain groupe (agent_male_06).

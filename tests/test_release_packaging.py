@@ -49,7 +49,8 @@ def test_staged_studio_handoff(monkeypatch, tmp_path, interactive):
     from game.battle_maps import build_battle_map_catalog
     from game.combat.godot_bridge import build_godot_combat_command, resolve_3d_map
     from tools.packaging_helpers import godot_executable_data, godot_runtime_data
-    from tools.verify_studio_arrivals import assess, prepare
+    from game.ui.portraits import _portrait_exists, portrait_path_for_character
+    from tools.verify_studio_arrivals import assess, prepare, studio_deployment
 
     if not os.environ.get("CYBERCITY_PACKAGE_GODOT"):
         pytest.skip("Set CYBERCITY_PACKAGE_GODOT to test the standalone Windows runtime")
@@ -80,20 +81,34 @@ def test_staged_studio_handoff(monkeypatch, tmp_path, interactive):
         for asset in (Path(entry.path), Path(entry.path).with_suffix(".walls.json")):
             (stage / asset.parent).mkdir(parents=True, exist_ok=True)
             copy2(ROOT / asset, stage / asset)
-        with monkeypatch.context() as installed:
-            installed.chdir(stage)
-            installed.setattr(sys, "frozen", True, raising=False)
-            assert resolve_3d_map(entry.path) == model
-            handoff = prepare(stage / "mission.json", entry)
-        data = json.loads(handoff.read_text(encoding="utf-8"))
-        assert data["map"]["model_3d"] == model and data["map"]["geometry"]
-        assert Path(data["asset_base_dir"]) == stage
-        data["audio"] = {"enabled": False}
-        for agent in data["squad"]:
-            portrait = Path(agent["portrait_path"])
+        with monkeypatch.context() as source_environment:
+            source_environment.chdir(ROOT)
+            _portrait_exists.cache_clear()
+            state, _ = studio_deployment()
+            portraits = [Path(portrait_path_for_character(member)) for member in state.characters]
+        # Portrait availability determines studio identity during the handoff.
+        # Stage the portraits before resolving the roster, as in the actual bundle.
+        for portrait in portraits:
             assert not portrait.is_absolute() and ".." not in portrait.parts
             (stage / portrait.parent).mkdir(parents=True, exist_ok=True)
             copy2(ROOT / portrait, stage / portrait)
+        try:
+            with monkeypatch.context() as installed:
+                installed.chdir(stage)
+                installed.setattr(sys, "frozen", True, raising=False)
+                _portrait_exists.cache_clear()
+                assert resolve_3d_map(entry.path) == model
+                handoff = prepare(stage / "mission.json", entry)
+        finally:
+            _portrait_exists.cache_clear()
+        data = json.loads(handoff.read_text(encoding="utf-8"))
+        assert data["map"]["model_3d"] == model and data["map"]["geometry"]
+        assert Path(data["asset_base_dir"]) == stage
+        assert [Path(agent["portrait_path"]) for agent in data["squad"]] == portraits
+        assert [agent["studio_profile"] for agent in data["squad"]] == [
+            "rook", "longshot", "oracle", "null", "wraith-7",
+        ]
+        data["audio"] = {"enabled": False}
         handoff.write_text(json.dumps(data), encoding="utf-8")
         log_file = stage / "godot.log"
         if interactive:

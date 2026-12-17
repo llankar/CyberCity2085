@@ -1503,7 +1503,8 @@
         "v386. 3 mission handoffs and 3 targeted GPU checks passed. 312 matching meshes, 17 bones and 168 frames per take.",
         "v387. 3 mission handoffs and 9 full-cast dialogue and GPU mask checks passed. 3 equipment checks and the source 5-agent cast test passed. The staged five-agent headless check failed twice when clicking Null selected Wraith-7. 309 matching meshes, 17 bones and 168 frames per take.",
         "v388. 3 mission handoffs and 3 targeted GPU checks passed. 311 matching meshes, 17 bones and 168 frames per take.",
-        "v389. 3 mission handoffs and 3 targeted GPU checks passed. 313 matching meshes, 17 bones and 168 frames per take."
+        "v389. 3 mission handoffs and 3 targeted GPU checks passed. 313 matching meshes, 17 bones and 168 frames per take.",
+        "v389 Windows staging: headless and production GPU passed (2). The missing staged robot_66 portrait had routed Wraith-7 to robot_recruit_assault, whose bounds intercepted Null's click. Staging portraits first restores the intended five profiles."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -1672,7 +1673,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare386b.png, male03-386b.mp4, male03-386bclay.mp4, cast386b.log, inspect386b.json, mask386b-lips.log, mask386b-coverage.log, mask386b-nape.log, arrival386b/shot-3.7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare387.png, male04-387.mp4, male04-387clay.mp4, cast387.log, inspect387.json, mask387.log, arrival387/shot-3.7.png, arrival387-plasma/shot-3.7.png, equipment387.log, staged387.log, staged387-retry.log, live-cast387.log, five-cover387/arrival.log",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare388.png, male05-388.mp4, male05-388clay.mp4, cast388.log, inspect388.json, mask388-lips.log, mask388-coverage.log, mask388-nape.log, arrival388/shot-3.7.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare389.png, male06-389.mp4, male06-389clay.mp4, cast389.log, inspect389.json, mask389-lips.log, mask389-coverage.log, mask389-nape.log, arrival389/shot-3.7.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare389.png, male06-389.mp4, male06-389clay.mp4, cast389.log, inspect389.json, mask389-lips.log, mask389-coverage.log, mask389-nape.log, arrival389/shot-3.7.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/staged-pickdiag388.log and staged389-fixed.log"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -1826,7 +1828,8 @@
         "v386. 114 portraits outstanding. Next agent_male_04. The eyeglasses are rounder and the coat shoulder blocks broader than the Arcade artwork. Packaged build untested.",
         "v387. 113 portraits outstanding. Next agent_male_05. The full regression also covered male portraits 01 through 03. The hairstyle remains more vertical and the oilskin folds differ from Arcade. The native scene passed the five-agent pick/move check from source. In the staged Windows runtime, two runs selected Wraith-7 when clicking Null; the distributed build remains unverified. The robot and Null catalogue donor files match across source and staging.",
         "v388. 112 portraits outstanding. Next agent_male_06. The coat remains bulkier than Arcade and the loose curl falls on the opposite side in the rendered view. The staged picking issue with the original five-agent cast remains open. Packaged build untested.",
-        "v389. 111 portraits outstanding. Next agent_male_08. The Arcade pocket flaps project farther beyond the chest and the collar has a more angular fold. Packaged build untested."
+        "v389. 111 portraits outstanding. Next agent_male_08. The Arcade pocket flaps project farther beyond the chest and the collar has a more angular fold. Packaged build untested.",
+        "v389 staged test fixture fixed. Full Windows release and broader installed roster/map matrix remain unverified."
       ]
     },
     {
@@ -2011,7 +2014,8 @@
         "v261. 57 recovery passed. 56 selected bridge, cast and arrival checks passed including 13 additional subtests. Native cast rerun after animation changes 3/3. GPU primary-secondary-primary 5/5, intro return 5/5 in server room.",
         "v262. 122 equipped starter-kit handoffs, native loading, arrival, return and cast checks passed. test_complete_arrival_matrix passed with equipment assertions.",
         "v269. Five targeted native GPU and headless tests passed, gear260 server room native cast passed. Partial formations and all_equipped_visuals passed (5 tests, 156 deselected).",
-        "v273. Native cast 3 passed including interrupted changes, 4 shell playbacks and GPU bridge texture test passed. See cinematic_cast.md for scope."
+        "v273. Native cast 3 passed including interrupted changes, 4 shell playbacks and GPU bridge texture test passed. See cinematic_cast.md for scope.",
+        "v389 Windows staging: headless and production GPU passed (2). The missing staged robot_66 portrait had routed Wraith-7 to robot_recruit_assault, whose bounds intercepted Null's click. Staging portraits first restores the intended five profiles."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -2135,7 +2139,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/pose257.png",
         "E:/CyberCity2085-3d-runtime/previews/arrival-matrix-262/results.csv",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare269.mp4, intro269.png, gear269b.log and test269.log",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/bridgepair272.jpg, swap273.mp4, gear273.log, cast273.log, lens273.log, bridgecast272.log"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/bridgepair272.jpg, swap273.mp4, gear273.log, cast273.log, lens273.log, bridgecast272.log",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/staged-pickdiag388.log and staged389-fixed.log"
       ],
       "remaining": [
         "Review camera, hand contact, movement, return and map-specific composition on GPU. Other deployments, resume, equipment, action coverage and packaged builds still open. 0/122 art approvals.",
@@ -2223,7 +2228,8 @@
         "v261. Refresh 122-map evidence for equipped actors. Review long silhouettes at close range and animation transitions across all variants.",
         "v262. Refresh GPU motion reviews of equipped arrivals. Headless results predate new Longshot hair.",
         "v269. Inspect hand transitions when switching equipment. Bridge end crop. Repeat 122-map validation for new poses.",
-        "v273. Check other arrival frames with current poses, remaining clothing and hand motion, dialogue shoulders. No new artistic approval."
+        "v273. Check other arrival frames with current poses, remaining clothing and hand motion, dialogue shoulders. No new artistic approval.",
+        "v389 staged test fixture fixed. Full Windows release and broader installed roster/map matrix remain unverified."
       ]
     },
     {

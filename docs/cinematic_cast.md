@@ -3657,3 +3657,17 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade pocket flaps project farther beyond the chest and the collar has a more angular fold.
 Packaged build untested. Next is portrait 08. Male portrait 07 is already covered.
+
+### v389 - Portable Windows cast smoke fixture
+
+The staged Police Records smoke produced a headless picking failure
+while the equivalent source run passed. Ray diagnostics identified a
+generic robot_recruit_assault driver at Wraith-7's position. The staged
+fixture wrote its mission handoff before copying robot_66.png, so the
+portrait lookup fell back to the generic robot portrait. Its larger
+geometry bounds intercepted the click intended for Null. Stage the
+source roster's portraits before handoff creation and assert the
+five resolved identities. Headless picking/return and production-GPU
+playback both passed on the corrected staging fixture. Logs are
+staged-pickdiag388.log and staged389-fixed.log under the preview root.
+The production installer and full installed catalogue remain untested.
