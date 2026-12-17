@@ -2805,3 +2805,25 @@ tests/studio_takes.gd with the female12 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female12_face.png.
 
 Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of jade teal eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve warm tan skin, lean face with high cheekbones and pointed chin, dark dramatic eyeliner, brows angled above the nose and neutral warm muted lips. Pull all dark auburn hair tightly away from forehead and cheek as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing, no headset or metallic face parts.
+
+### v340 - Arcade agent_female_13
+
+Samurai-56, Sniper-69 and Psi-46 use the Arcade 13 face with their
+equipped items. The long magenta wave moves independently of the
+headset and the dark jacket has rose lining. Amber iris pigment is
+selected independently of the headset material. The headset is a
+simple cup, the fringe is straighter and the shoulder insignia differs
+from the illustration. Artistic sign-off pending. Reviewed the GPU
+arrival for Psi-46 in Police Records and six frames of the final 1080p
+cut. Both color and clay captures contain 168 frames at 24 fps.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female13_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female13.blend reopened with 302 matching meshes, packed face and 17
+bones. Run res://scenes/female13_studio.tscn or capture via
+tests/studio_takes.gd with the female13 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female13_face.png.
+
+Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of hazel amber eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve fair peach skin, long oval face, small tapered chin, high cheeks, thin sharply arched eyebrows, smoky wine colored eyeshadow, dark rose lips and the subtle dark diagonal cheek mark on the viewer right. Pull all vivid pink hair tightly away from forehead and cheek as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing, no headset.

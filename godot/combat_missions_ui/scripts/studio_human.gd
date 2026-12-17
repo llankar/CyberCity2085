@@ -89,10 +89,10 @@ static func sway(locks: Array[MeshInstance3D], weight: float, veil: float) -> vo
 static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial, lip_center: Vector2, span: float) -> MeshInstance3D:
 	# The raincoat family shares the same cloth layers and seam names.
 	var slate := filename == "male47_studio.glb"
-	var magenta := filename in ["female08_studio.glb","female03_studio.glb"]
-	var fuchsia := filename == "female03_studio.glb"
+	var magenta := filename in ["female08_studio.glb","female03_studio.glb","female13_studio.glb"]
+	var fuchsia := filename in ["female03_studio.glb","female13_studio.glb"]
 	var violet := filename in ["female29_studio.glb","female39_studio.glb","female07_studio.glb","female09_studio.glb"]
-	var receiver := filename in ["female02_studio.glb","female10_studio.glb","female01_studio.glb","female11_studio.glb","female12_studio.glb"]
+	var receiver := filename in ["female02_studio.glb","female10_studio.glb","female01_studio.glb","female11_studio.glb","female12_studio.glb","female13_studio.glb"]
 	var platinum := filename in ["female01_studio.glb","female05_studio.glb","female11_studio.glb"]
 	var ash := filename == "female05_studio.glb"
 	var lime := filename in ["female44_studio.glb","female04_studio.glb"]
@@ -167,7 +167,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 				ocular.shader = preload("res://shaders/studio_eye.gdshader")
 				if ash:
 					ocular.set_shader_parameter("pigment",Vector3(.19,.23,.27))
-				elif receiver:
+				elif receiver and not fuchsia:
 					ocular.set_shader_parameter("pigment",Vector3(.09,.33,.31))
 				elif lime:
 					ocular.set_shader_parameter("pigment",Vector3(.14,.28,.049))
