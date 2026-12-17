@@ -3174,3 +3174,28 @@ equipped arrival. The revised bun sits lower. The fringe is still
 heavier and the collar and glossy trim differ from the Arcade reference.
 Tests covered three native recruit handoffs and nine dialogue/mask checks.
 The shipped build was not exercised. The next profile is Arcade portrait 31.
+
+### v366 - Arcade agent_female_31
+
+Samurai-21, Sniper-21 and Psi-77 use the same Arcade portrait. The model
+adds a modeled one-ear headset, a mauve high ponytail and side-swept
+fringe, a gold facial circuit and an amber-trimmed full field jacket.
+The color and clay takes use res://scenes/female31_studio.tscn and
+res://tests/studio_takes.gd. Each is 1920x1080, 24 fps and 168 frames.
+Police Records playback was captured with Sniper-21's mission equipment
+and the return to tactical view.
+
+Source: E:/CyberCity2085-3d-runtime/longshot-studio/Female31.blend.
+Rebuild with Blender 4.5.9, experiments/2d_to_3d/female31_studio.py and
+the isolated base.obj and face input in trial366. The 281 source mesh
+names match the GLB and the rig has 17 bones. ImageGen prompt used with
+the Arcade portrait:
+
+> Create a square orthographic, front-facing neutral skin texture portrait of the exact fictional adult cyberpunk woman in the supplied Arcade portrait as a reference for a 3D model. Keep the angular upper cheeks, slim pointed chin, dark arched brows, gray-green eyes, natural medium nose and soft closed lips. Preserve pale mauve hair color at the hairline, with the hair pulled back entirely to expose the facial skin, eyebrows and ears. Preserve the thin gold circuit on her left temple and cheek. The dark circular headset is modeled separately, omit it from the image. Head upright, eyes at 42 percent from top, closed lip seam at 72 percent, chin at 90 percent. Symmetric diffuse soft white light, realistic detailed skin, neutral solid medium-gray background, no lettering or scene lighting.
+
+Three mission handoffs and nine dialogue/mask checks passed. The review
+shows the headset, face circuit, jacket and continuous neck profile.
+Ponytail fiber separation, color contrast and the collar shape still
+differ from the reference. The packaged build was not exercised.
+Arcade portrait 32 is next. Its unvalidated Blender and GLB export,
+build log and inputs are available in trial367.
