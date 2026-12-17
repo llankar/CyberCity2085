@@ -3423,3 +3423,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The hair crest has a sharper silhouette than Arcade and the scarf is less voluminous.
 Packaged build untested. Next is portrait 43.
+
+### v377 - Arcade agent_female_43
+
+Samurai-8, Sniper-77 and Psi-70 share the Arcade portrait. The model adds a side-swept pink ponytail, modeled radio headset, chest insignia and magenta-trimmed covered field jacket.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/female43_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-77 with the mission loadout through the tactical return.
+
+Editable Female43.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/female43_studio.py and the inputs in trial377.
+302 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Orthographic square portrait texture for the exact adult fictional cyberpunk soldier in the supplied Arcade game portrait. Warm skin with realistic pores, dark hazel eyes, sharply shaped dark brows, sculpted cheekbones and copper lips lightly touching. Hot pink swept hairline with the long ponytail held away from her face and ears. Her dark headset is modeled separately, omit it here. Head straight toward camera, neutral expression, ears visible, eyes near 43 percent of frame, closed lip seam around 67 percent and chin around 78 percent. Crop from crown down to the top of a fully closed high-neck field shirt which covers neck, chest and body. White diffuse studio illumination, plain gray backdrop, no lettering.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The ponytail and headset remain more compact than the Arcade silhouettes.
+Packaged build untested. Next is portrait 45. Portrait 44 is already covered.
