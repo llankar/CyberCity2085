@@ -381,7 +381,12 @@
         "godot/combat_missions_ui/cinematics/male19_face.png",
         "godot/combat_missions_ui/cinematics/male19_studio.glb",
         "godot/combat_missions_ui/scenes/male19_studio.tscn",
-        "godot/combat_missions_ui/scripts/male19_studio.gd"
+        "godot/combat_missions_ui/scripts/male19_studio.gd",
+        "experiments/2d_to_3d/male21_studio.py",
+        "godot/combat_missions_ui/cinematics/male21_face.png",
+        "godot/combat_missions_ui/cinematics/male21_studio.glb",
+        "godot/combat_missions_ui/scenes/male21_studio.tscn",
+        "godot/combat_missions_ui/scripts/male21_studio.gd"
       ],
       "tests": [
         "v308. 36 tests and 13 subtests passed after resolving handoff propagation and medical model selection.",
@@ -453,7 +458,8 @@
         "v396. 3 mission handoffs and 3 targeted GPU checks passed. 312 matching meshes, 17 bones and 168 frames per take.",
         "v397. 3 mission handoffs and 3 targeted GPU checks passed. 310 matching meshes, 17 bones and 168 frames per take.",
         "v398. 3 mission handoffs and 3 targeted GPU checks passed. 311 matching meshes, 17 bones and 168 frames per take.",
-        "v399. 3 mission handoffs and 3 targeted GPU checks passed. 313 matching meshes, 17 bones and 168 frames per take."
+        "v399. 3 mission handoffs and 3 targeted GPU checks passed. 313 matching meshes, 17 bones and 168 frames per take.",
+        "v400. 3 mission handoffs and 3 targeted GPU checks passed. 302 matching meshes, 17 bones and 168 frames per take."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/roster304/profiles.csv, roster304/portraits.html, cast308.log",
@@ -525,7 +531,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare396.png, male15-396.mp4, male15-396clay.mp4, cast396.log, inspect396.json, mask396-lips.log, mask396-coverage.log, mask396-nape.log, arrival396/shot-3.7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare397.png, male17-397.mp4, male17-397clay.mp4, cast397.log, inspect397.json, mask397-lips.log, mask397-coverage.log, mask397-nape.log, arrival397/shot-3.7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare398.png, male18-398.mp4, male18-398clay.mp4, cast398.log, inspect398.json, mask398-lips.log, mask398-coverage.log, mask398-nape.log, arrival398/shot-3.7.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare399.png, male19-399.mp4, male19-399clay.mp4, cast399.log, inspect399.json, mask399-lips.log, mask399-coverage.log, mask399-nape.log, arrival399/shot-3.7.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare399.png, male19-399.mp4, male19-399clay.mp4, cast399.log, inspect399.json, mask399-lips.log, mask399-coverage.log, mask399-nape.log, arrival399/shot-3.7.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare400.png, male21-400.mp4, male21-400clay.mp4, cast400.log, inspect400.json, mask400-lips.log, mask400-coverage.log, mask400-nape.log, arrival400/shot-3.7.png, arrival400b/arrival.log"
       ],
       "remaining": [
         "v308. Build distinct studio appearances for remaining 170 recruitment portraits. Begin with agent_male_47. Keep specialist medical rigs until compatible versions exist.",
@@ -597,7 +604,8 @@
         "v396. 104 portraits outstanding. Next agent_male_17. The Arcade fringe has finer curls. The Godot jacket uses chartreuse trim and a chest device where the portrait shows more prominent red light strips. Source Godot tested for this profile.",
         "v397. 103 portraits outstanding. Next agent_male_18. The Arcade side view has a looser fringe and a thinner collar. The Godot shoulders are bulkier and the ear module is clearer in profile. Source Godot tested for this profile. The native capture logged an ObjectDB cleanup warning after the tactical return.",
         "v398. 102 portraits outstanding. Next agent_male_19. The Arcade portrait has a thicker beard and the amber cable runs higher on the shoulder. The Godot closeup retains those cues with less contrast. Source Godot tested for this profile.",
-        "v399. 101 portraits outstanding. Next agent_male_21. The Arcade hair crest is taller and its purple strip brighter. The Godot outfit extends both sleeves over the shoulders. Source Godot tested for this profile."
+        "v399. 101 portraits outstanding. Next agent_male_21. The Arcade hair crest is taller and its purple strip brighter. The Godot outfit extends both sleeves over the shoulders. Source Godot tested for this profile.",
+        "v400. 100 portraits outstanding. Next agent_male_22. The Arcade portrait has brighter gold hardware, more angular chest plating and a longer fringe. The capture shows the stitched shoulder lining and continuous neck. Source Godot tested for this profile."
       ]
     },
     {
@@ -1474,7 +1482,12 @@
         "godot/combat_missions_ui/cinematics/male19_face.png",
         "godot/combat_missions_ui/cinematics/male19_studio.glb",
         "godot/combat_missions_ui/scenes/male19_studio.tscn",
-        "godot/combat_missions_ui/scripts/male19_studio.gd"
+        "godot/combat_missions_ui/scripts/male19_studio.gd",
+        "experiments/2d_to_3d/male21_studio.py",
+        "godot/combat_missions_ui/cinematics/male21_face.png",
+        "godot/combat_missions_ui/cinematics/male21_studio.glb",
+        "godot/combat_missions_ui/scenes/male21_studio.tscn",
+        "godot/combat_missions_ui/scripts/male21_studio.gd"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -1644,7 +1657,8 @@
         "v396. 3 mission handoffs and 3 targeted GPU checks passed. 312 matching meshes, 17 bones and 168 frames per take.",
         "v397. 3 mission handoffs and 3 targeted GPU checks passed. 310 matching meshes, 17 bones and 168 frames per take.",
         "v398. 3 mission handoffs and 3 targeted GPU checks passed. 311 matching meshes, 17 bones and 168 frames per take.",
-        "v399. 3 mission handoffs and 3 targeted GPU checks passed. 313 matching meshes, 17 bones and 168 frames per take."
+        "v399. 3 mission handoffs and 3 targeted GPU checks passed. 313 matching meshes, 17 bones and 168 frames per take.",
+        "v400. 3 mission handoffs and 3 targeted GPU checks passed. 302 matching meshes, 17 bones and 168 frames per take."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -1824,7 +1838,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare396.png, male15-396.mp4, male15-396clay.mp4, cast396.log, inspect396.json, mask396-lips.log, mask396-coverage.log, mask396-nape.log, arrival396/shot-3.7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare397.png, male17-397.mp4, male17-397clay.mp4, cast397.log, inspect397.json, mask397-lips.log, mask397-coverage.log, mask397-nape.log, arrival397/shot-3.7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare398.png, male18-398.mp4, male18-398clay.mp4, cast398.log, inspect398.json, mask398-lips.log, mask398-coverage.log, mask398-nape.log, arrival398/shot-3.7.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare399.png, male19-399.mp4, male19-399clay.mp4, cast399.log, inspect399.json, mask399-lips.log, mask399-coverage.log, mask399-nape.log, arrival399/shot-3.7.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare399.png, male19-399.mp4, male19-399clay.mp4, cast399.log, inspect399.json, mask399-lips.log, mask399-coverage.log, mask399-nape.log, arrival399/shot-3.7.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare400.png, male21-400.mp4, male21-400clay.mp4, cast400.log, inspect400.json, mask400-lips.log, mask400-coverage.log, mask400-nape.log, arrival400/shot-3.7.png, arrival400b/arrival.log"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -1989,7 +2004,8 @@
         "v396. 104 portraits outstanding. Next agent_male_17. The Arcade fringe has finer curls. The Godot jacket uses chartreuse trim and a chest device where the portrait shows more prominent red light strips. Source Godot tested for this profile.",
         "v397. 103 portraits outstanding. Next agent_male_18. The Arcade side view has a looser fringe and a thinner collar. The Godot shoulders are bulkier and the ear module is clearer in profile. Source Godot tested for this profile. The native capture logged an ObjectDB cleanup warning after the tactical return.",
         "v398. 102 portraits outstanding. Next agent_male_19. The Arcade portrait has a thicker beard and the amber cable runs higher on the shoulder. The Godot closeup retains those cues with less contrast. Source Godot tested for this profile.",
-        "v399. 101 portraits outstanding. Next agent_male_21. The Arcade hair crest is taller and its purple strip brighter. The Godot outfit extends both sleeves over the shoulders. Source Godot tested for this profile."
+        "v399. 101 portraits outstanding. Next agent_male_21. The Arcade hair crest is taller and its purple strip brighter. The Godot outfit extends both sleeves over the shoulders. Source Godot tested for this profile.",
+        "v400. 100 portraits outstanding. Next agent_male_22. The Arcade portrait has brighter gold hardware, more angular chest plating and a longer fringe. The capture shows the stitched shoulder lining and continuous neck. Source Godot tested for this profile."
       ]
     },
     {

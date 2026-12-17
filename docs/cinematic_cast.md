@@ -3851,3 +3851,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade hair crest is taller and its purple strip brighter. The Godot outfit extends both sleeves over the shoulders.
 Source Godot tested for this profile. Next is portrait 21.
+
+### v400 - Arcade agent_male_21
+
+Samurai-39, Sniper-3 and Psi-33 share the Arcade portrait. The bronze buckles, brushed dark quiff and full quilted sleeves carry the Arcade identity. A fitted underarm facing covers the speaking poses.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male21_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-3 with the mission loadout through the tactical return.
+
+Editable Male21.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male21_studio.py and the inputs in trial400.
+302 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Frontal orthographic square realistic face texture reference for the exact adult fictional cyberpunk soldier matching the provided Arcade game portrait. Warm golden brown complexion, ochre-brown eyes, firm angled eyebrows, small scars, dark short stubble and a strong chin, lips softly closed. Keep the dark brown side-swept hairline and clipped temple, brush longer hair temporarily away from the face. Both eyes and ears visible, no headset. Front facing straight at camera, evenly balanced neutral white lighting, plain gray background, no lettering. Frame from crown down to fully closed high-neck field shirt which covers neck, chest and body. Eyes near 43 percent of frame, lip seam around 67 percent and chin around 78 percent.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade portrait has brighter gold hardware, more angular chest plating and a longer fringe. The capture shows the stitched shoulder lining and continuous neck.
+Source Godot tested for this profile. Next is portrait 22. Initial handoff and lips registration errors were corrected. The repeated runtime results are in arrival400b and mask400b logs.
