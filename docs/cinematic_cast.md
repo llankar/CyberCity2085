@@ -3743,3 +3743,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade piece has more irregular curls and deeper panel relief in the gold shoulder shell.
 Packaged build untested. Next is portrait 12.
+
+### v394 - Arcade agent_male_12
+
+Samurai-132, Sniper-13 and Psi-57 share the Arcade portrait. The model adds a close brushed teal undercut, titanium hoops and a tall petrol storm jacket with clasp detail over a covered torso.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male12_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-13 with the mission loadout through the tactical return.
+
+Editable Male12.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male12_studio.py and the inputs in trial394.
+308 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Frontal orthographic square realistic face albedo texture reference for the exact adult fictional cyberpunk soldier in the supplied Arcade portrait. Olive-tan skin, dark brows, brown eyes, very short angular beard, strong nose and jaw, subtle vertical cheek implant line. Match the brushed deep teal crop with shaved sides at the hairline, eyes and ears exposed, ear hardware modeled separately. Front facing straight at camera, neutral expression with lips lightly touching, soft balanced white light, neutral gray background, no lettering. Frame from crown down to fully closed high-neck field shirt which covers neck, chest and body. Eyes near 43 percent of frame, lip seam around 67 percent and chin around 78 percent.
+
+Three mission handoffs and nine full-cast dialogue and GPU mask checks passed.
+The full regression also covered male portraits 09 through 11. The jacket is less glossy and the crop more vertical than in the Arcade artwork.
+The staged Windows original cast passed headless and GPU smoke. The manifest includes all nine Godot resources for the three new profiles. The released installer remains unverified. Next is portrait 13. The three new profiles were also tested together in the native Police Records scene, with selection and move/cover returns for each actor. The full-cast test now allows the longer run an expanding roster requires while preserving the original per-profile checks.
