@@ -37,14 +37,14 @@ static func install(actor: Node3D, unit: Dictionary, layer: int, priority: int) 
 		identity = str(unit.get("name","")).strip_edges().to_lower()
 		if ROLES.get(identity,"") != str(unit.get("role","")).strip_edges().to_lower():
 			return false
-	if identity != "wraith-7" and not Human.PROFILES.has(identity):
+	if not Robot.MODELS.has(identity) and not Human.PROFILES.has(identity):
 		return false
-	var robot := identity == "wraith-7"
-	var filename := "wraith" if robot else identity
+	var robot := Robot.MODELS.has(identity)
+	var filename: String = Robot.MODELS.get(identity,identity)
 	if not FileAccess.file_exists("res://cinematics/"+filename+"_studio.glb"):
 		return false
 	var driver: Node = Robot.new() if robot else Human.new()
-	var bound: bool = driver.bind(actor) if robot else driver.bind(actor,identity)
+	var bound: bool = driver.bind(actor,identity)
 	if not bound:
 		driver.free()
 		return false

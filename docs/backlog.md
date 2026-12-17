@@ -2110,3 +2110,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - [x] CINE-ROSTER v431 Add all remaining human masters, three role handoffs each, stills, dialogue clips and 3x closer walk capture.
 - [ ] CINE-ROSTER Build robot_01 from its actual Arcade reference. Preserve Wraith-7. Review silhouettes, hands, details and animation for all profiles before sign-off.
+
+- [x] CINE-ROSTER v432 Connect robot_01. Check optics, clearances, arrival, equipment, movement and Wraith compatibility.
+- [ ] CINE-ROSTER Build robot_02 with joined violet visor and perforated ear covers. Compare robot01 jaw, neck cables and grip to Arcade.

@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique v423**. Checkpoints locaux uniquement, sans push. Historique conserve dans cinematic_goal_git.
 
+- CINE-ROSTER IN_PROGRESS. v432. 102/175, 305/378. Robot-30 uses robot01 in arrival, dialogue and combat. Native cover and both zoom runs passed. See cinematic_cast.md v432 for tests and evidence. Review jaw and support hand. Next robot_02.
+
 - CINE-ROSTER IN_PROGRESS. v431. 101/175, 304/378. All human models present. Added male46/48/50, 30 targeted passes, nine map handoffs, four extra zoom runs. Previous tactical suite 94/94. LAB validation431/final and cinematic_cast.md. Hands, hair and jacket silhouettes open. Next robot_01, 74 robots missing.
 
 - CINE-ROSTER IN_PROGRESS. v429. 98/175 models, 295/378 role examples. New male45 Blender, Godot dialogue and tactical rig. Fixed recruit checks and male20 idle clearance. 91/93 initially, 19 targeted passes after fixes, three map variants. See cinematic_cast.md v429 and LAB validation429/final. Review jacket, fringe and grips. Next male46.

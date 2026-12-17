@@ -1,4 +1,6 @@
 ﻿extends CanvasLayer
+
+const RobotProfiles = preload("res://scripts/studio_tactical_robot.gd")
 ## In-engine arrival. Only the presentation nodes move. No token, unit
 ## dictionary, turn, AP or tactical camera is advanced by this shot.
 const DURATION := 4.2
@@ -198,7 +200,7 @@ func begin(scene: Node) -> bool:
 	# Extra vertical field below the portrait in degrees. Keep the
 	# upper ray on the same line so the head retains its breathing room.
 	var identity: String = actor.get_meta("studio_identity")
-	if west_market and identity == "wraith-7":
+	if west_market and RobotProfiles.MODELS.has(identity):
 		lower_arc = 4.4
 	elif flooded and identity == "oracle":
 		lower_arc = 6.4
@@ -211,7 +213,7 @@ func begin(scene: Node) -> bool:
 		bridge_sweep = (scene.handoff.get("map",{}).get("key","") == "city-transit-cybercity-street-15-bridge-access"
 				and identity == "longshot" and span > .70)
 		if lower_arc > 0.:
-			lower_arc += clampf((span-.24) * (31. if identity == "wraith-7" else 23.),0.,13.)
+			lower_arc += clampf((span-.24) * (31. if RobotProfiles.MODELS.has(identity) else 23.),0.,13.)
 	fit_opening()
 	if guest_prop and lower_arc == 0.:
 		var shell := guest_prop.get_child(0) as MeshInstance3D
@@ -248,7 +250,7 @@ func begin(scene: Node) -> bool:
 	player.pause()
 	driver.set_arrival(true)
 	contacts = preload("res://scripts/studio_foot_contact.gd").new(view,driver)
-	if actor.get_meta("studio_identity") != "wraith-7":
+	if not RobotProfiles.MODELS.has(actor.get_meta("studio_identity")):
 		expression = preload("res://scripts/studio_arrival_expression.gd").new(driver)
 	pose(0)
 	print("ARRIVAL_STARTED ",scene.handoff.get("map",{}).get("key","")," ",actor.get_meta("studio_identity"))
@@ -729,7 +731,7 @@ func frame_shot(time: float) -> void:
 	actor.rotation.y = atan2(forward.x,forward.z)
 	var push := smoothstep(.3,4.0,time)
 	var lateral := Vector3.UP.cross(forward)*side
-	var robotic: bool = actor.get_meta("studio_identity") == "wraith-7"
+	var robotic: bool = RobotProfiles.MODELS.has(actor.get_meta("studio_identity"))
 	var size := 1.18 if robotic else 1.0
 	var focus := actor.position+Vector3.UP*lerpf(1.02,1.33,push)*size
 	# When walking along the outside row the bottom corner of a wide
@@ -864,7 +866,7 @@ func pose(time: float) -> void:
 func settle_gaze(time: float) -> void:
 	# The feet come to rest at 3.3 s. Continue the glance into the
 	# camera-side space, always relative to this frame's source pose.
-	if actor.get_meta("studio_identity") == "wraith-7":
+	if RobotProfiles.MODELS.has(actor.get_meta("studio_identity")):
 		var scan := smoothstep(3.19,3.57,time)-.16*smoothstep(3.58,3.76,time)
 		var helmet: Node3D = driver.parts.Helmet
 		helmet.global_basis = Basis(Vector3.UP,side*.38*scan)*helmet.global_basis

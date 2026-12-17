@@ -1,5 +1,6 @@
 extends SceneTree
 
+const RobotStage = preload("res://scripts/wraith_studio.gd")
 const Materials = preload("res://scripts/studio_materials.gd")
 ## Capture selected standalone studies at their authored 24 fps pose times.
 ## Godot --script res://tests/studio_takes.gd -- OUTPUT ACTOR... [--clay] [--proof] [--angles]
@@ -30,11 +31,7 @@ func capture() -> void:
 		var path := folder.path_join(actor+("_clay" if clay else ""))
 		if angles:
 			path += "_angles"
-			if actor == "wraith":
-				push_error("Angle study requires a human rig")
-				quit(1)
-				return
-		if actor not in ["longshot","oracle","null","rook","wraith","male47","female08","male07","male20","male25","female29","female44","female39","female02","female04","female07","female10","female01","female03","female05","female09","female11","female12","female13","female14","female15","female16","female17","female18","female19","female20","female21","female22","female23","female24","female25","female26","female27","female28","female30","female31","female32","female33","female34","female35","female36","female37","female38","female40","female41","female42","female43","female45","female46","female47","female48","female49","female50","male01","male02","male03","male04","male05","male06","male08","male09","male10","male11","male12","male13","male15","male17","male18","male19","male21","male22","male23","male24","male26","male27","male28","male29","male30","male31","male32","male33","male34","male35","male36","male37","male38","male39","male40","male41","male42","male43","male44","male45","male46","male48","male50"] or DirAccess.dir_exists_absolute(path) or DirAccess.make_dir_absolute(path) != OK:
+		if actor not in ["longshot","oracle","null","rook","wraith","robot01","male47","female08","male07","male20","male25","female29","female44","female39","female02","female04","female07","female10","female01","female03","female05","female09","female11","female12","female13","female14","female15","female16","female17","female18","female19","female20","female21","female22","female23","female24","female25","female26","female27","female28","female30","female31","female32","female33","female34","female35","female36","female37","female38","female40","female41","female42","female43","female45","female46","female47","female48","female49","female50","male01","male02","male03","male04","male05","male06","male08","male09","male10","male11","male12","male13","male15","male17","male18","male19","male21","male22","male23","male24","male26","male27","male28","male29","male30","male31","male32","male33","male34","male35","male36","male37","male38","male39","male40","male41","male42","male43","male44","male45","male46","male48","male50"] or DirAccess.dir_exists_absolute(path) or DirAccess.make_dir_absolute(path) != OK:
 			push_error("Unknown actor or unavailable output path "+actor)
 			quit(1)
 			return
@@ -46,11 +43,15 @@ func capture() -> void:
 				# Freeze one closed-mouth pose and change yaw only.
 				var yaw := (frames.find(frame)-1)*.52
 				shot.pose(5.65)
-				shot.turn("Chest",Vector3.ZERO)
-				shot.turn("Neck",Vector3.ZERO)
-				shot.turn("Head",Vector3(.02,yaw,0))
-				for eye in ["EyeL","EyeR"]:
-					shot.turn(eye,Vector3(.01,-.51*yaw+(-.021 if eye=="EyeL" else .021),0))
+				if shot is RobotStage:
+					shot.chassis.rotation = Vector3.ZERO
+					shot.helmet.rotation = Vector3(0,yaw,0)
+				else:
+					shot.turn("Chest",Vector3.ZERO)
+					shot.turn("Neck",Vector3.ZERO)
+					shot.turn("Head",Vector3(.02,yaw,0))
+					for eye in ["EyeL","EyeR"]:
+						shot.turn(eye,Vector3(.01,-.51*yaw+(-.021 if eye=="EyeL" else .021),0))
 				shot.camera.position = Vector3(0,1.535,1.10)
 				shot.camera.look_at(Vector3(0,1.51,.075),Vector3.UP)
 				shot.caption.text = ""

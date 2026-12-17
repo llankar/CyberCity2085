@@ -4555,3 +4555,34 @@ No full project test, release build or artistic sign-off. 303 human rows
 include extra examples on female39 and male47. Only robot_66 has a robot
 master so far. The next is robot_01, with amber plates and twin cyan eyes.
 The expanded human inventory and face checks passed 11/11 (final/face.log).
+
+### v432 - Arcade robot_01
+
+Robot-30 uses robot01 with the existing robot_combat motion rig. Build
+with Blender 4.5.9 --background --python-exit-code 1 --python
+experiments/2d_to_3d/wraith_studio.py -- E:/CyberCity2085-3d-runtime/longshot-studio robot01.
+This saves Robot01.blend with editable bevels and articulated parent pivots,
+then exports robot01_studio.glb with baked exposure. Omitting the last
+argument selects Wraith-7. The two exports use separate files. The new
+helmet has twin amber rails, recessed oval cyan emitters, a tooth grille
+and a moving chin. Global robot recognition uses the explicit model list.
+
+Use studio_takes.gd -- OUTPUT robot01 at 24 fps with 200 or more frames.
+Repeat with --angles and --angles --clay. LAB/validation432/final has the
+comparison and tactical.jpg. The first shot crossed the edge of the city
+plane. Use reframe/final/robot01.mp4 and wraith.mp4 for the final 168-frame
+silent takes. studio_collar.gd -- robot01 sampled the final shot and measured
+15.89 mm helmet clearance and 47.84 mm backdrop margin. The earlier Wraith
+capture stopped early at the 200-frame two-shot limit and was rerun at 410.
+
+Run tests/test_studio_native_cast.py -k robot01 with --basetemp and use
+its recruit.json with studio_native_cast.gd and the v431 switches.
+Police Records loaded Robot-30 with plasma carbine and heavy pistol. Native
+selection, equipment switching, impact, cover and 8-frame approaches passed
+at zoom 1.97 and 5.91. Gamepad calibration errors remain. regression.log
+records 11 passes including the references, both shoulder rigs, male45 and
+robot01 arrivals. The skipped Wraith plaza check passed separately with
+CYBERCITY_TEST_STUDIO_GPU=1 (plaza.log). asset.log records 3 passes including
+the new emitter UV and pivot test. No new packaged build or full suite.
+Review the lower mask and exposed neck loom against the source. The large
+carbine is carried one-handed in motion. Grip and full art review remain open.

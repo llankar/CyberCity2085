@@ -138,7 +138,7 @@ static func verify(scene, capture: String = "") -> bool:
 			if mat and mat.get_shader_parameter("surface_data") != null:
 				if mat.render_priority != field.NATIVE_FOG_PRIORITY+1 or not mesh.layers & field.ACTOR_LIGHT_LAYER:
 					return false
-				if actor.get_meta("studio_identity") == "wraith-7":
+				if Robot.MODELS.has(actor.get_meta("studio_identity")):
 					var source := mesh.mesh.surface_get_material(0) as StandardMaterial3D
 					if not mat.get_shader_parameter("satin") or not mat.get_shader_parameter("machined"):
 						push_error("Missing battlefield finish on "+mesh.name)
@@ -166,7 +166,7 @@ static func verify(scene, capture: String = "") -> bool:
 		if actor.get_meta("studio_identity") == "longshot" and (leather_panels != 6 or straps != 10):
 			push_error("Incomplete vest or harness: %d / %d" % [leather_panels,straps])
 			return false
-		if actor.get_meta("studio_identity") == "wraith-7":
+		if Robot.MODELS.has(actor.get_meta("studio_identity")):
 			var expected := ["Carbon","Titanium","Violet","Aubergine","Brass","Ceramic","Palladium","Ochre enamel",
 				"Palladium mantle","Violet mantle","Carbon guard","Aubergine guard",
 				"Brass guard","Titanium guard","Ceramic guard"]
@@ -273,7 +273,7 @@ static func verify(scene, capture: String = "") -> bool:
 		if player.assigned_animation != "CoverStudy" or player.is_playing():
 			push_error("Cover playback "+key+" "+player.assigned_animation+" playing="+str(player.is_playing()))
 			return false
-		var robot: bool = actor.get_meta("studio_identity") == "wraith-7"
+		var robot: bool = Robot.MODELS.has(actor.get_meta("studio_identity"))
 		var height: float = driver.parts.Pelvis.position.y if robot else driver.target.get_bone_global_pose(driver.target.find_bone("Pelvis")).origin.y
 		if not check_carry(driver):
 			return false

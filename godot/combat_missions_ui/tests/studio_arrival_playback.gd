@@ -1,5 +1,7 @@
 ﻿extends SceneTree
 
+const RobotProfiles = preload("res://scripts/studio_tactical_robot.gd")
+
 func _initialize() -> void:
 	run.call_deferred()
 
@@ -87,7 +89,7 @@ func run() -> void:
 		quit(1)
 		return
 	print("ARRIVAL_SHELL ",name_tag)
-	if name_tag != "wraith-7" and intro.driver.curl_meshes.size() < 2:
+	if not RobotProfiles.MODELS.has(name_tag) and intro.driver.curl_meshes.size() < 2:
 		push_error("Missing glove pose")
 		quit(1)
 		return
@@ -146,7 +148,7 @@ func run() -> void:
 	var expression = intro.expression
 	var blinked := false
 	var glanced := false
-	if (expression == null) != (name_tag == "wraith-7"):
+	if (expression == null) != (RobotProfiles.MODELS.has(name_tag)):
 		push_error("Wrong arrival expression for "+name_tag)
 		quit(1)
 		return
@@ -183,10 +185,10 @@ func run() -> void:
 					return
 		if "--check-footfall" in args and intro.elapsed >= .4 and intro.elapsed <= .8:
 			var safe := Rect2(24,24,1872,1032)
-			if name_tag != "wraith-7" and not human_framed(intro,safe):
+			if not RobotProfiles.MODELS.has(name_tag) and not human_framed(intro,safe):
 				quit(1)
 				return
-			for label in (["FootL","FootR","Helmet"] if name_tag == "wraith-7" else []):
+			for label in (["FootL","FootR","Helmet"] if RobotProfiles.MODELS.has(name_tag) else []):
 				var joint: Node3D = intro.driver.parts[label]
 				for mesh: MeshInstance3D in joint.find_children("*","MeshInstance3D",true,false):
 					for i in 8:
@@ -213,7 +215,7 @@ func run() -> void:
 				return
 			if alpha < .45:
 				lifted = true
-		if name_tag == "wraith-7":
+		if RobotProfiles.MODELS.has(name_tag):
 			var forearm: Node3D = intro.driver.parts.ForearmR
 			var source: Skeleton3D = intro.driver.source
 			var palm := source.to_local(forearm.to_global(Vector3(0,-.415,0)))
@@ -271,7 +273,7 @@ func run() -> void:
 			var left: Vector3
 			var right: Vector3
 			var heading: Vector3
-			if name_tag == "wraith-7":
+			if RobotProfiles.MODELS.has(name_tag):
 				heading = intro.driver.parts.Helmet.global_basis.z.normalized()
 				left = intro.driver.parts.FootL.global_position
 				right = intro.driver.parts.FootR.global_position

@@ -2098,13 +2098,14 @@ def test_oracle_snaps_track_the_flap_through_cover():
             assert min(dist(centre,p) for p in panel) < .005
 
 
-def test_wraith_helmet_clears_chassis_rails_during_dialogue():
+@pytest.mark.parametrize("model", ["wraith","robot01"])
+def test_wraith_helmet_clears_chassis_rails_during_dialogue(model):
     engine = find_godot_executable()
     if not engine:
         pytest.skip("Godot is required")
     result = subprocess.run(
         [engine, "--headless", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
-         "--quit-after", "10", "--script", "res://tests/studio_collar.gd"],
+         "--quit-after", "10", "--script", "res://tests/studio_collar.gd", "--", model],
         capture_output=True, text=True, timeout=30,
     )
     log = result.stdout + result.stderr
@@ -2182,8 +2183,31 @@ def test_wraith_listening_gesture():
     assert "REPLY_TIMING " in log, log
 
 
-def test_wraith_shoulder_guards_move_with_their_own_arm():
-    doc, vectors = studio_geometry("wraith")
+def test_robot01_optics_and_chin_are_on_separate_pivots():
+    doc, vectors = studio_geometry("robot01")
+    nodes = doc["nodes"]
+
+    def plates(parent, prefix):
+        pivot = next(node for node in nodes if node["name"] == parent)
+        return [nodes[i] for i in pivot["children"] if nodes[i]["name"].startswith(prefix)]
+
+    assert len(plates("Helmet", "Amber crown rail")) == 2
+    assert len(plates("Mandible", "Amber chin")) == 1
+    assert len(plates("Mandible", "Grille tooth")) == 8
+    eyes = plates("Helmet", "Optic")
+    assert len(eyes) == 2
+    for eye in eyes:
+        surface, = doc["meshes"][eye["mesh"]]["primitives"]
+        assert doc["materials"][surface["material"]]["name"] == "Lens"
+        coords = list(vectors(surface["attributes"]["TEXCOORD_0"], 2))
+        assert len(set(coords)) >= 32
+        for axis in zip(*coords):
+            assert min(axis) < .04 and max(axis) > .96
+
+
+@pytest.mark.parametrize("model", ["wraith","robot01"])
+def test_wraith_shoulder_guards_move_with_their_own_arm(model):
+    doc, vectors = studio_geometry(model)
     nodes = doc["nodes"]
 
     def attached(label, prefix):

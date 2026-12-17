@@ -49,7 +49,9 @@ func remember_upper_body() -> void:
 	for key in ["Chassis","Helmet","ArmL","ArmR","ForearmL","ForearmR"]:
 		upright[key] = parts[key].transform
 
-func bind(actor: Node3D) -> bool:
+const MODELS := {"wraith-7":"wraith","robot01":"robot01"}
+
+func bind(actor: Node3D, profile := "wraith-7") -> bool:
 	if actor.get_meta("catalogue_model_key","") != "individual/robot_combat":
 		return false
 	var rigs := actor.find_children("*","Skeleton3D",true,false)
@@ -59,9 +61,11 @@ func bind(actor: Node3D) -> bool:
 	player = actor.get_meta("animation_player",null)
 	if not player:
 		return false
+	if not MODELS.has(profile):
+		return false
 	var state := GLTFState.new()
 	var doc := GLTFDocument.new()
-	if doc.append_from_file(ProjectSettings.globalize_path("res://cinematics/wraith_studio.glb"),state) != OK:
+	if doc.append_from_file(ProjectSettings.globalize_path("res://cinematics/%s_studio.glb"%MODELS[profile]),state) != OK:
 		return false
 	var model := doc.generate_scene(state) as Node3D
 	if not model:
@@ -86,7 +90,7 @@ func bind(actor: Node3D) -> bool:
 				return false
 			hinges[label+side] = hinge
 	var optics: Array[StandardMaterial3D] = []
-	var reactor := Studio.coat(model,optics,true)
+	var reactor := Studio.coat(model,optics,true,profile=="robot01")
 	if reactor:
 		reactor.emission_energy_multiplier = 1.6
 	for optic in optics:

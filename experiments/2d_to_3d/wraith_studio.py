@@ -11,6 +11,9 @@ from mathutils.bvhtree import BVHTree
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 studio = Path(sys.argv[sys.argv.index("--") + 1])
+variant = sys.argv[sys.argv.index("--") + 2:]
+if variant not in ([], ["robot01"]):
+    raise ValueError(variant)
 studio.mkdir(parents=True, exist_ok=True)
 output = Path.cwd() / "godot/combat_missions_ui/cinematics"
 palette = {}
@@ -770,6 +773,66 @@ def fit_mask():
             vertex.co.x *= .92-.109*cheek*cheek*(3-2*cheek)
 
 
+def foundry_shell():
+    # Keep the actuator travel and the full limb hierarchy of the combat rig.
+    for obj in list(bpy.context.scene.objects):
+        if obj.type != "MESH":
+            continue
+        name = obj.name.split(".")[0]
+        if name in {"Aerial", "Inlay", "Slat", "Brow insert"}:
+            bpy.data.objects.remove(obj, do_unlink=True)
+            continue
+        if name in {"Clavicle ridge","Pauldron","Guard shell","Lid","Infraorbital","Crown arch","Chin brace"}:
+            obj.data.materials[0] = palette["Ochre enamel"]
+        if name == "Optic":
+            bpy.data.objects.remove(obj, do_unlink=True)
+        if name.startswith("Audio"):
+            obj.location.x *= .953
+            obj.location.z = .023 + (obj.location.z-.023)*.83
+            obj.scale *= .83
+            if name == "Audio":
+                obj.data.materials[0] = palette["Brass"]
+    for mat in ("Violet","Palladium","Aubergine","Titanium"):
+        shade = {"Violet":.042,"Palladium":.071,"Aubergine":.019,"Titanium":.135}[mat]
+        palette[mat].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (shade,shade*.95,shade*.86,1)
+    for side in (-1,1):
+        def panel(name, shape, front, material, parent=head):
+            plate(name,shape,front,.46,material,parent,.085,side)
+        # Elliptical inset with a small coaxial emitter inside a tinted lens.
+        ring = [(3.68+2.01*math.cos(t), .08+.73*math.cos(t)+.84*math.sin(t))
+                for t in (i*math.tau/32 for i in range(32))]
+        plate("Lens housing",[(3.68+(x-3.68)*1.21,.08+(y-.08)*1.27) for x,y in ring],
+              lambda x,y:12.33-.41*x,.58,"Carbon",head,.074,side)
+        lens = plate("Optic",ring,lambda x,y:12.42-.41*x,.21,"Lens",head,.05,side)
+        uv = lens.data.uv_layers.new(name="Emitter")
+        for loop in lens.data.loops:
+            pos = lens.data.vertices[loop.vertex_index].co
+            dx = abs(pos.x)*100-3.68
+            uv.data[loop.index].uv = (.5+dx/4.02,.5+(pos.z*100-.08-.363*dx)/1.68)
+        panel("Amber crown rail",[(1.48,12.5),(3.48,12.24),(3.34,6.6),
+              (2.37,1.26),(1.24,.88),(1.64,6.93)],
+              lambda x,y:11.81-.36*x-.30*y,"Ochre enamel")
+        panel("Temple blade",[(5.24,10.5),(6.1,9.9),(7.7,6.74),(7.3,3.8),(6.68,3.36)],
+              lambda x,y:11.64-.36*x-.30*y,"Brass")
+        for i in range(4):
+            y=3.1+i*2.35
+            disc("Rail rivet",(side*(2.18+.1*i),y,11.07-.3*y),.119,.16,"Carbon",head,"front",.025)
+        panel("Muzzle strut",[(.25,-1.34),(.89,-1.71),(.75,-4.76),(.34,-5.47)],
+              lambda x,y:13.12-.60*x+.14*y,"Brass")
+        panel("Amber jaw",[(3.24,-4.05),(5.42,-2.36),(4.62,-4.93),(3.14,-6.79)],
+              lambda x,y:13.13-.45*x+.14*y,"Ochre enamel",jaw)
+        panel("Shoulder casing",[(17,-15),(19,-11.8),(26,-17),(24,-19.2)],
+              lambda x,y:13.28-.17*x-.06*y,"Ochre enamel",body)
+        for k in range(4):
+            x=.32+k*.53
+            panel("Grille tooth",[(x,-6.72),(x+.36,-6.68),(x+.32,-7.65),(x,-7.75)],
+                  lambda x,y:12.81-.32*x+.13*y,"Titanium",jaw)
+    plate("Amber chin",[(-1.51,-9.6),(1.51,-9.6),(1.35,-11.67),(-1.35,-11.67)],
+          lambda x,y:13.1+.19*y,.84,"Ochre enamel",jaw,.21)
+
+
+if variant:
+    foundry_shell()
 fit_mask()
 
 
@@ -831,7 +894,7 @@ def bake_finish():
                 mesh.materials.pop(index=1)
 
 
-bpy.ops.wm.save_as_mainfile(filepath=str(studio/"Wraith-7.blend"))
+bpy.ops.wm.save_as_mainfile(filepath=str(studio/("Robot01.blend" if variant else "Wraith-7.blend")))
 bake_finish()
-bpy.ops.export_scene.gltf(filepath=str(output/"wraith_studio.glb"),export_apply=True,
+bpy.ops.export_scene.gltf(filepath=str(output/("robot01_studio.glb" if variant else "wraith_studio.glb")),export_apply=True,
                           export_vertex_color="ACTIVE",export_animations=False,export_yup=True)

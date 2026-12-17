@@ -306,6 +306,7 @@ from tools.verify_studio_arrivals import assess, prepare, run, studio_deployment
     ("Iris", "sniper", "male", "male47"),
     ("Null", "psi", "male", "male47"),
     ("Siren", "psi", "male", "male47"),
+    ("Robot-30", "robot", "", "robot01"),
 ])
 def test_renamed_recruit_keeps_arcade_face_in_arrival(tmp_path, name, role, sex, profile):
     from unittest.mock import patch

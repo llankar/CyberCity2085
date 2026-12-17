@@ -6,7 +6,8 @@ func _initialize() -> void:
 
 func review() -> void:
 	root.size = Vector2i(1920,1080)
-	var shot = load("res://scenes/wraith_studio.tscn").instantiate()
+	var model := "robot01" if "robot01" in OS.get_cmdline_user_args() else "wraith"
+	var shot = load("res://scenes/%s_studio.tscn"%model).instantiate()
 	root.add_child(shot)
 	var city: MeshInstance3D = shot.find_children("*","MeshInstance3D",false,false).front()
 	var bounds := city.get_aabb()
