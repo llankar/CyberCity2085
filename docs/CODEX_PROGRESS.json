@@ -120,7 +120,12 @@
         "godot/combat_missions_ui/cinematics/female11_face.png",
         "godot/combat_missions_ui/cinematics/female11_studio.glb",
         "godot/combat_missions_ui/scenes/female11_studio.tscn",
-        "godot/combat_missions_ui/scripts/female11_studio.gd"
+        "godot/combat_missions_ui/scripts/female11_studio.gd",
+        "experiments/2d_to_3d/female12_studio.py",
+        "godot/combat_missions_ui/cinematics/female12_face.png",
+        "godot/combat_missions_ui/cinematics/female12_studio.glb",
+        "godot/combat_missions_ui/scenes/female12_studio.tscn",
+        "godot/combat_missions_ui/scripts/female12_studio.gd"
       ],
       "tests": [
         "v308. 36 tests and 13 subtests passed after resolving handoff propagation and medical model selection.",
@@ -140,7 +145,8 @@
         "v333. 3 mission handoffs and 9 dialogue and GPU mask tests passed. 305 matching meshes and 168 frames per take.",
         "v334. 3 mission handoffs and 9 dialogue and GPU mask tests passed. 308 matching meshes and 168 frames per take.",
         "v336. 3 mission handoffs and 9 dialogue and GPU mask tests passed. 306 matching meshes and 168 frames per take.",
-        "v337. 3 mission handoffs and 9 dialogue and GPU mask tests passed. 309 matching meshes and 168 frames per take."
+        "v337. 3 mission handoffs and 9 dialogue and GPU mask tests passed. 309 matching meshes and 168 frames per take.",
+        "v339. 3 mission handoffs and 9 dialogue and GPU mask tests passed. 309 matching meshes and 168 frames per take."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/roster304/profiles.csv, roster304/portraits.html, cast308.log",
@@ -160,7 +166,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare333.png, female03-333.mp4, female03-333clay.mp4, cast333.log, inspect333.json, mask333.log, arrival333/shot-3.7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare334.png, female05-334.mp4, female05-334clay.mp4, cast334.log, inspect334.json, mask334.log, arrival334/shot-3.7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare336.png, female09-336.mp4, female09-336clay.mp4, cast336.log, inspect336.json, mask336.log, arrival336/shot-3.7.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare337.png, female11-337.mp4, female11-337clay.mp4, cast337.log, inspect337.json, mask337.log, arrival337/shot-3.7.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare337.png, female11-337.mp4, female11-337clay.mp4, cast337.log, inspect337.json, mask337.log, arrival337/shot-3.7.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare339.png, female12-339.mp4, female12-339clay.mp4, cast339.log, inspect339.json, mask339.log, arrival339/shot-3.7.png"
       ],
       "remaining": [
         "v308. Build distinct studio appearances for remaining 170 recruitment portraits. Begin with agent_male_47. Keep specialist medical rigs until compatible versions exist.",
@@ -180,7 +187,8 @@
         "v333. 156 portraits outstanding. Next agent_female_05. Refine long fringe, base layer color and jacket. Packaged build untested.",
         "v334. 155 portraits outstanding. Next agent_female_09. Refine the fringe, jacket profile and reduce red webbing. Packaged build untested.",
         "v336. 154 portraits outstanding. Next agent_female_11. Refine the scalp braid roots, collars and buried cyan markers. Packaged build untested.",
-        "v337. 153 portraits outstanding. Next agent_female_12. Refine hairstyle wave, headset position and mouth projection. Packaged build untested."
+        "v337. 153 portraits outstanding. Next agent_female_12. Refine hairstyle wave, headset position and mouth projection. Packaged build untested.",
+        "v339. 152 portraits outstanding. Next agent_female_13. Refine the ear cup, braid roots and yellow insignia motif. Packaged build untested."
       ]
     },
     {
@@ -797,7 +805,12 @@
         "godot/combat_missions_ui/cinematics/female11_face.png",
         "godot/combat_missions_ui/cinematics/female11_studio.glb",
         "godot/combat_missions_ui/scenes/female11_studio.tscn",
-        "godot/combat_missions_ui/scripts/female11_studio.gd"
+        "godot/combat_missions_ui/scripts/female11_studio.gd",
+        "experiments/2d_to_3d/female12_studio.py",
+        "godot/combat_missions_ui/cinematics/female12_face.png",
+        "godot/combat_missions_ui/cinematics/female12_studio.glb",
+        "godot/combat_missions_ui/scenes/female12_studio.tscn",
+        "godot/combat_missions_ui/scripts/female12_studio.gd"
       ],
       "tests": [
         "Map inventory test passed. Native integration NOT VERIFIED.",
@@ -914,7 +927,8 @@
         "v333. 3 mission handoffs and 9 dialogue and GPU mask tests passed. 305 matching meshes and 168 frames per take.",
         "v334. 3 mission handoffs and 9 dialogue and GPU mask tests passed. 308 matching meshes and 168 frames per take.",
         "v336. 3 mission handoffs and 9 dialogue and GPU mask tests passed. 306 matching meshes and 168 frames per take.",
-        "v337. 3 mission handoffs and 9 dialogue and GPU mask tests passed. 309 matching meshes and 168 frames per take."
+        "v337. 3 mission handoffs and 9 dialogue and GPU mask tests passed. 309 matching meshes and 168 frames per take.",
+        "v339. 3 mission handoffs and 9 dialogue and GPU mask tests passed. 309 matching meshes and 168 frames per take."
       ],
       "evidence": [
         "122 Arcade identities, 92 resolved GLB paths. No runtime loading inferred.",
@@ -1041,7 +1055,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare333.png, female03-333.mp4, female03-333clay.mp4, cast333.log, inspect333.json, mask333.log, arrival333/shot-3.7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare334.png, female05-334.mp4, female05-334clay.mp4, cast334.log, inspect334.json, mask334.log, arrival334/shot-3.7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare336.png, female09-336.mp4, female09-336clay.mp4, cast336.log, inspect336.json, mask336.log, arrival336/shot-3.7.png",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare337.png, female11-337.mp4, female11-337clay.mp4, cast337.log, inspect337.json, mask337.log, arrival337/shot-3.7.png"
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare337.png, female11-337.mp4, female11-337clay.mp4, cast337.log, inspect337.json, mask337.log, arrival337/shot-3.7.png",
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare339.png, female12-339.mp4, female12-339clay.mp4, cast339.log, inspect339.json, mask339.log, arrival339/shot-3.7.png"
       ],
       "remaining": [
         "Retarget the detailed cast to the full combat animation set. Verify actual model identity, movement, visibility and actions in all supported combat paths.",
@@ -1153,7 +1168,8 @@
         "v333. 156 portraits outstanding. Next agent_female_05. Refine long fringe, base layer color and jacket. Packaged build untested.",
         "v334. 155 portraits outstanding. Next agent_female_09. Refine the fringe, jacket profile and reduce red webbing. Packaged build untested.",
         "v336. 154 portraits outstanding. Next agent_female_11. Refine the scalp braid roots, collars and buried cyan markers. Packaged build untested.",
-        "v337. 153 portraits outstanding. Next agent_female_12. Refine hairstyle wave, headset position and mouth projection. Packaged build untested."
+        "v337. 153 portraits outstanding. Next agent_female_12. Refine hairstyle wave, headset position and mouth projection. Packaged build untested.",
+        "v339. 152 portraits outstanding. Next agent_female_13. Refine the ear cup, braid roots and yellow insignia motif. Packaged build untested."
       ]
     },
     {

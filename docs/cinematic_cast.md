@@ -2783,3 +2783,25 @@ tests/studio_takes.gd with the female11 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female11_face.png.
 
 Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of storm blue eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve fair warm olive skin, full upper cheeks, soft angular jaw, defined dark eyebrows, smoky eyeliner and thin pink lips. Pull pale ash blonde hair tightly away from forehead and cheek as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing, no headset.
+
+### v339 - Arcade agent_female_12
+
+Samurai-131, Sniper-85 and Psi-26 use the Arcade 12 face with their
+equipped items. The mono ear cup has two cyan rings. The copper braids
+use a filled center and an animated curl shape over the back of the
+jacket. The collar is taller, the ear cup smaller and the yellow
+insignia uses simple stripes compared with the Arcade illustration.
+Artistic sign-off pending. Reviewed the GPU arrival for Sniper-85 in
+Police Records and six frames of the final 1080p cut. Both color and
+clay captures contain 168 frames at 24 fps.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female12_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female12.blend reopened with 309 matching meshes, packed face and 17
+bones. Run res://scenes/female12_studio.tscn or capture via
+tests/studio_takes.gd with the female12 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female12_face.png.
+
+Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of jade teal eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve warm tan skin, lean face with high cheekbones and pointed chin, dark dramatic eyeliner, brows angled above the nose and neutral warm muted lips. Pull all dark auburn hair tightly away from forehead and cheek as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing, no headset or metallic face parts.
