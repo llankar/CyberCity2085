@@ -3779,3 +3779,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The hair crest and collar read in both takes. The Arcade jacket uses brighter and larger magenta graphics, and the Godot jaw appears softer.
 The staged Windows original cast passed in v394. This portrait was tested in the source Godot project. Next is portrait 15. Male portrait 14 is already covered. Isolated Blender exports for male portraits 15, 17, 18 and 19 are available in trial396 through trial399.
+
+### v396 - Arcade agent_male_15
+
+Samurai-119, Sniper-69 and Psi-288 share the Arcade portrait. The asymmetric fringe, cheek marks, chartreuse collar and armored sleeves identify the profile.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male15_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-69 with the mission loadout through the tactical return.
+
+Editable Male15.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male15_studio.py and the inputs in trial396.
+312 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Frontal orthographic square realistic face texture reference of exactly the fictional adult CyberCity soldier in the supplied Arcade portrait. Golden olive skin, intense brown eyes, prominent dark eyebrows, firm angular jaw, short dark stubble and a discreet reddish cybernetic line by the cheek. Neutral expression, mouth closed, head straight toward camera. Match the dark short swept crop and high temple, with loose curls temporarily held away from forehead and both eyes. Ears visible, soft even white light, neutral gray background, no lettering. Frame from crown down to fully closed high-neck field shirt which covers neck, chest and body. Eyes near 43 percent of frame, lip seam around 67 percent and chin around 78 percent.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade fringe has finer curls. The Godot jacket uses chartreuse trim and a chest device where the portrait shows more prominent red light strips.
+Source Godot tested for this profile. Next is portrait 17.
