@@ -2092,3 +2092,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-ROSTER Review identity and expression timing against Arcade for all 85 corrected takes. Investigate the separate male25 tactical review failure.
 - [ ] CINE-CAST-02 Finish and approve the five shots against their portraits. See [cast](cinematic_cast.md).
 - [ ] CINE-02 Build and review the dedicated facial model, expressions and dialogue animation.
+
+- [x] CINE-ROSTER v424 Male44 full rig and dialogue, three Police Records handoffs and native checks.
+- [ ] CINE-ROSTER Compare FaceBuilder and Core with the v423/424 heads for male43, male44 and Pulse. Check licensing, export, expressions, neck continuity and simultaneous squad timing. No Reallusion dependency. Next absent male45.

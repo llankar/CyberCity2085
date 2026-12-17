@@ -13,6 +13,7 @@ uniform vec3 lid_center;
 uniform vec3 fit_bounds;
 uniform bool guard_jaw;
 uniform bool trimmed_beard;
+uniform bool copper_stubble;
 uniform float lid_closure;
 uniform float socket_shade = 0.;
 uniform float opening = 0.0;
@@ -56,7 +57,7 @@ void fragment(){
 		float band = smoothstep(-.039,-.026,lid.y)*(1.-smoothstep(-.018,.0,lid.y));
 		vec3 fold = texture(portrait,vec2(UV.x,lid_center.y+.043-.58*lid.y)).rgb;
 		photo = mix(photo,fold*.96,span*band*lid_closure);
-		if (trimmed_beard) {
+		if (trimmed_beard || copper_stubble) {
 			// The frontal portrait contains its own iris. Keep the brow and
 			// outer lash line but let the moving globe supply the only pupil.
 			vec2 local = lid / lid_center.z;
@@ -169,7 +170,7 @@ void fragment(){
 	}
 	// Follow the copper beard in the Arcade portrait. The growth curves
 	// out from the chin and avoids the moving lip seam and nostrils.
-	if (has_ink) {
+	if (has_ink || copper_stubble) {
 		vec2 jaw = UV-lip_center;
 		float flank = smoothstep(.105,.202,abs(jaw.x));
 		float root = mix(.080,-.10,flank);

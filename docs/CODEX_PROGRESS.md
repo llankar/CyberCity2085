@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique v423**. Checkpoints locaux uniquement, sans push. Historique conserve dans cinematic_goal_git.
 
+- CINE-ROSTER IN_PROGRESS. v424. 97/175, 292/378 starter handoffs covered. Male44 reviewed with three roles, no sign-off. Next evaluate FaceBuilder + Core against male43, male44 and Pulse before mass production. No Reallusion dependency. Next absent male45. Local checkpoints only.
+
 - CINE-ROSTER IN_PROGRESS. v423. Inventaire 175 portraits, 378 variantes, 96 profils disponibles. 91 geometries humaines ajustees, tests et comparatifs dans cinematic_cast.md. A reprendre en priorite sur male43 le regard, la barbe et la coiffure. Reste a valider les deux usages et les cinq references. Premier absent male44.
 
 - CINE-TACTICAL / CINE-INTRO IN_PROGRESS. v389. Le test Windows assemble restaure les cinq profils en copiant les portraits avant le transfert. Deux tests passes, version distribuee a verifier.

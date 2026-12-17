@@ -160,7 +160,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 	var violet_visor := filename == "male39_studio.glb"
 	var teal_hardware := filename == "male40_studio.glb"
 	var bronze_guard := filename == "male41_studio.glb"
-	var plum_or_teal_coat := filename in ["male42_studio.glb","male43_studio.glb"]
+	var plum_or_teal_coat := filename in ["male42_studio.glb","male43_studio.glb","male44_studio.glb"]
 	var steel_blue := filename == "male07_studio.glb"
 	var rain := filename == "male20_studio.glb"
 	var signal_jacket := filename == "male25_studio.glb"
@@ -188,6 +188,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 			skin_material.shader = preload("res://shaders/studio_skin.gdshader")
 			skin_material.set_shader_parameter("reject_gray_backdrop",brushed_audio)
 			skin_material.set_shader_parameter("trimmed_beard",identity == "male43")
+			skin_material.set_shader_parameter("copper_stubble",identity == "male44")
 			skin_material.set_shader_parameter("portrait", model.mesh.surface_get_material(0).albedo_texture)
 			var lid_centers := {
 				"longshot_studio.glb": Vector3(.5,.427,.126),
@@ -468,6 +469,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					ocular.set_shader_parameter("pigment",Vector3(.20,.117,.052))
 				elif bronze_guard:
 					ocular.set_shader_parameter("pigment",Vector3(.24,.114,.044))
+				elif identity == "male44":
+					ocular.set_shader_parameter("pigment",Vector3(.16,.33,.41))
 				elif plum_or_teal_coat:
 					ocular.set_shader_parameter("pigment",Vector3(.24,.114,.044))
 				elif steel_blue:
@@ -539,7 +542,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 				fabric.set_shader_parameter("dye", source.albedo_color)
 				var hair := model.name.begins_with("Lock") or model.name.begins_with("Undercut")
 				fabric.set_shader_parameter("hair", hair)
-				if hair and filename == "oracle_studio.glb" and identity != "male43":
+				if hair and filename == "oracle_studio.glb" and identity not in ["male43","male44"]:
 					fabric.set_shader_parameter("charcoal",true)
 				if hair and filename == "longshot_studio.glb":
 					fabric.set_shader_parameter("auburn",true)
@@ -568,7 +571,9 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					fabric.set_shader_parameter("surface_data",Surfaces.texture_for("hide" if short_cut else "twill"))
 				elif not hair:
 					var kind := Surfaces.garment(model.name, filename)
-					if identity == "male43" and str(model.name).rstrip("0123456789._") in [
+					if identity == "male44" and model.name.begins_with("Neck knit"):
+						fabric.set_shader_parameter("dye",Color("#087435"))
+					if identity in ["male43","male44"] and str(model.name).rstrip("0123456789._") in [
 							"Jacket", "Jacket wrap", "Jacket saddle", "Jacket epaulette",
 							"Lapel blade", "Lapel", "Collar facing", "Sleeve reinforcement"]:
 						kind = "hide"

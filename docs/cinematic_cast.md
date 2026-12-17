@@ -4323,3 +4323,33 @@ shape the beard and swept hair, then check support hand placement and the
 three loadouts in motion. Gamepad calibration warning during GPU captures.
 No artistic approvals inferred. Squad timings, named reference regressions,
 male25 tactical failure and full motion reviews remain open.
+
+### v424 - Arcade agent_male_44
+
+Samurai-12, Sniper-12 and Psi-16 share the 44 portrait. The dialogue and
+combat mesh has a tapered jaw, hollow under the cheek, narrow bridge and
+long chin. A neutral frontal texture was generated from the Arcade portrait.
+Copper hair, cheek marks, green shirt points and a leather jacket carry the
+identity. The original raised collar occluded the jaw. The replacement opens
+out at the front. A late camera lift keeps the lip seam closed in the frame.
+The crest still needs a loose lock on the left and the knit neckline looks
+too thick. Check the grip and shirt under motion before approval.
+
+Use Blender 4.5.9 --background --python-exit-code 1 --python
+experiments/2d_to_3d/male44_studio.py -- E:/CyberCity2085-3d-runtime/longshot-studio
+from the repository root. Reopened Male44.blend matched 230 runtime meshes,
+17 bones and packed male44_face.png. Follow the v423 dialogue and tactical
+checks for male44. Use pytest tests/test_studio_native_cast.py -k male44 with
+a fresh --basetemp and pass the three male44 recruit.json files to Godot
+--script res://tests/studio_native_cast.gd -- HANDOFF OUTPUT.png --full-body
+--show-cover. This measures whole-body zoom, with no fixed manual limit.
+
+See E:/CyberCity2085-3d-runtime/previews/longshot-closeup/male44-424/
+verified-takes/compare.jpg, motion.jpg, male44.mp4 and male44_clay.mp4.
+Both silent takes have 168 frames at 24 fps and 1920x1080. See roles.jpg,
+tactical0-2.png, cover views and logs in the parent directory. Initial role
+mapping and lip checks failed. Corrected handoffs, the retained controls
+and the final captures passed. Gamepad calibration warning during rendering.
+Next compare KeenTools FaceBuilder with the current heads and original
+Arcade portraits for male43, male44 and Pulse. Check permitted uses before
+incorporating any licensed geometry. No Character Creator or Headshot required.

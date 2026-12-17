@@ -35,12 +35,12 @@ def test_fitted_morph_offsets():
         pytest.skip("Godot is required to inspect the imported face targets")
     result = subprocess.run(
         [engine, "--headless", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
-         "--script", "res://tests/studio_face_fit.gd", "--", "female29", "female44", "male42", "male43"],
+         "--script", "res://tests/studio_face_fit.gd", "--", "female29", "female44", "male42", "male43", "male44"],
         capture_output=True, text=True, timeout=90,
     )
     log = result.stdout + result.stderr
     assert result.returncode == 0 and "ERROR:" not in log, log
-    assert log.count("FACE_FIT ") == 4, log
+    assert log.count("FACE_FIT ") == 5, log
 
 def test_head_controls_cover_each_human_portrait():
     root = Path(GODOT_COMBAT_PROJECT_DIR)
@@ -67,3 +67,7 @@ def test_roster_tracks_arcade_equipment_and_fallbacks(tmp_path):
     assert [[r[k] for k in fields] for r in rows] == [[r[k] for k in fields] for r in actual]
     assert len({r["portrait"] for r in rows}) == 175
     assert all(r["model"] == "TODO" for r in rows if r["profile"] == "fallback")
+
+    for row in rows:
+        if row["profile"].startswith(("male", "female")):
+            assert row["profile"] == row["portrait"].removeprefix("agent_").replace("_", "")

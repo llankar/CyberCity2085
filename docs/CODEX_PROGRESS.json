@@ -503,7 +503,12 @@
         "experiments/2d_to_3d/studio_portrait_sculpt.py",
         "experiments/2d_to_3d/studio_editable_heads.py",
         "experiments/2d_to_3d/studio_head_shapes.py",
-        "godot/combat_missions_ui/scripts/studio_head_shapes.gd"
+        "godot/combat_missions_ui/scripts/studio_head_shapes.gd",
+        "experiments/2d_to_3d/male44_studio.py",
+        "godot/combat_missions_ui/cinematics/male44_face.png",
+        "godot/combat_missions_ui/cinematics/male44_studio.glb",
+        "godot/combat_missions_ui/scripts/male44_studio.gd",
+        "godot/combat_missions_ui/scenes/male44_studio.tscn"
       ],
       "tests": [
         "v308. 36 tests and 13 subtests passed after resolving handoff propagation and medical model selection.",
@@ -599,7 +604,8 @@
         "v420. 3 mission handoffs and 3 targeted GPU checks passed. 314 matching meshes, 17 bones and 168 frames per take.",
         "v421. 85 Godot meshes passed absolute morph checks. 2 fit tests passed. 5 GPU lip checks passed. Studio cast suite 197 passed, 19 skipped, 1 failed on male25, reproduced at 4cbd9a723.",
         "v422. Six mission tests matched -k male43 including three male43 handoffs, two face fit tests passed. GPU lips, coverage, nape and Police Records arrival to tactical passed. ObjectDB cleanup warning after return.",
-        "v423 pytest test_studio_face_fit, male43 and cinematic_identity 15 passed, 644 deselected. Godot 91 distinct face samples, expression deltas preserved. Male43 nape 168, coverage peak 0, lip pauses 114 max 6. Police Records three native cast checks passed."
+        "v423 pytest test_studio_face_fit, male43 and cinematic_identity 15 passed, 644 deselected. Godot 91 distinct face samples, expression deltas preserved. Male43 nape 168, coverage peak 0, lip pauses 114 max 6. Police Records three native cast checks passed.",
+        "v424 male43 or male44 or cinematic_identity or test_studio_face_fit 21 passed, 641 deselected. Initial wrong mapping fixed. First lip test failed at frame 158, final 114 pauses max 5, vowel 206/559. Coverage 191 peak 0, nape 168. Police Records three NATIVE_CAST_PASS at zoom 2.306."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/roster304/profiles.csv, roster304/portraits.html, cast308.log",
@@ -695,7 +701,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare420.png, male42-420.mp4, male42-420clay.mp4, cast420.log, inspect420.json, mask420-lips.log, mask420-coverage.log, mask420-nape.log, arrival420/shot-3.7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/portrait-fit-421/ contains videos/index.html, comparaison-44.jpg, final.json, fit.log, lips.log, cast.log, baseline.log, regression.log.",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/male43-422/ contains compare.jpg, final/male43.mp4, final/male43_clay.mp4, arrival.mp4, transition.jpg, inspect.json, mission.log, fit-tests.log, arrival.log and roster/profiles.csv.",
-        "v423 E:/CyberCity2085-3d-runtime/previews/longshot-closeup/likeness43g/ review/proof 91 comparisons, heads.jpg, male43.mp4, male43_clay.mp4, tactical0-2.png and logs. See cinematic_cast.md for reproduction."
+        "v423 E:/CyberCity2085-3d-runtime/previews/longshot-closeup/likeness43g/ review/proof 91 comparisons, heads.jpg, male43.mp4, male43_clay.mp4, tactical0-2.png and logs. See cinematic_cast.md for reproduction.",
+        "v424 E:/CyberCity2085-3d-runtime/previews/longshot-closeup/male44-424/verified-takes, inspect.json, tests2.log, lips3.log, coverage-final.log, nape-final.log, tactical0-2 and cover captures."
       ],
       "remaining": [
         "v308. Build distinct studio appearances for remaining 170 recruitment portraits. Begin with agent_male_47. Keep specialist medical rigs until compatible versions exist.",
@@ -791,7 +798,8 @@
         "v420. 80 portraits outstanding. Next agent_male_43. The Arcade glasses are more angular and the collar flares farther out. Godot retains the tinted lenses with a rounder outline and subtler teal trim. Source Godot tested for this profile.",
         "v421. Compare all expressions to Arcade in motion before sign-off. Raw Blender and GLB geometry is unchanged. The male25 tactical motion test separately fails on the previous revision. 80 portraits remain.",
         "v422. 96/175 mapped. Review narrower crest, tall collar and support hand below rifle. Next agent_male_44. Windows package not verified.",
-        "v423 IN_PROGRESS 96/175 available. Rework male43 gaze, beard, hair and grip. Similar heads need individual art review. Verify both modes, five references and squad performance. Investigate male25. Next missing male44. Local commits only."
+        "v423 IN_PROGRESS 96/175 available. Rework male43 gaze, beard, hair and grip. Similar heads need individual art review. Verify both modes, five references and squad performance. Investigate male25. Next missing male44. Local commits only.",
+        "v424 97/175, 78 missing. Compare FaceBuilder/Core on male43, male44, Pulse before scaling. Review neckline, loose hair strand and grips. Five regressions, squad timing and both artistic reviews open. Next missing male45."
       ]
     },
     {
