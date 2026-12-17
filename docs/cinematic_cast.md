@@ -3549,3 +3549,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and nine full-cast dialogue and GPU mask checks passed.
 The full regression also covered portraits 47 through 49. The side fringe is flatter than Arcade and the chest badge is less prominent.
 Packaged build untested. Next is portrait 01. Isolated Blender exports for male portraits 01 through 04 are available in trial384 through trial387.
+
+### v384 - Arcade agent_male_01
+
+Samurai-36, Sniper-23 and Psi-66 share the Arcade portrait. The model adds a swept dark quiff, scarred stubble projection, covered graphite jacket and amber shoulder armor. The first coverage pass exposed 305 pixels below the left arm. A longer fitted underarm facing brought the revised coverage peak to zero.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male01_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-23 with the mission loadout through the tactical return.
+
+Editable Male01.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male01_studio.py and the inputs in trial384.
+301 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Frontal orthographic square game-face texture headshot for the exact adult fictional cyberpunk soldier in the supplied Arcade portrait. Preserve the stern dark eyes and eyebrows, sun-browned skin, square jaw, dark light stubble, straight nose and scar-like details from the reference, with a neutral expression and closed lips. Dark wet quiff hairline, hold hair away from forehead and both eyes, ears visible. Head straight toward camera, even soft white illumination, neutral gray background, no lettering. Frame tightly from crown to the top of a fully closed high-neck field shirt which covers neck, chest and body. Eyes near 43 percent of frame, lip seam around 67 percent and chin around 78 percent.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The quiff is more compact and the breastplate silhouette is less angular than the Arcade artwork.
+Packaged build untested. Next is portrait 02.

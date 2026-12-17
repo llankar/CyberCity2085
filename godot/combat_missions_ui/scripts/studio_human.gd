@@ -123,10 +123,11 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 	var tag := filename == "female04_studio.glb"
 	if magenta or violet or lime or receiver or ash:
 		filename = "null_studio.glb"
+	var amber_armor := filename == "male01_studio.glb"
 	var steel_blue := filename == "male07_studio.glb"
 	var rain := filename == "male20_studio.glb"
 	var signal_jacket := filename == "male25_studio.glb"
-	if slate or steel_blue or rain or signal_jacket:
+	if slate or steel_blue or rain or signal_jacket or amber_armor:
 		filename = "oracle_studio.glb"
 	var portrait_mesh: MeshInstance3D
 	var insignia: ImageTexture
@@ -198,6 +199,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 				skin_material.set_shader_parameter("lid_center",Vector3(.5,.45,.133))
 			if rain or signal_jacket:
 				skin_material.set_shader_parameter("lid_center",Vector3(.5,.369,.165))
+			if amber_armor:
+				skin_material.set_shader_parameter("lid_center",Vector3(.502,.448,.112))
 			if steel_blue:
 				skin_material.set_shader_parameter("lid_center",Vector3(.5,.375,.164))
 			if slate:
@@ -219,7 +222,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 			# Source strip along the jaw, short of the ears and implants.
 			var jaw_strips := {"longshot_studio.glb":Vector2(.175,.228),
 				"oracle_studio.glb":Vector2(.246,.318),"rook_studio.glb":Vector2(.192,.253)}
-			skin_material.set_shader_parameter("jaw_strip", Vector2.ZERO if steel_blue or rain or signal_jacket else jaw_strips.get(filename,Vector2.ZERO))
+			skin_material.set_shader_parameter("jaw_strip", Vector2.ZERO if steel_blue or rain or signal_jacket or amber_armor else jaw_strips.get(filename,Vector2.ZERO))
 			model.material_override = skin_material
 		else:
 			var source := model.mesh.surface_get_material(0) as StandardMaterial3D
@@ -282,6 +285,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					ocular.set_shader_parameter("pigment",Vector3(.22,.26,.12))
 				elif magenta:
 					ocular.set_shader_parameter("pigment",Vector3(.24,.23,.073))
+				elif amber_armor:
+					ocular.set_shader_parameter("pigment",Vector3(.34,.182,.080))
 				elif steel_blue:
 					ocular.set_shader_parameter("pigment",Vector3(.19,.28,.36))
 				elif filename in ["oracle_studio.glb","null_studio.glb"]:
