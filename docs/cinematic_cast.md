@@ -3797,3 +3797,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade fringe has finer curls. The Godot jacket uses chartreuse trim and a chest device where the portrait shows more prominent red light strips.
 Source Godot tested for this profile. Next is portrait 17.
+
+### v397 - Arcade agent_male_17
+
+Samurai-50, Sniper-110 and Psi-9 share the Arcade portrait. Modeled ear communications, blue trim and swept hair carry the Arcade details into a fully sleeved jacket.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male17_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-110 with the mission loadout through the tactical return.
+
+Editable Male17.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male17_studio.py and the inputs in trial397.
+310 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Orthographic square frontal headshot for a realistic 3D face texture, exact adult fictional cyberpunk soldier matching the supplied Arcade portrait. Golden tan skin, cool dark eyes, narrow straight nose, defined cheekbones, close dark stubble, subtle dark angular implant marks below the left cheekbone. Preserve smoky dark teal brushed undercut at the hairline, with loose strands temporarily swept off his forehead. Both eyes, eyebrows and ears visible; omit the earpiece which is modeled separately. Front facing straight at camera, neutral expression and closed lips, softly balanced white light, neutral gray background, no lettering. Frame from crown down to fully closed high-neck field shirt which covers neck, chest and body. Eyes near 43 percent of frame, lip seam around 67 percent and chin around 78 percent.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade side view has a looser fringe and a thinner collar. The Godot shoulders are bulkier and the ear module is clearer in profile.
+Source Godot tested for this profile. The native capture logged an ObjectDB cleanup warning after the tactical return. Next is portrait 18.
