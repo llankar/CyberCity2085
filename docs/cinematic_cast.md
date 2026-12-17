@@ -3333,3 +3333,26 @@ The forehead braids, high plait and cyan collar are present, although
 the coat silhouette and headset still differ from the Arcade portrait.
 Packaged build untested. Next is portrait 38 with the Blender source and
 inputs in trial373.
+
+### v373 - Arcade agent_female_38
+
+Samurai-53, Sniper-25 and Psi-2 share the Arcade portrait. The model
+adds a high magenta ponytail and layered fringe, cheek markings and a
+cyan pendant over covered olive field armor. The hair strand budget was
+reduced and the GLB went from 61.5 MB to 54.9 MB. The revised silhouette
+was reviewed in Godot in color, clay and a native equipped arrival.
+Both takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot with
+res://scenes/female38_studio.tscn and res://tests/studio_takes.gd.
+
+Editable Female38.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/female38_studio.py and the inputs in trial373. The
+300 source mesh names match the runtime GLB. The rig has 17 bones.
+The facial projection was generated with this prompt and the Arcade portrait:
+
+> Exact facial identity of the supplied adult fictional CyberCity arcade protagonist in a neutral, frontal orthographic headshot for 3D face texturing. Preserve the green irises, dark eyebrows, shaped full lips, cheekbones and small crimson freckles and marks under the eyes. Retain the electric pink hairline and tie her hair away from the face so both eyes, cheeks and ears are fully visible. Mouth closed, head upright, eyes at about 43 percent of frame height, lips at about 68 percent and chin around 79 percent. Crop from crown down to the top of a fully closed high-neck field shirt covering her neck and body. Realistic evenly lit skin, neutral plain gray background, no lettering.
+
+Three mission handoffs and nine dialogue/mask checks passed. The review
+shows the neckline and jacket layering. The fringe is still less fine
+and the ponytail more upright than Arcade. Packaged build untested.
+Portrait 39 is already covered. Next is portrait 40 with the Blender
+export and inputs in trial374.
