@@ -1603,6 +1603,8 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-ORACLE-STUDIO / CINE-TACTICAL v120. Verifier les poses de couverture et les cartes avec les dernieres corrections de mouvement.
 - [ ] CINE-ORACLE-STUDIO / CINE-MATERIALS Verifier les plis sous un autre eclairage et revoir les cols face aux portraits Arcade. Rapprocher le masque de Wraith-7 du portrait.
 - [ ] CINE-ORACLE-STUDIO / CINE-MATERIALS v102. Revoir la silhouette de Wraith-7 et les transitions tactiques dans le lancement persistant.
+- [ ] CINE-ROSTER v381. Portrait 48 pour Samurai-2, Sniper-10 et Psi-249. 56/175. Prochain groupe (agent_female_49).
+
 - [ ] CINE-ROSTER v380. Portrait 47 pour Samurai-30, Sniper-35 et Psi-61. 55/175. Prochain groupe (agent_female_48).
 
 - [ ] CINE-ROSTER v379. Portrait 46 pour Samurai-45, Sniper-16 et Psi-23. 54/175. Prochain groupe (agent_female_47).

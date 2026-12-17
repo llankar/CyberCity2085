@@ -3495,3 +3495,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The loose temple locks are denser and the hood and sleeves are bulkier than Arcade.
 Packaged build untested. Next is portrait 48.
+
+### v381 - Arcade agent_female_48
+
+Samurai-2, Sniper-10 and Psi-249 share the Arcade portrait. The model adds the magenta side fringe, crimson facial circuitry, green collar inserts and a pendant over covered field gear.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/female48_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-10 with the mission loadout through the tactical return.
+
+Editable Female48.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/female48_studio.py and the inputs in trial381.
+302 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Exact adult fictional cyberpunk soldier matching the provided Arcade game portrait, frontal orthographic reference headshot for a 3D facial albedo. Preserve her emerald eyes, full dark-red lips lightly touching, eyebrows, pale warm skin, and especially the thin crimson angular circuit lines following the forehead, temple and cheek from the reference. Keep the vivid magenta swept hairline but hold all the strands away from the face and ears. Neutral expression, eyes near 43 percent of frame, lip seam around 67 percent, chin around 78 percent. Soft even white light, realistic fine skin, neutral gray background, no lettering. Frame tightly from crown down to fully closed high-neck field shirt which covers neck, chest and body.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade sweep is fuller at the crown and its luminous collar rim is brighter.
+Packaged build untested. Next is portrait 49.
