@@ -527,7 +527,9 @@
         "godot/combat_missions_ui/tests/studio_collar.gd",
         "experiments/2d_to_3d/studio_robot_shells.py",
         "godot/combat_missions_ui/scripts/robot_recruit_studio.gd",
-        "godot/combat_missions_ui/tests/studio_listen.gd"
+        "godot/combat_missions_ui/tests/studio_listen.gd",
+        "experiments/2d_to_3d/studio_robot_armour.py",
+        "godot/combat_missions_ui/scripts/wraith_studio.gd"
       ],
       "tests": [
         "v308. 36 tests and 13 subtests passed after resolving handoff propagation and medical model selection.",
@@ -631,7 +633,8 @@
         "v429 Initial 91/93 tactical passes. Final targeted 19 passed including male20, male47 and male45, three arrivals, face fit and asset integrity. Godot masks and 3 native missions passed.",
         "v430-431 Previous roster 94/94 tactical checks passed. Warden 20 targeted passes, final 30 targeted passes including 9 arrivals, 9 native full body runs plus 4 detail captures for 45/46/48/50. Dialogue masks passed. No global artistic acceptance.",
         "v432 11 regression passes, one GPU skip rerun successfully. Three robot01 asset and clearance checks passed. Police Records full and detail walks passed.",
-        "v433 25 targeted regression passes then 6 fitting and contact checks. Eight native walks with robot02-05 including detail. Avatar selection and primary/secondary switch verified."
+        "v433 25 targeted regression passes then 6 fitting and contact checks. Eight native walks with robot02-05 including detail. Avatar selection and primary/secondary switch verified.",
+        "v434 50 targeted passes after repairing robot08 glove clearance. Eight native Police Records captures, two zooms per recruit."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/roster304/profiles.csv, roster304/portraits.html, cast308.log",
@@ -735,7 +738,8 @@
         "v429 LAB studio-tools/validation428/all-rigs.log, validation429/final/{tests.log,matched.png,motion.jpg,male45.mp4,tactical.jpg}, pilot429/Male45.blend. Previous f8484e78a.",
         "v431 LAB studio-tools/validation431/final/{tests.log,portraits.png,zoom.png,dialogues.mp4}, validation430/retouch/final and validation431/review{48,50}/final. Previous f1ee57f08.",
         "v432 LAB studio-tools/validation432/final/{robot01-matched.png,tactical.jpg}, reframe/final/robot01.mp4 and collar.log. Previous 7d53bd5c4.",
-        "v433 LAB studio-tools/validation433/final/{matched.png,tactical.jpg}, review/{robots.mp4,motion.jpg,robot01.mp4}, regression.log, fittings.log. Previous 9a19451ec."
+        "v433 LAB studio-tools/validation433/final/{matched.png,tactical.jpg}, review/{robots.mp4,motion.jpg,robot01.mp4}, regression.log, fittings.log. Previous 9a19451ec.",
+        "v434 LAB studio-tools/validation434/final/{matched.png,tactical.jpg,robots.mp4,clearance.jpg}, review/robot08, regression.log. Previous f02ed90cb."
       ],
       "remaining": [
         "v308. Build distinct studio appearances for remaining 170 recruitment portraits. Begin with agent_male_47. Keep specialist medical rigs until compatible versions exist.",
@@ -839,7 +843,8 @@
         "v429 98/175 present. Finish review of hair, jacket, hands, extreme zoom, animation and equipment. male46,48,50 initial solves only. Next Warden. 74 robot portraits without studio master.",
         "v431 101/175 models, 304/378 variants. All 100 human portraits present. 74 robots missing, start robot_01. Review collar silhouettes, beard transitions, stiff forelocks, boot and grip contacts, extreme zoom, robot motion, historical references and squad performance.",
         "v432 102/175 models, 305/378 examples. Next robot_02. Check robot01 lower face, cables and weapon grip. No global art approval.",
-        "v433 106/175 models, 309/378 examples. Next robot_06. Distinguish torso and shoulder armour further, inspect two-hand grip, verify squad performance and both artistic reviews."
+        "v433 106/175 models, 309/378 examples. Next robot_06. Distinguish torso and shoulder armour further, inspect two-hand grip, verify squad performance and both artistic reviews.",
+        "v434 110/175 identities, 313/378 starters. Next robot_10 Rampart. Refine helmet silhouettes, verify grips, squad performance and both artistic reviews."
       ]
     },
     {

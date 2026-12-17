@@ -4625,3 +4625,38 @@ the updated robot01 gesture and clearance. See regression.log and fittings.log.
 No packaged build, full suite, squad timing or artistic sign-off this batch.
 The chassis silhouettes are still too similar. Review the support hand and
 the visibility of the crest markings at mission distance. Next robot_06.
+
+### v434 - Arcade robot_06 through robot_09
+
+Use v432 commands with each profile. Robot06.blend to Robot09.blend live
+in longshot-studio. Each lowercase profile uses its own GLB and scene.
+All four starter loadouts use plasma_carbine and heavy_pistol.
+
+| Arcade | Handoff | Profile | Geometry |
+| --- | --- | --- | --- |
+| robot_06 | Robot-37 | robot06 | recessed amber sockets, impact frames and shoulder lips |
+| robot_07 | Robot-33 | robot07 | golden beak, pink slits, gorget and purple pauldrons |
+| robot_08 | Robot-97 | robot08 | vented brow, raised shields, flanges and blue reactor |
+| robot_09 | Robot-308 | robot09 | four green optics, antennae and overlapping green plates |
+
+The initial listen test failed for 08. The raised shield occupied the
+glove path. Moving the wrist forward in transit alone left the hold
+unresolved. Recessing the shield and lowering its rim restored 8.36 mm
+minimum separation of the chassis-local boxes over 168 sampled poses.
+The receiver gap stays under 0.8 mm during contact. Check studio_listen.gd
+and studio_collar.gd as in v433. This covers the sampled radio gesture only.
+
+LAB/validation434 contains before-fix.log (49 passes and one failure)
+and regression.log (50 passed, 772 deselected). Repeat pytest on
+tests/test_studio_native_cast.py, tests/test_studio_cast.py and
+tests/test_studio_face_fit.py with -k 'robot06 or robot07 or robot08 or robot09 or robot01 or robot02 or robot03 or robot04 or robot05 or wraith_listening or wraith_helmet or wraith_shoulder_guards or tactical_studio_rigs or roster_tracks'.
+See final/matched.png, final/robots.mp4 (1080p24 silent, 672 frames),
+final/clearance.jpg and final/tactical.jpg. Use review/ for the corrected
+08 source frames and angles. The capture tool refuses existing frame folders.
+Eight native Police Records sessions passed selection, weapon checks, cover
+and walks (64 stride captures). Detail is 3x body zoom, 5.75 to 5.89,
+not a verified hard maximum. Gamepad calibration errors and two ObjectDB
+shutdown warnings persist. The helmets still share too much of the same
+outline. The carbine support hand needs close inspection in motion.
+Squad timing, all equipment variants, full suite, packaged build and both
+artistic approvals remain open. Next profile robot_10 Rampart.

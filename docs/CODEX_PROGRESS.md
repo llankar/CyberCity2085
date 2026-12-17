@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique v423**. Checkpoints locaux uniquement, sans push. Historique conserve dans cinematic_goal_git.
 
+- CINE-ROSTER IN_PROGRESS. v434. 110/175, 313/378. Built robot06-09. Corrected shield clearance on robot08. 50 targeted tests passed and 8 native captures. See cinematic_cast.md v434. Next robot_10 Rampart and silhouette review.
+
 - CINE-ROSTER IN_PROGRESS. v433. 106/175, 309/378. Added robot02-05 and corrected receiver contact on robot01-05. 25 targeted passes, 6 additional checks, 8 Police Records captures. See cinematic_cast.md v433. Review armour and grips. Next robot_06.
 
 - CINE-ROSTER IN_PROGRESS. v432. 102/175, 305/378. Robot-30 uses robot01 in arrival, dialogue and combat. Native cover and both zoom runs passed. See cinematic_cast.md v432 for tests and evidence. Review jaw and support hand. Next robot_02.

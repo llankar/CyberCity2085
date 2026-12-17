@@ -1,10 +1,14 @@
-"""Arcade 02-05. Replace the combat chassis face, receiver and armour panels."""
+"""Arcade 02-09. Replace the combat chassis face, receiver and armour panels."""
 import math
 import bpy
 
 
 # Primary paint, second paint, bare alloy, coloured trim.
 FINISHES = {
+    "robot06": ((.034,.057,.061),(.09,.117,.12),(.119,.14,.132),(.75,.35,.006)),
+    "robot07": ((.51,.206,.014),(.34,.022,.58),(.104,.066,.059),(.94,.43,.018)),
+    "robot08": ((.037,.091,.114),(.10,.18,.22),(.077,.125,.139),(.69,.31,.035)),
+    "robot09": ((.21,.48,.015),(.11,.248,.019),(.082,.097,.045),(.77,.68,.026)),
     "robot02": ((.109,.054,.155),(.18,.123,.22),(.125,.095,.15),(.77,.23,.012)),
     "robot03": ((.017,.17,.157),(.047,.29,.26),(.047,.093,.092),(.59,.245,.023)),
     "robot04": ((.47,.012,.124),(.84,.34,.018),(.25,.105,.032),(.91,.42,.032)),
@@ -13,14 +17,15 @@ FINISHES = {
 
 
 def build(profile, head, jaw, body, palette, plate, disc):
-    violet, jade, gold, ash = (profile == key for key in FINISHES)
+    violet, jade, gold, ash = (profile == key for key in ("robot02","robot03","robot04","robot05"))
+    series = profile in {"robot06","robot07","robot08","robot09"}
     primary, second, metal, trim = FINISHES[profile]
     for key, rgb in {"Violet":primary, "Palladium":second, "Titanium":metal,
                      "Brass":trim, "Ochre enamel":trim, "Aubergine":(.024,.022,.028)}.items():
         palette[key].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*rgb,1)
     remove = {"Optic","Lid","Orbital rim","Eyebrow","Brow clasp","Nasal flange",
               "Bridge fillet","Cheek tile","Slat","Audio fin","Audio grille","Inlay"}
-    if jade or ash:
+    if jade or ash or series:
         remove.update(("Aerial","Brow insert","Infraorbital","Cheek piping"))
     for obj in list(bpy.context.scene.objects):
         if obj.type != "MESH":
@@ -49,7 +54,10 @@ def build(profile, head, jaw, body, palette, plate, disc):
 
         panel("Visor bed",[(0,1.9),(6.92,3.8),(7.7,1.77),(5.4,-1.7),(1,-2.3),(0,-1.7)],
               "Carbon",12.19,depth=1.84)
-        if violet:
+        if series:
+            from studio_robot_armour import fit_armour
+            fit_armour(profile,side,head,jaw,body,panel,light_strip,disc)
+        elif violet:
             panel("Forehead shutter",[(.03,12.41),(2.2,12.48),(3.3,6.1),(2.1,1.46),(0,1.13)],
                   "Palladium",12.35,.36,.30,depth=1.3)
             panel("Violet cheek",[(.03,.04),(5.6,.02),(2.32,-5.7),(.03,-6.8)],
@@ -129,6 +137,8 @@ def build(profile, head, jaw, body, palette, plate, disc):
                 angle=math.tau*i/count
                 disc("Acoustic port",(side*(x+.13),2.3+r*math.sin(angle),-.4+r*math.cos(angle)),
                      .235,.085,"Carbon",head,"side",.025)
+        if series:
+            continue
         panel("Harness runner",[(13,-14),(16,-12),(22,-19),(21,-22),(18,-21)],
               "Palladium" if jade or gold else "Carbon",14.18,.17,.063,body,1.25)
         for k in range(3):

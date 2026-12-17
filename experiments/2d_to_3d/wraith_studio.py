@@ -12,7 +12,7 @@ from mathutils.bvhtree import BVHTree
 bpy.ops.wm.read_factory_settings(use_empty=True)
 studio = Path(sys.argv[sys.argv.index("--") + 1])
 variant = sys.argv[sys.argv.index("--") + 2:]
-if variant and (len(variant) != 1 or variant[0] not in {"robot01","robot02","robot03","robot04","robot05"}):
+if variant and (len(variant) != 1 or variant[0] not in {"robot01","robot02","robot03","robot04","robot05","robot06","robot07","robot08","robot09"}):
     raise ValueError(variant)
 studio.mkdir(parents=True, exist_ok=True)
 output = Path.cwd() / "godot/combat_missions_ui/cinematics"

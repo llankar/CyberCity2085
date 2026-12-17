@@ -19,7 +19,8 @@ var caption_shade := TextureRect.new()
 
 @export var chassis_id := "wraith"
 const EMITTERS := {"robot01":"#00efff","robot02":"#f511fe","robot03":"#00ffc2",
-	"robot04":"#529aff","robot05":"#ff2209"}
+	"robot04":"#529aff","robot05":"#ff2209","robot06":"#ffb500",
+	"robot07":"#ff1168","robot08":"#00e9ff","robot09":"#52ff05"}
 
 func _ready() -> void:
 	var actor := load_actor(chassis_id+"_studio.glb")
@@ -58,7 +59,7 @@ func _ready() -> void:
 		# Follow the emitter on the chest. Keep the warm spill off the collar.
 		spill = OmniLight3D.new()
 		spill.position = Vector3(0,-.25,.202)
-		spill.light_color = Color("#ff790d")
+		spill.light_color = Color(EMITTERS[chassis_id]) if chassis_id in ["robot08","robot09"] else Color("#ff790d")
 		spill.omni_range = .113
 		spill.light_specular = .36
 		chassis.add_child(spill)
@@ -89,13 +90,14 @@ func _ready() -> void:
 	caption.add_theme_color_override("font_outline_color", Color("#090512"))
 	print("WRAITH_READY ",lenses.size()," ",core != null)
 
-static var core_map: ImageTexture
+static var core_maps := {}
 
-static func reactor_texture() -> ImageTexture:
+static func reactor_texture(profile := "wraith") -> ImageTexture:
 	# Bake once per shared studio/battle script. Mipmaps keep the hot
 	# cells from sparkling when the tactical camera pulls away.
-	if core_map:
-		return core_map
+	var key := profile if profile in ["robot08","robot09"] else "amber"
+	if core_maps.has(key):
+		return core_maps[key]
 	var image := Image.create(128,128,false,Image.FORMAT_RGB8)
 	var noise := FastNoiseLite.new()
 	noise.seed = 2085
@@ -110,13 +112,16 @@ static func reactor_texture() -> ImageTexture:
 			var light := Color("#d34409").lerp(Color("#ffbe19"),heat)
 			light = light.lerp(Color("#ffeb59"),smoothstep(.48,1.,heat+.55*n))
 			# Interrupted ceramic lip around the hot centre.
+			if key != "amber":
+				var glow := Color(EMITTERS[key])
+				light = glow.darkened(.78).lerp(glow,heat).lerp(Color.WHITE,.74*heat*heat)
 			var rim := smoothstep(.60,.71,r)*(1.-smoothstep(.86,.95,r))
 			var slots := smoothstep(.43,.88,cos(12.*p.angle()+3.*r))
 			light *= 1.+.32*n-rim*(.21+.66*slots)-.48*smoothstep(.88,1.,r)
 			image.set_pixel(x,y,light)
 	image.generate_mipmaps()
-	core_map = ImageTexture.create_from_image(image)
-	return core_map
+	core_maps[key] = ImageTexture.create_from_image(image)
+	return core_maps[key]
 
 static func optic_texture(profile := "wraith", iris := false) -> GradientTexture2D:
 	var texture := GradientTexture2D.new()
@@ -170,7 +175,7 @@ static func coat(actor: Node3D, optics: Array[StandardMaterial3D], battlefield :
 			reactor.albedo_color = Color("#521302")
 			reactor.emission = Color.WHITE
 			reactor.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
-			reactor.emission_texture = reactor_texture()
+			reactor.emission_texture = reactor_texture(profile)
 		else:
 			# The crown shares the same metal but has no ochre undercoat.
 			var mantle := model.name.begins_with("Mantle shell") or model.name.begins_with("Mantle facing")
@@ -209,8 +214,13 @@ func listen(t: float) -> void:
 	chassis.rotation = Vector3(.035*brace,-.095*lead,-.036*brace)
 	arm.basis = Basis(Vector3.RIGHT,-1.225*lift)*Basis(Vector3.BACK,.32*lift-.025*reach)
 	# Match the fingertip to the grille without shifting the wrist joint.
-	var curl: float = {"robot01":.889,"robot02":.85,"robot03":.905,"robot04":.85,"robot05":.85}.get(chassis_id,.862)
-	var wrist := Basis(Vector3.BACK,curl*reach)*Basis(Vector3.RIGHT,-.32-3.436*fold)
+	var curl: float = {"robot01":.889,"robot02":.85,"robot03":.905,"robot04":.85,"robot05":.85}.get(chassis_id,.862 if chassis_id == "wraith" else .85)
+	# Swing forward around the tall shields before closing on the receiver.
+	var arc := 0.
+	if chassis_id == "robot08":
+		arc = .28*(smoothstep(1.13,1.58,t)-smoothstep(1.58,1.84,t)
+			+smoothstep(3.14,3.35,t)-smoothstep(3.35,3.87,t))
+	var wrist := Basis(Vector3.BACK,curl*reach)*Basis(Vector3.RIGHT,-.32-3.436*fold+arc)
 	forearm.position.z = .153*fold
 	for i in slides.size():
 		slides[i].position.z = forearm.position.z*(i+1)/slides.size()

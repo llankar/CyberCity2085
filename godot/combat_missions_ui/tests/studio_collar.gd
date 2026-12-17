@@ -27,6 +27,13 @@ func review() -> void:
 			quit(1)
 			return
 		rails.append_array(parts)
+	if model == "robot08":
+		for label in ["Raised collar shield", "Collar gold edge", "Exhaust port"]:
+			var panels := chassis.find_children(label+"*", "MeshInstance3D", false, false)
+			if panels.size() < 2:
+				quit(1)
+				return
+			rails.append_array(panels)
 	# Both planes slope outwards above the collar pivot.
 	var axis := Vector3(1,-.48,0).normalized()
 	for rail: MeshInstance3D in rails:

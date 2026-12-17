@@ -292,6 +292,10 @@ STUDIO_PORTRAITS = {
     "robot_03": ("robot03", "robot_combat"),
     "robot_04": ("robot04", "robot_combat"),
     "robot_05": ("robot05", "robot_combat"),
+    "robot_06": ("robot06", "robot_combat"),
+    "robot_07": ("robot07", "robot_combat"),
+    "robot_08": ("robot08", "robot_combat"),
+    "robot_09": ("robot09", "robot_combat"),
     "robot_66": ("wraith-7", "robot_combat"),
 }
 _ROLE_TACTICAL_APPEARANCES = {

@@ -50,7 +50,8 @@ func remember_upper_body() -> void:
 		upright[key] = parts[key].transform
 
 const MODELS := {"wraith-7":"wraith","robot01":"robot01","robot02":"robot02",
-	"robot03":"robot03","robot04":"robot04","robot05":"robot05"}
+	"robot03":"robot03","robot04":"robot04","robot05":"robot05",
+	"robot06":"robot06","robot07":"robot07","robot08":"robot08","robot09":"robot09"}
 
 func bind(actor: Node3D, profile := "wraith-7") -> bool:
 	if actor.get_meta("catalogue_model_key","") != "individual/robot_combat":

@@ -2,12 +2,20 @@ extends "res://scripts/wraith_studio.gd"
 
 # Initial scan, final yaw, acknowledgement pitch, focus distance.
 const MOTION := {
+    "robot06": Vector4(-.16,-.16,.037,.87),
+    "robot07": Vector4(.24,.09,-.022,.88),
+    "robot08": Vector4(-.23,-.11,.043,.93),
+    "robot09": Vector4(.18,-.21,.021,.91),
     "robot02": Vector4(.09,-.22,.04,.86),
     "robot03": Vector4(-.18,-.07,-.045,.92),
     "robot04": Vector4(.13,.06,.062,.89),
     "robot05": Vector4(-.27,-.18,.023,.82),
 }
 const LINES := {
+    "robot06": "Position tenue. Rien ne passe.",
+    "robot07": "Suivez ma balise. Par ici.",
+    "robot08": "Je bloque le sas. Passez.",
+    "robot09": "Trois signatures. Droit devant.",
     "robot02": "Transmission reçue. Je prends le relais.",
     "robot03": "Accès ouvert. Avancez.",
     "robot04": "Contact en approche. À couvert.",

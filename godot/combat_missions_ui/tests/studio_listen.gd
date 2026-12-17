@@ -1,4 +1,4 @@
-﻿extends SceneTree
+extends SceneTree
 
 func _initialize() -> void:
 	review.call_deferred()
@@ -72,7 +72,16 @@ func review() -> void:
 	var contact := 0.
 	var sleeve := INF
 	var guard := INF
-	var expected: int = {"robot02":6,"robot04":4,"robot05":6}.get(model,2)
+	var shields: Array[AABB] = []
+	var shield_gap := INF
+	if model == "robot08":
+		for prefix in ["Raised collar shield", "Collar gold edge", "Exhaust port"]:
+			for panel: MeshInstance3D in shot.chassis.find_children(prefix+"*", "MeshInstance3D", false, false):
+				shields.append(panel.transform * panel.get_aabb())
+		if shields.is_empty():
+			quit(1)
+			return
+	var expected: int = {"robot02":6,"robot04":4,"robot05":6,"robot09":4}.get(model,2)
 	if shot.glints.size() != expected or shot.glints[0].get_parent() == shot.glints[1].get_parent():
 		push_error("Missing paired optical reflections")
 		quit(1)
@@ -129,6 +138,13 @@ func review() -> void:
 		for mesh: MeshInstance3D in shapes:
 			var local: Transform3D = shot.helmet.global_transform.affine_inverse()*mesh.global_transform
 			var upper: Transform3D = shot.arm.global_transform.affine_inverse()*mesh.global_transform
+			if not shields.is_empty():
+				var rel: Transform3D = shot.chassis.global_transform.affine_inverse()*mesh.global_transform
+				var bounds := rel * mesh.get_aabb()
+				for shield in shields:
+					var delta := (bounds.position-shield.end).max(shield.position-bounds.end)
+					var separation := delta[delta.max_axis_index()]
+					shield_gap = minf(shield_gap,separation)
 			for v: Vector3 in shapes[mesh]:
 				var p := local*v
 				var g := upper*v
@@ -166,6 +182,11 @@ func review() -> void:
 		quit(1)
 		return
 	print("TIP_SPEED_MPS ",peak)
+	if not shields.is_empty():
+		print("SHIELD_GAP_MM ",shield_gap*1000)
+		if shield_gap < .001:
+			quit(1)
+			return
 	print("CAPTION_CLEARANCE_PX ",clearance)
 	print("LISTEN_MM ",gap*1000," ",contact*1000," ",sleeve*1000," ",guard*1000)
 	var restored := initial.is_equal_approx(shot.palm.global_transform)
