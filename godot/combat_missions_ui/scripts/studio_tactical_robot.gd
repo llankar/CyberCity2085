@@ -171,13 +171,13 @@ func sync_pose(delta := 0.) -> void:
 		parts.Pelvis.position.y += lift
 		parts.Chassis.position.y += maxf(lift,floor_lift(parts.Chassis))
 
-	if holding and action_visual:
+	if shared_grip():
+		brace_rifle(phase,walking)
+		carry.transform = arrival_transform
+	elif holding and action_visual:
 		var hand: Vector3 = source.to_local(parts.ForearmR.to_global(Vector3(0,-.415,0)))
 		var pose: Basis = (source.global_basis.inverse()*parts.ForearmR.global_basis).orthonormalized()
 		arrival_transform = Transform3D(pose*Basis(Vector3.RIGHT,2.1)*1.58,hand)
-		carry.transform = arrival_transform
-	elif shared_grip():
-		brace_rifle(phase,walking)
 		carry.transform = arrival_transform
 	elif holding:
 		var frame := source.global_basis * SCALE
@@ -191,7 +191,8 @@ func sync_pose(delta := 0.) -> void:
 			carry.transform = arrival_transform
 
 func shared_grip() -> bool:
-	return holding and not action_visual and carry != null and carry.get_meta("item_id") in SHARED_ITEMS
+	return holding and carry != null and carry.get_meta("item_id") in SHARED_ITEMS and (
+		not action_visual or player.assigned_animation in ["Shoot","CarbineFire"])
 
 func brace_rifle(phase: float, walking: bool) -> void:
 	# Solve in chassis space. Both hands follow the same rigid prop even
@@ -199,6 +200,16 @@ func brace_rifle(phase: float, walking: bool) -> void:
 	var chassis: Node3D = parts.Chassis
 	var frame := Basis(Vector3.UP,1.29)*Basis(Vector3.RIGHT,.22)
 	var palm := Vector3(-.133,-.46,.329)
+	if action_visual:
+		# Match the clip's release at 0.22 seconds. Leave the torso and
+		# lower-body animation on the original catalogue tracks.
+		var t := player.current_animation_position
+		var release := minf(.42,player.current_animation_length*.72)
+		var aim := smoothstep(0.,.20,t)*(1.-smoothstep(release,player.current_animation_length,t))
+		var kick := smoothstep(.22,.26,t)-smoothstep(.26,.39,t)
+		var forward := (chassis.global_basis.inverse()*source.global_basis).orthonormalized()
+		frame = frame.slerp(forward*Basis(Vector3.RIGHT,-.062*kick),aim)
+		palm = palm.lerp(Vector3(-.062,-.27,.344-.032*kick),aim)
 	if walking:
 		palm += Vector3(.012*sin(phase),.009*sin(2.*phase),.012*cos(phase))
 	var size := 1.58

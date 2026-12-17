@@ -2128,3 +2128,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - [x] CINE-ROSTER v437 Support long weapons with both robot arms and detail the plasma carbine.
 - [ ] CINE-ROSTER Check firing pose and visual origin then robot_14.
+
+- [x] CINE-ROSTER v438 Align the plasma carbine and its effect origin through the shooting clip.
+- [ ] CINE-ROSTER Next robot_14 Robot-31. Inspect stock and finger clearance and moving squad timing.

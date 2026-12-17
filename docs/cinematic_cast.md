@@ -4734,3 +4734,25 @@ clearance, full suite, packaged build and artistic sign-off are still open.
 26 tests passed, 807 deselected. Eight native runs passed.
 LAB/validation435/ready/{board.jpg,grips.jpg,stride.mp4} and grip-tests.log. Previous 9ebcc0f52.
 Check firing pose and visual origin then robot_14.
+
+### v438 - Align the plasma carbine and its effect origin through the shooting clip
+
+Police Records uses Shoot for these robots. The earlier pose aimed off
+axis. Use the actual source frame at release and sample the equipped
+emitter at 0.22 s. No hit resolution or projectile rules changed.
+Run Godot with --fixed-fps 120 --quit-after 200 --resolution 1920x1080
+--script res://tests/studio_robot_fire.gd -- RECRUIT_JSON OUTPUT_PREFIX --film
+using absolute file paths. Reuse 10 through 13 handoffs from v435.
+Keep processing enabled so the battlefield camera updates. The previous
+frozen-camera take had black frames and was replaced. The final montage
+is 120 frames at 1080p24, sampled at 48 Hz plus exact release and endpoint.
+Peak palm offset 0.000011 world units, forward dot 1.0 at release and
+origin error below 0.0011 map units. The study checks the animation and
+effect origin, not projectile playback. Gamepad errors and three ObjectDB
+exit warnings persist. A separate headless probe logged a dummy renderer
+material error. Repeat pytest on test_studio_native_cast with robot10-13,
+all_equipped_visuals, robot_panels and squad_probe.
+No full suite, packaged build or final artistic acceptance.
+7 pytest passes, 461 deselected. Four native firing studies.
+LAB/validation435/volley/{robots.mp4,fire.jpg,robot10.log through robot13.log}, fire-tests.log. Previous be47a1105.
+Next robot_14 Robot-31. Inspect stock and finger clearance and moving squad timing.

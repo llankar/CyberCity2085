@@ -40,6 +40,8 @@ static func build(item := "heavy_pistol") -> Node3D:
 	var mount := Node3D.new()
 	mount.name = "ArrivalProp"
 	mount.set_meta("item_id",item)
+	if item == "plasma_carbine":
+		mount.set_meta("emitter",Vector3(0,.065,.426))
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	tool.set_smooth_group(-1)

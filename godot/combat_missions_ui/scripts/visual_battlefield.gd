@@ -560,6 +560,14 @@ func weapon_muzzle_position(key: String, tokens: Dictionary, sample_time := 0.22
 			return Vector2.INF
 	var elapsed := player.current_animation_position
 	player.seek(minf(sample_time, player.current_animation_length), true)
+	if player.assigned_animation in ["Shoot","CarbineFire"] and actor.has_meta("studio_driver"):
+		var driver: Node = actor.get_meta("studio_driver")
+		if driver.has_method("shared_grip") and driver.action_visual and driver.carry and driver.carry.has_meta("emitter"):
+			driver.sync_pose()
+			var tip: Vector3 = driver.carry.to_global(driver.carry.get_meta("emitter"))
+			player.seek(elapsed,true)
+			driver.sync_pose()
+			return _environment_point_to_world(tip)
 	var bone := int(actor.get_meta("weapon_muzzle_bone", -1))
 	var point: Vector3
 	if socket != null:
