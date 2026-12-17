@@ -3621,3 +3621,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and nine full-cast dialogue and GPU mask checks passed.
 The full regression also covered male portraits 01 through 03. The hairstyle remains more vertical and the oilskin folds differ from Arcade.
 The native scene passed the five-agent pick/move check from source. In the staged Windows runtime, two runs selected Wraith-7 when clicking Null; the distributed build remains unverified. The robot and Null catalogue donor files match across source and staging. Next is portrait 05. Isolated Blender exports for male portraits 05, 06, 08 and 09 are available in trial388 through trial391. The staged picking follow-up is to compare actor transforms and individual ray intersections at Null's identical screen point in the staged and source scenes.
+
+### v388 - Arcade agent_male_05
+
+Samurai-16, Sniper-103 and Psi-14 share the Arcade portrait. The model adds a swept dark crop, olive rain jacket, red collar facing and a red equipment latch with covered arms and torso.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male05_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-103 with the mission loadout through the tactical return.
+
+Editable Male05.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male05_studio.py and the inputs in trial388.
+311 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Frontal orthographic square realistic face texture reference for the exact adult fictional cyberpunk soldier in the provided Arcade game portrait. Match his golden olive complexion, strong straight brows, blue-gray eyes, squared cheekbones, defined jaw and closed lips. Preserve dark short swept crop and its distinctive hairline, with the loose locks temporarily swept off his forehead and both eyes fully visible. Head straight toward camera, neutral expression, white diffuse balanced illumination, plain gray backdrop, no lettering. Frame from crown down to fully closed high-neck field shirt which covers neck, chest and body. Eyes near 43 percent of frame, lip seam around 67 percent and chin around 78 percent.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The coat remains bulkier than Arcade and the loose curl falls on the opposite side in the rendered view. The staged picking issue with the original five-agent cast remains open.
+Packaged build untested. Next is portrait 06.

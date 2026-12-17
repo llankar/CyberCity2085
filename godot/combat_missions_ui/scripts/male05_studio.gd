@@ -1,0 +1,45 @@
+extends "res://scripts/studio_human.gd"
+
+func _ready() -> void:
+	var rim := OmniLight3D.new()
+	rim.position = Vector3(-.25,1.78,-.01)
+	rim.light_color = Color("#ee5646")
+	rim.light_energy = 2. if "--clay" in OS.get_cmdline_user_args() else 9.
+	rim.omni_range = .39
+	add_child(rim)
+	light(Vector3(.52,1.66,.08),Color("#f19c73"),2.1)
+	setup_human("male05_studio.glb",Vector2(.502,.619),.385,Color("#744723"))
+
+func pose(t: float) -> void:
+	var lift := smoothstep(.40,1.60,t)
+	settle_curl(t,.4,4.2)
+	var listen := accent(t,2.4,3.16,4.03)
+	var decision := smoothstep(4.38,5.69,t)
+	var breath := sin(t*1.6)
+	var nod := accent(t,4.47,4.87,5.41)
+	turn("Chest",Vector3(.024*breath,-.19+.26*lift,-.048*listen))
+	turn("ArmL",Vector3(-.18-.08*listen,0,-.42))
+	turn("ArmR",Vector3(-.10-.09*decision,0,.43))
+	gather_shoulders(skeleton,shoulders)
+	turn("Neck",Vector3(.06*(1.-lift),.036,-.018*decision))
+	turn("Head",Vector3(.145-.133*lift+.018*breath+.071*nod,
+			.29-.49*lift+.14*listen+.17*decision,-.05+.087*listen))
+	var look := smoothstep(.51,.68,t)
+	var check := accent(t,2.62,2.78,3.18)
+	for eye in ["EyeL","EyeR"]:
+		var converge := -.021 if eye=="EyeL" else .021
+		turn(eye,Vector3(.068-.12*look+.068*lift-.045*nod,
+				-.036-.13*look+.19*lift+.091*check+converge,0))
+	expression(t,[.78,3.17,5.82],.15+.12*decision,.1+.62*listen)
+	face.set_blend_shape_value(face.find_blend_shape_by_name("Question"),.59*listen)
+	face.set_blend_shape_value(face.find_blend_shape_by_name("Focus"),.66*decision+.45*(1.-lift))
+	face.set_blend_shape_value(face.find_blend_shape_by_name("Spread"),.5*accent(t,3.56,3.81,4.03))
+	articulate(t,[
+		Vector3(1.95,.38,.82),Vector3(2.19,.67,.11),Vector3(2.47,.35,.76),
+		Vector3(3.55,.47,.14),Vector3(3.81,.61,.09),Vector3(4.07,.35,.77),
+		Vector3(4.32,.81,.21),Vector3(4.56,.36,.78)
+	])
+	caption.text = "Je tiens le passage." if 1.76<t and t<4.96 else ""
+	var push := smoothstep(.2,6.6,t)
+	camera.position = Vector3(-.28,1.60,1.54).lerp(Vector3(-.15,1.61,1.22),push)
+	camera.look_at(Vector3(0,1.436+.063*push,.056),Vector3.UP)
