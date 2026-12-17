@@ -2870,3 +2870,25 @@ tests/studio_takes.gd with the female15 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female15_face.png.
 
 Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of hazel brown eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve light tan warm skin, angular short jaw, defined broad cheekbones, strong dark straight eyebrows, smoky wine colored eyeshadow, warm rose lips. Pull all dark burgundy hair away from forehead and cheek as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing or jewelry.
+
+### v344 - Arcade agent_female_16
+
+Samurai-168, Sniper-24 and Psi-57 use the Arcade 16 face with their
+equipped items. The platinum fringe has a separate rose accent above
+the raised ear cup, with gray irises and colored cheek traces. The
+jacket preserves covered arms and torso. The fringe is more regular
+than the illustration, the harness catches do not project as far and
+the ear cup has a simplified shell. Artistic sign-off pending. Reviewed
+the GPU arrival for Sniper-24 in Police Records and six frames of the
+final 1080p cut. Both color and clay captures contain 168 frames at 24 fps.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female16_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female16.blend reopened with 313 matching meshes, packed face and 17
+bones. Run res://scenes/female16_studio.tscn or capture via
+tests/studio_takes.gd with the female16 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female16_face.png.
+
+Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of storm gray eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve light olive complexion, angular cheeks, softly pointed chin, dark shaped eyebrows, smoky eyeliner and subdued pink lips with the thin angular black cheek traces on her left (viewer right). Pull all platinum hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing, no headset.

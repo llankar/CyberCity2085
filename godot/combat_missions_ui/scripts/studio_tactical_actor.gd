@@ -11,6 +11,7 @@ const PROFILES := {
 	"male20": ["agent_psi", Vector2(.5,.761), .385],
 	"male07": ["agent_psi", Vector2(.5,.764), .385],
 	"male47": ["agent_psi", Vector2(.5,.744), .385],
+	"female16": ["agent_diverse_24_hooded_psion", Vector2(.5,.763), .385],
 	"female15": ["agent_diverse_24_hooded_psion", Vector2(.5,.763), .385],
 	"female14": ["agent_diverse_24_hooded_psion", Vector2(.5,.762), .385],
 	"female13": ["agent_diverse_24_hooded_psion", Vector2(.5,.763), .385],
@@ -54,6 +55,7 @@ const POSTURES := {
 	"male20": Vector4(-.019,-.026,-.14,.017),
 	"male07": Vector4(.028,-.022,.15,-.015),
 	"male47": Vector4(.022,-.016,.098,-.042),
+	"female16": Vector4(-.033,-.027,-.13,.052),
 	"female15": Vector4(-.033,-.027,-.13,.052),
 	"female14": Vector4(-.033,-.027,-.13,.052),
 	"female13": Vector4(-.033,-.027,-.13,.052),
@@ -83,6 +85,7 @@ const FOOTPRINTS := {
 	"male20": Vector2(.153,.049),
 	"male07": Vector2(.174,-.042),
 	"male47": Vector2(.162,-.061),
+	"female16": Vector2(.153,.076),
 	"female15": Vector2(.153,.076),
 	"female14": Vector2(.153,.076),
 	"female13": Vector2(.153,.076),
@@ -249,7 +252,7 @@ func swing_arm(side: String, sign_x: float, phase: float) -> void:
 	aim("Arm"+side,Vector3(.123*sign_x,-.176,.003),chest*Vector3(.27*sign_x,-1,-.38*swing-.16),chest)
 	# Clear the coat hem on the backswing. Ease the hand back towards
 	# the chest as it comes forward, without changing arm length.
-	var quilted := face.name in ["NullBody","Female08Body","Female29Body","Female44Body","Female39Body","Female02Body","Female04Body","Female07Body","Female10Body","Female01Body","Female03Body","Female05Body","Female09Body","Female11Body","Female12Body","Female13Body","Female14Body","Female15Body"]
+	var quilted := face.name in ["NullBody","Female08Body","Female29Body","Female44Body","Female39Body","Female02Body","Female04Body","Female07Body","Female10Body","Female01Body","Female03Body","Female05Body","Female09Body","Female11Body","Female12Body","Female13Body","Female14Body","Female15Body","Female16Body"]
 	var lateral := lerpf(.23 if quilted else .18,0. if quilted else -.045,smoothstep(.16,1.,-swing))
 	lateral = lerpf(lateral,.115,smoothstep(.55,1.,swing))
 	aim("Forearm"+side,Vector3(.118*sign_x,-.104,.163),chest*Vector3(lateral*sign_x,-.82,.4-.48*swing),chest)
