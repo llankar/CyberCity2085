@@ -2107,3 +2107,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - [x] CINE-ROSTER v429 Connect male45, verify three loadouts, isolate the five reference rigs and test each recruit. Fix male20 glove clearance and check the cropped male47 ridge.
 - [ ] CINE-ROSTER Review male45 shoulder seams, forelock, hands and extreme zoom. Build Warden from male46, then male48 and male50. Recheck full cast and robots.
+
+- [x] CINE-ROSTER v431 Add all remaining human masters, three role handoffs each, stills, dialogue clips and 3x closer walk capture.
+- [ ] CINE-ROSTER Build robot_01 from its actual Arcade reference. Preserve Wraith-7. Review silhouettes, hands, details and animation for all profiles before sign-off.

@@ -494,6 +494,22 @@ static func capture_stride(scene, capture: String) -> bool:
 	var tween: Tween = token._moving
 	tween.pause()
 	var origin: Vector2 = scene._camera.position
+	if "--detail" in OS.get_cmdline_user_args():
+		# No finite player cap. Move three more zoom factors into the torso
+		# using the same zoom path, then follow the native movement tween.
+		var bounds: Rect2 = field.actor_body_canvas_rect(token)
+		if not bounds.has_area():
+			return false
+		var focus := bounds.get_center()-Vector2(0,bounds.size.y*.23)
+		var center: Vector2 = origin+(focus-scene.size*.5)/scene._camera.zoom
+		var before: float = scene._camera.zoom.x
+		scene._zoom_at(scene.size*.5,3.)
+		scene._refresh_native_camera_resolution()
+		if scene._camera.zoom.x < before*2.99:
+			push_error("Could not zoom past whole-body framing")
+			return false
+		origin = center
+		print("DETAIL_ZOOM ",before," -> ",scene._camera.zoom.x)
 	for frame in range(1,9):
 		tween.custom_step(.13/8.)
 		field.sync_environment_actor(scene._unit_tokens,"p0")

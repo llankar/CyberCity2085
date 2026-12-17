@@ -517,7 +517,10 @@
         "experiments/2d_to_3d/male45_studio.py",
         "godot/combat_missions_ui/scripts/studio_tactical_review.gd",
         "godot/combat_missions_ui/scripts/male45_studio.gd",
-        "godot/combat_missions_ui/cinematics/male45_studio.glb"
+        "godot/combat_missions_ui/cinematics/male45_studio.glb",
+        "experiments/2d_to_3d/male46_studio.py",
+        "experiments/2d_to_3d/male48_studio.py",
+        "experiments/2d_to_3d/male50_studio.py"
       ],
       "tests": [
         "v308. 36 tests and 13 subtests passed after resolving handoff propagation and medical model selection.",
@@ -618,7 +621,8 @@
         "v425 FaceBuilder head creation 18024 vertices. Reopened three fitted rigs. Godot fit 3/3, nape 168 each, clothing peak 0 each, resting lip peaks 6/5/0. Three 1080p24 clips confirmed with ffprobe. Gamepad warning.",
         "v426 2 unit and 9 handoff tests passed. 3/3 Blender and Godot checks, final lips, coverage, nape passed. 9 native cover and 9 approach runs. 4 zoom timings x 240 frames.",
         "v428 pytest 20 passed plus 3 GLB tests passed. Blender 3/3 rigs, nape and coverage 3/3, lip maxima 6/5/0. Nine native passes, 72 walk captures. Studio tactical review FAIL male25.",
-        "v429 Initial 91/93 tactical passes. Final targeted 19 passed including male20, male47 and male45, three arrivals, face fit and asset integrity. Godot masks and 3 native missions passed."
+        "v429 Initial 91/93 tactical passes. Final targeted 19 passed including male20, male47 and male45, three arrivals, face fit and asset integrity. Godot masks and 3 native missions passed.",
+        "v430-431 Previous roster 94/94 tactical checks passed. Warden 20 targeted passes, final 30 targeted passes including 9 arrivals, 9 native full body runs plus 4 detail captures for 45/46/48/50. Dialogue masks passed. No global artistic acceptance."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/roster304/profiles.csv, roster304/portraits.html, cast308.log",
@@ -719,7 +723,8 @@
         "v425 E:/CyberCity2085-3d-runtime/studio-tools/smoke.log, pilot.png, pilot425 and validation425/pilot.png, motion.jpg, clips and logs. Prior checkpoint fa3071d4d.",
         "v426 E:/CyberCity2085-3d-runtime/studio-tools/validation426/final/matched.png, views.png, stride.jpg, tactical.jpg, zoom logs. Prior checkpoint 64b148c51.",
         "v428 LAB studio-tools/validation428/final/matched.png, views.png, motion.jpg, tactical.jpg, parent logs and clips. Previous checkpoint 8930aaac9.",
-        "v429 LAB studio-tools/validation428/all-rigs.log, validation429/final/{tests.log,matched.png,motion.jpg,male45.mp4,tactical.jpg}, pilot429/Male45.blend. Previous f8484e78a."
+        "v429 LAB studio-tools/validation428/all-rigs.log, validation429/final/{tests.log,matched.png,motion.jpg,male45.mp4,tactical.jpg}, pilot429/Male45.blend. Previous f8484e78a.",
+        "v431 LAB studio-tools/validation431/final/{tests.log,portraits.png,zoom.png,dialogues.mp4}, validation430/retouch/final and validation431/review{48,50}/final. Previous f1ee57f08."
       ],
       "remaining": [
         "v308. Build distinct studio appearances for remaining 170 recruitment portraits. Begin with agent_male_47. Keep specialist medical rigs until compatible versions exist.",
@@ -820,7 +825,8 @@
         "v425 Retain v424 game assets. Next improve landmark alignment, especially orbital and jaw areas. Then check redistribution, motion and tactical use. No licensed lab files in Git. 97/175 available, no pilot sign-off.",
         "v426 97/175 available. No pilot promoted. Improve hair and brow and review grip. See cinematic_cast.md. Both artistic reviews remain open.",
         "v428 97/175, three runtime updates, no artistic sign-off. Diagnose male25, review grips and likeness, next male45.",
-        "v429 98/175 present. Finish review of hair, jacket, hands, extreme zoom, animation and equipment. male46,48,50 initial solves only. Next Warden. 74 robot portraits without studio master."
+        "v429 98/175 present. Finish review of hair, jacket, hands, extreme zoom, animation and equipment. male46,48,50 initial solves only. Next Warden. 74 robot portraits without studio master.",
+        "v431 101/175 models, 304/378 variants. All 100 human portraits present. 74 robots missing, start robot_01. Review collar silhouettes, beard transitions, stiff forelocks, boot and grip contacts, extreme zoom, robot motion, historical references and squad performance."
       ]
     },
     {

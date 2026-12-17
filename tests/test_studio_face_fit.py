@@ -35,12 +35,12 @@ def test_fitted_morph_offsets():
         pytest.skip("Godot is required to inspect the imported face targets")
     result = subprocess.run(
         [engine, "--headless", "--path", str(GODOT_COMBAT_PROJECT_DIR.resolve()),
-         "--script", "res://tests/studio_face_fit.gd", "--", "female29", "female44", "male42", "male43", "male44", "male45"],
+         "--script", "res://tests/studio_face_fit.gd", "--", "female29", "female44", "male42", "male43", "male44", "male45", "male46", "male48", "male50"],
         capture_output=True, text=True, timeout=90,
     )
     log = result.stdout + result.stderr
     assert result.returncode == 0 and "ERROR:" not in log, log
-    assert log.count("FACE_FIT ") == 6, log
+    assert log.count("FACE_FIT ") == 9, log
 
 def test_head_controls_cover_each_human_portrait():
     root = Path(GODOT_COMBAT_PROJECT_DIR)
@@ -68,13 +68,21 @@ def test_roster_tracks_arcade_equipment_and_fallbacks(tmp_path):
     assert len({r["portrait"] for r in rows}) == 175
     assert all(r["model"] == "TODO" for r in rows if r["profile"] == "fallback")
 
+    humans = [r for r in rows if r["portrait"].startswith("agent_")]
+    assert len({r["portrait"] for r in humans}) == 100
+    assert len({r["profile"] for r in humans}) == 100
+    for row in humans:
+        assert row["model"] == "DONE" and row["profile"] != "fallback", row
+        model = Path(GODOT_COMBAT_PROJECT_DIR) / "cinematics" / (row["profile"] + "_studio.glb")
+        assert model.is_file(), row
     for row in rows:
         if row["profile"].startswith(("male", "female")):
             assert row["profile"] == row["portrait"].removeprefix("agent_").replace("_", "")
 
 
 @pytest.mark.parametrize("profile,lock", [
-    ("male43", "Lock Sweep"), ("male44", "Lock Sweep"), ("male45", "Lock Sweep"), ("female29", "Lock Veil")
+    ("male43", "Lock Sweep"), ("male44", "Lock Sweep"), ("male45", "Lock Sweep"),
+    ("male46", "Lock Sweep"), ("male48", "Lock Sweep"), ("male50", "Lock Sweep"), ("female29", "Lock Veil")
 ])
 def test_pilot_head_preserves_animation_and_embedded_portrait(profile, lock):
     from tools.studio_roster_audit import blender_master

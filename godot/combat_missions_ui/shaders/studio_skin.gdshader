@@ -13,6 +13,8 @@ uniform vec3 lid_center;
 uniform vec3 fit_bounds;
 uniform bool guard_jaw;
 uniform bool trimmed_beard;
+uniform bool soft_beard;
+uniform bool chin_beard;
 uniform bool copper_stubble;
 uniform float lid_closure;
 uniform float socket_shade = 0.;
@@ -58,7 +60,7 @@ void fragment(){
 		float band = smoothstep(-.039,-.026,lid.y)*(1.-smoothstep(-.018,.0,lid.y));
 		vec3 fold = texture(portrait,vec2(UV.x,lid_center.y+.043-.58*lid.y)).rgb;
 		photo = mix(photo,fold*.96,span*band*lid_closure);
-		if (trimmed_beard || copper_stubble) {
+		if (trimmed_beard || copper_stubble || chin_beard) {
 			// The frontal portrait contains its own iris. Keep the brow and
 			// outer lash line but let the moving globe supply the only pupil.
 			vec2 local = lid / lid_center.z;
@@ -194,15 +196,29 @@ void fragment(){
 		skin *= mix(vec3(1.),copper,beard);
 		stubble_height = mix(stubble_height,tips*fine,beard);
 	}
+	if (chin_beard) {
+		vec2 jaw = (UV-lip_center)/lid_center.z;
+		float hairs = skin_noise(st*vec2(671.,332.));
+		float line = .72-.51*smoothstep(.56,1.65,abs(jaw.x));
+		float growth = smoothstep(line-.22,line+.24,jaw.y+.14*hairs);
+		growth *= smoothstep(.49,.70,UV2.x)*(1.-smoothstep(1.34,1.73,jaw.y));
+		skin *= 1.-growth*(.45+.32*hairs);
+	}
 	if (trimmed_beard) {
 		// Continue the portrait's short beard down to the underside
 		// of the chin, past the fade of the frontal projection.
 		vec2 jaw = (UV-lip_center)/lid_center.z;
 		float cheek = smoothstep(.67,1.37,abs(jaw.x));
-		float edge = mix(.51,-.89,cheek);
+		float edge = mix(.51,soft_beard ? -.48 : -.89,cheek);
 		float growth = smoothstep(edge-.24,edge+.28,jaw.y+.14*mottling);
 		growth *= smoothstep(.47,.68,UV2.x)*(1.-smoothstep(1.48,1.83,jaw.y));
 		float stubble = skin_noise(st*vec2(632.,426.));
+		if (soft_beard) {
+			float taper = smoothstep(-1.32,.08,jaw.y+.30*stubble)*cheek;
+			growth *= .64+.26*taper;
+			vec3 tint = vec3(.32,.147,.079)*(.95+.22*stubble);
+			skin = mix(skin,tint,.24*cheek*(1.-taper)*smoothstep(-1.65,-1.16,jaw.y)*mask);
+		}
 		skin *= 1.-growth*(.14+.36*(1.-mask)+.31*stubble);
 	}
 	float shadow = mix(COLOR.b,1.,mask);

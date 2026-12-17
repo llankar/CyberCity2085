@@ -4507,3 +4507,51 @@ and --full-body --show-cover --show-stride. Three passes, 24 walk frames.
 Gamepad calibration errors and one ObjectDB warning on exit remain.
 Full-body zoom only. No new packaged test or artistic acceptance.
 Initial single-view solves for male46, 48, 50 available in LAB (19/19/25 pins).
+
+### v430 - Arcade agent_male_46
+
+Warden, Sniper-29 and Psi-15. Field coat, steel hoop, brushed hair and
+a short beard with a softer cheek transition. Local LAB/pilot430/Male46.blend,
+LAB/validation430/retouch/final, compare.png one directory above. The
+collar still catches too much yellow light. Late hair tips look stiff.
+The v429 tactical suite rerun passed 94/94 including male20 and male47
+(LAB/validation429/final/all-rigs.log). Warden passed 20 targeted tests.
+
+### v431 - Arcade agent_male_48
+
+Samurai-21, Sniper-40 and Psi-65. Narrow lower face, raised crest, chin
+beard and lime storm shell. Reframed the first shot and restored the beard.
+The crest needs more lateral volume. The lime shell is overly bright in combat.
+LAB/pilot431/Male48.blend and LAB/validation431/review48/final.
+
+### v431 - Arcade agent_male_50
+
+Samurai-14, Sniper-58 and Psi-28. Wide jaw and short bridge, wet leather,
+blue irises. Rebuilt the hanging locks with curved tips, moved the blink
+off the angle comparison. The cut is still too tidy and the collar too
+round. LAB/pilot431/Male50.blend and LAB/validation431/review50/final.
+
+Rebuild each using the v429 base command with its own numbered script.
+Use LAB/measure46.py then LAB/fit430.py for 46 and LAB/fit431.py for 48
+and 50 after the base exports. Local measurements only. The frontal textures
+are generated interpretations. Mean radial differences in mm before/after
+are 2.606/1.381, 2.818/1.233 and 3.287/1.696. Use the same angle and
+mission commands as v429. The updated studio_native_cast.gd accepts
+--full-body --show-cover --show-stride --detail for another 3x zoom during
+the approach. No fixed upper zoom exists. The four rifle studies reached
+6.82 to 6.92. Sniper grips and boots need further animation inspection.
+
+LAB/validation431/final holds portraits.png, zoom.png, dialogues.mp4
+(672 frames at 1080p24, silent) and maleNN-tactical.jpg. The full-body
+runs in the parent folder span three loadouts each, nine passes with
+72 approach frames. Four ObjectDB warnings at shutdown and gamepad
+calibration errors. Some 48 shots precede the chin correction. The close
+rifle study includes it. Dialogue lips/paused peaks 46 257/528/4,
+48 293/567/3, 50 277/579/2. All three coverage peaks zero, nape 168.
+Final tests.log 30 passed, 747 deselected across test_studio_native_cast,
+test_studio_cast and test_studio_face_fit. Filter for test_studio_face_fit,
+cinematic_identity, numbered male46/48/50 and tactical_recruit_rig male20/47.
+No full project test, release build or artistic sign-off. 303 human rows
+include extra examples on female39 and male47. Only robot_66 has a robot
+master so far. The next is robot_01, with amber plates and twin cyan eyes.
+The expanded human inventory and face checks passed 11/11 (final/face.log).
