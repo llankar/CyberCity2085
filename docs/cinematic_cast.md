@@ -3603,3 +3603,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The eyeglasses are rounder and the coat shoulder blocks broader than the Arcade artwork.
 Packaged build untested. Next is portrait 04.
+
+### v387 - Arcade agent_male_04
+
+Samurai-56, Sniper-5 and Psi-12 share the Arcade portrait. The model adds a copper quiff, freckled facial markings, a small pendant and a covered emerald oilskin jacket. Two native arrivals on the same actor show the assigned sniper rifle and plasma carbine respectively. Both return to the tactical board.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male04_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-5 with the mission loadout through the tactical return.
+
+Editable Male04.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male04_studio.py and the inputs in trial387.
+309 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Frontal orthographic square realistic face texture reference for the exact adult fictional cyberpunk soldier in the provided Arcade game portrait. Match his reflective blue-green eyes, fair freckled skin, copper eyebrows, reddish short beard and mustache, and the subtle turquoise and red facial markings from the reference. Copper hair swept off his forehead temporarily to leave forehead, eyes and ears visible. Head straight toward camera, neutral expression and lightly closed mouth, neutral soft white lighting, plain medium gray background, no lettering. Frame from crown down to fully closed high-neck field shirt which covers neck, chest and body. Eyes near 43 percent of frame, lip seam around 67 percent and chin around 78 percent.
+
+Three mission handoffs and nine full-cast dialogue and GPU mask checks passed.
+The full regression also covered male portraits 01 through 03. The hairstyle remains more vertical and the oilskin folds differ from Arcade.
+The native scene passed the five-agent pick/move check from source. In the staged Windows runtime, two runs selected Wraith-7 when clicking Null; the distributed build remains unverified. The robot and Null catalogue donor files match across source and staging. Next is portrait 05. Isolated Blender exports for male portraits 05, 06, 08 and 09 are available in trial388 through trial391. The staged picking follow-up is to compare actor transforms and individual ray intersections at Null's identical screen point in the staged and source scenes.
