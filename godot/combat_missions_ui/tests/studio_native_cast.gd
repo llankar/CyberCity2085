@@ -318,6 +318,9 @@ static func verify(scene, capture: String = "") -> bool:
 		await RenderingServer.frame_post_draw
 		if scene.get_tree().root.get_texture().get_image().save_png(capture.get_basename()+"-cover.png") != OK:
 			return false
+	if not capture.is_empty() and "--show-stride" in OS.get_cmdline_user_args():
+		if not await capture_stride(scene,capture):
+			return false
 	print("NATIVE_CAST_PASS")
 	return true
 
@@ -469,4 +472,41 @@ static func check_carry(driver: Node) -> bool:
 	if prop.global_position.distance_to(palm) > .002:
 		push_error("Tactical prop separated from palm "+str(prop.global_position.distance_to(palm)))
 		return false
+	return true
+
+
+## Sample the lead approaching the camera via a real movement tween. Run
+## after the checks above so rendering frames cannot alter their timing.
+static func capture_stride(scene, capture: String) -> bool:
+	var field = scene._battlefield
+	var token = scene._unit_tokens["p0"]
+	var actor: Node3D = field._actor_models["p0"].model
+	var driver: Node = actor.get_meta("studio_driver")
+	var start: Vector2 = token.position
+	var step: Vector2 = field.cell_to_world(Vector2i(0,1))-field.cell_to_world(Vector2i.ZERO)
+	var route: Array[Vector2] = [start+step]
+	token.sync_defend_pose(false)
+	token.play_action("idle")
+	field.sync_environment_actor(scene._unit_tokens,"p0")
+	driver.player.advance(.4)
+	driver.sync_pose(.4)
+	token.move_route(route,token.unit_data)
+	var tween: Tween = token._moving
+	tween.pause()
+	var origin: Vector2 = scene._camera.position
+	for frame in range(1,9):
+		tween.custom_step(.13/8.)
+		field.sync_environment_actor(scene._unit_tokens,"p0")
+		driver.player.advance(0)
+		driver.sync_pose()
+		scene._camera.position = origin+(token.position-start)
+		scene._camera.force_update_scroll()
+		if frame == 4 and (driver.player.assigned_animation != "Walk" or actor.basis.z.z < .99):
+			push_error("Missing front-facing stride")
+			return false
+		await RenderingServer.frame_post_draw
+		var path := capture.get_basename()+"-walk%d.png"%frame
+		if scene.get_tree().root.get_texture().get_image().save_png(path) != OK:
+			return false
+	print("STRIDE_CAPTURE ",actor.get_meta("studio_identity")," 8")
 	return true

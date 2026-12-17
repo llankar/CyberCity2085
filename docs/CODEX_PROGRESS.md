@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique v423**. Checkpoints locaux uniquement, sans push. Historique conserve dans cinematic_goal_git.
 
+- CINE-ROSTER IN_PROGRESS. v426. Three local surface transfers and nine native walk studies. Same-camera comparisons show only subtle improvement. Keep v424 game assets. Next correct the brow and side profile on 43, hair and jaw on 44, fringe and gaze on Pulse. See cinematic_cast.md and validation426/final/matched.png.
+
 - CINE-ROSTER IN_PROGRESS. v425. KeenTools 2026.4.0 installed and tested in Blender 4.5.9. Three local pilot heads and Godot takes. Keep v424 game assets. Next fit facial surfaces using matching eye, nose and jaw landmarks. Evidence in cinematic_cast.md. No licensed files in Git.
 
 - CINE-ROSTER IN_PROGRESS. v424. 97/175, 292/378 starter handoffs covered. Male44 reviewed with three roles, no sign-off. Next evaluate FaceBuilder + Core against male43, male44 and Pulse before mass production. No Reallusion dependency. Next absent male45. Local checkpoints only.

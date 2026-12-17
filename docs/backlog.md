@@ -2098,3 +2098,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - [x] CINE-ROSTER v425 FaceBuilder + Core installation and three local rig transfers, head and dialogue tests.
 - [ ] CINE-ROSTER Improve surface alignment on male43, male44 and Pulse before approval. Review licensing before promotion. Repeat tactical captures with candidate heads.
+
+- [x] CINE-ROSTER v426 Measure pilot facial surface fit, verify nine equipment handoffs and compare squad timings in Police Records.
+- [ ] CINE-ROSTER Correct persistent brow, hair and jaw differences in the three matched views. Review weapon grip in close motion, retest male25, five reference regressions and full roster. Next missing male45.
