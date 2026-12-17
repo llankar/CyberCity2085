@@ -3513,3 +3513,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade sweep is fuller at the crown and its luminous collar rim is brighter.
 Packaged build untested. Next is portrait 49.
+
+### v382 - Arcade agent_female_49
+
+Samurai-85, Sniper-209 and Psi-22 share the Arcade portrait. The model adds a violet braid, an asymmetric radio headset, a segmented graphite neck guard and a covered field jacket with cyan trim.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/female49_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-209 with the mission loadout through the tactical return.
+
+Editable Female49.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/female49_studio.py and the inputs in trial382.
+502 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Frontal orthographic square face texture reference of exactly the fictional adult CyberCity soldier in the supplied Arcade portrait. Preserve pale warm complexion, expressive brown eyes, prominent dark brows, determined closed lips, straight nose and pointed lower jaw. Reproduce the violet braided hairline and pull all strands back so both eyes, forehead, cheeks and ears are clear. Exclude the headset and accessories which are made separately. Neutral expression and diffuse balanced white light, realistic fine skin, neutral gray background, no lettering. Frame from crown down to fully closed high-neck field shirt which covers neck, chest and body. Eyes near 43 percent of frame, lip seam around 67 percent, chin around 78 percent.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The braid and collar geometry read in clay. The shoulders and neckline are more covered than the Arcade artwork, and the cheek locks are heavier.
+Packaged build untested. Next is portrait 50.
