@@ -2739,3 +2739,25 @@ tests/studio_takes.gd with the female05 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female05_face.png.
 
 Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of storm gray eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve fair warm skin, narrow chin, shaped red lips, angular cheekbones, dark brows, gray eyeliner and single fine RED diagonal cosmetic mark under her left cheekbone (viewer right). Pull silver hair tightly away from forehead and cheek as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing or jewelry.
+
+### v336 - Arcade agent_female_09
+
+Samurai-96, Sniper-65 and Psi-10 use the Arcade 09 face with their
+equipped items. Three interleaving bundles form each of the violet
+braids. The lower sections have a curl shape to follow the head turn.
+The jacket and undershirt cover arms and torso. Root braid detail is
+simpler than in Arcade and the cyan inserts are largely occluded in
+the final camera angles. Artistic sign-off pending. Reviewed the GPU
+arrival for Sniper-65 in Police Records and six frames of the final
+1080p cut. Both color and clay captures contain 168 frames at 24 fps.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female09_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female09.blend reopened with 306 matching meshes, packed face and 17
+bones. Run res://scenes/female09_studio.tscn or capture via
+tests/studio_takes.gd with the female09 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female09_face.png.
+
+Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of cool blue eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve fair warm skin, a triangular face with full high cheeks, narrow chin, gently arched dark brows, subtly dark eyeliner and desaturated mauve lips. Pull dark purple hair tightly away from forehead and cheek as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing or jewelry.

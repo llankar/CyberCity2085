@@ -26,7 +26,7 @@ func capture() -> void:
 	var frames := [24,81,131] if proof else range(168)
 	for actor: String in args.slice(1):
 		var path := folder.path_join(actor+("_clay" if clay else ""))
-		if actor not in ["longshot","oracle","null","rook","wraith","male47","female08","male07","male20","male25","female29","female44","female39","female02","female04","female07","female10","female01","female03","female05"] or DirAccess.dir_exists_absolute(path) or DirAccess.make_dir_absolute(path) != OK:
+		if actor not in ["longshot","oracle","null","rook","wraith","male47","female08","male07","male20","male25","female29","female44","female39","female02","female04","female07","female10","female01","female03","female05","female09"] or DirAccess.dir_exists_absolute(path) or DirAccess.make_dir_absolute(path) != OK:
 			push_error("Unknown actor or unavailable output path "+actor)
 			quit(1)
 			return

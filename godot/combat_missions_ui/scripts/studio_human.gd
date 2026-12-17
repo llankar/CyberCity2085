@@ -91,7 +91,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 	var slate := filename == "male47_studio.glb"
 	var magenta := filename in ["female08_studio.glb","female03_studio.glb"]
 	var fuchsia := filename == "female03_studio.glb"
-	var violet := filename in ["female29_studio.glb","female39_studio.glb","female07_studio.glb"]
+	var violet := filename in ["female29_studio.glb","female39_studio.glb","female07_studio.glb","female09_studio.glb"]
 	var receiver := filename in ["female02_studio.glb","female10_studio.glb","female01_studio.glb"]
 	var platinum := filename in ["female01_studio.glb","female05_studio.glb"]
 	var ash := filename == "female05_studio.glb"
@@ -210,6 +210,13 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 				lens.emission = Color("#8dff11")
 				lens.emission_energy_multiplier = .8
 				model.material_override = lens
+			elif model.name.begins_with("Stud braid collar beacon"):
+				var beacon := StandardMaterial3D.new()
+				beacon.albedo_color = Color("#20cfff")
+				beacon.emission_enabled = true
+				beacon.emission = Color("#189fff")
+				beacon.emission_energy_multiplier = .7
+				model.material_override = beacon
 			elif receiver and (model.name == "Stud receiver inset" or model.name.begins_with("Stud headphone trim") or model.name.begins_with("Stud collar beacon")):
 				var led := StandardMaterial3D.new()
 				led.albedo_color = Color("#20ddc6")
