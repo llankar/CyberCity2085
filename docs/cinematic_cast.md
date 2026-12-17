@@ -2958,3 +2958,24 @@ tests/studio_takes.gd with the female19 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female19_face.png.
 
 Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of hazel amber eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve warm medium tan skin, lean face with high cheekbones and softly pointed chin, dark raised brows, dramatic eyeliner and soft muted lips. Pull violet hair tightly away from forehead and cheek as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing, no headset or metallic face parts.
+
+### v349 - Arcade agent_female_20
+
+Samurai-17, Sniper-94 and Psi-55 use the Arcade 20 face with their
+equipped items. The petrol blue fringe sways and the teal jacket
+retains the yellow shoulder tape and turquoise pendant. The fringe
+is less full than the painted reference and the armored collar is
+stiffer. Artistic sign-off pending. Reviewed the GPU arrival for
+Sniper-94 in Police Records and six frames of the final 1080p cut.
+Both color and clay captures contain 168 frames at 24 fps.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female20_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female20.blend reopened with 299 matching meshes, packed face and 17
+bones. Run res://scenes/female20_studio.tscn or capture via
+tests/studio_takes.gd with the female20 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female20_face.png.
+
+Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of storm teal eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve light warm olive skin, broad upper cheeks narrowing to a soft chin, dark shaped eyebrows, smoky eyeliner and neutral brick rose lips. Pull all dark petrol hair away from forehead and cheek as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, no clothing or jewelry.
