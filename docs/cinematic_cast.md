@@ -3129,3 +3129,24 @@ tests/studio_takes.gd with the female27 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female27_face.png.
 
 Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of storm-blue eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve warm medium tan skin, lean face with high cheekbones and softly pointed chin, dark raised brows, dramatic eyeliner and soft muted lips. Pull all dark ash hair away from forehead and cheek as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, matte gray background, tightly framed above fabric collar, remove jewelry.
+
+### v364 - Arcade agent_female_28
+
+Female Samurai-9, Sniper-36 and Psi-31 use the Arcade 28 face with their
+equipped items. Two red face-framing layers and a high side tail move
+above a covered teal jacket with green straps. The long layers sit
+straighter and the jacket is less glossy than in the illustration.
+Artistic sign-off pending. Reviewed the GPU arrival for Sniper-36 in
+Police Records and six frames of the final 1080p cut. Both color and
+clay captures contain 168 frames at 24 fps.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female28_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female28.blend reopened with 300 matching meshes, packed face and 17
+bones. Run res://scenes/female28_studio.tscn or capture via
+tests/studio_takes.gd with the female28 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female28_face.png.
+
+Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of storm-teal eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve light tan warm skin, softly angular jaw, high cheekbones, thick dark gently arched brows, subtle brown eyeliner, scattered freckles, and muted coral lips. Pull all vivid red hair tightly away from forehead and cheek as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, matte gray background, tightly framed above fabric collar, remove jewelry.
