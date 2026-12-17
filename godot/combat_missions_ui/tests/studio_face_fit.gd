@@ -3,10 +3,21 @@ extends SceneTree
 const Fit = preload("res://scripts/studio_face_fit.gd")
 const Marks = preload("res://scripts/studio_landmarks.gd")
 
+var signatures := {}
+var output := ""
+
 func _initialize() -> void:
 	var requested := OS.get_cmdline_user_args()
+	if requested.size() >= 2 and requested[0] == "--sculpt-dir":
+		output = requested[1]
+		requested = requested.slice(2)
+		if not output.is_absolute_path() or not DirAccess.dir_exists_absolute(output):
+			quit(1)
+			return
 	if requested.is_empty():
-		requested = PackedStringArray(Marks.DATA.keys())
+		for identity in Fit.Shapes.DATA:
+			if FileAccess.file_exists("res://cinematics/"+identity+"_studio.glb"):
+				requested.append(identity)
 	for key in requested:
 		if not check_actor(key):
 			push_error("Face fit failed: "+key)
@@ -61,4 +72,32 @@ func check_mesh(model: MeshInstance3D, key: String) -> bool:
 			if offset.distance_to(delta) > .000001:
 				push_error("Expression drift: "+original.get_blend_shape_name(j))
 				return false
-	return changed > 100 and remapped > 1000
+	if changed <= 100 or (remapped <= 1000 if Marks.DATA.has(key) else remapped != 0):
+		return false
+	var positions := PackedVector3Array()
+	var deltas := PackedVector3Array()
+	var sculpt := model.find_blend_shape_by_name("PortraitSculpt")
+	for i in base.size():
+		if base[i].y < 1.38 or base[i].z < .045:
+			continue
+		var point := rest[i]
+		if sculpt >= 0:
+			point = after[sculpt][Mesh.ARRAY_VERTEX][i]
+		if base[i].y >= 1.405 and base[i].z >= .084:
+			positions.append(point.snapped(Vector3.ONE*.0001))
+		if sculpt < 0 and not output.is_empty():
+			deltas.append(base[i])
+			deltas.append(rest[i]-base[i])
+	positions.sort()
+	var signature := hash(positions)
+	if signatures.has(signature):
+		push_error("Shared facial geometry: "+key+" and "+signatures[signature])
+		return false
+	signatures[signature] = key
+	if not deltas.is_empty():
+		var file := FileAccess.open(output.path_join(key+".bin"),FileAccess.WRITE)
+		if not file:
+			return false
+		file.store_buffer(deltas.to_byte_array())
+		file.close()
+	return true

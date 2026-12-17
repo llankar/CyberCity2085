@@ -12,6 +12,7 @@ uniform float bounce = .11;
 uniform vec3 lid_center;
 uniform vec3 fit_bounds;
 uniform bool guard_jaw;
+uniform bool trimmed_beard;
 uniform float lid_closure;
 uniform float socket_shade = 0.;
 uniform float opening = 0.0;
@@ -55,6 +56,14 @@ void fragment(){
 		float band = smoothstep(-.039,-.026,lid.y)*(1.-smoothstep(-.018,.0,lid.y));
 		vec3 fold = texture(portrait,vec2(UV.x,lid_center.y+.043-.58*lid.y)).rgb;
 		photo = mix(photo,fold*.96,span*band*lid_closure);
+		if (trimmed_beard) {
+			// The frontal portrait contains its own iris. Keep the brow and
+			// outer lash line but let the moving globe supply the only pupil.
+			vec2 local = lid / lid_center.z;
+			float eye = 1.-smoothstep(.76,1.14,length(local*vec2(2.6,5.2)));
+			vec3 cheek = texture(portrait,vec2(UV.x,lid_center.y+.48*lid_center.z)).rgb;
+			photo = mix(photo,cheek*.74,eye);
+		}
 	}
 	float mask = (1.0 - smoothstep(portrait_width-.095,portrait_width,abs(UV.x-lip_center.x))) * smoothstep(0.05,0.15,UV.y)*(1.0-smoothstep(0.90,0.986,UV.y))*UV2.x;
 	if (fit_bounds.z > 0.) {
@@ -181,6 +190,17 @@ void fragment(){
 		vec3 copper = vec3(.89,.76,.68)*(1.05-.49*density+.11*variation);
 		skin *= mix(vec3(1.),copper,beard);
 		stubble_height = mix(stubble_height,tips*fine,beard);
+	}
+	if (trimmed_beard) {
+		// Continue the portrait's short beard down to the underside
+		// of the chin, past the fade of the frontal projection.
+		vec2 jaw = (UV-lip_center)/lid_center.z;
+		float cheek = smoothstep(.67,1.37,abs(jaw.x));
+		float edge = mix(.51,-.89,cheek);
+		float growth = smoothstep(edge-.24,edge+.28,jaw.y+.14*mottling);
+		growth *= smoothstep(.47,.68,UV2.x)*(1.-smoothstep(1.48,1.83,jaw.y));
+		float stubble = skin_noise(st*vec2(632.,426.));
+		skin *= 1.-growth*(.14+.36*(1.-mask)+.31*stubble);
 	}
 	float shadow = mix(COLOR.b,1.,mask);
 	skin *= shadow;

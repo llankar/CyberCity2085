@@ -187,6 +187,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 			portrait_mesh = model
 			skin_material.shader = preload("res://shaders/studio_skin.gdshader")
 			skin_material.set_shader_parameter("reject_gray_backdrop",brushed_audio)
+			skin_material.set_shader_parameter("trimmed_beard",identity == "male43")
 			skin_material.set_shader_parameter("portrait", model.mesh.surface_get_material(0).albedo_texture)
 			var lid_centers := {
 				"longshot_studio.glb": Vector3(.5,.427,.126),
@@ -538,7 +539,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 				fabric.set_shader_parameter("dye", source.albedo_color)
 				var hair := model.name.begins_with("Lock") or model.name.begins_with("Undercut")
 				fabric.set_shader_parameter("hair", hair)
-				if hair and filename == "oracle_studio.glb":
+				if hair and filename == "oracle_studio.glb" and identity != "male43":
 					fabric.set_shader_parameter("charcoal",true)
 				if hair and filename == "longshot_studio.glb":
 					fabric.set_shader_parameter("auburn",true)
@@ -567,6 +568,11 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					fabric.set_shader_parameter("surface_data",Surfaces.texture_for("hide" if short_cut else "twill"))
 				elif not hair:
 					var kind := Surfaces.garment(model.name, filename)
+					if identity == "male43" and str(model.name).rstrip("0123456789._") in [
+							"Jacket", "Jacket wrap", "Jacket saddle", "Jacket epaulette",
+							"Lapel blade", "Lapel", "Collar facing", "Sleeve reinforcement"]:
+						kind = "hide"
+						fabric.set_shader_parameter("bottle_hide",true)
 					if filename == "oracle_studio.glb":
 						var cut := str(model.name).rstrip("0123456789._")
 						if (steel_blue or rain or signal_jacket) and cut == "Patch":
@@ -619,6 +625,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					fabric.set_shader_parameter("trousers", model.name in ["Trousers","Field pocket","Pocket flap"])
 					fabric.set_shader_parameter("density", 3.7 if kind == "knit" else (5.6 if kind == "twill" else 3.5))
 				model.material_override = fabric
+		if model.get_blend_shape_count() > 0 and model.find_blend_shape_by_name("PortraitSculpt") >= 0:
+			model.set_blend_shape_value(model.find_blend_shape_by_name("PortraitSculpt"),1.)
 		if "--clay" in OS.get_cmdline_user_args():
 			var clay := StandardMaterial3D.new()
 			clay.albedo_color = Color("#898989")

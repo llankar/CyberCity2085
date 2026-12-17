@@ -11,10 +11,7 @@ Review anatomy, hand poses, weight and drape, contact shadows, hardware,
 seams and material response in motion at both camera distances. Require a
 rendered comparison before signing off each agent.
 
-**Standing goal instruction for Git.** After each checkpoint fetch origin
-and publish the oldest five unpublished commits to origin/main in one
-fast-forward push. Repeat for each complete group of five. Keep any
-remainder local until the next group is ready. Verify the remote tip.
+**Recruit goal v423.** Local checkpoints only. Keep saves, lab files and licensed sources outside Git. Earlier publication history follows.
 The first twenty groups ended at 75a5fe1a0, dabc50d72, f718c2853, 94f6c1ae8, 718afb682, 54446199d, 820a602ef, 3e9082a79, 2cf6c612a, 156f89d48, b16006c24, acec31d8a, 58d9ffb9c, 662f13d52, 3bd0e56a8, 869f45629, 50adcff10, 6a5450e21, ef1499543 and 6c9416a9b.
 
 The five named tactical appearances in game/combat/godot_bridge.py match the
@@ -4285,3 +4282,44 @@ Use res://scenes/male43_studio.tscn and res://tests/studio_takes.gd with
 male43, plus --clay for geometry. The two 1080p takes each run 168 frames
 at 24 fps. See male43-422/compare.jpg and male43-422/final/ in the preview
 directory. The Police Records test uses Sniper-25 with sniper_rifle.
+
+### v423 - Portrait geometry and roster audit
+
+Run python -m tools.studio_roster_audit docs/studio_roster.csv from the checkout.
+The four columns separate inventory, model presence and the two manual reviews.
+The starter loadouts cover 378 role examples across 100 human and 75 robot
+portraits. 289 examples have assets for 96 profiles. 89 examples use fallback.
+Missing are male44, 45, 46, 48, 50 and 74 robots. Preserve the five named
+references. Earlier male43-422 images are superseded.
+
+Before fitting, male23/24/26/27/28/29 and male31 through 42 were two groups
+of duplicate neutral face samples. The generic bases inherited Oracle or Null.
+Run experiments/2d_to_3d/studio_head_shapes.py with MediaPipe 0.10.21 to
+measure the Arcade images offline. Godot applies bounded contour offsets and
+transfers them to the expressions. Male43 instead has a bespoke Blender key
+on the body and facial parts, a swept groom, beard, revised jacket and nape.
+The common topology still limits brow, eye and skull variation.
+
+From the Godot project run --headless --script res://tests/studio_face_fit.gd
+to check neutral geometry and expression deltas. Append -- --sculpt-dir
+ABSOLUTE_DIRECTORY to write the 90 offset tables for studio_editable_heads.py.
+The separate studies in E:/CyberCity2085-3d-runtime/longshot-studio/portrait-sculpts-423
+include the complete runtime fit. Do not feed fitted studies back into the
+original exporter. Use the clean masters for rebuilding. Male43.blend is the
+bespoke master in that folder. Blender reopened all 91 files with rigs,
+packed images, PortraitSculpt and all exported mesh names (inspect.json). Repeat the v422 take with this runtime asset.
+For Police Records use the three renamed-recruit handoffs with the native
+cast test, capture and --full-body. Manual zoom is uncapped. The test targets
+a 740 px body at 1080p through the game zoom function.
+
+Evidence under E:/CyberCity2085-3d-runtime/previews/longshot-closeup/likeness43g
+includes review/proof (Arcade, colour, clay, turn), heads.jpg, all91.log,
+compare.jpg, motion.jpg, male43.mp4 and male43_clay.mp4, tactical0/1/2.png
+and matching logs. The 91 signatures differ at 0.1 mm resolution. The 18
+previous duplicates still look too similar in the sheet. Male43 frame 131
+has estimated jaw width 1.835 vs 1.919 and eye-to-chin 1.966 vs 1.986 in
+interocular units. Single-view landmarks are approximate. Lower the brow,
+shape the beard and swept hair, then check support hand placement and the
+three loadouts in motion. Gamepad calibration warning during GPU captures.
+No artistic approvals inferred. Squad timings, named reference regressions,
+male25 tactical failure and full motion reviews remain open.

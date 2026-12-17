@@ -2,7 +2,9 @@
 
 **Livraison Windows 1e008e1e v?rifi?e dans le p?rim?tre actif**
 
-**Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Quatre-vingt-dix groupes publies et verifies jusqu'a 7171edd8d. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
+**Goal cinema et tactique v423**. Checkpoints locaux uniquement, sans push. Historique conserve dans cinematic_goal_git.
+
+- CINE-ROSTER IN_PROGRESS. v423. Inventaire 175 portraits, 378 variantes, 96 profils disponibles. 91 geometries humaines ajustees, tests et comparatifs dans cinematic_cast.md. A reprendre en priorite sur male43 le regard, la barbe et la coiffure. Reste a valider les deux usages et les cinq references. Premier absent male44.
 
 - CINE-TACTICAL / CINE-INTRO IN_PROGRESS. v389. Le test Windows assemble restaure les cinq profils en copiant les portraits avant le transfert. Deux tests passes, version distribuee a verifier.
 

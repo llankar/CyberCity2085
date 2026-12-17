@@ -10,7 +10,7 @@
     "historical_actions_are_archived": true,
     "next_action": "No remaining work in the active Windows release scope."
   },
-  "cinematic_goal_git": {"status": "IN_PROGRESS", "rule": "After each checkpoint push every complete chronological group of five existing commits to origin/main. Keep partial groups local. Never pad a batch.", "verified_batch_heads": ["75a5fe1a0", "dabc50d72", "f718c2853", "94f6c1ae8", "718afb682", "54446199d", "820a602ef", "3e9082a79", "2cf6c612a", "156f89d48", "b16006c24", "acec31d8a", "58d9ffb9c", "662f13d52", "3bd0e56a8", "869f45629", "50adcff10", "6a5450e21", "ef1499543", "6c9416a9b", "a3fbeca05", "535b8b28c", "4010798bc", "5e0a1df27", "5914d3c3e", "494819a5d", "d22bb1f8b", "96a6ebac0", "0bdc1026b", "d82aeaa6d", "e6774ea24", "ce51e83a4", "f2ceccd0b", "99e8e65b1", "1f748ac8a", "32bbb19ef", "4f1e72e27", "0de5c44fd", "822aa84f9", "a905f6545", "9f6a526c9", "c90161b7d", "860f9e584", "8965ae58d", "1dcba6c28", "b0813c954", "35711e868", "4ab74e3ae", "1852b81aa", "a2aa81f50", "3c5dfd9f3", "1c9d418b8", "cba4cc9e8", "41ba3f4f5", "21eb9af19", "34a7872c4", "d09f547fc", "f7167a103", "33cf9e892", "c0c8d43fa", "8d9bcb0ce", "5baa7b8b8", "2bfce7dc1", "9d8be90d2", "af513a95b", "5feda3502", "24752e1ff", "a35d560d9", "1b0030416", "702ade55b", "b76facf3c", "2ee07d8dd", "e6dbbe683", "3a6159643", "4e2bbc476", "621fc13b4", "6f2c5d165", "87f2da545", "b8839c0f2", "0eedb23a9", "25e13d4bb", "5f62f1bf9", "69deac630", "776a8b19b", "00b6f8a99", "e66819ce9", "10774cc92", "1934a72e1", "e2ba97db0", "7171edd8d"]},
+  "cinematic_goal_git": {"status": "IN_PROGRESS", "rule": "Local checkpoints only for the recruit goal. No push. Retain prior publication history.", "verified_batch_heads": ["75a5fe1a0", "dabc50d72", "f718c2853", "94f6c1ae8", "718afb682", "54446199d", "820a602ef", "3e9082a79", "2cf6c612a", "156f89d48", "b16006c24", "acec31d8a", "58d9ffb9c", "662f13d52", "3bd0e56a8", "869f45629", "50adcff10", "6a5450e21", "ef1499543", "6c9416a9b", "a3fbeca05", "535b8b28c", "4010798bc", "5e0a1df27", "5914d3c3e", "494819a5d", "d22bb1f8b", "96a6ebac0", "0bdc1026b", "d82aeaa6d", "e6774ea24", "ce51e83a4", "f2ceccd0b", "99e8e65b1", "1f748ac8a", "32bbb19ef", "4f1e72e27", "0de5c44fd", "822aa84f9", "a905f6545", "9f6a526c9", "c90161b7d", "860f9e584", "8965ae58d", "1dcba6c28", "b0813c954", "35711e868", "4ab74e3ae", "1852b81aa", "a2aa81f50", "3c5dfd9f3", "1c9d418b8", "cba4cc9e8", "41ba3f4f5", "21eb9af19", "34a7872c4", "d09f547fc", "f7167a103", "33cf9e892", "c0c8d43fa", "8d9bcb0ce", "5baa7b8b8", "2bfce7dc1", "9d8be90d2", "af513a95b", "5feda3502", "24752e1ff", "a35d560d9", "1b0030416", "702ade55b", "b76facf3c", "2ee07d8dd", "e6dbbe683", "3a6159643", "4e2bbc476", "621fc13b4", "6f2c5d165", "87f2da545", "b8839c0f2", "0eedb23a9", "25e13d4bb", "5f62f1bf9", "69deac630", "776a8b19b", "00b6f8a99", "e66819ce9", "10774cc92", "1934a72e1", "e2ba97db0", "7171edd8d"]},
   "tasks": [
     {
       "id": "CINE-ROSTER",
@@ -497,7 +497,13 @@
         "godot/combat_missions_ui/cinematics/male43_face.png",
         "godot/combat_missions_ui/cinematics/male43_studio.glb",
         "godot/combat_missions_ui/scripts/male43_studio.gd",
-        "godot/combat_missions_ui/scenes/male43_studio.tscn"
+        "godot/combat_missions_ui/scenes/male43_studio.tscn",
+        "docs/studio_roster.csv",
+        "tools/studio_roster_audit.py",
+        "experiments/2d_to_3d/studio_portrait_sculpt.py",
+        "experiments/2d_to_3d/studio_editable_heads.py",
+        "experiments/2d_to_3d/studio_head_shapes.py",
+        "godot/combat_missions_ui/scripts/studio_head_shapes.gd"
       ],
       "tests": [
         "v308. 36 tests and 13 subtests passed after resolving handoff propagation and medical model selection.",
@@ -592,7 +598,8 @@
         "v419. 3 mission handoffs and 3 targeted GPU checks passed. 288 matching meshes, 17 bones and 168 frames per take.",
         "v420. 3 mission handoffs and 3 targeted GPU checks passed. 314 matching meshes, 17 bones and 168 frames per take.",
         "v421. 85 Godot meshes passed absolute morph checks. 2 fit tests passed. 5 GPU lip checks passed. Studio cast suite 197 passed, 19 skipped, 1 failed on male25, reproduced at 4cbd9a723.",
-        "v422. Six mission tests matched -k male43 including three male43 handoffs, two face fit tests passed. GPU lips, coverage, nape and Police Records arrival to tactical passed. ObjectDB cleanup warning after return."
+        "v422. Six mission tests matched -k male43 including three male43 handoffs, two face fit tests passed. GPU lips, coverage, nape and Police Records arrival to tactical passed. ObjectDB cleanup warning after return.",
+        "v423 pytest test_studio_face_fit, male43 and cinematic_identity 15 passed, 644 deselected. Godot 91 distinct face samples, expression deltas preserved. Male43 nape 168, coverage peak 0, lip pauses 114 max 6. Police Records three native cast checks passed."
       ],
       "evidence": [
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/roster304/profiles.csv, roster304/portraits.html, cast308.log",
@@ -687,7 +694,8 @@
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare419.png, male41-419.mp4, male41-419clay.mp4, cast419.log, inspect419.json, mask419-lips.log, mask419-coverage.log, mask419-nape.log, arrival419/shot-3.7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/compare420.png, male42-420.mp4, male42-420clay.mp4, cast420.log, inspect420.json, mask420-lips.log, mask420-coverage.log, mask420-nape.log, arrival420/shot-3.7.png",
         "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/portrait-fit-421/ contains videos/index.html, comparaison-44.jpg, final.json, fit.log, lips.log, cast.log, baseline.log, regression.log.",
-        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/male43-422/ contains compare.jpg, final/male43.mp4, final/male43_clay.mp4, arrival.mp4, transition.jpg, inspect.json, mission.log, fit-tests.log, arrival.log and roster/profiles.csv."
+        "E:/CyberCity2085-3d-runtime/previews/longshot-closeup/male43-422/ contains compare.jpg, final/male43.mp4, final/male43_clay.mp4, arrival.mp4, transition.jpg, inspect.json, mission.log, fit-tests.log, arrival.log and roster/profiles.csv.",
+        "v423 E:/CyberCity2085-3d-runtime/previews/longshot-closeup/likeness43g/ review/proof 91 comparisons, heads.jpg, male43.mp4, male43_clay.mp4, tactical0-2.png and logs. See cinematic_cast.md for reproduction."
       ],
       "remaining": [
         "v308. Build distinct studio appearances for remaining 170 recruitment portraits. Begin with agent_male_47. Keep specialist medical rigs until compatible versions exist.",
@@ -782,7 +790,8 @@
         "v419. 81 portraits outstanding. Next agent_male_42. The Arcade armor has heavier plating and more prominent amber light. The Godot closeup uses narrower bronze accents and a flexible textile base. Source Godot tested. The native capture logged an ObjectDB cleanup warning after return.",
         "v420. 80 portraits outstanding. Next agent_male_43. The Arcade glasses are more angular and the collar flares farther out. Godot retains the tinted lenses with a rounder outline and subtler teal trim. Source Godot tested for this profile.",
         "v421. Compare all expressions to Arcade in motion before sign-off. Raw Blender and GLB geometry is unchanged. The male25 tactical motion test separately fails on the previous revision. 80 portraits remain.",
-        "v422. 96/175 mapped. Review narrower crest, tall collar and support hand below rifle. Next agent_male_44. Windows package not verified."
+        "v422. 96/175 mapped. Review narrower crest, tall collar and support hand below rifle. Next agent_male_44. Windows package not verified.",
+        "v423 IN_PROGRESS 96/175 available. Rework male43 gaze, beard, hair and grip. Similar heads need individual art review. Verify both modes, five references and squad performance. Investigate male25. Next missing male44. Local commits only."
       ]
     },
     {

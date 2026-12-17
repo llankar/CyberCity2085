@@ -41,3 +41,29 @@ def test_fitted_morph_offsets():
     log = result.stdout + result.stderr
     assert result.returncode == 0 and "ERROR:" not in log, log
     assert log.count("FACE_FIT ") == 4, log
+
+def test_head_controls_cover_each_human_portrait():
+    root = Path(GODOT_COMBAT_PROJECT_DIR)
+    table = (root / "scripts/studio_head_shapes.gd").read_text(encoding="utf8")
+    shapes = dict(re.findall(r'"(\w+)": (\[.*?\])', table))
+    portraits = Path(__file__).parents[1] / "assets/ui/portraits"
+    expected = {p.stem[6:].replace("_", "") for sex in ("male", "female")
+                for p in portraits.glob(f"agent_{sex}_[0-9][0-9].png")}
+    assert shapes.keys() == expected
+    assert len(set(shapes.values())) == len(expected)
+    for controls in shapes.values():
+        values = json.loads(controls)
+        assert len(values) == 6 and all(abs(v) <= 1 for v in values)
+
+
+def test_roster_tracks_arcade_equipment_and_fallbacks(tmp_path):
+    import csv
+    from tools.studio_roster_audit import inventory
+
+    with (Path(__file__).parents[1] / "docs/studio_roster.csv").open(encoding="utf8") as file:
+        rows = list(csv.DictReader(file))
+    actual = list(inventory(tmp_path))
+    fields = ("portrait", "role", "example", "primary", "sidearm", "profile")
+    assert [[r[k] for k in fields] for r in rows] == [[r[k] for k in fields] for r in actual]
+    assert len({r["portrait"] for r in rows}) == 175
+    assert all(r["model"] == "TODO" for r in rows if r["profile"] == "fallback")

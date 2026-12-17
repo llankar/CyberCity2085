@@ -160,8 +160,18 @@ def sculpt(x, y, z):
         x *= 1 - .073*jaw + .044*bell((y-7.03)/.17)
         z += .052*bell((y-6.28)/.16)*smooth(.9,1.3,z)
     elif identity == "Male43":
-        x *= 1 + .032*jaw + .029*bell((y-6.92)/.17)
-        z += .069*bell((y-6.24)/.16)*smooth(.9,1.3,z)
+        # Lean cheeks and a longer, squared chin below a level brow.
+        outer = smooth(.24,.56,abs(x))*smooth(.32,.89,z)
+        x *= 1 - outer*(.058*jaw + .054*bell((y-6.94)/.30))
+        # Straight bridge, broad alae and a stronger inner brow. Fade
+        # before the eyelid and lip margins so their contacts survive.
+        nose = bell((y-6.98)/.146)*smooth(1.48,1.64,z)
+        x *= 1 + .132*nose
+        z += .061*nose*bell(x/.135)
+        z += .042*bell((y-7.47)/.092)*bell((abs(x)-.19)/.22)*smooth(1.1,1.4,z)
+        z -= .036*outer*bell((y-6.78)/.19)
+        z += .056*bell((y-6.24)/.16)*smooth(.9,1.3,z)
+        y -= .074*bell((y-6.19)/.19)*smooth(.72,1.19,z)
     elif identity == "Male42":
         x *= 1 + .032*jaw + .029*bell((y-6.92)/.17)
         z += .069*bell((y-6.24)/.16)*smooth(.9,1.3,z)
@@ -227,6 +237,13 @@ def sculpt(x, y, z):
         z += .057*bell((y-6.24)/.16)*smooth(.9,1.3,z)
     elif identity == "Male19":
         x *= 1 + .044*jaw + .012*shoulder + .028*bell((y-6.92)/.17)
+        # Straight bridge, broad alae and a stronger inner brow. Fade
+        # before the eyelid and lip margins so their contacts survive.
+        nose = bell((y-6.98)/.146)*smooth(1.48,1.64,z)
+        x *= 1 + .132*nose
+        z += .061*nose*bell(x/.135)
+        z += .042*bell((y-7.47)/.092)*bell((abs(x)-.19)/.22)*smooth(1.1,1.4,z)
+        z -= .036*outer*bell((y-6.78)/.19)
         z += .056*bell((y-6.24)/.16)*smooth(.9,1.3,z)
     elif identity == "Male18":
         x *= 1 + .079*jaw + .012*shoulder + .017*bell((y-6.92)/.17)
@@ -1435,6 +1452,8 @@ def export_actor(locks):
         bpy.context.view_layer.objects.active = parts[0]
         bpy.ops.object.join()
         bpy.ops.object.select_all(action="DESELECT")
+    from studio_portrait_sculpt import apply_portrait
+    apply_portrait(identity)
     cover_fold(bpy.context.scene)
     shade_clothing(bpy.context.scene)
     bpy.context.view_layer.objects.active = rig

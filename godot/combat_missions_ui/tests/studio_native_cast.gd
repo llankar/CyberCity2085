@@ -24,8 +24,23 @@ static func verify(scene, capture: String = "") -> bool:
 	var field = scene._battlefield
 	scene._frame_squad()
 	if not capture.is_empty():
-		scene._camera.zoom *= 2.45
-		scene._camera.position = field.cell_to_world(scene.player_units[2].position)
+		if "--full-body" in OS.get_cmdline_user_args():
+			# There is no manual zoom ceiling. Use the tightest whole-body
+			# framing between the mission toolbar and the action controls.
+			scene._camera.force_update_scroll()
+			var bounds: Rect2 = field.actor_body_canvas_rect(scene._unit_tokens["p0"])
+			if not bounds.has_area():
+				push_error("Missing native actor bounds")
+				return false
+			var factor := minf(1360./bounds.size.x,740./bounds.size.y)
+			var center: Vector2 = scene._camera.position + (bounds.get_center()-scene.size*.5)/scene._camera.zoom
+			scene._zoom_at(scene.size*.5,factor)
+			scene._camera.position = center+Vector2(0,56)/scene._camera.zoom
+			scene._refresh_native_camera_resolution()
+			print("FULL_BODY_ZOOM ",scene._camera.zoom.x)
+		else:
+			scene._camera.zoom *= 2.45
+			scene._camera.position = field.cell_to_world(scene.player_units[2].position)
 	scene._camera.force_update_scroll()
 	field.sync_environment_actors(scene._unit_tokens,"p0")
 	await scene.get_tree().process_frame

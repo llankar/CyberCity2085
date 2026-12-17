@@ -273,7 +273,7 @@ def shoulder_tape(saddle, side):
         tube("Tape tack", [tape(u,v,.022) for u in np.linspace(.1,.9,21)],.009,thread,shoulder)
 
 
-def outfit(fabric, height, width, lining, *, quilted=False, signal_stripes=False):
+def outfit(fabric, height, width, lining, *, quilted=False, signal_stripes=False, lapels=None):
     shell("Undersuit",lambda x,y,z: y<3.45 and abs(x)<1.86,cloth,.005)
     # Carry the oilskin underarm facing down into the sleeve. The outer
     # deltoid rolls beyond the short gusset during the backward stride.
@@ -311,6 +311,8 @@ def outfit(fabric, height, width, lining, *, quilted=False, signal_stripes=False
                 closed = .042+.025*smooth(.46,.65,t)
                 taper = (1.-smooth(.61,.91,t))*smooth(.145,.026,u)
                 opening += (closed-opening)*taper
+            if lapels:
+                opening += .26*smooth(.28,.65,t)*smooth(1,.75,t)
             a = opening+(math.pi-opening)*u
             s,c = math.sin(a),math.cos(a)
             y = .04+5.48*t-.47*t**6*s*s
@@ -383,6 +385,15 @@ def outfit(fabric, height, width, lining, *, quilted=False, signal_stripes=False
         # High collar with folded facing, a compressed hinge near the
         # jaw and a wider weatherproof lip across the back.
         def fold(u,t,lift=0):
+            if lapels:
+                # The open collar stands at the nape and folds out at the notch.
+                a = .45 + (math.pi-.45)*u + .035*smooth(.90,1,u)
+                flare = smooth(.2,1,t)*math.exp(-5*u)
+                radius = 1.00 + width*t + lift + .38*flare
+                y = 4.65 + height*t + .47*u - .55*t*math.exp(-5*u)
+                y += .04*math.sin(11*u+side)*t*smooth(1,.80,u)
+                return (side*(radius*math.sin(a)+.68*flare), y,
+                        .22+radius*math.cos(a)+.48*math.exp(-10*u)*(1-t))
             a = .60+(math.pi-.60)*u
             crease = (.021*math.sin(31*u+4*t)*smooth(1,.82,u) if quilted else
                       .028*math.sin(13*u+2*t+side*.4)*smooth(1,.83,u))*t
@@ -472,7 +483,8 @@ def outfit(fabric, height, width, lining, *, quilted=False, signal_stripes=False
             tube("Collar lip",outer[-1],.046,fabric)
         if not quilted:
             # Bind both shells continuously from the zipper to the nape.
-            storm_roll(fold,side,fabric)
+            if not lapels:
+                storm_roll(fold,side,fabric)
             rim = []
             for q in np.linspace(0,1,9):
                 rim.append([tuple(Vector(a).lerp(Vector(b),float(q))+
@@ -531,7 +543,7 @@ def outfit(fabric, height, width, lining, *, quilted=False, signal_stripes=False
         def strip(name,u0,u1,t0,t1,lift,mat,thick=.006):
             return panel(name,[[saddle(u,t,lift) for u in np.linspace(u0,u1,24)]
                          for t in np.linspace(t0,t1,45)],mat,thick,shoulder,reverse=side > 0)
-        strip("Jacket saddle",0,1,0,1,0,fabric,.012)
+        strip("Jacket saddle",.215 if lapels else 0,1,0,1,0,fabric,.012)
         for u in (.63,.992):
             if quilted and u > .98:
                 # Roll the outer seam under the rigid guard where the
@@ -546,6 +558,9 @@ def outfit(fabric, height, width, lining, *, quilted=False, signal_stripes=False
                 tube("Welt",path,.029,edge,shoulder)
             else:
                 tube("Welt",[saddle(u,t,.064) for t in np.linspace(0,1,58)],.029,edge,shoulder)
+        if lapels:
+            lapels(side, coat, saddle, fold)
+            continue
         strip("Webbing",.22,.43,.12,.99,.085,edge)
         for u in (.25,.40):
             tube("Seam",[saddle(u,t,.12) for t in np.linspace(.15,.98,55)],.009,thread,shoulder)

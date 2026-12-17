@@ -2086,6 +2086,8 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-MATERIALS-02 Review garment seams in motion and retain the materials in the tactical cast.
 - [x] CINE-ROSTER v422 Integrate male43 with fitted face in dialogue and tactical deployment. Next male44.
 
+- [x] CINE-ROSTER v423 Inventory 378 variants and check 91 distinct neutral faces with expressions. See studio_roster.csv and cinematic_cast.md.
+- [ ] CINE-ROSTER Refine male43 brow, beard, hair and weapon grip. Review the 18 similar heads, five references, squad performance and both uses per variant. Next missing male44.
 - [x] CINE-ROSTER v421 Refit 85 dialogue faces from Pulse through male42 and render replacement color takes.
 - [ ] CINE-ROSTER Review identity and expression timing against Arcade for all 85 corrected takes. Investigate the separate male25 tactical review failure.
 - [ ] CINE-CAST-02 Finish and approve the five shots against their portraits. See [cast](cinematic_cast.md).
