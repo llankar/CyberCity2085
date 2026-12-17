@@ -1605,6 +1605,8 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [ ] CINE-ORACLE-STUDIO / CINE-MATERIALS v102. Revoir la silhouette de Wraith-7 et les transitions tactiques dans le lancement persistant.
 - [ ] CINE-TACTICAL / CINE-INTRO v389. Test Windows assemble corrige et rejoue en headless et GPU. Verification de la version distribuee restante.
 
+- [ ] CINE-ROSTER v419. Portrait 41 masculin pour Samurai-88, Sniper-10 et Psi-82. 94/175. Prochain groupe (agent_male_42).
+
 - [ ] CINE-ROSTER v418. Portrait 40 masculin pour Samurai-77, Sniper-16 et Psi-155. 93/175. Prochain groupe (agent_male_41).
 
 - [ ] CINE-ROSTER v417. Portrait 39 masculin pour Samurai-97, Sniper-46 et Psi-74. 92/175. Prochain groupe (agent_male_40).

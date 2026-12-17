@@ -4193,3 +4193,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade costume has a flared storm collar, stronger reflected turquoise and more visible hardware. The Godot closeup has a more structured collar and subtler trim.
 Source Godot tested for this profile. The native capture logged an ObjectDB cleanup warning after the tactical return. Next is portrait 41.
+
+### v419 - Arcade agent_male_41
+
+Samurai-88, Sniper-10 and Psi-82 share the Arcade portrait. Bronze shoulder pieces, amber lines, cheek circuit and damp fringe carry the portrait motifs into fully covered armor.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male41_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-10 with the mission loadout through the tactical return.
+
+Editable Male41.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male41_studio.py and the inputs in trial419.
+288 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Square orthographic frontal photographic face texture of the exact fictional adult cyberpunk game character in the supplied Arcade portrait. Retain the warm bronze complexion, broad angular cheekbones, strong jaw, dark eyes, close beard and thin angular charcoal cheek circuit. Retain dark damp asymmetric fringe with both eyes clearly visible. Balanced neutral white lighting, gray background, symmetrical frontal gaze and closed relaxed lips. Full crown through fully closed fitted charcoal combat shirt covering shoulders and chest, no lettering.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade armor has heavier plating and more prominent amber light. The Godot closeup uses narrower bronze accents and a flexible textile base.
+Source Godot tested. The native capture logged an ObjectDB cleanup warning after return. Next is portrait 42.
