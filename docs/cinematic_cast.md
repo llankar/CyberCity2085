@@ -3023,3 +3023,25 @@ tests/studio_takes.gd with the female22 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female22_face.png.
 
 Square face-only texture of the exact adult fictional woman in this original Arcade game art. Perfect frontal orthographic neutral pose. Preserve cool olive fair complexion, defined cheekbones, angular narrow jaw, dark angled eyebrows, smoky eyeliner and muted neutral lips. Gray teal eyes, very small dark geometric mark beneath viewer-right eye. Pull light platinum hair off the face. Crop from hairline to chin, no neck, no shoulders, no headset. Flat diffuse neutral lighting and gray background, photorealistic skin.
+
+### v359 - Arcade agent_female_23
+
+Female Morrow, Samurai-74 and Sniper-20 use the Arcade 23 face with
+their equipped items. The long magenta wave moves independently of
+the brushed earpiece. A profile-specific color mask removes the
+gray background of the facial projection at the jaw. The fringe
+remains less loose and the ear cup and armor collar differ from the
+reference. Artistic sign-off pending. Reviewed the GPU arrival for
+Morrow in Police Records and six frames of the final 1080p cut.
+Both color and clay captures contain 168 frames at 24 fps.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female23_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female23.blend reopened with 302 matching meshes, packed face and 17
+bones. Run res://scenes/female23_studio.tscn or capture via
+tests/studio_takes.gd with the female23 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female23_face.png.
+
+Square face-only texture of the exact adult fictional woman in this original Arcade game art. Perfect frontal orthographic neutral pose. Preserve warm fair complexion, defined cheekbones, narrower lower jaw, green hazel eyes, dark angled eyebrows, smoky eyeliner and muted rose lips. Keep thin dark copper geometric trace on the viewer-right cheek. Pull magenta hair off the face. Crop from hairline to chin, no neck, no shoulders, no headset. Flat diffuse neutral lighting and gray background, photorealistic skin.

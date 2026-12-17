@@ -89,7 +89,8 @@ static func sway(locks: Array[MeshInstance3D], weight: float, veil: float) -> vo
 static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial, lip_center: Vector2, span: float) -> MeshInstance3D:
 	# The raincoat family shares the same cloth layers and seam names.
 	var slate := filename == "male47_studio.glb"
-	var magenta := filename in ["female08_studio.glb","female03_studio.glb","female13_studio.glb","female18_studio.glb"]
+	var magenta := filename in ["female08_studio.glb","female03_studio.glb","female13_studio.glb","female18_studio.glb","female23_studio.glb"]
+	var brushed_audio := filename == "female23_studio.glb"
 	var fuchsia := filename in ["female03_studio.glb","female13_studio.glb"]
 	var violet := filename in ["female29_studio.glb","female39_studio.glb","female07_studio.glb","female09_studio.glb","female17_studio.glb","female19_studio.glb","female20_studio.glb","female21_studio.glb","female22_studio.glb"]
 	var receiver := filename in ["female02_studio.glb","female10_studio.glb","female01_studio.glb","female11_studio.glb","female12_studio.glb","female13_studio.glb","female16_studio.glb"]
@@ -127,6 +128,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 		if model.get_blend_shape_count() > 0 and model.find_blend_shape_by_name("Blink") >= 0:
 			portrait_mesh = model
 			skin_material.shader = preload("res://shaders/studio_skin.gdshader")
+			skin_material.set_shader_parameter("reject_gray_backdrop",brushed_audio)
 			skin_material.set_shader_parameter("portrait", model.mesh.surface_get_material(0).albedo_texture)
 			var lid_centers := {
 				"longshot_studio.glb": Vector3(.5,.427,.126),
@@ -182,6 +184,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					ocular.set_shader_parameter("pigment",Vector3(.14,.28,.049))
 				elif fuchsia:
 					ocular.set_shader_parameter("pigment",Vector3(.32,.23,.062))
+				elif brushed_audio:
+					ocular.set_shader_parameter("pigment",Vector3(.22,.26,.12))
 				elif magenta:
 					ocular.set_shader_parameter("pigment",Vector3(.24,.23,.073))
 				elif steel_blue:
@@ -295,7 +299,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 							"Rain flap back","Lapel","Collar facing","Sleeve reinforcement"])
 					if filename == "null_studio.glb":
 						fabric.set_shader_parameter("quilt_lining", model.name.begins_with("Raised collar"))
-						if magenta and model.name.begins_with("Webbing"):
+						if magenta and not brushed_audio and model.name.begins_with("Webbing"):
 							fabric.set_shader_parameter("dye",Color("#a3265b") if fuchsia else Color("#854c2e"))
 						fabric.set_shader_parameter("ochre_tape",not (magenta or violet or lime or receiver or ash) and model.name.begins_with("Safety stripe"))
 						fabric.set_shader_parameter("webbing",model.name.begins_with("Webbing"))

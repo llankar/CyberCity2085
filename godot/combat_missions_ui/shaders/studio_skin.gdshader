@@ -36,6 +36,8 @@ float dermis(vec3 p) {
 	return mix(skin_noise(p.xy+offset*z),skin_noise(p.xy+offset*(z+1.)),
 		smoothstep(0.,1.,fract(p.z)));
 }
+uniform bool reject_gray_backdrop = false;
+
 void fragment(){
 #ifdef TACTICAL
 	ALPHA = 1.0;
@@ -53,6 +55,9 @@ void fragment(){
 		photo = mix(photo,fold*.96,span*band*lid_closure);
 	}
 	float mask = (1.0 - smoothstep(portrait_width-.095,portrait_width,abs(UV.x-lip_center.x))) * smoothstep(0.05,0.15,UV.y)*(1.0-smoothstep(0.90,0.986,UV.y))*UV2.x;
+	if (reject_gray_backdrop) {
+		mask *= smoothstep(.015,.062,photo.r-photo.b);
+	}
 	vec2 st = COLOR.rg*vec2(1.,.945);
 	// The position stored in red saturates on the outer arms. The
 	// portrait projection retains the unclamped horizontal coordinate.
