@@ -4085,3 +4085,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade sweep blends copper into red more gradually, and the Godot frames look rounder. The Godot fringe keeps a stronger magenta edge.
 Source Godot tested for this profile. Next is portrait 35.
+
+### v413 - Arcade agent_male_35
+
+Samurai-40, Sniper-160 and Psi-18 share the Arcade portrait. The wet forelock, dual-color facial circuits, lime shell accents and red harness emblem identify the portrait. Fitted layers cover the torso and arms.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male35_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-160 with the mission loadout through the tactical return.
+
+Editable Male35.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male35_studio.py and the inputs in trial413.
+288 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Square orthographic frontal photographic face texture of the exact fictional adult cyberpunk game character in the supplied Arcade portrait. Retain the warm bronze complexion, sharp cheekbones, dark stubble, blue gray eyes, narrow brow and thin red and charcoal facial circuit traces. Retain the dark undercut with damp swept locks but keep the eyes uncovered. Balanced neutral white lighting, plain gray background, symmetrical frontal gaze and closed relaxed lips. Frame full crown through fully closed fitted charcoal combat shirt covering shoulders and chest, no lettering.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade shoulder colors and bright collar lamp are more pronounced. Godot retains the facial traces, with subtler lime edges and thicker shoulder straps.
+Source Godot tested for this profile. Next is portrait 36.
