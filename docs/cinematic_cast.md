@@ -3066,3 +3066,25 @@ tests/studio_takes.gd with the female24 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female24_face.png.
 
 Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of pine green eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve light olive complexion, oval silhouette, gently broad cheekbones, small rounded chin, defined nose, dark subtle eyebrows and neutral coral lips. Tiny understated cybernetic trace on each cheek. Restore naturally colored skin free of green illumination. Pull all dark hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, tightly framed above fabric collar.
+
+### v361 - Arcade agent_female_25
+
+Samurai-13, Sniper-60 and Psi-39 use the Arcade 25 face with their
+equipped items. The anthracite fringe moves over the viewer-right
+cheek. Oxide red shoulder straps and a separate narrow throat band
+retain the color cues over a covered jacket. The fringe remains too
+uniform and the collar stiffer than in the illustration. Artistic
+sign-off pending. Reviewed the GPU arrival for Sniper-60 in Police
+Records and six frames of the final 1080p cut. Both color and clay
+captures contain 168 frames at 24 fps.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female25_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female25.blend reopened with 300 matching meshes, packed face and 17
+bones. Run res://scenes/female25_studio.tscn or capture via
+tests/studio_takes.gd with the female25 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female25_face.png.
+
+Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of muted hazel eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve light warm skin, softly angular jaw, high cheekbones, thick dark gently arched brows, soft orange-brown eyeliner and muted coral lips. Pull all dark ash-gray hair tightly away from forehead and cheek as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, matte gray background, tightly framed above fabric collar, remove jewelry.

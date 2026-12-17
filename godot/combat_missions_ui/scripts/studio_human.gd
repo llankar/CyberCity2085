@@ -95,7 +95,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 	var violet := filename in ["female29_studio.glb","female39_studio.glb","female07_studio.glb","female09_studio.glb","female17_studio.glb","female19_studio.glb","female20_studio.glb","female21_studio.glb","female22_studio.glb"]
 	var receiver := filename in ["female02_studio.glb","female10_studio.glb","female01_studio.glb","female11_studio.glb","female12_studio.glb","female13_studio.glb","female16_studio.glb"]
 	var platinum := filename in ["female01_studio.glb","female05_studio.glb","female11_studio.glb","female16_studio.glb"]
-	var ash := filename in ["female05_studio.glb","female15_studio.glb"]
+	var ash := filename in ["female05_studio.glb","female15_studio.glb","female25_studio.glb"]
+	var oxide := filename == "female25_studio.glb"
 	var cool_iris := filename in ["female17_studio.glb","female18_studio.glb","female20_studio.glb","female21_studio.glb","female22_studio.glb"]
 	var silver_headset := filename == "female16_studio.glb"
 	var burgundy := filename == "female15_studio.glb"
@@ -172,6 +173,8 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 				ocular.shader = preload("res://shaders/studio_eye.gdshader")
 				if burgundy:
 					ocular.set_shader_parameter("pigment",Vector3(.24,.16,.086))
+				elif oxide:
+					ocular.set_shader_parameter("pigment",Vector3(.28,.225,.093))
 				elif ash:
 					ocular.set_shader_parameter("pigment",Vector3(.19,.23,.27))
 				elif silver_headset:
@@ -263,7 +266,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 					fabric.set_shader_parameter("auburn",true)
 				if hair and filename == "rook_studio.glb":
 					fabric.set_shader_parameter("copper",true)
-				if hair and ((platinum and (not silver_headset or source.albedo_color.r < 1.65*source.albedo_color.g)) or (not (magenta or violet or lime or receiver or burgundy) and filename == "null_studio.glb")):
+				if hair and ((platinum and (not silver_headset or source.albedo_color.r < 1.65*source.albedo_color.g)) or (not (magenta or violet or lime or receiver or burgundy or oxide) and filename == "null_studio.glb")):
 					fabric.set_shader_parameter("platinum",true)
 				if model.name.begins_with("Undercut fade"):
 					fabric.set_shader_parameter("cropped",true)
