@@ -2125,3 +2125,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - [x] CINE-ROSTER v436 Combine rigid armour by joint and finish. Check shape, shader coordinates and idle frame cost.
 - [ ] CINE-ROSTER Verify two-hand robot carry, moving squad cost, robot_14 and remaining reviews.
+
+- [x] CINE-ROSTER v437 Support long weapons with both robot arms and detail the plasma carbine.
+- [ ] CINE-ROSTER Check firing pose and visual origin then robot_14.

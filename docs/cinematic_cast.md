@@ -4718,3 +4718,19 @@ and 15.153. The optimized detailed pair current3 and current4 measured
 22.535 ms sample predates the fixed seed. The improvement is indicative
 and does not close the gap to the generic rigs. Verify motion, support
 hand, and extended reviews. Full suite and packaged build not run.
+
+### v437 - Support long weapons with both robot arms and detail the plasma carbine
+
+The old robot pose attached only the right arm. Solve the two rigid links
+in chassis space and use the same list of two-handed items as human rigs.
+The prop includes a raised battery gauge, annular emitter and six ribs.
+Run v436 tests with all_equipped_visuals instead of robot_panels and squad_probe.
+Add --inspect-grip to the v435 detail capture. Two palm anchors are checked
+within .002 world units at cover and in the eight walk samples. The 1080p
+strip is four seconds of slowed poses at eight samples per second encoded
+at 24 fps. Warnings include USB setup and five ObjectDB exits. A type inference
+error in the first housing test was fixed before these captures. Finger
+clearance, full suite, packaged build and artistic sign-off are still open.
+26 tests passed, 807 deselected. Eight native runs passed.
+LAB/validation435/ready/{board.jpg,grips.jpg,stride.mp4} and grip-tests.log. Previous 9ebcc0f52.
+Check firing pose and visual origin then robot_14.

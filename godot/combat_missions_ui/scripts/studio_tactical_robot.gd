@@ -2,6 +2,7 @@
 ## Rigid armour follows the mechanical catalogue rig without skin stretching.
 const Legs = preload("res://scripts/studio_stride.gd")
 const Studio = preload("res://scripts/wraith_studio.gd")
+const SHARED_ITEMS = preload("res://scripts/studio_arrival_prop.gd").SHARED_ITEMS
 const SCALE := 1.25
 var player: AnimationPlayer
 var studio_model: Node3D
@@ -175,6 +176,9 @@ func sync_pose(delta := 0.) -> void:
 		var pose: Basis = (source.global_basis.inverse()*parts.ForearmR.global_basis).orthonormalized()
 		arrival_transform = Transform3D(pose*Basis(Vector3.RIGHT,2.1)*1.58,hand)
 		carry.transform = arrival_transform
+	elif shared_grip():
+		brace_rifle(phase,walking)
+		carry.transform = arrival_transform
 	elif holding:
 		var frame := source.global_basis * SCALE
 		parts.ArmR.global_basis = frame * Basis(Vector3.RIGHT,-.21)
@@ -186,13 +190,41 @@ func sync_pose(delta := 0.) -> void:
 		if carry and carry.visible:
 			carry.transform = arrival_transform
 
+func shared_grip() -> bool:
+	return holding and not action_visual and carry != null and carry.get_meta("item_id") in SHARED_ITEMS
+
+func brace_rifle(phase: float, walking: bool) -> void:
+	# Solve in chassis space. Both hands follow the same rigid prop even
+	# when the body leans into cover or the walking clip is sampled directly.
+	var chassis: Node3D = parts.Chassis
+	var frame := Basis(Vector3.UP,1.29)*Basis(Vector3.RIGHT,.22)
+	var palm := Vector3(-.133,-.46,.329)
+	if walking:
+		palm += Vector3(.012*sin(phase),.009*sin(2.*phase),.012*cos(phase))
+	var size := 1.58
+	for side in ["R","L"]:
+		var arm: Node3D = parts["Arm"+side]
+		var forearm: Node3D = parts["Forearm"+side]
+		var left: bool = side == "L"
+		var goal := palm + frame.z*(.225*size/SCALE if left else 0.)
+		var ray := goal-arm.position
+		var axis := ray.normalized()
+		var upper := forearm.position.length()
+		var along := (upper*upper-.415*.415+ray.length_squared())/(2.*ray.length())
+		var pole := Vector3(.7 if left else -.7,-1.,-.12)
+		var elbow := axis*along+pole.slide(axis).normalized()*sqrt(maxf(0.,upper*upper-along*along))
+		arm.global_basis = chassis.global_basis*Basis(Quaternion(Vector3.DOWN,elbow.normalized()))
+		forearm.global_basis = chassis.global_basis*Basis(Quaternion(Vector3.DOWN,(ray-elbow).normalized()))
+	var local := source.global_transform.affine_inverse()*chassis.global_transform
+	arrival_transform = Transform3D(local.basis.orthonormalized()*frame*size,local*palm)
+
 func pose_hands(phase: float, walking: bool, weight: float) -> void:
 	# Resolve each hinge from the sampled clip time so a seek or a skipped
 	# arrival restores the same pose without accumulating rotations.
 	for side: String in ["L","R"]:
 		var sign_x := 1. if side == "L" else -1.
 		var beat := phase + (PI if side == "R" else 0.)
-		var held := holding and side == "R"
+		var held := holding and (side == "R" or shared_grip())
 		var relax := .0
 		if not held:
 			if walking:

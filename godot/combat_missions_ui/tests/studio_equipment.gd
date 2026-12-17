@@ -20,6 +20,15 @@ func _initialize() -> void:
 		var shell := prop.get_node("ArcShell") as MeshInstance3D
 		assert(shell.get_aabb().has_volume() and shell.get_aabb().is_finite())
 		assert(shell.mesh.get_surface_count() == 1)
+		if item == "plasma_carbine":
+			var ring := {}
+			for point: Vector3 in shell.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+				if is_equal_approx(point.z,.426):
+					ring[Vector2(point.x,point.y-.065).snapped(Vector2.ONE*.0001)] = true
+			if ring.size() != 40 or shell.get_aabb().end.y < .129:
+				push_error("Missing carbine emitter or top ribs")
+				quit(1)
+				return
 		prop.free()
 		print("ITEM_VISUAL ",item)
 	quit()

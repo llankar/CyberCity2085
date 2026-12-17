@@ -25,6 +25,7 @@ static func panel(tool: SurfaceTool, outline: Array, width: float, color: Color)
 
 # Each profile is a fictional inventory icon extruded in local art space.
 # Unknown items never inherit a different item's appearance.
+const SHARED_ITEMS := ["plasma_carbine","sniper_rifle","gravity_lance","pulse_rifle","arc_caster","flamethrower","combat_shotgun"]
 const LIGHTS := {
 	"plasma_carbine":"66f3ff", "sniper_rifle":"fc7360", "combat_shotgun":"ffaf41",
 	"arc_caster":"ab8cff", "gravity_lance":"73caff", "pulse_rifle":"6affb7",
@@ -104,6 +105,41 @@ static func crest(tool: SurfaceTool, item: String, accent: Color) -> void:
 	if item == "sniper_rifle":
 		panel(tool,[Vector2(-26,112),Vector2(152,101),Vector2(168,149),Vector2(-38,149)],22,dark)
 		panel(tool,[Vector2(30,124),Vector2(140,124),Vector2(125,134),Vector2(30,134)],24,accent)
+	if item == "plasma_carbine":
+		plasma_housing(tool,accent)
+
+static func plasma_housing(tool: SurfaceTool, glow: Color) -> void:
+	var carbon := Color("#17202a")
+	var casing := Color("#374757")
+	var alloy := Color("#8295a1")
+	# Raised cheek pad, stepped charge indicator and a recessed power cell.
+	panel(tool,[Vector2(-176,16),Vector2(-160,22),Vector2(-160,94),Vector2(-176,87)],26,carbon)
+	panel(tool,[Vector2(-149,96),Vector2(-126,107),Vector2(-59,107),Vector2(-47,94)],21,casing)
+	panel(tool,[Vector2(-34,105),Vector2(84,105),Vector2(74,114),Vector2(-26,114)],14,carbon)
+	for i in 5:
+		var z := -22.+i*17.
+		panel(tool,[Vector2(z,113),Vector2(z+10,113),Vector2(z+8,118),Vector2(z,118)],9,glow if i < 3 else casing)
+	panel(tool,[Vector2(71,36),Vector2(130,36),Vector2(149,-55),Vector2(97,-64)],21,casing)
+	panel(tool,[Vector2(91,-54),Vector2(148,-45),Vector2(151,-59),Vector2(95,-69)],23,carbon)
+	# Wrap the ridges around the spine to read from the overhead camera.
+	panel(tool,[Vector2(129,91),Vector2(313,90),Vector2(307,119),Vector2(155,119)],26,carbon)
+	panel(tool,[Vector2(154,116),Vector2(298,116),Vector2(294,122),Vector2(160,122)],9,glow)
+	for i in 6:
+		var z := 146.+i*28.
+		panel(tool,[Vector2(z,71),Vector2(z+13,71),Vector2(z+25,121),Vector2(z+11,127)],39,casing)
+		panel(tool,[Vector2(z+11,124),Vector2(z+25,118),Vector2(z+25,124),Vector2(z+12,130)],31,alloy)
+	panel(tool,[Vector2(202,33),Vector2(248,33),Vector2(239,-38),Vector2(205,-39)],18,carbon)
+	# Annular emitter with a dark bore. Keep the visual in one draw surface.
+	var rings := [Vector2(393,28),Vector2(402,38),Vector2(411,38),Vector2(415,34),
+		Vector2(419,34),Vector2(426,31),Vector2(426,22),Vector2(423,18),Vector2(408,18)]
+	var paints := [casing,carbon,alloy,glow,casing,alloy,glow,carbon]
+	for i in rings.size()-1:
+		tool.set_color(paints[i])
+		for j in 20:
+			for corner in [Vector2i(0,0),Vector2i(0,1),Vector2i(1,1),Vector2i(0,0),Vector2i(1,1),Vector2i(1,0)]:
+				var ring: Vector2 = rings[i+corner.x]
+				var angle: float = -TAU*(j+corner.y)/20.
+				tool.add_vertex(Vector3(cos(angle)*ring.y,65.+sin(angle)*ring.y,ring.x)*.001)
 
 static func compact_icon(tool: SurfaceTool, amber: Color) -> void:
 	var graphite := Color("#343c48")

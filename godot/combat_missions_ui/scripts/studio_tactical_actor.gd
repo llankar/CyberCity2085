@@ -336,7 +336,7 @@ var landing_pose := {}
 var landing_hips := Vector3.ZERO
 var hand_props: Node3D
 var carry: Node3D
-const SHARED_ITEMS := ["plasma_carbine","sniper_rifle","gravity_lance","pulse_rifle","arc_caster","flamethrower","combat_shotgun"]
+const SHARED_ITEMS = preload("res://scripts/studio_arrival_prop.gd").SHARED_ITEMS
 const SWAP_SECONDS := .20
 var swap_start := {}
 var swap_frame := Basis.IDENTITY

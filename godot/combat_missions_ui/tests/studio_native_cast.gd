@@ -461,6 +461,11 @@ static func check_carry(driver: Node) -> bool:
 	var palm: Vector3
 	if driver is Robot:
 		palm = driver.parts.ForearmR.to_global(Vector3(0,-.415,0))
+		if not driver.action_visual and prop.get_meta("item_id") in Robot.SHARED_ITEMS:
+			var support: Vector3 = driver.parts.ForearmL.to_global(Vector3(0,-.415,0))
+			if support.distance_to(prop.to_global(Vector3(0,0,.225))) > .002:
+				push_error("Robot support hand drifted from carbine")
+				return false
 	else:
 		var arm: int = driver.target.find_bone("ForearmR")
 		var pose: Transform3D = driver.target.get_bone_global_pose(arm)
@@ -518,7 +523,12 @@ static func capture_stride(scene, capture: String) -> bool:
 		field.sync_environment_actor(scene._unit_tokens,"p0")
 		driver.player.advance(0)
 		driver.sync_pose()
+		if driver is Robot and not check_carry(driver):
+			return false
 		scene._camera.position = origin+(token.position-start)
+		if "--inspect-grip" in OS.get_cmdline_user_args():
+			var grip: Vector3 = driver.carry.to_global(Vector3(0,.04,.113))
+			scene._camera.position = field.to_global(field._environment_point_to_world(grip))
 		scene._camera.force_update_scroll()
 		if frame == 4 and (driver.player.assigned_animation != "Walk" or actor.basis.z.z < .99):
 			push_error("Missing front-facing stride")
