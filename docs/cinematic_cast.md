@@ -3242,3 +3242,25 @@ Three native handoffs and nine dialogue/mask checks passed. The visible
 neck-to-jacket transition is continuous in the reviewed frames. Fringe
 separation and pink highlights differ from Arcade. Packaged build untested.
 Next is Arcade 34, with Blender export and inputs in trial369.
+
+### v369 - Arcade agent_female_34
+
+Samurai-231, Sniper-45 and Psi-19 share the Arcade portrait. The model
+adds scalp braid rows, a rear plait, green fittings, a chain and a
+long-sleeved olive field jacket. The color and clay captures each
+contain 168 frames at 1920x1080 and 24 fps. Reproduce in Godot with
+res://scenes/female34_studio.tscn and res://tests/studio_takes.gd.
+Native Police Records footage shows Sniper-45's equipment, approach
+and return to the tactical board.
+
+Editable Female34.blend is in longshot-studio. Rebuild with Blender
+4.5.9, experiments/2d_to_3d/female34_studio.py and the inputs in trial369.
+499 source mesh names match the runtime GLB. The rig has 17 bones.
+The following ImageGen prompt accompanied the real Arcade portrait:
+
+> Create a square headshot for a fictional adult cyberpunk soldier matching the face in the provided game icon. Orthographic camera straight on and a neutral expression, ears visible, dark braid rows swept back off forehead. Show her from the crown to the top of a fully closed, high-neck military shirt covering her entire neck to the jaw and all of her torso and shoulders. Frame tightly around her head. Maintain warm brown skin, warm dark eyes, dark brows, rounded nose and full lips. Uniform neutral white illumination and plain medium gray background. Eyes near 43 percent of the image height and lips near 72 percent. No text. Reference for fitting the facial skin texture in a 3D game.
+
+Three mission handoffs and nine dialogue/mask checks passed. The loose
+temple strands are denser and the green scene tint is weaker than in
+Arcade. Sleeves and chest remain covered as requested. Packaged build
+untested. Next is Arcade portrait 35 with an isolated Blender export in trial370.
