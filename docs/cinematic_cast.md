@@ -3905,3 +3905,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade neon is wider and brighter and the original hair is swept back more evenly. The armor has broader shoulder overlays in Godot.
 Source Godot tested for this profile. The native capture logged an ObjectDB cleanup warning after the tactical return. Next is portrait 24.
+
+### v403 - Arcade agent_male_24
+
+Samurai-142, Sniper-50 and Psi-13 share the Arcade portrait. Hexagonal green optics, ceramic cheek housing and copper fringe reproduce the Arcade silhouette. Jacket sleeves cover both arms and torso.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male24_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-50 with the mission loadout through the tactical return.
+
+Editable Male24.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male24_studio.py and the inputs in trial403.
+315 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Square orthographic front-facing realistic face texture reference of exactly the fictional adult cyberpunk game character in the supplied Arcade portrait. Preserve pale warm complexion, angular cheeks, narrow chin, face scars, blue green eyes under the eyewear, copper red stubble and red swept undercut. Remove the eyewear and cheek attachment temporarily to expose both eyes and skin, as those are 3D meshes. Soft neutral white light, neutral gray background, symmetrical frontal gaze and closed relaxed lips. Full crown through fully closed fitted high-neck shirt, shoulders and chest covered, no lettering. Eye line near 43 percent, lip seam near 65 percent, chin near 78 percent.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade image has a stronger copper fringe, a larger cheek actuator and brighter red lining. The Godot scene retains them with more muted contrast.
+Source Godot tested for this profile. Next is portrait 26. Male portrait 25 is already covered.
