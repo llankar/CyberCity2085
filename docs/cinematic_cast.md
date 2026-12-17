@@ -3833,3 +3833,21 @@ This ImageGen prompt accompanied the real Arcade portrait:
 Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
 The Arcade portrait has a thicker beard and the amber cable runs higher on the shoulder. The Godot closeup retains those cues with less contrast.
 Source Godot tested for this profile. Next is portrait 19.
+
+### v399 - Arcade agent_male_19
+
+Samurai-1, Sniper-97 and Psi-63 share the Arcade portrait. Copper hair, a short beard, purple strap markers and a tall collar carry the Arcade identity into fully covered armor.
+The color and clay takes are 1920x1080, 24 fps and 168 frames. Reproduce in Godot
+with res://scenes/male19_studio.tscn and res://tests/studio_takes.gd. The native
+Police Records capture follows Sniper-97 with the mission loadout through the tactical return.
+
+Editable Male19.blend is in longshot-studio. Build with Blender 4.5.9,
+experiments/2d_to_3d/male19_studio.py and the inputs in trial399.
+313 editable mesh names match the runtime GLB. The rig has 17 bones.
+This ImageGen prompt accompanied the real Arcade portrait:
+
+> Frontal orthographic square realistic face texture reference for the exact adult fictional cyberpunk soldier in the provided Arcade game portrait. Warm fair skin, slightly weathered freckles, dark green eyes, copper brows and short red beard. Preserve the thin dark copper and blue cybernetic marks above the cheek and the red quiff at the hairline, with the loose hair temporarily swept away from forehead and eyes. Head straight toward camera, neutral expression with closed lips, both ears exposed. White diffuse balanced light, neutral gray backdrop, no lettering. Frame from crown down to fully closed high-neck field shirt which covers neck, chest and body. Eyes near 43 percent of frame, lip seam around 67 percent and chin around 78 percent.
+
+Three mission handoffs and three targeted GPU checks for lips, clothing and nape passed.
+The Arcade hair crest is taller and its purple strip brighter. The Godot outfit extends both sleeves over the shoulders.
+Source Godot tested for this profile. Next is portrait 21.
