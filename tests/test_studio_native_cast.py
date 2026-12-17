@@ -314,6 +314,10 @@ from tools.verify_studio_arrivals import assess, prepare, run, studio_deployment
     ("Robot-33", "robot", "", "robot07"),
     ("Robot-97", "robot", "", "robot08"),
     ("Robot-308", "robot", "", "robot09"),
+    ("Rampart", "robot", "", "robot10"),
+    ("Robot-16", "robot", "", "robot11"),
+    ("Robot-64", "robot", "", "robot12"),
+    ("Robot-11", "robot", "", "robot13"),
     ("Robot-30", "robot", "", "robot01"),
 ])
 def test_renamed_recruit_keeps_arcade_face_in_arrival(tmp_path, name, role, sex, profile):
@@ -344,6 +348,20 @@ def test_renamed_recruit_keeps_arcade_face_in_arrival(tmp_path, name, role, sex,
     assert result.returncode == 0 and "SCRIPT ERROR" not in log, log
     assert f"ARRIVAL_LEAD {profile}" in log and "CAST_PRESENT 1" in log and "MAP true 1" in log, log
     assert f"CAST p0 {profile} {role} true pick=true" in log and "BOARD_REVEALED" in log, log
+
+
+def test_squad_probe_changes_only_two_robot_visuals(tmp_path):
+    from tools.studio_squad_probe import prepare_pair
+
+    before, after = [json.loads(p.read_text(encoding="utf8")) for p in prepare_pair(tmp_path)]
+    assert [u["studio_profile"] for u in before["squad"]] == ["rook", "longshot", "oracle", "", ""]
+    assert [u["studio_profile"] for u in after["squad"][3:]] == ["robot10", "robot13"]
+    for old, unit in zip(before["squad"][3:], after["squad"][3:]):
+        assert old["visual_asset"].startswith("robot_recruit_")
+        assert unit["visual_asset"] == "robot_combat"
+        unit["visual_asset"] = old["visual_asset"]
+        unit["studio_profile"] = ""
+    assert after == before
 
 
 def test_all_equipped_visuals_in_godot():

@@ -4660,3 +4660,39 @@ shutdown warnings persist. The helmets still share too much of the same
 outline. The carbine support hand needs close inspection in motion.
 Squad timing, all equipment variants, full suite, packaged build and both
 artistic approvals remain open. Next profile robot_10 Rampart.
+
+### v435 - Arcade robot_10 through robot_13
+
+Follow v432 commands with each profile. Robot10.blend through Robot13.blend
+in longshot-studio have independent crown and jaw proportions and plates.
+Each uses a lowercase GLB and scene, plasma carbine and heavy pistol.
+
+| Portrait | Handoff | Profile | Details |
+| --- | --- | --- | --- |
+| robot_10 | Rampart | robot10 | wide wedge, paired masts, stepped jaw |
+| robot_11 | Robot-16 | robot11 | low ivory crown, orange spars and chin |
+| robot_12 | Robot-64 | robot12 | high lilac crown, louvres and hooked jaw |
+| robot_13 | Robot-11 | robot13 | swept hood, continuous amber strip and respirator |
+
+LAB/validation435/final holds matched.png, tactical.jpg, motion.jpg and
+robots.mp4 (1080p24 silent, 672 frames). Use review/ for raw frames of
+11 after adding backing plates to the jaw bearings seen floating in clay.
+8 Police Records captures passed including cover, equipment checks and
+64 stride images. Detail zoom 5.80 to 5.88 is three times body framing.
+Controller calibration errors and three ObjectDB exit warnings remain.
+71 passed, 771 deselected in regression.log. Repeat v434 with robot10
+through robot13 and all_equipped_visuals added to the filter. The first
+squad test assumed an absent asset key. Real fallback IDs were present.
+Corrected test passed in probe-test2.log. No full suite or package.
+Silhouettes differ more, but the shared ear hardware and collar remain
+prominent. Check grip, action continuity and both artistic reviews.
+
+Run python -m tools.studio_squad_probe OUTPUT. In Godot use --disable-vsync
+--resolution 1920x1080 --quit-after 600 --script res://tests/studio_squad_probe.gd
+-- OUTPUT/current.json OUTPUT/current.png with absolute paths and repeat
+for prior.json. The two handoffs differ only in robot visuals. On the RTX
+5070 Ti, Rook, Longshot, Oracle, Rampart and Robot-11 idling at zoom 0.311141,
+60 warmup + 240 measured frames each, squad/prior2.log median 13.281 ms
+and p95 14.819 versus current2.log 22.535 and 26.009. Discard the first
+pair due to concurrent tests. This is a regression. Next optimize the rigid
+panels and retest, then robot_14 Robot-31. Moving squad cost still open.

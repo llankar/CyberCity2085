@@ -2098,7 +2098,7 @@ def test_oracle_snaps_track_the_flap_through_cover():
             assert min(dist(centre,p) for p in panel) < .005
 
 
-@pytest.mark.parametrize("model", ["wraith", "robot01", "robot02", "robot03", "robot04", "robot05", "robot06", "robot07", "robot08", "robot09"])
+@pytest.mark.parametrize("model", ["wraith", "robot01", "robot02", "robot03", "robot04", "robot05", "robot06", "robot07", "robot08", "robot09", "robot10", "robot11", "robot12", "robot13"])
 def test_wraith_helmet_clears_chassis_rails_during_dialogue(model):
     engine = find_godot_executable()
     if not engine:
@@ -2169,7 +2169,7 @@ def test_radio_edit_holds_opposing_eyelines_across_each_cut():
         outgoing = track[-5:]
 
 
-@pytest.mark.parametrize("model", ["wraith", "robot01", "robot02", "robot03", "robot04", "robot05", "robot06", "robot07", "robot08", "robot09"])
+@pytest.mark.parametrize("model", ["wraith", "robot01", "robot02", "robot03", "robot04", "robot05", "robot06", "robot07", "robot08", "robot09", "robot10", "robot11", "robot12", "robot13"])
 def test_wraith_listening_gesture(model):
     engine = find_godot_executable()
     if not engine:
@@ -2193,6 +2193,10 @@ def test_wraith_listening_gesture(model):
     ("robot07", "Optic rose", "Long beak"),
     ("robot08", "Optic ice", "Slate keel"),
     ("robot09", "Optic green", "Lime carapace"),
+    ("robot10", "Optic ember", "Rampart wedge"),
+    ("robot11", "Optic aqua", "Orange spar"),
+    ("robot12", "Optic fuchsia", "Lilac shell"),
+    ("robot13", "Optic horizon", "Teal hood"),
 ])
 def test_recruit_helmet_fittings(model, emitter, plate):
     doc, vectors = studio_geometry(model)
@@ -2231,7 +2235,7 @@ def test_robot01_optics_and_chin_are_on_separate_pivots():
             assert min(axis) < .04 and max(axis) > .96
 
 
-@pytest.mark.parametrize("model", ["wraith", "robot01", "robot02", "robot03", "robot04", "robot05", "robot06", "robot07", "robot08", "robot09"])
+@pytest.mark.parametrize("model", ["wraith", "robot01", "robot02", "robot03", "robot04", "robot05", "robot06", "robot07", "robot08", "robot09", "robot10", "robot11", "robot12", "robot13"])
 def test_wraith_shoulder_guards_move_with_their_own_arm(model):
     doc, vectors = studio_geometry(model)
     nodes = doc["nodes"]
@@ -2244,7 +2248,11 @@ def test_wraith_shoulder_guards_move_with_their_own_arm(model):
     armour = {"robot06": ("Blast lip", "Impact frame"),
               "robot07": ("Amethyst dome", "Golden gorget"),
               "robot08": ("Outer flange", "Raised collar shield"),
-              "robot09": ("Green scute", "Pectoral leaf")}
+              "robot09": ("Green scute", "Pectoral leaf"),
+              "robot10": ("Red ramp", "Red mantle"),
+              "robot11": ("Amber dome", "Orange sash"),
+              "robot12": ("Iris plate", "Lilac yoke"),
+              "robot13": ("Jade wing", "Teal breastplate")}
     if model in armour:
         shoulder, breast = armour[model]
         assert len(attached("Chassis", breast)) == 2

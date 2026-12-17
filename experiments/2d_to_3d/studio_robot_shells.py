@@ -1,10 +1,14 @@
-"""Arcade 02-09. Replace the combat chassis face, receiver and armour panels."""
+"""Arcade 02-13. Replace the combat chassis face, receiver and armour panels."""
 import math
 import bpy
 
 
 # Primary paint, second paint, bare alloy, coloured trim.
 FINISHES = {
+    "robot10": ((.084,.095,.102),(.42,.012,.006),(.14,.155,.16),(.61,.013,.008)),
+    "robot11": ((.34,.32,.249),(.81,.256,.013),(.162,.16,.13),(.91,.303,.009)),
+    "robot12": ((.186,.099,.27),(.29,.145,.32),(.096,.057,.127),(.57,.214,.39)),
+    "robot13": ((.017,.232,.209),(.063,.303,.26),(.057,.111,.122),(.82,.375,.013)),
     "robot06": ((.034,.057,.061),(.09,.117,.12),(.119,.14,.132),(.75,.35,.006)),
     "robot07": ((.51,.206,.014),(.34,.022,.58),(.104,.066,.059),(.94,.43,.018)),
     "robot08": ((.037,.091,.114),(.10,.18,.22),(.077,.125,.139),(.69,.31,.035)),
@@ -18,7 +22,8 @@ FINISHES = {
 
 def build(profile, head, jaw, body, palette, plate, disc):
     violet, jade, gold, ash = (profile == key for key in ("robot02","robot03","robot04","robot05"))
-    series = profile in {"robot06","robot07","robot08","robot09"}
+    patrol = profile in {"robot10","robot11","robot12","robot13"}
+    series = patrol or profile in {"robot06","robot07","robot08","robot09"}
     primary, second, metal, trim = FINISHES[profile]
     for key, rgb in {"Violet":primary, "Palladium":second, "Titanium":metal,
                      "Brass":trim, "Ochre enamel":trim, "Aubergine":(.024,.022,.028)}.items():
@@ -54,7 +59,10 @@ def build(profile, head, jaw, body, palette, plate, disc):
 
         panel("Visor bed",[(0,1.9),(6.92,3.8),(7.7,1.77),(5.4,-1.7),(1,-2.3),(0,-1.7)],
               "Carbon",12.19,depth=1.84)
-        if series:
+        if patrol:
+            from studio_robot_patrol import fit_patrol
+            fit_patrol(profile,side,head,jaw,body,panel,light_strip,disc)
+        elif series:
             from studio_robot_armour import fit_armour
             fit_armour(profile,side,head,jaw,body,panel,light_strip,disc)
         elif violet:
@@ -146,3 +154,7 @@ def build(profile, head, jaw, body, palette, plate, disc):
             x=14.32+k*1.35
             panel("Runner buckle",[(x,y),(x+2.9,y+.71),(x+3.26,y+.34),(x+.42,y-.42)],
                   "Brass",14.51,.17,.063,body)
+
+    if patrol:
+        from studio_robot_patrol import shape_skull
+        shape_skull(profile,head,jaw)

@@ -311,10 +311,10 @@ robot_06,robot,Robot-37,plasma_carbine,heavy_pistol,robot06,DONE,DONE,IN_PROGRES
 robot_07,robot,Robot-33,plasma_carbine,heavy_pistol,robot07,DONE,DONE,IN_PROGRESS,IN_PROGRESS
 robot_08,robot,Robot-97,plasma_carbine,heavy_pistol,robot08,DONE,DONE,IN_PROGRESS,IN_PROGRESS
 robot_09,robot,Robot-308,plasma_carbine,heavy_pistol,robot09,DONE,DONE,IN_PROGRESS,IN_PROGRESS
-robot_10,robot,Rampart,plasma_carbine,heavy_pistol,fallback,DONE,TODO,TODO,TODO
-robot_11,robot,Robot-16,plasma_carbine,heavy_pistol,fallback,DONE,TODO,TODO,TODO
-robot_12,robot,Robot-64,plasma_carbine,heavy_pistol,fallback,DONE,TODO,TODO,TODO
-robot_13,robot,Robot-11,plasma_carbine,heavy_pistol,fallback,DONE,TODO,TODO,TODO
+robot_10,robot,Rampart,plasma_carbine,heavy_pistol,robot10,DONE,DONE,IN_PROGRESS,IN_PROGRESS
+robot_11,robot,Robot-16,plasma_carbine,heavy_pistol,robot11,DONE,DONE,IN_PROGRESS,IN_PROGRESS
+robot_12,robot,Robot-64,plasma_carbine,heavy_pistol,robot12,DONE,DONE,IN_PROGRESS,IN_PROGRESS
+robot_13,robot,Robot-11,plasma_carbine,heavy_pistol,robot13,DONE,DONE,IN_PROGRESS,IN_PROGRESS
 robot_14,robot,Robot-31,plasma_carbine,heavy_pistol,fallback,DONE,TODO,TODO,TODO
 robot_15,robot,Robot-51,plasma_carbine,heavy_pistol,fallback,DONE,TODO,TODO,TODO
 robot_16,robot,Robot-43,plasma_carbine,heavy_pistol,fallback,DONE,TODO,TODO,TODO

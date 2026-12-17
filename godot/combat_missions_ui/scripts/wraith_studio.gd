@@ -20,7 +20,8 @@ var caption_shade := TextureRect.new()
 @export var chassis_id := "wraith"
 const EMITTERS := {"robot01":"#00efff","robot02":"#f511fe","robot03":"#00ffc2",
 	"robot04":"#529aff","robot05":"#ff2209","robot06":"#ffb500",
-	"robot07":"#ff1168","robot08":"#00e9ff","robot09":"#52ff05"}
+	"robot07":"#ff1168","robot08":"#00e9ff","robot09":"#52ff05",
+	"robot10":"#ff1803","robot11":"#00ebff","robot12":"#ff009b","robot13":"#ffa400"}
 
 func _ready() -> void:
 	var actor := load_actor(chassis_id+"_studio.glb")
@@ -59,7 +60,7 @@ func _ready() -> void:
 		# Follow the emitter on the chest. Keep the warm spill off the collar.
 		spill = OmniLight3D.new()
 		spill.position = Vector3(0,-.25,.202)
-		spill.light_color = Color(EMITTERS[chassis_id]) if chassis_id in ["robot08","robot09"] else Color("#ff790d")
+		spill.light_color = Color(EMITTERS[chassis_id]) if chassis_id in ["robot08","robot09","robot10","robot11","robot12","robot13"] else Color("#ff790d")
 		spill.omni_range = .113
 		spill.light_specular = .36
 		chassis.add_child(spill)
@@ -95,7 +96,7 @@ static var core_maps := {}
 static func reactor_texture(profile := "wraith") -> ImageTexture:
 	# Bake once per shared studio/battle script. Mipmaps keep the hot
 	# cells from sparkling when the tactical camera pulls away.
-	var key := profile if profile in ["robot08","robot09"] else "amber"
+	var key := profile if profile in ["robot08","robot09","robot10","robot11","robot12","robot13"] else "amber"
 	if core_maps.has(key):
 		return core_maps[key]
 	var image := Image.create(128,128,false,Image.FORMAT_RGB8)

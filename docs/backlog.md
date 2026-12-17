@@ -2119,3 +2119,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - [x] CINE-ROSTER v434 Build robot_06 to robot_09, fit shoulder and chest plates, clear the radio gesture on 08 and record both uses.
 - [ ] CINE-ROSTER Next robot_10 Rampart. Refine helmet silhouettes, inspect firing grips, compare squad timing and finish both visual reviews.
+
+- [x] CINE-ROSTER v435 Build robot_10 to robot_13 and compare paired five-member squads on Police Records.
+- [ ] CINE-ROSTER Reduce robot draw overhead, check the hand supporting the rifle, then robot_14 and remaining reviews.
