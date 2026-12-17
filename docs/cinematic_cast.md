@@ -3045,3 +3045,24 @@ tests/studio_takes.gd with the female23 profile and optional --clay.
 Built-in ImageGen used the original Arcade art for female23_face.png.
 
 Square face-only texture of the exact adult fictional woman in this original Arcade game art. Perfect frontal orthographic neutral pose. Preserve warm fair complexion, defined cheekbones, narrower lower jaw, green hazel eyes, dark angled eyebrows, smoky eyeliner and muted rose lips. Keep thin dark copper geometric trace on the viewer-right cheek. Pull magenta hair off the face. Crop from hairline to chin, no neck, no shoulders, no headset. Flat diffuse neutral lighting and gray background, photorealistic skin.
+
+### v360 - Arcade agent_female_24
+
+Samurai-59, Sniper-100 and Psi-21 use the Arcade 24 face with their
+equipped items. The green strands and twin braids animate with the
+head and the graphite jacket has lime shoulder webbing. The braids
+are darker than the illustrated tips, and the collar and pendant
+differ from the original. Artistic sign-off pending. Reviewed the GPU
+arrival for Sniper-100 in Police Records and six frames of the final
+1080p cut. Both color and clay captures contain 168 frames at 24 fps.
+
+Rebuild in Blender 4.5 from the repository root with --background
+--python experiments/2d_to_3d/female24_studio.py --
+E:/CyberCity2085-3d-runtime/longshot-studio and base.obj.
+Female24.blend reopened with 308 matching meshes, packed face and 17
+bones. Run res://scenes/female24_studio.tscn or capture via
+tests/studio_takes.gd with the female24 profile and optional --clay.
+
+Built-in ImageGen used the original Arcade art for female24_face.png.
+
+Square neutral frontal facial albedo of the exact adult fictional woman in this original Arcade game art. Face fills image, ears almost at edges, centers of pine green eyes at 34% and 66% width and 37% height, closed lips at 76%, chin at 97%. Preserve light olive complexion, oval silhouette, gently broad cheekbones, small rounded chin, defined nose, dark subtle eyebrows and neutral coral lips. Tiny understated cybernetic trace on each cheek. Restore naturally colored skin free of green illumination. Pull all dark hair tightly away from forehead as the game has separate hair geometry. Photorealistic skin, flat diffuse light without colored casts, gray background, tightly framed above fabric collar.

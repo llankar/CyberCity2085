@@ -99,7 +99,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 	var cool_iris := filename in ["female17_studio.glb","female18_studio.glb","female20_studio.glb","female21_studio.glb","female22_studio.glb"]
 	var silver_headset := filename == "female16_studio.glb"
 	var burgundy := filename == "female15_studio.glb"
-	var lime := filename in ["female44_studio.glb","female04_studio.glb","female14_studio.glb"]
+	var lime := filename in ["female44_studio.glb","female04_studio.glb","female14_studio.glb","female24_studio.glb"]
 	var tag := filename == "female04_studio.glb"
 	if magenta or violet or lime or receiver or ash:
 		filename = "null_studio.glb"
