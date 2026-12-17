@@ -95,7 +95,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 	var receiver := filename in ["female02_studio.glb","female10_studio.glb","female01_studio.glb","female11_studio.glb","female12_studio.glb","female13_studio.glb"]
 	var platinum := filename in ["female01_studio.glb","female05_studio.glb","female11_studio.glb"]
 	var ash := filename == "female05_studio.glb"
-	var lime := filename in ["female44_studio.glb","female04_studio.glb"]
+	var lime := filename in ["female44_studio.glb","female04_studio.glb","female14_studio.glb"]
 	var tag := filename == "female04_studio.glb"
 	if magenta or violet or lime or receiver or ash:
 		filename = "null_studio.glb"
@@ -203,6 +203,13 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 						"oracle_studio.glb":Color("#bb9254"),"null_studio.glb":Color("#548498")}
 				knit.set_shader_parameter("trim",Color("#40879a") if slate else trim[filename])
 				model.material_override = knit
+			elif model.name.begins_with("Stud lime"):
+				var lime_led := StandardMaterial3D.new()
+				lime_led.albedo_color = Color("#84e927")
+				lime_led.emission_enabled = true
+				lime_led.emission = Color("#75ff12")
+				lime_led.emission_energy_multiplier = .8
+				model.material_override = lime_led
 			elif tag and model.name == "Stud tag lens":
 				var lens := StandardMaterial3D.new()
 				lens.albedo_color = Color("#99f01e")

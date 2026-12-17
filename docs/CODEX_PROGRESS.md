@@ -4,6 +4,8 @@
 
 **Goal cinema et tactique - publication continue**. Apres chaque checkpoint, pousser sur origin/main chaque groupe complet de 5 commits existants, du plus ancien au plus recent, un push par groupe. Garder le reliquat local. Soixante-douze groupes publies et verifies jusqu'a 2ee07d8dd. Voir cinematic_goal_git dans CODEX_PROGRESS.json.
 
+- CINE-ROSTER IN_PROGRESS. v342. Portrait 14 pour Iris, Samurai-22 et Psi-54. 25/175. Prochain groupe (agent_female_15).
+
 - CINE-ROSTER IN_PROGRESS. v340. Portrait 13 pour Samurai-56, Sniper-69 et Psi-46. 24/175. Prochain groupe (agent_female_14).
 
 - CINE-ROSTER IN_PROGRESS. v339. Portrait 12 pour Samurai-131, Sniper-85 et Psi-26. 23/175. Prochain groupe (agent_female_13).
