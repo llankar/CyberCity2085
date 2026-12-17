@@ -2084,6 +2084,8 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - [x] CINE-CAST-03 Render Oracle and Null and compare both studies with Arcade.
 - [x] CINE-MATERIALS-01 Apply knit, twill, hide and alloy texture maps to the five recorded close-ups.
 - [ ] CINE-MATERIALS-02 Review garment seams in motion and retain the materials in the tactical cast.
+- [x] CINE-ROSTER v422 Integrate male43 with fitted face in dialogue and tactical deployment. Next male44.
+
 - [x] CINE-ROSTER v421 Refit 85 dialogue faces from Pulse through male42 and render replacement color takes.
 - [ ] CINE-ROSTER Review identity and expression timing against Arcade for all 85 corrected takes. Investigate the separate male25 tactical review failure.
 - [ ] CINE-CAST-02 Finish and approve the five shots against their portraits. See [cast](cinematic_cast.md).

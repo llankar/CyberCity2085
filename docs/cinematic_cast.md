@@ -4265,3 +4265,23 @@ female29, female30, male34 and male42. The studio cast suite reported
 197 passed, 19 skipped and one failure in test_tactical_studio_rigs.
 The same Invalid motion for male25 was reproduced using the pre-change
 studio_human.gd and studio_skin.gdshader from 4cbd9a723.
+
+### v422 - Arcade agent_male_43
+
+Samurai-23, Sniper-25 and Psi-51 resolve to the same Arcade face. The new
+Godot take uses a brief listening pause between two phrases, a cyan key
+and magenta collar light. The short black beard, swept crest and pink piping
+carry the reference into a covered, reinforced jacket. The crest is narrower
+than the illustration and the raised collar still hides part of the neck.
+The final camera sits slightly higher after eight oral pixels appeared at
+frame 160. The revised shot peaks at two in 114 resting frames. Clothing
+and nape checks passed. The source shot is silent.
+
+Rebuild in Blender 4.5.9 with experiments/2d_to_3d/male43_studio.py and
+the studio directory containing base.obj. Reopened Male43.blend matched
+all 283 exported mesh names, 17 bones and the packed male43_face.png.
+The face texture came from the earlier Arcade 43 preparation in trial421.
+Use res://scenes/male43_studio.tscn and res://tests/studio_takes.gd with
+male43, plus --clay for geometry. The two 1080p takes each run 168 frames
+at 24 fps. See male43-422/compare.jpg and male43-422/final/ in the preview
+directory. The Police Records test uses Sniper-25 with sniper_rifle.
