@@ -2,6 +2,7 @@ extends RefCounted
 
 # Medians sampled below the cheek in bake_face.py, in sRGB.
 const TONES={
+    "33":Vector3(.722,.506,.424),
     "28":Vector3(.651,.506,.439),
     "21":Vector3(.71,.514,.408),
     "19":Vector3(.733,.506,.427),

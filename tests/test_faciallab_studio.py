@@ -22,6 +22,7 @@ PORTRAITS = {
     "male10": ("Samurai-10", "Sniper-15", "Psi-22"),
     "male08": ("Samurai-85", "Pulse", "Psi-129"),
     "male04": ("Samurai-56", "Sniper-20", "Psi-12"),
+    "female33": ("Samurai-256", "Sniper-33", "Psi-101"),
     "female28": ("Samurai-9", "Sniper-36", "Psi-31"),
     "female21": ("Samurai-19", "Sniper-192", "Psi-129"),
     "female19": ("Samurai-24", "Sniper-114", "Psi-169"),
@@ -107,6 +108,8 @@ def test_local_studio_asset(profile):
         assert {"Nape", "Raised collar", "Comms antenna", "Lock Atelier M08"} <= nodes.keys()
     if profile == "male04":
         assert {"Nape", "Raised collar", "Rain roll", "Lock Atelier M04"} <= nodes.keys()
+    if profile == "female33":
+        assert {"Radio seal", "Raised collar", "Lock Atelier F33"} <= nodes.keys()
     if profile == "female28":
         assert {"Raised collar", "Lock Atelier F28"} <= nodes.keys()
     if profile == "female21":
