@@ -1,4 +1,5 @@
 uniform bool cropped_fade=false;
+uniform bool angular_temple=false;
 uniform bool swept_fade=false;
 // Rest coordinates in FacialLab units. Taper around the ears before shading the temples.
 vec3 short_hair(vec3 skin,vec3 p,vec3 dye,float fade,bool plaited) {
@@ -38,6 +39,31 @@ vec3 short_hair(vec3 skin,vec3 p,vec3 dye,float fade,bool plaited) {
         }
         if(!OUTPUT_IS_SRGB) dye=pow(dye,vec3(2.2));
         alpha=density43*mix(.45+.42*grain,.97,dark);
+    }
+    if(angular_temple) {
+        float step_edge=60.+.26*(y-62.)-39.*smoothstep(75.,80.,y)
+                         +26.*smoothstep(112.,116.,y)+62.*smoothstep(125.,155.,y);
+        float side=(1.-smoothstep(step_edge-2.,step_edge+2.,z))*
+                   smoothstep(mix(-64.,29.,smoothstep(-128.,-20.,z)),62.,y);
+        float line=140.+.39*abs(p.x)+21.*smoothstep(70.,121.,abs(p.x));
+        float top=smoothstep(line-14.,line+5.,y+grain*6.);
+        alpha=max(side*(.22+.35*grain),top*.96);
+        float beard_edge=-151.+.0042*p.x*p.x;
+        float beard=(1.-smoothstep(beard_edge-26.,beard_edge+8.,y))*
+                    smoothstep(53.,110.,z+abs(p.x)*.82);
+        skin*=1.-beard*(.17+.21*grain);
+        // Trace the two red inlays in rest space so they follow the cheek.
+        if(p.x>25. && y<15. && y>-59.) {
+            float chevron=abs(z-(39.-1.14*abs(y+14.)));
+            float keyline=abs(z-(106.-.19*y-6.*smoothstep(-26.,-19.,y)));
+            float stroke=max((1.-smoothstep(1.,3.,chevron))*(1.-smoothstep(10.,14.,abs(y+14.))),
+                             (1.-smoothstep(.7,2.4,keyline))*(1.-smoothstep(15.,25.,abs(y+30.))));
+            vec3 wine=vec3(.55,.029,.061);
+            if(!OUTPUT_IS_SRGB) wine=pow(wine,vec3(2.2));
+            skin=mix(skin,wine,stroke*.91);
+        }
+        dye=vec3(.074,.115,.121);
+        if(!OUTPUT_IS_SRGB) dye=pow(dye,vec3(2.2));
     }
     return mix(skin,dye*(.82+.24*grain),alpha);
 }
