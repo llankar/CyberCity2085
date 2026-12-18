@@ -2162,3 +2162,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 ## FacialLab D39 (2026-12-18)
 - DONE M17 M47 M50 local studio replacements. tests/test_faciallab_studio.py 66 passed, FacialLab installed, ear, hair, dialogue, cast 162 passed. 16 installation checks and 66 game checks repeated after retiring superseded trials. E:/CyberCity2085/FacialLab/outputs/live39.jpg, clay39.jpg and M1716, M4716, M5016 compare39.png.
 - IN_PROGRESS 16/79 installed, art review open for M17 forelock, M47 markings and M50 gaze. TODO M24 cheek review then F02. No package, animation or combat checks. Large assets local only.
+
+## FacialLab D40 (2026-12-18)
+- DONE Replaced local M24 studio after rear cheek revision. E:/CyberCity2085/FacialLab/outputs/M2416/profils40.png, arcade40.png, studio40.png. FacialLab installed and targeted M24/workshop checks 21 passed. python -m pytest -q tests/test_faciallab_studio.py 66 passed.
+- IN_PROGRESS 16/79 installed, 6 portraits accepted. M24 residual groove and simpler housing remain in review. TODO F02 then F11. Static only. No package, combat or motion tests.
