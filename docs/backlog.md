@@ -2166,3 +2166,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 ## FacialLab D40 (2026-12-18)
 - DONE Replaced local M24 studio after rear cheek revision. E:/CyberCity2085/FacialLab/outputs/M2416/profils40.png, arcade40.png, studio40.png. FacialLab installed and targeted M24/workshop checks 21 passed. python -m pytest -q tests/test_faciallab_studio.py 66 passed.
 - IN_PROGRESS 16/79 installed, 6 portraits accepted. M24 residual groove and simpler housing remain in review. TODO F02 then F11. Static only. No package, combat or motion tests.
+
+## FacialLab D41 (2026-12-18)
+- DONE F02 local studio installed and reloaded. Warden, Sniper-19 and Psi-60 in tests/test_faciallab_studio.py, 70 passed. FacialLab 170 passed across six files. See E:/CyberCity2085/FacialLab/outputs/F0216/compare41.png, studio41.png, live.json.
+- IN_PROGRESS 17/79 installed, 6 portraits accepted. Review F02 temple device, fringe and gaze. F11 geometry in progress. No package, combat or motion tests. No push.

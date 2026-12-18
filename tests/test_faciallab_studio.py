@@ -10,6 +10,7 @@ from game.combat.godot_bridge import _agent_payload
 
 
 PORTRAITS = {
+    "female02": ("Warden", "Sniper-19", "Psi-60"),
     "female07": ("Samurai-92", "Echo", "Psi-62"),
     "female09": ("Samurai-96", "Sniper-65", "Psi-10"),
     "female15": ("Samurai-31", "Sniper-156", "Oracle"),
