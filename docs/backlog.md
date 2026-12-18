@@ -2156,3 +2156,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - FacialLab D36 DONE F30 M43 local reload and aliases. IN_PROGRESS artistic review. TODO 70 further installations including F09 and F15.
 
 - FacialLab D37 DONE F09 and F15 local reload, 11/79 installed. IN_PROGRESS visual review. TODO F37 and F47 cheek and ear transitions.
+
+- FacialLab D38 DONE F37 F47 local reloads, 13/79 installed. IN_PROGRESS visual review of under-ear transitions and gaze. TODO M17, M47 and M50 to finish P1 installations.

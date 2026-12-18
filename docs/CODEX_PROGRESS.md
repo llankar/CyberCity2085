@@ -8502,3 +8502,7 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 ## FacialLab D37 (2026-12-18)
 - DONE Local F09 and F15 studio replacements and reloads. scripts/neck.gd matches sampled cheek tones, tests/test_faciallab_studio.py checks all three aliases per ID, skin and nape bindings. python -m pytest -q tests/test_faciallab_studio.py 44 passed. Lab 45 targeted tests passed. See E:/CyberCity2085/FacialLab/outputs/live37.jpg and F0916, F1516 compare37.png and live.json.
 - IN_PROGRESS 11/79 installed. F09 braid repetition and F15 dark part remain in review. TODO F37 and F47 profile checks, remaining P1. No packaged build, animation or combat checks. GLBs remain local.
+
+## FacialLab D38 (2026-12-18)
+- DONE Local studio replacement of F37 Ghost and F47 Samurai-30 and six role/portrait assertions. python -m pytest -q tests/test_faciallab_studio.py passed 52/52. FacialLab installed, ear, hair, dialogue and cast tests passed 156/156 following retirement of obsolete local exports. See E:/CyberCity2085/FacialLab/outputs/live38.jpg, bare38.jpg, clay38.jpg, F3716 and F4716 compare38.png, live.json.
+- IN_PROGRESS 13/79 local reloads. Check remaining F37 under-ear ridge and gaze. TODO M17 headset, M47 and M50. Static portraits only. No package, motion or combat checks. Large models kept local.
