@@ -8494,3 +8494,7 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 ## FacialLab D35 (2026-12-18)
 - DONE M24 local studio replacement with adjusted rear cheeks and individual workshop temples. Verified three Arcade aliases, Blender and GLB hashes and static Godot scene reload. Evidence E:/CyberCity2085/FacialLab/outputs/M2416/{profils35.png,arcade35.png,live.png,live.json}. python -m pytest -q tests/test_faciallab_studio.py (28 passed). Lab selected checks 16 passed.
 - IN_PROGRESS 7/79 installed. Review simplified side module. TODO F30 jaw, M43 pompadour and F09 lower braid path. No packaged build, combat or motion tests. Local GLBs excluded from commit.
+
+## FacialLab D36 (2026-12-18)
+- DONE F30 and M43 local studio installations. Updated tests/test_faciallab_studio.py for all three portrait aliases per profile. python -m pytest -q tests/test_faciallab_studio.py passed 36/36. Lab 24 selected tests passed. Reopened both studios, see E:/CyberCity2085/FacialLab/outputs/live36.jpg, F3016/jaw36.png and M4316/compare36.png.
+- IN_PROGRESS 9/79 installed. F30 cheek hollow and M43 front hair silhouette under review. TODO F09 shoulder braid clearance in profile and F15. No build, tactical or animation checks. GLBs remain local.

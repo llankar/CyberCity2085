@@ -12,11 +12,13 @@ from game.combat.godot_bridge import _agent_payload
 PORTRAITS = {
     "female07": ("Samurai-92", "Echo", "Psi-62"),
     "female25": ("Samurai-13", "Sniper-60", "Psi-39"),
+    "female30": ("Samurai-16", "Sniper-12", "Psi-11"),
     "female31": ("Rook", "Sniper-21", "Psi-77"),
     "male11": ("Samurai-57", "Sniper-31", "Psi-85"),
     "male24": ("Samurai-142", "Sniper-50", "Psi-13"),
     "male27": ("Ash", "Sniper-104", "Psi-37"),
     "male34": ("Samurai-17", "Sniper-74", "Psi-21"),
+    "male43": ("Samurai-23", "Sniper-25", "Psi-51"),
 }
 
 

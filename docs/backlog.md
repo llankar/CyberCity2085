@@ -2152,3 +2152,5 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - DONE Six active local profiles including F07, F25, F31, M11, M27 and M34 with three roles each. TODO 73 further installations, including F09 after visual correction. See FacialLab/REPRISES.md.
 
 - FacialLab D35 DONE M24 local static reload, 7/79 installed. IN_PROGRESS cheek module appearance. TODO 72 installations and remaining artistic reviews, see FacialLab/REPRISES.md.
+
+- FacialLab D36 DONE F30 M43 local reload and aliases. IN_PROGRESS artistic review. TODO 70 further installations including F09 and F15.
