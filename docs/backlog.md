@@ -2182,3 +2182,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 ## FacialLab D44 (2026-12-18)
 - DONE F17 editable clay mesh reopened in Blender. FacialLab multiview.py and test_multiview.py, 9 tests passed. E:/CyberCity2085/FacialLab/outputs/F1716/pose44.png and holdout.png.
 - IN_PROGRESS F17 ear position and lower jaw need work before textured comparison. No runtime change for F17. 18/79 installed, 6 portraits accepted. No combat or motion tests.
+
+## FacialLab D45 (2026-12-18)
+- DONE F17 local Blender source and Godot studio replacement. Updated godot/combat_missions_ui/scripts/neck.gd, studio_rebuilt.gd and tests/test_faciallab_studio.py. 78 game tests passed including Samurai-42, Sniper-116 and Psi-48. FacialLab six files 189 passed. Evidence E:/CyberCity2085/FacialLab/outputs/F1716/compare45.png, studio45.png, live.json.
+- IN_PROGRESS 19/79 installed, 6 portraits accepted. Review F17 short tail, gaze and choker. TODO F22 multiview. No combat, motion or package checks. No push.
