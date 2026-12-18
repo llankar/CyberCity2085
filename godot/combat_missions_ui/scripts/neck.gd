@@ -4,6 +4,7 @@ extends RefCounted
 const TONES={
     "02":Vector3(.678,.506,.408),
     "07":Vector3(.529,.373,.318), "25":Vector3(.624,.455,.396),
+    "09":Vector3(.627,.404,.384), "15":Vector3(.651,.408,.314),
     "30":Vector3(.580,.416,.325), "31":Vector3(.596,.427,.337),
     "37":Vector3(.486,.353,.282), "47":Vector3(.545,.361,.275)
 }
@@ -24,7 +25,7 @@ static func apply(material:ShaderMaterial, identity:String) -> bool:
     if not identity.begins_with("F") and not identity.begins_with("female"):return false
     if key in ["02","30"]:
         material.set_shader_parameter("high_nape",true)
-    if key in ["02","30","37","47"]:
+    if key in ["02","09","15","30","37","47"]:
         material.set_shader_parameter("taper_jaw",true)
     if not TONES.has(key):return false
     material.set_shader_parameter("neck_rgb",TONES[key])

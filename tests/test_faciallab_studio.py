@@ -11,6 +11,8 @@ from game.combat.godot_bridge import _agent_payload
 
 PORTRAITS = {
     "female07": ("Samurai-92", "Echo", "Psi-62"),
+    "female09": ("Samurai-96", "Sniper-65", "Psi-10"),
+    "female15": ("Samurai-31", "Sniper-156", "Oracle"),
     "female25": ("Samurai-13", "Sniper-60", "Psi-39"),
     "female30": ("Samurai-16", "Sniper-12", "Psi-11"),
     "female31": ("Rook", "Sniper-21", "Psi-77"),
@@ -44,6 +46,10 @@ def test_local_studio_asset(profile):
     if "FacialLabHead" not in nodes:
         pytest.skip("Local FacialLab export required, large GLBs excluded from source checkpoints")
     head = nodes["FacialLabHead"]
+    if profile in ("female09", "female15"):
+        assert nodes["Nape"]["skin"] == head["skin"]
+        assert "Collar welt" in nodes
+        assert ("Choker" in nodes) == (profile == "female09")
     key = profile[0].upper() + profile[-2:]
     assert head["skin"] == nodes[profile.capitalize()+"Body"]["skin"] == nodes["Lock Atelier "+key]["skin"]
     bones = {doc["nodes"][idx]["name"] for idx in doc["skins"][head["skin"]]["joints"]}
