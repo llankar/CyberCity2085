@@ -15,6 +15,7 @@ PORTRAITS = {
     "female09": ("Samurai-96", "Sniper-65", "Psi-10"),
     "female11": ("Samurai-23", "Sniper-51", "Psi-37"),
     "female15": ("Samurai-31", "Sniper-156", "Oracle"),
+    "male10": ("Samurai-10", "Sniper-15", "Psi-22"),
     "male08": ("Samurai-85", "Pulse", "Psi-129"),
     "male04": ("Samurai-56", "Sniper-20", "Psi-12"),
     "female50": ("Samurai-114", "Sniper-57", "Psi-135"),
@@ -79,6 +80,8 @@ def test_local_studio_asset(profile):
     if "FacialLabHead" not in nodes:
         pytest.skip("Local FacialLab export required, large GLBs excluded from source checkpoints")
     head = nodes["FacialLabHead"]
+    if profile == "male10":
+        assert {"Rain liner", "Raised collar", "Lock Atelier M10"} <= nodes.keys()
     if profile == "male08":
         assert {"Nape", "Raised collar", "Comms antenna", "Lock Atelier M08"} <= nodes.keys()
     if profile == "male04":
@@ -110,3 +113,9 @@ def test_local_studio_asset(profile):
     assert {"Blink", "Round", "Speak", "Concern", "Spread"} <= set(mesh["extras"]["targetNames"])
     assert {"COLOR_0", "TEXCOORD_0", "TEXCOORD_1", "WEIGHTS_0"} <= mesh["primitives"][0]["attributes"].keys()
     assert not any(name.startswith(("Globe", "Incisors", "Pupil")) for name in nodes)
+
+def test_eye_light_uses_scan_depth():
+    shader = Path(__file__).resolve().parents[1] / "godot/combat_missions_ui/shaders/studio_rebuilt.gdshader"
+    code = shader.read_text(encoding="utf-8")
+    assert code.index("float z=256.-UV2.y*512.") < code.index("eye*=smoothstep(55.,90.,z)") < code.index("EMISSION=skin")
+

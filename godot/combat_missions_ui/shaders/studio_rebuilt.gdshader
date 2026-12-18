@@ -19,9 +19,11 @@ void fragment(){
     vec2 delta = (UV*512. - eyes.xy)/eyes.zw;
     delta.x = abs(delta.x)-1.;
     float eye = (1.-smoothstep(.45,1.,length(delta*vec2(2.1,1.))))*(1.-lid_closure);
+    // Front UVs overlap the occiput. Use the scan depth to isolate the eyes.
+    float z=256.-UV2.y*512.;
+    eye*=smoothstep(55.,90.,z);
     if(crop){
         float y=UV2.x*512.-256.;
-        float z=256.-UV2.y*512.;
         vec3 p=vec3(UV.x*512.-eyes.x,y,z);
         skin=mix(short_hair(skin,p,hair,fade,plaited),skin,exposed_ears?(plaited?braid_ear_window(p):ear_window(p)):0.);
     }
