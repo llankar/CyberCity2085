@@ -2202,3 +2202,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 ## FacialLab D49 (2026-12-18)
 - DONE F23 active for Morrow, Sniper-20, Samurai-74. neck.gd, studio_rebuilt.gd rest eyelids and fade. tests/test_faciallab_studio.py 86 passed. FacialLab six suites 208 passed. LIVE_OK and fresh studio capture after squint adjustment. Inspected E:/CyberCity2085/FacialLab/outputs/F2316/cast360.png and rest49.png.
 - IN_PROGRESS 21/79 installed, 6 approved. F23 hair, necklace and low jaw review open. TODO F24. No animation or combat verification.
+
+## FacialLab D50 (2026-12-18)
+- DONE F24 isolated geometry and local sculpt study. FacialLab predict.py, multiview.py, finish.py and test_multiview.py. 16 tests passed. Blender reopened. E:/CyberCity2085/FacialLab/outputs/F2416/finish50.png and hold50.jpg reviewed.
+- IN_PROGRESS F24 low jaw and ear placement. TODO neck and textured assembly with swept green braids. 21/79 installed, 6 accepted. No F24 studio update, combat or motion tests.
