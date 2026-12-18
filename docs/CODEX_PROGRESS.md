@@ -8574,3 +8574,7 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 ## FacialLab D55 (2026-12-18)
 - DONE F34 baseline in predict.py. lab.py F34 --no-movie --no-blender BOARD_OK. Closed finite volume, Euler 2, 306926 vertices. Reviewed outputs/F34/comparaison.png. Held low angle normal error 20.8 degrees. Lower jaw appears short in profile and neck has a ridge below chin.
 - IN_PROGRESS 23/79 installed, 6 approved. F34 not installed. TODO generate Low and Back sheets from cases/F34/views.png, retain two independent low views, solve 16 cameras and inspect eyelids and jaw before grooming.
+
+## FacialLab D56 (2026-12-18)
+- DONE F34 16 training cameras accepted, two independent low side views. Trial 6 selected. Held jaw errors 21.326 to 21.936 and 20.760 to 20.031 degrees before local finishing. finish.py narrows the lower cheek, extends canthi and chin. Reviewed outputs/F3416/finish56.png and hold56.jpg, tmp/raw56.png. Reopened F3416.blend, 306926 vertices. 19 multiview tests passed.
+- IN_PROGRESS 23/79 installed, 6 approved. F34 jaw still short from low right. TODO fit skin, fine braids, hanging earrings, collar and verify Godot before replacement.
