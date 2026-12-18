@@ -37,6 +37,13 @@ PORTRAITS = {
 }
 
 
+@pytest.mark.parametrize("name", ["Siren", "Psi-104"])
+def test_female35_psi_portrait(name):
+    payload = _agent_payload(Character(name, role="psi", sex="female"))
+    assert payload["portrait_path"] == "assets/ui/portraits/agent_female_35.png"
+    assert payload["studio_profile"] == "female35"
+
+
 @pytest.mark.parametrize("name,role", [("Iris", "sniper"), ("Siren", "psi")])
 def test_additional_male47_aliases(name, role):
     payload = _agent_payload(Character(name, role=role, sex="male"))
