@@ -8578,3 +8578,7 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 ## FacialLab D56 (2026-12-18)
 - DONE F34 16 training cameras accepted, two independent low side views. Trial 6 selected. Held jaw errors 21.326 to 21.936 and 20.760 to 20.031 degrees before local finishing. finish.py narrows the lower cheek, extends canthi and chin. Reviewed outputs/F3416/finish56.png and hold56.jpg, tmp/raw56.png. Reopened F3416.blend, 306926 vertices. 19 multiview tests passed.
 - IN_PROGRESS 23/79 installed, 6 approved. F34 jaw still short from low right. TODO fit skin, fine braids, hanging earrings, collar and verify Godot before replacement.
+
+## FacialLab D57 (2026-12-18)
+- DONE F34 installed for Samurai-231, Sniper-45, Psi-19. Separate cornrows, braided fall, jade drops, chain and lowered choker. Removed floating green collar trim. Blender hair clearance, Godot geometry audit and LIVE_OK checked. Reviewed outputs/F3416/first57.png, cast360.png, full.jpg, bare.jpg, clay.jpg, studio57.png and tmp/review57.png. Refreshed boards. Six FacialLab suites 236 passed, game studio 98 passed. Both local Blender sources independent. Retired 45 superseded exports listed in outputs/retired57.csv, free delta +1984278528 bytes.
+- IN_PROGRESS 24/79 installed, 6 approved. F34 rear plaits still regular, eyes narrower in live shot, closed jacket and lights differ. No motion or combat tests. TODO F35 Samurai-49, Sniper-11, Siren and Psi-104. Verified female Siren and Psi-104 both resolve to female35, male Siren still male47.
