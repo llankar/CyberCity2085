@@ -22,6 +22,7 @@ PORTRAITS = {
     "male10": ("Samurai-10", "Sniper-15", "Psi-22"),
     "male08": ("Samurai-85", "Pulse", "Psi-129"),
     "male04": ("Samurai-56", "Sniper-20", "Psi-12"),
+    "female39": ("Samurai-71", "Sniper-49", "Hex"),
     "female33": ("Samurai-256", "Sniper-33", "Psi-101"),
     "female28": ("Samurai-9", "Sniper-36", "Psi-31"),
     "female21": ("Samurai-19", "Sniper-192", "Psi-129"),
@@ -63,6 +64,12 @@ def test_female35_psi_portrait(name):
     payload = _agent_payload(Character(name, role="psi", sex="female"))
     assert payload["portrait_path"] == "assets/ui/portraits/agent_female_35.png"
     assert payload["studio_profile"] == "female35"
+
+
+def test_nova_uses_hex_portrait():
+    payload = _agent_payload(Character("Nova", role="psi", sex="female"))
+    assert payload["portrait_path"] == "assets/ui/portraits/agent_female_39.png"
+    assert payload["studio_profile"] == "female39"
 
 
 @pytest.mark.parametrize("name,role", [("Iris", "sniper"), ("Siren", "psi")])
@@ -108,6 +115,8 @@ def test_local_studio_asset(profile):
         assert {"Nape", "Raised collar", "Comms antenna", "Lock Atelier M08"} <= nodes.keys()
     if profile == "male04":
         assert {"Nape", "Raised collar", "Rain roll", "Lock Atelier M04"} <= nodes.keys()
+    if profile == "female39":
+        assert {"Raised collar", "Lock Atelier F39"} <= nodes.keys()
     if profile == "female33":
         assert {"Radio seal", "Raised collar", "Lock Atelier F33"} <= nodes.keys()
     if profile == "female28":
