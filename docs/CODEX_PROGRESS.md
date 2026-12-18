@@ -8586,3 +8586,7 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 ## FacialLab D58 (2026-12-18)
 - DONE F35 Arcade hash 905A99CFC8BF0B2217E1B03C9C4DC3B971AF8EEB4FBA065A80A6C50A8C464730. Female Siren and Psi-104 separately tested, 100 game studio tests passed. predict.py detects grey horizontal seam at 484. Two seam tests passed, nine earlier sheets pixel-identical. lab.py F35 --no-movie --no-blender BOARD_OK. Closed finite volume, Euler 2, 293711 vertices. Reviewed outputs/F35/comparaison.png, held normal error 15 degrees.
 - IN_PROGRESS 24/79 installed, 6 approved. F35 baseline only, hollow lower cheeks in profile. TODO Low and Back sheets from cases/F35/views.png, 16-camera fit, preserve lip closure, fuller lower cheeks, chin-length bob over ears.
+
+## FacialLab D59 (2026-12-18)
+- DONE F35 multiview.py calibrated 16 work views, held two low angles out, selected iteration 6. Jaw error on held views 17.565 to 17.924 and 22.993 to 23.003 degrees before finishing. finish.py supports lower cheeks and lip and keeps seam height. 21 multiview tests passed, F3516.blend reopened with 293711 vertices. Reviewed outputs/F3516/finish59.png, hold59.jpg and tmp/raw59.png.
+- IN_PROGRESS 24/79 installed, 6 approved. F35 under-chin transition still uneven. TODO check lip closure with skin, build curved bob covering ears and verify Godot.
