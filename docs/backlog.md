@@ -2214,3 +2214,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 ## FacialLab D52 (2026-12-18)
 - DONE F26 multiview reconstruction, predict.py multiview.py finish.py test_multiview.py. 18 tests passed. Blender reopened 306756 vertices. Reviewed outputs/F2616/finish52.png, hold52.jpg and tmp/raw52.png. Two reserved low jaw errors 22.315 to 22.182 and 22.857 to 23.091. Slightly fuller cheeks, angular jaw retained. 
 - IN_PROGRESS 22/79 installed, 6 approved. F26 cheeks still hollow in oblique light and low chin transition uneven. TODO M24 temple and cheek follow-up then F26 skin, ponytail, hoops and Godot.
+
+## FacialLab D53 (2026-12-18)
+- DONE M24 rebuilt and active. ear_fit.py widened the left posterior cheek below the rigid ear. Paired patch disparity 0.64 mm. goggles.py shortened and thinned both hooks, left upper support clearance 3.22 to 1.77 mm at nearest sampled vertices. Added test_ear_fit.py regression checks. Reviewed outputs/M2416/profils53.png (before left), arcade53.png and studio53.png. LIVE_OK, boards refreshed, 11 targeted checks passed and 90 game studio tests passed.
+- IN_PROGRESS 22/79 installed, 6 approved. M24 crease below lobe still visible, side module simpler than Arcade. Samples do not guarantee full triangle clearance. TODO F26 skin, ponytail, hoops and Godot. No motion or combat checks.
