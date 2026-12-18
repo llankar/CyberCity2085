@@ -8526,3 +8526,7 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 ## FacialLab D43 (2026-12-18)
 - DONE F11 studio and local Blender source replaced. Updated godot/combat_missions_ui/scripts/neck.gd and studio_rebuilt.gd and tests/test_faciallab_studio.py. 74 game tests passed including Samurai-23, Sniper-51 and Psi-37. Six FacialLab files 180 passed. See E:/CyberCity2085/FacialLab/outputs/F1116/compare43.png, studio43.png, live.json. Large files local only.
 - IN_PROGRESS 18/79 installed, 6 portraits accepted. Review F11 hair reflections, low-angle jaw and gaze. TODO F17 reconstruction. No tactical, movement or packaging tests.
+
+## FacialLab D44 (2026-12-18)
+- DONE F17 editable clay mesh reopened in Blender. FacialLab multiview.py and test_multiview.py, 9 tests passed. E:/CyberCity2085/FacialLab/outputs/F1716/pose44.png and holdout.png.
+- IN_PROGRESS F17 ear position and lower jaw need work before textured comparison. No runtime change for F17. 18/79 installed, 6 portraits accepted. No combat or motion tests.
