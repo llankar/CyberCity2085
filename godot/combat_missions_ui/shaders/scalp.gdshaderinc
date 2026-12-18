@@ -1,4 +1,5 @@
 uniform bool cropped_fade=false;
+uniform bool cheek_slash=false;
 uniform bool angular_temple=false;
 uniform bool swept_fade=false;
 // Rest coordinates in FacialLab units. Taper around the ears before shading the temples.
@@ -39,6 +40,18 @@ vec3 short_hair(vec3 skin,vec3 p,vec3 dye,float fade,bool plaited) {
         }
         if(!OUTPUT_IS_SRGB) dye=pow(dye,vec3(2.2));
         alpha=density43*mix(.45+.42*grain,.97,dark);
+    }
+    if(cheek_slash) {
+        alpha*=mix(.48+.19*grain,1.,smoothstep(41.,138.,y));
+        alpha*=1.-smoothstep(92.,120.,z)*(1.-smoothstep(130.,161.,y));
+    }
+    if(cheek_slash && p.x>55. && z>68.) {
+        float t=clamp((y+47.)/51.,0.,1.);
+        float d=abs(p.x-mix(93.,123.,t));
+        float w=4.1*sqrt(t*(1.-t));
+        vec3 pigment=vec3(.69,.045,.061);
+        if(!OUTPUT_IS_SRGB) pigment=pow(pigment,vec3(2.2));
+        skin=mix(skin,pigment,(1.-smoothstep(w,w+.86,d))*smoothstep(0.,.04,min(t,1.-t)));
     }
     if(angular_temple) {
         float step_edge=60.+.26*(y-62.)-39.*smoothstep(75.,80.,y)
