@@ -1,4 +1,5 @@
 uniform bool cropped_fade=false;
+uniform bool amber_marks=false;
 uniform bool cheek_slash=false;
 uniform bool angular_temple=false;
 uniform bool swept_fade=false;
@@ -40,6 +41,14 @@ vec3 short_hair(vec3 skin,vec3 p,vec3 dye,float fade,bool plaited) {
         }
         if(!OUTPUT_IS_SRGB) dye=pow(dye,vec3(2.2));
         alpha=density43*mix(.45+.42*grain,.97,dark);
+    }
+    if(amber_marks && z>76.) {
+        float t=clamp((y+54.)/39.,0.,1.);
+        float d=abs(p.x)-mix(80.,107.,t);
+        float mask=1.-smoothstep(1.2,2.4,abs(d));
+        vec3 pigment=mix(vec3(.12,.052,.044),vec3(.99,.65,.23),step(.51,t));
+        if(!OUTPUT_IS_SRGB) pigment=pow(pigment,vec3(2.2));
+        skin=mix(skin,pigment,mask*smoothstep(0.,.07,min(t,1.-t)));
     }
     if(cheek_slash) {
         alpha*=mix(.48+.19*grain,1.,smoothstep(41.,138.,y));
