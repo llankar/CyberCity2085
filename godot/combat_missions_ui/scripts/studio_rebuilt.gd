@@ -1,0 +1,29 @@
+extends RefCounted
+
+static func cloth() -> ShaderMaterial:
+    var knit := ShaderMaterial.new()
+    knit.shader = preload("res://shaders/studio_collar.gdshader")
+    knit.set_shader_parameter("yarn",preload("res://scripts/studio_materials.gd").texture_for("knit"))
+    return knit
+
+static func dress(model: MeshInstance3D, skin: ShaderMaterial, identity: String) -> void:
+    var extra: Dictionary = model.get_meta("extras",{})
+    var eyes: Array = extra.get("eyes",[])
+    if eyes.size()!=4:
+        push_error("Missing eye landmarks "+str(model.get_meta_list()))
+        return
+    if identity=="male50":
+        # The reconstructed upper lids already cover the upper iris.
+        model.set_meta("rest_squint_gain",.38)
+    model.set_meta("studio_body",identity.left(1).to_upper()+identity.substr(1)+"Body")
+    skin.shader = preload("res://shaders/studio_rebuilt.gdshader")
+    skin.set_shader_parameter("eyes",Vector4(eyes[0],eyes[1],eyes[2],eyes[3]))
+    skin.set_shader_parameter("hood",preload("res://scripts/neck.gd").apply(skin,identity))
+    skin.set_shader_parameter("crop",true)
+    skin.set_shader_parameter("exposed_ears",identity in ["female02","female09","female15","female30","female31","female37","female47","male17","male24","male34","male43","male47","male50","female25"])
+    skin.set_shader_parameter("cropped_fade",identity=="male47")
+    skin.set_shader_parameter("swept_fade",identity in ["male43","male47","male50"])
+    skin.set_shader_parameter("fade",16. if identity in ["male17","male24","male34","male43","male47","male50"] else -5.)
+    skin.set_shader_parameter("plaited",identity=="female09")
+    skin.set_shader_parameter("hair",Color("#372c34") if identity=="female02" else Color("#78351e") if identity in ["male24","male34"] else Color("#211e23"))
+    model.material_override = skin

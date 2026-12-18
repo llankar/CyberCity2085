@@ -1,0 +1,31 @@
+extends RefCounted
+
+# Medians sampled below the cheek in bake_face.py, in sRGB.
+const TONES={
+    "02":Vector3(.678,.506,.408),
+    "07":Vector3(.529,.373,.318), "25":Vector3(.624,.455,.396),
+    "30":Vector3(.580,.416,.325), "31":Vector3(.596,.427,.337),
+    "37":Vector3(.486,.353,.282), "47":Vector3(.545,.361,.275)
+}
+
+static func apply(material:ShaderMaterial, identity:String) -> bool:
+    if identity in ["M50","male50"]:
+        material.set_shader_parameter("high_nape",true)
+        material.set_shader_parameter("neck_rgb",Vector3(.494,.369,.275))
+        return true
+    if identity in ["M47","male47"]:
+        material.set_shader_parameter("high_nape",true)
+        material.set_shader_parameter("neck_rgb",Vector3(.514,.372,.283))
+        return true
+    if identity in ["M43","male43"]:
+        material.set_shader_parameter("neck_rgb",Vector3(.596,.397,.290))
+        return true
+    var key:=identity.right(2)
+    if not identity.begins_with("F") and not identity.begins_with("female"):return false
+    if key in ["02","30"]:
+        material.set_shader_parameter("high_nape",true)
+    if key in ["02","30","37","47"]:
+        material.set_shader_parameter("taper_jaw",true)
+    if not TONES.has(key):return false
+    material.set_shader_parameter("neck_rgb",TONES[key])
+    return true

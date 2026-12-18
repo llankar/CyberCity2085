@@ -175,6 +175,7 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 			insignia = ImageTexture.create_from_image(ink)
 		else:
 			push_error("Missing Longshot shoulder art")
+	var rebuilt := actor.find_child("FacialLabHead",true,false) != null
 	for model: MeshInstance3D in actor.find_children("*", "MeshInstance3D", true, false):
 		# The animated sleeve can swing into a tight crop before its rest
 		# bounds do. Keep cuffs and their separate fasteners visible together.
@@ -183,7 +184,29 @@ static func dress(actor: Node3D, filename: String, skin_material: ShaderMaterial
 		if model.get_blend_shape_count() > 0 and model.find_blend_shape_by_name("RelaxL") >= 0:
 			model.set_blend_shape_value(model.find_blend_shape_by_name("RelaxL"),1.0)
 			model.set_blend_shape_value(model.find_blend_shape_by_name("RelaxR"),1.0)
-		if model.get_blend_shape_count() > 0 and model.find_blend_shape_by_name("Blink") >= 0:
+		if rebuilt and model.name.begins_with("Lock Atelier"):
+			var strands := ShaderMaterial.new()
+			strands.shader = preload("res://shaders/studio_strands.gdshader")
+			model.material_override = strands
+		elif rebuilt and model.name.begins_with("Workshop lens"):
+			var lens := ShaderMaterial.new()
+			lens.shader = preload("res://shaders/lens.gdshader")
+			model.material_override = lens
+		elif rebuilt and model.name.begins_with("Workshop "):
+			continue
+		elif rebuilt and (model.name.begins_with("Silver ") or model.name == "Choker"):
+			continue
+		elif rebuilt and model.name == "Nape":
+			var nape := ShaderMaterial.new()
+			nape.shader = preload("res://shaders/echo_nape.gdshader")
+			preload("res://scripts/neck.gd").apply(nape,identity)
+			model.material_override = nape
+		elif rebuilt and (model.name.ends_with("Body") or model.name in ["Neck weave","Collar welt"]):
+			model.material_override = preload("res://scripts/studio_rebuilt.gd").cloth()
+		elif model.name == "FacialLabHead":
+			portrait_mesh = model
+			preload("res://scripts/studio_rebuilt.gd").dress(model,skin_material,identity)
+		elif model.get_blend_shape_count() > 0 and model.find_blend_shape_by_name("Blink") >= 0:
 			portrait_mesh = model
 			skin_material.shader = preload("res://shaders/studio_skin.gdshader")
 			skin_material.set_shader_parameter("reject_gray_backdrop",brushed_audio)
@@ -691,7 +714,7 @@ func apply_speech(speech: float, rounded: float) -> void:
 		finish.albedo_color = Color(.23,.18,.17).lerp(Color.WHITE,exposure)
 
 func expression(t: float, beats: Array[float], squint: float, concern: float) -> void:
-	var blink := squint
+	var blink := squint * float(face.get_meta("rest_squint_gain",1.0))
 	for beat in beats:
 		blink = maxf(blink,1.0-smoothstep(.016,.095 if t < beat else .151,absf(t-beat)))
 	set_blink(blink)

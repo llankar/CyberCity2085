@@ -2142,3 +2142,8 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - [x] CINE-ROSTER v440 Robot two-hand carbine clearance and recoil.
 - [ ] CINE-ROSTER 120/175 models. Next robot_20 Robot-101 and human carbine stock review.
+
+## FacialLab (2026-12-18)
+
+- DONE F07 local studio GLB and Blender replacement, static Godot reload and three Arcade alias checks.
+- TODO Continue 78 remaining replacements, starting with the next validated P1. Track portrait reviews separately in FacialLab/REPRISES.md. Motion and tactical review deferred.
