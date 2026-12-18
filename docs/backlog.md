@@ -2210,3 +2210,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 ## FacialLab D51 (2026-12-18)
 - DONE F24 active for Samurai-59, Sniper-100, Psi-21. Updated neck.gd and studio_rebuilt.gd. tests/test_faciallab_studio.py 90 passed, FacialLab six suites 219 passed. LIVE_OK and E:/CyberCity2085/FacialLab/outputs/F2416/cast360.png and studio51.png reviewed.
 - IN_PROGRESS 22/79 installed, 6 approved. F24 front wisps, rear plaits, neckline and low jaw review open. TODO F26 additional views. No combat or motion verification.
+
+## FacialLab D52 (2026-12-18)
+- DONE F26 multiview reconstruction, predict.py multiview.py finish.py test_multiview.py. 18 tests passed. Blender reopened 306756 vertices. Reviewed outputs/F2616/finish52.png, hold52.jpg and tmp/raw52.png. Two reserved low jaw errors 22.315 to 22.182 and 22.857 to 23.091. Slightly fuller cheeks, angular jaw retained. 
+- IN_PROGRESS 22/79 installed, 6 approved. F26 cheeks still hollow in oblique light and low chin transition uneven. TODO M24 temple and cheek follow-up then F26 skin, ponytail, hoops and Godot.
