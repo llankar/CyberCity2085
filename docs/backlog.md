@@ -2170,3 +2170,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 ## FacialLab D41 (2026-12-18)
 - DONE F02 local studio installed and reloaded. Warden, Sniper-19 and Psi-60 in tests/test_faciallab_studio.py, 70 passed. FacialLab 170 passed across six files. See E:/CyberCity2085/FacialLab/outputs/F0216/compare41.png, studio41.png, live.json.
 - IN_PROGRESS 17/79 installed, 6 portraits accepted. Review F02 temple device, fringe and gaze. F11 geometry in progress. No package, combat or motion tests. No push.
+
+## FacialLab D42 (2026-12-18)
+- DONE F11 geometric study and editable Blender export in E:/CyberCity2085/FacialLab/outputs/F1116. See compare41.png, holdout.png, quality16.json. Lab multiview.py and test_multiview.py with 8 tests passed. No runtime asset change for F11.
+- IN_PROGRESS 17/79 installed. F11 right low angle and lower jaw need further work. TODO revise with working profiles and check ears before hair and headset. Static only.
