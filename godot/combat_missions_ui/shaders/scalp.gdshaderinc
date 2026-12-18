@@ -1,4 +1,5 @@
 uniform bool cropped_fade=false;
+uniform bool split_scar=false;
 uniform bool iris_stripes=false;
 uniform bool amber_marks=false;
 uniform bool cheek_slash=false;
@@ -42,6 +43,18 @@ vec3 short_hair(vec3 skin,vec3 p,vec3 dye,float fade,bool plaited) {
         }
         if(!OUTPUT_IS_SRGB) dye=pow(dye,vec3(2.2));
         alpha=density43*mix(.45+.42*grain,.97,dark);
+    }
+    if(split_scar && p.x>54. && z>69.) {
+        float t=clamp((-y-8.)/110.,0.,1.);
+        float main_cut=abs(p.x-78.-8.*smoothstep(0.,.37,t)-7.*t);
+        float spur=abs(p.x-94.-.58*(y+51.));
+        float nick=abs(p.x-104.-.13*(y+73.));
+        float mark=(1.-smoothstep(.7,2.1,main_cut))*smoothstep(.0,.13,min(t,1.-t));
+        mark=max(mark,(1.-smoothstep(1.1,2.8,spur))*(1.-smoothstep(9.,16.,abs(y+36.))));
+        mark=max(mark,(1.-smoothstep(1.,2.4,nick))*(1.-smoothstep(7.,13.,abs(y+71.))));
+        vec3 pigment=vec3(.23,.092,.057);
+        if(!OUTPUT_IS_SRGB) pigment=pow(pigment,vec3(2.2));
+        skin=mix(skin,pigment,.92*mark);
     }
     if(iris_stripes && z>105.) {
         float ring=length(vec2(abs(p.x-3.)-63.,y+10.));
