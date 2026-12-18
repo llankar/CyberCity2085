@@ -9,16 +9,30 @@ from game.character import Character
 from game.combat.godot_bridge import _agent_payload
 
 
-@pytest.mark.parametrize("name,role", [("Echo", "sniper"), ("Samurai-92", "samurai"), ("Psi-62", "psi")])
-def test_f07_portrait_aliases(name, role):
-    payload = _agent_payload(Character(name, role=role, sex="female"))
-    assert payload["portrait_path"] == "assets/ui/portraits/agent_female_07.png"
-    assert payload["studio_profile"] == "female07"
+PORTRAITS = {
+    "female07": ("Samurai-92", "Echo", "Psi-62"),
+    "female25": ("Samurai-13", "Sniper-60", "Psi-39"),
+    "female31": ("Rook", "Sniper-21", "Psi-77"),
+    "male11": ("Samurai-57", "Sniper-31", "Psi-85"),
+    "male27": ("Ash", "Sniper-104", "Psi-37"),
+    "male34": ("Samurai-17", "Sniper-74", "Psi-21"),
+}
 
 
-def test_local_f07_studio_asset():
+@pytest.mark.parametrize("profile", PORTRAITS)
+@pytest.mark.parametrize("role", ("samurai", "sniper", "psi"))
+def test_portrait_aliases(profile, role):
+    name = PORTRAITS[profile][("samurai", "sniper", "psi").index(role)]
+    sex = profile[:-2]
+    payload = _agent_payload(Character(name, role=role, sex=sex))
+    assert payload["portrait_path"] == f"assets/ui/portraits/agent_{sex}_{profile[-2:]}.png"
+    assert payload["studio_profile"] == profile
+
+
+@pytest.mark.parametrize("profile", PORTRAITS)
+def test_local_studio_asset(profile):
     project = Path(__file__).resolve().parents[1] / "godot/combat_missions_ui"
-    with (project / "cinematics/female07_studio.glb").open("rb") as stream:
+    with (project / f"cinematics/{profile}_studio.glb").open("rb") as stream:
         magic, version, size, length, kind = struct.unpack("<4sIII4s", stream.read(20))
         assert (magic, version, kind) == (b"glTF", 2, b"JSON")
         doc = json.loads(stream.read(length))
@@ -27,7 +41,10 @@ def test_local_f07_studio_asset():
     if "FacialLabHead" not in nodes:
         pytest.skip("Local FacialLab export required, large GLBs excluded from source checkpoints")
     head = nodes["FacialLabHead"]
-    assert head["skin"] == nodes["Female07Body"]["skin"] == nodes["Lock Atelier F07"]["skin"]
+    key = profile[0].upper() + profile[-2:]
+    assert head["skin"] == nodes[profile.capitalize()+"Body"]["skin"] == nodes["Lock Atelier "+key]["skin"]
+    bones = {doc["nodes"][idx]["name"] for idx in doc["skins"][head["skin"]]["joints"]}
+    assert {"Head", "Neck", "Pelvis", "ArmL", "ArmR", "FootL", "FootR"} <= bones
     mesh = doc["meshes"][head["mesh"]]
     assert {"Blink", "Round", "Speak", "Concern", "Spread"} <= set(mesh["extras"]["targetNames"])
     assert {"COLOR_0", "TEXCOORD_0", "TEXCOORD_1", "WEIGHTS_0"} <= mesh["primitives"][0]["attributes"].keys()

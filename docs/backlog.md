@@ -2147,3 +2147,6 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 
 - DONE F07 local studio GLB and Blender replacement, static Godot reload and three Arcade alias checks.
 - TODO Continue 78 remaining replacements, starting with the next validated P1. Track portrait reviews separately in FacialLab/REPRISES.md. Motion and tactical review deferred.
+
+## FacialLab D33
+- DONE Six active local profiles including F07, F25, F31, M11, M27 and M34 with three roles each. TODO 73 further installations, including F09 after visual correction. See FacialLab/REPRISES.md.
