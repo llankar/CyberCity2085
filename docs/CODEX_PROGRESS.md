@@ -8554,3 +8554,7 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 ## FacialLab D50 (2026-12-18)
 - DONE F24 isolated geometry and local sculpt study. FacialLab predict.py, multiview.py, finish.py and test_multiview.py. 16 tests passed. Blender reopened. E:/CyberCity2085/FacialLab/outputs/F2416/finish50.png and hold50.jpg reviewed.
 - IN_PROGRESS F24 low jaw and ear placement. TODO neck and textured assembly with swept green braids. 21/79 installed, 6 accepted. No F24 studio update, combat or motion tests.
+
+## FacialLab D51 (2026-12-18)
+- DONE F24 active for Samurai-59, Sniper-100, Psi-21. Updated neck.gd and studio_rebuilt.gd. tests/test_faciallab_studio.py 90 passed, FacialLab six suites 219 passed. LIVE_OK and E:/CyberCity2085/FacialLab/outputs/F2416/cast360.png and studio51.png reviewed.
+- IN_PROGRESS 22/79 installed, 6 approved. F24 front wisps, rear plaits, neckline and low jaw review open. TODO F26 additional views. No combat or motion verification.
