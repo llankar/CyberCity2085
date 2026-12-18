@@ -8538,3 +8538,7 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 ## FacialLab D46 (2026-12-18)
 - DONE F22 multiview geometry and local finish study. FacialLab multiview.py, finish.py and test_multiview.py, 11 tests passed. E:/CyberCity2085/FacialLab/outputs/F2216/finish46.png, eye46.png, holdout.png. Blender baseline reopened.
 - IN_PROGRESS F22 right low camera unreliable, jaw and ears need further review. TODO F22 revised neck and textured assembly. 19/79 installed, 6 portraits accepted. No F22 runtime change, animation or combat checks.
+
+## FacialLab D47 (2026-12-18)
+- DONE F22 active studio replacement for Samurai-258, Sniper-56 and Psi-97. Updated neck.gd and studio_rebuilt.gd. tests/test_faciallab_studio.py 82 passed, FacialLab six suites 198 passed. LIVE_OK and E:/CyberCity2085/FacialLab/outputs/F2216/compare47.png and studio47.png reviewed. Superseded F22 trials removed following source checks.
+- IN_PROGRESS 20/79 installed, 6 accepted. F22 inner collar tips, hairline and low-angle jaw remain under review. TODO F23. No animation or combat verification.

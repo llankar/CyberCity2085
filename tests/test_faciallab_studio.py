@@ -15,6 +15,7 @@ PORTRAITS = {
     "female09": ("Samurai-96", "Sniper-65", "Psi-10"),
     "female11": ("Samurai-23", "Sniper-51", "Psi-37"),
     "female15": ("Samurai-31", "Sniper-156", "Oracle"),
+    "female22": ("Samurai-258", "Sniper-56", "Psi-97"),
     "female17": ("Samurai-42", "Sniper-116", "Psi-48"),
     "female25": ("Samurai-13", "Sniper-60", "Psi-39"),
     "female30": ("Samurai-16", "Sniper-12", "Psi-11"),
