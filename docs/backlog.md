@@ -2250,3 +2250,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 ## FacialLab D61 (2026-12-18)
 - DONE F41 predict.py, multiview.py, finish.py and test_multiview.py. Reviewed outputs/F41/comparaison.png then outputs/F4116/finish61.png, hold61.jpg and tmp/raw61.png. Camera 7 recovered from 0.787 to 0.923 IoU with additional camera starts. 16 work views accepted, two held low angles excluded, trial 6 selected. Held jaw errors 17.722 to 18.024 and 20.622 to 20.749 degrees before local finishing. 22 multiview tests passed, F4116.blend reopened with 307482 vertices.
 - IN_PROGRESS 25/79 installed, 6 approved. F41 high cheek ridge and upper lip adjusted, low chin still uneven. TODO bake F41 skin, cheek marking and pink asymmetric strands, fit headset and coat, inspect in Godot before replacement.
+
+## FacialLab D62 (2026-12-18)
+- DONE F41 installed for Samurai-32, Sniper-55, Psi-96. Reviewed outputs/F4116/compare62.png, cast360.png, studio62.png and tmp/review62.png. Pink ponytail, ear cushion, mic and baked cheek marking. Viewer preserves its gold detail. LIVE_OK, 307482 Blender vertices, 216854 checked in Godot within 0.000061 mm. Two independent sources verified, 66 superseded exports retired, free delta +3024838656 bytes. 254 lab and 108 studio checks passed.
+- IN_PROGRESS 26/79 installed, 6 approved. Fringe gap and regular tips remain, headset simplified, gaze sterner and outfit differs. No motion or combat checks. TODO F44 Kestrel, Sniper-13, Wisp. Arcade SHA256 CD464D81DF1273352CE3171B54A4ADA86C4BC1BB9D569A7544BDD74C7073535E.
