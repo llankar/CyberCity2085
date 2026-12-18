@@ -8506,3 +8506,7 @@ Les 122 cartes correspondent à l'index. Le paquet contient 92 fichiers de carte
 ## FacialLab D38 (2026-12-18)
 - DONE Local studio replacement of F37 Ghost and F47 Samurai-30 and six role/portrait assertions. python -m pytest -q tests/test_faciallab_studio.py passed 52/52. FacialLab installed, ear, hair, dialogue and cast tests passed 156/156 following retirement of obsolete local exports. See E:/CyberCity2085/FacialLab/outputs/live38.jpg, bare38.jpg, clay38.jpg, F3716 and F4716 compare38.png, live.json.
 - IN_PROGRESS 13/79 local reloads. Check remaining F37 under-ear ridge and gaze. TODO M17 headset, M47 and M50. Static portraits only. No package, motion or combat checks. Large models kept local.
+
+## FacialLab D39 (2026-12-18)
+- DONE M17 M47 M50 local studio replacements. tests/test_faciallab_studio.py 66 passed, FacialLab installed, ear, hair, dialogue, cast 162 passed. 16 installation checks and 66 game checks repeated after retiring superseded trials. E:/CyberCity2085/FacialLab/outputs/live39.jpg, clay39.jpg and M1716, M4716, M5016 compare39.png.
+- IN_PROGRESS 16/79 installed, art review open for M17 forelock, M47 markings and M50 gaze. TODO M24 cheek review then F02. No package, animation or combat checks. Large assets local only.

@@ -2158,3 +2158,7 @@ Ouverts : mission de campagne entièrement jouée sans issue forcée, mesure/pr�
 - FacialLab D37 DONE F09 and F15 local reload, 11/79 installed. IN_PROGRESS visual review. TODO F37 and F47 cheek and ear transitions.
 
 - FacialLab D38 DONE F37 F47 local reloads, 13/79 installed. IN_PROGRESS visual review of under-ear transitions and gaze. TODO M17, M47 and M50 to finish P1 installations.
+
+## FacialLab D39 (2026-12-18)
+- DONE M17 M47 M50 local studio replacements. tests/test_faciallab_studio.py 66 passed, FacialLab installed, ear, hair, dialogue, cast 162 passed. 16 installation checks and 66 game checks repeated after retiring superseded trials. E:/CyberCity2085/FacialLab/outputs/live39.jpg, clay39.jpg and M1716, M4716, M5016 compare39.png.
+- IN_PROGRESS 16/79 installed, art review open for M17 forelock, M47 markings and M50 gaze. TODO M24 cheek review then F02. No package, animation or combat checks. Large assets local only.

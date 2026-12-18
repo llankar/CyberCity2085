@@ -19,11 +19,21 @@ PORTRAITS = {
     "female37": ("Samurai-15", "Ghost", "Psi-43"),
     "female47": ("Samurai-30", "Sniper-35", "Psi-61"),
     "male11": ("Samurai-57", "Sniper-31", "Psi-85"),
+    "male17": ("Samurai-50", "Sniper-110", "Psi-9"),
     "male24": ("Samurai-142", "Sniper-50", "Psi-13"),
     "male27": ("Ash", "Sniper-104", "Psi-37"),
     "male34": ("Samurai-17", "Sniper-74", "Psi-21"),
     "male43": ("Samurai-23", "Sniper-25", "Psi-51"),
+    "male47": ("Samurai-42", "Vanta", "Null"),
+    "male50": ("Samurai-14", "Sniper-58", "Psi-28"),
 }
+
+
+@pytest.mark.parametrize("name,role", [("Iris", "sniper"), ("Siren", "psi")])
+def test_additional_male47_aliases(name, role):
+    payload = _agent_payload(Character(name, role=role, sex="male"))
+    assert payload["portrait_path"] == "assets/ui/portraits/agent_male_47.png"
+    assert payload["studio_profile"] == "male47"
 
 
 @pytest.mark.parametrize("profile", PORTRAITS)
