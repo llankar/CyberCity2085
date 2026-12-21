@@ -38,3 +38,13 @@ class GenerateDocsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_generated_reports_are_local_and_work_in_a_clean_checkout(tmp_path, monkeypatch):
+    from pathlib import Path
+    from tools.docs.generate_docs import write_docs
+
+    root = Path(__file__).resolve().parents[1]
+    assert "/docs/" in (root / ".gitignore").read_text().splitlines()
+    monkeypatch.chdir(tmp_path)
+    assert write_docs().read_text(encoding="utf-8") == render_markdown(compute_next_steps(limit=20))

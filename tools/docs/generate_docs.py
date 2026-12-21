@@ -111,6 +111,7 @@ def render_markdown(steps: Iterable[BacklogTask]) -> str:
 def write_docs(output_path: str = "docs/roadmap.md") -> Path:
     """Write generated markdown to the target roadmap file."""
     path = Path(output_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
     generated = render_markdown(compute_next_steps(limit=20))
     path.write_text(generated, encoding="utf-8")
     return path

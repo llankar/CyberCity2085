@@ -46,6 +46,7 @@ def main():
             "Excluded diagnostic image: `preview_control_center_edges.png` (edge-detection preview, not playable art).", "",
             "| Map | Manual survey | Objects | Trace origin |", "| --- | --- | ---: | --- |"]
     text.extend(f"| {r['image']} | {'DONE' if r['manual'] else 'PENDING'} | {r['objects']} | {r['origin']} |" for r in rows)
+    Path("docs").mkdir(exist_ok=True)
     Path("docs/manual_wall_inventory.md").write_text("\n".join(text)+"\n",encoding="utf-8")
     print(f"Manual coverage: {done}/{len(rows)}")
 
