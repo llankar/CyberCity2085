@@ -2,7 +2,7 @@
 
 The source code is under AGPL-3.0. Audio files listed below retain their own licenses.
 The files below were actually converted and installed; entries not present here
-remain candidates in docs/audio/cc0_ccby_sources.json.
+remain candidates in tools/audio_data/cc0_ccby_sources.json.
 
 ## assets/audio/overhaul/combat/explosion_bang_cc0_01.wav
 - Author: rubberduck
