@@ -35,6 +35,9 @@ const TONES={
 }
 
 static func apply(material:ShaderMaterial, identity:String) -> bool:
+    if identity in ["M01","male01"]:
+        material.set_shader_parameter("high_nape",true)
+        material.set_shader_parameter("neck_rgb",Vector3(.51,.329,.22))
     if identity in ["M32","male32"]:
         material.set_shader_parameter("high_nape",true)
         material.set_shader_parameter("neck_rgb",Vector3(.616,.447,.361))
