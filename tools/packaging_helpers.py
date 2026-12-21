@@ -21,6 +21,9 @@ def runtime_asset_data(directory: Path):
         "missions": {"docs", "tests", "tools"},
     }
     entries = []
+    backgrounds = directory.parent / "game/ui/Backgrounds"
+    if backgrounds.is_dir():
+        entries.append((str(backgrounds), "game/ui/Backgrounds"))
     for path in sorted(directory.iterdir()):
         if path.is_dir() and path.name in {"combat_visual", "maps", "missions"}:
             destination = f"assets/{path.name}"

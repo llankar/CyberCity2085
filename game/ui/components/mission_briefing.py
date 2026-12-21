@@ -97,8 +97,10 @@ class MissionBriefingRenderer(CharacterSheetRenderer):
         self.assets = selected_support_assets(self.gs)
         self.lines = briefing_lines(self.gs, self.mission, self.facts)
         self.art = view._scene_art
-        self.image(self.art, Rect(0, 0, w, h))
-        arcade.draw_lrbt_rectangle_filled(0, w, 0, h, (1, 8, 14, 190))
+        from game.ui.deployment_art import mission_backdrop
+
+        self.image(mission_backdrop(self.mission), Rect(0, 0, w, h))
+        arcade.draw_lrbt_rectangle_filled(0, w, 0, h, (1, 8, 14, 145))
         self.header()
         from .briefing_scene import draw_scene
         from .briefing_squad import draw_squad, draw_support

@@ -37,3 +37,25 @@ def test_additional_ui_background_is_a_decodable_runtime_jpeg(name):
         assert image.format == "JPEG"
         assert image.width <= 1920 and image.height <= 1080
         image.load()
+
+def test_cybercity_mission_backdrops_are_reachable_and_packaged():
+    from game.ui.deployment_art import CITY_ART, mission_backdrop, mission_banner
+
+    entries = dict(runtime_asset_data(Path("assets")))
+    assert entries[str(CITY_ART)] == "game/ui/Backgrounds"
+    paths = set()
+    for title in ("Market", "Metro", "Corporate", "Industrial", "Night", "Desert"):
+        for i in range(64):
+            mission = SimpleNamespace(id=str(i), title=title,
+                                      battle_environment="wasteland" if title == "Desert" else "city")
+            path = mission_backdrop(mission)
+            assert path == mission_backdrop(mission)
+            if title == "Desert":
+                assert path.endswith(("(1).png", "(9).png", "(13).png"))
+            paths.add(Path(path))
+    assert paths == set(CITY_ART.glob("*.png"))
+    assert len(paths) == 17
+    for path in paths:
+        banner = mission_banner(str(path))
+        assert (banner.width, banner.height) == (840, 280)
+    assert mission_banner("missing-background.png") is None

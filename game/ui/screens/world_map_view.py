@@ -640,6 +640,15 @@ class MissionWorldMapView(GameView):
                     paragraph("OPEN OPERATIONS // " + " / ".join(
                         f"{option.title} (risk {option.risk_level})" for option in alternatives
                     ), 11)
+            from game.ui.deployment_art import mission_backdrop, mission_banner
+
+            banner = mission_banner(mission_backdrop(mission))
+            if banner is not None:
+                height = (right - left - 36) / 3
+                arcade.draw_texture_rect(
+                    banner, texture_rect(left + 17, y - height, right - 19, y)
+                )
+                y -= height + 12 * ui
             days = mission.duration_days if narrative else deployment_duration_days(self.game_state, mission)
             duration = f"{days} DAY" + ("S" if days != 1 else "")
             paragraph(
