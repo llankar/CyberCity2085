@@ -25,8 +25,8 @@ import zipfile
 
 
 REPO = Path(__file__).resolve().parent.parent
-CATALOG = REPO / "docs/audio/cc0_ccby_sources.json"
-RECEIPTS = REPO / "docs/audio/cc_import_receipts.json"
+CATALOG = REPO / "tools/audio_data/cc0_ccby_sources.json"
+RECEIPTS = REPO / "tools/audio_data/cc_import_receipts.json"
 CREDITS = REPO / "assets/audio/CREDITS_CC_AUDIO.md"
 
 
@@ -172,7 +172,7 @@ def save_receipts(receipts: dict) -> None:
         "",
         "The source code is under AGPL-3.0. Audio files listed below retain their own licenses.",
         "The files below were actually converted and installed; entries not present here",
-        "remain candidates in docs/audio/cc0_ccby_sources.json.",
+        "remain candidates in tools/audio_data/cc0_ccby_sources.json.",
         "",
     ]
     for asset in sorted(receipts["assets"], key=lambda x: x["path"]):

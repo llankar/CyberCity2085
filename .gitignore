@@ -11,3 +11,7 @@ work/
 assets/combat_visual/source_sheets/
 *.import
 *.uid
+
+# Generated references and review captures stay local.
+/docs/
+/assets/missions/docs/

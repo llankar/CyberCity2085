@@ -8,7 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_completed_review_covers_every_map_and_records_fallback_reasons(tmp_path):
-    manifest = ROOT / "docs/images/environment-art-review-windows/manifest.json"
+    manifest = tmp_path / "manifest.json"
+    manifest.write_bytes((ROOT / "tests/fixtures/environment_review.json").read_bytes())
     source = ROOT / "godot/combat_missions_ui/art/environment/environment_art.json"
     target = tmp_path / "environment_art.json"
     target.write_bytes(source.read_bytes())

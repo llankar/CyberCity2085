@@ -40,7 +40,7 @@ def render(engine, handoff, target, lead):
     return ok, log
 
 
-REVIEWS = Path(__file__).resolve().parents[1] / "docs/cinematic_arrival_review.csv"
+REVIEWS = Path(__file__).resolve().parents[1] / "tools/studio_data/cinematic_arrival_review.csv"
 
 
 def frame_notes(path):

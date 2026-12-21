@@ -27,7 +27,7 @@ class ImportSafetyTests(unittest.TestCase):
         self.assertEqual(audio.safe_relative("a/b.wav").as_posix(), "a/b.wav")
 
     def test_catalog_has_18_unique_cc0_sources_and_uninstalled_status(self):
-        manifest = json.loads((MODULE.parents[1] / "docs/audio/cc0_ccby_sources.json").read_text())
+        manifest = json.loads((MODULE.parents[1] / "tools/audio_data/cc0_ccby_sources.json").read_text())
         curated = manifest["kenney_curated"]
         self.assertEqual(len(curated), 18)
         self.assertEqual(len({x["relative_target"] for x in curated}), 18)

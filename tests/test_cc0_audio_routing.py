@@ -123,7 +123,7 @@ def test_zero_ap_auto_advance_is_silent():
 def test_no_audio_catalog_claims_unmaterialized_candidates_are_installed():
     root = Path(__file__).resolve().parents[1]
     import json
-    data = json.loads((root / "docs/audio/cc0_ccby_sources.json").read_text())
+    data = json.loads((root / "tools/audio_data/cc0_ccby_sources.json").read_text())
     assert all(x["distribution_status"] == "not_yet_converted" for x in data["kenney_curated"])
 
 
@@ -167,7 +167,7 @@ def test_godot_intentionally_keeps_nonsemantic_events_silent():
 def test_freesound_staging_is_distinct_from_committed_wavs():
     root = Path(__file__).resolve().parents[1]
     import json
-    data = json.loads((root / "docs/audio/cc0_ccby_sources.json").read_text())
+    data = json.loads((root / "tools/audio_data/cc0_ccby_sources.json").read_text())
     received = [
         entry for entry in data["sources"]
         if entry.get("received_original_sha256")

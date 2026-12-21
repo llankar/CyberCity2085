@@ -10,13 +10,13 @@ ART=ROOT/'godot/combat_missions_ui/art/environment'
 
 def test_every_map_has_reviewed_separate_art_and_an_honest_inventory():
     catalog=json.loads((ART/'environment_art.json').read_text())['maps']
-    review_dir = ROOT / 'docs/images/environment-art-review-windows'
-    review = json.loads((review_dir / 'manifest.json').read_text(encoding='utf-8'))
+    review = json.loads((ROOT / 'tests/fixtures/environment_review.json').read_text(encoding='utf-8'))
     reviewed_maps = [name for page in review['pages'] for name in page['maps']]
     assert review['review_status'] == 'PASS'
     assert len(reviewed_maps) == len(set(reviewed_maps)) == review['maps_reviewed']
     assert len(review['pages']) == review['pages_inspected']
-    assert all((review_dir / page['file']).is_file() for page in review['pages'])
+    assert len({page['file'] for page in review['pages']}) == 21
+    assert set(reviewed_maps) == set(catalog)
     surveys=list((ROOT/'assets/maps').glob('*.walls.json'))
     assert len(catalog)==len(surveys)==122
     for p in surveys:

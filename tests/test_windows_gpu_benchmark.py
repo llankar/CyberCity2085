@@ -24,7 +24,7 @@ def test_active_effects_benchmark_reports_a_separate_sample():
 
 
 def test_archived_windows_gpu_benchmark_is_native_and_complete():
-    report = json.loads((ROOT / "docs/reports/windows_gpu_benchmark_system.json").read_text(encoding="utf-8-sig"))
+    report = json.loads((ROOT / "tests/fixtures/windows_gpu_benchmark_system.json").read_text(encoding="utf-8-sig"))
     native = report["native"]
     system = report["system"]
     assert report["status"] == "PASS" and report["completion_marker"] is True

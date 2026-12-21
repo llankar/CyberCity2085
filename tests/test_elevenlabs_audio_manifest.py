@@ -3,7 +3,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / "docs" / "audio" / "elevenlabs_manifest.json"
+MANIFEST = ROOT / "tools" / "audio_data" / "elevenlabs_manifest.json"
 
 
 def test_downloaded_pilot_remains_outside_production_until_audition():
