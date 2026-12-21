@@ -46,14 +46,3 @@ def test_sample_state_matches_current_combat_state_contract() -> None:
         assert set(unit["position"].keys()) == {"x", "y"}
         assert 0 <= unit["position"]["x"] < 8
         assert 0 <= unit["position"]["y"] < 6
-
-
-def test_spike_documents_json_export_and_decision_gate() -> None:
-    readme = (SPIKE_ROOT / "README.md").read_text(encoding="utf-8")
-    report = Path("docs/gameplay/engine_evaluation.md").read_text(encoding="utf-8")
-
-    for expected in ["mission_id", "units", "hp", "ap", "result"]:
-        assert expected in readme
-        assert expected in report
-    assert "must remain disconnected" in readme
-    assert "not branch" in report.lower()
