@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_archived_scale_review_covers_122_maps_and_three_resolutions():
-    review = json.loads((ROOT / "docs/reports/entity_scale_review_windows.json").read_text(encoding="utf-8"))
+    review = json.loads((ROOT / "tests/fixtures/entity_scale_review_windows.json").read_text(encoding="utf-8"))
     assert review["status"] == "PASS"
     assert len(review["maps_reviewed"]) == len(set(review["maps_reviewed"])) == 122
     assert review["resolutions_rendered"] == ["1280x720", "1920x1080", "2560x1440"]

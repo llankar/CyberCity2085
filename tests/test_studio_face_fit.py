@@ -13,12 +13,8 @@ def test_fitted_cast_matches_released_portraits():
     root = Path(GODOT_COMBAT_PROJECT_DIR)
     table = (root / "scripts/studio_landmarks.gd").read_text(encoding="utf8")
     marks = dict(re.findall(r'"(\w+)": (\[.*?\])', table))
-    releases = (Path(__file__).parents[1] / "docs/cinematic_cast.md").read_text(encoding="utf8")
-    expected = {
-        gender + index for version, gender, index in
-        re.findall(r"^### v(\d+) - Arcade agent_(female|male)_(\d+)", releases, re.M)
-        if 320 <= int(version)
-    }
+    fixture = Path(__file__).parents[1] / "tests/fixtures/fitted_portraits.json"
+    expected = set(json.loads(fixture.read_text(encoding="utf8")))
     assert len(expected) >= 85
     assert expected <= marks.keys()
     for profile, data in marks.items():
@@ -60,7 +56,7 @@ def test_roster_tracks_arcade_equipment_and_fallbacks(tmp_path):
     import csv
     from tools.studio_roster_audit import inventory
 
-    with (Path(__file__).parents[1] / "docs/studio_roster.csv").open(encoding="utf8") as file:
+    with (Path(__file__).parents[1] / "tests/fixtures/studio_roster.csv").open(encoding="utf8") as file:
         rows = list(csv.DictReader(file))
     actual = list(inventory(tmp_path))
     fields = ("portrait", "role", "example", "primary", "sidearm", "profile")
