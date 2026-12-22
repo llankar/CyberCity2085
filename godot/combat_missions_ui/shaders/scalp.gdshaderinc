@@ -4,6 +4,7 @@ uniform bool iris_stripes=false;
 uniform bool amber_marks=false;
 uniform bool cheek_slash=false;
 uniform bool angular_temple=false;
+uniform bool samurai24=false;
 uniform bool swept_fade=false;
 // Rest coordinates in FacialLab units. Taper around the ears before shading the temples.
 vec3 short_hair(vec3 skin,vec3 p,vec3 dye,float fade,bool plaited) {
@@ -112,6 +113,14 @@ vec3 short_hair(vec3 skin,vec3 p,vec3 dye,float fade,bool plaited) {
         }
         dye=vec3(.074,.115,.121);
         if(!OUTPUT_IS_SRGB) dye=pow(dye,vec3(2.2));
+    }
+    if(samurai24) {
+        // A soft stubble bed under the individual whiskers, not across the lips.
+        float edge=-128.+.0065*p.x*p.x;
+        float beard=(1.-smoothstep(edge-17.,edge+23.,y))*smoothstep(-176.,-145.,y);
+        beard*=smoothstep(74.,101.,z+.69*abs(p.x))*smoothstep(3.,39.,z);
+        float chin=1.-smoothstep(16.,62.,abs(p.x));
+        skin*=mix(vec3(1.),vec3(.49,.47,.46),beard*(.35+.38*chin+.34*grain));
     }
     return mix(skin,dye*(.82+.24*grain),alpha);
 }

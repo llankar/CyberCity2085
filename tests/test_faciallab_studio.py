@@ -15,6 +15,7 @@ PORTRAITS = {
     "female09": ("Samurai-96", "Sniper-65", "Psi-10"),
     "female11": ("Samurai-23", "Sniper-51", "Psi-37"),
     "female15": ("Samurai-31", "Sniper-156", "Oracle"),
+    "male06": ("Samurai-24", "Sniper-32", "Psi-41"),
     "male05": ("Samurai-16", "Sniper-103", "Psi-14"),
     "male03": ("Samurai-20", "Sniper-18", "Psi-44"),
     "male02": ("Samurai-116", "Sniper-151", "Psi-20"),
@@ -110,6 +111,8 @@ def test_local_studio_asset(profile):
     if "FacialLabHead" not in nodes:
         pytest.skip("Local FacialLab export required, large GLBs excluded from source checkpoints")
     head = nodes["FacialLabHead"]
+    if profile == "male06":
+        assert {"Rain liner", "Raised collar", "Lock Atelier M06"} <= nodes.keys()
     if profile == "male05":
         assert {"Rain liner", "Raised collar", "Lock Atelier M05"} <= nodes.keys()
     if profile == "male03":
