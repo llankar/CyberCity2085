@@ -17,6 +17,10 @@ static func dress(model: MeshInstance3D, skin: ShaderMaterial, identity: String)
         model.set_meta("rest_squint_gain",.38)
     model.set_meta("studio_body",identity.left(1).to_upper()+identity.substr(1)+"Body")
     skin.shader = preload("res://shaders/studio_rebuilt.gdshader")
+    var relaxed := identity in ["female26","female50","female22"]
+    if relaxed:
+        model.set_meta("rest_squint_gain",.08)
+    skin.set_shader_parameter("relaxed",relaxed)
     skin.set_shader_parameter("eyes",Vector4(eyes[0],eyes[1],eyes[2],eyes[3]))
     skin.set_shader_parameter("hood",preload("res://scripts/neck.gd").apply(skin,identity))
     skin.set_shader_parameter("crop",true)

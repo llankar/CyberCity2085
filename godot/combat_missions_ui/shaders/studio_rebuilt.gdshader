@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode specular_disabled;
 #include "res://shaders/scalp.gdshaderinc"
 uniform vec4 eyes;
+uniform bool relaxed = false;
 uniform bool hood;
 uniform bool crop;
 uniform bool exposed_ears;
@@ -29,6 +30,16 @@ void fragment(){
     }
     ALBEDO=skin*.81;
     EMISSION=skin*(.32+.46*eye);
+    if(relaxed){
+        // Diffuse fill under the brow. The corneal glint follows the lid.
+        vec2 iris=delta*eyes.zw;
+        iris.x*=sign(UV.x*512.-eyes.x);
+        float glint=(1.-smoothstep(.6,2.4,length(iris+vec2(4.,3.))))*eye;
+        vec2 lower=(iris-vec2(0.,18.))/vec2(29.,13.);
+        ALBEDO=skin*.72;
+        EMISSION=skin*(vec3(.60,.55,.53)+.36*eye)+vec3(.68,.76,.8)*glint;
+        EMISSION+=vec3(.08,.06,.05)*exp(-dot(lower,lower))*smoothstep(55.,90.,z);
+    }
     if(hood){
         float shade=neck_weight(neck_coord);
         NORMAL=normalize(mix(NORMAL,neck_normal,shade));
