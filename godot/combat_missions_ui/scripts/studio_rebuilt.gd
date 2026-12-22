@@ -20,6 +20,8 @@ static func dress(model: MeshInstance3D, skin: ShaderMaterial, identity: String)
     var relaxed := identity in ["female26","female50","female22"]
     if relaxed:
         model.set_meta("rest_squint_gain",.08)
+        var tint: Array=extra.get("iris_tint",[1.,1.,1.])
+        skin.set_shader_parameter("iris_tint",Vector3(tint[0],tint[1],tint[2]))
     skin.set_shader_parameter("relaxed",relaxed)
     skin.set_shader_parameter("eyes",Vector4(eyes[0],eyes[1],eyes[2],eyes[3]))
     skin.set_shader_parameter("hood",preload("res://scripts/neck.gd").apply(skin,identity))

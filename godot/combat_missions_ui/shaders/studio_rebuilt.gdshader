@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode specular_disabled;
+uniform vec3 iris_tint = vec3(1.);
 #include "res://shaders/scalp.gdshaderinc"
 uniform vec4 eyes;
 uniform bool relaxed = false;
@@ -34,6 +35,9 @@ void fragment(){
         // Diffuse fill under the brow. The corneal glint follows the lid.
         vec2 iris=delta*eyes.zw;
         iris.x*=sign(UV.x*512.-eyes.x);
+        float ring=smoothstep(3.,5.,length(iris))*(1.-smoothstep(9.,12.,length(iris)));
+        ring*=1.-smoothstep(5.,9.,abs(iris.y));
+        skin*=mix(vec3(1.),iris_tint,.74*ring*eye*smoothstep(55.,90.,z));
         float glint=(1.-smoothstep(.6,2.4,length(iris+vec2(4.,3.))))*eye;
         vec2 lower=(iris-vec2(0.,18.))/vec2(29.,13.);
         ALBEDO=skin*.72;
