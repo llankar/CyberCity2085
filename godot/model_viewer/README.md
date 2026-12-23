@@ -151,3 +151,12 @@ The focused Chrome Medic First Aid run passed in Godot 4.6.3 on Convoy Crossing.
 Chrome Medic produced 108 profile samples under Godot 4.8. The review sheet in work/tripo-agents/chrome-medic-profile/review.jpg shows the coat approaching the thigh in the kneeling poses. The equipped review candidate carries the existing catalogue medical case. The First Aid mission test confirms MedicalAid and case visibility in work/tripo-agents/chrome-medic-first-aid/first-aid-equipped.log. The handle contact remains to be reviewed close-up.
 The close MedicalAid sequence showed the original case pointing into the forearm. The alternate pose aligns the case downward and renders the label clearly, but the fingers still penetrate the case. Compare MedicalAid-03.png in work/tripo-agents/chrome-medic-case-close and chrome-medic-case-down-close. Neither placement has visual grip acceptance.
 Lowering the Chrome Medic case by 24 mm clears most of the glove in the sampled kneeling pose. One finger still overlaps the case face and handle contact remains unclear. The equipped First Aid mission check passed with the clearance candidate. See work/tripo-agents/chrome-medic-case-clearance-close and chrome-medic-clearance-mission/mission.log.
+
+For a character expected to be closed, run Blender with
+`--factory-startup --python-exit-code 1 -P godot/model_viewer/check_glb_topology.py -- output.glb`.
+The check welds coincident positions in memory before counting open edges,
+edges shared by more than two faces, wire edges and degenerate faces.
+The cleaned Armored Vanguard and Chrome Medic GLBs passed. The uncorrected
+Chrome Medic reduction failed with two boundary edges and one branch edge.
+Logs are in `work/tripo-agents/topology-clean-pair.log` and
+`work/tripo-agents/topology-open-negative.log`.
