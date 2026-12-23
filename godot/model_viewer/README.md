@@ -224,3 +224,4 @@ passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
 - Psi has a front T-pose reference from its Arcade portrait. The energy orb remains a separate effect. See work/tripo-agents/agent-psi-pose-t.png.
 - Psi started Tripo generation under the existing sharing-only setting. Export and native validation remain pending.
 - Samurai has an inspected front T-pose reference from its Arcade portrait. See work/tripo-agents/agent-samurai-pose-t.png.
+- Samurai started Tripo generation under the existing sharing-only setting. Export and native validation remain pending.
