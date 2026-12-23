@@ -220,3 +220,4 @@ passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
 - Redline Runner passed equipped action selection, conditional prop visibility and muzzle projection on Convoy Crossing. See work/tripo-agents/squad-review-redline-equipped/actions.log.
 - Redline Runner aligned attachment review passed both native clip checks across 18 captured poses. Hand contact and equipped mission validation of this variant remain open.
 - Redline Runner aligned attachments passed all four equipped Convoy Crossing checks. See work/tripo-agents/squad-review-redline-equipped/aligned/actions.log.
+- The existing Aegis catalogue model was captured as a visual reference for the pending new generation. Its native preview reported 21,553 triangles and seven clips. See work/tripo-agents/aegis-catalogue-reference.
