@@ -88,3 +88,20 @@ Godot_v4.6.3-stable_win64_console.exe --headless --log-file "$review/review-ten-
 Le résultat `PORTABLE_ACTORS` doit correspondre au nombre de modèles indexés.
 Le test attend neuf actions par agent. Les fichiers gardent les noms des
 identifiants du catalogue afin de permettre un essai isolé dans le jeu.
+
+Les captures de déploiement des dix agents sur Convoy Crossing se trouvent
+dans `work/tripo-agents/squad-review-one`, `squad-review-two` et
+`squad-review-three`. Chaque dossier contient le handoff, les captures et
+le journal du test. Pour rejouer une capture sous Godot 4.6.3, utiliser le
+catalogue isolé du premier dossier et le handoff du groupe à revoir.
+
+```powershell
+$review = (Resolve-Path work/tripo-agents).Path
+$group = "$review/squad-review-two"
+$env:CYBERCITY_TEST_ACTOR_ROOT = "$review/squad-review-one/actors_3d"
+Godot_v4.6.3-stable_win64_console.exe --log-file "$group/mission.log" --path godot/combat_missions_ui --script res://tests/native_squad_silhouette_capture.gd -- "$group/handoff.json" $group
+```
+
+Le journal doit confirmer chaque identifiant exact et afficher
+`NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS`. Examiner `close.png` pour vérifier
+les silhouettes et les couleurs à distance de jeu.
