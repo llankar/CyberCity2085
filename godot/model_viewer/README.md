@@ -138,3 +138,12 @@ budget, UVs and material slots. Review the exported topology and textures
 before rigging. A smoke run reduced the cleaned Armored Vanguard mesh from
 23,986 to 12,000 triangles, recorded in `work/tripo-agents/reduction-smoke.log`.
 The heat-weighted close view confirms the cleaner face and collar during Shoot. Raising the pistol and muzzle by 33 mm in the firing pose increased penetration into the glove, so the trial was discarded. See work/tripo-agents/squad-review-armored-heat/Shoot.png and armored-vanguard-heat-raised-review/Shoot.png.
+
+### Chrome Medic
+
+The 4K Tripo source was reduced locally from 4,928,676 to 23,999 triangles.
+A localized edge collapse left 23,996 triangles. Blender bone heat weighted
+all 18,865 imported vertices. Godot 4.8 loaded the 12 retargeted clips and
+captured poses in `work/tripo-agents/chrome-medic-local-actions`. The Walk
+sample retains the character's colors and silhouette. The coat overlap,
+equipped motions and native mission review remain open.
