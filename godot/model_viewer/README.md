@@ -168,3 +168,4 @@ in Blender. The default length limit is 0.0005 in mesh units. The script
 checks that the repaired surface is closed before export. Reimport
 the output with the topology checker. The Chrome Medic repeat run
 passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
+- Heavy Breacher: 24,000 triangles after local reduction, closed topology, and 16,686 weighted vertices. Godot 4.6.3 imported all 12 clips. Review captures and logs are under work/tripo-agents/heavy-breacher-local-actions. In-mission movement and attachment validation remain pending.
