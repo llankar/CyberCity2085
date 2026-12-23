@@ -17,3 +17,22 @@ Godot_v4.8-stable_win64_console.exe --headless --path godot/model_viewer --scrip
 ```
 
 Résultat attendu `MODEL_VIEWER_SMOKE_OK`.
+
+## Transférer les mouvements de CyberCity sur le soldat Mixamo
+
+Le script Python utilise NumPy et SciPy. Le donneur est le personnage Rigify
+du catalogue CyberCity. La cible est le GLB Tripo riggé en Mixamo, sans clips
+à conserver. Le résultat garde le maillage, la peau et les textures de la
+cible et ajoute les douze clips destinés à la revue.
+
+```powershell
+python godot/model_viewer/retarget_rigify.py 'E:/CyberCity2085-3d-runtime/generated/phase2/support167/human.glb' 'D:/Downloads/futuristic soldier 3d model.glb' work/model-viewer/soldat-animations-cybercity.glb
+Godot_v4.8-stable_win64_console.exe --headless --path godot/model_viewer --script res://retarget_test.gd -- work/model-viewer/soldat-animations-cybercity.glb
+& .\godot\model_viewer\Open-ModelViewer.ps1 -Model work/model-viewer/soldat-animations-cybercity.glb
+```
+
+Le test natif doit afficher `RETARGET_NATIVE_OK 12`. Pour produire une image
+par clip, lancer la même commande de test sans `--headless` et ajouter un
+dossier de capture existant après le chemin du GLB. Les captures échantillonnent
+une pose par clip. Vérifier en mouvement les appuis, les pans du manteau et
+la prise des accessoires avant de promouvoir le modèle dans le catalogue.
