@@ -207,3 +207,4 @@ passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
 - Twin Blade Adept passed the native two-blade visibility checks on Convoy Crossing with both the baseline review props and the violet blade material. Grip contact and blade clearance through the movement remain open.
 - Veteran Inquisitor passed the equipped Convoy Crossing action check. Dreadlock Rifle has an inspected T-pose reference from the Arcade portrait. Grip and accessory artwork remain pending.
 - Veteran Inquisitor joins the 22-agent native review catalogue, which recognizes 198 actions. Dreadlock Rifle entered Tripo generation under the existing sharing-only setting.
+- Hooded Psion has an inspected T-pose reference. Two Twin Blade Adept finger-flexion probes passed native pose loading but did not close the hands around both handles in the reviewed pose.
