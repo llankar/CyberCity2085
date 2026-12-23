@@ -84,6 +84,6 @@ $review = (Resolve-Path work/tripo-agents).Path
 Godot_v4.6.3-stable_win64_console.exe --headless --log-file "$review/review-three-engine46.log" --path godot/combat_missions_ui --script res://tests/portable_actor_catalogue_regression.gd -- "$review/combat-review" "$review/combat-review-index.json"
 ```
 
-Résultat attendu `PORTABLE_ACTORS 3/3` et
-`PORTABLE_AGENT_AND_SUPPORT_ACTIONS 27`. Les fichiers gardent les noms des
+Le résultat `PORTABLE_ACTORS` doit correspondre au nombre de modèles indexés.
+Le test attend neuf actions par agent. Les fichiers gardent les noms des
 identifiants du catalogue afin de permettre un essai isolé dans le jeu.
