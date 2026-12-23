@@ -227,3 +227,4 @@ passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
 - Samurai started Tripo generation under the existing sharing-only setting. Export and native validation remain pending.
 - Psi exported a textured 4K GLB. Godot 4.6.3 loaded its 4,903,486-triangle static mesh and reported invalid source tangents. See work/tripo-agents/agent-psi-source-static.log. The optimized mesh still needs validation.
 - Psi reduced to 24,000 triangles, passed the Blender closed topology check and loaded in Godot 4.6.3 without the source tangent diagnostic. Rig and game review remain pending.
+- Samurai exported a textured 4K GLB and loaded in Godot 4.6.3 with 4,991,868 triangles. Godot reported invalid source tangents. The optimized mesh and rig remain under review.
