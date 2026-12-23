@@ -194,3 +194,4 @@ passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
 - Cyber Doc generation has started from the inspected T-pose reference. Drone Handler is still rendering in the same agent batch.
 - Twin Blade Adept has an inspected front T-pose reference from the game portrait, with the two blades kept external to the character mesh. Cyber Doc has draft landmarks for its asymmetric arms.
 - Drone Handler exported as a 4K GLB and passed its native source preview at 4,983,810 triangles. Veteran Inquisitor has an inspected T-pose reference with its asymmetric cybernetic arm. See work/tripo-agents.
+- Drone Handler has a repaired closed mesh with 23,996 triangles and all 20,370 vertices weighted. Godot 4.6.3 passed 108 sampled poses across 12 clips. The drone accessory and mission review are pending.
