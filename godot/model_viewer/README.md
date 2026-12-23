@@ -209,3 +209,4 @@ passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
 - Veteran Inquisitor joins the 22-agent native review catalogue, which recognizes 198 actions. Dreadlock Rifle entered Tripo generation under the existing sharing-only setting.
 - Hooded Psion has an inspected T-pose reference. Two Twin Blade Adept finger-flexion probes passed native pose loading but did not close the hands around both handles in the reviewed pose.
 - Hooded Psion generation started from its prepared T-pose under the existing sharing-only setting. Dreadlock Rifle was still rendering.
+- Redline Runner has an inspected T-pose reference for its next Tripo generation. Dreadlock Rifle and Hooded Psion have draft anatomical landmarks for the rig pass.
