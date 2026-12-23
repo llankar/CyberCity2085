@@ -181,3 +181,4 @@ passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
 - Yellow Strike entered Tripo generation using its prepared T-pose reference and the existing sharing-only setting. The export and native animation review are pending.
 - Heavy Breacher across-palm grip candidate passed four equipped Convoy Crossing action captures in Godot 4.6.3. See work/tripo-agents/squad-review-heavy-breacher-across-palm. Close-up artistic contact review remains open.
 - Red Enforcer generation started from its prepared T-pose reference in Tripo while the Yellow Strike export was pending. Both assets remain under agent review.
+- Yellow Strike source exported as a textured 4K GLB and loaded in Godot 4.6.3 with 4,993,934 triangles. Source capture and reduction log are under work/tripo-agents. Its native rig and animation review remain pending.
