@@ -200,3 +200,4 @@ passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
 - Cyber Doc passed topology, weighting and 108 native poses across 12 clips. The asymmetric arm fit and coat need visual action review, followed by mission verification.
 - Cyber Doc passed the native Convoy Crossing First Aid scenario, with exact actor loading, MedicalAid selection and the expected treatment effect. The first run lacked the map path. See work/tripo-agents/cyber-doc-first-aid/actions-retry.log.
 - The 20-agent native review catalogue loads every exported actor and recognizes 180 actions. Veteran Inquisitor generation started under the existing sharing-only setting.
+- Twin Blade Adept source exported as a 4K GLB and passed its native Godot 4.6.3 preview at 4,874,672 triangles. Local reduction, weighting and dual-prop review remain open.
