@@ -137,3 +137,4 @@ The script welds coincident vertices before decimation and checks the triangle
 budget, UVs and material slots. Review the exported topology and textures
 before rigging. A smoke run reduced the cleaned Armored Vanguard mesh from
 23,986 to 12,000 triangles, recorded in `work/tripo-agents/reduction-smoke.log`.
+The heat-weighted close view confirms the cleaner face and collar during Shoot. Raising the pistol and muzzle by 33 mm in the firing pose increased penetration into the glove, so the trial was discarded. See work/tripo-agents/squad-review-armored-heat/Shoot.png and armored-vanguard-heat-raised-review/Shoot.png.
