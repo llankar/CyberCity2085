@@ -193,3 +193,4 @@ passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
 - Cyber Doc has an inspected front T-pose reference that preserves its asymmetric cybernetic arm, ready for the next Tripo generation.
 - Cyber Doc generation has started from the inspected T-pose reference. Drone Handler is still rendering in the same agent batch.
 - Twin Blade Adept has an inspected front T-pose reference from the game portrait, with the two blades kept external to the character mesh. Cyber Doc has draft landmarks for its asymmetric arms.
+- Drone Handler exported as a 4K GLB and passed its native source preview at 4,983,810 triangles. Veteran Inquisitor has an inspected T-pose reference with its asymmetric cybernetic arm. See work/tripo-agents.
