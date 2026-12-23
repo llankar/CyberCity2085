@@ -192,3 +192,4 @@ passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
 - Red Enforcer revised grips passed four equipped Convoy Crossing actions, exact actor selection and muzzle projection in Godot 4.6.3. See work/tripo-agents/squad-review-red-enforcer-aligned.
 - Cyber Doc has an inspected front T-pose reference that preserves its asymmetric cybernetic arm, ready for the next Tripo generation.
 - Cyber Doc generation has started from the inspected T-pose reference. Drone Handler is still rendering in the same agent batch.
+- Twin Blade Adept has an inspected front T-pose reference from the game portrait, with the two blades kept external to the character mesh. Cyber Doc has draft landmarks for its asymmetric arms.
