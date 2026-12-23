@@ -89,9 +89,9 @@ Le résultat `PORTABLE_ACTORS` doit correspondre au nombre de modèles indexés.
 Le test attend neuf actions par agent. Les fichiers gardent les noms des
 identifiants du catalogue afin de permettre un essai isolé dans le jeu.
 
-Les captures de déploiement des dix agents sur Convoy Crossing se trouvent
-dans `work/tripo-agents/squad-review-one`, `squad-review-two` et
-`squad-review-three`. Chaque dossier contient le handoff, les captures et
+Les captures de déploiement des onze agents sur Convoy Crossing se trouvent
+dans `work/tripo-agents/squad-review-one`, `squad-review-two`,
+`squad-review-three` et `squad-review-four`. Chaque dossier contient le handoff, les captures et
 le journal du test. Pour rejouer une capture sous Godot 4.6.3, utiliser le
 catalogue isolé du premier dossier et le handoff du groupe à revoir.
 
