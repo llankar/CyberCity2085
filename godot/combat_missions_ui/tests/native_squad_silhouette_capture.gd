@@ -5,7 +5,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--boundary-aircraft", "--depth-fog", "--vehicle-parking", "--squad-angles", "--wreck-surfaces", "--impact-chassis", "--individual", "--recovery-wreck", "--recruit-robots"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--boundary-aircraft", "--depth-fog", "--vehicle-parking", "--squad-angles", "--wreck-surfaces", "--impact-chassis", "--individual", "--recovery-wreck", "--recruit-robots", "--agent-actions"]),
 		"Expected handoff path, evidence directory and optional visual check")
 	var output := args[1]
 	root.size = Vector2i(1920,1080)
@@ -143,6 +143,9 @@ func run() -> void:
 	assert(root.get_texture().get_image().save_png(output.path_join("close.png")) == OK)
 	if "--individual" in args:
 		await capture_individual_models(combat, output)
+	if "--agent-actions" in args and not await capture_agent_actions(combat, output):
+		quit(1)
+		return
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	var viewport: SubViewport = field._environment_view
 	var rendering_rid := viewport.get_viewport_rid()
@@ -179,6 +182,39 @@ func run() -> void:
 		return
 	print("NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS")
 	quit()
+
+func capture_agent_actions(combat, output: String) -> bool:
+	const CLIPS := {"move": "Walk", "cover": "CoverStudy", "fire": "Shoot", "melee": "Melee"}
+	var field = combat._battlefield
+	var captured_agents := 0
+	for index in combat.player_units.size():
+		var unit: Dictionary = combat.player_units[index]
+		if not str(unit.visual_asset).begins_with("agent_"):
+			continue
+		captured_agents += 1
+		var key := "p%d" % index
+		var token = combat._unit_tokens[key]
+		var player: AnimationPlayer = field.actor_animation_player(key)
+		combat._camera.position = field.cell_to_world(unit.position) - Vector2(0, 60)
+		combat._camera.force_update_scroll()
+		var toward: Vector2 = field.cell_to_world(unit.position + Vector2i.RIGHT)
+		for action: String in CLIPS:
+			token.play_action(action, toward)
+			field.sync_environment_actor(combat._unit_tokens, key)
+			if player == null or player.assigned_animation != CLIPS[action]:
+				push_error("Missing agent animation: %s/%s" % [unit.visual_asset, CLIPS[action]])
+				return false
+			player.advance(0.0)
+			player.seek(player.current_animation_length * 0.4, true)
+			player.pause()
+			await RenderingServer.frame_post_draw
+			var path := output.path_join("%s-%s.png" % [unit.visual_asset, CLIPS[action]])
+			if root.get_texture().get_image().save_png(path) != OK:
+				push_error("Could not save agent animation capture: " + path)
+				return false
+			print("NATIVE_AGENT_ACTION ", unit.visual_asset, " ", CLIPS[action])
+	return captured_agents > 0
+
 
 func check_ally_lower_cutaway(combat) -> void:
 	var field = combat._battlefield

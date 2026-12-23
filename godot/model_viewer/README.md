@@ -105,3 +105,8 @@ Godot_v4.6.3-stable_win64_console.exe --log-file "$group/mission.log" --path god
 Le journal doit confirmer chaque identifiant exact et afficher
 `NATIVE_SQUAD_SILHOUETTE_CAPTURE_PASS`. Examiner `close.png` pour vérifier
 les silhouettes et les couleurs à distance de jeu.
+
+Ajouter `--agent-actions` après `$group` pour capturer la marche, la couverture,
+le tir et la mêlée de chaque agent du handoff. Le journal `NATIVE_AGENT_ACTION`
+confirme le clip sélectionné par le moteur de combat. Les prises nécessitent
+un scénario qui équipe effectivement les agents.
