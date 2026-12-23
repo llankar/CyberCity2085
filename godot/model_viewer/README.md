@@ -196,3 +196,4 @@ passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
 - Drone Handler exported as a 4K GLB and passed its native source preview at 4,983,810 triangles. Veteran Inquisitor has an inspected T-pose reference with its asymmetric cybernetic arm. See work/tripo-agents.
 - Drone Handler has a repaired closed mesh with 23,996 triangles and all 20,370 vertices weighted. Godot 4.6.3 passed 108 sampled poses across 12 clips. The drone accessory and mission review are pending.
 - The 19-agent native catalogue passes in Godot 4.6.3 with 171 recognized actions. Twin Blade Adept entered the Tripo queue under the existing sharing-only setting.
+- Cyber Doc exported a textured 4K GLB and passed its native source preview at 4,993,758 triangles. Drone Handler passed four native Convoy Crossing body animations. The separate drone remains pending.
