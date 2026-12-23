@@ -39,6 +39,7 @@ func run() -> void:
 	var token = load("res://scripts/unit_visual.gd").new()
 	root.add_child(token)
 	token.visual_key = "agent_diverse_08_holo_hacker"
+	token.unit_data = {"hp": 100, "max_hp": 100}
 	token.position = battlefield.iso_origin + battlefield._u_axis * actor_uv.x + battlefield._v_axis * actor_uv.y
 
 	var mission = load("res://scripts/combat_mission_ui.gd").new()
@@ -58,9 +59,16 @@ func run() -> void:
 		quit(1)
 		return
 
+	var psi_equipment: Array = actor.get_meta("psi_equipment", [])
+	var passed: bool = actor.visible and actor.get_meta("catalogue_model_key", "") == "individual/" + token.visual_key
+	passed = passed and (not OS.has_environment("CYBERCITY_TEST_REQUIRE_PSI_EQUIPMENT") or not psi_equipment.is_empty())
+	for prop: Node3D in psi_equipment:
+		passed = passed and not prop.visible
 	mission._visual_self_effect("psi")
 	battlefield.sync_environment_actors(mission._unit_tokens, "p0")
-	var passed := player.current_animation == "PsiCast"
+	passed = passed and player.current_animation == "PsiCast"
+	for prop: Node3D in psi_equipment:
+		passed = passed and prop.visible
 	passed = passed and player.get_animation("PsiCast").loop_mode == Animation.LOOP_NONE
 	var effects: Array = mission._visual_fx.effects
 	passed = passed and effects.size() == 1 and effects[0].kind == "psi" and effects[0].from == token.position
@@ -78,6 +86,17 @@ func run() -> void:
 		player.play("PsiCast")
 	player.advance(player.current_animation_length + 0.1)
 	passed = passed and player.current_animation == "Idle"
+	for prop: Node3D in psi_equipment:
+		passed = passed and not prop.visible
+	if not psi_equipment.is_empty():
+		mission._visual_self_effect("psi")
+		battlefield.sync_environment_actors(mission._unit_tokens, "p0")
+		token.play_action("fire")
+		battlefield.sync_environment_actors(mission._unit_tokens, "p0")
+		passed = passed and player.current_animation == "Shoot"
+		for prop: Node3D in psi_equipment:
+			passed = passed and not prop.visible
+		print("PSI_EQUIPMENT_VISIBILITY ", "PASS" if passed else "FAIL")
 	var drawn: Array = actor.get_meta("drawn_equipment", [])
 	var holstered: Array = actor.get_meta("holstered_equipment", [])
 	if not drawn.is_empty() or not holstered.is_empty():
