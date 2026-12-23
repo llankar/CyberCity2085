@@ -212,3 +212,4 @@ passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
 - Redline Runner has an inspected T-pose reference for its next Tripo generation. Dreadlock Rifle and Hooded Psion have draft anatomical landmarks for the rig pass.
 - Dreadlock Rifle exported a textured 4K GLB and passed its native source preview at 4,922,840 triangles. Local reduction and native rig review remain pending.
 - Dreadlock Rifle passed closed topology, all 20,270 vertex weights and 108 native poses over 12 clips. Redline Runner generation has started. Equipped mission and artistic reviews remain open.
+- Hooded Psion exported as a textured 4K GLB and passed its native source preview at 4,935,942 triangles. Dreadlock Rifle joins the 23-agent catalogue, which recognizes 207 actions.
