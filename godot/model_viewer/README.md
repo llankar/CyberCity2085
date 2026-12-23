@@ -189,3 +189,5 @@ passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
 - Red Enforcer passed four equipped Convoy Crossing actions. Close-ups expose grip offsets that need refinement. Drone Handler has an inspected T-pose reference from the game portrait, with its drone left as a separate prop. See work/tripo-agents.
 - Drone Handler is queued in Tripo under the existing sharing-only setting. The export, rig and native review are pending.
 - Red Enforcer aligned-prop and finger-flexion candidates passed two clips at nine sampled poses each in Godot 4.6.3. See work/tripo-agents/red-enforcer-aligned-curl. Equipped mission and artistic hand review remain open.
+- Red Enforcer revised grips passed four equipped Convoy Crossing actions, exact actor selection and muzzle projection in Godot 4.6.3. See work/tripo-agents/squad-review-red-enforcer-aligned.
+- Cyber Doc has an inspected front T-pose reference that preserves its asymmetric cybernetic arm, ready for the next Tripo generation.
