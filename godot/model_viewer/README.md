@@ -229,3 +229,4 @@ passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
 - Psi reduced to 24,000 triangles, passed the Blender closed topology check and loaded in Godot 4.6.3 without the source tangent diagnostic. Rig and game review remain pending.
 - Samurai exported a textured 4K GLB and loaded in Godot 4.6.3 with 4,991,868 triangles. Godot reported invalid source tangents. The optimized mesh and rig remain under review.
 - Psi and Samurai join the 27-agent native review catalogue. Godot 4.6.3 loaded all 27 models and recognized 243 action mappings. Both new rigs have full vertex coverage and 108 captured poses each. Equipped mission and artistic acceptance remain pending.
+- Psi and Samurai passed exact native selection, depth picking and four body clips each on Convoy Crossing. Psi also passed the targeted PsiCast effect and idle-return check. Evidence is in work/tripo-agents/squad-review-psi-samurai. Equipped review remains open.
