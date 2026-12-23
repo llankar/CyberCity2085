@@ -276,3 +276,13 @@ Le test echantillonne 17 poses sur chacun des 12 clips et verifie les transforma
 - Trench Sniper boundary overlays locate the four largest remaining groups around the coat pockets and in the hair. Godot rendered four views of the rigged mesh with the weld diagnostics overlaid. See work/tripo-agents/trench-sniper-topology-review/boundary-localization.jpg.
 - Trench Sniper boundary motion was measured across 68 sampled poses. A localized pocket weight adjustment reduced peak edge extension from 18.3 and 24.4 mm to 6.6 and 19.8 mm. Godot passed all 12 clips. The second pocket still needs refinement. See work/tripo-agents/trench-sniper-topology-review/pocket.
 - Trench Sniper right-pocket refinement removed stray arm and shoulder weighting from the affected neighborhood. Peak sampled edge extension fell from 19.8 mm to 5.5 mm on that seam. The revised candidate passed 12 clips and four Convoy Crossing actions. See work/tripo-agents/trench-sniper-topology-review/pocket-refined.
+
+### Reparation des petites ouvertures
+
+Le script Blender ferme uniquement les cycles de bord fermes de faible etendue sur le corps skine. Il conserve les ouvertures plus larges pour revue et refuse de produire un fichier si aucune fermeture n est possible.
+
+```powershell
+blender -b --factory-startup --python-exit-code 1 --python godot/model_viewer/repair_compact_mesh_boundaries.py -- source-rigged.glb candidate-rigged.glb --max-extent 0.014
+```
+
+Le lot de six candidats a passe le reimport Blender et 72 clips dans Godot 4.6.3. Les sources d origine restent disponibles pour comparer l apparence et les accessoires.
