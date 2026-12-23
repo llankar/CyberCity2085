@@ -263,3 +263,4 @@ Godot_v4.6.3-stable_win64_console.exe --headless --log-file work/tripo-agents/cy
 ```
 
 Le test echantillonne 17 poses sur chacun des 12 clips et verifie les transformations des os et des accessoires. Le catalogue de revue a passe 324 clips et 5 508 poses. Les collisions et la qualite visuelle se verifient sur les captures et en mission.
+- All 27 consolidated agents now have native Idle, Walk and CoverStudy comparison captures paired with their Arcade references. The 81 captures and three reviewed comparison sheets document silhouette, colour and coverage follow-up in work/tripo-agents/combat-review-twenty-seven-consolidated/visual-review.
