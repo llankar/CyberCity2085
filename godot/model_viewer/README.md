@@ -210,3 +210,4 @@ passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
 - Hooded Psion has an inspected T-pose reference. Two Twin Blade Adept finger-flexion probes passed native pose loading but did not close the hands around both handles in the reviewed pose.
 - Hooded Psion generation started from its prepared T-pose under the existing sharing-only setting. Dreadlock Rifle was still rendering.
 - Redline Runner has an inspected T-pose reference for its next Tripo generation. Dreadlock Rifle and Hooded Psion have draft anatomical landmarks for the rig pass.
+- Dreadlock Rifle exported a textured 4K GLB and passed its native source preview at 4,922,840 triangles. Local reduction and native rig review remain pending.
