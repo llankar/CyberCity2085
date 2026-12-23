@@ -9,8 +9,8 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	if args.is_empty():
-		push_error("Pass the retargeted GLB and optionally a capture directory.")
+	if args.is_empty() or args.size() > 3 or (args.size() == 3 and args[2] != "--sequence"):
+		push_error("Pass the retargeted GLB, optionally a capture directory and --sequence.")
 		quit(2)
 		return
 	var viewer := VIEWER.instantiate()
@@ -35,6 +35,7 @@ func run() -> void:
 		quit(1)
 		return
 	var player: AnimationPlayer = viewer.players.front()
+	var capture_sequence := args.size() == 3
 	var passed := true
 	for clip in CLIPS:
 		if not player.has_animation(clip):
@@ -64,7 +65,21 @@ func run() -> void:
 			push_error("The clip has tracks but does not move the skeleton: " + clip)
 			passed = false
 		print("RETARGET_CLIP ", clip, " ", animation.get_track_count(), " tracks")
-		if args.size() > 1:
+		if capture_sequence:
+			for frame in 9:
+				player.seek(animation.length * frame / 8.0, true)
+				skeleton.force_update_all_bone_transforms()
+				for index in skeleton.get_bone_count():
+					if not skeleton.get_bone_global_pose(index).is_finite():
+						push_error("Non-finite bone pose in %s, sample %d, bone %s"
+							% [clip, frame, skeleton.get_bone_name(index)])
+						passed = false
+				await process_frame
+				await RenderingServer.frame_post_draw
+				var path := args[1].path_join("%s-%02d.png" % [clip, frame])
+				var result := root.get_texture().get_image().save_png(path)
+				passed = passed and result == OK
+		elif args.size() > 1:
 			await process_frame
 			await RenderingServer.frame_post_draw
 			var result := root.get_texture().get_image().save_png(args[1].path_join(clip + ".png"))
