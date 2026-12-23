@@ -215,3 +215,8 @@ passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
 - Hooded Psion exported as a textured 4K GLB and passed its native source preview at 4,935,942 triangles. Dreadlock Rifle joins the 23-agent catalogue, which recognizes 207 actions.
 - Hooded Psion passed closed topology, all 19,008 vertex weights and 108 native poses across 12 clips. Its asymmetric arm, coat and psionic mission action still need visual review.
 - Redline Runner exported as a 4K GLB and passed its native preview at 4,966,278 triangles. Hooded Psion joins the 24-agent catalogue, which recognizes 216 actions.
+- Redline Runner joins the 25-agent native review catalogue. Godot 4.6.3 recognized 225 actions with no missing actor lighting layers. Equipped and artistic acceptance remain open. See work/tripo-agents/combat-review-twenty-five/engine46.log.
+- Redline Runner passed four body animation checks on Convoy Crossing in Godot 4.6.3. See work/tripo-agents/squad-review-redline-runner/actions.log. Equipped review remains open.
+- Redline Runner passed equipped action selection, conditional prop visibility and muzzle projection on Convoy Crossing. See work/tripo-agents/squad-review-redline-equipped/actions.log.
+- Redline Runner aligned attachment review passed both native clip checks across 18 captured poses. Hand contact and equipped mission validation of this variant remain open.
+- Redline Runner aligned attachments passed all four equipped Convoy Crossing checks. See work/tripo-agents/squad-review-redline-equipped/aligned/actions.log.
