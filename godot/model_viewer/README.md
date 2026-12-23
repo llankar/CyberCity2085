@@ -169,3 +169,4 @@ checks that the repaired surface is closed before export. Reimport
 the output with the topology checker. The Chrome Medic repeat run
 passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
 - Heavy Breacher: 24,000 triangles after local reduction, closed topology, and 16,686 weighted vertices. Godot 4.6.3 imported all 12 clips. Review captures and logs are under work/tripo-agents/heavy-breacher-local-actions. In-mission movement and attachment validation remain pending.
+- The 16-agent review catalogue passes the Godot 4.6.3 portable actor test with 144 recognized actions and no missing actor lighting layers. Heavy Breacher still needs elbow deformation and equipped hand review. The 108 sampled profile poses and contact sheet are in work/tripo-agents/heavy-breacher-profile.
