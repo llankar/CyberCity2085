@@ -161,3 +161,10 @@ Chrome Medic reduction failed with two boundary edges and one branch edge.
 Logs are in `work/tripo-agents/topology-clean-pair.log` and
 `work/tripo-agents/topology-open-negative.log`.
 The combined review catalogue in work/tripo-agents/combat-review-fifteen loads all 15 agent GLBs under Godot 4.6.3, including the heat-weighted Armored Vanguard and the Chrome Medic case-clearance candidate. The engine46.log records 135 recognized actions and no missing actor lighting layers.
+
+For a reduced static character with a few short branch edges, run
+`--factory-startup --python-exit-code 1 -P godot/model_viewer/repair_short_mesh_edges.py -- input.glb output.glb`
+in Blender. The default length limit is 0.0005 in mesh units. The script
+checks that the repaired surface is closed before export. Reimport
+the output with the topology checker. The Chrome Medic repeat run
+passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
