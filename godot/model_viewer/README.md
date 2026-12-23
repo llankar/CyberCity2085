@@ -71,3 +71,19 @@ manteau et les redistribue à partir des poids du corps. Appliquer ce correctif
 python godot/model_viewer/repair_street_medic_coat.py work/tripo-agents/street-medic-animated.glb work/tripo-agents/street-medic-coat-repaired.glb
 Godot_v4.8-stable_win64_console.exe --headless --path godot/model_viewer --script res://retarget_test.gd -- work/tripo-agents/street-medic-coat-repaired.glb
 ```
+
+### Lot Tripo validé dans Godot
+
+Le lot de revue contient Street Medic, Neon Blade et Psi Doctor. Le test
+natif du jeu charge leurs fichiers depuis `work/tripo-agents/combat-review`.
+Les tests de mouvement de chaque GLB se trouvent dans `work/tripo-agents`,
+avec les captures de poses et la capture du soin de Street Medic en mission.
+
+```powershell
+$review = (Resolve-Path work/tripo-agents).Path
+Godot_v4.6.3-stable_win64_console.exe --headless --log-file "$review/review-three-engine46.log" --path godot/combat_missions_ui --script res://tests/portable_actor_catalogue_regression.gd -- "$review/combat-review" "$review/combat-review-index.json"
+```
+
+Résultat attendu `PORTABLE_ACTORS 3/3` et
+`PORTABLE_AGENT_AND_SUPPORT_ACTIONS 27`. Les fichiers gardent les noms des
+identifiants du catalogue afin de permettre un essai isolé dans le jeu.
