@@ -160,3 +160,4 @@ The cleaned Armored Vanguard and Chrome Medic GLBs passed. The uncorrected
 Chrome Medic reduction failed with two boundary edges and one branch edge.
 Logs are in `work/tripo-agents/topology-clean-pair.log` and
 `work/tripo-agents/topology-open-negative.log`.
+The combined review catalogue in work/tripo-agents/combat-review-fifteen loads all 15 agent GLBs under Godot 4.6.3, including the heat-weighted Armored Vanguard and the Chrome Medic case-clearance candidate. The engine46.log records 135 recognized actions and no missing actor lighting layers.
