@@ -1,4 +1,4 @@
-﻿# Visualiseur 3D Godot
+# Visualiseur 3D Godot
 
 Outil autonome pour inspecter les GLB des personnages. Depuis la racine du dépôt, ouvrir le soldat Tripo avec PowerShell.
 
@@ -74,14 +74,15 @@ Godot_v4.8-stable_win64_console.exe --headless --path godot/model_viewer --scrip
 
 ### Lot Tripo validé dans Godot
 
-Le lot de revue contient Street Medic, Neon Blade et Psi Doctor. Le test
-natif du jeu charge leurs fichiers depuis `work/tripo-agents/combat-review`.
+Le lot de revue contient Street Medic, Neon Blade, Psi Doctor, Longcoat Gunner,
+Magenta Pistol et Trench Sniper. Le test natif du jeu charge leurs fichiers
+depuis `work/tripo-agents/combat-review`.
 Les tests de mouvement de chaque GLB se trouvent dans `work/tripo-agents`,
 avec les captures de poses et la capture du soin de Street Medic en mission.
 
 ```powershell
 $review = (Resolve-Path work/tripo-agents).Path
-Godot_v4.6.3-stable_win64_console.exe --headless --log-file "$review/review-three-engine46.log" --path godot/combat_missions_ui --script res://tests/portable_actor_catalogue_regression.gd -- "$review/combat-review" "$review/combat-review-index.json"
+Godot_v4.6.3-stable_win64_console.exe --headless --log-file "$review/review-six-engine46.log" --path godot/combat_missions_ui --script res://tests/portable_actor_catalogue_regression.gd -- "$review/combat-review" "$review/combat-review-index.json"
 ```
 
 Le résultat `PORTABLE_ACTORS` doit correspondre au nombre de modèles indexés.
