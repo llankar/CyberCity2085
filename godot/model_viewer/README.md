@@ -198,3 +198,4 @@ passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
 - The 19-agent native catalogue passes in Godot 4.6.3 with 171 recognized actions. Twin Blade Adept entered the Tripo queue under the existing sharing-only setting.
 - Cyber Doc exported a textured 4K GLB and passed its native source preview at 4,993,758 triangles. Drone Handler passed four native Convoy Crossing body animations. The separate drone remains pending.
 - Cyber Doc passed topology, weighting and 108 native poses across 12 clips. The asymmetric arm fit and coat need visual action review, followed by mission verification.
+- Cyber Doc passed the native Convoy Crossing First Aid scenario, with exact actor loading, MedicalAid selection and the expected treatment effect. The first run lacked the map path. See work/tripo-agents/cyber-doc-first-aid/actions-retry.log.
