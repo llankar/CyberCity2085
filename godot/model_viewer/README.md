@@ -110,3 +110,7 @@ Ajouter `--agent-actions` après `$group` pour capturer la marche, la couverture
 le tir et la mêlée de chaque agent du handoff. Le journal `NATIVE_AGENT_ACTION`
 confirme le clip sélectionné par le moteur de combat. Les prises nécessitent
 un scénario qui équipe effectivement les agents.
+
+### Armored Vanguard, local reduction trial
+
+Blender 4.5.17 reduced the Tripo source from 4,996,130 to 24,000 triangles, retaining UVs and three embedded texture images. The probe and export log are in `work/tripo-agents/local-retopology-probe.py` and `work/tripo-agents/armored-vanguard-local-reduction.log`. Godot 4.8 loaded the reduced asset and captured its rest pose using the static variant of the viewer validator in the same folder. See `armored-vanguard-local-native.log` and `armored-vanguard-local-rest.png`. The console reported restricted access to user logs and the system certificate store. The rig, garment deformation, animated hand grips and mission verification remain open.
