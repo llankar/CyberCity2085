@@ -147,3 +147,4 @@ all 18,865 imported vertices. Godot 4.8 loaded the 12 retargeted clips and
 captured poses in `work/tripo-agents/chrome-medic-local-actions`. The Walk
 sample retains the character's colors and silhouette. The coat overlap,
 equipped motions and native mission review remain open.
+The focused Chrome Medic First Aid run passed in Godot 4.6.3 on Convoy Crossing. It loaded her exact catalogue ID, restored the patient to maximum HP, cleared bleeding, consumed one AP and selected MedicalAid. Evidence is in work/tripo-agents/chrome-medic-first-aid/first-aid-only.log and first-aid-pulse.png. The broader adapted test passed treatment before failing a later Psi Focus assertion.
