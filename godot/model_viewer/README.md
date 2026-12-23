@@ -222,3 +222,4 @@ passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
 - Redline Runner aligned attachments passed all four equipped Convoy Crossing checks. See work/tripo-agents/squad-review-redline-equipped/aligned/actions.log.
 - The existing Aegis catalogue model was captured as a visual reference for the pending new generation. Its native preview reported 21,553 triangles and seven clips. See work/tripo-agents/aegis-catalogue-reference.
 - Psi has a front T-pose reference from its Arcade portrait. The energy orb remains a separate effect. See work/tripo-agents/agent-psi-pose-t.png.
+- Psi started Tripo generation under the existing sharing-only setting. Export and native validation remain pending.
