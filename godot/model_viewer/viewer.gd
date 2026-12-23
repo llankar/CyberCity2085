@@ -1,0 +1,254 @@
+﻿extends Node3D
+
+const GlbLoader = preload("res://glb_loader.gd")
+
+var camera := Camera3D.new()
+var file_dialog := FileDialog.new()
+var clips := OptionButton.new()
+var play := Button.new()
+var speed := OptionButton.new()
+var timeline := HSlider.new()
+var status := Label.new()
+var spin := CheckButton.new()
+var model: Node3D
+var players: Array[AnimationPlayer] = []
+var tracks: Array[Dictionary] = []
+var target := Vector3.ZERO
+var distance := 3.0
+var frame_distance := 3.0
+var yaw := 0.15
+var pitch := 0.12
+var scrubbing := false
+var speeds := [0.25, 0.5, 1.0, 1.5, 2.0]
+
+func _ready() -> void:
+	setup_stage()
+	setup_controls()
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--model="):
+			load_model(arg.trim_prefix("--model="))
+			break
+
+func setup_stage() -> void:
+	var world := WorldEnvironment.new()
+	var environment := Environment.new()
+	environment.background_mode = Environment.BG_COLOR
+	environment.background_color = Color("#192734")
+	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	environment.ambient_light_color = Color("#e0edff")
+	environment.ambient_light_energy = 0.62
+	world.environment = environment
+	add_child(world)
+	add_light(Vector3(-35, -30, 0), Color("#ffe4ca"), 1.15)
+	add_light(Vector3(-25, 155, 0), Color("#9ccbff"), 0.85)
+	camera.fov = 34.0
+	add_child(camera)
+	camera.make_current()
+	update_camera()
+
+func add_light(angles: Vector3, color: Color, energy: float) -> void:
+	var light := DirectionalLight3D.new()
+	light.rotation_degrees = angles
+	light.light_color = color
+	light.light_energy = energy
+	add_child(light)
+
+func setup_controls() -> void:
+	var overlay := CanvasLayer.new()
+	add_child(overlay)
+	var panel := PanelContainer.new()
+	overlay.add_child(panel)
+	panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	panel.offset_left = 16
+	panel.offset_right = -16
+	panel.offset_top = -126
+	panel.offset_bottom = -16
+	var margin := MarginContainer.new()
+	for edge in ["left", "right", "top", "bottom"]:
+		margin.add_theme_constant_override("margin_" + edge, 10)
+	panel.add_child(margin)
+	var controls := VBoxContainer.new()
+	margin.add_child(controls)
+	var row := HBoxContainer.new()
+	controls.add_child(row)
+	var open := Button.new()
+	open.text = "Ouvrir un GLB"
+	open.pressed.connect(func() -> void: file_dialog.popup_centered_ratio(0.7))
+	row.add_child(open)
+	clips.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	clips.item_selected.connect(select_clip)
+	row.add_child(clips)
+	play.text = "Lecture"
+	play.pressed.connect(toggle_playback)
+	row.add_child(play)
+	for value in speeds:
+		speed.add_item("×%.2f" % value)
+	speed.select(2)
+	speed.item_selected.connect(change_speed)
+	row.add_child(speed)
+	spin.text = "Rotation auto"
+	row.add_child(spin)
+	var reset := Button.new()
+	reset.text = "Recentrer"
+	reset.pressed.connect(reset_camera)
+	row.add_child(reset)
+	timeline.step = 0.001
+	timeline.drag_started.connect(func() -> void: scrubbing = true)
+	timeline.drag_ended.connect(func(_changed: bool) -> void: scrubbing = false)
+	timeline.value_changed.connect(seek_clip)
+	controls.add_child(timeline)
+	status.text = "Ouvre un GLB. Glisser pour tourner · molette pour zoomer."
+	status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	controls.add_child(status)
+	add_child(file_dialog)
+	file_dialog.title = "Ouvrir un modèle 3D"
+	file_dialog.access = FileDialog.ACCESS_FILESYSTEM
+	file_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
+	file_dialog.filters = PackedStringArray(["*.glb ; Modèles glTF binaires"])
+	file_dialog.file_selected.connect(load_model)
+	clear_clips()
+
+func load_model(path: String) -> bool:
+	var candidate := GlbLoader.load_model(path)
+	if candidate == null:
+		status.text = "Impossible d’ouvrir %s." % path.get_file()
+		return false
+	var bounds := mesh_bounds(candidate)
+	if not bounds.has_surface():
+		candidate.free()
+		status.text = "Aucun maillage visible dans %s." % path.get_file()
+		return false
+	if model != null:
+		remove_child(model)
+		model.queue_free()
+	model = candidate
+	add_child(model)
+	target = bounds.get_center()
+	var radius := maxf(bounds.size.length() * 0.5, 0.01)
+	frame_distance = radius / sin(deg_to_rad(camera.fov * 0.5))
+	camera.near = maxf(radius / 1000.0, 0.001)
+	camera.far = maxf(radius * 40.0, 20.0)
+	reset_camera()
+	collect_clips()
+	var description := "aucune animation intégrée" if tracks.is_empty() else "%d animation(s)" % tracks.size()
+	status.text = "%s · %s · Glisser pour tourner · molette pour zoomer" % [path.get_file(), description]
+	return true
+
+func mesh_bounds(node: Node, parent_transform := Transform3D.IDENTITY) -> AABB:
+	var transform_to_world := parent_transform
+	if node is Node3D:
+		transform_to_world *= node.transform
+	var bounds := AABB()
+	if node is MeshInstance3D and node.mesh != null:
+		bounds = transform_to_world * node.get_aabb()
+	for child in node.get_children():
+		var child_bounds := mesh_bounds(child, transform_to_world)
+		if child_bounds.has_surface():
+			bounds = bounds.merge(child_bounds) if bounds.has_surface() else child_bounds
+	return bounds
+
+func clear_clips() -> void:
+	clips.clear()
+	clips.add_item("Aucune animation")
+	clips.disabled = true
+	play.text = "Lecture"
+	play.disabled = true
+	speed.disabled = true
+	timeline.editable = false
+	timeline.set_value_no_signal(0.0)
+
+func collect_clips() -> void:
+	players.clear()
+	tracks.clear()
+	clear_clips()
+	for node in model.find_children("*", "AnimationPlayer", true, false):
+		var player := node as AnimationPlayer
+		player.stop()
+		players.append(player)
+		for clip in player.get_animation_list():
+			if clip != &"RESET":
+				tracks.append({"player": player, "clip": clip})
+	if tracks.is_empty():
+		return
+	clips.clear()
+	for track in tracks:
+		clips.add_item(str(track.clip))
+	clips.disabled = false
+	play.disabled = false
+	speed.disabled = false
+	timeline.editable = true
+	clips.select(0)
+	select_clip(0)
+
+func select_clip(index: int) -> void:
+	for player in players:
+		player.stop()
+	var track := tracks[index]
+	var player: AnimationPlayer = track.player
+	player.speed_scale = speeds[speed.selected]
+	player.play(track.clip)
+	player.advance(0.0)
+	player.pause()
+	timeline.max_value = player.get_animation(track.clip).length
+	timeline.set_value_no_signal(0.0)
+	play.text = "Lecture"
+
+func toggle_playback() -> void:
+	var track := tracks[clips.selected]
+	var player: AnimationPlayer = track.player
+	if player.is_playing():
+		player.pause()
+	else:
+		var position := timeline.value
+		player.play(track.clip)
+		player.seek(0.0 if position >= timeline.max_value else position, true)
+
+func change_speed(index: int) -> void:
+	if not tracks.is_empty():
+		tracks[clips.selected].player.speed_scale = speeds[index]
+
+func seek_clip(value: float) -> void:
+	if tracks.is_empty():
+		return
+	var track := tracks[clips.selected]
+	var player: AnimationPlayer = track.player
+	var was_playing := player.is_playing()
+	if player.current_animation.is_empty():
+		player.play(track.clip)
+	player.seek(value, true)
+	if not was_playing:
+		player.pause()
+
+func _process(delta: float) -> void:
+	if spin.button_pressed and model != null:
+		yaw += delta * 0.65
+		update_camera()
+	if not tracks.is_empty():
+		var player: AnimationPlayer = tracks[clips.selected].player
+		play.text = "Pause" if player.is_playing() else "Lecture"
+		if not scrubbing:
+			timeline.set_value_no_signal(player.current_animation_position)
+
+func reset_camera() -> void:
+	yaw = 0.15
+	pitch = 0.12
+	distance = frame_distance
+	update_camera()
+
+func update_camera() -> void:
+	var direction := Vector3(sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch))
+	camera.position = target + direction * distance
+	camera.look_at(target)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
+		yaw -= event.relative.x * 0.008
+		pitch = clampf(pitch + event.relative.y * 0.008, -1.45, 1.45)
+		update_camera()
+	elif event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			distance = maxf(frame_distance * 0.12, distance * 0.88)
+			update_camera()
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			distance = minf(frame_distance * 8.0, distance / 0.88)
+			update_camera()
