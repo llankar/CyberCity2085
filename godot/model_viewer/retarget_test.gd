@@ -49,11 +49,19 @@ func run() -> void:
 				break
 		player.play(clip)
 		player.advance(0.0)
+		skeleton.force_update_all_bone_transforms()
+		var first_pose: Array[Transform3D] = []
+		for index in skeleton.get_bone_count():
+			first_pose.append(skeleton.get_bone_global_pose(index))
 		player.seek(animation.length * 0.4, true)
 		player.pause()
+		skeleton.force_update_all_bone_transforms()
 		var transform := skeleton.get_bone_global_pose(bone)
 		if animation.get_track_count() < 20 or not transform.is_finite():
 			push_error("Invalid animation or pose: " + clip)
+			passed = false
+		if clip != "Idle" and not pose_changes(skeleton, first_pose):
+			push_error("The clip has tracks but does not move the skeleton: " + clip)
 			passed = false
 		print("RETARGET_CLIP ", clip, " ", animation.get_track_count(), " tracks")
 		if args.size() > 1:
@@ -64,5 +72,11 @@ func run() -> void:
 	if passed:
 		print("RETARGET_NATIVE_OK ", CLIPS.size())
 	quit(0 if passed else 1)
+
+func pose_changes(skeleton: Skeleton3D, first_pose: Array[Transform3D]) -> bool:
+	for index in first_pose.size():
+		if not first_pose[index].is_equal_approx(skeleton.get_bone_global_pose(index)):
+			return true
+	return false
 
 
