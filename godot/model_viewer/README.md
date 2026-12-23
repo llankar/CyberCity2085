@@ -183,3 +183,4 @@ passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
 - Red Enforcer generation started from its prepared T-pose reference in Tripo while the Yellow Strike export was pending. Both assets remain under agent review.
 - Yellow Strike source exported as a textured 4K GLB and loaded in Godot 4.6.3 with 4,993,934 triangles. Source capture and reduction log are under work/tripo-agents. Its native rig and animation review remain pending.
 - Yellow Strike passed closed topology at 24,000 triangles, complete skin weights and a 108-pose Godot 4.6.3 review across 12 clips. The isolated catalogue loads 17 agent models and recognizes 153 actions. See work/tripo-agents/yellow-strike-profile and combat-review-seventeen. Equipped mission review remains open.
+- Yellow Strike passed exact loading and four equipped action checks on Convoy Crossing. Native close-ups expose low pistol placement and a melee grip offset. See work/tripo-agents/squad-review-yellow-strike.
