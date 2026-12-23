@@ -225,3 +225,4 @@ passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
 - Psi started Tripo generation under the existing sharing-only setting. Export and native validation remain pending.
 - Samurai has an inspected front T-pose reference from its Arcade portrait. See work/tripo-agents/agent-samurai-pose-t.png.
 - Samurai started Tripo generation under the existing sharing-only setting. Export and native validation remain pending.
+- Psi exported a textured 4K GLB. Godot 4.6.3 loaded its 4,903,486-triangle static mesh and reported invalid source tangents. See work/tripo-agents/agent-psi-source-static.log. The optimized mesh still needs validation.
