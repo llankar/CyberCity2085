@@ -253,3 +253,13 @@ passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
 - The retained Street Medic Tripo model now has a medical case review variant. The native First Aid scenario verified treatment, MedicalAid and case visibility during treatment and after returning to Idle. Six close-ups remain available for handle contact and coat review. See work/tripo-agents/squad-review-original-tripo/street-first-aid/equipped.
 - Chrome Medic passed four native actions on each of Convoy Crossing and Civic Center. The accompanying evidence index now records successful mission captures for all four body actions on each of the 27 animated agents in review. See work/tripo-agents/squad-review-chrome-coverage.
 - A consolidated review catalogue contains eight updated equipped candidates alongside the existing belt-equipped Psi and Samurai. All 27 file hashes were checked. Godot 4.6.3 recognized 243 action mappings, and a shared Convoy Crossing test passed 16 actions and accessory visibility checks. See work/tripo-agents/combat-review-twenty-seven-consolidated.
+
+### Revue des cycles du catalogue
+
+Depuis la racine du depot, fournir le dossier des GLB individuels et le nombre de modeles attendu.
+
+```powershell
+Godot_v4.6.3-stable_win64_console.exe --headless --log-file work/tripo-agents/cycles.log --path godot/model_viewer --script res://catalogue_cycle_test.gd -- work/tripo-agents/combat-review-twenty-seven-consolidated/individual 27
+```
+
+Le test echantillonne 17 poses sur chacun des 12 clips et verifie les transformations des os et des accessoires. Le catalogue de revue a passe 324 clips et 5 508 poses. Les collisions et la qualite visuelle se verifient sur les captures et en mission.
