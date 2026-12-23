@@ -207,6 +207,58 @@ def add_track(clip, target, animation_input, index, path, values, kind):
                              "interpolation": "LINEAR"})
 
 
+def correct_grip_thumbs(target, world, frame_count, clip_name):
+    """Keep the thumbs beside the index fingers on the target's own gloves."""
+    overrides = {}
+    if clip_name not in ("Shoot", "Melee"):
+        return overrides
+    for side in ("Left", "Right"):
+        prefix = f"mixamorig:{side}Hand"
+        thumb = [target.indices[prefix + f"Thumb{joint}"] for joint in range(1, 5)]
+        index_root, index_middle, middle_root = (
+            target.indices[prefix + name] for name in ("Index1", "Index2", "Middle1")
+        )
+        thumb_offsets = target.rest_pos[thumb]
+        glove_width = np.linalg.norm(target.rest_pos[index_root] - target.rest_pos[middle_root])
+        radial = target.rest_pos[index_root] - target.rest_pos[middle_root]
+        radial /= glove_width
+        hand = target.indices[prefix]
+        index_rotation = world(hand).inv() * world(index_root)
+        fraction = 0.30 if clip_name == "Shoot" else 0.60
+        contact = (target.rest_pos[index_root]
+                   + fraction * index_rotation.apply(target.rest_pos[index_middle])
+                   + radial * glove_width * 0.42)
+        # Solve in the wrist's local frame. Start from the bind rotations so
+        # the donor's thumb twist does not carry into the skinned glove.
+        joint_limits = np.deg2rad([48.0, 42.0, 46.0])
+        keys = [[] for _ in thumb[:3]]
+        for frame in range(frame_count):
+            local = [target.rest_rot[index] for index in thumb[:3]]
+            for _ in range(8):
+                for joint in (2, 1, 0):
+                    rotations = [Rotation.identity()]
+                    points = [thumb_offsets[0]]
+                    for part, rotation in enumerate(local):
+                        rotations.append(rotations[-1] * rotation)
+                        points.append(points[-1] + rotations[-1].apply(thumb_offsets[part + 1]))
+                    actual = points[-1] - points[joint]
+                    desired = contact[frame] - points[joint]
+                    if min(np.linalg.norm(actual), np.linalg.norm(desired)) < 1e-8:
+                        continue
+                    parent = rotations[joint]
+                    correction = swing_between(parent.inv().apply(actual), parent.inv().apply(desired))
+                    step = correction.as_rotvec()
+                    step *= min(0.65, np.deg2rad(18.0) / max(np.linalg.norm(step), 1e-8))
+                    rest = target.rest_rot[thumb[joint]]
+                    relative = (rest.inv() * Rotation.from_rotvec(step) * local[joint]).as_rotvec()
+                    relative *= min(1.0, joint_limits[joint] / max(np.linalg.norm(relative), 1e-8))
+                    local[joint] = rest * Rotation.from_rotvec(relative)
+            for joint, rotation in enumerate(local):
+                keys[joint].append(rotation.as_quat())
+        overrides.update({index: np.asarray(values) for index, values in zip(thumb, keys)})
+    return overrides
+
+
 def transfer(source, target):
     originals = {clip["name"]: clip for clip in source.data["animations"]}
     mapping = bone_map(source, target)
@@ -237,9 +289,12 @@ def transfer(source, target):
                     desired[index] = target.rest_rot[index]
             return desired[index]
 
+        grip_keys = correct_grip_thumbs(target, world, len(times), name)
         for index in mapping:
             parent = world(target.parents[index])
-            keys = (parent.inv() * world(index)).as_quat()
+            keys = grip_keys.get(index)
+            if keys is None:
+                keys = (parent.inv() * world(index)).as_quat()
             # Keep neighboring keys in the same quaternion hemisphere.
             signs = np.where(np.sum(keys[1:] * keys[:-1], axis=1) < 0, -1.0, 1.0)
             keys[1:] *= np.cumprod(signs)[:, np.newaxis]

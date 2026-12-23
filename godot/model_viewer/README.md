@@ -36,3 +36,8 @@ par clip, lancer la même commande de test sans `--headless` et ajouter un
 dossier de capture existant après le chemin du GLB. Les captures échantillonnent
 une pose par clip. Vérifier en mouvement les appuis, les pans du manteau et
 la prise des accessoires avant de promouvoir le modèle dans le catalogue.
+
+Pour `Shoot` et `Melee`, le transfert recalcule la prise du pouce dans le
+repère du poignet Mixamo et limite la rotation de ses trois articulations.
+Le test de comparaison avec le transfert initial a vérifié que seules les
+six pistes des pouces de chacun de ces deux clips ont changé.
