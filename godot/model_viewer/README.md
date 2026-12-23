@@ -204,3 +204,4 @@ passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
 - Twin Blade Adept passed closed topology, all 19,280 skin weights and 108 Godot poses across 12 clips. The two blades, hand contact and combat review remain open.
 - Veteran Inquisitor exported as a 4K GLB and passed its native preview at 4,996,302 triangles. Twin Blade Adept joins the 21-agent catalogue, which recognizes 189 actions. See work/tripo-agents for evidence.
 - Veteran Inquisitor passed its native 12-clip checks at 108 poses after reduction to 24,000 triangles. Twin Blade Adept has a two-hand test attachment with existing review blades, pending grip, movement and final appearance refinement.
+- Twin Blade Adept passed the native two-blade visibility checks on Convoy Crossing with both the baseline review props and the violet blade material. Grip contact and blade clearance through the movement remain open.
