@@ -130,3 +130,10 @@ The static close-up comparison in work/tripo-agents/armored-vanguard-face-compar
 After welding exported UV duplicates at a 1-micrometre tolerance, the welded candidate had four boundary edges, three non-manifold branch edges near the shoulders and no detected degenerate triangles. The baseline had 17,619 boundary edges under the same test. The welded animated GLB passed four native mission action captures in Godot 4.6.3. See work/tripo-agents/armored-vanguard-topology.log and squad-review-armored-welded/actions.log.
 The shoulder cleanup collapsed three edges smaller than 0.5 mm. After GLB reimport the 23,986-triangle mesh had zero boundary edges, non-manifold branch edges or detected degenerate triangles under the same test. The clean rig passed all 12 clips in Godot 4.6.3 and produced 108 profile samples under Godot 4.8. See work/tripo-agents/armored-vanguard-clean-topology.log, armored-vanguard-clean-engine46.log and armored-vanguard-clean-profile/sequence.log.
 Blender bone heat succeeded on all 21,077 imported vertices of the clean candidate. Its profile comparison in work/tripo-agents/armored-vanguard-heat-profile/comparison.jpg shows less forward coat pull during Run. Knee overlap in CoverEnter still needs review. The equipped heat-weighted variant passed all four mission actions, prop visibility and muzzle projection in Godot 4.6.3. See work/tripo-agents/squad-review-armored-heat/equipment.log.
+
+For a local reduction trial, run Blender 4.5 in background mode with
+`--factory-startup --python-exit-code 1 -P godot/model_viewer/reduce_textured_glb.py -- input.glb output.glb --triangles 24000`.
+The script welds coincident vertices before decimation and checks the triangle
+budget, UVs and material slots. Review the exported topology and textures
+before rigging. A smoke run reduced the cleaned Armored Vanguard mesh from
+23,986 to 12,000 triangles, recorded in `work/tripo-agents/reduction-smoke.log`.
