@@ -41,3 +41,33 @@ Pour `Shoot` et `Melee`, le transfert recalcule la prise du pouce dans le
 repère du poignet Mixamo et limite la rotation de ses trois articulations.
 Le test de comparaison avec le transfert initial a vérifié que seules les
 six pistes des pouces de chacun de ces deux clips ont changé.
+
+## Vérifier un export Tripo
+
+Dans Tripo Studio, charger la référence de face en pose A puis générer le
+personnage. Effectuer une retopologie Quad (cible initiale de 10 000 faces
+pour un agent humanoïde), puis ouvrir le rig sur le résultat Quad. Utiliser
+Humanoïde et le préréglage Mixamo. Dans l'export, sélectionner GLB et garder
+le squelette et les textures.
+
+Tester le GLB riggé dans Godot avant de transférer les clips.
+
+```powershell
+Godot_v4.8-stable_win64_console.exe --headless --path godot/model_viewer --script res://validate_tripo_agent.gd -- work/tripo-agents/street-medic-rigged.glb
+```
+
+Le test exige un maillage triangulé avec une peau reliée à un squelette.
+Pour enregistrer une capture de référence, retirer `--headless` et ajouter un
+chemin PNG après le GLB. Le test accepte un rig sans clip avant retargeting.
+
+### Street Medic
+
+Sur cet export, le rig Tripo attribue une partie des pans du manteau aux
+bras. Le correctif ci-dessous retire ces influences dans la zone basse du
+manteau et les redistribue à partir des poids du corps. Appliquer ce correctif
+à Street Medic uniquement et examiner de nouveau les poses.
+
+```powershell
+python godot/model_viewer/repair_street_medic_coat.py work/tripo-agents/street-medic-animated.glb work/tripo-agents/street-medic-coat-repaired.glb
+Godot_v4.8-stable_win64_console.exe --headless --path godot/model_viewer --script res://retarget_test.gd -- work/tripo-agents/street-medic-coat-repaired.glb
+```
