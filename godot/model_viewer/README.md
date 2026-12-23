@@ -286,3 +286,4 @@ blender -b --factory-startup --python-exit-code 1 --python godot/model_viewer/re
 ```
 
 Le lot de six candidats a passe le reimport Blender et 72 clips dans Godot 4.6.3. Les sources d origine restent disponibles pour comparer l apparence et les accessoires.
+- A second compact-boundary batch covered Neon Blade, Psi Doctor, Street Medic, Blue Mohawk Scout and Ronin Duelist. Their five Blender reimports and 60 Godot clip checks passed, as did 20 native body-action checks together on Convoy Crossing. See work/tripo-agents/compact-boundary-batch-remaining.
