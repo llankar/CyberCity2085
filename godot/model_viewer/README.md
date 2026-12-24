@@ -1157,3 +1157,5 @@ M31, M34 and M35 now have front-and-back atlases, weighted rigs and animated GLB
 The six M31–M39 agents now have textured animation candidates. A visual defect on M39 led to reassignment of 301 vest vertices to nearby torso weights. The corrected candidate passed visual capture. The six exact review candidates passed Blender topology and Godot 4.8 cycle validation (72 clips and 1,224 poses). Tactical and equipment review remain open.
 
 Convoy Crossing loaded all six exact textured M31–M39 candidates. Both Godot 4.8 runs exited successfully and captured 24 tactical animation poses. The reviewed M39 frames show no detached vest fragments. Equipment and resolved combat action tests remain open.
+
+The equipped M29 candidate passed Blender topology, 12 Godot animation cycles and three native Convoy Crossing action cases. The drawn prop was visible in Shoot and hidden in Walk and Melee. The muzzle projection matched the game effect. The sampled magazine contact audit still found finger intersections, so grip fitting remains open.
