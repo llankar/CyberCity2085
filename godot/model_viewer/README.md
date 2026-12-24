@@ -663,3 +663,5 @@ The all-finger Rook fit passed Walk, Rifle Burst and Servo Punch in Convoy Cross
 The gunmetal finish brightens the Rook's darkest panels through vertex color only. In the inspected close-up, median luminance of the sampled panel rose from 0 to about 10 out of 255. The finish remains dark and the close-up grip still needs artistic review.
 
 The gunmetal GLB passed Walk, Rifle Burst and Servo Punch in Convoy Crossing. Tripo Studio showed 0 credits in the authorized account, with Smart Mesh P1.0 at 35 credits. Heavy and Aegis generation remains blocked by the available balance.
+
+The three adjacent Smart Mesh results in the Tripo workspace share the original green Power Armor source image. They are alternate meshes for the standard armor. Heavy and Aegis still require their own generations.
