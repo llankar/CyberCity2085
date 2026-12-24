@@ -649,3 +649,5 @@ A conservative index reweighting trial reached only two vertices per glove, both
 The glove bind-pose review compared three index-chain offsets in orthographic projections. The selected geometric trial found 23, 6 and 18 eligible vertices across the three segments on each hand. The offset still needs to be applied to the rig and checked in motion.
 
 The index rebind trial gives each glove 41 vertices influenced by the three index segments. Godot can now sample the deformed glove surface. The first 41-pose check still finds index and thumb vertices entering the Rook mesh, so the rig correction enables measurement while grip placement remains open.
+
+The fitted Rook offset moves the weapon and muzzle together. After native reimport, none of the sampled index and thumb vertices entered the weapon by more than 0.0001 local units over 41 Shoot poses. Six close-ups were rendered. Full-hand contact and mission regression remain open for this GLB.
