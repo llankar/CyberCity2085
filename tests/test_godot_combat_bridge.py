@@ -37,7 +37,7 @@ def test_studio_profiles_follow_arcade_for_all_recruits():
     from tools.studio_portrait_coverage import portrait_groups
 
     groups = portrait_groups()
-    assert len(groups) == 175
+    assert len(groups) == 145
     assert STUDIO_PORTRAITS.keys() <= groups.keys()
     named = set()
     for key, members in groups.items():
@@ -50,7 +50,7 @@ def test_studio_profiles_follow_arcade_for_all_recruits():
             assert unit["studio_profile"] == expected
             assert unit.get("visual_asset") == asset
     assert len(named) == 56
-    assert not _agent_payload(Character("Rook", role="samurai", sex="female"))["studio_profile"]
+    assert _agent_payload(Character("Rook", role="samurai", sex="female"))["studio_profile"] == "female31"
 
 
 def test_named_squad_uses_distinct_staged_tactical_appearances():

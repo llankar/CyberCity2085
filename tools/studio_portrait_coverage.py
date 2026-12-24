@@ -9,7 +9,7 @@ from types import SimpleNamespace
 from game.combat.godot_bridge import STUDIO_PORTRAITS
 from game.recruitment import ROLE_NAME_POOLS
 from game.ui.portraits import (
-    AGENT_PORTRAIT_COUNT, PORTRAIT_DIR, ROBOT_PORTRAIT_COUNT, portrait_path_for_character,
+    AGENT_PORTRAIT_COUNT, PORTRAIT_DIR, ROBOT_PORTRAIT_IDS, portrait_path_for_character,
 )
 
 
@@ -18,8 +18,8 @@ def portrait_groups():
     for role, names in ROLE_NAME_POOLS.items():
         for sex in (("",) if role == "robot" else ("male", "female")):
             family = "robot" if not sex else f"agent_{sex}"
-            size = ROBOT_PORTRAIT_COUNT if not sex else AGENT_PORTRAIT_COUNT
-            expected = {f"{family}_{n:02}" for n in range(1, size+1)}
+            indices = ROBOT_PORTRAIT_IDS if not sex else range(1, AGENT_PORTRAIT_COUNT + 1)
+            expected = {f"{family}_{n:02}" for n in indices}
             missing = expected.copy()
             # Retain all named combinations and one reproducible generated
             # example per remaining portrait for this role.

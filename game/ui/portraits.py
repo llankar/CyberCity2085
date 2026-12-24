@@ -22,7 +22,10 @@ from ..enemy_themes import (
 
 LEGACY_AGENT_PORTRAIT_COUNT = 124
 AGENT_PORTRAIT_COUNT = 50
-ROBOT_PORTRAIT_COUNT = 75
+_LEGACY_ROBOT_PORTRAIT_COUNT = 75
+# Keep the existing portraits of Vector, Colossus, Wraith-7 and Sentinel.
+ROBOT_PORTRAIT_IDS = (*range(1, 42), 47, 63, 66, 70)
+ROBOT_PORTRAIT_COUNT = len(ROBOT_PORTRAIT_IDS)
 POWER_ARMOR_PORTRAIT_COUNT = 25
 PORTRAIT_COUNT = LEGACY_AGENT_PORTRAIT_COUNT
 PORTRAIT_DIR = "assets/ui/portraits"
@@ -89,7 +92,9 @@ def portrait_path_for_agent(name: str, role: str, sex: str | None = None) -> str
 def portrait_path_for_robot(identifier: str, role: str = "robot") -> str:
     """Return a stable generated portrait path for a robot identity."""
     seed = f"{identifier.strip().lower()}:{role.strip().lower()}:robot"
-    index = _stable_index(seed, ROBOT_PORTRAIT_COUNT)
+    index = _stable_index(seed, _LEGACY_ROBOT_PORTRAIT_COUNT)
+    if index not in ROBOT_PORTRAIT_IDS:
+        index = ROBOT_PORTRAIT_IDS[_stable_index(seed, ROBOT_PORTRAIT_COUNT) - 1]
     path = f"{PORTRAIT_DIR}/robot_{index:02d}.png"
     if _portrait_exists(path):
         return path

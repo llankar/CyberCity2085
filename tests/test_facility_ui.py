@@ -20,6 +20,8 @@ from game.ui.portraits import (
     PORTRAIT_DIR,
     POWER_ARMOR_PORTRAIT_COUNT,
     ROBOT_PORTRAIT_COUNT,
+    ROBOT_PORTRAIT_IDS,
+    portrait_path_for_robot,
 )
 
 
@@ -116,7 +118,7 @@ class FacilityUITest(unittest.TestCase):
         )
         female_portraits = sorted(portrait_dir.glob("agent_female_*.png"))
         male_portraits = sorted(portrait_dir.glob("agent_male_*.png"))
-        robot_portraits = sorted(portrait_dir.glob("robot_[0-9][0-9].png"))
+        robot_portraits = [portrait_dir / f"robot_{index:02}.png" for index in ROBOT_PORTRAIT_IDS]
         power_armor_portraits = sorted(portrait_dir.glob("power_armor_[0-9][0-9].png"))
 
         self.assertEqual(len(legacy_portraits), LEGACY_AGENT_PORTRAIT_COUNT)
@@ -127,6 +129,15 @@ class FacilityUITest(unittest.TestCase):
         self.assertTrue((portrait_dir / "portrait_sheet.png").exists())
         for portrait in legacy_portraits + female_portraits + male_portraits + robot_portraits + power_armor_portraits:
             self.assertGreater(portrait.stat().st_size, 50_000)
+
+    def test_robot_recruits_use_45_portraits_and_keep_named_identities(self):
+        reachable = {Path(portrait_path_for_robot(f"Robot-{i}")).stem for i in range(1, 2001)}
+        self.assertEqual(len(reachable), 45)
+        self.assertEqual(reachable, {f"robot_{index:02}" for index in ROBOT_PORTRAIT_IDS})
+        named = {"Bastion": 30, "Forger": 25, "Colossus": 63, "Sentinel": 70,
+                 "Rampart": 10, "Vector": 47, "Titan": 23, "Wraith-7": 66}
+        for name, index in named.items():
+            self.assertEqual(Path(portrait_path_for_robot(name)).stem, f"robot_{index:02}")
 
     def test_generated_enemy_portrait_families_match_requested_counts(self):
         portrait_dir = Path(PORTRAIT_DIR)
