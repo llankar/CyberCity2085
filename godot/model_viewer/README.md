@@ -695,3 +695,5 @@ The exact remeshed Aegis GLB also passed Convoy Crossing in Godot 4.8. The nativ
 Five yaw angles at five Melee samples show that the repaired Aegis shield extends in front of the forearm during the thrust. Fingers appear ahead of the shield edge at 25 and 50 percent, and the rim passes close to the shoulder at 75 percent. The fit remains open for a contact check and mount adjustment.
 
 Two Aegis mount offsets were compared using 25 Godot captures each. The larger lateral offset gives the shoulder more visible clearance in the return pose while preserving apparent hand contact in the thrust. It passed 12 clips across 204 pose samples. Exact contact and mission regression remain open for the offset GLB.
+
+The Aegis shield with the larger offset passed the native Convoy Crossing replay using the staged GLB checksum. Walk traversed two cells for 2 AP, and Shield Bash selected Melee and dealt 6 damage for 1 AP. Exact hand and handle contact still requires verification.
