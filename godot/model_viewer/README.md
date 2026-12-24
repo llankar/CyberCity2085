@@ -935,3 +935,5 @@ The 442-edge and 423-edge M30 variants were compared in Godot 4.8 over 36 matche
 A 0.003-unit search for paired M30 head seams found 18 additional valid welds. Reimport of the final GLB verified 369 open edges, down from 423, with zero non-manifold branches or degenerate faces. It passed 12 animation clips and the strict native PsiCast check on Convoy Crossing.
 
 The 423-edge and 369-edge M30 variants were compared at 36 matching Walk, Melee and PsiCast frames in Godot 4.8. The three pairs with the largest image differences retained similar head silhouettes and tablet placement at the reviewed scale.
+
+A 0.0045-unit search added 24 paired head welds to M30, reducing open edges from 369 to 298. The reimported mesh has zero non-manifold branches or degenerate faces. Godot 4.8 passed 12 clips and the three reviewed pairs from 36 matched frames retain similar silhouettes.
