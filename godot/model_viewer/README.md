@@ -627,3 +627,5 @@ The Rook voxel-remesh trial produced two closed components with no boundary edge
 The lighter Rook repair has 8,120 triangles and one closed component. Six Godot close-ups confirmed a continuous silhouette. The coarser reconstruction thickens the weapon and still covers part of the visor from one angle, so this version remains a comparison candidate.
 
 A Godot preview rotated the lightweight Rook and its muzzle together to aim forward. The visor is clear in the inspected 35 percent Shoot frame. The bulky neutral mesh still obscures hand contact, so the orientation remains a preview.
+
+The corrected Rook orientation and muzzle are now embedded in the lightweight comparison GLB. The two 35 percent shots match the Godot preview, and Convoy Crossing passed Walk, Rifle Burst and Servo Punch. The weapon still requires a finished surface and a verified grip.
