@@ -985,3 +985,5 @@ M50, F01 and F02 have full-length Arcade A-pose references staged for Tripo. The
 F03, F04 and F06 have full-length Arcade A-pose references staged for Tripo. Their trousers and boots were extrapolated from the portraits.
 
 F07, F08 and F09 have full-length Arcade A-pose references staged for Tripo. Their trousers and boots were extrapolated from the portraits.
+
+F10, F11 and F13 have full-length Arcade A-pose references staged for Tripo. Their trousers and boots were extrapolated from the portraits.
