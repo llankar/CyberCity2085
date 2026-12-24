@@ -719,3 +719,5 @@ Smoothing the M02 reconstruction volume before surfacing reduced the hybrid from
 The M02 texture trial embeds a 2048 by 1024 atlas and retains 28,518 triangles. Godot rendered front, close and rear views. The cyan collar and jacket details read on the front. The provisional rear projection repeats front garment details and requires a dedicated rear reference before acceptance.
 
 M02 now uses a dedicated rear reference in the embedded front and back atlas. Godot rendered three views, and the rear capture shows the nape and back panels without front closures. A light seam remains visible at the inner leg. Rig and side seam review are pending.
+
+The textured M02 candidate has a local 65-bone A-pose rig. Blender weighted all 15,706 mesh vertices without nearest-vertex fallback. Godot evaluated 12 transferred game clips at 204 samples with zero failures. Joint deformation, equipment attachments and mission behavior remain open.
