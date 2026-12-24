@@ -1173,3 +1173,5 @@ M46 through M49 now have projected front and rear atlases and animated GLB candi
 M46 and M49 received targeted weight fixes on disconnected garment components. The detached fragments are absent in the compared front views. Blender verified both corrected GLBs and Godot 4.8 passed 24 clips and 408 sampled poses. Tactical and equipment review remain open.
 
 The seven equipped M41–M49 GLBs passed Blender topology and Godot tests of 84 clips and 21 resolved Convoy Crossing cases. Finger contact remains open. M50 and eight early Arcade female mesh candidates also passed local topology and native static import checks. Evidence is under the m41-m49-topology-review and m50-f09-topology-review directories.
+
+M50 and eight early Arcade female candidates passed 108 clips and 1,836 sampled poses on their draft rigs. The batch fit elbow and wrist anchors from local A-pose mesh sections. F09 required hair, eyewear and waist component reweighting, with the corrected candidate passing 12 clips and three visual checks. Textures and tactical review remain open.
