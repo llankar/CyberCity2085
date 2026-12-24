@@ -669,3 +669,5 @@ The three adjacent Smart Mesh results in the Tripo workspace share the original 
 The exact gunmetal Power Armor GLB passed the catalogue cycle test with 12 clips, 204 pose samples, 65 bones and one attachment. It also passed all seven armor actions in the native portable catalogue regression. These results cover the equipped candidate.
 
 The current Power Armor review candidate is the gunmetal GLB with SHA-256 590BA7DBFE2B0BCB5F16E588C51AD96EBD0ECCA7A1E69EE6325AB4E274DE6B07. Its cycle, native catalogue, and Convoy Crossing evidence is recorded in the progress register. Heavy and Aegis source images match their recorded checksums and await a Tripo balance sufficient to generate them.
+
+Heavy Power Armor now has its own Smart Mesh P1.0 GLB generated from the orange armor reference. Godot loaded the source and the textured comparison candidate. Local atlas projection preserved 4,958 triangles and gives the armor its orange plates and cyan visor. Rig and mission tests are pending.
