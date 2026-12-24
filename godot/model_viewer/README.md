@@ -1023,3 +1023,5 @@ M29 completed in Tripo and its raw GLB was downloaded and archived with a verifi
 The exact M29 download imported into Godot 4.8 as one non-empty mesh. M31 is held out of the submission batch until its first submission can be confirmed in Tripo history.
 
 M31 completed in Tripo and its raw GLB was downloaded and archived with a verified SHA-256. The generation used 35 credits and the balance after export was 8,221.
+
+M34 was submitted in Tripo Smart Mesh P1.0 at 35 credits. Its raw export is pending.
