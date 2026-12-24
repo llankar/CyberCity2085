@@ -1019,3 +1019,5 @@ The general catalogue ledger joins the 256 keys to verified visual references an
 At the previously observed 35-credit rate, the documented queue of 51 Arcade agents and 226 other general catalogue entries would cost 9,695 credits. The last observed balance of 8,256 leaves a projected gap of 1,439 credits for this scenario.
 
 M29 completed in Tripo and its raw GLB was downloaded and archived with a verified SHA-256. The export did not change the observed 8,256-credit balance.
+
+The exact M29 download imported into Godot 4.8 as one non-empty mesh. M31 is held out of the submission batch until its first submission can be confirmed in Tripo history.
