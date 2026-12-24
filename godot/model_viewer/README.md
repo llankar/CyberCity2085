@@ -1087,3 +1087,5 @@ F13 was generated for 35 credits in Tripo share-only mode. Its archived raw GLB 
 F14 and F15 were submitted for 35 credits each in Tripo share-only mode. F15's archived raw GLB matched its download by SHA-256, and Godot 4.8 imported a non-empty mesh. F14 remains queued and F16 is next to submit.
 
 F16 was generated for 35 credits in Tripo share-only mode. Its archived raw GLB matched its download by SHA-256, and Godot 4.8 imported a non-empty mesh. F14 remains queued and F17 is next to submit.
+
+F14 and F17 were exported from Tripo and archived with matching SHA-256 checksums. Godot 4.8 imported a non-empty mesh from each. F17 cost 35 credits in share-only mode and F14 completed on its existing job. F18 is next to submit.
