@@ -945,3 +945,5 @@ Nine additional welds below the head reduced M30 from 289 to 253 open edges. The
 The 289-edge and 253-edge M30 variants were compared at 36 matching frames. The three pairs reviewed showed similar silhouettes and tablet placement. The remaining boundaries comprise 65 edges in 18 simple loops and 188 edges in eight contours with junctions.
 
 A small-loop pass on M30 filled 14 loops and removed eight surplus faces after reimport. The final GLB has 241 open edges, down from 253, with zero non-manifold branches or degenerate faces. It passed 12 animation clips and the strict native PsiCast check.
+
+Three additional M30 body welds reduced the open-edge count from 241 to 229, with zero non-manifold branches or degenerate faces. Godot 4.8 passed 12 animation clips. Three reviewed pairs from 36 matched frames retained similar silhouettes in Walk, Melee and PsiCast.
