@@ -735,3 +735,5 @@ M04's local patch trials did not yield an orientable closed candidate. The recon
 M04's reduction was repeated from an empty Blender scene. Welding positions independently of split normals left one triangular opening, which was filled. The resulting 28,578-triangle GLB has zero open or branching edges and zero degenerate faces. Godot rendered six comparison views. The thumbs remain distinct and the other finger outlines are softer.
 
 M04's embedded 2048 by 1024 atlas uses dedicated front and rear references and retains 28,578 triangles. Estimating the backdrop along the image edges removed the gray spill visible in the first front projection. Godot rendered three views. The profile seam, rig and native actions remain open.
+
+M04's A-pose rig weighted all 16,391 source vertices, with six nearest-weight fallbacks. Godot passed twelve clips and 204 sampled poses and rendered 108 frames. A small flying fragment remains in Shoot after the waist detail was reweighted. Wrist components, grip and mission validation remain open.
