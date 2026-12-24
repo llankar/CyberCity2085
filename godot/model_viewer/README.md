@@ -893,3 +893,5 @@ Arcade M25 and M26 full-body references were prepared from their portraits and s
 The exact M25 Smart Mesh export was identified after a filename collision in Downloads. Its repaired 4,928-triangle mesh passed the Blender weld audit. M25 has an embedded front-and-rear atlas and a 65-bone rig. The M25/M26 pair passed 24 clips and 408 sampled poses in Godot. M26 now has a projected atlas, 65-bone rig and an equipped candidate verified in Godot across 12 clips and three Convoy Crossing actions. Fine grip contact and artistic review remain open.
 
 Equipped M25 and M26 candidates passed 24 clips and six native Convoy Crossing cases after torso-weight corrections removed the visible detached fragments in the compared poses. M25 shoulder smoothing reduced peak melee edge elongation over 17 sampled poses. Fine support-hand contact remains pending.
+
+M25 support-hand IK reduced the average measured finger-to-magazine gap from 24.85 to 11.99 mm over 21 Shoot poses. The exact M25 and M26 review pair passed 24 clips and six native Convoy Crossing cases. M27 and M28 front and rear references are archived and both Smart Mesh jobs are queued.
