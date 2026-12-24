@@ -1115,3 +1115,5 @@ F38 completed on its existing Tripo job. Its archived raw GLB matched its downlo
 F39 completed on its existing Tripo job. Its archived raw GLB matched its download by SHA-256, and Godot 4.8 imported a non-empty mesh. F40 was submitted for 35 credits in share-only mode and remains queued. F41 is next to submit.
 
 F41 was submitted in Tripo share-only mode for 35 credits and is queued under job f92da141-cbe4-4aa5-9def-2bd6b87f1418. F40 remains queued. The verified manifest contains seven further Arcade references.
+
+F40 and F42 were exported from Tripo and archived with matching SHA-256 checksums. Godot 4.8 imported a non-empty mesh from each. F42 cost 35 credits in share-only mode. F41 remains queued and F44 is next to submit.
