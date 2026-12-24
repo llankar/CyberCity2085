@@ -1141,3 +1141,5 @@ The exact Heavy socket candidate passed the exported geometry audit with 4,958 t
 A Heavy armor palette trial selectively darkened the orange atlas regions. Godot 4.8 passed the Convoy Crossing Shoot case on the exact trial GLB, including both mounts. The before/after sheet shows less yellow in the armor plates, with bright upper-plate highlights still visible. Evidence is under the Heavy socket candidate's palette-review directory.
 
 The Heavy armor exposure trial retained the graded atlas and reduced the base-color factor to 0.72. In matched Convoy Crossing captures, orange pixels with red at 250 or above fell from 696 to 491. The rougher material trial increased this count to 790. Both variants passed the native Shoot case with both mounts present. The exposure trial is the candidate for equipment fitting.
+
+Arcade M29 now has a closed 4,834-triangle candidate with an embedded front-and-rear atlas and a 65-bone rig. Blender passed the exported animated GLB topology check, and Godot 4.8 passed 12 clips and 204 sampled poses. Visual movement, equipment fit and mission review remain open.
