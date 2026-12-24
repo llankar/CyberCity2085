@@ -629,3 +629,5 @@ The lighter Rook repair has 8,120 triangles and one closed component. Six Godot 
 A Godot preview rotated the lightweight Rook and its muzzle together to aim forward. The visor is clear in the inspected 35 percent Shoot frame. The bulky neutral mesh still obscures hand contact, so the orientation remains a preview.
 
 The corrected Rook orientation and muzzle are now embedded in the lightweight comparison GLB. The two 35 percent shots match the Godot preview, and Convoy Crossing passed Walk, Rifle Burst and Servo Punch. The weapon still requires a finished surface and a verified grip.
+
+The Rook finish trial transfers the donor texture into 4,062 vertex colors on the repaired carbine. Godot rendered the colors in six close-ups. The result retains a bright yellow mark at the muzzle and loses fine surface detail, so it remains a comparison candidate.
