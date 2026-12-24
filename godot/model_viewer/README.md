@@ -873,3 +873,5 @@ M20 and M22 now have embedded front and rear atlases at 2048 × 1024. The textur
 The equipped M20 and M22 GLBs passed Walk, Pistol Shot and Stun Strike in native Convoy Crossing. Each gun had nine bone-mounted parts visible during Shoot and hidden during Walk and Melee. Godot rendered 216 equipped frames and 27 head checks on M22. The inspected frames showed the glasses following the head. Some M22 front-waist vertices carry thumb influences and still need visual review.
 
 Arcade M23 and M24 have locally repaired Tripo meshes with 4,904 and 5,118 triangles. Blender verified both after welding at 1e-6, with zero open edges, non-manifold branches, loose edges or degenerate faces. Godot rendered twelve static source and repair views. The textures, rigs and in-mission checks are pending.
+
+Arcade M23 and M24 now have embedded 2048x1024 front and rear atlases and 65-bone rigs. Three static views per character were reviewed. Godot 4.6.3 evaluated 24 clips at 408 sampled poses across both characters. M24 used nearest-neighbor skin weights for 110 vertices, which still need visual motion review. Equipment attachments and in-mission checks are pending.
