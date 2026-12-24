@@ -655,3 +655,5 @@ The fitted Rook offset moves the weapon and muzzle together. After native reimpo
 The offset Rook candidate passed Walk, Rifle Burst and Servo Punch in Convoy Crossing. Among ten sampled finger regions over 41 poses, only the right pinky crossed the collision threshold. It entered the carbine on 40 poses, with a deepest sample of 0.0133 local units.
 
 Twelve right-pinky pose trials reduced peak Rook penetration at best from 0.0133 to 0.0117 local units. The number of penetrating samples stayed at 280 in that trial. The tested rotations are comparison evidence and leave the grip unresolved.
+
+Fitting the Rook against all ten finger regions reduced peak right-pinky penetration from 0.013286 to 0.000316 local units in the reimported GLB. The other nine regions had zero measured penetration. Thirty small pinky contacts and visual and mission checks remain open.
