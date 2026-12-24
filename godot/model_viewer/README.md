@@ -823,3 +823,5 @@ The M13 body passed the Blender weld audit at 24,000 triangles, with zero open, 
 M14 and M15 were queued in Tripo Smart Mesh P1.0 Rapid with the share-only setting. Tripo charged 35 credits per model, leaving 8,641 credits. Export and Godot checks are pending.
 
 M15's exported Tripo source passed static Godot import and matched the Studio count of 4,919 triangles. Blender found 27 open and 22 branching edges. A closed 89,236-triangle candidate rendered successfully in Godot but softened the hair and fingers, so it remains a comparison candidate. M14 was still queued on its task page.
+
+The M14 Tripo export matched the Studio count of 4,747 faces and passed static Godot import. Blender found 153 open edges and four branching edges. A local repair trial on M15 removed 30 original faces and produced a 4,904-triangle candidate. It rendered six comparison views in Godot but still has 15 invalid edges and one degenerate face, so it remains a repair candidate.
