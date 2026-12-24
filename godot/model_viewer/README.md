@@ -771,3 +771,5 @@ The closed M07 and M08 candidates contain 29,436 and 30,604 triangles, with dedi
 M07 and M08 now have 65-bone rigs. Direct bone heat failed, and voxel proxy weighting covered all vertices of both textured meshes. Godot passed 24 clips and 408 sampled poses and rendered 216 frames. The movement sheet was reviewed for Walk, Shoot and Melee. Hands, attachment fit and mission behavior remain open.
 
 Equipped M07 and M08 resolved Pistol Shot in native Convoy Crossing for four damage and one action point each. Both fire effects matched the native muzzle and target coordinates. Godot rendered all twelve equipped clips per model. The reviewed Shoot poses still show offset grips, so visual fit remains open.
+
+Arcade M09 and M10 have inspected full-body A-pose references. M09 retains the red hair and violet accents. M10 retains the dark raised collar and cyan patches. Trousers and boots were extrapolated below the portraits. Tripo generation remains pending for both.
