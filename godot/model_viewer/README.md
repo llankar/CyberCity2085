@@ -1065,3 +1065,5 @@ The 63 archived Arcade sources passed the SHA-256, GLB header, and native Godot 
 The current raw-generation budget estimate covers 35 unsubmitted Arcade references and 226 other catalogue entries. At the observed Arcade rate of 35 credits per generation, the estimate is 9,135 credits against the last observed balance of 7,696. Prices for the other families and finishing costs still need verification.
 
 The existing F02 and M49 Tripo jobs were exported at the unchanged balance of 7,696 credits. Both archived GLBs matched their downloads by SHA-256 and Godot 4.8 imported a non-empty mesh from each.
+
+F03 was generated for 35 credits in Tripo share-only mode. Its archived raw GLB matched its download by SHA-256, and Godot 4.8 imported a non-empty mesh. F04 is next in the Arcade queue.
