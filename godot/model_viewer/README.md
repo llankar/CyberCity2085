@@ -967,3 +967,5 @@ The remaining 24 Arcade aliases have matching catalogue files and historical Tri
 Eighteen additional Arcade aliases were linked to named Tripo downloads by exact SHA-256 comparison, including nine raw and nine already-rigged exports. Six aliases still require an exact source match.
 
 Five further Arcade alias sources match downloads whose filenames do not identify their catalogue IDs. Longcoat Gunner remains the sole alias pending an exact export match.
+
+The Arcade export audit verified GLB headers and SHA-256 for 47 archived files. Twenty-six use embedded base-color textures, including all 12 with skins. The other 21 have no embedded base-color texture on their mesh primitives.
