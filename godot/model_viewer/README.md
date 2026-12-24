@@ -997,3 +997,5 @@ F22, F23 and F26 have full-length Arcade A-pose references staged for Tripo. The
 F27, F29 and F31 have full-length Arcade A-pose references staged for Tripo. Their trousers and boots were extrapolated from the portraits.
 
 F34, F35 and F37 have full-length Arcade A-pose references staged for Tripo. Their trousers and boots were extrapolated from the portraits.
+
+F38, F39 and F40 have full-length Arcade A-pose references staged for Tripo. Their trousers and boots were extrapolated from the portraits.
