@@ -819,3 +819,5 @@ Arcade M14 and M15 have inspected 1024 × 1536 full-body A-pose references. M14 
 The M13 Arcade mapping resolves to arcade_tripo_agent_psi in the current catalogue. The exact GLB passed 12 clips and 204 poses in Godot 4.6.3. The inspected Idle and PsiCast views match the portrait's horned helmet, violet visor and gold-trimmed coat. Native M13 mission and topology checks remain open.
 
 The M13 body passed the Blender weld audit at 24,000 triangles, with zero open, branching or loose edges and zero degenerate faces. The complete GLB failed the closed-topology check on five sidearm pieces in both carried and drawn configurations. On that exact GLB, native Convoy Crossing passed Mind Spike for seven damage and one action point, including effect placement at the target, a non-looping PsiCast and return to Idle.
+
+M14 and M15 were queued in Tripo Smart Mesh P1.0 Rapid with the share-only setting. Tripo charged 35 credits per model, leaving 8,641 credits. Export and Godot checks are pending.
