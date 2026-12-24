@@ -595,3 +595,5 @@ Twin Blade Adept's support-hand finger trial reduced the mean sampled finger-to-
 A timed support-wrist translation reduced Twin Blade Adept's peak sampled Shoot gap from 15.943 to 12.163 mm and mean gap from 4.333 to 3.777 mm. Peak magazine penetration increased to 0.354 mm. The exact candidate passed Convoy Crossing. The close views still show an open grip, so it remains a comparison candidate.
 
 Twin Blade Adept's right-hand Shoot audit now measures the closed magazine, receiver, and trigger surfaces separately. The full finger trial reduced the index-to-trigger gap from 4.910 to 0.645 mm while increasing penetration into the magazine and receiver. Both right-hand trials remain comparison candidates.
+
+Twin Blade Adept's five-degree sidearm roll preserved the muzzle position and bore direction. With a retimed support wrist, the largest sampled support gap was 10.557 mm and magazine penetration was 0.010 mm. Convoy Crossing verified all nine drawn pieces and a finite muzzle projection. The close views still show an open grip, so this remains a comparison candidate.
