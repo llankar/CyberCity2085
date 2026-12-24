@@ -1081,3 +1081,5 @@ F04 and F09 were exported from Tripo and archived with matching SHA-256 checksum
 F10 was generated for 35 credits in Tripo share-only mode. Its archived raw GLB matched its download by SHA-256, and Godot 4.8 imported a non-empty mesh. F11 is next in the Arcade queue.
 
 F11 was generated for 35 credits in Tripo share-only mode. Its archived raw GLB matched its download by SHA-256, and Godot 4.8 imported a non-empty mesh. F13 is next in the Arcade queue.
+
+F13 was generated for 35 credits in Tripo share-only mode. Its archived raw GLB matched its download by SHA-256, and Godot 4.8 imported a non-empty mesh. F14 is next in the Arcade queue.
