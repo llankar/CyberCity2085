@@ -821,3 +821,5 @@ The M13 Arcade mapping resolves to arcade_tripo_agent_psi in the current catalog
 The M13 body passed the Blender weld audit at 24,000 triangles, with zero open, branching or loose edges and zero degenerate faces. The complete GLB failed the closed-topology check on five sidearm pieces in both carried and drawn configurations. On that exact GLB, native Convoy Crossing passed Mind Spike for seven damage and one action point, including effect placement at the target, a non-looping PsiCast and return to Idle.
 
 M14 and M15 were queued in Tripo Smart Mesh P1.0 Rapid with the share-only setting. Tripo charged 35 credits per model, leaving 8,641 credits. Export and Godot checks are pending.
+
+M15's exported Tripo source passed static Godot import and matched the Studio count of 4,919 triangles. Blender found 27 open and 22 branching edges. A closed 89,236-triangle candidate rendered successfully in Godot but softened the hair and fingers, so it remains a comparison candidate. M14 was still queued on its task page.
