@@ -1069,3 +1069,5 @@ The existing F02 and M49 Tripo jobs were exported at the unchanged balance of 7,
 F03 was generated for 35 credits in Tripo share-only mode. Its archived raw GLB matched its download by SHA-256, and Godot 4.8 imported a non-empty mesh. F04 is next in the Arcade queue.
 
 F04 was submitted in Tripo share-only mode for 35 credits and is queued under job ddd2e34b-d9cc-4da2-9d6b-369d5ea10865. The verified manifest contains 33 further Arcade references.
+
+F06 was generated for 35 credits in Tripo share-only mode. Its archived raw GLB matched its download by SHA-256, and Godot 4.8 imported a non-empty mesh. F04 remains queued and F07 is next to submit.
