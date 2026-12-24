@@ -895,3 +895,5 @@ The exact M25 Smart Mesh export was identified after a filename collision in Dow
 Equipped M25 and M26 candidates passed 24 clips and six native Convoy Crossing cases after torso-weight corrections removed the visible detached fragments in the compared poses. M25 shoulder smoothing reduced peak melee edge elongation over 17 sampled poses. Fine support-hand contact remains pending.
 
 M25 support-hand IK reduced the average measured finger-to-magazine gap from 24.85 to 11.99 mm over 21 Shoot poses. The exact M25 and M26 review pair passed 24 clips and six native Convoy Crossing cases. M27 and M28 front and rear references are archived and both Smart Mesh jobs are queued.
+
+The exact M27 and M28 Tripo exports were repaired, textured and rigged. Godot passed 24 clips across 408 sampled poses and six Convoy Crossing cases for the equipped pair. Blender verified both equipped meshes. The 21-pose grip audit still detects magazine intersections on both hands.
