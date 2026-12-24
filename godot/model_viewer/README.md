@@ -1187,3 +1187,5 @@ Nine M50–F09 equipped candidates passed 18 resolved Walk and Melee cases, comple
 All nine F10–F19 review models now have textured animated GLBs that pass Blender topology and Godot cycle checks. The five F15–F19 models have a fifteen-view inspection set. The nine equipped variants also passed 108 clips and 1,836 poses, with mission and grip tests still open.
 
 The nine equipped F10–F19 candidates passed Blender topology and 27 native Convoy Crossing action cases. The equipped pieces were visible during fire and hidden during walk and melee. Sampled right-hand grip intersections reached 3.18 mm on F14 and 3.17 mm on F19. Grip adjustment and final artistic review remain open.
+
+Five F20–F29 sources (F22, F23, F26, F27 and F29) now have closed meshes of 4,826 to 5,172 triangles. All five passed Blender topology and static Godot import. Textures, rigging and mission review remain open.
