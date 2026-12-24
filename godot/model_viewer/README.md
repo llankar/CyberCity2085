@@ -653,3 +653,5 @@ The index rebind trial gives each glove 41 vertices influenced by the three inde
 The fitted Rook offset moves the weapon and muzzle together. After native reimport, none of the sampled index and thumb vertices entered the weapon by more than 0.0001 local units over 41 Shoot poses. Six close-ups were rendered. Full-hand contact and mission regression remain open for this GLB.
 
 The offset Rook candidate passed Walk, Rifle Burst and Servo Punch in Convoy Crossing. Among ten sampled finger regions over 41 poses, only the right pinky crossed the collision threshold. It entered the carbine on 40 poses, with a deepest sample of 0.0133 local units.
+
+Twelve right-pinky pose trials reduced peak Rook penetration at best from 0.0133 to 0.0117 local units. The number of penetrating samples stayed at 280 in that trial. The tested rotations are comparison evidence and leave the grip unresolved.
