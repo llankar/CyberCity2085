@@ -631,3 +631,5 @@ A Godot preview rotated the lightweight Rook and its muzzle together to aim forw
 The corrected Rook orientation and muzzle are now embedded in the lightweight comparison GLB. The two 35 percent shots match the Godot preview, and Convoy Crossing passed Walk, Rifle Burst and Servo Punch. The weapon still requires a finished surface and a verified grip.
 
 The Rook finish trial transfers the donor texture into 4,062 vertex colors on the repaired carbine. Godot rendered the colors in six close-ups. The result retains a bright yellow mark at the muzzle and loses fine surface detail, so it remains a comparison candidate.
+
+The cleaned Rook finish replaces the baked yellow flare across 269 vertices. The flare no longer appears in the inspected close-up. The same GLB passed Walk, Rifle Burst and Servo Punch in Convoy Crossing, and the armor skin audit passed. Grip clearance remains open.
