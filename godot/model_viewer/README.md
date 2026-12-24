@@ -683,3 +683,5 @@ Heavy Power Armor's shoulder candidate assigns 176 previously unweighted plate v
 Aegis now has a distinct Tripo Smart Mesh P1.0 GLB generated from its bronze and graphite reference. The local atlas candidate preserves all 4,882 triangles and rendered four native views in Godot. Rigging, shield attachment, and mission verification remain open.
 
 The Aegis local rig trial weights all 3,625 textured vertices and passed 12 clips across 204 pose samples in Godot. The source topology audit found two open edges and fourteen edges shared by more than two faces. Topology repair, deformation review, and shield verification remain open.
+
+The Aegis repair removes 18 triangles around the two shoulder junctions and retains the existing vertex attributes and animation data. Blender found no open, branching or loose edges and no degenerate faces on the resulting 4,864-triangle armor. Godot passed 12 clips and 204 poses and rendered seven action sequences.
