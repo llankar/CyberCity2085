@@ -863,3 +863,5 @@ The M18 accessory repair closed the six open sidearm component meshes shared by 
 The M13 sidearm repair closed the same 62 open edges in the six shared component meshes. The complete GLB passed Blender's weld audit and 12 clips across 204 poses in Godot 4.6.3. Native Convoy Crossing verified Mind Spike, return to Idle and Pistol Shot with all nine drawn pieces visible. M18's sampled before-and-after viewer silhouettes were similar. Exact grip contact remains open on both agents.
 
 Arcade M20, M22, M23 and M24 have inspected 1024 × 1536 full-body A-pose references. The lower garments were extrapolated. Their Tripo submissions remain pending. The reused M21 catalogue GLB passed 12 clips and 204 poses and rendered 12 views in Godot 4.6.3. Its visual comparison, topology, equipment and mission checks remain open.
+
+M20 and M22 were submitted in Tripo Smart Mesh P1.0 Rapid with the share-only setting for 35 credits each. M20 exported and passed static Godot import. The local 5,122-triangle M20 repair passed the Blender weld audit after closing the remaining boundary cycles. M22 was in generation when checked. M23 and M24 remain ready to submit.
