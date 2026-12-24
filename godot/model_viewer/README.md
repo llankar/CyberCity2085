@@ -885,3 +885,5 @@ The M24 finger-weight candidate retained magazine clearance for the measured rig
 An M23 finger rebind restored middle-finger coverage but increased the maximum measured hand-edge elongation in all three sampled poses. The candidate passed the Godot runtime checks and remains a comparison asset while wrist deformation is addressed.
 
 Local wrist-weight smoothing reduced the maximum measured hand-edge elongation in Walk, Shoot and Melee for M23 and M24. The exact candidates passed the 24-cycle and six Convoy Crossing checks. Magazine contact audits still detect support-hand intersections, and artistic close-up acceptance remains pending.
+
+The M23 and M24 support-hand candidates eliminated measured finger penetration into the closed magazine across 21 Shoot poses. The exact equipped GLBs passed Blender topology, 24 Godot cycle checks and six Convoy Crossing cases. Close views still show open fingers, especially on M24.
