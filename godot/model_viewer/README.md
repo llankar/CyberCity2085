@@ -519,3 +519,5 @@ Street Medic's tablet now uses native EquipmentCarry action visibility. Godot 4.
 Street Medic's tablet close-ups revealed hand and coat intersections. A 75-pose box-clearance audit across Idle, Walk and Run found that lifting the tablet by up to 32 mm was insufficient. The tablet remains a mission-tested visibility prototype pending a new attachment position and pose review. See `work/tripo-agents/combat-review-twenty-seven-palette/street-tablet`.
 
 Street Medic's tablet reseating trial reduced the maximum intersecting body edges to 8 in Idle, 22 in Walk and 6 in Run, but the Walk close-up shows the tablet sitting beside the wrist. The candidate remains outside the review catalogue. Evidence is under `work/tripo-agents/combat-review-twenty-seven-palette/street-tablet/reseat`.
+
+Street Medic's outward forearm trial moved the tablet away from the torso in the reviewed Walk close-up. The box audit still detected crossings in all 25 samples of each carry clip. Maximum crossing edges were 289 in Idle, 91 in Walk and 100 in Run. This candidate remains outside the review catalogue. See `work/tripo-agents/combat-review-twenty-seven-palette/street-tablet/outward`.
