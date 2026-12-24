@@ -975,3 +975,5 @@ The M31 Arcade portrait now has a full-length, empty-handed A-pose reference rea
 M34, M35 and M37 have full-length Arcade A-pose references staged for Tripo. Their trousers and boots were extrapolated from the portraits.
 
 M38, M39 and M41 have full-length Arcade A-pose references staged for Tripo. Their trousers and boots were extrapolated from the portraits.
+
+M43, M44 and M46 have full-length Arcade A-pose references staged for Tripo. Their trousers and boots were extrapolated from the portraits.
