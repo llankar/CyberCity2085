@@ -621,3 +621,5 @@ Six close-up views of Power Armor's Shoot clip show that the mounted Rook still 
 The Rook comparison found identical donor and embedded mesh data. Both have 1,054 triangles and 1,150 boundary edges after positional welding. A double-sided neutral material still shows the gaps in Godot, so the donor mesh needs repair or replacement before grip acceptance.
 
 The runtime catalogue scan found eleven named rifle meshes across three distinct topology profiles. All have open boundaries. A local Rook hole-fill added 179 faces and left 696 boundary edges, so that repair is unsuitable for grip clearance testing.
+
+The Rook voxel-remesh trial produced two closed components with no boundary edges. Godot rendered six close-ups. The gaps are gone, but the 44,070-triangle preview is untextured and still overlaps the visor in one view. It remains a repair reference.
