@@ -747,3 +747,5 @@ Arcade M05's 4,800-triangle Smart Mesh source loaded in Godot 4.8. The closed 25
 M05 has a front and rear atlas embedded in the 25,284-triangle candidate. Godot rendered three views, including the red collar and rear jacket panels. Light borders remain visible along parts of the arm and leg seams. Rig and movement tests are pending.
 
 M05 has full skin-weight coverage and passed 12 clips across 204 pose samples in Godot. A floating detail traced to 19 waist vertices following the left thumb was corrected, and the fragment is absent in the inspected revised Shoot frame. A light inner-leg seam, equipped grip and mission review remain open.
+
+The corrected M05 GLB loaded by its exact identity in Convoy Crossing and passed four native action selections. The final replay uses the Arcade portrait in the handoff. Equipped grip, attachments and combat damage still require dedicated tests.
