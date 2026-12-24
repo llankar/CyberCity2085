@@ -1052,6 +1052,9 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 				part.hide()
 			actor.set_meta("knife_equipment", knife)
 		actor.set_meta("heal_equipment", body.find_children("EquipmentHeal_*", "Node3D", true, false))
+		var carry_equipment := body.find_children("EquipmentCarry_*", "Node3D", true, false)
+		if not carry_equipment.is_empty():
+			actor.set_meta("carry_equipment", carry_equipment)
 		var psi_equipment := body.find_children("EquipmentPsi_*", "Node3D", true, false)
 		if not psi_equipment.is_empty():
 			for part: Node3D in psi_equipment:
@@ -1382,6 +1385,8 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 					prop.visible = not custom and action == "knife_melee" and pattern in patterns
 				for prop: Node3D in actor.get_meta("heal_equipment", []):
 					prop.visible = action == "heal" and pattern in patterns
+				for prop: Node3D in actor.get_meta("carry_equipment", []):
+					prop.visible = action in ["idle", "move"] and pattern in ["idle", "walk"]
 				for prop: Node3D in actor.get_meta("psi_equipment", []):
 					prop.visible = action == "psi" and pattern in patterns
 				for prop: Node3D in actor.get_meta("throw_equipment", []):
