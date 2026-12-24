@@ -727,3 +727,5 @@ Godot rendered 108 samples across twelve M02 clips. The inspected Walk, Shoot an
 The M02 component audit found two waist details following arm and thumb bones. Transferring 843 vertices to adjacent jacket weights removed the floating fragment from the inspected Shoot pose. Godot checked and rendered all twelve clips on the revised candidate. Grip and mission checks remain open.
 
 The corrected M02 GLB loaded by its exact identity in Convoy Crossing. Native action capture passed for Walk, CoverStudy, Shoot and Melee. An enemy fixture displayed as a sprite. Equipped grip and damage resolution still require separate testing.
+
+Arcade M04's Tripo Smart Mesh export contains 4,883 triangles and 2,453 vertices and passed static import in Godot 4.8. The source topology audit found eight boundary edges and five branching edges. Local repair, texture and rig remain pending.
