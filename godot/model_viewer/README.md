@@ -1155,3 +1155,5 @@ The six repaired M31–M39 agents have untextured rig candidates. Blender verified
 M31, M34 and M35 now have front-and-back atlases, weighted rigs and animated GLB candidates. Godot 4.8 passed 36 clips, 612 sampled poses and nine captures. The M31–M39 review directory contains the comparison sheet. Tactical motion and equipment validation remain open.
 
 The six M31–M39 agents now have textured animation candidates. A visual defect on M39 led to reassignment of 301 vest vertices to nearby torso weights. The corrected candidate passed visual capture. The six exact review candidates passed Blender topology and Godot 4.8 cycle validation (72 clips and 1,224 poses). Tactical and equipment review remain open.
+
+Convoy Crossing loaded all six exact textured M31–M39 candidates. Both Godot 4.8 runs exited successfully and captured 24 tactical animation poses. The reviewed M39 frames show no detached vest fragments. Equipment and resolved combat action tests remain open.
