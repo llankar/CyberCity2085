@@ -973,3 +973,5 @@ The Arcade export audit verified GLB headers and SHA-256 for 47 archived files. 
 The M31 Arcade portrait now has a full-length, empty-handed A-pose reference ready for raw Tripo generation. The lower outfit was extrapolated from the portrait.
 
 M34, M35 and M37 have full-length Arcade A-pose references staged for Tripo. Their trousers and boots were extrapolated from the portraits.
+
+M38, M39 and M41 have full-length Arcade A-pose references staged for Tripo. Their trousers and boots were extrapolated from the portraits.
