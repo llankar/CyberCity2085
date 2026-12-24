@@ -1033,3 +1033,5 @@ M35 was submitted in Tripo Smart Mesh P1.0 at 35 credits. Its raw export is pend
 The completed M35 raw Tripo GLB was downloaded and archived with a verified SHA-256. The export did not change the observed 8,151-credit balance.
 
 The exact M31, M34 and M35 raw Tripo exports each imported into Godot 4.8 as one non-empty mesh.
+
+M37 was generated in Tripo for 35 credits in share-only mode. The downloaded raw GLB matched its archived copy and Godot 4.8 imported one non-empty mesh. The Arcade queue has 47 remaining submissions, with M38 next.
