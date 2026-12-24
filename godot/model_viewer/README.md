@@ -971,3 +971,5 @@ Five further Arcade alias sources match downloads whose filenames do not identif
 The Arcade export audit verified GLB headers and SHA-256 for 47 archived files. Twenty-six use embedded base-color textures, including all 12 with skins. The other 21 have no embedded base-color texture on their mesh primitives.
 
 The M31 Arcade portrait now has a full-length, empty-handed A-pose reference ready for raw Tripo generation. The lower outfit was extrapolated from the portrait.
+
+M34, M35 and M37 have full-length Arcade A-pose references staged for Tripo. Their trousers and boots were extrapolated from the portraits.
