@@ -1191,3 +1191,5 @@ The nine equipped F10–F19 candidates passed Blender topology and 27 native Convo
 Five F20–F29 sources (F22, F23, F26, F27 and F29) now have closed meshes of 4,826 to 5,172 triangles. All five passed Blender topology and static Godot import. Textures, rigging and mission review remain open.
 
 The five F20–F29 retopology candidates have draft rigs. Godot 4.8 passed 60 clips and 1,020 sampled poses. A fifteen-frame Walk, Shoot and Melee review exposed detached fragments on F27 and F29. Component weighting, textures and mission checks remain open.
+
+F27 and F29 received component weight corrections on 262 and 427 vertices. The compared Walk, Shoot and Melee frames show the previously detached fragments in place. All five review GLBs passed Blender topology and 60 Godot clips across 1,020 poses. Texture and mission review remain open.
