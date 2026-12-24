@@ -1195,3 +1195,5 @@ The five F20–F29 retopology candidates have draft rigs. Godot 4.8 passed 60 clip
 F27 and F29 received component weight corrections on 262 and 427 vertices. The compared Walk, Shoot and Melee frames show the previously detached fragments in place. All five review GLBs passed Blender topology and 60 Godot clips across 1,020 poses. Texture and mission review remain open.
 
 F22, F23, F26, F27 and F29 now have animated GLBs with dedicated front and rear textures. All five exports passed Blender topology and Godot 4.8 cycle checks across 60 clips and 1,020 poses. The fifteen-view review flagged close-up distortion on F26. Equipment and mission checks remain open.
+
+F26 had two large boundary loops across the head before fan closure. Weight and projection trials left the visible faceting in place. A voxel-remeshed comparison candidate removed the radial artifacts in the reviewed close-up at 17,004 triangles. Projection seams and mission review remain open. The five-candidate comparison set passed Blender topology and 60 Godot clips across 1,020 poses.
