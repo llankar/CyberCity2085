@@ -917,3 +917,5 @@ M30 hair-cycle repairs were compared before and after in Godot 4.6.3 on Walk, Me
 A Blender boundary audit of the reviewed M30 model accounts for all 466 open edges. There are 68 edges in 19 simple loops and 398 in 10 contours that meet at shared vertices. The largest contour is in the head region and contains 277 edges. The next largest contains 40 edges near waist height.
 
 A wider M30 hair closure trial reduced open edges to 436 but introduced five non-manifold branches in the exported GLB. The trial passed 12 animation clips and 204 poses in Godot 4.8. The earlier 466-edge candidate remains selected because its welded audit reports zero branches.
+
+Removing nine surplus faces from the reimported wider hair trial yielded 453 open edges, zero non-manifold branches and zero degenerate faces in the final GLB. Godot 4.8 passed all 12 clips and produced 36 Walk, Melee and PsiCast frames. The remaining boundaries and full artistic review are pending.
