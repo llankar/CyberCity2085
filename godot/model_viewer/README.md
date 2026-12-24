@@ -609,3 +609,5 @@ The textured Power Armor candidate passed three native actions in Convoy Crossin
 Power Armor's texture projection preserves position, normal, joint indices and weights on all 32,355 triangle corners. The audit found normalized skin weights, 65 joints and the same 12 animation definitions. Each thumb has weighted geometry on its three articulated joints. Grip clearance still requires a visual check with an attached weapon.
 
 In Convoy Crossing, a temporary BoneAttachment3D followed Power Armor's right hand over 20 Shoot samples. Rifle Burst passed for 1 AP and 7 damage. The candidate still needs a visible rifle and the native WeaponMuzzle attachment before grip and projectile origin can be approved.
+
+A Convoy Crossing trial mounted the catalogue Rook carbine on Power Armor's right hand. Rifle Burst used a finite native muzzle projection and resolved for 1 AP and 7 damage. The mount remains a mission fixture pending a close-up grip check and GLB integration.
