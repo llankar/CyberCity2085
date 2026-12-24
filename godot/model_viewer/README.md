@@ -667,3 +667,5 @@ The gunmetal GLB passed Walk, Rifle Burst and Servo Punch in Convoy Crossing. Tr
 The three adjacent Smart Mesh results in the Tripo workspace share the original green Power Armor source image. They are alternate meshes for the standard armor. Heavy and Aegis still require their own generations.
 
 The exact gunmetal Power Armor GLB passed the catalogue cycle test with 12 clips, 204 pose samples, 65 bones and one attachment. It also passed all seven armor actions in the native portable catalogue regression. These results cover the equipped candidate.
+
+The current Power Armor review candidate is the gunmetal GLB with SHA-256 590BA7DBFE2B0BCB5F16E588C51AD96EBD0ECCA7A1E69EE6325AB4E274DE6B07. Its cycle, native catalogue, and Convoy Crossing evidence is recorded in the progress register. Heavy and Aegis source images match their recorded checksums and await a Tripo balance sufficient to generate them.
