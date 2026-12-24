@@ -1075,3 +1075,5 @@ F06 was generated for 35 credits in Tripo share-only mode. Its archived raw GLB 
 F07 was generated for 35 credits in Tripo share-only mode. Its archived raw GLB matched its download by SHA-256, and Godot 4.8 imported a non-empty mesh. F04 remains queued and F08 is next to submit.
 
 F08 was generated for 35 credits in Tripo share-only mode. Its archived raw GLB matched its download by SHA-256, and Godot 4.8 imported a non-empty mesh. F04 remains queued and F09 is next to submit.
+
+F04 and F09 were exported from Tripo and archived with matching SHA-256 checksums. Godot 4.8 imported a non-empty mesh from each. F09 cost 35 credits in share-only mode and F04 completed on its existing job. F10 is next to submit.
