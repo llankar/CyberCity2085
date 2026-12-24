@@ -1171,3 +1171,5 @@ The seven repaired M41–M49 agents passed 84 clips and 1,428 sampled poses on the
 M46 through M49 now have projected front and rear atlases and animated GLB candidates. All seven textured M41–M49 candidates passed Blender topology and Godot 4.8 validation of 84 clips and 1,428 poses. The M46/M49 review frames show small detached fragments that need component-weight review.
 
 M46 and M49 received targeted weight fixes on disconnected garment components. The detached fragments are absent in the compared front views. Blender verified both corrected GLBs and Godot 4.8 passed 24 clips and 408 sampled poses. Tactical and equipment review remain open.
+
+The seven equipped M41–M49 GLBs passed Blender topology and Godot tests of 84 clips and 21 resolved Convoy Crossing cases. Finger contact remains open. M50 and eight early Arcade female mesh candidates also passed local topology and native static import checks. Evidence is under the m41-m49-topology-review and m50-f09-topology-review directories.
