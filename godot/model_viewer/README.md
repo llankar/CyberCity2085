@@ -741,3 +741,5 @@ M04's A-pose rig weighted all 16,391 source vertices, with six nearest-weight fa
 Transferring M04's 156 small-component vertices to nearby body weights removed the fragment from the inspected Shoot and Melee frames. Godot rendered 108 samples across twelve clips. Convoy Crossing loaded the corrected GLB by its exact ID and passed four native action selections. Equipped grip and damage tests remain open.
 
 Arcade M05 has an inspected full-body A-pose reference derived from its Arcade portrait. It retains the red collar, olive jacket and ochre sleeve patch, with cargo trousers and boots extrapolated below the crop. Tripo generation remains pending.
+
+Arcade M05's 4,800-triangle Smart Mesh source loaded in Godot 4.8. The closed 25,284-triangle reconstruction has zero degenerate faces and rendered six comparison views with its source. Thumbs remain distinct, while some fingers are visually close. The next checks cover texture, rig and movement.
