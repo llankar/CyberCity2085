@@ -1179,3 +1179,5 @@ M50 and eight early Arcade female candidates passed 108 clips and 1,836 sampled 
 M50 and F01–F03 have animated GLBs with projected front and rear atlases. Blender verified all four textured exports, and Godot 4.8 passed 48 clips and 816 sampled poses. Twelve views were rendered for the material review. Equipment and tactical review remain open.
 
 The M50–F09 batch now has nine textured animated GLBs. Blender verified all nine exports and Godot 4.8 passed 108 clips and 1,836 sampled poses. F09 retains the hair, eyewear and waist weight fix after UV seam splitting. Equipment and tactical review remain open.
+
+The F03 garment-weight fix removed the lateral strand in the compared poses. Nine M50–F09 equipped candidates passed Blender topology, 108 Godot clips and nine native fire cases. Walk, melee and grip review remain open for these exact candidates. A further nine F10–F19 sources passed local topology and static native import.
