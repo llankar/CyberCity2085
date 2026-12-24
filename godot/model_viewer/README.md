@@ -731,3 +731,5 @@ The corrected M02 GLB loaded by its exact identity in Convoy Crossing. Native ac
 Arcade M04's Tripo Smart Mesh export contains 4,883 triangles and 2,453 vertices and passed static import in Godot 4.8. The source topology audit found eight boundary edges and five branching edges. Local repair, texture and rig remain pending.
 
 M04's local patch trials did not yield an orientable closed candidate. The reconstructed surface closes the defects at 357,232 triangles. The Blender reduction to 28,589 triangles reopened 95 edges and was rejected. A closed compact mesh and the hands comparison remain open.
+
+M04's reduction was repeated from an empty Blender scene. Welding positions independently of split normals left one triangular opening, which was filled. The resulting 28,578-triangle GLB has zero open or branching edges and zero degenerate faces. Godot rendered six comparison views. The thumbs remain distinct and the other finger outlines are softer.
