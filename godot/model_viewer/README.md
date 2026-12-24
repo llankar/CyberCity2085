@@ -779,3 +779,5 @@ M09's 4,988-triangle Tripo source passed static Godot import. The 29,504-triangl
 M10's 4,799-triangle Tripo source passed the native Godot import test. M09 and M10 both have inspected rear references ready for texture projection. M10 topology repair and both rigs remain open.
 
 The repaired M10 mesh has 32,238 closed triangles and zero degenerate faces. M09 and M10 both have dedicated front and back atlas projections and rendered nine Godot comparison and texture views each. Joint deformation, equipment and mission checks remain open.
+
+M09 and M10 have complete skin-weight coverage with 65 bones each. M09 needed nearest-vertex fallback for 57 vertices. M10 did not need fallback weights. Godot passed 24 clips and 408 sampled poses and rendered 216 frames. The movement review still leaves M09's fallback region and leg seam, equipment fit and mission behavior open.
