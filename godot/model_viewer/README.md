@@ -949,3 +949,5 @@ A small-loop pass on M30 filled 14 loops and removed eight surplus faces after r
 Three additional M30 body welds reduced the open-edge count from 241 to 229, with zero non-manifold branches or degenerate faces. Godot 4.8 passed 12 animation clips. Three reviewed pairs from 36 matched frames retained similar silhouettes in Walk, Melee and PsiCast.
 
 The latest M30 review GLB has 154 open edges and passed 12 animation clips and the strict native PsiCast check. Further adaptation is deferred until the raw Tripo catalogue exports are collected in family order.
+
+The Arcade humanoid raw-generation queue records 100 distinct portrait IDs with existing references. Twelve source GLBs match their provenance hashes, 27 catalogue aliases need provenance checks, one Tripo job awaits export, and 60 rows have no verified source in the queue. The 256-ID game catalogue inventory covers a separate set of keys.
