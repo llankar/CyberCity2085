@@ -1145,3 +1145,5 @@ The Heavy armor exposure trial retained the graded atlas and reduced the base-co
 Arcade M29 now has a closed 4,834-triangle candidate with an embedded front-and-rear atlas and a 65-bone rig. Blender passed the exported animated GLB topology check, and Godot 4.8 passed 12 clips and 204 sampled poses. Visual movement, equipment fit and mission review remain open.
 
 The exact M29 animated GLB loaded in Convoy Crossing. Godot 4.8 returned exit code 0 and captured Walk, CoverStudy, Shoot and Melee at tactical scale. Equipment fit and close-up hand review remain open.
+
+Arcade M31, M35 and M39 passed Blender topology and native Godot import after local source-mesh repairs. M34, M37 and M38 need further work at their remaining topology defects. Evidence is under the corresponding human-reference-audit directories and m31-m39-topology-review.
