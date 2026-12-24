@@ -1003,3 +1003,5 @@ F38, F39 and F40 have full-length Arcade A-pose references staged for Tripo. The
 F41, F42 and F44 have full-length Arcade A-pose references staged for Tripo. Their trousers and boots were extrapolated from the portraits.
 
 F45, F46, F47, F49 and F50 complete the 51 Arcade A-pose references staged for Tripo submission. Generation and export of these 51 models remain pending.
+
+Longcoat Gunner is traced to the archived Tripo rigged export. The download and the original review model share the exact mesh, materials, skin and 11,847,352 source buffer bytes. The review model adds 12 animation clips.
