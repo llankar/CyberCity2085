@@ -905,3 +905,5 @@ M30's compact closure candidate reduced welded open edges from 784 to 776. The e
 M30's short-edge collapse reduced the welded body audit from 217 to 129 branches and removed the remaining degenerate face. The 751 open edges still require work. The exact candidate passed 12 Godot clips and strict PsiCast tablet visibility, and static head views were reviewed.
 
 The M30 candidate using a 0.005 short-edge threshold has 29 non-manifold branches, 686 open edges and no degenerate faces in Blender. Godot passed the 12 clips and strict PsiCast tablet test. The compared static head views retain a similar hair silhouette.
+
+M30's residual branch repair removed the last 29 non-manifold branches. After compact closures, Blender reports 590 open edges, zero branches and zero degenerate faces. The exact candidate passed 12 Godot clips and strict PsiCast tablet visibility, with front, head and rear views reviewed.
