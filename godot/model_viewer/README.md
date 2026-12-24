@@ -1013,3 +1013,5 @@ The base Power Armor, Aegis and Heavy Tripo sources were verified as three disti
 The deployed catalogue contains a distinct local GLB for each of the 256 inventory keys. These files supply comparison references. The inventory records mesh, skin and animation counts for each baseline.
 
 Godot 4.8 created a scene with a non-empty mesh from all 48 verified Arcade exports. Fourteen files reported invalid tangents during loading and need a shading check during adaptation.
+
+The general catalogue ledger joins the 256 keys to verified visual references and local comparison GLBs. It also links all 30 agent-family keys to their archived Tripo assets. The separate Arcade queue tracks additional portrait-based agents.
