@@ -1197,3 +1197,5 @@ F27 and F29 received component weight corrections on 262 and 427 vertices. The c
 F22, F23, F26, F27 and F29 now have animated GLBs with dedicated front and rear textures. All five exports passed Blender topology and Godot 4.8 cycle checks across 60 clips and 1,020 poses. The fifteen-view review flagged close-up distortion on F26. Equipment and mission checks remain open.
 
 F26 had two large boundary loops across the head before fan closure. Weight and projection trials left the visible faceting in place. A voxel-remeshed comparison candidate removed the radial artifacts in the reviewed close-up at 17,004 triangles. Projection seams and mission review remain open. The five-candidate comparison set passed Blender topology and 60 Godot clips across 1,020 poses.
+
+F22, F23, F26, F27 and F29 passed 15 native Convoy Crossing action cases with their mounted equipment. The five exact GLBs passed Blender topology and 60 Godot clips across 1,020 poses. The right-hand grip review logged intersections up to 2.37 mm on F27 and 2.20 mm on F23. Grip and artistic review remain open.
