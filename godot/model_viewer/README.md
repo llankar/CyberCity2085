@@ -1127,3 +1127,5 @@ F46 was generated for 35 credits in Tripo share-only mode. Its archived raw GLB 
 F47 was generated for 35 credits in Tripo share-only mode. Its archived raw GLB matched its download by SHA-256, and Godot 4.8 imported a non-empty mesh. F49 is next in the Arcade queue.
 
 F49 and F50 were generated in Tripo share-only mode for 70 credits total. The Arcade source audit verified 100 GLBs and Godot 4.8 loaded 100 non-empty meshes. Godot reported invalid tangents for 14 identifiers. The audit found 73 sources without an embedded base-color texture and 87 without a skin. Agent finishing and gameplay review remain open.
+
+The 30 canonical agent candidates passed Godot 4.8 native import and the existing cycle test (360 clips, 6,120 sampled poses). The exact candidate hashes and logs are under work/tripo-agents/reference-audit. The imported candidates emitted no invalid-tangent diagnostics. Surface topology, equipment coverage and tactical-scale review remain open.
