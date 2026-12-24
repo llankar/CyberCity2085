@@ -733,3 +733,5 @@ Arcade M04's Tripo Smart Mesh export contains 4,883 triangles and 2,453 vertices
 M04's local patch trials did not yield an orientable closed candidate. The reconstructed surface closes the defects at 357,232 triangles. The Blender reduction to 28,589 triangles reopened 95 edges and was rejected. A closed compact mesh and the hands comparison remain open.
 
 M04's reduction was repeated from an empty Blender scene. Welding positions independently of split normals left one triangular opening, which was filled. The resulting 28,578-triangle GLB has zero open or branching edges and zero degenerate faces. Godot rendered six comparison views. The thumbs remain distinct and the other finger outlines are softer.
+
+M04's embedded 2048 by 1024 atlas uses dedicated front and rear references and retains 28,578 triangles. Estimating the backdrop along the image edges removed the gray spill visible in the first front projection. Godot rendered three views. The profile seam, rig and native actions remain open.
