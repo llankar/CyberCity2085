@@ -569,3 +569,5 @@ Magenta Pistol's collar adjustment reduced the measured peak boundary extension 
 Holo Hacker's connectivity-limited seam adjustment reduced peak boundary extension from 14.715 to 12.989 mm across 396 poses. The exact GLB passed the native tablet and PsiCast checks and is in the Holo Seam review catalogue. All 27 catalogue models passed the 324-clip, 5,508-pose Godot cycle check.
 
 Rail Sniper and Violet Fixer connected seam adjustments reduced peak measured edge extension from 13.541 to 9.219 mm and from 10.956 to 7.537 mm, respectively. Their exact GLBs passed native sidearm or rifle visibility and muzzle checks in Convoy Crossing and Industrial Factory Floor. The combined review catalogue passed 324 clips and 5,508 sampled poses. Fine hand contact remains open.
+
+Ronin Duelist's connected shoulder seam adjustment reduced peak measured edge extension from 8.868 to 7.117 mm. The exact GLB passed Convoy Crossing with the blade visible only during melee. The 27-model Ronin Seam review catalogue passed 324 clips and 5,508 sampled poses. Fine weapon contact remains open.
