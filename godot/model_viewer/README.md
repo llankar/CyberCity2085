@@ -599,3 +599,5 @@ Twin Blade Adept's right-hand Shoot audit now measures the closed magazine, rece
 Twin Blade Adept's five-degree sidearm roll preserved the muzzle position and bore direction. With a retimed support wrist, the largest sampled support gap was 10.557 mm and magazine penetration was 0.010 mm. Convoy Crossing verified all nine drawn pieces and a finite muzzle projection. The close views still show an open grip, so this remains a comparison candidate.
 
 Power Armor has a new Tripo Smart Mesh source from the no-credit P2.0 trial. Godot loaded the 10,785-triangle GLB and rendered four views of the T-pose. Texture, skeleton, animations, and mission validation remain open. The two remaining Power Armor variants are still pending generation.
+
+The new Tripo Power Armor mesh has a local Blender rig candidate with 65 bones and weights on all 5,425 source vertices. The Rigify library supplied 12 clips. Godot passed 204 sampled poses and rendered 63 action frames for review. Texture and native mission validation remain open.
