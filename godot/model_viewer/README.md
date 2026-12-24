@@ -925,3 +925,5 @@ The 453-open-edge M30 GLB passed the strict Convoy Crossing PsiCast test in Godo
 Closing 17 small M30 loops and removing eight surplus faces after reimport reduced the welded boundary count from 453 to 447. The exported GLB has zero non-manifold branches or degenerate faces. It passed 12 animation clips and the strict native PsiCast check on Convoy Crossing.
 
 A weld tolerance sweep on the exact M30 GLB confirmed 447 open edges from 0.000001 to 0.0001 model units, including 343 in the head region. A 0.0005 global weld reduced the count to 397 and introduced 59 non-manifold branches. The 447-edge model remains the review candidate.
+
+A targeted weld paired two oppositely directed M30 head boundary edges within 0.0005 model units. Reimport of the exported GLB verified 442 open edges, down from 447, with zero non-manifold branches or degenerate faces. Godot 4.8 passed 12 animation clips and 204 poses.
