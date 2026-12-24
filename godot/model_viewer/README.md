@@ -549,3 +549,5 @@ Boundary motion was sampled across all 12 clips for both Silver Pistol and Trenc
 The Silver Pistol hem candidate passed the native Convoy Crossing sidearm scenario. Its 36 before-and-after frame pairs had identical pixels at the standard viewer framing. The exact mission GLB is in the Silver Hem review catalogue, which passed 324 clips and 5,508 sampled poses. Close shoulder review and the Trench Sniper folds remain open.
 
 Close views of Silver Pistol and Trench Sniper covered the shoulder and coat poses flagged in the boundary audit. A local Trench Sniper pocket adjustment reduced the worst boundary extension from 6.582 mm to 5.508 mm across 396 sampled poses and passed the Godot cycle check. The rear coat patches remain visible in the close comparison. Their cause and the candidate's mission validation remain open.
+
+Trench Sniper's rear coat patches align with back-facing cloth in the face-orientation captures during Run and CoverExit. They are nearly absent in Idle. Culling alone exposes the geometry beneath the coat. The pocket-adjusted GLB passed four native Convoy Crossing actions, and the coat deformation remains open.
