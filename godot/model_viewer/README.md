@@ -577,3 +577,5 @@ Ronin Duelist's left-hand mount adjustment reduced the worst sampled nearest-fin
 A bidirectional surface check found more finger and hilt crossings in the consolidated Ronin grip than in the older mount, despite its shorter unsigned finger distances. A 125-offset sweep found a candidate with fewer crossings than either mount, but a larger thumb gap. The candidate remains under review for finger articulation and visual fit.
 
 A six-degree proximal thumb rotation brought Ronin Duelist's sampled thumb-to-hilt gap from 5.672 mm to 0.774 mm without increasing the 49-pose surface crossing counts. Mid-melee showed zero thumb crossings, with intersections still present on the other fingers. The candidate passed the viewer cycle check and remains under review.
+
+Ronin Duelist's combined finger adjustment kept sampled nearest-hilt gaps below 0.8 mm for all five fingers across 49 melee poses. Hilt and finger crossing counts fell from 156/49 in the prior review catalogue to 68/23, with no sampled crossings outside the hands. The exact GLB passed Convoy Crossing and is in the Ronin Fingers review catalogue. Remaining hilt intersections are open.
