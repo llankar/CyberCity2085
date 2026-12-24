@@ -897,3 +897,5 @@ Equipped M25 and M26 candidates passed 24 clips and six native Convoy Crossing c
 M25 support-hand IK reduced the average measured finger-to-magazine gap from 24.85 to 11.99 mm over 21 Shoot poses. The exact M25 and M26 review pair passed 24 clips and six native Convoy Crossing cases. M27 and M28 front and rear references are archived and both Smart Mesh jobs are queued.
 
 The exact M27 and M28 Tripo exports were repaired, textured and rigged. Godot passed 24 clips across 408 sampled poses and six Convoy Crossing cases for the equipped pair. Blender verified both equipped meshes. The 21-pose grip audit still detects magazine intersections on both hands.
+
+M27 and M28 grip refinements passed 24 clips and six Convoy Crossing cases. M27 has no measured magazine penetration across 21 Shoot poses. M28 has three support-hand intersections. M29 was queued in Tripo and its front and rear references are archived. The M30 Holo Hacker catalogue model and tablet variant passed native PsiCast tests, with body topology corrections still pending.
