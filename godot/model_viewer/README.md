@@ -617,3 +617,5 @@ The Power Armor Rook candidate embeds its carbine and WeaponMuzzle under the rig
 The equipped Power Armor candidate passed Walk, Rifle Burst and Servo Punch in Convoy Crossing. The Rook was hidden during the two-cell Walk and Servo Punch, and visible during Rifle Burst. Only the shot exposed a finite muzzle projection in these tests.
 
 Six close-up views of Power Armor's Shoot clip show that the mounted Rook still needs work. Its dark, fragmented silhouette obscures the grip and its upper section crosses the visor in one view. Lowering metalness to 0.20 brightened some panels but did not fix the silhouette or make contact verifiable. The finish trial remains separate from the equipped candidate.
+
+The Rook comparison found identical donor and embedded mesh data. Both have 1,054 triangles and 1,150 boundary edges after positional welding. A double-sided neutral material still shows the gaps in Godot, so the donor mesh needs repair or replacement before grip acceptance.
