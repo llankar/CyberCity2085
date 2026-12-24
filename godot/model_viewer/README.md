@@ -1143,3 +1143,5 @@ A Heavy armor palette trial selectively darkened the orange atlas regions. Godot
 The Heavy armor exposure trial retained the graded atlas and reduced the base-color factor to 0.72. In matched Convoy Crossing captures, orange pixels with red at 250 or above fell from 696 to 491. The rougher material trial increased this count to 790. Both variants passed the native Shoot case with both mounts present. The exposure trial is the candidate for equipment fitting.
 
 Arcade M29 now has a closed 4,834-triangle candidate with an embedded front-and-rear atlas and a 65-bone rig. Blender passed the exported animated GLB topology check, and Godot 4.8 passed 12 clips and 204 sampled poses. Visual movement, equipment fit and mission review remain open.
+
+The exact M29 animated GLB loaded in Convoy Crossing. Godot 4.8 returned exit code 0 and captured Walk, CoverStudy, Shoot and Melee at tactical scale. Equipment fit and close-up hand review remain open.
