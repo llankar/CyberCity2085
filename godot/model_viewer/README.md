@@ -671,3 +671,5 @@ The exact gunmetal Power Armor GLB passed the catalogue cycle test with 12 clips
 The current Power Armor review candidate is the gunmetal GLB with SHA-256 590BA7DBFE2B0BCB5F16E588C51AD96EBD0ECCA7A1E69EE6325AB4E274DE6B07. Its cycle, native catalogue, and Convoy Crossing evidence is recorded in the progress register. Heavy and Aegis source images match their recorded checksums and await a Tripo balance sufficient to generate them.
 
 Heavy Power Armor now has its own Smart Mesh P1.0 GLB generated from the orange armor reference. Godot loaded the source and the textured comparison candidate. Local atlas projection preserved 4,958 triangles and gives the armor its orange plates and cyan visor. Rig and mission tests are pending.
+
+Heavy Power Armor now has a local 65-bone rig and 12 retargeted clips. Godot evaluated 204 sampled poses. Blender's bone-heat pass left 292 vertices without weights, so the trial transfers weights from nearby vertices for those points. Deformation and mission checks remain open.
