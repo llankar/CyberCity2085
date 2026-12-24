@@ -761,3 +761,5 @@ The three equipped Arcade agents resolved Pistol Shot in native Convoy Crossing.
 The Convoy Crossing replay matched the stored fire effect origin and endpoint against the native muzzle projection and target body center for M02, M04 and M05. All three still applied four damage for one action point. This verifies the engine coordinates. Multi-angle visual alignment and finger contact remain open.
 
 Arcade M07 and M08 have inspected full-body A-pose references. M07 carries over the gray strap and blue patch. M08 retains the olive uniform and shoulder radio. Trousers and boots were extrapolated below the portraits. Tripo generation remains pending for both.
+
+M07 and M08 now have inspected rear A-pose references matching their front views. Both PNGs are verified at 1024 by 1536. The gray strap on M07 and shoulder radio on M08 stay on their original anatomical sides. Mesh generation is pending.
