@@ -661,3 +661,5 @@ Fitting the Rook against all ten finger regions reduced peak right-pinky penetra
 The all-finger Rook fit passed Walk, Rifle Burst and Servo Punch in Convoy Crossing. Rifle Burst used the revised muzzle projection. Six close-ups confirm the visible grasp still reads poorly against the carbine's very dark finish, so artistic acceptance remains open.
 
 The gunmetal finish brightens the Rook's darkest panels through vertex color only. In the inspected close-up, median luminance of the sampled panel rose from 0 to about 10 out of 255. The finish remains dark and the close-up grip still needs artistic review.
+
+The gunmetal GLB passed Walk, Rifle Burst and Servo Punch in Convoy Crossing. Tripo Studio showed 0 credits in the authorized account, with Smart Mesh P1.0 at 35 credits. Heavy and Aegis generation remains blocked by the available balance.
