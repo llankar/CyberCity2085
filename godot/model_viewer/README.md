@@ -1097,3 +1097,5 @@ F18 and F22 were exported from Tripo and archived with matching SHA-256 checksum
 F23 and F26 were submitted for 35 credits each in Tripo share-only mode. F26's archived raw GLB matched its download by SHA-256, and Godot 4.8 imported a non-empty mesh. F23 remains queued and F27 is next to submit.
 
 F23 and F27 were exported from Tripo and archived with matching SHA-256 checksums. Godot 4.8 imported a non-empty mesh from each. F27 cost 35 credits in share-only mode and F23 completed on its existing job. F29 is next to submit.
+
+F29 was generated for 35 credits in Tripo share-only mode. Its archived raw GLB matched its download by SHA-256, and Godot 4.8 imported a non-empty mesh. F31 is next in the Arcade queue.
