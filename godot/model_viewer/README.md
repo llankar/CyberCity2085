@@ -443,3 +443,5 @@ The Holo Hacker shoulder candidate passed the tablet check on Convoy Crossing in
 The 27-agent review catalogue integrates the exact Holo Hacker GLB whose tablet was verified on Convoy Crossing. SHA-256 confirms the other 26 GLBs match the preceding catalogue. Godot 4.6.3 passed 324 clips, 5,508 sampled poses and 243 action mappings. The geometry audit flagged 12 meshes for topology follow-up. Evidence is under `work/tripo-agents/combat-review-twenty-seven-holo-shoulder`.
 
 Rail Sniper's right-shoulder trial reduced the whole-model sampled extension peak from 15.393 to 13.531 mm. Godot 4.6.3 passed 12 clips and 204 poses. The Death and Run pose comparisons show comparable silhouettes. Mission verification of the rifle remains open. See `work/tripo-agents/combat-review-twenty-seven-holo-shoulder/rail-refine`.
+
+Rail Sniper's right-shoulder candidate passed Industrial Factory Floor in Godot 4.6.3. The four-agent scenario passed 16 action selections, including Rail Sniper's rifle draw and muzzle projection check. The exact candidate checksum and mission captures are under `work/tripo-agents/combat-review-twenty-seven-holo-shoulder/rail-refine/mission/evidence`.
