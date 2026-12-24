@@ -677,3 +677,5 @@ Heavy Power Armor now has a local 65-bone rig and 12 retargeted clips. Godot eva
 Heavy Power Armor's source mesh and rigged armor mesh passed the welded topology audit with zero open edges, non-manifold edges, loose edges or degenerate faces. Godot rendered 63 frames across seven actions. Mission behavior and close-up deformation still require review.
 
 Heavy Power Armor loaded its exact candidate GLB in Convoy Crossing. Walk interpolated over two cells for 2 AP, Minigun Spray used Shoot and dealt 9 damage for 2 AP, and Rocket Volley dealt 10 damage for 2 AP. The rocket test verifies the area-action rules. Visible hardpoints and their launch origins are still open.
+
+Heavy Power Armor's shoulder candidate assigns 176 previously unweighted plate vertices to the adjacent shoulder and arm bones. The nearest-vertex fallback drops from 292 to 116 vertices. Godot passed the 12 clips and 204 sampled poses. Close-up and mission comparison remain open.
