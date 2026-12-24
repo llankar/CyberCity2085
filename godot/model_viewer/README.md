@@ -675,3 +675,5 @@ Heavy Power Armor now has its own Smart Mesh P1.0 GLB generated from the orange 
 Heavy Power Armor now has a local 65-bone rig and 12 retargeted clips. Godot evaluated 204 sampled poses. Blender's bone-heat pass left 292 vertices without weights, so the trial transfers weights from nearby vertices for those points. Deformation and mission checks remain open.
 
 Heavy Power Armor's source mesh and rigged armor mesh passed the welded topology audit with zero open edges, non-manifold edges, loose edges or degenerate faces. Godot rendered 63 frames across seven actions. Mission behavior and close-up deformation still require review.
+
+Heavy Power Armor loaded its exact candidate GLB in Convoy Crossing. Walk interpolated over two cells for 2 AP, Minigun Spray used Shoot and dealt 9 damage for 2 AP, and Rocket Volley dealt 10 damage for 2 AP. The rocket test verifies the area-action rules. Visible hardpoints and their launch origins are still open.
