@@ -957,3 +957,5 @@ The Arcade assignments match all 27 named humanoid catalogue IDs and one armor I
 The 256-ID catalogue reference audit decoded 240 illustrations with distinct file hashes. All 30 agent and 61 vehicle references decoded. Eight enemy and eight robot IDs lack an illustration in the inventory and need an approved visual source before generation.
 
 All 16 catalogue IDs that lack an illustration have an exact-key GLB in the current game catalogue. Godot 4.8 imported those 16 existing assets and captured front and rear views. Those views document their game appearance for reference preparation.
+
+The Arcade source audit recovered nine local Tripo GLBs with matching job logs. Four also match hashes recorded at export. The other five have distinct, structurally valid GLB files and still need independent export provenance confirmation.
