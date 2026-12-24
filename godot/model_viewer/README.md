@@ -867,3 +867,5 @@ Arcade M20, M22, M23 and M24 have inspected 1024 × 1536 full-body A-pose refere
 M20 and M22 were submitted in Tripo Smart Mesh P1.0 Rapid with the share-only setting for 35 credits each. M20 exported and passed static Godot import. The local 5,122-triangle M20 repair passed the Blender weld audit after closing the remaining boundary cycles. M22 was in generation when checked. M23 and M24 remain ready to submit.
 
 M22's Tripo export matched the Studio count of 5,005 faces and passed static Godot import. The locally repaired 5,040-triangle mesh passed the Blender weld audit. Godot rendered six source and repair views each for M20 and M22. The inspected silhouettes were close to the source, with local surface changes around M22's glasses that still need textured close review.
+
+M20 and M22 now have embedded front and rear atlases at 2048 × 1024. The textured meshes retain 5,122 and 5,040 triangles, and the sampled views show M20's black forelock and M22's teal glasses. Both 65-bone rigs passed 24 clips and 408 poses in Godot 4.6.3. Glasses deformation, equipment and mission acceptance remain open.
