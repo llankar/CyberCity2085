@@ -601,3 +601,5 @@ Twin Blade Adept's five-degree sidearm roll preserved the muzzle position and bo
 Power Armor has a new Tripo Smart Mesh source from the no-credit P2.0 trial. Godot loaded the 10,785-triangle GLB and rendered four views of the T-pose. Texture, skeleton, animations, and mission validation remain open. The two remaining Power Armor variants are still pending generation.
 
 The new Tripo Power Armor mesh has a local Blender rig candidate with 65 bones and weights on all 5,425 source vertices. The Rigify library supplied 12 clips. Godot passed 204 sampled poses and rendered 63 action frames for review. Texture and native mission validation remain open.
+
+The Tripo Power Armor candidate now has an embedded 2048×1024 reference-based texture atlas. The UV split preserves the 10,785 triangles and the rig. Godot passed 12 clips and 204 sampled poses, and the native catalogue regression passed all seven armor actions. Projection seams and full mission review remain open.
