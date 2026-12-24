@@ -871,3 +871,5 @@ M22's Tripo export matched the Studio count of 5,005 faces and passed static God
 M20 and M22 now have embedded front and rear atlases at 2048 × 1024. The textured meshes retain 5,122 and 5,040 triangles, and the sampled views show M20's black forelock and M22's teal glasses. Both 65-bone rigs passed 24 clips and 408 poses in Godot 4.6.3. Glasses deformation, equipment and mission acceptance remain open.
 
 The equipped M20 and M22 GLBs passed Walk, Pistol Shot and Stun Strike in native Convoy Crossing. Each gun had nine bone-mounted parts visible during Shoot and hidden during Walk and Melee. Godot rendered 216 equipped frames and 27 head checks on M22. The inspected frames showed the glasses following the head. Some M22 front-waist vertices carry thumb influences and still need visual review.
+
+Arcade M23 and M24 have locally repaired Tripo meshes with 4,904 and 5,118 triangles. Blender verified both after welding at 1e-6, with zero open edges, non-manifold branches, loose edges or degenerate faces. Godot rendered twelve static source and repair views. The textures, rigs and in-mission checks are pending.
