@@ -587,3 +587,5 @@ Hooded Infiltrator's two blade mounts were adjusted independently. The paired GL
 Twin Blade Adept's paired mount and index adjustments reduced the sampled index gaps from 8.665 to 2.263 mm on the left and from 7.352 to 1.409 mm on the right. The exact GLB passed Convoy Crossing with both blades visible only during melee. The Twin Grips review catalogue passed 324 clips and 5,508 sampled poses. Residual little-finger gaps and hilt crossings remain open.
 
 Twin Blade Adept's little-finger trial shortened both measured hilt gaps and passed Convoy Crossing. It increased hilt-to-finger crossings by seven on each side, so the trial remains a comparison candidate. The existing Twin Grips review catalogue retains the lower-crossing mount.
+
+Twin Blade Adept's support-hand trial reduced the peak sampled finger-to-magazine gap from 30.897 to 17.266 mm across 41 Shoot poses and removed sampled penetration of the magazine. Only the Shoot left-hand animation tracks changed. The trial passed the Godot cycle check and Convoy Crossing. The support fingers remain open in close views, so the trial remains a comparison candidate.
