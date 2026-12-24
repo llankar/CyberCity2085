@@ -633,3 +633,5 @@ The corrected Rook orientation and muzzle are now embedded in the lightweight co
 The Rook finish trial transfers the donor texture into 4,062 vertex colors on the repaired carbine. Godot rendered the colors in six close-ups. The result retains a bright yellow mark at the muzzle and loses fine surface detail, so it remains a comparison candidate.
 
 The cleaned Rook finish replaces the baked yellow flare across 269 vertices. The flare no longer appears in the inspected close-up. The same GLB passed Walk, Rifle Burst and Servo Punch in Convoy Crossing, and the armor skin audit passed. Grip clearance remains open.
+
+The cleaned Rook grip audit sampled 41 Shoot poses. Index-joint centers from both hands enter the repaired carbine volume in 40 samples, while the sampled thumb-joint centers stay outside. These measurements locate a grip issue and do not measure skinned finger-surface clearance.
