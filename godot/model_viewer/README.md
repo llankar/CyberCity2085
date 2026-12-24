@@ -785,3 +785,5 @@ M09 and M10 have complete skin-weight coverage with 65 bones each. M09 needed ne
 Equipped M09 and M10 resolved Pistol Shot in Convoy Crossing for four damage and one action point each, with fire effect coordinates matching the native muzzle and target. The M09 fallback audit found 11 head-dominant and 46 upper-torso-dominant vertices near the head and back accessory. Grip and accessory deformation still need visual review.
 
 Arcade M11 and M12 have inspected full-body A-pose references. M11 retains the asymmetrical amber shoulder armor and loose forelock. M12 retains the tall glossy collar, cyan hardware and cheek implant. The lower garments were extrapolated below the portraits. Tripo generation remains pending for both.
+
+M11 and M12 were generated in Tripo Smart Mesh P1.0 with the share-only setting. Their static GLBs passed native Godot import at 4,764 and 4,945 triangles respectively. Tripo charged 35 credits per model. The topology audit and import evidence are recorded in the progress register. Topology repairs, texture, rig and mission checks remain open.
