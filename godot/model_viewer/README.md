@@ -901,3 +901,5 @@ The exact M27 and M28 Tripo exports were repaired, textured and rigged. Godot pa
 M27 and M28 grip refinements passed 24 clips and six Convoy Crossing cases. M27 has no measured magazine penetration across 21 Shoot poses. M28 has three support-hand intersections. M29 was queued in Tripo and its front and rear references are archived. The M30 Holo Hacker catalogue model and tablet variant passed native PsiCast tests, with body topology corrections still pending.
 
 M30's compact closure candidate reduced welded open edges from 784 to 776. The exact candidate passed 12 Godot clips and the strict native PsiCast tablet test. Blender still reports 217 non-manifold branches and one degenerate face.
+
+M30's short-edge collapse reduced the welded body audit from 217 to 129 branches and removed the remaining degenerate face. The 751 open edges still require work. The exact candidate passed 12 Godot clips and strict PsiCast tablet visibility, and static head views were reviewed.
