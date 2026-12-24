@@ -933,3 +933,5 @@ Six additional paired head seams reduced M30 from 442 to 423 open edges with zer
 The 442-edge and 423-edge M30 variants were compared in Godot 4.8 over 36 matched frames per variant. Review of the largest pixel difference per clip found similar hair silhouettes, action poses and tablet placement in Walk, Melee and PsiCast at the viewer scale.
 
 A 0.003-unit search for paired M30 head seams found 18 additional valid welds. Reimport of the final GLB verified 369 open edges, down from 423, with zero non-manifold branches or degenerate faces. It passed 12 animation clips and the strict native PsiCast check on Convoy Crossing.
+
+The 423-edge and 369-edge M30 variants were compared at 36 matching Walk, Melee and PsiCast frames in Godot 4.8. The three pairs with the largest image differences retained similar head silhouettes and tablet placement at the reviewed scale.
