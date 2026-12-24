@@ -557,3 +557,5 @@ Trench Sniper's rear coat reweighting reduced back-facing pixels in eight matche
 The Trench Coat review catalogue's twelve flagged meshes were sampled across 396 poses each. Hooded Infiltrator had the largest measured boundary extension. A local shoulder and waist candidate reduced that peak from 19.375 mm to 14.290 mm, passed the Godot cycle check, and was compared in sixteen close views. Mission validation remains open.
 
 The exact Hooded Infiltrator shoulder and waist candidate passed four actions in Convoy Crossing with both blades visible only during melee. A 49-pose blade edge audit found zero crossings outside the hands. The Hooded Fold review catalogue passed 324 clips and 5,508 sampled poses. Fine finger contact remains open.
+
+Street Medic and Psi Doctor seam adjustments reduced peak measured edge extension from 16.339 to 9.802 mm and from 15.004 to 8.335 mm, respectively. The exact GLBs passed native First Aid and PsiCast checks and are included in the Medic Seams review catalogue. The 27-model catalogue passed 324 clips and 5,508 sampled poses.
