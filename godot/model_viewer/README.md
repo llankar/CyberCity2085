@@ -1181,3 +1181,5 @@ M50 and F01–F03 have animated GLBs with projected front and rear atlases. Blende
 The M50–F09 batch now has nine textured animated GLBs. Blender verified all nine exports and Godot 4.8 passed 108 clips and 1,836 sampled poses. F09 retains the hair, eyewear and waist weight fix after UV seam splitting. Equipment and tactical review remain open.
 
 The F03 garment-weight fix removed the lateral strand in the compared poses. Nine M50–F09 equipped candidates passed Blender topology, 108 Godot clips and nine native fire cases. Walk, melee and grip review remain open for these exact candidates. A further nine F10–F19 sources passed local topology and static native import.
+
+Nine M50–F09 equipped candidates passed 18 resolved Walk and Melee cases, completing 27 native action cases alongside the earlier fire checks. The F10–F19 mesh batch passed 108 clips on draft rigs. F10, F11, F13 and F14 also passed Blender topology and Godot checks with their front and rear atlases embedded.
