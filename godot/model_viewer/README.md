@@ -645,3 +645,5 @@ The GLB with adjusted index tracks passed Walk, Rifle Burst and Servo Punch in C
 The glove audit found that all eight Index joints have zero assigned skin weight. The Shoot index adjustment moves the sampled joints without deforming the gloves. Its lower joint penetration therefore does not demonstrate a grip improvement. The index regions need skin weights before pose correction can be evaluated visually.
 
 A conservative index reweighting trial reached only two vertices per glove, both on the proximal segment. The normalized weights pass, but the result is too sparse to articulate the indices. The next revision needs a closer fit between the index bone chains and the glove geometry.
+
+The glove bind-pose review compared three index-chain offsets in orthographic projections. The selected geometric trial found 23, 6 and 18 eligible vertices across the three segments on each hand. The offset still needs to be applied to the rig and checked in motion.
