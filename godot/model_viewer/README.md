@@ -603,3 +603,5 @@ Power Armor has a new Tripo Smart Mesh source from the no-credit P2.0 trial. God
 The new Tripo Power Armor mesh has a local Blender rig candidate with 65 bones and weights on all 5,425 source vertices. The Rigify library supplied 12 clips. Godot passed 204 sampled poses and rendered 63 action frames for review. Texture and native mission validation remain open.
 
 The Tripo Power Armor candidate now has an embedded 2048×1024 reference-based texture atlas. The UV split preserves the 10,785 triangles and the rig. Godot passed 12 clips and 204 sampled poses, and the native catalogue regression passed all seven armor actions. Projection seams and full mission review remain open.
+
+The textured Power Armor candidate passed three native actions in Convoy Crossing on Godot 4.8. Walk followed a two-cell route for 2 AP, Rifle Burst dealt 7 damage for 1 AP, and Servo Punch dealt 9 damage for 1 AP. Tactical and close captures cover the attack poses. The local texture and rig still need final artistic acceptance.
