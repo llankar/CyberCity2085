@@ -613,3 +613,5 @@ In Convoy Crossing, a temporary BoneAttachment3D followed Power Armor's right ha
 A Convoy Crossing trial mounted the catalogue Rook carbine on Power Armor's right hand. Rifle Burst used a finite native muzzle projection and resolved for 1 AP and 7 damage. The mount remains a mission fixture pending a close-up grip check and GLB integration.
 
 The Power Armor Rook candidate embeds its carbine and WeaponMuzzle under the right-hand joint. Godot discovered the muzzle without a fixture override and Convoy Crossing passed Rifle Burst with a finite muzzle projection, 1 AP and 7 damage. The armor geometry, weights and animation definitions match the unarmed candidate. Grip clearance remains open.
+
+The equipped Power Armor candidate passed Walk, Rifle Burst and Servo Punch in Convoy Crossing. The Rook was hidden during the two-cell Walk and Servo Punch, and visible during Rifle Burst. Only the shot exposed a finite muzzle projection in these tests.
