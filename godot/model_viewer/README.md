@@ -1007,3 +1007,5 @@ F45, F46, F47, F49 and F50 complete the 51 Arcade A-pose references staged for T
 Longcoat Gunner is traced to the archived Tripo rigged export. The download and the original review model share the exact mesh, materials, skin and 11,847,352 source buffer bytes. The review model adds 12 animation clips.
 
 The 51 Arcade agent references awaiting Tripo submission decode as distinct 1024 × 1536 PNGs and match their character folder IDs. At the observed 35-credit rate, the submission estimate is 1,785 credits.
+
+The base Power Armor, Aegis and Heavy Tripo sources were verified as three distinct exports. The base source matches its UUID-named download by SHA-256. Aegis and Heavy match their original export hashes in the progress register.
