@@ -1021,3 +1021,5 @@ At the previously observed 35-credit rate, the documented queue of 51 Arcade age
 M29 completed in Tripo and its raw GLB was downloaded and archived with a verified SHA-256. The export did not change the observed 8,256-credit balance.
 
 The exact M29 download imported into Godot 4.8 as one non-empty mesh. M31 is held out of the submission batch until its first submission can be confirmed in Tripo history.
+
+M31 completed in Tripo and its raw GLB was downloaded and archived with a verified SHA-256. The generation used 35 credits and the balance after export was 8,221.
