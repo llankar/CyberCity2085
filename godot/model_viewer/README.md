@@ -715,3 +715,5 @@ The twelve-view M02 comparison in Godot shows that both compact voxel variants s
 The M02 component audit localized open surfaces to the head and small waist details. The hybrid trial preserves 3,438 sound source faces, including both hands, and rebuilds the damaged parts. Its 73,702-triangle closed mesh passed static Godot import. Head detail comparison and reduction remain pending.
 
 Smoothing the M02 reconstruction volume before surfacing reduced the hybrid from 73,702 to 28,518 triangles while preserving the 3,438 sound source faces. Six Godot captures show reduced head ripples and some softening of facial details. This is the candidate for the texture and rig trial.
+
+The M02 texture trial embeds a 2048 by 1024 atlas and retains 28,518 triangles. Godot rendered front, close and rear views. The cyan collar and jacket details read on the front. The provisional rear projection repeats front garment details and requires a dedicated rear reference before acceptance.
