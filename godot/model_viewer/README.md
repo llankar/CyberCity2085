@@ -775,3 +775,5 @@ Equipped M07 and M08 resolved Pistol Shot in native Convoy Crossing for four dam
 Arcade M09 and M10 have inspected full-body A-pose references. M09 retains the red hair and violet accents. M10 retains the dark raised collar and cyan patches. Trousers and boots were extrapolated below the portraits. Tripo generation remains pending for both.
 
 M09's 4,988-triangle Tripo source passed static Godot import. The 29,504-triangle repaired candidate has no open or branching edges or degenerate faces. Visual comparison, texturing and rigging remain open. M10 remains queued in Tripo.
+
+M10's 4,799-triangle Tripo source passed the native Godot import test. M09 and M10 both have inspected rear references ready for texture projection. M10 topology repair and both rigs remain open.
