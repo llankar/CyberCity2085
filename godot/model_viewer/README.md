@@ -565,3 +565,5 @@ A torso-only Neon Blade candidate reduced the measured peak boundary extension f
 The Neon Blade torso candidate passed Convoy Crossing alongside Street Medic. Its blade was visible only during melee, and a 49-pose blade edge audit found zero crossings outside the hands. The exact candidate is in the Neon Torso review catalogue, which passed 324 clips and 5,508 sampled poses. Fine finger contact remains open.
 
 Magenta Pistol's collar adjustment reduced the measured peak boundary extension from 14.194 to 9.176 mm and passed the native Convoy Crossing sidearm check. The exact GLB is in the Magenta Collar review catalogue, which passed 324 clips and 5,508 sampled poses. Two Holo Hacker trials increased deformation; the catalogue still uses the previous reviewed Holo Hacker GLB.
+
+Holo Hacker's connectivity-limited seam adjustment reduced peak boundary extension from 14.715 to 12.989 mm across 396 poses. The exact GLB passed the native tablet and PsiCast checks and is in the Holo Seam review catalogue. All 27 catalogue models passed the 324-clip, 5,508-pose Godot cycle check.
