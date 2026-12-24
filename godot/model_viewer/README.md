@@ -743,3 +743,5 @@ Transferring M04's 156 small-component vertices to nearby body weights removed t
 Arcade M05 has an inspected full-body A-pose reference derived from its Arcade portrait. It retains the red collar, olive jacket and ochre sleeve patch, with cargo trousers and boots extrapolated below the crop. Tripo generation remains pending.
 
 Arcade M05's 4,800-triangle Smart Mesh source loaded in Godot 4.8. The closed 25,284-triangle reconstruction has zero degenerate faces and rendered six comparison views with its source. Thumbs remain distinct, while some fingers are visually close. The next checks cover texture, rig and movement.
+
+M05 has a front and rear atlas embedded in the 25,284-triangle candidate. Godot rendered three views, including the red collar and rear jacket panels. Light borders remain visible along parts of the arm and leg seams. Rig and movement tests are pending.
