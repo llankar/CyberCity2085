@@ -1105,3 +1105,5 @@ F31 was generated for 35 credits in Tripo share-only mode. Its archived raw GLB 
 F34 was submitted in Tripo share-only mode for 35 credits and is queued under job 865c24d1-696d-41fc-96c1-7777e854a6cc. The verified manifest contains 13 further Arcade references.
 
 F35 was generated for 35 credits in Tripo share-only mode. Its archived raw GLB matched its download by SHA-256, and Godot 4.8 imported a non-empty mesh. F34 remains queued and F37 is next to submit.
+
+F34 and F37 were exported from Tripo and archived with matching SHA-256 checksums. Godot 4.8 imported a non-empty mesh from each. F37 cost 35 credits in share-only mode and F34 completed on its existing job. F38 is next to submit.
