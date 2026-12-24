@@ -1193,3 +1193,5 @@ Five F20–F29 sources (F22, F23, F26, F27 and F29) now have closed meshes of 4,82
 The five F20–F29 retopology candidates have draft rigs. Godot 4.8 passed 60 clips and 1,020 sampled poses. A fifteen-frame Walk, Shoot and Melee review exposed detached fragments on F27 and F29. Component weighting, textures and mission checks remain open.
 
 F27 and F29 received component weight corrections on 262 and 427 vertices. The compared Walk, Shoot and Melee frames show the previously detached fragments in place. All five review GLBs passed Blender topology and 60 Godot clips across 1,020 poses. Texture and mission review remain open.
+
+F22, F23, F26, F27 and F29 now have animated GLBs with dedicated front and rear textures. All five exports passed Blender topology and Godot 4.8 cycle checks across 60 clips and 1,020 poses. The fifteen-view review flagged close-up distortion on F26. Equipment and mission checks remain open.
