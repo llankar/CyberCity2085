@@ -783,3 +783,5 @@ The repaired M10 mesh has 32,238 closed triangles and zero degenerate faces. M09
 M09 and M10 have complete skin-weight coverage with 65 bones each. M09 needed nearest-vertex fallback for 57 vertices. M10 did not need fallback weights. Godot passed 24 clips and 408 sampled poses and rendered 216 frames. The movement review still leaves M09's fallback region and leg seam, equipment fit and mission behavior open.
 
 Equipped M09 and M10 resolved Pistol Shot in Convoy Crossing for four damage and one action point each, with fire effect coordinates matching the native muzzle and target. The M09 fallback audit found 11 head-dominant and 46 upper-torso-dominant vertices near the head and back accessory. Grip and accessory deformation still need visual review.
+
+Arcade M11 and M12 have inspected full-body A-pose references. M11 retains the asymmetrical amber shoulder armor and loose forelock. M12 retains the tall glossy collar, cyan hardware and cheek implant. The lower garments were extrapolated below the portraits. Tripo generation remains pending for both.
