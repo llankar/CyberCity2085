@@ -1017,3 +1017,5 @@ Godot 4.8 created a scene with a non-empty mesh from all 48 verified Arcade expo
 The general catalogue ledger joins the 256 keys to verified visual references and local comparison GLBs. It also links all 30 agent-family keys to their archived Tripo assets. The separate Arcade queue tracks additional portrait-based agents.
 
 At the previously observed 35-credit rate, the documented queue of 51 Arcade agents and 226 other general catalogue entries would cost 9,695 credits. The last observed balance of 8,256 leaves a projected gap of 1,439 credits for this scenario.
+
+M29 completed in Tripo and its raw GLB was downloaded and archived with a verified SHA-256. The export did not change the observed 8,256-credit balance.
