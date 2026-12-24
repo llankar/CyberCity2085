@@ -875,3 +875,5 @@ The equipped M20 and M22 GLBs passed Walk, Pistol Shot and Stun Strike in native
 Arcade M23 and M24 have locally repaired Tripo meshes with 4,904 and 5,118 triangles. Blender verified both after welding at 1e-6, with zero open edges, non-manifold branches, loose edges or degenerate faces. Godot rendered twelve static source and repair views. The textures, rigs and in-mission checks are pending.
 
 Arcade M23 and M24 now have embedded 2048x1024 front and rear atlases and 65-bone rigs. Three static views per character were reviewed. Godot 4.6.3 evaluated 24 clips at 408 sampled poses across both characters. M24 used nearest-neighbor skin weights for 110 vertices, which still need visual motion review. Equipment attachments and in-mission checks are pending.
+
+The equipped M23 and corrected M24 candidates passed six Convoy Crossing cases for movement, shooting and melee. Nine pistol meshes follow the right hand, appear during Shoot and hide during Walk and Melee. The muzzle-to-target effect matched both actors. Reweighting 329 M24 torso vertices removed the visible spike in the compared mid-shot view. Fine grip contact and final artistic acceptance remain open.
