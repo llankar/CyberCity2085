@@ -963,3 +963,5 @@ The Arcade source audit recovered nine local Tripo GLBs with matching job logs. 
 The five recovered Arcade sources with job logs now also match independent downloaded GLBs by SHA-256. Street Medic, Neon Blade and Psi Doctor are marked as verified original Tripo assets in the Arcade generation queue.
 
 The remaining 24 Arcade aliases have matching catalogue files and historical Tripo job mentions. Fourteen also have explicit export entries in the progress register. The audit records catalogue hashes and the historical lines so the exact Tripo exports can be confirmed before a regeneration decision.
+
+Eighteen additional Arcade aliases were linked to named Tripo downloads by exact SHA-256 comparison, including nine raw and nine already-rigged exports. Six aliases still require an exact source match.
