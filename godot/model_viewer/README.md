@@ -701,3 +701,5 @@ The Aegis shield with the larger offset passed the native Convoy Crossing replay
 The Arcade human reference audit decoded 73 pending portraits with unique identifiers and distinct pixel hashes. The local audit saves four contact sheets and a CSV with source paths, dimensions and hashes. The 2,555-credit estimate covers initial generation at the observed 35-credit rate. Full-body references and native model validation remain open for these slots.
 
 Arcade agent M02 has a full-body A-pose reference derived from its Arcade portrait. The inspected 1024 by 1536 PNG retains the swept hair, cheek markings and cyan collar. The cargo trousers and boots extend details outside the portrait crop. Tripo generation and Godot validation are pending.
+
+Arcade M04 has an inspected full-body A-pose reference that carries over the orange hair, face marks and green jacket from the Arcade portrait. The asymmetric trousers and boots were extrapolated below the crop. Tripo generation remains pending.
