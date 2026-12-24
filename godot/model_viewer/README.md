@@ -537,3 +537,5 @@ Convoy Crossing verified the CoverStudy arm adjustment with the native renderer,
 A 25-degree outward forearm adjustment at the middle of CoverEnter and CoverExit kept the sidearm visible in all six inspected exterior views. The adjustment tapers to zero at both clip endpoints. The exact candidate passed Convoy Crossing in Godot 4.8. Continuous clearance and gameplay-distance artistic review remain open.
 
 A 49-pose-per-clip mesh audit compared the original sidearm candidate with the forearm adjustment. Poses with pistol edges crossing skin outside either hand changed from 23 to 37 in CoverEnter, 49 to 22 in CoverStudy, 24 to 36 in CoverExit, and stayed at zero in Shoot. The geometry gate remains open for all three cover clips.
+
+The regional clearance audit attributes most remaining sidearm contacts to surfaces weighted to the right thigh and hips. An earlier forearm adjustment combined with a 42-degree upper-arm rotation reduced intersecting poses outside the hands to 17 in CoverEnter, zero in CoverStudy, 15 in CoverExit, and zero in Shoot, out of 49 each. The transition geometry and native mission review of this candidate remain open.
