@@ -1147,3 +1147,5 @@ Arcade M29 now has a closed 4,834-triangle candidate with an embedded front-and-
 The exact M29 animated GLB loaded in Convoy Crossing. Godot 4.8 returned exit code 0 and captured Walk, CoverStudy, Shoot and Melee at tactical scale. Equipment fit and close-up hand review remain open.
 
 Arcade M31, M35 and M39 passed Blender topology and native Godot import after local source-mesh repairs. M34, M37 and M38 need further work at their remaining topology defects. Evidence is under the corresponding human-reference-audit directories and m31-m39-topology-review.
+
+M34, M37 and M38 passed Blender topology and native Godot import after repairing intersecting boundary loops. Godot rendered 18 static views of the six repaired Arcade meshes in the M31–M39 batch. The visual review and native checks are in m31-m39-topology-review. Textures and rigs remain open.
