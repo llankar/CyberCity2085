@@ -865,3 +865,5 @@ The M13 sidearm repair closed the same 62 open edges in the six shared component
 Arcade M20, M22, M23 and M24 have inspected 1024 × 1536 full-body A-pose references. The lower garments were extrapolated. Their Tripo submissions remain pending. The reused M21 catalogue GLB passed 12 clips and 204 poses and rendered 12 views in Godot 4.6.3. Its visual comparison, topology, equipment and mission checks remain open.
 
 M20 and M22 were submitted in Tripo Smart Mesh P1.0 Rapid with the share-only setting for 35 credits each. M20 exported and passed static Godot import. The local 5,122-triangle M20 repair passed the Blender weld audit after closing the remaining boundary cycles. M22 was in generation when checked. M23 and M24 remain ready to submit.
+
+M22's Tripo export matched the Studio count of 5,005 faces and passed static Godot import. The locally repaired 5,040-triangle mesh passed the Blender weld audit. Godot rendered six source and repair views each for M20 and M22. The inspected silhouettes were close to the source, with local surface changes around M22's glasses that still need textured close review.
