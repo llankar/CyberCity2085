@@ -1011,3 +1011,5 @@ The 51 Arcade agent references awaiting Tripo submission decode as distinct 1024
 The base Power Armor, Aegis and Heavy Tripo sources were verified as three distinct exports. The base source matches its UUID-named download by SHA-256. Aegis and Heavy match their original export hashes in the progress register.
 
 The deployed catalogue contains a distinct local GLB for each of the 256 inventory keys. These files supply comparison references. The inventory records mesh, skin and animation counts for each baseline.
+
+Godot 4.8 created a scene with a non-empty mesh from all 48 verified Arcade exports. Fourteen files reported invalid tangents during loading and need a shading check during adaptation.
