@@ -891,3 +891,5 @@ The M23 and M24 support-hand candidates eliminated measured finger penetration i
 Arcade M25 and M26 full-body references were prepared from their portraits and submitted through Tripo Smart Mesh. M26 imported into Godot and its repaired 4,870-triangle mesh passed the Blender weld audit. M25 was still queued at the last check. Both models still need texture, rig and mission validation.
 
 The exact M25 Smart Mesh export was identified after a filename collision in Downloads. Its repaired 4,928-triangle mesh passed the Blender weld audit. M25 has an embedded front-and-rear atlas and a 65-bone rig. The M25/M26 pair passed 24 clips and 408 sampled poses in Godot. M26 now has a projected atlas, 65-bone rig and an equipped candidate verified in Godot across 12 clips and three Convoy Crossing actions. Fine grip contact and artistic review remain open.
+
+Equipped M25 and M26 candidates passed 24 clips and six native Convoy Crossing cases after torso-weight corrections removed the visible detached fragments in the compared poses. M25 shoulder smoothing reduced peak melee edge elongation over 17 sampled poses. Fine support-hand contact remains pending.
