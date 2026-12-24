@@ -659,3 +659,5 @@ Twelve right-pinky pose trials reduced peak Rook penetration at best from 0.0133
 Fitting the Rook against all ten finger regions reduced peak right-pinky penetration from 0.013286 to 0.000316 local units in the reimported GLB. The other nine regions had zero measured penetration. Thirty small pinky contacts and visual and mission checks remain open.
 
 The all-finger Rook fit passed Walk, Rifle Burst and Servo Punch in Convoy Crossing. Rifle Burst used the revised muzzle projection. Six close-ups confirm the visible grasp still reads poorly against the carbine's very dark finish, so artistic acceptance remains open.
+
+The gunmetal finish brightens the Rook's darkest panels through vertex color only. In the inspected close-up, median luminance of the sampled panel rose from 0 to about 10 out of 255. The finish remains dark and the close-up grip still needs artistic review.
