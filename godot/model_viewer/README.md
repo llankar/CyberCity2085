@@ -755,3 +755,5 @@ M02, M04 and M05 now have review GLBs with an existing game prop and muzzle mark
 The three Arcade grip trials sampled 41 Shoot poses each. Average distance to the grip proxy decreased for M02, M04 and M05. M04's worst gap increased, and M05 has no independently weighted index region, so its result covers four fingers. All three revisions rendered in Godot. Visual grip and equipped mission acceptance remain open.
 
 The three adjusted Arcade GLBs loaded by exact ID in Convoy Crossing and passed twelve native action selections. Each had nine equipment meshes and a bone-mounted muzzle, with a visible prop and finite muzzle projection in Shoot. On-screen muzzle placement, equipped grip and applied damage remain open.
+
+The three equipped Arcade agents resolved Pistol Shot in native Convoy Crossing. Each exact GLB played Shoot and applied four damage for one action point at two cells. The deterministic replay covers damage and action cost. Visual effect alignment and physical grip still require inspection.
