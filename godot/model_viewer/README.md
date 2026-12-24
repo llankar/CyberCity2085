@@ -711,3 +711,5 @@ Arcade M02's source topology audit found 111 boundary edges and 33 edges shared 
 Two compact M02 voxel reconstructions have 27,952 and 16,196 triangles. Both retain closed edge topology and consistent winding. Godot 4.8 imported the 27,952-triangle candidate in the native viewer smoke test. Fine detail and deformation still require comparison before adopting a mesh.
 
 The twelve-view M02 comparison in Godot shows that both compact voxel variants soften facial features and visually fuse fingers. The denser reconstruction retains more of those details but introduces surface ripples. Neither compact candidate is suitable for the rig; detail-preserving reduction or local source repair remains open.
+
+The M02 component audit localized open surfaces to the head and small waist details. The hybrid trial preserves 3,438 sound source faces, including both hands, and rebuilds the damaged parts. Its 73,702-triangle closed mesh passed static Godot import. Head detail comparison and reduction remain pending.
