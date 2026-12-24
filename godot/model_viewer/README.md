@@ -717,3 +717,5 @@ The M02 component audit localized open surfaces to the head and small waist deta
 Smoothing the M02 reconstruction volume before surfacing reduced the hybrid from 73,702 to 28,518 triangles while preserving the 3,438 sound source faces. Six Godot captures show reduced head ripples and some softening of facial details. This is the candidate for the texture and rig trial.
 
 The M02 texture trial embeds a 2048 by 1024 atlas and retains 28,518 triangles. Godot rendered front, close and rear views. The cyan collar and jacket details read on the front. The provisional rear projection repeats front garment details and requires a dedicated rear reference before acceptance.
+
+M02 now uses a dedicated rear reference in the embedded front and back atlas. Godot rendered three views, and the rear capture shows the nape and back panels without front closures. A light seam remains visible at the inner leg. Rig and side seam review are pending.
