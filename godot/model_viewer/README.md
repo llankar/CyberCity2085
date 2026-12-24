@@ -815,3 +815,5 @@ The support-hand audit measures skinned glove vertices against the closed magazi
 The latest palm-clearance trials used the skinned glove and magazine surfaces for selection. M11's 24 mm trial reduced peak penetration from 4.84 to 1.33 mm, with the mean nearest distance increasing from 3.66 to 8.25 mm. M12's 2 mm trial reduced peak penetration from 4.80 to 2.74 mm and inside vertex samples from 55 to 44. Both exact GLBs passed the native cycle and Pistol Shot checks. Three-angle views still show an incomplete grip.
 
 Arcade M14 and M15 have inspected 1024 × 1536 full-body A-pose references. M14 retains its dark swept hair, lime collar and red chest accents. M15 retains its copper hair and dark collar, with darker jacket fabric in the neutral lighting. The lower garments were extrapolated. Tripo generation remains pending for both.
+
+The M13 Arcade mapping resolves to arcade_tripo_agent_psi in the current catalogue. The exact GLB passed 12 clips and 204 poses in Godot 4.6.3. The inspected Idle and PsiCast views match the portrait's horned helmet, violet visor and gold-trimmed coat. Native M13 mission and topology checks remain open.
