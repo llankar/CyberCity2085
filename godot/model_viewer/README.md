@@ -1101,3 +1101,5 @@ F23 and F27 were exported from Tripo and archived with matching SHA-256 checksum
 F29 was generated for 35 credits in Tripo share-only mode. Its archived raw GLB matched its download by SHA-256, and Godot 4.8 imported a non-empty mesh. F31 is next in the Arcade queue.
 
 F31 was generated for 35 credits in Tripo share-only mode. Its archived raw GLB matched its download by SHA-256, and Godot 4.8 imported a non-empty mesh. F34 is next in the Arcade queue.
+
+F34 was submitted in Tripo share-only mode for 35 credits and is queued under job 865c24d1-696d-41fc-96c1-7777e854a6cc. The verified manifest contains 13 further Arcade references.
