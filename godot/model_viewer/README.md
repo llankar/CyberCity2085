@@ -1057,3 +1057,5 @@ M48 was generated in Tripo for 35 credits in share-only mode. The archived raw G
 M49 and M50 were submitted in Tripo for 35 credits each in share-only mode. M50's archived raw GLB matched its download by SHA-256, and Godot 4.8 imported one non-empty mesh. M49 remained queued, with 37 further Arcade references awaiting submission.
 
 F01 was generated in Tripo for 35 credits in share-only mode. Its archived raw GLB matched its download by SHA-256, and Godot 4.8 imported one non-empty mesh. M49 remained queued, with 36 further Arcade references awaiting submission.
+
+F02 was submitted for 35 credits in Tripo share-only mode. Tripo listed both F02 and M49 as generated resources. Their raw GLB exports and Godot checks are pending. The verified submission manifest contains 35 further Arcade references.
