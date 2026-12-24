@@ -981,3 +981,5 @@ M43, M44 and M46 have full-length Arcade A-pose references staged for Tripo. The
 M47, M48 and M49 have full-length Arcade A-pose references staged for Tripo. Their trousers and boots were extrapolated from the portraits.
 
 M50, F01 and F02 have full-length Arcade A-pose references staged for Tripo. Their trousers and boots were extrapolated from the portraits.
+
+F03, F04 and F06 have full-length Arcade A-pose references staged for Tripo. Their trousers and boots were extrapolated from the portraits.
