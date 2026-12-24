@@ -687,3 +687,5 @@ The Aegis local rig trial weights all 3,625 textured vertices and passed 12 clip
 The Aegis repair removes 18 triangles around the two shoulder junctions and retains the existing vertex attributes and animation data. Blender found no open, branching or loose edges and no degenerate faces on the resulting 4,864-triangle armor. Godot passed 12 clips and 204 poses and rendered seven action sequences.
 
 The Aegis comparison GLB attaches the existing catalogue shield to the right forearm. The equipped asset passed 12 clips and 204 pose samples. In Convoy Crossing it walked two cells and Shield Bash dealt 6 damage for 1 AP. The borrowed shield has 1,085 boundary edges and still needs repair and clearance review.
+
+The remeshed Aegis shield is a single closed component with 21,324 faces and projected donor colors. Godot 4.8 passed all 12 clips across 204 pose samples and saved one capture per clip. The inspected Melee frame shows a continuous shield outline and a visible central opening. Grip, clearance and the mission check for this exact GLB remain open.
