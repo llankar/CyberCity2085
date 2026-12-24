@@ -573,3 +573,5 @@ Rail Sniper and Violet Fixer connected seam adjustments reduced peak measured ed
 Ronin Duelist's connected shoulder seam adjustment reduced peak measured edge extension from 8.868 to 7.117 mm. The exact GLB passed Convoy Crossing with the blade visible only during melee. The 27-model Ronin Seam review catalogue passed 324 clips and 5,508 sampled poses. Fine weapon contact remains open.
 
 Ronin Duelist's left-hand mount adjustment reduced the worst sampled nearest-finger distance to the hilt from 7.635 to 2.302 mm. Across 49 melee poses, no sampled finger vertex penetrated the closed guard and no blade edge crossed the character mesh outside the hands. The hilt surface is open and its distances are unsigned. The exact GLB passed Convoy Crossing and the Ronin Grip catalogue passed 324 clips and 5,508 sampled poses.
+
+A bidirectional surface check found more finger and hilt crossings in the consolidated Ronin grip than in the older mount, despite its shorter unsigned finger distances. A 125-offset sweep found a candidate with fewer crossings than either mount, but a larger thumb gap. The candidate remains under review for finger articulation and visual fit.
