@@ -1163,3 +1163,5 @@ The equipped M29 candidate passed Blender topology, 12 Godot animation cycles an
 A 125-offset sweep for M29 found no placement that eliminated all sampled right-hand intersections under the support-hand constraint. An offset trial lowered maximum sampled penetration to 0.55 mm on the right and 0.29 mm on the left, while increasing average finger gaps. It passed 12 animation cycles and the native Convoy Crossing fire check. Finger fitting remains open.
 
 The six M31–M39 equipped candidates passed Blender topology and Godot checks covering 72 clips and 18 resolved Convoy Crossing cases. All six showed the drawn prop during Shoot and hid it during Walk and Melee. Finger contact needs further fitting, especially on M37. See the equipped-candidates evidence directory.
+
+M34, M35 and M37 grip trials reduced sampled intersections and passed three native Convoy Crossing fire checks. Support-hand and finger fitting remain open. In a separate Arcade mesh batch, M41, M43, M44, M46, M47, M48 and M49 passed Blender topology and native Godot import after local repairs.
