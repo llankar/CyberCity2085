@@ -1009,3 +1009,5 @@ Longcoat Gunner is traced to the archived Tripo rigged export. The download and 
 The 51 Arcade agent references awaiting Tripo submission decode as distinct 1024 × 1536 PNGs and match their character folder IDs. At the observed 35-credit rate, the submission estimate is 1,785 credits.
 
 The base Power Armor, Aegis and Heavy Tripo sources were verified as three distinct exports. The base source matches its UUID-named download by SHA-256. Aegis and Heavy match their original export hashes in the progress register.
+
+The deployed catalogue contains a distinct local GLB for each of the 256 inventory keys. These files supply comparison references. The inventory records mesh, skin and animation counts for each baseline.
