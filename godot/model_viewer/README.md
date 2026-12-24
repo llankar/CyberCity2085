@@ -703,3 +703,5 @@ The Arcade human reference audit decoded 73 pending portraits with unique identi
 Arcade agent M02 has a full-body A-pose reference derived from its Arcade portrait. The inspected 1024 by 1536 PNG retains the swept hair, cheek markings and cyan collar. The cargo trousers and boots extend details outside the portrait crop. Tripo generation and Godot validation are pending.
 
 Arcade M04 has an inspected full-body A-pose reference that carries over the orange hair, face marks and green jacket from the Arcade portrait. The asymmetric trousers and boots were extrapolated below the crop. Tripo generation remains pending.
+
+The Arcade M02 Smart Mesh export contains 4,845 triangles and 2,461 vertices. Godot 4.8 loaded the static source in the native viewer smoke test. Texturing, topology checks, rigging and movement validation for M02 remain pending.
