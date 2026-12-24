@@ -881,3 +881,5 @@ The equipped M23 and corrected M24 candidates passed six Convoy Crossing cases f
 The M23 and M24 grip candidates eliminated sampled right-hand penetration into the closed magazine mesh across 21 Shoot poses. The M23 average nearest gap increased, and its middle finger had no vertices above the audit threshold. The exact candidates passed the 24-cycle and six Convoy Crossing checks. Close views still show open fingers, so final hand contact remains pending.
 
 The M24 finger-weight candidate retained magazine clearance for the measured right hand and passed the Godot cycle and Convoy Crossing checks. Close views still show bent finger geometry. M23 requires finger binding work because both middle-finger chains have a maximum vertex influence of 0.1743.
+
+An M23 finger rebind restored middle-finger coverage but increased the maximum measured hand-edge elongation in all three sampled poses. The candidate passed the Godot runtime checks and remains a comparison asset while wrist deformation is addressed.
