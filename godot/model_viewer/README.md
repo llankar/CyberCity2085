@@ -879,3 +879,5 @@ Arcade M23 and M24 now have embedded 2048x1024 front and rear atlases and 65-bon
 The equipped M23 and corrected M24 candidates passed six Convoy Crossing cases for movement, shooting and melee. Nine pistol meshes follow the right hand, appear during Shoot and hide during Walk and Melee. The muzzle-to-target effect matched both actors. Reweighting 329 M24 torso vertices removed the visible spike in the compared mid-shot view. Fine grip contact and final artistic acceptance remain open.
 
 The M23 and M24 grip candidates eliminated sampled right-hand penetration into the closed magazine mesh across 21 Shoot poses. The M23 average nearest gap increased, and its middle finger had no vertices above the audit threshold. The exact candidates passed the 24-cycle and six Convoy Crossing checks. Close views still show open fingers, so final hand contact remains pending.
+
+The M24 finger-weight candidate retained magazine clearance for the measured right hand and passed the Godot cycle and Convoy Crossing checks. Close views still show bent finger geometry. M23 requires finger binding work because both middle-finger chains have a maximum vertex influence of 0.1743.
