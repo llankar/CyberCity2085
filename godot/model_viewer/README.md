@@ -699,3 +699,5 @@ Two Aegis mount offsets were compared using 25 Godot captures each. The larger l
 The Aegis shield with the larger offset passed the native Convoy Crossing replay using the staged GLB checksum. Walk traversed two cells for 2 AP, and Shield Bash selected Melee and dealt 6 damage for 1 AP. Exact hand and handle contact still requires verification.
 
 The Arcade human reference audit decoded 73 pending portraits with unique identifiers and distinct pixel hashes. The local audit saves four contact sheets and a CSV with source paths, dimensions and hashes. The 2,555-credit estimate covers initial generation at the observed 35-credit rate. Full-body references and native model validation remain open for these slots.
+
+Arcade agent M02 has a full-body A-pose reference derived from its Arcade portrait. The inspected 1024 by 1536 PNG retains the swept hair, cheek markings and cyan collar. The cargo trousers and boots extend details outside the portrait crop. Tripo generation and Godot validation are pending.
