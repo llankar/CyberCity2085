@@ -579,3 +579,5 @@ A bidirectional surface check found more finger and hilt crossings in the consol
 A six-degree proximal thumb rotation brought Ronin Duelist's sampled thumb-to-hilt gap from 5.672 mm to 0.774 mm without increasing the 49-pose surface crossing counts. Mid-melee showed zero thumb crossings, with intersections still present on the other fingers. The candidate passed the viewer cycle check and remains under review.
 
 Ronin Duelist's combined finger adjustment kept sampled nearest-hilt gaps below 0.8 mm for all five fingers across 49 melee poses. Hilt and finger crossing counts fell from 156/49 in the prior review catalogue to 68/23, with no sampled crossings outside the hands. The exact GLB passed Convoy Crossing and is in the Ronin Fingers review catalogue. Remaining hilt intersections are open.
+
+Neon Blade's adjusted right-hand mount and thumb pose reduced the measured hilt crossing counts from 247/179 to 79/49 across 49 melee poses. Each sampled finger came within 0.674 mm of the hilt, with no sampled crossings outside the hands. The exact GLB passed Convoy Crossing and is included in the Neon Grip review catalogue. Remaining hilt intersections are open.
