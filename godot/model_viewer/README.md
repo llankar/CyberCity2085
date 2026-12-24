@@ -789,3 +789,5 @@ Arcade M11 and M12 have inspected full-body A-pose references. M11 retains the a
 M11 and M12 were generated in Tripo Smart Mesh P1.0 with the share-only setting. Their static GLBs passed native Godot import at 4,764 and 4,945 triangles respectively. Tripo charged 35 credits per model. The topology audit and import evidence are recorded in the progress register. Topology repairs, texture, rig and mission checks remain open.
 
 The M11 and M12 textured candidates use 2048 × 1024 front and rear atlases on closed meshes of 57,508 and 28,958 triangles respectively. Godot 4.8 captured three views per candidate and logged shader cache write errors during rendering. Rigging, attachment fit, mission checks and visual acceptance remain open. The two superseded reduced meshes were removed from the ignored work folder.
+
+M11 and M12 have 65-bone rigs with weights on all 32,633 and 16,167 vertices respectively. Transfer used the fitted M09 skeleton and nearest weighted vertices for 126 M11 vertices and 10 M12 vertices. Godot 4.6.3 passed 24 clips and 408 sampled poses across both models. Equipment attachments, visual deformation and mission checks remain open.
