@@ -693,3 +693,5 @@ The remeshed Aegis shield is a single closed component with 21,324 faces and pro
 The exact remeshed Aegis GLB also passed Convoy Crossing in Godot 4.8. The native rig interpolated a two-cell Walk for 2 AP, and Shield Bash selected Melee and dealt 6 damage for exactly 1 AP. The tactical capture confirms the action result. Grip and clearance still require a multi-angle review.
 
 Five yaw angles at five Melee samples show that the repaired Aegis shield extends in front of the forearm during the thrust. Fingers appear ahead of the shield edge at 25 and 50 percent, and the rim passes close to the shoulder at 75 percent. The fit remains open for a contact check and mount adjustment.
+
+Two Aegis mount offsets were compared using 25 Godot captures each. The larger lateral offset gives the shoulder more visible clearance in the return pose while preserving apparent hand contact in the thrust. It passed 12 clips across 204 pose samples. Exact contact and mission regression remain open for the offset GLB.
