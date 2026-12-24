@@ -713,3 +713,5 @@ Two compact M02 voxel reconstructions have 27,952 and 16,196 triangles. Both ret
 The twelve-view M02 comparison in Godot shows that both compact voxel variants soften facial features and visually fuse fingers. The denser reconstruction retains more of those details but introduces surface ripples. Neither compact candidate is suitable for the rig; detail-preserving reduction or local source repair remains open.
 
 The M02 component audit localized open surfaces to the head and small waist details. The hybrid trial preserves 3,438 sound source faces, including both hands, and rebuilds the damaged parts. Its 73,702-triangle closed mesh passed static Godot import. Head detail comparison and reduction remain pending.
+
+Smoothing the M02 reconstruction volume before surfacing reduced the hybrid from 73,702 to 28,518 triangles while preserving the 3,438 sound source faces. Six Godot captures show reduced head ripples and some softening of facial details. This is the candidate for the texture and rig trial.
