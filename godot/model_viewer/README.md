@@ -705,3 +705,5 @@ Arcade agent M02 has a full-body A-pose reference derived from its Arcade portra
 Arcade M04 has an inspected full-body A-pose reference that carries over the orange hair, face marks and green jacket from the Arcade portrait. The asymmetric trousers and boots were extrapolated below the crop. Tripo generation remains pending.
 
 The Arcade M02 Smart Mesh export contains 4,845 triangles and 2,461 vertices. Godot 4.8 loaded the static source in the native viewer smoke test. Texturing, topology checks, rigging and movement validation for M02 remain pending.
+
+Arcade M02's source topology audit found 111 boundary edges and 33 edges shared by more than two faces. A local reconstructed surface has zero such edges and consistent winding. This 178,616-triangle intermediate still requires reduction and silhouette review before rigging.
