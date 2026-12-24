@@ -869,3 +869,5 @@ M20 and M22 were submitted in Tripo Smart Mesh P1.0 Rapid with the share-only se
 M22's Tripo export matched the Studio count of 5,005 faces and passed static Godot import. The locally repaired 5,040-triangle mesh passed the Blender weld audit. Godot rendered six source and repair views each for M20 and M22. The inspected silhouettes were close to the source, with local surface changes around M22's glasses that still need textured close review.
 
 M20 and M22 now have embedded front and rear atlases at 2048 × 1024. The textured meshes retain 5,122 and 5,040 triangles, and the sampled views show M20's black forelock and M22's teal glasses. Both 65-bone rigs passed 24 clips and 408 poses in Godot 4.6.3. Glasses deformation, equipment and mission acceptance remain open.
+
+The equipped M20 and M22 GLBs passed Walk, Pistol Shot and Stun Strike in native Convoy Crossing. Each gun had nine bone-mounted parts visible during Shoot and hidden during Walk and Melee. Godot rendered 216 equipped frames and 27 head checks on M22. The inspected frames showed the glasses following the head. Some M22 front-waist vertices carry thumb influences and still need visual review.
