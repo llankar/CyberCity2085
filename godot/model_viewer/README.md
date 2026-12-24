@@ -639,3 +639,5 @@ The cleaned Rook grip audit sampled 41 Shoot poses. Index-joint centers from bot
 The Rook grip study screened 125 local translations and retested the eight best on all 41 Shoot samples. A translation removed the sampled joint penetrations but increased mean fingertip clearance from 0.0190 to 0.0332 local units. The next grip correction needs finger posing as well as weapon placement.
 
 The Rook finger study tested 12 bilateral index poses. The embedded Shoot-only trial reduced the deepest sampled joint penetration from 0.0300 to 0.0062 local units and the number of penetrating samples from 200 to 40. Index-tip clearance increased and the glove surface still needs review.
+
+The GLB with adjusted index tracks passed Walk, Rifle Burst and Servo Punch in Convoy Crossing. The before-and-after close-ups at 15, 35 and 60 percent of Shoot show that the carbine still obscures portions of the gloves, so the visual grip remains open.
