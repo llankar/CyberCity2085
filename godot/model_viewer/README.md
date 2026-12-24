@@ -673,3 +673,5 @@ The current Power Armor review candidate is the gunmetal GLB with SHA-256 590BA7
 Heavy Power Armor now has its own Smart Mesh P1.0 GLB generated from the orange armor reference. Godot loaded the source and the textured comparison candidate. Local atlas projection preserved 4,958 triangles and gives the armor its orange plates and cyan visor. Rig and mission tests are pending.
 
 Heavy Power Armor now has a local 65-bone rig and 12 retargeted clips. Godot evaluated 204 sampled poses. Blender's bone-heat pass left 292 vertices without weights, so the trial transfers weights from nearby vertices for those points. Deformation and mission checks remain open.
+
+Heavy Power Armor's source mesh and rigged armor mesh passed the welded topology audit with zero open edges, non-manifold edges, loose edges or degenerate faces. Godot rendered 63 frames across seven actions. Mission behavior and close-up deformation still require review.
