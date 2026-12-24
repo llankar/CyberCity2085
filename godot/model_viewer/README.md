@@ -959,3 +959,5 @@ The 256-ID catalogue reference audit decoded 240 illustrations with distinct fil
 All 16 catalogue IDs that lack an illustration have an exact-key GLB in the current game catalogue. Godot 4.8 imported those 16 existing assets and captured front and rear views. Those views document their game appearance for reference preparation.
 
 The Arcade source audit recovered nine local Tripo GLBs with matching job logs. Four also match hashes recorded at export. The other five have distinct, structurally valid GLB files and still need independent export provenance confirmation.
+
+The five recovered Arcade sources with job logs now also match independent downloaded GLBs by SHA-256. Street Medic, Neon Blade and Psi Doctor are marked as verified original Tripo assets in the Arcade generation queue.
