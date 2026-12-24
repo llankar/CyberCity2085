@@ -665,3 +665,5 @@ The gunmetal finish brightens the Rook's darkest panels through vertex color onl
 The gunmetal GLB passed Walk, Rifle Burst and Servo Punch in Convoy Crossing. Tripo Studio showed 0 credits in the authorized account, with Smart Mesh P1.0 at 35 credits. Heavy and Aegis generation remains blocked by the available balance.
 
 The three adjacent Smart Mesh results in the Tripo workspace share the original green Power Armor source image. They are alternate meshes for the standard armor. Heavy and Aegis still require their own generations.
+
+The exact gunmetal Power Armor GLB passed the catalogue cycle test with 12 clips, 204 pose samples, 65 bones and one attachment. It also passed all seven armor actions in the native portable catalogue regression. These results cover the equipped candidate.
