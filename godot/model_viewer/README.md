@@ -555,3 +555,5 @@ Trench Sniper's rear coat patches align with back-facing cloth in the face-orien
 Trench Sniper's rear coat reweighting reduced back-facing pixels in eight matched diagnostic captures from 51,487 to 5,723. The 396-pose boundary audit still peaks at 5.508 mm. The exact GLB passed Convoy Crossing and is in the Trench Coat review catalogue. The 27-model catalogue passed 324 clips and 5,508 sampled poses. Residual coat patches remain visible in close views.
 
 The Trench Coat review catalogue's twelve flagged meshes were sampled across 396 poses each. Hooded Infiltrator had the largest measured boundary extension. A local shoulder and waist candidate reduced that peak from 19.375 mm to 14.290 mm, passed the Godot cycle check, and was compared in sixteen close views. Mission validation remains open.
+
+The exact Hooded Infiltrator shoulder and waist candidate passed four actions in Convoy Crossing with both blades visible only during melee. A 49-pose blade edge audit found zero crossings outside the hands. The Hooded Fold review catalogue passed 324 clips and 5,508 sampled poses. Fine finger contact remains open.
