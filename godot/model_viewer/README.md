@@ -707,3 +707,5 @@ Arcade M04 has an inspected full-body A-pose reference that carries over the ora
 The Arcade M02 Smart Mesh export contains 4,845 triangles and 2,461 vertices. Godot 4.8 loaded the static source in the native viewer smoke test. Texturing, topology checks, rigging and movement validation for M02 remain pending.
 
 Arcade M02's source topology audit found 111 boundary edges and 33 edges shared by more than two faces. A local reconstructed surface has zero such edges and consistent winding. This 178,616-triangle intermediate still requires reduction and silhouette review before rigging.
+
+Two compact M02 voxel reconstructions have 27,952 and 16,196 triangles. Both retain closed edge topology and consistent winding. Godot 4.8 imported the 27,952-triangle candidate in the native viewer smoke test. Fine detail and deformation still require comparison before adopting a mesh.
