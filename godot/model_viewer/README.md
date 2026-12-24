@@ -889,3 +889,5 @@ Local wrist-weight smoothing reduced the maximum measured hand-edge elongation i
 The M23 and M24 support-hand candidates eliminated measured finger penetration into the closed magazine across 21 Shoot poses. The exact equipped GLBs passed Blender topology, 24 Godot cycle checks and six Convoy Crossing cases. Close views still show open fingers, especially on M24.
 
 Arcade M25 and M26 full-body references were prepared from their portraits and submitted through Tripo Smart Mesh. M26 imported into Godot and its repaired 4,870-triangle mesh passed the Blender weld audit. M25 was still queued at the last check. Both models still need texture, rig and mission validation.
+
+M25 exported with native 4K base-color, normal and metallic-roughness textures. The source has 4,859,416 triangles, and a texture-preserving reduction is in progress. M26 now has a projected atlas, 65-bone rig and an equipped candidate verified in Godot across 12 clips and three Convoy Crossing actions. Fine grip contact and artistic review remain open.
