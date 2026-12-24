@@ -709,3 +709,5 @@ The Arcade M02 Smart Mesh export contains 4,845 triangles and 2,461 vertices. Go
 Arcade M02's source topology audit found 111 boundary edges and 33 edges shared by more than two faces. A local reconstructed surface has zero such edges and consistent winding. This 178,616-triangle intermediate still requires reduction and silhouette review before rigging.
 
 Two compact M02 voxel reconstructions have 27,952 and 16,196 triangles. Both retain closed edge topology and consistent winding. Godot 4.8 imported the 27,952-triangle candidate in the native viewer smoke test. Fine detail and deformation still require comparison before adopting a mesh.
+
+The twelve-view M02 comparison in Godot shows that both compact voxel variants soften facial features and visually fuse fingers. The denser reconstruction retains more of those details but introduces surface ripples. Neither compact candidate is suitable for the rig; detail-preserving reduction or local source repair remains open.
