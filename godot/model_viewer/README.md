@@ -757,3 +757,5 @@ The three Arcade grip trials sampled 41 Shoot poses each. Average distance to th
 The three adjusted Arcade GLBs loaded by exact ID in Convoy Crossing and passed twelve native action selections. Each had nine equipment meshes and a bone-mounted muzzle, with a visible prop and finite muzzle projection in Shoot. On-screen muzzle placement, equipped grip and applied damage remain open.
 
 The three equipped Arcade agents resolved Pistol Shot in native Convoy Crossing. Each exact GLB played Shoot and applied four damage for one action point at two cells. The deterministic replay covers damage and action cost. Visual effect alignment and physical grip still require inspection.
+
+The Convoy Crossing replay matched the stored fire effect origin and endpoint against the native muzzle projection and target body center for M02, M04 and M05. All three still applied four damage for one action point. This verifies the engine coordinates. Multi-angle visual alignment and finger contact remain open.
