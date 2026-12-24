@@ -773,3 +773,5 @@ M07 and M08 now have 65-bone rigs. Direct bone heat failed, and voxel proxy weig
 Equipped M07 and M08 resolved Pistol Shot in native Convoy Crossing for four damage and one action point each. Both fire effects matched the native muzzle and target coordinates. Godot rendered all twelve equipped clips per model. The reviewed Shoot poses still show offset grips, so visual fit remains open.
 
 Arcade M09 and M10 have inspected full-body A-pose references. M09 retains the red hair and violet accents. M10 retains the dark raised collar and cyan patches. Trousers and boots were extrapolated below the portraits. Tripo generation remains pending for both.
+
+M09's 4,988-triangle Tripo source passed static Godot import. The 29,504-triangle repaired candidate has no open or branching edges or degenerate faces. Visual comparison, texturing and rigging remain open. M10 remains queued in Tripo.
