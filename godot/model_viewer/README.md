@@ -625,3 +625,5 @@ The runtime catalogue scan found eleven named rifle meshes across three distinct
 The Rook voxel-remesh trial produced two closed components with no boundary edges. Godot rendered six close-ups. The gaps are gone, but the 44,070-triangle preview is untextured and still overlaps the visor in one view. It remains a repair reference.
 
 The lighter Rook repair has 8,120 triangles and one closed component. Six Godot close-ups confirmed a continuous silhouette. The coarser reconstruction thickens the weapon and still covers part of the visor from one angle, so this version remains a comparison candidate.
+
+A Godot preview rotated the lightweight Rook and its muzzle together to aim forward. The visor is clear in the inspected 35 percent Shoot frame. The bulky neutral mesh still obscures hand contact, so the orientation remains a preview.
