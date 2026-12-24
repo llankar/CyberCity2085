@@ -1151,3 +1151,5 @@ Arcade M31, M35 and M39 passed Blender topology and native Godot import after lo
 M34, M37 and M38 passed Blender topology and native Godot import after repairing intersecting boundary loops. Godot rendered 18 static views of the six repaired Arcade meshes in the M31–M39 batch. The visual review and native checks are in m31-m39-topology-review. Textures and rigs remain open.
 
 The six repaired M31–M39 agents have untextured rig candidates. Blender verified all six animated GLBs after export, and Godot 4.8 passed 72 clips and 1,224 sampled poses. The joint placement starts from M28 and still needs visual fitting, especially where bone heat used nearest-weight fallback. Evidence is under m31-m39-topology-review.
+
+M31, M34 and M35 now have front-and-back atlases, weighted rigs and animated GLB candidates. Godot 4.8 passed 36 clips, 612 sampled poses and nine captures. The M31–M39 review directory contains the comparison sheet. Tactical motion and equipment validation remain open.
