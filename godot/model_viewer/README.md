@@ -909,3 +909,5 @@ The M30 candidate using a 0.005 short-edge threshold has 29 non-manifold branche
 M30's residual branch repair removed the last 29 non-manifold branches. After compact closures, Blender reports 590 open edges, zero branches and zero degenerate faces. The exact candidate passed 12 Godot clips and strict PsiCast tablet visibility, with front, head and rear views reviewed.
 
 M30's boundary audit separated 35 simple loops from 14 branched contours. Closing selected loops reduced open edges from 590 to 510, with zero non-manifold branches or degenerate faces. The exact model passed all 12 Godot clips and strict PsiCast tablet visibility.
+
+M30's local hair-cycle closures reduced the final welded open-edge count from 510 to 466, with zero non-manifold branches or degenerate faces. The exact candidate passed all 12 Godot clips and strict PsiCast tablet visibility, and the compared static views retained a similar hair silhouette.
