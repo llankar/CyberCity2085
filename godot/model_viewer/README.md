@@ -953,3 +953,5 @@ The latest M30 review GLB has 154 open edges and passed 12 animation clips and t
 The Arcade humanoid raw-generation queue records 100 distinct portrait IDs with existing references. Twelve source GLBs match their provenance hashes, 27 catalogue aliases need provenance checks, one Tripo job awaits export, and 60 rows have no verified source in the queue. The 256-ID game catalogue inventory covers a separate set of keys.
 
 The Arcade assignments match all 27 named humanoid catalogue IDs and one armor ID. Aegis and Heavy are the two additional armor IDs without Arcade aliases in this mapping. The archived Street Medic, Neon Blade and Psi Doctor GLBs match the recorded original Tripo SHA-256 values.
+
+The 256-ID catalogue reference audit decoded 240 illustrations with distinct file hashes. All 30 agent and 61 vehicle references decoded. Eight enemy and eight robot IDs lack an illustration in the inventory and need an approved visual source before generation.
