@@ -1185,3 +1185,5 @@ The F03 garment-weight fix removed the lateral strand in the compared poses. Nin
 Nine M50–F09 equipped candidates passed 18 resolved Walk and Melee cases, completing 27 native action cases alongside the earlier fire checks. The F10–F19 mesh batch passed 108 clips on draft rigs. F10, F11, F13 and F14 also passed Blender topology and Godot checks with their front and rear atlases embedded.
 
 All nine F10–F19 review models now have textured animated GLBs that pass Blender topology and Godot cycle checks. The five F15–F19 models have a fifteen-view inspection set. The nine equipped variants also passed 108 clips and 1,836 poses, with mission and grip tests still open.
+
+The nine equipped F10–F19 candidates passed Blender topology and 27 native Convoy Crossing action cases. The equipped pieces were visible during fire and hidden during walk and melee. Sampled right-hand grip intersections reached 3.18 mm on F14 and 3.17 mm on F19. Grip adjustment and final artistic review remain open.
