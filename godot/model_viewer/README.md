@@ -941,3 +941,5 @@ A 0.0045-unit search added 24 paired head welds to M30, reducing open edges from
 A 0.006-unit search added three M30 head welds and reduced the open-edge count from 298 to 289. The exported GLB has zero non-manifold branches or degenerate faces and passed 12 animation clips and the strict native PsiCast check on Convoy Crossing.
 
 Nine additional welds below the head reduced M30 from 289 to 253 open edges. The exported GLB has zero non-manifold branches or degenerate faces and passed 12 animation clips and the strict native PsiCast check on Convoy Crossing.
+
+The 289-edge and 253-edge M30 variants were compared at 36 matching frames. The three pairs reviewed showed similar silhouettes and tablet placement. The remaining boundaries comprise 65 edges in 18 simple loops and 188 edges in eight contours with junctions.
