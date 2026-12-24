@@ -635,3 +635,5 @@ The Rook finish trial transfers the donor texture into 4,062 vertex colors on th
 The cleaned Rook finish replaces the baked yellow flare across 269 vertices. The flare no longer appears in the inspected close-up. The same GLB passed Walk, Rifle Burst and Servo Punch in Convoy Crossing, and the armor skin audit passed. Grip clearance remains open.
 
 The cleaned Rook grip audit sampled 41 Shoot poses. Index-joint centers from both hands enter the repaired carbine volume in 40 samples, while the sampled thumb-joint centers stay outside. These measurements locate a grip issue and do not measure skinned finger-surface clearance.
+
+The Rook grip study screened 125 local translations and retested the eight best on all 41 Shoot samples. A translation removed the sampled joint penetrations but increased mean fingertip clearance from 0.0190 to 0.0332 local units. The next grip correction needs finger posing as well as weapon placement.
