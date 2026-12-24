@@ -921,3 +921,5 @@ A wider M30 hair closure trial reduced open edges to 436 but introduced five non
 Removing nine surplus faces from the reimported wider hair trial yielded 453 open edges, zero non-manifold branches and zero degenerate faces in the final GLB. Godot 4.8 passed all 12 clips and produced 36 Walk, Melee and PsiCast frames. The remaining boundaries and full artistic review are pending.
 
 The 453-open-edge M30 GLB passed the strict Convoy Crossing PsiCast test in Godot 4.6.3. The test verified tablet visibility during the cast, the effect on the active token, and a return to Idle with the tablet hidden. It also checked that interrupting PsiCast with Shoot hides the tablet. The tactical capture shows the effect clearly, while the tablet itself is too small to assess from that frame.
+
+Closing 17 small M30 loops and removing eight surplus faces after reimport reduced the welded boundary count from 453 to 447. The exported GLB has zero non-manifold branches or degenerate faces. It passed 12 animation clips and the strict native PsiCast check on Convoy Crossing.
