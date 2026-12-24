@@ -559,3 +559,5 @@ The Trench Coat review catalogue's twelve flagged meshes were sampled across 396
 The exact Hooded Infiltrator shoulder and waist candidate passed four actions in Convoy Crossing with both blades visible only during melee. A 49-pose blade edge audit found zero crossings outside the hands. The Hooded Fold review catalogue passed 324 clips and 5,508 sampled poses. Fine finger contact remains open.
 
 Street Medic and Psi Doctor seam adjustments reduced peak measured edge extension from 16.339 to 9.802 mm and from 15.004 to 8.335 mm, respectively. The exact GLBs passed native First Aid and PsiCast checks and are included in the Medic Seams review catalogue. The 27-model catalogue passed 324 clips and 5,508 sampled poses.
+
+A torso-only Neon Blade candidate reduced the measured peak boundary extension from 14.043 mm to 13.355 mm across 396 sampled poses and passed the Godot cycle check. The broader torso and hip adjustment increased extension during MedicalAid and was rejected. Close visual and mission checks remain open for the torso-only candidate.
