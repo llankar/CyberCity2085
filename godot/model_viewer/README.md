@@ -623,3 +623,5 @@ The Rook comparison found identical donor and embedded mesh data. Both have 1,05
 The runtime catalogue scan found eleven named rifle meshes across three distinct topology profiles. All have open boundaries. A local Rook hole-fill added 179 faces and left 696 boundary edges, so that repair is unsuitable for grip clearance testing.
 
 The Rook voxel-remesh trial produced two closed components with no boundary edges. Godot rendered six close-ups. The gaps are gone, but the 44,070-triangle preview is untextured and still overlaps the visor in one view. It remains a repair reference.
+
+The lighter Rook repair has 8,120 triangles and one closed component. Six Godot close-ups confirmed a continuous silhouette. The coarser reconstruction thickens the weapon and still covers part of the visor from one angle, so this version remains a comparison candidate.
