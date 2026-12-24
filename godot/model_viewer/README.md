@@ -737,3 +737,5 @@ M04's reduction was repeated from an empty Blender scene. Welding positions inde
 M04's embedded 2048 by 1024 atlas uses dedicated front and rear references and retains 28,578 triangles. Estimating the backdrop along the image edges removed the gray spill visible in the first front projection. Godot rendered three views. The profile seam, rig and native actions remain open.
 
 M04's A-pose rig weighted all 16,391 source vertices, with six nearest-weight fallbacks. Godot passed twelve clips and 204 sampled poses and rendered 108 frames. A small flying fragment remains in Shoot after the waist detail was reweighted. Wrist components, grip and mission validation remain open.
+
+Transferring M04's 156 small-component vertices to nearby body weights removed the fragment from the inspected Shoot and Melee frames. Godot rendered 108 samples across twelve clips. Convoy Crossing loaded the corrected GLB by its exact ID and passed four native action selections. Equipped grip and damage tests remain open.
