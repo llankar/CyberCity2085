@@ -903,3 +903,5 @@ M27 and M28 grip refinements passed 24 clips and six Convoy Crossing cases. M27 
 M30's compact closure candidate reduced welded open edges from 784 to 776. The exact candidate passed 12 Godot clips and the strict native PsiCast tablet test. Blender still reports 217 non-manifold branches and one degenerate face.
 
 M30's short-edge collapse reduced the welded body audit from 217 to 129 branches and removed the remaining degenerate face. The 751 open edges still require work. The exact candidate passed 12 Godot clips and strict PsiCast tablet visibility, and static head views were reviewed.
+
+The M30 candidate using a 0.005 short-edge threshold has 29 non-manifold branches, 686 open edges and no degenerate faces in Blender. Godot passed the 12 clips and strict PsiCast tablet test. The compared static head views retain a similar hair silhouette.
