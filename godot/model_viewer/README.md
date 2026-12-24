@@ -1153,3 +1153,5 @@ M34, M37 and M38 passed Blender topology and native Godot import after repairing
 The six repaired M31–M39 agents have untextured rig candidates. Blender verified all six animated GLBs after export, and Godot 4.8 passed 72 clips and 1,224 sampled poses. The joint placement starts from M28 and still needs visual fitting, especially where bone heat used nearest-weight fallback. Evidence is under m31-m39-topology-review.
 
 M31, M34 and M35 now have front-and-back atlases, weighted rigs and animated GLB candidates. Godot 4.8 passed 36 clips, 612 sampled poses and nine captures. The M31–M39 review directory contains the comparison sheet. Tactical motion and equipment validation remain open.
+
+The six M31–M39 agents now have textured animation candidates. A visual defect on M39 led to reassignment of 301 vest vertices to nearby torso weights. The corrected candidate passed visual capture. The six exact review candidates passed Blender topology and Godot 4.8 cycle validation (72 clips and 1,224 poses). Tactical and equipment review remain open.
