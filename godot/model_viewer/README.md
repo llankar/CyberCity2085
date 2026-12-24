@@ -729,3 +729,5 @@ The M02 component audit found two waist details following arm and thumb bones. T
 The corrected M02 GLB loaded by its exact identity in Convoy Crossing. Native action capture passed for Walk, CoverStudy, Shoot and Melee. An enemy fixture displayed as a sprite. Equipped grip and damage resolution still require separate testing.
 
 Arcade M04's Tripo Smart Mesh export contains 4,883 triangles and 2,453 vertices and passed static import in Godot 4.8. The source topology audit found eight boundary edges and five branching edges. Local repair, texture and rig remain pending.
+
+M04's local patch trials did not yield an orientable closed candidate. The reconstructed surface closes the defects at 357,232 triangles. The Blender reduction to 28,589 triangles reopened 95 edges and was rejected. A closed compact mesh and the hands comparison remain open.
