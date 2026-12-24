@@ -1005,3 +1005,5 @@ F41, F42 and F44 have full-length Arcade A-pose references staged for Tripo. The
 F45, F46, F47, F49 and F50 complete the 51 Arcade A-pose references staged for Tripo submission. Generation and export of these 51 models remain pending.
 
 Longcoat Gunner is traced to the archived Tripo rigged export. The download and the original review model share the exact mesh, materials, skin and 11,847,352 source buffer bytes. The review model adds 12 animation clips.
+
+The 51 Arcade agent references awaiting Tripo submission decode as distinct 1024 × 1536 PNGs and match their character folder IDs. At the observed 35-credit rate, the submission estimate is 1,785 credits.
