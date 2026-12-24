@@ -637,3 +637,5 @@ The cleaned Rook finish replaces the baked yellow flare across 269 vertices. The
 The cleaned Rook grip audit sampled 41 Shoot poses. Index-joint centers from both hands enter the repaired carbine volume in 40 samples, while the sampled thumb-joint centers stay outside. These measurements locate a grip issue and do not measure skinned finger-surface clearance.
 
 The Rook grip study screened 125 local translations and retested the eight best on all 41 Shoot samples. A translation removed the sampled joint penetrations but increased mean fingertip clearance from 0.0190 to 0.0332 local units. The next grip correction needs finger posing as well as weapon placement.
+
+The Rook finger study tested 12 bilateral index poses. The embedded Shoot-only trial reduced the deepest sampled joint penetration from 0.0300 to 0.0062 local units and the number of penetrating samples from 200 to 40. Index-tip clearance increased and the glove surface still needs review.
