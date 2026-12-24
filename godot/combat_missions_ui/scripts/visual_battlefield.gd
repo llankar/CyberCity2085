@@ -1044,6 +1044,8 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 	var players := body.find_children("*", "AnimationPlayer", true, false)
 	if not players.is_empty():
 		actor.set_meta("drawn_equipment", body.find_children("EquipmentDrawn_*", "Node3D", true, false))
+		if body.find_child("EquipmentDrawnInCover", true, false) != null:
+			actor.set_meta("draw_equipment_in_cover", true)
 		actor.set_meta("holstered_equipment", body.find_children("EquipmentHolstered_*", "Node3D", true, false))
 		actor.set_meta("melee_equipment", body.find_children("EquipmentMelee_*", "Node3D", true, false))
 		var knife := body.find_children("EquipmentKnife_*", "Node3D", true, false)
@@ -1373,12 +1375,14 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 				if actor.has_meta("studio_driver"):
 					actor.get_meta("studio_driver").action_visual = custom
 				var equipment_drawn := action == "fire" and pattern in patterns and not custom
+				var cover_equipment_drawn := action == "cover" and pattern in patterns \
+					and bool(actor.get_meta("draw_equipment_in_cover", false))
 				for prop: Node3D in actor.get_meta("drawn_equipment", []):
-					prop.visible = equipment_drawn
+					prop.visible = equipment_drawn or cover_equipment_drawn
 				for prop: Node3D in actor.get_meta("carbine_equipment", []):
 					prop.visible = not custom and action == "carbine_fire" and pattern in patterns
 				for prop: Node3D in actor.get_meta("holstered_equipment", []):
-					prop.visible = not equipment_drawn
+					prop.visible = not (equipment_drawn or cover_equipment_drawn)
 				for prop: Node3D in actor.get_meta("melee_equipment", []):
 					prop.visible = not custom and action in ["melee", "servo_punch"] and pattern in patterns
 				for prop: Node3D in actor.get_meta("knife_equipment", []):
