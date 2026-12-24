@@ -585,3 +585,5 @@ Neon Blade's adjusted right-hand mount and thumb pose reduced the measured hilt 
 Hooded Infiltrator's two blade mounts were adjusted independently. The paired GLB passed Convoy Crossing with both blades visible only during melee. Across 49 sampled poses, neither guard showed sampled finger penetration and no blade edge crossed the character mesh outside the hands. The exact candidate is in the Hooded Grips review catalogue, which passed 324 clips and 5,508 sampled poses. Residual hilt crossings remain open.
 
 Twin Blade Adept's paired mount and index adjustments reduced the sampled index gaps from 8.665 to 2.263 mm on the left and from 7.352 to 1.409 mm on the right. The exact GLB passed Convoy Crossing with both blades visible only during melee. The Twin Grips review catalogue passed 324 clips and 5,508 sampled poses. Residual little-finger gaps and hilt crossings remain open.
+
+Twin Blade Adept's little-finger trial shortened both measured hilt gaps and passed Convoy Crossing. It increased hilt-to-finger crossings by seven on each side, so the trial remains a comparison candidate. The existing Twin Grips review catalogue retains the lower-crossing mount.
