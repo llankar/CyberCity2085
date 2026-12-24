@@ -1167,3 +1167,5 @@ The six M31–M39 equipped candidates passed Blender topology and Godot checks cov
 M34, M35 and M37 grip trials reduced sampled intersections and passed three native Convoy Crossing fire checks. Support-hand and finger fitting remain open. In a separate Arcade mesh batch, M41, M43, M44, M46, M47, M48 and M49 passed Blender topology and native Godot import after local repairs.
 
 The seven repaired M41–M49 agents passed 84 clips and 1,428 sampled poses on their draft rigs. M41, M43 and M44 now also have textured animated candidates, verified through Blender topology, 36 Godot clips and nine static captures. M47 and M48 require particular attention during visual skinning review because of the larger nearest-weight fallback groups.
+
+M46 through M49 now have projected front and rear atlases and animated GLB candidates. All seven textured M41–M49 candidates passed Blender topology and Godot 4.8 validation of 84 clips and 1,428 poses. The M46/M49 review frames show small detached fragments that need component-weight review.
