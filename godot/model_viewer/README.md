@@ -657,3 +657,5 @@ The offset Rook candidate passed Walk, Rifle Burst and Servo Punch in Convoy Cro
 Twelve right-pinky pose trials reduced peak Rook penetration at best from 0.0133 to 0.0117 local units. The number of penetrating samples stayed at 280 in that trial. The tested rotations are comparison evidence and leave the grip unresolved.
 
 Fitting the Rook against all ten finger regions reduced peak right-pinky penetration from 0.013286 to 0.000316 local units in the reimported GLB. The other nine regions had zero measured penetration. Thirty small pinky contacts and visual and mission checks remain open.
+
+The all-finger Rook fit passed Walk, Rifle Burst and Servo Punch in Convoy Crossing. Rifle Burst used the revised muzzle projection. Six close-ups confirm the visible grasp still reads poorly against the carbine's very dark finish, so artistic acceptance remains open.
