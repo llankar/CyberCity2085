@@ -899,3 +899,5 @@ M25 support-hand IK reduced the average measured finger-to-magazine gap from 24.
 The exact M27 and M28 Tripo exports were repaired, textured and rigged. Godot passed 24 clips across 408 sampled poses and six Convoy Crossing cases for the equipped pair. Blender verified both equipped meshes. The 21-pose grip audit still detects magazine intersections on both hands.
 
 M27 and M28 grip refinements passed 24 clips and six Convoy Crossing cases. M27 has no measured magazine penetration across 21 Shoot poses. M28 has three support-hand intersections. M29 was queued in Tripo and its front and rear references are archived. The M30 Holo Hacker catalogue model and tablet variant passed native PsiCast tests, with body topology corrections still pending.
+
+M30's compact closure candidate reduced welded open edges from 784 to 776. The exact candidate passed 12 Godot clips and the strict native PsiCast tablet test. Blender still reports 217 non-manifold branches and one degenerate face.
