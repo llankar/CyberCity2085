@@ -545,3 +545,5 @@ Holding the outward forearm angle at the standing endpoints of CoverEnter and Co
 The consolidated sidearm review catalogue passed structural geometry checks for all 27 GLBs. Twelve skinned meshes remain flagged for topology review. The separate Street Medic pistol check verified nine pieces and 1,236 triangles with valid UVs and indices and zero degenerate triangles. The muzzle and cover marker are attached to the right hand.
 
 Boundary motion was sampled across all 12 clips for both Silver Pistol and Trench Sniper. Silver Pistol's local hem reweighting reduced the maximum measured boundary extension from 9.879 mm to 9.049 mm and the number of edges above 6 mm from seven to five. The candidate passed the 204-pose Godot cycle check. Visual and mission review remain open.
+
+The Silver Pistol hem candidate passed the native Convoy Crossing sidearm scenario. Its 36 before-and-after frame pairs had identical pixels at the standard viewer framing. The exact mission GLB is in the Silver Hem review catalogue, which passed 324 clips and 5,508 sampled poses. Close shoulder review and the Trench Sniper folds remain open.
