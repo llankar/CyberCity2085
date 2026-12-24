@@ -184,7 +184,38 @@ ANIMATED_ACTOR_IDS = (
     *(f"enemy_{faction}_{role}" for faction in ("corp_37", "corp_samurai") for role in ("psi", "sniper")),
 )
 STATIC_WRECK_IDS = tuple(f"{key}_crashed" for key in ANIMATED_ACTOR_IDS if key.startswith("vehicle_aerial_"))
-RELEASE_ACTOR_IDS = ANIMATED_ACTOR_IDS + STATIC_WRECK_IDS
+ARCADE_TRIPO_ACTOR_IDS = (
+    "arcade_tripo_agent_diverse_01_neon_blade",
+    "arcade_tripo_agent_diverse_02_longcoat_gunner",
+    "arcade_tripo_agent_diverse_03_magenta_pistol",
+    "arcade_tripo_agent_diverse_04_trench_sniper",
+    "arcade_tripo_agent_diverse_05_psi_doctor",
+    "arcade_tripo_agent_diverse_06_street_medic",
+    "arcade_tripo_agent_diverse_07_hooded_infiltrator",
+    "arcade_tripo_agent_diverse_08_holo_hacker",
+    "arcade_tripo_agent_diverse_09_blue_mohawk_scout",
+    "arcade_tripo_agent_diverse_10_ronin_duelist",
+    "arcade_tripo_agent_diverse_11_rail_sniper",
+    "arcade_tripo_agent_diverse_12_violet_fixer",
+    "arcade_tripo_agent_diverse_13_silver_pistol",
+    "arcade_tripo_agent_diverse_14_armored_vanguard",
+    "arcade_tripo_agent_diverse_15_chrome_medic",
+    "arcade_tripo_agent_diverse_16_heavy_breacher",
+    "arcade_tripo_agent_diverse_17_yellow_strike",
+    "arcade_tripo_agent_diverse_18_red_enforcer",
+    "arcade_tripo_agent_diverse_19_drone_handler",
+    "arcade_tripo_agent_diverse_20_cyber_doc",
+    "arcade_tripo_agent_diverse_21_twin_blade_adept",
+    "arcade_tripo_agent_diverse_22_veteran_inquisitor",
+    "arcade_tripo_agent_diverse_23_dreadlock_rifle",
+    "arcade_tripo_agent_diverse_24_hooded_psion",
+    "arcade_tripo_agent_diverse_25_redline_runner",
+    "arcade_tripo_agent_psi",
+    "arcade_tripo_agent_samurai",
+    "arcade_tripo_power_armor",
+)
+
+RELEASE_ACTOR_IDS = ANIMATED_ACTOR_IDS + STATIC_WRECK_IDS + ARCADE_TRIPO_ACTOR_IDS
 
 
 def portable_catalogue():
