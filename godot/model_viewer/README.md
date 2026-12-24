@@ -781,3 +781,5 @@ M10's 4,799-triangle Tripo source passed the native Godot import test. M09 and M
 The repaired M10 mesh has 32,238 closed triangles and zero degenerate faces. M09 and M10 both have dedicated front and back atlas projections and rendered nine Godot comparison and texture views each. Joint deformation, equipment and mission checks remain open.
 
 M09 and M10 have complete skin-weight coverage with 65 bones each. M09 needed nearest-vertex fallback for 57 vertices. M10 did not need fallback weights. Godot passed 24 clips and 408 sampled poses and rendered 216 frames. The movement review still leaves M09's fallback region and leg seam, equipment fit and mission behavior open.
+
+Equipped M09 and M10 resolved Pistol Shot in Convoy Crossing for four damage and one action point each, with fire effect coordinates matching the native muzzle and target. The M09 fallback audit found 11 head-dominant and 46 upper-torso-dominant vertices near the head and back accessory. Grip and accessory deformation still need visual review.
