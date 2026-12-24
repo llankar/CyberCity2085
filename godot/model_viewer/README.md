@@ -751,3 +751,5 @@ M05 has full skin-weight coverage and passed 12 clips across 204 pose samples in
 The corrected M05 GLB loaded by its exact identity in Convoy Crossing and passed four native action selections. The final replay uses the Arcade portrait in the handoff. Equipped grip, attachments and combat damage still require dedicated tests.
 
 M02, M04 and M05 now have review GLBs with an existing game prop and muzzle marker mounted to the right-hand bone. Godot passed 36 clips and 612 sampled poses across the three. Shoot captures show that all three grips still need rotation and placement adjustments before equipped mission validation.
+
+The three Arcade grip trials sampled 41 Shoot poses each. Average distance to the grip proxy decreased for M02, M04 and M05. M04's worst gap increased, and M05 has no independently weighted index region, so its result covers four fingers. All three revisions rendered in Godot. Visual grip and equipped mission acceptance remain open.
