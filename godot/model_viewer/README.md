@@ -647,3 +647,5 @@ The glove audit found that all eight Index joints have zero assigned skin weight
 A conservative index reweighting trial reached only two vertices per glove, both on the proximal segment. The normalized weights pass, but the result is too sparse to articulate the indices. The next revision needs a closer fit between the index bone chains and the glove geometry.
 
 The glove bind-pose review compared three index-chain offsets in orthographic projections. The selected geometric trial found 23, 6 and 18 eligible vertices across the three segments on each hand. The offset still needs to be applied to the rig and checked in motion.
+
+The index rebind trial gives each glove 41 vertices influenced by the three index segments. Godot can now sample the deformed glove surface. The first 41-pose check still finds index and thumb vertices entering the Rook mesh, so the rig correction enables measurement while grip placement remains open.
