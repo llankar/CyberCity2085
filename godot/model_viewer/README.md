@@ -679,3 +679,5 @@ Heavy Power Armor's source mesh and rigged armor mesh passed the welded topology
 Heavy Power Armor loaded its exact candidate GLB in Convoy Crossing. Walk interpolated over two cells for 2 AP, Minigun Spray used Shoot and dealt 9 damage for 2 AP, and Rocket Volley dealt 10 damage for 2 AP. The rocket test verifies the area-action rules. Visible hardpoints and their launch origins are still open.
 
 Heavy Power Armor's shoulder candidate assigns 176 previously unweighted plate vertices to the adjacent shoulder and arm bones. The nearest-vertex fallback drops from 292 to 116 vertices. Godot passed the 12 clips and 204 sampled poses. Close-up and mission comparison remain open.
+
+Aegis now has a distinct Tripo Smart Mesh P1.0 GLB generated from its bronze and graphite reference. The local atlas candidate preserves all 4,882 triangles and rendered four native views in Godot. Rigging, shield attachment, and mission verification remain open.
