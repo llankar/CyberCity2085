@@ -1269,3 +1269,5 @@ The Corp 37 elite GLB has passed native Godot import and is archived with its ha
 The Corp 37 grunt GLB passed native Godot import and is archived with its hash and import log.
 
 The Corp 37 heavy GLB passed native Godot import and is archived with its hash and import log.
+
+The armored Corp 37 commander has a verified native Godot import and an archived GLB with its SHA-256.
