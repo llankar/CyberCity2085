@@ -1309,3 +1309,5 @@ The standard enemy grunt GLB loads with one mesh in Godot 4.8. The importer repo
 The standard enemy heavy GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 28 of 127 enemy models loaded.
 
 The first mutant GLB (enemy_mutant_01_hulk) loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 29 of 127 enemy models loaded.
+
+The Spine Stalker GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 30 of 127 enemy models loaded.
