@@ -1241,3 +1241,5 @@ The larger simple-loop trial reduced open body edges to 254, 130 and 158 on Neon
 Decomposing branched boundaries into cycles and closing each with a separate weighted center produced closed GLBs for Neon Blade, Street Medic and Psi Doctor. Blender reported zero open, non-manifold or degenerate geometry on all three. Godot passed 36 clips and 612 poses, and 18 comparison frames were reviewed. Tactical validation remains open.
 
 The closed Neon Blade, Street Medic and Psi Doctor candidates loaded by their exact canonical IDs in Convoy Crossing. Fourteen native animation selections included MedicalAid and PsiCast. The katana and medical case were visible in their intended clips. The Psi Doctor export has no EquipmentPsi mesh. Resolved effects and final visual review remain open.
+
+Cycle-based closure produced closed Blender-verified candidates for F05, F36, M33 and M40. Five other candidates retain open edges or a degenerate face. Both Godot passes succeeded across 108 and 84 clips respectively. Visual and tactical checks remain open for these exports.
