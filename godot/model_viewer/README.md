@@ -1429,3 +1429,5 @@ Skull Helm Heavy, genere en H3.0 avec textures 2K pour 30 credits, charge un mai
 L'import natif Godot 4.8 de la copie adaptee de Skull Helm Heavy charge un maillage sans erreur de tangentes. La copie sous work/tripo-enemies/adaptation omet l'attribut TANGENT et conserve le bloc binaire et ses trois textures. Les journaux du test et le manifeste accompagnent le GLB. Le rendu en jeu reste a verifier.
 
 Cinq GLB adaptes (Sawblade Marauder, Tire Armor Brute, Flame Lancer, Scrap Sniper et Chain Hook) chargent chacun un maillage dans Godot 4.8 sans erreur de tangentes. Chaque copie conserve les trois textures sources. Preuves : work/tripo-enemies/adaptation/raiders-first-five-import.json, raiders-first-five-import.log et raiders-first-five-engine.log.
+
+Les huit raiders de Wasteland Medic a Armored Queen chargent chacun un maillage dans Godot 4.8 sans erreur de tangentes. Les preuves sont dans work/tripo-enemies/adaptation/raiders-second-batch-{import.json,import.log,engine.log}. Les 14 raiders archives ont desormais une copie corrigee et un test natif reussi.
