@@ -1229,3 +1229,5 @@ Boundary repair across material primitives closed both F48 katanas and the F12 m
 Eight agents with repaired accessories loaded by their exact canonical IDs in Convoy Crossing. Two four-agent squads produced 32 native Walk, CoverStudy, Shoot and Melee captures. The run verifies animation selection. Resolved damage and close accessory visibility remain open for these candidates.
 
 Compact closures reduced open body edges on Neon Blade, Street Medic and Psi Doctor. All three trial GLBs passed 36 Godot clips across 612 poses. Non-manifold edges remain, and the Street Medic and Psi Doctor trials introduced degenerate faces. These are comparison candidates pending further topology work.
+
+Local branch removal and compact closures reduced non-manifold body edges to 4, 1 and 0 on Neon Blade, Street Medic and Psi Doctor. The exact exports passed 36 Godot clips across 612 poses. Open boundaries remain on all three, and one degenerate face remains on each medic candidate. The originals remain the reference.
