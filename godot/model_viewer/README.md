@@ -1211,3 +1211,5 @@ The six equipped F31–F39 candidates passed Blender topology, 72 Godot clips acro
 Nine F40–F50 candidates passed local topology, static Godot import and draft rig checks. Godot 4.8 tested 108 clips across 1,836 sampled poses. The 27-frame review flagged protruding fragments on F46 and F49. Component weighting, textures and tactical review remain open.
 
 F46 and F49 received component weight corrections on 493 and 570 vertices. The compared poses show reduced protrusions, with fragments still visible around the F49 legs. All nine review GLBs passed Blender topology and 108 Godot clips across 1,836 poses.
+
+F49 now transfers garment weights from the adjacent trouser surface to 209 vertices. The leg pieces follow the trousers in the compared Walk, Shoot and Melee frames. The exact F49 GLB passed Blender topology and the nine-model set passed 108 Godot clips across 1,836 poses.
