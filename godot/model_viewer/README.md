@@ -1367,3 +1367,5 @@ The Horned Bear GLB loads with one mesh in Godot 4.8. The importer reported inva
 The Acid Lizard GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 58 of 127 enemy models loaded.
 
 The Cyber Hyena GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 59 of 127 enemy models loaded.
+
+The Bone Panther GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 60 of 127 enemy models loaded.
