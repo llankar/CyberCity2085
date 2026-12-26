@@ -1407,3 +1407,5 @@ Le soldat hybride Novatek porte le total a 75/127 ennemis charges. Le journal "e
 Godot 4.8 a charge un maillage pour chacun des deux GLB hybrides Novatek, lourd et psi. Le total est de 77/127 ennemis. Les deux journaux moteur signalent des tangentes invalides a traiter en phase finale.
 
 Le sniper hybride Novatek et l'ennemi psi ont chacun charge un maillage dans Godot 4.8. Total : 79/127 ennemis. Les deux exports signalent des tangentes invalides, a traiter en phase finale.
+
+Sawblade Marauder charge un maillage dans Godot 4.8. Total : 80/127 ennemis. Le journal moteur signale des tangentes invalides a traiter en phase finale.
