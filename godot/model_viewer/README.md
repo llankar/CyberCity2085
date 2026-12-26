@@ -1217,3 +1217,5 @@ F49 now transfers garment weights from the adjacent trouser surface to 209 verti
 Nine F40–F50 review models have animated GLBs with dedicated front and rear textures. All nine passed Blender topology and Godot 4.8 cycle checks across 108 clips and 1,836 poses. The 27-view review revealed a projection artifact on F47 hair. Equipment and tactical review remain open.
 
 F47 now projects the rear atlas onto 166 additional hair triangles. The duplicate face pattern disappears from the ponytail in the compared close-up. The exact nine-model set passed Blender topology and 108 Godot clips across 1,836 poses. Equipment and tactical review remain open.
+
+The nine equipped F40–F50 candidates passed Blender topology, 108 Godot clips across 1,836 poses, and 27 native Convoy Crossing actions. The grip audit found the largest sampled intersections on F41, at 4.50 mm on the right and 0.43 mm on the left. Grip and artistic review remain open.
