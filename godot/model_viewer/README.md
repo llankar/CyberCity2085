@@ -1357,3 +1357,5 @@ The Rad Stag GLB loads with one mesh in Godot 4.8. The importer reported invalid
 The Six Leg Wolf GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 53 of 127 enemy models loaded.
 
 The Plated Crocodile GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 54 of 127 enemy models loaded.
+
+The Vulture Raptor GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 55 of 127 enemy models loaded.
