@@ -1363,3 +1363,5 @@ The Vulture Raptor GLB loads with one mesh in Godot 4.8. The importer reported i
 The Mole Brute GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 56 of 127 enemy models loaded.
 
 The Horned Bear GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 57 of 127 enemy models loaded.
+
+The Acid Lizard GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 58 of 127 enemy models loaded.
