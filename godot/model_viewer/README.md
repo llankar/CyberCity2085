@@ -1261,3 +1261,5 @@ M04, M05, M07, M08 and M09 passed Blender topology and 60 Godot clips across 1,0
 All fifteen repaired Arcade variants loaded from their verified hashes in Convoy Crossing. Three squads produced 60 native Walk, CoverStudy, Shoot and Melee captures. Resolved effects and final visual acceptance remain open.
 
 The first enemy generation batch has a native Godot import pass for enemy_commander. The archived GLB hash and import log are under work/tripo-enemies/generation.
+
+The Corp 37 commander joins the enemy generation archive with a verified native Godot import.
