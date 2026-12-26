@@ -1267,3 +1267,5 @@ The Corp 37 commander joins the enemy generation archive with a verified native 
 The Corp 37 elite GLB has passed native Godot import and is archived with its hash and import log.
 
 The Corp 37 grunt GLB passed native Godot import and is archived with its hash and import log.
+
+The Corp 37 heavy GLB passed native Godot import and is archived with its hash and import log.
