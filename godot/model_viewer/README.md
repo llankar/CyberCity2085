@@ -1381,3 +1381,5 @@ The Quillback Beast and Scrap Turtle GLBs each load with one mesh in Godot 4.8. 
 The Irradiated Cougar GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 66 of 127 enemy models loaded.
 
 The Mandible Horse GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 67 of 127 enemy models loaded.
+
+The Bat Wing Dog GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 68 of 127 enemy models loaded.
