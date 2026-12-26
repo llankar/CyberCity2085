@@ -1449,3 +1449,5 @@ Les onze derniers GLB ennemis archives ont ete retestes individuellement. Les on
 Skull Helm Heavy : decimation Blender 4.5.17 de 970804 a 24000 triangles. Le GLB de 7301604 octets conserve les UV et les trois textures embarquees. Godot 4.8 a charge un maillage sans erreur de tangentes. Preuves work/tripo-enemies/adaptation/optimized.
 
 Skull Helm Heavy : la decimation directe laissait 14586 aretes de bord. La soudure de 22723 sommets coincidents avant decimation donne 24000 triangles, sans bord ouvert, branche, arete libre ni face degeneree selon Blender 4.5.17. Le GLB de controle charge un maillage dans Godot 4.8 sans erreur de tangentes. Preuves work/tripo-enemies/adaptation/optimized/welded.
+
+Skull Helm Heavy : captures Godot 4.8 a cadrage identique de la source (970804 triangles) et de la copie soudee (24000 triangles). La vue de face conserve la silhouette, les pointes des epaulieres et les textures visibles. La masse est solidaire du maillage dans cette version a une primitive. Preuves work/tripo-enemies/adaptation/optimized/welded/{source.png,reduced.png,source-capture.log,reduced-capture.log}.
