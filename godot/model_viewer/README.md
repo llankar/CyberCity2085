@@ -1387,3 +1387,5 @@ The Bat Wing Dog GLB loads with one mesh in Godot 4.8. The importer reported inv
 The mutant commander GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 69 of 127 enemy models loaded.
 
 The mutant elite GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 70 of 127 enemy models loaded.
+
+The mutant grunt GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 71 of 127 enemy models loaded.
