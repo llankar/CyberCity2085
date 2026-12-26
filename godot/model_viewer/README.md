@@ -1207,3 +1207,5 @@ F37 and F38 received head-component weight corrections on 637 and 650 vertices. 
 F31, F34, F35, F37, F38 and F39 have animated GLBs with dedicated front and rear textures. All six passed Blender topology and 72 Godot clips across 1,224 poses. The 18-view review flagged visible hair projection seams. Equipment and tactical review remain open.
 
 The six equipped F31–F39 candidates passed Blender topology, 72 Godot clips across 1,224 poses, and 18 native Convoy Crossing actions. The grip audit found the largest sampled intersections on F37, at 1.14 mm on the right and 0.39 mm on the left. Grip and artistic review remain open.
+
+Nine F40–F50 candidates passed local topology, static Godot import and draft rig checks. Godot 4.8 tested 108 clips across 1,836 sampled poses. The 27-frame review flagged protruding fragments on F46 and F49. Component weighting, textures and tactical review remain open.
