@@ -1263,3 +1263,5 @@ All fifteen repaired Arcade variants loaded from their verified hashes in Convoy
 The first enemy generation batch has a native Godot import pass for enemy_commander. The archived GLB hash and import log are under work/tripo-enemies/generation.
 
 The Corp 37 commander joins the enemy generation archive with a verified native Godot import.
+
+The Corp 37 elite GLB has passed native Godot import and is archived with its hash and import log.
