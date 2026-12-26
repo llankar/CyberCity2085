@@ -1423,3 +1423,5 @@ Dust Preacher charge un maillage dans Godot 4.8. Total : 88/127 ennemis. Le jour
 Nailgunner charge un maillage dans Godot 4.8. Total : 89/127 ennemis. Le journal moteur signale des tangentes invalides a traiter en phase finale.
 
 Drone Scavenger, Explosive Thrower et Armored Queen chargent chacun un maillage dans Godot 4.8. Total : 92/127 ennemis. Les journaux moteur signalent des tangentes invalides a traiter en phase finale.
+
+Skull Helm Heavy, genere en H3.0 avec textures 2K pour 30 credits, charge un maillage dans Godot 4.8. Total : 93/127 ennemis. Le journal moteur signale des tangentes invalides a traiter en phase finale.
