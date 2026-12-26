@@ -1293,3 +1293,5 @@ The armored Corp Samurai elite GLB loads with one mesh in Godot 4.8. The importe
 The armored Corp Samurai grunt GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 20 of 127 enemy models loaded.
 
 The armored Corp Samurai heavy GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 21 of 127 enemy models loaded.
+
+The armored Corp Samurai psi GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 22 of 127 enemy models loaded.
