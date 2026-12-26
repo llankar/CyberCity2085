@@ -1337,3 +1337,5 @@ The Crawler GLB loads with one mesh in Godot 4.8. The importer reported invalid 
 The Horned Warlord GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 43 of 127 enemy models loaded.
 
 The Gasmask Scavenger GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 44 of 127 enemy models loaded.
+
+The Glowing Vein GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 45 of 127 enemy models loaded.
