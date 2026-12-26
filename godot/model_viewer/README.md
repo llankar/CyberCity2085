@@ -1401,3 +1401,5 @@ The Novatek hybrid elite GLB loads with one mesh in Godot 4.8. The importer repo
 1. Générer et archiver les exports GLB texturés dans Tripo Studio, dans l’ordre suivant : agents, ennemis, robots (45), véhicules, armes et équipements. Réutiliser les exports déjà archivés qui correspondent au catalogue. Conserver les fichiers sources de Téléchargements et utiliser les crédits disponibles en mode Partage uniquement.
 2. Pour chaque export, vérifier uniquement le chargement natif du GLB dans Godot et la présence d’un maillage. Consigner le résultat par identifiant. Reporter les avertissements sans échec de chargement à la phase finale. Distinguer une tentative échouée d’un import réussi dans le registre.
 3. Une fois toutes les familles générées et leurs imports vérifiés, traiter ensemble la retopologie, le rig, les animations, les matériaux, les points d’attache, l’intégration au jeu et la validation visuelle à distance de jeu.
+
+Le soldat hybride Novatek porte le total a 75/127 ennemis charges. Le journal "enemy_novatek_hybrid_grunt-import.log" confirme un maillage et le journal moteur signale des tangentes invalides a corriger en phase finale.
