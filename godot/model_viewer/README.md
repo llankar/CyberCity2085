@@ -1549,3 +1549,5 @@ Pour reproduire le test de changement de decor, executer :
     Godot_v4.8-stable_win64_console.exe --headless --path godot/model_viewer --script res://validate_preview_maps.gd -- 'chemin/vers/modele.glb'
 
 Le test affiche quatre lignes PREVIEW_OK. En mode graphique, ajouter un dossier de sortie apres le chemin du GLB pour enregistrer les quatre captures.
+
+Reprise agents. Neon Blade F20, Street Medic F21 et Psi Doctor F43 : SHA256 par export, 12 captures Godot 4.8 (gros plan et trois cartes pour chaque agent), 12 clips detectes par agent, changement de decor, zoom et orbite verifies. Planche inspectee : lame et kit medical lisibles. Pose fixe dans les captures, effets et validation artistique finale ouverts. Preuves work/agent-map-review/{contact.png,agent_female_*/}. Aucun credit engage.
