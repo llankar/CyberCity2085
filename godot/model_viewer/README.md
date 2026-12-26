@@ -1223,3 +1223,5 @@ The nine equipped F40–F50 candidates passed Blender topology, 108 Godot clips ac
 The 27 textured Tripo sources were matched to their canonical candidates by SHA-256 and staged under their Arcade IDs. All 27 passed native import and 324 Godot clips across 5,508 poses. Blender passed seven candidates under the closed-mesh audit and flagged twenty with body or accessory defects. The original Tripo lineage is recorded under work/tripo-arcade-portraits/textured-lineage-review.
 
 Accessory boundary repairs passed Blender on F25, F28, M03, M13, M18 and M45. F48 still has non-manifold edges on both blades. The seven candidates passed 84 Godot clips across 1,428 poses, with attachment and tactical review still open.
+
+Boundary repair across material primitives closed both F48 katanas and the F12 medical case and lid. Both exact GLBs passed Blender topology and 24 Godot clips across 408 poses. Tactical visibility and visual review remain open.
