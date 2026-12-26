@@ -1323,3 +1323,5 @@ The Pit Fighter GLB loads with one mesh in Godot 4.8. The importer reported inva
 The Sewer Veil and Crystal Growth GLBs each load with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 36 of 127 enemy models loaded.
 
 The Toxin Carrier GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 37 of 127 enemy models loaded.
+
+The Bone Blade GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 38 of 127 enemy models loaded.
