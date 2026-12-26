@@ -1435,3 +1435,5 @@ Les huit raiders de Wasteland Medic a Armored Queen chargent chacun un maillage 
 Les six hybrides Novatek (commandant, elite, soldat, lourd, psi et sniper) chargent chacun un maillage dans Godot 4.8 sans erreur de tangentes. Preuves par identifiant : work/tripo-enemies/adaptation/novatek-hybrids-{import.json,import.log,engine.log}. Total corrige : 20 GLB.
 
 Dix GLB du lot Commander, Corp 37 et Corp Samurai corriges et charges dans Godot 4.8 : 10 reussites, zero echec et aucune erreur de tangentes. Total : 30 GLB corriges. Identifiants, sommes de controle et journaux dans work/tripo-enemies/adaptation/enemy-batch-04-{import.json,import.log,engine.log}.
+
+Douze GLB du lot Corp Samurai, ennemis generiques et Hulk mutant corriges. Godot 4.8 a charge un maillage par fichier sans erreur de tangentes. Total : 42 GLB corriges. Identifiants, sommes de controle et journaux dans work/tripo-enemies/adaptation/enemy-batch-05-{import.json,import.log,engine.log}.
