@@ -1281,3 +1281,5 @@ The armored Corp 37 sniper GLB loads with one mesh in Godot 4.8. The importer re
 Godot 4.8 loaded the Corp 37 psi and sniper and the Corp Samurai commander with one mesh each. All three reported invalid tangents for the final adaptation phase. The enemy generation phase now has 14 of 127 enemy models loaded.
 
 The Corp Samurai elite GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 15 of 127 enemy models loaded.
+
+The Corp Samurai grunt GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 16 of 127 enemy models loaded.
