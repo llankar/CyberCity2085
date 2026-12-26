@@ -1317,3 +1317,5 @@ The Acid Psychic GLB loads with one mesh in Godot 4.8. The importer reported inv
 The Four Arm Brawler GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 32 of 127 enemy models loaded.
 
 The Irradiated Medic GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 33 of 127 enemy models loaded.
+
+The Pit Fighter GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 34 of 127 enemy models loaded.
