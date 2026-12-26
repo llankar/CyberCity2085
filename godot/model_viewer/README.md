@@ -1265,3 +1265,5 @@ The first enemy generation batch has a native Godot import pass for enemy_comman
 The Corp 37 commander joins the enemy generation archive with a verified native Godot import.
 
 The Corp 37 elite GLB has passed native Godot import and is archived with its hash and import log.
+
+The Corp 37 grunt GLB passed native Godot import and is archived with its hash and import log.
