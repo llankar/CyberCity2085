@@ -1403,3 +1403,5 @@ The Novatek hybrid elite GLB loads with one mesh in Godot 4.8. The importer repo
 3. Une fois toutes les familles générées et leurs imports vérifiés, traiter ensemble la retopologie, le rig, les animations, les matériaux, les points d’attache, l’intégration au jeu et la validation visuelle à distance de jeu.
 
 Le soldat hybride Novatek porte le total a 75/127 ennemis charges. Le journal "enemy_novatek_hybrid_grunt-import.log" confirme un maillage et le journal moteur signale des tangentes invalides a corriger en phase finale.
+
+Godot 4.8 a charge un maillage pour chacun des deux GLB hybrides Novatek, lourd et psi. Le total est de 77/127 ennemis. Les deux journaux moteur signalent des tangentes invalides a traiter en phase finale.
