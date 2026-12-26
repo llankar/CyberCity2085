@@ -1273,3 +1273,5 @@ The Corp 37 heavy GLB passed native Godot import and is archived with its hash a
 The armored Corp 37 commander has a verified native Godot import and an archived GLB with its SHA-256.
 
 The armored Corp 37 elite and grunt GLBs are archived and both passed native Godot import.
+
+Tripo enemy generation: Godot 4.8 loaded the Corp 37 heavy and psi armor GLBs with one mesh each. The native import logged invalid tangents for both. The generation phase has 10 of 127 enemy models loaded; tangent correction remains for the final adaptation phase.
