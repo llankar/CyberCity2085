@@ -1447,3 +1447,5 @@ Huit GLB supplementaires (Irradiated Cougar, Mandible Horse, Bat Wing Dog, quatr
 Les onze derniers GLB ennemis archives ont ete retestes individuellement. Les onze signalaient des tangentes invalides dans la source et leurs copies corrigees chargent chacune un maillage dans Godot 4.8 sans cette erreur. Les 93 ennemis archives sur 127 ont une copie corrigee. Preuves du lot : work/tripo-enemies/adaptation/enemy-batch-09-{import.json,import.log,engine.log}.
 
 Skull Helm Heavy : decimation Blender 4.5.17 de 970804 a 24000 triangles. Le GLB de 7301604 octets conserve les UV et les trois textures embarquees. Godot 4.8 a charge un maillage sans erreur de tangentes. Preuves work/tripo-enemies/adaptation/optimized.
+
+Skull Helm Heavy : la decimation directe laissait 14586 aretes de bord. La soudure de 22723 sommets coincidents avant decimation donne 24000 triangles, sans bord ouvert, branche, arete libre ni face degeneree selon Blender 4.5.17. Le GLB de controle charge un maillage dans Godot 4.8 sans erreur de tangentes. Preuves work/tripo-enemies/adaptation/optimized/welded.
