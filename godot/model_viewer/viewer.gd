@@ -2,6 +2,15 @@
 
 const GlbLoader = preload("res://glb_loader.gd")
 
+const PreviewMaps = preload("res://preview_maps.gd")
+
+var stage_menu := OptionButton.new()
+var stage_map: Node3D
+var model_origin := Vector3.ZERO
+var model_bounds := AABB()
+var focus := Vector3.ZERO
+var map_hint := Label.new()
+
 var camera := Camera3D.new()
 var file_dialog := FileDialog.new()
 var clips := OptionButton.new()
@@ -61,7 +70,7 @@ func setup_controls() -> void:
 	panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	panel.offset_left = 16
 	panel.offset_right = -16
-	panel.offset_top = -126
+	panel.offset_top = -162
 	panel.offset_bottom = -16
 	var margin := MarginContainer.new()
 	for edge in ["left", "right", "top", "bottom"]:
@@ -69,6 +78,14 @@ func setup_controls() -> void:
 	panel.add_child(margin)
 	var controls := VBoxContainer.new()
 	margin.add_child(controls)
+	var stage_row := HBoxContainer.new()
+	controls.add_child(stage_row)
+	for preview in PreviewMaps.PREVIEWS:
+		stage_menu.add_item(preview[0])
+	stage_menu.item_selected.connect(select_stage)
+	stage_row.add_child(stage_menu)
+	map_hint.text = "Glisser pour tourner · molette pour zoomer · clic droit pour déplacer la vue"
+	stage_row.add_child(map_hint)
 	var row := HBoxContainer.new()
 	controls.add_child(row)
 	var open := Button.new()
@@ -123,16 +140,49 @@ func load_model(path: String) -> bool:
 		model.queue_free()
 	model = candidate
 	add_child(model)
-	target = bounds.get_center()
-	var radius := maxf(bounds.size.length() * 0.5, 0.01)
-	frame_distance = radius / sin(deg_to_rad(camera.fov * 0.5))
-	camera.near = maxf(radius / 1000.0, 0.001)
-	camera.far = maxf(radius * 40.0, 20.0)
-	reset_camera()
+	model_origin = model.position
+	model_bounds = bounds
+	frame_model()
 	collect_clips()
 	var description := "aucune animation intégrée" if tracks.is_empty() else "%d animation(s)" % tracks.size()
-	status.text = "%s · %s · Glisser pour tourner · molette pour zoomer" % [path.get_file(), description]
+	status.text = "%s · %s" % [path.get_file(), description]
 	return true
+
+func select_stage(index: int) -> bool:
+	var candidate: Node3D
+	if index > 0:
+		candidate = GlbLoader.load_model(PreviewMaps.map_path(index))
+		if candidate == null:
+			map_hint.text = "Carte indisponible. Vérifiez le catalogue 3D de CyberCity."
+			stage_menu.select(0 if stage_map == null else int(stage_map.get_meta("preview_index")))
+			return false
+		candidate.set_meta("preview_index", index)
+	if stage_map != null:
+		remove_child(stage_map)
+		stage_map.queue_free()
+	stage_map = candidate
+	stage_menu.select(index)
+	if stage_map != null:
+		add_child(stage_map)
+	map_hint.text = "Glisser pour tourner · molette pour zoomer · clic droit pour déplacer la vue"
+	frame_model()
+	return true
+
+func frame_model() -> void:
+	var anchor: Vector3 = PreviewMaps.PREVIEWS[stage_menu.selected][2]
+	var offset := Vector3.ZERO
+	if model != null and stage_map != null:
+		var center := model_bounds.get_center()
+		offset = anchor - Vector3(center.x, model_bounds.position.y, center.z)
+	if model != null:
+		model.position = model_origin + offset
+	focus = model_bounds.get_center() + offset if model != null else anchor + Vector3.UP
+	var radius := maxf(model_bounds.size.length() * 0.5, 0.01) if model != null else 1.0
+	frame_distance = radius / sin(deg_to_rad(camera.fov * 0.5))
+	frame_distance *= 1.25 if stage_map == null else 1.48
+	camera.near = maxf(radius / 1000.0, 0.001)
+	camera.far = maxf(radius * 40.0, 160.0) if stage_map != null else maxf(radius * 40.0, 20.0)
+	reset_camera()
 
 func mesh_bounds(node: Node, parent_transform := Transform3D.IDENTITY) -> AABB:
 	var transform_to_world := parent_transform
@@ -230,8 +280,9 @@ func _process(delta: float) -> void:
 			timeline.set_value_no_signal(player.current_animation_position)
 
 func reset_camera() -> void:
-	yaw = 0.15
-	pitch = 0.12
+	target = focus
+	yaw = 0.15 if stage_map == null else 0.55
+	pitch = 0.12 if stage_map == null else 0.28
 	distance = frame_distance
 	update_camera()
 
@@ -241,7 +292,11 @@ func update_camera() -> void:
 	camera.look_at(target)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
+	if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_RIGHT:
+		var pan_scale := distance * 0.0015
+		target += (-camera.basis.x * event.relative.x + camera.basis.y * event.relative.y) * pan_scale
+		update_camera()
+	elif event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
 		yaw -= event.relative.x * 0.008
 		pitch = clampf(pitch + event.relative.y * 0.008, -1.45, 1.45)
 		update_camera()

@@ -1537,3 +1537,15 @@ Lourd hybride Novatek. Triangulation sur le contour par diagonales courtes, avec
 Lourd hybride Novatek. La triangulation penalise les intersections avec la coque. Le BVH Blender releve zero paire fermeture-coque sur les deux pieces hors sommets partages, et une paire entre triangles de fermeture sur le corps. Les deux pieces restent fermees apres reimport. Godot 4.8 importe le prototype eclate de 24 302 triangles et enregistre la capture. Preuves work/tripo-enemies/adaptation/optimized/novatek-heavy-shield-collision*.
 
 Lourd hybride Novatek. Rotation locale d une diagonale du corps. Apres reimport du GLB eclate, le controle BVH ne detecte aucune intersection impliquant la fermeture entre triangles sans sommet commun. Les deux pieces restent fermees, sans face degeneree. Godot 4.8 importe et capture 24 302 triangles sur deux maillages. Le materiau de diagnostic reste en place. Preuves work/tripo-enemies/adaptation/optimized/novatek-heavy-shield-local*.
+
+## Previsualisation sur les cartes de CyberCity
+
+Le menu propose Gros plan, Carrefour du centre-ville, Marche neon et Tunnel de maintenance. Changer de decor conserve le modele et son clip. Glisser avec le bouton gauche pour tourner, avec le bouton droit pour deplacer la vue, et utiliser la molette pour zoomer. Recentrer retablit le cadrage.
+
+Le visualiseur ouvre les GLB du catalogue du jeu. Il lit maps_3d.json dans le dossier CYBERCITY_DEV_3D_CATALOGUE, ou dans E:/CyberCity2085-3d-runtime/current-catalogue par defaut. Il applique son propre eclairage et conserve l'echelle du GLB.
+
+Pour reproduire le test de changement de decor, executer :
+
+    Godot_v4.8-stable_win64_console.exe --headless --path godot/model_viewer --script res://validate_preview_maps.gd -- 'chemin/vers/modele.glb'
+
+Le test affiche quatre lignes PREVIEW_OK. En mode graphique, ajouter un dossier de sortie apres le chemin du GLB pour enregistrer les quatre captures.
