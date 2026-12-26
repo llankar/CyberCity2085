@@ -1345,3 +1345,5 @@ The Blind Sonar GLB loads with one mesh in Godot 4.8. The importer reported inva
 The Hive Scarred GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 47 of 127 enemy models loaded.
 
 The Rust Mangler GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 48 of 127 enemy models loaded.
+
+The Sewer Boar GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 49 of 127 enemy models loaded.
