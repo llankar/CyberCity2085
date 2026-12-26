@@ -1425,3 +1425,5 @@ Nailgunner charge un maillage dans Godot 4.8. Total : 89/127 ennemis. Le journal
 Drone Scavenger, Explosive Thrower et Armored Queen chargent chacun un maillage dans Godot 4.8. Total : 92/127 ennemis. Les journaux moteur signalent des tangentes invalides a traiter en phase finale.
 
 Skull Helm Heavy, genere en H3.0 avec textures 2K pour 30 credits, charge un maillage dans Godot 4.8. Total : 93/127 ennemis. Le journal moteur signale des tangentes invalides a traiter en phase finale.
+
+L'import natif Godot 4.8 de la copie adaptee de Skull Helm Heavy charge un maillage sans erreur de tangentes. La copie sous work/tripo-enemies/adaptation omet l'attribut TANGENT et conserve le bloc binaire et ses trois textures. Les journaux du test et le manifeste accompagnent le GLB. Le rendu en jeu reste a verifier.
