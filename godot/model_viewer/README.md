@@ -1313,3 +1313,5 @@ The first mutant GLB (enemy_mutant_01_hulk) loads with one mesh in Godot 4.8. Th
 The Spine Stalker GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 30 of 127 enemy models loaded.
 
 The Acid Psychic GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 31 of 127 enemy models loaded.
+
+The Four Arm Brawler GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 32 of 127 enemy models loaded.
