@@ -1441,3 +1441,5 @@ Douze GLB du lot Corp Samurai, ennemis generiques et Hulk mutant corriges. Godot
 Seize GLB de mutants archives, de Spine Stalker a Hive Scarred, corriges et testes dans Godot 4.8. Un maillage par modele, zero echec et aucune erreur de tangentes. Total : 58 GLB corriges. Identifiants, sommes de controle et journaux dans work/tripo-enemies/adaptation/enemy-batch-06-{import.json,import.log,engine.log}.
 
 Rust Mangler et quinze animaux mutants corriges et testes dans Godot 4.8. Un maillage par modele, zero echec et aucune erreur de tangentes. Total : 74 GLB corriges. Identifiants, sommes de controle et journaux dans work/tripo-enemies/adaptation/enemy-batch-07-{import.json,import.log,engine.log}.
+
+Huit GLB supplementaires (Irradiated Cougar, Mandible Horse, Bat Wing Dog, quatre mutants generiques et Psi) corriges et testes dans Godot 4.8. Un maillage par modele, zero echec et aucune erreur de tangentes. Total : 82 GLB corriges. Preuves work/tripo-enemies/adaptation/enemy-batch-08-{import.json,import.log,engine.log}.
