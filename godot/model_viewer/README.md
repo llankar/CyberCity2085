@@ -1445,3 +1445,5 @@ Rust Mangler et quinze animaux mutants corriges et testes dans Godot 4.8. Un mai
 Huit GLB supplementaires (Irradiated Cougar, Mandible Horse, Bat Wing Dog, quatre mutants generiques et Psi) corriges et testes dans Godot 4.8. Un maillage par modele, zero echec et aucune erreur de tangentes. Total : 82 GLB corriges. Preuves work/tripo-enemies/adaptation/enemy-batch-08-{import.json,import.log,engine.log}.
 
 Les onze derniers GLB ennemis archives ont ete retestes individuellement. Les onze signalaient des tangentes invalides dans la source et leurs copies corrigees chargent chacune un maillage dans Godot 4.8 sans cette erreur. Les 93 ennemis archives sur 127 ont une copie corrigee. Preuves du lot : work/tripo-enemies/adaptation/enemy-batch-09-{import.json,import.log,engine.log}.
+
+Skull Helm Heavy : decimation Blender 4.5.17 de 970804 a 24000 triangles. Le GLB de 7301604 octets conserve les UV et les trois textures embarquees. Godot 4.8 a charge un maillage sans erreur de tangentes. Preuves work/tripo-enemies/adaptation/optimized.
