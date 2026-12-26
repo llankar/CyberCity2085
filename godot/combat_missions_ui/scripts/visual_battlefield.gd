@@ -1401,7 +1401,10 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 				elif action == "melee" and pattern in patterns \
 						and str(actor.get_meta("catalogue_model_key", "")).begins_with("individual/robot_recruit_"):
 					speed = preload("res://scripts/combat_visual_fx.gd").ROBOT_RECRUIT_MELEE_SPEED
-				player.play(clip_name, -1, speed)
+				var blend := -1.0
+				if action == "idle" and "medicalaid" in player.assigned_animation.to_lower():
+					blend = 0.20
+				player.play(clip_name, blend, speed)
 				return
 	if action == "idle" and "wheel_roll" in player.current_animation.to_lower():
 		player.pause()

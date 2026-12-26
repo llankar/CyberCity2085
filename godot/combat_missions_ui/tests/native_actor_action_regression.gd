@@ -12,12 +12,18 @@ func run() -> void:
 	root.add_child(actor)
 	actor.add_child(player)
 	var medical_case := Node3D.new()
+	medical_case.name = "MedicalCase"
 	actor.add_child(medical_case)
 	actor.set_meta("heal_equipment", [medical_case])
 	actor.set_meta("animation_player", player)
 	var clips := AnimationLibrary.new()
-	clips.add_animation("Hard stand", Animation.new())
-	clips.add_animation("MedicalAidPrototype", Animation.new())
+	for clip_name in ["Hard stand", "MedicalAidPrototype"]:
+		var clip := Animation.new()
+		var track := clip.add_track(Animation.TYPE_POSITION_3D)
+		clip.track_set_path(track, NodePath("MedicalCase"))
+		var position := Vector3.RIGHT if clip_name == "MedicalAidPrototype" else Vector3.ZERO
+		clip.position_track_insert_key(track, 0.0, position)
+		clips.add_animation(clip_name, clip)
 	clips.add_animation("DeathStudy", Animation.new())
 	clips.add_animation("CoverStudy", Animation.new())
 	clips.add_animation("Hit", Animation.new())
@@ -30,9 +36,19 @@ func run() -> void:
 	var passed := player.current_animation == "MedicalAidPrototype" and medical_case.visible
 	if not passed:
 		push_error("Native heal fell back to idle")
-	player.advance(2.0)
+	player.advance(0.99)
+	player.advance(0.02)
 	if player.current_animation != "Hard stand" or medical_case.visible:
 		push_error("Native actor did not return to idle after healing")
+		passed = false
+	player.advance(1.0 / 60.0)
+	if medical_case.position.x < 0.5:
+		push_error("Native healing snapped to the idle pose")
+		passed = false
+	for frame in range(14):
+		player.advance(1.0 / 60.0)
+	if not medical_case.position.is_zero_approx():
+		push_error("Native healing blend did not reach the idle pose")
 		passed = false
 	actor.set_meta("combat_token", token)
 	token.unit_data = {"hp": 20}
