@@ -1417,3 +1417,5 @@ Chain Hook et Wasteland Medic chargent chacun un maillage dans Godot 4.8. Total 
 Tire Armor Brute et Flame Lancer chargent chacun un maillage dans Godot 4.8. Total : 85/127 ennemis. Les deux journaux moteur signalent des tangentes invalides a traiter en phase finale.
 
 Shield Brawler et Mohawk Duelist chargent chacun un maillage dans Godot 4.8. Total : 87/127 ennemis. Les deux journaux moteur signalent des tangentes invalides a traiter en phase finale.
+
+Dust Preacher charge un maillage dans Godot 4.8. Total : 88/127 ennemis. Le journal moteur signale des tangentes invalides a traiter en phase finale.
