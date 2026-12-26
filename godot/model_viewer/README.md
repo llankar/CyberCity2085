@@ -1253,3 +1253,5 @@ The five closed F32, F33, M30, M32 and M36 candidates loaded by their canonical 
 The consolidated 27-agent textured catalogue passed Blender topology, 27 Godot native imports and 324 clips across 5,508 poses. All 27 exact hashes now have native Convoy Crossing action captures. This verifies model loading and clip selection. Resolved effects, grip and artistic acceptance remain open.
 
 The Arcade review set has 100 exact GLBs. All passed native Godot import and 1,200 clips across 20,400 poses. The strict Blender audit passed 85 exports and flagged 15, listed in the Arcade coverage review repair queue.
+
+Accessory closures brought ten of the fifteen flagged Arcade exports through the strict Blender audit. The five remaining exports have three to 24 open body edges. All fifteen repaired candidates passed 180 Godot clips across 3,060 poses.
