@@ -1431,3 +1431,5 @@ L'import natif Godot 4.8 de la copie adaptee de Skull Helm Heavy charge un maill
 Cinq GLB adaptes (Sawblade Marauder, Tire Armor Brute, Flame Lancer, Scrap Sniper et Chain Hook) chargent chacun un maillage dans Godot 4.8 sans erreur de tangentes. Chaque copie conserve les trois textures sources. Preuves : work/tripo-enemies/adaptation/raiders-first-five-import.json, raiders-first-five-import.log et raiders-first-five-engine.log.
 
 Les huit raiders de Wasteland Medic a Armored Queen chargent chacun un maillage dans Godot 4.8 sans erreur de tangentes. Les preuves sont dans work/tripo-enemies/adaptation/raiders-second-batch-{import.json,import.log,engine.log}. Les 14 raiders archives ont desormais une copie corrigee et un test natif reussi.
+
+Les six hybrides Novatek (commandant, elite, soldat, lourd, psi et sniper) chargent chacun un maillage dans Godot 4.8 sans erreur de tangentes. Preuves par identifiant : work/tripo-enemies/adaptation/novatek-hybrids-{import.json,import.log,engine.log}. Total corrige : 20 GLB.
