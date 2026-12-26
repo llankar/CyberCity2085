@@ -1203,3 +1203,5 @@ F22, F23, F26, F27 and F29 passed 15 native Convoy Crossing action cases with th
 Six F30–F39 candidates passed local topology, static native import and draft rig checks. Godot 4.8 sampled 72 clips and 1,224 poses. The 18-frame review flagged protruding hair strands on F37 and F38. Hair weights, textures and mission checks remain open.
 
 F37 and F38 received head-component weight corrections on 637 and 650 vertices. The compared action frames show less frontal strand extension and no rear projection in the reviewed F38 fire pose. All six review GLBs passed Blender topology and 72 Godot clips across 1,224 poses. Textures and tactical review remain open.
+
+F31, F34, F35, F37, F38 and F39 have animated GLBs with dedicated front and rear textures. All six passed Blender topology and 72 Godot clips across 1,224 poses. The 18-view review flagged visible hair projection seams. Equipment and tactical review remain open.
