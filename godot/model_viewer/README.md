@@ -1433,3 +1433,5 @@ Cinq GLB adaptes (Sawblade Marauder, Tire Armor Brute, Flame Lancer, Scrap Snipe
 Les huit raiders de Wasteland Medic a Armored Queen chargent chacun un maillage dans Godot 4.8 sans erreur de tangentes. Les preuves sont dans work/tripo-enemies/adaptation/raiders-second-batch-{import.json,import.log,engine.log}. Les 14 raiders archives ont desormais une copie corrigee et un test natif reussi.
 
 Les six hybrides Novatek (commandant, elite, soldat, lourd, psi et sniper) chargent chacun un maillage dans Godot 4.8 sans erreur de tangentes. Preuves par identifiant : work/tripo-enemies/adaptation/novatek-hybrids-{import.json,import.log,engine.log}. Total corrige : 20 GLB.
+
+Dix GLB du lot Commander, Corp 37 et Corp Samurai corriges et charges dans Godot 4.8 : 10 reussites, zero echec et aucune erreur de tangentes. Total : 30 GLB corriges. Identifiants, sommes de controle et journaux dans work/tripo-enemies/adaptation/enemy-batch-04-{import.json,import.log,engine.log}.
