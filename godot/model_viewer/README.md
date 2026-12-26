@@ -1215,3 +1215,5 @@ F46 and F49 received component weight corrections on 493 and 570 vertices. The c
 F49 now transfers garment weights from the adjacent trouser surface to 209 vertices. The leg pieces follow the trousers in the compared Walk, Shoot and Melee frames. The exact F49 GLB passed Blender topology and the nine-model set passed 108 Godot clips across 1,836 poses.
 
 Nine F40–F50 review models have animated GLBs with dedicated front and rear textures. All nine passed Blender topology and Godot 4.8 cycle checks across 108 clips and 1,836 poses. The 27-view review revealed a projection artifact on F47 hair. Equipment and tactical review remain open.
+
+F47 now projects the rear atlas onto 166 additional hair triangles. The duplicate face pattern disappears from the ponytail in the compared close-up. The exact nine-model set passed Blender topology and 108 Godot clips across 1,836 poses. Equipment and tactical review remain open.
