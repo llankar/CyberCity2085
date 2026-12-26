@@ -1463,3 +1463,5 @@ Soldat hybride Novatek : quatre captures Godot 4.8 a cadrages apparies de face e
 Elite hybride Novatek : maillage reduit de 4999352 a 24000 triangles avec UV. Blender 4.5.17 confirme une topologie fermee sans branche, arete libre ni face degeneree. Godot 4.8 charge le modele et capture une vue statique avec les deux mains visibles. Preuves work/tripo-enemies/adaptation/optimized, prefixe enemy_novatek_hybrid_elite.
 
 Elite hybride Novatek : Blender confirme une seule composante de 11990 sommets apres soudure de controle. Les captures Godot 4.8 de profil et de dos montrent une tete avancee, des bras bas et des appuis asymetriques. Il faut ajuster les articulations a cette pose avant ponderation. Preuves work/tripo-enemies/adaptation/optimized/enemy_novatek_hybrid_elite-{components.log,side.png,rear.png,side.log,rear.log}.
+
+Elite hybride Novatek : premier rig local de 18 os ajuste approximativement a la pose de repos, 16172 sommets ponderes par bone heat. Godot 4.8 importe un maillage skinned de 24000 triangles. Preuves work/tripo-enemies/adaptation/optimized : GLB rigged, rig-novatek-elite.py, novatek-elite-rig.log et novatek-elite-rigged-import.log.
