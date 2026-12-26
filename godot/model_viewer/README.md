@@ -1371,3 +1371,5 @@ The Cyber Hyena GLB loads with one mesh in Godot 4.8. The importer reported inva
 The Bone Panther GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 60 of 127 enemy models loaded.
 
 The Mutant Elk GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 61 of 127 enemy models loaded.
+
+The Scarab Dog GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 62 of 127 enemy models loaded.
