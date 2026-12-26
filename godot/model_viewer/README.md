@@ -1221,3 +1221,5 @@ F47 now projects the rear atlas onto 166 additional hair triangles. The duplicat
 The nine equipped F40–F50 candidates passed Blender topology, 108 Godot clips across 1,836 poses, and 27 native Convoy Crossing actions. The grip audit found the largest sampled intersections on F41, at 4.50 mm on the right and 0.43 mm on the left. Grip and artistic review remain open.
 
 The 27 textured Tripo sources were matched to their canonical candidates by SHA-256 and staged under their Arcade IDs. All 27 passed native import and 324 Godot clips across 5,508 poses. Blender passed seven candidates under the closed-mesh audit and flagged twenty with body or accessory defects. The original Tripo lineage is recorded under work/tripo-arcade-portraits/textured-lineage-review.
+
+Accessory boundary repairs passed Blender on F25, F28, M03, M13, M18 and M45. F48 still has non-manifold edges on both blades. The seven candidates passed 84 Godot clips across 1,428 poses, with attachment and tactical review still open.
