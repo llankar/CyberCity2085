@@ -1443,3 +1443,5 @@ Seize GLB de mutants archives, de Spine Stalker a Hive Scarred, corriges et test
 Rust Mangler et quinze animaux mutants corriges et testes dans Godot 4.8. Un maillage par modele, zero echec et aucune erreur de tangentes. Total : 74 GLB corriges. Identifiants, sommes de controle et journaux dans work/tripo-enemies/adaptation/enemy-batch-07-{import.json,import.log,engine.log}.
 
 Huit GLB supplementaires (Irradiated Cougar, Mandible Horse, Bat Wing Dog, quatre mutants generiques et Psi) corriges et testes dans Godot 4.8. Un maillage par modele, zero echec et aucune erreur de tangentes. Total : 82 GLB corriges. Preuves work/tripo-enemies/adaptation/enemy-batch-08-{import.json,import.log,engine.log}.
+
+Les onze derniers GLB ennemis archives ont ete retestes individuellement. Les onze signalaient des tangentes invalides dans la source et leurs copies corrigees chargent chacune un maillage dans Godot 4.8 sans cette erreur. Les 93 ennemis archives sur 127 ont une copie corrigee. Preuves du lot : work/tripo-enemies/adaptation/enemy-batch-09-{import.json,import.log,engine.log}.
