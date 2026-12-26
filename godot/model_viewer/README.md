@@ -1353,3 +1353,5 @@ The Two Head Hound GLB loads with one mesh in Godot 4.8. The importer reported i
 The Rat King GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 51 of 127 enemy models loaded.
 
 The Rad Stag GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 52 of 127 enemy models loaded.
+
+The Six Leg Wolf GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 53 of 127 enemy models loaded.
