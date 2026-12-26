@@ -1235,3 +1235,5 @@ Local branch removal and compact closures reduced non-manifold body edges to 4, 
 The branch-repair candidates for Neon Blade, Street Medic and Psi Doctor retain 52, 42 and 26 open boundary components. Their largest spans are 113, 121 and 85 mm in model units. Eighteen Godot comparison frames show similar silhouettes, with image-mask overlap from 96.88% to 99.81% across nine pairs. The open contours still require local geometry work.
 
 A second local closure trial reduced open body edges on Neon Blade, Street Medic and Psi Doctor to 300, 130 and 175. Street Medic and Psi Doctor report no non-manifold edges or degenerate faces in the trial exports. All three still have open boundaries. Godot passed 36 clips across 612 poses.
+
+The larger simple-loop trial reduced open body edges to 254, 130 and 158 on Neon Blade, Street Medic and Psi Doctor. All three exports report zero non-manifold edges and degenerate faces, and passed 36 Godot clips across 612 poses. Complex boundaries remain the main source of open edges.
