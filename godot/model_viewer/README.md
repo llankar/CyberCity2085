@@ -1341,3 +1341,5 @@ The Gasmask Scavenger GLB loads with one mesh in Godot 4.8. The importer reporte
 The Glowing Vein GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 45 of 127 enemy models loaded.
 
 The Blind Sonar GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 46 of 127 enemy models loaded.
+
+The Hive Scarred GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 47 of 127 enemy models loaded.
