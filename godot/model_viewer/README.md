@@ -1395,3 +1395,9 @@ The mutant heavy GLB loads with one mesh in Godot 4.8. The importer reported inv
 The Novatek hybrid commander GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 73 of 127 enemy models loaded.
 
 The Novatek hybrid elite GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 74 of 127 enemy models loaded.
+
+## Production du catalogue 3D
+
+1. Générer et archiver les exports GLB texturés dans Tripo Studio, dans l’ordre suivant : agents, ennemis, robots (45), véhicules, armes et équipements. Réutiliser les exports déjà archivés qui correspondent au catalogue. Conserver les fichiers sources de Téléchargements et utiliser les crédits disponibles en mode Partage uniquement.
+2. Pour chaque export, vérifier uniquement le chargement natif du GLB dans Godot et la présence d’un maillage. Consigner le résultat par identifiant. Reporter les avertissements sans échec de chargement à la phase finale. Distinguer une tentative échouée d’un import réussi dans le registre.
+3. Une fois toutes les familles générées et leurs imports vérifiés, traiter ensemble la retopologie, le rig, les animations, les matériaux, les points d’attache, l’intégration au jeu et la validation visuelle à distance de jeu.
