@@ -1231,3 +1231,5 @@ Eight agents with repaired accessories loaded by their exact canonical IDs in Co
 Compact closures reduced open body edges on Neon Blade, Street Medic and Psi Doctor. All three trial GLBs passed 36 Godot clips across 612 poses. Non-manifold edges remain, and the Street Medic and Psi Doctor trials introduced degenerate faces. These are comparison candidates pending further topology work.
 
 Local branch removal and compact closures reduced non-manifold body edges to 4, 1 and 0 on Neon Blade, Street Medic and Psi Doctor. The exact exports passed 36 Godot clips across 612 poses. Open boundaries remain on all three, and one degenerate face remains on each medic candidate. The originals remain the reference.
+
+The branch-repair candidates for Neon Blade, Street Medic and Psi Doctor retain 52, 42 and 26 open boundary components. Their largest spans are 113, 121 and 85 mm in model units. Eighteen Godot comparison frames show similar silhouettes, with image-mask overlap from 96.88% to 99.81% across nine pairs. The open contours still require local geometry work.
