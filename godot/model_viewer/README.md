@@ -1225,3 +1225,5 @@ The 27 textured Tripo sources were matched to their canonical candidates by SHA-
 Accessory boundary repairs passed Blender on F25, F28, M03, M13, M18 and M45. F48 still has non-manifold edges on both blades. The seven candidates passed 84 Godot clips across 1,428 poses, with attachment and tactical review still open.
 
 Boundary repair across material primitives closed both F48 katanas and the F12 medical case and lid. Both exact GLBs passed Blender topology and 24 Godot clips across 408 poses. Tactical visibility and visual review remain open.
+
+Eight agents with repaired accessories loaded by their exact canonical IDs in Convoy Crossing. Two four-agent squads produced 32 native Walk, CoverStudy, Shoot and Melee captures. The run verifies animation selection. Resolved damage and close accessory visibility remain open for these candidates.
