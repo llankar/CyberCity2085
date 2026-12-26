@@ -1245,3 +1245,5 @@ The closed Neon Blade, Street Medic and Psi Doctor candidates loaded by their ex
 Cycle-based closure produced closed Blender-verified candidates for F05, F36, M33 and M40. Five other candidates retain open edges or a degenerate face. Both Godot passes succeeded across 108 and 84 clips respectively. Visual and tactical checks remain open for these exports.
 
 The closed F05, F36, M33 and M40 exports loaded under their canonical IDs in Convoy Crossing and produced 16 native action captures. The remaining topology work includes small loops on M30 and M32, larger loops on F33 and M36, and one degenerate face on F32.
+
+The remaining F32, F33, M30, M32 and M36 candidates passed the closed-mesh Blender audit and 60 Godot clips across 1,020 poses. The larger patches on F33 and M36 need visual review, and all five need tactical checks on these exact exports.
