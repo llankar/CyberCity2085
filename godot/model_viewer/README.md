@@ -1257,3 +1257,5 @@ The Arcade review set has 100 exact GLBs. All passed native Godot import and 1,2
 Accessory closures brought ten of the fifteen flagged Arcade exports through the strict Blender audit. The five remaining exports have three to 24 open body edges. All fifteen repaired candidates passed 180 Godot clips across 3,060 poses.
 
 M04, M05, M07, M08 and M09 passed Blender topology and 60 Godot clips across 1,020 poses after body boundary closure. The closed Arcade manifest now identifies 100 verified geometry exports by SHA-256. Mission and visual checks on the fifteen repaired variants remain open.
+
+All fifteen repaired Arcade variants loaded from their verified hashes in Convoy Crossing. Three squads produced 60 native Walk, CoverStudy, Shoot and Melee captures. Resolved effects and final visual acceptance remain open.
