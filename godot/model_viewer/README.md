@@ -1247,3 +1247,5 @@ Cycle-based closure produced closed Blender-verified candidates for F05, F36, M3
 The closed F05, F36, M33 and M40 exports loaded under their canonical IDs in Convoy Crossing and produced 16 native action captures. The remaining topology work includes small loops on M30 and M32, larger loops on F33 and M36, and one degenerate face on F32.
 
 The remaining F32, F33, M30, M32 and M36 candidates passed the closed-mesh Blender audit and 60 Godot clips across 1,020 poses. The larger patches on F33 and M36 need visual review, and all five need tactical checks on these exact exports.
+
+The five closed F32, F33, M30, M32 and M36 candidates loaded by their canonical IDs in Convoy Crossing and produced 20 native animation captures. Twelve comparison frames on F33 and M36 showed similar silhouettes after the larger closures. Resolved combat effects and detailed artistic review remain open.
