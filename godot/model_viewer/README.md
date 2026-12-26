@@ -1249,3 +1249,5 @@ The closed F05, F36, M33 and M40 exports loaded under their canonical IDs in Con
 The remaining F32, F33, M30, M32 and M36 candidates passed the closed-mesh Blender audit and 60 Godot clips across 1,020 poses. The larger patches on F33 and M36 need visual review, and all five need tactical checks on these exact exports.
 
 The five closed F32, F33, M30, M32 and M36 candidates loaded by their canonical IDs in Convoy Crossing and produced 20 native animation captures. Twelve comparison frames on F33 and M36 showed similar silhouettes after the larger closures. Resolved combat effects and detailed artistic review remain open.
+
+The consolidated 27-agent textured catalogue passed Blender topology, 27 Godot native imports and 324 clips across 5,508 poses. All 27 exact hashes now have native Convoy Crossing action captures. This verifies model loading and clip selection. Resolved effects, grip and artistic acceptance remain open.
