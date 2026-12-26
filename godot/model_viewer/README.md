@@ -1255,3 +1255,5 @@ The consolidated 27-agent textured catalogue passed Blender topology, 27 Godot n
 The Arcade review set has 100 exact GLBs. All passed native Godot import and 1,200 clips across 20,400 poses. The strict Blender audit passed 85 exports and flagged 15, listed in the Arcade coverage review repair queue.
 
 Accessory closures brought ten of the fifteen flagged Arcade exports through the strict Blender audit. The five remaining exports have three to 24 open body edges. All fifteen repaired candidates passed 180 Godot clips across 3,060 poses.
+
+M04, M05, M07, M08 and M09 passed Blender topology and 60 Godot clips across 1,020 poses after body boundary closure. The closed Arcade manifest now identifies 100 verified geometry exports by SHA-256. Mission and visual checks on the fifteen repaired variants remain open.
