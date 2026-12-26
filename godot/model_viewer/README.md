@@ -1333,3 +1333,5 @@ The Plague Monk GLB loads with one mesh in Godot 4.8. The importer reported inva
 The Scrap Shield GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 41 of 127 enemy models loaded.
 
 The Crawler GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 42 of 127 enemy models loaded.
+
+The Horned Warlord GLB loads with one mesh in Godot 4.8. The importer reported invalid tangents for the final adaptation phase. The enemy generation phase now has 43 of 127 enemy models loaded.
