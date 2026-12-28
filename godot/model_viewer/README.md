@@ -2507,3 +2507,5 @@ All six existing Corp Samurai power armor exports loaded as static meshes after 
 The six standard Corp Samurai exports loaded as static meshes after tangent correction in Godot 4.8. The Psi and Sniper silhouettes retain the folded poses visible in their archived CoverStudy references, so they require neutral source views before adaptation. The standard and power armor Snipers have distinct recorded references and Tripo jobs.
 
 The corrected Raider 02, 03, 04, 06, 07 and 08 exports loaded one static mesh each in Godot 4.8. The comparison shows the equipment silhouettes in both versions and an apparent detached fragment beside Shield Brawler in both captures. Inspect the fragment during geometry preparation.
+
+Raider 09 through 14 loaded one static mesh each in Godot 4.8 after tangent correction. Drone Scavenger, Nailgunner and Armored Queen show small pieces away from the core silhouette in both versions. Shield Brawler's lateral fragment is geometrically separate, with 16,596 triangles beyond a gap on X and zero triangles bridging that gap.
