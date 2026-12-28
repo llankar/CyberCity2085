@@ -2503,3 +2503,5 @@ The commander heading selector prototype uses the projected envelope of all 291 
 The existing Corp 37 power armor Elite, Grunt, Heavy and Psi exports were reviewed as a batch. All four corrected GLBs loaded a mesh in Godot 4.8. The four original captures recorded tangent errors, while the corrected-only pass had none. The eight-view comparison shows distinct armor silhouettes and no visible texture loss at the preview angle. These four imports remain static.
 
 All six existing Corp Samurai power armor exports loaded as static meshes after tangent correction in Godot 4.8. The comparison captures show the Sniper in lighter clothing. This matches the archived game reference recorded in the Tripo queue for that exact identifier. Its armor design requires review before adaptation.
+
+The six standard Corp Samurai exports loaded as static meshes after tangent correction in Godot 4.8. The Psi and Sniper silhouettes retain the folded poses visible in their archived CoverStudy references, so they require neutral source views before adaptation. The standard and power armor Snipers have distinct recorded references and Tripo jobs.
