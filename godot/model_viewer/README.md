@@ -2491,3 +2491,5 @@ The commander rifle contact review sampled 41 poses per clip in Blender. The sta
 A right upper-arm rotation applied only to Death cleared all measured rifle intersections at the neck and upper torso across 41 sampled poses. The peak outside-grip contact dropped from 650 to 102 pairs, with remaining contacts at the right forearm. The exact adjusted export preserved 6 mm minimum terrain clearance over 291 interior fall poses in Godot.
 
 A compensated shoulder offset on ShootClose cleared the rifle from the hips and lower torso across 41 sampled poses. The peak outside the grip and closure fell from 140 to 34 intersecting pairs. Two adjacent Godot shots still dealt nine damage, with angular errors of 7.90 and 16.97 degrees. The second direction requires further aim calibration.
+
+The commander close shot wrist correction balanced the two adjacent directions at 9.72 and 10.15 degrees of measured error. Both Godot shots dealt nine damage. The 41-pose Blender audit still found zero rifle intersections at the hips and torso, and right-forearm pairs decreased from 976 to 921. Artistic review of the grip and map-edge fall remains open.
