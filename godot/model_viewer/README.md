@@ -2569,3 +2569,5 @@ A 20-degree right-arm correction in Street Medic's MedicalAid clip eliminated th
 The 40-degree Street Medic candidate with an earlier return correction produced zero measured body crossings outside the carrying-hand region for the case and handle over 81 poses. The native First Aid test still passed. Shoulder transitions and the other case subparts remain open for review.
 
 The corrected Street Medic case lid, latches and latch rings recorded zero crossings outside the carrying-hand region across 81 poses each. Both native action comparisons passed, but the largest interval between world-space wrist samples increased from 231 mm to 321 mm. A root-relative transition trace is needed before accepting motion quality.
+
+The root-relative Street Medic trace locates the wrist jump at the first MedicalAid sample, with 231 mm on the original and 321 mm on the corrected candidate. Once the clip plays, peak sample displacement is 9.14 and 8.64 mm respectively. Both native action checks passed. The entry transition still needs a blend and contact check.
