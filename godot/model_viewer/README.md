@@ -2686,3 +2686,7 @@ intersecting the rifle.
 A 65 mm lateral wrist detour during the blend reduced the sampled left-hand
 intrusion to one vertex in one of 41 poses, with the terminal target intact.
 The detour remains an off-catalogue trial pending visual review.
+
+A denser review of the 65 mm detour found left-hand contact on six of 161
+Shoot samples, from 26.25 to 29.375 percent. The eight close-ups still show
+the glove near the receiver without readable fore-end support.
