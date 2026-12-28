@@ -2742,3 +2742,7 @@ The 4 mm support-lift candidate passed rendered Convoy Crossing checks
 for Walk, Rifle Burst with three native muzzle effects, and Servo Punch.
 The melee contact event fired once at 0.633 s in Melee. Visual contact
 review remains open.
+
+A side view at the Arcade Servo Punch gameplay contact shows a visible
+gap between the fist and the target. Three native viewport captures around
+0.633 s confirm a visual contact issue for the tested actor pair.
