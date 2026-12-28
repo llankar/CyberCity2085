@@ -2263,3 +2263,7 @@ Le lanceur transmet un chemin absolu dans le dossier temporaire Windows
 (`CyberCity2085-model-viewer-<PID>.log`). Ce chemin accessible en ecriture
 evite le plantage au demarrage de Godot 4.6.3 lorsque le journal utilisateur
 par defaut est inaccessible.
+
+### Revue de la chute du Sawblade Marauder
+
+Sur Convoy Crossing, le banc `trace-death-silhouette.gd` capture huit poses par variante a la camera de combat, de 0 a 1 seconde apres le debut de Death. La planche `death-silhouette-comparison.jpg` montre le disque plus loin de la cuisse entre 0,066 et 0,2 s avec le poignet ajuste. Le disque et la hampe sont lisibles une fois separes du personnage. Les quatre captures a partir de 0,30 s sont identiques pixel par pixel. Les deux executions Godot sortent avec le code 0 et 295 poses. Le test confirme le maintien avant lacher et la stabilite au sol. Les contacts residuels pres de la jambe au debut et la validation artistique en mouvement restent ouverts.
