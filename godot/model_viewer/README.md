@@ -2802,3 +2802,7 @@ at the fixture's Aegis scale.
 In the headless Convoy Crossing fixture, the exported Melee candidate
 completed Servo Punch and returned to Idle for all four adjacent target
 directions. The directional surface contact still needs rendered checks.
+
+Rendered cardinal Servo Punch tests found two target directions with a
+surface gap and two with glove intrusion at impact. The exported clip
+passes the action checks but is not approved for directional visual contact.
