@@ -2008,3 +2008,8 @@ A shorter correction window reduced the maximum Death floor clearance to
 32.30 mm, with 0.50 mm over the last quarter. The candidate still needs coat
 work. The edge audit found severe stretching around the weighted panels,
 and the final Death capture shows visible distortion.
+
+An experimental weight smoothing pass reduced peak stretching on the same
+4,314 edges from 100.68x to 59.88x in Death. The nine clips still load in
+Godot. Hand and coat influences still need to be isolated. CoverStudy has
+43 to 45 mm of floor clearance in this candidate.
