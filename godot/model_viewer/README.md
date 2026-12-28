@@ -2521,3 +2521,5 @@ Godot rendered all twenty available mutant animal exports after tangent correcti
 The static enemy review now indexes one corrected-GLB preview and SHA256 for each of the 93 archived IDs in the 127-entry inventory. The other 34 IDs have no archive in that inventory. The final comparison flags the folded Corp 37 Psi and Sniper silhouettes and a side-on view of the armored Sniper. Rig, tactical and artistic evidence is tracked separately.
 
 The moved-download manifest lists 198 files on E:. Exact size and SHA256 comparison matched 93 entries to the 93 known enemy archives. None of the 34 pending enemy IDs has an exact-name moved export or a recorded Tripo job. All 34 have local artwork and a valid GLB 2.0 reference in the active catalogue. Generic named exports remain unassigned without provenance.
+
+Two transparent Godot bind-pose reference views at 0 and 45 degrees are available for each of the 34 pending enemy IDs. All 68 captures passed framing checks. The review sheets compare the catalogue poses with the original illustrations, including the intentional low stance of Starver Crawler. These views support later source selection.
