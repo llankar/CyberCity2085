@@ -2547,3 +2547,5 @@ The vehicle ledger contains 61 distinct catalogue IDs: 21 ground vehicles includ
 The twenty aircraft and wreck pairs were rendered in Godot 4.8. No pair shares an exact position accessor, index accessor or embedded image. The Air Taxi and Aero Limo retain recognizable proportions across the two states, while the News Drone Van and Attack Hover Drone change more substantially. Sixteen active catalogue aircraft expose Rotor_Spin and four expose Idle and Walk. All wrecks are static.
 
 Godot rendered all 21 ground catalogue vehicles. Nineteen expose moving rotation pivots in Wheel_Roll. Command Halftrack and Mine Clearer require the native tread player, so the rotation-only probe reports no movement for those two. The tracked-vehicle regression passed for both, including distance-driven track advancement and steady phase when idle.
+
+The native portable actor regression passed for all 61 vehicle IDs. The 16 rotorcraft each showed a moving rotation pivot and passed the looping test in the rotor-only fixture. The four thruster aircraft selected Idle and Walk, and the 20 wrecks remained static. These checks cover the existing game catalogue.
