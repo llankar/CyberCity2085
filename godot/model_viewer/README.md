@@ -2565,3 +2565,5 @@ Across 41 sampled poses, Neon Blade's katana blade recorded no edge crossings wi
 Street Medic's medical case and handle crossings outside the carrying-hand region are all on faces dominated by the right thigh. Contacts cluster near the beginning and return to rest, with a shorter case-only contact around 3.4 s. This isolates the timing and body region for the later fit pass.
 
 A 20-degree right-arm correction in Street Medic's MedicalAid clip eliminated the measured handle crossings outside the carrying hand. Case crossings fell from 3,616 to 1,632, with the same hand-region counts. The exact candidate still passed the native First Aid check. Residual case contact and action transitions remain under review.
+
+The 40-degree Street Medic candidate with an earlier return correction produced zero measured body crossings outside the carrying-hand region for the case and handle over 81 poses. The native First Aid test still passed. Shoulder transitions and the other case subparts remain open for review.
