@@ -2724,3 +2724,7 @@ the left glove intersected the compact rifle on six of 161 native poses.
 The compact rifle touched the left glove on samples 27 through 32 of 161.
 An entry-only wrist dip cleared the sampled contacts across all 161 poses
 on reimport. The trial still needs rendered transition and in-mission review.
+
+The compact entry-clearance candidate passed the rendered Convoy Crossing
+replay. All three effects used the new native muzzle projection. Eight
+close-ups still show a visible gap at entry and an unclear support grip.
