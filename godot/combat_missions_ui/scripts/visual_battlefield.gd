@@ -1135,6 +1135,8 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 				actor.set_meta("walk_blend_seconds", 0.16)
 			elif visual_key == "enemy_corp_37_grunt" and body.find_child("Corp37GruntWalkBlend", true, false) != null:
 				actor.set_meta("walk_blend_seconds", 0.16)
+			elif visual_key == "enemy_corp_37_heavy" and body.find_child("Corp37HeavyWalkBlend", true, false) != null:
+				actor.set_meta("walk_blend_seconds", 0.16)
 			elif visual_key == "enemy_raider_01_sawblade_marauder" \
 					and body.find_child("SawbladeWalkBlend", true, false) != null:
 				actor.set_meta("walk_blend_seconds", 0.18)

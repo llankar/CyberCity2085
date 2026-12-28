@@ -2458,3 +2458,6 @@ The archived Corp 37 Sniper used a crouched CoverStudy screenshot as its Tripo s
 
 
 The Corp 37 Heavy rifle is now a closed rigid component on RightHand. The ranged calibration reduced native aim errors to 1.75 and 2.70 degrees at two and three cells, with 9 damage in each test. The calibrated GLB passed Death with 5.99 mm minimum terrain clearance. A test-fixture-only 160 ms Walk blend reduced initial wrist displacement from 297.23 to 19.76 mm but moved the major rifle contact from the right thigh to the left thigh. Evidence is under $out/{rifle-fit,range-calibrated,walk-blend-probe}. Review GLB SHA-256 $hash.
+
+
+The Corp 37 Heavy walk-fit candidate carries the Corp37HeavyWalkBlend marker for a 160 ms blend. A 12 degree RightArm adjustment on Idle and Walk removed the measured rifle-to-thigh and rifle-to-torso intersections across the 106-pose native route. Minimum terrain clearance was 19.80 mm and the initial wrist step was 20.14 mm. The exact model passed native Death and the two-cell shot, but at one cell the rifle muzzle reaches past the target and aim error is 143.87 degrees. Evidence is under $out/walk-arm-fit. Review GLB SHA-256 $hash.
