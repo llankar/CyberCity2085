@@ -2103,3 +2103,8 @@ Sampling the full early reaction exposed missing rest tracks in Hit.
 Explicit rest tracks corrected the raised final pose, but the terrain
 audit found penetration during the blend. The experimental GLB remains
 outside the active catalogue.
+
+A brief pelvis lift kept the test Hit transition above the terrain in
+the first 24 samples at 120 Hz. The lift is currently baked into the
+experimental Hit clip. A separate transition clip is needed to preserve
+the standing reaction.
