@@ -2039,3 +2039,8 @@ the PsiCoatWalkBlend node. The marked and unmarked variants both completed
 the mission walk. The marked candidate reproduced the transition improvement
 using the loader configuration while the unmarked candidate kept its original
 transitions.
+
+In the mission trace, reconstructed sole anchors drifted at the default
+one tile per animation cycle. Shorter test strides reduced right-foot
+drift but increased left-foot drift. The audit used the actor's floor
+plane. Terrain clearance and the gait phase still require review.
