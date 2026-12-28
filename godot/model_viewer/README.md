@@ -2232,3 +2232,8 @@ wrist-curve-only trial, with the same peak pair count.
 A weapon split trial closed both sets of seam loops and loaded in Godot.
 The model separates into the body and two rigid saw pieces. The missing
 shaft section inside the grip must be bridged before testing a release.
+
+A textured shaft section bridges the separated saw parts. The Death
+release trial stayed above terrain and had no detected blade-to-body
+contact after landing. Contact during release and small post-landing
+drift remain open.
