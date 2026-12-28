@@ -2577,3 +2577,5 @@ A Godot AnimationPlayer probe reduced Street Medic's peak wrist step from 321.23
 Sampling the actual Godot-deformed meshes showed no outside-hand case crossings in the no-blend entry, but the 240 ms blend produced crossings on all five case pieces. The last observed contact was frame 12 at 100 ms. The blend needs an equipment reveal delay or a revised path before tactical use.
 
 A tactical Street Medic probe used a 240 ms entry blend and kept the case hidden until the 125 ms threshold. The case became visible at 133.33 ms and First Aid still passed. The first attempt exposed the case during actor synchronization; the probe now applies the visibility override after that sync. Other initial Idle phases still need collision checks.
+
+Eight initial Idle phases were sampled with the Street Medic 240 ms entry blend. Across 392 native poses, no case part crossed the body outside the carrying-hand region at or after the tested 133.33 ms reveal. The last observed contact was at 100 ms. Entry from movement and cover remains unverified.
