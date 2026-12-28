@@ -2690,3 +2690,7 @@ The detour remains an off-catalogue trial pending visual review.
 A denser review of the 65 mm detour found left-hand contact on six of 161
 Shoot samples, from 26.25 to 29.375 percent. The eight close-ups still show
 the glove near the receiver without readable fore-end support.
+
+A -25 degree local palm rotation cleared the sampled contacts across 161
+Shoot poses. Its close-ups still show the support glove above the receiver.
+The result is a clearance reference for the off-catalogue trial.
