@@ -2449,3 +2449,6 @@ The Corp 37 Grunt candidate was scaled to the current catalogue height of 1.7908
 
 
 Models with a ShootClose clip can use it for adjacent native shots. The Corp 37 Grunt probe measured 10.65 and 9.40 degrees of 3D aim error on opposite adjacent cells, versus 49.67 and 63.15 degrees with the ranged pose. Two- and three-cell shots retained Shoot at 1.01 and 1.36 degrees. All four dealt 4 damage. The native selection regression also passes without ShootClose. Close-pose torso intersections remain open, with 1618 rifle surface pairs across 22 of 41 samples. Evidence is under $out. Diagnostic GLB SHA-256 $hash.
+
+
+A 20 degree shoulder adjustment with wrist counter-rotation reduced the Grunt close-shot rifle surface intersections against the torso from 1618 to 1151 across 41 sampled poses. Affected poses fell from 22 to 18. Native adjacent shots still dealt 4 damage, with 15.58 and 9.91 degrees of aim error. Keep both close poses for review because the lower-contact variant trades some aiming accuracy on the first cell. Evidence is under $out. Diagnostic GLB SHA-256 $hash.
