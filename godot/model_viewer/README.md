@@ -2706,3 +2706,8 @@ candidate needs a closer rifle placement and a coordinated two-arm pose.
 The first coordinated two-arm trial let the support glove reach the rifle's
 front. It put the stock through the helmet and created left-hand intrusion
 on 140 of 161 native poses, so this trial was rejected.
+
+The lateral two-arm trial with a lower support target cleared sampled head,
+hand and forearm vertices on 161 native poses. Close-ups place the glove
+under the rifle, while finger closure still needs review. The trial remains
+outside the catalogue.
