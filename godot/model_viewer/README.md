@@ -2819,3 +2819,8 @@ The exact 100 Arcade humanoid review GLBs passed the Godot 4.8 tactical
 loader after SHA-256 verification. All 900 expected action selections
 resolved to native clips. The audit used review paths and did not update
 production catalogue bindings.
+
+Of 100 Arcade humanoid portraits, seven explicit tactical bindings match
+the review GLB hash, 24 point to another existing GLB, and 69 have no
+explicit tactical alias. These counts describe the portrait map, before
+any role fallback. The per-portrait audit is in work/arcade-100-runtime-import.
