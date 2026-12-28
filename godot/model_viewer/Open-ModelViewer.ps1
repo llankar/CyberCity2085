@@ -11,7 +11,8 @@ if (-not $Godot) {
     $Godot = $application.Source
 }
 $projectPath = (Resolve-Path -LiteralPath $PSScriptRoot).Path
-$arguments = @('--path', ('"' + $projectPath + '"'))
+$logPath = Join-Path ([System.IO.Path]::GetTempPath()) "CyberCity2085-model-viewer-$PID.log"
+$arguments = @('--path', ('"' + $projectPath + '"'), '--log-file', ('"' + $logPath + '"'))
 if ($Model) {
     $modelPath = (Resolve-Path -LiteralPath $Model).Path
     $arguments += @('--', ('"--model=' + $modelPath + '"'))

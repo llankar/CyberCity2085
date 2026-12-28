@@ -2256,3 +2256,10 @@ The early peak contact count is concentrated around the gripping hand.
 A brief wrist adjustment reduced the separate blade-to-leg peak from
 86 to 43 pairs in the rendered mission trace. Grip and landing checks
 still passed.
+
+### Journal de lancement Windows
+
+Le lanceur transmet un chemin absolu dans le dossier temporaire Windows
+(`CyberCity2085-model-viewer-<PID>.log`). Ce chemin accessible en ecriture
+evite le plantage au demarrage de Godot 4.6.3 lorsque le journal utilisateur
+par defaut est inaccessible.
