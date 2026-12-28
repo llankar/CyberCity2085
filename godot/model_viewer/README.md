@@ -2023,3 +2023,8 @@ Of three wrist transitions compared on the same edges, the most gradual
 reduced the Death maximum to 5.57x and left four edges above 2x in the
 worst Walk sample. Godot loaded all nine clips. Hand poses and collisions
 still require review before promotion.
+
+The candidate loaded through the combat renderer in Convoy Crossing and
+walked six cells with a turn before returning to Idle. Wrist jumps exceeded
+230 mm at both transitions. A test-only 160 ms crossfade froze the gait under
+distance-driven playback, so it was rejected.
