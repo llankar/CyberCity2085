@@ -1377,6 +1377,10 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 		"psi": ["psicast"], "heal": ["medicalaid"],
 		"cover": ["coverstudy", "crouch"], "hit": ["hit"], "death": ["death"],
 	}.get(action, [])
+	var blend_cover_reaction := actor.has_meta("walk_blend_seconds") \
+		and player.assigned_animation == &"CoverStudy" and action in ["hit", "death"]
+	if blend_cover_reaction and action == "hit" and player.has_animation(&"CoverReaction"):
+		patterns = ["coverreaction", "hit"]
 	for pattern: String in patterns + ["idle", "hard stand", "rotor_spin"]:
 		if pattern == "wheel_roll" and actor.has_meta("tread_player"):
 			continue
@@ -1389,8 +1393,6 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 					# Some clips omit constant tracks. Discard the previous
 					# crouch and walk rotations before sampling the next clip.
 					actor.get_meta("studio_driver").source.reset_bone_poses()
-				var blend_cover_reaction := actor.has_meta("walk_blend_seconds") \
-					and player.assigned_animation == &"CoverStudy" and action in ["hit", "death"]
 				if restart and not looped and not blend_cover_reaction:
 					player.stop()
 				# Keep the selected cosmetic on its animated rig through the clip.

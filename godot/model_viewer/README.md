@@ -2108,3 +2108,8 @@ A brief pelvis lift kept the test Hit transition above the terrain in
 the first 24 samples at 120 Hz. The lift is currently baked into the
 experimental Hit clip. A separate transition clip is needed to preserve
 the standing reaction.
+
+The tactical loader selects CoverReaction for the marked Psi candidate
+when hit in CoverStudy. The standing reaction still uses Hit. Both paths
+passed in Convoy Crossing, with no terrain penetration in the first
+24 sampled poses of either clip.
