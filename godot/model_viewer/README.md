@@ -2771,3 +2771,8 @@ target. The correction was applied to review poses only.
 An eight-degree torso turn brought Servo Punch into the target mesh but
 produced 19 internal glove vertices at impact and 96 in the following
 sample. This off-catalogue pose trial was rejected.
+
+Waiting for the render update synchronized the Servo Punch mesh capture
+with the corrected pose. The three-degree torso trial left a 0.001473-unit
+impact gap and no internal sampled glove vertices across three poses.
+The continuous transition has still to be checked.
