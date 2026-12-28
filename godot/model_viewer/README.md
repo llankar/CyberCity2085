@@ -2750,3 +2750,7 @@ gap between the fist and the target. Three native viewport captures around
 In the Servo Punch test, the Arcade armor mesh bounds are 0.888 units high
 and the enemy bounds are 1.800. At the 0.633 s contact event the wrist is
 0.228 units from even the target bounding box.
+
+The tactical references are 2.240 to 2.400 units high versus 0.888 for
+Arcade 01. A fixture-only 2.524 scale put the wrist inside the target box
+at Servo Punch contact. The actual mesh-to-mesh contact remains unverified.
