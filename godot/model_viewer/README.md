@@ -2088,3 +2088,8 @@ A CoverStudy-only morph reduced the peak from 108 to 99 intersection
 pairs. Godot activated the morph in CoverStudy and reset it in Idle and
 Walk. The deformation reached about 80 mm locally, so the trial remains
 outside the active catalogue.
+
+A Convoy Crossing mission test loaded the localized 12 mm enemy Psi
+candidate and exercised the normal attack path. PsiCast started after
+the approach, the target reacted and took damage, and the caster
+returned to Idle with no pending damage.
