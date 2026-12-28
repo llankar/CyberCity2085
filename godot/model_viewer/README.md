@@ -2539,3 +2539,5 @@ Eight moved exports with robot, mecha, cyborg or mechanical filenames were resol
 All 198 moved exports were reconciled against the known source hashes. The manifest contains 100 agent sources, 93 enemy archives and five unattributed files. The five remaining files were hash-checked and rendered in Godot, and all depict humanoids. Two show visually similar black and yellow soldiers.
 
 Component fingerprints matched the animated futuristic soldier (1) export to the Arcade M21 Longcoat Gunner source. The positions, indices and three embedded images are identical, so this is another export of the same model. The other four unattributed humanoid exports had no component match in the moved-file set.
+
+Godot verified the alternate M21 export's climb, run and walk clips across 27 samples. The reviewed M21 candidate sampled 108 poses across 12 clips, including its combat actions. The alternate's only additional clip name is climb, which remains a reference rather than a tactical integration.
