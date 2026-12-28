@@ -2369,3 +2369,5 @@ Le comparatif anime `corp37-death-comparison.gif` assemble 72 images par variant
 L'elite Corp 37 archive a ete reduit de 4 998 708 a 23 998 triangles et affiche dans Godot sous deux angles. Ses trois images integrees restent identiques. L'audit de topologie trouve cinq composantes, quatre bords ouverts et trois aretes branchees. Preuves dans `work/tripo-enemies/import-review/corp37-elite`.
 
 La correction de l'elite Corp 37 retire six faces microscopiques a l'epaule en modifiant seulement les indices. Le maillage conserve 23 992 triangles et deux composantes fermees. Le controle apres soudure trouve zero bord ouvert, branche ou face degeneree. Les trois images integrees ont les memes empreintes et Godot charge le resultat avec une capture du profil.
+
+La seconde composante de l'elite Corp 37 est la plaque dorsale de 232 faces. Le rig de 18 os affecte rigidement cette plaque a Spine2 et les 193 sommets du canon selectionne a RightHand. Les sept clips du donneur actif sont transferes et Godot en lit 119 poses finies avec capture. Le poids du reste de l'arme fusionnee, les contacts de l'armure et le sol restent a verifier.
