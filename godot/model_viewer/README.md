@@ -2113,3 +2113,8 @@ The tactical loader selects CoverReaction for the marked Psi candidate
 when hit in CoverStudy. The standing reaction still uses Hit. Both paths
 passed in Convoy Crossing, with no terrain penetration in the first
 24 sampled poses of either clip.
+
+Security Checkpoint reproduced the grounded cover reaction. The full Death
+trace revealed terrain penetration later in the clip, after the initial
+blend. The candidate stays outside the active catalogue while those
+frames and cloth intersections are reviewed.
