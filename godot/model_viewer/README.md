@@ -2098,3 +2098,8 @@ The marked Psi candidate blends from CoverStudy into Hit and Death in
 the combat renderer. Mission traces reduced the first-frame wrist jump
 to 0.5 mm for both reactions. Floor and cloth checks during the blend
 remain open.
+
+Sampling the full early reaction exposed missing rest tracks in Hit.
+Explicit rest tracks corrected the raised final pose, but the terrain
+audit found penetration during the blend. The experimental GLB remains
+outside the active catalogue.
