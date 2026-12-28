@@ -2595,3 +2595,8 @@ The original and -30 degree Neon Blade grips both passed Katana Slash in Convoy 
 The current Arcade audit verified all 100 humanoid GLB hashes against the reviewed manifest. It also checked the 170 active portrait files. One of 25 armor portraits has an existing catalogue alias, and its GLB passed 108 pose samples across 12 clips. The other 24 armor portraits and 45 robot portraits have no verified export in this audit.
 
 Four playable armor catalogue GLBs were captured in Godot and compared with the 25 Arcade armor portraits. The Arcade alias matches portrait 01's blue plates and green visor. The other catalogue armor models have closed helmets and do not establish an exact match for portraits 02 through 25, several of which expose distinctive faces.
+
+Arcade Power Armor 01 (arcade_tripo_power_armor) is covered by the tactical
+portable catalogue regression. Godot 4.6.3 and 4.8 loaded the exact model and
+selected all seven expected action clips, including Melee for Servo Punch.
+A full mission action and visual review remain open.

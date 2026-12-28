@@ -15,6 +15,7 @@ const ROBOT_RECRUIT_ACTION_CLIPS := {
 }
 const SUPPORT_ACTION_CLIPS := {
 	"power_armor": ARMOR_ACTION_CLIPS,
+	"arcade_tripo_power_armor": ARMOR_ACTION_CLIPS,
 	"power_armor_heavy": ARMOR_ACTION_CLIPS,
 	"power_armor_aegis": ARMOR_ACTION_CLIPS,
 	"robot_recruit_assault": ROBOT_RECRUIT_ACTION_CLIPS,
