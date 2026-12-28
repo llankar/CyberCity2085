@@ -2455,3 +2455,6 @@ A 20 degree shoulder adjustment with wrist counter-rotation reduced the Grunt cl
 
 
 The archived Corp 37 Sniper used a crouched CoverStudy screenshot as its Tripo source. Four uncropped transparent bind-pose reference views were captured from the exact local catalogue model for a future generation batch. The Corp 37 Heavy now has 18 bones and seven clips verified in Godot 4.8. The 1.799 m candidate passed native Death in two locations with 5.99 mm minimum terrain clearance. At a separate map-edge cell, a lowest vertex exited the terrain bounds by 2.99 mm and the clearance audit could not cover that pose. Evidence is under $r/{sniper-geometry,heavy-rig}. Heavy review GLB SHA-256 $hash.
+
+
+The Corp 37 Heavy rifle is now a closed rigid component on RightHand. The ranged calibration reduced native aim errors to 1.75 and 2.70 degrees at two and three cells, with 9 damage in each test. The calibrated GLB passed Death with 5.99 mm minimum terrain clearance. A test-fixture-only 160 ms Walk blend reduced initial wrist displacement from 297.23 to 19.76 mm but moved the major rifle contact from the right thigh to the left thigh. Evidence is under $out/{rifle-fit,range-calibrated,walk-blend-probe}. Review GLB SHA-256 $hash.
