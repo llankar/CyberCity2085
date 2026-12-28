@@ -2464,3 +2464,8 @@ The Corp 37 Heavy walk-fit candidate carries the Corp37HeavyWalkBlend marker for
 
 
 The Heavy now has ShootClose. Godot measured 9.35 and 13.57 degrees of error on opposite adjacent cells, versus 143.87 and 124.06 degrees before, with 9 damage per shot. Two- and three-cell shots retained Shoot at 1.75 and 2.70 degrees. The 41-sample close-shot audit detected no rifle surface intersections with the torso or thighs. A separate Death shoulder adjustment reduced left-forearm surface overlaps from 4583 to 367 and increased torso overlaps from 4622 to 5716. The native Death run passed all 291 poses at 1.77 mm minimum terrain clearance. Evidence is under $out/{close-and-range,close-and-death}. Review GLB SHA-256 $hash.
+
+
+A second Heavy Death shoulder adjustment reduced torso surface intersections from 5716 to 1124 and left forearm intersections from 367 to 14. Left thigh intersections increased from 777 to 3434. The interior-cell run passed 291 poses with 5.99 mm minimum terrain clearance. At the edge cell, 280 poses overhung the terrain rectangle. The partial in-bounds audit found 5.99 mm minimum clearance. The Heavy remains in review under $out.
+
+The archived Corp 37 power-armour commander was reduced from 4965752 to 24000 triangles. Blender topology passed, all three embedded texture hashes match the archive, and Godot imported the static mesh for front and rear views. Evidence and rig projections are under $armor.
