@@ -2419,3 +2419,6 @@ The exact elite delivery candidate passed Godot 4.8 import with 24054 triangles,
 
 
 A diagnostic material isolated the loose 232-face dorsal plate in CoverStudy. Translating just that component by 32 model millimetres reduced the maximum nearest-vertex gap in CoverStudy from 20.18 to 5.70 mm. Melee still reaches 40.49 mm. The edited model passed topology, seven native viewer clips with 175 sampled poses, and a 291-pose Death run with 6 mm terrain clearance. The diagnostic and edited model evidence are in work/tripo-enemies/import-review/corp37-elite/{cover-component-review,seated-dorsal-review}. Review GLB SHA-256 $hash.
+
+
+Rebinding the 232-face plate to RightArm and adjusting its local position reduced the largest sampled Melee gap from 40.49 to 3.29 mm. CoverStudy reached 2.60 mm and no clip exceeded 3.36 mm across 175 samples. The exact model passed Blender topology and native Walk, Shoot and Death checks. No distal barrel overlaps were found in the 106 Walk or 291 Death poses. The model stays staged for final review at work/tripo-enemies/import-review/corp37-elite/rebound-dorsal-review/actors_3d/individual/enemy_corp_37_elite.glb, SHA-256 $hash.
