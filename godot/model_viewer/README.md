@@ -2166,3 +2166,8 @@ The coat-to-leg segmentation found no isolated cut loop in the exposed
 Death contact region. Local thigh and knee weight transfers increased
 peak intersections, so the grounded two-glove model remains the review
 candidate.
+
+The Tripo Sawblade Marauder was reduced to 24,000 triangles and loaded
+in Godot. The welded mesh is closed, with the saw and body in one
+connected component. The active two-mesh rig remains the reference for
+the hand attachment and seven clips.
