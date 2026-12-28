@@ -2658,3 +2658,8 @@ The full Pulse Rifle mesh check on the adjusted trial found left-hand
 intrusion in 17 of 41 Shoot samples, confirmed against closed components.
 The sampled right hand and forearms stayed clear at the 0.1 mm threshold.
 The candidate remains outside the production catalogue.
+
+The off-catalogue Arcade Pulse Rifle clearance trial moved the prop and
+muzzle by (-4, -1, -4) mm. In 41 native Shoot samples, no sampled hand or
+forearm vertex met the intrusion threshold. Convoy Crossing replayed Walk
+and Rifle Burst successfully with a finite native muzzle position.
