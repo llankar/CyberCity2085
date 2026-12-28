@@ -2205,3 +2205,7 @@ measurement.
 The 120 Hz mission traces isolated stance drift on both feet. A
 0.65-tile trial stride reduced longitudinal drift. Lateral RMS stayed
 under 0.8 mm. The tested stride is still confined to the fixture.
+
+A wider Walk cycle kept both leg lengths fixed and reduced stance drift
+at the same test cadence. Convoy Crossing completed with the wider
+candidate. Blade-to-body intersections remain in Walk.
