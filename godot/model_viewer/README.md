@@ -2776,3 +2776,7 @@ Waiting for the render update synchronized the Servo Punch mesh capture
 with the corrected pose. The three-degree torso trial left a 0.001473-unit
 impact gap and no internal sampled glove vertices across three poses.
 The continuous transition has still to be checked.
+
+Nine samples across the Servo Punch impact window exposed two poses with
+glove penetration in the smooth three-degree correction. The transition
+trial remains rejected pending a revised curve.
