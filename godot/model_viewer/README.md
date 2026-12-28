@@ -2610,3 +2610,7 @@ Arcade Power Armor 01 also passed the rendered Convoy Crossing movement and
 fire checks in Godot 4.6.3. Walk interpolated over two cells for 2 AP.
 Rifle Burst used Shoot and dealt 7 damage for 1 AP. See
 work/arcade-armor-move-fire for the run log and captures.
+
+The Arcade armor portable regression also requires a native firing socket.
+The GLB parents the Rook mesh and WeaponMuzzle marker to its right hand.
+Finger contact still needs a tight shot.
