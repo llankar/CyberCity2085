@@ -1067,6 +1067,12 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 			actor.set_meta("throw_equipment", throw_equipment)
 		var player := players[0] as AnimationPlayer
 		actor.set_meta("animation_player", player)
+		var equipped_novatek := model_key == "individual/enemy_novatek_hybrid_heavy" \
+			and body.find_child("EquipmentDrawn_NovatekShotgun", true, false) != null
+		if equipped_novatek:
+			# The shotgun aims along local -Z; the walk cycle advances along +Z.
+			actor.set_meta("facing_offset", PI)
+			actor.set_meta("walk_facing_offset", -PI)
 		if model_key == "individual/agent_diverse_04_trench_sniper":
 			# The reconstructed coat and face point along +X in this GLB.
 			actor.set_meta("walk_facing_offset", -PI * 0.5)
@@ -1095,7 +1101,9 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 				actor.set_meta("weapon_muzzle_socket", socket)
 		if player.has_animation("Walk") and kind in ["agent", "enemy", "robot"]:
 			var cycle_tiles := BIPED_WALK_CYCLE_TILES
-			if visual_key == "robot_k9_breacher":
+			if equipped_novatek:
+				cycle_tiles = 0.836674
+			elif visual_key == "robot_k9_breacher":
 				cycle_tiles = 0.40
 			elif visual_key in ["enemy_giant_robot_02_quadruped_siege",
 					"enemy_giant_robot_07_drone_carrier", "enemy_giant_robot_09_spider_tank"]:
