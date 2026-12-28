@@ -1075,8 +1075,9 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		if model_key == "individual/enemy_novatek_hybrid_psi" \
 			and body.find_child("NovatekPsiForwardNegativeX", true, false) != null:
 			actor.set_meta("facing_offset", PI * 0.5)
-		if model_key == "individual/enemy_novatek_hybrid_sniper" \
-			and body.find_child("NovatekSniperBoreReference", true, false) != null:
+		var rigged_novatek_sniper := model_key == "individual/enemy_novatek_hybrid_sniper" \
+			and body.find_child("NovatekSniperBoreReference", true, false) != null
+		if rigged_novatek_sniper:
 			actor.set_meta("facing_offset", 0.74)
 			actor.set_meta("walk_facing_offset", 0.608144389 - 0.74)
 		if model_key == "individual/agent_diverse_04_trench_sniper":
@@ -1109,6 +1110,8 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 			var cycle_tiles := BIPED_WALK_CYCLE_TILES
 			if equipped_novatek:
 				cycle_tiles = 0.836674
+			elif rigged_novatek_sniper:
+				cycle_tiles = 0.813089
 			elif visual_key == "robot_k9_breacher":
 				cycle_tiles = 0.40
 			elif visual_key in ["enemy_giant_robot_02_quadruped_siege",
