@@ -2028,3 +2028,8 @@ The candidate loaded through the combat renderer in Convoy Crossing and
 walked six cells with a turn before returning to Idle. Wrist jumps exceeded
 230 mm at both transitions. A test-only 160 ms crossfade froze the gait under
 distance-driven playback, so it was rejected.
+
+Keeping the mixer active during distance-driven playback preserved the
+gait in the test fixture. A 240 ms crossfade reduced wrist movement per
+frame at departure and arrival to under 22 mm. The fixture supplies the
+blend setting. Runtime activation and foot-contact drift remain to be tested.
