@@ -2404,3 +2404,6 @@ The full-rifle sweep tested 36 Death wrist offsets. The retained local rotation 
 
 
 Godot 4.8 generated 15 close views of the reviewed elite GLB: Idle, Shoot at 0.22 seconds and three peak Death poses, from three angles each. The combined pose and contact traces place the main early overlap at the left thigh (0.042 s), then the left arm (0.767 s), and the pelvis and left thigh (0.942 s). The left arm overlap is visible in the close views. See work/tripo-enemies/import-review/corp37-elite/mission-death-full-rifle-0/detail-contact-regions.log and the adjacent captures.
+
+
+Three local RightForeArm adjustments in Death reduced whole-rifle overlap totals from 12410 to 5725 and barrel overlaps from 375 to zero, on each of two native mission runs. Both runs retained 6 mm minimum terrain clearance across 291 poses. At 0.767 s the left-arm overlap dropped from 245 to 42 pairs. At 0.942 s thigh intersections cleared and torso contacts increased. Godot 4.8 close views and both mission traces are in work/tripo-enemies/import-review/corp37-elite/mission-death-forearm-{0,1}. Review GLB SHA-256 $hash.
