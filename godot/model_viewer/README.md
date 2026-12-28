@@ -2425,3 +2425,6 @@ Rebinding the 232-face plate to RightArm and adjusting its local position reduce
 
 
 Three archived Corp 37 models passed native static import after local reduction and topology repair. Grunt has 23988 triangles, Heavy has 23984 and Sniper has 24000. All three are closed with no non-manifold branches. Their nine embedded image hashes match the respective Tripo archives. The source views show the Grunt foot-level artifact and the crouched Sniper with merged weapon geometry before reduction. Exact model hashes, source comparisons and Godot logs are in work/tripo-enemies/import-review/corp37-lineup.
+
+
+A local cut and cap removed the Corp 37 Grunt boot artifact, leaving 23656 triangles. Blender's topology check found no open, branching or degenerate geometry. The three embedded textures still match the archive, and Godot 4.8 loaded the exact mesh for front and rear captures. The reduced Corp 37 Sniper has one welded component, so isolating its rifle requires a targeted mesh cut. Evidence and the static Grunt GLB are under $out. Grunt GLB SHA-256 $hash.
