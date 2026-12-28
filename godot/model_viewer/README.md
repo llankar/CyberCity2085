@@ -2638,3 +2638,8 @@ The Pulse Rifle trial also passed rendered Convoy Crossing on Godot 4.6.3.
 Walk covered two cells for 2 AP. Rifle Burst used Shoot, dealt 7 damage for
 1 AP, displayed the rifle mesh and returned a finite native muzzle position.
 The VTOL used a sprite in the reduced test catalogue.
+
+The off-catalogue Pulse Rifle offset trial moved the prop and muzzle
+together by (+17.86, +10.32, -8.39) mm in right-hand space. Godot 4.8
+rendered all six frames. The grip meets the upper glove in the midpoint
+close-up, while visible finger closure remains unresolved.
