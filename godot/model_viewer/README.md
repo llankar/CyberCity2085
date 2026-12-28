@@ -2549,3 +2549,5 @@ The twenty aircraft and wreck pairs were rendered in Godot 4.8. No pair shares a
 Godot rendered all 21 ground catalogue vehicles. Nineteen expose moving rotation pivots in Wheel_Roll. Command Halftrack and Mine Clearer require the native tread player, so the rotation-only probe reports no movement for those two. The tracked-vehicle regression passed for both, including distance-driven track advancement and steady phase when idle.
 
 The native portable actor regression passed for all 61 vehicle IDs. The 16 rotorcraft each showed a moving rotation pivot and passed the looping test in the rotor-only fixture. The four thruster aircraft selected Idle and Walk, and the 20 wrecks remained static. These checks cover the existing game catalogue.
+
+The tactical equipment audit enumerates 42 item IDs across weapons, armor, utility, psi focus and special gear. The active individual catalogue contains no standalone GLB with one of those item IDs. It does contain 167 matching attachment nodes across 54 actors, including repeated pistol subparts. These nodes require item mapping before they can count as reusable equipment assets.
