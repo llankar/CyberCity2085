@@ -2237,3 +2237,7 @@ A textured shaft section bridges the separated saw parts. The Death
 release trial stayed above terrain and had no detected blade-to-body
 contact after landing. Contact during release and small post-landing
 drift remain open.
+
+The saw motion is baked in actor space for the release candidate.
+The measured landing point stayed fixed in Convoy Crossing, and Melee
+retained its two target contact samples. Pre-landing body contacts remain.
