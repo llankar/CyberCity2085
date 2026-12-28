@@ -5,9 +5,12 @@ param(
 
 $ErrorActionPreference = 'Stop'
 if (-not $Godot) {
-    $application = Get-Command 'Godot*_win64.exe' -CommandType Application |
-        Sort-Object Version -Descending |
-        Select-Object -First 1
+    $application = Get-Command 'Godot_v4.8-stable_win64.exe' -CommandType Application -ErrorAction SilentlyContinue
+    if (-not $application) {
+        $application = Get-Command 'Godot*_win64.exe' -CommandType Application |
+            Sort-Object Version -Descending |
+            Select-Object -First 1
+    }
     $Godot = $application.Source
 }
 $projectPath = (Resolve-Path -LiteralPath $PSScriptRoot).Path
@@ -17,4 +20,6 @@ if ($Model) {
     $modelPath = (Resolve-Path -LiteralPath $Model).Path
     $arguments += @('--', ('"--model=' + $modelPath + '"'))
 }
-Start-Process -FilePath $Godot -ArgumentList $arguments -WindowStyle Normal
+Write-Host "Godot : $Godot"
+Write-Host "Journal : $logPath"
+Start-Process -FilePath $Godot -ArgumentList $arguments

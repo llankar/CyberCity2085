@@ -2381,3 +2381,5 @@ La portion de fusil de l'elite Corp 37 fusionnee au gant est delimitee par une b
 Avec le fusil separe, l'elite Corp 37 passe la marche de six cases avec virage et la chute dans Godot. Le point controle le plus bas reste a au moins 4,52 mm et 6 mm du terrain respectivement. L'audit BVH de la partie distale du canon releve zero intersection sur 106 poses de marche et 78 sur 291 poses de chute. Le saut initial de poignet en marche vaut 177 mm et reste a lisser.
 
 Le marqueur `Corp37EliteWalkBlend` active le fondu de marche de 160 ms pour le candidat equipe. Sur la meme route native, le saut initial du poignet passe de 177,12 a 13,23 mm. Le trajet et le retour Idle passent, avec 4,48 mm de garde terrain minimale sur 106 poses. Pendant Death, les contacts de canon culminent a 1,058 s. Un essai geometrique de poignet a -18 degres reduit le cumul simule mais augmente le pic, et reste a comparer au rendu natif.
+
+Sous Windows, Open-ModelViewer.ps1 privilegie Godot 4.8 stable si disponible et affiche le chemin du journal. -Godot permet de choisir un autre executable.
