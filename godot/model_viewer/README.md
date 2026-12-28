@@ -2575,3 +2575,5 @@ The root-relative Street Medic trace locates the wrist jump at the first Medical
 A Godot AnimationPlayer probe reduced Street Medic's peak wrist step from 321.23 mm without blending to 25.88, 16.65 and 12.27 mm with 120, 180 and 240 ms blends. These measurements cover the same candidate and initial Idle pose. Case clearance during blending and mission integration remain to be tested.
 
 Sampling the actual Godot-deformed meshes showed no outside-hand case crossings in the no-blend entry, but the 240 ms blend produced crossings on all five case pieces. The last observed contact was frame 12 at 100 ms. The blend needs an equipment reveal delay or a revised path before tactical use.
+
+A tactical Street Medic probe used a 240 ms entry blend and kept the case hidden until the 125 ms threshold. The case became visible at 133.33 ms and First Aid still passed. The first attempt exposed the case during actor synchronization; the probe now applies the visibility override after that sync. Other initial Idle phases still need collision checks.
