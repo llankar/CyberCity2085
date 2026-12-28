@@ -2293,3 +2293,5 @@ Les manifestes 2D associent deja Skull Helm Heavy et Sawblade Marauder a Melee e
 ### Enemy Commander
 
 La reduction locale du GLB Tripo archive ramene le Commander de 4 984 394 a 23 998 triangles et preserve ses UV et materiaux. Le controle apres soudure de verification trouve un seul composant et zero bord ouvert, branche ou face degeneree. Godot 4.6.3 charge un maillage statique et rend une vue de profil ou l'armure et la lame rouge restent lisibles. Le candidat et les preuves sont dans `work/tripo-enemies/import-review/commander-retopo`. Le rig et les mouvements restent a preparer.
+
+Le rig Commander a 18 os et 18 261 sommets ponderes. Les 189 sommets selectionnes de la lame sont lies uniquement a la main droite. Les sept clips du Commander actif (Idle, Walk, Shoot, Melee, Death, Hit et CoverStudy) ont ete transferes sur le nouveau squelette. Godot 4.6.3 importe le candidat avec un maillage lie au squelette, 23 998 triangles et sept clips. L'audit en mouvement des poids de la poignee, des appuis et de l'armure reste ouvert.
