@@ -2443,3 +2443,6 @@ The PreserveRestAnimationTracks marker keeps immutable animation tracks in nativ
 
 
 With rest tracks preserved, a signed Death root-height refit restored 6 mm minimum and final clearance on both tested Ruined Downtown cells. A 6 degree RightArm adjustment on Idle and Walk then reduced rifle-to-torso surface intersections from 7579 to 168 on the same six-cell route, with a 15.42 mm initial wrist step. The exact combined GLB passed Walk, Shoot and Death. Native bounds measure this candidate at 1.000 m tall versus 1.791 m for the current catalogue Grunt, so scale and live aim require another pass. Evidence is under $out. Diagnostic GLB SHA-256 $hash.
+
+
+The Corp 37 Grunt candidate was scaled to the current catalogue height of 1.790846 m. It passed the six-cell Walk with 19.39 mm minimum terrain clearance. The scaled Death clip required a new root-height fit and then passed on both tested cells at 5.96 mm minimum and 6 mm final clearance. Fitting the Shoot arm to native targets reduced 3D aim error to 1.01 degrees at two cells and 1.36 degrees at three cells. Point-blank aim remains open at 49.67 degrees with the muzzle 11.4 cm from the target pelvis. All three shots dealt 4 damage. Evidence is under $out. Diagnostic GLB SHA-256 $hash.
