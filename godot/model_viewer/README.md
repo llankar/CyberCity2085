@@ -2784,3 +2784,7 @@ trial remains rejected pending a revised curve.
 Reducing the Servo Punch curve to 60 percent and shortening its withdrawal
 reduced the internal glove vertex counts, but two of nine poses still
 intersected the target. The adjusted curve remains experimental.
+
+The synchronized nine-pose Servo Punch baseline at Aegis scale has no
+internal glove vertices. The measured impact gap is 0.039534 units.
+The tested correction introduced the two observed penetrating poses.
