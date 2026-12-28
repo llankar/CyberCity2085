@@ -2495,3 +2495,5 @@ A compensated shoulder offset on ShootClose cleared the rifle from the hips and 
 The commander close shot wrist correction balanced the two adjacent directions at 9.72 and 10.15 degrees of measured error. Both Godot shots dealt nine damage. The 41-pose Blender audit still found zero rifle intersections at the hips and torso, and right-forearm pairs decreased from 976 to 921. Artistic review of the grip and map-edge fall remains open.
 
 The recentered commander export completed a 291-pose edge fall in Godot 4.6.3. The covered vertices retained 6 mm minimum clearance, but the mesh extended up to 1.102 m past the negative-Z map boundary over 195 poses. The captured frame confirms visible overhang. Edge-aware fall orientation remains to be tested before promotion.
+
+On the same edge cell, a test-only -75 degree heading eased in over 180 ms kept all 291 native fall poses over the map, with minimum and final clearance of 6 mm. The probe did not change production behavior. Selection for other map edges and corners remains open.
