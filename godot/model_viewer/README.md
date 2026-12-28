@@ -2579,3 +2579,5 @@ Sampling the actual Godot-deformed meshes showed no outside-hand case crossings 
 A tactical Street Medic probe used a 240 ms entry blend and kept the case hidden until the 125 ms threshold. The case became visible at 133.33 ms and First Aid still passed. The first attempt exposed the case during actor synchronization; the probe now applies the visibility override after that sync. Other initial Idle phases still need collision checks.
 
 Eight initial Idle phases were sampled with the Street Medic 240 ms entry blend. Across 392 native poses, no case part crossed the body outside the carrying-hand region at or after the tested 133.33 ms reveal. The last observed contact was at 100 ms. Entry from movement and cover remains unverified.
+
+The delayed case reveal also cleared the sampled Walk and CoverStudy entry blends. Four initial phases per clip produced 392 native poses. The last outside-hand crossing occurred at 75 ms for both sources, before the tested 133.33 ms reveal. These are isolated AnimationPlayer checks.
