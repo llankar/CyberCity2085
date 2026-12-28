@@ -2461,3 +2461,6 @@ The Corp 37 Heavy rifle is now a closed rigid component on RightHand. The ranged
 
 
 The Corp 37 Heavy walk-fit candidate carries the Corp37HeavyWalkBlend marker for a 160 ms blend. A 12 degree RightArm adjustment on Idle and Walk removed the measured rifle-to-thigh and rifle-to-torso intersections across the 106-pose native route. Minimum terrain clearance was 19.80 mm and the initial wrist step was 20.14 mm. The exact model passed native Death and the two-cell shot, but at one cell the rifle muzzle reaches past the target and aim error is 143.87 degrees. Evidence is under $out/walk-arm-fit. Review GLB SHA-256 $hash.
+
+
+The Heavy now has ShootClose. Godot measured 9.35 and 13.57 degrees of error on opposite adjacent cells, versus 143.87 and 124.06 degrees before, with 9 damage per shot. Two- and three-cell shots retained Shoot at 1.75 and 2.70 degrees. The 41-sample close-shot audit detected no rifle surface intersections with the torso or thighs. A separate Death shoulder adjustment reduced left-forearm surface overlaps from 4583 to 367 and increased torso overlaps from 4622 to 5716. The native Death run passed all 291 poses at 1.77 mm minimum terrain clearance. Evidence is under $out/{close-and-range,close-and-death}. Review GLB SHA-256 $hash.
