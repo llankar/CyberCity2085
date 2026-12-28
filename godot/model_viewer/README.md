@@ -2171,3 +2171,8 @@ The Tripo Sawblade Marauder was reduced to 24,000 triangles and loaded
 in Godot. The welded mesh is closed, with the saw and body in one
 connected component. The active two-mesh rig remains the reference for
 the hand attachment and seven clips.
+
+The Tripo Sawblade Marauder candidate has a 19-bone rig with SawGrip
+parented to RightHand. All seven clips loaded in Godot and the grip bone
+stayed fixed relative to the hand in 119 sampled poses. Mesh rigidity at
+the blade and grip remains to be verified.
