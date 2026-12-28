@@ -2798,3 +2798,7 @@ The off-catalogue GLB now carries the Servo Punch correction in three
 Melee rotation tracks. Godot 4.6.3 replayed it without a fixture bone
 override and reproduced the 0.003957-unit gap and zero sampled intrusions
 at the fixture's Aegis scale.
+
+In the headless Convoy Crossing fixture, the exported Melee candidate
+completed Servo Punch and returned to Idle for all four adjacent target
+directions. The directional surface contact still needs rendered checks.
