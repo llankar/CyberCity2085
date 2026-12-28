@@ -2093,3 +2093,8 @@ A Convoy Crossing mission test loaded the localized 12 mm enemy Psi
 candidate and exercised the normal attack path. PsiCast started after
 the approach, the target reacted and took damage, and the caster
 returned to Idle with no pending damage.
+
+The marked Psi candidate blends from CoverStudy into Hit and Death in
+the combat renderer. Mission traces reduced the first-frame wrist jump
+to 0.5 mm for both reactions. Floor and cloth checks during the blend
+remain open.

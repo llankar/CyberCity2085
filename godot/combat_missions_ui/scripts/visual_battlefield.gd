@@ -1389,7 +1389,9 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 					# Some clips omit constant tracks. Discard the previous
 					# crouch and walk rotations before sampling the next clip.
 					actor.get_meta("studio_driver").source.reset_bone_poses()
-				if restart and not looped:
+				var blend_cover_reaction := actor.has_meta("walk_blend_seconds") \
+					and player.assigned_animation == &"CoverStudy" and action in ["hit", "death"]
+				if restart and not looped and not blend_cover_reaction:
 					player.stop()
 				# Keep the selected cosmetic on its animated rig through the clip.
 				var custom := actor.has_meta("studio_driver") and action in ["fire","carbine_fire","melee","knife_melee"]
@@ -1424,7 +1426,9 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 						and str(actor.get_meta("catalogue_model_key", "")).begins_with("individual/robot_recruit_"):
 					speed = preload("res://scripts/combat_visual_fx.gd").ROBOT_RECRUIT_MELEE_SPEED
 				var blend := -1.0
-				if action == "idle" and "medicalaid" in player.assigned_animation.to_lower():
+				if blend_cover_reaction:
+					blend = 0.18
+				elif action == "idle" and "medicalaid" in player.assigned_animation.to_lower():
 					blend = 0.20
 				elif actor.has_meta("walk_blend_seconds") or actor.get_meta("catalogue_model_key", "") in [
 					"individual/enemy_raider_15_skull_helm_heavy",
