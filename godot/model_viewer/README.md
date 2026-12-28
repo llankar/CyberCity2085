@@ -2682,3 +2682,7 @@ The support-hand overlap clusters near clip entry and exit. On 41 native
 poses, the 160 ms blend affected nine poses. Both 60 and 240 ms variants
 affected ten. Timing changes alone left the approach and withdrawal paths
 intersecting the rifle.
+
+A 65 mm lateral wrist detour during the blend reduced the sampled left-hand
+intrusion to one vertex in one of 41 poses, with the terminal target intact.
+The detour remains an off-catalogue trial pending visual review.
