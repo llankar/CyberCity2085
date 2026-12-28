@@ -2624,3 +2624,7 @@ The previous gunmetal Rook candidate and the Arcade armor GLB have identical
 SHA-256 hashes. The exported muzzle marker is 18.77 mm from the nearest
 weapon triangle in hand space. This distance alone does not locate the barrel
 opening. Audit evidence is in work/arcade-armor-grip/muzzle-audit.log.
+
+Four isolated Godot 4.8 views of the Arcade Rook show the muzzle marker on
+the forward dark lobe. The rendered mesh gives no clear barrel opening to
+align against. Review image: work/arcade-armor-grip/rook-isolated.jpg.
