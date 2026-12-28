@@ -2505,3 +2505,5 @@ The existing Corp 37 power armor Elite, Grunt, Heavy and Psi exports were review
 All six existing Corp Samurai power armor exports loaded as static meshes after tangent correction in Godot 4.8. The comparison captures show the Sniper in lighter clothing. This matches the archived game reference recorded in the Tripo queue for that exact identifier. Its armor design requires review before adaptation.
 
 The six standard Corp Samurai exports loaded as static meshes after tangent correction in Godot 4.8. The Psi and Sniper silhouettes retain the folded poses visible in their archived CoverStudy references, so they require neutral source views before adaptation. The standard and power armor Snipers have distinct recorded references and Tripo jobs.
+
+The corrected Raider 02, 03, 04, 06, 07 and 08 exports loaded one static mesh each in Godot 4.8. The comparison shows the equipment silhouettes in both versions and an apparent detached fragment beside Shield Brawler in both captures. Inspect the fragment during geometry preparation.
