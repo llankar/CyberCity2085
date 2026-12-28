@@ -2196,3 +2196,8 @@ In Convoy Crossing, a fixture-only walk crossfade reduced saw-hub motion
 at departure and arrival. The feet continued moving along the route.
 Terrain samples stayed above the map, with visible foot clearance
 remaining during the gait.
+
+The marked Sawblade candidate now uses a 180 ms walk blend through the
+tactical loader. Adjusting Walk height reduced clearance under the lower
+sole in Convoy Crossing. Sideways and forward stance drift still need
+measurement.

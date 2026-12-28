@@ -1120,6 +1120,9 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 			actor.set_meta("walk_cycle_distance", cycle_tiles)
 			if visual_key == "enemy_psi" and body.find_child("PsiCoatWalkBlend", true, false) != null:
 				actor.set_meta("walk_blend_seconds", 0.24)
+			elif visual_key == "enemy_raider_01_sawblade_marauder" \
+					and body.find_child("SawbladeWalkBlend", true, false) != null:
+				actor.set_meta("walk_blend_seconds", 0.18)
 		var wheel := body.find_child("VehicleWheel_*", true, false) as MeshInstance3D
 		if wheel == null:
 			wheel = body.find_child("CargoWheel_*", true, false) as MeshInstance3D
@@ -1377,7 +1380,8 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 		"psi": ["psicast"], "heal": ["medicalaid"],
 		"cover": ["coverstudy", "crouch"], "hit": ["hit"], "death": ["death"],
 	}.get(action, [])
-	var blend_cover_reaction := actor.has_meta("walk_blend_seconds") \
+	var blend_cover_reaction: bool = actor.get_meta("catalogue_model_key", "") == "individual/enemy_psi" \
+		and actor.has_meta("walk_blend_seconds") \
 		and player.assigned_animation == &"CoverStudy" and action in ["hit", "death"]
 	if blend_cover_reaction and action == "hit" and player.has_animation(&"CoverReaction"):
 		patterns = ["coverreaction", "hit"]
