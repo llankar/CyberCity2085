@@ -2389,3 +2389,6 @@ Sous Windows, Open-ModelViewer.ps1 privilegie Godot 4.8 stable si disponible et 
 Two wrist adjustments were tested in native Godot on Ruined Downtown. Both runs completed 291 poses with a minimum 6 mm terrain clearance. The baseline rifle barrel accumulated 4011 triangle overlaps with a peak of 122. The -18 degree local X adjustment reduced the total to 1771 and raised the peak to 148. The -42 degree local Y adjustment reduced the total to 2132 and the peak to 90, with 65 affected poses. Use the Y adjustment as the review candidate. Remaining overlaps and another spawn position still need review.
 
 Local evidence and generation script are in work/tripo-enemies/import-review/corp37-elite/{fit-elite-death-wrist.py,mission-death-wrist-x,mission-death-wrist-y}. Each mission folder contains the model, death traces, screenshots, and terrain and overlap logs.
+
+
+The exact -42 degree candidate also passed Death on a second cell at 6 mm minimum terrain clearance. The six-cell walking route reached Idle with 4.48 mm terrain clearance, but the barrel overlap audit found 13 affected poses during the two blends. Shoot with the native Rail Sniper fixture dealt 7 HP damage and played the target Hit clip. Evidence and the reviewed candidate are under work/tripo-enemies/import-review/corp37-elite/mission-death-wrist-y-cell1. Its SHA-256 is $hash.
