@@ -2573,3 +2573,5 @@ The corrected Street Medic case lid, latches and latch rings recorded zero cross
 The root-relative Street Medic trace locates the wrist jump at the first MedicalAid sample, with 231 mm on the original and 321 mm on the corrected candidate. Once the clip plays, peak sample displacement is 9.14 and 8.64 mm respectively. Both native action checks passed. The entry transition still needs a blend and contact check.
 
 A Godot AnimationPlayer probe reduced Street Medic's peak wrist step from 321.23 mm without blending to 25.88, 16.65 and 12.27 mm with 120, 180 and 240 ms blends. These measurements cover the same candidate and initial Idle pose. Case clearance during blending and mission integration remain to be tested.
+
+Sampling the actual Godot-deformed meshes showed no outside-hand case crossings in the no-blend entry, but the 240 ms blend produced crossings on all five case pieces. The last observed contact was frame 12 at 100 ms. The blend needs an equipment reveal delay or a revised path before tactical use.
