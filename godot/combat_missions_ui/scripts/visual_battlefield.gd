@@ -1390,7 +1390,8 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 				for prop: Node3D in actor.get_meta("heal_equipment", []):
 					prop.visible = action == "heal" and pattern in patterns
 				for prop: Node3D in actor.get_meta("carry_equipment", []):
-					prop.visible = action in ["idle", "move"] and pattern in ["idle", "walk"]
+					prop.visible = (action in ["idle", "move"] and pattern in ["idle", "walk"]) \
+						or (prop.name.begins_with("EquipmentCarry_CoverHit_") and action in ["cover", "hit"] and pattern in patterns)
 				for prop: Node3D in actor.get_meta("psi_equipment", []):
 					prop.visible = action == "psi" and pattern in patterns
 				for prop: Node3D in actor.get_meta("throw_equipment", []):
