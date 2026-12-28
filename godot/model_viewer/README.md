@@ -1989,3 +1989,12 @@ Novatek Hybrid Sniper : la recherche de directions supplementaires avec limite d
 Novatek Hybrid Sniper integre au catalogue actif sur E: avec retour possible a l ancien GLB et empreintes verifiees. A cadence egale de 0,813089 case par cycle, marche recalee a 95,10 mm RMS contre 111,77 mm pour le cycle lineaire (27 intervalles dans chaque variante, contacts differents). Le chargeur applique la cadence au GLB exact avec marqueur. Convoy Crossing depuis le catalogue : marche de six cases avec virage et retour Idle, tir a 11 degats et point de bouche valide, deux codes 0. Huit intersections internes de fermeture restent ouvertes au suivi et glissement non elimine. Preuves work/tripo-enemies/import-review/novatek-sniper/grounded-review/seam-review/{linear,phase/catalogue-promotion.log,phase/catalogue-verify-walk.log,phase/catalogue-attack.log}.
 
 enemy_psi : export Tripo deja disponible, aucun credit depense. Soudure de 69 306 sommets coincidents puis reduction de 4 996 036 a 23 998 triangles, UV et textures conservees. Blender apres reimport : zero arete ouverte, branche ni face degeneree. Godot code 0 et rendu du meme manteau, casque et finitions; une composante soudee de 11 897 sommets, donc les pans ne se detachent pas par ilot. L actif contient 9 clips et deforme le manteau dans la vue de controle. Le candidat reduit est sans rig et hors catalogue. Preuves work/tripo-enemies/import-review/enemy-psi/{source.png,active.png,reduced.png,reduction.log,topology.log,components.log,rest-views.log}.
+
+### Enemy Psi rig validation
+
+The reduced Tripo candidate has 23,998 triangles and a 20-bone rig with two
+coat bones parented to the hips. The nine clips from the active model were
+transferred to the candidate. A native Godot 4.6.3 check loaded each clip and
+sampled 17 poses for finite bone transforms. The clip review, coat collision
+check and in-mission validation are pending. The candidate and validation files
+are in the local `work/tripo-enemies/import-review/enemy-psi` directory.
