@@ -2146,3 +2146,8 @@ pending a topology review of the glove and coat connection.
 The right glove segmentation found three closed attachment loops below
 the wrist. A split trial imported in Godot. The resulting openings need
 caps, and the fingers are still partly obscured in the PsiCast close-up.
+
+The exported glove split now includes both sides of all three capped
+loops. Topology checks found no open or branched edges. The right
+fingers are visible in PsiCast and the comparable hand edges stretch
+less. The cap surfaces still need in-mission review.
