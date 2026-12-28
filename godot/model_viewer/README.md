@@ -2583,3 +2583,5 @@ Eight initial Idle phases were sampled with the Street Medic 240 ms entry blend.
 The delayed case reveal also cleared the sampled Walk and CoverStudy entry blends. Four initial phases per clip produced 392 native poses. The last outside-hand crossing occurred at 75 ms for both sources, before the tested 133.33 ms reveal. These are isolated AnimationPlayer checks.
 
 The Street Medic mission probe also passed with the entry blend initialized from Walk at 0.604 s and CoverStudy at 1.458 s. Each run hid the case for 16 frames, revealed it at 133.33 ms, healed two HP for one AP, and returned to Idle. The probe initializes the starting clip explicitly.
+
+Neon Blade's five fingertips already approach the katana handle surface on the original candidate. A finger-curl variant reduced several minimum distances but increased finish-to-hand edge crossings from 12,596 to 17,940 across 41 poses. It was rejected. The original remains the review candidate.
