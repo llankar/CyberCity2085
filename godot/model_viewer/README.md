@@ -2767,3 +2767,7 @@ This measurement used exported native poses and has not been animated.
 An experimental two-link arm correction reduced the Servo Punch impact
 gap from 0.072 to 0.040 units with no sampled glove vertices inside the
 target. The correction was applied to review poses only.
+
+An eight-degree torso turn brought Servo Punch into the target mesh but
+produced 19 internal glove vertices at impact and 96 in the following
+sample. This off-catalogue pose trial was rejected.
