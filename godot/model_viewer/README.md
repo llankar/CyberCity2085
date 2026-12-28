@@ -2428,3 +2428,6 @@ Three archived Corp 37 models passed native static import after local reduction 
 
 
 A local cut and cap removed the Corp 37 Grunt boot artifact, leaving 23656 triangles. Blender's topology check found no open, branching or degenerate geometry. The three embedded textures still match the archive, and Godot 4.8 loaded the exact mesh for front and rear captures. The reduced Corp 37 Sniper has one welded component, so isolating its rifle requires a targeted mesh cut. Evidence and the static Grunt GLB are under $out. Grunt GLB SHA-256 $hash.
+
+
+The repaired Corp 37 Grunt now has an 18-bone rig and seven clips. Godot 4.8 sampled 175 poses, and the 1196 selected distal-rifle vertices remained rigid in the offline check. The initial Death run penetrated the Ruined Downtown terrain by up to 40.81 mm. After correcting the root height, the same native test passed all 291 poses with a 6 mm minimum clearance. Rifle junction, aiming and coat contacts remain open. Evidence is under $out. Mission candidate SHA-256 $hash.
