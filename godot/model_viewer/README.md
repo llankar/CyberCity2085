@@ -2142,3 +2142,7 @@ Wrist close-ups revealed that the coat weight changes partly hide the
 right glove in PsiCast. Restoring local hand weights exposed the glove
 but increased stretch around the boundary. The restoration was rejected
 pending a topology review of the glove and coat connection.
+
+The right glove segmentation found three closed attachment loops below
+the wrist. A split trial imported in Godot. The resulting openings need
+caps, and the fingers are still partly obscured in the PsiCast close-up.
