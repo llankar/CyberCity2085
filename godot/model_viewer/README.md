@@ -2737,3 +2737,8 @@ open for review.
 A 4 mm wrist lift reduced the median front-piece gap to 3.03 mm without
 sampled intrusion. A 7 mm lift produced left-hand intrusion in 36 of 161
 poses. The 4 mm variant remains an off-catalogue candidate.
+
+The 4 mm support-lift candidate passed rendered Convoy Crossing checks
+for Walk, Rifle Burst with three native muzzle effects, and Servo Punch.
+The melee contact event fired once at 0.633 s in Melee. Visual contact
+review remains open.
