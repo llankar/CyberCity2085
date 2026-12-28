@@ -2557,3 +2557,5 @@ Six embedded equipment candidates are now indexed with source GLB hashes and gam
 Six embedded equipment props were exported as standalone review GLBs and rendered from two angles in Godot 4.8. The shotgun and pulse rifle appear nearly identical in the contact sheet even though their vertex fingerprints differ. Distinct item silhouettes and the two utility-item mappings still require review.
 
 The exact Neon Blade, Street Medic and Psi Doctor Arcade candidates were replayed in Convoy Crossing. Godot selected Melee for Katana Slash, MedicalAid for First Aid and PsiCast for Mind Spike. Each action cost one AP and returned to Idle. The three source hashes matched the existing reviewed candidates.
+
+The three named Arcade agents now have portrait comparisons and 36 hand close-ups sampled during their role actions. The red collar, medical cross and violet hair remain visible in the corresponding models. The katana, medical case and Psi Doctor's left-hand gesture read in the sampled views. Finger contact along the action trajectories remains open.
