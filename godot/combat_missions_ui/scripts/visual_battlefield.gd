@@ -1118,6 +1118,8 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 					"enemy_giant_robot_07_drone_carrier", "enemy_giant_robot_09_spider_tank"]:
 				cycle_tiles = 0.72
 			actor.set_meta("walk_cycle_distance", cycle_tiles)
+			if visual_key == "enemy_psi" and body.find_child("PsiCoatWalkBlend", true, false) != null:
+				actor.set_meta("walk_blend_seconds", 0.24)
 		var wheel := body.find_child("VehicleWheel_*", true, false) as MeshInstance3D
 		if wheel == null:
 			wheel = body.find_child("CargoWheel_*", true, false) as MeshInstance3D
@@ -1424,16 +1426,17 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 				var blend := -1.0
 				if action == "idle" and "medicalaid" in player.assigned_animation.to_lower():
 					blend = 0.20
-				elif actor.get_meta("catalogue_model_key", "") in [
+				elif actor.has_meta("walk_blend_seconds") or actor.get_meta("catalogue_model_key", "") in [
 					"individual/enemy_raider_15_skull_helm_heavy",
 					"individual/enemy_novatek_hybrid_heavy",
 				]:
 					actor.remove_meta("walk_blend_deadline")
+					var walk_blend := float(actor.get_meta("walk_blend_seconds", 0.16))
 					if action == "idle" and player.assigned_animation in [&"Walk", &"Run"]:
-						blend = 0.16
+						blend = walk_blend
 					elif action == "move" and clip_name == &"Walk" and player.assigned_animation == &"Idle":
-						blend = 0.16
-						actor.set_meta("walk_blend_deadline", Time.get_ticks_msec() + 160)
+						blend = walk_blend
+						actor.set_meta("walk_blend_deadline", Time.get_ticks_msec() + roundi(walk_blend * 1000.0))
 				player.play(clip_name, blend, speed)
 				return
 	if action == "idle" and "wheel_roll" in player.current_animation.to_lower():

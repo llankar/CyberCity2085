@@ -2033,3 +2033,9 @@ Keeping the mixer active during distance-driven playback preserved the
 gait in the test fixture. A 240 ms crossfade reduced wrist movement per
 frame at departure and arrival to under 22 mm. The fixture supplies the
 blend setting. Runtime activation and foot-contact drift remain to be tested.
+
+The tactical loader enables the 240 ms blend for an enemy Psi GLB carrying
+the PsiCoatWalkBlend node. The marked and unmarked variants both completed
+the mission walk. The marked candidate reproduced the transition improvement
+using the loader configuration while the unmarked candidate kept its original
+transitions.
