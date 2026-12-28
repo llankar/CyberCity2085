@@ -2064,3 +2064,7 @@ A BVH audit found coat-to-leg intersections in six clips. Partial thigh
 rotation reduced the peak triangle-pair counts in Death, CoverStudy, PsiCast
 and MedicalAidPrototype, with intersections remaining. Godot loaded all nine
 clips of the experimental candidate.
+
+Clip-specific coat angles removed detected panel-to-leg intersections in
+six of nine clips. Death, CoverStudy and MedicalAidPrototype still have
+intersection samples. The adjusted GLB loaded all nine clips in Godot.
