@@ -2814,3 +2814,8 @@ intrusion. Free target orientation still requires visual contact work.
 A straight reach sweep on the native contact meshes resolved one target
 orientation. It left a gap in another and could not clear either of the
 two initially penetrating poses within the tested range.
+
+The exact 100 Arcade humanoid review GLBs passed the Godot 4.8 tactical
+loader after SHA-256 verification. All 900 expected action selections
+resolved to native clips. The audit used review paths and did not update
+production catalogue bindings.
