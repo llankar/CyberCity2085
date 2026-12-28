@@ -1135,6 +1135,8 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 						hold.saw = saw
 						hold.hand = hand
 						hold.hold_transform = skeleton.get_bone_global_rest(hand).affine_inverse() * skeleton.get_bone_global_rest(saw)
+						if body.find_child("SawbladeEarlyRelease", true, false) != null:
+							hold.release_seconds = 0.30
 						skeleton.add_child(hold)
 						break
 		var wheel := body.find_child("VehicleWheel_*", true, false) as MeshInstance3D

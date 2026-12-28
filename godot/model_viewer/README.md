@@ -2246,3 +2246,8 @@ The marked detachable-saw candidate holds the grip on the right hand
 until release. In Convoy Crossing, the rendered grip stayed aligned
 through the walk and early Death poses, and the saw stayed stationary
 after the clip ended. The rendered collision audit remains open.
+
+A 0.30-second release trial reduced collision samples and cumulative
+contacts in the rendered mission trace. The peak contact count remained
+unchanged. The early-release marker keeps the grip constraint in sync
+with the experimental clip.
