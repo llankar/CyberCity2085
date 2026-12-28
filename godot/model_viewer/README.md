@@ -2758,3 +2758,8 @@ at Servo Punch contact. The actual mesh-to-mesh contact remains unverified.
 The scaled Servo Punch fixture still leaves a 0.072-unit gap at contact
 between sampled glove vertices and the deformed enemy surface. The earlier
 bounding-box overlap did not establish fist-to-target contact.
+
+The sampled Servo Punch fist misses mainly sideways at its impact time.
+A straight step widened the surface gap. A lateral and upward glove
+offset reduced the sampled gap to 0.00161 units without internal vertices.
+This measurement used exported native poses and has not been animated.
