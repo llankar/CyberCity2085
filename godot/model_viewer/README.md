@@ -2191,3 +2191,8 @@ Wrist angle adjustments reduced peak saw-to-body intersections in Idle,
 Walk, Hit and CoverStudy. The Death adjustment was rejected because it
 increased collision duration. The adjusted candidate loaded all seven
 clips in Godot.
+
+In Convoy Crossing, a fixture-only walk crossfade reduced saw-hub motion
+at departure and arrival. The feet continued moving along the route.
+Terrain samples stayed above the map, with visible foot clearance
+remaining during the gait.
