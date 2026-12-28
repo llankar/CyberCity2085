@@ -2519,3 +2519,5 @@ Godot rendered all twelve remaining available mutant humanoid exports, bringing 
 Godot rendered all twenty available mutant animal exports after tangent correction. The preview sheet flags isolated pieces around Two Head Hound, Rat King, Vulture Raptor, Cave Gorilla and Mandible Horse. The second head, wings and Acid Lizard effect are visible and require dedicated handling during adaptation.
 
 The static enemy review now indexes one corrected-GLB preview and SHA256 for each of the 93 archived IDs in the 127-entry inventory. The other 34 IDs have no archive in that inventory. The final comparison flags the folded Corp 37 Psi and Sniper silhouettes and a side-on view of the armored Sniper. Rig, tactical and artistic evidence is tracked separately.
+
+The moved-download manifest lists 198 files on E:. Exact size and SHA256 comparison matched 93 entries to the 93 known enemy archives. None of the 34 pending enemy IDs has an exact-name moved export or a recorded Tripo job. All 34 have local artwork and a valid GLB 2.0 reference in the active catalogue. Generic named exports remain unassigned without provenance.
