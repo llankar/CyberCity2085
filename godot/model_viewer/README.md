@@ -2410,3 +2410,6 @@ Three local RightForeArm adjustments in Death reduced whole-rifle overlap totals
 
 
 Godot 4.8 rendered a side-by-side Death comparison at 30 fps for 2.4 seconds, with the old pose on the left and the revised forearm on the right. FFmpeg decoded all 72 frames. The exact revised GLB also passed the six-cell Walk and Shoot/Hit/Idle tests, with 4.48 mm minimum terrain clearance and 7 HP damage. The 106 Walk bone matrices per bone match the previous run. Remaining torso overlaps span 26 sampled poses from 0.767 to 0.975 seconds. Video: work/tripo-enemies/import-review/corp37-elite/death-forearm-comparison/chute-comparatif.mp4.
+
+
+A 24 degree local RightArm adjustment in Death reduced whole-rifle overlap totals from 5725 to 2217 and torso overlap totals from 2486 to 23, on two poses instead of 26. The barrel stayed clear and both Godot mission runs retained 6 mm minimum terrain clearance across 291 poses. Only the Death RightArm rotation track changed. Godot 4.8 close views and native mission traces are in work/tripo-enemies/import-review/corp37-elite/mission-death-torso-{0,1}. Review GLB SHA-256 $hash.
