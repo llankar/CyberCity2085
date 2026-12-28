@@ -2151,3 +2151,8 @@ The exported glove split now includes both sides of all three capped
 loops. Topology checks found no open or branched edges. The right
 fingers are visible in PsiCast and the comparable hand edges stretch
 less. The cap surfaces still need in-mission review.
+
+The left glove needed a weight correction at the forearm. It had no
+local attachment loop to split. No sampled left-hand edge doubled in
+length after the correction. The two-glove candidate completed the
+Convoy Crossing psi attack, with coat contact checks still open.
