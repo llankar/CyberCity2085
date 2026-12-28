@@ -2018,3 +2018,8 @@ Constraining arm influence by surface distance from the wrists reduced peak
 Death stretching on the same edges to 11.61x. The nine clips load in Godot,
 and the revised CoverStudy stays within 0.65 mm of its rest floor.
 The final Death capture still shows angular folds around the coat.
+
+Of three wrist transitions compared on the same edges, the most gradual
+reduced the Death maximum to 5.57x and left four edges above 2x in the
+worst Walk sample. Godot loaded all nine clips. Hand poses and collisions
+still require review before promotion.
