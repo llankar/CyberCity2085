@@ -2128,3 +2128,8 @@ A localized CoverStudy morph reduced peak intersections to 93 pairs
 with a 35 mm displacement limit. Its weight faded out in the mission
 transition and terrain clearance stayed positive. Blend intersections
 remain unchanged.
+
+A tactical-angle visibility check found exposed coat-to-leg contacts
+in the Death and CoverReaction traces. The most frequently visible
+Death contacts are on the right panel. The audit samples model faces
+without scene occlusion or effects.
