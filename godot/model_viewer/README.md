@@ -2469,3 +2469,9 @@ The Heavy now has ShootClose. Godot measured 9.35 and 13.57 degrees of error on 
 A second Heavy Death shoulder adjustment reduced torso surface intersections from 5716 to 1124 and left forearm intersections from 367 to 14. Left thigh intersections increased from 777 to 3434. The interior-cell run passed 291 poses with 5.99 mm minimum terrain clearance. At the edge cell, 280 poses overhung the terrain rectangle. The partial in-bounds audit found 5.99 mm minimum clearance. The Heavy remains in review under $out.
 
 The archived Corp 37 power-armour commander was reduced from 4965752 to 24000 triangles. Blender topology passed, all three embedded texture hashes match the archive, and Godot imported the static mesh for front and rear views. Evidence and rig projections are under $armor.
+
+### Corp 37 Armored Commander
+
+The local candidate in `work/tripo-enemies/import-review/corp37-lineup/armored-commander/interior-grounded` carries seven clips on an 18-bone rig. The catalogue-scale baseline is 2.4 m tall. Godot completed six tactical walking tiles and returned to Idle. A 160 ms blend in the test harness reduced the initial right-wrist displacement from 60.55 mm to 8.28 mm. The runtime default is unchanged.
+
+The recalibrated Death clip cleared interior terrain by at least 6 mm over 291 poses. The adjacent `clip-equivalence.log` records a comparison against the baseline. Only the Death hips translation changed. The earlier edge trace extends outside measurable terrain. Rifle separation, aim and artistic review remain open.
