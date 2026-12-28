@@ -532,7 +532,7 @@ func _update_environment_uvs(camera: Camera3D) -> void:
 		_environment_uvs.append(camera.unproject_position(corner) / Vector2(_environment_view.size))
 
 
-func weapon_animation_action(key: String, action_name: String, fallback: String) -> String:
+func weapon_animation_action(key: String, action_name: String, fallback: String, adjacent := false) -> String:
 	var actor: Node3D = _actor_models.get(key, {}).get("model")
 	if is_instance_valid(actor):
 		if actor.has_meta("studio_sidearm"):
@@ -541,6 +541,9 @@ func weapon_animation_action(key: String, action_name: String, fallback: String)
 			return "carbine_fire"
 		if action_name == "Silent Kill" and actor.has_meta("knife_equipment"):
 			return "knife_melee"
+		var player := actor.get_meta("animation_player", null) as AnimationPlayer
+		if adjacent and fallback == "fire" and player != null and player.has_animation(&"ShootClose"):
+			return "close_fire"
 	return fallback
 
 
@@ -556,7 +559,7 @@ func weapon_muzzle_position(key: String, tokens: Dictionary, sample_time := 0.22
 	if socket == null and skeleton == null:
 		return Vector2.INF
 	var player := actor.get_meta("animation_player") as AnimationPlayer
-	if player == null or player.assigned_animation not in ["Shoot", "MissileSalvo", "CarbineFire"]:
+	if player == null or player.assigned_animation not in ["Shoot", "ShootClose", "MissileSalvo", "CarbineFire"]:
 		return Vector2.INF
 	if player.assigned_animation == "CarbineFire":
 		socket = actor.get_meta("carbine_muzzle", null) as Node3D
@@ -1402,6 +1405,7 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 	var patterns: Array = {
 		"idle": ["idle", "hard stand", "rotor_spin"],
 		"move": ["walk", "wheel_roll"], "fire": ["shootstudy", "pistol_attack", "shoot"],
+		"close_fire": ["shootclose"],
 		"carbine_fire": ["carbinefire"],
 		"missile_salvo": ["missilesalvo", "shoot"],
 		"melee": ["melee", "attack"], "knife_melee": ["melee", "attack"], "servo_punch": ["melee", "attack"],
@@ -1420,6 +1424,8 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 		if pattern == "wheel_roll" and actor.has_meta("tread_player"):
 			continue
 		for clip_name in player.get_animation_list():
+			if clip_name == &"ShootClose" and action != "close_fire":
+				continue
 			if pattern in clip_name.to_lower():
 				var looped := pattern in ["idle", "hard stand", "rotor_spin", "walk", "wheel_roll"] \
 					or clip_name == "CoverStudyRotor"
@@ -1434,7 +1440,7 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 				var custom := actor.has_meta("studio_driver") and action in ["fire","carbine_fire","melee","knife_melee"]
 				if actor.has_meta("studio_driver"):
 					actor.get_meta("studio_driver").action_visual = custom
-				var equipment_drawn := action == "fire" and pattern in patterns and not custom
+				var equipment_drawn := action in ["fire", "close_fire"] and pattern in patterns and not custom
 				var cover_equipment_drawn := action == "cover" and pattern in patterns \
 					and bool(actor.get_meta("draw_equipment_in_cover", false))
 				for prop: Node3D in actor.get_meta("drawn_equipment", []):

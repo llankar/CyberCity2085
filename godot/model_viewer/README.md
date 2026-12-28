@@ -2446,3 +2446,6 @@ With rest tracks preserved, a signed Death root-height refit restored 6 mm minim
 
 
 The Corp 37 Grunt candidate was scaled to the current catalogue height of 1.790846 m. It passed the six-cell Walk with 19.39 mm minimum terrain clearance. The scaled Death clip required a new root-height fit and then passed on both tested cells at 5.96 mm minimum and 6 mm final clearance. Fitting the Shoot arm to native targets reduced 3D aim error to 1.01 degrees at two cells and 1.36 degrees at three cells. Point-blank aim remains open at 49.67 degrees with the muzzle 11.4 cm from the target pelvis. All three shots dealt 4 damage. Evidence is under $out. Diagnostic GLB SHA-256 $hash.
+
+
+Models with a ShootClose clip can use it for adjacent native shots. The Corp 37 Grunt probe measured 10.65 and 9.40 degrees of 3D aim error on opposite adjacent cells, versus 49.67 and 63.15 degrees with the ranged pose. Two- and three-cell shots retained Shoot at 1.01 and 1.36 degrees. All four dealt 4 damage. The native selection regression also passes without ShootClose. Close-pose torso intersections remain open, with 1618 rifle surface pairs across 22 of 41 samples. Evidence is under $out. Diagnostic GLB SHA-256 $hash.
