@@ -1075,6 +1075,10 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		if model_key == "individual/enemy_novatek_hybrid_psi" \
 			and body.find_child("NovatekPsiForwardNegativeX", true, false) != null:
 			actor.set_meta("facing_offset", PI * 0.5)
+		if model_key == "individual/enemy_novatek_hybrid_sniper" \
+			and body.find_child("NovatekSniperBoreReference", true, false) != null:
+			actor.set_meta("facing_offset", 0.74)
+			actor.set_meta("walk_facing_offset", 0.608144389 - 0.74)
 		if model_key == "individual/agent_diverse_04_trench_sniper":
 			# The reconstructed coat and face point along +X in this GLB.
 			actor.set_meta("walk_facing_offset", -PI * 0.5)
