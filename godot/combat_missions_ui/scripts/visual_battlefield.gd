@@ -1070,9 +1070,8 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		var equipped_novatek := model_key == "individual/enemy_novatek_hybrid_heavy" \
 			and body.find_child("EquipmentDrawn_NovatekShotgun", true, false) != null
 		if equipped_novatek:
-			# The shotgun aims along local -Z; the walk cycle advances along +Z.
+			# The equipped model and its locomotion face local -Z.
 			actor.set_meta("facing_offset", PI)
-			actor.set_meta("walk_facing_offset", -PI)
 		if model_key == "individual/agent_diverse_04_trench_sniper":
 			# The reconstructed coat and face point along +X in this GLB.
 			actor.set_meta("walk_facing_offset", -PI * 0.5)
