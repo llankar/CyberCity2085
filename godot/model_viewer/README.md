@@ -2118,3 +2118,8 @@ Security Checkpoint reproduced the grounded cover reaction. The full Death
 trace revealed terrain penetration later in the clip, after the initial
 blend. The candidate stays outside the active catalogue while those
 frames and cloth intersections are reviewed.
+
+A localized Death pelvis correction removed measured terrain penetration
+on both Convoy Crossing and Security Checkpoint. Each trace checked 279
+reaction poses. Coat-to-leg intersections remain at the same peak count,
+so cloth review is still open.
