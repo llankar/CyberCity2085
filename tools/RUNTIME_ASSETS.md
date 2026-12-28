@@ -34,3 +34,10 @@ Ce procédé évite de télécharger les médias de cette révision depuis GitHu
 
 Les nouveaux médias restent soumis aux règles `.gitattributes` actuelles.
 L'instantané ne modifie ni l'historique ni le quota distant.
+
+Le 28 décembre 2026, le miroir `b611896632cf00230a592c6cdaedfec48fccf8d6`
+correspondait toujours à l'inventaire des médias du checkout principal.
+La vérification intégrale a couvert 2 061 fichiers (6 522 657 541 octets).
+La procédure de restauration a également contrôlé les fichiers déjà présents
+sur ce poste. Les tests couvrent le remplacement des pointeurs et la protection
+des modifications locales. La synchronisation sur un autre poste reste à vérifier.
