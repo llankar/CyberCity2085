@@ -2228,3 +2228,7 @@ A 180 ms blend from Idle into Death for the marked Sawblade candidate
 removed the abrupt grip jump in Convoy Crossing. The terrain trace
 stayed positive. The blend added four collision samples over the
 wrist-curve-only trial, with the same peak pair count.
+
+A weapon split trial closed both sets of seam loops and loaded in Godot.
+The model separates into the body and two rigid saw pieces. The missing
+shaft section inside the grip must be bridged before testing a release.
