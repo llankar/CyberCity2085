@@ -2156,3 +2156,8 @@ The left glove needed a weight correction at the forearm. It had no
 local attachment loop to split. No sampled left-hand edge doubled in
 length after the correction. The two-glove candidate completed the
 Convoy Crossing psi attack, with coat contact checks still open.
+
+The two-glove candidate completed both tactical reactions on Security
+Checkpoint. A small Death height correction kept the sampled poses above
+terrain. Tactical-angle checks found a few exposed contact faces in Walk
+and PsiCast, while Idle and Hit contacts were occluded by the model.
