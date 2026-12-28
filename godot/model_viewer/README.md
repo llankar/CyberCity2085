@@ -2078,3 +2078,8 @@ A localized 12 mm mesh adjustment reduced peak intersection counts in
 Death and MedicalAidPrototype. CoverStudy still needs a separate correction.
 Godot loaded all nine clips after ground alignment. The mesh trial kept
 the original normals, with shading review pending.
+
+The persistent CoverStudy intersections concentrate near the bent right
+knee. Panel translations, local rest-mesh shifts and knee-angle variants
+did not improve the peak count. The localized 12 mm candidate remains
+the review reference.
