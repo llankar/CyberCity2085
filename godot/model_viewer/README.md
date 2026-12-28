@@ -2413,3 +2413,6 @@ Godot 4.8 rendered a side-by-side Death comparison at 30 fps for 2.4 seconds, wi
 
 
 A 24 degree local RightArm adjustment in Death reduced whole-rifle overlap totals from 5725 to 2217 and torso overlap totals from 2486 to 23, on two poses instead of 26. The barrel stayed clear and both Godot mission runs retained 6 mm minimum terrain clearance across 291 poses. Only the Death RightArm rotation track changed. Godot 4.8 close views and native mission traces are in work/tripo-enemies/import-review/corp37-elite/mission-death-torso-{0,1}. Review GLB SHA-256 $hash.
+
+
+The exact elite delivery candidate passed Godot 4.8 import with 24054 triangles, 18 bones and WeaponMuzzle, and 175 sampled poses across seven clips. Godot 4.6.3 passed six-cell Walk, outgoing Shoot, incoming Hit and Death in Ruined Downtown. Melee and CoverStudy were exercised in the viewer. CoverStudy still shows a small apparently floating piece near the shoulder. The separate 232-face Spine2 component has a nearest-vertex gap of 13.2 mm in that pose. Its visual identity needs confirmation before promotion. Logs and captures are in work/tripo-enemies/import-review/corp37-elite/mission-death-torso-0.
