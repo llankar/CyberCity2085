@@ -2720,3 +2720,7 @@ the support gap by itself.
 A 35 percent axial compression trial shortened the rifle and moved its
 muzzle marker with the mesh. The helmet and right hand stayed clear, but
 the left glove intersected the compact rifle on six of 161 native poses.
+
+The compact rifle touched the left glove on samples 27 through 32 of 161.
+An entry-only wrist dip cleared the sampled contacts across all 161 poses
+on reimport. The trial still needs rendered transition and in-mission review.
