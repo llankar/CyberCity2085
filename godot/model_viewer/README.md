@@ -2633,3 +2633,8 @@ An Arcade Armor 01 trial transferred the M42 Pulse Rifle and muzzle marker
 to the right hand. Godot 4.8 rendered six Shoot close-ups. The rifle
 silhouette reads more clearly, while the grip still needs alignment.
 The trial and captures are in work/arcade-armor-pulse-trial.
+
+The Pulse Rifle trial also passed rendered Convoy Crossing on Godot 4.6.3.
+Walk covered two cells for 2 AP. Rifle Burst used Shoot, dealt 7 damage for
+1 AP, displayed the rifle mesh and returned a finite native muzzle position.
+The VTOL used a sprite in the reduced test catalogue.
