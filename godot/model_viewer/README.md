@@ -2543,3 +2543,5 @@ Component fingerprints matched the animated futuristic soldier (1) export to the
 Godot verified the alternate M21 export's climb, run and walk clips across 27 samples. The reviewed M21 candidate sampled 108 poses across 12 clips, including its combat actions. The alternate's only additional clip name is climb, which remains a reference rather than a tactical integration.
 
 The vehicle ledger contains 61 distinct catalogue IDs: 21 ground vehicles including Bike Scout, 20 active aircraft, and 20 paired wrecks. All 61 current catalogue GLBs and illustrations are present. No active aircraft and wreck pair has identical GLB hashes. The ledger records no verified Tripo export for these IDs.
+
+The twenty aircraft and wreck pairs were rendered in Godot 4.8. No pair shares an exact position accessor, index accessor or embedded image. The Air Taxi and Aero Limo retain recognizable proportions across the two states, while the News Drone Van and Attack Hover Drone change more substantially. Sixteen active catalogue aircraft expose Rotor_Spin and four expose Idle and Walk. All wrecks are static.
