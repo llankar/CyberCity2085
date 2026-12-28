@@ -2073,3 +2073,8 @@ Phase-dependent panel angles reduced collision samples in Death and
 MedicalAidPrototype, with slightly higher worst-case pair counts.
 CoverStudy stayed within 2.54 mm of the rest floor after alignment.
 The nine corrected clips loaded in Godot.
+
+A localized 12 mm mesh adjustment reduced peak intersection counts in
+Death and MedicalAidPrototype. CoverStudy still needs a separate correction.
+Godot loaded all nine clips after ground alignment. The mesh trial kept
+the original normals, with shading review pending.
