@@ -2339,3 +2339,5 @@ La derniere correction de Death porte la seconde rotation locale a 26 degres. L'
 ### Commandant Corp 37
 
 L'export Tripo archive est reduit de 4 991 800 a 24 000 triangles. Les trois textures sont identiques octet pour octet par role apres reduction. Le controle du maillage soude trouve un seul composant sans bord ouvert, branche ni face degeneree. Godot 4.6.3 charge et capture le GLB statique des deux cotes. La silhouette conserve le manteau et la casquette; les armes visibles dans la reference 2D devront etre montees lors du rig. Preuves dans `work/tripo-enemies/import-review/corp37-commander`.
+
+Le rig Corp 37 comporte 20 os, dont deux pour les pans du manteau, et 16 460 sommets ponderes. Les poids des pans ont ete ajustes sur 2 806 sommets. Les sept clips du commandant actif sont transferes, avec un mouvement des pans derive des cuisses. Godot 4.6.3 importe le GLB et echantillonne 17 poses finies par clip, avec sept captures. Les contacts fins manteau/jambes, les appuis et les armes restent a valider.
