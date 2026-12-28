@@ -2401,3 +2401,6 @@ The full rifle audit attributes the 5731 walking overlaps to the dominant skin b
 
 
 The full-rifle sweep tested 36 Death wrist offsets. The retained local rotation vector (18, -55, 18) degrees reduced native full-rifle overlap totals from 17319 to 12410 and barrel totals from 2132 to 375. Both Ruined Downtown cells ran 291 poses at 6 mm minimum terrain clearance. The six other clips and embedded images compare byte-for-byte at the accessor and image level. Walking forearm contacts cluster at the seam, with 2255 of 2412 surface pairs within 20 model millimetres by the intersecting rifle triangle's closest vertex. The candidate remains under review at work/tripo-enemies/import-review/corp37-elite/mission-death-full-rifle-0/actors_3d/individual/enemy_corp_37_elite.glb, SHA-256 $hash.
+
+
+Godot 4.8 generated 15 close views of the reviewed elite GLB: Idle, Shoot at 0.22 seconds and three peak Death poses, from three angles each. The combined pose and contact traces place the main early overlap at the left thigh (0.042 s), then the left arm (0.767 s), and the pelvis and left thigh (0.942 s). The left arm overlap is visible in the close views. See work/tripo-enemies/import-review/corp37-elite/mission-death-full-rifle-0/detail-contact-regions.log and the adjacent captures.
