@@ -2383,3 +2383,9 @@ Avec le fusil separe, l'elite Corp 37 passe la marche de six cases avec virage e
 Le marqueur `Corp37EliteWalkBlend` active le fondu de marche de 160 ms pour le candidat equipe. Sur la meme route native, le saut initial du poignet passe de 177,12 a 13,23 mm. Le trajet et le retour Idle passent, avec 4,48 mm de garde terrain minimale sur 106 poses. Pendant Death, les contacts de canon culminent a 1,058 s. Un essai geometrique de poignet a -18 degres reduit le cumul simule mais augmente le pic, et reste a comparer au rendu natif.
 
 Sous Windows, Open-ModelViewer.ps1 privilegie Godot 4.8 stable si disponible et affiche le chemin du journal. -Godot permet de choisir un autre executable.
+
+### Corp 37 elite rifle clearance in Death
+
+Two wrist adjustments were tested in native Godot on Ruined Downtown. Both runs completed 291 poses with a minimum 6 mm terrain clearance. The baseline rifle barrel accumulated 4011 triangle overlaps with a peak of 122. The -18 degree local X adjustment reduced the total to 1771 and raised the peak to 148. The -42 degree local Y adjustment reduced the total to 2132 and the peak to 90, with 65 affected poses. Use the Y adjustment as the review candidate. Remaining overlaps and another spawn position still need review.
+
+Local evidence and generation script are in work/tripo-enemies/import-review/corp37-elite/{fit-elite-death-wrist.py,mission-death-wrist-x,mission-death-wrist-y}. Each mission folder contains the model, death traces, screenshots, and terrain and overlap logs.
