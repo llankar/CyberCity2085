@@ -2677,3 +2677,8 @@ work/arcade-armor-pulse-trial/grip-fit/clearance-trial/support-hand.
 Six alternative support wrist targets were checked on 41 Shoot samples each.
 The best reduced left-hand intrusion from 33 to 9 poses, but still intersects
 the rifle. Results are in the support-hand variant clearance logs.
+
+The support-hand overlap clusters near clip entry and exit. On 41 native
+poses, the 160 ms blend affected nine poses. Both 60 and 240 ms variants
+affected ten. Timing changes alone left the approach and withdrawal paths
+intersecting the rifle.
