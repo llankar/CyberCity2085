@@ -2133,3 +2133,7 @@ A tactical-angle visibility check found exposed coat-to-leg contacts
 in the Death and CoverReaction traces. The most frequently visible
 Death contacts are on the right panel. The audit samples model faces
 without scene occlusion or effects.
+
+A timed Death morph improved the sampled fitting poses, but increased
+the worst-case visible intersections in the full mission trace. The
+variant was rejected. Terrain clearance remained positive.
