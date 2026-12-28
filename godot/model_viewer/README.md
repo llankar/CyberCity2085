@@ -2614,3 +2614,8 @@ work/arcade-armor-move-fire for the run log and captures.
 The Arcade armor portable regression also requires a native firing socket.
 The GLB parents the Rook mesh and WeaponMuzzle marker to its right hand.
 Finger contact still needs a tight shot.
+
+Arcade Armor 01 firing grip review found a visible alignment issue.
+Six Godot 4.8 close-ups at 20, 50 and 80 percent of Shoot show the closed
+hand beside the bulky Rook mesh. The contact is unclear from both angles.
+See work/arcade-armor-grip/comparison.jpg. The production GLB is unchanged.
