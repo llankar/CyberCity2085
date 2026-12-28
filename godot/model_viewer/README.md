@@ -2123,3 +2123,8 @@ A localized Death pelvis correction removed measured terrain penetration
 on both Convoy Crossing and Security Checkpoint. Each trace checked 279
 reaction poses. Coat-to-leg intersections remain at the same peak count,
 so cloth review is still open.
+
+A localized CoverStudy morph reduced peak intersections to 93 pairs
+with a 35 mm displacement limit. Its weight faded out in the mission
+transition and terrain clearance stayed positive. Blend intersections
+remain unchanged.
