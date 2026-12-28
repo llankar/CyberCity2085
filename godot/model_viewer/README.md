@@ -2513,3 +2513,5 @@ Raider 09 through 14 loaded one static mesh each in Godot 4.8 after tangent corr
 The six existing Novatek Hybrid exports each loaded one static mesh in Godot 4.8 after tangent correction. The portrait comparison covers Commander, Elite, Grunt, Heavy, Psi and Sniper against their recorded Tripo inputs. A front view of Heavy's shield is still needed during adaptation.
 
 Mutant humanoids 01 through 12 each loaded a static mesh in Godot 4.8 with twelve rendered previews. Four Arm Brawler visibly retains four arms. The Acid Psychic effect is present in its exported silhouette, and isolated pieces beside Crystal Growth and Toxin Carrier require geometry review during adaptation.
+
+Godot rendered all twelve remaining available mutant humanoid exports, bringing the static preview coverage for this group to 24 of 24. Scrap Shield, Crawler, Blind Sonar and Hive Scarred show isolated geometry that should be reviewed against their references during adaptation.
