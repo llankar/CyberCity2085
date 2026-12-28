@@ -2209,3 +2209,8 @@ under 0.8 mm. The tested stride is still confined to the fixture.
 A wider Walk cycle kept both leg lengths fixed and reduced stance drift
 at the same test cadence. Convoy Crossing completed with the wider
 candidate. Blade-to-body intersections remain in Walk.
+
+An experimental step brought the blade hub closer to the target in
+the melee presentation fixture. Blade-to-body intersections appeared
+at some poses. The fixture measured center distance and did not verify
+contact or damage.
