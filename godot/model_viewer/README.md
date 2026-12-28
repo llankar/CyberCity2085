@@ -2523,3 +2523,5 @@ The static enemy review now indexes one corrected-GLB preview and SHA256 for eac
 The moved-download manifest lists 198 files on E:. Exact size and SHA256 comparison matched 93 entries to the 93 known enemy archives. None of the 34 pending enemy IDs has an exact-name moved export or a recorded Tripo job. All 34 have local artwork and a valid GLB 2.0 reference in the active catalogue. Generic named exports remain unassigned without provenance.
 
 Two transparent Godot bind-pose reference views at 0 and 45 degrees are available for each of the 34 pending enemy IDs. All 68 captures passed framing checks. The review sheets compare the catalogue poses with the original illustrations, including the intentional low stance of Starver Crawler. These views support later source selection.
+
+The pending enemy source manifest records a primary image, a secondary image and a front bind-pose view for all 34 IDs. It uses illustrations as the primary source for 32 entries. Raider Commander and Frostbitten use full-body catalogue views for framing, with the original illustrations retained for identity and finish. The manifest includes per-character pose and equipment notes.
