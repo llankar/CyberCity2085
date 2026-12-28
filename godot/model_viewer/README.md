@@ -2049,3 +2049,8 @@ Sampling 241 phases isolated the backward-moving stance windows from the
 low swing intervals. The 0.40-tile test stride reduced RMS drift in those
 windows on both feet. At 0.28 tiles, no complete stance window was sampled
 between adjacent 60 Hz mission frames. No test stride was promoted.
+
+At 240 frames per second, the 0.28-tile test stride gave the smallest measured
+stance drift on both feet. Terrain rays found clearance below the soles,
+so vertical placement still needs correction. The cadence remains a fixture
+setting pending visual review.
