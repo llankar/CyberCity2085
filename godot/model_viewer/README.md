@@ -2533,3 +2533,5 @@ The tactical role recheck confirms the Skull Helm Heavy candidate deals damage a
 The exact Sawblade Marauder candidate selected Shoot as a Raider and dealt four damage, with Hit and Idle observed. The model exposes no native muzzle attachment. The Raider art manifests list melee for all 20 numbered variants and fire for six, so the presentation and gameplay action still need to be reconciled per variant.
 
 The robot inventory audit confirms 45 active Arcade recruitment portraits and 38 tactical robot IDs with distinct catalogue GLB hashes. The identifier sets do not overlap. Neither ledger records a verified Tripo association for these IDs. Catalogue GLBs are existing game references.
+
+Eight moved exports with robot, mecha, cyborg or mechanical filenames were resolved by provenance. Seven match existing enemy archives and one matches the Chrome Medic humanoid agent. None contributes a verified new robot model.
