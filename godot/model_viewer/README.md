@@ -2810,3 +2810,7 @@ passes the action checks but is not approved for directional visual contact.
 When the fixture faces the defender toward the attacker, all four
 directions give the same 0.0274-unit Servo Punch gap with no sampled
 intrusion. Free target orientation still requires visual contact work.
+
+A straight reach sweep on the native contact meshes resolved one target
+orientation. It left a gap in another and could not clear either of the
+two initially penetrating poses within the tested range.
