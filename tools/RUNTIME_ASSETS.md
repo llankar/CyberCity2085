@@ -19,9 +19,18 @@ Un dossier `.partial` signale un export interrompu ou invalide.
 Pour repartir de cet instantané sur une autre machine, attendre que Synology
 Drive ait téléchargé tous les fichiers. Puis, dans un **nouveau dossier de
 travail**, cloner avec `GIT_LFS_SKIP_SMUDGE=1`, extraire le commit identifié
-par le dossier de l'instantané, puis recopier le contenu de `files/` à la
-racine du clone en écrasant les pointeurs LFS. Ce procédé évite de télécharger
-les médias de cette révision depuis GitHub LFS.
+par le dossier de l'instantané, ou un commit possédant le même jeu de médias.
+Depuis la racine du clone, exécuter les commandes suivantes. La première
+vérifie le miroir seul. La deuxième remplace les pointeurs et protège les
+fichiers locaux qui diffèrent du commit.
+
+```powershell
+python -m tools.restore_lfs_snapshot $snapshot --check
+python -m tools.restore_lfs_snapshot $snapshot
+```
+
+`$snapshot` désigne le dossier Synology contenant `manifest.json` et `files/`.
+Ce procédé évite de télécharger les médias de cette révision depuis GitHub LFS.
 
 Les nouveaux médias restent soumis aux règles `.gitattributes` actuelles.
 L'instantané ne modifie ni l'historique ni le quota distant.
