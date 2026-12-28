@@ -2716,3 +2716,7 @@ Reducing the lower support offset to 85 mm preserved clearance but left
 an 86 mm median gap to the sampled fore-end section. At 75 mm, the glove
 intruded in 41 of 161 native poses. The tested wrist lift cannot close
 the support gap by itself.
+
+A 35 percent axial compression trial shortened the rifle and moved its
+muzzle marker with the mesh. The helmet and right hand stayed clear, but
+the left glove intersected the compact rifle on six of 161 native poses.
