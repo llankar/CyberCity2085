@@ -1998,3 +1998,8 @@ transferred to the candidate. A native Godot 4.6.3 check loaded each clip and
 sampled 17 poses for finite bone transforms. The clip review, coat collision
 check and in-mission validation are pending. The candidate and validation files
 are in the local `work/tripo-enemies/import-review/enemy-psi` directory.
+
+The grounded candidate was checked at 2,031 poses, including the midpoints
+between animation keys. The skinned mesh stayed above its rest floor.
+Godot loaded all nine corrected clips. Visual contact and collision review
+remain open, including up to 59 mm of clearance in Death.
