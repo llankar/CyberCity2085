@@ -2561,3 +2561,5 @@ The exact Neon Blade, Street Medic and Psi Doctor Arcade candidates were replaye
 The three named Arcade agents now have portrait comparisons and 36 hand close-ups sampled during their role actions. The red collar, medical cross and violet hair remain visible in the corresponding models. The katana, medical case and Psi Doctor's left-hand gesture read in the sampled views. Finger contact along the action trajectories remains open.
 
 Across 41 sampled poses, Neon Blade's katana blade recorded no edge crossings with the body. The finish intersects the carrying-hand region only. Street Medic's case handle crossed body faces outside the carrying-hand region in 13 poses and the case itself in 18. The audit measures edge intersections, not penetration depth or finger closure.
+
+Street Medic's medical case and handle crossings outside the carrying-hand region are all on faces dominated by the right thigh. Contacts cluster near the beginning and return to rest, with a shorter case-only contact around 3.4 s. This isolates the timing and body region for the later fit pass.
