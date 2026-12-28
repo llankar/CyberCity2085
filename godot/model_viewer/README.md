@@ -2392,3 +2392,6 @@ Local evidence and generation script are in work/tripo-enemies/import-review/cor
 
 
 The exact -42 degree candidate also passed Death on a second cell at 6 mm minimum terrain clearance. The six-cell walking route reached Idle with 4.48 mm terrain clearance, but the barrel overlap audit found 13 affected poses during the two blends. Shoot with the native Rail Sniper fixture dealt 7 HP damage and played the target Hit clip. Evidence and the reviewed candidate are under work/tripo-enemies/import-review/corp37-elite/mission-death-wrist-y-cell1. Its SHA-256 is $hash.
+
+
+A 34 degree local wrist rotation on Idle and Walk eliminated distal barrel overlaps on the same 106-pose route with the 160 ms blend. The whole rifle audit, which includes the grip seam, fell from 24187 to 5731 overlaps. Walk, Death and Shoot passed in Godot, with the Death barrel audit still at 65 affected poses. Shorter blends increased barrel overlaps. Review files are under work/tripo-enemies/import-review/corp37-elite/mission-walk-wrist-y. GLB SHA-256 $hash.
