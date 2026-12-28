@@ -2431,3 +2431,6 @@ A local cut and cap removed the Corp 37 Grunt boot artifact, leaving 23656 trian
 
 
 The repaired Corp 37 Grunt now has an 18-bone rig and seven clips. Godot 4.8 sampled 175 poses, and the 1196 selected distal-rifle vertices remained rigid in the offline check. The initial Death run penetrated the Ruined Downtown terrain by up to 40.81 mm. After correcting the root height, the same native test passed all 291 poses with a 6 mm minimum clearance. Rifle junction, aiming and coat contacts remain open. Evidence is under $out. Mission candidate SHA-256 $hash.
+
+
+The Corp 37 Grunt rifle was segmented over a 73-edge seam, capped on both sides and weighted rigidly to RightHand. WeaponMuzzle is present and the adjusted Shoot track aligns the barrel with the nominal local aim direction at 0.22 seconds. The candidate passed native Walk, Shoot and Death on Ruined Downtown, with 4 damage on Shoot and minimum terrain clearance of 25.05 mm on Walk and 6 mm on Death. The initial Walk wrist jump and the rifle's remaining thigh and torso contacts need review. Evidence is under $out. GLB SHA-256 $hash.
