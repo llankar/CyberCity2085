@@ -2643,3 +2643,8 @@ The off-catalogue Pulse Rifle offset trial moved the prop and muzzle
 together by (+17.86, +10.32, -8.39) mm in right-hand space. Godot 4.8
 rendered all six frames. The grip meets the upper glove in the midpoint
 close-up, while visible finger closure remains unresolved.
+
+Skinning samples from Godot 4.8 show that the offset trial creates thumb
+and index intrusion into the grip block on 40 of 41 Shoot samples. The
+middle finger already intrudes on 40 samples before the offset. The
+translation is not retained. See work/arcade-armor-pulse-trial/contact-comparison.log.
