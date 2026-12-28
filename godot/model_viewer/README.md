@@ -2780,3 +2780,7 @@ The continuous transition has still to be checked.
 Nine samples across the Servo Punch impact window exposed two poses with
 glove penetration in the smooth three-degree correction. The transition
 trial remains rejected pending a revised curve.
+
+Reducing the Servo Punch curve to 60 percent and shortening its withdrawal
+reduced the internal glove vertex counts, but two of nine poses still
+intersected the target. The adjusted curve remains experimental.
