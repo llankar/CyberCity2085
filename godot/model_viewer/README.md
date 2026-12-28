@@ -2214,3 +2214,8 @@ An experimental step brought the blade hub closer to the target in
 the melee presentation fixture. Blade-to-body intersections appeared
 at some poses. The fixture measured center distance and did not verify
 contact or damage.
+
+World-space mesh traces found brief blade-to-target contact in the
+original Melee animation. The added step caused deeper and longer
+intersections and was rejected. The normal raider attack still
+selects Shoot and damages the target.
