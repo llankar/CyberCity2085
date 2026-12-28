@@ -2788,3 +2788,8 @@ intersected the target. The adjusted curve remains experimental.
 The synchronized nine-pose Servo Punch baseline at Aegis scale has no
 internal glove vertices. The measured impact gap is 0.039534 units.
 The tested correction introduced the two observed penetrating poses.
+
+A right-arm-only correction based on the synchronized reference reduced
+the Servo Punch gap to 0.003957 units at impact. No sampled glove vertex
+entered the target in the nine-pose window. The correction is still a
+review fixture, pending export and full animation validation.
