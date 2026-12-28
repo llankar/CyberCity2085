@@ -2806,3 +2806,7 @@ directions. The directional surface contact still needs rendered checks.
 Rendered cardinal Servo Punch tests found two target directions with a
 surface gap and two with glove intrusion at impact. The exported clip
 passes the action checks but is not approved for directional visual contact.
+
+When the fixture faces the defender toward the attacker, all four
+directions give the same 0.0274-unit Servo Punch gap with no sampled
+intrusion. Free target orientation still requires visual contact work.
