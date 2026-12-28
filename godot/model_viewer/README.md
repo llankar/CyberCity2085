@@ -2793,3 +2793,8 @@ A right-arm-only correction based on the synchronized reference reduced
 the Servo Punch gap to 0.003957 units at impact. No sampled glove vertex
 entered the target in the nine-pose window. The correction is still a
 review fixture, pending export and full animation validation.
+
+The off-catalogue GLB now carries the Servo Punch correction in three
+Melee rotation tracks. Godot 4.6.3 replayed it without a fixture bone
+override and reproduced the 0.003957-unit gap and zero sampled intrusions
+at the fixture's Aegis scale.
