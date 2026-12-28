@@ -2694,3 +2694,7 @@ the glove near the receiver without readable fore-end support.
 A -25 degree local palm rotation cleared the sampled contacts across 161
 Shoot poses. Its close-ups still show the support glove above the receiver.
 The result is a clearance reference for the off-catalogue trial.
+
+Lowering the support target by 40 or 70 mm kept both hands and forearms
+clear on 161 sampled poses per trial. Close-ups still place the glove
+behind the fore-end, so the support pose remains unresolved.
