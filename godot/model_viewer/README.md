@@ -2702,3 +2702,7 @@ behind the fore-end, so the support pose remains unresolved.
 The support wrist is already at full extension across the middle 60 percent
 of Shoot. The tested targets are 112 to 146 mm beyond its reach. The next
 candidate needs a closer rifle placement and a coordinated two-arm pose.
+
+The first coordinated two-arm trial let the support glove reach the rifle's
+front. It put the stock through the helmet and created left-hand intrusion
+on 140 of 161 native poses, so this trial was rejected.
