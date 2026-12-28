@@ -2653,3 +2653,8 @@ A second Arcade Pulse Rifle fit rotated and translated the rifle and muzzle
 together. On reimport, Godot 4.8 yielded 41 Shoot samples with no thumb,
 index or middle finger vertices more than 0.1 mm inside the grip block.
 This measures the grip block only. See work/arcade-armor-pulse-trial/grip-fit.
+
+The full Pulse Rifle mesh check on the adjusted trial found left-hand
+intrusion in 17 of 41 Shoot samples, confirmed against closed components.
+The sampled right hand and forearms stayed clear at the 0.1 mm threshold.
+The candidate remains outside the production catalogue.
