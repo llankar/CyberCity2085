@@ -2698,3 +2698,7 @@ The result is a clearance reference for the off-catalogue trial.
 Lowering the support target by 40 or 70 mm kept both hands and forearms
 clear on 161 sampled poses per trial. Close-ups still place the glove
 behind the fore-end, so the support pose remains unresolved.
+
+The support wrist is already at full extension across the middle 60 percent
+of Shoot. The tested targets are 112 to 146 mm beyond its reach. The next
+candidate needs a closer rifle placement and a coordinated two-arm pose.
