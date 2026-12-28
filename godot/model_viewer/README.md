@@ -2711,3 +2711,8 @@ The lateral two-arm trial with a lower support target cleared sampled head,
 hand and forearm vertices on 161 native poses. Close-ups place the glove
 under the rifle, while finger closure still needs review. The trial remains
 outside the catalogue.
+
+Reducing the lower support offset to 85 mm preserved clearance but left
+an 86 mm median gap to the sampled fore-end section. At 75 mm, the glove
+intruded in 41 of 161 native poses. The tested wrist lift cannot close
+the support gap by itself.
