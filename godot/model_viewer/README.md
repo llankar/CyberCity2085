@@ -2186,3 +2186,8 @@ Sawblade Marauder's Melee and Shoot clips had no detected blade-to-body
 intersections in the sampled zones. Other clips still have contacts. A
 mission fixture exercised Melee presentation directly. It did not apply
 damage or validate the enemy's gameplay attack selection.
+
+Wrist angle adjustments reduced peak saw-to-body intersections in Idle,
+Walk, Hit and CoverStudy. The Death adjustment was rejected because it
+increased collision duration. The adjusted candidate loaded all seven
+clips in Godot.
