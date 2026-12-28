@@ -2434,3 +2434,6 @@ The repaired Corp 37 Grunt now has an 18-bone rig and seven clips. Godot 4.8 sam
 
 
 The Corp 37 Grunt rifle was segmented over a 73-edge seam, capped on both sides and weighted rigidly to RightHand. WeaponMuzzle is present and the adjusted Shoot track aligns the barrel with the nominal local aim direction at 0.22 seconds. The candidate passed native Walk, Shoot and Death on Ruined Downtown, with 4 damage on Shoot and minimum terrain clearance of 25.05 mm on Walk and 6 mm on Death. The initial Walk wrist jump and the rifle's remaining thigh and torso contacts need review. Evidence is under $out. GLB SHA-256 $hash.
+
+
+A 160 ms blend is available for a Corp 37 Grunt GLB carrying the Corp37GruntWalkBlend marker. It reduced the initial right-wrist step from 241.20 to 27.28 mm on the same six-cell route, with 25.05 mm minimum terrain clearance. The rifle traded right thigh contacts for 7257 torso surface overlaps, so this GLB remains an experimental candidate. Native aim markers measured 90.03 degrees of 3D error to the target pelvis at 0.225 seconds, despite successful damage resolution. Evidence is under $out/{walk-blend,live-aim-audit}.
