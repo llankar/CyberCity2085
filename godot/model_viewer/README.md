@@ -2619,3 +2619,8 @@ Arcade Armor 01 firing grip review found a visible alignment issue.
 Six Godot 4.8 close-ups at 20, 50 and 80 percent of Shoot show the closed
 hand beside the bulky Rook mesh. The contact is unclear from both angles.
 See work/arcade-armor-grip/comparison.jpg. The production GLB is unchanged.
+
+The previous gunmetal Rook candidate and the Arcade armor GLB have identical
+SHA-256 hashes. The exported muzzle marker is 18.77 mm from the nearest
+weapon triangle in hand space. This distance alone does not locate the barrel
+opening. Audit evidence is in work/arcade-armor-grip/muzzle-audit.log.
