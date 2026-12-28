@@ -2728,3 +2728,8 @@ on reimport. The trial still needs rendered transition and in-mission review.
 The compact entry-clearance candidate passed the rendered Convoy Crossing
 replay. All three effects used the new native muzzle projection. Eight
 close-ups still show a visible gap at entry and an unclear support grip.
+
+Synchronized skinning and weapon transforms confirmed zero sampled
+intrusions. The closest glove-to-rifle gap over the middle of Shoot ranges
+from 4.55 to 9.42 mm, with a 5.61 mm median. The visual support grip remains
+open for review.
