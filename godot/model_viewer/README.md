@@ -2673,3 +2673,7 @@ A support-hand Shoot trial brought the left wrist toward the fore-end.
 The Godot 4.8 mesh check found left-hand intrusion in 33 of 41 samples,
 so the trial was rejected. Evidence is under
 work/arcade-armor-pulse-trial/grip-fit/clearance-trial/support-hand.
+
+Six alternative support wrist targets were checked on 41 Shoot samples each.
+The best reduced left-hand intrusion from 33 to 9 poses, but still intersects
+the rifle. Results are in the support-hand variant clearance logs.
