@@ -2059,3 +2059,8 @@ Lowering the candidate by 24 mm in the Convoy Crossing fixture brought
 the lowest sole samples within 1 mm of the terrain, with no penetration in
 400 rays. The 0.28-tile cadence reached 27.43 animation cycles per second
 in the mission trace. The height and cadence settings remain experimental.
+
+A BVH audit found coat-to-leg intersections in six clips. Partial thigh
+rotation reduced the peak triangle-pair counts in Death, CoverStudy, PsiCast
+and MedicalAidPrototype, with intersections remaining. Godot loaded all nine
+clips of the experimental candidate.
