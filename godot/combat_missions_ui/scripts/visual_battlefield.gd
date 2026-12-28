@@ -1276,7 +1276,9 @@ func _seek_distance_cycle(actor: Node3D, player: AnimationPlayer, clip: StringNa
 	var length := player.get_animation(clip).length
 	var phase := float(actor.get_meta(phase_key, 0.0))
 	phase = fposmod(phase + distance / period * length, length)
-	player.pause()
+	# Let the mixer advance the departure blend while the route controls the clip phase.
+	if clip != &"Walk" or Time.get_ticks_msec() >= int(actor.get_meta("walk_blend_deadline", 0)):
+		player.pause()
 	var sample := phase
 	if clip == "Walk" and actor.has_meta("studio_driver"):
 		var driver: Node = actor.get_meta("studio_driver")
@@ -1405,9 +1407,13 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 				var blend := -1.0
 				if action == "idle" and "medicalaid" in player.assigned_animation.to_lower():
 					blend = 0.20
-				elif action == "idle" and player.assigned_animation in [&"Walk", &"Run"] \
-						and actor.get_meta("catalogue_model_key", "") == "individual/enemy_raider_15_skull_helm_heavy":
-					blend = 0.16
+				elif actor.get_meta("catalogue_model_key", "") == "individual/enemy_raider_15_skull_helm_heavy":
+					actor.remove_meta("walk_blend_deadline")
+					if action == "idle" and player.assigned_animation in [&"Walk", &"Run"]:
+						blend = 0.16
+					elif action == "move" and clip_name == &"Walk" and player.assigned_animation == &"Idle":
+						blend = 0.16
+						actor.set_meta("walk_blend_deadline", Time.get_ticks_msec() + 160)
 				player.play(clip_name, blend, speed)
 				return
 	if action == "idle" and "wheel_roll" in player.current_animation.to_lower():
