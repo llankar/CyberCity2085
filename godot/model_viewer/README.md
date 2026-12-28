@@ -2137,3 +2137,8 @@ without scene occlusion or effects.
 A timed Death morph improved the sampled fitting poses, but increased
 the worst-case visible intersections in the full mission trace. The
 variant was rejected. Terrain clearance remained positive.
+
+Wrist close-ups revealed that the coat weight changes partly hide the
+right glove in PsiCast. Restoring local hand weights exposed the glove
+but increased stretch around the boundary. The restoration was rejected
+pending a topology review of the glove and coat connection.
