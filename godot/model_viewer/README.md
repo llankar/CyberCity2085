@@ -2529,3 +2529,5 @@ The pending enemy source manifest records a primary image, a secondary image and
 A Godot 4.8 audit loaded 13 distinct animated enemy candidates and sampled 873 animation poses across 97 clips. All candidates had a linked skin and finite bone transforms at each sample. Six previously recorded candidate hashes were reconfirmed. Clip coverage and artistic acceptance still depend on the individual role and tactical checks.
 
 The tactical role recheck confirms the Skull Helm Heavy candidate deals damage as a Raider but has no matching Shoot presentation. The same candidate plays Melee under the melee diagnostic theme. The active Novatek Heavy and the forward-gait candidate have identical hashes, and the native ranged test selected Shoot, dealt nine damage and measured 6.39 degrees of aim error.
+
+The exact Sawblade Marauder candidate selected Shoot as a Raider and dealt four damage, with Hit and Idle observed. The model exposes no native muzzle attachment. The Raider art manifests list melee for all 20 numbered variants and fire for six, so the presentation and gameplay action still need to be reconciled per variant.
