@@ -2545,3 +2545,5 @@ Godot verified the alternate M21 export's climb, run and walk clips across 27 sa
 The vehicle ledger contains 61 distinct catalogue IDs: 21 ground vehicles including Bike Scout, 20 active aircraft, and 20 paired wrecks. All 61 current catalogue GLBs and illustrations are present. No active aircraft and wreck pair has identical GLB hashes. The ledger records no verified Tripo export for these IDs.
 
 The twenty aircraft and wreck pairs were rendered in Godot 4.8. No pair shares an exact position accessor, index accessor or embedded image. The Air Taxi and Aero Limo retain recognizable proportions across the two states, while the News Drone Van and Attack Hover Drone change more substantially. Sixteen active catalogue aircraft expose Rotor_Spin and four expose Idle and Walk. All wrecks are static.
+
+Godot rendered all 21 ground catalogue vehicles. Nineteen expose moving rotation pivots in Wheel_Roll. Command Halftrack and Mine Clearer require the native tread player, so the rotation-only probe reports no movement for those two. The tracked-vehicle regression passed for both, including distance-driven track advancement and steady phase when idle.
