@@ -2746,3 +2746,7 @@ review remains open.
 A side view at the Arcade Servo Punch gameplay contact shows a visible
 gap between the fist and the target. Three native viewport captures around
 0.633 s confirm a visual contact issue for the tested actor pair.
+
+In the Servo Punch test, the Arcade armor mesh bounds are 0.888 units high
+and the enemy bounds are 1.800. At the 0.633 s contact event the wrist is
+0.228 units from even the target bounding box.
