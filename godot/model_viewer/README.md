@@ -2663,3 +2663,8 @@ The off-catalogue Arcade Pulse Rifle clearance trial moved the prop and
 muzzle by (-4, -1, -4) mm. In 41 native Shoot samples, no sampled hand or
 forearm vertex met the intrusion threshold. Convoy Crossing replayed Walk
 and Rifle Burst successfully with a finite native muzzle position.
+
+The Arcade Pulse Rifle mission probe matched all three Rifle Burst effect
+origins to the projected native muzzle. Six Godot 4.8 close-ups show
+that the left hand still does not visibly support the fore-end.
+The trial remains outside the production catalogue.
