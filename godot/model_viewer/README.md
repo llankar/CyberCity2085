@@ -2083,3 +2083,8 @@ The persistent CoverStudy intersections concentrate near the bent right
 knee. Panel translations, local rest-mesh shifts and knee-angle variants
 did not improve the peak count. The localized 12 mm candidate remains
 the review reference.
+
+A CoverStudy-only morph reduced the peak from 108 to 99 intersection
+pairs. Godot activated the morph in CoverStudy and reset it in Idle and
+Walk. The deformation reached about 80 mm locally, so the trial remains
+outside the active catalogue.
