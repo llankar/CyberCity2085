@@ -2223,3 +2223,8 @@ selects Shoot and damages the target.
 A timed Death wrist curve reduced blade-to-body collision poses in
 Convoy Crossing. Terrain clearance stayed positive. Peak per-frame
 grip movement increased, so the reaction transition still needs review.
+
+A 180 ms blend from Idle into Death for the marked Sawblade candidate
+removed the abrupt grip jump in Convoy Crossing. The terrain trace
+stayed positive. The blend added four collision samples over the
+wrist-curve-only trial, with the same peak pair count.
