@@ -2555,3 +2555,5 @@ The tactical equipment audit enumerates 42 item IDs across weapons, armor, utili
 Six embedded equipment candidates are now indexed with source GLB hashes and gameplay logs. Four match catalogue action names: combat shotgun, shock pistol, pulse rifle and katana. The medical case and holographic tablet are visual references only. Standalone export and item-specific appearance review remain open.
 
 Six embedded equipment props were exported as standalone review GLBs and rendered from two angles in Godot 4.8. The shotgun and pulse rifle appear nearly identical in the contact sheet even though their vertex fingerprints differ. Distinct item silhouettes and the two utility-item mappings still require review.
+
+The exact Neon Blade, Street Medic and Psi Doctor Arcade candidates were replayed in Convoy Crossing. Godot selected Melee for Katana Slash, MedicalAid for First Aid and PsiCast for Mind Spike. Each action cost one AP and returned to Idle. The three source hashes matched the existing reviewed candidates.
