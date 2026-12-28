@@ -2763,3 +2763,7 @@ The sampled Servo Punch fist misses mainly sideways at its impact time.
 A straight step widened the surface gap. A lateral and upward glove
 offset reduced the sampled gap to 0.00161 units without internal vertices.
 This measurement used exported native poses and has not been animated.
+
+An experimental two-link arm correction reduced the Servo Punch impact
+gap from 0.072 to 0.040 units with no sampled glove vertices inside the
+target. The correction was applied to review poses only.
