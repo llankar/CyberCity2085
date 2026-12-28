@@ -2531,3 +2531,5 @@ A Godot 4.8 audit loaded 13 distinct animated enemy candidates and sampled 873 a
 The tactical role recheck confirms the Skull Helm Heavy candidate deals damage as a Raider but has no matching Shoot presentation. The same candidate plays Melee under the melee diagnostic theme. The active Novatek Heavy and the forward-gait candidate have identical hashes, and the native ranged test selected Shoot, dealt nine damage and measured 6.39 degrees of aim error.
 
 The exact Sawblade Marauder candidate selected Shoot as a Raider and dealt four damage, with Hit and Idle observed. The model exposes no native muzzle attachment. The Raider art manifests list melee for all 20 numbered variants and fire for six, so the presentation and gameplay action still need to be reconciled per variant.
+
+The robot inventory audit confirms 45 active Arcade recruitment portraits and 38 tactical robot IDs with distinct catalogue GLB hashes. The identifier sets do not overlap. Neither ledger records a verified Tripo association for these IDs. Catalogue GLBs are existing game references.
