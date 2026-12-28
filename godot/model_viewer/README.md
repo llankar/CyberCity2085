@@ -2068,3 +2068,8 @@ clips of the experimental candidate.
 Clip-specific coat angles removed detected panel-to-leg intersections in
 six of nine clips. Death, CoverStudy and MedicalAidPrototype still have
 intersection samples. The adjusted GLB loaded all nine clips in Godot.
+
+Phase-dependent panel angles reduced collision samples in Death and
+MedicalAidPrototype, with slightly higher worst-case pair counts.
+CoverStudy stayed within 2.54 mm of the rest floor after alignment.
+The nine corrected clips loaded in Godot.
