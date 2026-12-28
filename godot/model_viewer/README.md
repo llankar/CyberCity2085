@@ -2440,3 +2440,6 @@ A 160 ms blend is available for a Corp 37 Grunt GLB carrying the Corp37GruntWalk
 
 
 The PreserveRestAnimationTracks marker keeps immutable animation tracks in native battlefield imports. In the Grunt diagnostic it restores the authored Shoot poses of the spine, forearm and wrist after Idle. On the first firing cell the horizontal barrel error fell from 56.01 to 2.51 degrees and 3D error from 90.03 to 33.39 degrees. The second cell measured 23.30 degrees horizontal and 38.65 degrees in 3D. Both hits dealt 4 damage. The marked GLB passed Walk and Death, but the Death pose finished 72.27 mm above the terrain and needs refitting. Evidence is under $out/rest-tracks.
+
+
+With rest tracks preserved, a signed Death root-height refit restored 6 mm minimum and final clearance on both tested Ruined Downtown cells. A 6 degree RightArm adjustment on Idle and Walk then reduced rifle-to-torso surface intersections from 7579 to 168 on the same six-cell route, with a 15.42 mm initial wrist step. The exact combined GLB passed Walk, Shoot and Death. Native bounds measure this candidate at 1.000 m tall versus 1.791 m for the current catalogue Grunt, so scale and live aim require another pass. Evidence is under $out. Diagnostic GLB SHA-256 $hash.
