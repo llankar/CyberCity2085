@@ -2628,3 +2628,8 @@ opening. Audit evidence is in work/arcade-armor-grip/muzzle-audit.log.
 Four isolated Godot 4.8 views of the Arcade Rook show the muzzle marker on
 the forward dark lobe. The rendered mesh gives no clear barrel opening to
 align against. Review image: work/arcade-armor-grip/rook-isolated.jpg.
+
+An Arcade Armor 01 trial transferred the M42 Pulse Rifle and muzzle marker
+to the right hand. Godot 4.8 rendered six Shoot close-ups. The rifle
+silhouette reads more clearly, while the grip still needs alignment.
+The trial and captures are in work/arcade-armor-pulse-trial.
