@@ -1123,6 +1123,20 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 			elif visual_key == "enemy_raider_01_sawblade_marauder" \
 					and body.find_child("SawbladeWalkBlend", true, false) != null:
 				actor.set_meta("walk_blend_seconds", 0.18)
+				if body.find_child("SawbladeDetachedSaw", true, false) != null:
+					for skeleton: Skeleton3D in body.find_children("*", "Skeleton3D", true, false):
+						var saw := skeleton.find_bone("SawGrip")
+						var hand := skeleton.find_bone("RightHand")
+						if saw < 0 or hand < 0 or skeleton.get_bone_parent(saw) >= 0:
+							continue
+						var hold := preload("res://scripts/sawblade_weapon_hold.gd").new()
+						hold.name = "SawbladeWeaponHold"
+						hold.animation_player = player
+						hold.saw = saw
+						hold.hand = hand
+						hold.hold_transform = skeleton.get_bone_global_rest(hand).affine_inverse() * skeleton.get_bone_global_rest(saw)
+						skeleton.add_child(hold)
+						break
 		var wheel := body.find_child("VehicleWheel_*", true, false) as MeshInstance3D
 		if wheel == null:
 			wheel = body.find_child("CargoWheel_*", true, false) as MeshInstance3D

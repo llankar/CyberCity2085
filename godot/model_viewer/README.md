@@ -2241,3 +2241,8 @@ drift remain open.
 The saw motion is baked in actor space for the release candidate.
 The measured landing point stayed fixed in Convoy Crossing, and Melee
 retained its two target contact samples. Pre-landing body contacts remain.
+
+The marked detachable-saw candidate holds the grip on the right hand
+until release. In Convoy Crossing, the rendered grip stayed aligned
+through the walk and early Death poses, and the saw stayed stationary
+after the clip ended. The rendered collision audit remains open.
