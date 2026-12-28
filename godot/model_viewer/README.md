@@ -2013,3 +2013,8 @@ An experimental weight smoothing pass reduced peak stretching on the same
 4,314 edges from 100.68x to 59.88x in Death. The nine clips still load in
 Godot. Hand and coat influences still need to be isolated. CoverStudy has
 43 to 45 mm of floor clearance in this candidate.
+
+Constraining arm influence by surface distance from the wrists reduced peak
+Death stretching on the same edges to 11.61x. The nine clips load in Godot,
+and the revised CoverStudy stays within 0.65 mm of its rest floor.
+The final Death capture still shows angular folds around the coat.
