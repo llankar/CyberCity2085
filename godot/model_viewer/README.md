@@ -2591,3 +2591,5 @@ Neon Blade's -30 degree katana twist reduced finish-to-hand edge crossings from 
 Twenty-four Godot close-ups compare the original Neon Blade grip with the -30 degree twist. The guard orientation visibly changes. The nearest thumb-to-handle distance rises from 0.05 to 1.00 mm while the index, middle and little finger distances decrease. The candidate remains under review.
 
 The original and -30 degree Neon Blade grips both passed Katana Slash in Convoy Crossing. Three matching tactical phases per candidate show that the guard rotation is difficult to distinguish at gameplay distance, although visible in close-up. The reduced-intersection variant remains available for review.
+
+The current Arcade audit verified all 100 humanoid GLB hashes against the reviewed manifest. It also checked the 170 active portrait files. One of 25 armor portraits has an existing catalogue alias, and its GLB passed 108 pose samples across 12 clips. The other 24 armor portraits and 45 robot portraits have no verified export in this audit.
