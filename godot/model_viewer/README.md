@@ -2452,3 +2452,6 @@ Models with a ShootClose clip can use it for adjacent native shots. The Corp 37 
 
 
 A 20 degree shoulder adjustment with wrist counter-rotation reduced the Grunt close-shot rifle surface intersections against the torso from 1618 to 1151 across 41 sampled poses. Affected poses fell from 22 to 18. Native adjacent shots still dealt 4 damage, with 15.58 and 9.91 degrees of aim error. Keep both close poses for review because the lower-contact variant trades some aiming accuracy on the first cell. Evidence is under $out. Diagnostic GLB SHA-256 $hash.
+
+
+The archived Corp 37 Sniper used a crouched CoverStudy screenshot as its Tripo source. Four uncropped transparent bind-pose reference views were captured from the exact local catalogue model for a future generation batch. The Corp 37 Heavy now has 18 bones and seven clips verified in Godot 4.8. The 1.799 m candidate passed native Death in two locations with 5.99 mm minimum terrain clearance. At a separate map-edge cell, a lowest vertex exited the terrain bounds by 2.99 mm and the clearance audit could not cover that pose. Evidence is under $r/{sniper-geometry,heavy-rig}. Heavy review GLB SHA-256 $hash.
