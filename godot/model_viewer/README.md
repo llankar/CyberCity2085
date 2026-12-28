@@ -2733,3 +2733,7 @@ Synchronized skinning and weapon transforms confirmed zero sampled
 intrusions. The closest glove-to-rifle gap over the middle of Shoot ranges
 from 4.55 to 9.42 mm, with a 5.61 mm median. The visual support grip remains
 open for review.
+
+A 4 mm wrist lift reduced the median front-piece gap to 3.03 mm without
+sampled intrusion. A 7 mm lift produced left-hand intrusion in 36 of 161
+poses. The 4 mm variant remains an off-catalogue candidate.
