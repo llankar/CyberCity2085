@@ -2589,3 +2589,5 @@ Neon Blade's five fingertips already approach the katana handle surface on the o
 Neon Blade's -30 degree katana twist reduced finish-to-hand edge crossings from 12,596 to 11,860 across 41 sampled poses. The blade had no measured body crossings, and the exact candidate passed Katana Slash in Godot. This is a review candidate pending close-up hand inspection.
 
 Twenty-four Godot close-ups compare the original Neon Blade grip with the -30 degree twist. The guard orientation visibly changes. The nearest thumb-to-handle distance rises from 0.05 to 1.00 mm while the index, middle and little finger distances decrease. The candidate remains under review.
+
+The original and -30 degree Neon Blade grips both passed Katana Slash in Convoy Crossing. Three matching tactical phases per candidate show that the guard rotation is difficult to distinguish at gameplay distance, although visible in close-up. The reduced-intersection variant remains available for review.
