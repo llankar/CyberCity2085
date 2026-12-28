@@ -2525,3 +2525,5 @@ The moved-download manifest lists 198 files on E:. Exact size and SHA256 compari
 Two transparent Godot bind-pose reference views at 0 and 45 degrees are available for each of the 34 pending enemy IDs. All 68 captures passed framing checks. The review sheets compare the catalogue poses with the original illustrations, including the intentional low stance of Starver Crawler. These views support later source selection.
 
 The pending enemy source manifest records a primary image, a secondary image and a front bind-pose view for all 34 IDs. It uses illustrations as the primary source for 32 entries. Raider Commander and Frostbitten use full-body catalogue views for framing, with the original illustrations retained for identity and finish. The manifest includes per-character pose and equipment notes.
+
+A Godot 4.8 audit loaded 13 distinct animated enemy candidates and sampled 873 animation poses across 97 clips. All candidates had a linked skin and finite bone transforms at each sample. Six previously recorded candidate hashes were reconfirmed. Clip coverage and artistic acceptance still depend on the individual role and tactical checks.
