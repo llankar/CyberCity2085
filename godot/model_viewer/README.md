@@ -2395,3 +2395,6 @@ The exact -42 degree candidate also passed Death on a second cell at 6 mm minimu
 
 
 A 34 degree local wrist rotation on Idle and Walk eliminated distal barrel overlaps on the same 106-pose route with the 160 ms blend. The whole rifle audit, which includes the grip seam, fell from 24187 to 5731 overlaps. Walk, Death and Shoot passed in Godot, with the Death barrel audit still at 65 affected poses. Shorter blends increased barrel overlaps. Review files are under work/tripo-enemies/import-review/corp37-elite/mission-walk-wrist-y. GLB SHA-256 $hash.
+
+
+The full rifle audit attributes the 5731 walking overlaps to the dominant skin bone of each body triangle. It identifies 1978 rifle closure-face overlaps and 3753 rifle surface overlaps, including 2412 at the right forearm and 1341 across the hips and upper legs. A phased Death wrist adjustment passed on both cells at 6 mm minimum clearance and reduced barrel overlaps from 2132 to 774. Whole rifle overlaps increased from 17319 to 20653, so the existing review candidate was retained. Contact-region logs are in work/tripo-enemies/import-review/corp37-elite/{mission-walk-wrist-y,mission-death-phases-0}.
