@@ -2475,3 +2475,5 @@ The archived Corp 37 power-armour commander was reduced from 4965752 to 24000 tr
 The local candidate in `work/tripo-enemies/import-review/corp37-lineup/armored-commander/interior-grounded` carries seven clips on an 18-bone rig. The catalogue-scale baseline is 2.4 m tall. Godot completed six tactical walking tiles and returned to Idle. A 160 ms blend in the test harness reduced the initial right-wrist displacement from 60.55 mm to 8.28 mm. The runtime default is unchanged.
 
 The recalibrated Death clip cleared interior terrain by at least 6 mm over 291 poses. The adjacent `clip-equivalence.log` records a comparison against the baseline. Only the Death hips translation changed. The earlier edge trace extends outside measurable terrain. Rifle separation, aim and artistic review remain open.
+
+The commander rifle segmentation under armored-commander/rifle-fit isolates 1,250 triangles from the 24,000-triangle candidate. The selected rifle and remaining body each form one connected surface. Every vertex on the 54-edge cut has degree two. This mask is an intermediate result. A closed export, grip inspection and native animation checks are still required.
