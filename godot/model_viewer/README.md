@@ -2537,3 +2537,5 @@ The robot inventory audit confirms 45 active Arcade recruitment portraits and 38
 Eight moved exports with robot, mecha, cyborg or mechanical filenames were resolved by provenance. Seven match existing enemy archives and one matches the Chrome Medic humanoid agent. None contributes a verified new robot model.
 
 All 198 moved exports were reconciled against the known source hashes. The manifest contains 100 agent sources, 93 enemy archives and five unattributed files. The five remaining files were hash-checked and rendered in Godot, and all depict humanoids. Two show visually similar black and yellow soldiers.
+
+Component fingerprints matched the animated futuristic soldier (1) export to the Arcade M21 Longcoat Gunner source. The positions, indices and three embedded images are identical, so this is another export of the same model. The other four unattributed humanoid exports had no component match in the moved-file set.
