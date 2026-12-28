@@ -2600,3 +2600,8 @@ Arcade Power Armor 01 (arcade_tripo_power_armor) is covered by the tactical
 portable catalogue regression. Godot 4.6.3 and 4.8 loaded the exact model and
 selected all seven expected action clips, including Melee for Servo Punch.
 A full mission action and visual review remain open.
+
+The native Convoy Crossing Servo Punch scenario now covers Arcade Power Armor
+01. Pass --arcade-armor after the catalogue and evidence directory arguments
+to res://tests/native_servo_punch.gd in the combat_missions_ui project.
+Godot 4.6.3 confirmed one hit at 0.633 s in Melee for one action point.

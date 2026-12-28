@@ -5,12 +5,14 @@ func _initialize() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced", "--lethal", "--final", "--guard", "--robot-guard"]),
+	assert(args.size() == 2 or (args.size() == 3 and args[2] in ["--reduced", "--lethal", "--final", "--guard", "--robot-guard", "--arcade-armor"]),
 		"Expected catalogue, evidence directory and optional scenario")
 	var catalogue := args[0]
 	var output := args[1]
 	var scenario := args[2] if args.size() == 3 else ""
 	var chassis := ["robot_combat", "robot_support"] if scenario == "--robot-guard" else ["power_armor", "power_armor_heavy"]
+	if scenario == "--arcade-armor":
+		chassis = ["arcade_tripo_power_armor"]
 	for suit: String in chassis:
 		if not await check_suit(catalogue, output, suit, scenario):
 			quit(1)
