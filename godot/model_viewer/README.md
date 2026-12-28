@@ -2515,3 +2515,5 @@ The six existing Novatek Hybrid exports each loaded one static mesh in Godot 4.8
 Mutant humanoids 01 through 12 each loaded a static mesh in Godot 4.8 with twelve rendered previews. Four Arm Brawler visibly retains four arms. The Acid Psychic effect is present in its exported silhouette, and isolated pieces beside Crystal Growth and Toxin Carrier require geometry review during adaptation.
 
 Godot rendered all twelve remaining available mutant humanoid exports, bringing the static preview coverage for this group to 24 of 24. Scrap Shield, Crawler, Blind Sonar and Hive Scarred show isolated geometry that should be reviewed against their references during adaptation.
+
+Godot rendered all twenty available mutant animal exports after tangent correction. The preview sheet flags isolated pieces around Two Head Hound, Rat King, Vulture Raptor, Cave Gorilla and Mandible Horse. The second head, wings and Acid Lizard effect are visible and require dedicated handling during adaptation.
