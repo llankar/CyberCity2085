@@ -2509,3 +2509,5 @@ The six standard Corp Samurai exports loaded as static meshes after tangent corr
 The corrected Raider 02, 03, 04, 06, 07 and 08 exports loaded one static mesh each in Godot 4.8. The comparison shows the equipment silhouettes in both versions and an apparent detached fragment beside Shield Brawler in both captures. Inspect the fragment during geometry preparation.
 
 Raider 09 through 14 loaded one static mesh each in Godot 4.8 after tangent correction. Drone Scavenger, Nailgunner and Armored Queen show small pieces away from the core silhouette in both versions. Shield Brawler's lateral fragment is geometrically separate, with 16,596 triangles beyond a gap on X and zero triangles bridging that gap.
+
+The six existing Novatek Hybrid exports each loaded one static mesh in Godot 4.8 after tangent correction. The portrait comparison covers Commander, Elite, Grunt, Heavy, Psi and Sniper against their recorded Tripo inputs. A front view of Heavy's shield is still needed during adaptation.
