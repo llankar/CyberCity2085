@@ -2754,3 +2754,7 @@ and the enemy bounds are 1.800. At the 0.633 s contact event the wrist is
 The tactical references are 2.240 to 2.400 units high versus 0.888 for
 Arcade 01. A fixture-only 2.524 scale put the wrist inside the target box
 at Servo Punch contact. The actual mesh-to-mesh contact remains unverified.
+
+The scaled Servo Punch fixture still leaves a 0.072-unit gap at contact
+between sampled glove vertices and the deformed enemy surface. The earlier
+bounding-box overlap did not establish fist-to-target contact.
