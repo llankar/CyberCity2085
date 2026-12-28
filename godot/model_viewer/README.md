@@ -2668,3 +2668,8 @@ The Arcade Pulse Rifle mission probe matched all three Rifle Burst effect
 origins to the projected native muzzle. Six Godot 4.8 close-ups show
 that the left hand still does not visibly support the fore-end.
 The trial remains outside the production catalogue.
+
+A support-hand Shoot trial brought the left wrist toward the fore-end.
+The Godot 4.8 mesh check found left-hand intrusion in 33 of 41 samples,
+so the trial was rejected. Evidence is under
+work/arcade-armor-pulse-trial/grip-fit/clearance-trial/support-hand.
