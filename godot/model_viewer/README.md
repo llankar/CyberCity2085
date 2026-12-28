@@ -2044,3 +2044,8 @@ In the mission trace, reconstructed sole anchors drifted at the default
 one tile per animation cycle. Shorter test strides reduced right-foot
 drift but increased left-foot drift. The audit used the actor's floor
 plane. Terrain clearance and the gait phase still require review.
+
+Sampling 241 phases isolated the backward-moving stance windows from the
+low swing intervals. The 0.40-tile test stride reduced RMS drift in those
+windows on both feet. At 0.28 tiles, no complete stance window was sampled
+between adjacent 60 Hz mission frames. No test stride was promoted.
