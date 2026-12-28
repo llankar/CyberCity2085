@@ -2416,3 +2416,6 @@ A 24 degree local RightArm adjustment in Death reduced whole-rifle overlap total
 
 
 The exact elite delivery candidate passed Godot 4.8 import with 24054 triangles, 18 bones and WeaponMuzzle, and 175 sampled poses across seven clips. Godot 4.6.3 passed six-cell Walk, outgoing Shoot, incoming Hit and Death in Ruined Downtown. Melee and CoverStudy were exercised in the viewer. CoverStudy still shows a small apparently floating piece near the shoulder. The separate 232-face Spine2 component has a nearest-vertex gap of 13.2 mm in that pose. Its visual identity needs confirmation before promotion. Logs and captures are in work/tripo-enemies/import-review/corp37-elite/mission-death-torso-0.
+
+
+A diagnostic material isolated the loose 232-face dorsal plate in CoverStudy. Translating just that component by 32 model millimetres reduced the maximum nearest-vertex gap in CoverStudy from 20.18 to 5.70 mm. Melee still reaches 40.49 mm. The edited model passed topology, seven native viewer clips with 175 sampled poses, and a 291-pose Death run with 6 mm terrain clearance. The diagnostic and edited model evidence are in work/tripo-enemies/import-review/corp37-elite/{cover-component-review,seated-dorsal-review}. Review GLB SHA-256 $hash.
