@@ -2054,3 +2054,8 @@ At 240 frames per second, the 0.28-tile test stride gave the smallest measured
 stance drift on both feet. Terrain rays found clearance below the soles,
 so vertical placement still needs correction. The cadence remains a fixture
 setting pending visual review.
+
+Lowering the candidate by 24 mm in the Convoy Crossing fixture brought
+the lowest sole samples within 1 mm of the terrain, with no penetration in
+400 rays. The 0.28-tile cadence reached 27.43 animation cycles per second
+in the mission trace. The height and cadence settings remain experimental.
