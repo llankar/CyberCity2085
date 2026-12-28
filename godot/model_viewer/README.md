@@ -2201,3 +2201,7 @@ The marked Sawblade candidate now uses a 180 ms walk blend through the
 tactical loader. Adjusting Walk height reduced clearance under the lower
 sole in Convoy Crossing. Sideways and forward stance drift still need
 measurement.
+
+The 120 Hz mission traces isolated stance drift on both feet. A
+0.65-tile trial stride reduced longitudinal drift. Lateral RMS stayed
+under 0.8 mm. The tested stride is still confined to the fixture.
