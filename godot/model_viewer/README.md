@@ -2335,3 +2335,7 @@ Un balayage de corrections locales du poignet a retenu une rotation de 42 degres
 Deux corrections locales supplementaires dans Death (8 degres sur X et 20 sur Z) reduisent les intersections de la pointe a 2 poses sur 291, contre 17 avant, pour 15 paires cumulees contre 449. Le test Godot passe sur Ruined Downtown et les minima terrain restent a 1,12 mm pour le corps et 144,95 mm pour la lame. Le GIF de 72 images se trouve dans `mission-commander-death-window/commander-death.gif`.
 
 La derniere correction de Death porte la seconde rotation locale a 26 degres. L'audit sur les 291 poses Godot de Ruined Downtown ne releve plus d'intersection entre la pointe controlee et le corps. Le terrain reste a au moins 1,12 mm du corps et 144,95 mm de la lame aux points mesures. La comparaison binaire avec le candidat deja teste en marche et en tir confirme que seule la piste de rotation RightHand de Death differe. Le candidat de revue et le GIF sont dans `mission-commander-death-final`.
+
+### Commandant Corp 37
+
+L'export Tripo archive est reduit de 4 991 800 a 24 000 triangles. Les trois textures sont identiques octet pour octet par role apres reduction. Le controle du maillage soude trouve un seul composant sans bord ouvert, branche ni face degeneree. Godot 4.6.3 charge et capture le GLB statique des deux cotes. La silhouette conserve le manteau et la casquette; les armes visibles dans la reference 2D devront etre montees lors du rig. Preuves dans `work/tripo-enemies/import-review/corp37-commander`.
