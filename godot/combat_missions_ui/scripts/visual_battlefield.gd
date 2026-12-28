@@ -368,6 +368,10 @@ func _import_glb_scene(path: String) -> Node3D:
 	var state := GLTFState.new()
 	if document.append_from_file(path, state) != OK:
 		return null
+	for node: Dictionary in state.json.get("nodes", []):
+		if node.get("name", "") == "PreserveRestAnimationTracks":
+			# These clips restore bones animated by the preceding stance.
+			return document.generate_scene(state, 30.0, false, false) as Node3D
 	return document.generate_scene(state) as Node3D
 
 

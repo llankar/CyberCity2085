@@ -2437,3 +2437,6 @@ The Corp 37 Grunt rifle was segmented over a 73-edge seam, capped on both sides 
 
 
 A 160 ms blend is available for a Corp 37 Grunt GLB carrying the Corp37GruntWalkBlend marker. It reduced the initial right-wrist step from 241.20 to 27.28 mm on the same six-cell route, with 25.05 mm minimum terrain clearance. The rifle traded right thigh contacts for 7257 torso surface overlaps, so this GLB remains an experimental candidate. Native aim markers measured 90.03 degrees of 3D error to the target pelvis at 0.225 seconds, despite successful damage resolution. Evidence is under $out/{walk-blend,live-aim-audit}.
+
+
+The PreserveRestAnimationTracks marker keeps immutable animation tracks in native battlefield imports. In the Grunt diagnostic it restores the authored Shoot poses of the spine, forearm and wrist after Idle. On the first firing cell the horizontal barrel error fell from 56.01 to 2.51 degrees and 3D error from 90.03 to 33.39 degrees. The second cell measured 23.30 degrees horizontal and 38.65 degrees in 3D. Both hits dealt 4 damage. The marked GLB passed Walk and Death, but the Death pose finished 72.27 mm above the terrain and needs refitting. Evidence is under $out/rest-tracks.
