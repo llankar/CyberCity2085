@@ -2003,3 +2003,8 @@ The grounded candidate was checked at 2,031 poses, including the midpoints
 between animation keys. The skinned mesh stayed above its rest floor.
 Godot loaded all nine corrected clips. Visual contact and collision review
 remain open, including up to 59 mm of clearance in Death.
+
+A shorter correction window reduced the maximum Death floor clearance to
+32.30 mm, with 0.50 mm over the last quarter. The candidate still needs coat
+work. The edge audit found severe stretching around the weighted panels,
+and the final Death capture shows visible distortion.
