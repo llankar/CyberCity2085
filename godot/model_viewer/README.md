@@ -2176,3 +2176,8 @@ The Tripo Sawblade Marauder candidate has a 19-bone rig with SawGrip
 parented to RightHand. All seven clips loaded in Godot and the grip bone
 stayed fixed relative to the hand in 119 sampled poses. Mesh rigidity at
 the blade and grip remains to be verified.
+
+The candidate's disk and exposed shaft now use rigid weights. Explicit
+rest tracks prevent the crouched leg pose from persisting into Melee.
+All seven corrected clips loaded in Godot. Body collisions and tactical
+contacts remain open.
