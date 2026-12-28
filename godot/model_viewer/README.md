@@ -2605,3 +2605,8 @@ The native Convoy Crossing Servo Punch scenario now covers Arcade Power Armor
 01. Pass --arcade-armor after the catalogue and evidence directory arguments
 to res://tests/native_servo_punch.gd in the combat_missions_ui project.
 Godot 4.6.3 confirmed one hit at 0.633 s in Melee for one action point.
+
+Arcade Power Armor 01 also passed the rendered Convoy Crossing movement and
+fire checks in Godot 4.6.3. Walk interpolated over two cells for 2 AP.
+Rifle Burst used Shoot and dealt 7 damage for 1 AP. See
+work/arcade-armor-move-fire for the run log and captures.
