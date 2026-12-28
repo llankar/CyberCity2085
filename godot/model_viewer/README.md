@@ -2517,3 +2517,5 @@ Mutant humanoids 01 through 12 each loaded a static mesh in Godot 4.8 with twelv
 Godot rendered all twelve remaining available mutant humanoid exports, bringing the static preview coverage for this group to 24 of 24. Scrap Shield, Crawler, Blind Sonar and Hive Scarred show isolated geometry that should be reviewed against their references during adaptation.
 
 Godot rendered all twenty available mutant animal exports after tangent correction. The preview sheet flags isolated pieces around Two Head Hound, Rat King, Vulture Raptor, Cave Gorilla and Mandible Horse. The second head, wings and Acid Lizard effect are visible and require dedicated handling during adaptation.
+
+The static enemy review now indexes one corrected-GLB preview and SHA256 for each of the 93 archived IDs in the 127-entry inventory. The other 34 IDs have no archive in that inventory. The final comparison flags the folded Corp 37 Psi and Sniper silhouettes and a side-on view of the armored Sniper. Rig, tactical and artistic evidence is tracked separately.
