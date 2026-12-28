@@ -2181,3 +2181,8 @@ The candidate's disk and exposed shaft now use rigid weights. Explicit
 rest tracks prevent the crouched leg pose from persisting into Melee.
 All seven corrected clips loaded in Godot. Body collisions and tactical
 contacts remain open.
+
+Sawblade Marauder's Melee and Shoot clips had no detected blade-to-body
+intersections in the sampled zones. Other clips still have contacts. A
+mission fixture exercised Melee presentation directly. It did not apply
+damage or validate the enemy's gameplay attack selection.
