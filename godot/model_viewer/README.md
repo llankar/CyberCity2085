@@ -2422,3 +2422,6 @@ A diagnostic material isolated the loose 232-face dorsal plate in CoverStudy. Tr
 
 
 Rebinding the 232-face plate to RightArm and adjusting its local position reduced the largest sampled Melee gap from 40.49 to 3.29 mm. CoverStudy reached 2.60 mm and no clip exceeded 3.36 mm across 175 samples. The exact model passed Blender topology and native Walk, Shoot and Death checks. No distal barrel overlaps were found in the 106 Walk or 291 Death poses. The model stays staged for final review at work/tripo-enemies/import-review/corp37-elite/rebound-dorsal-review/actors_3d/individual/enemy_corp_37_elite.glb, SHA-256 $hash.
+
+
+Three archived Corp 37 models passed native static import after local reduction and topology repair. Grunt has 23988 triangles, Heavy has 23984 and Sniper has 24000. All three are closed with no non-manifold branches. Their nine embedded image hashes match the respective Tripo archives. The source views show the Grunt foot-level artifact and the crouched Sniper with merged weapon geometry before reduction. Exact model hashes, source comparisons and Godot logs are in work/tripo-enemies/import-review/corp37-lineup.
