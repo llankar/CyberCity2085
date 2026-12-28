@@ -2251,3 +2251,8 @@ A 0.30-second release trial reduced collision samples and cumulative
 contacts in the rendered mission trace. The peak contact count remained
 unchanged. The early-release marker keeps the grip constraint in sync
 with the experimental clip.
+
+The early peak contact count is concentrated around the gripping hand.
+A brief wrist adjustment reduced the separate blade-to-leg peak from
+86 to 43 pairs in the rendered mission trace. Grip and landing checks
+still passed.
