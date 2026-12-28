@@ -1405,6 +1405,9 @@ func _update_actor_clip(actor: Node3D, action: String, restart := false) -> void
 				var blend := -1.0
 				if action == "idle" and "medicalaid" in player.assigned_animation.to_lower():
 					blend = 0.20
+				elif action == "idle" and player.assigned_animation in [&"Walk", &"Run"] \
+						and actor.get_meta("catalogue_model_key", "") == "individual/enemy_raider_15_skull_helm_heavy":
+					blend = 0.16
 				player.play(clip_name, blend, speed)
 				return
 	if action == "idle" and "wheel_roll" in player.current_animation.to_lower():
