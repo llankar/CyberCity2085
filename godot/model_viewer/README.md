@@ -3064,3 +3064,5 @@ The same Idle versus Walk head-angle difference was measured on all 27 exact pro
 The head and neck rotation track audit covers Idle and Walk across 127 hash-verified review and production GLBs. The largest identical Idle Head track groups cover 41 of 100 review agents and 10 of 27 production aliases. Different hashes can still produce equivalent poses. See head-track-hashes.csv in the review-cycles/head-orientation evidence directory.
 
 Joining Idle angles with Head and Neck track hashes produced 42 distinct track pairs across 127 review and production GLBs. Six pairs occur in both inventories. Within each pair, the measured angles differed by less than 0.01 degrees at the two sampled times. The per-group examples are in idle-track-coverage.csv under the head-orientation evidence directory.
+
+A filename audit found no GLB named for Arcade armor entries 02 through 25 among 198 runtime and 4,304 agent review paths. The preserved library path was absent. This does not identify exports stored under unrelated filenames. See work/arcade-100-runtime-import/armor-export-recheck/run.log.
