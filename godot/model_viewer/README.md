@@ -2932,3 +2932,7 @@ firing candidates without a marker still need an attachment.
 The tactical regression resolved 64 of 65 expected actions across the
 13 exact animated enemy candidates. Its single failure is Skull Helm
 Heavy fire, which stays on Idle until the Shoot clip is supplied.
+
+The 24 Arcade armor portraits without a confirmed export all decode
+and have distinct hashes. The reference sheet captures differences
+in helmets, faces and finishes. Most portraits show the upper body.
