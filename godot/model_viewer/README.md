@@ -3130,3 +3130,5 @@ Tripo job `3c62fa78-1811-4f21-9cf8-a871776d517a` completed H3.5 generation with 
 The agent production inventory contains 127 identities: 100 Arcade humanoids, 25 Arcade armor entries, and the separate Aegis and Heavy variants. The 28 catalogue aliases linked to Arcade entries count once. All 127 reference paths were checked. See `work/tripo-agents/reference-audit/agent-identities.csv`.
 
 The production inventory has 398 distinct entries across four families: 127 agents, 127 non-robotic enemies, 83 robots, and 61 vehicles. The robot scope includes 45 Arcade recruits and 38 combat catalogue identities. The vehicle scope includes 21 ground vehicles, 20 active aircraft, and 20 aircraft wreck variants. The joined inventory and reference-path checks are under `work/tripo-agents/reference-audit/production-catalogue.csv`.
+
+Armor 03 finished Mixamo rigging at 14,363 reported quad faces and 12,879 vertices. A 2K GLB export with the skeleton enabled was submitted and remains in Tripo's export queue. The credit balance stayed at 14,656.
