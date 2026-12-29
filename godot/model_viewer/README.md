@@ -2875,3 +2875,7 @@ their own coverage inventory.
 All 13 files of the historical animated enemy audit still match their
 recorded hashes. Twelve join the static review inventory by exact ID.
 The differently named armored commander candidate needs provenance review.
+
+The recentered armored commander matches the mission fixture GLB named
+enemy_corp_37_power_armor_commander by SHA-256. All 13 audited animated
+candidates are now linked to their catalogue IDs.
