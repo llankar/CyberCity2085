@@ -3066,3 +3066,5 @@ The head and neck rotation track audit covers Idle and Walk across 127 hash-veri
 Joining Idle angles with Head and Neck track hashes produced 42 distinct track pairs across 127 review and production GLBs. Six pairs occur in both inventories. Within each pair, the measured angles differed by less than 0.01 degrees at the two sampled times. The per-group examples are in idle-track-coverage.csv under the head-orientation evidence directory.
 
 A filename audit found no GLB named for Arcade armor entries 02 through 25 among 198 runtime and 4,304 agent review paths. The preserved library path was absent. This does not identify exports stored under unrelated filenames. See work/arcade-100-runtime-import/armor-export-recheck/run.log.
+
+The 198 GLBs in the local downloads-import library were checked for Arcade armor IDs in their JSON metadata. No match for armor entries 02 through 25 was found. Generic filenames and metadata still require provenance or visual comparison. See armor-export-recheck/download-metadata.csv.
