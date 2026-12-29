@@ -3106,3 +3106,5 @@ A separate Shoot trial rolled the left wrist by up to 43 degrees while preservin
 Two revised fore-end targets were rendered under Godot 4.8. The more advanced target brings the fingers closer to the prop, with a residual wrist error of 21 to 36 mm. The intermediate target reduces that residual to 6 to 21 mm across the same three phases. Captures and fit logs are under `work/tripo-agents/power-armor-02/grip/contact` and `contact-mid`.
 
 The intermediate fore-end target passed Convoy Crossing in Godot 4.8 using the exact candidate under an isolated alias. Walk covered two tiles for 2 AP, Rifle Burst dealt 7 damage for 1 AP, and Servo Punch dealt 9 damage for 1 AP. The comparison shows the support fingers close to the fore-end, with thumb contact obscured in some views. See `work/tripo-agents/power-armor-02/grip/contact-mid`.
+
+Six oblique close-ups of the intermediate grip reveal that the left thumb does not fully close around the fore-end. The candidate remains available for tactical review under its isolated alias. See `work/tripo-agents/power-armor-02/grip/contact-mid/oblique/review.jpg`.
