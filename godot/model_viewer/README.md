@@ -3074,3 +3074,5 @@ Joining the download transfer hashes with the catalogue and review provenance re
 The 24 smallest unresolved downloads loaded in Godot 4.8 and produced 48 views. The sheet shows humanoid silhouettes without visible textures and no confirmed match to Arcade armor entries 02 through 25. See armor-export-recheck/visual-01/review.jpg and its path index.
 
 Of the 164 unresolved downloads, 91 declare a base-color texture. The 73 without that declaration include the 24 already rendered. The triage file records image, skin and animation counts to support comparison with the missing Arcade armor exports. See armor-export-recheck/texture-triage.csv.
+
+The first 24 textured unresolved downloads produced two Godot views each. Several armored silhouettes warrant closer comparison, but none has confirmed Arcade armor provenance. The run logged 20 invalid-tangent messages. See armor-export-recheck/visual-02/review.jpg and its path index.
