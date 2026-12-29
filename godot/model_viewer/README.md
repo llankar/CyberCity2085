@@ -3058,3 +3058,5 @@ Ten close-up Idle views document five flagged review models. Male 42 retains his
 On review agent 42, the head bone's local up axis was about 25 degrees from vertical in Idle and nearly vertical in Walk. Sampled CoverStudy and Shoot poses had different angles. See the 16 captures and pose log under work/arcade-100-runtime-import/portrait-visual-audit/head-review/pose-42.
 
 All 100 review agents showed a head-up-axis angle more than 15 degrees larger in Idle than in Walk at both sampled times. Godot 4.8 also passed all 1,200 clip checks. See work/arcade-100-runtime-import/review-cycles/head-orientation/angles.csv.
+
+The same Idle versus Walk head-angle difference was measured on all 27 exact production Tripo models. The Idle angle exceeded Walk by more than 15 degrees at both sampled times. Godot 4.8 passed all 324 clip checks. See work/arcade-100-runtime-import/production-cycles/head-orientation/angles.csv.
