@@ -3008,3 +3008,5 @@ Street Medic's production latch rings also crossed right-thigh-weighted faces ou
 The production attachment inventory verified the hashes of all 27 Arcade Tripo agent GLBs. Ten contain named Equipment nodes, with 73 of 91 nodes descending from a hand bone in glTF. The other 17 have no matching node name. See work/arcade-100-runtime-import/production-attachments for the per-alias inventory.
 
 Godot 4.8 resolved all 91 named Equipment nodes under BoneAttachment3D through the tactical loader. The resolved bones were right hand (72), left hand (one) and hips (18). All 27 exact aliases loaded and selected 243 action clips. See work/arcade-100-runtime-import/production-attachments/native.csv and native.log.
+
+The tactical loader recorded 819 distinct visibility states across 91 named Equipment nodes and nine actions. Heal and melee nodes were visible only during their corresponding sampled actions. These states were sampled at clip selection in Godot 4.8. See work/arcade-100-runtime-import/production-attachments/visibility.csv.
