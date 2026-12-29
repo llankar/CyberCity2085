@@ -2936,3 +2936,7 @@ Heavy fire, which stays on Idle until the Shoot clip is supplied.
 The 24 Arcade armor portraits without a confirmed export all decode
 and have distinct hashes. The reference sheet captures differences
 in helmets, faces and finishes. Most portraits show the upper body.
+
+The local reference search found no exact full-body illustration for
+Arcade armor slots 02 through 25. Standard, Heavy and Aegis full-body
+views are available as proportion references.
