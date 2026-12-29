@@ -3102,3 +3102,5 @@ The support-hand IK trial passed the native Convoy Crossing check in Godot 4.8. 
 The thumb review captured both hands in Shoot and Melee at three phases and two angles in Godot 4.8. Each thumb has weighted geometry on its three articulated joints. The terminal joints have no mesh weights. The melee views show a closed fist where visible. The shooting views still show an incomplete support-hand wrap around the fore-end. See `work/tripo-agents/power-armor-02/grip/thumbs/review.jpg`.
 
 A separate Shoot trial rolled the left wrist by up to 43 degrees while preserving the endpoint poses. Six Godot 4.8 views still show a gap between the support fingers and the fore-end, so the trial was set aside. The before/after sheet is in `work/tripo-agents/power-armor-02/grip/wrist/review.jpg`.
+
+Two revised fore-end targets were rendered under Godot 4.8. The more advanced target brings the fingers closer to the prop, with a residual wrist error of 21 to 36 mm. The intermediate target reduces that residual to 6 to 21 mm across the same three phases. Captures and fit logs are under `work/tripo-agents/power-armor-02/grip/contact` and `contact-mid`.
