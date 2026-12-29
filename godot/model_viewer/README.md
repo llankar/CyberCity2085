@@ -3052,3 +3052,5 @@ The 100 exact Arcade review models now have two Idle views paired with their sou
 All ten portrait comparison sheets were visually inspected. Twelve follow-up observations are indexed, including the obscured face on male entry 42 and weapons or medical cases visible in viewer Idle on several entries. Those prop observations need to be checked against tactical visibility on the exact review GLBs. See the observations.csv beside the comparison sheets.
 
 The tactical loader resolved all eight review GLBs flagged for viewer Idle equipment. Seven named blades and two medical cases were hidden in Idle and visible only in their corresponding sampled action. All 81 visibility observations matched in Godot 4.8. See work/arcade-100-runtime-import/portrait-visual-audit/tactical-props.
+
+Ten close-up Idle views document five flagged review models. Male 42 retains his glasses and collar, with the head angled downward. Male 15 has orange hair where the portrait shows dark hair. See work/arcade-100-runtime-import/portrait-visual-audit/head-review/review.jpg.
