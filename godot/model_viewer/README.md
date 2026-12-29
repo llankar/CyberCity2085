@@ -3050,3 +3050,5 @@ The local Arcade playable-model evidence register joins 125 entries by ID and ha
 The 100 exact Arcade review models now have two Idle views paired with their source portraits in ten comparison sheets. The first ten were inspected. The red collar on entry 05 and red hair and violet accents on 09 remain readable; the cyan lighting around entry 07 is muted on the gray model. See work/arcade-100-runtime-import/portrait-visual-audit/idle.
 
 All ten portrait comparison sheets were visually inspected. Twelve follow-up observations are indexed, including the obscured face on male entry 42 and weapons or medical cases visible in viewer Idle on several entries. Those prop observations need to be checked against tactical visibility on the exact review GLBs. See the observations.csv beside the comparison sheets.
+
+The tactical loader resolved all eight review GLBs flagged for viewer Idle equipment. Seven named blades and two medical cases were hidden in Idle and visible only in their corresponding sampled action. All 81 visibility observations matched in Godot 4.8. See work/arcade-100-runtime-import/portrait-visual-audit/tactical-props.
