@@ -3032,3 +3032,5 @@ All seven production Tripo pistol aliases now have 42 viewer close-ups across th
 The seven production pistol models were sampled at nine Shoot phases for unsigned distances to the EquipmentDrawn_Pistol frame mesh. Twin Blade Adept's four non-thumb groups remained 32.93 to 42.42 mm from the frame, and Veteran Inquisitor's little finger reached only 45.79 mm. Two other aliases had no majority-weight little-finger vertex group. See the per-agent distances.csv files under mission-fire/grips.
 
 All 63 sampled Shoot poses across the seven production pistol models had frame-edge intersections with hand-weighted faces. None hit faces outside the hand region. Peak counts ranged from 30 to 180 per pose. The check covered the most-indexed primitive of the pistol frame. See work/arcade-100-runtime-import/production-attachments/mission-fire/grips/summary.csv.
+
+Godot 4.8 sampled all 12 expected clips on each of the 100 hash-verified Arcade review GLBs. The test passed 1,200 clips and 20,400 poses with finite bone and attachment transforms and motion in non-idle clips. See work/arcade-100-runtime-import/review-cycles for exact model paths and results.
