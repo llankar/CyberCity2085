@@ -3080,3 +3080,5 @@ The first 24 textured unresolved downloads produced two Godot views each. Severa
 The three armored leads from visual-02 shared no exact vertex position buffer with any of 284 production actor GLBs. Retopology or encoding differences can prevent a match. See visual-02/geometry-scan.log.
 
 The second textured download group yielded 48 Godot views for 24 GLBs. Four armored silhouettes warrant comparison against the Arcade references. No exact armor identity was established, and the log contains 23 invalid-tangent messages. See armor-export-recheck/visual-03/review.jpg.
+
+The third textured download group yielded 48 Godot views for 24 GLBs. Five armored silhouettes are flagged for comparison, with no confirmed Arcade armor identity. The log contains 24 invalid-tangent messages. See armor-export-recheck/visual-04/review.jpg.
