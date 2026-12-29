@@ -3122,3 +3122,7 @@ Two-angle Godot captures of the six exact files show consistent character silhou
 The three tactical candidates from the six-file comparison passed their role actions in Godot 4.8 on Convoy Crossing. Katana Slash and Mind Spike dealt 7 damage each. First Aid restored 2 HP and cleared bleeding. Each consumed 1 AP and returned to Idle. The mission test checks mounted equipment visibility for the blade and kit. Logs and captures are under `work/tripo-agents/reference-audit/named-originals-current/mission`.
 
 The pending Arcade armor batch has 23 unique references (03 through 25), each with a matching source checksum and a decodable PNG. At the observed armor 02 rates, one generation, retopology and rig pass per model would total 3,220 Tripo credits. The checked queue is under `work/tripo-agents/reference-audit/armor-generation-queue`.
+
+### Arcade Power Armor 03
+
+Tripo job `3c62fa78-1811-4f21-9cf8-a871776d517a` completed H3.5 generation with 1,333,394 triangle faces and then quad retopology with a 10,000 polygon target. The visual check against the loaded full-body reference covered the open helmet, cyan plates and warm accents. Mixamo humanoid rigging remains in progress in Tripo. The observed balance moved from 14,796 to 14,656 credits across the three operations. GLB export and Godot checks are pending.
