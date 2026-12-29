@@ -3016,3 +3016,5 @@ After a forced return to Idle from 90 percent of Shoot, Melee and MedicalAid, al
 On Convoy Crossing in Godot 4.8, the exact production Chrome Medic used First Aid for two HP and cleared bleeding. Hooded Psion dealt seven damage with Mind Spike. Both spent one AP and returned automatically to Idle. Chrome Medic showed and then hid the medical kit. See work/arcade-100-runtime-import/extra-role-actions.
 
 On Convoy Crossing, Veteran Inquisitor, Red Enforcer, Yellow Strike and Redline Runner passed Pistol Shot with their exact production models in Godot 4.8. Each shot spent one AP and dealt four damage. The drawn equipment appeared during Shoot and hid on automatic return to Idle. See work/arcade-100-runtime-import/production-attachments/mission-fire.
+
+The remaining three production Arcade Tripo aliases with drawn pistol nodes also passed Pistol Shot on Convoy Crossing. Psi, Samurai and Twin Blade Adept spent one AP and dealt four damage each. Their pistols showed in Shoot and hid at automatic Idle. Coverage is seven of seven aliases in the named drawn-pistol inventory. See work/arcade-100-runtime-import/production-attachments/mission-fire/remaining.
