@@ -3046,3 +3046,5 @@ The next six Arcade review squads covered male entries 41 through 50 and female 
 All 100 Arcade review agents now have Convoy Crossing captures. The audit verified 100 distinct exact aliases, 25 depth-picking passes, and 400 decoded 1920 x 1080 frames for Walk, CoverStudy, Shoot and Melee at 40 percent of each clip. See work/arcade-100-runtime-import/review-tactical/capture-index.csv and batch-17-25-review.jpg.
 
 The local Arcade playable-model evidence register joins 125 entries by ID and hash. It links the 100 humanoid review GLBs to their sampled cycles and tactical captures, records the Armor 01 production alias and identifies the 24 armor references still awaiting export. Artistic acceptance remains unverified. See work/arcade-100-runtime-import/arcade-agent-evidence.csv.
+
+The 100 exact Arcade review models now have two Idle views paired with their source portraits in ten comparison sheets. The first ten were inspected. The red collar on entry 05 and red hair and violet accents on 09 remain readable; the cyan lighting around entry 07 is muted on the gray model. See work/arcade-100-runtime-import/portrait-visual-audit/idle.
