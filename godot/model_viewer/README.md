@@ -3042,3 +3042,5 @@ Three more Arcade review squads loaded by exact alias on Convoy Crossing. Agents
 Arcade review agents 17 through 40 loaded by exact alias on Convoy Crossing and produced 96 decoded action frames across six squads. The review set now has 160 tactical captures for 40 of 100 agents. See work/arcade-100-runtime-import/review-tactical/batch-05-10-review.jpg.
 
 The next six Arcade review squads covered male entries 41 through 50 and female entries 01 through 14. They loaded by exact alias and produced 96 decoded action frames on Convoy Crossing in Godot 4.8. Coverage reached 64 of 100 review agents with 256 tactical captures. See work/arcade-100-runtime-import/review-tactical/batch-11-16-review.jpg.
+
+All 100 Arcade review agents now have Convoy Crossing captures. The audit verified 100 distinct exact aliases, 25 depth-picking passes, and 400 decoded 1920 x 1080 frames for Walk, CoverStudy, Shoot and Melee at 40 percent of each clip. See work/arcade-100-runtime-import/review-tactical/capture-index.csv and batch-17-25-review.jpg.
