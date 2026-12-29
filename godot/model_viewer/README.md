@@ -3116,3 +3116,5 @@ Across nine Shoot phases, all eleven rifle primitives produced zero edge crossin
 The two exact armor 02 IK candidates passed the Godot 4.8 catalogue cycle test with 24 clips and 408 sampled poses. Skeleton and attachment transforms were finite. The test evidence and the candidate hashes are under `work/tripo-agents/power-armor-02/grip/full-cycle`.
 
 Godot 4.8 loaded the three archived Tripo deliveries (Street Medic, Neon Blade, Psi Doctor) and their three tactical counterparts (F21, F20, F43). Each had one skeleton, one bound mesh and all twelve expected clips. Nine samples per clip yielded 648 finite poses across the six files. Input checksums and test evidence are under `work/tripo-agents/reference-audit/named-originals-current`.
+
+Two-angle Godot captures of the six exact files show consistent character silhouettes and palettes within each pair. The tactical Street Medic adds the green medical kit and the tactical Neon Blade adds the cyan blade. The Psi Doctor pair appears consistent across both views. The sheet is under `work/tripo-agents/reference-audit/named-originals-current/visual/review.jpg`.
