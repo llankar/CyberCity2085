@@ -2928,3 +2928,7 @@ have no named muzzle node in their audited GLBs.
 The Godot 4.8 tactical loader recognized all eight declared muzzle
 markers across the 13 hash-verified enemy candidates. The three
 firing candidates without a marker still need an attachment.
+
+The tactical regression resolved 64 of 65 expected actions across the
+13 exact animated enemy candidates. Its single failure is Skull Helm
+Heavy fire, which stays on Idle until the Shoot clip is supplied.
