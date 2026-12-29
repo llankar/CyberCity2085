@@ -3060,3 +3060,5 @@ On review agent 42, the head bone's local up axis was about 25 degrees from vert
 All 100 review agents showed a head-up-axis angle more than 15 degrees larger in Idle than in Walk at both sampled times. Godot 4.8 also passed all 1,200 clip checks. See work/arcade-100-runtime-import/review-cycles/head-orientation/angles.csv.
 
 The same Idle versus Walk head-angle difference was measured on all 27 exact production Tripo models. The Idle angle exceeded Walk by more than 15 degrees at both sampled times. Godot 4.8 passed all 324 clip checks. See work/arcade-100-runtime-import/production-cycles/head-orientation/angles.csv.
+
+The head and neck rotation track audit covers Idle and Walk across 127 hash-verified review and production GLBs. The largest identical Idle Head track groups cover 41 of 100 review agents and 10 of 27 production aliases. Different hashes can still produce equivalent poses. See head-track-hashes.csv in the review-cycles/head-orientation evidence directory.
