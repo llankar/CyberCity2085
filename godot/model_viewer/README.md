@@ -2944,3 +2944,7 @@ views are available as proportion references.
 The pending Arcade armor portrait notes record face visibility, colors
 and lighting for each of the 24 slots. The notes preserve the input
 portrait hashes and flag the lower body as outside the reference frame.
+
+Arcade armor 02 has a full-body 2D front A-pose reference derived from
+its portrait. The lower-body design is extrapolated. It is a reference
+for a future model generation run.
