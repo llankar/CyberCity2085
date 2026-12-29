@@ -3056,3 +3056,5 @@ The tactical loader resolved all eight review GLBs flagged for viewer Idle equip
 Ten close-up Idle views document five flagged review models. Male 42 retains his glasses and collar, with the head angled downward. Male 15 has orange hair where the portrait shows dark hair. See work/arcade-100-runtime-import/portrait-visual-audit/head-review/review.jpg.
 
 On review agent 42, the head bone's local up axis was about 25 degrees from vertical in Idle and nearly vertical in Walk. Sampled CoverStudy and Shoot poses had different angles. See the 16 captures and pose log under work/arcade-100-runtime-import/portrait-visual-audit/head-review/pose-42.
+
+All 100 review agents showed a head-up-axis angle more than 15 degrees larger in Idle than in Walk at both sampled times. Godot 4.8 also passed all 1,200 clip checks. See work/arcade-100-runtime-import/review-cycles/head-orientation/angles.csv.
