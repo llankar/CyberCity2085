@@ -3110,3 +3110,5 @@ The intermediate fore-end target passed Convoy Crossing in Godot 4.8 using the e
 Six oblique close-ups of the intermediate grip reveal that the left thumb does not fully close around the fore-end. The candidate remains available for tactical review under its isolated alias. See `work/tripo-agents/power-armor-02/grip/contact-mid/oblique/review.jpg`.
 
 A nine-phase edge intersection audit over two rifle primitives measured 532 and 110 crossings with the left hand for the initial IK trial, compared with 676 and 276 for the intermediate target. Thumb-region crossings increased from zero to eight on one phase. The initial IK trial is the basis for further tuning. The counts measure crossings, without penetration depth. Evidence is under `work/tripo-agents/power-armor-02/grip/contact-audit`.
+
+Across nine Shoot phases, all eleven rifle primitives produced zero edge crossings outside the hand-weighted faces for both IK trials. Finger-region crossings remain subject to adjustment. See `work/tripo-agents/power-armor-02/grip/contact-audit/body.log`.
