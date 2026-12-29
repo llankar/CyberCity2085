@@ -2912,3 +2912,7 @@ The consolidated enemy register joins 127 catalogue IDs with their
 references and available review evidence. It records 13 animated
 candidates, 80 static sources with native albedo checks and expected
 clips, and 34 pending Tripo exports.
+
+Twelve of the 13 audited animated enemy GLBs contain every clip named
+by the tactical regression. Skull Helm Heavy is missing Shoot. Its
+Melee clip was previously exercised in a melee fixture.
