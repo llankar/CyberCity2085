@@ -2903,3 +2903,7 @@ inventory is under work/enemy-reference-93-native.
 Five Corp 37 armored enemy review GLBs passed native Godot 4.8
 albedo texture checks on all five imported surfaces. The remaining
 75 source GLBs have only the structural material audit so far.
+
+All 80 pending rig source GLBs now pass the Godot 4.8 native albedo
+import check, covering 80 surfaces. Rigged exports and visual material
+acceptance remain separate checks.
