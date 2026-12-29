@@ -2940,3 +2940,7 @@ in helmets, faces and finishes. Most portraits show the upper body.
 The local reference search found no exact full-body illustration for
 Arcade armor slots 02 through 25. Standard, Heavy and Aegis full-body
 views are available as proportion references.
+
+The pending Arcade armor portrait notes record face visibility, colors
+and lighting for each of the 24 slots. The notes preserve the input
+portrait hashes and flag the lower body as outside the reference frame.
