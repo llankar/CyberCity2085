@@ -3038,3 +3038,5 @@ Godot 4.8 sampled all 12 expected clips on each of the 100 hash-verified Arcade 
 The first four Arcade review agents loaded by exact alias on Convoy Crossing and produced 16 action captures in Godot 4.8. The initial isolated catalogue lacked the deployment VTOL and enemy grunt. Restoring those production dependencies let the original capture script pass, including depth picking. See work/arcade-100-runtime-import/review-tactical/batch-01.
 
 Three more Arcade review squads loaded by exact alias on Convoy Crossing. Agents 05 through 16 produced 48 decoded action frames at 1920 x 1080 in Godot 4.8. The review set now has tactical captures for 16 of 100 agents. See work/arcade-100-runtime-import/review-tactical/batch-02-04-review.jpg.
+
+Arcade review agents 17 through 40 loaded by exact alias on Convoy Crossing and produced 96 decoded action frames across six squads. The review set now has 160 tactical captures for 40 of 100 agents. See work/arcade-100-runtime-import/review-tactical/batch-05-10-review.jpg.
