@@ -2883,3 +2883,7 @@ candidates are now linked to their catalogue IDs.
 The local enemy scan checked 923 GLBs. Of these, 653 paths contain
 animation and skinning, including variants and copies. None of the
 animated paths matches the 80 outstanding IDs by name.
+
+Exact identifier searches found no references to the remaining 80 enemy
+IDs in the checked review scenario JSON or scripts. Historical log matches
+are retained separately for provenance checks.
