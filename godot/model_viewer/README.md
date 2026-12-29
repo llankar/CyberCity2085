@@ -2887,3 +2887,7 @@ animated paths matches the 80 outstanding IDs by name.
 Exact identifier searches found no references to the remaining 80 enemy
 IDs in the checked review scenario JSON or scripts. Historical log matches
 are retained separately for provenance checks.
+
+The remaining 80 static enemy review exports share no exact packed
+POSITION buffer or embedded image with the 653 scanned animated paths.
+Geometry or texture changes can prevent a byte-for-byte match.
