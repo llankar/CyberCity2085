@@ -2916,3 +2916,7 @@ clips, and 34 pending Tripo exports.
 Twelve of the 13 audited animated enemy GLBs contain every clip named
 by the tactical regression. Skull Helm Heavy is missing Shoot. Its
 Melee clip was previously exercised in a melee fixture.
+
+Skull Helm Heavy is selected for the Raider heavy role in the encounter
+generator. The current mission rules use ranged attacks for that role,
+so its review GLB still needs a Shoot clip.
