@@ -2891,3 +2891,7 @@ are retained separately for provenance checks.
 The remaining 80 static enemy review exports share no exact packed
 POSITION buffer or embedded image with the 653 scanned animated paths.
 Geometry or texture changes can prevent a byte-for-byte match.
+
+The tactical regression expects Idle, Walk, Hit and Death for each of
+the 80 unmatched enemy review IDs, plus 53 Shoot, seven PsiCast and
+20 Melee clips across those IDs. This is the test contract for rig work.
