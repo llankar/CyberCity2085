@@ -3082,3 +3082,5 @@ The three armored leads from visual-02 shared no exact vertex position buffer wi
 The second textured download group yielded 48 Godot views for 24 GLBs. Four armored silhouettes warrant comparison against the Arcade references. No exact armor identity was established, and the log contains 23 invalid-tangent messages. See armor-export-recheck/visual-03/review.jpg.
 
 The third textured download group yielded 48 Godot views for 24 GLBs. Five armored silhouettes are flagged for comparison, with no confirmed Arcade armor identity. The log contains 24 invalid-tangent messages. See armor-export-recheck/visual-04/review.jpg.
+
+Arcade Armor 02 was generated, retopologized and rigged in Tripo for 140 credits total. The 2K GLB imported in Godot 4.8 with one skinned mesh and 25,929 triangles. The export contains no animation clips. See work/tripo-agents/power-armor-02 for the hash, native import log and screenshot.
