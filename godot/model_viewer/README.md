@@ -2895,3 +2895,7 @@ Geometry or texture changes can prevent a byte-for-byte match.
 The tactical regression expects Idle, Walk, Hit and Death for each of
 the 80 unmatched enemy review IDs, plus 53 Shoot, seven PsiCast and
 20 Melee clips across those IDs. This is the test contract for rig work.
+
+All 80 static enemy sources in the pending rig set have embedded images
+and a declared base-color texture on every primitive. The material
+inventory is under work/enemy-reference-93-native.
