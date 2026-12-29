@@ -2839,3 +2839,8 @@ Godot rendered 26 GLBs for the remaining 13 Arcade body comparisons.
 Nine pairs share a recognizable appearance. M14, M16, M49 and F06
 show distinct models between their current role-gated binding and
 review candidate. Both exports are recorded for integration review.
+
+The eight same-body Arcade pairs also share the main mesh attribute and
+index buffers, embedded images and animation samples. The mesh changes
+are on pistols or katanas in seven pairs and the Chrome Medic case or
+lid in one pair. Transforms and material settings were outside this check.
