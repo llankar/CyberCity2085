@@ -2867,3 +2867,7 @@ and 635 action selections.
 The 93 enemy review GLBs match their recorded preview hashes and all 93
 preview files are present. Each review GLB differs from its raw Tripo
 archive and catalogue reference. See work/enemy-reference-93-native/review-lineage.csv.
+
+The 93 enemy preview GLBs are the static review set. None has a
+skinned mesh linked to a rig. Separate animated candidates require
+their own coverage inventory.
