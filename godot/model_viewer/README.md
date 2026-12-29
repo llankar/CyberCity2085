@@ -2849,3 +2849,8 @@ The six exact Neon Blade, Street Medic and Psi Doctor exports passed all
 54 native tactical clip selections. Their embedded images match in each
 pair, while all 12 animation data sets differ. Playback comparison is
 still needed to distinguish visual changes from encoding differences.
+
+Both exact revisions of Neon Blade, Street Medic and Psi Doctor passed
+their signature actions in rendered Convoy Crossing. Each returned to
+Idle, and midpoint captures show no obvious tactical-scale difference.
+The close-up grip and artistic acceptance remain open.
