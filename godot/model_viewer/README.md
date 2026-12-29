@@ -3068,3 +3068,5 @@ Joining Idle angles with Head and Neck track hashes produced 42 distinct track p
 A filename audit found no GLB named for Arcade armor entries 02 through 25 among 198 runtime and 4,304 agent review paths. The preserved library path was absent. This does not identify exports stored under unrelated filenames. See work/arcade-100-runtime-import/armor-export-recheck/run.log.
 
 The 198 GLBs in the local downloads-import library were checked for Arcade armor IDs in their JSON metadata. No match for armor entries 02 through 25 was found. Generic filenames and metadata still require provenance or visual comparison. See armor-export-recheck/download-metadata.csv.
+
+Joining the download transfer hashes with the catalogue and review provenance registers matched 34 of 198 paths to at least one known ID. The other 164 remain unresolved, and none matched armor entries 02 through 25. This join used recorded transfer hashes. See armor-export-recheck/provenance.csv.
