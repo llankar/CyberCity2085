@@ -3114,3 +3114,5 @@ A nine-phase edge intersection audit over two rifle primitives measured 532 and 
 Across nine Shoot phases, all eleven rifle primitives produced zero edge crossings outside the hand-weighted faces for both IK trials. Finger-region crossings remain subject to adjustment. See `work/tripo-agents/power-armor-02/grip/contact-audit/body.log`.
 
 The two exact armor 02 IK candidates passed the Godot 4.8 catalogue cycle test with 24 clips and 408 sampled poses. Skeleton and attachment transforms were finite. The test evidence and the candidate hashes are under `work/tripo-agents/power-armor-02/grip/full-cycle`.
+
+Godot 4.8 loaded the three archived Tripo deliveries (Street Medic, Neon Blade, Psi Doctor) and their three tactical counterparts (F21, F20, F43). Each had one skeleton, one bound mesh and all twelve expected clips. Nine samples per clip yielded 648 finite poses across the six files. Input checksums and test evidence are under `work/tripo-agents/reference-audit/named-originals-current`.
