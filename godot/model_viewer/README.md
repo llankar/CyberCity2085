@@ -3004,3 +3004,5 @@ On the exact production GLBs, Neon Blade's katana fittings crossed right-hand-we
 Street Medic's production case intersections outside the carrying-hand region all hit faces dominated by the right thigh bone in the 41-pose audit. The handle hit in 13 poses, latch in four, lid in 13 and case body in 18. The check used the first primitive of each named part and omitted the latch rings. See the medic-regions log in the production grip contact evidence.
 
 Street Medic's production latch rings also crossed right-thigh-weighted faces outside the carrying-hand region in four of 41 sampled poses (104 edge intersections). The five named case parts now have local baseline logs for the adaptation pass.
+
+The production attachment inventory verified the hashes of all 27 Arcade Tripo agent GLBs. Ten contain named Equipment nodes, with 73 of 91 nodes descending from a hand bone in glTF. The other 17 have no matching node name. See work/arcade-100-runtime-import/production-attachments for the per-alias inventory.
