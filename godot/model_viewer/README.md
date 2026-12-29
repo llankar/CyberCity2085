@@ -2854,3 +2854,7 @@ Both exact revisions of Neon Blade, Street Medic and Psi Doctor passed
 their signature actions in rendered Convoy Crossing. Each returned to
 Idle, and midpoint captures show no obvious tactical-scale difference.
 The close-up grip and artistic acceptance remain open.
+
+The existing tactical reference GLBs for the 34 enemy slots without
+Tripo archives passed 34 native imports and 170 action selections in
+Godot 4.8. The Tripo archive count remains 93 of 127.
