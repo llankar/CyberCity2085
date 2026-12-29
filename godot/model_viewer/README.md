@@ -2863,3 +2863,7 @@ The remaining 93 enemy catalogue references passed native import and
 465 action selections in Godot 4.8. All 93 differ by SHA-256 from their
 raw Tripo archives. Together the two reference batches cover 127 imports
 and 635 action selections.
+
+The 93 enemy review GLBs match their recorded preview hashes and all 93
+preview files are present. Each review GLB differs from its raw Tripo
+archive and catalogue reference. See work/enemy-reference-93-native/review-lineage.csv.
