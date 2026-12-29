@@ -3084,3 +3084,5 @@ The second textured download group yielded 48 Godot views for 24 GLBs. Four armo
 The third textured download group yielded 48 Godot views for 24 GLBs. Five armored silhouettes are flagged for comparison, with no confirmed Arcade armor identity. The log contains 24 invalid-tangent messages. See armor-export-recheck/visual-04/review.jpg.
 
 Arcade Armor 02 was generated, retopologized and rigged in Tripo for 140 credits total. The 2K GLB imported in Godot 4.8 with one skinned mesh and 25,929 triangles. The export contains no animation clips. See work/tripo-agents/power-armor-02 for the hash, native import log and screenshot.
+
+Arcade Armor 02 now has twelve CyberCity clips transferred from the Rigify action library. Godot 4.8 loaded all twelve and rendered 108 samples. See work/tripo-agents/power-armor-02 for the animated GLB and native logs.
