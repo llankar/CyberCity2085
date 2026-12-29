@@ -2956,3 +2956,5 @@ Use `Open-ModelViewer.ps1` to launch the viewer. It selects Godot 4.8 when avail
 Arcade armor entries 02 through 04 have front-facing 2D reference sheets in A-pose. The 03 and 04 sheets were decoded at 1024 x 1536 and visually checked for distinct helmet silhouettes and full framing. The source portraits and reference hashes are recorded in work/tripo-agents/reference-audit/arcade-coverage-current/full-body. The lower-body designs are extrapolated from the portraits.
 
 Arcade armor entries 05 through 07 add three full-body references. The 1024 x 1536 PNGs decoded successfully. The review sheet pairs each reference with its portrait and shows distinct cyan visor, open-face helmet and amber visor designs. See power_armor_05-07-review.jpg and the individual hash records in the full-body directory.
+
+Arcade armor entries 08 through 10 add three full-body A-pose references. All three PNGs decoded at 1024 x 1536. The review sheet pairs each with its source portrait and shows distinct gray/yellow, orange/cyan, and green armor cues. See power_armor_08-10-review.jpg and the individual hash records in the full-body directory.
