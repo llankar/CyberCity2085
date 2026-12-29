@@ -3014,3 +3014,5 @@ The tactical loader recorded 819 distinct visibility states across 91 named Equi
 After a forced return to Idle from 90 percent of Shoot, Melee and MedicalAid, all 273 equipment visibility states matched the initial Idle state. Godot 4.8 loaded all 27 aliases and selected all 243 expected clips. This headless check does not exercise the combat timer. See work/arcade-100-runtime-import/production-attachments/transitions.csv.
 
 On Convoy Crossing in Godot 4.8, the exact production Chrome Medic used First Aid for two HP and cleared bleeding. Hooded Psion dealt seven damage with Mind Spike. Both spent one AP and returned automatically to Idle. Chrome Medic showed and then hid the medical kit. See work/arcade-100-runtime-import/extra-role-actions.
+
+On Convoy Crossing, Veteran Inquisitor, Red Enforcer, Yellow Strike and Redline Runner passed Pistol Shot with their exact production models in Godot 4.8. Each shot spent one AP and dealt four damage. The drawn equipment appeared during Shoot and hid on automatic return to Idle. See work/arcade-100-runtime-import/production-attachments/mission-fire.
