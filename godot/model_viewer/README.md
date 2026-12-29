@@ -2871,3 +2871,7 @@ archive and catalogue reference. See work/enemy-reference-93-native/review-linea
 The 93 enemy preview GLBs are the static review set. None has a
 skinned mesh linked to a rig. Separate animated candidates require
 their own coverage inventory.
+
+All 13 files of the historical animated enemy audit still match their
+recorded hashes. Twelve join the static review inventory by exact ID.
+The differently named armored commander candidate needs provenance review.
