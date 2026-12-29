@@ -2924,3 +2924,7 @@ so its review GLB still needs a Shoot clip.
 Eight of the 11 animated enemy firing candidates declare a muzzle
 node. Novatek Hybrid Elite, Sawblade Marauder and Skull Helm Heavy
 have no named muzzle node in their audited GLBs.
+
+The Godot 4.8 tactical loader recognized all eight declared muzzle
+markers across the 13 hash-verified enemy candidates. The three
+firing candidates without a marker still need an attachment.
