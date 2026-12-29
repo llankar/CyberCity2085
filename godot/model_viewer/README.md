@@ -2952,3 +2952,5 @@ for a future model generation run.
 ### Windows viewer startup
 
 Use `Open-ModelViewer.ps1` to launch the viewer. It selects Godot 4.8 when available and passes an explicit log file. In the December 29 startup test, Godot 4.6.3 exited with 0xC0000005 after failing to open the default log. With an explicit writable log, both 4.6.3 and 4.8 ran for 120 graphical frames with the same GLB argument and exited successfully. Prefer 4.8 for this viewer because 4.6.3 also logged shader initialization errors during that run.
+
+Arcade armor entries 02 through 04 have front-facing 2D reference sheets in A-pose. The 03 and 04 sheets were decoded at 1024 x 1536 and visually checked for distinct helmet silhouettes and full framing. The source portraits and reference hashes are recorded in work/tripo-agents/reference-audit/arcade-coverage-current/full-body. The lower-body designs are extrapolated from the portraits.
