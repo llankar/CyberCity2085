@@ -2920,3 +2920,7 @@ Melee clip was previously exercised in a melee fixture.
 Skull Helm Heavy is selected for the Raider heavy role in the encounter
 generator. The current mission rules use ranged attacks for that role,
 so its review GLB still needs a Shoot clip.
+
+Eight of the 11 animated enemy firing candidates declare a muzzle
+node. Novatek Hybrid Elite, Sawblade Marauder and Skull Helm Heavy
+have no named muzzle node in their audited GLBs.
