@@ -2844,3 +2844,8 @@ The eight same-body Arcade pairs also share the main mesh attribute and
 index buffers, embedded images and animation samples. The mesh changes
 are on pistols or katanas in seven pairs and the Chrome Medic case or
 lid in one pair. Transforms and material settings were outside this check.
+
+The six exact Neon Blade, Street Medic and Psi Doctor exports passed all
+54 native tactical clip selections. Their embedded images match in each
+pair, while all 12 animation data sets differ. Playback comparison is
+still needed to distinguish visual changes from encoding differences.
