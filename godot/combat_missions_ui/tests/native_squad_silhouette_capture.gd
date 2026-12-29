@@ -713,6 +713,9 @@ func check_native_picking(combat) -> void:
 	front.global_position += point - ray * front_depth - front_point
 	var world: Vector2 = field._environment_point_to_world(point)
 	var screen: Vector2 = field.get_global_transform_with_canvas() * world
+	# Move gives highlighted ground destinations priority over unit picking.
+	var previous_action: String = combat.selected_action
+	combat.selected_action = "Defend"
 	assert(combat._pick_map_unit(screen) == field._actor_models.p1.token)
 	field._actor_models.p1.token.hide()
 	assert(combat._pick_map_unit(screen) == field._actor_models.p0.token)
@@ -733,6 +736,7 @@ func check_native_picking(combat) -> void:
 		part.hide()
 		part.queue_free()
 	front.position = front_position
+	combat.selected_action = previous_action
 	for model in hidden:
 		model.show()
 	print("NATIVE_DEPTH_PICK_PASS")
