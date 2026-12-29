@@ -2964,3 +2964,5 @@ Arcade armor entries 11 through 13 add three full-body A-pose references. All th
 Arcade armor entries 14 through 17 add four full-body A-pose references. All four PNGs decoded at 1024 x 1536. The review sheet pairs each reference with its portrait to check contrasting armor colors and visor visibility. See power_armor_14-17-review.jpg and the individual hash records in the full-body directory.
 
 Arcade armor entries 18 through 21 add four full-body A-pose references decoded at 1024 x 1536. The review sheet pairs each reference with its portrait to verify face visibility, helmet details and lighting colors. Lower-body parts are extrapolated. See power_armor_18-21-review.jpg and the individual hash records in the full-body directory.
+
+Arcade armor entries 22 through 25 complete the 2D reference set for entries 02 through 25. All 24 references decoded at 1024 x 1536 and have distinct file hashes. The local full-body directory contains reference-inventory.csv pairing each reference with its original portrait and power_armor_22-25-review.jpg showing the final four comparisons. The 3D exports and native Godot checks for these entries remain pending.
