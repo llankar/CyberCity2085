@@ -70,10 +70,12 @@ def shoot_transforms(actor, tracks, frame):
     return world
 
 
-def fit_arm(actor, tracks, side, target):
+def fit_arm(actor, tracks, side, target, *, joint_names=None):
     doc = actor.doc
     names = {node["name"]: i for i, node in enumerate(doc["nodes"])}
-    shoulder, elbow, hand, clavicle = (names[f"{key}_{side}"] for key in ("upperarm", "lowerarm", "hand", "clavicle"))
+    if joint_names is None:
+        joint_names = tuple(f"{key}_{side}" for key in ("upperarm", "lowerarm", "hand", "clavicle"))
+    shoulder, elbow, hand, clavicle = (names[name] for name in joint_names)
     joints = shoulder, elbow, hand
     source_times = tracks[shoulder, "rotation"][1]
     if any(tracks[joint, "rotation"][1] != source_times for joint in joints):
