@@ -2899,3 +2899,7 @@ the 80 unmatched enemy review IDs, plus 53 Shoot, seven PsiCast and
 All 80 static enemy sources in the pending rig set have embedded images
 and a declared base-color texture on every primitive. The material
 inventory is under work/enemy-reference-93-native.
+
+Five Corp 37 armored enemy review GLBs passed native Godot 4.8
+albedo texture checks on all five imported surfaces. The remaining
+75 source GLBs have only the structural material audit so far.
