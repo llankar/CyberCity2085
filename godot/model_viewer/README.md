@@ -3092,3 +3092,7 @@ Arcade Armor 02 was inspected across 30 animation poses. The isolated tactical i
 The Arcade Armor 02 review GLB now carries the existing Vanguard long prop and WeaponMuzzle on its right hand. Godot 4.8 resolved the socket and all seven tactical action mappings. Mission aim and grip alignment remain to be checked. See work/tripo-agents/power-armor-02/tactical/equipped.log.
 
 The equipped Arcade Armor 02 candidate walked two cells for two AP and fired Rifle Burst for seven damage at one AP on Convoy Crossing in Godot 4.8. The shot trace was visible. The test handoff used a fallback HUD portrait and does not verify hand contact. See work/tripo-agents/power-armor-02/mission.
+
+### Vérification en mission de l’armure 02
+
+La mission Convoy Crossing a chargé le GLB équipé et affiché le portrait Arcade `power_armor_02.png`. Walk coûte 2 PA et Rifle Burst coûte 1 PA pour 7 dégâts dans cet essai. Les captures locales `work/tripo-agents/power-armor-02/grip/review.jpg` couvrent trois instants de Shoot vus sous deux angles. La prise de la main d’appui et des pouces reste à valider avant intégration.
