@@ -2858,3 +2858,8 @@ The close-up grip and artistic acceptance remain open.
 The existing tactical reference GLBs for the 34 enemy slots without
 Tripo archives passed 34 native imports and 170 action selections in
 Godot 4.8. The Tripo archive count remains 93 of 127.
+
+The remaining 93 enemy catalogue references passed native import and
+465 action selections in Godot 4.8. All 93 differ by SHA-256 from their
+raw Tripo archives. Together the two reference batches cover 127 imports
+and 635 action selections.
