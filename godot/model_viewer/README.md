@@ -2879,3 +2879,7 @@ The differently named armored commander candidate needs provenance review.
 The recentered armored commander matches the mission fixture GLB named
 enemy_corp_37_power_armor_commander by SHA-256. All 13 audited animated
 candidates are now linked to their catalogue IDs.
+
+The local enemy scan checked 923 GLBs. Of these, 653 paths contain
+animation and skinning, including variants and copies. None of the
+animated paths matches the 80 outstanding IDs by name.
