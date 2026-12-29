@@ -2907,3 +2907,8 @@ albedo texture checks on all five imported surfaces. The remaining
 All 80 pending rig source GLBs now pass the Godot 4.8 native albedo
 import check, covering 80 surfaces. Rigged exports and visual material
 acceptance remain separate checks.
+
+The consolidated enemy register joins 127 catalogue IDs with their
+references and available review evidence. It records 13 animated
+candidates, 80 static sources with native albedo checks and expected
+clips, and 34 pending Tripo exports.
