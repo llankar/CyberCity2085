@@ -3006,3 +3006,5 @@ Street Medic's production case intersections outside the carrying-hand region al
 Street Medic's production latch rings also crossed right-thigh-weighted faces outside the carrying-hand region in four of 41 sampled poses (104 edge intersections). The five named case parts now have local baseline logs for the adaptation pass.
 
 The production attachment inventory verified the hashes of all 27 Arcade Tripo agent GLBs. Ten contain named Equipment nodes, with 73 of 91 nodes descending from a hand bone in glTF. The other 17 have no matching node name. See work/arcade-100-runtime-import/production-attachments for the per-alias inventory.
+
+Godot 4.8 resolved all 91 named Equipment nodes under BoneAttachment3D through the tactical loader. The resolved bones were right hand (72), left hand (one) and hips (18). All 27 exact aliases loaded and selected 243 action clips. See work/arcade-100-runtime-import/production-attachments/native.csv and native.log.
