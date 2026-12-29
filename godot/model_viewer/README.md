@@ -3088,3 +3088,5 @@ Arcade Armor 02 was generated, retopologized and rigged in Tripo for 140 credits
 Arcade Armor 02 now has twelve CyberCity clips transferred from the Rigify action library. Godot 4.8 loaded all twelve and rendered 108 samples. See work/tripo-agents/power-armor-02 for the animated GLB and native logs.
 
 Arcade Armor 02 was inspected across 30 animation poses. The isolated tactical import loaded the exact candidate and selected seven armor actions, but failed the firing socket requirement. See work/tripo-agents/power-armor-02/sequence/review.jpg and tactical/run.log.
+
+The Arcade Armor 02 review GLB now carries the existing Vanguard long prop and WeaponMuzzle on its right hand. Godot 4.8 resolved the socket and all seven tactical action mappings. Mission aim and grip alignment remain to be checked. See work/tripo-agents/power-armor-02/tactical/equipped.log.
