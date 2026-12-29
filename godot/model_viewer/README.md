@@ -3034,3 +3034,5 @@ The seven production pistol models were sampled at nine Shoot phases for unsigne
 All 63 sampled Shoot poses across the seven production pistol models had frame-edge intersections with hand-weighted faces. None hit faces outside the hand region. Peak counts ranged from 30 to 180 per pose. The check covered the most-indexed primitive of the pistol frame. See work/arcade-100-runtime-import/production-attachments/mission-fire/grips/summary.csv.
 
 Godot 4.8 sampled all 12 expected clips on each of the 100 hash-verified Arcade review GLBs. The test passed 1,200 clips and 20,400 poses with finite bone and attachment transforms and motion in non-idle clips. See work/arcade-100-runtime-import/review-cycles for exact model paths and results.
+
+The first four Arcade review agents loaded by exact alias on Convoy Crossing and produced 16 action captures in Godot 4.8. The initial isolated catalogue lacked the deployment VTOL and enemy grunt. Restoring those production dependencies let the original capture script pass, including depth picking. See work/arcade-100-runtime-import/review-tactical/batch-01.
