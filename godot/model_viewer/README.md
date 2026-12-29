@@ -3132,3 +3132,5 @@ The agent production inventory contains 127 identities: 100 Arcade humanoids, 25
 The production inventory has 398 distinct entries across four families: 127 agents, 127 non-robotic enemies, 83 robots, and 61 vehicles. The robot scope includes 45 Arcade recruits and 38 combat catalogue identities. The vehicle scope includes 21 ground vehicles, 20 active aircraft, and 20 aircraft wreck variants. The joined inventory and reference-path checks are under `work/tripo-agents/reference-audit/production-catalogue.csv`.
 
 Armor 03 finished Mixamo rigging at 14,363 reported quad faces and 12,879 vertices. A 2K GLB export with the skeleton enabled was submitted and remains in Tripo's export queue. The credit balance stayed at 14,656.
+
+The armor 03 export downloaded successfully. The archived 7,687,012-byte GLB matches the downloaded file by SHA-256. Godot 4.8 loaded one skinned mesh with 25,381 triangles and zero authored clips. The native capture and log are under `work/tripo-agents/power-armor-03`.
