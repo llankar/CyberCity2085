@@ -2829,3 +2829,8 @@ Of 24 nonmatching Arcade production GLBs, eight share the exact main
 skinned POSITION buffer with their review candidate. Sixteen differ.
 The result distinguishes body position data only and does not establish
 visual identity, rig or material equivalence.
+
+Twelve Godot 4.8 views compared the exact production and review exports
+of Neon Blade, Street Medic and Psi Doctor. Each pair depicts the same
+character at this framing despite different body position buffers. The
+comparison does not select an animation or geometry revision.
