@@ -3126,3 +3126,5 @@ The pending Arcade armor batch has 23 unique references (03 through 25), each wi
 ### Arcade Power Armor 03
 
 Tripo job `3c62fa78-1811-4f21-9cf8-a871776d517a` completed H3.5 generation with 1,333,394 triangle faces and then quad retopology with a 10,000 polygon target. The visual check against the loaded full-body reference covered the open helmet, cyan plates and warm accents. Mixamo humanoid rigging remains in progress in Tripo. The observed balance moved from 14,796 to 14,656 credits across the three operations. GLB export and Godot checks are pending.
+
+The agent production inventory contains 127 identities: 100 Arcade humanoids, 25 Arcade armor entries, and the separate Aegis and Heavy variants. The 28 catalogue aliases linked to Arcade entries count once. All 127 reference paths were checked. See `work/tripo-agents/reference-audit/agent-identities.csv`.
