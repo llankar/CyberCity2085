@@ -2834,3 +2834,8 @@ Twelve Godot 4.8 views compared the exact production and review exports
 of Neon Blade, Street Medic and Psi Doctor. Each pair depicts the same
 character at this framing despite different body position buffers. The
 comparison does not select an animation or geometry revision.
+
+Godot rendered 26 GLBs for the remaining 13 Arcade body comparisons.
+Nine pairs share a recognizable appearance. M14, M16, M49 and F06
+show distinct models between their current role-gated binding and
+review candidate. Both exports are recorded for integration review.
