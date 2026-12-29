@@ -3054,3 +3054,5 @@ All ten portrait comparison sheets were visually inspected. Twelve follow-up obs
 The tactical loader resolved all eight review GLBs flagged for viewer Idle equipment. Seven named blades and two medical cases were hidden in Idle and visible only in their corresponding sampled action. All 81 visibility observations matched in Godot 4.8. See work/arcade-100-runtime-import/portrait-visual-audit/tactical-props.
 
 Ten close-up Idle views document five flagged review models. Male 42 retains his glasses and collar, with the head angled downward. Male 15 has orange hair where the portrait shows dark hair. See work/arcade-100-runtime-import/portrait-visual-audit/head-review/review.jpg.
+
+On review agent 42, the head bone's local up axis was about 25 degrees from vertical in Idle and nearly vertical in Walk. Sampled CoverStudy and Shoot poses had different angles. See the 16 captures and pose log under work/arcade-100-runtime-import/portrait-visual-audit/head-review/pose-42.
