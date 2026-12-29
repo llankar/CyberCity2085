@@ -2948,3 +2948,7 @@ portrait hashes and flag the lower body as outside the reference frame.
 Arcade armor 02 has a full-body 2D front A-pose reference derived from
 its portrait. The lower-body design is extrapolated. It is a reference
 for a future model generation run.
+
+### Windows viewer startup
+
+Use `Open-ModelViewer.ps1` to launch the viewer. It selects Godot 4.8 when available and passes an explicit log file. In the December 29 startup test, Godot 4.6.3 exited with 0xC0000005 after failing to open the default log. With an explicit writable log, both 4.6.3 and 4.8 ran for 120 graphical frames with the same GLB argument and exited successfully. Prefer 4.8 for this viewer because 4.6.3 also logged shader initialization errors during that run.
