@@ -3250,3 +3250,5 @@ Palm-to-rifle measurements show that the 36 mm offset on Armor 15 and 18 increas
 Armor 23 support-arm IK reduced the minimum sampled mid-shot palm gap from 19.8 mm to 7.9 mm without adding left-hand or body crossings. Godot 4.8 passed all twelve clips and rendered six close views. Tactical review remains open.
 
 Armor 23 with the adjusted support hand passed the Convoy Crossing Walk and Shoot scenario. Applying the same approach on Armor 15 and 18 reduced mid-shot palm clearance. Godot 4.8 passed all twelve clips on each trial.
+
+Armor 15 and 18 support-hand trials each passed the portable checks and Convoy Crossing Walk and Shoot with matching GLB hashes. Tactical views show the muzzle flash and tracer. Fine finger contact and exact Arcade HUD portraits remain open.
