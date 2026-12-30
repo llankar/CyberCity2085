@@ -3344,3 +3344,5 @@ Corpse Soldier finished generation in Tripo. Starver Elite entered the H3.5 queu
 Starver Commander finished generation in Tripo. Starver Grunt entered the H3.5 queue with an archived T-pose reference and a verified 60-credit debit.
 
 Starver Elite finished generation in Tripo. Starver Heavy, the last unsubmitted enemy, entered the H3.5 queue with an archived T-pose reference and a verified 60-credit debit.
+
+The Tripo robot generation queue is fixed at 40 entries in tripo_robot_queue.csv. It retains all 38 combat catalogue robots and includes robot_01 and robot_02 from Arcade recruitment. All 40 source paths were verified.
