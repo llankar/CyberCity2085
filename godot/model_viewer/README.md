@@ -3252,3 +3252,5 @@ Armor 23 support-arm IK reduced the minimum sampled mid-shot palm gap from 19.8 
 Armor 23 with the adjusted support hand passed the Convoy Crossing Walk and Shoot scenario. Applying the same approach on Armor 15 and 18 reduced mid-shot palm clearance. Godot 4.8 passed all twelve clips on each trial.
 
 Armor 15 and 18 support-hand trials each passed the portable checks and Convoy Crossing Walk and Shoot with matching GLB hashes. Tactical views show the muzzle flash and tracer. Fine finger contact and exact Arcade HUD portraits remain open.
+
+Armor 15, 18 and 23 tactical review handoffs supply their exact Arcade portraits. Godot checks the loaded HUD texture against the corresponding PNG pixels in both Walk and Shoot scenarios.
