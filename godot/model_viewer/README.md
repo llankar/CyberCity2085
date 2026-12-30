@@ -3314,3 +3314,5 @@ Gasmask entered H3.5 generation in Partage uniquement. Pack Leader remained queu
 Famine Bloater entered H3.5 generation in Partage uniquement. Pack Leader and Gasmask remained queued on their existing jobs. The observed balance is 10,016 credits.
 
 Bone Sprinter entered H3.5 generation in Partage uniquement. Pack Leader and Gasmask reached 99 percent, and Famine Bloater remained queued. The observed balance is 9,956 credits.
+
+Pack Leader, Gasmask and Bone Sprinter completed Tripo generation. Chained entered generation in Partage uniquement. Famine Bloater remained at 99 percent. The observed balance is 9,896 credits.
