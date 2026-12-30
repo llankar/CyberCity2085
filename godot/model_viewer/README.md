@@ -3140,3 +3140,5 @@ The source archive check matched recorded SHA-256 values for 105 of 127 agent id
 Chrome DevTools MCP uploaded the checked Arcade references for Armor 04 and Armor 05. Armor 04 finished generation and entered the quad retopology queue. Armor 05 generation is active in a separate tab. Both retain Tripo's Partage uniquement setting. The observed balance is 14,476 credits after 120 credits for Armor 04 and 60 for Armor 05. Rigging and exports are pending.
 
 Armor 04 completed quad retopology and Mixamo rigging. The 2K GLB export with the skeleton is pending download. Armor 05 completed generation and quad retopology, and its Mixamo rig is active. The observed balance is 14,376 credits after 140 credits per model.
+
+Armor 04 and Armor 05 downloaded as 2K GLBs with Mixamo skeletons. The archived copies match the download hashes. Both passed Godot 4.8 import with one skinned mesh and zero clips, at 24,496 and 23,998 triangles respectively. Armor 06 generation is active. The observed balance is 14,316 credits.
