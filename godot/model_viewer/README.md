@@ -3306,3 +3306,5 @@ Hooded Knife completed Tripo generation. Hospital Gown entered H3.5 generation i
 Hospital Gown completed Tripo generation. Ash Burned entered H3.5 generation in Partage uniquement. Crawler remained at 99 percent. The observed balance is 10,256 credits.
 
 Crawler and Ash Burned completed Tripo generation. Riot Armor entered H3.5 generation in Partage uniquement. The observed balance is 10,196 credits.
+
+Riot Armor completed Tripo generation. Pack Leader entered H3.5 generation in Partage uniquement. The observed balance is 10,136 credits.
