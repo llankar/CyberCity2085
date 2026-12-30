@@ -3270,3 +3270,5 @@ The geometry review sampled 3,128 poses from the exact Armor 03 through 25 revie
 Native Convoy Crossing mesh sampling confirmed that both CoverStudy and terminal Death dip below the tactical ground plane on Armor 03, 09, 19 and 24. The 272 native measurements were captured after frame rendering so the skin cache reflects the sampled pose.
 
 Armor 03, 09, 19 and 24 grounding trials adjust the hips translation in CoverStudy and Death. All 48 clips passed Godot 4.8 validation. The terminal poses are within 0.7 mm of the tactical ground plane. Transition and visual contact review remain open.
+
+The four grounding trials passed the seeded enemy phase with native guard, hit and death transitions on the exact corrected GLBs. The defeat panel partly covers the fall capture. Side views are needed for visible ground contact.
