@@ -3230,3 +3230,5 @@ Armor 03 left-hand Shoot IK reduced the maximum sampled wrist-target error from 
 Armor 03 left-hand IK passed Walk and Shoot in Convoy Crossing, but the nine-phase rifle geometry audit found more crossings than the original mount. The IK trial remains under review.
 
 Armor 03 wrist-target sweeps evaluated eight placements across nine Shoot phases. The lowest trial count was 736 hand crossings and zero body crossings. The original mount remains the tactical review candidate.
+
+Armor 03 wrist-roll trials isolated the left and right hand crossings across nine Shoot phases. The best roll reduced the adjusted left-hand count from 322 to 266. The original mount measured 250 left-hand and 414 right-hand crossings. The right-hand mount requires review.
