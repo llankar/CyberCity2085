@@ -3284,3 +3284,5 @@ Tripo generation resumed in Partage uniquement. Harpoon Gunner completed generat
 Cyber Jaw completed Tripo generation. Banner Carrier entered H3.5 generation in Partage uniquement using its new T-pose reference. The banner will be attached separately. The observed balance is 10,916 credits.
 
 Banner Carrier completed Tripo generation. Oil Mechanic entered H3.5 generation in Partage uniquement from its T-pose reference. The observed balance is 10,856 credits.
+
+Oil Mechanic completed Tripo generation. Twin Axe entered H3.5 generation in Partage uniquement from its T-pose reference. The observed balance is 10,796 credits.
