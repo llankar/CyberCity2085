@@ -3176,3 +3176,5 @@ Armor 17 retopology remains active. Armor 18 and 19 completed generation and ent
 Armor 17 completed its Mixamo rig and started a 2K GLB export with the skeleton. Armor 18 and 19 completed retopology and require pose review before rigging. Armor 20 completed generation and is in quad retopology. The observed balance is 12,376 credits.
 
 Armor 17 passed Godot 4.8 import of the exact 2K Tripo export with one skinned mesh and 23,849 triangles. Armor 20 entered Mixamo rigging and Armor 21 generation was submitted. The observed balance is 12,296 credits.
+
+Armor 22 generation is active in Tripo with the verified reference and Partage uniquement. Armor 20 rigging and Armor 21 generation remain queued. The observed balance is 12,236 credits.
