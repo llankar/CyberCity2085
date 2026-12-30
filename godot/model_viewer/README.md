@@ -3278,3 +3278,5 @@ All 23 Armor 03 through 25 grounding candidates passed the 12-clip test. Native 
 All 23 grounded Arcade armor candidates passed the enemy-phase review. The owner capped Tripo robot production at 40 models across all factions and prioritized the outstanding generation queue before further adaptations.
 
 The remaining enemy generation queue has 34 unique catalogue identifiers with decoded and hashed source illustrations. The Harpoon Gunner T-pose reference is ready. Tripo currently presents a human verification page before submission.
+
+Tripo generation resumed in Partage uniquement. Harpoon Gunner completed generation and Cyber Jaw entered generation from its new T-pose reference. The observed balance is 10,976 credits.
