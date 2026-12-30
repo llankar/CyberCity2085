@@ -3258,3 +3258,5 @@ Armor 15, 18 and 23 tactical review handoffs supply their exact Arcade portraits
 Armor 03 through 25 passed 46 exact Arcade HUD portrait pixel comparisons across the Godot Walk and Shoot review missions. The review handoffs do not establish production catalogue integration.
 
 Armor 03 through 25 passed the Servo Punch mission check in Convoy Crossing with native Melee playback, one action point spent and nine damage on every model. Visual strike contact remains open.
+
+Armor 03 through 25 passed the mission review for Defend, Hit, return to cover, exit to Idle and the terminal Death pose. The review injects deterministic impacts to exercise presentation and saves three captures per model.
