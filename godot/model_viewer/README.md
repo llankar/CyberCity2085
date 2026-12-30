@@ -3316,3 +3316,5 @@ Famine Bloater entered H3.5 generation in Partage uniquement. Pack Leader and Ga
 Bone Sprinter entered H3.5 generation in Partage uniquement. Pack Leader and Gasmask reached 99 percent, and Famine Bloater remained queued. The observed balance is 9,956 credits.
 
 Pack Leader, Gasmask and Bone Sprinter completed Tripo generation. Chained entered generation in Partage uniquement. Famine Bloater remained at 99 percent. The observed balance is 9,896 credits.
+
+Chained and Famine Bloater completed Tripo generation. Sewer Wretch entered generation in Partage uniquement from its crouching pose reference. The observed balance is 9,836 credits.
