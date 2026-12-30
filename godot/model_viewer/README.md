@@ -3282,3 +3282,5 @@ The remaining enemy generation queue has 34 unique catalogue identifiers with de
 Tripo generation resumed in Partage uniquement. Harpoon Gunner completed generation and Cyber Jaw entered generation from its new T-pose reference. The observed balance is 10,976 credits.
 
 Cyber Jaw completed Tripo generation. Banner Carrier entered H3.5 generation in Partage uniquement using its new T-pose reference. The banner will be attached separately. The observed balance is 10,916 credits.
+
+Banner Carrier completed Tripo generation. Oil Mechanic entered H3.5 generation in Partage uniquement from its T-pose reference. The observed balance is 10,856 credits.
