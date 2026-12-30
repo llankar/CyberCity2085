@@ -3234,3 +3234,5 @@ Armor 03 wrist-target sweeps evaluated eight placements across nine Shoot phases
 Armor 03 wrist-roll trials isolated the left and right hand crossings across nine Shoot phases. The best roll reduced the adjusted left-hand count from 322 to 266. The original mount measured 250 left-hand and 414 right-hand crossings. The right-hand mount requires review.
 
 Armor 03 rifle mount review tested twelve local translations of the rifle and muzzle together. The best sampled placement reduced hand crossings from 664 to 268 with zero body crossings. Godot rendered six close views. Tactical validation of the exact candidate remains open.
+
+Armor 03 revised rifle mount passed the native muzzle and seven-action checks and the Convoy Crossing Walk and Shoot scenario with the exact audited GLB. Fine finger contact and the exact Arcade HUD portrait remain open.
