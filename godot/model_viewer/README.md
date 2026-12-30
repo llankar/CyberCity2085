@@ -3148,3 +3148,5 @@ Armor 06 and Armor 07 completed H3.5 generation and entered quad retopology with
 Armor 08 generation is active in Tripo with the verified reference and Partage uniquement. Armor 06 and Armor 07 retopology jobs remain active at the latest observation. The balance is 14,076 credits.
 
 Armor 06 completed Mixamo rigging and its 2K GLB export with the skeleton is pending download. The Armor 07 quad retopology remains at 99 percent. Armor 08 finished generation and entered quad retopology. The observed balance is 13,996 credits.
+
+Armor 06 passed Godot 4.8 native import from its exact archived Tripo GLB, with one skinned mesh and 26,114 triangles. Armor 07 remains in quad retopology. Armor 08 entered Mixamo rigging, and Armor 09 generation is active. The observed balance is 13,916 credits.
