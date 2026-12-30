@@ -3304,3 +3304,5 @@ Starver Hooded Knife entered H3.5 generation in Partage uniquement. Starver Craw
 Hooded Knife completed Tripo generation. Hospital Gown entered H3.5 generation in Partage uniquement, and Crawler was observed at 99 percent. The observed balance is 10,316 credits.
 
 Hospital Gown completed Tripo generation. Ash Burned entered H3.5 generation in Partage uniquement. Crawler remained at 99 percent. The observed balance is 10,256 credits.
+
+Crawler and Ash Burned completed Tripo generation. Riot Armor entered H3.5 generation in Partage uniquement. The observed balance is 10,196 credits.
