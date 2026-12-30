@@ -3332,3 +3332,5 @@ Ruined Priest finished generation in Tripo. Frostbitten entered the H3.5 queue w
 Split Jaw entered the Tripo H3.5 queue with an archived T-pose reference and a verified 60-credit debit. Frostbitten was still at 99 percent at the last check.
 
 Frostbitten finished generation in Tripo. Cyber Junk entered the H3.5 queue with an archived T-pose reference and a verified 60-credit debit.
+
+Corpse Soldier entered the Tripo H3.5 queue with an archived T-pose reference and a verified 60-credit debit. Cyber Junk and Split Jaw were still pending at the last check.
