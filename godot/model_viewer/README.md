@@ -3266,3 +3266,5 @@ The tactical capture review covered all 23 armors in guard, hit and death poses.
 Armor 03 through 25 passed seeded enemy phases in Convoy Crossing. Each played Hit after losing three HP under guard and returned to the next player turn. A second phase with one HP set by the test exercised the native lethal attack and Death clip.
 
 The geometry review sampled 3,128 poses from the exact Armor 03 through 25 review GLBs. CoverStudy consistently places the lowest skinned vertex below the rest-pose baseline. Grounding in the mission and the terminal Death poses need follow-up.
+
+Native Convoy Crossing mesh sampling confirmed that both CoverStudy and terminal Death dip below the tactical ground plane on Armor 03, 09, 19 and 24. The 272 native measurements were captured after frame rendering so the skin cache reflects the sampled pose.
