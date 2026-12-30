@@ -3260,3 +3260,5 @@ Armor 03 through 25 passed 46 exact Arcade HUD portrait pixel comparisons across
 Armor 03 through 25 passed the Servo Punch mission check in Convoy Crossing with native Melee playback, one action point spent and nine damage on every model. Visual strike contact remains open.
 
 Armor 03 through 25 passed the mission review for Defend, Hit, return to cover, exit to Idle and the terminal Death pose. The review injects deterministic impacts to exercise presentation and saves three captures per model.
+
+The tactical capture review covered all 23 armors in guard, hit and death poses. The HUD shows DOWNED and zero HP. The death captures retain the earlier injected damage label, and the framing does not resolve foot or ground contact.
