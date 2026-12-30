@@ -3340,3 +3340,5 @@ Cyber Junk and Split Jaw finished generation in Tripo. Long Claw entered H3.5 ge
 Long Claw finished generation in Tripo. Starver Commander entered the H3.5 queue with an archived T-pose reference and a verified 60-credit debit.
 
 Corpse Soldier finished generation in Tripo. Starver Elite entered the H3.5 queue with an archived T-pose reference and a verified 60-credit debit.
+
+Starver Commander finished generation in Tripo. Starver Grunt entered the H3.5 queue with an archived T-pose reference and a verified 60-credit debit.
