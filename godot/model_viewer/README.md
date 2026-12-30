@@ -3336,3 +3336,5 @@ Frostbitten finished generation in Tripo. Cyber Junk entered the H3.5 queue with
 Corpse Soldier entered the Tripo H3.5 queue with an archived T-pose reference and a verified 60-credit debit. Cyber Junk and Split Jaw were still pending at the last check.
 
 Cyber Junk and Split Jaw finished generation in Tripo. Long Claw entered H3.5 generation with an archived T-pose reference and a verified 60-credit debit.
+
+Long Claw finished generation in Tripo. Starver Commander entered the H3.5 queue with an archived T-pose reference and a verified 60-credit debit.
