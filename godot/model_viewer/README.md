@@ -3138,3 +3138,5 @@ The armor 03 export downloaded successfully. The archived 7,687,012-byte GLB mat
 The source archive check matched recorded SHA-256 values for 105 of 127 agent identities. The remaining 22 have no recorded Tripo export in the joined manifests. These counts track source availability. See `work/tripo-agents/reference-audit/agent-generation-provenance.csv`.
 
 Chrome DevTools MCP uploaded the checked Arcade references for Armor 04 and Armor 05. Armor 04 finished generation and entered the quad retopology queue. Armor 05 generation is active in a separate tab. Both retain Tripo's Partage uniquement setting. The observed balance is 14,476 credits after 120 credits for Armor 04 and 60 for Armor 05. Rigging and exports are pending.
+
+Armor 04 completed quad retopology and Mixamo rigging. The 2K GLB export with the skeleton is pending download. Armor 05 completed generation and quad retopology, and its Mixamo rig is active. The observed balance is 14,376 credits after 140 credits per model.
