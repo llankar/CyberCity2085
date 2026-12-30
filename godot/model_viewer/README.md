@@ -3166,3 +3166,5 @@ Armor 12 completed Mixamo rigging and its 2K GLB export with the skeleton is act
 Armor 12 passed Godot 4.8 import of the exact 2K Tripo export with one skinned mesh and 24,791 triangles. Armor 13 completed retopology and Tripo requested a pose review before humanoid auto-rigging. Armor 14 started its rigged GLB export, Armor 15 entered retopology, and Armor 16 generation is active. The observed balance is 12,956 credits.
 
 Armor 14 passed Godot 4.8 import of its exact 2K Tripo export with one skinned mesh and 24,635 triangles. Armor 13 and 15 have humanoid pose warnings before rigging. Armor 16 is in quad retopology and Armor 17 generation is active. The observed balance is 12,836 credits.
+
+Armor 16 completed Mixamo and its 2K GLB export with the skeleton is active. Armor 17 entered quad retopology and Armor 18 generation was submitted. Armor 13 and 15 retain pending pose checks. The observed balance is 12,696 credits.
