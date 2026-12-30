@@ -3308,3 +3308,5 @@ Hospital Gown completed Tripo generation. Ash Burned entered H3.5 generation in 
 Crawler and Ash Burned completed Tripo generation. Riot Armor entered H3.5 generation in Partage uniquement. The observed balance is 10,196 credits.
 
 Riot Armor completed Tripo generation. Pack Leader entered H3.5 generation in Partage uniquement. The observed balance is 10,136 credits.
+
+Gasmask entered H3.5 generation in Partage uniquement. Pack Leader remained queued on the existing job. The observed balance is 10,076 credits.
