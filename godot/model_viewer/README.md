@@ -3248,3 +3248,5 @@ Armor 15 and 18 candidates with a 36 mm local X offset had zero sampled rifle cr
 Palm-to-rifle measurements show that the 36 mm offset on Armor 15 and 18 increases palm clearance at the middle of Shoot. The candidates remain trials. Armor 23 also needs a left-hand support adjustment.
 
 Armor 23 support-arm IK reduced the minimum sampled mid-shot palm gap from 19.8 mm to 7.9 mm without adding left-hand or body crossings. Godot 4.8 passed all twelve clips and rendered six close views. Tactical review remains open.
+
+Armor 23 with the adjusted support hand passed the Convoy Crossing Walk and Shoot scenario. Applying the same approach on Armor 15 and 18 reduced mid-shot palm clearance. Godot 4.8 passed all twelve clips on each trial.
