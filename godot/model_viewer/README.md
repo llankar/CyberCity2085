@@ -3196,3 +3196,5 @@ Armor 13 entered H3.5 generation with the revised T-pose reference in Partage un
 Armor 23 passed native Godot 4.8 import of the archived Tripo GLB, with one skinned mesh, 24,862 triangles and zero embedded clips.
 
 Armor 13 completed generation from the revised T-pose reference and entered quad retopology with a target of 10,000 faces.
+
+Armor 13 completed quad retopology with 14,565 faces and 12,702 vertices. Tripo accepted the humanoid Mixamo rig on the corrected model. The observed balance is 11,516 credits.
