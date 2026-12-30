@@ -8,7 +8,7 @@ func save_frame(name: String) -> void:
 	assert(root.get_texture().get_image().save_png(output.path_join(name+".png"))==OK)
 func run() -> void:
 	var base:=ProjectSettings.globalize_path("res://../..").trim_suffix("/")
-	output=base.path_join("work/directional-animation/native")
+	output=("E:/CyberCity2085-work/directional-animation/native" if OS.get_name() == "Windows" else base.path_join("work/directional-animation/native"))
 	var args:=OS.get_cmdline_user_args()
 	var enemy_target: String = "enemy_commander" if "--enemy-commander" in args else ""
 	if "--enemy-sniper" in args:

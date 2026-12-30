@@ -5,7 +5,7 @@ var catalogue_report: Array[Dictionary]=[]
 func _initialize() -> void: call_deferred("run")
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	var output := ProjectSettings.globalize_path("res://../../work/combat-21")
+	var output := ("E:/CyberCity2085-work/combat-21" if OS.get_name() == "Windows" else ProjectSettings.globalize_path("res://../../work/combat-21"))
 	var baseline := "--baseline" in args
 	var polish := "--polish" in args
 	var art_review := "--art-review" in args

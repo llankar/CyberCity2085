@@ -18,7 +18,7 @@ func run() -> void:
 	root.size = Vector2i(1672,941) if target_reference else Vector2i(1600,1000)
 	var base := ProjectSettings.globalize_path("res://../..")
 	DirAccess.make_dir_recursive_absolute(base.path_join("work"))
-	var fixture := base.path_join("work/reference-capture-handoff.json")
+	var fixture := ("E:/CyberCity2085-work/reference-capture-handoff.json" if OS.get_name() == "Windows" else base.path_join("work/reference-capture-handoff.json"))
 	var payload := {"asset_base_dir":base,"audio":{"enabled":false},"campaign":{"corp_name":"CYBERCITY"},"mission":{"title":"Marché souterrain","objective_text":"Atteindre le terminal","objective_type":"extract","starting_enemy_count":3,"risk_level":2},"map":{"path":"assets/maps/wasteland_inner_09_underground_market.png","environment":"wasteland","label":"Marché souterrain"},"squad":[{"name":"Rook","role":"sniper","hp":18,"max_hp":24},{"name":"Vera","role":"sniper","hp":24,"max_hp":24},{"name":"Katana","role":"sniper","hp":12,"max_hp":24}]}
 	if target_reference:
 		payload["map"]["path"] = "assets/maps/city_exterior_neon_market_alley.png"
@@ -69,7 +69,7 @@ func run() -> void:
 	scene._visual_cell_hovered(target)
 	await process_frame
 	await RenderingServer.frame_post_draw
-	var output := ProjectSettings.globalize_path("res://../../work/reference-ui.png")
+	var output := ("E:/CyberCity2085-work/reference-ui.png" if OS.get_name() == "Windows" else ProjectSettings.globalize_path("res://../../work/reference-ui.png"))
 	var error := root.get_texture().get_image().save_png(output)
 	print("REFERENCE_CAPTURE_SAVED ",output," ",error)
 	if target_reference:
@@ -90,7 +90,7 @@ func run() -> void:
 	quit(error)
 
 func capture_target_reference(scene: Control, base: String) -> void:
-	var move_output := base.path_join("work/reference-agents-move.png")
+	var move_output := ("E:/CyberCity2085-work/reference-agents-move.png" if OS.get_name() == "Windows" else base.path_join("work/reference-agents-move.png"))
 	root.get_texture().get_image().save_png(move_output)
 	scene.selected_action = "FIRE"
 	scene.selected_target_index = 0
@@ -120,7 +120,7 @@ func capture_target_reference(scene: Control, base: String) -> void:
 	await process_frame
 	await process_frame
 	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png(base.path_join("work/reference-agents-target.png"))
+	root.get_texture().get_image().save_png(("E:/CyberCity2085-work/reference-agents-target.png" if OS.get_name() == "Windows" else base.path_join("work/reference-agents-target.png")))
 	for viewport in [Vector2(1280,720),Vector2(1672,941),Vector2(2560,1440)]:
 		hud.fit_viewport(viewport)
 		for anchor in [Vector2(40,240),Vector2(hud.size.x-40,240),Vector2(hud.size.x*.5,hud._roster_y-30)]:

@@ -67,3 +67,7 @@ If any mandatory criterion is open, report exactly `CHANTIER GLOBAL INCOMPLET`. 
 ## Git pushes
 
 - For authorized pushes, publish five existing commits per push in chronological order. Leave a partial batch local until five commits are ready.
+
+## Windows workspace storage
+
+- Use E:/CyberCity2085-work directly in scripts and commands for models, exports, captures and other large work artifacts. Write new large files only to E:. The repository work junction provides compatibility for existing paths.

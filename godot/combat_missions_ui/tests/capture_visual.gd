@@ -20,7 +20,7 @@ func run() -> void:
 		scene._sync_display()
 	await process_frame
 	await RenderingServer.frame_post_draw
-	var output := "/workspace/CyberCity2085/work/combat-visual.png"
+	var output := ("E:/CyberCity2085-work/combat-visual.png" if OS.get_name() == "Windows" else ProjectSettings.globalize_path("res://../../work/combat-visual.png"))
 	for i in range(args.size()-1):
 		if args[i] == "--capture": output = args[i+1]
 	var err := root.get_texture().get_image().save_png(output)

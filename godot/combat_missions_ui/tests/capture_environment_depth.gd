@@ -4,7 +4,7 @@ func _initialize() -> void: call_deferred("run")
 func run() -> void:
 	root.size=Vector2i(1920,1080)
 	var base:=ProjectSettings.globalize_path("res://../..")
-	var output:=base.path_join("work/combat-24-detail")
+	var output:=("E:/CyberCity2085-work/combat-24-detail" if OS.get_name() == "Windows" else base.path_join("work/combat-24-detail"))
 	var args:=OS.get_cmdline_user_args()
 	for i in range(args.size()-1):
 		if args[i]=="--output":output=args[i+1]
