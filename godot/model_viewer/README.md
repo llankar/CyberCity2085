@@ -3296,3 +3296,5 @@ Twin Axe and Raider Elite completed Tripo generation. Raider Grunt entered H3.5 
 Raider Grunt completed Tripo generation. Raider Heavy entered H3.5 generation in Partage uniquement. The observed balance is 10,556 credits.
 
 Raider Heavy completed Tripo generation. Sniper entered H3.5 generation in Partage uniquement from its gold-and-black T-pose reference. The observed balance is 10,496 credits.
+
+Sniper completed Tripo generation. Starver Crawler entered H3.5 generation in Partage uniquement from its four-point crawling pose reference. The observed balance is 10,436 credits.
