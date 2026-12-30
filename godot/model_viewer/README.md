@@ -3262,3 +3262,5 @@ Armor 03 through 25 passed the Servo Punch mission check in Convoy Crossing with
 Armor 03 through 25 passed the mission review for Defend, Hit, return to cover, exit to Idle and the terminal Death pose. The review injects deterministic impacts to exercise presentation and saves three captures per model.
 
 The tactical capture review covered all 23 armors in guard, hit and death poses. The HUD shows DOWNED and zero HP. The death captures retain the earlier injected damage label, and the framing does not resolve foot or ground contact.
+
+Armor 03 through 25 passed seeded enemy phases in Convoy Crossing. Each played Hit after losing three HP under guard and returned to the next player turn. A second phase with one HP set by the test exercised the native lethal attack and Death clip.
