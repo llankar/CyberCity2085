@@ -3208,3 +3208,5 @@ Armor 15 completed generation from the revised T-pose reference and entered quad
 Armor 15 completed quad retopology with 14,896 faces and 13,204 vertices. Tripo accepted the humanoid Mixamo rig and queued it. The observed balance is 11,376 credits.
 
 Armor 15 passed native Godot 4.8 import of the exact 2K Tripo export from the corrected T-pose reference. It has one skinned mesh, 25,684 triangles and zero embedded clips.
+
+Armor 18 entered H3.5 generation in Partage uniquement using a revised T-pose reference that preserves its open helmet, face and ivory armor with orange accents. The observed balance is 11,316 credits.
