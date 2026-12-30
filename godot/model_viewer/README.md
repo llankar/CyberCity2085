@@ -3222,3 +3222,5 @@ The current provenance audit matched all 127 agent source archives to their reco
 Armor 03, 04 and 05 each imported and passed the native Godot 4.8 test for all twelve transferred CyberCity clips. The per-clip captures support pose review. Equipment attachments and tactical motion review remain open.
 
 Armor 06 through 25 passed the native Godot 4.8 test for all twelve transferred clips per GLB. The review now has twelve captured poses for each armor numbered 03 through 25. Equipment attachments and tactical motion review remain open.
+
+Armor 03 passed the Convoy Crossing review scenario with its mounted rifle and native muzzle socket, using Walk and Shoot. The capture shows the muzzle flash. Close-range grip and the exact Arcade HUD portrait remain open.
