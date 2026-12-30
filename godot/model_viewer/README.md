@@ -3242,3 +3242,5 @@ Armor 04 through 08 each passed the native muzzle and seven-action checks and th
 Armor 09 through 13 each passed the native muzzle and seven-action checks and the Convoy Crossing Walk and Shoot scenario with the selected rifle mount. The per-model audits measured fewer total hand crossings and zero body crossings. Fine finger contact remains open.
 
 Armor 14 through 25 passed native muzzle and seven-action checks and the Convoy Crossing Walk and Shoot scenario. The selected mounts reduced sampled hand crossings on all twelve models. Armor 15 and 18 retain body crossings and need another fit pass.
+
+Armor 15 and 18 candidates with a 36 mm local X offset had zero sampled rifle crossings and passed the portable checks and Convoy Crossing mission. The supporting hand contact still needs visual and distance checks.
