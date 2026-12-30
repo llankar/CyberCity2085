@@ -3268,3 +3268,5 @@ Armor 03 through 25 passed seeded enemy phases in Convoy Crossing. Each played H
 The geometry review sampled 3,128 poses from the exact Armor 03 through 25 review GLBs. CoverStudy consistently places the lowest skinned vertex below the rest-pose baseline. Grounding in the mission and the terminal Death poses need follow-up.
 
 Native Convoy Crossing mesh sampling confirmed that both CoverStudy and terminal Death dip below the tactical ground plane on Armor 03, 09, 19 and 24. The 272 native measurements were captured after frame rendering so the skin cache reflects the sampled pose.
+
+Armor 03, 09, 19 and 24 grounding trials adjust the hips translation in CoverStudy and Death. All 48 clips passed Godot 4.8 validation. The terminal poses are within 0.7 mm of the tactical ground plane. Transition and visual contact review remain open.
