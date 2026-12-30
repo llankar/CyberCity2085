@@ -3342,3 +3342,5 @@ Long Claw finished generation in Tripo. Starver Commander entered the H3.5 queue
 Corpse Soldier finished generation in Tripo. Starver Elite entered the H3.5 queue with an archived T-pose reference and a verified 60-credit debit.
 
 Starver Commander finished generation in Tripo. Starver Grunt entered the H3.5 queue with an archived T-pose reference and a verified 60-credit debit.
+
+Starver Elite finished generation in Tripo. Starver Heavy, the last unsubmitted enemy, entered the H3.5 queue with an archived T-pose reference and a verified 60-credit debit.
