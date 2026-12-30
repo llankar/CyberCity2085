@@ -3214,3 +3214,5 @@ Armor 18 entered H3.5 generation in Partage uniquement using a revised T-pose re
 Armor 18 completed corrected T-pose generation and entered quad retopology with a target of 10,000 faces. Armor 19 entered H3.5 generation in Partage uniquement from its revised T-pose reference. The observed balance is 11,196 credits.
 
 Armor 18 passed native Godot 4.8 import of its exact 2K Tripo GLB, with one skinned mesh, 24,502 triangles and zero embedded clips. Armor 19 completed generation and entered quad retopology with a target of 10,000 faces. The observed balance is 11,116 credits.
+
+Armor 19 passed native Godot 4.8 import of its exact 2K Tripo GLB, with one skinned mesh, 25,049 triangles and zero embedded clips. The observed balance is 11,096 credits.
