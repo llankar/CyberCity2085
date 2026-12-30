@@ -3224,3 +3224,5 @@ Armor 03, 04 and 05 each imported and passed the native Godot 4.8 test for all t
 Armor 06 through 25 passed the native Godot 4.8 test for all twelve transferred clips per GLB. The review now has twelve captured poses for each armor numbered 03 through 25. Equipment attachments and tactical motion review remain open.
 
 Armor 03 passed the Convoy Crossing review scenario with its mounted rifle and native muzzle socket, using Walk and Shoot. The capture shows the muzzle flash. Close-range grip and the exact Arcade HUD portrait remain open.
+
+Armor 03 left-hand Shoot IK reduced the maximum sampled wrist-target error from 61.9 mm to 2.0 mm. Godot 4.8 passed all twelve clips on the trial GLB. Finger contacts and tactical review of this exact GLB remain open.
