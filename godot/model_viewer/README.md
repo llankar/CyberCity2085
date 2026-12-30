@@ -3204,3 +3204,5 @@ Armor 13 passed native Godot 4.8 import of the exact 2K Tripo export from the co
 Armor 15 entered H3.5 generation in Partage uniquement using a revised T-pose reference that preserves its teal armor and amber visor. The observed balance is 11,456 credits.
 
 Armor 15 completed generation from the revised T-pose reference and entered quad retopology with a target of 10,000 faces. The observed balance is 11,396 credits.
+
+Armor 15 completed quad retopology with 14,896 faces and 13,204 vertices. Tripo accepted the humanoid Mixamo rig and queued it. The observed balance is 11,376 credits.
