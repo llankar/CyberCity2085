@@ -3274,3 +3274,5 @@ Armor 03, 09, 19 and 24 grounding trials adjust the hips translation in CoverStu
 The four grounding trials passed the seeded enemy phase with native guard, hit and death transitions on the exact corrected GLBs. The defeat panel partly covers the fall capture. Side views are needed for visible ground contact.
 
 All 23 Armor 03 through 25 grounding candidates passed the 12-clip test. Native tactical sampling covered 782 CoverStudy and Death poses. The terminal poses are within 1 mm of the ground plane after a separate Armor 13 adjustment. Transition and side-view review remain open for the expanded batch.
+
+All 23 grounded Arcade armor candidates passed the enemy-phase review. The owner capped Tripo robot production at 40 models across all factions and prioritized the outstanding generation queue before further adaptations.
