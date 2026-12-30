@@ -3216,3 +3216,5 @@ Armor 18 completed corrected T-pose generation and entered quad retopology with 
 Armor 18 passed native Godot 4.8 import of its exact 2K Tripo GLB, with one skinned mesh, 24,502 triangles and zero embedded clips. Armor 19 completed generation and entered quad retopology with a target of 10,000 faces. The observed balance is 11,116 credits.
 
 Armor 19 passed native Godot 4.8 import of its exact 2K Tripo GLB, with one skinned mesh, 25,049 triangles and zero embedded clips. The observed balance is 11,096 credits.
+
+The current provenance audit matched all 127 agent source archives to their recorded SHA-256 hashes and found native import evidence for all 24 Arcade armor exports numbered 02 through 25. Motion and tactical visual review remain open.
