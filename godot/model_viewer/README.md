@@ -3218,3 +3218,5 @@ Armor 18 passed native Godot 4.8 import of its exact 2K Tripo GLB, with one skin
 Armor 19 passed native Godot 4.8 import of its exact 2K Tripo GLB, with one skinned mesh, 25,049 triangles and zero embedded clips. The observed balance is 11,096 credits.
 
 The current provenance audit matched all 127 agent source archives to their recorded SHA-256 hashes and found native import evidence for all 24 Arcade armor exports numbered 02 through 25. Motion and tactical visual review remain open.
+
+Armor 03, 04 and 05 each imported and passed the native Godot 4.8 test for all twelve transferred CyberCity clips. The per-clip captures support pose review. Equipment attachments and tactical motion review remain open.
