@@ -3350,3 +3350,5 @@ The Tripo robot generation queue is fixed at 40 entries in tripo_robot_queue.csv
 Starver Grunt finished generation in Tripo. The Corp 37 Commander robot reference was prepared in an A-pose with visible mechanical joints and archived with a verified SHA-256.
 
 The robot queue reserves 24 of 40 entries for giant combat mechs with cockpits and human pilots. The queue flags the 20 giant combat catalogue entries and four designs to adapt as pilotable giant variants.
+
+Agent acceptance resumed in catalogue order. The six archived and tactical GLBs for Street Medic, Neon Blade, and Psi Doctor match the hashes of the recorded native import and pose test. Artistic acceptance remains open, including Street Medic's case contact during motion.
