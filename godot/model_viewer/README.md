@@ -3156,3 +3156,5 @@ Armor 08 passed Godot 4.8 import of the exact 2K Tripo GLB, with one skinned mes
 Armor 07 finished retopology and Mixamo rigging. Its exact archived Tripo GLB passed Godot 4.8 import with one skinned mesh and 23,734 triangles. Armor 09 through 11 completed generation and entered quad retopology. The observed balance is 13,596 credits.
 
 Armor 09 and Armor 10 completed Mixamo rigging and their 2K GLB exports with skeletons are active. Armor 11 entered Mixamo rigging and Armor 12 generation is active. The observed balance is 13,476 credits.
+
+Armor 09, 10 and 11 passed Godot 4.8 import of their exact 2K Tripo exports. Each has one skinned mesh and no clips. Triangle counts are 24,768, 23,874 and 23,507. Armor 12 entered quad retopology and Armor 13 generation is active. The observed balance is 13,356 credits.
