@@ -3238,3 +3238,5 @@ Armor 03 rifle mount review tested twelve local translations of the rifle and mu
 Armor 03 revised rifle mount passed the native muzzle and seven-action checks and the Convoy Crossing Walk and Shoot scenario with the exact audited GLB. Fine finger contact and the exact Arcade HUD portrait remain open.
 
 Armor 04 through 08 each passed the native muzzle and seven-action checks and the Convoy Crossing Walk and Shoot scenario with the selected rifle mount. Per-model geometry audits found fewer sampled hand crossings and zero body crossings. Fine finger contact remains open.
+
+Armor 09 through 13 each passed the native muzzle and seven-action checks and the Convoy Crossing Walk and Shoot scenario with the selected rifle mount. The per-model audits measured fewer total hand crossings and zero body crossings. Fine finger contact remains open.
