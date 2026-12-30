@@ -3312,3 +3312,5 @@ Riot Armor completed Tripo generation. Pack Leader entered H3.5 generation in Pa
 Gasmask entered H3.5 generation in Partage uniquement. Pack Leader remained queued on the existing job. The observed balance is 10,076 credits.
 
 Famine Bloater entered H3.5 generation in Partage uniquement. Pack Leader and Gasmask remained queued on their existing jobs. The observed balance is 10,016 credits.
+
+Bone Sprinter entered H3.5 generation in Partage uniquement. Pack Leader and Gasmask reached 99 percent, and Famine Bloater remained queued. The observed balance is 9,956 credits.
