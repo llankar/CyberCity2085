@@ -3292,3 +3292,5 @@ Raider Commander entered H3.5 generation in Partage uniquement. Twin Axe remaine
 Raider Commander completed Tripo generation. Raider Elite entered H3.5 generation in Partage uniquement, and Twin Axe was observed at 99 percent. The observed balance is 10,676 credits.
 
 Twin Axe and Raider Elite completed Tripo generation. Raider Grunt entered H3.5 generation in Partage uniquement. The observed balance is 10,616 credits.
+
+Raider Grunt completed Tripo generation. Raider Heavy entered H3.5 generation in Partage uniquement. The observed balance is 10,556 credits.
