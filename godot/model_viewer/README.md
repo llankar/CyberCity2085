@@ -3280,3 +3280,5 @@ All 23 grounded Arcade armor candidates passed the enemy-phase review. The owner
 The remaining enemy generation queue has 34 unique catalogue identifiers with decoded and hashed source illustrations. The Harpoon Gunner T-pose reference is ready. Tripo currently presents a human verification page before submission.
 
 Tripo generation resumed in Partage uniquement. Harpoon Gunner completed generation and Cyber Jaw entered generation from its new T-pose reference. The observed balance is 10,976 credits.
+
+Cyber Jaw completed Tripo generation. Banner Carrier entered H3.5 generation in Partage uniquement using its new T-pose reference. The banner will be attached separately. The observed balance is 10,916 credits.
