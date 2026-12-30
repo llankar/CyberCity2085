@@ -3276,3 +3276,5 @@ The four grounding trials passed the seeded enemy phase with native guard, hit a
 All 23 Armor 03 through 25 grounding candidates passed the 12-clip test. Native tactical sampling covered 782 CoverStudy and Death poses. The terminal poses are within 1 mm of the ground plane after a separate Armor 13 adjustment. Transition and side-view review remain open for the expanded batch.
 
 All 23 grounded Arcade armor candidates passed the enemy-phase review. The owner capped Tripo robot production at 40 models across all factions and prioritized the outstanding generation queue before further adaptations.
+
+The remaining enemy generation queue has 34 unique catalogue identifiers with decoded and hashed source illustrations. The Harpoon Gunner T-pose reference is ready. Tripo currently presents a human verification page before submission.
