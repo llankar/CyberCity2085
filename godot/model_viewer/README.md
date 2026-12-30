@@ -3228,3 +3228,5 @@ Armor 03 passed the Convoy Crossing review scenario with its mounted rifle and n
 Armor 03 left-hand Shoot IK reduced the maximum sampled wrist-target error from 61.9 mm to 2.0 mm. Godot 4.8 passed all twelve clips on the trial GLB. Finger contacts and tactical review of this exact GLB remain open.
 
 Armor 03 left-hand IK passed Walk and Shoot in Convoy Crossing, but the nine-phase rifle geometry audit found more crossings than the original mount. The IK trial remains under review.
+
+Armor 03 wrist-target sweeps evaluated eight placements across nine Shoot phases. The lowest trial count was 736 hand crossings and zero body crossings. The original mount remains the tactical review candidate.
