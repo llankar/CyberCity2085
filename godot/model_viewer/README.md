@@ -3184,3 +3184,5 @@ Armor 20 completed its Mixamo rig and submitted a skeleton-enabled 2K GLB export
 Armor 20 passed Godot 4.8 import of the exact 2K Tripo export with one skinned mesh and 23,887 triangles. Armor 21 entered quad retopology and Armor 22 entered Mixamo rigging. Armor 23 and 24 generation jobs are active. The observed balance is 11,976 credits.
 
 Armor 24 completed H3.5 generation and entered quad retopology. Armor 25 generation was submitted with its verified reference in Partage uniquement, bringing all Arcade armor variants 02 through 25 to at least a submitted generation. The observed balance is 11,856 credits. Rigs, exports and runtime checks remain open for the outstanding models.
+
+Armor 22 completed Mixamo and started a skeleton-enabled 2K GLB export. Armor 23 and 25 completed generation and entered quad retopology. All Arcade armor variants 02 through 25 now have a completed generation. The observed balance is 11,736 credits.
