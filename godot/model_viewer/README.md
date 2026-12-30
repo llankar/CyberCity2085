@@ -3348,3 +3348,5 @@ Starver Elite finished generation in Tripo. Starver Heavy, the last unsubmitted 
 The Tripo robot generation queue is fixed at 40 entries in tripo_robot_queue.csv. It retains all 38 combat catalogue robots and includes robot_01 and robot_02 from Arcade recruitment. All 40 source paths were verified.
 
 Starver Grunt finished generation in Tripo. The Corp 37 Commander robot reference was prepared in an A-pose with visible mechanical joints and archived with a verified SHA-256.
+
+The robot queue reserves 24 of 40 entries for giant combat mechs with cockpits and human pilots. The queue flags the 20 giant combat catalogue entries and four designs to adapt as pilotable giant variants.
