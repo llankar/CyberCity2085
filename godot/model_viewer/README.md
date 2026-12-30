@@ -3194,3 +3194,5 @@ Armors 21, 24 and 25 passed native Godot 4.8 import of their exact Tripo 2K GLBs
 Armor 13 entered H3.5 generation with the revised T-pose reference in Partage uniquement. Tripo reported job 16b577a6-4843-4e8b-bac8-7f9d3fd15b3d at 2 percent. The observed balance is 11,596 credits.
 
 Armor 23 passed native Godot 4.8 import of the archived Tripo GLB, with one skinned mesh, 24,862 triangles and zero embedded clips.
+
+Armor 13 completed generation from the revised T-pose reference and entered quad retopology with a target of 10,000 faces.
