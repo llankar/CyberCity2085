@@ -3352,3 +3352,5 @@ Starver Grunt finished generation in Tripo. The Corp 37 Commander robot referenc
 The robot queue reserves 24 of 40 entries for giant combat mechs with cockpits and human pilots. The queue flags the 20 giant combat catalogue entries and four designs to adapt as pilotable giant variants.
 
 Agent acceptance resumed in catalogue order. The six archived and tactical GLBs for Street Medic, Neon Blade, and Psi Doctor match the hashes of the recorded native import and pose test. Artistic acceptance remains open, including Street Medic's case contact during motion.
+
+Street Medic's tactical GLB and the archived case-clearance candidate both loaded in Godot 4.8 with a bound mesh and a skeleton. Across both files, 24 clips and 216 sampled poses passed the native load check. Gameplay transition review is pending.
