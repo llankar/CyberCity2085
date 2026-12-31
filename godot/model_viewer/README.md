@@ -3502,3 +3502,5 @@ Rocket Volley now selects the native MissileSalvo clip when the actor provides i
 The 40 generated Tripo robots and the corrected Raider Scout motorcycle were downloaded through one Tripo tab. All 41 GLBs have embedded textures and verified SHA-256 hashes. The catalogue-to-file mapping is in `E:/CyberCity2085-work/tripo-studio-source-exports/catalogue-downloads.csv`. The tab was closed after validation. These are source exports for the remaining retopology and rig work.
 
 The refined Heavy equipment candidate passed 13 native clips and both offensive actions. A 102-pose audit found no body vertices more than 1 mm inside either visible prop outside the intended mounting regions. The fitted GLB, hashes, reports and captures are under the Heavy MissileSalvo equipment-clearance/compact-fit/fitted folder.
+
+The 35 vehicle source GLBs are archived on E:. The 33 remaining vehicles were generated in Tripo and exported from one tab. All 35 files were checked for embedded textures and matched to their catalogue IDs. See `E:/CyberCity2085-work/tripo-vehicles/catalogue-35-exports.csv`. Retopology, articulation and native validation remain open.
