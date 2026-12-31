@@ -13,13 +13,16 @@ const MUZZLES := {
 
 var actor: Node3D
 var player: AnimationPlayer
-var rifle: Node3D
+var primary_prop: Node3D
 var right_hand := -1
 var left_hand := -1
 var thumb_bone := -1
 var index_bone := -1
 var chest_bone := -1
 var muzzle := Vector3.ZERO
+var melee_weapon := false
+var index_knuckle := -1
+var pinky_knuckle := -1
 
 
 static func install(model: Node3D, visual_key: String, loadout: Dictionary, light_layer: int) -> void:
@@ -35,7 +38,9 @@ static func install(model: Node3D, visual_key: String, loadout: Dictionary, ligh
 			continue
 		if secondary == "shock_pistol" and secondary != item:
 			_install_holster(model, skeleton, light_layer)
-		if not MUZZLES.has(item) or animation == null or not animation.has_animation("Shoot"):
+		var is_blade := item == "monoblade"
+		var action := &"Melee" if is_blade else &"Shoot"
+		if (not is_blade and not MUZZLES.has(item)) or animation == null or not animation.has_animation(action):
 			return
 		var hold := new()
 		hold.actor = model
@@ -45,15 +50,25 @@ static func install(model: Node3D, visual_key: String, loadout: Dictionary, ligh
 		hold.thumb_bone = _find_bone(skeleton, "RightHandThumb4")
 		hold.index_bone = _find_bone(skeleton, "RightHandIndex4")
 		hold.chest_bone = _find_bone(skeleton, "Spine2")
-		hold.muzzle = MUZZLES[item]
-		hold.rifle = preload("res://scripts/studio_arrival_prop.gd").build(item)
-		hold.rifle.name = "TripoRifle"
-		hold.rifle.hide()
-		for mesh: MeshInstance3D in hold.rifle.find_children("*", "MeshInstance3D", true, false):
+		hold.melee_weapon = is_blade
+		hold.muzzle = MUZZLES.get(item, Vector3.ZERO)
+		if is_blade:
+			hold.index_knuckle = _find_bone(skeleton, "RightHandIndex1")
+			hold.pinky_knuckle = _find_bone(skeleton, "RightHandPinky1")
+			if hold.index_knuckle < 0 or hold.pinky_knuckle < 0:
+				hold.free()
+				return
+		hold.primary_prop = preload("res://scripts/studio_arrival_prop.gd").build(item)
+		hold.primary_prop.name = "TripoMonoblade" if is_blade else "TripoRifle"
+		if is_blade:
+			hold.primary_prop.get_node("ArcShell").rotation = Vector3.ZERO
+		hold.primary_prop.hide()
+		for mesh: MeshInstance3D in hold.primary_prop.find_children("*", "MeshInstance3D", true, false):
 			mesh.layers |= light_layer
-		model.add_child(hold.rifle)
+		model.add_child(hold.primary_prop)
 		skeleton.add_child(hold)
-		model.set_meta("tripo_rifle_hold", hold)
+		if not is_blade:
+			model.set_meta("tripo_rifle_hold", hold)
 		return
 
 
@@ -89,11 +104,15 @@ static func _find_bone(skeleton: Skeleton3D, suffix: String) -> int:
 
 func _process_modification() -> void:
 	var skeleton := get_skeleton()
-	var shooting := player.assigned_animation == &"Shoot"
-	rifle.visible = shooting or chest_bone >= 0
-	if not shooting:
-		if rifle.visible:
-			rifle.global_transform = _stowed_frame(skeleton)
+	var action := &"Melee" if melee_weapon else &"Shoot"
+	var wielding := player.assigned_animation == action
+	primary_prop.visible = wielding or chest_bone >= 0
+	if not wielding:
+		if primary_prop.visible:
+			primary_prop.global_transform = _stowed_frame(skeleton)
+		return
+	if melee_weapon:
+		primary_prop.global_transform = _blade_frame(skeleton)
 		return
 	var weight := _grip_weight()
 	var forward := _forward()
@@ -103,8 +122,19 @@ func _process_modification() -> void:
 	right_wrist = skeleton.to_global(skeleton.get_bone_global_pose(right_hand).origin)
 	var support := left_wrist.lerp(right_wrist + forward * 0.225, weight)
 	_reach(skeleton, left_hand, skeleton.to_local(support))
-	rifle.global_transform = _rifle_frame(right_wrist, forward)
-	_align_trigger_hand(skeleton, right_hand, rifle, weight)
+	primary_prop.global_transform = _rifle_frame(right_wrist, forward)
+	_align_trigger_hand(skeleton, right_hand, primary_prop, weight)
+
+
+func _blade_frame(skeleton: Skeleton3D) -> Transform3D:
+	var wrist := skeleton.to_global(skeleton.get_bone_global_pose(right_hand).origin)
+	var index := skeleton.to_global(skeleton.get_bone_global_pose(index_knuckle).origin)
+	var pinky := skeleton.to_global(skeleton.get_bone_global_pose(pinky_knuckle).origin)
+	var knuckles := (index + pinky) * 0.5
+	var blade_axis := (index - pinky).normalized()
+	var depth := (knuckles - wrist).slide(blade_axis).normalized()
+	var across := depth.cross(blade_axis)
+	return Transform3D(Basis(depth, -across, blade_axis), wrist.lerp(knuckles, 0.65))
 
 
 func _stowed_frame(skeleton: Skeleton3D) -> Transform3D:
