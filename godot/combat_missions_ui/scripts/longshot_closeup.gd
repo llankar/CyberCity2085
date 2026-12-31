@@ -18,14 +18,17 @@ var _tripo := false
 var _coat_materials: Array[ShaderMaterial] = []
 
 func _ready() -> void:
-	var model_path := ""
-	_tripo = "--tripo" in OS.get_cmdline_user_args()
+	var args := OS.get_cmdline_user_args()
+	var catalogue := ""
 	var capture_path := ""
-	for arg in OS.get_cmdline_user_args():
+	for arg in args:
 		if arg.begins_with("--catalogue="):
-			model_path = arg.trim_prefix("--catalogue=").path_join(TRIPO_MODEL if _tripo else MODEL)
+			catalogue = arg.trim_prefix("--catalogue=")
 		elif arg.begins_with("--capture="):
 			capture_path = arg.trim_prefix("--capture=")
+	var tripo_path := catalogue.path_join(TRIPO_MODEL)
+	_tripo = "--tripo" in args or ("--clay" not in args and FileAccess.file_exists(tripo_path))
+	var model_path := "" if catalogue.is_empty() else catalogue.path_join(TRIPO_MODEL if _tripo else MODEL)
 	var document := GLTFDocument.new()
 	var state := GLTFState.new()
 	if model_path.is_empty() or document.append_from_file(model_path, state) != OK:
