@@ -3402,3 +3402,5 @@ Corp Samurai Grunt entered sharing-only Tripo H3.5 generation with a verified 60
 Corp Samurai Commander finished generation. The steel-and-blue piloted Corp Samurai Heavy entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
 
 Corp Samurai Elite finished generation. The teal-and-cyan Corp Samurai Psi entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
+
+Corp Samurai Grunt finished generation. The olive-and-amber Corp Samurai Sniper entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
