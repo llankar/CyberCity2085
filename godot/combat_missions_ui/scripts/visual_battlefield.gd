@@ -761,6 +761,8 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 					model, token.unit_data, ACTOR_LIGHT_LAYER, NATIVE_FOG_PRIORITY + 1)
 			if key.begins_with("p") and not token.is_enemy and has_arcade_model:
 				preload("res://scripts/tripo_rifle_hold.gd").install(model, visual_key, token.unit_data, ACTOR_LIGHT_LAYER)
+				preload("res://scripts/tripo_starter_hold.gd").install_starter(
+					model, visual_key, token.unit_data, _actor_root.path_join("equipment"), ACTOR_LIGHT_LAYER)
 			model.set_meta("combat_token", token)
 			token.model_body_visible = false
 			if token.has_defend and int(token.unit_data.get("hp", 0)) > 0:
