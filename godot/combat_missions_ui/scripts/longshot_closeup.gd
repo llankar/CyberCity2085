@@ -2,8 +2,10 @@ extends Node3D
 ## Standalone cinematic sketch. The same GLB is shared with tactical combat.
 
 const MODEL := "actors_3d/individual/agent_diverse_04_trench_sniper.glb"
+const TRIPO_MODEL := "actors_3d/individual/arcade_tripo_agent_male_49.glb"
 const SHOT_DURATION := 7.0
-var _portrait := preload("res://scripts/longshot_head.gd").new()
+const Portrait = preload("res://scripts/longshot_head.gd")
+var _portrait: Portrait
 const FACE_PATH := "res://cinematics/longshot_face.png"
 
 var _camera := Camera3D.new()
@@ -12,14 +14,16 @@ var _subtitle := Label.new()
 var _player: AnimationPlayer
 var _skeleton: Skeleton3D
 var _head := -1
+var _tripo := false
 var _coat_materials: Array[ShaderMaterial] = []
 
 func _ready() -> void:
 	var model_path := ""
+	_tripo = "--tripo" in OS.get_cmdline_user_args()
 	var capture_path := ""
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--catalogue="):
-			model_path = arg.trim_prefix("--catalogue=").path_join(MODEL)
+			model_path = arg.trim_prefix("--catalogue=").path_join(TRIPO_MODEL if _tripo else MODEL)
 		elif arg.begins_with("--capture="):
 			capture_path = arg.trim_prefix("--capture=")
 	var document := GLTFDocument.new()
@@ -31,19 +35,30 @@ func _ready() -> void:
 
 	var actor := document.generate_scene(state) as Node3D
 	add_child(actor)
-	var face_image := Image.load_from_file(FACE_PATH)
-	if face_image == null or face_image.is_empty():
-		push_error("Longshot cinematic face texture unavailable.")
-		get_tree().quit(1)
-		return
-	face_image.generate_mipmaps()
-	var face_texture := ImageTexture.create_from_image(face_image)
-	add_child(_portrait)
-	_portrait.build(face_texture)
-	_portrait.material_override.set_shader_parameter("clay", "--clay" in OS.get_cmdline_user_args())
+	if not _tripo:
+		var face_image := Image.load_from_file(FACE_PATH)
+		if face_image == null or face_image.is_empty():
+			push_error("Longshot cinematic face texture unavailable.")
+			get_tree().quit(1)
+			return
+		face_image.generate_mipmaps()
+		var face_texture := ImageTexture.create_from_image(face_image)
+		_portrait = Portrait.new()
+		add_child(_portrait)
+		_portrait.build(face_texture)
+		_portrait.material_override.set_shader_parameter("clay", "--clay" in OS.get_cmdline_user_args())
 	_player = actor.find_children("*", "AnimationPlayer", true, false).front() as AnimationPlayer
 	_skeleton = actor.find_children("*", "Skeleton3D", true, false).front() as Skeleton3D
 	_head = _skeleton.find_bone("Head")
+	if _tripo:
+		for index in _skeleton.get_bone_count():
+			if str(_skeleton.get_bone_name(index)).ends_with("Head"):
+				_head = index
+				break
+		if _head < 0:
+			push_error("Longshot Tripo head bone unavailable.")
+			get_tree().quit(1)
+			return
 	_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	_player.get_animation("Idle").loop_mode = Animation.LOOP_LINEAR
 	_player.play("Idle", -1, 0.55)
@@ -80,8 +95,9 @@ func _ready() -> void:
 	_pose_actor(0.0)
 	_frame_shot(0.0)
 	_skeleton.force_update_all_bone_transforms()
-	_dress_actor(actor)
-	print("LONGSHOT_CLOSEUP_READY")
+	if not _tripo:
+		_dress_actor(actor)
+	print("LONGSHOT_CLOSEUP_READY ", "TRIPO" if _tripo else "STUDIO")
 	if not capture_path.is_empty():
 		_capture(capture_path)
 
@@ -109,6 +125,8 @@ func _pose_actor(delta: float) -> void:
 	var roll_axis := (_skeleton.global_basis.inverse() * Vector3.RIGHT).normalized()
 	head_pose.basis = head_pose.basis.rotated(roll_axis, deg_to_rad(-9.0) * lift)
 	_skeleton.set_bone_global_pose(_head, head_pose)
+	if _tripo:
+		return
 	var rest := _skeleton.get_bone_global_rest(_head)
 	var motion := _skeleton.global_transform * head_pose * rest.affine_inverse() * _skeleton.global_transform.affine_inverse()
 	_portrait.transform = motion * Transform3D(Basis.from_euler(Vector3(-0.09, -0.20, -0.14)), _portrait.REST_ORIGIN)
