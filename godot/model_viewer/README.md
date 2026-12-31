@@ -3464,3 +3464,5 @@ Titan Combat finished generation. The turquoise Arcade robot 02 entered sharing-
 The Raider Scout motorcycle reference is archived on E: with an empty seat so the rider can be animated independently.
 
 Arcade robot 02 finished generation, completing the robot generation stage. The Raider Scout motorcycle entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
+
+The Raider Scout motorcycle was resubmitted using a single three-quarter view. The earlier multi-view input is excluded from selection. Neon Taxi was also submitted and is in progress.
