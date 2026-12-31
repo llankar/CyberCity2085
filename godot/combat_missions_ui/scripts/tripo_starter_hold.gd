@@ -24,8 +24,6 @@ var sidearm_in_hand := false
 static func install_starter(model: Node3D, key: String, loadout: Dictionary, directory: String, layer: int) -> void:
 	if not key.begins_with("arcade_tripo_agent_") or model.has_meta("tripo_weapon_hold"):
 		return
-	if not model.find_children("Equipment*", "Node3D", true, false).is_empty():
-		return
 	var main := str(loadout.get("primary_visual", ""))
 	var backup := str(loadout.get("sidearm_visual", ""))
 	if main not in ["katana", "sniper_rifle", "arc_caster"] or backup not in ["heavy_pistol", "shock_pistol"]:
@@ -69,6 +67,10 @@ static func install_starter(model: Node3D, key: String, loadout: Dictionary, dir
 		model.add_child(secondary)
 		rig.add_child(hold)
 		model.set_meta("tripo_weapon_hold", hold)
+		for slot in ["drawn_equipment", "holstered_equipment", "melee_equipment"]:
+			for prop: Node3D in model.get_meta(slot, []):
+				prop.hide()
+			model.set_meta(slot, [])
 		return
 
 static func _load_prop(directory: String, item: String, layer: int) -> Node3D:
