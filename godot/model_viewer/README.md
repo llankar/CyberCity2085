@@ -3376,3 +3376,5 @@ Corp Samurai Commander and Elite have archived, hash-verified A-pose submission 
 Corp Samurai Grunt and the human-piloted Heavy have archived, hash-verified A-pose references. Ten robot references are ready for Tripo submission.
 
 Corp Samurai Psi and Sniper have archived A-pose submission references. All six Corp Samurai robot references are now ready.
+
+Corp Samurai Heavy now uses a steel-and-blue palette, Psi uses teal and cyan, and Sniper uses olive and amber. The Assault Mech and Quadruped Siege pilot references are also archived. Fourteen robot references are ready for Tripo submission.
