@@ -3516,3 +3516,5 @@ The Aegis diagonal shoulder-rotation candidate kept the hand and forearm clear a
 At 68% shield size, the worst sampled Aegis body penetration fell from 15.514 mm to 9.655 mm. The exact candidate passed Move and Shield Bash in Convoy Crossing. Intersections remain in 12 poses. See refined-mounts/contact-audit/shell-clearance.csv.
 
 The Aegis shield normal-offset sweep found body intersections at all four offsets. Contact points cluster along the middle of the long axis and span most of the width. The measured shell coordinates and sweep results are in refined-mounts/contact-audit.
+
+The centered thickness adjustment preserved the 82% Aegis shield's face dimensions and reduced measured body penetration from 11.667 to 4.618 mm. The tested shell is closed and the candidate passed Move and Shield Bash. Body intersections persist in 13 of 25 poses. See refined-mounts/thin-center.
