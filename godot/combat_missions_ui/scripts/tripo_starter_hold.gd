@@ -104,15 +104,46 @@ func _process_modification() -> void:
 	drawn_pistol.visible = sidearm_in_hand or holster_bone >= 0
 	primary_prop.visible = primary_in_hand or chest_bone >= 0
 	if sidearm_in_hand:
-		drawn_pistol.global_transform = _blade_frame(rig)
+		drawn_pistol.global_transform = _draw_frame(rig, true, true)
 	elif drawn_pistol.visible:
 		drawn_pistol.global_transform = _holstered_frame(rig)
 	if primary_in_hand:
-		primary_prop.global_transform = _blade_frame(rig) if melee_weapon else _long_gun_frame(rig, true)
+		primary_prop.global_transform = _draw_frame(rig, false, true)
 	elif primary_prop.visible:
-		var frame := _stowed_frame(rig)
-		frame.origin -= _forward() * 0.06
-		primary_prop.global_transform = frame
+		primary_prop.global_transform = _back_frame(rig)
+
+func _back_frame(rig: Skeleton3D) -> Transform3D:
+	var frame := _stowed_frame(rig)
+	frame.origin -= _forward() * 0.06
+	return frame
+
+func _draw_frame(rig: Skeleton3D, sidearm: bool, apply_pose: bool) -> Transform3D:
+	var blade := _blade_frame(rig)
+	var two_handed := not sidearm and not melee_weapon
+	var ready := _long_gun_frame(rig) if two_handed else blade
+	var carried := ready
+	if sidearm and holster_bone >= 0:
+		carried = _holstered_frame(rig)
+	elif not sidearm and chest_bone >= 0:
+		carried = _back_frame(rig)
+	var length := player.current_animation_length
+	var elapsed := player.current_animation_position
+	var draw_time := minf(0.12, length * 0.24)
+	var stow_time := minf(0.16, length * 0.24)
+	var grip_weight := smoothstep(0.0, draw_time, elapsed) * (1.0 - smoothstep(length - stow_time, length, elapsed))
+	var frame := carried.interpolate_with(ready, grip_weight)
+	# Guide the grip around the actor's flank during the transfer.
+	var flank := _forward().cross(Vector3.UP)
+	frame.origin += flank * (0.20 if sidearm else 0.32) * sin(PI * grip_weight)
+	if not apply_pose:
+		return frame
+	if grip_weight < 1.0 or two_handed:
+		var wrist := rig.to_global(rig.get_bone_global_pose(right_hand).origin)
+		_reach(rig, right_hand, rig.to_local(frame.origin - (blade.origin - wrist)))
+	if two_handed:
+		var left := rig.to_global(rig.get_bone_global_pose(left_hand).origin)
+		_reach(rig, left_hand, rig.to_local(left.lerp(frame * support, grip_weight)))
+	return frame
 
 func _holstered_frame(rig: Skeleton3D) -> Transform3D:
 	var rest := rig.get_bone_global_rest(holster_bone).basis.orthonormalized()
@@ -128,11 +159,9 @@ func _holstered_frame(rig: Skeleton3D) -> Transform3D:
 	return Transform3D(motion * basis, rig.to_global(pose.origin) + motion * offset)
 
 func muzzle_at_current_pose() -> Vector3:
-	if use_sidearm:
-		return _blade_frame(get_skeleton()) * pistol_tip
-	return _long_gun_frame(get_skeleton(), false) * muzzle
+	return _draw_frame(get_skeleton(), use_sidearm, false) * (pistol_tip if use_sidearm else muzzle)
 
-func _long_gun_frame(rig: Skeleton3D, apply_pose: bool) -> Transform3D:
+func _long_gun_frame(rig: Skeleton3D) -> Transform3D:
 	var forward := _forward()
 	var basis := Basis(Vector3.UP.cross(forward), Vector3.UP, forward)
 	var wrist := rig.to_global(rig.get_bone_global_pose(right_hand).origin)
@@ -142,10 +171,6 @@ func _long_gun_frame(rig: Skeleton3D, apply_pose: bool) -> Transform3D:
 	for iteration in 24:
 		target = _project_arm(rig, left_hand, target + offset) - offset
 		target = _project_arm(rig, right_hand, target)
-	if apply_pose:
-		_reach(rig, right_hand, target)
-		target = rig.get_bone_global_pose(right_hand).origin
-		_reach(rig, left_hand, target + offset)
 	return Transform3D(basis, rig.to_global(target) + palm)
 
 func _project_arm(rig: Skeleton3D, wrist: int, target: Vector3) -> Vector3:
