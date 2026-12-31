@@ -123,6 +123,9 @@ func _draw_frame(rig: Skeleton3D, sidearm: bool, apply_pose: bool) -> Transform3
 	var blade := _blade_frame(rig)
 	var two_handed := not sidearm and not melee_weapon
 	var ready := _long_gun_frame(rig) if two_handed else blade
+	if sidearm:
+		var forward := _forward()
+		ready.basis = Basis(Vector3.UP.cross(forward), Vector3.UP, forward)
 	var carried := ready
 	if sidearm and holster_bone >= 0:
 		carried = _holstered_frame(rig)
