@@ -3368,3 +3368,5 @@ Corp 37 Grunt has an archived, hash-verified A-pose reference for the Tripo queu
 Corp 37 Heavy has an archived A-pose reference for the piloted giant mech queue. The cockpit and seated pilot are visible in the reference.
 
 Corp 37 Psi has an archived, hash-verified A-pose submission reference based on its in-game appearance.
+
+Corp 37 Sniper has an archived, hash-verified A-pose submission reference based on its in-game appearance. All six Corp 37 robot references are ready.
