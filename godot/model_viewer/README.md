@@ -3420,3 +3420,5 @@ Assault Mech finished generation. The piloted Flame Unit reference was archived 
 Four more giant mechs finished generation. The piloted Drone Carrier entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
 
 The piloted Claw Demolisher reference was archived and its sharing-only Tripo H3.5 generation was submitted with a verified 60-credit debit.
+
+Flame Unit finished generation. The piloted Spider Tank entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
