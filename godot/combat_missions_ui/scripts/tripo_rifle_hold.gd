@@ -1,6 +1,7 @@
-extends SkeletonModifier3D
+﻿extends SkeletonModifier3D
 
-const MODEL_KEYS := [
+const STORY_MODEL_KEYS := [
+	"arcade_tripo_agent_female_06",
 	"arcade_tripo_agent_male_14",
 	"arcade_tripo_agent_male_16",
 	"arcade_tripo_agent_male_49",
@@ -22,17 +23,20 @@ var muzzle := Vector3.ZERO
 
 
 static func install(model: Node3D, visual_key: String, loadout: Dictionary, light_layer: int) -> void:
+	if visual_key not in STORY_MODEL_KEYS:
+		return
 	var item := str(loadout.get("primary_visual", ""))
-	if visual_key not in MODEL_KEYS or not MUZZLES.has(item):
-		return
+	var secondary := str(loadout.get("sidearm_visual", ""))
 	var animation := model.get_meta("animation_player", null) as AnimationPlayer
-	if animation == null or not animation.has_animation("Shoot"):
-		return
 	for skeleton: Skeleton3D in model.find_children("*", "Skeleton3D", true, false):
 		var right := _find_bone(skeleton, "RightHand")
 		var left := _find_bone(skeleton, "LeftHand")
 		if right < 0 or left < 0:
 			continue
+		if secondary == "shock_pistol" and secondary != item:
+			_install_holster(model, skeleton, light_layer)
+		if not MUZZLES.has(item) or animation == null or not animation.has_animation("Shoot"):
+			return
 		var hold := new()
 		hold.actor = model
 		hold.player = animation
@@ -51,6 +55,29 @@ static func install(model: Node3D, visual_key: String, loadout: Dictionary, ligh
 		skeleton.add_child(hold)
 		model.set_meta("tripo_rifle_hold", hold)
 		return
+
+
+static func _install_holster(model: Node3D, skeleton: Skeleton3D, light_layer: int) -> void:
+	var thigh := _find_bone(skeleton, "RightUpLeg")
+	if thigh < 0:
+		return
+	var holster := BoneAttachment3D.new()
+	holster.name = "TripoSidearmHolster"
+	holster.bone_idx = thigh
+	skeleton.add_child(holster)
+	var pistol := preload("res://scripts/studio_arrival_prop.gd").build("shock_pistol")
+	pistol.name = "TripoSidearm"
+	holster.add_child(pistol)
+	var rest := skeleton.get_bone_global_rest(thigh)
+	var actor_to_skeleton := skeleton.global_transform.affine_inverse() * model.global_transform
+	var outward := (actor_to_skeleton.basis * Vector3.BACK).normalized()
+	var up := (actor_to_skeleton.basis * Vector3.UP).normalized()
+	var forward := (actor_to_skeleton.basis * Vector3.RIGHT).normalized()
+	var scale := (actor_to_skeleton.basis * Vector3.UP).length()
+	var offset := (outward * 0.095 - up * 0.16 - forward * 0.025) * scale
+	pistol.transform = rest.affine_inverse() * Transform3D(Basis(forward, outward, -up).scaled(Vector3.ONE * scale), rest.origin + offset)
+	for mesh: MeshInstance3D in pistol.find_children("*", "MeshInstance3D", true, false):
+		mesh.layers |= light_layer
 
 
 static func _find_bone(skeleton: Skeleton3D, suffix: String) -> int:
