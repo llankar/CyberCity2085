@@ -3460,3 +3460,5 @@ Robot Recruit Sentinel finished generation. The piloted Titan Combat entered sha
 Robot Support finished generation. Arcade robot 01 entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
 
 Titan Combat finished generation. The turquoise Arcade robot 02 entered sharing-only Tripo H3.5 generation with a verified 60-credit debit. All forty robot references have been submitted.
+
+The Raider Scout motorcycle reference is archived on E: with an empty seat so the rider can be animated independently.
