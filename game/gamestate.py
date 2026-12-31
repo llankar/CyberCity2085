@@ -8,6 +8,7 @@ from tempfile import NamedTemporaryFile
 from typing import List, TYPE_CHECKING
 
 from .consequences import Consequence, create_opening_consequence
+from .enemy_themes import update_starving_label
 from .factions import Faction, create_vertical_slice_factions
 from .management.calendar import StrategicCalendar
 from .management.corporation import CorporationFinance
@@ -729,7 +730,7 @@ class GameState:
     def get_faction(self, name: str) -> Faction | None:
         """Find a faction by name in the current world slice."""
         for faction in self.factions:
-            if faction.name == name:
+            if faction.name == update_starving_label(name):
                 return faction
         return None
 

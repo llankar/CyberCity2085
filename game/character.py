@@ -2,6 +2,7 @@ from dataclasses import dataclass, field, asdict
 
 
 from .agents.sheet_schema import default_agent_sheet, normalize_agent_sheet
+from .enemy_themes import update_starving_label
 from .management.equipment import AgentLoadout
 from .stats import PlayerStats
 from .relationships.mentor_history import serialize_links
@@ -118,7 +119,7 @@ class Character:
             reputation=list(data.get("reputation", [])),
             relationships=dict(data.get("relationships", {})),
             mentor_links=serialize_links(dict(data.get("mentor_links", {}))),
-            history=list(data.get("history", [])),
+            history=[update_starving_label(line) for line in data.get("history", [])],
             savage_tags=list(data.get("savage_tags", [])),
             temporary_scars=[dict(scar) for scar in data.get("temporary_scars", [])],
             recovery_turns=data.get("recovery_turns", 0),

@@ -405,9 +405,9 @@
     "death"
   ],
   "non_applicable_clips": {
-    "fire": "The Starver pack leader has no authored ranged combat action.",
-    "psi": "The Starver pack leader has no authored psychic ability.",
-    "heal": "The Starver pack leader has no medical combat action."
+    "fire": "The Starving pack leader has no authored ranged combat action.",
+    "psi": "The Starving pack leader has no authored psychic ability.",
+    "heal": "The Starving pack leader has no medical combat action."
   },
   "coverage": "complete",
   "missing_clips": [],

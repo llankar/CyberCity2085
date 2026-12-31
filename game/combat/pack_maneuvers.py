@@ -1,4 +1,4 @@
-"""Raider isolation, skirmish exits and bounded Starver approach routes."""
+"""Raider isolation, skirmish exits and bounded Starving approach routes."""
 
 from heapq import heappop, heappush
 from math import hypot

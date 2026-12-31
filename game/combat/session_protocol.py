@@ -161,7 +161,7 @@ def validate_result(result, record, session_id):
                 group != 'agents' or row['starver_infected'] is not True
                 or type(row.get('damage_taken')) is not int or row['damage_taken'] <= 0
             ):
-                raise ValueError('Starver infection requires a damaged deployed agent')
+                raise ValueError('Starving infection requires a damaged deployed agent')
             if 'rescued_allies' in row:
                 rescues = row['rescued_allies']
                 if group != 'agents' or not isinstance(rescues, dict) or any(

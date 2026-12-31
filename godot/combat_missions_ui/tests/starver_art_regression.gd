@@ -8,7 +8,9 @@ func _initialize() -> void:
 	var baseline: Dictionary = generator.generate(handoff, 40, 28)
 	var grunt_art := {}
 	var heavy_art := {}
-	var passed := true
+	var passed: bool = generator.theme_category("starving") == "starver"
+	for unit: Dictionary in baseline.enemy_units:
+		passed = passed and str(unit.name).begins_with("STARVING ")
 	for day in range(1, 49):
 		mission["id"] = "starver_relay_d%d_s1" % day
 		seed(42)

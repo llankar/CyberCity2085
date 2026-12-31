@@ -86,7 +86,7 @@ func theme_category(theme: String) -> String:
 	if theme.begins_with("corp"):     return "corp"
 	if theme.begins_with("mutant"):   return "mutant"
 	if theme.begins_with("raider"):   return "raider"
-	if theme.begins_with("starver"):  return "starver"
+	if theme.begins_with("starver") or theme.begins_with("starving"): return "starver"
 	if "robot" in theme:              return "robot"
 	return "generic"
 
@@ -612,6 +612,7 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 		"mutant":  base_scale = 1.1
 		_:         base_scale = 1.0
 
+	var enemy_label := "STARVING" if category == "starver" else theme.replace("_", " ").to_upper()
 	for i in range(count):
 		var sub   := subtypes[i]
 		var b     := base_stats(sub)
@@ -620,7 +621,7 @@ func generate(handoff: Dictionary, grid_cols: int, grid_rows: int) -> Dictionary
 		if giant: giant_used = true
 
 		var u: Dictionary = {
-			"name":           "%s %02d" % [theme.replace("_", " ").to_upper(), i + 1],
+			"name":           "%s %02d" % [enemy_label, i + 1],
 			"role":           "enemy",
 			"hp":             stats["hp"],
 			"max_hp":         stats["hp"],

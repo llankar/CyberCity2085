@@ -258,7 +258,7 @@ _FRAGMENTS: list[IntelFragment] = [
         act=4,
         title="Novatek: Hybrid Containment Failure",
         text=(
-            "Novatek emergency packet, containment site Delta-9: cyborg-Starver hybrids "
+            "Novatek emergency packet, containment site Delta-9: cyborg-Starving hybrids "
             "breached the surgical wing after neural restraint failure. "
             "The subjects showed coordinated pack aggression, implanted targeting reflexes, "
             "and mutant tissue acceleration. "

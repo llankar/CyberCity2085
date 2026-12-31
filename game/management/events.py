@@ -12,10 +12,11 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from ..consequences import Consequence
+from ..enemy_themes import update_starving_label
 
 ENEMY_CORPORATION_ATTACK = "enemy corporation attack"
 MUTANT_INVASION = "mutant invasion"
-STARVERS_OUTBREAK = "Starvers outbreak"
+STARVERS_OUTBREAK = "Starving outbreak"
 SOCIAL_UNREST = "social unrest"
 CORPORATE_POLITICS = "corporate politics"
 CITY_POLITICS = "city politics"
@@ -103,8 +104,8 @@ class EventTemplate:
         if isinstance(data, cls):
             return data
         return cls(
-            title=str(data.get("title", "Unmarked Event")),
-            category=str(data.get("category", SOCIAL_UNREST)),
+            title=update_starving_label(str(data.get("title", "Unmarked Event"))),
+            category=update_starving_label(str(data.get("category", SOCIAL_UNREST))),
             description=str(
                 data.get("description", "A pressure spike reaches command.")
             ),
@@ -228,7 +229,7 @@ def create_event_templates() -> list[EventTemplate]:
             consequences={"city_unrest": 8, "city_stability": -5},
         ),
         EventTemplate(
-            title="Starvers Fever Line",
+            title="Starving Fever Line",
             category=STARVERS_OUTBREAK,
             description="Clinic relays report hunger-cult fever spreading through stacked shelters.",
             severity=4,
@@ -248,7 +249,7 @@ def create_event_templates() -> list[EventTemplate]:
                     "Security saves the perimeter and closes a mission window.",
                 ),
             ],
-            consequences={"city_unrest": 7, "faction_pressure": 3, "faction": "Starvers"},
+            consequences={"city_unrest": 7, "faction_pressure": 3, "faction": "Starving"},
         ),
         EventTemplate(
             title="Neon Market Riot",

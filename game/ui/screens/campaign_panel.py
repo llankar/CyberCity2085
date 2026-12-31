@@ -66,7 +66,7 @@ _ACT_TRANSITION_DETAILS = {
     2: {
         "summary": "The Hungry Tide stops behaving like scattered packs and starts moving as one front.",
         "stakes": ["New York becomes a likely target.", "Warsaw closes itself to outside observation."],
-        "consequences": ["Global Scenario pressure rises.", "Starver-related missions should be prioritized."],
+        "consequences": ["Global Scenario pressure rises.", "Starving-related missions should be prioritized."],
     },
     3: {
         "summary": "Old lies surface: enhanced survivors, New Delhi records, and cure rumors complicate the war.",
@@ -148,14 +148,14 @@ def _unresolved_global_events(game_state: "GameState") -> list[str]:
 
 
 def build_hungry_tide_summary(game_state: "GameState") -> dict[str, object]:
-    """Summarize Starver/Hungry Tide pressure for the Intel room."""
+    """Summarize Starving/Hungry Tide pressure for the Intel room."""
     world = game_state.campaign.world
     progress = max(0, min(100, int(world.hungry_tide_progress)))
     if progress >= 80:
         threat_level = "critical"
         affected_regions = ["Badlands", "Atlantic corridor", "New York perimeter"]
         expected_new_york_impact = "siege imminent or active"
-        consequence_if_ignored = "New York falls into open siege and Starver pressure spikes worldwide."
+        consequence_if_ignored = "New York falls into open siege and Starving pressure spikes worldwide."
     elif progress >= 50:
         threat_level = "high"
         affected_regions = ["Badlands", "Atlantic corridor"]
@@ -350,16 +350,16 @@ def build_pharmacorp_cure_thread_summary(game_state: "GameState") -> dict[str, o
         else "Project P-77 remains hidden."
     )
     cured_starvers = (
-        "Cured Starver subject hooks are visible."
+        "Cured Starving subject hooks are visible."
         if campaign.current_act >= 4 or "act4_hungry_thinks" in campaign.discovered_intel
-        else "Cured Starver subject hooks are not public yet."
+        else "Cured Starving subject hooks are not public yet."
     )
     containment_failures = [
         "A conscious Hungry subject escaped normal containment.",
         "Black-market P-77 vials imply Pharmacorp convoy leakage.",
     ]
     moral_ambiguity = [
-        "Cured Starvers can be treated as patients, evidence, or leverage.",
+        "Cured Starving can be treated as patients, evidence, or leverage.",
         "Buying samples accelerates truth but rewards a dangerous market.",
     ]
     return {
@@ -381,8 +381,8 @@ def _mentions_novatek(text: str) -> bool:
         needle in lowered
         for needle in (
             "novatek",
-            "cyborg-starver",
-            "cyborg starver",
+            "cyborg-starver", "cyborg-starving",
+            "cyborg starver", "cyborg starving",
             "hybrid",
             "mutant escalation",
             "containment site",
@@ -435,7 +435,7 @@ def build_novatek_experiment_thread_summary(game_state: "GameState") -> dict[str
             "Failed lab quarantine",
         ],
         "experiment_themes": [
-            "cyborg-Starver hybrids",
+            "cyborg-Starving hybrids",
             "mutant escalation",
             "failed containment sites",
         ],
@@ -516,7 +516,7 @@ def _fragment_factions(fragment) -> list[str]:
     text = " ".join([fragment.id, fragment.title, fragment.text]).lower()
     factions: list[str] = []
     checks = [
-        ("Starvers / Hungry Tide", ("hungry", "starver", "tide")),
+        ("Starving / Hungry Tide", ("hungry", "starver", "starving", "tide")),
         ("Three Sevens", ("three sevens", "warsaw", "37")),
         ("Pharmacorp", ("pharmacorp", "p-77", "cure")),
         ("Hidden AI factions", ("act4_ai", "non-human", "preservationist", "exterminator")),
@@ -621,7 +621,7 @@ def build_world_state_change_feed(game_state: "GameState") -> list[dict[str, str
                 "category": "starver_tide",
                 "key": "hungry_tide_critical",
                 "title": "Hungry Tide critical milestone",
-                "summary": f"Starver tide pressure reached {tide}%; New York perimeter risk is extreme.",
+                "summary": f"Starving tide pressure reached {tide}%; New York perimeter risk is extreme.",
             }
         )
     elif tide >= 50:
@@ -630,7 +630,7 @@ def build_world_state_change_feed(game_state: "GameState") -> list[dict[str, str
                 "category": "starver_tide",
                 "key": "hungry_tide_high",
                 "title": "Hungry Tide escalation",
-                "summary": f"Starver tide pressure reached {tide}%; a major assault is forming.",
+                "summary": f"Starving tide pressure reached {tide}%; a major assault is forming.",
             }
         )
     elif tide >= 20:
@@ -639,7 +639,7 @@ def build_world_state_change_feed(game_state: "GameState") -> list[dict[str, str
                 "category": "starver_tide",
                 "key": "hungry_tide_rising",
                 "title": "Hungry Tide movement detected",
-                "summary": f"Starver tide pressure reached {tide}%; containment windows are narrowing.",
+                "summary": f"Starving tide pressure reached {tide}%; containment windows are narrowing.",
             }
         )
 

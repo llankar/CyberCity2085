@@ -38,7 +38,7 @@ def draw_intel(k, left, center, right):
             selected=mode == key,
         )
     module_labels = {
-        "hungry_tide": "STARVERS / HUNGRY TIDE",
+        "hungry_tide": "STARVING / HUNGRY TIDE",
         "three_sevens": "THREE SEVENS",
         "pharmacorp": "PHARMACORP",
         "novatek": "NOVATEK",

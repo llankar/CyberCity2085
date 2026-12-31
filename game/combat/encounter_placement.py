@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 from ..mission_objectives import defense_zone_cells
 
-MAX_OPENING_MOVES = 3  # Two AP plus the Starver movement-only stride.
+MAX_OPENING_MOVES = 3  # Two AP plus the Starving movement-only stride.
 CONTAINMENT_HALF_WIDTH = 96
 
 

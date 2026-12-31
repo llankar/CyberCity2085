@@ -2998,7 +2998,7 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 			and not target.get("starver_infected", false) \
 			and randf() < float(_mission_data().get("starver_bite_chance", 0.0)):
 		target["starver_infected"] = true
-		_log_event("%s contracted Starver infection." % str(target.name))
+		_log_event("%s contracted Starving infection." % str(target.name))
 	var psi_stress := 0
 	if is_psi:
 		var before := int(target.get("stress", 0))

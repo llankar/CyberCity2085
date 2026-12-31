@@ -26,7 +26,7 @@ def resolve_godot_result(game_state,mission,result,session_id):
         from .tactical_identity import profile_for_theme
 
         if profile_for_theme(mission.enemy_theme).key != 'starver':
-            raise ValueError('Starver infection outside a Starver encounter')
+            raise ValueError('Starving infection outside a Starving encounter')
     units=[]
     moments=[]
     identities = agent_result_identities(record['expected_agents'])

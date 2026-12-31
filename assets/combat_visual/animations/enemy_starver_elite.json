@@ -466,8 +466,8 @@
     "death"
   ],
   "non_applicable_clips": {
-    "psi": "The Starver elite has no authored psychic ability.",
-    "heal": "The Starver elite has no medical combat action."
+    "psi": "The Starving elite has no authored psychic ability.",
+    "heal": "The Starving elite has no medical combat action."
   },
   "coverage": "complete",
   "missing_clips": [],

@@ -405,9 +405,9 @@
     "death"
   ],
   "non_applicable_clips": {
-    "fire": "The Starver grunt has no ranged weapon.",
-    "psi": "The Starver grunt has no authored psychic ability.",
-    "heal": "The Starver grunt has no medical combat action."
+    "fire": "The Starving grunt has no ranged weapon.",
+    "psi": "The Starving grunt has no authored psychic ability.",
+    "heal": "The Starving grunt has no medical combat action."
   },
   "coverage": "complete",
   "missing_clips": [],

@@ -213,7 +213,7 @@ class CombatEngine:
                 self.state.logs.append(f"{name}: {result.decision_reason.upper()} / specialist committed 2 AP")
             if result.infection_transmitted:
                 name = getattr(getattr(result.target, "character", None), "name", "agent")
-                self.state.logs.append(f"{name}: STARVER INFECTION — INCURABLE. Conversion in 3 strategic days.")
+                self.state.logs.append(f"{name}: STARVING INFECTION — INCURABLE. Conversion in 3 strategic days.")
             if result.decision_reason in {"suppressing_fire", "suppression_missed"}:
                 name = getattr(getattr(result.target, "character", None), "name", "agent")
                 effect = "SUPPRESSED" if result.decision_reason == "suppressing_fire" else "suppression missed"

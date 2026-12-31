@@ -61,7 +61,7 @@ _OBJECTIVE_PROTOTYPES = {
     },
     "containment": {
         "label": "BREACH ZONE",
-        "description": "hold the marked containment breach and prevent Starvers or mutants from crossing",
+        "description": "hold the marked containment breach and prevent Starving or mutants from crossing",
         "interaction_prompt": "Keep hostiles out of the marked breach zone. Eliminate them to contain the threat.",
         "success_condition": "Win while no enemy crosses the marked containment breach.",
         "failure_condition": "Containment fails if an enemy crosses the marked breach zone.",
@@ -72,7 +72,7 @@ _OBJECTIVE_PROTOTYPES = {
     },
     "civilian_rescue": {
         "label": "CIVILIANS",
-        "description": "rescue multiple civilians or cured Starvers before they are lost",
+        "description": "rescue multiple civilians or cured Starving before they are lost",
         "interaction_prompt": "Press E near CIVILIANS to extract the next group.",
         "success_condition": "Three civilian groups are extracted.",
         "failure_condition": "Rescue fails if the squad is wiped before extraction completes.",

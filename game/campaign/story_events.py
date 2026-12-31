@@ -239,7 +239,7 @@ STORY_EVENT_SPECS: list[dict] = [
         "title": "Black-Market Cure Vials",
         "description": (
             "A street clinic offers three alleged P-77 cure vials taken from a Pharmacorp convoy. "
-            "One vial may restore a Starver. One may kill them. One may be a tracker. "
+            "One vial may restore a Starving. One may kill them. One may be a tracker. "
             "Pharmacorp security wants the stock destroyed before anyone proves what it is."
         ),
         "category": "CITY_POLITICS",
@@ -250,7 +250,7 @@ STORY_EVENT_SPECS: list[dict] = [
         "choices": [
             {
                 "key": "protect_cured",
-                "label": "Protect the treated Starvers",
+                "label": "Protect the treated Starving",
                 "summary": "Prioritize cured subjects as people. Pharmacorp hostility rises.",
                 "effects": {"faction_pressure": 15, "funds": -1200},
             },
@@ -274,7 +274,7 @@ STORY_EVENT_SPECS: list[dict] = [
         "trigger_id": "campaign_novatek_containment_failure",
         "title": "Novatek Containment Site Delta-9",
         "description": (
-            "A Novatek black site has gone dark after cyborg-Starver hybrid subjects "
+            "A Novatek black site has gone dark after cyborg-Starving hybrid subjects "
             "breached containment. Mutant tissue growth is accelerating inside the facility. "
             "Corporate security wants the site erased before the hybrid program becomes public."
         ),
@@ -299,7 +299,7 @@ STORY_EVENT_SPECS: list[dict] = [
             {
                 "key": "expose_hybrids",
                 "label": "Expose the hybrid program",
-                "summary": "Reveal cyborg-Starver experiments and force Novatek into the open.",
+                "summary": "Reveal cyborg-Starving experiments and force Novatek into the open.",
                 "effects": {"city_unrest": 25},
             },
         ],

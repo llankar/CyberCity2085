@@ -405,9 +405,9 @@
     "death"
   ],
   "non_applicable_clips": {
-    "fire": "The split-jaw Starver has no ranged weapon.",
-    "psi": "The split-jaw Starver has no authored psychic ability.",
-    "heal": "The split-jaw Starver has no medical combat action."
+    "fire": "The split-jaw Starving has no ranged weapon.",
+    "psi": "The split-jaw Starving has no authored psychic ability.",
+    "heal": "The split-jaw Starving has no medical combat action."
   },
   "coverage": "complete",
   "missing_clips": [],

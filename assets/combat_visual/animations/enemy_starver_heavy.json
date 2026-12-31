@@ -466,8 +466,8 @@
     "death"
   ],
   "non_applicable_clips": {
-    "psi": "The Starver heavy has no authored psychic ability.",
-    "heal": "The Starver heavy has no medical combat action."
+    "psi": "The Starving heavy has no authored psychic ability.",
+    "heal": "The Starving heavy has no medical combat action."
   },
   "coverage": "complete",
   "missing_clips": [],

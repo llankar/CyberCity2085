@@ -180,7 +180,7 @@ CORP_SAMURAI_PLANS: dict[str, EnemyPlanTemplate] = {
 STARVER_PLANS: dict[str, EnemyPlanTemplate] = {
     "overwhelming_swarm": EnemyPlanTemplate(
         key="overwhelming_swarm",
-        label="Starver Tide",
+        label="Starving Tide",
         description="Rush in overwhelming numbers, ignore casualties, focus on killing any living target.",
         priority=100,
         success_indicators=["player_defeated"],

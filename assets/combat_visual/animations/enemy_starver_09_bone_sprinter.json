@@ -405,9 +405,9 @@
     "death"
   ],
   "non_applicable_clips": {
-    "fire": "The bone-sprinter Starver has no authored ranged combat action.",
-    "psi": "The bone-sprinter Starver has no authored psychic ability.",
-    "heal": "The bone-sprinter Starver has no medical combat action."
+    "fire": "The bone-sprinter Starving has no authored ranged combat action.",
+    "psi": "The bone-sprinter Starving has no authored psychic ability.",
+    "heal": "The bone-sprinter Starving has no medical combat action."
   },
   "coverage": "complete",
   "missing_clips": [],

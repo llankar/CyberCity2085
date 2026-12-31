@@ -77,7 +77,7 @@ def test_isolated_finale_accounts_for_starver_conversion() -> None:
     state = GameState(characters=[vera])
     ending = evaluate_campaign_ending(state)
     assert ending.outcome_id == "legacy_in_ashes"
-    assert ending.agent_epilogues == ["Vera was lost to the squad after becoming a Starver."]
+    assert ending.agent_epilogues == ["Vera was lost to the squad after becoming a Starving."]
 
     state.characters.append(Character("Iris", relationships={"Vera": 3}))
     ending = evaluate_campaign_ending(state)

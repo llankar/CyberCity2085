@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from .enemy_themes import update_starving_label
 from .savage_fate import SavageTag, tag_from_library
 
 
@@ -38,7 +39,7 @@ class Faction:
         if isinstance(data, cls):
             return data
         faction = cls(
-            name=data.get("name", "Unknown Faction"),
+            name=update_starving_label(data.get("name", "Unknown Faction")),
             influence=data.get("influence", 25),
             hostility_to_player=data.get("hostility_to_player", 25),
             public_legitimacy=data.get("public_legitimacy", 25),
@@ -88,7 +89,7 @@ def create_core_campaign_factions(*, include_hidden: bool = True) -> list[Factio
     factions.extend(
         [
             Faction(
-                name="Starvers",
+                name="Starving",
                 influence=58,
                 hostility_to_player=88,
                 public_legitimacy=0,

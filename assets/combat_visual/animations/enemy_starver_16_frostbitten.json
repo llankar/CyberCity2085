@@ -405,9 +405,9 @@
     "death"
   ],
   "non_applicable_clips": {
-    "fire": "The frostbitten Starver has no ranged weapon or ice projectile.",
-    "psi": "The frostbitten Starver has no authored psychic ability.",
-    "heal": "The frostbitten Starver has no medical combat action."
+    "fire": "The frostbitten Starving has no ranged weapon or ice projectile.",
+    "psi": "The frostbitten Starving has no authored psychic ability.",
+    "heal": "The frostbitten Starving has no medical combat action."
   },
   "coverage": "complete",
   "missing_clips": [],

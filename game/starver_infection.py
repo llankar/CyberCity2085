@@ -1,4 +1,4 @@
-"""Irreversible fictional Starver infection carried by a campaign agent."""
+"""Irreversible fictional Starving infection carried by a campaign agent."""
 
 TRANSMISSION_CHANCE = 0.005
 INCUBATION_DAYS = 3
@@ -6,7 +6,7 @@ INCUBATION_DAYS = 3
 
 def infection_label(character):
     if getattr(character, "starver_transformed", False):
-        return "STARVER — LOST TO THE SQUAD"
+        return "STARVING — LOST TO THE SQUAD"
     days = getattr(character, "starver_infection_days", None)
     return f"INCURABLE INFECTION — {days}d" if days is not None else ""
 
@@ -30,7 +30,7 @@ def record_infection(character):
     if character.starver_transformed or character.starver_infection_days is not None:
         return False
     character.starver_infection_days = INCUBATION_DAYS
-    character.history.append("Starver bite: infection confirmed. No cure; conversion in 3 strategic days.")
+    character.history.append("Starving bite: infection confirmed. No cure; conversion in 3 strategic days.")
     return True
 
 
@@ -40,10 +40,10 @@ def advance_infection(character):
         return None
     character.starver_infection_days = max(0, character.starver_infection_days - 1)
     if character.starver_infection_days > 0:
-        return f"{character.name}: incurable Starver infection — {character.starver_infection_days} days until conversion."
+        return f"{character.name}: incurable Starving infection — {character.starver_infection_days} days until conversion."
     original_role = character.role
     character.starver_transformed = True
     character.role = "starver"
-    text = f"{character.name} has become a Starver. Former {original_role}; permanently lost to the squad."
+    text = f"{character.name} has become a Starving. Former {original_role}; permanently lost to the squad."
     character.history.append(text)
     return text

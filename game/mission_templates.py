@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from .consequences import Consequence
-from .enemy_themes import normalize_enemy_theme
+from .enemy_themes import normalize_enemy_theme, update_starving_label
 from .narrative.mission_briefing_conventions import translate_legacy_briefing_text
 from .savage_fate import SavageTag, tag_from_library
 
@@ -115,9 +115,9 @@ class MissionTemplate:
                 emotional_impact_hint[key] = translate_legacy_briefing_text(emotional_impact_hint[key])
         return cls(
             id=data.get("id", "unknown"),
-            title=data.get("title", "Unknown Mission"),
-            objective_text=data.get("objective_text", "Win the tactical engagement."),
-            target_faction=data.get("target_faction", "Unknown Faction"),
+            title=update_starving_label(data.get("title", "Unknown Mission")),
+            objective_text=update_starving_label(data.get("objective_text", "Win the tactical engagement.")),
+            target_faction=update_starving_label(data.get("target_faction", "Unknown Faction")),
             district=data.get("district", "Chrome Warrens"),
             district_pressure=dict(data.get("district_pressure", {})),
             starting_enemy_count=data.get("starting_enemy_count", 1),

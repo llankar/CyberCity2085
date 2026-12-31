@@ -405,9 +405,9 @@
     "death"
   ],
   "non_applicable_clips": {
-    "fire": "The Cyber Junk Starver has no ranged weapon.",
-    "psi": "The Cyber Junk Starver has no authored psychic ability.",
-    "heal": "The Cyber Junk Starver has no medical combat action."
+    "fire": "The Cyber Junk Starving has no ranged weapon.",
+    "psi": "The Cyber Junk Starving has no authored psychic ability.",
+    "heal": "The Cyber Junk Starving has no medical combat action."
   },
   "coverage": "complete",
   "missing_clips": [],

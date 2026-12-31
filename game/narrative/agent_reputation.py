@@ -88,7 +88,7 @@ def _award_for_agent(
             character.name,
             "civilian_shield",
             "" if character.nickname else "Shield",
-            f"protected civilians or cured Starvers during {reason_mission}",
+            f"protected civilians or cured Starving during {reason_mission}",
         )
     if not victory and (character.stress >= 75 or complication is not None):
         return AgentReputationAward(

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 ENEMY_THEME_GENERIC = "generic"
@@ -37,6 +38,8 @@ _THEME_ALIASES = {
     "generic": ENEMY_THEME_GENERIC,
     "humanoid": ENEMY_THEME_GENERIC,
     "starvers": ENEMY_THEME_STARVER,
+    "starving": ENEMY_THEME_STARVER,
+    "starving swarm": ENEMY_THEME_STARVER,
     "mutants": ENEMY_THEME_MUTANT,
     "raiders": ENEMY_THEME_RAIDER,
     "samurai": ENEMY_THEME_CORP_SAMURAI,
@@ -56,6 +59,8 @@ _THEME_ALIASES = {
     "novatek_hybrid": ENEMY_THEME_NOVATEK_HYBRID,
     "cyborg_starver": ENEMY_THEME_NOVATEK_HYBRID,
     "cyborg starver": ENEMY_THEME_NOVATEK_HYBRID,
+    "cyborg_starving": ENEMY_THEME_NOVATEK_HYBRID,
+    "cyborg starving": ENEMY_THEME_NOVATEK_HYBRID,
     "hybrid": ENEMY_THEME_NOVATEK_HYBRID,
 }
 
@@ -123,10 +128,10 @@ def mission_enemy_theme(mission: Any) -> str:
     haystack = " ".join(text_bits).strip().lower()
 
     risk = int(getattr(mission, "risk_level", 1) or 1)
-    if _contains_any(haystack, ("novatek", "cyborg-starver", "cyborg starver", "hybrid", "containment site")):
+    if _contains_any(haystack, ("novatek", "cyborg-starver", "cyborg starver", "cyborg-starving", "cyborg starving", "hybrid", "containment site")):
         return ENEMY_THEME_NOVATEK_HYBRID
 
-    if _contains_any(haystack, ("badlands", "wasteland", "outskirts", "outside", "frontier", "raider", "mutant", "starver")):
+    if _contains_any(haystack, ("badlands", "wasteland", "outskirts", "outside", "frontier", "raider", "mutant", "starver", "starving")):
         if risk >= 8:
             return ENEMY_THEME_RAIDER
         if risk >= 5:
@@ -148,3 +153,13 @@ def mission_enemy_theme(mission: Any) -> str:
         return ENEMY_THEME_CORP_SAMURAI
 
     return ENEMY_THEME_GENERIC
+
+
+def update_starving_label(text: str) -> str:
+    """Update old display text without rewriting theme and asset IDs."""
+    return re.sub(
+        r"\bStarvers?\b",
+        lambda match: "STARVING" if match[0].isupper() else "Starving",
+        text,
+        flags=re.IGNORECASE,
+    )

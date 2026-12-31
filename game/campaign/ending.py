@@ -67,7 +67,7 @@ def _agent_epilogue(
     }
 
     if name in converted_names:
-        return f"{display_name} was lost to the squad after becoming a Starver."
+        return f"{display_name} was lost to the squad after becoming a Starving."
     if not alive:
         return f"{display_name} lives on in the squad's roll of honour."
     remembered = tactical_memory_summary(getattr(character, "history", []), limit=110)

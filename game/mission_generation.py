@@ -183,13 +183,13 @@ def _regional_missions(district_name: str) -> list[MissionTemplate]:
         ("road_relay", "Sabotage: Convoy Relay", "Destroy the raider relay on the dust road before the convoy departs.", "Wasteland Raiders", "raider", "wasteland", "sabotage", 3),
         ("shelter_hostages", "Rescue: Besieged Shelter", "Free the survivors trapped in a wasteland shelter and secure their exit.", "Wasteland Raiders", "raider", "wasteland", "civilian_rescue", 2),
         ("mutant_signal", "Recon: Irradiated Signal", "Recover the lost beacon data from the mutant-held irradiated basin.", "Mutant Clans", "mutant", "wasteland", "recon_scan", 3),
-        ("starver_clinic", "Extraction: Last Patients", "Open an escape route for patients in a city clinic surrounded by Starvers.", "Starver Swarm", "starver", "city", "safe_extraction", 2),
+        ("starver_clinic", "Extraction: Last Patients", "Open an escape route for patients in a city clinic surrounded by Starving.", "Starving Swarm", "starver", "city", "safe_extraction", 2),
         ("samurai_archive", "Infiltration: Clan Archives", "Hack the samurai clan archive terminal and recover its surveillance orders.", "Samurai Consortium", "corp_samurai", "city", "data_theft", 4),
         ("robot_factory", "Sabotage: Autonomous Line", "Stop the production controller in a factory guarded by security robots.", "Three Sevens Corp", "corp_37_robot", "city", "sabotage", 4),
         ("mutant_overpass", "Clearance: Collapsed Overpass", "Eliminate the mutant animal pack blocking the collapsed overpass and reopen the refugee route.", "Mutant Clans", "mutant_animal", "wasteland", "eliminate", 3),
-        ("starver_depot", "Recovery: Lost Medicine", "Recover the abandoned medical depot data before the Starvers seal its access points.", "Starver Swarm", "starver", "wasteland", "data_theft", 2),
+        ("starver_depot", "Recovery: Lost Medicine", "Recover the abandoned medical depot data before the Starving seal its access points.", "Starving Swarm", "starver", "wasteland", "data_theft", 2),
         ("shelter_perimeter", "Defense: Shelter Perimeter", "Keep raiders outside the marked shelter perimeter until the residents can evacuate.", "Wasteland Raiders", "raider", "wasteland", "defend", 3),
-        ("clinic_breach", "Containment: Quarantine Break", "Stop Starvers from crossing the marked breach and reaching the clinic evacuation route.", "Starver Swarm", "starver", "city", "containment", 3),
+        ("clinic_breach", "Containment: Quarantine Break", "Stop Starving from crossing the marked breach and reaching the clinic evacuation route.", "Starving Swarm", "starver", "city", "containment", 3),
         ("samurai_intercept", "Intercept: Archive Command", "Locate and neutralize the priority hostile before the clan can issue new surveillance orders.", "Samurai Consortium", "corp_samurai", "city", "assassination", 4),
     ]
     fallout = {
@@ -198,7 +198,7 @@ def _regional_missions(district_name: str) -> list[MissionTemplate]:
             ("Raiders breached the shelter perimeter and scattered the evacuees.", {"stability": -4, "unrest": 5}),
         ),
         "clinic_breach": (
-            ("The clinic evacuation route stayed clear of Starvers.", {"stability": 3, "media_heat": -3}),
+            ("The clinic evacuation route stayed clear of Starving.", {"stability": 3, "media_heat": -3}),
             ("The breach cut off the evacuation route and triggered a public alert.", {"unrest": 4, "media_heat": 5}),
         ),
         "samurai_intercept": (
@@ -273,7 +273,7 @@ def story_mission_to_template(sm, game_state: "GameState") -> MissionTemplate:
         id=sm.id,
         title=f"[STORY] {sm.title}",
         objective_text=sm.objective_text,
-        target_faction={"mutant": "Mutant Clans", "raider": "Wasteland Raiders", "starver": "Starver Swarm", "corp_samurai": "Samurai Consortium"}.get(sm.enemy_theme, "Three Sevens Corp"),
+        target_faction={"mutant": "Mutant Clans", "raider": "Wasteland Raiders", "starver": "Starving Swarm", "corp_samurai": "Samurai Consortium"}.get(sm.enemy_theme, "Three Sevens Corp"),
         district=game_state.district.name,
         district_pressure={"unrest": game_state.district.unrest},
         starting_enemy_count=max(3, sm.risk_level // 2),

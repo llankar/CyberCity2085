@@ -99,7 +99,7 @@ def test_real_bite_survives_saving_healing_and_converts_on_the_third_day(tmp_pat
     assert survivor.role == "starver" and survivor.starver_transformed
     assert not is_deployable(survivor)
     assert survivor.name not in state.selected_agent_names
-    assert any("has become a Starver" in line for line in survivor.history)
+    assert any("has become a Starving" in line for line in survivor.history)
     restored = Character.from_dict(survivor.to_dict())
     restored.stats.hp = restored.stats.max_hp
     restored.recovery_turns = 0

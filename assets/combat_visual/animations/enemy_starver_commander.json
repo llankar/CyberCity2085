@@ -466,8 +466,8 @@
     "death"
   ],
   "non_applicable_clips": {
-    "psi": "The Starver commander has no authored psychic ability.",
-    "heal": "The Starver commander has no medical combat action."
+    "psi": "The Starving commander has no authored psychic ability.",
+    "heal": "The Starving commander has no medical combat action."
   },
   "coverage": "complete",
   "missing_clips": [],

@@ -405,9 +405,9 @@
     "death"
   ],
   "non_applicable_clips": {
-    "fire": "The famine-bloater Starver has no authored ranged combat action.",
-    "psi": "The famine-bloater Starver has no authored psychic ability.",
-    "heal": "The famine-bloater Starver has no medical combat action."
+    "fire": "The famine-bloater Starving has no authored ranged combat action.",
+    "psi": "The famine-bloater Starving has no authored psychic ability.",
+    "heal": "The famine-bloater Starving has no medical combat action."
   },
   "coverage": "complete",
   "missing_clips": [],
