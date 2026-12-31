@@ -3468,3 +3468,5 @@ Arcade robot 02 finished generation, completing the robot generation stage. The 
 The Raider Scout motorcycle was resubmitted using a single three-quarter view. The earlier multi-view input is excluded from selection. Neon Taxi was also submitted and is in progress.
 
 The side-view contact sheet for Tripo armor 03, 09, 19, and 24 is at `E:/CyberCity2085-work/tripo-agents/reference-audit/armor-ground-side-review-03-09-19-24.jpg`. It shows the 50% and 100% frames of CoverStudy and Death in Godot. All 23 corrected armors (03 through 25) have now been reviewed for those two clips at the same two sample times. The five contact sheets and capture manifest with GLB SHA-256 hashes are in `E:/CyberCity2085-work/tripo-agents/reference-audit/armor-ground-side-review/`.
+
+Godot 4.8 sampled Idle, Walk, and Run on the 23 corrected armors in Convoy Crossing. All 1,173 samples are in `E:/CyberCity2085-work/tripo-agents/reference-audit/armor-locomotion-ground/` with the tested GLB hashes. The lowest skinned vertex reached 30.0 mm below the actor plane during Walk and 44.7 mm below it during Run. Planting and sliding still need motion-level review.
