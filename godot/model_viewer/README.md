@@ -3354,3 +3354,5 @@ The robot queue reserves 24 of 40 entries for giant combat mechs with cockpits a
 Agent acceptance resumed in catalogue order. The six archived and tactical GLBs for Street Medic, Neon Blade, and Psi Doctor match the hashes of the recorded native import and pose test. Artistic acceptance remains open, including Street Medic's case contact during motion.
 
 Street Medic's tactical GLB and the archived case-clearance candidate both loaded in Godot 4.8 with a bound mesh and a skeleton. Across both files, 24 clips and 216 sampled poses passed the native load check. Gameplay transition review is pending.
+
+Street Medic's case-clearance candidate passed First Aid in the native Convoy Crossing scene after the workspace move. The headless run verified the healing effect, equipment visibility, action-point cost and return to Idle. Visual transition review is pending.
