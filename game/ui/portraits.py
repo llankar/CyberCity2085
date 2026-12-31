@@ -105,10 +105,15 @@ def portrait_path_for_power_armor(identifier: str, role: str = "power_armor") ->
     """Return a stable generated portrait path for a power-armor identity."""
     key = identifier.strip().lower()
     catalogue_id, _, suffix = key.rpartition("_")
-    if key == "cat_armor_aegis" or (catalogue_id == "cat_armor_aegis" and suffix.isdigit()):
-        aegis = f"{PORTRAIT_DIR}/power_armor_aegis.png"
-        if _portrait_exists(aegis):
-            return aegis
+    base_id = catalogue_id if suffix.isdigit() else key
+    dedicated = {
+        "cat_armor_aegis": "power_armor_aegis.png",
+        "cat_armor_titan": "power_armor_heavy_pilot.png",
+    }.get(base_id)
+    if dedicated:
+        path = f"{PORTRAIT_DIR}/{dedicated}"
+        if _portrait_exists(path):
+            return path
     seed = f"{key}:{role.strip().lower()}:armor"
     index = _stable_index(seed, POWER_ARMOR_PORTRAIT_COUNT)
     path = f"{PORTRAIT_DIR}/power_armor_{index:02d}.png"

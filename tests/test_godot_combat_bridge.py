@@ -147,7 +147,13 @@ def test_aegis_and_mantis_have_distinct_tactical_appearances():
         assert payload["visual_asset"] == ARCADE_ARMOR_MODELS[Path(payload["portrait_path"]).stem]
         selected.add(payload["visual_asset"])
     assert selected == set(ARCADE_ARMOR_MODELS.values())
-    assert _asset_payload(assets["cat_armor_titan"], {})["visual_asset"] == "power_armor_heavy"
+    titan = assets["cat_armor_titan"]
+    for asset_id in ("cat_armor_titan", "cat_armor_titan_014"):
+        titan.id = asset_id
+        payload = _asset_payload(titan, {})
+        assert payload["visual_asset"] == "power_armor_heavy"
+        assert payload["portrait_path"] == "assets/ui/portraits/power_armor_heavy_pilot.png"
+        assert {"Minigun Spray", "Rocket Volley"} <= set(payload["actions"])
 
 
 def test_equipped_weapon_and_cybereyes_modify_tactical_loadout():
