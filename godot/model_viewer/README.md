@@ -3416,3 +3416,5 @@ All six Corp Samurai robots finished generation. The piloted Riot Walker entered
 The piloted Railgun Sniper reference was archived and its sharing-only Tripo H3.5 generation was submitted with a verified 60-credit debit.
 
 Assault Mech finished generation. The piloted Flame Unit reference was archived and its sharing-only Tripo H3.5 generation was submitted with a verified 60-credit debit.
+
+Four more giant mechs finished generation. The piloted Drone Carrier entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
