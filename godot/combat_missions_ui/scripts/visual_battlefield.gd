@@ -547,14 +547,16 @@ func weapon_animation_action(key: String, action_name: String, fallback: String,
 	return fallback
 
 
-func weapon_muzzle_position(key: String, tokens: Dictionary, sample_time := 0.22) -> Vector2:
+func weapon_muzzle_position(key: String, tokens: Dictionary, sample_time := 0.22, missile := false) -> Vector2:
 	if not is_instance_valid(tokens.get(key)):
 		return Vector2.INF
 	_sync_environment_actors(tokens, "", key)
 	var actor: Node3D = _actor_models.get(key, {}).get("model")
 	if actor == null or not actor.visible:
 		return Vector2.INF
-	var socket := actor.get_meta("weapon_muzzle_socket") as Node3D if actor.has_meta("weapon_muzzle_socket") else null
+	var socket := actor.get_meta("missile_muzzle", null) as Node3D if missile else null
+	if socket == null:
+		socket = actor.get_meta("weapon_muzzle_socket", null) as Node3D
 	var skeleton := actor.get_meta("weapon_muzzle_skeleton") as Skeleton3D if actor.has_meta("weapon_muzzle_skeleton") else null
 	if socket == null and skeleton == null:
 		return Vector2.INF
@@ -1115,6 +1117,9 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 			var socket := body.find_child("WeaponMuzzle", true, false) as Node3D
 			if socket != null:
 				actor.set_meta("weapon_muzzle_socket", socket)
+		var missile_muzzle := body.find_child("MissileMuzzle", true, false) as Node3D
+		if missile_muzzle != null and player.has_animation("MissileSalvo"):
+			actor.set_meta("missile_muzzle", missile_muzzle)
 		if player.has_animation("Walk") and kind in ["agent", "enemy", "robot"]:
 			var cycle_tiles := BIPED_WALK_CYCLE_TILES
 			if equipped_novatek:

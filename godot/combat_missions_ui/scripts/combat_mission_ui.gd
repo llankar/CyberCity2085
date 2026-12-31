@@ -1868,7 +1868,7 @@ func _apply_missile_salvo(center_cell: Vector2i) -> void:
 				if not bool(handoff.get("accessibility", {}).get("reduced_motion", false)):
 					var launch_position: Vector2 = launcher.position - Vector2(0, launcher._sh * 0.55)
 					var muzzle: Vector2 = _battlefield.weapon_muzzle_position("p%d" % active_player_index,
-						_unit_tokens, 0.0)
+						_unit_tokens, 0.0, action == "Missile Salvo")
 					if muzzle.is_finite():
 						launch_position = muzzle
 					if action == "Grenade":
