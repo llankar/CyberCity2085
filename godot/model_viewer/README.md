@@ -3486,3 +3486,5 @@ Nine armor 04 stride distances were tested on the same Convoy Crossing route. Th
 The armor 04 right-foot IK pilot passed the same native route. For the targeted 0.79 to 1.09 second window, median near-ground right sole displacement fell from 9.628 to 1.097 mm on 14 paired steps. The full-cycle peak remains 75.925 mm. See right-foot-ik/comparison.csv in the Walk pilot folder.
 
 The armor 04 touchdown pilot advanced the right foot during swing. Its worst sampled near-floor sole-center movement fell from 75.925 to 49.509 mm on the same Convoy Crossing route. The eight side-view frames and comparative measurements are in right-foot-touchdown under the Walk pilot folder. Residual movement remains under review.
+
+Godot 4.8 verified Run clearance on 23 Walk-plus-Run candidates. Worst measured penetration fell from 44.724 to 6.837 mm, the 165.938 mm airborne peak was preserved, and all 782 Idle and Walk measurements matched. Four armors were reviewed from the side with Run played directly in Convoy Crossing. See walk-run-candidates.csv and run-side-review.jpg under the armor locomotion audit.
