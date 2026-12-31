@@ -15,3 +15,8 @@ ARCADE_RECRUIT_MODELS = {
         37, 38, 39, 40, 41, 42, 44, 45, 46, 47, 49, 50,
     )
 }
+
+ARCADE_ARMOR_MODELS = {
+    "power_armor_01": "arcade_tripo_power_armor",
+    **{f"power_armor_{index:02}": f"arcade_tripo_power_armor_{index:02}" for index in range(2, 26)},
+}

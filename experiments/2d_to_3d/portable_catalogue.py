@@ -13,7 +13,7 @@ from catalogue_test_assets import GODOT, catalogue_environment
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from game.arcade_3d import ARCADE_RECRUIT_MODELS
+from game.arcade_3d import ARCADE_ARMOR_MODELS, ARCADE_RECRUIT_MODELS
 
 LAB = Path("E:/CyberCity2085/3D")
 
@@ -218,7 +218,7 @@ ARCADE_TRIPO_ACTOR_IDS = (
     "arcade_tripo_agent_diverse_25_redline_runner",
     "arcade_tripo_agent_psi",
     "arcade_tripo_agent_samurai",
-    "arcade_tripo_power_armor",
+    *ARCADE_ARMOR_MODELS.values(),
 )
 
 RELEASE_ACTOR_IDS = (

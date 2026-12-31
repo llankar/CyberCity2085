@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from game.arcade_3d import ARCADE_RECRUIT_MODELS
+from game.arcade_3d import ARCADE_ARMOR_MODELS, ARCADE_RECRUIT_MODELS
 from game.character import Character
 from game.combat.godot_bridge import (
     GODOT_COMBAT_PROJECT_DIR,
@@ -139,7 +139,15 @@ def test_aegis_and_mantis_have_distinct_tactical_appearances():
         assert payload["visual_asset"] == "power_armor_aegis"
         assert payload["portrait_path"] == "assets/ui/portraits/power_armor_aegis.png"
         assert {"Plasma Shot", "Shield Bash"} <= set(payload["actions"])
-    assert _asset_payload(assets["cat_armor_mantis"], {})["visual_asset"] == "power_armor"
+    mantis = assets["cat_armor_mantis"]
+    selected = set()
+    for index in range(1, 251):
+        mantis.id = f"cat_armor_mantis_{index:03}"
+        payload = _asset_payload(mantis, {})
+        assert payload["visual_asset"] == ARCADE_ARMOR_MODELS[Path(payload["portrait_path"]).stem]
+        selected.add(payload["visual_asset"])
+    assert selected == set(ARCADE_ARMOR_MODELS.values())
+    assert _asset_payload(assets["cat_armor_titan"], {})["visual_asset"] == "power_armor_heavy"
 
 
 def test_equipped_weapon_and_cybereyes_modify_tactical_loadout():

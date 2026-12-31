@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any
 
 from game.agents.sheet_calculations import compute_derived_stats
-from game.arcade_3d import ARCADE_RECRUIT_MODELS
+from game.arcade_3d import ARCADE_ARMOR_MODELS, ARCADE_RECRUIT_MODELS
 from game.battle_maps import select_battle_map_entry
 from game.deployment import selected_deployment_manifest
 from game.enemy_themes import normalize_enemy_theme
@@ -449,8 +449,8 @@ def _asset_payload(asset, deployment_bonuses: dict[str, int]) -> dict[str, Any]:
         appearance = "power_armor_aegis"
     portrait = (portrait_path_for_robot(asset.id, asset_type) if is_robot
                 else portrait_path_for_power_armor(asset.id, asset_type))
-    if appearance == "power_armor" and Path(portrait).stem == "power_armor_01":
-        appearance = "arcade_tripo_power_armor"
+    if appearance == "power_armor":
+        appearance = ARCADE_ARMOR_MODELS.get(Path(portrait).stem, appearance)
     return {
         "id": asset.id,
         "name": asset.name,

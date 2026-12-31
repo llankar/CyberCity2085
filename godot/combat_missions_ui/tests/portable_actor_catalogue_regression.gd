@@ -104,8 +104,11 @@ func run() -> void:
 					push_error("Missing native death clip on combatant: " + key)
 				var is_agent := key.begins_with("agent_") or key.begins_with("arcade_tripo_agent_")
 				var expected: Dictionary = AGENT_ACTION_CLIPS if is_agent else SUPPORT_ACTION_CLIPS.get(key, {})
+				var arcade_armor := key.begins_with("arcade_tripo_power_armor")
+				if arcade_armor:
+					expected = ARMOR_ACTION_CLIPS
 				var enemy_model := key.begins_with("enemy_")
-				if key.begins_with("robot_recruit_") or key in ["arcade_tripo_power_armor", "enemy_corp_37_sniper", "enemy_corp_samurai_sniper"]:
+				if arcade_armor or key.begins_with("robot_recruit_") or key in ["enemy_corp_37_sniper", "enemy_corp_samurai_sniper"]:
 					if not actor.has_meta("weapon_muzzle_socket") and not actor.has_meta("weapon_muzzle_skeleton"):
 						missing_animations += 1
 						push_error("Missing native firing socket: " + key)
