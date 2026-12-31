@@ -3366,3 +3366,5 @@ Corp 37 Elite has a verified A-pose submission reference with its white and yell
 Corp 37 Grunt has an archived, hash-verified A-pose reference for the Tripo queue.
 
 Corp 37 Heavy has an archived A-pose reference for the piloted giant mech queue. The cockpit and seated pilot are visible in the reference.
+
+Corp 37 Psi has an archived, hash-verified A-pose submission reference based on its in-game appearance.
