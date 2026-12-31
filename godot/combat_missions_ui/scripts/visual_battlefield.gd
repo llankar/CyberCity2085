@@ -2,6 +2,10 @@ extends "res://scripts/battlefield.gd"
 ## Original tactical board and geometry APIs; presentation overrides only.
 const ACTOR_LIGHT_LAYER := 1 << 1
 const BIPED_WALK_CYCLE_TILES := 1.0
+const CALIBRATED_ARCADE_WALK_MODELS := [
+	"arcade_tripo_agent_male_25", "arcade_tripo_agent_male_26",
+	"arcade_tripo_agent_male_27", "arcade_tripo_agent_male_28", "arcade_tripo_agent_male_29",
+]
 const TRIPO_STORY_MODELS := {
 	"rook": ["agent_samurai", "arcade_tripo_agent_male_14"],
 	"oracle": ["agent_psi", "arcade_tripo_agent_male_16"],
@@ -841,6 +845,8 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 			if token.model_action == "move":
 				if actor.has_meta("studio_driver") and token.has_meta("route_segment"):
 					_align_route_step(actor,token,inverse,facing_offset)
+				elif actor.has_meta("arcade_walk_corner") and token.has_meta("route_segment"):
+					_align_arcade_corner(actor, token, inverse, facing_offset)
 				_seek_distance_cycle(actor, actor.get_meta("animation_player"), "Walk", "walk_phase",
 					motion.length() if already_placed else 0.0, stride)
 			else:
@@ -1145,7 +1151,11 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 			actor.set_meta("missile_muzzle", missile_muzzle)
 		if player.has_animation("Walk") and kind in ["agent", "enemy", "robot"]:
 			var cycle_tiles := BIPED_WALK_CYCLE_TILES
-			if equipped_novatek:
+			if visual_key in CALIBRATED_ARCADE_WALK_MODELS:
+				cycle_tiles = 2.13
+				actor.set_meta("arcade_walk_corner", true)
+				actor.set_meta("walk_blend_seconds", 0.16)
+			elif equipped_novatek:
 				cycle_tiles = 0.836674
 			elif rigged_novatek_sniper:
 				cycle_tiles = 0.813089
@@ -1323,6 +1333,23 @@ func _keep_scanned_road_wheels_static(player: AnimationPlayer) -> void:
 
 func _sync_wheel_roll(actor: Node3D, distance: float, radius: float) -> void:
 	_seek_distance_cycle(actor, actor.get_meta("animation_player"), "Wheel_Roll", "wheel_phase", distance, TAU * radius)
+
+
+func _align_arcade_corner(actor: Node3D, token: Node2D, inverse: Transform2D, offset: float) -> void:
+	var segment: Dictionary = token.get_meta("route_segment")
+	var scale := Vector2(GRID_COLS, GRID_ROWS)
+	var direction := inverse.basis_xform(segment.end - segment.start) * scale
+	if not is_equal_approx(direction.length(), 1.0):
+		return
+	var remaining := clampf((inverse.basis_xform(segment.end - token.position) * scale).dot(direction), 0.0, 1.0)
+	var neighbour: Vector2 = segment.before if remaining > 0.5 else segment.after
+	var heading := atan2(direction.x, direction.y)
+	if not neighbour.is_zero_approx():
+		var adjacent := inverse.basis_xform(neighbour) * scale
+		var distance_to_corner := minf(remaining, 1.0 - remaining)
+		var weight := 0.5 * (1.0 - smoothstep(0.0, 0.4, distance_to_corner))
+		heading = lerp_angle(heading, atan2(adjacent.x, adjacent.y), weight)
+	actor.rotation.y = heading + offset
 
 
 func _align_route_step(actor: Node3D, token: Node2D, inverse: Transform2D, offset: float) -> void:
