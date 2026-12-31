@@ -3428,3 +3428,5 @@ The piloted Pacification Titan reference was archived and its sharing-only Tripo
 Drone Carrier and Claw Demolisher finished generation. The piloted Samurai Warbot entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
 
 The piloted Corp Security entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
+
+Spider Tank and Pacification Titan finished generation. The piloted Salvage Warbot entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
