@@ -2,10 +2,20 @@ extends "res://scripts/battlefield.gd"
 ## Original tactical board and geometry APIs; presentation overrides only.
 const ACTOR_LIGHT_LAYER := 1 << 1
 const BIPED_WALK_CYCLE_TILES := 1.0
-const CALIBRATED_ARCADE_WALK_MODELS := [
-	"arcade_tripo_agent_male_25", "arcade_tripo_agent_male_26",
-	"arcade_tripo_agent_male_27", "arcade_tripo_agent_male_28", "arcade_tripo_agent_male_29",
-]
+const CALIBRATED_ARCADE_WALK_MODELS := {
+	"arcade_tripo_agent_diverse_01_neon_blade": 2.76,
+	"arcade_tripo_agent_diverse_07_hooded_infiltrator": 2.69,
+	"arcade_tripo_agent_diverse_16_heavy_breacher": 1.99,
+	"arcade_tripo_agent_diverse_23_dreadlock_rifle": 1.96,
+	"arcade_tripo_agent_female_01": 2.13,
+	"arcade_tripo_agent_male_14": 1.98,
+	"arcade_tripo_agent_male_25": 2.13,
+	"arcade_tripo_agent_male_26": 2.13,
+	"arcade_tripo_agent_male_27": 2.13,
+	"arcade_tripo_agent_male_28": 2.13,
+	"arcade_tripo_agent_male_29": 2.13,
+	"arcade_tripo_agent_male_49": 2.13,
+}
 const TRIPO_STORY_MODELS := {
 	"rook": ["agent_samurai", "arcade_tripo_agent_male_14"],
 	"oracle": ["agent_psi", "arcade_tripo_agent_male_16"],
@@ -1164,7 +1174,7 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		if player.has_animation("Walk") and kind in ["agent", "enemy", "robot"]:
 			var cycle_tiles := BIPED_WALK_CYCLE_TILES
 			if visual_key in CALIBRATED_ARCADE_WALK_MODELS:
-				cycle_tiles = 2.13
+				cycle_tiles = float(CALIBRATED_ARCADE_WALK_MODELS[visual_key])
 				actor.set_meta("arcade_walk_corner", true)
 				actor.set_meta("walk_blend_seconds", 0.16)
 			elif equipped_novatek:
