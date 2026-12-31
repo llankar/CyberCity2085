@@ -3412,3 +3412,5 @@ The piloted Quadruped Siege entered sharing-only Tripo H3.5 generation with a ve
 The piloted Missile Artillery entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
 
 All six Corp Samurai robots finished generation. The piloted Riot Walker entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
+
+The piloted Railgun Sniper reference was archived and its sharing-only Tripo H3.5 generation was submitted with a verified 60-credit debit.
